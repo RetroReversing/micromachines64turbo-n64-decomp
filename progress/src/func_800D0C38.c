@@ -7,9 +7,10 @@ void func_800D0C38(void *arg0)
 {
   s32 var_a1;
   u16 temp_v0;
-  do { temp_v0 = (*((u16 *) (((char *) arg0) + 0x14))) + 1; } while (0);
+  temp_v0 = (*((u16 *) (((char *) arg0) + 0x14))) + 1;
   *((u16 *) (((char *) arg0) + 0x14)) = temp_v0;
-  if ((((s16) temp_v0) < 0xA0) & (D_800FFC70 != 2))
+  var_a1 = (s16) temp_v0;
+  if ((D_800FFC70 != 2) & (var_a1 < 0xA0))
   {
     *((u16 *) (((char *) arg0) + 0x14)) = 0xA0U;
     var_a1 = 0xA0;
@@ -22,4 +23,3 @@ void func_800D0C38(void *arg0)
     func_800668D0(0, 0);
   }
 }
-
