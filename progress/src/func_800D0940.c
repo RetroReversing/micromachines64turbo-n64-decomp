@@ -21,6 +21,7 @@ extern M2C_UNK func_800D0858;
 void func_800D0940(void *arg0) {
     s32 temp_s2;
     void *temp_v0;
+    s32 k46;
 
     temp_v0 = func_800CE9D0();
     M2C_FIELD(temp_v0, s16 *, 0) = 0xB;
@@ -28,8 +29,10 @@ void func_800D0940(void *arg0) {
     M2C_FIELD(temp_v0, s16 *, 0xC) = 0;
     M2C_FIELD(temp_v0, M2C_UNK **, 0x10) = arg0;
     M2C_FIELD(temp_v0, s16 *, 0xE) = 0;
+    k46 = 0x46;
     temp_s2 = arg0 + 0xD4;
-    M2C_FIELD(temp_v0, s32 *, 0x14) = func_8006D79C(temp_s2, &D_800FFC74, 0x64, 0x64, 1, 1, 0xFF, 0xE3, 0x4F, 0xFF, 0x46);
+    M2C_FIELD(temp_v0, s32 *, 0x14) = func_8006D79C(temp_s2, &D_800FFC74, 0x64, 0x64, 1, 1, 0xFF, 0xE3, 0x4F, 0xFF, k46);
     M2C_FIELD(arg0, s8 *, 0x9F) = 1;
     func_8002FCDC(0x39, 0, 0x80, temp_s2);
 }
+
