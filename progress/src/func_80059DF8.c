@@ -1,0 +1,6 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+extern s8 D_80125592;
+
+void func_80059DF8(void) {
+    D_80125592 = 0;
+}

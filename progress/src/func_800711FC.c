@@ -1,0 +1,29 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+s16 func_800302A4(s16, M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
+M2C_UNK func_80060718(s8);                          /* extern */
+M2C_UNK func_8006EFB0();                            /* extern */
+extern s16 D_800936DA;
+
+void func_800711FC(void *arg0) {
+    func_8006EFB0();
+    M2C_FIELD(arg0, s16 *, 0x24A) = 9;
+    M2C_FIELD(arg0, s8 *, 0x254) = 1;
+    M2C_FIELD(arg0, s16 *, 0x258) = 0xB4;
+    M2C_FIELD(arg0, s16 *, 0x25A) = 0;
+    M2C_FIELD(arg0, s16 *, 0x236) = func_800302A4(D_800936DA, 0x21, 0, 0x80, arg0 + 0xD4);
+    M2C_FIELD(arg0, s32 *, 0x250) = 0x3F80;
+    func_80060718(M2C_FIELD(arg0, s8 *, 0x217));
+}

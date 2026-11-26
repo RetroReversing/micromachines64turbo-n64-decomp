@@ -1,0 +1,43 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+M2C_UNK func_80031B14(M2C_UNK);                     /* extern */
+s32 func_800366F0(u8);                              /* extern */
+M2C_UNK func_800572EC(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
+M2C_UNK func_80230080_code_8022EED0();              /* extern */
+s32 func_8023F690_code_8022EED0(M2C_UNK, M2C_UNK *); /* extern */
+extern M2C_UNK D_800BC804;
+extern u8 D_800BCFB4[];
+extern u8 D_800BD09D[];
+
+void func_8023F870_code_8022EED0(void) {
+    M2C_UNK sp20;
+
+    M2C_FIELD(D_800BCFB4, s8 *, 0) = 1;
+    func_80230080_code_8022EED0();
+    if (func_8023F690_code_8022EED0(0, &sp20) & 0xFF) {
+        if ((M2C_FIELD(D_800BCFB4, u8 *, 1) == 0) && (*((u8 *)((s8 *)&D_800BC804 + (M2C_FIELD(D_800BCFB4, u8 *, -0xB) * 0x134))) != 0) && (func_800366F0(M2C_FIELD(D_800BCFB4, u8 *, -0xB)) >= 8)) {
+            func_800572EC(D_800BCFB4 - 6, 0, 0xF, 0, 0xFF, 0x7F, 1);
+        }
+        M2C_FIELD(D_800BD09D, u8 *, 0) = (u8) M2C_FIELD(D_800BD09D, u8 *, 1);
+        M2C_FIELD(D_800BD09D, s8 *, 2) = 5;
+        M2C_FIELD(D_800BD09D, u8 *, 1) = 4U;
+        func_800572EC(D_800BD09D - 0xF1, 3, 0x1E, 0, 0, 0x100, 1);
+        func_80031B14(0xA);
+    }
+}
