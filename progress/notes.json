@@ -2158,22 +2158,6 @@
   "score_after": 20
  },
  {
-  "function": "func_800540C0",
-  "text": "Hand-off of func_800540C0: best 20 (4 differing rows) in /tmp/dd-mm-h1/cands/f5_best.c.\n\nRemaining rows (marker | target | candidate):\n  r | addiu $v0, $zero, 0x5b | addiu $v1, $zero, 0x5b\n  r | lui $v1, %hi(D_801DDF6C) | lui $v0, %hi(D_801DDF6C)\n  r | lw $v1, %lo(D_801DDF6C)($v1) | lw $v0, %lo(D_801DDF6C)($v0)\n  r | sh $v0, ($v1) | sh $v1, ($v0)\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $v1 (3 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 72 (0.33), pseudo 73 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 72 (0.33), pseudo 73 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 72 (0.33), pseudo 73 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v1 where the target has $v0 (2 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 75 (0.50), pseudo 76 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 75 (0.50), pseudo 76 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - saved best (inline_fn volatile form): 20\n  - plain *D_801DDF6C = 0x5B: 160\n  - (s16) cast on the stored value: 160\n  - local k = 0x5B inside each arm: 20 (same)\n  - shared k declared before the switch: 440\n  - 0x23 arm through var_v1_0x23 pointer local, three spellings: 160, 160, 1000\n  - prove_chain --families all --children 80 and --combine 8: no child improves\n\nFindings:\n4 register rows, all in the 0x23 arm: the target keeps the 0x5B constant in $v0 (set in the 0x23 beq delay slot) and the volatile pointer in $v1; ours gives $v1 to 0x5B and $v0 to the pointer. cc1 -dl: pseudo 79 (block 4, 2 refs) and pseudo 81 (global, switch value) decide it; a block-local priority swap, not a source shape yet tried. Next: a local-alloc three-quantity block fix (docs learnings: three-quantity-block-constant-outranks-load).",
-  "by": "manual-1992539e111f4fb5",
-  "created_at": 1795700585.776253,
-  "score_before": 20,
-  "score_after": 20
- },
- {
-  "function": "func_800540C0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Stuck at 20: four register rows in the 0x23 arm (0x5B constant vs volatile pointer). See the hand-off note.",
-  "by": "manual-1992539e111f4fb5",
-  "created_at": 1795700611.181438,
-  "score_before": 20,
-  "score_after": 20
- },
- {
   "function": "func_800667B8",
   "text": "mm-h4 (Haiku): best 5 submitted (cands W4: the loop index step var_s0 += 1 moved after the call; it was before). Remaining 1 row: the target adds the call result to the sum as addu s1,v0,s1 in the bnez delay slot, ours addu s1,s1,v0. Tried: var_s1 = var_v0 + var_s1, += (s8) cast, func + s1 order, declaration order (3 permutations), all 5. Profiles: sn-n64-272-0001 65 (old best), sn-n64-272-0004 65, gcc-2.8.1-pm 225, kmc -O2 650. Operand order of a reg+reg add seems canonical here; no source spelling flipped it.",
   "by": "manual-e42a5383357d4359",
@@ -2566,22 +2550,6 @@
   "created_at": 1795706738.8592021,
   "score_before": 15,
   "score_after": 15
- },
- {
-  "function": "func_800540C0",
-  "text": "mm-h7 (Haiku): saved best 20 (volatile pointers plus an inline_fn scaffold returning (long long) arg0). Target keeps the 0x5B constant in the delay slot of the case-0x23 beq (set before the test, used by both paths); scaffold-free volatile version 160. Register rows: $v0/$v1 swap at the 0xA1 store. Not matched; released for move-on.",
-  "by": "manual-509a681c76054a12",
-  "created_at": 1795706766.6762009,
-  "score_before": 20,
-  "score_after": 20
- },
- {
-  "function": "func_800540C0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] 20: constant 0x5B delay slot placement and v0/v1 swap; scaffold-free volatile form is 160",
-  "by": "manual-509a681c76054a12",
-  "created_at": 1795706768.1620858,
-  "score_before": 20,
-  "score_after": 20
  },
  {
   "function": "func_8023013C_code_8022EED0",
@@ -3193,5 +3161,37 @@
   "score_before": 930,
   "score_after": 60,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:78883d508e82714d444a5e251c4b6e0a0a6700bed06fd4c35b937e913b4246d6"
+ },
+ {
+  "function": "func_800540C0",
+  "text": "Hand-off of func_800540C0: best 20 (4 differing rows) in /tmp/dd-mm-h1/cands/f5_best.c.\n\nRemaining rows (marker | target | candidate):\n  r | addiu $v0, $zero, 0x5b | addiu $v1, $zero, 0x5b\n  r | lui $v1, %hi(D_801DDF6C) | lui $v0, %hi(D_801DDF6C)\n  r | lw $v1, %lo(D_801DDF6C)($v1) | lw $v0, %lo(D_801DDF6C)($v0)\n  r | sh $v0, ($v1) | sh $v1, ($v0)\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $v1 (3 rows):\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 72 (0.33), pseudo 73 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 72 (0.33), pseudo 73 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 72 (0.33), pseudo 73 (0.67)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v1 where the target has $v0 (2 rows):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 75 (0.50), pseudo 76 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 75 (0.50), pseudo 76 (0.50)). Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - saved best (inline_fn volatile form): 20\n  - plain *D_801DDF6C = 0x5B: 160\n  - (s16) cast on the stored value: 160\n  - local k = 0x5B inside each arm: 20 (same)\n  - shared k declared before the switch: 440\n  - 0x23 arm through var_v1_0x23 pointer local, three spellings: 160, 160, 1000\n  - prove_chain --families all --children 80 and --combine 8: no child improves\n\nFindings:\n4 register rows, all in the 0x23 arm: the target keeps the 0x5B constant in $v0 (set in the 0x23 beq delay slot) and the volatile pointer in $v1; ours gives $v1 to 0x5B and $v0 to the pointer. cc1 -dl: pseudo 79 (block 4, 2 refs) and pseudo 81 (global, switch value) decide it; a block-local priority swap, not a source shape yet tried. Next: a local-alloc three-quantity block fix (docs learnings: three-quantity-block-constant-outranks-load).",
+  "by": "manual-1992539e111f4fb5",
+  "created_at": 1795700585.776253,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_800540C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stuck at 20: four register rows in the 0x23 arm (0x5B constant vs volatile pointer). See the hand-off note.",
+  "by": "manual-1992539e111f4fb5",
+  "created_at": 1795700611.181438,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_800540C0",
+  "text": "mm-h7 (Haiku): saved best 20 (volatile pointers plus an inline_fn scaffold returning (long long) arg0). Target keeps the 0x5B constant in the delay slot of the case-0x23 beq (set before the test, used by both paths); scaffold-free volatile version 160. Register rows: $v0/$v1 swap at the 0xA1 store. Not matched; released for move-on.",
+  "by": "manual-509a681c76054a12",
+  "created_at": 1795706766.6762009,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_800540C0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 20: constant 0x5B delay slot placement and v0/v1 swap; scaffold-free volatile form is 160",
+  "by": "manual-509a681c76054a12",
+  "created_at": 1795706768.1620858,
+  "score_before": 20,
+  "score_after": 20
  }
 ]
