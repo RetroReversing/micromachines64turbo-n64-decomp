@@ -43,11 +43,11 @@ void func_80070F84(void *arg0) {
             do { temp_s0 = ((((var_s1 * 4) + var_s1) * 8) - var_s1) * 0x10; } while (0);
             temp_s3 = temp_s0 + D_802081A8;
             if (temp_s3 != arg0) {
-                do { do { do { var_v0_2 = temp_s4 - *(u16 *)(D_80208284 + temp_s0); } while (0); } while (0); } while (0);
+                do { do { do { var_v0_2 = temp_s4 - *(s32 *)(D_80208284 + temp_s0); } while (0); } while (0); } while (0);
                 if (var_v0_2 < 0) {
                     var_v0_2 = -var_v0_2;
                 }
-                if ((var_v0_2 < 0x1E) && (func_800689B0(temp_s6 - *(u16 *)(D_8020827C + temp_s0), temp_s5 - *(u16 *)(D_80208280 + temp_s0)) < 0x1770) && (*(u16 *)(D_80208308 + temp_s0) == 0)) {
+                if ((var_v0_2 < 0x1E) && (func_800689B0(temp_s6 - *(s32 *)(D_8020827C + temp_s0), temp_s5 - *(s32 *)(D_80208280 + temp_s0)) < 0x1770) && (*(u16 *)(D_80208308 + temp_s0) == 0)) {
                     do { func_8002FCDC(0x13, 0, 0x80, arg0 + 0xD4); } while (0);
                     func_80054824(temp_s3, 2);
                 }
