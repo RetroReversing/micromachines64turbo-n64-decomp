@@ -17,12 +17,13 @@ s32 func_80049530(s16);                             /* extern */
 s32 func_80049630(s16, s16);                        /* extern */
 s16 func_80050B44(s16, s16);                        /* extern */
 s32 func_80050F68(void);        /* extern */
-s32 func_80051B60(void);                       /* extern */
+void func_80051B60(s32 *);                       /* extern */
 s32 func_80051BC4(s32 *);                   /* extern */
 extern s32 D_800B8430;
 extern s32 D_800B8440;
 extern s32 D_800B8444;
 extern s32 D_800B84B8;
+extern s16 D_800B84BA;
 extern s32 D_800B84E8;
 extern s32 D_800B84F0;
 extern s32 D_800B84F4;
@@ -47,7 +48,7 @@ void func_80050064(void) {
         func_80050F68();
         return;
     }
-    (*(s16 *)((s8 *)&(*(s32 *)0x800b84ba) + 2)) = (s16) ((u16) (*(s16 *)((s8 *)&D_800B84B8 + 2)) + 1);
+    D_800B84BA = (s16) ((u16) D_800B84BA + 1);
     temp = (s8 *)&D_800B84F4;
     temp2 = (u16 *)(temp + (-6));
     temp_s1 = D_800B84F6 - (*temp2);
@@ -64,7 +65,10 @@ void func_80050064(void) {
     if ((*(s32 *)((s8 *)&D_800B84F4 + 0)) <= 0) {
         func_80051BC4(&D_800B84F4);
     }
-    if (D_800B84F0 <= 0) {
-        func_80051B60();
+    {
+        s32 *p0 = &D_800B84F0;
+        if (*p0 <= 0) {
+            func_80051B60(p0);
+        }
     }
 }
