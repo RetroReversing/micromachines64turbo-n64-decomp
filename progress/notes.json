@@ -2044,22 +2044,6 @@
   "score_after": 10
  },
  {
-  "function": "func_80041E88",
-  "text": "mm-h4 (Haiku): saved best 20 = four register rows: the lw of D_80094278 and its +7 take a0 (ours) where the target takes v0, with the masked value in a0 for the call (and a0,v0,s0 in the delay slot). Tried: argument staged in a local (temp = (D+7)&~7, u32 temp, temp = D+7 then &~7, reused temp), all 20. Profiles: kmc -O2 1060, kmc -O1 180, gcc-2.8.1-pm 180, sn-n64-272-0004 900, sn-n64-272-0001 20. Unresolved: the pseudo for the loaded value gets the argument register a0 first (priority 1.6, allocated before the call copy).",
-  "by": "manual-e42a5383357d4359",
-  "created_at": 1795700306.351038,
-  "score_before": 20,
-  "score_after": 20
- },
- {
-  "function": "func_80041E88",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Stuck at 20: argument register row, see note.",
-  "by": "manual-e42a5383357d4359",
-  "created_at": 1795700306.5732281,
-  "score_before": 20,
-  "score_after": 20
- },
- {
   "function": "func_800588E4",
   "text": "mm-h2 (Haiku): saved best 10 stays at 10. Two regalloc rows, both from the early return `return func_80057DF0((u8)(*(u8 *)((s8 *)(D_80096A0C + (arg0 * 0x10)) + 0x298A)) >> 1, arg0);`: the target sums the global first (`lui v0; lw v0; sll v1,a1,4; addu v0,v0,v1`), ours sums the shift first (`addu v1,v1,v0`). Same shape as func_80058148. Tried (all 10 or worse): (u32)/(s8 *) casts of either operand (10), a block-local temp4 = arg0*16 (220: operand order right, but local-alloc gives $v1 to the global load and $v0 to the shift, explain_regs: block 5 pseudos 105/107/108), temp2/temp3 hoisted above the if (100-500), top-level temp3 (220). Profile: the app uses gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1. prove_chain --families all --children 200: no child under 10. Gap: the global-plus-scaled-index sum order and the block-5 register pair (see explain_regs).",
   "by": "manual-f67c7d6d6802481a",
@@ -3125,5 +3109,37 @@
   "score_before": 405,
   "score_after": 165,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:ffcd25e988017d1ee92eba415daeb77ebfc06d475e3c8fb4ab1194dc2c5e6eb3"
+ },
+ {
+  "function": "func_80041E88",
+  "text": "mm-h4 (Haiku): saved best 20 = four register rows: the lw of D_80094278 and its +7 take a0 (ours) where the target takes v0, with the masked value in a0 for the call (and a0,v0,s0 in the delay slot). Tried: argument staged in a local (temp = (D+7)&~7, u32 temp, temp = D+7 then &~7, reused temp), all 20. Profiles: kmc -O2 1060, kmc -O1 180, gcc-2.8.1-pm 180, sn-n64-272-0004 900, sn-n64-272-0001 20. Unresolved: the pseudo for the loaded value gets the argument register a0 first (priority 1.6, allocated before the call copy).",
+  "by": "manual-e42a5383357d4359",
+  "created_at": 1795700306.351038,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80041E88",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stuck at 20: argument register row, see note.",
+  "by": "manual-e42a5383357d4359",
+  "created_at": 1795700306.5732281,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80041E88",
+  "text": "Small-model attempt at func_80041E88: 6 tries.\n  best 20 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 20 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 20 under sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O1\n  best 180 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 180 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1060 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nTried 6 variants of the saved C: local temp for (D_80094278+7)&~7, reassigned local, separate align step, stepwise x = x+7; x&=~7, literal -8 mask. All stay at 20: the only differing rows are the register choice of the first lui/lw/addiu chain (target v0, ours a0, the and writes a0 from v0). Not solved; the chain ties to the call-argument register.",
+  "by": "manual-590819f089c144fa",
+  "created_at": 1795791278.741813,
+  "score_before": 20,
+  "score_after": 20
+ },
+ {
+  "function": "func_80041E88",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80041E88: 6 tries.\n  best 20 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 20 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 20 under sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O1\n  best 180 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 180 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1060 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nTried 6 variants of the saved C: local temp for (D_80094278+7)&~7, reassigned local, separate align step, stepwise x = x+7; x&=~7, literal -8 mask. All stay at 20: the only differing rows are the register choice of the first lui/lw/addiu chain (target v0, ours a0, the and writes a0 from v0). Not solved; the chain ties to the call-argument register.",
+  "by": "manual-590819f089c144fa",
+  "created_at": 1795791279.2239091,
+  "score_before": 20,
+  "score_after": 20
  }
 ]
