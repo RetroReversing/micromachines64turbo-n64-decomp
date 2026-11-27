@@ -23,7 +23,7 @@ void func_800D7D10(void *arg0) {
     
     
     
-    s32 sp10[4];
+    s32 sp10[3];
     s16 sp20[3];
     s16 temp_v0;
     s32 var_v0;
@@ -36,7 +36,7 @@ void func_800D7D10(void *arg0) {
     u16 temp_v1;
     int temp;
     u32 temp2;
-u32 __repair_phase_temp2;
+u16 __repair_phase_temp2;
 
     temp_v1 = (*(u16 *)((s8 *)arg0 + 0x7E)) + 1;
     (*(u16 *)((s8 *)arg0 + 0x7E)) = temp_v1;
@@ -68,12 +68,12 @@ u32 __repair_phase_temp2;
     (*(s16 *)((s8 *)arg0 + 0x54)) = (s16) ((s32) ((u16) (*(s16 *)((s8 *)arg0 + 0x54)) << 0x10) >> 0x14);
     (*(s16 *)((s8 *)arg0 + 0x52)) = 0;
     (*(s16 *)((s8 *)arg0 + 0x50)) = 0x96;
-    sp10[1] = temp_s2 * 8;
-    sp10[2] = temp_s3 * 8;
-    sp10[3] = temp_s4 * 8;
-    (*(u16 *)((s8 *)arg0 + 0x30)) = temp_s4;
-    (*(u16 *)((s8 *)arg0 + 0x32)) = temp_s4;
-    (*(u16 *)((s8 *)arg0 + 0x34)) = temp_s4;
+    sp10[0] = temp_s2 * 8;
+    sp10[1] = temp_s3 * 8;
+    sp10[2] = temp_s4 * 8;
+    (*(u16 *)((s8 *)arg0 + 0x30)) = (u16) sp10[0];
+    (*(u16 *)((s8 *)arg0 + 0x32)) = (u16) sp10[1];
+    (*(u16 *)((s8 *)arg0 + 0x34)) = (u16) sp10[2];
     (*(s32 *)((s8 *)arg0 + 0)) = (s32) ((*(s16 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x4C)) + 8)) << 8);
     (*(s32 *)((s8 *)arg0 + 4)) = (s32) ((*(s16 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x4C)) + 0xA)) << 8);
     (*(s32 *)((s8 *)arg0 + 8)) = (s32) ((*(s16 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x4C)) + 0xC)) << 8);
