@@ -23,17 +23,21 @@ void func_80230080_code_8022EED0(void) {
     s32 temp_v1;
     s32 var_a0;
     s32 var_a1;
-    s32 temp;
-    s32 *temp2;
+    s32 base1;
+    s32 base2;
+    s8 val;
+    s8 *temp2;
 
     var_a1 = 0;
+    base1 = (s32)&D_80248110;
+    val = 1;
+    base2 = (s32)&D_80248114;
     do {
         var_a0 = 0;
 loop_2:
-        temp = var_a1 + var_a0;
-        temp_v1 = temp;
-        *(s8 *)(temp_v1 + &D_80248110) = 1;
-        temp2 = (s32 *)(temp_v1 + &D_80248114);
+        temp_v1 = var_a1 + var_a0;
+        *(s8 *)(temp_v1 + base1) = val;
+        temp2 = (s8 *)(temp_v1 + base2);
         var_a0 += 1;
         *temp2 = 0;
         if (var_a0 <= 0) {
