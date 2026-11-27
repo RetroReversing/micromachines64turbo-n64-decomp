@@ -20,13 +20,11 @@ M2C_UNK func_80059360(s32, M2C_UNK *);              /* extern */
 s32 func_802304B0_code_8022EED0(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
 
 s32 func_80243F00_code_80243F00(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    M2C_UNK sp18;
-    char frame_pad[504];
-    M2C_UNK sp5C;
+    u8 buf[512];
 
-    if (!(!(func_802304B0_code_8022EED0(arg1, arg2, arg3, 0, 0, &sp18) & 0xFF)))
+    if (!(!(func_802304B0_code_8022EED0(arg1, arg2, arg3, 0, 0, (M2C_UNK *)buf) & 0xFF)))
     {
-    func_80059360(arg0, &sp5C);
+    func_80059360(arg0, (M2C_UNK *)(buf + 0x44));
     return 1;
     }
     return 0;
