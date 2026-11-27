@@ -30,12 +30,9 @@ extern s32 D_800CE3A0;
 extern void *D_80108220;
 
 s32 func_800F844C_code_800F784C(s32 arg0) {
-    s16 temp_s0;
     s32 temp_s1;
-    s32 var_v0;
-s32 __repair_phase_var_v0;
+    s16 temp_s0;
     u8 temp_v0;
-    u8 temp2;
 
     temp_s0 = func_80057108((*(u8 *)((s8 *)D_80108220 + 0xFCC)));
     temp_s1 = func_800684A0();
@@ -47,43 +44,37 @@ s32 __repair_phase_var_v0;
         func_80225034_code_80222D60(D_80108220 + 0xDC, (*(u8 *)((s8 *)D_80108220 + 0xFF2)), 0x1800);
         func_80224D84_code_80222D60(func_800EA908(5), D_80108220 + 0xDC, 0);
     }
-    var_v0 = 0;
-    if (!(func_800570B8((*(u8 *)((s8 *)D_80108220 + 0xFCC))) & 0xFF)) {
-        if (arg0 & 0xFF) {
-            u8 temp;
-            temp = (u8) (*(u8 *)((s8 *)D_80108220 + 0xFF5));
-            __repair_phase_var_v0 = 0;
-            if (temp >= 2U) {
-                if ((*(u8 *)((s8 *)D_80108220 + 0xFF5)) == 2) {
-                    return 0;
-                }
-                return func_800F8394_code_800F784C() & 0xFF;
-            }
-            /* Duplicate return node #20. Try simplifying control flow for better match */
-            return __repair_phase_var_v0;
-        }
-        var_v0 = 0;
-        temp2 = (u8) (*(u8 *)((s8 *)D_80108220 + 0xFF5));
-        if (temp2 >= 2U) {
-            var_v0 = 0;
-            if ((*(u8 *)((s8 *)D_80108220 + 0xFF5)) != 2) {
-                var_v0 = 0;
-                if ((((*(u8 *)((s8 *)D_80108220 + 0x977)) == 0) && (temp_s1 & 0x9000)) || (temp_v0 = (*(u8 *)((s8 *)D_80108220 + 0x977)), (((temp_v0 != 0) & (temp_v0 != 6)) != 0))) {
-                    if (((*(u8 *)((s8 *)D_80108220 + 0x977)) == 0) && (temp_s1 & 0x9000)) {
-                        func_800FEE54_code_800F784C();
-                    }
-                    return (func_800F8178_code_800F784C() & 0xFF) == 0;
-                }
-                if (temp_s1 & 0x9000) {
-                    func_800FEE54_code_800F784C();
-                    var_v0 = 1;
-                }
-                /* Duplicate return node #20. Try simplifying control flow for better match */
-                return var_v0;
-            }
-        }
-        /* Duplicate return node #20. Try simplifying control flow for better match */
-        return var_v0;
+    if (func_800570B8((*(u8 *)((s8 *)D_80108220 + 0xFCC))) & 0xFF) {
+        return 0;
     }
-    return var_v0;
+    if (arg0 & 0xFF) {
+        void *g = D_80108220;
+        if (*(u8 *)((s8 *)g + 0xFF5) < 2) {
+            return 0;
+        }
+        if (*(u8 *)((s8 *)g + 0xFF5) == 2) {
+            return 0;
+        }
+        return func_800F8394_code_800F784C() & 0xFF;
+    }
+    {
+        void *g = D_80108220;
+        if (*(u8 *)((s8 *)g + 0xFF5) < 2) {
+            return 0;
+        }
+        if (*(u8 *)((s8 *)g + 0xFF5) == 2) {
+            return 0;
+        }
+        if ((((*(u8 *)((s8 *)g + 0x977)) == 0) && (temp_s1 & 0x9000)) || (temp_v0 = (*(u8 *)((s8 *)D_80108220 + 0x977)), (((temp_v0 != 0) & (temp_v0 != 6)) != 0))) {
+            if (((*(u8 *)((s8 *)D_80108220 + 0x977)) == 0) && (temp_s1 & 0x9000)) {
+                func_800FEE54_code_800F784C();
+            }
+            return (func_800F8178_code_800F784C() & 0xFF) == 0;
+        }
+    }
+    if (temp_s1 & 0x9000) {
+        func_800FEE54_code_800F784C();
+        return 1;
+    }
+    return 0;
 }
