@@ -39,9 +39,12 @@ void func_800578C4(void *arg0, s16 arg1, s16 arg2) {
     {
         u16 var_v0;
         temp_v1_2 = M2C_FIELD(arg0, u16 *, 4);
-        temp2 = (u32) (temp_v1_2 << 0x10) >> 0x1F;
-        temp = (u16) ((s32) ((s16) temp_v1_2 + temp2) >> 1);
-        var_v0 = temp;
+        {
+            u32 w = (u32) (temp_v1_2 << 0x10);
+            s32 h = (s32) w >> 16;
+            h += w >> 31;
+            var_v0 = (u16) (h >> 1);
+        }
         M2C_FIELD(arg0, s16 *, 0xE) = (s16) (temp_a1 + var_v0);
         break;
     }
@@ -65,8 +68,12 @@ void func_800578C4(void *arg0, s16 arg1, s16 arg2) {
     {
         u16 var_v0_2;
         temp_v1_4 = M2C_FIELD(arg0, u16 *, 6);
-        temp3 = (u32) (temp_v1_4 << 0x10) >> 0x1F;
-        var_v0_2 = (u16) ((s32) ((s16) temp_v1_4 + temp3) >> 1);
+        {
+            u32 w = (u32) (temp_v1_4 << 0x10);
+            s32 h = (s32) w >> 16;
+            h += w >> 31;
+            var_v0_2 = (u16) (h >> 1);
+        }
         M2C_FIELD(arg0, s16 *, 0x10) = (s16) (temp_a2 + var_v0_2);
         return;
     }
