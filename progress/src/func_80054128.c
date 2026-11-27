@@ -1,5 +1,5 @@
 extern s32 D_80093278;
-extern s16 * volatile D_801DDF6C;
+extern s16 *D_801DDF6C;
 extern s16 *D_801DE368;
 inline static int inline_fn()
 {
