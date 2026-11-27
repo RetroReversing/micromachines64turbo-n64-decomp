@@ -16,11 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+typedef struct { u8 b[0xC]; } Item;
+typedef struct { u8 pad[0x39A]; Item items[(0x510 - 0x39A) / 0xC]; u8 tail[0x510 - 0x39A - ((0x510 - 0x39A) / 0xC) * 0xC]; } Player;
+typedef struct { u8 pad[0xA8]; Player players[8]; u8 pad2[0x2980 - 0xA8 - 0x510 * 8]; struct { u8 pad[0xA]; u8 idx; u8 rest[5]; } slots[4]; } Game;
 M2C_UNK func_80057B60(void *, M2C_UNK *, M2C_UNK);  /* extern */
 void *func_80058C7C(s32, s32);                      /* extern */
 void *func_800EA908();                  /* extern */
 M2C_UNK sprintf(void *, M2C_UNK *, void *, void *, void *, void *, void *); /* extern */
-extern s8 D_80096A0C;
+extern Game *D_80096A0C;
 extern s16 D_80096B10;
 extern M2C_UNK D_800BBB74;
 extern u8 D_800BC125[];
@@ -28,19 +31,16 @@ extern M2C_UNK D_8022E830;
 extern M2C_UNK D_8022E840;
 
 void func_8023C20C_code_8022EED0(s32 arg0) {
-char *__repair_addr;
 
     M2C_UNK *var_a1;
     void *temp_s0;
     void *temp_s1;
     void *temp_s2;
     void *temp_s3;
-    void *temp_s4;
+    Item *temp_s4;
     void *var_a0;
 
-    do {
-__repair_addr = (char *)((D_80096A0C + (D_80096B10 * 0x10)));
- temp_s4 = (M2C_FIELD(__repair_addr, u8 *, 0x298A) * 0x510) + 0xA8 + D_80096A0C + ((arg0 * 0xC) + 0x39A); } while (0);
+    temp_s4 = &D_80096A0C->players[D_80096A0C->slots[D_80096B10].idx].items[arg0];
     if (M2C_FIELD(D_800BC125, u8 *, 0) != 0) {
         M2C_FIELD(D_800BC125, s8 *, -0x592) = 0;
         func_80057B60(func_80058C7C(arg0, arg0), D_800BC125 - 0x5B1, 0);
@@ -60,3 +60,4 @@ __repair_addr = (char *)((D_80096A0C + (D_80096B10 * 0x10)));
       func_80057B60(var_a0, var_a1, 0);
     }
 }
+
