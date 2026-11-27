@@ -30,7 +30,6 @@ void *func_800462A4(s32 arg0, void *arg1, void *arg2, void *arg3) {
     f32 temp_ft0;
     s32 var_v1;
     s32 temp_lo;
-    s32 temp_s1;
     s32 temp_v1;
     s32 var_s1;
     s32 var_v0;
@@ -47,42 +46,35 @@ void *func_800462A4(s32 arg0, void *arg1, void *arg2, void *arg3) {
     (*(s32 *)((s8 *)temp_v0 + 0x10)) = arg0;
     temp_ft0 = (*(f32 *)((s8 *)((arg0 * 8) + D_800B2F50) + 0));
     if ((((*(f32 *)((s8 *)((arg0 * 8) + D_800B2F50) + 4)) * D_80026AD0) / temp_ft0) < D_80026AD4) {
-      s32 var_v0_1;
         (*(s32 *)((s8 *)temp_v0 + 0x18)) = (s32) ((temp_ft0 * D_80026AD8) / D_80026AD0);
-        var_v0_1 = arg0 * 2;
-      temp_v1 = (var_v0_1 + arg0) * 8;
+        var_v0 = arg0 * 2;
     } else {
-      s32 var_v0_2_;
         (*(s32 *)((s8 *)temp_v0 + 0x18)) = (s32) temp_ft0;
-        var_v0_2_ = arg0 * 2;
-      temp_v1 = (var_v0_2_ + arg0) * 8;
+        var_v0 = arg0 * 2;
     }
+    temp_v1 = (var_v0 + arg0) * 8;
     
     var_s1 = 0x1000;
-    if (*(&D_8020953C + temp_v1) != 0) {
-        var_s1 = *(&D_80209534 + temp_v1);
+    if (*(s32 *)((s8 *)&D_8020953C + temp_v1) != 0) {
+        var_s1 = *(s32 *)((s8 *)&D_80209534 + temp_v1);
     }
-    var_s1 = var_s1 * 0x10CC;
-    if (var_s1 < 0) {
-        var_s1 += 0xFFF;
-    }
-    temp_s1 = var_s1 >> 0xC;
-    (*(s32 *)((s8 *)temp_v0 + 0x1C)) = temp_s1;
+    var_s1 = var_s1 * 0x10CC / 4096;
+    (*(s32 *)((s8 *)temp_v0 + 0x1C)) = var_s1;
     sp10[0] = 0;
     sp10[1] = 0;
     sp10[2] = -(s16) (*(u16 *)((s8 *)temp_v0 + 4));
     temp_s0 = temp_v0 + 0x24;
     { void *__fence_temp_s0; do { __fence_temp_s0 = temp_s0; } while (0); func_8004AAC0(sp10, __fence_temp_s0); }
-    temp_lo = 0x01000000 / temp_s1;
+    temp_lo = 0x01000000 / var_s1;
     sp18[0] = temp_lo;
     sp18[1] = temp_lo;
     sp18[2] = temp_lo;
     func_8004B210(temp_s0, sp18);
     sp10[0] = 0;
+    sp10[1] = 0;
     sp10[2] = (*(u16 *)((s8 *)temp_v0 + 4));
     func_8004AAC0(sp10, temp_v0 + 0x44);
-    sp10[1] = 0;
-    D_80209538[arg0].f0 = temp_s1;
+    D_80209538[arg0].f0 = var_s1;
     var_v1 = (*(s16 *)((s8 *)arg3 + 0xB4));
     if ((*(u16 *)((s8 *)arg3 + 0xB2)) != 0) {
         var_v1 -= 0x1E;
