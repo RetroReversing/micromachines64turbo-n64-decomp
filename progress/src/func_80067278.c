@@ -68,7 +68,7 @@ void func_80067278(void *arg0, s32 arg1) {
     temp_s2 = (*(s32 *)((s8 *)D_800AD200 + 0x1130C));
     (*(s32 *)((s8 *)D_800AD200 + 0x1130C)) = (s32) (temp_s2 + 0x40);
     temp_s1 = osVirtualToPhysical(temp_s2, temp_a1, temp_a2);
-    temp_s1_2 = (temp_s1 - osVirtualToPhysical(D_800AD200)) + 0x01000000;
+    temp_s1_2 = (temp_s1 - osVirtualToPhysical(*(s32 *)((s8 *)D_800AD1E4 + 0x1C))) + 0x01000000;
     func_800608D0(temp_s2, arg0, 0x64, 0x8000, 0x40, 0x40);
     temp_v1_7 = (*(s32 **)((s8 *)D_800AD1E4 + 0));
     (*(s32 **)((s8 *)D_800AD1E4 + 0)) = (void *) (temp_v1_7 + 8);
