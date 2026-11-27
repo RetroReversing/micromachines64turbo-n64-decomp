@@ -18,24 +18,25 @@ extern u8 D_80100A8C[];
 
 s32 func_800E8A18(s32 arg0, s32 arg1) {
     s32 temp_v0;
-    s32 var_a3;
-    u8 var_v1;
+    u8 var_a3;
+    s32 var_v1;
     u8 temp_a2;
+    s32 value;
 
-    var_v1 = 0;
     var_a3 = 0;
+    var_v1 = 0;
     if (arg0 > 0) {
         temp_a2 = M2C_FIELD(D_80096A0C, u8 *, 0x70);
         do {
             temp_v0 = var_v1 & 0xFF;
-            do { do { do { if ((temp_a2 == 4) || (temp_a2 == 6)) {
-                var_a3 += *(D_80100A8C + temp_v0);
+            if ((temp_a2 == 4) || (temp_a2 == 6)) {
+                value = *(D_80100A8C + temp_v0);
             } else {
-                var_a3 += *(D_80100A48 + temp_v0);
-            } } while (0); } while (0); } while (0);
+                value = *(D_80100A48 + temp_v0);
+            }
+            var_a3 += value;
             var_v1 += 1;
         } while ((var_v1 & 0xFF) < arg0);
     }
     return (var_a3 & 0xFF) + arg1;
 }
-
