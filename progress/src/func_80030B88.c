@@ -23,7 +23,7 @@ extern M2C_UNK D_80125340;
 void func_80030B88(s16 arg0, void *arg1, s16 arg2) {
     s32 temp_s1;
     s32 var_a0;
-    s32 var_s1;
+    s32 arg2c;
     s32 var_v1;
     f32 temp;
     s32 temp2;
@@ -33,26 +33,28 @@ void func_80030B88(s16 arg0, void *arg1, s16 arg2) {
         if (arg1 != NULL) {
             var_v1 = func_80030A10((s32) (M2C_FIELD(arg1, s32 *, 0) + M2C_FIELD(&D_80125340, s32 *, 0)) >> 6, (s32) (M2C_FIELD(arg1, s32 *, 4) + M2C_FIELD(&D_80125340, s32 *, 4)) >> 6, (s32) (M2C_FIELD(arg1, s32 *, 8) + M2C_FIELD(&D_80125340, s32 *, 8)) >> 6, arg1);
         }
-        if (arg2 < (var_a0 = (s32) (arg2 * 0x15E) / (s32) (var_v1 + 1))) {
-            var_a0 = (s32) arg2;
+        var_a0 = (s32) (arg2 * 0x15E) / (s32) (var_v1 + 1);
+        arg2c = (s32) arg2;
+        if (arg2c < var_a0) {
+            var_a0 = arg2c;
         }
         temp_s1 = *((s16 *)((s8 *)&D_800AD270 + ((s32) (arg0 << 0x10) >> 0xF)));
         if (temp_s1 < var_a0) {
             if ((var_a0 - temp_s1) >= 0x200) {
-                var_s1 = temp_s1 + 0x200;
+                temp_s1 = temp_s1 + 0x200;
             } else {
-                goto block_10;
+                temp_s1 = var_a0;
             }
         } else {
             temp2 = temp_s1 - var_a0;
-            var_s1 = temp_s1 - 0x200;
+            temp_s1 = temp_s1 - 0x200;
             if (temp2 < 0x200) {
-block_10:
-                var_s1 = var_a0;
+                temp_s1 = var_a0;
             }
         }
-        temp = (f32) var_s1;
-        func_80087C70(D_800AD300[arg0], (s32) (temp / D_80025E24));
-        *((s16 *)((s8 *)&D_800AD270 + (arg0 * 2))) = (s16) var_a0;
+        temp = (f32) temp_s1;
+        temp = temp / D_80025E24;
+        func_80087C70(D_800AD300[arg0], (s32) temp);
+        *((s16 *)((s8 *)&D_800AD270 + (arg0 * 2))) = (s16) temp_s1;
     }
 }
