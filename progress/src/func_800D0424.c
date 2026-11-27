@@ -27,6 +27,7 @@ extern s32 D_800FFC70;
 void func_800D0424(void *arg0) {
     s32 var_a0;
     s32 temp_s1;
+    s32 a0_cmp;
 
     
     s32 var_a1;
@@ -41,12 +42,15 @@ void func_800D0424(void *arg0) {
     temp_v0 = (*(u16 *)((s8 *)arg0 + 0x14)) + 1;
     (*(u16 *)((s8 *)arg0 + 0x14)) = temp_v0;
     
-    if ((D_800FFC70 != 1) & (((s16) temp_v0) < 0xA0)) {
+    a0_cmp = (s16) temp_v0;
+    if ((D_800FFC70 != 1) & (a0_cmp < 0xA0)) {
         (*(u16 *)((s8 *)arg0 + 0x14)) = 0xA0U;
         var_a0 = 0xA0;
+    } else {
+        var_a0 = a0_cmp;
     }
     if (var_a0 < 0x1B) {
-        (*(s16 *)((s8 *)arg0 + 0xC)) = (s16) ((u16) (*(s16 *)((s8 *)arg0 + 0xC)) + ((s16) (*(u16 *)((s8 *)arg0 + 0x10)) / 256));
+        (*(s16 *)((s8 *)arg0 + 0xC)) = (s16) ((u16) (*(u16 *)((s8 *)arg0 + 0xC)) + ((s16) (*(s16 *)((s8 *)arg0 + 0x10)) / 256));
     } else {
         if (var_a0 < 0xA0) {
             temp_v1 = ((s16) ((*(u16 *)((s8 *)arg0 + 0x10)) + ((0x72 - (*(s16 *)((s8 *)arg0 + 0xC))) * ((var_a0 * 8) - 0x48))) * 5) / 6;
@@ -64,8 +68,8 @@ void func_800D0424(void *arg0) {
                     var_v0 = func_80057DF0((s32) ((*(u16 *)((s8 *)arg0 + 0x16)) << 0x10) >> 0x11);
                     var_a1 = temp_s1 << 0x10;
                 } else {
-                    temp_s1 = func_800667B8(func_800588E4((s16) (*(u16 *)((s8 *)arg0 + 0x16))));
-                    var_v0 = func_800588E4((s16) (*(u16 *)((s8 *)arg0 + 0x16)));
+                    temp_s1 = func_800667B8(func_800588E4((s16) (*(s16 *)((s8 *)arg0 + 0x16))));
+                    var_v0 = func_800588E4((s16) (*(s16 *)((s8 *)arg0 + 0x16)));
                     var_a1 = temp_s1 << 0x10;
                 }
                 func_8004D03C(&D_800CD360, var_a1 >> 0x10, 0xB8, 0, 0, 0, 0, 0, 0, var_v0);
@@ -76,7 +80,7 @@ void func_800D0424(void *arg0) {
                 goto block_18;
             }
             if (var_a0 >= 0xA1) {
-                (*(s16 *)((s8 *)arg0 + 0xC)) = (s16) ((u16) (*(s16 *)((s8 *)arg0 + 0xC)) + (*(u16 *)((s8 *)arg0 + 0x10)));
+                (*(s16 *)((s8 *)arg0 + 0xC)) = (s16) ((u16) (*(u16 *)((s8 *)arg0 + 0xC)) + (*(u16 *)((s8 *)arg0 + 0x10)));
                 var_v0_3 = (*(u16 *)((s8 *)arg0 + 0x10)) - 2;
 block_18:
                 (*(u16 *)((s8 *)arg0 + 0x10)) = var_v0_3;
