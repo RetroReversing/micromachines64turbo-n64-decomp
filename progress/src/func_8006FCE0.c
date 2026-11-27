@@ -35,15 +35,15 @@ void func_8006FCE0(void *arg0) {
         M2C_FIELD(arg0, s16 *, 0x236) = func_800302A4(D_800936DA, 0x26, 0, 0x80, arg0 + 0xD4);
         M2C_FIELD(arg0, s32 *, 0x250) = 0x1E00;
     } else {
-        temp_v0 = M2C_FIELD(arg0, u16 *, 0x258) + 0x28;
-        M2C_FIELD(arg0, u16 *, 0x258) = temp_v0;
+        temp_v0 = M2C_FIELD(temp_s1, u16 *, 0) + 0x28;
+        M2C_FIELD(temp_s1, u16 *, 0) = temp_v0;
         if ((s16) temp_v0 >= 0xB5) {
-            M2C_FIELD(arg0, u16 *, 0x258) = 0xB4U;
+            M2C_FIELD(temp_s1, u16 *, 0) = 0xB4U;
         }
         if (M2C_FIELD(temp_s1, s16 *, 8) <= 0) {
             M2C_FIELD(temp_s1, s16 *, 8) = 5;
         }
     }
-    M2C_FIELD(temp_s1, s16 *, 6) = (s16) ((s16) M2C_FIELD(arg0, u16 *, 0x258) * 2);
+    M2C_FIELD(temp_s1, s16 *, 6) = (s16) ((s16) M2C_FIELD(temp_s1, u16 *, 0) * 2);
     M2C_FIELD(temp_s1, s8 *, 0xC) = 1;
 }
