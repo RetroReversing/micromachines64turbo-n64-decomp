@@ -29,8 +29,8 @@ extern u8 D_800BD09D[];
 void func_8023F75C_code_8022EED0(void) {
     M2C_UNK sp20;
 
+    M2C_FIELD(D_800BCFB4, s8 *, 0) = 0;
     func_80230080_code_8022EED0();
-    M2C_FIELD(D_800BCFB4, s8 *, 0) = 1;
     if (func_8023F690_code_8022EED0(0, &sp20) & 0xFF) {
         if ((M2C_FIELD(D_800BCFB4, u8 *, 1) == 0) && (*((u8 *)((s8 *)&D_800BC804 + (M2C_FIELD(D_800BCFB4, u8 *, -0xB) * 0x134))) != 0) && (func_800366F0(M2C_FIELD(D_800BCFB4, u8 *, -0xB)) >= 8)) {
             func_800572EC(D_800BCFB4 - 6, 0, 0xF, 0, 0xFF, 0x7F, 1);
