@@ -27,6 +27,7 @@ s32 func_80039D4C(s32 arg0) {
   u8 __repair_entry_sp10;
     u8 sp10;
   s32 __repair_entry_sp10_copy;
+    s32 ret = 0;
 
     D_800B2828 = 0;
 for (;;)
@@ -34,18 +35,19 @@ for (;;)
     func_80028C44(D_800B2824, &sp10, 1);
     if (sp10 == (arg0 & 0xFF)) {
         D_800B2828 = 1;
-        return 0;
+        goto done;
     }
     if (sp10 == 0x2F) {
         func_80039B90();
         continue;
     }
-    __repair_entry_sp10 = sp10;
-    do { __repair_entry_sp10_copy = __repair_entry_sp10;
- if (func_80039D2C(sp10) & 0xFF) {
-        return func_80039BEC(__repair_entry_sp10_copy);
-    } } while (0);
+    if (func_80039D2C(sp10) & 0xFF) {
+        ret = func_80039BEC(sp10);
+        goto done;
+    }
     continue;
 break;
 }
+done:
+    return ret;
 }
