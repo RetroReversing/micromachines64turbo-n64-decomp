@@ -2092,22 +2092,6 @@
   "score_after": 35
  },
  {
-  "function": "func_80028C44",
-  "text": "mm-h4 (Haiku): saved best 60. Stripping the if(0) goto and the loop_goto label keeps 60 (the do-while fences must stay: removing them gives 445). A goto-free rewrite of the loop (with the block_6 call in both exits) gives 895. Remaining 2 rows: target fills the first jal delay slot with the prologue store sw $s0,0x10($sp) (reorg); ours keeps it before the jal. Not fixed. Profiles in the judge: kmc -O2 comment only; not tried.",
-  "by": "manual-e42a5383357d4359",
-  "created_at": 1795700481.4541702,
-  "score_before": 60,
-  "score_after": 60
- },
- {
-  "function": "func_80028C44",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Stuck at 60: a prologue store in the jal delay slot, see note.",
-  "by": "manual-e42a5383357d4359",
-  "created_at": 1795700482.5838752,
-  "score_before": 60,
-  "score_after": 60
- },
- {
   "function": "func_80041D78",
   "text": "mm-h2 (Haiku): saved best 20 stays at 20. Four regalloc rows in block 0: the arg value (D_8009427C + 0xF) & ~0xF is in $a0 (ours) and $v0 (target), and the load is in $v0 in the target. explain_regs: pseudo 73 and the and-result 74 take $a0 by call-argument copy; pseudo 72 (the call result, 6 refs, priority 1.71) takes $v0 first. Tried (all 20 or worse): arg local (20, 20), two-step sum (40), fence (40). Profiles: gcc-2.7.2-kmc -mips2 -O1 (180), sn-n64-272-0001 -mips2 -O1 (20), sn-272-0001 -mips3 -O2 (1065), kmc -mips3 -O2 (1225), sn-n64-281 (180), gcc-2.8.1-pm (180). prove_chain --families all: no child under 20. Gap: a call-argument copy beats a block-local value to $v0 when the call result is live in $v0 (local-alloc priority order).",
   "by": "manual-f67c7d6d6802481a",
@@ -2468,22 +2452,6 @@
   "score_after": 60
  },
  {
-  "function": "func_80028C44",
-  "text": "mm-h5 (Haiku): best 60 stays. Clean rewrite (plain for(;;), return on temp==0, break on s1==0, F38 after) judged 445: the target keeps 0x8000 in $s6 and the sw $s0 after the jal. Tried cap local (875), loop-weight fence (60). Residual: prologue store placement and a hoisted 0x8000 constant.",
-  "by": "manual-a370fd3429824296",
-  "created_at": 1795706434.650583,
-  "score_before": 60,
-  "score_after": 60
- },
- {
-  "function": "func_80028C44",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best 60; residual prologue store order and hoisted 0x8000.",
-  "by": "manual-a370fd3429824296",
-  "created_at": 1795706435.236449,
-  "score_before": 60,
-  "score_after": 60
- },
- {
   "function": "func_800593C0",
   "text": "mm-h7 (Haiku): saved best 15 reproduced. Remaining: the two byte loads swap registers (target: s1 byte in $v0 at the loop test, s2 byte in $v1 at the xor; ours the reverse). Tried: (s32) cast on the s2 byte (15), a u8 local for the s2 byte (15), u8 temp_v0 (15), swapped comparison operands (20). Not matched; released for move-on.",
   "by": "manual-509a681c76054a12",
@@ -2568,14 +2536,6 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 60 (3c65c0e92b3cb6140401). Two reordered rows: the target schedules andi $s2,$s2,3 (the (~arg0 & 3) part) after move $s1,$a1, ours before it. Statement orders (4), temp_s2 as shift (180), split shift (60), byte copy as s32 (60): no change. Scheduler-order gap (sched.c), not a statement order. Moved on.",
   "by": "manual-51ac0ae1df544a07",
   "created_at": 1795707189.473236,
-  "score_before": 60,
-  "score_after": 60
- },
- {
-  "function": "func_80028C44",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 60 (a08fef985815944aaa27). Its goto/do-while scaffolding is the saved shape: a plain for-loop rewrite (same statements, break form) scores 520 (the target's loop test is a beqz to a separate block; the rewrite adds a phantom sw $s4 and branch targets). Left the scaffolded best; the register and order rows (reordered sw $s0, move $s2) need the loop's exact block layout. Moved on.",
-  "by": "manual-51ac0ae1df544a07",
-  "created_at": 1795707206.942237,
   "score_before": 60,
   "score_after": 60
  },
@@ -3307,5 +3267,61 @@
   "created_at": 1795809379.39787,
   "score_before": 25,
   "score_after": 25
+ },
+ {
+  "function": "func_80028C44",
+  "text": "mm-h4 (Haiku): saved best 60. Stripping the if(0) goto and the loop_goto label keeps 60 (the do-while fences must stay: removing them gives 445). A goto-free rewrite of the loop (with the block_6 call in both exits) gives 895. Remaining 2 rows: target fills the first jal delay slot with the prologue store sw $s0,0x10($sp) (reorg); ours keeps it before the jal. Not fixed. Profiles in the judge: kmc -O2 comment only; not tried.",
+  "by": "manual-e42a5383357d4359",
+  "created_at": 1795700481.4541702,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_80028C44",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stuck at 60: a prologue store in the jal delay slot, see note.",
+  "by": "manual-e42a5383357d4359",
+  "created_at": 1795700482.5838752,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_80028C44",
+  "text": "mm-h5 (Haiku): best 60 stays. Clean rewrite (plain for(;;), return on temp==0, break on s1==0, F38 after) judged 445: the target keeps 0x8000 in $s6 and the sw $s0 after the jal. Tried cap local (875), loop-weight fence (60). Residual: prologue store placement and a hoisted 0x8000 constant.",
+  "by": "manual-a370fd3429824296",
+  "created_at": 1795706434.650583,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_80028C44",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best 60; residual prologue store order and hoisted 0x8000.",
+  "by": "manual-a370fd3429824296",
+  "created_at": 1795706435.236449,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_80028C44",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 60 (a08fef985815944aaa27). Its goto/do-while scaffolding is the saved shape: a plain for-loop rewrite (same statements, break form) scores 520 (the target's loop test is a beqz to a separate block; the rewrite adds a phantom sw $s4 and branch targets). Left the scaffolded best; the register and order rows (reordered sw $s0, move $s2) need the loop's exact block layout. Moved on.",
+  "by": "manual-51ac0ae1df544a07",
+  "created_at": 1795707206.942237,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_80028C44",
+  "text": "Small-model attempt at func_80028C44: 3 tries.\n  best 445 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations -g\n  best 570 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 605 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nStuck at 60 (own profile, twin-marked): the saved C has a load-bearing loop-weight fence (removing it gives 445); a clean rewrite scores 445; hoisting 0x8000 into a local scores 680. Remaining diff: the s0 save sits before the first jal in ours, in the delay slot in the target.",
+  "by": "manual-0eb58104c0054408",
+  "created_at": 1795809486.196919,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_80028C44",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80028C44: 3 tries.\n  best 445 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations -g\n  best 570 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 605 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nStuck at 60 (own profile, twin-marked): the saved C has a load-bearing loop-weight fence (removing it gives 445); a clean rewrite scores 445; hoisting 0x8000 into a local scores 680. Remaining diff: the s0 save sits before the first jal in ours, in the delay slot in the target.",
+  "by": "manual-0eb58104c0054408",
+  "created_at": 1795809487.723043,
+  "score_before": 60,
+  "score_after": 60
  }
 ]

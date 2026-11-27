@@ -27,8 +27,8 @@ s32 func_80028C44(s32 arg0, s32 arg1, u32 arg2) {
 
     var_s3 = arg1;
     var_s1 = arg2;
-    /*__repair_loop_weight*/do { var_s2 = 0; } while (0);
     temp_s5 = func_80027F00();
+    var_s2 = 0;
     if (var_s1 != 0) {
 for (;;)
 {
@@ -62,3 +62,4 @@ block_6:
     }
     return var_s2;
 }
+
