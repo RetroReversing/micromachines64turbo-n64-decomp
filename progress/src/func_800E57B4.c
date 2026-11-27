@@ -16,6 +16,7 @@ M2C_UNK func_800E5598(s32, s32, u8 *);              /* extern */
 
 s32 func_800E57B4(void *arg0, u16 arg1, u8 *arg2) {
     u8 sp10;
+    u8 expect;
     s32 temp_v0_2;
     s32 var_s0;
     s32 var_s0_2;
@@ -25,12 +26,14 @@ s32 func_800E57B4(void *arg0, u16 arg1, u8 *arg2) {
     s32 var_s4;
     s32 var_v0;
     s32 var_v1;
+    s32 sep_var_v13;
     
     u8 *var_v0_2;
     void *temp_v0;
 
     var_s4 = 0;
     func_800E5598((M2C_FIELD(arg0, u8 *, 0) - 0x41) & 0xFF, (M2C_FIELD(arg0, u8 *, 1) - 0x4B) & 0xFF, &sp10);
+    expect = sp10;
     var_s1 = arg1 & 0xFFFF;
     var_s3 = 2;
     if (var_s1 > 0) {
@@ -55,16 +58,11 @@ s32 func_800E57B4(void *arg0, u16 arg1, u8 *arg2) {
             var_v1 = var_s1 < 8;
         } while (var_s1 > 0);
     }
-    var_s0 = 0;
-    var_s0_2 = 0;
-    temp_v0_2 = arg1 & 0xFFFF;
-    var_v0_2 = arg2; if (var_s0_2 < temp_v0_2) {
-        do {
-            var_s0 += *var_v0_2;
-            var_s0_2 += 1;
-            var_v0_2 = arg2 + var_s0_2;
-        } while (var_s0_2 < temp_v0_2);
+    var_v1 = 0;
+    for (var_s0 = 0; var_s0 < (arg1 & 0xFFFF); var_s0++) {
+        sep_var_v13 = (arg2[var_s0]) + var_v1; var_v1 = sep_var_v13;
     }
-    if ((var_s0 & 0xFF) != sp10) { var_v0 = 0; } else { var_v0 = arg1 & 0xFFFF; }
+    var_s0 = var_v1 & 0xFF;
+    if (var_s0 != expect) { var_v0 = 0; } else { var_v0 = arg1 & 0xFFFF; }
     return var_v0;
 }
