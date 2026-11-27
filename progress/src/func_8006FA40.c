@@ -11,7 +11,7 @@ inline static int inline_fn(void *arg0)
 
 void func_8006FA40(void *arg0)
 {
-  u8 *__base_D_801E5280;
+  char *base;
   s32 __index_D_801E5280;
   s32 temp_s2;
   s32 *var_v0;
@@ -23,8 +23,9 @@ void func_8006FA40(void *arg0)
   var_s0 = 0;
   if (var_s0 < D_80093274)
   {
-    temp_s4 = (temp_s2 << 5) + D_801E5280;
+    base = D_801E5280;
     temp_s5 = temp_s2 * 4;
+    temp_s4 = (temp_s2 << 5) + base;
     do
     {
       if (var_s0 != temp_s2)
@@ -32,8 +33,7 @@ void func_8006FA40(void *arg0)
         if (var_s0 < temp_s2)
         {
           __index_D_801E5280 = var_s0 << 5;
-          __base_D_801E5280 = D_801E5280;
-          var_v0 = temp_s5 + (__base_D_801E5280 + __index_D_801E5280);
+          var_v0 = (void *) (temp_s5 + (__index_D_801E5280 + ((s32) base)));
         }
         else
         {
