@@ -34,7 +34,7 @@ void *func_8006D8A8(s32 arg0, s16 arg1, s16 arg2) {
         M2C_FIELD(temp_v0, s8 *, 0x14) = 0x14;
         M2C_FIELD(temp_v0, s8 *, 0x15) = 0x14;
         M2C_FIELD(temp_v0, s8 *, 0x16) = 0x14;
-        M2C_FIELD(temp_v0, s8 *, 0x17) = 0xC8;
+        M2C_FIELD(temp_v0, u8 *, 0x17) = 0xC8;
         M2C_FIELD(temp_v0, u16 *, 0) = (u16) D_800C2F12;
         M2C_FIELD(temp_v0, u16 *, 2) = (u16) M2C_FIELD(&D_800C2F10, u16 *, 6);
         M2C_FIELD(temp_v0, u16 *, 4) = (u16) M2C_FIELD(&D_800C2F10, u16 *, 0xA);
