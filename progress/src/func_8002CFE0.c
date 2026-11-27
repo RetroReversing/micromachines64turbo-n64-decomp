@@ -30,8 +30,14 @@ extern M2C_UNK D_801454D8;
 void func_8002CFE0(void *arg0) {
     osWritebackDCacheAll();
     M2C_FIELD(arg0, s32 *, 0x40) = (s32) (M2C_FIELD(&D_800AD200, s32 *, 0) + 0x11310);
-    M2C_FIELD(arg0, s32 *, 0x44) = (s32) (((s32) ((M2C_FIELD(&D_800AD200, s32 *, -0x1C) - 0x11310) - M2C_FIELD(&D_800AD200, s32 *, 0)) >> 3) * 8);
-    D_800AA590 = (s32) ((M2C_FIELD(&D_800AD200, s32 *, -0x1C) - 0x11310) - M2C_FIELD(&D_800AD200, s32 *, 0)) >> 3;
+    {
+        s32 span = M2C_FIELD(&D_800AD200, s32 *, -0x1C) - 0x11310;
+        M2C_FIELD(arg0, s32 *, 0x44) = (s32) (((span - M2C_FIELD(&D_800AD200, s32 *, 0)) >> 3) * 8);
+    }
+    {
+        s32 span = M2C_FIELD(&D_800AD200, s32 *, -0x1C) - 0x11310;
+        D_800AA590 = (span - M2C_FIELD(&D_800AD200, s32 *, 0)) >> 3;
+    }
     M2C_FIELD(arg0, s32 *, 0x10) = 1;
     M2C_FIELD(arg0, s32 *, 0x14) = 6;
     M2C_FIELD(arg0, M2C_UNK **, 0x18) = &D_80071DE0;
