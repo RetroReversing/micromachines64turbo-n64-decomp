@@ -29,18 +29,24 @@ void func_800FE61C_code_800F784C(void) {
     u8 temp_v0;
 
     temp_v0 = M2C_FIELD(D_80096A0C, u8 *, 0x70);
-    switch (temp_v0) {
-    case 1:
+    switch (temp_v0 - 1) {
+    case 0:
         func_800FE45C_code_800F784C();
         break;
+    case 4:
+    case 5:
+    case 6:
+    case 7:
+    case 8:
+    case 9:
+        break;
+    case 1:
     case 2:
     case 3:
-    case 4:
-    case 11:
+    case 10:
         if (M2C_FIELD(D_80096A0C, u8 *, 0x71) == 0) {
             func_800FE524_code_800F784C();
         } else {
-        case 0:
         default:
             func_800FE328_code_800F784C();
         }
@@ -56,3 +62,4 @@ void func_800FE61C_code_800F784C(void) {
         func_800F8E94_code_800F784C();
     }
 }
+
