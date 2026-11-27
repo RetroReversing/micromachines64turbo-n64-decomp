@@ -42,7 +42,7 @@ void func_8006AC50(void) {
                 wide_sum = var_s4 + 0xF0;
                 (*(s8 *)((s8 *)var_s3 + 0x74)) = (s8) wide_sum;
                 *(D_800BE20C + temp_s1) = 0;
-                *(s32 *)((temp_s1 * 2) + D_800BE210) = 0x19;
+                *(s16 *)((temp_s1 * 2) + D_800BE210) = 0x19;
                 *(D_800BE208 + temp_s1) = 1;
                 *(s32 *)((temp_s1 * 4) + D_800BE220) = var_s3;
                 var_s4 += 1;
