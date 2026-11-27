@@ -22,19 +22,13 @@ extern char D_800958D0[];
 extern char D_80100454[];
 
 void func_800D89B8(void *arg0) {
-    s32 * __repair_hoisted;
-
     s16 sp10[3];
-    s32 sp18[2];
+    s32 sp18[3];
     s32 sp28;
     s32 temp_v0;
     u16 temp_v1;
+    void *rec;
 
-    do
-    {
-      __repair_hoisted = M2C_FIELD(arg0, s32 **, 0x4C);
-    }
-    while (0);
     if (M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x4C), s32 *, 0x14) >= 0) {
         temp_v1 = D_80100456 + M2C_FIELD(arg0, u16 *, 0x74);
         D_80100456 = temp_v1;
@@ -47,10 +41,11 @@ void func_800D89B8(void *arg0) {
         func_8004AD48(arg0 + 0x54);
         func_8004AD9C(D_800958D0);
         func_8004ADC0(sp10, sp18, &sp28);
-        do { M2C_FIELD(arg0, s16 *, 0x78) = (s16) ((s32) (sp18[0] + 0x96) >> 7); } while (0);
+        M2C_FIELD(arg0, s16 *, 0x78) = (s16) ((s32) (sp18[0] + 0x96) >> 7);
         M2C_FIELD(arg0, s16 *, 0x7A) = (s16) (sp18[1] >> 6);
+        rec = M2C_FIELD(arg0, void **, 0x4C);
         temp_v0 = (s32) (sp18[1] + sp18[0] + M2C_FIELD(arg0, s32 *, 8)) >> 9;
         M2C_FIELD(arg0, s32 *, 0x18) = temp_v0;
-        M2C_FIELD(__repair_hoisted, s16 *, 0xC) = (s16) temp_v0;
+        M2C_FIELD(rec, s16 *, 0xC) = (s16) temp_v0;
     }
 }
