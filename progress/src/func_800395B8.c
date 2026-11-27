@@ -30,7 +30,7 @@ int __repair_literal;
     }
     (*(s32 *)((s8 *)arg0 + 0x1EC)) = (s32) ((s32) (temp_v0 * arg1) / 4096);
     (*(s32 *)((s8 *)arg0 + 0x1DC)) = (s32) ((s32) ((*(u8 *)((s8 *)temp_a2 + 1)) * (temp = arg1 * 0x64)) / 4096);
-    (*(s32 *)((s8 *)arg0 + 0x1D0)) = (s32) ((s32) ((*(u8 *)((s8 *)temp_a2 + 2)) * (arg1 * 0xA)) / 4096);
+    (*(s32 *)((s8 *)arg0 + 0x1D0)) = (s32) ((s32) ((*(u8 *)((s8 *)temp_a2 + 2)) * (((arg1 << 2) + arg1) << 1)) / 4096);
 __repair_literal = 4;
 
     (*(s32 *)((s8 *)arg0 + 0x1D4)) = (s32) ((s32) ((*(u8 *)((s8 *)temp_a2 + 3)) * (arg1 * __repair_literal)) / 4096);
