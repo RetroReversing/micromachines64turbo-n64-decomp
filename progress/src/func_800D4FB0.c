@@ -35,8 +35,8 @@ s32 func_800D4FB0(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     if (((arg2 & 0xFF) != 0) && (M2C_FIELD(arg0, s32 *, 0x30) != 0)) {
         do { do { func_80051E08(arg0); } while (0); } while (0);
     } else {
-        do { do { M2C_FIELD(arg0, s32 *, 0) = (s32) ((s16) M2C_FIELD(arg0, s32 *, 0x30) + M2C_FIELD(arg0, s32 *, 0)); } while (0); } while (0);
-        do { do { M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s16 *, 0x30) + M2C_FIELD(arg0, s32 *, 4)); } while (0); } while (0);
+        do { do { M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s16 *, 0x30) + M2C_FIELD(arg0, s32 *, 0)); } while (0); } while (0);
+        do { do { M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s16 *, 0x32) + M2C_FIELD(arg0, s32 *, 4)); } while (0); } while (0);
     }
     do { do { M2C_FIELD(arg0, s32 *, 0x10) = (s32) ((s32) M2C_FIELD(arg0, s32 *, 0) >> 8); } while (0); } while (0);
     do { do { M2C_FIELD(arg0, s32 *, 0x14) = (s32) ((s32) M2C_FIELD(arg0, s32 *, 4) >> 8); } while (0); } while (0);
