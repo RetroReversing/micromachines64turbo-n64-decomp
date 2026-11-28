@@ -29,7 +29,7 @@ s32 func_8023EB80_code_8022EED0(void) {
     if (!(func_800570B8(*__base_D_800BCFAD) & 0xFF)) {
         return 1;
     }
-    func_8022489C_code_80222D60((M2C_FIELD(D_80096A0C, u8 *, 0x84) * 0x38) + (__base_D_800BCFAD - 0xDD5), func_80057108(*__base_D_800BCFAD), 0);
+    func_8022489C_code_80222D60((M2C_FIELD(D_80096A0C, u8 *, 0x84) * 0x38) + ((&D_800BCFAD) - 0xDD5), func_80057108(*__base_D_800BCFAD), 0);
     return 0;
 }
 

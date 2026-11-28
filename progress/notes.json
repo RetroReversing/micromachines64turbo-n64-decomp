@@ -2500,15 +2500,6 @@
   "score_after": 210
  },
  {
-  "function": "func_8023EB80_code_8022EED0",
-  "text": "Best 10 (saved): callees take the byte D_800BCFAD as argument (prototypes u8), fixed. Two register rows: the target forms base-0xDD5 in $v1 after the scaled product and adds it with addu a0,a0,v1; ours forms the offset in $a0 first (addiu a0,a0,-0xdd5; addu a0,a0,s0). Tried: pointer local for base-0xDD5 (265, 543), scaled-offset local (893), operand swaps (10), other profiles (630, 330, 1430). Blocker: operand staging of the address sum.",
-  "by": "manual-9a41b952bbe24484",
-  "created_at": 1795721684.69437,
-  "score_before": 957,
-  "score_after": 10,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:75aea896d63930773e5e56de2957912f04e14b6cc325e93c2ef7fabca0fcc74b"
- },
- {
   "function": "func_800E89D0",
   "text": "mm-h13 (Haiku): best stays 200. Target keeps one shared epilogue: the 0x800E89F0 arm ends with `j .L800E8A10` and the 0x800E8A04 arm falls into `.L800E8A10: jr $ra`. Every ours spelling duplicates `jr $ra` into the first arm (if/else assigning a result local, pointer-select then load, goto join, do-while fence before return): rows stay 1 opcode (j vs jr) with the best. Return type u8 adds andi 0xff per arm (s32 return drops it but loses the shared exit with char[] externs, lb instead of lbu; u8 arrays keep lbu but lose the shared exit). Profiles: gcc-2.8.1-pm-sn-as -O2 = 200, gcc-2.7.2-kmc = 1355, sn-n64-272-0001 -O2 = 1195. Left: compiler decision on return duplication under -O1 (jump.c); not a permuter family yet.",
   "by": "manual-508f5f027cd94548",
@@ -3517,5 +3508,46 @@
   "created_at": 1795825927.279798,
   "score_before": 1215,
   "score_after": 606
+ },
+ {
+  "function": "func_8023EB80_code_8022EED0",
+  "text": "Best 10 (saved): callees take the byte D_800BCFAD as argument (prototypes u8), fixed. Two register rows: the target forms base-0xDD5 in $v1 after the scaled product and adds it with addu a0,a0,v1; ours forms the offset in $a0 first (addiu a0,a0,-0xdd5; addu a0,a0,s0). Tried: pointer local for base-0xDD5 (265, 543), scaled-offset local (893), operand swaps (10), other profiles (630, 330, 1430). Blocker: operand staging of the address sum.",
+  "by": "manual-9a41b952bbe24484",
+  "created_at": 1795721684.69437,
+  "score_before": 957,
+  "score_after": 10,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:75aea896d63930773e5e56de2957912f04e14b6cc325e93c2ef7fabca0fcc74b"
+ },
+ {
+  "function": "func_8023EB80_code_8022EED0",
+  "text": "mm-h15 (Haiku): clean form with a u8 pointer local p = &D_800BCFAD (s0 kept, as the target) judged 70; the remaining rows are the s16 return conversion (sll 16 right after the call, sra 16 at the argument) and the 2 register rows. Saved 10 not beaten. Not submitted.",
+  "by": "manual-4254ab6099b04ce7",
+  "created_at": 1795724094.378484,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_8023EB80_code_8022EED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Clean form 70 vs saved 10. The s16 return conversion placement is unresolved.",
+  "by": "manual-4254ab6099b04ce7",
+  "created_at": 1795724096.358502,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_8023EB80_code_8022EED0",
+  "text": "Small-model attempt at func_8023EB80_code_8022EED0: 4 tries.\n  best 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 380 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 620 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNear miss: two rows left (the s16 return sll placed after the offset add instead of right after the jal). Tried base-minus-0xDD5 as a local (60, not saved: saved best 10 stays).",
+  "by": "manual-60773223cda84d05",
+  "created_at": 1795810607.9546618,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_8023EB80_code_8022EED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8023EB80_code_8022EED0: 4 tries.\n  best 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 380 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 620 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNear miss: two rows left (the s16 return sll placed after the offset add instead of right after the jal). Tried base-minus-0xDD5 as a local (60, not saved: saved best 10 stays).",
+  "by": "manual-60773223cda84d05",
+  "created_at": 1795810608.5709372,
+  "score_before": 10,
+  "score_after": 10
  }
 ]
