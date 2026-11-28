@@ -21,3 +21,7 @@ typedef int s32_bool;
 #define TRUE 1
 #define FALSE 0
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
+
+s32 func_80030AC0(s16, s32);
+
+typedef struct { s32 f[8]; } CopyStruct32x8;
