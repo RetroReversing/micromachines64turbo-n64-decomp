@@ -12,19 +12,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 func_80027FA0(s32);                              /* extern */
-s8 func_80028024(s32);                              /* extern */
+s32 func_80027FA0(s32 *);                           /* extern */
+s32 func_80028024(s32);                             /* extern */
 
 void func_80028064(s32 arg0, s8 *arg1, u32 arg2) {
     s32 temp_a0;
     s32 temp_a0_2;
     s32 var_s2;
-    s32 var_v0;
     s8 *var_s0;
     u32 var_s1;
-    u8 temp_v0;
-    void *temp_s0;
-    void *temp_s0_2;
+    u32 temp_v0;
 
     /* Flowgraph is not reducible, falling back to gotos-only mode. */
     var_s2 = arg0;
@@ -34,7 +31,6 @@ void func_80028064(s32 arg0, s8 *arg1, u32 arg2) {
         goto block_5;
     }
 loop_1:
-    var_v0 = var_s1 < 4U;
     if (!(var_s2 & 3)) {
         goto block_6;
     }
@@ -46,23 +42,22 @@ loop_1:
     if (var_s1 != 0) {
         goto loop_1;
     }
-    var_v0 = var_s1 < 4U;
     goto block_6;
 block_4:
-    temp_v0 = func_80027FA0(var_s2);
-    M2C_FIELD(var_s0, s8 *, 0) = (s8) (temp_v0 >> 0x18);
-    temp_s0 = var_s0 + 1;
-    M2C_FIELD(var_s0, s8 *, 1) = (s8) (temp_v0 >> 0x10);
-    temp_s0_2 = temp_s0 + 1;
-    M2C_FIELD(temp_s0, s8 *, 1) = (s8) (temp_v0 >> 8);
-    M2C_FIELD(temp_s0_2, u8 *, 1) = temp_v0;
-    var_s0 = temp_s0_2 + 1 + 1;
+    temp_v0 = (u32)func_80027FA0((s32 *)var_s2);
+    *var_s0 = (s8)(temp_v0 >> 24);
+    var_s0 += 1;
+    *var_s0 = (s8)(temp_v0 >> 16);
+    var_s0 += 1;
+    *var_s0 = (s8)(temp_v0 >> 8);
+    var_s0 += 1;
+    *var_s0 = (s8)temp_v0;
+    var_s0 += 1;
     do { var_s2 += 4; } while (0);
     do { var_s1 -= 4; } while (0);
 block_5:
-    var_v0 = var_s1 < 4U;
 block_6:
-    if (var_v0 == 0) {
+    if (var_s1 >= 4) {
         goto block_4;
     }
     if (var_s1 == 0) {
