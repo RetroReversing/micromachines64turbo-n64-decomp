@@ -12,23 +12,23 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004D03C(); /* extern */
-extern M2C_UNK D_800266C0;
-extern M2C_UNK D_800266CC;
-extern M2C_UNK D_800266E0;
+s32 func_8004D03C(); /* extern */
+extern s32 D_800266C0;
+extern s32 D_800266CC;
+extern s32 D_800266E0;
 extern u8 D_800B25D1;
 extern u8 D_800B2680;
 
 void func_80038198(void) {
-    M2C_UNK *var_a0;
 
     if (D_800B2680 != 0) {
         func_8004D03C(&D_800266C0, 0x14, 0x6E, 0, 0, 0, 0, 0, 0, 0);
     }
-    if (!(D_800B25D1 & 1)) {
-        var_a0 = &D_800266E0;
-    } else {
-        var_a0 = &D_800266CC;
+    {
+        if (D_800B25D1 & 1) {
+            func_8004D03C(&D_800266CC, 0x14, 0x5A, 0, 0, 0, 0, 0, 0, 0);
+        } else {
+            func_8004D03C(&D_800266E0, 0x14, 0x5A, 0, 0, 0, 0, 0, 0, 0);
+        }
     }
-    func_8004D03C(var_a0, 0x14, 0x5A, 0);
 }
