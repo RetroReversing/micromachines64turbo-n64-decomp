@@ -1,4 +1,4 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,18 +16,18 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80029AA0(f32, s32, void *);            /* extern */
+void func_80029AA0(f32, void *, void *); /* matched callee */
 f32 func_80029AEC();                                /* extern */
 
-void func_80029B4C(s32 arg0, void *arg1) {
-    f32 temp_f0;
+void func_80029B4C(void *arg0, void *arg1) {
+    f32 temp_fv0;
 
-    temp_f0 = func_80029AEC();
-    if ((f64) temp_f0 == GLUE_F64(0.0, 0U)) {
+    temp_fv0 = func_80029AEC();
+    if ((f64) temp_fv0 == 0.0) {
         M2C_FIELD(arg1, s32 *, 0) = 0;
         M2C_FIELD(arg1, s32 *, 4) = 0;
         M2C_FIELD(arg1, s32 *, 8) = 0;
         return;
     }
-    func_80029AA0(temp_f0, arg0, arg1);
+    func_80029AA0(temp_fv0, arg0, arg1);
 }
