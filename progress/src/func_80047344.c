@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80202898;
+extern s32 D_80202898;
 
 s32 func_80047344(s32 arg0) {
-    return (s32) ((-((arg0 - (s32) &D_80202898) * 0x30C30C30C000))) >> 0x10;
+    return (s32) ((((arg0 - (s32) &D_80202898) * -0xc30c30c3) << 14)) >> 0x10;
 }
