@@ -21,7 +21,7 @@ void func_802345E8_code_8022EED0(void *arg0) {
     s32 temp_v0;
 
     temp_v0 = D_80246150 * 0x14;
-    M2C_FIELD(arg0, f32 *, 0) = *(f32 *)(D_802468C0 + temp_v0);
-    M2C_FIELD(arg0, f32 *, 4) = *(f32 *)(D_802468C2 + temp_v0);
-    M2C_FIELD(arg0, f32 *, 8) = *(f32 *)(D_802468C4 + temp_v0);
+    M2C_FIELD(arg0, f32 *, 0) = *(s16 *)(D_802468C0 + temp_v0);
+    M2C_FIELD(arg0, f32 *, 4) = *(s16 *)(D_802468C2 + temp_v0);
+    M2C_FIELD(arg0, f32 *, 8) = *(s16 *)(D_802468C4 + temp_v0);
 }
