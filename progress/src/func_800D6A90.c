@@ -22,8 +22,7 @@ void func_800D6A90(void *arg0)
   }
   if (func_800D4FB0(arg0, sp10, 1, 1) & 0xFF)
   {
-    volatile int sp24;
-    *((s32 *) (((char *) (*((s32 **) (((char *) arg0) + 0x58)))) + 0x68)) = sp24;
+    *((s32 *) (((char *) (*((s32 **) (((char *) arg0) + 0x58)))) + 0x68)) = *((s32 *) (sp10 + 0x14));
   }
   if ((*((u16 *) (((char *) arg0) + 0x5E))) != 0)
   {
@@ -36,8 +35,8 @@ void func_800D6A90(void *arg0)
         func_800603A8(*((s16 *) (((char *) arg0) + 0x12)), *((s16 *) (((char *) arg0) + 0x16)), *((s16 *) (((char *) arg0) + 0x1A)), 1);
         func_8002FCDC(0x28, 0, 0x5A, arg0 + 0x10);
       }
-      *((s8 *) (((char *) (*((s32 **) (((char *) arg0) + 0x58)))) + 0x6E)) = 1;
       func_800D69B0(arg0);
+      *((s8 *) (((char *) (*((s32 **) (((char *) arg0) + 0x58)))) + 0x6E)) = 1;
       func_8002FCDC(0x30, -0xC, 0x50, arg0 + 0x10);
       return;
     }
