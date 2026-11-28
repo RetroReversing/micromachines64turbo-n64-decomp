@@ -1,5 +1,5 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
-typedef struct { u16 f0; u8 pad[34]; } Slot_80096574;
+typedef struct { u8 f0; u8 pad[35]; } Slot_80096574;
 extern Slot_80096574 D_80096574[];
 extern u8 D_800969F4;
 
