@@ -37,6 +37,7 @@ s32 func_800F5C2C_code_800F4F08(s32 arg0) {
     case 6:                                         /* switch 1 */
         switch (temp_v1) {                          /* switch 2; irregular */
 case 1: var_a0 = 0x1E;
+            break;
         case 2:                                     /* switch 2 */
             var_a0 = 0xF;
             break;
