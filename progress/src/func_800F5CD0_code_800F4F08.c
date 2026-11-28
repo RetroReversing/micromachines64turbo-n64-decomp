@@ -1,8 +1,14 @@
 s32 func_8002FCDC(s32, s32, s32, s32);
 extern u8 D_8009328E;
 extern void *D_80096A0C;
+inline static char *inline_fn(char *arg0, int arg1)
+{
+  return arg0 + ((s32) ((*((u8 *) (((s8 *) (D_80096A0C + arg1)) + 0x298A))) * 0x510));
+}
+
 void func_800F5CD0_code_800F4F08(s32 arg0, s32 arg1, s32 arg2)
 {
+  int __repair_literal;
   void *p80096A0C;
   void *p80096A0C_1;
   void *p80096A0C_2;
@@ -25,17 +31,21 @@ void func_800F5CD0_code_800F4F08(s32 arg0, s32 arg1, s32 arg2)
     switch (temp_v0)
     {
       case 4:
-        temp_a0 = (void *)(D_80096A0C); temp_a0 = (void *)((char *)temp_a0 + (s32)(((*((u8 *) (((s8 *) (D_80096A0C + (arg0 * 0x10))) + 0x298A))) * 0x510)));
+        temp_a0 = (void *) D_80096A0C;
+        temp_a0 = (void *) (((char *) temp_a0) + ((s32) ((*((u8 *) (((s8 *) (D_80096A0C + (arg0 * 0x10))) + 0x298A))) * 0x510)));
         *((u16 *) (((s8 *) temp_a0) + 0x416)) = (u16) ((*((u16 *) (((s8 *) temp_a0) + 0x416))) + arg1);
         break;
 
       case 6:
-        temp_a0 = D_80096A0C + ((*((u8 *) (((s8 *) (D_80096A0C + (arg0 * 0x10))) + 0x298A))) * 0x510);
+        temp_a0 = (void *) D_80096A0C;
+        __repair_literal = 0x10;
+        temp_a0 = (void *) (((char *) temp_a0) + ((s32) ((*((u8 *) (((s8 *) (D_80096A0C + (arg0 * __repair_literal))) + 0x298A))) * 0x510)));
         *((u16 *) (((s8 *) temp_a0) + 0x416)) = (u16) ((*((u16 *) (((s8 *) temp_a0) + 0x416))) + arg1);
         break;
 
       case 3:
-        temp_a0_2 = D_80096A0C + ((*((u8 *) (((s8 *) (D_80096A0C + (arg0 * 0x10))) + 0x298A))) * 0x510);
+        temp_a0_2 = (void *) D_80096A0C;
+        temp_a0_2 = (void *) (((char *) temp_a0_2) + ((s32) ((*((u8 *) (((s8 *) (D_80096A0C + (arg0 * 0x10))) + 0x298A))) * 0x510)));
         *((u16 *) (((s8 *) temp_a0_2) + 0x418)) = (u16) ((*((u16 *) (((s8 *) temp_a0_2) + 0x418))) + arg1);
         break;
 
@@ -45,7 +55,8 @@ void func_800F5CD0_code_800F4F08(s32 arg0, s32 arg1, s32 arg2)
         break;
 
       case 9:
-        temp_a0_2 = D_80096A0C + ((*((u8 *) (((s8 *) (D_80096A0C + (arg0 * 0x10))) + 0x298A))) * 0x510);
+        temp_a0_2 = (void *) D_80096A0C;
+        temp_a0_2 = (void *) inline_fn((char *) temp_a0_2, arg0 * 0x10);
         *((u16 *) (((s8 *) temp_a0_2) + 0x418)) = (u16) ((*((u16 *) (((s8 *) temp_a0_2) + 0x418))) + arg1);
         break;
 
