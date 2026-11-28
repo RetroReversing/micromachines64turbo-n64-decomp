@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern char D_80093CC4[];
 extern char D_80094CC4[];
 
@@ -24,7 +23,7 @@ int func_800495C0(s32 arg0) {
 var_v0 = 0x800;
 block_7:
     temp2 = -(s32) *(u16 *)(D_80094CC4 + ((var_v0 - temp_a0) * 2));
-    return (u16) temp2;
+    return temp2;
 repair_exit:
     __base_D_80093CC4 = D_80093CC4;
             return *(u16 *)(__base_D_80093CC4 + (temp_a0 * 2));
