@@ -32,8 +32,7 @@ void func_800D405C(u32 arg0)
     var_a0 = func_800302A4(D_800936DA, 0x38, 0, 0, sp18);
 
       var_a1 = 0x1E00;
-      join_arg = var_a0;
-      block_10:
+      join_arg = var_a0; 
     func_800D3FE8(join_arg, var_a1, sp18);
 
 
@@ -136,12 +135,19 @@ void func_800D405C(u32 arg0)
 
     case 0x21:
       sp18[0] = 0xFA8;
-      do { sp18[1] = 0xFD2;
+      loop_goto_2:
+      {
+ sp18[1] = 0xFD2;
       sp18[2] = 0;
       func_800D3FE8(func_800302A4(D_800936DA, 0x38, 0, 0, sp18), 0x1E00, sp18);
       sp18[0] = 0xD2C;
       sp18[1] = 0x1EBA;
-      sp18[2] = -0x118; } while (0);
+      sp18[2] = -0x118;
+      }
+      if (0)
+      {
+          goto loop_goto_2;
+      }
       loop_goto_1:
       {
       func_800D3FE8(func_800302A4(D_800936DA, 0x3B, 0, 0, sp18), 0x2300, sp18);
@@ -155,7 +161,7 @@ void func_800D405C(u32 arg0)
       sp18[2] = -0x18F;
       var_a0 = func_800302A4(D_800936DA, 0x20, 0, 0, sp18);
       join_arg = var_a0; var_a1 = 0x2300;
-      goto block_10;
+      func_800D3FE8(join_arg, var_a1, sp18); return;
 
     case 0x22:
       sp18[0] = 0xD23;
@@ -168,7 +174,7 @@ void func_800D405C(u32 arg0)
       var_a0 = func_800302A4(D_800936DA, 0x20, 0, 0, sp18);
       var_a1 = 0x2300;
       join_arg = var_a0;
-      goto block_10;
+      func_800D3FE8(join_arg, var_a1, sp18); return;
 
     case 0x23:
       sp18[0] = 0xAB4;
@@ -181,7 +187,7 @@ void func_800D405C(u32 arg0)
       var_a0 = func_800302A4(D_800936DA, 0x38, 0, 0, sp18);
       var_a1 = 0x1E00;
       join_arg = var_a0;
-      goto block_10;
+      func_800D3FE8(join_arg, var_a1, sp18); return;
 
   }
 
