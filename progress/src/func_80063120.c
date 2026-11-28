@@ -63,12 +63,12 @@ void func_80063120(void *arg0) {
     } else {
         var_a2 = 0;
     }
-    if (var_a2 & (M2C_FIELD(arg0, u8 *, 0x19) == 0)) {
+    if (var_a2 > 0 & (M2C_FIELD(arg0, u8 *, 0x19) == 0)) {
         var_a1 += 0x15;
     } else {
         var_a2 = 0;
     }
-    if (var_a2 & (M2C_FIELD(arg0, u8 *, 0x1A) == 0)) {
+    if (var_a2 > 0 & (M2C_FIELD(arg0, u8 *, 0x1A) == 0)) {
         var_a1 += 0xE;
     }
     func_800617F0(&D_205C730, var_a1, 0x57, 0x30, 9);
