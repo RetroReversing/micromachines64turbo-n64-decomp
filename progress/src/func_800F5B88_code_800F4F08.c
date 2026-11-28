@@ -35,6 +35,7 @@ s32 func_800F5B88_code_800F4F08(s32 arg0)
     {
       case 1:
         var_a0 = 0x1E;
+        break;
 
       case 2:
         var_a0 = 0xF;
@@ -64,4 +65,3 @@ s32 func_800F5B88_code_800F4F08(s32 arg0)
 
   return var_a0;
 }
-
