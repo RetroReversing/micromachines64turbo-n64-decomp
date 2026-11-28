@@ -20,18 +20,18 @@ void func_80063270(void *arg0, s32 arg1, s16 arg2) {
 
     var_a3 = 1;
     var_v1 = -0xD;
-    if (M2C_FIELD(arg0, u8 *, 0x18) == 0) {
+    if ((*(u8 *)((s8 *)arg0 + 0x18)) == 0) {
         var_v1 = 1;
     } else {
         var_a3 = 0;
     }
-    if (var_a3 & (M2C_FIELD(arg0, u8 *, 0x19) == 0)) {
+    if (var_a3 > 0 & ((*(u8 *)((s8 *)arg0 + 0x19)) == 0)) {
         var_v1 += 0x15;
     } else {
         var_a3 = 0;
     }
-    if (var_a3 & (M2C_FIELD(arg0, u8 *, 0x1A) == 0)) {
+    do { if (var_a3 > 0 & ((*(u8 *)((s8 *)arg0 + 0x1A)) == 0)) {
         var_v1 += 0xE;
-    }
+    } } while (0);
     func_80062B8C(arg0, (s16) (arg1 - var_v1), arg2, var_a3);
 }
