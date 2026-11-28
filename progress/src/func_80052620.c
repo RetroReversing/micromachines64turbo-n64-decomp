@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 extern s32 D_80093264;
 extern s32 D_80093270;
 extern s32 D_80093278;
@@ -26,9 +25,19 @@ void func_80052620(void) {
     D_800B8560 = 0;
     D_800B8564 = -1;
     var_a0 = 0xC;
-    if ((D_80093278 == 0x18) || ((D_80093278 >= 0x19) && (D_80093278 == 0x23))) {
-        var_a0 = 0xC / 2;
+    if (D_80093278 == 0x18) {
+        goto half;
     }
+    if (D_80093278 < 0x19) {
+        goto skip;
+    }
+    if (D_80093278 != 0x23) {
+        goto skip;
+    }
+half:
+    var_a0 = var_a0 / 2;
+skip:
+    ;
     if ((D_80093264 == 1) && (D_80093270 >= 4)) {
         D_800B8570 = (s32) (var_a0 * 3) / (s32) D_80093270;
         return;
