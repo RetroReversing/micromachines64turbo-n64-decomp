@@ -22,8 +22,8 @@ void func_8002FBA4(void) {
     s32 var_a0;
     s32 var_s0;
 
-    var_s0 = 0;
-    var_a0 = 0 << 0x10;
+    do { var_s0 = 0; } while (0);
+    var_a0 = var_s0 << 0x10;
     do {
         func_80030A40(var_a0 >> 0x10);
         var_s0 += 1;
