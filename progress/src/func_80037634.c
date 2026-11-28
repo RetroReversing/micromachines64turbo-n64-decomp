@@ -38,28 +38,17 @@ extern u8 D_80093B89;
 extern s8 D_80093B8A;
 
 void func_80037634(void) {
-    s32 *__base_D_8002602C;
-    s32 var_v0;
-    s32 var_v0_2;
 
     func_8004C9D8(1, 0, 0, 0, 0, 1, 0);
     D_80093B88 += D_80093B8A;
-    var_v0 = D_80093B88;
-    if ((u32) (var_v0 & 0xFFFF) >= 0x100U) {
-        var_v0 = 0xFF;
-    }
-    D_80093B88 = var_v0;
-    var_v0_2 = D_80093B88;
-    if ((u32) (var_v0_2 & 0xFFFF) < 0x80U) {
-        var_v0_2 = 0x80;
-    }
-    D_80093B88 = var_v0_2;
+    D_80093B88 = ((u32) (D_80093B88 & 0xFFFF) < 0x100U) ? D_80093B88 : 0xFF;
+    D_80093B88 = ((u32) (D_80093B88 & 0xFFFF) >= 0x80U) ? D_80093B88 : 0x80;
     if (D_80093B88 == 0xFF) {
         D_80093B8A = -0xA;
     } else if (D_80093B88 == 0x80) {
         D_80093B8A = 0xA;
     }
-    func_8004CA54(0xFFU, 0xFFU, 0x5AU);
+    func_8004CA54(0xFFU, 0xFFU, 0x5AU, 0xFF);
     func_8004D03C(D_80026654, 0x5A, 0xF, 0, 0, 0, 0, 0, 0, 0);
     func_8004D03C(D_80026668, 0x25, 0x1E, 0, 0, 0, D_80093B74 + 1, 0, 0, 0);
     func_8004D03C(D_800265B0, 0x32, 0x4B, 0, 0, 0, 0, 0, 0, 0);
@@ -82,20 +71,19 @@ void func_80037634(void) {
         }
         return;
     }
-    if (D_80093B6A != 0) {
-        func_8004CA54(0U, 0xA0U, 0xDDU, 0xFF);
-        if (D_80093B6C != 0) {
-            func_8004D03C(D_80026610, 0x69, 0x7D, 0, 0, 0, 0, 0, 0, 0);
-        } else {
-            func_8004D03C(D_800265FC, 0x55, 0x7D, 0, 0, 0, 0, 0, 0, 0);
-        }
-        func_8004CA54(0x40U, 0xAAU, 0x19U, 0xFF);
-        func_8004D03C(__base_D_8002602C, 0x3D, 0xAA, 0, 0, 0, 0, 0, 0, 0);
-    } else {
+    if (D_80093B6A == 0) {
         func_8004CA54(0U, 0xA0U, 0xDDU, 0xFF);
         func_8004D03C(D_80026698, 0x2D, 0x91, 0, 0, 0, 0, 0, 0, 0);
         func_8004CA54(0x40U, 0xAAU, 0x19U, 0xFF);
-        __base_D_8002602C = D_8002602C;
-        func_8004D03C(__base_D_8002602C, 0x3D, 0xB4, 0, 0, 0, 0, 0, 0, 0);
+        func_8004D03C(((s32 *) D_8002602C), 0x3D, 0xB4, 0, 0, 0, 0, 0, 0, 0);
+    } else {
+        func_8004CA54(0U, 0xA0U, 0xDDU, 0xFF);
+        if (D_80093B6C == 0) {
+            func_8004D03C(D_800265FC, 0x55, 0x7D, 0, 0, 0, 0, 0, 0, 0);
+        } else {
+            func_8004D03C(D_80026610, 0x69, 0x7D, 0, 0, 0, 0, 0, 0, 0);
+        }
+        func_8004CA54(0x40U, 0xAAU, 0x19U, 0xFF);
+        func_8004D03C(((s32 *) D_8002602C), 0x3D, 0xAA, 0, 0, 0, 0, 0, 0, 0);
     }
 }
