@@ -20,11 +20,11 @@ extern M2C_UNK D_8009B5E0;
 
 void func_8002AA1C(void *arg0, void *arg1, void *arg2, void *arg3) {
     s32 temp_s0;
-    s16 temp_s1;
+    s32 temp_s1;
     s32 temp_s2;
-    s16 temp_s3;
-    s16 temp_s4;
-    s16 temp_v0;
+    s32 temp_s3;
+    s32 temp_s4;
+    s32 temp_v0;
     s32 temp_a2;
     s32 temp_lo_1;
     s32 temp_lo_2_;
@@ -80,8 +80,7 @@ void func_8002AA1C(void *arg0, void *arg1, void *arg2, void *arg3) {
         M2C_FIELD(&D_8009B5B0, s32 *, 0x28) = 0x10000;
     }
     if (arg2 != NULL) {
-        temp_lo_2_ = M2C_FIELD(arg2, s16 *, 0) * M2C_FIELD(&D_8009B5B0, s32 *, 0);
-        M2C_FIELD(&D_8009B5B0, s32 *, 0) = temp_lo_2_;
+        M2C_FIELD(&D_8009B5B0, s32 *, 0) = (temp_lo_2_ = M2C_FIELD(arg2, s16 *, 0) * M2C_FIELD(&D_8009B5B0, s32 *, 0));
         temp_lo_2 = M2C_FIELD(arg2, s16 *, 0) * M2C_FIELD(&D_8009B5B0, s32 *, 4);
         M2C_FIELD(&D_8009B5B0, s32 *, 4) = temp_lo_2;
         temp_lo_3 = M2C_FIELD(arg2, s16 *, 0) * M2C_FIELD(&D_8009B5B0, s32 *, 8);
