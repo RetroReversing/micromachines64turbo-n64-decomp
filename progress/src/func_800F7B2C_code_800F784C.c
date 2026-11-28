@@ -17,22 +17,28 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_800E89D0(u8);                              /* extern */
-M2C_UNK func_800F784C_code_800F784C(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+s32 func_800F784C_code_800F784C(s32, s32, s32); /* extern */
 extern void *D_80096A0C;
 
 void func_800F7B2C_code_800F784C(void) {
-    M2C_UNK var_a0;
     u8 temp_s0;
     u8 temp_v0;
 
-    temp_s0 = M2C_FIELD(D_80096A0C, u8 *, 0x2951);
-    var_a0 = 6;
-    if ((s32) temp_s0 >= (func_800E89D0(M2C_FIELD(D_80096A0C, u8 *, 0x2950)) - 1)) {
-        temp_v0 = M2C_FIELD(D_80096A0C, u8 *, 0x70);
-        var_a0 = 5;
-        if (((temp_v0 == 6) | (temp_v0 == 4)) == 0) {
-            var_a0 = 6;
+    temp_s0 = (*(u8 *)((s8 *)D_80096A0C + 0x2951));
+    if ((s32) temp_s0 >= (func_800E89D0((*(u8 *)((s8 *)D_80096A0C + 0x2950))) - 1))
+    {
+        temp_v0 = (*(u8 *)((s8 *)D_80096A0C + 0x70));
+        if (((temp_v0 == 6) | (temp_v0 == 4)) != 0)
+        {
+          func_800F784C_code_800F784C(5, 1, 1);
+        }
+        else
+        {
+            func_800F784C_code_800F784C(6, 1, 1);
         }
     }
-    func_800F784C_code_800F784C(var_a0, 1, 1);
+    else
+    {
+      func_800F784C_code_800F784C(6, 1, 1);
+    }
 }
