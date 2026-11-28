@@ -25,18 +25,21 @@ void func_800E4640(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
         func_800E4974(arg1, arg2, arg3, D_80125358, D_80125350);
         return;
     }
-    if (D_80100669 == 0) {
-        M2C_FIELD(arg0, s32 *, 0x38) = arg1;
+    do { if (D_80100669 == 0) {
+        goto repair_exit;
+    } } while (0);
+    func_800E46DC();
+    return;
+repair_exit:
+    M2C_FIELD(arg0, s32 *, 0x38) = arg1;
         M2C_FIELD(arg0, s32 *, 0x3C) = arg2;
         M2C_FIELD(arg0, s32 *, 0x40) = arg3;
         M2C_FIELD(arg0, s32 *, 0x18) = arg1;
         M2C_FIELD(arg0, s32 *, 0x1C) = arg2;
-        if (D_8010066B == 0) {
-            M2C_FIELD(arg0, s32 *, 0x20) = arg3;
+        if (D_8010066B != 0) {
+            M2C_FIELD(arg0, s32 *, 0x20) = 0;
             return;
-        }
-        M2C_FIELD(arg0, s32 *, 0x20) = 0;
-        return;
+    } else {
+            M2C_FIELD(arg0, s32 *, 0x20) = arg3;
     }
-    func_800E46DC();
 }
