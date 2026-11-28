@@ -51,8 +51,7 @@ block_6:
         }
         temp3 = ~var_a3;
         temp2 = (u32) temp3 >> 0x1F;
-        temp_a0 = arg2 & 0xFF;
-        if (temp2 & ((u32) (var_t3 & 0xFF) < temp_a0)) {
+        if (temp2 & ((u32) (var_t3 & 0xFF) < (temp_a0 = arg2 & 0xFF))) {
             do {
                 __index_D_80095C3C = (s32) (var_a3 << 0x18) >> 0x16;
                 __base_D_80095C3C = D_80095C3C;

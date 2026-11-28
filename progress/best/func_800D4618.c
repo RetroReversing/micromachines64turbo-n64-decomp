@@ -18,45 +18,47 @@ extern char D_80109140[];
 extern char D_80109B20[];
 extern s16 D_80109B22;
 
-void func_800D4618(s32 arg0, s16 arg1) {
-  s32 sentinel_const0 = 1;
+void func_800D4618(s32 arg0, s32 arg1) {
     s16 *temp_a1;
     s16 *var_v0_2;
     s32 temp_a0;
-    s16 var_v0;
+    s32 var_v0;
     s32 temp_v1;
     s32 var_a0;
     s32 var_v0_3;
     s32 var_v1;
     s32 temp;
     s32 *temp2;
+  
 
     var_v0 = arg1;
     temp = arg0 * 2;
     var_v1 = temp;
-loop_1:
-    temp_a1 = var_v1 + D_80109140;
-    temp2 = (s32 *)(var_v1 + D_80109B20);
-    *((*temp_a1 * 2) + D_80109B20) = *temp2 + *(s32 *)((var_v0 * 2) + D_80109B20);
-    temp_a0 = *temp_a1;
-    if (temp_a0 != sentinel_const0) {
-        temp_v1 = *(s32 *)((temp_a0 * 2) + D_80109140) * 2;
-        if (*(s32 *)(temp_v1 + D_80108760) == temp_a0) {
-          s16 var_v0_1;
-          s16 *var_v0_2_1;
-            var_v0_2_1 = temp_v1 + D_80108C50;
-          var_v0_1 = *var_v0_2_1;
-        } else {
-          s16 var_v0_2_;
-          s16 *var_v0_2_2;
-            var_v0_2_2 = (*(s32 *)((temp_a0 * 2) + D_80109140) * 2) + D_80108760;
-          var_v0_2_ = *var_v0_2_2;
+    for (;;) {
+        do { do { temp_a1 = var_v1 + (D_80108760 + 0x9e0); } while (0); } while (0);
+        *(u16 *)((*temp_a1 * 2) + D_80109B20) = *(temp2 = (s32 *)(var_v1 + D_80109B20)) + *(u16 *)((((s16) var_v0) * 2) + D_80109B20);
+        temp_a0 = *temp_a1;
+        if (temp_a0 != 1) {
+            (void)&temp_v1;
+            do { temp_v1 = *(s16 *)((temp_a0 * 2) + (D_80108760 + 0x9e0)) * 2;
+            if (*(s16 *)(temp_v1 + D_80108760) == temp_a0) {
+
+              s16 *var_v0_2_1;
+                var_v0_2_1 = temp_v1 + (D_80108760 + 0x4f0);
+              var_v0 = *var_v0_2_1;
+            } else {
+              s16 var_v0_2_;
+              s16 *var_v0_2_2;
+                var_v0_2_2 = (*(s16 *)((temp_a0 * 2) + (D_80108760 + 0x9e0)) * 2) + D_80108760;
+              var_v0_2_ = *var_v0_2_2;
+            }
+
+            var_v1 = (*temp_a1) * 2; } while (0);
+            if (temp_a0 != 1) {
+                continue;
+            }
         }
-        
-        var_v1 = temp_a0 * 2;
-        if (temp_a0 != sentinel_const0) {
-            goto loop_1;
-        }
+        break;
     }
     if (D_80109B22 == 0x7D0) {
         var_a0 = 1;

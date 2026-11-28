@@ -130,26 +130,32 @@ void func_8005AE60(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   temp_a3 = *__base_D_800AD1E4;
   *__base_D_800AD1E4 = temp_a3 + 8;
   temp_v0_5 = arg0 + 0x20;
-  temp_v0_6 = arg1 + 0x20;
-  *((s32 *) (((char *) temp_a3) + 0)) = (s32) ((0xE4000000 | ((((temp_v0_5 * 4) & (((s32) (~((s16) (temp_v0_5 * 4)))) >> 0x1F)) & 0xFFF) << 0xC)) | (((temp_v0_6 * 4) & (((s32) (~((s16) (temp_v0_6 * 4)))) >> 0x1F)) & 0xFFF));
+  ;
+  *((s32 *) (((char *) temp_a3) + 0)) = (s32) ((0xE4000000 | ((((temp_v0_5 * 4) & (((s32) (~((s16) (temp_v0_5 * 4)))) >> 0x1F)) & 0xFFF) << 0xC)) | ((((arg1 + 0x20) * 4) & (((s32) (~((s16) ((arg1 + 0x20) * 4)))) >> 0x1F)) & 0xFFF));
   temp_a0 = arg0 * 4;
-  *((s32 *) (((char *) temp_a3) + 4)) = (s32) (((((arg0 * 4) & (((s32) (~temp_a0)) >> 0x1F)) & 0xFFF) << 0xC) | (((arg1 * 4) & (((s32) (~((s16) (arg1 * 4)))) >> 0x1F)) & 0xFFF));
-  temp_v1_19 = *__base_D_800AD1E4;
-  *__base_D_800AD1E4 = temp_v1_19 + 8;
-  *((s32 *) (((char *) temp_v1_19) + 0)) = 0xB4000000;
-  if (temp_a0 < 0)
+  do
   {
-    temp_v0_6 = temp_a0 * 8;
-    var_a0 = ((-(temp_v0_6 < 1)) & temp_v0_6) * (-0x10000);
+    *((s32 *) (((char *) temp_a3) + 4)) = (s32) (((((arg0 * 4) & (((s32) (~temp_a0)) >> 0x1F)) & 0xFFF) << 0xC) | (((arg1 * 4) & (((s32) (~((s16) (arg1 * 4)))) >> 0x1F)) & 0xFFF));
+    temp_v1_19 = *__base_D_800AD1E4;
+    *__base_D_800AD1E4 = temp_v1_19 + 8;
+    *((s32 *) (((char *) temp_v1_19) + 0)) = 0xB4000000;
+    if (temp_a0 < 0)
+    {
+      temp_v0_6 = temp_a0 * 8;
+      var_a0 = (-(temp_v0_6 < 1)) & temp_v0_6;
+      var_a0 *= -0x10000;
+    }
+    else
+    {
+      var_a0 = 0;
+    }
+    *((s32 *) (((char *) temp_v1_19) + 4)) = var_a0;
   }
-  else
-  {
-    var_a0 = 0;
-  }
-  *((s32 *) (((char *) temp_v1_19) + 4)) = var_a0;
+  while (0);
   if (((s16) arg1) < 0)
   {
-    temp_v0_6 = ((s32) (arg1 << 0x12)) >> 0xD;
+    temp_v0_6 = arg1 << 0x12;
+    temp_v0_6 >>= 0xD;
     *((s32 *) (((char *) temp_v1_19) + 4)) = (s32) (((-((-((((s32) (arg1 << 0x12)) >> 0xD) < 1)) & (((s32) (arg1 << 0x12)) >> 0xD))) & 0xFFFF) | var_a0);
   }
   temp_v1_21 = *__base_D_800AD1E4;

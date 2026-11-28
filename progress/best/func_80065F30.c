@@ -38,7 +38,7 @@ __repair_addr = (char *)((s8 *)__base_D_800BD2B8 + 4);
     (*(s32 *)((s8 *)__base_D_800BD2D8 + 0)) = (s32) ((temp2 - D_800BD310) - temp_a1);
     temp = (s32 *)((s8 *)__base_D_800BD2D8 + 4);
     (*temp) = (s32) ((*(u32 *)((s8 *)__base_D_800BD2B8 + 4)) - D_800BD314);
-    func_80065AD8(__base_D_800BD2D8 - 8, temp_a1, D_800BD310, D_800BD314);
+    func_80065AD8((s32 *) ((s8 *) __base_D_800BD2D8 - 8), temp_a1, D_800BD310, D_800BD314);
     { s32 *__fence___base_D_800BD2B8; do { __fence___base_D_800BD2B8 = __base_D_800BD2B8; } while (0); D_800BD310 = (*(s32 *)((s8 *)__fence___base_D_800BD2B8 + 0)); }
     D_800BD314 = (*(u32 *)((s8 *)__base_D_800BD2B8 + 4));
     D_800BD2A2 = 1;

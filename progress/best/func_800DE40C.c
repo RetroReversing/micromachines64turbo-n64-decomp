@@ -174,8 +174,8 @@ void func_800DE40C(void *arg0) {
     M2C_FIELD(((__repair_field_0 *)D_800AD200)->value, s32 **, 0x11308) = (s32 *) (M2C_FIELD(((__repair_field_0 *)D_800AD200)->value, s32 **, 0x11308) + 0x40);
     temp_a0 = M2C_FIELD(((__repair_field_0 *)D_800AD200)->value, s32 **, 0x11308);
     D_8011AE54 = temp_a0;
-    M2C_FIELD(((__repair_field_0 *)D_800AD200)->value, s32 **, 0x11308) = (s32 *) (M2C_FIELD(((__repair_field_0 *)D_800AD200)->value, s32 **, 0x11308) + 0x40);
     temp_fs0 = D_800CD8D4;
+    M2C_FIELD(((__repair_field_0 *)D_800AD200)->value, s32 **, 0x11308) = (s32 *) (M2C_FIELD(((__repair_field_0 *)D_800AD200)->value, s32 **, 0x11308) + 0x40);
     guPerspective(temp_a0, &D_8011AE50, 44.0f, temp_fs0, D_800CD8CC, D_800CD8D0, temp_fs0);
     temp_v1_19 = M2C_FIELD(D_800AD200, s32 **, -0x1C);
     M2C_FIELD(D_800AD200, s32 **, -0x1C) = (void *) (temp_v1_19 + 8);

@@ -18,13 +18,13 @@ void func_800EBB40(void)
   s32 temp2;
   int late_zero;
   void *temp3;
-  temp_v1 = *((u8 *) (((char *) D_80096A0C) + 0x70));
+  do { do { temp_v1 = *((u8 *) (((char *) D_80096A0C) + 0x70)); } while (0); } while (0);
   if (temp_v1 != 9)
   {
-    temp_a0 = (s32) temp_v1;
+    do { temp_a0 = (s32) temp_v1; } while (0);
     if (temp_a0 < 0xA)
     {
-      temp2 = (s32) temp_v1;
+      do { temp2 = (s32) temp_v1; } while (0);
       if (temp2 < 5)
       {
         if (((s32) temp_v1) < 2)
@@ -43,7 +43,7 @@ void func_800EBB40(void)
     else
     {
       block_8:
-      func_800572EC(D_80108220 + 0x28D, 0, 0xF, 0, 0, 0x1800, 1);
+      func_800572EC(D_80108220 + 0x28D, 0, 0xF, 0, 0, 0x1800);
 
       var_a0 = D_80108220 + 0x28C;
       func_800572EC(var_a0, 3, 0xF, 0);
@@ -84,12 +84,12 @@ void func_800EBB40(void)
       if ((*((u8 *) (((char *) D_80096A0C) + 0x71))) == 2)
       {
         temp3 = D_80108220 + 0x38A;
-        var_a0_2 = temp_a0_b1 + temp3;
+        var_a0_2 = (void *) ((temp_a0_b1) + (s32) temp3);
         var_a3 = (var_s0 & 0xFE) * 3;
       }
       else
       {
-        var_a0_2 = (temp_a0_b1 + D_80108220) + 0x38A;
+        temp_a0 = (temp_a0_b1 + D_80108220); var_a0_2 = temp_a0 + 0x38A;
         var_a3 = var_s0 * 3;
       }
       var_s0 += 1;

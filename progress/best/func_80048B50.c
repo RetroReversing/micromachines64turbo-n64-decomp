@@ -22,11 +22,7 @@ s32 func_80048B50(void *arg0, s32 arg1, s32 arg2)
   temp_v1 = *((s32 **) (((char *) arg0) + 0x108));
   temp_a2 = *((s32 *) (((char *) temp_v1) + 0x80));
   var_t0 = ((s16) (*((s16 *) (0xF8 + ((char *) arg0))))) / temp_a2;
-  do
-  {
-    temp_lo = ((s16) (*((s16 *) (((char *) arg0) + 0xFA)))) / ((s32) (*((s32 *) (((char *) temp_v1) + 0x84)))); __repair_temp_lo_q = temp_lo;
-  }
-  while (0);
+  temp_lo = ((s16) (*((s16 *) (((char *) arg0) + 0xFA)))) / ((s32) (*((s32 *) (((char *) temp_v1) + 0x84)))); __repair_temp_lo_q = temp_lo;
   do
   {
     var_t3 = *((u16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x110)))) + 2));
@@ -78,7 +74,10 @@ s32 func_80048B50(void *arg0, s32 arg1, s32 arg2)
       return 0;
 
     }
-    var_t3 = *((u16 *) (((char *) ((*((s32 *) (((char *) temp_v1) + 0x9C))) + (((temp_lo + 1) + (var_t0 * (*((s32 *) (((char *) temp_v1) + 0x7C))))) * 0xA))) + 2));
+    {
+      s32 span = temp_lo + 1;
+      var_t3 = *((u16 *) (((char *) ((*((s32 *) (((char *) temp_v1) + 0x9C))) + (((var_t0 * (*((s32 *) (((char *) temp_v1) + 0x7C)))) + span) * 0xA))) + 2));
+    }
     var_a0 = 0;
     goto block_13;
   }

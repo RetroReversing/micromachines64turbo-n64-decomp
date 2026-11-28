@@ -56,7 +56,6 @@ void func_80077650(s32 arg0, M2C_UNK *arg1, M2C_UNK *arg2, M2C_UNK arg3) {
         }
         osSetEventMesg(8, __base_D_800C66F0, 0x22222222);
         var_s2 = -1;
-        (void)&temp_v0;
         temp_v0 = func_800841D0(0);
         if (temp_v0 < arg0) {
             var_s2 = temp_v0;

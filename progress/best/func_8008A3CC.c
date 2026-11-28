@@ -15,24 +15,18 @@ typedef s32 M2C_UNK32;
 f32 func_80076950(f32, u8);                         /* extern */
 
 f32 func_8008A3CC(void *arg0) {
-    f32 ret;
-f32 __repair_ret_1;
-    s32 sp10;
-    f32 sp14;
-    f32 temp_fv0;
-    s32 temp_v0;
-    u8 temp_a0;
-
-    temp_a0 = M2C_FIELD(arg0, u8 *, 0xB6);
-    temp_v0 = M2C_FIELD(arg0, u16 *, 0xAA) - temp_a0;
-    sp10 = temp_v0;
-    if (temp_v0 > 0) {
-        temp_fv0 = func_80076950((f32) sp10 * M2C_FIELD(arg0, f32 *, 0xDC), temp_a0) * M2C_FIELD(arg0, f32 *, 0x20);
-        sp14 = temp_fv0;
-        M2C_FIELD(arg0, f32 *, 0x68) = temp_fv0;
-        ret = M2C_FIELD(arg0, f32 *, 0x68);
-    } else {
-        __repair_ret_1 = 0.0f;
-    }
-    return __repair_ret_1;
+    volatile u64 scratch;
+  f32 __repair_ret_1;
+  f32 temp_fv0;
+  if ((M2C_FIELD(arg0, u16 *, 0xAA) - (M2C_FIELD(arg0, u8 *, 0xB6))) > 0)
+  {
+    temp_fv0 = func_80076950((f32) (M2C_FIELD(arg0, u16 *, 0xAA) - (M2C_FIELD(arg0, u8 *, 0xB6))) * M2C_FIELD(arg0, f32 *, 0xDC), (M2C_FIELD(arg0, u8 *, 0xB6))) * M2C_FIELD(arg0, f32 *, 0x20);
+    M2C_FIELD(arg0, f32 *, 0x68) = temp_fv0;
+  }
+  else
+  {
+    __repair_ret_1 = 0.0f;
+  }
+  return __repair_ret_1;
 }
+

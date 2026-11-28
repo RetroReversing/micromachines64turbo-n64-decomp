@@ -30,15 +30,15 @@ void func_80034938(void) {
                 __base_D_800B00B0 = D_800B00B0;
                 *(s32 *)(__base_D_800B00B0 + __index_D_800B00B0) = -1;
                 __index_D_800B0228 = sp0 * 4;
-                __base_D_800B0228 = D_800B0228;
+                __base_D_800B0228 = (D_800B00B0 + 0x178);
                 *(s32 *)(__base_D_800B0228 + __index_D_800B0228) = -1;
                 __index_D_800B0228 = 0;
         __index_D_800B01C8 = sp0 * 4;
-        *(s32 *)(D_800B01C8 + __index_D_800B01C8) = -1;
+        *(s32 *)((D_800B00B0 + 0x118) + __index_D_800B01C8) = -1;
         for (;;)
         {
                 if (sp4 < 0x10) {
-                    __base_D_800B01D8 = D_800B01D8;
+                    __base_D_800B01D8 = (D_800B00B0 + 0x128);
                     *(s32 *)((__index_D_800B0228 * 0x10) + __base_D_800B01D8 + sp4) = 0;
                     sp4 += 1;
                     continue;

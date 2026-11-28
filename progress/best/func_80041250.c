@@ -5,6 +5,7 @@ extern u8 D_8009327B;
 void func_80041250(s8 *arg0, s8 *arg1) {
     s32 unset_v1;
     s8 var_v0;
+    u32 temp2;
 
     if ((u32) (D_80093278 - 1) < 0xAU) {
         *arg0 = 0;
@@ -24,6 +25,7 @@ void func_80041250(s8 *arg0, s8 *arg1) {
         }
         do { do { var_v0 = 2; } while (0);
         temp = (u32) (D_80093278 - 0x3D); } while (0);
+        temp2 = (u32) (D_80093278 - 0x47);
         if ((u32) (D_80093278 - 0x33) < 0xAU) {
             goto block_14;
         }
@@ -32,7 +34,7 @@ void func_80041250(s8 *arg0, s8 *arg1) {
             goto block_14;
         }
         var_v0 = 3;
-        if ((u32) (D_80093278 - 0x47) < 0xAU) {
+        if (temp2 < 0xAU) {
 block_14:
             *arg0 = var_v0;
         }

@@ -38,7 +38,7 @@ typedef union { struct { unsigned int w0; unsigned int w1; } words; long long fo
 #ifndef gRawWords
 #define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
 #endif
-extern Gfx *D_800AD1E4;
+extern Gfx *D_800AD1E4[];
 
 void func_8002B698(void) {
     void *temp_a1;
@@ -50,7 +50,7 @@ void func_8002B698(void) {
     void *temp_v1_6;
 
     if (D_8009B5F0 != 0) {
-        { Gfx *gfx = D_800AD1E4;
+        { Gfx *gfx = D_800AD1E4[0];
             gDPPipeSync(gfx++);
             gRawWords(gfx++, 0xB6000000, 1);
             gDPSetCombine(gfx++, 0xffffff, 0xFFFDF6FB);
@@ -58,6 +58,6 @@ void func_8002B698(void) {
             gRawWords(gfx++, 0xFA000000, (D_8009B5FD << 0x18) | (D_8009B5FE << 0x10) | (D_8009B5FF << 8) | (D_8009B5F0 & 0xFF));
             gDPSetFillColor(gfx++, 0x10001);
             gRawWords(gfx++, 0xF65003C0, 0);
-            D_800AD1E4 = gfx; }
+            D_800AD1E4[0] = gfx; }
     }
 }

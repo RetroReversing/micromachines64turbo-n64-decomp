@@ -80,7 +80,7 @@ s32 func_80225DB4_code_80222D60(void) {
     }
     if (var_v0 != 0) {
         temp_fs0 = D_80222CD0;
-        __repair_rows: {
+        do {
             temp_s0_2 = var_s1 + D_800BBDFC + 4;
             var_a3 = -temp_s0_2 + 0x6E;
             if (var_a3 >= 0xF1) {
@@ -104,8 +104,7 @@ s32 func_80225DB4_code_80222D60(void) {
                 var_v0_2 = var_s2 + 1;
             }
             var_s2 = var_v0_2;
-        }
-if (var_s1 < 0x78) goto __repair_rows;
+        } while (var_s1 < 0x78);
     }
     temp_s1 = func_8022517C_code_80222D60((s32) M2C_FIELD(&D_800BBDFE, u16 *, 0));
     if (temp_s7 == 5) {
@@ -124,7 +123,7 @@ if (var_s1 < 0x78) goto __repair_rows;
     }
     temp_v0 = func_80225150_code_80222D60(M2C_FIELD(&D_800BBDFE, u16 *, 0));
     if (temp_v0 == 1) {
-        var_a0_2 = *(&D_80228440_code_80222D60 + ((temp_s1 & 0xFF) * 4));
+        var_a0_2 = *((M2C_UNK *)((s8 *)&D_80228440_code_80222D60 + ((temp_s1 & 0xFF) * 4)));
         goto block_25;
     }
     if (temp_v0 != 0) {

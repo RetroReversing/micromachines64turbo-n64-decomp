@@ -65,11 +65,11 @@ void func_80052B2C(void *arg0, u32 arg1) {
         }
         temp_v0 = var_s2 * 0x6;
         *(&D_800B8584 + temp_v0) = 1;
-        *(&D_800B8580 + temp_v0) = D_800B8568;
+        do { *(&D_800B8580 + temp_v0) = D_800B8568;
         *(&D_800B8586 + temp_v0) = (s16) var_s0;
         *(&D_800B8594 + temp_v0) = D_800B8644;
         D_800B8568 += D_800B8570;
-        var_v0 = var_s0 < 0x10U;
+        var_v0 = var_s0 < 0x10U; } while (0);
         goto block_13;
     }
     if ((u32) (var_s0 - 9) < 2U) {
@@ -111,15 +111,15 @@ block_22:
         case 5:
         case 15:
             M2C_FIELD(arg0, s8 *, 0x12C) = 1;
-            M2C_FIELD(arg0, s32 *, 0x84) = 0;
             M2C_FIELD(arg0, s8 *, 0x98) = 1;
+            M2C_FIELD(arg0, s32 *, 0x84) = 0;
             *(&D_800B8585 + var_s2 * 0x6) = 0;
             func_80055340(arg0);
             break;
         case 6:
             M2C_FIELD(arg0, s8 *, 0x12C) = 1;
-            M2C_FIELD(arg0, s32 *, 0x84) = 0;
             M2C_FIELD(arg0, s8 *, 0x98) = 1;
+            M2C_FIELD(arg0, s32 *, 0x84) = 0;
             *(&D_800B8585 + var_s2 * 0x6) = 0;
             func_8006EFE8(arg0);
             M2C_FIELD(arg0, s8 *, 0x254) = 0;

@@ -32,20 +32,20 @@ void func_80051A38(void) {
   void *var_a2;
   s32 var_a0_copy;
   p800B8514 = D_800B8514;
-  var_a2 = *(s32 *)((D_800B844C * 4) + M2C_FIELD(p800B8514, s32 *, 8));
+  var_a2 = *(s32 *)((D_800B844C * 4) + (*(s32 *)((s8 *)p800B8514 + 8)));
   p800B8514 = D_800B8514;
-  var_a3 = *(s32 *)(M2C_FIELD(p800B8514, s32 *, 0x14) + D_800B844C);
+  var_a3 = *(u8 *)((*(s32 *)((s8 *)p800B8514 + 0x14)) + D_800B844C);
   if (var_a3 != 0)
   {
     do
     {
       var_v0 = var_a3 - 1;
-      if (M2C_FIELD(var_a2, u8 *, 4) & 0xC0)
+      if ((*(u8 *)((s8 *)var_a2 + 4)) & 0xC0)
       {
         {
           {
             {
-              var_a0 = (((s32) (M2C_FIELD(var_a2, u8 *, 0) + M2C_FIELD(var_a2, u8 *, 2)) >> 1) + D_800B852A) - D_800B851C;
+              var_a0 = (((s32) ((*(u8 *)((s8 *)var_a2 + 0)) + (*(u8 *)((s8 *)var_a2 + 2))) >> 1) + D_800B852A) - D_800B851C;
             }
           }
         }
@@ -58,7 +58,7 @@ void func_80051A38(void) {
           }
         }
         {
-          var_v1 = (((s32) (M2C_FIELD(var_a2, u8 *, 1) + M2C_FIELD(var_a2, u8 *, 3)) >> 1) + D_800B852C) - D_800B851E;
+          var_v1 = (((s32) ((*(u8 *)((s8 *)var_a2 + 1)) + (*(u8 *)((s8 *)var_a2 + 3))) >> 1) + D_800B852C) - D_800B851E;
         }
         if (var_v1 < 0)
         {

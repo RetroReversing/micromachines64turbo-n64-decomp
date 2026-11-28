@@ -17,7 +17,6 @@ extern char D_802082D5[];
 extern char D_80208308[];
 
 void func_8003CEE4(void) {
-int __repair_literal;
 
   s32 __repair_temp_a0_q, __repair_temp_a0_arm;
     s32 temp_a0;
@@ -27,22 +26,23 @@ int __repair_literal;
     s32 temp;
 
     var_s0 = 0;
-    if (var_s0 < D_80093274) {
-        do {
+    while (var_s0 < D_80093274)
+    {
             temp_a0 = ((((var_s0 * 4) + var_s0) * 8) - var_s0) * 0x10; __repair_temp_a0_q = temp_a0;
             { { {
-__repair_literal = 4;
- var_v0_2 = var_s0 * __repair_literal; } } }
-            if ((*(D_802082D5 + temp_a0) == 0) && (var_v0_2 = var_s0 * 4, (*(u16 *)(D_80208308 + temp_a0) == 0)) && (var_v0_2 = var_s0 * 4, (*(D_802082D4 + temp_a0) == 0))) {
-do { __repair_temp_a0_arm = __repair_temp_a0_q; } while (0);
-                if (*(s16 *)(D_802082C8 + __repair_temp_a0_arm) == 0) {
-                    func_8003D068((var_s0 * 0x270) + D_802081A8);
-                    var_s0 += 1;
-                } else if (D_80093268 == 0) {
+ var_v0_2 = var_s0 * 4; } } }
+            if ((*(D_802082D5 + temp_a0) == 0) && (var_v0_2 = (var_s0 + (var_s0 * 3)), (*(u16 *)(D_80208308 + temp_a0) == 0)) && (var_v0_2 = var_s0 * 4, (*(D_802082D4 + temp_a0) == 0))) {
+{ __repair_temp_a0_arm = __repair_temp_a0_q; }
+                if (*(s16 *)(D_802082C8 + __repair_temp_a0_arm) != 0) {
+                    if (D_80093268 == 0) {
                     func_80047AF4(__repair_temp_a0_q + D_802081A8);
                     var_s0 += 1;
                 } else {
                     goto block_12;
+                }
+                } else {
+                    func_8003D068((var_s0 * 0x270) + D_802081A8);
+                    var_s0 += 1;
                 }
             } else {
                 temp = (((var_v0_2 + var_s0) * 8) - var_s0) * 0x10;
@@ -51,7 +51,7 @@ block_12:
                 var_s0 += 1;
             }
             
-        } while (var_s0 < D_80093274);
+        
     }
     if (D_800B282C >= 2) {
         D_800B2829 = 0;

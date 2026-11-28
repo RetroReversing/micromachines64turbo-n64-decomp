@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_80075A20(f32);                             /* extern */
+f32 sqrtf(f32);                             /* extern */
 
 int abs(int);
 void func_800E4350(s32 arg0, void *arg1, s16 arg2) {
@@ -48,9 +48,9 @@ void func_800E4350(s32 arg0, void *arg1, s16 arg2) {
     temp_v0 = temp_lo - (temp_s3 * 2);
     (void)&temp_fa0;
     temp_fa0 = (f32) ((temp_v0 * temp_v0) + (temp_lo * temp_lo));
-    var_fv1 = func_80075A20(temp_fa0);
+    var_fv1 = sqrtf(temp_fa0);
     if (var_fv1 != var_fv1) {
-        var_fv1 = func_80075A20(temp_fa0);
+        var_fv1 = sqrtf(temp_fa0);
     }
     temp_fv0 = (s32) var_fv1;
     temp_a0 = temp_s3 * 2;

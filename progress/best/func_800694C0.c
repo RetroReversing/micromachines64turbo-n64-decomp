@@ -92,7 +92,7 @@ void func_800694C0(void) {
           if (*(s32 *)((__repair_i * 4) + D_800BE240) == D_800B8438)
           {
           D_800B8438 = 0;
-          if (*(s32 *)((__repair_i * 2) + D_800BE250) == 0)
+          if (*(s16 *)((__repair_i * 2) + D_800BE250) == 0)
           {
           temp_v0 = func_800296B0(0x78);
           if ((u32) (temp_v0 & 0xFF) < 0x28U)
@@ -131,8 +131,8 @@ void func_800694C0(void) {
           }
       }
   }
-  var_s1_2 = 0;
-  var_s0_2 = 0 & 0xFF;
+  do { var_s1_2 = 0; } while (0);
+  var_s0_2 = var_s1_2 & 0xFF;
   do
   {
     if (*(D_800BE208 + var_s0_2) == 1)

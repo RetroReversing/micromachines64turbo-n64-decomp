@@ -49,6 +49,7 @@ s32 func_8005172C(void) {
     s32 temp;
     s32 temp2;
     s32 temp3;
+    s32 temp4;
 
     temp2 = (s32) (D_800B84E8 & 0x1FFF);
     D_800B851C = (temp2 / 128) + 0x40;
@@ -73,12 +74,13 @@ s32 func_8005172C(void) {
     var_a0 = temp_v0_3;
     var_v1 = var_a0 << 0x10;
     if (temp_v0_3 & 0x8000) {
+        var_v1 = 0 << 0x10;
         var_s3 = 2;
         D_800B851C -= 0x40;
-        var_v1 = 0 << 0x10;
         var_a0 = 0;
     }
-    if ((M2C_FIELD(D_800B8514, s16 *, 0) - 2) < (var_v1 >> 0x10)) {
+    temp4 = var_v1 >> 0x10;
+    if ((M2C_FIELD(D_800B8514, s16 *, 0) - 2) < temp4) {
         var_s3 -= 1;
     }
     D_800B844C = (var_a1 * M2C_FIELD(D_800B8514, s16 *, 0)) + var_a0;

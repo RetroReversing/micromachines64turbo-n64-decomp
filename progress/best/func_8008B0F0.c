@@ -6,20 +6,30 @@ inline static s32 inline_fn(char *arg0)
   return *((s32 *) arg0);
 }
 
-s32 func_8008B0F0(void *arg0, s32 arg1)
+inline static int inline_fn2(s32 arg0, int arg1)
 {
+  return arg0 >= arg1;
+}
+
+s32 func_8008B0F0(void *arg0, s32 arg1_in)
+{
+  s32 arg1;
+  u32 guard_value;
   int __repair_constant = 4;
   void *sp0;
   s32 sp4;
   s32 __repair_phase_sp4;
   s32 sp8;
   int spC;
-  if (arg1 < 0)
+  guard_value = (arg1_in < 0);
+  arg1 = arg1_in;
+  arg1_in = 0;
+  __repair_phase_sp4 = 0;
+  if (guard_value)
   {
-    __repair_phase_sp4 = 0;
     sp0 = D_800CCF3C;
     loop_2:
-    if (__repair_phase_sp4 >= 4)
+    if (inline_fn2(__repair_phase_sp4, 4))
     {
       goto block_7;
     }

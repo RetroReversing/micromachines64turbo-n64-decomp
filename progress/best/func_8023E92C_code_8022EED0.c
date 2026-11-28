@@ -39,7 +39,6 @@ long long func_8023E92C_code_8022EED0(s8 arg0)
     var_a0 = temp_v0;
     if (var_a0 < ((s32) (*((u8 *) (((s8 *) (&D_800BC805)) + ((*((u8 *) (((char *) (&D_800BCFA9)) + 0))) * 0x134))))))
     {
-      var_v0_2 = var_a1 + 2;
       if ((*((u8 *) (((s8 *) (&D_800BC6D4)) - (-((var_a0 * 0xF) + ((*((u8 *) (((char *) (&D_800BCFA9)) + 0))) * 0x134)))))) == 0)
       {
         func_80031B14(0);
@@ -47,11 +46,12 @@ long long func_8023E92C_code_8022EED0(s8 arg0)
         *((s8 *) (((char *) (&D_800BCFA9)) + 1)) = temp_v0;
         return;
       }
+      var_v0_2 = var_a1 + 2;
       goto block_8;
     }
     var_v0_2 = var_a1 + 2;
     block_8:
-    var_a1 = var_v0_2;
+    do { var_a1 = var_v0_2; } while (0);
 
     if (var_v0_2 >= 0x10)
     {

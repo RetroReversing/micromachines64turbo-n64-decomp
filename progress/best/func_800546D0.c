@@ -45,7 +45,7 @@ s32 func_800546D0(void *arg0)
       var_a1 += 1;
       if (((*((u16 *) (((char *) temp_v1) + 0x12E))) == 0) && ((*((u8 *) (((char *) temp_v1) + 0x9C))) == 0))
       {
-        var_a2 &= -(inline_fn(*((u16 *) (((char *) temp_v1) + 0x160))) == 2);
+        { s32 flag = inline_fn(*((u16 *) (((char *) temp_v1) + 0x160))) == 2; var_a2 &= -flag; }
       }
     }
     while (var_a1 < D_800AD208);
@@ -57,16 +57,18 @@ s32 func_800546D0(void *arg0)
     D_800B8656 = 0;
     return 1;
   }
+  var_a1_2 = 0;
   if (D_800AD208 > 0)
   {
-    var_a1_2 = 0;
+    
     do
     {
       temp_v1_2 = (((((var_a1_2 * 4) + var_a1_2) * 8) - var_a1_2) * 0x10) + D_802081A8;
       var_a1_2 += 1;
       if ((*((u16 *) (((char *) temp_v1_2) + 0x12E))) == 0)
       {
-        var_a2_2 &= -((*((s16 *) (((char *) temp_v1_2) + 0x132))) != 0);
+        { s32 flag2 = (*((s16 *) (((char *) temp_v1_2) + 0x132))) != 0; var_a2_2 &= -flag2; }
+        unset_t1 = *((s16 *) (((char *) temp_v1_2) + 0x216));
       }
     }
     while (var_a1_2 < D_800AD208);

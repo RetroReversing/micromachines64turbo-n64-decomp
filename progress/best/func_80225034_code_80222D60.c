@@ -1,4 +1,4 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_802247E8_code_80222D60(u8, u8, u8);    /* extern */
+M2C_UNK func_802247E8_code_80222D60(u8, u8, u8, s32);    /* extern */
 extern u8 D_80228430_code_80222D60;
 extern u16 D_80228432_code_80222D60;
 extern u8 D_80228433_code_80222D60;
@@ -54,5 +54,5 @@ void func_80225034_code_80222D60(void *arg0, s32 arg1) {
         var_a2 = 0xC8;
         var_a3 = 0xC8;
     }
-    func_802247E8_code_80222D60(var_a1, var_a2, var_a3);
+    func_802247E8_code_80222D60(var_a1, var_a2, var_a3, 0xC8);
 }

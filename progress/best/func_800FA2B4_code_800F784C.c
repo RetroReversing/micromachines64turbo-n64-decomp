@@ -1,4 +1,4 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -44,10 +44,7 @@ void func_800FA2B4_code_800F784C(s32 arg0, s32 arg1, s32 arg2) {
     s16 sp20;
     s16 sp22;
     s16 sp24;
-    s32 sp28;
-    s32 sp2C;
-    s32 sp30;
-    s32 sp34;
+    s32 sp28[4];
     M2C_UNK sp3C;
     M2C_UNK sp40;
     s32 sp44;
@@ -81,11 +78,11 @@ void func_800FA2B4_code_800F784C(s32 arg0, s32 arg1, s32 arg2) {
         if (D_80108204 == 2) {
             var_v0 = 0xC00;
         }
-        sp2C = var_v0;
-        sp30 = var_v0;
-        sp34 = var_v0;
-        sp28 = *(&D_801081EC + (D_80108204 * 4));
-        func_800EFB58(&sp28, 0, 0);
+        sp28[1] = var_v0;
+        sp28[2] = var_v0;
+        sp28[3] = var_v0;
+        sp28[0] = *(&D_801081EC + (D_80108204 * 4));
+        func_800EFB58(sp28, 0, 0);
         var_a1 = arg1 << 0x10;
     } else {
         var_a1 = arg1 << 0x10;

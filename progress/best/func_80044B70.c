@@ -18,6 +18,7 @@ extern s32 D_802028E0;
 
 void func_80044B70(s32 arg0) {
     s32 *__base_D_802028E0;
+    s32 *__base_D_802028E0_entry;
     s32 var_a1;
     
     s32 var_v0_2;
@@ -26,14 +27,19 @@ void func_80044B70(s32 arg0) {
 
     var_v1 = D_800B2FE0;
     if (var_v1 == arg0) {
-        __base_D_802028E0 = &D_802028E0;
-        D_800B2FE0 = *((s32 *)((s8 *)__base_D_802028E0 + (arg0 * 0x54)));
+        __base_D_802028E0_entry = &D_802028E0;
+        D_800B2FE0 = *((s32 *)((s8 *)__base_D_802028E0_entry + (arg0 * 0x54)));
         var_a1 = arg0 * 4;
     } else {
+        __base_D_802028E0_entry = &D_802028E0;
         temp = var_v1 * 5;
         var_a1 = var_v1 * 4;
         var_v0_2 = temp;
-        while (*((s32 *)((s8 *)__base_D_802028E0 + (((var_v0_2 * 4) + var_v1) * 4))) != arg0) {
+        for (;;) {
+            __base_D_802028E0 = &D_802028E0;
+            if (*((s32 *)((s8 *)__base_D_802028E0 + (((var_v0_2 * 4) + var_v1) * 4))) == arg0) {
+                break;
+            }
             var_v1 = *((s32 *)((s8 *)__base_D_802028E0 + ((((var_a1 + var_v1) * 4) + var_v1) * 4)));
             var_a1 = var_v1 * 4;
             var_v0_2 = var_v1 * 5;

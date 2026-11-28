@@ -21,10 +21,14 @@ extern s32 D_E06DEA0;
 extern s32 D_E076AA0;
 extern s32 D_E076CA0;
 extern s32 D_E07F8A0;
+inline static int inline_fn(unsigned int arg0, int arg1)
+{
+  return arg0 == arg1;
+}
+
 void func_800EDE28(unsigned int arg0, unsigned int arg1, s16 arg2)
 {
   void **__base_D_800AD1E4;
-  s32 *var_v0;
   s32 temp_a0;
   s32 temp_a1;
   s32 temp_t2;
@@ -73,59 +77,62 @@ void func_800EDE28(unsigned int arg0, unsigned int arg1, s16 arg2)
   temp = temp2;
   if ((temp >= 0x15) || (temp2 < 0x11))
   {
-    if (((((arg0 == 6) | (arg0 == 0xA)) != 0) || ((temp2 = ((u32) ((*((s32 *) (((s8 *) (&D_801083B0)) + (*((u8 *) (((char *) D_80096A0C) + 0x72)))))) - 0x10)) < 2U, (temp2 & (arg0 == 5)) != 0))) || (temp2 & (arg0 == 0x11)))
+    if ((((inline_fn(arg0, 6) | inline_fn(arg0, 0xA)) != 0) || ((temp2 = ((u32) ((*((s32 *) (((s8 *) (&D_801083B0)) + (*((u8 *) (((char *) D_80096A0C) + 0x72)))))) - 0x10)) < 2U, (temp2 & inline_fn(arg0, 5)) != 0))) || (temp2 & inline_fn(arg0, 0x11)))
     {
-      var_v0 = &D_E05C2A0;
+      s32 *var_v0_a1;
+      var_v0_a1 = &D_E05C2A0;
       D_80108144 = &D_E064EA0;
+      D_80108140 = var_v0_a1;
     }
     else
     {
+      s32 *var_v0_a2;
       switch (D_801080CA)
       {
         case 0:
           D_80108144 = &D_E04A4A0;
-          var_v0 = &D_E0418A0;
+          var_v0_a2 = &D_E0418A0;
           break;
 
         case 1:
           D_80108144 = &D_E0532A0;
-          var_v0 = &D_E04A6A0;
+          var_v0_a2 = &D_E04A6A0;
           break;
 
         case 2:
           D_80108144 = &D_E06DCA0;
-          var_v0 = &D_E0650A0;
+          var_v0_a2 = &D_E0650A0;
           break;
 
         case 3:
           D_80108144 = &D_E05C0A0;
-          var_v0 = &D_E0534A0;
+          var_v0_a2 = &D_E0534A0;
           break;
 
         case 4:
           D_80108144 = &D_E064EA0;
-          var_v0 = &D_E05C2A0;
+          var_v0_a2 = &D_E05C2A0;
           break;
 
         case 5:
           D_80108144 = &D_E0416A0;
-          var_v0 = &D_E038AA0;
+          var_v0_a2 = &D_E038AA0;
           break;
 
         case 6:
           D_80108144 = &D_E076AA0;
-          var_v0 = &D_E06DEA0;
+          var_v0_a2 = &D_E06DEA0;
           break;
 
         default:
           D_80108144 = &D_E07F8A0;
-          var_v0 = &D_E076CA0;
+          var_v0_a2 = &D_E076CA0;
           break;
 
       }
 
+      D_80108140 = var_v0_a2;
     }
-    D_80108140 = var_v0;
   }
   __base_D_800AD1E4 = &D_800AD1E4;
   temp_v1_3 = *__base_D_800AD1E4;
@@ -199,18 +206,14 @@ void func_800EDE28(unsigned int arg0, unsigned int arg1, s16 arg2)
   temp_v0 = *__base_D_800AD1E4;
   *__base_D_800AD1E4 = temp_v0 + 8;
   *((s32 *) (((char *) temp_v0) + 0)) = 0xE7000000;
-  *((s32 *) (((char *) temp_v0) + 4)) = 0;
   var_t1 = 0;
+  *((s32 *) (((char *) temp_v0) + 4)) = 0;
   do
   {
     var_t0 = 0;
     temp_t3 = ((var_t1 * 4) & 0xFFF) << 0xC;
     temp_t2 = (((var_t1 + 0x20) * 4) & 0xFFF) << 0xC;
-    do
-    {
-      temp_v1_20 = arg1 + var_t1;
-    }
-    while (0);
+    temp_v1_20 = arg1 + var_t1;
     loop_19:
     temp_v1_21 = *__base_D_800AD1E4;
 

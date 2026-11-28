@@ -90,11 +90,11 @@ block_14:
     if (var_v0 >= 0x1000) {
         goto block_12;
     }
-    temp_v1 = (s32) ((0x47 - (var_a0 / 57)) << 0x10) >> 0xD;
+    do { temp_v1 = (s32) ((0x47 - (var_a0 / 57)) << 0x10) >> 0xD;
     ((__repair_record_temp_a1_2*)temp_a1_2)->field_0 = (s16) (arg1 + (s32) (*(f32 *)(D_80096F2C + temp_v1) * D_800CD8B8));
     ((__repair_record_temp_a1_2*)temp_a1_2)->field_2 = (s16) (arg2 + (s32) (*(f32 *)(D_80096F30 + temp_v1) * D_800CD8B8));
     ((__repair_record_temp_a1_2*)temp_a1_2)->field_4 = (s16) (arg3 - 6);
-    ((__repair_record_temp_a1_2*)temp_a1_2)->field_6 = (u8) (*(u8 *)((s8 *)arg4 + 0));
+    ((__repair_record_temp_a1_2*)temp_a1_2)->field_6 = (u8) (*(u8 *)((s8 *)arg4 + 0)); } while (0);
     ((__repair_record_temp_a1_2*)temp_a1_2)->field_7 = (u8) (*(u8 *)((s8 *)arg4 + 1));
     ((__repair_record_temp_a1_2*)temp_a1_2)->field_8 = (u8) (*(u8 *)((s8 *)arg4 + 2));
     ((__repair_record_temp_a1_2*)temp_a1_2)->field_9 = (u8) (*(u8 *)((s8 *)arg4 + 3));

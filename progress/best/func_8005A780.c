@@ -59,7 +59,8 @@ void func_8005A780(s32 arg0, s32 arg1_in, s32 arg2, s32 arg3, s32 arg4, s32 arg5
     (*__base_D_800AD1E4) = temp_v1_2 + 8;
     (*(s32 *)((s8 *)temp_v1_2 + 0)) = 0xB6000000;
     (*(s32 *)((s8 *)temp_v1_2 + 4)) = -1;
-    temp_v1_3 = (*__base_D_800AD1E4);
+    { void **__fence___base_D_800AD1E4; __repair_rows: { __fence___base_D_800AD1E4 = __base_D_800AD1E4; }
+if (0) goto __repair_rows; temp_v1_3 = (*__fence___base_D_800AD1E4); }
     (*__base_D_800AD1E4) = temp_v1_3 + 8;
     (*(s32 *)((s8 *)temp_v1_3 + 0)) = 0xB900031D;
     (*(s32 *)((s8 *)temp_v1_3 + 4)) = 0x504240;
@@ -147,14 +148,14 @@ void func_8005A780(s32 arg0, s32 arg1_in, s32 arg2, s32 arg3, s32 arg4, s32 arg5
     (*__base_D_800AD1E4) = temp_t2 + 8;
     temp_a2 = arg0 + arg2;
     (*(s32 *)((s8 *)temp_t2 + 0)) = (s32) (0xE4000000 | ((temp_a2 * 4) & ((s32) ~(s16) (temp_a2 * 4) >> 0x1F) & 0xFFF) << 0xC | ((arg1 + arg3) * 4) & ((s32) ~(s16) ((arg1 + arg3) * 4) >> 0x1F) & 0xFFF);
-    temp_a0 = arg0 * 4;
+    __repair_rows_: { temp_a0 = arg0 * 4;
     (*(s32 *)((s8 *)temp_t2 + 4)) = (s32) ((((arg0 * 4) & ((s32) ~temp_a0 >> 0x1F) & 0xFFF) << 0xC) | ((arg1 * 4) & ((s32) ~(s16) (arg1 * 4) >> 0x1F) & 0xFFF));
     temp_v1_20 = (*__base_D_800AD1E4);
     (*__base_D_800AD1E4) = temp_v1_20 + 8;
     (*(s32 *)((s8 *)temp_v1_20 + 0)) = 0xB4000000;
     if (temp_a0 < 0) {
         temp_a0_2 = temp_a0 * 8;
-        temp_a2 = (-(temp_a0_2 < 1) & temp_a0_2); var_a0 = temp_a2 * -0x10000;
+        temp_a2 = (-(temp_a0_2 < 1) & temp_a0_2); var_a0 = (-temp_a2) * 0x10000;
     } else {
         var_a0 = 0;
     }
@@ -164,7 +165,8 @@ void func_8005A780(s32 arg0, s32 arg1_in, s32 arg2, s32 arg3, s32 arg4, s32 arg5
         (*(s32 *)((s8 *)temp_v1_20 + 4)) = (s32) ((-(-(temp_v1_21 < 1) & temp_v1_21) & 0xFFFF) | var_a0);
     }
     temp_v1_22 = (*__base_D_800AD1E4);
-    (*__base_D_800AD1E4) = temp_v1_22 + 8;
+    (*__base_D_800AD1E4) = temp_v1_22 + 8; }
+if (0) goto __repair_rows_;
     (*(s32 *)((s8 *)temp_v1_22 + 0)) = 0xB3000000;
     (*(s32 *)((s8 *)temp_v1_22 + 4)) = 0x04000400;
 }

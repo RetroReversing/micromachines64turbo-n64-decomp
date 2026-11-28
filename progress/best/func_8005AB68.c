@@ -22,8 +22,12 @@ void func_8005AB68(u8 *arg0, s16 arg1, s32 arg2, s32 arg3) {
     s32 temp;
     int temp2;
     s16 join_arg;
+    s32 temp3;
+    int temp4;
+    int temp5;
 
-    if (arg3 & 0xFF) {
+    temp3 = arg3 & 0xFF;
+    if (temp3) {
         var_v1 = *(D_80096C50 + D_80096C67);
         var_s2 = *(D_80096C50 + D_80096C68);
     } else {
@@ -37,7 +41,8 @@ void func_8005AB68(u8 *arg0, s16 arg1, s32 arg2, s32 arg3) {
             switch (temp_a0)
             {
               case 0x3C:
-                var_s1 = arg1 - 2;
+                temp4 = arg1 - 2;
+                var_s1 = temp4;
                 do { var_s0 = arg2 - 0x31; } while (0);
                 func_8005A780(var_s1, var_s0, 0x20, 0x20, D_208ECB0, D_208EEB0, var_v1 & 0xFF);
                 join_arg = var_s1;
@@ -55,7 +60,8 @@ void func_8005AB68(u8 *arg0, s16 arg1, s32 arg2, s32 arg3) {
         } else if (temp_a0 != 0x76) {
 
         } else {
-            var_s1 = arg1 + 1;
+            temp5 = arg1 + 1;
+            var_s1 = temp5;
             var_s0 = arg2 - 0x30;
             func_8005A780(var_s1, var_s0, 0x20, 0x20, D_208F310, D_208F510, var_v1 & 0xFF);
             join_arg = var_s1;
@@ -63,8 +69,8 @@ void func_8005AB68(u8 *arg0, s16 arg1, s32 arg2, s32 arg3) {
         }
     } else {
         var_s1 = arg1;
-        var_s0 = arg2 - 0x32;
         temp2 = var_v1 & 0xFF;
+        var_s0 = arg2 - 0x32;
         func_8005A780(var_s1, var_s0, 0x20, 0x20, D_208F0F0, D_208F2F0, temp2);
 join_arg = var_s1;
 block_14:

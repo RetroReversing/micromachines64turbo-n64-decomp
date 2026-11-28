@@ -41,7 +41,7 @@ void func_80045924(void) {
             if (*(u16 *)(D_802028D0 + temp_v1) != 0) {
                 var_v0_2 = var_s0 * 4;
                 if (*(u16 *)(D_802028D2 + temp_v1) != 0) {
-                    temp_v0 = *(u16 *)(D_802028DC + temp_v1);
+                    temp_v0 = *(s32 *)(D_802028DC + temp_v1);
                     var_a0 = var_s0 + (var_s0 * 3);
                     if (temp_v0 != NULL) {
                         do { var_a0_2 = var_s0 * 5; } while (0);
@@ -65,7 +65,7 @@ block_9:
                 }
             }
             temp = (((var_v0 + var_s0) * 4) + var_s0) * 4;
-            var_s0 = *(u16 *)(D_802028E0 + temp);
+            var_s0 = *(s32 *)(D_802028E0 + temp);
             var_v0 = var_s0 * 4;
         } while (var_s0 >= 0);
     }

@@ -18,7 +18,6 @@ typedef struct { f32 x, y, z; } F32x3;
 s32 func_8004C6E0(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
     f32 temp_ft0;
     f32 temp_fv0;
-    f32 temp_fv1_3;
     f32 var_fs0;
     s32 temp_hi;
     s32 temp_v0;
@@ -43,7 +42,7 @@ s32 func_8004C6E0(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
         var_s3 = 0;
     }
     var_s6 = 0;
-    while (var_s6 < (*(s32 *)((s8 *)arg0 + 0xC0))) {
+    do { while (var_s6 < (*(s32 *)((s8 *)arg0 + 0xC0))) {
       temp_hi = (s32) (var_s6 + 1) % (*(s32 *)((s8 *)arg0 + 0xC0));
       if (var_s3 != 0) {
           *(F32x3 *)((char *)(var_s1) + 0x0) = *(F32x3 *)((char *)(var_s5) + 0x0);
@@ -62,8 +61,7 @@ s32 func_8004C6E0(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
           temp_v1 = arg0 + temp_v0;
           (*(f32 *)((s8 *)var_s1 + 0)) = (f32) ((((*(f32 *)((s8 *)temp_v1 + 0)) - ((*(f32 *)((s8 *)var_s5 + 0)))) * temp_ft0) + ((*(f32 *)((s8 *)var_s5 + 0))));
           (*(f32 *)((s8 *)var_s1 + 4)) = (f32) ((((*(f32 *)((s8 *)temp_v1 + 4)) - ((*(f32 *)((s8 *)var_s5 + 4)))) * temp_ft0) + ((*(f32 *)((s8 *)var_s5 + 4))));
-          temp_fv1_3 = (*(f32 *)((s8 *)var_s5 + 8));
-          (*(f32 *)((s8 *)var_s1 + 8)) = (f32) ((((*(f32 *)((s8 *)temp_v1 + 8)) - temp_fv1_3) * temp_ft0) + temp_fv1_3);
+          (*(f32 *)((s8 *)var_s1 + 8)) = (f32) ((((*(f32 *)((s8 *)temp_v1 + 8)) - ((f32)((*(f32 *)((s8 *)var_s5 + 8))))) * temp_ft0) + ((f32)((*(f32 *)((s8 *)var_s5 + 8)))));
           var_s1 += 0xC;
           __repair_phase_storage.pointer = arg1 + temp_v0;
           (*(f32 *)((s8 *)var_s2 + 0)) = (f32) ((((*(f32 *)((s8 *)__repair_phase_storage.pointer + 0)) - ((f32)((*(f32 *)((s8 *)var_s4 + 0))))) * temp_ft0) + ((f32)((*(f32 *)((s8 *)var_s4 + 0)))));
@@ -76,7 +74,7 @@ s32 func_8004C6E0(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
       var_s5 += 0xC;
       var_s6 += 1;
       var_s4 += 0xC;
-  }
+  } } while (0);
     __repair_phase_storage.value = (s32) -((var_s1 - arg3) * 0x55555555) >> 2;
     (*(s32 *)((s8 *)arg3 + 0xC0)) = __repair_phase_storage.value;
     (*(s32 *)((s8 *)arg4 + 0xC0)) = __repair_phase_storage.value;

@@ -42,14 +42,12 @@ void func_800E9E58(void) {
     do {
         __base_D_800BBBB0 = D_800BBBB0;
         func_800579AC((var_s2 * 0x60) + __base_D_800BBBB0, 3, 0, 1, -0x88, (s32) (s16) ((var_s2 * 0x1C) - 0x24), 0x80, 0x18);
-        temp_s0_2 = (var_s2 * 0x1C) - 0x1E;
-        func_800579AC((var_s2 * 0x60) + (__base_D_800BBBB0 + 0x20), 3, 1, 0, -0x18, (s32) temp_s0_2, 0x50, 0x18);
+        func_800579AC((var_s2 * 0x60) + (D_800BBBB0 + 0x20), 3, 1, 0, -0x18, (s32) (temp_s0_2 = (var_s2 * 0x1C) - 0x1E), 0x50, 0x18);
         func_800579AC((var_s2 * 0x60) + (__base_D_800BBBB0 + 0x40), 3, 1, 0, 0x40, (s32) temp_s0_2, 0x50, 0x18);
-        func_800572EC(var_s2 + __base_D_800BBF6B, 2, 0x1E, var_s2 * 4, 0x140, 0, 1);
+        func_800572EC((char *)(var_s2 + (int) __base_D_800BBF6B), 2, 0x1E, var_s2 * 4, 0x140, 0, 1);
         var_s2 += 1;
     } while (var_s2 < 4);
-    D_800BBF68 = 0;
-    D_800BBF69 = 0;
+    { u8 *p; do { p = (u8 *) &D_800BBF68; } while (0); *(u8 *) p = 0; *(u8 *) (p + 0x1) = 0; }
     func_800572EC(D_800BBF68 + 2, 2, 0x1E, 0, 0x140, 0, 1);
     func_80031B14(9);
     if (((D_80125591 == 1) | (D_80125591 == 3)) != 0) {

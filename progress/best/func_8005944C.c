@@ -15,8 +15,7 @@ s32 func_8005944C(u8 *arg0, u8 *arg1, s32 arg2) {
     u8 var_a0_copy;
 
     do {
-    var_s2 = arg1;
-    /*__repair_loop_weight*/do { var_s0 = 0; } while (0);
+    var_s2 = arg1; /*__repair_loop_weight*/do { var_s0 = 0; } while (0);
     var_s4 = 1;
     var_s1 = arg0;
     } while (0);

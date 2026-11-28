@@ -23,13 +23,15 @@ extern u8 D_8009AF30;
 extern u8 D_8009AF32;
 
 void func_80028750(void) {
-int __repair_constant = 2;
+int __repair_constant;
 
-  s32 sentinel_const0 = __repair_constant;
+  s32 sentinel_const0;
   s32 __repair_entry_temp_v0;
     M2C_UNK var_a0;
     s32 temp_v0;
     s32 var_s1;
+do { do { __repair_constant = 2; } while (0); } while (0);
+sentinel_const0 = __repair_constant;
 
     var_s1 = 1;
 loop_1:
@@ -55,10 +57,10 @@ loop_7:
             if (func_80027FA0(0xB1FFFFF0) == sentinel_const0) {
                 func_80027F68(0xB1FFFFFC, 0);
             } else {
-                s32 var_s1_a1;
+                
                 switch (temp_v0) {
     case 17:
-        var_s1_a1 = 0;
+        sentinel_const0 = 0;
     case 16:
     default:
         break;

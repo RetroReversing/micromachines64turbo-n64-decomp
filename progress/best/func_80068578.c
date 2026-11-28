@@ -24,7 +24,7 @@ s32 func_80068578(s32 arg0)
   loop_1:
   var_v0 = var_v1;
 
-  temp = arg0 & (*((s32 *) (var_v0_2 + __base_D_800BD9C0)));
+  temp = arg0 & (*((s32 *) ((char *)(var_v0_2 + (int) __base_D_800BD9C0))));
   if (!(temp & 0xFFFF))
   {
     var_v1 += 1;

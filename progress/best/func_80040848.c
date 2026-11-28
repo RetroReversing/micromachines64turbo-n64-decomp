@@ -70,7 +70,7 @@ void func_80040848(void *arg0)
               var_v0 = (s32) var_s0;
             }
             var_v0_2 = var_s0 * 4;
-            do { if (((*((s32 *) ((var_v0 * 2) + D_800BD3A0))) == var_s3) && ((((var_s3 = var_s0 * 0x270, (*inline_fn(&(*((s32 *) 0x802082d8)), var_s3)) == 0)) && ((*(D_802082D7 + var_s3)) == 0)) || ((var_v0_2 = var_s0 * 4, saved_reg_s6 == 1))))
+            do { if (((*((s16 *) ((var_v0 * 2) + D_800BD3A0))) == var_s3) && ((((var_s3 = var_s0 * 0x270, (*inline_fn(&(*((s32 *) 0x802082d8)), var_s3)) == 0)) && ((*(D_802082D7 + var_s3)) == 0)) || ((var_v0_2 = var_s0 * 4, saved_reg_s6 == 1))))
             {
               D_800AD1A8 = var_s0;
               {

@@ -49,7 +49,7 @@ block_7:
             var_a0 = M2C_FIELD(arg0, s32 *, 0x4C);
             {
             func_8006D748(var_a0);break;}
-        }
+        break; case 0x1d: break; }
         var_a0_2 = D_80117424;
         if (var_a0_2 == arg0) {
             D_80117424 = M2C_FIELD(arg0, M2C_UNK **, 0x48);

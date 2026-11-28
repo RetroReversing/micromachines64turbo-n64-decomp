@@ -1,4 +1,4 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -30,7 +30,7 @@ M2C_UNK func_8023A88C();                            /* extern */
 extern void *D_80096A0C;
 extern s32 D_80096B14;
 extern M2C_UNK D_800BBC64;
-extern M2C_UNK D_800BBDF4;
+extern u8 D_800BBDF4[];
 extern M2C_UNK D_800BBDFE;
 extern M2C_UNK D_800BBE00;
 extern M2C_UNK D_800BBE0B;
@@ -65,7 +65,7 @@ void func_802265F8_code_80222D60(void) {
                     M2C_FIELD((D_80096A0C + temp_v0), u8 *, 0x2964) = (u8) M2C_FIELD((D_80096A0C + (temp_v0 * 0x10)), u8 *, 0x298A);
                 }
             } else {
-                *(&D_800BBDF4 + M2C_FIELD(&D_800BBE0B, u8 *, 0)) = M2C_FIELD(D_80096A0C, u8 *, 0x86);
+                *(D_800BBDF4 + M2C_FIELD(&D_800BBE0B, u8 *, 0)) = M2C_FIELD(D_80096A0C, u8 *, 0x86);
             }
             func_802255C8_code_80222D60(temp_s0);
             M2C_FIELD(&D_800BBE00, s32 *, 0) = (s32) ((1 << M2C_FIELD(&D_800BBE00, u8 *, 0xB)) | M2C_FIELD(&D_800BBE00, s32 *, 0));
@@ -81,7 +81,7 @@ void func_802265F8_code_80222D60(void) {
                 M2C_FIELD((D_80096A0C + temp_v0_2), u8 *, 0x2964) = (u8) M2C_FIELD((D_80096A0C + (temp_v0_2 * 0x10)), u8 *, 0x298A);
             }
         } else {
-            *(&D_800BBDF4 + M2C_FIELD(&D_800BBE0B, u8 *, 0)) = M2C_FIELD(D_80096A0C, u8 *, 0x86);
+            *(D_800BBDF4 + M2C_FIELD(&D_800BBE0B, u8 *, 0)) = M2C_FIELD(D_80096A0C, u8 *, 0x86);
         }
         M2C_FIELD(&D_800BBE00, s32 *, 0) = (s32) ((1 << M2C_FIELD(&D_800BBE00, u8 *, 0xB)) | M2C_FIELD(&D_800BBE00, s32 *, 0));
         if ((M2C_FIELD((D_80096A0C + (*(&D_802288C0_code_80222D60 + M2C_FIELD(&D_800BBE00, u16 *, -2)) * 0x510)), u8 *, 0xB3) == 0) && (D_80096B14 == 2)) {

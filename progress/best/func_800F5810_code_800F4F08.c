@@ -39,23 +39,25 @@ void func_800F5810_code_800F4F08(s32 arg0) {
                 var_a0_1 = func_800589B0(0);
                 var_a1 = 0xA;
                 do { join_arg = var_a0_1; } while (0);
-                goto block_9;
+                func_802257E4_code_80222D60(join_arg, var_a1, 0, 0);
+                return;
             }
             var_a0_2 = func_800589B0(0);
             var_a1 = 4;
             join_arg = var_a0_2;
-            goto block_9;
+            func_802257E4_code_80222D60(join_arg, var_a1, 0, 0);
+            return;
         }
         M2C_FIELD(D_80108220, s32 *, 0x524) = -1;
         var_a0_3 = func_800589B0(0);
         var_a1 = 0;
         do { do { do { join_arg = var_a0_3; } while (0); } while (0); } while (0);
-        goto block_9;
+        func_802257E4_code_80222D60(join_arg, var_a1, 0, 0);
+        return;
     }
     temp_s0 = func_800589B0(0);
     arg0 = temp_s0;
     do { var_a1 = (func_800296B0(2) + 7) & 0xFF; } while (0);
 do { do { do { join_arg = arg0; } while (0); } while (0); } while (0);
-block_9:
     func_802257E4_code_80222D60(join_arg, var_a1, 0, 0);
 }

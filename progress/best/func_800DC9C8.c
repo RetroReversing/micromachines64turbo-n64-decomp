@@ -46,8 +46,34 @@ void func_800DC9C8(void)
         if (temp_v1 != 1)
         {
           temp = (s32) temp_v1;
-          if (temp >= 2)
+          if (temp < 2)
           {
+              if (temp_v1 != 0)
+          {
+            var_s3 += 1;
+          }
+          else
+          {
+            temp_v0_2 = *((u16 *) (((char *) temp_a0) + 2));
+            if ((((s16) temp_v0_2) != (-4)) && (((s16) temp_v0_2) != sentinel_neg0))
+            {
+              do { var_a0_2 = temp_v0_2 << 0x10;
+              do
+              {
+                temp_a0_3 = var_a0_2 >> 0x10;
+                temp_s0_2 = *((u16 *) inline_fn((temp_a0_3 * 0x24) + D_80117458));
+                func_8005B7DC(temp_a0_3);
+                var_a0_2 = temp_s0_2 << 0x10;
+              }
+              while (((s16) temp_s0_2) != sentinel_neg0);
+              var_s3 += 1; } while (0);
+            }
+            else
+            {
+              var_s3 += 1;
+            }
+          }
+          } else {
             if (temp_v1 != 2)
             {
               if (temp_v1 != 3)
@@ -82,32 +108,6 @@ void func_800DC9C8(void)
               {
                 var_s3 += 1;
               }
-            }
-          }
-          else
-            if (temp_v1 != 0)
-          {
-            var_s3 += 1;
-          }
-          else
-          {
-            temp_v0_2 = *((u16 *) (((char *) temp_a0) + 2));
-            if ((((s16) temp_v0_2) != (-4)) && (((s16) temp_v0_2) != sentinel_neg0))
-            {
-              do { var_a0_2 = temp_v0_2 << 0x10;
-              do
-              {
-                temp_a0_3 = var_a0_2 >> 0x10;
-                temp_s0_2 = *((u16 *) inline_fn((temp_a0_3 * 0x24) + D_80117458));
-                func_8005B7DC(temp_a0_3);
-                var_a0_2 = temp_s0_2 << 0x10;
-              }
-              while (((s16) temp_s0_2) != sentinel_neg0);
-              var_s3 += 1; } while (0);
-            }
-            else
-            {
-              var_s3 += 1;
             }
           }
         }

@@ -6,7 +6,7 @@ extern s32 D_800B8560;
 extern s32 D_800B8564;
 extern s32 D_800B8570;
 extern s32 D_800B8578;
-typedef struct { u16 f0; u8 pad[6]; } Slot_800B8584;
+typedef struct { u8 f0; u8 pad[7]; } Slot_800B8584;
 extern Slot_800B8584 D_800B8584[];
 extern s32 D_800B8648;
 

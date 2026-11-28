@@ -53,8 +53,7 @@ void func_800470E4(s32 arg0, s32 arg1, void *arg2) {
     sp10[0] = temp_ft1;
     do { temp_ft0 = (temp_fs4 * (*(f32 *)((s8 *)arg2 + 4))) - (temp_fs3 * (*(f32 *)((s8 *)arg2 + 8))); } while (0);
     sp10[1] = temp_ft0;
-    sp10[2] = (((temp_fs3 * (*(f32 *)((s8 *)arg2 + 4))))) + (((temp_fs4 * (*(f32 *)((s8 *)arg2 + 8)))));
-    (*(f32 *)((s8 *)arg2 + 0)) = (f32) ((temp_fv0 * temp_ft1) - (temp_fs1_2 * temp_ft0));
+    sp10[2] = (((temp_fs3 * (*(f32 *)((s8 *)arg2 + 4))))) + (((temp_fs4 * (*(f32 *)((s8 *)arg2 + 8))))); (*(f32 *)((s8 *)arg2 + 0)) = (f32) ((temp_fv0 * temp_ft1) - (temp_fs1_2 * temp_ft0));
     (*(f32 *)((s8 *)arg2 + 4)) = (f32) ((temp_fs1_2 * sp10[0]) + (temp_fv0 * sp10[1]));
     (*(f32 *)((s8 *)arg2 + 8)) = sp10[2];
     (*(f32 *)((s8 *)arg2 + 0)) = (f32) -(*(f32 *)((s8 *)arg2 + 0));

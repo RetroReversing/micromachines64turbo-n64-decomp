@@ -25,7 +25,8 @@ extern void *D_80096A0C;
 
 s32 func_80038BAC(void *arg0) {
     s32 temp_s2;
-    s32 var_s0;
+    
+s32 __repair_phase_var_s0;
     s32 var_s1;
     
     s32 var_v0;
@@ -36,16 +37,16 @@ s32 func_80038BAC(void *arg0) {
 
     var_s1 = 0;
     temp_s2 = *(s16 *)(D_800941B0 + ((func_800589B0(M2C_FIELD(arg0, s16 *, 0x216)) & 0xFF) * 2));
-    var_s0 = D_80093270;
-    if (var_s0 < D_80093274) {
+    __repair_phase_var_s0 = D_80093270;
+    if (__repair_phase_var_s0 < D_80093274) {
         do {
-            temp_a0 = *(((func_800589B0((s16) var_s0) & 0xFF) * 2) + D_800941B0); temp = temp_s2 >= temp_a0; var_s1 += temp;
-            var_s0 += 1;
-        } while (var_s0 < D_80093274);
+            temp_a0 = *(s16 *)(((func_800589B0((s16) __repair_phase_var_s0) & 0xFF) * 2) + D_800941B0); temp = temp_s2 >= temp_a0; var_s1 += temp;
+            __repair_phase_var_s0 += 1;
+        } while ((temp = temp_a0 = __repair_phase_var_s0) < D_80093274);
     }
-    var_s0 = var_s1 - 1;
+    temp_s2 = var_s1 - 1;
     if (D_80094250 != 0) {
-        var_s0 = D_80094250 - 1;
+        temp_s2 = D_80094250 - 1;
     }
     if (D_8009328D == 0) {
         temp_a0 = M2C_FIELD(D_80096A0C, u8 *, 0x2950);
@@ -54,11 +55,11 @@ s32 func_80038BAC(void *arg0) {
             temp = ((temp_a0 * 5) + temp_a1) * 2;
             var_v0 = *(s16 *)(D_80094120 + temp) << 0x10;
         } else {
-            temp2 = ((var_s0 * 0x1E) + ((temp_a0 * 5) + temp_a1)) * 2;
+            temp2 = ((temp_s2 * 0x1E) + ((temp_a0 * 5) + temp_a1)) * 2;
             var_v0 = *(s16 *)(D_80094030 + temp2) << 0x10;
         }
     } else {
-        var_v0 = ((var_s0 * 0x64) + 0xE10) << 0x10;
+        var_v0 = ((temp_s2 * 0x64) + 0xE10) << 0x10;
     }
     return var_v0 >> 0x10;
 }

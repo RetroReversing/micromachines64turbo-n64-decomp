@@ -71,7 +71,7 @@ void func_800EFB58(void *arg0, s32 arg1)
   temp_v1_7 = *((s32 **) (((char *) (&D_800AD1E4)) + 0));
   *((s32 **) (((char *) (&D_800AD1E4)) + 0)) = (void *) (temp_v1_7 + 8);
   *((s32 *) (((char *) temp_v1_7) + 0)) = 0x03880010;
-  *((s32 **) (((char *) temp_v1_7) + 4)) = (void *) ((D_80107EC0) - 8);
+  *((s32 **) (((char *) temp_v1_7) + 4)) = (void *) (D_80107EC0 - 8);
   temp = arg1 & 0xFF;
   temp_a0 = temp;
   if (temp_a0 != 0x32)
@@ -104,13 +104,13 @@ void func_800EFB58(void *arg0, s32 arg1)
   temp_s3 = *((s32 *) (((char *) D_800AD200) + 0x11308));
   *((s32 *) (((char *) D_800AD200) + 0x11308)) = (s32) (temp_s3 + 0x40);
   temp_fv1 = sp10[0] * D_800CE0FC;
-  if (D_800CE100 <= temp_fv1)
+  if (!(D_800CE100 <= temp_fv1))
   {
-    sp20[0] = ((s32) (temp_fv1 - D_800CE100)) | 0x80000000;
+    sp20[0] = (s16) ((s32) temp_fv1);
   }
   else
   {
-    sp20[0] = (s16) ((s32) temp_fv1);
+    sp20[0] = ((s32) (temp_fv1 - D_800CE100)) | 0x80000000;
   }
   temp_fv1_2 = sp10[1];
   temp_fv1_2 *= D_800CE104;
@@ -122,14 +122,15 @@ void func_800EFB58(void *arg0, s32 arg1)
   {
     sp20[1] = ((s32) (temp_fv1_2 - D_800CE108)) | 0x80000000;
   }
-  temp_fv1_3 = sp10[2] * D_800CE10C;
-  if (D_800CE110 <= temp_fv1_3)
+  temp_fv1_3 = sp10[2];
+  temp_fv1_3 *= D_800CE10C;
+  if (!(D_800CE110 <= temp_fv1_3))
   {
-    sp20[2] = ((s32) (temp_fv1_3 - D_800CE110)) | 0x80000000;
+    sp20[2] = (s16) ((s32) temp_fv1_3);
   }
   else
   {
-    sp20[2] = (s16) ((s32) temp_fv1_3);
+    sp20[2] = ((s32) (temp_fv1_3 - D_800CE110)) | 0x80000000;
   }
   func_8002AA1C(0, 0, sp20, temp_s3);
   temp_s2_2 = *((s32 **) (((char *) (&D_800AD1E4)) + 0));

@@ -18,6 +18,7 @@ extern char D_80100A48[];
 extern char D_80100A8C[];
 
 void func_800E8FD4(void) {
+    char *__base_D_80100A48;
     volatile u64 scratch;
     s32 var_s0;
     u8 temp_a1;
@@ -32,7 +33,8 @@ void func_800E8FD4(void) {
     if ((temp_v1 == 4) || (temp_v1 == 6)) {
         var_s1 = *(D_80100A8C + var_s0);
     } else {
-        var_s1 = *(D_80100A48 + var_s0);
+        __base_D_80100A48 = D_80100A48;
+        var_s1 = *(__base_D_80100A48 + var_s0);
     }
     if (var_s1 != 0) {
         s32 var_s0_a1;

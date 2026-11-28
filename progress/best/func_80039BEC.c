@@ -38,7 +38,7 @@ s32 func_80039BEC(u8 arg0) {
         func_80028C44(D_800B2824, &sp20, 1);
         var_s4 = 1;
     }
-    var_v1 = sp10;
+    var_v1 = &(sp10)[var_s1];
     do { {
         *var_v1 = sp20 - 0x30;
         var_s1 += 1;

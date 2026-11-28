@@ -71,8 +71,8 @@ void func_8002FCDC(s16 arg0, s32 arg1, s16 arg2, void *arg3) {
     u16 var_s3;
     u32 temp_s5;
 
-    var_fs0 = 0.0f;
     temp_s7 = arg2;
+    var_fs0 = 0.0f;
     if (func_80087950(3) < 0x18) {
         if (D_80093440 != 0) {
             var_fs0 = D_80025DE0;

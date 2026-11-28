@@ -64,7 +64,7 @@ s32 __repair_subtotal;
     func_800449BC(func_800E61EC(0x380, 0));
     func_800447C8();
     func_80044120(1);
-    temp_v0 = (D_800B2D88 + 0xF) & ~0xF;
+    temp_s1 = (D_800B2D88 + 0xF); temp_v0 = temp_s1 & ~0xF;
     sp10 = temp_v0;
     temp_v0_2 = func_800E61EC(4, 0);
     func_8004360C(sp10, temp_v0_2, 4);
@@ -83,7 +83,7 @@ temp_s0 = __repair_subtotal + temp_v0;
     temp_v0_6 = func_800E61EC(temp_s1, 0);
     D_800B2D9C = temp_v0_6;
     func_80043928(temp_v0_6, sp10, temp_s1);
-    sp10 = (temp_s0 + temp_s1 + 0xF) & ~0xF;
+    temp_v0_9 = (temp_s0 + temp_s1 + 0xF); sp10 = temp_v0_9 & ~0xF;
     func_8004383C(&sp10, &D_800B2D80);
     if (D_800B2D94 == 5) {
         __repair_result_temp_s0 = func_80043AB4();

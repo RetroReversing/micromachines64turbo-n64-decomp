@@ -77,7 +77,7 @@ void func_8023C424_code_8022EED0(void) {
     M2C_FIELD(D_800AD1E4, s32 **, 0) = (void *) (temp_s2 + 8);
     M2C_FIELD(temp_s2, s32 *, 0) = 0x01040040;
     temp_s0_2 = osVirtualToPhysical(temp_s0);
-    M2C_FIELD(temp_s2, s32 *, 4) = (s32) ((temp_s0_2 - osVirtualToPhysical(D_800AD200)) + 0x01000000);
+    M2C_FIELD(temp_s2, s32 *, 4) = (s32) ((temp_s0_2 - osVirtualToPhysical((*(int *)((char *)D_800AD1E4 + 0x1c)))) + 0x01000000);
     temp_v1 = M2C_FIELD(D_800AD1E4, s32 **, 0);
     M2C_FIELD(D_800AD1E4, s32 **, 0) = (void *) (temp_v1 + 8);
     M2C_FIELD(temp_v1, s32 *, 0) = 0xE7000000;

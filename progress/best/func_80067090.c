@@ -26,15 +26,12 @@ void func_80067090(void) {
     s32 var_v1;
   s32 temp_v0_copy;
 
-     var_v1 = 0 << 0x10; 
-    var_a0 = 0;
-    do {
-        temp_v0_2 = (var_v1 >> 0x10) * 0x1C;
-        D_800BD430[var_v1 >> 0x10].f0 = temp_v0_2 + D_800BD444;
-        do { temp_v0 = var_a0 + 1; } while (0);
+     var_a0 = 0; 
+do {
+        D_800BD430[(var_a0 << 0x10) >> 0x10].f0 = (((var_a0 << 0x10) >> 0x10) * 0x1C) + D_800BD444;
+         temp_v0 = var_a0 + 1; 
         do { temp_v0_copy = temp_v0;
  var_a0 = temp_v0_copy; } while (0);
-        var_v1 = var_a0 << 0x10;
     } while (temp_v0 < 0x2D);
     do { D_800BD430[var_a0 - 1].f0 = 0; } while (0);
     D_800BD410 = D_800BD428;

@@ -43,11 +43,30 @@ s32 osVirtualToPhysical();
 s32 func_800E7DD4();
 s32 func_800E87B8();
 extern s32 D_80093278;
-typedef struct { char pad[44]; s16 value; } __repair_member_s16_2C;
-typedef struct { char pad[20]; s32 value; } __repair_member_s32_14;
-typedef struct { char pad[24]; s32 value; } __repair_member_s32_18;
-typedef struct { char pad[28]; s32 value; } __repair_member_s32_1C;
-typedef struct { u16 value; } __repair_global_u16;
+typedef struct 
+{
+  char pad[44];
+  s16 value;
+} __repair_member_s16_2C;
+typedef struct 
+{
+  char pad[20];
+  s32 value;
+} __repair_member_s32_14;
+typedef struct 
+{
+  char pad[24];
+  s32 value;
+} __repair_member_s32_18;
+typedef struct 
+{
+  char pad[28];
+  s32 value;
+} __repair_member_s32_1C;
+typedef struct 
+{
+  u16 value;
+} __repair_global_u16;
 extern __repair_global_u16 D_80094438;
 typedef union 
 {
@@ -58,7 +77,7 @@ typedef union
   } words;
   long long force_structure_alignment;
 } Gfx;
-extern Gfx *D_800AD1E4;
+extern Gfx *D_800AD1E4[];
 extern void *D_800AD200;
 extern char D_800B2CD9[];
 extern u32 D_800B2D78;
@@ -79,6 +98,11 @@ extern s32 D_800FFC90;
 extern char D_A026870[];
 extern s32 _Genld;
 extern s32 osRecvMesg;
+inline static char *inline_fn(char *arg0, int arg1)
+{
+  return arg0 + arg1;
+}
+
 void func_80045A18(void *arg0)
 {
   void *_cur1;
@@ -86,7 +110,7 @@ void func_80045A18(void *arg0)
   s32 *var_v0_2;
   s32 *temp_a0;
   s32 *temp_a0_3;
-  s32 *temp_a1_2;
+  
   s32 *temp_s0;
   s32 *temp_s0_2;
   s32 *temp_v0;
@@ -107,110 +131,104 @@ void func_80045A18(void *arg0)
   s32 temp_a2;
   s32 temp_s2;
   s32 temp_s3;
-  s32 temp_s3_2;
   s32 var_a0;
   s32 var_a1;
   s32 var_v0;
   u32 temp_a0_2;
   u32 temp_v1_6;
-  u8 temp_v1_9;
+  s32 temp_v1_9;
   s32 temp;
-  if ((D_800B2D94 != 5) || ((*((u32 *) (((char *) arg0) + 0x30))) != 0x34))
+  if ((D_800B2D94 != 5) || ((*((u32 *) inline_fn((char *) arg0, 0x30))) != 0x34))
   {
     sp10[0] = *((s32 *) (((char *) arg0) + 0x14));
-    sp10[1] = *((s32 *) (((char *) arg0) + 0x18));
-    sp10[2] = *((s32 *) (((char *) arg0) + 0x1C));
-    _cur1 = D_800AD200;
-    temp_s3 = *((s32 *) (((char *) _cur1) + 0x11308));
-    *((s32 *) (((char *) _cur1) + 0x11308)) = (s32) (temp_s3 + 0x40);
-    if ((*((u8 *) (((char *) arg0) + 0x40))) != 0)
     {
-      *((s32 *) (((char *) arg0) + 0x14)) = (s32) (*((s16 *) (((char *) arg0) + 0x28)));
-      *((s32 *) (((char *) arg0) + 0x18)) = (s32) (*((s16 *) (((char *) arg0) + 0x2A)));
-      *((s32 *) (((char *) arg0) + 0x1C)) = (s32) (*((s16 *) (((char *) arg0) + 0x2C)));
+      sp10[1] = *((s32 *) (((char *) arg0) + 0x18));
+      sp10[2] = *((s32 *) (((char *) arg0) + 0x1C));
+      _cur1 = D_800AD200;
+      temp_s3 = *((s32 *) (((char *) _cur1) + 0x11308));
+      *((s32 *) inline_fn((char *) _cur1, 0x11308)) = (s32) (temp_s3 + 0x40);
+      if ((*((u8 *) inline_fn((char *) arg0, 0x40))) != 0)
+      {
+        *((s32 *) (((char *) arg0) + 0x14)) = (s32) (*((s16 *) (((char *) arg0) + 0x28)));
+        *((s32 *) (((char *) arg0) + 0x18)) = (s32) (*((s16 *) inline_fn((char *) arg0, 0x2A)));
+        *((s32 *) (((char *) arg0) + 0x1C)) = (s32) (*((s16 *) inline_fn((char *) arg0, 0x2C)));
+      }
+      else
+      {
+        (*((__repair_member_s16_2C *) arg0)).value = (s16) (((u16) (*((s16 *) inline_fn((char *) arg0, 0x2C)))) + D_80094438.value);
+        ((__repair_member_s32_14 *) arg0)->value = (s32) (*((s16 *) inline_fn((char *) arg0, 0x28)));
+        ((__repair_member_s32_18 *) arg0)->value = (s32) (*((s16 *) inline_fn((char *) arg0, 0x2A)));
+        ((__repair_member_s32_1C *) arg0)->value = (s32) (*((s16 *) inline_fn((char *) arg0, 0x2C)));
+        *((s16 *) (((char *) arg0) + 0x2C)) = (s16) (((u16) (*((s16 *) (((char *) arg0) + 0x2C)))) - D_80094438.value);
+      }
+      func_8004B2EC(arg0, temp_s3);
+      gRawWords(D_800AD1E4[0]++, 0x01040040, osVirtualToPhysical(temp_s3));
+      { gDPPipeSync(D_800AD1E4[0]++); gRawWords(D_800AD1E4[0]++, 0xB900031D, 0x552078); }
     }
-    else
-    {
-      (((__repair_member_s16_2C *) arg0)->value) = (s16) (((u16) (*((s16 *) (((char *) arg0) + 0x2C)))) + D_80094438.value);
-      (((__repair_member_s32_14 *) arg0)->value) = (s32) (*((s16 *) (((char *) arg0) + 0x28)));
-      (((__repair_member_s32_18 *) arg0)->value) = (s32) (*((s16 *) (((char *) arg0) + 0x2A)));
-      (((__repair_member_s32_1C *) arg0)->value) = (s32) (*((s16 *) (((char *) arg0) + 0x2C)));
-      *((s16 *) (((char *) arg0) + 0x2C)) = (s16) (((u16) (*((s16 *) (((char *) arg0) + 0x2C)))) - D_80094438.value);
-    }
-    func_8004B2EC(arg0, temp_s3);
-    gRawWords(D_800AD1E4++, 0x01040040, osVirtualToPhysical(temp_s3));
-    gDPPipeSync(D_800AD1E4++);
-    gRawWords(D_800AD1E4++, 0xB900031D, 0x552078);
-    gDPSetCombine(D_800AD1E4++, 0xffffff, 0xFFFE793C);
-    gRawWords(D_800AD1E4++, 0xB6000000, -1);
-    gRawWords(D_800AD1E4++, 0xB7000000, 0x20205);
-    do
-    {
-      temp_v1_6 = *((u32 *) (((char *) arg0) + 0x30));
-    }
-    while (0);
+    gDPSetCombine(D_800AD1E4[0]++, 0xffffff, 0xFFFE793C);
+    gRawWords(D_800AD1E4[0]++, 0xB6000000, -1);
+    gRawWords(D_800AD1E4[0]++, 0xB7000000, 0x20205);
+    temp_v1_6 = *((u32 *) inline_fn((char *) arg0, 0x30));
     if (((u32) D_800B2D78) < temp_v1_6)
     {
       temp = ((s32) (((s32) 0x54) - ((s32) temp_v1_6))) / 2;
-      temp_s3_2 = temp;
-      temp_s2 = temp_s3_2 * 2;
-      gRawWords(D_800AD1E4++, 0xBC002C06, func_80044080(*(D_800B2CD9 + temp_s2), *((u8 *) (((char *) arg0) + 0x3D))));
-      if ((0x53 - temp_s2) == (*((u32 *) (((char *) arg0) + 0x30))))
+      gRawWords(D_800AD1E4[0]++, 0xBC002C06, func_80044080(*inline_fn(D_800B2CD9, temp_s2 = temp * 2), *((u8 *) inline_fn((char *) arg0, 0x3D))));
+      if ((0x53 - temp_s2) == (*((u32 *) (0x30 + ((char *) arg0)))))
       {
         var_a1 = temp_s2;
       }
       else
       {
-        var_a1 = (temp_s3_2 * 2) + 1;
+        var_a1 = (temp * 2) + 1;
       }
       temp_a2 = var_a1 * 0x14;
-      if ((*((s32 *) (D_800B2E1C + temp_a2))) != 0)
+      if ((*((s32 *) inline_fn(D_800B2E1C, temp_a2))) != 0)
       {
-        gRawWords(D_800AD1E4++, 0xBC003C06, *((s32 *) (D_800B2E1C + temp_a2)));
+        gRawWords(D_800AD1E4[0]++, 0xBC003C06, *((s32 *) (D_800B2E1C + temp_a2)));
       }
-      temp_s2 = var_a1 * 0x14;
-      gRawWords(D_800AD1E4++, 0xBC001006, (*((s32 *) (D_800B2E18 + temp_s2))) - (*((s32 *) (D_800B2E14 + temp_s2))));
-      if (((u16) (*((u16 *) (((char *) arg0) + 0x3C)))) < 8U)
+      gRawWords(D_800AD1E4[0]++, 0xBC001006, (*((s32 *) (D_800B2E18 + (temp_s2 = var_a1 * 0x14)))) - (*((s32 *) inline_fn(D_800B2E14, temp_s2))));
+      if (((u16) (*((u16 *) inline_fn((char *) arg0, 0x3C)))) < 8U)
       {
-        gRawWords(D_800AD1E4++, 0x06000000, D_800B2E10[var_a1].f0);
+        gRawWords(D_800AD1E4[0]++, 0x06000000, D_800B2E10[var_a1].f0);
       }
     }
     else
     {
-      temp_a0_2 = *((u32 *) (((char *) arg0) + 0x30));
+      temp_a0_2 = *((u32 *) inline_fn((char *) arg0, 0x30));
       if ((*((s32 *) ((temp_a0_2 * 4) + D_800B2D90))) != 0)
       {
-        temp_v1_9 = *((u8 *) (((char *) arg0) + 0x50));
+        temp_v1_9 = *((u8 *) inline_fn((char *) arg0, 0x50));
         if (temp_v1_9 == 0xFF)
         {
           if ((D_800B2D94 == 5) && (temp_a0_2 == 0x1D))
           {
-            temp_v1_10 = D_800AD1E4;
-            D_800AD1E4 = temp_v1_10 + 8;
-            *((s32 *) (((char *) temp_v1_10) + 0)) = 0xE7000000;
-            *((s32 *) (((char *) temp_v1_10) + 4)) = 0;
-            temp_a1_2 = D_800AD1E4;
-            D_800AD1E4 = ((s8 *) temp_a1_2) + 8;
-            *((s32 *) (((char *) temp_a1_2) + 0)) = 0xFD100000;
-            *((s32 **) (((char *) temp_a1_2) + 4)) = (void *) ((D_800FFC90 << 5) + D_A026870);
-            gDPTileSync(D_800AD1E4++);
-            gDPSetTile(D_800AD1E4++, 0, 0, 0, 0x100, 7, 0, 0, 0, 0, 0, 0, 0);
-            gDPLoadSync(D_800AD1E4++);
-            gDPLoadTLUTCmd(D_800AD1E4++, 7, 0xf);
-            gDPPipeSync(D_800AD1E4++);
+            s32 *var_v0_2_a1;
+            temp_v1_10 = D_800AD1E4[0];
+            D_800AD1E4[0] = inline_fn((s8 *) temp_v1_10, 8);
+            *((s32 *) inline_fn((char *) temp_v1_10, 0)) = 0xE7000000;
+            *((s32 *) inline_fn((char *) temp_v1_10, 4)) = 0;
+            var_v0_2_a1 = D_800AD1E4[0];
+            D_800AD1E4[0] = ((s8 *) var_v0_2_a1) + 8;
+            *((s32 *) (((char *) var_v0_2_a1) + 0)) = 0xFD100000;
+            *((s32 **) inline_fn((char *) var_v0_2_a1, 4)) = (void *) ((D_800FFC90 << 5) + D_A026870);
+            gDPTileSync(D_800AD1E4[0]++);
+            gDPSetTile(D_800AD1E4[0]++, 0, 0, 0, 0x100, 7, 0, 0, 0, 0, 0, 0, 0);
+            gDPLoadSync(D_800AD1E4[0]++);
+            gDPLoadTLUTCmd(D_800AD1E4[0]++, 7, 0xf);
+            gDPPipeSync(D_800AD1E4[0]++);
           }
           if ((D_80093278 + 1) >= (0x15 + 1))
           {
             if (((D_80093278 == 0x17) | (D_80093278 == 0x19)) != 0)
             {
-              gDPSetPrimColor(D_800AD1E4++, 0, 0, 0x18, 0xa8, 0xc0, 0xff);
+              gDPSetPrimColor(D_800AD1E4[0]++, 0, 0, 0x18, 0xa8, 0xc0, 0xff);
             }
             else
             {
-              gDPSetPrimColor(D_800AD1E4++, 0, 0, 0x10, 0xc0, 0x10, 0xff);
+              gDPSetPrimColor(D_800AD1E4[0]++, 0, 0, 0x10, 0xc0, 0x10, 0xff);
             }
           }
-          gRawWords(D_800AD1E4++, 0x06000000, *((s32 *) (((*((u32 *) (((char *) arg0) + 0x30))) * 4) + D_800B2D90)));
+          gRawWords(D_800AD1E4[0]++, 0x06000000, *((s32 *) (((*((u32 *) (((char *) arg0) + 0x30))) * 4) + D_800B2D90)));
         }
         else
           if (temp_v1_9 == 0xFA)
@@ -221,18 +239,16 @@ void func_80045A18(void *arg0)
         {
           if (((u32) (((*((u8 *) (((char *) arg0) + 0x50))) + 0x10) & 0xFF)) < 5U)
           {
-            var_a0 = (*((u8 *) (((char *) arg0) + 0x50))) * 0x4D0;
-            var_v0_2 = (&_Genld) + 0x36C;
+            var_a0 = (*((u8 *) inline_fn((char *) arg0, 0x50))) * 0x4D0;
+            var_v0_2 = inline_fn(&_Genld, 0x36C);
           }
           else
             if (((u32) (((*((u8 *) (((char *) arg0) + 0x50))) + 0x1A) & 0xFF)) < 4U)
           {
-            var_v0_2 = (&osRecvMesg) + 0xB0;
-            do
-            {
-              var_a0 = (*((u8 *) (((char *) arg0) + 0x50))) * 0x4D0;
-            }
-            while (0);
+            var_v0_2 = inline_fn(&osRecvMesg, 0xB0);
+            
+              do { var_a0 = (*((u8 *) (((char *) arg0) + 0x50))) * 0x4D0; } while (0);
+            
           }
           else
           {
@@ -243,10 +259,10 @@ void func_80045A18(void *arg0)
         }
       }
     }
-    gRawWords(D_800AD1E4++, 0xBD000000, 0);
+    gRawWords(D_800AD1E4[0]++, 0xBD000000, 0);
     *((s32 *) (((char *) arg0) + 0x14)) = sp10[0];
-    *((s32 *) (((char *) arg0) + 0x18)) = sp10[1];
-    *((s32 *) (((char *) arg0) + 0x1C)) = sp10[2];
+    *((s32 *) inline_fn((char *) arg0, 0x18)) = sp10[1];
+    *((s32 *) inline_fn((char *) arg0, 0x1C)) = sp10[2];
   }
 }
 

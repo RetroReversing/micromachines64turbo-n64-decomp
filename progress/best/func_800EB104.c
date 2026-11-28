@@ -16,6 +16,7 @@ extern void *D_80096A0C;
 
 s32 func_800EB104(void) {
     void *p80096A0C;
+    void *p80096A0C_1;
     u8 __repair_frame[8];
     s32 var_a1;
     s32 var_a2;
@@ -33,26 +34,29 @@ p80096A0C = 0;
     var_a2 = 2;
     if ((temp_v1 == 7) || (var_v0 = 2, (temp_v1 == 0xB))) {
   s32 temp2;
-        p80096A0C = D_80096A0C;
-        temp2 = (s32) (*(u8 *)((s8 *)p80096A0C + 0x6E));
+        p80096A0C_1 = D_80096A0C;
+        temp2 = (s32) (*(u8 *)((s8 *)p80096A0C_1 + 0x6E));
         var_a1 = 0;
         if (temp2 > 0) {
             
-            p80096A0C = D_80096A0C;
-            var_v0_2 = p80096A0C;
-loop_4:
+            p80096A0C_1 = D_80096A0C;
+            var_v0_2 = p80096A0C_1;
+for (;;)
+{
             temp_a0 = (*(u8 *)((s8 *)var_v0_2 + 0x75));
             if (((temp_a0 == 5) | (temp_a0 == 0x11)) == 0) {
                 temp = (temp_a0 == 6) | (temp_a0 == 0xA);
                 var_a2 = temp == 0;
             } else {
                 var_a1 += 1;
-                p80096A0C = D_80096A0C;
-                var_v0_2 = p80096A0C + var_a1;
+                p80096A0C_1 = D_80096A0C;
+                var_v0_2 = p80096A0C_1 + var_a1;
                 if (var_a1 < (s32) (*(u8 *)((s8 *)D_80096A0C + 0x6E))) {
-                    goto loop_4;
+                    continue;
                 }
             }
+break;
+}
         }
         var_v0 = var_a2;
     }

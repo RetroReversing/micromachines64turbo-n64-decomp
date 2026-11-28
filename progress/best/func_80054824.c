@@ -74,7 +74,7 @@ void func_80054824(void *arg0, s16 arg1) {
         } else {
             temp_v1 = M2C_FIELD(arg0, u16 *, 0x11C);
             var_v0_2 = 5;
-            if ((u32) (temp_v1 - 5) >= 2U) {
+            do { if ((u32) (temp_v1 - 5) >= 2U) {
                 var_v0_2 = 5;
                 if ((((s16) temp_v1 == 0xA) | ((s16) temp_v1 == 0xE)) == 0) {
                     var_v0_2 = 5;
@@ -85,7 +85,7 @@ void func_80054824(void *arg0, s16 arg1) {
                         }
                     }
                 }
-            }
+            } } while (0);
             func_8005FE90(M2C_FIELD(arg0, s32 *, 0xD4), M2C_FIELD(arg0, s32 *, 0xD8), M2C_FIELD(arg0, s32 *, 0xDC), 0xF0, var_v0_2);
         }
         func_80038B7C(arg0);

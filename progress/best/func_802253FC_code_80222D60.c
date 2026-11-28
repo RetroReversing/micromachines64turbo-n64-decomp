@@ -1,4 +1,4 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,9 +16,6 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern short D_800BBDFE;
-extern signed char D_800BBE0A;
-extern signed char D_800BBE09;
 s32 func_800572EC();
 s32 func_80225218_code_80222D60();
 s32 func_802252A8_code_80222D60();
@@ -28,6 +25,7 @@ s32 func_802273C8_code_80222D60();
 s32 func_8023E110();
 extern void *D_80096A0C;
 extern s32 D_80096B14;
+extern char D_800BBDFE[];
 extern char D_802288C0_code_80222D60[];
 
 void func_802253FC_code_80222D60(void) {
@@ -38,9 +36,9 @@ void func_802253FC_code_80222D60(void) {
     u8 temp_v1_2;
 
     M2C_FIELD(D_80096A0C, u8 *, 0x85) = 0U;
-    D_800BBDFE = 0;
-    D_800BBE0A = 2;
-    D_800BBE09 = 0;
+    M2C_FIELD(D_800BBDFE, s16 *, 0) = 0;
+    M2C_FIELD(D_800BBDFE, s8 *, 0xC) = 2;
+    M2C_FIELD(D_800BBDFE, s8 *, 0xB) = 0;
     func_800572EC(D_800BBDFE + 6, 1, 0xF, 0, -0x15E, 0, 1);
     func_800572EC(D_800BBDFE + 7, 0, 1, 0, 0, 0, 0);
     var_s0 = 0;

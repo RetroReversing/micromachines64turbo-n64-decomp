@@ -58,7 +58,6 @@ void func_80231A00_code_8022EED0(void) {
     s32 temp_s0_2;
     s32 temp_s0_3;
     s32 temp_s0_4;
-    s32 temp_s1;
     s32 temp_s5;
     s32 temp_s6;
     s32 temp_v0_3;
@@ -188,16 +187,15 @@ void func_80231A00_code_8022EED0(void) {
         var_s0 = 0;
         temp = var_s0 & 0xFFFF;
         temp_v0_2 = var_s4 & 0xFFFF;
-        temp_s1 = temp_v0_2 << 5;
-        temp_s6 = temp_s1 + 0x80;
-        temp_s5 = temp_s1 + 0x40;
+        temp_s5 = (temp_v0_2 * 0x20) + 0x40;
+        temp_s6 = (temp_v0_2 * 0x20) + 0x80;
 loop_6:
         temp_s2 = temp;
         temp = temp_s2 << 5;
         sp20[0] = temp_s6;
         sp20[1] = 0;
         sp20[2] = temp;
-        sp30[0] = temp_s1;
+        sp30[0] = (temp_v0_2 * 0x20);
         sp30[1] = 0;
         temp_v1 = temp + 0x80;
         sp30[2] = temp_v1;
@@ -208,7 +206,7 @@ loop_6:
         sp70[1] = 0;
         temp_v0_3 = temp + 0x40;
         sp70[2] = temp_v0_3;
-        sp80[0] = temp_s1;
+        sp80[0] = (temp_v0_2 * 0x20);
         sp80[1] = 0;
         sp80[2] = temp_v0_3;
         sp90[0] = temp_s6;
@@ -220,7 +218,7 @@ loop_6:
         spB0[0] = temp_s5;
         spB0[1] = 0;
         spB0[2] = temp_v1;
-        spC7 = func_8022FFB8_code_8022EED0(temp_s1, 0, temp, temp_s1, 0, temp);
+        spC7 = func_8022FFB8_code_8022EED0((temp_v0_2 * 0x20), 0, temp, (temp_v0_2 * 0x20), 0, temp);
         spCF = func_8022FFB8_code_8022EED0(sp20[0], sp20[1], temp);
         spD7 = func_8022FFB8_code_8022EED0(sp30[0], sp30[1], sp30[2]);
         spDF = func_8022FFB8_code_8022EED0(sp40[0], sp40[1], sp40[2]);

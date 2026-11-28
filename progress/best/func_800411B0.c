@@ -1,4 +1,5 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
+/* Draft from identical target func_800424C8, retargeted and judged independently. */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -7,44 +8,34 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
 #define M2C_ERROR(desc) (0)
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-/* a branch below leaves the function (its target is before or after what the project filed as this function): it is drafted as a return, so check where this function really starts and ends */
-u8 func_800411B0(s32 arg0) {
-    int temp_v1_2;
-    int var_v0;
-    void *temp_v1;
-    void *temp;
+extern u8 D_80093268;
+extern s32 D_80093278;
+extern char D_800942EC[];
+extern void *D_80096A0C;
 
-    do {
-    temp = *(void **)0x80096A0C;
-    temp_v1 = temp;
-    var_v0 = M2C_FIELD(temp_v1, u8 *, 0x6A);
-    } while (0);
-    if (var_v0 != 0) {
-        do { var_v0 = *(u8 *)0x80093268; } while (0);
-        if (var_v0 == 0) {
-            do { temp_v1_2 = 7; } while (0);
-            if (M2C_FIELD(temp_v1, u8 *, 0x71) != 0) {
-                do { var_v0 = 0xE; } while (0);
-                if (M2C_FIELD(temp_v1, u8 *, 0x70) == 7) {
-                    temp_v1_2 = M2C_FIELD(*(s32 *)0x80096A0C, u8 *, 0x70);
-                    do { var_v0 = 0xB; } while (0);
-                    if ((temp_v1_2 != 7)) {
-                        if ((temp_v1_2 == 0xB)) {
-                            return M2C_FIELD((*(s32 *)0x80096A0C + arg0), u8 *, 0x75);
-                        }
-                    }
-                }
-            }
-        }
+u8 func_800411B0(s32 arg0) {
+char *__repair_addr;
+
+    char *__base_D_8009438C;
+    u8 temp_v1;
+    u8 var_v0;
+
+    if (!(((*(u8 *)((s8 *)D_80096A0C + 0x6A)) == 0) || (D_80093268 != 0) || ((*(u8 *)((s8 *)D_80096A0C + 0x71)) == 0) || (var_v0 = 0xE, ((*(u8 *)((s8 *)D_80096A0C + 0x70)) == 7)))) {
+        return var_v0;
     }
+    if (((temp_v1 = (*(u8 *)((s8 *)D_80096A0C + 0x70))) == 7) || (temp_v1 == 0xB)) {
+        return (*(u8 *)((s8 *)(D_80096A0C + arg0) + 0x75));
+    }
+    __base_D_8009438C = D_800942EC;
+__repair_addr = (char *)((((arg0 << 2) + arg0) << 4) + __base_D_8009438C + D_80093278);
+
+    var_v0 = *(s32 *)(__repair_addr);
+    /* Duplicate return node #8. Try simplifying control flow for better match */
+    return var_v0;
     return var_v0;
 }

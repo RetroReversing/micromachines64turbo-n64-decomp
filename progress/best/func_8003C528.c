@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern s32 D_800AD208;
 extern s32 D_800B8560;
-typedef struct { u16 f0; u8 pad[22]; } Slot_800B8584;
+typedef struct { u8 f0; u8 pad[23]; } Slot_800B8584;
 extern Slot_800B8584 D_800B8584[];
 extern char D_802081A8[];
 

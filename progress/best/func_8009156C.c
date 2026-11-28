@@ -29,7 +29,7 @@ void func_8009156C(void) {
         D_800CD208 -= 1;
     }
     __base_D_800CD1F0 = &D_800CD1F0;
-    sp14 = (*__base_D_800CD1F0);
+    sp14 = (*(&D_800CD1F0));
 loop_5:
     if (sp14 != NULL) {
         M2C_FIELD(sp14, s32 *, 8) = (s32) (M2C_FIELD(sp14, s32 *, 8) - 1);

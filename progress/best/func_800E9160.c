@@ -34,6 +34,7 @@ char *__repair_addr;
 s32 __repair_phase_var_a0;
 s32 __repair_phase_var_a0_entry;
     u32 temp;
+    void *temp2;
 
     func_8002CC90();
     __repair_phase_var_a0_entry = 0;
@@ -50,7 +51,7 @@ __repair_addr = (char *)((D_80096A0C + ((var_a0 & 0xFF) * 0x10)));
             goto block_21;
         }
         if (D_80100ACB != 0) {
-            D_80100ACA = D_80100ACB;
+            D_80100ACA = (*(u8 *)((s8 *)&D_80100ACA + 0x1));
             D_80100ACB = 0;
         }
         switch (D_80100ACA) {
@@ -77,7 +78,8 @@ __repair_addr = (char *)((D_80096A0C + ((var_a0 & 0xFF) * 0x10)));
             D_80100AC8 = 0;
             __repair_phase_var_a0_a1 = 0;
 loop_17:
-            M2C_FIELD((D_80096A0C + ((__repair_phase_var_a0_a1 & 0xFF) * 0x10)), s8 *, 0x2989) = __repair_phase_var_a0_a1;
+            temp2 = D_80096A0C + ((__repair_phase_var_a0_a1 & 0xFF) * 0x10);
+            M2C_FIELD(temp2, s8 *, 0x2989) = __repair_phase_var_a0_a1;
             __repair_phase_var_a0_a1 += 1;
             temp = (u32) (__repair_phase_var_a0_a1 & 0xFF);
             if (temp < 8U) {

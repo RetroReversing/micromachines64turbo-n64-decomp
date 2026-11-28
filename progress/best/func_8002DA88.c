@@ -58,7 +58,7 @@ void func_8002DA88(void) {
     func_8004AD28(sp10, &D_800AD1C0);
     sp24[0] += (*(s16 *)((s8 *)D_80100670 + 0));
     sp24[1] += (*(s16 *)((s8 *)D_80100670 + 2));
-    func_800DC72C(&D_80100670);
+    func_800DC72C();
     func_80047250();
     func_80038600(sp10);
     func_800D4BA0();
@@ -81,11 +81,7 @@ void func_8002DA88(void) {
         if ((D_80093288 != 0) || ((u32) (D_80093278 - 0x15) < 9U)) {
             goto block_7;
         }
-        func_8004DD60();
-        if ((func_8002B4BC() & 0xFF) == 1) {
-            func_8005E3C8();
-        }
-        return;
+        goto repair_exit;
     }
 block_7:
     if ((func_8002B4BC() & 0xFF) == 1) {
@@ -95,4 +91,11 @@ block_7:
     func_80067540(sp10, &D_80125280);
     func_80065018();
     func_8004DD60();
+    return;
+repair_exit:
+    func_8004DD60();
+        if ((func_8002B4BC() & 0xFF) == 1) {
+            func_8005E3C8();
+        }
+        return;
 }

@@ -13,15 +13,16 @@ extern s32 D_800CCFC4;
 short func_80090304(s32 arg0)
 {
   s32 temp_copy;
-  f64 __repair_pin_0 = 2.0;
+  f64 __repair_pin_0;
   s32 sp10;
   u16 sp12;
+  unsigned short sp12_b1;
   void *sp14;
   void *sp18;
   f64 var_fv1;
   s32 temp_v1_10;
   u16 temp_v1;
-  u16 temp_v1_11;
+  volatile unsigned int temp_v1_11;
   u16 temp_v1_12;
   u16 temp_v1_2;
   u16 temp_v1_3;
@@ -33,6 +34,7 @@ short func_80090304(s32 arg0)
   u16 temp_v1_9;
   void *temp_v0;
   int temp;
+  __repair_pin_0 = 2.0;
   temp_v0 = (*((s32 *) (((char *) D_800CCFA0) + 0x34))) + 0x20;
   do
   {
@@ -43,7 +45,7 @@ short func_80090304(s32 arg0)
   while (0);
   do
   {
-    sp12 = temp_v1 + 1;
+    sp12_b1 = temp_v1 + 1;
   }
   while (0);
   sp14 = temp_v0;
@@ -52,7 +54,7 @@ short func_80090304(s32 arg0)
     *((u8 *) (((char *) temp_v0) + 0x24)) = (u8) (*((u8 *) (((char *) (((temp_v1 & 0xFFFF) * 4) + arg0)) + 3)));
   }
   while (0);
-  temp_v1_2 = sp12;
+  temp_v1_2 = sp12_b1;
   sp12 = temp_v1_2 + 1;
   *((s32 *) (((char *) temp_v0) + 0x1C)) = (s32) (*((s32 *) (((temp_v1_2 & 0xFFFF) * 4) + arg0)));
   *((s32 *) (((char *) temp_v0) + 0x20)) = (s32) D_800CCFB0;
@@ -64,11 +66,19 @@ short func_80090304(s32 arg0)
   if (sp10 < ((u32) (*((u32 *) (((char *) sp14) + 0x1C)))))
   {
     *((s16 *) ((sp10 * 2) + (*((s32 *) (((char *) sp14) + 0x14))))) = 0;
-    sp10 += 1;
+    do
+    {
+      sp10 += 1;
+    }
+    while (0);
     goto loop_1;
   }
 
-  sp10 = 0;
+  do
+  {
+    sp10 = 0;
+  }
+  while (0);
   loop_5:
   if (sp10 <= (((u32) ((*((u8 *) (((char *) sp14) + 0x24))) & 0xFFFF)) - 1))
   {
@@ -81,7 +91,11 @@ short func_80090304(s32 arg0)
     *((s32 *) (((char *) sp18) + 4)) = (s32) (*((s32 *) (((temp_v1_4 & 0xFFFF) * 4) + arg0)));
     temp_v1_5 = sp12;
     temp = temp_v1_5 + 1;
-    sp12 = temp;
+    do
+    {
+      sp12 = temp;
+    }
+    while (0);
     *((u16 *) (((char *) sp18) + 0xA)) = (u16) (*((u16 *) (((char *) (((temp_v1_5 & 0xFFFF) * 4) + arg0)) + 2)));
     temp_v1_6 = sp12;
     sp12 = temp_v1_6 + 1;
@@ -104,7 +118,11 @@ short func_80090304(s32 arg0)
       var_fv1 = (f64) temp_v1_10;
       if (temp_v1_10 < 0)
       {
-        var_fv1 += D_800277D0;
+        do
+        {
+          var_fv1 += D_800277D0;
+        }
+        while (0);
       }
       *((f32 *) (((char *) sp18) + 0x1C)) = (f32) ((((f64) (*((f32 *) ((s32 *) (((temp_v1_9 & 0xFFFF) * 4) + arg0))))) / D_800277C8) * var_fv1);
       *((f32 *) (((char *) sp18) + 0x14)) = (f32) D_800277D8;
@@ -138,9 +156,17 @@ short func_80090304(s32 arg0)
     else
     {
       *((u16 **) (((char *) sp18) + 0x20)) = NULL;
-      sp12 += 1;
+      do
+      {
+        sp12 += 1;
+      }
+      while (0);
     }
-    sp10 += 1;
+    do
+    {
+      sp10 += 1;
+    }
+    while (0);
     goto loop_5;
   }
 

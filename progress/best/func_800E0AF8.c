@@ -17,7 +17,7 @@ M2C_UNK func_8007B520(M2C_UNK *, s32, f32, f32, f32, f32, f32, f32, s32, f32, s3
 s32 osVirtualToPhysical(M2C_UNK *);                       /* extern */
 M2C_UNK guPerspective(M2C_UNK *, u16 *, f32, f32, f32, f32, f32); /* extern */
 extern M2C_UNK D_800AD1E4;
-extern void *D_800AD200;
+extern void *D_800AD200[];
 extern f32 D_800CD900;
 extern f32 D_800CD904;
 extern f32 D_800CD908;
@@ -42,10 +42,10 @@ void func_800E0AF8(void) {
     void *temp_v1_2;
     void *temp_v1_3;
 
-    D_80125354 = M2C_FIELD(D_800AD200, M2C_UNK **, 0x11308);
-    M2C_FIELD(D_800AD200, M2C_UNK **, 0x11308) = (M2C_UNK *) (M2C_FIELD(D_800AD200, M2C_UNK **, 0x11308) + 0x40);
-    D_8011EB78 = M2C_FIELD(D_800AD200, M2C_UNK **, 0x11308);
-    M2C_FIELD(D_800AD200, M2C_UNK **, 0x11308) = (M2C_UNK *) (M2C_FIELD(D_800AD200, M2C_UNK **, 0x11308) + 0x40);
+    D_80125354 = M2C_FIELD(D_800AD200[0], M2C_UNK **, 0x11308);
+    M2C_FIELD(D_800AD200[0], M2C_UNK **, 0x11308) = (M2C_UNK *) (M2C_FIELD(D_800AD200[0], M2C_UNK **, 0x11308) + 0x40);
+    D_8011EB78 = M2C_FIELD(D_800AD200[0], M2C_UNK **, 0x11308);
+    M2C_FIELD(D_800AD200[0], M2C_UNK **, 0x11308) = (M2C_UNK *) (M2C_FIELD(D_800AD200[0], M2C_UNK **, 0x11308) + 0x40);
     func_80029910(D_800CD900, D_800CD904);
     temp_fs0 = D_800CD908;
     guPerspective(D_8011EB78, &sp30, 68.0f, 1.27f, temp_fs0, D_800CD90C, temp_fs0);

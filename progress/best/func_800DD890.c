@@ -21,9 +21,10 @@ extern char D_8011745E[];
 extern char D_8011ACC2[];
 extern char D_8011ACC6[];
 
-void func_800DD890(s32 arg0_in) {
+void func_800DD890(s32 arg0_in_in) {
+  s32 arg0_in;
   s32 arg0;
-    s32 var_a0;
+    
     s32 temp_s1;
     s32 temp_v0_2;
     s32 var_a0_2;
@@ -31,15 +32,16 @@ void func_800DD890(s32 arg0_in) {
     u16 temp_v0;
     void *temp_a1;
 
-    (void)&temp_v0;
-    temp_v0 = *(u16 *)(D_8011ACC2 + ((arg0_in & 0xFF) * 8));
-  arg0 = arg0_in;
+    arg0 = arg0_in_in;
+  arg0_in = arg0_in_in;
+  (void)&temp_v0;
+  temp_v0 = *(u16 *)(D_8011ACC2 + ((arg0_in & 0xFF) * 8));
   arg0_in = 0;
     if (((s16) temp_v0 != -4) && (D_800BD100 = 1, temp_s1 = arg0 & 0xFF, ((s16) temp_v0 != -2))) {
-        var_a0 = (s16) temp_v0;
+        arg0_in = (s16) temp_v0;
 for (;;)
 {
-        temp_v0_2 = var_a0 * 0x24;
+        temp_v0_2 = arg0_in * 0x24;
         temp_a1 = temp_v0_2 + D_8011745E;
         temp_s0 = *(u16 *)(D_8011745A + temp_v0_2);
         if ((u8) D_80117437 < (u8) M2C_FIELD(temp_a1, u8 *, 9)) {
@@ -47,14 +49,14 @@ for (;;)
             M2C_FIELD(temp_a1, u8 *, 9) -= D_80117437;
             goto block_9;
         }
-        func_800DBB9C((s32) var_a0, temp_s1);
+        func_800DBB9C((s32) arg0_in, temp_s1);
         var_a0_2 = temp_s0 << 0x10;
-        if (*(u16 *)(D_8011ACC6 + ((temp_s1 << 3))) == 0) {
+        if (*(s16 *)(D_8011ACC6 + ((temp_s1 << 3))) == 0) {
             func_800DB8C4(temp_s1);
             return;
         }
 block_9:
-        var_a0 = (s16) (var_a0_2 >> 0x10);
+        arg0_in = (s16) (var_a0_2 >> 0x10);
         if ((var_a0_2 >> 0x10) == -2) {
 
         } else {

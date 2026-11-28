@@ -16,12 +16,11 @@ void func_8023021C_code_8022EED0(s32 arg0, void *arg1)
   s32 var_s3;
   u8 *temp_s6;
   u8 *var_v0;
-  u8 *var_v0_1;
   void *temp_s0;
   if (arg1 != NULL)
   {
     *((u16 *) (((char *) arg1) + 0x40)) = 0U;
-    var_s3 = 0;
+    /*__repair_loop_weight*/do { var_s3 = 0; } while (0);
     if ((*((u32 *) (D_800B0228 + (arg0 * 4)))) != (-1))
     {
       temp_s5 = arg0 << 9;
@@ -32,9 +31,9 @@ void func_8023021C_code_8022EED0(s32 arg0, void *arg1)
       var_v0 = temp_s6;
       loop_goto_1:
       {
- do { if ((*var_v0) != 0) { temp_s1 = var_s3 << 5; __base_D_800AF8B0 = D_800AF8B0; temp_s0 = temp_s5 + (temp_s1 + __base_D_800AF8B0); func_80036250(temp_s0 + 0xE); func_80036250(temp_s0 + 0xA, &sp20); func_80059360(arg1 + (((*((u16 *) (((char *) arg1) + 0x40))) * 0x16) + 0x62), sp10); func_80059360(arg1 + (((*((u16 *) (((char *) arg1) + 0x40))) * 4) + 0x1C2), &sp20); ; *((s32 *) (((*((u16 *) (((char *) arg1) + 0x40))) * 4) + arg1)) = *((s32 *) (D_800AF8B4 + (temp_s1 + temp_s5))); *((u16 *) (((char *) (((*((u16 *) (((char *) arg1) + 0x40))) * 2) + arg1)) + 0x42)) = (u16) (*((u16 *) (D_800AF8B8 + (temp_s1 + temp_s5)))); *((u16 *) (((char *) arg1) + 0x40)) += 1; } } while (0);
+ do { temp_s1 = var_s3 << 5; if ((*var_v0) != 0) { __base_D_800AF8B0 = D_800AF8B0; temp_s1_2 = (temp_s1 + __base_D_800AF8B0); temp_s0 = temp_s5 + temp_s1_2; func_80036250(temp_s0 + 0xE); func_80036250(temp_s0 + 0xA, &sp20); func_80059360(arg1 + (((*((u16 *) (((char *) arg1) + 0x40))) * 0x16) + 0x62), sp10); func_80059360(arg1 + (((*((u16 *) (((char *) arg1) + 0x40))) * 4) + 0x1C2), &sp20); ; *((s32 *) (((*((u16 *) (((char *) arg1) + 0x40))) * 4) + arg1)) = *((s32 *) (D_800AF8B4 + (temp_s1 + temp_s5))); *((u16 *) (((char *) (((*((u16 *) (((char *) arg1) + 0x40))) * 2) + arg1)) + 0x42)) = (u16) (*((u16 *) (D_800AF8B8 + (temp_s1 + temp_s5)))); *((u16 *) (((char *) arg1) + 0x40)) += 1; } } while (0);
         var_s3 += 1;
-        var_v0_1 = temp_s6 + var_s3;
+        var_v0 = temp_s6 + var_s3;
       }
 
       if (var_s3 < 0x10)

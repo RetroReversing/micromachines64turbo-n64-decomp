@@ -47,10 +47,10 @@ void func_800D8548(void *arg0) {
     func_8004AD48(arg0 + 0x58);
     func_8004AD9C(D_800958D0);
     func_8004ADC0(sp10, sp18, &sp28);
-    temp_v0_2 = (u16) (*(s16 *)((s8 *)arg0 + 0x78)) + 0x40;
+    do { temp_v0_2 = (u16) (*(s16 *)((s8 *)arg0 + 0x78)) + 0x40; } while (0);
     (*(s16 *)((s8 *)arg0 + 0x78)) = temp_v0_2;
     if (temp_v0_2 >= 0x1001) {
-        var_v0 = temp_v0_2;
+        do { var_v0 = temp_v0_2; } while (0);
         if (temp_v0_2 < 0) {
             temp2 = temp_v0_2 + 0xFFF;
             var_v0 = temp2;

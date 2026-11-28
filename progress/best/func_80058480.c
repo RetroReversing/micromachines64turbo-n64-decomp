@@ -46,12 +46,13 @@ s32 func_80058480(s32 arg0) {
     s32 temp;
     s32 temp2;
     s32 temp3;
+    s32 temp4;
 
     if ((arg0 != 0) || (var_v0_entry = 0, ((func_800593C0(D_80096A0C, &D_80096A00) & 0xFF) == 0))) {
-        /*__repair_loop_weight*/do { var_s2 = 0; } while (0);
+        /*__repair_loop_weight*/ var_s2 = 0; 
         func_80059360(D_80096A0C, &D_80096A00);
-        M2C_FIELD(D_80096A0C, s32 *, 0x64) = 0;
         M2C_FIELD(D_80096A0C, s8 *, 0x68) = 0;
+        M2C_FIELD(D_80096A0C, s32 *, 0x64) = 0;
         do {
             M2C_FIELD((D_80096A0C + var_s2), s8 *, 0x69) = 0;
             do { var_s2 += 1; } while (0);
@@ -79,7 +80,7 @@ s32 func_80058480(s32 arg0) {
                     goto block_16;
                 }
             } else if (temp_v1 != 8) {
-                do { var_s2_3 = 0; } while (0);
+                 var_s2_3 = 0; 
                 if (temp_v1 != 9) {
 
                 } else {
@@ -114,7 +115,8 @@ loop_17:
         temp2 = temp3;
         if ((temp2 >= 2) && ((temp3 < 5) || (temp_v1_2 == 0xB))) {
             do { var_s2_6 = 0; } while (0);
-            if ((s32) M2C_FIELD(D_80096A0C, u8 *, 0x6E) > 0) {
+            temp4 = (s32) M2C_FIELD(D_80096A0C, u8 *, 0x6E);
+            if (temp4 > 0) {
                 var_v0_2 = D_80096A0C;
                 do {
                     M2C_FIELD(var_v0_2, s8 *, 0x2964) = var_s2_6;

@@ -1,10 +1,10 @@
-extern s32 D_800CCF34;
+extern f32 D_800CCF34;
 extern void *D_800CCF3C;
 int func_80087950(volatile unsigned int arg0)
 {
   char *__repair_addr;
   volatile unsigned int sp0;
-  unsigned int sp4;
+  volatile long sp4;
   void *sp8;
   sp4 = 0;
   sp8 = D_800CCF3C;

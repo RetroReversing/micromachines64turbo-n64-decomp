@@ -20,16 +20,9 @@ volatile short func_80030AC0(s16 arg0, s32 arg1)
     temp2 = arg1 - ((*((s16 *) (D_800AD3C0 + (arg0 * 2)))) << 7);
     temp = (f32) (((f64) ((f32) ((s16) temp2))) / D_80025E18);
     temp_fs0 = temp;
-    do
-    {
-      if (1)
-      {
-        arg1 = arg0 * 4;
-      }
-    }
-    while (0);
-    func_80087E34(*((s32 *) (D_800AD300 + arg1)), temp_fs0 + D_80025E20);
-    *((f32 *) (D_800AD360 + arg1)) = temp_fs0;
+    temp2 = arg0 * 4;
+    func_80087E34(*((s32 *) (D_800AD300 + temp2)), temp_fs0 + D_80025E20);
+    *((f32 *) (D_800AD360 + temp2)) = temp_fs0;
   }
 }
 

@@ -27,6 +27,7 @@ extern char D_80124B40[];
 extern char D_80124B44[];
 
 void func_800E2C38(s32 arg0, s32 arg1, s32 arg2) {
+    volatile u64 scratch;
     s32 __repair_store_0;
     s32 __repair_store_1;
     s32 __repair_store_2;
@@ -49,24 +50,24 @@ void func_800E2C38(s32 arg0, s32 arg1, s32 arg2) {
     temp_v1 = D_801005D0 * 8;
     *(f32 *)(D_80124B40 + temp_v1) = (f32) ((f64) (f32) temp_a1 + D_800CD9F8);
     *(D_80124B44 + temp_v1) = D_801005D3;
-    M2C_FIELD(temp_s0_2, s32 *, 0x20) = arg0;
-    M2C_FIELD(temp_s0_2, s32 *, 0x28) = arg2;
+    (*(s32 *)((s8 *)temp_s0_2 + 0x20)) = arg0;
+    (*(s32 *)((s8 *)temp_s0_2 + 0x28)) = arg2;
     func_8004BED0(temp_s0_2, temp_a1);
     do { do { do { temp_v0 = func_800E2680(arg2); } while (0); } while (0); } while (0);
-    do { do { do { M2C_FIELD(temp_s0_2, s32 *, 0x24) = temp_v0; } while (0); } while (0); } while (0);
+    do { do { do { (*(s32 *)((s8 *)temp_s0_2 + 0x24)) = temp_v0; } while (0); } while (0); } while (0);
     var_t0 = 0;
     if (arg2 > 0) {
         do {
             temp_v1_2 = (var_t0 * 0x10) + temp_v0;
             temp_v0_2 = (var_t0 * 0x10) + arg1;
-            __repair_store_0 = (s32) M2C_FIELD(temp_v0_2, s32 *, 0);
-            __repair_store_1 = (s32) M2C_FIELD(temp_v0_2, s32 *, 4);
-            __repair_store_2 = (s32) M2C_FIELD(temp_v0_2, s32 *, 8);
-            __repair_store_3 = (s32) M2C_FIELD(temp_v0_2, s32 *, 0xC);
-            M2C_FIELD(temp_v1_2, s32 *, 0) = __repair_store_0;
-            M2C_FIELD(temp_v1_2, s32 *, 4) = __repair_store_1;
-            M2C_FIELD(temp_v1_2, s32 *, 8) = __repair_store_2;
-            M2C_FIELD(temp_v1_2, s32 *, 0xC) = __repair_store_3;
+            __repair_store_0 = (s32) (*(s32 *)((s8 *)temp_v0_2 + 0));
+            __repair_store_1 = (s32) (*(s32 *)((s8 *)temp_v0_2 + 4));
+            __repair_store_2 = (s32) (*(s32 *)((s8 *)temp_v0_2 + 8));
+            __repair_store_3 = (s32) (*(s32 *)((s8 *)temp_v0_2 + 0xC));
+            (*(s32 *)((s8 *)temp_v1_2 + 0)) = __repair_store_0;
+            (*(s32 *)((s8 *)temp_v1_2 + 4)) = __repair_store_1;
+            (*(s32 *)((s8 *)temp_v1_2 + 8)) = __repair_store_2;
+            (*(s32 *)((s8 *)temp_v1_2 + 0xC)) = __repair_store_3;
             var_t0 += 1;
             
         } while (var_t0 < arg2);

@@ -41,6 +41,8 @@ void func_800F1D94(s32 arg0, s32 arg1) {
     M2C_UNK temp2;
     s32 temp3;
     s32 temp4;
+    s32 temp5;
+    s32 temp6;
 
     var_a1 = (arg1 & 0xFFFF);
     var_a0 = arg0;
@@ -59,12 +61,14 @@ void func_800F1D94(s32 arg0, s32 arg1) {
             if ((s32) temp_v1 >= 0) {
 block_7:
                 temp_v1_2 = M2C_FIELD(D_80096A0C, u8 *, 0x70);
-                if (temp_v1_2 != 9) {
+                if ((M2C_FIELD(D_80096A0C, u8 *, 0x70)) != 9) {
                     temp4 = (s32) temp_v1_2;
                     if (temp4 < 0xA) {
-                        if ((s32) temp_v1_2 < 5) {
+                        temp5 = (s32) temp_v1_2;
+                        if (temp5 < 5) {
                             var_s0 = -0x60U;
-                            if ((s32) temp_v1_2 >= 2) {
+                            temp6 = (s32) temp_v1_2;
+                            if (temp6 >= 2) {
                                 goto block_13;
                             }
                         }

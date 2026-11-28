@@ -29,6 +29,7 @@ extern char D_802081E6[];
 extern char D_802081E8[];
 void func_8005271C(s32 arg0, s32 *arg1)
 {
+    volatile u64 scratch[3];
   s32 *var_a1;
   s32 var_s2_3;
   s32 temp_s0;
@@ -44,6 +45,7 @@ void func_8005271C(s32 arg0, s32 *arg1)
   s32 var_v0_2;
   s32 var_v0_3;
   s32 temp;
+  D_800B8568 = 0;
   var_a1 = arg1;
   if (D_80093264 == 1)
   {
@@ -96,7 +98,7 @@ void func_8005271C(s32 arg0, s32 *arg1)
         return;
       }
       var_a0 = 0;
-      if (D_800B8560 != D_80093264)
+      if (D_800B8560 != 1)
       {
         return;
       }
@@ -122,7 +124,7 @@ void func_8005271C(s32 arg0, s32 *arg1)
         D_800B864C = temp_v0_2;
         if (temp_v0_2 == 0x3C)
         {
-          func_800D1730(var_a0, var_a1);
+          func_800D1730();
         }
         if (D_800B864C == 0x78)
         {
@@ -138,15 +140,11 @@ void func_8005271C(s32 arg0, s32 *arg1)
       {
         if (D_800B8648 == 1)
         {
-          func_800CFDEC(var_a0, var_a1);
-          D_800B8560 = 0;
-          D_800B8648 = 0;
-          return;
+          goto repair_exit;
         }
         block_23:
         D_800B8560 = 2;
 
-        D_800B8568 = 0;
         func_80053248(D_800B8574);
       }
     }
@@ -162,10 +160,9 @@ void func_8005271C(s32 arg0, s32 *arg1)
     }
     if (D_80093274 > 0)
     {
-      var_v0_3 = 0 * 2;
       do
       {
-        temp_s0 = (var_v0_3 + var_s2_3) * 8;
+        temp_s0 = ((var_s2_3 * 2) + var_s2_3) * 8;
         if ((*(D_800B8584 + temp_s0)) != 0)
         {
           if ((*((s32 *) (D_800B8580 + temp_s0))) == 0)
@@ -212,7 +209,7 @@ void func_8005271C(s32 arg0, s32 *arg1)
           var_s2_3 += 1;
 
         }
-        var_v0_3 = var_s2_3 * 2;
+        
       }
       while (var_s2_3 < D_80093274);
     }
@@ -223,5 +220,11 @@ void func_8005271C(s32 arg0, s32 *arg1)
 
     }
   }
+    return;
+repair_exit:
+    func_800CFDEC(var_a0);
+          D_800B8560 = 0;
+          D_800B8648 = 0;
+          return;
 }
 

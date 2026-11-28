@@ -6,13 +6,13 @@ s32 func_8023F870_code_8022EED0();
 s32 func_8023F988_code_8022EED0();
 extern void *D_80096A0C;
 extern u8 D_800BC6D6[];
-extern u8 D_800BC6D7;
+extern s8 D_800BC6D7[];
 extern u8 D_800BC6D8;
 extern u8 D_800BC6D9;
 typedef struct 
 {
-  u16 f0;
-  u8 pad[306];
+  u8 f0;
+  u8 pad[307];
 } Slot_800BC805;
 extern Slot_800BC805 D_800BC805[];
 typedef struct 
@@ -28,10 +28,19 @@ extern s32 D_800BCFB4;
 extern u8 D_800BD09D;
 extern u8 D_800BD09E;
 extern s16 D_80247DC8;
+inline static s8 *__repair_byte_address(void *base, int offset)
+{
+  return (s8 *) (((s8 *) base) + offset);
+}
+
+inline static int inline_fn(s32 arg0, int arg1)
+{
+  return arg0 & arg1;
+}
+
 void func_802404D4_code_8022EED0(s32 arg2)
 {
-int __repair_literal;
-
+  int __repair_literal;
   s32 var_a1;
   s32 var_a2_2;
   s32 temp_a0_2;
@@ -52,10 +61,22 @@ int __repair_literal;
     case 25:
       if ((((*((u8 *) (((s8 *) (&D_800BCFB4)) + 1))) != 0) && (D_80247DC8 > 0)) && ((*((u8 *) (((s8 *) (temp_a0 = ((char *) (&D_800BCFB4)) + 1)) + 0xE9))) == 0xD))
     {
-      { void *__fence_temp_a0; do { __fence_temp_a0 = temp_a0; } while (0); temp2 = (u8 *) (((s8 *) __fence_temp_a0) + 0xE8); }
+      {
+        void *__fence_temp_a0;
+        __repair_rows_:
+        {
+          __fence_temp_a0 = temp_a0;
+        }
+
+        if (0)
+        {
+          goto __repair_rows_;
+        }
+        temp2 = (u8 *) (((s8 *) __fence_temp_a0) + 0xE8);
+      }
       *temp2 = (u8) (*((u8 *) (((s8 *) temp_a0) + 0xE9)));
       *((u8 *) (((s8 *) temp_a0) + 0xE9)) = 4U;
-      *((s8 *) (((s8 *) temp_a0) + 0xEA)) = 0x26;
+      *__repair_byte_address(temp_a0, 234) = 0x26;
       block_30:
       var_a0 = &D_800BCFAC;
 
@@ -64,7 +85,7 @@ int __repair_literal;
 
       var_a2_2 = 0x1E;
       block_32:
-      func_800572EC(var_a0, var_a1, var_a2_2, 0);
+      func_800572EC(var_a0, var_a1, var_a2_2, 0, 0, 0x100, 1);
 
     }
     else
@@ -99,22 +120,23 @@ int __repair_literal;
         for (;;)
         {
           var_a3 = 0;
-__repair_literal = 0;
-
+          __repair_literal = 0;
           if (((s32) (*((u8 *) (((s8 *) D_80096A0C) + 0x84)))) > __repair_literal)
           {
             temp_a0_2 = ((*((u8 *) (((s8 *) (&D_800BCFAA)) + 0))) * 0xF) + ((*((u8 *) (((s8 *) (&D_800BCFAA)) + (-1)))) * 0x134);
             __repair_rows:
             {
-              var_a2 = var_a3 * 5;
-              if (((((*((&D_800BC6D7) + temp_a0_2)) == (*((u8 *) (((s8 *) (D_80096A0C + var_a2)) + 0x2929)))) && ((*((&D_800BC6D8) + temp_a0_2)) == (*((u8 *) (((s8 *) (D_80096A0C + var_a2)) + 0x292A))))) && ((*((&D_800BC6D9) + temp_a0_2)) == (*((u8 *) (((s8 *) (D_80096A0C + var_a2)) + 0x292B))))) && ((*(D_800BC6D6 + temp_a0_2)) == (*((u8 *) (((s8 *) (D_80096A0C + var_a2)) + 0x292C)))))
+              if (((((*(D_800BC6D7 + temp_a0_2)) == (*((u8 *) (((s8 *) (D_80096A0C + (var_a2 = var_a3 * 5))) + 0x2929)))) && ((*((&D_800BC6D8) + temp_a0_2)) == (*((u8 *) (((s8 *) (D_80096A0C + var_a2)) + 0x292A))))) && ((*((&D_800BC6D9) + temp_a0_2)) == (*((u8 *) (((s8 *) (D_80096A0C + var_a2)) + 0x292B))))) && ((long long) ((*(D_800BC6D6 + temp_a0_2)) == (*((u8 *) (((s8 *) (D_80096A0C + var_a2)) + 0x292C))))))
               {
-                var_t1 &= -((*((u8 *) (((s8 *) (D_80096A0C + (var_a3 * 0x510))) + 0xB3))) == 0);
+                {
+                  s32 flag = (*((u8 *) (((s8 *) (D_80096A0C + (var_a3 * 0x510))) + 0xB3))) == 0;
+                  var_t1 &= -flag;
+                }
               }
               var_a3 += 1;
             }
 
-            if ((var_a3 < ((s32) (*((u8 *) (((s8 *) D_80096A0C) + 0x84))))) & (var_t1 & 0xFF))
+            if (inline_fn(var_a3 < ((s32) (*((u8 *) (((s8 *) D_80096A0C) + 0x84)))), inline_fn(var_t1, 0xFF)))
             {
               do
               {
@@ -125,13 +147,19 @@ __repair_literal = 0;
           }
           if (!(var_t1 & 0xFF))
           {
-            *((u8 *) (((s8 *) (&D_800BCFAA)) + 0)) = (u8) ((*((u8 *) (((s8 *) (&D_800BCFAA)) + 0))) + 1);
-            var_t1 = 1;
-            if (((u8) (*((u8 *) (((s8 *) (&D_800BCFAA)) + 0)))) >= ((u8) D_800BC805[*((u8 *) (((s8 *) (&D_800BCFAA)) + (-1)))].f0))
+            do
             {
-                { long long phantom_wide = arg2; }
-              return;
+              *((u8 *) (((s8 *) (&D_800BCFAA)) + 0)) = (u8) ((*((u8 *) (((s8 *) (&D_800BCFAA)) + 0))) + 1);
+              var_t1 = 1;
+              if (((u8) (*((u8 *) (((s8 *) (&D_800BCFAA)) + 0)))) >= ((u8) D_800BC805[*((u8 *) (((s8 *) (&D_800BCFAA)) + (-1)))].f0))
+              {
+                {
+                  long long phantom_wide = arg2;
+                }
+                return;
+              }
             }
+            while (0);
             continue;
           }
           break;

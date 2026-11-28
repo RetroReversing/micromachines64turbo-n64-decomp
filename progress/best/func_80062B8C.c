@@ -11,13 +11,14 @@ inline static int inline_fn(u8 arg0)
 
 void func_80062B8C(void *arg0, s16 arg1, s16 arg2)
 {
+    int truth;
   void **__base_D_800AD1E4;
   char *__base_D_205BBC0;
   s16 temp_a1;
   s16 temp_s0;
   u8 temp_v1_10;
-  u8 temp_v1_11;
-  u8 temp_v1_9;
+  
+  s32 temp_v1_9;
   void *__repair_phase_storage_pointer;
   s32 __repair_phase_storage_value;
   void *temp_v1;
@@ -28,7 +29,6 @@ void func_80062B8C(void *arg0, s16 arg1, s16 arg2)
   void *temp_v1_6;
   void *temp_v1_7;
   void *temp_v1_8;
-  s16 temp;
   __base_D_800AD1E4 = &D_800AD1E4;
   temp_v1 = *__base_D_800AD1E4;
   *__base_D_800AD1E4 = temp_v1 + 8;
@@ -76,28 +76,29 @@ void func_80062B8C(void *arg0, s16 arg1, s16 arg2)
     }
     func_800617F0((temp_v1_9 << 7) + D_205C0E0, arg1, arg2, 0x10, 0x10);
   }
-  temp = arg1 + 0xE;
-  temp_v1_10 = *((u8 *) (((s8 *) arg0) + 0x19));
-  if ((__repair_phase_storage_value | (temp_v1_10 != 0)) != 0)
+  arg1 += 0xE;
+  do { temp_v1_10 = *((u8 *) (((s8 *) arg0) + 0x19));
+  if ((__repair_phase_storage_value | (truth = (temp_v1_10 != 0))) != 0)
   {
     __repair_phase_storage_value = 1;
-    func_800617F0((temp_v1_10 << 7) + D_205C0E0, temp, arg2, 0x10, 0x10);
-    func_800617F0(D_205C600, (s16) (temp + 0xB), arg2, 0x10, 0x10);
-  }
-  temp_v1_11 = *((u8 *) (((s8 *) arg0) + 0x1A));
-  temp = temp + 0x15;
-  if ((__repair_phase_storage_value | inline_fn(temp_v1_11)) != 0)
+    func_800617F0((temp_v1_10 << 7) + D_205C0E0, arg1, arg2, 0x10, 0x10);
+    func_800617F0(D_205C600, (s16) (arg1 + 0xB), arg2, 0x10, 0x10);
+  } } while (0);
+  temp_v1_10 = *((u8 *) (((s8 *) arg0) + 0x1A));
+  arg1 = arg1 + 0x15;
+  if ((__repair_phase_storage_value | inline_fn(temp_v1_10)) != 0)
   {
-    func_800617F0((temp_v1_11 << 7) + D_205C0E0, temp, arg2, 0x10, 0x10);
+    func_800617F0((temp_v1_10 << 7) + D_205C0E0, arg1, arg2, 0x10, 0x10);
   }
-  temp = temp + 0xE;
-  temp_s0 = temp;
+  arg1 = arg1 + 0xE;
+  temp_s0 = arg1;
   func_800617F0(((*((u8 *) (((s8 *) arg0) + 0x1B))) << 7) + D_205C0E0, temp_s0, arg2, 0x10, 0x10);
   func_800617F0(D_205C600, (s16) (temp_s0 + 0xB), arg2, 0x10, 0x10);
   func_800617F0(((*((u8 *) (((s8 *) arg0) + 0x1C))) << 7) + D_205C0E0, (s16) (temp_s0 + 0x15), arg2, 0x10, 0x10);
   func_800617F0(((*((u8 *) (((s8 *) arg0) + 0x1D))) << 7) + D_205C0E0, (s16) (temp_s0 + 0x23), arg2, 0x10, 0x10);
   __base_D_205BBC0 = D_205BBC0;
   func_800617F0(((*((u8 *) (((s8 *) arg0) + 0x1E))) << 7) + __base_D_205BBC0, (s16) (temp_s0 + 0x33), arg2, 0x10, 0x10);
-  func_800617F0(((*((u8 *) (((s8 *) arg0) + 0x1F))) << 7) + __base_D_205BBC0, (s16) (temp_s0 + 0x3C), arg2, 0x10, 0x10);
+  temp_s0 = (s16) (temp_s0 + 0x3C);
+  func_800617F0(((*((u8 *) (((s8 *) arg0) + 0x1F))) << 7) + __base_D_205BBC0, temp_s0, arg2, 0x10, 0x10);
 }
 

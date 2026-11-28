@@ -12,7 +12,7 @@ extern s32 D_8012509E;
 extern s8 D_8012535C;
 extern s32 D_80125360;
 extern s32 D_801DDED0;
-void func_800D3204(unsigned char arg0)
+void func_800D3204(s32 arg0)
 {
   s16 var_v0;
   D_8012535C = 0;

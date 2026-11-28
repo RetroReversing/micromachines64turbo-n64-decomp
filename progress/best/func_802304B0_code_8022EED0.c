@@ -28,7 +28,8 @@ s32 func_802304B0_code_8022EED0(s32 arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg
         }
         if (arg4 == 0)
         {
-          var_s0 = ((*((u8 *) (((char *) var_s1) + 3))) << 8) - 0x200;
+          var_s0 = (*((u8 *) (((char *) var_s1) + 3))) << 8;
+          var_s0 -= 0x200;
         }
         else
         {

@@ -1,4 +1,4 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -68,8 +68,8 @@ f32 func_80076950(f32 arg0) {
         }
         return -(f32) temp_f0;
     }
-    if (arg0 == arg0) {
-        return D_800278A0;
+    if (arg0 != arg0) {
+        return D_80027AF0;
     }
-    return D_80027AF0;
+    return D_800278A0;
 }

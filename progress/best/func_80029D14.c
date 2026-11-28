@@ -7,13 +7,18 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
 #define M2C_ERROR(desc) (0)
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_80075A20(f32);                             /* extern */
+f32 sqrtf(void);                             /* extern */
 
+f32 sqrtf(f32);
 f32 func_80029D14(void *arg0) {
     f32 var_fa0;
     f32 var_fv0;
@@ -25,9 +30,6 @@ f32 func_80029D14(void *arg0) {
     var_fa0 = (f32) ((temp_v1 * temp_v1) + (temp_v0 * temp_v0));
     if (var_fa0 != 0.0f) {
         var_fv0 = sqrtf(var_fa0);
-        if (var_fv0 != var_fv0) {
-            var_fv0 = func_80075A20(var_fa0);
-        }
         var_fa0 = var_fv0;
     }
     return var_fa0;

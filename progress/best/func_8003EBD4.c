@@ -21,18 +21,18 @@ extern M2C_UNK D_800B27B0;
 extern void *D_80132838;
 
 s32 func_8003EBD4(void *arg0) {
-    s32 sp14;
-    s32 sp24;
-    s32 sp1C;
-    s32 temp_s5;
-    s32 temp_a3;
-    s32 temp_s6;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v0_3;
-    s32 var_s1;
-    s32 var_s3;
     u16 temp_s0_2;
+    s32 var_s3;
+    s32 var_s1;
+    s32 temp_v0_3;
+    s32 temp_v0_2;
+    s32 temp_v0;
+    s32 temp_s6;
+    s32 temp_a3;
+    s32 temp_s5;
+    s32 sp1C;
+    s32 sp24;
+    s32 sp14;
     void *temp_s0;
     void *var_s2;
 /* Inferred frame reservation; original purpose unknown. */

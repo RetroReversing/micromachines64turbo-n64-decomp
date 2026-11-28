@@ -17,19 +17,21 @@ s32 func_8006EFB0(void *, s32 *);           /* extern */
 extern s32 D_80027518;
 extern s32 D_800975C0;
 
-void func_8006F3C0(void *arg0_in) {
+void func_8006F3C0(void *arg0_in_in) {
+  void * arg0_in;
   void * arg0;
     s32 sp30[4];
     s32 *__base_D_800975C0;
+    s32 temp;
 
     __base_D_800975C0 = &D_800975C0;
-
-    sp30[0] = (*(s32 *)((s8 *)&D_80027518 + 0));
+  arg0_in = arg0_in_in; sp30[0] = (*(s32 *)((s8 *)&D_80027518 + 0));
+  temp = *(s32 *)((s8 *)&D_80027518 + 4);
   arg0 = arg0_in;
-  arg0_in = 0;
-    sp30[1] = (*(s32 *)((s8 *)&D_80027518 + 4));
+  sp30[2] = (*(s32 *)((s8 *)&D_80027518 + 8));
     sp30[3] = (*(s32 *)((s8 *)&D_80027518 + 0xC));
-    sp30[2] = (*(s32 *)((s8 *)&D_80027518 + 8));
+    arg0_in = 0;
+    sp30[1] = temp;
     func_8006EFB0(arg0, &D_80027518);
     (*(s16 *)((s8 *)arg0 + 0x24A)) = 1;
     (*(s8 *)((s8 *)arg0 + 0x254)) = 1;

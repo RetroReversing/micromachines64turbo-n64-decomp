@@ -19,44 +19,54 @@ extern f32 m2c_fbits;
 s8 *func_80238AA8_code_8022EED0(void *arg0, s8 *arg1) {
     s32 temp_v0;
     u16 var_a2;
-    s8 *var_a3;
     s8 *var_a3_entry;
     void *var_a0;
     s32 temp;
+    int temp2;
+    int temp3;
+    int temp4;
+    int temp5;
 
     var_a3_entry = arg1;
+    temp4 = (*(u8 *)((s8 *)arg0 + 0)) << 8;
+    temp3 = (*(u8 *)((s8 *)arg0 + 1)) | temp4;
+    temp2 = temp3;
     var_a0 = arg0 + 1 + 1;
-    if ((M2C_FIELD(arg0, u8 *, 1) | (M2C_FIELD(arg0, u8 *, 0) << 8)) != 0x8169) {
+    if (temp2 != 0x8169) {
         do {
             var_a0 = var_a0 + 1 + 1;
-        } while ((M2C_FIELD(var_a0, u8 *, 1) | (M2C_FIELD(var_a0, u8 *, 0) << 8)) != 0x8169);
+        } while (((*(u8 *)((s8 *)var_a0 + 1)) | ((*(u8 *)((s8 *)var_a0 + 0)) << 8)) != 0x8169);
     }
-    var_a2 = M2C_FIELD(var_a0, u8 *, 1);
-    var_a2 |= (M2C_FIELD(var_a0, u8 *, 0)) << 8;
+    temp5 = ((*(u8 *)((s8 *)var_a0 + 0))) << 8;
+    var_a2 = (*(u8 *)((s8 *)var_a0 + 1));
+    var_a2 |= temp5;
     var_a0 += 1 + 1;
     if ((var_a2 & 0xFFFF) != 0x816A) {
         do {
             if ((u32) ((var_a2 + 0x7DA0) & 0xFFFF) < 0x1AU) {
-                temp = var_a2 + 0xE1;
-                *var_a3 = temp;
+                *var_a3_entry = (var_a2 + 0xE1);
+                { var_a3_entry += 1; }
             } else if ((u32) ((var_a2 + 0x7DB1) & 0xFFFF) < 0xAU) {
-                *var_a3 = var_a2 + 0xE1;
+                *var_a3_entry = var_a2 + 0xE1;
+                { var_a3_entry += 1; }
             } else {
                 temp_v0 = var_a2 & 0xFFFF;
                 if (temp_v0 == 0x8144) {
-                    *var_a3 = 0x2E;
+                    *var_a3_entry = 0x2E;
+                    { var_a3_entry += 1; }
                 } else if (temp_v0 == 0x8149) {
-                    *var_a3 = 0x2E;
+                    *var_a3_entry = 0x2E;
+                    { var_a3_entry += 1; }
                 } else {
-                    *var_a3 = 0x3F;
+                    *var_a3_entry = 0x3F;
+                    { var_a3_entry += 1; }
                 }
             }
-            var_a3 += 1;
-            var_a2 = (M2C_FIELD(var_a0, u8 *, 0)) << 8;
-            var_a2 |= M2C_FIELD(var_a0, u8 *, 1);
+            var_a2 = ((*(u8 *)((s8 *)var_a0 + 0))) << 8;
+            var_a2 |= (*(u8 *)((s8 *)var_a0 + 1));
             var_a0 = var_a0 + 1 + 1;
         } while ((var_a2 & 0xFFFF) != 0x816A);
     }
-    *var_a3 = 0;
+    *var_a3_entry = 0;
     return arg1;
 }

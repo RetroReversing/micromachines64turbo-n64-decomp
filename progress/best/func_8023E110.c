@@ -17,6 +17,7 @@ void func_8023E110(void)
   void *temp_a0;
   int temp;
   void *temp2;
+  s32 var_v0_2_copy;
   var_a3 = 0;
   if ((*((u8 *) (((s8 *) D_80096A0C) + 0x84))) != 0)
   {
@@ -49,11 +50,12 @@ void func_8023E110(void)
       }
       do
       {
+        var_v0_2_copy = var_v0_2;
         do
         {
           do
           {
-            var_a1 = var_v0_2;
+            var_a1 = var_v0_2_copy;
           }
           while (0);
         }

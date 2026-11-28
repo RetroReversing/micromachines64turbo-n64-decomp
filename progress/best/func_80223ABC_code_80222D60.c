@@ -1,4 +1,4 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -26,7 +26,7 @@ M2C_UNK func_800E6C9C(M2C_UNK, M2C_UNK);            /* extern */
 s32 func_80223730_code_80222D60();                  /* extern */
 extern void *D_80096A0C;
 extern u8 D_800BBD50;
-extern M2C_UNK D_800BBD51;
+extern u8 D_800BBD51[];
 extern M2C_UNK D_800BBD53;
 extern s32 D_80228360_code_80222D60;
 
@@ -69,28 +69,28 @@ s32 func_80223ABC_code_80222D60(void) {
         /* Duplicate return node #26. Try simplifying control flow for better match */
         return var_v0;
     }
-    if ((temp_s1 & 0x800) || (var_v0_2 = temp_s1 & 0x400, ((temp_s2 & 1) != 0))) {
+    if (((temp_v0_2 & temp_v1) & 0x800) || (var_v0_2 = temp_s1 & 0x400, ((temp_s2 & 1) != 0))) {
         var_v0_2 = temp_s1 & 0x400;
-        if (M2C_FIELD(&D_800BBD51, u8 *, 0) != 0) {
+        if (M2C_FIELD(D_800BBD51, u8 *, 0) != 0) {
             func_80031B14(0);
-            M2C_FIELD(&D_800BBD51, u8 *, 0) = (u8) (M2C_FIELD(&D_800BBD51, u8 *, 0) - 1);
+            M2C_FIELD(D_800BBD51, u8 *, 0) = (u8) (M2C_FIELD(D_800BBD51, u8 *, 0) - 1);
             var_v0_2 = temp_s1 & 0x400;
         }
     }
     if ((var_v0_2 != 0) || (var_v0_3 = temp_s1 & 0x9000, ((temp_s2 & 2) != 0))) {
         var_v0_3 = temp_s1 & 0x9000;
-        if ((u8) M2C_FIELD(&D_800BBD51, u8 *, 0) < 5U) {
+        if ((u8) M2C_FIELD(D_800BBD51, u8 *, 0) < 5U) {
             func_80031B14(0);
-            M2C_FIELD(&D_800BBD51, u8 *, 0) = (u8) (M2C_FIELD(&D_800BBD51, u8 *, 0) + 1);
+            M2C_FIELD(D_800BBD51, u8 *, 0) = (u8) (M2C_FIELD(D_800BBD51, u8 *, 0) + 1);
             var_v0_3 = temp_s1 & 0x9000;
         }
     }
     var_v0_4 = temp_s1 & 0x4000;
     if (var_v0_3 != 0) {
-        M2C_FIELD(D_80096A0C, u8 *, 0x2950) = (u8) M2C_FIELD(&D_800BBD51, u8 *, 0);
-        M2C_FIELD(&D_800BBD51, s8 *, -1) = 2;
+        M2C_FIELD(D_80096A0C, u8 *, 0x2950) = (u8) M2C_FIELD(D_800BBD51, u8 *, 0);
+        M2C_FIELD(D_800BBD51, s8 *, -1) = 2;
         func_80031B14(6);
-        func_800572EC(&D_800BBD51 + 2, 3, 0x1E, 0, 0, 0x140, 1);
+        func_800572EC(D_800BBD51 + 2, 3, 0x1E, 0, 0, 0x140, 1);
         func_800E6C9C(6, 3);
         func_80031B14(0xA);
         var_v0_4 = temp_s1 & 0x4000;

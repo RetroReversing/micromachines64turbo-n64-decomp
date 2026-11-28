@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800577C0(void *, s32, s32, s32);       /* extern */
+M2C_UNK func_800577C0(void *, s32, s32, s32, s32, s32);       /* extern */
 extern u16 D_80096C4C;
 
 void func_800596B8(void *arg0, s32 arg1) {
@@ -22,6 +22,7 @@ s32 __repair_phase_var_a2;
     s32 var_a3;
     s32 var_v0;
     s32 temp_a0;
+    s32 k_0xB0;
 
     if (arg1 & 0xFF) {
         temp_a0 = (D_80096C4C + 4) % 96;
@@ -31,14 +32,15 @@ s32 __repair_phase_var_a2;
         } else {
             var_v0 = D_80096C4C + 0x50;
         }
+        k_0xB0 = 0xb0;
         var_a3 = var_v0 & 0xFF;
         var_v0 = var_a3;
         var_a2 = var_a3;
-      func_800577C0(arg0, var_v0, var_a2, var_a3);
+      func_800577C0(arg0, var_v0, var_a2, var_a3, k_0xB0, 0xb0);
     } else {
         var_v0 = 0x40;
         __repair_phase_var_a2 = 0x40;
         var_a3 = 0x40;
-      func_800577C0(arg0, var_v0, __repair_phase_var_a2, var_a3);
+      func_800577C0(arg0, var_v0, __repair_phase_var_a2, var_a3, 0xb0, 0xb0);
     }
 }

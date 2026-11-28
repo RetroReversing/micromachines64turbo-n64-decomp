@@ -27,10 +27,10 @@ void func_800FE328_code_800F784C(void) {
     s32 temp2;
     s32 temp4;
 
-    var_s1 = 0 << 5;
     var_s2 = 0;
     do {
         s32 temp3;
+        var_s1 = var_s2 << 5;
         temp = var_s1 + 0x20C;
         temp_s0 = (var_s2 * 0xE) - 0x26;
         temp3 = (s32) temp_s0;
@@ -41,6 +41,5 @@ void func_800FE328_code_800F784C(void) {
         func_800579AC(temp4 + D_80108220, 3, 0, 1, 0x5A, (s32) temp_s0, 0x40, 0xC);
         M2C_FIELD((D_80108220 + var_s1), s8 *, 0x22B) = 0;
         var_s2 += 1;
-        var_s1 = var_s2 << 5;
     } while (var_s2 < 8);
 }

@@ -25,6 +25,11 @@ extern s16 D_800B8550;
 extern void *D_800BD414;
 
 void func_8004EDF8(void) {
+    u8 dead_count_0 = 0;
+    u8 dead_count_1 = 0;
+    u8 dead_count_2 = 0;
+    u8 dead_count_3 = 0;
+    u8 dead_count_4 = 0;
     s32 temp_a0;
     s32 temp_s1;
     s32 temp_s2;
@@ -45,11 +50,17 @@ void func_8004EDF8(void) {
                 func_8004EB70(0, &D_800B8478, &D_800B8458);
                 if (D_800B84A0 != 0) {
                     D_800B8550 = (s16) ((s32) (D_800B8420 * D_800B8424) >> 0xC);
+                } else {
+                    dead_count_0++;
                 }
             }
             D_800B8498 += temp_s2;
             D_800B849C += temp_s1;
             var_s0 = M2C_FIELD(var_s0, M2C_UNK **, 8);
+            dead_count_1++;
+            dead_count_2++;
+            dead_count_3++;
+            dead_count_4++;
         } while (var_s0 != NULL);
     }
 }

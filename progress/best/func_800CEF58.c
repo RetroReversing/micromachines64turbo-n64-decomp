@@ -63,7 +63,7 @@ void func_800CEF58(void *arg0, s16 arg1) {
     }
     while (var_a0 < D_800AD208);
   }
-  if (((var_a2 & ((*(const u8 *)((s8 *)arg0 + 0x34)) == 0)) && !(var_a3 & 0xFF)) || (var_v0_2 = var_s2 & 0xFF, (D_80108754 != 0)))
+  if (((var_a2 > 0 & ((*(const u8 *)((s8 *)arg0 + 0x34)) == 0)) && !(var_a3 & 0xFF)) || (var_v0_2 = var_s2 & 0xFF, (D_80108754 != 0)))
   {
     func_800CF12C(arg0);
     D_80108754 = 0;

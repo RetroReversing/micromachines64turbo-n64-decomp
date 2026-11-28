@@ -121,7 +121,7 @@ void func_80235918_code_8022EED0(s8 arg0, s32 arg1) {
         if (temp_v1 < 4) {
             if (temp_v1 != 2) {
             } else {
-                var_a3 = *(D_802477F4 + (*(D_80257B20 + ((arg1 & 0xFF) * 0x3C)) * 8));
+                var_a3 = *(s32 *)(D_802477F4 + (*(D_80257B20 + ((arg1 & 0xFF) * 0x3C)) * 8));
 loop_8:
                 if (*(u8 *)var_a3 != 0xFF) {
                     var_a3 += 2;
@@ -211,7 +211,7 @@ block_28:
                     sp3 = temp_a0 * 2;
                     var_t1 = 2;
                 }
-                var_a3_3 = *(D_802477F4 + ((arg0 & 0xFF) * 8));
+                var_a3_3 = *(s32 *)(D_802477F4 + ((arg0 & 0xFF) * 8));
 loop_40:
                 temp_v0_7 = (*(u8 *)((s8 *)var_a3_3 + 0));
                 if (temp_v0_7 != 0xFF) {
@@ -236,7 +236,7 @@ block_45:
         } else if (temp_v1 != 4) {
             if (temp_v1 != 5) {
             } else {
-                var_a3_4 = *(D_802477F4 + ((arg0 & 0xFF) * 8));
+                var_a3_4 = *(s32 *)(D_802477F4 + ((arg0 & 0xFF) * 8));
                 var_t1 = 0;
 loop_108:
                 if ((*(u8 *)((s8 *)var_a3_4 + 0)) != 0xFF) {
@@ -253,7 +253,7 @@ loop_108:
             temp_v1_7 = arg1 & 0xFF;
             var_t1 = 0;
             if (temp_v1_7 != 0) {
-                var_a3_5 = *(D_802477F4 + (*(D_80257B20 + (temp_v1_7 * 0x3C)) * 8));
+                var_a3_5 = *(s32 *)(D_802477F4 + (*(D_80257B20 + (temp_v1_7 * 0x3C)) * 8));
 loop_82:
                 if (*(u8 *)var_a3_5 != 0xFF) {
                     var_a3_5 += 2;

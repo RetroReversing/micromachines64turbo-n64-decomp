@@ -22,5 +22,5 @@ void func_80044738(void) {
     }
     osInvalDCache(D_80130FA0, D_80130FE6 - (s32) &D_80130FA0);
     func_8002FA20(D_B00B13F0, D_8012C880, D_B00B7440 - (s32) &D_B00B13F0);
-    bzero(D_801328D0, (s32) &D_801328D0 * 0);
+    bzero(D_801328D0, (s32) (char *) 0x801328D0 - (s32) &D_801328D0);
 }

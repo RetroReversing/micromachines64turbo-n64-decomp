@@ -58,9 +58,9 @@ s32 func_800E183C(void) {
     D_801005C8_stage = D_801005C8;
     func_8004CA54(D_801005C8_stage, D_801005C8_stage, ~D_801005C8 & 0xFF, var_a3 & 0xFF);
     temp_v0 = func_800684A0();
-    /*__repair_chain_scope*/do { temp_v0_2 = temp_v0 ^ D_801005CC;
-    D_801005CC = temp_v0; } while (0);
-    /*__repair_chain_scope*/do { temp_s1 = temp_v0_2 & temp_v0; } while (0);
+    temp_v0_2 = temp_v0 ^ D_801005CC;
+    D_801005CC = temp_v0;
+    do { temp_s1 = temp_v0_2 & temp_v0; } while (0);
     if ((temp_s1 & 0x9000) && (D_80122526 == 1)) {
         func_800307D8();
         func_8002FB70();

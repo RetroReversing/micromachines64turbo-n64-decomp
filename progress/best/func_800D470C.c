@@ -37,7 +37,6 @@ void func_800D470C(s32 arg0)
   s32 temp_v1_7;
   s32 var_v0;
   u16 *temp_v1;
-  s16 *temp;
   s32 *temp2;
   __base_D_80109140 = 0;
   var_s2 = arg0 + 0x275;
@@ -64,8 +63,7 @@ void func_800D470C(s32 arg0)
     var_v0 = var_s1 * 2;
     do
     {
-      temp = (s16 *) (var_v0 + D_80109140);
-      temp_a2 = *temp;
+      temp_a2 = ((s16 (*)[0x1]) D_80109140)[temp_v1_2][0x0];
       temp_v1_4 = temp_a2 * 2;
       temp2 = (s32 *) inline_fn2(temp_v1_4, D_80108760);
       if ((*temp2) == var_s1)

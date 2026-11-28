@@ -6,22 +6,21 @@ inline static int inline_fn(volatile unsigned char arg0)
 void func_8008A1A4(void *arg0)
 {
   void *p;
+  void *p_entry;
   volatile unsigned int sp0;
   volatile unsigned char unksp3;
+  volatile int pad;
   u32 temp_v0;
+  p_entry = arg0;
   loop_1:
-  *((u32 *) (((char *) arg0) + 0x94)) = (u32) ((*((u32 *) (((char *) arg0) + 0x94))) + 0x100);
+  *((u32 *) (((char *) p_entry) + 0x94)) = (u32) ((*((u32 *) (((char *) p_entry) + 0x94))) + 0x100);
 
-  (void) (&temp_v0);
-  loop_goto_1:
+  temp_v0 = (*((u8 *) (((char *) p_entry) + 0xD9))) + (*((u8 *) (((char *) p_entry) + 0xD4)));
+  do
   {
-    temp_v0 = (*((u8 *) (((char *) arg0) + 0xD9))) + (*((u8 *) (((char *) arg0) + 0xD4)));
+    sp0 = temp_v0; temp_v0 = sp0;
   }
-  if (0)
-  {
-      goto loop_goto_1;
-  }
-  do { sp0 = temp_v0; } while (0);
+  while (0);
   if (temp_v0 < 0x40U)
   {
     *((u8 *) (((char *) arg0) + 0xD9)) = unksp3;
@@ -62,7 +61,11 @@ void func_8008A1A4(void *arg0)
   }
   if (((u32) (*((u32 *) (((char *) arg0) + 0x94)))) < ((u32) (*((u32 *) (((char *) arg0) + 0xC)))))
   {
-    goto loop_1;
+    do
+    {
+      goto loop_1;
+    }
+    while (0);
   }
 }
 

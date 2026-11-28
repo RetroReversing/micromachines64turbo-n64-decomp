@@ -15,7 +15,6 @@ void func_8008A5EC(void *arg0)
   register u8 *temp_a1;
   u8 *temp_v1;
   u8 *temp_v1_2;
-  u8 temp_v0_2;
   loop_1:
   *((u32 *) (((s8 *) arg0) + 0x18)) += 0x100;
 
@@ -47,10 +46,8 @@ void func_8008A5EC(void *arg0)
         while (0);
       }
       while (0);
-      (void) (&temp_v0_2);
-      temp_v0_2 = *temp_v1_2;
-      sp0 = temp_v0_2;
-      if (temp_v0_2 >= 0x80U)
+      do { sp0 = (*temp_v1_2); } while (0);
+      if ((*temp_v1_2) >= 0x80U)
       {
         do
         {

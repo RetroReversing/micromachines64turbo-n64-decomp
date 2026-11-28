@@ -12,16 +12,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80094CC4;
+extern s32 D_80094CC4;
 
 int abs(int);
 s32 func_80049630(s32 arg0, s32 arg1) {
+    u16 held_511;
   s32 temp_lo;
   s32 temp_v0;
   s32 var_a2;
   s32 var_t0;
   u16 *var_v1;
   u32 temp_a3;
+    do { held_511 = 511; } while (0);
   var_a2 = 0x100;
   if (arg0 == 0)
   {
@@ -29,13 +31,14 @@ s32 func_80049630(s32 arg0, s32 arg1) {
   }
   temp_lo = (s32) (arg1 << 0xC) / arg0;
   var_t0 = abs(temp_lo);
-  var_v1 = ((0x1FF & 0xFFFF) * 2) + &D_80094CC4;
+  var_v1 = ((held_511) * 2) + (u8 *)&D_80094CC4;
   if (0x100 > 0)
   {
-    __repair_rows: {
+    do
+    {
       if (var_t0 < (s32) *var_v1)
       {
-        var_t0 = (var_a2 * 2); var_v1 -= var_t0;
+        var_v1 -= (var_a2 * 2);
       }
       else
       {
@@ -43,9 +46,9 @@ s32 func_80049630(s32 arg0, s32 arg1) {
       }
       var_a2 = var_a2 >> 1;
     }
-if (var_a2 > 0) goto __repair_rows;
+    while (var_a2 > 0);
   }
-  temp_a3 = (u32) (var_v1 - (s32) &D_80094CC4) >> 1;
+  temp_a3 = (u32) ((s32) var_v1 - (s32) &D_80094CC4) >> 1;
   if (arg1 < 0)
   {
     temp_v0 = temp_a3 & 0xFFFF;

@@ -311,7 +311,7 @@ s32 __repair_branch_var_v1_5;
         var_a0_2 = 0;
     }
     (*(s32 *)((s8 *)temp_v1_21 + 4)) = var_a0_2;
-    if (arg1 & 0x8000) {
+    if ((s16) arg1 < 0) {
         temp_v1_22 = (s32) (arg1 << 0x12) >> 0xD;
         (*(s32 *)((s8 *)temp_v1_21 + 4)) = (s32) ((-(-(temp_v1_22 < 1) & temp_v1_22) & 0xFFFF) | var_a0_2);
     }

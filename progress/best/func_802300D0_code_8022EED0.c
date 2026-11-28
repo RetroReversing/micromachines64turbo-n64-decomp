@@ -23,8 +23,10 @@ s32 func_802300D0_code_8022EED0(void) {
             /* Duplicate return node #9. Try simplifying control flow for better match */
             return var_v0;
         }
-        var_v0 = 1;
-        return var_v0;
+        goto repair_exit;
     }
     return 0;
+repair_exit:
+    var_v0 = 1;
+        return var_v0;
 }

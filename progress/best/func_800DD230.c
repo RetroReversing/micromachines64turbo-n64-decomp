@@ -31,9 +31,8 @@ void func_800DD230(s16 arg0, s16 arg1) {
     s32 temp_s0;
     s32 temp_s0_2;
     s32 temp_s3;
-    s32 var_v0;
-    s32 var_v1_2;
     int var_s4;
+    int var_s4_entry;
     u8 var_v0_2;
     void *temp_a0;
     void *temp_s1;
@@ -55,7 +54,6 @@ void func_800DD230(s16 arg0, s16 arg1) {
     void *temp_v1_7;
     void *temp_v1_8;
     void *temp_v1_9;
-    int temp;
 
     if (M2C_FIELD(&D_8011ACCE, s16 *, 0) > 0) {
         temp_v1 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
@@ -83,16 +81,13 @@ void func_800DD230(s16 arg0, s16 arg1) {
         M2C_FIELD(temp_v0, s32 *, 0) = 0xE7000000;
         M2C_FIELD(temp_v0, s32 *, 4) = 0;
         func_8005E520(&D_20725A0, 0, 0, 0x20, 0x20);
-        var_s4 = M2C_FIELD(&D_8011ACCE, u16 *, -4);
-        var_v1 = (s16) var_s4; if ((s16) var_s4 != -2) {
-            var_v0 = var_v1 * 8;
+        var_s4_entry = M2C_FIELD(&D_8011ACCE, u16 *, -4);
+        var_v1 = (s16) var_s4_entry; if ((s16) var_s4_entry != -2) {
             do {
-                temp_s1 = ((var_v0 + var_v1) * 4) + &D_8011745E;
-                var_v1_2 = var_s4 << 0x10;
+                temp_s1 = (var_v1 * 0x24) + &D_8011745E;
                 if (M2C_FIELD(temp_s1, u8 *, 0x14) == 1) {
                     temp_v1_6 = M2C_FIELD(temp_s1, s16 *, 4);
                     if (temp_v1_6 < arg0) {
-                        var_v1_2 = var_s4 << 0x10;
                         if (temp_v1_6 >= arg1) {
                             temp_v1_7 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
                             M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = (void *) (temp_v1_7 + 8);
@@ -115,7 +110,7 @@ void func_800DD230(s16 arg0, s16 arg1) {
                             } else {
                                 var_v0_2 = M2C_FIELD(temp_s1, u8 *, 0xF);
                             }
-                            func_8005E710(((var_v0_2 & 0xFF) << 0xB) + &D_20727A0, 0x40, 2, 1, 0x20, 0x20);
+                            func_8005E710(((var_v0_2 & 0xFF) << 0xB) + (u8 *)&D_20727A0, 0x40, 2, 1, 0x20, 0x20);
                             func_800DC0D8(temp_s1, temp_s1 + 6, M2C_FIELD(temp_s1, s16 *, 0xC), 0x20, 0x20, temp_s3);
                             if ((u8) M2C_FIELD(temp_s1, u8 *, 0xF) >= 8U) {
                                 temp_v1_9 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
@@ -147,13 +142,11 @@ void func_800DD230(s16 arg0, s16 arg1) {
                         }
                     } else {
 block_12:
-                        var_v1_2 = var_s4 << 0x10;
+;
                     }
                 }
-                var_s4 = D_8011745A[var_v1_2 >> 0x10].f0;
+                var_s4 = D_8011745A[(var_s4 * 0x10000) >> 0x10].f0;
                 var_v1 = (s16) var_s4;
-                temp = var_v1 * 8;
-                var_v0 = temp;
             } while (var_v1 != -2);
         }
         temp_v1_15 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);

@@ -42,6 +42,7 @@ void func_80054B5C(void *arg0) {
     void *temp_v0;
     void *temp_v0_6;
     void *temp_v1_2;
+    s32 pad[6];
 
     if ((*(u8 *)((s8 *)arg0 + 0x12E)) != 0) {
         var_s0 = 0;

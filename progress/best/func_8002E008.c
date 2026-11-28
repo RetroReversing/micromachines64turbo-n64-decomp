@@ -141,7 +141,8 @@ for (;;)
 {
     osRecvMesg(D_800AA5B0, D_800AC7BC, 1);
     osGetTime();
-    if (D_80093218 == 1) {
+    if (D_80093218 == 1)
+    {
         var_s1 = 0x11;
         func_8002B31C(0, 0, 0);
         func_800307D8();
@@ -151,11 +152,14 @@ for (;;)
     case 16:                                        /* switch 1 */
         D_800932B8 = (u8) (D_800932B8 + 1);
         func_8002B31C(0, 0, 0);
-        if ((u8) D_800932B8 >= 0xFU) {
+        if ((u8) D_800932B8 >= 0xFU)
+        {
             var_s4 = 1;
             var_s1 = 0xC;
             osViBlack(0);
-        } else {
+        }
+        else
+        {
         case 17:                                    /* switch 1 */
             osViBlack(1);
         }
@@ -179,7 +183,8 @@ for (;;)
         func_80034938();
         break;
     case 15:                                        /* switch 1 */
-        if (D_800932B5 == 0) {
+        if (D_800932B5 == 0)
+        {
             func_8002FB70();
             func_800446A8();
             func_80044618();
@@ -192,7 +197,9 @@ for (;;)
             var_s1 = (s32) D_800932B6;
             D_800932B5 = 5;
             func_80034938();
-        } else {
+        }
+        else
+        {
             D_800932B5 -= 1;
         }
         func_8002B31C(0, 0, 0);
@@ -232,16 +239,19 @@ for (;;)
     temp = (u8) var_s1;
     func_8002B33C(&D_800AD1E4, *(s32 *)(D_80093210 + (D_80093230 * 4)), temp); } while (0);
     func_8002B514();
-    if ((u32) (var_s1 - 0x10) >= 2U) {
+    if ((u32) (var_s1 - 0x10) >= 2U)
+    {
         func_8003187C();
         func_8003130C();
         func_800313F4();
     }
     var_v0 = (u32) var_s1 < 0xFU;
-    if (var_v0 != 0) {
+    if (var_v0 != 0)
+    {
         switch (var_s1) {                           /* switch 2 */
         case 12:                                    /* switch 2 */
-            if (var_s4 & 0xFF) {
+            if (var_s4 & 0xFF)
+            {
                 var_s4 = 0;
                 func_800448E0();
                 func_800353A0(0x3544, 0x4E563345);
@@ -251,38 +261,57 @@ for (;;)
                 D_800AD1D2 = 0;
                 D_800932BA = 0U;
             }
-            if (D_800932BA == 0) {
+            if (D_800932BA == 0)
+            {
                 D_800932BA = func_800E1374();
-                if (D_800932BA == 0) {
+                if (D_800932BA == 0)
+                {
                     func_800E180C();
                 }
-            } else if (D_800932B9 != 0) {
-                if (((s32) D_800AD20F >> D_800AD1D2) & 1) {
+            }
+            else if (D_800932B9 != 0)
+            {
+                if (((s32) D_800AD20F >> D_800AD1D2) & 1)
+                {
                     var_v0_2 = func_80032020(D_800AD1D2) & 0xFF;
-                } else {
+                }
+                else
+                {
                     var_v0_2 = 1 & 0xFF;
                 }
-                if (var_v0_2 != 0) {
-                    if (D_800AD1D2 == 3) {
+                if (var_v0_2 != 0)
+                {
+                    if (D_800AD1D2 == 3)
+                    {
                         D_800932B9 = 0U;
-                    } else {
+                    }
+                    else
+                    {
                         D_800AD1D2 += 1;
                     }
                 }
-            } else {
+            }
+            else
+            {
                 temp_v0 = func_800E183C();
                 var_v0_2 = temp_v0 & 0xFF;
-                if ((temp_v0 & 0xFF) != 2) {
-                    if (var_v0_2 == 3) {
+                if ((temp_v0 & 0xFF) != 2)
+                {
+                    if (var_v0_2 == 3)
+                    {
                         var_s1 = 0xF;
                         D_800932B6 = 5U;
                         func_8002B31C(0, 0, 0);
                         func_8002DC54();
                         func_8006CBF0();
-                    } else if (var_v0_2 == 4) {
+                    }
+                    else if (var_v0_2 == 4)
+                    {
                         goto block_39;
                     }
-                } else {
+                }
+                else
+                {
 block_39:
                     var_s1 = 4;
                 }
@@ -290,12 +319,16 @@ block_39:
             }
             break;
         case 13:                                    /* switch 2 */
-            if (D_800932B4 == 0) {
-do {
+            if (D_800932B4 == 0)
+            {
+do
+{
                 var_s1 = (s32) D_800932B6;
                 D_800932B4 = 5;
 } while (0);
-} else {
+}
+else
+{
                 D_800932B4 -= 1;
             }
             func_8002B31C(0, 0, 0);
@@ -310,13 +343,17 @@ do {
             func_800E0E94(D_800932B7);
             break;
         case 0:                                     /* switch 2 */
-            if (func_800E93AC() & 0xFF) {
+            if (func_800E93AC() & 0xFF)
+            {
                 func_8002B31C(0, 0, 0);
-                if (D_8009328D != 0) {
+                if (D_8009328D != 0)
+                {
                     D_800932B6 = 0xEU;
                     var_s1 = 0xD;
                     D_800932B7 = 1U;
-                } else {
+                }
+                else
+                {
                     D_800932B6 = 5U;
                     var_s1 = 0xF;
                     func_8002DC54();
@@ -326,16 +363,22 @@ do {
             break;
         case 5:                                     /* switch 2 */
             var_v0_3 = func_800F4F08_code_800F4F08() & 0xFF;
-            if (var_v0_3 != 0) {
+            if (var_v0_3 != 0)
+            {
                 var_s1 = 6;
             }
             break;
         case 6:                                     /* switch 2 */
-            var_v0_4 = 1;
-            if (D_80093287 == 0) {
+            if (D_80093287 != 0)
+            {
+              var_v0_4 = 1;
+            }
+            else
+            {
                 var_v0_4 = func_800F3998();
             }
-            if (var_v0_4 & 0xFF) {
+            if (var_v0_4 & 0xFF)
+            {
                 var_s1 = 1;
                 func_8002D608();
                 func_8002DD5C();
@@ -347,50 +390,66 @@ do {
             }
             break;
         case 8:                                     /* switch 2 */
-            if (func_800FF550_code_800F784C() & 0xFF) {
-                if (D_800AD1B0 == 0) {
+            if (func_800FF550_code_800F784C() & 0xFF)
+            {
+                if (D_800AD1B0 == 0)
+                {
                     var_s1 = 5;
                     var_v0_3 = D_80093260;
-                    if (var_v0_3 != 0) {
+                    if (var_v0_3 != 0)
+                    {
                         var_s1 = 6;
                     }
                     break;
                 }
-                if (D_8009328D != 0) {
+                if (D_8009328D != 0)
+                {
                     D_800932B6 = 0xEU;
                     D_800932B7 = 2U;
                     var_s1 = 0xD;
-                } else {
+                }
+                else
+                {
                     var_s1 = 4;
                 }
             }
             break;
         case 1:                                     /* switch 2 */
-            if ((func_8002F41C() == 0) && (D_80093285 == 0)) {
+            if ((func_8002F41C() == 0) && (D_80093285 == 0))
+            {
                 func_8002DF80();
-                if (D_80093288 == 0) {
+                if (D_80093288 == 0)
+                {
                     func_8002D950();
-                    if (D_80093294 != 0) {
+                    if (D_80093294 != 0)
+                    {
                         func_8002D950();
                     }
                 }
                 func_80038314();
                 func_800308C0();
                 func_8002DA88();
-                if (D_80093288 != 0) {
+                if (D_80093288 != 0)
+                {
                     func_8002E9AC();
                     func_8002EAB0();
                     func_8004DD60();
                 }
-            } else if (D_800AD20E != 0) {
+            }
+            else if (D_800AD20E != 0)
+            {
                 temp_v0_2 = D_800932A4;
                 D_800932A4 = temp_v0_2 + 1;
-                if (temp_v0_2 == 0xC) {
+                if (temp_v0_2 == 0xC)
+                {
                     D_800AD20E = 0;
                 }
-            } else {
+            }
+            else
+            {
                 func_8002FBA4();
-                if ((D_80093268 != 0) && (D_80093286 != 0)) {
+                if ((D_80093268 != 0) && (D_80093286 != 0))
+                {
                     func_8006D0BC();
                 }
                 func_8002F73C();

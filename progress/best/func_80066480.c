@@ -4,10 +4,12 @@ extern char D_800BD370[];
 
 void func_80066480(void) {
     s32 var_a0;
+    s32 lit_A;
     s32 var_v1;
 
-    var_v1 = 0 & 0xFF;
-    var_a0 = 0;
+    do { var_a0 = 0; } while (0);
+    lit_A = 0xA;
+    var_v1 = var_a0 & 0xFF;
     do {
         do { if (*(D_800BD370 + var_v1) == 0) {
             var_a0 += 1;
@@ -17,7 +19,7 @@ void func_80066480(void) {
                 *(D_800BD368 + var_v1) = *(D_800BD368 + var_v1) - 1;
             } else {
                 *(D_800BD370 + var_v1) = *(D_800BD370 + var_v1) - 1;
-                *(D_800BD368 + var_v1) = 0xA;
+                *(D_800BD368 + var_v1) = lit_A;
             }
         }
         var_v1 = var_a0 & 0xFF; } while (0);

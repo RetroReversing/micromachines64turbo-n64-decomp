@@ -1,4 +1,4 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -71,9 +71,9 @@ s32 func_80223D2C_code_80222D60(void) {
         temp_v0 = temp_v1 + &D_800BBB50;
         M2C_FIELD(temp_v0, s32 *, 0x244) = (s32) temp_a0;
         M2C_FIELD(temp_v0, s32 *, 0x240) = (s32) temp_a0;
-        *(&D_800BBD8C + temp_v1) = (s32) temp_a0;
-        *(&D_800BBD9C + temp_v1) = (s16) (s32) (((((f64) *(f32 *)(&D_80228378_code_80222D60 + (D_8022841C_code_80222D60 * 4)) * D_80222C60) / D_80222C68) * D_80222C70) / D_80222C78);
-        *(&D_800BBD9E + temp_v1) = (s16) (s32) (((((f64) *(f32 *)(&D_80228378_code_80222D60 + (D_80228420_code_80222D60 * 4)) * D_80222C60) / D_80222C68) * D_80222C70) / D_80222C78);
+        *((M2C_UNK *)((s8 *)&D_800BBD8C + temp_v1)) = (s32) temp_a0;
+        *((M2C_UNK *)((s8 *)&D_800BBD9C + temp_v1)) = (s16) (s32) (((((f64) *(f32 *)((M2C_UNK *)((s8 *)&D_80228378_code_80222D60 + (D_8022841C_code_80222D60 * 4))) * D_80222C60) / D_80222C68) * D_80222C70) / D_80222C78);
+        *((M2C_UNK *)((s8 *)&D_800BBD9E + temp_v1)) = (s16) (s32) (((((f64) *(f32 *)((M2C_UNK *)((s8 *)&D_80228378_code_80222D60 + (D_80228420_code_80222D60 * 4))) * D_80222C60) / D_80222C68) * D_80222C70) / D_80222C78);
         temp_v0_2 = D_80228418_code_80222D60 + 1;
         D_80228418_code_80222D60 = temp_v0_2;
         var_a0 = var_s1 * 2;

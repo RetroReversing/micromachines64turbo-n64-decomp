@@ -1,4 +1,4 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -48,15 +48,9 @@ extern M2C_UNK D_802286B8_code_80222D60;
 extern M2C_UNK D_80228734_code_80222D60;
 
 void func_80227A24_code_80222D60(s16 arg0, s16 arg1, s16 arg2, f32 arg3, f32 arg4, f32 arg5, u32 arg6, s32 arg7) {
-    s32 sp10;
-    s32 sp14;
-    s32 sp18;
-    s16 sp20;
-    s16 sp22;
-    s16 sp24;
-    s16 sp28;
-    s16 sp2A;
-    s16 sp2C;
+    s32 sp10[3];
+    s16 sp20[3];
+    s16 sp28[3];
     M2C_UNK *var_a0_2;
     M2C_UNK *var_v0;
     s32 *temp_s2;
@@ -145,16 +139,16 @@ void func_80227A24_code_80222D60(s16 arg0, s16 arg1, s16 arg2, f32 arg3, f32 arg
     }
     temp_s0 = M2C_FIELD(D_800AD200, s32 *, 0x11308);
     M2C_FIELD(D_800AD200, s32 *, 0x11308) = (s32) (temp_s0 + 0x40);
-    sp22 = 0;
-    sp24 = 0;
-    sp20 = 0;
-    sp10 = (s32) ((f32) arg0 * D_80222D20);
-    sp14 = (s32) ((f32) arg1 * D_80222D20);
-    sp18 = (s32) ((f32) arg2 * D_80222D20);
-    sp28 = (s16) (s32) (((f64) arg3 / D_80222D28) * D_80222D30);
-    sp2A = (s16) (s32) (((f64) arg4 / D_80222D28) * D_80222D30);
-    sp2C = (s16) (s32) (((f64) arg5 / D_80222D28) * D_80222D30);
-    func_8002AA1C(&sp10, &sp20, &sp28, temp_s0);
+    sp20[1] = 0;
+    sp20[2] = 0;
+    sp20[0] = 0;
+    sp10[0] = (s32) ((f32) arg0 * D_80222D20);
+    sp10[1] = (s32) ((f32) arg1 * D_80222D20);
+    sp10[2] = (s32) ((f32) arg2 * D_80222D20);
+    sp28[0] = (s16) (s32) (((f64) arg3 / D_80222D28) * D_80222D30);
+    sp28[1] = (s16) (s32) (((f64) arg4 / D_80222D28) * D_80222D30);
+    sp28[2] = (s16) (s32) (((f64) arg5 / D_80222D28) * D_80222D30);
+    func_8002AA1C(sp10, sp20, sp28, temp_s0);
     temp_s2 = M2C_FIELD(&D_800AD1E4, s32 **, 0);
     M2C_FIELD(&D_800AD1E4, s32 **, 0) = temp_s2 + 8;
     M2C_FIELD(temp_s2, s32 *, 0) = 0x01040040;

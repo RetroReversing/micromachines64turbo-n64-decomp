@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_800386C8(s32, s32);                    /* extern */
 extern s32 D_80093274;
 extern s32 D_800B28AC;
-typedef struct { u16 f0; u8 pad[14]; } Slot_80208240;
+typedef struct { u8 f0; u8 pad[15]; } Slot_80208240;
 extern Slot_80208240 D_80208240[];
 
 void func_80038600(s32 arg0) {

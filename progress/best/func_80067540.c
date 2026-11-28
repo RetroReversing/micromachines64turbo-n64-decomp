@@ -1,4 +1,4 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -7,21 +7,25 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
 #define M2C_ERROR(desc) (0)
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80029910(f32, f32);                        /* extern */
-M2C_UNK func_8004AD48(void *);                      /* extern */
-M2C_UNK func_8004AD9C();        /* extern */
-M2C_UNK func_8004ADC0(M2C_UNK *, M2C_UNK *);        /* extern */
+s32 func_80029910(f32, f32); /* matched callee */
+void func_8004AD48(void *); /* matched callee */
+void func_8004AD9C(void *); /* matched callee */
+void func_8004ADC0(void *, void *); /* matched callee */
+void func_80067278(void *, s32); /* matched callee */
+f32 sqrtf(f32); /* matched callee */
+void func_800DC4B4(void *, void *, s32, s32, void *); /* matched callee */
+s32 osVirtualToPhysical(s32); /* matched callee */
 s32 func_8004AEA4(void *, M2C_UNK *);               /* extern */
-M2C_UNK func_80067278(void *, s8);                  /* extern */
-f32 func_80075A20(f32);                             /* extern */
-s32 osVirtualToPhysical();                     /* extern */
-M2C_UNK func_800DC0D8(u16 *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, void *); /* extern */
-M2C_UNK func_800DC4B4(u16 *, M2C_UNK *, M2C_UNK, M2C_UNK, void *); /* extern */
+M2C_UNK func_800DC0D8(u16 *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 extern M2C_UNK D_2070B60;
 extern M2C_UNK D_2070BE0;
 extern M2C_UNK D_2071560;
@@ -51,9 +55,7 @@ extern s32 D_80132834;
 
 void func_80067540(void *arg0) {
     M2C_UNK sp18;
-    u16 sp20;
-    u16 sp22;
-    u16 sp24;
+    u16 sp20[3];
     f32 temp_fa0;
     f32 temp_fs0;
     f32 temp_fs0_2;
@@ -77,15 +79,15 @@ void func_80067540(void *arg0) {
     s32 temp_s0_4;
     s32 temp_s0_5;
     s32 temp_s0_6;
+    s32 temp_s2;
+    s32 temp_s2_2;
+    s32 temp_s2_3;
     s32 temp_v0_5;
     s32 temp_v0_6;
     s32 temp_v1_23;
     s8 temp_v1_24;
     s8 temp_v1_25;
     s8 var_a1;
-    void *temp_s2;
-    void *temp_s2_2;
-    void *temp_s2_3;
     void *temp_v0;
     void *temp_v0_2;
     void *temp_v0_3;
@@ -142,7 +144,7 @@ void func_80067540(void *arg0) {
         M2C_FIELD(&D_800BD400, u16 *, 0) = (u16) M2C_FIELD(arg0, u16 *, 0x16);
         M2C_FIELD(&D_800BD400, u16 *, 2) = (u16) M2C_FIELD(arg0, u16 *, 0x1A);
         M2C_FIELD(&D_800BD400, u16 *, 4) = (u16) M2C_FIELD(arg0, u16 *, 0x1E);
-        func_8004AD9C(&D_800958D0, &D_800271A8);
+        func_8004AD9C(&D_800958D0);
         func_8004AD48(arg0);
         func_8004ADC0(&D_800BD400, &D_800BD3F4);
         func_8004AD9C(&D_800BD3E0);
@@ -257,14 +259,14 @@ void func_80067540(void *arg0) {
                     M2C_FIELD(var_s1, s8 *, 0x18) = 0;
                 } else {
                     M2C_FIELD(var_s1, s8 *, 0x18) = 1;
-                    sp20 = M2C_FIELD(var_s1, u16 *, 0) + D_8011EB50;
-                    sp22 = M2C_FIELD(var_s1, u16 *, 2) + D_8011EB52;
-                    sp24 = M2C_FIELD(var_s1, u16 *, 4) + 0x3F;
-                    temp_s2 = M2C_FIELD(M2C_FIELD(&D_800AD200, M2C_UNK **, 0), M2C_UNK **, 0x1130C);
-                    M2C_FIELD(M2C_FIELD(&D_800AD200, M2C_UNK **, 0), M2C_UNK **, 0x1130C) = (void *) (temp_s2 + 0x40);
-                    temp_s0 = osVirtualToPhysical(temp_s2, temp_a1);
-                    temp_s0_2 = (temp_s0 - osVirtualToPhysical(M2C_FIELD(&D_800AD200, M2C_UNK **, 0))) + 0x01000000;
-                    func_800DC4B4(&sp20, &sp18, 0x4B, 0x40, temp_s2);
+                    sp20[0] = M2C_FIELD(var_s1, u16 *, 0) + D_8011EB50;
+                    sp20[1] = M2C_FIELD(var_s1, u16 *, 2) + D_8011EB52;
+                    sp20[2] = M2C_FIELD(var_s1, u16 *, 4) + 0x3F;
+                    temp_s2 = M2C_FIELD(M2C_FIELD(&D_800AD200, M2C_UNK **, 0), s32 *, 0x1130C);
+                    M2C_FIELD(M2C_FIELD(&D_800AD200, M2C_UNK **, 0), s32 *, 0x1130C) = (s32) (temp_s2 + 0x40);
+                    temp_s0 = osVirtualToPhysical(temp_s2);
+                    temp_s0_2 = (temp_s0 - osVirtualToPhysical((s32) M2C_FIELD(&D_800AD200, M2C_UNK **, 0))) + 0x01000000;
+                    func_800DC4B4(sp20, &sp18, 0x4B, 0x40, (void *) temp_s2);
                     temp_v1_20 = M2C_FIELD(&D_800AD200, M2C_UNK **, -0x1C);
                     M2C_FIELD(&D_800AD200, M2C_UNK **, -0x1C) = (void *) (temp_v1_20 + 8);
                     M2C_FIELD(temp_v1_20, s32 *, 0) = 0x0400103F;
@@ -293,7 +295,7 @@ void func_80067540(void *arg0) {
                     temp_fv0 = sqrtf(temp_fa0);
                     var_fs2 = temp_fv0;
                     if (temp_fv0 != temp_fv0) {
-                        var_fs2 = func_80075A20(temp_fa0);
+                        var_fs2 = sqrtf(temp_fa0);
                     }
                     temp_v0_6 = func_80029910(temp_fs1, temp_fs0);
                     M2C_FIELD(var_s1_2, f32 *, 0x10) = (f32) (temp_fs1 / var_fs2);
@@ -321,7 +323,7 @@ void func_80067540(void *arg0) {
                     if (temp_v1_25 >= 0xC) {
                         var_a1 = 0xB;
                     }
-                    func_80067278(var_s1_2, var_a1);
+                    func_80067278(var_s1_2, (s32) var_a1);
                 }
                 var_s1_2 = M2C_FIELD(var_s1_2, M2C_UNK **, 8);
             } while (var_s1_2 != NULL);
@@ -379,20 +381,20 @@ void func_80067540(void *arg0) {
             temp_fs0_2 = D_800271B0;
             do {
                 if (M2C_FIELD(var_s1_3, u8 *, 0x18) == 1) {
-                    sp20 = M2C_FIELD(var_s1_3, u16 *, 0);
-                    sp22 = M2C_FIELD(var_s1_3, u16 *, 2);
-                    sp24 = M2C_FIELD(var_s1_3, u16 *, 4);
-                    temp_s2_2 = M2C_FIELD(M2C_FIELD(&D_800AD200, M2C_UNK **, 0), M2C_UNK **, 0x1130C);
-                    M2C_FIELD(M2C_FIELD(&D_800AD200, M2C_UNK **, 0), M2C_UNK **, 0x1130C) = (void *) (temp_s2_2 + 0x40);
+                    sp20[0] = M2C_FIELD(var_s1_3, u16 *, 0);
+                    sp20[1] = M2C_FIELD(var_s1_3, u16 *, 2);
+                    sp20[2] = M2C_FIELD(var_s1_3, u16 *, 4);
+                    temp_s2_2 = M2C_FIELD(M2C_FIELD(&D_800AD200, M2C_UNK **, 0), s32 *, 0x1130C);
+                    M2C_FIELD(M2C_FIELD(&D_800AD200, M2C_UNK **, 0), s32 *, 0x1130C) = (s32) (temp_s2_2 + 0x40);
                     temp_s0_3 = osVirtualToPhysical(temp_s2_2);
-                    temp_s0_4 = (temp_s0_3 - osVirtualToPhysical(M2C_FIELD(&D_800AD200, M2C_UNK **, 0))) + 0x01000000;
-                    temp_fv0_2 = (s32) ((f32) (s16) sp20 + (M2C_FIELD(var_s1_3, f32 *, 0x10) * temp_fs0_2));
-                    sp20 = (u16) temp_fv0_2;
-                    temp_fv0_3 = (s32) ((f32) (s16) sp22 + (M2C_FIELD(var_s1_3, f32 *, 0x14) * temp_fs0_2));
-                    sp22 = (u16) temp_fv0_3;
-                    sp20 = (u16) (s32) ((f32) (s16) temp_fv0_2 - (D_800BD408 * temp_fs0_2));
-                    sp22 = (u16) (s32) ((f32) (s16) temp_fv0_3 - (D_800BD40C * temp_fs0_2));
-                    func_800DC0D8(&sp20, &sp18, 0x23, 0x10, 0x10, temp_s2_2);
+                    temp_s0_4 = (temp_s0_3 - osVirtualToPhysical((s32) M2C_FIELD(&D_800AD200, M2C_UNK **, 0))) + 0x01000000;
+                    temp_fv0_2 = (s32) ((f32) (s16) sp20[0] + (M2C_FIELD(var_s1_3, f32 *, 0x10) * temp_fs0_2));
+                    sp20[0] = (u16) temp_fv0_2;
+                    temp_fv0_3 = (s32) ((f32) (s16) sp20[1] + (M2C_FIELD(var_s1_3, f32 *, 0x14) * temp_fs0_2));
+                    sp20[1] = (u16) temp_fv0_3;
+                    sp20[0] = (u16) (s32) ((f32) (s16) temp_fv0_2 - (D_800BD408 * temp_fs0_2));
+                    sp20[1] = (u16) (s32) ((f32) (s16) temp_fv0_3 - (D_800BD40C * temp_fs0_2));
+                    func_800DC0D8(sp20, &sp18, 0x23, 0x10, 0x10, temp_s2_2);
                     temp_v1_36 = M2C_FIELD(&D_800AD200, M2C_UNK **, -0x1C);
                     M2C_FIELD(&D_800AD200, M2C_UNK **, -0x1C) = (void *) (temp_v1_36 + 8);
                     M2C_FIELD(temp_v1_36, s32 *, 0) = 0x0400103F;
@@ -423,20 +425,20 @@ void func_80067540(void *arg0) {
             temp_fs0_3 = D_800271B8;
             do {
                 if (M2C_FIELD(var_s1_4, u8 *, 0x18) == 1) {
-                    sp20 = M2C_FIELD(var_s1_4, u16 *, 0);
-                    sp22 = M2C_FIELD(var_s1_4, u16 *, 2);
-                    sp24 = M2C_FIELD(var_s1_4, u16 *, 4);
-                    temp_s2_3 = M2C_FIELD(M2C_FIELD(&D_800AD200, M2C_UNK **, 0), M2C_UNK **, 0x1130C);
-                    M2C_FIELD(M2C_FIELD(&D_800AD200, M2C_UNK **, 0), M2C_UNK **, 0x1130C) = (void *) (temp_s2_3 + 0x40);
+                    sp20[0] = M2C_FIELD(var_s1_4, u16 *, 0);
+                    sp20[1] = M2C_FIELD(var_s1_4, u16 *, 2);
+                    sp20[2] = M2C_FIELD(var_s1_4, u16 *, 4);
+                    temp_s2_3 = M2C_FIELD(M2C_FIELD(&D_800AD200, M2C_UNK **, 0), s32 *, 0x1130C);
+                    M2C_FIELD(M2C_FIELD(&D_800AD200, M2C_UNK **, 0), s32 *, 0x1130C) = (s32) (temp_s2_3 + 0x40);
                     temp_s0_5 = osVirtualToPhysical(temp_s2_3);
-                    temp_s0_6 = (temp_s0_5 - osVirtualToPhysical(M2C_FIELD(&D_800AD200, M2C_UNK **, 0))) + 0x01000000;
-                    temp_fv0_4 = (s32) ((f32) (s16) sp20 + ((M2C_FIELD(var_s1_4, f32 *, 0x10) * temp_fs1_2) + D_800271BC));
-                    sp20 = (u16) temp_fv0_4;
-                    temp_fv0_5 = (s32) ((f32) (s16) sp22 + ((M2C_FIELD(var_s1_4, f32 *, 0x14) * temp_fs1_2) - D_800271C0));
-                    sp22 = (u16) temp_fv0_5;
-                    sp20 = (u16) (s32) ((f32) (s16) temp_fv0_4 - (D_800BD408 * temp_fs0_3));
-                    sp22 = (u16) (s32) ((f32) (s16) temp_fv0_5 - (D_800BD40C * temp_fs0_3));
-                    func_800DC0D8(&sp20, &sp18, 0x12, 0x10, 0x10, temp_s2_3);
+                    temp_s0_6 = (temp_s0_5 - osVirtualToPhysical((s32) M2C_FIELD(&D_800AD200, M2C_UNK **, 0))) + 0x01000000;
+                    temp_fv0_4 = (s32) ((f32) (s16) sp20[0] + ((M2C_FIELD(var_s1_4, f32 *, 0x10) * temp_fs1_2) + D_800271BC));
+                    sp20[0] = (u16) temp_fv0_4;
+                    temp_fv0_5 = (s32) ((f32) (s16) sp20[1] + ((M2C_FIELD(var_s1_4, f32 *, 0x14) * temp_fs1_2) - D_800271C0));
+                    sp20[1] = (u16) temp_fv0_5;
+                    sp20[0] = (u16) (s32) ((f32) (s16) temp_fv0_4 - (D_800BD408 * temp_fs0_3));
+                    sp20[1] = (u16) (s32) ((f32) (s16) temp_fv0_5 - (D_800BD40C * temp_fs0_3));
+                    func_800DC0D8(sp20, &sp18, 0x12, 0x10, 0x10, temp_s2_3);
                     temp_v1_40 = M2C_FIELD(&D_800AD200, M2C_UNK **, -0x1C);
                     M2C_FIELD(&D_800AD200, M2C_UNK **, -0x1C) = (void *) (temp_v1_40 + 8);
                     M2C_FIELD(temp_v1_40, s32 *, 0) = 0x0400103F;

@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 func_80031B14(s32);                     /* extern */
 s32 func_8023E92C_code_8022EED0();              /* extern */
 extern u8 D_800BC805[];
-typedef struct { u16 f0; u8 pad[306]; } Slot_800BC807;
+typedef struct { u8 f0; u8 pad[307]; } Slot_800BC807;
 extern Slot_800BC807 D_800BC807[];
 extern u8 D_800BCFA9;
 extern s32 D_800BD09E;

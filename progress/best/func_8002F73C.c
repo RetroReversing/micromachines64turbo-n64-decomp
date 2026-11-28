@@ -1,3 +1,4 @@
+static __inline__ int __repair_inline(s32 a, s32 b) { return a > b; }
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -17,8 +18,10 @@ extern s32 D_80093274;
 extern void *D_80096A0C;
 extern char D_802081A8[];
 
+struct __rows_D_80096A0C_10 { char pad[0x2980]; struct { char p0[0x4]; s32 m4; u8 m8; char p9[0x7]; } e[1]; };
 void func_8002F73C(void) {
     s32 var_a0;
+    s32 var_a0_b1;
     s32 var_a2;
     s32 var_v0;
     void *temp_a1;
@@ -27,21 +30,22 @@ void func_8002F73C(void) {
     if (D_80093268 != 0) {
         var_a2 = 1;
     } else {
-        var_a0 = D_80093274;
+        temp = D_80093274;
     }
-    if (var_a0 > 0) {
-        var_a0 = 0;
+    /*__repair_loop_weight*/{ var_a0_b1 = 0; }
+    if (__repair_inline(temp, 0)) {
+        
         do {
-            do { do { do { do { temp_a1 = (((((var_a0 * 4) + var_a0) * 8) - var_a0) * 0x10) + D_802081A8; } while (0); } while (0); } while (0); } while (0);
+            { { { { temp_a1 = (((((var_a0_b1 * 4) + var_a0_b1) * 8) - var_a0_b1) * 0x10) + D_802081A8; } } } }
             if ((*(u8 *)((s8 *)D_80096A0C + 0x6F)) == 1) {
-                temp = var_a0 * 0x10;
+                temp = var_a0_b1 * 0x10;
                 (*(s32 *)((s8 *)(D_80096A0C + temp) + 0x2980)) = (s32) (*(s32 *)((s8 *)temp_a1 + 0x244));
             } else {
-                (*(s32 *)((s8 *)(D_80096A0C + (var_a0 * 0x10)) + 0x2984)) = (s32) (*(s32 *)((s8 *)temp_a1 + 0x244));
+                ((((struct __rows_D_80096A0C_10 *)D_80096A0C)->e[var_a0_b1].m4)) = (s32) (*(s32 *)((s8 *)temp_a1 + 0x244));
             }
-            (*(u8 *)((s8 *)(D_80096A0C + (var_a0 * 0x10)) + 0x2988)) = (u8) (*(u8 *)((s8 *)temp_a1 + 0x249));
-            var_a0 += 1;
+            ((((struct __rows_D_80096A0C_10 *)D_80096A0C)->e[var_a0_b1].m8)) = (u8) (*(u8 *)((s8 *)temp_a1 + 0x249));
+            var_a0_b1 += 1;
             
-        } while (var_a0 < var_a2);
+        } while (var_a0_b1 < var_a2);
     }
 }

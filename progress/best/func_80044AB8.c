@@ -23,7 +23,7 @@ extern M2C_UNK D_802028E4;
 extern s32 D_80206A2C;
 
 void func_80044AB8(void) {
-int __repair_constant = -1;
+int __repair_constant;
 
     s32 temp_v0;
     s32 var_v0;
@@ -31,8 +31,9 @@ int __repair_constant = -1;
     s32 var_v1_2;
     s32 temp;
     M2C_UNK *temp2;
+var_v1 = 0;
 
-    var_v1 = 0;
+    __repair_constant = -1;
     { var_v0 = 0 * 4; }
     __repair_rows: {
         temp = (((var_v0 + var_v1) * 4) + var_v1) * 4;
@@ -49,7 +50,7 @@ if (var_v1 < 0xC8) goto __repair_rows;
     D_80206A2C = (-1);
     D_800B2FDC = 0;
     D_800B2FE0 = (-1);
-    D_800B2FE8 = __repair_constant;
+    D_800B2FE8 = (-1);
     var_v1_2 = 0;
     loop_0: {
         *((M2C_UNK *)((s8 *)D_801D9234 + (var_v1_2 * 0x78))) = __repair_constant;

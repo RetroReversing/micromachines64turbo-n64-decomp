@@ -116,8 +116,8 @@ block_14:
                     var_a1 = 0xFF;
                     var_a3 = 0;
                 } else {
-                    var_a3 = 0;
                     var_a0_2 = temp_a0 + 0x2A8 + D_80108220;
+                    var_a3 = 0;
                     var_a1 = 0;
                 }
                 func_800577C0(var_a0_2, var_a1, 0xFF, var_a3);
@@ -139,13 +139,12 @@ block_14:
         sp2E = 0x24;
         sp36 = 0;
     }
-    var_v0_4 = 0 << 5;
+    do { var_v0_4 = 0 << 5; } while (0);
     var_s0_2 = 0;
     do {
-        temp_s1_2 = var_v0_4 + 0x3A8;
-        func_800579AC(temp_s1_2 + D_80108220, 3, 1, 1, (s32) var_v0_3, (s32) (s16) (var_s4 + var_v0_4), 0x40, 0xC);
+        func_800579AC((var_v0_4 + 0x3A8) + D_80108220, 3, 1, 1, (s32) var_v0_3, (s32) (s16) (var_s4 + var_v0_4), 0x40, 0xC);
         if (((*(u8 *)((s8 *)D_80096A0C + 0x297D)) == 1) && ((temp_s1 = (*(u8 *)((s8 *)D_80096A0C + 0x297E)) == ((s32) (var_s0_2 + (var_s0_2 >> 0x1F)) >> 1)) != 0)) {
-            (*(s32 **)((s8 *)((var_s2 * 4) + D_80108220) + 0x488)) = (void *) (temp_s1_2 + D_80108220);
+            (*(s32 **)((s8 *)((var_s2 * 4) + D_80108220) + 0x488)) = (void *) ((var_v0_4 + 0x3A8) + D_80108220);
             var_s2 += 1;
         } else {
             temp_v1 = (*(u8 *)((s8 *)D_80096A0C + 0x297D));
@@ -177,13 +176,12 @@ block_31:
             func_800577C0(var_a0_4, var_a1_2, 0xFF, var_a3_2);
         }
         var_s0_2 += 1;
-        var_v0_4 = var_s0_2 << 5;
+        do { do { do { var_v0_4 = var_s0_2 << 5; } while (0); } while (0); } while (0);
     } while ((s32) var_s0_2 < 4);
     var_s0_3 = 0;
-    var_v0_5 = 0 << 5;
-    do {
-        temp_s1_3 = var_v0_5 + 0x428;
-        func_800579AC(temp_s1_3 + D_80108220, 3, 1, 1, (s32) var_fp, (s32) (s16) (var_s6 + (var_s0_3 << 6)), 0x40, 0xC);
+do {
+        temp_s1_3 = (var_s0_3 << 5) + 0x428;
+        do { func_800579AC(temp_s1_3 + D_80108220, 3, 1, 1, (s32) var_fp, (s32) (s16) (var_s6 + (var_s0_3 << 6)), 0x40, 0xC); } while (0);
         if (((*(u8 *)((s8 *)D_80096A0C + 0x297D)) == 2) && ((*(u8 *)((s8 *)D_80096A0C + 0x297E)) == ((s32) (var_s0_3 + (var_s0_3 >> 0x1F)) >> 1))) {
             (*(s32 **)((s8 *)((var_s2 * 4) + D_80108220) + 0x488)) = (void *) (temp_s1_3 + D_80108220);
             var_s2 += 1;
@@ -217,15 +215,14 @@ block_46:
                     var_a1_3 = 0xFF;
                     var_a3_3 = 0;
                 } else {
-                    var_a0_6 = temp_a0_3 + 0x428 + D_80108220;
                     var_a1_3 = 0;
+                    var_a0_6 = temp_a0_3 + 0x428 + D_80108220;
                     var_a3_3 = 0;
                 }
             }
             func_800577C0(var_a0_6, var_a1_3, 0xFF, var_a3_3);
         }
         var_s0_3 += 1;
-        var_v0_5 = var_s0_3 << 5;
     } while ((s32) var_s0_3 < 2);
     func_802248D4_code_80222D60(D_80108220 + 0x490, D_80108220 + 0xA4, 3, 0, 0, 0xAA, 0x78, 0x58, 0x30, 0x18);
     func_800579AC(D_80108220 + 0x468, 1, 1, 1, (s32) sp2E, (s32) sp36, 0x40, 0xC);

@@ -72,7 +72,7 @@ void func_80051E08(void *arg0)
         __repair_phase_temp_a0 = -temp_v1;
         if ((((__repair_phase_temp_a0 < temp_a2) && (temp_a2 < temp_v1)) && (__repair_phase_temp_a0 < temp_a1)) && (temp_a1 < temp_v1))
         {
-          temp_v0 = ((*((s32 *) (((s8 *) var_s0) + 0x10))) * 0x18) + (&D_80209528);
+          temp_v0 = ((*((s32 *) (((s8 *) var_s0) + 0x10))) * 0x18) + ((u8 *)&D_80209528);
           D_800B8514 = temp_v0;
           if ((*((s32 *) (((s8 *) temp_v0) + 0x14))) != 0)
           {
@@ -137,7 +137,7 @@ void func_80051E08(void *arg0)
         temp_a0 = (*((s16 *) (((s8 *) temp_v0) + 2))) << 8;
         temp_a0_2 = D_800B849C - temp_a0;
         D_800B849C = temp_a0_2;
-        if ((((__repair_phase_temp_s3 > 0xFFFF6A00) && (__repair_phase_temp_s3 < 0x9600)) && (temp_a0_2 > 0xFFFF6A00)) && (temp_a0_2 < 0x9600))
+        if ((((__repair_phase_temp_s3 > 0xFFFF6A00) && (__repair_phase_temp_s3 < 0x9600)) && (temp_a0_2 > 0xFFFF6A00)) && ((temp_a1_2 = temp_a0_2 < 0x9600) != 0))
         {
           func_8004EB70(0, &D_800B8478, &D_800B8458);
           if (D_800B84A0 != 0)

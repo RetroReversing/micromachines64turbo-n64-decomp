@@ -14,14 +14,12 @@ typedef s32 M2C_UNK32;
 
 void func_800E7FD4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_v0;
-    s32 var_a1;
     u8 var_v0;
     void *temp_v1;
 
     M2C_FIELD(arg0, s32 *, 0x874) = arg1;
     temp_v0 = arg3 & 0xFF;
     M2C_FIELD(arg0, s32 *, 0x87C) = temp_v0;
-    var_a1 = 0;
     if (temp_v0 != 0) {
         var_v0 = 0 & 0xFF;
         do {
@@ -34,8 +32,7 @@ void func_800E7FD4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
             do { M2C_FIELD(temp_v1, s32 *, 0x8A4) = 0; } while (0);
             do { M2C_FIELD(temp_v1, s16 *, 0x8A8) = 0x100; } while (0);
             do { M2C_FIELD(temp_v1, s16 *, 0x8AA) = 0x100; } while (0);
-            var_a1 += 1;
-            var_v0 = var_a1 & 0xFF;
+            var_v0 += 1;
             do { M2C_FIELD(temp_v1, s16 *, 0x8AC) = 0x100; } while (0);
         } while (var_v0 != (arg3 & 0xFF));
     }

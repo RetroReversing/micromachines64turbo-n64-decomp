@@ -24,6 +24,7 @@ s32 func_80056100(void)
   s32 temp;
   s32 pad[6];
   s8 *temp3;
+  s32 D_800BBC79_count;
   temp_v0 = func_800684A0();
   temp = (temp_v0 & 0xFFFF) ^ D_80096520;
   temp_v0_2 = temp_v0 & 0xFFFF;
@@ -81,7 +82,8 @@ s32 func_80056100(void)
         block_20:
         var_v1_2 = 0;
 
-        if (((s32) D_800BBC79) > 0)
+        D_800BBC79_count = D_800BBC79;
+        if (D_800BBC79_count > 0)
         {
           for (;;)
           {

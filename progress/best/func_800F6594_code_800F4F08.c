@@ -24,39 +24,38 @@ inline static int inline_fn(s32 arg0, int arg1)
 
 void func_800F6594_code_800F4F08(void)
 {
-  s32 sp10;
-  s32 sp14;
-  s32 var_a0;
-  s32 var_a0_2;
-  s32 var_a0_3;
-  s32 var_a0_4;
-  s32 var_a0_5;
-  s32 temp_a0;
-  s32 temp_a1;
-  s32 temp_a2;
-  s32 temp_a3;
-  s32 temp_v1;
-  s32 temp_v1_3;
-  s32 var_v1;
-  s32 var_v1_2;
-  u8 temp_v0_2;
   u8 temp_v1_2;
-  void *temp_v0;
+  u8 temp_v0_2;
+  s32 var_v1_2;
+  
+  s32 temp_v1_3;
+  s32 temp_v1;
+  s32 temp_a3;
+  s32 temp_a2;
+  s32 temp_a1;
+  s32 temp_a0;
+  s32 var_a0_5;
+  s32 var_a0_4;
+  s32 var_a0_3;
+  s32 var_a0_2;
+  s32 var_a0;
+  s32 sp14;
+  s32 sp10;
   void *temp_v0_3;
   s32 temp;
-  var_v1 = 0;
+  temp_v1_3 = 0;
   do
   {
-    var_v1 += 1;
+    temp_v1_3 += 1;
   }
-  while (var_v1 != 8);
-  temp_v1 = var_v1 * 0x10;
-  temp_v0 = temp_v1 + D_80096A0C;
-  temp_a0 = *((s32 *) (((s8 *) temp_v0) + 0x2980));
-  temp_a1 = *((s32 *) (((s8 *) temp_v0) + 0x2984));
-  temp_a2 = *((s32 *) (((s8 *) temp_v0) + 0x2988));
-  temp_a3 = *((s32 *) (((s8 *) temp_v0) + 0x298C));
-  D_80126070[var_v1].f0 = temp_a0;
+  while (temp_v1_3 != 8);
+  temp_v1 = temp_v1_3 * 0x10;
+  temp = (u32) (temp_v1 + D_80096A0C);
+  temp_a0 = *((s32 *) (((s8 *) ((void *) temp)) + 0x2980));
+  temp_a1 = *((s32 *) (((s8 *) ((void *) temp)) + 0x2984));
+  temp_a2 = *((s32 *) (((s8 *) ((void *) temp)) + 0x2988));
+  temp_a3 = *((s32 *) (((s8 *) ((void *) temp)) + 0x298C));
+  D_80126070[temp_v1_3].f0 = temp_a0;
   *((s32 *) (((s8 *) (&D_80126074)) + temp_v1)) = temp_a1;
   *((s32 *) (((s8 *) (&D_80126078)) + temp_v1)) = temp_a2;
   *((s32 *) (((s8 *) (&D_8012607C)) + temp_v1)) = temp_a3;

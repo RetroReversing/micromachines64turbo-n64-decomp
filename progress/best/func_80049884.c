@@ -29,17 +29,16 @@ void func_80049884(s32 arg0, s16 arg1, s32 arg2) {
     void *var_s2;
     void *var_v1_2;
     s32 temp;
-    int temp2;
 
     func_80049A6C(arg0, arg1);
     var_s2 = NULL;
     var_s3 = 0;
-    do {
+    for (;;) {
         temp = arg2 + 0xC;
-        temp2 = var_s3 + 1;
-        var_v0 = temp2;
-        if (M2C_FIELD(((var_s3 * 0x18) + temp), u8 *, 1) != 0) {
-            if (M2C_FIELD(((var_s3 * 0x18) + temp), u8 *, 0) == 0) {
+        if (M2C_FIELD(((var_s3 * 0x18) + temp), u8 *, 1) != 0)
+        {
+            if (M2C_FIELD(((var_s3 * 0x18) + temp), u8 *, 0) == 0)
+            {
                 temp_s0 = D_800B3320;
                 D_800B3320 = M2C_FIELD(temp_s0, s32 **, 0x6C);
                 M2C_FIELD(temp_s0, u16 *, 0) = 0x2710U;
@@ -49,7 +48,8 @@ void func_80049884(s32 arg0, s16 arg1, s32 arg2) {
                 func_80049F40(arg2, temp_s0, var_s3);
                 func_8004A158(arg2, temp_s0, var_s3);
                 var_v1 = 0;
-do {
+do
+{
                     temp_v0 = temp_s0 + (((var_v1 * 2) + var_v1) * 8);
                     M2C_FIELD(temp_v0, s8 *, 0xD) = 1;
                     M2C_FIELD(temp_v0, s8 *, 0xC) = 0;
@@ -63,16 +63,26 @@ do {
             }
             var_v0 = var_s3 + 1;
         }
+        else
+        {
+          var_v0 = (var_s3 + 1);
+        }
         var_s3 = var_v0;
-    } while (var_v0 < 4);
-    if (var_s2 != NULL) {
+if (!(var_v0 < 4)) {
+if (var_s2 != NULL)
+    {
         var_v1_2 = var_s2;
-        if (M2C_FIELD(var_s2, s32 *, 0x6C) != 0) {
-            do {
+        if (M2C_FIELD(var_s2, s32 *, 0x6C) != 0)
+        {
+            do
+            {
                 var_v1_2 = M2C_FIELD(var_v1_2, s32 **, 0x6C);
             } while (M2C_FIELD(var_v1_2, s32 *, 0x6C) != 0);
         }
         M2C_FIELD(var_v1_2, s32 **, 0x6C) = (void *) D_800B332C;
         D_800B332C = var_s2;
     }
+break;
+}
+}
 }

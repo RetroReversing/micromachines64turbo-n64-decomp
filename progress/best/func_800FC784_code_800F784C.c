@@ -33,6 +33,7 @@ extern M2C_UNK D_800CE548;
 extern void *D_80108220;
 
 void func_800FC784_code_800F784C(s32 arg0, s32 arg1, s16 arg2) {
+  int __repair_integer_one;
     M2C_UNK sp20;
     M2C_UNK var_a0_3;
     s16 temp_s0;
@@ -51,12 +52,13 @@ void func_800FC784_code_800F784C(s32 arg0, s32 arg1, s16 arg2) {
         M2C_FIELD(D_80108220, u16 *, 0xFF0) = (u16) (M2C_FIELD(D_80108220, u16 *, 0xFF0) + 1);
         if (M2C_FIELD(D_80108220, u16 *, 0xFF0) != 0x1E) {
         } else {
-            func_800572EC(D_80108220 + 0x54C, 2, 0xF, 0, 1);
+            func_800572EC(D_80108220 + 0x54C, 2, 0xF, 0, 1, 0, 1);
         }
     } else if (M2C_FIELD(D_80108220, u16 *, 0xFF0) == 0x2D) {
         M2C_FIELD(D_80108220, u16 *, 0xFF0) = (u16) (M2C_FIELD(D_80108220, u16 *, 0xFF0) + 1);
         M2C_FIELD(D_80096A0C, u8 *, 0x2952) = (u8) (M2C_FIELD(D_80096A0C, u8 *, 0x2952) - 1);
-        func_800572EC(D_80108220 + 0x54C, 2, 0xF, 0, 1);
+        __repair_integer_one = 1;
+  func_800572EC(D_80108220 + 0x54C, 2, 0xF, 0, __repair_integer_one, 0, __repair_integer_one);
     } else {
         if ((u16) M2C_FIELD(D_80108220, u16 *, 0xFF0) < 0x3CU) {
             M2C_FIELD(D_80108220, u16 *, 0xFF0) = (u16) (M2C_FIELD(D_80108220, u16 *, 0xFF0) + 1);
@@ -78,7 +80,7 @@ void func_800FC784_code_800F784C(s32 arg0, s32 arg1, s16 arg2) {
         var_a0_2 = D_80108220 + 0x14C;
         if (M2C_FIELD(D_80096A0C, u8 *, 0x2952) == 1) {
             var_a1_3 = 0;
-            func_800578C4(var_a0_2, var_a1_3, temp_s0);
+            do { func_800578C4(var_a0_2, var_a1_3, temp_s0); } while (0);
         } else {
             var_a1_3 = arg2;
             func_800578C4(var_a0_2, var_a1_3, 0);

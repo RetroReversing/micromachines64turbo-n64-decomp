@@ -26,14 +26,13 @@ extern char D_800BD3A1[];
 int abs(int);
 s16 func_80066188(u32 arg0, s16 arg1) {
     __typeof__(D_80097430) mode;
-  u8 __repair_frame[24];
+  u8 __repair_frame[8];
   s32 __repair_index;
   int var_t0;
   int var_v0_2;
   int var_v0_3;
   s32 temp_a1;
   s32 temp_a3;
-  s32 temp_v1;
   s32 var_a2;
   s32 var_a3;
   u16 *temp_v1_2;
@@ -47,24 +46,23 @@ s16 func_80066188(u32 arg0, s16 arg1) {
     temp = (u32) (var_t1 & 0xFF) >> 1;
     var_t1 = temp;
   } } while (0);
-  temp_v1 = var_t1 & 0xFF;
   do { { mode = D_80097430; } } while (0);
   if (mode == 2)
   {
     temp_a3 = var_t1 & 0xFF;
     { u8 *bp = D_800BD3A0; temp_a0 = bp + temp_a3 * 2; }
-    M2C_FIELD(temp_a0, u16 *, 0) += 1;
+    (*(u16 *)((s8 *)temp_a0 + 0)) += 1;
     temp_a1 = (var_t1 ^ 1) & 0xFF;
     { u8 *bp = D_800BD3A0; temp_v1_2 = bp + temp_a1 * 2; }
     *temp_v1_2 -= 1;
-    *(D_800BD348 + temp_a3) = M2C_FIELD(temp_a0, u8 *, 1);
-    *(D_800BD348 + temp_a1) = 9 - M2C_FIELD(temp_a0, u8 *, 1);
+    *(D_800BD348 + temp_a3) = (*(u8 *)((s8 *)temp_a0 + 1));
+    *(D_800BD348 + temp_a1) = 9 - (*(u8 *)((s8 *)temp_a0 + 1));
   }
   else
   {
-    *(D_800BD378 + temp_v1) = *(D_800BD3A1 + (temp_v1 * 2));
-    *(D_800BD368 + temp_v1) = 0xA;
-    *(D_800BD370 + temp_v1) = 6;
+    *(D_800BD378 + (var_t1 & 0xFF)) = *(D_800BD3A1 + ((var_t1 & 0xFF) * 2));
+    *(D_800BD368 + (var_t1 & 0xFF)) = 0xA;
+    *(D_800BD370 + (var_t1 & 0xFF)) = 6;
     if (arg1 == ((s32) D_80097430 / 2))
     {
       var_t0 = D_800BD39C;

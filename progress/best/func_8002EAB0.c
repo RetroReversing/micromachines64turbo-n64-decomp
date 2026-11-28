@@ -109,23 +109,23 @@ void func_8002EAB0(void) {
                 temp_s2 = (((D_800AD18A[0] + 0x1D) << 0x10)) >> 0x10;
                 var_a0 = func_800EA908(0x5F);
                 var_a1 = 0x58;
-func_8004D03C(var_a0, var_a1, temp_s2, 0);
+func_8004D03C(var_a0, var_a1, temp_s2, 0, 0, 0, 0, 0, 0, 0);
     break;
             case 2:                                 /* switch 1 */
                 var_a0 = func_800EA908(0x5F);
                 var_a1 = 0x40;
-                func_8004D03C(var_a0, var_a1, temp_s2, 0);
+                func_8004D03C(var_a0, var_a1, temp_s2, 0, 0, 0, 0, 0, 0, 0);
+                break;
+            case 1:                                 /* switch 1 */
+                var_a0 = func_800EA908(0x5F);
+                var_a1 = 0x50;
+                func_8004D03C(var_a0, var_a1, temp_s2, 0, 0, 0, 0, 0, 0, 0);
                 break;
             case 3:                                 /* switch 1 */
             case 4:                                 /* switch 1 */
                 var_a0 = func_800EA908(0x5F);
                 var_a1 = 0x28;
-                func_8004D03C(var_a0, var_a1, temp_s2, 0);
-                break;
-            case 1:                                 /* switch 1 */
-                var_a0 = func_800EA908(0x5F);
-                var_a1 = 0x50;
-                func_8004D03C(var_a0, var_a1, temp_s2, 0);
+                func_8004D03C(var_a0, var_a1, temp_s2, 0, 0, 0, 0, 0, 0, 0);
                 break;
             }
             func_8004D03C(func_800EA908(2), 0xB4, (s32) (s16) (D_800AD18A[0] + 0x1D), 0, 0, 0, 0, 0, 0, 0);

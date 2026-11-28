@@ -1,4 +1,4 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -23,7 +23,7 @@ M2C_UNK func_80059790(u8 *, s32);                   /* extern */
 u8 *func_800EA908(M2C_UNK);                         /* extern */
 M2C_UNK sprintf();        /* extern */
 extern void *D_80096A0C;
-extern M2C_UNK D_800BBE10;
+extern u8 D_800BBE10[];
 extern u8 D_800BC310;
 extern u8 D_800BC330;
 extern u8 D_800BC350;
@@ -54,7 +54,7 @@ void func_8023A608_code_8022EED0(s32 arg0) {
     M2C_FIELD(&D_800BC42B, s8 *, -0xDA) = 0;
     do {
         D_800BC350 = *(&D_80247AE4 + var_s1);
-        temp_s0 = (var_s1 << 5) + &D_800BBE10;
+        temp_s0 = (var_s1 << 5) + D_800BBE10;
         func_80059790(temp_s0, var_s1 == arg0);
         func_800578C4(temp_s0, temp_s4, 0);
         func_80057B60(&D_800BC350, temp_s0, 0);

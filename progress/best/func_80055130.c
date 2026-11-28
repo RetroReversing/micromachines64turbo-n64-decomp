@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -7,72 +6,76 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
 #define M2C_ERROR(desc) (0)
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
+/* machine draft (m2c) for sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, tried by autopilot */
 
-s32 func_800494A0(s32);                             /* extern */
-M2C_UNK func_8004B210(void *, s32 *);               /* extern */
-M2C_UNK func_80054190(void *);                      /* extern */
-M2C_UNK func_8006EA0C(void *, s32);                 /* extern */
-M2C_UNK func_8006EA48(void *, s16, s16, s32);       /* extern */
-extern M2C_UNK D_800958D0;
+s32 func_800494A0();
+void func_8004B210();
+void func_80054190();
+void func_8006EA0C();
+void func_8006EA48();
+extern s32 D_800958D0;
 
 void func_80055130(void *arg0) {
-    s32 sp10;
-    s32 sp14;
-    s32 sp18;
+    s32 sp10[3];
     s16 temp_a2;
+  s16 temp_a2_web;
     s16 temp_v0_4;
-    s16 var_a0;
-    s32 temp_a0;
-    s32 temp_ret;
+    s32 var_a0;
+    
     s32 temp_v1;
+  s32 temp_v1_web;
     u16 temp_v0_2;
     u16 temp_v0_3;
+  u16 temp_v0_3_web;
     void *temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x168);
-    temp_v1 = M2C_FIELD(arg0, s16 *, 0x174) + M2C_FIELD(temp_v0, s32 *, 0x10);
-    M2C_FIELD(temp_v0, s32 *, 0x10) = temp_v1;
+    temp_v0 = (*(s32 **)((s8 *)arg0 + 0x168));
+    temp_v1 = (*(s16 *)((s8 *)arg0 + 0x174)) + (*(s32 *)((s8 *)temp_v0 + 0x10));
+    (*(s32 *)((s8 *)temp_v0 + 0x10)) = temp_v1;
     if (temp_v1 >= 0x65) {
-        M2C_FIELD(arg0, s16 *, 0x174) = -2;
+        (*(s16 *)((s8 *)arg0 + 0x174)) = -2;
     }
-    var_a0 = M2C_FIELD(arg0, s16 *, 0x17E);
-    temp_v0_2 = M2C_FIELD(arg0, u16 *, 0x17C) + 1;
-    M2C_FIELD(arg0, u16 *, 0x17C) = temp_v0_2;
+    var_a0 = (*(s16 *)((s8 *)arg0 + 0x17E));
+    temp_v0_2 = (*(u16 *)((s8 *)arg0 + 0x17C)) + 1;
+    (*(u16 *)((s8 *)arg0 + 0x17C)) = temp_v0_2;
     if ((s16) temp_v0_2 == 2) {
-        M2C_FIELD(arg0, u16 *, 0x17C) = 0U;
-        temp_a0 = var_a0 + 1;
-        var_a0 = -(temp_a0 != 8) & temp_a0;
+        (*(u16 *)((s8 *)arg0 + 0x17C)) = 0U;
+        temp_v1_web = ((*(s16 *)((s8 *)arg0 + 0x17E))) + 1;
+        var_a0 = -(temp_v1_web != 8) & temp_v1_web;
     }
-    M2C_FIELD(arg0, s16 *, 0x17E) = var_a0;
-    func_8006EA0C(M2C_FIELD(arg0, M2C_UNK **, 0x16C), ((0x46 - M2C_FIELD(arg0, s16 *, 0x176)) * 2) & 0xFF);
-    temp_ret = func_800494A0(M2C_FIELD(arg0, s16 *, 0x176) * 0x22);
-    temp_a2 = 0xAA - (temp_ret / 40);
-    M2C_FIELD(arg0, s16 *, 0x172) = temp_a2;
-    func_8006EA48(M2C_FIELD(arg0, M2C_UNK **, 0x16C), temp_a2, temp_a2, MULT_HI(temp_ret, 0x66666667));
-    M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x16C), u16 *, 0xC) = (u16) M2C_FIELD(arg0, u16 *, 0x170);
-    M2C_FIELD(arg0, u16 *, 0x170) = (u16) (M2C_FIELD(arg0, u16 *, 0x170) + 0xC8);
-    temp_v0_3 = M2C_FIELD(arg0, u16 *, 0x178) - 0x3C;
-    M2C_FIELD(arg0, u16 *, 0x178) = temp_v0_3;
-    M2C_FIELD(arg0, s32 *, 0x1F4) = (s32) (s16) temp_v0_3;
-    sp10 = (s32) (s16) temp_v0_3;
-    sp14 = M2C_FIELD(arg0, s32 *, 0x1F4);
-    sp18 = M2C_FIELD(arg0, s32 *, 0x1F4);
-    M2C_FIELD(arg0, u16 *, 0x5C) = (u16) M2C_FIELD(&D_800958D0, u16 *, 0);
-    M2C_FIELD(arg0, u16 *, 0x5E) = (u16) M2C_FIELD(&D_800958D0, u16 *, 2);
-    M2C_FIELD(arg0, u16 *, 0x60) = (u16) M2C_FIELD(&D_800958D0, u16 *, 4);
-    M2C_FIELD(arg0, u16 *, 0x62) = (u16) M2C_FIELD(&D_800958D0, u16 *, 6);
-    M2C_FIELD(arg0, u16 *, 0x64) = (u16) M2C_FIELD(&D_800958D0, u16 *, 8);
-    M2C_FIELD(arg0, u16 *, 0x66) = (u16) M2C_FIELD(&D_800958D0, u16 *, 0xA);
-    M2C_FIELD(arg0, u16 *, 0x68) = (u16) M2C_FIELD(&D_800958D0, u16 *, 0xC);
-    M2C_FIELD(arg0, u16 *, 0x6A) = (u16) M2C_FIELD(&D_800958D0, u16 *, 0xE);
-    M2C_FIELD(arg0, u16 *, 0x6C) = (u16) M2C_FIELD(&D_800958D0, u16 *, 0x10);
-    func_8004B210(arg0 + 0x5C, &sp10);
-    temp_v0_4 = (u16) M2C_FIELD(arg0, s16 *, 0x176) - 1;
-    M2C_FIELD(arg0, s16 *, 0x176) = temp_v0_4;
+    (*(s16 *)((s8 *)arg0 + 0x17E)) = var_a0;
+    func_8006EA0C((*(s32 **)((s8 *)arg0 + 0x16C)), ((0x46 - (*(s16 *)((s8 *)arg0 + 0x176))) * 2) & 0xFF);
+    temp_a2_web = 0xAA - (func_800494A0((*(s16 *)((s8 *)arg0 + 0x176)) * 0x22) / 40);
+    (*(s16 *)((s8 *)arg0 + 0x172)) = temp_a2_web;
+    func_8006EA48((*(s32 **)((s8 *)arg0 + 0x16C)), temp_a2_web, temp_a2_web);
+    (*(u16 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x16C)) + 0xC)) = (u16) (*(u16 *)((s8 *)arg0 + 0x170));
+    (*(u16 *)((s8 *)arg0 + 0x170)) = (u16) ((*(u16 *)((s8 *)arg0 + 0x170)) + 0xC8);
+    temp_v0_3_web = (*(u16 *)((s8 *)arg0 + 0x178)) - 0x3C;
+    (*(u16 *)((s8 *)arg0 + 0x178)) = temp_v0_3_web;
+    (*(s32 *)((s8 *)arg0 + 0x1F4)) = (s32) (s16) temp_v0_3_web;
+    sp10[0] = (s32) (s16) temp_v0_3_web;
+    sp10[1] = (*(s32 *)((s8 *)arg0 + 0x1F4));
+    sp10[2] = (*(s32 *)((s8 *)arg0 + 0x1F4));
+    (*(u16 *)((s8 *)arg0 + 0x5C)) = (u16) (*(u16 *)((s8 *)D_800958D0 + 0));
+    (*(u16 *)((s8 *)arg0 + 0x5E)) = (u16) (*(u16 *)((s8 *)D_800958D0 + 2));
+    (*(u16 *)((s8 *)arg0 + 0x60)) = (u16) (*(u16 *)((s8 *)D_800958D0 + 4));
+    (*(u16 *)((s8 *)arg0 + 0x62)) = (u16) (*(u16 *)((s8 *)D_800958D0 + 6));
+    (*(u16 *)((s8 *)arg0 + 0x64)) = (u16) (*(u16 *)((s8 *)D_800958D0 + 8));
+    (*(u16 *)((s8 *)arg0 + 0x66)) = (u16) (*(u16 *)((s8 *)D_800958D0 + 0xA));
+    (*(u16 *)((s8 *)arg0 + 0x68)) = (u16) (*(u16 *)((s8 *)D_800958D0 + 0xC));
+    (*(u16 *)((s8 *)arg0 + 0x6A)) = (u16) (*(u16 *)((s8 *)D_800958D0 + 0xE));
+    (*(u16 *)((s8 *)arg0 + 0x6C)) = (u16) (*(u16 *)((s8 *)D_800958D0 + 0x10));
+    func_8004B210(arg0 + 0x5C, sp10);
+    temp_v0_4 = (u16) (*(s16 *)((s8 *)arg0 + 0x176)) - 1;
+    (*(s16 *)((s8 *)arg0 + 0x176)) = temp_v0_4;
     if ((temp_v0_4 << 0x10) == 0) {
         func_80054190(arg0);
     }

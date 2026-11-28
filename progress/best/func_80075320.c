@@ -20,11 +20,11 @@ f64 func_80075320(s32 arg0, s32 arg1) {
     var_a2 = arg0;
     var_a3 = arg1;
     var_a1 = 0;
-    if (var_a2 < 0) {
+    do { if (var_a2 < 0) {
         var_a3 = -var_a3;
         var_a2 = -var_a2 - (var_a3 != 0);
         var_a1 = 1;
-    }
+    } } while (0);
     if ((var_a2 >> 0) < 0) {
 
     }

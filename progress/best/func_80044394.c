@@ -40,7 +40,7 @@ s32 func_80044394(s16 arg0, s16 arg1_in, s32 arg2) {
     } else {
         var_s1 = *(s32 *)((arg1 * 0xC) + D_800B2D9C);
     }
-    temp_a0 = (D_800B2D9C) + ((arg1 * 0xC));
+    temp_a0 = (D_800B2D9C) + ((arg1_in * 0xC));
     temp2 = arg0 * 0xC;
     temp_v0 = temp2 + D_800B2D9C;
     (*(u16 *)((s8 *)temp_a0 + 8)) = (u16) (*(u16 *)((s8 *)temp_v0 + 8));

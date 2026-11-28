@@ -56,13 +56,13 @@ void func_80066E04(void) {
     }
     temp_fs1 = var_fa0 * D_80027188;
     if (func_800750F0(M2C_BITWISE(u32, var_fa0), D_800BD380, D_800BD384, 0, 0) > 0) {
-        var_fa0_2 = temp_fs1 - func_80075320(D_800BD380, D_800BD384);
+        var_fa0 = temp_fs1 - func_80075320(D_800BD380, D_800BD384);
     } else {
-        var_fa0_2 = temp_fs1 - (2.0 * func_80075320((D_800BD380 & 0) | ((u32) D_800BD380 >> 1), (D_800BD384 & 1) | (((u32) D_800BD384 >> 1) | ((s32)(D_800BD380 << 0x1F))), ((s32)(D_800BD380 << 0x1F))));
+        var_fa0 = temp_fs1 - (2.0 * func_80075320((D_800BD380 & 0) | ((u32) D_800BD380 >> 1), (D_800BD384 & 1) | (((u32) D_800BD384 >> 1) | ((s32)(D_800BD380 << 0x1F))), ((s32)(D_800BD380 << 0x1F))));
     }
     do
     {
-      temp_ret_2 = func_80075130(var_fs0 + var_fa0_2);
+      temp_ret_2 = func_80075130(var_fa0 + var_fs0);
     }
     while (0);
     (*(u32 *)((s8 *)__base_D_800BD2C0 + 0)) = temp_ret_2;

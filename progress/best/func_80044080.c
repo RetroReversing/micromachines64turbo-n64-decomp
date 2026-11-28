@@ -27,11 +27,11 @@ for (;;)
         var_a2 += 1;
         temp = temp2;
         if (*(D_800B2DB0 + temp_v1) == temp) {
-            var_v0_2 = var_a2 < D_80093274;
             if (*(D_800B2DB1 + temp_v1) == (arg1 & 0xFF)) {
                 __base_D_800B2DA8 = D_800B2DA8;
                 return *((*(D_800B2DB2 + temp_v1) * 4) + (temp_v1 + __base_D_800B2DA8));
             }
+            var_v0_2 = var_a2 < D_80093274;
             goto block_6;
         }
         var_v0_2 = var_a2 < D_80093274;

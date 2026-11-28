@@ -27,7 +27,7 @@ extern s32 D_800B84F4;
 
 void func_80050F68(void) {
     s32 *__base_D_800B84F0;
-    s32 *__base_D_800B84F4;
+    
     union { s32 * pointer; s32 value; } __repair_phase_storage;
     
     s32 temp_s0;
@@ -45,22 +45,22 @@ void func_80050F68(void) {
         return;
     }
     temp_s0 = func_800494A0(D_800B844A) >> 4;
-    __repair_phase_storage.pointer = &D_800B84EC;
+    do { do { __repair_phase_storage.pointer = &D_800B84EC; } while (0); } while (0);
     temp_v0_2 = temp_s0 + (*__repair_phase_storage.pointer);
     (*__repair_phase_storage.pointer) = temp_v0_2;
     if (temp_v0_2 <= 0) {
         func_80051BC4();
     }
-    __base_D_800B84F4 = &D_800B84F4;
-    temp_v0_3 = temp_s0 + (*__base_D_800B84F4);
-    (*__base_D_800B84F4) = temp_v0_3;
+    __base_D_800B84F0 = &D_800B84F4;
+    temp_v0_3 = temp_s0 + (*__base_D_800B84F0);
+    (*__base_D_800B84F0) = temp_v0_3;
     if (temp_v0_3 <= 0) {
         func_80051BC4();
     }
     temp_s0_2 = func_80049530(D_800B844A) >> 4;
-    __base_D_800B84F4 = &D_800B84E8;
-    __repair_phase_storage.value = temp_s0_2 + (*__base_D_800B84F4);
-    (*__base_D_800B84F4) = __repair_phase_storage.value;
+    __base_D_800B84F0 = &D_800B84E8;
+    __repair_phase_storage.value = temp_s0_2 + (*__base_D_800B84F0);
+    (*__base_D_800B84F0) = __repair_phase_storage.value;
     if (__repair_phase_storage.value <= 0) {
         func_80051B60();
     }

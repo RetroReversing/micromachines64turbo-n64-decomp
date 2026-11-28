@@ -4,7 +4,7 @@ extern char D_800B3C34[];
 extern char D_800B3C3F[];
 extern char D_800B3C41[];
 
-s32 func_8004D84C(s32 arg0, s32 arg1, s32 arg2) {
+s32 func_8004D84C(s32 arg0, s32 arg1, f32 unused_parameter, s32 arg2) {
     s32 temp_a0;
     s32 temp_a0_2;
     s32 temp_s0;

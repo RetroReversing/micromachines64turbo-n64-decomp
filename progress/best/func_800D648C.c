@@ -30,7 +30,7 @@ void func_800D648C(void *arg0, s32 arg1, s32 arg2, s8 arg3) {
     s32 var_v0;
     s32 var_v0_2;
     void *temp_v0;
-    s32 k_0x7D0;
+    s16 k_0x7D0;
 
     M2C_FIELD(&D_8010FB00, s16 *, 0) = 0;
     M2C_FIELD(&D_8010FB00, s16 *, 2) = 0;

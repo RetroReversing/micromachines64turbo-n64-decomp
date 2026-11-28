@@ -71,8 +71,8 @@ void func_802273C8_code_80222D60(s32 arg0) {
     do
     {
       func_800E80A8(D_8012BCF8, D_E0B0558, 0);
-      var_s0_2 = 0;
-      var_v0 = 0 & 0xFF;
+      do { var_s0_2 = 0; } while (0);
+      var_v0 = var_s0_2 & 0xFF;
     }
     while (0);
     do

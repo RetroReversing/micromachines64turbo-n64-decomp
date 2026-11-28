@@ -9,6 +9,9 @@ inline static int inline_fn(int arg0, int arg1)
 
 s32 func_80091DC8(void)
 {
+    s32 temp;
+  int debug = 0;
+  s32 sp10_b1;
   s32 sp10;
   s32 temp_v0;
   loop_goto_1:
@@ -16,9 +19,12 @@ s32 func_80091DC8(void)
     do
     {
       (void) (&temp_v0);
-      temp_v0 = inline_fn(D_800CD330 + D_800CD338, 0x10) & (~0xF);
-      sp10 = temp_v0;
-      temp_v0 = sp10;
+      temp = D_800CD330 + D_800CD338;
+      temp = inline_fn(temp, 0x10) & (~0xF);
+      temp_v0 = temp;
+      (void)&sp10;
+      sp10_b1 = temp_v0;
+      temp_v0 = sp10_b1;
     }
     while (0);
     if (temp_v0 < D_800CD334)
@@ -27,7 +33,7 @@ s32 func_80091DC8(void)
     }
   }
 
-  if (0)
+  if (debug)
   {
     goto loop_goto_1;
   }

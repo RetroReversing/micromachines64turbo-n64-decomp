@@ -30,13 +30,12 @@ void func_800DC86C(void) {
 
     D_80117436 = 0;
     D_80117439 = 0;
-    var_a0 = 0;
     D_80117430 = 0;
     D_80117434 = 0;
     D_80117432 = 0;
-    var_v0 = 0 << 0x10;
-    do {
-        do { temp_v0_2 = var_v0 >> 0xD;
+    var_a0 = 0;
+do {
+        do { temp_v0_2 = (var_a0 << 0x10) >> 0xD;
         *(D_8011ACC0 + temp_v0_2) = 0xFE;
         *(s16 *)(D_8011ACC2 + temp_v0_2) = -4;
         *(s16 *)(D_8011ACC4 + temp_v0_2) = -4;
@@ -44,7 +43,6 @@ void func_800DC86C(void) {
         *(D_8011ACC1 + temp_v0_2) = 0;
         temp_v0 = var_a0 + 1;
         var_a0 = temp_v0; } while (0);
-        var_v0 = var_a0 << 0x10;
     } while (temp_v0 < 0x32);
     
     var_a0_2 = 0;
@@ -52,12 +50,12 @@ void func_800DC86C(void) {
         temp = temp_v0_3 * 0x24;
         *(D_80117458 + temp) = lit_FC;
     }
-    func_800DC828(0);
+    func_800DC828(0, 0);
     func_800DC828(2, 1);
     func_8005B220();
     D_80117437 = D_80093277;
     if ((u8) D_80117437 < 2U) {
         D_80117437 = 2;
     }
-    D_80117438 = 0x23 - (D_80093274 * 3);
+    do { do { temp_v0_2 = (D_80093274 * 3); } while (0); } while (0); do { D_80117438 = 0x23 - temp_v0_2; } while (0);
 }

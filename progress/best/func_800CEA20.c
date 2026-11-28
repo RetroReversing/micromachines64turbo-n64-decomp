@@ -19,31 +19,33 @@ extern s32 D_80108750;
 void func_800CEA20(void *arg0) {
     M2C_UNK * __repair_hoisted;
 
-    s32 temp_v0;
-    s32 var_a2;
-    s32 var_v0;
-    void *var_a1;
-
-    var_a1 = D_80108748;
-    if (var_a1 == arg0) {
-        D_80108748 = M2C_FIELD(arg0, M2C_UNK **, 8);
-    } else {
-        temp_v0 = M2C_FIELD(var_a1, s32 *, 8);
-        var_a2 = temp_v0;
-        var_v0 = temp_v0 ^ (s32) arg0;
-loop_4:
-        if ((var_v0 != 0) & (var_a1 != NULL)) {
-            var_a1 = (void *) var_a2;
-            temp_v0 = M2C_FIELD(var_a1, s32 *, 8);
-            var_v0 = temp_v0 ^ (s32) arg0;
-            goto loop_4;
-        }
-        __repair_hoisted = M2C_FIELD(arg0, M2C_UNK **, 8);
-        if (var_a1 != NULL) {
-            M2C_FIELD(var_a1, M2C_UNK **, 8) = (void *) __repair_hoisted;
-        }
+  s32 var_a2;
+  s32 var_v0;
+  void *var_a1;
+  do { do { var_a1 = D_80108748; } while (0); } while (0);
+  if (var_a1 == arg0)
+  {
+    D_80108748 = M2C_FIELD(arg0, M2C_UNK **, 8);
+  }
+  else
+  {
+    do { do { var_a2 = (M2C_FIELD(var_a1, s32 *, 8)); } while (0); } while (0);
+    var_v0 = (M2C_FIELD(var_a1, s32 *, 8)) ^ (s32) arg0;
+    loop_4:
+    if ((var_v0 != 0) & (var_a1 != NULL))
+    {
+      do { do { var_a1 = (void *) var_a2; } while (0); } while (0);
+      var_v0 = (M2C_FIELD(var_a1, s32 *, 8)) ^ (s32) arg0;
+      goto loop_4;
     }
-    M2C_FIELD(arg0, M2C_UNK **, 8) = (void *) D_80108744;
-    D_80108744 = arg0;
-    D_80108750 += 1;
+    __repair_hoisted = M2C_FIELD(arg0, M2C_UNK **, 8);
+    if (var_a1 != NULL)
+    {
+      M2C_FIELD(var_a1, M2C_UNK **, 8) = (void *) (__repair_hoisted);
+    }
+  }
+  M2C_FIELD(arg0, M2C_UNK **, 8) = (void *) D_80108744;
+  D_80108744 = arg0;
+  D_80108750 += 1;
 }
+

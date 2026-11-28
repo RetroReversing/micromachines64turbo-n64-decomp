@@ -28,23 +28,23 @@ s32 func_800DB984(s32 arg0, s32 arg1) {
             if ((u8) *(D_8011ACC0 + temp_v1_2) < 5U) {
                 temp_a2 = D_80117432;
                 if (*(u16 *)(D_8011ACC6 + temp_v1_2) == 0) {
-                    *(u16 *)(D_8011ACC2 + temp_v1_2) = temp_a2;
+                    *(s16 *)(D_8011ACC2 + temp_v1_2) = temp_a2;
                     *(u16 *)(D_8011ACC4 + temp_v1_2) = temp_a2;
                     temp_v1_3 = (s16) temp_a2 * 0x24;
-                    *(u16 *)(D_8011745C + temp_v1_3) = -2;
-                    *(u16 *)(D_8011745A + temp_v1_3) = -2;
+                    *(s16 *)(D_8011745C + temp_v1_3) = -2;
+                    *(s16 *)(D_8011745A + temp_v1_3) = -2;
                 } else {
                     temp_v1_4 = (s16) temp_a2 * 0x24;
                     temp_a0 = (arg0 & 0xFF) * 8;
-                    *(u16 *)(D_8011745C + temp_v1_4) = *(u16 *)(D_8011ACC4 + temp_a0);
-                    *(u16 *)(D_8011745A + temp_v1_4) = -2;
-                    *(u16 *)(D_8011745A + (*(u16 *)(D_8011ACC4 + temp_a0) * 0x24)) = temp_a2;
+                    *(s16 *)(D_8011745C + temp_v1_4) = *(u16 *)(D_8011ACC4 + temp_a0);
+                    *(s16 *)(D_8011745A + temp_v1_4) = -2;
+                    *(s16 *)(D_8011745A + (*(u16 *)(D_8011ACC4 + temp_a0) * 0x24)) = temp_a2;
                     *(u16 *)(D_8011ACC4 + temp_a0) = temp_a2;
                 }
                 D_80117434 = (u16) D_80117434 + 1;
                 temp_v1_5 = (arg0 & 0xFF) * 8;
                 *(u16 *)(D_8011ACC6 + temp_v1_5) = *(u16 *)(D_8011ACC6 + temp_v1_5) + 1;
-                *(u16 *)(D_80117458 + ((s16) temp_a2 * 0x24)) = arg1;
+                *(u8 *)(D_80117458 + ((s16) temp_a2 * 0x24)) = arg1;
                 if (D_80117434 < 0x190) {
                     temp_v0 = D_80117432 + 1;
                     D_80117432 = temp_v0;
@@ -52,7 +52,7 @@ s32 func_800DB984(s32 arg0, s32 arg1) {
                     if ((s16) temp_v0 < 0x190) {
 loop_10:
                         temp_v0_2 = var_a0 + 1;
-                        if (*(u16 *)(D_80117458 + ((s16) var_a0 * 0x24)) != 0xFC) {
+                        if (*(u8 *)(D_80117458 + ((s16) var_a0 * 0x24)) != 0xFC) {
                             do { var_a0 = temp_v0_2; } while (0);
                             if ((s16) temp_v0_2 >= 0x190) {
                                 goto block_12;

@@ -12,7 +12,6 @@ extern s32 D_800AD400;
 
 void func_800308C0(void) {
     f32 temp_fs0;
-    f32 temp_fv1;
     f32 var_fv0;
     f64 temp_fs1;
     s32 temp_a0;
@@ -29,8 +28,7 @@ void func_800308C0(void) {
             } else {
                 if (D_800939A2 != 0) {
                     D_800AD3F8 = 0;
-                    temp_fv1 = *(f32 *)(s32 *)((var_s0 * 2) + D_800AD270);
-                    var_fv0 = temp_fv1 - (temp_fs0 * temp_fv1);
+                    var_fv0 = ((f32)(*(f32 *)(s32 *)((var_s0 * 2) + D_800AD270))) - (temp_fs0 * ((f32)(*(f32 *)(s32 *)((var_s0 * 2) + D_800AD270))));
                 } else {
                     temp_v1 = (var_s0 * 2) + D_800AD270;
                     D_800AD3F8 = *temp_v1;

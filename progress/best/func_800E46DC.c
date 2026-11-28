@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 func_800494A0(s32);                             /* extern */
 s32 func_80049530(s32);                             /* extern */
 s32 func_80049630(s32, s32);                        /* extern */
-f32 func_80075A20(f32);                             /* extern */
+f32 sqrtf(f32);                             /* extern */
 extern s8 D_80100669;
 extern u8 D_8010066A;
 extern s32 D_8010066C;
@@ -55,7 +55,7 @@ void func_800E46DC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     temp_fa0 = (f32) ((temp_s5 * temp_s5) + (temp_s4 * temp_s4));
     var_fv1 = sqrtf(temp_fa0);
     if (var_fv1 != var_fv1) {
-        var_fv1 = func_80075A20(temp_fa0);
+        var_fv1 = sqrtf(temp_fa0);
     }
     temp_fv0 = (s32) var_fv1;
     if (temp_fv0 < D_8010066C) {

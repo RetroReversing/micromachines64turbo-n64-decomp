@@ -61,7 +61,7 @@ s16 func_80057108(s32 arg0, u32 arg1)
 
     case 3:
       temp_v0 = var_a3 & 0xFF;
-      var_a1 = ((u32) (temp_v0 * (temp_v0 + 1))) >> 1;
+      do { var_a1 = ((u32) (temp_v0 * (temp_v0 + 1))) >> 1; } while (0);
       break;
 
     case 4:

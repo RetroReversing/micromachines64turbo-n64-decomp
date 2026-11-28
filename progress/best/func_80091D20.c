@@ -1,11 +1,11 @@
 extern s32 D_800CD330;
 extern s32 D_800CD334;
 extern s32 D_800CD338;
-s32 func_80091D20(f32 arg0, f32 arg1, f32 arg2, volatile int arg3)
+volatile unsigned long long func_80091D20(f32 arg0, f32 arg1, f32 arg2, volatile int arg3)
 {
+  s32 temp;
   int debug = 0;
   f32 temp_fv0;
-  s32 temp;
   do
   {
     do
@@ -37,6 +37,9 @@ s32 func_80091D20(f32 arg0, f32 arg1, f32 arg2, volatile int arg3)
   {
     goto loop_goto_1;
   }
-  return (arg3 + 0x10) + D_800CD330;
+  {
+    s32 span = arg3 + 0x10;
+    return ((((((((((((span & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) & 0xFFFFFFFFu) + D_800CD330;
+  }
 }
 

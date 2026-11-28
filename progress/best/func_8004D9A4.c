@@ -27,9 +27,9 @@ int func_8004D9A4(s32 arg0, s32 arg1) {
     while (0);
   }
   while (0);
-  if (M2C_FIELD(temp_a0, u8 *, 0x2F) == 1)
+  if ((*(u8 *)((s8 *)temp_a0 + 0x2F)) == 1)
   {
-    var_v1 = M2C_FIELD((temp_a0 + (M2C_FIELD(temp_a0, u8 *, 0x23) - (arg1 & 0xFF))), u8 *, -1);
+    var_v1 = (*(u8 *)((s8 *)(temp_a0 + ((*(u8 *)((s8 *)temp_a0 + 0x23)) - (arg1 & 0xFF))) + (-1)));
   }
   else
   {
@@ -39,6 +39,6 @@ int func_8004D9A4(s32 arg0, s32 arg1) {
   {
     var_v1 = 0x20;
   }
-  return *(s32 *)(*(s32 *)(D_800B8344 + (M2C_FIELD(temp_a0, u8 *, 0x28) << 5)) + ((var_v1 - 0x20) & 0xFF));
+  return *(u8 *)(((var_v1 - 0x20) & 0xFF) + *(s32 *)(D_800B8344 + ((*(u8 *)((s8 *)temp_a0 + 0x28)) << 5)));
 }
 

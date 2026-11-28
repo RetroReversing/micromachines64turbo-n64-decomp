@@ -4,7 +4,6 @@ u8 *func_80086420(void *arg0, u8 *arg1)
   volatile int temp_v1;
   u8 *temp_v0;
   volatile unsigned short pad;
-  u8 *temp_v0_3;
   s32 temp_v0_2;
   s32 temp;
   s32 temp2;
@@ -26,11 +25,10 @@ u8 *func_80086420(void *arg0, u8 *arg1)
   {
     sp0 &= 0x7F;
     (void) (&temp_v1);
-    temp_v1 = sp0 << 8;
-    sp0 = temp_v1;
-    temp_v0_3 = arg1;
-    arg1 = temp_v0_3 + 1;
-    sp0 = temp_v1 | (*temp_v0_3);
+    temp_v1 = sp0 << 8; sp0 = temp_v1;
+    temp = (u32) (arg1);
+    arg1 = ((u8 *) temp) + 1;
+    sp0 = temp_v1 | (*((u8 *) temp));
   }
   temp3 = (s32 *) (((s8 *) (*((s32 **) (((s8 *) arg0) + 0x74)))) + 0x1C);
   temp2 = sp0 * 6;

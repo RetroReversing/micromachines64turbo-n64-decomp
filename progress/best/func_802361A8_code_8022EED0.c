@@ -47,9 +47,10 @@ void func_802361A8_code_8022EED0(s32 arg0, s32 arg1) {
 
     temp = arg0 & 0xFF;
     temp_s0 = temp;
-    temp_v1 = temp_s0 * 0x3C;
-    func_80234648_code_8022EED0(*(D_80257AF4 + temp_v1),  *(D_80257AFC + temp_v1),  &sp18,  &sp19);
-    temp_a3 = (temp_s0 * 0x28) + D_80257E10;
+    (void)&temp_v1;
+    do { temp_v1 = temp_s0 * 0x3C; } while (0);
+    func_80234648_code_8022EED0(*(f32 *)(D_80257AF4 + temp_v1),  *(f32 *)(D_80257AFC + temp_v1),  &sp18,  &sp19);
+    do { temp_v1 = (temp_s0 * 0x28); } while (0); temp_a3 = temp_v1 + D_80257E10;
     var_a1 = 0;
     var_a0 = temp_a3;
     if (*temp_a3 != 0xFF) {
@@ -64,7 +65,7 @@ void func_802361A8_code_8022EED0(s32 arg0, s32 arg1) {
     var_a2 = 0;
     if (!temp2) {
         do {
-            do { temp_a0 = temp_a3 + ((s32) (var_a1_2 << 0x10) >> 0xF); } while (0);
+            do { sp18 = ((s32) (var_a1_2 << 0x10) >> 0xF); temp_a0 = temp_a3 + sp18; } while (0);
             temp_v1_2 = M2C_FIELD(temp_a0, u8 *, 0);
             switch (temp_v1_2) {
             case 0:

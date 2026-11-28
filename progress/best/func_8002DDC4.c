@@ -8,6 +8,8 @@ extern void *D_80094264;
 extern u8 D_80094280;
 extern char D_800AA5B0[];
 extern char D_800AC7BC[];
+extern u8 D_800AC200[];
+extern u8 D_800ACA00[];
 extern char D_800AD200[];
 extern char D_801454E0[];
 typedef struct 
@@ -28,7 +30,7 @@ void func_8002DDC4(void)
   void *temp_v0;
   s32 temp;
   osRecvMesg(D_800AA5B0, D_800AC7BC, 1);
-  temp = D_80093230 * 0x2A970;
+  do { do { temp = D_80093230 * 0x2A970; } while (0); } while (0);
   temp_v0 = temp + D_801454E0;
   ((__repair_field_0 *) D_800AD200)->value = temp_v0;
   *((s32 **) inline_fn((char *) D_800AD200, -0x1C)) = (void *) inline_fn(inline_fn(temp_v0, 0x11310), 8);
@@ -50,22 +52,10 @@ void func_8002DDC4(void)
   *((s32 **) inline_fn((char *) D_800AD200, -0x1C)) = (void *) inline_fn(temp_s0_4, 8);
   ((__repair_field_0 *) temp_s0_4)->value = 0xBC000C06;
   *((s32 *) inline_fn((char *) temp_s0_4, 4)) = osVirtualToPhysical(D_80094264);
-  do
+  func_8002B030(D_800AD200 - 0x1C);
   {
-    func_8002B030(D_800AD200 - 0x1C);
+    *((s32 **) inline_fn((char *) ((__repair_field_0 *) (D_800ACA00 + 0x800))->value, 0x11308)) = (void *) (((__repair_field_0 *) D_800AD200)->value + 8);
   }
-  while (0);
-  {
-    do
-    {
-      *((s32 **) inline_fn((char *) ((__repair_field_0 *) D_800AD200)->value, 0x11308)) = (void *) (((__repair_field_0 *) D_800AD200)->value + 8);
-    }
-    while (0);
-  }
-  do
-  {
-    *((s32 **) inline_fn((char *) ((__repair_field_0 *) D_800AD200)->value, 0x1130C)) = (void *) (((__repair_field_0 *) D_800AD200)->value + 0x1908);
-  }
-  while (0);
+  *((s32 **) inline_fn((char *) ((__repair_field_0 *) (D_800AC200 + 0x1000))->value, 0x1130C)) = (void *) (((__repair_field_0 *) D_800AD200)->value + 0x1908);
 }
 

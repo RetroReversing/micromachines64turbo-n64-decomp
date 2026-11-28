@@ -28,7 +28,6 @@ void func_8006DB14(s16 arg0, s16 arg1) {
     s16 var_v0_2;
     s32 temp_v1_10;
     s32 var_v0;
-    void *temp_v1;
     void *temp_v1_2;
     void *temp_v1_3;
     void *temp_v1_4;
@@ -40,10 +39,10 @@ void func_8006DB14(s16 arg0, s16 arg1) {
     int temp;
 
     __base_D_800AD1E4 = &D_800AD1E4;
-    temp_v1 = (*__base_D_800AD1E4);
-    (*__base_D_800AD1E4) = temp_v1 + 8;
-    (*(s32 *)((s8 *)temp_v1 + 0)) = 0xE7000000;
-    (*(s32 *)((s8 *)temp_v1 + 4)) = 0;
+    var_s0 = (u32) ((*__base_D_800AD1E4));
+    (*__base_D_800AD1E4) = ((void *) var_s0) + 8;
+    (*(s32 *)((s8 *)((void *) var_s0) + 0)) = 0xE7000000;
+    (*(s32 *)((s8 *)((void *) var_s0) + 4)) = 0;
     temp_v1_2 = (*__base_D_800AD1E4);
     (*__base_D_800AD1E4) = temp_v1_2 + 8;
     (*(s32 *)((s8 *)temp_v1_2 + 0)) = 0xB900031D;
@@ -74,31 +73,22 @@ void func_8006DB14(s16 arg0, s16 arg1) {
     (*(s32 *)((s8 *)temp_v1_8 + 4)) = 0x205;
     temp_v1_9 = (*__base_D_800AD1E4);
     (*__base_D_800AD1E4) = temp_v1_9 + 8;
-    var_v0 = 0 << 0x10;
     (*(s32 *)((s8 *)temp_v1_9 + 0)) = 0xBB000001;
     (*(s32 *)((s8 *)temp_v1_9 + 4)) = 0x80008000;
     var_s0 = 0;
     do {
-        temp = var_s0 + 1;
-        temp_v1_10 = (var_v0 >> 0x10) * 0x1E;
-        var_v0_2 = temp;
+        temp_v1_10 = (((s16) var_s0) * 16 - (s16) var_s0) * 2;
         if (*(s16 *)(D_800C2F6A + temp_v1_10) != -1) {
-            var_v0_2 = var_s0 + 1;
-            if (D_800C2F69[var_v0 >> 0x10].f0 != 0) {
-                temp_a1 = D_800C2F54[var_v0 >> 0x10].f0;
+            if (*((u8 *)D_800C2F69 + temp_v1_10) != 0) {
+                temp_a1 = *(s16 *)((char *)D_800C2F54 + temp_v1_10);
                 if (temp_a1 < arg0) {
-                    var_v0_2 = var_s0 + 1;
                     if (temp_a1 >= arg1) {
                         func_8006DD14(temp_v1_10 + D_800C2F50, temp_a1);
-                        goto block_6;
                     }
-                } else {
-block_6:
-                    var_v0_2 = var_s0 + 1;
                 }
             }
         }
+        var_v0_2 = var_s0 + 1;
         var_s0 = var_v0_2;
-        var_v0 = var_s0 << 0x10;
-    } while (var_v0_2 < 0x96);
+    } while ((s16) var_s0 < 0x96);
 }

@@ -24,16 +24,13 @@ extern s32 D_80125490;
 void func_800E6C9C(u32 arg0, s8 arg1) {
     s32 var_v0;
     s32 var_v0_2;
-    s32 var_v0_3;
-    s32 var_v0_4;
     s32 var_v1;
     s32 var_v1_2;
     s32 var_v1_3;
     s32 var_v1_4;
 
     D_80125424 = arg1;
-    D_80125428 = arg0;
-    switch (arg0) {
+    D_80125428 = arg0; switch (arg0) {
     case 2:
         var_v1 = 0;
         var_v0 = 0 * 2;
@@ -68,26 +65,20 @@ void func_800E6C9C(u32 arg0, s8 arg1) {
         func_800572EC(&D_80125422, 2, 0xF, 0, -0x140, 0, 1);
         D_8012542C = 0xF;
         var_v1_3 = 0;
-        var_v0_3 = 0 * 2;
         do {
-            *(s16 *)(var_v0_3 + &D_801253D0) = 0xC8;
+            ((s16 *)&D_801253D0)[var_v1_3] = 0xC8;
             var_v1_3 += 1;
-            var_v0_3 = var_v1_3 * 2;
         } while (var_v1_3 < 0x28);
         break;
     case 6:
         func_800572EC(&D_80125422, 3, 0xF, 0, 0, -0x140, 1);
         D_8012542C = 0;
-        var_v1_4 = 0;
-        var_v0_4 = 0 * 2;
-        do {
-            *(s16 *)(var_v0_4 + &D_801253D0) = 0;
-            var_v1_4 += 1;
-            var_v0_4 = var_v1_4 * 2;
-        } while (var_v1_4 < 0x28);
+        for (var_v1_4 = 0; var_v1_4 < 0x28; var_v1_4++) {
+            ((s16 *)&D_801253D0)[var_v1_4] = 0;
+        }
         /* fallthrough */
     default:
         break;
     }
-    func_800572EC(&D_80125423, 0, 0xF, D_80125490, 0, 1);
+    func_800572EC(&D_80125423, 0, 0xF, D_80125490, 0, 1, 1);
 }

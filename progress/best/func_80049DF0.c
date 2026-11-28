@@ -13,6 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s16 func_80049DF0(u16 *arg0, s16 arg1) {
+  u16 key;
   s16 temp_v0;
   s16 temp_v1;
   s16 var_a2;
@@ -27,9 +28,10 @@ s16 func_80049DF0(u16 *arg0, s16 arg1) {
   while (0);
   temp_a0 = (void *) ((0xC) + (s32) arg0);
   var_a2 = 0;
-  if (M2C_FIELD(((char *)(((arg1 + (arg1 * 0x17)) + temp_a0))), u16 *, 0x16) != 0)
+  if (M2C_FIELD(((char *)(((arg1 + (arg1 + (arg1 * 0x16))) + temp_a0))), u16 *, 0x16) != 0)
   {
-    temp_a0_2 = (void *) (((arg1 * 0x18)) + (s32) temp_a0);
+    temp_a0_2 = (void *) (((arg1 + (arg1 * 0x17))) + (s32) temp_a0);
+    key = M2C_FIELD(temp_a0_2, u16 *, 0x16);
     do
     {
       temp_v1 = M2C_FIELD((temp_a0_2 + ((var_a2 << 0x10) >> 0xE)), s16 *, 2);
@@ -40,7 +42,7 @@ s16 func_80049DF0(u16 *arg0, s16 arg1) {
       temp_v0 = var_a2 + 1;
       var_a2 = temp_v0;
     }
-    while (temp_v0 < (s32) M2C_FIELD(temp_a0_2, u16 *, 0x16));
+    while (temp_v0 < (s32) key);
   }
   return (s16) var_a3;
 }

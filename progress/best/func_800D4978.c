@@ -6,6 +6,7 @@ extern s32 D_800FFCB8;
 extern s32 D_800FFCC0;
 extern char D_8010A500[];
 extern s32 D_8010A53C;
+extern u8 D_80109540[];
 extern char D_8010A540[];
 inline static int inline_fn(s32 arg0, s32 arg1)
 {
@@ -42,7 +43,7 @@ void func_800D4978(s32 arg0, s32 arg1)
         D_800FFCC0 = inline_fn(temp_v1, 1);
         *((s32 *) inline_fn(arg1, temp_v1)) = temp_v0;
         D_800FFCB8 += 1;
-        *((s32 *) (var_s1 + __base_D_8010A540)) = temp_v0;
+        *((s32 *) ((char *)(var_s1 + (int) __base_D_8010A540))) = temp_v0;
         temp_s1 = inline_fn(var_s1, 1);
         var_s1 = (-(temp_s1 != D_8010A53C)) & temp_s1;
       }
@@ -64,14 +65,14 @@ void func_800D4978(s32 arg0, s32 arg1)
             temp_v1_2 = D_800FFCC0;
             D_800FFCC0 = inline_fn(temp_v1_2, 1);
             __base_D_8010A540 = D_8010A540;
-            *((s32 *) inline_fn(arg1, temp_v1_2)) = *(__base_D_8010A540 + var_a0);
+            *((s32 *) inline_fn(arg1, temp_v1_2)) = *((D_80109540 + 0x1000) + var_a0);
             D_800FFCB8 += 1;
             *((s32 *) (var_a1 + __base_D_8010A540)) = *((s32 *) (var_a0 + __base_D_8010A540));
             temp_a0 = inline_fn(var_a0, 1);
-            temp_a1 = inline_fn(var_s1, 1);
-            var_a1 = (-(temp_a1 != D_8010A53C)) & temp_a1;
-            var_a2 += 1;
+            temp_s1 = inline_fn(var_s1, 1);
+            var_a1 = (-(temp_s1 != D_8010A53C)) & temp_s1;
             var_a0 = (-(temp_a0 != D_8010A53C)) & temp_a0;
+            var_a2 += 1;
           }
 
           if (var_a2 < temp_s2)

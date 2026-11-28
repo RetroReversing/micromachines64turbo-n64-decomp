@@ -25,7 +25,9 @@ extern s32 D_800BD930;
 extern s32 D_800BD950;
 extern s32 D_800BD970;
 
-s32 func_800686B4(s32 arg0) {
+s32 func_800686B4(s32 arg0_in) {
+  s32 arg0;
+    u8 held_1 = 1;
     void **__base_D_800AD1E4;
     s32 temp_a0;
     s32 var_s4;
@@ -43,14 +45,22 @@ s32 func_800686B4(s32 arg0) {
     void *temp_v1_8;
     void *temp_v1_9;
     int temp;
+  arg0 = arg0_in;
+  arg0_in = 0;
 
     { var_s4 = 1; }
     temp_a0 = func_8006862C(0);
     temp_v0 = (*(u8 *)((s8 *)D_80096A0C + 0x70));
-    switch (temp_v0) {
+    switch ((u32)temp_v0) {
     case 2:
+        var_s3 = 1;
+        break;
     case 3:
+        var_s3 = 1;
+        break;
     case 4:
+        var_s3 = 1;
+        break;
     case 11:
         var_s3 = 1;
         break;
@@ -64,15 +74,15 @@ s32 func_800686B4(s32 arg0) {
         var_s4 = (u32) (*(u8 *)((s8 *)D_80096A0C + 0x6E));
         break;
     }
-    temp_v1 = var_s4 & 0xFF;
-    if (1 & 0xFF) {
+    do { temp_v1 = var_s4 & 0xFF;
+    if (held_1) {
         temp = 1 & -((u32) (temp_a0 & 0xFF) >= temp_v1);
         var_s4 = temp;
     } else if ((u32) (temp_a0 & 0xFF) >= temp_v1) {
         { var_s4 = 1; }
     }
-    { var_v0 = var_s4 & 0xFF; }
-    if (var_v0 == 0) {
+    { var_v0 = var_s4 & 0xFF; } } while (0);
+    do { if (var_v0 == 0) {
         func_800579AC(&D_800BD930, 1, 1, 1, -0xA0, -0x66, 0x140, 0x90);
         func_800579AC(&D_800BD950, 3, 1, 2, -0xA0, -0x84, 0x140, 0x90);
         if ((var_s3 & 0xFF) == 1) {
@@ -125,6 +135,6 @@ s32 func_800686B4(s32 arg0) {
             (*(s32 *)((s8 *)temp_v1_9 + 4)) = 0x552078;
             { var_v0 = var_s4 & 0xFF; }
         }
-    }
+    } } while (0);
     return var_v0;
 }

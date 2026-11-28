@@ -20,43 +20,45 @@ M2C_UNK func_80031B14(M2C_UNK);                     /* extern */
 M2C_UNK func_8023E448_code_8022EED0();              /* extern */
 M2C_UNK func_8023E6F0_code_8022EED0(M2C_UNK);       /* extern */
 extern u8 D_800BCFAB;
-extern u8 D_800BD09E;
+extern struct { u8 value; } D_800BD09E;
 
 void func_80240B00_code_8022EED0(void) {
+  s32 __repair_temp_s2_wide;
     u8 *__base_D_800BCFAB;
     s32 temp_s1;
     s32 var_v1;
     u8 temp_s2;
     s32 temp;
 
-    temp_s2 = D_800BD09E;
-    if (D_800BD09E != 0xA) {
-        temp = (s32) D_800BD09E;
+    temp_s2 = D_800BD09E.value;
+    if (D_800BD09E.value != 0xA) {
+        temp = (s32) D_800BD09E.value;
         if (temp < 0xB) {
             var_v1 = temp_s2 & 0xFF;
-            if (D_800BD09E != 9) {
+            if (D_800BD09E.value != 9) {
 
             } else {
                 func_8023E6F0_code_8022EED0(0);
                 var_v1 = temp_s2 & 0xFF;
             }
-        } else if (D_800BD09E != 0xF) {
+        } else if (D_800BD09E.value != 0xF) {
             var_v1 = temp_s2 & 0xFF;
         } else {
-            D_800BD09E = 0xD;
+            D_800BD09E.value = 0xD;
             var_v1 = temp_s2 & 0xFF;
         }
     } else {
+__repair_temp_s2_wide = temp_s2;
         __base_D_800BCFAB = &D_800BCFAB;
-        temp_s1 = (*__base_D_800BCFAB) & 0xFF;
+        do { temp_s1 = (*__base_D_800BCFAB) & 0xFF;
         func_8023E448_code_8022EED0();
-        var_v1 = temp_s2 & 0xFF;
+        var_v1 = __repair_temp_s2_wide & 0xFF;
         if (temp_s1 != (*__base_D_800BCFAB)) {
             func_80031B14(0);
-            var_v1 = temp_s2 & 0xFF;
-        }
+            var_v1 = __repair_temp_s2_wide & 0xFF;
+        } } while (0);
     }
-    if (var_v1 != D_800BD09E) {
+    if (var_v1 != D_800BD09E.value) {
         func_80031B14(0);
     }
 }

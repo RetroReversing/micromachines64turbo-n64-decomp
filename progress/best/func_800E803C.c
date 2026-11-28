@@ -21,16 +21,15 @@ s32 func_800E803C(void *arg0) {
     var_v1 = 0;
     var_a1 = 0;
     if ((*(s32 *)((s8 *)arg0 + 0x87C)) != 0) {
+        s32 temp2;
+        
 for (;;)
-{
+{ temp2 = *(s32 *)((s8 *)arg0 + 0x87C);
         if (((*(s32 *)((s8 *)((var_a1 * 0x30) + arg0) + 0x880)) & 0xFFFF00) == 0x100) {
             var_v1 = 1;
         } else {
-            s32 temp2;
-            
             temp_v0 = (var_a1 + 1);
             do { var_a1 = temp_v0; } while (0);
-            temp2 = *(s32 *)((s8 *)arg0 + 0x87C);
             var_v1 = 0;
             if (temp_v0 != temp2) {
                 continue;
@@ -41,3 +40,4 @@ break;
     }
     return var_v1 & 0xFF;
 }
+

@@ -81,51 +81,65 @@ void func_800413C8(s8 arg0, s32 arg1) {
     func_800418C4(0xFFFFFF, D_80094298);
     func_80041770(arg1 & 0xFF);
     func_80041A94();
-    if (temp_s0 == 6) {
+    if (temp_s0 == 6)
+    {
         D_80094284 = 1;
         D_8009428C = D_800B2D6C - 1;
-    } else {
+    }
+    else
+    {
         D_80094284 = -1;
         D_8009428C = 0;
     }
     func_8012FE58();
     temp_v1 = arg0 & 0xFF;
-    var_v0_entry = temp_v1 ^ 1;
-    if (temp_v1 == 1) {
+    var_v0_entry = temp_v1;
+    var_v0_entry ^= 1;
+    if (temp_v1 == 1)
+    {
         temp_v0_2 = arg1 & 0xFF;
         var_v1_2 = arg0 & 0xFF;
-        if (((temp_v0_2 == 2) | (temp_v0_2 == 4)) != 0) {
+        if (((temp_v0_2 == 2) | (temp_v0_2 == 4)) != 0)
+        {
             func_8004362C();
             var_v1_2 = arg0 & 0xFF;
         }
         var_v1 = var_v1_2 ^ 1;
     }
-    if ((var_v0_entry == 0) & ((arg1 & 0xFF) == 4)) {
+    if (((arg1 & 0xFF) == 4) & (var_v0_entry == 0))
+    {
         D_801DD9E8 = 0;
     }
-    if (((arg0 & 0xFF) == 6) & ((arg1 & 0xFF) == 5)) {
+    if (((arg0 & 0xFF) == 6) & ((arg1 & 0xFF) == 5))
+    {
+        D_801DD940.value -= 1;
+    }
+    if (((arg0 & 0xFF) == 6) & ((arg1 & 0xFF) == 6))
+    {
         D_801DD940.value -= 1;
     }
     var_v1_4 = arg0 & 0xFF;
-    if (((arg0 & 0xFF) == 6) & ((arg1 & 0xFF) == 6)) {
-        D_801DD940.value -= 1;
-        var_v1_4 = arg0 & 0xFF;
+    if ((var_v1_4 == 6) & ((arg1 & 0xFF) == 1))
+    {
+        D_801DE136.value -= 1;
+    }
+    else
+    {
     }
     var_v1_5 = arg0 & 0xFF;
-    if ((var_v1_4 == 6) & ((arg1 & 0xFF) == 1)) {
-        D_801DE136.value -= 1;
-        var_v1_5 = arg0 & 0xFF;
-    }
-    if ((var_v1_5 == 6) & ((arg1 & 0xFF) == 4)) {
+    if ((var_v1_5 == 6) & ((arg1 & 0xFF) == 4))
+    {
         D_801DD940.value -= 1;
     }
     var_v0_entry = -1;
     do { { mode = D_80093278; } } while (0);
-    if (mode == 0x21) {
+    if (mode == 0x21)
+    {
         D_80094288 = 0xAC;
     }
     
-    if (D_80093278 == 0x37) {
+    if (D_80093278 == 0x37)
+    {
         D_801DDF7C = 0;
     }
 }

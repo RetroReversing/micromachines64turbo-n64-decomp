@@ -24,7 +24,7 @@ void func_80085E88(void *arg0, u8 *arg1)
   u8 *temp_v1_2;
   volatile int temp_v1;
   temp_v1 = *((u8 *) (((char *) arg0) + 0xDB));
-  temp_v1_2 = arg1;
+  ;
   do
   {
     (void) (&__repair_frame);
@@ -46,6 +46,6 @@ void func_80085E88(void *arg0, u8 *arg1)
   *((u16 *) inline_fn23((char *) ((__repair_frame.f0 * 2) + arg0), 0x110)) = (u16) (*((u16 *) inline_fn(arg0)));
   *((u16 *) (((char *) ((__repair_frame.f0 * 2) + arg0)) + 0x118)) = (u16) (*((u16 *) inline_fn23((char *) arg0, 0xA4)));
   *((u8 *) inline_fn23((char *) arg0, 0xDB)) = (u8) ((*((u8 *) inline_fn23((char *) arg0, 0xDB))) + 1);
-  return temp_v1_2 + 1;
+  return arg1 + 1;
 }
 

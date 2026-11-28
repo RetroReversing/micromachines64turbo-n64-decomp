@@ -20,7 +20,7 @@ extern char D_8009B668[];
 extern char D_8009B6E0[];
 extern char D_8009B700[];
 extern struct { s32 value; } D_8009B740;
-extern u8 D_8009B750;
+extern struct { u8 value; } D_8009B750;
 
 void func_8002C71C(void) {
     s32 var_v0;
@@ -35,11 +35,11 @@ void func_8002C71C(void) {
 
     osContGetReadData(D_8009B668);
     func_8002C698();
-    do { var_a3 = 0; } while (0);
+    { var_a3 = 0; }
     do {
-        if (((s32) D_8009B750 >> var_a3) & 1) {
-            do { do { temp_a0 = (var_a3 * 6) + D_8009B668; } while (0); } while (0);
-            do { temp_a2 = (var_a3 * 8) + D_8009B6E0; } while (0);
+        if (((s32) D_8009B750.value >> var_a3) & 1) {
+            { { temp_a0 = (var_a3 * 6) + D_8009B668; } }
+            { temp_a2 = (var_a3 * 8) + D_8009B6E0; }
             temp_a1 = (var_a3 * 0x10) + D_8009B700;
             if ((M2C_FIELD(temp_a0, s8 *, 2)) < 0xB) {
                 if ((M2C_FIELD(temp_a0, s8 *, 2)) < -0xA) {
@@ -51,7 +51,7 @@ void func_8002C71C(void) {
 block_8:
                 M2C_FIELD_PTR(temp_a2, s32 *, 0) = (s32) (var_v0 + (M2C_FIELD(temp_a0, s8 *, 2)));
             }
-            do { temp_v1_2 = M2C_FIELD(temp_a0, s8 *, 3); } while (0);
+            { temp_v1_2 = M2C_FIELD(temp_a0, s8 *, 3); }
             if (temp_v1_2 < 0xB) {
                 if (temp_v1_2 < -0xA) {
                     var_v0_2 = M2C_FIELD(temp_a2, s32 *, 4) + 0xA;
@@ -65,13 +65,13 @@ block_15:
             M2C_FIELD(temp_a1, u16 *, 0) = (u16) M2C_FIELD(temp_a1, u16 *, 2);
             temp_a0_2 = M2C_FIELD(temp_a0, u16 *, 0);
             M2C_FIELD(temp_a1, u16 *, 2) = temp_a0_2;
-            temp_v1_3 = M2C_FIELD(temp_a1, u16 *, 4) | (temp_a0_2 ^ M2C_FIELD(temp_a1, u16 *, 0));
+            temp_v1_3 = M2C_FIELD(temp_a1, u16 *, 4) | ((M2C_FIELD(temp_a1, u16 *, 2)) ^ M2C_FIELD(temp_a1, u16 *, 0));
             M2C_FIELD(temp_a1, u16 *, 4) = temp_v1_3;
             M2C_FIELD(temp_a1, u16 *, 6) |= (temp_v1_3 & M2C_FIELD(temp_a1, u16 *, 2));
             M2C_FIELD(temp_a1, u16 *, 8) |= (M2C_FIELD(temp_a1, u16 *, 4) & ~M2C_FIELD(temp_a1, u16 *, 2));
             M2C_FIELD(temp_a1, u16 *, 0xE) &= M2C_FIELD(temp_a1, u16 *, 2);
         }
-        do { var_a3 += 1; } while (0);
+        { var_a3 += 1; }
     } while (var_a3 < 4U);
     func_8002C4BC();
     D_8009B740.value += 1;

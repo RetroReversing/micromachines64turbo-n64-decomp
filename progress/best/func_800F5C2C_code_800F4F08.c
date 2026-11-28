@@ -1,4 +1,4 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -21,27 +21,37 @@ extern void *D_80096A0C;
 s32 func_800F5C2C_code_800F4F08(s32 arg0) {
     s32 var_a0;
     u8 temp_a1;
-    u8 temp_v1;
+    s32 temp_v1;
+    u8 temp;
 
+    do { temp = M2C_FIELD(D_80096A0C, u8 *, 0x6E);
     temp_v1 = M2C_FIELD((D_80096A0C + (arg0 << 5)), u8 *, 0x2988);
-    temp_a1 = M2C_FIELD(D_80096A0C, u8 *, 0x6E);
-    var_a0 = 0;
+    temp_a1 = temp;
+    var_a0 = 0; } while (0);
     switch (temp_a1) {                              /* switch 1; irregular */
-        if (temp_v1 == 1) {
+    case 4:                                         /* switch 1 */
+        if (temp_v1 == 1) { 
             var_a0 = 0x1E;
         }
         break;
+    case 6:                                         /* switch 1 */
         switch (temp_v1) {                          /* switch 2; irregular */
+case 1: var_a0 = 0x1E;
+        case 2:                                     /* switch 2 */
             var_a0 = 0xF;
             break;
         }
         break;
+    default:                                        /* switch 1 */
         switch (temp_v1) {                          /* switch 3; irregular */
+        case 1:                                     /* switch 3 */
             var_a0 = 0x1E;
             break;
-            var_a0 = 0xA;
-            break;
+        case 2:                                     /* switch 3 */
             var_a0 = 0x14;
+            break;
+        case 3:                                     /* switch 3 */
+            var_a0 = 0xA;
             break;
         }
         break;

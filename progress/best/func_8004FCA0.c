@@ -43,7 +43,7 @@ s32 func_8004FCA0(void)
   s16 var_s5;
   u16 var_v0_2;
   u16 var_v0_3;
-  u8 var_v0;
+  unsigned int var_v0;
   int temp;
   int temp2;
   for (;;)
@@ -84,11 +84,11 @@ s32 func_8004FCA0(void)
       {
         var_s5 = temp_v1 - 1;
       }
-      if (!(var_s5 & 0x8000))
+      if (((s16) var_s5) >= 0)
       {
+        var_v0 = 0;
         temp = D_800B842C & (((s32) (~((s16) D_800B842C))) >> 0x1F);
         temp_v0_3 = temp;
-        var_v0 = 0;
         if (temp_v0_3 < (*((s16 *) (((char *) D_800B8514) + 2))))
         {
           temp_v0_4 = (((s16) D_800B8532) / 8192) + D_800B842C;
@@ -127,34 +127,36 @@ s32 func_8004FCA0(void)
                 D_800B852A = (temp_v0 - inline_fn()) << 0xD;
                 do
                 {
-                  var_s0 = temp_v0;
+                  do
+                  {
+                    var_s0 = temp_v0;
+                  }
+                  while (0);
+                  if (var_s5 >= temp_v0)
+                  {
+                    for (;;)
+                    {
+                      D_800B844C = ((*((s16 *) (((char *) D_800B8514) + 0))) * var_s2) + var_s0;
+                      func_8004FAA4();
+                      if (D_800B84E0 != 0)
+                      {
+                        goto block_20;
+                      }
+                      D_800B852A += 0x2000; temp_v0_5 = var_s0 + 1; var_s0 = temp_v0_5;
+                      if (var_s5 < temp_v0_5)
+                      {
+                        goto block_22;
+                      }
+                      continue;
+                      break;
+                    }
+
+                  }
+                  block_22:
+                  D_800B852C += 0x2000;
+
                 }
                 while (0);
-                if (var_s5 >= temp_v0)
-                {
-                  for (;;)
-                  {
-                    D_800B844C = ((*((s16 *) (((char *) D_800B8514) + 0))) * var_s2) + var_s0;
-                    func_8004FAA4();
-                    if (D_800B84E0 != 0)
-                    {
-                      goto block_20;
-                    }
-                    D_800B852A += 0x2000;
-                    temp_v0_5 = var_s0 + 1;
-                    var_s0 = temp_v0_5;
-                    if (var_s5 < temp_v0_5)
-                    {
-                      goto block_22;
-                    }
-                    continue;
-                    break;
-                  }
-
-                }
-                block_22:
-                D_800B852C += 0x2000;
-
                 temp_v0_6 = var_s2 + 1;
                 var_s2 = temp_v0_6;
                 if (var_a1 < temp_v0_6)

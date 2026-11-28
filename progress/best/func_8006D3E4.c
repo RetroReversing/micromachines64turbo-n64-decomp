@@ -28,21 +28,21 @@ void func_8006D3E4(s32 arg0) {
     s32 __repair_store_3;
     char *__base_D_80027388;
     char *__base_D_80027360;
+    s32 temp_copy1;
     
-    s32 sp10;
+    char sp10[0x28];
     s32 sp38;
     char *var_a2;
     char *var_a2_2;
     char *var_a3;
-    s32 temp_a1;
     s32 temp_s1;
     s32 temp_v0;
     s32 var_s0;
-    s32 var_v0;
     u32 temp;
     s32 temp_copy;
+    s32 temp2;
 
-    var_a3 = &sp10;
+    var_a3 = sp10;
     __base_D_80027360 = D_80027360;
     var_a2 = __base_D_80027360;
     do {
@@ -62,31 +62,28 @@ void func_8006D3E4(s32 arg0) {
     __base_D_80027388 = D_80027388;
     var_a2_2 = __base_D_80027388;
     do {
-        M2C_FIELD(var_a3, s32 *, 0) = (s32) M2C_FIELD(var_a2_2, s32 *, 0);
-        M2C_FIELD(var_a3, s32 *, 4) = (s32) M2C_FIELD(var_a2_2, s32 *, 4);
-        temp_copy = (s32) M2C_FIELD(var_a2_2, s32 *, 0xC);
-        M2C_FIELD(var_a3, s32 *, 8) = (s32) M2C_FIELD(var_a2_2, s32 *, 8);
-        M2C_FIELD(var_a3, s32 *, 0xC) = temp_copy;
+        s32 __rise;
+        temp2 = (s32) M2C_FIELD(var_a2_2, s32 *, 0);
+        __rise = (s32) M2C_FIELD(var_a2_2, s32 *, 4);
+        M2C_FIELD(var_a3, s32 *, 0) = temp2;
+        M2C_FIELD(var_a3, s32 *, 4) = __rise;
+        *(__repair_words2 *) ((s8 *) var_a3 + 0x8) = *(__repair_words2 *) ((s8 *) var_a2_2 + 0x8);
         var_a2_2 += 0x10;
         var_a3 += 0x10;
     } while (var_a2_2 != (__base_D_80027388 + 0x20));
-    M2C_FIELD(var_a3, s32 *, 0) = (s32) M2C_FIELD(var_a2_2, s32 *, 0);
-    M2C_FIELD(var_a3, s32 *, 4) = (s32) M2C_FIELD(var_a2_2, s32 *, 4);
+    M2C_FIELD(var_a3, __repair_words2 *, 0x0) = *(__repair_words2 *) ((s8 *) var_a2_2 + 0x0);
     temp = (u32) (D_80093278 - 0x1F);
     temp_v0 = D_80093278 * 4;
     if (temp < 9U) {
       u8 sp[256];
         temp_s1 = M2C_FIELD((sp + temp_v0), s32 *, -0x44);
         var_s0 = M2C_FIELD((sp + temp_v0), s32 *, -0x6C);
-        var_v0 = var_s0 * 2;
         if (temp_s1 >= var_s0) {
             do {
-                temp_a1 = (var_v0 + var_s0) * 8;
-                if (D_80097506[var_v0 + var_s0].f0 == D_80093278) {
-                    func_8006D0E0(arg0, temp_a1 + D_800974F0);
+                if (D_80097506[(var_s0 * 2) + var_s0].f0 == D_80093278) {
+                    func_8006D0E0(arg0, (var_s0 * 0x18) + D_800974F0);
                 }
                 var_s0 += 1;
-                var_v0 = var_s0 * 2;
             } while (temp_s1 >= var_s0);
         }
     }

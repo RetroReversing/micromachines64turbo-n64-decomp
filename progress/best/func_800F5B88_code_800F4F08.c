@@ -1,50 +1,67 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
 extern void *D_80096A0C;
-
-s32 func_800F5B88_code_800F4F08(s32 arg0) {
-    s32 var_a0;
-    u8 temp_a1;
-    u8 temp_v1;
-
-    temp_v1 = M2C_FIELD((D_80096A0C + (arg0 * 0x10)), u8 *, 0x2988);
-    temp_a1 = M2C_FIELD(D_80096A0C, u8 *, 0x6E);
+struct __rows_D_80096A0C_10
+{
+  char pad[0x2980];
+  struct 
+  {
+    char p0[0x8];
+    u8 m8;
+    char p9[0x7];
+  } e[1];
+};
+s32 func_800F5B88_code_800F4F08(s32 arg0)
+{
+  s32 var_a0;
+  unsigned short temp_a1;
+  s32 temp_v1;
+  temp_v1 = ((struct __rows_D_80096A0C_10 *) D_80096A0C)->e[arg0].m8;
+  do
+  {
+    temp_a1 = *((u8 *) (((s8 *) D_80096A0C) + 0x6E));
     var_a0 = 0;
-    switch (temp_a1) {                              /* switch 1; irregular */
-        if (temp_v1 == 1) {
-            var_a0 = 0x1E;
-        }
+  }
+  while (0);
+  switch (temp_a1)
+  {
+    case 2:
+      if (temp_v1 == 1)
+    {
+      var_a0 = 0x1E;
+    }
+      break;
+
+    case 3:
+      switch (temp_v1)
+    {
+      case 1:
+        var_a0 = 0x1E;
+
+      case 2:
+        var_a0 = 0xF;
         break;
-        switch (temp_v1) {                          /* switch 2; irregular */
-            var_a0 = 0xF;
-            break;
-        }
+
+    }
+
+      break;
+
+    default:
+      switch (temp_v1)
+    {
+      case 1:
+        var_a0 = 0x1E;
         break;
-        switch (temp_v1) {                          /* switch 3; irregular */
-            var_a0 = 0x1E;
-            break;
-            var_a0 = 0xA;
-            break;
-            var_a0 = 0x14;
-            break;
-        }
+      case 2:
+        var_a0 = 0x14;
+        break;
+      case 3:
+        var_a0 = 0xA;
         break;
     }
-    return var_a0;
+
+      break;
+
+  }
+
+  return var_a0;
 }
+

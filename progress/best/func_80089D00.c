@@ -1,7 +1,7 @@
 extern s32 D_800CCF98;
 void func_80089D00(void *arg0_in)
 {
-  void * arg0;
+  void *arg0;
   volatile int pad;
   void *p;
   u16 temp;
@@ -15,7 +15,7 @@ void func_80089D00(void *arg0_in)
       p = arg0;
     }
     while (0);
-    if ((*((u16 *) (((char *) p) + 0xB2))) != 0)
+    if ((*((u16 *) (((char *) p) + ((char) 0xB2)))) != 0)
     {
       *((s32 *) (((char *) p) + 0x54)) = (s32) ((*((s32 *) (((char *) p) + 0x40))) + ((*((u16 *) (((char *) p) + 0xB2))) << 8));
     }
@@ -27,7 +27,7 @@ void func_80089D00(void *arg0_in)
   else
   {
     p = arg0;
-    *((s32 *) (((char *) p) + 0x54)) = 0x7FFFFFFF;
+    *((s32 *) (((char *) p) - -0x54)) = 0x7FFFFFFF;
   }
   *((u8 *) (((char *) arg0) + 0xC4)) = (u8) (*((u8 *) (((char *) arg0) + 0xC0)));
   *((u8 *) (((char *) arg0) + 0xC5)) = (u8) (*((u8 *) (((char *) arg0) + 0xBF)));

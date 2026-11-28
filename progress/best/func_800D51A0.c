@@ -17,6 +17,7 @@ s32 func_80049530(s32);                             /* extern */
 s32 func_800D5364(void *, s32, s32);                /* extern */
 
 void func_800D51A0(void *arg0, void *arg1) {
+  s32 __repair_temp_s0_arm_;
   s32 __repair_temp_s0_arm;
     s32 temp_s0;
     s32 temp_s0_2;
@@ -34,7 +35,7 @@ void func_800D51A0(void *arg0, void *arg1) {
 
     temp_v0 = M2C_FIELD(arg1, M2C_UNK **, 0x14);
     if (temp_v0 == NULL) {
-        var_s3 = 1;
+        do { var_s3 = 1; } while (0);
         var_a0 = 1;
     } else {
         __repair_rows: { (void)&temp_s0;
@@ -56,18 +57,18 @@ __repair_temp_s0_arm = temp_s0;
             var_a1 = var_v0;
         
         var_a0 = func_800D5364(arg1, var_a1, var_v0_2 >> 0xC);} else {
-            temp_s0_2 = (s32) -func_800494A0(temp_s0) >> 0xC;
-            var_v0_2 = func_80049530(temp_s0);
+__repair_temp_s0_arm_ = temp_s0;
+            temp_s0_2 = (s32) -func_800494A0(__repair_temp_s0_arm_) >> 0xC;
+            var_v0_2 = func_80049530(__repair_temp_s0_arm_);
             var_a1 = temp_s0_2;
         
         var_a0 = func_800D5364(arg1, var_a1, var_v0_2 >> 0xC);}
     }
-    temp3 = 0xFF & !(var_a0 & 0xFF);
-    if (var_s3 & temp3) {
+    if (var_s3 & (temp3 = 0xFF & !(var_a0 & 0xFF))) {
         M2C_FIELD(arg0, s16 *, 0x32) = (s16) -(s16) (u16) M2C_FIELD(arg0, s16 *, 0x32);
         goto block_14;
     }
-    temp2 = 0xFF & !(var_s3 & 0xFF);
+    do { do { temp2 = 0xFF & !(var_s3 & 0xFF); } while (0); } while (0);
     if (var_a0 & temp2) {
         M2C_FIELD(arg0, s16 *, 0x30) = (s16) -(s16) (u16) M2C_FIELD(arg0, s16 *, 0x30);
         M2C_FIELD(arg0, s32 *, 0) = (s32) M2C_FIELD(arg0, s32 *, 0x20);

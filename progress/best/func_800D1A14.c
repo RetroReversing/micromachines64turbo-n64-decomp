@@ -92,6 +92,8 @@ void func_800D1A14(u32 arg0) {
     M2C_FIELD(&D_80125020, u8 *, 1) = 5U;
     M2C_FIELD(&D_80125020, u8 *, 2) = 1U;
     switch (arg0) {
+case 0: break;
+
     case 0x1:
         D_800974B0 = 0x9C4;
         D_800974B4 = 0x2BC;
@@ -114,6 +116,7 @@ block_40:
     case 0x44:
     case 0x45:
  
+        shared_tail:
         D_80132834 = 0x1770;
         break;
     case 0x2:
@@ -327,8 +330,8 @@ block_40:
         func_800D19BC(0, 0, 0);
         func_800D19D4(0x50, 0x50, 0x50);
         func_800D19EC(2, 2, 2);
-        D_800BD914 = 1;
         D_80132834 = 0x1388;
+        D_800BD914 = 1;
         D_80094198 = 0x1E;
         break;
     case 0x1F:
@@ -409,8 +412,7 @@ block_22:
         func_800D19D4(0x28, 0x28, 0x28);
         func_800D19EC(0, 0, 0);
         D_80094194 = 0x83D60;
-        D_80132834 = 0x1770;
-        break;
+        goto shared_tail;
     case 0x24:
         D_800974B0 = 0x92E;
         D_800974B4 = 0x2BC;

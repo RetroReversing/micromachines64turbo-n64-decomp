@@ -25,11 +25,9 @@ void func_8002F16C(s32 arg0)
 {
   s32 temp_a1;
   s32 temp_v1;
-  s32 var_v0;
   s32 var_v0_2;
   u32 var_v1;
   u32 var_v1_2;
-  u32 temp;
   s32 temp2;
   temp_a1 = (arg0 ^ D_800AD194) & arg0;
   D_800AD194 = arg0;
@@ -37,18 +35,15 @@ void func_8002F16C(s32 arg0)
   {
     if (D_800932AC == (-1U))
     {
-      var_v1 = 0;
-      var_v0 = 0 << 5;
+      do { var_v1 = 0; } while (0);
       do
       {
-        if ((*((s32 *) (D_800932C0 - (-var_v0)))) == temp_a1)
+        if ((*((s32 *) (D_800932C0 - (-(var_v1 * 0x20))))) == temp_a1)
         {
           D_800932A8 = 1;
           D_800932AC = var_v1;
         }
         var_v1 += 1;
-        temp = var_v1 << 5;
-        var_v0 = temp;
       }
       while (((s32) var_v1) < 8);
       return;

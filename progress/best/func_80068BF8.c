@@ -28,7 +28,7 @@ void func_80068BF8(M2C_UNK *arg0) {
         } else {
             temp_v0 = *var_a1;
             var_a2 = temp_v0;
-            var_v0 = ((s32) temp_v0 ^ (s32) arg0);
+            { M2C_UNK *__fence_temp_v0; do { { M2C_UNK *__fence_temp_v0; do { __fence_temp_v0 = temp_v0; } while (0); __fence_temp_v0 = __fence_temp_v0; } } while (0); var_v0 = ((s32) __fence_temp_v0 ^ (s32) arg0); }
             while ((var_v0 != 0) & (var_a1 != NULL)) {
                 var_a1 = var_a2;
                 var_a2 = *var_a1;

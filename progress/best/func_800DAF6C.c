@@ -1,20 +1,24 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+/* machine draft (m2c) for sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (((struct { __typeof__(*(type_ptr)0) v; } *)((s8 *)(expr) + (offset)))->v)
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
 #define M2C_ERROR(desc) (0)
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
 
 M2C_UNK func_8002AA1C(s32 *, s16 *, s16 *, s32);    /* extern */
-s32 osVirtualToPhysical(s32);                             /* extern */
 M2C_UNK func_800DA940(void *, u8, void *);          /* extern */
+s32 osVirtualToPhysical(s32);                       /* extern */
 extern M2C_UNK D_2064CA0;
 extern M2C_UNK D_20708E0;
 extern M2C_UNK D_800AD1E4;
@@ -43,15 +47,9 @@ extern u16 D_8010FB92;
 extern void *D_80117424;
 
 void func_800DAF6C(void) {
-    s32 sp10;
-    s32 sp14;
-    s32 sp18;
-    s16 sp20;
-    s16 sp22;
-    s16 sp24;
-    s16 sp28;
-    s16 sp2A;
-    s16 sp2C;
+    s32 sp10[3];
+    s16 sp20[3];
+    s16 sp28[3];
     s32 temp_s0_2;
     s32 temp_s0_3;
     s32 var_v0;
@@ -113,7 +111,6 @@ void func_800DAF6C(void) {
     void *temp_v1_8;
     void *temp_v1_9;
     void *var_a2;
-    int temp;
 
     temp_v1 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
     M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = (void *) (temp_v1 + 8);
@@ -229,26 +226,25 @@ void func_800DAF6C(void) {
         temp_s0_2 = M2C_FIELD(D_800AD200, s32 *, 0x11308);
         M2C_FIELD(D_800AD200, s32 *, 0x11308) = (s32) (temp_s0_2 + 0x40);
         if (D_8010045B == 0) {
-            sp20 = D_8010FB76 * 0x10;
-            sp22 = D_8010FB7A * 0x10;
-            sp24 = D_8010FB7E * 0x10;
-            sp10 = D_8010FB6C << 0x10;
-            sp14 = D_8010FB6E << 0x10;
+            sp20[0] = D_8010FB76 * 0x10;
+            sp20[1] = D_8010FB7A * 0x10;
+            sp20[2] = D_8010FB7E * 0x10;
+            sp10[0] = D_8010FB6C << 0x10;
+            sp10[1] = D_8010FB6E << 0x10;
             var_v0 = D_8010FB70 << 0x10;
         } else {
-            temp = D_8010FB80 << 0x10;
-            sp20 = D_8010FB8A * 0x10;
-            sp22 = D_8010FB8E * 0x10;
-            sp24 = D_8010FB92 * 0x10;
-            sp10 = temp;
-            sp14 = D_8010FB82 << 0x10;
+            sp20[0] = D_8010FB8A * 0x10;
+            sp20[1] = D_8010FB8E * 0x10;
+            sp20[2] = D_8010FB92 * 0x10;
+            sp10[0] = D_8010FB80 << 0x10;
+            sp10[1] = D_8010FB82 << 0x10;
             var_v0 = D_8010FB84 << 0x10;
         }
-        sp18 = var_v0;
-        sp2C = 0x118;
-        sp2A = 0x118;
-        sp28 = 0x118;
-        func_8002AA1C(&sp10, &sp20, &sp28, temp_s0_2);
+        sp10[2] = var_v0;
+        sp28[2] = 0x118;
+        sp28[1] = 0x118;
+        sp28[0] = 0x118;
+        func_8002AA1C(sp10, sp20, sp28, temp_s0_2);
         temp_s1 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
         M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = (void *) (temp_s1 + 8);
         M2C_FIELD(temp_s1, s32 *, 0) = 0x01040040;

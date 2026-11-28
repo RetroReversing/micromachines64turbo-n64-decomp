@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_800E775C(void *, s32, u8, s32);        /* extern */
-void *func_800E7858(void *, s16, u8, s32);      /* extern */
+void *func_800E7858(void *, s16, s32, s32);      /* extern */
 extern f64 D_800CDCA0;
 
 s32 func_800E78E8(void *arg0) {
@@ -42,7 +42,6 @@ s32 func_800E78E8(void *arg0) {
     s32 temp_s5;
     s32 temp_s6;
     void *temp_s0;
-    void *temp_s0_2;
     void *temp_v0;
     void *temp_v0_2;
     void *temp_v0_3;
@@ -81,10 +80,14 @@ do {
                         (*(u8 *)((s8 *)temp + 2)) = (u8) ((*(u8 *)((s8 *)temp + 2)) + 1);
                         (*(u8 *)((s8 *)temp + 1)) = 0U;
                     }
+                  temp3 = (s32) temp_s1;
                 }
-                temp3 = (s32) temp_s1;
+                else
+                {
+                  temp3 = (s32) temp_s1;
+                }
                 if (temp3 < (s32) temp_s2) {
-                    temp_v0_2 = func_800E7858(arg0, var_s4, (u8) (s32) temp_s1, 0);
+                    temp_v0_2 = func_800E7858(arg0, var_s4, (s32) temp_s1, 0);
                     temp_ft0 = (f32) (temp_fs0 / (f64) ((*(u8 *)((s8 *)temp_v0_2 + 6)) - (*(u8 *)((s8 *)temp + 5))));
                     temp_v1_4 = (*(s16 *)((s8 *)temp + 0xC));
                     (*(s16 *)((s8 *)temp + 0xC)) = (s16) (s32) ((f32) temp_v1_4 + ((f32) (-(*(s16 *)((s8 *)temp_v0_2 + 0)) - temp_v1_4) * temp_ft0));
@@ -102,7 +105,8 @@ do {
                     }
                 }
                 if ((s32) temp_s5 < (s32) temp_s6) {
-                    temp_v0_3 = func_800E7858(arg0, var_s4, (u8) (s32) temp_s5, 2);
+                    temp_s1 = (s16)var_s4;
+temp_v0_3 = func_800E7858(arg0, temp_s1, (u8) (s32) temp_s5, 2);
                     temp_ft0 = (f32) (temp_fs0 / (f64) ((*(u8 *)((s8 *)temp_v0_3 + 6)) - (*(u8 *)((s8 *)temp + 9))));
                     temp_v1_7 = (*(s16 *)((s8 *)temp + 0x18));
                     (*(s16 *)((s8 *)temp + 0x18)) = (s16) (s32) ((f32) temp_v1_7 + ((f32) ((*(s16 *)((s8 *)temp_v0_3 + 0)) - temp_v1_7) * temp_ft0));
@@ -132,8 +136,8 @@ block_15:
         if ((*(s32 *)((s8 *)arg0 + 0x3C8)) != 0) {
             var_v0_3 = 0 << 0x10;
             do {
-                temp_s0_2 = arg0 + ((var_v0_3 >> 0xB) + 0x3D0);
-                if (!(((s32) (*(u8 *)((s8 *)temp_s0_2 + 0xA)) >= (s32) (*(u8 *)((s8 *)temp_s0_2 + 8))) & ((s32) (*(u8 *)((s8 *)temp_s0_2 + 6)) >= (s32) (*(u8 *)((s8 *)temp_s0_2 + 4)))) || (var_v0_4 = var_s4 + 1, (((s32) (*(u8 *)((s8 *)temp_s0_2 + 2)) < (s32) (*(u8 *)((s8 *)temp_s0_2 + 0))) != 0))) {
+                temp = arg0 + ((var_v0_3 >> 0xB) + 0x3D0);
+                if (!(((s32) (*(u8 *)((s8 *)temp + 0xA)) >= (s32) (*(u8 *)((s8 *)temp + 8))) & ((s32) (*(u8 *)((s8 *)temp + 6)) >= (s32) (*(u8 *)((s8 *)temp + 4)))) || (var_v0_4 = var_s4 + 1, (((s32) (*(u8 *)((s8 *)temp + 2)) < (s32) (*(u8 *)((s8 *)temp + 0))) != 0))) {
                     var_a3 = 0;
                     var_v0_4 = var_s4 + 1;
                 }

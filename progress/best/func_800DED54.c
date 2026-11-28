@@ -23,7 +23,8 @@ void func_800DED54(u8 *arg0, s32 arg1) {
     
     u8 temp_v0;
     u32 var_s0;
-    u32 var_s1;
+    u32 __repair_var_s0_2;
+    
     char *var_a0;
     char *var_a0_2;
     char *var_a2;
@@ -56,32 +57,32 @@ void func_800DED54(u8 *arg0, s32 arg1) {
         var_a0_2 += 0x160;
     } while (var_s0 < 0x160U);
     var_s0 = 0;
-    var_s1 = 0;
+    __repair_var_s0_2 = 0;
 loop_11:
 for (;;)
 {
     u32 temp;
     s32 temp3;
-    temp = var_s1 * 0xB;
-    temp_v0 = func_800DEA2C(arg0, var_s0, var_s1);
+    temp = var_s0 * 0xB;
+    temp_v0 = func_800DEA2C(arg0, __repair_var_s0_2, var_s0);
     temp2 = ((arg1 & 0xFF) * 0x8C) + D_8011AEC0;
-    *(s8 *)(temp2 + (temp + var_s0)) = temp_v0;
+    *(s8 *)(temp2 + (temp + __repair_var_s0_2)) = temp_v0;
     __repair_phase_storage.value = temp_v0 & 0xFF;
     temp3 = __repair_phase_storage.value;
     if ((temp3 != 2) && (__repair_phase_storage.value == 1)) {
         if (D_8011CCC8 != 0x12C) {
-            func_800DEC28(arg0, D_8011CCC4, var_s0, var_s1);
+            func_800DEC28(arg0, D_8011CCC4, __repair_var_s0_2, var_s0);
             D_8011CCC4 += 0x200;
             D_8011CCC8 = (u16) D_8011CCC8 + 1;
             goto block_16;
         }
     } else {
 block_16:
-        var_s0 += 1;
-        if (var_s0 >= 0xBU) {
-            var_s1 += 1;
-            var_s0 = 0;
-            if (var_s1 < 0xBU) {
+        __repair_var_s0_2 += 1;
+        if (__repair_var_s0_2 >= 0xBU) {
+            var_s0 += 1;
+            __repair_var_s0_2 = 0;
+            if (var_s0 < 0xBU) {
                 goto loop_11;
             }
         } else {

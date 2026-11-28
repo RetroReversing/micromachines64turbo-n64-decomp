@@ -1,4 +1,14 @@
 s32 osViSetSpecialFeatures();
+inline static int inline_fn(s16 arg0)
+{
+  return arg0 >= 0x140;
+}
+
+inline static s32 *inline_fn2(void *arg0)
+{
+  return (s32 *) (((char *) arg0) + 0);
+}
+
 short func_800EAD20(void *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   s16 temp_a1;
@@ -34,11 +44,15 @@ short func_800EAD20(void *arg0, s32 arg1, s32 arg2, s32 arg3)
     temp = (temp_v0_2 < 1) & ((temp_a1 << 0x10) < 1);
     if (!temp)
     {
-      if (temp_v1 >= 0x140)
+      do
       {
-        return;
+        if (inline_fn(temp_v1))
+        {
+          return;
+        }
       }
-      if (temp_a1 >= 0xF0)
+      while (0);
+      if (0xF0 <= temp_a1)
       {
         return;
       }
@@ -46,7 +60,7 @@ short func_800EAD20(void *arg0, s32 arg1, s32 arg2, s32 arg3)
       *((void **) 0x800AD1E4) = temp_v1_2 + 8;
       *((s32 *) (((char *) temp_v1_2) + 0)) = 0xE7000000;
       *((s32 *) (((char *) temp_v1_2) + 4)) = 0;
-      osViSetSpecialFeatures(0x80, temp_a1);
+      osViSetSpecialFeatures(0x80);
       temp_v1_3 = *((void **) 0x800AD1E4);
       *((void **) 0x800AD1E4) = temp_v1_3 + 8;
       *((s32 *) (((char *) temp_v1_3) + 0)) = 0xBA000602;
@@ -63,11 +77,7 @@ short func_800EAD20(void *arg0, s32 arg1, s32 arg2, s32 arg3)
       *((void **) 0x800AD1E4) = temp_a0 + 8;
       {
         void *__fence_temp_a0;
-        do
-        {
-          __fence_temp_a0 = temp_a0;
-        }
-        while (0);
+        __fence_temp_a0 = temp_a0;
         *((s32 *) (((char *) __fence_temp_a0) + 0)) = 0xFA000000;
       }
       *((s32 *) (((char *) temp_a0) + 4)) = (s32) (temp_fp | ((((*((u8 *) (((char *) arg0) + 4))) << 0x18) | ((*((u8 *) (((char *) arg0) + 5))) << 0x10)) | ((*((u8 *) (((char *) arg0) + 6))) << 8)));
@@ -86,7 +96,7 @@ short func_800EAD20(void *arg0, s32 arg1, s32 arg2, s32 arg3)
       osViSetSpecialFeatures(0x40, (s16) temp_a1_2);
       temp_v0_4 = *((void **) 0x800AD1E4);
       *((void **) 0x800AD1E4) = temp_v0_4 + 8;
-      *((s32 *) (((char *) temp_v0_4) + 0)) = 0xBA000602;
+      *inline_fn2(temp_v0_4) = 0xBA000602;
       *((s32 *) (((char *) temp_v0_4) + 4)) = 0;
     }
   }

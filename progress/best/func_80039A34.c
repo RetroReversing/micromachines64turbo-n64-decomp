@@ -1,4 +1,3 @@
-static __inline__ int __repair_inline(s32 a, s32 b) { return a > b; }
 /* machine draft (m2c) for sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -33,22 +32,17 @@ void func_80039A34(s32 arg0, M2C_UNK arg1) {
     var_s1 = 1;
     var_s4 = 1;
     if (var_s2 >= 0xA) {
-        do { {
+        do {
             var_s1 *= 0xA;
             var_s4 += 1;
-        }
-} while ((var_s2 / var_s1) >= 0xA);
+        } while ((var_s2 / var_s1) >= 0xA);
     }
-    var_s3 = 0;
-    if (__repair_inline(var_s4, 0)) {
-        do {
-            temp_lo = var_s2 / var_s1;
-            sp10 = temp_lo + 0x30;
-            func_80028D08(arg1, &sp10, 1);
-            temp_s0 = var_s1 * (temp_lo & 0xFF);
-            var_s1 /= 0xA;
-            var_s3 += 1;
-            var_s2 -= temp_s0;
-        } while (var_s3 < var_s4);
+    for (var_s3 = 0; var_s3 < var_s4; var_s3 += 1) {
+        temp_lo = var_s2 / var_s1;
+        sp10 = temp_lo + 0x30;
+        func_80028D08(arg1, &sp10, 1);
+        temp_s0 = var_s1 * (temp_lo & 0xFF);
+        var_s1 /= 0xA;
+        var_s2 -= temp_s0;
     }
 }

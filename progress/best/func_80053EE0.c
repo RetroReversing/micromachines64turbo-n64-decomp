@@ -30,22 +30,21 @@ void func_80053EE0(s32 arg0)
   var_t2 = 0;
   var_a2 = 0;
   var_v0 = 0 * 2;
-  do
-  {
+  __repair_rows: {
     {
       temp_a1 = (var_v0 + var_a2) * 8;
       var_a2 += 1;
-      if (((*(D_800B8584 + temp_a1)) != 0) && ((*((s16 *) (D_800B8586 + temp_a1))) == arg0))
+      do { if (((*(D_800B8584 + temp_a1)) != 0) && ((*((s16 *) (D_800B8586 + temp_a1))) == arg0))
       {
         temp_v1 = (var_t2 * 2) + sp;
         *((u16 *) (((char *) temp_v1) + 0)) = (u16) (*((u16 *) (D_800B8582 + temp_a1)));
         *((s16 *) (((char *) temp_v1) + 0x10)) = var_t2;
         var_t2 += 1;
-      }
+      } } while (0);
       var_v0 = var_a2 * 2;
     }
   }
-  while (inline_fn(var_a2, 8));
+if (inline_fn(var_a2, 8)) goto __repair_rows;
   __base_D_800B8580 = &D_800B8580;
   do
   {
