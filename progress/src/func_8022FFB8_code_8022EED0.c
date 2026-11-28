@@ -22,7 +22,7 @@ extern f32 D_8022E288;
 
 s32 func_8022FFB8_code_8022EED0(s16 arg0, s16 arg1, s16 arg2) {
     f32 sp10[3];
-    f32 sp20[2];
+    f32 sp20[3];
     f32 temp;
 
     temp = (f32) arg0;
