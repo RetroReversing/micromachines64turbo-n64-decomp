@@ -17,11 +17,12 @@ M2C_UNK alSynStartVoice(M2C_UNK *, s32, s32);         /* extern */
 extern s32 D_800CCF38;
 extern M2C_UNK D_800CD1A0;
 
+typedef struct { unsigned char pad_0[8]; int field_8; unsigned char pad_C[189]; unsigned char field_C9; } __repair_record_arg0;
 void func_80089838(void *arg0, s32 arg1) {
-    if (M2C_FIELD(arg0, u8 *, 0xC9) != 0) {
+    if (((__repair_record_arg0*)arg0)->field_C9 != 0) {
         alSynStopVoice(&D_800CD1A0, (arg1 * 0x1C) + D_800CCF38);
     }
-    M2C_FIELD(arg0, u8 *, 0xC9) = 1U;
-    alSynStartVoice(&D_800CD1A0, (arg1 * 0x1C) + D_800CCF38, M2C_FIELD(arg0, s32 *, 8));
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+    ((__repair_record_arg0*)arg0)->field_C9 = 1U;
+    alSynStartVoice(&D_800CD1A0, (arg1 * 0x1C) + D_800CCF38, ((__repair_record_arg0*)arg0)->field_8);
+    ((__repair_record_arg0*)arg0)->field_8 = 0;
 }
