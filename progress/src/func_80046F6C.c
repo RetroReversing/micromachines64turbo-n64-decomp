@@ -6,17 +6,14 @@ extern f32 D_80026AF0;
 extern f32 D_80026AF4;
 void func_80046F6C(s32 arg0, s32 arg1, void *arg2)
 {
-  f32 k_100p0;
+  f32 sp10[4];
   f32 sp20[3];
+  f32 k_100p0;
   f32 temp_fs0;
   f32 temp_fs0_2;
-  volatile unsigned char pad;
   f32 temp_fs1;
-  f32 temp_fs1_2;
   f32 temp_fs2_2;
   f32 temp_fs4;
-  f32 temp_ft1;
-  f32 temp_ft2;
   f32 temp_fv0;
   f32 temp_fv1;
   f64 temp_fs2;
@@ -43,16 +40,16 @@ void func_80046F6C(s32 arg0, s32 arg1, void *arg2)
   sp20[0] = 0.0f;
   sp20[1] = D_80026AF0;
   sp20[2] = 0.0f;
-  (void) (&temp_ft2);
-  temp_ft2 = sp20[0];
-  (void) (&temp_ft1);
-  temp_ft1 = (-temp_fs4) - (temp_fs1 * temp_ft2);
-  temp_fs1_2 = (-temp_fs1) + (temp_fs4 * temp_ft2);
-  sp20[2] = temp_fs1_2; temp_fv1 = (temp_fv0 * temp_ft2) - (temp_fs2_2 * temp_ft1);
-  sp20[0] = temp_fv1; sp20[1] = (temp_fs2_2 * temp_ft2) + (temp_fv0 * temp_ft1);
+  sp10[0] = sp20[0];
+  sp10[1] = (-temp_fs4) - (temp_fs1 * sp10[0]);
+  sp10[2] = (-temp_fs1) + (temp_fs4 * sp10[0]);
+  temp_fv1 = (temp_fv0 * sp10[0]) - (temp_fs2_2 * sp10[1]);
+  sp20[0] = temp_fv1;
+  sp20[1] = (temp_fs2_2 * sp10[0]) + (temp_fv0 * sp10[1]);
+  sp20[2] = sp10[2];
+  temp_fv1 = -temp_fv1;
   k_100p0 = D_80026AF4;
-  *((s8 *) (((s8 *) arg2) + 8)) = (s8) ((s32) ((-temp_fv1) * k_100p0));
+  *((s8 *) (((s8 *) arg2) + 8)) = (s8) ((s32) (temp_fv1 * k_100p0));
   *((s8 *) (((s8 *) arg2) + 9)) = (s8) ((s32) ((-sp20[1]) * k_100p0));
   *((s8 *) (((s8 *) arg2) + 0xA)) = (s8) ((s32) ((-sp20[2]) * k_100p0));
 }
-
