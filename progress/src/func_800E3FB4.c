@@ -23,7 +23,8 @@ extern s16 D_8012502C;
 void func_800E3FB4(void *arg0, u16 arg1) {
   s32 var_a0_2;
   s32 temp_s0;
-  s32 temp_s0_2;
+s32 __repair_phase_temp_s0;
+  
   u16 var_a0;
   void *var_a1;
   var_a0 = arg1;
@@ -44,7 +45,7 @@ void func_800E3FB4(void *arg0, u16 arg1) {
     }
     if ((*(u8 *)((s8 *)arg0 + 0x68)) != 0)
     {
-      temp_s0 = (var_a0 & 0xFFFF) * 6;
+      do { temp_s0 = (var_a0 & 0xFFFF) * 3; } while (0);
       func_800E4350(*(&D_8012502A + temp_s0), arg0 + 0x80, 0x46);
       func_800E4350(*(&D_8012502C + temp_s0), arg0 + 0x94, 0x46);
       func_800E430C(*(&D_80125028 + temp_s0), arg0 + 0xA8, 0x46);
@@ -52,10 +53,10 @@ void func_800E3FB4(void *arg0, u16 arg1) {
     }
     else
     {
-      temp_s0_2 = (var_a0 & 0xFFFF) * 6;
-      func_800E4350(*(&D_8012502A + temp_s0_2), arg0 + 0x80, 0x46);
-      func_800E4350(*(&D_8012502C + temp_s0_2), arg0 + 0x94, 0x46);
-      var_a0_2 = *(&D_80125028 + temp_s0_2);
+      do { __repair_phase_temp_s0 = (var_a0 & 0xFFFF) * 3; } while (0);
+      func_800E4350(*(&D_8012502A + __repair_phase_temp_s0), arg0 + 0x80, 0x46);
+      func_800E4350(*(&D_8012502C + __repair_phase_temp_s0), arg0 + 0x94, 0x46);
+      var_a0_2 = *(&D_80125028 + __repair_phase_temp_s0);
       var_a1 = arg0 + 0xA8;
       block_10:
       func_800E430C(var_a0_2, var_a1, 0x46);
