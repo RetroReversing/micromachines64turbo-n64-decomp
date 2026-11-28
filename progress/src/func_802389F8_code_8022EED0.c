@@ -7,11 +7,11 @@ s32 func_8005939C(u8 *);
 s32 func_802388E0_code_8022EED0(u8);
 void *func_802389F8_code_8022EED0(u8 *arg0, void *arg1)
 {
-    unsigned short temp;
+    u32 temp;
   u8 __repair_call_argument;
   s16 var_s2;
   u8 *var_s3;
-  unsigned short temp_a0;
+  u32 temp_a0;
   void *var_s1;
   var_s3 = arg0;
   var_s1 = arg1;
@@ -27,7 +27,7 @@ void *func_802389F8_code_8022EED0(u8 *arg0, void *arg1)
     {
       temp_a0 = func_802388E0_code_8022EED0(__repair_call_argument);
     }
-    if (temp_a0 & 0xFFFF)
+    if ((u16)temp_a0)
     {
       {
         void *__fence_var_s1;
@@ -36,8 +36,9 @@ void *func_802389F8_code_8022EED0(u8 *arg0, void *arg1)
         }
         *((s8 *) (((s8 *) __fence_var_s1) + 0)) = (s8) (temp_a0 >> 8);
       }
-      *((u8 *) (((s8 *) var_s1) + 1)) = temp_a0;
-      var_s1 = (var_s1 + 1) + 1;
+      var_s1 = var_s1 + 1;
+      *((u8 *) (((s8 *) var_s1) + 0)) = temp_a0;
+      var_s1 = var_s1 + 1;
     }
     var_s2 += 1;
     goto loop_1;
@@ -46,4 +47,3 @@ void *func_802389F8_code_8022EED0(u8 *arg0, void *arg1)
   *((s8 *) (((s8 *) var_s1) + 0)) = 0;
   return arg1;
 }
-
