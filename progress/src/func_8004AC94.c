@@ -17,20 +17,17 @@ s16 func_80049530(s32);                             /* extern */
 M2C_UNK func_8004B0A0(s16 *, s32, s32);             /* extern */
 
 s32 func_8004AC94(s32 arg0, s32 arg1) {
-    s16 sp10[9];
+    s16 sp10[13];
     s16 temp_s0;
-    s16 temp_s3;
     s16 temp_v0;
 
     temp_s0 = func_800494A0();
-    temp_s3 = temp_s0;
-    (void)&temp_v0;
     temp_v0 = func_80049530(arg0);
     sp10[0] = temp_v0;
     temp_v0 = sp10[0];
     sp10[1] = -temp_s0;
     sp10[2] = 0;
-    sp10[3] = temp_s3;
+    sp10[3] = temp_s0;
     sp10[4] = temp_v0;
     sp10[5] = 0;
     sp10[6] = 0;
