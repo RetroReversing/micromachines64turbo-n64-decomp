@@ -52,11 +52,13 @@ void func_8004F9A0(void *arg0) {
         { (*(s32 *)((s8 *)&D_800B84F8 + 0xC)) = temp_v0_5; }
         { { { D_800B8544 = (s16) temp_v0_5; } } }
     } else {
-        { temp_v0_6 = ((*(u8 *)((s8 *)arg0 + 1)) << 7) + D_800B852C; }
-        (*(s32 *)((s8 *)&D_800B84FC + 0)) = temp_v0_6;
+        s32 *temp_a1;
+        temp_a1 = (s32 *)((s8 *)&D_800B84FC + 0);
+        temp_v0_6 = ((*(u8 *)((s8 *)arg0 + 1)) << 7) + D_800B852C;
+        (*temp_a1) = temp_v0_6;
         D_800B8544 = (s16) temp_v0_6;
-        temp_v0 = ((*(u8 *)((s8 *)arg0 + 3)) << 7); temp_v0_7 = temp_v0 + D_800B852C;
-        (*(s32 *)((s8 *)&D_800B84FC + 8)) = temp_v0_7;
+        temp_v0_7 = ((*(u8 *)((s8 *)arg0 + 3)) << 7) + D_800B852C;
+        (*(s32 *)((s8 *)temp_a1 + 8)) = temp_v0_7;
         D_800B8538 = (s16) temp_v0_7;
     }
     D_800B84B6 = (*(u16 *)((s8 *)arg0 + 6));
