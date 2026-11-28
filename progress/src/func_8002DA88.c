@@ -14,7 +14,6 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 func_8002B4BC();
 s32 func_80038600();
@@ -45,19 +44,21 @@ extern u8 D_80093288;
 extern s32 D_800AD1B8;
 extern s32 D_800AD1C0;
 extern u8 D_800B8640;
-extern s32 D_80100670;
+extern s16 D_80100670[2];
 extern s32 D_80125280;
 
 void func_8002DA88(void) {
-    char sp10[0x14];
-    s32 sp24[3];
+    typedef struct { char buf[0x14]; s32 a, b, c; } Work;
+    Work w;
+#define sp10 w.buf
 
     func_800E4CA8(&D_80125280);
     func_800E4C68();
     func_8004AAC0(&D_800AD1B8, sp10);
     func_8004AD28(sp10, &D_800AD1C0);
-    sp24[0] += (*(s16 *)((s8 *)D_80100670 + 0));
-    sp24[1] += (*(s16 *)((s8 *)D_80100670 + 2));
+    w.a += D_80100670[0];
+    w.b += D_80100670[1];
+    w.c = w.c;
     func_800DC72C();
     func_80047250();
     func_80038600(sp10);
