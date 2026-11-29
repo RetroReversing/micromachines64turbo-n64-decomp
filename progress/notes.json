@@ -9552,5 +9552,50 @@
   "score_before": 15,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e3a5699a681442938d4ed30967da714d286ed23a0b44c8323c0249a768aca474"
+ },
+ {
+  "function": "func_800E5FD8",
+  "text": "Not matched (best 9665, 19% match). The target copies 0x20 bytes from D_800CDBE0 to sp+0x10 with lwl/lwr/swl/swr when (sp+0x10 | &D_800CDBE0) & 3 is nonzero, else plain lw/sw; the copy then runs 0x0C more bytes. The rest copies D_800CDC0C (4-byte word + 2 bytes at +8/+9/+10 into sp40/sp48..sp4A), then a div-by-zero-checked index into the stack table, call func_80058C94, div by (0x8000/sp40[arg1]), then func_800E5948(arg0, value). The draft's loop/alignment branch shape is right, but the Quad-struct copies I tried do not reproduce it. Next step: write the aligned and unaligned copy paths as separate loops (the compiler emits both) before tuning the division.",
+  "by": "claude-haiku-2",
+  "created_at": 1795913245.459969,
+  "score_before": 9800,
+  "score_after": 9665,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:cf38c1583750a19bd6dde3aa71fe40a21e93d4dd6a3eb8a61fb6be12cafc0f15"
+ },
+ {
+  "function": "func_800E5FD8",
+  "text": "Best 10 (99.9%), revision 73babebda9479adc1735. Key fixes found: sp10 as struct {u8 b[0x2C]} copied from D_800CDBE0; sp40 as struct {u8 b[11]} from D_800CDC0C; call func_80058C94 into q BEFORE reading sp40.b[arg1] (target reads it after the jal); index = q / (s32)(0x8000 / (s32)sp40.b[arg1]); pointer p=(u8*)&sp10 + (arg1<<2); byte = *(p+idx). Remaining 2 diffs are register-only: target computes sll $v1,$s1,2 and addiu $a0,$sp,0x10 (sp base in a0, shifted index in v1); mine has them swapped. Tried without gain: separate off/p variant (still 10), loop_weight repairs (no-op), statement-order of idx first (410). Next step: try declaring the sp10 base as a separate u8 *base local assigned before the index and combining into one expression, or try_compiler/compile_variants on the swap.",
+  "by": "claude-haiku-2",
+  "created_at": 1795913635.8295732,
+  "score_before": 9665,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:cf38c1583750a19bd6dde3aa71fe40a21e93d4dd6a3eb8a61fb6be12cafc0f15"
+ },
+ {
+  "function": "func_800E5FD8",
+  "text": "Saved best 10 (revision 73babebda9479adc1735; 2 register rows, sll/addiu pair swapped). Tried: p=(u8*)sp10.b+(arg1<<2) -> 10; p=(u8*)&sp10+(arg1*4) -> 10; moving the p= line before the func_80058C94 call -> 1073 (worse; reorders sp40 copy and frame). Next step: keep the copy order and try declaring p with its initializer after the idx line, or try_local_repairs on register allocation from 73babe.",
+  "by": "claude-haiku-3",
+  "created_at": 1795922212.454398,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:cf38c1583750a19bd6dde3aa71fe40a21e93d4dd6a3eb8a61fb6be12cafc0f15"
+ },
+ {
+  "function": "func_800E5FD8",
+  "text": "Stuck at score 10 (99.9%), saved best revision 73babebda9479adc1735. The only residual is two swapped registers: target `sll $v1,$s1,2; addiu $a0,$sp,0x10`, ours `sll $a0,$s1,2; addiu $v1,$sp,0x10`. Tried without change: `p = (u8*)(arg1<<2) + (u8*)&sp10` (does not compile); `off = arg1<<2` as a separate s32 local (still 10); `p[idx]` in place of `*(p+idx)` (still 10, identical registers). Why I stopped: four forms of the address staging give the same two rows, so register allocation of the shift and the sp10 address is not reached by these source edits. Next step: test the statement order of `p =` relative to the `q = func_80058C94()` call, or a `u8` temporary holding `arg1<<2`, using try_local_repairs on 73babe.",
+  "by": "claude-haiku-5",
+  "created_at": 1795930671.592694,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:cf38c1583750a19bd6dde3aa71fe40a21e93d4dd6a3eb8a61fb6be12cafc0f15"
+ },
+ {
+  "function": "func_800E5FD8",
+  "text": "Best 10 (rev 73babebda9479adc1735), only 2 register rows: target sll $v1,$s1,2 / addiu $a0,$sp,0x10; ours the reverse; following addu $v1,$v1,$a0 is identical. Address expression variants (operand order, s32*/u8* types, casts, idx grouping, p+= form), do-while scope repairs, union/array layout, and all 12 flag variants left score at 10 or worse; find_similar found no twin. greg table has no pseudos for these two (local-allocated); birth-order/canonical PLUS order appears to decide.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795933306.5289578,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:cf38c1583750a19bd6dde3aa71fe40a21e93d4dd6a3eb8a61fb6be12cafc0f15"
  }
 ]
