@@ -7678,5 +7678,23 @@
   "score_before": 270,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:18c79957fc6316ccc627c148c4906677533024eda4fb95738984daeb5d161b50"
+ },
+ {
+  "function": "func_80044394",
+  "text": "Big progress this session: 1110 -> 695 (90.7%) via struct-based rewrite. Key discovery: D_800B2D9C is a `Rec12B *` with layout `{ s32 f0; s32 f4; u16 f8; u16 fA; }` (12-byte records); typed array indexing `&D_800B2D9C[arg0]` recovers 11 of the target's ops. func_800444C0's `Rec12 { s32 f0; s32 f4; s32 f8; }` is an incomplete alias of the same table. Remaining diff (23 rows): (1) target loads D_800B2D9C BEFORE computing index*12 in all 3 places (first block a3, else-branch a0, join a1); candidate always computes index*12 first then loads. (2) register swaps in join: target dest pointer in a0 / global base in a1, candidate dest in a1 / base in a0; also if-branch store ptr in v0 vs a1, else-branch ptr in v1 vs a1. FAILED approaches (all judged): explicit pointer arithmetic `(Rec12B*)((s32)D_800B2D9C + arg0*12)` = same 695 identical diff; `s32 base = D_800B2D9C;` reused everywhere = 730 (GCC CSE'd loads, 70 insns); explicit `i0=arg0; base=D_800B2D9C;` locals = 1690 (67 insns, control flow scrambled); try_local_repairs (run_weight_scope, address_taken_local, signedness) = no better than 695.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795907809.903027,
+  "score_before": 1815,
+  "score_after": 695,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:8892e4f47d129302fb190e655c253ebef69cd2d5eef6ca88a76b9598fedb8fb9"
+ },
+ {
+  "function": "func_80044394",
+  "text": "Matched revision 578e5d9c4c39af6b1450. D_800B2D9C points to 12-byte records `{ s32 f0; s32 f4; u16 f8; u16 fA; }` for this unit. Use direct typed array indexing rather than cached p0/p1 pointer locals; caching caused the 695-score load-scheduling/register diff.",
+  "by": "opencode-hungerg-free-4",
+  "created_at": 1795918916.9971032,
+  "score_before": 695,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8892e4f47d129302fb190e655c253ebef69cd2d5eef6ca88a76b9598fedb8fb9"
  }
 ]
