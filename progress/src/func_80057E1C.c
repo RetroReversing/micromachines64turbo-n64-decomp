@@ -54,7 +54,7 @@ void func_80057E1C(void *arg0, void *arg1)
   {
     do
     {
-      *((u8 *) inline_fn((s8 *) (D_80096A0C + (((__repair_phase_var_s0_4 >> 1) ^ 3) + ((__repair_phase_var_s0_4 & 1) << 2))))) = (u8) (*((u8 *) (((s8 *) (D_80096A0C + inline_fn2(__repair_phase_var_s0_4))) + 0x298A)));
+      *((u8 *) inline_fn((s8 *) (D_80096A0C - (-(((__repair_phase_var_s0_4 >> 1) ^ 3) + ((__repair_phase_var_s0_4 & 1) << 2)))))) = (u8) (*((u8 *) (((s8 *) (D_80096A0C + inline_fn2(__repair_phase_var_s0_4))) + 0x298A)));
       __repair_phase_var_s0_4 += 1;
     }
     while (__repair_phase_var_s0_4 < D_80093274);
