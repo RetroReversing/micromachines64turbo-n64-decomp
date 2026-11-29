@@ -9999,5 +9999,59 @@
   "score_before": 960,
   "score_after": 960,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:12bc2fb9ba4b762d37825399c152870bbfdf858b4109e63bdefcf58f32eb599f"
+ },
+ {
+  "function": "func_8023E92C_code_8022EED0",
+  "text": "Not matched after 5 compiles. Best saved 1111 (different source); this session's best current 1675 (s8 s0 / pointer-local variants). Confirmed: signature void(s8 arg0, s8 arg1) since both args flow into the tail call func_8023E4E8 when D_800BCFAA&1. Loop: t=(D_800BCFAA|1)+a1; s0=t%16; a0=(s8)s0; compare a0 < D_800BC805[D_800BCFA9[0]*0x134]; if D_800BC6D4[idx+a0*15]==0, call func_80031B14(0), store 9 to D_800BCFA9+0xF5 and s0 to D_800BCFA9+1, return; else a1+=2 while (s8)a1<16. Remaining diff: GCC hoists lui/addiu bases for D_800BC805 and D_800BC6D4 out of the loop and keeps them in $a2/$a3, while the target recomputes lui $at per access; the target's tail branch is at 0xf4 (ours 0x100), so ours has extra hoisted prologue instructions. Variant with idx local (1865) and s32 s0 were worse.\nNext step: find a source form where the array bases are not loop-invariant (e.g. index through D_800BCFA9 pointer computed inside the expression each iteration), or test compiler_experiments with a different profile.",
+  "by": "claude-haiku-1",
+  "created_at": 1795913582.694741,
+  "score_before": 1685,
+  "score_after": 1675,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:ff044f8b73e609d2f365885b767dec963d46bea9699d9f8b8ab68a7646d49c05"
+ },
+ {
+  "function": "func_8023E92C_code_8022EED0",
+  "text": "Not matched. My goto-free rewrite (rev 6c422ed56cdfae7ae763) scored 3904, worse than saved best 1111, so the saved best is still the reference. Target frame is 0x20 with ra/s0/s1/s2 saved; the rewrite has a 0x18 frame with fewer saved regs, so the loop variables (i, s0, a) need to live in saved registers ($s0 index, $s1 = &D_800BCFA9, $s2 = counter 9). Key target sequence: load D_800BCFAA, OR 1, add arg1 (sign-extended s8), `bgez` +0xF adjust, `sra/sll` 4 (the %16), then `lbu D_800BCFA9[0]` * 0x134 index into D_800BC805 with `slt`. Next step: restore saved_best and keep the goto-based shape, but declare the loop counter as s32 saved in $s2 (initialised to 9) and D_800BCFA9 via a pointer local in $s1 to get the 0x20 frame.",
+  "by": "claude-haiku-6",
+  "created_at": 1795922450.048516,
+  "score_before": 3904,
+  "score_after": 3904,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ff044f8b73e609d2f365885b767dec963d46bea9699d9f8b8ab68a7646d49c05"
+ },
+ {
+  "function": "func_8023E92C_code_8022EED0",
+  "text": "Not matched. Best current is revision 40e8a0ff8948888f76ee at 1725 (compiles; the saved best 1111 is from a different source). The C is: if ((D_800BCFAA & 1)==0) { a1=0; do { t=(D_800BCFAA|1)+a1; a0=(s8)(t%16); off=D_800BCFA9[0]*0x134; if (a0 < D_800BC805[off]) { if (D_800BC6D4[a0*15+off]==0) { func_80031B14(0); D_800BCFA9[0xF5]=9; D_800BCFA9[1]=a0; return; } } a1+=2; } while (a1<16); } if (func_8023E4E8(a0,a1)&0xFF) D_800BD09E=10; with arg0/arg1 copied into a0/a1 at the top. Remaining diffs: (1) the compiler copies arg0 into $s0 (move $s0,$a0) because a0 is live across the loop, but the target keeps $a0 untouched and holds the loop temp in $s0; (2) the target's D_800BCFA9 base is hoisted into $s1 before the loop, and the 0x134 index and 15*a0 terms are computed differently (sll/sra 24 pairs). Tried: pointer alias `u8 *st = D_800BCFA9` (1730, worse); a block-scoped `s32 r = t % 16; a0 = (s8)r` (1880, worse). Next step: write the loop temp as its own s8 and keep arg0 unassigned until the tail, or check whether the target treats the D&1 path as a direct tail call with arg0/arg1 (it does: `bnez` jumps straight to the call).",
+  "by": "claude-haiku-8",
+  "created_at": 1795930708.560986,
+  "score_before": 3904,
+  "score_after": 1725,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ff044f8b73e609d2f365885b767dec963d46bea9699d9f8b8ab68a7646d49c05"
+ },
+ {
+  "function": "func_8023E92C_code_8022EED0",
+  "text": "Not matched. Best 1110 (85.2%) from a clean rewrite (revision 730a0b7d81f48f77db73, or 280c7bff545a7cd7ded2 with a u8 *p local, same score). Structure is right: `(D_800BCFAA|1)+a1`, signed mod 16 via the sll/sra/bgez pattern, `D_800BCFA9[0]*0x134` index, `a1 += 2` loop to 16, call func_80031B14(0) and the stores `[0xF5]=9`, `[1]=a0`, then func_8023E4E8() with no args, then `D_800BD09E=0xA`. Remaining diff: the target computes &D_800BCFA9 once before the loop (lui/addiu into $s1) and keeps 9 in $s2; my build re-emits the lui/addiu in the loop and the register layout differs. Ruled out: a `nine` local (1230, worse); operand order `off + a0*15` (still 1110); a `u8 *p` pointer local (still 1110, the address is still recomputed). Next step: try a 'for' loop form instead of do/while, or move the func_80031B14 call-site stores into a shared tail, to get the loop header to schedule the address once. Also note: the func_80031B14 declaration here (s32 arg) conflicts with the matched definition (void(s32)).",
+  "by": "claude-haiku-5",
+  "created_at": 1795932439.745167,
+  "score_before": 1725,
+  "score_after": 1110,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ff044f8b73e609d2f365885b767dec963d46bea9699d9f8b8ab68a7646d49c05"
+ },
+ {
+  "function": "func_8023E92C_code_8022EED0",
+  "text": "Stuck at 1110 (85.2%) after 4 compiles this claim; no further local repairs helped. Tried: base = D_800BCFA9 local pointer (same 1110; target hoists lui/addiu of D_800BCFA9 into $s1 before the loop, ours folds it into lbu), u8 a0 (1245, worse). Next step: hoist the array address by using base for the D_800BC805/D_800BC6D4 index math too, or write off as u8.",
+  "by": "claude-haiku-7",
+  "created_at": 1795933492.7952042,
+  "score_before": 1110,
+  "score_after": 1110,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ff044f8b73e609d2f365885b767dec963d46bea9699d9f8b8ab68a7646d49c05"
+ },
+ {
+  "function": "func_8023E92C_code_8022EED0",
+  "text": "Session check: saved best 1110 (85.2%) reproduced. Tried `base = D_800BCFA9` pointer with explicit `v - (v/16)*16` mod: 2036, worse. Target keeps $ra and $s2 on the stack (sw $ra,0x1c; sw $s2,0x18) and computes `D_800BCFA9` address into $s1 before the loop. Our candidate spills only $ra and uses $a2 for the D_800BC6D4 address. Next step: make the loop-invariant D_800BCFA9 address a live local before the loop so it is kept in $s1, and check whether a second call to func_8023E4E8 forces the $s2 spill; do not reuse the pointer-base mod variant.",
+  "by": "claude-haiku-4",
+  "created_at": 1795934654.2123342,
+  "score_before": 1110,
+  "score_after": 1110,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ff044f8b73e609d2f365885b767dec963d46bea9699d9f8b8ab68a7646d49c05"
  }
 ]
