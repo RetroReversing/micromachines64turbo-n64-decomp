@@ -12539,5 +12539,59 @@
   "score_before": 260,
   "score_after": 260,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bac833ea350523a001de9878fb18b8e7721943d80980114af78036c639d1342e"
+ },
+ {
+  "function": "func_800E3518",
+  "text": "Saved-best revision 3713cdc8bb2a92b4125d rechecks at score 1310. Target is 71 instructions; remaining diff is 22 register rows plus 12 extra unsigned-widen/shift instructions caused by s16 limit temporaries being copied through a0. s32 and u16 limit locals, global-via-base, extra local, and identical-statement/comove repairs all failed or tied. A semantically clean rewrite (5410) and a goto restructure of the common clamp block (5280) were much worse, partly because GCC generated .rdata switch tables. The valid saved candidate already has the correct instruction multiset apart from unsigned-widen copies; preserve its m2c CFG and focus on lifetime/declaration effects rather than replacing it with straightforward C.",
+  "by": "opencode-hungerg-free-2",
+  "created_at": 1795911429.471304,
+  "score_before": 2235,
+  "score_after": 1310,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:35af13f67aab7df977cd5d9257b522c0c2b7afbf62ad79548a4ab1317da7f94b"
+ },
+ {
+  "function": "func_800E3518",
+  "text": "Session haiku-3 (low effort): no match. Saved best 1310 (rev 3713cdc8bb2a92b4125d) stays. Tried a goto/switch rewrite with per-case s16 limit and f32 early returns (rev 81bce43b8eb86d4125f5): 4910, worse. The target's case blocks are not simple gotos: case 11 is `lh x; lh lim(DDE08); j blk; slt`, and the shared block ends with `beqz; mov.s fv0,fv1` (default = arg1). Next step: keep the saved 1310 structure and only fix the register/order of the s16 limit loads; avoid goto-based rewrites.",
+  "by": "claude-haiku-4",
+  "created_at": 1795920757.7443762,
+  "score_before": 4910,
+  "score_after": 4910,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:35af13f67aab7df977cd5d9257b522c0c2b7afbf62ad79548a4ab1317da7f94b"
+ },
+ {
+  "function": "func_800E3518",
+  "text": "Compiled the saved best (11b561b7cf97ba804443, score 1310; same as 3713cdc8bb2a92b4125d with the globals declared and the M2C_FIELD macro replaced by plain casts). Diff: target loads each limit with a direct `lh` from its global; the candidate emits lui + lhu + sll/sra for the s16 limit copies, plus reordered compares (slt operands swapped). Not matched. Next step: try limits as plain s32 locals loaded directly from the s16 globals (`s32 lim = D_801DDE08;`) and keep the arg1 comparison in f32, to remove the lhu/sll/sra widening.",
+  "by": "claude-haiku-1",
+  "created_at": 1795921804.834219,
+  "score_before": 4910,
+  "score_after": 1310,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:35af13f67aab7df977cd5d9257b522c0c2b7afbf62ad79548a4ab1317da7f94b"
+ },
+ {
+  "function": "func_800E3518",
+  "text": "Not matched. Saved best stays 1310 (rev 3713cdc8bb2a92b4125d). This session: a clean rewrite with a cached `s16 pos` local and per-case blocks scored 7085. It loads the field through a `u8 *` cast (sll/sra, lhu) instead of a direct `lh 0x2c(a0)` in each case, and its jump table reference resolves to ?.rdata, not D_800CDB18, so the switch is not being emitted the way the target does it. Next step: keep the 1310 structure. Write the position load as `*(s16 *)` in each case without caching it, and check the jump-table address separately before changing the case bodies.",
+  "by": "claude-haiku-5",
+  "created_at": 1795930375.772001,
+  "score_before": 1310,
+  "score_after": 1310,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:35af13f67aab7df977cd5d9257b522c0c2b7afbf62ad79548a4ab1317da7f94b"
+ },
+ {
+  "function": "func_800E3518",
+  "text": "Not matched; best 1310 (rev 3713cdc8bb2a92b4125d). Cases 12/14 second blocks match target's lh/slt pattern; cases 11/13/15 get sunk into one shared block (limit in $v0, nop delay slot). Tried inline-global comparisons, post-switch common (1875), struct rewrite (5165), compiler/flags (no gain). arg1 is float bits in $a1.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795936128.644307,
+  "score_before": 1310,
+  "score_after": 1310,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:35af13f67aab7df977cd5d9257b522c0c2b7afbf62ad79548a4ab1317da7f94b"
+ },
+ {
+  "function": "func_800E3518",
+  "text": "Best 1310 (rev 3713cdc8). Target case blocks: 11/13/15 each `lh $v0,0x2c($a0); lui/lh $v1,D_x; j common; slt $v0,$v0,$v1`; common block `beqz $v0,ret; mov.s $fv0,$fv1; mtc1 $v1,$fv0; cvt.s.w; c.lt.s; bc1t ret; nop; mov.s $fv0,$fv1`. Candidate duplicates each global load (extra `lui $a0; lhu $a0` then sll/sra) because var_v1 is loaded twice. Moving the label after the switch (goto or break) reorders case blocks and scores 1875/5380 \u2014 do not repeat. Assigned gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1 is the best profile (all others 1900-5960). Next idea: make the common float conversion use the same in-register s16 value as the comparison, e.g. drop var_v1 and CSE the global into a single expression, or use a union/typed struct so GCC keeps one load.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795937270.722541,
+  "score_before": 1310,
+  "score_after": 1310,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:35af13f67aab7df977cd5d9257b522c0c2b7afbf62ad79548a4ab1317da7f94b"
  }
 ]
