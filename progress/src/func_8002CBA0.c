@@ -10,9 +10,15 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 
-extern int D_8009B748;
+typedef struct {
+    s32 cur;
+    s32 prev;
+    s32 delta;
+    s32 pad;
+    u8 flag;
+} State740;
+extern State740 D_8009B740;
 extern struct { signed char value; } D_8009B750;
 s32 func_8002C894();
 extern char D_8009B648[];
@@ -27,15 +33,13 @@ s32 *func_8002CBA0(void) {
     s32 temp_v0;
     u32 var_s0;
     u32 temp;
+    s32 current;
+    s32 previous;
 
-    do {
-    s32 temp2;
-    temp2 = *(s32 *)((s8 *)(*(int *)((s8 *)D_8009B680 + 0xC8)) + (-4));
-    (*(int *)((s8 *)D_8009B680 + 0xC8)) = (s32) ((*(s32 *)((s8 *)(*(int *)((s8 *)D_8009B680 + 0xC8)) + (-8))) - temp2);
-    (*(s32 *)((s8 *)(*(int *)((s8 *)D_8009B680 + 0xC8)) + (-4))) = (s32) (*(s32 *)((s8 *)(*(int *)((s8 *)D_8009B680 + 0xC8)) + (-8)));
-    D_8009B750.value = 0;
+    D_8009B740.delta = D_8009B740.cur - D_8009B740.prev;
+    D_8009B740.prev = D_8009B740.cur;
+    D_8009B740.flag = 0;
     var_s0 = 0;
-    } while (0);
     do {
         func_8002C894(var_s0);
         temp = var_s0 * 4;
