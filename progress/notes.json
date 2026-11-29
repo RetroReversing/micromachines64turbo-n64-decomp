@@ -8007,5 +8007,32 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2e685e393da4c6f091f54bd74e335400597dd6390f540374c7fbae1501345e58"
+ },
+ {
+  "function": "func_800637B0",
+  "text": "Best 160 (97.8%) at revision 26f82284e028af683605. Matched twin func_800DA940 (88% similar) was the right starting point; the crucial fix was moving the D_80097420 byte load before the D_800AD1E4 base computation (470 -> 160). Remaining 22 diff rows are pure register allocation/order: target uses $at as scratch for the byte-array address, holds D_800AD1E4 base in $a2 and chunk pointer in $a3; ours uses $t0 scratch, base in $a3 and chunk in $a2. Target also places `andi $t0,$t0,0xff` right after the first chunk store; ours delays it to just before the final `sll $v1,$t0,3`.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795907614.408106,
+  "score_before": 470,
+  "score_after": 160,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:eaa6cb65b1d30d67cd9271e95aebeb36ef3b2f1eb44543acb39bf957461075f3"
+ },
+ {
+  "function": "func_800637B0",
+  "text": "Session attempt (haiku-1): candidate at 155 (rev c1a4bd8c47d8 / 31e36280200c). Target loads t into $t0 and builds the D_80097420 address in $at (lui $at; addu $at,$at,$a2; lbu $t0,%lo($at)); candidate uses $a3 for all of it. Tried: removing idx local and using t<<5 directly (still 155), u32 t (155), (u8)arg2 cast on the index (no change, variant run stopped on progress change). Next step: test whether making t's lifetime span only the load and the D_2059530 multiply (e.g., compute D_2059530 + t*0x70 into a named local before the first store) pushes the address temp off $a3.",
+  "by": "claude-haiku-1",
+  "created_at": 1795919011.792696,
+  "score_before": 155,
+  "score_after": 155,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:eaa6cb65b1d30d67cd9271e95aebeb36ef3b2f1eb44543acb39bf957461075f3"
+ },
+ {
+  "function": "func_800637B0",
+  "text": "Best score 15 (99.7%), revision d1a064ee64a2f76fa94d. Source: g2 split for the first g store (`g2 = *base; *base = g2 + 2; g2[0]=0xFD100000; g2[1]=(u32)(D_2059B50 + ((t & 0xFF) << 5));`), t declared as u8 loaded via `t = D_80097420[arg2 & 0xFF];`, rest of the g-chain uses `g`. Only 3 register rows remain: target computes the D_80097420 address in $at (lui $at / addu $at,$at,$a2 / lbu $t0,lo($at)), candidate uses $t0 as the address temp (lui/addu $t0). Tried without change: idx local (u32 idx = arg2 & 0xFF) (15), u8 arg2 parameter (155 or worse), g2-split plus 5 extra g_N locals (worse, 155), (void)&t (534). Next step: force the global address temp into $at by making the lbu base a separate pointer local, e.g. `u8 *tp = D_80097420 + idx; t = *tp;`, or try compiler_experiments on the source to see whether a different -O level affects address-temp selection.",
+  "by": "claude-haiku-8",
+  "created_at": 1795920194.138207,
+  "score_before": 155,
+  "score_after": 15,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:eaa6cb65b1d30d67cd9271e95aebeb36ef3b2f1eb44543acb39bf957461075f3"
  }
 ]
