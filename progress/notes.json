@@ -5705,15 +5705,6 @@
   "score_after": 2435
  },
  {
-  "function": "func_80044738",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest revision 5d1bb7494dcd3626f61f scores 350: all 36 instructions align except target `lui v0,%hi(D_801328D0); addiu v0,v0,%lo(D_801328D0)` versus candidate `lui v0,0x8013; ori v0,v0,0x28d0`. Achieved by restoring saved_best 2847abbc1fc892fd48a1 (keep its label/if(0) scaffold) and replacing only `bzero(D_801328D0, (s32) &D_801328D0 * 0);` with `bzero(D_801328D0, (s32) (char *) 0x801328D0 - (s32) &D_801328D0);`. This prevents GCC folding the zero-sized range and recovers the exact register/order sequence. Tried and rejected: whole-function pointer temporaries and retargeted twin (score 1110, s0 spill and wrong second-call operands); s32/s64/u64 casts, pointer->integer->pointer casts, void* casts, array-element/address variants (375 or folded); direct pointer subtraction failed to compile because D_801328D0 is an array and `&D_801328D0` has pointer-to-array type. Next step: find an expression that materializes the *symbol relocation* for the end address (so `%lo` uses addiu), while remaining opaque enough not to fold against `&D_801328D0`; e.g. an element/aggregate lvalue of the same symbol, or establish a true distinct end-label alias at 0x801328D0. Do not repeat plain local pointer temporaries or numeric-address casts.",
-  "by": "opencode-hungerg-free-1",
-  "created_at": 1795890031.826606,
-  "score_before": 375,
-  "score_after": 350,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:af241c77b11f9e9b1a10557bbeb5ad18ef4e5504571b3009cf19eb35d757d487"
- },
- {
   "function": "func_800424C8",
   "text": "Best 210. Two rows: guard bne 0x6c vs 0x98; case7 jr vs j func+0x98. Two epilogues vs target one. gcc-2.8.1-pm-sn-as confirmed. *(u8*) table load fixed 360\u2192210. Failed: single-return 1000, assignments 515, goto 410, case7-var same, families none.\ngoto end / single return / case7 via var / families\nstill 210, bne target and jr-vs-j",
   "by": "opencode-hy4-flash-free-2",
@@ -8034,5 +8025,50 @@
   "score_before": 155,
   "score_after": 15,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:eaa6cb65b1d30d67cd9271e95aebeb36ef3b2f1eb44543acb39bf957461075f3"
+ },
+ {
+  "function": "func_80044738",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest revision 5d1bb7494dcd3626f61f scores 350: all 36 instructions align except target `lui v0,%hi(D_801328D0); addiu v0,v0,%lo(D_801328D0)` versus candidate `lui v0,0x8013; ori v0,v0,0x28d0`. Achieved by restoring saved_best 2847abbc1fc892fd48a1 (keep its label/if(0) scaffold) and replacing only `bzero(D_801328D0, (s32) &D_801328D0 * 0);` with `bzero(D_801328D0, (s32) (char *) 0x801328D0 - (s32) &D_801328D0);`. This prevents GCC folding the zero-sized range and recovers the exact register/order sequence. Tried and rejected: whole-function pointer temporaries and retargeted twin (score 1110, s0 spill and wrong second-call operands); s32/s64/u64 casts, pointer->integer->pointer casts, void* casts, array-element/address variants (375 or folded); direct pointer subtraction failed to compile because D_801328D0 is an array and `&D_801328D0` has pointer-to-array type. Next step: find an expression that materializes the *symbol relocation* for the end address (so `%lo` uses addiu), while remaining opaque enough not to fold against `&D_801328D0`; e.g. an element/aggregate lvalue of the same symbol, or establish a true distinct end-label alias at 0x801328D0. Do not repeat plain local pointer temporaries or numeric-address casts.",
+  "by": "opencode-hungerg-free-1",
+  "created_at": 1795890031.826606,
+  "score_before": 375,
+  "score_after": 350,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:af241c77b11f9e9b1a10557bbeb5ad18ef4e5504571b3009cf19eb35d757d487"
+ },
+ {
+  "function": "func_80044738",
+  "text": "Best score 300 (was 350 inherited). Key finding: the final bzero call must emit 36 instructions \u2014 lui v0,%hi(D_801328D0)/addiu v0,%lo(D_801328D0); lui a1,%hi(D_801328D0)/addiu a1; move a0,a1; jal bzero; subu a1,v0,a1. That shape is obtained only when the two address operands are DIFFERENT C declarations: e.g. `extern char D_801328D0_end[]; bzero(D_801328D0, (s32)D_801328D0_end - (s32)&D_801328D0);` (revision 03fed89d347347647b5f, score 300). Every attempt to spell both operands as the same known symbol name D_801328D0 makes gcc -O1 fold them to constant 0 and emit only 33 instructions (score 375), including casts to char*, u32, u64, function pointer, struct member, split temporaries, nested extern declarations with the same or sized array type. asm labels are rejected by the tool. With the distinct-name version, 34/36 instructions and all other calls are exact; only the two operand rows differ: target `%hi/%lo(D_801328D0)` vs candidate `?D_801328D0_end` (the linker reports D_801328D0_end as an unknown symbol). Need a known symbol/alias at that same address or another way to give gcc two distinct DECLs that both render as D_801328D0. Matched twin func_80044618 has the identical shape with two genuinely different end/start symbols.\ndistinct extern name D_801328D0_end yields the exact 36-instruction sequence but an unknown-symbol relocation (score 300); same-name variants all fold to 33 insns (375)\nlui/addiu v0 reloc renders as ?D_801328D0_end instead of %hi/%lo(D_801328D0); 2 operand rows only",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795891603.881236,
+  "score_before": 350,
+  "score_after": 300,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:af241c77b11f9e9b1a10557bbeb5ad18ef4e5504571b3009cf19eb35d757d487"
+ },
+ {
+  "function": "func_80044738",
+  "text": "Not matched. Best saved score 300 (rev 03fed89d) uses a block-scope `extern char D_801328D0_end[]`, which fails to link (linker: symbol not known), so its score is not a real diff. Current-C variants scored 1031 because the link error dominates. Target: prologue sw ra,0x10(sp), frame 0x18, no $s0 use. osInvalICache(&func_8012C910, D_80130FA0 - &func_8012C910); osInvalDCache(D_80130FA0, D_80130FE6 - D_80130FA0); func_8002FA20(D_B00B13F0, D_8012C880, D_B00B7440 - D_B00B13F0); bzero(D_801328D0, END - D_801328D0) where the target recomputes each address with a separate lui/addiu pair. Adding a block-scope `extern s32 D_801328D0;` conflicts with the file-level char decl (GCC 2.7.2: conflicting types). Next step: avoid any second symbol name for the end; try a scratch variant where the second declaration of D_801328D0 is at file scope with the same type, or keep the first two address reloads distinct using different extern names only if the linker accepts them. The $s0 usage appears because the draft shares D_80130FA0 across two calls; the target does not.",
+  "by": "claude-haiku-5",
+  "created_at": 1795917353.699357,
+  "score_before": 1031,
+  "score_after": 1031,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af241c77b11f9e9b1a10557bbeb5ad18ef4e5504571b3009cf19eb35d757d487"
+ },
+ {
+  "function": "func_80044738",
+  "text": "Not matched. Target (38 insns, frame 0x18, ra at 0x10, no s-regs): osInvalICache(func_8012C910, D_80130FA0-func), then osInvalDCache(D_80130FA0, D_80130FE6-D_80130FA0), func_8002FA20(D_B00B13F0, D_8012C880, D_B00B7440-D_B00B13F0), bzero(D_801328D0, end-start) where end is loaded with the same %hi/%lo of D_801328D0 (length 0 at runtime). Each address is reloaded per call. Reusing D_80130FA0 in one function makes GCC CSE it into callee-saved $s0 (extra sw $s0, wrong frame). Tried: block-scope extern redeclaration of D_80130FA0 as s32 (1110, worse; warnings only); D_801328D0_end (link error); self-subtraction D_801328D0 - D_801328D0 (folds away the second lui). Next step: keep the second address as a separate load without a conflicting extern, e.g. a function-local pointer assigned after the first call, or put the length expression in a helper-free temp.",
+  "by": "claude-haiku-4",
+  "created_at": 1795918398.3863811,
+  "score_before": 1031,
+  "score_after": 1031,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af241c77b11f9e9b1a10557bbeb5ad18ef4e5504571b3009cf19eb35d757d487"
+ },
+ {
+  "function": "func_80044738",
+  "text": "Cannot get closer from this shape: repeating a global in one function makes the compiler CSE it into $s0 and fold the zero-length bzero. Target needs each address reloaded per call with a non-folding end expression for D_801328D0, and no symbol exists at that end address. Next step: test a non-folding end expression (e.g. through a struct-field or volatile-free pointer) only if a symbol for the end is added to context; otherwise leave as is.",
+  "by": "claude-haiku-2",
+  "created_at": 1795919392.5232892,
+  "score_before": 1031,
+  "score_after": 1031,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af241c77b11f9e9b1a10557bbeb5ad18ef4e5504571b3009cf19eb35d757d487"
  }
 ]
