@@ -16,7 +16,7 @@ extern void *D_80108220;
 struct __rows_D_80096A0C_10
 {
   char pad[0x2980];
-  struct 
+  struct
   {
     char p0[0xb];
     u8 mb;
@@ -24,9 +24,9 @@ struct __rows_D_80096A0C_10
     char pd[0x3];
   } e[1];
 };
-inline static void *inline_fn(int arg0, void *arg1)
+inline static void *inline_fn_r(s32 off, s32 base)
 {
-  return arg0 + arg1;
+  return (void *)(off + base);
 }
 
 void func_800F28C4(void)
@@ -47,13 +47,13 @@ void func_800F28C4(void)
   func_80058A58();
   func_80044A90();
   func_8006D630();
-  var_v0 = 0 << 7;
   __repair_literal = 0;
   if (D_80093274 > __repair_literal)
   {
     do
     {
-      temp_s0 = inline_fn(var_v0 + 0x320, D_80108220);
+      var_v0 = var_s1 << 7;
+      temp_s0 = inline_fn_r(var_v0 + 0x320, (s32) D_80108220);
       func_800F1D94(var_s1);
       *((s32 *) (((s8 *) temp_s0) + 0)) = 0;
       *((s32 *) (((s8 *) temp_s0) + 4)) = 0;
@@ -116,7 +116,6 @@ void func_800F28C4(void)
       func_800579AC(temp_s0_2, 3, 1, 0, 0, -1, 0x40, 0x58);
       func_800577C0(temp_s0_2, 0x80, 0x80, 0x80, 0, 0x1000);
       var_s1 += 1;
-      var_v0 = var_s1 << 7;
     }
     while (var_s1 < D_80093274);
   }
@@ -153,4 +152,3 @@ void func_800F28C4(void)
     *((s8 *) (((s8 *) D_80108220) + 0x31E)) = 0;
   }
 }
-
