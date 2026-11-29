@@ -11416,5 +11416,41 @@
   "score_before": 3750,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:163654a08879dcbc68b1154d72baf4d1596ead0545ea10a7021bde1cffda39fa"
+ },
+ {
+  "function": "func_802253FC_code_80222D60",
+  "text": "Best 908 (rev 506e70e4815d36eb7125; saved best 893 from another source). Shape matches: clear 0x85/0x84/0x8F fields of D_80096A0C (declared as u8 *), 0x802288C0 raw table, two loops (i<count, and i<8 when D_80096B14==2 with val=i|-0x80). Remaining: frame is 0x38 in target (saves ra,s1,s0 at 0x30/0x2c/0x28) vs our 0x30; target loop guard is blez on the count (we emit beqz after slt). Tried: a separate constant k=-0x80 (no change). Next step: make the first loop's guard a `while`-style test `if (count > 0)` written as `count <= 0` skip, and find a construct that keeps a second callee-saved register live across the calls.",
+  "by": "claude-haiku-5",
+  "created_at": 1795913627.1837802,
+  "score_before": 893,
+  "score_after": 893,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:b8f98d8f01066dd5f7986a337f9432f391195aa069630697a02b069b13f6492d"
+ },
+ {
+  "function": "func_802253FC_code_80222D60",
+  "text": "Best 95 (rev 976eaf2385b581423196; e0548cfd7e159e29a758 same score). Fixed so far: raw address 0x802288C0 via (s8*)0x802288C0 instead of extern D_802288C0; func_800572EC declared with 7 args (gives the 3 stack args); `count` s32 local for blez; unused `s32 pad[2]` gives the 0x38 frame. Remaining: (a) register allocation in the first loop (target lui $v1/lw $v1/lbu $v0, ours $v0/$v1); (b) target computes `or $a1,$s0,$s1` (s1 = var_s0_2|~0x7F) before the D_80096A0C loads in the second loop. Moving temp_a1 before the if-call pair gives 971 (frame grows, sw $ra moves to 0x34); putting it inside the if drops the or (540). Next step: try temp_a1 computed after the two calls but before the if test, keeping frame 0x38, then try_local_repairs on the register rows.",
+  "by": "claude-haiku-8",
+  "created_at": 1795930407.216961,
+  "score_before": 103,
+  "score_after": 95,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b8f98d8f01066dd5f7986a337f9432f391195aa069630697a02b069b13f6492d"
+ },
+ {
+  "function": "func_802253FC_code_80222D60",
+  "text": "Best remains score 95 (saved revision 976eaf2385b581423196; fresh recheck d77ac4dfb86ca79ab1cf is the same source/diff). 9 diff rows: (1) both table stores emit `addu $at,$v1,$at` where target has `addu $at,$at,$v1` (rows 60,100); (2) in the second loop target computes `lui/lw D_80096A0C; lbu $v0,0x85($v1); addu $v1,$v1,$v0; or $a1,$s0,$s1; sb $a1,0x8F($v1)`, ours computes `or $a1,$s0,$s1` BEFORE the base load and uses $v0 for base / $v1 for index (rows 86-92). This session's measured results, do not repeat: (a) `extern s8 D_802288C0[]` with `D_802288C0[idx]` fixes both addu operand orders but changes relocations to `%hi(D_802288C0)` instead of the target's plain `lui $at,0x8023 / sb -0x7740($at)` \u2014 score 685; (b) commuting the raw-address addition to `(idx + (s8*)0x802288C0)` is a no-op (still 95, same diff); (c) a local `s8 *tab = (s8*)0x802288C0; tab[idx]=...` produces `lui $v0,0x8022; ori $v0,$v0,0x88c0; addu...; sb ($v1)` \u2014 score 1020. Keep the raw address `(s8*)0x802288C0`; the assembler maps it to the target's unit-suffixed symbol with the right relocations.\ntyped extern table array (685), commuted raw-address addition (95), local tab pointer for both tables (1020)\ntyped array broke relocations; commuting was neutral; local pointer broke both table stores, though it did reduce one second-loop diff row",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795934285.5822878,
+  "score_before": 95,
+  "score_after": 95,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b8f98d8f01066dd5f7986a337f9432f391195aa069630697a02b069b13f6492d"
+ },
+ {
+  "function": "func_802253FC_code_80222D60",
+  "text": "Near-match at score 10 (99.9%), 2 register rows only: both table stores emit `addu $at,$v1,$at` where target has `addu $at,$at,$v1` (`andi $v1,$v1,0xff; lui $at,0x8023; addu; sb $s0,-0x7740($at)`). Kept raw `(s8*)0x802288C0` because it produces the target's literal `lui $at,0x8023` / `sb -0x7740($at)` bytes. Tried and REJECTED: `extern s8 D_802288C0[]` + `D_802288C0[idx]` flips the addu to the target order but introduces a symbol relocation the linker cannot resolve to 0x802288C0 (score 305/600); the suffixed name `D_802288C0_code_80222D60` is explicitly unknown to the linker. A hoisted `s8 *table` local materializes `lui $s1,0x8022; ori $s1,$s1,0x88c0` (score 480). Expression spellings `(idx+const)`, `(s8*)const[idx]`, `(u32)` cast all compile identically to score 10. loop_weight_scope repairs neutral (10) or worse (110). restored best revision bc59cd625ae9a5d1c6e4.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795961849.2850099,
+  "score_before": 95,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b8f98d8f01066dd5f7986a337f9432f391195aa069630697a02b069b13f6492d"
  }
 ]
