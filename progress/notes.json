@@ -4627,14 +4627,6 @@
   "score_after": 696
  },
  {
-  "function": "func_80047780",
-  "text": "Profile probe: this saved C scores 265 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (another optimisation level of its compiler), 305 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-4294967683-lane-0",
-  "created_at": 1795825648.062995,
-  "score_before": 305,
-  "score_after": 265
- },
- {
   "function": "func_800353A0",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 220 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (another optimisation level of its compiler), the saved C scores 432 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-4294967486-lane-0",
@@ -8607,5 +8599,84 @@
   "score_before": 630,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d5d1b915cb691c032e47103d42ce9d65f4f2e0590317e0f959f70c6cf8a28bf"
+ },
+ {
+  "function": "func_80047780",
+  "text": "Profile probe: this saved C scores 265 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (another optimisation level of its compiler), 305 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-4294967683-lane-0",
+  "created_at": 1795825648.062995,
+  "score_before": 305,
+  "score_after": 265
+ },
+ {
+  "function": "func_80047780",
+  "text": "Best current shape reaches score 100: target and candidate differ only by missing `move $t0,$a1` before `blez $a1`; the loop `slt` already uses `$a1`, so this register copy is the sole remaining mismatch. Assigning `arg1 &= 0xFFFF` directly was better than a named bound temporary. Separate bound/check, while/for conversions, unsigned arg1, and recomputing the mask were tested and did not match.",
+  "by": "opencode-hungerg-free-1",
+  "created_at": 1795895486.5819242,
+  "score_before": 105,
+  "score_after": 100,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:7b41e43cc1077379ca535d92d08ccdadb5d98fdbae062f33850dc1a219f8de64"
+ },
+ {
+  "function": "func_80047780",
+  "text": "Saved best remains 100 (prior agent). Target has an 8-byte frame (`addiu $sp,-8` ... `addiu $sp,8`) plus `move $t0,$a1` before `blez $a1`. Adding `u8 sp[8];` to the locals gives 105 (only diff: missing move $t0,$a1), and this clears the 8-byte frame. Tried 3 more with the frame: `s32 bound = arg1 & 0xFFFF` (105), `arg1 &= 0xFFFF; temp_t0 = arg1;` used in the while (105), and the no-frame `arg1 &= 0xFFFF` loop (475). Next step: keep `u8 sp[8]` and find a source that copies arg1 to a fresh register before the blez, e.g. use `arg1` as the loop bound after an explicit `(s32)(u16)arg1` cast, or move the mask into the if condition.",
+  "by": "claude-haiku-1",
+  "created_at": 1795917158.933259,
+  "score_before": 475,
+  "score_after": 105,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b41e43cc1077379ca535d92d08ccdadb5d98fdbae062f33850dc1a219f8de64"
+ },
+ {
+  "function": "func_80047780",
+  "text": "Saved best 88ce56700fa6b04be2ce differs only by the missing `addu $t0,$a1,$zero` (and resulting branch displacement); it reads uninitialized temp_a1, so it is not a usable semantic reconstruction. Clean rewrite with `bound = arg1 & 0xFFFF; arg1 &= 0xFFFF; ... while (var_a2 < bound)` scored 105: GCC coalesced bound back into a1. Callers establish a byte-little-endian accumulator with s32 return.\nDeclared bound = arg1 & 0xFFFF, retained arg1 &= 0xFFFF for the guard, and compared the loop against bound.\nScore 105; GCC proved the masks equal and used a1 for both, omitting move $t0,$a1.",
+  "by": "opencode-hungerg-free-3",
+  "created_at": 1795918362.044344,
+  "score_before": 105,
+  "score_after": 105,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b41e43cc1077379ca535d92d08ccdadb5d98fdbae062f33850dc1a219f8de64"
+ },
+ {
+  "function": "func_80047780",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 3; 2 differing rows (1 register, 1 deleted; advisory).\nTarget: move $t0, $a1\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $a2, $zero\n  = andi $a1, $a1, 0xffff\n< T: move $t0, $a1 | C: \n  = blez $a1, 0x34\n  = move $a3, $zero\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-hungerg-free-4",
+  "created_at": 1795919872.300658,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b41e43cc1077379ca535d92d08ccdadb5d98fdbae062f33850dc1a219f8de64"
+ },
+ {
+  "function": "func_80047780",
+  "text": "Still best = saved C (score 10); only diff is the missing `move $t0,$a1` before `blez $a1`. This session's extra trials were all worse: `n = (u16)arg1` after `arg1 &= 0xFFFF` gives `andi $t0,$a1,0xffff` (200); `u16 arg1` param gives beqz (305); other orderings 105-420. Next step: find a source where the andi result lives in a1 for blez while a separate copy goes to t0 for the loop bound, e.g. the loop bound computed from a different expression than the test.",
+  "by": "claude-haiku-4",
+  "created_at": 1795920947.153541,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b41e43cc1077379ca535d92d08ccdadb5d98fdbae062f33850dc1a219f8de64"
+ },
+ {
+  "function": "func_80047780",
+  "text": "Released by haiku-8 after 4 more no-gain compiles (105 best for this source, saved best 10 still stands). Only missing diff: `move $t0,$a1` before `blez $a1`. Next step: keep the u8 buf[8] frame and find a loop-bound copy that stays in $t0.",
+  "by": "claude-haiku-8",
+  "created_at": 1795922029.982016,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "func_80047780",
+  "text": "Saved best 10 still stands. This claim: the `u8 buf[8]` frame plus `arg1 = arg1 & 0xFFFF; bound = arg1;` do/while gives 105 (frame and blez now match; only the missing `move $t0,$a1` remains). Without the frame, the same loop scores 475. The handoff already records 20 earlier trials on this, so the extra copy is the only open item. Next step: the saved 10 source with its temp_a0/temp_a1_2 copies is closest; a source where `bound` is assigned from arg1 after the blez test, not before, may place the copy as the target does.",
+  "by": "claude-haiku-2",
+  "created_at": 1795922977.1569479,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b41e43cc1077379ca535d92d08ccdadb5d98fdbae062f33850dc1a219f8de64"
+ },
+ {
+  "function": "func_80047780",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 3; 2 differing rows (2 register; advisory).\nTarget: move $t0, $a1\nCandidate: move $v0, $a1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $a2, $zero\n  = andi $a1, $a1, 0xffff\nr T: move $t0, $a1 | C: move $v0, $a1\n  = blez $a1, 0x38\n  = move $a3, $zero\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest C is revision 8e7049d884e98bbd6414 (score 10): masked arg1 in $a1, copy pseudo in $v0; target wants that copy in $t0 (`move $t0,$a1`, `slt $v0,$a2,$t0`). Only those 2 rows differ. Tried and judged: all 23 permutations of the 4 prologue statements and 64 permutations of 5 loop-body statements (best still 10); declaration reorder and s32/u16 type swaps on temp_a0/temp_a1; wrapping assignments in do{}while(0) at six sites (all neutral except double-wrapping sum init \u2192 40); plain sum init (10); removing copy entirely (105/305); u16 temp_a1 (405); u16 temp_a0 limit (110, emitted an extra `andi $a1,$v0`). search_flags: all 6 variants score 10; alternate compilers with default flags are much worse. Machine draft (no copy pseudo) scores 105. Matched twin func_80047724 uses comma-expression temps and gets `addu $v0,$a1,$zero` (same $v0 allocation). Next step: find a source shape that makes GCC give the masked-copy pseudo hard reg $t0, e.g. introduce a different live-range/type for the copy (not yet tried: u8/s16 copies, copy via a field or array element, or an extra pseudo occupying $v0 before the copy).",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795924202.992264,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b41e43cc1077379ca535d92d08ccdadb5d98fdbae062f33850dc1a219f8de64"
  }
 ]
