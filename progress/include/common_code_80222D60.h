@@ -23,5 +23,24 @@ typedef int s32_bool;
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
 
 s32 func_80030AC0(s16, s32);
+s32 func_800F1D48(s32, s32, s16, s16);
 
 typedef struct { s32 f[8]; } CopyStruct32x8;
+typedef struct { u16 unk0; u16 unk2; } TextBounds;
+extern TextBounds D_800CDC20;
+
+typedef struct {
+    u8 unk00;
+    u8 unk01;
+    u8 unk02;
+    u8 unk03;
+    u8 unk04;
+    s8 pad03[3];
+    s32 unk08;
+    void *unk0C;
+    void *unk10;
+    void *unk14;
+    void *unk18;
+    u8 unk1C;
+    s8 pad1B[3];
+} InitEntry32;

@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 s32 func_800E7FD4();
 s32 func_800E80A8();
 s32 func_800E8354();
@@ -31,23 +30,17 @@ extern char D_E0AD2C8[];
 extern char D_E0AF2B8[];
 extern char D_E0B0558[];
 
-void func_802273C8_code_80222D60(s32 arg0) {
-  s32 var_s0;
-  s32 var_s0_2;
-  s32 var_v0;
+void func_802273C8_code_80222D60(s32 arg0)
+{
+  s32 i;
   if (arg0 & 0xFF)
   {
-    var_s0 = 0;
-    for (;;)
+    i = 0;
+    do
     {
-    func_8022730C_code_80222D60(var_s0 & 0xFF);
-    var_s0 += 1;
-    if ((var_s0 & 0xFF) != 0x10)
-    {
-      continue;
-    }
-    break;
-    }
+      func_8022730C_code_80222D60(i & 0xFF);
+      i++;
+    } while ((i & 0xFF) != 0x10);
   }
   else
   {
@@ -68,21 +61,13 @@ void func_802273C8_code_80222D60(s32 arg0) {
     func_800E7FD4(D_8012B178, D_209D800, 0, 0xF);
     func_800E80A8(D_8012B178, D_E0A2418, 1);
     func_800E7FD4(D_8012BCF8, D_20974B8, 0, 1);
+    func_800E80A8(D_8012BCF8, D_E0B0558, 0);
+    i = 0;
     do
     {
-      func_800E80A8(D_8012BCF8, D_E0B0558, 0);
-      do { var_s0_2 = 0; } while (0);
-      var_v0 = var_s0_2 & 0xFF;
-    }
-    while (0);
-    do
-    {
-      func_800E8354((((((var_v0 * 2) + var_v0) * 8) - var_v0) << 7) + D_801260F8);
-      var_s0_2 += 1;
+      func_800E8354((((((i & 0xFF) * 2) + (i & 0xFF)) * 8) - (i & 0xFF)) * 128 + D_801260F8);
+      i++;
       func_800E8354(D_8012BCF8);
-      var_v0 = var_s0_2 & 0xFF;
-    }
-    while (var_v0 != 8);
+    } while ((i & 0xFF) != 8);
   }
 }
-
