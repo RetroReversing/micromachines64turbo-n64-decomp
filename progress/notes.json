@@ -8527,5 +8527,31 @@
   "score_before": 1861,
   "score_after": 1836,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:222518ecdb881734f3b6d66490b7cfd5bc9a485731f1c97278cdc2d8f37516fa"
+ },
+ {
+  "function": "func_800D4618",
+  "text": "Best 1195 (m2c draft, gcc-2.8.1-pm-sn-as -O1), 56 insns vs target 61. Target starts `move $v0,$a1` then hoists bases a3=9140,a2=9B20,t0=8760,t2=8C50 before `sll $v1,$a0,1`; ours starts with the shift and uses different base registers. Fixes tried and regressed: u16 load instead of s32 (1400), full else chain (1930), typed arrays (7265), char* pointer locals (2865), KMC diagnostics (3115+). declaration_order/value_lifetime repairs unchanged (1195). m2c's else never assigns var_v0; literal chain fix regresses.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795902091.869802,
+  "score_before": 4590,
+  "score_after": 1195,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:cf7e8169851c49e092d90cc286549ef77379db821df15c3f53b7b1175cf2c85d"
+ },
+ {
+  "function": "func_800D4618",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released unexamined at the end of this session. The saved m2c-based C (best 1195) has a messy loop, and the target starts with `move $v0,$a1` then hoists four base addresses before the sll. No compile was run this session. Next step: rewrite from the assembly as a clean loop over the D_80108760 table, hoisting the bases in the target's order.",
+  "by": "claude-haiku-6",
+  "created_at": 1795917573.2765949,
+  "score_before": 1195,
+  "score_after": 1195
+ },
+ {
+  "function": "func_800D4618",
+  "text": "Not matched. Best this session: 3000 (revision 7fe29d43c04d331e0fd7, local pointers a,b,c,d, plain indices), vs saved 1195 (m2c draft). Control flow recovered from the target: p = A[k] (A = D_80109140, s16); B[p] = B[k] + B[m] (B = D_80109B20, u16, stored sh); if p == 1 break; q = A[p]; m = (C[q] == p) ? D[q] : C[q] (C = D_80108760, D = D_80108C50, s16); k = p. Tail: if D_80109B22 (= B[1]) == 0x7D0, do { B[i] = ((s32)B[i] << 16) >> 17; i++ } while (i < 0x4EA), from i = 1. Tried: plain array indexing (6245, bases re-hoisted per use); pointers in A,B,C,D order (3000, best); a local one=1 (2505, constant lands in $t3 and B base in $a3); m=arg1 declared first (2515). Remaining difference is the prologue: target hoists A to $a3, B to $a2, constant 1 to $t1, C to $t0, D to $t2, and does `sll $v1,$a0,1` before the loop; the compiler keeps swapping the bases between $t1/$a3 and $t2/$t3. Next step: write k as a byte offset (s32 kb = arg0 * 2) indexed through char* bases so the loop body uses addu with $v1 directly, and check if the prologue order follows.\nlocal pointers a,b,c,d declared in order A,B,C,D with plain indices\nscore 3000 (50.8%); bases hoisted into wrong registers, constant 1 late",
+  "by": "claude-haiku-3",
+  "created_at": 1795918642.335388,
+  "score_before": 6245,
+  "score_after": 2505,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:cf7e8169851c49e092d90cc286549ef77379db821df15c3f53b7b1175cf2c85d"
  }
 ]
