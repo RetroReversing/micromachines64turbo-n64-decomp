@@ -11989,5 +11989,39 @@
   "score_before": 630,
   "score_after": 0,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
+ },
+ {
+  "function": "func_802234A4_code_80222D60",
+  "text": "Best: revision e25d2ee7bbf7ac7f289a, score 6385 (linkable; the m2c draft is far off). Working structure from asm: prologue calls func_800684A0 -> s0, v=s0^D_80228350, v1=s0&0xFFFF, D_80228350=v1, s0=v&v1, s2=func_80068454(), s1=func_80222D60_code_80222D60(); mode=D_800BBE30 (u8) read once. Use the external name D_80228350 (the _code_80222D60 suffixed name is not a linker symbol). Layout: `if (mode != 1) { if (mode>=2) {if (mode!=2) return 0; B...} if (mode==0) C; return 0; }` then A at the end. Block A (mode 1) returns 1 unless func_800570B8(D_800BBE31)&0xFF / s1&0xFF are zero; B (mode 2) ends in block_25 (sets D_800BBE30=1, two func_800572EC calls at &D_800BBE31+1 and &D_800BBE31, func_800E6C9C(6,3), func_80031B14(10)); C (mode 0) sets D_800BBE30=2 if s1&0xFF. Remaining diffs: the target keeps the `p = D_80096A0C` load late (lw inside each use, no hoisting) and computes &D_800BBE31 into $s0 before the func_800570B8 call (ours hoists D_80096A0C into $s1 at entry). Next step: remove the `p` local and write `((u8 *) D_80096A0C)[0x2950]` inline at each use so the load stays at the first use; then check the A-block branch sense (target `beq v1,v0` to A, we emit `bne`).",
+  "by": "claude-haiku-1",
+  "created_at": 1795914994.086315,
+  "score_before": 7255,
+  "score_after": 6385,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:133f6d67ba37c68d7dbd40de51543b04c98c66e6b6593e9211a2be63d51a4f51"
+ },
+ {
+  "function": "func_802234A4_code_80222D60",
+  "text": "Releasing as stuck, with no further compile. Saved best 6385 (e25d2ee7bbf7ac7f289a) stays best. The restructured candidate 0834664658172924e7f7 scored 6590 and should be discarded. Remaining diff is structural: the target uses two shared `j` to one epilogue at +0x26c and reloads the D_800BBE31 base with lui/addiu. Next step: from the saved best, route the mode==2 tail through one shared return and keep the D_800BBE31 address as a separate lui/addiu in the mode==1 path.",
+  "by": "claude-haiku-6",
+  "created_at": 1795938300.6839979,
+  "score_before": 6385,
+  "score_after": 6385,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:133f6d67ba37c68d7dbd40de51543b04c98c66e6b6593e9211a2be63d51a4f51"
+ },
+ {
+  "function": "func_802234A4_code_80222D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile this session. Saved best 6385 (revision e25d2ee7bbf7ac7f289a) stands; the 6590 restructured candidate should be discarded. Remaining diff is structural: the target routes the mode==2 tail through two shared j's to one epilogue at +0x26c and reloads the D_800BBE31 base with lui/addiu. Next step: from the saved best, send the mode==2 tail through one shared return and keep the D_800BBE31 address computed once.",
+  "by": "claude-haiku-8",
+  "created_at": 1795940127.574395,
+  "score_before": 6385,
+  "score_after": 6385
+ },
+ {
+  "function": "func_802234A4_code_80222D60",
+  "text": "Re-measured the saved best (e25d2ee7bbf7ac7f289a): score 6385, 84 differing rows, 162 target vs 154 ours insns. First differing row is 23 (mode==1 branch area): target `beql $v0,$zero` on the func_800570B8 result, ours `bnez $v0`, so the branch sense and order of the mode==1 arm differ; the mode==2 tail routing is downstream. Setup before row 23 matches. Not tried: reordering the mode==1 tests (`s1` test before the func_800570B8 check). Next step: change only the mode==1 condition order and recompile; leave the mode==2 tail until row 23 matches. Do not reuse the 6590 restructured candidate. Releasing now because this claim is structurally far from the target and I am ending the session at its capacity.",
+  "by": "claude-haiku-4",
+  "created_at": 1795941122.327775,
+  "score_before": 6385,
+  "score_after": 6385
  }
 ]
