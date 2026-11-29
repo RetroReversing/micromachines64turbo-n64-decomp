@@ -32,9 +32,8 @@ void func_800FE328_code_800F784C(void) {
         s32 temp3;
         var_s1 = var_s2 << 5;
         temp = var_s1 + 0x20C;
-        temp_s0 = (var_s2 * 0xE) - 0x26;
-        temp3 = (s32) temp_s0;
-        func_800579AC(temp + D_80108220, 3, 0, 2, 0, temp3, 0x20, 0xC);
+        temp3 = D_80108220;
+        func_800579AC(temp + temp3, 3, 0, 2, 0, (s32) (temp_s0 = (var_s2 * 0xE) - 0x26), 0x20, 0xC);
         temp2 = var_s1 + 0x30C;
         func_800579AC(temp2 + D_80108220, 3, 0, 1, 0x14, (s32) temp_s0, 0x40, 0xC);
         temp4 = var_s1 + 0x40C;
