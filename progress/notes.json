@@ -13219,5 +13219,77 @@
   "score_before": 190,
   "score_after": 105,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0439d358848ad1e21692a5b0f67627ad3478ffd56603a01c4d31a0883e90066f"
+ },
+ {
+  "function": "func_8004EB70",
+  "text": "Best found: score 335 (97.9%) at revision 838e7fb0007af7a0f5fb. Source: D_800B8514 is a global void* re-read from memory for each field (not a local ent); D_800B83F2 is a separate extern u16 (lhu from its own address); t1 is stored to D_800B83E0[0] before t2 is computed; no local pointer. Remaining diff is register allocation: target computes &D_800B83E0 once into $a2 and reuses it for both stores. A local `s16 *p = D_800B83E0` made it worse (1205) by moving the base to $s1 and changing the frame. Next step: keep the 335 source and try a single temp for the D_800B83E0 address, or reorder the `D_800B8498 >> 4` load before the D_800958D0 call.",
+  "by": "claude-haiku-7",
+  "created_at": 1795914145.587289,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:e340bde93cb84f321ab7d8bd6bc0fff056c91788b084d09320124f2163e86e13"
+ },
+ {
+  "function": "func_8004EB70",
+  "text": "Not matched. Saved 210 compiles now. The claimed compile failure is because the draft's extern declarations for D_800B84A0, D_800B853A and D_800B853C are missing from its header, so declare them before compiling. Budget used: 3 of 8 compiles without improvement. Stopping here by choice, not because the budget ran out.\nHand-cleaned m2c-based C with the 0xF multiply folded in and u16 casts on ent fields. Frame size now matches (0x20).\nScore 645 (96%), still worse than the saved 210 draft. A no-op edit (D_800B8498 = D_800B8498) changed nothing; ignore that line. Remaining diff: target keeps &D_800B83E0 in a register across the store sites, while mine re-materialises lui/addiu at three sites.",
+  "by": "claude-haiku-6",
+  "created_at": 1795931276.750317,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e340bde93cb84f321ab7d8bd6bc0fff056c91788b084d09320124f2163e86e13"
+ },
+ {
+  "function": "func_8004EB70",
+  "text": "Releasing: two structural rewrites (3055, 3009) are far from the saved 210 and the frame layout (0x20 target vs 0x38 mine) needs a restructure I could not finish at this effort level. Handoff: start from saved best revision 838e7fb0007af7a0f5fb (210). Target frame 0x20, saves ra,s0,s1,s2; $s1 = &D_800B83F0 (addiu $s1,$s1,%lo(D_800B83F0)); arg2 in $s2. Untested next step: from the 210 C, make the pointer local the only address of D_800B83F0 and drop temp_v0/temp_a1/temp_v1 locals to shrink the frame.",
+  "by": "claude-haiku-4",
+  "created_at": 1795932794.3539462,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e340bde93cb84f321ab7d8bd6bc0fff056c91788b084d09320124f2163e86e13"
+ },
+ {
+  "function": "func_8004EB70",
+  "text": "Not matched; saved best stays 210 (revision 838e7fb0007af7a0f5fb). Rewrite with s16*/u16*/s32* casts on the globals scored 8186 (frame 0x30 vs target 0x20; arg1 and arg2 not kept in $s1/$s2). Next step: from the saved 210 C, change only the saved-register pattern: keep arg1 and arg2 live across the calls so they land in $s1/$s2, then recheck the 0x20 frame before touching global offsets. Reason for releasing now: this claim needed several structural passes beyond the session's low effort budget.",
+  "by": "claude-haiku-3",
+  "created_at": 1795934684.195669,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e340bde93cb84f321ab7d8bd6bc0fff056c91788b084d09320124f2163e86e13"
+ },
+ {
+  "function": "func_8004EB70",
+  "text": "Saved best score 200 (revision f65a697ab697c791daa5 / equivalent output a8665a3591db283c1085): target 162 insns, candidate 164; the ONLY remaining difference is two extra instructions `lui $a2,%hi(D_800B83E0); addiu $a2,$a2,%lo(D_800B83E0)` immediately before `jal func_8004AD48` (target keeps a2 from the `sh $v0,2($a2)` stores at .L8004EC94). Frame is now correct 0x20 and all other instructions match. Tried and failed: removing do-while(0) (220, changes D_800B8498 loads to $v0), local s16*/struct pointer p for &D_800B83E0 (500/530, GCC constant-folds to absolute `%lo(D_800B83E2)` stores), variadic prototype for func_8004AD48 (no change), void* prototype (compile error, too many args). Removing k_0xF alone gave frame 0x30; `(v << 4) * scale` with k_0xF removed gave 0x20 and correct load order.\nSaved best C with literal `func_8004AD48(arg2, temp_a1, &D_800B83E0)`; also tried local pointer, struct pointer, do-while removal, variadic/void* prototypes \u2014 all still emit the extra lui/addiu a2 or regress.\nBest remains 200: every instruction matches except the two extra a2 setup instructions before the jal; frame 0x20 correct.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795946876.457629,
+  "score_before": 210,
+  "score_after": 200,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e340bde93cb84f321ab7d8bd6bc0fff056c91788b084d09320124f2163e86e13"
+ },
+ {
+  "function": "func_8004EB70",
+  "text": "Saved best 200 (revision a8665a3591db283c1085) stands; not matched. Remaining diff: target keeps $s0 = &D_800B83E0 across the function and stores with sh ...,2($s0); candidate re-materialises the address with lui/addiu before the final call. Tried: (a) indexed s16* temp_a2 pointer declared locally, scored 500; (b) base pointer declared at function top and used for all stores plus the final call, scored 1635 (compiler then puts arg1 in $s0 and the address in $s1, the wrong saved-register pattern). Next step: keep the saved 200 source and change only the saved-register assignment so arg1 lands in $s1 and the base address in $s0 (e.g. declare the base pointer after the first call instead of at function top).",
+  "by": "claude-haiku-2",
+  "created_at": 1795947014.068641,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e340bde93cb84f321ab7d8bd6bc0fff056c91788b084d09320124f2163e86e13"
+ },
+ {
+  "function": "func_8004EB70",
+  "text": "Releasing: this session's attempts did not beat saved best 200 (rev a8665a3591db283c1085), and the remaining experiments ran out of distinct hypotheses at low effort. Remaining diff: the final call func_8004AD48(arg2, temp_a1, &D_800B83E0) rematerialises &D_800B83E0 (lui/addiu $a2) before the jal, while the target keeps $a2 from the earlier sh stores. Tried: clean rewrite without do/while (885); local_repairs variants on saved best (900+); shared s16 *p for stores and call (520, stores then use lui $at/%lo(D_800B83E2)). Next step: keep saved best as base and make the call's third argument the same pointer as the earlier if-block stores without a separate local; also try declaring the D_800B8514 fields so the target's lhu 4($a0)/6($a0) loads appear.",
+  "by": "claude-haiku-1",
+  "created_at": 1795948090.35963,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e340bde93cb84f321ab7d8bd6bc0fff056c91788b084d09320124f2163e86e13"
+ },
+ {
+  "function": "func_8004EB70",
+  "text": "Claude-haiku-8: no improvement over saved best 200 (rev a8665a3591db283c1085). Tried this session: (a) saved candidate recompiled: 200, final-call lui/addiu of &D_800B83E0 still extra. (b) local `s32 *blk = &D_800B83E0` used for all sh stores and the final call: 830 (worse). The target keeps the base in $s1 (set from $a1 early, `move $s1,$a1`) and $s0 = &D_800B83E0 for the stores, so the base-pointer role is swapped against what GCC picks in (b). Next step: try (b) with the base as the s16-typed pointer assigned after func_8004AD48(arg1) and with arg1 kept in a separate local, to match `move $s1,$a1` ordering.",
+  "by": "claude-haiku-8",
+  "created_at": 1795949124.019875,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e340bde93cb84f321ab7d8bd6bc0fff056c91788b084d09320124f2163e86e13"
  }
 ]
