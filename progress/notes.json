@@ -9516,5 +9516,41 @@
   "score_before": 320,
   "score_after": 320,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a99cc5b180160f86e41c56d62cbacd6502be0db03c92f309301dd09293802f93"
+ },
+ {
+  "function": "func_80238AA8_code_8022EED0",
+  "text": "Not matched. Two hand rewrites scored 2945 and 2655, both worse than the saved best of 1970 (the m2c draft). The target is a 65-insn Shift-JIS-to-ASCII string loop: it scans for the 0x8169 pair from arg0, then reads 2-byte big-endian characters with byte-wise pointer steps (addiu a0,1 per byte, lbu/sll/or), and maps the 0x829F..0x82B8 range and the 0x824F..0x8258 range by subtracting 0xE1, with 0x8144/0x8149 mapped to '.' (0x2E), else '?' (0x3F). The loop ends on 0x816A, then writes a NUL. Next step: start from the saved m2c draft, not my rewrites, and fix the pointer step (1-byte increments, with the read done at a0 and a0+1 before the addiu) and the branch order before touching the arithmetic.",
+  "by": "claude-haiku-1",
+  "created_at": 1795913427.041628,
+  "score_before": 2945,
+  "score_after": 2655,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:e3a5699a681442938d4ed30967da714d286ed23a0b44c8323c0249a768aca474"
+ },
+ {
+  "function": "func_80238AA8_code_8022EED0",
+  "text": "Not matched. Two more rewrites this session scored 3265 and 3470, both worse than the saved m2c best of 1970. Mistake to avoid: the rewrites used u8* arg0 with a byte-pointer loop; the target's 2-byte reads are lbu/sll/addiu/lbu/or with the addiu in the branch delay slot, which the source did not reproduce. The target also has special cases for 0x8144 (out '.') and 0x8149 (out '.'), and a default '?' (0x3F); my candidates dropped the 0x8144/0x8149 branches. Next step: start from the saved m2c draft (get_candidate base=saved_best), add the 0x8144/0x8149 -> '.' branches, and keep the loop pointer increments explicit.",
+  "by": "claude-haiku-8",
+  "created_at": 1795922275.0166988,
+  "score_before": 3265,
+  "score_after": 3265,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e3a5699a681442938d4ed30967da714d286ed23a0b44c8323c0249a768aca474"
+ },
+ {
+  "function": "func_80238AA8_code_8022EED0",
+  "text": "Cannot get closer than saved best 15 (99.7%, revision 5bc0e9e2b1abed5ac47e). Tried since: `hi = p[0]; hi <<= 8;` form (25), `c = p[0] | hi` operand swap (25), split-lifetime local repair (20 from 30 base, not the 15 base). Remaining diff: target keeps the shifted high byte in $v0 (`lbu $v0; sll $v0,$v0,8`), candidate puts it in $v1. Next step: from revision 5bc0e9e2 try a `s32` hi or a `u8` temporary for the raw high byte; otherwise accept 15 as a non-match.",
+  "by": "claude-haiku-3",
+  "created_at": 1795930918.605315,
+  "score_before": 3265,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e3a5699a681442938d4ed30967da714d286ed23a0b44c8323c0249a768aca474"
+ },
+ {
+  "function": "func_80238AA8_code_8022EED0",
+  "text": "Matched at revision b4d833b096a51a8ca699. Start from saved_best 5bc0e9e2b1abed5ac47e (score 15); the only needed changes are in the read after the 0x8169 scan loop: `hi = p[0] * 256;` (not `<< 8`) and `c = hi | p[0];` (not `p[0] | hi`). The initial read and the scan-loop read must stay in the original `<< 8` / `hi | p[0]` form or the register allocation changes elsewhere.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795933868.541173,
+  "score_before": 15,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e3a5699a681442938d4ed30967da714d286ed23a0b44c8323c0249a768aca474"
  }
 ]
