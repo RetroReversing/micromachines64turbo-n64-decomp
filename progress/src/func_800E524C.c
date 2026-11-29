@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -20,22 +19,20 @@ void func_800E524C(void *arg0, M2C_UNK *arg1, s32 arg2, s32 arg3) {
     s32 var_v1;
     s32 temp;
 
-    do {
-    temp = arg2 - 1;
-    { M2C_UNK *__fence_var_a1; { __fence_var_a1 = var_a1; } M2C_FIELD(arg0, M2C_UNK **, 0) = __fence_var_a1; }
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    temp_a2 = temp;
     var_a1 = arg1;
-    var_v1 = 0;
-    } while (0);
+    M2C_FIELD(arg0, M2C_UNK **, 0) = arg1;
+    M2C_FIELD(arg0, s32 *, 4) = 0;
+    temp = arg2 - 1;
+    temp_a2 = temp;
+    do { arg0 = (void *) temp_a2; } while (0);
+    /*__repair_loop_weight*/do {do {do { var_v1 = 0; } while (0);} while (0);} while (0);
     if (temp_a2 > 0) {
-        var_v0 = (void *) ((arg3) + (s32) var_a1);
         do {
+var_v0 = (void *) ((s32) var_a1 + (arg3));
             *var_a1 = var_v0;
             var_v1 += 1;
             var_a1 = var_v0;
-            var_v0 = (void *) ((arg3) + (s32) var_a1);
-        } while (var_v1 < temp_a2);
+        } while (var_v1 < (s32) arg0);
     }
     *var_a1 = NULL;
 }
