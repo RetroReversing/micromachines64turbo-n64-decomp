@@ -1,17 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
 s32 func_8006DD14();
 extern void *D_800AD1E4;
 extern char D_800C2F50[];
@@ -24,10 +10,10 @@ extern char D_800C2F6A[];
 void func_8006DB14(s16 arg0, s16 arg1) {
     void **__base_D_800AD1E4;
     s16 temp_a1;
-    int var_s0;
+    s16 var_s0;
     s16 var_v0_2;
     s32 temp_v1_10;
-    s32 var_v0;
+    void *temp_v1_1;
     void *temp_v1_2;
     void *temp_v1_3;
     void *temp_v1_4;
@@ -36,13 +22,12 @@ void func_8006DB14(s16 arg0, s16 arg1) {
     void *temp_v1_7;
     void *temp_v1_8;
     void *temp_v1_9;
-    int temp;
 
     __base_D_800AD1E4 = &D_800AD1E4;
-    var_s0 = (u32) ((*__base_D_800AD1E4));
-    (*__base_D_800AD1E4) = ((void *) var_s0) + 8;
-    (*(s32 *)((s8 *)((void *) var_s0) + 0)) = 0xE7000000;
-    (*(s32 *)((s8 *)((void *) var_s0) + 4)) = 0;
+    temp_v1_1 = (*__base_D_800AD1E4);
+    (*__base_D_800AD1E4) = temp_v1_1 + 8;
+    (*(s32 *)((s8 *)temp_v1_1 + 0)) = 0xE7000000;
+    (*(s32 *)((s8 *)temp_v1_1 + 4)) = 0;
     temp_v1_2 = (*__base_D_800AD1E4);
     (*__base_D_800AD1E4) = temp_v1_2 + 8;
     (*(s32 *)((s8 *)temp_v1_2 + 0)) = 0xB900031D;
