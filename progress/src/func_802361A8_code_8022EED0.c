@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80234648_code_8022EED0(f32,  f32,  s32 *,  s32 *); /* extern */
+void func_80234648_code_8022EED0(f32, f32, u8 *, u8 *, u8 *, u8 *); /* extern */
 extern char D_80257AF4[];
 extern char D_80257AFC[];
 extern u8 D_80257CD0[];
@@ -24,10 +24,10 @@ extern char D_80257CD1[];
 extern char D_80257E10[];
 
 void func_802361A8_code_8022EED0(s32 arg0, s32 arg1) {
-    s32 sp18;
-    s32 sp19;
-    s32 sp1A;
-    s32 sp1B;
+    u8 sp18;
+    u8 sp19;
+    u8 sp1A;
+    u8 sp1B;
     s32 temp_s0;
     s32 temp_v0;
     s32 temp_v0_2;
@@ -43,14 +43,20 @@ void func_802361A8_code_8022EED0(s32 arg0, s32 arg1) {
     u8 var_v1;
     void *temp_a0;
     s32 temp;
-    s32 temp2;
 
     temp = arg0 & 0xFF;
     temp_s0 = temp;
-    (void)&temp_v1;
-    do { temp_v1 = temp_s0 * 0x3C; } while (0);
-    func_80234648_code_8022EED0(*(f32 *)(D_80257AF4 + temp_v1),  *(f32 *)(D_80257AFC + temp_v1),  &sp18,  &sp19);
-    do { temp_v1 = (temp_s0 * 0x28); } while (0); temp_a3 = temp_v1 + D_80257E10;
+    temp_v1 = temp_s0 * 0x3C;
+    func_80234648_code_8022EED0(*(f32 *)(D_80257AF4 + temp_v1),  *(f32 *)(D_80257AFC + temp_v1),  &sp18,  &sp19, &sp1A, &sp1B);
+    loop_goto_1:
+    {
+ temp_v1 = (temp_s0 * 0x28);
+    }
+    if (0)
+    {
+        goto loop_goto_1;
+    }
+ temp_a3 = temp_v1 + D_80257E10;
     var_a1 = 0;
     var_a0 = temp_a3;
     if (*temp_a3 != 0xFF) {
@@ -59,13 +65,12 @@ void func_802361A8_code_8022EED0(s32 arg0, s32 arg1) {
             var_a1 += 1;
         } while (*(u8 *)var_a0 != 0xFF);
     }
-    temp_v0 = var_a1 - 1;
-    temp2 = temp_v0 & 0x8000;
-    var_a1_2 = temp_v0;
+    temp_v0_2 = var_a1 - 1;
+    var_a1_2 = temp_v0_2;
     var_a2 = 0;
-    if (!temp2) {
+    if ((s16)temp_v0_2 >= 0) {
         do {
-            do { sp18 = ((s32) (var_a1_2 << 0x10) >> 0xF); temp_a0 = temp_a3 + sp18; } while (0);
+            do { temp_a0 = temp_a3 + ((s32)(var_a1_2 << 0x10) >> 0xF); } while (0);
             temp_v1_2 = M2C_FIELD(temp_a0, u8 *, 0);
             switch (temp_v1_2) {
             case 0:
@@ -111,7 +116,7 @@ void func_802361A8_code_8022EED0(s32 arg0, s32 arg1) {
             temp_v0_2 = var_a1_2 - 1;
             var_a1_2 = temp_v0_2;
             var_a2 += 1;
-        } while (!(temp_v0_2 & 0x8000));
+        } while ((s16)temp_v0_2 >= 0);
     }
     temp_v1_3 = ((s32) (var_a2 << 0x10) >> 0xF) + ((arg0 & 0xFF) * 0x28);
     *(D_80257CD0 + temp_v1_3) = 0xFF;
