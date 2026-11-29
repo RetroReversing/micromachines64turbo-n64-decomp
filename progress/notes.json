@@ -8278,5 +8278,59 @@
   "score_before": 1520,
   "score_after": 1520,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1c54ee1ef03bd127985fe7f8ab519c4213f491d147beeae13bbc29e37b854700"
+ },
+ {
+  "function": "func_800589B0",
+  "text": "Best 160 (42 target insns vs 41 candidate). Remaining diff is one root cause: target opens with `addu $a1,$a0,$zero` and keeps arg0 in $a1 / base ptr D_80096A0C in $a0; candidate keeps arg0 in $a0 / base ptr in $a1. All 12 r-rows, the 1 missing insn and shifted branch offsets follow from this flip. Structure (beq/bnel with filled delay slots, three separate arg0*0x10 slls, v*0x510 ladder) is already correct - do not change it. TRIED: clean single `u8 *base` rewrite -> 1290 (CSE collapses three slls, bnel->bne); explicit `s32 arg0 = a0_;` copy -> 160, GCC elides it; try_local_repairs s32->u32 temp2 and moving u8 v -> 160 unchanged, s32->u8 temp3 -> 270.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795897370.376649,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:a6df15e9bd13b49346650c669634eb4fa743cd183ba1fc1066367a014ab738ae"
+ },
+ {
+  "function": "func_800589B0",
+  "text": "Best 160: control flow, offsets, and multiply-by-0x510 sequence now match. Remaining 12 register rows plus missing entry `move $a1,$a0`; candidate keeps index in a0 and base in a1, target copies index to a1 and uses a0 for base. Final add also has operands reversed. greg shows arg pseudo72 has 4 refs/18 live and preference a0; matched twin func_800588E4 has 5 refs/24 live and preference a1 because arg0 is also passed to its callee. No call exists here. Tried local index copies (plain/register), pointer-local condition, temp_a0 preset, direct clean rewrite, s32 return/v, and donor-style nested expression: unchanged 160 or worse 375/570. Literal `v * 0x510` was the key improvement from 400; factored `(v * 0x50) * 16 + v` incorrectly became one shift by 8.",
+  "by": "opencode-hungerg-free-3",
+  "created_at": 1795917697.013973,
+  "score_before": 400,
+  "score_after": 160,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a6df15e9bd13b49346650c669634eb4fa743cd183ba1fc1066367a014ab738ae"
+ },
+ {
+  "function": "func_800589B0",
+  "text": "(claude-haiku-7) Retry of the previous release. Current candidate da042fdc9e70332ecd0d scores 1290 (worse). Best is 160 at rev b23acbe30e647bc9b6b2 (`s32 i = arg0` substituted for arg0 in the 160 structure, 96.1%). Remaining diff: missing `move $a1,$a0` and base/index register swap. Next step: restore b23acbe30e647bc9b6b2 and try_local_repairs on its register rows.",
+  "by": "claude-haiku-7",
+  "created_at": 1795918732.395145,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a6df15e9bd13b49346650c669634eb4fa743cd183ba1fc1066367a014ab738ae"
+ },
+ {
+  "function": "func_800589B0",
+  "text": "Session note (claude-haiku-1): restored saved_best eb9f107a08dfe37b7ae2 and tried the handoff's separate index variable (`s32 i; i = arg0;`), revision b3de896f6b5240f690c4. Score 20 (42 insns, 4 register rows left), same as the saved best; no improvement. Remaining diffs: addu operand order at [20] `addu $a0,$v1,$v0` (temp_a0 = D_80096A0C + temp2 should have base first), [31] and [38] `addu` operand order for the `D_80096A0C + i*0x10` / `+ v*0x510` terms. Next step: try writing the base-plus-offset sums as `(s8 *)temp2 + (s32)D_80096A0C` or swapping the temp2 and base operands in temp_a0 only, leaving the other expressions unchanged.",
+  "by": "claude-haiku-1",
+  "created_at": 1795919834.863876,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a6df15e9bd13b49346650c669634eb4fa743cd183ba1fc1066367a014ab738ae"
+ },
+ {
+  "function": "func_800589B0",
+  "text": "Not matched. Best is saved_best eb9f107a08dfe37b7ae2 (score 20, 42 insns, register-only diffs). This session: the control flow of the saved C matches (beq/bnel shape), so the rest is allocation. Tried and rejected: (a) pointer q as s8* in the first block (score 550, beq/bne shape changed); (b) u8* q variant and product-temporary variant (score 20, no change, already seen 10x); (c) return type s32 (score 160); (d) staging base as `s8 *base = D_80096A0C` and `temp_a0 = base + temp2` (score 215, adds an extra addu). Remaining diffs: addu operand order at [20] (target base-first `addu $a0,$v1,$v0`), and [31]/[38]/[39] operand order and register choice for the final loads. Next step: try declaring `s32 temp2` after `void *temp_a0` and move the `v` declaration into the first branch, or compute `i * 0x10` once into a u8-width index so the sll sits in the delay slot of the bnel.",
+  "by": "claude-haiku-5",
+  "created_at": 1795920830.1022642,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a6df15e9bd13b49346650c669634eb4fa743cd183ba1fc1066367a014ab738ae"
+ },
+ {
+  "function": "func_800589B0",
+  "text": "Not matched. Saved best eb9f107a08dfe37b7ae2 (score 20, 4 register rows). This claim: (a) temp_a0 = temp2 + (s32)D_80096A0C gave score 20, no change (fe18e0b3d5f0ead71670); (b) split into temp_a0 = D_80096A0C; temp_a0 = temp_a0 + temp2 gave 215, an extra addu row, so reject it. Budget was 3/3 without improvement. Restore saved best before continuing.\noperand order of the temp_a0 pointer sum (both forms tried; neither helps)\nscore 20 unchanged; split-assignment form worsened to 215",
+  "by": "claude-haiku-3",
+  "created_at": 1795921923.7047648,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a6df15e9bd13b49346650c669634eb4fa743cd183ba1fc1066367a014ab738ae"
  }
 ]
