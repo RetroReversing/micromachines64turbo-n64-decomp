@@ -14,4 +14,3 @@ u8 *func_80086A30(void *arg0, u8 *arg1)
     ((Rec_func_80086A30 *)arg0)->field24 = ((Rec_func_80086A30 *)arg0)->field70 * ((Rec_func_80086A30 *)arg0)->field70;
     return arg1;
 }
-
