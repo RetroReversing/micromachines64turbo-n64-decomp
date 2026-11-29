@@ -7,6 +7,10 @@ inline static int inline_fn(s32 arg0)
 {
   return func_800494A0(arg0) * 0x96;
 }
+inline static int inline_fn2(s32 arg0)
+{
+  return func_80049530(arg0) * 0x96;
+}
 
 void func_8003E498(void *arg0, void *arg1, s32 arg2, s32 arg3)
 {
@@ -34,7 +38,7 @@ void func_8003E498(void *arg0, void *arg1, s32 arg2, s32 arg3)
   {
     do
     {
-      *((s32 *) (((char *) arg0) + 0x4C)) = (s32) ((*((s32 *) (((char *) arg0) + 0x4C))) - (((s32) (arg3 * (func_80049530(arg2) * 0x96))) >> 0xC));
+      *((s32 *) (((char *) arg0) + 0x4C)) = (s32) ((*((s32 *) (((char *) arg0) + 0x4C))) - (((s32) (arg3 * inline_fn2(arg2))) >> 0xC));
     }
     while (0);
   }
@@ -52,7 +56,7 @@ void func_8003E498(void *arg0, void *arg1, s32 arg2, s32 arg3)
   {
     do
     {
-      *((s32 *) (((char *) arg1) + 0x4C)) = (s32) ((((s32) (arg3 * (func_80049530(arg2) * 0x96))) >> 0xC) + (*((s32 *) (((char *) arg1) + 0x4C))));
+      *((s32 *) (((char *) arg1) + 0x4C)) = (s32) ((((s32) (arg3 * inline_fn2(arg2))) >> 0xC) + (*((s32 *) (((char *) arg1) + 0x4C))));
     }
     while (0);
   }
@@ -94,4 +98,3 @@ void func_8003E498(void *arg0, void *arg1, s32 arg2, s32 arg3)
   *((s16 *) (((char *) arg0) + 0xBE)) = 0;
   *((s16 *) (((char *) arg1) + 0xBE)) = 0;
 }
-

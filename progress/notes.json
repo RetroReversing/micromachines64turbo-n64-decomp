@@ -10367,5 +10367,40 @@
   "score_before": 15470,
   "score_after": 15470,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9eded98c04e6f8c95b5c3925334229654fb3b2755c940a4b547f713ea6687ff4"
+ },
+ {
+  "function": "func_8003E498",
+  "text": "Not matched. Two clean attempts: revision 12a47e8413c35fc049c1 scored 2180 (abs as a call to abs() was wrong: target inlines abs as sub; bltzl/negu); revision e801e0094949a50080d9 scored 2370 with inline abs (dx/dy if<0 negate). Saved best 110 is historical. Target keeps arg1 in $s4 and arg3 in $s0 across the calls, while the candidate puts arg0/arg1 in $s5/$s4, so register assignment is off throughout. Target order: lh 0x3C of arg1 then arg0, subu, bltzl/negu for dx; then dy the same with 0x3E. Each of the four 0x44/0x46/0x4C/0x50 updates recalls func_80049530/func_800494A0 separately (no CSE in the target).\nNext step: write arg3 as a local `s32 scale = arg3` read before the first call, and make the dx/dy computations use `s16 t = arg1->0x3C; dx = t - arg0->0x3C` order so the first lh lands in $s4 (arg1 saved there). Then compare register lines only.",
+  "by": "claude-haiku-8",
+  "created_at": 1795913742.929972,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:a869ffba61c404bfd9e599a08c87a3c5fa434524e013cf15a09876e5d612b798"
+ },
+ {
+  "function": "func_8003E498",
+  "text": "Rewrite with inline abs (dx/dy negated when <0) and the draft's four scale/offset updates compiles to 140 insns against the target's 157, score 2370 (revision 0272027afc0f12ec60c6). That is worse than the saved 110 draft, so restore saved_best first. Target shows `func_80049530` and `func_800494A0` results each used in two places, and the 0x96 multiply is scheduled as a shift/add chain (sll 2, addu, sll 4), which my version does not reproduce, so the 0x4C/0x50 section is probably missing a term. Next step: compare the second half of the target (lines 52+) with the 0x4C/0x50 updates before changing the abs or register layout.",
+  "by": "claude-haiku-5",
+  "created_at": 1795932966.057517,
+  "score_before": 110,
+  "score_after": 110
+ },
+ {
+  "function": "func_8003E498",
+  "text": "Not matched. Saved best 110 (99.2%, 157 insns both sides); the 22 remaining diffs are register allocation in the 0x96 multiply chain (target keeps the func_80049530 result in $v0 and arg3 in $s0). Tried: try_local_repairs (dead_copy_source, address_taken_local, cfg_equal_value_alias) no gain; caching func_80049530/func_800494A0 results in locals scored 5576 (target makes 6 jal func_80049530, so keep repeated calls). Next step: keep the saved draft and perturb only the order of the arg3*(f*0x96) products in the arg1 block, so f is consumed right after the call and arg3 stays in $s0.",
+  "by": "claude-haiku-2",
+  "created_at": 1795935804.651901,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a869ffba61c404bfd9e599a08c87a3c5fa434524e013cf15a09876e5d612b798"
+ },
+ {
+  "function": "func_8003E498",
+  "text": "Released after 1 non-improving compile (1001 vs saved best 110). Handoff is in the earlier release notes: from saved_best (df05e529e15b43c46f3e), swap multiply operand order only at the 0x4C/0x50 sites and keep the do/while wrappers. The wrapper removal changed the frame.",
+  "by": "claude-haiku-7",
+  "created_at": 1795937830.9226508,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a869ffba61c404bfd9e599a08c87a3c5fa434524e013cf15a09876e5d612b798"
  }
 ]
