@@ -8741,5 +8741,50 @@
   "score_before": 80,
   "score_after": 80,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:116b1f4aac7980f7f8be29dea4f1dc5f14ce0f5e974fad33f2564ba7cdbd7ad7"
+ },
+ {
+  "function": "func_8004B4D0",
+  "text": "Target structure decoded: 4 calls func_8004B5FC(arg0,arg4),(arg1,arg5),(arg2,arg6),(arg3,arg7); then 8 lhu from arg4..arg7 fields 0/2, 8 dead sh to stack pairs spaced 8 bytes (0x10,0x12,0x18,0x1A,0x20,0x22,0x28,0x2A), frame 0x50; cross = ((s16)p5.x-(s16)p4.x)*((s16)p6.y-(s16)p4.y) - ((s16)p6.x-(s16)p4.x)*((s16)p5.y-(s16)p4.y). Saved best 1405 (rev 77b1e97a) has frame 0x40, no sh, first call wrongly (arg0,arg0). Tried: struct aggregate copy -> lwl/lwr/swl/swr, score 5090 (wrong). Tried: 8 volatile u16 locals assigned after the calls, arithmetic rereading pointers (rev 4bce237d, score 1991): this DOES emit 8 lhu+8 sh, but sh slots are consecutive 2-byte (0x10..0x1E), frame 0x40, and arithmetic uses 8 extra `lh` loads instead of reusing lhu+sll/sra. SN64 cc1 rejects `(s16)*(u16 *)p` (parse error before `)`); use `((s16) (*((u16 *)p)))`. try_local_repairs halfword_store_normalization/mapped_spill_storage had no applicable proposals on either revision.\n8 volatile u16 scalars assigned after 4 calls; arithmetic rereads pointer fields with parenthesized (s16) casts\nscore 1405 -> 1991; 8 lhu + 8 sh appear but sh at 0x10,0x12,...0x1E (2-byte stride), frame 0x40, plus 8 extra lh loads; saved best still 1405",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795907871.818547,
+  "score_before": 1405,
+  "score_after": 1405,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:c1221409d13455b309856cc700dbc3137e0bdd676e416978d11991033a8abdfe"
+ },
+ {
+  "function": "func_8004B4D0",
+  "text": "Session 2 (haiku-4): best 110 (rev f2b13f80c7aef1299e05, same as the 110 source). Structure now matches: 4 calls func_8004B5FC(aN, pN); pts[4] volatile Pt {u16 x,y; s32 z} stored in order p4,p5,p6,p7; cross product return with (s16) casts on u16 locals. Only 22 register-only rows remain: target loads pts[2].x into $v0 and y6 into $a0, we use a0 for x6 and v0 for y6; the sll/sra and subu allocation is shifted accordingly. Tried: swapping the u16 local declaration order (no change); try_local_repairs (drop volatile, extra do-while, move store) gave no better result. Next step: try dropping the x/y temps for pts[] stores and loading directly from p-> into the stores (pts[2].x = p6->x) while keeping the locals for arithmetic, or move the `x4=`/`y4=` assignments after the pts[] stores.",
+  "by": "claude-haiku-4",
+  "created_at": 1795918955.709196,
+  "score_before": 1935,
+  "score_after": 110,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c1221409d13455b309856cc700dbc3137e0bdd676e416978d11991033a8abdfe"
+ },
+ {
+  "function": "func_8004B4D0",
+  "text": "Session haiku-3: rechecked the 110 candidate (rev ef480990044ec16f6f8f), still 110, 22 register-only diffs. Target order is pts[2] (p6 x/y at 0x20/0x22) loaded and stored first, with pts[3] later, so the lhu/sh pairing differs. Not tried: reordering the p6 loads ahead of p4/p5 in source. Next step: move the x6/y6 reads and pts[2] stores above the x4/y4 block and recompile once.",
+  "by": "claude-haiku-3",
+  "created_at": 1795919908.315569,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c1221409d13455b309856cc700dbc3137e0bdd676e416978d11991033a8abdfe"
+ },
+ {
+  "function": "func_8004B4D0",
+  "text": "Session (haiku-5.5, low effort): tried the suggested reorder, moving the p6 x/y loads and pts[2] stores above the p4 block. Scored 410, worse than saved 110. The register assignment shifted (target keeps s0/s1/s2 for the saved values, ours permutes them) and the lhu for p6 y landed in the wrong place. Not retried. Next step: keep the saved 110 order and attack only the register permutation of the 0x60/0x64/0x68 stack reloads (target s0=0x60, s1=0x64, s2=0x68), e.g. by declaring the saved x/y locals in a different order.",
+  "by": "claude-haiku-8",
+  "created_at": 1795920833.591216,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c1221409d13455b309856cc700dbc3137e0bdd676e416978d11991033a8abdfe"
+ },
+ {
+  "function": "func_8004B4D0",
+  "text": "Matched C uses donor func_8004B7B0 style: Pt {u16 x; u16 y;} locals, `((u16*)arg)[0/1]` loads, and a direct `return` of the cross-product expression. Adding an `s32 cross1` local for that expression changes SN64 -O1 register allocation (swaps p1.x/p2.x between a1 and v0) and scores 75 instead of 0. Keep the expression inline in return.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795926472.9380631,
+  "score_before": 110,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c1221409d13455b309856cc700dbc3137e0bdd676e416978d11991033a8abdfe"
  }
 ]
