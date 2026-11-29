@@ -52,7 +52,7 @@ void func_800D3D48(void *arg0) {
     func_80030AC0(M2C_FIELD(temp_s1, s16 *, 2), M2C_FIELD(temp_s1, s16 *, 4));
     temp_v0_4 = (u16) M2C_FIELD(temp_s1, s16 *, 8) + (u16) M2C_FIELD(temp_s1, s16 *, 0xA);
     M2C_FIELD(temp_s1, s16 *, 8) = temp_v0_4;
-    if (M2C_FIELD(temp_s1, s16 *, 0xC) < temp_v0_4) {
+    if (temp_v0_4 > M2C_FIELD(temp_s1, s16 *, 0xC)) {
         M2C_FIELD(temp_s1, s16 *, 0xA) = (s16) -(s16) (u16) M2C_FIELD(temp_s1, s16 *, 0xA);
     }
     M2C_FIELD(temp_s1, s16 *, 4) = (s16) ((u16) M2C_FIELD(temp_s1, s16 *, 4) + M2C_FIELD(temp_s1, u16 *, 6));
