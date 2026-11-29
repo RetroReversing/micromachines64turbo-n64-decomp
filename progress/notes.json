@@ -7402,5 +7402,32 @@
   "score_before": 180,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a4ef9f8d4aa4b2f718d037f8a04d7ba8b99c9e0d5b6b150c7e2805d492a0e6d6"
+ },
+ {
+  "function": "func_80068578",
+  "text": "Semantics: return the first index 0..7 whose D_800BD9C0 word overlaps the low 16 bits of arg0, otherwise -1. Target prologue order is i=0, materialize table address, mask arg0, then sll induction. Keep mask in a separate s32 initializer; putting the mask inline in the array expression lets GCC fold it into an incorrect halfword load.\nIdiomatic u16-parameter for-loop; s32 parameter with initialized table pointer and pre-loop mask; inline mask expression.\nFirst rewrite scored 60 with only andi/address ordering wrong. The table-pointer rewrite (revision 2f55ec2f7161ee55518e) also scored 60 with only move $v1,$zero misplaced after the mask. Inlining the mask regressed to 300 because GCC combined it with the table load into lhu +2($v0).",
+  "by": "opencode-hungerg-free-1",
+  "created_at": 1795895395.3788319,
+  "score_before": 895,
+  "score_after": 60,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:1ed926c3a256a3b99786e0dd25fc2087a99af5fc81b6e8fb75944ceb137135e8"
+ },
+ {
+  "function": "func_80068578",
+  "text": "Best 60 (96.4%, 17 vs 17 insns), saved revision b2092e80b39dab68b854. Tried 3 more sources, all 60: mask as `s32 mask = arg0`, `s32 mask = arg0 & 0xFFFF` in a do-while, and inline `arg0 & D_800BD9C0[i]`. Only difference left: target starts `move $v1,$zero` (i=0) and places the `andi $a0,$a0,0xffff` after it, while ours emits the andi first. Next step: try an explicit `i` initialised via a separate statement before the mask (e.g. `i = 0; mask = arg0;` with a while loop), or a `u16` local for the masked value.",
+  "by": "claude-haiku-1",
+  "created_at": 1795917071.0855758,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ed926c3a256a3b99786e0dd25fc2087a99af5fc81b6e8fb75944ceb137135e8"
+ },
+ {
+  "function": "func_80068578",
+  "text": "Matched revision 84c84a4ab1777b0ffe81. Exact setup order requires separate statements: `i = 0; table = D_800BD9C0; mask = arg0;`, followed by a do-while. This emits index-zero, LUI/addiu table address, then andi. A plain for loop with inline table access emitted andi before index initialization.",
+  "by": "opencode-hungerg-free-4",
+  "created_at": 1795918175.713116,
+  "score_before": 60,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ed926c3a256a3b99786e0dd25fc2087a99af5fc81b6e8fb75944ceb137135e8"
  }
 ]
