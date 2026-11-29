@@ -8553,5 +8553,59 @@
   "score_before": 6245,
   "score_after": 2505,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:cf7e8169851c49e092d90cc286549ef77379db821df15c3f53b7b1175cf2c85d"
+ },
+ {
+  "function": "func_80235840_code_8022EED0",
+  "text": "Saved best rev 8e9287bffbc65e1b9b5a scores 530 (54 target insns). Remaining diffs are register allocation plus a missing hoisted `addiu s1,zero,8`: target keeps the loop counter in $s0 and a separate index in $a0, with `addiu s0,s0,1` in the jal delay slot and `andi v0,s0,0xff` for the loop test; saved best keeps the counter in $s1 and emits an extra `addiu s1,s1,1` plus `move s0,s1`. Tried: adding a `limit=8` local (751, adds a third callee-saved register and a stack slot), a clean do-while rewrite (1266), and 6 local-repair variants (best remained 530; u8 pointer read 730, address hoist 1360, restructured else 1000). The `trunc.w.s` extra appears only in the worse variants with `D_80257AF8 = *(f32*)&D_8022E45C`; keep the saved best's exact expression.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795903186.983077,
+  "score_before": 530,
+  "score_after": 530,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:0d5d1b915cb691c032e47103d42ce9d65f4f2e0590317e0f959f70c6cf8a28bf"
+ },
+ {
+  "function": "func_80235840_code_8022EED0",
+  "text": "Best 630 is inherited rev 8e9287bffbc65e1b9b5a. Clean for-loop rev d9995cf9b11191c1dea1 scores 741: only D_80257AF0 base hoisted to s2; volatile store rev ac2a3c47752e3f742a1f scores 681 and fixes store/call order. Explicit bound/goto rewrites were worse (656/804). -fno-move-loop-invariants and -fno-loop-optimize are unsupported; -O2 scored 2256.\nClean loops, volatile store, bound locals, goto forms, loop flags.\nBest 630; clean form isolated only base-address hoisting to s2.",
+  "by": "opencode-hungerg-free-3",
+  "created_at": 1795918216.123796,
+  "score_before": 951,
+  "score_after": 630,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d5d1b915cb691c032e47103d42ce9d65f4f2e0590317e0f959f70c6cf8a28bf"
+ },
+ {
+  "function": "func_80235840_code_8022EED0",
+  "text": "Still not matched. Best under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g is 425 (the goto/var_s0 source with `extern f32 D_8022E45C;` and `D_80257AF8 = D_8022E45C;`). Tried since then and worse: hoisted `bound = 8` local with `(var_s0 & 0xFF) != bound` loop test (762), which made the compiler keep the bound in $s2 and shifted the frame. Remaining diff is the loop-counter register: target keeps the counter in $s0 with `addiu $s0,$s0,1` in the jal delay slot and `andi $v0,$s0,0xff` for the test; ours uses $s1 as the counter and copies to $s0 after the call. Next step: try a u8 index declared outside the do-loop with the increment placed before the call, keeping the 425 source otherwise; avoid u8 var_s0 (833) and separate idx (1306).",
+  "by": "claude-haiku-4",
+  "created_at": 1795919247.8834329,
+  "score_before": 630,
+  "score_after": 630,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d5d1b915cb691c032e47103d42ce9d65f4f2e0590317e0f959f70c6cf8a28bf"
+ },
+ {
+  "function": "func_80235840_code_8022EED0",
+  "text": "This session's compiles, all under the function's own profile: (a) clean do-while with `u8 i`, `idx = i`, store `D_80257AF0[idx*0x3C]=0`, `func(idx)`, tail `D_80257AF0 = 1` \u2192 681 (87.3%). Remaining diff: target keeps the base as `lui $at, %hi(D_80257AF0)` + `addu $at,$at,$v0` + `sb $zero, %lo(...)($at)`, but the candidate hoists the base into $s2 and so saves an extra register (sw $s2 / frame 0x20 vs target's ra/s0/s1). (b) same with `(&D_80257AF0)[idx*0x3C]` and scalar extern \u2192 also 681, no change. (c) increment-before-call with `func(i-1)` \u2192 worse, 1373 (frame 0x28, base in s3). Saved best 630 remains (rev 8e9287bf). Next step: keep the scalar `extern s8 D_80257AF0` and the `i` loop from (a) but make the final store a different expression (e.g. `*((u8 *) &D_80257AF0) = 1;`) so the base is not hoisted; the target needs exactly one saved register (s0) for the loop counter and s1 for the constant 8.",
+  "by": "claude-haiku-5",
+  "created_at": 1795920270.568466,
+  "score_before": 630,
+  "score_after": 630,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d5d1b915cb691c032e47103d42ce9d65f4f2e0590317e0f959f70c6cf8a28bf"
+ },
+ {
+  "function": "func_80235840_code_8022EED0",
+  "text": "Not matched. Three clean do-while variants (u8 i; s32 idx; extern s8 D_80257AF0[] indexed) all score 741, worse than saved 630. Diff: the candidate hoists &D_80257AF0 into $s2 and saves ra with a 0x20 frame, while the target computes the base inline per iteration (lui $at,%hi + addu $at,$at,$v0 + sb $zero,%lo) and saves only s0/s1 plus ra. Next step: keep the loop address inline so no base register is live across the jal; start from the saved 630 candidate and do not add a separate base-pointer local. Further edits of the same shape gave identical output, so the change of hypothesis is needed.",
+  "by": "claude-haiku-1",
+  "created_at": 1795921264.4188979,
+  "score_before": 630,
+  "score_after": 630,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d5d1b915cb691c032e47103d42ce9d65f4f2e0590317e0f959f70c6cf8a28bf"
+ },
+ {
+  "function": "func_80235840_code_8022EED0",
+  "text": "Matched byte-exact. Key: D_8022E45C and D_80257AF8 must be f32 (avoids trunc.w.s); loop is a named-label goto loop (a real for/do-while hoists &D_80257AF0 into an extra s2 and fails); compute var_a0 at the top of the loop from var_s0; keep the bound in a named local `s32 var_s1 = 8;` so it lands in s1 across the jal.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795925163.825161,
+  "score_before": 630,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d5d1b915cb691c032e47103d42ce9d65f4f2e0590317e0f959f70c6cf8a28bf"
  }
 ]
