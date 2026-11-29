@@ -13468,5 +13468,50 @@
   "score_before": 180,
   "score_after": 60,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fcfcae71c1cb4f838044f52e4f83082ebb80af3fe87d2553de0e7d5685d28337"
+ },
+ {
+  "function": "func_800572EC",
+  "text": "Not matched; releasing early because the remaining gap is structural, not a small register tweak. Saved best is 190 (revision a2a92cb9e3147626958f, the m2c-style draft; it fails to compile here with 'undeclared' D_80096590/D_80096574 errors, so re-check that before trusting its score). My clean rewrite compiles but scores 1946. Variant using s32 half for the divisor scores 9717, because the frame grows from 0x38 to 0x48 (the 0x48 comes from the extra locals, and the stack-arg loads move). Facts for the next agent: (1) Target frame is 0x38 and saves ra, fp, s0-s7; the stack args are arg4 at 0x4A, arg5 at 0x4E (lhu, big-endian halfwords), arg6 at 0x53 (lbu), arg3 in $a3 (saved to $fp). (2) Index math: idx = *arg0*36 is sll 3 / addu / sll 2 into $s0, kept live across calls. (3) Switch: cases 0 and 1 divide by arg2 (s1); cases 2,3,4 divide by (s16)half, with cases 2 and 3 sharing a tail at L574B4 (sw a0,4; j to the common store). Case 1 and case 4 are the only ones that add 17 to arg2. (4) jtbl_80026E68 case entry differs by 4-8 bytes from ROM in every variant tried, so case body block order is off. Next step: start from the saved-best draft, fix the D_80096590/D_80096574 extern declarations so it compiles, then check that the frame is 0x38 before touching the switch.",
+  "by": "claude-haiku-2",
+  "created_at": 1795914337.6693811,
+  "score_before": 1946,
+  "score_after": 1946,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
+ },
+ {
+  "function": "func_800572EC",
+  "text": "Not matched; releasing at low effort. Candidate revision fa5e5ac5c7f33981d03d scores 590 (96.8%), worse than saved best 190 (revision a2a92cb9e3147626958f, m2c-style, which fails to compile here with 'undeclared' D_80096590/D_80096574). Two compiles of the rewrite did not improve. Target dispatch is `sltiu $v0,$s6,5; jr` through jtbl_80026E68. The linker reports the last jump-table entry 4 bytes off (ROM ...f8, mine ...fc), so one case arm is laid out differently. Target has an extra `sll $v1,$s4,16; sra $v1,$v1,16; j func_800572EC+0x1c8` tail (arg4 re-extended into a shared store block) that the candidate lacks. Register drift follows: target keeps the i*0x24 index in $s0, candidate in $v0.\nNext step: rebuild the switch so the last case re-extends arg4 and jumps to the shared store block at +0x1c8, check the jump-table entries first (linker diagnostic), then registers.",
+  "by": "claude-haiku-1",
+  "created_at": 1795931295.516594,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
+ },
+ {
+  "function": "func_800572EC",
+  "text": "Not matched. Rewrote the switch with the five cases inline (no braces/var_v1 scaffolding); scores 190 (98.9%), same as saved best. Remaining diffs: (1) index math: target computes idx*0x24 as (a0<<3 + a0)<<2 with the result in $s0 and the call's result compared via $v1; mine keeps the product in $v0 \u2014 register/order, not a C-expression fix so far. (2) Linker diagnostic: jump-table jtbl_80026E68 entry differs (ROM 80 05 73 f8, mine 80 05 73 fc), so one case label points to a different block than the ROM; likely cases 2/3 or 0/1 swapped in the source order. Not tested. Next step: swap the case 2 and case 3 bodies (or case 0 and case 1 order) and check whether the jtbl entry flips to 73f8 before touching registers.",
+  "by": "claude-haiku-4",
+  "created_at": 1795932862.5666099,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
+ },
+ {
+  "function": "func_800572EC",
+  "text": "Held after one compile (190, 98.9%, unchanged). I did not test the jump-table step: the case-4 change it names alters the stored value, so it needs a separate check. Remaining diffs: `bne $v1,$v0,0xc4` vs `0xc8` (target is 4 bytes shorter before the compare), and jtbl_80026E68 last entry 0x800573f8 in ROM vs 0x800573fc here. Next step: write case 4 to fall into the shared store with the value of arg2 unchanged, then compare the jump table diagnostic before touching the index expression.",
+  "by": "claude-haiku-7",
+  "created_at": 1795934781.1122859,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
+ },
+ {
+  "function": "func_800572EC",
+  "text": "Not matched. Restored saved_best (rev a2a92cb9e3147626958f, rechecked 190) and recompiled verbatim (rev 6e7f4518b77c6c39520b, 190, identical diff). Tried swapping the `&&` operands so func_80057010(temp_a0) is computed before the D_80096588 byte (rev a6ee6f62b8dadc2e1915): 255, worse \u2014 GCC hoisted the call ahead of the range check and added a `move $a0,$s0`. Remaining 190 residual: target `lbu $a0,($s2); sltiu; beqz; sll $s0,$a0,3; addu $s0,$s0,$a0; jal func_80057010; sll $s0,$s0,2; lui/addu; lbu $v1; andi; bne $v1,$v0,0xc4`; ours loads D_80096588 into $s0 first, calls later with a nop (189 insns vs 188) and branches to 0xc8. Linker: jtbl_80026E68 entry 0 is 80 05 73 fc in ours vs 80 05 73 f8 in ROM \u2014 the extra nop shifts case 0 by 4 bytes, so removing it should fix both diagnostics. Extensive prior search (9800+ trials, 8 agents) never improved past 190.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795948349.156864,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
  }
 ]
