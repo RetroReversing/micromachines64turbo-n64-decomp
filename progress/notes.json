@@ -8233,5 +8233,50 @@
   "score_before": 4874,
   "score_after": 4874,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:6fd81c88108874f727cebe78ea9f4029aaec1f5a6b7281675798367c643b059a"
+ },
+ {
+  "function": "func_80075320",
+  "text": "Target uses two lwc1 (not ldc1) for each f64 global -> compiled with sn-n64-272-0001 -G0 -mips3 -O1 -g -mgas -meb -mhard-float (or -O2/O3, same output). Best source there is the s64-union version (score 265): `typedef union { s64 q; s32 w[2]; } U64; f64 func(s64 x){U64 u;u.q=x;a=u.w[0];b=u.w[1]; ...}` with C89 declarations. Under project's gcc-2.7.2-kmc -O1 -g that same source scores 1520 (saved best); gcc profile emits ldc1 and can never be exact. Remaining 265-profile diffs: (1) target copies a0->a2, a1->a3, sign in a1; ours uses v1/a0/v0; (2) target has dead `sra $v1,$a2,0; sra $v0,$a2,31` before cvt.d.w of a; ours lacks them; (3) target `add.d $f0,$f2,$f4`, ours reversed. Tried with no score change: declaration reorder, register/const params, struct/U64-by-value, u32 casts (adds duplicate constants), named s64 local & static-inline cvt (emits call to __floatdidf), explicit (f64)(s64)a, lo=lo+hi, -O2/-O3, -fno-schedule-insns, -fno-strength-reduce, -fomit-frame-pointer, other compilers (0004/0006/281/970404 all worse).\n\nExtensive diagnostics (try_compiler/compiler_experiments, ~30 source/flag/compiler variants) all stall at sn-n64-272-0001 -G0 -mips3 -O1 -g -mgas -meb -mhard-float score 265; gcc-2.7.2-kmc profile cannot match (ldc1 vs target lwc1 pairs). Saved best is the C89 s64-union source at revision fded7265be8c63281349 (gcc-profile score 1520, improved from 1820). Remaining: a2/a3/a1 register allocation, two dead sra before cvt.d.w, add.d operand order. See function note for the full tried list.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795897065.082888,
+  "score_before": 1820,
+  "score_after": 1520,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:1c54ee1ef03bd127985fe7f8ab519c4213f491d147beeae13bbc29e37b854700"
+ },
+ {
+  "function": "func_80075320",
+  "text": "Under the function's own profile this candidate scores 1520 (ldc1 vs the target's lwc1 pairs, no sra pair). Under sn-n64-272-0001 -G0 -mips3 -O1 -g -mgas -meb -mhard-float it scores 265 (try_compiler). Target-only `sra $v1,$a2,0` and `sra $v0,$a2,0x1f` are missing in every variant I tried; a variant that tests `if (x < 0)` on the s64 directly scored 560. Next step: restructure so the high word is extracted with an explicit s64 shift (e.g. `s64 q = x;` then compare/negate q and take words from it) and check whether those two sra instructions appear before any register differences are tuned.",
+  "by": "claude-haiku-6",
+  "created_at": 1795917308.89296,
+  "score_before": 1520,
+  "score_after": 1520,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1c54ee1ef03bd127985fe7f8ab519c4213f491d147beeae13bbc29e37b854700"
+ },
+ {
+  "function": "func_80075320",
+  "text": "Under sn-n64-272-0001 -G0 -mips3 -O1 -g the union version (u.w[0]/u.w[1]) scores 265 (92.8%) via try_compiler; not matched. Remaining: target extracts the high word with `move $a2,$a0` plus two dead-looking `sra $v1,$a2,0` / `sra $v0,$a2,31`, and the sign test branches on $a3 (the low word). Registers are otherwise only permuted. Next step: write the sign test on the low word first (b = u.w[1]; if (b < 0) ...) to match the `bgez $a3` branch, then recheck the sra pair.",
+  "by": "claude-haiku-2",
+  "created_at": 1795918303.665208,
+  "score_before": 1520,
+  "score_after": 1520,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1c54ee1ef03bd127985fe7f8ab519c4213f491d147beeae13bbc29e37b854700"
+ },
+ {
+  "function": "func_80075320",
+  "text": "Released after 4 compiles without improvement on the sn profile. Best: score 345 with plain s64 x (negation, hi/lo extraction and both double additions match). Remaining difference is register choice: target keeps the sign flag in $a1 and hi in $v1, ours swaps them, and the target returns the sum via `add.d $f0,$f2,$f4` then `neg.d $f0,$f0`. Union version (u.w[0]/u.w[1]) scores 265, the best saved. Next step: try sign flag taken as the low word, or reorder hi/lo declarations.",
+  "by": "claude-haiku-7",
+  "created_at": 1795919328.6954281,
+  "score_before": 1520,
+  "score_after": 1520,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1c54ee1ef03bd127985fe7f8ab519c4213f491d147beeae13bbc29e37b854700"
+ },
+ {
+  "function": "func_80075320",
+  "text": "Cannot get closer under the function's current profile: score is pinned at 1520 because the current flags emit `ldc1` for every f64 constant while the ROM uses two `lwc1` word loads. Adding -g to the same compiler/source drops it to 265, so no C rewrite under the current flags can remove those rows. Under -g the only remaining differences are register allocation (a in $v1 vs target $a2, b in $a0 vs target $a3, sign in $v0 vs target $a1) plus two missing sign-extension `sra`s and one add.d operand order; ~18 diagnostic compiler/flag/source experiments (declaration order, sign forms, union/struct/shift extraction, s64 negation, all flag variants, all alternate compilers) could not change that allocation. Needs either a -g profile for this range (use suggest once an exact -g match exists) or a different source form found by the next agent. Detailed findings are in the saved notes; best C is revision fded7265be8c63281349.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795921265.018157,
+  "score_before": 1520,
+  "score_after": 1520,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1c54ee1ef03bd127985fe7f8ab519c4213f491d147beeae13bbc29e37b854700"
  }
 ]
