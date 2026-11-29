@@ -7651,5 +7651,32 @@
   "score_before": 1650,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:36ba9b592ce0baec09b5c19346d96d3a8df7c437ee5b175c9ecda988f29faa4c"
+ },
+ {
+  "function": "func_800E67EC",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 9; 17 differing rows (2 opcode, 7 register, 2 operand, 2 reordered, 2 inserted, 2 deleted; advisory).\nTarget: move $s5, $a0\nCandidate: lui $s2, %hi(D_80100878)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x14($sp)\n  = sw $s0, 0x10($sp)\n| T: move $s5, $a0 | C: lui $s2, %hi(D_80100878)\n> T:  | C: addiu $s2, $s2, %lo(D_80100878)\nr T: addiu $s2, $zero, 0x70 | C: addiu $s3, $zero, 0x70\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest saved candidate bd9b1f2161aecf3138b8 = score 325 (SN64 272-0001), source is the m2c draft with: `temp_const = 0x120000` local used via `temp_const >> 0x10` (this reproduces target's `lui s4,0x12; sra a1,s4,16`), merged temp_s0 (`temp_s0 = var_s2 - 0x20; var_s2 = temp_s0; temp_s0 += 0xA0`), index computed after first call, and explicit locals arg_copy/mask/ptr878 initialized in order arg_copy,var_s2,var_s1,mask,ptr878,temp_const. Remaining 16 rows are a pure register-allocation cycle: target arg=s5,var_s2=s2,ptr=s3,const=s4; candidate arg=s4,var_s2=s3,ptr=s2,const=s5 (mask=s6, i=s1, temp=s0 already match). Tried declaration reorder (no effect), 6 init-order permutations (all 520-935, worse), explicit pointer local (930), u8/s32 type tweaks, and 6 alternate compilers (all worse). Next step: find a source form that makes GCC allocate var_s2 before ptr878 and const before arg_copy without changing instruction order \u2014 e.g. express the pointer as `*(s32 *)((s8 *)&D_80100878 + ...)` inside the first call but force its pseudo earlier via a leading volatile-free read, or try `score_permutations` on the init statements.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795902359.821208,
+  "score_before": 590,
+  "score_after": 325,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:18c79957fc6316ccc627c148c4906677533024eda4fb95738984daeb5d161b50"
+ },
+ {
+  "function": "func_800E67EC",
+  "text": "Not matched; best 270 (95.5%) at revision af0f35ac7f1dc6cc9713 (saved). Structure is right: ac=arg0 copy; y=0x70; i u32; mask=1; p=&D_80100878; k=0x120000; do-while over i<0x20U with `if (ac & (mask << i))`; z=y-0x20; y=z; z+=0xA0; first call func_8005AE60((s16)(D_80125420+z), 0x12, p[0], p[1]); then t=(i+3)*8 and a second call with k>>16 and *(s32*)((s8*)&D_80100870 + t) / &D_80100874 + t, wrapped in do{}while(0) (the wrapper took it 290->270). Remaining diff: the target puts the (i+3)*8 computation after the lui/lhu/sra argument setup of the second call, and swaps $s4/$s5 for k and the arg copy. Tried without gain: t=(i+3); t=t*8 (270); no do-while wrapper (290); moving k before ac (330); folding the offset inline (1958); removing k (1958); pointer-to-array externs (1918). Next step: compute the second call's (s16)(D_80125420+z) into a local before the t line and test whether that moves the sll after the lw address setup.",
+  "by": "claude-haiku-7",
+  "created_at": 1795917759.885519,
+  "score_before": 1918,
+  "score_after": 270,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:18c79957fc6316ccc627c148c4906677533024eda4fb95738984daeb5d161b50"
+ },
+ {
+  "function": "func_800E67EC",
+  "text": "Matched by putting `t = (i + 3) * 8;` inside a comma expression in the second func_8005AE60 call's third argument: `(t = (i + 3) * 8, *(s32 *)((s8 *)&D_80100870 + t))`, while the fourth argument uses `*(s32 *)((s8 *)&D_80100874 + t)`. This fixed the only 5-row diff (offset arithmetic ordered before the first argument's sll). Do not replace the pointer arithmetic with array indexing; GCC hoists the symbol addresses then.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795918851.920553,
+  "score_before": 270,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:18c79957fc6316ccc627c148c4906677533024eda4fb95738984daeb5d161b50"
  }
 ]
