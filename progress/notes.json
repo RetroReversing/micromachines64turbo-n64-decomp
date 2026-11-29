@@ -7447,5 +7447,23 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:10db76008b47a52a5a0d4f4557409d146c31320454c85a391be5b8ae60f0e895"
+ },
+ {
+  "function": "func_8002817C",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 2; 26 differing rows (1 opcode, 21 register, 1 operand, 2 reordered, 1 inserted; advisory).\nTarget: move $s3, $a0\nCandidate: move $s3, $a1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $sp, $sp, -0x28\n  = sw $s3, 0x1c($sp)\nr T: move $s3, $a0 | C: move $s3, $a1\n  = sw $s1, 0x14($sp)\nr T: move $s1, $a1 | C: move $s1, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest source is revision c1dd35f9329085f99a80 (score 465, 26 mismatch rows, 21 regalloc). Key wins: (1) word copy uses `func_80028140(var_s1++, ...)` four times instead of temp_s1 chains (1100->695); (2) second byte loop uses `func_80028140(var_s1++, func_80028024(var_a0)&0xFF)` (695->465). Remaining diffs: target registers source(a0)->s3, dest(a1)->s1, count(a2)->s2; candidate swaps source/dest between s1/s3. Also target has `sltiu $v0,$s2,4` at loop-exit where candidate folds to `addiu $v0,$zero,1`; fixing the var_v0_2 control flow alone gave 500 (not better). First byte loop has extra `move $s0,$s3` (dest temp) and source++ scheduled early instead of in jal delay slot. Tried and failed to change regalloc: swap declaration order, swap assignment order, change var_s1/var_s3 signedness, remove unused locals (all equal or worse). Control-flow simplification via single shared `if (var_s2 >= 4) goto block_5;` also made regalloc worse (2020). Next: try compiler_experiments with -O0 or different flag profile to see if regalloc changes; or try making source a pointer type / using post-inc in first byte loop combined with regalloc fix.\n\nUPDATE: best is revision 824e68bfef3bc7246dab, score 115 (98.3%), 69 insns exactly matching count. ALL remaining 23 diffs are pure register allocation: target source(a0)->s3, dest(a1)->s1, count(a2)->s2; candidate source->s1, dest->s3, count->s2. No structural/operand differences remain. Failed to change regalloc: assignment-order swap (135), declaration-order swap, u32 type changes, register keyword, unused-local removal (all unchanged), local repairs (unchanged), pointer typed source u8* (185, worse), control-flow simplification (worse at older baseline), compiler_experiments (current 115 best; -O2 275, -O1 1150, sn-n64 990, gcc-2.8.1 275). Next idea: change the pseudo-register creation order/lifetimes so GCC gives the dest pseudo higher priority than the source (e.g. split source into an alignment-only copy used only in the `&3` checks vs a read pointer, or route dest through an extra early temporary). Also try redraft with arg0 typed as s8*/u8* in the parameter list itself.\n\nScore 115 (98.3%): instruction sequence matches exactly; only 23 regalloc rows differ (target source=s3/dest=s1/count=s2, candidate source=s1/dest=s3/count=s2). Best C revision 824e68bfef3bc7246dab. See add_note for failed approaches.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795905035.490613,
+  "score_before": 1215,
+  "score_after": 115,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:ef5835da6d8d7268dac61204f117d596a7836285d77f63f71b48f8edd949fd3a"
+ },
+ {
+  "function": "func_8002817C",
+  "text": "Matched revision 1c6ddeb95f5bf65a1651. Key was the matched twin func_80028064: second argument is s8 * (not generic s32), and func_80027FA0 takes s32 *. Keeping the twin's variable declaration order and goto structure yielded exact code on the first compile.",
+  "by": "opencode-hungerg-free-1",
+  "created_at": 1795918177.39412,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ef5835da6d8d7268dac61204f117d596a7836285d77f63f71b48f8edd949fd3a"
  }
 ]
