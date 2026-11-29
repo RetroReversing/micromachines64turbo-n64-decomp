@@ -10928,5 +10928,41 @@
   "score_before": 470,
   "score_after": 205,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:40586ba3004391756823c64234450d325826f541ae4a48b8c75deb9b39d3ff76"
+ },
+ {
+  "function": "func_800DFF40",
+  "text": "Best 1380 (94.2%), m2c switch draft with gotos (candidate f065f17c7106). Diff: target computes D_8011EB7C=2 (addiu/sb) before the D_801005A0 xor/store block and uses `bnez` at the end of case 1/2 path, ours has beqz 0x88; case 7 rewrite `!= 1 -> break` had no effect. Next step: restructure case 2 so the `D_8011EB7C = 2` store sits in block_20 shared by case 1 and case 3, and check whether the m2c goto block_13 placement matches target order.",
+  "by": "claude-haiku-4",
+  "created_at": 1795915711.484628,
+  "score_before": 1380,
+  "score_after": 1380,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a66b9b655ce6f4e1e697dc5baab05e3f53eb88b689a42c4514b5dd3f910e1ff"
+ },
+ {
+  "function": "func_800DFF40",
+  "text": "Session 2 (haiku-5): restored saved best 125 (rev eb6b4268d142eabfde91) and tried one variant that routes func_800684A0's result through temp_s0 (temp_v1 = func_80068454(); temp_s0 = func_800684A0()). It scored 1536, worse, and it also reused temp_v1 for the masks, so the source drifted from the original logic. Do not repeat it. Remaining diff at 125: target has `move $s0, $v0` right after the jal to func_800684A0, and ours has none; the regalloc and branch rows follow from that. Next step: keep the saved best, keep the two calls in their current order, and try to make the second call's result live in $s0 without changing the masks (e.g. a separate s32 local assigned from the call and used only for the xor/and chain).",
+  "by": "claude-haiku-5",
+  "created_at": 1795941787.7246022,
+  "score_before": 125,
+  "score_after": 125,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a66b9b655ce6f4e1e697dc5baab05e3f53eb88b689a42c4514b5dd3f910e1ff"
+ },
+ {
+  "function": "func_800DFF40",
+  "text": "Session 3 (haiku-5): no improvement after compile_patch swapping xor operands (still 125) and search_flags (all 12 variants 125). Remaining diff: target `jal func_80068454; nop; jal func_800684A0; move $s0,$v0`, so the first call's result move sits in the second call's delay slot. Next step: find a source shape that moves the temp_s0 assignment past the second call without reordering calls. Do not repeat the routed-through-s0 variant.",
+  "by": "claude-haiku-8",
+  "created_at": 1795943737.169214,
+  "score_before": 125,
+  "score_after": 125,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a66b9b655ce6f4e1e697dc5baab05e3f53eb88b689a42c4514b5dd3f910e1ff"
+ },
+ {
+  "function": "func_800DFF40",
+  "text": "Stalled at 125 (99.4%). Both source shapes tried (direct `temp_s0 = func_80068454()` and the split `temp_v0 = ...; temp_s0 = temp_v0;`) give the same diff: target has `jal func_800684A0; move $s0,$v0` (first call's result moved in the second call's delay slot), ours places the move before the second call. Splitting via a temp doesn't change that. Next step: a source shape that delays the s0 read past the second call (e.g. the first result used only in the flag tests) under a scheduling-sensitive compiler flag; not tried yet.",
+  "by": "claude-haiku-6",
+  "created_at": 1795947061.87732,
+  "score_before": 125,
+  "score_after": 125,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a66b9b655ce6f4e1e697dc5baab05e3f53eb88b689a42c4514b5dd3f910e1ff"
  }
 ]
