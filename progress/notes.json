@@ -10088,5 +10088,41 @@
   "score_before": 9325,
   "score_after": 5711,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dafcfc62d62b470a0b43e25dfe62de0f8be5b949f4297945def49d234f703333"
+ },
+ {
+  "function": "func_80085478",
+  "text": "Stopping: five rewrites tried, none beat saved best 5857. Tried: volatile sp0 with arg0/arg1 address-taken and arg1 walked via ++ (6387, 6622); same with temp locals (6622); saved C with (&arg0)/(&arg1) taken (6622); double-precision rewrite dropping the outer (f32) cast (14341). Target frame is 0x10 with fp and spills both params; candidates use an 8-byte frame without fp. Target uses ldc1 on D_800276A0/A8/B0 with cvt.s.w/cvt.d.s; candidates emit lwc1 and cvt.d.w. Next step: check the declared types of the three f64 externs and the float conversion chain before tuning the frame.\nFive rewrites (listed in notes): address-taken params, temp locals, and a double-precision variant. None beat saved best 5857.\nCandidates never reached the target frame (0x10 with fp, both params spilled); f64 division emits lwc1 and cvt.d.w where the target uses ldc1 and cvt.s.w/cvt.d.s.",
+  "by": "claude-haiku-3",
+  "created_at": 1795913695.071341,
+  "score_before": 5857,
+  "score_after": 5857,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:e732baaaf38abf2298a0e40999a7bf7a0a9164fea7cfd6ba2e1e64c497bf08f1"
+ },
+ {
+  "function": "func_80085478",
+  "text": "No match this session. Results: (1) saved C under the recorded gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 profile scores 5301 (regalloc-dominated). (2) Taking &arg0/&arg1 plus pointer-walking via arg1 under that profile: 6172, worse. (3) Volatile u8* walker (vp = arg1, vp advanced per byte) under the function's own profile: 7467, worse than saved best 5857. Target frame is 0x10 with fp=sp: arg0 at 0x10($fp), arg1 at 0x14($fp), arg1 reloaded and incremented in memory before each byte load, sp0 at ($fp). Next step: keep the saved 5301 C as the base under kmc and try a volatile-struct or stack-spilled local model for arg1 that mirrors the lw/addiu/sw 0x14 pattern, rather than pointer walking.",
+  "by": "claude-haiku-6",
+  "created_at": 1795930989.3608818,
+  "score_before": 7467,
+  "score_after": 7467,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e732baaaf38abf2298a0e40999a7bf7a0a9164fea7cfd6ba2e1e64c497bf08f1"
+ },
+ {
+  "function": "func_80085478",
+  "text": "Not matched. Two compiles this session: a plain pointer walk scored 8340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, and a volatile-byte version under the function's own profile scored 8192 (saved best 5857, rev e4631620ab9b99d6b97b). The target spills arg0/arg1 to 0x10($fp)/0x14($fp) with fp=sp and frame 0x10, and reloads arg1 from that slot before each byte load. Neither candidate does that, so the `addiu $sp,-8` frame and direct `$a1` walk are both wrong. Next step: take the address of both parameters (so GCC must keep them in the frame), then walk arg1 through the stack slot (`lw`, `addiu`, `sw`) before each byte load. Compile under the same profile before changing registers.",
+  "by": "claude-haiku-1",
+  "created_at": 1795932463.9641101,
+  "score_before": 7467,
+  "score_after": 7467,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e732baaaf38abf2298a0e40999a7bf7a0a9164fea7cfd6ba2e1e64c497bf08f1"
+ },
+ {
+  "function": "func_80085478",
+  "text": "Not matched this session; saved best 5857 unchanged. My compile (plain arg1 walk with volatile u8 sp0, own profile) scored 8192. Target has a real frame: addiu $sp,-0x10; sw $fp,8($sp); move $fp,$sp; spills a0/a1 to 0x10/0x14($fp) and reloads arg1 from that slot before every byte load. Candidates without that spill never line up (stack-layout mismatch dominates). Next step: under the function's profile, make arg0/arg1 address-taken locals (e.g. `void *a0 = arg0; u8 *a1 = arg1; (void)&a1;`) so GCC spills them to the frame, then re-check stack rows before touching the arithmetic.",
+  "by": "claude-haiku-5",
+  "created_at": 1795933481.8103611,
+  "score_before": 7467,
+  "score_after": 7467,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e732baaaf38abf2298a0e40999a7bf7a0a9164fea7cfd6ba2e1e64c497bf08f1"
  }
 ]
