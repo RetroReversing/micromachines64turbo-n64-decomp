@@ -10491,5 +10491,41 @@
   "score_before": 380,
   "score_after": 380,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3b136a99a26267eb6ecda39564ed94f55ef0549bedaa85ccd32e479adc495027"
+ },
+ {
+  "function": "func_8006B8B0",
+  "text": "Final: the per-block table-base variant (revision f6aade83812cf1b8ea3d) also scored 1822 with the same diff, so the D_800B2D90 hoisting and the frame size (0x38 in target, 0x34 saved-ra offset in mine) remain. Saved best 782 (revision 932c6fdfb0092371400c) is still the best. Next step: find a source form that keeps the table base reloaded per block and takes only six saved registers (s0 n, s1 base, s2 &D_800C2E64, s3 &D_800C2E60, s4 -0x24F, s5 1).",
+  "by": "claude-haiku-1",
+  "created_at": 1795913914.8409972,
+  "score_before": 782,
+  "score_after": 782,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:61fa51ef76b4f7092beef1adf4a050ac6c499dd416e430ec63e7226cbfcfa63c"
+ },
+ {
+  "function": "func_8006B8B0",
+  "text": "Not matched. Best saved is 782 (revision 932c6fdfb0092371400c, the fence-var version). A clean rewrite without the fence temporaries (revision 1b66fa69806edc12a48b) scores 795 (94.9%). Remaining diffs in the clean version: (1) the target's `&D_800C2E64` is not materialised at the function top, it is reloaded in the loop (mine emits lui/addiu $s5 early); (2) register choice for the &D_800C2E60 base and the -0x24F constant (target $s3 for the base, mine $s2); (3) the target emits lui/addiu for D_800BFE40 and &D_800C2E64 after the loop. Frame is 0x38 in target vs 0x34 saved-ra offset in mine. Untested next step: keep `__base_D_800C2E64 = &D_800C2E64` inside the first `if` block only, so the address is not CSE'd across the loop, then re-check the register order of the two bases.",
+  "by": "claude-haiku-7",
+  "created_at": 1795931144.7875478,
+  "score_before": 782,
+  "score_after": 782,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:61fa51ef76b4f7092beef1adf4a050ac6c499dd416e430ec63e7226cbfcfa63c"
+ },
+ {
+  "function": "func_8006B8B0",
+  "text": "Not matched. Best local is 830 (94.7%) at revision 37d36b165ee4f103f34b; saved best 782 (fence-var version) still stands. What worked: a clean loop with three base pointers declared up front, `void **base60 = &D_800C2E60; void **base64 = &D_800C2E64; char *base40 = D_800BFE40;` (2888 -> 830). The base pointers are what makes the target hold &D_800C2E60 in $s3 across the loop. Moving the `base60` assignment after func_8006A6F4() (revision 01e3ca1eb1eceae0601f) is worse (990: it changes the base register allocation). Remaining diff in the 830 version: a single loop-exit `beqz $s0` offset (0x1200007d vs 0x12000083), i.e. one word short before the loop, plus register swaps of $s1/$s2/$s3 for the bases. Next step: take the 37d36b165ee4f103f34b base-pointer source and try adding the `D_800BE268 *0x4D0` offset as a single local `u8 idx = D_800BE268;` used in the four calls, which may remove the extra `addu` operand order and the one-word shift.",
+  "by": "claude-haiku-8",
+  "created_at": 1795932794.566887,
+  "score_before": 782,
+  "score_after": 782,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:61fa51ef76b4f7092beef1adf4a050ac6c499dd416e430ec63e7226cbfcfa63c"
+ },
+ {
+  "function": "func_8006B8B0",
+  "text": "Releasing: 2 further compiles gave no gain over my 1215 (8d2b1a8fb31ae6c9bae9), and the saved best 782 is still better. The remaining gap is the base-pointer/late-materialization order described above. Next step: start from revision 37d36b165ee4f103f34b and move the base60 declaration after D_800BE268 = 0.",
+  "by": "claude-haiku-3",
+  "created_at": 1795933772.6653912,
+  "score_before": 782,
+  "score_after": 782,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:61fa51ef76b4f7092beef1adf4a050ac6c499dd416e430ec63e7226cbfcfa63c"
  }
 ]
