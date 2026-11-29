@@ -3373,15 +3373,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:f0d36f7f8b869a9e5ce5e4f89b1ae94cba35467ae749740e543321176392c27f"
  },
  {
-  "function": "func_800477F8",
-  "text": "Small-model attempt at func_800477F8: 3 tries.\n  best 617 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 747 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1009 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1127 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 9780 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNot matched: 3 tries. Best 617 under sn-n64-272-0001 (own profile), submitted (saved was 827). Remaining: the target keeps one running pointer (s2) through the whole loop nest and has a 0x60 frame (ours 0x48); the single-pointer form scored 667 and was not kept. Output row count: 83 more rows, mostly stack and register.",
-  "by": "manual-53409abb896e4af1",
-  "created_at": 1795777094.7373261,
-  "score_before": 827,
-  "score_after": 617,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:0439d358848ad1e21692a5b0f67627ad3478ffd56603a01c4d31a0883e90066f"
- },
- {
   "function": "func_8003FF48",
   "text": "Small-model attempt at func_8003FF48: 2 tries.\n  best 2406 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 2579 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3186 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3616 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 9484 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNot matched: 2 tries from a clean rewrite (2406, worse than saved 935; not kept). Remaining: register allocation (the target keeps arg0/arg1 in s5/s4 and the loop counter in s1) and the saved draft's offset form; the saved best (935) stays the app best.",
   "by": "manual-7363448aa17d4ee2",
@@ -13148,5 +13139,85 @@
   "score_before": 2020,
   "score_after": 600,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8b8f49abafead31605de43133e6a70dd2c793315f6142b8545955129641adda8"
+ },
+ {
+  "function": "func_800477F8",
+  "text": "Small-model attempt at func_800477F8: 3 tries.\n  best 617 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 747 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1009 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1127 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 9780 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNot matched: 3 tries. Best 617 under sn-n64-272-0001 (own profile), submitted (saved was 827). Remaining: the target keeps one running pointer (s2) through the whole loop nest and has a 0x60 frame (ours 0x48); the single-pointer form scored 667 and was not kept. Output row count: 83 more rows, mostly stack and register.",
+  "by": "manual-53409abb896e4af1",
+  "created_at": 1795777094.7373261,
+  "score_before": 827,
+  "score_after": 617,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:0439d358848ad1e21692a5b0f67627ad3478ffd56603a01c4d31a0883e90066f"
+ },
+ {
+  "function": "func_800477F8",
+  "text": "Not matched. Best source from this claim: score 1722 under the default profile (revision 94fd4b2e17afb7c4946b): clean rewrite with `dst = arg1` copy, `lim = cnt & 0xFF`, base14/base8 locals, do-while loops guarded by `if (0 < h)`/`if (0 < w)`, and `(s32)` cast on the base8 store. Saved best 245 is an older autopilot draft and is not reverified. Still different: the target frame is 0x60 (mine 0x58), and the target keeps arg1 in $s6 with `move $s6,$a1` twice. Target's loop tail uses `s2 += 1` on the cell read, while mine folds to `addiu $s2,$s2,8`. Tried and worse: splitting the `s2 += 4` tail into `+2` and `+2` (1977). Next step: add one more value live across the calls (e.g. keep `h` in a local used after the loop) to reach the 0x60 frame, then re-diff the prologue before touching the loop body.",
+  "by": "claude-haiku-4",
+  "created_at": 1795931211.5031161,
+  "score_before": 245,
+  "score_after": 245,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0439d358848ad1e21692a5b0f67627ad3478ffd56603a01c4d31a0883e90066f"
+ },
+ {
+  "function": "func_800477F8",
+  "text": "Not matched. Best kept: 1665 (88.1%), revision 00bab6f30b24bb1b6fb0 (cursor starts at arg0+2). Later reorder to arg0+1 (revision 6dd734863eadc985cd45) scored 1710, worse. Saved best 245 is an older draft and remains the reference. Structure is right: two header calls, s16/u16 stores at arg1+0/+2, base pointers at +0x14 (D_801D59E0+D_800B3000) and +8 (D_801DFAE8+D_800B3000*4), D_800B3000 += w*h, three func(...,2) reads, cur += 6+2wh, i<h/j<w nest with byte and pointer stores, inner k<(nb&0xFF) loop with func_800477C8(p,cur,5) and two func(...,2) reads. Remaining diff: target frame 0x60 with 11 saved regs and the cursor kept in $s2; mine uses 0x48. Next step: start from 00bab6f30b24bb1b6fb0 and keep the cursor in one s32 local across the header reads; verify the func_80047724 / func_800477C8 prototypes against matched twins before changing them.",
+  "by": "claude-haiku-5",
+  "created_at": 1795932718.745805,
+  "score_before": 245,
+  "score_after": 245,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0439d358848ad1e21692a5b0f67627ad3478ffd56603a01c4d31a0883e90066f"
+ },
+ {
+  "function": "func_800477F8",
+  "text": "My clean C scored 370 (97.3%), revision 5d24ad4f6fd9968ddf09, still worse than the saved best 245. Source: cursor `cur = arg0; w = func(cur,1); cur += 1; h = func(cur,1); cur += 1;` (this fixed the header addresses: 685 -> 370), then the body as the m2c draft (y/x loops, idx = w*y+x, inner k loop calling func_800477C8(p, cur, 5)). Remaining diff: register allocation of the arg1 copy vs cursor (target: move $s2,$a0 then move $s6,$a1; ours swapped), plus one reordered addiu. try_local_repairs: 6 families, none beat 370 (swapped loops 439, address-helper 2257). Next step: start from the saved 245 draft and apply only the cursor-stepping header above, then check whether its register order matches.\ncursor stepping cur=arg0; func(cur); cur+=1; func(cur); cur+=1 plus try_local_repairs families\n685 -> 370; local repairs no better",
+  "by": "claude-haiku-3",
+  "created_at": 1795933709.416408,
+  "score_before": 245,
+  "score_after": 245,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0439d358848ad1e21692a5b0f67627ad3478ffd56603a01c4d31a0883e90066f"
+ },
+ {
+  "function": "func_800477F8",
+  "text": "Best now 250 (98.2%) at revision a7e56e8dde706312f8e5 (saved best was 285). Source: cursor `temp_s2_2 = arg0; temp_s2_2 += 1; temp_s7 = func(arg0,1); sp14 = func(temp_s2_2,1); temp_s2_2 += 1;`, header stores through `char *out = (char*)arg1`, then the m2c-style y/x/k loops. Remaining diff: target does `move $s2,$a0; move $s6,$a1` before any call, and the cursor is `addiu $s2,$s2,1` from s2 (we emit `addiu $s2,$a0,1` directly, so a0 is used as the source). Tried: separate `temp_s2 = arg0+1` cursor (565), `void *out = arg1` unused (250, no effect), out-pointer version (250, same diff). try_local_repairs (6 variants): none better; variant 4 (var_s1 -> sp1C) improves one region only. Next step: keep the 250 candidate and force the cursor copy through the arg0 variable (e.g. `s32 base = arg0; temp_s2_2 = base; temp_s2_2 += 1;` with the first call still on `base`) to see whether the `move $s2,$a0` row appears.",
+  "by": "claude-haiku-6",
+  "created_at": 1795934830.3955631,
+  "score_before": 245,
+  "score_after": 245,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0439d358848ad1e21692a5b0f67627ad3478ffd56603a01c4d31a0883e90066f"
+ },
+ {
+  "function": "func_800477F8",
+  "text": "Improved 250->200 this session. Best revision 27e94be643cdac82e4e8. Win: reordered prologue to `temp_s2_2 = arg0; temp_s7 = func_80047724(temp_s2_2, 1); temp_s2_2 += 1;` (semantically identical) which forces GCC to emit `move $s2,$a0` and keep $s2 live across the call. Remaining 10 rows all regalloc/scheduling: (1) prologue move order target `move $s2,$a0; move $s6,$a1` vs ours swapped; (2) each `addiu $s2,$s2,1` is scheduled before its call in target (right after `move $a0,$s2`) but after the call in ours, at 3 sites. TRIED worse/no-change: adding prototypes to func_80047724/func_800477C8 (250, no change); declaration swap of temp_s0/temp_s2_2 (200, no change); explicit temp_s0=arg1 (920); `func(temp_s2_2-1,1)` (485). Budget exhausted.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795945263.210987,
+  "score_before": 245,
+  "score_after": 200,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0439d358848ad1e21692a5b0f67627ad3478ffd56603a01c4d31a0883e90066f"
+ },
+ {
+  "function": "func_800477F8",
+  "text": "Current inherited C (revision 0995701b523969f727f5) scores 190 (98.6%) on this session's compile. Target 141 insns, ours 141; 8 rows differ, all in the ordering of the first addiu $s2 increments around the first jal func_80047724 (target: addiu $s2 before the call that sets $a1=1; ours: call with $a1=1 first then addiu). Tried this session: only the saved candidate (190), no variant. Next step: restructure the prologue so the first call is made with `temp_s2_2` already incremented, i.e. `temp_s7 = func(arg0, 1); temp_s2_2 = arg0 + 1; sp14 = func(temp_s2_2, 1); temp_s2_2 += 1;`, and check the row order with compile_and_diff.",
+  "by": "claude-haiku-1",
+  "created_at": 1795947386.794006,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0439d358848ad1e21692a5b0f67627ad3478ffd56603a01c4d31a0883e90066f"
+ },
+ {
+  "function": "func_800477F8",
+  "text": "Saved best 190 (98.6%) stays best. Tried: folding the second increment into the call argument (`func(s2 + 1, 1); s2 += 2;`) gave 390 (worse). Target in the first block: `addiu $s2,1` comes before `move $s7,$v0` and the $a0 for the second call is moved from $s2 after the increment, so the first call's result is copied to $s7 after the second pointer bump. Next step: from the saved best (get_candidate base=saved_best), try holding the first call's result in a temp declared after the increment, i.e. write `temp_s2_2 += 1; temp_s7 = ...` only if equivalent; otherwise leave it.",
+  "by": "claude-haiku-8",
+  "created_at": 1795948340.3924139,
+  "score_before": 190,
+  "score_after": 190
+ },
+ {
+  "function": "func_800477F8",
+  "text": "Best 105 (99.2%). Sawed 190\u2192170 by writing the two header 1-byte reads and the loop byte read as `func_80047724(p++, 1)` (increment inside the argument expression, scheduled just before the `jal`), and 170\u2192105 by splitting `p += 6 + prod*2` into `p += 6; p += prod*2;` (fixes `addiu/sll/addu` order). Remaining 2 rows, unchanged across many source variants: target has `addu $s2,$a0,$zero` (missing in ours) and `addiu $s2,$s2,1` where ours emits `addiu $s2,$a0,1`. Tried with no effect: s32 vs u8* vs void* for arg0, s32 vs u8* for the cursor p, explicit `(u8*)p++` casts, an `old = p; p++; func(old,1)` local, compiler flags (-O2 worse, gcc-2.7.2-kmc worse), try_local_repairs (no improvement). Previous agents independently hit the same 2-row wall (see notes). m2c draft's prologue (`temp_s2 = arg0 + 1;` computed before `func(arg0,1)`) and `var_a0 = p; p++; func(var_a0,1)` loop form are the closest untested structural leads.\npost-increment argument expressions; s32/u8*/void* parameter and cursor types; `old = p; p++; func(old,1)` local; split compound increment; compiler flag/compiler experiments; local repairs\n190\u2192170\u2192105; remaining target-only `addu $s2,$a0,$zero` + `addiu $s2,$s2,1` never produced",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795950442.641909,
+  "score_before": 190,
+  "score_after": 105,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0439d358848ad1e21692a5b0f67627ad3478ffd56603a01c4d31a0883e90066f"
  }
 ]
