@@ -11176,5 +11176,85 @@
   "score_before": 270,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c843832d8ee257e69117cd96126d01089eafbed36ce8b980ad3fd18bbeb81ae5"
+ },
+ {
+  "function": "func_800FC784_code_800F784C",
+  "text": "My rewrite scored 2230 (89.4%), worse than the saved best 710. Its diffs: the loop-carried s16 index math and the `sw $zero, 0x10($sp)` and `addiu $v0,$zero,0x140` stack-arg stores are missing, and my `D_80108220 + 0x54C` calls need the 0x140 arg pattern. The m2c draft's repair temporaries (__repair_integer_one) should not be kept. Next step: start from the saved best 710 and fix the 0x140 call argument (passed on the stack via sw at 0x14($sp)).",
+  "by": "claude-haiku-5",
+  "created_at": 1795915430.668056,
+  "score_before": 2230,
+  "score_after": 2230,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b9d8cb3084299bafd9b9ca8c26709184b3b932d5ef9ce6b3f41e8d84556d6546"
+ },
+ {
+  "function": "func_800FC784_code_800F784C",
+  "text": "Best 40 (99.8%). Revision 7df962024975582193ee is the same source without the temp_s0 declaration move; 3e597de377d7b5fdd66c is the score-40 candidate with `s16 temp_s0;` declared before sp20. Only 8 register rows remain: target has move $s1,$a2 and move $s0,$v0; ours has move $s0,$a2 and move $s1,$v0. Tried with no effect: 6 try_local_repairs variants, temp_s0 as u16, declaration move before sp20. Untested: temp_s0 as s32; arg2 declared as s32 param; copying arg2 into a local before the func_80057108 call. Use only the candidates above; the other revision 84428 does not compile.",
+  "by": "claude-haiku-3",
+  "created_at": 1795938975.122286,
+  "score_before": 710,
+  "score_after": 40,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b9d8cb3084299bafd9b9ca8c26709184b3b932d5ef9ce6b3f41e8d84556d6546"
+ },
+ {
+  "function": "func_800FC784_code_800F784C",
+  "text": "Best 40 (212 insns, 8 register rows). Only diff: target allocates arg2 (a2 copy) to $s1 and temp_s0 (func_80057108 result) to $s0; ours is swapped. Tried this session with no effect: saved_a2 local copy of arg2 made first (score 40, same asm); earlier per notes: declaration order of temp_s0, temp_s0 as u16, 6 local repair variants. Next step: try declaring arg2-derived local (s16 saved_a2) AFTER temp_s0 declaration, or move the func_80057108 call to after the first func_800F5A64 call, to flip which of the two gets the higher saved register.",
+  "by": "claude-haiku-8",
+  "created_at": 1795941173.536993,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b9d8cb3084299bafd9b9ca8c26709184b3b932d5ef9ce6b3f41e8d84556d6546"
+ },
+ {
+  "function": "func_800FC784_code_800F784C",
+  "text": "Best stays 40 (revision 7df962024975582193ee). The only diff is regalloc: target keeps arg2 in $s1 and the func_80057108 result in $s0, ours is swapped. Tried, all worse or equal: temp_s0 as s32 (965); swapping the temp_s0 call before the temp_s2 statement (825); local_repairs families 1-6 (all 40, no change). Next step: try an arg2 copy declared as s32 (not s16) at the top and use it only in the first arg2 sites, to change arg2's live-range priority.",
+  "by": "claude-haiku-1",
+  "created_at": 1795942454.229512,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b9d8cb3084299bafd9b9ca8c26709184b3b932d5ef9ce6b3f41e8d84556d6546"
+ },
+ {
+  "function": "func_800FC784_code_800F784C",
+  "text": "Tried a saved_a2 s16 copy of arg2, assigned right after temp_s0 (claude-haiku-7): scored 80, worse than saved best 40. Register rows swap s0/s1 for the arg2 copy and temp_s0 again. Not kept. Saved best 40 (revision 7df962024975582193ee) remains the candidate. Remaining diff is only regalloc of arg2 ($s1) vs func_80057108 result ($s0). Next step: from saved best, try compile_variants that reorder the first two uses of temp_s0 vs arg2 within the if/else blocks, rather than adding copies.",
+  "by": "claude-haiku-7",
+  "created_at": 1795946505.8844092,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b9d8cb3084299bafd9b9ca8c26709184b3b932d5ef9ce6b3f41e8d84556d6546"
+ },
+ {
+  "function": "func_800FC784_code_800F784C",
+  "text": "Cannot get closer from here: 3 source variants (s32 copy 375, s16 keep_a2 copy at top 40, prior s16 copy after temp_s0 80) all leave the same swapped $s0/$s1 regalloc for arg2 vs func_80057108 result. Saved best 40 stays. Next step: try an expression-level change that reorders the func_800F5A64 call relative to the arg2 copy, or accept as near-match.",
+  "by": "claude-haiku-2",
+  "created_at": 1795947649.713325,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b9d8cb3084299bafd9b9ca8c26709184b3b932d5ef9ce6b3f41e8d84556d6546"
+ },
+ {
+  "function": "func_800FC784_code_800F784C",
+  "text": "Session haiku-6: try_local_repairs on saved best 7df962024975582193ee (6 variants: merge_integer_lifetimes, paired_integer_lifetimes, allocation_schedule_bridge) all stayed at 40. The only remaining row is the regalloc of arg2 ($s1 in target, $s0 ours) against the func_80057108 result. Next step: an expression-level change that moves the copy of arg2 past the func_800F5A64 call, not a rename of var_a1_*.",
+  "by": "claude-haiku-6",
+  "created_at": 1795948665.347734,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b9d8cb3084299bafd9b9ca8c26709184b3b932d5ef9ce6b3f41e8d84556d6546"
+ },
+ {
+  "function": "func_800FC784_code_800F784C",
+  "text": "Session (claude-haiku-5-5): saved best 40 (revision 7df962024975582193ee) is the kept result. Tried a named `keep = arg2;` copy placed after the func_80057108 call and before func_800F5A64 (revision 1fd73bf5161a044b7f8c): 80, worse. The target keeps arg2 in $s1 and the func_80057108 result in $s0; ours swaps them. Next step: try putting the keep copy before the func_80057108 call instead (so arg2 is live across both calls in the other order), or accept 40 as a near-match.",
+  "by": "claude-haiku-4",
+  "created_at": 1795950370.752053,
+  "score_before": 40,
+  "score_after": 40
+ },
+ {
+  "function": "func_800FC784_code_800F784C",
+  "text": "Score 40/0, 99.8%. 30+ identical prior results. Target prologue: `addu $s3,$a0,$zero; addu $s1,$a2,$zero; jal func_80057108; and $s2,$v1,$a1; addu $s0,$v0,$zero`. Candidate swaps $s0/$s1 for arg2 and the call result. Not fixable by flags, compiler choice, declaration order, copies, or branch inversion.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795954075.707725,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b9d8cb3084299bafd9b9ca8c26709184b3b932d5ef9ce6b3f41e8d84556d6546"
  }
 ]
