@@ -23,6 +23,7 @@ void func_8003FF48(void *arg0, s32 arg1)
   s32 temp_a0_2;
   s32 temp_a0_3;
   s32 temp_lo;
+  s32 temp_lo_2;
   s32 temp_s2;
   s32 temp_s3;
   s32 temp_v0;
@@ -65,32 +66,18 @@ void func_8003FF48(void *arg0, s32 arg1)
             temp_v0 = func_80049630(temp_s3, temp_s2);
           }
           while (0);
+          var_v0 = func_80049530(temp_v0);
           temp_a0_2 = var_s1 * 0x270;
-          do
-          {
-            do
-            {
-              do
-              {
-                var_v1 = temp_a0_1 * inline_fn(func_80049530(temp_v0), 8);
-              }
-              while (0);
-            }
-            while (0);
-          }
-          while (0);
-          if (var_v1 < 0)
-          {
-            var_v1 += 0xFFF;
-          }
-          *((u16 *) (D_802081E4 + temp_a0_2)) = (*((u16 *) (D_802081E4 + temp_a0_2))) - (var_v1 >> 0xC);
+          temp_lo = var_s1 * 0x270;
+          var_v1 = temp_a0_1 * inline_fn(var_v0, 8);
+          if (var_v1 < 0) { var_v1 += 0xFFF; }
+          *((u16 *) (D_802081E4 + temp_a0_2)) = (*((u16 *) (D_802081E4 + temp_lo))) - (var_v1 >> 0xC);
+          var_v0 = func_800494A0(temp_v0);
           temp_a0_3 = var_s1 * 0x270;
-          var_v0_2 = temp_a0_1 * (func_800494A0(temp_v0) * 8);
-          if (var_v0_2 < 0)
-          {
-            var_v0_2 += 0xFFF;
-          }
-          *((u16 *) (D_802081E6 + temp_a0_3)) = (*((u16 *) (D_802081E6 + temp_a0_3))) - ((var_v0_2 >> 2) >> 10);
+          temp_lo_2 = var_s1 * 0x270;
+          var_v0_2 = temp_a0_1 * inline_fn(var_v0, 8);
+          if (var_v0_2 < 0) { var_v0_2 += 0xFFF; }
+          *((u16 *) (D_802081E6 + temp_a0_3)) = (*((u16 *) (D_802081E6 + temp_lo_2))) - ((var_v0_2 >> 2) >> 10);
           goto block_16;
         }
       }
@@ -104,4 +91,3 @@ void func_8003FF48(void *arg0, s32 arg1)
     while (var_s1 < D_80093274);
   }
 }
-
