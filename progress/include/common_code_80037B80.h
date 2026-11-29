@@ -25,3 +25,5 @@ typedef int s32_bool;
 s32 func_80030AC0(s16, s32);
 
 typedef struct { s32 f[8]; } CopyStruct32x8;
+typedef struct { u16 unk0; u16 unk2; } TextBounds;
+extern TextBounds D_800CDC20;
