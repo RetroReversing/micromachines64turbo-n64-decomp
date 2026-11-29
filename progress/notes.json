@@ -4840,14 +4840,6 @@
   "score_after": 10635
  },
  {
-  "function": "func_80090CA0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 4254 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (another optimisation level of its compiler), the saved C scores 9723 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-4294968588-lane-0",
-  "created_at": 1795853136.188363,
-  "score_before": 9723,
-  "score_after": 4254
- },
- {
   "function": "func_80091804",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 8259 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (another optimisation level of its compiler), the saved C scores 13214 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-4294968598-lane-0",
@@ -10124,5 +10116,48 @@
   "score_before": 7467,
   "score_after": 7467,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e732baaaf38abf2298a0e40999a7bf7a0a9164fea7cfd6ba2e1e64c497bf08f1"
+ },
+ {
+  "function": "func_80090CA0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 4254 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (another optimisation level of its compiler), the saved C scores 9723 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-4294968588-lane-0",
+  "created_at": 1795853136.188363,
+  "score_before": 9723,
+  "score_after": 4254
+ },
+ {
+  "function": "func_80090CA0",
+  "text": "No match. Two measured results this session. (1) Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g the m2c-style scalar-local draft scores 3994; the mismatch is stack/regalloc (target keeps arg0 in $v0 and uses immediate field offsets, while the draft reloads arg0 from its frame). Not a match, and the O0 profile is only a probe. (2) Under the function's own profile (-O1), a `char *p = arg0` rewrite with `s32 sp20[12]` scores 10065, worse than the saved best 8238. Its first diff is the frame: target saves $fp at 0x50($sp) and spills a0/a1/a2 to 0x58/0x5c/0x60($fp), while the candidate uses $s0-$s2 and stores the args at 0x48-0x4c. The target also reloads arg0 from 0x58($fp) for every field, so arg0 is a stack-resident pointer, not a copy in a saved register. Next step: restart from the saved best (8238), keep the original `arg0` (void *) parameter with no p local, and first match the frame layout (fp-based, 0x58 frame); only then adjust the sp20 array and the D_800CD19x stores.",
+  "by": "claude-haiku-6",
+  "created_at": 1795913672.2613602,
+  "score_before": 10065,
+  "score_after": 10065,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:6ba42194c631b77cbf4bea2e036856183bb0390ba4f80516d6a7c494e2f45411"
+ },
+ {
+  "function": "func_80090CA0",
+  "text": "Not matched (low-effort pass). Clean rewrite (rev b3baa6bcb3e6d6590d94) scores 12988; saved best 8238 stands. Target frame is 0x58 with $fp (addiu $sp,-0x58; move $fp,$sp), and all incoming args (arg0/arg1/arg2) are spilled to $fp+0x58/0x5c/0x60, so the function has address-taken locals and the compiler keeps a frame pointer. My rewrite has a 0x30 frame with no $fp, which is the first mismatch. Next step: force the $fp frame by taking the address of a local array (&sp20 is passed to func_8008FB10, so a local s32 sp20[N] with a larger N is needed), then re-check row 0 before changing the loop. The for-loop with sp4C*4 stores is probably right but untested.\nClean rewrite with a 2-element sp20 array and separate scalar locals (rev b3baa6bcb3e6d6590d94, score 12988).\nFrame is 0x30 without $fp; first mismatch is the prologue, so the register and loop diffs are unreachable until the frame matches.",
+  "by": "claude-haiku-4",
+  "created_at": 1795930944.639189,
+  "score_before": 8213,
+  "score_after": 8213
+ },
+ {
+  "function": "func_80090CA0",
+  "text": "Not matched. Saved best 8238 stands (candidate 013deb420fe4dfb1bf4e). A plain rewrite with scalar locals (revision 0989f149ed0239731a15) scores 13223: its frame is 0x30 with $s-register saves, but the target is 0x58 with $fp, and all three incoming args are spilled to $fp+0x58/0x5c/0x60 (they are address-taken or the frame needs them). The target also has `lw $v1,4($v0)` then stores into 0x20/0x24 of the frame before the first call, so the local block must be an address-taken struct/array, not scalars. Next step: model the locals as one `s32 loc[N]` block whose address is passed to func_8008FB10 (the sp20 base), with arg0/arg1/arg2 kept live across calls, and check frame size first with try_compiler under gcc-2.7.2-kmc -O0 -g (that profile gave 3994 on the saved C, the closest lead).",
+  "by": "claude-haiku-8",
+  "created_at": 1795932509.126942,
+  "score_before": 11708,
+  "score_after": 11708,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6ba42194c631b77cbf4bea2e036856183bb0390ba4f80516d6a7c494e2f45411"
+ },
+ {
+  "function": "func_80090CA0",
+  "text": "Not matched; saved best 8635 stands. Best this session: revision 632c4a80058ca547f63b, score 9157. It adds `pa0 = &arg0;` and `*(s32 *)&arg1 = arg1;` to force the args into memory. Rewrites without this scored 12533 (plain) and 9342 (pa0 only). Changing sp20 to s32[4] had no effect. Remaining diff: target frame is 0x58 with $fp (addiu $sp,-0x58; move $fp,$sp); candidates use a 0x38 frame with no $fp. Also the target reloads args from 0x58/0x5c/0x60($fp) before each call, and it computes the float args through cvt.s.w into $f12/$f14 with mfc1 into $a2. Next step: find what makes GCC 2.7.2 -O1 choose frame_pointer_needed here (e.g. an address-taken local array of larger size, or a call with varargs-like shape). Test a struct sp20 with address-taken args, not the array form.\naddress-taken args (pa0 = &arg0; *(s32*)&arg1 = arg1;) and sp20[3] vs [4]\nscore 9157 (saved best 8635); frame still 0x38 without $fp",
+  "by": "claude-haiku-5",
+  "created_at": 1795933576.299665,
+  "score_before": 11708,
+  "score_after": 9157,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6ba42194c631b77cbf4bea2e036856183bb0390ba4f80516d6a7c494e2f45411"
  }
 ]
