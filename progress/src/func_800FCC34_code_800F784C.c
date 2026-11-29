@@ -15,10 +15,6 @@ extern u8 D_8009329A;
 extern void *D_80096A0C;
 extern void *D_80108220;
 extern u8 D_8010824C;
-inline static int inline_fn(int arg0)
-{
-  return arg0;
-}
 
 void func_800FCC34_code_800F784C(s32 arg0, s16 arg1)
 {
@@ -28,7 +24,6 @@ void func_800FCC34_code_800F784C(s32 arg0, s16 arg1)
   s32 var_a0;
   s32 temp_v1;
   u8 var_v1;
-  s32 temp;
   var_v1 = 0;
   if (((D_80093297 != 0) || (D_80093296 != 0)) || (D_8009329A != 0))
   {
@@ -74,35 +69,18 @@ void func_800FCC34_code_800F784C(s32 arg0, s16 arg1)
   if (func_800F844C_code_800F784C(0) & 0xFF)
   {
     temp_v1 = *((u8 *) (((s8 *) D_80096A0C) + 0x70));
-    if (temp_v1 == 3)
-    {
+    switch (temp_v1) {
+    case 3:
+    case 0xB:
       func_800F784C_code_800F784C(0xB, 1, 1);
-    }
-    else
-    {
-      temp = (s32) temp_v1;
-      if (inline_fn(temp >= 4))
-      {
-        if (temp_v1 == 0xB)
-        {
-          func_800F784C_code_800F784C(0xB, 1, 1);
-          return;
-        }
-      }
-      else
-      {
-        if (temp_v1 != 2)
-        {
-          return;
-        }
-        if (func_800F5A64_code_800F4F08(&sp18) & 0xFF)
-        {
-          func_800F7B2C_code_800F784C();
-          return;
-        }
+      break;
+    case 2:
+      if (func_800F5A64_code_800F4F08(&sp18) & 0xFF) {
+        func_800F7B2C_code_800F784C();
+      } else {
         func_800F7BAC_code_800F784C();
       }
+      break;
     }
   }
 }
-

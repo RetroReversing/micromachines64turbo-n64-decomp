@@ -11908,5 +11908,86 @@
   "score_before": 2335,
   "score_after": 1930,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9505a3f45d020d8cb019f14c8e98d13228d3cc12e2c3f39e304ad222380d114f"
+ },
+ {
+  "function": "func_800FCC34_code_800F784C",
+  "text": "Best current candidate: revision 4a0d9bba312d22e07604, score 660 (96.0%); saved best 630. The `u8 m` -> `s32 m` change for the byte at D_80096A0C+0x70 helped (965 -> 660) by giving the signed slti. The remaining diff is the m-dispatch branch shape: the target does `slti m,4; beqz` to the m>=4 path, then `beq m,v0` (v0=2 or 3) and a `j` to the common tail. Tried reversing the order (`if (m>=4) ... else if (m==3)`): 1290, worse. Left the flag-setting prefix alone (D_80093297/96/9A -> D_8010824C matches). Not yet tried: an `if (m == 2)` nested form, which I didn't get to because the candidate reverted. Next step: from 4a0d9bba312d22e07604, try the m==2 nesting, then restore saved_best (630) if that does not improve.",
+  "by": "claude-haiku-6",
+  "created_at": 1795914613.5576708,
+  "score_before": 965,
+  "score_after": 660,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
+ },
+ {
+  "function": "func_800FCC34_code_800F784C",
+  "text": "claude-haiku-2: Not matched. Rechecked the inherited candidate at 660 (revision 87db539e12c0); saved best is 630. Tried one restructure of the m dispatch, `if (temp_v1 == 3) ... if (temp < 4) { if (temp_v1 == 2) ... } else if (temp_v1 == 0xB) ...`. It scored 1040, worse, with extra j/nop and the beq target moved. Discarded. Remaining mismatch is the branch shape after the temp_v1==3 test. The target uses beqz on slti(temp,4) to a >=4 path, then beq against 2 or 3 with a shared j to the epilogue. Next step: restore saved_best 630 and try a single early `return` after the 0xB call, so the >=4 path falls through to the same epilogue as the 2-path.",
+  "by": "claude-haiku-2",
+  "created_at": 1795933590.290426,
+  "score_before": 630,
+  "score_after": 630,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
+ },
+ {
+  "function": "func_800FCC34_code_800F784C",
+  "text": "Not matched. Tried a shared-tail layout for the m dispatch: `if (m==3) goto call_b;` then `temp<4` block with `if (m==2)` and `return`, then `if (m!=0xB) return; call_b: func_800F784C(0xB,1,1);`. Scored 1040 (worse than saved 630). The target's `beq m,v0` jumps forward to the shared 0xB call block placed after the `m!=0xB` test, but GCC placed the join differently (beq 0x26c vs 0x240). Also tested earlier: `if (m==3)` as outer test scored 1040. Saved best 630 (revision 4a0d9bba312d is 660 with s32 m). Next step: start from saved best, keep `s32 m` (not u8) for the slti, and try making the m==3 and m==0xB calls a single if (m==3 || m==0xB) with the m<4 block as the else arm, to see whether GCC emits the shared call block before the return.",
+  "by": "claude-haiku-7",
+  "created_at": 1795938145.625195,
+  "score_before": 630,
+  "score_after": 630,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
+ },
+ {
+  "function": "func_800FCC34_code_800F784C",
+  "text": "Claude-haiku-8: re-checked the saved candidate (revision 87db539e12c0, score 660; saved best 630 still stands). No new variant tried beyond the inherited one. The remaining diff is the branch shape at `if (temp >= 4)` (target `beqz $v0` to the else block, ours `bnez`) and the `temp_v1 != 2` branch (target `beq $v1,$v0` forward to a shared tail, ours `bne` with a nop). Previous attempts (shared-tail goto, if(temp<4) swap) scored 1040. Next step: start from the saved best 630 source, not 660, and try only the `temp_v1 != 2` test as `if (temp_v1 == 2) { ... } return;` with the 0xB call kept in the >=4 arm, one compile.",
+  "by": "claude-haiku-8",
+  "created_at": 1795939967.680943,
+  "score_before": 630,
+  "score_after": 630,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
+ },
+ {
+  "function": "func_800FCC34_code_800F784C",
+  "text": "Claude-haiku-5-5: restored saved_best (rev 74b81d2cde56, score 630). Tried the handoff's shared-tail idea: `if (temp_v1==3) goto call_b;` with the `temp<4` block ending in returns and `if (temp_v1 != 0xB) return; call_b: func_800F784C(0xB,1,1);`. Scored 1040 (rev b79ad5e9c080). The target keeps `beq $v1,$v0,0x240` forward to a shared tail; ours is `bne` to 0x27c, so the join is still laid out wrongly. Same result as the earlier shared-tail attempts, so this pattern is exhausted.\nNext step: stay with saved_best 630 and only try register or temporary-lifetime changes (try_local_repairs), not further branch restructuring.\nshared-tail layout for temp_v1==3 / temp_v1==0xB call\n1040 (worse than saved 630); branch target still mismatched",
+  "by": "claude-haiku-4",
+  "created_at": 1795946523.98249,
+  "score_before": 630,
+  "score_after": 630,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
+ },
+ {
+  "function": "func_800FCC34_code_800F784C",
+  "text": "Claude-haiku-5-5: restored saved_best (rev 74b81d2cde56, 630). Tried a nested else-if rewrite (`if ==3 / else if (temp<4) {if ==2 ...} else if ==0xB`) at rev 9b6221ba75c5: scored 1040, no change. Target lays out the `==3` call-B block out of line (`beq v1,3 -> E74`, shared with the 0xB case via fallthrough from the `temp>=4` arm), and the `==2` case behind `beq v1,2 -> E8C` followed by `j end`. Our compiles always emit `bne` for the ==3 test with the body inline. Next step: try a source where the ==3 and 0xB cases share one `callB:` label reached by goto, and the temp<4 arm ends with `if (temp_v1 != 2) return;` (this variant was already tried by an earlier agent at 1040, so change the shape of the 2-case block, e.g. wrap it in `if (temp_v1 == 2) { ... } else return;`).",
+  "by": "claude-haiku-5",
+  "created_at": 1795947782.891071,
+  "score_before": 630,
+  "score_after": 630,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
+ },
+ {
+  "function": "func_800FCC34_code_800F784C",
+  "text": "Session haiku-1: restored saved best (630, rev 74b81d2cde56). Tried swapping the temp>=4 test to `if (temp < 4)` with arms exchanged (no inline_fn), rev cfe49e11e3ca: scored 1040, worse. Target branches `beq v1,3 -> call_B` at row 133 and `beqz` on slti(temp<4) at row 135, then shares the call_B tail with the 0xB case via `j`. Ours emits `bne v1,0xB` with its own copy of the call. Unresolved: the 630 layout vs the target's shared-tail layout; the goto-based shared tail also scored 1040. Next step: try_local_repairs on the 630 candidate for register/temp lifetime of temp_v1 (the target keeps the `0xB` constant in v0 for both calls), not further branch restructuring.",
+  "by": "claude-haiku-1",
+  "created_at": 1795949019.8392031,
+  "score_before": 630,
+  "score_after": 630,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
+ },
+ {
+  "function": "func_800FCC34_code_800F784C",
+  "text": "Session haiku-5-5 (2nd agent this session): restored saved best (rev 74b81d2cde56, score 630). try_local_repairs families=[\"branch_orientation\"] returned one variant (moving the `temp_v1==3` arm to the end via `if (temp_v1 != 3)` ... `else { call_B }`): score 1320, worse. Target's first mismatch is row 135 (`beqz` on slti(temp<4)), target shares the call_B tail via a `j`; the 0xB call is not duplicated in target. Earlier agents' shared-tail (goto) attempt scored 1040. Next step: the branch structure seems exhausted at this layout; try a compile_variants batch of the `temp>=4` test as `if (temp < 4)` with the 0xB call hoisted into a shared tail written with `goto`-free duplicated-return form, or stop and leave as 630.",
+  "by": "claude-haiku-3",
+  "created_at": 1795950467.5358222,
+  "score_before": 630,
+  "score_after": 630,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
+ },
+ {
+  "function": "func_800FCC34_code_800F784C",
+  "text": "Matched with a plain switch on the u8 temp: `switch (temp_v1) { case 3: case 0xB: func_800F784C_code_800F784C(0xB,1,1); break; case 2: ...; break; }`. Do not revert to the old if/else + goto shared-tail variants (630/1040/1320); they never produce the target's beq/slti/bne decision tree with one shared call site.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795968744.468632,
+  "score_before": 630,
+  "score_after": 0,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
  }
 ]
