@@ -22,18 +22,16 @@ s32 func_800D82B4();
 s32 func_800E78E8();
 extern char D_800958D0[];
 extern char D_800BFE40[];
-static inline short __repair_store_halfword(int x){x=(unsigned int)x<<16;x=(int)x>>16;return x;}
 
 
 void func_800D8548(void *arg0) {
     s16 sp10[3];
-    s32 sp18[2];
-    s32 sp28;
+    s32 sp18[6];
     s32 temp_v0_2;
+    s32 temp_v0_2s;
     s32 var_v0;
     s32 var_v0_3;
     s32 temp_s1;
-    s32 var_v0_2;
     u32 temp_v0;
     void *temp_a0;
     int temp2;
@@ -46,32 +44,32 @@ void func_800D8548(void *arg0) {
     sp10[2] = 0;
     func_8004AD48(arg0 + 0x58);
     func_8004AD9C(D_800958D0);
-    func_8004ADC0(sp10, sp18, &sp28);
+    func_8004ADC0(sp10, sp18, &sp18[4]);
     do { temp_v0_2 = (u16) (*(s16 *)((s8 *)arg0 + 0x78)) + 0x40; } while (0);
-    (*(s16 *)((s8 *)arg0 + 0x78)) = temp_v0_2;
-    if (temp_v0_2 >= 0x1001) {
-        do { var_v0 = temp_v0_2; } while (0);
-        if (temp_v0_2 < 0) {
-            temp2 = temp_v0_2 + 0xFFF;
-            var_v0 = temp2;
-        }
-        (*(s16 *)((s8 *)arg0 + 0x78)) = (s16) (temp_v0_2 - ((var_v0 >> 0xC) << 0xC));
+    (*(volatile s16 *)((s8 *)arg0 + 0x78)) = temp_v0_2;
+    temp_v0_2s = (s16) temp_v0_2;
+    if (temp_v0_2s < 0x1001) {
+        goto block_2;
     }
+    var_v0 = temp_v0_2s;
+    if (temp_v0_2s < 0) {
+        var_v0 = temp_v0_2s + 0xFFF;
+    }
+    (*(s16 *)((s8 *)arg0 + 0x78)) = (s16) (temp_v0_2s - ((var_v0 >> 0xC) << 0xC));
+block_2:
     if ((s16) temp_s1 >= 0x41) {
-        if ((s16) temp_s1 < 0x61) {
-            (*(u16 *)((s8 *)arg0 + 0x52)) = 0U;
-            var_v0_2 = (*(u16 *)((s8 *)arg0 + 0x50)) + 0x14;
-            goto block_12;
-        }
-        temp_a0 = (*(s32 **)((s8 *)arg0 + 0x4C));
-        (*(u16 *)((s8 *)temp_a0 + 4)) += (*(u16 *)((s8 *)arg0 + 0x54));
-        if ((s16) temp_s1 >= 0x71) {
-            (*(u16 *)((s8 *)arg0 + 0x52)) += ((s16) (*(u16 *)((s8 *)arg0 + 0x54)) / 2);
-            var_v0_2 = (*(u16 *)((s8 *)arg0 + 0x50)) - 0x28;
-block_12:
-            (*(u16 *)((s8 *)arg0 + 0x50)) = __repair_store_halfword(var_v0_2);
+        if ((s16) temp_s1 >= 0x61) {
+            temp_a0 = (*(s32 **)((s8 *)arg0 + 0x4C));
+            (*(u16 *)((s8 *)temp_a0 + 4)) += (*(u16 *)((s8 *)arg0 + 0x54));
+            if ((s16) temp_s1 >= 0x71) {
+                (*(u16 *)((s8 *)arg0 + 0x52)) += ((s16) (*(u16 *)((s8 *)arg0 + 0x54)) / 2);
+                (*(u16 *)((s8 *)arg0 + 0x50)) -= 0x28;
+            } else {
+                (*(u16 *)((s8 *)arg0 + 0x52)) -= ((s16) (*(u16 *)((s8 *)arg0 + 0x54)) / 2);
+            }
         } else {
-            (*(u16 *)((s8 *)arg0 + 0x52)) -= ((s16) (*(u16 *)((s8 *)arg0 + 0x54)) / 2);
+            (*(u16 *)((s8 *)arg0 + 0x52)) = 0U;
+            (*(u16 *)((s8 *)arg0 + 0x50)) += 0x14;
         }
         (*(s32 *)((s8 *)arg0 + 0)) = (s32) ((*(s16 *)((s8 *)arg0 + 0x30)) + (*(s32 *)((s8 *)arg0 + 0)));
         (*(s32 *)((s8 *)arg0 + 4)) = (s32) ((*(s16 *)((s8 *)arg0 + 0x32)) + (*(s32 *)((s8 *)arg0 + 4)));
