@@ -10465,5 +10465,31 @@
   "score_before": 1,
   "score_after": 1,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:37bc6803651dfd6a09f9b4e896101255585c4c7576532df61da714a5fd5c054a"
+ },
+ {
+  "function": "func_80038314",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not worked; no compile was run. The m2c draft uses many unnamed globals (D_800B2620 table with 0x18 stride, D_800B25D0/25D1 bitmasks, D_800B2680/2682/2683 flags) and a 4-iteration loop over var_s1. Next step: write a struct for the 0x18 table entries (fields at 0, 4, 8, 0xC, 0x10, 0x14), then compile the loop skeleton before tuning registers.",
+  "by": "claude-haiku-5",
+  "created_at": 1795913743.498494,
+  "score_before": 380,
+  "score_after": 380
+ },
+ {
+  "function": "func_80038314",
+  "text": "Haiku-6: my skeleton (loop only, 12422) is a stub and is not a usable base; the saved best 380 stays (recover with get_candidate(base=\"saved_best\")). The target is 173 insns, needs a 0x30 frame with s1..s5 saved, and calls func_8002C52C/func_8002C53C at the top. Next step: redraft from the target assembly, not from the m2c draft. Declare the globals (D_800B2620 0x18-stride table, D_800B2634, D_800B25D0/25D1 bitmasks, D_800B2680/2682/2683, D_80093B90) and write the per-channel body for var_s1 = 0..3 with the state-machine branches (`goto block_33` join) in full before tuning registers.",
+  "by": "claude-haiku-6",
+  "created_at": 1795933039.606164,
+  "score_before": 380,
+  "score_after": 380,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3b136a99a26267eb6ecda39564ed94f55ef0549bedaa85ccd32e479adc495027"
+ },
+ {
+  "function": "func_80038314",
+  "text": "No match. Saved best stays 380 (m2c draft, revision 367e6d4d2b17b5d0ca0f). Best rewrite scored 1035 (revision b116d22b631d3598c988), worse than 380. Asm structure is confirmed: early return on D_800B2682 with D_800B2683 flag; 4-iteration loop with bit=1<<s1 recomputed at the loop tail; entry = s4 + s1*4 with lhu&4 and lbu+2 &1 checks; else-branch clears D_800B25D1 bit; bit-clear path writes D_800B2620[s1*0x18] and D_800B2634 via lui/at; the w0!=0 path uses a lui/addiu pointer and handles counters at 0x0/0x4/0x8/0xC/0x10. Remaining diff is register allocation: target keeps the flag in $s3 and constant 1 in $s2 (ours swaps them); $s5 holds the C53C mask and $s4 the C52C pointer. Declaration reordering and the local-repair families (signedness, declaration_order, guard_shape) did not change the score. Next step: start from saved_best and look for a source form that makes GCC keep 1 in $s2 and the flag in $s3, e.g. the flag assigned before the loop with no separate var_v0 temp.",
+  "by": "claude-haiku-8",
+  "created_at": 1795935899.135616,
+  "score_before": 380,
+  "score_after": 380,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3b136a99a26267eb6ecda39564ed94f55ef0549bedaa85ccd32e479adc495027"
  }
 ]

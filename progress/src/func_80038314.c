@@ -60,8 +60,8 @@ void func_80038314(void) {
         var_s3 = 1;
     }
     do { var_s1 = 0; } while (0);
-    var_v0 = 1 << 0;
     do {
+        var_v0 = 1 << var_s1;
         if ((temp_s5 & var_v0) && (temp_v1 = (var_s1 * 4) + temp_s4, ((M2C_FIELD(temp_v1, u16 *, 0) & 4) != 0)) && (M2C_FIELD(temp_v1, u8 *, 2) & 1)) {
             if (!(((s32) D_800B25D1 >> var_s1) & 1)) {
                 do { temp_v0_2 = var_s1 * 0x18; } while (0);
@@ -124,6 +124,5 @@ void func_80038314(void) {
 block_33:
             var_s1 += 1;
         }
-        var_v0 = 1 << var_s1;
     } while (var_s1 < 4);
 }
