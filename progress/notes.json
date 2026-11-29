@@ -9597,5 +9597,41 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:cf38c1583750a19bd6dde3aa71fe40a21e93d4dd6a3eb8a61fb6be12cafc0f15"
+ },
+ {
+  "function": "func_800D82B4",
+  "text": "Best: revision 6b3b37570254d49b4d6a, score 370 (96.9%), not matched. Remaining diffs are register-only: target keeps the lhu/addiu/sh counter in $v1 (mine $v0), and the modulo result `v` plus the `v-0x800`/`v-0x7E1` temps in $v1 (mine $a0). Tried and no gain: swapping the `v-0x800` test to `v<0x800` (680), splitting the `%` into its own statement, casting n to (u16) (all 370 or worse). Next step: from 6b3b..., try reordering the sp10/sp20 stores or declaring `v` as s16 so the temp lands in $v1.",
+  "by": "claude-haiku-7",
+  "created_at": 1795913472.716537,
+  "score_before": 685,
+  "score_after": 370,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:86c1a28ad9d6ab4a20be5b189bb8dc0d67f25f3c21b9a29cdda20abf77922f8b"
+ },
+ {
+  "function": "func_800D82B4",
+  "text": "Best score 140 (rev a5dfd57720b08e7061c9): `if (n > *(u16 *)(arg0 + 0x84))` fixed the lhu/sltu order (370 -> 140). Remaining diffs are in the modulo/division block: target loads `*(arg0+0x4C)` (lw $a0) after the `%` math; mine loads it before, and the addiu temp lands in $a0 instead of $v0. Tried, no gain or worse: local `a` for the +0x4 load (846); splitting `v` into two statements (140, no effect); restoring the original expression (140). Next step: try a `s32 t` temp for `func+0xFFF`, or a `(s32)` cast on the `%` operand to move the lw after the mult.",
+  "by": "claude-haiku-6",
+  "created_at": 1795922216.993938,
+  "score_before": 370,
+  "score_after": 140,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:86c1a28ad9d6ab4a20be5b189bb8dc0d67f25f3c21b9a29cdda20abf77922f8b"
+ },
+ {
+  "function": "func_800D82B4",
+  "text": "Best 80 (99.3%, rev 142e8867fd08aaf8e81f). Winning change: read the table entries and the `arg0+0x4C` pointer directly in s2/s1/s3 (`*(s16 *)(*(char **)(arg0 + 0x4C) + 0xA)`) instead of staging `a = *(char **)(arg0 + 0x4C)` first (140 -> 80). Remaining 16 diffs are register-only in the modulo block: target keeps the `+0xFFF` result in $v0 and the magic-multiply temp in $v1, and loads 0x4C again at the end into $v1. Tried, all no better: `w = f()+0xFFF` staged temp (90); local_repairs families compare_load_sign, address_taken_local, product_inline, last_shift_reuse, declaration_order, signedness (480, 192, 2100, 80, 80). Next step: keep rev 142e8867 and try a sign/ordering change on `v` alone (e.g. compute `v` as `(func_80049630 + 0xFFF) % 4095` into a `s16` temp then subtract) or a different use of w vs v.",
+  "by": "claude-haiku-2",
+  "created_at": 1795930700.528254,
+  "score_before": 140,
+  "score_after": 80,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:86c1a28ad9d6ab4a20be5b189bb8dc0d67f25f3c21b9a29cdda20abf77922f8b"
+ },
+ {
+  "function": "func_800D82B4",
+  "text": "Best 80 (99.3%, 121 insns both). Residual is a pure hard-register swap in the modulo block: target holds the `+0xFFF` dividend and the final remainder in $v0 and the magic 0x80080081 in $v1; ours holds them in $a0/$v0. All later rows follow from that (target lw $v1,0x4C vs ours $v0, subu $v1,$v0,$v1 vs subu $a0,$v1,$v0). No flag variant helps. Useful prior win retained: read the D tables and the arg0+0x4C pointer directly in each s2/s1/s3 expression; do not stage `a` into a local (that was 140). Also `if (n > *(u16 *)(arg0+0x84))` fixed lhu/sltu order (370 -> 140).\nSplit-expression statements (v=call; v+=0xFFF; v%=4095; v-=offset), fresh local r for the call result, moving v/w declarations to the top, declaration_order, allocation_schedule_bridge (sp10[0]=(s1*=4)), and search_flags (12 flag variants). All scored 80 with the identical 16-row $a0/$v0 swap.\nNo change to the instruction diff: target addiu $v0,$v0,0xFFF; lui/ori $v1 magic; ours addiu $a0,$v0,0xFFF; lui/ori $v0 magic. Greg pass shows pseudo 77 prefers a0 (10 refs, 16 live) and takes hard reg 4; higher-priority v0-preferring pseudos 78/156/159/162 occupy $v0.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795933561.615893,
+  "score_before": 80,
+  "score_after": 80,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:86c1a28ad9d6ab4a20be5b189bb8dc0d67f25f3c21b9a29cdda20abf77922f8b"
  }
 ]
