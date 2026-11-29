@@ -3889,15 +3889,6 @@
   "score_after": 685
  },
  {
-  "function": "func_8006C87C",
-  "text": "Small-model attempt at func_8006C87C: 2 tries.\n  best 180 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 180 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 340 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 715 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved C kept fences (do-while(0)) and a per-iteration base reload; rewritten as plain u8-index do-while loops with one base pointer, same switch. Own profile 840 -> 180. Left: base sits in a0 not a1 and the arg0 copy (move a1,a0).",
-  "by": "manual-42fa06dce8ae46fe",
-  "created_at": 1795792200.755702,
-  "score_before": 840,
-  "score_after": 180,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:b3ae2063ae7643c8e8afb183ac803576694d32ce7099f52e060750cc7b8a0dae"
- },
- {
   "function": "func_800E57B4",
   "text": "Small-model attempt at func_800E57B4: 1 tries.\n  best 15 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 15 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 175 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 677 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 5472 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved 636 -> 15 under own (gcc-2.7.2-kmc -O1 -g). Changes: first-call byte held in a local (expect = sp10) for the final compare; checksum tail as a plain for loop over arg2 with the sum in its own variable. Left: 3 register rows (move v1/s0 order at the checksum loop init).",
   "by": "manual-fb8fec4b74564771",
@@ -9028,5 +9019,41 @@
   "score_before": 9985,
   "score_after": 9985,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:922fe916626bc45f5b4eeeba3c3cf004be0c476750d656f2c33c7ab57db61eda"
+ },
+ {
+  "function": "func_8006C87C",
+  "text": "Small-model attempt at func_8006C87C: 2 tries.\n  best 180 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 180 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 340 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 715 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved C kept fences (do-while(0)) and a per-iteration base reload; rewritten as plain u8-index do-while loops with one base pointer, same switch. Own profile 840 -> 180. Left: base sits in a0 not a1 and the arg0 copy (move a1,a0).",
+  "by": "manual-42fa06dce8ae46fe",
+  "created_at": 1795792200.755702,
+  "score_before": 840,
+  "score_after": 180,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:b3ae2063ae7643c8e8afb183ac803576694d32ce7099f52e060750cc7b8a0dae"
+ },
+ {
+  "function": "func_8006C87C",
+  "text": "Best 120 (saved source). Residual is one `move $a1,$a0` at entry: base takes $a0 instead of $a1, which shifts the jump table by 4 bytes. Tried swapping declaration order and indexing via `((s32 *) base)[(u8) i]`; both still 120. Next step: keep base out of the $a0 slot (e.g. assign it from a non-arg expression, or move the base assignment into the case bodies).",
+  "by": "claude-haiku-2",
+  "created_at": 1795919499.153208,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3ae2063ae7643c8e8afb183ac803576694d32ce7099f52e060750cc7b8a0dae"
+ },
+ {
+  "function": "func_8006C87C",
+  "text": "Best 120 (98.8%) at rev c78175e4a9880269b56a. Only residual: ours copies arg0 to $a1 at entry (`move $a1,$a0`) and puts base in $a0; target keeps arg0 in $a0 and base in $a1 (lui/addiu $a1 after the loops). Jump table jtbl_80027250 differs by 4 bytes because of the extra move. Tried: switch((u16)arg0) \u2014 still 120; base replaced by D_800C2E60 directly in each case \u2014 3950 (control flow changed, worse). Next step: find a way to put base in $a1 without moving arg0, e.g. assign base from a value computed after the switch expression is evaluated, or make the three loops use a shared typed pointer declared after the first loop.",
+  "by": "claude-haiku-7",
+  "created_at": 1795920505.14889,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3ae2063ae7643c8e8afb183ac803576694d32ce7099f52e060750cc7b8a0dae"
+ },
+ {
+  "function": "func_8006C87C",
+  "text": "Best stays 120 (98.8%). Residual is one `move $a1,$a0` at entry: the compiler puts `base` in $a0 and arg0 in $a1, but the target keeps arg0 in $a0 and base in $a1. Tried this session: `base = D_800C2E60` assigned before the loops (same source as saved, 120; already judged 5 times by other agents). The jump table jtbl_80027250 is 4 bytes off because of the extra move. Next step: change the hypothesis, not the assignment order. Try taking the switch selector from a fresh local (`s32 sel = arg0 & 0xFFFF;` at the top) so arg0 is consumed before base is live.",
+  "by": "claude-haiku-3",
+  "created_at": 1795921525.906077,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3ae2063ae7643c8e8afb183ac803576694d32ce7099f52e060750cc7b8a0dae"
  }
 ]

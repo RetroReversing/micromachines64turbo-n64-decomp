@@ -56,34 +56,34 @@ void func_8006C87C(s32 arg0) {
         func_8006B03C();
         return;
     case 0xF:
-        func_8006B2F0(base);
+        func_8006B2F0();
         return;
     case 0x10:
-        func_8006B424(base);
+        func_8006B424();
         return;
     case 0x11:
-        func_8006B8B0(base);
+        func_8006B8B0();
         return;
     case 0x1F:
-        func_8006BE2C(base);
+        func_8006BE2C();
         return;
     case 0x20:
-        func_8006BB28(base);
+        func_8006BB28();
         return;
     case 0x21:
-        func_8006BF38(base);
+        func_8006BF38();
         return;
     case 0x22:
-        func_8006C15C(base);
+        func_8006C15C();
         return;
     case 0x23:
-        func_8006C348(base);
+        func_8006C348();
         return;
     case 0x25:
-        func_8006C668(base);
+        func_8006C668();
         return;
     case 0x4C:
-        func_8006C774(base);
+        func_8006C774();
         return;
     default:
         return;
