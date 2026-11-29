@@ -11389,5 +11389,32 @@
   "score_before": 310,
   "score_after": 60,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:52a940431890c7f8a8cad39bead1b00ccd6ec2014a3d2ad57fa0b875f7085aa4"
+ },
+ {
+  "function": "func_802424D8",
+  "text": "Best revision 7eab150f5c207c497998, score 3750 (91.4%, 445 vs 441 insns). Gains so far: (1) `unset_v0 = func_800EA908(var_a0_2)` with s32 return type (fixes frame 0x60->0x58 region and the a0 arg to func_800E6A18); (2) byte stores to D_800BBE8C+temp_s0 and D_800BC804/805/807 table written as s8 lvalues instead of M2C_UNK (sb not sw). Still differs: arg1 must live in $fp (target `addu $fp,$a1,$zero` then `andi $v0,$fp,0x80`; ours uses $a1 directly, first differing row 18); the loop address computations (`addiu $a1,$a0,-0x8d7` etc. \u2014 target forms the pointer from $a0 with the constant offsets, ours uses move $a1,$zero / sra forms); the prologue stores sp2F via sb at 0x2F and the 0x7F/1 stack args are already right. Next step: try making var_fp a separate s8 declared before sp2F with `var_fp = arg1` kept live across the first call (e.g. use it in an earlier expression), then re-measure row 18.",
+  "by": "claude-haiku-2",
+  "created_at": 1795916802.559345,
+  "score_before": 4765,
+  "score_after": 3750,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:163654a08879dcbc68b1154d72baf4d1596ead0545ea10a7021bde1cffda39fa"
+ },
+ {
+  "function": "func_802424D8",
+  "text": "Saved best rev 7eab150f5c207c497998 stays at 3750 (91.4%). Tried moving `var_fp = arg1;` after the first func_800579AC call (rev 804304dfef16fdf9bd00): worse, 5702. Frame now 0x50 instead of target 0x58 (target saves $ra at 0x54, $fp at 0x50, $s7..$s0 below), so the extra saved register count is the problem, not just the arg1 move. Next step: restore saved_best and get the 0x58 frame first (one more live callee-saved local across the calls, e.g. a second s32 used after the loops), before touching arg1 placement.",
+  "by": "claude-haiku-7",
+  "created_at": 1795952290.51548,
+  "score_before": 3750,
+  "score_after": 3750,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:163654a08879dcbc68b1154d72baf4d1596ead0545ea10a7021bde1cffda39fa"
+ },
+ {
+  "function": "func_802424D8",
+  "text": "Matched (score 0). Key: three loop counters merged into one s8 var_s1; byte-pointer casts for D_800BC428/460/498/508, D_800BBE70, D_800BC210; arg1/var_fp widened to s32 so the value lives in $fp; duplicate func_800EA908 call in both if arms to force a beqz; inline temp_a0 into the func_802248D4 call args to schedule the stack stores first.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795961611.3018749,
+  "score_before": 3750,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:163654a08879dcbc68b1154d72baf4d1596ead0545ea10a7021bde1cffda39fa"
  }
 ]
