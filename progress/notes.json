@@ -4840,14 +4840,6 @@
   "score_after": 10635
  },
  {
-  "function": "func_80091804",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 8259 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (another optimisation level of its compiler), the saved C scores 13214 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-4294968598-lane-0",
-  "created_at": 1795853251.831908,
-  "score_before": 13214,
-  "score_after": 8259
- },
- {
   "function": "func_800EBF98",
   "text": "Profile probe: this saved C scores 255 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (258 functions of this project were built with it), 295 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-4294968949-lane-0",
@@ -10194,5 +10186,49 @@
   "score_before": 9115,
   "score_after": 8970,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1b1a6c0869672244f97e9d5e3e18dcb95cb2bcb8cb05beb3eb5aab951851e088"
+ },
+ {
+  "function": "func_80091804",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 8259 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (another optimisation level of its compiler), the saved C scores 13214 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-4294968598-lane-0",
+  "created_at": 1795853251.831908,
+  "score_before": 13214,
+  "score_after": 8259
+ },
+ {
+  "function": "func_80091804",
+  "text": "Not matched. My -O1-style rewrite scores 14124 (saved best 9759). The target is clearly -O0 code: a $fp frame of 0x30 bytes, every argument and local spilled and reloaded from 0x10-0x34($fp), with the unit's -O1 flags producing a 0x18 frame instead. So the -O1 profile cannot match; the handoff's -O0 -g profile (draft score 8259) is the lead.\nStructure (from the assembly): if ((arg0&0xFF000000)==0xFF000000) {sp20=D_800CD22C; arg0=(arg0&0xFFFFFF)+0x140000;} else {if (D_800CCF8C&1) return NULL; sp20=D_800CD228;} sp1C=arg0+arg1; sp18=NULL; sp10=D_800CD1F0; while (sp10 && !(arg0 < (u32)sp10[3])) { if ((u32)(sp10[3]+D_800CD204) >= sp1C) return sp10; sp18=sp10; sp10=sp10[1]; } then take sp14=D_800CD1F4 (return D_800CD1F0 if NULL), unlink it, insert it after sp18 (or at the head), set key=arg0&~1, +8=2, fill the DMA descriptor at D_800CD1FC+idx*0x18 with D_800CD208++, and call osEPiStartDma(sp20, desc, 0).\nNext step: try_compiler(function, compiler=\"gcc-2.7.2-kmc\", flags=\"-G0 -mips3 -mgp32 -mfp32 -O0 -g\") with the handoff draft; then fix the first stack/frame differences only after that is exact or closer.",
+  "by": "claude-haiku-1",
+  "created_at": 1795913683.407468,
+  "score_before": 14124,
+  "score_after": 14124,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:a9de34cf9a5fbed1a0e168d3b90d103c91a60a2fa3e58d85e35c945568adbce0"
+ },
+ {
+  "function": "func_80091804",
+  "text": "Measured this session. Own profile (sn-n64-272-0001 -O1): 14124 (23.2%) for the clean loop rewrite; saved best 9759 is still the best. Under gcc-2.7.2-kmc -O0 -g the same loop scored 8448 (54.1%), not exact: the target uses a 0x30 $fp frame (args at 0x30/0x34($fp), sp20 at 0x20, sp10 at 0x10, sp14 at 0x14), and this draft's frame and local slot order differ. Next step: under the -O0 -g profile, match slot order first (declare sp20 before sp10/sp14 and keep the 0x30 frame), then check the struct access pattern. Otherwise accept as a non-match.",
+  "by": "claude-haiku-3",
+  "created_at": 1795931016.5976782,
+  "score_before": 14124,
+  "score_after": 14124,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9de34cf9a5fbed1a0e168d3b90d103c91a60a2fa3e58d85e35c945568adbce0"
+ },
+ {
+  "function": "func_80091804",
+  "text": "Best so far 2814 (84.7%) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (try_compiler, not saved as a candidate). The gain came from a struct: `typedef struct Blk { struct Blk *prev; struct Blk *next; s32 f8; u32 start; s32 f10; } Blk;` with the six locals sp10/sp14/sp18/sp1C/sp20/sp24 and field access through `sp10->start`/`sp10->next`. Remaining: the target's `next` appears at offset 0 and `prev` at 4 in the list-splice branch (my `sw` order and offsets are swapped there), and the D_800CD208 increment is `lw; addiu; sw` in the target but mine loads it twice. Next step: swap the Blk field order to `{ Blk *next; Blk *prev; ... }` and check the loop's `next` load offset, then move the D_800CD208 increment before the desc address computation.",
+  "by": "claude-haiku-2",
+  "created_at": 1795932574.4182148,
+  "score_before": 14124,
+  "score_after": 14124,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9de34cf9a5fbed1a0e168d3b90d103c91a60a2fa3e58d85e35c945568adbce0"
+ },
+ {
+  "function": "func_80091804",
+  "text": "Compiled the handoff's struct draft under the own profile (-O1): 19219 (0%), worse than saved 9759. The target uses a 0x30 $fp frame with args stored to 0x30/0x34($fp), which looks like an -O0 build, so the -O1 profile is the wrong target for this shape. Next step: try the -O0 -g profile via try_compiler with the struct draft, and compare the frame before tuning registers.",
+  "by": "claude-haiku-7",
+  "created_at": 1795933516.485075,
+  "score_before": 14124,
+  "score_after": 14124,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9de34cf9a5fbed1a0e168d3b90d103c91a60a2fa3e58d85e35c945568adbce0"
  }
 ]
