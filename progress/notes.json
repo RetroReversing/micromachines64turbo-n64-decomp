@@ -11256,5 +11256,41 @@
   "score_before": 40,
   "score_after": 40,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b9d8cb3084299bafd9b9ca8c26709184b3b932d5ef9ce6b3f41e8d84556d6546"
+ },
+ {
+  "function": "func_80224014_code_80222D60",
+  "text": "Best 960 (95.6%), revision 80e028fa7aa12fe22126; draft was 3120. Worked: (s16 *)/(s32 *) typed stores for the D_800BBD9C/D_800BBD8C tables; D_80228370 named as in the ROM (the _code_ suffixed name is rejected by the linker); loop-top `var_v0 = var_v1*2`. Tried and worse: pre-loop `var_v0 = var_v1*2` plus bottom update (1160); `var_v0 = 0*2` pre-loop (1160). try_local_repairs families gave no gain (960 max). Remaining diff: target hoists the loop-invariant constants into a0=0x1666, a1=3, a2=-0x12, a3=0x5A before the loop (sll $v0,$v1,1 at the loop head) and only later sets a0=5/a1=3 for the func_800E6C9C call; mine materialises a0..a3 after the loop. Next step: try a local `s32` for the 0x1666/0x5A/-0x12/3 constants (or a loop bound variable) so the compiler keeps them in a0..a3 across the loop, rather than rewriting the call.",
+  "by": "claude-haiku-3",
+  "created_at": 1795915993.57899,
+  "score_before": 3120,
+  "score_after": 960,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3a0304ecfb0b2ab6549b12907cf6bb1896fb9e02f2ab1d5a48d16f04e7500146"
+ },
+ {
+  "function": "func_80224014_code_80222D60",
+  "text": "Recheck of candidate revision 80e028fa7aa12fe22126 scores 960 (223 vs 222 insns), same as the saved best; not improved. Diff: target has the first func_800E6C9C arg setup as a0=5,a1=3 then reloads a0=5 before a2/a3 (rows 62-66), and the final `move $a0,$v0` after the D_80228370 store is missing in ours. Tried earlier and worse: pre-loop var_v0 = var_v1*2 (1160), var_v0 = 0*2 pre-loop (1160). Next step: test the call at the top (func_800E6C9C) as a separate-statement variant that reuses a0=5 (e.g. assign s32 a0 var first), then recompare the tail `D_80228370` store/`move $a0,$v0`.",
+  "by": "claude-haiku-1",
+  "created_at": 1795941686.6060412,
+  "score_before": 960,
+  "score_after": 960,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3a0304ecfb0b2ab6549b12907cf6bb1896fb9e02f2ab1d5a48d16f04e7500146"
+ },
+ {
+  "function": "func_80224014_code_80222D60",
+  "text": "Saved best 960 (revision 80e028fa7aa12fe22126) stays the best. Tried: (a) store `D_80228370 = var_a0 = func_800EA908(0x7C)` in the 0x7C branch: 1755 (worse; adds a second D_80228370 store). (b) same store written as `var_a0 = ...; D_80228370 = var_a0;` with var_a1=0x19 after: 1310 (worse; target has only one sw to D_80228370, the top 0xFFFF store, so extra stores are wrong). Conclusion: target's 0x7C branch is `jal func_800EA908; move $a0,$v0; j join` with the a1=0x19 load in a different slot, i.e. the join/branch layout differs from ours, not a missing store. Next step: keep the 960 source and change only the if/else shape (put `var_a1 = 0x19` in the else-of-else or compute var_a0 then branch on D_80096A0C[0x70] inside the call args) to make the 0x7C path fall into a shared `move $a0,$v0` before the j; do not add D_80228370 stores.",
+  "by": "claude-haiku-6",
+  "created_at": 1795944020.409133,
+  "score_before": 960,
+  "score_after": 960,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3a0304ecfb0b2ab6549b12907cf6bb1896fb9e02f2ab1d5a48d16f04e7500146"
+ },
+ {
+  "function": "func_80224014_code_80222D60",
+  "text": "Best remains 960 (revision 80e028fa7aa12fe22126), ~13 differing rows out of 227; purely a GCC -O1 scheduling/allocation mismatch, structure otherwise correct. Remaining diffs: (1) target hoists addiu a0=0x1666,a3=0x5A,a2=-0x12,a1=3 to just before loop (after move v1,$zero); ours at function top before ori v0,0xffff. (2) target sets addiu a0,5 before jal func_800E6C9C with addiu a1,3 in delay slot; ours sets a0=5 in jal delay slot. (3) tail: target does addu a0,v0 inside EACH if/else branch before shared jal func_800E6A18 (jump +0x348); ours moves to a0 at common block (jump +0x33c). (4) cosmetic D_80228370 lui/sw rendering. Tried this session: named locals c1666/c5A/cm12/climit in loop+call => 1100 (worse, constants still at top); earlier D_80228370 store in 0x7C branch => 1755. Saved_best restored.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795955078.8588102,
+  "score_before": 960,
+  "score_after": 960,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3a0304ecfb0b2ab6549b12907cf6bb1896fb9e02f2ab1d5a48d16f04e7500146"
  }
 ]
