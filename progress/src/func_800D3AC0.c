@@ -28,20 +28,20 @@ void func_800D3AC0(void *arg0) {
     int temp2;
 
     if (M2C_FIELD(arg0, s16 *, 0x1C) == 0) {
-        do { var_s0 = M2C_FIELD(arg0, s16 *, 0x1E); } while (0);
-        do { temp = var_s0 * 2; } while (0);
-        var_v0 = temp;
-loop_4:
-        if (*(D_800B8584 + ((var_v0 + var_s0) * 8)) == 0) {
-            do { var_s0 += 1; } while (0);
-            temp2 = var_s0 * 2;
-            var_v0 = temp2;
+        var_s0 = M2C_FIELD(arg0, s16 *, 0x1E);
+        while (*(D_800B8584 + var_s0 * 0x18) == 0) {
+            var_s0 += 1;
             if (var_s0 == D_80093274) {
-                func_800CEA20(arg0);
-                return;
+                goto exhausted;
             }
-            goto loop_4;
         }
+        goto scan_done;
+exhausted:
+        func_800CEA20(arg0);
+        return;
+scan_done:
+        temp = var_s0 * 2;
+        var_v0 = temp;
          temp_a0 = var_s0 * 0x18; 
         temp_v1 = *(s32 *)(D_800B8590 + temp_a0);
         if (temp_v1 != NULL) {
