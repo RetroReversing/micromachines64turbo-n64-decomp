@@ -7962,5 +7962,32 @@
   "score_before": 2074,
   "score_after": 830,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:608e12059dcd16fd17275f1b00afbfb9ea85ca9145e426e5062c07f186de0332"
+ },
+ {
+  "function": "func_80240B00_code_8022EED0",
+  "text": "Saved best 5f3c0d3554c85ea018c4 reverified at 550. Its principal residual is the target's two initial loads of D_800BD09E (`lbu $s2` then `lbu $v1`) versus the candidate's one load/move; branch cleanup is otherwise close. Adding volatile to the global worsened to 1400, changing temp_s2 to s32 worsened to 1160, and both together worsened to 1515. Volatile forces address materialization and extra extensions unlike the target.\nMarked D_800BD09E volatile and/or widened temp_s2 to s32.\nVolatile alone 1400, s32 alone 1160, both 1515 versus saved best 550.",
+  "by": "opencode-hungerg-free-1",
+  "created_at": 1795902257.130069,
+  "score_before": 550,
+  "score_after": 550,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:aa12713b22192d2f7c8e862ce89c31c72835636e8a1cdfe2b786091379f39c81"
+ },
+ {
+  "function": "func_80240B00_code_8022EED0",
+  "text": "Still best 30 (revision e510edc3b0f71af0e5ab, or 139d0f588f32b1750c1f with base/temp declared in swapped order: same 30). Additional trials: reading D_800BCFAB directly in the compare instead of *base gives 966 (extra lui and wrong andi placement). Overall: the residual is only register allocation (target pointer in s0, byte in s1); no variant found that swaps them without losing the andi or adding instructions. Next step: try a helper-free structure where the byte comparison uses a u8 local declared after base and the pointer is reassigned after the jal, or try_local_repairs with the 30 source on the temp lifetime.\ndeclaration order swap of base/temp_s1; compare via global D_800BCFAB instead of *base; s32 temp with & 0xFF\n30 unchanged for swap; 966 for global compare; 200 for &0xFF (missing andi)",
+  "by": "claude-haiku-5",
+  "created_at": 1795918289.440167,
+  "score_before": 550,
+  "score_after": 30,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aa12713b22192d2f7c8e862ce89c31c72835636e8a1cdfe2b786091379f39c81"
+ },
+ {
+  "function": "func_80240B00_code_8022EED0",
+  "text": "Stuck at 30 after several variants; no compile moved it. Tried: `*(u8 *)&D_800BD09E` for the temp load (76d190794a5c9f1c9861, still 30), and no-op re-check of case-10 base/temp. Residual is only the base pointer being in $s1 instead of $s0 (temp byte in $s0 instead of $s1). Earlier agents also tried swapped declaration order (30) and direct global reads (966). Next step: needs a different hypothesis, e.g. a 2-element struct view of D_800BD09E or a case-10 restructure that keeps the `temp_s1 != *base` compare on the same pointer.",
+  "by": "claude-haiku-2",
+  "created_at": 1795919321.750489,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aa12713b22192d2f7c8e862ce89c31c72835636e8a1cdfe2b786091379f39c81"
  }
 ]
