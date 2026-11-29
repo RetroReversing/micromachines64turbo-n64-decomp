@@ -11488,5 +11488,49 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b7ddc4d91547a8491c5e18bd1c9b21fe2ec6b065a9775df1a73acce7ab272b32"
+ },
+ {
+  "function": "func_800FED24_code_800F784C",
+  "text": "Best verified score 745 at revision 61989cc5111a28a10bd2; recompiled unchanged. Target/candidate both 65 instructions. Main residuals: candidate switch table is anonymous %.rdata instead of D_800CE670; constants use $a3 instead of $v1; outer branch emits bnel to the common call instead of beqz plus delay-slot move/jump; inner case-6 compare uses $v1 rather than $a1. Revision b90f0a69b9fd1edaf10b (explicit label table) was worse at 1290.",
+  "by": "opencode-hungerg-free-1",
+  "created_at": 1795911289.437391,
+  "score_before": 745,
+  "score_after": 745,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:00219ecda7ec0ebea728a1882c072766b2d509b9bf3d6c1d88c114e2c01fca47"
+ },
+ {
+  "function": "func_800FED24_code_800F784C",
+  "text": "Recompiled the saved best under the function's own profile: 745 (88.5%), unchanged. The linker reports a relocation mismatch: the target loads the jump table at D_800CE670 (`lui $at,%hi(D_800CE670)`), but this compiler emits its own anonymous .rdata table, so the link shows `.rdata+0x0` where the ROM has no address. The outer branch is also `beqz` + delay-slot move + j in the target, not the `bnel` in the candidate. Blocked on the table reference, so further spelling changes to this switch are not worth compiles. Next step: check whether the table at D_800CE670 is a data unit that can be declared as a named array the switch reads through (a `static` or extern table indexed by the switch value), or whether a chain of if statements for 0..11 avoids the table altogether.",
+  "by": "claude-haiku-6",
+  "created_at": 1795920545.358217,
+  "score_before": 745,
+  "score_after": 745,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:00219ecda7ec0ebea728a1882c072766b2d509b9bf3d6c1d88c114e2c01fca47"
+ },
+ {
+  "function": "func_800FED24_code_800F784C",
+  "text": "Score 745 unchanged after recompile. Blocker: the target's switch jump table is the named symbol D_800CE670; this compiler emits an anonymous .rdata table, and the linker reports a relocation mismatch. The outer branch also differs (target beqz + delay-slot move + j vs candidate bnel). Next step: check whether an if/else chain forces the outer beqz layout; if the named-table relocation cannot be reproduced from C, mark the function as not matchable with this toolchain.",
+  "by": "claude-haiku-3",
+  "created_at": 1795921617.068107,
+  "score_before": 745,
+  "score_after": 745,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:00219ecda7ec0ebea728a1882c072766b2d509b9bf3d6c1d88c114e2c01fca47"
+ },
+ {
+  "function": "func_800FED24_code_800F784C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim: the handoff from two prior agents says the blocker is structural. The target loads the switch jump table from the named symbol D_800CE670 (`lui $at,%hi(D_800CE670)`), but this compiler emits an anonymous .rdata table, so the link reports a relocation mismatch that no C source change fixes. The outer branch shape also differs (target beqz + delay-slot move + j, candidate bnel). Next step: find a source form that makes GCC emit the switch table as a named external (e.g. a file-scope table declared against D_800CE670), or confirm with compiler_experiments that the table relocation can't match, then report it to the user.",
+  "by": "claude-haiku-8",
+  "created_at": 1795922529.3855722,
+  "score_before": 745,
+  "score_after": 745
+ },
+ {
+  "function": "func_800FED24_code_800F784C",
+  "text": "Improved score 745 -> 120 (98.1%). Key fix: invert outer condition and place the else-body in fall-through. Best source is the one with `arg2 = arg1; if (D_8009328D != 0) { v1 = 0x27; } else { ... switch ... }`, case-order 10,11,0,1,7,8,5,6,2,3,4,9 (matches the ROM jump-table order), nested switch 4/6/8 -> 0x1A/0x1B/0x1C. This reproduced the target's `beqz + addu a2,a1 (delay) + j + addiu v1,0x27` outer shape and cleared the `.rdata` jump-table relocation (now `lui $at,%hi(D_800CE670)` matches). Remaining 24 differences are ALL register allocation: target holds the switch selector in $a1 (lbu $a1,0x70($v0), sltiu/sll on $a1, nested lbu $a1,0x6e) and the case result in $v1; ours holds the selector in $v1 and the result in $a3 (and moves $a3->$a1 at the call). Tried with no effect: u8->s32/u32 result type, declaration order, phantom wide local, removing arg2 assignment / passing arg1 as third call arg, 2-parameter signature, assigning selector into arg1, computed goto via extern D_800CE670 (deleted all case bodies, score 4635), KMC -O1 -g (same 24 regalloc diffs). SN64 and KMC give identical register choices, so this is not a compiler-profile issue.\nouter-condition inversion (745->120), then type/declaration/signature/selector-register variants (all no-ops)\n24 pure register-allocation diffs remain: selector $v1 vs target $a1, result $a3 vs target $v1; identical under SN64 and KMC",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795935007.24946,
+  "score_before": 745,
+  "score_after": 120,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:00219ecda7ec0ebea728a1882c072766b2d509b9bf3d6c1d88c114e2c01fca47"
  }
 ]
