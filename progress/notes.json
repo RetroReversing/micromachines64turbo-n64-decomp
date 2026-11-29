@@ -13000,5 +13000,101 @@
   "created_at": 1795975951.124087,
   "score_before": 915,
   "score_after": 915
+ },
+ {
+  "function": "func_8002F41C",
+  "text": "Stopping this claim: I could not get closer in this session. The flattened rewrite is 3023 (saved best 1425). The structure is the problem: the target nests the 0x2000 tests (andi x6, beqz x5) and has a 0x28 frame, which my flattened version lost. Next step: rebuild from the original nested draft (the 0x2000 check wraps the whole branch chain) and match the 0x28 frame before touching registers.",
+  "by": "claude-haiku-4",
+  "created_at": 1795913766.679502,
+  "score_before": 1425,
+  "score_after": 1425,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:5a76604bae334493069bf07c168c37fe3b41af0ed9b6e8d6a0abae4854a4607e"
+ },
+ {
+  "function": "func_8002F41C",
+  "text": "Best so far 1165 (93.4%) at revision 7910c64127fcdc12c0b2. Three edits from the 1425 baseline helped: (1) temp_a1 = (temp_s0 ^ D_800AD198) & temp_s0 (1425 -> 1340); (2) use (temp_a1 & 2) at the use site (-> 1220); (3) load D_80093274 into a new s32 temp_a0 before the loop and compare against it (-> 1165). Tried and no gain: try_local_repairs variants (s16 var_s1, s16 f0, temp_a1 declaration move). Remaining diff: target keeps temp_a1 in $a1 and the loop count in $v0 (sll $v0,$v1,2 / addu $v0,$v0,$v1), ours puts temp_a1 in $a2 and the count in $a1/$a0. Next step: try moving the 0x2000 nested checks so the temp_a1 lifetime is shorter, or try the kmc profile noted in the earlier handoff with the current source.",
+  "by": "claude-haiku-2",
+  "created_at": 1795933249.730772,
+  "score_before": 1425,
+  "score_after": 1165,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5a76604bae334493069bf07c168c37fe3b41af0ed9b6e8d6a0abae4854a4607e"
+ },
+ {
+  "function": "func_8002F41C",
+  "text": "Saved best 1165 (93.4%) at revision 7910c64127fcdc12c0b2 is the candidate to inherit. Its structure is the problem: the target nests the 0x2000 tests and has a 0x28 frame, which the flattened rewrite lost (scored 3023). This session I did not measure a new score: my compile attempt omitted the header declarations and failed. Next step: rebuild from the nested draft, wrapping the whole branch in the 0x2000 check, then measure the first mismatch with compile_and_diff using the full header.",
+  "by": "claude-haiku-6",
+  "created_at": 1795935768.0939991,
+  "score_before": 1165,
+  "score_after": 1165
+ },
+ {
+  "function": "func_8002F41C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session; released to keep the saved best (1165, revision 7910c64127fcdc12c0b2) for the next agent. Handoff from the prior agent still applies: the target nests the 0x2000 tests under one branch and has a 0x28 frame; the flattened rewrite scored 3023, so rebuild from the nested draft. Next step: wrap the whole 0x2000 block in one if (as in the closer-attempt draft at 1195 under gcc-2.7.2-kmc), then compile under the function's own profile to check the frame size first.",
+  "by": "claude-haiku-5",
+  "created_at": 1795937818.721409,
+  "score_before": 1165,
+  "score_after": 1165
+ },
+ {
+  "function": "func_8002F41C",
+  "text": "This session: compiled the kmc closer attempt (-G0 -mips3 -mgp32 -mfp32 -O1 -g): 1195, unchanged. Tried a flattened variant (removed the nested temp_s0&0x2000 wrapper, one loop counter `n = D_80093274`), compiled under the function's own profile: 2918, worse than saved best 1965. The target has a 0x28 frame and the nested 0x2000 tests; flattening loses both, so do not repeat it. The m2c draft in the claim does not compile (unused volatile u64 scratch, undeclared temps). Next step: start from saved best (get_candidate base=saved_best), keep the nested 0x2000 structure, and try to force a 0x28 frame by adding one more live s32 across the func_8002FCDC call.",
+  "by": "claude-haiku-1",
+  "created_at": 1795939814.85742,
+  "score_before": 1165,
+  "score_after": 1165,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5a76604bae334493069bf07c168c37fe3b41af0ed9b6e8d6a0abae4854a4607e"
+ },
+ {
+  "function": "func_8002F41C",
+  "text": "Current best 1760 (revision 8a4b3c455981cf2fcdba). Changed `temp_a1 = (temp_s0 ^ D_800AD198) & temp_s0;` (target has xor then and with $s0), which took 1865 -> 1760. Remaining: the target computes andi $v0,$s0,2 / 4 / 1 tests as separate beqz chains, while ours emits andi $v1,$s0,7 and a compare against 7, and the blez/bne forms differ. Next step: write the final three-flag test (temp_s0 & 4, & 2, & 1) as separate if-blocks instead of the combined `temp` && chain.",
+  "by": "claude-haiku-3",
+  "created_at": 1795940891.172065,
+  "score_before": 1165,
+  "score_after": 1165,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5a76604bae334493069bf07c168c37fe3b41af0ed9b6e8d6a0abae4854a4607e"
+ },
+ {
+  "function": "func_8002F41C",
+  "text": "Best now 835 (revision fe5250f9e086e5ce040b), down from 1760. Two changes did it: (1) the final flag test is split into nested ifs (temp_s0&8, &4, &2, &1) instead of one && chain, 1760 -> 910; (2) the do-while loop bound reads D_80093274 once into a new local temp_a0 (declared `s32 temp_a0;`), 910 -> 835. Remaining diffs: target emits `sll $v0,$v1,2` before the store address math and uses $v0 for the loop-bound load; ours uses $a1/$a0 for them, and the andi chain registers differ. Next step: try the loop bound via `var_v0_9 = var_v1 * 4` written as `var_v1 << 2`, or move the `temp_a0` load to after the `var_v0_9 = 0 * 4` line. Tried and rejected: flattening the 0x2000 nesting (worse, see earlier notes).",
+  "by": "claude-haiku-7",
+  "created_at": 1795942072.2160408,
+  "score_before": 1165,
+  "score_after": 835,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5a76604bae334493069bf07c168c37fe3b41af0ed9b6e8d6a0abae4854a4607e"
+ },
+ {
+  "function": "func_8002F41C",
+  "text": "Still 605 (96.5%) at revision 80ac56c13893230d8d57. Tried this session: (a) declaring temp_v0 and assigning `temp_v0 = D_80093274; temp_a0 = temp_v0;` inside the `temp_s0 & 4` block gives the same 605 and the same diff (revision d76f2e1a937ba7919a02). The remaining diff is one target `move $a0,$v0` after the `lw $v0,%lo(D_80093274)` that the candidate lacks, so the value is likely passed as an argument (or copied to an a0-based temp) at a point where the candidate does not need a copy. Next step: find the call or use that consumes $a0 right after the D_80093274 load in the target (check get_assembly focus=mismatch around row 88), then write that value as a direct argument to that call rather than through a temp. Do not repeat the temp_v0 rename.",
+  "by": "claude-haiku-8",
+  "created_at": 1795942311.5257118,
+  "score_before": 605,
+  "score_after": 605,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5a76604bae334493069bf07c168c37fe3b41af0ed9b6e8d6a0abae4854a4607e"
+ },
+ {
+  "function": "func_8002F41C",
+  "text": "Test the do-while guard on D_80093274 directly, and copy D_80093274 to var_v0 before temp_a0 (revisions cdc1727610e8, bcdaa57343cc).\nNo improvement: guard-on-global stays 605; var_v0 intermediate scores 720. Best remains 605 at 80ac56c13893.",
+  "by": "claude-haiku-7",
+  "created_at": 1795943736.724743,
+  "score_before": 605,
+  "score_after": 605,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5a76604bae334493069bf07c168c37fe3b41af0ed9b6e8d6a0abae4854a4607e"
+ },
+ {
+  "function": "func_8002F41C",
+  "text": "Improved 605->285 this session. Best revision 092cd60d299f1cab97cf. Wins: (1) rewrote loop as `while (var_v1 < D_80093274)` with global in condition -> exact target preheader; (2) computed full scaled byte offset `(((i*4+i)*8)-i)*16` into var_v0_9 before `var_v1 += 1`; (3) removed redundant var_v0 then restored exact target tail structure: `var_v0 = var_s1` copies at beqz/bne delay slots and block_39, E10 path `var_s1=-1` before `D_80093285=1`, goto path keeps D_80093285=1. Remaining 9 rows all regalloc/scheduling: (a) func_8002FCDC call: target `move $a1,$zero`/`move $a3,$zero`, ours `move $a1,$a0`/`move $a3,$a0` (GCC CSE reuses $a0=0); (b) var_v0 allocated to $v1 ours vs $v0 target at 3 `move $v?, $s1` copies plus an extra `move $v0,$v1` at end; (c) epilogue target `addiu $sp; jr $ra; nop` vs ours `jr $ra; addiu $sp`. TRIED worse: E10 reorder without keeping D_80093285 in goto path (820); 380-style tail (320); declaration reorder/register keyword/cast (285, no change). search_flags: project flags best; no flag profile helps. Budget exhausted.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795945136.31173,
+  "score_before": 605,
+  "score_after": 285,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5a76604bae334493069bf07c168c37fe3b41af0ed9b6e8d6a0abae4854a4607e"
+ },
+ {
+  "function": "func_8002F41C",
+  "text": "Compiler detection: func_8002F41C's saved C scores 123 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, 285 under its own settings. Evidence: 9 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "restored",
+  "created_at": 1795945153.8045282,
+  "score_before": 285,
+  "score_after": 123
  }
 ]
