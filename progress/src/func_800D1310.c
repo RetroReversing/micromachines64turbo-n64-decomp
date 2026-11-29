@@ -21,7 +21,6 @@ extern s32 D_800FFC70;
 
 void func_800D1310(void *arg0) {
     s32 var_s1;
-    s32 var_v0;
     s32 var_v0_2;
     u16 temp_v0;
     u16 temp_v1;
@@ -34,14 +33,13 @@ void func_800D1310(void *arg0) {
     temp_v0 = (*(u16 *)((s8 *)arg0 + 0x14));
     var_s1 = (s16) temp_v0;
     } while (0);
-    if ((D_8009418D == 0) || (var_v0 = var_s1 < 0x1B, (D_800FFC70 != 3))) {
+    if ((D_8009418D == 0) || (D_800FFC70 != 3)) {
         if (var_s1 < 0xA0) {
             (*(u16 *)((s8 *)arg0 + 0x14)) = 0xA0U;
             var_s1 = 0xA0;
         }
-        var_v0 = var_s1 < 0x1B;
     }
-    if (var_v0 != 0) {
+    if (var_s1 < 0x1B) {
         (*(s16 *)((s8 *)arg0 + 0xE)) = (s16) ((u16) (*(s16 *)((s8 *)arg0 + 0xE)) + ((s16) (*(u16 *)((s8 *)arg0 + 0x12)) / 256));
     } else {
         if (var_s1 < 0xA0) {
