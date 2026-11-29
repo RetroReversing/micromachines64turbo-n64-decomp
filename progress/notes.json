@@ -9337,5 +9337,32 @@
   "score_before": 115,
   "score_after": 115,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ab23ac2fc3507b68a2f10e16a13379f33739af7c3c363f8bd5a23560da679a41"
+ },
+ {
+  "function": "func_800D96C4",
+  "text": "Not matched. Best candidate scores 1106 (saved best 654 from an earlier attempt). Target is a 95-insn function with a 0x40 frame: ra at 0x38, s0-s3 saved at 0x28-0x34, the frame struct (3 s16 at sp+0x20..0x24) and three s32 words at sp+0x10/0x14/0x18. Target stores sp+0x10/0x14/0x18 as words and then reads halfwords at +0x12/+0x16/+0x1A to write arg0+0x30/0x32/0x34 (low half of the word). Our draft has the wrong stack layout (ra at 0x3c), so the layout is the first thing to fix. Source notes: idx = u16(0x88)+1 stored back; if u16(0x8A) < idx then 0x88 = u16(0x86); off = idx*8; src = *(s16**)(arg0+0x4C) reloaded three times in the target; the three table reads are lh from D_800BE272/270/274 + off, minus src[1]/src[0]/src[2]. Then func_80049630(-s2, s0) into frame.f24, func_8004AAC0(&frame, arg0+0x60). Finally arg0+0x0/4/8 = src[i]<<8 and arg0+0x10/14/18 = arg0[0/4/8] / 256 (signed, s32), arg0+0x3C = 0 (s16), arg0+0x82 = 0x80. Next step: try declaring the frame struct and the sp words in the same order as the target, or try compiler_experiments for the frame layout; check the candidate with last_diff for the ra and stack-slot rows first.",
+  "by": "claude-haiku-1",
+  "created_at": 1795912930.7612789,
+  "score_before": 654,
+  "score_after": 654,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:bea2ca72b7ac7753f425182354d71e4ce7f274ecdb5f6371ea0197aecdc511c2"
+ },
+ {
+  "function": "func_800D96C4",
+  "text": "Compiles now (header fix). Best stays 654 (93%, revision 884471d06544d50072f7 ; the original candidate). Tried: sp10[3] with sp18 folded in -> 679; sp10[4] on that -> 679 (no effect). Target struct __repair_frame sits at sp+0x20 (addiu $a0,$sp,0x20) while ours lands at sp+0x10; target reads lhu 0x12($sp) x3. Next step: force the frame struct above a 16-byte s32 block (e.g. one larger local or sp10 of 4 words plus a dummy struct field) and check whether the lhu reads come from the struct itself.\nsp10[3] with sp18 folded into sp10[2]; sp10[4] variant\n679, worse than saved 654; no change for sp10[4]",
+  "by": "claude-haiku-7",
+  "created_at": 1795921346.635479,
+  "score_before": 654,
+  "score_after": 654,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bea2ca72b7ac7753f425182354d71e4ce7f274ecdb5f6371ea0197aecdc511c2"
+ },
+ {
+  "function": "func_800D96C4",
+  "text": "Releasing without a further compile: this session is at low effort and the frame-layout change needs a larger rewrite of the stack struct than the local repairs allow. Saved best 654 (rev 884471d06544d50072f7) is still the starting point. Local repairs gave no gain: (void)&temp_s0 scored 2388, the u16 f20 and reordered-struct variants stayed at 654. Next step for the next agent: rebuild the frame to the target's 0x40 layout (ra at 0x38, s0..s3 at 0x28..0x34, struct at sp+0x20, words at sp+0x10/0x14/0x18), then recheck the lhu $v1 register on 0x88($s3).",
+  "by": "claude-haiku-5",
+  "created_at": 1795922309.5143318,
+  "score_before": 654,
+  "score_after": 654,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bea2ca72b7ac7753f425182354d71e4ce7f274ecdb5f6371ea0197aecdc511c2"
  }
 ]

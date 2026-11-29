@@ -17,14 +17,13 @@ extern char D_800BE272[];
 extern char D_800BE274[];
 void func_800D96C4(void *arg0)
 {
-  struct 
+  s32 sp10[3];
+  struct
   {
     s16 f20;
     s16 f22;
     s16 f24;
   } __repair_frame;
-  s32 sp10[2];
-  volatile unsigned int sp18;
   s32 temp_s0;
   s32 temp_s1;
   s32 temp_s2;
@@ -33,19 +32,14 @@ void func_800D96C4(void *arg0)
   void *temp_a0;
   temp_v1 = (*((u16 *) (((s8 *) arg0) + 0x88))) + 1;
   *((u16 *) (((s8 *) arg0) + 0x88)) = temp_v1;
-  if (((u16) (*((u16 *) (((s8 *) arg0) + 0x8A)))) < ((u32) (temp_v1 & 0xFFFF)))
+  if (((u32) (temp_v1 & 0xFFFF)) > ((u16) (*((u16 *) (((s8 *) arg0) + 0x8A)))))
   {
     *((u16 *) (((s8 *) arg0) + 0x88)) = (u16) (*((u16 *) (((s8 *) arg0) + 0x86)));
   }
   temp_v1_2 = (*((u16 *) (((s8 *) arg0) + 0x88))) * 8;
-  {
-    {
-      temp_a0 = *((s32 **) (((s8 *) arg0) + 0x4C));
-    }
-  }
-  temp_s2 = (*(s16 *)(D_800BE272 + temp_v1_2)) - (*((s16 *) (((s8 *) temp_a0) + 2)));
-  do { temp_s0 = (*(s16 *)(D_800BE270 + temp_v1_2)) - (*((s16 *) (((s8 *) temp_a0) + 0))); } while (0);
-  temp_s1 = (*(s16 *)(D_800BE274 + temp_v1_2)) - (*((s16 *) (((s8 *) temp_a0) + 4)));
+  temp_s2 = (*(s16 *)(D_800BE272 + temp_v1_2)) - (*(s16 *)((s8 *)*(s32 **)((s8 *)arg0 + 0x4C) + 2));
+  temp_s0 = (*(s16 *)(D_800BE270 + temp_v1_2)) - (*(s16 *)((s8 *)*(s32 **)((s8 *)arg0 + 0x4C) + 0));
+  temp_s1 = (*(s16 *)(D_800BE274 + temp_v1_2)) - (*(s16 *)((s8 *)*(s32 **)((s8 *)arg0 + 0x4C) + 4));
   __repair_frame.f20 = 0;
   __repair_frame.f22 = 0;
   __repair_frame.f24 = func_80049630(-temp_s2, temp_s0);
@@ -53,10 +47,10 @@ void func_800D96C4(void *arg0)
   *((s16 *) (((s8 *) arg0) + 0x80)) = 0;
   sp10[0] = temp_s0 * 2;
   sp10[1] = temp_s2 * 2;
-  sp18 = temp_s1 * 2;
-  *((u16 *) (((s8 *) arg0) + 0x30)) = temp_s1;
-  *((u16 *) (((s8 *) arg0) + 0x32)) = temp_s2;
-  *((u16 *) (((s8 *) arg0) + 0x34)) = temp_s0;
+  sp10[2] = temp_s1 * 2;
+  *((u16 *) (((s8 *) arg0) + 0x30)) = ((u16 *) sp10)[1];
+  *((u16 *) (((s8 *) arg0) + 0x32)) = ((u16 *) sp10)[3];
+  *((u16 *) (((s8 *) arg0) + 0x34)) = ((u16 *) sp10)[5];
   *((s32 *) (((s8 *) arg0) + 0)) = (s32) ((*((s16 *) (((s8 *) (*((s32 **) (((s8 *) arg0) + 0x4C)))) + 0))) << 8);
   *((s32 *) (((s8 *) arg0) + 4)) = (s32) ((*((s16 *) (((s8 *) (*((s32 **) (((s8 *) arg0) + 0x4C)))) + 2))) << 8);
   *((s32 *) (((s8 *) arg0) + 8)) = (s32) ((*((s16 *) (((s8 *) (*((s32 **) (((s8 *) arg0) + 0x4C)))) + 4))) << 8);
@@ -66,4 +60,3 @@ void func_800D96C4(void *arg0)
   *((s16 *) (((s8 *) arg0) + 0x3C)) = 0;
   *((s16 *) (((s8 *) arg0) + 0x82)) = 0x80;
 }
-
