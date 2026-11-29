@@ -50,25 +50,7 @@ void func_800D3204(s32 arg0)
     case 0xD:
       func_800CF1FC(&D_801DDED0, 0, 2, 0, 0x226, 0x1E3F, 0x782, 0x108);
       *((s16 *) (((s8 *) (&D_8012509A)) + 0)) = -0x668U;
-
-    case 0xB:
-
-    case 0xC:
-
-    case 0xE:
-
-    case 0xF:
-
-    case 0x22:
-
-    case 0x48:
-      if (D_80093264 == 1)
-    {
-      D_80125360 = (s32) ((s16) (*((s16 *) (((s8 *) (&D_8012509A)) + 0))));
-      D_8012535C = 1;
-      return;
-    }
-      break;
+      goto common;
 
     case 0x15:
 
@@ -139,6 +121,26 @@ void func_800D3204(s32 arg0)
       *((s16 *) (((s8 *) (&D_8012509E)) + (-4))) = 0x5DC;
       return;
 
+    case 0xB:
+
+    case 0xC:
+
+    case 0xE:
+
+    case 0xF:
+
+    case 0x22:
+
+    case 0x48:
+common:
+      if (D_80093264 == 1)
+    {
+      D_8012535C = 1;
+      D_80125360 = (s32) ((s16) (*((s16 *) (((s8 *) (&D_8012509A)) + 0))));
+      return;
+    }
+      break;
+
     case 0x49:
       *((s16 *) (((s8 *) (&D_8012509A)) + 0)) = -0x190U;
       *((s16 *) (((s8 *) (&D_8012509A)) + 2)) = 0x1F4;
@@ -160,4 +162,3 @@ void func_800D3204(s32 arg0)
   }
 
 }
-
