@@ -8864,5 +8864,40 @@
   "score_before": 40,
   "score_after": 40,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:894d42ee2b1edf2739004479a67c7cfdce9868cd5b133f3c2950b60ce35e2335"
+ },
+ {
+  "function": "func_80057FAC",
+  "text": "Best 510 (93.1%) is the original m2c-style draft at rev 8652f72176756b1f0d8b; do not discard its `for(;;){...if(i<8)continue;break;}` loop shape \u2014 that exactly reproduces the target's `beqz exit; nop; j loop` bottom. My clean `for(i=0;i<8;i++)` rewrite scored 1635 (wrong rotated loop with `bnez`). Remaining 13 diff rows in the 510 candidate: (1) `char var_v0` makes `(var_v0 >>= 2)` emit `sll 24; sra 26` where target has plain `sra 2`; changing to `s32 var_v0` fixes the shift but moves the division result from v0 to v1 (target wants v0) and scores 540. (2) target loads D_80096A0C BEFORE the `bgez`/division in both loops (into v1); candidate loads it after (into v0 in if-loop, v1 in else-loop) plus operand order `addu $v0,$v1,$v0` vs candidate `addu $v0,$v0,$v1`. Direct pointer-expression rewrites and block-local base pointers did NOT change the load order (GCC expands pointer+index with index first). FAILED: combining ternary expressions for the division scored 1005/1185 (much worse).",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795907946.895259,
+  "score_before": 510,
+  "score_after": 510,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:f761e84e7a4e5b1a0ad6757890f9193fd7bf56a882baf76c67e99cd792a420fa"
+ },
+ {
+  "function": "func_80057FAC",
+  "text": "Not matched. Best saved 510 (m2c-style, rev 8652f72176756b1f0d8b); my clean rewrites score 645 (plain for/do loops with i/2 and i/4 indexes, global D_80096A0C as u8*). Tried: for(;;){...if(i<8)continue;break;} (645, 2805 with h temp), do-while outer loop (645), if(i>=8)break form (645, unchanged). Remaining 645 diff: the first loop's bottom compiles to `bnez` back-edge with srl/addu/sra recomputing i/2 in $v0/$v1; target has `beqz exit; nop; j top`, and the target reloads the global via lui/lw into $v0 for the first store with i/2 kept in $v1 across the second store.\nplain C loops with u8* global and explicit i/2, i/4 indexes; if(i>=8) break form\nscore 645, unchanged output; the loop bottom still emits bnez back-edge instead of beqz exit + j top",
+  "by": "claude-haiku-6",
+  "created_at": 1795918960.33138,
+  "score_before": 645,
+  "score_after": 645,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f761e84e7a4e5b1a0ad6757890f9193fd7bf56a882baf76c67e99cd792a420fa"
+ },
+ {
+  "function": "func_80057FAC",
+  "text": "Not matched. Best 645 (91.4%, rev 4dceabb11e4559e721da) is better than the saved 510 in terms of readable C, but both are off. The best 645 source: first loop `((u8*)D)[i+0x296C] = ((u8*)D)[(h=i/2)+0x2964]; ((u8*)D)[h+0x2974] = ((u8*)D)[h+0x2964]; j=(i<0)?i+3:i; ((u8*)D)[(j>>2)+0x2978]=0xFF; i++; if(i<8) continue; break;` in for(;;), else-branch do-while with i/2 and j. Tried: inline ternary in the index (2515, worse), j removed in the else only (not separately measured). Remaining diff: target reads D_80096A0C once into $v0 and reuses it for address math, with `bgez $a1` and no reload; my version reloads `lui/lw` per access and computes `srl/addu/sra` for i/2 into $v1/$v0 differently. Next step: try caching the base in a typed local `u8 *base` only inside the loop body (not in the else), and test whether the else loop lives in its own block.",
+  "by": "claude-haiku-4",
+  "created_at": 1795919972.647542,
+  "score_before": 645,
+  "score_after": 645,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f761e84e7a4e5b1a0ad6757890f9193fd7bf56a882baf76c67e99cd792a420fa"
+ },
+ {
+  "function": "func_80057FAC",
+  "text": "Not matched. Best saved is 510 (m2c-style, rev 8652f72176756b1f0d8b). My clean rewrite (rev 77b7c7f680ef0baa54a5) scores 645 with the right structure: prologue writes to 0x297D/0x297E/0x297A, then `if (g[0x6E]==4)` loop of 8 with g[0x296C+i]=g[0x2964+i/2], g[0x2974+i/2]=g[0x2964+i/2], g[0x2978+(j>>2)]=0xFF where j=(i<0)?i+3:i; else loop writes 0xFF to 0x2974+i/2 and 0x2978+(j>>2), then func_80057E1C(). Remaining diffs: the reloads of D_80096A0C are in a different register order ($v0 vs $v1 for the global base), and the first loop's back-edge (the target has `slti; beqz exit; j top`, with the `srl $v0,$a1,31` test for i<0 sitting in the delay slot). Next step: write the first loop as `for (i = 0; ; i++) { ...; if (i >= 8) break; }` with the `j` computed from i only in the bgez-branch, and try loading the base into a single `u8 *g` in the else branch only. Untested.",
+  "by": "claude-haiku-5",
+  "created_at": 1795920937.4805682,
+  "score_before": 510,
+  "score_after": 510
  }
 ]

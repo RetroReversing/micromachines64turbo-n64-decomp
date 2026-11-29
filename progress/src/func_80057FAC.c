@@ -19,7 +19,7 @@ void func_80057FAC(void)
 {
   s32 temp_v1;
   s32 var_a1;
-  char var_v0;
+  s32 var_v0;
   s32 var_v0_2;
   *((s8 *) (((s8 *) inline_fn23()) + 0x297D)) = (s8) (((u8) (*((u8 *) (((s8 *) D_80096A0C) + 0x6E)))) < 5U);
   *((s8 *) (((s8 *) inline_fn23()) + 0x297E)) = 0;
@@ -39,20 +39,10 @@ void func_80057FAC(void)
       }
       while (0);
       *((u8 *) (((s8 *) (D_80096A0C + temp_v1)) + 0x2974)) = (u8) (*((u8 *) (((s8 *) (inline_fn23() + temp_v1)) + 0x2964)));
-      do
       {
-        var_v0 = var_a1;
+        s32 sum = (s32) inline_fn23() + (var_a1 / 4);
+        *((u8 *) sum + 0x2978) = 0xFF;
       }
-      while (0);
-      if (var_a1 < 0)
-      {
-        do
-        {
-          var_v0 = var_a1 + 3;
-        }
-        while (0);
-      }
-      *inline_fn((s8 *) (D_80096A0C + (var_v0 >>= 2))) = 0xFF;
       do
       {
         var_a1 += 1;
@@ -75,12 +65,10 @@ void func_80057FAC(void)
         *((u8 *) (((s8 *) (inline_fn23() + (var_a1 / 2))) + 0x2974)) = 0xFF;
       }
       while (0);
-      var_v0_2 = var_a1;
-      if (var_a1 < 0)
       {
-        var_v0_2 = var_a1 + 3;
+        s32 sum = (s32) inline_fn23() + (var_a1 / 4);
+        *((u8 *) sum + 0x2978) = 0xFF;
       }
-      *inline_fn2(var_v0_2 >> 2) = 0xFF;
       do
       {
         var_a1 += 1;
@@ -95,4 +83,3 @@ void func_80057FAC(void)
     while (0);
   }
 }
-
