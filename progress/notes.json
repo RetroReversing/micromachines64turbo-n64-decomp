@@ -4970,15 +4970,6 @@
   "score_after": 1016
  },
  {
-  "function": "func_800424C8",
-  "text": "Best 210. Two rows: guard bne 0x6c vs 0x98; case7 jr vs j func+0x98. Two epilogues vs target one. gcc-2.8.1-pm-sn-as confirmed. *(u8*) table load fixed 360\u2192210. Failed: single-return 1000, assignments 515, goto 410, case7-var same, families none.\ngoto end / single return / case7 via var / families\nstill 210, bne target and jr-vs-j",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795890097.9548879,
-  "score_before": 360,
-  "score_after": 210,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:ffa218de0a97fe8ff3d54cf1f5b8e9790473d4bad98ee1c16039fcfa54166871"
- },
- {
   "function": "func_800399C4",
   "text": "Profile probe: this saved C scores 1442 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (257 functions of this project were built with it), 1761 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-4294967529-lane-0",
@@ -11015,5 +11006,59 @@
   "score_before": 150,
   "score_after": 150,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21fbce29a5bd234dfcacb4930296c54589a8e9e6d8f963766c0a12925a150ed6"
+ },
+ {
+  "function": "func_800424C8",
+  "text": "Best 210. Two rows: guard bne 0x6c vs 0x98; case7 jr vs j func+0x98. Two epilogues vs target one. gcc-2.8.1-pm-sn-as confirmed. *(u8*) table load fixed 360\u2192210. Failed: single-return 1000, assignments 515, goto 410, case7-var same, families none.\ngoto end / single return / case7 via var / families\nstill 210, bne target and jr-vs-j",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795890097.9548879,
+  "score_before": 360,
+  "score_after": 210,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:ffa218de0a97fe8ff3d54cf1f5b8e9790473d4bad98ee1c16039fcfa54166871"
+ },
+ {
+  "function": "func_800424C8",
+  "text": "Best revision 66298f60656744d1ec63 rechecked at 210: 40/40 instructions, only the initial state!=7 branch targets the recheck block instead of the shared return, and the state 7/0xB path uses jr instead of j to the shared return. Rewriting the guard positively was instruction-identical. Routing both byte-result paths through a goto/result label scored 500 because SN64 inserted two andi $v0,0xff instructions; it did not produce the target j. Likely remaining issue is return/result width or tail-merge shape.",
+  "by": "opencode-hungerg-free-1",
+  "created_at": 1795894284.293819,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:ffa218de0a97fe8ff3d54cf1f5b8e9790473d4bad98ee1c16039fcfa54166871"
+ },
+ {
+  "function": "func_800424C8",
+  "text": "Rechecked saved best rev 66298f60656744d1ec63: 210 (94.7%), 40/40 insns. Only two rows differ: the first guard branch (`bne $v1,$v0`, target 0x98 vs ours 0x6c) and the 7/0xB path, which the target reaches with `j func+0x98` (shared epilogue) while ours uses `jr $ra`. Already tried by earlier agents (nine compiles of this source): single return, goto end, case-7 via variable, assignments. Next step: restructure so the 7/0xB path falls into the same final return block as the default path (one `return` at the end that loads the byte from the table), rather than returning early; the guard should then branch to the common tail, not to a separate return.",
+  "by": "claude-haiku-2",
+  "created_at": 1795917306.573945,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ffa218de0a97fe8ff3d54cf1f5b8e9790473d4bad98ee1c16039fcfa54166871"
+ },
+ {
+  "function": "func_800424C8",
+  "text": "Saved best 210 (rev 66298f60656744d1ec63) rechecks at 895 under the current headers. The target has one shared `jr $ra`. Its early-exit path is: if (A==0||D!=0||B==0) fall into the common block, else return 0xE. The 0x70 byte is reloaded into $v1 at the common block, and the 0x75 path jumps to the shared return. Compiles I tried: (1) early-return form, 895; (2) guard `if (A!=0&&D==0&&B!=0&&x70!=7) return 0xE;`, 895; (3) single-return var_v0 form with the `||` guard, 1390 (two extra andi, two jr $ra). Next step: keep the early return 0xE as the first statement in a single-return form, and match the lbu/addu order of the table lookup before tuning registers.",
+  "by": "claude-haiku-6",
+  "created_at": 1795917436.5829608,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ffa218de0a97fe8ff3d54cf1f5b8e9790473d4bad98ee1c16039fcfa54166871"
+ },
+ {
+  "function": "func_800424C8",
+  "text": "(claude-haiku-7) Clean rewrite reaches 285 (92.8%, rev dbfe480b3c715597c91c), still worse than saved 210. Structure: early return of 0xE when p6A!=0 && D93268==0 && p71!=0 && p70!=7; then table/p75 path. Remaining diff: target's early 0xE path and the 0x7/0xB path jump to one shared `jr $ra` at +0x98 (ours has separate jr), and D_80093278 is loaded into $v0 for the final add (ours uses $a0). A single-result-variable version (rev 0efbbefb173373adb8db) gave the same 285 with identical instructions. Earlier `u8 v` assignment-then-return variants added andi 0xff (1165).\nearly return 0xE, p70 table dispatch with base local\n285 (92.8%); remaining diff is shared epilogue jump and D_80093278 register",
+  "by": "claude-haiku-7",
+  "created_at": 1795918600.509844,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ffa218de0a97fe8ff3d54cf1f5b8e9790473d4bad98ee1c16039fcfa54166871"
+ },
+ {
+  "function": "func_800424C8",
+  "text": "func_800424C8 (40 insns, effective gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1). Saved best 210, revision 66298f60656744d1ec63, rechecks at 210. Instruction stream is otherwise byte-identical to the target; exactly two rows differ: (1) early `bne $v1,$v0,0x98` vs ours `bne ...,0x6c`; (2) path A `j 0x98; nop` vs ours `jr $ra; nop`. The target has one shared `jr $ra` at 0x98 (after path C); ours has one at 0x6c (after path A, used by the early branch and path A) plus a second at 0x98 for path C. Compiler probes: SN 2.7.2 0001 1505, SN 0006 760, gcc-2.8.1-pm 370, KMC 2.7.2 -O1 1695 \u2014 current compiler is by far the best. Failed: replacing early `return var_v0` with `return 0xE` (same output); single-result-variable `if/else` rewrites with u8/s32 result and u8/s32 function return all score 515 because the merged result pseudo gets $a1 and each return needs `andi`/`move $v0,$a1`. try_local_repairs families (asm_symbol_access_type, guard_inversion, global_read_via_base) found nothing better. Next: force a single epilogue with explicit `goto done` in path A while keeping direct return expressions elsewhere so values still land in $v0.\nSaved best 210: only 2 rows differ. Both the comma-assignment `var_v0 = 0xE` early return and a plain `return 0xE;` produce identical output (210). Single-result-variable rewrites (u8 or s32, u8 or s32 function return) score 515: merged result lands in $a1 with `andi $v0,$a1,0xff` or `move $v0,$a1` at each return.\nTarget: early bne -> 0x98 and path A `j 0x98; nop`; one `jr $ra` at 0x98. Ours: early bne -> 0x6c and path A `jr $ra; nop`, with a second `jr $ra` at 0x98 for path C.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795920063.900219,
+  "score_before": 210,
+  "score_after": 210,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ffa218de0a97fe8ff3d54cf1f5b8e9790473d4bad98ee1c16039fcfa54166871"
  }
 ]
