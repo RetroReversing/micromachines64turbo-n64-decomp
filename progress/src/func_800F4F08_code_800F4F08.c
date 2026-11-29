@@ -60,31 +60,35 @@ s32 func_800F4F08_code_800F4F08(void) {
     s32 temp_v0;
     s32 temp_v0_2;
     s32 temp_v0_3;
+    s32 temp_v0_5;
     s32 var_s5;
     u16 temp_v0_4;
     u8 temp_a0;
     u8 var_a2;
 
-    temp_v0 = func_800684A0();
+    temp_v0_2 = func_800684A0();
     var_s5 = 0;
-    temp_v0_2 = temp_v0;
-    temp_v0_2 ^= D_80107EB4;
-    D_80107EB4 = temp_v0 & 0xFFFF;
+    temp_v0_5 = temp_v0_2 ^ D_80107EB4;
+    D_80107EB4 = temp_v0_2 & 0xFFFF;
+    temp_v0_2 = temp_v0_5 & D_80107EB4;
     func_800EA940(0);
     func_8002AFA0(&D_800AD1E4);
     if (D_801081C4 != 0) {
+        u8 *p, *q;
         D_80107EB0 = 0xFFFF;
         func_800EB6E0(1);
         func_80058CE4();
         func_800575DC();
         func_800F2F9C();
-        (*(s32 *)((s8 *)D_80108220 + 0)) = 0;
-        (*(s8 *)((s8 *)D_80108220 + 0x893)) = 0;
+        p = D_80108220;
+        *(s32 *)p = 0;
+        p[0x893] = 0;
+        q = D_80108220;
         var_a2 = 0;
         if ((D_8009328D == 0) && ((temp_a0 = (*(u8 *)((s8 *)D_80096A0C + 0x70)), (((temp_a0 == 0xB) | (temp_a0 == 3)) != 0)) || (((temp_a0 == 5) | (temp_a0 == 9)) != 0) || ((((*(u8 *)((s8 *)D_80096A0C + 0x70))) == 7)) || ((((*(u8 *)((s8 *)D_80096A0C + 0x70))) == 8) && ((((u8) (*(u8 *)((s8 *)D_80096A0C + 0x6E)) < 5U) && (((*(s32 *)((s8 *)D_80096A0C + 0x297C)) & 0xFFFF00) == 0x10000)) || (((*(u8 *)((s8 *)D_80096A0C + 0x70)) == 8) && ((u8) (*(u8 *)((s8 *)D_80096A0C + 0x6E)) >= 5U) && !((*(s32 *)((s8 *)D_80096A0C + 0x297C)) & 0xFFFF00)))))) {
             var_a2 = 1;
         }
-        (*(u8 *)((s8 *)D_80108220 + 0x894)) = var_a2;
+        q[0x894] = var_a2;
         if ((*(u8 *)((s8 *)D_80108220 + 0x894)) != 0) {
             temp_v0 = D_800939B4;
         } else {
@@ -123,7 +127,7 @@ s32 func_800F4F08_code_800F4F08(void) {
     func_800FE858_code_800F784C();
     temp_s0 = func_800EE494();
     func_8004DD60();
-    if ((D_80107EB4 & 0x9000) & temp_v0_2) {
+    if (temp_v0_2 & 0x9000) {
         var_s5 = 1;
         if (temp_s0 & 0xFF) {
             func_800FEE54_code_800F784C();
