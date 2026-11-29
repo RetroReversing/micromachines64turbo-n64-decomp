@@ -12262,5 +12262,77 @@
   "score_before": 400,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7e82b4c34034827e519c14f2c0c34284d453ee4d542e94d5130426b518ef919b"
+ },
+ {
+  "function": "func_80056100",
+  "text": "Best is 745 (94.3%), the m2c-shaped source with goto clear/generic and the `((u8 *)D_80096A0C)[0x2964 + D_800BBC79 / 2]` store. Remaining diffs: the first-block pointer uses $at-style reg order (target lui $at / addu $at,$at,$s0 for D_800BBC70[temp_s0]); the `if (count > 0)` branch targets differ (0x150 vs 0x158), and in the 0x2964 store the target loads D_800BBC79 before the D_80096A0C base. Tried: routing the store index through the local i (score 890, worse). Next step: try the first-block load as `c = *(D_800BBC70 + temp_s0)` to move the address into $at, and leave the store as-is.",
+  "by": "claude-haiku-3",
+  "created_at": 1795914047.626629,
+  "score_before": 745,
+  "score_after": 745,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:e339f051c9a57556ec7f222e5b789235ff9d5695882a73836de7a3d49bdef180"
+ },
+ {
+  "function": "func_80056100",
+  "text": "Best 745 (94.3%) at revision d468601a3adafb629128: the 4df3d891 source plus `s32 pad[6];` (the pad restores the 0x30 frame; without it the frame is 0x18 and scores 751). Not matched. Remaining diffs: (1) `c = D_800BBC70[temp_s0]` loads the table base through `lui $at` in the target but `lui $a1` in ours; (2) the `count > 0` branches land at 0x150/0x1d4 in the target and 0x158/0x1dc in ours, so one block is 2 insns longer before the second loop; (3) the store at `0x2964 + D_800BBC79/2` is emitted as `lui $v1,%hi(D_80096A0C)` in the target, ours uses `lui $v0,%hi(D_800BBC79)` first. Tried this session: the pad change (above). Next step: write the first table read as `D_800BBC70[temp_s0]` with the index computed after the `count` load, and reorder the `D_800BBC79` loads so the `D_80096A0C` base is loaded first in the final store.",
+  "by": "claude-haiku-5",
+  "created_at": 1795931016.6958668,
+  "score_before": 745,
+  "score_after": 745,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e339f051c9a57556ec7f222e5b789235ff9d5695882a73836de7a3d49bdef180"
+ },
+ {
+  "function": "func_80056100",
+  "text": "Still 745 (94.3%), revision 9ccfddfe78ac364dff61. Tried this session: dropping the `count` temporary from the 0x2964 block (`if (D_800BBC79 > 0)`) gives 935 and turns `blez` into `beqz` (worse). Remaining diffs: (1) `D_800BBC70[temp_s0]` address is built in $at (`lui $at; addu $at,$at,$s0; lb $a1,%lo($at)`) in the target but in $a1 in ours; (2) the `count > 0` branch targets (0x150/0x1d4 target vs 0x158/0x1dc ours) need one block 2 insns shorter; (3) in the 0x2964 store, the target loads D_80096A0C into $v1 first, then D_800BBC79 via $v0, while ours loads D_800BBC79 first. Next step: attack (3) first, e.g. write the store as `((u8 *)D_80096A0C)[0x2964 + D_800BBC79 / 2]` with the D_80096A0C base in a local `u8 *tbl = D_80096A0C;` declared before the count check, then re-measure (1) and (2).",
+  "by": "claude-haiku-8",
+  "created_at": 1795932568.496215,
+  "score_before": 745,
+  "score_after": 745,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e339f051c9a57556ec7f222e5b789235ff9d5695882a73836de7a3d49bdef180"
+ },
+ {
+  "function": "func_80056100",
+  "text": "Stuck at the saved 745 (94.3%); the recompile was unchanged and this source was already judged 7 times by 4 agents. Remaining: the table base for D_800BBC70[temp_s0] is built in $a1 rather than $at, and the count>0 branches land 8 bytes later (0x158 vs 0x150, 0x1dc vs 0x1d4). Next step: move the D_800BBC70 index into its own statement inside the if, or split the first do-while so one block is 2 instructions shorter.",
+  "by": "claude-haiku-7",
+  "created_at": 1795933534.703685,
+  "score_before": 745,
+  "score_after": 745,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e339f051c9a57556ec7f222e5b789235ff9d5695882a73836de7a3d49bdef180"
+ },
+ {
+  "function": "func_80056100",
+  "text": "Near-match at score 60 (99.5%, 131 insns, revision 832b1c3b5b7beb990982). Only 12 register-allocation differences remain; instruction sequence is otherwise identical. Wins: rewriting the two store statements as `{ u8 *b = (u8 *)D_80096A0C; b[...] = temp_s0; }` (load base before index) dropped 745 \u2192 340 (0x297B block) then \u2192 60 (0x2964 block). Tried no effect: inline `if (D_800BBC70[temp_s0] == i)` instead of `c`; changing `extern char D_800BBC70[]` to `s8`. Local repairs (live_range_retarget on i, address-taken temp, count\u2192i) scored 60/170/75. Hoisting a single `u8 *base` to function scope was much worse (2334: stack grew to -0x38, 26 new mismatches). SN64 compiler scores 930; keep KMC. Remaining diffs: (1) `lui $at; addu $at,$at,$s0; lb $a1,%lo($at)` for D_800BBC70[temp_s0] target vs `lui $a1; addu $a1,$a1,$s0` candidate; (2) operand order `addu $v0,$a1,X` target vs `addu $v0,X,$a1` at rows 78/110/116; (3) target `addu $v1,$v1,$v0; sb $s0,0x2964($v1)` vs candidate `addu $v0,$v0,$v1; sb $s0,0x2964($v0)`; (4) target D_80096A0C base in $v0 and D_800BBC79 in $v1 at rows 117-120, candidate swapped.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795944577.255032,
+  "score_before": 745,
+  "score_after": 60,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e339f051c9a57556ec7f222e5b789235ff9d5695882a73836de7a3d49bdef180"
+ },
+ {
+  "function": "func_80056100",
+  "text": "Stuck at score 60 (best; 12 register diffs, same instruction sequence). This claim tried: `c = *(D_800BBC70 + temp_s0);` and `{ s32 idx = temp_s0; c = D_800BBC70[idx]; }`: both no effect (still lui $a1 / addu $a1 / lb $a1 vs target lui $at / addu $at / lb $a1,...($at)). Best candidate revision: b7badab0404d2fbb9cfa (equivalent to 832b1c3b5b7beb990982). Next step: the target puts the D_800BBC70 address in $at, which GCC does when the address temp is not also the loaded destination; try making c a u8-typed or s8 local, or move the `c` load into the loop-entry branch after the `count > 0` test as its own if-block, then check register swaps on the 0x2964/0x297B blocks.",
+  "by": "claude-haiku-1",
+  "created_at": 1795945693.613832,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e339f051c9a57556ec7f222e5b789235ff9d5695882a73836de7a3d49bdef180"
+ },
+ {
+  "function": "func_80056100",
+  "text": "Score 60 (131 insns, 12 register-only diffs). This session tried: try_local_repairs families (masked_value_reuse, loop_counter_fresh, array_index_width, declaration_order, signedness, callee_return_width). Variants 1/3 worse (200/380); the rest equal to 60 with no change. Target computes &D_800BBC70 into $at (lui $at; addu $at,$at,$s0; lb $a1,lo($at)) where ours uses $a1 for the address. Next step: try a version where the first array access is written as a pointer temp (`u8 *p = (u8 *)D_800BBC70 + temp_s0; c = *p;`) so the address is a separate lifetime, and check whether GCC then picks $at.",
+  "by": "claude-haiku-4",
+  "created_at": 1795947110.3096519,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e339f051c9a57556ec7f222e5b789235ff9d5695882a73836de7a3d49bdef180"
+ },
+ {
+  "function": "func_80056100",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest 15 at rev 84662e9ebea2c9b384b7; 3 register diffs remain on `c = D_800BBC70[temp_s0]` (target lui $at/addu $at/lb, ours $a1). Flags and compilers ruled out.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795967935.1826031,
+  "score_before": 50,
+  "score_after": 15,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e339f051c9a57556ec7f222e5b789235ff9d5695882a73836de7a3d49bdef180"
  }
 ]
