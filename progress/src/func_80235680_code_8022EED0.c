@@ -60,7 +60,7 @@ void func_80235680_code_8022EED0(s32 arg0) {
         *((f32 *)((s8 *)D_80257AF4 + temp_v1)) = *((f32 *)((s8 *)D_80257AF4 + temp_v1)) - temp2;
     }
     var_s1 = arg0 & 0xFF;
-    temp_v0 = var_s1 * 15;
+    temp_v0 = var_s1 * 60;
     *((s32 *)((s8 *)D_80257B00 + temp_v0)) = 0;
     *((s32 *)((s8 *)D_80257B04 + temp_v0)) = 0;
     *((s32 *)((s8 *)D_80257B08 + temp_v0)) = 0; } while (0);
