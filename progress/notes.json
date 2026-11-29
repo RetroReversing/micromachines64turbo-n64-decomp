@@ -3062,24 +3062,6 @@
   "score_after": 250
  },
  {
-  "function": "func_800CE950",
-  "text": "mm-h15 (Haiku): free-list init loop, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. Best 250 (saved 270): shared offset local with do/while (off = (off - i) * 8 for the cell, off = i * 8 for the next). Remaining: the target keeps sll v0,a0,3 on the live counter before the loop (a0 = 0 is not folded), and the D_801DF460 store address stays lui-at + addu with %lo displacement, while ours hoists the symbol into a register. Both need the constant-fold fence (do { v = 0; } while (0)), which the Haiku rules forbid. Stall, not a boundary.",
-  "by": "manual-4254ab6099b04ce7",
-  "created_at": 1795722704.022696,
-  "score_before": 710,
-  "score_after": 250,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:355e4efbff787640f20df6696968d69c3b1dd340f8773b8d7c598c703a71d6fe"
- },
- {
-  "function": "func_800CE950",
-  "text": "Best 250 (saved 270). Entry i*8 folds to 0 and the symbol address is hoisted; both need a fence the Haiku rules forbid.",
-  "by": "manual-4254ab6099b04ce7",
-  "created_at": 1795722709.505631,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:355e4efbff787640f20df6696968d69c3b1dd340f8773b8d7c598c703a71d6fe"
- },
- {
   "function": "func_80243F00_code_80243F00",
   "text": "Small-model attempt at func_80243F00_code_80243F00: 0 tries.\nfunc_80243F00_code_80243F00: saved best 2 (own) is frame-only: the target keeps a 0x220 frame with the two address-taken locals at 0x18 and 0x5C (a 0x44-byte gap between them), and the saved best reaches it with an unused frame_pad[504] array. Without the pad the frame differs (472). Phantom-local frame problem; not a permuter fix from here. Released.",
   "by": "manual-dea6c8d79ccf495d",
@@ -8447,5 +8429,68 @@
   "score_before": 405,
   "score_after": 405,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1d419dbb7f255242bfc1c782d685346d50be52aff1660a75f1711ce33d7ea377"
+ },
+ {
+  "function": "func_800CE950",
+  "text": "mm-h15 (Haiku): free-list init loop, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. Best 250 (saved 270): shared offset local with do/while (off = (off - i) * 8 for the cell, off = i * 8 for the next). Remaining: the target keeps sll v0,a0,3 on the live counter before the loop (a0 = 0 is not folded), and the D_801DF460 store address stays lui-at + addu with %lo displacement, while ours hoists the symbol into a register. Both need the constant-fold fence (do { v = 0; } while (0)), which the Haiku rules forbid. Stall, not a boundary.",
+  "by": "manual-4254ab6099b04ce7",
+  "created_at": 1795722704.022696,
+  "score_before": 710,
+  "score_after": 250,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:355e4efbff787640f20df6696968d69c3b1dd340f8773b8d7c598c703a71d6fe"
+ },
+ {
+  "function": "func_800CE950",
+  "text": "Best 250 (saved 270). Entry i*8 folds to 0 and the symbol address is hoisted; both need a fence the Haiku rules forbid.",
+  "by": "manual-4254ab6099b04ce7",
+  "created_at": 1795722709.505631,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:355e4efbff787640f20df6696968d69c3b1dd340f8773b8d7c598c703a71d6fe"
+ },
+ {
+  "function": "func_800CE950",
+  "text": "Best score 35 (revision 538ecbb60fe2a7052d2f), not matched. Source: `i = 0; do { cell = ((i * 8) - i) * 8; *(s32 *)(D_801DF460 + cell) = (s32)(D_801DF490 + cell); i++; } while (i < 0x1D); cell = ((i * 8) - i) * 8; *(s32 *)(D_801DF460 + cell) = 0;` plus the four global stores. This removes the constant-folded `move $a0,$zero` and matches the loop body. Remaining 7 differences are register-only: target keeps the cell offset in $v0 and the stored value in $v1, while ours swaps them. Tried: separate `val` temp (no change), `cell + D_801DF490` operand order (no change). Next step: try a temporary for the cell offset declared in the outer scope, or compile_variants over the statement order of the two stores in the loop.",
+  "by": "claude-haiku-4",
+  "created_at": 1795917620.539027,
+  "score_before": 250,
+  "score_after": 35,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:355e4efbff787640f20df6696968d69c3b1dd340f8773b8d7c598c703a71d6fe"
+ },
+ {
+  "function": "func_800CE950",
+  "text": "Still best 30 (99.0%), not matched. Also tried: integer-add value form `(s32)D_801DF490 + cell` (30, same diff). Remaining diff is only the $v0/$v1 choice for cell vs value; see previous note for the other tried forms. Next step: compiler_experiments on register allocation, or a pointer-based store index.",
+  "by": "claude-haiku-2",
+  "created_at": 1795918177.438441,
+  "score_before": 35,
+  "score_after": 30,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:355e4efbff787640f20df6696968d69c3b1dd340f8773b8d7c598c703a71d6fe"
+ },
+ {
+  "function": "func_800CE950",
+  "text": "Best 30 (99.0%), revision fec76e54237e0bd5e2dc (same C as the 7ad13f04a6b460f6fb0a recheck). Only diff: register choice. Target holds cell in $v0 and the stored value in $v1 (`subu v0; sll v0,v0,3; addu v1,v0,a1; addu at,at,v0; sw v1`); ours holds cell in $v1 and value in $v0. Tried earlier: integer-add value form (30), cell = ((i*8)-i)*8 with no t (35), and several declaration/temporary variants; 20 compiles with no better score. Next step: a pointer-typed local `s32 *p = (s32 *)(D_801DF460 + cell)` and store `*p = value`, which changes which temp gets the sll result.",
+  "by": "claude-haiku-6",
+  "created_at": 1795919128.416044,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:355e4efbff787640f20df6696968d69c3b1dd340f8773b8d7c598c703a71d6fe"
+ },
+ {
+  "function": "func_800CE950",
+  "text": "Not matched. Saved best 30 (99%, revision fec76e54237e0bd5e2dc) is still the starting point; only diff is register choice ($v0 vs $v1 for cell/value). Tried this session, all worse: pointer-staged store `p = (s32*)(D_801DF460+cell); *p = ...` (460); `cell = ((i<<3)-i)<<3` inline without t, both loop and tail (140, extra sll/subu in tail and reg swaps). Earlier: integer-add value form (30), cell without t (35). Next step: restore saved 30 C and try declaration order (cell declared before t) or compiler_experiments on regalloc; do not repeat pointer staging.",
+  "by": "claude-haiku-3",
+  "created_at": 1795920162.604434,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:355e4efbff787640f20df6696968d69c3b1dd340f8773b8d7c598c703a71d6fe"
+ },
+ {
+  "function": "func_800CE950",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795924149.4591172,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:355e4efbff787640f20df6696968d69c3b1dd340f8773b8d7c598c703a71d6fe"
  }
 ]
