@@ -11532,5 +11532,81 @@
   "score_before": 745,
   "score_after": 120,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:00219ecda7ec0ebea728a1882c072766b2d509b9bf3d6c1d88c114e2c01fca47"
+ },
+ {
+  "function": "func_80237CB0_code_8022EED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (try_compiler) is 1555 (92.9%). Changes that helped, in order: (1) the display-list pointer goes through `s32 **pp = (s32 **)&D_800AD1E4;` with `p = *pp; *pp = p + 2;` (2846 -> 1555 with the other fixes); (2) `Slot_800BBB88.f0` as `s16` (signed `lh`, not `lhu`), 2846 -> 2651. The C in the claim's machine draft, with those two edits, is the base. Remaining diffs: target loads `&D_800BBC4D` into $s0 before the `lbu` calls and keeps `pp` in $s6, with the 0x1C-offset read after the osVirtualToPhysical call; the target frame is 0x70 with `sw $ra` at 0x6c and `fp` at 0x68 (one more saved reg than ours); the `D_800BBB88` index sequence `sll $v1,$a0,1` / `sll $v1,$v1,2` is ordered differently; the target has one `nop`-less `addiu $v1,$fp,0x64`. Next step: try moving `pp = &D_800AD1E4` to after the first `func_800578C4`/`sprintf` call (so $s0 is loaded first), then re-check frame size. Not tried: the as0004 profile.",
+  "by": "claude-haiku-1",
+  "created_at": 1795915801.1623528,
+  "score_before": 1100,
+  "score_after": 1100
+ },
+ {
+  "function": "func_80237CB0_code_8022EED0",
+  "text": "Not matched. Saved best 1970 remains the best (the 1060 gcc-2.7.2-kmc C was never saved). This session's best rewrite scored 3756 under the function's own profile (sn-n64-272-0001 -O1), revision 7c7b910873471905d368. Gain from 4506: declare `extern u8 D_800BBC4D[];` and index D_800BBC4D[-1], [1], [2] instead of casting `(u8*)&D_800BBC4D`. Casting made GCC use base D_800BBC50 with offsets -4/-2/-1. `char sp30[0x20]` was worse (3771; frame 0x78 vs target 0x70). Remaining diffs: target keeps var_fp in $fp (saves $fp at 0x68, $ra at 0x6c, frame -0x70); my version puts var_fp/temp in $s7 and shifts the whole save area. Target calls ldc1 of D_8022E548 five times, I emit lwc1 x10, so the f64 constant chain differs. Next step: make var_fp a function-scope s16 declared before temp_s5 so it is allocated first, and fold `(f32)(temp_a1*0xA+0xA) * D_8022E548` into one local f64 so the ldc1 is shared.",
+  "by": "claude-haiku-6",
+  "created_at": 1795941926.317922,
+  "score_before": 1970,
+  "score_after": 1970,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a626ecb704fca8cd7de7e8dcb323e7f1d503b8fe57faaab64b436317b19c7f5d"
+ },
+ {
+  "function": "func_80237CB0_code_8022EED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort and released without a compile of my own. Not attempted. The best saved C is in the handoff above (score 1970 under the function's own profile; a 3756 rewrite at revision 7c7b910873471905d368; the 1060 gcc-2.7.2-kmc result was never saved). Next step: start from get_candidate(revision=\"7c7b910873471905d368\") and reuse the D_800BBC4D[-1]/[1]/[2] indexing, then try_compiler with the gcc-2.7.2-kmc profile to confirm the 1060 result.",
+  "by": "claude-haiku-4",
+  "created_at": 1795943835.309649,
+  "score_before": 1100,
+  "score_after": 1100
+ },
+ {
+  "function": "func_80237CB0_code_8022EED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (try_compiler): (a) current C = 1060; (b) changing Slot_800BBB88.f0 from u16 to s16 (target uses `lh` on D_800BBB88) = 865 (best); (c) also declaring temp_fp = var_fp + 0x64 as a separate s32 = 1135 (worse, discard). Remaining diff in the 865 version: target computes `addiu $fp/$v1, var_fp, 0x64` then subtracts from var_s4*0x32, while ours folds it to `addiu -0x64`; the first call's result is kept in $s1 and the third call's in $fp in the target, while ours swaps them. Next step: compile the 865 source (f0 as s16) under the function's own profile with compile_and_diff, then try swapping the order of the two func_80057108 calls (temp_s1 vs var_fp) or moving the var_fp block before the temp_s1 call.",
+  "by": "claude-haiku-7",
+  "created_at": 1795947342.191802,
+  "score_before": 1100,
+  "score_after": 1100
+ },
+ {
+  "function": "func_80237CB0_code_8022EED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 with f0 declared s16 (the 865 variant): still 865 (96.1%), not matched, 117 diff rows. Prologue/loop mostly align (both use lh on D_800BBB88, same sp layout). Remaining clear diff: target computes `addiu $v1,$fp,0x64` then subtracts from var_s4*0x32, while mine emits `addiu $v0,$v0,-0x64` on the product. Also the D_800AD200+0x11308 and D_800AD1E4 address pieces are hoisted into different s-registers (target uses lui $at + addu $at; mine uses $s0). Next step: express temp_s5 as (var_s4 * 0x32) - var_fp - 0x64 with var_fp already offset, or try a single s32 local for var_fp+0x64 declared before the loop. A separate s32 temp for that alone was worse (1135) under the function's own profile, so judge under kmc.",
+  "by": "claude-haiku-8",
+  "created_at": 1795948291.281448,
+  "score_before": 1100,
+  "score_after": 1100
+ },
+ {
+  "function": "func_80237CB0_code_8022EED0",
+  "text": "Not matched. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (try_compiler) the s16 f0 version scores 865 (96.1%). Under the function's own profile the saved C is 1970; a branch_orientation repair scored 2470 (worse). Remaining first semantic diff: target computes `addiu $v1,$fp,0x64` and subtracts from var_s4*0x32; ours emits `addiu $v0,$v0,-0x64`. Also target's loaded D_800BBB88 value is `lh` (fixed in the s16 variant) and the `lui $at` vs `lui $v0` regalloc. Next step: under try_compiler, try `temp_s5 = (var_s4 * 0x32) - var_fp - 0x64;` with the s16 f0, to see whether folding moves to the target's shape.",
+  "by": "claude-haiku-2",
+  "created_at": 1795949345.675746,
+  "score_before": 1970,
+  "score_after": 1970,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a626ecb704fca8cd7de7e8dcb323e7f1d503b8fe57faaab64b436317b19c7f5d"
+ },
+ {
+  "function": "func_80237CB0_code_8022EED0",
+  "text": "Not matched. Re-judged the saved C under the function's own profile: 1970 (91.0%), target 220 insns vs ours 224. Clear diffs: (1) target uses `ldc1` for the f64 constants D_8022E548..D_8022E560 (ours emits paired `lwc1` loads, so the f64 constants or FPU mode look wrong); (2) target loads the D_800BBB88 field with `lh` (signed), ours uses `lhu`, so the f0 field should be s16; (3) `addiu $v1,$fp,0x64` then subtract vs ours `addiu $v0,$v0,-0x64`. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 with f0 as s16 the score was 865, still not matched. Next step: try the f0-as-s16 change under the function's own profile first to confirm the lh, then check whether the ldc1 vs lwc1 difference is a float-mode/compiler setting (search_flags) before editing the arithmetic.",
+  "by": "claude-haiku-5",
+  "created_at": 1795950723.720928,
+  "score_before": 1970,
+  "score_after": 1970,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a626ecb704fca8cd7de7e8dcb323e7f1d503b8fe57faaab64b436317b19c7f5d"
+ },
+ {
+  "function": "func_80237CB0_code_8022EED0",
+  "text": "Key discovery: this unit is built by gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, NOT the default SN64 profile. Under KMC -O1 the same C scores 865 (96.1%) and has NO ldc1/lwc1 mismatch; under SN64 -O1 it scores 1770 and emits lwc1 pairs for the f64 constants. Changed Slot_800BBB88.f0 from u16 to s16: SN64 1970 -> 1770, and KMC 865 with that fix. Failed KMC trials (all neutral or worse): separate temp for the func_80057108(0) argument (865), temp_off for var_fp+0x64 (1135), (u16)var_s4<2U (1065), explicit (s32) cast on var_fp+0x64 (865), splitting the D_800BBB88 assignment (865). Residual KMC diff: 14 reordered, 11 regalloc, 1 operand, 1 missing (call delay-slot placement, addiu $v1,$fp,0x64 vs addiu $v0,$v0,-0x64, andi $v0,$s4,0xffff).",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795954979.7190778,
+  "score_before": 1970,
+  "score_after": 1770,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a626ecb704fca8cd7de7e8dcb323e7f1d503b8fe57faaab64b436317b19c7f5d"
+ },
+ {
+  "function": "func_80237CB0_code_8022EED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 226-insn function, heavily worked. Best under project SN64 profile 1770; same C under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 scores 865 (96.1%) with NO lwc1/ldc1 FP mismatch \u2014 strong evidence this unit needs the KMC profile. Changed Slot_800BBB88.f0 from u16 to s16 (SN64 1970->1770, KMC 865). Failed KMC trials (all neutral or worse): temp arg for first func_80057108 call, temp_off, (u16)var_s4<2U, explicit (s32) cast, split display-list assignment; SN64 -mfp64 1855, -O2 12465, sn-n64-272-0004 3315. Remaining first semantic diff: target computes `addiu $v1,$fp,0x64; subu $s5,$v0,$v1` with sign-extended sll/sra var_s4 before the multiply; ours emits `addiu $v0,$v0,-0x64`.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795957878.578104,
+  "score_before": 1100,
+  "score_after": 1100
  }
 ]

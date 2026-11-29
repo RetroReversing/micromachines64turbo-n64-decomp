@@ -1,37 +1,19 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
-extern u32 m2c_bits;
-#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
-extern f32 m2c_fbits;
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-s32 func_8002AA1C(s32 *, s16 *, s16 *, s32);    /* extern */
-s16 func_80057108(u8);                              /* extern */
-s32 func_800578C4(s32 *, s16, s32);     /* extern */
-s32 func_80057B60(s32 *, s32 *, s32); /* extern */
-s32 func_800E6A94();                                /* extern */
-s32 func_800EA940(s32);                     /* extern */
-s32 func_800EFB58(void *, s32, s32);    /* extern */
-s32 func_800F5480_code_800F4F08(s32, s16, s32); /* extern */
-s32 osVirtualToPhysical(s32);                       /* extern */
-s32 sprintf(s32 *, s32 *, s32 *, s32); /* extern */
+s32 func_8002AA1C(s32 *, s16 *, s16 *, s32);
+s16 func_80057108(u8);
+s32 func_800578C4(s32 *, s16, s32);
+s32 func_80057B60(s32 *, s32 *, s32);
+s32 func_800E6A94();
+s32 func_800EA940(s32);
+s32 func_800EFB58(void *, s32, s32);
+s32 func_800F5480_code_800F4F08(s32, s16, s32);
+s32 osVirtualToPhysical(s32);
+s32 sprintf(s32 *, s32 *, s32 *, s32);
 extern void *D_80096A0C;
 extern s32 D_800AD1E4;
 extern void *D_800AD200;
 extern s32 D_800BBB50;
 extern s32 D_800BBB70;
-typedef struct { u16 f0; u8 pad[42]; } Slot_800BBB88;
+typedef struct { s16 f0; u8 pad[42]; } Slot_800BBB88;
 extern Slot_800BBB88 D_800BBB88[];
 extern s32 D_800BBC4D;
 extern s32 D_8022E530;
@@ -54,7 +36,7 @@ s32 func_80237CB0_code_8022EED0(void) {
     s16 temp_a1;
     s16 temp_s1;
     s16 temp_s5;
-    
+
     s16 var_fp;
     s16 var_s4;
     s32 temp_s0;
@@ -88,7 +70,7 @@ s32 func_80237CB0_code_8022EED0(void) {
         }
         temp_s0 = (*(s32 *)((s8 *)D_800AD200 + 0x11308));
         (*(s32 *)((s8 *)D_800AD200 + 0x11308)) = (s32) (temp_s0 + 0x40);
-        temp_s5 = (var_s4 * 0x32) - (var_fp + 0x64);
+        temp_s5 = (var_s4 * 0x32) - (s16)(var_fp + 0x64);
         sp10[2] = 0;
         sp10[0] = 0;
         sp10[1] = (s16) (s32) ((f64) ((f32) (u16) D_80247A28 * D_8022E568) / D_8022E570);
@@ -109,7 +91,7 @@ s32 func_80237CB0_code_8022EED0(void) {
         (*(s32 **)((s8 *)&D_800AD1E4 + 0)) = (void *) (temp_v1_2 + 8);
         { void *__fence_temp_v1_2; { __fence_temp_v1_2 = temp_v1_2; } (*(s32 *)((s8 *)__fence_temp_v1_2 + 0)) = 0xBD000000; }
         (*(s32 *)((s8 *)temp_v1_2 + 4)) = 0;
-        if ((D_80247A20 != 0) && ((u32) (var_s4 & 0xFFFF) < 2U))
+        if ((D_80247A20 != 0) && ((u16) (var_s4 + 0x10000) < 2U))
         {
             func_800F5480_code_800F4F08(0x12, (s16) (temp_s5 + 0x94), 0x90);
         }
