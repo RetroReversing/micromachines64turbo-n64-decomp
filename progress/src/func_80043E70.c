@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 func_8004400C();
 s32 func_80044244();
 extern u8 D_80093268;
@@ -20,16 +19,18 @@ void func_80043E70(void) {
     s32 temp_s0;
     s32 temp_v0;
     s32 var_s0;
-    
+
     s32 var_s1;
     s32 var_s1_2;
     s32 var_v0;
     s32 pad[4];
 
     var_s1 = 0;
-    if (D_80093274 > 0) {
-        var_s0 = 0 * 2;
-        do {
+    if (D_80093274 > 0)
+    {
+        do
+        {
+            var_s0 = var_s1 * 2;
             temp_s0 = (var_s0 + var_s1) * 4;
             temp_v0 = var_s1 * 0x270;
             *(D_800B2DB0 + temp_s0) = *(D_802082C5 + temp_v0);
@@ -43,22 +44,25 @@ void func_80043E70(void) {
             *(s32 *)(D_800B2DAC + temp_s0) = D_80094274;
             D_80094274 += 0x20;
             *(D_800B2DB2 + temp_s0) = 0;
-            var_s0 = var_s1 * 2;
         } while (var_s1 < D_80093274);
     }
-    var_s0 = 1;
-    if (D_80093268 == 0) {
+    if (D_80093268 != 0)
+    {
+      var_s0 = 1;
+    }
+    else
+    {
         var_s0 = D_80093274;
     }
     var_s1_2 = 0;
-    if (var_s0 > 0) {
-        var_v0 = 0 * 4;
+    if (var_s0 > 0)
+    {
         loop_1: {
+            var_v0 = var_s1_2 * 4;
             temp_a0_2 = *(s16 *)(D_802082C6 + ((((var_v0 + var_s1_2) * 8) - var_s1_2) * 0x10));
             temp_a1 = *(s32 *)(D_800B2DA8 + (var_s1_2 * 0xC));
             var_s1_2 += 1;
             func_80044244(temp_a0_2, temp_a1);
-            var_v0 = var_s1_2 * 4;
         } if (var_s1_2 < var_s0) { goto loop_1; }
     }
 }
