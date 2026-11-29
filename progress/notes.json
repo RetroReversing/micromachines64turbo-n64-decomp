@@ -2827,14 +2827,6 @@
   "score_after": 60
  },
  {
-  "function": "func_800E7FD4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] mm-h11 (Haiku): saved best 205 (-O1 draft). Target counts with one register a1 (raw counter) and a masked copy v0 = a1 & 0xff, and reuses the masked arg3 in the loop compare; the draft adds a stray move $t0,$zero from its 0 & 0xFF copy. Tried: var_v0 = var_a1 & 0xFF (205, the stray move remains); s32 instead of u8 for the copy (295); arg3 masked inside the branch (325); compare against temp_v0 (325); var_v0 = var_a1 (600). Open: why the masked copy takes its own register beside the counter. Not a boundary or SDK problem.",
-  "by": "manual-cbb2ea85f89b4b06",
-  "created_at": 1795707242.267047,
-  "score_before": 205,
-  "score_after": 205
- },
- {
   "function": "func_80066548",
   "text": "Hand-off of func_80066548: best 20 (4 differing rows) in /tmp/dd-mm-h12/cand/b1.c.\n\nRemaining rows (marker | target | candidate):\n  r | move $v0, $zero | move $a2, $zero\n  r | move $v1, $zero | move $a3, $zero\n  r | sw $v0, ($a0) | sw $a2, ($a0)\n  r | sw $v1, 4($a0) | sw $a3, 4($a0)\n\nRegister pairs (explain_regs.py):\n  $a2 where the target has $v0 (2 rows):\n  $a3 where the target has $v1 (2 rows):\n\nTried (approach: score):\n  - saved best, 32-bit zero locals and stores: 210\n  - *(s64 *)D_800BD2B8 = 0 (judge 20, saved): 20\n  - s64 zero local z = 0, stored: 20\n  - s64 store with do-while fence: 20\n  - two s32 zero locals, lo/hi at offsets 0/4 (order swapped): 805\n  - -O2 profile on the 64-bit store: 290\n  - gcc-2.8.1-pm -O2: 510\n  - sn-n64-272-0001 -G8 -mips2 -O2: 290\n\nFindings:\nSaved best now the 64-bit zero store (20): the target's two sw of $v0/$v1 are a DImode store; greg says the DI pseudo is spilled at reload (Spilling reg 6/7), reload takes $a2/$a3, target $v0/$v1. Remaining rows are register rows only.",
   "by": "manual-9a41b952bbe24484",
@@ -5915,22 +5907,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:64fc391a4ca48c655d0901492f71e4e89ca23ce60d55735c8b42949c878f99c7"
  },
  {
-  "function": "func_800E7FD4",
-  "text": "Small-model attempt at func_800E7FD4: 3 tries.\n  best 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 60 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 260 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 320 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 8735 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g\nTried: a clean rewrite of the loop (425); saved best with the guard re-reading the stored value (60); plain truth-test guard (60). Gap: GCC places the beqz before the sw 0x87C store; the target stores then branches.",
-  "by": "manual-8726c4ad64934621",
-  "created_at": 1795865002.86173,
-  "score_before": 60,
-  "score_after": 60
- },
- {
-  "function": "func_800E7FD4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_800E7FD4: 3 tries.\n  best 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 60 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 260 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 320 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 8735 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g\nTried: a clean rewrite of the loop (425); saved best with the guard re-reading the stored value (60); plain truth-test guard (60). Gap: GCC places the beqz before the sw 0x87C store; the target stores then branches.",
-  "by": "manual-8726c4ad64934621",
-  "created_at": 1795865003.1682198,
-  "score_before": 60,
-  "score_after": 60
- },
- {
   "function": "func_800DC86C",
   "text": "Small-model attempt at func_800DC86C: 1 tries.\n  best 240 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 240 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 705 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1525 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 10608 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g\nTried: saved best with func_800DC828(0, 0) and a two-argument prototype (240, worse than the saved 205, not submitted). Gap: the first loop's counter and constants are allocated to other registers (a2/a1 for 0xFE, -4) and the loop index is computed from v1. Not matched.",
   "by": "manual-9041e4348eb24388",
@@ -7348,5 +7324,29 @@
   "created_at": 1795722307.2254279,
   "score_before": 240,
   "score_after": 240
+ },
+ {
+  "function": "func_800E7FD4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] mm-h11 (Haiku): saved best 205 (-O1 draft). Target counts with one register a1 (raw counter) and a masked copy v0 = a1 & 0xff, and reuses the masked arg3 in the loop compare; the draft adds a stray move $t0,$zero from its 0 & 0xFF copy. Tried: var_v0 = var_a1 & 0xFF (205, the stray move remains); s32 instead of u8 for the copy (295); arg3 masked inside the branch (325); compare against temp_v0 (325); var_v0 = var_a1 (600). Open: why the masked copy takes its own register beside the counter. Not a boundary or SDK problem.",
+  "by": "manual-cbb2ea85f89b4b06",
+  "created_at": 1795707242.267047,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "func_800E7FD4",
+  "text": "Small-model attempt at func_800E7FD4: 3 tries.\n  best 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 60 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 260 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 320 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 8735 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g\nTried: a clean rewrite of the loop (425); saved best with the guard re-reading the stored value (60); plain truth-test guard (60). Gap: GCC places the beqz before the sw 0x87C store; the target stores then branches.",
+  "by": "manual-8726c4ad64934621",
+  "created_at": 1795865002.86173,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "func_800E7FD4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_800E7FD4: 3 tries.\n  best 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 60 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 260 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 320 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 8735 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g\nTried: a clean rewrite of the loop (425); saved best with the guard re-reading the stored value (60); plain truth-test guard (60). Gap: GCC places the beqz before the sw 0x87C store; the target stores then branches.",
+  "by": "manual-8726c4ad64934621",
+  "created_at": 1795865003.1682198,
+  "score_before": 60,
+  "score_after": 60
  }
 ]
