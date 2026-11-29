@@ -45,12 +45,13 @@ void func_8003CEE4(void) {
                     var_s0 += 1;
                 }
             } else {
-                temp = (((var_v0_2 + var_s0) * 8) - var_s0) * 0x10;
+                temp = ((((var_s0 * 4) + var_s0) * 8) - var_s0) * 0x10;
                 *(s32 *)(D_8020822C + temp) = 0;
 block_12:
                 var_s0 += 1;
             }
             
+
         
     }
     if (D_800B282C >= 2) {
