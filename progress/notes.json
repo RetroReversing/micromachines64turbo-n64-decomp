@@ -13096,5 +13096,57 @@
   "created_at": 1795945153.8045282,
   "score_before": 285,
   "score_after": 123
+ },
+ {
+  "function": "func_80238778_code_8022EED0",
+  "text": "Hard 96-insn switch; 77 attempts/5 agents, best 2575 (saved_best rev b6f66f4aa49f0f911227). Decoded target: x=func_800684A0(); y=x^D_80247A30; m=x&0xffff; D_80247A30=m; call func_80068454() with `and $s0,$v0,$v1` (s0=y&m) in delay slot; s1=func_80238510_code_8022EED0(); u8 D_800BBBA8 dispatch: case1 -> if(s0&0x9000){func_80031B14(6); D_800BBBA8=2; func_800572EC(&D_800BBBA8+1,3,15,15,0,320,1); func_800E6C9C(6,3); func_80031B14(10);} return 0; case0 -> if(!func_800570B8(D_800BBBA9[0]) && (s1&0xff)) D_800BBBA9[-1]=1; return 0; case2 -> if(!func_800570B8(D_800BBBA9[0]) && (s1&0xff)) return 1; return 0; default 0. Target dispatch is `beq v1,1,L1; slti v0,v1,2; beql v0,0,L2; addiu v0,2; beqz v1,L0; addiu v0,0; j return` (slti decision tree). Frame 0x30, ra@0x28 s1@0x24 s0@0x20, args 0x10..0x18.\n\nTried clean C if/else chain order 1,2,0 with all locals declared first: score 4905, frame 0x2c, bne dispatch, D_80247A30 allocated to $s1 and D_800BBBA8 to $s0 (opposite of target). Did not beat saved best; move-on budget exhausted.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795914008.132361,
+  "score_before": 2575,
+  "score_after": 2575,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:8b8f49abafead31605de43133e6a70dd2c793315f6142b8545955129641adda8"
+ },
+ {
+  "function": "func_80238778_code_8022EED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: the held candidate is the m2c draft, which doesn't compile (undeclared D_800BBBA8/D_800BBBA9 and repair-scaffold variables). Saved best 2575 after 77 attempts by others. Prior handoff's decode is the best starting point: x=func_800684A0(); y=x^D_80247A30; m=x&0xffff; D_80247A30=m; func_80068454() with s0=y&m in its delay slot; s1=func_80238510_code_8022EED0(); then a switch on D_800BBBA8. Next step: rewrite from the decode with a clean switch (no repair scaffolding), not from this draft.",
+  "by": "claude-haiku-3",
+  "created_at": 1795922520.96243,
+  "score_before": 2575,
+  "score_after": 2575
+ },
+ {
+  "function": "func_80238778_code_8022EED0",
+  "text": "Best now 2020 (revision e4d5030f98c49971e4fe, compiles; saved 2575 was an m2c draft that does not compile). Control flow is recovered: x=func_800684A0(); y=x^D_80247A30; m=x&0xFFFF; D_80247A30=m; func_80068454(); s0=y&m; s1=func_80238510_code_8022EED0(); switch on D_800BBBA8 (0: if func_800570B8(D_800BBBA9)&0xFF return 0 else if (s1&0xFF) D_800BBBA8=1; return 0. 1: if (s0&0x9000){func_80031B14(6); D_800BBBA8=2; func_800572EC(&D_800BBBA9,3,0xF,0xF,0,0x140,1); func_800E6C9C(6,3); func_80031B14(0xA);} return 0. 2: as 0 but returns (s1&0xFF)!=0. default: 0). Remaining diff is register allocation: the compiler keeps m in $s0 and y in $s1, while the target keeps y&m in $s0 and the 80238510 result in $s1; the target also computes the D_800BBBA9 base once in $s0 (lui/addiu $s0 then lbu 0($s0), sb -1($s0)), which the compile does not. Tried: none beyond this shape (only one compile in this claim after the draft). Next step: write the case-0 branch with a shared `u8 *p = &D_800BBBA9;` pointer so the base stays in $s0, and use `D_800BBBA8 = 1` through `p[-1]`.",
+  "by": "claude-haiku-8",
+  "created_at": 1795930755.971385,
+  "score_before": 2020,
+  "score_after": 2020,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8b8f49abafead31605de43133e6a70dd2c793315f6142b8545955129641adda8"
+ },
+ {
+  "function": "func_80238778_code_8022EED0",
+  "text": "Tried the `u8 *p = &D_800BBBA9` variant (revision 8f96114d1a85acf8e11c): worse, 3076 vs saved 2020. It adds an $s2 spill and the prologue layout moves (sw $ra at 0x28 in the target, 0x2c in mine). Saved best stays 2020 (revision e4d5030f98c49971e4fe). Next step: start from the 2020 base, not this pointer variant. Only the x/y/m values need to be kept in $v0/$v1 at the store, so try the `y`/`m` declarations as temporaries inside one expression (`D_80247A30 = m; s0 = (x ^ D_80247A30) & m;` after the call) to see whether GCC then keeps them in $v0/$v1.",
+  "by": "claude-haiku-6",
+  "created_at": 1795932382.23182,
+  "score_before": 2020,
+  "score_after": 2020
+ },
+ {
+  "function": "func_80238778_code_8022EED0",
+  "text": "Saved best 2020 (77.0%) at revision e4d5030f98c49971e4fe. Compiled it: 2020. Tried reordering the local declarations (s1,s0,m,y,x): no effect. Target keeps x in $s0, y in $v0 and m in $v1 at the first store (lui $v0 / lw $v0 / xor $v0,$s0,$v0 / andi $v1,$s0,0xffff); ours puts y in $s1 and m in $s0. Next step: express the first block with explicit temporaries so y is produced directly into $v0 (e.g. y = (x ^ D_80247A30) as a single expression before m is computed), and check the switch's case-0 loads that use D_800BBBA9 via a pointer ($s0 = &D_800BBBA9 with lbu/sb through it).\nReordered local declarations to s1,s0,m,y,x.\nScore 2020 unchanged; same diff rows.",
+  "by": "claude-haiku-2",
+  "created_at": 1795933339.879731,
+  "score_before": 2020,
+  "score_after": 2020,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8b8f49abafead31605de43133e6a70dd2c793315f6142b8545955129641adda8"
+ },
+ {
+  "function": "func_80238778_code_8022EED0",
+  "text": "Improved inherited best 2020 -> 600 (93.1%); only 3 opcode diffs remain, all in case 2's return path. Target: `bnez $v0,0x148` (x2) and `addiu $v0,$zero,1` in the second branch's delay slot. Candidate: `bnel $v0,$zero,0x148`, then `j func+0x148` / `sltu $v0,$zero,$v0`. Key fixes that produced the gain (saved best revision 1a700674449fb4c42a2e): (1) reuse `s0` for the func_800684A0 call result, then overwrite `s0 = y & m;` BEFORE `func_80068454()` \u2014 puts x in $s0, y in $v0, m in $v1, s0var in $s0, s1var in $s1; (2) case 0 reuses `s0 = (s32)&D_800BBBA9`, `func_800570B8(*(u8*)s0)`, `*(u8*)(s0-1)=1` \u2014 a separate function-scope `u8 *p` adds an $s2 spill (score 1895); (3) case 1 declares `u8 *q;` in the case block, `q=&D_800BBBA8; *q=2; func_800572EC(q+1,...)` \u2014 gives target's `sb $v0,($a0)` / `addiu $a0,$a0,1`. Tried and REJECTED (no change, still 3 diffs): case2 as explicit `if(res) return 0; if(s1&0xff) return 1; return 0;`, as `(s1&0xff)!=0` return expression, with `s32 ret` in if/else-if/else, and m2c `var_v0` nesting (1110). `&D_800BBBA8+1` instead of q+1 produced identical output. Local repair width families gave no improvement.\ncase2 spellings: explicit if/else returns, != 0 comparisons, s32 ret in if/else-if/else, m2c var_v0 nesting, local repair width families\nall produced identical 3 opcode diffs (bnel/j/sltu vs bnez/bnez/addiu) or regressed; saved best remains 600",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795939560.4343522,
+  "score_before": 2020,
+  "score_after": 600,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8b8f49abafead31605de43133e6a70dd2c793315f6142b8545955129641adda8"
  }
 ]
