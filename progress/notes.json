@@ -9055,5 +9055,41 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3ae2063ae7643c8e8afb183ac803576694d32ce7099f52e060750cc7b8a0dae"
+ },
+ {
+  "function": "func_8004D668",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 54; 7 differing rows (5 register, 2 reordered; advisory).\nTarget: \nCandidate: addu $v0, $v0, $t3\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addu $v0, $v0, $v1\n  = sll $v0, $v0, 2\no T:  | C: addu $v0, $v0, $t3\n  = andi $v1, $a2, 0xffff\no T: addu $v0, $v0, $t3 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nLow progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 44; 10 differing rows (10 register; advisory).\nTarget: lui $t3, %hi(D_800B3C10)\nCandidate: lui $t2, %hi(D_800B3C10)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = beqz $v0, 0x1dc\n  = move $a2, $zero\nr T: lui $t3, %hi(D_800B3C10) | C: lui $t2, %hi(D_800B3C10)\nr T: addiu $t3, $t3, %lo(D_800B3C10) | C: addiu $t2, $t2, %lo(D_800B3C10)\nr T: addiu $t2, $zero, 0xff | C: addiu $t3, $zero, 0xff\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nSaved best revision 5ad2a088b78ee39c59f7 scores 30: all 121 instructions and order match; only six register rows remain. Candidate uses a block-local `u8 *p = &((struct { u8 f0[52]; } *)D_800B3C10)[index].f0[i]; tile = *p;`, which improved 85 -> 30 by fixing address-add association/order. Remaining target/candidate: target `addu v0,v0,t3; addu v0,v0,v1; lbu a0` vs candidate `addu v1,v1,t3; addu v0,v0,v1; lbu v1`, and tile clamp uses v1 instead of a0. Wrapping the load+clamp in `do { ... } while (0)` scored 50: tile load/clamp registers matched a0, but D_800B3C10 base and 0xFF constant swapped t3/t2 (and base add still v1). Reusing arg0 for tile, removing index, s32 index with explicit u16 casts, pointer/address variants, declaration order, typed u8/u16 tile, and local repair families did not improve 30.",
+  "by": "opencode-hungerg-free-2",
+  "created_at": 1795910770.224181,
+  "score_before": 845,
+  "score_after": 30,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:76d320851b57f5e9fb588427fc57ce231e18966e536eeffe2b7edf52e18bc696"
+ },
+ {
+  "function": "func_8004D668",
+  "text": "Session 3 (ending): the held candidate 4b9b58c45da2 is the worse flat-index variant (235). The saved best (score 30, struct-pointer form in the notes above) is the one to start from. Remaining diff is six register rows in the byte-load block. Next step: restore saved_best and try `i` as s32 in the byte-load block only.",
+  "by": "claude-haiku-6",
+  "created_at": 1795919798.420701,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:76d320851b57f5e9fb588427fc57ce231e18966e536eeffe2b7edf52e18bc696"
+ },
+ {
+  "function": "func_8004D668",
+  "text": "Re-verified saved best (revision 444244581b2f48fe808d) scores 30 with 6 register-only rows, all in the byte-load block (addu $v0,$v0,$t3 / lbu / addiu -0x20 / andi 0xff). Changing `u16 i` to `s32 i` gives 995 (worse, structure changes: blez instead of beqz and slt instead of sltu) - do not repeat. Next step: keep u16 i and change only the tile temporary lifetime (e.g. compute `tile` via a separate u8 temp in the byte-load block), not the loop counter type.",
+  "by": "claude-haiku-7",
+  "created_at": 1795920766.9002628,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:76d320851b57f5e9fb588427fc57ce231e18966e536eeffe2b7edf52e18bc696"
+ },
+ {
+  "function": "func_8004D668",
+  "text": "Still 30 (6 register rows) under the function's own profile. Tried: (1) the saved C recompiled, unchanged, score 30; (2) the byte temp moved to a separate `u8 *p` assigned before `tile = *p;`, score 30 with identical diff. Neither changed the allocation. The target loads the byte into $a0 and computes tile in $v0 (addu $v0,$v0,$t3; lbu $a0,($v0); addiu $v0,$a0,-0x20), while mine loads into $v1. Next step: a variant where the loaded byte is itself the (u8) cast of an expression, e.g. tile = (u8)*p with the range check on a separate s32, or the table read through a `u8 *base` local that is set after the divisor switch. Untested. Note: s32 i was already tried (worse, 995).",
+  "by": "claude-haiku-2",
+  "created_at": 1795921761.754894,
+  "score_before": 30,
+  "score_after": 30,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:76d320851b57f5e9fb588427fc57ce231e18966e536eeffe2b7edf52e18bc696"
  }
 ]
