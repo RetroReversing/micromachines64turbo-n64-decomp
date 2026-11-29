@@ -4792,14 +4792,6 @@
   "score_after": 2615
  },
  {
-  "function": "func_8008A7D0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 260 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (another optimisation level of its compiler), the saved C scores 6000 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-4294968503-lane-0",
-  "created_at": 1795849038.807394,
-  "score_before": 6000,
-  "score_after": 260
- },
- {
   "function": "func_80075130",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 6101 under sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float (another optimisation level of its compiler), 7196 under its own settings (the saved C: 5980); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-4294968154-lane-0",
@@ -10230,5 +10222,48 @@
   "score_before": 14124,
   "score_after": 14124,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9de34cf9a5fbed1a0e168d3b90d103c91a60a2fa3e58d85e35c945568adbce0"
+ },
+ {
+  "function": "func_8008A7D0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 260 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (another optimisation level of its compiler), the saved C scores 6000 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-4294968503-lane-0",
+  "created_at": 1795849038.807394,
+  "score_before": 6000,
+  "score_after": 260
+ },
+ {
+  "function": "func_8008A7D0",
+  "text": "Best under sn-n64-272-0006 -G0 -mips3 -O0 -g -mgas -meb -mhard-float is 105 (zero-check first, then if (arg0 > 0.0f) positive poly, else negated branch with D_80027790 / poly2). Remaining diff: target loads D_80027718 straight into $f0 for the zero return; mine loads into $f2 then mov.s. Tried and worse: zero-check after positive branch (1330), else-if chain (305). Next step: find a way to make the f32 global return load target $f0 directly (e.g. try_local_repairs on the 105 revision). Not exact, so suggest refuses.",
+  "by": "claude-haiku-2",
+  "created_at": 1795913768.726159,
+  "score_before": 12490,
+  "score_after": 12490,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:4e0beb46a47913e9538bbb3931af6f1bd83916fe97850163841bed6c48ec019c"
+ },
+ {
+  "function": "func_8008A7D0",
+  "text": "Not matched. Under the function's default profile (sn-n64-272-0001 -O1) the target is an -O0 frame (addiu $sp,-0x10, fp-based), so that profile scores 12490 and can't match. Under sn-n64-272-0006 -G0 -mips3 -O0 -g -mgas -meb -mhard-float the saved C scores 105; the only remaining diff is the zero return: target `lwc1 $f0,D_80027718` directly, mine `lwc1 $f2` + `mov.s $f0,$f2`. Tried under 0006 and worse: zero check after the positive branch (1070), a `zero = 0.0f` local (405, adds a stack round-trip). Next step: under 0006 try a `f32` return-value local for the zero case, or try_compiler with an explicit cast on the zero load. Only suggest() if exact under 0006.",
+  "by": "claude-haiku-8",
+  "created_at": 1795930994.815253,
+  "score_before": 12490,
+  "score_after": 12490,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4e0beb46a47913e9538bbb3931af6f1bd83916fe97850163841bed6c48ec019c"
+ },
+ {
+  "function": "func_8008A7D0",
+  "text": "Not matched. The target is an -O0 frame (addiu $sp,-0x10; fp-based), so the default sn-n64-272-0001 -O1 profile cannot match (12490 here, saved best 5985 stays). Under sn-n64-272-0006 -G0 -mips3 -O0 -g -mgas -meb -mhard-float the saved C scores 105 (99.3%); the only diff is the zero return: target loads D_80027718 straight into $f0 then jumps to the epilogue, mine goes through $f2 + mov.s. Tried under 0006: `return (f32)D_80027718` (still 105); zero test moved to an `else if` after the >0 branch (1330, worse). Next step: under 0006 keep the early zero return and vary only that expression. Do not change the polynomial.\n0006 -O0 zero-return spellings and branch reorder\n105 for cast spelling; 1330 for else-if order",
+  "by": "claude-haiku-7",
+  "created_at": 1795932548.4800599,
+  "score_before": 5985,
+  "score_after": 5985
+ },
+ {
+  "function": "func_8008A7D0",
+  "text": "Under sn-n64-272-0006 -G0 -mips3 -O0 -g: saved C re-verified at 105 (99.3%); variant `sp0 = D_80027718; return sp0;` scored 300; else-if restructure scored 305. Default -O1 profile of this revision scores 12490 (expected: target is -O0 frame).\nBest under 0006 stays 105; only diff is zero return (target lwc1 $f0,D_80027718 directly; mine lwc1 $f2 + mov.s $f0,$f2).",
+  "by": "claude-haiku-1",
+  "created_at": 1795933538.243175,
+  "score_before": 12490,
+  "score_after": 12490,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4e0beb46a47913e9538bbb3931af6f1bd83916fe97850163841bed6c48ec019c"
  }
 ]
