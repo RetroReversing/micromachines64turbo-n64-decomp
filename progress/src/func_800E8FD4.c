@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -21,28 +20,28 @@ void func_800E8FD4(void) {
     char *__base_D_80100A48;
     volatile u64 scratch;
     s32 var_s0;
-    u8 temp_a1;
+    u8 key;
     u8 temp_v1;
-    u8 var_s1;
-  u8 key;
+    s32 var_s1;
     void *temp_s2;
 
     temp_s2 = (M2C_FIELD(D_80096A0C, u8 *, 0x2953) * 0x510) + 0xA8 + D_80096A0C;
     var_s0 = (u8)(M2C_FIELD(D_80096A0C, u8 *, 0x2950));
     temp_v1 = M2C_FIELD(D_80096A0C, u8 *, 0x70);
-    if ((temp_v1 == 4) || (temp_v1 == 6)) {
-        var_s1 = *(D_80100A8C + var_s0);
-    } else {
-        __base_D_80100A48 = D_80100A48;
-        var_s1 = *(__base_D_80100A48 + var_s0);
+    switch (temp_v1) {
+        case 4:
+        case 6:
+            var_s1 = *(u8 *)(D_80100A8C + var_s0);
+            break;
+        default:
+            var_s1 = *(u8 *)(D_80100A48 + var_s0);
+            break;
     }
     if (var_s1 != 0) {
-        s32 var_s0_a1;
-        var_s0_a1 = 0;
-        __repair_rows: {
+        s32 var_s0_a1 = 0;
+        do {
             func_800E8C88(temp_s2, M2C_FIELD(D_80096A0C, u8 *, 0x2950), var_s0_a1, 3);
             var_s0_a1 += 1;
-        }
-if (var_s0_a1 < (s32) (key = var_s1)) goto __repair_rows;
+        } while (var_s0_a1 < (s32) var_s1);
     }
 }

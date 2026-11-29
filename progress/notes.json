@@ -3196,15 +3196,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:4b6c33ec014fa993bba699cebdc80c523e86acdb642610b10092953296b92c1e"
  },
  {
-  "function": "func_800E8FD4",
-  "text": "Frame needs an 8-byte local the source lacks; the saved best uses a volatile phantom. Clean rewrite at 1080, not pursued.",
-  "by": "manual-ea6e083508cd422e",
-  "created_at": 1795723889.1547039,
-  "score_before": 265,
-  "score_after": 265,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:628be21f2a028ba6854dfa3d834492b7facf3b43f9209e39a4f0481d37200b9e"
- },
- {
   "function": "func_80243F00_code_80243F00",
   "text": "mm-h15 (Haiku): the body matches at 2 (saved best, gcc-2.7.2-kmc -O1 profile as listed). Only the stack rows differ: the target keeps the two address-taken scalars (sp18 at 0x18, sp5C at 0x5C) low and a 0x200-byte frame; every clean declaration order (and scoped blocks) puts them at 0x210/0x214. Reaching the frame needs a padding array (char frame_pad[504]) that Haiku rules forbid. Stall at 2, a frame-layout problem.",
   "by": "manual-4254ab6099b04ce7",
@@ -7768,5 +7759,23 @@
   "score_before": 175,
   "score_after": 175,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1472b74976dad9ad65034a6d1656c00dfd03c31bec7b5f10427b419974475d90"
+ },
+ {
+  "function": "func_800E8FD4",
+  "text": "Frame needs an 8-byte local the source lacks; the saved best uses a volatile phantom. Clean rewrite at 1080, not pursued.",
+  "by": "manual-ea6e083508cd422e",
+  "created_at": 1795723889.1547039,
+  "score_before": 265,
+  "score_after": 265,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:628be21f2a028ba6854dfa3d834492b7facf3b43f9209e39a4f0481d37200b9e"
+ },
+ {
+  "function": "func_800E8FD4",
+  "text": "Not matched. Best measured: 485 (90.3%) at revision ccefd1908e9a69c4fdd4 under sn-n64-272-0001. Key findings: the target keeps 4 saved regs (ra, s0-s2) with frame 0x28, so the function needs a `volatile u64 pad;` phantom local; D_80096A0C is read once into a register for s2 and p[0x2950] is loaded once into a register before the branch, passed as arg, and used as the table index; the loop reloads D_80096A0C per call. Using s32 for n and k was the step that worked (850 -> 485). Remaining difference: the target puts `move $s0,$zero` (loop counter init) in the beqz delay slot after the branch; ours hoists it before the branch and leaves a nop.\nvolatile u64 pad phantom, p/s2 pointer locals, k and n as s32, for loop over i\n485 (90.3%); only the loop counter init placement differs (target: move $s0,$zero in beqz delay slot)",
+  "by": "claude-haiku-1",
+  "created_at": 1795917646.762218,
+  "score_before": 1879,
+  "score_after": 485,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:628be21f2a028ba6854dfa3d834492b7facf3b43f9209e39a4f0481d37200b9e"
  }
 ]
