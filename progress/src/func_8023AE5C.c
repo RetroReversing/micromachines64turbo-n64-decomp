@@ -31,50 +31,42 @@ extern s8 D_800BBBE0;
 extern char D_800BD0A0[];
 
 void func_8023AE5C(void) {
-  s32 __repair_temp_v1_wide;
     s32 var_a1;
     s32 var_a0;
-s32 __repair_phase_var_a0;
     u8 temp_v1;
+    s8 *p;
 
     func_800E6C9C(5, 3);
     func_800579AC(D_800BBB50, 1, 1, 1, -0xA0, -0x30, 0x140, 0x40);
-    func_802248D4_code_80222D60(D_800BBB70, D_800BD0A0, 3, 0, 0, 0xAA, -0x24, 0x30, 0x3C, 0x18); func_802248D4_code_80222D60(D_800BBBA8, D_800BD0A0, 3, 0, 0, 0xAA, 0x24, 0x30, 0x3C, 0x18);
-    func_800572EC((0) + 1, 2, 0xF, 0, 0x140, 0, 1);
+    func_802248D4_code_80222D60(D_800BBB70, D_800BD0A0, 3, 0, 0, 0xAA, -0x24, 0x30, 0x3C, 0x18);
+    func_802248D4_code_80222D60(D_800BBBA8, D_800BD0A0, 3, 0, 0, 0xAA, 0x24, 0x30, 0x3C, 0x18);
+    p = &D_800BBBE0;
+    *p = 0;
+    func_800572EC(p + 1, 2, 0xF, 0, 0x140, 0, 1);
     func_80031B14(9);
-    temp_v1 = (*(u8 *)((s8 *)D_80096A0C + 0x70));
-    if (temp_v1 != 3) {
-__repair_temp_v1_wide = temp_v1;
-        __repair_phase_var_a0 = (s32) __repair_temp_v1_wide;
-        if (__repair_phase_var_a0 < 4) {
-            if (__repair_temp_v1_wide != 2) {
-                return;
-            }
-            goto repair_exit;
-        }
-        if (__repair_temp_v1_wide != 4) {
-            if (__repair_temp_v1_wide != 0xB) {
-                return;
-            }
-            goto repair_exit2;
-        }
+    temp_v1 = *(u8 *)((s8 *)D_80096A0C + 0x70);
+    switch (temp_v1) {
+    case 3:
+        var_a0 = func_800EA908(0x7B);
+        var_a1 = 0x18;
+        func_800E6A18(var_a0, var_a1, 0);
+        return;
+    case 4:
         var_a0 = func_800EA908(0x7C);
         var_a1 = 0x19;
         func_800E6A18(var_a0, var_a1, 0);
         return;
+    case 2:
+        var_a0 = func_800EA908(0x7A);
+        var_a1 = 0x17;
+        func_800E6A18(var_a0, var_a1, 0);
+        return;
+    case 0xB:
+        var_a0 = func_800EA908(0x8B);
+        var_a1 = 0x1E;
+        func_800E6A18(var_a0, var_a1, 0);
+        return;
+    default:
+        return;
     }
-    do { var_a0 = func_800EA908(0x7B); } while (0);
-    var_a1 = 0x18;
-    func_800E6A18(var_a0, var_a1, 0);
-    return;
-repair_exit:
-    var_a0 = func_800EA908(0x7A);
-            var_a1 = 0x17;
-            func_800E6A18(var_a0, var_a1, 0);
-            return;
-repair_exit2:
-    var_a0 = func_800EA908(0x8B);
-            var_a1 = 0x1E;
-            func_800E6A18(var_a0, var_a1, 0);
-            return;
 }
