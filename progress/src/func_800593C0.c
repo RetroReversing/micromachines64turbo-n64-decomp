@@ -5,8 +5,6 @@ s32 func_800593C0(u8 *arg0, u8 *arg1)
   s32 var_s3;
   u8 *var_s1;
   u8 *var_s2;
-  s32 temp_v0;
-  int temp;
   do
   {
     do
@@ -23,19 +21,11 @@ s32 func_800593C0(u8 *arg0, u8 *arg1)
   {
     return 0;
   }
-  for (;;)
+  while (*var_s1)
   {
-    temp_v0 = *var_s1;
-    if (temp_v0 == 0)
-    {
-      break;
-    }
-    var_s1 += 1;
-    temp = -((*var_s2) == temp_v0);
-    var_s3 &= temp;
-    var_s2 += 1;
+    { s32 mask = -((*var_s1) == (*var_s2)); var_s3 = var_s3 & mask; }
+    var_s1++;
+    var_s2++;
   }
-
   return var_s3 & 0xFF;
 }
-
