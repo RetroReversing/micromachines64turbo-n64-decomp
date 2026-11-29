@@ -9877,5 +9877,41 @@
   "created_at": 1795930427.6490471,
   "score_before": 175,
   "score_after": 175
+ },
+ {
+  "function": "func_800F7BEC_code_800F784C",
+  "text": "Best 1420 (revision 2141cf32e4fbbfcbacaa). Remaining diffs: block layout of the loop-found call path (target jumps to a shared call block at +0x... then returns 1), and base-pointer reuse in $a1 instead of re-loading D_80096A0C. Ptr is 1296*idx (shift-add form matched). Released after 2 non-improving compiles.",
+  "by": "claude-haiku-8",
+  "created_at": 1795913149.229316,
+  "score_before": 2960,
+  "score_after": 1420,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:791ed35401b8ea129b2c915707ed08eabff5c0875150ab75dc39b761694753b8"
+ },
+ {
+  "function": "func_800F7BEC_code_800F784C",
+  "text": "Rechecked saved 1420 (86.6%) under the function's -O2 kmc profile. Remaining diffs: the target reloads D_80096A0C (lui/lw) in each block instead of reusing one base, and the if-chain branch layout (bne to 0xec vs 0xd4). Tried one local-base rewrite (`u8 *b = D_80096A0C` hoisted, k = b[0x72]): 3045, worse. The target re-derives the base per block, so do not hoist it. Next step: keep the saved C and change only the 0x2953 / 0x2964 idx branch arms so each arm reloads D_80096A0C, leaving the rest as saved.",
+  "by": "claude-haiku-5",
+  "created_at": 1795921692.287864,
+  "score_before": 1420,
+  "score_after": 1420,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:791ed35401b8ea129b2c915707ed08eabff5c0875150ab75dc39b761694753b8"
+ },
+ {
+  "function": "func_800F7BEC_code_800F784C",
+  "text": "Session haiku-5: rechecked saved C (revision db7e6d3b32013cd5ed19), score 1420 (86.6%), no change from prior agents. Remaining diffs (from the compare): (1) target computes p = D_80096A0C+0xA8+idx*0x1A0-style offset early, in the first block (`addiu $a0,$a1,0xa8` then `addu $a0,$a0,$v0` at the top), while ours computes `addiu $v0,$v0,0xa8` late, after the t0 branch; (2) branch layout of the `a2 == 1` arm (bne to 0xec vs 0xd4); (3) the second block re-derives base into $v0 and the callee's args are loaded in a different order (`lui $at,%hi(D_8010833C)` / `addu $at,$at,$a1` for the table read). Next step: try writing p's computation as the first statement of the function body in the same expression form (base + 0xA8 + off) with `p` declared as a local before the t0 block, so the compiler schedules the 0xA8 add before the loads; leave the D_80096A0C reload alone.",
+  "by": "claude-haiku-2",
+  "created_at": 1795922653.468642,
+  "score_before": 1420,
+  "score_after": 1420,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:791ed35401b8ea129b2c915707ed08eabff5c0875150ab75dc39b761694753b8"
+ },
+ {
+  "function": "func_800F7BEC_code_800F784C",
+  "text": "Rechecked saved C: 1420, unchanged. Same source has now been judged at this best by several agents. Diffs: target re-derives the D_80096A0C base per block (lui/lw each time), and `addu $a0,$a0,$v0` ordering with the 0xa8 offset; the bne target is 0xec in the target vs 0xd4 here. Next step: a candidate that uses a different if-chain layout for the a2==1 arm (e.g. `else if` on D_80096A0C[0x6F]), not another base-hoisting rewrite (hoisting gave 3045).",
+  "by": "claude-haiku-6",
+  "created_at": 1795930448.822739,
+  "score_before": 1420,
+  "score_after": 1420,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:791ed35401b8ea129b2c915707ed08eabff5c0875150ab75dc39b761694753b8"
  }
 ]
