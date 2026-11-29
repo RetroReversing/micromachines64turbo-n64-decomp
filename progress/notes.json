@@ -4584,14 +4584,6 @@
   "score_after": 310
  },
  {
-  "function": "func_800411B0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1900 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (another optimisation level of its compiler), 2365 under its own settings (the saved C: 1785); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-4294969220-lane-0",
-  "created_at": 1795831920.859199,
-  "score_before": 1785,
-  "score_after": 1900
- },
- {
   "function": "func_80034B90",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 150 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (10 of its 12 nearest matched neighbours were built with it), the saved C scores 1330 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter-4294967483-lane-0",
@@ -4976,14 +4968,6 @@
   "created_at": 1795886508.999945,
   "score_before": 1137,
   "score_after": 1016
- },
- {
-  "function": "func_800411B0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2435 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (another optimisation level of its compiler), 2900 under its own settings (the saved C: 1655); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter-4294969220-lane-0",
-  "created_at": 1795887260.368704,
-  "score_before": 1655,
-  "score_after": 2435
  },
  {
   "function": "func_800424C8",
@@ -10997,5 +10981,39 @@
   "score_before": 1691,
   "score_after": 1691,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dc80f3062e62f8f775aa84033313acaec2379427a6254fc0104368da0de9c793"
+ },
+ {
+  "function": "func_800411B0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1900 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (another optimisation level of its compiler), 2365 under its own settings (the saved C: 1785); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-4294969220-lane-0",
+  "created_at": 1795831920.859199,
+  "score_before": 1785,
+  "score_after": 1900
+ },
+ {
+  "function": "func_800411B0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2435 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (another optimisation level of its compiler), 2900 under its own settings (the saved C: 1655); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter-4294969220-lane-0",
+  "created_at": 1795887260.368704,
+  "score_before": 1655,
+  "score_after": 2435
+ },
+ {
+  "function": "func_800411B0",
+  "text": "Compiled one structured guess (score 3105, 40 vs 40 insns, control-flow order differs). Target: lbu 0x6A / beqz; lw D_80093268 / bnez; lbu 0x71 / beqz; lbu 0x70 then compare with 7 and 0xB; table path uses sll by 2 then (idx*5)<<4 indexing into D_800942EC plus D_80093278 offset, final lbu. The first branch order in my C is wrong (the target's first beqz goes to the 0xE-return block, not the table block). Next step: restructure the early-return condition as nested ifs matching beqz/bnez order before tuning the table index expression.",
+  "by": "claude-haiku-1",
+  "created_at": 1795945926.651825,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21fbce29a5bd234dfcacb4930296c54589a8e9e6d8f963766c0a12925a150ed6"
+ },
+ {
+  "function": "func_800411B0",
+  "text": "Best candidate is revision de247666205c938c025f, score 730 (39 vs 40 insns). Declared D_80096A0C as void* and used u8 field loads at 0x6A/0x70/0x71/0x75. The 0x70==7 / 0xB chain now compiles correctly with goto blocks. Remaining differences: (1) row 13 target is `bne $v1,$v0,0x98` after the 0xB compare, while my code emits `beq`; the 70==0xB test should jump to the table with bne. (2) The table path: the target computes idx=(arg0*5)<<4, adds D_800942EC, then adds D_80093278 and loads lbu from (v1). My version loads D_80093278 into $at first. (3) The variant with `(s32)D_800942EC` in the index expression changed nothing (same 730). Tried: a version with switch-like ifs scored 1530, and the first version scored 2125.\ngoto-block version with 70==7 beq to block_75, `if (temp_v1 != 0xB) goto table;` fallthrough to block_75\nscored 730 (39 vs 40 insns); the 0xB compare still emits beq not bne, and the table base is loaded into $at before the index add",
+  "by": "claude-haiku-5",
+  "created_at": 1795946926.144346,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21fbce29a5bd234dfcacb4930296c54589a8e9e6d8f963766c0a12925a150ed6"
  }
 ]

@@ -34,7 +34,7 @@ char *__repair_addr;
     __base_D_8009438C = D_800942EC;
 __repair_addr = (char *)((((arg0 << 2) + arg0) << 4) + __base_D_8009438C + D_80093278);
 
-    var_v0 = *(s32 *)(__repair_addr);
+    var_v0 = *(u8 *)(__repair_addr);
     /* Duplicate return node #8. Try simplifying control flow for better match */
     return var_v0;
     return var_v0;
