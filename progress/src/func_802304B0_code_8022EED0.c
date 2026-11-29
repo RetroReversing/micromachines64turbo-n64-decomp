@@ -7,8 +7,8 @@ inline static int inline_fn(s32 arg0, s32 arg1, s32 arg2, s32 *arg3, int arg4, i
 
 s32 func_802304B0_code_8022EED0(s32 arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg4, s32 *arg5)
 {
-  s32 *var_s1;
   s32 var_s0;
+  s32 *var_s1;
   s32 var_v0;
   s32 temp;
   do
@@ -28,28 +28,17 @@ s32 func_802304B0_code_8022EED0(s32 arg0, s32 arg1, s32 arg2, s32 *arg3, s32 arg
         }
         if (arg4 == 0)
         {
-          var_s0 = (*((u8 *) (((char *) var_s1) + 3))) << 8;
-          var_s0 -= 0x200;
+          arg4 = *((u8 *) (((char *) var_s1) + 3));
+          temp = arg4 << 8;
+          arg4 = temp - 0x200;
         }
         else
         {
-          do
-          {
-            do
-            {
-              do
-              {
-                temp = (arg4 + 0x7F) & (~0x7F);
-              }
-              while (0);
-            }
-            while (0);
-          }
-          while (0);
-          var_s0 = temp;
+          arg4 += 0x7F;
+          arg4 &= -0x80;
         }
         var_v0 = 1;
-        if (func_800350B0(arg2, arg0, arg1, arg3, 0x200, var_s0) != 0)
+        if (func_800350B0(arg2, arg0, arg1, arg3, 0x200, arg4) != 0)
         {
           goto block_13;
         }
