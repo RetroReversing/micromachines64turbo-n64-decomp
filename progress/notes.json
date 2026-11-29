@@ -9310,5 +9310,32 @@
   "created_at": 1795913666.659604,
   "score_before": 11995,
   "score_after": 11995
+ },
+ {
+  "function": "func_800F67B0_code_800F4F08",
+  "text": "Best score 115 (4 target instructions differ) at revision cdbcfc453a3ed2e25cd6 (restored as saved_best). Remaining diff is only the top-of-loop global pointer setup: target emits `lui v0,hi(D_80096A0C); lw v0,lo; addu v1,v0,zero; lbu v0,0x6E(v0)`, candidate emits `lui v1; lw v1; lbu v0,0x6E(v1)` \u2014 i.e. candidate lacks the copy into v1 and loads the global into v1 rather than v0. All 88 frame/stack/call/copy instructions otherwise match. Tried: two separate global loads before the branch (score 290, count lands in v1 and copy in a0), q=p alias (still 115 no copy), `u8 *const` pointer (809, frame 0x50 and s1 callee-saved), compiler profiles (current sn-n64-272-0001 -O1 is best; all others >=3424), try_local_repairs families (no change). Structure that worked: Bounds8 sp[3], matched callee prototypes including void func_80044A90(void), s32 count local for blez, explicit p reload at loop bottom.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795913533.872416,
+  "score_before": 789,
+  "score_after": 115,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:ab23ac2fc3507b68a2f10e16a13379f33739af7c3c363f8bd5a23560da679a41"
+ },
+ {
+  "function": "func_800F67B0_code_800F4F08",
+  "text": "Best 115 (4 insns differ), saved_best revision cdbcfc453a3ed2e25cd6. Target top of function: lui v0,hi(D_80096A0C); lw v0; move v1,v0; lbu v0,0x6E(v0): loaded global pointer goes to v1 (p) via a move, but the lbu for count uses the temp v0. Tried without improvement: count=(p=D_80096A0C)[0x6E]; t=D_80096A0C;p=t;count=t[0x6E] (115); t=...;count=t[0x6E];p=t (290, worse); separate limit local after guard (115); p=t;count=p[0x6E] (115). Untested next step: find a source form that forces the first pointer into a temp and then copies it to p before the lbu, e.g. via a volatile-free helper or a block-scoped temp.",
+  "by": "claude-haiku-2",
+  "created_at": 1795921315.867242,
+  "score_before": 115,
+  "score_after": 115,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ab23ac2fc3507b68a2f10e16a13379f33739af7c3c363f8bd5a23560da679a41"
+ },
+ {
+  "function": "func_800F67B0_code_800F4F08",
+  "text": "Best 115 (rev cdbcfc453a3ed2e25cd6), no gain this session. Remaining diff: target loads D_80096A0C into $v0, then `move $v1,$v0`, then `lbu $v0,0x6E($v0)`; mine loads into $v1 and reads from $v1. Tried: `p = p;` no-op (115, no effect); declaration reorder not yet compiled. Next step: find a source form that keeps the `move` (e.g. read count via a separate `u8 *t` temp and assign `p = t` after the count read).",
+  "by": "claude-haiku-6",
+  "created_at": 1795922278.048841,
+  "score_before": 115,
+  "score_after": 115,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ab23ac2fc3507b68a2f10e16a13379f33739af7c3c363f8bd5a23560da679a41"
  }
 ]
