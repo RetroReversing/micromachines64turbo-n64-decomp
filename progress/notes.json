@@ -3346,15 +3346,6 @@
   "score_after": 595
  },
  {
-  "function": "func_800EEF9C",
-  "text": "Small-model attempt at func_800EEF9C: 6 tries.\n  best 315 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 335 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 495 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 820 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 10437 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nVtx struct rewrite 470 -> 315. Left: the target keeps -0x64/0x7F/0xFF in registers across the if/else join; hoisting them into locals was worse.",
-  "by": "manual-f0b0bb13a2a64f0c",
-  "created_at": 1795776570.7288451,
-  "score_before": 470,
-  "score_after": 315,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:19e60cff712115c4e2c4a83ac9d785283ee423cbfb5b7700f4eb68aa435e608b"
- },
- {
   "function": "func_800FE328_code_800F784C",
   "text": "Small-model attempt at func_800FE328_code_800F784C: 5 tries.\n  best 180 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 180 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 340 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 7012 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved C 425 -> 180: the loop computes var_s1 = var_s2 << 5 at the top of the body instead of before the loop and after it. Left: the first call's global load and sw zero ordering (target loads the base before the temp_s0 math; moving the base into the temp line scored 265).",
   "by": "manual-ddf81a34eb9344f5",
@@ -13291,5 +13282,59 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e340bde93cb84f321ab7d8bd6bc0fff056c91788b084d09320124f2163e86e13"
+ },
+ {
+  "function": "func_800EEF9C",
+  "text": "Small-model attempt at func_800EEF9C: 6 tries.\n  best 315 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 335 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 495 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 820 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 10437 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nVtx struct rewrite 470 -> 315. Left: the target keeps -0x64/0x7F/0xFF in registers across the if/else join; hoisting them into locals was worse.",
+  "by": "manual-f0b0bb13a2a64f0c",
+  "created_at": 1795776570.7288451,
+  "score_before": 470,
+  "score_after": 315,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:19e60cff712115c4e2c4a83ac9d785283ee423cbfb5b7700f4eb68aa435e608b"
+ },
+ {
+  "function": "func_800EEF9C",
+  "text": "Best 315 (97.4%) is the saved source with the original `char *pool` / `*(char **)D_800AD200` form; the pending 9f0e1a94 candidate fails to compile (undeclared D_800AD200 in that revision), so do not start from it. Remaining diff under the own profile: the target keeps -0x64, 0x7F and 0xFF in $a1/$a0/$v1 across the if/else join and the v[3] block, while the candidate reloads them into $v0 at three stores. Tried: a shared `s16 nz = -0x64` local (665, worse: $t2/$a1 swapped). Next step: make the v[3] block's constant stores reuse the first block's constants, e.g. by reordering the r/g/b/a stores so the 0x7F/0xFF values stay live.",
+  "by": "claude-haiku-8",
+  "created_at": 1795922212.649771,
+  "score_before": 315,
+  "score_after": 315,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:19e60cff712115c4e2c4a83ac9d785283ee423cbfb5b7700f4eb68aa435e608b"
+ },
+ {
+  "function": "func_800EEF9C",
+  "text": "Cannot get closer than saved best 315. Hoisted constant locals gave 1140; the remaining diff is GCC's choice to keep -0x64/0x7F/0xFF in registers across the if/else join, which the local-variable form does not reproduce. Next step: try the v[3] block before the if/else, or accept 315 as a non-match.",
+  "by": "claude-haiku-3",
+  "created_at": 1795930637.216033,
+  "score_before": 315,
+  "score_after": 315,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:19e60cff712115c4e2c4a83ac9d785283ee423cbfb5b7700f4eb68aa435e608b"
+ },
+ {
+  "function": "func_800EEF9C",
+  "text": "Best 305 (97.5%, 123 target vs 126 candidate). Target materializes -100/0x7F/0xFF once in each if/else arm into $a1/$a0/$v1 and reuses them through the join. Every candidate so far rematerializes at least z in the join block. `extern char D_800AD200[];` compiles; earlier undeclared error was a stale revision.\nv[3] reorder; v[0] reads; hoisted locals; locals at arm start/end; s16 locals; signedness/declaration-order repairs\nEnd-of-arm locals improved 315 to 305; b/a stores match. z still rematerialized in $v0 instead of $a1.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795933753.336715,
+  "score_before": 315,
+  "score_after": 305,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:19e60cff712115c4e2c4a83ac9d785283ee423cbfb5b7700f4eb68aa435e608b"
+ },
+ {
+  "function": "func_800EEF9C",
+  "text": "Best 305 (revision 78d5b37e622b018469e3). Target's gfx tail uses ONE base register: `lui $s1,%hi(D_800AD200); addiu $s1,$s1,%lo(D_800AD200)` then `lw/sw ...,-0x1C($s1)` x4 and `lw $a0,0($s1)` for the second osVirtualToPhysical. Saved-best's `*(s32 **)(D_800AD200 - 0x1C)` does not materialize that base (compiler folds to `lui $at,%hi(D_800AD1E4)` / `%lo(D_800AD1E4)($at)`). Tested (score 1789, regression): replacing the gfx accesses with `char *base = D_800AD200;` and `base - 0x1C` \u2014 array decay makes GCC emit `lui $a0,%hi(D_800AD200)` x4 with `%lo` folded into each lw/sw, loses the $s1 base and shrinks the frame from 0x20 to 0x18 (also loses `sw $ra,0x18($sp)`). Do not repeat that. Tail constants: 0x0400103F and 0xB1000204, second word 0x406; disp = (phys(v) - phys(*base)) + 0x01000000. Vtx stores (16-byte stride, sh/sb at 0..0xF) already match the target's shape.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795976988.0803032,
+  "score_before": 305,
+  "score_after": 305,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:19e60cff712115c4e2c4a83ac9d785283ee423cbfb5b7700f4eb68aa435e608b"
+ },
+ {
+  "function": "func_800EEF9C",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 4; 6 differing rows (6 register; advisory).\nTarget: move $t3, $a0\nCandidate: move $t4, $a0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x14($sp)\n  = sw $s0, 0x10($sp)\nr T: move $t3, $a0 | C: move $t4, $a0\nr T: move $t1, $t3 | C: move $t1, $t4\n  = move $t2, $a1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 30 (99.7%, revision 88be4fc3c43fa74358ac): full source with ALL four Vtx vertices written in BOTH arms with literal constants (-0x64/0x7F/0xFF), so GCC cross-jumps the common tail and keeps the constants in $a1/$a0/$v1. The previous 305 best used zc/bc/ac locals in a shared join, which rematerialized the constants. Only remaining diff: 6 regalloc rows, t3<->t4 swapped between arg0 and arg2 (target t3=arg0, t4=arg2; candidate opposite). compiler_passes(lreg,greg) shows why: arg0 SImode pseudo = 3 refs/31 live (priority 1*3/31=0.0968); arg2 HImode pseudo = 4 refs/82 live (priority 2*4/82=0.0976). arg2 wins t3 by a hair; need arg0 refs=4 (priority 0.258) or arg2 refs=3 (0.037) to flip. Tried with NO effect: s16/u16 casts on x stores, SDK-style Vtx arrays (ob/flag/tc/cn), u16 args, declaration_order swaps, all 3 allocation_schedule_bridge variants, compiler flags (12 variants all 30). Worse: s32 temporaries for arg0/arg2 (730; sign-extension sll/sra), s32 args (225; copies vanish). Next step: make arg0's SImode pseudo gain a 4th ref or arg2's HImode lose one without changing instructions \u2014 e.g. make arg2's HI pseudo born earlier (before the if) or arg0's SI pseudo used once more in a coalesced way; proving from GCC qty_compare priorities before each trial is essential.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795978249.960652,
+  "score_before": 305,
+  "score_after": 30,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:19e60cff712115c4e2c4a83ac9d785283ee423cbfb5b7700f4eb68aa435e608b"
  }
 ]
