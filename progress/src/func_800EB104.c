@@ -34,16 +34,14 @@ p80096A0C = 0;
     var_a2 = 2;
     if ((temp_v1 == 7) || (var_v0 = 2, (temp_v1 == 0xB))) {
   s32 temp2;
+        var_v0_2 = D_80096A0C;
         p80096A0C_1 = D_80096A0C;
         temp2 = (s32) (*(u8 *)((s8 *)p80096A0C_1 + 0x6E));
         var_a1 = 0;
         if (temp2 > 0) {
-            
-            p80096A0C_1 = D_80096A0C;
-            var_v0_2 = p80096A0C_1;
 for (;;)
 {
-            temp_a0 = (*(u8 *)((s8 *)var_v0_2 + 0x75));
+            temp_a0 = *(u8 *)((s8 *)p80096A0C_1 + var_a1 + 0x75);
             if (((temp_a0 == 5) | (temp_a0 == 0x11)) == 0) {
                 temp = (temp_a0 == 6) | (temp_a0 == 0xA);
                 var_a2 = temp == 0;
