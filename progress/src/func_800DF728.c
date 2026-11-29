@@ -16,17 +16,16 @@ s32 osVirtualToPhysical(void *);                          /* extern */
 typedef struct { s32 w0; s32 w1; } CursorRec8;
 extern struct { CursorRec8 *block; } D_800AD1E4;
 extern void *D_800AD200;
-extern s32 D_8011EAD0;
-extern s32 D_8011EAD2;
-extern s32 D_8011EAD4;
-extern s32 D_8011EAD6;
-extern s32 D_8011EB10;
-extern s32 D_8011EB12;
-extern s32 D_8011EB14;
-extern s32 D_8011EB16;
+extern u16 D_8011EAD0[];
+extern u16 D_8011EAD2[];
+extern u16 D_8011EAD4[];
+extern u16 D_8011EAD6[];
+extern u16 D_8011EB10[];
+extern u16 D_8011EB12[];
+extern u16 D_8011EB14[];
+extern u16 D_8011EB16[];
 
 void func_800DF728(s32 arg0, s32 arg1) {
-  s32 temp_a0;
   s32 temp_a2;
   s32 temp_s0;
   s32 temp_s0_2;
@@ -41,7 +40,7 @@ void func_800DF728(s32 arg0, s32 arg1) {
   CursorRec8 *temp_v1_2;
   temp_s3 = (*(s32 **)((s8 *)D_800AD200 + 0x1130C));
   temp_s1 = arg1 & 0xFF;
-  (*(s32 **)((s8 *)D_800AD200 + 0x1130C)) = (void *) ((temp_s1 << 6) + temp_s3);
+  (*(s32 **)((s8 *)D_800AD200 + 0x1130C)) = (void *) ((u32) (temp_s1 << 6) + (u32) temp_s3);
   temp_s0 = osVirtualToPhysical(temp_s3);
   temp_s0_2 = (temp_s0 - osVirtualToPhysical(D_800AD200)) + 0x01000000;
   var_t0 = 0;
@@ -49,9 +48,8 @@ void func_800DF728(s32 arg0, s32 arg1) {
   {
 do
     {
-      temp_a0 = (var_t0 & 0xFFFF) * 2;
-      (*(u16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0)) = (u16) *(u16 *)(temp_a0 + &D_8011EAD0);
-      (*(u16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 2)) = (u16) *(u16 *)(temp_a0 + &D_8011EB10);
+      (*(u16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0)) = D_8011EAD0[var_t0 & 0xFFFF];
+      (*(u16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 2)) = D_8011EB10[var_t0 & 0xFFFF];
       (*(s16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 4)) = arg0;
       (*(s16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 6)) = 0;
       (*(s16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 8)) = 0;
@@ -60,8 +58,8 @@ do
       (*(u8 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0xD)) = 0xFF;
       (*(u8 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0xE)) = 0xFF;
       (*(u8 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0xF)) = 0xFF;
-      (*(u16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x10)) = (u16) *(u16 *)(temp_a0 + &D_8011EAD2);
-      (*(u16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x12)) = (u16) *(u16 *)(temp_a0 + &D_8011EB12);
+      (*(u16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x10)) = D_8011EAD2[var_t0 & 0xFFFF];
+      (*(u16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x12)) = D_8011EB12[var_t0 & 0xFFFF];
       (*(s16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x14)) = arg0;
       (*(s16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x16)) = 0;
       (*(s16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x18)) = 0x800;
@@ -70,8 +68,8 @@ do
       (*(u8 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x1D)) = 0xFF;
       (*(u8 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x1E)) = 0xFF;
       (*(u8 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x1F)) = 0xFF;
-      (*(u16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x20)) = (u16) *(u16 *)(temp_a0 + &D_8011EAD4);
-      (*(u16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x22)) = (u16) *(u16 *)(temp_a0 + &D_8011EB14);
+      (*(u16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x20)) = D_8011EAD4[var_t0 & 0xFFFF];
+      (*(u16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x22)) = D_8011EB14[var_t0 & 0xFFFF];
       (*(s16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x24)) = arg0;
       (*(s16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x26)) = 0;
       (*(s16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x28)) = 0x800;
@@ -80,8 +78,8 @@ do
       (*(u8 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x2D)) = 0xFF;
       (*(u8 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x2E)) = 0xFF;
       (*(u8 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x2F)) = 0xFF;
-      (*(u16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x30)) = (u16) *(u16 *)(temp_a0 + &D_8011EAD6);
-      (*(u16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x32)) = (u16) *(u16 *)(temp_a0 + &D_8011EB16);
+      (*(u16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x30)) = D_8011EAD6[var_t0 & 0xFFFF];
+      (*(u16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x32)) = D_8011EB16[var_t0 & 0xFFFF];
       (*(s16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x34)) = arg0;
       (*(s16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x36)) = 0;
       (*(s16 *)((s8 *)(((var_t0 & 0xFFFF) * 0x10) + temp_s3) + 0x38)) = 0;
@@ -153,4 +151,3 @@ do
     while ((u32) (var_t0 & 0xFFFF) < (u32) (arg1 & 0xFF));
   }
 }
-
