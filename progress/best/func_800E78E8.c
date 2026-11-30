@@ -32,7 +32,7 @@ s32 __repair_phase_temp_a1;
     s32 temp_s2;
     s32 temp_s5;
     s32 temp_s6;
-    s32 x5, x6, x1, x2;
+    s32 x5, x6, x2;
     void *temp_v0;
     void *temp_v0_2;
     void *temp_v0_3;
@@ -131,9 +131,8 @@ block_15:
                 __repair_phase_temp_a1 = (*(u8 *)((s8 *)temp + 0));
                 x5 = (*(u8 *)((s8 *)temp + 0xA));
                 x6 = (*(u8 *)((s8 *)temp + 8));
-                x1 = (*(u8 *)((s8 *)temp + 6));
                 x2 = (*(u8 *)((s8 *)temp + 4));
-                cond = ((s32)x5 >= (s32)x6) & ((s32)x1 >= (s32)x2);
+                cond = ((s32)x5 >= (s32)x6) & ((s32)((*(u8 *)((s8 *)temp + 6))) >= (s32)x2);
                 if ((cond == 0) || (var_v0_4 = var_s4 + 1, (a2v < __repair_phase_temp_a1))) {
                     cond = 0;
                     var_v0_4 = var_s4 + 1;
