@@ -116,8 +116,8 @@ void func_80064668(s32 arg0, s32 arg1) {
     (D_800AD1E4.block) = ((void *) var_t0) + 8;
     __repair_var_t0_1 = (arg1 & 0xFF); temp_v1_10 = __repair_var_t0_1 * 0xE;
     (*(s32 *)((s8 *)((void *) var_t0) + 0)) = (s32) ((((temp_v1_10 + 0x38) * 4) & 0xFFF) | 0xE4000000 | 0xEC000);
-    temp_v1_11 = (D_800AD1E4.block);
     (*(s32 *)((s8 *)((void *) var_t0) + 4)) = (s32) ((((temp_v1_10 + 0x24) * 4) & 0xFFF) | 0x6C000);
+    temp_v1_11 = (D_800AD1E4.block);
     (D_800AD1E4.block) = temp_v1_11 + 8;
     (*(s32 *)((s8 *)temp_v1_11 + 0)) = 0xB4000000;
     (*(s32 *)((s8 *)temp_v1_11 + 4)) = 0;
@@ -164,10 +164,10 @@ void func_80064668(s32 arg0, s32 arg1) {
     temp_v1_18 = (D_800AD1E4.block);
     (D_800AD1E4.block) = temp_v1_18 + 8;
     (*(s32 *)((s8 *)temp_v1_18 + 0)) = 0xF5400200;
+    __repair_var_t0_1 = 0;
     (*(s32 *)((s8 *)temp_v1_18 + 4)) = 0x80200;
     temp_v1_19 = (D_800AD1E4.block);
     (D_800AD1E4.block) = temp_v1_19 + 8;
-    __repair_var_t0_1 = 0;
     (*(s32 *)((s8 *)temp_v1_19 + 0)) = 0xF2000000;
     (*(s32 *)((s8 *)temp_v1_19 + 4)) = 0x3C03C;
     temp_a0 = arg0;

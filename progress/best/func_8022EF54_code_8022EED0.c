@@ -53,6 +53,7 @@ void func_8022EF54_code_8022EED0(void)
   s32 var_v0_3;
   void *temp_v0;
   void *temp_v1;
+  f32 temp_fs3;
   temp_v0 = func_8002CC90();
   if ((*(const u16 *)((char *)temp_v0 + 6)) & 0x20)
   {
@@ -105,10 +106,10 @@ void func_8022EF54_code_8022EED0(void)
     sp10[0] = *(const s32 *)((char *)temp_v0 + 0x10);
     sp10[1] = -(*(const s32 *)((char *)temp_v0 + 0x14));
 
-    temp_fs2 = ((f32) sp10[0]) * func_80075A30(temp_fs0_2);
-    sp10[2] = (s32) (temp_fs2 - (((f32) sp10[1]) * func_80076950(temp_fs0_2)));
+    temp_fs3 = ((f32) sp10[0]) * func_80075A30(temp_fs0_2);
+    sp10[2] = (s32) (temp_fs3 - (((f32) sp10[1]) * ({ func_80076950(temp_fs0_2); })));
     temp_fs2 = ((f32) sp10[0]) * func_80076950(temp_fs0_2);
-    sp10[3] = (s32) (temp_fs2 + (((f32) sp10[1]) * func_80075A30(temp_fs0_2)));
+    sp10[3] = (s32) (temp_fs2 + (((f32) sp10[1]) * ({ func_80075A30(temp_fs0_2); })));
     if ((*(const u16 *)((char *)temp_v0 + 2)) & 0x10)
     {
       sp10[1] = sp10[1];
