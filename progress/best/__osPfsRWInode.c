@@ -1,144 +1,99 @@
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+/* identical to __osPfsRWInode in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to __osPfsRWInode in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+typedef struct {
+    s32 status;
+    void *queue;
+    s32 channel;
+    u8 id[32];
+    u8 label[32];
+    s32 version;
+    s32 dir_size;
+    s32 inode_table;
+    s32 minode_table;
+    s32 dir_table;
+    s32 inode_start_page;
+    u8 banks;
+    u8 activebank;
+} OSPfsX;
 
-s32 func_8007ACA0();
-s32 func_8007C6D0();
-s32 func_8007D880();
-s32 __osPfsSelectBank();
+s32 func_80085260(OSPfsX *, u8);
+u32 func_8007C6D0(void *, s32, u16, u8 *);
+u32 func_8007D880(void *, s32, u16, u8 *, s32);
+void func_8007ACA0(void *, void *, s32);
 extern s32 D_8009A3D0;
 extern u8 D_8009A3D4;
-extern s32 D_800C6900;
+extern u8 D_801184BE[];
 
-s32 __osPfsRWInode(void *arg0, s32 *arg1, u8 arg2, u8 arg3) {
-  s32 __repair_entry_temp_v1;
-    s32 *temp_a3;
-    s32 *temp_a3_2;
-    s32 *temp_s1;
-    char *var_s1;
-    char *var_s1_2;
-    
-    s32 temp_a2_2;
-    s32 temp_s3;
-    s32 temp_v1;
-    s32 var_a0;
-    s32 var_a0_2;
-    s32 var_a0_3;
-    s32 var_a1_3;
-    s32 var_a3;
-    s32 var_s0;
-    s32 var_s0_2;
-    s32 var_s0_3;
-    s32 var_s5;
-    s32 var_v0;
-    s32 var_v0_2;
-    s32 var_v1;
-    char *var_a1;
-    char *var_a1_2;
-    u8 var_v1_2;
+static __inline__ u16 sumcalc(u8 *ptr, int len)
+{
+    int i;
+    u32 sum = 0;
+    u8 *tmp = ptr;
+    for (i = 0; i < len; i++) {
+        sum += *tmp;
+        tmp++;
+    }
+    return sum & 0xFFFF;
+}
 
-    if (!(arg2) && ((arg3 & 0xFF) == D_8009A3D4) && ((*(s32 *)((s8 *)arg0 + 8)) == D_8009A3D0)) {
-        func_8007ACA0(&D_800C6900, (s32 *)0x100);
+/* Reads (flag 0) or writes (flag 1) one 256-byte inode block of a controller-pak
+ * file system bank. The inode checksum lives in inode[1] and covers the bytes after
+ * the start page. On a read, a checksum mismatch falls back to the mirror copy and
+ * then fails with 3 if that is also bad. The last bank and channel are cached so
+ * a repeat read of the same block is served from the buffer. */
+s32 __osPfsRWInode(OSPfsX *pfs, u8 *inode, u8 flag, u8 bank)
+{
+    int i;
+    s32 ret;
+    u8 sum;
+    u8 *addr;
+    int offset;
+
+    if (flag == 0 && bank == D_8009A3D4 && pfs->channel == D_8009A3D0) {
+        func_8007ACA0(D_801184BE + 0x7062, inode, 0x100);
         return 0;
     }
-    var_s5 = 1; if (((*(u8 *)((s8 *)arg0 + 0x65)) == 0) || (var_v0 = __osPfsSelectBank(arg0, 0), (var_v0 == 0))) {
-        if (!(arg3 & 0xFF)) {
-            var_s5 = (*(s32 *)((s8 *)arg0 + 0x60));
+    if (pfs->activebank != 0) {
+        ret = func_80085260(pfs, 0);
+        if (ret != 0) {
+            return ret;
         }
-        var_s0 = 0;
-        if ((arg2) == 1) {
-            var_a1 = (void *) (((var_s5 * 2)) + (s32) arg1);
-            var_a0 = 0;
-            __repair_entry_temp_v1 = (0x80 - var_s5) * 2;
-            var_v1_2 = 0;
-            if (__repair_entry_temp_v1 > 0) {
-                __repair_rows: {
-                    var_a0 += 1;
-                    var_v1_2 += *(u8 *)var_a1;
-                    var_a1 += 1;
-                }
-if (var_a0 < __repair_entry_temp_v1) goto __repair_rows;
-            }
-            (*(u8 *)((s8 *)arg1 + 1)) = var_v1_2;
-            var_s0 = 0;
-        }
-        temp_s3 = (arg3 & 0xFF) * 8;
-        var_v0_2 = 0 << 5;
-loop_13:
-        temp_s1 = (void *) ((var_v0_2) + (s32) arg1);
-        if ((arg2) == 1) {
-            func_8007D880((*(s32 *)((s8 *)arg0 + 4)), (*(s32 *)((s8 *)arg0 + 8)), ((*(s32 *)((s8 *)arg0 + 0x54)) + temp_s3 + var_s0) & 0xFFFF, temp_s1, 0);
-            var_v1 = func_8007D880((*(s32 *)((s8 *)arg0 + 4)), (*(s32 *)((s8 *)arg0 + 8)), ((*(s32 *)((s8 *)arg0 + 0x58)) + temp_s3 + var_s0) & 0xFFFF, temp_s1, 0);
-        } else {
-            var_v1 = func_8007C6D0((*(s32 *)((s8 *)arg0 + 4)), (*(s32 *)((s8 *)arg0 + 8)), ((*(s32 *)((s8 *)arg0 + 0x54)) + temp_s3 + var_s0) & 0xFFFF, temp_s1);
-        }
-        var_s0 += 1;
-        if (var_v1 == 0) {
-            var_v0_2 = var_s0 << 5;
-            if (var_s0 >= 8) {
-                if (!(arg2)) {
-                    var_a3 = 0;
-                    temp_a2_2 = (0x80 - var_s5) * 2;
-                    var_a0_2 = 0;
-                    var_a1_2 = (void *) (((var_s5 * 2)) + (s32) arg1);
-                    if (var_v1 < temp_a2_2) {
-                        do {
-                            var_a0_2 += 1;
-                            var_a3 += *(u8 *)var_a1_2;
-                            var_a1_2 += 1;
-                        } while (var_a0_2 < (var_v1 = temp_a2_2));
-                    }
-                    if ((var_a3 & 0xFF) != (*(u8 *)((s8 *)arg1 + 1))) {
-                        var_s0_2 = 0;
-                        for (; var_s0_2 < 8; var_s0_2++) {
-                            temp_a3 = (arg1 + var_s0_2 * 32);
-                            func_8007C6D0((*(s32 *)((s8 *)arg0 + 4)), (*(s32 *)((s8 *)arg0 + 8)), ((*(s32 *)((s8 *)arg0 + 0x58)) + ((arg3 & 0xFF) * 8) + var_s0_2) & 0xFFFF, temp_a3);
-                        }
-                        var_a1_2 = (void *) (((var_s5 * 2)) + (s32) arg1);
-                        var_a0_3 = 0;
-                        temp_v1 = (0x80 - var_s5) * 2;
-                        var_a1_3 = 0;
-                        if (temp_v1 > 0) {
-                            __repair_entry_temp_v1 = temp_v1;
-                            do {
-                                var_a0_3 += 1;
-                                var_a1_3 += *(u8 *)var_a1_2;
-                                var_a1_2 += 1;
-                            } while (var_a0_3 < __repair_entry_temp_v1);
-                        }
-                        if ((var_a1_3 & 0xFF) != (*(u8 *)((s8 *)arg1 + 1))) {
-                            return 3;
-                        }
-                        var_s0_3 = 0;
-                        for (; var_s0_3 < 8; var_s0_3++) {
-                            temp_a3_2 = (arg1 + var_s0_3 * 32);
-                            func_8007D880((*(s32 *)((s8 *)arg0 + 4)), (*(s32 *)((s8 *)arg0 + 8)), ((*(s32 *)((s8 *)arg0 + 0x54)) + ((arg3 & 0xFF) * 8) + var_s0_3) & 0xFFFF, temp_a3_2, 0);
-                        }
-                        goto block_31;
-                    }
-                    goto block_31;
-                }
-block_31:
-                D_8009A3D4 = arg3;
-                func_8007ACA0(arg1, &D_800C6900, 0x100);
-                var_v0 = 0;
-                D_8009A3D0 = (*(s32 *)((s8 *)arg0 + 8));
-                /* Duplicate return node #32. Try simplifying control flow for better match */
-                return var_v0;
-            }
-            goto loop_13;
-        }
-        return var_v1;
     }
-    return var_v0;
+    offset = (bank > 0) ? 1 : pfs->inode_start_page;
+    if (flag == 1) {
+        inode[1] = sumcalc(inode + offset * 2, (128 - offset) * 2);
+    }
+    for (i = 0; i < 8; i++) {
+        addr = inode + i * 32;
+        if (flag == 1) {
+            ret = func_8007D880(pfs->queue, pfs->channel, pfs->inode_table + bank * 8 + i, addr, 0);
+            ret = func_8007D880(pfs->queue, pfs->channel, pfs->minode_table + bank * 8 + i, addr, 0);
+        } else {
+            ret = func_8007C6D0(pfs->queue, pfs->channel, pfs->inode_table + bank * 8 + i, addr);
+        }
+        if (ret != 0) {
+            return ret;
+        }
+    }
+    if (flag == 0) {
+        sum = sumcalc(inode + offset * 2, (128 - offset) * 2);
+        if (sum != inode[1]) {
+            for (i = 0; i < 8; i++) {
+                addr = inode + i * 32;
+                ret = func_8007C6D0(pfs->queue, pfs->channel, pfs->minode_table + bank * 8 + i, addr);
+            }
+            sum = sumcalc(inode + offset * 2, (128 - offset) * 2);
+            if (sum != inode[1]) {
+                return 3;
+            }
+            for (i = 0; i < 8; i++) {
+                addr = inode + i * 32;
+                ret = func_8007D880(pfs->queue, pfs->channel, pfs->inode_table + bank * 8 + i, addr, 0);
+            }
+        }
+    }
+    D_8009A3D4 = bank;
+    func_8007ACA0(inode, D_801184BE + 0x7062, 0x100);
+    D_8009A3D0 = pfs->channel;
+    return 0;
 }

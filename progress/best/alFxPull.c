@@ -1,116 +1,133 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+/* Partial candidate from function #863288427033 in project #201; rechecked locally. */
+/* adapted from similar verified C in alFxPull in ALL STAR TENNIS '99 (matched), with its names changed by decompdecomp */
+/* identical to func_80017260 in Forsaken (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_80073850 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
+/* identical to alFxPull in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to alFxPull in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in alFxPull in V-RALLY-PAL (matched), with its names changed by decompdecomp */
+typedef struct { u32 w0, w1; } Acmd;
 
-void *alFxPull(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4) {
-    u16 sp1E;                                       /* compiler-managed */
-    s16 temp_v0_3;
-    s16 temp_v0_4;
-    s16 temp_v0_5;
-    s16 temp_v0_6;
-    s32 temp_v1;
-    s16 var_s5;
-    s16 var_s6;
-    s32 temp_a0_3;
-    s32 temp_a0_4;
-    s32 temp_a2;
-    s32 temp_s0;
-    s32 var_s7;
-    u32 temp_a0_2;
-    u32 temp_fp;
-    u32 temp_s3;
-    u32 temp_v0_8;
-    void *temp_a0;
-    void *temp_s1;
-    void *temp_t3;
-    void *temp_t3_2;
-    void *temp_v0;
-    void *temp_v0_2;
-    void *temp_v0_7;
-    void *temp;
-    s32 temp2;
+#define _SHIFTL(v, s, w) ((u32)(((u32)(v) & ((0x01 << (w)) - 1)) << (s)))
 
-    temp_a0 = (*(s32 **)((char *)(arg0) + 0));
-    var_s5 = 0x140;
-    var_s6 = 0;
-    sp1E = 0;
-    temp_v0 = (*(void *(**)(void *, s32))((char *)(temp_a0) + 4))(temp_a0, arg4);
-    temp_t3 = temp;
-    temp = temp_v0 + 8;
-    temp_t3_2 = temp_t3 + 8;
-    temp_s0 = arg4 * 2;
-    (*(s32 *)((char *)(temp_v0) + 0)) = 0x08000000;
-    (*(s32 *)((char *)(temp_v0) + 4)) = (s32) (temp_s0 & 0xFFFF);
-    (*(s32 *)((char *)(temp_v0) + 8)) = 0x0C00DA83;
-    (*(s32 *)((char *)(temp_t3) + 4)) = 0x06C006C0;
-    (*(s32 *)((char *)(temp_t3) + 8)) = 0x0C005A82;
-    (*(s32 *)((char *)(temp_t3_2) + 4)) = 0x080006C0;
-    temp_v0_2 = _saveBuffer(arg0, (*(u32 *)((char *)(arg0) + 0x18)), 0x6C0, arg4, temp_t3_2 + 8);
-    (*(s32 *)((char *)(temp_v0_2) + 0)) = 0x02000800;
-    (*(s32 *)((char *)(temp_v0_2) + 4)) = temp_s0;
-    var_s7 = 0;
-    temp_v0_2 += 8;
-    if ((s32) (*(u8 *)((char *)(arg0) + 0x24)) > 0) {
-        do {
-            temp_s1 = (*(s32 *)((char *)(arg0) + 0x20)) + ((s16) sp1E * 0x28);
-            temp_a0_2 = (*(u32 *)((char *)(arg0) + 0x18));
-            temp_s3 = temp_a0_2 - ((*(s32 *)((char *)(temp_s1) + 0)) * 2);
-            temp_fp = temp_a0_2 - ((*(s32 *)((char *)(temp_s1) + 4)) * 2);
-            if (temp_s3 == var_s7) {
-                temp_v0_4 = var_s5;
-                var_s5 = var_s6;
-                var_s6 = temp_v0_4;
-            } else {
-                temp_v0_2 = _loadBuffer(arg0, temp_s3, var_s6, arg4, temp_v0_2);
-            }
-            temp_v1 = (*(s16 *)((char *)(temp_s1) + 8));
-            temp_v0_2 = _loadOutputBuffer(arg0, temp_s1, var_s5, arg4, temp_v0_2);
-            if (temp_v1 != 0) {
-                (*(s32 *)((char *)(temp_v0_2) + 0)) = (s32) ((temp_v1 & 0xFFFF) | 0x0C000000);
-                do {
-                    (*(s32 *)((char *)(temp_v0_2) + 4)) = (s32) ((var_s6 << 0x10) | (var_s5 & 0xFFFF));
-                } while (0);
-                temp_v0_2 += 8;
-                if (((*(s32 *)((char *)(temp_s1) + 0x24)) == 0) && ((*(s32 *)((char *)(temp_s1) + 0x20)) == 0)) {
-                    temp_v0_2 = _saveBuffer(arg0, temp_fp, var_s5, arg4, temp_v0_2);
-                }
-            }
-            temp_v0_5 = (*(s16 *)((char *)(temp_s1) + 0xA));
-            if (temp_v0_5 != 0) {
-                (*(s32 *)((char *)(temp_v0_2) + 0)) = (s32) ((temp_v0_5 & 0xFFFF) | 0x0C000000);
-                (*(s32 *)((char *)(temp_v0_2) + 4)) = (s32) ((var_s5 << 0x10) | (var_s6 & 0xFFFF));
-                temp_v0_2 = _saveBuffer(arg0, temp_s3, var_s6, arg4, temp_v0_2 + 8);
-            }
-            temp_a0_3 = (*(s32 *)((char *)(temp_s1) + 0x20));
-            if (temp_a0_3 != 0) {
-                temp_v0_2 = _filterBuffer(temp_a0_3, var_s5, arg4, temp_v0_2);
-            }
-            do
-            {
-              if ((*(s32 *)((char *)(temp_s1) + 0x24)) == 0) {
-                  temp_v0_2 = _saveBuffer(arg0, temp_fp, var_s5, arg4, temp_v0_2);
-              }
-            }
-            while (0);
-            temp_v0_6 = (*(s16 *)((char *)(temp_s1) + 0xC));
-            if (temp_v0_6 != 0) {
-                temp_v0_7 = temp_v0_2;
-                temp_v0_2 += 8;
-                (*(s32 *)((char *)(temp_v0_7) + 0)) = (s32) ((temp_v0_6 & 0xFFFF) | 0x0C000000);
-                (*(s32 *)((char *)(temp_v0_7) + 4)) = (s32) ((var_s5 << 0x10) | 0x800);
-            }
-            temp_v0_3 = sp1E + 1;
-            var_s7 = (*(u32 *)((char *)(arg0) + 0x18)) + ((*(s32 *)((char *)(temp_s1) + 4)) * 2);
-            sp1E = temp_v0_3;
-        } while (temp_v0_3 < (s32) (*(u8 *)((char *)(arg0) + 0x24)));
+#define aSetBuffer(pkt, f, i, o, c) { Acmd *_a = (Acmd *)pkt; \
+    _a->w0 = (_SHIFTL(8, 24, 8) | _SHIFTL(f, 16, 8) | _SHIFTL(i, 0, 16)); \
+    _a->w1 = (_SHIFTL(o, 16, 16) | _SHIFTL(c, 0, 16)); }
+#define aMix(pkt, f, g, i, o) { Acmd *_a = (Acmd *)pkt; \
+    _a->w0 = (_SHIFTL(12, 24, 8) | _SHIFTL(f, 16, 8) | _SHIFTL(g, 0, 16)); \
+    _a->w1 = (_SHIFTL(i, 16, 16) | _SHIFTL(o, 0, 16)); }
+#define aClearBuffer(pkt, d, c) { Acmd *_a = (Acmd *)pkt; \
+    _a->w0 = _SHIFTL(2, 24, 8) | _SHIFTL(d, 0, 24); \
+    _a->w1 = (u32)(c); }
+#define aDMEMMove(pkt, i, o, c) { Acmd *_a = (Acmd *)pkt; \
+    _a->w0 = _SHIFTL(10, 24, 8) | _SHIFTL(i, 0, 24); \
+    _a->w1 = _SHIFTL(o, 16, 16) | _SHIFTL(c, 0, 16); }
+
+typedef struct ALFilter_s {
+    struct ALFilter_s *source;
+    Acmd *(*handler)(void *, s16 *, s32, s32, Acmd *);
+    void *setParam;
+    s16 inp;
+    s16 outp;
+    s32 type;
+} ALFilter;
+
+typedef struct {
+    u32 input;
+    u32 output;
+    s16 ffcoef;
+    s16 fbcoef;
+    s16 gain;
+    f32 rsinc;
+    f32 rsval;
+    s32 rsdelta;
+    f32 rsgain;
+    void *lp;
+    void *rs;
+} ALDelay;
+
+typedef struct {
+    ALFilter filter;
+    s16 *base;
+    s16 *input;
+    u32 length;
+    ALDelay *delay;
+    u8 section_count;
+} ALFx;
+
+extern char D_80137160[];
+extern char D_80137164[];
+void func_800B6700(char *, char *, s32);
+Acmd *func_8008F2D0(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
+Acmd *func_8008F160(ALFx *r, s16 *curr_ptr, s32 buff, s32 count, Acmd *p);
+Acmd *func_8008EF48(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p);
+Acmd *func_8008F440(void *lp, s32 buff, s32 count, Acmd *p);
+
+Acmd *alFxPull(void *filter, s16 *outp, s32 outCount, s32 sampleOffset, Acmd *p)
+{
+    Acmd *ptr = p;
+    ALFx *r = (ALFx *)filter;
+    ALFilter *source = r->filter.source;
+    s16 i, buff1, buff2, input, output, tmp;
+    s16 *in_ptr, *out_ptr, *prev_out_ptr = 0;
+    ALDelay *d;
+
+    if (!source) {
+        func_800B6700(D_80137160, D_80137164, 0x4B);
     }
-    temp2 = arg4 * 2;
-    temp_a2 = temp2;
-    temp_v0_8 = (*(u32 *)((char *)(arg0) + 0x18)) + temp_a2;
-    temp_a0_4 = (*(s32 *)((char *)(arg0) + 0x1C)) * 2;
-    (*(u32 *)((char *)(arg0) + 0x18)) = temp_v0_8;
-    if ((u32) ((*(s32 *)((char *)(arg0) + 0x14)) + temp_a0_4) < temp_v0_8) {
-        (*(u32 *)((char *)(arg0) + 0x18)) = (u32) (temp_v0_8 - temp_a0_4);
+    ptr = (*source->handler)(source, outp, outCount, sampleOffset, p);
+
+    input = 0x6C0;
+    output = 0x800;
+    buff1 = 0;
+    buff2 = 0x140;
+
+    aSetBuffer(ptr++, 0, 0, 0, outCount << 1);
+    aMix(ptr++, 0, 0xDA83, 0x6C0, input);
+    aMix(ptr++, 0, 0x5A82, 0x800, input);
+    ptr = func_8008F2D0(r, r->input, input, outCount, ptr);
+    aClearBuffer(ptr++, output, outCount << 1);
+
+    for (i = 0; i < r->section_count; i++) {
+        d = &r->delay[i];
+        in_ptr = &r->input[-d->input];
+        out_ptr = &r->input[-d->output];
+
+        if (in_ptr == prev_out_ptr) {
+            tmp = buff2;
+            buff2 = buff1;
+            buff1 = tmp;
+        } else {
+            ptr = func_8008F160(r, in_ptr, buff1, outCount, ptr);
+        }
+        ptr = func_8008EF48(r, d, buff2, outCount, ptr);
+
+        if (d->ffcoef) {
+            aMix(ptr++, 0, (u16)d->ffcoef, buff1, buff2);
+            if (!d->rs && !d->lp) {
+                ptr = func_8008F2D0(r, out_ptr, buff2, outCount, ptr);
+            }
+        }
+        if (d->fbcoef) {
+            aMix(ptr++, 0, (u16)d->fbcoef, buff2, buff1);
+            ptr = func_8008F2D0(r, in_ptr, buff1, outCount, ptr);
+        }
+        if (d->lp) {
+            ptr = func_8008F440(d->lp, buff2, outCount, ptr);
+        }
+        if (!d->rs) {
+            ptr = func_8008F2D0(r, out_ptr, buff2, outCount, ptr);
+        }
+        if (d->gain) {
+            aMix(ptr++, 0, (u16)d->gain, buff2, output);
+        }
+        prev_out_ptr = &r->input[d->output];
     }
-    (*(s32 *)((char *)(temp_v0_2) + 0)) = (s32) (((u32) (0x800 << 0x10) >> 0x10) | 0x0A000000);
-    (*(s32 *)((char *)(temp_v0_2) + 4)) = (s32) ((temp_a2 & 0xFFFF) | 0x06C00000);
-    return temp_v0_2 + 8;
+
+    r->input += outCount;
+    if (r->input > &r->base[r->length]) {
+        r->input -= r->length;
+    }
+
+    aDMEMMove(ptr++, output, 0x6C0, outCount << 1);
+    return ptr;
 }

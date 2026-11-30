@@ -1,87 +1,75 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (((struct { __typeof__(*(type_ptr)0) v; } *)((s8 *)(expr) + (offset)))->v)
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+/* Partial candidate from function #356482286236 in project #83; rechecked locally. */
+/* adapted from similar verified C in __rmonGetRegions in AIDYN_CHRONICLES (matched), with its names changed by decompdecomp */
+/* identical to rmonGetRegions in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
+typedef struct {
+    s32 length;
+    u8 code;
+    s8 type;
+    s16 error;
+    u8 rev;
+    u8 method;
+    s16 notused;
+} KKHeader;
+typedef struct {
+    KKHeader header;
+    s32 object;
+} KKObjectRequest;
+typedef struct {
+    u32 vaddr;
+    u32 size;
+    s16 flags;
+    u32 paddr;
+} KKRegion;
+typedef struct {
+    KKHeader header;
+    s32 object;
+    s32 number;
+    KKRegion regions[1];
+} KKRegionEvent;
+extern u8 D_800C73E0[];
+void __rmonSendReply(KKHeader *const block, u32 blockSize, u32 replyType);
 
-M2C_UNK __rmonSendReply(s32 *, s32, M2C_UNK);    /* extern */
-extern s32 D_800C73E0;
-extern u8 D_800C73E4;
-extern s16 D_800C73E6;
-extern s32 D_800C73EC;
-extern s32 D_800C73F0;
-extern s32 D_800C73F4;
-extern s32 D_800C73F8;
-extern s16 D_800C73FC;
-extern s32 D_800C7400;
-extern s32 D_800C7404;
-extern s32 D_800C7408;
-extern s16 D_800C740C;
-extern s32 D_800C7410;
-extern s32 D_800C7414;
-extern s32 D_800C7418;
-extern s16 D_800C741C;
-extern s32 D_800C7420;
-extern s32 D_800C7424;
-extern s32 D_800C7428;
-extern s16 D_800C742C;
-extern s32 D_800C7430;
-extern s32 D_800C7434;
-extern s32 D_800C7438;
-extern s16 D_800C743C;
-extern s32 D_800C7440;
-extern s32 D_800C7444;
-extern s32 D_800C7448;
-extern s16 D_800C744C;
-extern s32 D_800C7450;
+/* Answers an rmon request for the memory map: fills the region table (two regions for method 1, six otherwise) into the reply buffer and sends it. */ s32 __rmonGetRegions(KKHeader *reqHeader) {
+    KKObjectRequest *objRequest = (KKObjectRequest *)reqHeader;
+    int numRegions;
+    int numBytes;
+    KKRegionEvent *reply = (KKRegionEvent *)D_800C73E0;
 
-s32 __rmonGetRegions(void *arg0) {
-    s32 *__base_D_800C73E0;
-    s32 temp_a3;
-    s32 temp_v0;
+    numRegions = (reqHeader->method == 1) ? 2 : 6;
+    numBytes = sizeof(KKRegionEvent) + numRegions * sizeof(KKRegion);
 
-    temp_v0 = (-(M2C_FIELD(arg0, s8 *, 9) != 1) & 6) | 2;
-    temp_a3 = (temp_v0 * 0x10) + 0x24;
-    __base_D_800C73E0 = &D_800C73E0;
-    (*__base_D_800C73E0) = temp_a3;
-    D_800C73E6 = 0;
-    D_800C73E4 = M2C_FIELD(arg0, u8 *, 4);
-    D_800C7404 = 0x04001000;
-    D_800C73F0 = temp_v0;
-    D_800C7408 = 0x1000;
-    D_800C740C = 7;
-    D_800C7410 = 0x04001000;
-    D_800C73F8 = 0x1000;
-    D_800C73F4 = 0x04000000;
-    D_800C73FC = 3;
-    D_800C7400 = 0x04000000;
-    D_800C73EC = M2C_FIELD(arg0, s32 *, 0xC);
-    if (temp_v0 >= 3) {
-        D_800C7414 = 0x88200000;
-        D_800C7418 = 0x6130;
-        D_800C741C = 5;
-        D_800C7424 = 4;
-        D_800C7428 = 0x200000;
-        D_800C7438 = 0x800000;
-        D_800C7420 = 0;
-        D_800C742C = 3;
-        D_800C7430 = 0;
-        D_800C7434 = 0x04002000;
-        D_800C743C = 3;
-        D_800C7440 = 0;
-        D_800C7444 = 0x88206130;
-        D_800C7448 = 0x9000;
-        D_800C744C = 3;
-        D_800C7450 = 0;
+    reply->header.length = numBytes;
+    reply->header.code = objRequest->header.code;
+    reply->header.error = 0;
+    reply->object = objRequest->object;
+    reply->number = numRegions;
+
+    reply->regions[1].vaddr = 0x04001000; reply->regions[1].size = 0x1000; reply->regions[1].flags = 7; reply->regions[1].paddr = 0x04001000;
+    reply->regions[0].vaddr = 0x04000000; reply->regions[0].size = 0x1000; reply->regions[0].flags = 3; reply->regions[0].paddr = 0x04000000;
+
+    if (numRegions > 2) {
+        reply->regions[2].vaddr = 0x88200000;
+        reply->regions[2].size = 0x6130;
+        reply->regions[2].flags = 5;
+        reply->regions[2].paddr = 0;
+
+        reply->regions[3].vaddr = 4;
+        reply->regions[3].size = 0x200000;
+        reply->regions[3].flags = 3;
+        reply->regions[3].paddr = 0;
+
+        reply->regions[4].vaddr = 0x04002000;
+        reply->regions[4].size = 0x800000;
+        reply->regions[4].flags = 3;
+        reply->regions[4].paddr = 0;
+
+        reply->regions[5].vaddr = 0x88206130;
+        reply->regions[5].size = 0x9000;
+        reply->regions[5].flags = 3;
+        reply->regions[5].paddr = 0;
     }
-    __rmonSendReply(__base_D_800C73E0, temp_a3, 1);
+
+    __rmonSendReply(&reply->header, numBytes, 1);
     return 0;
 }
+

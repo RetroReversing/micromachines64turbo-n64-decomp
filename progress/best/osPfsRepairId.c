@@ -1,11 +1,13 @@
+/* Partial candidate from function #863288427190 in project #201; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 __osGetId();                                    /* extern */
+s32 __osGetId();                                /* extern */
 
 s32 osPfsRepairId(s32 *arg0) {
     s32 var_a0;
     s32 var_v0;
 
-    var_a0 = 5; if (!(*arg0 & 5)) {
+    if (!(*arg0 & 5)) {
+        var_a0 = 5;
         goto block_5;
     }
     var_a0 = __osGetId();
@@ -15,5 +17,5 @@ s32 osPfsRepairId(s32 *arg0) {
 block_5:
         var_v0 = var_a0;
     }
-    return var_a0;
+    return var_v0;
 }

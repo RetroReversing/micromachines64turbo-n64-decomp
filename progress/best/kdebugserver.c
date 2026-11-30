@@ -1,52 +1,46 @@
-s32 send();
-extern s32 D_8009A390;
+/* identical to kdebugserver in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in kdebugserver in HARVESTMOON64 (matched), with its names changed by decompdecomp */
+/* adapted from similar verified C in kdebugserver in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
+typedef struct {
+    unsigned type : 6;
+    unsigned length : 2;
+    char buf[3];
+} rdbPacket;
+extern u8 D_800CCC40[12];
 extern u32 D_8009A620;
-extern u8 D_800CCC40;
-extern u8 D_800CCC41;
-extern u8 D_800CCC42;
-extern u8 D_800CCC43;
-extern u8 D_800CCC44;
-extern u8 D_800CCC45;
-extern u8 D_800CCC46;
-extern u8 D_800CCC47;
-extern u8 D_800CCC48;
-int kdebugserver(s32 arg0, s32 arg1, u8 arg2)
-{
-  s32 var_a0_2;
-  s32 var_a1;
-  u32 temp_v1;
-  char *var_a0;
-  u8 var_a2;
-  u8 var_a2_a;
-  u8 var_a2_b;
-  int temp;
-  var_a2 = arg2;
-  var_a0 = &arg0;
-  do
-  {
-    temp_v1 = D_8009A620;
-    D_8009A620 = temp_v1 + 1;
-    var_a2_a = *((u8 *) var_a0);
-    var_a0 += 1;
-    (&D_800CCC40)[temp_v1] = var_a2_a;
-  }
-  while (((u32) var_a0) < ((u32) (&arg1)));
-  var_a1 = 0x190;
-  if (D_800CCC40 == 2)
-  {
-    var_a0_2 = D_8009A390 + 0x20;
-    goto block_7;
-  }
-  if ((((u32) D_8009A620) >= 9U) && (D_800CCC40 == 1))
-  {
-    temp = (D_800CCC41 << 0x18) | (D_800CCC42 << 0x10);
-    var_a2_b = D_800CCC44;
-    var_a0_2 = temp | ((D_800CCC43 << 8) | var_a2_b);
-    var_a1 = (((D_800CCC46 << 0x10) | (D_800CCC45 << 0x18)) | (D_800CCC47 << 8)) | D_800CCC48;
-    block_7:
-    send(var_a0_2, var_a1, var_a2_b);
+extern u8 *D_8009A390;
+void func_800846D0(u8 *s, u32 n);
 
-    D_8009A620 = 0;
-  }
+static u32 string_to_u32(u8 *s) {
+    u32 k;
+
+    k = ((s[0] & 0xFF) << 0x18);
+    k |= ((s[1] & 0xFF) << 0x10);
+    k |= ((s[2] & 0xFF) << 0x8);
+    k |= (s[3] & 0xFF);
+
+    return k;
 }
 
+/* Remote debug server: appends the 3 payload bytes of each packet to the command
+ * buffer. Command 2 sends the running thread's register block. Command 1 sends
+ * a memory range given by a 4-byte address and a 4-byte length (big-endian). */
+void kdebugserver(rdbPacket packet) {
+    u32 i;
+    u32 length;
+    u8 *addr;
+
+    for (i = 0; i < 3; i++) {
+        D_800CCC40[D_8009A620++] = packet.buf[i];
+    }
+
+    if (D_800CCC40[0] == 2) {
+        func_800846D0(D_8009A390 + 0x20, 0x190);
+        D_8009A620 = 0;
+    } else if (D_8009A620 >= 9 && D_800CCC40[0] == 1) {
+        addr = (u8 *)string_to_u32(&D_800CCC40[1]);
+        length = string_to_u32(&D_800CCC40[5]);
+        func_800846D0(addr, length);
+        D_8009A620 = 0;
+    }
+}

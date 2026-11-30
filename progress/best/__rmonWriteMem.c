@@ -1,134 +1,112 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+/* Partial candidate from function #356482286231 in project #83; rechecked locally. */
+/* adapted from similar verified C in __rmonWriteMem in AIDYN_CHRONICLES (matched), with its names changed by decompdecomp */
+/* identical to __rmonWriteMem in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
+/* identical to __rmonWriteMem in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
+typedef struct {
+    s32 length;
+    u8 code;
+    s8 type;
+    s16 error;
+    u8 rev;
+    u8 method;
+    s16 notused;
+} KKHeader;
+typedef struct {
+    KKHeader header;
+    s32 object;
+} KKObjectRequest;
+typedef struct {
+    KKHeader header;
+    s32 object;
+    u32 writeAddress;
+    u32 nbytes;
+    u8 buffer[1];
+} KKWriteRequest;
+typedef struct {
+    KKHeader header;
+    s32 object;
+} KKObjectEvent;
 
-s32 __rmonSendReply();
-s32 func_800834E0();
-s32 func_80083530();
-s32 osVirtualToPhysical();
+u32 func_800850F0(void *);
+s32 func_800834E0(u32 devAddr, u32 *data);
+s32 func_80083530(u32 devAddr, u32 data);
+void __rmonSendReply(KKHeader *const block, u32 blockSize, u32 replyType);
 
-s32 __rmonWriteMem(void *arg0) {
-    s32 sp10;
-    u8 sp14;
-    s16 sp16;
-    s32 sp1C;
-    s32 sp20;
-    char *var_s4;
-    s32 temp_a0_2;
-    s32 temp_s0;
-    s32 temp_s1;
-    s32 temp_v1;
-    s32 var_a0;
-    s32 var_s0;
-    s32 var_s1;
-    s32 var_v0;
-    s32 var_v0_2;
-    s8 var_v1;
-    u32 temp_a0;
-    u32 temp_a0_3;
-    u32 temp_a0_4;
-    u32 temp_a1;
-    u32 temp_s1_2;
-    u32 temp_s2;
-    u32 temp_v0;
-    u32 var_a2;
-    char *var_a1;
-    u8 temp_v0_2;
-    u32 temp;
+static __inline__ u32 __rmonReadWordAt(u32 *addr) {
+    u32 data;
 
-    if ((M2C_FIELD(arg0, s8 *, 9) != 0) || (var_v0 = -5, (osVirtualToPhysical(M2C_FIELD(arg0, u32 *, 0x10)) != -1))) {
-        temp_a1 = M2C_FIELD(arg0, u32 *, 0x14);
-        if (temp_a1 >= 0x401U) {
-            return -8;
-        }
-        temp_a0 = M2C_FIELD(arg0, u32 *, 0x10);
-        if (temp_a0 > 0x03FFFFFFU) {
-            temp = (u32) (temp_a0 + temp_a1);
-            temp_s1 = temp_a0 & 3;
-            if (temp <= 0x04FFFFFFU) {
-                if (temp_s1 != 0) {
-                    var_v0 = -5;
-                    if (temp_a1 == 1) {
-                        temp_a0_2 = temp_a0 & ~3;
-                        var_s0 = 0;
-                        if ((u32) (temp_a0_2 + 0xFC000000) <= 0xFFFFFFU) {
-                            func_800834E0(temp_a0_2, &sp20);
-                            var_s0 = sp20;
-                        }
-                        if (temp_s1 != 1) {
-                            if (temp_s1 != 2) {
-                                var_v1 = M2C_FIELD(arg0, s8 *, 0x18);
-                                var_v0_2 = var_s0 & ~0xFF;
-                            } else {
-                                do { var_v1 = var_s0 & 0xFFFF00FF; } while (0);
-                                var_v0_2 = M2C_FIELD(arg0, s8 *, 0x18) << 8;
-                            }
-                        } else {
-                            do { var_v1 = var_s0 & 0xFF00FFFF; } while (0);
-                            var_v0_2 = M2C_FIELD(arg0, s8 *, 0x18) << 0x10;
-                        }
-                        temp_s1_2 = M2C_FIELD(arg0, u32 *, 0x10) & ~3;
-                        temp_a0_3 = temp_s1_2;
-                        do {
+    if ((u32)addr >= 0x04000000 && (u32)addr < 0x05000000) {
+        func_800834E0((u32)addr, &data);
+        return data;
+    }
+    return 0;
+}
 
-                        } while (func_80083530(temp_a0_3, var_v0_2 | var_v1) != 0);
-                        goto block_32;
-                    }
-                    /* Duplicate return node #33. Try simplifying control flow for better match */
-                    return var_v0;
-                }
-                var_s4 = arg0 + 0x18;
-                if (temp_a1 & 3) {
-                    return -5;
-                }
-                var_s1 = (temp_a1 >> 2) - 1;
-                if (var_s1 != -1) {
-                    do {
-                        temp_s2 = M2C_FIELD(arg0, u32 *, 0x10);
-                        temp_s0 = *(s32 *)var_s4;
-                        var_s4 += 4;
-                        temp_s2 = temp_s2;
-                        do {
-                        } while (func_80083530(temp_s2, temp_s0) != 0);
-                        var_s1 -= 1;
-                        M2C_FIELD(arg0, u32 *, 0x10) += 4;
-                    } while (var_s1 != -1);
-                }
-                goto block_32;
+static __inline__ void __rmonWriteWordTo(u32 *addr, u32 val) {
+    while (func_80083530((u32)addr, val) != 0) {
+    }
+}
+
+static __inline__ void __rmonMemcpy(u8 *dest, u8 *srce, u32 count) {
+    while (count-- > 0) {
+        *dest++ = *srce++;
+    }
+}
+
+s32 __rmonWriteMem(KKHeader *req) {
+    register KKWriteRequest *request = (KKWriteRequest *)req;
+    KKObjectEvent reply;
+
+    if (req->method == 0 && func_800850F0((void *)request->writeAddress) == (u32)-1) {
+        return -5;
+    }
+
+    if (request->nbytes > 1024) {
+        return -8;
+    }
+
+    if (request->writeAddress >= 0x04000000 && request->writeAddress + request->nbytes < 0x05000000) {
+        int align;
+        u32 word;
+
+        if ((align = request->writeAddress & 3) != 0) {
+            if (request->nbytes != 1) {
+                return -5;
+            }
+
+            word = __rmonReadWordAt((u32 *)(request->writeAddress & ~3));
+
+            if (align == 1) {
+                word = (word & ~0xFF0000) | (request->buffer[0] << 16);
+            } else if (align == 2) {
+                word = (word & ~0xFF00) | (request->buffer[0] << 8);
+            } else {
+                word = (word & ~0xFF) | (request->buffer[0] << 0);
+            }
+
+            __rmonWriteWordTo((u32 *)(request->writeAddress & ~3), word);
+        } else {
+            int wordCount = request->nbytes / 4;
+            u32 *wordPointer = (u32 *)request->buffer;
+
+            if (request->nbytes % 4 != 0) {
+                return -5;
+            }
+
+            while (wordCount--) {
+                __rmonWriteWordTo((u32 *)request->writeAddress, *(wordPointer++));
+                request->writeAddress += 4;
             }
         }
-        temp_v0 = M2C_FIELD(arg0, u32 *, 0x14);
-        var_a2 = M2C_FIELD(arg0, u32 *, 0x10);
-        var_a1 = arg0 + 0x18;
-        var_a0 = temp_v0 - 1;
-        if (temp_v0 != 0) {
-            do {
-                temp_v0_2 = *(u8 *)var_a1;
-                var_a1 += 1;
-                temp_v1 = var_a0;
-                var_a0 -= 1;
-                *(s32 *)var_a2 = temp_v0_2;
-                var_a2 += 1;
-            } while (temp_v1 != 0);
-        }
-block_32:
-        sp16 = 0;
-        sp14 = M2C_FIELD(arg0, u8 *, 4);
-        sp1C = M2C_FIELD(arg0, s32 *, 0xC);
-        __rmonSendReply(&sp10);
-        var_v0 = 0;
-        /* Duplicate return node #33. Try simplifying control flow for better match */
-        return var_v0;
+    } else {
+        __rmonMemcpy((u8 *)request->writeAddress, (u8 *)request->buffer, request->nbytes);
     }
-    return var_v0;
+
+    reply.header.code = request->header.code;
+    reply.header.error = 0;
+    reply.object = request->object;
+    __rmonSendReply(&reply.header, sizeof(reply), 1);
+    return 0;
 }
+
+

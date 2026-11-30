@@ -1,3 +1,4 @@
+/* Partial candidate from function #863288427143 in project #201; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -12,10 +13,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK __osDequeueThread(s32, void *);             /* extern */
-s32 __osDisableInt();                               /* extern */
-M2C_UNK __osRestoreInt(s32);                        /* extern */
+M2C_UNK __osDequeueThread(s32, void *);                 /* extern */
 M2C_UNK func_80080210(M2C_UNK);                     /* extern */
+s32 __osDisableInt();                                /* extern */
+M2C_UNK __osRestoreInt(s32);                         /* extern */
 extern void *D_8009A390;
 
 void osStopThread(void *arg0) {
@@ -29,23 +30,16 @@ void osStopThread(void *arg0) {
         var_v1 = M2C_FIELD(arg0, u16 *, 0x10);
     }
     temp_v1 = var_v1 & 0xFFFF;
-    if (temp_v1 != 4) {
-        if (temp_v1 < 5) {
-            if (temp_v1 != 2) {
-
-            } else {
-                goto block_9;
-            }
-        } else if (temp_v1 != 8) {
-
-        } else {
-block_9:
-            M2C_FIELD(arg0, u16 *, 0x10) = 1U;
-            __osDequeueThread(M2C_FIELD(arg0, s32 *, 8), arg0);
-        }
-    } else {
+    switch (temp_v1) {                              /* irregular */
+    case 4:
         M2C_FIELD(D_8009A390, s16 *, 0x10) = 1;
         func_80080210(0);
+        break;
+    case 8:
+    case 2:
+        M2C_FIELD(arg0, u16 *, 0x10) = 1U;
+        __osDequeueThread(M2C_FIELD(arg0, s32 *, 8), arg0);
+        break;
     }
     __osRestoreInt(temp_s1);
 }
