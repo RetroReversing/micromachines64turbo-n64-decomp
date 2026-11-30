@@ -171,7 +171,7 @@ void func_80064668(s32 arg0, s32 arg1) {
     (*(s32 *)((s8 *)temp_v1_19 + 4)) = 0x3C03C;
     __repair_var_t0_1 = 0;
     temp_a0 = arg0;
-    var_a1 = temp_a0;
+    var_a1 = arg0;
     if (temp_a0 != 0) {
         do {
             temp_a0_2 = (D_800AD1E4.block);
