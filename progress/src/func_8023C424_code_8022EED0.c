@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern int D_800AD200;
-s32 func_8002AA1C();
+s32 buildTransformMatrix();
 s32 func_80045A18();
 s32 func_80046020();
 s32 osVirtualToPhysical();
@@ -72,7 +72,7 @@ void func_8023C424_code_8022EED0(void) {
     sp28[0] = (s16) temp_ft1;
     sp28[1] = (s16) (s32) (-D_80247BB4 * D_8022E880);
     sp28[2] = (s16) temp_ft1;
-    func_8002AA1C(sp10, sp20, sp28, temp_s0);
+    buildTransformMatrix(sp10, sp20, sp28, temp_s0);
     temp_s2 = M2C_FIELD(D_800AD1E4, s32 **, 0);
     M2C_FIELD(D_800AD1E4, s32 **, 0) = (void *) (temp_s2 + 8);
     M2C_FIELD(temp_s2, s32 *, 0) = 0x01040040;

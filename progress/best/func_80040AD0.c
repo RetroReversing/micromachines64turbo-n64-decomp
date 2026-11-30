@@ -4,6 +4,10 @@ extern u8 D_80093268;
 extern s32 D_80093274;
 extern char D_802081A8[];
 extern s16 D_800B2868[][4];
+inline static s16 *inline_fn(s32 arg0)
+{
+  return *(D_800B2868 + arg0);
+}
 
 void func_80040AD0(void)
 {
@@ -14,6 +18,7 @@ void func_80040AD0(void)
   s32 var_a2;
   s32 var_s0;
   s32 var_s1;
+  s32 temp_row;
   void *temp_a0;
   var_s1 = 1;
   if (D_80093268 == 0)
@@ -48,18 +53,19 @@ void func_80040AD0(void)
         case 19:
 
         case 24:
+          temp_row = *((const s16 *) (((s8 *) temp_a0) + 0x11E));
+          {
           var_a3 = var_a3 / 341;
-          
           var_a2 = 0;
-        
           do
-        {
-          *((s16 *) ((var_a2 * 2) + sp10)) = D_800B2868[*((const s16 *) (((s8 *) temp_a0) + 0x11E))][(var_a3 + var_a2) % 3];
-          var_a2 += 1;
-        }
-        while (var_a2 < 3);
-          do { func_800442FC(var_s0, (var_a2 * 2), var_a2); } while (0);
+          {
+            *((s16 *) ((var_a2 * 2) + sp10)) = *({ s32 t = (var_a3 + var_a2) % 3; inline_fn(temp_row) + t; });
+            var_a2 += 1;
+          }
+          while (var_a2 < 3);
+          func_800442FC(var_s0);
           func_80044280(var_s0, sp10);
+        }
           break;
 
       }
@@ -69,4 +75,3 @@ void func_80040AD0(void)
     while (var_s0 < var_s1);
   }
 }
-

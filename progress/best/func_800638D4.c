@@ -28,6 +28,7 @@ inline static int inline_fn(int arg0)
 void func_800638D4(s32 arg0, u8 arg1, unsigned short arg2, u8 arg3)
 {
   s32 key;
+  s32 var_14 = 0x14;
   u8 sp1F;
   s32 var_a1;
   void *temp_a0;
@@ -265,14 +266,15 @@ void func_800638D4(s32 arg0, u8 arg1, unsigned short arg2, u8 arg3)
     else
       if (arg1 != 0)
     {
+      s32 var_19 = 0x19;
       key = arg1;
       do
       {
         temp_a0 = D_800AD1E4[0];
         D_800AD1E4[0] = temp_a0 + 8;
         do { arg0 = (var_a1 & 0xFF) * 4;
-        *((s32 *) (((char *) temp_a0) + 0)) = (s32) ((0x1F << 0xE) | (((((arg0 + 0x12) + 0x19) * 4) & 0xFFF) | 0xE4000000));
-        *((s32 *) (((char *) temp_a0) + 4)) = (s32) ((0x1D << 0xE) | ((((((var_a1 & 0xFF) * 4) + 0xF) + 0x19) * 4) & 0xFFF));
+        *((s32 *) (((char *) temp_a0) + 0)) = (s32) (((var_14 + 0xB) << 0xE) | (((((arg0 + 0x12) + var_19) * 4) & 0xFFF) | 0xE4000000));
+        *((s32 *) (((char *) temp_a0) + 4)) = (s32) (((var_14 + 9) << 0xE) | ((((((var_a1 & 0xFF) * 4) + 0xF) + var_19) * 4) & 0xFFF));
         temp_v1_28 = D_800AD1E4[0];
         D_800AD1E4[0] = temp_v1_28 + 8;
         *((s32 *) (((char *) temp_v1_28) + 0)) = 0xB4000000;
@@ -307,4 +309,3 @@ void func_800638D4(s32 arg0, u8 arg1, unsigned short arg2, u8 arg3)
   *((s32 *) (((char *) temp_v0_17) + 0)) = 0xE7000000;
   *((s32 *) (((char *) temp_v0_17) + 4)) = 0;
 }
-

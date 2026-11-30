@@ -24,7 +24,7 @@ extern char D_80257E10[];
 extern char D_80257E11[];
 
 void func_80235918_code_8022EED0(s8 arg0, s32 arg1) {
-    u8 sp[256];
+    u8 sp[0x58];
     s8 sp0;
     s8 sp1;
     s8 sp2;
@@ -114,6 +114,7 @@ void func_80235918_code_8022EED0(s8 arg0, s32 arg1) {
     void *var_a3_6;
     void *var_a3_7;
 
+    /* baseline compile for handoff */
     temp_s0 = *(D_802477F9 + ((arg0 & 0xFF) * 8));
     temp_v1 = temp_s0 & 0xFF;
     var_a1 = 0;
@@ -134,7 +135,7 @@ loop_8:
                 if ((*(D_80257B20 + (temp_v1_2 * 0x3C)) == 1) & (temp_v1_2 != 0)) {
                     var_a1 = 1;
                 }
-                if (((((u32) ((arg0 - 3) & 0xFF) < 2U) | ((arg0 & 0xFF) == 5)) != 0) && (arg1 & 0xFF)) {
+                if (((((u32) ((unsigned char)(arg0 - 3)) < 2U) | ((arg0 & 0xFF) == 5)) != 0) && (arg1 & 0xFF)) {
                     var_a1 = 1;
                 }
                 if (var_a1 & 0xFF) {
@@ -147,7 +148,7 @@ loop_8:
                 }
                 var_v0_2 = arg1 & 0xFF;
                 if ((var_a0 << 0x10) > 0) {
-                    do {
+                    __repair_rows: {
                         var_v0_3 = var_a0 << 0x10;
                         if ((*(u8 *)((s8 *)var_a3_2 + 0)) == 0xA) {
                             var_a3_2 -= 2;
@@ -167,7 +168,8 @@ loop_8:
                             var_t1 += 1;
                             var_v0_3 = var_a0 << 0x10;
                         }
-                    } while (var_v0_3 > 0);
+                    }
+if (var_v0_3 > 0) goto __repair_rows;
 block_28:
                     var_v0_2 = arg1 & 0xFF;
                 }

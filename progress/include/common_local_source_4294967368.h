@@ -23,5 +23,8 @@ typedef int s32_bool;
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
 
 s32 func_80030AC0(s16, s32);
+f32 func_80075A30(f32); /* cosf */
+f32 func_80076950(f32); /* sinApprox */
+void func_8002A4EC(u8 axis, f32 angle, f32 matrix[9]);
 
 typedef struct { s32 f[8]; } CopyStruct32x8;

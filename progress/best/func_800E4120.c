@@ -31,21 +31,15 @@ void func_800E4120(void *arg0, s16 arg1, long arg2, s16 arg3, u16 arg4)
       {
         var_a2 = var_a2 - 0x1000;
       }
-      while ((temp_v0 >> 8) < (((short) (var_a2 - 0x1000)) - 0x800));
+      while ((temp_v0 >> 8) < (((short) var_a2) - 0x800));
     }
-    if ((var_a2 + 0x800) < ((*((s32 *) (((char *) arg0) + 0xA8))) >> 8))
-    {
-      do
-      {
-        var_a2 = var_a2 + 0x1000;
-      }
-      while (((var_a2 + 0x1000) + 0x800) < ((*((s32 *) (((char *) arg0) + 0xA8))) >> 8));
+    while ((var_a2 + 0x800) < ((*((s32 *) (((char *) arg0) + 0xA8))) >> 8)) {
+      var_a2 = var_a2 + 0x1000;
     }
     var_a0 = var_a2;
     __repair_phase_var_a1 = arg0 + 0xA8;
-    var_a2 = (s16) arg4;
-    func_800E4350(var_a0, __repair_phase_var_a1, var_a2);
+    
+    func_800E4350(var_a0, __repair_phase_var_a1, ((s16) arg4));
   }
   *((s16 *) (((char *) arg0) + 0xBC)) = 0;
 }
-

@@ -75,7 +75,7 @@ s32 __repair_phase_temp_s2;
     void *temp_v1_8;
     void *temp_v1_9;
     s32 temp;
-    s32 temp2;
+    s32 temp2_unused;
 
     temp_s1 = M2C_FIELD(D_800AD200, s32 **, 0x1130C);
     M2C_FIELD(D_800AD200, s32 **, 0x1130C) = (void *) (temp_s1 + 0x190);
@@ -85,21 +85,22 @@ s32 __repair_phase_temp_s2;
     var_t0 = 0;
     do {
         temp_a3 = (var_t2 + arg1) & 0xFFFF;
-        temp = var_t0 & 0xFFFF;
         do {
+            temp = var_t0 & 0xFFFF;
             temp_a2 = var_t0 + arg0;
             temp_a2 &= 0xFFFF;
+            temp_v1_2 = temp_a2 * 2;
             
             M2C_FIELD((((((var_t2 & 0xFFFF) + ((var_t2 & 0xFFFF) * 4)) + temp) * 0x10) + temp_s1), s16 *, 0) = (s16) (temp_a2 << 5);
             __index_D_802440C8 = temp_a3 * 0x72;
             __base_D_802440C8 = D_802440C8;
-            M2C_FIELD((((((var_t2 & 0xFFFF) + ((var_t2 & 0xFFFF) * 4)) + temp) * 0x10) + temp_s1), u16 *, 2) = (u16) *(s32 *)((temp_a2 * 2) + (__base_D_802440C8 + __index_D_802440C8));
+            M2C_FIELD((((((var_t2 & 0xFFFF) + ((var_t2 & 0xFFFF) * 4)) + temp) * 0x10) + temp_s1), u16 *, 2) = (u16) *(u16 *)(temp_v1_2 + (__base_D_802440C8 + __index_D_802440C8));
             M2C_FIELD((((((var_t2 & 0xFFFF) + ((var_t2 & 0xFFFF) * 4)) + temp) * 0x10) + temp_s1), s16 *, 4) = (s16) (temp_a3 << 5);
             M2C_FIELD((((((var_t2 & 0xFFFF) + ((var_t2 & 0xFFFF) * 4)) + temp) * 0x10) + temp_s1), s16 *, 6) = 0;do{
             temp_v1_3 = (temp * 4);}while(0); temp_v1_3 += ((var_t2 & 0xFFFF) * 0x14);
             M2C_FIELD((((((var_t2 & 0xFFFF) + ((var_t2 & 0xFFFF) * 4)) + temp) * 0x10) + temp_s1), u16 *, 8) = (u16) *(u16 *)(D_80246154 + temp_v1_3);
             M2C_FIELD((((((var_t2 & 0xFFFF) + ((var_t2 & 0xFFFF) * 4)) + temp) * 0x10) + temp_s1), u16 *, 0xA) = (u16) *(u16 *)(D_80246156 + temp_v1_3);
-            temp_a1 = (temp_a2 * 3) + (temp_a3 * 0xAB);
+            temp_a1 = temp_v1_2 + temp_a2 + (temp_a3 * 0xAB);
             M2C_FIELD((((((var_t2 & 0xFFFF) + ((var_t2 & 0xFFFF) * 4)) + temp) * 0x10) + temp_s1), u8 *, 0xC) = (u8) *(D_8024A220 + temp_a1);
             M2C_FIELD((((((var_t2 & 0xFFFF) + ((var_t2 & 0xFFFF) * 4)) + temp) * 0x10) + temp_s1), u8 *, 0xD) = (u8) *(D_8024A221 + temp_a1);
             M2C_FIELD((((((var_t2 & 0xFFFF) + ((var_t2 & 0xFFFF) * 4)) + temp) * 0x10) + temp_s1), u8 *, 0xE) = (u8) *(D_8024A222 + temp_a1);

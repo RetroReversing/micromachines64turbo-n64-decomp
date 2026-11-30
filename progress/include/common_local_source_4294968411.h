@@ -25,3 +25,16 @@ typedef int s32_bool;
 s32 func_80030AC0(s16, s32);
 
 typedef struct { s32 f[8]; } CopyStruct32x8;
+
+typedef struct {
+    char pad0[0x74];
+    s32 field74;
+    s32 field78;
+    char pad7C[0x1C];
+    s16 field98;
+    char pad9A[2];
+    u16 field9C;
+    char pad9E[0xA];
+    u16 fieldA8;
+    char padAA[0x86];
+} Rec85684;

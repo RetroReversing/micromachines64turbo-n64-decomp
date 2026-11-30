@@ -4,7 +4,7 @@ extern u8 D_801080CA;
 extern s32 *D_80108140;
 extern s32 *D_80108144;
 extern void *D_80108220;
-extern s32 D_801083B0;
+extern u8 D_801083B0[];
 extern s32 D_E038AA0;
 extern s32 D_E0416A0;
 extern s32 D_E0418A0;
@@ -31,8 +31,12 @@ void func_800EDE28(unsigned int arg0, unsigned int arg1, s16 arg2)
   void **__base_D_800AD1E4;
   s32 temp_a0;
   s32 temp_a1;
+  s32 temp_a3;
   s32 temp_t2;
   s32 temp_t3;
+  s32 temp_t4;
+  s32 temp_t5;
+  s32 temp_t6;
   s32 temp_v1_20;
   u16 temp_v1;
   u32 temp_a2;
@@ -72,12 +76,14 @@ void func_800EDE28(unsigned int arg0, unsigned int arg1, s16 arg2)
   void *temp_v1_9;
   s32 temp;
   s32 temp2;
+  s32 var_a1;
+  var_a1 = D_801083B0[*((u8 *)((char *) D_80096A0C + 0x72))];
   temp_v1 = *((u16 *) (((char *) D_80108220) + 0x898));
   temp2 = (s32) temp_v1;
   temp = temp2;
   if ((temp >= 0x15) || (temp2 < 0x11))
   {
-    if ((((inline_fn(arg0, 6) | inline_fn(arg0, 0xA)) != 0) || ((temp2 = ((u32) ((*((s32 *) (((s8 *) (&D_801083B0)) + (*((u8 *) (((char *) D_80096A0C) + 0x72)))))) - 0x10)) < 2U, (temp2 & inline_fn(arg0, 5)) != 0))) || (temp2 & inline_fn(arg0, 0x11)))
+    if ((((inline_fn((s32)(s16)arg0, 6) | inline_fn((s32)(s16)arg0, 0xA)) != 0) || ((temp2 = ((u32) (var_a1 - 0x10)) < 2U, (temp2 & inline_fn(arg0, 5)) != 0))) || (temp2 & inline_fn(arg0, 0x11)))
     {
       s32 *var_v0_a1;
       var_v0_a1 = &D_E05C2A0;
@@ -214,6 +220,9 @@ void func_800EDE28(unsigned int arg0, unsigned int arg1, s16 arg2)
     temp_t3 = ((var_t1 * 4) & 0xFFF) << 0xC;
     temp_t2 = (((var_t1 + 0x20) * 4) & 0xFFF) << 0xC;
     temp_v1_20 = arg1 + var_t1;
+    temp_t4 = ((temp_v1_20 * 4) & 0xFFF) << 0xC;
+    temp_t6 = (((temp_v1_20 + 0x20) * 4) & 0xFFF) << 0xC;
+    temp_t5 = (s16) arg2;
     loop_19:
     temp_v1_21 = *__base_D_800AD1E4;
 
@@ -255,14 +264,14 @@ void func_800EDE28(unsigned int arg0, unsigned int arg1, s16 arg2)
     *__base_D_800AD1E4 = temp_a1_2 + 8;
     do
     {
-      temp_a1 = arg2 + var_t0;
+      temp_a3 = temp_t5 + var_t0;
     }
     while (0);
     {
       {
         {
-          *((s32 *) (((char *) temp_a1_2) + 0)) = (s32) (((((temp_v1_20 + 0x20) * 4) & 0xFFF) << 0xC) | ((((temp_a1 + 0x20) * 4) & 0xFFF) | 0xE4000000));
-          *((s32 *) (((char *) temp_a1_2) + 4)) = (s32) ((((temp_v1_20 * 4) & 0xFFF) << 0xC) | ((temp_a1 * 4) & 0xFFF));
+          *((s32 *) (((char *) temp_a1_2) + 0)) = (s32) (((((temp_a3 + 0x20) * 4) & 0xFFF) | 0xE4000000) | temp_t6);
+          *((s32 *) (((char *) temp_a1_2) + 4)) = (s32) (temp_t4 | ((temp_a3 * 4) & 0xFFF));
         }
       }
     }
@@ -299,4 +308,3 @@ void func_800EDE28(unsigned int arg0, unsigned int arg1, s16 arg2)
   *((s32 *) (((char *) temp_v1_33) + 0)) = 0xBA001301;
   *((s32 *) (((char *) temp_v1_33) + 4)) = 0x80000;
 }
-

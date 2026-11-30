@@ -1,5 +1,5 @@
 s32 osVirtualToPhysical(void *);
-void func_8002AA1C(s32 *, s16 *, u16 *, void *);
+void buildTransformMatrix(s32 *, s16 *, u16 *, void *);
 extern u32 *D_800AD1E4;
 extern f32 D_800CDCC0;
 extern f32 D_800CDCC4;
@@ -56,7 +56,7 @@ void func_800E87B8(const void *arg0) {
             sp28[1] = (s16)(s32)((f64)(t1 * fs1) / fs0);
             t2 = *(f32 *)(e + 0x18);
             sp28[2] = (s16)(s32)((f64)(t2 * fs1) / fs0);
-            func_8002AA1C(sp10, sp28, sp20, s3);
+            buildTransformMatrix(sp10, sp28, sp20, s3);
             i++;
             s3 += 0x40;
         } while ((i & 0xFF) != *(s32 *)((u8 *)arg0 + 0x87C));

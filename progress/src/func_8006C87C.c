@@ -3,7 +3,7 @@ s32 func_8006AC50();
 s32 func_8006AD84();
 s32 func_8006B03C();
 s32 func_8006B2F0();
-s32 func_8006B424();
+s32 initializeTrackObjects();
 s32 func_8006B8B0();
 s32 func_8006BB28();
 s32 func_8006BE2C();
@@ -59,7 +59,7 @@ void func_8006C87C(s32 arg0) {
         func_8006B2F0();
         return;
     case 0x10:
-        func_8006B424();
+        initializeTrackObjects();
         return;
     case 0x11:
         func_8006B8B0();

@@ -55,7 +55,7 @@ extern u16 D_801083AA;
 extern u16 D_801083AC;
 extern M2C_UNK D_801083DC;
 
-void func_800FBB68_code_800F784C(u16 arg1, s16 arg2) {
+void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s16 arg2) {
     u16 sp26;
     M2C_UNK *var_a0;
     M2C_UNK var_a1;
@@ -121,11 +121,11 @@ void func_800FBB68_code_800F784C(u16 arg1, s16 arg2) {
             M2C_FIELD(D_80108220, u8 *, 0x6D8) = 1U;
             M2C_FIELD(D_80096A0C, u8 *, 0x2951) = (u8) (M2C_FIELD(D_80096A0C, u8 *, 0x2951) + 1);
             temp_s0 = M2C_FIELD(D_80096A0C, u8 *, 0x2951);
-            var_v0 = 3;
             if ((s32) temp_s0 >= func_800E89D0(M2C_FIELD(D_80096A0C, u8 *, 0x2950))) {
-                var_v0 = 4;
+                M2C_FIELD(D_80108220, s8 *, 0x6D4) = 4;
+            } else {
+                M2C_FIELD(D_80108220, s8 *, 0x6D4) = 3;
             }
-            M2C_FIELD(D_80108220, s8 *, 0x6D4) = var_v0;
             func_800572EC(D_80108220 + 0x6D9, 2, 0xF, 0, 0x140, 0, 1);
         }
         break;

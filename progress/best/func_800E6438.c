@@ -15,8 +15,10 @@ void func_800E6438(s32 arg0, s16 arg1, s32 arg2_in, s32 arg3, u8 arg4)
 {
   float __repair_float_constant;
   s32 arg2;
-  u8 sp28[2];
+  s32 arg3_local;
+  u8 sp28[10];
   u8 sp37;
+  s32 cached;
   s16 temp_v0;
   s16 temp_v0_2;
   s16 temp_v0_3;
@@ -33,18 +35,20 @@ void func_800E6438(s32 arg0, s16 arg1, s32 arg2_in, s32 arg3, u8 arg4)
   u16 temp_v1_3;
   u8 temp_s1;
   s32 temp;
-   temp_v1 = arg0; arg2 = arg2_in; arg2_in = 0; var_s3 = arg1;
+
+  var_s3 = arg1; arg2 = arg2_in; arg3_local = arg3; temp_v1 = arg0;
   sp37 = arg4;
   temp_v0 = func_800E6280(temp_v1, arg1);
+  cached = D_8012542E;
   __repair_phase_temp_v1 = temp_v0 << 0x10;
   if (D_80125430 != 0)
   {
     temp_v1_2 = __repair_phase_temp_v1 >> 0x10;
-    var_v0 = D_8012542E + (((s32) (temp_v1_2 + (((s32) ((arg2 & 0xFFFF) - temp_v1_2)) / 2))) / 2);
+    var_v0 = cached + (((s32) (temp_v1_2 + (((s32) ((arg2 & 0xFFFF) - temp_v1_2)) / 2))) / 2);
   }
   else
   {
-    var_v0 = D_8012542E + 0x11;
+    var_v0 = cached + 0x11;
   }
   D_8012542E = var_v0;
   D_80125430 = 0;
@@ -76,7 +80,7 @@ void func_800E6438(s32 arg0, s16 arg1, s32 arg2_in, s32 arg3, u8 arg4)
         temp_s1 = *((u8 *) (((s8 *) (arg0 + (var_v0_2 >> 0x10))) + (-1)));
         temp_v0_3 = var_s4 - func_8004DB9C(temp_s1 & 0xFF, 0);
         var_s4 = temp_v0_3;
-        temp_v1_3 = *((((s32) (((var_s3 + arg3) - 1) << 0x18)) >> 0x17) + (&D_801253D0));
+        temp_v1_3 = *((((s32) (((var_s3 + arg3_local) - 1) << 0x18)) >> 0x17) + (&D_801253D0));
         __repair_phase_temp_v1 = temp_fp - (temp_v0_3 / 2); temp_s0 = __repair_phase_temp_v1 + ((((s16) temp_v1_3) / 2) - 0x20);
         temp_fp = ((key + 3) + temp_v0_3) - temp_v1_3;
         if (sp37 != 0)
@@ -98,4 +102,3 @@ void func_800E6438(s32 arg0, s16 arg1, s32 arg2_in, s32 arg3, u8 arg4)
     while ((temp_v0_2 << 0x10) > 0);
   }
 }
-

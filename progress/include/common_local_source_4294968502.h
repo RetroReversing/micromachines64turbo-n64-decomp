@@ -25,3 +25,23 @@ typedef int s32_bool;
 s32 func_80030AC0(s16, s32);
 
 typedef struct { s32 f[8]; } CopyStruct32x8;
+
+/* Record layout used by the sequence/duration updater at 0x8008A5EC. */
+typedef struct {
+    u8 pad0[0x0C];
+    u32 field_0C;
+    u8 pad10[0x08];
+    u32 field_18;
+    u8 pad1C[0x08];
+    f32 field_24;
+    u8 pad28[0x0C];
+    u8 *field_34;
+    u8 pad38[0x34];
+    f32 field_6C;
+    f32 field_70;
+    u8 pad74[0x30];
+    u16 field_A4;
+} Rec8008A5ECLayout;
+
+extern f64 D_80027708;
+extern f64 D_80027710;

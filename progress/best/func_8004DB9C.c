@@ -18,21 +18,22 @@ s32 func_8004DB9C(s32 arg0, s32 arg1)
   u8 temp_a0_2;
   u8 temp_a0_3;
   u8 temp_a0_4;
-  u8 var_v0_3;
   void *temp_a3;
-  u32 temp;
+  u32 range_check;
   u32 temp_b;
+  u32 idx;
+  do { temp_b = arg0; } while (0);
   temp_a3 = ((arg1 & 0xFF) << 5) + D_800B8330;
-  temp = (u32) ((arg0 - 0x20) & 0xFF);
-  if (temp >= 0x5FU)
+  range_check = (u32) ((arg0 - 0x20) & 0xFF);
+  if (range_check >= 0x5FU)
   {
     return -1;
   }
-  temp_b = arg0 - 0x20;
+  temp_b -= 0x20;
   if (!(arg1 & 0xFF))
   {
-    temp_b &= 0xFF;
-    temp_a0 = *(D_80095A5C + (temp_b));
+    idx = temp_b & 0xFF;
+    temp_a0 = *(D_80095A5C + idx);
     if ((temp_a0 & 0xFF) == 0xFF)
     {
       do
@@ -50,8 +51,8 @@ s32 func_8004DB9C(s32 arg0, s32 arg1)
   temp_v1 = arg1 & 0xFF;
   if (temp_v1 == 1)
   {
-    temp_b &= 0xFF;
-    temp_a0_2 = *(D_80095ABC + (temp_b));
+    idx = temp_b & 0xFF;
+    temp_a0_2 = *(D_80095ABC + idx);
     if ((temp_a0_2 & 0xFF) == 0xFF)
     {
       var_v0_4 = (*((u8 *) (((char *) temp_a3) + 2))) + 8;
@@ -59,13 +60,14 @@ s32 func_8004DB9C(s32 arg0, s32 arg1)
     }
     else
     {
-      var_v0_3 = *(D_800959A8 + (temp_a0_2 & 0xFF));
+      var_v0_2 = *(D_800959A8 + (temp_a0_2 & 0xFF));
       goto block_24;
     }
   }
   if (temp_v1 == 2)
   {
-    temp_a0_3 = *(D_80095B1C + (temp_b & ((char) 0xFF)));
+    idx = temp_b & 0xFF;
+    temp_a0_3 = *(D_80095B1C + idx);
     if ((temp_a0_3 & 0xFF) == 0xFF)
     {
       var_v0_4 = (*((u8 *) (((char *) temp_a3) + 2))) + 9;
@@ -73,33 +75,27 @@ s32 func_8004DB9C(s32 arg0, s32 arg1)
     }
     else
     {
-      var_v0_3 = *(D_80095980 + (temp_a0_3 & 0xFF));
+      var_v0_2 = *(D_80095980 + (temp_a0_3 & 0xFF));
       goto block_24;
     }
   }
-  if ((arg1 & 0xFF) == 3)
-  {
-    temp = 3;
-    temp_b &= 0xFF;
-    temp_a0_4 = *(D_80095B7C + (temp_b));
-    if ((temp_a0_4 & 0xFF) == 0xFF)
-    {
-      var_v0_4 = (*((u8 *) (((char *) temp_a3) + 2))) + 4;
+  if ((arg1 & 0xFF) != 3) {
+        return 3;
     }
-    else
-    {
-      var_v0_3 = *(D_800959F8 + (temp_a0_4 & 0xFF));
-      block_24:
-      var_v0_4 = (*((u8 *) (((char *) temp_a3) + 2))) + var_v0_3;
-
-    }
-    block_25:
-    var_v0_2 = var_v0_4 << 0x18;
-
-    block_26:
-    temp = var_v0_2 >> 0x18;
-
-  }
-  return temp;
+var_v0_2 = temp_b & 0xFF;
+temp_a0_4 = *(D_80095B7C + var_v0_2);
+if ((temp_a0_4 & 0xFF) == 0xFF)
+{
+  var_v0_4 = (*((u8 *) (((char *) temp_a3) + 2))) + 4;
 }
-
+else
+{
+  var_v0_2 = *(D_800959F8 + (temp_a0_4 & 0xFF));
+  block_24:
+  var_v0_4 = (*((u8 *) (((char *) temp_a3) + 2))) + var_v0_2;
+}
+block_25:
+var_v0_2 = var_v0_4 << 0x18;
+block_26:
+return var_v0_2 >> 0x18;
+}

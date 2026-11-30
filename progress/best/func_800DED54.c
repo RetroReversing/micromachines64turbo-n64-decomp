@@ -30,7 +30,7 @@ void func_800DED54(u8 *arg0, s32 arg1) {
     char *var_a2;
     char *var_a2_2;
     union { u8 * pointer; s32 value; } __repair_phase_storage;
-    s32 *temp2;
+    char *temp2;
 
     __repair_phase_storage.pointer = arg0 + 0x1E2A0;
     var_a0 = __repair_phase_storage.pointer;
@@ -41,9 +41,9 @@ void func_800DED54(u8 *arg0, s32 arg1) {
         if ((*(u8 *)var_a2 != 0) || (*(u8 *)var_a0 != 0)) {
             var_s0 = 0x160;
         }
-        var_a2 += 1;
-        var_s0 += 1;
         var_a0 += 1;
+        var_s0 += 1;
+        var_a2 += 1;
     } while (var_s0 < 0x160U);
     var_s0 = 0;
     var_a0_2 = arg0 + 0x15F;
@@ -66,7 +66,7 @@ for (;;)
     temp = var_s0 * 0xB;
     temp_v0 = func_800DEA2C(arg0, __repair_var_s0_2, var_s0);
     temp2 = ((arg1 & 0xFF) * 0x8C) + D_8011AEC0;
-    *(s8 *)(temp2 + (temp + __repair_var_s0_2)) = temp_v0;
+    *(s8 *)((temp2 + __repair_var_s0_2) + temp) = temp_v0;
     __repair_phase_storage.value = temp_v0 & 0xFF;
     temp3 = __repair_phase_storage.value;
     if ((temp3 != 2) && (__repair_phase_storage.value == 1)) {

@@ -6,6 +6,7 @@ inline static s16 inline_fn(s16 arg0)
 
 void func_802249A0_code_80222D60(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
 {
+  s32 __repair_var_a_arm;
   void **__base_D_800AD1E4;
   s32 temp_a0_3;
   s32 temp_v1_2;
@@ -23,7 +24,7 @@ void func_802249A0_code_80222D60(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
   void *temp_v1_3;
   int temp;
   __base_D_800AD1E4 = &D_800AD1E4;
-  __repair_phase_storage.pointer = *__base_D_800AD1E4;
+  __repair_phase_storage.pointer = *(&D_800AD1E4);
   *__base_D_800AD1E4 = __repair_phase_storage.pointer + 8;
   if (arg1 >= 0)
   {
@@ -87,7 +88,7 @@ void func_802249A0_code_80222D60(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
   {
     *((s32 *) (((char *) temp_a0_copy) + 4)) = var_a1_2;
   }
-  temp_a0_2 = *__base_D_800AD1E4;
+  temp_a0_2 = *(&D_800AD1E4);
   *__base_D_800AD1E4 = temp_a0_2 + 8;
   if (arg1 >= 0)
   {
@@ -174,13 +175,14 @@ void func_802249A0_code_80222D60(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
   }
   if (arg2 >= 0)
   {
+__repair_var_a_arm = var_a;
     if (arg2 < 0xF1)
     {
-      *((s32 *) (((char *) temp_v1_3) + 0)) = (s32) (var_a | ((arg2 & 0x3FF) * 4));
+      *((s32 *) (((char *) temp_v1_3) + 0)) = (s32) (__repair_var_a_arm | ((arg2 & 0x3FF) * 4));
     }
     else
     {
-      *((s32 *) (((char *) temp_v1_3) + 0)) = (s32) (var_a | 0x3C0);
+      *((s32 *) (((char *) temp_v1_3) + 0)) = (s32) (__repair_var_a_arm | 0x3C0);
     }
   }
   else
@@ -298,4 +300,3 @@ void func_802249A0_code_80222D60(s16 arg0, s16 arg1, s16 arg2, s16 arg3)
   *((s32 *) (((char *) temp_v1_3) + 0)) = 0xC0000000;
   *((s32 *) (((char *) temp_v1_3) + 4)) = 0;
 }
-

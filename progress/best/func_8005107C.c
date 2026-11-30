@@ -19,20 +19,20 @@ extern s16 D_800B8530;
 extern s16 D_800B8532;
 extern u16 D_800B853E;
 extern s16 D_800B8540;
-s32 func_8005107C(unsigned short arg0)
+s32 func_8005107C(void)
 {
   s16 temp_v0_3;
   s16 var_s0;
   s16 var_s3;
-  s16 temp_a0;
   s32 temp_v0_2;
   s32 var_a0;
   s32 var_a1;
   s32 var_s2;
   s32 var_v0_2;
+  s16 temp_a0;
   u16 temp_v1;
   u16 var_v0;
-  u8 temp_v0;
+  int temp_v0;
   temp_a0 = ((*((u8 *) (((char *) D_800B8440) + 4))) & 0xC0) & 0xFF;
   var_s3 = 1;
   if (temp_a0 != 0)
@@ -79,13 +79,13 @@ s32 func_8005107C(unsigned short arg0)
   {
     D_800B844C -= 1;
     var_a1 = 0x40;
-    var_s3 = 2;
+    var_s3 += 1;
   }
   if (D_800B8540 == 0)
   {
     D_800B844C -= *D_800B8514;
     var_a0 = 0x40;
-    var_s2 = 2;
+    var_s2 += 1;
   }
   if (D_800B8530 == 0x40)
   {
@@ -143,6 +143,5 @@ s32 func_8005107C(unsigned short arg0)
 
   }
   D_800B8440 = D_800B84D8;
-  return func_8005107C(D_800B84D8) & 0xFF;
+  return func_8005107C() & 0xFF;
 }
-

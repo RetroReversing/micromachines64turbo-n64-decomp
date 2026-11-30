@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -14,9 +13,9 @@ typedef s32 M2C_UNK32;
 
 extern void *D_800AD1E4;
 
-void func_8005A780(s32 arg0, s32 arg1_in, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u8 arg6) {
+void func_8005A780(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u8 arg6) {
     void **__base_D_800AD1E4;
-  int arg1;
+    s32 arg1_copy;
     s16 temp_a0;
     s32 temp_a0_2;
     s32 temp_a2;
@@ -48,19 +47,20 @@ void func_8005A780(s32 arg0, s32 arg1_in, s32 arg2, s32 arg3, s32 arg4, s32 arg5
     void *temp_v1_7;
     void *temp_v1_8;
     void *temp_v1_9;
-  arg1 = arg1_in;
+
+    do { arg1_copy = arg1; } while (0);
 
     __base_D_800AD1E4 = &D_800AD1E4;
-    temp_v1 = (*__base_D_800AD1E4);
-    (*__base_D_800AD1E4) = temp_v1 + 8;
+    { void **head_base = &D_800AD1E4;
+    temp_v1 = (*head_base);
+    (*head_base) = temp_v1 + 8; }
     (*(s32 *)((s8 *)temp_v1 + 0)) = 0xE7000000;
     (*(s32 *)((s8 *)temp_v1 + 4)) = 0;
     temp_v1_2 = (*__base_D_800AD1E4);
     (*__base_D_800AD1E4) = temp_v1_2 + 8;
     (*(s32 *)((s8 *)temp_v1_2 + 0)) = 0xB6000000;
     (*(s32 *)((s8 *)temp_v1_2 + 4)) = -1;
-    { void **__fence___base_D_800AD1E4; __repair_rows: { __fence___base_D_800AD1E4 = __base_D_800AD1E4; }
-if (0) goto __repair_rows; temp_v1_3 = (*__fence___base_D_800AD1E4); }
+    { void **__fence___base_D_800AD1E4; __fence___base_D_800AD1E4 = __base_D_800AD1E4; temp_v1_3 = (*__fence___base_D_800AD1E4); }
     (*__base_D_800AD1E4) = temp_v1_3 + 8;
     (*(s32 *)((s8 *)temp_v1_3 + 0)) = 0xB900031D;
     (*(s32 *)((s8 *)temp_v1_3 + 4)) = 0x504240;
@@ -148,25 +148,28 @@ if (0) goto __repair_rows; temp_v1_3 = (*__fence___base_D_800AD1E4); }
     (*__base_D_800AD1E4) = temp_t2 + 8;
     temp_a2 = arg0 + arg2;
     (*(s32 *)((s8 *)temp_t2 + 0)) = (s32) (0xE4000000 | ((temp_a2 * 4) & ((s32) ~(s16) (temp_a2 * 4) >> 0x1F) & 0xFFF) << 0xC | ((arg1 + arg3) * 4) & ((s32) ~(s16) ((arg1 + arg3) * 4) >> 0x1F) & 0xFFF);
-    __repair_rows_: { temp_a0 = arg0 * 4;
+    temp_a0 = arg0 * 4;
     (*(s32 *)((s8 *)temp_t2 + 4)) = (s32) ((((arg0 * 4) & ((s32) ~temp_a0 >> 0x1F) & 0xFFF) << 0xC) | ((arg1 * 4) & ((s32) ~(s16) (arg1 * 4) >> 0x1F) & 0xFFF));
     temp_v1_20 = (*__base_D_800AD1E4);
     (*__base_D_800AD1E4) = temp_v1_20 + 8;
-    (*(s32 *)((s8 *)temp_v1_20 + 0)) = 0xB4000000;
-    if (temp_a0 < 0) {
-        temp_a0_2 = temp_a0 * 8;
-        temp_a2 = (-(temp_a0_2 < 1) & temp_a0_2); var_a0 = (-temp_a2) * 0x10000;
-    } else {
-        var_a0 = 0;
+    {
+        void *temp_b4 = temp_v1_20;
+        (*(s32 *)((s8 *)temp_b4 + 0)) = 0xB4000000;
+        if (temp_a0 < 0) {
+            temp_a0_2 = temp_a0 * 8;
+            var_a0 = (-(-(temp_a0_2 < 1) & temp_a0_2)) * 0x10000;
+        } else {
+            var_a0 = 0;
+        }
+        (*(s32 *)((s8 *)temp_b4 + 4)) = var_a0;
+        if ((s16) arg1_copy < 0) {
+            temp_v1_21 = (s32) (arg1_copy << 0x12) >> 0xD;
+            (*(s32 *)((s8 *)temp_b4 + 4)) = (s32) ((-(-(temp_v1_21 < 1) & temp_v1_21) & 0xFFFF) | var_a0);
+        }
     }
-    (*(s32 *)((s8 *)temp_v1_20 + 4)) = var_a0;
-    if ((s16) arg1 < 0) {
-        temp_v1_21 = (s32) (arg1 << 0x12) >> 0xD;
-        (*(s32 *)((s8 *)temp_v1_20 + 4)) = (s32) ((-(-(temp_v1_21 < 1) & temp_v1_21) & 0xFFFF) | var_a0);
-    }
-    temp_v1_22 = (*__base_D_800AD1E4);
-    (*__base_D_800AD1E4) = temp_v1_22 + 8; }
-if (0) goto __repair_rows_;
+    { void **tail_base = &D_800AD1E4;
+    temp_v1_22 = (*tail_base);
+    (*tail_base) = temp_v1_22 + 8; }
     (*(s32 *)((s8 *)temp_v1_22 + 0)) = 0xB3000000;
     (*(s32 *)((s8 *)temp_v1_22 + 4)) = 0x04000400;
 }

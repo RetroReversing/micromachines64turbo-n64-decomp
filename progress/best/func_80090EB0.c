@@ -33,9 +33,12 @@ char *__repair_addr;
     s32 *temp_v0;
     s32 temp_v1;
     s32 *temp;
+    s32 temp2;
+    s32 temp3;
 
     sp14[1] = 0;
-    sp14[5] = (s32) (&D_800742D0);
+    temp2 = (s32) (&D_800742D0);
+    sp14[5] = temp2;
     sp14[6] = (s32) (&D_800985D0);
     sp14[3] = D_800CD198;
     (*(s32 (**)())((s8 *)D_8009ABDC + 0))();
@@ -47,15 +50,17 @@ for (;;)
     if (func_800910A0() & 0x80000000) {
         continue;
     }
-    temp = D_8009ABE0[0];
+    temp = (s32 *) &D_8009ABE0[0];
+    temp = *(s32 **) temp;
     if (temp != NULL) {
 __repair_addr = (char *)((s8 *)(D_8009ABE0[0]) + 0);
 
         func_800911E0((*(s32 *)(__repair_addr)), (*(s32 *)((s8 *)(D_8009ABE0[0]) + 4)) * 4);
     }
+    temp3 = sp14[1] % 3;
     temp = sp14[1] / 3;
     temp_v1 = temp;
-    temp_v0 = D_800CD194 + ((sp14[1] % 3) + ((sp14[1] % 3) * 7));
+    temp2 = (temp3 + (temp3 * 7)); temp_v0 = D_800CD194 + temp2;
     sp14[2] = (s32) (temp_v0);
     (*(s32 *)((s8 *)((s32 *) sp14[2]) + 4)) = func_80091DC8(temp_v1 * 3, temp_v1);
     { s32 *__fence_sp1C; { { __fence_sp1C = ((s32 *) sp14[2]); } } sp10 = func_8008C11C(D_800CD198, sp14, func_800850F0(*temp_v0), (*(s32 *)((s8 *)__fence_sp1C + 4))); }

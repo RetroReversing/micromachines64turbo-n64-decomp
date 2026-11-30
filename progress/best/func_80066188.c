@@ -28,12 +28,12 @@ s16 func_80066188(u32 arg0, s16 arg1) {
     __typeof__(D_80097430) mode;
   u8 __repair_frame[8];
   s32 __repair_index;
+  s32 var_a2;
   int var_t0;
   int var_v0_2;
   int var_v0_3;
   s32 temp_a1;
   s32 temp_a3;
-  s32 var_a2;
   s32 var_a3;
   u16 *temp_v1_2;
   u32 var_t1;
@@ -86,6 +86,7 @@ s16 func_80066188(u32 arg0, s16 arg1) {
           {
             ((s16 *) D_800BD3A0)[__repair_index] = (((s16 *) D_800BD3A0)[__repair_index]) + 1;
           }
+            var_a3 += 1;
         }
         else
         {
@@ -93,10 +94,10 @@ s16 func_80066188(u32 arg0, s16 arg1) {
           {
             ((s16 *) D_800BD3A0)[__repair_index] = (((s16 *) D_800BD3A0)[__repair_index]) - 1;
           }
+            var_a3 += 1;
         }
-        var_a3 += 1;
         var_v0_3 = arg1;
-        var_a2 = arg1 << 0x10;
+        do { var_a2 = arg1 << 0x10; } while (0);
         var_v0_3 = abs(var_v0_3);
       }
       while (var_a3 < var_v0_3);
@@ -104,4 +105,3 @@ s16 func_80066188(u32 arg0, s16 arg1) {
   }
   return *(s16 *)(D_800BD3A0 + ((var_t1 & 0xFF) * 2));
 }
-

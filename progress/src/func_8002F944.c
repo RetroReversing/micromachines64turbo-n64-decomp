@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80086CA8(s32 *);                       /* extern */
+M2C_UNK initializeAudioVoices(s32 *);                       /* extern */
 extern M2C_UNK D_800A7CE0;
 
 void func_8002F944(s32 arg0, s32 arg1) {
@@ -34,5 +34,5 @@ void func_8002F944(s32 arg0, s32 arg1) {
     buf[13] = 1;
     buf[14] = 0x24;
     buf[15] = 0x800;
-    func_80086CA8(buf);
+    initializeAudioVoices(buf);
 }

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002BBDC(M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *, M2C_UNK *, s32); /* extern */
+M2C_UNK drawTiledTextureRegion(M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *, M2C_UNK *, s32); /* extern */
 s32 func_800570B8(u8);                              /* extern */
 extern M2C_UNK D_30003B0;
 extern M2C_UNK D_3004030;
@@ -28,6 +28,6 @@ void func_8023C398_code_8022EED0(void) {
 
     temp_s0 = D_80247BB0;
     if ((M2C_FIELD(&D_800BC122, u8 *, 0) != 0xC) || (func_800570B8(M2C_FIELD(&D_800BC122, u8 *, 5)) & 0xFF)) {
-        func_8002BBDC(0xB0, 0xB0, 0, temp_s0 + 0x48, &D_30003B0, &D_3004030, 1);
+        drawTiledTextureRegion(0xB0, 0xB0, 0, temp_s0 + 0x48, &D_30003B0, &D_3004030, 1);
     }
 }

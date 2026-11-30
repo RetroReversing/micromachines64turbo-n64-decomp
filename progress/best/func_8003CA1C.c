@@ -45,7 +45,7 @@ void func_8003CA1C(void *arg0) {
                 var_a3 = var_s1;
                 var_a1 = 0x34;
 
-                (*(s16 *)((s8 *)arg0 + 0x230)) = func_800302A4(D_800936DA, var_a1, 0, var_a3, 4);
+                (*(s16 *)((s8 *)arg0 + 0x230)) = func_800302A4(D_800936DA, var_a1, 0, var_a3, (s32)((s8 *)arg0 + 0xD4));
                 return;
             }
             if (var_s1 >= 0x41) {
@@ -78,7 +78,7 @@ void func_8003CA1C(void *arg0) {
             var_a3 = temp_s1;
             var_a1 = 0x32;
             {
-(*(s16 *)((s8 *)arg0 + 0x230)) = func_800302A4(D_800936DA, var_a1, 0, var_a3, 4);
+(*(s16 *)((s8 *)arg0 + 0x230)) = func_800302A4(D_800936DA, var_a1, 0, var_a3, (s32)((s8 *)arg0 + 0xD4));
 return;
 }
         }
@@ -102,7 +102,7 @@ return;
             var_a3 = var_s1_2;
             var_a1 = 0x36;
             {
-(*(s16 *)((s8 *)arg0 + 0x230)) = func_800302A4(D_800936DA, var_a1, 0, var_a3, 4);
+(*(s16 *)((s8 *)arg0 + 0x230)) = func_800302A4(D_800936DA, var_a1, 0, var_a3, (s32)((s8 *)arg0 + 0xD4));
 return;
 }
         }
@@ -112,6 +112,7 @@ return;
 }
     case 10:
         if (((*(s16 *)((s8 *)arg0 + 0xB0)) == 0) && ((*(s32 *)((s8 *)arg0 + 0x88)) >= 0x3E9) && ((*(u8 *)((s8 *)arg0 + 0x99)) != 0) && ((D_80093268 == 0) || ((*(s16 *)((s8 *)arg0 + 0x216)) <= 0)) && ((*(u8 *)((s8 *)arg0 + 0x9B)) != 0)) {
+            (*(s16 *)((s8 *)arg0 + 0xB0)) = (*(s32 *)((s8 *)arg0 + 0x88)) / 33;
             do { do { func_800603A8((*(s16 *)((s8 *)arg0 + 0xD6)), (*(s16 *)((s8 *)arg0 + 0xDA)), (*(s16 *)((s8 *)arg0 + 0xDE)), 0); } while (0); } while (0);
             (*(u16 *)((s8 *)arg0 + 0xB2)) = (u16) ((*(u16 *)((s8 *)arg0 + 0xB2)) + 0x2BC);
             {

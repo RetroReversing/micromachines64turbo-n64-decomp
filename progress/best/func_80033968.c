@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void func_800338E8();
 s32 func_80034A4C();
 s32 func_80033928();
-s32 func_8007DCA0();
+s32 readWriteControllerPakFile();
 s32 func_8007E0E0();
 s32 func_8007E270();
 s32 func_8007E820();
@@ -128,7 +128,7 @@ loop_16:
     case 4:
         *(s32 *)((sp24 * 4) + D_800B0218) = func_8007E270((sp24 * 0x68) + D_800AF6C0, D_800AF86C, D_800AF870, D_800AF880, D_800AF890, &D_800AF894);
         if (*(s32 *)((sp24 * 4) + D_800B0218) == 0) {
-            *(s32 *)((sp24 * 4) + D_800B0218) = func_8007DCA0((sp24 * 0x68) + D_800AF6C0, D_800AF894, 1, D_800AF868, D_800AF864, D_800AF860);
+            *(s32 *)((sp24 * 4) + D_800B0218) = readWriteControllerPakFile((sp24 * 0x68) + D_800AF6C0, D_800AF894, 1, D_800AF868, D_800AF864, D_800AF860);
         }
         break;
     case 5:
@@ -137,7 +137,7 @@ loop_16:
             *(s32 *)((D_800AF894 * 4) + ((sp24 << 6) + D_800B00C8)) = func_8007E0E0((sp24 * 0x68) + D_800AF6C0, D_800AF894, (sp24 << 9) + ((D_800AF894 << 5) + D_800AF8B0));
             *(s32 *)((sp24 * 4) + D_800B0218) = *(s32 *)((D_800AF894 * 4) + ((sp24 << 6) + D_800B00C8));
             if (*(s32 *)((sp24 * 4) + D_800B0218) == 0) {
-                *(s32 *)((sp24 * 4) + D_800B0218) = func_8007DCA0((sp24 * 0x68) + D_800AF6C0, D_800AF894, 0, D_800AF868, D_800AF864, D_800AF860);
+                *(s32 *)((sp24 * 4) + D_800B0218) = readWriteControllerPakFile((sp24 * 0x68) + D_800AF6C0, D_800AF894, 0, D_800AF868, D_800AF864, D_800AF860);
             }
         }
         break;

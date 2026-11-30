@@ -1,4 +1,4 @@
-s32 func_8002AA1C(s32, s32, s16 *, s32);
+s32 buildTransformMatrix(s32, s32, s16 *, s32);
 s32 func_8002C12C(s32);
 s32 func_8004AAC0(s32, s32 *);
 s32 func_8004AD28(s32 *, s32);
@@ -27,7 +27,6 @@ void func_800EFB58(void *arg0, s32 arg1)
   s32 temp_s0;
   s32 temp_s0_2;
   s32 temp_s3;
-  s32 temp_s3_2;
   void *temp_s2;
   void *temp_s2_2;
   void *temp_v0;
@@ -43,7 +42,6 @@ void func_800EFB58(void *arg0, s32 arg1)
   void *temp_v1_8;
   void *temp_v1_9;
   s32 temp;
-  void *temp2;
   temp_v1 = *((s32 **) (((char *) (&D_800AD1E4)) + 0));
   *((s32 **) (((char *) (&D_800AD1E4)) + 0)) = (void *) (temp_v1 + 8);
   *((s32 *) (((char *) temp_v1) + 0)) = 0xE7000000;
@@ -67,25 +65,24 @@ void func_800EFB58(void *arg0, s32 arg1)
   temp_v1_6 = *((s32 **) (((char *) (&D_800AD1E4)) + 0));
   *((s32 **) (((char *) (&D_800AD1E4)) + 0)) = (void *) (temp_v1_6 + 8);
   *((s32 *) (((char *) temp_v1_6) + 0)) = 0x03860010;
-  *((s32 **) (((char *) temp_v1_6) + 4)) = D_80107EC0;
+  *((s32 *) (((char *) temp_v1_6) + 4)) = D_80107EC0;
   temp_v1_7 = *((s32 **) (((char *) (&D_800AD1E4)) + 0));
   *((s32 **) (((char *) (&D_800AD1E4)) + 0)) = (void *) (temp_v1_7 + 8);
   *((s32 *) (((char *) temp_v1_7) + 0)) = 0x03880010;
-  *((s32 **) (((char *) temp_v1_7) + 4)) = (void *) (D_80107EC0 - 8);
+  *((s32 *) (((char *) temp_v1_7) + 4)) = (void *) (D_80107EC0 - 8);
   temp = arg1 & 0xFF;
   temp_a0 = temp;
   if (temp_a0 != 0x32)
   {
     func_8002C12C(temp_a0);
   }
-  temp2 = 0x1C + arg0;
   temp_s3 = *((s32 *) (((char *) D_800AD200) + 0x11308));
   *((s32 *) (((char *) D_800AD200) + 0x11308)) = (s32) (temp_s3 + 0x40);
   sp28_arg = sp28;
   __repair_rows:
   {
     func_8004AAC0(arg0 + 0x14, sp28_arg);
-    func_8004AD28(sp28_arg, temp2);
+    func_8004AD28(sp28_arg, arg0 + 0x1c);
   }
 
   if (0)
@@ -105,34 +102,25 @@ void func_800EFB58(void *arg0, s32 arg1)
   *((s32 *) (((char *) D_800AD200) + 0x11308)) = (s32) (temp_s3 + 0x40);
   temp_fv1 = sp10[0] * D_800CE0FC;
   if (!(D_800CE100 <= temp_fv1))
-  {
-    sp20[0] = (s16) ((s32) temp_fv1);
-  }
+    temp = (s32) temp_fv1;
   else
-  {
-    sp20[0] = ((s32) (temp_fv1 - D_800CE100)) | 0x80000000;
-  }
+    temp = (s32) (temp_fv1 - D_800CE100) | 0x80000000;
+  sp20[0] = (s16) temp;
   temp_fv1_2 = sp10[1];
   temp_fv1_2 *= D_800CE104;
   if (!(D_800CE108 <= temp_fv1_2))
-  {
-    sp20[1] = (s16) ((s32) temp_fv1_2);
-  }
+    temp = (s32) temp_fv1_2;
   else
-  {
-    sp20[1] = ((s32) (temp_fv1_2 - D_800CE108)) | 0x80000000;
-  }
+    temp = (s32) (temp_fv1_2 - D_800CE108) | 0x80000000;
+  sp20[1] = (s16) temp;
   temp_fv1_3 = sp10[2];
   temp_fv1_3 *= D_800CE10C;
   if (!(D_800CE110 <= temp_fv1_3))
-  {
-    sp20[2] = (s16) ((s32) temp_fv1_3);
-  }
+    temp = (s32) temp_fv1_3;
   else
-  {
-    sp20[2] = ((s32) (temp_fv1_3 - D_800CE110)) | 0x80000000;
-  }
-  func_8002AA1C(0, 0, sp20, temp_s3);
+    temp = (s32) (temp_fv1_3 - D_800CE110) | 0x80000000;
+  sp20[2] = (s16) temp;
+  buildTransformMatrix(0, 0, sp20, temp_s3);
   temp_s2_2 = *((s32 **) (((char *) (&D_800AD1E4)) + 0));
   *((s32 **) (((char *) (&D_800AD1E4)) + 0)) = (void *) (temp_s2_2 + 8);
   *((s32 *) (((char *) temp_s2_2) + 0)) = 0x01040040;
@@ -159,4 +147,3 @@ void func_800EFB58(void *arg0, s32 arg1)
   *((s32 *) (((char *) temp_v1_11) + 0)) = 0xB6000000;
   *((s32 *) (((char *) temp_v1_11) + 4)) = 0x20000;
 }
-

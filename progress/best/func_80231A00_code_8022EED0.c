@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002AA1C(s32 *, s16 *, s16 *, s32);    /* extern */
+M2C_UNK buildTransformMatrix(s32 *, s16 *, s16 *, s32);    /* extern */
 u8 func_8022FFB8_code_8022EED0(); /* extern */
 M2C_UNK func_80231464_code_8022EED0(s32, s32);      /* extern */
 void *func_80236DD4_code_8022EED0(void *, M2C_UNK); /* extern */
@@ -40,7 +40,7 @@ void func_80231A00_code_8022EED0(void) {
     s32 sp80[3];
     s32 sp90[3];
     s32 spA0[3];
-    s32 spB0[3];
+    s32 spB0[10];
     u8 spC7;
     u8 spCF;
     u8 spD7;
@@ -218,7 +218,7 @@ loop_6:
         spB0[0] = temp_s5;
         spB0[1] = 0;
         spB0[2] = temp_v1;
-        spC7 = func_8022FFB8_code_8022EED0((temp_v0_2 * 0x20), 0, temp, (temp_v0_2 * 0x20), 0, temp);
+        spC7 = func_8022FFB8_code_8022EED0((temp_v0_2 * 0x20), 0, temp);
         spCF = func_8022FFB8_code_8022EED0(sp20[0], sp20[1], temp);
         spD7 = func_8022FFB8_code_8022EED0(sp30[0], sp30[1], sp30[2]);
         spDF = func_8022FFB8_code_8022EED0(sp40[0], sp40[1], sp40[2]);
@@ -276,7 +276,7 @@ loop_6:
     sp68[0] = 0x100;
     sp114 = sp60;
     sp11C = sp68;
-    func_8002AA1C(sp50, sp114, sp11C, temp_s0);
+    buildTransformMatrix(sp50, sp114, sp11C, temp_s0);
     temp_s2_2 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
     M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = (void *) (temp_s2_2 + 8);
     M2C_FIELD(temp_s2_2, s32 *, 0) = 0x01040040;
@@ -301,7 +301,7 @@ loop_6:
     sp68[2] = 0x100;
     sp68[1] = 0x100;
     sp68[0] = 0x100;
-    func_8002AA1C(sp50, sp114, sp11C, temp_s0_3);
+    buildTransformMatrix(sp50, sp114, sp11C, temp_s0_3);
     temp_s2_3 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
     M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = (void *) (temp_s2_3 + 8);
     M2C_FIELD(temp_s2_3, s32 *, 0) = 0x01040040;

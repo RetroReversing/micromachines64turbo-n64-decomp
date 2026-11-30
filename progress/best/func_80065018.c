@@ -7,7 +7,7 @@ s32 func_8004D03C();
 s32 func_800617F0();
 s32 func_80061AD4();
 s32 func_80062B8C();
-s32 func_800632E8();
+s32 drawTextureVariant();
 s32 func_800638D4();
 s32 func_80063F94();
 u32 func_80064560();
@@ -206,8 +206,8 @@ void func_80065018(void)
       var_t0_3 = 0x100;
       if (D_8009328E == 0)
       {
-        var_t1 = D_802083F3;
         var_t0_3 = func_80064560(0);
+        var_t1 = D_802083F3;
       }
       else
       {
@@ -217,8 +217,8 @@ void func_80065018(void)
       var_t0_2 = 0x100;
       if (D_8009328E == 0)
       {
-        var_t1_2 = D_80208663;
         var_t0_2 = func_80064560(1);
+        var_t1_2 = D_80208663;
       }
       else
       {
@@ -229,7 +229,11 @@ void func_80065018(void)
     else
       if (D_80097430 > 0)
     {
+      char *bd3a0;
+      s32 var_s5;
       var_s1_2 = 0;
+      bd3a0 = D_800BD3A0;
+      var_s5 = 1;
       loop_0:
       {
         var_s3 = 0;
@@ -247,14 +251,14 @@ void func_80065018(void)
         }
         else
         {
-          var_s2 = *((u8 *) (((s8 *) (((var_s1_2 & 0xFF) * 2) + D_800BD3A0)) + 1));
+          var_s2 = *((u8 *) (((s8 *) (((var_s1_2 & 0xFF) * 2) + bd3a0)) + 1));
         }
         var_t0_3 = 0x100;
         if (D_8009328E == 0)
         {
           temp_s0 = var_s1_2 & 0xFF;
           var_t0_3 = func_80064560(temp_s0);
-          var_t1_3 = *((u8 *) (D_802083F3 + (temp_s0 * 0x270)));
+          var_t1_3 = *(&D_802083F3 + (temp_s0 * 0x270));
         }
         else
         {
@@ -266,14 +270,14 @@ void func_80065018(void)
           {
             var_a0 = var_s1_2 & 0xFF;
             var_a1 = *(D_802082DF + (var_a0 * 0x270));
-            var_a2 = *((u8 *) (((s8 *) ((var_a0 * 2) + D_800BD3A0)) + 1));
+            var_a2 = *((u8 *) (((s8 *) ((var_a0 * 2) + bd3a0)) + 1));
             goto block_43;
           }
           var_a0_2 = var_s1_2 & 0xFF;
           if (var_s1_2 & 1)
           {
             var_s1_2 += 1;
-            func_80061AD4((double) ((unsigned char) (var_a0_2 >> 1)), *(D_802082DF + (var_a0_2 * 0x270)), *((u8 *) (((s8 *) ((var_a0_2 * 2) + D_800BD3A0)) + 1)), D_800BD39D, (var_t0_3 >> 8) & 1, var_t0_3 & 0xFF, var_t1_3 & 0xFF, -1, var_s2 & 0xFF, var_s3 & 0xFF);
+            func_80061AD4((unsigned char) (var_a0_2 >> 1), *(D_802082DF + (var_a0_2 * 0x270)), *((u8 *) (((s8 *) ((var_a0_2 * 2) + bd3a0)) + 1)), D_800BD39D, (var_t0_3 >> 8) & 1, var_t0_3 & 0xFF, var_t1_3 & 0xFF, -1, var_s2 & 0xFF, var_s3 & 0xFF);
           }
           else
           {
@@ -288,27 +292,27 @@ void func_80065018(void)
           {
             var_a0 = var_s1_2 & 0xFF;
             var_a1 = *(D_80097448 + var_a0);
-            var_a2 = *((u8 *) (((s8 *) ((var_a0 * 2) + D_800BD3A0)) + 1));
+            var_a2 = *((u8 *) (((s8 *) ((var_a0 * 2) + bd3a0)) + 1));
             goto block_43;
           }
           var_a0_2 = var_s1_2 & 0xFF;
           if (var_s1_2 & 1)
           {
             var_s1_2 += 1;
-            func_80061AD4(var_a0_2 >> 1, *(D_80097448 + var_a0_2), *((u8 *) (((s8 *) ((var_a0_2 * 2) + D_800BD3A0)) + 1)), D_800BD39D, (var_t0_3 >> 8) & 1, var_t0_3 & 0xFF, var_t1_3 & 0xFF, -1, var_s2 & 0xFF, var_s3 & 0xFF);
+            func_80061AD4(var_a0_2 >> 1, *(D_80097448 + var_a0_2), *((u8 *) (((s8 *) ((var_a0_2 * 2) + bd3a0)) + 1)), D_800BD39D, (var_t0_3 >> 8) & 1, var_t0_3 & 0xFF, var_t1_3 & 0xFF, -1, var_s2 & 0xFF, var_s3 & 0xFF);
           }
           else
           {
             var_a1 = *(D_80097448 + var_a0_2);
             var_v0 = var_a0_2 * 2;
             block_42:
-            var_a2 = *((u8 *) (((s8 *) (var_v0 + D_800BD3A0)) + 1));
+            var_a2 = *((u8 *) (((s8 *) (var_v0 + bd3a0)) + 1));
 
             var_a0 = var_a0_2 >> 1;
             block_43:
             var_s1_2 += 1;
 
-            func_80061AD4(var_a0, var_a1, var_a2, D_800BD39D, -1, -1, -1, -1, -1, -1);
+            func_80061AD4(var_a0 >> 1, var_a1, var_a2, D_800BD39D, (var_t0_3 >> 8) & 1, var_t0_3 & 0xFF, var_t1_3 & 0xFF, var_s5, var_s2 & 0xFF, var_s3 & 0xFF);
           }
         }
       }
@@ -370,15 +374,14 @@ void func_80065018(void)
   *((s32 *) (((s8 *) temp_v0_5) + 4)) = 0;
   if (D_800BD351 == 1)
   {
-    func_800632E8(D_800BD35A, D_800BD362, 1);
+    drawTextureVariant(D_800BD35A, D_800BD362, 1);
   }
   if (D_800BD350 == 1)
   {
-    func_800632E8(D_800BD358, D_800BD360, 0);
+    drawTextureVariant(D_800BD358, D_800BD360, 0);
   }
   if (D_800BD353 == 1)
   {
-    func_800632E8(D_800BD35E, D_800BD366, 3);
+    drawTextureVariant(D_800BD35E, D_800BD366, 3);
   }
 }
-

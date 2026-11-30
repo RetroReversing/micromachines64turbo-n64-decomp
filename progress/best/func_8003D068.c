@@ -1,16 +1,16 @@
-s32 func_8002CC90();
-s32 func_80030A40(s16);
-s32 func_80030B88(s16, void *, s32);
-s32 func_8003D780(void *);
-s32 func_80049630(s16, s16);
-s32 func_80066D30();
-s32 func_800685BC(s16);
-s32 func_8006CE1C(s32, s16, s16);
+void *func_8002CC90(void);
+void func_80030A40(s16);
+void func_80030B88(s16, void *, s16);
+void func_8003D780(void *);
+s32 func_80049630(s32, s32);
+void func_80066D30(void);
+s32 func_800685BC(s32);
+void func_8006CE1C(s32, s16, s16);
 s32 func_8006CFBC(u16 *, u16 *);
-s32 func_8006EC00(void *);
-s32 func_8006EE30(void *);
-s32 func_8006EE64(void *);
-s32 func_8006EFB0(void *);
+void func_8006EC00(void *);
+void func_8006EE30(void *);
+void func_8006EE64(void *);
+void func_8006EFB0(void *);
 extern u8 D_80093268;
 extern s8 D_80093288;
 extern u8 D_8009400E;
@@ -122,7 +122,7 @@ s32 __repair_phase_temp_a0_2;
       temp_a0_2 = *((s32 *) (((char *) arg0) + 0x84));
       temp_v1 = *((s32 *) (((char *) arg0) + 0x1DC));
       var_v0 = var_s3 & 0x4000;
-      if (temp_v1 >= temp_a0_2)
+      if (temp_a0_2 <= temp_v1)
       {
         temp_lo = ((s32) (temp_a0_2 << 0xC)) / temp_v1;
         temp_a0_2 = (s32) (temp_lo * temp_lo);
@@ -130,16 +130,13 @@ s32 __repair_phase_temp_a0_2;
         temp_lo_2 = (0x1000 - (temp_lo / 0x1000)) * (*((s32 *) (((char *) arg0) + 0x1EC)));
         if (temp_lo_2 >= 0)
         {
-          s32 var_v0_3_1;
-          var_v0_3_1 = temp_lo_2;
-          __repair_phase_temp_lo_2 = ((var_v0_3_1 >>= 0xC) + 1) + (*((s32 *) (((char *) arg0) + 0x84)));
+          var_v0_3 = temp_lo_2;
         }
         else
         {
-          s32 var_v0_3_2;
-          var_v0_3_2 = temp_lo_2 + 0xFFF;
-          __repair_phase_temp_lo_2 = ((var_v0_3_2 >>= 0xC) + 1) + (*((s32 *) (((char *) arg0) + 0x84)));
+          var_v0_3 = temp_lo_2 + 0xFFF;
         }
+        __repair_phase_temp_lo_2 = (var_v0_3 >> 0xC) + 1 + (*((s32 *) (((char *) arg0) + 0x84)));
         
         *((s32 *) (((char *) arg0) + 0x84)) = __repair_phase_temp_lo_2;
         temp_v1_2 = *((s32 *) (((char *) arg0) + 0x1DC));
@@ -150,7 +147,7 @@ s32 __repair_phase_temp_a0_2;
         var_v0 = var_s3 & 0x4000;
       }
     }
-    if (var_v0 != 0)
+    if ((var_s3 & 0x4000) != 0)
     {
       temp_v0_4 = (*((s32 *) (((char *) arg0) + 0x84))) - (*((s32 *) (((char *) arg0) + 0x1D8)));
       *((s32 *) (((char *) arg0) + 0x84)) = temp_v0_4;
@@ -412,7 +409,7 @@ s32 __repair_phase_temp_a0_2;
             var_s5 = 1;
             var_v0_7 = (((s16) sp10[0]) * (*((s16 *) (((char *) arg0) + 0x1E4)))) / 50;
             block_86:
-            var_s1 = var_v0_7;
+            var_s1 += var_v0_7;
           }
           while (0);
         }
@@ -421,7 +418,8 @@ s32 __repair_phase_temp_a0_2;
 
         var_s1_2 = var_s1 + (*((s16 *) (((char *) arg0) + 0xCE)));
       }
-      if ((D_8009400E == 0) & (var_s5 ^ 1))
+      var_v0_2 = (D_8009400E == 0);
+      if (var_v0_2 & (var_s5 ^ 1))
       {
         var_a0_2 = var_s1_2 + (*((s16 *) (((char *) arg0) + 0xB4)));
         temp_v1_10 = var_a0_2 + 0xFF;
@@ -465,7 +463,7 @@ s32 __repair_phase_temp_a0_2;
     {
       temp_v0_7 = ((u16) (*((s16 *) (((char *) arg0) + 0xCE)))) + 0x100;
       *((s16 *) (((char *) arg0) + 0xCE)) = temp_v0_7;
-      var_s1_2 = temp_v0_7;
+      var_s1_2 = (s16)temp_v0_7;
       *((s16 *) (((char *) arg0) + 0xBA)) = 0x100;
       do
       {

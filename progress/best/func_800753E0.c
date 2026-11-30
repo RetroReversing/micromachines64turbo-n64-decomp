@@ -1,18 +1,4 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
-extern char D_800275A0[];
+extern u8 D_800275A0[];
 
 s32 func_800753E0(u32 arg0, u32 arg1, u32 arg2, u32 arg3, void *arg4) {
     s32 temp_a3;
@@ -81,6 +67,7 @@ s32 func_800753E0(u32 arg0, u32 arg1, u32 arg2, u32 arg3, void *arg4) {
     u32 var_v1_7;
     u32 var_v1_8;
 
+    volatile u64 frame_tmp = 0;
     var_t1 = arg3;
     var_t3 = arg1;
     var_a1 = arg0;
@@ -274,7 +261,7 @@ block_66:
             temp_t2_2 = var_v0_3 | var_a0_2;
             temp_a1_3 = var_v1_11 - temp_lo_8;
             var_a3 = temp_t2_2 * temp_t1;
-            var_t0_2 = MULTU_HI(temp_t2_2, temp_t1);
+            var_t0_2 = (u32)((((u64)temp_t2_2) * temp_t1) >> 32);
             if ((temp_a1_3 < var_t0_2) || ((var_t0_2 == temp_a1_3) & (temp_t3 < var_a3))) {
                 temp_a0_6 = var_a3 - temp_t1;
                 var_t0_2 = (var_t0_2 - temp_a2) - (var_a3 < temp_a0_6);
@@ -287,8 +274,8 @@ block_66:
                 var_t7 = (temp_a1_4 << temp_t8_2) | (temp_v1_5 >> temp_t5);
                 var_t6 = temp_a1_4 >> temp_t5;
 block_72:
-                M2C_FIELD(arg4, u32 *, 0) = var_t6;
-                M2C_FIELD(arg4, u32 *, 4) = var_t7;
+                *(u32 *)((s8 *)arg4 + 0) = var_t6;
+                *(u32 *)((s8 *)arg4 + 4) = var_t7;
             }
         }
     }

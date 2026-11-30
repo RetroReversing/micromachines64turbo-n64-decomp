@@ -1,7 +1,6 @@
-extern short D_80094434;
-extern short D_80094436;
+extern s16 D_80094434[2];
 s32 func_8005E520();
-s32 func_800DF728();
+void func_800DF728(s32, s32);
 extern char D_20899F0[];
 extern s32 D_800C2E98;
 extern s32 D_800C2EA4;
@@ -15,31 +14,32 @@ extern char D_8011AEB8[];
 extern char D_8011AEBA[];
 extern char D_8011AEBC[];
 extern char D_8011AEC0[];
-extern char D_8011EAD0[];
-extern char D_8011EB10[];
+extern s16 D_8011EAD0[];
+extern s16 D_8011EB10[];
 extern u16 D_8011EB50;
 extern u16 D_8011EB52;
 extern f32 D_80125010;
 void func_800DFB34(s32 arg0)
 {
-  s32 sp1C;
-  s32 sp24;
-  s32 *sp2C;
-  u16 sp36;
-  s32 sp3C;
-  void *sp44;
-  s32 sp54;
-  s16 temp_a0;
-  s16 temp_a0_2;
-  s16 temp_a1;
+  u8 sp[0x40];
+#define sp1C (*(s32 *)(sp + 0x04))
+#define sp24 (*(s32 *)(sp + 0x0C))
+#define sp2C (*(s32 **)(sp + 0x14))
+#define sp36 (*(u16 *)(sp + 0x1E))
+#define sp3C (*(s32 *)(sp + 0x24))
+#define sp44 (*(void **)(sp + 0x2C))
+#define sp4C (*(s32 *)(sp + 0x34))
+#define sp54 (*(s32 *)(sp + 0x3C))
+  s32 temp_a0;
+  s32 temp_a0_2;
+  s32 temp_a1;
   s16 temp_a1_2;
   s16 temp_a2;
   s16 temp_t0;
   s16 temp_v0_2;
-  s32 temp_a3;
+  u16 temp_a3;
   s32 temp_s4;
   s32 temp_s5;
-  s32 temp_s6;
   s32 temp_v0;
   s32 temp_v0_3;
   s32 temp_v0_4;
@@ -54,11 +54,11 @@ void func_800DFB34(s32 arg0)
   s32 var_v0;
   u8 temp_v1;
   int temp;
-  temp_v0 = (arg0 & 0xFF) * 0x8C;
-  sp2C = *((s32 *) (D_8011AEB0 + temp_v0));
+  var_s0 = (arg0 & 0xFF); temp_v0 = var_s0 * 0x8C;
+  sp2C = *((s32 **) (D_8011AEB0 + temp_v0));
   sp36 = 0;
   var_s0 = 0;
-  temp_v0_2 = (*((u16 *) (D_8011AEBC + temp_v0))) - 5;
+  temp_s5 = (*((u16 *) (D_8011AEBC + temp_v0))); temp_v0_2 = temp_s5 - 5;
   D_8011AEA4 = temp_v0_2;
   temp = ((s16) ((s32) D_80125010)) - temp_v0_2;
   temp_v0_3 = temp;
@@ -78,40 +78,36 @@ void func_800DFB34(s32 arg0)
 
     if (D_800C2EB4 != 0)
     {
-      sp1C = D_800C2E98 - 0x1000;
-      var_v0 = sp1C;
-      if (sp1C < 0)
+      var_s6 = D_800C2E98 - 0x1000;
+      var_v0 = var_s6;
+      if (var_s6 < 0)
       {
         var_v0 = D_800C2E98 - 0xFE1;
       }
-      var_s6 = ((var_v0 >> 5) * 2) + 0x14C;
+      temp_v0_7 = ((var_v0 >> 5) * 2); var_s6 = temp_v0_7 + 0x14C;
       sp1C = ((s32) D_800C2EA4) / 2;
-      sp1C += D_80094434;
+      sp1C += D_80094434[0];
       sp24 = ((s32) D_800C2EB0) / 2;
-      sp24 += D_80094436;
+      sp24 += D_80094434[1];
     }
     else
     {
-      sp24 = (s32) D_80094436;
-      sp1C = (s32) D_80094434;
+      sp1C = D_80094434[0];
+      sp24 = D_80094434[1];
     }
     temp_s4 = var_s6 / 2;
     var_s3 = 0;
-    do
-    {
-      sp3C = (arg0 & 0xFF) * 0x23;
-    }
-    while (0);
-    do
+    temp_v0_3 = (arg0 & 0xFF); sp3C = temp_v0_3 * 0x23;
+    loop_goto_1:
     {
       var_s1 = 0;
-      sp3C = sp3C * 4;
-      sp44 = sp3C + D_8011AEC0;
-      temp_v0_3 = var_s3 * 0xB;
-      sp54 = (var_s3 - 5) * var_s6;
+      temp_s5 = sp3C * 4;
+      sp44 = temp_s5 + D_8011AEC0;
+      sp4C = var_s3 * 0xB;
+      temp = (var_s3 - 5); sp54 = temp * var_s6;
       for (;;)
       {
-        temp_v1 = *((s32 *) ((sp44 + temp_v0_3) + var_s1));
+        temp_v1 = *((u8 *) ((sp44 + sp4C) + var_s1));
         if (temp_v1 != 0)
         {
           if (temp_v1 == 2)
@@ -129,42 +125,36 @@ void func_800DFB34(s32 arg0)
               while (0);
               func_8005E520(__fence_sp2C, sp36, var_s2 & 0xFF, 0x20, 0x20);
             }
-            sp2C += 0x200;
+            sp2C += 128;
           }
           sp36 += 0x40;
-          temp_a0 = (((*((u16 *) (D_8011AEB8 + sp3C))) + ((var_s1 - 5) * var_s6)) + D_8011EB50) + sp1C;
+          temp_a0 = ((((var_s1 - 5) * var_s6) + (*((u16 *) (D_8011AEB8 + temp_s5)))) + D_8011EB50) + sp1C;
           D_8011AEA0 = temp_a0;
-          temp_a1 = (((*((u16 *) (D_8011AEBA + sp3C))) + sp54) + D_8011EB52) + sp24;
+          temp_a1 = (((*((u16 *) (D_8011AEBA + temp_s5))) + sp54) + D_8011EB52) + sp24;
           D_8011AEA2 = temp_a1;
-          temp_v0_4 = (var_s0 & 0xFFFF) * 2;
-          ;
-          *((s32 *) (temp_v0_4 + D_8011EAD0)) = temp_a0 - temp_s4;
-          temp_a2 = temp_a1 - temp_s4;
-          *((s32 *) (temp_v0_4 + D_8011EB10)) = temp_a2;
           temp_a3 = var_s0 + 1;
-          temp_v0_5 = (temp_a3 & 0xFFFF) * 2;
+          D_8011EAD0[var_s0 & 0xFFFF] = temp_a0 - temp_s4;
+          temp_a2 = temp_a1 - temp_s4;
+          D_8011EB10[var_s0 & 0xFFFF] = temp_a2;
           temp_a0_2 = temp_a0 + temp_s4;
-          *((s32 *) (temp_v0_5 + D_8011EAD0)) = temp_a0 + temp_s4;
-          *((s32 *) (temp_v0_5 + D_8011EB10)) = temp_a2;
-          temp_v0_6 = ((temp_a3 + 1) & 0xFFFF) * 2;
-          *((s32 *) (temp_v0_6 + D_8011EAD0)) = temp_a0 + temp_s4;
+          D_8011EAD0[temp_a3 & 0xFFFF] = temp_a0 + temp_s4;
+          D_8011EB10[temp_a3 & 0xFFFF] = temp_a2;
+          D_8011EAD0[(temp_a3 + 1) & 0xFFFF] = temp_a0 + temp_s4;
           temp_a1_2 = temp_a1 + temp_s4;
-          *((s32 *) (temp_v0_6 + D_8011EB10)) = temp_a1_2;
-          temp_v0_7 = ((temp_a3 + 2) & 0xFFFF) * 2;
-          *((s32 *) (temp_v0_7 + D_8011EAD0)) = temp_a0 - temp_s4;
-          *((s32 *) (temp_v0_7 + D_8011EB10)) = temp_a1_2;
+          D_8011EB10[(temp_a3 + 1) & 0xFFFF] = temp_a1_2;
+          D_8011EAD0[(temp_a3 + 2) & 0xFFFF] = temp_a0 - temp_s4;
+          D_8011EB10[(temp_a3 + 2) & 0xFFFF] = temp_a1_2;
           var_s2 += 1;
-          var_s0 = temp_a3 + 3;
+          var_s0 = temp_a3;
+          var_s0 += 3;
           if ((var_s2 & 0xFFFF) == 8)
           {
-            func_800DF728(D_8011AEA4, var_s2 & 0xFF, temp_a2, temp_a3);
+            func_800DF728(D_8011AEA4, var_s2 & 0xFF);
             do
             {
-              do
-              {
+              
                 var_s2 = 0;
-              }
-              while (0);
+              
             }
             while (0);
             var_s0 = 0;
@@ -196,11 +186,13 @@ void func_800DFB34(s32 arg0)
       }
       while (0);
     }
-    while (var_s3 < 0xB);
+    if (var_s3 < 0xB)
+    {
+        goto loop_goto_1;
+    }
     if (var_s2 & 0xFFFF)
     {
       func_800DF728(D_8011AEA4, var_s2 & 0xFF);
     }
   }
 }
-

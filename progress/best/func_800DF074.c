@@ -14,12 +14,12 @@ typedef struct
   float unk8;
 } Record_D_8011AE80;
 extern Record_D_8011AE80 D_8011AE80;
-extern u8 D_80093210[];
+extern void *D_80093210[];
 extern int D_80093214;
 s32 func_8002B33C();
 s32 func_800DE0D0();
 s32 func_800DE314();
-s32 func_800DE40C();
+s32 buildCameraDisplayList();
 s32 func_800DE9C4();
 s32 func_800DED54();
 s32 func_800DEF2C();
@@ -70,11 +70,9 @@ inline static u8 *inline_fn2(u8 *arg0, s32 arg1)
 
 void func_800DF074(void)
 {
-  u8 *base_D_80093210 = D_80093210;
-  f32 unset_f3;
-  unsigned int pad;
-  s32 sp10[16];
-  u8 sp[256];
+  void **base_D_80093210 = D_80093210;
+  s32 sp10[3];
+  u8 sp[12];
   s16 temp_v0_2;
   s32 temp_a0;
   s32 temp_a0_2;
@@ -90,8 +88,7 @@ void func_800DF074(void)
   void *var_s1;
   f64 temp;
   
-    var_s4 = 0;
-  
+  var_s4 = 0;
   D_801004D0 = D_803DA800;
   *((s32 **) (((s8 *) D_801004D4) + 0)) = D_8011CCD0;
   *((s32 **) (((s8 *) D_801004D4) + 4)) = D_8011D6D0;
@@ -109,21 +106,23 @@ void func_800DF074(void)
   D_8011CCC8 = 0;
   var_s3 = 0;
   func_800DE314(&D_8011AE80.unk0);
-  D_8011AE70.unk0 = (f32) ((unset_f3 - ((f64) D_8011AE80.unk0)) * D_800CD8D8);
-  temp = unset_f3 - ((f64) D_8011AE80.unk4);
-  D_8011AE70.unk4 = (f32) (temp * D_800CD8D8);
-  D_8011AE70.unk8 = (f32) ((unset_f3 - ((f64) D_8011AE80.unk8)) * D_800CD8D8);
+  D_8011AE70.unk0 = (f32) ((0.0f - ((f64) D_8011AE80.unk0)) * D_800CD8D8);
+  D_8011AE70.unk4 = (f32) ((0.0f - ((f64) D_8011AE80.unk4)) * D_800CD8D8);
+  D_8011AE70.unk8 = (f32) ((0.0f - ((f64) D_8011AE80.unk8)) * D_800CD8D8);
   var_s1 = D_800B2FF8;
   do
   {
-    func_800DE40C(&D_8011AE70.unk0);
+    buildCameraDisplayList(&D_8011AE70.unk0);
     loop_3:
     if (var_s1 != NULL)
     {
       if ((*((u8 *) (((s8 *) var_s1) + 0x72))) != 0)
       {
-        var_v0_2 = var_s4 & 0xFF;
-        if (var_s1 == NULL)
+        if (var_s1 != NULL)
+        {
+          var_v0_2 = var_s4 & 0xFF;
+        }
+        else
         {
           goto block_6;
         }
@@ -138,7 +137,6 @@ void func_800DF074(void)
     {
       block_6:
       var_s4 = 1;
-
       var_v0_2 = 1 & 0xFF;
     }
 
@@ -209,7 +207,6 @@ void func_800DF074(void)
           D_8011AEB4[D_8011CCCA].m4 = (u16) (*((s16 *) (((s8 *) temp_s0) + 8)));
           D_8011AEB4[D_8011CCCA].m6 = *((u16 *) (((s8 *) temp_s0) + 0xA));
         }
-
       }
       D_8011AEB4[D_8011CCCA].m8 = *((u16 *) (((s8 *) inline_fn((s32 **) (((s8 *) temp_s0) + 0x68))) + 4));
       D_8011AEB4[D_8011CCCA].m85 = 0;
@@ -233,12 +230,7 @@ void func_800DF074(void)
     {
       block_37:
       var_s3 = 1;
-
       block_39:
-      ;
-
-      ;
-      ;
       ;
     }
     else
@@ -263,13 +255,12 @@ void func_800DF074(void)
     }
   }
   while ((var_s3 & 0xFF) == 0);
-  func_800DE40C(&D_8011AE70.unk0);
-  func_8002B33C(D_800AD1E4, D_80093210, 6);
-  func_8002B33C(D_800AD1E4, D_80093214, 6);
+  buildCameraDisplayList(&D_8011AE70.unk0);
+  func_8002B33C(D_800AD1E4, D_80093210[0], 6);
+  func_8002B33C(D_800AD1E4, D_80093210[1], 6);
   func_800DE9C4();
-  func_800DE40C(&D_8011AE70.unk0);
-  func_8002B33C(D_800AD1E4, base_D_80093210, 6);
-  func_8002B33C(D_800AD1E4, D_80093214, 6);
+  buildCameraDisplayList(&D_8011AE70.unk0);
+  func_8002B33C(D_800AD1E4, D_80093210[0], 6);
+  func_8002B33C(D_800AD1E4, D_80093210[1], 6);
   func_800DE9C4();
 }
-

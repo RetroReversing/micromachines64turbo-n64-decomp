@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002AA1C(s32 *, s16 *, s16 *, s32);    /* extern */
+s32 buildTransformMatrix(s32 *, s16 *, s16 *, s32);    /* extern */
 s32 func_8002C12C(s32);                         /* extern */
 s32 func_8004AAC0(s32, s32 *);          /* extern */
 s32 func_8004AD28(s32 *, s32);              /* extern */
@@ -116,7 +116,7 @@ void func_800EFF40(s32 arg0, s32 arg1, f32 arg2, s32 arg3, u8 arg4) {
     sp18[1] = __repair_narrow_1;
     __repair_narrow_2 = (s16) var_v0;
     sp18[0] = __repair_narrow_2;
-    func_8002AA1C(sp20, sp10, sp18, temp_s4);
+    buildTransformMatrix(sp20, sp10, sp18, temp_s4);
     temp_s1 = (*(s32 **)((s8 *)&D_800AD1E4 + 0));
     (*(s32 **)((s8 *)&D_800AD1E4 + 0)) = temp_s1 + 8;
     (*(s32 *)((s8 *)temp_s1 + 0)) = 0x01040040;

@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,9 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern int D_80125340;
-extern int D_80125344;
-extern int D_80125348;
+extern s32 D_80125340[3];
 s32 func_8002F9D0();
 s32 func_80030A10();
 s32 func_80030D1C();
@@ -54,7 +51,8 @@ void func_8002FCDC(s16 arg0, s32 arg1, s16 arg2, void *arg3) {
     s16 temp_s7;
     s16 temp_v1;
     s16 var_a0_2;
-    
+    s16 orig_idx;
+
     s32 temp_v0;
     s32 temp_v0_2;
     s32 var_a0;
@@ -77,7 +75,7 @@ void func_8002FCDC(s16 arg0, s32 arg1, s16 arg2, void *arg3) {
         if (D_80093440 != 0) {
             var_fs0 = D_80025DE0;
             if (arg0 < 0x32) {
-                if ((D_800B2D94 == 2) && ((u32) ((arg0 - 0x18) & 0xFFFF) < 6U)) {
+                if ((D_800B2D94 == 2) && ((u32) ((unsigned short)(arg0 - 0x18)) < 6U)) {
                     var_s3 = D_800936DE;
                     func_80030D1C(2);
                     var_s2 = *(u16 *)(D_80093958 + (arg0 * 2));
@@ -121,7 +119,7 @@ block_14:
             if (arg3 == NULL) {
                 do { var_v1 = 0; } while (0);
             } else {
-                do { var_v1 = func_80030A10((s32) (M2C_FIELD(arg3, s32 *, 0) + D_80125340) >> 6, (s32) (M2C_FIELD(arg3, s32 *, 4) + D_80125344) >> 6, (s32) (M2C_FIELD(arg3, s32 *, 8) + D_80125348) >> 6); } while (0);
+                do { var_v1 = func_80030A10((s32) (M2C_FIELD(arg3, s32 *, 0) + D_80125340[0]) >> 6, (s32) (M2C_FIELD(arg3, s32 *, 4) + D_80125340[1]) >> 6, (s32) (M2C_FIELD(arg3, s32 *, 8) + D_80125340[2]) >> 6); } while (0);
             }
             var_s1 = (s32) ((s16) temp_s5 * 0x15E) / (s32) (var_v1 + 1);
             if ((s16) temp_s5 < var_s1) {
@@ -129,6 +127,7 @@ block_14:
             }
             if (var_s1 >= 2) {
                 var_a0_2 = D_800936D8;
+                orig_idx = var_a0_2;
                 if (*(D_800AD220 + D_800936D8) != 0) {
 var_v1_2 = var_a0_2 << 0x10;
 loop_26:
@@ -163,7 +162,7 @@ block_28:
                           }
                           func_80087C70(var_a0_3, var_a1);
                           var_a0_4 = var_s2_2;
-                          var_a1_2 = (f32) (temp_s7 - *(u16 *)(D_80093446 + (arg0 * 6))) + var_fs0;
+                          var_a1_2 = (f32) (temp_s7 - *(s16 *)(D_80093446 + (arg0 * 6))) + var_fs0;
                         func_80087E34(var_a0_4, var_a1_2);
                     } else {
                         if (arg0 == 0x3E) {
@@ -181,7 +180,7 @@ block_37:
                             var_a0_3 = var_s2_2;
                             func_80087C70(var_a0_3, var_a1);
                             var_a0_4 = var_s2_2;
-                            var_a1_2 = (f32) (temp_s7 - *(u16 *)(D_80093446 + (arg0 * 6))) + var_fs0;
+                            var_a1_2 = (f32) (temp_s7 - *(s16 *)(D_80093446 + (arg0 * 6))) + var_fs0;
                           func_80087E34(var_a0_4, var_a1_2);
                         }
                     }

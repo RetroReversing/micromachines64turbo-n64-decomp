@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002AA1C(s32 *, s16 *, s16 *, s32);    /* extern */
+M2C_UNK buildTransformMatrix(s32 *, s16 *, s16 *, s32);    /* extern */
 M2C_UNK func_800DA940(void *, u8, void *);          /* extern */
 s32 osVirtualToPhysical(s32);                       /* extern */
 extern M2C_UNK D_2064CA0;
@@ -244,7 +244,7 @@ void func_800DAF6C(void) {
         sp28[2] = 0x118;
         sp28[1] = 0x118;
         sp28[0] = 0x118;
-        func_8002AA1C(sp10, sp20, sp28, temp_s0_2);
+        buildTransformMatrix(sp10, sp20, sp28, temp_s0_2);
         temp_s1 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
         M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = (void *) (temp_s1 + 8);
         M2C_FIELD(temp_s1, s32 *, 0) = 0x01040040;

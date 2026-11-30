@@ -68,14 +68,14 @@ s32 func_8006D0BC();
 s32 osVirtualToPhysical();
 s32 func_800DF074();
 s32 func_800E0E94();
-u8 func_800E1374();
+u8 updateControllerPakStatus();
 s32 func_800E180C();
 s32 func_800E183C();
 s32 func_800E22D8();
 s32 func_800E90D8();
-s32 func_800E93AC();
+s32 renderEnvironmentOverlay();
 s32 func_800F3998();
-s32 func_800F4F08_code_800F4F08();
+s32 updateRaceTransition();
 s32 func_800FF550_code_800F784C();
 s32 osGetTime();
 s32 osRecvMesg();
@@ -134,6 +134,7 @@ void func_8002E008(void) {
     void *temp_v1_3;
     u8 temp;
     void *cursor_next;
+    void **d1e4 = &D_800AD1E4;
 
     var_s4 = 0;
     var_s1 = 0x10;
@@ -211,7 +212,7 @@ for (;;)
     M2C_FIELD(D_800AD200, s32 **, -0x1C) = temp_a0;
     M2C_FIELD(D_800AD200, s32 **, -0x10) = (void *) (temp_v1 + 0x2A950);
     M2C_FIELD(D_800AD200, s32 **, -0x1C) = (void *) (temp_a0 + 8);
-    M2C_FIELD(temp_v1, s32 *, 0x11310) = 0xBC000006;
+    *(s32 *)temp_a0 = 0xBC000006;
     M2C_FIELD(temp_v1, s32 *, 0x11314) = 0;
     temp_s0 = M2C_FIELD(D_800AD200, s32 **, -0x1C);
     M2C_FIELD(D_800AD200, s32 **, -0x1C) = (void *) (temp_s0 + 8);
@@ -233,11 +234,15 @@ for (;;)
     M2C_FIELD(D_800AD200, s32 **, -0x1C) = (void *) (temp_s0_5 + 8);
     ((__repair_field_0 *)temp_s0_5)->value = 0xBC003806;
     do { M2C_FIELD(temp_s0_5, s32 *, 4) = osVirtualToPhysical(D_8009426C);
-    func_8002B030(&D_800AD1E4);
-    M2C_FIELD(((__repair_field_0 *)D_800AD200)->value, s32 **, 0x11308) = (void *) (((__repair_field_0 *)D_800AD200)->value + 8);
-    M2C_FIELD(((__repair_field_0 *)D_800AD200)->value, s32 **, 0x1130C) = (void *) (((__repair_field_0 *)D_800AD200)->value + 0x1908);
+    func_8002B030(d1e4);
+    {
+        void *reread = *(void * volatile *)D_800AD200;
+        *(s32 **)((s8 *)reread + 0x11308) = (void *) ((s8 *)reread + 8);
+        reread = *(void * volatile *)D_800AD200;
+        *(s32 **)((s8 *)reread + 0x1130C) = (void *) ((s8 *)reread + 0x1908);
+    }
     temp = (u8) var_s1;
-    func_8002B33C(&D_800AD1E4, *(s32 *)(D_80093210 + (D_80093230 * 4)), temp); } while (0);
+    func_8002B33C(d1e4, *(s32 *)(D_80093210 + (D_80093230 * 4)), temp); } while (0);
     func_8002B514();
     if ((u32) (var_s1 - 0x10) >= 2U)
     {
@@ -263,7 +268,7 @@ for (;;)
             }
             if (D_800932BA == 0)
             {
-                D_800932BA = func_800E1374();
+                D_800932BA = updateControllerPakStatus();
                 if (D_800932BA == 0)
                 {
                     func_800E180C();
@@ -343,7 +348,7 @@ else
             func_800E0E94(D_800932B7);
             break;
         case 0:                                     /* switch 2 */
-            if (func_800E93AC() & 0xFF)
+            if (renderEnvironmentOverlay() & 0xFF)
             {
                 func_8002B31C(0, 0, 0);
                 if (D_8009328D != 0)
@@ -362,7 +367,7 @@ else
             }
             break;
         case 5:                                     /* switch 2 */
-            var_v0_3 = func_800F4F08_code_800F4F08() & 0xFF;
+            var_v0_3 = updateRaceTransition() & 0xFF;
             if (var_v0_3 != 0)
             {
                 var_s1 = 6;
@@ -461,14 +466,14 @@ else
         }
     }
     func_8002B698(var_s1);
-    temp_v1_3 = D_800AD1E4;
+    temp_v1_3 = *d1e4;
     cursor_next = temp_v1_3 + 8;
-    D_800AD1E4 = cursor_next;
+    *d1e4 = cursor_next;
     ((__repair_field_0 *)temp_v1_3)->value = 0xE9000000;
     M2C_FIELD(temp_v1_3, s32 *, 4) = 0;
-    temp_v1_3 = D_800AD1E4;
+    temp_v1_3 = *d1e4;
     cursor_next = temp_v1_3 + 8;
-    D_800AD1E4 = cursor_next;
+    *d1e4 = cursor_next;
     ((__repair_field_0 *)temp_v1_3)->value = 0xB8000000;
     M2C_FIELD(temp_v1_3, s32 *, 4) = 0;
     osSendMesg(D_800ACF40, D_80093240, 1);

@@ -22,13 +22,15 @@ typedef struct { s16 f0; u8 pad[622]; } Slot_802082DE;
 extern Slot_802082DE D_802082DE[];
 
 void func_80064668(s32 arg0, s32 arg1) {
-    s16 var_t8;
+    s16 var_s0 = 0x22;
+    s16 var_t8 = 0x26;
     s32 temp_v1_10;
     s32 var_t0;
-    u32 temp_a0;
+    s32 __repair_var_t0_1;
+    u8 temp_a0;
     u32 var_a1;
     void *temp_a0_2;
-    void *temp_a1;
+    
     void *temp_v0;
     void *temp_v0_2;
     void *temp_v0_3;
@@ -112,7 +114,7 @@ void func_80064668(s32 arg0, s32 arg1) {
     (*(s32 *)((s8 *)temp_v0_2 + 4)) = 0;
     var_t0 = (u32) ((D_800AD1E4.block));
     (D_800AD1E4.block) = ((void *) var_t0) + 8;
-    temp_v1_10 = (arg1 & 0xFF) * 0xE;
+    __repair_var_t0_1 = (arg1 & 0xFF); temp_v1_10 = __repair_var_t0_1 * 0xE;
     (*(s32 *)((s8 *)((void *) var_t0) + 0)) = (s32) ((((temp_v1_10 + 0x38) * 4) & 0xFFF) | 0xE4000000 | 0xEC000);
     temp_v1_11 = (D_800AD1E4.block);
     (*(s32 *)((s8 *)((void *) var_t0) + 4)) = (s32) ((((temp_v1_10 + 0x24) * 4) & 0xFFF) | 0x6C000);
@@ -167,15 +169,15 @@ void func_80064668(s32 arg0, s32 arg1) {
     (D_800AD1E4.block) = temp_v1_19 + 8;
     (*(s32 *)((s8 *)temp_v1_19 + 0)) = 0xF2000000;
     (*(s32 *)((s8 *)temp_v1_19 + 4)) = 0x3C03C;
-    var_t0 = 0;
-    temp_a0 = arg0 & 0xFF;
+    __repair_var_t0_1 = 0;
+    temp_a0 = arg0;
     var_a1 = temp_a0;
     if (temp_a0 != 0) {
         do {
             temp_a0_2 = (D_800AD1E4.block);
             (D_800AD1E4.block) = temp_a0_2 + 8;
             (*(s32 *)((s8 *)temp_a0_2 + 0)) = 0xFD100000;
-            (*(s32 **)((s8 *)temp_a0_2 + 4)) = (void *) ((D_802082DE[*(D_800BD390 + (temp_a0 - ((var_t0 & 0xFF) + 1)))].f0 << 5) + D_2059E50);
+            (*(s32 **)((s8 *)temp_a0_2 + 4)) = (void *) ((D_802082DE[*(D_800BD390 + (temp_a0 - ((__repair_var_t0_1 & 0xFF) + 1)))].f0 << 5) + D_2059E50);
             temp_v1_20 = (D_800AD1E4.block);
             (D_800AD1E4.block) = temp_v1_20 + 8;
             (*(s32 *)((s8 *)temp_v1_20 + 0)) = 0xE8000000;
@@ -184,7 +186,7 @@ void func_80064668(s32 arg0, s32 arg1) {
             (D_800AD1E4.block) = temp_v1_21 + 8;
             (*(s32 *)((s8 *)temp_v1_21 + 0)) = 0xF5000100;
             (*(s32 *)((s8 *)temp_v1_21 + 4)) = 0x07000000;
-            temp_v1_22 = (D_800AD1E4.block);
+            do { temp_v1_22 = (D_800AD1E4.block);
             (D_800AD1E4.block) = temp_v1_22 + 8;
             (*(s32 *)((s8 *)temp_v1_22 + 0)) = 0xE6000000;
             (*(s32 *)((s8 *)temp_v1_22 + 4)) = 0;
@@ -193,23 +195,23 @@ void func_80064668(s32 arg0, s32 arg1) {
             (*(s32 *)((s8 *)temp_v1_23 + 0)) = 0xF0000000;
             (*(s32 *)((s8 *)temp_v1_23 + 4)) = 0x0703C000;
             temp_v1_24 = (D_800AD1E4.block);
-            (D_800AD1E4.block) = temp_v1_24 + 8;
+            (D_800AD1E4.block) = temp_v1_24 + 8; } while (0);
             (*(s32 *)((s8 *)temp_v1_24 + 0)) = 0xE7000000;
             (*(s32 *)((s8 *)temp_v1_24 + 4)) = 0;
-            temp_a1 = (D_800AD1E4.block);
-            (D_800AD1E4.block) = temp_a1 + 8;
-            (*(s32 *)((s8 *)temp_a1 + 0)) = (s32) ((0x32 << 0xE) | ((((var_t8 + 0x10) * 4) & 0xFFF) | 0xE4000000));
-            (*(s32 *)((s8 *)temp_a1 + 4)) = (s32) ((0x22 << 0xE) | ((var_t8 * 4) & 0xFFF));
+            temp_a0_2 = (D_800AD1E4.block);
+            (D_800AD1E4.block) = temp_a0_2 + 8;
+            (*(s32 *)((s8 *)temp_a0_2 + 0)) = (s32) (0xE4000000 | (var_s0 + 0x10) << 0xE | ((var_t8 + 0x10) * 4) & 0xFFF);
+            (*(s32 *)((s8 *)temp_a0_2 + 4)) = (s32) (((var_t8 * 4) & 0xFFF) | (var_s0 << 0xE));
             temp_v1_25 = (D_800AD1E4.block);
             (D_800AD1E4.block) = temp_v1_25 + 8;
             (*(s32 *)((s8 *)temp_v1_25 + 0)) = 0xB4000000;
             (*(s32 *)((s8 *)temp_v1_25 + 4)) = 0;
             temp_v1_26 = (D_800AD1E4.block);
             (D_800AD1E4.block) = temp_v1_26 + 8;
-            (*(s32 *)((s8 *)temp_v1_26 + 4)) = 0x04000400;
             var_t8 += 0xE;
             (*(s32 *)((s8 *)temp_v1_26 + 0)) = 0xB3000000;
-            var_t0 += 1;
-        } while ((u32) (var_t0 & 0xFF) < var_a1);
+            (*(s32 *)((s8 *)temp_v1_26 + 4)) = 0x04000400;
+            __repair_var_t0_1 += 1;
+        } while ((u32) (__repair_var_t0_1 & 0xFF) < var_a1);
     }
 }

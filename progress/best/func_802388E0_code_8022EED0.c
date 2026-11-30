@@ -44,7 +44,7 @@ s32 func_802388E0_code_8022EED0(s32 arg0_in) {
 block_14:
     temp_v1 = var_v1 & 0xFF;
     if (temp_v1 != 0) {
-        return *(D_80247A4C + (((arg0 & 0xFF) - (named_sum = temp_v1 + 0x1F)) * 2)) & 0xFFFF;
+        return *(u16 *)(D_80247A4C + (((arg0 & 0xFF) - (named_sum = temp_v1 + 0x1F)) * 2)) & 0xFFFF;
     }
     goto repair_exit;
     }

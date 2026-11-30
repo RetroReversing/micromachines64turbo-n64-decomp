@@ -34,7 +34,7 @@ s32 func_80238510_code_8022EED0(void) {
     func_80225034_code_80222D60(D_800BBBA9 - 0x39, 1, 0x1800);
     func_80224D84_code_80222D60(&D_8022E5B0, D_800BBBA9 - 0x39, 1);
     func_80057B60(func_800EA908(0xF4), D_800BBBA9 - 0x59, 1);
-    M2C_FIELD(D_800BBBA9, s8 *, -0x3A) = 0;
+    *(volatile s8 *)(D_800BBBA9 - 0x3A) = 0;
     M2C_FIELD(D_800BBBA9, s8 *, -0x3A) = 1;
     return func_800E6A94() & 0xFF;
 }

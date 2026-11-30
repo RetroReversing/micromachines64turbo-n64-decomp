@@ -1,5 +1,5 @@
 extern int D_800AD200;
-s32 func_8002AA1C();
+s32 buildTransformMatrix();
 s32 func_800E7DD4();
 s32 func_8022FFB8_code_8022EED0();
 s32 func_80236DD4_code_8022EED0();
@@ -78,7 +78,7 @@ void func_802334BC_code_8022EED0(void)
         sp28[2] = 0xB3;
         sp28[1] = 0xB3;
         sp28[0] = 0xB3;
-        func_8002AA1C(sp10, sp20, sp28, temp_s0_3);
+        buildTransformMatrix(sp10, sp20, sp28, temp_s0_3);
         temp_s1_2 = *((s32 **) (((char *) D_800AD1E4) + 0));
         *((s32 **) (((char *) D_800AD1E4) + 0)) = (void *) (temp_s1_2 + 8);
         k_1040040 = 17039424;
@@ -110,7 +110,7 @@ void func_802334BC_code_8022EED0(void)
         sp28[2] = (s16) temp_fv1;
         sp28[1] = (s16) temp_fv1;
         sp28[0] = (s16) temp_fv1;
-        func_8002AA1C(sp10, sp20, sp28, temp_s0);
+        buildTransformMatrix(sp10, sp20, sp28, temp_s0);
         temp_s2_2 = *((s32 **) (((char *) D_800AD1E4) + 0));
         *((s32 **) (((char *) D_800AD1E4) + 0)) = (void *) (temp_s2_2 + 8);
         *((s32 *) (((char *) temp_s2_2) + 0)) = k_1040040;
@@ -144,7 +144,7 @@ void func_802334BC_code_8022EED0(void)
     sp28[2] = (s16) temp_fv1_2;
     sp28[1] = (s16) temp_fv1_2;
     sp28[0] = (s16) temp_fv1_2;
-    func_8002AA1C(sp10, sp20, sp28, temp_s0_5);
+    buildTransformMatrix(sp10, sp20, sp28, temp_s0_5);
     temp_s1_3 = *((s32 **) (((char *) D_800AD1E4) + 0));
     *((s32 **) (((char *) D_800AD1E4) + 0)) = (void *) (temp_s1_3 + 8);
     *((s32 *) (((char *) temp_s1_3) + 0)) = k_1040040;

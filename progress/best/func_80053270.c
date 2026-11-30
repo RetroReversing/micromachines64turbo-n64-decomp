@@ -195,7 +195,7 @@ void func_80053270(void)
         var_a0 = sp20[0];
         var_a1 = sp20[1];
         var_a2 = sp20[2];
-        func_800E4974((s16) var_a0, (s16) var_a1, (s16) var_a2, 1);
+        func_800E4974(var_a0, var_a1, var_a2, 1);
         return;
 
       case 6:
@@ -290,4 +290,3 @@ void func_80053270(void)
   {
   }
 }
-

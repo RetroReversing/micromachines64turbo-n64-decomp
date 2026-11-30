@@ -1,15 +1,7 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (((struct { __typeof__(*(type_ptr)0) v; } *)((s8 *)(expr) + (offset)))->v)
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
 #endif
 
 extern u8 D_8009445C;
@@ -20,12 +12,15 @@ extern char D_800B2F68[];
 void func_80047250(void) {
     s8 temp_v0;
     s8 var_a1;
+    s32 count = D_8009445C;
     void *temp_a0;
     void *temp_a1;
+    void *temp_a1_b1;
     void *temp_v1;
 
     var_a1 = 0;
-    if (D_8009445C != 0) {
+    if (count != 0) {
+        s32 lim = count;
         do {
             temp_a0 = (D_800AD1E4.block);
             (D_800AD1E4.block) = temp_a0 + 8;
@@ -34,14 +29,14 @@ void func_80047250(void) {
             temp_v0 = var_a1 + 1;
             var_a1 = temp_v0;
             M2C_FIELD(temp_a0, s32 **, 4) = temp_v1;
-        } while (temp_v0 < (s32) D_8009445C);
+        } while (temp_v0 < lim);
     }
     temp_a1 = (D_800AD1E4.block);
     (D_800AD1E4.block) = temp_a1 + 8;
     M2C_FIELD(temp_a1, s32 *, 0) = (s32) (((((D_8009445C * 2) + 0x86) & 0xFF) << 0x10) | 0x03000010);
     M2C_FIELD(temp_a1, s32 **, 4) = D_800B2F60;
-    temp_a1 = (D_800AD1E4.block);
-    (D_800AD1E4.block) = temp_a1 + 8;
-    { void *__fence_temp_v1_2; do { do { __fence_temp_v1_2 = temp_a1; } while (0); } while (0); M2C_FIELD(__fence_temp_v1_2, s32 *, 0) = 0xBC000002; }
-    { void *__fence_temp_v1_2; do { do { __fence_temp_v1_2 = temp_a1; } while (0); } while (0); M2C_FIELD(__fence_temp_v1_2, s32 *, 4) = (s32) (((D_8009445C + 1) << 5) - 0x80000000); }
+    temp_a1_b1 = (D_800AD1E4.block);
+    (D_800AD1E4.block) = temp_a1_b1 + 8;
+    M2C_FIELD(temp_a1_b1, s32 *, 0) = 0xBC000002;
+    M2C_FIELD(temp_a1_b1, s32 **, 4) = (s32) (((D_8009445C + 1) << 5) - 0x80000000);
 }

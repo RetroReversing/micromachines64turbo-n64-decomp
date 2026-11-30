@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_800E3C3C(M2C_UNK *);                   /* extern */
 M2C_UNK func_800E4540(M2C_UNK *);                   /* extern */
 M2C_UNK func_8022F5CC_code_8022EED0(M2C_UNK *);     /* extern */
-M2C_UNK func_8022FA90_code_8022EED0(M2C_UNK *);     /* extern */
+M2C_UNK buildCameraViewDisplayList(M2C_UNK *);     /* extern */
 extern void *D_800AD200;
 extern M2C_UNK D_80125280;
 extern s32 D_80247E44;
@@ -31,5 +31,5 @@ void func_8022F48C_code_8022EED0(void) {
     func_8022F5CC_code_8022EED0(&D_80125280);
     func_800E4540(&D_80125280);
     func_800E3C3C(&D_80125280);
-    func_8022FA90_code_8022EED0(&D_80125280);
+    buildCameraViewDisplayList(&D_80125280);
 }

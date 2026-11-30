@@ -31,7 +31,7 @@ void func_8006F8A4(void *arg0) {
     int temp2;
 
     temp_v0 = (*(s16 *)((s8 *)arg0 + 0x266));
-    temp_s0 = temp_v0 * 0x270;
+    temp_s0 = (temp_v0 * 39) << 4;
     temp = (*(s16 *)((s8 *)arg0 + 0x268)) << 8;
     *(s32 *)(D_802081A8 + temp_s0) = temp;
     temp2 = (*(s16 *)((s8 *)arg0 + 0x26A)) << 8;

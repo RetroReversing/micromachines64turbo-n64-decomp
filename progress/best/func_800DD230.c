@@ -84,7 +84,7 @@ void func_800DD230(s16 arg0, s16 arg1) {
         var_s4_entry = M2C_FIELD(&D_8011ACCE, u16 *, -4);
         var_v1 = (s16) var_s4_entry; if ((s16) var_s4_entry != -2) {
             do {
-                temp_s1 = (var_v1 * 0x24) + &D_8011745E;
+                temp_s1 = (void *)((var_v1 * 0x24)); temp_s1 = (void *)((char *)temp_s1 + (s32)((u8 *)&D_8011745E));
                 if (M2C_FIELD(temp_s1, u8 *, 0x14) == 1) {
                     temp_v1_6 = M2C_FIELD(temp_s1, s16 *, 4);
                     if (temp_v1_6 < arg0) {

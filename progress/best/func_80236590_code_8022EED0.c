@@ -16,10 +16,11 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002AA1C(s32 *, s16 *, s16 *, s32);    /* extern */
-s32 func_800E7DD4(void *);                      /* extern */
-s32 func_80234648_code_8022EED0(f32, f32, s32, u8 *, u8 *, s32 *, s32 *); /* extern */
-s32 osVirtualToPhysical(s32);                       /* extern */
+s32 buildTransformMatrix(s32 *, s16 *, s16 *, s32);
+s32 func_800E7DD4(void *);
+void func_80234648_code_8022EED0(f32, f32, u8 *, u8 *, u8 *, u8 *);
+#define func_80234648_code_8022EED0(a,b,c,d,e,f,g) func_80234648_code_8022EED0(a,b,d,e,f,g)
+s32 osVirtualToPhysical(s32);
 extern s32 D_800AD1E4;
 extern void *D_800AD200;
 extern f32 D_8022E4A8;
@@ -35,12 +36,12 @@ extern f64 D_8022E4E0;
 extern f32 D_8022E4E8;
 extern f32 D_8022E4EC;
 extern f32 D_8022E4F0;
-extern s32 D_80246F30;
-extern s32 D_80246F34;
-extern s32 D_80246F38;
-extern s32 D_80246F3C;
-extern s32 D_80246F40;
-extern s32 D_80246F44;
+extern s32 D_80246F30[][6];
+extern s32 D_80246F34[][6];
+extern s32 D_80246F38[][6];
+extern s32 D_80246F3C[][6];
+extern s32 D_80246F40[][6];
+extern s32 D_80246F44[][6];
 extern s32 D_80257F68;
 extern u8 D_8025A5E8;
 
@@ -59,13 +60,14 @@ typedef struct {
 } IndexedRow;
 extern IndexedRow D_80257AF4[];
 
-void func_80236590_code_8022EED0(void) {
+void func_80236590_code_8022EED0(void)
+{
     s32 sp18[3];
     s16 sp28[3];
     s16 sp30[3];
     u8 sp38[2];
-    s32 sp3A;
-    s32 sp3B;
+    u8 sp3A;
+    u8 sp3B;
     f32 temp_fs1;
     f32 temp_ft1;
     f32 temp_fv1;
@@ -78,7 +80,7 @@ void func_80236590_code_8022EED0(void) {
     s32 temp_s0;
     s32 temp_s0_2;
     s32 var_v0;
-    s16 var_a0;
+    u16 var_a0;
     void *temp_s1;
     void *temp_v1;
     void *temp_v1_10;
@@ -91,6 +93,7 @@ void func_80236590_code_8022EED0(void) {
     void *temp_v1_17;
     void *temp_v1_18;
     void *temp_v1_19;
+    void *temp_v1_2;
     void *temp_v1_20;
     void *temp_v1_21;
     void *temp_v1_22;
@@ -101,7 +104,7 @@ void func_80236590_code_8022EED0(void) {
     void *temp_v1_27;
     void *temp_v1_28;
     void *temp_v1_29;
-    void *temp_v1_2;
+    void *temp_v1_3;
     void *temp_v1_30;
     void *temp_v1_31;
     void *temp_v1_32;
@@ -112,7 +115,6 @@ void func_80236590_code_8022EED0(void) {
     void *temp_v1_37;
     void *temp_v1_38;
     void *temp_v1_39;
-    void *temp_v1_3;
     void *temp_v1_40;
     void *temp_v1_43;
     void *temp_v1_44;
@@ -136,10 +138,10 @@ void func_80236590_code_8022EED0(void) {
     (*(s32 *)((s8 *)temp_v1_3 + 4)) = 0xFF33FFFF;
     var_s4 = 0;
     if (D_8025A5E8 != 0) {
-        var_v0 = 0 << 0x10;
         temp_fs1 = D_8022E4A8;
         temp_fs0 = D_8022E4B0;
         do {
+            var_v0 = var_s4 << 0x10;
             var_a0 = D_80257AF4[var_v0 >> 0x10].m36;
             if (D_80257AF4[var_v0 >> 0x10].m36 >= 9) {
                 var_a0 = 8;
@@ -147,7 +149,7 @@ void func_80236590_code_8022EED0(void) {
             temp_v1_5 = (*(s32 **)((s8 *)&D_800AD1E4 + 0));
             (*(s32 **)((s8 *)&D_800AD1E4 + 0)) = (void *) (temp_v1_5 + 8);
             (*(s32 *)((s8 *)temp_v1_5 + 0)) = 0xFD100000;
-            (*(s32 *)((s8 *)temp_v1_5 + 4)) = (s32) *(&D_80246F30 + ((s32) ((s16) var_a0 * 0x18)));
+            (*(s32 *)((s8 *)temp_v1_5 + 4)) = (s32) D_80246F30[var_a0][0];
             temp_v1_6 = (*(s32 **)((s8 *)&D_800AD1E4 + 0));
             (*(s32 **)((s8 *)&D_800AD1E4 + 0)) = (void *) (temp_v1_6 + 8);
             (*(s32 *)((s8 *)temp_v1_6 + 0)) = 0xE8000000;
@@ -171,7 +173,7 @@ void func_80236590_code_8022EED0(void) {
             temp_v1_11 = (*(s32 **)((s8 *)&D_800AD1E4 + 0));
             (*(s32 **)((s8 *)&D_800AD1E4 + 0)) = (void *) (temp_v1_11 + 8);
             (*(s32 *)((s8 *)temp_v1_11 + 0)) = 0xFD100000;
-            (*(s32 *)((s8 *)temp_v1_11 + 4)) = (s32) *(&D_80246F34 + ((s32) ((s16) var_a0 * 0x18)));
+            (*(s32 *)((s8 *)temp_v1_11 + 4)) = (s32) D_80246F34[var_a0][0];
             temp_v1_12 = (*(s32 **)((s8 *)&D_800AD1E4 + 0));
             (*(s32 **)((s8 *)&D_800AD1E4 + 0)) = (void *) (temp_v1_12 + 8);
             (*(s32 *)((s8 *)temp_v1_12 + 0)) = 0xE8000000;
@@ -195,7 +197,7 @@ void func_80236590_code_8022EED0(void) {
             temp_v1_17 = (*(s32 **)((s8 *)&D_800AD1E4 + 0));
             (*(s32 **)((s8 *)&D_800AD1E4 + 0)) = (void *) (temp_v1_17 + 8);
             (*(s32 *)((s8 *)temp_v1_17 + 0)) = 0xFD100000;
-            (*(s32 *)((s8 *)temp_v1_17 + 4)) = (s32) *(&D_80246F38 + ((s32) ((s16) var_a0 * 0x18)));
+            (*(s32 *)((s8 *)temp_v1_17 + 4)) = (s32) D_80246F38[var_a0][0];
             temp_v1_18 = (*(s32 **)((s8 *)&D_800AD1E4 + 0));
             (*(s32 **)((s8 *)&D_800AD1E4 + 0)) = (void *) (temp_v1_18 + 8);
             (*(s32 *)((s8 *)temp_v1_18 + 0)) = 0xE8000000;
@@ -219,7 +221,7 @@ void func_80236590_code_8022EED0(void) {
             temp_v1_23 = (*(s32 **)((s8 *)&D_800AD1E4 + 0));
             (*(s32 **)((s8 *)&D_800AD1E4 + 0)) = (void *) (temp_v1_23 + 8);
             (*(s32 *)((s8 *)temp_v1_23 + 0)) = 0xFD100000;
-            (*(s32 *)((s8 *)temp_v1_23 + 4)) = (s32) *(&D_80246F3C + ((s32) ((s16) var_a0 * 0x18)));
+            (*(s32 *)((s8 *)temp_v1_23 + 4)) = (s32) D_80246F3C[var_a0][0];
             temp_v1_24 = (*(s32 **)((s8 *)&D_800AD1E4 + 0));
             (*(s32 **)((s8 *)&D_800AD1E4 + 0)) = (void *) (temp_v1_24 + 8);
             (*(s32 *)((s8 *)temp_v1_24 + 0)) = 0xE8000000;
@@ -243,7 +245,7 @@ void func_80236590_code_8022EED0(void) {
             temp_v1_29 = (*(s32 **)((s8 *)&D_800AD1E4 + 0));
             (*(s32 **)((s8 *)&D_800AD1E4 + 0)) = (void *) (temp_v1_29 + 8);
             (*(s32 *)((s8 *)temp_v1_29 + 0)) = 0xFD100000;
-            (*(s32 *)((s8 *)temp_v1_29 + 4)) = (s32) *(&D_80246F40 + ((s32) ((s16) var_a0 * 0x18)));
+            (*(s32 *)((s8 *)temp_v1_29 + 4)) = (s32) D_80246F40[var_a0][0];
             temp_v1_30 = (*(s32 **)((s8 *)&D_800AD1E4 + 0));
             (*(s32 **)((s8 *)&D_800AD1E4 + 0)) = (void *) (temp_v1_30 + 8);
             (*(s32 *)((s8 *)temp_v1_30 + 0)) = 0xE8000000;
@@ -267,7 +269,7 @@ void func_80236590_code_8022EED0(void) {
             temp_v1_35 = (*(s32 **)((s8 *)&D_800AD1E4 + 0));
             (*(s32 **)((s8 *)&D_800AD1E4 + 0)) = (void *) (temp_v1_35 + 8);
             (*(s32 *)((s8 *)temp_v1_35 + 0)) = 0xFD100000;
-            (*(s32 *)((s8 *)temp_v1_35 + 4)) = (s32) *(&D_80246F44 + ((s32) ((s16) var_a0 * 0x18)));
+            (*(s32 *)((s8 *)temp_v1_35 + 4)) = (s32) D_80246F44[var_a0][0];
             temp_v1_36 = (*(s32 **)((s8 *)&D_800AD1E4 + 0));
             (*(s32 **)((s8 *)&D_800AD1E4 + 0)) = (void *) (temp_v1_36 + 8);
             (*(s32 *)((s8 *)temp_v1_36 + 0)) = 0xE8000000;
@@ -292,24 +294,17 @@ void func_80236590_code_8022EED0(void) {
             if (!(D_8022E4B8 < temp_fv1)) {
                 func_80234648_code_8022EED0(D_80257AF4[var_s4].m0, D_80257AF4[var_s4].m8, ((s32) ((s16) var_a0 * 0x18)), sp38, &sp38[1], &sp3A, &sp3B);
                 var_ft1 = D_8022E4D4;
-                if ((sp38[0] == 1) && (sp38[1] != 0x13)) {
-                }
-                goto block_15;
-            }
-            if (!(D_8022E4C0 < temp_fv1)) {
+                if ((sp38[0] == 1) && (sp38[1] != 0x13)) var_ft1 = D_8022E4D8;
+            } else if (!(D_8022E4C0 < temp_fv1)) {
                 var_ft1 = (f32) (D_8022E4C8 - (f64) ((D_80257AF4[var_s4].m0 - D_8022E4B8) / D_8022E4BC));
                 if (D_8022E4D0 < var_ft1) {
                     var_ft1 = D_8022E4D0;
                 }
-                if (var_ft1 < 0.0f) {
-                    goto block_11;
-                }
-block_15:
-                var_fv0 = (f64) var_ft1;
+                if (var_ft1 < 0.0f) var_ft1 = 0.0f;
             } else {
-block_11:
-                var_fv0 = (f64) 0.0f;
+                var_ft1 = 0.0f;
             }
+            var_fv0 = (f64) var_ft1;
             temp_ft1 = (f32) (var_fv0 * D_8022E4E0);
             temp_s0 = (*(s32 *)((s8 *)D_800AD200 + 0x11308));
             (*(s32 *)((s8 *)D_800AD200 + 0x11308)) = (s32) (temp_s0 + 0x40);
@@ -323,7 +318,7 @@ block_11:
             sp30[1] = (s16) temp_ft0;
             sp30[0] = (s16) temp_ft0;
             sp30[2] = (s16) (s32) ((temp_ft1 + D_80257AF4[var_s4].m30) * D_8022E4F0);
-            func_8002AA1C(sp18, sp28, sp30, temp_s0);
+            buildTransformMatrix(sp18, sp28, sp30, temp_s0);
             temp_s1 = (*(s32 **)((s8 *)&D_800AD1E4 + 0));
             (*(s32 **)((s8 *)&D_800AD1E4 + 0)) = (void *) (temp_s1 + 8);
             (*(s32 *)((s8 *)temp_s1 + 0)) = 0x01040040;

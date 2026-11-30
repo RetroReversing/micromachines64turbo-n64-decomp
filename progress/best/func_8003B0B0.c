@@ -26,7 +26,7 @@ M2C_UNK func_80040AA8(s32, void *);                 /* extern */
 M2C_UNK func_80047EBC(void *);                      /* extern */
 M2C_UNK func_8004817C(void *);                      /* extern */
 M2C_UNK func_80049474(void *);                      /* extern */
-M2C_UNK func_8004EF34(void *);                      /* extern */
+M2C_UNK updateVehicleCollisionState(void *);                      /* extern */
 M2C_UNK func_80054824(void *, M2C_UNK);             /* extern */
 M2C_UNK func_800603A8(s16, s16, s16, M2C_UNK);      /* extern */
 M2C_UNK func_80060BE8(void *, s16, M2C_UNK);        /* extern */
@@ -42,7 +42,7 @@ extern M2C_UNK D_800BD9E0;
 
 int abs(int);
 void func_8003B0B0(void *arg0) {
-  s32 sentinel_const0 = 10;
+  s32 sentinel_const0 = 10; 
     M2C_UNK var_a0_2;
     s32 temp_v0_2;
     s16 temp_v0_4;
@@ -52,7 +52,7 @@ void func_8003B0B0(void *arg0) {
     s32 temp_a0;
     s32 temp_a1;
     s32 temp_hi;
-    s32 temp_ret;
+    u32 temp_ret;
     s32 temp_ret_2;
     s32 temp_s1;
     s32 temp_v0;
@@ -60,7 +60,7 @@ void func_8003B0B0(void *arg0) {
     s32 temp_v1_3;
     s32 temp_v1_4;
     s32 var_a2_2;
-    s32 var_v0;
+    u8 var_v0;
     s32 var_v0_3;
     u16 temp_v1_2;
     u16 temp_v1_5;
@@ -72,7 +72,7 @@ void func_8003B0B0(void *arg0) {
         temp_ret = func_800296B0(0x7FFF);
         temp_v0 = temp_ret;
         temp_hi = temp_ret / 32767;
-        if ((u32) (temp_v0 - (((u32) (temp_hi + ((u32) (temp_v0 - temp_hi) >> 1)) >> 0xE) * 0x7FFF)) < 0x6DU) {
+        if ((u32) (temp_v0 - (temp_hi * 0x7FFF)) < 0x6DU) {
             M2C_FIELD(arg0, s32 *, 0x84) = (s32) (M2C_FIELD(arg0, s32 *, 0x84) + 0x3E8);
             func_800603A8(M2C_FIELD(arg0, s16 *, 0xD6), M2C_FIELD(arg0, s16 *, 0xDA), M2C_FIELD(arg0, s16 *, 0xDE), 2);
             func_8002FCDC(0x13, 0, 0x80, arg0 + 0xD4);
@@ -108,7 +108,7 @@ void func_8003B0B0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x10) = (s32) M2C_FIELD(arg0, s32 *, 4);
     M2C_FIELD(arg0, s32 *, 0x14) = (s32) M2C_FIELD(arg0, s32 *, 8);
     if (D_80093290 == 0) {
-        func_8004EF34(arg0);
+        updateVehicleCollisionState(arg0);
     } else {
         M2C_FIELD(arg0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s16 *, 0x3C) + M2C_FIELD(arg0, s32 *, 0));
         M2C_FIELD(arg0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s16 *, 0x3E) + M2C_FIELD(arg0, s32 *, 4));

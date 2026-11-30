@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002AA1C(s32 *, s16 *, s16 *, s32);    /* extern */
+s32 buildTransformMatrix(s32 *, s16 *, s16 *, s32);    /* extern */
 s32 osVirtualToPhysical(s32);                             /* extern */
 s32 func_800DE190(s32, s32);            /* extern */
 extern s32 D_800AD1E4;
@@ -40,7 +40,7 @@ void func_800DEF2C(void *arg0, s32 arg1, s32 arg2) {
     temp_a3 = (*(s32 *)((s8 *)D_800AD200 + 0x11308));
     D_8011AE5C = temp_a3;
     (*(s32 *)((s8 *)D_800AD200 + 0x11308)) = (s32) ((*(s32 *)((s8 *)D_800AD200 + 0x11308)) + 0x40);
-    func_8002AA1C(sp20, sp18, sp10, temp_a3);
+    buildTransformMatrix(sp20, sp18, sp10, temp_a3);
     temp_s1 = (*(s32 **)((s8 *)&D_800AD1E4 + 0));
     (*(s32 **)((s8 *)&D_800AD1E4 + 0)) = (void *) (temp_s1 + 8);
     (*(s32 *)((s8 *)temp_s1 + 0)) = 0x01060040;

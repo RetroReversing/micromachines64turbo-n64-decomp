@@ -36,18 +36,18 @@ void func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2) {
     int var_v0_2;
     s32 var_v0_3;
     u32 temp_s0;
-    u8 temp_a0;
+    s32 temp_a0;
     u8 temp_s0_2;
     u8 temp_v0;
     u8 temp_v1;
-    u8 var_s3;
+    s32 var_s3;
     register void *temp_v0_2;
 
     var_s6 = 0;
-    if ((((truth = ((*(u8 *)((s8 *)D_80108220[0] + 0xFF5)) == 4)) | (truth2 = (arg2 == 5))) != 0) || (arg1 > 0) || (var_s7 = arg1, (func_800F557C_code_800F4F08() != 0))) {
+    if ((((*(u8 *)((s8 *)D_80108220[0] + 0xFF5)) == 4) | (arg2 == 5)) || (arg1 > 0) || (func_800F557C_code_800F4F08() != 0)) {
         var_s6 = 1;
-        var_s7 = arg1;
     }
+    var_s7 = arg1;
     (*(s8 *)((s8 *)D_80108220[0] + 6)) = 0;
     var_s1 = 0;
     if (D_8009328E != 0) {
@@ -56,7 +56,7 @@ void func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2) {
         if (arg2 == 3) {
             if (var_s6 & 0xFF) {
                 if ((*(u8 *)((s8 *)D_80096A0C[0] + 0x70)) != 6) {
-                    sprintf(D_80108220[0] + 6, func_800EA908(0x10), (*(s32 *)((s8 *)((arg1 * 4) + D_80108220[0]) + 0x52C)));
+                    { s32 fmt = func_800EA908(0x10); void *buf = D_80108220[0]; sprintf(buf + 6, fmt, (*(s32 *)((s8 *)((arg1 * 4) + buf) + 0x52C))); }
                 }
                 var_s1 = (*(s32 *)((s8 *)((arg1 * 4) + D_80108220[0]) + 0x52C)) == 0;
             }
@@ -70,26 +70,26 @@ void func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2) {
                 }
                 sprintf(D_80108220[0] + 6, func_800EA908(var_a0), (s32) (*(u16 *)((s8 *)((temp_s0 * 2) + D_80096A0C[0]) + 0x295A)));
             }
-            var_s3 = (u8) (*(u16 *)((s8 *)((temp_s0 * 2) + D_80096A0C[0]) + 0x295A));
+            var_s3 = *(u16 *)((s8 *)((temp_s0 * 2) + D_80096A0C[0]) + 0x295A);
             var_v0 = var_s1 & 0xFF;
         }
     } else {
         if (arg2 == 3) {
             temp_v1 = (*(u8 *)((s8 *)D_80096A0C[0] + 0x70));
-            switch (temp_v1) {                      /* switch 1; irregular */
-            case 1:                                 /* switch 1 */
+            switch (temp_v1) {
+            case 1:
+            case 6:
+            case 7:
                 break;
-            case 5:                                 /* switch 1 */
-                sprintf(D_80108220[0] + 6, func_800EA908(0x10), (*(s32 *)((s8 *)((arg1 * 4) + D_80108220[0]) + 0x52C)));
+            case 5:
+                { s32 fmt = func_800EA908(0x10); void *buf = D_80108220[0]; sprintf(buf + 6, fmt, (*(s32 *)((s8 *)((arg1 * 4) + buf) + 0x52C))); }
                 break;
-            case 8: default:                                /* switch 1 */
+            default:
                 if ((*(u8 *)((s8 *)D_80096A0C[0] + 0x6F)) == 1) {
                     func_800591A0((*(s32 *)((s8 *)(D_80096A0C[0] + (arg1 * 0x10)) + 0x2980)), D_80108220[0] + 6);
                 } else {
                     func_800591A0((*(s32 *)((s8 *)(D_80096A0C[0] + (arg1 * 0x10)) + 0x2984)), D_80108220[0] + 6);
                 }
-                break;
-            case 9:
                 break;
             }
             var_s3 = (*(u8 *)((s8 *)(D_80096A0C[0] + (arg1 * 0x10)) + 0x2988));
@@ -110,19 +110,19 @@ void func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2) {
         switch (temp_v0) {                          /* switch 2 */
         case 4:                                     /* switch 2 */
         case 6:                                     /* switch 2 */
-            var_s3 = (u8) (*(u16 *)((s8 *)(D_80096A0C[0] + ((*(u8 *)((s8 *)(D_80096A0C[0] + (arg1 * 0x10)) + 0x298A)) * 0x510)) + 0x416));
+            var_s3 = (*(u16 *)((s8 *)(D_80096A0C[0] + ((*(u8 *)((s8 *)(D_80096A0C[0] + (arg1 * 0x10)) + 0x298A)) * 0x510)) + 0x416));
             sprintf(D_80108220[0] + 6, func_800EA908(0xF), (s32) (*(u16 *)((s8 *)(D_80096A0C[0] + ((*(u8 *)((s8 *)(D_80096A0C[0] + (arg1 * 0x10)) + 0x298A)) * 0x510)) + 0x416)));
             var_v0 = var_s6 & 0xFF;
             break;
         case 3:                                     /* switch 2 */
         case 5:                                     /* switch 2 */
         case 11:                                    /* switch 2 */
-            var_s3 = (u8) (*(u16 *)((s8 *)(D_80096A0C[0] + (((u8 (*)[0x10]) D_80096A0C[0])[arg1][0x298a] * 0x510)) + 0x418));
+            var_s3 = (*(u16 *)((s8 *)(D_80096A0C[0] + (((u8 (*)[0x10]) D_80096A0C[0])[arg1][0x298a] * 0x510)) + 0x418));
             sprintf(D_80108220[0] + 6, func_800EA908(0x10), (s32) (*(u16 *)((s8 *)(D_80096A0C[0] + (((u8 (*)[0x10]) D_80096A0C[0])[arg1][0x298a] * 0x510)) + 0x418)));
             
             break;
         default:                                    /* switch 2 */
-            var_s3 = (u8) arg1;
+            var_s3 = arg1;
 block_39:
             
             break;

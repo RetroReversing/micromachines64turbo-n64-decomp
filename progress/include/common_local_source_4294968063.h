@@ -25,3 +25,6 @@ typedef int s32_bool;
 s32 func_80030AC0(s16, s32);
 
 typedef struct { s32 f[8]; } CopyStruct32x8;
+
+typedef struct { s16 status; u8 pad[28]; } StatusSlot30;
+void *func_8006D688(void);

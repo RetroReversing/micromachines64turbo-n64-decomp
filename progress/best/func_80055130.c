@@ -14,14 +14,13 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-/* machine draft (m2c) for sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, tried by autopilot */
 
 s32 func_800494A0();
 void func_8004B210();
 void func_80054190();
 void func_8006EA0C();
 void func_8006EA48();
-extern s32 D_800958D0;
+extern u16 D_800958D0[];
 
 void func_80055130(void *arg0) {
     s32 sp10[3];
@@ -48,8 +47,8 @@ void func_80055130(void *arg0) {
     (*(u16 *)((s8 *)arg0 + 0x17C)) = temp_v0_2;
     if ((s16) temp_v0_2 == 2) {
         (*(u16 *)((s8 *)arg0 + 0x17C)) = 0U;
-        temp_v1_web = ((*(s16 *)((s8 *)arg0 + 0x17E))) + 1;
-        var_a0 = -(temp_v1_web != 8) & temp_v1_web;
+        var_a0 = var_a0 + 1;
+        var_a0 = -(var_a0 != 8) & var_a0;
     }
     (*(s16 *)((s8 *)arg0 + 0x17E)) = var_a0;
     func_8006EA0C((*(s32 **)((s8 *)arg0 + 0x16C)), ((0x46 - (*(s16 *)((s8 *)arg0 + 0x176))) * 2) & 0xFF);
@@ -74,6 +73,7 @@ void func_80055130(void *arg0) {
     (*(u16 *)((s8 *)arg0 + 0x6A)) = (u16) (*(u16 *)((s8 *)D_800958D0 + 0xE));
     (*(u16 *)((s8 *)arg0 + 0x6C)) = (u16) (*(u16 *)((s8 *)D_800958D0 + 0x10));
     func_8004B210(arg0 + 0x5C, sp10);
+    *(volatile s32 *)((s8 *)arg0 + 0x1F4);
     temp_v0_4 = (u16) (*(s16 *)((s8 *)arg0 + 0x176)) - 1;
     (*(s16 *)((s8 *)arg0 + 0x176)) = temp_v0_4;
     if ((temp_v0_4 << 0x10) == 0) {

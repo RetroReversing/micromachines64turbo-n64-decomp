@@ -39,19 +39,19 @@ u8 func_800E6A94();
 s32 func_800EA940();
 s32 func_800EB6E0();
 s32 func_800EBABC();
-s32 func_800EBB40();
+s32 initializeRaceHudSprites();
 s32 func_800EBF98();
 s32 func_800EC308();
 s32 func_800EC3C4();
 s32 func_800EE494();
-s32 func_800EF5A0();
-s32 func_800F02F4();
+s32 updateRaceHud();
+s32 initializeVehicleSelectionScreen();
 s32 func_800F0810();
 s32 func_800F143C();
 s32 func_800F211C();
-s32 func_800F28C4();
+s32 initializeRaceHudPlayers();
 s32 func_800F30A8();
-s32 func_800FE858_code_800F784C();
+s32 buildScreenTextureDisplayList();
 s32 func_800FEE54_code_800F784C();
 s32 func_800FEE80_code_800F784C();
 s32 func_800FEEAC_code_800F784C();
@@ -154,7 +154,7 @@ s32 func_800F3998(void) {
         sp26 = 0xF0;
         func_800681C8(M2C_FIELD(D_80096A0C, u8 *, 0x70) == 9);
         M2C_FIELD(D_80108220, u16 *, 4) += 1;
-        func_800FE858_code_800F784C();
+        buildScreenTextureDisplayList();
         if (M2C_FIELD(D_80108220, u16 *, 0x898) != 0) {
             temp_a0 = (M2C_FIELD(D_80108220, u16 *, 0x720) + 1) % 15;
             M2C_FIELD(D_80108220, u16 *, 0x720) = temp_a0;
@@ -263,35 +263,35 @@ case 21: goto switch_1_21;
 case 22: goto switch_1_22;
                 case 11:                            /* switch 1 */
                     if (M2C_FIELD(D_80096A0C, u8 *, 0x6F) == 1) {
-                        func_800EF5A0(M2C_FIELD(D_80096A0C, u8 *, 0x296C), M2C_FIELD(D_80096A0C, s32 *, 0x2980), (M2C_FIELD(D_80096A0C, u8 *, 0x72) << 6) + D_80096A0C + 0x2A20);
+                        updateRaceHud(M2C_FIELD(D_80096A0C, u8 *, 0x296C), M2C_FIELD(D_80096A0C, s32 *, 0x2980), (M2C_FIELD(D_80096A0C, u8 *, 0x72) << 6) + D_80096A0C + 0x2A20);
                     } else {
-                        func_800EF5A0(M2C_FIELD(D_80096A0C, u8 *, 0x296C), M2C_FIELD(D_80096A0C, s32 *, 0x2984), (M2C_FIELD(D_80096A0C, u8 *, 0x72) << 6) + D_80096A0C + 0x2A30);
+                        updateRaceHud(M2C_FIELD(D_80096A0C, u8 *, 0x296C), M2C_FIELD(D_80096A0C, s32 *, 0x2984), (M2C_FIELD(D_80096A0C, u8 *, 0x72) << 6) + D_80096A0C + 0x2A30);
                     }
                     goto block_64;
                 case 2:                             /* switch 1 */
                     sp28 = func_80059264();
-                    func_800EF5A0(M2C_FIELD(D_80096A0C, u8 *, 0x296C), M2C_FIELD(D_80096A0C, s32 *, 0x2984), &sp28);
+                    updateRaceHud(M2C_FIELD(D_80096A0C, u8 *, 0x296C), M2C_FIELD(D_80096A0C, s32 *, 0x2984), &sp28);
                     goto block_64;
                 case 3:                             /* switch 1 */
                 case 4:                             /* switch 1 */
                     if (M2C_FIELD(D_80096A0C, u8 *, 0x71) == 0) {
                         if (M2C_FIELD(D_80096A0C, u8 *, 0x6F) == 1) {
-                            func_800EF5A0(M2C_FIELD(D_80096A0C, u8 *, 0x296C), M2C_FIELD(D_80096A0C, s32 *, 0x2980), (M2C_FIELD(D_80096A0C, u8 *, 0x72) << 6) + 0x2A00 + D_80096A0C, D_80096A0C);
+                            updateRaceHud(M2C_FIELD(D_80096A0C, u8 *, 0x296C), M2C_FIELD(D_80096A0C, s32 *, 0x2980), (M2C_FIELD(D_80096A0C, u8 *, 0x72) << 6) + 0x2A00 + D_80096A0C, D_80096A0C);
                         } else {
-                            func_800EF5A0(M2C_FIELD(D_80096A0C, u8 *, 0x296C), M2C_FIELD(D_80096A0C, s32 *, 0x2984), (M2C_FIELD(D_80096A0C, u8 *, 0x72) << 6) + D_80096A0C + 0x2A10, D_80096A0C);
+                            updateRaceHud(M2C_FIELD(D_80096A0C, u8 *, 0x296C), M2C_FIELD(D_80096A0C, s32 *, 0x2984), (M2C_FIELD(D_80096A0C, u8 *, 0x72) << 6) + D_80096A0C + 0x2A10, D_80096A0C);
                         }
                     } else {
                         if (M2C_FIELD(D_80096A0C, u8 *, 0x6F) == 1) {
                             var_a1_2 = M2C_FIELD(D_80096A0C, s32 *, 0x2980);
-                          func_800EF5A0(M2C_FIELD(D_80096A0C, u8 *, 0x296C), var_a1_2, D_80096A0C + 0x2970, D_80096A0C);
+                          updateRaceHud(M2C_FIELD(D_80096A0C, u8 *, 0x296C), var_a1_2, D_80096A0C + 0x2970, D_80096A0C);
                         } else {
                             var_a1_2 = M2C_FIELD(D_80096A0C, s32 *, 0x2984);
-                          func_800EF5A0(M2C_FIELD(D_80096A0C, u8 *, 0x296C), var_a1_2, D_80096A0C + 0x2970, D_80096A0C);
+                          updateRaceHud(M2C_FIELD(D_80096A0C, u8 *, 0x296C), var_a1_2, D_80096A0C + 0x2970, D_80096A0C);
                         }
                     }
                     goto block_64;
                 case 9:                             /* switch 1 */
-                    func_800F02F4();
+                    initializeVehicleSelectionScreen();
                     goto block_64;
                 }
             } else {
@@ -462,7 +462,7 @@ switch_1_17:
                             var_a0_6 = var_s0_5 << 7;
                         } while (var_s0_5 < D_80093274);
                     }
-                    func_800F28C4();
+                    initializeRaceHudPlayers();
                     func_80041D78();
                     func_8003A194();
                     func_80043E4C();
@@ -565,7 +565,7 @@ switch_1_21:
                     }
                 }
                 if (var_s0_6 & 0xFF) {
-                    func_800EBB40();
+                    initializeRaceHudSprites();
                 }
                 goto block_145;
             case 10:                                /* switch 2 */

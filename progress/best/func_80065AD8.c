@@ -1,89 +1,54 @@
-s32 func_80065A08(void *, s32, s32);
-s32 func_800753C0(s32, u32, s32, s32);
-void func_80065AD8(void *arg0)
+typedef struct 
 {
-  int __repair_literal;
-  s32 unksp17;
-  s32 sp10;
-  u32 sp14;
-  s32 unksp1F;
-  s32 sp18;
-  u32 sp1C;
-  s32 temp_a0;
-  s32 temp_a1;
-  s32 temp_ret;
-  s32 temp_ret_2;
-  s32 temp_ret_3;
-  s32 temp_t0;
-  s32 temp_v0;
-  volatile unsigned int temp_v0_2;
-  s32 temp_fp;
-  u32 temp_t1;
-  u32 temp_v1;
-  u32 temp_v1_2;
-  u32 temp_v1_3;
-  u32 temp_v1_4;
-  u32 temp_v1_5;
-  u32 temp_v1_6;
-  u32 temp_v1_7;
-  u32 temp_v1_8;
-  u16 temp_v1_9;
-  do
+  s64 unk0;
+  s64 unk8;
+  s64 unk10;
+  u8 out[8];
+} S;
+s64 func_800753C0(s64, s64);
+void func_80065A08(S *);
+void func_80065AD8(S *s)
+{
+  volatile s64 n;
+  volatile s64 q1;
+  s64 q2;
+  s64 q3;
+  u32 q4;
+  u16 a1;
+  u16 a0;
+  u16 fp;
+  u16 d4;
+  u16 d5;
+  
+  n = s->unk8;
   {
-    temp_t0 = *((s32 *) (((char *) arg0) + 8));
+    s64 r;
+    r = func_800753C0(n, 10);
+    q1 = r;
+    n -= (r * 4 + q1) * 2;
   }
-  while (0);
-  temp_t1 = *((u32 *) (((char *) arg0) + 0xC));
-  sp10 = temp_t0;
-  sp14 = temp_t1;
-  temp_ret = func_800753C0(sp10, sp14, 0, 0xA);
-  temp_v0 = temp_ret;
-  temp_v1 = (u32) ((u64) temp_ret);
-  sp18 = temp_v0;
-  sp1C = temp_v1;
-  __repair_literal = 4;
-  temp_v1_2 = (temp_v1 * __repair_literal) + sp1C;
-  temp_v1_3 = temp_v1_2 * 2;
-  sp10 = (temp_t0 - ((((((temp_v0 * 4) | (temp_v1 >> 0x1E)) + sp18) + (temp_v1_2 < sp1C)) * 2) | (temp_v1_2 >> 0x1F))) - (temp_t1 < temp_v1_3);
-  sp14 = temp_t1 - temp_v1_3;
-  temp_ret_2 = func_800753C0(sp18, sp1C, 0, 0xA);
-  temp_v1_4 = (u32) ((u64) temp_ret_2);
-  temp_v0_2 = temp_ret_2;
-  temp_v1_6 = temp_v1_4 * 0xA;
-  temp_v1_5 = temp_v1_4 * 5;
-  sp18 = (sp18 - ((((((temp_v0_2 * 4) | (temp_v1_4 >> 0x1E)) + temp_v0_2) + (temp_v1_5 < temp_v1_4)) * 2) | (temp_v1_5 >> 0x1F))) - (sp1C < temp_v1_6);
-  sp1C -= temp_v1_6;
-  temp_ret_3 = func_800753C0(temp_v0_2, temp_v1_4, 0, 0xA);
-  temp_v1_7 = (u32) ((u64) temp_ret_3);
-  sp10 = func_800753C0(temp_ret_3, temp_v1_7, 0, 6);
-  temp_a1 = sp10 / 10;
-  temp_a0 = (temp_a1 & 0xFFFF) / 6;
-  temp_fp = (temp_a0 & 0xFFFF) / 10;
-  temp_v1_8 = (u32) ((u64) sp10);
-  temp_v1_9 = temp_fp & 0xFFFF;
-  if (temp_v1_9 >= 0x64U)
+  q2 = func_800753C0(q1, 10);
+  q1 -= q2 * 10;
+  q3 = func_800753C0(q2, 10);
+  q2 -= q3 * 10;
+  q4 = func_800753C0(q3, 6);
+  q3 -= (s64) (q4 * 6);
+  a1 = q4 / 10;
+  d4 = q4 - (a1 * 10);
+  a0 = a1 / 6;
+  d5 = a1 - (a0 * 6);
+  fp = a0 / 10;
+  q4 = a0 - (fp * 10);
+  if (fp >= 100)
   {
-    do
-    {
-      do
-      {
-        func_80065A08(arg0, temp_a1, 0xCCCCCCCD);
-      }
-      while (0);
-    }
-    while (0);
+    func_80065A08(s);
   }
-  *((s8 *) (((char *) arg0) + 0x18)) = temp_fp;
-  *((s8 *) (((char *) arg0) + 0x19)) = (s8) (temp_a0 - (temp_v1_9 * 0xA));
-  *((s8 *) (((char *) arg0) + 0x1A)) = (s8) (temp_a1 - ((temp_a0 & 0xFFFF) * 6));
-  *((s8 *) (((char *) arg0) + 0x1B)) = (s8) (temp_v1_8 - ((temp_a1 & 0xFFFF) * 0xA));
-  do
-  {
-    *((s8 *) (((char *) arg0) + 0x1C)) = (s8) (temp_v1_7 - (temp_v1_8 * 6));
-    *((s8 *) (((char *) arg0) + 0x1D)) = (s8) (temp_v1_4 - (temp_v1_7 * 0xA));
-  }
-  while (0);
-  *((u8 *) (((char *) arg0) + 0x1E)) = unksp1F;
-  *((u8 *) (((char *) arg0) + 0x1F)) = unksp17;
+  s->out[0] = fp;
+  s->out[1] = q4;
+  s->out[2] = d5;
+  s->out[3] = d4;
+  s->out[4] = (u8) q3;
+  s->out[5] = (u8) q2;
+  s->out[6] = ((u8 *) (&q1))[7];
+  s->out[7] = ((u8 *) (&n))[7];
 }
-

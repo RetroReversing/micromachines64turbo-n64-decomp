@@ -29,7 +29,7 @@ void func_80048D94(void *arg0) {
     s32 sp3E;
     u8 sp18[0x26];
     s32 temp_s0;
-    
+
     s32 temp_s1;
     s32 temp_s4;
     s32 temp_v0;
@@ -42,14 +42,9 @@ void func_80048D94(void *arg0) {
     void *temp_s0_3;
     s32 temp;
     s32 temp2;
-    int temp3;
 
     if (D_8009418C != 0) {
-        var_v0 = (*(s32 *)((s8 *)arg0 + 0x1DC));
-        if (var_v0 < 0) {
-            temp = -var_v0;
-            var_v0 = temp;
-        }
+        temp = abs(*(s32 *)((s8 *)arg0 + 0x1DC));
         D_800944B4 = (s32) (*(s32 *)((s8 *)arg0 + 0x88)) / (s32) (temp / 5);
         if (D_80093268 == 0) {
             if ((*(s16 *)((s8 *)arg0 + 0x120)) != 0) {
@@ -58,13 +53,13 @@ void func_80048D94(void *arg0) {
                 goto block_7;
             }
         } else {
-        if ((*(s16 *)((s8 *)arg0 + 0x216)) == 0) {
+            if ((*(s16 *)((s8 *)arg0 + 0x216)) == 0) {
 block_7:
-            func_80037FE4(D_800944B4, 0, 1, *((s32 *)((s8 *)&D_800BD9E0 + ((*(s16 *)((s8 *)arg0 + 0x216)) * 4))), 0xA);
+                func_80037FE4(D_800944B4, 0, 1, *((s32 *)((s8 *)&D_800BD9E0 + ((*(s16 *)((s8 *)arg0 + 0x216)) * 4))), 0xA);
+            }
         }
         temp_s0 = 0xC00;
         temp_s0 &= (((*(u16 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x138)) + 0xC)) + 0x200));
-        }
         if ((*(s16 *)((s8 *)arg0 + 0x3C)) > 0) {
             var_s1 = func_80049530(temp_s0 + 0x800) >> 0xC;
             var_v0_2 = -func_800494A0(temp_s0);
@@ -83,12 +78,11 @@ block_7:
             var_v0_3 = func_80049530(temp_s0);
             temp_v0 = func_80048B50(arg0, temp2, var_v0_3 >> 0xC);
         }
-        if (temp_s4 & 0xFF & !(temp_v0 & 0xFF)) {
+        if (((temp_s4 & 0xFF) != 0) & ((temp_v0 & 0xFF) == 0)) {
             (*(s16 *)((s8 *)arg0 + 0x3E)) = (s16) ((s32) ((-(*(s16 *)((s8 *)arg0 + 0x3E))) * 0xC80) / 4096);
             goto block_19;
         }
-        temp3 = 0xFF & !(temp_s4 & 0xFF);
-        if (temp_v0 & temp3) {
+        if (((temp_v0 & 0xFF) != 0) & ((temp_s4 & 0xFF) == 0)) {
             (*(s16 *)((s8 *)arg0 + 0x3C)) = (s16) ((s32) ((-(*(s16 *)((s8 *)arg0 + 0x3C))) * 0xC80) / 4096);
             (*(s32 *)((s8 *)arg0 + 0)) = (s32) (*(s32 *)((s8 *)arg0 + 0xC));
         } else {

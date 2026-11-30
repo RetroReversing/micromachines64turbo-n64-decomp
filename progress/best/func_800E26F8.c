@@ -21,13 +21,13 @@ extern void *D_800AD1E4;
 extern f32 D_800CD9F0;
 extern s32 D_801005D0;
 extern M2C_UNK D_801225C0;
-typedef struct 
+typedef struct
 {
-  u16 f0;
-  u8 pad[6];
+  f32 f0;
+  u8 pad[4];
 } Slot_80124B40;
 extern Slot_80124B40 D_80124B40[];
-extern M2C_UNK D_80124B44;
+extern u8 D_80124B44;
 extern s32 D_80130FA0;
 extern s32 D_80132834;
 extern s32 D_80132840;
@@ -92,7 +92,6 @@ void func_800E26F8(void)
   var_s3 = 0;
   if ((var_s3 + 1) <= D_801005D0)
   {
-    (void) (&temp_fs0);
     temp_fs0 = D_800CD9F0;
     var_v0 = 0 * 8;
     do
@@ -254,4 +253,3 @@ void func_800E26F8(void)
   }
   do { do { func_800617C0(var_s0, -0x2710); } while (0); } while (0);
 }
-

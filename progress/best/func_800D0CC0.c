@@ -44,14 +44,11 @@ void func_800D0CC0(void)
   } __repair_phase_storage;
   u8 *__base_D_802083F0;
   unsigned int __index_D_802083F0;
-  u8 sp[256];
+  u8 sp[0x12];
   char sp12[0x1E];
   s16 *temp_a3;
   s16 temp_v0;
-  s16 temp_v0_3;
   s16 temp_v0_5;
-  s16 temp_v0_6;
-  s16 temp_v0_7;
   s16 temp_v1_2;
   s16 var_a0;
   s16 var_a0_2;
@@ -60,8 +57,6 @@ void func_800D0CC0(void)
   s32 var_t1;
   s32 var_v0;
   s32 var_v0_2;
-  s32 var_v0_3;
-  s32 var_v0_4;
   s8 var_a1;
   u16 temp_v1_3;
   void *temp_a0;
@@ -78,13 +73,11 @@ void func_800D0CC0(void)
   {
     do
     {
-      do
       {
         temp_v1 = ((var_t0 << 0x10) >> 0xF) + sp;
       }
-      while (0);
       __repair_phase_storage.pointer = D_800BD3A0;
-      ((__repair_record_temp_v1 *) temp_v1)->field_10 = (u16) (*((s32 *) (((var_t0 << 0x10) >> 0xF) + __repair_phase_storage.pointer)));
+      ((__repair_record_temp_v1 *) temp_v1)->field_10 = *((u16 *) (((var_t0 << 0x10) >> 0xF) + __repair_phase_storage.pointer));
       ((__repair_record_temp_v1 *) temp_v1)->field_0 = var_t0;
       temp_v0 = var_t0 + 1;
       var_t0 = temp_v0;
@@ -120,12 +113,12 @@ void func_800D0CC0(void)
         }
         do
         {
-          temp_v0_3 = var_t0 + 1;
+          temp_v0 = var_t0 + 1;
         }
         while (0);
         do
         {
-          var_t0 = temp_v0_3;
+          var_t0 = temp_v0;
         }
         while (0);
         do
@@ -134,7 +127,7 @@ void func_800D0CC0(void)
         }
         while (0);
       }
-      while (temp_v0_3 < (D_80097430 - 1));
+      while (temp_v0 < (D_80097430 - 1));
     }
   }
   while ((var_t1 & 0xFF) == 1);
@@ -150,13 +143,13 @@ void func_800D0CC0(void)
     while (0);
     if (D_80097430 > 0)
     {
-      var_v0_3 = 0 << 0x10;
+      var_t1 = 0 << 0x10;
       do
       {
-        if (var_a0 != inline_fn234((char *) ((var_v0_3 >> 0xF) + sp), 0x10))
+        do { do { if (var_a0 != inline_fn234((char *) ((var_t1 >> 0xF) + sp), 0x10))
         {
           var_a1 += 1;
-        }
+        } } while (0); } while (0);
         do
         {
           temp_a0_2 = (((s32) (var_t0 << 0x10)) >> 0xF) + sp;
@@ -166,26 +159,26 @@ void func_800D0CC0(void)
         *((s8 *) (inline_fn2(D_80096A0C + ((inline_fn234((char *) temp_a0_2, 0) << 5) | 0x10)) + 0x2988)) = var_a1;
         __index_D_802083F0 = inline_fn234((char *) temp_a0_2, 0) * 0x4E0;
         __base_D_802083F0 = D_802083F0;
-        *(__base_D_802083F0 + __index_D_802083F0) = (s16) var_a1;
-        *(D_802083F0 + (inline_fn2345(temp_a0_2) * 0x270)) = (s16) var_a1;
+        *(s16 *)(__base_D_802083F0 + __index_D_802083F0) = var_a1;
+        *(s16 *)((char *)D_802083F0 + (inline_fn2345(temp_a0_2) * 0x270)) = var_a1;
         var_a0 = (s16) (*((u16 *) (((char *) temp_a0_2) + 0x10)));
         do
         {
-          temp_v0_6 = var_t0 + 1;
+          temp_v0 = var_t0 + 1;
         }
         while (0);
         do
         {
-          var_t0 = temp_v0_6;
+          var_t0 = temp_v0;
         }
         while (0);
         do
         {
-          var_v0_3 = var_t0 << 0x10;
+          var_t1 = var_t0 << 0x10;
         }
         while (0);
       }
-      while (temp_v0_6 < D_80097430);
+      while (temp_v0 < D_80097430);
     }
   }
   else
@@ -198,10 +191,9 @@ void func_800D0CC0(void)
     while (0);
     if (D_800AD208 > 0)
     {
-      var_v0_4 = 0 << 0x10;
-      do
-      {
-        if (var_a0_2 != inline_fn234((char *) inline_fn23(var_v0_4, sp), 0x10))
+      var_t1 = 0 << 0x10;
+      loop_4: {
+        if (var_a0_2 != inline_fn234((char *) inline_fn23(var_t1, sp), 0x10))
         {
           var_a1 += 1;
         }
@@ -211,26 +203,24 @@ void func_800D0CC0(void)
         }
         while (0);
         *((s8 *) (inline_fn2(D_80096A0C + (inline_fn234((char *) temp_a0_3, 0) * 0x10)) + 0x2988)) = var_a1;
-        *(D_802083F0 + (inline_fn234((char *) temp_a0_3, 0) * 0x270)) = (s16) var_a1;
+        *(s16 *)((char *)D_802083F0 + (inline_fn234((char *) temp_a0_3, 0) * 0x270)) = var_a1;
         var_a0_2 = (s16) (*((u16 *) (((char *) temp_a0_3) + 0x10)));
         do
         {
-          temp_v0_7 = var_t0 + 1;
+          temp_v0 = var_t0 + 1;
         }
         while (0);
         do
         {
-          var_t0 = temp_v0_7;
+          var_t0 = temp_v0;
         }
         while (0);
         do
         {
-          var_v0_4 = var_t0 << 0x10;
+          var_t1 = var_t0 << 0x10;
         }
         while (0);
-      }
-      while (temp_v0_7 < D_800AD208);
+      } if (temp_v0 < D_800AD208) { goto loop_4; }
     }
   }
 }
-

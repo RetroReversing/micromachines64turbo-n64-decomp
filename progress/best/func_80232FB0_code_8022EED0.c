@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -30,6 +29,7 @@ void func_80232FB0_code_8022EED0(void) {
     s32 unset_t3;
     s32 unset_t2;
     s16 temp_a0;
+    s16 temp_a2;
     s16 temp_v0_3;
     u16 temp_v1_18;
     u16 temp_v1_19_1;
@@ -125,32 +125,32 @@ void func_80232FB0_code_8022EED0(void) {
     do {
         temp_v1_16 = var_v1 >> 0xD;
         temp_v1_18 = *(u16 *)(D_80246824 + temp_v1_16);
+        temp_a2 = *(u16 *)(D_80246826 + temp_v1_16) + 2;
         temp_v1_19_1 = *(u16 *)(D_80246828 + temp_v1_16);
         temp_v1_17 = *(D_8024682A + temp_v1_16);
-        var_s0 = *(u16 *)(D_80246826 + temp_v1_16) + 2;
-        if (temp_v1_17 != 1) {
-            if ((s32) temp_v1_17 >= 2) {
-                if (temp_v1_17 == 2) {
-                    goto block_18;
-                }
-                if (temp_v1_17 == 3) {
-                    goto block_18;
-                }
-                var_v0 = var_a3 << 0x10;
-            } else {
-                if (temp_v1_17 == 0) {
-                    goto block_18;
-                }
-                var_v0 = var_a3 << 0x10;
-            }
-        } else {
-block_18:
-            var_v0 = var_a3 << 0x10;
+        switch (temp_v1_17) {
+        case 0:
+            unset_t3 = 8;
+            unset_t2 = 8;
+            break;
+        case 1:
+            unset_t3 = 0x10;
+            unset_t2 = 0x10;
+            break;
+        case 2:
+            unset_t3 = 0x18;
+            unset_t2 = 0x18;
+            break;
+        case 3:
+            unset_t3 = 0x20;
+            unset_t2 = 0x20;
+            break;
         }
+        var_v0 = var_a3 << 0x10;
         temp_v0_2 = (var_v0 >> 0xA) + temp_s0;
         var_s0 = temp_v1_18 - unset_t3;
         M2C_FIELD(temp_v0_2, s16 *, 0) = var_s0;
-        M2C_FIELD(temp_v0_2, s16 *, 2) = var_s0;
+        M2C_FIELD(temp_v0_2, s16 *, 2) = temp_a2;
         temp_a0 = temp_v1_19_1 - unset_t2;
         M2C_FIELD(temp_v0_2, s16 *, 4) = temp_a0;
         M2C_FIELD(temp_v0_2, s16 *, 6) = 0;
@@ -162,7 +162,7 @@ block_18:
         M2C_FIELD(temp_v0_2, u8 *, 0xF) = 0xFF;
         temp_v1_18 = temp_v1_18 + unset_t3;
         M2C_FIELD(temp_v0_2, s16 *, 0x10) = temp_v1_18;
-        M2C_FIELD(temp_v0_2, s16 *, 0x12) = var_s0;
+        M2C_FIELD(temp_v0_2, s16 *, 0x12) = temp_a2;
         M2C_FIELD(temp_v0_2, s16 *, 0x14) = temp_a0;
         M2C_FIELD(temp_v0_2, s16 *, 0x16) = 0;
         M2C_FIELD(temp_v0_2, s16 *, 0x18) = 0x7E0;
@@ -172,7 +172,7 @@ block_18:
         M2C_FIELD(temp_v0_2, s8 *, 0x1E) = 0;
         M2C_FIELD(temp_v0_2, u8 *, 0x1F) = 0xFF;
         M2C_FIELD(temp_v0_2, s16 *, 0x20) = temp_v1_18;
-        M2C_FIELD(temp_v0_2, s16 *, 0x22) = var_s0;
+        M2C_FIELD(temp_v0_2, s16 *, 0x22) = temp_a2;
         temp_v1_19_1_1 = temp_v1_19_1 + unset_t2;
         M2C_FIELD(temp_v0_2, s16 *, 0x24) = temp_v1_19_1_1;
         M2C_FIELD(temp_v0_2, s16 *, 0x26) = 0;
@@ -183,7 +183,7 @@ block_18:
         M2C_FIELD(temp_v0_2, s8 *, 0x2E) = 0;
         M2C_FIELD(temp_v0_2, u8 *, 0x2F) = 0xFF;
         M2C_FIELD(temp_v0_2, s16 *, 0x30) = var_s0;
-        M2C_FIELD(temp_v0_2, s16 *, 0x32) = var_s0;
+        M2C_FIELD(temp_v0_2, s16 *, 0x32) = temp_a2;
         M2C_FIELD(temp_v0_2, s16 *, 0x34) = temp_v1_19_1_1;
         M2C_FIELD(temp_v0_2, s16 *, 0x36) = 0;
         M2C_FIELD(temp_v0_2, s16 *, 0x38) = -0x20;
@@ -197,7 +197,7 @@ block_18:
     } while ((var_a3 & 0xFFFF) != 0x13);
     var_s0 = osVirtualToPhysical(temp_s0, var_s0, var_s0, var_a3);
     var_s0 = (var_s0 - osVirtualToPhysical(D_800AD200)) + 0x01000000;
-    if ((0x4C << 0x10) > 0) {
+    if ((var_s1 << 0x10) > 0) {
         do {
             do { var_t0 = var_s1; var_s1 = var_t0; } while (0);
             if (var_s1 >= 0x20) {

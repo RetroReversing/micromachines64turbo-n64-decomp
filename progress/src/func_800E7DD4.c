@@ -1,6 +1,6 @@
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 s32 osVirtualToPhysical(void *);
-void func_8002AA1C(s32 *, s16 *, u16 *, void *);
+void buildTransformMatrix(s32 *, s16 *, u16 *, void *);
 extern u32 *D_800AD1E4;
 extern f32 D_800CDCA8;
 extern f32 D_800CDCAC;
@@ -50,7 +50,7 @@ void func_800E7DD4(const void *arg0) {
             sp28[0] = (s16)(s32)((f64)((f32)*(s16 *)(e + 0xC) * fs1) / fs0);
             sp28[1] = (s16)(s32)((f64)((f32)*(s16 *)(e + 0xE) * fs1) / fs0);
             sp28[2] = (s16)(s32)((f64)((f32)*(s16 *)(e + 0x10) * fs1) / fs0);
-            func_8002AA1C(sp10, sp28, sp20, s3);
+            buildTransformMatrix(sp10, sp28, sp20, s3);
             i++;
             s3 += 0x40;
         } while (i != *(s32 *)((u8 *)arg0 + 0x3C8));

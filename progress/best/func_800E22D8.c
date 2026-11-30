@@ -12,15 +12,19 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002B31C();
-s32 func_8002BBDC();
-s32 func_8002C12C();
-s32 func_8004DD60();
-s32 func_800DC72C();
-s32 func_800E05AC();
-s32 func_800E0AF8();
-s32 func_800E1E10();
-s32 func_800E87B8();
+void func_8002B31C(s8 arg0, s8 arg1, s8 arg2);
+void drawTiledTextureRegion(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+void func_8002C12C(s32 arg0);
+void func_8004DD60(void);
+void func_800DC72C(void);
+void func_800E05AC(void);
+void func_800E0AF8(void);
+s32 drawTiledTextureRegionAlt(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
+void func_800E87B8(void *arg0);
+extern char D_2000000[];
+extern char D_2005000[];
+extern char D_2005020[];
+extern char D_200A020[];
 extern char D_200A040[];
 extern char D_2016840[];
 extern char D_20557F0[];
@@ -64,13 +68,13 @@ void func_800E22D8(void) {
             func_8002B31C(0x6B, 0, 0x4A);
             D_80122520 = 1;
         }
-block_8:
-        func_8002BBDC(0x100, 0xA0, 0x20, 0x20, 0);
+        drawTiledTextureRegion(0x100, 0xA0, 0x20, 0x20, D_2000000, D_2005000, 0);
         break;
     case 1:
-        goto block_8;
+        drawTiledTextureRegion(0x100, 0xA0, 0x20, 0x20, D_2005020, D_200A020, 0);
+        break;
     case 2:
-        func_800E1E10(0x140, 0xA0, 0, 0x20, D_200A040, D_2016840, 0);
+        drawTiledTextureRegionAlt(0x140, 0xA0, 0, 0x20, D_200A040, D_2016840, 0);
         break;
     __base_D_800AD1E4 = &D_800AD1E4;
     case 3:
@@ -139,7 +143,7 @@ block_8:
         (*(s32 **)((s8 *)temp_v1_14 + 4)) = (void *) (D_801004F8 - 8);
         if ((D_8011EB88 == 0) && (D_8011EB72 != 2) && ((u8) D_8011EB72 >= 3U)) {
             func_800E87B8(D_801219A0);
-            func_800E1E10(0x70, 0x40, 0x68, D_8011EB74, D_20557F0, D_20573F0, 0);
+            drawTiledTextureRegionAlt(0x70, 0x40, 0x68, D_8011EB74, D_20557F0, D_20573F0, 0);
         }
         break;
     case 5:

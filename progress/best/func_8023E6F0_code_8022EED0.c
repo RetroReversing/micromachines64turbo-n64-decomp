@@ -1,106 +1,68 @@
-extern unsigned char D_800BCFA9;
-extern signed char D_800BD09E;
-extern signed char D_800BCFAA;
-s32 func_80031B14();
-typedef struct 
-{
-  struct 
-  {
-    u8 m0;
-    char pad1[0xE];
-  } m0[20];
-  char pad12C[0x5];
-  u8 m131;
-  char pad132[0x2];
-} IndexedRow;
-extern IndexedRow D_800BC6D4[];
-inline static int inline_fn()
-{
-  return 0;
-}
+extern u8 D_800BC805[];
+extern u8 D_800BC6D4[];
+extern u8 D_800BD09E;
+extern u8 D_800BCFA9;
+extern u8 D_800BCFAA;
+void func_80031B14(s32 arg0);
 
 void func_8023E6F0_code_8022EED0(s32 arg0)
 {
-  s32 __repair_entry_var_a3;
-  signed char *__base_D_800BCFAA;
-  unsigned char *__base_D_800BCFA9;
-  s32 temp_a0;
-  s32 temp_v1;
-  s32 var_a3;
-  s8 var_v0;
-  s8 var_v0_2;
-  s32 var_v0_2_copy;
-  if (!(arg0 & 0xFF))
-  {
-    func_80031B14(0);
-  }
-  var_a3 = 0;
-  __base_D_800BCFAA = &D_800BCFAA;
-  for (;;)
-  {
-    __base_D_800BCFA9 = &D_800BCFA9;
-    var_v0 = ((*__base_D_800BCFAA) ^ var_a3) + 2;
-    __repair_entry_var_a3 = var_a3;
-    loop_4:
-    var_v0_2 = __repair_entry_var_a3 + 1;
+    s32 a3;
+    s32 v0;
+    s32 v0_1;
+    s32 off;
+s32 __repair_phase_off;
+    s32 a0;
+s32 __repair_phase_a0;
+    s32 s0;
+    s32 nine;
+    u8 *pb;
+    u8 *pa;
+    s32 temp;
+    u8 *__base_D_800BCFAA;
 
-    if (var_v0 >= 0)
-    {
-      temp_v1 = (*__base_D_800BCFA9) * 0x134;
-      if (var_v0 < ((s32) D_800BC6D4[*__base_D_800BCFA9].m131))
-      {
-        if (D_800BC6D4[*__base_D_800BCFA9].m0[var_v0].m0 == 0)
-        {
-          D_800BD09E = 9;
-          *__base_D_800BCFAA = var_v0;
-          return;
-        }
-        goto block_9;
-      }
-      block_9:
-      temp_a0 = (var_v0 * 0x1000000) >> 0x18;
+    __base_D_800BCFAA = &D_800BCFAA;
 
-      var_v0_2 = __repair_entry_var_a3 + 1;
-      if (temp_a0 >= 0)
-      {
-        var_v0 += 2;
-        if (temp_a0 >= ((s32) D_800BC6D4[*__base_D_800BCFA9].m131))
-        {
-          var_v0_2 = __repair_entry_var_a3 + 1;
-          goto block_12;
-        }
-        do
-        {
-          goto loop_4;
-        }
-        while (0);
-      }
-      goto block_12;
+    a0 = arg0 & 0xFF;
+    if (!a0) {
+        func_80031B14(0);
     }
-    block_12:
-    var_a3 = var_v0_2;
-
-    do
-    {
-      var_v0_2_copy = var_v0_2;
-      do
-      {
-        do
-        {
-          if (var_v0_2_copy >= 2)
-          {
-            D_800BD09E = 0xE;
+    a3 = 0;
+    pa = __base_D_800BCFAA;
+    pb = &D_800BCFA9;
+    nine = 9;
+ L720:
+    v0_1 = *pa ^ a3;
+    v0 = v0_1; v0 += 2;
+ L72C:
+    s0 = v0;
+    a0 = (s8)s0;
+    v0 = a3 + 1;
+    if (a0 < 0) {
+        goto L6BC;
+    }
+    do { off = (*pb) * 308;
+    if (a0 < D_800BC805[off]) {
+        if (D_800BC6D4[off + (s0 * 15)] == 0) {
+            pb[0xF5] = nine;
+            pb[1] = s0;
             return;
-          }
         }
-        while (0);
-      }
-      while (inline_fn());
     }
-    while (0);
-    continue;
-    break;
-  }
-
+    __repair_phase_a0 = (s8)s0;
+    v0 = a3 + 1; } while (0);
+    if (__repair_phase_a0 < 0) {
+        goto L6BC;
+    }
+    __repair_phase_off = (*pb) * 308;
+    v0 = s0 + 2; if (__repair_phase_a0 < D_800BC805[__repair_phase_off]) {
+        goto L72C;
+    }
+    v0 = a3 + 1;
+ L6BC:
+    a3 = v0;
+    if (((s8)a3) < 2) {
+        goto L720;
+    }
+    D_800BD09E = 0xE;
 }
-

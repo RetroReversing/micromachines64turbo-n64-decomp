@@ -1,4 +1,4 @@
-s32 func_8002BBDC();
+s32 drawTiledTextureRegion();
 extern char D_80108250[];
 extern char D_80108254[];
 extern char D_80108258[];
@@ -17,5 +17,5 @@ void func_800F54FC_code_800F4F08(s32 arg0, s16 arg1, s16 arg2)
 {
   s32 temp_v0;
   temp_v0 = (arg0 & 0xFF) * 0xC;
-  func_8002BBDC(*((u16 *) (D_80108258 + temp_v0)), *((u16 *) (D_8010825A + temp_v0)), arg1, arg2, inline_fn(temp_v0), inline_fn2(temp_v0), 1);
+  drawTiledTextureRegion(*((u16 *) (D_80108258 + temp_v0)), *((u16 *) (D_8010825A + temp_v0)), arg1, arg2, inline_fn(temp_v0), inline_fn2(temp_v0), 1);
 }

@@ -1,4 +1,4 @@
-s32 func_8002AA1C(s32 *, s16 *, s16 *, s32);
+s32 buildTransformMatrix(s32 *, s16 *, s16 *, s32);
 s16 func_80057108(u8);
 s32 func_800578C4(s32 *, s16, s32);
 s32 func_80057B60(s32 *, s32 *, s32);
@@ -80,7 +80,7 @@ s32 func_80237CB0_code_8022EED0(void) {
         sp18[2] = 0x100;
         sp18[1] = 0x100;
         sp18[0] = 0x100;
-        func_8002AA1C(sp20, sp10, sp18, temp_s0);
+        buildTransformMatrix(sp20, sp10, sp18, temp_s0);
         temp_s1_2 = (*(s32 **)((s8 *)&D_800AD1E4 + 0));
         (*(s32 **)((s8 *)&D_800AD1E4 + 0)) = (void *) (temp_s1_2 + 8);
         (*(s32 *)((s8 *)temp_s1_2 + 0)) = 0x01040040;

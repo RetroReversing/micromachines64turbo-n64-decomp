@@ -3,7 +3,7 @@
 s32 func_80058F40();                            /* extern */
 s32 func_8005901C();                      /* extern */
 s32 func_80059118();                            /* extern */
-s32 func_80059264(void *);                          /* extern */
+s32 func_80059264(void);                          /* extern */
 s32 func_800E8C88(void *, u8, u8, s32);         /* extern */
 s32 func_800F5A64_code_800F4F08(s32 *);             /* extern */
 s32 func_800F5B88_code_800F4F08(s32);               /* extern */
@@ -20,20 +20,16 @@ void func_800F5E14_code_800F4F08(s32 arg0) {
 void * __repair_operand;
 
 
-    s32 sp10;
-    s32 var_s0_3;
-s32 __repair_phase_var_s0_3;
+    s32 sp10[8];
     
+    s32 __repair_phase_var_s0_3;
+s32 __repair_phase___repair_phase_var_s0_3;
     
-    
-    s32 var_s0_7;
     s32 var_v0_2;
     s32 var_v0_3;
-    
     u8 temp_v1;
     s32 temp_v1_4;
-    void *temp_a0;
-    
+void *__repair_phase_temp_a0;
     void *temp_v1_2;
     void *temp_v1_3;
     void *var_s0_2;
@@ -52,18 +48,16 @@ s32 __repair_phase_var_s0_3;
         D_80093274 = (s32) (*(u8 *)((char *)(D_80096A0C) + 0x6E));
         func_80058F40();
         if ((arg0 & 0xFF)) {
-            var_s0_3 = 0;
+            __repair_phase_var_s0_3 = 0;
             if (D_80093274 > 0) {
                 do {
-                    { long long phantom_wide = arg0; }
-                    (*(s8 *)((char *)((D_80096A0C + (var_s0_3 + (var_s0_3 * 0xF)))) + 0x2988)) = var_s0_3;
-                    var_s0_3 = var_s0_3 + 1;
-                    var_s0_3 = var_s0_3;
-                } while (var_s0_3 < D_80093274);
+                    { s32 base; s32 addend; base = (s32) D_80096A0C; addend = __repair_phase_var_s0_3 * 0x10; base += addend; *(s8 *)((char *)base + 0x2988) = __repair_phase_var_s0_3 + 1; }
+                    __repair_phase_var_s0_3 = __repair_phase_var_s0_3 + 1;
+                } while (__repair_phase_var_s0_3 < D_80093274);
             }
         }
         if ((*(u8 *)((char *)(D_80096A0C) + 0x70)) == 2) {
-            var_s0_2 = ((*(u8 *)((char *)(D_80096A0C) + 0x2953)) * 0x510) + 0xA8 + D_80096A0C;
+            { s32 addend; addend = *(u8 *)((char *)(D_80096A0C) + 0x2953); var_s0_2 = (void *)(addend * 0x510 + 0xA8 + (s32) D_80096A0C); }
             goto block_11;
         }
         break;
@@ -79,60 +73,56 @@ s32 __repair_phase_var_s0_3;
         func_8005901C(D_80096A0C);
         goto block_11;
     block_11:
-                    if (func_800F5A64_code_800F4F08(&sp10) & 0xFF) {
-                        func_800E8C88(var_s0_2, (*(u8 *)((char *)(D_80096A0C) + 0x2950)), (*(u8 *)((char *)(D_80096A0C) + 0x2951)), sp10);
-                    default:
-        block_13:
-                    }
+        if (func_800F5A64_code_800F4F08(sp10) & 0xFF) {
+            func_800E8C88(var_s0_2, (*(u8 *)((char *)(D_80096A0C) + 0x2950)), (*(u8 *)((char *)(D_80096A0C) + 0x2951)), sp10[0]);
+        }
         break;
-}
+    default:
+    block_13:
+        break;
+    }
     if ((arg0 & 0xFF) != 0) {
-        var_s0_3 = 0;
+        __repair_phase_var_s0_3 = 0;
         if (D_8009328E == 0) {
             if (((*(u8 *)((char *)(D_80096A0C) + 0x71)) == 0) && (D_80093268 != 0)) {
                 if ((*(u8 *)((char *)(D_80096A0C) + 0x6F)) == 1) {
-                    var_s0_3 = (*(s32 *)((char *)(D_80096A0C) + 0x2980));
+                    __repair_phase_var_s0_3 = (*(s32 *)((char *)(D_80096A0C) + 0x2980));
                 } else {
-                    var_s0_3 = (*(s32 *)((char *)(D_80096A0C) + 0x2984));
+                    __repair_phase_var_s0_3 = (*(s32 *)((char *)(D_80096A0C) + 0x2984));
                 }
-                if (var_s0_3 < func_80059264(D_80096A0C)) {
-                    temp_a0 = D_80096A0C + ((*(u8 *)((char *)(D_80096A0C) + 0x298A)) * 0x510);
-                    (*(u16 *)((char *)(temp_a0) + 0x412)) = (u16) ((*(u16 *)((char *)(temp_a0) + 0x412)) + 1);
+                if (__repair_phase_var_s0_3 < func_80059264()) {
+                    __repair_operand = D_80096A0C;
+                    __repair_phase___repair_phase_var_s0_3 = (u32) (__repair_operand + ((*(u8 *)((char *)(D_80096A0C) + 0x298A)) * 0x510));
+                    (*(u16 *)((char *)(((void *) __repair_phase___repair_phase_var_s0_3)) + 0x412)) = (u16) ((*(u16 *)((char *)(((void *) __repair_phase___repair_phase_var_s0_3)) + 0x412)) + 1);
                 }
             } else if ((u8) (*(u8 *)((char *)(D_80096A0C) + 0x2989)) < (u8) (*(u8 *)((char *)(D_80096A0C) + 0x6E))) {
-                __repair_phase_var_s0_3 = (u32) (D_80096A0C);
-                temp_v1_2 = ((void *) __repair_phase_var_s0_3) + ((*(u8 *)((char *)(D_80096A0C) + 0x298A)) * 0x510);
+                temp_v1_2 = (void *)(D_80096A0C); temp_v1_2 = (void *)((char *)temp_v1_2 + (s32)(((*(u8 *)((char *)(D_80096A0C) + 0x298A)) * 0x510)));
                 (*(u16 *)((char *)(temp_v1_2) + 0x412)) = (u16) ((*(u16 *)((char *)(temp_v1_2) + 0x412)) + 1);
             }
-            
             if (D_80093274 > 0) {
                 do {
-                    __repair_operand = D_80096A0C;
-                    temp_a0 = __repair_operand + (var_s0_3 * 0x10);
-                    var_s0_3 += 1;
-                    if ((u8) (*(u8 *)((char *)(temp_a0) + 0x2989)) < (u8) (*(u8 *)((char *)(D_80096A0C) + 0x6E))) {
-                        temp_v1_3 = D_80096A0C + ((*(u8 *)((char *)(temp_a0) + 0x298A)) * 0x510);
+                    __repair_phase_temp_a0 = D_80096A0C + (__repair_phase_var_s0_3 * 0x10);
+                    __repair_phase_var_s0_3 += 1;
+                    if ((u8) (*(u8 *)((char *)(__repair_phase_temp_a0) + 0x2989)) < (u8) (*(u8 *)((char *)(D_80096A0C) + 0x6E))) {
+                        temp_v1_3 = (void *)(D_80096A0C); temp_v1_3 = (void *)((char *)temp_v1_3 + (s32)(((*(u8 *)((char *)(__repair_phase_temp_a0) + 0x298A)) * 0x510)));
                         ((((Field_u16 *) ((char *)(temp_v1_3) + 0x410))->v)) = (u16) (((((Field_u16 *) ((char *)(temp_v1_3) + 0x410))->v)) + 1);
                     }
-                    
-                } while (var_s0_3 < D_80093274);
+                } while (__repair_phase_var_s0_3 < D_80093274);
             }
         }
-        __repair_phase_var_s0_3 = 0;
-        var_v0_3 = 0 * 4;
+        __repair_phase___repair_phase_var_s0_3 = 0;
         do {
-            ((s32 (*)[0x1]) D_80108220)[__repair_phase_var_s0_3][0x14b] = 0;
-            __repair_phase_var_s0_3 += 1;
-            var_v0_3 = __repair_phase_var_s0_3 * 4;
-        } while (__repair_phase_var_s0_3 < 8);
+            ((s32 (*)[0x1]) D_80108220)[__repair_phase___repair_phase_var_s0_3][0x14b] = 0;
+            __repair_phase___repair_phase_var_s0_3 += 1;
+        } while (__repair_phase___repair_phase_var_s0_3 < 8);
         if (D_8009328E != 0) {
             if ((*(u8 *)((char *)(D_80096A0C) + 0x70)) != 6) {
-                var_s0_3 = 0;
+                __repair_phase_var_s0_3 = 0;
                 if (((s32) D_80093274 / 2) > 0) {
 loop_35:
-                    (*(s32 *)((char *)(((var_s0_3 * 4) + D_80108220)) + 0x52C)) = func_800F5C2C_code_800F4F08(var_s0_3);
-                    var_s0_3 += 1;
-                    if (var_s0_3 < ((s32) D_80093274 / 2)) {
+                    (*(s32 *)((char *)(((__repair_phase_var_s0_3 * 4) + D_80108220)) + 0x52C)) = func_800F5C2C_code_800F4F08(__repair_phase_var_s0_3);
+                    __repair_phase_var_s0_3 += 1;
+                    if (__repair_phase_var_s0_3 < ((s32) D_80093274 / 2)) {
                         goto loop_35;
                     }
                 }
@@ -142,12 +132,12 @@ loop_35:
         } else {
             temp_v1_4 = (*(u8 *)((char *)(D_80096A0C) + 0x70));
             if ((temp_v1_4 == 3) || (((*(u8 *)((char *)(D_80096A0C) + 0x70))) == 5)) {
-                var_s0_7 = 0;
-                if (var_s0_7 < D_80093270) {
+                __repair_phase_var_s0_3 = 0;
+                if (__repair_phase_var_s0_3 < D_80093270) {
 loop_40:
-                    (*(s32 *)((char *)(((var_s0_7 * 4) + D_80108220)) + 0x52C)) = func_800F5B88_code_800F4F08(var_s0_7);
-                    var_s0_7 += 1;
-                    if (var_s0_7 < D_80093270) {
+                    (*(s32 *)((char *)(((__repair_phase_var_s0_3 * 4) + D_80108220)) + 0x52C)) = func_800F5B88_code_800F4F08(__repair_phase_var_s0_3);
+                    __repair_phase_var_s0_3 += 1;
+                    if (__repair_phase_var_s0_3 < D_80093270) {
                         goto loop_40;
                     }
                 }

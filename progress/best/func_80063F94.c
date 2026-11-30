@@ -4,9 +4,6 @@
 #ifndef gRawWords
 #define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
 #endif
-#ifndef _SHIFTL
-#define _SHIFTL(v, s, w) ((unsigned int)(((unsigned int)(v) & ((0x01 << (w)) - 1)) << (s)))
-#endif
 #ifndef gDPNoParam
 #define gDPNoParam(pkt, cmd) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = _SHIFTL(cmd, 24, 8); _g->words.w1 = 0; }
 #endif
@@ -20,9 +17,9 @@ extern s32 D_20594B0;
 extern s32 D_2059D10;
 extern s32 D_2059D90;
 extern u8 D_8009328E;
-typedef union 
+typedef union
 {
-  struct 
+  struct
   {
     unsigned int w0;
     unsigned int w1;
@@ -37,7 +34,6 @@ void func_80063F94(s32 arg0, u8 arg1, s32 arg2, u8 arg3)
   s32 unksp36;
   u16 sp2E;
   s32 sp34;
-  volatile short pad;
   s32 temp_s0;
   s32 __repair_phase_temp_s0;
   void *temp_a0;
@@ -81,33 +77,17 @@ void func_80063F94(s32 arg0, u8 arg1, s32 arg2, u8 arg3)
   void *temp_v1_9;
   do
   {
-    named_sum = (arg2 & 0xFF); __repair_phase_temp_s0 = named_sum * 0xE;
+    __repair_phase_temp_s0 = (arg2 & 0xFF) * 0xE;
   }
   while (0);
   sp34 = __repair_phase_temp_s0 + 0x19;
-  sp2E = unksp36;
+  sp2E = *(u16 *)((u8 *)&sp34 + 2);
   temp_v1 = D_800AD1E4[0];
   D_800AD1E4[0] = temp_v1 + 8;
   (((Field_s32 *) (((s8 *) temp_v1) + 0))->v) = 0xFD100000;
   (((Field_s32 *) (((s8 *) temp_v1) + 4))->v) = &D_20594B0;
   temp_v1_2 = D_800AD1E4[0];
-  {
-    void *__fence_temp_v1_2;
-    do
-    {
-      {
-        void *__fence_temp_v1_2;
-        do
-        {
-          __fence_temp_v1_2 = temp_v1_2;
-        }
-        while (0);
-        __fence_temp_v1_2 = __fence_temp_v1_2;
-      }
-    }
-    while (0);
-    D_800AD1E4[0] = __fence_temp_v1_2 + 8;
-  }
+  D_800AD1E4[0] = temp_v1_2 + 8;
   *((s32 *) (((s8 *) temp_v1_2) + 0)) = 0xE8000000;
   *((s32 *) (((s8 *) temp_v1_2) + 4)) = 0;
   temp_v1_3 = D_800AD1E4[0];
@@ -271,4 +251,3 @@ void func_80063F94(s32 arg0, u8 arg1, s32 arg2, u8 arg3)
   *((s32 *) (((s8 *) temp_v0_12) + 0)) = 0xE7000000;
   *((s32 *) (((s8 *) temp_v0_12) + 4)) = 0;
 }
-

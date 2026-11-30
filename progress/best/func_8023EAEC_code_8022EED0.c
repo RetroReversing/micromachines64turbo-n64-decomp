@@ -21,11 +21,11 @@ loop_1:
         var_v1 = temp2;
         goto block_6;
     }
-    if ((u32) (*(s32 *)(arg0_in + var_a2) - 0x41) >= 6U) {
+    if ((u32) (*(u8 *)(arg0_in + var_a2) - 0x41) >= 6U) {
         return 0;
     }
     temp3 = var_a3 + 0xC9;
-    temp2 = *(s32 *)(arg0 + var_a2);
+    temp2 = *(u8 *)(arg0 + var_a2);
     var_v1 = (temp3) + (temp2);
 block_6:
     var_a2 += 1;

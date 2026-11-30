@@ -1,3 +1,4 @@
+static __inline__ u8 __repair_inline(u8 a) { return a; }
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 u8 func_800DEB14(s32, s32, s32);                    /* extern */
 
@@ -14,19 +15,20 @@ void func_800DEC28(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 var_v0;
 
     var_a1 = 0;
-    var_s5 = 0;
-    var_s2 = 0;
+    /*__repair_loop_weight*/do {do {do { var_s5 = 0; } while (0);} while (0);} while (0);
     var_s1 = (arg3 * 0x2C00); do { var_s1 += (arg2 << 5); } while (0);
-    do { temp_s7 = arg2 << 5; } while (0);
+    var_s2 = 0;
+    __repair_rows: { temp_s7 = arg2 << 5; }
+if (0) goto __repair_rows;
     temp_s6 = arg3 << 5;
     do {
         var_s0 = 0;
-loop_2:
-        temp_v0 = arg0 + var_s1;
+do {
+        do { do { do { temp_v0 = arg0 + var_s1; } while (0); } while (0); } while (0);
         if (!(var_a1 & 0xFF)) {
-            var_s3 = *temp_v0;
+            do { var_s3 = __repair_inline(*temp_v0); } while (0);
             if (var_s3 == 0) {
-                var_s3 = func_800DEB14(arg0, temp_s7 + var_s0, temp_s6 + var_s2);
+                do { var_s3 = func_800DEB14(arg0, temp_s7 + var_s0, temp_s6 + var_s2); } while (0);
                 var_a1 = 1;
             } else {
                 var_a1 = 1;
@@ -43,9 +45,7 @@ loop_2:
         }
         var_s0 += 1;
         var_s1 += 1;
-        if (var_s0 < 0x20U) {
-            goto loop_2;
-        }
+        } while (var_s0 < 0x20U);
         var_s2 += 1;
         var_s1 += 0x140;
     } while (var_s2 < 0x20U);

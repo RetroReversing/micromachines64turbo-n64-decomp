@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 osVirtualToPhysical(s32); /* matched callee */
-M2C_UNK func_8002AA1C(s32 *, s16 *, s16 *, s32);    /* extern */
+M2C_UNK buildTransformMatrix(s32 *, s16 *, s16 *, s32);    /* extern */
 M2C_UNK func_8002C12C(M2C_UNK);                     /* extern */
 M2C_UNK func_800E7DD4(void *);                      /* extern */
 s32 func_8022FFB8_code_8022EED0(s16, s16, s16);     /* extern */
@@ -170,7 +170,7 @@ void func_802321FC_code_8022EED0(void) {
             sp28[2] = 0x80;
             sp28[1] = 0x80;
             sp28[0] = 0x80;
-            func_8002AA1C(sp10, sp20, sp28, temp_s0_2);
+            buildTransformMatrix(sp10, sp20, sp28, temp_s0_2);
             temp_s1 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
             M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = (void *) (temp_s1 + 8);
             M2C_FIELD(temp_s1, s32 *, 0) = 0x01040040;
@@ -213,7 +213,7 @@ void func_802321FC_code_8022EED0(void) {
                             sp28[2] = (s16) temp_fv1;
                             sp28[1] = (s16) temp_fv1;
                             sp28[0] = (s16) temp_fv1;
-                            func_8002AA1C(sp10, sp20, sp28, temp_s0_4);
+                            buildTransformMatrix(sp10, sp20, sp28, temp_s0_4);
                             temp_s1_2 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
                             M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = (void *) (temp_s1_2 + 8);
                             M2C_FIELD(temp_s1_2, s32 *, 0) = 0x01040040;
@@ -251,7 +251,7 @@ void func_802321FC_code_8022EED0(void) {
                                 sp28[2] = (s16) temp_fv1_2;
                                 sp28[1] = (s16) temp_fv1_2;
                                 sp28[0] = (s16) temp_fv1_2;
-                                func_8002AA1C(sp10, sp20, sp28, temp_s0_6);
+                                buildTransformMatrix(sp10, sp20, sp28, temp_s0_6);
                                 temp_s1_3 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
                                 M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = (void *) (temp_s1_3 + 8);
                                 M2C_FIELD(temp_s1_3, s32 *, 0) = 0x01040040;
@@ -320,7 +320,7 @@ void func_802321FC_code_8022EED0(void) {
                             sp28[2] = (s16) temp_fv1_3;
                             sp28[1] = (s16) temp_fv1_3;
                             sp28[0] = (s16) temp_fv1_3;
-                            func_8002AA1C(sp10, sp20, sp28, var_s0);
+                            buildTransformMatrix(sp10, sp20, sp28, var_s0);
                         } else if ((u32) ((var_s6 - 8) & 0xFFFF) >= 2U) {
                             var_s0 = M2C_FIELD(D_800AD200, s32 *, 0x11308);
                             M2C_FIELD(D_800AD200, s32 *, 0x11308) = (s32) (var_s0 + 0x40);
@@ -335,7 +335,7 @@ void func_802321FC_code_8022EED0(void) {
                             sp28[2] = (s16) temp_fv1_4;
                             sp28[1] = (s16) temp_fv1_4;
                             sp28[0] = (s16) temp_fv1_4;
-                            func_8002AA1C(sp10, sp20, sp28, var_s0);
+                            buildTransformMatrix(sp10, sp20, sp28, var_s0);
                         } else {
                             var_s0 = M2C_FIELD(D_800AD200, s32 *, 0x11308);
                             M2C_FIELD(D_800AD200, s32 *, 0x11308) = (s32) (var_s0 + 0x40);
@@ -350,7 +350,7 @@ void func_802321FC_code_8022EED0(void) {
                             sp28[2] = (s16) temp_fv1_5;
                             sp28[1] = (s16) temp_fv1_5;
                             sp28[0] = (s16) temp_fv1_5;
-                            func_8002AA1C(sp10, sp20, sp28, var_s0);
+                            buildTransformMatrix(sp10, sp20, sp28, var_s0);
                         }
                         temp_s1_4 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
                         M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = (void *) (temp_s1_4 + 8);

@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -16,22 +15,22 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002AA1C(s32 *, s16 *, s16 *, s32);    /* extern */
-M2C_UNK func_80031820(s8, u8, void *);              /* extern */
-M2C_UNK func_800E8354(void *);                      /* extern */
-M2C_UNK func_800E87B8(void *);                      /* extern */
-s8 func_8022517C_code_80222D60(s32);                /* extern */
-s32 osVirtualToPhysical(s32);                       /* extern */
+M2C_UNK buildTransformMatrix(s32 *, s16 *, s16 *, s32);
+M2C_UNK func_80031820(s8, u8, void *);
+M2C_UNK updateHudAnimation(void *);
+M2C_UNK func_800E87B8(void *);
+s8 func_8022517C_code_80222D60(s32);
+s32 osVirtualToPhysical(s32);
 extern M2C_UNK D_20CC580;
 extern M2C_UNK D_800AD1E4;
 extern void *D_800AD200;
 extern f32 D_80222D08;
 extern f64 D_80222D10;
 extern f64 D_80222D18;
-extern s32 D_802285A4_code_80222D60;
-extern M2C_UNK D_802286C0_code_80222D60;
-extern M2C_UNK D_802286E0_code_80222D60;
-extern M2C_UNK D_80228734_code_80222D60;
+extern s32 D_802285A4;
+extern M2C_UNK D_802286C0;
+extern M2C_UNK D_802286E0;
+extern M2C_UNK D_80228734;
 extern M2C_UNK D_8024C2E8;
 
 void func_80227648_code_80222D60(s16 arg0, s16 arg1, s16 arg2, f32 arg3, f32 arg4, f32 arg5, s32 arg6) {
@@ -64,20 +63,22 @@ void func_80227648_code_80222D60(s16 arg0, s16 arg1, s16 arg2, f32 arg3, f32 arg
     M2C_FIELD(temp_v1_2, s32 *, 0) = 0xBA001301;
     M2C_FIELD(temp_v1_2, s32 *, 4) = 0x80000;
     temp_v0 = func_8022517C_code_80222D60(arg6);
-    if ((u32) (temp_v0 & 0xFF) < 8U) {
-        var_s3 = (arg6 * 0xB80) + &D_8024C2E8;
-        temp_a2 = (arg6 * 2) + &D_802286C0_code_80222D60;
-        if (M2C_FIELD(var_s3, s32 *, 0x870) == *((M2C_FIELD(temp_a2, s16 *, 0) * 4) + ((temp_v0 * 0x30) + &D_80228734_code_80222D60))) {
+    if ((u8) temp_v0 < 8) {
+        u8 *q;
+        var_s3 = (arg6 * 0xB80) + (u8 *)&D_8024C2E8;
+        q = (u8 *)&D_80228734 + (temp_v0 * 0x30);
+        { u8 *abase = (u8 *)&D_802286C0; s32 aoff = arg6 * 2; temp_a2 = abase + aoff; }
+        if (M2C_FIELD(var_s3, s32 *, 0x870) == *(s32 *)(q + (M2C_FIELD(temp_a2, s16 *, 0) * 4))) {
             if (M2C_FIELD(var_s3, u8 *, 0x87B) != 0) {
-                if (*(&D_802286E0_code_80222D60 + arg6) == 0) {
-                    *(&D_802286E0_code_80222D60 + arg6) = 1;
+                if (*((u8 *)0x802286E0 + arg6) == 0) {
+                    *((u8 *)0x802286E0 + arg6) = 1;
                     func_80031820(temp_v0, M2C_FIELD(temp_a2, u8 *, 1), temp_a2);
                 }
             } else {
-                *(&D_802286E0_code_80222D60 + arg6) = 0;
+                *((u8 *)0x802286E0 + arg6) = 0;
             }
         }
-        func_800E8354(var_s3);
+        updateHudAnimation(var_s3);
     }
     temp_s0 = M2C_FIELD(D_800AD200, s32 *, 0x11308);
     M2C_FIELD(D_800AD200, s32 *, 0x11308) = (s32) (temp_s0 + 0x40);
@@ -90,7 +91,7 @@ void func_80227648_code_80222D60(s16 arg0, s16 arg1, s16 arg2, f32 arg3, f32 arg
     sp28[0] = (s16) (s32) (((f64) arg3 / D_80222D10) * D_80222D18);
     sp28[1] = (s16) (s32) (((f64) arg4 / D_80222D10) * D_80222D18);
     sp28[2] = (s16) (s32) (((f64) arg5 / D_80222D10) * D_80222D18);
-    func_8002AA1C(sp10, sp20, sp28, temp_s0);
+    buildTransformMatrix(sp10, sp20, sp28, temp_s0);
     temp_s1 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
     M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = (void *) (temp_s1 + 8);
     M2C_FIELD(temp_s1, s32 *, 0) = 0x01040040;
@@ -100,7 +101,7 @@ void func_80227648_code_80222D60(s16 arg0, s16 arg1, s16 arg2, f32 arg3, f32 arg
         temp_v1_3 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
         M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = (void *) (temp_v1_3 + 8);
         M2C_FIELD(temp_v1_3, s32 *, 0) = 0xFD100000;
-        M2C_FIELD(temp_v1_3, s32 *, 4) = (s32) D_802285A4_code_80222D60;
+        M2C_FIELD(temp_v1_3, s32 *, 4) = *(s32 *)0x802285A4;
         temp_v1_4 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
         M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = (void *) (temp_v1_4 + 8);
         M2C_FIELD(temp_v1_4, s32 *, 0) = 0xE8000000;

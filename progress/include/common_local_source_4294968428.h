@@ -44,3 +44,14 @@ typedef struct {
     u8 unk1C;
     s8 pad1B[3];
 } InitEntry32;
+
+typedef struct {
+    char p0[0x24]; f32 f24;
+    char p28[0xC]; s32 f34; s32 f38;
+    char p3C[0x30]; f32 f6C; f32 f70;
+    char p74[0x2E]; u16 fA2; u16 fA4;
+    char pA6[0x16]; u8 fBC;
+    char pBD[0x1E]; u8 fDB;
+    char pDC[4]; s32 a0[4]; s32 a1[4]; s32 a2[4];
+    u16 h1[4]; u16 h2[4]; u8 b1[4]; u8 b2[4]; u8 b3[4];
+} Rec8008602C;

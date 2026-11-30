@@ -15,16 +15,18 @@ extern char D_80108108[];
 extern char D_80108110[];
 extern u8 D_80108225;
 extern char D_80125FA0[];
-void func_800EB344(s32 arg0, u8 *arg1, volatile int arg2, u8 *arg3)
+void func_800EB344(s32 arg0, u8 *arg1, int arg2, u8 *arg3)
 {
+int __repair_literal;
+
+  u8 sp10[8];
+  u8 *var_s1;
+  u8 *var_s4;
+  u8 *var_s5;
   char *__base_D_80125FA0;
-  u8 sp10;
-  u8 sp13;
-  s32 *var_s4;
-  s32 *var_s5;
   s32 temp_v0_2;
   s32 var_a0;
-  unsigned int var_a0_3;
+  s32 var_a0_3;
   s32 var_a2;
   s32 var_s0;
   s32 var_s2;
@@ -32,7 +34,6 @@ void func_800EB344(s32 arg0, u8 *arg1, volatile int arg2, u8 *arg3)
   u8 *temp_a0;
   u8 *temp_a0_2;
   u8 *temp_v0_3;
-  u8 *var_a0_2;
   char *var_a1;
   u8 *var_a3;
   u8 *var_v0_2;
@@ -42,6 +43,9 @@ void func_800EB344(s32 arg0, u8 *arg1, volatile int arg2, u8 *arg3)
   u8 temp_v0_4;
   u8 temp_v0_5;
   s32 temp;
+  char *sum;
+char *__repair_phase_sum;
+  __base_D_80125FA0 = D_80125FA0;
   var_a1 = arg1;
   do
   {
@@ -49,103 +53,88 @@ void func_800EB344(s32 arg0, u8 *arg1, volatile int arg2, u8 *arg3)
   }
   while (0);
   var_a3 = arg3;
-  temp_v0 = *((u8 *) (((s8 *) D_80096A0C) + 0x70));
+  temp_v0_4 = *((u8 *) (((s8 *) D_80096A0C) + 0x70));
   var_s2 = 0;
-  switch (temp_v0)
+  switch (temp_v0_4)
   {
+    case 3:
+    case 4:
+    case 11:
+      var_s4 = D_801080E8;
+      var_s5 = D_801080F0;
+      goto block_5;
     case 5:
-
     case 6:
-
     case 8:
-
     case 9:
       var_s4 = D_801080F8;
       var_s5 = D_80108100;
       goto block_5;
-
     case 7:
       var_s4 = D_80108108;
       var_s5 = D_80108110;
-      goto block_5;
-
-    case 3:
-
-    case 4:
-
-    case 11:
-      var_s4 = D_801080E8;
-      var_s5 = D_801080F0;
       block_5:
     var_s0 = 0;
-
       if ((*((u8 *) (((s8 *) D_80096A0C) + 0x6B))) != 0)
     {
       var_s4 = D_801080E0;
     }
-      var_v1 = &sp10;
+      var_s1 = &sp10[0];
+      var_v1 = var_s1 + var_s0;
       do
     {
       *var_v1 = *(var_s4 + var_s0);
-      __base_D_80125FA0 = D_80125FA0;
-      *(__base_D_80125FA0 + var_s0) = 0;
+      sum = __base_D_80125FA0 + var_s0;
+      *sum = 0;
       var_a0 = 0;
       temp = (s32) (*((u8 *) (((s8 *) D_80096A0C) + 0x84)));
-      var_a1 = &(&sp10)[var_s0];
       for (var_a0 = 0; var_a0 < ((s32) (*((u8 *) (((s8 *) D_80096A0C) + 0x84)))); var_a0 += 1)
       {
-        *((u8 *) var_a1) |= *((u8 *) (((s8 *) ((D_80096A0C + (((((var_a0 * 4) + var_a0) * 0x10) + var_a0) * 0x10)) + var_s0)) + 0x43A));
-      }
+        var_a1 = var_s1 + var_s0;
+__repair_literal = 0x10;
 
-      var_a0_3 = func_800EB104(var_a0, var_a1, var_a2, var_a3);
-      switch (var_a0_3)
+        *((u8 *) var_a1) |= *((u8 *) (((s8 *) ((D_80096A0C + (((((var_a0 * 4) + var_a0) * 0x10) + var_a0) * __repair_literal)) + var_s0)) + 0x43A));
+      }
+      temp_v0_2 = func_800EB104(var_a0, var_a1, var_a2, var_a3);
+      switch (temp_v0_2)
       {
         case 0:
-          temp_v0_3 = &(&sp10)[var_s0];
+          temp_v0_3 = var_s1 + var_s0;
           *temp_v0_3 &= *(D_801080D8 + var_s0);
           break;
-
         case 1:
-          temp_a0 = &(&sp10)[var_s0];
+          temp_a0 = var_s1 + var_s0;
           *temp_a0 &= ~(*(D_801080D8 + var_s0));
           break;
-
         default:
-          temp_a0 = &(&sp10)[var_s0];
+          temp_a0 = var_s1 + var_s0;
           break;
-
       }
-
       if (var_s0 == 1)
       {
-        var_v1_2 = &(&sp10)[var_s0];
         if ((((temp_v0_4 = *((u8 *) (((s8 *) D_80096A0C) + 0x70))) == 9) | (temp_v0_4 == 0xB)) == 0)
         {
-          if (((*((u8 *) (((s8 *) D_80096A0C) + 0x70))) == 7) || ((*((u8 *) (((s8 *) D_80096A0C) + 0x71))) == 2))
+          if (((*((u8 *) (((s8 *) D_80096A0C) + 0x70)) == 7) || ((*((u8 *) (((s8 *) D_80096A0C) + 0x71))) == 2)))
           {
-            var_v1_2 = &(&sp10)[var_s0];
             goto block_23;
           }
         }
         else
         {
           block_23:
-          *var_v1_2 &= 0xEF;
-
+          *(var_s1 + var_s0) &= 0xEF;
         }
       }
-      var_a0_2 = &(&sp10)[var_s0];
+      temp_a0 = var_s1 + var_s0;
       if (var_s0 == 3)
       {
-        do
         {
-          var_v0_2 = var_s5 + var_s0;
+          { u8 *__fence_var_s5; do { __fence_var_s5 = var_s5; } while (0); var_v0_2 = __fence_var_s5 + var_s0; }
         }
-        while (0);
         if ((*((u8 *) (((s8 *) D_80096A0C) + 0x70))) == 0xB)
         {
-          sp13 &= 0xFB;
-          var_a0_2 = &(&sp10)[var_s0];
+          sp10[3] &= 0xFB;
+          temp_a0 = var_s1 + var_s0;
           goto block_27;
         }
       }
@@ -153,11 +142,10 @@ void func_800EB344(s32 arg0, u8 *arg1, volatile int arg2, u8 *arg3)
       {
         block_27:
         var_v0_2 = var_s5 + var_s0;
-
       }
-      *var_a0_2 &= ~(*var_v0_2);
+      *temp_a0 &= ~(*var_v0_2);
       var_a0_3 = 0;
-      var_a3 = &(&sp10)[var_s0];
+      var_a3 = var_s1 + var_s0;
       do
       {
         do
@@ -176,7 +164,9 @@ void func_800EB344(s32 arg0, u8 *arg1, volatile int arg2, u8 *arg3)
       {
         if ((((s32) (*var_a3)) >> var_a0_3) & 1)
         {
-          *((s8 *) (((s8 *) (__base_D_80125FA0 + var_s2)) + 8)) = (s8) (var_a2 + (var_a0_3 + 1));
+          __repair_phase_sum = __base_D_80125FA0 + var_s2;
+          var_v0 = var_a0_3 + 1;
+          *((s8 *) (((s8 *) __repair_phase_sum) + 8)) = (s8) (var_a2 + var_v0);
           var_s2 += 1;
           *var_a1 += 1;
         }
@@ -190,14 +180,14 @@ void func_800EB344(s32 arg0, u8 *arg1, volatile int arg2, u8 *arg3)
       while (0);
       if (((u8) (*(D_801080CC + var_s0))) >= ((u8) (*temp_a0_2)))
       {
-        *(D_801080CC + var_s0) = (*temp_a0_2) - 1;
+        *(D_801080CC + var_s0) = *temp_a0_2 - 1;
       }
       do
       {
         var_s0 += 1;
       }
       while (0);
-      var_v1 = &(&sp10)[var_s0];
+      var_v1 = var_s1 + var_s0;
     }
     while (var_s0 < 8);
       D_801080CA = func_800EB1F4(D_801080CA, var_a1, var_a2, var_a3);
@@ -209,8 +199,6 @@ void func_800EB344(s32 arg0, u8 *arg1, volatile int arg2, u8 *arg3)
       D_80108225 = 0;
     }
       break;
-
   }
 
 }
-

@@ -31,6 +31,7 @@ void func_8005271C(s32 arg0, s32 *arg1)
 {
     volatile u64 scratch[3];
   s32 *var_a1;
+  s32 *var_v1;
   s32 var_s2_3;
   s32 temp_s0;
   s32 temp_s0_3;
@@ -45,13 +46,13 @@ void func_8005271C(s32 arg0, s32 *arg1)
   s32 var_v0_2;
   s32 var_v0_3;
   s32 temp;
-  D_800B8568 = 0;
+  s32 temp2;
   var_a1 = arg1;
   if (D_80093264 == 1)
   {
     if (D_800B8560 != 2)
     {
-      if (D_800B8560 >= 3)
+      if (D_800B8580 == 0)
       {
         if (D_800B8560 != 3)
         {
@@ -64,7 +65,8 @@ void func_8005271C(s32 arg0, s32 *arg1)
         {
           do
           {
-            temp_s0 = ((var_s2 * 2) + var_s2) * 8;
+            temp2 = ((var_s2 * 2) + var_s2) * 8;
+            temp_s0 = temp2;
             if ((*((s32 *) (D_800B8580 + temp_s0))) != D_800B8568)
             {
               {
@@ -140,10 +142,16 @@ void func_8005271C(s32 arg0, s32 *arg1)
       {
         if (D_800B8648 == 1)
         {
-          goto repair_exit;
+          {
+func_800CFDEC(var_a0);
+D_800B8560 = 0;
+D_800B8648 = 0;
+return;
+}
         }
         block_23:
         D_800B8560 = 2;
+        D_800B8568 = 0;
 
         func_80053248(D_800B8574);
       }
@@ -162,6 +170,7 @@ void func_8005271C(s32 arg0, s32 *arg1)
     {
       do
       {
+        var_v1 = (s32 *) D_800B8580;
         temp_s0 = ((var_s2_3 * 2) + var_s2_3) * 8;
         if ((*(D_800B8584 + temp_s0)) != 0)
         {
@@ -188,8 +197,8 @@ void func_8005271C(s32 arg0, s32 *arg1)
             temp_s1 = var_s2_3 * 0x18;
             if ((*(D_800B8584 + temp_s1)) != 0)
             {
-              temp_v0_3 = (*((s32 *) (D_800B8580 + temp_s1))) - 1;
-              *((s32 *) (temp_s1 + D_800B8580)) = temp_v0_3;
+              temp_v0_3 = (*((s32 *) ((char *)var_v1 + temp_s1))) - 1;
+              *((s32 *) ((char *)var_v1 + temp_s1)) = temp_v0_3;
               if (temp_v0_3 == 0)
               {
                 temp_s0_3 = var_s2_3 * 0x270;
@@ -221,10 +230,9 @@ void func_8005271C(s32 arg0, s32 *arg1)
     }
   }
     return;
-repair_exit:
+
     func_800CFDEC(var_a0);
           D_800B8560 = 0;
           D_800B8648 = 0;
           return;
 }
-

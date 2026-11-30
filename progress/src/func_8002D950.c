@@ -1,5 +1,5 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
-s32 func_8003AB8C();
+s32 updateRaceObjects();
 s32 func_8003C234();
 s32 func_8003CEE4();
 s32 func_80040AD0();
@@ -8,7 +8,7 @@ s32 func_80047418();
 s32 func_8005271C();
 s32 func_8005EA88();
 s32 func_800669B4();
-s32 func_800694C0();
+s32 updateHudMessages();
 s32 func_8006CA40();
 s32 func_800CEAB0();
 s32 func_800D4DD4();
@@ -34,7 +34,7 @@ char __repair_stack_padding[8];
     if (D_800932A0 > 0) {
         do {
             func_8012DF4C();
-            func_8003AB8C();
+            updateRaceObjects();
             func_8003CEE4();
             func_8005271C();
             func_800CEAB0();
@@ -57,7 +57,7 @@ char __repair_stack_padding[8];
         func_8006CA40();
     }
     func_800DC9C8();
-    func_800694C0();
+    updateHudMessages();
     func_80040AD0();
     D_800AD1A0 = 0;
 }

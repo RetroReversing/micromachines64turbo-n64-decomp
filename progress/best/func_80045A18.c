@@ -14,7 +14,7 @@
 #define gDPSetPrimColor(pkt, m, l, r, g, b, a) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (_SHIFTL(0xFA, 24, 8) | _SHIFTL(m, 8, 8) | _SHIFTL(l, 0, 8)); _g->words.w1 = (_SHIFTL(r, 24, 8) | _SHIFTL(g, 16, 8) | _SHIFTL(b, 8, 8) | _SHIFTL(a, 0, 8)); }
 #endif
 #ifndef gRawWords
-#define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
+#define gRawWords(pkt, a, b) { Gfx *_g = D_800AD1E4[0]; D_800AD1E4[0] = _g + 1; _g->words.w0 = (a); _g->words.w1 = (b); }
 #endif
 #ifndef _SHIFTL
 #define _SHIFTL(v, s, w) ((unsigned int)(((unsigned int)(v) & ((0x01 << (w)) - 1)) << (s)))
@@ -85,8 +85,8 @@ extern s32 D_800B2D90;
 extern u8 D_800B2D94;
 typedef struct 
 {
-  u16 f0;
-  u8 pad[18];
+  s32 f0;
+  u8 pad[16];
 } Slot_800B2E10;
 extern Slot_800B2E10 D_800B2E10[];
 extern char D_800B2E14[];
@@ -98,7 +98,7 @@ extern s32 D_800FFC90;
 extern char D_A026870[];
 extern s32 _Genld;
 extern s32 osRecvMesg;
-inline static char *inline_fn(char *arg0, int arg1)
+inline static u8 *inline_fn(u8 *arg0, int arg1)
 {
   return arg0 + arg1;
 }
@@ -217,7 +217,7 @@ void func_80045A18(void *arg0)
             gDPLoadTLUTCmd(D_800AD1E4[0]++, 7, 0xf);
             gDPPipeSync(D_800AD1E4[0]++);
           }
-          if ((D_80093278 + 1) >= (0x15 + 1))
+          if (D_80093278 >= 0x15)
           {
             if (((D_80093278 == 0x17) | (D_80093278 == 0x19)) != 0)
             {
@@ -255,7 +255,7 @@ void func_80045A18(void *arg0)
             var_a0 = (*((u8 *) (((char *) arg0) + 0x50))) * 0x4D0;
             var_v0_2 = D_800BFE40;
           }
-          func_800E7DD4(var_a0 + var_v0_2);
+          func_800E7DD4(var_a0 + (s8 *)var_v0_2);
         }
       }
     }

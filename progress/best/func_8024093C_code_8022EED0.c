@@ -12,13 +12,13 @@ extern s32 D_800BCFB4;
 extern u8 D_800BD09E[];
 void func_8024093C_code_8022EED0(void *arg0)
 {
-  s32 temp_s1;
+  u8 temp_s1;
+  s32 temp_a0;
   s32 temp_v1;
-  u8 var_v1;
-  void *temp_a0;
+  char var_v1;
   void *var_a0;
   u8 temp;
-  int temp2;
+  char temp2;
   var_a0 = arg0;
   temp = D_800BD09E[0];
   var_v1 = temp;
@@ -37,13 +37,13 @@ void func_8024093C_code_8022EED0(void *arg0)
       break;
 
     case 13:
-      temp_a0 = ((char *) (&D_800BCFB4)) + 1;
+      temp_a0 = (s32) ((char *) (&D_800BCFB4)) + 1;
       if ((*((u8 *) (((char *) (&D_800BCFB4)) + 1))) != 0)
     {
       if ((*((u8 *) (((char *) D_80096A0C) + 0x84))) != 0)
       {
         *((u8 *) (((char *) (((char *) (&D_800BCFB4)) + 1)) + (-0xA))) = (u8) (*((u8 *) (((char *) D_80096A0C) + 0x84)));
-        func_8023E3D4_code_8022EED0(temp_a0);
+        func_8023E3D4_code_8022EED0((void *) temp_a0);
         temp2 = var_v1 & 0xFF;
     var_v1 = temp2;
       }
@@ -58,9 +58,9 @@ void func_8024093C_code_8022EED0(void *arg0)
     }
     else
     {
-      temp_s1 = (*((u8 *) (((char *) (&D_800BCFA9)) + 0))) * 0x134;
+      temp_a0 = (*((u8 *) (((char *) (&D_800BCFA9)) + 0))) * 0x134;
       var_v1 = var_v1 & 0xFF;
-      if (((*((u8 *) (((s8 *) (&D_800BC807)) + temp_s1))) != 4) && ((*((u8 *) (((s8 *) (&D_800BC804)) + temp_s1))) != 0))
+      if (((*((u8 *) (((s8 *) (&D_800BC807)) + temp_a0))) != 4) && ((*((u8 *) (((s8 *) (&D_800BC804)) + temp_a0))) != 0))
       {
         var_v1 = var_v1 & 0xFF;
         if (func_800366F0() >= 8)

@@ -33,10 +33,10 @@ extern u8 D_800941A4;
 extern s32 D_800958D0;
 extern s32 D_800AD1A8;
 extern s32 D_800AD208;
-extern s32 D_800B27D4;
+extern u8 D_800B27D4;
 extern s32 D_800B27E0;
 extern s32 D_800B2800;
-extern s32 D_800B2814;
+extern u8 D_800B2814;
 extern u16 D_800B2816;
 extern u16 D_800B281A;
 extern u16 D_800B281E;
@@ -51,21 +51,22 @@ extern s32 D_802081A8;
 int abs(int);
 typedef struct { f32 x, y, z; } F32x3;
 void func_8003F7CC(void *arg0) {
-    s32 sp6C;
-  int late_zero;
+    int late_zero;
     char sp10[0x20];
     u16 sp30[3];
     u16 sp38[3];
     u16 sp40[3];
     s32 sp48[4];
     s32 sp58[4];
-    u16 sp68;
+    u16 sp68[3];
     char sp70[0x10];
     s32 sp80[2];
+    volatile s32 sp88[4];
     s32 sp9C;
     s32 spA4;
     s32 spAC;
     u16 *spB4;
+    volatile s32 spB8[2];
     f32 var_fv0;
     s16 temp_v1;
     s16 temp_v1_2;
@@ -115,14 +116,14 @@ s32 __repair_phase_temp_a0_2;
     sp58[0] = 0;
     sp58[1] = 0;
     sp58[2] = 0;
-    func_800E3E90(arg0, &sp68);
+    func_800E3E90(arg0, sp68);
     sp30[0] = 0;
     sp30[1] = 0;
-    sp30[2] = -(s16) sp6C;
+    sp30[2] = -sp68[2];
     func_8004AAC0(sp30, &D_800B27E0);
-    sp30[0] = -(s16) sp68;
+    sp30[0] = -sp68[0];
     func_8004AAC0(sp30, sp10);
-    func_8004AAC0(&sp68, &D_800B2800);
+    func_8004AAC0(sp68, &D_800B2800);
     func_8004AD28(&D_800B2800, sp70);
     if (D_800941A4 != 0) {
         D_800B28A8 = 0.0f;
@@ -135,17 +136,8 @@ s32 __repair_phase_temp_a0_2;
         D_800B28A8 = var_fv0;
     }
     D_800B2858 = (s32) D_800B28A8;
-    if (D_800AD1A8 != -1) {
+    if ((D_800AD1A8 != -1) || ((*(u8 *)((s8 *)arg0 + 0x66)) != 0) || (D_800941A4 != 0)) {
         sp48[0] = 0;
-        goto block_66;
-    }
-    if ((*(u8 *)((s8 *)arg0 + 0x66)) != 0) {
-        sp48[0] = 0;
-        goto block_66;
-    }
-    if (D_800941A4 != 0) {
-        sp48[0] = 0;
-block_66:
         sp48[1] = 0;
         sp48[2] = 0;
         goto block_67;

@@ -1,6 +1,6 @@
 s32 func_800E7FD4();
 s32 func_800E80A8();
-s32 func_800E8354();
+s32 updateHudAnimation();
 s32 func_8022730C_code_80222D60();
 extern char D_20974B8[];
 extern char D_209D800[];
@@ -65,9 +65,9 @@ void func_802273C8_code_80222D60(s32 arg0)
     i = 0;
     do
     {
-      func_800E8354((((((i & 0xFF) * 2) + (i & 0xFF)) * 8) - (i & 0xFF)) * 128 + D_801260F8);
+      updateHudAnimation((((((i & 0xFF) * 2) + (i & 0xFF)) * 8) - (i & 0xFF)) * 128 + D_801260F8);
       i++;
-      func_800E8354(D_8012BCF8);
+      updateHudAnimation(D_8012BCF8);
     } while ((i & 0xFF) != 8);
   }
 }
