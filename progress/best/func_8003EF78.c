@@ -75,9 +75,10 @@ void func_8003EF78(void *arg0) {
             }
         } else if ((s16) temp_a0 != (s16) var_s2) {
             if ((s16) temp_a0 < (s16) var_s2) {
-                temp_a0_2 = (s16) var_s2 - (s16) temp_a0;
-                if (((s32) D_800B31B0 / 2) < temp_a0_2) {
-                    if (temp_a0_2 < (D_800B31B0 - 0xA)) {
+                s32 temp_a0_2_a1;
+                temp_a0_2_a1 = (s16) var_s2 - (s16) temp_a0;
+                if (((s32) D_800B31B0 / 2) < temp_a0_2_a1) {
+                    if (temp_a0_2_a1 < (D_800B31B0 - 0xA)) {
                         var_s2 = 0x7FFF;
                     } else {
                         M2C_FIELD(arg0, s16 *, 0x13C) = func_8003EF0C((s32) (s16) var_s2);

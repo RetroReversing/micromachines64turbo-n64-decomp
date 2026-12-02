@@ -45,11 +45,11 @@ s32 func_800EC308();
 s32 func_800EC3C4();
 s32 func_800EE494();
 s32 updateRaceHud();
-s32 func_800F02F4();
+s32 initializeVehicleSelectionScreen();
 s32 func_800F0810();
 s32 func_800F143C();
 s32 func_800F211C();
-s32 func_800F28C4();
+s32 initializeRaceHudPlayers();
 s32 func_800F30A8();
 s32 buildScreenTextureDisplayList();
 s32 func_800FEE54_code_800F784C();
@@ -291,7 +291,7 @@ case 22: goto switch_1_22;
                     }
                     goto block_64;
                 case 9:                             /* switch 1 */
-                    func_800F02F4();
+                    initializeVehicleSelectionScreen();
                     goto block_64;
                 }
             } else {
@@ -462,7 +462,7 @@ switch_1_17:
                             var_a0_6 = var_s0_5 << 7;
                         } while (var_s0_5 < D_80093274);
                     }
-                    func_800F28C4();
+                    initializeRaceHudPlayers();
                     func_80041D78();
                     func_8003A194();
                     func_80043E4C();

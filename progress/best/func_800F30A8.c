@@ -19,7 +19,7 @@ s32 func_800EB974();
 s32 func_800EC308();
 s32 func_800F207C();
 s32 func_800F211C();
-s32 func_800F28C4();
+s32 initializeRaceHudPlayers();
 s32 func_800F2F94();
 s32 func_800F2F9C();
 s32 func_800FEEAC_code_800F784C();
@@ -140,7 +140,7 @@ char *__repair_phase___base_D_80108178;
     *((s16 *) (((char *) D_80108220) + 0x898)) = 0;
     func_800572EC(D_80108220 + 0x88C, 3, 0xF, 0, 0, 0x140, 1);
     func_800572EC(D_80108220 + 0x88D, 3, 0xF, 0, 0, 0x140, 1);
-    func_800F28C4();
+    initializeRaceHudPlayers();
   }
   else
   {
@@ -156,7 +156,7 @@ char *__repair_phase___base_D_80108178;
       {
         func_800572EC(D_80108220 + 0x88C, 2, 0xF, 0, 0x140, 0, 1);
         func_800E6C9C(5, 3);
-        func_800F28C4();
+        initializeRaceHudPlayers();
         func_800F2F94();
         func_800EC308();
       }
@@ -256,7 +256,7 @@ char *__repair_phase___base_D_80108178;
             func_800572EC(D_80108220 + 0x88C, 3, 0xF, 0, 0, 0x140, 1);
             func_800572EC(D_80108220 + 0x88D, 3, 0xF, 0, 0, 0x140, 1);
           }
-          func_800F28C4();
+          initializeRaceHudPlayers();
           func_800FEEAC_code_800F784C();
         }
         *((s16 *) (((char *) D_80108220) + 0x898)) = 0;
