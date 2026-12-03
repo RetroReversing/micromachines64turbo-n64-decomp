@@ -69,7 +69,7 @@ void func_80067540(void *arg0) {
     f32 temp_fs2;
     s16 var_a0;
     s16 var_v0;
-    s16 var_v0_2;
+    s32 var_v0_2;
     s32 temp_a1;
     s32 temp_fv0;
     s32 temp_fv0_2;
