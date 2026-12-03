@@ -1,77 +1,87 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+/* Partial candidate from function #356482286230 in project #83; rechecked locally. */
+/* adapted from similar verified C in __rmonReadMem in AIDYN_CHRONICLES (matched), with its names changed by decompdecomp */
+/* identical to __rmonReadMem in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
+typedef s32 TVid;
+typedef struct KKHeader {
+    s32 length;
+    u8 code;
+    u8 type;
+    s16 error;
+    u8 rev;
+    u8 method;
+    s16 notused2;
+} KKHeader;
+typedef struct KKObjectRequest {
+    KKHeader header;
+    TVid object;
+} KKObjectRequest;
+typedef struct KKSetBkptRequest {
+    KKHeader header;
+    TVid object;
+    u32* addr;
+    u32 nbytes;
+} KKSetBkptRequest;
+typedef struct KKBkptEvent {
+    KKHeader header;
+    TVid object;
+    s32 bp;
+    u32 instruction;
+} KKBkptEvent;
+typedef struct BreakInfo {
+    u32* breakAddress;
+    u32 oldInstruction;
+} BreakInfo;
+typedef struct KKReadRequest {
+    KKHeader header;
+    TVid object;
+    u32 addr;
+    u32 nbytes;
+} KKReadRequest;
+typedef struct KKBufferEvent {
+    KKHeader header;
+    TVid object;
+    u8 buffer[1];
+} KKBufferEvent;
+extern char D_800C73E0[];
+extern u32 func_800850F0(u32);
+extern s32 __osRdbSend(u8*, u32, u32);
+extern void __rmonSendHeader(KKHeader*, s32, s32);
+extern void func_80083260(char*, u32);
 
-s32 __osRdbSend(void *, s32, M2C_UNK);              /* extern */
-M2C_UNK __rmonSendHeader(s32 *, M2C_UNK, M2C_UNK);     /* extern */
-M2C_UNK __rmonSendData(u32, u32);                    /* extern */
-s32 osVirtualToPhysical(void);               /* extern */
-extern s32 D_800C73E0;
-extern u8 D_800C73E4;
-extern s16 D_800C73E6;
-extern s32 D_800C73EC;
-
-s32 __rmonReadMem(void *arg0) {
-  int __repair_entry_temp;
-    s32 sp10;
-    s32 var_s0;
-    s32 var_v0;
-    u32 temp_a0;
-    u32 temp_a1;
-    u32 temp_s4;
-    int temp;
-
-    do { D_800C73E4 = M2C_FIELD(arg0, u8 *, 4); } while (0);
-    D_800C73E6 = 0;
-    do { do { do { D_800C73EC = M2C_FIELD(arg0, s32 *, 0xC); } while (0); } while (0); } while (0);
-    do { do { do { temp_a0 = M2C_FIELD(arg0, u32 *, 0x10); } while (0); } while (0); } while (0);
-    var_v0 = -5;
-    if (temp_a0 != -1U) {
-        do { do { do { temp_a1 = M2C_FIELD(arg0, u32 *, 0x14); } while (0); } while (0); } while (0);
-        if (temp_a1 >= 0x401U) {
-            return -8;
-        }
-        if (M2C_FIELD(arg0, s8 *, 9) == 1) {
-            if ((temp_a0 <= 0x04000FFFU) || ((u32) (temp_a0 + temp_a1) > 0x04001FFFU)) {
-                if (temp_a0 > 0x03FFFFFFU) {
-                    if ((u32) (temp_a0 + temp_a1) > 0x04000FFFU) {
-                        return -5;
-                    }
-                    goto block_11;
-                }
-                goto block_10;
-            }
-            goto block_11;
-        }
-        if (osVirtualToPhysical() == -1) {
-block_10:
+/* Handles an RMON read-memory request: validates the address range, then sends the reply header and the requested bytes back to the debugger. */ s32 __rmonReadMem(KKReadRequest* request) {
+    KKBufferEvent* replyEvent = (KKBufferEvent*)D_800C73E0;
+    char* srcData;
+    s32 sentBytes;
+    s32 lengthField;
+    u8* lengthPtr;
+    replyEvent->header.code = request->header.code;
+    replyEvent->object = request->object;
+    replyEvent->header.error = 0;
+    if (request->addr == -1) {
+        return -5;
+    }
+    if (request->nbytes > 0x400) {
+        return -8;
+    }
+    if (request->header.method == 1) {
+        if (!((request->addr > 0x4000FFF && request->addr + request->nbytes <= 0x4001FFF) ||
+              (request->addr > 0x3FFFFFF && request->addr + request->nbytes <= 0x4000FFF))) {
             return -5;
         }
-block_11:
-        temp_s4 = M2C_FIELD(arg0, u32 *, 0x10);
-        do { do { do { D_800C73E0 = M2C_FIELD(arg0, u32 *, 0x14) + 0x10; } while (0); } while (0); } while (0);
-        do { var_s0 = 0; } while (0);
-        sp10 = M2C_FIELD(arg0, u32 *, 0x14) + 0x10;
-        do {
-            __repair_entry_temp = temp;
-            do { do { do {  temp = 4 - var_s0;  } while (0); } while (0); } while (0);
-            do { var_s0 += __osRdbSend(&sp10 + var_s0, __repair_entry_temp, 8); } while (0);
-        } while (var_s0 < 4);
-        __rmonSendHeader(&D_800C73E0, 0x10, 1);
-        do { do { do { __rmonSendData(temp_s4, M2C_FIELD(arg0, u32 *, 0x14)); } while (0); } while (0); } while (0);
-        var_v0 = 0;
-        /* Duplicate return node #14. Try simplifying control flow for better match */
-        return var_v0;
+    } else {
+        if (func_800850F0(request->addr) == -1) {
+            return -5;
+        }
     }
-    return var_v0;
+    srcData = (char*)request->addr;
+    lengthPtr = (u8*)&lengthField;
+    replyEvent->header.length = request->nbytes + 0x10;
+    lengthField = request->nbytes + 0x10;
+    sentBytes = 0;
+    do {
+        sentBytes += __osRdbSend(lengthPtr + sentBytes, 4 - sentBytes, 8);
+    } while (sentBytes < 4);
+    __rmonSendHeader(&replyEvent->header, 0x10, 1);
+    func_80083260(srcData, request->nbytes);
+    return 0;
 }

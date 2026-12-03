@@ -1,69 +1,58 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+/* Partial candidate from function #863288427182 in project #201; rechecked locally. */
+/* adapted from similar verified C in func_8005A4D0 in GEX: ENTER THE GECKO (matched), with its names changed by decompdecomp */
+/* identical to func_8001CA10 in Forsaken (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osPfsFreeBlocks in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osPfsFreeBlocks in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osPfsFreeBlocks in CARMAGEDDON64 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_80078170 in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osPiStartDma in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osPfsFreeBlocks in A Bug's Life (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osPfsFreeBlocks in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osPfsFreeBlocks in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to func_8000A900 in Resident Evil II (local match library) (matched), with its names changed by decompdecomp */
+s32 __osCheckId(void *arg0);
+s32 __osPfsRWInode(void *arg0, u16 *arg1, s32 arg2, s32 arg3);
+typedef struct {
+    u32 unk0;
+    u8 pad[0x5C];
+    s32 unk60;
+    u8 unk64;
+} S0A900;
 
-s32 __osCheckId();
-s32 __osPfsRWInode(void *, u16 (*)[], s32, s32); /* extern */
+s32 __osCheckId(void *arg0);
+s32 __osPfsRWInode(void *arg0, u16 *arg1, s32 arg2, s32 arg3);
 
-s32 osPfsFreeBlocks(void *arg0, s32 *arg1) {
-    s32 sp10[16];
-    s32 temp_s0;
-    s32 var_a0;
-    s32 var_s1;
-    s32 var_s3;
-    s32 var_v0;
-    s32 var_v0_2;
-    char *var_v1;
+s32 osPfsFreeBlocks(S0A900 *arg0, s32 *arg1) {
+    u16 buf[128];
+    u32 i;
+    s32 j;
+    s32 start;
+    u32 k;
+    u32 count;
+    s32 r;
 
-    var_s3 = 0;
-    if (!(M2C_FIELD(arg0, s32 *, 0) & 1)) {
+    count = 0;
+    if ((arg0->unk0 & 1) == 0) {
         return 5;
     }
-    { var_v0 = __osCheckId(arg0); }
-    if (var_v0 == 0) {
-        { var_s1 = 0; }
-        if ((u8) M2C_FIELD(arg0, u8 *, 0x64) > 0U) {
-for (;;)
-{
-            temp_s0 = var_s1 & 0xFF;
-            var_v0 = __osPfsRWInode(arg0, (u16 (*)[]) &sp10[0], 0, temp_s0);
-            if (var_v0 == 0) {
-                var_v0_2 = 1;
-                if (temp_s0 == 0) {
-                    { { { var_v0_2 = M2C_FIELD(arg0, s32 *, 0x60); } } }
-                }
-                var_a0 = var_v0_2;
-                if (var_a0 < 0x80) {
-                    var_v1 = &(&sp10[0])[var_a0];
-                    do {
-                        var_a0 += 1;
-                        var_s3 += *(u16 *)var_v1 == 3;
-                        var_v1 += 2;
-                    } while (var_a0 < 0x80);
-                }
-                var_s1 += 1;
-                if ((u32) (var_s1 & 0xFF) >= (u8) M2C_FIELD(arg0, u8 *, 0x64)) {
-                    goto block_12;
-                }
-                continue;
-            }
-break;
-}
-        } else {
-block_12:
-            *arg1 = var_s3 << 8;
-            var_v0 = 0;
-        }
+    if (__osCheckId(arg0) == 2) {
+        return 2;
     }
-    return var_v0;
+    i = 0;
+    if (count < arg0->unk64) {
+        do {
+            k = i & 0xFF;
+            r = __osPfsRWInode(arg0, buf, 0, k);
+            if (r != 0) {
+                return r;
+            }
+            start = k ? 1 : arg0->unk60;
+            for (j = start; j < 0x80; j++) {
+                count += (buf[j] == 3);
+            }
+            i++;
+        } while ((i & 0xFF) < arg0->unk64);
+    }
+    *arg1 = count << 8;
+    return 0;
 }

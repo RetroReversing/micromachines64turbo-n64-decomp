@@ -1,3 +1,4 @@
+/* Partial candidate from function #408021895737 in project #95; rechecked locally. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -12,19 +13,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 __rmonSendReply(s32 *, s32, s32); /* extern */
+M2C_UNK __rmonSendReply(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 
 s32 __rmonSetFault(void *arg0) {
-    s32 sp10;
+    M2C_UNK sp10;
     u8 sp14;
     s16 sp16;
     s32 sp1C;
-    s32 *temp;
 
     sp16 = 0;
-    sp14 = (*(volatile u8 *)((s8 *)arg0 + 4));
-    temp = (volatile s32 *)((s8 *)arg0 + 0xC);
-    sp1C = (*temp);
+    sp14 = M2C_FIELD(arg0, u8 *, 4);
+    sp1C = M2C_FIELD(arg0, s32 *, 0xC);
     __rmonSendReply(&sp10, 0x10, 1);
     return 0;
 }

@@ -1,0 +1,69 @@
+#include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
+#line 1 "func.c"
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+extern u16 D_800B84B6;
+extern u16 D_800B84E4;
+extern s32 D_800B84F8;
+extern s32 D_800B84FC;
+extern s16 D_800B852A;
+extern s16 D_800B852C;
+extern s16 D_800B8534;
+extern s16 D_800B8538;
+extern s16 D_800B8542;
+extern s16 D_800B8544;
+
+void func_8004F9A0(void *arg0) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+    s32 temp_v0_4;
+    s32 temp_v0_5;
+    s32 temp_v0_6;
+    s32 temp_v0_7;
+    s32 temp_v0_3;
+    s32 *temp;
+    int temp2;
+
+    temp = (s32 *)((s8 *)&D_800B84F8 + 0);
+    temp2 = ((*(u8 *)((s8 *)arg0 + 0)) << 7) + D_800B852A;
+    temp_v0 = temp2;
+    (*temp) = temp_v0;
+    D_800B8542 = (s16) temp_v0;
+    temp_v0_2 = ((*(u8 *)((s8 *)arg0 + 2)) << 7) + D_800B852A;
+    (*(s32 *)((s8 *)&D_800B84F8 + 8)) = temp_v0_2;
+    D_800B8534 = (s16) temp_v0_2;
+    temp_v0_3 = (*(u8 *)((s8 *)arg0 + 4));
+    D_800B84E4 = (u16) temp_v0_3;
+    if (temp_v0_3 & 0x20) {
+        temp_v0_4 = ((*(u8 *)((s8 *)arg0 + 3)) << 7) + D_800B852C;
+        (*(s32 *)((s8 *)&D_800B84F8 + 4)) = temp_v0_4;
+        D_800B8538 = (s16) temp_v0_4;
+        temp_v0_5 = ((*(u8 *)((s8 *)arg0 + 1)) << 7) + D_800B852C;
+        { (*(s32 *)((s8 *)&D_800B84F8 + 0xC)) = temp_v0_5; }
+        { { { D_800B8544 = (s16) temp_v0_5; } } }
+    } else {
+        s32 *temp_a1;
+        temp_a1 = (s32 *)((s8 *)&D_800B84FC + 0);
+        temp_v0_6 = ((*(u8 *)((s8 *)arg0 + 1)) << 7) + D_800B852C;
+        (*temp_a1) = temp_v0_6;
+        D_800B8544 = (s16) temp_v0_6;
+        temp_v0_7 = ((*(u8 *)((s8 *)arg0 + 3)) << 7) + D_800B852C;
+        (*(s32 *)((s8 *)temp_a1 + 8)) = temp_v0_7;
+        D_800B8538 = (s16) temp_v0_7;
+    }
+    D_800B84B6 = (*(u16 *)((s8 *)arg0 + 6));
+    D_800B84E4 &= 0xC0;
+}
+

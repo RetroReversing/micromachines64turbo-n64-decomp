@@ -1,0 +1,46 @@
+#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
+#line 1 "func.c"
+typedef struct {
+    char pad0[4];
+    s32 *field4;
+    char pad8[0x20];
+    s32 *field28;
+} FxRec;
+
+typedef struct {
+    char pad0[0x20];
+    s32 *field20;
+} ParamRec;
+
+s32 alHeapDBAlloc(s32, s32, s32, s32, s32);
+void func_8008E590(void *, s32, s32, s32);
+s32 func_80090304(s32);
+s32 func_800907D4(void);
+s32 func_80090890(void);
+extern s32 D_800CCFB0;
+extern s32 D_800CCFB4;
+extern s32 D_800CCFB8;
+extern s32 D_800CCFBC;
+extern s32 D_800CCFC0;
+extern s32 D_800CCFC4;
+extern s32 alFxPull;
+extern s32 func_8008ED44;
+extern s32 alFxParamHdl;
+
+void func_8009017C(FxRec *arg0, ParamRec *arg1, s32 arg2)
+{
+    FxRec *sp18;
+
+    sp18 = arg0;
+    func_8008E590(sp18, 0, (s32)&func_8008ED44, 5);
+    sp18->field4 = &alFxPull;
+    arg0->field28 = &alFxParamHdl;
+    D_800CCFB0 = alHeapDBAlloc(0, 0, arg2, func_800907D4(), 0x28);
+    D_800CCFB4 = alHeapDBAlloc(0, 0, arg2, func_80090890(), 2);
+    D_800CCFB8 = alHeapDBAlloc(0, 0, arg2, 1, 0x34);
+    D_800CCFBC = alHeapDBAlloc(0, 0, arg2, 1, 0x20);
+    D_800CCFC0 = alHeapDBAlloc(0, 0, arg2, 1, 0x30);
+    D_800CCFC4 = alHeapDBAlloc(0, 0, arg2, 1, 8);
+    func_80090304(arg1->field20);
+}
+

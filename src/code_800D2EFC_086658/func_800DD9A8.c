@@ -1,0 +1,111 @@
+#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
+#line 1 "func.c"
+s32 osVirtualToPhysical();
+extern struct
+{
+  void *block;
+} D_800AD1E4;
+extern void *D_800AD200;
+extern char D_8011745E[];
+typedef struct
+{
+  u16 f0;
+  u8 pad[6];
+} Slot_8011ACC2;
+extern Slot_8011ACC2 D_8011ACC2[];
+extern char D_8011ACC7[];
+typedef struct
+{
+  u16 m0;
+  char pad2[0xD];
+  u8 mF;
+  char pad10[0x14];
+} IndexedRow;
+extern IndexedRow D_8011745A[];
+inline static void *inline_fn(void *arg0)
+{
+  return arg0;
+}
+
+void func_800DD9A8(s32 arg0)
+{
+  s32 temp_a0_2;
+  s32 temp_a1;
+  s32 temp_s0;
+  s32 temp_s0_2;
+  s32 temp_s3;
+  s32 var_a2;
+  s32 __repair_phase_var_a2_2;
+  u16 var_a3;
+  u32 temp_s1;
+  u8 temp_s4;
+  void *temp_a0;
+  void *temp_a1_2;
+  void *temp_a4;
+  void *temp_s2;
+  void *temp_v0;
+  void *temp_v1;
+  temp_s4 = *(D_8011ACC7 + ((arg0 & 0xFF) * 8));
+  temp_s1 = temp_s4 & 0xFF;
+  if (temp_s1 >= 2U)
+  {
+    temp_s2 = *((s32 **) (((char *) D_800AD200) + 0x1130C));
+    *((s32 **) (((char *) D_800AD200) + 0x1130C)) = (void *) inline_fn((temp_s1 * 0x10) + temp_s2);
+    temp_s0 = osVirtualToPhysical(temp_s2);
+    temp_s0_2 = (temp_s0 - osVirtualToPhysical(D_800AD200)) + 0x01000000;
+    var_a3 = D_8011ACC2[arg0 & 0xFF].f0;
+    var_a2 = 0;
+    if (temp_s1 != 0)
+    {
+      do
+      {
+        temp_a1 = (s16) var_a3 * 0x24;
+        temp_a0 = temp_a1 + D_8011745E;
+        __repair_phase_var_a2_2 = var_a2 & 0xFF;
+        temp_v1 = (void *) ((__repair_phase_var_a2_2 * 0x10) + ((s32) temp_s2));
+        *((u16 *) (((char *) temp_v1) + 0)) = (u16) (*((u16 *) (((char *) temp_a0) + 0)));
+        *((u16 *) (((char *) temp_v1) + 2)) = (u16) (*((u16 *) (((char *) temp_a0) + 2)));
+        *((s16 *) (((char *) temp_v1) + 4)) = (s16) ((*((u16 *) (((char *) temp_a0) + 4))) - 5);
+        *((s16 *) (((char *) temp_v1) + 6)) = 0;
+        *((s16 *) (((char *) temp_v1) + 8)) = 0;
+        *((s16 *) (((char *) temp_v1) + 0xA)) = 0;
+        *((u8 *) (((char *) temp_v1) + 0xC)) = (u8) (*((u8 *) (((char *) temp_a0) + 6)));
+        *((u8 *) (((char *) temp_v1) + 0xD)) = (u8) (*((u8 *) (((char *) temp_a0) + 7)));
+        *((u8 *) (((char *) temp_v1) + 0xE)) = (u8) (*((u8 *) (((char *) temp_a0) + 8)));
+        *((u8 *) (((char *) temp_v1) + 0xF)) = (u8) (*((u8 *) (((char *) temp_a0) + 9)));
+        var_a3 = D_8011745A[(s16) var_a3].m0;
+        var_a2 += 1;
+      }
+      while (((u32) (var_a2 & 0xFF)) < ((u32) (temp_s4 & 0xFF)));
+    }
+    temp_a1_2 = D_800AD1E4.block;
+    D_800AD1E4.block = temp_a1_2 + 8;
+    temp_a0_2 = temp_s4 & 0xFF;
+    *((s32 *) (((char *) temp_a1_2) + 0)) = (s32) ((((temp_a0_2 << 0xA) | ((temp_a0_2 * 0x10) - 1)) & 0xFFFF) | 0x04000000);
+    *((s32 *) (((char *) temp_a1_2) + 4)) = temp_s0_2;
+    var_a2 = 0;
+    var_a3 = D_8011ACC2[arg0 & 0xFF].f0;
+    if ((temp_a0_2 - 1) > 0)
+    {
+      do
+      {
+        temp_v0 = D_800AD1E4.block;
+        D_800AD1E4.block = temp_v0 + 8;
+        temp_a4 = temp_v0;
+        *((s32 *) (((char *) temp_a4) + 0)) = 0xB5000000;
+        if ((var_a2 & 0xFF) == 0)
+        {
+          *((s32 *) (((char *) temp_a4) + 4)) = (s32) (D_8011745A[(s16) var_a3].mF | 0x200);
+        }
+        else
+        {
+          *((s32 *) (((char *) temp_a4) + 4)) = (s32) (((((((var_a2 & 0xFF) + 1) * 2) & 0xFF) << 0x10) | (((var_a2 & 0xFF) << 9) & 0xFE00)) | D_8011745A[(s16) var_a3].mF);
+        }
+        var_a3 = D_8011745A[(s16) var_a3].m0;
+        var_a2 += 1;
+      }
+      while ((var_a2 & 0xFF) < ((temp_s4 & 0xFF) - 1));
+    }
+  }
+}
+

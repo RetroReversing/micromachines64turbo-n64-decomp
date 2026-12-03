@@ -1,73 +1,96 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
+/* Partial candidate from function #356482286272 in project #83; rechecked locally. */
+/* adapted from similar verified C in func_8010F8B0 in HARVESTMOON64 (matched), with its names changed by decompdecomp */
+/* identical to rmonSetBreakpoint in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
+typedef s32 TVid;
+typedef struct KKHeader {
+    s32 length;
+    u8 code;
+    u8 type;
+    s16 error;
+    u8 rev;
+    u8 method;
+    s16 notused2;
+} KKHeader;
+typedef struct KKObjectRequest {
+    KKHeader header;
+    TVid object;
+} KKObjectRequest;
+typedef struct KKSetBkptRequest {
+    KKHeader header;
+    TVid object;
+    u32* addr;
+    u32 nbytes;
+} KKSetBkptRequest;
+typedef struct KKBkptEvent {
+    KKHeader header;
+    TVid object;
+    s32 bp;
+    u32 instruction;
+} KKBkptEvent;
+typedef struct BreakInfo {
+    u32* breakAddress;
+    u32 oldInstruction;
+} BreakInfo;
+extern void __rmonSendReply(KKHeader*, s32, s32);
+extern BreakInfo D_800C72C0[];
+extern BreakInfo D_800C7348[];
+extern u32 __rmonReadWordAt(u32*);
+extern void __rmonWriteWordTo(u32*, u32);
+extern void osWritebackDCache(void*, s32);
+extern void osInvalICache(void*, s32);
 
-s32 __rmonReadWordAt(s32 *);                /* extern */
-M2C_UNK __rmonWriteWordTo(s32 *, s32);              /* extern */
-M2C_UNK __rmonSendReply(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK osInvalICache(s32 *, M2C_UNK);              /* extern */
-M2C_UNK osWritebackDCache(s32 *, M2C_UNK);          /* extern */
-extern M2C_UNK D_800C72C0;
-extern M2C_UNK D_800C7348;
+/* Handles a remote-debugger request to set a software breakpoint at request->addr.
+ * Uses a free slot in the break table (method 1 selects the safe table, which
+ * writes through __rmonWriteWordTo), patches the instruction with a BREAK code
+ * encoding the slot index, and replies with the slot number and saved instruction. */
+s32 __rmonSetBreak(KKHeader* header) {
+    register KKSetBkptRequest* request = (KKSetBkptRequest*)header;
+    register BreakInfo* breakBase;
+    register BreakInfo* whichBreak;
+    register BreakInfo* lastBreak;
+    KKBkptEvent event;
 
-s32 __rmonSetBreak(void *arg0) {
-    M2C_UNK sp10;
-    u8 sp14;
-    s16 sp16;
-    s32 sp1C[3];
-    M2C_UNK *var_s2;
-    s32 **var_s0;
-    s32 *temp_v1;
-    s32 var_v0;
-    void *temp_a0;
-
-    var_s2 = &D_800C72C0;
-    if (M2C_FIELD(arg0, s8 *, 9) == 1) {
-        var_s2 = &D_800C7348;
+    if (header->method == 1) {
+        breakBase = D_800C7348;
+        whichBreak = &D_800C7348[1];
+        lastBreak = &D_800C7348[16];
+    } else {
+        breakBase = D_800C72C0;
+        whichBreak = &D_800C72C0[1];
+        lastBreak = &D_800C72C0[16];
     }
-    var_s0 = (s8 *) var_s2 + 8;
-    temp_a0 = (s8 *) var_s2 + 0x80;
-    if ((u32) var_s0 < (u32) temp_a0) {
-loop_3:
-        temp_v1 = *var_s0;
-        if ((temp_v1 != 0) && (temp_v1 != M2C_FIELD(arg0, s32 **, 0x10))) {
-            var_s0 += 8;
-            if ((u32) var_s0 < (u32) temp_a0) {
-                goto loop_3;
-            }
+
+    for (; whichBreak < lastBreak; whichBreak++) {
+        if (whichBreak->breakAddress == NULL) {
+            break;
+        }
+        if (whichBreak->breakAddress == request->addr) {
+            break;
         }
     }
-    var_v0 = -0xA;
-    if (var_s0 != temp_a0) {
-        if (M2C_FIELD(var_s0, s32 **, 0) == NULL) {
-            if (M2C_FIELD(arg0, s8 *, 9) == 1) {
-                M2C_FIELD(var_s0, s32 *, 4) = __rmonReadWordAt(M2C_FIELD(arg0, s32 **, 0x10));
-                __rmonWriteWordTo(M2C_FIELD(arg0, s32 **, 0x10), (((((s32) ((s32)var_s0 - (s32)var_s2) >> 3) + 0x10) & 0xFFFFF) << 6) | 0xD);
-            } else {
-                M2C_FIELD(var_s0, s32 *, 4) = (s32) *M2C_FIELD(arg0, s32 **, 0x10);
-                *M2C_FIELD(arg0, s32 **, 0x10) = (((((s32) ((s32)var_s0 - (s32)var_s2) >> 3) + 0x10) & 0xFFFFF) << 6) | 0xD;
-                osWritebackDCache(M2C_FIELD(arg0, s32 **, 0x10), 4);
-                osInvalICache(M2C_FIELD(arg0, s32 **, 0x10), 4);
-            }
-            M2C_FIELD(var_s0, s32 **, 0) = M2C_FIELD(arg0, s32 **, 0x10);
-        }
-        sp16 = 0;
-        sp14 = M2C_FIELD(arg0, u8 *, 4);
-        sp1C[1] = (s32) ((s32)var_s0 - (s32)var_s2) >> 3;
-        sp1C[0] = M2C_FIELD(arg0, s32 *, 0xC);
-        sp1C[2] = M2C_FIELD(var_s0, s32 *, 4);
-        __rmonSendReply(&sp10, 0x18, 1);
-        var_v0 = 0;
+
+    if (whichBreak == lastBreak) {
+        return -10;
     }
-    return var_v0;
+
+    if (whichBreak->breakAddress == NULL) {
+        if (header->method == 1) {
+            whichBreak->oldInstruction = __rmonReadWordAt(request->addr);
+            __rmonWriteWordTo(request->addr, ((((whichBreak - breakBase) + 16) & 0xFFFFF) << 6) | 0xD);
+        } else {
+            whichBreak->oldInstruction = *request->addr;
+            *request->addr = ((((whichBreak - breakBase) + 16) & 0xFFFFF) << 6) | 0xD;
+            osWritebackDCache(request->addr, 4);
+            osInvalICache(request->addr, 4);
+        }
+        whichBreak->breakAddress = request->addr;
+    }
+
+    event.header.code = request->header.code;
+    event.header.error = 0;
+    event.object = request->object;
+    event.bp = whichBreak - breakBase;
+    event.instruction = whichBreak->oldInstruction;
+    __rmonSendReply(&event.header, sizeof(event), 1);
+    return 0;
 }

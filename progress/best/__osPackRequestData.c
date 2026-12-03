@@ -1,59 +1,42 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-#ifndef M2C_DEFINES
-#define M2C_DEFINES
-typedef s32 M2C_UNK;
-typedef s8 M2C_UNK8;
-typedef s16 M2C_UNK16;
-typedef s32 M2C_UNK32;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-#define M2C_BITWISE(type, expr) ((type)(expr))
-#define M2C_ERROR(desc) (0)
-#define M2C_CARRY 0
-#define M2C_OVERFLOW(a) (0)
-#endif
-
+/* Partial candidate from function #180388627185 in project #42; rechecked locally. */
+/* adapted from similar verified C in __osPackRequestData in TWINE (matched), with its names changed by decompdecomp */
+/* identical to __osPackRequestData in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+extern char D_800FF6D0[];
 extern u8 D_800C68AC;
-extern s32 D_800C68EC;
 
-void __osPackRequestData(s8 arg0) {
-    s8 sp0;
-    s8 sp1;
-    s8 sp2;
-    s8 sp3;
-    s8 sp4;
-    s8 sp5;
-    s8 sp6;
-    s8 sp7;
-    char *var_a3;
-    char *var_v0;
-    s32 var_a2;
-    s32 var_a2_2;
+typedef struct {
+    u8 b[8];
+} Pkt;
 
-    var_a2 = 0xF;
-    var_v0 = &D_800C68EC;
+/* Clears the 15 slot words in the request buffer, then writes one 8-byte request
+ * packet (0xFF, 1, 3, cmd, 0xFF x4) for each controller and ends the list with 0xFE. */
+void __osPackRequestData(u8 cmd)
+{
+    Pkt packet;
+    s32 i;
+    s32 *slot;
+    Pkt *out;
+
+    i = 15;
+    slot = (s32 *) (D_800FF6D0 + 0x1288);
     do {
-        *(s32 *)var_v0 = 0;
-        var_a2 -= 1;
-        var_v0 -= 4;
-    } while (var_a2 >= 0);
-    var_a3 = &D_800C68EC - 0x3C;
-    var_a2_2 = 0;
-    D_800C68EC = 1;
-    sp1 = 1;
-    sp0 = 0xFF;
-    sp2 = 3;
-    sp3 = arg0;
-    sp4 = 0xFF;
-    sp5 = 0xFF;
-    sp6 = 0xFF;
-    sp7 = 0xFF;
-    if ((s32) D_800C68AC > 0) {
-        do {
-            M2C_FIELD(var_a3, s32 *, 0) = M2C_UNALIGNED32(sp0);
-            M2C_FIELD(var_a3, s32 *, 4) = M2C_UNALIGNED32(sp4);
-            var_a2_2 += 1;
-            var_a3 += 8;
-        } while (var_a2_2 < (s32) D_800C68AC);
+        *slot = 0;
+        i -= 1;
+        slot -= 1;
+    } while (i >= 0);
+    *(s32 *) (D_800FF6D0 + 0x128C) = 1;
+    out = (Pkt *) (D_800FF6D0 + 0x128C - 0x3C);
+    packet.b[0] = 0xFF;
+    packet.b[1] = 1;
+    packet.b[2] = 3;
+    packet.b[3] = cmd;
+    packet.b[4] = 0xFF;
+    packet.b[5] = 0xFF;
+    packet.b[6] = 0xFF;
+    packet.b[7] = 0xFF;
+    for (i = 0; i < D_800C68AC; i++) {
+        *out = packet;
+        out += 1;
     }
-    *(s32 *)var_a3 = 0xFE;
+    *(u8 *) out = 0xFE;
 }
