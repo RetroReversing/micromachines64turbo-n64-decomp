@@ -21,7 +21,7 @@ extern f32 m2c_fbits;
 s32 func_80037FE4();
 s32 func_8003B0B0();
 s32 func_8003B9DC();
-s32 func_8003BB50();
+s32 updateRaceObjectMotion();
 s32 func_8003BFA0();
 s32 func_8003C9B4();
 s32 func_8003C9E8();
@@ -86,7 +86,7 @@ void func_8003AB8C(void) {
                 if ((*(u8 *)((s8 *)temp_s1 + 0x12C)) == 0) {
                 func_8003B0B0(temp_s1);
                 func_8003B9DC(temp_s1);
-                func_8003BB50(temp_s1);
+                updateRaceObjectMotion(temp_s1);
                 func_8003BFA0(temp_s1, temp_s1 + 0xF4);
                 func_8003EF78(temp_s1);
                 func_8006EB18(temp_s1);

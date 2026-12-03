@@ -10,7 +10,7 @@ s32 func_80047418();
 s32 func_8005271C();
 s32 func_8005EA88();
 s32 func_800669B4();
-s32 func_800694C0();
+s32 updateHudMessages();
 s32 func_8006CA40();
 s32 func_800CEAB0();
 s32 func_800D4DD4();
@@ -59,7 +59,7 @@ char __repair_stack_padding[8];
         func_8006CA40();
     }
     func_800DC9C8();
-    func_800694C0();
+    updateHudMessages();
     func_80040AD0();
     D_800AD1A0 = 0;
 }
