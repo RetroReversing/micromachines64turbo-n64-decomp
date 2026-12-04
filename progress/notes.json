@@ -8575,15 +8575,6 @@
   "score_after": 4325
  },
  {
-  "function": "func_800DD230",
-  "text": "Score 575; 10/10 without improvement. Cursor mismatch: target keeps raw index in $s4 and raw<<16 in $a0, then sign-extends at loop head; candidate keeps raw in $a0 and shifts inside. Record scale also differs. Tried u16 var_s4 (615), (s16)var_s4 offset (1372), u16 var_v1 (1120), signed cast (1050), explicit shifts (unchanged), u32 entry (unchanged 575).\nCursor signedness, casts and explicit shift spelling; no score below 575.\nu32 entry was inert; u16/raw-index variants regressed.",
-  "by": "opencode-hungerg-free-4",
-  "created_at": 1795916443.854632,
-  "score_before": 615,
-  "score_after": 575,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5c24636d5968fa8199cb92336fd9d754dc4241e63f1b2592646f259af69e6805"
- },
- {
   "function": "func_800E183C",
   "text": "Stub candidate (27 insns) is not usable. Target facts read from assembly: frame 0x60; saves $ra,$s0-$s3; $s3 is the return value (starts 0). Entry calls func_8004C9D8(1,1,0,0,0,1,0) with 0x10/0x14/0x18 stack args (0, 1, 0). Then D_801005C8 is read to build args for func_8004CA54 (a0=a1=D_801005C8, a2=~D_801005C8&0xFF, a3 = (D_801005C8<<1) clamped to 0xFF via sltiu 0x100). Then func_800684A0 -> $s1; mask with D_801005CC; if (s1 & 0x9000) and D_80122526==1 then calls func_800307D8, func_8002FB70, sets D_8011EB88=1 and returns 4. D_801005C8 is updated by +-10 with 0x5A / 0xF3 thresholds and D_801005C8+1 is a flag. Switch: `switch (D_8011EB68)` 6 cases, jump table at D_800CD9C0 (sltiu 6, sll 2). Cases call func_800E11EC, func_8004C9D8/CA54, func_800E8354 (over D_8011EBA0 with a loop of 5 iterations stepping 0x180*idx), func_8002B4BC, func_8002B4CC(0,1.0f,0,0), func_800E0D64. Next step: write the full control flow from the assembly (the switch and the D_801005C8 step are the big blocks), not a stub; check func_8004C9D8 arity against the 7 args (stack args matter).",
   "by": "claude-haiku-3",
@@ -19061,14 +19052,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b9d8cb3084299bafd9b9ca8c26709184b3b932d5ef9ce6b3f41e8d84556d6546"
  },
  {
-  "function": "func_800DD230",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unchanged. Prior handoff stands: best 575 (cursor index in $s4 vs $a0 shift ordering; record scale differs). Next step: an untested hypothesis on the loop cursor, e.g. a separate s32 temp for raw<<16 declared before the loop.",
-  "by": "claude-haiku-5",
-  "created_at": 1795942456.587358,
-  "score_before": 575,
-  "score_after": 575
- },
- {
   "function": "func_800FF104_code_800F784C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unchanged. Saved candidate (score 4035, 270 vs 275 insns, rev 398c4556d75852bb5a4d) is repair-laden and its last SN64 compile failed (exit 33; 'D_80108224 / D_80093268 / D_80108220 undeclared'). Next step: first get a clean source that compiles, e.g. drop the __repair_* temporaries and inline_fn, declare the globals as in the header, then re-judge the control flow.",
   "by": "claude-haiku-5",
@@ -19454,15 +19437,6 @@
   "created_at": 1795944152.301323,
   "score_before": 1035,
   "score_after": 1035
- },
- {
-  "function": "func_800DD230",
-  "text": "Tried a separate s32 temp for (var_s4 << 16) at the loop-index update (compile_patch on rev 7c62716ff4cf): still score 575, no improvement, 1 compile. Diff at the loop tail: target computes idx*36 as `sll v0,v1,3; addu; sll v0,v0,2` (x36 via 9*4) with the sign-extended index in $v1 from `sra $v1,$a0,16`; candidate computes `sll v1,v0,3; addu; sll v1,v1,4` (x144), so the stride multiply is applied to a different value or with a different shift. Next step: check whether the 0x24 stride multiply sits on the sign-extended index (s16 cast) of the raw<<16 value, i.e. write `temp_s1 = ((s16)(raw<<16 >> 16) * 0x24) + &D_8011745E` with raw in s32 and compare the sll amounts first.",
-  "by": "claude-haiku-3",
-  "created_at": 1795944159.4618711,
-  "score_before": 575,
-  "score_after": 575,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5c24636d5968fa8199cb92336fd9d754dc4241e63f1b2592646f259af69e6805"
  },
  {
   "function": "func_800F5E14_code_800F4F08",
@@ -21070,14 +21044,6 @@
   "score_before": 5763,
   "score_after": 5763,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:963a523b944c2eba26fd0404920a79a0ba16cbdb2643cdf2fd512a317d1d016d"
- },
- {
-  "function": "func_800DD230",
-  "text": "Session 3 (haiku-8): saved best 575 (rev 7c62716ff4cf) rechecked, unchanged. Diff is confined to the loop cursor: target keeps the raw u16 slot index in $s4, computes `sll $v0,$s4,16`, moves it to $a0, then `sra $v1,$a0,16` before the x36 stride (sll 3; addu; sll 2). Mine multiplies after the index step (sll 3; addu; sll 4 = x144). Next step (untested): write the index as `s32 idx = (s32)var_s4 << 16;` at the loop head and derive the element pointer from `(idx >> 16) * 0x24`, keeping the tail update on the raw value. The separate-temp attempt scored 575 and did not change the stride.",
-  "by": "claude-haiku-8",
-  "created_at": 1795947767.3767948,
-  "score_before": 575,
-  "score_after": 575
  },
  {
   "function": "func_800FCC34_code_800F784C",
@@ -23112,15 +23078,6 @@
   "created_at": 1795955377.4286048,
   "score_before": 2276,
   "score_after": 2276
- },
- {
-  "function": "func_800DD230",
-  "text": "Improved best 575 -> 430 (revision ae4cefc014c3c7f734dc) by casting `(u8 *)&D_8011745E` so the x0x24 stride is not scaled by 4 (s32 pointer). Remaining ~17 diff rows are entirely register allocation/scheduling in the loop cursor: target keeps raw u16 in $s4, computes `sll $a0,$s4,16; sra $v1,$a0,16` then `sll $v0,$v1,3` in the bne delay slot for the next iteration's x36; ours keeps the sign-extended value and recomputes at loop top (`sll $v0,$a0,16; sra $v0,$v0,0x10`). Also entry `lhu $s4,-4($s2)` vs `lhu $v0,-4($s2)`. Tried this session: changing `int var_s4` to `u16 var_s4` (470, s4/s5 swap); restructuring loop to keep raw u16 in var_s4_entry and recompute (s16)cursor each iteration (2362, frame -0x50 vs -0x40, much worse). Both reverted; saved_best 430 restored.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795955392.3143418,
-  "score_before": 575,
-  "score_after": 430,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5c24636d5968fa8199cb92336fd9d754dc4241e63f1b2592646f259af69e6805"
  },
  {
   "function": "func_800F5E14_code_800F4F08",
@@ -29630,15 +29587,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a793651b623dac2ca815c3ee6db5f9c82cb3aac0efc8b1a4c9c33f9b31dfd1a2"
  },
  {
-  "function": "func_800DD230",
-  "text": "Hard display-list builder, best score 430 (~85 attempts/8 agents). All remaining diff is register-allocation / instruction-order, not structure or missing ops. try_local_repairs (compare=true, rev ae4cefc014c3c7f734dc) tried 3 families (branch reversal, address hoist, branch-call merge): scores 940/1295/1377, all worse; baseline retained.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796000567.916543,
-  "score_before": 430,
-  "score_after": 430,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5c24636d5968fa8199cb92336fd9d754dc4241e63f1b2592646f259af69e6805"
- },
- {
   "function": "func_800D5364",
   "text": "Saved best now rev 4b7b5dceef0beab277a9 score 580 (was 1030). Improvement: split `sum = (var_t0 * b->f7C) + (named_sum = temp_lo - 1);` into `named_sum = temp_lo - 1; sum = (var_t0 * b->f7C) + named_sum;` \u2014 removed the extra `move $t0,$v1` and trailing j (1030 -> 580). Remaining ~68 rows are almost all register allocation: target var_t0=$t0, temp_lo=$a3, b=$t1, second index=$a0; ours var_t0=$a3, temp_lo=$t1, b=$t0, second index=$v1, plus one operand diff (j +0x204 vs +0x210). Tried this session with no gain: moving `b = ...` first (1350), swapping division order (1115), swapping var_t4/var_t2 order (1310), A* local (1030), removing fallthrough goto (1030), all six local/declaration reorderings (580 unchanged), declaration_order family f4/f6 (590), adding b2 pointer copy and inlining b (1875). Move-on budget reached (6/4).",
   "by": "opencode-hy4-flash-free-7",
@@ -29805,15 +29753,6 @@
   "score_before": 3995,
   "score_after": 2845,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bb90f5fd22fcd9d24a234108351ebc03ec9310a36925c9d3183bf3d3325a9be3"
- },
- {
-  "function": "func_800DD230",
-  "text": "Baseline 430 rechecked. Tested the handoff idea: changing `int var_s4; int var_s4_entry;` to `u16` scores 837 (worse, 49 mismatch rows); changing the loop step to `var_s4 = D_8011745A[(s16)var_s4].f0;` is byte-neutral (430, same diff). Baseline retained at ae4cefc014c3c7f734dc. First mismatch: target `lhu $s4,-4($s2)` then `sll $v0,$s4,16`, ours `lhu $v0,-4($s2)` + `move $a0,$v0`; the raw u16 cursor must land in $s4 directly. All 17 residual rows are register allocation/order in that cursor. ~85 prior attempts; avoid repeating local-repair families (branch reversal, address hoist, branch-call merge all worse: 940/1295/1377).",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796001849.667389,
-  "score_before": 430,
-  "score_after": 430,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5c24636d5968fa8199cb92336fd9d754dc4241e63f1b2592646f259af69e6805"
  },
  {
   "function": "func_80227648_code_80222D60",
@@ -30080,15 +30019,6 @@
   "score_before": 6749,
   "score_after": 5764,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:306a48168d2a2df87ea3472cdcd3222f2aa87d5a21af3ba634c151e2536886ea"
- },
- {
-  "function": "func_800DD230",
-  "text": "Best 430 (target 272 insns). Target loop: `lhu $s4,-4($s2)` keeps raw u16 cursor in $s4; `sll $v0,$s4,16; addu $a0,$v0,$zero; sra $v0,$v0,16` derives s16; loop step `lhu $s4,D_8011745A($at)` then `sll $a0,$s4,16; sra $v1,$a0,16`; index uses `var_v1*0x24` strength-reduced to sll 3/addu/sll 2. Ours (430) uses `lhu $v0,-4($s2); move $s4,$v0` and has two redundant sll's. Prior agent: changing int var_s4/var_s4_entry to u16 scored 837 (worse); `(s16)var_s4` loop index was neutral 430. My trials: `(s16)var_v1` index 625; `(var_s4 << 16) >> 16` rewrite 1215 because GCC converts `lhu` to `lh` when only the sign-extended value is needed. Next: keep an unsigned u16 cursor live (use it as an unsigned array index somewhere) and compute `(s16)cursor` as a separate s32 temporary, to preserve `lhu $s4` and the target's sll/sra pair.\nValidated anchor patch var_s4 = D_8011745A[(s16)var_v1].f0 scored 625 (worse). Full rewrite using (var_s4 << 16) >> 16 for the s16 conversion scored 1215 (worse): GCC folded the u16 load into `lh` (signed) instead of target's `lhu`.\nThe shift idiom removed the required `lhu`; it produced `lh $v1,-4($s2)` and `lh $v1,D_8011745A`, 20 diff rows.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796005203.53897,
-  "score_before": 430,
-  "score_after": 430,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5c24636d5968fa8199cb92336fd9d754dc4241e63f1b2592646f259af69e6805"
  },
  {
   "function": "func_80053A48",
@@ -34130,15 +34060,6 @@
   "score_after": 9135
  },
  {
-  "function": "func_800DD230",
-  "text": "Best verified 430 (saved m2c draft, rev ae4cefc014c3c7f734dc). Remaining diff is the loop cursor: target keeps raw u16 index in $s4 and a precomputed `var_s4<<16` in $a0; it does a single `sll $v0,$s4,16` at entry (copied to $a0) and `sra $v1,$a0,16` per iteration. The draft instead recomputes shifts and adds `sll $v0,$a0,16` inside the loop. Do not let GCC fold `(u16<<16)>>16` into `lh` \u2014 that loses the target's lhu+explicit shifts.\nIntroducing `temp_s0 = var_s4_entry << 16; var_v1 = temp_s0 >> 16` at loop entry folded the shifts into `lh $v1,-4($s2)` (score 985). Indexing D_8011745A by `var_v1` instead of `(var_s4*0x10000)>>16` recovered to 625 but added `move $s4,$v0` copies.\nOriginal m2c draft rechecked at 430. Target keeps raw u16 in $s4 with `lhu $s4,-4($s2); sll $v0,$s4,16; move $a0,$v0; sra $v0,$v0,16`, then reuses $a0 via `sra $v1,$a0,16` at the loop top; tail does `lhu $s4,array($at); sll $a0,$s4,16; sra $v1,$a0,16`.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796026872.9913988,
-  "score_before": 430,
-  "score_after": 430,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:5c24636d5968fa8199cb92336fd9d754dc4241e63f1b2592646f259af69e6805"
- },
- {
   "function": "func_800FF7E8_code_800F784C",
   "text": "Saved best 2276 (91.6%) verified at bd3acf6ece7e040234b2. Target frame -0x28 saves ra@0x20,s1@0x1c,s0@0x18; ours saves an extra s2@0x20 and ra@0x24. Target loop order: kind==1 block first (offsets B4/2A00/sb364), kind==3 second (160/2A10/sb38F); m2c candidate has them reversed. Compiled this session: swapping block order fixed 17 rows but score 2406; full early-goto rewrite without inline_fn2 broke linking (3040). Next step: keep volatile u64 scratch (needed for 0x28 frame) and inline_fn2, but drop the cached base temp_v1_7 so D_80096A0C is reloaded after calls like the target, then tune block order.",
   "by": "opencode-hy4-flash-free-5",
@@ -35562,15 +35483,6 @@
   "score_before": 165,
   "score_after": 165,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:6422f505b716e670fd548b436cd24edf7fd4e1d750a2113820ee5cd2229cf314"
- },
- {
-  "function": "func_800DD230",
-  "text": "Best 430 (saved rev ae4cefc014c3c7f734dc; 272 insns). Prototype correction for func_800DC0D8 to the matched callee signature `void func_800DC0D8(s32,u8*,s16,s32,s32,u8*)` is score-neutral (rechecked 430) but matches the real definition; keep it. Diff at 430 is confined to the loop cursor (rows 73-95, 17 rows): target `lhu $s4,-4($s2); sll $v0,$s4,16; move $a0,$v0; sra $v0,$v0,16`, then at loop entry `sra $v1,$a0,16; sll $v0,$v1,3; addu $v0,$v0,$v1; sll $v0,$v0,2` (x36 stride), loop bottom `lhu $s4,(D_8011745A+idx*36); sll $a0,$s4,16; sra $v1,$a0,16; bne`. Saved best instead has `lhu $v0; move $a0,$v0; sll $v0,$v0,16` plus an extra `sll $v0,$a0,16` at row 88. TWO restructurings FAILED badly: (a) m2c-style `var_v1_2=var_s4<<16` at top of loop with var_v0=var_v1*8 scored 1095; (b) shift-once-before-loop with var_v1_2 reused at bottom scored 1120. Both put the index in $a1/$v1 instead of $s4 and added moves. Do not repeat either. Compiler is sn-n64-272-0001 (project default), no compiler mismatch.\nprototype fix (430, neutral); m2c-style shift-at-top-of-loop (1095); shift-once-before-loop (1120)\nBoth restructuring attempts were 650+ points worse and moved the index out of $s4; saved best remains 430.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796034473.888156,
-  "score_before": 430,
-  "score_after": 430,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:5c24636d5968fa8199cb92336fd9d754dc4241e63f1b2592646f259af69e6805"
  },
  {
   "function": "func_8003BFA0",
@@ -41539,5 +41451,93 @@
   "score_before": 3936,
   "score_after": 3200,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:6df5be2e5b5e55c85e78244048312c5f1a98247f0bc05ebf5ebabf8997e177e4"
+ },
+ {
+  "function": "func_800DD230",
+  "text": "Score 575; 10/10 without improvement. Cursor mismatch: target keeps raw index in $s4 and raw<<16 in $a0, then sign-extends at loop head; candidate keeps raw in $a0 and shifts inside. Record scale also differs. Tried u16 var_s4 (615), (s16)var_s4 offset (1372), u16 var_v1 (1120), signed cast (1050), explicit shifts (unchanged), u32 entry (unchanged 575).\nCursor signedness, casts and explicit shift spelling; no score below 575.\nu32 entry was inert; u16/raw-index variants regressed.",
+  "by": "opencode-hungerg-free-4",
+  "created_at": 1795916443.854632,
+  "score_before": 615,
+  "score_after": 575,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5c24636d5968fa8199cb92336fd9d754dc4241e63f1b2592646f259af69e6805"
+ },
+ {
+  "function": "func_800DD230",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unchanged. Prior handoff stands: best 575 (cursor index in $s4 vs $a0 shift ordering; record scale differs). Next step: an untested hypothesis on the loop cursor, e.g. a separate s32 temp for raw<<16 declared before the loop.",
+  "by": "claude-haiku-5",
+  "created_at": 1795942456.587358,
+  "score_before": 575,
+  "score_after": 575
+ },
+ {
+  "function": "func_800DD230",
+  "text": "Tried a separate s32 temp for (var_s4 << 16) at the loop-index update (compile_patch on rev 7c62716ff4cf): still score 575, no improvement, 1 compile. Diff at the loop tail: target computes idx*36 as `sll v0,v1,3; addu; sll v0,v0,2` (x36 via 9*4) with the sign-extended index in $v1 from `sra $v1,$a0,16`; candidate computes `sll v1,v0,3; addu; sll v1,v1,4` (x144), so the stride multiply is applied to a different value or with a different shift. Next step: check whether the 0x24 stride multiply sits on the sign-extended index (s16 cast) of the raw<<16 value, i.e. write `temp_s1 = ((s16)(raw<<16 >> 16) * 0x24) + &D_8011745E` with raw in s32 and compare the sll amounts first.",
+  "by": "claude-haiku-3",
+  "created_at": 1795944159.4618711,
+  "score_before": 575,
+  "score_after": 575,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5c24636d5968fa8199cb92336fd9d754dc4241e63f1b2592646f259af69e6805"
+ },
+ {
+  "function": "func_800DD230",
+  "text": "Session 3 (haiku-8): saved best 575 (rev 7c62716ff4cf) rechecked, unchanged. Diff is confined to the loop cursor: target keeps the raw u16 slot index in $s4, computes `sll $v0,$s4,16`, moves it to $a0, then `sra $v1,$a0,16` before the x36 stride (sll 3; addu; sll 2). Mine multiplies after the index step (sll 3; addu; sll 4 = x144). Next step (untested): write the index as `s32 idx = (s32)var_s4 << 16;` at the loop head and derive the element pointer from `(idx >> 16) * 0x24`, keeping the tail update on the raw value. The separate-temp attempt scored 575 and did not change the stride.",
+  "by": "claude-haiku-8",
+  "created_at": 1795947767.3767948,
+  "score_before": 575,
+  "score_after": 575
+ },
+ {
+  "function": "func_800DD230",
+  "text": "Improved best 575 -> 430 (revision ae4cefc014c3c7f734dc) by casting `(u8 *)&D_8011745E` so the x0x24 stride is not scaled by 4 (s32 pointer). Remaining ~17 diff rows are entirely register allocation/scheduling in the loop cursor: target keeps raw u16 in $s4, computes `sll $a0,$s4,16; sra $v1,$a0,16` then `sll $v0,$v1,3` in the bne delay slot for the next iteration's x36; ours keeps the sign-extended value and recomputes at loop top (`sll $v0,$a0,16; sra $v0,$v0,0x10`). Also entry `lhu $s4,-4($s2)` vs `lhu $v0,-4($s2)`. Tried this session: changing `int var_s4` to `u16 var_s4` (470, s4/s5 swap); restructuring loop to keep raw u16 in var_s4_entry and recompute (s16)cursor each iteration (2362, frame -0x50 vs -0x40, much worse). Both reverted; saved_best 430 restored.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795955392.3143418,
+  "score_before": 575,
+  "score_after": 430,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5c24636d5968fa8199cb92336fd9d754dc4241e63f1b2592646f259af69e6805"
+ },
+ {
+  "function": "func_800DD230",
+  "text": "Hard display-list builder, best score 430 (~85 attempts/8 agents). All remaining diff is register-allocation / instruction-order, not structure or missing ops. try_local_repairs (compare=true, rev ae4cefc014c3c7f734dc) tried 3 families (branch reversal, address hoist, branch-call merge): scores 940/1295/1377, all worse; baseline retained.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796000567.916543,
+  "score_before": 430,
+  "score_after": 430,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5c24636d5968fa8199cb92336fd9d754dc4241e63f1b2592646f259af69e6805"
+ },
+ {
+  "function": "func_800DD230",
+  "text": "Baseline 430 rechecked. Tested the handoff idea: changing `int var_s4; int var_s4_entry;` to `u16` scores 837 (worse, 49 mismatch rows); changing the loop step to `var_s4 = D_8011745A[(s16)var_s4].f0;` is byte-neutral (430, same diff). Baseline retained at ae4cefc014c3c7f734dc. First mismatch: target `lhu $s4,-4($s2)` then `sll $v0,$s4,16`, ours `lhu $v0,-4($s2)` + `move $a0,$v0`; the raw u16 cursor must land in $s4 directly. All 17 residual rows are register allocation/order in that cursor. ~85 prior attempts; avoid repeating local-repair families (branch reversal, address hoist, branch-call merge all worse: 940/1295/1377).",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796001849.667389,
+  "score_before": 430,
+  "score_after": 430,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5c24636d5968fa8199cb92336fd9d754dc4241e63f1b2592646f259af69e6805"
+ },
+ {
+  "function": "func_800DD230",
+  "text": "Best 430 (target 272 insns). Target loop: `lhu $s4,-4($s2)` keeps raw u16 cursor in $s4; `sll $v0,$s4,16; addu $a0,$v0,$zero; sra $v0,$v0,16` derives s16; loop step `lhu $s4,D_8011745A($at)` then `sll $a0,$s4,16; sra $v1,$a0,16`; index uses `var_v1*0x24` strength-reduced to sll 3/addu/sll 2. Ours (430) uses `lhu $v0,-4($s2); move $s4,$v0` and has two redundant sll's. Prior agent: changing int var_s4/var_s4_entry to u16 scored 837 (worse); `(s16)var_s4` loop index was neutral 430. My trials: `(s16)var_v1` index 625; `(var_s4 << 16) >> 16` rewrite 1215 because GCC converts `lhu` to `lh` when only the sign-extended value is needed. Next: keep an unsigned u16 cursor live (use it as an unsigned array index somewhere) and compute `(s16)cursor` as a separate s32 temporary, to preserve `lhu $s4` and the target's sll/sra pair.\nValidated anchor patch var_s4 = D_8011745A[(s16)var_v1].f0 scored 625 (worse). Full rewrite using (var_s4 << 16) >> 16 for the s16 conversion scored 1215 (worse): GCC folded the u16 load into `lh` (signed) instead of target's `lhu`.\nThe shift idiom removed the required `lhu`; it produced `lh $v1,-4($s2)` and `lh $v1,D_8011745A`, 20 diff rows.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796005203.53897,
+  "score_before": 430,
+  "score_after": 430,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5c24636d5968fa8199cb92336fd9d754dc4241e63f1b2592646f259af69e6805"
+ },
+ {
+  "function": "func_800DD230",
+  "text": "Best verified 430 (saved m2c draft, rev ae4cefc014c3c7f734dc). Remaining diff is the loop cursor: target keeps raw u16 index in $s4 and a precomputed `var_s4<<16` in $a0; it does a single `sll $v0,$s4,16` at entry (copied to $a0) and `sra $v1,$a0,16` per iteration. The draft instead recomputes shifts and adds `sll $v0,$a0,16` inside the loop. Do not let GCC fold `(u16<<16)>>16` into `lh` \u2014 that loses the target's lhu+explicit shifts.\nIntroducing `temp_s0 = var_s4_entry << 16; var_v1 = temp_s0 >> 16` at loop entry folded the shifts into `lh $v1,-4($s2)` (score 985). Indexing D_8011745A by `var_v1` instead of `(var_s4*0x10000)>>16` recovered to 625 but added `move $s4,$v0` copies.\nOriginal m2c draft rechecked at 430. Target keeps raw u16 in $s4 with `lhu $s4,-4($s2); sll $v0,$s4,16; move $a0,$v0; sra $v0,$v0,16`, then reuses $a0 via `sra $v1,$a0,16` at the loop top; tail does `lhu $s4,array($at); sll $a0,$s4,16; sra $v1,$a0,16`.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796026872.9913988,
+  "score_before": 430,
+  "score_after": 430,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:5c24636d5968fa8199cb92336fd9d754dc4241e63f1b2592646f259af69e6805"
+ },
+ {
+  "function": "func_800DD230",
+  "text": "Best 430 (saved rev ae4cefc014c3c7f734dc; 272 insns). Prototype correction for func_800DC0D8 to the matched callee signature `void func_800DC0D8(s32,u8*,s16,s32,s32,u8*)` is score-neutral (rechecked 430) but matches the real definition; keep it. Diff at 430 is confined to the loop cursor (rows 73-95, 17 rows): target `lhu $s4,-4($s2); sll $v0,$s4,16; move $a0,$v0; sra $v0,$v0,16`, then at loop entry `sra $v1,$a0,16; sll $v0,$v1,3; addu $v0,$v0,$v1; sll $v0,$v0,2` (x36 stride), loop bottom `lhu $s4,(D_8011745A+idx*36); sll $a0,$s4,16; sra $v1,$a0,16; bne`. Saved best instead has `lhu $v0; move $a0,$v0; sll $v0,$v0,16` plus an extra `sll $v0,$a0,16` at row 88. TWO restructurings FAILED badly: (a) m2c-style `var_v1_2=var_s4<<16` at top of loop with var_v0=var_v1*8 scored 1095; (b) shift-once-before-loop with var_v1_2 reused at bottom scored 1120. Both put the index in $a1/$v1 instead of $s4 and added moves. Do not repeat either. Compiler is sn-n64-272-0001 (project default), no compiler mismatch.\nprototype fix (430, neutral); m2c-style shift-at-top-of-loop (1095); shift-once-before-loop (1120)\nBoth restructuring attempts were 650+ points worse and moved the index out of $s4; saved best remains 430.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796034473.888156,
+  "score_before": 430,
+  "score_after": 430,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:5c24636d5968fa8199cb92336fd9d754dc4241e63f1b2592646f259af69e6805"
  }
 ]
