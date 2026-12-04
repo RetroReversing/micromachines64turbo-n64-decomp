@@ -105,17 +105,8 @@ void func_800EFF40(s32 arg0, s32 arg1, f32 arg2, s32 arg3, u8 arg4) {
     sp20[0] = 0;
     temp_fs0 = arg2 * D_800CE114;
     sp20[2] = 0;
-    if (!(D_800CE118 <= temp_fs0)) {
-        var_v0 = (s32) temp_fs0;
-    } else {
-        var_v0 = (s32) (temp_fs0 - D_800CE118) | 0x80000000;
-    }
-    __repair_narrow_0 = (s16) var_v0;
-    sp18[2] = __repair_narrow_0;
-    __repair_narrow_1 = (s16) var_v0;
-    sp18[1] = __repair_narrow_1;
-    __repair_narrow_2 = (s16) var_v0;
-    sp18[0] = __repair_narrow_2;
+    var_v0 = (u32)temp_fs0;
+    sp18[0] = sp18[1] = sp18[2] = var_v0;
     buildTransformMatrix(sp20, sp10, sp18, temp_s4);
     temp_s1 = (*(s32 **)((s8 *)&D_800AD1E4 + 0));
     (*(s32 **)((s8 *)&D_800AD1E4 + 0)) = temp_s1 + 8;
@@ -128,13 +119,12 @@ void func_800EFF40(s32 arg0, s32 arg1, f32 arg2, s32 arg3, u8 arg4) {
         (*(s32 *)((s8 *)temp_v1_7 + 0)) = 0x06000000;
         (*(s32 **)((s8 *)temp_v1_7 + 4)) = &D_20DA9C0;
     } else {
-        var_v0 = arg3 & 0xFF;
-        if (var_v0 == 1) {
+        if ((u8)arg3 == 1) {
             temp_v1_9 = (*(s32 **)((s8 *)&D_800AD1E4 + 0));
             (*(s32 **)((s8 *)&D_800AD1E4 + 0)) = temp_v1_9 + 8;
             (*(s32 *)((s8 *)temp_v1_9 + 0)) = 0x06000000;
             (*(s32 **)((s8 *)temp_v1_9 + 4)) = &D_20DFC80;
-        } else if (var_v0 == 2) {
+        } else if ((u8)arg3 == 2) {
             temp_v1_10 = (*(s32 **)((s8 *)&D_800AD1E4 + 0));
             (*(s32 **)((s8 *)&D_800AD1E4 + 0)) = temp_v1_10 + 8;
             (*(s32 *)((s8 *)temp_v1_10 + 0)) = 0x06000000;
