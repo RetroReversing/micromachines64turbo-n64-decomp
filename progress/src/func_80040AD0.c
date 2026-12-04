@@ -59,7 +59,7 @@ void func_80040AD0(void)
           var_a2 = 0;
           do
           {
-            *((s16 *) ((var_a2 * 2) + sp10)) = *({ s32 t = (var_a3 + var_a2) % 3; inline_fn(temp_row) + t; });
+            *((s16 *) ((var_a2 * 2) + sp10)) = *({ temp_a3 = var_a3 + var_a2; temp_a3 %= 3; (s16 *)((temp_a3 * 2) + (s32)inline_fn(temp_row)); });
             var_a2 += 1;
           }
           while (var_a2 < 3);
