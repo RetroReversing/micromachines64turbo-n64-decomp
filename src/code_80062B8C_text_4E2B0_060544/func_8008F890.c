@@ -1,55 +1,38 @@
 #include "decompdecomp_sync_79a72b853d8838a137ae.h"
 #line 1 "func.c"
-/* identical to func_8001B900 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80091500 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetVol in RAMPAGE2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80094AF0 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetVol in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800A0830 in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800C4030 in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800A1AE0 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800080D0 in RIDGE RACER 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8027F718 in SCARS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007A7D0 in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8008FD20 in Starshot (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetVol in Supercross (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetVol in RAINBOW SIX (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetVol in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetVol in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80021230 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8006A400 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80007550 in Donald Duck Goin' Qu (local match library) (matched), with its names changed by decompdecomp */
-/* adapted from similar verified C in alSynSetVol in V-RALLY-PAL (matched), with its names changed by decompdecomp */
-void *__allocParam();
-s32 _timeToSamples(void *, s32, s32);
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
 
-/* Queues a set-volume parameter (type 0xB) on the voice's unit, timed from
- * the synth clock plus the unit delay, and sends it to the unit's sink
- * handler (message 3). Does nothing if the voice has no unit or no param
- * is free. */
-void func_8008F890(void *synth, void *voice, s32 vol, s32 t)
-{
-    char *p;
-    char *unit;
-    char *sink;
-    s32 unitDelay;
-    s32 synthTime;
-    void (*handler)(void *, s32, void *);
+void *__allocParam();                              /* extern */
+s32 _timeToSamples(void *, M2C_UNK, s32);            /* extern */
 
-    if (*(char **)((char *)voice + 8) != NULL) {
-        p = __allocParam();
-        if (p != NULL) {
-            unit = *(char **)((char *)voice + 8);
-            synthTime = *(s32 *)((char *)synth + 0x1C);
-            unitDelay = *(s32 *)(unit + 0xD8);
-            *(s16 *)(p + 8) = 0xB;
-            *(s32 *)(p + 0xC) = (s16)vol;
-            *(s32 *)(p + 4) = synthTime + unitDelay;
-            *(s32 *)(p + 0x10) = _timeToSamples(synth, t, unitDelay);
-            *(s32 *)p = 0;
-            sink = *(char **)(*(char **)((char *)voice + 8) + 0xC);
-            handler = *(void (**)(void *, s32, void *))(sink + 8);
-            handler(sink, 3, p);
+void func_8008F890(void *arg0, const void *arg1, s16 arg2, M2C_UNK arg3) {
+    void *temp_a0;
+    void *temp_v0;
+
+    if (M2C_FIELD(arg1, M2C_UNK **, 8) != NULL) {
+        temp_v0 = __allocParam();
+        if (temp_v0 != NULL) {
+      s32 temp_a2;
+            temp_a2 = M2C_FIELD(M2C_FIELD(arg1, M2C_UNK **, 8), s32 *, 0xD8);
+            M2C_FIELD(temp_v0, s16 *, 8) = 0xB;
+            M2C_FIELD(temp_v0, s32 *, 0xC) = (s32) arg2;
+            M2C_FIELD(temp_v0, s32 *, 4) = (s32) (M2C_FIELD(arg0, const s32 *, 0x1C) + temp_a2);
+            M2C_FIELD(temp_v0, s32 *, 0x10) = _timeToSamples(arg0, arg3, temp_a2);
+            M2C_FIELD(temp_v0, s32 *, 0) = 0;
+            temp_a0 = M2C_FIELD(M2C_FIELD(arg1, M2C_UNK **, 8), M2C_UNK **, 0xC);
+            M2C_FIELD(temp_a0, M2C_UNK (**)(void *, M2C_UNK, void *), 8)(temp_a0, 3, temp_v0);
         }
     }
 }

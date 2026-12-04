@@ -1,54 +1,5 @@
 #include "decompdecomp_sync_79a72b853d8838a137ae.h"
 #line 1 "func.c"
-/* identical to func_8001A0AC in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80054514 in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80089ECC in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _getVol in RAMPAGE2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _getVol in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8009687C in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8000F744 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800A26BC in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80097A9C in Mega Man 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800C2CAC in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8008D3EC in ROAD RASH 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80015EB4 in ROCKETROBOTONWHEELS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800AA74C in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800063EC in RIDGE RACER 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8004B7E4 in RUGRATSSCAVENGERHUNT (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8027DFAC in SCARS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007411C in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800937BC in SHADOWGATE64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800789F4 in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800A5CFC in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800642E4 in MAGICAL TETRIS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _getVol in Starshot (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80045E8C in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _getVol in Supercross (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80124ED4_code_8011945C in Lode Runner 3D (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007E83C in Tigger's Honey Hunt (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _getVol in RAINBOW SIX (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007502C in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _getVol in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80028EB4 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007215C in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80018DAC in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _getVol in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _getVol in VIGILANTE 8 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _getVol in V8: SECOND OFFENSE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80035CD4 in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80068D3C in NITRO64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8003692C in WCW MAYHEM (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8018CC0C in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _getVol in I.S.S.2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007F5A4 in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800B788C in Iggy's Reckin' Balls (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80074B74 in I.S.S.98 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _getVol in BASS HUNTER 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800DAAAC in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8010244C in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _getVol in Glover (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80060DAC in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
-/* identical to _getVol in ALL STAR TENNIS '99 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 f32 func_8008E50C(f32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     f32 var_ft0;

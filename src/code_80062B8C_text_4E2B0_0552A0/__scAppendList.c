@@ -1,23 +1,5 @@
 #include "decompdecomp_sync_79a72b853d8838a137ae.h"
 #line 1 "func.c"
-/* identical to func_80028414 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001F574 in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8008D02C in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __scAppendList in Mega Man 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800ABA44 in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __scAppendList in RIDGE RACER 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007732C in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8009833C in SHADOWGATE64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800ABCEC in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8004AD8C in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __scAppendList in Supercross (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __scAppendList in Tigger's Honey Hunt (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800791A4 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001ECFC in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __scAppendList in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8000175C in WCW MAYHEM (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __scAppendList in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
-/* adapted from similar verified C in func_80290A8C in Armorines Project S. (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES

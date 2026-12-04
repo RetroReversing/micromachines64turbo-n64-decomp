@@ -1,10 +1,5 @@
 #include "decompdecomp_sync_79a72b853d8838a137ae.h"
 #line 1 "func.c"
-/* identical to osReadHost in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007CE00 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80070010 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osReadHost in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8005EC60 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,10 +14,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+s32 __osRdbSend(M2C_UNK *, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK osSetEventMesg(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
-s32 __osRdbSend(M2C_UNK *, M2C_UNK, M2C_UNK);     /* extern */
+M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
 extern s32 D_8009A500;
 extern M2C_UNK D_800C6A60;
 extern M2C_UNK D_800C6A78;

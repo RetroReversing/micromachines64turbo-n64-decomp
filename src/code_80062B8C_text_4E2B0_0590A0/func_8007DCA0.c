@@ -67,97 +67,98 @@ static s32 __osPfsGetNextPage(OSPfs *pfs, u8 *bank, __OSInode *inode, __OSInodeU
     return 0;
 }
 
-/* Reads (flag 0) or writes (flag 1) a file on a controller pak, walking its inode chain 32 bytes at a time and marking the directory entry as written after a write. */ s32 func_8007DCA0(OSPfs *pfs, s32 fileNo, u8 write, int offset, int sizeInBytes, u8 *dataBuffer) {
-    s32 ret;
-    __OSDir dir;
-    __OSInode inode;
-    __OSInodeUnit curPage;
-    int curBlock;
-    int sizeBlocks;
-    u8 *buffer;
-    u8 bank;
-    u16 blockNo;
+/* Read or write a controller-pak file in 32-byte blocks, following its inode chain. */
+s32 func_8007DCA0(OSPfs *pak, s32 fileIndex, u8 isWrite, int byteOffset, int byteCount, u8 *data) {
+    s32 result;
+    __OSDir directory;
+    __OSInode inodeTable;
+    __OSInodeUnit currentPage;
+    int blockInPage;
+    int blocksRemaining;
+    u8 *blockBuffer;
+    u8 currentBank;
+    u16 pakBlock;
 
-    if ((fileNo >= pfs->dir_size) || (fileNo < 0)) {
+    if ((fileIndex >= pak->dir_size) || (fileIndex < 0)) {
         return 5;
     }
-    if ((sizeInBytes <= 0) || ((sizeInBytes & 0x1F) != 0)) {
+    if ((byteCount <= 0) || ((byteCount & 0x1F) != 0)) {
         return 5;
     }
-    if ((offset < 0) || ((offset & 0x1F) != 0)) {
+    if ((byteOffset < 0) || ((byteOffset & 0x1F) != 0)) {
         return 5;
     }
-    if (!(pfs->status & 1)) {
+    if (!(pak->status & 1)) {
         return 5;
     }
-    if (__osCheckId(pfs) == 2) {
+    if (__osCheckId(pak) == 2) {
         return 2;
     }
-    if (pfs->activebank != 0) {
-        if ((ret = __osPfsSelectBank(pfs, 0)) != 0) {
-            return ret;
+    if (pak->activebank != 0) {
+        if ((result = __osPfsSelectBank(pak, 0)) != 0) {
+            return result;
         }
     }
-    if ((ret = func_8007C6D0(pfs->queue, pfs->channel, pfs->dir_table + fileNo, (u8 *) &dir)) != 0) {
-        return ret;
+    if ((result = func_8007C6D0(pak->queue, pak->channel, pak->dir_table + fileIndex, (u8 *) &directory)) != 0) {
+        return result;
     }
-    if ((dir.company_code == 0) || (dir.game_code == 0)) {
+    if ((directory.company_code == 0) || (directory.game_code == 0)) {
         return 5;
     }
-    if (!((dir.start_page.ipage >= pfs->inode_start_page) && (dir.start_page.inode_t.bank < pfs->banks) && (dir.start_page.inode_t.page >= 1) && (dir.start_page.inode_t.page < 0x80))) {
-        if (dir.start_page.ipage == 1) {
+    if (!((directory.start_page.ipage >= pak->inode_start_page) && (directory.start_page.inode_t.bank < pak->banks) && (directory.start_page.inode_t.page >= 1) && (directory.start_page.inode_t.page < 0x80))) {
+        if (directory.start_page.ipage == 1) {
             return 5;
         }
         return 3;
     }
-    if ((write == 0) && !(dir.status & 2)) {
+    if ((isWrite == 0) && !(directory.status & 2)) {
         return 6;
     }
-    bank = 0xFF;
-    curBlock = offset / 32;
-    curPage = dir.start_page;
-    while (curBlock >= 8) {
-        if ((ret = __osPfsGetNextPage(pfs, &bank, &inode, &curPage)) != 0) {
-            return ret;
+    currentBank = 0xFF;
+    blockInPage = byteOffset / 32;
+    currentPage = directory.start_page;
+    while (blockInPage >= 8) {
+        if ((result = __osPfsGetNextPage(pak, &currentBank, &inodeTable, &currentPage)) != 0) {
+            return result;
         }
-        curBlock -= 8;
+        blockInPage -= 8;
     }
-    sizeBlocks = sizeInBytes / 32;
-    buffer = dataBuffer;
-    while (sizeBlocks > 0) {
-        if (curBlock == 8) {
-            if ((ret = __osPfsGetNextPage(pfs, &bank, &inode, &curPage)) != 0) {
-                return ret;
+    blocksRemaining = byteCount / 32;
+    blockBuffer = data;
+    while (blocksRemaining > 0) {
+        if (blockInPage == 8) {
+            if ((result = __osPfsGetNextPage(pak, &currentBank, &inodeTable, &currentPage)) != 0) {
+                return result;
             }
-            curBlock = 0;
+            blockInPage = 0;
         }
-        if (pfs->activebank != curPage.inode_t.bank) {
-            if ((ret = __osPfsSelectBank(pfs, curPage.inode_t.bank)) != 0) {
-                return ret;
+        if (pak->activebank != currentPage.inode_t.bank) {
+            if ((result = __osPfsSelectBank(pak, currentPage.inode_t.bank)) != 0) {
+                return result;
             }
         }
-        blockNo = curPage.inode_t.page * 8 + curBlock;
-        if (write == 0) {
-            ret = func_8007C6D0(pfs->queue, pfs->channel, blockNo, buffer);
+        pakBlock = currentPage.inode_t.page * 8 + blockInPage;
+        if (isWrite == 0) {
+            result = func_8007C6D0(pak->queue, pak->channel, pakBlock, blockBuffer);
         } else {
-            ret = func_8007D880(pfs->queue, pfs->channel, blockNo, buffer, 0);
+            result = func_8007D880(pak->queue, pak->channel, pakBlock, blockBuffer, 0);
         }
-        if (ret != 0) {
-            return ret;
+        if (result != 0) {
+            return result;
         }
-        buffer += 32;
-        curBlock++;
-        sizeBlocks--;
+        blockBuffer += 32;
+        blockInPage++;
+        blocksRemaining--;
     }
-    if ((write == 1) && !(dir.status & 2)) {
-        dir.status |= 2;
-        if (pfs->activebank != 0) {
-            if ((ret = __osPfsSelectBank(pfs, 0)) != 0) {
-                return ret;
+    if ((isWrite == 1) && !(directory.status & 2)) {
+        directory.status |= 2;
+        if (pak->activebank != 0) {
+            if ((result = __osPfsSelectBank(pak, 0)) != 0) {
+                return result;
             }
         }
-        if ((ret = func_8007D880(pfs->queue, pfs->channel, pfs->dir_table + fileNo, (u8 *) &dir, 0)) != 0) {
-            return ret;
+        if ((result = func_8007D880(pak->queue, pak->channel, pak->dir_table + fileIndex, (u8 *) &directory, 0)) != 0) {
+            return result;
         }
     }
     return 0;

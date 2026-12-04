@@ -1,64 +1,32 @@
 #include "decompdecomp_sync_79a72b853d8838a137ae.h"
 #line 1 "func.c"
-/* identical to __osPfsSelectBank in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osPfsSelectBank in RAMPAGE2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osPfsSelectBank in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8008B180 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osPfsSelectBank in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8009E650 in Mega Man 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800A77B0 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8000FF10 in RIDGE RACER 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80287C20 in SCARS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007A690 in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8009B0A0 in SHADOWGATE64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8004FFB0 in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007DBC0 in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800AE920 in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osPfsSelectBank in MAGICAL TETRIS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osPfsSelectBank in STARCRAFT 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osPfsSelectBank in Starshot (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80050D10 in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osPfsSelectBank in Supercross (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007AD00 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8006F9F0 in Top Gear Hyper Bike (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8006D9E0 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80022CD0 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osPfsSelectBank in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80173EF0 in VIGILANTE 8 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8017BF40 in V8: SECOND OFFENSE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osPfsSelectBank in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osPfsSelectBank in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80026B40 in WCW MAYHEM (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osPfsSelectBank in I.S.S.2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osPfsSelectBank in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osPfsSelectBank in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osPfsSelectBank in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osPfsSelectBank in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80023F50 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osPfsSelectBank in TARZAN (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osPfsSelectBank in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80045370 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80079EC0 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80055C70 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osPfsSelectBank in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osPfsSelectBank in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80094E10 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osPfsSelectBank in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __osPfsSelectBank in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-int func_8007D880(int a, int b, int c, char *d, int e);
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
 
-/* Selects bank `bank` of the controller pak: fills a 32-byte block with the bank number and
- * writes it to the pak at 0x400 (the bank-select page). On success, records the bank in
- * the pak state at +0x65. */
-void func_80085260(char *pfs, char bank) {
-    char buf[32];
-    int i;
+s32 func_8007D880(s32, s32, M2C_UNK, M2C_UNK *, s32); /* extern */
 
-    for (i = 31; i >= 0; i--) {
-        buf[i] = bank;
-    }
-    if (func_8007D880(*(int *)(pfs + 4), *(int *)(pfs + 8), 0x400, buf, 0) == 0) {
-        pfs[0x65] = bank;
+void func_80085260(void *arg0, s8 arg1) {
+    s32 __repair_fill_buffer[8];
+    s32 var_v1;
+
+    var_v1 = 31;
+    do {
+        ((s8 *)__repair_fill_buffer)[var_v1] = arg1;
+        var_v1 -= 1;
+    } while (var_v1 >= 0);
+    if (func_8007D880(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), 1024, (M2C_UNK *)__repair_fill_buffer, 0) == 0) {
+        M2C_FIELD(arg0, s8 *, 101) = arg1;
     }
 }
 

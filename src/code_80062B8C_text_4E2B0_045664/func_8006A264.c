@@ -18,7 +18,7 @@ extern M2C_UNK D_800BE270;
 extern s16 D_800BE272;
 extern s16 D_800BE274;
 
-void func_8006A264(void) {
+/* Initializes packed track marker coordinates and dimensions. */ void func_8006A264(void) {
     M2C_FIELD(&D_800BE270, s16 *, 0) = 0x19CC;
     D_800BE272 = 0x18A2;
     D_800BE274 = 0x108;

@@ -1,3 +1,7 @@
 #include "decompdecomp_sync_79a72b853d8838a137ae.h"
 #line 1 "func.c"
-unsigned int func_80080C28(unsigned int a, unsigned int b, unsigned int c, unsigned int d) { return 0 + (-1); }
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+s32 func_80080C28(void) {
+    return -1;
+}
+

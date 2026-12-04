@@ -1,10 +1,5 @@
 #include "decompdecomp_sync_79a72b853d8838a137ae.h"
 #line 1 "func.c"
-/* identical to func_80023E80 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __rmonWriteWordTo in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800803D0 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800763E0 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to __rmonWriteWordTo in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES

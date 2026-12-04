@@ -40,7 +40,7 @@ extern void __osLeoResume(void),__osLeoAbnormalResume(void);
  * starts the next DMA into the block's DRAM buffer, and marks the block's
  * errStatus. Returns 1 while the transfer is still running, 0 when the drive
  * has finished, and resumes or aborts the LEO command when it is done. */
-s32 func_80083580(void) {
+/* Advance the LEO disk transfer state machine by one interrupt step. */ s32 func_80083580(void) {
     volatile s32 pi_status;
     s32 status;
     u32 bm_ctl;

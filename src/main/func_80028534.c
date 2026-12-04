@@ -1,4 +1,4 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
 #line 1 "func.c"
 u32 func_80027FA0();
 s32 func_80028064();

@@ -1,90 +1,50 @@
 #include "decompdecomp_sync_79a72b853d8838a137ae.h"
 #line 1 "func.c"
-/* identical to func_800216C0 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8005DBE0 in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8008E030 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80079E60 in RAMPAGE2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80010A80 in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8008BF10 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80013430 in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8009C7B0 in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80139908 in Re-Volt (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800A0400 in Mega Man 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8009CDF0 in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8000C870 in Resident Evil II (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80094BD0 in ROAD RASH 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80007D00 in ROCKETROBOTONWHEELS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800032A0 in RIDGE RACER 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800A82E0 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8004FA20 in RUGRATSSCAVENGERHUNT (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80051D70 in RUGRATS IN PARIS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80284838 in SCARS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007C440 in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8009CDA0 in SHADOWGATE64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800800E0 in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800B0620 in MarioGolf64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80069500 in MAGICAL TETRIS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80063430 in Starshot (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80052B60 in SUPER BOWLING (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80000730 in Supercross (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8012C7D0_code_8011945C in Lode Runner 3D (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007B8E0 in Tigger's Honey Hunt (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80078230 in RAINBOW SIX (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007C580 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8006FBF0 in Top Gear Hyper Bike (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osVirtualToPhysical in Top Gear Overdrive (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8002A260 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80073710 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80015D60 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8006FA80 in NBA COURTSIDE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8009A2B0 in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_801741E0 in VIGILANTE 8 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80170A00 in V8: SECOND OFFENSE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80039050 in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80025480 in WCW MAYHEM (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8006BF60 in NITRO64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80027880 in WCW / nWo  REVENGE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80189B70 in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800628B0 in I.S.S.2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80089BE0 in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800A9730 in Iggy's Reckin' Balls (local match library) (matched), with its names changed by decompdecomp */
-/* identical to strchr in I.S.S.98 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800820D0 in BASS HUNTER 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8024EC50 in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800E3BE0 in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800B72F0_program_80000400 in EXCITEBIKE64 (local match library) (matched), with its names changed by decompdecomp */
-/* adapted from similar verified C in pi_raw_start_dma in V-RALLY-PAL (matched), with its names changed by decompdecomp */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+
+s32 osVirtualToPhysical();
 extern s32 D_80000308;
-extern s32 osVirtualToPhysical(void *);
+extern s32 D_A4600000;
 
-#define PI_DRAM_ADDR_REG (*(vu32 *)0xA4600000)
-#define PI_CART_ADDR_REG (*(vu32 *)0xA4600004)
-#define PI_RD_LEN_REG    0xA4600008
-#define PI_WR_LEN_REG    0xA460000C
-#define PI_STATUS_REG    (*(vu32 *)0xA4600010)
+s32 func_800778B0(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    s32 *var_v1;
 
-/* Starts a raw cartridge DMA on the PI: waits until the PI is idle, sets the
- * RAM address (physical) and the cart address (ROM base | cartAddr, 28 bits),
- * then the length minus one. direction 0 writes to the cart, 1 reads from it;
- * any other value returns -1. */
-s32 func_800778B0(s32 direction, s32 cartAddr, void *ramAddr, s32 length)
-{
-    vu32 *lenReg;
+    while (*(volatile s32 *)0xA4600010 & 3)
+    {
+   {
 
-    while (PI_STATUS_REG & 3) {}
-    PI_DRAM_ADDR_REG = osVirtualToPhysical(ramAddr);
-    PI_CART_ADDR_REG = (D_80000308 | cartAddr) & 0x1fffffff;
-    switch (direction) {
+          }
+ 
+    }
+    *(volatile s32 *)0xA4600000 = osVirtualToPhysical(arg2);
+    *(volatile s32 *)0xA4600004 = (D_80000308 | arg1) & 0x1FFFFFFF;
+    switch (arg0) {
     case 0:
-        lenReg = (vu32 *)PI_WR_LEN_REG;
+        var_v1 = (s32 *)0xA460000C;
         break;
     case 1:
-        lenReg = (vu32 *)PI_RD_LEN_REG;
+        var_v1 = (s32 *)0xA4600008;
         break;
     default:
         return -1;
     }
-    *lenReg = length - 1;
+    *var_v1 = arg3 - 1;
     return 0;
 }
 

@@ -1,38 +1,27 @@
 #include "decompdecomp_sync_79a72b853d8838a137ae.h"
 #line 1 "func.c"
-/* identical to piCaptureBusTiming in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-extern s8 D_800BEEF0[];
-extern s8 D_800BF18E[];
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+extern s8 D_800C6715;
+extern s8 D_800C6716;
+extern s8 D_800C6717;
+extern s8 D_800C6718;
+extern s8 D_800C6719;
+extern s8 D_800C678D;
+extern s8 D_800C678E;
+extern s8 D_800C678F;
+extern s8 D_800C6790;
+extern s8 D_800C6791;
 
-/* Copies the cart bus timing registers (PI domain 1 and 2 latch, pulse width,
- * page size and release) into the stream state, and clears the flag at 0x758B. */
-/* Copies the cart bus timing registers (PI domain 1 and 2 latch, pulse width, page size and release) into the stream and order state, and clears the flag at 0x758B. */ void func_800777F0(void) {
-    s32 dom1Lat;
-    s32 dom1Pwd;
-    s32 dom1Pgs;
-    s32 dom1Rls;
-    s32 dom2Lat;
-    s32 dom2Pwd;
-    s32 dom2Pgs;
-    s32 dom2Rls;
-
-    dom1Lat = *(volatile s32 *)0xA4600014;
-    dom1Pwd = *(volatile s32 *)0xA4600018;
-    dom1Pgs = *(volatile s32 *)0xA460001C;
-    dom1Rls = *(volatile s32 *)0xA4600020;
-    dom2Lat = *(volatile s32 *)0xA4600024;
-    dom2Pwd = *(volatile s32 *)0xA4600028;
-    dom2Pgs = *(volatile s32 *)0xA460002C;
-    dom2Rls = *(volatile s32 *)0xA4600030;
-    D_800BF18E[0x758B] = 0;
-    D_800BEEF0[0x78A1] = 1;
-    D_800BF18E[0x7587] = dom1Lat;
-    D_800BF18E[0x758A] = dom1Pwd;
-    D_800BF18E[0x7588] = dom1Pgs;
-    D_800BF18E[0x7589] = dom1Rls;
-    D_800BEEF0[0x789D] = dom2Lat;
-    D_800BEEF0[0x78A0] = dom2Pwd;
-    D_800BEEF0[0x789E] = dom2Pgs;
-    D_800BEEF0[0x789F] = dom2Rls;
+void func_800777F0(void) {
+    D_800C6719 = 0;
+    D_800C6791 = 1;
+    D_800C6715 = (s8) *(volatile s32 *)0xA4600014;
+    D_800C6718 = (s8) *(volatile s32 *)0xA4600018;
+    D_800C6716 = (s8) *(volatile s32 *)0xA460001C;
+    D_800C6717 = (s8) *(volatile s32 *)0xA4600020;
+    D_800C678D = (s8) *(volatile s32 *)0xA4600024;
+    D_800C6790 = (s8) *(volatile s32 *)0xA4600028;
+    D_800C678E = (s8) *(volatile s32 *)0xA460002C;
+    D_800C678F = (s8) *(volatile s32 *)0xA4600030;
 }
 

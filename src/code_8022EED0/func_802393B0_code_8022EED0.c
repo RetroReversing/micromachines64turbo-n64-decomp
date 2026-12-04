@@ -46,7 +46,7 @@ extern M2C_UNK D_800BD0A0;
 extern s32 D_80247A94;
 extern M2C_UNK D_8025A7B0;
 
-void func_802393B0_code_8022EED0(void) {
+/* Initialize loading-screen layout records and launch the loading display. */ void func_802393B0_code_8022EED0(void) {
     M2C_FIELD(&D_8025A7B0, s8 *, 0) = 1;
     M2C_FIELD(&D_8025A7B0, s8 *, 1) = 1;
     M2C_FIELD(&D_8025A7B0, s8 *, 2) = 1;
