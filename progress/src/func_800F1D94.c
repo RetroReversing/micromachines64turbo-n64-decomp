@@ -32,24 +32,16 @@ s32 __repair_phase_v1;
 
 L1DF0:
     c = D_80096A0C[0x70];
-    if (c == 9) goto L1E3C;
-    if (c < 10) {
-        s32 a1_arm;
-        s32 s0_arm;
-        if (c < 5) {
-            s0_arm = -0x60;
-            if (c < 2) goto L1E58;
-            a1_arm = -0x18;
-            goto L2024;
-        }
-        goto L1E58;
-    }
-    s0 = -0x60;
-    if (c == 11) {
+    switch (c) {
+    case 2: case 3: case 4: case 11:
+        s0 = -0x60;
         a1 = -0x18;
         goto L2024;
+    case 9:
+        goto L1E3C;
+    default:
+        goto L1E58;
     }
-    goto L1E58;
 
 L1E3C:
     if (arg0 == 0) {
@@ -67,14 +59,19 @@ L1E58:
         a1 = func_800F1D48(0, 1, 0x58, 0x10) + 0x10;
         goto L2024;
     }
-    c = D_80093274 / 2;
-    if (arg0 < c) {
-        s0 = func_800F1D48(arg0, c, 0x40, 0xA);
-        a1 = func_800F1D48(0, 2, 0x58, 0x10);
+    a1 = D_80093274 / 2;
+    if (arg0 < a1) {
+        s0 = func_800F1D48(arg0, a1, 0x40, 0xA);
+        arg0 = 0;
     } else {
-        s0 = func_800F1D48(arg0 - c, D_80093274 - c, 0x40, 0xA);
-        a1 = func_800F1D48(1, 2, 0x58, 0x10);
+        a1 = D_80093274;
+        x = a1 / 2;
+        arg0 -= x;
+        a1 -= x;
+        s0 = func_800F1D48(arg0, a1, 0x40, 0xA);
+        arg0 = 1;
     }
+    a1 = func_800F1D48(arg0, 2, 0x58, 0x10);
     goto L2024;
 
 L1F0C:
@@ -86,21 +83,25 @@ L1F0C:
     if (D_80093274 == 8) goto L1FE8;
     goto L2024;
 
-a1 = ((arg0 & 1) << 6); L1F4C:
-    s0 = (a1) + (*(u16 *)((u8 *)D_8010816C + (arg0 / 2) * 2));
+L1F4C:
+    x = (arg0 / 2) * 2;
+    repair_dividend = (arg0 & 1) << 6;
+    x = *(u16 *)((u8 *)D_8010816C + x);
+    s0 = x + repair_dividend;
     a1 = -0x18;
     goto L2024;
 
 L1F78:
     if (arg0 < 2) {
         do { repair_dividend = (s16)D_8010816C[0] + (s16)D_8010816C[1]; } while (0);
-        do { do { do { repair_dividend /= 2; } while (0); } while (0); } while (0);
-        s0 = (repair_dividend) + ((arg0 & 1) << 6);
+        repair_dividend += (u32)repair_dividend >> 31;
+        repair_dividend >>= 1;
+        s0 = repair_dividend + ((arg0 & 1) << 6);
     } else {
         s32 x_arm;
         x_arm = arg0 + 2;
         x_arm = (x_arm + ((u32)x_arm >> 31)) & 2;
-        do { s0 = ((arg0 & 1) << 6) + (*(u16 *)((u8 *)D_8010816C + x_arm)); } while (0);
+        do { s32 low = (arg0 & 1) << 6; s32 pos = *(u16 *)((u8 *)D_8010816C + x_arm); s0 = pos + low; } while (0);
     }
     x = arg0 + 2;
     if (x < 0) {
@@ -113,8 +114,8 @@ L1FE8:
     x = arg0 + ((u32)arg0 >> 31);
     x = x & 2;
     repair_dividend = (arg0 & 1) << 6;
-    s0 = *(u16 *)((u8 *)D_8010816C + x);
-    s0 += repair_dividend;
+    x = *(u16 *)((u8 *)D_8010816C + x);
+    s0 = x + repair_dividend;
     if (arg0 < 0) {
         arg0 += 3;
     }
