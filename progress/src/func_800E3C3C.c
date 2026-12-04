@@ -46,14 +46,11 @@ void func_800E3C3C(void *arg0) {
     func_800E3F14(arg0);
     var_v1_2 = (*(s32 *)((s8 *)arg0 + 0x70));
     temp_v1 = (*(s32 *)((s8 *)arg0 + 0x6C));
-    if (D_8012535C == 0)
+    if (D_8012535C != 0)
     {
-      var_v0_2 = -temp_v1;
+        temp_v1 = D_80125018 - temp_v1;
     }
-    else
-    {
-        var_v0_2 = -(D_80125018 - temp_v1);
-    }
+    var_v0_2 = -temp_v1;
     (*(u16 *)((s8 *)arg0 + 4)) = (u16) var_v0_2;
     (*(u16 *)((s8 *)arg0 + 0)) = (u16) (func_80049630(var_v1_2, (*(s32 *)((s8 *)arg0 + 0x10))) - 0x400);
     if ((D_8009444C != 0) && (D_80093288 == 0))
