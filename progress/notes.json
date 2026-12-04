@@ -8374,15 +8374,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
  },
  {
-  "function": "func_800EC3C4",
-  "text": "Not matched. Best rewrite I compiled (revision f948c1f5bacaa87b5283, score 6158) is a cleaned-up version of the m2c draft; saved best is 5433. Main structural diff: target frame is 0x80 (addiu $sp,-0x80) and mine is 0x98, so the local arrays are too large (sp18[4], sp28[2], sp38[0x30] total too much). Target passes &D_800CDF3C-style address (addiu $a1,%lo(D_800CDF3C)) to a helper, and copies the first word via lw, so sp18 may not be a 4-element copy at all. Next step: shrink/reshape the locals so the frame is 0x80 before touching register allocation; try a 16-byte struct copy for sp18 (needs a typedef declared at file scope, which compile_patch can't add inside the function).",
-  "by": "claude-haiku-6",
-  "created_at": 1795916128.061017,
-  "score_before": 6158,
-  "score_after": 6158,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bd952771841da81e4348ca216c90b90e8ba7632c221d02c95468a26abad98955"
- },
- {
   "function": "func_800DFB34",
   "text": "Work through 7c304894521e550a4af8 reached score 3780 (target frame 0x80 now matches). Remaining: target repeatedly reloads sp1C/sp24/sp2C from stack (`lw $t1,0x1c($sp)` x5, `lw $a0,0x2c($sp)` at call) while candidate keeps them in registers; untested next step: make the frame array and its macros volatile (`volatile u8 sp[0x40]` with `*(volatile s32 *)(sp+0x04)` etc.) to force the loads/stores. Also target `addiu $a3,$s0,1` vs candidate `addiu $s3,$s3,4`. Effective compiler sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. Key fixes already proven: s16[2] D_80094434, s16* dst0/dst1 for EAD0/EB10, `u8 sp[0x40]` with offsets 0x04/0x0C/0x14/0x1E/0x24/0x2C/0x3C, `sp2C += 128`.",
   "by": "opencode-hy4-flash-free-4",
@@ -19844,15 +19835,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
  },
  {
-  "function": "func_800EC3C4",
-  "text": "Not matched. This session I tried a stripped-down version (globals + the three helper calls only, no control flow): score 27027, a stub with 61 of 303 target instructions, so it tells us nothing about the body. Do not use that approach. Target frame is 0x80 with ra, s0-s3 saved at 0x78..0x68; the saved-best C (5433) uses a 0x98 frame, so its local arrays are oversized. Next step: rebuild the full control flow from get_assembly, starting from the saved best, and resize sp18/sp28/sp38 until the prologue shows addiu $sp,-0x80 before tuning registers.",
-  "by": "claude-haiku-4",
-  "created_at": 1795944374.2544398,
-  "score_before": 6158,
-  "score_after": 6158,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bd952771841da81e4348ca216c90b90e8ba7632c221d02c95468a26abad98955"
- },
- {
   "function": "updateControllerPakStatus",
   "text": "Best is 400 (rev 43de72b7d7d1e98c6ea7, 98.6%). Remaining diff is two rows at the D_80122524==0 branch: target `nop` then `bnel $v0,$zero,0x1cc` (branch-likely), mine `move $v0,$zero` then `bnez`. Tried: `if (s2 == 0)` and `if (!s2)` in place of `(u8)s2 != 1` (both 800, worse); `if (s2 != 1)` (505, worse, drops the andi $v1,$s2,0xff the target has). Next step: keep `(u8)s2 != 1` and try putting the D_80122524==0 test inside a block without the shared ret0 label, so the compiler emits the branch-likely form.",
   "by": "claude-haiku-1",
@@ -21449,15 +21431,6 @@
   "score_before": 2765,
   "score_after": 2765,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7381aec9257e7b90e914c9c831fff6ab9c04253d910054ce33ee3b8145a25d49"
- },
- {
-  "function": "func_800EC3C4",
-  "text": "Compiled the current m2c-cleaned candidate once (revision e6b52c64fb77bff197ad, score 5653; saved best 5433 still better). Remaining diff is structural: target frame is 0x80 (saved ra/s0-s3 at 0x78..0x68, so only about 0x18 of saved area plus locals), mine is 0x98. The target does not spill sp18/sp28/sp38 as I wrote them. Target loads D_800CDF3C via `lui $a1` + `addiu $a1,%lo` + `lw $v0,($a1)` (base pointer in $a1), while mine uses `lui $v0` per access. Target also keeps arg1 in a register before copying args (move $s2,$a0; move $a3,$a1; move $s1,$a3). Next step: shrink locals first. Try sp18 as s32[4] only, sp28 as s32[2] only, and sp38 as a plain s32[12] (0x30 bytes), then check the frame reaches 0x80 before touching register order. Also compare the first `lui $a1` with D_800CDF3C by making sp18 initialised via a local base pointer.",
-  "by": "claude-haiku-2",
-  "created_at": 1795947885.678358,
-  "score_before": 6158,
-  "score_after": 5653,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bd952771841da81e4348ca216c90b90e8ba7632c221d02c95468a26abad98955"
  },
  {
   "function": "func_80052F2C",
@@ -25765,14 +25738,6 @@
   "created_at": 1795864402.412145,
   "score_before": 7880,
   "score_after": 5980
- },
- {
-  "function": "func_800EC3C4",
-  "text": "Profile probe: this saved C scores 4888 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float -fforce-addr (the target reads offsets off a register holding a symbol's address), 5513 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795865768.83315,
-  "score_before": 5513,
-  "score_after": 4888
  },
  {
   "function": "func_802341DC_code_8022EED0",
@@ -30543,15 +30508,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:63ddd96eea8f5f61b51a490fe3edfe0f66418b0607529c5a4de7828e775aba75"
  },
  {
-  "function": "func_800EC3C4",
-  "text": "Cannot get closer under the project's fixed profile: best C scores 4343 with sn-n64-272-0001 -O1; every source-level tweak tried (temp2 removal 4348) is neutral or worse. The target appears built with -fforce-addr: same source scores 3708 with -fforce-addr, which the project profile cannot apply via compile_and_diff and which suggest() would refuse without an exact match. Other profiles all worse (-O2 13735, gcc-2.7.2-kmc -O1 4518, sn-n64-272-0004/0006 >5800). A profile suggestion for this function/range is the real blocker; hand this function to a later pass after that is resolved. Current saved best revision 4d031538cc6d6e4c67f3 (4343).",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796003667.415431,
-  "score_before": 4343,
-  "score_after": 4343,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bd952771841da81e4348ca216c90b90e8ba7632c221d02c95468a26abad98955"
- },
- {
   "function": "func_800E7858",
   "text": "Score 45, 36/36 insns, 9 pure register diffs: target byte load v0 + arg2 sign-ext v1 + final result in t0; ours swapped (byte v1, arg2 v0, result v1). Tried operand swap (50), removing t0 local (245), inline read helper (1105), switch case order, arg1 s32 (295), declaration order, all compiler profiles (all 45), try_local_repairs 3 families (no gain).",
   "by": "opencode-hy4-flash-free-3",
@@ -31291,14 +31247,6 @@
   "created_at": 1796009018.210912,
   "score_before": 21012,
   "score_after": 21012
- },
- {
-  "function": "func_800EC3C4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Hard 300+ instruction function. Handoff from previous agents: -fforce-addr profile gives 3708-4888 vs 4343 under project -O1; no exact result yet. Not attempted this session; switching to small functions.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796009037.5035741,
-  "score_before": 4343,
-  "score_after": 4343
  },
  {
   "function": "func_8004A158",
@@ -32374,15 +32322,6 @@
   "created_at": 1796013745.298748,
   "score_before": 1120,
   "score_after": 1120
- },
- {
-  "function": "func_800EC3C4",
-  "text": "Best 766 at revision a4478df1b50a36d2e32a (baseline 778). KEY FIND: declaring the scratch buffer as `u8 sp38[0x20]` instead of `[0x30]` fixes the frame (-0x80 target vs -0x90) and removes all 6 frame-row mismatches; s64/double/aligned variants add nothing. Remaining 27 rows: regalloc, 6 reorders, 2 missing shifts, and `addiu $s0,$sp,0x38` target vs 0x30 candidate (an 8-byte hole at 0x30..0x37 in the original). Target's final angle math computes 2999*a via shifts (3a,<<4-a,<<3-a,<<3-a) then divides by 20480 (magic 0x66666667, sra 10, sign fix, sra 3); current C uses ((a*3000)>>3)/2560 \u2014 my direct 2999/20480 rewrite scored 928 (worse). A literal -0x500 store also scored 1256 (worse). More than 2800 prior repair trials exist; avoid repeating them.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796013769.1201909,
-  "score_before": 778,
-  "score_after": 766,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:bd952771841da81e4348ca216c90b90e8ba7632c221d02c95468a26abad98955"
  },
  {
   "function": "func_802341DC_code_8022EED0",
@@ -34990,15 +34929,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:963a523b944c2eba26fd0404920a79a0ba16cbdb2643cdf2fd512a317d1d016d"
  },
  {
-  "function": "func_800EC3C4",
-  "text": "Best 766 (97.4%). Large 303-insn function. Target frame -0x80; locals: sp18 at 0x18, sp28 at 0x28, sp38 at 0x38 (8-byte gap at 0x30-0x37 that candidate lacks). Register differences: D_80096A0C base in $a0 (not $v1), D_80108220 in $v1 (not $v0), clamp constant in $v0. -fforce-addr profile was also tried by earlier agents (worse).",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796027118.25388,
-  "score_before": 766,
-  "score_after": 766,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:bd952771841da81e4348ca216c90b90e8ba7632c221d02c95468a26abad98955"
- },
- {
   "function": "func_800E82C4",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 17; 9 differing rows (9 register; advisory).\nTarget: lbu $v0, 0x828($v0)\nCandidate: lbu $v1, 0x828($v0)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sra $v0, $v0, 0xf\n  = addu $v0, $a0, $v0\nr T: lbu $v0, 0x828($v0) | C: lbu $v1, 0x828($v0)\n  = j func_800E82C4+0x74\nr T: sll $v1, $a2, 0x10 | C: sll $v0, $a2, 0x10\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNew lead (2026-11-30): writing `x = arg2;` INSIDE each switch arm, then `t0_1 = (x + b) * 8 + 0x10` at the join, makes GCC emit the exact target instruction sequence: `sll $v1,$a2,16` in each jump delay slot, `sra $v1,$v1,16`, `addu $v0,$v0,$v1`. Score 50 with `(b + x)`, 45 with `(x + b)` \u2014 only 9 register rows remain (target: b in $v0, x in $v1, final temp in $t0; ours: b in $v1, x in $v0, final temp in $v1). All opcode/order rows match. Tried without effect: declaration order swap, register keyword, s16 x (no output change), `(s16)arg2` cast. Assignment-order swap (x before b) scored 1550. Need a way to flip local-alloc choices: b->$v0, x->$v1, temp->$t0. Candidate revision for this shape was a597c17130576c6e9c88 / 21454ffa488de65e4be3; claim expired before solving.",
   "by": "opencode-hy4-flash-free-4",
@@ -36325,15 +36255,6 @@
   "score_before": 2276,
   "score_after": 2276,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:324c319f9a0cbea117eabcc93971d4068358f350486def25e4ab339bf7c1edf9"
- },
- {
-  "function": "func_800EC3C4",
-  "text": "Best stays 766 (rev a4478df1b50a36d2e32a), 303 target vs 301 candidate insns; diff is overwhelmingly register allocation plus stack offsets. Compiler map suggests gcc-2.7.2-kmc -O1 -g but try_compiler gives 1241 there vs 766 under project SN64 -O1, so SN64 is correct. Tried three independent patches: (1) `>>3 /2560` -> `/20480` had a syntax error when applied with full expression; corrected patch scored 828 (target frame 0x80, ours 0x78; sra $v1,$t0,0xa vs 0xd). (2) direct `= 0xFE00U` for the -0x500 clamp -> 1256. (3) single-expression index for the 0x298C byte load -> 1231. Target's final arithmetic is `lh v1,0x4e(s2); v1*3000 via sll1/addu/sll4-subu/sll3-subu/sll3; magic 0x66666667; mfhi; sra v1,t0,0xa; sra v0,v0,31; subu; sra v1,v1,3` \u2014 that is `((x*3000)/2560)>>3`, NOT `(x*3000>>3)/2560` and NOT `/20480`. Target also needs `beql` (not `beq`) for switch case 1 and `addiu s0,sp,0x38` (ours 0x30, frame 0x78 vs 0x80).",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796033945.5035079,
-  "score_before": 1256,
-  "score_after": 828,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:bd952771841da81e4348ca216c90b90e8ba7632c221d02c95468a26abad98955"
  },
  {
   "function": "func_80047F7C",
@@ -38649,15 +38570,6 @@
   "score_before": 600,
   "score_after": 600,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ec42cea213d3cac05268b93fd849b0c48a7766a2330b7003a8c7acded24718d9"
- },
- {
-  "function": "func_800EC3C4",
-  "text": "303-insn function, best 766 (97.4%) after 104+ attempts. Remaining 27 rows: 1 opcode (target `beql $v1,$v0,0x318` vs ours `beq ... 0x314`), 1 stack (`addiu $s0,$sp,0x38` target vs `0x30` ours \u2014 the sp38 buffer sits 8 bytes too low), 17 regalloc, 6 reordered, 2 deleted. Compiler map says this range looks like KMC GCC 2.7.2, but try_compiler gcc-2.7.2-kmc -O1 -g scored 1241, worse than the SN64 -O1 baseline 766; SN64 is the correct profile. Branch-orientation local repairs all regressed badly. Highest-value next step: change the local layout so sp38 lands at sp+0x38 (add 8 bytes of preceding locals / reorder declarations), then separately rewrite the switch as an if/else chain to probe the beql. Do not repeat the branch_orientation variants.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796050818.176658,
-  "score_before": 766,
-  "score_after": 766,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bd952771841da81e4348ca216c90b90e8ba7632c221d02c95468a26abad98955"
  },
  {
   "function": "func_80223ABC_code_80222D60",
@@ -41539,5 +41451,93 @@
   "score_before": 1620,
   "score_after": 670,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:cf7df2cdef935ec5758e28305d75f25cf64bbbf7e209405b7b46bc61b92fbce8"
+ },
+ {
+  "function": "func_800EC3C4",
+  "text": "Not matched. Best rewrite I compiled (revision f948c1f5bacaa87b5283, score 6158) is a cleaned-up version of the m2c draft; saved best is 5433. Main structural diff: target frame is 0x80 (addiu $sp,-0x80) and mine is 0x98, so the local arrays are too large (sp18[4], sp28[2], sp38[0x30] total too much). Target passes &D_800CDF3C-style address (addiu $a1,%lo(D_800CDF3C)) to a helper, and copies the first word via lw, so sp18 may not be a 4-element copy at all. Next step: shrink/reshape the locals so the frame is 0x80 before touching register allocation; try a 16-byte struct copy for sp18 (needs a typedef declared at file scope, which compile_patch can't add inside the function).",
+  "by": "claude-haiku-6",
+  "created_at": 1795916128.061017,
+  "score_before": 6158,
+  "score_after": 6158,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bd952771841da81e4348ca216c90b90e8ba7632c221d02c95468a26abad98955"
+ },
+ {
+  "function": "func_800EC3C4",
+  "text": "Not matched. This session I tried a stripped-down version (globals + the three helper calls only, no control flow): score 27027, a stub with 61 of 303 target instructions, so it tells us nothing about the body. Do not use that approach. Target frame is 0x80 with ra, s0-s3 saved at 0x78..0x68; the saved-best C (5433) uses a 0x98 frame, so its local arrays are oversized. Next step: rebuild the full control flow from get_assembly, starting from the saved best, and resize sp18/sp28/sp38 until the prologue shows addiu $sp,-0x80 before tuning registers.",
+  "by": "claude-haiku-4",
+  "created_at": 1795944374.2544398,
+  "score_before": 6158,
+  "score_after": 6158,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bd952771841da81e4348ca216c90b90e8ba7632c221d02c95468a26abad98955"
+ },
+ {
+  "function": "func_800EC3C4",
+  "text": "Compiled the current m2c-cleaned candidate once (revision e6b52c64fb77bff197ad, score 5653; saved best 5433 still better). Remaining diff is structural: target frame is 0x80 (saved ra/s0-s3 at 0x78..0x68, so only about 0x18 of saved area plus locals), mine is 0x98. The target does not spill sp18/sp28/sp38 as I wrote them. Target loads D_800CDF3C via `lui $a1` + `addiu $a1,%lo` + `lw $v0,($a1)` (base pointer in $a1), while mine uses `lui $v0` per access. Target also keeps arg1 in a register before copying args (move $s2,$a0; move $a3,$a1; move $s1,$a3). Next step: shrink locals first. Try sp18 as s32[4] only, sp28 as s32[2] only, and sp38 as a plain s32[12] (0x30 bytes), then check the frame reaches 0x80 before touching register order. Also compare the first `lui $a1` with D_800CDF3C by making sp18 initialised via a local base pointer.",
+  "by": "claude-haiku-2",
+  "created_at": 1795947885.678358,
+  "score_before": 6158,
+  "score_after": 5653,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bd952771841da81e4348ca216c90b90e8ba7632c221d02c95468a26abad98955"
+ },
+ {
+  "function": "func_800EC3C4",
+  "text": "Profile probe: this saved C scores 4888 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float -fforce-addr (the target reads offsets off a register holding a symbol's address), 5513 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795865768.83315,
+  "score_before": 5513,
+  "score_after": 4888
+ },
+ {
+  "function": "func_800EC3C4",
+  "text": "Cannot get closer under the project's fixed profile: best C scores 4343 with sn-n64-272-0001 -O1; every source-level tweak tried (temp2 removal 4348) is neutral or worse. The target appears built with -fforce-addr: same source scores 3708 with -fforce-addr, which the project profile cannot apply via compile_and_diff and which suggest() would refuse without an exact match. Other profiles all worse (-O2 13735, gcc-2.7.2-kmc -O1 4518, sn-n64-272-0004/0006 >5800). A profile suggestion for this function/range is the real blocker; hand this function to a later pass after that is resolved. Current saved best revision 4d031538cc6d6e4c67f3 (4343).",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796003667.415431,
+  "score_before": 4343,
+  "score_after": 4343,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bd952771841da81e4348ca216c90b90e8ba7632c221d02c95468a26abad98955"
+ },
+ {
+  "function": "func_800EC3C4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Hard 300+ instruction function. Handoff from previous agents: -fforce-addr profile gives 3708-4888 vs 4343 under project -O1; no exact result yet. Not attempted this session; switching to small functions.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796009037.5035741,
+  "score_before": 4343,
+  "score_after": 4343
+ },
+ {
+  "function": "func_800EC3C4",
+  "text": "Best 766 at revision a4478df1b50a36d2e32a (baseline 778). KEY FIND: declaring the scratch buffer as `u8 sp38[0x20]` instead of `[0x30]` fixes the frame (-0x80 target vs -0x90) and removes all 6 frame-row mismatches; s64/double/aligned variants add nothing. Remaining 27 rows: regalloc, 6 reorders, 2 missing shifts, and `addiu $s0,$sp,0x38` target vs 0x30 candidate (an 8-byte hole at 0x30..0x37 in the original). Target's final angle math computes 2999*a via shifts (3a,<<4-a,<<3-a,<<3-a) then divides by 20480 (magic 0x66666667, sra 10, sign fix, sra 3); current C uses ((a*3000)>>3)/2560 \u2014 my direct 2999/20480 rewrite scored 928 (worse). A literal -0x500 store also scored 1256 (worse). More than 2800 prior repair trials exist; avoid repeating them.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796013769.1201909,
+  "score_before": 778,
+  "score_after": 766,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:bd952771841da81e4348ca216c90b90e8ba7632c221d02c95468a26abad98955"
+ },
+ {
+  "function": "func_800EC3C4",
+  "text": "Best 766 (97.4%). Large 303-insn function. Target frame -0x80; locals: sp18 at 0x18, sp28 at 0x28, sp38 at 0x38 (8-byte gap at 0x30-0x37 that candidate lacks). Register differences: D_80096A0C base in $a0 (not $v1), D_80108220 in $v1 (not $v0), clamp constant in $v0. -fforce-addr profile was also tried by earlier agents (worse).",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796027118.25388,
+  "score_before": 766,
+  "score_after": 766,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:bd952771841da81e4348ca216c90b90e8ba7632c221d02c95468a26abad98955"
+ },
+ {
+  "function": "func_800EC3C4",
+  "text": "Best stays 766 (rev a4478df1b50a36d2e32a), 303 target vs 301 candidate insns; diff is overwhelmingly register allocation plus stack offsets. Compiler map suggests gcc-2.7.2-kmc -O1 -g but try_compiler gives 1241 there vs 766 under project SN64 -O1, so SN64 is correct. Tried three independent patches: (1) `>>3 /2560` -> `/20480` had a syntax error when applied with full expression; corrected patch scored 828 (target frame 0x80, ours 0x78; sra $v1,$t0,0xa vs 0xd). (2) direct `= 0xFE00U` for the -0x500 clamp -> 1256. (3) single-expression index for the 0x298C byte load -> 1231. Target's final arithmetic is `lh v1,0x4e(s2); v1*3000 via sll1/addu/sll4-subu/sll3-subu/sll3; magic 0x66666667; mfhi; sra v1,t0,0xa; sra v0,v0,31; subu; sra v1,v1,3` \u2014 that is `((x*3000)/2560)>>3`, NOT `(x*3000>>3)/2560` and NOT `/20480`. Target also needs `beql` (not `beq`) for switch case 1 and `addiu s0,sp,0x38` (ours 0x30, frame 0x78 vs 0x80).",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796033945.5035079,
+  "score_before": 1256,
+  "score_after": 828,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:bd952771841da81e4348ca216c90b90e8ba7632c221d02c95468a26abad98955"
+ },
+ {
+  "function": "func_800EC3C4",
+  "text": "303-insn function, best 766 (97.4%) after 104+ attempts. Remaining 27 rows: 1 opcode (target `beql $v1,$v0,0x318` vs ours `beq ... 0x314`), 1 stack (`addiu $s0,$sp,0x38` target vs `0x30` ours \u2014 the sp38 buffer sits 8 bytes too low), 17 regalloc, 6 reordered, 2 deleted. Compiler map says this range looks like KMC GCC 2.7.2, but try_compiler gcc-2.7.2-kmc -O1 -g scored 1241, worse than the SN64 -O1 baseline 766; SN64 is the correct profile. Branch-orientation local repairs all regressed badly. Highest-value next step: change the local layout so sp38 lands at sp+0x38 (add 8 bytes of preceding locals / reorder declarations), then separately rewrite the switch as an if/else chain to probe the beql. Do not repeat the branch_orientation variants.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796050818.176658,
+  "score_before": 766,
+  "score_after": 766,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bd952771841da81e4348ca216c90b90e8ba7632c221d02c95468a26abad98955"
  }
 ]

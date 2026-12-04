@@ -20,7 +20,7 @@ void func_800EC3C4(void *arg0, s16 arg1, s16 arg2) {
 int __repair_literal;
 
     s32 sp18[4];
-    s32 sp28[2];
+    s32 sp28[3];
     u8 sp38[0x20];
     s16 temp_v0_2_1;
     s16 temp_v0_2_2;
@@ -175,5 +175,5 @@ block_21:
     (*(s16 *)((s8 *)arg0 + 0x1A)) = (s16) (temp_v1_2 - ((var_v0_7 >> 5) << 5));
     __repair_temp_v1_2_2 = (s32) ((s8 *)arg0 - 0x320);
     temp_a0_3 = (void *)((s32)D_802081A8 + (((__repair_temp_v1_2_2 - (s32)D_80108220) >> 7) * 0x270));
-    (*(u16 *)((s8 *)temp_a0_3 + 0xBC)) = (u16) (((*(u16 *)((s8 *)temp_a0_3 + 0xBC)) + ((((s16) (*(u16 *)((s8 *)arg0 + 0x4E)) * 0xBB8) >> 3) / 2560)) & 0x3FF);
+    (*(u16 *)((s8 *)temp_a0_3 + 0xBC)) = (u16) (((*(u16 *)((s8 *)temp_a0_3 + 0xBC)) + ((((s16) (*(u16 *)((s8 *)arg0 + 0x4E)) * 0xBB8) / 2560) >> 3)) & 0x3FF);
 }
