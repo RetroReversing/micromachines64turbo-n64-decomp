@@ -41,14 +41,8 @@ block_6:
   var_s0 += 1;
   if (var_s0 == D_80093274 || D_80093264 != 1)
   {
-    s32 count = D_80093274;
-    if (var_s0 < count)
-    {
-    loop_0:
-      *(s32 *) (D_800B8590 + ((var_s0 * 2 + var_s0) * 8)) = 0;
-      var_s0 += 1;
-      if (var_s0 < count)
-        goto loop_0;
+    for (; var_s0 < D_80093274; var_s0++) {
+      *(s32 *) ((u32)D_800B8590 + ((var_s0 * 2 + var_s0) << 3)) = 0;
     }
 exhausted:
     func_800CEA20(arg0);
