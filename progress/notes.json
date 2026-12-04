@@ -18821,15 +18821,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:348513191a644266cfa36287c9efc22c858214ed632e4a8cf8258b51e3fbf9e6"
  },
  {
-  "function": "func_8005271C",
-  "text": "Not matched. Saved candidate (f8188f5) does not compile (exit 33 from cc1n64, undeclared D_802081E8/D_800B858C in the machine-draft check). Rewrote it without gotos as revision 9e03e9ce7bd473323ddc: scores 11212, worse than saved best 10118. Target saves $s0-$s4 with the loop vars live across calls; mine uses fewer saved regs, so the frame and register allocation differ from the start. Control-flow facts verified from asm: record stride 0x270 (i*0x270 = i*0x27*16) for D_802081A8 and D_802081E4/E6/E8; 24-byte table entries at D_800B8580 (s32 count @+0, u8 flag @+4, u8 @+5, s16 @+6, u16 @+8/+10/+12); D_800B8560 state switch (2 -> func_80053270, >=3 path, state 1 counter over 0x12E field).\nNext step: fix the frame first. Make the three loop indices (and the state==2/3 paths) separate locals so that $s0-$s4 are all live across the calls, then compare the prologue with get_assembly before tuning control flow.",
-  "by": "claude-haiku-5",
-  "created_at": 1795942235.993741,
-  "score_before": 10118,
-  "score_after": 10118,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8289de7933ed1cb6640f5ee1b90a670b4d79a493994c555ba774a87a60460e07"
- },
- {
   "function": "func_800CFA70",
   "text": "Best 4100 is still far from a match. Main gaps: register allocation and the per-loop base reload; control flow is otherwise close.",
   "by": "claude-haiku-2",
@@ -19285,14 +19276,6 @@
   "score_before": 2330,
   "score_after": 2330,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a2e3c3f6e30797e2b55f375ad8830e06b746b7184982bd9b0141181c70187a17"
- },
- {
-  "function": "func_8005271C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Saved best (f8188f5, permuter output, historical 10118) is mangled: gotos jump into the wrong branch (block_49, block_46, block_23), and the extern list has stray names. Start from a clean rewrite, not from this candidate.",
-  "by": "claude-haiku-4",
-  "created_at": 1795943997.197014,
-  "score_before": 10118,
-  "score_after": 10118
  },
  {
   "function": "func_8003A930",
@@ -28930,15 +28913,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:31e2413cc07da8567adfdd9e71c135c82f60cc674343861fbbfabf9fbf4eea2b"
  },
  {
-  "function": "func_8005271C",
-  "text": "260-insn monster, best score 10118 after ~5600 automatic trials across agents; not close. Target frame 0x40 with ra/s3/s2/s1/s0 saved at 0x38/0x34/0x30/0x2c/0x28. `volatile u64 scratch[3]` gives frame 0x38 (4 saves); scratch[4] gives 0x40 but shifts saves +4 (ra at 0x3c). Need 5 live s-regs plus an odd 4 bytes of local space. Target keeps s2=loop index, s1=&D_802081A8, s0=i*0x18, s3=&D_800B8580 across the D_80093264!=1 loop; candidate swaps s1/s2 and has no s3 base. Target's first global load is `lui a0,%hi(D_80093264); lw a0,...` reused as constant 1 in `beq v1,a0,2780`; candidate uses v1. Target's >=3 branch is `slti v0,v1,3; beql v0,zero,2770`; candidate emits inverted `bnez v0`. Target calls func_800CFDEC(void) in a block that is unreachable (`addiu v1,zero,0x3c; addiu v0,zero,1; bne v1,v0,2874` always taken); candidate's CFDEC(var_a0) is wrong. Target stores D_800B8568=0 only in block_23 (sw zero at 80052878), never at function entry; removing the entry store and adding it in block_23 changed 10264 -> 10142 (still worse than saved best 10118, which keeps semantically wrong ops that happen to match more bytes). Matched-callee prototypes: func_80053248(s32), func_8005401C(void), func_800CFDEC(void), func_800D1730(void).\nRemoved initial D_800B8568=0, added it in block_23, changed func_800CFDEC to void/no-args; also tested scratch[3] vs scratch[4] for frame size.\nFrame 0x38->0x40 with scratch[4] but saves shift +4; correct-store version scored 10142 vs saved best 10118. Register allocation still inverted (s1/s2 swapped, D_80093264 in v1 not a0); 114 reordered rows remain.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795996926.254645,
-  "score_before": 10118,
-  "score_after": 10118,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8289de7933ed1cb6640f5ee1b90a670b4d79a493994c555ba774a87a60460e07"
- },
- {
   "function": "func_800E3640",
   "text": "Best 3610 (80.1%), 182 target vs 175 ours. Recursive quicksort. Register-role shift plus structural loop differences; declaration-order and local-repair probes did not help. Needs a whole-block control-flow rewrite, not small patches.",
   "by": "opencode-hy4-flash-free-7",
@@ -29300,14 +29274,6 @@
   "score_after": 1205
  },
  {
-  "function": "func_8005271C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile spent: this 260-insn -O1 function has ~5600 prior trials and best score 10118; prioritising near-match open functions (scores 5-60) this session. Target prologue is -O1 style (frame 0x40, ra/s3/s2/s1/s0 at 0x38/0x34/0x30/0x2c/0x28, delay-slot-filled branches), so the KMC -O0 profile does not apply here. Prior handoff (five live s-regs plus odd 4 bytes of local space) remains the best lead.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796000021.0369449,
-  "score_before": 10118,
-  "score_after": 10118
- },
- {
   "function": "func_80065FCC",
   "text": "Best: revision 011df861241108883312, score 915 (21 diff rows: 11 regalloc, 2 operand, 2 reordered, 4 deleted, 1 inserted, 1 opcode). Target 111 insns, draft 107. Fully decoded: outer do-while(var_t2&0xFF) with var_t3 loop; inner do-while(var_t1&0xFF)<(D_80093274-1); var_a1=var_t1&0xFF; bytes D_800BD390[var_a1] and D_800BD391[var_a1]; idx1/idx2 = byte*0x270; checks D_802082D8[idx]==0 twice, then (s16)D_802082E6[idx2] > (s16)D_802082E6[idx1], else equality on E6 and (s16)D_802082EA[idx1] > (s16)D_802082EA[idx2]; swaps the two bytes. Target registers: a3=first byte (kept live), t0=second byte, v0/v1=multiply temps, a2=idx1, a0=idx2, t1=inner loop, t2=var_t2, t3=var_t3. Target emits `move $v0,$a3` (x3), `move $v0,$t0`, `move $v1,$t0`, `move $v1,$a3` before each *0x270; draft instead loads first byte into v1 and emits `andi $v0,$t0,0xff`. FAILED this session: clean for/continue rewrite 3085; s32 temp_t0 1510; u8 temp_a3 1230; direct array accesses in the four multiplies 2600; local repairs s32 temp_t0 1510 / inverted branch 3865 / do-while wrapper on the copy 930; compilers KMC -O1 -g 1680, KMC -O2 5565, 2.8.1 (from earlier). KMC hint in compiler_map is a quirk; current SN64 is correct.",
   "by": "opencode-hy4-flash-free-6",
@@ -29561,15 +29527,6 @@
   "score_before": 165,
   "score_after": 165,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a793651b623dac2ca815c3ee6db5f9c82cb3aac0efc8b1a4c9c33f9b31dfd1a2"
- },
- {
-  "function": "func_8005271C",
-  "text": "Confirmed the inherited `volatile u64 scratch[3]` is load-bearing: removing it drops the frame from 0x38 to 0x28 (score 12306). Restoring it gives 10118; changing it to scratch[4] gives frame 0x40 but shifts the four saved registers to 0x3c/0x38/0x34/0x30 (score 10264). Target prologue saves five regs: ra/s3/s2/s1/s0 at 0x38/0x34/0x30/0x2c/0x28 with frame 0x40; ours saves only ra/s2/s1/s0. So the real fix is to force a fourth s-register live across calls (likely var_s2_3 plus temp_s1/temp_s0_3 or var_a0), not just a bigger scratch array. Mismatch focus remains calls/arguments and 112 reordered rows; ~5600 prior trials exist, so prefer a fresh structural idea (e.g. make each state's loop index and the state==2/3 temporaries separate `register` locals) over another permutation.\nscratch[3] baseline rechecked at 10118 (frame 0x38, four saved regs); scratch[4] patch scored 10264 (frame 0x40, still four saved regs, ra at 0x3c).\nFrame can be enlarged, but the missing fifth saved register (s3) is the real prologue difference; scratch size alone cannot fix it.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796001785.1363158,
-  "score_before": 10118,
-  "score_after": 10118,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8289de7933ed1cb6640f5ee1b90a670b4d79a493994c555ba774a87a60460e07"
  },
  {
   "function": "func_800EF188",
@@ -31722,14 +31679,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:37e5f0b48b3ea95e787f9a021c3f30e32827dc82e41c1b03c22cf0818084fdf0"
  },
  {
-  "function": "func_8005271C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] 260-insn -O1 function with ~5600 prior trials and best score 10118; inherited candidate is mangled (gotos into wrong branches). No compile spent this session; deprioritised in favour of near-match functions.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796015274.0357509,
-  "score_before": 10118,
-  "score_after": 10118
- },
- {
   "function": "func_80231464_code_8022EED0",
   "text": "Best remains 1065 (revision cbee0368742d2a114475, restored as current). All real differences are confined to the 5x5 vertex-building loop (target lines 31-110); the entire display-list command-emission tail (lines 110-359) matches byte-for-byte. Target keeps outer loop var in t2, row5=(i&0xffff)*5 in t3, row5*4 in t4, a3<<5 in t5, a3*0x72 base in t6, vertex base in a0. Best candidate puts outer var in t3 and row5 in t2, masks temp_a3 immediately instead of after row5, precomputes temp_v1_2 early, and recomputes the vertex base twice (361 insns vs 359, both branch offsets 3 bytes short).\n\nTried this session, all judged: (1) struct VtxRec with fully hoisted invariants + t6base including D_802440C8 => 2255 (bad: materialized extra base registers, wrong relocations); (2) partial hoist of index/row5/a3x32 + vtx + swapped temp/temp_a2 order => 1510; (3) minimal vtx local only (keep m2c expressions) => 1325, closest new result, 360 insns; (4) vtx + inline temp_v1_2 + swapped order => 1485. None beat 1065, so saved_best was restored before release.",
   "by": "opencode-hy4-flash-free-3",
@@ -33516,15 +33465,6 @@
   "score_after": 8948
  },
  {
-  "function": "func_8005271C",
-  "text": "Improved best 10118 -> 9995 (verified) with three structural fixes on revision 99dcd2e83222245affce: removed bogus function-entry `D_800B8568 = 0;` (target has no such entry store), moved that zero store into block_23 after `D_800B8560 = 2;` (target .L80052874), kept `func_800CFDEC(var_a0)` (target jal has no extra $a0 setup because $a0 already holds var_a0), and added `s32 *var_v1 = (s32*)D_800B8580` in the else path reused for the -1 decrement (creates the target's $s3 base, frame now 0x40). Clean m2c-draft rewrite without `volatile u64 scratch[3]` scored 13496 (frame 0x20); do not drop the scratch padding. Flat early-exit rewrite and `!= D_80093264` both scored 10305 (worse; the latter alone is the cause). Remaining 187 diff rows are mostly reordering/branch polarity: target still has beql $v0,$zero at row 115, early jumps to common exit +0x3f0, and `lui $a0,%hi(D_80093264)` where ours uses $v1.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796025757.7532952,
-  "score_before": 13496,
-  "score_after": 9995,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:8289de7933ed1cb6640f5ee1b90a670b4d79a493994c555ba774a87a60460e07"
- },
- {
   "function": "func_80236E40_code_8022EED0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Huge 657-insn switch-heavy function, best 23700 (project) / 21985 (as0004). Saved candidate does not even build: D_80257AF4/D_80257AFC/D_8022E518 undeclared, temp_a1_7/temp_a1_8 used before assignment; nested-if tree instead of a real switch. Far from match; pivoting to near-match functions (score < 60). Next step: add missing externs, rewrite the m2c nested-if tree as a real C switch on arg0 & 0xFF and initialize temps before use.",
   "by": "opencode-hy4-flash-free-3",
@@ -34741,15 +34681,6 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
- },
- {
-  "function": "func_8005271C",
-  "text": "func_8005271C (260 insns) remains at best 9995 (61.5% match) after many sessions. Target has a single common epilogue at .L80052B0C: all early exits are `j .L80052B0C`, not `return` statements; candidate emits duplicated epilogues and `bnez`-based branches. Target prologue loads D_80093264 into $a0 (candidate $v1), branches with `beql $v0,$zero,.L80052770` and `beq $v1,$a0` (candidate uses bne/bnez), and has a different block layout (D_800B8560==1 loop at .L80052780, big else-branch loop at .L80052980). Tried this session: recompile of saved best = 9995 (no-op, exact source reached before); prior agents tried flat early-return rewrite and `!= D_80093264` polarity change, both 10305 and reverted.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796031319.4728131,
-  "score_before": 9995,
-  "score_after": 9995,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:8289de7933ed1cb6640f5ee1b90a670b4d79a493994c555ba774a87a60460e07"
  },
  {
   "function": "func_80090EB0",
@@ -41539,5 +41470,74 @@
   "score_before": 1085,
   "score_after": 1085,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:11831659ba7b7c57b5f6e811850452932191f8ec99b700c4eb477ecd518429f7"
+ },
+ {
+  "function": "func_8005271C",
+  "text": "Not matched. Saved candidate (f8188f5) does not compile (exit 33 from cc1n64, undeclared D_802081E8/D_800B858C in the machine-draft check). Rewrote it without gotos as revision 9e03e9ce7bd473323ddc: scores 11212, worse than saved best 10118. Target saves $s0-$s4 with the loop vars live across calls; mine uses fewer saved regs, so the frame and register allocation differ from the start. Control-flow facts verified from asm: record stride 0x270 (i*0x270 = i*0x27*16) for D_802081A8 and D_802081E4/E6/E8; 24-byte table entries at D_800B8580 (s32 count @+0, u8 flag @+4, u8 @+5, s16 @+6, u16 @+8/+10/+12); D_800B8560 state switch (2 -> func_80053270, >=3 path, state 1 counter over 0x12E field).\nNext step: fix the frame first. Make the three loop indices (and the state==2/3 paths) separate locals so that $s0-$s4 are all live across the calls, then compare the prologue with get_assembly before tuning control flow.",
+  "by": "claude-haiku-5",
+  "created_at": 1795942235.993741,
+  "score_before": 10118,
+  "score_after": 10118,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8289de7933ed1cb6640f5ee1b90a670b4d79a493994c555ba774a87a60460e07"
+ },
+ {
+  "function": "func_8005271C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Saved best (f8188f5, permuter output, historical 10118) is mangled: gotos jump into the wrong branch (block_49, block_46, block_23), and the extern list has stray names. Start from a clean rewrite, not from this candidate.",
+  "by": "claude-haiku-4",
+  "created_at": 1795943997.197014,
+  "score_before": 10118,
+  "score_after": 10118
+ },
+ {
+  "function": "func_8005271C",
+  "text": "260-insn monster, best score 10118 after ~5600 automatic trials across agents; not close. Target frame 0x40 with ra/s3/s2/s1/s0 saved at 0x38/0x34/0x30/0x2c/0x28. `volatile u64 scratch[3]` gives frame 0x38 (4 saves); scratch[4] gives 0x40 but shifts saves +4 (ra at 0x3c). Need 5 live s-regs plus an odd 4 bytes of local space. Target keeps s2=loop index, s1=&D_802081A8, s0=i*0x18, s3=&D_800B8580 across the D_80093264!=1 loop; candidate swaps s1/s2 and has no s3 base. Target's first global load is `lui a0,%hi(D_80093264); lw a0,...` reused as constant 1 in `beq v1,a0,2780`; candidate uses v1. Target's >=3 branch is `slti v0,v1,3; beql v0,zero,2770`; candidate emits inverted `bnez v0`. Target calls func_800CFDEC(void) in a block that is unreachable (`addiu v1,zero,0x3c; addiu v0,zero,1; bne v1,v0,2874` always taken); candidate's CFDEC(var_a0) is wrong. Target stores D_800B8568=0 only in block_23 (sw zero at 80052878), never at function entry; removing the entry store and adding it in block_23 changed 10264 -> 10142 (still worse than saved best 10118, which keeps semantically wrong ops that happen to match more bytes). Matched-callee prototypes: func_80053248(s32), func_8005401C(void), func_800CFDEC(void), func_800D1730(void).\nRemoved initial D_800B8568=0, added it in block_23, changed func_800CFDEC to void/no-args; also tested scratch[3] vs scratch[4] for frame size.\nFrame 0x38->0x40 with scratch[4] but saves shift +4; correct-store version scored 10142 vs saved best 10118. Register allocation still inverted (s1/s2 swapped, D_80093264 in v1 not a0); 114 reordered rows remain.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795996926.254645,
+  "score_before": 10118,
+  "score_after": 10118,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8289de7933ed1cb6640f5ee1b90a670b4d79a493994c555ba774a87a60460e07"
+ },
+ {
+  "function": "func_8005271C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile spent: this 260-insn -O1 function has ~5600 prior trials and best score 10118; prioritising near-match open functions (scores 5-60) this session. Target prologue is -O1 style (frame 0x40, ra/s3/s2/s1/s0 at 0x38/0x34/0x30/0x2c/0x28, delay-slot-filled branches), so the KMC -O0 profile does not apply here. Prior handoff (five live s-regs plus odd 4 bytes of local space) remains the best lead.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796000021.0369449,
+  "score_before": 10118,
+  "score_after": 10118
+ },
+ {
+  "function": "func_8005271C",
+  "text": "Confirmed the inherited `volatile u64 scratch[3]` is load-bearing: removing it drops the frame from 0x38 to 0x28 (score 12306). Restoring it gives 10118; changing it to scratch[4] gives frame 0x40 but shifts the four saved registers to 0x3c/0x38/0x34/0x30 (score 10264). Target prologue saves five regs: ra/s3/s2/s1/s0 at 0x38/0x34/0x30/0x2c/0x28 with frame 0x40; ours saves only ra/s2/s1/s0. So the real fix is to force a fourth s-register live across calls (likely var_s2_3 plus temp_s1/temp_s0_3 or var_a0), not just a bigger scratch array. Mismatch focus remains calls/arguments and 112 reordered rows; ~5600 prior trials exist, so prefer a fresh structural idea (e.g. make each state's loop index and the state==2/3 temporaries separate `register` locals) over another permutation.\nscratch[3] baseline rechecked at 10118 (frame 0x38, four saved regs); scratch[4] patch scored 10264 (frame 0x40, still four saved regs, ra at 0x3c).\nFrame can be enlarged, but the missing fifth saved register (s3) is the real prologue difference; scratch size alone cannot fix it.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796001785.1363158,
+  "score_before": 10118,
+  "score_after": 10118,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8289de7933ed1cb6640f5ee1b90a670b4d79a493994c555ba774a87a60460e07"
+ },
+ {
+  "function": "func_8005271C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 260-insn -O1 function with ~5600 prior trials and best score 10118; inherited candidate is mangled (gotos into wrong branches). No compile spent this session; deprioritised in favour of near-match functions.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796015274.0357509,
+  "score_before": 10118,
+  "score_after": 10118
+ },
+ {
+  "function": "func_8005271C",
+  "text": "Improved best 10118 -> 9995 (verified) with three structural fixes on revision 99dcd2e83222245affce: removed bogus function-entry `D_800B8568 = 0;` (target has no such entry store), moved that zero store into block_23 after `D_800B8560 = 2;` (target .L80052874), kept `func_800CFDEC(var_a0)` (target jal has no extra $a0 setup because $a0 already holds var_a0), and added `s32 *var_v1 = (s32*)D_800B8580` in the else path reused for the -1 decrement (creates the target's $s3 base, frame now 0x40). Clean m2c-draft rewrite without `volatile u64 scratch[3]` scored 13496 (frame 0x20); do not drop the scratch padding. Flat early-exit rewrite and `!= D_80093264` both scored 10305 (worse; the latter alone is the cause). Remaining 187 diff rows are mostly reordering/branch polarity: target still has beql $v0,$zero at row 115, early jumps to common exit +0x3f0, and `lui $a0,%hi(D_80093264)` where ours uses $v1.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796025757.7532952,
+  "score_before": 13496,
+  "score_after": 9995,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:8289de7933ed1cb6640f5ee1b90a670b4d79a493994c555ba774a87a60460e07"
+ },
+ {
+  "function": "func_8005271C",
+  "text": "func_8005271C (260 insns) remains at best 9995 (61.5% match) after many sessions. Target has a single common epilogue at .L80052B0C: all early exits are `j .L80052B0C`, not `return` statements; candidate emits duplicated epilogues and `bnez`-based branches. Target prologue loads D_80093264 into $a0 (candidate $v1), branches with `beql $v0,$zero,.L80052770` and `beq $v1,$a0` (candidate uses bne/bnez), and has a different block layout (D_800B8560==1 loop at .L80052780, big else-branch loop at .L80052980). Tried this session: recompile of saved best = 9995 (no-op, exact source reached before); prior agents tried flat early-return rewrite and `!= D_80093264` polarity change, both 10305 and reverted.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796031319.4728131,
+  "score_before": 9995,
+  "score_after": 9995,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:8289de7933ed1cb6640f5ee1b90a670b4d79a493994c555ba774a87a60460e07"
  }
 ]
