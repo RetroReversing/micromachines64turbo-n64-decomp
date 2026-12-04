@@ -2,8 +2,8 @@
 s32 func_8002B4BC();
 void func_8002B4CC();
 void func_80031B14();
-s32 func_80068454();
-s32 func_800684A0();
+s32 func_80068454(void);
+s32 func_800684A0(void);
 void func_800EA7A0();
 extern char D_80100598[];
 extern s32 D_801005A0;
@@ -34,19 +34,19 @@ void updateVehicleSelectState(void) {
         D_8011EB7C = 1;
         return;
     case 1:
-        if ((func_8002B4BC() & 0xFF) == 1) {
-block_20:
-            D_8011EB7C = 2;
+        if ((func_8002B4BC() & 0xFF) != 1) {
             return;
         }
+        goto block_20;
     default:
         return;
     case 2:
         temp_s0 = func_80068454();
-        temp_v0 = func_800684A0();
-        temp_v0_2 = temp_v0 ^ D_801005A0;
-        D_801005A0 = temp_v0;
-        temp_v1 = temp_v0_2 & temp_v0;
+        temp_v1 = func_800684A0();
+        temp_v0_2 = temp_v1 ^ D_801005A0;
+        D_801005A0 = temp_v1;
+        temp_v0 = temp_v0_2 & temp_v1;
+        temp_v1 = temp_v0;
         if ((temp_s0 & 4) || (temp_v1 & 0x200)) {
             if (D_80122525 != 0) {
                 D_8011EB7E = 0xB;
@@ -78,7 +78,9 @@ block_14:
         return;
     case 3:
         if (D_8011EB7E == 0) {
-            goto block_20;
+block_20:
+            D_8011EB7C = 2;
+            return;
         }
         D_8011EB7E -= 1;
         D_8011EB86 += D_8011EB85 * 5;
@@ -89,15 +91,15 @@ block_14:
             D_8011EB7E = 0xF;
             return;
         }
-block_26:
-        D_8011EB7E -= 1;
-        return;
+        goto block_26;
     case 5:
         if (D_8011EB7E == 0) {
             D_8011EB7C = 6;
             return;
         }
-        goto block_26;
+block_26:
+        D_8011EB7E -= 1;
+        return;
     case 6:
         if (D_8011EB82 >= 0xF1) {
             D_8011EB7C = 7;
