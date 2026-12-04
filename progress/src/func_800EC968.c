@@ -53,7 +53,13 @@ void func_800EC968(s8 *arg0, s32 arg1)
           var_s0 = &var_s0[sprintf(var_s0, &D_800CDF54, func_800EA908(9), *((u8 *) (((s8 *) D_80096A0C) + 0x2952)))];
           break;
         case 7:
-          var_s0 = &var_s0[sprintf(var_s0, &D_800CDF5C, func_80058C7C(*((u8 *) (((s8 *) (D_80096A0C + var_s1)) + 0x75))), *((u8 *) (((s8 *) ((D_80096A0C + ((*((u8 *) (((s8 *) (D_80096A0C + (var_s1 * 0x10))) + 0x298A))) * 0x510)) + ((*((u8 *) (((s8 *) (D_80096A0C + var_s1)) + 0x75))) * 0xC))) + 0x442)))];
+          {
+ int name = func_80058C7C(*((u8 *)(D_80096A0C + var_s1) + 0x75));
+ u8 *base = D_80096A0C;
+ int col = *((base + var_s1) + 0x75) * 12;
+ int row = ((u8 *)((u32)base + (var_s1 << 4)))[0x298a] * 0x510;
+ var_s0 += sprintf(var_s0, &D_800CDF5C, name, (base + (col + row))[0x442]);
+}
           break;
         case 4:
         case 6:
@@ -63,7 +69,11 @@ void func_800EC968(s8 *arg0, s32 arg1)
           }
           else
           {
-            var_s0 = &var_s0[sprintf(var_s0, &D_800CDF54, func_800EA908(0xA), *((u16 *) (((s8 *) (D_80096A0C + ((*((u8 *) (((s8 *) (D_80096A0C + (var_s1 * 0x10))) + 0x298A))) * 0x510))) + 0x416)))];
+            int name = func_800EA908(0xA);
+ u8 *base = D_80096A0C;
+ u8 *slot = base + var_s1 * 16;
+ int offset = slot[0x298a] * 0x510;
+ var_s0 += sprintf(var_s0, &D_800CDF54, name, *(u16 *)(base + offset + 0x416));
           }
           break;
         case 5:
@@ -74,36 +84,39 @@ void func_800EC968(s8 *arg0, s32 arg1)
           }
           else
           {
-            var_s0 = &var_s0[sprintf(var_s0, &D_800CDF54, func_800EA908(0xB), *((u16 *) (((s8 *) (D_80096A0C + ((*((u8 *) (((s8 *) (D_80096A0C + (var_s1 * 0x10))) + 0x298A))) * 0x510))) + 0x418)))];
+            int name = func_800EA908(0xB);
+            u8 *base = D_80096A0C;
+            u8 *slot = base + var_s1 * 16;
+            int offset = slot[0x298a] * 0x510;
+            var_s0 += sprintf(var_s0, &D_800CDF54, name, *(u16 *)(base + offset + 0x418));
           }
           break;
-        case 11:
-          if ((*((u8 *) (((s8 *) D_80096A0C) + 0x6F))) == 1)
-          {
-            var_a0 = inline_fn2(((s8 *) (((*((u8 *) (((s8 *) D_80096A0C) + 0x72))) + ((*((u8 *) (((s8 *) D_80096A0C) + 0x72))) + ((*((u8 *) (((s8 *) D_80096A0C) + 0x72))) * 2))) + (D_80096A0C + ((*((u8 *) inline_fn(D_80096A0C, var_s1))) * 0x510)))) + 0x20C);
+        case 11: {
+          u8 *base = D_80096A0C;
+          if (base[0x6f] == 1) {
+            u8 *slot = base + var_s1 * 16;
+            u8 *row = base + slot[0x298a] * 0x510;
+            func_800591A0(*(s32 *)(base[0x72] * 4 + row + 0x20c), D_80108220 + 0x6a);
+          } else {
+            u8 *slot = base + var_s1 * 16;
+            u8 *row = base + slot[0x298a] * 0x510;
+            func_800591A0(*(s32 *)(base[0x72] * 4 + row + 0x2b8), D_80108220 + 0x6a);
           }
-          else
-          {
-            var_a0 = *((s32 *) (((s8 *) ((D_80096A0C + ((*((u8 *) (((s8 *) D_80096A0C) + 0x72))) * 4)) + ((*((u8 *) (((s8 *) (D_80096A0C + (var_s1 * 0x10))) + 0x298A))) * 0x510))) + 0x2B8));
+          goto formatted;
+        }
+        case 3: {
+          u8 *base = D_80096A0C;
+          if (base[0x6f] == 1) {
+            u8 *slot = base + var_s1 * 16;
+            u8 *row = base + slot[0x298a] * 0x510;
+            func_800591A0(*(s32 *)(base[0x72] * 4 + row + 0xb4), D_80108220 + 0x6a);
+          } else {
+            u8 *slot = base + var_s1 * 16;
+            u8 *row = base + slot[0x298a] * 0x510;
+            func_800591A0(*(s32 *)(base[0x72] * 4 + row + 0x160), D_80108220 + 0x6a);
           }
-          goto block_21;
-        case 3:
-          if ((*((u8 *) (((s8 *) D_80096A0C) + 0x6F))) == 1)
-          {
-do {
-            arg1 = (s32) &(((func_800EC968_view2 *) D_80096A0C)->r[*((u8 *) (((s8 *) (D_80096A0C + (var_s1 * 0x10))) + 0x298A))].r[*((u8 *) (((s8 *) D_80096A0C) + 0x72))]);
-            arg1 = inline_fn2(arg1);
-            var_a0 = arg1;
-} while (0);
-}
-          else
-          {
-            temp = ((s8 *) (((*((u8 *) (((s8 *) D_80096A0C) + 0x72))) * 4) + (D_80096A0C + ((*((u8 *) (((s8 *) (D_80096A0C + (var_s1 * 0x10))) + 0x298A))) * 0x510)))) + 0x160;
-            temp = inline_fn2(temp);
-            var_a0 = temp;
-          }
-          block_21:
-          func_800591A0(var_a0, D_80108220 + 0x6A);
+        }
+          formatted:
           var_s0 = &var_s0[sprintf(var_s0, &D_800CDF68, D_80108220 + 0x6A)];
           break;
       }
