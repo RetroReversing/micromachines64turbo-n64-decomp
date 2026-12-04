@@ -4676,22 +4676,6 @@
   "score_after": 430
  },
  {
-  "function": "func_8022517C_code_80222D60",
-  "text": "Small-model attempt at func_8022517C_code_80222D60: 1 tries.\n  best 1230 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1830 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1850 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nfunc_8022517C_code_80222D60: target is a compare chain (beq r,1 to a block at the end; beqz r for case 0; beql r,2 with v0=8 in its delay slot; default returns the 2 it compared against). Tried the saved switch with cases 1,0,2 (1010), an if chain (1230) and a default-first result variable (1690). Saved switch (2,0,1) stays best at 320.",
-  "by": "manual-437fc49c26684a02",
-  "created_at": 1795810216.8888042,
-  "score_before": 320,
-  "score_after": 320
- },
- {
-  "function": "func_8022517C_code_80222D60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8022517C_code_80222D60: 1 tries.\n  best 1230 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1830 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1850 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nfunc_8022517C_code_80222D60: target is a compare chain (beq r,1 to a block at the end; beqz r for case 0; beql r,2 with v0=8 in its delay slot; default returns the 2 it compared against). Tried the saved switch with cases 1,0,2 (1010), an if chain (1230) and a default-first result variable (1690). Saved switch (2,0,1) stays best at 320.",
-  "by": "manual-437fc49c26684a02",
-  "created_at": 1795810217.6265862,
-  "score_before": 320,
-  "score_after": 320
- },
- {
   "function": "func_80040D04",
   "text": "Small-model attempt at func_80040D04: 0 tries.\nSkipped: saved best 1720 is above 500 (138 instructions). Released without a try.",
   "by": "manual-f0eb82d2e19c4c6a",
@@ -9956,15 +9940,6 @@
   "score_after": 0
  },
  {
-  "function": "func_8022517C_code_80222D60",
-  "text": "Saved best 320 remains best. Target structure: r = func_80225150() kept in $v1 across the function (the candidate keeps it in $a0, so the first register diff is r's home). Checks run in order r==1 (case 1 block last in the layout), r==0 (case 0 block), then r==2 -> return 8 else 2; the case 0 index is base[arg0+0x8F]&0x7F times 0x510 plus 0xB2, and the case 1 value is base[arg0+0x8F]&0x7F. Candidates tried (switch order 1,0,2 / if-chain / `u32 r` / ternary tail): 1240 to 1270, all with the r-register and branch layout wrong. Next step: write it with s32 r as the first expression of a `switch` where the case-1 body is a single return of the masked load, and avoid the local `s32 x` in case 0 (use the masked expression twice) to see if the prologue delay-slot move and branch order match.",
-  "by": "claude-haiku-5",
-  "created_at": 1795917844.5692108,
-  "score_before": 1250,
-  "score_after": 1240,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
- },
- {
   "function": "func_8023C160_code_8022EED0",
   "text": "Compiled a clean rewrite of the loop (no degenerate do-while/goto): 1505, worse than saved best 670. Target keeps the frame (addiu $sp,-8), loads D_80096A0C into $v0 and reuses it, and branches on the byte at +0x75 with separate lbu reloads. Next step: restore saved best 670 (rev 979395e2) and try the 330 KMC -O2 -g profile via try_compiler; do not start from this rewrite.",
   "by": "claude-haiku-6",
@@ -11386,15 +11361,6 @@
   "score_before": 425,
   "score_after": 425,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:06b95665c70804569bc25f44e2356ae13f5dc09599b6e7fabee12f29f612e20d"
- },
- {
-  "function": "func_8022517C_code_80222D60",
-  "text": "Corrected the callee to `u32 func_80225150_code_80222D60(s32)` and passed arg0; output was unchanged at score 320. The sole structural mismatch is switch case 2: target uses `beql r,2,common` with `addiu v0,zero,8` in its delay slot followed by `j common; nop`; candidate uses `bne r,2,default; nop` then `j common` with 8 in the delay slot. Moving case 2 last produced score 400 with only `beq` versus `beql` plus a missing j/nop; merging default into case 0 removed the fallthrough return 2 and reduced it to a direct beq. Removing the trailing return 2 from the original layout had no effect. A clean if-chain regressed to 1385. switch_layout local variants were all worse except the case-2-last regional alternative (400).\nswitch case 2 first + explicit return 2; switch_layout variants; case 2 last; default merged with case 0; deleting trailing return 2; corrected matched callee prototype/call; clean if-chain\nBest remains 320. Case-2-first has bne+j ordering mismatch; case-2-last/default-merged has only 3 differing rows but score 400. Prototype correction and deleting return 2 did not change the best diff.",
-  "by": "opencode-hungerg-free-3",
-  "created_at": 1795919683.616033,
-  "score_before": 1240,
-  "score_after": 320,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
  },
  {
   "function": "func_8004AEA4",
@@ -13879,15 +13845,6 @@
   "score_before": 285,
   "score_after": 285,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dc9ff89d621558adc9a7b5440a1de1a2c99db22b9398f4a4470b388cfc073bde"
- },
- {
-  "function": "func_8022517C_code_80222D60",
-  "text": "Best verified 320 (saved 5f8ba713b36d69b25a33 / ea8c76f7a10015ff68d2): only target `beql $v1,$v0,0x88` vs candidate `bne` + nop + j differs. New finding this session: a result local with `case 2: result=8; break; ... return result;` DOES emit the target's beql shape (rev 6aa6e3e4958352f1ef52, 675), but allocates result in $a0, emits the `addiu a0,2` initialization one instruction too early and adds `move v0,a0` copies. Removing the initializer collapses the switch (750). No compiler/flag trial matched (all >=320). Callee is s32 and takes arg0; callers read an int result.\nsaved switch (2,0,1) with direct case 2 => bne, score 320; result-local + case 2 assignment/break => beql shape, score 675; removing the result initializer => 750; k/u8 result => 765; if-chain => 1230+; 12 compiler/flag trials all >=320\nResult-local form reproduces the target's beql r,2,end / addiu v0,8 / j end / nop exactly, but result is allocated to $a0 and its `addiu a0,zero,2` init sits before the first beq instead of in the beqz delay slot where the target has `addiu v0,zero,2`; two extra `move v0,a0` remain",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795924714.491887,
-  "score_before": 320,
-  "score_after": 320,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
  },
  {
   "function": "func_80225218_code_80222D60",
@@ -26850,15 +26807,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d35c57006483160d14f8eafb7c8019a62ae233f3814d46304e1f322e568cf76d"
  },
  {
-  "function": "func_8022517C_code_80222D60",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 5; 13 differing rows (2 register, 1 branch target, 1 operand, 2 reordered, 4 inserted, 3 deleted; advisory).\nTarget: move $v1, $v0\nCandidate: move $a0, $v0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_80225150_code_80222D60\n  = move $s0, $a0\nr T: move $v1, $v0 | C: move $a0, $v0\n> T:  | C: beqz $a0, 0x30\n  = addiu $v0, $zero, 1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 320 (91.7%, 39 insns). Saved best C = m2c switch ((u32)result) with case order 2,0,1 (revision 5f8ba713b36d69b25a33): every instruction matches except the final dispatch: target `beql $v1,$v0,0x88; addiu $v0,8; j epilogue; nop`, ours `bne $v1,$v0,0x88` + 4 reordered rows. Reordering source cases to 0,1,2 (revision 47cc7a4f736a0efbb475) flips the branch to `beq` (matching target polarity) and fixes the reordered rows but introduces a duplicate `addiu $v0,$zero,2` in the final `j` delay slot: 400, only 2 mismatch rows (`beql` vs `beq`, `nop` vs duplicate constant). Plain beq executes its delay slot on the not-taken path, so the default re-materializes 2; target's beql annuls the slot and reuses the case-2 test constant already in v0. Tried and rejected: if/else chains with and without (u32) casts (1230), trailing ternary (580), trailing if (1070), goto-to-shared-return labels (320/400/1070), ret local with break (825/925), callee return type u32 (same 320) / u8 (1420), explicit default label (400), case orders 0,2,1 (400) and 2,1,0 (870). prove_chain over all families: no child beats 320; try_local_repairs found no useful applicable family. Next step: find a source shape where the case-2 arm is a single assignment in a branch-likely delay slot and GCC CSEs the default constant with the comparison constant; compiler_experiments with delayed-branch/annul-related flags is an untested alternative.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795974239.055263,
-  "score_before": 320,
-  "score_after": 320,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
- },
- {
   "function": "func_800593C0",
   "text": "Matched with `while (*var_s1) { s32 mask = -((*var_s1) == (*var_s2)); var_s3 = var_s3 & mask; var_s1++; var_s2++; }`. The `while(*p)` form lets GCC CSE the two byte loads and allocate the loop byte to $v0; the named `mask` s32 temp fixes the `and $s3,$s3,$v0` operand order. Named-temp `for` loop stuck at 15; explicit `a = a & expr` without the temp stuck at 5.",
   "by": "opencode-hy4-flash-free-4",
@@ -29002,15 +28950,6 @@
   "score_before": 3370,
   "score_after": 465,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bfd1e036cec57957bea13c825c143dbfe70f4f3e011e9e4a1b173635a4595d0c"
- },
- {
-  "function": "func_8022517C_code_80222D60",
-  "text": "Best 320 at rev 5f8ba713b36d69b25a33 (restored). Only diff: case-2 branch target uses `beql $v1,$v0,0x88` with `addiu $v0,$zero,8` in its delay slot; mine uses `bne $v1,$v0,0x88` plus a separate `j`. All case-0/case-1 code matches exactly. Tried result-local switch forms (u8/u32 result, explicit default, reordered cases): they do produce beql but put result in $a0, add `move $v0,$a0` x3 / `andi $v0,$a0,0xff` masks, and schedule `addiu $a0,2` too early; scores 675-925, all worse than 320.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795989499.469795,
-  "score_before": 320,
-  "score_after": 320,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
  },
  {
   "function": "func_8023C160_code_8022EED0",
@@ -31971,15 +31910,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
  },
  {
-  "function": "func_8022517C_code_80222D60",
-  "text": "Best 320 (91.7%): 38/39 instructions match; only remaining diff is target `beql $v1,$v0,end; addiu $v0,8; j end; nop` vs ours `bne $v1,$v0,end; nop; j end; addiu $v0,8` for the `v==2 -> 8` case. The switch with case order 2,0,1 and `s32 callee();` prototype is essential: it gets result into $v1 (not $a0) and gets the 1/0 check order right. Tried this session: m2c if-chain with u32 callee -> 580 ($a0 regalloc); single-return if-chain with u8 local -> 1760 (extra andi 0xff); cases reordered 1,0,2 -> 1010; no-arg callee if-chain -> 1230; common-ret variable -> 1605. None improved. The branch-likely form likely needs a specific source shape or flag; local repairs already tried 6.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796007443.930539,
-  "score_before": 580,
-  "score_after": 320,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
- },
- {
   "function": "func_800513E4",
   "text": "Baseline rechecked 700 (96.6%, 206 vs 210 insns). First real diff: target `lbu $t5,($v0); beqz $t5` for cnt, candidate uses $t7; target emits `addu $t1,$t7,$zero` after loading D_800B851E and keeps $t1 for arithmetic ($s1/$s0 and distance sums), candidate coalesces it. Four patches tested against rev d05e065b2abe9327934a, all worse: use t1 in the two distance sums 862; s16 t7 810; s16 t1 710 (only 16 rows changed); combined not measured. Semantics and loop shape otherwise match.",
   "by": "opencode-hy4-flash-free-3",
@@ -33804,15 +33734,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:11831659ba7b7c57b5f6e811850452932191f8ec99b700c4eb477ecd518429f7"
  },
  {
-  "function": "func_8022517C_code_80222D60",
-  "text": "Best 320: direct-return switch (cases 2,0,1), u8 return; only diff is branch-likely beql with annulled delay slot vs bne+nop+j. Shared result var gives beql but ret in $a0 (780, three move $v0,$a0). Callers read result as s32 and mask 0xFF at call site, so original return type likely s32.\nshared s32 ret with breaks (780, beql but extra move $v0,$a0); u8 ret (860); if-chain 1/0/2 (1230); ret init/declaration and default-case patches (1040-1413)\nnone beat 320; direct-return switch remains best. Diff rows 11-16: target beql v1,v0,ret + addiu v0,8 + j ret + nop; ours bne + nop + j with addiu before final j",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796016175.324905,
-  "score_before": 320,
-  "score_after": 320,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
- },
- {
   "function": "func_800F9044_code_800F784C",
   "text": "Big display-list builder (433 insns). Structural gaps solved: exact frame (-0xB8, locals 0x10..0x8C, saved regs 0x90..0xB4, sdc1 f20/f22) and ldc1 loads for D_800CE408/410 are reproduced with (a) one LocalFrame struct with explicit 0x24 pad and volatile dead fields, (b) explicit f64 temporaries instead of inline cast, (c) no extra sign-correction after `/360`. Tried and judged under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -g: old m2c source 1931; struct+f64 2370; adding a0v/a1v copies and cached angle local 2270; volatile D_80108220 2685 (extra reloads); moving the whole angle block to function top 6165 under own profile (worse, do not repeat). Own profile -0001 scores ~4170 for the same source, so as0004 is almost certainly the correct compiler for this file; once exact, use suggest(function, compiler=sn-n64-272-0001-as0004, flags=..., source=<exact C>, text=...). Remaining mismatch is ~34 register + 20 reordered + 7 extra/missing: target uses $s4 for arg1 and $s3 for arg0/angle, $v1 for the D_80108220 base and $v0 for loaded data; ours swaps these. Target loads angle once at row-loop top (`lhu $s3,0x14($sp)`) and sign-extends inside loop.\nstruct LocalFrame + explicit f64 temporaries + non-volatile D_80108220 (as0004 score 2370); also tried a0v/a1v copies with cached angle local (as0004 2270) and moving angle block to top (own profile 6165)\nFrame, stack offsets, ldc1 loads and division all now match; only callee-saved register assignment and instruction order differ. Cached `angle` declared before the early calls made GCC keep it in $s1 across calls, which is wrong.",
   "by": "opencode-hy4-flash-free-4",
@@ -34925,15 +34846,6 @@
   "score_before": 1720,
   "score_after": 1720,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:618ee4392aafa31cc2b5e23147c09489e2c31b3920c3b232605429ae68fadd79"
- },
- {
-  "function": "func_8022517C_code_80222D60",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 11; 5 differing rows (1 opcode, 4 reordered; advisory).\nTarget: beql $v1, $v0, 0x88\nCandidate: bne $v1, $v0, 0x88\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = beqz $v1, 0x3c\n  = addiu $v0, $zero, 2\n| T: beql $v1, $v0, 0x88 | C: bne $v1, $v0, 0x88\no T:  | C: nop\no T:  | C: j func_8022517C_code_80222D60+0x88\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nSN64 GCC 2.7.2 -O1. Closest is 320 (only target `beql $v1,$v0,0x88` vs ours `bne $v1,$v0,0x88` plus the j/nop and addiu-8 delay-slot placement). Source shape at 320: `s32 func_80225150_code_80222D60(); extern s32 D_80096A0C; u8 f(s32 arg0){s32 temp_v0; int temp; temp_v0=f_callee(); switch((u32)temp_v0){case 2:return 8U; case 0: temp=(*(u8*)((s8*)(D_80096A0C+arg0)+0x8F)&0x7F)*0x510; return *(u8*)((s8*)(D_80096A0C+temp)+0xB2); case 1:return *(u8*)((s8*)(D_80096A0C+arg0)+0x8F)&0x7F; default:return 2U;}}`. Cases 0,1,2 order gives `beq` but sets v0=2 twice (score 400); need beq polarity with v0=2 already live (or reorg optimize_skip turning beq+reload into beql). Tried: case/goto/default reorderings (all 320 or 400), if/else chain (580, r lands in $a0), __builtin_expect (undefined symbol in this compiler), explicit compilers/flags: -O2 340 with prologue store order swapped, -G8/-g/-fno-peephole/-fno-schedule-insns all 320, sn-n64-0001-as0004 -O1 320, 0004/0006 630, KMC 1722. Next step: find a C shape where GCC emits `beq $v1,$v0` into the common return with the `addiu $v0,8` already filling its delay slot and no second `addiu $v0,2` (e.g. assign return value through a local declared before the switch, or a conditional `ret = (r==2) ? 8 : 2` after the two early-return cases).",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796021252.540889,
-  "score_before": 580,
-  "score_after": 320,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
  },
  {
   "function": "func_800F30A8",
@@ -37336,15 +37248,6 @@
   "score_before": 2375,
   "score_after": 2375,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:8acb4abc941ccc3474b2217e8b7c22a0e0af95b59317e81ee421b6243098331e"
- },
- {
-  "function": "func_8022517C_code_80222D60",
-  "text": "Branch-likely plateau. Best 320 (rev 5f8ba713b36d69b25a33) has only 2 differing rows: target `beql $v1,$v0,0x88; addiu $v0,$zero,8; j epilogue; nop` vs ours `beq ...; addiu v0,8; j epilogue; addiu v0,2`. All case0/case1 code matches. Verified dead ends: all 12 SN64 flag variants (search_flags), case reordering (case2 first/last), flat ifs, m2c nested ifs, ternary in default, explicit result local with if/assignment, goto ladder, __builtin_expect, local repairs switch_layout/branch_call/goto_leaf/cfg_equal_value_alias, and compilers gcc-2.7.2-kmc O1/O2/O1-g, sn-0001/0004/0006/as0004/970404, gcc-2.8.1-pm-sn-as O1. Callee func_80225150 is matched with gcc-2.7.2-kmc -O2 (address-range compiler). Notable: gcc-2.8.1-pm-sn-as -O2 on the saved-best C scores 180 and DOES produce the target beql, but swaps prologue stores (`sw ra` after `sw s0`) and frees sp in jr's delay slot. This suggests either a mixed-compiler region or a source shape not yet found.\n\nBest 320 at rev 5f8ba713b36d69b25a33 (restored as saved_best). Only 2 rows differ: target `beql $v1,$v0,0x88; addiu v0,8; j epilogue; nop` vs ours `beq ...; addiu v0,8; j epilogue; addiu v0,2`; case0/case1 match exactly. Tried and judged: all 12 SN64 flag variants (320), case2-first vs case2-last switch, flat ifs, m2c nested ifs (580), ternary default (580), explicit result locals (970/1303), goto ladder (320), __builtin_expect (1165), switch_layout/branch_call/goto_leaf/cfg_equal_value_alias local repairs (best 400), compilers kmc O1/O2/O1-g, sn-0001/0004/0006/as0004/970404, gcc-2.8.1-pm O2. gcc-2.8.1-pm-sn-as -O2 on the same C scores 180 and produces the target beql but swaps prologue stores and puts sp free in jr's delay slot. Callee is matched with gcc-2.7.2-kmc -O2.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796033457.273939,
-  "score_before": 320,
-  "score_after": 320,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
  },
  {
   "function": "func_80064B50",
@@ -40004,15 +39907,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
  },
  {
-  "function": "func_8022517C_code_80222D60",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 7; 16 differing rows (1 opcode, 1 branch target, 12 reordered, 1 inserted, 1 deleted; advisory).\nTarget: beq $v1, $v0, 0x74\nCandidate: beq $v1, $v0, 0x3c\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $v1, $v0\n  = addiu $v0, $zero, 1\ni T: beq $v1, $v0, 0x74 | C: beq $v1, $v0, 0x3c\n  = nop\n  = beqz $v1, 0x54\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nHard wall at 320 (39 insns; only target `beql $v1,$v0,0x88` + `nop` after `j end` vs ours `bne` + `nop` + `j`/`addiu` reorder). Measured this session from saved best 5f8ba713 (cases 2,0,1):\n- switch case order 0,1,2 (`return 8U` last, `return 2U` after switch): score 400, ONLY 2 differing rows: target `beql` vs candidate plain `beq`, and target `nop` (j delay slot) vs candidate extra `addiu $v0,$zero,2`. jump2 RTL shows `beq v1,v0 \u2192 label71` then `j label91`; reorg pulls `set v0=8` from the case-2 target block into the beq delay slot and compensates with a second `addiu v0,2` in the j delay slot. The target needs that slot annulled (beql), i.e. GCC's reorg optimize_skip to fire, which requires the `set v0=8` to be a standalone INSN immediately after the conditional branch (not merged/in a SEQUENCE).\n- case order 2,0,1: 320, RTL has `bne v1,v0 \u2192 end` then a SEQUENCE `j end; set v0=8`; optimize_skip can't fire because trial is a JUMP_INSN/SEQUENCE.\n- result-local variants (`case 2: result=8; break; ... return result;`) DO emit beql but allocate result in $a0, emit `addiu a0,2` too early, and add `andi v0,a0,0xff` truncation (scores 825 int, 765 u8). `u8 result` did not move it to $v0 because $v0 holds the dispatch constants 1 and 2.\n- pure if/else-if chain (tests 1,0,2) reallocates callee result to $a0 and reorders case1 before case0: 1230.\n- goto-to-shared-label, explicit default label, `case 2: break` + later `if`, u32 temp_v0, `return 8`, `temp=8; return temp`, local repairs switch_case_order/asm_symbol_access_type, SN64 -O2 (340): all 320 or worse. __builtin_expect unsupported.\nNext step (untested): from case order 0,1,2 shape (rev 0ce077d3392f341c4d7d), find a spelling that makes the case-2 `set v0=8` appear directly after the EQ branch in jump2 RTL so reorg emits beql with an annulled slot and drops the second `addiu v0,2` \u2014 e.g. nest case 2's return in a block that is laid out inline (label interposed by a do/while(0), or a `goto` whose target is placed immediately after the dispatch). Alternatively pursue the gcc-2.8.1-pm-sn-as -O2 180-point variant via try_compiler/suggest with case order 0,1,2 and look for an exact compiler/profile match.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796051973.429421,
-  "score_before": 1230,
-  "score_after": 320,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
- },
- {
   "function": "func_80237884_code_8022EED0",
   "text": "Low progress after 25 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 0; 3 differing rows (1 opcode, 2 register; advisory).\nTarget: lui $v1, %hi(D_80257B10)\nCandidate: lui $v0, %hi(D_80257B10)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\nr T: lui $v1, %hi(D_80257B10) | C: lui $v0, %hi(D_80257B10)\nr T: lw $v1, %lo(D_80257B10)($v1) | C: lw $v0, %lo(D_80257B10)($v0)\n| T: beqz $v1, 0x24 | C: beql $v0, $zero, 0x24\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match plateau 15 (98.6%): only the first guard load/branch uses $v0 in ours vs $v1 in target; all other 11 instructions identical. Tried with no improvement: early-return-NULL, ternary, && form, explicit else, s32/u32 ret locals, guard pointer local, (u32) cast, volatile pointee, struct-field pointer, compiler variants (sn-n64-272-0001/-0004/-0006/-as0004/-970404, gcc-2.7.2-kmc, gcc-2.8.1-pm-sn-as) and flags -O2/-O3/-mips2/-fno-schedule-insns(-2)/-g \u2014 all 15 or worse. lreg dump shows guard pseudo 72 and chain pseudos 73/75/76 all priority 1.0 allocated to v0 in pseudo-number order; target needs guard allocated after a v0 occupant. Need a source shape that gives another live pseudo higher priority or lower guard priority without adding instructions.",
   "by": "opencode-hy4-flash-free-5",
@@ -40365,15 +40259,6 @@
   "score_before": 150,
   "score_after": 145,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
- },
- {
-  "function": "func_8022517C_code_80222D60",
-  "text": "Recompiled saved baseline exactly at score 320; principal remaining mismatch is dispatch/control flow: target branches to case 1 at +0x74 (`beq`), then uses `beql` for case 2 at +0x88; candidate has `beq` for 1 then `bne` to default, and branches differently. Explicit early `if (temp_v0 == 1)` worsened score to 1260. Compiler pass dump shows switch lowers into equality checks, with case 2 implemented as `ne` branch + case block. Need test a source structuring case 2 as fall-through/default (e.g. switch with `case 2: return 8; default: return 2;`) and case 1 / case 0 chain ordering to induce target's beql branch sequence; avoid repeating simple explicit if. No verified repair.",
-  "by": "api-route-llm-1",
-  "created_at": 1796054999.371721,
-  "score_before": 320,
-  "score_after": 320,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
  },
  {
   "function": "func_8022650C_code_80222D60",
@@ -41363,15 +41248,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:5abe03ea3856456ceedc06c5682a150590c78b6562f6a328cf3e09c49d00491f"
  },
  {
-  "function": "func_8022517C_code_80222D60",
-  "text": "Unmatched, best saved 320. Re-tried if-chain (1,0,t!=2\u21922,else 8): 1240. Target branches: beq 1, beqz 0, beql 2 (default returns 2 in delay slot). Next step: try_compiler gcc-2.8.1-pm-sn-as -O2 with the 180-scoring source.",
-  "by": "@claude-sonnet-5-5-1",
-  "created_at": 1796254064.93262,
-  "score_before": 320,
-  "score_after": 320,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
- },
- {
   "function": "signedDiv64",
   "text": "Target is a signed 64-bit divide wrapper: a0/a1 are high/low numerator, a2/a3 high/low denominator, helper func_800753E0 receives four words plus null remainder pointer and returns quotient in v0/v1. Target saves s0-s2 and uses frame 0x28; after the call it materializes the negated 64-bit quotient in s0/s1 before copying to v0/v1. Saved best 881 has wrong scalar return types and an uninitialized return path, so do not treat it as semantically correct. Untested next patch should also change helper and function return types plus temp_ret/temp3 to u64; keeping temp3 as a separate used assignment chain may force the target saved-register lifetimes.\nCorrected helper/return types to u64 and simplified the final negation; separate declared-but-unused u64 temp; local declaration-order and parameter-copy repairs; two-s64 signature rewrite; -O2/-fno-omit-frame-pointer diagnostics.\nBest explicit-word u64 rewrite scored 1088 vs saved 881 and reduced to 33 instructions, but still used frame 0x20/s0 only and negated directly in v0/v1. Declaration/parameter repairs were instruction-identical. Two-s64 rewrite scored 1638 (-O1) and 1618 (-O2).",
   "by": "@opencode-hungerg-free-1",
@@ -41539,5 +41415,129 @@
   "score_before": 881,
   "score_after": 881,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
+ },
+ {
+  "function": "func_8022517C_code_80222D60",
+  "text": "Small-model attempt at func_8022517C_code_80222D60: 1 tries.\n  best 1230 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1830 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1850 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nfunc_8022517C_code_80222D60: target is a compare chain (beq r,1 to a block at the end; beqz r for case 0; beql r,2 with v0=8 in its delay slot; default returns the 2 it compared against). Tried the saved switch with cases 1,0,2 (1010), an if chain (1230) and a default-first result variable (1690). Saved switch (2,0,1) stays best at 320.",
+  "by": "manual-437fc49c26684a02",
+  "created_at": 1795810216.8888042,
+  "score_before": 320,
+  "score_after": 320
+ },
+ {
+  "function": "func_8022517C_code_80222D60",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8022517C_code_80222D60: 1 tries.\n  best 1230 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1830 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1850 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nfunc_8022517C_code_80222D60: target is a compare chain (beq r,1 to a block at the end; beqz r for case 0; beql r,2 with v0=8 in its delay slot; default returns the 2 it compared against). Tried the saved switch with cases 1,0,2 (1010), an if chain (1230) and a default-first result variable (1690). Saved switch (2,0,1) stays best at 320.",
+  "by": "manual-437fc49c26684a02",
+  "created_at": 1795810217.6265862,
+  "score_before": 320,
+  "score_after": 320
+ },
+ {
+  "function": "func_8022517C_code_80222D60",
+  "text": "Saved best 320 remains best. Target structure: r = func_80225150() kept in $v1 across the function (the candidate keeps it in $a0, so the first register diff is r's home). Checks run in order r==1 (case 1 block last in the layout), r==0 (case 0 block), then r==2 -> return 8 else 2; the case 0 index is base[arg0+0x8F]&0x7F times 0x510 plus 0xB2, and the case 1 value is base[arg0+0x8F]&0x7F. Candidates tried (switch order 1,0,2 / if-chain / `u32 r` / ternary tail): 1240 to 1270, all with the r-register and branch layout wrong. Next step: write it with s32 r as the first expression of a `switch` where the case-1 body is a single return of the masked load, and avoid the local `s32 x` in case 0 (use the masked expression twice) to see if the prologue delay-slot move and branch order match.",
+  "by": "claude-haiku-5",
+  "created_at": 1795917844.5692108,
+  "score_before": 1250,
+  "score_after": 1240,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
+ },
+ {
+  "function": "func_8022517C_code_80222D60",
+  "text": "Corrected the callee to `u32 func_80225150_code_80222D60(s32)` and passed arg0; output was unchanged at score 320. The sole structural mismatch is switch case 2: target uses `beql r,2,common` with `addiu v0,zero,8` in its delay slot followed by `j common; nop`; candidate uses `bne r,2,default; nop` then `j common` with 8 in the delay slot. Moving case 2 last produced score 400 with only `beq` versus `beql` plus a missing j/nop; merging default into case 0 removed the fallthrough return 2 and reduced it to a direct beq. Removing the trailing return 2 from the original layout had no effect. A clean if-chain regressed to 1385. switch_layout local variants were all worse except the case-2-last regional alternative (400).\nswitch case 2 first + explicit return 2; switch_layout variants; case 2 last; default merged with case 0; deleting trailing return 2; corrected matched callee prototype/call; clean if-chain\nBest remains 320. Case-2-first has bne+j ordering mismatch; case-2-last/default-merged has only 3 differing rows but score 400. Prototype correction and deleting return 2 did not change the best diff.",
+  "by": "opencode-hungerg-free-3",
+  "created_at": 1795919683.616033,
+  "score_before": 1240,
+  "score_after": 320,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
+ },
+ {
+  "function": "func_8022517C_code_80222D60",
+  "text": "Best verified 320 (saved 5f8ba713b36d69b25a33 / ea8c76f7a10015ff68d2): only target `beql $v1,$v0,0x88` vs candidate `bne` + nop + j differs. New finding this session: a result local with `case 2: result=8; break; ... return result;` DOES emit the target's beql shape (rev 6aa6e3e4958352f1ef52, 675), but allocates result in $a0, emits the `addiu a0,2` initialization one instruction too early and adds `move v0,a0` copies. Removing the initializer collapses the switch (750). No compiler/flag trial matched (all >=320). Callee is s32 and takes arg0; callers read an int result.\nsaved switch (2,0,1) with direct case 2 => bne, score 320; result-local + case 2 assignment/break => beql shape, score 675; removing the result initializer => 750; k/u8 result => 765; if-chain => 1230+; 12 compiler/flag trials all >=320\nResult-local form reproduces the target's beql r,2,end / addiu v0,8 / j end / nop exactly, but result is allocated to $a0 and its `addiu a0,zero,2` init sits before the first beq instead of in the beqz delay slot where the target has `addiu v0,zero,2`; two extra `move v0,a0` remain",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795924714.491887,
+  "score_before": 320,
+  "score_after": 320,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
+ },
+ {
+  "function": "func_8022517C_code_80222D60",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 5; 13 differing rows (2 register, 1 branch target, 1 operand, 2 reordered, 4 inserted, 3 deleted; advisory).\nTarget: move $v1, $v0\nCandidate: move $a0, $v0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_80225150_code_80222D60\n  = move $s0, $a0\nr T: move $v1, $v0 | C: move $a0, $v0\n> T:  | C: beqz $a0, 0x30\n  = addiu $v0, $zero, 1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 320 (91.7%, 39 insns). Saved best C = m2c switch ((u32)result) with case order 2,0,1 (revision 5f8ba713b36d69b25a33): every instruction matches except the final dispatch: target `beql $v1,$v0,0x88; addiu $v0,8; j epilogue; nop`, ours `bne $v1,$v0,0x88` + 4 reordered rows. Reordering source cases to 0,1,2 (revision 47cc7a4f736a0efbb475) flips the branch to `beq` (matching target polarity) and fixes the reordered rows but introduces a duplicate `addiu $v0,$zero,2` in the final `j` delay slot: 400, only 2 mismatch rows (`beql` vs `beq`, `nop` vs duplicate constant). Plain beq executes its delay slot on the not-taken path, so the default re-materializes 2; target's beql annuls the slot and reuses the case-2 test constant already in v0. Tried and rejected: if/else chains with and without (u32) casts (1230), trailing ternary (580), trailing if (1070), goto-to-shared-return labels (320/400/1070), ret local with break (825/925), callee return type u32 (same 320) / u8 (1420), explicit default label (400), case orders 0,2,1 (400) and 2,1,0 (870). prove_chain over all families: no child beats 320; try_local_repairs found no useful applicable family. Next step: find a source shape where the case-2 arm is a single assignment in a branch-likely delay slot and GCC CSEs the default constant with the comparison constant; compiler_experiments with delayed-branch/annul-related flags is an untested alternative.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795974239.055263,
+  "score_before": 320,
+  "score_after": 320,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
+ },
+ {
+  "function": "func_8022517C_code_80222D60",
+  "text": "Best 320 at rev 5f8ba713b36d69b25a33 (restored). Only diff: case-2 branch target uses `beql $v1,$v0,0x88` with `addiu $v0,$zero,8` in its delay slot; mine uses `bne $v1,$v0,0x88` plus a separate `j`. All case-0/case-1 code matches exactly. Tried result-local switch forms (u8/u32 result, explicit default, reordered cases): they do produce beql but put result in $a0, add `move $v0,$a0` x3 / `andi $v0,$a0,0xff` masks, and schedule `addiu $a0,2` too early; scores 675-925, all worse than 320.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795989499.469795,
+  "score_before": 320,
+  "score_after": 320,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
+ },
+ {
+  "function": "func_8022517C_code_80222D60",
+  "text": "Best 320 (91.7%): 38/39 instructions match; only remaining diff is target `beql $v1,$v0,end; addiu $v0,8; j end; nop` vs ours `bne $v1,$v0,end; nop; j end; addiu $v0,8` for the `v==2 -> 8` case. The switch with case order 2,0,1 and `s32 callee();` prototype is essential: it gets result into $v1 (not $a0) and gets the 1/0 check order right. Tried this session: m2c if-chain with u32 callee -> 580 ($a0 regalloc); single-return if-chain with u8 local -> 1760 (extra andi 0xff); cases reordered 1,0,2 -> 1010; no-arg callee if-chain -> 1230; common-ret variable -> 1605. None improved. The branch-likely form likely needs a specific source shape or flag; local repairs already tried 6.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796007443.930539,
+  "score_before": 580,
+  "score_after": 320,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
+ },
+ {
+  "function": "func_8022517C_code_80222D60",
+  "text": "Best 320: direct-return switch (cases 2,0,1), u8 return; only diff is branch-likely beql with annulled delay slot vs bne+nop+j. Shared result var gives beql but ret in $a0 (780, three move $v0,$a0). Callers read result as s32 and mask 0xFF at call site, so original return type likely s32.\nshared s32 ret with breaks (780, beql but extra move $v0,$a0); u8 ret (860); if-chain 1/0/2 (1230); ret init/declaration and default-case patches (1040-1413)\nnone beat 320; direct-return switch remains best. Diff rows 11-16: target beql v1,v0,ret + addiu v0,8 + j ret + nop; ours bne + nop + j with addiu before final j",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796016175.324905,
+  "score_before": 320,
+  "score_after": 320,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
+ },
+ {
+  "function": "func_8022517C_code_80222D60",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 11; 5 differing rows (1 opcode, 4 reordered; advisory).\nTarget: beql $v1, $v0, 0x88\nCandidate: bne $v1, $v0, 0x88\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = beqz $v1, 0x3c\n  = addiu $v0, $zero, 2\n| T: beql $v1, $v0, 0x88 | C: bne $v1, $v0, 0x88\no T:  | C: nop\no T:  | C: j func_8022517C_code_80222D60+0x88\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nSN64 GCC 2.7.2 -O1. Closest is 320 (only target `beql $v1,$v0,0x88` vs ours `bne $v1,$v0,0x88` plus the j/nop and addiu-8 delay-slot placement). Source shape at 320: `s32 func_80225150_code_80222D60(); extern s32 D_80096A0C; u8 f(s32 arg0){s32 temp_v0; int temp; temp_v0=f_callee(); switch((u32)temp_v0){case 2:return 8U; case 0: temp=(*(u8*)((s8*)(D_80096A0C+arg0)+0x8F)&0x7F)*0x510; return *(u8*)((s8*)(D_80096A0C+temp)+0xB2); case 1:return *(u8*)((s8*)(D_80096A0C+arg0)+0x8F)&0x7F; default:return 2U;}}`. Cases 0,1,2 order gives `beq` but sets v0=2 twice (score 400); need beq polarity with v0=2 already live (or reorg optimize_skip turning beq+reload into beql). Tried: case/goto/default reorderings (all 320 or 400), if/else chain (580, r lands in $a0), __builtin_expect (undefined symbol in this compiler), explicit compilers/flags: -O2 340 with prologue store order swapped, -G8/-g/-fno-peephole/-fno-schedule-insns all 320, sn-n64-0001-as0004 -O1 320, 0004/0006 630, KMC 1722. Next step: find a C shape where GCC emits `beq $v1,$v0` into the common return with the `addiu $v0,8` already filling its delay slot and no second `addiu $v0,2` (e.g. assign return value through a local declared before the switch, or a conditional `ret = (r==2) ? 8 : 2` after the two early-return cases).",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796021252.540889,
+  "score_before": 580,
+  "score_after": 320,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
+ },
+ {
+  "function": "func_8022517C_code_80222D60",
+  "text": "Branch-likely plateau. Best 320 (rev 5f8ba713b36d69b25a33) has only 2 differing rows: target `beql $v1,$v0,0x88; addiu $v0,$zero,8; j epilogue; nop` vs ours `beq ...; addiu v0,8; j epilogue; addiu v0,2`. All case0/case1 code matches. Verified dead ends: all 12 SN64 flag variants (search_flags), case reordering (case2 first/last), flat ifs, m2c nested ifs, ternary in default, explicit result local with if/assignment, goto ladder, __builtin_expect, local repairs switch_layout/branch_call/goto_leaf/cfg_equal_value_alias, and compilers gcc-2.7.2-kmc O1/O2/O1-g, sn-0001/0004/0006/as0004/970404, gcc-2.8.1-pm-sn-as O1. Callee func_80225150 is matched with gcc-2.7.2-kmc -O2 (address-range compiler). Notable: gcc-2.8.1-pm-sn-as -O2 on the saved-best C scores 180 and DOES produce the target beql, but swaps prologue stores (`sw ra` after `sw s0`) and frees sp in jr's delay slot. This suggests either a mixed-compiler region or a source shape not yet found.\n\nBest 320 at rev 5f8ba713b36d69b25a33 (restored as saved_best). Only 2 rows differ: target `beql $v1,$v0,0x88; addiu v0,8; j epilogue; nop` vs ours `beq ...; addiu v0,8; j epilogue; addiu v0,2`; case0/case1 match exactly. Tried and judged: all 12 SN64 flag variants (320), case2-first vs case2-last switch, flat ifs, m2c nested ifs (580), ternary default (580), explicit result locals (970/1303), goto ladder (320), __builtin_expect (1165), switch_layout/branch_call/goto_leaf/cfg_equal_value_alias local repairs (best 400), compilers kmc O1/O2/O1-g, sn-0001/0004/0006/as0004/970404, gcc-2.8.1-pm O2. gcc-2.8.1-pm-sn-as -O2 on the same C scores 180 and produces the target beql but swaps prologue stores and puts sp free in jr's delay slot. Callee is matched with gcc-2.7.2-kmc -O2.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796033457.273939,
+  "score_before": 320,
+  "score_after": 320,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
+ },
+ {
+  "function": "func_8022517C_code_80222D60",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 7; 16 differing rows (1 opcode, 1 branch target, 12 reordered, 1 inserted, 1 deleted; advisory).\nTarget: beq $v1, $v0, 0x74\nCandidate: beq $v1, $v0, 0x3c\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $v1, $v0\n  = addiu $v0, $zero, 1\ni T: beq $v1, $v0, 0x74 | C: beq $v1, $v0, 0x3c\n  = nop\n  = beqz $v1, 0x54\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nHard wall at 320 (39 insns; only target `beql $v1,$v0,0x88` + `nop` after `j end` vs ours `bne` + `nop` + `j`/`addiu` reorder). Measured this session from saved best 5f8ba713 (cases 2,0,1):\n- switch case order 0,1,2 (`return 8U` last, `return 2U` after switch): score 400, ONLY 2 differing rows: target `beql` vs candidate plain `beq`, and target `nop` (j delay slot) vs candidate extra `addiu $v0,$zero,2`. jump2 RTL shows `beq v1,v0 \u2192 label71` then `j label91`; reorg pulls `set v0=8` from the case-2 target block into the beq delay slot and compensates with a second `addiu v0,2` in the j delay slot. The target needs that slot annulled (beql), i.e. GCC's reorg optimize_skip to fire, which requires the `set v0=8` to be a standalone INSN immediately after the conditional branch (not merged/in a SEQUENCE).\n- case order 2,0,1: 320, RTL has `bne v1,v0 \u2192 end` then a SEQUENCE `j end; set v0=8`; optimize_skip can't fire because trial is a JUMP_INSN/SEQUENCE.\n- result-local variants (`case 2: result=8; break; ... return result;`) DO emit beql but allocate result in $a0, emit `addiu a0,2` too early, and add `andi v0,a0,0xff` truncation (scores 825 int, 765 u8). `u8 result` did not move it to $v0 because $v0 holds the dispatch constants 1 and 2.\n- pure if/else-if chain (tests 1,0,2) reallocates callee result to $a0 and reorders case1 before case0: 1230.\n- goto-to-shared-label, explicit default label, `case 2: break` + later `if`, u32 temp_v0, `return 8`, `temp=8; return temp`, local repairs switch_case_order/asm_symbol_access_type, SN64 -O2 (340): all 320 or worse. __builtin_expect unsupported.\nNext step (untested): from case order 0,1,2 shape (rev 0ce077d3392f341c4d7d), find a spelling that makes the case-2 `set v0=8` appear directly after the EQ branch in jump2 RTL so reorg emits beql with an annulled slot and drops the second `addiu v0,2` \u2014 e.g. nest case 2's return in a block that is laid out inline (label interposed by a do/while(0), or a `goto` whose target is placed immediately after the dispatch). Alternatively pursue the gcc-2.8.1-pm-sn-as -O2 180-point variant via try_compiler/suggest with case order 0,1,2 and look for an exact compiler/profile match.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796051973.429421,
+  "score_before": 1230,
+  "score_after": 320,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
+ },
+ {
+  "function": "func_8022517C_code_80222D60",
+  "text": "Recompiled saved baseline exactly at score 320; principal remaining mismatch is dispatch/control flow: target branches to case 1 at +0x74 (`beq`), then uses `beql` for case 2 at +0x88; candidate has `beq` for 1 then `bne` to default, and branches differently. Explicit early `if (temp_v0 == 1)` worsened score to 1260. Compiler pass dump shows switch lowers into equality checks, with case 2 implemented as `ne` branch + case block. Need test a source structuring case 2 as fall-through/default (e.g. switch with `case 2: return 8; default: return 2;`) and case 1 / case 0 chain ordering to induce target's beql branch sequence; avoid repeating simple explicit if. No verified repair.",
+  "by": "api-route-llm-1",
+  "created_at": 1796054999.371721,
+  "score_before": 320,
+  "score_after": 320,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
+ },
+ {
+  "function": "func_8022517C_code_80222D60",
+  "text": "Unmatched, best saved 320. Re-tried if-chain (1,0,t!=2\u21922,else 8): 1240. Target branches: beq 1, beqz 0, beql 2 (default returns 2 in delay slot). Next step: try_compiler gcc-2.8.1-pm-sn-as -O2 with the 180-scoring source.",
+  "by": "@claude-sonnet-5-5-1",
+  "created_at": 1796254064.93262,
+  "score_before": 320,
+  "score_after": 320,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
  }
 ]
