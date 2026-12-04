@@ -83,7 +83,7 @@ void func_8002C894(s32 arg0)
       {
         var_v0_3 = -var_v0_3;
       }
-      if (__repair_var_v1_1 >= var_v0_3)
+      if ((__repair_var_v1_1 = __repair_var_v1_1 < var_v0_3) == 0)
       {
         *((u16 *) (((s8 *) temp_a2_2) + 0xA)) = 1U;
       }
@@ -100,7 +100,7 @@ void func_8002C894(s32 arg0)
     var_v1_2 = *((s32 *) (((s8 *) temp_a3) + 4));
     if (var_v1_2 < (-0x14))
     {
-      if (!((*((u16 *) (((s8 *) temp_a2_2) + 0xC))) & 2))
+      if (!((*((volatile u16 *) (((s8 *) temp_a2_2) + 0xC))) & 2))
       {
         if (var_v1_2 < 0)
         {
@@ -111,7 +111,7 @@ void func_8002C894(s32 arg0)
         {
           var_v0_5 = -var_v0_5;
         }
-        if (var_v1_2 >= var_v0_5)
+        if ((var_v1_2 = var_v1_2 < var_v0_5, var_v1_2) == 0)
         {
           *((u16 *) (((s8 *) temp_a2_2) + 0xA)) |= 2;
         }
@@ -140,7 +140,7 @@ void func_8002C894(s32 arg0)
         {
           var_v0_7 = -var_v0_7;
         }
-        if (var_v1_3 >= var_v0_7)
+        if ((var_v1_3 = var_v1_3 < var_v0_7, var_v1_3) == 0)
         {
           *((u16 *) (((s8 *) temp_a2_2) + 0xA)) |= 4;
         }
@@ -168,7 +168,7 @@ void func_8002C894(s32 arg0)
       {
         var_v0_9 = -var_v0_9;
       }
-      if (var_v1_4 >= var_v0_9)
+      if ((var_v1_4 = var_v1_4 < var_v0_9) == 0)
       {
         *((u16 *) (((s8 *) temp_a2_2) + 0xA)) |= 8;
       }
