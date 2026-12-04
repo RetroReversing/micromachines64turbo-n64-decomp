@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 
 extern void *D_800AD1E4;
 
-void func_8005A780(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u8 arg6) {
+void func_8005A780(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u32 arg6) {
     void **__base_D_800AD1E4;
     s32 arg1_copy;
     s16 temp_a0;
@@ -48,7 +48,8 @@ void func_8005A780(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u
     void *temp_v1_8;
     void *temp_v1_9;
 
-    do { arg1_copy = arg1; } while (0);
+    u8 alpha;
+    do { arg1_copy = arg1; alpha = ((u8 *)&arg6)[sizeof(arg6) - 1]; } while (0);
 
     __base_D_800AD1E4 = &D_800AD1E4;
     { void **head_base = &D_800AD1E4;
@@ -87,7 +88,7 @@ void func_8005A780(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u
     temp_v1_9 = (*__base_D_800AD1E4);
     (*__base_D_800AD1E4) = temp_v1_9 + 8;
     (*(s32 *)((s8 *)temp_v1_9 + 0)) = 0xFA000000;
-    (*(s32 *)((s8 *)temp_v1_9 + 4)) = (s32) ((arg6 & 0xFF) | ~0xFF);
+    (*(s32 *)((s8 *)temp_v1_9 + 4)) = (s32) (alpha | ~0xFF);
     temp_v0 = (*__base_D_800AD1E4);
     (*__base_D_800AD1E4) = temp_v0 + 8;
     (*(s32 *)((s8 *)temp_v0 + 0)) = 0xE7000000;
