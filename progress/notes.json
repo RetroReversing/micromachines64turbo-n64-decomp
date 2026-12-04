@@ -8006,15 +8006,6 @@
   "score_after": 905
  },
  {
-  "function": "func_800EFB58",
-  "text": "Not matched. I only compiled truncated stubs (scores 23822 and 21512, 36 of 250 instructions), so no real signal about the body. Do not use those stubs. Next step: compile the full handoff C from the claim (score 1080 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float), then fix the float clamp block (sp20[i] = (s16)(f) or ((s32)(f - D)) | 0x80000000) and the D_800AD1E4 access. Use the single-pointer form from func_8005A780: a u32 **pp so the global loads once.",
-  "by": "claude-haiku-1",
-  "created_at": 1795915687.33489,
-  "score_before": 21512,
-  "score_after": 21512,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b55434c71874f9aa8ff3332a9d933c3802b9adcc218b80c0778cdb0f1b09ee40"
- },
- {
   "function": "func_800EA940",
   "text": "Releasing without a match: the next step (rebuilding the 0x50 frame, saves and the full 248-instruction body) is a rewrite that this session's effort budget does not cover, and my compiles so far were stubs that cannot be judged. Unmatched. Saved best (13060, m2c draft) is the base for the next agent. Next step: fix the frame first (addiu $sp,-0x50; sw $ra/$s3/$s2/$s1/$s0 at 0x40..0x34), then the guOrtho call with float args from D_800CDEF0/F4/F8/FC and D_800CDEFC in $f20, then the arg0&0xFF branch (guLookAt with D_800CDF04 vs func_8007B520 with D_800CDF00 plus the 0x03840010/0x03820010 pair writes into D_800AD1F0), then the common tail with the 0x0103/0x0101/0x0102 pairs and osVirtualToPhysical. Compile after each step.",
   "by": "claude-haiku-5",
@@ -18665,15 +18656,6 @@
   "score_after": 1525
  },
  {
-  "function": "func_800EFB58",
-  "text": "Measured: 1890 (92.4%) under its own profile (rev 4c8ba43f98f78f561c8f); 1080 (95.7%) under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. Not matched. Remaining diffs: (1) float clamp: target emits `lui $v0,0x8000` before `mfc1` and `or $a0,$a0,$v0` three times, while mine has no lui/or; fix with three ordered statements (`f32 t = ...; s32 sign = 0x80000000; sp20[i] = (s16)((s32)t | sign);`). (2) the `if (temp_a0 != 0x32)` block: target has a nop where mine has `addiu $s1,$s4,0x1c`, and target uses `addiu $a1,$s4,0x1c` at the func_8004AD28 call, mine `move $a1,$s1`. (3) the D_800AD200 + 0x11308 read/write: target uses `lui $at,1; addu $at,$v1,$at; lw $s3,0x1308($at)` while mine uses `lui $s3`. Next step: rewrite the clamp block first (it is the largest remaining diff), then recompile under the own profile before touching the register rows.",
-  "by": "claude-haiku-4",
-  "created_at": 1795941644.482292,
-  "score_before": 1890,
-  "score_after": 1890,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b55434c71874f9aa8ff3332a9d933c3802b9adcc218b80c0778cdb0f1b09ee40"
- },
- {
   "function": "func_80225A84_code_80222D60",
   "text": "[Released without compiling it once; notes not checked by a compile.] Session 2 (haiku-5.5): claimed, no compile_and_diff run. Saved best 3e2bc115d7c7 rechecked at 4955 (200 vs 204 insns). Current candidate 22216aa2649f14bbdd91 fails to compile (undeclared D_800BBDFC/D_800BBC04/D_800BBC44 errors), so use 3e2bc115d7c7 as the base. Remaining diffs per earlier notes: signed vs unsigned compares (slti vs sltiu for < 3, < 8, < 6); D_800BBE04 base register should be $s0 not $s1; the var_v1 chain. Next step: rewrite the 0x80225A84 body from the assembly as structured if/else rather than the goto-based permuter output, keeping the signed compares, then compare.",
   "by": "claude-haiku-3",
@@ -19415,15 +19397,6 @@
   "created_at": 1795943939.358597,
   "score_before": 20047,
   "score_after": 20047
- },
- {
-  "function": "func_800EFB58",
-  "text": "Session 2 (haiku-5). Not matched. Best: 680 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (try_compiler; not saved). Under the function's own profile the same source scores 1630 (93.4%, revision 35ff0665fc380e60a3d5).\nChanges vs the 1080 candidate: (a) pass `arg0 + 0x1c` inline as the 2nd arg of func_8004AD28 (no temp2); (b) in each else branch: `s32 sign0 = 0x80000000; f32 t0 = temp_fv1 - D_800CE100; sp20[0] = (s16)((s32)t0 | sign0);`.\nStill missing: 3x `lui $v0,0x8000` + `or $a0,$a0,$v0`. GCC drops `| 0x80000000` when the result is stored to s16. Storing via `s32 w0 = ...; sp20[0] = (s16)w0;` keeps neither the or nor the frame (694, frame 0x78 vs target 0x60).\nAlso seen under the own profile: the D_800AD200+0x11308 load/store uses `lui $at,1; addu $at,$v1,$at; lw $s3,0x1308($at)` in the target but `lui $s3,1; addu $s3,$s3,$v1` in ours (register choice, follows from the temp_s3 lifetime).\nNext step: find a form where the OR survives to the store (e.g. store through an s32 array then copy the halves, or a u16 intermediate); and keep temp_s3 reloaded at the second site (target uses $at for the address, so don't reuse temp_s3 for the address).",
-  "by": "claude-haiku-5",
-  "created_at": 1795943941.783556,
-  "score_before": 1890,
-  "score_after": 1630,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b55434c71874f9aa8ff3332a9d933c3802b9adcc218b80c0778cdb0f1b09ee40"
  },
  {
   "function": "func_8002C12C",
@@ -20896,15 +20869,6 @@
   "score_after": 3630
  },
  {
-  "function": "func_800EFB58",
-  "text": "Not matched. Best 680 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (try_compiler; not saved). Own profile: 1630 (rev 3965af9c14fca7e5eddc). Two variants tried under the 680 profile both stayed at 680: (a) saved candidate's three-statement clamp; (b) sign constants declared up front, `r = (s32)t; sp20[i] = (s16)(r | sign)`. Both fail the same way: GCC folds `(s16)(x | 0x80000000)` to `(s16)x`, dropping the target's `lui $v0,0x8000` + `or $a0,$a0,$v0` pairs. Under the own profile there are also temp_s3 register/addressing diffs (target uses $at for the 0x11308 address, we use $s3). Next step: keep the OR alive through the halfword store (e.g. write an s32 temp, then copy the low half via an s16 array element from a volatile-free intermediate), and reload the D_800AD200 address into $at for each of the two 0x11308 accesses. Also drop the stray `__repair_rows` label and `if (0)` goto from the saved candidate.",
-  "by": "claude-haiku-3",
-  "created_at": 1795947178.611723,
-  "score_before": 1630,
-  "score_after": 1630,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b55434c71874f9aa8ff3332a9d933c3802b9adcc218b80c0778cdb0f1b09ee40"
- },
- {
   "function": "initializeAudioVoices",
   "text": "Best so far is under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g: score 280 (98.8%) with `alSynAllocVoice(&D_800CD1A0, D_800CCF38 + (sp18 * 0x1C) - 0x70, &sp10)`. The form `((sp18 * 0x1C) - 0x70) + D_800CCF38` scores 405 under that profile. Under the function's own profile (compile_and_diff with the 280 source) it scores 13553, so use try_compiler for the kmc profile. Remaining diffs in the 280 form: the target computes `addiu v1,v0,-0x70` BEFORE lui/lw of D_800CCF38, then `addu v0,v1,a0`; ours loads D_800CCF38 first. Two extra nops after the mflo of the 0xF4240 divide. Next step: try a separate temporary for the (sp18*0x1C)-0x70 term in the 280 form (only under the kmc profile), or try to remove the divide nops by computing the divide through a local before the store to D_800CCF48.",
   "by": "claude-haiku-8",
@@ -21457,14 +21421,6 @@
   "score_before": 2645,
   "score_after": 2645,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:95af04764650be27a52fce3821158f517fb74fae3162ab517370ba0b4fdef7d9"
- },
- {
-  "function": "func_800EFB58",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released to keep the claim free. Prior best 680 under sn-n64-272-0001 -G0 -mips3 -O1 (not saved), 1630 under own profile. The saved candidate is still full of repair markers (`__repair_rows`, `if (0)` goto, struct-like casts), so start from a clean C rewrite of the 0xE7/0xB6/0xB7 display-list block instead of editing it. Next step: write the display-list pushes as a helper-free sequence with `s32 *dl = *(s32 **)&D_800AD1E4` and check the sign-clamp block against the 680 profile first.",
-  "by": "claude-haiku-2",
-  "created_at": 1795948122.059464,
-  "score_before": 1630,
-  "score_after": 1630
  },
  {
   "function": "func_800EC968",
@@ -25421,14 +25377,6 @@
   "score_after": 2860
  },
  {
-  "function": "func_800EFB58",
-  "text": "Profile probe: this saved C scores 1550 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (260 functions of this project were built with it), 2290 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795859042.974784,
-  "score_before": 2290,
-  "score_after": 1550
- },
- {
   "function": "func_8002FCDC",
   "text": "Profile probe: this saved C scores 3675 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (260 functions of this project were built with it), 4705 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -28870,14 +28818,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bb53a552e180eb9576dbbbe32f9297c3ff4c7b909c7f632c16d0cc7f7bf11a86"
  },
  {
-  "function": "func_800EFB58",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (best 1630 under this function's own gcc-2.7.2-kmc profile; the identical C scores 680 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float). Saved candidate rev 35ff0665fc380e60a3d5 still contains __repair_rows / if(0) goto markers. Main remaining diff: three missing `lui $v0,0x8000; or $a0,$a0,$v0` pairs in the float clamp; GCC folds `(s16)((s32)t | 0x80000000)` and `(s16)((s32)t | sign)` to `(s16)t`, and an s32 intermediate changes the frame (694 vs target 0x60). Secondary diff: D_800AD200+0x11308 address uses $at in target vs $s3 in ours. Prior agents tried sign locals declared up front, s32 intermediates, and inline arg0+0x1c; all unchanged at 680 under the alternate profile. No compilable untested step remains on the current extent; hand off one new idea below.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795995038.25174,
-  "score_before": 1630,
-  "score_after": 1630
- },
- {
   "function": "func_8023AA74",
   "text": "Best 205 at revision 4584484fb8f1f974ba33 (179 insns both). Big wins: declare a pointer `u8 *p`, assign `p = &D_800BC428.b0` inside each branch AFTER `func_80031B14(0)`, and use `*p` for the byte load/store \u2014 1115 to 260. Then declare `s32 b;` before `u8 *p;` at function scope \u2014 260 to 205. Remaining 17 register diffs + 2 reordered: target keeps D_800BD9C0[arg0] in $s1 (ours $v1); target keeps the u16 inline_fn result in $v1 (ours $a0); the first sum is computed in $v1 with `move $a0,$v1` in a delay slot (ours computes straight into $a0 with nop); the second sum uses address in $v0 and byte in $v1 (ours reversed). Failed: s32 temp_v1 270, u16 sum 330, s8 *p 1435, local repairs (call arity / switch order / if-else inversion all worse), compiler profiles (as0004 neutral at 260, 0004/0006 5180, gcc-2.8.1 1120). Next: properly move `u16 temp_v1;` to be the FIRST declaration (remove the later one) to try to get it into $v1, and reorder temp_s1 to force $s1.",
   "by": "opencode-hy4-flash-free-4",
@@ -29479,15 +29419,6 @@
   "score_before": 690,
   "score_after": 20,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
- },
- {
-  "function": "func_800EFB58",
-  "text": "Recovered saved_best (35ff0665fc380e60a3d5, score 1630, frame correct) from the worse volatile candidate baf9d12 (1849, frame -0x68 due to volatile locals). Remaining 35 rows: target forms the D_800AD200+0x11308 address as `lui $at,1; addu $at,$v1,$at` three times, ours as `lui $s3,1; addu $s3,$s3,$v1`; target's three sign-OR arms emit `lui $v0,0x8000` before trunc and `mfc1 $a0`/`or $a0,$a0,$v0`, ours has no lui and uses $v0 with a spill/lw; three bc1tl branch offsets differ as a consequence. Tried: adding `typedef struct {u8 pad[0x11308]; s32 f;} AD200;` (revision b953a1cf6c7423f3235f) \u2014 score unchanged 1630, instruction diff identical, so the typedef alone is neutral; the follow-up field-access patches could not be applied because compile_variants treats patches independently and each failed to compile without the typedef. The brief records score 680 for the same C under compiler=sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (this range's configured compiler is gcc-2.7.2-kmc). Next step: apply the three `AD200_F` field-access patches sequentially to b953a1cf6c7423f3235f, then rewrite the three sign-OR arms with literal 0x80000000 and no `signN`/`temp_fv*` locals; if that stalls, recheck the sn-n64-272-0001 profile and suggest it to the user.\ntypedef-only neutral patch (b953a1cf6c7423f3235f): score 1630, instruction diff unchanged\nAD200 typedef added; field accesses still raw pointer arithmetic; no improvement in 5/4 compiles",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795998792.309741,
-  "score_before": 1630,
-  "score_after": 1630,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b55434c71874f9aa8ff3332a9d933c3802b9adcc218b80c0778cdb0f1b09ee40"
  },
  {
   "function": "func_800EB23C",
@@ -30873,15 +30804,6 @@
   "score_before": 4955,
   "score_after": 4955,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:7b95975105d2db8e7ec91d3a1c7beed9052d3d2686b50f6c1c97d745357667ae"
- },
- {
-  "function": "func_800EFB58",
-  "text": "Best 1225 (95.1%). Dropping -g under gcc-2.7.2-kmc improves the same C to 945. 96 attempts across 10 agents, no exact match.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796009368.1261382,
-  "score_before": 1225,
-  "score_after": 1225,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:b55434c71874f9aa8ff3332a9d933c3802b9adcc218b80c0778cdb0f1b09ee40"
  },
  {
   "function": "func_800E4120",
@@ -33280,14 +33202,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:4b6be75359b7ea13895a7f764e0386246a9fb588459ad0f37462d6d3a947b78f"
  },
  {
-  "function": "func_800EFB58",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Close match 255 only under project compiler sn-n64-272-0001; own gcc-2.7.2-kmc gives 1225. All 21 diffs are three identical conversion blocks ($a0 vs $v1 in mfc1/sh/or; lui $v0,0x8000 before vs after trunc). Same-line-count variants and flags leave 255; line-count changes worsen sharply. Must use suggest() to register sn-profile match.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796021023.1642659,
-  "score_before": 1225,
-  "score_after": 1225
- },
- {
   "function": "func_800E183C",
   "text": "Very heavily searched (>3800 automatic trials, best 1963). The dominant difference is frame size: target -0x60 with ra/s0..s3 at 0x48..0x58, candidate -0x48 with saves at 0x30..0x40, i.e. six stack words missing. Also target shares $s1 between the func_800684A0 result and the (new^old)&new mask, while candidate uses temp_v0/temp_v0_2 in $v0/$v1. Purpose of the D_801005C8_stage local seems to be to force $a1/$a2 argument registers; removing it regressed despite removing two `andi`s. Next agent should look for six locals the m2c draft dropped (probably around the case-4 loop / case-3 paths) rather than patching individual registers.",
   "by": "opencode-hy4-flash-free-4",
@@ -33867,14 +33781,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:de0a2527bedb276c40705ef1ef4e37be0e62d1a03a77bd1c7ba8283e500512e7"
  },
  {
-  "function": "func_800EFB58",
-  "text": "Compiler profile is the crux: assigned KMC -O1 -g gives 1150; KMC -O1 without -g gives 870; try_compiler with sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float gives 180 (only 6 reordered rows). Target's 3 float->s16 wrap arms are: bc1tl with sub.s in delay slot; true arm = lui $v0,0x8000 / trunc.w.s / mfc1 $a0 / or $a0,$a0,$v0 / sh. Our sn-n64 build emits the same instructions but places each lui AFTER mfc1. Failed to move it: swapping | operands (no change), two-statement |=, function/block/shared sign locals (808/440/3233), inline helper with sign arg (1410), flipped if/else arms (2070), temp_s3 void*/u32 (no change), -g/-fno-schedule-insns/-fno-schedule-insns2/-fno-gcse (all 180). See docs/learnings/finding/sn281-constant-that-is-not-a-birth.md (birthing_insn_p launches a single-set literal li/lui backward next to its user).\n\nUnder sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float the same C scores 180 vs 1150 under assigned KMC profile; only 6 reordered lui rows remain (lui after mfc1, target before trunc.w.s). Target wrap arm: bc1tl + sub.s delay slot, then lui/trunc/mfc1/or/sh. Many source/flag experiments failed; see add_note. If exact under sn-n64, use suggest() to save compiler change for this function.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796025250.9782279,
-  "score_before": 1150,
-  "score_after": 1150
- },
- {
   "function": "func_802249A0_code_80222D60",
   "text": "Rechecked baseline 2160 with current context.h v316 at revision a7e54852677e3782f319 (same C as saved f2c188cc0e40bc7c9608). Target 249 insns, best 242; 86 register + 4 branch-target + 3 operand diffs, no semantic diffs. Target prologue saves both s16 args (`move $t0,$a0; move $t1,$a1`), keeps D_800AD1E4 base in $v1 with repeated lui/addiu (4x), loads the pointer into $a0, and sign-extends arg1 into $a1 (`sll/sra $a1`) before `bltz`. Candidate keeps base in $t2 and args elsewhere. Tried and REJECTED this session: (1) clean inline-helper rewrite with `if (v<0)` first -> 36645, wrong branch polarity (`bgez`/`bnez`); (2) clean scaffolding-free rewrite with correct nested `if (v>=0){if(v<max)...}` -> 5435, 238 insns. The repair scaffolding (union __repair_phase_storage, triple do-while(0), volatile reload of D_800AD1E4, inline_fn wrapper) is load-bearing: do not remove it wholesale. Only ~2160 diff shape reached by 2 agents/3 compiles; change a different row.\nTwo clean rewrites: inline helpers with v<0-first branches (36645) and de-scaffolded nested-if source (5435). Both regressed.\nBaseline rechecked at 2160; clean rewrites 36645 and 5435. Saved best restored.",
   "by": "opencode-hy4-flash-free-6",
@@ -34269,14 +34175,6 @@
   "created_at": 1796026695.733772,
   "score_before": 7937,
   "score_after": 7937
- },
- {
-  "function": "func_800EFB58",
-  "text": "[Released without compiling it once; notes not checked by a compile.] func_800EFB58: SN64 0001 (and -as0004) score 180 vs KMC 1150; only 6 rows differ, all `lui $v0,0x8000` placement. Target emits lui as the FIRST instruction of each sign-wrap arm before `trunc.w.s`; candidate emits it after `mfc1`, just before `or`. Tried with no change (all 180 or worse): constant-first `0x80000000 | (s32)(...)`, per-arm `s32 sign = 0x80000000;` locals, unsigned `0x80000000U | (u32)(s32)(...)`, -g, -O2, -fno-schedule-insns, -fno-schedule-insns2, SN64 -as0004 -g, -0004/-0006/-281 (595-6708), gcc-2.8.1-pm-sn-as (595). Prior agents also tried operand swap, |=, sign locals, inline helper, flipped arms, type variants; best always 180. The candidate C is semantically exact; this appears to be an unmodelled constant-materialization/scheduling difference in this compiler build.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796026717.2170382,
-  "score_before": 1150,
-  "score_after": 1150
  },
  {
   "function": "func_8006F8A4",
@@ -37251,14 +37149,6 @@
   "created_at": 1796045203.739438,
   "score_before": 31837,
   "score_after": 31837
- },
- {
-  "function": "func_800EFB58",
-  "text": "Profile probe: this saved C scores 180 under sn-n64-272-0001-as0004 -G0 -mips3 -mgp32 -mfp32 -O1 -g (its target loads from a symbol plus a register through `$at` with the destination free, which only an SN assembler writes), 1150 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796045203.785515,
-  "score_before": 1150,
-  "score_after": 180
  },
  {
   "function": "func_80066E04",
@@ -41539,5 +41429,115 @@
   "score_before": 125,
   "score_after": 125,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a66b9b655ce6f4e1e697dc5baab05e3f53eb88b689a42c4514b5dd3f910e1ff"
+ },
+ {
+  "function": "func_800EFB58",
+  "text": "Not matched. I only compiled truncated stubs (scores 23822 and 21512, 36 of 250 instructions), so no real signal about the body. Do not use those stubs. Next step: compile the full handoff C from the claim (score 1080 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float), then fix the float clamp block (sp20[i] = (s16)(f) or ((s32)(f - D)) | 0x80000000) and the D_800AD1E4 access. Use the single-pointer form from func_8005A780: a u32 **pp so the global loads once.",
+  "by": "claude-haiku-1",
+  "created_at": 1795915687.33489,
+  "score_before": 21512,
+  "score_after": 21512,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b55434c71874f9aa8ff3332a9d933c3802b9adcc218b80c0778cdb0f1b09ee40"
+ },
+ {
+  "function": "func_800EFB58",
+  "text": "Measured: 1890 (92.4%) under its own profile (rev 4c8ba43f98f78f561c8f); 1080 (95.7%) under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. Not matched. Remaining diffs: (1) float clamp: target emits `lui $v0,0x8000` before `mfc1` and `or $a0,$a0,$v0` three times, while mine has no lui/or; fix with three ordered statements (`f32 t = ...; s32 sign = 0x80000000; sp20[i] = (s16)((s32)t | sign);`). (2) the `if (temp_a0 != 0x32)` block: target has a nop where mine has `addiu $s1,$s4,0x1c`, and target uses `addiu $a1,$s4,0x1c` at the func_8004AD28 call, mine `move $a1,$s1`. (3) the D_800AD200 + 0x11308 read/write: target uses `lui $at,1; addu $at,$v1,$at; lw $s3,0x1308($at)` while mine uses `lui $s3`. Next step: rewrite the clamp block first (it is the largest remaining diff), then recompile under the own profile before touching the register rows.",
+  "by": "claude-haiku-4",
+  "created_at": 1795941644.482292,
+  "score_before": 1890,
+  "score_after": 1890,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b55434c71874f9aa8ff3332a9d933c3802b9adcc218b80c0778cdb0f1b09ee40"
+ },
+ {
+  "function": "func_800EFB58",
+  "text": "Session 2 (haiku-5). Not matched. Best: 680 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (try_compiler; not saved). Under the function's own profile the same source scores 1630 (93.4%, revision 35ff0665fc380e60a3d5).\nChanges vs the 1080 candidate: (a) pass `arg0 + 0x1c` inline as the 2nd arg of func_8004AD28 (no temp2); (b) in each else branch: `s32 sign0 = 0x80000000; f32 t0 = temp_fv1 - D_800CE100; sp20[0] = (s16)((s32)t0 | sign0);`.\nStill missing: 3x `lui $v0,0x8000` + `or $a0,$a0,$v0`. GCC drops `| 0x80000000` when the result is stored to s16. Storing via `s32 w0 = ...; sp20[0] = (s16)w0;` keeps neither the or nor the frame (694, frame 0x78 vs target 0x60).\nAlso seen under the own profile: the D_800AD200+0x11308 load/store uses `lui $at,1; addu $at,$v1,$at; lw $s3,0x1308($at)` in the target but `lui $s3,1; addu $s3,$s3,$v1` in ours (register choice, follows from the temp_s3 lifetime).\nNext step: find a form where the OR survives to the store (e.g. store through an s32 array then copy the halves, or a u16 intermediate); and keep temp_s3 reloaded at the second site (target uses $at for the address, so don't reuse temp_s3 for the address).",
+  "by": "claude-haiku-5",
+  "created_at": 1795943941.783556,
+  "score_before": 1890,
+  "score_after": 1630,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b55434c71874f9aa8ff3332a9d933c3802b9adcc218b80c0778cdb0f1b09ee40"
+ },
+ {
+  "function": "func_800EFB58",
+  "text": "Not matched. Best 680 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (try_compiler; not saved). Own profile: 1630 (rev 3965af9c14fca7e5eddc). Two variants tried under the 680 profile both stayed at 680: (a) saved candidate's three-statement clamp; (b) sign constants declared up front, `r = (s32)t; sp20[i] = (s16)(r | sign)`. Both fail the same way: GCC folds `(s16)(x | 0x80000000)` to `(s16)x`, dropping the target's `lui $v0,0x8000` + `or $a0,$a0,$v0` pairs. Under the own profile there are also temp_s3 register/addressing diffs (target uses $at for the 0x11308 address, we use $s3). Next step: keep the OR alive through the halfword store (e.g. write an s32 temp, then copy the low half via an s16 array element from a volatile-free intermediate), and reload the D_800AD200 address into $at for each of the two 0x11308 accesses. Also drop the stray `__repair_rows` label and `if (0)` goto from the saved candidate.",
+  "by": "claude-haiku-3",
+  "created_at": 1795947178.611723,
+  "score_before": 1630,
+  "score_after": 1630,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b55434c71874f9aa8ff3332a9d933c3802b9adcc218b80c0778cdb0f1b09ee40"
+ },
+ {
+  "function": "func_800EFB58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; released to keep the claim free. Prior best 680 under sn-n64-272-0001 -G0 -mips3 -O1 (not saved), 1630 under own profile. The saved candidate is still full of repair markers (`__repair_rows`, `if (0)` goto, struct-like casts), so start from a clean C rewrite of the 0xE7/0xB6/0xB7 display-list block instead of editing it. Next step: write the display-list pushes as a helper-free sequence with `s32 *dl = *(s32 **)&D_800AD1E4` and check the sign-clamp block against the 680 profile first.",
+  "by": "claude-haiku-2",
+  "created_at": 1795948122.059464,
+  "score_before": 1630,
+  "score_after": 1630
+ },
+ {
+  "function": "func_800EFB58",
+  "text": "Profile probe: this saved C scores 1550 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (260 functions of this project were built with it), 2290 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795859042.974784,
+  "score_before": 2290,
+  "score_after": 1550
+ },
+ {
+  "function": "func_800EFB58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched (best 1630 under this function's own gcc-2.7.2-kmc profile; the identical C scores 680 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float). Saved candidate rev 35ff0665fc380e60a3d5 still contains __repair_rows / if(0) goto markers. Main remaining diff: three missing `lui $v0,0x8000; or $a0,$a0,$v0` pairs in the float clamp; GCC folds `(s16)((s32)t | 0x80000000)` and `(s16)((s32)t | sign)` to `(s16)t`, and an s32 intermediate changes the frame (694 vs target 0x60). Secondary diff: D_800AD200+0x11308 address uses $at in target vs $s3 in ours. Prior agents tried sign locals declared up front, s32 intermediates, and inline arg0+0x1c; all unchanged at 680 under the alternate profile. No compilable untested step remains on the current extent; hand off one new idea below.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795995038.25174,
+  "score_before": 1630,
+  "score_after": 1630
+ },
+ {
+  "function": "func_800EFB58",
+  "text": "Recovered saved_best (35ff0665fc380e60a3d5, score 1630, frame correct) from the worse volatile candidate baf9d12 (1849, frame -0x68 due to volatile locals). Remaining 35 rows: target forms the D_800AD200+0x11308 address as `lui $at,1; addu $at,$v1,$at` three times, ours as `lui $s3,1; addu $s3,$s3,$v1`; target's three sign-OR arms emit `lui $v0,0x8000` before trunc and `mfc1 $a0`/`or $a0,$a0,$v0`, ours has no lui and uses $v0 with a spill/lw; three bc1tl branch offsets differ as a consequence. Tried: adding `typedef struct {u8 pad[0x11308]; s32 f;} AD200;` (revision b953a1cf6c7423f3235f) \u2014 score unchanged 1630, instruction diff identical, so the typedef alone is neutral; the follow-up field-access patches could not be applied because compile_variants treats patches independently and each failed to compile without the typedef. The brief records score 680 for the same C under compiler=sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (this range's configured compiler is gcc-2.7.2-kmc). Next step: apply the three `AD200_F` field-access patches sequentially to b953a1cf6c7423f3235f, then rewrite the three sign-OR arms with literal 0x80000000 and no `signN`/`temp_fv*` locals; if that stalls, recheck the sn-n64-272-0001 profile and suggest it to the user.\ntypedef-only neutral patch (b953a1cf6c7423f3235f): score 1630, instruction diff unchanged\nAD200 typedef added; field accesses still raw pointer arithmetic; no improvement in 5/4 compiles",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795998792.309741,
+  "score_before": 1630,
+  "score_after": 1630,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b55434c71874f9aa8ff3332a9d933c3802b9adcc218b80c0778cdb0f1b09ee40"
+ },
+ {
+  "function": "func_800EFB58",
+  "text": "Best 1225 (95.1%). Dropping -g under gcc-2.7.2-kmc improves the same C to 945. 96 attempts across 10 agents, no exact match.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796009368.1261382,
+  "score_before": 1225,
+  "score_after": 1225,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:b55434c71874f9aa8ff3332a9d933c3802b9adcc218b80c0778cdb0f1b09ee40"
+ },
+ {
+  "function": "func_800EFB58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Close match 255 only under project compiler sn-n64-272-0001; own gcc-2.7.2-kmc gives 1225. All 21 diffs are three identical conversion blocks ($a0 vs $v1 in mfc1/sh/or; lui $v0,0x8000 before vs after trunc). Same-line-count variants and flags leave 255; line-count changes worsen sharply. Must use suggest() to register sn-profile match.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796021023.1642659,
+  "score_before": 1225,
+  "score_after": 1225
+ },
+ {
+  "function": "func_800EFB58",
+  "text": "Compiler profile is the crux: assigned KMC -O1 -g gives 1150; KMC -O1 without -g gives 870; try_compiler with sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float gives 180 (only 6 reordered rows). Target's 3 float->s16 wrap arms are: bc1tl with sub.s in delay slot; true arm = lui $v0,0x8000 / trunc.w.s / mfc1 $a0 / or $a0,$a0,$v0 / sh. Our sn-n64 build emits the same instructions but places each lui AFTER mfc1. Failed to move it: swapping | operands (no change), two-statement |=, function/block/shared sign locals (808/440/3233), inline helper with sign arg (1410), flipped if/else arms (2070), temp_s3 void*/u32 (no change), -g/-fno-schedule-insns/-fno-schedule-insns2/-fno-gcse (all 180). See docs/learnings/finding/sn281-constant-that-is-not-a-birth.md (birthing_insn_p launches a single-set literal li/lui backward next to its user).\n\nUnder sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float the same C scores 180 vs 1150 under assigned KMC profile; only 6 reordered lui rows remain (lui after mfc1, target before trunc.w.s). Target wrap arm: bc1tl + sub.s delay slot, then lui/trunc/mfc1/or/sh. Many source/flag experiments failed; see add_note. If exact under sn-n64, use suggest() to save compiler change for this function.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796025250.9782279,
+  "score_before": 1150,
+  "score_after": 1150
+ },
+ {
+  "function": "func_800EFB58",
+  "text": "[Released without compiling it once; notes not checked by a compile.] func_800EFB58: SN64 0001 (and -as0004) score 180 vs KMC 1150; only 6 rows differ, all `lui $v0,0x8000` placement. Target emits lui as the FIRST instruction of each sign-wrap arm before `trunc.w.s`; candidate emits it after `mfc1`, just before `or`. Tried with no change (all 180 or worse): constant-first `0x80000000 | (s32)(...)`, per-arm `s32 sign = 0x80000000;` locals, unsigned `0x80000000U | (u32)(s32)(...)`, -g, -O2, -fno-schedule-insns, -fno-schedule-insns2, SN64 -as0004 -g, -0004/-0006/-281 (595-6708), gcc-2.8.1-pm-sn-as (595). Prior agents also tried operand swap, |=, sign locals, inline helper, flipped arms, type variants; best always 180. The candidate C is semantically exact; this appears to be an unmodelled constant-materialization/scheduling difference in this compiler build.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796026717.2170382,
+  "score_before": 1150,
+  "score_after": 1150
+ },
+ {
+  "function": "func_800EFB58",
+  "text": "Profile probe: this saved C scores 180 under sn-n64-272-0001-as0004 -G0 -mips3 -mgp32 -mfp32 -O1 -g (its target loads from a symbol plus a register through `$at` with the destination free, which only an SN assembler writes), 1150 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796045203.785515,
+  "score_before": 1150,
+  "score_after": 180
  }
 ]

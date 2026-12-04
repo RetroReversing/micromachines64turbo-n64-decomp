@@ -101,25 +101,13 @@ void func_800EFB58(void *arg0, s32 arg1)
   temp_s3 = *((s32 *) (((char *) D_800AD200) + 0x11308));
   *((s32 *) (((char *) D_800AD200) + 0x11308)) = (s32) (temp_s3 + 0x40);
   temp_fv1 = sp10[0] * D_800CE0FC;
-  if (!(D_800CE100 <= temp_fv1))
-    temp = (s32) temp_fv1;
-  else
-    temp = (s32) (temp_fv1 - D_800CE100) | 0x80000000;
-  sp20[0] = (s16) temp;
+  sp20[0] = (u16)temp_fv1;
   temp_fv1_2 = sp10[1];
   temp_fv1_2 *= D_800CE104;
-  if (!(D_800CE108 <= temp_fv1_2))
-    temp = (s32) temp_fv1_2;
-  else
-    temp = (s32) (temp_fv1_2 - D_800CE108) | 0x80000000;
-  sp20[1] = (s16) temp;
+  sp20[1] = (u16)temp_fv1_2;
   temp_fv1_3 = sp10[2];
   temp_fv1_3 *= D_800CE10C;
-  if (!(D_800CE110 <= temp_fv1_3))
-    temp = (s32) temp_fv1_3;
-  else
-    temp = (s32) (temp_fv1_3 - D_800CE110) | 0x80000000;
-  sp20[2] = (s16) temp;
+  sp20[2] = (u16)temp_fv1_3;
   buildTransformMatrix(0, 0, sp20, temp_s3);
   temp_s2_2 = *((s32 **) (((char *) (&D_800AD1E4)) + 0));
   *((s32 **) (((char *) (&D_800AD1E4)) + 0)) = (void *) (temp_s2_2 + 8);
