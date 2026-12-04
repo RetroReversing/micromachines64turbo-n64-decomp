@@ -89,11 +89,16 @@ s32 func_80223D2C_code_80222D60(void) {
     for (; var_s1 < 7; var_s1++) {
         temp_s0 = (void *)((s8 *)&D_800BBC00 + (((var_s1 * 8) - var_s1) * 8));
         func_8022489C_code_80222D60(temp_s0, temp_s3, 0);
-        var_a1_2 = 0;
-        if (M2C_FIELD(&D_800BBC00, u8 *, 0x20E) == 1) {
-            var_a1_2 = M2C_FIELD(&D_800BBC00, u8 *, 0x20F) == var_s1;
+        { void *dst;
+          s32 current;
+          dst = temp_s0;
+          var_a1_2 = 0;
+          if (M2C_FIELD(&D_800BBC00, u8 *, 0x20E) == 1) {
+            current = M2C_FIELD(&D_800BBC00, u8 *, 0x20F);
+            do { var_a1_2 = current == var_s1; } while (0);
+          }
+          func_80225034_code_80222D60(dst, var_a1_2, 0x1000);
         }
-        { void *__fence_temp_s0; do { __fence_temp_s0 = temp_s0; } while (0); func_80225034_code_80222D60(__fence_temp_s0, var_a1_2, 0x1000); }
         func_80224D84_code_80222D60(func_800E8B6C(var_s1), (void *)((s8 *)&D_800BBC00 + (var_s1 * 0x38)), 0x7FF);
     }
     return func_800E6A94() & 0xFF;
