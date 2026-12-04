@@ -61,13 +61,12 @@ void func_8003EF78(void *arg0) {
     void *temp_a0_4;
 
     temp_a0 = M2C_FIELD(arg0, u16 *, 0x142);
-    if ((M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x110), u8 *, 6) != 0xE) || (var_s2 = 0, (M2C_FIELD(arg0, u8 *, 0x99) != 0))) {
+    if (M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x110), u8 *, 6) != 0xE || M2C_FIELD(arg0, u8 *, 0x99) != 0) {
         var_s2 = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x110), u16 *, 4);
-        var_v0 = var_s2 << 0x10;
     } else {
-        var_v0 = var_s2 << 0x10;
+        var_s2 = 0;
     }
-    temp_a1 = var_v0 >> 0x10;
+    temp_a1 = (s16)var_s2;
     if ((temp_a1 != 0) && (M2C_FIELD(arg0, u16 *, 0x160) == 0) && (M2C_FIELD(arg0, u8 *, 0x131) != 0) && (D_8009418C != 0)) {
         if (temp_a0 == 0) {
             if (((s32) D_800B31B0 / 2) < temp_a1) {
@@ -94,10 +93,11 @@ void func_8003EF78(void *arg0) {
                 if ((temp_v0 < 0) || (*(u16 *) (D_800B3020 + temp_v0 * 4) != 0xFFFF)) {
                     var_s2 = 0x7FFF;
                 } else {
-                    M2C_FIELD(arg0, s16 *, 0x13C) = 0;
-                    if (func_8003EF0C((s32) (s16) var_s2) & 0xFFFF) {
-
+                    u16 checkpoint = func_8003EF0C((s16)var_s2);
+                    if (checkpoint != 0) {
+                        M2C_FIELD(arg0, s16 *, 0x13C) = 0;
                     } else {
+                        M2C_FIELD(arg0, s16 *, 0x13C) = 0;
                         M2C_FIELD(arg0, u16 *, 0x13E) = (u16) (M2C_FIELD(arg0, u16 *, 0x13E) + 1);
                         func_8002FCDC(3, 0, 0x80, arg0 + 0xD4);
                         if (M2C_FIELD(arg0, s16 *, 0x216) < D_800AD208) {
