@@ -10,7 +10,7 @@ void func_800EAD20(void *arg0, s32 arg1, s32 arg2, s32 arg3)
   s32 temp_fp;
   s32 temp_v0;
   s32 temp_v0_2;
-  s32 s6;
+  s16 s6;
   s32 s7;
   s32 cond_x;
   s32 cond_y;
@@ -83,7 +83,7 @@ void func_800EAD20(void *arg0, s32 arg1, s32 arg2, s32 arg3)
       temp_a1_2 = *dp;
       *dp = temp_a1_2 + 8;
       *((s32 *) (((char *) temp_a1_2) + 0)) = (s32) ((0xF6000000 | ((var_s5 & 0x3FF) << 0xE)) | ((var_s4 & 0x3FF) * 4));
-      *((s32 *) (((char *) temp_a1_2) + 4)) = (s32) (((s7 & 0x3FF) << 0xE) | ((s6 & 0x3FF) * 4));
+      *((s32 *) (((char *) temp_a1_2) + 4)) = (s32) (((s6 & 0x3FF) << 0xE) | ((s7 & 0x3FF) * 4));
       temp_v0_3 = *dp;
       *dp = temp_v0_3 + 8;
       *((s32 *) (((char *) temp_v0_3) + 0)) = c_e7;
