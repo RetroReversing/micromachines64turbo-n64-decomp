@@ -61,10 +61,14 @@ void func_80055848(void *arg0) {
         u16 *temp_s3;
         temp_s3 = (u16 *)sp.a.f;
         var_s0 = *(u16 *)(temp_s1 + 8);
-        temp_v0_4 = var_s0 << 16;
-        do { do { var_a1 = temp_v0_4; } while (0); } while (0);
-        var_a0 = *(u16 *)((temp_v0_4 >> 15) + (u32)temp_s3 + 2);
-        temp_v0_4 = var_a0 << 16;
+        do {
+            do {
+                var_v0_3 = (s32)((u32)var_s0 << 16);
+            } while (0);
+        } while (0);
+        var_a1 = var_v0_3;
+        var_a0 = *(u16 *)((var_v0_3 >> 15) + (u32)temp_s3 + 2);
+        temp_v0_4 = (s32)((u32)var_a0 << 16);
         if ((var_v0_3 = temp_v0_4) < 0) {
             do {
                 if ((temp_v0_4 >> 16) == -1) {
@@ -75,9 +79,9 @@ void func_80055848(void *arg0) {
                     D_80096518 = (u16)-(s32)D_80096518;
                     func_8002FCDC(0x64, 0, 0x80, (s8 *)arg0 + 0xD4);
                 }
-                do { do { do { var_a1 = var_s0 << 16; } while (0); } while (0); } while (0);
+                var_a1 = (s32)((u32)var_s0 << 16);
                 var_a0 = *(u16 *)((var_a1 >> 15) + (u32)temp_s3 + 2);
-                temp_v0_4 = var_a0 << 16;
+                temp_v0_4 = (s32)((u32)var_a0 << 16);
             } while (temp_v0_4 < 0);
         }
         *(s16 *)(temp_s1 + 0xA) = (s16)var_a0;
