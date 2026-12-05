@@ -28,7 +28,7 @@ s32 func_8023B270_code_8022EED0(void)
     int named_sum_2;
     int named_sum;
   s32 var_a0;
-  s32 temp_a0;
+  s32 temp_a0; s32 width; u32 shifted;
   s16 temp_s0;
   s16 temp_s2;
   s32 var_a1_2;
@@ -81,20 +81,26 @@ temp_a0 = func_80057108(*((u8 *) (((s8 *) (&D_800BBC1F)) + var_s0)));
     var_a2 = var_s0 * 2;
     goto alt_table;
 main_table:
-    var_a1_2 = *(s16 *)(var_a2 + (s32)p74) - (named_sum_2 = (s16)temp_a0 + 0x14);
+    var_a1_2 = *(s16 *)(var_a2 + (s32)p74);
+    temp_a0 = (s32)((u32)temp_a0 << 16);
+    width = temp_a0 >> 16;
+    var_v1 = width + 0x14;
+    var_a1_2 -= var_v1;
     var_v1 = *(s16 *)((u8 *)D_80247B7C + var_a2);
-    var_a0_2 = ((u32)temp_a0 << 16) >> 31;
+    temp_a0 = (u32)temp_a0 >> 31;
     goto call;
 alt_table:
-    var_a1_2 = *(s16 *)(var_a2 + (s32)p54) - (named_sum = (s16)temp_a0 + 0x14);
+    var_a1_2 = *(s16 *)(var_a2 + (s32)p54);
+    temp_a0 = (s32)((u32)temp_a0 << 16);
+    width = temp_a0 >> 16;
+    var_v1 = width + 0x14;
+    var_a1_2 -= var_v1;
     var_v1 = *(s16 *)((u8 *)D_80247B64 + var_a2);
-    var_a0_2 = ((u32)temp_a0 << 16) >> 31;
+    temp_a0 = (u32)temp_a0 >> 31;
 call:
-    temp = inline_fn(var_v1, inline_fn(((s32) inline_fn(temp_a0, var_a0_2)) >> 1, 0x22));
-    func_800F5480_code_800F4F08(inline_fn(var_s0, 5) & 0xFF, var_a1_2, (s16)temp);
+    width = (s32)((u32)width + temp_a0); width >>= 1; width += 0x22; temp = (u32)var_v1 + (u32)width;
+    if (var_v1 > width) { func_800F5480_code_800F4F08(inline_fn(var_s0, 5) & 0xFF, var_a1_2, (s16)temp); } else { func_800F5480_code_800F4F08(inline_fn(var_s0, 5) & 0xFF, var_a1_2, (s16)temp); }
     var_s0 += 1;
   } if (var_s0 < 8) { goto loop_0; }
   return temp_s3 & 0xFF;
 }
-
-
