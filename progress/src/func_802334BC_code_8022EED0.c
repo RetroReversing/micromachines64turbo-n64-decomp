@@ -30,6 +30,7 @@ extern char D_80246330[];
 extern s32 D_8024C2E0;
 void func_802334BC_code_8022EED0(void)
 {
+  s32 arena_value;
   const s32 k_1040040 = 0x1040040;
   s32 sp10[3];
   s16 sp20[3];
@@ -62,7 +63,6 @@ void func_802334BC_code_8022EED0(void)
   temp_fs2 = D_8022E398;
   temp_fs1 = D_8022E3A0;
   temp_fs0 = D_8022E3A8;
-  k_1040040 = 0x1040040;
   do
   {
     temp_s2 = (var_s3 & 0xFFFF) * 0x10;
@@ -86,7 +86,10 @@ void func_802334BC_code_8022EED0(void)
         *((s32 **) (((char *) D_800AD1E4) + 0)) = (void *) (temp_s1_2 + 8);
         *((s32 *) (((char *) temp_s1_2) + 0)) = k_1040040;
         temp_s0_4 = osVirtualToPhysical(temp_s0_3);
-        *((s32 *) (((char *) temp_s1_2) + 4)) = (s32) ((temp_s0_4 + 0x01000000) - osVirtualToPhysical((*(int *)((s8 *)D_800AD1E4 + 0x1C))));
+        arena_value = osVirtualToPhysical((*(int *)((s8 *)D_800AD1E4 + 0x1C)));
+        temp_s0_4 -= arena_value;
+        arena_value = 0x01000000;
+        *((s32 *) (((char *) temp_s1_2) + 4)) = temp_s0_4 + arena_value;
         temp_v1 = *((s32 **) (((char *) D_800AD1E4) + 0));
         do
         {
@@ -132,7 +135,7 @@ void func_802334BC_code_8022EED0(void)
   while ((var_s3 & 0xFFFF) != 0x50);
   var_s3 = 0;
   temp_fs0 = D_8022E3C0;
-  temp_fs2 = D_8022E3C4;
+  { f32 second_scale = D_8022E3C4;
   do
   {
     temp_s0_5 = *((s32 *) (((char *) D_800AD200) + 0x11308));
@@ -144,7 +147,7 @@ void func_802334BC_code_8022EED0(void)
     sp10[0] = (s32) ((*((s16 *) ((s32 *) (((s8 *) D_80246258) + temp_s2_3)))) * temp_fs0);
     sp10[1] = (s32) ((*((s16 *) ((s32 *) (((s8 *) D_8024625A) + temp_s2_3)))) * temp_fs0);
     sp10[2] = (s32) ((*((s16 *) ((s32 *) (((s8 *) D_8024625C) + temp_s2_3)))) * temp_fs0);
-    temp_fv1_2 = (s32) ((*((f32 *) (((s8 *) D_80246254) + temp_s2_3))) * temp_fs2);
+    {f32 phase = *((f32 *) (((s8 *) D_80246254) + temp_s2_3)); temp_fv1_2 = (s32)(phase * second_scale);}
     sp28[2] = (s16) temp_fv1_2;
     sp28[1] = (s16) temp_fv1_2;
     sp28[0] = (s16) temp_fv1_2;
@@ -166,5 +169,6 @@ void func_802334BC_code_8022EED0(void)
   }
   while ((var_s3 & 0xFFFF) != 0xD);
   func_80236DD4_code_8022EED0();
+  }
 }
 
