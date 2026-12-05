@@ -9,7 +9,7 @@ extern u8 D_8010824C;
 #define WORD(p,off) (*(s32 *)((p)+(off)))
 #define RECORD(t,wr,tag,rec) \
     { u8 *p = RELOAD; row = p + i * 16; \
-      dst = p[0x72] * 4 + (p + row[0x298A] * 0x510); } \
+      {u32 off=(u32)p+row[0x298A]*0x510U; u32 port=p[0x72]*4U; dst=(u8 *)(port-(0U-off));} } \
     time = WORD(row,t); if (time >= WORD(dst,wr)) goto next; \
     WORD(dst,wr) = time; result = func_800F55B8_code_800F4F08(); \
     { u8 *p = RELOAD; u8 *q = p + i * 16; \
@@ -17,16 +17,14 @@ extern u8 D_8010824C;
     { u8 *p = RELOAD; u8 *q = p + i * 16; dst = p + p[0x72] * 64; \
     time = WORD(q,t); } if (time >= WORD(dst,rec)) goto next; \
     WORD(dst,rec) = time; name = func_800588E4(i); \
-    { u8 *p = RELOAD; dst = p[0x72] * 64 + p + (rec + 4); }
+    { u8 *p = RELOAD; {u32 off=p[0x72]*64U; dst=(u8 *)(({u32 r=off+(u32)p; r;}) + (rec+4));} }
 #define SOLO(t,wr,tag,rec) \
-    b = RELOAD; dst = b + b[0x298A] * 0x510; dst += b[0x72] * 4; \
+    b=RELOAD; {u32 off=(u32)b[0x298A]*0x510U; u32 addr=({u32 v=(u32)b+off;v;}); dst=(u8 *)(b[0x72]*4U+addr);} \
     time = WORD(b,t); if (time >= WORD(dst,wr)) goto done; \
     WORD(dst,wr) = time; result = func_800F55B8_code_800F4F08(); \
     { u8 *p = RELOAD; u8 *slot = p + p[0x298A] * 0x510; (slot + p[0x72])[tag] = result; } \
-    b = RELOAD; dst = b + b[0x72] * 64; \
-    time = WORD(b,t); if (time >= WORD(dst,rec)) goto done; \
-    WORD(dst,rec) = time; name = func_800588E4(0); \
-    b = RELOAD; dst = b + b[0x72] * 64 + (rec + 4)
+    {u8 *p=RELOAD; u8 *record=p+p[0x72]*64; s32 incoming=WORD(p,t); if(incoming>=WORD(record,rec)) goto done; WORD(record,rec)=incoming;} name=func_800588E4(0); \
+    { u8 *p = RELOAD; {u32 off=p[0x72]*64U; dst=(u8 *)(({u32 r=off+(u32)p; r;}) + (rec+4));} }
 void func_800FF7E8_code_800F784C(void) {
     volatile u64 scratch;
     s32 state, i, time, result;
@@ -39,10 +37,7 @@ void func_800FF7E8_code_800F784C(void) {
     goto done;
 group:
     {
-        u8 *initial = RELOAD;
-        b = initial;
-        s32 count = initial[0x6E];
-        if (count <= 0) goto done;
+        u8 *initial; s32 count; if (state&1) {initial=RELOAD;} else {initial=RELOAD;} count=({u8 n=initial[0x6e]; b=initial; n;}); if(count<=0) goto done;
     }
     i = 0;
     do {
@@ -53,11 +48,7 @@ group:
         }
     next:
         {
-            u8 *cur;
-            i++;
-            cur = RELOAD;
-            b = cur;
-            if (i >= cur[0x6E]) goto done;
+            u8 *cur; i++; cur=RELOAD; if(i>=cur[0x6E]) goto done; b=cur;
         }
     } while (1);
     goto done;
