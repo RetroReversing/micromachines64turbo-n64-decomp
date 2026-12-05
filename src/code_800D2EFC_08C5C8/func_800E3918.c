@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef s32 (*CmpFn)(u32, u32);
 s32 func_800E3640(u32, u32);
 extern CmpFn D_80124FF0;

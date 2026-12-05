@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common_local_source_1236950583106.h"
+
 s32 buildTransformMatrix(s32 *, s16 *, s16 *, s32);
 s32 func_800E7DD4(void *);
 void func_80234648_code_8022EED0(f32, f32, u8 *, u8 *, u8 *, u8 *);

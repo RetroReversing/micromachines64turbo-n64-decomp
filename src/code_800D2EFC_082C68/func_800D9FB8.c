@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582720.h"
+
 s32 osVirtualToPhysical();
 s32 func_800D9F00();
 s32 func_800D9F34();
@@ -97,4 +97,3 @@ void func_800D9FB8(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     dl[0] = 0xB1000206;
     dl[1] = 0x00060204;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582862.h"
+
 void func_800E7FD4(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 i;
     u8 n;
@@ -25,4 +25,3 @@ void func_800E7FD4(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
         } while (i != n);
     }
 }
-

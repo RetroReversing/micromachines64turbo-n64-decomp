@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s32 x0;
     s32 y0;
@@ -38,4 +38,3 @@ block_6:
 block_8:
     D_800B8454 = result;
 }
-

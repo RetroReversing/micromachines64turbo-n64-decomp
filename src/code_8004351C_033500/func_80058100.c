@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 D_80096A0C;
 
 void func_80058100(void) {
@@ -15,4 +15,3 @@ void func_80058100(void) {
         var_v1 += 1;
     } while (var_v1 < 8);
 }
-

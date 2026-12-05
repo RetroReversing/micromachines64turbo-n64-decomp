@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80024BA0 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to rmonGetRcpRegister in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80080F70 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582244.h"
+
 /* identical to func_8008D6F0 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005C9C0 in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80283538 in SCARS (local match library) (matched), with its names changed by decompdecomp */
@@ -66,4 +66,3 @@ s32 func_8007C6D0(void *mq, s32 channel, u16 address, u8 *buffer);
     *max_files = pfs->dir_size;
     return 0;
 }
-

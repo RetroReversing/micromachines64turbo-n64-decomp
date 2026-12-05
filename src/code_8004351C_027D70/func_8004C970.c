@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, tried by autopilot */
 extern s8 D_800B83D0;
 extern s8 D_800B83D1;
@@ -26,4 +26,3 @@ void func_8004C970(void) {
     (*(u8 *)&D_800B83D7) = 0xFF;
     (*(u8 *)&D_800B83DA) = 0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8001D040 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005C0F0 in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008FC30 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
@@ -89,4 +89,3 @@ int osSetTimer(OSTimer *timer, OSTime countdown, OSTime interval, OSMesgQueue *m
 
     return 0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to osRestoreInt in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scMain in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008CBC8 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
@@ -69,4 +69,3 @@ extern void __scHandleRDP(OSSched*);
         }
     }
 }
-

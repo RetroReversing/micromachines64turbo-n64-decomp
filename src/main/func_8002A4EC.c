@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_5a5f4e74dee8d47ff905.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581320.h"
+
 f32 func_80075A30(f32);
 f32 func_80076950(f32);
 extern f32 D_80025CC0;
@@ -51,4 +51,3 @@ void func_8002A4EC(u8 arg0, f32 arg1, f32 *arg2)
         return;
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581513.h"
+
 extern s32 D_800AD208;
 extern s32 D_800B8560;
 typedef struct { u8 f0; u8 pad[23]; } Slot_800B8584;
@@ -47,4 +47,3 @@ void *func_8003C528(void)
     }
     return D_802081A8 + best_i * 0x270;
 }
-

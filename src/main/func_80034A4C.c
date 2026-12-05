@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581434.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;

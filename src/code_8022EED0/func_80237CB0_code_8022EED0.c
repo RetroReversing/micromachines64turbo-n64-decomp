@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950583114.h"
+
 s32 buildTransformMatrix(s32 *, s16 *, s16 *, s32);
 s16 func_80057108(u8);
 s32 func_800578C4(s32 *, s16, s32);
@@ -102,4 +102,3 @@ s32 func_80237CB0_code_8022EED0(void) {
     } while (temp_s5 != 5);
     return func_800E6A94() & 0xFF;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s16 x, y, z, flag; s16 s, t; u8 r, g, b, a; } Vtx;
 s32 osVirtualToPhysical(s32 arg0);
 extern char D_800AD200[];
@@ -46,4 +46,3 @@ do {
     gfx[0] = 0xB1000204;
     gfx[1] = 0x406;
 }
-

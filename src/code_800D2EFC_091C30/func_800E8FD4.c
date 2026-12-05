@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582878.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -47,4 +47,3 @@ void func_800E8FD4(void) {
         } while (var_s0_a1 < (s32) var_s1);
     }
 }
-

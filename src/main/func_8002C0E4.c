@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581336.h"
+
 extern u16 *D_80093210[];
 extern s32 D_80093230;
 
@@ -13,4 +13,3 @@ void func_8002C0E4(u16 *arg0) {
         arg0[i] = src[i];
     }
 }
-

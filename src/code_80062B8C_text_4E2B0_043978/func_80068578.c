@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u32 D_800BD9C0[];
 
 s32 func_80068578(u16 arg0)
@@ -19,4 +19,3 @@ s32 func_80068578(u16 arg0)
     } while (i < 8);
     return -1;
 }
-

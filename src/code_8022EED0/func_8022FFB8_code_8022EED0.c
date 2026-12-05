@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950583074.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -37,4 +37,3 @@ s32 func_8022FFB8_code_8022EED0(s16 arg0, s16 arg1, s16 arg2) {
     }
     return 0;
 }
-

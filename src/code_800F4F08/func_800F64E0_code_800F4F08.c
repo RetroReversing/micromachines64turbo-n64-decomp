@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -31,4 +31,3 @@ __repair_addr = (char *)((arg0 + (M2C_FIELD(D_80108220, s8 *, 0x974) * 0xC)));
     func_800572EC(D_80108220 + 0x97A, 0, 0xF, 0, 0x4E20, 0x3E8, 1);
     func_800F5A04_code_800F4F08(0);
 }
-

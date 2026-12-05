@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582913.h"
+
 typedef union { s64 q; struct { s32 hi; s32 lo; } w; } Mul;
 
 extern void *D_80096A0C;
@@ -20,4 +20,3 @@ void func_800ECD54(void) {
     }
     D_801080D4 = r;
 }
-

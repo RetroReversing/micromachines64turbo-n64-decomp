@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common_local_source_1236950582388.h"
+
 u8 *func_80085E88(MmRecPush *r, u8 *p)
 {
     s32 i = r->fDB;

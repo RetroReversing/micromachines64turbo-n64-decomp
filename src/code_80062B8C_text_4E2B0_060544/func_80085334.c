@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582368.h"
+
 typedef struct {
     u8 pad00[0xAE];
     u16 fAE;
@@ -17,4 +17,3 @@ u8 *func_80085334(void *arg0, u8 *arg1)
     ((Rec_func_80085334 *)arg0)->fAE = sp0;
     return arg1;
 }
-

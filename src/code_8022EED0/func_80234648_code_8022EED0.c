@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_e4882fb83357924a0daf.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950583099.h"
+
 extern void *D_80096A0C;
 extern f64 D_8022E3E0;
 extern f64 D_8022E3E8;
@@ -140,4 +140,3 @@ do {
   *arg5 = 0;
   return 0;
 }
-

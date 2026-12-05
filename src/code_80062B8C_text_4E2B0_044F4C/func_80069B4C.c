@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80069AA4 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -38,4 +38,3 @@ void func_80069B4C(void *arg0) {
     sp18[2] = 0;
     func_800460A8(temp_s2, sp18);
 }
-

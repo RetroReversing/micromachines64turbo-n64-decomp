@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 f0; s32 f4; u16 f8; u16 fA; } Rec12B;
 extern s32 D_800B2D80;
 extern Rec12B *D_800B2D9C;
@@ -23,4 +23,3 @@ s32 func_80044394(s16 arg0, s16 arg1, s32 arg2) {
     func_80044330((u16 *)t1, (u16 *)(val + D_800B2D80), area);
     return val + area;
 }
-

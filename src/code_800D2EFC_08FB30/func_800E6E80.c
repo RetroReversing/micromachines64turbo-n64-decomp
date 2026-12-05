@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u8 D_800BBDE8[];
 extern s32 D_80096A0C;
 extern s16 D_80096B10;
@@ -63,4 +63,3 @@ body:
 end:
     return temp_s6 & 0xFF;
 }
-

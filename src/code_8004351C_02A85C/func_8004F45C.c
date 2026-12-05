@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -58,4 +58,3 @@ void func_8004F45C(void) {
     (*(s32 *)((s8 *)&D_800B84E8 + 0)) = (temp_v1_2 = D_800B8498 - ((s32) (D_800B842A << 0x15) >> 8));
     (*(s32 *)((s8 *)&D_800B84E8 + 8)) = (s32) (D_800B84C8 + temp_v1_2);
 }
-

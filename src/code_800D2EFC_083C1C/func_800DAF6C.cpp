@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -383,4 +383,3 @@ void func_800DAF6C(void) {
     M2C_FIELD(temp_v0_5, s32 *, 0) = 0xE7000000;
     M2C_FIELD(temp_v0_5, s32 *, 4) = 0;
 }
-

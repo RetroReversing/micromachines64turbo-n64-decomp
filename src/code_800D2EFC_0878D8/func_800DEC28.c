@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 static __inline__ u8 __repair_inline(u8 a) { return a; }
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 u8 func_800DEB14(s32, s32, s32);                    /* extern */
@@ -52,4 +52,3 @@ do {
         var_s1 += 0x140;
     } while (var_s2 < 0x20U);
 }
-

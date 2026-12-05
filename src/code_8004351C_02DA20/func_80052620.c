@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581768.h"
+
 extern s32 D_80093264;
 extern s32 D_80093270;
 extern s32 D_80093278;

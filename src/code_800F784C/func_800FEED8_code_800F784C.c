@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern void *D_80096A0C;
 inline static s8 *inline_fn()
 {
@@ -97,4 +97,3 @@ state2:
   *((u8 *) inline_fn()) = 0U;
   *((u8 *) (((s8 *) D_80096A0C) + 0x297D)) = 3U;
 }
-

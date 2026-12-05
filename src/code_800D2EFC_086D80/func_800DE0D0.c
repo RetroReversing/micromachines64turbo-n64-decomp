@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     s8 type;
     s8 pad[3];
@@ -25,4 +25,3 @@ s32 func_800DE0D0(Entry *src0, Entry *dst0)
     } while (type != -0x48 && count < 0x140);
     return count < 0x140;
 }
-

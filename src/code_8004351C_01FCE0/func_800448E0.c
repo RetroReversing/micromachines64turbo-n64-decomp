@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_8002FA20();
 s32 func_8002FAD4();
 s32 func_8002FC0C();
@@ -45,5 +45,3 @@ void func_800448E0(void)
   func_8002FA20(D_B03E8320, s0, s1);
   D_800B2D68 = ((s1 + D_80094260) + 7) & mask;
 }
-
-

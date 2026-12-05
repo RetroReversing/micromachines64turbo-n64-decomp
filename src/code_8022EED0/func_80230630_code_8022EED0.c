@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct 
 {
   float unk0;
@@ -219,6 +219,3 @@ temp_v1_3 = var_s2_2 * 16;
   }
   while ((u16)var_s2_2 != 0x50);
 }
-
-
-

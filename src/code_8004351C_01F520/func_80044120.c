@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_8002FAD4(s32, s32);
 s16 func_8002FC9C(s32);
 s16 func_800411B0(s32);
@@ -48,4 +48,3 @@ void func_80044120(u8 arg0) {
         } while (var_s0 < var_s3);
     } }
 }
-

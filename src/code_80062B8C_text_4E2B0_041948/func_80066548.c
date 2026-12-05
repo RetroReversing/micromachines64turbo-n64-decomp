@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef s32 M2C_UNK;
 void func_80065A08(M2C_UNK *);
 void func_80065AD8(void *);
@@ -16,4 +16,3 @@ void func_80066548(void) {
     D_800BD39E = 0;
     D_800BD39A = 0;
 }
-

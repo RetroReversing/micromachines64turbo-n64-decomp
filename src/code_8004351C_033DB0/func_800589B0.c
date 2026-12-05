@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern void *D_80096A0C;
 
 struct __rows10 { char e[0x10]; };
@@ -26,4 +26,3 @@ u8 func_800589B0(s32 arg0) {
     }
     return *(u8 *)((s8 *)temp_a0 + 0x298A);
 }
-

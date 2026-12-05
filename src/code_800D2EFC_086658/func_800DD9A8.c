@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582756.h"
+
 s32 osVirtualToPhysical();
 extern struct
 {
@@ -108,4 +108,3 @@ void func_800DD9A8(s32 arg0)
     }
   }
 }
-

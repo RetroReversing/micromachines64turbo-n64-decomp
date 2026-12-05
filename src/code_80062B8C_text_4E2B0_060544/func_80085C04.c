@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582382.h"
+
 extern f64 D_800276D8;
 
 typedef struct {
@@ -23,4 +23,3 @@ u8 *func_80085C04(void *arg0, u8 *arg1)
     ((Rec *)arg0)->field_90 = temp;
     return arg1;
 }
-

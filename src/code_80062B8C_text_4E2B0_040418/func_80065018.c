@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 void func_8004C9D8();
 void func_80062EF4();
 void func_80063120();
@@ -356,4 +356,3 @@ void func_80065018(void)
     drawTextureVariant(D_800BD35E, D_800BD366, 3);
   }
 }
-

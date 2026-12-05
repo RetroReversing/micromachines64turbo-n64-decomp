@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 D_80093274;
 extern void *D_80096A0C;
 
@@ -15,4 +15,3 @@ s32 func_800EB974(void)
     if (t == 2 || t == 0xB || D_80093274 < 5) return 1;
     return 0;
 }
-

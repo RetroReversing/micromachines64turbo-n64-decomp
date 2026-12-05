@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_f7eec16a3bd6f254dcc4.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581303.h"
+
 f32 sqrtf(f32);
 
 f32 func_80029D14(void *arg0) {
@@ -16,4 +16,3 @@ f32 func_80029D14(void *arg0) {
     }
     return value;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581707.h"
+
 s32 func_80029838(f32);
 f32 func_80075A30(f32);
 f32 func_80076950(f32);
@@ -58,4 +58,3 @@ void func_8004BF20(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     *(f32 *)(D_800B3818 + 0x58) = temp_fs4;
     *(s32 *)(D_800B3818 + 0x5C) = 0;
 }
-

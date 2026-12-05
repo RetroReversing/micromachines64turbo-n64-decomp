@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582029.h"
+
 s32 func_8006DD14();
 extern void *D_800AD1E4;
 extern char D_800C2F50[];
@@ -79,4 +79,3 @@ void func_8006DB14(s16 arg0, s16 arg1) {
         var_s0 = var_v0_2;
     } while ((s16) var_s0 < 0x96);
 }
-

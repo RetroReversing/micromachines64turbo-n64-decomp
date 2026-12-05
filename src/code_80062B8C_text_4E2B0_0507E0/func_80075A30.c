@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582120.h"
+
 /* identical to func_80051690 in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80084030 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006FAB0 in RAMPAGE2 (local match library) (matched), with its names changed by decompdecomp */
@@ -3562,4 +3562,3 @@ int	expBits;
 
 	return ( zero.f );
 }
-

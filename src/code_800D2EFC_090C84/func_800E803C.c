@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_800E803C(void *arg0) {
     s16 temp_v0;
     s16 var_a1;
@@ -32,4 +32,3 @@ s32 func_800E803C(void *arg0) {
     }
     return var_v1 & 0xFF;
 }
-

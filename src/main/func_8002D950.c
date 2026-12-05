@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 s32 updateRaceObjects();
 s32 func_8003C234();
@@ -63,4 +63,3 @@ char __repair_stack_padding[8];
     func_80040AD0();
     D_800AD1A0 = 0;
 }
-

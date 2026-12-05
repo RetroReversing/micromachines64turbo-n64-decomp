@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582376.h"
+
 extern f64 D_800276C8;
 extern f64 D_800276D0;
 
@@ -22,4 +22,3 @@ u8 *func_80085994(void *arg0, u8 *arg1)
     ((Rec *)arg0)->field_DC = (f32)(D_800276D0 / (f64)(f32)((Rec *)arg0)->field_D5);
     return arg1;
 }
-

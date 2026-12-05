@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80227264_code_80222D60 (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -24,4 +24,3 @@ void func_802272B8_code_80222D60(void) {
     M2C_FIELD(D_80096A0C, s8 *, 0x86) = 0;
     func_8022626C_code_80222D60();
 }
-

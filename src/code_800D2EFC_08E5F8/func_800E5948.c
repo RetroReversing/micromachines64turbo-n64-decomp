@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern char D_80100680[];
 extern char D_80100681[];
 extern char D_80100682[];
@@ -82,4 +82,3 @@ void func_800E5948(s32 arg0, s32 arg1)
   { s32 t87 = (*(D_80100687 + (arg1 * 0x10))); temp_v0_8 = (*(D_8010068F + (arg1 * 0x10))) - t87; }
   *((u8 *) (((char *) temp_a0_3) + 0x3A2)) += (((s32) (temp_v0_8 * temp_a3)) / (temp_a3 + 8)) - (((s32) (temp_v0_8 * (temp_a3 - 1))) / (temp_a3 + 7));
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950583033.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -26,4 +26,3 @@ u32 func_80225150_code_80222D60(s32 arg0) {
     }
     return (u8) M2C_FIELD((D_80096A0C + arg0), u8 *, 0x8F) >> 7;
 }
-

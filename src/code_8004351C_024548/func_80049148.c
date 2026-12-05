@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581658.h"
+
 s32 func_8002FCDC(s32, s32, s32, void *);
 s32 func_80037FE4(s32, s32, s32, s32, s32);
 s32 func_80047EBC(void *);
@@ -88,4 +88,3 @@ block_19:
         }
     }
 }
-

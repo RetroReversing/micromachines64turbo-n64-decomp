@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern void *D_800AD1E4;
 typedef struct { u32 w0,w1; } FillPacket;
 #define PACKET() (((FillPacket * volatile *)&D_800AD1E4)[0]++)
@@ -43,4 +43,3 @@ do {
  RECT(x1+1,y0,x1,y1);
  NOOP();
 }
-

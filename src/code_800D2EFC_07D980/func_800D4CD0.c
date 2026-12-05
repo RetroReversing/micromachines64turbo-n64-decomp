@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 a; u8 pad[0x88]; } Ent140;
 extern Ent140 D_8010FC18[];
 extern u8 D_8010FC5C[];
@@ -41,4 +41,3 @@ void func_800D4CD0(void)
     D_8010FB60[6] = 0x3D;
     D_8010FB60[7] = 0x41;
 }
-

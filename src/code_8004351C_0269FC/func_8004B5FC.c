@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 extern f32 D_80026C18;
@@ -32,5 +32,3 @@ s32 func_8004B5FC(void *arg0, void *arg1) {
     }
     return (s32) ((f32) sp0[2] / D_80026C18);
 }
-
-

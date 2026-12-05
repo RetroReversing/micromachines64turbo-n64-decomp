@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u16 f[4]; } Copy8;
 typedef struct {
     char pad[0x2980];
@@ -59,4 +59,3 @@ void func_80058A58(void)
         }
     }
 }
-

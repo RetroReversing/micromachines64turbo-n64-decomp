@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u16 a; u8 b; u8 c; } Ent;
 extern void *func_8002C52C(void);
 extern s32 func_8002C53C(void);
@@ -34,4 +34,3 @@ void func_800380B0(void) {
         i++;
     } while (i < 4);
 }
-

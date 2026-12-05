@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 D_800B2D80;
 extern s32 D_800B2D98;
 extern s32 D_800B2D9C;
@@ -33,4 +33,3 @@ void func_80043728(s32 arg0) {
     D_8021FCBE[temp_a2] = D_8021FCBA[temp_a2];
     D_8021FCBF[temp_a2] = D_8021FCBD[temp_a2];
 }
-

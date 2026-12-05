@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern void *D_800AD1E4;
 void func_8005AE60(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
@@ -176,5 +176,3 @@ void func_8005AE60(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   *((s32 *) (((char *) temp_v1_21) + 0)) = 0xB3000000;
   *((s32 *) (((char *) temp_v1_21) + 4)) = 0x04000400;
 }
-
-

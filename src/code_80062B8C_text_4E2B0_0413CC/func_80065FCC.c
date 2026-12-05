@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 D_80093274;
 extern char D_800BD390[];
 extern char D_800BD391[];
@@ -60,4 +60,3 @@ void func_80065FCC(void) {
         }
     } while (var_t2 & 0xFF);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern unsigned char D_801083AE;
 s32 func_80031624();
 s32 func_8004DD60();
@@ -90,4 +90,3 @@ block_5:
     }
     return 0;
 }
-

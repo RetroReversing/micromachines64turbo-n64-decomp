@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581663.h"
+
 extern char D_80093CC4[];
 extern char D_80094CC4[];
 
@@ -30,4 +30,3 @@ repair_exit:
     __base_D_80093CC4 = D_80093CC4;
             return *(u16 *)(__base_D_80093CC4 + (temp_a0 * 2));
 }
-

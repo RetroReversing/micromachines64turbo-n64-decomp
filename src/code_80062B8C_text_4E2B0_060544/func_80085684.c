@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c7cefbdd3978eac7cc6f.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582372.h"
+
 extern s32 D_800CCF34;
 extern void *D_800CCF3C;
 extern s32 D_800CCF44;
@@ -41,4 +41,3 @@ u8 *func_80085684(Rec *arg0, u8 *arg1) {
     }
     return arg1;
 }
-

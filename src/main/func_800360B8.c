@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581449.h"
+
 s32 func_800360B8(u8 arg0) {
     if ((arg0 >= 0x10U) && (arg0 < 0x1AU)) {
         return (arg0 + 0x20) & 0xFF;
@@ -27,4 +27,3 @@ s32 func_800360B8(u8 arg0) {
     }
     return arg0;
 }
-

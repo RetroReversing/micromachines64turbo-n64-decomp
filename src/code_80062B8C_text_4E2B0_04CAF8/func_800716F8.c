@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u16 f[4]; } Copy8;
 
 extern Copy8 D_80027528;
@@ -23,4 +23,3 @@ void func_800716F8(void *arg0) {
         *(s16 *)((u8 *)arg0 + 0x25A) = 0x1E;
     }
 }
-

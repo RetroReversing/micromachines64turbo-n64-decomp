@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common_local_source_1236950583086.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -129,4 +129,3 @@ if (0) goto __repair_rows;
         *(D_80248162 + temp_a0_2_web) = (s8) (s32) ((f64) repair_stack_record.sp20[2] * scale);
     } while (0);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582371.h"
+
 extern f64 D_800276A0;
 extern f64 D_800276A8;
 extern f64 D_800276B0;
@@ -45,4 +45,3 @@ u8 *func_80085478(void *arg0, u8 *arg1) {
     R->f60 = (f32)(D_800276B0 / (f64)(f32)sp0);
     return arg1;
 }
-

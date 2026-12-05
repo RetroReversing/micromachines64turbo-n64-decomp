@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582655.h"
+
 extern s16 D_80109140[];
 extern u16 D_80109B20[];
 extern s16 D_80108760[];
@@ -31,4 +31,3 @@ void func_800D4618(s32 arg0, s32 arg1) {
         }
     }
 }
-

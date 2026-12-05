@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 func_80028B4C();
 s32 func_80028BDC();
@@ -36,4 +36,3 @@ u8 held_59 = 59;
     } while (D_800B2828 == 0);
     func_80028BDC(D_800B2824);
 }
-

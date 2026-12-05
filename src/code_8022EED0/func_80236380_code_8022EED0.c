@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern char D_802477F4[];
 extern char D_80257B0C[];
 extern char D_80257B10[];
@@ -57,4 +57,3 @@ s32 __repair_phase_off;
         }
     }
 }
-

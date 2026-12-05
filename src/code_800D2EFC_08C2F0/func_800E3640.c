@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 (*D_80124FF0)(u32, u32);
 extern s32 D_80124FF4, D_80124FF8, D_80124FFC;
 void func_800E3640(u32 lo, u32 hi)
@@ -83,4 +83,3 @@ exchange:
     } while (n >= D_80124FF8);
     lo = j;
 }
-

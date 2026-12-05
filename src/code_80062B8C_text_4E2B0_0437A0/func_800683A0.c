@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 void *func_8002CC90();
 
 s32 func_800683A0(s8 *arg0) {
@@ -19,4 +19,3 @@ s32 func_800683A0(s8 *arg0) {
     } while (i < 4);
     return acc;
 }
-

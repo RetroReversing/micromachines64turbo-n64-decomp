@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582115.h"
+
 extern f64 D_80027560;
 extern f64 D_80027568;
 extern f64 D_80027570;
@@ -50,4 +50,3 @@ w_done2:
     }
     return x;
 }
-

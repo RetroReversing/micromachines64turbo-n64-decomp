@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581463.h"
+
 s32 __osMotorAccess();
 s32 func_80037BC4();
 s32 func_80037BF0();
@@ -100,4 +100,3 @@ void func_80037C1C(void)
     osSendMesg(D_800B0260, 0, 1);
   }
 }
-

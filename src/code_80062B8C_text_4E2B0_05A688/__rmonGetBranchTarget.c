@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to __rmonGetBranchTarget in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80082B4C in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007959C in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
@@ -73,5 +73,3 @@ u32 __rmonGetBranchTarget(int method, int thread, char *addr) {
     }
     return -1;
 }
-
-

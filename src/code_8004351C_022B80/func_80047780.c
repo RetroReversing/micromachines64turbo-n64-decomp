@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80047780(u8 *arg0, s32 arg1) {
     u8 __repair_frame[8];
     s32 temp_a0;
@@ -23,4 +23,3 @@ s32 func_80047780(u8 *arg0, s32 arg1) {
     }
     return sum;
 }
-

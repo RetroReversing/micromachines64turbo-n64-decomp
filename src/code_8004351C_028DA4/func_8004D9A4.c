@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581720.h"
+
 extern u8 D_800B3C10[];
 extern u8 D_800B8344[];
 
@@ -19,4 +19,3 @@ int func_8004D9A4(s32 arg0, s32 arg1) {
     index = index - 0x20; } } while (0);
     return ((u8 *)*(s32 *)(D_800B8344 + (entry[0x28] << 5)))[index];
 }
-

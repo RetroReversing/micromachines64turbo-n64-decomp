@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581865.h"
+
 extern u8 D_800270E0[12];
 extern u8 D_800270EC[20];
 extern void func_80059360(u8 *arg0, u8 *arg1);
@@ -18,4 +18,3 @@ void func_800591A0(s32 arg0, u8 *arg1) {
     r = arg0 % 60;
     sprintf(arg1, D_800270EC, q, (u8)r, (u8)s);
 }
-

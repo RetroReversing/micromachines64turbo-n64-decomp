@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582792.h"
+
 s32 func_800E3130(void *, s32);
 s32 func_800E346C(void *, s32);
 s32 func_800E325C(void *, s16);
@@ -45,4 +45,3 @@ void func_800E2DD0(void *arg0)
   *((s8 *) (((s8 *) (&D_80124B44)) + (D_801005D0 * 8))) = D_801005D3;
   D_801005D0 += 1;
 }
-

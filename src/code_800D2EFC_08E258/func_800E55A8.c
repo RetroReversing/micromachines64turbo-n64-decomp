@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_27373e97d6baf76b55a1.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582835.h"
+
 extern u8 D_80125370[];
 extern u8 D_80125380[];
 void func_800E5580(s32, s8 *, s8 *);
@@ -75,4 +75,3 @@ s32 __repair_phase_s3;
     } while (s0 < 0x32);
     func_80059360(arg2, D_80125380);
 }
-

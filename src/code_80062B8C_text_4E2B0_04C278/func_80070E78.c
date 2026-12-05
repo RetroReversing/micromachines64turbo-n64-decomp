@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_ee2612221846cb8b570f.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582089.h"
+
 s32 func_8004AAC0(u16 *, s32 *);
 s32 func_8004AD48(s32 *);
 s32 func_8004AD9C(s32 *);
@@ -35,4 +35,3 @@ void func_80070E78(void *arg0) {
     *(u16 *)((char *)arg0 + 0x262) = ((u16 *)rec.sp40)[3];
     *(u16 *)((char *)arg0 + 0x264) = ((u16 *)rec.sp40)[5];
 }
-

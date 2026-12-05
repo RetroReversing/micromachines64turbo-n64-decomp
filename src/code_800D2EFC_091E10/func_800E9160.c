@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common_local_source_1236950582882.h"
+
 extern void *D_80096A0C;
 extern volatile u8 D_8009328D;
 extern s8 D_80100AC0;
@@ -89,4 +89,3 @@ post:
     func_80058250();
     return s1 & 0xFF;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_800CF12C();
 extern u8 D_8009418C;
 extern s32 D_800AD208;
@@ -90,4 +90,3 @@ block_25:
   }
   D_80108740 = (*(const s32 *) ((s8 *) arg0 + 0x34) & 0xFFFF0000) == 0;
 }
-

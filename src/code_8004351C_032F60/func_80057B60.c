@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     u16 f00;
     u16 f02;
@@ -86,4 +86,3 @@ void func_80057B60(u8 *arg0, void *arg1_in, s32 arg2_in)
         if (*p == 0) break;
     }
 }
-

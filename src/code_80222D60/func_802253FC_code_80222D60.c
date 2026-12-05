@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_802252A8_code_80222D60();
 s32 func_8022530C_code_80222D60();
 s32 func_800572EC(void *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
@@ -64,4 +64,3 @@ void func_802253FC_code_80222D60(void)
   func_802273C8_code_80222D60(0);
   func_802273C8_code_80222D60(1);
 }
-

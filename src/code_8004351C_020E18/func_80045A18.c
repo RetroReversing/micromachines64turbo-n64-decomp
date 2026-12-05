@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common_local_source_1236950581619.h"
+
 #ifndef _SHIFTL
 #define _SHIFTL(v, s, w) ((unsigned int)(((unsigned int)(v) & ((0x01 << (w)) - 1)) << (s)))
 #endif
@@ -257,5 +257,3 @@ void func_80045A18(void *object)
     *((s32 *) inline_fn((char *) arg0, 0x1C)) = sp10[2];
   }
 }
-
-

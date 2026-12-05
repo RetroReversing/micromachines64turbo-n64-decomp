@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 D_80093278;
 
 s32 func_800473BC(s32 raw_arg) {
@@ -16,4 +16,3 @@ s32 func_800473BC(s32 raw_arg) {
 done:
     return ret;
 }
-

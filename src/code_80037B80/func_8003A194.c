@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581501.h"
+
 extern u8 D_80093268;
 extern s32 D_80093274;
 extern void *D_80096A0C;
@@ -52,4 +52,3 @@ void func_8003A194(void) {
         } while (var_a0 < D_80093274);
     }
 }
-

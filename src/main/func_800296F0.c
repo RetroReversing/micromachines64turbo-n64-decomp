@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581285.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern f64 D_80025C70;
 extern f32 D_80025C78;
@@ -37,4 +37,3 @@ f32 func_800296F0(f32 arg0) {
     }
     return (f32) (((f64) (f32) var_v0 * D_80025C98) / D_80025CA0);
 }
-

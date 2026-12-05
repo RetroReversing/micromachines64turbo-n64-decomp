@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s16 func_80049CA0(void *, s16);
 extern s16 func_80049D48(void *, s16);
 extern s16 func_80049DF0(void *, s16);
@@ -58,4 +58,3 @@ void func_80049F40(void *arg0, void *arg1, s16 arg2) {
         }
     }
 }
-

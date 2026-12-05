@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_8003EDC4();
 extern s32 D_800AD208;
 extern s32 D_800B8560;
@@ -116,5 +116,3 @@ s32 func_800CFA70(s16 *arg0, s16 *arg1, s32 arg2)
   }
   return s3 >= (-0x64);
 }
-
-

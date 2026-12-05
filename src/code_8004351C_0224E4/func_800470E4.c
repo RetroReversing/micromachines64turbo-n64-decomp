@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581633.h"
+
 extern f64 D_80026AF8;
 extern f64 D_80026B00;
 extern f32 D_80026B08;
@@ -41,4 +41,3 @@ void func_800470E4(s32 arg0, s32 arg1, f32 *arg2) {
     arg2[1] = -arg2[1];
     arg2[2] = -arg2[2];
 }
-

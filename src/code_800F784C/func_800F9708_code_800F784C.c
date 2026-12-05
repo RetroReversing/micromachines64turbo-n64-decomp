@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e21fd0916485f23e2ff.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582983.h"
+
 extern int D_800AD200;
 s32 buildTransformMatrix();
 s32 func_80045A18();
@@ -205,4 +205,3 @@ void func_800F9708_code_800F784C(void)
     func_800F54FC_code_800F4F08(0xF, 0x41, 0x2D);
   }
 }
-

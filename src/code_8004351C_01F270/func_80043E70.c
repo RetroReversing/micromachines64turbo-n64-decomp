@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_8004400C();
 s32 func_80044244();
 extern u8 D_80093268;
@@ -68,4 +68,3 @@ void func_80043E70(void) {
         } if (var_s1_2 < var_s0) { goto loop_1; }
     }
 }
-

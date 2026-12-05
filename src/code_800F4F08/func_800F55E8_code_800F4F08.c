@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u8 b[8]; } Blk8;
 
 void func_80041D78(void);
@@ -42,4 +42,3 @@ void func_800F55E8_code_800F4F08(s32 arg0) {
     }
     *(s16 *)(D_80108220 + 0x520) = 0;
 }
-

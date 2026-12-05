@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581967.h"
+
 s32 *func_8002C52C(void);
 extern s32 D_80096A0C;
 extern s8 D_800BD998;
@@ -30,4 +30,3 @@ s32 func_8006862C(void) {
     }
     return zeros;
 }
-

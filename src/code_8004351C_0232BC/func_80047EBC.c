@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581650.h"
+
 extern u8 D_80094464[][16];
 extern u8 D_801D6020[][64];
 
@@ -16,4 +16,3 @@ void func_80047EBC(void *arg0) {
     b = D_80094464[y][b];
     *(s16 *)((char *)arg0 + 0x166) = b;
 }
-

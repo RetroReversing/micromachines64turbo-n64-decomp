@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80053EE0();
 s32 func_80055CB4();
 extern u8 D_80093268;
@@ -172,5 +172,3 @@ scan_repeat:
     func_80053EE0((s16) sp36);
   }
 }
-
-

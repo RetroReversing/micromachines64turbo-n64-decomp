@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common_local_source_1236950582768.h"
+
 s8 func_800DEA2C();
 s32 func_800DEC28();
 extern char D_8011AEB0[], D_8011AEC0[];

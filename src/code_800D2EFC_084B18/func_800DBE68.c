@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 static __inline__ u16 __repair_inline(u16 a) { return a; }
 /* machine draft (m2c) */
 #ifndef M2C_DEFINES
@@ -65,5 +65,3 @@ do { } while (0);
       }
     }
 }
-
-

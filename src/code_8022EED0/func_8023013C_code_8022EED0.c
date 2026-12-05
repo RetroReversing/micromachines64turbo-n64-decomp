@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950583077.h"
+
 s32 func_802300D0_code_8022EED0();
 s32 func_8023021C_code_8022EED0();
 extern u8 D_80248110[];
@@ -21,4 +21,3 @@ s32 func_8023013C_code_8022EED0(s32 arg0, u8 arg1, s32 arg2) {
     }
     return var_v0;
 }
-

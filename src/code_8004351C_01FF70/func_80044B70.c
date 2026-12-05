@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 D_800B2FE0;
 extern s32 D_800B2FE8;
 typedef struct { u32 f0; u8 pad[80]; } Slot54;
@@ -20,4 +20,3 @@ void func_80044B70(s32 arg0) {
     D_802028E0[arg0].f0 = D_800B2FE8;
     D_800B2FE8 = arg0;
 }
-

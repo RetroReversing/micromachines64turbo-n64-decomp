@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -69,4 +69,3 @@ void func_8006C15C(void) {
         func_800D88E8((*(s32 *)((s8 *)&D_800C2E64 + (-4))), 0xA, -0x64);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common_local_source_1236950582578.h"
+
 #define FIELD(p,T,n) (*(T *)((char *)(p)+(n)))
 extern s32 D_80093274;
 extern void *D_80132838;
@@ -46,5 +46,3 @@ void func_800CEE1C(void *arg0, s16 arg1) {
  } while(p);
  }
 }
-
-

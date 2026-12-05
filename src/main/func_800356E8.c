@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_27373e97d6baf76b55a1.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581448.h"
+
 void func_80036250(u8 *, s8 *);
 void func_8004C9D8(s8, s8, s8, s8, u8, u8, u8);
 void func_8004CA54(u8, u8, u8, s32);
@@ -84,4 +84,3 @@ s32 func_800356E8(void) {
     func_8004CA54(0xFF, 0xFF, 0xFF, 0xFF);
     return sp34;
 }
-

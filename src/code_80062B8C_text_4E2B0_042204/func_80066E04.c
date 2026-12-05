@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common_local_source_1236950581946.h"
+
 extern f64 D_80027188;
 extern u64 D_800BD2C0[1];
 extern u64 D_800BD380;
@@ -51,5 +51,3 @@ void func_80066E04(void) {
 
     hold = 0; D_800BD388 = hold;
 }
-
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_8002FCDC();
 s32 func_80040194();
 s32 func_80054824();
@@ -64,4 +64,3 @@ void func_800D5BD0(void *arg0) {
         } while ((var_s2 < D_80093274) & !(var_s1 & 0xFF));
     }
 }
-

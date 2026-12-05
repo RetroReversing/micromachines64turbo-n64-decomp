@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u8 f[32]; } CopyStruct8x32;
 typedef struct { u8 f[32]; u32 f20; } CopyStruct8x36;
 
@@ -28,4 +28,3 @@ void func_8004362C(void) {
         } while ((u32)D_800B2D6C > i);
     }
 }
-

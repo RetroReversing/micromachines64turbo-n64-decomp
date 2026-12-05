@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581648.h"
+
 extern s32 D_80094460;
 extern char D_80211250[];
 
@@ -23,4 +23,3 @@ void *func_80047A40(s32 arg0, s32 arg1) {
     }
     return (void *)base;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_8005A780(s16, s16, s32, s32, void *, void *, s32);
 extern u8 D_208E210[], D_208E410[], D_208E430[], D_208E630[], D_208E650[], D_208E850[], D_208E870[], D_208EA70[];
 extern u8 D_208ECB0[], D_208EEB0[], D_208EED0[], D_208F0D0[], D_208F0F0[], D_208F2F0[], D_208F310[], D_208F510[];
@@ -57,4 +57,3 @@ void func_8005AB68(u8 *arg0, s16 arg1, s32 arg2, s32 arg3) {
     }
     D_80096C69 += 1;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 D_80093274;
 extern u8 *D_80096A0C;
 extern s32 D_80108220;
@@ -136,4 +136,3 @@ L2024:
         *(s16 *)(rec + 0x68) = 0x58;
     }
 }
-

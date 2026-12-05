@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 u8 func_8022596C_code_80222D60(s8 arg0);
 
 s32 func_802259B4_code_80222D60(void) {
@@ -23,4 +23,3 @@ s32 func_802259B4_code_80222D60(void) {
         var_a0 = var_s0 << 24;
     }
 }
-

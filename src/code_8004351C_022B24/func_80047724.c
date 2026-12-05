@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581643.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 s32 func_80047724(u8 *arg0, s32 arg1) {
     u8 __repair_frame[8];
@@ -26,4 +26,3 @@ s32 func_80047724(u8 *arg0, s32 arg1) {
     }
     return var_a3;
 }
-

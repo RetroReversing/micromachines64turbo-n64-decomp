@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582369.h"
+
 typedef struct {
     u8 pad00[0x2C];
     f32 field2C;
@@ -16,5 +16,3 @@ u8 *func_800853D0(void *arg0, u8 *arg1)
     }
     return arg1;
 }
-
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u16 D_80117432;
 extern s16 D_80117434;
 extern char D_80117458[];
@@ -69,4 +69,3 @@ loop_10:
     }
     return -1;
 }
-

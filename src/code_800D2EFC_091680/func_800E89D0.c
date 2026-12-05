@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582869.h"
+
 extern void *D_80096A0C;
 extern u8 D_80100A48[];
 extern u8 D_80100A8C[];
@@ -14,4 +14,3 @@ s32 func_800E89D0(s32 arg0) {
         return D_80100A48[arg0];
     }
 }
-

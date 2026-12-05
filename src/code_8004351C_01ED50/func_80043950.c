@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80043950(s32 arg0)
 {
   s32 var_v0;
@@ -26,5 +26,3 @@ if (0) goto __repair_rows;
     var_v0 = 0x38;
   return var_v0;
 }
-
-

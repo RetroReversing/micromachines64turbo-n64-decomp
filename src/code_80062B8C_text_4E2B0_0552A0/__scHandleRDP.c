@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80028264 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008CEBC in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scHandleRDP in Mega Man 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -54,4 +54,3 @@ void __scHandleRDP(void *arg0) {
         __scExec(arg0, sp10, sp14);
     }
 }
-

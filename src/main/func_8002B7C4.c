@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef union
 {
   struct
@@ -86,4 +86,3 @@ void func_8002B7C4(u32 arg0, u32 arg1, s32 arg2, s32 arg3, s32 arg4, u8 arg5)
         EMIT(base, 0xBA001301, 0x80000);
     }
 }
-

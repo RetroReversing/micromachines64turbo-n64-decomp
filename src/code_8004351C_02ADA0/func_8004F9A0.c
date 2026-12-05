@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581738.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -66,4 +66,3 @@ void func_8004F9A0(void *arg0) {
     D_800B84B6 = (*(u16 *)((s8 *)arg0 + 6));
     D_800B84E4 &= 0xC0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950583087.h"
+
 extern f64 D_8022E2C0;
 extern f64 D_8022E2C8;
 extern f64 D_8022E2D0;
@@ -33,4 +33,3 @@ f32 func_80231204_code_8022EED0(f32 arg0, f32 arg1)
   d=temp_ft0+((temp_fa0-temp_ft0)*(fx/D_8022E2E0));
   return ((a+((b-a)*(fx/D_8022E2E0)))+(c+((d-c)*(fy/D_8022E2E0))))/D_8022E2E4;
 }
-

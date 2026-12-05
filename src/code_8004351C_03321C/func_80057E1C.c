@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80058C94();
 s32 func_80059094();
 extern s32 D_80093274;
@@ -72,5 +72,3 @@ void func_80057E1C(void *arg0, void *arg1)
   }
   while (__repair_phase_var_s0_4 < 8);
 }
-
-

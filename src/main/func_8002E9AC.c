@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581364.h"
+
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 extern s32 D_800AD188;
@@ -49,4 +49,3 @@ void func_8002E9AC(void)
     M2C_FIELD(temp_a1, s32 *, 0) = (((temp_v0 + D_800AD18C) & 0x3FF) * 4) | 0xF6500000;
     M2C_FIELD(temp_a1, s32 *, 4) = (temp_v0 & 0x3FF) * 4;
 }
-

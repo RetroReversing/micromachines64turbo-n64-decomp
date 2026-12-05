@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950583040.h"
+
 void func_80058338(void *);
 void func_80059360(u8 *, u8 *);
 extern void *D_80096A0C;
@@ -23,4 +23,3 @@ void func_802255C8_code_80222D60(s32 arg0)
     (*((u8 *)D_80096A0C + 0x84))++;
     D_802288C0[*((u8 *)D_80096A0C + 0x85)] = *((u8 *)D_80096A0C + 0x84);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581361.h"
+
 s32 func_8002B030();
 s32 osVirtualToPhysical();
 s32 osRecvMesg();
@@ -62,4 +62,3 @@ void func_8002DDC4(void)
   }
   *((s32 **) inline_fn((char *) ((__repair_field_0 *) (D_800AC200 + 0x1000))->value, 0x1130C)) = (void *) (((__repair_field_0 *) base)->value + 0x1908);
 }
-

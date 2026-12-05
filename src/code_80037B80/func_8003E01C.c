@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -60,4 +60,3 @@ void func_8003E01C(void *arg0, s32 arg1, s32 arg2) {
     (*(s16 *)((s8 *)arg0 + 8)) = var_s3;
     { { (*(s32 *)((s8 *)arg0 + 0)) = (s32) (var_s3 + (*(s32 *)((s8 *)arg0 + 0))); } }
 }
-

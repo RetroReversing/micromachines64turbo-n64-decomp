@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_8002A714();
 s32 guMtxL2F();
 extern f32 D_800CD8B0;
@@ -30,4 +30,3 @@ void func_800DC72C(void) {
     sp50[0] = temp_fs0;
     func_8002A714(D_8011AC98, sp50, D_8011744C);
 }
-

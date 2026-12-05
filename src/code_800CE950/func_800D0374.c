@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 func_8002FCDC();
 s32 func_80040FD8();
@@ -26,4 +26,3 @@ void func_800D0374(s32 arg0) {
     func_80040FD8(temp_s1);
     func_8006EFB0(temp_s1);
 }
-

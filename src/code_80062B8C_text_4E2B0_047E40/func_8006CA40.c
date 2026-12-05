@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582012.h"
+
 /* machine draft (m2c) for gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 u32 func_800296B0(u32); /* matched callee */
 s32 func_800494A0(s32); /* matched callee */
@@ -33,5 +33,3 @@ void func_8006CA40(void) {
   D_800C2EA4 = (s32) (func_800494A0(D_800C2E94) * 0x14) / 8192;
   D_800C2EB0 = (s32) (func_80049530(D_800C2E94) * 0x14) / 8192;
 }
-
-

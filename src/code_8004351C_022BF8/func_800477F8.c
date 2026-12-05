@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 inline static int __repair_inline(s32 a, s32 b)
 {
   return a < b;
@@ -80,4 +80,3 @@ s32 func_800477F8(u8 *p, void *arg1)
   }
   return (s32) p;
 }
-

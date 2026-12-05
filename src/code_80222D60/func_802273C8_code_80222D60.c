@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_800E7FD4();
 s32 func_800E80A8();
 s32 updateHudAnimation();
@@ -73,4 +73,3 @@ void func_802273C8_code_80222D60(s32 arg0)
     } while ((i & 0xFF) != 8);
   }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s8 *func_80238AA8_code_8022EED0(u8 *arg0, s8 *arg1) {
     u8 *p;
     s8 *out;
@@ -44,4 +44,3 @@ s8 *func_80238AA8_code_8022EED0(u8 *arg0, s8 *arg1) {
     *out = 0;
     return arg1;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 D_80094288;
 extern u8 D_800FFC8C;
 extern s32 D_80220904, D_80220914, D_80220924;
@@ -19,4 +19,3 @@ void func_800D3764(void) {
     do { next = (v = D_800FFC8C + 1); } while (0); D_800FFC8C = next;
     if (next >= 0x1D) D_800FFC8C = 0;
 }
-

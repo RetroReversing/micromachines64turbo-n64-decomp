@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_8005B7DC();
 s32 func_8005CED0();
 s32 func_800DD0DC();
@@ -91,4 +91,3 @@ if (D_80117439 != 0)
   }
   } while (0);
 }
-

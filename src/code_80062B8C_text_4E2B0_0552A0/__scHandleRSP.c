@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8002813C in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800AB76C in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scHandleRSP in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */

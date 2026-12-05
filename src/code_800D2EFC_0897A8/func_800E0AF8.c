@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582777.h"
+
 s32 func_80029910(f32, f32);
 s32 func_8007B520(void *, s32, f32, f32, f32, f32, f32, f32, s32, f32, s32);
 s32 osVirtualToPhysical(void *);
@@ -65,4 +65,3 @@ void func_800E0AF8(void) {
     *(u32 *)s0p = 0x01020040;
     *(u32 *)(s0p + 4) = osVirtualToPhysical(&D_80100508);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_27373e97d6baf76b55a1.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581337.h"
+
 #ifndef _SHIFTL
 #define _SHIFTL(v, s, w) ((unsigned int)(((unsigned int)(v) & ((0x01 << (w)) - 1)) << (s)))
 #endif
@@ -66,4 +66,3 @@ void func_8002C12C(s32 arg0)
     gDPSetTile(D_800AD1E4[0]++, 0, 2, 8, 0, 0, 0, 0, 5, 0, 0, 5, 0);
     gDPSetTileSize(D_800AD1E4[0]++, 0, 0, 0, 0x7c, 0x7c);
 }
-

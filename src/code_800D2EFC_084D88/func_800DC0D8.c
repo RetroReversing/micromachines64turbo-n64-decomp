@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_31a275abc48d1d865dac.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582739.h"
+
 s32 func_800DC004(s32 *, s32, u16 *);
 s32 func_800DC038(s32, s32 *, u16 *);
 s32 func_800DC06C(s16, s32 *, s32 *);
@@ -63,4 +63,3 @@ void func_800DC0D8(s32 arg0, u8 *arg1, s16 arg2, s32 arg3, s32 arg4, u8 *arg5)
     arg5[0x3E] = arg1[2];
     arg5[0x3F] = arg1[3];
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80024E0C in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __rmonSetSRegs in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800811DC in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
@@ -85,5 +85,3 @@ extern u32 D_800CB718;
     __rmonSendReply(&replyEvent.header, sizeof(replyEvent), 1);
     return 0;
 }
-
-

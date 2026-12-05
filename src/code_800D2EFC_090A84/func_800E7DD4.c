@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582861.h"
+
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
 s32 osVirtualToPhysical(void *);
 void buildTransformMatrix(s32 *, s16 *, u16 *, void *);
@@ -65,4 +65,3 @@ void func_800E7DD4(const void *arg0) {
         p2[1] = *(s32 *)((u8 *)arg0 + 0x3B4);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s8 func_80057010();
 u8 func_8005704C();
 extern char D_80096574[];
@@ -101,4 +101,3 @@ void func_800572EC(u8 *arg0, s32 arg1, s32 arg2, s16 arg3, u16 arg4, u16 arg5, u
       *((s8 *) (((s8 *) temp_s0) + 0x14)) = func_80057010(*arg0);
   } while (0);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 inline static u8 __repair_inline(u8 a)
 {
   return a;
@@ -49,4 +49,3 @@ void *func_802389F8_code_8022EED0(u8 *arg0, void *arg1)
   *((s8 *) (((s8 *) var_s1) + 0)) = 0;
   return arg1;
 }
-

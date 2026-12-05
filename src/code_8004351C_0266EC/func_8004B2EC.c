@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern f32 D_80026C14;
 inline static s16 inline_fn(char *arg0)
 {
@@ -47,4 +47,3 @@ void func_8004B2EC(void *arg0, void *arg1)
     o[14] = (((s32)((f32)w[5] * D_80026C14) << 0x10) & 0xFFFF0000) + (((s32)((f32)w[6] * D_80026C14)) & 0xFFFF);
     o[15] = ((s32)((f32)w[7] * D_80026C14) << 0x10) & 0xFFFF0000;
 }
-

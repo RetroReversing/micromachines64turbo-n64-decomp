@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -143,4 +143,3 @@ void func_8002B030(void **arg0) {
     osViSetSpecialFeatures(2, 0xFFFD, 0xE7000000);
     osViSetSpecialFeatures(0x40);
 }
-

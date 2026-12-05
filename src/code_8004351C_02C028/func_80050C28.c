@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 v0; s32 v1; } Pair;
 extern Pair D_800B84E8;
 extern s32 D_800B84EC;
@@ -72,4 +72,3 @@ cont2:
     }
     return func_8004F7D4() & 0xFF;
 }
-

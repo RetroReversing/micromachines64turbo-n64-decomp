@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_8006D79C(s32 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_8006EFB0(void *, s32 *);
 extern s32 D_80027518;
@@ -30,4 +30,3 @@ void func_8006F3C0(void *arg0) {
         (*(s32 *)((s8 *)arg0 + 0x260)) = func_8006D79C(p, &D_800975C0, 0x3C, 0x3C, 0, 1, 0xFF, 0xFF, 0xFF, 0xFF, last);
     }
 }
-

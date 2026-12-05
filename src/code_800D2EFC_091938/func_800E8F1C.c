@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582876.h"
+
 typedef struct { char pad[0x70]; u8 unk_70; } S0;
 typedef struct { char pad[0x372]; u8 unk_372, unk_373, unk_374; } Rec;
 extern S0 *D_80096A0C;
@@ -11,4 +11,3 @@ u8 func_800E8F1C(Rec *arg0) {
     default: return 6;
     }
 }
-

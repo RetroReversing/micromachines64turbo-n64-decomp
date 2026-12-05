@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581287.h"
+
 extern f64 D_80025CB0;
 extern f32 D_80025CB8;
 extern f32 D_80025CBC;
@@ -37,4 +37,3 @@ block_8:
 negate:
     return -var_v0;
 }
-

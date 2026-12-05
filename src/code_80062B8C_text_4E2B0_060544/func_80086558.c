@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582400.h"
+
 typedef struct {
     char pad_0[0x34];
     s32 field_34;
@@ -31,4 +31,3 @@ s32 func_80086558(void *arg0, u8 *arg1)
     ((Rec *)arg0)->field_A4 = 1;
     return ((Rec *)arg0)->field_80 + sp4;
 }
-

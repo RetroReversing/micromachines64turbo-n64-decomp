@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u16 f[4]; } Bounds8;
 extern Bounds8 D_800CE270;
 extern u8 *D_80096A0C;
@@ -41,4 +41,3 @@ void func_800F67B0_code_800F4F08(void) {
     func_80043E70();
     func_800579AC((u8 *)D_80108220 + 0x54C, 1, 1, 1, -0xA0, 0x50, 0xA0, 0x10);
 }
-

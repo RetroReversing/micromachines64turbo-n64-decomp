@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef unsigned short u16;
 typedef short s16;
 typedef int s32;
@@ -62,4 +62,3 @@ s32 func_8003EBD4(char *arg0) {
     }
     return sp14;
 }
-

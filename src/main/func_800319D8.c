@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s8 func_800319D8(s8 arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
     s32 var_a1;
@@ -70,4 +70,3 @@ s8 func_800319D8(s8 arg0, s32 arg1, s32 arg2) {
     }
     return (s8) (var_a2 + var_v0);
 }
-

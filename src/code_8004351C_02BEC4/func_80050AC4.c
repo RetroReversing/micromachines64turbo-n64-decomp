@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581750.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 func_80049530();                                /* extern */
 extern s16 D_800B8448;
@@ -22,4 +22,3 @@ void func_80050AC4(void) {
     }
     D_800B8520 = 0;
 }
-

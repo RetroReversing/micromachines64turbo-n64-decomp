@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582974.h"
+
 s32 func_800E89D0();
 s32 func_800E8BDC();
 s32 func_800F64E0_code_800F4F08();
@@ -25,4 +25,3 @@ s32 func_800F8098_code_800F784C(void)
     func_800F64E0_code_800F4F08(temp_s1, *(D_80108384 + *(u8 *)((s8 *)D_80096A0C + 0x2950)));
     return 1;
 }
-

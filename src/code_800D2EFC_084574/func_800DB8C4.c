@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u8 D_80117430;
 extern u8 D_80117439;
 typedef struct 
@@ -48,5 +48,3 @@ void func_800DB8C4(u8 arg0)
     }
   }
 }
-
-

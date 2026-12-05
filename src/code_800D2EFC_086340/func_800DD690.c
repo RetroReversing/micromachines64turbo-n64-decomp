@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s16 func_800DB984(s32, s32);
 s32 func_800DBB9C(s32, s32);
 extern u8 D_80096F2C[];
@@ -40,4 +40,3 @@ void func_800DD690(s32 arg0_in, s32 arg1_in, s32 arg2_in, s32 arg3_in, u8 *arg4_
   rec[9] = arg4[3];
   ((u16 *) rec)[5] = arg5;
 }
-

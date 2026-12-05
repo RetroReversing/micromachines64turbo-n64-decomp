@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8007C4C0 (matched), with its names changed by decompdecomp */
 /* identical to func_8001FD60 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80059130 in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
@@ -105,4 +105,3 @@ void func_8007E650(u8 *pattern, OSContStatus *data)
     }
     *pattern = bits;
 }
-

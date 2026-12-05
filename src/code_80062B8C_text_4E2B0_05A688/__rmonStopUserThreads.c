@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8002550C in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __rmonStopUserThreads in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008181C in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
@@ -47,6 +47,3 @@ void osStopThread(OSThread *);
     }
     return stopped;
 }
-
-
-

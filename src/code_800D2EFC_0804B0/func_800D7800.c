@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 static __inline__ s32 __repair_inline(s32 a) { return a; }
 u32 func_800296B0();
 s32 func_80049630();
@@ -63,5 +63,3 @@ void func_800D7800(u8 *arg0)
   *((s16 *) (arg0 + 0x3C)) = 0;
   *((s16 *) (arg0 + 0x50)) = (s16) ((func_800296B0(0x7FFF) >> 8) + 0xF0);
 }
-
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct {
     u8 pad0[0xD6];
     u16 unk_D6;
@@ -36,4 +36,3 @@ void func_80055578(volatile S_80055578 *arg0) {
     arg0->unk_178 = sp[2] - arg0->unk_DE;
     arg0->unk_16E = 0;
 }
-

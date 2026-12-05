@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_8006FA40 in MICROMACHINES64TURBO (matched), with its names changed by decompdecomp */
 s32 func_80049630();
 s32 func_80070F20();
@@ -56,5 +56,3 @@ void func_800710C8(void *arg0)
     while (var_s0 < D_80093274);
   }
 }
-
-

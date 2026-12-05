@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582048.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -85,4 +85,3 @@ fdone:
     (*(u16 *)((s8 *)temp_s2 + 0xA)) = (u16) (*(u16 *)((s8 *)arg0 + 0xCC));
     (*(u16 *)((s8 *)temp_s2 + 8)) = (u16) (*(u16 *)((s8 *)arg0 + 0xCA));
 }
-

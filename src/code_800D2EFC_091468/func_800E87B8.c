@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582867.h"
+
 s32 osVirtualToPhysical(void *);
 void buildTransformMatrix(s32 *, s16 *, u16 *, void *);
 extern u32 *D_800AD1E4;
@@ -71,4 +71,3 @@ void func_800E87B8(const void *arg0) {
         p2[1] = *(s32 *)((u8 *)arg0 + 0x874);
     }
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581867.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 void func_80059360(u8 *arg0, u8 *arg1) {
     u8 *var_a0;
@@ -20,4 +20,3 @@ void func_80059360(u8 *arg0, u8 *arg1) {
         *var_a0 = 0;
     }
 }
-

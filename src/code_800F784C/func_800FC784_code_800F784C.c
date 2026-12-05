@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -98,4 +98,3 @@ void func_800FC784_code_800F784C(s32 arg0, s32 arg1, s16 arg2) {
         func_800572EC(D_80108220 + 0x54C, 3, 0xF, 0, 0, 0x140, 1);
     }
 }
-

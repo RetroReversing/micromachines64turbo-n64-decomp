@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582700.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -85,4 +85,3 @@ u16 __repair_phase_temp2;
     (*(s16 *)((s8 *)arg0 + 0x3C)) = 0;
     (*(s16 *)((s8 *)arg0 + 0x78)) = (s16) ((func_800296B0(0x7FFF) >> 8) + 0x78);
 }
-

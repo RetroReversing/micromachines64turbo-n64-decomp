@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80031B14();
 s32 func_800570B8();
 s32 func_800572EC();
@@ -101,4 +101,3 @@ block_25:
     return 0;
   }
 }
-

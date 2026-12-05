@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_800315EC(s32, s32);
 s32 func_800F5A64_code_800F4F08(s32 *);
 s32 func_800F7BEC_code_800F784C();
@@ -99,4 +99,3 @@ store:
     ((u8 *)D_80108220)[0x977] = 6;
     return 0;
 }
-

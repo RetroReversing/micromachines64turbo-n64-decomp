@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_3e21fd0916485f23e2ff.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950583111.h"
+
 void *func_8002CC90(void);
 s32 func_80234648_code_8022EED0(f32, f32, u8 *, u8 *, u8 *, u8 *);
 void func_80235680_code_8022EED0(s32);
@@ -135,4 +135,3 @@ void func_802378B0_code_8022EED0(void)
     while (var_v1_2 != D_8025A5E8);
   }
 }
-

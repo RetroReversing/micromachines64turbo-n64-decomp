@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 D_800B844C;
 extern s16 D_800B84AC;
 extern s16 D_800B84D0;
@@ -79,4 +79,3 @@ void func_80051A38(void) {
     while ((var_v0 << 0x10) != 0);
   }
 }
-

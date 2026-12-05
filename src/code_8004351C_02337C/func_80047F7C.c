@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 D_80093274;
 extern s32 D_800B3018;
 extern s32 D_800B31B0;
@@ -67,4 +67,3 @@ idx = count;
         } while (node != NULL);
     }
 }
-

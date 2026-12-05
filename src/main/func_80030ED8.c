@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581393.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern char D_80093710[];
 extern char D_80093754[];
@@ -30,4 +30,3 @@ s16 func_80030ED8(s32 arg0) {
         return -1;
     }
 }
-

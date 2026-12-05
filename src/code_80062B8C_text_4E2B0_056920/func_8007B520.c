@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582197.h"
+
 /* identical to func_80084E08 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8013BDF0 in Re-Volt (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A3D08 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
@@ -34,4 +34,3 @@ void func_8007B520(s32 mtx, s32 lookAt, s32 a2, s32 a3, f32 a4, f32 a5, f32 a6, 
     D_8007AFC0(buf, lookAt, a2, a3, a4, a5, a6, a7, a8, a9, a10);
     guMtxF2L(buf, mtx);
 }
-

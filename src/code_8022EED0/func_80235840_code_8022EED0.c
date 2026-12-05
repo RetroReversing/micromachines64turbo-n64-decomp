@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80235680_code_8022EED0(s32);
 s32 func_80237C54_code_8022EED0(s32, s32);
 extern void *D_80096A0C;
@@ -43,4 +43,3 @@ __repair_rows:
     goto __repair_rows;
   }
 }
-

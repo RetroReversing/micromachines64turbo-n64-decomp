@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582383.h"
+
 s32 func_80085478(void *, s32);
 
 typedef struct {
@@ -24,4 +24,3 @@ u8 *func_80085CCC(void *arg0, u8 *arg1)
     func_80085478(arg0, ((Rec1 *)((Rec0 *)arg0)->field_74)->field_18 + (sp10 * 7));
     return arg1;
 }
-

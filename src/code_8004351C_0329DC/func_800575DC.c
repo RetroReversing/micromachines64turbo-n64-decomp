@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u8 f0; u8 pad[35]; } Slot_80096574;
 extern Slot_80096574 D_80096574[];
 
@@ -11,4 +11,3 @@ void func_800575DC(void) {
         i += 1;
     } while (i < 0x20);
 }
-

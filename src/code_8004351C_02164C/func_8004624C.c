@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Node {
     char pad[0x20];
     struct Node *next;
@@ -20,4 +20,3 @@ void func_8004624C(Node *arg0) {
     arg0->next = D_800B2FF4;
     D_800B2FF4 = arg0;
 }
-

@@ -1,0 +1,117 @@
+#include "common.h"
+
+#define GFX(g, a, b) do {     Gfx *_g = *g;     *g = _g + 1;     _g->words.w0 = (unsigned int)(a);     _g->words.w1 = (unsigned int)(b); } while (0)
+typedef union 
+{
+  struct 
+  {
+    unsigned int w0;
+    unsigned int w1;
+  } words;
+  long long force_structure_alignment;
+} Gfx;
+extern Gfx *D_800AD1E4;
+extern u8 D_8010FB68;
+extern s32 D_8010FBB0;
+extern s32 D_8010FBC0;
+extern void *D_80117424;
+s32 func_800607FC(s32 *, s32 *);
+s32 drawEffectSprite(void *, u8);
+s32 func_800DA5A0(void *);
+s32 func_800DA83C(void *);
+s32 func_800DAA24(void *, u32);
+inline static char *inline_fn(void *arg0)
+{
+  return ((char *) arg0) + 0x54;
+}
+
+void func_800DABD4(s16 arg0, s16 arg1)
+{
+  void *cur;
+  void *next;
+  s32 f18;
+  s32 high, low;
+  u8 byte54;
+  func_800607FC(&D_8010FBB0, &D_8010FBC0);
+  {
+    Gfx **gfxp = &D_800AD1E4;
+    s32 cmdE700;
+    GFX(gfxp, cmdE700 = 0xE7000000, 0);
+    GFX(gfxp, 0xB6000000, -1);
+    { Gfx *p = (*gfxp)++; p->words.w0 = cmdE700; p->words.w1 = 0; }
+    GFX(gfxp, 0xB900031D, 0x504A50);
+    GFX(gfxp, 0xB7000000, 0x205);
+    GFX(gfxp, 0xBA001301, 0x80000);
+    GFX(gfxp, 0xBA000C02, 0x2000);
+    GFX(gfxp, 0xFCFFFFFF, 0xFFFCF279);
+    GFX(gfxp, 0xBB000001, 0x80008000);
+    GFX(gfxp, 0xBA000E02, 0x8000);
+    {
+      Gfx *packet;
+      do {
+        packet = *gfxp;
+      } while (0);
+      *gfxp = packet + 1;
+      packet->words.w0 = cmdE700;
+      packet->words.w1 = 0;
+    }
+  }
+  cur = D_80117424;
+  if (cur != NULL)
+  {
+    Gfx **gfxp;
+    u32 sync = 0xE7000000;
+    for (high = arg0; 0;) {}
+    for (low = arg1; 0;) {}
+    gfxp = &D_800AD1E4;
+    do
+    {
+      next = *((void **) (((char *) cur) + 0x48));
+      f18 = *((s32 *) (((char *) cur) + 0x18));
+      if (f18 < high)
+      if (f18 >= low)
+      {
+        if ((*((u16 *) (((char *) cur) + 0x46))) == 0x16)
+        {
+          drawEffectSprite(cur, D_8010FB68);
+        }
+        else
+          if ((*((u16 *) (((char *) cur) + 0x46))) == 2)
+        {
+          byte54 = *((u8 *) inline_fn(cur));
+          if (byte54 == 0)
+          {
+            GFX(gfxp, 0xE7000000, 0);
+            GFX(gfxp, 0xBA000E02, 0);
+            GFX(gfxp, 0xFCFFFFFF, 0xFFFDF2F9);
+            if (D_8010FB68 == 0)
+            {
+              GFX(gfxp, 0xFA000000, 0xFFD924FF);
+            }
+            else
+            {
+              GFX(gfxp, 0xFA000000, 0xFF9900FF);
+            }
+            GFX(gfxp, 0xE7000000, 0);
+            func_800DA83C(((char *) cur) + 0x10);
+            GFX(gfxp, 0xE7000000, 0);
+            GFX(gfxp, 0xBA000E02, 0x8000);
+            GFX(gfxp, 0xFCFFFFFF, 0xFFFCF279);
+            GFX(gfxp, 0xE7000000, 0);
+          }
+          else
+          {
+            func_800DAA24(((char *) cur) + 0x10, (*((u8 *) (((char *) cur) + 0x55))) >> 1);
+          }
+        }
+        else
+          if ((*((u16 *) (((char *) cur) + 0x46))) == 1)
+        {
+          func_800DA5A0(cur);
+        }
+      }
+      cur = next;
+    }
+    while (cur != NULL);
+  }
+}

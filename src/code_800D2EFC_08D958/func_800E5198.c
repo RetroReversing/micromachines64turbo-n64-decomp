@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct Node {
     struct Node *next;
 } Node;
@@ -34,4 +34,3 @@ void func_800E5198(List *arg0, Node *arg1)
         }
     }
 }
-

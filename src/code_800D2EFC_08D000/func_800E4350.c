@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582813.h"
+
 f32 sqrtf(f32);
 int abs(int);
 typedef struct 
@@ -71,5 +71,3 @@ void func_800E4350(s32 arg0, Func4350Obj *arg1, s16 arg2)
   arg1->fE = arg2;
   arg1->f10 = 1;
 }
-
-

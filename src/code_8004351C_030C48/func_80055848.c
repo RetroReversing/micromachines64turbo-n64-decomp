@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s16 f[10]; } MotionTable10;
 extern MotionTable10 D_80026DD4;
 extern MotionTable10 D_80026DE8;
@@ -113,4 +113,3 @@ void func_80055848(void *arg0) {
         func_80054190(arg0);
     }
 }
-

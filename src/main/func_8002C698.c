@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern u8 D_8009A668[];
 extern char D_8009B668[];
 extern u8 D_8009B750;
@@ -26,4 +26,3 @@ void func_8002C698(void) {
         var_a1 += 1;
     } while (var_a1 < 4U);
 }
-

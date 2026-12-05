@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581367.h"
+
 s32 func_8002F16C(s32);
 s32 func_8002FCDC(s32, s32, s32, s32);
 s32 func_80040638();
@@ -110,4 +110,3 @@ s32 func_8002F41C(void) {
     }
     return var_s1;
 }
-

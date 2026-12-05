@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 w[4]; } G4;
 extern G4 D_800CDF3C;
 s16 func_800302A4();
@@ -179,4 +179,3 @@ block_21:
     temp_a0_3 = (void *)((s32)D_802081A8 + (((__repair_temp_v1_2_2 - (s32)D_80108220) >> 7) * 0x270));
     (*(u16 *)((s8 *)temp_a0_3 + 0xBC)) = (u16) (((*(u16 *)((s8 *)temp_a0_3 + 0xBC)) + ((((s16) (*(u16 *)((s8 *)arg0 + 0x4E)) * 0xBB8) / 2560) >> 3)) & 0x3FF);
 }
-

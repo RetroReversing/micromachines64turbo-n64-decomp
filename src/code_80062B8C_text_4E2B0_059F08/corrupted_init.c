@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_800206CC in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to corrupted_init in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80094270 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
@@ -101,4 +101,3 @@ s32 corrupted_init(OSPfs* pfs, __OSInodeCache* cache) {
     }
     return 0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581665.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 extern char D_800954C8[];
 
@@ -22,4 +22,3 @@ s32 func_80049710(s32 arg0) {
     }
     return (s32) temp_a0 >> (4 - var_v1);
 }
-

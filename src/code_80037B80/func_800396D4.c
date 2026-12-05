@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 u32 func_800296B0(u32);
 void func_80037FE4(s32, s32, s32, s32, u8);
 void func_8003F6D0(void *, void *, s32, s32);
@@ -65,4 +65,3 @@ block_19:
     }
     return *(s32 *)((char *)arg0 + 0xDC) - (__repair_phase_v0 >> 8);
 }
-

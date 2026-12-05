@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581915.h"
+
 void func_800617F0(void *, s16, s16, s32, s32);
 extern u8 D_2059530[];
 extern u8 D_2059B50[];
@@ -40,4 +40,3 @@ void func_800637B0(s32 arg0, s32 arg1, s32 arg2) {
     g[1] = 0;
     func_800617F0(D_2059530 + t * 0x70, (s16)(arg0 - 1), (s16)(arg1 - 1), 0x10, 0xE);
 }
-

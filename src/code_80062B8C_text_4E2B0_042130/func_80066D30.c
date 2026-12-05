@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581945.h"
+
 extern s32 func_800750F0(u64, u64);
 extern s64 func_80075130(f64);
 extern f64 func_80075320(u64);
@@ -30,4 +30,3 @@ void func_80066D30(void) {
         D_800BD388 = 1;
     }
 }
-

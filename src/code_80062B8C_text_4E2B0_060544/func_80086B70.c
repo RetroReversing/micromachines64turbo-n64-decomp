@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582410.h"
+
 extern s32 (*D_800CCF70)(s32, s32);
 
 typedef struct {
@@ -24,4 +24,3 @@ u8 *func_80086B70(void *arg0, u8 *arg1)
     }
     return arg1;
 }
-

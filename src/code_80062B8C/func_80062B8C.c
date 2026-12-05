@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_800617F0();
 extern char D_205BBC0[];
 extern char D_205C0C0[];
@@ -107,4 +107,3 @@ void func_80062B8C(void *arg0, s16 arg1, s16 arg2)
   temp_s0 = (s16) (temp_s0 + 0x3C);
   func_800617F0(((*((u8 *) (((s8 *) arg0) + 0x1F))) << 7) + __base_D_205BBC0, temp_s0, arg2, 0x10, 0x10);
 }
-

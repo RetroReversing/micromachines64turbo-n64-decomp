@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80057B60(u8 *, void *, s32);
 s32 func_8005AB68(u8 *, s16, s16, u8);
 s32 func_800EAD20(s16 *, s32, s16, s16);
@@ -123,4 +123,3 @@ mode2:
     }
     { { func_80057B60(arg0, arg1 + 0x14, arg2 & 0xFFFF); } }
 }
-

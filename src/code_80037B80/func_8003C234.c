@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 w[4]; } Vec4;
 
 extern Vec4 D_8002674C;
@@ -125,4 +125,3 @@ s32 __repair_phase_sel;
 ret_f7cc:
     func_8003F7CC(arg0);
 }
-

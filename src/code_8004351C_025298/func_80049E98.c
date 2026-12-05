@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581674.h"
+
 s16 func_80049E98(void *arg0, s16 arg1) {
     s16 temp_v0;
     s16 temp_v1;
@@ -27,4 +27,3 @@ s16 func_80049E98(void *arg0, s16 arg1) {
     }
     return (s16)var_a3;
 }
-

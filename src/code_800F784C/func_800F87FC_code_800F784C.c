@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common_local_source_1236950582979.h"
+
 typedef struct { s16 x, y, z, pad; } HudVec16;
 typedef struct { s32 x, y, z, pad; } HudVec32;
 extern u8 *D_800AD200;

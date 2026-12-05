@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582028.h"
+
 extern void *D_800AD1E4;
 
 void func_8006D9B4(void) {
@@ -67,4 +67,3 @@ void func_8006D9B4(void) {
     *(s32 *)p12 = 0xE7000000;
     *(s32 *)((s8 *)p12 + 4) = 0;
 }
-

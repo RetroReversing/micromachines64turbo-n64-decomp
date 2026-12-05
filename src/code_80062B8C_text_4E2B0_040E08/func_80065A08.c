@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581922.h"
+
 s32 func_800750F0(u64, u64);
 s64 func_80075130(f64);
 f64 func_80075320(s64);
@@ -24,4 +24,3 @@ void func_80065A08(Timer *out) {
     *(u64 *)&out->pad[0] = 0;
     *(u64 *)&out->pad[2] = 0;
 }
-

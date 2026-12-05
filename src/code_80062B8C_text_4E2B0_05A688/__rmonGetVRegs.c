@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80024F78 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __rmonGetVRegs in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80081348 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
@@ -99,6 +99,3 @@ extern u32 D_800CB724;
     __rmonWriteWordTo(0x04080000, D_800CB710);
     return 0;
 }
-
-
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern char D_800B2620[];
 extern char D_800B2624[];
 extern char D_800B2628[];
@@ -28,5 +28,3 @@ void func_80037FE4(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4)
     *((D_800B2634 + 1) + temp_v0) = arg4;
   }
 }
-
-

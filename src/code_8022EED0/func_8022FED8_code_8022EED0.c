@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern f32 D_8009B600;
 extern f32 D_8009B604;
 extern f32 D_8009B608;
@@ -18,4 +18,3 @@ void func_8022FED8_code_8022EED0(f32 *arg0, f32 *arg1) {
     arg1[1] = D_8022E280 - (b * D_8009B604 + D_8009B60C);
     arg1[2] = 0;
 }
-

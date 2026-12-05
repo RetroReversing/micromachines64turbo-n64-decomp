@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 void func_80055340(void *arg0) {
     volatile u16 sp0;
     volatile u16 sp2;
@@ -18,4 +18,3 @@ void func_80055340(void *arg0) {
     *((s16 *) (((char *) arg0) + 0x178)) = (u16) sp4 - *((u16 *) (((char *) arg0) + 0xDE));
     *((s16 *) (((char *) arg0) + 0x16E)) = 0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581632.h"
+
 f32 func_80075A30(f32);
 f32 func_80076950(f32);
 extern f64 D_80026AE0;
@@ -55,4 +55,3 @@ void func_80046F6C(s32 arg0, s32 arg1, void *arg2)
   *((s8 *) (((s8 *) arg2) + 9)) = (s8) ((s32) ((-sp20[1]) * k_100p0));
   *((s8 *) (((s8 *) arg2) + 0xA)) = (s8) ((s32) ((-sp20[2]) * k_100p0));
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_29a93b9ad9e4453d4a28.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582024.h"
+
 extern s32 D_800C40E4;
 extern u16 D_800C2F48;
 extern char D_800C2F50[];
@@ -25,4 +25,3 @@ void *func_8006D688(void) {
     }
     return D_800C2F50 + current * 0x1E;
 }
-

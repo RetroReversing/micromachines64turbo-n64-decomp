@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common_local_source_1236950581757.h"
+
 s32 func_800513E4();
 s32 func_8005172C();
 extern char D_80095D38[];
@@ -143,4 +143,3 @@ s32 func_8005107C(void)
   D_800B8440 = D_800B84D8;
   return func_8005107C() & 0xFF;
 }
-

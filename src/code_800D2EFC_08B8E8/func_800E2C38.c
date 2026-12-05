@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582790.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -64,4 +64,3 @@ void func_800E2C38(s32 arg0, s32 arg1, s32 arg2) {
     }
     D_801005D0 += 1;
 }
-

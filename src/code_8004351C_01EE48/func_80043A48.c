@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { s32 a, b, c; } Vec3i;
 typedef struct {
     u8 pad0[0x72C];
@@ -21,4 +21,3 @@ void func_80043A48(void) {
     } while (i < 0x60);
     D_800B2D9C->x72C = D_800B2D9C->x1224;
 }
-

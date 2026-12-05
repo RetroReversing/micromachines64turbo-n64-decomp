@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 extern s32 D_800AD208;
 typedef struct { u8 f0; u8 pad[623]; } Slot_802082D6;
@@ -33,5 +33,3 @@ s32 func_800D017C(s32 arg0) {
     }
     return var_a1 ^ 1;
 }
-
-

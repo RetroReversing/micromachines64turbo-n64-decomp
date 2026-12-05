@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s16 func_80057108(u8);
 s32 func_800577C0(s32 *, s32, s32, s32, s32, s32);
 s32 func_800578C4(s32 *, s16, s32);
@@ -186,4 +186,3 @@ u8 func_80222D60_code_80222D60(void)
   func_80057B60((void *)(((u32)(*((u8 *)__repair_ptr1 + 0x298A)) * 0x510 + (u32)temp3) + 0xA9), &D_800BBB70, 1);
   return sp1F;
 }
-

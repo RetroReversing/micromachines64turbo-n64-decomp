@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581477.h"
+
 void func_800388C4(void *, s32, s32);
 void func_80038B10(void *);
 void func_8004AD48(void *);

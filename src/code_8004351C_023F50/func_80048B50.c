@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 D_801D22E0;
 typedef struct {
     s8 pad0[0x78];
@@ -88,4 +88,3 @@ block_13:
   temp_v0 = *(u8 *)__repair_phase_sum;
   return (temp_v0 == 1) | (temp_v0 == 0x20);
 }
-

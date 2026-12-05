@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582084.h"
+
 s32 func_80046020(s16, u16 *, u16 *);
 s32 func_80046100(s16, s32 *);
 s32 func_8004613C(s16, s32);
@@ -60,4 +60,3 @@ void func_80070B10(void *arg0) {
     func_80046100(temp_s2, f.sp30);
     func_8004613C(temp_s2, *(s32 *)((s8 *)arg0 + 0x138));
 }
-

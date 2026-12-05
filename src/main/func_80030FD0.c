@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581394.h"
+
 s32 func_8002FA20();
 s32 func_8003155C();
 s32 func_80031594();
@@ -74,4 +74,3 @@ void func_80030FD0(void) {
     func_8003155C(0);
     func_80031594();
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common_local_source_1236950582982.h"
+
 s32 buildTransformMatrix();
 f32 func_80075A30(f32);
 f32 func_80076950(f32);
@@ -284,4 +284,3 @@ void * __repair_operand;
   *((s32 *) (((char *) temp_v1_19) + 0)) = 0xBD000000;
   *((s32 *) (((char *) temp_v1_19) + 4)) = 0;
 }
-

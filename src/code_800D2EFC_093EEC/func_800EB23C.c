@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common_local_source_1236950582900.h"
+
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
 s32 func_80058C94(void);
@@ -39,4 +39,3 @@ void func_800EB23C(s32 arg0) {
         var_s1 += 1;
     } while ((u32)(var_s1 & 0xFF) < 5U);
 }
-

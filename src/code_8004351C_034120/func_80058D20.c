@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 void func_80058D20(s32 arg0, s32 arg1, u32 arg2, s32 (*arg3)(s32, s32)) {
     s32 pad[2];
     s32 n;
@@ -43,4 +43,3 @@ void func_80058D20(s32 arg0, s32 arg1, u32 arg2, s32 (*arg3)(s32, s32)) {
         var_s3 += 1;
     }
 }
-

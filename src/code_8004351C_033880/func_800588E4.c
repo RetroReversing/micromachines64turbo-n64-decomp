@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -40,5 +40,3 @@ void * __repair_operand;
     }
     return *(s32 *)(D_80096A14 + ((*(u8 *)((s8 *)temp_a0 + 0x298A)) * 4));
 }
-
-

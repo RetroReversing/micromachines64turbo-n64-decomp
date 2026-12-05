@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 void func_800EA7B0(u8 *arg0, s16 *arg1) {
     s16 k;
     u8 c;
@@ -27,4 +27,3 @@ void func_800EA7B0(u8 *arg0, s16 *arg1) {
         c = arg0[k];
     } while (c != 0x2A);
 }
-

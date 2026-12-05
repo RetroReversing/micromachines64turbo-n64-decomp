@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_8002803C in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scHandleRetrace in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8008CCCC in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
@@ -105,4 +105,3 @@ block_7:
         } while (var_s0_2 != NULL);
     }
 }
-

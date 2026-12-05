@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 bzero();
 s32 func_8002FA20();
@@ -29,4 +29,3 @@ void func_80044738(void) {
         bzero(D_801328D0, (s32) D_801328d0 - (s32) &D_801328D0);
     }
 }
-

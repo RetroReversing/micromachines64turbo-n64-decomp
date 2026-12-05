@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950583095.h"
+
 s32 func_8004C9D8(s32, s32, s32, s32, s32, s32, s32);
 s32 func_8004D03C(s32 *, s16, s32, s32, s32, s32, u32, s32, s32, s32);
 s8 func_8004DB9C(u8, s32);
@@ -48,4 +48,3 @@ void func_80233F64_code_8022EED0(void)
   func_8004C9D8(1, 1, 0, 0, 0, 0, 0);
   func_8004D03C(&D_8022E3D8, temp_s1, 0xC8, 0, 0, 0, temp_s0, (double) 0, 0, temp_v0);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582766.h"
+
 s32 func_800DEACC(u32, u32);
 
 s32 func_800DEB14(u8 *arg0, u32 arg1, u32 arg2) {
@@ -25,4 +25,3 @@ s32 func_800DEB14(u8 *arg0, u32 arg1, u32 arg2) {
     }
     return ((count & 0xFF) * 50) & 0xFF;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80020824 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to corrupted in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800943C8 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
@@ -139,4 +139,3 @@ s32 __osPfsRWInode(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank);
     }
     return hits;
 }
-

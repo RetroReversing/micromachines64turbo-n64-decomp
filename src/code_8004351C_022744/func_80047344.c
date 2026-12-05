@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -19,4 +19,3 @@ extern s32 D_80202898;
 s32 func_80047344(s32 arg0) {
     return (s32) ((((arg0 - (s32) &D_80202898) * -0xc30c30c3) << 14)) >> 0x10;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581503.h"
+
 void func_8004AAC0(void *, void *);
 void func_8004AD48(void *);
 void func_8004AD9C(void *);
@@ -95,4 +95,3 @@ s32 func_8003A930(u16 *arg0, u16 *arg1, s8 *arg2, u8 *arg3)
   while (0);
   return s5 & 0xFF;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern char D_800BD428[];
 typedef struct {
     char *ptr;
@@ -21,4 +21,3 @@ void func_80067090(void) {
     D_800BD410 = (s32 *)D_800BD428;
     D_800BD414 = 0;
 }
-

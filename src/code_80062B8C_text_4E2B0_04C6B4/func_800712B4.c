@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 void func_800712B4(void *arg0) {
     u16 v = *(u16 *)((s8 *)arg0 + 0x258) - 1;
     *(u16 *)((s8 *)arg0 + 0x258) = v;
@@ -31,4 +31,3 @@ void func_800712B4(void *arg0) {
     }
     func_80030B88(*(s16 *)((s8 *)arg0 + 0x236), (s8 *)arg0 + 0xD4, *(s16 *)((s8 *)arg0 + 0x252));
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581814.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 typedef struct { u8 f0; u8 pad[35]; } Slot_80096574;
 extern Slot_80096574 D_80096574[];
@@ -31,4 +31,3 @@ break;
 }
     return D_800969F4;
 }
-

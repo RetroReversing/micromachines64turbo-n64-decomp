@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_8004360C();
 extern s32 D_80094270;
 extern char D_800B2CD8[];
@@ -99,4 +99,3 @@ void func_80042154(s32 arg0, s32 arg1) {
     D_80094270 = (temp_s4_2 + D_80094270 + 0xF) & ~0xF;
     *((s16 *)((s8 *)D_800B2CD8 + temp_a0_3)) = arg0;
 }
-

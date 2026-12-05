@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80083EA0(s32);
 void osScRemoveClient(void *arg0, s32 arg1)
 {
@@ -36,5 +36,3 @@ void osScRemoveClient(void *arg0, s32 arg1)
   }
   func_80083EA0(temp_a0);
 }
-
-

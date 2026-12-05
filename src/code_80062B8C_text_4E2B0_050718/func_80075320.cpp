@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582116.h"
+
 extern f64 D_80027580;
 extern f64 D_80027588;
 extern f64 D_80027590;
@@ -16,4 +16,3 @@ f64 func_80075320(s64 x) {
     hi = hi + lo;
     return sign ? -hi : hi;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common_local_source_1236950581617.h"
+
 void func_80046F6C(s32, s32, s8 *);
 extern s32 D_800974B0, D_800974B4, D_800974B8, D_800974BC, D_800974C0, D_800974C4;
 extern s8 D_800B2F60, D_800B2F61, D_800B2F62, D_800B2F64, D_800B2F65, D_800B2F66;

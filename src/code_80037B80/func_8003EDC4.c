@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -26,4 +26,3 @@ s32 func_8003EDC4(s32 arg0, s32 arg1) {
     while (0);
     return func_8003EBD4(arg1) < temp_s0;
 }
-

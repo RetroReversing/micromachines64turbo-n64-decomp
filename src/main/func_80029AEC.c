@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581297.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, tried by autopilot */
 f32 sqrtf(f32); /* matched callee */
 f32 func_80029AC8();                                /* extern */
@@ -16,4 +16,3 @@ f32 func_80029AEC(void) {
     }
     return var_fa0;
 }
-

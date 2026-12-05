@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582220.h"
+
 /* identical to func_8001FD60 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80059130 in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800882D0 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
@@ -104,4 +104,3 @@ void func_8007C4C0(u8 *pattern, OSContStatus *data)
     }
     *pattern = bits;
 }
-

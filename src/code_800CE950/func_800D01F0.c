@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s16 func_80066188(s32, s16);                        /* extern */
 s32 func_800D0150();                                /* extern */
@@ -59,4 +59,3 @@ block_10:
     }
     return var_s1;
 }
-

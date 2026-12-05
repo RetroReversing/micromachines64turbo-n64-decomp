@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_800934FC in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osContDataCrc in RAMPAGE2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __osContDataCrc in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -78,4 +78,3 @@ u8 __osContDataCrc(u8 *data)
 
     return crc;
 }
-

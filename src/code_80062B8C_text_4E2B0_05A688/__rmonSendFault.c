@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* identical to func_80023200 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __rmonSendFault in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007DD20 in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
@@ -21,6 +21,3 @@ void __rmonSendFault(void *thread) {
         sent += __osRdbSend(tPtr + sent, 0x1B0 - sent, 2);
     }
 }
-
-
-

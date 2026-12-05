@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581492.h"
+
 s32 func_80028C44(s32, u8 *, s32);
 extern s32 D_800B2824;
 inline static int inline_fn(u8 arg0)
@@ -25,5 +25,3 @@ void func_80039B90(void)
     goto loop_1;
   }
 }
-
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581756.h"
+
 s32 func_800494A0(s32);
 s32 func_80049530(s32);
 s32 func_8005107C();
@@ -43,4 +43,3 @@ void func_80050F68(void) {
     *p = v5;
     if (v5 <= 0) { func_80051B60(p); }
 }
-

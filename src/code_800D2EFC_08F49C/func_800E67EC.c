@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_8005AE60(s16, s32, s32, s32);
 extern s32 D_80100870;
 extern s32 D_80100874;
@@ -33,4 +33,3 @@ void func_800E67EC(s32 arg0) {
         i++;
     } while (i < 0x20U);
 }
-

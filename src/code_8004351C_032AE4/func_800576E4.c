@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581821.h"
+
 s8 func_8004DB9C(u8, s32);
 extern f64 D_80026E80;
 s16 func_800576E4(u8 arg0, s32 arg1, u8 *arg2) {
@@ -25,4 +25,3 @@ s16 func_800576E4(u8 arg0, s32 arg1, u8 *arg2) {
     }
     return var_s1;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef struct { u8 b[4]; u16 half; } Copy6;
 extern u8 D_80125028[];
 extern u8 D_80244040[];
@@ -15,4 +15,3 @@ void func_8022F554_code_8022EED0(void) {
         } while ((u16)i < D_802440A0);
     }
 }
-

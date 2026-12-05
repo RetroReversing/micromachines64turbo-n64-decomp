@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80041734();
 s32 func_8004360C();
 s32 func_80043728();
@@ -80,4 +80,3 @@ void func_80041A94(void) {
     func_80043928((u32 *)D_80094260, sp10, temp_s1);
     D_80094260 -= (sp10 - (u32)D_B03E8320);
 }
-

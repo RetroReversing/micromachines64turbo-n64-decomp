@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 void func_80044330(u16 *arg0, u16 *arg1, u32 arg2) {
     u16 *src = arg0;
     u16 *dst = arg1;
@@ -22,4 +22,3 @@ void func_80044330(u16 *arg0, u16 *arg1, u32 arg2) {
         }
     }
 }
-

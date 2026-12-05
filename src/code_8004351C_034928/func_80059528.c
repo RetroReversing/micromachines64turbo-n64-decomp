@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 void func_80059528(u8 *arg0, u8 *arg1) {
     u8 *a0;
     u8 *a1;
@@ -34,4 +34,3 @@ block_8:
         goto block_3;
     }
 }
-

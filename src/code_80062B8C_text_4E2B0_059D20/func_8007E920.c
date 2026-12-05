@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582245.h"
+
 /* identical to func_80074230 in RAMPAGE2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80283638 in SCARS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8007D2F0 in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
@@ -142,4 +142,3 @@ s32 func_8007E920(OSMesgQueue* queue, OSPfs* pfs, int channel) {
 
     return ret;
 }
-

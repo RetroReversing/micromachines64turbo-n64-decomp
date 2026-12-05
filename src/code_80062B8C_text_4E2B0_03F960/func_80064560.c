@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581918.h"
+
 typedef struct { u16 f0; u8 pad[622]; } Slot_802083F2;
 extern Slot_802083F2 D_802083F2[];
 extern char D_80208400[];
@@ -41,4 +41,3 @@ s32 func_80064560(s32 arg0) {
     }
     return (var_v1 | (var_a1 << 8)) & 0xFFFF;
 }
-

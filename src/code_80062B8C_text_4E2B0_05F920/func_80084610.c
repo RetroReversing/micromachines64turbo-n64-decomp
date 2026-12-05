@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_c97b9f1cdb1aaf6fb6cd.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582346.h"
+
 /* identical to func_8009C150 in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800736C0 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8002F1C0 in WCW MAYHEM (local match library) (matched), with its names changed by decompdecomp */
@@ -16,4 +16,3 @@ extern u32 D_80000308;
     *outWord = *(volatile u32 *)((D_80000308 | romOffset) | 0xA0000000);
     return 0;
 }
-

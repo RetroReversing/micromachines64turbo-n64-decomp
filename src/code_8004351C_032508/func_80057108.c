@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern volatile u8 D_80096560[];
 extern char D_80096574[];
 #define H(o) (*(u16 *)(p+(o)))
@@ -51,4 +51,3 @@ s16 func_80057108(s32 id)
  if(prod<0) prod+=4095;
  return (s16)(H(6)+(prod>>12));
 }
-

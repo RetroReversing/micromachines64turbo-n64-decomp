@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -68,4 +68,3 @@ s32 func_800E57B4(void *arg0, u16 arg1, u8 *arg2) {
     if (var_s0 != expect) { var_v0 = 0; } else { var_v0 = arg1 & 0xFFFF; }
     return var_v0;
 }
-

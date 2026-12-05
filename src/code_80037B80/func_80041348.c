@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 D_80093278;
 
 void func_80041348(s32 arg0, s32 arg1) {
@@ -19,4 +19,3 @@ void func_80041348(s32 arg0, s32 arg1) {
 skip:
     D_80093278 += arg1 & 0xFF;
 }
-

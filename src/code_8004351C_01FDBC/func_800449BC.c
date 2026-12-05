@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_8004360C();
 s32 func_80043928();
 extern s32 D_800B2D60;
@@ -26,4 +26,3 @@ s32 func_800449BC(s32 arg0)
   do { do { func_80043928(arg0, inline_fn(temp_s1, 0x300), 0x80); } while (0); } while (0);
   return 0x80 + arg0;
 }
-

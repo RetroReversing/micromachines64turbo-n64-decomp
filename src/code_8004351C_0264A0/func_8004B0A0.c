@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_dc6189095b124fa1b61b.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581689.h"
+
 extern CopyStruct32x8 D_800B37E0;
 
 void *func_8004B0A0(s16 (*arg0)[3], s16 (*arg1)[3], CopyStruct32x8 *arg2) {
@@ -18,4 +18,3 @@ void *func_8004B0A0(s16 (*arg0)[3], s16 (*arg1)[3], CopyStruct32x8 *arg2) {
     *arg2 = D_800B37E0;
     return arg2;
 }
-

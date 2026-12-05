@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 extern s32 func_8022517C_code_80222D60(u16);
 extern s32 func_802257E4_code_80222D60(s8, s32, s32, s16);
 extern char D_800BBDFE;
@@ -16,4 +16,3 @@ void func_80225A14_code_80222D60(void) {
         *(u8 *)((s8 *)&D_800BBDFE + 0xE) = D_800BBDFF;
     }
 }
-

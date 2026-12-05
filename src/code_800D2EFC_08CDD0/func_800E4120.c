@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_800E4350(s16, void *, s16);
 extern u8 D_8010066B;
 extern s32 D_8012502A;
@@ -48,4 +48,3 @@ temp_v0=*((s32 *) (((char *) arg0) + 0xA8)); CARRY=temp_v0; if ((temp_v0 >> 8) <
   }
   *((s16 *) (((char *) arg0) + 0xBC)) = 0;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_800307D8 in MICROMACHINES64TURBO (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s16 func_80030A40(s16 arg0);
@@ -19,4 +19,3 @@ void func_8003084C(void) {
         }
     }
 }
-

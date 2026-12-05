@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_800F7E04_code_800F784C (matched), with its names changed by decompdecomp */
 s32 func_800E89D0();
 s32 func_800F64E0_code_800F4F08();
@@ -18,4 +18,3 @@ s32 func_800F7E94_code_800F784C(void) {
     }
     return 0;
 }
-

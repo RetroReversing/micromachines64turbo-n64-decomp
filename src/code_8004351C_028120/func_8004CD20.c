@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_27373e97d6baf76b55a1.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950581715.h"
+
 extern char D_80095C3C[];
 
 s32 func_8004CD20(u32 arg0, s8 *arg1, u8 arg2, s32 arg3, u8 arg4, u8 arg5) {
@@ -82,4 +82,3 @@ block_6:
     }
     return var_t3 & 0xFF;
 }
-

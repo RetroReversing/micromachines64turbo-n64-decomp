@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 void func_8006FB74(void *arg0) {
     volatile u8 sp0;
     volatile u8 sp1;
@@ -26,4 +26,3 @@ void func_8006FB74(void *arg0) {
         *((u16 *) (temp_v1 + 0xE)) = 0;
     }
 }
-

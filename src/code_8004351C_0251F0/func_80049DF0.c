@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* adapted from similar verified C in func_80049E98 (matched), with its names changed by decompdecomp */
 s16 func_80049DF0(void *arg0, s16 arg1) {
     s16 temp_v0;
@@ -28,4 +28,3 @@ s16 func_80049DF0(void *arg0, s16 arg1) {
     }
     return (s16)var_a3;
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 s32 func_80057E1C();
 extern void *D_80096A0C;
 inline static u8 *inline_fn(s8 *arg0)
@@ -85,4 +85,3 @@ void func_80057FAC(void)
     while (0);
   }
 }
-

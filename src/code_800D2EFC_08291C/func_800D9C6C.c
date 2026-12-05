@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_0aba3a9f176ed1aba634.h"
-#line 1 "func.c"
+#include "common_room_verified_1236950582715.h"
+
 void func_8004AD48(void *);
 void func_8004AD9C(void *);
 void func_8004ADC0(void *, void *);
@@ -59,4 +59,3 @@ void func_800D9C6C(void *arg0, void *arg1)
     *((s8 *) (((s8 *) (*((s32 **) (((s8 *) arg0) + 0x38)))) + 0x19)) = 0;
   }
 }
-

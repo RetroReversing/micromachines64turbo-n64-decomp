@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern s32 D_80093264;
 extern s32 D_80093270;
@@ -24,4 +24,3 @@ void func_8002F6E0(void) {
     D_800AD1AC = D_800AD208;
     D_800AD1A4 = D_80093270;
 }
-

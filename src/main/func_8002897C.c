@@ -1,5 +1,9 @@
-#include "decompdecomp_sync_5e4c1eeb2ef7df624585.h"
-#line 1 "func.c"
+#ifndef DECOMP_MIPS_DEBUG_BREAK_CODES
+#define DECOMP_MIPS_DEBUG_BREAK_CODES
+#define __builtin_mips_debug_break_1() __asm__ volatile("break 1" : : : "memory")
+#endif
+#include "common.h"
+
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -36,4 +40,3 @@ void func_8002897C(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     } while (func_80027FA0((s32 *)0xB1FFFFE0) != 0);
     func_80027FA0((s32 *)0xB1FFFFDC);
 }
-

@@ -1,5 +1,5 @@
-#include "decompdecomp_sync_79a72b853d8838a137ae.h"
-#line 1 "func.c"
+#include "common.h"
+
 typedef s32 M2C_UNK;
 extern s32 D_80096A0C;
 
@@ -17,4 +17,3 @@ s32 func_80058F10(void *arg0, void *arg1) {
     b = *(u16 *)((s8 *)((t0 & 0xFE) + g) + 0x295A);
     return a - b;
 }
-
