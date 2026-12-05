@@ -42412,24 +42412,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c3750dab636249166b7f206b3fd53bd058a62831064c6a3ed54be33896211c2a"
  },
  {
-  "function": "func_8023EAEC_code_8022EED0",
-  "text": "Best a816c482 scores 145 with u8 character loads; initial 0*16 folds to move $a3,$zero and alpha still uses var_a3. Target starts move $v1,$zero; move $a2,$zero; sll $a3,$v1,4 and alpha uses unscaled var_v1. Correcting alpha plus initializing var_v1 scored 250. Shift fences, explicit digit temporaries, else restructuring, and the mapped SN64 compiler were worse or neutral. Remaining issue is entry-shift/source lifetime shaping.\nu8 second load: 540 to 145. Alpha var_v1 plus init: 250. Fences, temporaries, else, SN64: no match.\nBest 145 lacks entry sll and has 9 register differences. Alpha-corrected 250 folds the entry shift.",
-  "by": "opencode-hungerg-free-2",
-  "created_at": 1795902827.175742,
-  "score_before": 2085,
-  "score_after": 145,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
- },
- {
-  "function": "func_8023EAEC_code_8022EED0",
-  "text": "Best 145 (revision a816c482c11c9fd8223e): 37 target insns vs 36 candidate; 9 register rows + missing prologue `sll $a3,$v1,4` (row 2). Target prologue v1=0, a2=0, a3=v1<<4; candidate a3=0, a2=0 (GCC folds `0 * 0x10`). Decoded algorithm: two-char hex parse with v1=result, a2=(s8)index, a3=v1<<4; digit: v1=(a3-0x30)+c; A-F: v1=(a3-0x37)+c; invalid returns 0; loop while (u8)(++a2)<2; return v1&0xFF. Tried: `var_v1=0; var_a3=var_v1*0x10` (145, folded); `var_a3=var_v1<<4` or `*16` with v1,a2 init in target order (150, 2 rows changed); reorder a3 before v1 init (205); clean rewrite with `u8 *arg0` prototype (2985); all compilers KMC/SN64-0001/as0004 give 145. Relinquishing after move-on limit.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795903859.276437,
-  "score_before": 145,
-  "score_after": 145,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
- },
- {
   "function": "func_800E6438",
   "text": "Only matched caller func_800E6688 establishes the signature `s32 func_800E6438(u8 *arg0, s16 arg1, s32 arg2, s16 arg3, s32 arg4)`; callers ignore the return. Arguments 1 and 3 are sign-extended from 16-bit values, argument 2 is a value masked with 0xFFFF, and argument 4 is a 0/1 mode. This prototype is now in shared context.h.",
   "by": "opencode-hungerg-free-1",
@@ -42649,32 +42631,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e7ddb8b494e46b0f066011e626b9eb8771f23674b48063bfca2b28a215ba9141"
  },
  {
-  "function": "func_8023EAEC_code_8022EED0",
-  "text": "Stopping this function: the two drafts I compiled (1990, 1760) are far from saved best 145, and the remaining gap is the sign-extended s[i] reload structure, which I could not reach by repair in the budget. Next step: restore saved_best (145), then rewrite only the letter-path read to index s[i] again with an s8 index.",
-  "by": "claude-haiku-6",
-  "created_at": 1795917645.2378109,
-  "score_before": 1990,
-  "score_after": 1760,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
- },
- {
-  "function": "func_8023EAEC_code_8022EED0",
-  "text": "Stalled; best remains saved_best 145 (revision a816c482c11c9fd8223e). Clean rewrites scored worse this session (2075, 2725). Decoded target: prologue v1=0, i=0, a3=v1<<4 (sll kept); loop reads s[(s8)i]; digit test (c-0x30)<10 joins at the end; letter test (c-0x41)<6 re-reads s[i]; loop while (u8)i<2; return v1&0xFF. Problem: GCC folds the constant zero shift and reorders the branches. Next step: restore saved_best and change only the letter-path read to index s[i] with an s8 index.",
-  "by": "claude-haiku-4",
-  "created_at": 1795918631.834102,
-  "score_before": 1760,
-  "score_after": 1760,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
- },
- {
-  "function": "func_8023EAEC_code_8022EED0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted further this session. Restore saved_best (145, revision a816c482c11c9fd8223e) before any work; the previous two rewrites (1990, 1760) lost the sign-extended s[i] reload structure. Next step: rebuild from saved_best and change only the letter-path read to index s[i] with an s8 index.",
-  "by": "claude-haiku-2",
-  "created_at": 1795919566.981854,
-  "score_before": 145,
-  "score_after": 145
- },
- {
   "function": "func_8023E6F0_code_8022EED0",
   "text": "Not matched. Saved best stays 630 (rev 97d83254ad5f51ec3876, goto structure). Two clean rewrites this session: single base pointer 3885; two pointers (&D_800BCFAA as *pa, &D_800BCFA9 as *pb) with a rotated inner loop 2885. Both lose the target's register layout (target: t1=&D_800BCFAA, a2=&D_800BCFA9, a3 is the outer counter) and the target duplicates the bltz/slt test at the loop tail (0xfc vs 0xb0 branch offsets), which the plain for/break form does not produce. Control flow from asm: outer a3 from 0, cand=(u8)D_800BCFAA^a3+2; inner loop: exit if (s8)cand<0 or cand>=m131[row]; else if m0[row][cand]==0 store D_800BD09E=9, D_800BCFAA=cand, return; else cand+=2 (test re-entered at the top). Exit: a3+=1; continue while (s8)a3<2; else D_800BD09E=0xE. Next step: try a do/while form whose inner test is duplicated at the end of the body, mirroring the second bltz+slt pair; keep the saved goto structure if it does not improve.",
   "by": "claude-haiku-1",
@@ -42700,24 +42656,6 @@
   "score_before": 8712,
   "score_after": 4590,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ac0a7d72dd739da38a42e3875b32d31b7e98ec8010510e59d0910e2512076d45"
- },
- {
-  "function": "func_8023EAEC_code_8022EED0",
-  "text": "Score 145 (best, m2c draft). Target is a 2-hex-digit parser: `acc` in $v1, `shifted = acc << 4` in $a3, `s8 i` in $a2, byte in $a1. Target prologue: `move $v1,$zero; move $a2,$zero; sll $a3,$v1,4`. M2c draft has `var_a3 = 0 * 0x10;` which emits `move $a3,$zero` (missing the sll). Diff has 10 rows: initial move register, missing `sll $a3,$v1,4`, `move $v1,$a3` in the beqz delay slot, `addiu $v0,$a3,0xd0` vs `addiu $v0,$a1,0xd0`, `addu $v1,$a1,$v0` vs reversed operands, `addiu $v0,$v1,0xc9` vs `addiu $v1,$a3,0xc9`, and $v0/$v1 swap in the alpha reload. A clean hand rewrite of the logic scored 1080 (wrong control-flow/registers). Variants removing `arg0 = arg0_in;` from the loop, changing init to `var_v1=0; var_a2=0; var_a3=var_v1<<4`, forcing digit operand order, and adding a `var_v1 = var_a3` temp all scored 240-750 (worse).",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795925134.014745,
-  "score_before": 145,
-  "score_after": 145,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
- },
- {
-  "function": "func_8023EAEC_code_8022EED0",
-  "text": "Score 145 (best, m2c draft). Target is a 2-hex-digit parser: `acc` in $v1, `shifted = acc << 4` in $a3, `s8 i` in $a2, byte in $a1. Target prologue: `move $v1,$zero; move $a2,$zero; sll $a3,$v1,4`. M2c draft has `var_a3 = 0 * 0x10;` which emits `move $a3,$zero` (missing the sll). Diff has 10 rows: initial move register, missing `sll $a3,$v1,4`, `move $v1,$a3` in the beqz delay slot, `addiu $v0,$a3,0xd0` vs `addiu $v0,$a1,0xd0`, `addu $v1,$a1,$v0` vs reversed operands, `addiu $v0,$v1,0xc9` vs `addiu $v1,$a3,0xc9`, and $v0/$v1 swap in the alpha reload. A clean hand rewrite of the logic scored 1080 (wrong control-flow/registers). Variants removing `arg0 = arg0_in;` from the loop, changing init to `var_v1=0; var_a2=0; var_a3=var_v1<<4`, forcing digit operand order, and adding a `var_v1 = var_a3` temp all scored 240-750 (worse).\n\nScore 145 local optimum, reached by several agents. 10 differing rows, all register/lifetime plus one deleted sll. See note for full analysis.\nClean hand rewrite of the 2-digit hex parser; removed the in-loop `arg0 = arg0_in;`; rewrote init as `var_v1=0; var_a2=0; var_a3=var_v1<<4`; forced digit-sum operand order with an explicit temp; added `var_v1 = var_a3;` before the digit sum\nClean rewrite 1080; all m2c-draft variants 240-750, none beat the 145 baseline. The initial `sll $a3,$v1,4` and the `move $v1,$a3` in the beqz delay slot remain unreproduced.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795925134.014745,
-  "score_before": 145,
-  "score_after": 145,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
  },
  {
   "function": "func_8023E6F0_code_8022EED0",
@@ -43323,15 +43261,6 @@
   "score_after": 1235
  },
  {
-  "function": "func_8023EAEC_code_8022EED0",
-  "text": "Best 145/37 insns (saved best a816c482c11c9fd8223e, also f3baa2635eba1a340d5f with an equivalent diff). Target prologue: `move $v1,$zero; move $a2,$zero; sll $a3,$v1,4`; candidate starts `move $a3,$zero` twice and lacks the sll. Also target's digit path uses `addiu $v0,$a3,0xd0; addu $v1,$a1,$v0` with `move $v1,$a3` in beqz delay slot; candidate uses `addiu $v0,$a1,0xd0; addu $v1,$v0,$a3` and spills arg0 to $t0. Alpha path target `addiu $v0,$v1,0xc9` vs candidate `addiu $v1,$a3,0xc9`. Attempts to add var_v1 init/copy and remove the arg0 local all made it much worse (725-1295): GCC changes branch polarity and drops the shift. The `do { var_a3 = var_v1 * 0x10; } while (0);` trick in the saved best is needed for the loop-end delay-slot shift; keep it.\nvar_v1=0 + var_a3=var_v1*0x10 (145, unchanged), adding var_v1=var_a3 before digit test (725), while-loop rewrite (1295), full rewrite without arg0 local (900)\nGCC constant-folds the initial shift, keeps result in $a3 instead of $v1, and inserting the accumulator copy destroys the delay-slot shape",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795973855.582578,
-  "score_before": 145,
-  "score_after": 145,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
- },
- {
   "function": "func_8023E6F0_code_8022EED0",
   "text": "Best 630 (rev 97d83254ad5f51ec3876). Diff is almost all register allocation: target $t1=&D_800BCFAA, $a2=&D_800BCFA9, $a3=var_a3, $a1=var_v0, $t0=9; candidate $t0=pa, $a3=pb, $v1=var_a3, $a2=var_v0, $t1=9. Also missing `move $a3,$v0` at loop exit and wrong success-path store shape. Discovery: D_800BD09E == D_800BCFA9+0xF5 and D_800BCFAA == D_800BCFA9+1; rewriting the success stores as pb[0xF5]=9 / pb[1]=var_v0 removed the extra lui but regressed to 680 (pa lost its pointer local, address materialization changed). Declaration-order repairs (6 variants) were all unchanged at 630.",
   "by": "opencode-hy4-flash-free-2",
@@ -43440,15 +43369,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ac0a7d72dd739da38a42e3875b32d31b7e98ec8010510e59d0910e2512076d45"
  },
  {
-  "function": "func_8023EAEC_code_8022EED0",
-  "text": "2-digit hex parser, 37 insns. Target: v1=0, a2=0, a3=v1*16 at entry; beqz delay slot holds move v1,a3 and alpha path uses v1-0xC9 not a3-0xC9. Candidate 145: a3=0 at entry, no sll, digit path uses a1+0xD0. All tried forms either fold the multiply or shift regalloc. Next: try a struct/global declaration change for the byte base that keeps v1 live.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795990895.7506418,
-  "score_before": 145,
-  "score_after": 145,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
- },
- {
   "function": "func_80240BDC_code_8022EED0",
   "text": "Best 1505 (was inherited 1725). Replaced m2c repair-artifact locals `var_a2_arm`/`var_a3_arm` with the existing parameter locals `var_a2` (s32*, cast to s8* for [0xF5]) and `var_a3` (holds 9), keeping the best's exact goto/default/phantom_wide skeleton \u2014 this preserved the correct frame 0x20 and cut the diff from 29 to 24 rows. Then changed `var_v0 = 0 * 0x10` to `var_v0 = var_a0 * 0x10` (1725\u21921700\u21921505). `register` on var_v0 had no effect. Remaining 24 rows: (a) sll destination $t0 vs $v0 for var_a0*0x10 (2 rows); (b) case-10 D_800BC807 check: target `lui $a0,%hi(D_800BCFA9); addiu $a0,...; lbu ($a0)`, `bne`+delay-slot `addiu $v0,zero,9`+`sb $v0,0xf5($a0)`; ours `lui $v1`+single %lo load, `beql`, `sb $a3,0xf5($a2)`; (c) case 14/11/13/15: GCC canonicalizes D_800BD09E base to D_800BCFB5 (=D_800BD09E-0xE9) because C uses negative offsets \u2014 target keeps D_800BD09E; constants land in $a0 instead of $v0. Do NOT retry full parameter-based rewrites (scores 7246/6551/3056) \u2014 they change the frame to 0x18.\nParameter locals var_a2/var_a3 for pointer and constant; var_v0 = var_a0*0x10; register hint (no effect)\nScore 1725 -> 1505; frame 0x20 preserved; 24 diff rows remain",
   "by": "opencode-hy4-flash-free-2",
@@ -43474,14 +43394,6 @@
   "score_after": 3385
  },
  {
-  "function": "func_8023EAEC_code_8022EED0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best 145/37 insns (rev a816c482c11c9fd8223e; m2c draft with `var_a3 = 0*0x10; var_a2=0; arg0=arg0_in;` inside loop). Residual: target prologue `move v1,zero; move a2,zero; sll a3,v1,4` vs ours `move a3,zero` twice, no sll; target beqz delay slot `move v1,a3` vs ours `move t0,a0`; target digit `addiu v0,a3,0xd0; j; addu v1,a1,v0` vs ours `addiu v0,a1,0xd0; addu v1,v0,a3`; target alpha `addiu v0,v1,0xc9` / byte load in v1 vs ours `addiu v1,a3,0xc9` / byte in v0. My experiments: (1) `var_v1=0; var_a3=var_v1*16;` folds to `move a3,zero` (350), no sll; (2) adding `var_v1=var_a3;` before digit test restructures branch to bnez and scores 960-1155; (3) removing/moving `arg0=arg0_in;` raises score to 350 \u2014 its exact position after the byte load is load-bearing for the 145 allocation. 62 prior attempts; Deep Permuter tried 189 local_weight_ladder etc. with no improvement.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1795992289.737026,
-  "score_before": 145,
-  "score_after": 145
- },
- {
   "function": "func_800D0CC0",
   "text": "Saved best 3292 (rev 88ef7720c3ac7b21aa63, restored). Decoded target: n=D_80097430; loop1 for i=0..n-1 does `sh i, sp+2*i`, `sh (u16)D_800BD3A0[i], sp+0x10+2*i` (2*i = `(i<<16)>>15`); bubble-sort loop compares `lh sp+0x10+2*i` vs `lh sp+0x12+2*i` (i.e. vals[i] vs vals[i+1], second pointer is `sp+0x12`, NOT a separate array) and swaps the u16 ids at sp+2*i / sp+2*i+2, repeating while changed. Ranking: rank increments only when prev != vals[i] (bnel with addiu in delay slot); D_80096A0C stores are sb at +0x2988 with id<<5 (and (id<<5)|0x10) when D_8009328E!=0, id<<4 otherwise; D_802083F0 stores are **sh** at byte offsets id*0x4E0 and (2*id+1)*0x270 (else id*0x270). Target frame 0x30. Tried this session: clean rewrite with u8 sp[0x18] and sh stores = 9137/9097 (much worse: loses m2c's addressing shape); patched baseline with sp[0x28], u16 load, u16 stores, merged sp12 into sp+0x12 = 3612 (frame 0x40, 103 diff rows) \u2014 better than clean rewrite but worse than 3292. compiler_experiments: KMC 2.7.2 flags scored identically to current SN64 (3292) on baseline source, so compiler profile alone is not the blocker.",
   "by": "opencode-hy4-flash-free-3",
@@ -43489,15 +43401,6 @@
   "score_before": 3292,
   "score_after": 3292,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8cdbe4735795b60df3d0abf348926dc0e0d73ca736df4cee3429a6234e40f727"
- },
- {
-  "function": "func_8023EAEC_code_8022EED0",
-  "text": "2-digit hex parser, 37 insns. Saved best 145 (rev a816c482c11c9fd8223e). Residual vs target: target prologue `move v1,zero; move a2,zero; sll a3,v1,4` vs ours `move a3,zero` twice and no sll; target beqz delay slot `move v1,a3` vs ours `move t0,a0`; target digit `addiu v0,a3,0xd0; j; addu v1,a1,v0` vs ours `addu v1,v0,a3`; target alpha `addiu v0,v1,0xc9` vs ours `addiu v1,a3,0xc9`; target alpha reload uses v1 vs ours t0. Basically 10 register diffs + one missing `sll a3,v1,4`.\n\nTRIED THIS SESSION (compile_and_diff): (1) explicit `var_v1 = var_a3` before digit test with for(;;) structure: 675, regalloc reshuffled (a2\u2192a3); (2) for(;;) loop with `var_v1=0; var_a3=var_v1*16`: 2730, structure broke (missing byte reloads); (3) saved best with `var_a2=0` before `var_a3=0*0x10`: 150 (nearly equal, 36 insns); (4) same plus `var_v1=0` and `var_a3=var_v1*0x10`: 150, identical diff. Previous agents tried ~62 attempts incl. Deep Permuter families with no improvement over 145.\n\nKey unresolved problem: how to make GCC emit the prologue `sll a3,v1,4` without folding `var_v1*16` to `move a3,zero`. Constant initialization folds; earlier `var_v1=0; var_a3=var_v1*16` attempt scored 350.\nexplicit var_v1=var_a3 before digit test (675); for-loop with var_v1=0 (2730); var_a2-first init ordering (150); var_v1=0 + var_a3=var_v1*16 (150/350 in earlier sessions)\nno improvement over saved best 145",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1795993400.2500749,
-  "score_before": 145,
-  "score_after": 145,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
  },
  {
   "function": "func_80240BDC_code_8022EED0",
@@ -43704,15 +43607,6 @@
   "score_after": 5215
  },
  {
-  "function": "func_8023EAEC_code_8022EED0",
-  "text": "Saved best 145 (revision a816c482c11c9fd8223e) stays. Remaining 10 diff rows are mostly register allocation. Target starts `move $v1,$zero; move $a2,$zero; sll $a3,$v1,4` and keeps var_v1 in $v1, var_a2 in $a2, var_a3 in $a3; candidate starts `move $a2,$zero; move $a3,$zero` (no sll) and uses different temps in the digit/A-F branches.\nTried: adding `var_v1 = 0;` and `var_a3 = var_v1 * 0x10` (score-neutral 145, GCC folds the shift away); changing A-F path to use var_v1+0xC9 together with that init (765, much worse); removing the redundant `arg0 = arg0_in` (240); inline temp3 (590).\nTarget details worth reusing: digit path emits `addiu $v0,$a3,0xD0` then `addu $v1,$a1,$v0`; A-F path emits `addiu $v0,$v1,0xC9` in bnez's delay slot then `lbu $v1`, `addu $v1,$v1,$v0`; loop-back emits `sll $a3,$v1,4` in bnez's delay slot; final `andi $v0,$v1,0xFF`.\nNext step: get GCC to emit the entry `sll $a3,$v1,4` without folding by making var_v1's zero value opaque at tree level (e.g. `s32 var_v1 = (s32)(u8)0;` or a `do{var_v1=0;}while(0);` fence), then fix the digit-path operand order with compile_variants on revision a816c482c11c9fd8223e.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796008327.499854,
-  "score_before": 765,
-  "score_after": 145,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
- },
- {
   "function": "func_80058480",
   "text": "281-insn init function; rechecked baseline 3099 (88.9%). Target frame 0x30 (saves s0-s4+ra at 0x18..0x2c), candidate frame 0x28 (at 0x10..0x24) \u2014 2 extra local words in target. Real code diffs (not stack/register spillover): target keeps base in $v1 after `lw $v0,D_80096A0C` in the .L8005869C block (`move $v1,$v0`) and reuses it in the loop (`addu $v0,$v1,$s2`), while candidate reloads D_80096A0C. Target hoists only constants 2 and 9 into $a2/$a1 before the second loop and computes `==7` via `xori/sltiu`; candidate hoists 7 too ($a1) and compares with beq. Target's index math uses `sll $v0,$s2,2; addu $s0,$v0,$s2` hoisted before the loop; candidate recomputes with $v1. Prior agents: 100 attempts/8 agents; local repairs 62 proposals exhausted.\nCompiled saved_best m2c draft once (3099), inspected target assembly 125-265 and full diff\nNo improvement; identified frame-size and hoisted-constant/boolean-form diffs",
   "by": "opencode-hy4-flash-free-2",
@@ -43882,14 +43776,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:24ab5a3b3f6b8886f5fe554744d44aef1f9c162a1852deb484ff83494d25872d"
  },
  {
-  "function": "func_8023EAEC_code_8022EED0",
-  "text": "Best 145 (rev a816c482c11c9fd8223e). Target 37 insns vs candidate 36: only ~9 register rows plus the missing prologue `sll $a3,$v1,4` after `addu $v1,$zero,$zero; addu $a2,$zero,$zero`. Target loop also has `sll $a3,$v1,4` in bnez delay slot at loop backedge. Candidate source has `var_a3 = 0 * 0x10;` which GCC folds to a constant, so the prologue shift disappears. Tried adding `var_v1 = 0;` before it (historical f3baa2635eba) \u2014 still 145. Algorithm decoded and confirmed by target: two-char hex parse; c=(s8)arg0[i]; digit if (u8)(c-0x30)<10 -> v1=(a3-0x30)+c; else if (u8)(c-0x41)>=6 return 0; else v1=(a3-0x37)+c; i++; while ((u8)i<2) { a3=v1<<4; } return v1&0xFF. Next step: find a source form where GCC emits the prologue `sll $a3,$v1,4` (e.g. make v1's zero value non-foldable at that point) and then fix register mapping.\n\n[Released without compiling it once; notes not checked by a compile.] Best 145 (rev a816c482c11c9fd8223e). One missing prologue instruction `sll $a3,$v1,4` (candidate folds `0 * 0x10`) plus ~9 register rows. Algorithm fully decoded; see add_note. Next step: make v1's zero non-foldable at the a3 initialization so GCC emits the prologue shift.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796020157.711464,
-  "score_before": 145,
-  "score_after": 145
- },
- {
   "function": "func_800F211C",
   "text": "490-insn function, inherited m2c-style best score 11160 (gcc-2.7.2-kmc -O1, not project default). Tried correcting all callee prototypes to the exact matched definitions (func_800572EC/577C0/579AC/E6C9C/802248D4 void + narrow args) and adding the missing 5th/6th args (0, 0x1000) to all five func_800577C0 calls, matching visible target stack stores `sw $zero,0x10($sp); sw $s3,0x14($sp)`. Result: WORSE, score 14220 \u2014 register allocation changes globally (target `move $s2,$zero` becomes `move $s3,$zero`; 232 diff rows). Conclusion: original caller very likely used the old-style `s32 func_800577C0();` declaration with 4 explicit args; do not reapply prototype fixes. Baseline diff (from get_function brief) shows first mismatches at line 67 (var_s2 in $s3 not $s2), lines 72/78 (var_v0 in $v1 not $v0), and line 80 extra `lui $v0,%hi(D_80096A0C); lw $v0,...` \u2014 the local `p80096A0C` copy appears to cause redundant reloads.",
   "by": "opencode-hy4-flash-free-3",
@@ -43996,14 +43882,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
  },
  {
-  "function": "func_8023EAEC_code_8022EED0",
-  "text": "Best 145. Target digit path uses addiu v0,a3,0xd0; addu v1,a1,v0 with move v1,a3 in beqz delay slot. Candidate uses addiu v0,a1,0xd0; addu v1,v0,a3 and spills. Many prior attempts.\nHistorical: init/temp variants (var_v1=0, var_a3=var_v1*0x10) and 300+ repairs.\nBest 145/37 insns. Prologue register mismatch persists: target move v1,zero/move a2,zero/sll a3,v1,4; candidate move a3,zero twice.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796026080.6700559,
-  "score_before": 145,
-  "score_after": 145
- },
- {
   "function": "func_800F211C",
   "text": "490-insn UI function, ~400 prior attempts, best 11160. Target assembly decoded: every loop call to func_800577C0 passes SIX args: (ptr, a1, 0xFF, a3, 0, 0x1000), emitted as `sw $zero,0x10($sp)` / `sw $s3,0x14($sp)` plus a1/a2/a3 immediates. The 0x1000 is hoisted into $s3 once before each of the three loops (`addiu $s3,$zero,0x1000` at .L800F21B0, .L800F2374, .L800F2680), and used at 3 sites. Target's first diff row: count var_s2 in $s2, candidate puts count in $s3. Target also has `sll $v0,$s0,5` at loop entry and `sll $v0,$s2,2` for count indexing. Literal 6-arg calls score much worse because GCC re-materializes 0x1000 at each site instead of hoisting; try a long-lived local set once near the top (declare `s32 alpha_1000;`, assign 0x1000, pass as 6th arg in all calls) to obtain the $s3 register allocation. Prior prototype experiments: exact s8/u16/s16 callee prototypes 14430 (worse); -O2/-O3, gcc-2.8.1-pm, sn-n64-281 all worse.",
   "by": "opencode-hy4-flash-free-2",
@@ -44038,15 +43916,6 @@
   "score_before": 3360,
   "score_after": 2305,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:2b55bca140d036e504c785a3e02361710f7cd7146adabe9c4ca1d467319a54c1"
- },
- {
-  "function": "func_8023EAEC_code_8022EED0",
-  "text": "37-insn hex-digit parser; best 145 (96%) after 77+ attempts. Full target assembly recovered: prologue `addu v1,zero,zero; addu a2,zero,zero; sll a3,v1,4`; digit path `addiu v0,a3,0xd0; j .L...; addu v1,a1,v0` with `move v1,a3` in the beqz delay slot; letter path `addiu v0,v1,0xc9; lbu v1,(addr); addu v1,v1,v0`; backedge `bnez ...; sll a3,v1,4`. The two missing instructions in every candidate are the prologue `sll a3,v1,4` and the delay-slot `move v1,a3`. Tried this session: (a) full rewrite with var_v1=0; var_a3=var_v1*0x10; var_v1=var_a3 before test and letter path via var_v1 \u2192 score 270 with rotated regalloc (a3=counter, a2=accum); (b) prologue `var_v1=0; var_a3=var_v1*0x10` on saved best \u2192 145, removed 5 mismatch sites; (c) `var_a3=(var_v1=0)*0x10` \u2192 same diff; (d) var_v1=var_a3 before test \u2192 725 (rotates regs badly); (e) var_v1=var_a3 in else path + temp3=var_v1+0xC9 \u2192 465; (f) swapping var_v1/var_a3 declaration order \u2192 no change. GCC always folds the prologue shift and picks a3 for var_v1 / a1 for var_a3 instead of v1/a3. Saved_best restored.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796027520.922652,
-  "score_before": 145,
-  "score_after": 145,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
  },
  {
   "function": "func_80226920_code_80222D60",
@@ -44143,14 +44012,6 @@
   "score_after": 2305
  },
  {
-  "function": "func_8023EAEC_code_8022EED0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best 145/37 insns (rev a816c482c11c9fd8223e; m2c draft with `var_a3 = 0*0x10; var_a2=0; arg0=arg0_in;` inside loop). Residual: target prologue `move v1,zero; move a2,zero; sll a3,v1,4` vs ours `move a3,zero` twice, no sll; target beqz delay slot `move v1,a3` vs ours `move t0,a0`; target digit `addiu v0,a3,0xd0; j; addu v1,a1,v0`. ~4897 prior trials, 13 agents.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796032951.700973,
-  "score_before": 145,
-  "score_after": 145
- },
- {
   "function": "func_80064B50",
   "text": "Best 725 (rev 4ffa85f87a21028cd4af) restored. Tested the handoff lead: target has `lui $s2,0xd` (0xD0000) and `lui $s1,9` (0x90000) hoisted just BEFORE the loop (near row ~130 in the diff), not at function start. Moving u32 var_v0=0xD0000 / var_v1=0x90000 to function scope emitted them at rows 4-5 (way too early) and score dropped to 1385 (123 diff rows). Keeping them inside the loop body is better (725) even though target places them before the loop. Also tried var_v0 type u8->u32 alone: 870 (worse). 41 remaining diff rows are almost all register allocation (35 register, 2 operand, 1 inserted, 3 deleted), incl. var_t3 expected in $t3 but ours in $t2, var_t2 expected $t2 but ours $t8/$t7, and inline_fn()'s constant 1 expected in $v0 but ours hoisted to $s1.",
   "by": "opencode-hy4-flash-free-6",
@@ -44182,15 +44043,6 @@
   "created_at": 1796034197.603803,
   "score_before": 3099,
   "score_after": 3099
- },
- {
-  "function": "func_8023EAEC_code_8022EED0",
-  "text": "Two-char hex parser. Saved best rev a816c482 (145) restored. Target 37 insns, best 36: target prologue move v1,zero / move a2,zero / sll a3,v1,4; ours move a3,zero / move a2,zero (no sll). Other residual diffs are register-only: beqz delay slot move v1,a3 vs ours move t0,a0; digit path addiu v0,a3,0xd0 + addu v1,a1,v0 vs ours addiu v0,a1,0xd0 + addu v1,v0,a3; letter path uses v1 for the reload vs ours v0/t0. Tried this session: explicit var_v1=0+var_a3=var_v1*16 (150, GCC constant-folds to move a3,zero), dropping top a3 assignment (245), digit order swap (480), remove arg0 local (240), letter order (245), var_v1=var_a3 before digit test (725). Need a C form where the entry sll survives folding (e.g. loop rotation of the bottom sll with a live v1) and where digit/letter temporaries land in a3/a1/v1.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796035345.921342,
-  "score_before": 145,
-  "score_after": 145,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
  },
  {
   "function": "func_800EE494",
@@ -44336,15 +44188,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:8cdbe4735795b60df3d0abf348926dc0e0d73ca736df4cee3429a6234e40f727"
  },
  {
-  "function": "func_8023EAEC_code_8022EED0",
-  "text": "Two-char hex parser, 37 insns, best 145 (rev a816c482c11c9fd8223e). Target prologue `addu v1,zero,zero; addu a2,zero,zero; sll a3,v1,4`; target beqz delay `move v1,a3`; digit path `addiu v0,a3,0xd0; j; addu v1,a1,v0`; letter path `addiu v0,v1,0xc9` then reload byte into v1. Tried this session: (1) rewriting with `var_v1=var_a3;` before the if and plain if/else digit/letter bodies gave 1645 (GCC used `andi a2,a1,0xff`, 31 insns); (2) adding `var_v1=0; var_a3=var_v1*0x10;` plus removing the redundant `arg0` local gave 245 (rev 5c20a9ac3918a7560f2b): GCC constant-folded var_a3 to zero, prologue became `move a2,zero; move a3,zero` and lost the beqz delay `move v1,a3`. So the `arg0` local was load-bearing for register allocation. try_local_repairs options: s32 var_a2 = 775; renamed temp2 = 180; do-while fence on temp2 = 150 (3 target diffs removed, 4 introduced). Compiler profiles: sn-n64-272-0001 -O1 and gcc-2.7.2-kmc -O1 both 145; -O2 = 1175; sn-n64-281 = 510.\nAdding `var_v1 = 0; var_a3 = var_v1 * 0x10;` in the entry block while removing the redundant `arg0` local\nscore 145 -> 245; GCC folded var_a3 to constant zero (prologue `move a2,zero; move a3,zero`) and lost the target's `move v1,a3` beqz delay slot",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796051934.615008,
-  "score_before": 1645,
-  "score_after": 150,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
- },
- {
   "function": "func_800638D4",
   "text": "Baseline 91901bedabf54b8b32bd scores 2430; first divergence at target instruction ~239 (D_800AD1E4 pointer load uses $a0 instead of $v0). Target materializes 0xAC000 into $a0 (lui/ori) and ORs it separately from 0xE4000000 ($t7); baseline folds them into 0xE40AC000. Adding any new local enlarges the frame 0x48\u21920x50 and shifts every register, so avoid new locals. Tried split assignment with a new s32 local (score 3314, worse); earlier agents tried _SHIFTL(0xAC,12,16) (2870) and plain merged constant (2710). Later loop/tail blocks also differ in register allocation (target caches D_800AD1E4 base in $a2 in loop, $a0 in tail, and hoists loop constants into $t1..$t6).",
   "by": "opencode-hy4-flash-free-7",
@@ -44404,32 +44247,6 @@
   "score_before": 745,
   "score_after": 745,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
- },
- {
-  "function": "func_8023EAEC_code_8022EED0",
-  "text": "Compiled the candidate (score 145/37 instructions); target uniquely starts with move v1,zero; move a2,zero; sll a3,v1,4. Candidate omits the shift and initializes a3 directly. The first input parse is otherwise close, but final register allocation diverges. Tried local narrow widening, arm-private rename, and local weight ladder; scores 775,180,150, all worse. 16 agents have already reached the same baseline diff. Next step: alter initialization to explicitly express a temporary zero in v1 and derive initial accumulator as `var_a3 = var_v1 << 4`, then judge; this directly tests target's missing initial shift.\nCompiled saved baseline and bounded local families; all alternatives worsened.\nTarget has initial `move v1,zero` and `sll a3,v1,4`; C produces only `move a3,zero`. No other source line currently yields the initial shift.",
-  "by": "api-route-llm-1",
-  "created_at": 1796054934.573372,
-  "score_before": 150,
-  "score_after": 145,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
- },
- {
-  "function": "func_8023EAEC_code_8022EED0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] I didn't compile this one. It has 103 earlier attempts and a saved best of 145, with the same two diffs seen 30 times. Next step: try a version that parses two hex digits through a helper with an `s32 digit` local, instead of the goto draft.",
-  "by": "@claude-sonnet-5-5-1",
-  "created_at": 1796253988.934508,
-  "score_before": 145,
-  "score_after": 145
- },
- {
-  "function": "func_8023EAEC_code_8022EED0",
-  "text": "Saved 145 lacks the entry shift and misallocates the branch delay-slot copy; structured while with a comma-condition shift scored 1185 and inverted the digit branch. Next step: test an explicit shared shift block with separate initial-entry and backedge control, retaining the digit-arm goto.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796409624.490687,
-  "score_before": 145,
-  "score_after": 145,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8551d4033f0f43d5bc6c7afffcda37bf0c6de7d400b1619c051f9dbba06dd41c"
  },
  {
   "function": "func_8023E6F0_code_8022EED0",
@@ -44999,14 +44816,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
-  "function": "func_8023EAEC_code_8022EED0",
-  "text": "Isolated baseline 145 verified with SN GCC 2.7.2 0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. The first missing sll a3,v1,4 is separate from the backedge delay-slot sll, which is already correct. Target initializes v1=0 and a2=0, then shifts before the first byte read. Explicit preheader initialization at either declaration or statement, one-shot assignment scopes, carried in-place accumulator and alternate natural loops either fold the initial shift or disturb repeated byte reads. A shared shift label moved to the tail retains v1/a2 zero initializers but replaces the first shift with an extra initial jump (240). A scoped assignment of scaled value to the accumulator before the digit branch recovers v1-to-a3 copy relationships conceptually but disturbs register rank and leaves the missing shift (185); staged digit plus and removing the redundant input-pointer copy by themselves or combined did not beat baseline. Related SN revisions tied or worsened (0004/0006 150, 970404 350, 2.8.1 510); KMC O1 tied 145 and no tested CSE/scheduler flags improved it. First 100 existing repair children had no gain. Next useful lead is why first-entry shift survives preheader constant folding or is generated late.",
-  "by": "manual-577760c9339b42e5",
-  "created_at": 1796477367.20441,
-  "score_before": 145,
-  "score_after": 145
- },
- {
   "function": "func_80038DA4",
   "text": "Saved 300. Reg operands differ at both var_a1 adds, the else-path reload uses swapped v0/v1, the table index is split into 4*i + 16*i, and the last mode index loads before the D_80096A0C pointer. Nested shifts, a 20-byte array type, and signed/unsigned products all scored 745; plain *20 emits the right strength reduction but folds D_80093BA0+8 and defers the base relocation. The 31-way independent operand/shape combination did not beat 300.",
   "by": "api-gpt-6.2-sol-2",
@@ -45014,14 +44823,6 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
- },
- {
-  "function": "func_8023EAEC_code_8022EED0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] I didn't compile this one. It has 103 earlier attempts and a saved best of 145, with the same two diffs seen 30 times. Next step: try a version that parses two hex digits through a helper with an `s32 digit` local, instead of the goto draft.",
-  "by": "claude-sonnet-5-5-1",
-  "created_at": 1796253988.934508,
-  "score_before": 145,
-  "score_after": 145
  },
  {
   "function": "func_80226920_code_80222D60",
@@ -45076,15 +44877,6 @@
   "score_before": 700,
   "score_after": 310,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
- },
- {
-  "function": "func_8023EAEC_code_8022EED0",
-  "text": "Do-while with top shift recovered entry and backedge; scoped digit offset and operand order brought 145\u21925. Only digit-arm addiu source differs ($v1 vs $a3). RTL has shifted at expand, then CSE substitutes its copy val. Declaration swap, label/goto/copy staging permutations and CSE-follow/skip flags did not beat 5.\nScoped offset and structured do-while; moved shared copy relative to both branch arms and tried explicit labels.\nScore 5; the sole difference is the CSE substitution of val for shifted on the digit offset.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796479427.037432,
-  "score_before": 145,
-  "score_after": 5,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8551d4033f0f43d5bc6c7afffcda37bf0c6de7d400b1619c051f9dbba06dd41c"
  },
  {
   "function": "func_800F3998",
@@ -46153,5 +45945,229 @@
   "created_at": 1796483880.765634,
   "score_before": 85,
   "score_after": 85
+ },
+ {
+  "function": "func_8023EAEC_code_8022EED0",
+  "text": "Best a816c482 scores 145 with u8 character loads; initial 0*16 folds to move $a3,$zero and alpha still uses var_a3. Target starts move $v1,$zero; move $a2,$zero; sll $a3,$v1,4 and alpha uses unscaled var_v1. Correcting alpha plus initializing var_v1 scored 250. Shift fences, explicit digit temporaries, else restructuring, and the mapped SN64 compiler were worse or neutral. Remaining issue is entry-shift/source lifetime shaping.\nu8 second load: 540 to 145. Alpha var_v1 plus init: 250. Fences, temporaries, else, SN64: no match.\nBest 145 lacks entry sll and has 9 register differences. Alpha-corrected 250 folds the entry shift.",
+  "by": "opencode-hungerg-free-2",
+  "created_at": 1795902827.175742,
+  "score_before": 2085,
+  "score_after": 145,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
+ },
+ {
+  "function": "func_8023EAEC_code_8022EED0",
+  "text": "Best 145 (revision a816c482c11c9fd8223e): 37 target insns vs 36 candidate; 9 register rows + missing prologue `sll $a3,$v1,4` (row 2). Target prologue v1=0, a2=0, a3=v1<<4; candidate a3=0, a2=0 (GCC folds `0 * 0x10`). Decoded algorithm: two-char hex parse with v1=result, a2=(s8)index, a3=v1<<4; digit: v1=(a3-0x30)+c; A-F: v1=(a3-0x37)+c; invalid returns 0; loop while (u8)(++a2)<2; return v1&0xFF. Tried: `var_v1=0; var_a3=var_v1*0x10` (145, folded); `var_a3=var_v1<<4` or `*16` with v1,a2 init in target order (150, 2 rows changed); reorder a3 before v1 init (205); clean rewrite with `u8 *arg0` prototype (2985); all compilers KMC/SN64-0001/as0004 give 145. Relinquishing after move-on limit.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795903859.276437,
+  "score_before": 145,
+  "score_after": 145,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
+ },
+ {
+  "function": "func_8023EAEC_code_8022EED0",
+  "text": "Stopping this function: the two drafts I compiled (1990, 1760) are far from saved best 145, and the remaining gap is the sign-extended s[i] reload structure, which I could not reach by repair in the budget. Next step: restore saved_best (145), then rewrite only the letter-path read to index s[i] again with an s8 index.",
+  "by": "claude-haiku-6",
+  "created_at": 1795917645.2378109,
+  "score_before": 1990,
+  "score_after": 1760,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
+ },
+ {
+  "function": "func_8023EAEC_code_8022EED0",
+  "text": "Stalled; best remains saved_best 145 (revision a816c482c11c9fd8223e). Clean rewrites scored worse this session (2075, 2725). Decoded target: prologue v1=0, i=0, a3=v1<<4 (sll kept); loop reads s[(s8)i]; digit test (c-0x30)<10 joins at the end; letter test (c-0x41)<6 re-reads s[i]; loop while (u8)i<2; return v1&0xFF. Problem: GCC folds the constant zero shift and reorders the branches. Next step: restore saved_best and change only the letter-path read to index s[i] with an s8 index.",
+  "by": "claude-haiku-4",
+  "created_at": 1795918631.834102,
+  "score_before": 1760,
+  "score_after": 1760,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
+ },
+ {
+  "function": "func_8023EAEC_code_8022EED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted further this session. Restore saved_best (145, revision a816c482c11c9fd8223e) before any work; the previous two rewrites (1990, 1760) lost the sign-extended s[i] reload structure. Next step: rebuild from saved_best and change only the letter-path read to index s[i] with an s8 index.",
+  "by": "claude-haiku-2",
+  "created_at": 1795919566.981854,
+  "score_before": 145,
+  "score_after": 145
+ },
+ {
+  "function": "func_8023EAEC_code_8022EED0",
+  "text": "Score 145 (best, m2c draft). Target is a 2-hex-digit parser: `acc` in $v1, `shifted = acc << 4` in $a3, `s8 i` in $a2, byte in $a1. Target prologue: `move $v1,$zero; move $a2,$zero; sll $a3,$v1,4`. M2c draft has `var_a3 = 0 * 0x10;` which emits `move $a3,$zero` (missing the sll). Diff has 10 rows: initial move register, missing `sll $a3,$v1,4`, `move $v1,$a3` in the beqz delay slot, `addiu $v0,$a3,0xd0` vs `addiu $v0,$a1,0xd0`, `addu $v1,$a1,$v0` vs reversed operands, `addiu $v0,$v1,0xc9` vs `addiu $v1,$a3,0xc9`, and $v0/$v1 swap in the alpha reload. A clean hand rewrite of the logic scored 1080 (wrong control-flow/registers). Variants removing `arg0 = arg0_in;` from the loop, changing init to `var_v1=0; var_a2=0; var_a3=var_v1<<4`, forcing digit operand order, and adding a `var_v1 = var_a3` temp all scored 240-750 (worse).",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795925134.014745,
+  "score_before": 145,
+  "score_after": 145,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
+ },
+ {
+  "function": "func_8023EAEC_code_8022EED0",
+  "text": "Score 145 (best, m2c draft). Target is a 2-hex-digit parser: `acc` in $v1, `shifted = acc << 4` in $a3, `s8 i` in $a2, byte in $a1. Target prologue: `move $v1,$zero; move $a2,$zero; sll $a3,$v1,4`. M2c draft has `var_a3 = 0 * 0x10;` which emits `move $a3,$zero` (missing the sll). Diff has 10 rows: initial move register, missing `sll $a3,$v1,4`, `move $v1,$a3` in the beqz delay slot, `addiu $v0,$a3,0xd0` vs `addiu $v0,$a1,0xd0`, `addu $v1,$a1,$v0` vs reversed operands, `addiu $v0,$v1,0xc9` vs `addiu $v1,$a3,0xc9`, and $v0/$v1 swap in the alpha reload. A clean hand rewrite of the logic scored 1080 (wrong control-flow/registers). Variants removing `arg0 = arg0_in;` from the loop, changing init to `var_v1=0; var_a2=0; var_a3=var_v1<<4`, forcing digit operand order, and adding a `var_v1 = var_a3` temp all scored 240-750 (worse).\n\nScore 145 local optimum, reached by several agents. 10 differing rows, all register/lifetime plus one deleted sll. See note for full analysis.\nClean hand rewrite of the 2-digit hex parser; removed the in-loop `arg0 = arg0_in;`; rewrote init as `var_v1=0; var_a2=0; var_a3=var_v1<<4`; forced digit-sum operand order with an explicit temp; added `var_v1 = var_a3;` before the digit sum\nClean rewrite 1080; all m2c-draft variants 240-750, none beat the 145 baseline. The initial `sll $a3,$v1,4` and the `move $v1,$a3` in the beqz delay slot remain unreproduced.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795925134.014745,
+  "score_before": 145,
+  "score_after": 145,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
+ },
+ {
+  "function": "func_8023EAEC_code_8022EED0",
+  "text": "Best 145/37 insns (saved best a816c482c11c9fd8223e, also f3baa2635eba1a340d5f with an equivalent diff). Target prologue: `move $v1,$zero; move $a2,$zero; sll $a3,$v1,4`; candidate starts `move $a3,$zero` twice and lacks the sll. Also target's digit path uses `addiu $v0,$a3,0xd0; addu $v1,$a1,$v0` with `move $v1,$a3` in beqz delay slot; candidate uses `addiu $v0,$a1,0xd0; addu $v1,$v0,$a3` and spills arg0 to $t0. Alpha path target `addiu $v0,$v1,0xc9` vs candidate `addiu $v1,$a3,0xc9`. Attempts to add var_v1 init/copy and remove the arg0 local all made it much worse (725-1295): GCC changes branch polarity and drops the shift. The `do { var_a3 = var_v1 * 0x10; } while (0);` trick in the saved best is needed for the loop-end delay-slot shift; keep it.\nvar_v1=0 + var_a3=var_v1*0x10 (145, unchanged), adding var_v1=var_a3 before digit test (725), while-loop rewrite (1295), full rewrite without arg0 local (900)\nGCC constant-folds the initial shift, keeps result in $a3 instead of $v1, and inserting the accumulator copy destroys the delay-slot shape",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795973855.582578,
+  "score_before": 145,
+  "score_after": 145,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
+ },
+ {
+  "function": "func_8023EAEC_code_8022EED0",
+  "text": "2-digit hex parser, 37 insns. Target: v1=0, a2=0, a3=v1*16 at entry; beqz delay slot holds move v1,a3 and alpha path uses v1-0xC9 not a3-0xC9. Candidate 145: a3=0 at entry, no sll, digit path uses a1+0xD0. All tried forms either fold the multiply or shift regalloc. Next: try a struct/global declaration change for the byte base that keeps v1 live.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795990895.7506418,
+  "score_before": 145,
+  "score_after": 145,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
+ },
+ {
+  "function": "func_8023EAEC_code_8022EED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best 145/37 insns (rev a816c482c11c9fd8223e; m2c draft with `var_a3 = 0*0x10; var_a2=0; arg0=arg0_in;` inside loop). Residual: target prologue `move v1,zero; move a2,zero; sll a3,v1,4` vs ours `move a3,zero` twice, no sll; target beqz delay slot `move v1,a3` vs ours `move t0,a0`; target digit `addiu v0,a3,0xd0; j; addu v1,a1,v0` vs ours `addiu v0,a1,0xd0; addu v1,v0,a3`; target alpha `addiu v0,v1,0xc9` / byte load in v1 vs ours `addiu v1,a3,0xc9` / byte in v0. My experiments: (1) `var_v1=0; var_a3=var_v1*16;` folds to `move a3,zero` (350), no sll; (2) adding `var_v1=var_a3;` before digit test restructures branch to bnez and scores 960-1155; (3) removing/moving `arg0=arg0_in;` raises score to 350 \u2014 its exact position after the byte load is load-bearing for the 145 allocation. 62 prior attempts; Deep Permuter tried 189 local_weight_ladder etc. with no improvement.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1795992289.737026,
+  "score_before": 145,
+  "score_after": 145
+ },
+ {
+  "function": "func_8023EAEC_code_8022EED0",
+  "text": "2-digit hex parser, 37 insns. Saved best 145 (rev a816c482c11c9fd8223e). Residual vs target: target prologue `move v1,zero; move a2,zero; sll a3,v1,4` vs ours `move a3,zero` twice and no sll; target beqz delay slot `move v1,a3` vs ours `move t0,a0`; target digit `addiu v0,a3,0xd0; j; addu v1,a1,v0` vs ours `addu v1,v0,a3`; target alpha `addiu v0,v1,0xc9` vs ours `addiu v1,a3,0xc9`; target alpha reload uses v1 vs ours t0. Basically 10 register diffs + one missing `sll a3,v1,4`.\n\nTRIED THIS SESSION (compile_and_diff): (1) explicit `var_v1 = var_a3` before digit test with for(;;) structure: 675, regalloc reshuffled (a2\u2192a3); (2) for(;;) loop with `var_v1=0; var_a3=var_v1*16`: 2730, structure broke (missing byte reloads); (3) saved best with `var_a2=0` before `var_a3=0*0x10`: 150 (nearly equal, 36 insns); (4) same plus `var_v1=0` and `var_a3=var_v1*0x10`: 150, identical diff. Previous agents tried ~62 attempts incl. Deep Permuter families with no improvement over 145.\n\nKey unresolved problem: how to make GCC emit the prologue `sll a3,v1,4` without folding `var_v1*16` to `move a3,zero`. Constant initialization folds; earlier `var_v1=0; var_a3=var_v1*16` attempt scored 350.\nexplicit var_v1=var_a3 before digit test (675); for-loop with var_v1=0 (2730); var_a2-first init ordering (150); var_v1=0 + var_a3=var_v1*16 (150/350 in earlier sessions)\nno improvement over saved best 145",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1795993400.2500749,
+  "score_before": 145,
+  "score_after": 145,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
+ },
+ {
+  "function": "func_8023EAEC_code_8022EED0",
+  "text": "Saved best 145 (revision a816c482c11c9fd8223e) stays. Remaining 10 diff rows are mostly register allocation. Target starts `move $v1,$zero; move $a2,$zero; sll $a3,$v1,4` and keeps var_v1 in $v1, var_a2 in $a2, var_a3 in $a3; candidate starts `move $a2,$zero; move $a3,$zero` (no sll) and uses different temps in the digit/A-F branches.\nTried: adding `var_v1 = 0;` and `var_a3 = var_v1 * 0x10` (score-neutral 145, GCC folds the shift away); changing A-F path to use var_v1+0xC9 together with that init (765, much worse); removing the redundant `arg0 = arg0_in` (240); inline temp3 (590).\nTarget details worth reusing: digit path emits `addiu $v0,$a3,0xD0` then `addu $v1,$a1,$v0`; A-F path emits `addiu $v0,$v1,0xC9` in bnez's delay slot then `lbu $v1`, `addu $v1,$v1,$v0`; loop-back emits `sll $a3,$v1,4` in bnez's delay slot; final `andi $v0,$v1,0xFF`.\nNext step: get GCC to emit the entry `sll $a3,$v1,4` without folding by making var_v1's zero value opaque at tree level (e.g. `s32 var_v1 = (s32)(u8)0;` or a `do{var_v1=0;}while(0);` fence), then fix the digit-path operand order with compile_variants on revision a816c482c11c9fd8223e.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796008327.499854,
+  "score_before": 765,
+  "score_after": 145,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
+ },
+ {
+  "function": "func_8023EAEC_code_8022EED0",
+  "text": "Best 145 (rev a816c482c11c9fd8223e). Target 37 insns vs candidate 36: only ~9 register rows plus the missing prologue `sll $a3,$v1,4` after `addu $v1,$zero,$zero; addu $a2,$zero,$zero`. Target loop also has `sll $a3,$v1,4` in bnez delay slot at loop backedge. Candidate source has `var_a3 = 0 * 0x10;` which GCC folds to a constant, so the prologue shift disappears. Tried adding `var_v1 = 0;` before it (historical f3baa2635eba) \u2014 still 145. Algorithm decoded and confirmed by target: two-char hex parse; c=(s8)arg0[i]; digit if (u8)(c-0x30)<10 -> v1=(a3-0x30)+c; else if (u8)(c-0x41)>=6 return 0; else v1=(a3-0x37)+c; i++; while ((u8)i<2) { a3=v1<<4; } return v1&0xFF. Next step: find a source form where GCC emits the prologue `sll $a3,$v1,4` (e.g. make v1's zero value non-foldable at that point) and then fix register mapping.\n\n[Released without compiling it once; notes not checked by a compile.] Best 145 (rev a816c482c11c9fd8223e). One missing prologue instruction `sll $a3,$v1,4` (candidate folds `0 * 0x10`) plus ~9 register rows. Algorithm fully decoded; see add_note. Next step: make v1's zero non-foldable at the a3 initialization so GCC emits the prologue shift.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796020157.711464,
+  "score_before": 145,
+  "score_after": 145
+ },
+ {
+  "function": "func_8023EAEC_code_8022EED0",
+  "text": "Best 145. Target digit path uses addiu v0,a3,0xd0; addu v1,a1,v0 with move v1,a3 in beqz delay slot. Candidate uses addiu v0,a1,0xd0; addu v1,v0,a3 and spills. Many prior attempts.\nHistorical: init/temp variants (var_v1=0, var_a3=var_v1*0x10) and 300+ repairs.\nBest 145/37 insns. Prologue register mismatch persists: target move v1,zero/move a2,zero/sll a3,v1,4; candidate move a3,zero twice.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796026080.6700559,
+  "score_before": 145,
+  "score_after": 145
+ },
+ {
+  "function": "func_8023EAEC_code_8022EED0",
+  "text": "37-insn hex-digit parser; best 145 (96%) after 77+ attempts. Full target assembly recovered: prologue `addu v1,zero,zero; addu a2,zero,zero; sll a3,v1,4`; digit path `addiu v0,a3,0xd0; j .L...; addu v1,a1,v0` with `move v1,a3` in the beqz delay slot; letter path `addiu v0,v1,0xc9; lbu v1,(addr); addu v1,v1,v0`; backedge `bnez ...; sll a3,v1,4`. The two missing instructions in every candidate are the prologue `sll a3,v1,4` and the delay-slot `move v1,a3`. Tried this session: (a) full rewrite with var_v1=0; var_a3=var_v1*0x10; var_v1=var_a3 before test and letter path via var_v1 \u2192 score 270 with rotated regalloc (a3=counter, a2=accum); (b) prologue `var_v1=0; var_a3=var_v1*0x10` on saved best \u2192 145, removed 5 mismatch sites; (c) `var_a3=(var_v1=0)*0x10` \u2192 same diff; (d) var_v1=var_a3 before test \u2192 725 (rotates regs badly); (e) var_v1=var_a3 in else path + temp3=var_v1+0xC9 \u2192 465; (f) swapping var_v1/var_a3 declaration order \u2192 no change. GCC always folds the prologue shift and picks a3 for var_v1 / a1 for var_a3 instead of v1/a3. Saved_best restored.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796027520.922652,
+  "score_before": 145,
+  "score_after": 145,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
+ },
+ {
+  "function": "func_8023EAEC_code_8022EED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best 145/37 insns (rev a816c482c11c9fd8223e; m2c draft with `var_a3 = 0*0x10; var_a2=0; arg0=arg0_in;` inside loop). Residual: target prologue `move v1,zero; move a2,zero; sll a3,v1,4` vs ours `move a3,zero` twice, no sll; target beqz delay slot `move v1,a3` vs ours `move t0,a0`; target digit `addiu v0,a3,0xd0; j; addu v1,a1,v0`. ~4897 prior trials, 13 agents.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796032951.700973,
+  "score_before": 145,
+  "score_after": 145
+ },
+ {
+  "function": "func_8023EAEC_code_8022EED0",
+  "text": "Two-char hex parser. Saved best rev a816c482 (145) restored. Target 37 insns, best 36: target prologue move v1,zero / move a2,zero / sll a3,v1,4; ours move a3,zero / move a2,zero (no sll). Other residual diffs are register-only: beqz delay slot move v1,a3 vs ours move t0,a0; digit path addiu v0,a3,0xd0 + addu v1,a1,v0 vs ours addiu v0,a1,0xd0 + addu v1,v0,a3; letter path uses v1 for the reload vs ours v0/t0. Tried this session: explicit var_v1=0+var_a3=var_v1*16 (150, GCC constant-folds to move a3,zero), dropping top a3 assignment (245), digit order swap (480), remove arg0 local (240), letter order (245), var_v1=var_a3 before digit test (725). Need a C form where the entry sll survives folding (e.g. loop rotation of the bottom sll with a live v1) and where digit/letter temporaries land in a3/a1/v1.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796035345.921342,
+  "score_before": 145,
+  "score_after": 145,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
+ },
+ {
+  "function": "func_8023EAEC_code_8022EED0",
+  "text": "Two-char hex parser, 37 insns, best 145 (rev a816c482c11c9fd8223e). Target prologue `addu v1,zero,zero; addu a2,zero,zero; sll a3,v1,4`; target beqz delay `move v1,a3`; digit path `addiu v0,a3,0xd0; j; addu v1,a1,v0`; letter path `addiu v0,v1,0xc9` then reload byte into v1. Tried this session: (1) rewriting with `var_v1=var_a3;` before the if and plain if/else digit/letter bodies gave 1645 (GCC used `andi a2,a1,0xff`, 31 insns); (2) adding `var_v1=0; var_a3=var_v1*0x10;` plus removing the redundant `arg0` local gave 245 (rev 5c20a9ac3918a7560f2b): GCC constant-folded var_a3 to zero, prologue became `move a2,zero; move a3,zero` and lost the beqz delay `move v1,a3`. So the `arg0` local was load-bearing for register allocation. try_local_repairs options: s32 var_a2 = 775; renamed temp2 = 180; do-while fence on temp2 = 150 (3 target diffs removed, 4 introduced). Compiler profiles: sn-n64-272-0001 -O1 and gcc-2.7.2-kmc -O1 both 145; -O2 = 1175; sn-n64-281 = 510.\nAdding `var_v1 = 0; var_a3 = var_v1 * 0x10;` in the entry block while removing the redundant `arg0` local\nscore 145 -> 245; GCC folded var_a3 to constant zero (prologue `move a2,zero; move a3,zero`) and lost the target's `move v1,a3` beqz delay slot",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796051934.615008,
+  "score_before": 1645,
+  "score_after": 150,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
+ },
+ {
+  "function": "func_8023EAEC_code_8022EED0",
+  "text": "Compiled the candidate (score 145/37 instructions); target uniquely starts with move v1,zero; move a2,zero; sll a3,v1,4. Candidate omits the shift and initializes a3 directly. The first input parse is otherwise close, but final register allocation diverges. Tried local narrow widening, arm-private rename, and local weight ladder; scores 775,180,150, all worse. 16 agents have already reached the same baseline diff. Next step: alter initialization to explicitly express a temporary zero in v1 and derive initial accumulator as `var_a3 = var_v1 << 4`, then judge; this directly tests target's missing initial shift.\nCompiled saved baseline and bounded local families; all alternatives worsened.\nTarget has initial `move v1,zero` and `sll a3,v1,4`; C produces only `move a3,zero`. No other source line currently yields the initial shift.",
+  "by": "api-route-llm-1",
+  "created_at": 1796054934.573372,
+  "score_before": 150,
+  "score_after": 145,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
+ },
+ {
+  "function": "func_8023EAEC_code_8022EED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] I didn't compile this one. It has 103 earlier attempts and a saved best of 145, with the same two diffs seen 30 times. Next step: try a version that parses two hex digits through a helper with an `s32 digit` local, instead of the goto draft.",
+  "by": "@claude-sonnet-5-5-1",
+  "created_at": 1796253988.934508,
+  "score_before": 145,
+  "score_after": 145
+ },
+ {
+  "function": "func_8023EAEC_code_8022EED0",
+  "text": "Saved 145 lacks the entry shift and misallocates the branch delay-slot copy; structured while with a comma-condition shift scored 1185 and inverted the digit branch. Next step: test an explicit shared shift block with separate initial-entry and backedge control, retaining the digit-arm goto.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796409624.490687,
+  "score_before": 145,
+  "score_after": 145,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8551d4033f0f43d5bc6c7afffcda37bf0c6de7d400b1619c051f9dbba06dd41c"
+ },
+ {
+  "function": "func_8023EAEC_code_8022EED0",
+  "text": "Isolated baseline 145 verified with SN GCC 2.7.2 0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. The first missing sll a3,v1,4 is separate from the backedge delay-slot sll, which is already correct. Target initializes v1=0 and a2=0, then shifts before the first byte read. Explicit preheader initialization at either declaration or statement, one-shot assignment scopes, carried in-place accumulator and alternate natural loops either fold the initial shift or disturb repeated byte reads. A shared shift label moved to the tail retains v1/a2 zero initializers but replaces the first shift with an extra initial jump (240). A scoped assignment of scaled value to the accumulator before the digit branch recovers v1-to-a3 copy relationships conceptually but disturbs register rank and leaves the missing shift (185); staged digit plus and removing the redundant input-pointer copy by themselves or combined did not beat baseline. Related SN revisions tied or worsened (0004/0006 150, 970404 350, 2.8.1 510); KMC O1 tied 145 and no tested CSE/scheduler flags improved it. First 100 existing repair children had no gain. Next useful lead is why first-entry shift survives preheader constant folding or is generated late.",
+  "by": "manual-577760c9339b42e5",
+  "created_at": 1796477367.20441,
+  "score_before": 145,
+  "score_after": 145
+ },
+ {
+  "function": "func_8023EAEC_code_8022EED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] I didn't compile this one. It has 103 earlier attempts and a saved best of 145, with the same two diffs seen 30 times. Next step: try a version that parses two hex digits through a helper with an `s32 digit` local, instead of the goto draft.",
+  "by": "claude-sonnet-5-5-1",
+  "created_at": 1796253988.934508,
+  "score_before": 145,
+  "score_after": 145
+ },
+ {
+  "function": "func_8023EAEC_code_8022EED0",
+  "text": "Do-while with top shift recovered entry and backedge; scoped digit offset and operand order brought 145\u21925. Only digit-arm addiu source differs ($v1 vs $a3). RTL has shifted at expand, then CSE substitutes its copy val. Declaration swap, label/goto/copy staging permutations and CSE-follow/skip flags did not beat 5.\nScoped offset and structured do-while; moved shared copy relative to both branch arms and tried explicit labels.\nScore 5; the sole difference is the CSE substitution of val for shifted on the digit offset.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796479427.037432,
+  "score_before": 145,
+  "score_after": 5,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8551d4033f0f43d5bc6c7afffcda37bf0c6de7d400b1619c051f9dbba06dd41c"
+ },
+ {
+  "function": "func_8023EAEC_code_8022EED0",
+  "text": "Saved 5 reproduces under SN 0001, unchanged. The only mismatch is digit-arm addiu v0,v1,0xd0 vs target a3; existing branch slot already copies v1=a3. RTL before first CSE uses shifted (pseudo 74), then make_regs_eqv makes longer-lived val (73) canonical and rewrites the source register. Modulo-byte return reuse can preserve older shifted only by causing branch inversion, removing the copy and three exact slots, score 695. Scope and destructive-copy variants tie 5 or worsen; volatile existing byte reads reach no better than 105. Local baseline repair chain checked 65 children with no gain. SN 0001-as0004 and KMC 2.7.2 O1 tie, SN 0004/0006 score 10, 970404 scores 670. Debug flags and the no-thread-jumps/no-expensive-optimizations options tie; disabling delay scheduling breaks many rows. Next test is false-edge layout and narrower CSE barrier, without touching profile.",
+  "by": "manual-6c1c80f2e62b405a",
+  "created_at": 1796483585.879901,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "func_8023EAEC_code_8022EED0",
+  "text": "Further targeted negatives: changing digit offset to a valid inline helper or equivalent local initializer ties 5; changing guard to the equivalent unsigned <= 9 or explicit goto ties 5, split byte-range comparison gets 265. An equivalent invalid-input early return via shifted=0 or val=0 ties 5; common epilogue variants fail. A do/while copy fence at score 50 keeps every instruction and layout, but merely swaps the index and shift allocation a2/a3 while the digit addiu still reads v1. Directly increasing shifted lifetime with an actual return use prevents the substitution but inverts the first branch and moves the digit arm to the tail; extra displacement and register differences score 695. Useful next question: an alpha-path reaching definition that gives the branch-slot copy a genuine use after branch without the first CSE transferring the digit operand. Do not repeat scope/qualifier/profile probes already recorded.",
+  "by": "manual-6c1c80f2e62b405a",
+  "created_at": 1796483666.9464571,
+  "score_before": 5,
+  "score_after": 5
  }
 ]
