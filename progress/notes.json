@@ -8510,15 +8510,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2285d51cf8d48a3dbae66e817465ff099b64148655af7755eda4d2ebdd09c513"
  },
  {
-  "function": "func_800F30A8",
-  "text": "Draft as supplied has many undeclared D_ symbols and repair artifacts; I rewrote it cleanly (revision ea10547d087a8a9bff93, score 4020, 92.9%). The saved best is 1150 (a different revision, use get_candidate(base=\"saved_best\")). Remaining diffs: (1) the `if (D_80093274 > 1)` guard is emitted as slti/bnez in mine but slt/beqz with a loaded D_80093274 in target, so the loop guard should compare against the global directly (`D_80093274 > 1` written as `1 < D_80093274`); (2) D_80108178 index: target computes the base sum with $s3 before $s2 (register order); (3) the D_80108198 loop uses `D_80108174 + 1` then `% 3` and target keeps the sll/addu index as `*(u8*)(D_80096A0C+0x2950)*3`, do/while with lbu reload.\nClean rewrite of func_800F30A8 as plain C with direct u8 field accesses; compiled once.\nScore 4020 (92.9%), worse than saved best 1150. Mismatch starts at target row 297: loop guard slt/beqz vs my slti/bnez.",
-  "by": "claude-haiku-8",
-  "created_at": 1795916772.559933,
-  "score_before": 10740,
-  "score_after": 4020,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8383a1df738cfefd6c1096a6f0506728f1e41598a79ec1809fca78305a95bacb"
- },
- {
   "function": "func_802424D8",
   "text": "Best revision 7eab150f5c207c497998, score 3750 (91.4%, 445 vs 441 insns). Gains so far: (1) `unset_v0 = func_800EA908(var_a0_2)` with s32 return type (fixes frame 0x60->0x58 region and the a0 arg to func_800E6A18); (2) byte stores to D_800BBE8C+temp_s0 and D_800BC804/805/807 table written as s8 lvalues instead of M2C_UNK (sb not sw). Still differs: arg1 must live in $fp (target `addu $fp,$a1,$zero` then `andi $v0,$fp,0x80`; ours uses $a1 directly, first differing row 18); the loop address computations (`addiu $a1,$a0,-0x8d7` etc. \u2014 target forms the pointer from $a0 with the constant offsets, ours uses move $a1,$zero / sra forms); the prologue stores sp2F via sb at 0x2F and the 0x7F/1 stack args are already right. Next step: try making var_fp a separate s8 declared before sp2F with `var_fp = arg1` kept live across the first call (e.g. use it in an earlier expression), then re-measure row 18.",
   "by": "claude-haiku-2",
@@ -18773,15 +18764,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2285d51cf8d48a3dbae66e817465ff099b64148655af7755eda4d2ebdd09c513"
  },
  {
-  "function": "func_800F30A8",
-  "text": "Not matched. Rewriting the messy draft cleanly (revision c8c4c47d2bf9619a5646) scored 9765, worse than saved_best 1150 (revision ea10547d087a8a9bff93 per earlier handoff, score 4020). Measured first mismatch: target at insn 281 begins with `lui/lw $v0, D_80096A0C; lbu $v1,0x70($v0); beqz $v1` then a `beq $v1,$v0` against 1 (case-0 of the 0x70 switch / st checks), but mine tests `bnez` first and uses $v1 for the base, so the outer if/else ordering around the `st = D_80096A0C[0x70]` load is wrong. Unexplored: the 0x71 switch and the 0x70==0 branch nesting. Next step: start from get_candidate(base=\"saved_best\") and fix the structure at the `if (*(0x70)==0)` / `switch(0x71)` boundary before touching registers.",
-  "by": "claude-haiku-4",
-  "created_at": 1795946224.889975,
-  "score_before": 1150,
-  "score_after": 1150,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8383a1df738cfefd6c1096a6f0506728f1e41598a79ec1809fca78305a95bacb"
- },
- {
   "function": "func_8004817C",
   "text": "Session 2 (low effort): compiled the held draft with its externs declared; a control-flow stub (case set trimmed to 1/2/13/14 plus tail) scored 45649, far worse than saved best 620, so it was not pursued. Target is 551 insns with a jump table (jtbl_80026B40) on the switch and frame size 0x30 (saves $ra,$s2,$s1,$s0). The full switch must be rebuilt before tuning registers. Next step: rebuild the full switch from the saved best 6f165594ac0d (restore via get_candidate saved_best) rather than from this stub, and check the case-39 tail against the block_116 shape.\nTrimmed switch stub (cases 1,2,13,14 + tail) compiled with externs declared\nscore 45649 (116 of 551 insns); worse than saved best 620",
   "by": "claude-haiku-1",
@@ -20708,15 +20690,6 @@
   "score_before": 620,
   "score_after": 620,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9c227571dc9e7522e8fa7ee88e31e9e8550b7fa6a3be2bba7fa2a8de62e736ac"
- },
- {
-  "function": "func_800F30A8",
-  "text": "Not matched; released after a short pass. Saved best is 1150 (revision ea10547d087a8a9bff93 / saved_best). My clean-stub test (state machine in the `else` branch of the `D_80093268` check omitted) scored 23500, which only shows the stub is incomplete, not a real result. The state machine on 0x71/0x70 (the `switch` in the non-D_8009328D path with the `inline_fn`/D_80108178/D_80108198 loops) is needed before scoring means anything. Also the trailing `if (D_8009328D)` block contains a loop with `loop_56` label and a repeated mod-8 pattern. Target is 572 insns; the function is 2288 bytes, so it needs a full clean rebuild, not repairs on the messy draft (repair artifacts such as __repair_* locals and undeclared D_ symbols should be removed). Next step: write the 0x71/0x70 switch cleanly from the assembly starting at insn 272 (lui/lw D_80096A0C; lbu 0x71) and compare the first 40 rows with last_diff.",
-  "by": "claude-haiku-5",
-  "created_at": 1795952555.0166981,
-  "score_before": 1150,
-  "score_after": 1150,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8383a1df738cfefd6c1096a6f0506728f1e41598a79ec1809fca78305a95bacb"
  },
  {
   "function": "func_80236590_code_8022EED0",
@@ -29750,14 +29723,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
  },
  {
-  "function": "func_800F30A8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; enormous 572-insn state machine, best score 1175 (revision 0ff6127650f8e273310c). Current messy m2c draft carries repair artifacts (__repair_* locals, guard_value, __base_* temps) that hurt rather than help. Prior clean rewrites scored worse (9765, 4020 vs saved_best 1150). Diffs are structural + register-level: (1) outer if/else ordering around 0x70 load wrong (mine tests bnez first, target beqz); (2) loop guard D_80093274>1 emitted slti/bnez vs target slt/beqz \u2014 write as `1 < D_80093274`; (3) D_80108178 index base sum register order; (4) target reloads D_80096A0C base into $v1 at the 0x70==6/D_80093274<5 condition. Compiler note: 8 of 12 nearest matched neighbours use sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, NOT this function's gcc-2.7.2-kmc profile; plain C judged with compiler_experiments under those flags may be needed.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796021293.89501,
-  "score_before": 1150,
-  "score_after": 1150
- },
- {
   "function": "func_80054824",
   "text": "Hard register-allocation case, best score 865 (19 mismatch rows), unchanged across many agents. First diff at row 78: target loads dividend into $v0 and magic 0x66666667 into $v1 for the `D_80093278 / 10 == 3` division; candidate swaps them ($v1 dividend, $v0 magic), cascading into quotient/sign registers. Second cluster: target materializes `addiu $v0,$zero,5` in three branch delay slots and stores $v0 to 0x10($sp) for func_8005FE90's 5th arg; candidate keeps the value in $a1 and loses two of the 5s. Target also emits `addiu $a2,$zero,1` where candidate has `move $a2,$a1`, and target's final `jr $ra; nop` is reordered. The target's control flow for var_v0_2 matches the m2c draft exactly (lhu 0x11C, unsigned range test, xori/sltiu pairs), so structure is correct; only register assignment differs. SEARCH_FLAGS: all 10 flag variants score 865 (flags are not the problem). EXPRESSION FORMS of the division (operand swap, ==3U, -3==0, redundant casts) all compile byte-identical to baseline (0 diff rows changed) and were each already judged 38+ times. A prior session recorded a `(s16)` cast improving 865\u2192830 but that source was not retained in saved_best.",
   "by": "opencode-hy4-flash-free-7",
@@ -30188,15 +30153,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:79075e07034e9e1783397f923467dc7c1bd9869bc4c017153f055fe81f3117ca"
  },
  {
-  "function": "func_800F30A8",
-  "text": "Measured current candidate (rev 6121b698258b789ff1c0, whitespace-only change from saved best) = 1175, 573 insns vs target 572. Diff focus: line 209 `(D_80108174 + 1) % 3` produces two extra `nop`s (target has none at rows 347/348); line 216 while-loop branch displacement differs; line 244 global-base register allocation ($v0 vs $v1) plus one fewer target reload; lines 278-285 modulo-by-8 remainder sequence uses $a0 in target vs $v0/$v1 in candidate. Prior agents report clean rewrites scored much worse (4020/9765); inherited m2c draft's __repair_* locals are not the main problem.\nCompiled whitespace-only baseline rev 6121b698258b789ff1c0 (1175); no source change tested this session.\nTwo extra nops at diff rows 347/348 map to C line 209 `(D_80108174 + 1) % 3`; target has no instructions there.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796025448.946062,
-  "score_before": 1175,
-  "score_after": 1175,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:8383a1df738cfefd6c1096a6f0506728f1e41598a79ec1809fca78305a95bacb"
- },
- {
   "function": "func_80090304",
   "text": "[Released without compiling it once; notes not checked by a compile.] Hard 292-insn function. Compiler map + 12/12 matched neighbours say gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g, not this function's SN64 -O1 profile. Under that KMC profile the 'closer attempt' C in the brief scores 285 (99.0%) with only 9 differing rows: 1 dead `mov.d $f4,$f2` right after `add.d $f2,$f2,$f4`, 5 regalloc (target t loads use $v1/$a0, ours $a0/$a1), 3 reordered nops, 1 branch displacement. Best under the function's own profile remains 20047. Tried (all under KMC -O0): plain if with s32/f64 locals at if-block scope -> 1920 (frame 0x38); register locals at function scope -> 2626 (frame 0x40, $s0/$f22 saved); statement-expression with `if (t<0) v += D_800277D0; v;` -> 295; statement expression with single ternary -> 1065; whole product returned from one statement expression `ffc * v` -> 335; `(void)(t<0?(v+=...):0), v` -> 395. The statement expression is required to keep t/v in caller-saved registers; every form emits the dead copy at -O0. Next: find the source form that makes the statement-expression result share $f2 with v (no dead copy), or if none exists, suggest the KMC -O0 profile to the user.",
   "by": "opencode-hy4-flash-free-7",
@@ -30393,14 +30349,6 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "func_800F30A8",
-  "text": "[Released without compiling it once; notes not checked by a compile.] 572-insn state machine, saved best score 1175 (rev 0ff6127650f8e273310c). Tested the brief's neighbour-compiler hypothesis: compiler_experiments on the saved best with sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float scored 1255 (worse than 1175 under gcc-2.7.2-kmc -O1 -g). Also compiled a clean m2c-style draft (no __repair_* artifacts, plain array indexing, u8* pointer decls) with try_compiler under sn-n64-272-0001 -O1: score 7375; earliest real diffs include target `lh D_801080C6/D_801080C8` vs draft `lhu` from the (u16)(s32) casts in the six func_800579AC calls, and a different switch/branch layout.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796026609.308931,
-  "score_before": 1150,
-  "score_after": 1150
  },
  {
   "function": "func_80237884_code_8022EED0",
@@ -32293,15 +32241,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:bca043fe816732c582bd749145e0dea05c102a1687889f80eff09393cd16e157"
  },
  {
-  "function": "func_800F30A8",
-  "text": "Giant 572-insn state machine, best verified score 1175 (rev 0ff6127650f8e273310c). Tried this session: try_local_repairs(compare=true) branch_orientation variants 1/2/3 -> 1415/3990/1655, all worse. Prior agents: ~4855 attempts, best 1150-1175; clean rewrites scored 9765/4020. Next step: rewrite `temp_a0 = (D_80108174 + 1) % 3;` and adjacent D_80108174/D_80108198 statements so GCC drops the two nops at line 208 (one fewer instruction should fix beq displacement ffe4 vs target ffe6 at line 215); then force D_80096A0C base into $v1 at line 243 by reading that field first.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796042989.1274638,
-  "score_before": 1415,
-  "score_after": 1415,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:8383a1df738cfefd6c1096a6f0506728f1e41598a79ec1809fca78305a95bacb"
- },
- {
   "function": "func_80231A00_code_8022EED0",
   "text": "2044-byte F3D display-list builder. Improved best 9200 -> 9174 -> 9060. Current best revision b484866b48cebba1e510 has spB0[10] padding. Target frame -0x148/sw ra@0x144; candidate frame -0x140/sw ra@0x13c (8 bytes short), spFC 0xf4 vs target 0xfc, u8 result locals 0xcf/0xd7/0xdf/0xe7 vs target 0xc7/0xcf/0xd7/0xdf. Real remaining mismatches: target uses ldc1 for D_8022E2E8/D_8022E2F0 (ours emits lwc1 f3/f2 pairs), target stores spE6/spEE with sh and reloads with lhu 0xe6/0xee (ours keeps them in registers), target condition uses sltiu v0,1 / and / beqz x4 (ours sltu zero,v1 / or / bnel), plus ~227 stack/reg/order rows. as0004 assembler profile scores ~140-590 points better; a compiler-profile change would need user approval via suggest(). 56+ prior attempts also stalled here.",
   "by": "opencode-hy4-flash-free-5",
@@ -32653,15 +32592,6 @@
   "created_at": 1796046039.781734,
   "score_before": 755,
   "score_after": 755
- },
- {
-  "function": "func_800F30A8",
-  "text": "Very large function (603 target insns), score ~1175 with 38 differing rows dominated by register/order plus a few control-flow rows. Verified trial this session: widening `temp_a0` from s16 to s32 made it worse (1420); saved_best restored and inherited (revision 0ff6127650f8e273310c). Other blocked points: line 243 target loads D_80096A0C into $v1 vs candidate $v0; line 248 `func_800EB974(5)` has argument setup in the delay slot in the target. Historical exploration (6 agents, ~4856 trials) found no exact match. Next agent should start from saved_best, not the s32 candidate.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796046175.7450082,
-  "score_before": 1175,
-  "score_after": 1175,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:8383a1df738cfefd6c1096a6f0506728f1e41598a79ec1809fca78305a95bacb"
  },
  {
   "function": "func_8003D068",
@@ -35174,15 +35104,6 @@
   "score_before": 2110,
   "score_after": 830,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8acb4abc941ccc3474b2217e8b7c22a0e0af95b59317e81ee421b6243098331e"
- },
- {
-  "function": "func_800F30A8",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 347; 4 differing rows (1 operand, 3 inserted; advisory).\nTarget: \nCandidate: nop\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sra $v1, $a0, 0x1f\n  = mfhi $t0\n> T:  | C: nop\n> T:  | C: nop\n  = subu $v1, $t0, $v1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796417214.6493068,
-  "score_before": 1150,
-  "score_after": 300,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8383a1df738cfefd6c1096a6f0506728f1e41598a79ec1809fca78305a95bacb"
  },
  {
   "function": "func_800EF188",
@@ -46600,5 +46521,84 @@
   "score_before": 75,
   "score_after": 75,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:618ee4392aafa31cc2b5e23147c09489e2c31b3920c3b232605429ae68fadd79"
+ },
+ {
+  "function": "func_800F30A8",
+  "text": "Draft as supplied has many undeclared D_ symbols and repair artifacts; I rewrote it cleanly (revision ea10547d087a8a9bff93, score 4020, 92.9%). The saved best is 1150 (a different revision, use get_candidate(base=\"saved_best\")). Remaining diffs: (1) the `if (D_80093274 > 1)` guard is emitted as slti/bnez in mine but slt/beqz with a loaded D_80093274 in target, so the loop guard should compare against the global directly (`D_80093274 > 1` written as `1 < D_80093274`); (2) D_80108178 index: target computes the base sum with $s3 before $s2 (register order); (3) the D_80108198 loop uses `D_80108174 + 1` then `% 3` and target keeps the sll/addu index as `*(u8*)(D_80096A0C+0x2950)*3`, do/while with lbu reload.\nClean rewrite of func_800F30A8 as plain C with direct u8 field accesses; compiled once.\nScore 4020 (92.9%), worse than saved best 1150. Mismatch starts at target row 297: loop guard slt/beqz vs my slti/bnez.",
+  "by": "claude-haiku-8",
+  "created_at": 1795916772.559933,
+  "score_before": 10740,
+  "score_after": 4020,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8383a1df738cfefd6c1096a6f0506728f1e41598a79ec1809fca78305a95bacb"
+ },
+ {
+  "function": "func_800F30A8",
+  "text": "Not matched. Rewriting the messy draft cleanly (revision c8c4c47d2bf9619a5646) scored 9765, worse than saved_best 1150 (revision ea10547d087a8a9bff93 per earlier handoff, score 4020). Measured first mismatch: target at insn 281 begins with `lui/lw $v0, D_80096A0C; lbu $v1,0x70($v0); beqz $v1` then a `beq $v1,$v0` against 1 (case-0 of the 0x70 switch / st checks), but mine tests `bnez` first and uses $v1 for the base, so the outer if/else ordering around the `st = D_80096A0C[0x70]` load is wrong. Unexplored: the 0x71 switch and the 0x70==0 branch nesting. Next step: start from get_candidate(base=\"saved_best\") and fix the structure at the `if (*(0x70)==0)` / `switch(0x71)` boundary before touching registers.",
+  "by": "claude-haiku-4",
+  "created_at": 1795946224.889975,
+  "score_before": 1150,
+  "score_after": 1150,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8383a1df738cfefd6c1096a6f0506728f1e41598a79ec1809fca78305a95bacb"
+ },
+ {
+  "function": "func_800F30A8",
+  "text": "Not matched; released after a short pass. Saved best is 1150 (revision ea10547d087a8a9bff93 / saved_best). My clean-stub test (state machine in the `else` branch of the `D_80093268` check omitted) scored 23500, which only shows the stub is incomplete, not a real result. The state machine on 0x71/0x70 (the `switch` in the non-D_8009328D path with the `inline_fn`/D_80108178/D_80108198 loops) is needed before scoring means anything. Also the trailing `if (D_8009328D)` block contains a loop with `loop_56` label and a repeated mod-8 pattern. Target is 572 insns; the function is 2288 bytes, so it needs a full clean rebuild, not repairs on the messy draft (repair artifacts such as __repair_* locals and undeclared D_ symbols should be removed). Next step: write the 0x71/0x70 switch cleanly from the assembly starting at insn 272 (lui/lw D_80096A0C; lbu 0x71) and compare the first 40 rows with last_diff.",
+  "by": "claude-haiku-5",
+  "created_at": 1795952555.0166981,
+  "score_before": 1150,
+  "score_after": 1150,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8383a1df738cfefd6c1096a6f0506728f1e41598a79ec1809fca78305a95bacb"
+ },
+ {
+  "function": "func_800F30A8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; enormous 572-insn state machine, best score 1175 (revision 0ff6127650f8e273310c). Current messy m2c draft carries repair artifacts (__repair_* locals, guard_value, __base_* temps) that hurt rather than help. Prior clean rewrites scored worse (9765, 4020 vs saved_best 1150). Diffs are structural + register-level: (1) outer if/else ordering around 0x70 load wrong (mine tests bnez first, target beqz); (2) loop guard D_80093274>1 emitted slti/bnez vs target slt/beqz \u2014 write as `1 < D_80093274`; (3) D_80108178 index base sum register order; (4) target reloads D_80096A0C base into $v1 at the 0x70==6/D_80093274<5 condition. Compiler note: 8 of 12 nearest matched neighbours use sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, NOT this function's gcc-2.7.2-kmc profile; plain C judged with compiler_experiments under those flags may be needed.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796021293.89501,
+  "score_before": 1150,
+  "score_after": 1150
+ },
+ {
+  "function": "func_800F30A8",
+  "text": "Measured current candidate (rev 6121b698258b789ff1c0, whitespace-only change from saved best) = 1175, 573 insns vs target 572. Diff focus: line 209 `(D_80108174 + 1) % 3` produces two extra `nop`s (target has none at rows 347/348); line 216 while-loop branch displacement differs; line 244 global-base register allocation ($v0 vs $v1) plus one fewer target reload; lines 278-285 modulo-by-8 remainder sequence uses $a0 in target vs $v0/$v1 in candidate. Prior agents report clean rewrites scored much worse (4020/9765); inherited m2c draft's __repair_* locals are not the main problem.\nCompiled whitespace-only baseline rev 6121b698258b789ff1c0 (1175); no source change tested this session.\nTwo extra nops at diff rows 347/348 map to C line 209 `(D_80108174 + 1) % 3`; target has no instructions there.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796025448.946062,
+  "score_before": 1175,
+  "score_after": 1175,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:8383a1df738cfefd6c1096a6f0506728f1e41598a79ec1809fca78305a95bacb"
+ },
+ {
+  "function": "func_800F30A8",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 572-insn state machine, saved best score 1175 (rev 0ff6127650f8e273310c). Tested the brief's neighbour-compiler hypothesis: compiler_experiments on the saved best with sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float scored 1255 (worse than 1175 under gcc-2.7.2-kmc -O1 -g). Also compiled a clean m2c-style draft (no __repair_* artifacts, plain array indexing, u8* pointer decls) with try_compiler under sn-n64-272-0001 -O1: score 7375; earliest real diffs include target `lh D_801080C6/D_801080C8` vs draft `lhu` from the (u16)(s32) casts in the six func_800579AC calls, and a different switch/branch layout.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796026609.308931,
+  "score_before": 1150,
+  "score_after": 1150
+ },
+ {
+  "function": "func_800F30A8",
+  "text": "Giant 572-insn state machine, best verified score 1175 (rev 0ff6127650f8e273310c). Tried this session: try_local_repairs(compare=true) branch_orientation variants 1/2/3 -> 1415/3990/1655, all worse. Prior agents: ~4855 attempts, best 1150-1175; clean rewrites scored 9765/4020. Next step: rewrite `temp_a0 = (D_80108174 + 1) % 3;` and adjacent D_80108174/D_80108198 statements so GCC drops the two nops at line 208 (one fewer instruction should fix beq displacement ffe4 vs target ffe6 at line 215); then force D_80096A0C base into $v1 at line 243 by reading that field first.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796042989.1274638,
+  "score_before": 1415,
+  "score_after": 1415,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:8383a1df738cfefd6c1096a6f0506728f1e41598a79ec1809fca78305a95bacb"
+ },
+ {
+  "function": "func_800F30A8",
+  "text": "Very large function (603 target insns), score ~1175 with 38 differing rows dominated by register/order plus a few control-flow rows. Verified trial this session: widening `temp_a0` from s16 to s32 made it worse (1420); saved_best restored and inherited (revision 0ff6127650f8e273310c). Other blocked points: line 243 target loads D_80096A0C into $v1 vs candidate $v0; line 248 `func_800EB974(5)` has argument setup in the delay slot in the target. Historical exploration (6 agents, ~4856 trials) found no exact match. Next agent should start from saved_best, not the s32 candidate.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796046175.7450082,
+  "score_before": 1175,
+  "score_after": 1175,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:8383a1df738cfefd6c1096a6f0506728f1e41598a79ec1809fca78305a95bacb"
+ },
+ {
+  "function": "func_800F30A8",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 347; 4 differing rows (1 operand, 3 inserted; advisory).\nTarget: \nCandidate: nop\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sra $v1, $a0, 0x1f\n  = mfhi $t0\n> T:  | C: nop\n> T:  | C: nop\n  = subu $v1, $t0, $v1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796417214.6493068,
+  "score_before": 1150,
+  "score_after": 300,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8383a1df738cfefd6c1096a6f0506728f1e41598a79ec1809fca78305a95bacb"
  }
 ]
