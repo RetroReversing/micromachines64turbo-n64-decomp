@@ -42940,15 +42940,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c3750dab636249166b7f206b3fd53bd058a62831064c6a3ed54be33896211c2a"
  },
  {
-  "function": "func_80065D74",
-  "text": "Profile probe: this saved C scores 5945 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 9444 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1795636303.046188,
-  "score_before": 9444,
-  "score_after": 5945,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
- },
- {
   "function": "func_8023EAEC_code_8022EED0",
   "text": "Best a816c482 scores 145 with u8 character loads; initial 0*16 folds to move $a3,$zero and alpha still uses var_a3. Target starts move $v1,$zero; move $a2,$zero; sll $a3,$v1,4 and alpha uses unscaled var_v1. Correcting alpha plus initializing var_v1 scored 250. Shift fences, explicit digit temporaries, else restructuring, and the mapped SN64 compiler were worse or neutral. Remaining issue is entry-shift/source lifetime shaping.\nu8 second load: 540 to 145. Alpha var_v1 plus init: 250. Fences, temporaries, else, SN64: no match.\nBest 145 lacks entry sll and has 9 register differences. Alpha-corrected 250 folds the entry shift.",
   "by": "opencode-hungerg-free-2",
@@ -42965,15 +42956,6 @@
   "score_before": 145,
   "score_after": 145,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
- },
- {
-  "function": "func_80065D74",
-  "text": "Best saved score 275 (97.5% match, 109 insns vs 111 target) with revision ebf24e3d677e2c7980c8. Remaining diffs are only 7 rows, all one GCC fp-allocation issue: target keeps block-1's f64 result in $f2 (`mov.d $f2,$f0`, `add.d $f2,$f2,$f2`, `mul.d $f20,$f2,$f0` in the second call's delay slot), mine uses $f12 (`mov.d $f12,$f0`, `add.d $f12,$f0,$f0`, mul before the jal) and lacks the second `mov.d`. func_800750F0 is a 64-bit compare: declare `s32 func_800750F0(u64,u64)` and call `func_800750F0(t, 0)`; func_80075320 takes one u64. The half expression is `(t & 1) | (t >> 1)` (rotate-right by 1; s0 is the HIGH word). func_80075130 returns s64 and takes f64. Tried and judged: (u64,s32,s32) signature = 805; declaration reorder / register / extra f64 temp / `2.0*x` vs `x+=x` / single shared f64 var = 275 (neutral) or 545 (worse); -O2 = 580; sn-n64-272-0001 = 1705.\n(u64,s32,s32) prototype; declaration order permutations; register f64; extra f64 temp v2; single f64 variable for all blocks; 2.0*x vs x+=x; -O2 flags; sn-n64-272-0001 compiler\n(u64,u64) prototype for func_800750F0 improved 805 -> 275; all other edits were neutral (275) or worse (545/580/1705)",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795910378.63798,
-  "score_before": 8480,
-  "score_after": 275,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
  },
  {
   "function": "func_800E6438",
@@ -43230,15 +43212,6 @@
   "score_after": 145
  },
  {
-  "function": "func_80065D74",
-  "text": "Best remains 275 (revision ebf24e3d677e2c7980c8). Tried: else-branch `v1 += v1` vs `h+h` vs `y` temp (all 275, $f12 vs target $f2); per-branch `base = v1*D` duplication (855, worse). Remaining diff: target keeps the else-branch double in $f2 and the then-branch result also in $f2; ours uses $f12.\nelse-branch temp/ordering variants and per-branch base multiply\nall stayed at 275 except per-branch base (855)",
-  "by": "claude-haiku-8",
-  "created_at": 1795919728.361802,
-  "score_before": 275,
-  "score_after": 275,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
- },
- {
   "function": "func_800D3764",
   "text": "Behaviour: switch on D_800FFC8C (u8). mode==7 fills D_8021FCB4[i].m0 for i in [D_80094288, +0x16) with D_80220914; mode<8 and mode==0 fills same range with D_80220904 (modes 1..6 no-op); mode>=8: 0xE fills with D_80220924, 0x15 fills with D_80220914; then D_800FFC8C++ with reset to 0 when (u8)>=0x1D. Best this session: 4560 with s32 mode and four separate do-while loops in the asm order (==7, <8, ==0, ==0xE, ==0x15); saved best 3230 stands. Tried and worse: u8 mode (5840, sltiu instead of slti), shared loop with goto (6975), first u8 try with bogus repair temps (5075). Remaining diff: target emits `beq v,7` then `slti`/`beql` and four `move $a1,$v1` / `addiu $v0,$zero,1` / `beqz $v0` constant-guard shapes that look like a loop-with-constant-true guard; our versions lose these. Next step: try a for-loop form `for (i = D_80094288; i < D_80094288 + 0x16; i++)` per case, or write the fill via a static inline helper taking (val,start) to see if the constant-guard shape appears.",
   "by": "claude-haiku-7",
@@ -43284,15 +43257,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ac0a7d72dd739da38a42e3875b32d31b7e98ec8010510e59d0910e2512076d45"
  },
  {
-  "function": "func_80065D74",
-  "text": "Plateau at 275 (97.5%) under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float; no C change this claim improved it. Tried: the saved C as is (275), and the same C under the -g profile (1015, worse: the constant load becomes two lwc1 instead of ldc1 and the spill becomes swc1). The only real diff is FP allocation: target keeps the else-branch double in $f2 (`mov.d $f2,$f0; add.d $f2,$f2,$f2; mul.d $f20,$f2,$f0`), ours uses $f12. Already judged 11+ times by other agents. Next step: none in C; this needs a register-allocation-level change not reachable by source rewriting here.",
-  "by": "claude-haiku-2",
-  "created_at": 1795922904.1457868,
-  "score_before": 275,
-  "score_after": 275,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
- },
- {
   "function": "func_8023EAEC_code_8022EED0",
   "text": "Score 145 (best, m2c draft). Target is a 2-hex-digit parser: `acc` in $v1, `shifted = acc << 4` in $a3, `s8 i` in $a2, byte in $a1. Target prologue: `move $v1,$zero; move $a2,$zero; sll $a3,$v1,4`. M2c draft has `var_a3 = 0 * 0x10;` which emits `move $a3,$zero` (missing the sll). Diff has 10 rows: initial move register, missing `sll $a3,$v1,4`, `move $v1,$a3` in the beqz delay slot, `addiu $v0,$a3,0xd0` vs `addiu $v0,$a1,0xd0`, `addu $v1,$a1,$v0` vs reversed operands, `addiu $v0,$v1,0xc9` vs `addiu $v1,$a3,0xc9`, and $v0/$v1 swap in the alpha reload. A clean hand rewrite of the logic scored 1080 (wrong control-flow/registers). Variants removing `arg0 = arg0_in;` from the loop, changing init to `var_v1=0; var_a2=0; var_a3=var_v1<<4`, forcing digit operand order, and adding a `var_v1 = var_a3` temp all scored 240-750 (worse).",
   "by": "opencode-hy4-flash-free-3",
@@ -43309,23 +43273,6 @@
   "score_before": 145,
   "score_after": 145,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
- },
- {
-  "function": "func_80065D74",
-  "text": "No match. Key finding: the function's effective stock 0001 profile is wrong \u2014 the saved C scores only 275 there, but 115 (99.0%) under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float AND under sn-n64-272-0004 with the same flags. Remaining as0004 diff is 4 rows: target has an extra `mov.d $f2,$f0` immediately after the else-branch func_80075320 call, keeps the first block's result in $f2 (ours $f12), and the merge j target is 4 bytes further; no other differences. Tried under as0004 with no change from 115: ternary expression for the first block, separate f64 temp for the doubled result, `h+h`, `h; v1=h; v1+=h`, `*2.0`, `(f64)` casts, register f64, declaration-order permutations, initialized locals, do-while wrappers, per-branch base multiply (955, worse), -g, -O2/-O3, -fno-schedule-insns*, -fno-peephole, -fno-cse*, -mfp64. Past agents' own-profile trials were all 275 or worse. This needs a source shape that makes GCC copy the call result into a caller-saved FP temp ($f2) instead of coalescing it with the FP-argument register $f12.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795928810.707856,
-  "score_before": 275,
-  "score_after": 275,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
- },
- {
-  "function": "func_80065D74",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort; no compile run this claim. Carried-over state: saved C scores 115 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (275 under the function's own profile). Remaining diff per prior notes: target keeps the else-branch double in $f2 (extra `mov.d $f2,$f0` after the func_80075320 call), so the first block's result is not kept in $f0. Next step: confirm the 115 with try_compiler, then try a source form where the else-branch uses a separate f64 temp (e.g. `f64 w = func_80075320(...); v1 = w + w;`) so the add targets $f2 rather than $f0.",
-  "by": "claude-haiku-1",
-  "created_at": 1795930322.176262,
-  "score_before": 275,
-  "score_after": 275
  },
  {
   "function": "func_800D3764",
@@ -43363,15 +43310,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:57c5415fe4b978d2cd8f35723ab015890029782cb1271bba49c712f1526a93b0"
  },
  {
-  "function": "func_80065D74",
-  "text": "Not matched. Best 115 under sn-n64-272-0001-as0004 (saved 275 under the function's own profile). Remaining diff is one register/copy in the else branch. The temp-doubling spelling did not change the output. Stopped at low effort, not at the budget limit.",
-  "by": "claude-haiku-6",
-  "created_at": 1795931334.879176,
-  "score_before": 275,
-  "score_after": 275,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
- },
- {
   "function": "func_800D3764",
   "text": "Stopping: the switch form (5920) was worse than saved best 2760, and the target's per-case reload of D_80094288 and `end = i + 0x16` is not reachable by a shared fill. Saved best 2760 (rev 07f0a1fdaabc625eb6d3, if/else-if chain with four do-while fills) is the starting point. Next step: write each case as its own do-while with its own `i = D_80094288` load and check branch order against the case values 0/7/0xE/0x15 before touching registers.",
   "by": "claude-haiku-3",
@@ -43379,15 +43317,6 @@
   "score_before": 2760,
   "score_after": 2760,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
- },
- {
-  "function": "func_80065D74",
-  "text": "Not matched. Under sn-n64-272-0001-as0004 the best is 115 (99.0%); under the own profile the saved best is 275 (97.5%). Remaining diff is only the else-branch copy/register: target does `mov.d $f2,$f0` then `add.d $f2,$f2,$f2` and mul.d reads $f2; mine doubles in place into $f12. Tried this session, all still 115 under as0004: `v1 = v1 + v1` instead of `v1 += v1`; reordering locals (`f64 base` first). Earlier: temp `h` doubling, default profile. Next step: force a copy at the join, e.g. assign the else result to an outer-scope local, then double it; or split the first-branch result into a shared variable declared before the if.",
-  "by": "claude-haiku-5",
-  "created_at": 1795932306.082515,
-  "score_before": 275,
-  "score_after": 275,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
  },
  {
   "function": "func_8023E1F8_code_8022EED0",
@@ -43441,14 +43370,6 @@
   "score_before": 915,
   "score_after": 350,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ac0a7d72dd739da38a42e3875b32d31b7e98ec8010510e59d0910e2512076d45"
- },
- {
-  "function": "func_80065D74",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best unchanged: revision ebf24e3d677e2c7980c8 scores 115 (99.0%) under sn-n64-272-0001-as0004 (own profile 275). Residual is a single FP register/copy: target `mov.d $f2,$f0` in both branches and `add.d $f2,$f2,$f2` in the else, ours puts v1 in $f12 with `add.d $f12,$f0,$f0`. Tried this session via compiler_experiments under as0004, all unchanged: separate f64 temp then `tmp+tmp`, `2.0 * func_80075320(...)`, `v1 * 2.0`, reversed f64 declarations, swapped base-multiply operands, func_80075320(s64) prototype, -mips2, -g, -fno-gcse, -fno-schedule-insns, -fno-expensive-optimizations. Worse: s32 func_80075130 return (315), O2 (135), full m2c-style rewrite with four separate f64 locals (1317). If an exact as0004 C is found, use suggest(...compiler=sn-n64-272-0001-as0004...).",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795934481.744902,
-  "score_before": 275,
-  "score_after": 275
  },
  {
   "function": "func_80038DA4",
@@ -44091,15 +44012,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8cdbe4735795b60df3d0abf348926dc0e0d73ca736df4cee3429a6234e40f727"
  },
  {
-  "function": "func_80065D74",
-  "text": "Under sn-n64-272-0001-as0004 or sn-n64-272-0004 (-G0 -mips3 -O1 -mgas -meb -mhard-float) the same C scores 115 instead of 275: the second func_800750F0 call's `mul.d` moves back before the jal and the delay-slot nop matches. Only the first block's FP allocation remains wrong (target $f2, ours $f12, plus target's extra `mov.d $f2,$f0` before `add.d`). >20 source/flag variants under as0004 all stayed 115, so the remaining diff is likely compiler-build-specific; try_compiler/suggest as0004 once an exact C is found.\n\nBest C (score 275, rev ebf24e3d677e2c7980c8) is correct semantics: func_800750F0(u64,u64) comparator, func_80075320(u64), half = (x&1)|(x>>1), func_80075130(f64)->s64 stored at arg0+8, tail call func_80065AD8 when D_800BD389==0. Only 7 diff rows remain. Key new evidence: the identical C scores 115 under sn-n64-272-0001-as0004 and sn-n64-272-0004 (compiler_experiments), where the second call's mul.d moves before the jal and delay-slot nop matches; only first-block FP allocation remains ($f2 target vs $f12 ours, plus target's extra mov.d before add.d). Tried without effect under as0004: declaration permutations, temp locals/prod/diff, single shared f64 var, 2.0*x vs +=, ternary, cast, s64/u64 t, extra locals, -O2, -O0-like flags, -fno-gcse/-fno-inline/-fno-peephole, -mfp64, all SN64 builds, 0006, 970404, 2.8.1, IDO. register-asm rejected as inline asm. A second agent's matching compiler-map evidence for neighbouring func_80066E04 suggests this range may be built by 0001+0004 assembler.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1795983171.982858,
-  "score_before": 275,
-  "score_after": 275,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
- },
- {
   "function": "func_8023F3A8_code_8022EED0",
   "text": "CAN'T GET CLOSER THIS SESSION: 68 diff rows span the whole function's register allocation and control flow; best 3335 is a repair-artifact whose inline_fn2/do-while structure is load-bearing (removing it gives 9683). 92 attempts/7 agents already. Target: s2=arg0,s1=arg1,s0=&D_800BCFA9; 16 repeated lbu+shift idx*0x134 (no CSE); frame 0x20. Decision chain uses beqz/bgez with delay-slot constants. D_800BB807+0x1000 aliases D_800BC807. Callers read result&0xFF (s32).\nClean faithful rewrite (rev 18037bd0) scored 9683 vs best 3335.\nCSE collapsed the target's 16 repeated idx*0x134 shift sequences; frame grew to 0x28 with s0-s4 vs target 0x20 with s0-s2.",
   "by": "opencode-hy4-flash-free-4",
@@ -44187,15 +44099,6 @@
   "score_after": 145
  },
  {
-  "function": "func_80065D74",
-  "text": "Saved best unchanged: rev ebf24e3d677e2c7980c8 (score 275 under function's own profile). Under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float the same C scores 115; try_compiler diff shows only 4 rows left: target `mov.d $f2,$f0` in the then arm, an extra `mov.d $f2,$f0` in the else arm, `add.d $f2,$f2,$f2` vs ours `add.d $f12,$f0,$f0`, and `mul.d $f20,$f2,$f0` vs ours `$f12`. as0004 already fixes the mul-before-jal scheduling and delay-slot nop. Tested this session under as0004: declaration reorder (v0/v1/base), `v1 += v1` -> `v1 = v1 + v1`, nested temporary in else, `v1 *= 2.0`, `register f64 v1`, commutative `base = D * v1`, block-scoped locals, and a static inline dbl() helper with ternary -- all stayed at 115 or regressed (315/2780). Other compilers: 0004 115, 0006 310, 970404 1415, KMC 755, 281 470; -O2/-O3 135, -O1 -g 115. Flags -fno-regmove/-fno-cse fail to compile; -fno-peephole/-fno-schedule-insns/-fno-strength-reduce all 115. Residual appears to be a compiler FP register-allocation choice ($f2 vs $f12) not reachable by source edits.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795992370.2617118,
-  "score_before": 275,
-  "score_after": 275,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
- },
- {
   "function": "func_800D0CC0",
   "text": "Saved best 3292 (rev 88ef7720c3ac7b21aa63, restored). Decoded target: n=D_80097430; loop1 for i=0..n-1 does `sh i, sp+2*i`, `sh (u16)D_800BD3A0[i], sp+0x10+2*i` (2*i = `(i<<16)>>15`); bubble-sort loop compares `lh sp+0x10+2*i` vs `lh sp+0x12+2*i` (i.e. vals[i] vs vals[i+1], second pointer is `sp+0x12`, NOT a separate array) and swaps the u16 ids at sp+2*i / sp+2*i+2, repeating while changed. Ranking: rank increments only when prev != vals[i] (bnel with addiu in delay slot); D_80096A0C stores are sb at +0x2988 with id<<5 (and (id<<5)|0x10) when D_8009328E!=0, id<<4 otherwise; D_802083F0 stores are **sh** at byte offsets id*0x4E0 and (2*id+1)*0x270 (else id*0x270). Target frame 0x30. Tried this session: clean rewrite with u8 sp[0x18] and sh stores = 9137/9097 (much worse: loses m2c's addressing shape); patched baseline with sp[0x28], u16 load, u16 stores, merged sp12 into sp+0x12 = 3612 (frame 0x40, 103 diff rows) \u2014 better than clean rewrite but worse than 3292. compiler_experiments: KMC 2.7.2 flags scored identically to current SN64 (3292) on baseline source, so compiler profile alone is not the blocker.",
   "by": "opencode-hy4-flash-free-3",
@@ -44221,15 +44124,6 @@
   "score_before": 1505,
   "score_after": 1505,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:24ab5a3b3f6b8886f5fe554744d44aef1f9c162a1852deb484ff83494d25872d"
- },
- {
-  "function": "func_80065D74",
-  "text": "Saved best rev ebf24e3d677e2c7980c8: 275 under the function's own sn-n64-272-0001 -O1 profile (7 diff rows); the identical C scores 115 under sn-n64-272-0001-as0004 or sn-n64-272-0004 -G0 -mips3 -O1 (only 4 diff rows) \u2014 by far the closest profile. Under as0004 the only 4 diff rows are all in the first FP block: target `mov.d $f2,$f0` in the then-arm delay slot (ours `mov.d $f12,$f0`), an extra `mov.d $f2,$f0` in the else arm (ours omits it), `add.d $f2,$f2,$f2` (ours `add.d $f12,$f0,$f0`), `mul.d $f20,$f2,$f0` (ours `$f12`). i.e. the first value `v1` is allocated to $f2 in the target and $f12 in every C we can produce, and the target does a separate copy-then-double while ours folds the copy into the add. Compiler/flags: as0004/0004 -O1 \u00b1-g/-g3/-mfp64/-mgp32/-fno-strength-reduce/-fno-schedule-insns/-fno-expensive-optimizations/-fomit-frame-pointer all stay 115; -O2/-O3 give 135; KMC -O1 -g 275; IDO/281/2.8.1/970404/0006 much worse. >20 source variants unchanged at 115: declaration order, register/volatile hints, initialising v1, separate tmp in else arm, `*2.0` instead of `v1+=v1`, commuting the multiply, a temp for the global, direct assignment of func_80075130 to the store, an f64 arg temp, and an inline get_f() helper (much worse, 2780). register-asm(\"f2\") is rejected as inline assembly. Looks like a compiler/assembler-profile mismatch, not a C-shape problem.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1795994255.4687831,
-  "score_before": 275,
-  "score_after": 275,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
  },
  {
   "function": "func_8023E6F0_code_8022EED0",
@@ -44372,22 +44266,6 @@
   "score_before": 10124,
   "score_after": 3099,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:90c2bcc30bcc278fb2c773dfb165a0a11daa12a6dd02ff9703fce8af375653c3"
- },
- {
-  "function": "func_80065D74",
-  "text": "Compiler detection: func_80065D74's saved C scores 115 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -g, 275 under its own settings. Evidence: 1 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "permuter",
-  "created_at": 1796001402.5723362,
-  "score_before": 275,
-  "score_after": 115
- },
- {
-  "function": "func_80065D74",
-  "text": "Profile probe: this saved C scores 135 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 275 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796001412.482458,
-  "score_before": 275,
-  "score_after": 135
  },
  {
   "function": "func_8023F3A8_code_8022EED0",
@@ -44976,14 +44854,6 @@
   "score_after": 22658
  },
  {
-  "function": "func_80065D74",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Score 115 under sn-n64-272-0001-as0004 -O1 (native ldc1; kmc own profile gives 275). Only 4 diff rows: FP allocation. Target keeps v1 in $f2 (`mov.d f2,f0` in then-delay and before `add.d f2,f2,f2`, then `mul.d f20,f2,f0`); ours uses $f12 (`mov.d f12,f0`, `add.d f12,f0,f0`). gcc passes: pseudo74(v1) -> $f12, pseudo75(v0) -> $f0, pseudo76(base) -> $f20. All tested neutral at 115: prototype u64->s64, decl order, v1+=v1 vs *2.0 vs 2.0*v1, temp result var, separate v0_2, unary plus, (f64)base, -mgp32/-mfp32/-mfp64/-mips2/-g/-fno-schedule-insns/-fno-gcse/-fno-strength-reduce, compiler 0004, O2(135). Worse: +0.0 (710), helper (8320), m2c draft (8180). No local repairs available. Do not repeat.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796038244.6625721,
-  "score_before": 275,
-  "score_after": 275
- },
- {
   "function": "func_8003A25C",
   "text": "Rechecked baseline 2692 (437 target insns vs 441 candidate). Old handoff saying candidate frame only saves ra/fp is obsolete: candidate already emits all 11 saves (s0-s7, fp, ra), just 8 bytes lower. Real prologue diff: target addiu $sp,-0x48 with saves at 0x20..0x44; candidate -0x40 with saves at 0x18..0x3c; candidate also emits an extra nop at instruction 30. Overall 169 differing rows (3 opcode, 124 register, 22 stack, 3 branch-target, 3 operand, 4 reordered, 7 inserted, 3 deleted). Session compile was a comment-only baseline patch; no structural edit tested. Score 1595 was reported only under sn-n64-272-0001-as0004, not the function's own profile.\nComment-only baseline recheck: score 2692, same 169-row diff; frame 0x40 vs target 0x48, all 11 callee saves present but shifted by 8 bytes, extra nop at target index 30.\nNo score change (2692); no structural edit attempted this session.",
   "by": "opencode-hy4-flash-free-7",
@@ -45074,14 +44944,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
-  "function": "func_80065D74",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Score 115 (4 diff rows, all FP allocation) under sn-n64-272-0001-as0004 -O1; assigned profile 275. Target allocates first f64 v1 to $f2 with `mov.d f2,f0` in both branch arms and `add.d f2,f2,f2`; every C we produce allocates v1 to $f12 with `add.d f12,f0,f0` (one missing mov.d). New this session: declaration reorder (v0/base/v1 in all orders), `f64 tmp = func_80075320(...); v1 = tmp+tmp`, `v1 = v1+v1`, `2.0*v1`, `register f64 v1`, extra dead f64 local \u2014 all exactly 115, so declaration order/expression shape cannot move the pseudo. Prior agents tried 104 attempts including all flags (-mgp32/-mfp32/-mfp64/-mips2/-g/-fno-schedule-insns/-fno-gcse/-fno-strength-reduce/-fno-expensive-optimizations/-fomit-frame-pointer), O2/O3 (135), other compilers (0004 also 115, others worse), prototype variants and >20 source shapes. Looks like a compiler/assembler-profile mismatch, not a C-shape problem. register-asm(\"f2\") is rejected as inline assembly.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796044495.256692,
-  "score_before": 275,
-  "score_after": 275
- },
- {
   "function": "func_800F211C",
   "text": "490-insn UI function. Profile: gcc-2.7.2-kmc -O1, frame 0x60, -O0 scores 91770 / sn64 -O2 23895. Best 11160 (saved_best, 4-arg func_800577C0 calls). Target facts: func_800577C0 takes 6 args (a0,a1,0xFF,a3,0,0x1000); sw $zero,0x10($sp)/sw $s3,0x14($sp) before each call; 0x1000 hoisted into $s3 at .L800F21B0; var_s2 (index into D_80108220+0x488) lives in $s2, var_s0 in $s0, temp_s1 in $s1, var_s4 in $s4, var_fp in $fp, var_s6 in $s6. Remaining diff: 210 rows; $s2/$s3 flipped, extra lui/lw reloads of D_80096A0C at lines 72/78/80, lbu results in $v1 instead of $v0, byte-value index in loop1 unequal arm. Tried and FAILED: (1) 6-arg prototype+calls -> 12055, constant into $s2 not $s3; (2) explicit cst1000 local -> 12667, frame grew to 0x68, constant into $s7; (3) reordering var_s2 declaration first -> still $s3. Next step: from saved_best, try making the compiler-temp 0x1000 lower priority than var_s2 (GCC local-alloc orders by floor_log2(refs)*refs/live_insns) e.g. by using literal 0x1000 in only the loop1 calls and letting CSE propagate, or by restructuring var_s2 uses so it has more refs/shorter live range; verify frame stays 0x60 and $s2 holds var_s2.",
   "by": "opencode-hy4-flash-free-7",
@@ -45089,14 +44951,6 @@
   "score_before": 11500,
   "score_after": 11160,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:23bc95e51bb967b9877c87df73a2b3fb874677b80ec9e44da1617cf8d24099fe"
- },
- {
-  "function": "func_80065D74",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Assigned profile gcc-2.7.2-kmc -O1 -g gives 275; score 115 under sn-n64-272-0001-as0004 (also 115 under sn-n64-272-0004) with the saved C. Only 4 diff rows, all FP register allocation: target `mov.d f2,f0` in both arms, `add.d f2,f2,f2`, `mul.d f20,f2,f0`; ours `mov.d f12,f0` in then arm, `add.d f12,f0,f0` (combine removed second mov.d), `mul.d f20,f12,f0`. So v1 must be allocated to $f2 instead of $f12. Tried and judged under as0004 (all stayed 115 unless noted): func_80075320 s64 vs u64 declaration, func_800750F0 4-arg declaration (1267), declaration order permutations (v0/v1/base in four orders), `v1 = 2 * v1`, `base = D_80027178 * v1`, loading the scale into a local before the if/else (720, v1 moved to f0 and scale to f20, opposite of target). Compiler matrix: sn-n64-272-0001 1015, 0004 115, 0006 310, kmc 275, gcc-2.8.1-pm-sn-as 1330, as0004 -mfp64 115. Prior agents tried six source shapes, full flag matrix and local repairs, all 115.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796045857.4869661,
-  "score_before": 275,
-  "score_after": 275
  },
  {
   "function": "func_80226920_code_80222D60",
@@ -45229,15 +45083,6 @@
   "score_before": 145,
   "score_after": 145,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8551d4033f0f43d5bc6c7afffcda37bf0c6de7d400b1619c051f9dbba06dd41c"
- },
- {
-  "function": "func_80065D74",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796410255.417783,
-  "score_before": 275,
-  "score_after": 275,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
  },
  {
   "function": "func_800D3764",
@@ -46021,15 +45866,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d472d9d4374268b99dc3f0db420cb281546cb5cc5b708bf4147a170a55c9448f"
  },
  {
-  "function": "func_80065D74",
-  "text": "Use diagnostic trial 25ae14b88e0d149acece as the semantically closest source/profile: all three unsigned-to-double casts with sn-n64-272-0001-as0004 -G0 -mips3 -O1 -g scored 20. Only four operands differ ($f12 instead of $f2 throughout first cast/product). Same C scores 1070 on assigned KMC, mostly unresolved compiler helpers; hybrid best 180. First product fusion, operand swap, const multiplier, and -g removal still 20; final explicit signed cast worsens to 670. Next step: test direct final expression with struct-typed fields in the score-20 diagnostic profile to change pseudo lifetimes.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796481126.553045,
-  "score_before": 275,
-  "score_after": 180,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
- },
- {
   "function": "func_80059EE0",
   "text": "3585\u21923520: explicit signed shift pair for first height ladder recovers s2 for argument carrier. Second shift pair 3530, second ladder if/else 6810, reordering x/y copies ties and fixes neither ordering nor allocation. Palette still in s1 (target s3) and packet cursor / sync literal allocation differs throughout.",
   "by": "api-gpt-6.2-sol-2",
@@ -46127,5 +45963,169 @@
   "score_before": 100,
   "score_after": 80,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f05e1afd3259e4b9930e37f75ebe01bd0fc1039dcdaab51df7f7433534cd9c32"
+ },
+ {
+  "function": "func_80065D74",
+  "text": "Profile probe: this saved C scores 5945 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 9444 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1795636303.046188,
+  "score_before": 9444,
+  "score_after": 5945,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
+ },
+ {
+  "function": "func_80065D74",
+  "text": "Best saved score 275 (97.5% match, 109 insns vs 111 target) with revision ebf24e3d677e2c7980c8. Remaining diffs are only 7 rows, all one GCC fp-allocation issue: target keeps block-1's f64 result in $f2 (`mov.d $f2,$f0`, `add.d $f2,$f2,$f2`, `mul.d $f20,$f2,$f0` in the second call's delay slot), mine uses $f12 (`mov.d $f12,$f0`, `add.d $f12,$f0,$f0`, mul before the jal) and lacks the second `mov.d`. func_800750F0 is a 64-bit compare: declare `s32 func_800750F0(u64,u64)` and call `func_800750F0(t, 0)`; func_80075320 takes one u64. The half expression is `(t & 1) | (t >> 1)` (rotate-right by 1; s0 is the HIGH word). func_80075130 returns s64 and takes f64. Tried and judged: (u64,s32,s32) signature = 805; declaration reorder / register / extra f64 temp / `2.0*x` vs `x+=x` / single shared f64 var = 275 (neutral) or 545 (worse); -O2 = 580; sn-n64-272-0001 = 1705.\n(u64,s32,s32) prototype; declaration order permutations; register f64; extra f64 temp v2; single f64 variable for all blocks; 2.0*x vs x+=x; -O2 flags; sn-n64-272-0001 compiler\n(u64,u64) prototype for func_800750F0 improved 805 -> 275; all other edits were neutral (275) or worse (545/580/1705)",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795910378.63798,
+  "score_before": 8480,
+  "score_after": 275,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
+ },
+ {
+  "function": "func_80065D74",
+  "text": "Best remains 275 (revision ebf24e3d677e2c7980c8). Tried: else-branch `v1 += v1` vs `h+h` vs `y` temp (all 275, $f12 vs target $f2); per-branch `base = v1*D` duplication (855, worse). Remaining diff: target keeps the else-branch double in $f2 and the then-branch result also in $f2; ours uses $f12.\nelse-branch temp/ordering variants and per-branch base multiply\nall stayed at 275 except per-branch base (855)",
+  "by": "claude-haiku-8",
+  "created_at": 1795919728.361802,
+  "score_before": 275,
+  "score_after": 275,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
+ },
+ {
+  "function": "func_80065D74",
+  "text": "Plateau at 275 (97.5%) under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float; no C change this claim improved it. Tried: the saved C as is (275), and the same C under the -g profile (1015, worse: the constant load becomes two lwc1 instead of ldc1 and the spill becomes swc1). The only real diff is FP allocation: target keeps the else-branch double in $f2 (`mov.d $f2,$f0; add.d $f2,$f2,$f2; mul.d $f20,$f2,$f0`), ours uses $f12. Already judged 11+ times by other agents. Next step: none in C; this needs a register-allocation-level change not reachable by source rewriting here.",
+  "by": "claude-haiku-2",
+  "created_at": 1795922904.1457868,
+  "score_before": 275,
+  "score_after": 275,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
+ },
+ {
+  "function": "func_80065D74",
+  "text": "No match. Key finding: the function's effective stock 0001 profile is wrong \u2014 the saved C scores only 275 there, but 115 (99.0%) under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float AND under sn-n64-272-0004 with the same flags. Remaining as0004 diff is 4 rows: target has an extra `mov.d $f2,$f0` immediately after the else-branch func_80075320 call, keeps the first block's result in $f2 (ours $f12), and the merge j target is 4 bytes further; no other differences. Tried under as0004 with no change from 115: ternary expression for the first block, separate f64 temp for the doubled result, `h+h`, `h; v1=h; v1+=h`, `*2.0`, `(f64)` casts, register f64, declaration-order permutations, initialized locals, do-while wrappers, per-branch base multiply (955, worse), -g, -O2/-O3, -fno-schedule-insns*, -fno-peephole, -fno-cse*, -mfp64. Past agents' own-profile trials were all 275 or worse. This needs a source shape that makes GCC copy the call result into a caller-saved FP temp ($f2) instead of coalescing it with the FP-argument register $f12.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795928810.707856,
+  "score_before": 275,
+  "score_after": 275,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
+ },
+ {
+  "function": "func_80065D74",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at low effort; no compile run this claim. Carried-over state: saved C scores 115 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (275 under the function's own profile). Remaining diff per prior notes: target keeps the else-branch double in $f2 (extra `mov.d $f2,$f0` after the func_80075320 call), so the first block's result is not kept in $f0. Next step: confirm the 115 with try_compiler, then try a source form where the else-branch uses a separate f64 temp (e.g. `f64 w = func_80075320(...); v1 = w + w;`) so the add targets $f2 rather than $f0.",
+  "by": "claude-haiku-1",
+  "created_at": 1795930322.176262,
+  "score_before": 275,
+  "score_after": 275
+ },
+ {
+  "function": "func_80065D74",
+  "text": "Not matched. Best 115 under sn-n64-272-0001-as0004 (saved 275 under the function's own profile). Remaining diff is one register/copy in the else branch. The temp-doubling spelling did not change the output. Stopped at low effort, not at the budget limit.",
+  "by": "claude-haiku-6",
+  "created_at": 1795931334.879176,
+  "score_before": 275,
+  "score_after": 275,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
+ },
+ {
+  "function": "func_80065D74",
+  "text": "Not matched. Under sn-n64-272-0001-as0004 the best is 115 (99.0%); under the own profile the saved best is 275 (97.5%). Remaining diff is only the else-branch copy/register: target does `mov.d $f2,$f0` then `add.d $f2,$f2,$f2` and mul.d reads $f2; mine doubles in place into $f12. Tried this session, all still 115 under as0004: `v1 = v1 + v1` instead of `v1 += v1`; reordering locals (`f64 base` first). Earlier: temp `h` doubling, default profile. Next step: force a copy at the join, e.g. assign the else result to an outer-scope local, then double it; or split the first-branch result into a shared variable declared before the if.",
+  "by": "claude-haiku-5",
+  "created_at": 1795932306.082515,
+  "score_before": 275,
+  "score_after": 275,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
+ },
+ {
+  "function": "func_80065D74",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best unchanged: revision ebf24e3d677e2c7980c8 scores 115 (99.0%) under sn-n64-272-0001-as0004 (own profile 275). Residual is a single FP register/copy: target `mov.d $f2,$f0` in both branches and `add.d $f2,$f2,$f2` in the else, ours puts v1 in $f12 with `add.d $f12,$f0,$f0`. Tried this session via compiler_experiments under as0004, all unchanged: separate f64 temp then `tmp+tmp`, `2.0 * func_80075320(...)`, `v1 * 2.0`, reversed f64 declarations, swapped base-multiply operands, func_80075320(s64) prototype, -mips2, -g, -fno-gcse, -fno-schedule-insns, -fno-expensive-optimizations. Worse: s32 func_80075130 return (315), O2 (135), full m2c-style rewrite with four separate f64 locals (1317). If an exact as0004 C is found, use suggest(...compiler=sn-n64-272-0001-as0004...).",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795934481.744902,
+  "score_before": 275,
+  "score_after": 275
+ },
+ {
+  "function": "func_80065D74",
+  "text": "Under sn-n64-272-0001-as0004 or sn-n64-272-0004 (-G0 -mips3 -O1 -mgas -meb -mhard-float) the same C scores 115 instead of 275: the second func_800750F0 call's `mul.d` moves back before the jal and the delay-slot nop matches. Only the first block's FP allocation remains wrong (target $f2, ours $f12, plus target's extra `mov.d $f2,$f0` before `add.d`). >20 source/flag variants under as0004 all stayed 115, so the remaining diff is likely compiler-build-specific; try_compiler/suggest as0004 once an exact C is found.\n\nBest C (score 275, rev ebf24e3d677e2c7980c8) is correct semantics: func_800750F0(u64,u64) comparator, func_80075320(u64), half = (x&1)|(x>>1), func_80075130(f64)->s64 stored at arg0+8, tail call func_80065AD8 when D_800BD389==0. Only 7 diff rows remain. Key new evidence: the identical C scores 115 under sn-n64-272-0001-as0004 and sn-n64-272-0004 (compiler_experiments), where the second call's mul.d moves before the jal and delay-slot nop matches; only first-block FP allocation remains ($f2 target vs $f12 ours, plus target's extra mov.d before add.d). Tried without effect under as0004: declaration permutations, temp locals/prod/diff, single shared f64 var, 2.0*x vs +=, ternary, cast, s64/u64 t, extra locals, -O2, -O0-like flags, -fno-gcse/-fno-inline/-fno-peephole, -mfp64, all SN64 builds, 0006, 970404, 2.8.1, IDO. register-asm rejected as inline asm. A second agent's matching compiler-map evidence for neighbouring func_80066E04 suggests this range may be built by 0001+0004 assembler.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1795983171.982858,
+  "score_before": 275,
+  "score_after": 275,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
+ },
+ {
+  "function": "func_80065D74",
+  "text": "Saved best unchanged: rev ebf24e3d677e2c7980c8 (score 275 under function's own profile). Under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float the same C scores 115; try_compiler diff shows only 4 rows left: target `mov.d $f2,$f0` in the then arm, an extra `mov.d $f2,$f0` in the else arm, `add.d $f2,$f2,$f2` vs ours `add.d $f12,$f0,$f0`, and `mul.d $f20,$f2,$f0` vs ours `$f12`. as0004 already fixes the mul-before-jal scheduling and delay-slot nop. Tested this session under as0004: declaration reorder (v0/v1/base), `v1 += v1` -> `v1 = v1 + v1`, nested temporary in else, `v1 *= 2.0`, `register f64 v1`, commutative `base = D * v1`, block-scoped locals, and a static inline dbl() helper with ternary -- all stayed at 115 or regressed (315/2780). Other compilers: 0004 115, 0006 310, 970404 1415, KMC 755, 281 470; -O2/-O3 135, -O1 -g 115. Flags -fno-regmove/-fno-cse fail to compile; -fno-peephole/-fno-schedule-insns/-fno-strength-reduce all 115. Residual appears to be a compiler FP register-allocation choice ($f2 vs $f12) not reachable by source edits.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795992370.2617118,
+  "score_before": 275,
+  "score_after": 275,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
+ },
+ {
+  "function": "func_80065D74",
+  "text": "Saved best rev ebf24e3d677e2c7980c8: 275 under the function's own sn-n64-272-0001 -O1 profile (7 diff rows); the identical C scores 115 under sn-n64-272-0001-as0004 or sn-n64-272-0004 -G0 -mips3 -O1 (only 4 diff rows) \u2014 by far the closest profile. Under as0004 the only 4 diff rows are all in the first FP block: target `mov.d $f2,$f0` in the then-arm delay slot (ours `mov.d $f12,$f0`), an extra `mov.d $f2,$f0` in the else arm (ours omits it), `add.d $f2,$f2,$f2` (ours `add.d $f12,$f0,$f0`), `mul.d $f20,$f2,$f0` (ours `$f12`). i.e. the first value `v1` is allocated to $f2 in the target and $f12 in every C we can produce, and the target does a separate copy-then-double while ours folds the copy into the add. Compiler/flags: as0004/0004 -O1 \u00b1-g/-g3/-mfp64/-mgp32/-fno-strength-reduce/-fno-schedule-insns/-fno-expensive-optimizations/-fomit-frame-pointer all stay 115; -O2/-O3 give 135; KMC -O1 -g 275; IDO/281/2.8.1/970404/0006 much worse. >20 source variants unchanged at 115: declaration order, register/volatile hints, initialising v1, separate tmp in else arm, `*2.0` instead of `v1+=v1`, commuting the multiply, a temp for the global, direct assignment of func_80075130 to the store, an f64 arg temp, and an inline get_f() helper (much worse, 2780). register-asm(\"f2\") is rejected as inline assembly. Looks like a compiler/assembler-profile mismatch, not a C-shape problem.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1795994255.4687831,
+  "score_before": 275,
+  "score_after": 275,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
+ },
+ {
+  "function": "func_80065D74",
+  "text": "Compiler detection: func_80065D74's saved C scores 115 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -g, 275 under its own settings. Evidence: 1 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "permuter",
+  "created_at": 1796001402.5723362,
+  "score_before": 275,
+  "score_after": 115
+ },
+ {
+  "function": "func_80065D74",
+  "text": "Profile probe: this saved C scores 135 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 275 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796001412.482458,
+  "score_before": 275,
+  "score_after": 135
+ },
+ {
+  "function": "func_80065D74",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Score 115 under sn-n64-272-0001-as0004 -O1 (native ldc1; kmc own profile gives 275). Only 4 diff rows: FP allocation. Target keeps v1 in $f2 (`mov.d f2,f0` in then-delay and before `add.d f2,f2,f2`, then `mul.d f20,f2,f0`); ours uses $f12 (`mov.d f12,f0`, `add.d f12,f0,f0`). gcc passes: pseudo74(v1) -> $f12, pseudo75(v0) -> $f0, pseudo76(base) -> $f20. All tested neutral at 115: prototype u64->s64, decl order, v1+=v1 vs *2.0 vs 2.0*v1, temp result var, separate v0_2, unary plus, (f64)base, -mgp32/-mfp32/-mfp64/-mips2/-g/-fno-schedule-insns/-fno-gcse/-fno-strength-reduce, compiler 0004, O2(135). Worse: +0.0 (710), helper (8320), m2c draft (8180). No local repairs available. Do not repeat.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796038244.6625721,
+  "score_before": 275,
+  "score_after": 275
+ },
+ {
+  "function": "func_80065D74",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Score 115 (4 diff rows, all FP allocation) under sn-n64-272-0001-as0004 -O1; assigned profile 275. Target allocates first f64 v1 to $f2 with `mov.d f2,f0` in both branch arms and `add.d f2,f2,f2`; every C we produce allocates v1 to $f12 with `add.d f12,f0,f0` (one missing mov.d). New this session: declaration reorder (v0/base/v1 in all orders), `f64 tmp = func_80075320(...); v1 = tmp+tmp`, `v1 = v1+v1`, `2.0*v1`, `register f64 v1`, extra dead f64 local \u2014 all exactly 115, so declaration order/expression shape cannot move the pseudo. Prior agents tried 104 attempts including all flags (-mgp32/-mfp32/-mfp64/-mips2/-g/-fno-schedule-insns/-fno-gcse/-fno-strength-reduce/-fno-expensive-optimizations/-fomit-frame-pointer), O2/O3 (135), other compilers (0004 also 115, others worse), prototype variants and >20 source shapes. Looks like a compiler/assembler-profile mismatch, not a C-shape problem. register-asm(\"f2\") is rejected as inline assembly.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796044495.256692,
+  "score_before": 275,
+  "score_after": 275
+ },
+ {
+  "function": "func_80065D74",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Assigned profile gcc-2.7.2-kmc -O1 -g gives 275; score 115 under sn-n64-272-0001-as0004 (also 115 under sn-n64-272-0004) with the saved C. Only 4 diff rows, all FP register allocation: target `mov.d f2,f0` in both arms, `add.d f2,f2,f2`, `mul.d f20,f2,f0`; ours `mov.d f12,f0` in then arm, `add.d f12,f0,f0` (combine removed second mov.d), `mul.d f20,f12,f0`. So v1 must be allocated to $f2 instead of $f12. Tried and judged under as0004 (all stayed 115 unless noted): func_80075320 s64 vs u64 declaration, func_800750F0 4-arg declaration (1267), declaration order permutations (v0/v1/base in four orders), `v1 = 2 * v1`, `base = D_80027178 * v1`, loading the scale into a local before the if/else (720, v1 moved to f0 and scale to f20, opposite of target). Compiler matrix: sn-n64-272-0001 1015, 0004 115, 0006 310, kmc 275, gcc-2.8.1-pm-sn-as 1330, as0004 -mfp64 115. Prior agents tried six source shapes, full flag matrix and local repairs, all 115.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796045857.4869661,
+  "score_before": 275,
+  "score_after": 275
+ },
+ {
+  "function": "func_80065D74",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796410255.417783,
+  "score_before": 275,
+  "score_after": 275,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
+ },
+ {
+  "function": "func_80065D74",
+  "text": "Use diagnostic trial 25ae14b88e0d149acece as the semantically closest source/profile: all three unsigned-to-double casts with sn-n64-272-0001-as0004 -G0 -mips3 -O1 -g scored 20. Only four operands differ ($f12 instead of $f2 throughout first cast/product). Same C scores 1070 on assigned KMC, mostly unresolved compiler helpers; hybrid best 180. First product fusion, operand swap, const multiplier, and -g removal still 20; final explicit signed cast worsens to 670. Next step: test direct final expression with struct-typed fields in the score-20 diagnostic profile to change pseudo lifetimes.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796481126.553045,
+  "score_before": 275,
+  "score_after": 180,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
  }
 ]
