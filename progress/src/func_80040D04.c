@@ -57,18 +57,25 @@ block_4:
     var_a1 = ((*(s32 *)((s8 *)arg0 + 0x1F4)) + 0x2000) / 3;
     var_v1 = add_0x1B00 << 0xC;
     temp_lo = var_v1 / var_a1;
-    var_s1 = (*(s16 *)((s8 *)arg0 + 0x222)); temp_lo_2 = var_s1 * ((*(s32 *)((s8 *)arg0 + 0x1F4)));
-    do { var_v1 = temp_lo_2; } while (0);
-    if (temp_lo_2 < 0) {
-        var_v1 = temp_lo_2 + 0xFFF;
+    var_s1 = (*(s16 *)((s8 *)arg0 + 0x222)); var_s1 = var_s1 * ((*(s32 *)((s8 *)arg0 + 0x1F4)));
+    var_v1 = var_s1;
+    if (var_s1 < 0) {
+        var_v1 = var_s1 + 0xFFF;
     }
     temp_v0_3 = (*(s32 *)((s8 *)arg0 + 0x84));
     var_s2 = abs(temp_v0_3);
     temp_a0_2 = (*(s32 *)((s8 *)arg0 + 0x1DC));
     var_s1 = var_v1 >> 0xC;
-    do { if (var_s2 < (temp_a0_2 / 2)) {
+    loop_goto_1:
+    {
+ if (var_s2 < (temp_a0_2 / 2)) {
         var_s1 = ((s32) (var_s1 + ((u32) var_v1 >> 0x1F)) >> 1) + ((s32) (var_s1 * var_s2) / temp_a0_2);
-    } } while (0);
+    }
+    }
+    if (0)
+    {
+        goto loop_goto_1;
+    }
     if ((*(s16 *)((s8 *)arg0 + 0x21C)) >= 0) {
         func_80030AC0((*(s16 *)((s8 *)arg0 + 0x21E)), (s32) (s16) temp_lo);
         func_80030B88((*(s16 *)((s8 *)arg0 + 0x21E)), arg0 + 0xD4, (s16) var_s1);
