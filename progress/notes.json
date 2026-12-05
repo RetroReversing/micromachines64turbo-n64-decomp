@@ -8381,14 +8381,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:186808b73669bb5a8c446b68eeacbb3b0f4a01222a21c66bf18eb628c56bd1e0"
  },
  {
-  "function": "func_800F0810",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Draft (e673a03857aea0ad1869) still uses M2C_FIELD(...) and M2C_UNALIGNED32(...) macros and has no real struct types, so it cannot be scored as-is. It must be rewritten with real struct/pointer access first. Historical best 8948 is under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (the function's own profile scored 10691). Next step: split the function into its three blocks (the D_800AD1E4 display-list writes, the func_8002AA1C matrix blocks, and the final sprintf/func_8004D03C text block) and match each block as a separate test before combining.",
-  "by": "claude-haiku-2",
-  "created_at": 1795916917.224032,
-  "score_before": 8948,
-  "score_after": 8948
- },
- {
   "function": "func_800D8CB0",
   "text": "Saved best 435 (99.1%). Remaining diff is the abs block after the func_800494A0 call: target keeps var_v0 in $v0 and loads *(arg0+0x4C) into $v1 before `bltzl $v0`/`negu $v0`. Local edits tried this pass (590, 535) moved the abs onto a copy or put the pointer in $s0; no improvement over saved best. Next step: start from saved_best (435) and test whether the 0x4C pointer needs to be a local `s32 *` read immediately after the call, using compile_patch on that single block only.",
   "by": "claude-haiku-1",
@@ -18298,14 +18290,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:043bd4e896a3fc850070b60ba8dfd7be06717185fd25545dd311fb9e1a1323f9"
  },
  {
-  "function": "func_800F0810",
-  "text": "Not compiled this session. The saved draft (e673a03857aea0ad1869) still uses M2C_FIELD/M2C_UNALIGNED32 and untyped M2C_UNK pointers, so it cannot be scored as-is. Known issues from prior notes: 0xe0 frame vs target 0xd8, lwc1 where target uses ldc1 for double constants, and the M2C_UNALIGNED32 link error. Next step: replace M2C_FIELD with real struct pointer types for arg0 (offsets 0x1C,0x20,0x24,0x48,0x62,0x64,0x6C,0x70,0x74,0x78) and D_800AD1E4/D_800AD200, then compile the 0x8948 variant under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g with try_compiler.",
-  "by": "claude-haiku-5",
-  "created_at": 1795946653.170212,
-  "score_before": 8948,
-  "score_after": 8948
- },
- {
   "function": "func_80065AD8",
   "text": "Decoded the algorithm: func_800753C0(s64 a, s64 b) is an s64 divide helper (wrapper around func_800753E0; v0=hi,v1=lo quotient). Target calls it 4x: q1=n/10 (spilled 0x18/0x1C), n=n-q1*10 (0x10/0x14), q2=q1/10, q1-=q2*10, q3=q2/10, q2-=q3*10, q4=q3/6, q3-=q4*6; then 32-bit magic /10 (CCCCCCCD) and /6 (AAAAAAAB) digit splits. Current C uses explicit s64-signature calls so the linker resolves them. Best 9202; frame -0x50 vs target -0x48, arg0 lands in $s4 instead of $s6, target uses sw/lw at 0x10/0x14 and 0x18/0x1C with t0/t1 while candidate uses different slots. Final two stores read [sp+0x1F] and [sp+0x17] (high bytes of spilled q1/n low words), not plain r1/r0.",
   "by": "opencode-hy4-flash-free-2",
@@ -19960,15 +19944,6 @@
   "score_before": 20414,
   "score_after": 16989,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:625306b9841d3dc0354a032ec461328c5289dfefc2189d99f4a80b002ced26c1"
- },
- {
-  "function": "func_800F0810",
-  "text": "Compiled once. Best candidate revision fdacaefa1bb171e1abe1: score 10351 (85% match, 703 vs 699 insns). The only edit was replacing M2C_UNALIGNED32(...) with *(u16 *)&D_800CE0E0; the macro was the link error, so the candidate now links.\nStill differing: frame is 0xe0 in candidate vs 0xd8 in target, so every stack slot is shifted by 8. Locals are too big; the target saves $ra at 0xcc and $s0-$s7 down to 0xa8, and spills f20 with sdc1 at 0xd0. Candidate uses lwc1 for D_800CE140 where target uses ldc1 for the f64 constants (D_800CE148/150/158 and 168/170/178/180 need f64 types, so D_800CE140 and D_800CE160/188 are f32).\nNext step: shrink the locals so the frame becomes 0xd8 (drop one 8-byte temp, e.g. temp_ft0_3 or the sp40 array), then fix the f64 vs f32 constant types so the ldc1 forms appear. Then compare registers.\nTried: only the one patch above. Not tried: struct pointer for arg0 (still M2C_FIELD).",
-  "by": "claude-haiku-1",
-  "created_at": 1795953240.256717,
-  "score_before": 10691,
-  "score_after": 10351,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ddd3acf0430e3c9ea6d34cb216e3bc463730520bf74ea7664d8448879bbd40ca"
  },
  {
   "function": "func_8023CFC4",
@@ -28430,14 +28405,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:c38f0c9d79e713ea30d95cf5a6a8abcaf7a4507603ee0f9f5a50f40859615659"
  },
  {
-  "function": "func_800F0810",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Extremely hard 699-insn function. Best 10351 (project profile sn-n64-272-0001), ~136 attempts across agents; no progress. Same source scores 7008 under sn-n64-272-0001-as0004 (see brief's 'closer attempt'); still far from exact, so compiler alone is not the answer. Prototype review flags 3 callee signature conflicts (func_8002AA1C, func_800576E4, func_80057B60) to fix jointly. Saved best has uninitialized `unset_v0` (sprintf arg) and array-based local copies (sp28[4], sp38[3]) where the m2c draft uses separate scalars and M2C_UNALIGNED32 word copies of D_800CE0E0. Target unaligned word copies likely need a byte-aligned aggregate-copy shape. Local-repair discovery is paused at generation budget (77+ proposals), not exhausted.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796025757.518097,
-  "score_before": 8948,
-  "score_after": 8948
- },
- {
   "function": "func_8005271C",
   "text": "Improved best 10118 -> 9995 (verified) with three structural fixes on revision 99dcd2e83222245affce: removed bogus function-entry `D_800B8568 = 0;` (target has no such entry store), moved that zero store into block_23 after `D_800B8560 = 2;` (target .L80052874), kept `func_800CFDEC(var_a0)` (target jal has no extra $a0 setup because $a0 already holds var_a0), and added `s32 *var_v1 = (s32*)D_800B8580` in the else path reused for the -1 decrement (creates the target's $s3 base, frame now 0x40). Clean m2c-draft rewrite without `volatile u64 scratch[3]` scored 13496 (frame 0x20); do not drop the scratch padding. Flat early-exit rewrite and `!= D_80093264` both scored 10305 (worse; the latter alone is the cause). Remaining 187 diff rows are mostly reordering/branch polarity: target still has beql $v0,$zero at row 115, early jumps to common exit +0x3f0, and `lui $a0,%hi(D_80093264)` where ours uses $v1.",
   "by": "opencode-hy4-flash-free-7",
@@ -29118,15 +29085,6 @@
   "score_after": 16989
  },
  {
-  "function": "func_800F0810",
-  "text": "Giant 699-insn function; 146 prior attempts, best verified 8021 (saved_best 73bd21d305ce10ade531). This session: one try_local_repairs(compare=true, 3 trials) on 664e8b315371a6942687 - hoisting D_800AD1E4 base gave 9376, unset_v0 s32->u32 identical 8311, moving sp7F declaration gave 8309; all far from match. Recovered saved_best. Frame 224 candidate vs 216 target; ~169-171 mismatch rows; prototype disagreements on func_8002AA1C/func_800576E4/func_80057B60 unresolved. A separate as0004 profile scored 7008 on similar source.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796030544.990933,
-  "score_before": 8021,
-  "score_after": 8021,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:ddd3acf0430e3c9ea6d34cb216e3bc463730520bf74ea7664d8448879bbd40ca"
- },
- {
   "function": "func_8023CFC4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Invalid extent: 751-insn function's last words are `jal func_84283428` with a jal in the delay slot (data misidentified as code); m2c generation fails on missing delay slot, no candidate C exists. Prior agents reported the real end at 0x8023DB78 (next function 0x8023DB80). get_boundary_evidence failed twice with 'project changed while reading' (concurrent agents). No compilation possible; boundary left to review.",
   "by": "opencode-hy4-flash-free-4",
@@ -29500,14 +29458,6 @@
   "created_at": 1796033523.947413,
   "score_before": 6877,
   "score_after": 6877
- },
- {
-  "function": "func_800F0810",
-  "text": "[Released without compiling it once; notes not checked by a compile.] 699-insn function, 146+ prior attempts, no progress. Prototype review flagged 3 callee signature conflicts (func_8002AA1C among them); shared knowledge: for SN64 GCC -O1, a missing prototype silently drops trailing stack args \u2014 verify each extern's full arg list before touching instruction order. Same C scores much better under sn-n64-272-0001-as0004 (5703) but still far, so compiler profile alone is not the answer. Original m2c source has D_800CE0E0 used as Copy8; preserve that.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796033616.1084511,
-  "score_before": 8021,
-  "score_after": 8021
  },
  {
   "function": "func_80090EB0",
@@ -30683,14 +30633,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:043bd4e896a3fc850070b60ba8dfd7be06717185fd25545dd311fb9e1a1323f9"
  },
  {
-  "function": "func_800F0810",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Inherited 699-instruction claim; best verified 8021 under sn-n64-272-0001 (revision 73bd21d305ce10ade531), identical C scores 5703 under sn-n64-272-0001-as0004. 149 attempts by 4 agents; hoisting D_800AD1E4 base, unset_v0 s32->u32, sp7F declaration move and 5 explicit patches all scored worse or far from a match; saved_best recovered. Advisory prototype conflicts: func_8002AA1C, func_800576E4, func_80057B60.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796047586.469432,
-  "score_before": 8021,
-  "score_after": 8021
- },
- {
   "function": "func_80231A00_code_8022EED0",
   "text": "Fresh compile of revision b484866b48cebba1e510: score 9060 (82.2%), 505 insns vs target 511, 227 differing rows (13 opcode, 35 register, 95 stack, 3 branch, 20 operand, 23 reordered, 16 inserted, 22 deleted). First diff rows 0-10: target frame -0x148 and saves ra@0x144, fp@0x140, s7@0x13c..s0@0x120 (10 callee-saved regs); ours frame -0x140 saves ra@0x13c, s0-s7 (9). Target therefore holds one more long-lived value than ours and GCC spills into $fp. Prior agent's attempt to grow the frame by enlarging arrays scored worse (9174); adding a live local, not padding, is likely required. Also target uses `sltiu $v0,$v0,1` x8, `and $v0,$t0,$v0` x4, `beqz $v0,0x440` x4, ours `sltu $v1,$zero,$v1`, `or $v1,$v1,$v0`, `bnel $v1,$zero,...` \u2014 the final condition is built with explicit bool-AND of four byte results in the target, not OR-of-nonzero. Near D_8022E2E8 both target and ours use lwc1 on the returned struct field and ldc1 on the globals, so that load width is already right; the objective's 'one load width' is elsewhere (diff summary lists 4 extra lwc1 $f3 in ours). as0004 profile scores 8470.",
   "by": "opencode-hy4-flash-free-6",
@@ -30840,14 +30782,6 @@
   "created_at": 1796049228.222238,
   "score_before": 8630,
   "score_after": 8630
- },
- {
-  "function": "func_800F0810",
-  "text": "[Released without compiling it once; notes not checked by a compile.] 699-instruction graphics command builder; best score 8021 after 149 attempts by 4 agents. Not making progress \u2014 releasing for a more tractable function.\nMeasured objective (get_function work): stack frame mismatch. Target `addiu $sp,$sp,-0xD8`, ra at 0xCC($sp); candidate `addiu $sp,$sp,-0xE0`, ra at 0xD4($sp). 8 extra bytes of locals in candidate. Target saved regs start 0xA8, candidate 0xB0. Full diff: 169 differing rows (16 opcode, 30 register, 51 stack, 9 operand, 42 reordered, 12 inserted, 9 deleted).\nCompiler experiments this session (revision 73bd21d305ce10ade531, no source change): current profile sn-n64-272-0001 = 8021; sn-n64-272-0001-as0004 (same flags) = 5703 on identical C. Confirms the project compiler profile is likely wrong for this unit, but even 5703 is far from a match.\nEarlier repairs tried by prior agents: hoist D_800AD1E4 base (9376), unset_v0 s32->u32 (8311), sp7F declaration move (8309), 5 explicit patches (best 8321) \u2014 all worse than inherited 8021.\nPrototype conflicts flagged by tooling: func_8002AA1C selected void(void*,void*,void*,void*) vs caller (s32*,s16*,s16*,s32); func_800576E4 selected s16(u8,s32,u8*) vs caller s16(?,?,s32); func_80057B60 selected void(u8*,void*,s32) vs caller ?(?,s32,?). May need joint verification.\nWarning: local `unset_v0` is read (in sprintf) before anything sets it \u2014 likely an unresolved m2c artifact worth checking against target.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796049242.3751051,
-  "score_before": 8021,
-  "score_after": 8021
  },
  {
   "function": "func_80241A88_code_8022EED0",
@@ -32933,15 +32867,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
  },
  {
-  "function": "func_800F0810",
-  "text": "8021\u21927329; fixed D_80202898 byte indexing, first aggregate copy and sprintf's missing format (ROM consumes func_800EA908 v0; its callee returns the resource pointer). Direct s32 declaration and removal of the call cast rejudge identically to saved best (d39f0fb36303857cd4bf). Frame now exact. Remaining split FP loads/saves favor as0004 O1 (5009, trial 36275456b03cdb08a3ab); -mfp64 and O2 worse. Switch with 0\u20133 cases and default exit was 7517 / 5207 as0004.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796422298.8924,
-  "score_before": 8021,
-  "score_after": 7329,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ddd3acf0430e3c9ea6d34cb216e3bc463730520bf74ea7664d8448879bbd40ca"
- },
- {
   "function": "func_80231A00_code_8022EED0",
   "text": "Reduced 9060 to 7054, recovering the 0x148 frame, missing first vector stores, loop-invariant coordinate initialization, and raw address 0x80246138. as0004 diagnostic on saved C improves to 6454 (trial 991a45fa6b717136ef1c); not a match. Negated combined and separate goto condition forms emitted identical code, still OR-of-nonzero vs target AND-of-zero. Many wrong scalar spill slots and first LOAD widths remain.",
   "by": "api-gpt-6.2-sol-2",
@@ -33927,15 +33852,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  },
  {
-  "function": "func_800F0810",
-  "text": "Low progress after 40 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 11; 40 differing rows (8 opcode, 7 register, 1 stack, 1 operand, 8 reordered, 12 inserted, 3 deleted; advisory).\nTarget: sdc1 $f20, 0xd0($sp)\nCandidate: swc1 $f21, 0xd0($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0xac($sp)\n  = sw $s0, 0xa8($sp)\n| T: sdc1 $f20, 0xd0($sp) | C: swc1 $f21, 0xd0($sp)\n> T:  | C: swc1 $f20, 0xd4($sp)\n  = move $fp, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796436396.24777,
-  "score_before": 3476,
-  "score_after": 3476,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ddd3acf0430e3c9ea6d34cb216e3bc463730520bf74ea7664d8448879bbd40ca"
- },
- {
   "function": "func_80234884_code_8022EED0",
   "text": "13005 historical \u2192 9565, 185 advisory mismatches. Single typed counters repaired case 4/5/8 loop shapes; assigning raw input result back into the eventual button-mask local restored the early $s3 move/XOR/store; separate comparisons for 2/4 and direct case 6 call helped. Case 0 direct if/else scored 9875 vs 9705, coordinate cast rewrite identical. Earlier as0004 score 9575 on 10940 source (trial 116cd162538da92da96d), while 0004 scored 37081. Remaining doubles, case 0 stub, argument setup and branch/predicate scheduling.",
   "by": "api-gpt-6.2-sol-2",
@@ -33968,15 +33884,6 @@
   "created_at": 1796437227.987207,
   "score_before": 2415,
   "score_after": 2415
- },
- {
-  "function": "func_800F0810",
-  "text": "Normal profile retains split FP operations; D_800CE170 correction scores 3526 normally but as0004 O1 scores 901, then independent scale/Y reorder gives 875 (retrieve exact diagnostic trial 5210bff4093035251467). Signed casts and byte-pointer subtraction did not fix sprintf offset folding. Combining the two state ranges regressed to 4081.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796437412.09107,
-  "score_before": 3476,
-  "score_after": 3476,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ddd3acf0430e3c9ea6d34cb216e3bc463730520bf74ea7664d8448879bbd40ca"
  },
  {
   "function": "func_8006DD14",
@@ -34042,15 +33949,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:5b8f9f71bc7da20af65f70bec9a9acef8057c6457cb08461f1e6f802691717f3"
  },
  {
-  "function": "func_800F0810",
-  "text": "Reassociating the sprintf subtraction scored 3526 normal / 951 as0004 with corrected D_800CE170; -mfp64 scored 3851 and does not replace the assembler change. Best diagnostic remains 875 (5210bff4093035251467), with the $fp - 0x320 operand, two mask destination registers and late draw scheduling outstanding.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796438365.1240268,
-  "score_before": 3476,
-  "score_after": 3476,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ddd3acf0430e3c9ea6d34cb216e3bc463730520bf74ea7664d8448879bbd40ca"
- },
- {
   "function": "func_8006DD14",
   "text": "1745\u21921125, 817/816\u2192812 instructions vs target 810: the 0x47 conditional now has E700 in its delay slot (a3 vs a2), and the 0x47 and range arms carry it. Remaining structural differences: two extra global-cursor address instructions at block_small_texture, and a nop rather than E700 in the 0x46 branch delay slot. Permuting initial sync assignment before cursor in 0x44/0x45 with cursor/signedness edits did not beat 1125. Next step: give g a reaching definition in all remaining incoming arms, then use it through the entire small-texture tail.",
   "by": "api-gpt-6.2-sol-2",
@@ -34112,15 +34010,6 @@
   "score_before": 2673,
   "score_after": 2673,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:75c857e5c8ed694304ed8fb6b62f3c15972417358e235348bced7eeb907eb87d"
- },
- {
-  "function": "func_800F0810",
-  "text": "Saved 3115 after correcting D_800CE170 and computing signed x before y. Exact source/profile diagnostic 9d11e3b1a944118c181c scored 295 with sn-n64-272-0001-as0004 and explicit -G0 -mips3 -O1 -mgas -meb -mhard-float; omitting flags defaults to -O2. Current profile expands double loads and saves into word pairs. y-width and equivalent pointer subtraction variants did not improve. Next step: test moving both signed-coordinate preparations ahead of the scale as s32 locals used by both calls, judging under the as0004 profile explicitly.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796473414.3264158,
-  "score_before": 3476,
-  "score_after": 3115,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ddd3acf0430e3c9ea6d34cb216e3bc463730520bf74ea7664d8448879bbd40ca"
  },
  {
   "function": "func_80231A00_code_8022EED0",
@@ -47222,5 +47111,116 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
+ },
+ {
+  "function": "func_800F0810",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Draft (e673a03857aea0ad1869) still uses M2C_FIELD(...) and M2C_UNALIGNED32(...) macros and has no real struct types, so it cannot be scored as-is. It must be rewritten with real struct/pointer access first. Historical best 8948 is under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (the function's own profile scored 10691). Next step: split the function into its three blocks (the D_800AD1E4 display-list writes, the func_8002AA1C matrix blocks, and the final sprintf/func_8004D03C text block) and match each block as a separate test before combining.",
+  "by": "claude-haiku-2",
+  "created_at": 1795916917.224032,
+  "score_before": 8948,
+  "score_after": 8948
+ },
+ {
+  "function": "func_800F0810",
+  "text": "Not compiled this session. The saved draft (e673a03857aea0ad1869) still uses M2C_FIELD/M2C_UNALIGNED32 and untyped M2C_UNK pointers, so it cannot be scored as-is. Known issues from prior notes: 0xe0 frame vs target 0xd8, lwc1 where target uses ldc1 for double constants, and the M2C_UNALIGNED32 link error. Next step: replace M2C_FIELD with real struct pointer types for arg0 (offsets 0x1C,0x20,0x24,0x48,0x62,0x64,0x6C,0x70,0x74,0x78) and D_800AD1E4/D_800AD200, then compile the 0x8948 variant under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g with try_compiler.",
+  "by": "claude-haiku-5",
+  "created_at": 1795946653.170212,
+  "score_before": 8948,
+  "score_after": 8948
+ },
+ {
+  "function": "func_800F0810",
+  "text": "Compiled once. Best candidate revision fdacaefa1bb171e1abe1: score 10351 (85% match, 703 vs 699 insns). The only edit was replacing M2C_UNALIGNED32(...) with *(u16 *)&D_800CE0E0; the macro was the link error, so the candidate now links.\nStill differing: frame is 0xe0 in candidate vs 0xd8 in target, so every stack slot is shifted by 8. Locals are too big; the target saves $ra at 0xcc and $s0-$s7 down to 0xa8, and spills f20 with sdc1 at 0xd0. Candidate uses lwc1 for D_800CE140 where target uses ldc1 for the f64 constants (D_800CE148/150/158 and 168/170/178/180 need f64 types, so D_800CE140 and D_800CE160/188 are f32).\nNext step: shrink the locals so the frame becomes 0xd8 (drop one 8-byte temp, e.g. temp_ft0_3 or the sp40 array), then fix the f64 vs f32 constant types so the ldc1 forms appear. Then compare registers.\nTried: only the one patch above. Not tried: struct pointer for arg0 (still M2C_FIELD).",
+  "by": "claude-haiku-1",
+  "created_at": 1795953240.256717,
+  "score_before": 10691,
+  "score_after": 10351,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ddd3acf0430e3c9ea6d34cb216e3bc463730520bf74ea7664d8448879bbd40ca"
+ },
+ {
+  "function": "func_800F0810",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Extremely hard 699-insn function. Best 10351 (project profile sn-n64-272-0001), ~136 attempts across agents; no progress. Same source scores 7008 under sn-n64-272-0001-as0004 (see brief's 'closer attempt'); still far from exact, so compiler alone is not the answer. Prototype review flags 3 callee signature conflicts (func_8002AA1C, func_800576E4, func_80057B60) to fix jointly. Saved best has uninitialized `unset_v0` (sprintf arg) and array-based local copies (sp28[4], sp38[3]) where the m2c draft uses separate scalars and M2C_UNALIGNED32 word copies of D_800CE0E0. Target unaligned word copies likely need a byte-aligned aggregate-copy shape. Local-repair discovery is paused at generation budget (77+ proposals), not exhausted.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796025757.518097,
+  "score_before": 8948,
+  "score_after": 8948
+ },
+ {
+  "function": "func_800F0810",
+  "text": "Giant 699-insn function; 146 prior attempts, best verified 8021 (saved_best 73bd21d305ce10ade531). This session: one try_local_repairs(compare=true, 3 trials) on 664e8b315371a6942687 - hoisting D_800AD1E4 base gave 9376, unset_v0 s32->u32 identical 8311, moving sp7F declaration gave 8309; all far from match. Recovered saved_best. Frame 224 candidate vs 216 target; ~169-171 mismatch rows; prototype disagreements on func_8002AA1C/func_800576E4/func_80057B60 unresolved. A separate as0004 profile scored 7008 on similar source.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796030544.990933,
+  "score_before": 8021,
+  "score_after": 8021,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:ddd3acf0430e3c9ea6d34cb216e3bc463730520bf74ea7664d8448879bbd40ca"
+ },
+ {
+  "function": "func_800F0810",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 699-insn function, 146+ prior attempts, no progress. Prototype review flagged 3 callee signature conflicts (func_8002AA1C among them); shared knowledge: for SN64 GCC -O1, a missing prototype silently drops trailing stack args \u2014 verify each extern's full arg list before touching instruction order. Same C scores much better under sn-n64-272-0001-as0004 (5703) but still far, so compiler profile alone is not the answer. Original m2c source has D_800CE0E0 used as Copy8; preserve that.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796033616.1084511,
+  "score_before": 8021,
+  "score_after": 8021
+ },
+ {
+  "function": "func_800F0810",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Inherited 699-instruction claim; best verified 8021 under sn-n64-272-0001 (revision 73bd21d305ce10ade531), identical C scores 5703 under sn-n64-272-0001-as0004. 149 attempts by 4 agents; hoisting D_800AD1E4 base, unset_v0 s32->u32, sp7F declaration move and 5 explicit patches all scored worse or far from a match; saved_best recovered. Advisory prototype conflicts: func_8002AA1C, func_800576E4, func_80057B60.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796047586.469432,
+  "score_before": 8021,
+  "score_after": 8021
+ },
+ {
+  "function": "func_800F0810",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 699-instruction graphics command builder; best score 8021 after 149 attempts by 4 agents. Not making progress \u2014 releasing for a more tractable function.\nMeasured objective (get_function work): stack frame mismatch. Target `addiu $sp,$sp,-0xD8`, ra at 0xCC($sp); candidate `addiu $sp,$sp,-0xE0`, ra at 0xD4($sp). 8 extra bytes of locals in candidate. Target saved regs start 0xA8, candidate 0xB0. Full diff: 169 differing rows (16 opcode, 30 register, 51 stack, 9 operand, 42 reordered, 12 inserted, 9 deleted).\nCompiler experiments this session (revision 73bd21d305ce10ade531, no source change): current profile sn-n64-272-0001 = 8021; sn-n64-272-0001-as0004 (same flags) = 5703 on identical C. Confirms the project compiler profile is likely wrong for this unit, but even 5703 is far from a match.\nEarlier repairs tried by prior agents: hoist D_800AD1E4 base (9376), unset_v0 s32->u32 (8311), sp7F declaration move (8309), 5 explicit patches (best 8321) \u2014 all worse than inherited 8021.\nPrototype conflicts flagged by tooling: func_8002AA1C selected void(void*,void*,void*,void*) vs caller (s32*,s16*,s16*,s32); func_800576E4 selected s16(u8,s32,u8*) vs caller s16(?,?,s32); func_80057B60 selected void(u8*,void*,s32) vs caller ?(?,s32,?). May need joint verification.\nWarning: local `unset_v0` is read (in sprintf) before anything sets it \u2014 likely an unresolved m2c artifact worth checking against target.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796049242.3751051,
+  "score_before": 8021,
+  "score_after": 8021
+ },
+ {
+  "function": "func_800F0810",
+  "text": "8021\u21927329; fixed D_80202898 byte indexing, first aggregate copy and sprintf's missing format (ROM consumes func_800EA908 v0; its callee returns the resource pointer). Direct s32 declaration and removal of the call cast rejudge identically to saved best (d39f0fb36303857cd4bf). Frame now exact. Remaining split FP loads/saves favor as0004 O1 (5009, trial 36275456b03cdb08a3ab); -mfp64 and O2 worse. Switch with 0\u20133 cases and default exit was 7517 / 5207 as0004.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796422298.8924,
+  "score_before": 8021,
+  "score_after": 7329,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ddd3acf0430e3c9ea6d34cb216e3bc463730520bf74ea7664d8448879bbd40ca"
+ },
+ {
+  "function": "func_800F0810",
+  "text": "Low progress after 40 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 11; 40 differing rows (8 opcode, 7 register, 1 stack, 1 operand, 8 reordered, 12 inserted, 3 deleted; advisory).\nTarget: sdc1 $f20, 0xd0($sp)\nCandidate: swc1 $f21, 0xd0($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0xac($sp)\n  = sw $s0, 0xa8($sp)\n| T: sdc1 $f20, 0xd0($sp) | C: swc1 $f21, 0xd0($sp)\n> T:  | C: swc1 $f20, 0xd4($sp)\n  = move $fp, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796436396.24777,
+  "score_before": 3476,
+  "score_after": 3476,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ddd3acf0430e3c9ea6d34cb216e3bc463730520bf74ea7664d8448879bbd40ca"
+ },
+ {
+  "function": "func_800F0810",
+  "text": "Normal profile retains split FP operations; D_800CE170 correction scores 3526 normally but as0004 O1 scores 901, then independent scale/Y reorder gives 875 (retrieve exact diagnostic trial 5210bff4093035251467). Signed casts and byte-pointer subtraction did not fix sprintf offset folding. Combining the two state ranges regressed to 4081.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796437412.09107,
+  "score_before": 3476,
+  "score_after": 3476,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ddd3acf0430e3c9ea6d34cb216e3bc463730520bf74ea7664d8448879bbd40ca"
+ },
+ {
+  "function": "func_800F0810",
+  "text": "Reassociating the sprintf subtraction scored 3526 normal / 951 as0004 with corrected D_800CE170; -mfp64 scored 3851 and does not replace the assembler change. Best diagnostic remains 875 (5210bff4093035251467), with the $fp - 0x320 operand, two mask destination registers and late draw scheduling outstanding.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796438365.1240268,
+  "score_before": 3476,
+  "score_after": 3476,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ddd3acf0430e3c9ea6d34cb216e3bc463730520bf74ea7664d8448879bbd40ca"
+ },
+ {
+  "function": "func_800F0810",
+  "text": "Saved 3115 after correcting D_800CE170 and computing signed x before y. Exact source/profile diagnostic 9d11e3b1a944118c181c scored 295 with sn-n64-272-0001-as0004 and explicit -G0 -mips3 -O1 -mgas -meb -mhard-float; omitting flags defaults to -O2. Current profile expands double loads and saves into word pairs. y-width and equivalent pointer subtraction variants did not improve. Next step: test moving both signed-coordinate preparations ahead of the scale as s32 locals used by both calls, judging under the as0004 profile explicitly.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796473414.3264158,
+  "score_before": 3476,
+  "score_after": 3115,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ddd3acf0430e3c9ea6d34cb216e3bc463730520bf74ea7664d8448879bbd40ca"
  }
 ]

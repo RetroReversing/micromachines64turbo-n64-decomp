@@ -23,7 +23,7 @@ void func_8004C9D8(s8, s8, s8, s8, u8, u8, u8);
 void func_8004CA54(u8, u8, u8, u8);
 void func_8006E9BC(void *, void *);
 void func_8006E9E4(void *, void *);
-void func_800EA908(s16);
+s32 func_800EA908(s16);
 void func_800F06F0(s32, s32, s32, f32);
 s32 func_800F557C_code_800F4F08(void);
 s32 osVirtualToPhysical(s32);
@@ -86,13 +86,12 @@ u8 func_800F0810(u32 arg0, s32 arg1) {
     s16 temp_v0_4;
     s32 temp_ft0_2;
     s32 temp_fv1;
-    s32 temp_s0;
     s32 temp_s0_3;
     s32 temp_s0_4;
     s32 temp_s0_5;
     s32 temp_s0_6;
-    s32 temp_s0_7;
     s32 temp_v0;
+    s32 temp_s0;
     u16 temp_a0;
     u16 temp_v1;
     u16 temp_v1_12;
@@ -258,12 +257,13 @@ u8 func_800F0810(u32 arg0, s32 arg1) {
         }
     }
     if (M2C_FIELD(D_80096A0C, u8 *, 0x70) != 9) {
-        temp_s0_7 = func_800EABB0((s16) (sp9E + 4), (s16) (s32) ((temp_ft0_3 = (f64) (s16) spA6) - D_800CE168), (s16) (s32) ((f64) (s16) sp9E + D_800CE170), (s16) (s32) (temp_ft0_3 + D_800CE178));
+        temp_s0 = func_800EABB0((s16) (sp9E + 4), (s16) (s32) ((temp_ft0_3 = (f64) (s16) spA6) - D_800CE168), (s16) (s32) ((f64) (s16) sp9E + D_800CE170), (s16) (s32) (temp_ft0_3 + D_800CE178));
         func_8004C9D8(3, 0, 0, 0, 0U, 1U, 0U);
         func_8004CA54(-1, -1, -1, -1);
-        if (!(temp_s0_7 & 0xFF)) {
+        if (!(temp_s0 & 0xFF)) {
             s32 x = (s16)sp8E;
-            temp_v0_4 = sp96 - 0x19;
+            temp_v0_4 = (s16)(sp96 - 0x19);
+            if (temp_v0_4) {}
             temp_fs0_2 = (f32) ((f64) temp_fs0 * D_800CE180);
             func_80227A24_code_80222D60(x, temp_v0_4, 0, temp_fs0_2, temp_fs0_2, temp_fs0_2, (s32) M2C_FIELD(arg0, s16 *, 0x1E), 0);
             temp_v1_12 = (u16) M2C_FIELD(arg0, s16 *, 0x1E);
@@ -280,7 +280,8 @@ u8 func_800F0810(u32 arg0, s32 arg1) {
         }
         func_800EABB0(0, 0, 0x140, 0xF0);
         if (M2C_FIELD(D_80096A0C, u8 *, 0x71) == 2) {
-            sprintf(D_80108220 + 6, ((s32 (*)(s16))func_800EA908)(0x11), (((s32) ((arg0 - 0x320) - D_80108220) >> 7) & 1) + 1);
+            u32 obj;
+            sprintf(D_80108220 + 6, func_800EA908(0x11), (((s32) ((obj = arg0 - 0x320) - (u32)D_80108220) >> 7) & 1) + 1);
             func_8004D03C(&D_800CE130, (s16) (sp9E + ((s32) (0x44 - func_800576E4(3, 0, D_80108220 + 6)) / 2)), (s16) (spA6 - 6), 0, 0, 0, 0, 0, 0, D_80108220 + 6);
         } else {
             func_8004D03C(&D_800CE130, (s16) ((sp9E + ((s32) (0x44 - func_800576E4(3, 0, M2C_FIELD(arg0, s32 *, 0x48))) / 2)) - 1), (s16) (spA6 - 6), 0, 0, 0, 0, 0, 0, M2C_FIELD(arg0, s32 *, 0x48));
