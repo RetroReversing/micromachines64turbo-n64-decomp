@@ -1,0 +1,92 @@
+#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#line 1 "func.c"
+extern s16 func_80057108(u8);
+extern void func_800578C4(void *, s16, s16);
+extern void func_80057B60(u8 *, void *, s32);
+extern void func_80059790(void *, s32);
+extern void *func_800EA908(s16);
+extern s32 sprintf();
+extern void *D_80096A0C;
+extern u8 D_800BBE10[];
+extern u8 D_800BC310;
+extern u8 D_800BC330;
+extern u8 D_800BC350;
+extern u8 D_800BC418;
+extern u8 D_800BC427;
+extern u8 D_800BC42A;
+extern u8 D_800BC42B[];
+extern s16 D_80107EA8;
+extern s32 D_8022E7EC;
+extern s32 D_8022E7F4;
+extern s32 D_8022E7F8;
+extern s32 D_80247AE4;
+extern s32 D_80247B48;
+inline static int inline_fn()
+{
+  return 0x20;
+}
+
+void func_8023A608_code_8022EED0(s32 arg0)
+{
+  s32 i;
+  s16 temp_s4;
+  s32 n;
+  u8 *p;
+  u8 *dst;
+  u8 *src;
+  u8 *c427;
+  u8 *c42a;
+  temp_s4 = func_80057108(D_800BC42B[0]);
+  i = 0;
+  D_800BC42B[-0xDA] = 0;
+  dst = &D_800BC350;
+  src = D_800BBE10;
+  do
+  {
+    *dst = *(((u8 *) (&D_80247AE4)) + i);
+    p = (u8 *) (((i << 3) << 2) + ((u32) src));
+    func_80059790(p, i == arg0);
+    func_800578C4(p, temp_s4, 0);
+    func_80057B60(dst, p, 0);
+    i += 1;
+  }
+  while (i < 0x28);
+  D_80247B48 = (D_80247B48 + 1) % 15;
+  if (D_80247B48 < 10)
+  {
+    {u8 *start = &D_800BC418; u8 *q; c427 = &D_800BC418 + 0xF; q = c427 - 0xD7; if (*c427 != 0) { sprintf(q,&D_8022E7EC,&D_800BC418); } else { sprintf(&D_800BC350,&D_8022E7F4); } }
+  }
+  else
+  {
+    sprintf(&D_800BC350, &D_8022E7F8, &D_800BC418);
+  }
+  c42a = &D_800BC42A;
+  if ((*c42a) == 2)
+  {
+    func_800578C4(c42a - 0x826, temp_s4, 0);
+  }
+  n = 8;
+  if (D_80107EA8 == 1)
+  {
+    n = 0x10;
+  }
+  func_800578C4(&D_800BC310, temp_s4 + n, 0);
+  func_800578C4(&D_800BC330, temp_s4, 0);
+  func_80057B60(func_800EA908(0x96), &D_800BC310, 0);
+  func_80057B60(&D_800BC350, (&D_800BC350) - 0x20, 0);
+  {
+    u8 *last = &D_800BC427;
+    if ((*last) == 0)
+    {
+      sprintf(&D_800BC427 - 0xD7, &D_8022E7F8, (((*((u8 *) (((u8 *) D_80096A0C) + 0x84))) * 0x510) + ((u8 *) D_80096A0C)) - 0x467);
+      {
+        u8 *q = last - 0xD7;
+        u8 *r = q - inline_fn();
+        if (q) func_80057B60(q, r, 0);
+        else func_80057B60(q, r, 0);
+      }
+    }
+  }
+}
+
+
