@@ -49,13 +49,11 @@ void func_800FA2B4_code_800F784C(s32 arg0, s16 arg1, s16 arg2) {
         sp28[8] = (s32) temp_v0;
         sp28[9] = 0;
         *(Blk8 *)&sp28[5] = *(Blk8 *)(D_80108220 + 0xBC);
-        var_v0 = 0x1333;
         if (D_80108204 == 2) {
-            var_v0 = 0xC00;
+            sp28[3] = sp28[2] = sp28[1] = 0xC00;
+        } else {
+            sp28[3] = sp28[2] = sp28[1] = 0x1333;
         }
-        sp28[1] = var_v0;
-        sp28[2] = var_v0;
-        sp28[3] = var_v0;
         sp28[0] = D_801081EC[D_80108204];
         func_800EFB58(sp28, 0, 0);
     } else {
