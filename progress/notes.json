@@ -6393,15 +6393,6 @@
   "score_after": 710
  },
  {
-  "function": "func_8004CE80",
-  "text": "Compiler: this range is SN64 0001, and the target uses ldc1/sdc1, so sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float is required (score 450 vs 2260 under stock 0001). func_8004CD20 takes SIX args (reads lbu 0x13/0x17 of its own frame); the first call in this function passes a0=(s32)arg0 (0 if arg0<0 && (s32)arg0==0), a3=0xA, arg5=0, arg6=1 only in that negative-fraction case. Do not use a (u16) cast on the first-call a0: it emits an extra `andi $a0,$v0,0xffff`. The m2c `do{}while(0)` wrappers and `__base_D_80095C3C = D_80095C3C;` local are load-bearing: removing them changes scheduling (960 vs 450), and hoisting the base earlier costs 885. Best C is the saved candidate revision 782d6454ee1a86adb4f1; at 450 the remaining diff is pure register allocation plus one bgezl/bgez opcode: target keeps the walking pointer in $s2 and index (arg3&0xff) in $v0, ours coalesces them into call-arg regs $a1/$a0. Tried and rejected: in-place arg1 (400, swaps prologue s1/s2), separate idx local (485, v0/v1 swap), s32 pointer (450), -g/-O2/other SN64 versions, while/goto shapes for the bgezl (all 450 or worse).\n\nas0004 profile required (ldc1/sdc1); score 450 there, 2260 under stock 0001. func_8004CD20 has SIX args; first call's arg6 is 1 only when arg0<0 && (s32)arg0==0; no (u16) cast on its a0. Preserve the m2c do{}while(0) wrappers and __base_D_80095C3C local. Remaining diff: target keeps pointer in $s2 and index in $v0 (ours $a1/$a0), plus one bgezl vs bgez. See full note on function.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795909723.933988,
-  "score_before": 4470,
-  "score_after": 2260,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:650518d81f4f438653d551fe6a8369600b60d667038f1c63c0fff4a7939d7781"
- },
- {
   "function": "func_80055130",
   "text": "Best 200 (SN64 0001 own profile). Two fixes worked: declaring D_800958D0 as `extern u16 D_800958D0[]` instead of `extern s32` gives the target's `lui/addiu` address form (515\u2192215), and computing `var_a0 = var_a0 + 1` in place instead of a separate temp gives `addiu $a0,$a0,1` (215\u2192200). Only two target instructions remain missing, immediately after `jal func_8004B210`: `lw $v0,0x1F4($s0); sll $v1,$v0,2` (a dead index computation). Tried a 3-iteration loop filling sp10 (score 2005, much worse), all six local-repair families (neutral or worse), and gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g on the original draft (715). Saved best restored as current candidate.",
   "by": "opencode-hy4-flash-free-2",
@@ -11249,15 +11240,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4b6c33ec014fa993bba699cebdc80c523e86acdb642610b10092953296b92c1e"
  },
  {
-  "function": "func_8004CE80",
-  "text": "Session (haiku-5.5): cleaned draft under sn-n64-272-0001-as0004 -O1: 1165 (recorded 400 source is different and not reproduced). Under the function's own profile, the arg2-subtraction rewrite (no temp, `arg2 = arg2 - var_s0`) scored 2965 (worse than saved 2260). Its diff: target uses sdc1/ldc1 $f20 spill at 0x30($sp) and reloads D_80026C48 four times with ldc1, ours uses lwc1 pairs; target computes `subu $v1,$s1,$s0` before the `addu $s2` and `move $s1,$v1`, ours subtracts into $s1 directly. Next step: under the as0004 profile, keep the temp_v1 form (which the 1165 result used) and hoist `var_a0 = arg3 & 0xff` ahead of the D_80026C48 load so the andi of arg3 lands in $s3 before the first ldc1.",
-  "by": "claude-haiku-4",
-  "created_at": 1795919536.396554,
-  "score_before": 2965,
-  "score_after": 2965,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:650518d81f4f438653d551fe6a8369600b60d667038f1c63c0fff4a7939d7781"
- },
- {
   "function": "func_800E89D0",
   "text": "Best stays 200. Tried a single-exit `u8 ret` if/else (98c0c28da5a52914959f): 500, because the u8 return adds two `andi $v0,$v0,0xff`; the target returns the raw lbu value with no mask. Target layout: the first branch ends with `j` to one shared `jr $ra` at the end; ours duplicates `jr $ra` in each path. Next step: return an s32 from a single exit (`s32 ret` with a `u8` load into it) so no mask is emitted, then check whether the shared epilogue appears; do not repeat the u8 variants.",
   "by": "claude-haiku-2",
@@ -12001,15 +11983,6 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3ae2063ae7643c8e8afb183ac803576694d32ce7099f52e060750cc7b8a0dae"
- },
- {
-  "function": "func_8004CE80",
-  "text": "haiku-3 session, final: the handed-off candidate scores 2260 under the function's own profile (stock 0001), and 450 (95.9%) under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float. Under the own profile the diff is the double-float spill/reload shape (target uses ldc1/sdc1 $f20 at 0x30($sp); ours uses lwc1/swc1 pairs), which means the profile is wrong for this function. The as0004 profile is the one to use. Next step: under as0004, apply the handoff's `char *p = arg1 + (var_s0 & 0xff);` pointer change so the string pointer stays in $s2, then re-test the bgezl branch shape; see the as0004 notes above.",
-  "by": "claude-haiku-3",
-  "created_at": 1795920505.45506,
-  "score_before": 2965,
-  "score_after": 2260,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:650518d81f4f438653d551fe6a8369600b60d667038f1c63c0fff4a7939d7781"
  },
  {
   "function": "func_80055130",
@@ -12796,15 +12769,6 @@
   "score_before": 745,
   "score_after": 745,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:00219ecda7ec0ebea728a1882c072766b2d509b9bf3d6c1d88c114e2c01fca47"
- },
- {
-  "function": "func_8004CE80",
-  "text": "Not matched. Best under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float is 765 (93.1%): C with `temp_v1 = arg2 - var_s0; var_s2 = &arg1[var_s0 & 0xff]; arg2 = temp_v1;` before the `if ((arg3&0xff) && (arg2&0xff))` block, and `arg2 = temp_v1 - 1` inside it. Under the function's own profile the same source scores 2565 (saved best there is 2260). Adding -g to the as0004 profile gives the same 765, so it is not the lever here. Remaining diffs under as0004: (1) target computes `subu $v1,$s1,$s0` right after the func_8004CD20 result, before the andi/addu of the pointer, and only does `move $s1,$v1` on the taken-fallthrough path; ours computes subu into $s1 at the if; (2) target keeps the float-divide chain in $f2 and ours in $f4/$f0 (regalloc, fix last); (3) target ends the float block with `bgezl`, ours `bgez`, i.e. the branch-likely shape from an if whose body is a single statement. Tried: nesting arg2 assignments in if/else (915, worse). Next step: compute `temp_v1` in its own statement immediately after the first func_8004CD20 call and before `var_s2 = ...`, and make the fallthrough path assign arg2 with `else { arg2 = temp_v1; }` instead of the unconditional assign.",
-  "by": "claude-haiku-7",
-  "created_at": 1795921617.136095,
-  "score_before": 2260,
-  "score_after": 2260,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:650518d81f4f438653d551fe6a8369600b60d667038f1c63c0fff4a7939d7781"
  },
  {
   "function": "func_8004DB9C",
@@ -14253,14 +14217,6 @@
   "score_before": 470,
   "score_after": 470,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
- },
- {
-  "function": "func_8004CE80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No match this session. Confirmed sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float is by far the closest profile: current saved C scores 450 there vs 2260 under the function's own stock 0001, 1140 under gcc-2.7.2-kmc -O1, 940 under sn-n64-272-0004. No C variant I tried moved below 450 under as0004. Remaining as0004 diff (~22 rows) is entirely regalloc plus one opcode: target keeps walking pointer in $s2 and copies with `move $a1,$s2` only at the final call (ours coalesces into $a1 early); target keeps index arg3&0xff in $v0 (ours $a0); FP chain in $f2/$f4 with `bgezl` (ours $f4/$f2 with `bgez`). Tried with no score change: swapping f64 declaration order; if/else form of the negative-value test; separate final-pointer local; four spellings of the pointer update; postfix store; operand order of table address; -g, -fno-schedule-insns, -fno-expensive-optimizations, -fno-gcse, -fno-strength-reduce. -fno-delayed-branch and -fno-cse are much worse/fail. Search flags under as0004 keep -O1 as best. Past notes say ptr-in-place and goto/shape variants were also tried; avoid repeating them.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795928668.355336,
-  "score_before": 2045,
-  "score_after": 2045
  },
  {
   "function": "func_80065D74",
@@ -16563,14 +16519,6 @@
   "score_before": 95,
   "score_after": 95,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b8f98d8f01066dd5f7986a337f9432f391195aa069630697a02b069b13f6492d"
- },
- {
-  "function": "func_8004CE80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No improvement this session. Baseline revision 782d6454ee1a86adb4f1: score 2260 under the function's own 0001 profile, 450 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (required: target uses ldc1/sdc1). Tried via compiler_experiments under as0004, all unchanged or worse: untested handoff patch swapping `arg2 = temp_v1;` before `var_s2 = ...` (460), swapping either f64 multiply's operands (450), `if (0 <= x) {} else {}` instead of `if (x < 0)` (450), `var_s2 = arg1 + (var_s0 & 0xff)` (450), hoisting `var_a0 = arg3 & 0xff` (655), the handoff pointer-order patch under own profile (2270). Other compilers much worse (kmc 1140, sn-281 1355, gcc-2.8.1 2835). Residual at 450: pointer kept in $s2 with `move $a1,$s2` only at final call (ours coalesces into $a1 early), index arg3&0xff in $v0 (ours $a0), FP chain f2/f4 vs f4/f0, and target `bgezl` vs ours `bgez`. If an exact as0004 C is found, use suggest(...compiler=sn-n64-272-0001-as0004...) since compile_and_diff judges the stock 0001 profile here.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795934392.948786,
-  "score_before": 2045,
-  "score_after": 2045
  },
  {
   "function": "func_8002CDEC",
@@ -28035,14 +27983,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6a9a196535aad62917d21a50b5c62edc4babc290b6af2695018e45d845d5b592"
  },
  {
-  "function": "func_8004CE80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Core blocker is the compiler profile: target has native f64 (`ldc1`/`sdc1`) and `bgezl`. Only sn-n64-272-0001-as0004 approaches it (score 450); stock 0001 emits lwc1 pairs (2260) and cannot match. Even under as0004, 18-28 regalloc diffs remain (pointer in $s2 vs coalesced to $a1; index temp $v0 vs $a0; FP regs) plus `bgezl`->`bgez`. 56 prior attempts and this session's ~10 experiments never got below 450 under as0004. Suggesting the profile is premature until exact under it. Investigate a compiler/assembler with both f64 and branch-likely before more C edits.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795982961.37291,
-  "score_before": 2045,
-  "score_after": 2045
- },
- {
   "function": "func_8023FE5C_code_8022EED0",
   "text": "Baseline 260 (98.4%, rev 36bf8728ecc0ed5b7f55) rechecked unchanged. All 14 diff rows are register-only: (1) our `s6` pointer is in $s5 and `var_s5` flag in $s6, target has them swapped ($s6/$s5); (2) two `lui/addiu %hi(D_800BD099)` pairs are missing \u2014 ours CSEs the pre-loop pointer with the loop pointer into one $s0 pair, target has $v1 for pre-loop `*p -= 1` and $s0 for the loop. Tried: block-scoped pre-loop `u8 *q` (340, restores $v1 materialization but GCC emits `move $s0,$v1` instead of the second `lui/addiu`), `*(volatile u8 *)&D_800BD099 -= 1` (same 340, same `move`), direct `D_800BD099 -= 1` (545), declaration-order swaps of var_s5/s6 (260, no change), u8/u32 var_s5 and u32 size (260/260/460). No new knowledge worth sharing beyond the handoff.\nblock-scoped pre-loop pointer q; volatile u8 cast; direct global decrement; declaration-order swap; var_s5/size type variants\nbest stays 260; separate pre-loop materialization gives 340 with `move $s0,$v1` replacing the target's second `lui/addiu`",
   "by": "opencode-hy4-flash-free-2",
@@ -28281,14 +28221,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:31e2413cc07da8567adfdd9e71c135c82f60cc674343861fbbfabf9fbf4eea2b"
  },
  {
-  "function": "func_8004CE80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocker is compiler profile, not C. Target uses sdc1/ldc1, $fv/$ft/$fs registers and branch-likely bltzl/bgezl/bc1tl. Under the function's assigned sn-n64-272-0001, best remains 2260 (lwc1 pairs). Under sn-n64-272-0001-as0004 default flags the 'closer attempt' C from the brief scores 400; -mfp64 gives 420, -O2 gives 4445, sn-n64-272-0006 default gives 1085. Remaining under as0004: ~28 register diffs (arg1 pointer lands in s1 instead of target s2; arg2 length in s2 instead of s1; FP temp f0 vs f2 / f2 vs f4 at a few sites), 2 order rows, and one opcode bgezl\u2192bgez. No twin found. Explicit top-of-function locals var_s2=arg1, var_s1=arg2, var_s3=arg3 did not change the s1/s2 allocation (615 with -mfp64).",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1795984290.211303,
-  "score_before": 2045,
-  "score_after": 2045
- },
- {
   "function": "func_8003E8D0",
   "text": "Near-match stuck at 2031 after ~5160 trials/6 agents. First diffs: target stack frame -0x40 (saved ra at 0x38) vs candidate -0x48 (ra at 0x40); target materializes D_801D6020 and D_800941E8 with LUI+addiu into $v0 then lbu ($v1)/($a0) at offset 0, candidate uses LUI+addu $at and lbu %lo($at); target `lh $v1,0xc($s4)` vs candidate `lhu $v1,0xc($s3)`; candidate has extra `andi $v0,$a0,0xff`. Most remaining rows are register/order knock-on. Untested: force the 0xC field to be sign-extended by using it in a signed-only context (e.g. compare against 0 or signed multiply) rather than a `(s16)` cast on the subtraction; and reduce one live temporary to recover the 8-byte frame.",
   "by": "opencode-hy4-flash-free-3",
@@ -28522,15 +28454,6 @@
   "score_before": 995,
   "score_after": 995,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
- },
- {
-  "function": "func_8004CE80",
-  "text": "Best C is candidate dadab2eafdcd9f57a2a9 (score 335 diagnostic under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float; 2145 under compile_and_diff's stock 0001 profile). Key structure: assign var_s1=arg2 and var_s3=arg3 at top (puts arg1 in $s2, arg2 in $s1, arg3 in $s3 in target's prologue order), modify arg1 in place so it stays in $s2 across early calls. Remaining under as0004: index var_a0 lands in $a0 instead of $v0; FP temps land in $f2/$f0 instead of target's $f4/$f2; bgezl emitted as bgez; 0x80000000 lui scheduled after trunc.w.d instead of before. Separate idx local scored 380 (worse, index went to $v1). No flag variant changed these.\n\nCorrect profile is sn-n64-272-0001-as0004 -O1 (native ldc1/sdc1, branch-likely); best C saved as dadab2eafdcd9f57a2a9 scores 335 there / 2145 under compile_and_diff's stock 0001 profile. Remaining: index in $a0 not $v0; FP temps in $f2/$f0 not $f4/$f2; bgezl emitted as bgez; 0x80000000 lui placed after trunc.w.d. See add_note.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1795985655.3899279,
-  "score_before": 2260,
-  "score_after": 2145,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:650518d81f4f438653d551fe6a8369600b60d667038f1c63c0fff4a7939d7781"
  },
  {
   "function": "handleVehicleCollision",
@@ -30853,14 +30776,6 @@
   "created_at": 1795999892.500215,
   "score_before": 425,
   "score_after": 425
- },
- {
-  "function": "func_8004CE80",
-  "text": "Profile probe: this saved C scores 1205 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (604 functions of this project were built with it), 2145 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795999934.566855,
-  "score_before": 2145,
-  "score_after": 1205
  },
  {
   "function": "func_80090304",
@@ -37937,14 +37852,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:027b71939484cd97c480a1128724acdd98e1e2a419220eed083c86db9f9ccec3"
  },
  {
-  "function": "func_8004CE80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Long-stalled (57 attempts/9 agents; best under assigned profile 2145). The current C is logically correct; the real blocker is the assembler profile: assigned sn-n64-272-0001 splits every f64 `ldc1` into two `lwc1`, while sn-n64-272-0001-as0004 emits the target's native ldc1 and scores 335 with the identical C. as0004 diff (19 rows): 15 regalloc (target `andi v0,s3,0xff` / fp f2 vs f4), 2 reordered (target `lui v0,0x8000` before `trunc.w.d`, ours after `mfc1`), 1 opcode (target `bgezl $v0`, ours `bgez $v0`), plus fp registers. This session: compiler_experiments on as0004 with 6 trials \u2014 baseline and `if (*temp_v0_2 >= 0) {} else` and constant-first OR and single-expression OR all stayed 335; inlining `(var_s3 & 0xff)` into either the f64 index or the s32 base got worse (726 / 505). No source-level tweak moved the score. Do not re-run these. A match likely needs both a compiler-range change (suggest as0004) and deeper register-allocation work.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796037847.1122618,
-  "score_before": 2045,
-  "score_after": 2045
- },
- {
   "function": "func_8002FCDC",
   "text": "Hard plateau (100+ attempts, 9 agents). Target has native ldc1/sdc1; correct profile is sn-n64-272-0001-as0004, which scores 1015 on the saved best vs 2215 under 0001. Compiler sweep (compiler_experiments): gcc-2.7.2-kmc O1 -g 3385, kmc O2 12510, gcc-2.8.1-pm-sn-as 3994, sn-n64-272-0006 8070, as0004 O2 11020, as0004 -g inert 1015. Structural diff under as0004 is 57 register + 4 reorder + 3 insert + 3 delete + 1 branch target, cascading from prologue: target a3->$s6, var_s2->$s2, var_s3->$s3; candidate a3->$s2, var_s2->$s3, var_s3->$s6. Failed/inert source trials under as0004: u16->s16 for temp_s3/var_s2/var_s3 regressed to 1874; u16 declaration-order swap, removing orig_idx assignment, removing do/while(0) wrappers, arg3 type s32/u32/char*/S_func_8002FCDC_arg3*, M2C_FIELD->direct field access all stayed at 1015 (no output change). Merging the three func_80087E34 calls into one shared call regressed to 1980 and changed 5.0f from `lui $a1,0x40a0` to a .rdata lwc1. Full m2c draft regressed to 7489 (M2C_UNK globals -> lw/lh and sll 3 instead of sll 1, frame 0x40 instead of 0x48). saved_reg_fp is genuinely an uninitialized local: target stores `$fp` directly via `sh $fp` at D_800AD240 \u2014 do not \"fix\" it.",
   "by": "opencode-hy4-flash-free-7",
@@ -38827,14 +38734,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
-  "function": "func_8004CE80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Long-stalled (57 attempts/9 agents). Correct compiler is sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (native ldc1; assigned sn-0001 splits ldc1). Best 335 with the brief's heavily do-while-fenced C. New this session: compiler_experiments under as0004 with -fno-schedule-insns, -fno-schedule-insns2, both, -fno-strength-reduce, -fno-peephole are ALL exactly 335 (neutral); -fno-cse fails to compile. -O2 as0004 = 4650 (wrong). gcc-2.8.1-pm-sn-as -O1 = 3030, sn-0004 -O1 = 1120, sn-0006 -O1 = 1315 \u2014 all much worse. Removing the do-while fences / splitting `var_a0 = var_s3 & 0xff` into its own statement breaks the target's `subu v1,s1,s0` + `move s1,v1` delay-slot pattern and jumps to 650-855, so the fences are essential. Remaining 19 rows under as0004: target `andi v0,s3,0xff` (ours a0), FP regs f2/f4 vs f0/f2, `bgezl v0` vs `bgez v0`, `lui v0,0x8000` hoisted before trunc.w.d. Need exact -O0/-O1 as0004 result before suggest() can save it.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796044398.9241128,
-  "score_before": 2045,
-  "score_after": 2045
- },
- {
   "function": "func_8022EF54_code_8022EED0",
   "text": "Stalled at 9567 (SN64). Target -0x48 frame, three sdc1 f64 spills; candidate -0x40, two. KMC 2.7.2 -mgp32 -mfp32 scores 7017 on same C; second profile 7077 with f64 temp_fs0_2. Target loads D_8022E1C0/C8 at point of use; candidate hoists them. Brief has malformed 6355 KMC variant.",
   "by": "opencode-hy4-flash-free-5",
@@ -39012,15 +38911,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:bca043fe816732c582bd749145e0dea05c102a1687889f80eff09393cd16e157"
- },
- {
-  "function": "func_8004CE80",
-  "text": "Long-stalled (57+ attempts). Best 335 under sn-n64-272-0001-as0004 (2145 stock 0001, which splits ldc1). Rechecked baseline this session. Remaining 19 as0004 rows: regalloc (index $a0 vs $v0, FP $f2/$f4 vs $f4/$f2), bgezl->bgez, lui 0x8000 order. Do-while fences essential. `__builtin_expect` untested until now: unsupported (emits jal ?__builtin_expect, score 1122) \u2014 do not retry.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796045486.9136472,
-  "score_before": 2145,
-  "score_after": 2145,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:650518d81f4f438653d551fe6a8369600b60d667038f1c63c0fff4a7939d7781"
  },
  {
   "function": "func_800F211C",
@@ -39286,14 +39176,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:043bd4e896a3fc850070b60ba8dfd7be06717185fd25545dd311fb9e1a1323f9"
  },
  {
-  "function": "func_8004CE80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Hard regalloc plateau. Best C stays at revision dadab2eafdcd9f57a2a9: 335 diagnostic under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (2145 under assigned stock 0001). This session I measured ~30 further variants under as0004, all neutral at 335 or worse: separating the index local or final-arg local moves index to $v1 and scores 370; direct (var_s3&0xff) recomputation 500; condition spellings, operand swaps, f64 declaration swaps, register hints on every local, matched-callee prototype, -g/-mgp32/-mfp32/-fno-expensive-optimizations/-fno-inline, temp_ft0 fence removal and fence regrouping were all exactly neutral. sn-n64-281 = 1305. Remaining 19 rows: target index in $v0 (ours $a0), FP chain target $f4=temp_ft0/$f2=var_fv1 (ours reversed), target bgezl vs ours bgez, target `lui $v0,0x8000` before trunc.w.d vs ours after mfc1. Prototype conflict is advisory only: caller declares s32(s32,s8*,s32,s32,s32,s32) but matched callee is s32(u32,s8*,u8,s32,u8,u8); changing prototype was neutral.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796047488.871253,
-  "score_before": 2045,
-  "score_after": 2045
- },
- {
   "function": "func_800EDE28",
   "text": "Huge display-list builder; best 3802 after 95+ attempts. This session: s16 signature + direct switch assignments = 6380 (emits local .rodata jump table, linker diagnostic); single-variable first-if = 4142; (s16)arg1+var_t1 = 5835. All worse. Target map from asm: t0=arg1 at entry then inner counter; a3=&D_800AD1E4 across loop; s0=0xFD4800DF hoisted; s1=(s16)arg1<<16; s2=arg2 at common join; t1=outer counter. Target switch jump table is D_800CDFE0.",
   "by": "opencode-hy4-flash-free-5",
@@ -39468,14 +39350,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:38163587a103c90943c305cb59b1b49d2b57c5d3603a807876f607cc1353ab61"
  },
  {
-  "function": "func_8004CE80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Rechecked best source rev dadab2eafdcd9f57a2a9: 335 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (2145 under assigned stock 0001 via compile_and_diff). Remaining 19 as0004 diff rows: integer index var_a0 in $a0 instead of target $v0; FP temp_ft0/var_fv1 in $f2/$f4 instead of target $f4/$f2; target has bltzl/bgezl where as0004 emits bltz/bgez (bc1tl already matches); `lui $v0,0x8000` one instruction late. This session tested 18 new profile/flag combinations via compiler_experiments: as0004 with -mips2 still 335, -mips4 doesn't compile; stock 0001 remains 2145 under every flag tried; -mbranch-likely, -fno-if-conversion, -fno-reorder-blocks don't compile; -fno-gcse/-fno-schedule-insns2/-fno-delayed-branch are neutral (335) or worse (5480). Other compilers all worse: gcc-2.8.1-pm 1320, sn-n64-272-0006 1085, sn-n64-272-0004 890, sn-n64-272-970404 2090, gcc-2.8.1-pm-sn-as 2720. Prior agent notes: ~30 source variants (index/final-arg separation, FP operand/declaration swaps, register hints, prototype, -g/-fno-*, fence edits, condition spellings) all unchanged at 335 or regressions; __builtin_expect emits a call and is unusable. Do-while fences around temp_v1, arg1 increment and temp_ft0 are essential to instruction shape.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796048496.844248,
-  "score_before": 2045,
-  "score_after": 2045
- },
- {
   "function": "func_80227A24_code_80222D60",
   "text": "586-insn builder, best 16220 at rev 24aa21869cb0978b8212. Wins: var_a0->temp_s0; D_80228734 base hoisted into var_v0; f3/f4/f5=u*.f. Rejected: pointer-cast floats (16460), -mfp64, other compilers. Target prologue uses sdc1 f20/f22/f24 pairs; candidate uses six swc1. Flags irrelevant.",
   "by": "opencode-hy4-flash-free-5",
@@ -39554,14 +39428,6 @@
   "score_before": 375,
   "score_after": 150,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:be3f7b22626c80cb7c784bc7a28305dd4f4a9e7df573de1c8f96e676d07ff3f0"
- },
- {
-  "function": "func_8004CE80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Long-stalled (57+ attempts); inherited best 335 under sn-n64-272-0001-as0004, 2145 stock. Residual 19 rows: index $a0 vs $v0, FP temps swapped, bgezl->bgez, lui order; no tested profile produces both ldc1 and branch-likely integer branches; __builtin_expect emits a jal. Prior agents tried 18 flag combos and ~30 source variants, all neutral/worse. No compile this session; released to claim fresh small functions.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796049121.3297641,
-  "score_before": 2045,
-  "score_after": 2045
  },
  {
   "function": "func_80044E8C",
@@ -40180,15 +40046,6 @@
   "score_before": 580,
   "score_after": 580,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:6b3db2279a658eeea2643f25a5b0889950dcc5622f83711490eee3c2a03e7c25"
- },
- {
-  "function": "func_8004CE80",
-  "text": "Baseline rechecked 2145 under assigned profile; same C scores 335 under sn-n64-272-0001-as0004 (0001 compiler + 0004 assembler). Confirmed under as0004: ldc1/sdc1 and bc1tl are produced correctly; only `bgezl $v0` (target) vs `bgez $v0` (ours) remains as an opcode diff, plus 15 regalloc and 2 reorder rows. compiler_experiments: 18 flag combos known neutral/worse; this session -mbranch-likely does not compile, -O2 -> 4425, -mips2 -> 335, gcc-2.7.2-kmc -mfp64 -> 2955, 0004 -> 890 (bgez still), 281 -> 1305. Six source variants under as0004 all neutral at 335: swapped f64 declarations, goto form of the `if`, inverted condition `!(*p >= 0)`, do-while wrapper; splitting `var_a0 = var_s3 & 0xff` into a separate statement regressed to 540; `if (var_fv1 < D_80026C58)` regressed to 730. The bgezl appears assembler/profile-driven and no available profile emits it together with ldc1.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796053793.44755,
-  "score_before": 2145,
-  "score_after": 2145,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:650518d81f4f438653d551fe6a8369600b60d667038f1c63c0fff4a7939d7781"
  },
  {
   "function": "func_80068CE0",
@@ -41585,15 +41442,6 @@
   "score_before": 30,
   "score_after": 30,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:55f27273db93fbd62460c81abfda1c26deca1dbeaf587ff9eda227f7ce9a276a"
- },
- {
-  "function": "func_8004CE80",
-  "text": "Assigned assembler splits doubleword FP loads/stores (2145 baseline); as0004 previously gave 335. New volatile-load and unsigned sign-bit variants worsened stock score (2700, 2210); ternary was identical. Compiler/assembler profile remains the dominant blocker after many recorded trials.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796410191.532249,
-  "score_before": 2145,
-  "score_after": 2145,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:650518d81f4f438653d551fe6a8369600b60d667038f1c63c0fff4a7939d7781"
  },
  {
   "function": "func_80055130",
@@ -43023,15 +42871,6 @@
   "score_before": 30,
   "score_after": 30,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:55f27273db93fbd62460c81abfda1c26deca1dbeaf587ff9eda227f7ce9a276a"
- },
- {
-  "function": "func_8004CE80",
-  "text": "Typed subscript rewrite of both tables worsened assigned-profile score to 2475; combined sign/zero entry condition and positive-sign goto each unchanged at 2075. Assigned assembler still splits FP loads/stores; as0004 is much closer. Next step: test volatile signed word load on the integer sign check alone under as0004, preserving the existing FP-conversion load, to investigate the bgezl and its scheduling.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796424565.860075,
-  "score_before": 2075,
-  "score_after": 2075,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:650518d81f4f438653d551fe6a8369600b60d667038f1c63c0fff4a7939d7781"
  },
  {
   "function": "func_800CFA70",
@@ -47189,15 +47028,6 @@
   "score_after": 10114
  },
  {
-  "function": "func_8004CE80",
-  "text": "Split division/index/add and explicitly accumulate the final digit count: 2075\u21922045. as0004 at explicit -O1 now 245, or 235 reversing first final-block multiply operands (f9c3e9370992d65a2bb8); sign-check volatile on prior base worsened 275\u2192470. Main assigned-profile blocker is still split double FP ops; ordinary goto did not change bgez.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796487155.119472,
-  "score_before": 2075,
-  "score_after": 2045,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:650518d81f4f438653d551fe6a8369600b60d667038f1c63c0fff4a7939d7781"
- },
- {
   "function": "func_8002FCDC",
   "text": "Signed 16-bit pitch argument and signed table load led to 1415 (was 1425); alternate as0004 remains 215. Target stores inherited $fp; reported saved-C initialization caveat without guessing a new value. Normal assembler still splits four double FP memory ops.",
   "by": "api-gpt-6.2-sol-2",
@@ -47711,14 +47541,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8d5302899a80f7467e869b988badafe36a5eefbcab8cfd8ba763fbf90aaf5ed9"
  },
  {
-  "function": "func_8004CE80",
-  "text": "Under SN as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float, retrieve compiler trial 5bdbdf83ab72dbbed043 at linked 200. The original alternate was 235. Splitting the dead table index from the later converted integer (reused_temp_split), adding in place, and using a separate double product destination with copyback for both multiplies fixed all register rows. The only differing word is bgez vs bgezl with identical operands and nop slot. Raw cc1 assembly schedules the first multiply in the ordinary bgez slot, and the assembler moves it before bgez with nop. This is the only branch-likely plus nop in the project target assembly. Ordinary condition, goto, split control flow, volatile second access, and separate cast trials did not improve the branch. SN 0004 and 0006 scored 720 and 915 on the 215 intermediate; disabling delayed branches regressed. Please start from the archived 200 if testing a genuine assembler/profile or slot provenance hypothesis.",
-  "by": "manual-32f0588103f14a4a",
-  "created_at": 1796488664.2616901,
-  "score_before": 2045,
-  "score_after": 2045
- },
- {
   "function": "func_802334BC_code_8022EED0",
   "text": "Verified active 3932, as0004 O1 876. u16 loop counter and single load cast neutral; splitting first osVirtualToPhysical subtraction/store is neutral on as0004. -fno-loop-optimize and -fno-move-all-movables were rejected. Active compiler splits paired FP memory ops; as0004 avoids that. Remaining key difference is constant 0x01000000 hoisted into an extra saved GPR rather than rematerialized after each physical-address subtraction.",
   "by": "api-gpt-6.2-sol-2",
@@ -47787,15 +47609,6 @@
   "score_before": 5120,
   "score_after": 5120,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e08d8f5dc390ad38451c41c8ef9e2a5159d07b655e71930f52dd1c0d77ea84b9"
- },
- {
-  "function": "func_8004CE80",
-  "text": "Explicit split product/copyback improves assigned build 2045\u21922020. Historical as0004 -O1 trial 5bdbdf83ab72dbbed043 has exactly one differing word (bgez vs bgezl, identical nop slot). -mbranch-likely and -mips4 fail to compile.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796488857.7258391,
-  "score_before": 2045,
-  "score_after": 2020,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:650518d81f4f438653d551fe6a8369600b60d667038f1c63c0fff4a7939d7781"
  },
  {
   "function": "func_800EAF64",
@@ -48076,14 +47889,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d472d9d4374268b99dc3f0db420cb281546cb5cc5b708bf4147a170a55c9448f"
  },
  {
-  "function": "func_8004CE80",
-  "text": "Confirmed archived as0004 explicit O1 trial 5bdbdf83ab72dbbed043 at score 200. Tested 36 actual sign-arm duplication variants: compute the unchanged base product in both arms (once on each path), keep the adjusted second product only on the negative arm, and vary polarity, scope, and copyback. Best remain exactly 200, bgez plus nop in place of target bgezl plus nop. Arithmetic and other instruction words remain exact in ties. This does not yield the likely branch; no source or profile applied.",
-  "by": "manual-2a6c811ae1b746d6",
-  "created_at": 1796489684.837179,
-  "score_before": 2020,
-  "score_after": 2020
- },
- {
   "function": "func_80242BBC",
   "text": "Case 17's func_8023F988 direct one-argument declaration (matching the callee draft) was byte-neutral. Duplicating case 23 calls improved their local placement but regressed overall to 14155; relocating all three tail labels to case 23 scored 14835. The target still shares only the register-argument call tail after cases have individually written stack arguments (0x1308), whereas the saved C merges whole calls and moves the tail earlier. Score 10395 unchanged.\nOne-argument callee declaration and case 23 direct duplication / joint shared-tail relocation.\nSignature neutral; both tail-placement variants regressed the total score.",
   "by": "api-gpt-6.2-sol-2",
@@ -48117,14 +47922,6 @@
   "score_before": 11715,
   "score_after": 11330,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fad7f2488c16a744e4692cc01712d18533ba901104af462b19e85afd392b98a4"
- },
- {
-  "function": "func_8004CE80",
-  "text": "Additional 18 sign-arm variants independently tested duplicate the actual integer conversion and call/return or their shared prefix with exactly one call along either path, preserving both original FP products and order. Best 1300; none recover the unique likely+nop opcode. The durable as0004 O1 trial 5bdbdf83ab72dbbed043 remains the single-word near-match at 200. No live profile or source changes.",
-  "by": "manual-2a6c811ae1b746d6",
-  "created_at": 1796489810.8228831,
-  "score_before": 2020,
-  "score_after": 2020
  },
  {
   "function": "func_800302A4",
@@ -49258,14 +49055,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4d47f4d06f0d1a9673fd31b7adfcd7af9fe0737fbf57cf6e5b7bd5bce5be3ee8"
  },
  {
-  "function": "func_8004CE80",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Archived diagnostic as0004 O1 trial 5bdbdf83ab72dbbed043 is still the best lead: only bgez vs bgezl, both with nop. Current saved C rejudged at 220 under as0004 O1, 705 with 0004 O1. Break and goto forms tie at 220; ternary 230. No source or profile applied.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796494953.465954,
-  "score_before": 2020,
-  "score_after": 2020
- },
- {
   "function": "func_800EA940",
   "text": "[Released without compiling it once; notes not checked by a compile.] Existing split remains pending; current boundary evidence still lists the 992-byte combined interval and shows independent branch/return flow after 0x800EABB0. Rejudge only after the already-proposed split is applied.",
   "by": "api-gpt-6.2-sol-2",
@@ -49526,15 +49315,6 @@
   "created_at": 1796496328.226124,
   "score_before": 140,
   "score_after": 140
- },
- {
-  "function": "func_8004CE80",
-  "text": "Unsigned table conversion inside the FP product improves current profile from 2020 to 1820 and preserves the diagnostic score 20 on as0004 O1. Disabling scheduling pass 2 was neutral on as0004; disabling delayed branches scored 2685, while 0004/0006/970404 O1 score 480/780/1680. The archived one-word mismatch is still bgez vs bgezl with nop.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796496359.056113,
-  "score_before": 2020,
-  "score_after": 1820,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:650518d81f4f438653d551fe6a8369600b60d667038f1c63c0fff4a7939d7781"
  },
  {
   "function": "func_800DFB34",
@@ -49976,5 +49756,225 @@
   "score_before": 110,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e7bd680032bcf26e1d323ee8a383ba3d424d877ccd224b0aa2106eea27cd7a6c"
+ },
+ {
+  "function": "func_8004CE80",
+  "text": "Compiler: this range is SN64 0001, and the target uses ldc1/sdc1, so sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float is required (score 450 vs 2260 under stock 0001). func_8004CD20 takes SIX args (reads lbu 0x13/0x17 of its own frame); the first call in this function passes a0=(s32)arg0 (0 if arg0<0 && (s32)arg0==0), a3=0xA, arg5=0, arg6=1 only in that negative-fraction case. Do not use a (u16) cast on the first-call a0: it emits an extra `andi $a0,$v0,0xffff`. The m2c `do{}while(0)` wrappers and `__base_D_80095C3C = D_80095C3C;` local are load-bearing: removing them changes scheduling (960 vs 450), and hoisting the base earlier costs 885. Best C is the saved candidate revision 782d6454ee1a86adb4f1; at 450 the remaining diff is pure register allocation plus one bgezl/bgez opcode: target keeps the walking pointer in $s2 and index (arg3&0xff) in $v0, ours coalesces them into call-arg regs $a1/$a0. Tried and rejected: in-place arg1 (400, swaps prologue s1/s2), separate idx local (485, v0/v1 swap), s32 pointer (450), -g/-O2/other SN64 versions, while/goto shapes for the bgezl (all 450 or worse).\n\nas0004 profile required (ldc1/sdc1); score 450 there, 2260 under stock 0001. func_8004CD20 has SIX args; first call's arg6 is 1 only when arg0<0 && (s32)arg0==0; no (u16) cast on its a0. Preserve the m2c do{}while(0) wrappers and __base_D_80095C3C local. Remaining diff: target keeps pointer in $s2 and index in $v0 (ours $a1/$a0), plus one bgezl vs bgez. See full note on function.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795909723.933988,
+  "score_before": 4470,
+  "score_after": 2260,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:650518d81f4f438653d551fe6a8369600b60d667038f1c63c0fff4a7939d7781"
+ },
+ {
+  "function": "func_8004CE80",
+  "text": "Session (haiku-5.5): cleaned draft under sn-n64-272-0001-as0004 -O1: 1165 (recorded 400 source is different and not reproduced). Under the function's own profile, the arg2-subtraction rewrite (no temp, `arg2 = arg2 - var_s0`) scored 2965 (worse than saved 2260). Its diff: target uses sdc1/ldc1 $f20 spill at 0x30($sp) and reloads D_80026C48 four times with ldc1, ours uses lwc1 pairs; target computes `subu $v1,$s1,$s0` before the `addu $s2` and `move $s1,$v1`, ours subtracts into $s1 directly. Next step: under the as0004 profile, keep the temp_v1 form (which the 1165 result used) and hoist `var_a0 = arg3 & 0xff` ahead of the D_80026C48 load so the andi of arg3 lands in $s3 before the first ldc1.",
+  "by": "claude-haiku-4",
+  "created_at": 1795919536.396554,
+  "score_before": 2965,
+  "score_after": 2965,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:650518d81f4f438653d551fe6a8369600b60d667038f1c63c0fff4a7939d7781"
+ },
+ {
+  "function": "func_8004CE80",
+  "text": "haiku-3 session, final: the handed-off candidate scores 2260 under the function's own profile (stock 0001), and 450 (95.9%) under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float. Under the own profile the diff is the double-float spill/reload shape (target uses ldc1/sdc1 $f20 at 0x30($sp); ours uses lwc1/swc1 pairs), which means the profile is wrong for this function. The as0004 profile is the one to use. Next step: under as0004, apply the handoff's `char *p = arg1 + (var_s0 & 0xff);` pointer change so the string pointer stays in $s2, then re-test the bgezl branch shape; see the as0004 notes above.",
+  "by": "claude-haiku-3",
+  "created_at": 1795920505.45506,
+  "score_before": 2965,
+  "score_after": 2260,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:650518d81f4f438653d551fe6a8369600b60d667038f1c63c0fff4a7939d7781"
+ },
+ {
+  "function": "func_8004CE80",
+  "text": "Not matched. Best under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float is 765 (93.1%): C with `temp_v1 = arg2 - var_s0; var_s2 = &arg1[var_s0 & 0xff]; arg2 = temp_v1;` before the `if ((arg3&0xff) && (arg2&0xff))` block, and `arg2 = temp_v1 - 1` inside it. Under the function's own profile the same source scores 2565 (saved best there is 2260). Adding -g to the as0004 profile gives the same 765, so it is not the lever here. Remaining diffs under as0004: (1) target computes `subu $v1,$s1,$s0` right after the func_8004CD20 result, before the andi/addu of the pointer, and only does `move $s1,$v1` on the taken-fallthrough path; ours computes subu into $s1 at the if; (2) target keeps the float-divide chain in $f2 and ours in $f4/$f0 (regalloc, fix last); (3) target ends the float block with `bgezl`, ours `bgez`, i.e. the branch-likely shape from an if whose body is a single statement. Tried: nesting arg2 assignments in if/else (915, worse). Next step: compute `temp_v1` in its own statement immediately after the first func_8004CD20 call and before `var_s2 = ...`, and make the fallthrough path assign arg2 with `else { arg2 = temp_v1; }` instead of the unconditional assign.",
+  "by": "claude-haiku-7",
+  "created_at": 1795921617.136095,
+  "score_before": 2260,
+  "score_after": 2260,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:650518d81f4f438653d551fe6a8369600b60d667038f1c63c0fff4a7939d7781"
+ },
+ {
+  "function": "func_8004CE80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No match this session. Confirmed sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float is by far the closest profile: current saved C scores 450 there vs 2260 under the function's own stock 0001, 1140 under gcc-2.7.2-kmc -O1, 940 under sn-n64-272-0004. No C variant I tried moved below 450 under as0004. Remaining as0004 diff (~22 rows) is entirely regalloc plus one opcode: target keeps walking pointer in $s2 and copies with `move $a1,$s2` only at the final call (ours coalesces into $a1 early); target keeps index arg3&0xff in $v0 (ours $a0); FP chain in $f2/$f4 with `bgezl` (ours $f4/$f2 with `bgez`). Tried with no score change: swapping f64 declaration order; if/else form of the negative-value test; separate final-pointer local; four spellings of the pointer update; postfix store; operand order of table address; -g, -fno-schedule-insns, -fno-expensive-optimizations, -fno-gcse, -fno-strength-reduce. -fno-delayed-branch and -fno-cse are much worse/fail. Search flags under as0004 keep -O1 as best. Past notes say ptr-in-place and goto/shape variants were also tried; avoid repeating them.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795928668.355336,
+  "score_before": 2045,
+  "score_after": 2045
+ },
+ {
+  "function": "func_8004CE80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No improvement this session. Baseline revision 782d6454ee1a86adb4f1: score 2260 under the function's own 0001 profile, 450 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (required: target uses ldc1/sdc1). Tried via compiler_experiments under as0004, all unchanged or worse: untested handoff patch swapping `arg2 = temp_v1;` before `var_s2 = ...` (460), swapping either f64 multiply's operands (450), `if (0 <= x) {} else {}` instead of `if (x < 0)` (450), `var_s2 = arg1 + (var_s0 & 0xff)` (450), hoisting `var_a0 = arg3 & 0xff` (655), the handoff pointer-order patch under own profile (2270). Other compilers much worse (kmc 1140, sn-281 1355, gcc-2.8.1 2835). Residual at 450: pointer kept in $s2 with `move $a1,$s2` only at final call (ours coalesces into $a1 early), index arg3&0xff in $v0 (ours $a0), FP chain f2/f4 vs f4/f0, and target `bgezl` vs ours `bgez`. If an exact as0004 C is found, use suggest(...compiler=sn-n64-272-0001-as0004...) since compile_and_diff judges the stock 0001 profile here.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795934392.948786,
+  "score_before": 2045,
+  "score_after": 2045
+ },
+ {
+  "function": "func_8004CE80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Core blocker is the compiler profile: target has native f64 (`ldc1`/`sdc1`) and `bgezl`. Only sn-n64-272-0001-as0004 approaches it (score 450); stock 0001 emits lwc1 pairs (2260) and cannot match. Even under as0004, 18-28 regalloc diffs remain (pointer in $s2 vs coalesced to $a1; index temp $v0 vs $a0; FP regs) plus `bgezl`->`bgez`. 56 prior attempts and this session's ~10 experiments never got below 450 under as0004. Suggesting the profile is premature until exact under it. Investigate a compiler/assembler with both f64 and branch-likely before more C edits.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795982961.37291,
+  "score_before": 2045,
+  "score_after": 2045
+ },
+ {
+  "function": "func_8004CE80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocker is compiler profile, not C. Target uses sdc1/ldc1, $fv/$ft/$fs registers and branch-likely bltzl/bgezl/bc1tl. Under the function's assigned sn-n64-272-0001, best remains 2260 (lwc1 pairs). Under sn-n64-272-0001-as0004 default flags the 'closer attempt' C from the brief scores 400; -mfp64 gives 420, -O2 gives 4445, sn-n64-272-0006 default gives 1085. Remaining under as0004: ~28 register diffs (arg1 pointer lands in s1 instead of target s2; arg2 length in s2 instead of s1; FP temp f0 vs f2 / f2 vs f4 at a few sites), 2 order rows, and one opcode bgezl\u2192bgez. No twin found. Explicit top-of-function locals var_s2=arg1, var_s1=arg2, var_s3=arg3 did not change the s1/s2 allocation (615 with -mfp64).",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1795984290.211303,
+  "score_before": 2045,
+  "score_after": 2045
+ },
+ {
+  "function": "func_8004CE80",
+  "text": "Best C is candidate dadab2eafdcd9f57a2a9 (score 335 diagnostic under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float; 2145 under compile_and_diff's stock 0001 profile). Key structure: assign var_s1=arg2 and var_s3=arg3 at top (puts arg1 in $s2, arg2 in $s1, arg3 in $s3 in target's prologue order), modify arg1 in place so it stays in $s2 across early calls. Remaining under as0004: index var_a0 lands in $a0 instead of $v0; FP temps land in $f2/$f0 instead of target's $f4/$f2; bgezl emitted as bgez; 0x80000000 lui scheduled after trunc.w.d instead of before. Separate idx local scored 380 (worse, index went to $v1). No flag variant changed these.\n\nCorrect profile is sn-n64-272-0001-as0004 -O1 (native ldc1/sdc1, branch-likely); best C saved as dadab2eafdcd9f57a2a9 scores 335 there / 2145 under compile_and_diff's stock 0001 profile. Remaining: index in $a0 not $v0; FP temps in $f2/$f0 not $f4/$f2; bgezl emitted as bgez; 0x80000000 lui placed after trunc.w.d. See add_note.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1795985655.3899279,
+  "score_before": 2260,
+  "score_after": 2145,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:650518d81f4f438653d551fe6a8369600b60d667038f1c63c0fff4a7939d7781"
+ },
+ {
+  "function": "func_8004CE80",
+  "text": "Profile probe: this saved C scores 1205 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (604 functions of this project were built with it), 2145 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795999934.566855,
+  "score_before": 2145,
+  "score_after": 1205
+ },
+ {
+  "function": "func_8004CE80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Long-stalled (57 attempts/9 agents; best under assigned profile 2145). The current C is logically correct; the real blocker is the assembler profile: assigned sn-n64-272-0001 splits every f64 `ldc1` into two `lwc1`, while sn-n64-272-0001-as0004 emits the target's native ldc1 and scores 335 with the identical C. as0004 diff (19 rows): 15 regalloc (target `andi v0,s3,0xff` / fp f2 vs f4), 2 reordered (target `lui v0,0x8000` before `trunc.w.d`, ours after `mfc1`), 1 opcode (target `bgezl $v0`, ours `bgez $v0`), plus fp registers. This session: compiler_experiments on as0004 with 6 trials \u2014 baseline and `if (*temp_v0_2 >= 0) {} else` and constant-first OR and single-expression OR all stayed 335; inlining `(var_s3 & 0xff)` into either the f64 index or the s32 base got worse (726 / 505). No source-level tweak moved the score. Do not re-run these. A match likely needs both a compiler-range change (suggest as0004) and deeper register-allocation work.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796037847.1122618,
+  "score_before": 2045,
+  "score_after": 2045
+ },
+ {
+  "function": "func_8004CE80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Long-stalled (57 attempts/9 agents). Correct compiler is sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (native ldc1; assigned sn-0001 splits ldc1). Best 335 with the brief's heavily do-while-fenced C. New this session: compiler_experiments under as0004 with -fno-schedule-insns, -fno-schedule-insns2, both, -fno-strength-reduce, -fno-peephole are ALL exactly 335 (neutral); -fno-cse fails to compile. -O2 as0004 = 4650 (wrong). gcc-2.8.1-pm-sn-as -O1 = 3030, sn-0004 -O1 = 1120, sn-0006 -O1 = 1315 \u2014 all much worse. Removing the do-while fences / splitting `var_a0 = var_s3 & 0xff` into its own statement breaks the target's `subu v1,s1,s0` + `move s1,v1` delay-slot pattern and jumps to 650-855, so the fences are essential. Remaining 19 rows under as0004: target `andi v0,s3,0xff` (ours a0), FP regs f2/f4 vs f0/f2, `bgezl v0` vs `bgez v0`, `lui v0,0x8000` hoisted before trunc.w.d. Need exact -O0/-O1 as0004 result before suggest() can save it.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796044398.9241128,
+  "score_before": 2045,
+  "score_after": 2045
+ },
+ {
+  "function": "func_8004CE80",
+  "text": "Long-stalled (57+ attempts). Best 335 under sn-n64-272-0001-as0004 (2145 stock 0001, which splits ldc1). Rechecked baseline this session. Remaining 19 as0004 rows: regalloc (index $a0 vs $v0, FP $f2/$f4 vs $f4/$f2), bgezl->bgez, lui 0x8000 order. Do-while fences essential. `__builtin_expect` untested until now: unsupported (emits jal ?__builtin_expect, score 1122) \u2014 do not retry.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796045486.9136472,
+  "score_before": 2145,
+  "score_after": 2145,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:650518d81f4f438653d551fe6a8369600b60d667038f1c63c0fff4a7939d7781"
+ },
+ {
+  "function": "func_8004CE80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Hard regalloc plateau. Best C stays at revision dadab2eafdcd9f57a2a9: 335 diagnostic under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (2145 under assigned stock 0001). This session I measured ~30 further variants under as0004, all neutral at 335 or worse: separating the index local or final-arg local moves index to $v1 and scores 370; direct (var_s3&0xff) recomputation 500; condition spellings, operand swaps, f64 declaration swaps, register hints on every local, matched-callee prototype, -g/-mgp32/-mfp32/-fno-expensive-optimizations/-fno-inline, temp_ft0 fence removal and fence regrouping were all exactly neutral. sn-n64-281 = 1305. Remaining 19 rows: target index in $v0 (ours $a0), FP chain target $f4=temp_ft0/$f2=var_fv1 (ours reversed), target bgezl vs ours bgez, target `lui $v0,0x8000` before trunc.w.d vs ours after mfc1. Prototype conflict is advisory only: caller declares s32(s32,s8*,s32,s32,s32,s32) but matched callee is s32(u32,s8*,u8,s32,u8,u8); changing prototype was neutral.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796047488.871253,
+  "score_before": 2045,
+  "score_after": 2045
+ },
+ {
+  "function": "func_8004CE80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Rechecked best source rev dadab2eafdcd9f57a2a9: 335 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (2145 under assigned stock 0001 via compile_and_diff). Remaining 19 as0004 diff rows: integer index var_a0 in $a0 instead of target $v0; FP temp_ft0/var_fv1 in $f2/$f4 instead of target $f4/$f2; target has bltzl/bgezl where as0004 emits bltz/bgez (bc1tl already matches); `lui $v0,0x8000` one instruction late. This session tested 18 new profile/flag combinations via compiler_experiments: as0004 with -mips2 still 335, -mips4 doesn't compile; stock 0001 remains 2145 under every flag tried; -mbranch-likely, -fno-if-conversion, -fno-reorder-blocks don't compile; -fno-gcse/-fno-schedule-insns2/-fno-delayed-branch are neutral (335) or worse (5480). Other compilers all worse: gcc-2.8.1-pm 1320, sn-n64-272-0006 1085, sn-n64-272-0004 890, sn-n64-272-970404 2090, gcc-2.8.1-pm-sn-as 2720. Prior agent notes: ~30 source variants (index/final-arg separation, FP operand/declaration swaps, register hints, prototype, -g/-fno-*, fence edits, condition spellings) all unchanged at 335 or regressions; __builtin_expect emits a call and is unusable. Do-while fences around temp_v1, arg1 increment and temp_ft0 are essential to instruction shape.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796048496.844248,
+  "score_before": 2045,
+  "score_after": 2045
+ },
+ {
+  "function": "func_8004CE80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Long-stalled (57+ attempts); inherited best 335 under sn-n64-272-0001-as0004, 2145 stock. Residual 19 rows: index $a0 vs $v0, FP temps swapped, bgezl->bgez, lui order; no tested profile produces both ldc1 and branch-likely integer branches; __builtin_expect emits a jal. Prior agents tried 18 flag combos and ~30 source variants, all neutral/worse. No compile this session; released to claim fresh small functions.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796049121.3297641,
+  "score_before": 2045,
+  "score_after": 2045
+ },
+ {
+  "function": "func_8004CE80",
+  "text": "Baseline rechecked 2145 under assigned profile; same C scores 335 under sn-n64-272-0001-as0004 (0001 compiler + 0004 assembler). Confirmed under as0004: ldc1/sdc1 and bc1tl are produced correctly; only `bgezl $v0` (target) vs `bgez $v0` (ours) remains as an opcode diff, plus 15 regalloc and 2 reorder rows. compiler_experiments: 18 flag combos known neutral/worse; this session -mbranch-likely does not compile, -O2 -> 4425, -mips2 -> 335, gcc-2.7.2-kmc -mfp64 -> 2955, 0004 -> 890 (bgez still), 281 -> 1305. Six source variants under as0004 all neutral at 335: swapped f64 declarations, goto form of the `if`, inverted condition `!(*p >= 0)`, do-while wrapper; splitting `var_a0 = var_s3 & 0xff` into a separate statement regressed to 540; `if (var_fv1 < D_80026C58)` regressed to 730. The bgezl appears assembler/profile-driven and no available profile emits it together with ldc1.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796053793.44755,
+  "score_before": 2145,
+  "score_after": 2145,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:650518d81f4f438653d551fe6a8369600b60d667038f1c63c0fff4a7939d7781"
+ },
+ {
+  "function": "func_8004CE80",
+  "text": "Assigned assembler splits doubleword FP loads/stores (2145 baseline); as0004 previously gave 335. New volatile-load and unsigned sign-bit variants worsened stock score (2700, 2210); ternary was identical. Compiler/assembler profile remains the dominant blocker after many recorded trials.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796410191.532249,
+  "score_before": 2145,
+  "score_after": 2145,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:650518d81f4f438653d551fe6a8369600b60d667038f1c63c0fff4a7939d7781"
+ },
+ {
+  "function": "func_8004CE80",
+  "text": "Typed subscript rewrite of both tables worsened assigned-profile score to 2475; combined sign/zero entry condition and positive-sign goto each unchanged at 2075. Assigned assembler still splits FP loads/stores; as0004 is much closer. Next step: test volatile signed word load on the integer sign check alone under as0004, preserving the existing FP-conversion load, to investigate the bgezl and its scheduling.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796424565.860075,
+  "score_before": 2075,
+  "score_after": 2075,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:650518d81f4f438653d551fe6a8369600b60d667038f1c63c0fff4a7939d7781"
+ },
+ {
+  "function": "func_8004CE80",
+  "text": "Split division/index/add and explicitly accumulate the final digit count: 2075\u21922045. as0004 at explicit -O1 now 245, or 235 reversing first final-block multiply operands (f9c3e9370992d65a2bb8); sign-check volatile on prior base worsened 275\u2192470. Main assigned-profile blocker is still split double FP ops; ordinary goto did not change bgez.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796487155.119472,
+  "score_before": 2075,
+  "score_after": 2045,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:650518d81f4f438653d551fe6a8369600b60d667038f1c63c0fff4a7939d7781"
+ },
+ {
+  "function": "func_8004CE80",
+  "text": "Under SN as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float, retrieve compiler trial 5bdbdf83ab72dbbed043 at linked 200. The original alternate was 235. Splitting the dead table index from the later converted integer (reused_temp_split), adding in place, and using a separate double product destination with copyback for both multiplies fixed all register rows. The only differing word is bgez vs bgezl with identical operands and nop slot. Raw cc1 assembly schedules the first multiply in the ordinary bgez slot, and the assembler moves it before bgez with nop. This is the only branch-likely plus nop in the project target assembly. Ordinary condition, goto, split control flow, volatile second access, and separate cast trials did not improve the branch. SN 0004 and 0006 scored 720 and 915 on the 215 intermediate; disabling delayed branches regressed. Please start from the archived 200 if testing a genuine assembler/profile or slot provenance hypothesis.",
+  "by": "manual-32f0588103f14a4a",
+  "created_at": 1796488664.2616901,
+  "score_before": 2045,
+  "score_after": 2045
+ },
+ {
+  "function": "func_8004CE80",
+  "text": "Explicit split product/copyback improves assigned build 2045\u21922020. Historical as0004 -O1 trial 5bdbdf83ab72dbbed043 has exactly one differing word (bgez vs bgezl, identical nop slot). -mbranch-likely and -mips4 fail to compile.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796488857.7258391,
+  "score_before": 2045,
+  "score_after": 2020,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:650518d81f4f438653d551fe6a8369600b60d667038f1c63c0fff4a7939d7781"
+ },
+ {
+  "function": "func_8004CE80",
+  "text": "Confirmed archived as0004 explicit O1 trial 5bdbdf83ab72dbbed043 at score 200. Tested 36 actual sign-arm duplication variants: compute the unchanged base product in both arms (once on each path), keep the adjusted second product only on the negative arm, and vary polarity, scope, and copyback. Best remain exactly 200, bgez plus nop in place of target bgezl plus nop. Arithmetic and other instruction words remain exact in ties. This does not yield the likely branch; no source or profile applied.",
+  "by": "manual-2a6c811ae1b746d6",
+  "created_at": 1796489684.837179,
+  "score_before": 2020,
+  "score_after": 2020
+ },
+ {
+  "function": "func_8004CE80",
+  "text": "Additional 18 sign-arm variants independently tested duplicate the actual integer conversion and call/return or their shared prefix with exactly one call along either path, preserving both original FP products and order. Best 1300; none recover the unique likely+nop opcode. The durable as0004 O1 trial 5bdbdf83ab72dbbed043 remains the single-word near-match at 200. No live profile or source changes.",
+  "by": "manual-2a6c811ae1b746d6",
+  "created_at": 1796489810.8228831,
+  "score_before": 2020,
+  "score_after": 2020
+ },
+ {
+  "function": "func_8004CE80",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Archived diagnostic as0004 O1 trial 5bdbdf83ab72dbbed043 is still the best lead: only bgez vs bgezl, both with nop. Current saved C rejudged at 220 under as0004 O1, 705 with 0004 O1. Break and goto forms tie at 220; ternary 230. No source or profile applied.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796494953.465954,
+  "score_before": 2020,
+  "score_after": 2020
+ },
+ {
+  "function": "func_8004CE80",
+  "text": "Unsigned table conversion inside the FP product improves current profile from 2020 to 1820 and preserves the diagnostic score 20 on as0004 O1. Disabling scheduling pass 2 was neutral on as0004; disabling delayed branches scored 2685, while 0004/0006/970404 O1 score 480/780/1680. The archived one-word mismatch is still bgez vs bgezl with nop.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796496359.056113,
+  "score_before": 2020,
+  "score_after": 1820,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:650518d81f4f438653d551fe6a8369600b60d667038f1c63c0fff4a7939d7781"
  }
 ]

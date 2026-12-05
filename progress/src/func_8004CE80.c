@@ -43,10 +43,9 @@ s32 func_8004CE80(f32 arg0, s8 *arg1, s32 arg2, s32 arg3)
     var_v1 = -var_v1;
   }
   var_fv1 = (f64)(var_v1 & 0xffff) / D_80026C48;
-  var_a0 = var_s3 & 0xff;
-  temp_ft0 = var_fv1 + *(f64 *)(D_80095C68 + 8 * var_a0);
+  temp_ft0 = var_fv1 + *(f64 *)(D_80095C68 + 8 * (var_s3 & 0xff));
   __base_D_80095C3C = D_80095C3C;
-  temp_v0_2 = (var_a0 * 4) + __base_D_80095C3C;
+  temp_v0_2 = ((var_s3 & 0xff) * 4) + __base_D_80095C3C;
   {
     f64 product;
     var_fv1 = temp_ft0 * (f64)(u32)*temp_v0_2;
