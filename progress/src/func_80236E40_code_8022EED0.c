@@ -67,24 +67,23 @@ unsigned char func_80236E40_code_8022EED0(s32 arg0, s32 arg1)
   if ((*((u32 *) (D_80258318 + (var_a0 * 0x4D0)))) == D_E0B3788)
   {
     temp_v1 = var_a0 * 0x3C;
-    var_v0_2 = var_a0 * 4;
+  
     if ((*(D_80257B28 + temp_v1)) != 0)
     {
       *((f32 *) (D_80257B04 + temp_v1)) = (*((f32 *) (D_80257B04 + temp_v1))) + D_8022E4F4;
     }
     var_a0 = arg1 & 0xFF;
   }
-  var_v0_2 = var_a0 * 4;
-  var_v0 = arg1 & 0xFF;
-  if ((*((s32 *) (D_80258318 + ((((((var_v0_2 + var_a0) * 4) - var_a0) * 4) + var_a0) * 0x10)))) == D_E0B3838)
+
+  if ((*((s32 *) (D_80258318 + (((((((var_a0 << 2) + var_a0) * 4) - var_a0) * 4) + var_a0) * 0x10)))) == D_E0B3838)
   {
     temp_v1_2 = var_a0 * 0x3C;
-    var_v0 = (u8)arg1;
     if ((*(D_80257B28 + temp_v1_2)) != 0)
     {
       *((f32 *) (D_80257B04 + temp_v1_2)) = (*((f32 *) (D_80257B04 + temp_v1_2))) - D_8022E4F8;
     }
   }
+  var_v0 = (u8)arg1;
   temp_v1_2 = var_v0 << 4;
   temp_v1_2 -= var_v0;
   temp_v1_2 <<= 2;
