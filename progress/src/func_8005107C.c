@@ -27,7 +27,7 @@ s32 func_8005107C(void)
   s32 temp_v0_2;
   s32 var_a0;
   s32 var_a1;
-  s32 var_s2;
+  s16 var_s2;
   s32 var_v0_2;
   s16 temp_a0;
   u16 temp_v1;
@@ -105,9 +105,9 @@ s32 func_8005107C(void)
     do
     {
       D_800B852A = 0;
+      var_s0 = var_s3;
       if (var_s3 != 0)
       {
-        var_s0 = var_s3;
         do
         {
           func_800513E4();
@@ -120,10 +120,9 @@ s32 func_8005107C(void)
       }
       D_800B844C += (*D_800B8514) - var_s3;
       D_800B852C += 0x40;
-      temp_v0_2 = var_s2 - 1;
-      var_s2 = temp_v0_2;
+      var_s2 -= 1;
     }
-    while ((temp_v0_2 << 0x10) != 0);
+    while (var_s2 != 0);
   }
   if (D_800B84AC == 0xFF)
   {
