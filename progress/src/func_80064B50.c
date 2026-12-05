@@ -241,10 +241,11 @@ void func_80064B50(void)
         }
       }
       {
-        u32 var_v0 = 0xD0000;
-        u32 var_v1 = 0x90000;
+        u32 wide = (u32)var_t1; u32 z0=wide>>8;
+        u32 var_v0 = 0xD0000U + z0;
+        u32 var_v1 = 0x90000U + z0;
         Gfx *gfx = D_800AD1E4.block;
-        D_800AD1E4.block = gfx + 1; gfx->words.w0 = (var_v0 | ((0xE4000000 | (((var_t2 + 0xC) * 4) & 0xFFF)) & ~0xD0000U)); late_zero = (var_t2 * 4); late_zero &= 0xFFF; late_zero = var_v1 | late_zero; gfx->words.w1 = late_zero;
+        D_800AD1E4.block = gfx + 1; gfx->words.w0 = (var_v0 | ((0xE4000000 | (((var_t2 + 0xC) * 4) & 0xFFF)) & ~0xD0000U)); late_zero = (var_t2 * 4); late_zero &= 0xFFF; { u32 lower=(u32)late_zero; late_zero=var_v1|lower; gfx->words.w1=late_zero; }
         gRawWords(D_800AD1E4.block++, 0xB4000000, 0);
         gRawWords(D_800AD1E4.block++, 0xB3000000, 0x04000400);
       }
