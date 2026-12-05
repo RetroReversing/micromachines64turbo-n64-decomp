@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8007D880(s32, s32, M2C_UNK, M2C_UNK *, s32); /* extern */
+s32 __osContRamWrite(s32, s32, M2C_UNK, M2C_UNK *, s32); /* extern */
 
 void func_80085260(void *arg0, s8 arg1) {
     s32 __repair_fill_buffer[8];
@@ -25,7 +25,7 @@ void func_80085260(void *arg0, s8 arg1) {
         ((s8 *)__repair_fill_buffer)[var_v1] = arg1;
         var_v1 -= 1;
     } while (var_v1 >= 0);
-    if (func_8007D880(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), 1024, (M2C_UNK *)__repair_fill_buffer, 0) == 0) {
+    if (__osContRamWrite(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), 1024, (M2C_UNK *)__repair_fill_buffer, 0) == 0) {
         M2C_FIELD(arg0, s8 *, 101) = arg1;
     }
 }

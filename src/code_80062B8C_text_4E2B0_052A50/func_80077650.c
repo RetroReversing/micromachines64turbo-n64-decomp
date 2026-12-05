@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 
 s32 __osDisableInt();                               /* extern */
 M2C_UNK __osRestoreInt(s32);                        /* extern */
-M2C_UNK func_800777F0();                            /* extern */
+M2C_UNK piCaptureBusTiming();                            /* extern */
 M2C_UNK func_80077D40();                            /* extern */
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, s32 *, M2C_UNK *, s32); /* extern */
@@ -49,7 +49,7 @@ void func_80077650(s32 arg0, M2C_UNK *arg1, M2C_UNK *arg2, M2C_UNK arg3) {
 
     __base_D_8009A2C0 = &D_8009A2C0;
     if ((*__base_D_8009A2C0) == 0) {
-        func_800777F0();
+        piCaptureBusTiming();
         osCreateMesgQueue(arg1, arg2, arg3);
         __base_D_800C66F0 = &D_800C66F0;
         do { osCreateMesgQueue(__base_D_800C66F0, &D_800C6708, 1); } while (0);

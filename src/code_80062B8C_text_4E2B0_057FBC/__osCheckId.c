@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 bcmp(void *, M2C_UNK *, M2C_UNK);               /* extern */
-s32 func_8007C6D0(s32, s32, M2C_UNK, M2C_UNK *);    /* extern */
+s32 __osContRamRead(s32, s32, M2C_UNK, M2C_UNK *);    /* extern */
 s32 __osPfsSelectBank();                 /* extern */
 
 s32 __osCheckId(void *arg0) {
@@ -31,12 +31,12 @@ s32 __osCheckId(void *arg0) {
             return __repair_read_error;
         }
     }
-    __repair_read_error = func_8007C6D0(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), 1, __repair_read_buffer);
+    __repair_read_error = __osContRamRead(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), 1, __repair_read_buffer);
     if (__repair_read_error != 0) {
         if (__repair_read_error != 2) {
             return __repair_read_error;
         }
-        __repair_read_error = func_8007C6D0(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), 1, __repair_read_buffer);
+        __repair_read_error = __osContRamRead(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), 1, __repair_read_buffer);
         if (__repair_read_error != 0) {
             return __repair_read_error;
         }

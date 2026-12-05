@@ -44,8 +44,8 @@ typedef struct {
 
 s32 __osCheckId(OSPfs *);
 s32 __osPfsSelectBank(OSPfs *, u8);
-s32 func_8007C6D0(void *, int, u16, u8 *);
-s32 func_8007D880(void *, int, u16, u8 *, int);
+s32 __osContRamRead(void *, int, u16, u8 *);
+s32 __osContRamWrite(void *, int, u16, u8 *, int);
 s32 __osPfsRWInode(OSPfs *, __OSInode *, u8, u8);
 
 static s32 __osPfsGetNextPage(OSPfs *pfs, u8 *bank, __OSInode *inode, __OSInodeUnit *page) {
@@ -99,7 +99,7 @@ s32 func_8007DCA0(OSPfs *pak, s32 fileIndex, u8 isWrite, int byteOffset, int byt
             return result;
         }
     }
-    if ((result = func_8007C6D0(pak->queue, pak->channel, pak->dir_table + fileIndex, (u8 *) &directory)) != 0) {
+    if ((result = __osContRamRead(pak->queue, pak->channel, pak->dir_table + fileIndex, (u8 *) &directory)) != 0) {
         return result;
     }
     if ((directory.company_code == 0) || (directory.game_code == 0)) {
@@ -139,9 +139,9 @@ s32 func_8007DCA0(OSPfs *pak, s32 fileIndex, u8 isWrite, int byteOffset, int byt
         }
         pakBlock = currentPage.inode_t.page * 8 + blockInPage;
         if (isWrite == 0) {
-            result = func_8007C6D0(pak->queue, pak->channel, pakBlock, blockBuffer);
+            result = __osContRamRead(pak->queue, pak->channel, pakBlock, blockBuffer);
         } else {
-            result = func_8007D880(pak->queue, pak->channel, pakBlock, blockBuffer, 0);
+            result = __osContRamWrite(pak->queue, pak->channel, pakBlock, blockBuffer, 0);
         }
         if (result != 0) {
             return result;
@@ -157,7 +157,7 @@ s32 func_8007DCA0(OSPfs *pak, s32 fileIndex, u8 isWrite, int byteOffset, int byt
                 return result;
             }
         }
-        if ((result = func_8007D880(pak->queue, pak->channel, pak->dir_table + fileIndex, (u8 *) &directory, 0)) != 0) {
+        if ((result = __osContRamWrite(pak->queue, pak->channel, pak->dir_table + fileIndex, (u8 *) &directory, 0)) != 0) {
             return result;
         }
     }

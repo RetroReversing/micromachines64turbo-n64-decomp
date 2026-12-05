@@ -71,7 +71,7 @@ typedef struct {
             return ret;
         }
     }
-    ret = func_8007C6D0(pfs->queue, pfs->channel, (u16) (pfs->dir_table + fileNo), (u8 *) &dir);
+    ret = __osContRamRead(pfs->queue, pfs->channel, (u16) (pfs->dir_table + fileNo), (u8 *) &dir);
     if (ret != 0) {
         return ret;
     }

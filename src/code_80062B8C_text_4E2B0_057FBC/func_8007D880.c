@@ -23,7 +23,7 @@ s32 func_800774C4();
 s32 func_80077530();
 s32 __osSiRawStartDma();
 s32 func_8007ACA0();
-u32 func_8007F290();
+u32 getPakStatus();
 s32 osRecvMesg(s32, s32, s32);
 
 u32 func_8007D880(s32 mq, s32 channel, u16 address, s32 buffer, s32 arg4)
@@ -69,7 +69,7 @@ u32 func_8007D880(s32 mq, s32 channel, u16 address, s32 buffer, s32 arg4)
         res = (((__OSContRamWriteFormat *)cmd)->rxsize & 0xC0) >> 4;
         if (res == 0) {
             if (crc != ((__OSContRamWriteFormat *)cmd)->datacrc) {
-                res = func_8007F290(mq, channel);
+                res = getPakStatus(mq, channel);
                 if (res != 0) {
                     break;
                 }
