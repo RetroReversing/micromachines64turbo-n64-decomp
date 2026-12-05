@@ -101,6 +101,8 @@ s32 __repair_phase___index_D_800B8594;
         *((s32 *) (inline_fn(temp_s0) + 0xD8)) = (s32) (((s32) (*((s32 *) (inline_fn(temp_s0) + 4)))) >> 8);
         *((s32 *) (inline_fn(temp_s0) + 0xDC)) = (s32) (((s32) (*((s32 *) (inline_fn(temp_s0) + 8)))) >> 8);
         *((s16 *) (inline_fn(temp_s0) + 0xCE)) = 0xC00;
+        var_s2 += (s16) (*((u16 *) (inline_fn(temp_s1) + 8)));
+        break;
 
       case 0:
         var_s2 += (s16) (*((u16 *) (inline_fn(temp_s1) + 8)));
@@ -143,18 +145,24 @@ s32 __repair_phase___index_D_800B8594;
     var_v0 = var_s4 * 4;
   }
   while ((temp_v0 != 3) & (temp_v0 != 6));
-  temp = 0;
-  do
+  var_s4 = 0;
   {
-    temp_v1_2 = ((temp * 2) + temp) * 8;
-    if (((*(D_800B8584 + temp_v1_2)) != 0) && ((*((s16 *) (D_800B8586 + temp_v1_2))) == ((s16) sp36)))
+  s32 source_id = (s16)sp36;
+  s32 video_base = D_800B8570;
+scan_repeat:
+  {
+    temp_v1_2 = ((var_s4 * 2) + var_s4) * 8;
+    if (((*(D_800B8584 + temp_v1_2)) != 0) && ((*((s16 *) (D_800B8586 + temp_v1_2))) == source_id))
     {
-      if ((var_s2 - D_800B8570) < (*((s32 *) (D_800B8580 + temp_v1_2))))
+      if ((var_s2 - video_base) < (*((s32 *) (D_800B8580 + temp_v1_2))))
       {
-        var_s2 = (*((s32 *) (D_800B8580 + temp_v1_2))) + D_800B8570;
+        s32 slot_value = (*((s32 *) (D_800B8580 + temp_v1_2)));
+        var_s2 = slot_value + video_base;
       }
     }
-  } while (++temp < 8);
+    if (++var_s4 < 8) goto scan_repeat;
+  }
+  }
 
   *((s32 *) (D_800B8580 + (((s16) ((u16) sp2E)) * 0x18))) = var_s2;
   if (((((u32) ((sp36 - 0xB) & 0xFFFF)) < 2U) & (((s16) ((u16) sp2E)) == 0)) && (D_80093268 == 0))
@@ -162,3 +170,4 @@ s32 __repair_phase___index_D_800B8594;
     func_80053EE0((s16) sp36);
   }
 }
+
