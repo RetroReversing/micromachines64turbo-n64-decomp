@@ -45,10 +45,12 @@ if (D_80117439 != 0)
       if (temp_v1 == 0xFE) continue;
       switch (temp_v1) {
        case 0:
-        temp_v0_2 = *((u16 *) (((char *) temp_a0) + 2));
-        if ((((s16) temp_v0_2) != neg4) && (((s16) temp_v0_2) != neg2)) {
-          inner = -2;
-          var_a0_2 = temp_v0_2 << 0x10;
+        { s16 case0_test;
+        temp_v0_2 = (s32)((u32)*((u16 *) (((char *) temp_a0) + 2)) << 16);
+        case0_test = temp_v0_2 >> 16;
+        var_a0_2 = temp_v0_2;
+        if (case0_test != neg4 && case0_test != neg2) {
+          inner=-2;
           do {
             temp_a0_3 = var_a0_2 >> 0x10;
             temp_s0_2 = *((u16 *) inline_fn((temp_a0_3 * 0x24) + base));
@@ -56,21 +58,25 @@ if (D_80117439 != 0)
             var_a0_2 = temp_s0_2 << 0x10;
           } while (((s16) temp_s0_2) != inner);
         }
+        }
         break;
        case 1:
         func_8005CED0(var_s1 & 0xFF);
         break;
        case 2:
-        temp_v0 = *((u16 *) (((char *) temp_a0) + 2));
-        if ((((s16) temp_v0) != neg4) && (((s16) temp_v0) != neg2)) {
-          inner_b1 = -2;
-          var_a0 = temp_v0 << 0x10;
+        { s16 case2_test;
+        temp_v0 = (s32)((u32)*((u16 *) (((char *) temp_a0) + 2)) << 16);
+        case2_test = temp_v0 >> 16;
+        var_a0 = temp_v0;
+        if (case2_test != neg4 && case2_test != neg2) {
+          inner_b1=-2;
           do {
             temp_a0_2 = var_a0 >> 0x10;
             temp_s0 = *((u16 *) (((char *) (base + temp_a0_2 * 0x24)) + 2));
             func_800DD0DC(temp_a0_2);
             var_a0 = temp_s0 << 0x10;
           } while (((s16) temp_s0) != inner_b1);
+        }
         }
         break;
        case 3:
