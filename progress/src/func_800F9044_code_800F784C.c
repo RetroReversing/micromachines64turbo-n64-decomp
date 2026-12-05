@@ -76,8 +76,10 @@ void * __repair_operand;
   void *temp_v1_8;
   void *temp_v1_9;
   s32 temp;
+  u16 angle;
+  angle = arg0;
   var_fv1 = (f32) (D_800CE410 - (((f64) (arg1 - 0x3E8)) / D_800CE408));
-  if (var_fv1 < 0.0f)
+  if (0.0f > var_fv1)
   {
     var_fv1 = 0.0f;
   }
@@ -100,7 +102,7 @@ void * __repair_operand;
   transform.x = 0;
   transform.y = 0;
   {
-    s32 scaled = (arg0 << 16) >> 4;
+    s32 scaled = ((s32)(s16)angle) * 4096;
     sp14 = scaled / 360;
   }
   sp18 = 0;
@@ -125,13 +127,14 @@ void * __repair_operand;
   sp48[9] = temp_v0_3;
   __repair_rows:
   {
-    u16 angle = sp14;
-    void *scene = D_80108220;
+    void *scene;
+    angle = sp14;
+    scene = D_80108220;
     temp_s0_3 = var_s2 * 8;
     temp_v1 = scene + temp_s0_3;
     sp78[0] = (f32) (*((s16 *) (((char *) temp_v1) + 0x54C)));
     sp78[1] = (f32) (*((s16 *) (((char *) temp_v1) + 0x54E)));
-    temp_fs1 = (f32) ((s16) angle);
+    temp_v0 = (u32)angle << 16; temp_v0 >>= 16; temp_fs1 = (f32)temp_v0;
     temp_fs0 = func_80075A30(temp_fs1) * sp78[0];
     sp78[2] = temp_fs0 - (func_80076950(temp_fs1) * sp78[1]);
     temp_fs0_2 = func_80076950(temp_fs1) * sp78[0];
