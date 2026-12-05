@@ -67,6 +67,7 @@ s32 func_80226920_code_80222D60(void) {
     s32 var_s1;
     s32 var_s2;
     s32 var_s7;
+    s32 var_s7_arm;
     s32 delta;
 #define delta_PLACEHOLDER delta
     M2C_UNK var_a0;
@@ -111,7 +112,7 @@ s32 func_80226920_code_80222D60(void) {
     case 1:
         if (!(func_800570B8((s32) M2C_FIELD(&D_800BBE04, u8 *, 0)) & 0xFF) && !(func_800570B8((s32) M2C_FIELD(&D_800BBE04, u8 *, 1)) & 0xFF) && (var_s2 & 0xFF)) {
             M2C_FIELD(&D_800BBE04, u8 *, 5) = (u8) M2C_FIELD(&D_800BBE04, u8 *, 6);
-            switch (M2C_FIELD(&D_800BBE04, u8 *, 5)) {
+            switch (M2C_FIELD(&D_800BBE04, volatile u8 *, 5)) {
             case 6:
                 func_802424D8(1, 0);
                 break;
@@ -177,7 +178,7 @@ block_52:
         }
         goto block_76;
     case 4: {
-        u8 * volatile p = &D_800BBE0B;
+        u8 *p = &D_800BBE0B + (temp_v1_2 - 4);
         if (!(func_8023AA74(p[0]) & 0xFF)) goto block_76;
         var_v0_3 = -0xA0;
         func_800579AC(p - 0x247, 3, 1, 1, var_v0_3, 8, 0x9CU, 0x20U);
@@ -209,11 +210,10 @@ block_45:
                     func_800E6C9C(6, 3);
                     var_a0 = 7;
                 } else {
-                    var_a0 = 3;
                     if (M2C_FIELD(D_80096A0C, u8 *, 0x86) == (M2C_FIELD(D_80096A0C, u8 *, 0x6E) - 1)) {
                         func_800E6C9C(6, 3);
-                        var_a0 = 3;
                     }
+                    var_a0 = 3;
                 }
             }
             goto block_52;
@@ -228,7 +228,7 @@ block_45:
     case 3:
         if (var_s2 & 0xFF) {
             if (func_8005992C() & 0xFF) {
-                var_s7 = 1;
+                var_s7_arm = 1;
                 goto block_76;
             }
             M2C_FIELD(D_80096A0C, u8 *, 0x86) = (u8) (M2C_FIELD(D_80096A0C, u8 *, 0x86) + 1);
@@ -303,11 +303,11 @@ tail_loaded:
             var_v0_3 = -0x44;
             break;
         default:
-            return (u8)var_s7;
+            return (u8)var_s7_arm;
         }
         func_800572EC((s32 *)(state - 3), 0, 7, 0, var_v0_3, 0, 1);
         func_800572EC((s32 *)(state - 4), 2, 7, 0, -0xA0, 0, 0);
-        return (u8)var_s7;
+        return (u8)var_s7_arm;
     }
     }
 }

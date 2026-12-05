@@ -14,7 +14,8 @@ extern char D_8025A7F0[];
 #define S32(p) (*(s32 *)(p))
 static inline u8 *inline_fn2()
 {
- return D_800BC6D4 + ((D_800BCFAA * 0xF) + ((*((u8 *) (((char *) (&D_800BCFAA)) + (-1)))) * 0x134));
+ volatile u8 *p = &D_800BCFAA;
+ return D_800BC6D4 + (p[0] * 0xF + p[-1] * 0x134);
 }
 static inline char *inline_fn23(void *arg0, int arg1)
 {

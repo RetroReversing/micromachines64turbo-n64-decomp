@@ -88,14 +88,9 @@ unsigned long func_80052F2C(void *arg0, u32 arg1)
     {
       hpu = *((u16 *) (((u8 *) arg0) + 0x216));
       temp_a2_1 = hpu & 3;
-      v = (s16) hpu;
-      if (v < 0)
-      {
-        v += 3;
-      }
-      temp_v0 = v >> 2;
+      temp_v0 = (s16)hpu / 4;
       temp_a2_2 = temp_a2_1 * 0x3000;
-      temp_v0 = temp_v0 << 14;
+      temp_v0 = (u32)temp_v0 << 14;
       *((s32 *) (((u8 *) arg0) + 0)) = (temp_a2_2 + temp_v0) + (*((s32 *) (((u8 *) arg0) + 0)));
       *((s32 *) (((u8 *) arg0) + 4)) = (*((s32 *) (((u8 *) arg0) + 4))) - (temp_a2_2 - temp_v0);
     }
@@ -113,7 +108,7 @@ unsigned long func_80052F2C(void *arg0, u32 arg1)
       p = *((void **) (((u8 *) arg0) + 0xEC));
       if (p != NULL)
     {
-      func_8006EA48(p, 9, 9);
+      do { t = 9; } while (0); func_8006EA48(p, t, t);
     }
       *((s8 *) (((u8 *) arg0) + 0x22A)) = 0;
       func_80040F2C(arg0, 0);

@@ -88,7 +88,7 @@ void func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2) {
                 if ((*(u8 *)((s8 *)D_80096A0C[0] + 0x6F)) == 1) {
                     func_800591A0((*(s32 *)((s8 *)(D_80096A0C[0] + (arg1 * 0x10)) + 0x2980)), D_80108220[0] + 6);
                 } else {
-                    func_800591A0((*(s32 *)((s8 *)(D_80096A0C[0] + (arg1 * 0x10)) + 0x2984)), D_80108220[0] + 6);
+                    u8 *base = D_80096A0C[0]; int off = arg1 * 16; base += off; func_800591A0(*(s32 *)(base + 0x2984), D_80108220[0] + 6);
                 }
                 break;
             }
@@ -110,14 +110,14 @@ void func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2) {
         switch (temp_v0) {                          /* switch 2 */
         case 4:                                     /* switch 2 */
         case 6:                                     /* switch 2 */
-            var_s3 = (*(u16 *)((s8 *)(D_80096A0C[0] + ((*(u8 *)((s8 *)(D_80096A0C[0] + (arg1 * 0x10)) + 0x298A)) * 0x510)) + 0x416));
+            { u8 *base = D_80096A0C[0]; int off = arg1 * 16; u8 idx = (base + off)[0x298a]; base += idx * 0x510; var_s3 = *(u16 *)(base + 0x416); }
             sprintf(D_80108220[0] + 6, func_800EA908(0xF), (s32) (*(u16 *)((s8 *)(D_80096A0C[0] + ((*(u8 *)((s8 *)(D_80096A0C[0] + (arg1 * 0x10)) + 0x298A)) * 0x510)) + 0x416)));
             var_v0 = var_s6 & 0xFF;
             break;
         case 3:                                     /* switch 2 */
         case 5:                                     /* switch 2 */
         case 11:                                    /* switch 2 */
-            var_s3 = (*(u16 *)((s8 *)(D_80096A0C[0] + (((u8 (*)[0x10]) D_80096A0C[0])[arg1][0x298a] * 0x510)) + 0x418));
+            { u8 *base = D_80096A0C[0]; int off = arg1 * 16; u8 idx = (base + off)[0x298a]; base += idx * 0x510; var_s3 = *(u16 *)(base + 0x418); }
             sprintf(D_80108220[0] + 6, func_800EA908(0x10), (s32) (*(u16 *)((s8 *)(D_80096A0C[0] + (((u8 (*)[0x10]) D_80096A0C[0])[arg1][0x298a] * 0x510)) + 0x418)));
             
             break;

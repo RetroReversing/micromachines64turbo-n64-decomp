@@ -1,3 +1,11 @@
+#define sp1C (*(volatile s32 *)(sp + 0x04))
+#define sp24 (*(s32 *)(sp + 0x0C))
+#define sp2C (*(s32 **)(sp + 0x14))
+#define sp36 (*(u16 *)(sp + 0x1E))
+#define sp3C (*(s32 *)(sp + 0x24))
+#define sp44 (*(void **)(sp + 0x2C))
+#define sp4C (*(s32 *)(sp + 0x34))
+#define sp54 (*(s32 *)(sp + 0x3C))
 extern s16 D_80094434[2];
 s32 func_8005E520();
 void func_800DF728(s32, s32);
@@ -22,14 +30,6 @@ extern f32 D_80125010;
 void func_800DFB34(s32 arg0)
 {
   u8 sp[0x40];
-#define sp1C (*(volatile s32 *)(sp + 0x04))
-#define sp24 (*(s32 *)(sp + 0x0C))
-#define sp2C (*(s32 **)(sp + 0x14))
-#define sp36 (*(u16 *)(sp + 0x1E))
-#define sp3C (*(s32 *)(sp + 0x24))
-#define sp44 (*(void **)(sp + 0x2C))
-#define sp4C (*(s32 *)(sp + 0x34))
-#define sp54 (*(s32 *)(sp + 0x3C))
   s32 temp_a0;
   s32 temp_a0_2;
   s32 temp_a1;
@@ -54,11 +54,11 @@ void func_800DFB34(s32 arg0)
   s32 var_v0;
   u8 temp_v1;
   int temp;
-  var_s0 = (arg0 & 0xFF); temp_v0 = var_s0 * 0x8C;
+  var_s0 = arg0 & 0xFF; temp_v0 = var_s0 * 0x8C;
   sp2C = *((s32 **) (D_8011AEB0 + temp_v0));
   sp36 = 0;
   var_s0 = 0;
-  temp_s5 = (*((u16 *) (D_8011AEBC + temp_v0))); temp_v0_2 = temp_s5 - 5;
+  temp_s5 = *((u16 *) (D_8011AEBC + temp_v0)); temp_v0_2 = temp_s5 - 5;
   D_8011AEA4 = temp_v0_2;
   temp = ((s16) ((s32) D_80125010)) - temp_v0_2;
   temp_v0_3 = temp;
@@ -84,7 +84,7 @@ void func_800DFB34(s32 arg0)
       {
         var_v0 = D_800C2E98 - 0xFE1;
       }
-      temp_v0_7 = ((var_v0 >> 5) * 2); var_s6 = temp_v0_7 + 0x14C;
+      temp_v0_7 = (var_v0 >> 5) * 2; var_s6 = temp_v0_7 + 0x14C;
       sp1C = ((s32) D_800C2EA4) / 2;
       sp1C += D_80094434[0];
       sp24 = ((s32) D_800C2EB0) / 2;
@@ -97,18 +97,18 @@ void func_800DFB34(s32 arg0)
     }
     temp_s4 = var_s6 / 2;
     var_s3 = 0;
-    temp_v0_3 = (arg0 & 0xFF); sp3C = temp_v0_3 * 0x23;
+    temp_v0_3 = arg0 & 0xFF; sp3C = temp_v0_3 * 0x23;
     loop_goto_1:
     {
       var_s1 = 0;
       temp_s5 = sp3C * 4;
       sp44 = temp_s5 + D_8011AEC0;
       sp4C = var_s3 * 0xB;
-      temp = (var_s3 - 5); sp54 = temp * var_s6;
+      temp = var_s3 - 5; sp54 = temp * var_s6;
       for (;;)
       {
-        temp = *(volatile s32 *)(sp + 0x34) + var_s1;
-        temp_v1 = ((u8 *)sp44)[temp];
+        temp = (*((volatile s32 *) (sp + 0x34))) + var_s1;
+        temp_v1 = ((u8 *) sp44)[temp];
         if (temp_v1 != 0)
         {
           if (temp_v1 == 2)
@@ -132,10 +132,10 @@ void func_800DFB34(s32 arg0)
           D_8011EAD0[temp_a3 & 0xFFFF] = temp_a0 + temp_s4;
           D_8011EB10[temp_a3 & 0xFFFF] = temp_a2;
           D_8011EAD0[(temp_a3 + 1) & 0xFFFF] = temp_a0 + temp_s4;
-          temp_a1_2 = temp_a1 + temp_s4;
-          D_8011EB10[(temp_a3 + 1) & 0xFFFF] = temp_a1_2;
+          ;
+          D_8011EB10[(temp_a3 + 1) & 0xFFFF] = temp_a1 + temp_s4;
           D_8011EAD0[(temp_a3 + 2) & 0xFFFF] = temp_a0 - temp_s4;
-          D_8011EB10[(temp_a3 + 2) & 0xFFFF] = temp_a1_2;
+          D_8011EB10[(temp_a3 + 2) & 0xFFFF] = temp_a1 + temp_s4;
           var_s2 += 1;
           var_s0 = temp_a3;
           var_s0 += 3;
@@ -144,9 +144,7 @@ void func_800DFB34(s32 arg0)
             func_800DF728(D_8011AEA4, var_s2 & 0xFF);
             do
             {
-              
-                var_s2 = 0;
-              
+              var_s2 = 0;
             }
             while (0);
             var_s0 = 0;
@@ -178,9 +176,10 @@ void func_800DFB34(s32 arg0)
       }
       while (0);
     }
+
     if (var_s3 < 0xB)
     {
-        goto loop_goto_1;
+      goto loop_goto_1;
     }
     if (var_s2 & 0xFFFF)
     {
@@ -188,3 +187,4 @@ void func_800DFB34(s32 arg0)
     }
   }
 }
+

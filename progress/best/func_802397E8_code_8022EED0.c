@@ -120,13 +120,10 @@ s32 func_802397E8_code_8022EED0(void) {
     case 6:
         transition = (u8 *)&D_800BBF0C;
         if (!(func_800570B8(*transition) & 0xFF)) {
-            if (transition[-6] != 5) {
-                func_800572EC(&D_800BBF0C, 2, 0x1E, 0, 0x140, 0, 1);
-                func_80031B14(9);
-                D_800BBF05 = 7;
-            } else {
-                goto block_24;
-            }
+            if (transition[-6] == 5) goto block_24;
+            func_800572EC((u8 *)&D_800BBF04 + 8, 2, 0x1E, 0, 0x140, 0, 1);
+            func_80031B14(9);
+            D_800BBF05 = 7;
         }
         goto block_129;
     case 7:
@@ -273,18 +270,8 @@ transition_10:
         }
         if (temp_s0 & 0x9000) {
             func_80031B14(6);
-            if (M2C_FIELD(&D_800BBE38, s32 *, 0) != 0) {
-                if (M2C_FIELD(&D_800BBE38, s32 *, 0) != 1) {
-
-                } else {
-                    M2C_FIELD(&D_800BBF04, u8 *, 0) = (u8) M2C_FIELD(&D_800BBF04, u8 *, 1);
-                    M2C_FIELD(&D_800BBF04, u8 *, 1) = 6U;
-                    M2C_FIELD(&D_800BBF04, s8 *, 2) = 0xF;
-                    func_800572EC((s8 *)&D_800BBF04 + 8, 3, 0x1E, 0, 0, -0x140, 1);
-                    func_80031B14(0xA);
-                    goto block_129;
-                }
-            } else {
+            switch (D_800BBE38) {
+            case 0:
                 if (func_80034B90(D_8025A7B4) == 0) {
 block_91:
                     D_80247A90 = 1;
@@ -297,6 +284,13 @@ block_92:
                 M2C_FIELD(&D_800BBF04, u8 *, 0) = M2C_FIELD(&D_800BBF04, u8 *, 1);
                 M2C_FIELD(&D_800BBF04, u8 *, 1) = 6;
                 M2C_FIELD(&D_800BBF04, s8 *, 2) = 0xB;
+                break;
+            case 1:
+                M2C_FIELD(&D_800BBF04, u8 *, 0) = M2C_FIELD(&D_800BBF04, u8 *, 1);
+                M2C_FIELD(&D_800BBF04, u8 *, 1) = 6;
+                M2C_FIELD(&D_800BBF04, s8 *, 2) = 0xF;
+                func_800572EC((s8 *)&D_800BBF04 + 8, 3, 0x1E, 0, 0, -0x140, 1);
+                goto block_128;
             }
         }
         goto block_129;

@@ -58,6 +58,7 @@ s16 *func_80042568(u8 *arg0) {
         s16 e;
         u8 bytes[4];
         u16 id, f, g, h, i, j, k;
+        u32 reserved[8];
     } slots;
 #define sp10 slots.a
 #define sp12 slots.b
@@ -524,8 +525,8 @@ block_49:
             u16 old;
             var_a1 = var_s3_6 * 4;
             temp_a0 = (var_s3_6 + 1) * 4;
-            ++var_s3_6;
             if (SORT_KEY(var_a1) > SORT_KEY(temp_a0)) {
+                ++var_s3_6;
                 old = SORT_KEY(var_a1);
                 SORT_KEY(var_a1) = SORT_KEY(temp_a0);
                 SORT_KEY(temp_a0) = old;
@@ -551,7 +552,7 @@ block_49:
             temp_s5_2 = var_s1_3 << 6;
             row = (u8 *)&D_801D6020 + temp_s5_2;
 loop_79:
-            temp_s0_17 = (var_s3_7 + (u8 *)&D_801D6020) + temp_s5_2;
+            temp_s0_17 = (temp_s5_2 + (u8 *)&D_801D6020) + var_s3_7;
             func_800477C8(temp_s0_17, var_s2_9, 1);
             row[var_s3_7] = func_80047780(temp_s0_17, 1);
             var_s3_7 += 1;
@@ -599,7 +600,7 @@ loop_79:
             temp_s5_3 = var_s1_4 << 6;
             row = (u8 *)&D_801D22E0 + temp_s5_3;
 loop_87:
-            temp_s0_19 = (var_s3_9 + (u8 *)&D_801D22E0) + temp_s5_3;
+            temp_s0_19 = (temp_s5_3 + (u8 *)&D_801D22E0) + var_s3_9;
             func_800477C8(temp_s0_19, var_s2_11, 1);
             row[var_s3_9] = func_80047780(temp_s0_19, 1);
             var_s3_9 += 1;

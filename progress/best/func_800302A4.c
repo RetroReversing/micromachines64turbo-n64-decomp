@@ -63,10 +63,19 @@ s16 func_800302A4(s16 arg0, s16 arg1, s32 arg2, s16 arg3, void *arg4_in) {
     u16 var_a0;
     u32 temp_s0;
 
-    var_s0 = arg3;
+    s16 a0_copy, a1_copy;
+    s32 a2_copy;
     arg4 = arg4_in;
-#define var_s0 arg3
-    if (func_80087950(3) < 0x18) {
+    a0_copy = arg0;
+    a1_copy = arg1;
+    a2_copy = arg2;
+    var_s0 = arg3;
+#define arg0 a0_copy
+#define arg1 a1_copy
+#define arg2 a2_copy
+    if (func_80087950(3) >= 0x18) goto no_slot;
+    do { a0_copy = (s16)a0_copy; a1_copy = (s16)a1_copy; } while (0);
+    {
         if (arg0 == D_800936DA) {
             if (arg1 < 0x32) {
                 func_80030D1C(1);
@@ -108,7 +117,8 @@ s16 func_800302A4(s16 arg0, s16 arg1, s32 arg2, s16 arg3, void *arg4_in) {
                 break;
             }
         var_v0_2 = var_s1 << 0x10;
-        if ((var_v0_2 >> 0x10) != -1) {
+        if ((var_v0_2 >> 0x10) == -1) return -1;
+        {
             var_a0 = D_800936D8;
             var_v0_2 = var_a0 << 0x10;
             if (*(D_800AD220 + (var_v0_2 >> 0x10)) != 0) {
@@ -133,6 +143,10 @@ s16 func_800302A4(s16 arg0, s16 arg1, s32 arg2, s16 arg3, void *arg4_in) {
             if (arg4 == NULL) {
                 var_v1_2 = 0;
             } else {
+                goto have_pos;
+no_slot:
+                return -1;
+have_pos:
                 var_v1_2 = func_80030A10((s32) (M2C_FIELD(arg4, s32 *, 0) + M2C_FIELD(&D_80125340, s32 *, 0)) >> 6, (s32) (M2C_FIELD(arg4, s32 *, 4) + M2C_FIELD(&D_80125340, s32 *, 4)) >> 6, (s32) (M2C_FIELD(arg4, s32 *, 8) + M2C_FIELD(&D_80125340, s32 *, 8)) >> 6);
             }
             var_s0_2 = (s32) ((s16) temp_s0 * 0x15E) / (s32) (var_v1_2 + 1);
@@ -164,6 +178,5 @@ s16 func_800302A4(s16 arg0, s16 arg1, s32 arg2, s16 arg3, void *arg4_in) {
         }
         return -1;
     }
-no_slot:
     return -1;
 }

@@ -242,7 +242,7 @@ void func_80059EE0(s32 arg0_in, s32 arg1_in, s16 arg2, s16 arg3_in, s32 arg4, s3
     NEXT(temp_a2);
     { s32 endX = arg0 + arg2;
       u32 x = (((endX * 4) & ((s32) ~(s16) (endX * 4) >> 31) & 0xFFF) << 12);
-      s32 endY = arg1 + arg3;
+      u16 endY = arg1 + arg3;
       u32 y = ((endY * 4) & ((s32) ~(s16) (endY * 4) >> 31) & 0xFFF) | 0xE4000000;
       (*(s32 *)((s8 *)temp_a2 + 0)) = x | y; }
     temp_a3 = arg0 * 4;

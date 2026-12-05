@@ -30,7 +30,7 @@ extern char D_80246330[];
 extern s32 D_8024C2E0;
 void func_802334BC_code_8022EED0(void)
 {
-  s32 k_1040040;
+  const s32 k_1040040 = 0x1040040;
   s32 sp10[3];
   s16 sp20[3];
   s16 sp28[3];
@@ -86,7 +86,7 @@ void func_802334BC_code_8022EED0(void)
         *((s32 **) (((char *) D_800AD1E4) + 0)) = (void *) (temp_s1_2 + 8);
         *((s32 *) (((char *) temp_s1_2) + 0)) = k_1040040;
         temp_s0_4 = osVirtualToPhysical(temp_s0_3);
-        *((s32 *) (((char *) temp_s1_2) + 4)) = (s32) ((temp_s0_4 - osVirtualToPhysical((*(int *)((s8 *)D_800AD1E4 + 0x1C)))) + 0x01000000);
+        *((s32 *) (((char *) temp_s1_2) + 4)) = (s32) ((temp_s0_4 + 0x01000000) - osVirtualToPhysical((*(int *)((s8 *)D_800AD1E4 + 0x1C))));
         temp_v1 = *((s32 **) (((char *) D_800AD1E4) + 0));
         do
         {
@@ -138,8 +138,8 @@ void func_802334BC_code_8022EED0(void)
     temp_s0_5 = *((s32 *) (((char *) D_800AD200) + 0x11308));
     *((s32 *) (((char *) D_800AD200) + 0x11308)) = (s32) (temp_s0_5 + 0x40);
     sp20[2] = 0;
-    temp_s2_3 = (var_s3 & 0xFFFF) * 0x10;
     sp20[0] = 0;
+    temp_s2_3 = (var_s3 & 0xFFFF) * 0x10;
     sp20[1] = (s16) ((s32) (((f64) ((*((u16 *) ((s32 *) (((s8 *) D_8024625E) + temp_s2_3)))) * D_8022E3C8)) / D_8022E3D0));
     sp10[0] = (s32) ((*((s16 *) ((s32 *) (((s8 *) D_80246258) + temp_s2_3)))) * temp_fs0);
     sp10[1] = (s32) ((*((s16 *) ((s32 *) (((s8 *) D_8024625A) + temp_s2_3)))) * temp_fs0);

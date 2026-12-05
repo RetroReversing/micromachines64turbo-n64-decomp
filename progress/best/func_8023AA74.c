@@ -5,7 +5,7 @@ s32 func_800572EC(u8 *, s32, s32, s32, s32, s32, s32);
 s32 func_80059360(void *, u8 *);
 s32 func_800681C8(s32);
 s32 func_8023A524_code_8022EED0(s32);
-s32 func_8023A608_code_8022EED0(s32);
+void func_8023A608_code_8022EED0(s32);
 typedef struct { u8 b0; u8 b1; u8 b2; u8 b3; } BC;
 extern void *D_80096A0C;
 extern BC D_800BC428;
@@ -24,7 +24,7 @@ s32 func_8023AA74(s32 arg0)
   s32 var_v0;
   s32 var_v1;
   s32 sum;
-  u16 temp_v1;
+  s32 temp_v1;
   s32 b;
   u8 *p;
   int temp;
@@ -103,7 +103,9 @@ s32 func_8023AA74(s32 arg0)
     }
     break;
   }
-  func_8023A608_code_8022EED0((D_800BC428.b0 * 0xA) + D_800BC428.b1);
+  sum = D_800BC428.b0 * 10;
+  sum += D_800BC428.b1;
+  func_8023A608_code_8022EED0(sum);
 
   return 0;
 }

@@ -25,15 +25,19 @@ void func_80235918_code_8022EED0(u8 id,s32 pos) {
   REVERSE();
   if((MODE((u8)pos)==0x38)&((u8)pos!=0)) PREFIX();
   p=SEQ(id);
-  while(p->code!=255) { if (p->code!=9 || !(u8)pos) { ADD(p->code,p->len); } ++p; }
-  goto done;
+  while (1) {
+      if(p->code==255) goto done;
+      if(p->code!=9 || !(u8)pos) { s8 a=((volatile s8 *)p)[0], b=((volatile s8 *)p)[1]; rows[n].code=a; rows[n].len=b; ++n; }
+      ++p;
+  }
  case 3:
   p=SEQ(id); n=0;
   if(((id==1)|(id==6)) || id==7) { if((u8)pos) PREFIX(); }
   for (;;) {
    if((((id==1)|(id==6)) || id==7) && (u8)pos && p->code==9) ++p;
    if(p->code==255) break;
-   if(p->code!=10 || !(u8)pos) { ADD(p->code,p->len); }
+   if(p->code==10 && (u8)pos) { ++p; continue; }
+   { s8 a=((volatile s8 *)p)[0], b=((volatile s8 *)p)[1]; rows[n].code=a; rows[n].len=b; ++n; }
    ++p;
   }
   if ((id==0x38)&((u8)pos!=0)) rows[2].len+=(u8)pos*2;

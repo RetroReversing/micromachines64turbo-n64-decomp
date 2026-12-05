@@ -45,7 +45,8 @@ void func_802321FC_code_8022EED0(void) {
     OffsetPair second = D_8022E310;
     OffsetPair third = D_8022E328;
     OffsetQuad group = D_8022E340;
-    u16 i;
+    u32 n;
+    u32 i;
     u32 j;
     s32 off;
     s32 visible;
@@ -76,7 +77,7 @@ void func_802321FC_code_8022EED0(void) {
         scale[0] = scale[1] = scale[2] = 128;
         buildTransformMatrix(pos, rotation, scale, matrix);
         MATRIX_CMD(matrix);
-        func_800E7DD4(D_8024C2E0 + i);
+        func_800E7DD4((SceneryModel *)((u8 *)D_8024C2E0 + (((off - i) << 2) + i) * 16));
         if ((u16)(i - 7) < 4) {
             CMD(0x06000000, &D_30002C0);
         }
@@ -84,7 +85,7 @@ void func_802321FC_code_8022EED0(void) {
         if (SLOT(D_802468BC, u8, i * 20) == 250) {
             continue;
         }
-        switch (SLOT(D_802468BD, u8, off)) {
+        switch (SLOT(D_802468BD, u8, i * 20)) {
         case 1:
             m = D_8024C2E0 + MODEL(i * 20);
             if (SPECIAL(m)) {
@@ -105,7 +106,10 @@ void func_802321FC_code_8022EED0(void) {
             break;
         case 4: goto four_models;
         case 2:
-            for (j = 0; j != 2; ++j) {
+            { s32 thirdOff = i * 20;
+              s32 secondOff = (i << 4) + (i << 2);
+              s32 firstOff = (i + (i << 2)) << 2;
+            for (j = 0; (u16)j != 2; ++j) {
                 m = D_8024C2E0 + MODEL(i * 20) + j;
                 if (SPECIAL(m)) {
                     CMD(0xE7000000, 0);
@@ -119,22 +123,21 @@ void func_802321FC_code_8022EED0(void) {
                 {
                     PositionOffset *p;
                     s32 z;
-#define OFFSET_XY(tbl) do { \
+#define OFFSET_XY(tbl, idx) do { \
     matrix = D_800AD200->next; \
     D_800AD200->next = matrix + 1; \
-    off = i * 20; \
-    MODEL_ANGLES(off, m); \
+    MODEL_ANGLES(idx, m); \
     p = &(tbl).p[(u16)j]; \
-    pos[0] = (s32)((f32)(X(off) + p->xyz[0]) * posScale); \
-    pos[1] = (s32)((f32)(Y(off) + (p->xyz[1] + 39)) * posScale); \
-    z = Z(off); \
+    pos[0] = (s32)((f32)(X(idx) + p->xyz[0]) * posScale); \
+    pos[1] = (s32)((f32)(Y(idx) + (p->xyz[1] + 39)) * posScale); \
+    z = Z(idx); \
 } while (0)
                     if ((i == 13) | (i == 18)) {
-                        OFFSET_XY(third);
+                        OFFSET_XY(third, thirdOff);
                     } else if ((u16)(i - 8) < 2) {
-                        OFFSET_XY(second);
+                        OFFSET_XY(second, secondOff);
                     } else {
-                        OFFSET_XY(first);
+                        OFFSET_XY(first, firstOff);
                     }
 #undef OFFSET_XY
                     pos[2] = (s32)((f32)(z + p->xyz[2]) * posScale);
@@ -148,6 +151,7 @@ void func_802321FC_code_8022EED0(void) {
                     CMD(0xE7000000, 0);
                     CMD(0xB6000000, 0x60000);
                 }
+            }
             }
             break;
         four_models: {

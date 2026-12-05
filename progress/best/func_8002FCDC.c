@@ -115,7 +115,8 @@ block_14:
                 var_a0 += 0x7F;
             }
             do { do { temp_s5 = (u32) var_a0 >> 7; } while (0); } while (0);
-            temp_s7 = *(s16 *)(D_80093446 + (arg0 * 6)) + arg1;
+            arg1 += *(u16 *)(D_80093446 + (arg0 * 6));
+#define temp_s7 arg1
             if (arg3 == NULL) {
                 do { var_v1 = 0; } while (0);
             } else {
