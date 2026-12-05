@@ -28,6 +28,7 @@ void func_800DABD4(s16 arg0, s16 arg1)
   void *cur;
   void *next;
   s32 f18;
+  s32 high, low;
   u8 byte54;
   func_800607FC(&D_8010FBB0, &D_8010FBC0);
   {
@@ -49,20 +50,24 @@ void func_800DABD4(s16 arg0, s16 arg1)
         packet = *gfxp;
       } while (0);
       *gfxp = packet + 1;
-      packet->words.w0 = 0xE7000000;
+      packet->words.w0 = cmdE700;
       packet->words.w1 = 0;
     }
   }
   cur = D_80117424;
   if (cur != NULL)
   {
-    Gfx **gfxp = &D_800AD1E4;
+    Gfx **gfxp;
     u32 sync = 0xE7000000;
+    for (high = arg0; 0;) {}
+    for (low = arg1; 0;) {}
+    gfxp = &D_800AD1E4;
     do
     {
       next = *((void **) (((char *) cur) + 0x48));
       f18 = *((s32 *) (((char *) cur) + 0x18));
-      if ((f18 < arg0) && (f18 >= arg1))
+      if (f18 < high)
+      if (f18 >= low)
       {
         if ((*((u16 *) (((char *) cur) + 0x46))) == 0x16)
         {
@@ -74,7 +79,6 @@ void func_800DABD4(s16 arg0, s16 arg1)
           byte54 = *((u8 *) inline_fn(cur));
           if (byte54 == 0)
           {
-            Gfx **gfxp = &D_800AD1E4;
             GFX(gfxp, 0xE7000000, 0);
             GFX(gfxp, 0xBA000E02, 0);
             GFX(gfxp, 0xFCFFFFFF, 0xFFFDF2F9);
@@ -109,4 +113,5 @@ void func_800DABD4(s16 arg0, s16 arg1)
     while (cur != NULL);
   }
 }
+
 
