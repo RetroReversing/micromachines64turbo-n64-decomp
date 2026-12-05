@@ -53,16 +53,7 @@ void func_800EF188(u16 *arg0) {
     s16 temp_v0_5;
     s32 temp;
 
-    sp18 = *(Blob8 *)D_800CE0E0;
-    {
-        s32 x = D_800CE0E8[0];
-        s32 y = D_800CE0E8[1];
-        s32 z = D_800CE0E8[2];
-        sp20[0] = x;
-        sp20[1] = y;
-        sp20[2] = z;
-    }
-    sp20[3] = D_800CE0E8[3];
+    if (((u32)arg0 & 4U)) { sp18 = *(Blob8 *)D_800CE0E0; } else { sp18 = *(Blob8 *)D_800CE0E0; } do { *(Copy4 *)sp20 = *(Copy4 *)D_800CE0E8; } while (0);
     temp_v1 = arg0[0xD];
     temp_s3 = (s16) temp_v1 - 0x80;
     temp_v0 = arg0[0xC];
