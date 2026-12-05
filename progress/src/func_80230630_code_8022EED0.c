@@ -53,6 +53,7 @@ inline static int inline_fn(s16 arg0)
   return arg0 * 0x4D0;
 }
 
+#define var_s2_2 var_s2
 void func_80230630_code_8022EED0(void)
 {
   f32 sp10[3];
@@ -64,7 +65,6 @@ void func_80230630_code_8022EED0(void)
   s16 var_s0;
   s32 var_s1;
   s16 var_s2;
-  s16 var_s2_2;
   s16 var_s3;
   
   s16 var_v0_5;
@@ -195,14 +195,12 @@ do
     }
     var_v0_5 = var_s2_2 + 1;
     var_s2_2 = var_v0_5;
-    var_v1 = var_s2_2 << 0x10;
   }
   while (var_v0_5 != 0x16);
-  do { var_s2_3 = 0; } while (0);
+  do { var_s2_2 = 0; } while (0);
   do
   {
-var_v0_6 = var_s2_3 << 0x10;
-    temp_v1_3 = var_v0_6 >> 0xC;
+temp_v1_3 = var_s2_2 * 16;
     temp_a0_2 = *(D_80246324 + temp_v1_3);
     if (temp_a0_2 != 0xFA)
     {
@@ -215,8 +213,9 @@ var_v0_6 = var_s2_3 << 0x10;
       *((u16 *) (((char *) temp_s1_2) + 0x3BC)) = (u16) (*((u16 *) (D_80246C50 + temp_s0_3)));
       D_80246F24 += 1;
     }
-    var_s2_3 += 1;
+    var_s2_2 += 1;
   }
-  while ((var_s2_3 & 0xFFFF) != 0x50);
+  while ((u16)var_s2_2 != 0x50);
 }
+
 
