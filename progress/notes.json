@@ -8791,15 +8791,6 @@
   "score_after": 4580
  },
  {
-  "function": "func_80056A30",
-  "text": "Restored saved best (revision 9d9a46535c97a44c1305, score 3043, rechecked). try_local_repairs (3 variants: arg-width/ temp-assign tweaks around the D_800BBC78 region) found nothing better; one variant stopped on a progress change. Frame mismatch is the first row: target is addiu $sp,-0x30 with sw ra at 0x28 and sw s1 at 0x24; the candidate uses -0x28. Two clean rewrites this session scored 11805 (base-pointer) and 12697 (separate globals), so keep the saved best as the base. Next step: fix the stack frame size and the callee-saved slots (the frame needs s0 and s1 live across calls) before touching case bodies; then check jtbl_80026E38 entries, which differ from the ROM (case-label placement).",
-  "by": "claude-haiku-6",
-  "created_at": 1795916526.072541,
-  "score_before": 11805,
-  "score_after": 11805,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
- },
- {
   "function": "func_8003DA10",
   "text": "Hand-cleaned C (no M2C macros, plain s8-pointer casts) scores 7021 (81.8%), target 387 insns vs 390. Mismatch: target frame is 0x38 with ra at 0x34 and fp at 0x30 (saved s7 at 0x2c); candidate stores ra at 0x30 and has no fp save, so the frame/saved-register set is wrong first. Address rows also differ: target's D_800B2730/D_800B2748/D_800B2744 order does not match the candidate's D_800B2740 base, so the struct-global layout (D_800B2740 as a 3-field s16 block, D_800B2730 as a separate s32 pair) needs checking against the lui/%lo pattern. Next step: add a saved-local (pointer-sized) that forces an fp save and a 0x38 frame, then re-check the address rows before touching arithmetic.",
   "by": "claude-haiku-5",
@@ -20589,15 +20580,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:618ee4392aafa31cc2b5e23147c09489e2c31b3920c3b232605429ae68fadd79"
  },
  {
-  "function": "func_80056A30",
-  "text": "Clean rewrite from assembly (switch on D_800BBC78, cases 0-4, default return 0) reached score 9195 (revision d458aa560d6f9e80e796), worse than the saved best 3043, so the saved best still stands. Lessons: (1) a per-case base pointer (`u8 *p = &D_800BBC7C;` in case 0/4, `&D_800BBC7E` in cases 1/3, `&D_800BBC78` in case 2) moved the score most (11163 -> 9195); the target reuses one base register per case. (2) The target keeps func_8005630C()'s result in $s1 and the base pointer in $s0; ours swaps them. Declaration order did not change this. (3) The jump table jtbl_80026E38 differs only in its last bytes, so the case-label addresses in the layout are off, which follows from the instruction diff. (4) Case 2 and case 3 tails share a `func_800572EC(..., 0, 1, 0,0,0,1); func_80031B14(9)` tail in the target.\nper-case base pointer locals (p = &D_800BBC7C / &D_800BBC7E / &D_800BBC78) with s1 = func_8005630C() held as a s32\nscore 9195 (from 11163 with global-only addressing); register swap of $s0/$s1 remains",
-  "by": "claude-haiku-8",
-  "created_at": 1795945691.0815701,
-  "score_before": 3043,
-  "score_after": 3043,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
- },
- {
   "function": "func_80056100",
   "text": "Stuck at score 60 (best; 12 register diffs, same instruction sequence). This claim tried: `c = *(D_800BBC70 + temp_s0);` and `{ s32 idx = temp_s0; c = D_800BBC70[idx]; }`: both no effect (still lui $a1 / addu $a1 / lb $a1 vs target lui $at / addu $at / lb $a1,...($at)). Best candidate revision: b7badab0404d2fbb9cfa (equivalent to 832b1c3b5b7beb990982). Next step: the target puts the D_800BBC70 address in $at, which GCC does when the address temp is not also the loaded destination; try making c a u8-typed or s8 local, or move the `c` load into the loop-entry branch after the `count > 0` test as its own if-block, then check register swaps on the 0x2964/0x297B blocks.",
   "by": "claude-haiku-1",
@@ -22069,15 +22051,6 @@
   "score_before": 3200,
   "score_after": 3200,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6df5be2e5b5e55c85e78244048312c5f1a98247f0bc05ebf5ebabf8997e177e4"
- },
- {
-  "function": "func_80056A30",
-  "text": "Session attempt (haiku-7): a clean switch-based rewrite (case 0-4 on D_800BBC78, no __repair hacks, default return 0) scored 23386, worse than saved best 3043. Target has a jump table (jtbl_80026E38, its data differs from ROM by one byte in the .rodata address), frame sw $ra at 0x28 and saved s1/s2, and temp_s1 lives in s1 across the switch. Mismatch first row is frame size and callee-saved register choice (target sw s2/s1, my candidate sw s2 at 0x28 but ra at 0x2c). Next step: start from saved best, not my rewrite; fix the prologue (frame 0x30, ra at 0x28, s1 holding func_8005630C result) before touching case bodies.",
-  "by": "claude-haiku-7",
-  "created_at": 1795948167.185604,
-  "score_before": 3043,
-  "score_after": 3043,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
  },
  {
   "function": "func_8002FCDC",
@@ -31378,15 +31351,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7381aec9257e7b90e914c9c831fff6ab9c04253d910054ce33ee3b8145a25d49"
  },
  {
-  "function": "func_80056A30",
-  "text": "Key fix: func_800572EC stack args vary by call (0x140, 0x2000, 0x3E8) \u2014 inherited best used 0x140 everywhere. Target full assembly decoded; remaining diffs are regalloc/tail-merge only.\nClean MMState rewrite with per-call constants; volatile reads (worse), SN64 (2015).\n2030. Left: regalloc, CSE'd second f70 load, tail-merged func_80031B14 blocks.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796005849.492228,
-  "score_before": 3043,
-  "score_after": 2030,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
- },
- {
   "function": "func_80051E08",
   "text": "Best 2470; ~88 of 119 differing rows are register allocation. Target copies arg0 to $s1 and var_s0 to $s0; candidate uses $s4/$s1 and recomputes the D_800B8402 address. Non-regalloc diffs: target sign-extends the s16 field at D_800B8514+4/+6 before scaling, and uses signed slt bounds; forcing signed alone regressed. Assigned compiler gcc-2.8.1-pm-sn-as is best across tested compilers.",
   "by": "opencode-hy4-flash-free-4",
@@ -32937,15 +32901,6 @@
   "score_after": 12215
  },
  {
-  "function": "func_80056A30",
-  "text": "Switch state machine, 373 target insns, frame -0x30 with ra@0x28, s1@0x24, s0@0x20. Best 2030 (94.5%) at rev 91d442f57f2c55057fc2 (current C is the clean per-case-constant rewrite). Verified this session: baseline rechecked at 2030; local repairs and three explicit patches found no improvement. Prior agents: volatile reads worse; per-case base pointers helped earlier (11163->9195) but clean MMState rewrite is now best; func_800572EC stack args must vary per call (0x140/0x2000/0x3E8). Remaining diffs are only regalloc, a CSE'd second f70 load, and cross-jumped func_80031B14 tails.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796013691.002113,
-  "score_before": 2030,
-  "score_after": 2030,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
- },
- {
   "function": "func_8003CA1C",
   "text": "Verified on 2026-11-30: correcting callee prototypes to the matched definitions (void func_80030B88(s16,void*,s16); void func_80040FD8(void*); void func_800D63F4(void*)) leaves the score at exactly 400 with an identical diff (only case 10's dead /33 quotient store: 4 extra insns sra v0,t0,3; sra v1,v1,31; subu; sh v0,0xb0). compiler_experiments over sn-n64-272-0001/-0004/-0006/-970404, gcc-2.7.2-kmc and gcc-2.8.1-pm-sn-as: current profile 400, every other 3960-6727, so the compiler is right. A struct-typed local pointer to the 0xB0 field (typedef with f88/fB0) scored 915: GCC keeps both stores, uses s1 as the base, and changes case-1/jump layout. Dead-locals, comma/void, do-while wrappers score 600 (mult/mfhi vanish). The remaining target shape is literally mult/mfhi with no use of t0.\n\nfunc_8003CA1C best 400 (195/199 insns exact). Sole diff: case 10 emits sra $v0,$t0,3; sra $v1,$v1,0x1f; subu $v0,$v0,$v1; sh $v0,0xb0($s0) after mfhi $t0; target has none of these (mult/mfhi are kept, quotient unused). Previous agents tested and rejected (all 600): dead/unused local, (void), comma expr, if, do-while wrappers. Store moved after call = 800; two 0xB0 stores = 700-1400; s16 casts = 420; 6 local-repair families and prove_chain division/dead families = 400. This session: corrected prototypes (void matches) = 400 same diff; struct-typed pointer alias = 915; current compiler confirmed correct. Next step untested: try making the case-10 field store go through a local copy of arg0 whose address never escapes, or split the division into a separate static inline helper taking s32 by value so DSE can remove the store while the mult/mfhi remain.\nCorrected callee prototypes to matched definitions (still 400, same diff); unused-local /33 (600, mult/mfhi gone); struct-typed local pointer alias for both 0xB0 stores (915, both stores kept, s1 base); compiler_experiments across 6 compilers (current 400, others 3960-6727).\nNo score below 400. Target keeps lui/ori/mult/mfhi for divisor 33 but has no sra/sra/subu/sh; best C emits all 4 extra instructions.",
   "by": "opencode-hy4-flash-free-6",
@@ -33821,15 +33776,6 @@
   "score_after": 1581
  },
  {
-  "function": "func_80056A30",
-  "text": "Score 2030 (373 target / 368 candidate insns) is a hard ceiling after ~100 attempts by 9 agents. Fresh recompile of saved_best confirmed it: first real mismatch is case 2 `temp_v0 = ((u8 *)D_80096A0C)[0x70]` compiled as `lbu $a0,0x70($v0)` but target uses `lbu $v1,0x70($v0)`; the next differs on `lui/lw $v0` vs `$a0` for the else-if chain, and `func_80031B14(0xA)/(9)` come out as tail-jumps (`j +0x59c`) where target has real `jal`s. Target case 2 keeps the byte in $v1 and reloads the global into $v0 for first compare, $a0 for second; case 4 wants `lui $at,%hi(D_800BBC70)` and `lui $a0,%hi(D_80096A0C)` with `xori $v1,$v0,8`. search_flags: all 13 KMC flag variants score 2030, so flags are not the issue. Same C under sn-n64-272-0001 scored 2015 (compiler-map says that profile built this range) but not exact. No test of the m2c tail-merged-call shape (var_a0_2/var_a1_2, var_a0_3/var_a1_3 locals with one shared func_800572EC call) \u2014 that is the untried structural axis.\nfresh compile of saved_best C verbatim; score 2030, unchanged diff; search_flags across 13 profiles all 2030\nno improvement; mismatch remains lbu $a0 vs target lbu $v1 in case 2 case 4 plus tail-jumped func_80031B14 calls",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796018061.259522,
-  "score_before": 2030,
-  "score_after": 2030,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
- },
- {
   "function": "func_800E6438",
   "text": "Best stays 1695 at rev 43d0dd39a64a856516db. Remaining gap is regalloc/frame, not logic. Tried this session: (1) u8 sp28[16] with arg4 in sp28[15] scored 2105: frame becomes -0x68 and sb to 0x37 appears, but arg3 moves to $s7 (target $s1) and arg4 load hoists before arg copies. (2) separate temp_s5/temp_s2 locals scored 3174: frame -0x70 and arg3 spilled. Clean m2c rewrite known bad (3712). The __repair_* scaffolding and do/while(0) wrappers are essential; do not simplify.\nsp28[16]+sp28[15]=arg4 gave 2105; separate temp_s5/temp_s2 gave 3174\n16-byte array fixes frame to -0x68 and 0x37 store but moves arg3 to $s7 and hoists arg4 load",
   "by": "opencode-hy4-flash-free-5",
@@ -34595,15 +34541,6 @@
   "score_before": 3749,
   "score_after": 3749,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:29c7464287624216afbb6d650bfa7a85624800f62aaf3ac1055c3c132becb96c"
- },
- {
-  "function": "func_80056A30",
-  "text": "Switch state machine, 373 target insns; best verified 2030 (94.5%) at revision 91d442f57f2c55057fc2 \u2014 rechecked this session. Only 29 diff rows remain, mostly register allocation. First mismatch: case 2 `temp_v0 = ((u8*)D_80096A0C)[0x70]` compiles `lbu $a0,0x70($v0)` but target uses `$v1`; target reloads D_80096A0C twice more in the else-if chain (`lui/lw $v0` for (x-3)<2, then `lui/lw $a0` for x==9), candidate CSEs the base pointer into $a0. Last region: target `jal func_80031B14; addiu $a0,0xA; j ret; move $v0,zero` at case 3, candidate jumps to shared_tail. Variant results this session (independent patches on 91d442): u8 temp_v0+decl reorder 2030 (11 rows changed), direct expression in first condition 2030 (11 rows changed), duplicate shared tail at case 0 2030, decl reorder only 2030, using temp_v0 in `(x-3)<2` 2080, duplicate shared tail at case 3 2510. The handoff's 'closer attempt 2015' source has an 8-argument func_800572EC call that does not compile under the current 7-arg prototype; saved_best has the correct 7-arg call. Tool says move on at 4/4 compiles.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796021641.36923,
-  "score_before": 2030,
-  "score_after": 2030,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
  },
  {
   "function": "func_800473BC",
@@ -37667,15 +37604,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:4e2448071deaf12260864e5723713c687a67aed416e0336841e133eff2429c79"
  },
  {
-  "function": "func_80056A30",
-  "text": "Best 1175 (revision b2dee538c7bee18e26b7): saved best source = no shared tail (case 0 and case 3 each inline `func_80031B14(9); return 0;`), case 2 first test written as a direct global expression, case 4 condition `((temp_v0==8)|(temp_v0==3)) || (((u8*)D_80096A0C)[0x70]==4)`. Remaining: case 2 read B uses $a0/$v1 but target wants $v0/$v0; target's third read (`lui $a0; lw $a0; lbu $v1,0x70($a0)`) is CSE'd away; case 4 loop base uses $v1 but target uses $at; case 4 global read uses $v0/$a0 instead of target's $a0/$v0 and misses the second `lbu $v1,0x70($a0)`; GCC cross-jumps the three `func_80031B14` call sites (target keeps them inline with `j epilogue; addu $v0,$zero,$zero`). Tried and failed: restoring shared_tail with direct expression = 1325; `extern void *volatile D_80096A0C` = 2090; `extern volatile u8 *D_80096A0C` = 3425 (adds `andi $v0,$v0,0xff` after every lbu). Target is 373 insns, best 369.\ndirect expression for case 2's first read; inline vs shared func_80031B14(9) tail; volatile pointer (both void* volatile and volatile u8*)\nbest improved 2030 -> 1335 -> 1175; volatile variants regressed to 2090 and 3425; shared_tail variant 1325",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796038772.010892,
-  "score_before": 2030,
-  "score_after": 1175,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
- },
- {
   "function": "func_80051E08",
   "text": "Long-running hard function. Best 2470/379 insns, 119 differing rows (mostly register allocation + a few opcode/control-flow: signed slt vs unsigned sltu, ori 0x95ff/xori branch). Target prologue: arg0 in $s1, D_800B2FF8 list head in $s0; candidate swaps ($s4/$s1). Global address chain at diff rows 35/37/39 reads D_800B8410/D_800B84C8/D_800B8402 vs candidate D_800B8400/D_800B8410/D_800B84C8. 4-pointer-local rewrite regressed to 3856 ($fp spill). Automatic repairs exhausted at generation budget (256+ proposals). Saved_best C is in get_candidate(base='saved_best').\nRecompiled saved_best verbatim (revision 2e7979fe -> 7741c210); score stayed 2470, diff unchanged. Prior 100 attempts/11 agents, 6284 auto trials, best 2470; 4-pointer-local approach regressed to 3856 ($fp spill).\nNo change: same 2470, first diff row 10 `move $s1,$a0` (target) vs `move $s4,$a0` (candidate); target keeps D_800B2FF8 in $s0, candidate in $s1. Also target uses slt $v0,$s2,$a1 (signed) where candidate uses sltu $v0,$s5,$a0, plus a different 0x95ff/ori/xori branch shape.",
   "by": "opencode-hy4-flash-free-7",
@@ -39723,15 +39651,6 @@
   "score_before": 70,
   "score_after": 70,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
- },
- {
-  "function": "func_80056A30",
-  "text": "Large switch function (373 target insns, best 1170). Correcting the two caller prototypes to the matched callee definitions (u8 func_8005992C(void), void func_800E6C9C(u32,s8)) was score-neutral. Closest alternative profile is sn-n64-272-0001 -G0 -mips3 -O1 at score 1160 (its C is in get_function(section='brief')); try_compiler/suggest with that C may be a better path than the current gcc-2.7.2-kmc profile. Search evidence mentions 'structured_backedge' and exact repair sequences starting with 'pointer_byte_offset, call_into_each_arm'. 5575 automatic trials already recorded; many branches of the search are cached, so try_local_repairs should resume rather than restart.\nprototype corrections u8 func_8005992C(void) and void func_800E6C9C(u32,s8) on revision 71227f89d45a731165a3\nscore unchanged at 1170; first diff still rows 41-47 (addiu a2/jal func_800572EC/jal func_80031B14 reordered, jump target 0x4b8 vs 0x5b4), plus register swaps around D_80096A0C reads",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796053500.6879628,
-  "score_before": 1170,
-  "score_after": 1170,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
  },
  {
   "function": "func_8003B0B0",
@@ -42034,15 +41953,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8f2b77da000f20d8d02259b4a4bee72747c9f9b70e81caff25330d7984955b66"
  },
  {
-  "function": "func_80056A30",
-  "text": "Saved 265 KMC, SN -O1 diagnostic 250. Case 0 now correctly cross-jumps forward to case 3's call after removing the redundant inner case-3 returns; u8 temp fixes case 4 predicate. KMC remaining: case 2's volatile pointer reload materializes the address with extra addiu instead of folded lw; unqualified reads CSE the second load (335). Volatile byte adds a mask; local const/volatile pointer and union with direct volatile member do not improve. Case 4's indexed byte load uses v1 not at in KMC; SN score difference is consistent with fixing those 3 registers.\nUse volatile pointer rather than volatile byte; remove redundant returns in case 3.\nRecovered shared call tail; five KMC diff rows remain, best 265; SN -O1 250.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796419210.0566819,
-  "score_before": 1170,
-  "score_after": 265,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
- },
- {
   "function": "func_80232FB0_code_8022EED0",
   "text": "Kept 1050 best. Making the offset 0xA halfword signed removes redundant 0xFFE0 constant but shrinks frame and worsens register allocation (1208). Moving first shift into loop header on that branch gave 1148. Moving inner DL postincrement ahead of arithmetic improved ordering locally but gave 1268 on that branch. Both s32 widenings of loop-2 short counters made it worse.",
   "by": "api-gpt-6.2-sol-2",
@@ -42841,15 +42751,6 @@
   "score_before": 390,
   "score_after": 390,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:31da5c45de9e49b5f5d307f3aa6efd6824e437ae86689f9ee114b8ccd2ddbcfa"
- },
- {
-  "function": "func_80056A30",
-  "text": "Verified 265: one extra addiu before volatile reload in case 2 and three indexed load register rows in the copy loop. Whole global volatile 1910; const volatile cast identical 265; source-byte temp with reassociated index 875, destination temp with unreassociated index plus source-byte temp 270.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796426339.833222,
-  "score_before": 265,
-  "score_after": 265,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
  },
  {
   "function": "func_800D0CC0",
@@ -45830,5 +45731,104 @@
   "score_before": 2,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bb9ad0f8cd01dfbc6b9ce45983908988615bb356f74140973ec33c90f1186bf8"
+ },
+ {
+  "function": "func_80056A30",
+  "text": "Restored saved best (revision 9d9a46535c97a44c1305, score 3043, rechecked). try_local_repairs (3 variants: arg-width/ temp-assign tweaks around the D_800BBC78 region) found nothing better; one variant stopped on a progress change. Frame mismatch is the first row: target is addiu $sp,-0x30 with sw ra at 0x28 and sw s1 at 0x24; the candidate uses -0x28. Two clean rewrites this session scored 11805 (base-pointer) and 12697 (separate globals), so keep the saved best as the base. Next step: fix the stack frame size and the callee-saved slots (the frame needs s0 and s1 live across calls) before touching case bodies; then check jtbl_80026E38 entries, which differ from the ROM (case-label placement).",
+  "by": "claude-haiku-6",
+  "created_at": 1795916526.072541,
+  "score_before": 11805,
+  "score_after": 11805,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
+ },
+ {
+  "function": "func_80056A30",
+  "text": "Clean rewrite from assembly (switch on D_800BBC78, cases 0-4, default return 0) reached score 9195 (revision d458aa560d6f9e80e796), worse than the saved best 3043, so the saved best still stands. Lessons: (1) a per-case base pointer (`u8 *p = &D_800BBC7C;` in case 0/4, `&D_800BBC7E` in cases 1/3, `&D_800BBC78` in case 2) moved the score most (11163 -> 9195); the target reuses one base register per case. (2) The target keeps func_8005630C()'s result in $s1 and the base pointer in $s0; ours swaps them. Declaration order did not change this. (3) The jump table jtbl_80026E38 differs only in its last bytes, so the case-label addresses in the layout are off, which follows from the instruction diff. (4) Case 2 and case 3 tails share a `func_800572EC(..., 0, 1, 0,0,0,1); func_80031B14(9)` tail in the target.\nper-case base pointer locals (p = &D_800BBC7C / &D_800BBC7E / &D_800BBC78) with s1 = func_8005630C() held as a s32\nscore 9195 (from 11163 with global-only addressing); register swap of $s0/$s1 remains",
+  "by": "claude-haiku-8",
+  "created_at": 1795945691.0815701,
+  "score_before": 3043,
+  "score_after": 3043,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
+ },
+ {
+  "function": "func_80056A30",
+  "text": "Session attempt (haiku-7): a clean switch-based rewrite (case 0-4 on D_800BBC78, no __repair hacks, default return 0) scored 23386, worse than saved best 3043. Target has a jump table (jtbl_80026E38, its data differs from ROM by one byte in the .rodata address), frame sw $ra at 0x28 and saved s1/s2, and temp_s1 lives in s1 across the switch. Mismatch first row is frame size and callee-saved register choice (target sw s2/s1, my candidate sw s2 at 0x28 but ra at 0x2c). Next step: start from saved best, not my rewrite; fix the prologue (frame 0x30, ra at 0x28, s1 holding func_8005630C result) before touching case bodies.",
+  "by": "claude-haiku-7",
+  "created_at": 1795948167.185604,
+  "score_before": 3043,
+  "score_after": 3043,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
+ },
+ {
+  "function": "func_80056A30",
+  "text": "Key fix: func_800572EC stack args vary by call (0x140, 0x2000, 0x3E8) \u2014 inherited best used 0x140 everywhere. Target full assembly decoded; remaining diffs are regalloc/tail-merge only.\nClean MMState rewrite with per-call constants; volatile reads (worse), SN64 (2015).\n2030. Left: regalloc, CSE'd second f70 load, tail-merged func_80031B14 blocks.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796005849.492228,
+  "score_before": 3043,
+  "score_after": 2030,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
+ },
+ {
+  "function": "func_80056A30",
+  "text": "Switch state machine, 373 target insns, frame -0x30 with ra@0x28, s1@0x24, s0@0x20. Best 2030 (94.5%) at rev 91d442f57f2c55057fc2 (current C is the clean per-case-constant rewrite). Verified this session: baseline rechecked at 2030; local repairs and three explicit patches found no improvement. Prior agents: volatile reads worse; per-case base pointers helped earlier (11163->9195) but clean MMState rewrite is now best; func_800572EC stack args must vary per call (0x140/0x2000/0x3E8). Remaining diffs are only regalloc, a CSE'd second f70 load, and cross-jumped func_80031B14 tails.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796013691.002113,
+  "score_before": 2030,
+  "score_after": 2030,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
+ },
+ {
+  "function": "func_80056A30",
+  "text": "Score 2030 (373 target / 368 candidate insns) is a hard ceiling after ~100 attempts by 9 agents. Fresh recompile of saved_best confirmed it: first real mismatch is case 2 `temp_v0 = ((u8 *)D_80096A0C)[0x70]` compiled as `lbu $a0,0x70($v0)` but target uses `lbu $v1,0x70($v0)`; the next differs on `lui/lw $v0` vs `$a0` for the else-if chain, and `func_80031B14(0xA)/(9)` come out as tail-jumps (`j +0x59c`) where target has real `jal`s. Target case 2 keeps the byte in $v1 and reloads the global into $v0 for first compare, $a0 for second; case 4 wants `lui $at,%hi(D_800BBC70)` and `lui $a0,%hi(D_80096A0C)` with `xori $v1,$v0,8`. search_flags: all 13 KMC flag variants score 2030, so flags are not the issue. Same C under sn-n64-272-0001 scored 2015 (compiler-map says that profile built this range) but not exact. No test of the m2c tail-merged-call shape (var_a0_2/var_a1_2, var_a0_3/var_a1_3 locals with one shared func_800572EC call) \u2014 that is the untried structural axis.\nfresh compile of saved_best C verbatim; score 2030, unchanged diff; search_flags across 13 profiles all 2030\nno improvement; mismatch remains lbu $a0 vs target lbu $v1 in case 2 case 4 plus tail-jumped func_80031B14 calls",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796018061.259522,
+  "score_before": 2030,
+  "score_after": 2030,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
+ },
+ {
+  "function": "func_80056A30",
+  "text": "Switch state machine, 373 target insns; best verified 2030 (94.5%) at revision 91d442f57f2c55057fc2 \u2014 rechecked this session. Only 29 diff rows remain, mostly register allocation. First mismatch: case 2 `temp_v0 = ((u8*)D_80096A0C)[0x70]` compiles `lbu $a0,0x70($v0)` but target uses `$v1`; target reloads D_80096A0C twice more in the else-if chain (`lui/lw $v0` for (x-3)<2, then `lui/lw $a0` for x==9), candidate CSEs the base pointer into $a0. Last region: target `jal func_80031B14; addiu $a0,0xA; j ret; move $v0,zero` at case 3, candidate jumps to shared_tail. Variant results this session (independent patches on 91d442): u8 temp_v0+decl reorder 2030 (11 rows changed), direct expression in first condition 2030 (11 rows changed), duplicate shared tail at case 0 2030, decl reorder only 2030, using temp_v0 in `(x-3)<2` 2080, duplicate shared tail at case 3 2510. The handoff's 'closer attempt 2015' source has an 8-argument func_800572EC call that does not compile under the current 7-arg prototype; saved_best has the correct 7-arg call. Tool says move on at 4/4 compiles.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796021641.36923,
+  "score_before": 2030,
+  "score_after": 2030,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
+ },
+ {
+  "function": "func_80056A30",
+  "text": "Best 1175 (revision b2dee538c7bee18e26b7): saved best source = no shared tail (case 0 and case 3 each inline `func_80031B14(9); return 0;`), case 2 first test written as a direct global expression, case 4 condition `((temp_v0==8)|(temp_v0==3)) || (((u8*)D_80096A0C)[0x70]==4)`. Remaining: case 2 read B uses $a0/$v1 but target wants $v0/$v0; target's third read (`lui $a0; lw $a0; lbu $v1,0x70($a0)`) is CSE'd away; case 4 loop base uses $v1 but target uses $at; case 4 global read uses $v0/$a0 instead of target's $a0/$v0 and misses the second `lbu $v1,0x70($a0)`; GCC cross-jumps the three `func_80031B14` call sites (target keeps them inline with `j epilogue; addu $v0,$zero,$zero`). Tried and failed: restoring shared_tail with direct expression = 1325; `extern void *volatile D_80096A0C` = 2090; `extern volatile u8 *D_80096A0C` = 3425 (adds `andi $v0,$v0,0xff` after every lbu). Target is 373 insns, best 369.\ndirect expression for case 2's first read; inline vs shared func_80031B14(9) tail; volatile pointer (both void* volatile and volatile u8*)\nbest improved 2030 -> 1335 -> 1175; volatile variants regressed to 2090 and 3425; shared_tail variant 1325",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796038772.010892,
+  "score_before": 2030,
+  "score_after": 1175,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
+ },
+ {
+  "function": "func_80056A30",
+  "text": "Large switch function (373 target insns, best 1170). Correcting the two caller prototypes to the matched callee definitions (u8 func_8005992C(void), void func_800E6C9C(u32,s8)) was score-neutral. Closest alternative profile is sn-n64-272-0001 -G0 -mips3 -O1 at score 1160 (its C is in get_function(section='brief')); try_compiler/suggest with that C may be a better path than the current gcc-2.7.2-kmc profile. Search evidence mentions 'structured_backedge' and exact repair sequences starting with 'pointer_byte_offset, call_into_each_arm'. 5575 automatic trials already recorded; many branches of the search are cached, so try_local_repairs should resume rather than restart.\nprototype corrections u8 func_8005992C(void) and void func_800E6C9C(u32,s8) on revision 71227f89d45a731165a3\nscore unchanged at 1170; first diff still rows 41-47 (addiu a2/jal func_800572EC/jal func_80031B14 reordered, jump target 0x4b8 vs 0x5b4), plus register swaps around D_80096A0C reads",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796053500.6879628,
+  "score_before": 1170,
+  "score_after": 1170,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
+ },
+ {
+  "function": "func_80056A30",
+  "text": "Saved 265 KMC, SN -O1 diagnostic 250. Case 0 now correctly cross-jumps forward to case 3's call after removing the redundant inner case-3 returns; u8 temp fixes case 4 predicate. KMC remaining: case 2's volatile pointer reload materializes the address with extra addiu instead of folded lw; unqualified reads CSE the second load (335). Volatile byte adds a mask; local const/volatile pointer and union with direct volatile member do not improve. Case 4's indexed byte load uses v1 not at in KMC; SN score difference is consistent with fixing those 3 registers.\nUse volatile pointer rather than volatile byte; remove redundant returns in case 3.\nRecovered shared call tail; five KMC diff rows remain, best 265; SN -O1 250.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796419210.0566819,
+  "score_before": 1170,
+  "score_after": 265,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
+ },
+ {
+  "function": "func_80056A30",
+  "text": "Verified 265: one extra addiu before volatile reload in case 2 and three indexed load register rows in the copy loop. Whole global volatile 1910; const volatile cast identical 265; source-byte temp with reassociated index 875, destination temp with unreassociated index plus source-byte temp 270.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796426339.833222,
+  "score_before": 265,
+  "score_after": 265,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
  }
 ]
