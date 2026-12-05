@@ -50,7 +50,7 @@ void func_80230EE4_code_8022EED0(s32 arg0, s32 arg1) {
     s32 temp;
     f64 scale;
 
-    do { *(Record_D_8022E2A0 *)repair_stack_record.sp10 = D_8022E2A0;
+    __repair_rows: { *(Record_D_8022E2A0 *)repair_stack_record.sp10 = D_8022E2A0;
     repair_stack_record.sp30[0] = 0;
     { u32 row = (u16)arg1;
     temp_a2 = D_80244056;
@@ -58,12 +58,15 @@ void func_80230EE4_code_8022EED0(s32 arg0, s32 arg1) {
     temp = temp_a0 + temp_a2; }
     temp_a1 = (arg0 & 0xFFFF) * 2;
     temp_t0 = temp_a1 + temp;
-    } while (0);
-    temp_a0_2_web = *(s16 *)temp_t0;
+    }
+if (0) goto __repair_rows;
+    {
+    s32 first = *(s16 *)temp_t0;
     temp_a2 += 0x72;
     temp_a3 = (void *)(temp_a1 + (temp_a0 + (s32)temp_a2));
-    temp_v0 = *(s16 *)temp_a3;
-    repair_stack_record.sp30[1] = (f32)(temp_a0_2_web - temp_v0);
+    first -= *(s16 *)temp_a3;
+    repair_stack_record.sp30[1] = (f32)first;
+    }
     repair_stack_record.sp30[2] = D_8022E2AC;
     repair_stack_record.sp3C[0] = D_8022E2B0;
     repair_stack_record.sp3C[1] = (f32) ((*(s16 *)((s8 *)temp_a3 + 2)) - (*(s16 *)((s8 *)temp_a3 + 0)));
