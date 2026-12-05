@@ -8740,14 +8740,6 @@
   "score_after": 3590
  },
  {
-  "function": "func_80232FB0_code_8022EED0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The m2c draft fails SN64 cc1 (exit 33): undeclared D_80246826/8/A/828 and a stray `int late_zero;` declaration. It is a 1292-byte display-list builder with a 0x13-iteration loop of about 60 M2C_FIELD stores per iteration, plus a second loop over var_s1 with a 0x20 clamp. Next step: write the first loop body by hand from get_assembly, after declaring the four D_802468xx tables as u8/u16 arrays. Check the ordering of the stores within the loop first. Best candidate: revision c9a2e879ea77980f6e5e (no score).",
-  "by": "claude-haiku-4",
-  "created_at": 1795916398.398911,
-  "score_before": 4300,
-  "score_after": 4300
- },
- {
   "function": "func_800EA1B4",
   "text": "Measured: the stub I compiled (score 36579, 16 of 377 instructions) only proves the prologue and two calls. The earlier candidate (saved best 1720) is still the better starting point. The machine draft has do/while(0) wrappers and a stray `do { temp = ...`, and it uses `goto block_57` for switch fallthrough. Next step: restore saved_best and redraft the state switch on D_800BBF68 (cases 0-8) one case at a time from get_assembly. Keep the frame at 0x38 and the saved s0-s3 and ra slots, which the target uses.",
   "by": "claude-haiku-7",
@@ -20732,14 +20724,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fbc5cfe239d3cf2e1f52c457987b35e86e9e142c4a8ea4e28a48206fd578adcb"
  },
  {
-  "function": "func_80232FB0_code_8022EED0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a compile. The saved draft (score 4300) fails SN64 cc1 (undeclared D_80246826/8/A/828 and a stray `int late_zero;`). Next step: declare the four D_8024682x globals as arrays, delete the late_zero declaration, then compile the first loop (0x13 iterations, ~60 M2C_FIELD stores each) by hand from get_assembly before touching the clamp loop.",
-  "by": "claude-haiku-2",
-  "created_at": 1795945695.719924,
-  "score_before": 4300,
-  "score_after": 4300
- },
- {
   "function": "emitTextureStripDisplayList",
   "text": "Tried changing the second `(temp_t1 * 4) & 0xFFF` (the one in the temp_v1_16+4 store) to `& 0xFFC` on revision 285fa1be07c83113a547. Result: score 390 (worse than 150); it introduces an extra `andi $t1,$t1,0xffc` and an `andi $v1,$t1,0xffc` and changes register use. So the 0xFFF-vs-0xFFC mask is not the one-token fix on that line. Best remains 150 (saved_best). Next step: on revision 285fa1be07c83113a547, diff the 150 candidate with last_diff to find the first differing row, and check whether the mismatch is in the `(temp_t1 << 2) & 0xFFF` store near the `temp_v1_22` block rather than the `temp_v1_16+4` line.",
   "by": "claude-haiku-8",
@@ -22449,15 +22433,6 @@
   "score_before": 5427,
   "score_after": 5427,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e5c7a0b50d29e75cb78dad39b6fe18ff7f50ba3f92123c76e9fbf89f4a65a3bf"
- },
- {
-  "function": "func_80232FB0_code_8022EED0",
-  "text": "Not matched. Compiled once: my straight-line stub covers only the opening 15 command-pair writes (95 of 323 insns, score 35065), so it is not usable. The saved best (4280) is the starting point. Its m2c draft fails SN64 cc1 on undeclared D_80246826/8/A/828 and a stray `int late_zero;`; declare those four as arrays and drop late_zero. Structure: opening command writes via the pointer at D_800AD1E4, then a 0x13-iteration loop writing vertex-block fields at D_800AD200+0x1130C (offset var_a3<<0x10 >>0xD / >>0xA), then a strip loop with a 0x20 clamp. Next step: rebuild the 0x13-iteration loop body from get_assembly, starting with the prologue frame (0x28 bytes, ra/s0-s3 saved).",
-  "by": "claude-haiku-8",
-  "created_at": 1795948569.836246,
-  "score_before": 35065,
-  "score_after": 35065,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d8fefc17960d9dbdc38aa19e2f3cefb2adafe577784491c3ffa0c24d67ba8ebf"
  },
  {
   "function": "func_80224D84_code_80222D60",
@@ -31789,15 +31764,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dadda94a1cbe445b242bff940d78cb0c639a58a82e09b2739ae3ec86e56c293b"
  },
  {
-  "function": "func_80232FB0_code_8022EED0",
-  "text": "Best is the inherited m2c draft (score 4280, ~105 differing rows of 338). First real divergence is row 135: target `lw $s0,0x130c($at)` / `addiu $v0,$s0,0x4c0`, candidate uses $a0. Downstream s-register assignments are shifted by one (target s0/s1/s2/s3/t7/t6/t5/t4/t8 vs candidate a0/s1/s3/s2/t6/t5/t4/t3/t7). Target facts recovered from assembly: (1) the switch on D_8024682A sets two separate offsets (dir 0/1/2/3 -> 8/16/24/32) into $t3 and $t2 via addiu in branch delay slots; m2c left them as uninitialized `unset_t3`/`unset_t2`. (2) `y+2` from D_80246826 is held in $a2 and stored at record offsets 0x2,0x12,0x22,0x32; m2c overwrites `var_s0` with x-off and stores that at all four. (3) both osVirtualToPhysical calls take one argument (`addu $a0,$s0,$zero` then `lui/lw $a0`); m2c guessed four for the first. (4) outer loop entry is `if ((s16)var_s1 > 0)`, not the constant `(0x4C<<16)>0`. Tried: clean rewrite with all four fixes -> 5121 (extra s4, frame 0x2c); explicit switch offsets only -> 4700 (worse than 4280; branch shape changed); local repairs 1/2/3 -> 5320/4700/4790. All lost to baseline; recovered saved_best before release.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796006520.008044,
-  "score_before": 35065,
-  "score_after": 4700,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d8fefc17960d9dbdc38aa19e2f3cefb2adafe577784491c3ffa0c24d67ba8ebf"
- },
- {
   "function": "func_8023B564",
   "text": "Saved best 3590 (d329c6c4ecdec8c55eab). First mismatch ~row 101: target addiu $a3,$a2,1 / beql / sb ($a3) for row->m1 vs ours lui $at,D_800BBC28 store. Target D_800BBC1B/1C bases are lui+addiu reused for both lbu 0xc(base) and sb (base); ours canonicalizes loads to D_800BBC27/28. Tail chain reads byte at 0x70, not low word byte. s32 pointer arithmetic on *(&D_800BBC29-0xF) emitted sw to 0x800BBBED. Rewrite all blocks at once regressed; change one block at a time.",
   "by": "opencode-hy4-flash-free-7",
@@ -33567,15 +33533,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:bb9ad0f8cd01dfbc6b9ce45983908988615bb356f74140973ec33c90f1186bf8"
  },
  {
-  "function": "func_80232FB0_code_8022EED0",
-  "text": "323-insn display-list builder. Saved best 2408 (rev 59da5f8307eda88d78cb): replacing m2c's collapsed if-chain for temp_v1_17 with the real 4-case switch (unset_t3/unset_t2 = 8,0x10,0x18,0x20) improved 4280 -> 2408. IMPORTANT leftover semantic bug in saved best: m2c reuses var_s0 for both `D_80246826[i]+2` and `D_80246824[i]-unset_t3`; target stores the +2 value at offsets 2/0x12/0x22/0x32 and the subtracted value at 0/0x30. Splitting into a separate temp_a2 (rev 4af8d455b5a0269d2784, also reorder loads to 24,26,28,2A and change u16*@0xA to s16*) is semantically right and reduces diff rows 104->93 but scores slightly worse (2513) due to register-allocation churn (frame 0x28 target vs 0x20 candidate; target keeps constants 1 and 2 in s3/s2). Target loop: `lw s0,0x130c(at); addiu v0,s0,0x4c0` then constants s3=1,s2=2,t9=3,t7=-0x20,t6=0x7f,t5=0xff,t4=0x7e0,t8=0x13, then `sll v1,a3,16` at loop head; `addiu a2,v0,2` sits in the beq(v1,s3) delay slot. Saved_best restored per handoff rule.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796015006.2562618,
-  "score_before": 4280,
-  "score_after": 2408,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:d8fefc17960d9dbdc38aa19e2f3cefb2adafe577784491c3ffa0c24d67ba8ebf"
- },
- {
   "function": "func_802334BC_code_8022EED0",
   "text": "~350-insn two-loop display-list function; 100 prior attempts, best 5741 historical / 6318 rechecked under default profile, 3042 under sn-n64-272-0001-as0004 (trial 4ba1c1d08fd81531c785, identical C). Structural gaps: target hoists D_800AD1E4 base into s4 and 0x1040040 into s5 before loop 1, uses ldc1/sdc1 for f64 and spills f64 at 0x60/0x58/0x50 with ra@0x48; candidate uses lwc1/swc1, saves an extra s6 (ra@0x4c). My hoist of k_1040040 regressed (6518). Failed: hoisting constant. Next: check f64 type/flag issue and the as0004 profile.",
   "by": "opencode-hy4-flash-free-3",
@@ -33963,15 +33920,6 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:9d048196b989bec2e8a3f1004ed39b8603e51f9aea9705a0cce60d2caf73ae22"
- },
- {
-  "function": "func_80232FB0_code_8022EED0",
-  "text": "Best C e51b14e049a24c5a9ce7 (1150) matches the whole command-fill prologue and 19-iteration vertex loop. First diff at instruction 137: target keeps temp_s0 in $s0 (lw $s0,0x130c($at)), candidate in $a0. var_s1=0x4C correctly in $s1 (s16 var_s1). 74 rows: 56 register, 12 reorder, 4 insert, 1 delete, 1 branch. Tried: 542c call rewrite temp_s0=osVirtualToPhysical(temp_s0) -> 1630 (var_s1 swapped to $s0); call arity/cast variants -> 1150/1245/1565; local_widening/beckedge/cfg_integer_lifetimes -> 1770/1150/1150. No improvement.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796017025.9333,
-  "score_before": 1150,
-  "score_after": 1150,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:d8fefc17960d9dbdc38aa19e2f3cefb2adafe577784491c3ffa0c24d67ba8ebf"
  },
  {
   "function": "func_80058A58",
@@ -35111,15 +35059,6 @@
   "score_before": 6430,
   "score_after": 2905,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:ae27ee5d8783ed8c158061d9ecd437d3d174a779e10b519ffc2566f86a54de50"
- },
- {
-  "function": "func_80232FB0_code_8022EED0",
-  "text": "Best 1150 (323 target vs 326 ours). First divergence insn 135: temp_s0 in $a0 instead of $s0; constant registers shifted one slot; extra `ori $t8,0xffe0` from u16 -0x20 store; branch target diff near insn 316. `late_zero` local is an allocation/frame shim (removing it scores 1560). Target saves $s0-$s3 with frame -0x28; candidate saves fewer. Next step: use compiler_passes allocation table to see why temp_s0 loses $s0 despite loop use; try giving temp_s0 a second set or extending its live range (e.g. reuse it as the base for the final var_s0 computation) without adding instructions.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796022031.9918919,
-  "score_before": 1560,
-  "score_after": 1150,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:d8fefc17960d9dbdc38aa19e2f3cefb2adafe577784491c3ffa0c24d67ba8ebf"
  },
  {
   "function": "func_800841F0",
@@ -38212,15 +38151,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:ae27ee5d8783ed8c158061d9ecd437d3d174a779e10b519ffc2566f86a54de50"
  },
  {
-  "function": "func_80232FB0_code_8022EED0",
-  "text": "96.4% match (1150), target 323 vs ours 326 insns. 74 diff rows, mostly register allocation (56). Target keeps temp_s0 in $s0 across loop then reuses $s0 for physical address; ours uses $a0. Target hoists 1/2/3 into $s3/$s2/$t9 for switch; ours uses immediates. Extra `ori $t8,0xffe0` and `andi $v1,$a1,0xffff` in ours. Do not retry u16->s16 or call-arg reduction.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796039665.6545222,
-  "score_before": 1150,
-  "score_after": 1150,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:d8fefc17960d9dbdc38aa19e2f3cefb2adafe577784491c3ffa0c24d67ba8ebf"
- },
- {
   "function": "func_802334BC_code_8022EED0",
   "text": "Compiled the claimed kmc candidate once: score 6318 (81.9%), 104 diff rows from insn 1. Target frame saves ra@0x48,s5@0x44,s4@0x40,s3@0x3c,s2@0x38,s1@0x34,s0@0x30 plus sdc1 f24@0x60,f22@0x58,f20@0x50; candidate has one extra saved register (through 0x4c) and swc1 spills. Target hoists D_800AD1E4 base and constant 0x1040040 (lui $s5,0x104/ori 0x40) before loop; candidate reloads them. Uses ldc1 for f64s; candidate lwc1. Earlier as0004 profile scores 3037/3042 for a hoisted version. Pivoted to near-matched functions.\ncompiled current C once (6318); no source edits\nconfirmed frame/register and f64 spill gaps",
   "by": "opencode-hy4-flash-free-5",
@@ -39975,15 +39905,6 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
- },
- {
-  "function": "func_80232FB0_code_8022EED0",
-  "text": "Score 1150 (323 target vs 326 ours). First diff row 135: `lw $s0,0x130c($at)` / `addiu $v0,$s0,0x4c0` in target vs $a0 in ours. 74 rows: 56 register, 12 reorder, 4 insert, 1 delete, 1 branch. Target hoists switch constants 1/2/3 into $s3/$s2/$t9; ours uses immediates. Extra `ori $t8,$zero,0xffe0` and `andi $v1,$a1,0xffff` in ours. late_zero local is a needed allocation/frame shim (removing it scores 1560). Prior agents tried call-arity/cast rewrites and u16->s16 without gain. Next: make GCC emit a distinct pseudo for the first osVirtualToPhysical argument (so temp_s0 loses its $a0 preference and lands in $s0), or shorten/reshape another long-lived pseudo that currently occupies $s0.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796051795.0149398,
-  "score_before": 1150,
-  "score_after": 1150,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d8fefc17960d9dbdc38aa19e2f3cefb2adafe577784491c3ffa0c24d67ba8ebf"
  },
  {
   "function": "func_80238510_code_8022EED0",
@@ -42559,15 +42480,6 @@
   "score_before": 1170,
   "score_after": 265,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
- },
- {
-  "function": "func_80232FB0_code_8022EED0",
-  "text": "Kept 1050 best. Making the offset 0xA halfword signed removes redundant 0xFFE0 constant but shrinks frame and worsens register allocation (1208). Moving first shift into loop header on that branch gave 1148. Moving inner DL postincrement ahead of arithmetic improved ordering locally but gave 1268 on that branch. Both s32 widenings of loop-2 short counters made it worse.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796419280.728168,
-  "score_before": 1050,
-  "score_after": 1050,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e7bd680032bcf26e1d323ee8a383ba3d424d877ccd224b0aa2106eea27cd7a6c"
  },
  {
   "function": "func_80053270",
@@ -47224,15 +47136,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fc9499f954544a60a84be40eb06f75c3c63299ae55b7a5846bda4876c273daa0"
  },
  {
-  "function": "func_80232FB0_code_8022EED0",
-  "text": "1050\u2192990 by moving initial first-loop shift into the do body; retain latch shift to fill its delay slot. Remaining $s0 vs $a0 vertex base, duplicate 0xFFE0, and loop-2 count vs index allocation. Dropping bogus osVirtualToPhysical args removes an extra move but worsens allocation; making 0xA signed and loop-2 counter widenings also worsen.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796486866.4847271,
-  "score_before": 1050,
-  "score_after": 990,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e7bd680032bcf26e1d323ee8a383ba3d424d877ccd224b0aa2106eea27cd7a6c"
- },
- {
   "function": "func_80058480",
   "text": "Verified 470. Signed byte or bound-minus-index probes both 670. XOR-result reuse and separately scoped 43-row stride combinations did not beat 470. sn-n64-272-0001 O1 scores 1279, sn-n64-281 scores 6553; disabling all delay slots 4780. Remaining blez, late allocation, and standalone stack restore.",
   "by": "api-gpt-6.2-sol-2",
@@ -47605,15 +47508,6 @@
   "score_before": 5985,
   "score_after": 5775,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
- },
- {
-  "function": "func_80232FB0_code_8022EED0",
-  "text": "Do not use 690-scoring 9d061859478c911e5672: partial permutation left the store at vertex 0x30 reading uninitialized leftX. Recover d9b34266bb1b19d17cb8 (770) if available, or revert 0x30 RHS to var_s0 and 0xA store to u16. Moving temp_v1_21 computation into the first triangle word expression improved 890\u2192770. Next: model the shared narrowed triangle count as a single carried value to remove the extra inner-loop entry shift.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796488182.9699478,
-  "score_before": 990,
-  "score_after": 690,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e7bd680032bcf26e1d323ee8a383ba3d424d877ccd224b0aa2106eea27cd7a6c"
  },
  {
   "function": "func_800E22D8",
@@ -48411,15 +48305,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:75c857e5c8ed694304ed8fb6b62f3c15972417358e235348bced7eeb907eb87d"
  },
  {
-  "function": "func_80232FB0_code_8022EED0",
-  "text": "Fixed uninitialized vertex X. 560 with correct argument count; duplicate argument improved to 500 but is diagnostic only and must not ship. Remaining vertex base and coordinate registers, duplicate 0xFFE0, and triangle count/index registers.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796490640.189285,
-  "score_before": 690,
-  "score_after": 500,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e7bd680032bcf26e1d323ee8a383ba3d424d877ccd224b0aa2106eea27cd7a6c"
- },
- {
   "function": "func_80067540",
   "text": "Best remains 4880 and reads uninitialized projected; use the corrected 4900 C (3100 as0004, receipt 56a95608d87d74ae7d0b). Passing projected to the projection call scored 5100; block-local xy and moving negation scored 5529; reusing list iterator with entry init scored 5315. Measured 15 combinations around the first loop, no improvement. Target keeps separate symbol materializations for projection argument and post-call coordinate loads, and separately loads the render cursor's owner despite holding its address in s3.\nPreheader initialized projected, moved the negation after x load, and tried a volatile cursor-owner load across 15 combinations.\nPreheader init 4900; combinations did not beat reported-invalid 4880. as0004 produces the correct paired FPR save/restore shape.",
   "by": "api-gpt-6.2-sol-2",
@@ -48859,15 +48744,6 @@
   "created_at": 1796492683.54554,
   "score_before": 725,
   "score_after": 725
- },
- {
-  "function": "func_80232FB0_code_8022EED0",
-  "text": "Saved 500 needs the bogus duplicate osVirtualToPhysical argument removed; 1bbd959a9a682525a238 is the valid-argument 560 base. Signed store at vertex 0xA removes duplicate constant but worsens allocation (748); paired with variable-width and address-order trials no gain. Caching the shifted count for the inner loop emits a move and scores 620 instead of target's post-branch sra.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796492770.5435672,
-  "score_before": 500,
-  "score_after": 500,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e7bd680032bcf26e1d323ee8a383ba3d424d877ccd224b0aa2106eea27cd7a6c"
  },
  {
   "function": "func_8023AA74",
@@ -49600,15 +49476,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:6dc2018191b2fe7b26ec9a45162dcd47de7ffd716ff0f8bda8658826a6e3eca5"
  },
  {
-  "function": "func_80232FB0_code_8022EED0",
-  "text": "Saved 455 has a flagged duplicate osVirtualToPhysical argument; use valid one-argument a91ee2c9d9e308d241aa (515). Forcing var_s0 coalescing via nested assignment gets target s0 load but adds t6 copy (605). Signed 0xA store alone removes extra constant but scores 703 on valid base. Integer-base/signedness permutation reached 480 but did not save.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796495983.468618,
-  "score_before": 455,
-  "score_after": 455,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e7bd680032bcf26e1d323ee8a383ba3d424d877ccd224b0aa2106eea27cd7a6c"
- },
- {
   "function": "func_80242BBC",
   "text": "Saved 10360 by splitting case 5's source stores, letting the compiler merge them with better allocation. Measured call-signature objective: s16 args 5\u20136 of 572EC keep the expected sign-extended constants; u16 regresses to 13595. Moving only the sound label after the switch overmerges the 24/7/8 cases (16520). Next step: try distinct case 24/7/8 direct sound calls rather than a source goto to block_152; check whether compiler merges sound only without overmerging the transition setup.\nMoved shared sound label after the switch.\n16520; 49 fewer instructions than saved candidate, merging case bodies that are distinct in target.",
   "by": "api-gpt-6.2-sol-2",
@@ -49767,15 +49634,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
  },
  {
-  "function": "func_80232FB0_code_8022EED0",
-  "text": "Low progress after 26 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 17 differing rows (3 register, 12 stack, 1 operand, 1 deleted; advisory).\nTarget: addiu $sp, $sp, -0x28\nCandidate: addiu $sp, $sp, -0x30\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x28 | C: addiu $sp, $sp, -0x30\ns T: sw $ra, 0x20($sp) | C: sw $ra, 0x28($sp)\ns T: sw $s3, 0x1c($sp) | C: sw $s3, 0x24($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796497564.124127,
-  "score_before": 295,
-  "score_after": 127,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e7bd680032bcf26e1d323ee8a383ba3d424d877ccd224b0aa2106eea27cd7a6c"
- },
- {
   "function": "func_800753E0",
   "text": "Multiword unsigned quotient/remainder runtime helper, directly used by signedDiv64 and unsignedMod64; SDK/library review already pending. Defined extraction using u64 casts and right shift scored 4675 and inserted srl a3,a2,0 in the prologue. Saved 4465 reads uninitialized divisor and is not a valid reconstruction.\nExplicit low-word cast and high-word shift instead of reading the divisor union.\n4675; prologue gained shift and mismatched argument copies. Defined high-first union version remains closer at 4555.",
   "by": "api-gpt-6.2-sol-2",
@@ -49910,15 +49768,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:7ec3dd5e749109b4daa18ff95836052fd4875f0e0b19787a291e4acdf5adde76"
  },
  {
-  "function": "func_80232FB0_code_8022EED0",
-  "text": "Verified safe live127 to 110 on unchanged SN 0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. At vertex offset 0x20 target vector still holds the same sum as offset 0x10 (raw X + selected width), but inherited 127 stored raw X there. Using the identical existing inline expression for both stores fixes the value and restores target 0x28 frame together. Candidate retains exactly two real single-argument osVirtualToPhysical calls. Remaining sole target instruction missing is copy from a0 to a2 of shifted-count raw bits before sra a0, with knock-on branch distance. Compiler combine assigns pseudo115 directly from sll and pseudo116 from arithmetic shift, omitting copies before global allocation. Separate shifted-count webs, unsigned identities and same-value copy-back, and delaying actual raw encoding to needed triangle guard/body, with baseline/as0004/CSE-follow-jump controls, tied or exceeded 110. Revised source did not add side effects or change profile.",
-  "by": "manual-435c053478514e50",
-  "created_at": 1796498484.665194,
-  "score_before": 127,
-  "score_after": 110,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e7bd680032bcf26e1d323ee8a383ba3d424d877ccd224b0aa2106eea27cd7a6c"
- },
- {
   "function": "func_80063F94",
   "text": "Retained saved 2732. Explicit padded local aggregate (04bdf058bfd83383a314) matched 0x1f/27/2e/34 stack slots at frame 0x60, but scored 3585 due to register drift and repeated loads. Reusing row temp after the calls made frame 0x68 (4482). Loop-local base_x=20 is still folded. Simple cast for the halfword scored 3792. No untried spill repairs found.\nTried a padded aggregate with explicit argument byte assignments and normal halfword extraction.\nStack slots exact but allocation worsened (3585); original retained.",
   "by": "api-gpt-6.2-sol-2",
@@ -49967,6 +49816,157 @@
   "created_at": 1796498930.808165,
   "score_before": 755,
   "score_after": 755
+ },
+ {
+  "function": "func_80232FB0_code_8022EED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The m2c draft fails SN64 cc1 (exit 33): undeclared D_80246826/8/A/828 and a stray `int late_zero;` declaration. It is a 1292-byte display-list builder with a 0x13-iteration loop of about 60 M2C_FIELD stores per iteration, plus a second loop over var_s1 with a 0x20 clamp. Next step: write the first loop body by hand from get_assembly, after declaring the four D_802468xx tables as u8/u16 arrays. Check the ordering of the stores within the loop first. Best candidate: revision c9a2e879ea77980f6e5e (no score).",
+  "by": "claude-haiku-4",
+  "created_at": 1795916398.398911,
+  "score_before": 4300,
+  "score_after": 4300
+ },
+ {
+  "function": "func_80232FB0_code_8022EED0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a compile. The saved draft (score 4300) fails SN64 cc1 (undeclared D_80246826/8/A/828 and a stray `int late_zero;`). Next step: declare the four D_8024682x globals as arrays, delete the late_zero declaration, then compile the first loop (0x13 iterations, ~60 M2C_FIELD stores each) by hand from get_assembly before touching the clamp loop.",
+  "by": "claude-haiku-2",
+  "created_at": 1795945695.719924,
+  "score_before": 4300,
+  "score_after": 4300
+ },
+ {
+  "function": "func_80232FB0_code_8022EED0",
+  "text": "Not matched. Compiled once: my straight-line stub covers only the opening 15 command-pair writes (95 of 323 insns, score 35065), so it is not usable. The saved best (4280) is the starting point. Its m2c draft fails SN64 cc1 on undeclared D_80246826/8/A/828 and a stray `int late_zero;`; declare those four as arrays and drop late_zero. Structure: opening command writes via the pointer at D_800AD1E4, then a 0x13-iteration loop writing vertex-block fields at D_800AD200+0x1130C (offset var_a3<<0x10 >>0xD / >>0xA), then a strip loop with a 0x20 clamp. Next step: rebuild the 0x13-iteration loop body from get_assembly, starting with the prologue frame (0x28 bytes, ra/s0-s3 saved).",
+  "by": "claude-haiku-8",
+  "created_at": 1795948569.836246,
+  "score_before": 35065,
+  "score_after": 35065,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d8fefc17960d9dbdc38aa19e2f3cefb2adafe577784491c3ffa0c24d67ba8ebf"
+ },
+ {
+  "function": "func_80232FB0_code_8022EED0",
+  "text": "Best is the inherited m2c draft (score 4280, ~105 differing rows of 338). First real divergence is row 135: target `lw $s0,0x130c($at)` / `addiu $v0,$s0,0x4c0`, candidate uses $a0. Downstream s-register assignments are shifted by one (target s0/s1/s2/s3/t7/t6/t5/t4/t8 vs candidate a0/s1/s3/s2/t6/t5/t4/t3/t7). Target facts recovered from assembly: (1) the switch on D_8024682A sets two separate offsets (dir 0/1/2/3 -> 8/16/24/32) into $t3 and $t2 via addiu in branch delay slots; m2c left them as uninitialized `unset_t3`/`unset_t2`. (2) `y+2` from D_80246826 is held in $a2 and stored at record offsets 0x2,0x12,0x22,0x32; m2c overwrites `var_s0` with x-off and stores that at all four. (3) both osVirtualToPhysical calls take one argument (`addu $a0,$s0,$zero` then `lui/lw $a0`); m2c guessed four for the first. (4) outer loop entry is `if ((s16)var_s1 > 0)`, not the constant `(0x4C<<16)>0`. Tried: clean rewrite with all four fixes -> 5121 (extra s4, frame 0x2c); explicit switch offsets only -> 4700 (worse than 4280; branch shape changed); local repairs 1/2/3 -> 5320/4700/4790. All lost to baseline; recovered saved_best before release.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796006520.008044,
+  "score_before": 35065,
+  "score_after": 4700,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d8fefc17960d9dbdc38aa19e2f3cefb2adafe577784491c3ffa0c24d67ba8ebf"
+ },
+ {
+  "function": "func_80232FB0_code_8022EED0",
+  "text": "323-insn display-list builder. Saved best 2408 (rev 59da5f8307eda88d78cb): replacing m2c's collapsed if-chain for temp_v1_17 with the real 4-case switch (unset_t3/unset_t2 = 8,0x10,0x18,0x20) improved 4280 -> 2408. IMPORTANT leftover semantic bug in saved best: m2c reuses var_s0 for both `D_80246826[i]+2` and `D_80246824[i]-unset_t3`; target stores the +2 value at offsets 2/0x12/0x22/0x32 and the subtracted value at 0/0x30. Splitting into a separate temp_a2 (rev 4af8d455b5a0269d2784, also reorder loads to 24,26,28,2A and change u16*@0xA to s16*) is semantically right and reduces diff rows 104->93 but scores slightly worse (2513) due to register-allocation churn (frame 0x28 target vs 0x20 candidate; target keeps constants 1 and 2 in s3/s2). Target loop: `lw s0,0x130c(at); addiu v0,s0,0x4c0` then constants s3=1,s2=2,t9=3,t7=-0x20,t6=0x7f,t5=0xff,t4=0x7e0,t8=0x13, then `sll v1,a3,16` at loop head; `addiu a2,v0,2` sits in the beq(v1,s3) delay slot. Saved_best restored per handoff rule.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796015006.2562618,
+  "score_before": 4280,
+  "score_after": 2408,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:d8fefc17960d9dbdc38aa19e2f3cefb2adafe577784491c3ffa0c24d67ba8ebf"
+ },
+ {
+  "function": "func_80232FB0_code_8022EED0",
+  "text": "Best C e51b14e049a24c5a9ce7 (1150) matches the whole command-fill prologue and 19-iteration vertex loop. First diff at instruction 137: target keeps temp_s0 in $s0 (lw $s0,0x130c($at)), candidate in $a0. var_s1=0x4C correctly in $s1 (s16 var_s1). 74 rows: 56 register, 12 reorder, 4 insert, 1 delete, 1 branch. Tried: 542c call rewrite temp_s0=osVirtualToPhysical(temp_s0) -> 1630 (var_s1 swapped to $s0); call arity/cast variants -> 1150/1245/1565; local_widening/beckedge/cfg_integer_lifetimes -> 1770/1150/1150. No improvement.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796017025.9333,
+  "score_before": 1150,
+  "score_after": 1150,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:d8fefc17960d9dbdc38aa19e2f3cefb2adafe577784491c3ffa0c24d67ba8ebf"
+ },
+ {
+  "function": "func_80232FB0_code_8022EED0",
+  "text": "Best 1150 (323 target vs 326 ours). First divergence insn 135: temp_s0 in $a0 instead of $s0; constant registers shifted one slot; extra `ori $t8,0xffe0` from u16 -0x20 store; branch target diff near insn 316. `late_zero` local is an allocation/frame shim (removing it scores 1560). Target saves $s0-$s3 with frame -0x28; candidate saves fewer. Next step: use compiler_passes allocation table to see why temp_s0 loses $s0 despite loop use; try giving temp_s0 a second set or extending its live range (e.g. reuse it as the base for the final var_s0 computation) without adding instructions.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796022031.9918919,
+  "score_before": 1560,
+  "score_after": 1150,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:d8fefc17960d9dbdc38aa19e2f3cefb2adafe577784491c3ffa0c24d67ba8ebf"
+ },
+ {
+  "function": "func_80232FB0_code_8022EED0",
+  "text": "96.4% match (1150), target 323 vs ours 326 insns. 74 diff rows, mostly register allocation (56). Target keeps temp_s0 in $s0 across loop then reuses $s0 for physical address; ours uses $a0. Target hoists 1/2/3 into $s3/$s2/$t9 for switch; ours uses immediates. Extra `ori $t8,0xffe0` and `andi $v1,$a1,0xffff` in ours. Do not retry u16->s16 or call-arg reduction.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796039665.6545222,
+  "score_before": 1150,
+  "score_after": 1150,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:d8fefc17960d9dbdc38aa19e2f3cefb2adafe577784491c3ffa0c24d67ba8ebf"
+ },
+ {
+  "function": "func_80232FB0_code_8022EED0",
+  "text": "Score 1150 (323 target vs 326 ours). First diff row 135: `lw $s0,0x130c($at)` / `addiu $v0,$s0,0x4c0` in target vs $a0 in ours. 74 rows: 56 register, 12 reorder, 4 insert, 1 delete, 1 branch. Target hoists switch constants 1/2/3 into $s3/$s2/$t9; ours uses immediates. Extra `ori $t8,$zero,0xffe0` and `andi $v1,$a1,0xffff` in ours. late_zero local is a needed allocation/frame shim (removing it scores 1560). Prior agents tried call-arity/cast rewrites and u16->s16 without gain. Next: make GCC emit a distinct pseudo for the first osVirtualToPhysical argument (so temp_s0 loses its $a0 preference and lands in $s0), or shorten/reshape another long-lived pseudo that currently occupies $s0.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796051795.0149398,
+  "score_before": 1150,
+  "score_after": 1150,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d8fefc17960d9dbdc38aa19e2f3cefb2adafe577784491c3ffa0c24d67ba8ebf"
+ },
+ {
+  "function": "func_80232FB0_code_8022EED0",
+  "text": "Kept 1050 best. Making the offset 0xA halfword signed removes redundant 0xFFE0 constant but shrinks frame and worsens register allocation (1208). Moving first shift into loop header on that branch gave 1148. Moving inner DL postincrement ahead of arithmetic improved ordering locally but gave 1268 on that branch. Both s32 widenings of loop-2 short counters made it worse.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796419280.728168,
+  "score_before": 1050,
+  "score_after": 1050,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e7bd680032bcf26e1d323ee8a383ba3d424d877ccd224b0aa2106eea27cd7a6c"
+ },
+ {
+  "function": "func_80232FB0_code_8022EED0",
+  "text": "1050\u2192990 by moving initial first-loop shift into the do body; retain latch shift to fill its delay slot. Remaining $s0 vs $a0 vertex base, duplicate 0xFFE0, and loop-2 count vs index allocation. Dropping bogus osVirtualToPhysical args removes an extra move but worsens allocation; making 0xA signed and loop-2 counter widenings also worsen.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796486866.4847271,
+  "score_before": 1050,
+  "score_after": 990,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e7bd680032bcf26e1d323ee8a383ba3d424d877ccd224b0aa2106eea27cd7a6c"
+ },
+ {
+  "function": "func_80232FB0_code_8022EED0",
+  "text": "Do not use 690-scoring 9d061859478c911e5672: partial permutation left the store at vertex 0x30 reading uninitialized leftX. Recover d9b34266bb1b19d17cb8 (770) if available, or revert 0x30 RHS to var_s0 and 0xA store to u16. Moving temp_v1_21 computation into the first triangle word expression improved 890\u2192770. Next: model the shared narrowed triangle count as a single carried value to remove the extra inner-loop entry shift.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796488182.9699478,
+  "score_before": 990,
+  "score_after": 690,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e7bd680032bcf26e1d323ee8a383ba3d424d877ccd224b0aa2106eea27cd7a6c"
+ },
+ {
+  "function": "func_80232FB0_code_8022EED0",
+  "text": "Fixed uninitialized vertex X. 560 with correct argument count; duplicate argument improved to 500 but is diagnostic only and must not ship. Remaining vertex base and coordinate registers, duplicate 0xFFE0, and triangle count/index registers.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796490640.189285,
+  "score_before": 690,
+  "score_after": 500,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e7bd680032bcf26e1d323ee8a383ba3d424d877ccd224b0aa2106eea27cd7a6c"
+ },
+ {
+  "function": "func_80232FB0_code_8022EED0",
+  "text": "Saved 500 needs the bogus duplicate osVirtualToPhysical argument removed; 1bbd959a9a682525a238 is the valid-argument 560 base. Signed store at vertex 0xA removes duplicate constant but worsens allocation (748); paired with variable-width and address-order trials no gain. Caching the shifted count for the inner loop emits a move and scores 620 instead of target's post-branch sra.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796492770.5435672,
+  "score_before": 500,
+  "score_after": 500,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e7bd680032bcf26e1d323ee8a383ba3d424d877ccd224b0aa2106eea27cd7a6c"
+ },
+ {
+  "function": "func_80232FB0_code_8022EED0",
+  "text": "Saved 455 has a flagged duplicate osVirtualToPhysical argument; use valid one-argument a91ee2c9d9e308d241aa (515). Forcing var_s0 coalescing via nested assignment gets target s0 load but adds t6 copy (605). Signed 0xA store alone removes extra constant but scores 703 on valid base. Integer-base/signedness permutation reached 480 but did not save.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796495983.468618,
+  "score_before": 455,
+  "score_after": 455,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e7bd680032bcf26e1d323ee8a383ba3d424d877ccd224b0aa2106eea27cd7a6c"
+ },
+ {
+  "function": "func_80232FB0_code_8022EED0",
+  "text": "Low progress after 26 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 17 differing rows (3 register, 12 stack, 1 operand, 1 deleted; advisory).\nTarget: addiu $sp, $sp, -0x28\nCandidate: addiu $sp, $sp, -0x30\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x28 | C: addiu $sp, $sp, -0x30\ns T: sw $ra, 0x20($sp) | C: sw $ra, 0x28($sp)\ns T: sw $s3, 0x1c($sp) | C: sw $s3, 0x24($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796497564.124127,
+  "score_before": 295,
+  "score_after": 127,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e7bd680032bcf26e1d323ee8a383ba3d424d877ccd224b0aa2106eea27cd7a6c"
+ },
+ {
+  "function": "func_80232FB0_code_8022EED0",
+  "text": "Verified safe live127 to 110 on unchanged SN 0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. At vertex offset 0x20 target vector still holds the same sum as offset 0x10 (raw X + selected width), but inherited 127 stored raw X there. Using the identical existing inline expression for both stores fixes the value and restores target 0x28 frame together. Candidate retains exactly two real single-argument osVirtualToPhysical calls. Remaining sole target instruction missing is copy from a0 to a2 of shifted-count raw bits before sra a0, with knock-on branch distance. Compiler combine assigns pseudo115 directly from sll and pseudo116 from arithmetic shift, omitting copies before global allocation. Separate shifted-count webs, unsigned identities and same-value copy-back, and delaying actual raw encoding to needed triangle guard/body, with baseline/as0004/CSE-follow-jump controls, tied or exceeded 110. Revised source did not add side effects or change profile.",
+  "by": "manual-435c053478514e50",
+  "created_at": 1796498484.665194,
+  "score_before": 127,
+  "score_after": 110,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e7bd680032bcf26e1d323ee8a383ba3d424d877ccd224b0aa2106eea27cd7a6c"
  },
  {
   "function": "func_80232FB0_code_8022EED0",
