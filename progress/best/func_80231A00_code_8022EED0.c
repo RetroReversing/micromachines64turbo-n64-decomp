@@ -30,29 +30,41 @@ extern M2C_UNK D_80246140;
 extern s8 D_80246F25;
 
 void func_80231A00_code_8022EED0(void) {
-    struct { volatile s32 first[3]; s32 padding; s32 second[3]; } points;
-#define sp20 points.second
-#define sp10 points.first
-    s32 sp30[3];
-    s32 sp40[3];
-    s32 sp50[3];
-    s16 sp60[3];
-    s16 sp68[3];
-    s32 sp70[3];
-    s32 sp80[3];
-    s32 sp90[3];
-    s32 spA0[3];
-    s32 spB0[10];
-    u8 spC7;
-    u8 spCF;
-    u8 spD7;
-    u8 spDF;
-    volatile u16 spE6;
-    volatile u16 spEE;
-    u8 spF7;
-    s32 spFC;
-    volatile s32 sp104;
-    volatile s32 sp10C;
+    struct {
+        volatile s32 p10[3]; s32 pad10;
+        s32 p20[4], p30[4], p40[4], p50[4];
+        s16 p60[4], p68[4];
+        s32 p70[4], p80[4], p90[4], pA0[4], pB0[4];
+        u8 padC[7], c7, padD[7], cf, padE[7], d7, padF[7], df;
+        u8 padG[6]; volatile u16 e6;
+        u8 padH[6]; volatile u16 ee;
+        u8 padI[7], f7;
+        s32 padJ; volatile s32 fc;
+        s32 padK; volatile s32 l104;
+        s32 padL; volatile s32 l10c;
+    } locals;
+#define sp10 locals.p10
+#define sp20 locals.p20
+#define sp30 locals.p30
+#define sp40 locals.p40
+#define sp50 locals.p50
+#define sp60 locals.p60
+#define sp68 locals.p68
+#define sp70 locals.p70
+#define sp80 locals.p80
+#define sp90 locals.p90
+#define spA0 locals.pA0
+#define spB0 locals.pB0
+#define spC7 locals.c7
+#define spCF locals.cf
+#define spD7 locals.d7
+#define spDF locals.df
+#define spE6 locals.e6
+#define spEE locals.ee
+#define spF7 locals.f7
+#define spFC locals.fc
+#define sp104 locals.l104
+#define sp10C locals.l10c
     s16 *sp114;
     s16 *sp11C;
     
@@ -286,8 +298,8 @@ loop_6:
     sp68[2] = 0x100;
     sp68[1] = 0x100;
     sp68[0] = 0x100;
-    sp114 = sp60;
-    sp11C = sp68;
+#define sp114 sp60
+#define sp11C sp68
     buildTransformMatrix(sp50, sp114, sp11C, temp_s0);
     temp_s2_2 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
     M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = (void *) (temp_s2_2 + 8);

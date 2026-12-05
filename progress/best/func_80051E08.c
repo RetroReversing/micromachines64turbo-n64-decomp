@@ -46,6 +46,8 @@ void func_80051E08(void *arg0)
   void *temp_v0;
   void *var_s0;
   s32 temp;
+  void *entity = arg0;
+#define arg0 entity
   *((u16 *) (((s8 *) (&D_800B84C8)) + 0)) = (u16) (*((u16 *) (((s8 *) arg0) + 0x30)));
   *((u16 *) (((s8 *) (&D_800B84C8)) + 2)) = (u16) (*((u16 *) (((s8 *) arg0) + 0x32)));
   temp_a0_2 = *((s32 *) (((s8 *) arg0) + 0));
@@ -58,6 +60,7 @@ void func_80051E08(void *arg0)
   {
     do
     {
+      __base_D_800B8402 = &D_800B8402;
       if ((((*((s32 *) (((s8 *) arg0) + 0x40))) == (*((s32 *) (((s8 *) var_s0) + 0x68)))) && (((*((s32 *) (((s8 *) arg0) + 0x18))) - (*((s16 *) (((s8 *) var_s0) + 0xC)))) >= (-0x9F))) && ((*((u8 *) (((s8 *) var_s0) + 0x73))) != 0))
       {
         D_800B84A0 = 0;
@@ -99,7 +102,6 @@ void func_80051E08(void *arg0)
             if (D_800B84A0 != 0)
             {
               *((s16 *) (((s8 *) (&D_800B8400)) + 0)) = (s16) (((s32) ((s16)temp_a1_2 * 0x1064)) / 4096);
-              __base_D_800B8402 = &D_800B8402;
               *__base_D_800B8402 = (s16) (((s32) ((*__base_D_800B8402) * 0x1064)) / 4096);
             }
             func_8004AD48(var_s0 + 0x44, temp_a1_2);
@@ -124,6 +126,8 @@ void func_80051E08(void *arg0)
     while (var_s0 != NULL);
   }
 #define temp_s4_2 temp_s4
+#define temp_v0 var_s0
+#define __repair_phase_temp_s3 temp_a1
   temp_v0 = D_800BD414;
   if (temp_v0 != NULL)
   {
@@ -139,8 +143,11 @@ void func_80051E08(void *arg0)
         temp_a0_2 = D_800B849C - temp_a0;
         D_800B849C = temp_a0_2;
         if (__repair_phase_temp_s3 <= -0x9600) goto restore;
-        if (!(__repair_phase_temp_s3 < 0x9600 && temp_a0_2 > -0x9600)) goto restore;
-        if (!(temp_a1_2 = temp_a0_2 < 0x9600)) goto restore;
+        { s32 hi = 0x9600;
+          if (hi <= __repair_phase_temp_s3) goto restore;
+          if (temp_a0_2 <= -hi) goto restore;
+          if (hi <= temp_a0_2) goto restore;
+        }
         func_8004EB70(0, &D_800B8478, &D_800B8458);
         if (D_800B84A0 != 0)
         {

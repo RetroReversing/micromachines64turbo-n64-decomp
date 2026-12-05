@@ -29,6 +29,7 @@ inline static s16 inline_fn()
 
 s32 func_8004FCA0(void)
 {
+  struct { s32 words[6]; } scratch;
   s16 temp_v0;
   s16 temp_v0_2;
   s16 temp_v0_3;
@@ -76,7 +77,6 @@ unsigned int __repair_phase_var_v0;
     D_800B8540 = var_v0_2;
     temp = D_800B842A & (((s32) (~inline_fn())) >> 0x1F);
     temp_v0 = temp;
-    var_v0 = 0;
     if (temp_v0 < (*((s16 *) (((char *) D_800B8514) + 0))))
     {
       temp_v0_2 = (((s16) D_800B8530) / 8192) + D_800B842A;

@@ -56,6 +56,11 @@ extern s32 D_80126000;
 extern s32 D_80202898;
 extern s32 D_E00ED60;
 extern s32 D_E00FBC0;
+inline static char *inline_fn(int arg0)
+{
+  return ((char *) (&D_800AD1E4)) + arg0;
+}
+
 void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
 {
   struct 
@@ -64,7 +69,7 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
     s32 trans[4];
     s16 scale[4];
     s16 rot[4];
-    volatile s16 pos[4];
+    s16 pos[4];
     s32 move[4];
     s32 size[4];
     s16 angles[4];
@@ -133,24 +138,24 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
     mode = last[0x2989];
     temp_s2 = D_800B2CD8[mode];
   }
-  temp_v1_2 = *((s32 **) (((char *) (&D_800AD1E4)) + 0));
-  *((s32 **) (((char *) (&D_800AD1E4)) + 0)) = (void *) (((char *) temp_v1_2) + 8);
+  temp_v1_2 = *((s32 **) inline_fn(0));
+  *((s32 **) inline_fn(0)) = (void *) (((char *) temp_v1_2) + 8);
   *((s32 *) (((char *) temp_v1_2) + 0)) = 0xE7000000;
   *((s32 *) (((char *) temp_v1_2) + 4)) = 0;
-  temp_v1_3 = *((s32 **) (((char *) (&D_800AD1E4)) + 0));
-  *((s32 **) (((char *) (&D_800AD1E4)) + 0)) = (void *) (temp_v1_3 + 8);
+  temp_v1_3 = *((s32 **) inline_fn(0));
+  *((s32 **) inline_fn(0)) = (void *) (temp_v1_3 + 8);
   *((s32 *) (((char *) temp_v1_3) + 0)) = 0xB7000000;
   *((s32 *) (((char *) temp_v1_3) + 4)) = 0x20000;
-  temp_v1_4 = *((s32 **) (((char *) (&D_800AD1E4)) + 0));
-  *((s32 **) (((char *) (&D_800AD1E4)) + 0)) = (void *) (temp_v1_4 + 8);
+  temp_v1_4 = *((s32 **) inline_fn(0));
+  *((s32 **) inline_fn(0)) = (void *) (temp_v1_4 + 8);
   *((s32 *) (((char *) temp_v1_4) + 0)) = 0xBC000002;
   *((s32 *) (((char *) temp_v1_4) + 4)) = 0x80000040;
-  temp_v1_5 = *((s32 **) (((char *) (&D_800AD1E4)) + 0));
-  *((s32 **) (((char *) (&D_800AD1E4)) + 0)) = (void *) (temp_v1_5 + 8);
+  temp_v1_5 = *((s32 **) inline_fn(0));
+  *((s32 **) inline_fn(0)) = (void *) (temp_v1_5 + 8);
   *((s32 *) (((char *) temp_v1_5) + 0)) = 0x03860010;
   *((s32 **) (((char *) temp_v1_5) + 4)) = &D_80108210;
-  temp_v1_6 = *((s32 **) (((char *) (&D_800AD1E4)) + 0));
-  *((s32 **) (((char *) (&D_800AD1E4)) + 0)) = (void *) (temp_v1_6 + 8);
+  temp_v1_6 = *((s32 **) inline_fn(0));
+  *((s32 **) inline_fn(0)) = (void *) (temp_v1_6 + 8);
   *((s32 *) (((char *) temp_v1_6) + 0)) = 0x03880010;
   *((s32 **) (((char *) temp_v1_6) + 4)) = (void *) (((char *) (&D_80108210)) - 8);
   temp_v1_7 = *((u8 *) (((char *) D_80108220) + 0x5D6));
@@ -208,7 +213,7 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
                 func_800E5948(temp_s3, temp_s2);
                 var_s0 += 1;
               }
-              while (((s32) var_s0) < ((s32) (*((u8 *) (((char *) (temp_s4 + (temp_s2 * 0xC))) + 0x39A)))));
+              while (((s32) var_s0) < ((s32) (*((u8 *) (((char *) (temp_s4 - (-(temp_s2 * 0xC)))) + 0x39A)))));
             }
           }
           goto block_14;
@@ -389,11 +394,11 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
       sp48[1] = (s16) temp_ft0;
       sp48[2] = (s16) ((s32) (var_fs0 * D_800CE4D8));
       buildTransformMatrix(sp38, sp50, sp48, temp_s5);
-      temp_s2_2 = *((s32 **) (((char *) (&D_800AD1E4)) + 0));
-      *((s32 **) (((char *) (&D_800AD1E4)) + 0)) = (void *) (temp_s2_2 + 8);
+      temp_s2_2 = *((s32 **) inline_fn(0));
+      *((s32 **) inline_fn(0)) = (void *) (temp_s2_2 + 8);
       *((s32 *) (((char *) temp_s2_2) + 0)) = 0x01040040;
       temp_s0_3 = osVirtualToPhysical(temp_s5);
-      *((s32 *) (((char *) temp_s2_2) + 4)) = (s32) ((temp_s0_3 - osVirtualToPhysical(*((s32 *) (((char *) (&D_800AD1E4)) + 0x1C)))) + 0x01000000);
+      *((s32 *) (((char *) temp_s2_2) + 4)) = (s32) ((temp_s0_3 - osVirtualToPhysical(*((s32 *) inline_fn(0x1C)))) + 0x01000000);
       temp_v0_5 = D_80108220 + ((*((u8 *) (((char *) D_80108220) + 0x5D7))) * 8);
       *((s16 *) (((char *) temp_v0_5) + 0x56E)) = (s16) ((s32) (((f32) (*((s16 *) (((char *) temp_v0_5) + 0x56E)))) * ((f32) (D_800CE4E0 / ((f64) var_fs0)))));
       *((s16 *) (((char *) (D_80108220 + ((*((u8 *) (((char *) D_80108220) + 0x5D7))) * 8))) + 0x572)) = 0;
@@ -408,8 +413,8 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
         func_8004B210(((*((s32 *) (((char *) (((*((u8 *) (((char *) D_80108220) + 0x5D7))) * 4) + D_80108220)) + 0x5B0))) * 0x54) + ((char *) (&D_80202898)), sp70);
         func_80045A18(((*((s32 *) (((char *) (((*((u8 *) (((char *) D_80108220) + 0x5D7))) * 4) + D_80108220)) + 0x5B0))) * 0x54) + ((char *) (&D_80202898)));
       }
-      temp_v1_10 = *((s32 **) (((char *) (&D_800AD1E4)) + 0));
-      *((s32 **) (((char *) (&D_800AD1E4)) + 0)) = (void *) (temp_v1_10 + 8);
+      temp_v1_10 = *((s32 **) inline_fn(0));
+      *((s32 **) inline_fn(0)) = (void *) (temp_v1_10 + 8);
       *((s32 *) (((char *) temp_v1_10) + 0)) = 0xBD000000;
       *((s32 *) (((char *) temp_v1_10) + 4)) = 0;
     }
@@ -423,16 +428,16 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
       sp80[1] = func_80057108(*((u8 *) (((char *) D_80108220) + 0x5CC)));
       sp80[2] = func_80057108(*((u8 *) (((char *) D_80108220) + 0x5CD)));
       sp5C = 0x1F4;
-      if ((*((u8 *) (((char *) D_80108220) + 0x5D6))) != 7)
+      if ((*((u8 *) (((char *) D_80108220) + 0x5D6))) == 7)
+      {
+        sp58 = func_80057108(*((u8 *) (((char *) D_80108220) + 0x5CA)));
+        sp5A = 0x3C;
+      }
+      else
       {
         sp58 = -0x5C;
         var_v0 = func_80057108(*((u8 *) (((char *) D_80108220) + 0x5CA)));
         sp5A = var_v0;
-      }
-      else
-      {
-        sp58 = func_80057108(*((u8 *) (((char *) D_80108220) + 0x5CA)));
-        sp5A = 0x3C;
       }
       temp_s3_2 = *((volatile s32 *) (((char *) D_800AD200) + 0x11308));
       *((volatile s32 *) (((char *) D_800AD200) + 0x11308)) = temp_s3_2 + 0x40;
@@ -458,40 +463,40 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
       sp70[2] = 0x1000;
       func_8004B210(&sp88, sp70);
       func_8004B2EC(&sp88, temp_s5);
-      temp_s2_3 = *((s32 **) (((char *) (&D_800AD1E4)) + 0));
-      *((s32 **) (((char *) (&D_800AD1E4)) + 0)) = (void *) (temp_s2_3 + 8);
+      temp_s2_3 = *((s32 **) inline_fn(0));
+      *((s32 **) inline_fn(0)) = (void *) (temp_s2_3 + 8);
       *((s32 *) (((char *) temp_s2_3) + 0)) = 0x01040040;
       temp_s0_4 = osVirtualToPhysical(temp_s3_2);
-      *((s32 *) (((char *) temp_s2_3) + 4)) = (s32) ((temp_s0_4 - osVirtualToPhysical(*((s32 *) (((char *) (&D_800AD1E4)) + 0x1C)))) + 0x01000000);
-      temp_s2_4 = *((s32 **) (((char *) (&D_800AD1E4)) + 0));
-      *((s32 **) (((char *) (&D_800AD1E4)) + 0)) = (void *) (temp_s2_4 + 8);
+      *((s32 *) (((char *) temp_s2_3) + 4)) = (s32) ((temp_s0_4 - osVirtualToPhysical(*((s32 *) inline_fn(0x1C)))) + 0x01000000);
+      temp_s2_4 = *((s32 **) inline_fn(0));
+      *((s32 **) inline_fn(0)) = (void *) (temp_s2_4 + 8);
       *((s32 *) (((char *) temp_s2_4) + 0)) = 0x01040040;
       temp_s0_5 = osVirtualToPhysical(temp_s5);
-      *((s32 *) (((char *) temp_s2_4) + 4)) = (s32) ((temp_s0_5 - osVirtualToPhysical(*((s32 *) (((char *) (&D_800AD1E4)) + 0x1C)))) + 0x01000000);
-      temp_v1_12 = *((s32 **) (((char *) (&D_800AD1E4)) + 0));
-      *((s32 **) (((char *) (&D_800AD1E4)) + 0)) = (void *) (temp_v1_12 + 8);
+      *((s32 *) (((char *) temp_s2_4) + 4)) = (s32) ((temp_s0_5 - osVirtualToPhysical(*((s32 *) inline_fn(0x1C)))) + 0x01000000);
+      temp_v1_12 = *((s32 **) inline_fn(0));
+      *((s32 **) inline_fn(0)) = (void *) (temp_v1_12 + 8);
       *((s32 *) (((char *) temp_v1_12) + 0)) = 0x06000000;
       *((s32 **) (((char *) temp_v1_12) + 4)) = &D_E00FBC0;
-      temp_v1_13 = *((s32 **) (((char *) (&D_800AD1E4)) + 0));
-      *((s32 **) (((char *) (&D_800AD1E4)) + 0)) = (void *) (temp_v1_13 + 8);
+      temp_v1_13 = *((s32 **) inline_fn(0));
+      *((s32 **) inline_fn(0)) = (void *) (temp_v1_13 + 8);
       *((s32 *) (((char *) temp_v1_13) + 0)) = 0xBD000000;
       *((s32 *) (((char *) temp_v1_13) + 4)) = 0;
-      temp_v0_6 = *((s32 **) (((char *) (&D_800AD1E4)) + 0));
-      *((s32 **) (((char *) (&D_800AD1E4)) + 0)) = (void *) (temp_v0_6 + 8);
+      temp_v0_6 = *((s32 **) inline_fn(0));
+      *((s32 **) inline_fn(0)) = (void *) (temp_v0_6 + 8);
       *((s32 *) (((char *) temp_v0_6) + 0)) = 0xBD000000;
       *((s32 *) (((char *) temp_v0_6) + 4)) = 0;
     }
   }
-  temp_v1_14 = *((s32 **) (((char *) (&D_800AD1E4)) + 0));
-  *((s32 **) (((char *) (&D_800AD1E4)) + 0)) = (void *) (temp_v1_14 + 8);
+  temp_v1_14 = *((s32 **) inline_fn(0));
+  *((s32 **) inline_fn(0)) = (void *) (temp_v1_14 + 8);
   *((s32 *) (((char *) temp_v1_14) + 0)) = 0xE7000000;
   *((s32 *) (((char *) temp_v1_14) + 4)) = 0;
-  temp_v1_15 = *((s32 **) (((char *) (&D_800AD1E4)) + 0));
-  *((s32 **) (((char *) (&D_800AD1E4)) + 0)) = (void *) (temp_v1_15 + 8);
+  temp_v1_15 = *((s32 **) inline_fn(0));
+  *((s32 **) inline_fn(0)) = (void *) (temp_v1_15 + 8);
   *((s32 *) (((char *) temp_v1_15) + 0)) = 0xB6000000;
   *((s32 *) (((char *) temp_v1_15) + 4)) = 0x20000;
-  temp_v1_16 = *((s32 **) (((char *) (&D_800AD1E4)) + 0));
-  *((s32 **) (((char *) (&D_800AD1E4)) + 0)) = (void *) (temp_v1_16 + 8);
+  temp_v1_16 = *((s32 **) inline_fn(0));
+  *((s32 **) inline_fn(0)) = (void *) (temp_v1_16 + 8);
   *((s32 *) (((char *) temp_v1_16) + 0)) = 0xBD000000;
   *((s32 *) (((char *) temp_v1_16) + 4)) = 0;
   if ((*((u8 *) (((char *) D_80108220) + 0x5D6))) != 9)
@@ -520,6 +525,7 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
     ;
 
     ;
+    ;
     temp_s5_3 = *((s32 *) (((char *) D_800AD200) + 0x11308));
     *((s32 *) (((char *) D_800AD200) + 0x11308)) = (s32) (temp_s5_3 + 0x40);
     sp38[0] = (s32) (((f32) (*((const s16 *) (&sp58)))) * D_800CE4EC);
@@ -532,17 +538,17 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
     sp48[1] = -0x100;
     sp48[2] = -0x100;
     buildTransformMatrix(sp38, sp50, sp48, temp_s5_3);
-    temp_s2_5 = *((s32 **) (((char *) (&D_800AD1E4)) + 0));
-    *((s32 **) (((char *) (&D_800AD1E4)) + 0)) = (void *) (temp_s2_5 + 8);
+    temp_s2_5 = *((s32 **) inline_fn(0));
+    *((s32 **) inline_fn(0)) = (void *) (temp_s2_5 + 8);
     *((s32 *) (((char *) temp_s2_5) + 0)) = 0x01040040;
     temp_s0_6 = osVirtualToPhysical(temp_s5_3);
-    *((s32 *) (((char *) temp_s2_5) + 4)) = (s32) ((temp_s0_6 - osVirtualToPhysical(*((s32 *) (((char *) (&D_800AD1E4)) + 0x1C)))) + 0x01000000);
-    temp_v1_18 = *((s32 **) (((char *) (&D_800AD1E4)) + 0));
-    *((s32 **) (((char *) (&D_800AD1E4)) + 0)) = (void *) (temp_v1_18 + 8);
+    *((s32 *) (((char *) temp_s2_5) + 4)) = (s32) ((temp_s0_6 - osVirtualToPhysical(*((s32 *) inline_fn(0x1C)))) + 0x01000000);
+    temp_v1_18 = *((s32 **) inline_fn(0));
+    *((s32 **) inline_fn(0)) = (void *) (temp_v1_18 + 8);
     *((s32 *) (((char *) temp_v1_18) + 0)) = 0x06000000;
     *((s32 **) (((char *) temp_v1_18) + 4)) = &D_E00ED60;
-    temp_v1_19 = *((s32 **) (((char *) (&D_800AD1E4)) + 0));
-    *((s32 **) (((char *) (&D_800AD1E4)) + 0)) = (void *) (temp_v1_19 + 8);
+    temp_v1_19 = *((s32 **) inline_fn(0));
+    *((s32 **) inline_fn(0)) = (void *) (temp_v1_19 + 8);
     *((s32 *) (((char *) temp_v1_19) + 0)) = 0xBD000000;
     *((s32 *) (((char *) temp_v1_19) + 4)) = 0;
   }

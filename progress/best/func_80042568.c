@@ -58,7 +58,19 @@ s16 *func_80042568(u8 *arg0) {
         s16 e;
         u8 bytes[4];
         u16 id, f, g, h, i, j, k;
-        u32 reserved[8];
+        u8 pad2c[10];
+        u16 room;
+        u32 pad38;
+        u8 *b_ptr;
+        u32 pad40;
+        u8 *c_ptr;
+        u32 pad48;
+        u8 *d_ptr;
+        u32 reserved[5];
+#define sp36 slots.room
+#define sp3C slots.b_ptr
+#define sp44 slots.c_ptr
+#define sp4C slots.d_ptr
     } slots;
 #define sp10 slots.a
 #define sp12 slots.b
@@ -76,10 +88,7 @@ s16 *func_80042568(u8 *arg0) {
 #define sp26 slots.i
 #define sp28 slots.j
 #define sp2A slots.k
-    u16 sp36;
-    u8 *sp3C;
-    u8 *sp44;
-    u8 *sp4C;
+
     s16 *temp_s0;
     s16 *temp_s0_10;
     s16 *temp_s0_11;
@@ -400,7 +409,7 @@ room_byte:
             M2C_FIELD(var_s4, s16 *, 0xB6) = func_80047780(var_s0, 2);
             var_s2_7 = var_s2_6 + 2;
             var_s3_3 = 0;
-            if ((s32)M2C_FIELD(var_s4, volatile u16 *, 0xB6) > 0) {
+            if (var_s3_3 < (s32)M2C_FIELD(var_s4, u16 *, 0xB6)) {
                 u16 *id = &unksp1E;
                 u16 *pos = &D_800B2D14;
                 do {

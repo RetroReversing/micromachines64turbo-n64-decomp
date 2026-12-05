@@ -300,25 +300,29 @@ block_92:
         func_800366C8();
         temp_v1_2 = D_80096A0C;
         var_s1 = 0;
-        for (; var_s1 != M2C_FIELD(D_80096A0C, u8 *, 0x84) - 1; var_s1++) {
-            s32 *menu = &D_800BBE38;
-            temp_s0_2 = M2C_FIELD(D_80096A0C, u8 *, 0x2928 + var_s1 * 5);
+        {
+        typedef struct { s32 selection; u8 pad[0xC8]; u8 prev, curr, next, pad2[5], fade; } Menu;
+        Menu *menu = (Menu *)&D_800BBE38;
+        for (; var_s1 != M2C_FIELD(temp_v1_2, u8 *, 0x84) - 1; var_s1++, temp_v1_2 = D_80096A0C) {
+            temp_s0_2 = M2C_FIELD(temp_v1_2 + var_s1 * 5, u8 *, 0x2928);
             if (func_800364FC(temp_s0_2) == 8) {
                 var_s4 = 1;
                 D_8025A7B4 = temp_s0_2;
-                *menu = 1;
-                func_800572EC((u8 *)menu + 0xD4, 3, 0x1E, 0, 0, -0x140, 1);
+                menu->selection = 1;
+                func_800572EC(&menu->fade, 3, 0x1E, 0, 0, -0x140, 1);
                 func_80031B14(0xA);
-                M2C_FIELD(menu, u8 *, 0xCC) = M2C_FIELD(menu, u8 *, 0xCD);
-                M2C_FIELD(menu, u8 *, 0xCD) = 6;
-                if (((u8 *)&D_8025A7B0)[D_8025A7B4] == 0) {
-                    M2C_FIELD(&D_800BBF06, u8 *, 0) = 0x10;
-                    *menu = 1;
+                menu->prev = menu->curr;
+                menu->curr = 6;
+                if (((volatile u8 *)&D_8025A7B0)[D_8025A7B4] != 0) {
+                    menu->next = 9;
                 } else {
-                    M2C_FIELD(menu, u8 *, 0xCE) = 9;
+                    u8 *next = (u8 *)&D_800BBF06;
+                    *next = 0x10;
+                    M2C_FIELD(next, s32 *, -0xCE) = 1;
                 }
                 break;
             }
+        }
         }
         if (!(var_s4 & 0xFF)) {
             func_800572EC(&D_800BBF0C, 3, 0x1E, 0, 0, -0x140, 1);

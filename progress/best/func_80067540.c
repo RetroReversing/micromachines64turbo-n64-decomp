@@ -307,10 +307,11 @@ void func_80067540(void *arg0) {
                     M2C_FIELD(var_s1_2, f32 *, 0x10) = (f32) (temp_fs1 / temp_fs2);
                     M2C_FIELD(var_s1_2, f32 *, 0x14) = (f32) (temp_fs0 / temp_fs2);
                     temp_v1_23 = (s32) (temp_v0_6 << 0x10) >> 0x14;
+                    var_a0 = temp_v1_23;
                     if ((temp_v1_23 - D_800974B0) > 0) {
                         var_a0 = temp_v1_23 - D_800974B2;
                     } else {
-                        var_a0 = D_800974B2 - temp_v1_23;
+                        var_a0 = D_800974B2 - var_a0;
                     }
                     if (var_a0 >= 0x800) {
                         var_v0 = 0xFFF - var_a0;

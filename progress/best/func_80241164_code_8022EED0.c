@@ -156,56 +156,31 @@ void func_80241164_code_8022EED0(unsigned int arg0)
       temp_v1_3 = (*((u8 *) (((s8 *) (&D_800BCFA9)) + 0))) * 0x134;
       if (__repair_phase_temp_s0_2 < ((s32) (*((&D_800BC805) + temp_v1_3))))
       {
-        var_s2 = 0x7F;
-        if ((!*((u8 *)&D_800BCFA9 + 0xC) || !(&D_800BC6D4)[__repair_phase_temp_s0_2 * 15 + temp_v1_3]) && !D_8025A7E0)
+        if ((*((u8 *)&D_800BCFA9 + 0xC) && (&D_800BC6D4)[__repair_phase_temp_s0_2 * 15 + temp_v1_3]) || D_8025A7E0)
+          var_s2 = 0x7F;
+        else
           var_s2 = 0xFF;
         temp_v1 = *(u8 *)&D_800BD09E;
         if (temp_v1 < 0x14)
         {
           if (temp_v1 >= 0x10)
           {
+            u8 *trackData;
+            s32 track;
             temp_a0_2 = (var_s3 * 0xF) + ((*((u8 *) (((s8 *) (&D_800BD09E)) + (-0xF5)))) * 0x134);
-            temp_a1 = (void *)D_80096A0C;
-            temp_a2 = (*((u8 *) (((s8 *) (&D_800BD09E)) + (-0xF3)))) * 5;
-            temp_a1 = (u8 *)temp_a1 + temp_a2;
-            var_v0_2 = var_s3 << 0x18;
-            if ((*((&D_800BC6D7) + temp_a0_2)) == (*((u8 *) (((s8 *) temp_a1) + 0x2929))))
-            {
-              var_v0_2 = var_s3 << 0x18;
-              if ((*((&D_800BC6D8) + temp_a0_2)) == (*((u8 *) (((s8 *) temp_a1) + 0x292A))))
-              {
-                var_v0_2 = var_s3 << 0x18;
-                if ((*((&D_800BC6D9) + temp_a0_2)) == (*((u8 *) (((s8 *) temp_a1) + 0x292B))))
-                {
-                  if ((*((&D_800BC6D6) + temp_a0_2)) == (*((u8 *) (((s8 *) temp_a1) + 0x292C))))
-                  {
-                    var_v0_2 = var_s3 << 0x18;
-                    if ((*((u8 *) (((s8 *) (D_80096A0C + ((*((u8 *) (((s8 *) (&D_800BD09E)) + (-0xF3)))) * 0x510))) + 0xB3))) != 0)
-                    {
-                      var_s2 = func_80057108(*((u8 *) (((s8 *) (&D_800BD09E)) + (-0xF0))), temp_a1, temp_a2, *((u8 *) (((s8 *) (&D_800BD09E)) + (-0xF3))));
-                      goto block_34;
-                    }
-                  }
-                  else
-                  {
-                    var_v0_2 = var_s3 << 0x18;
-                  }
-                }
-              }
-            }
-          }
-          else
-          {
-            var_v0_2 = var_s3 << 0x18;
+            trackData = (u8 *)D_80096A0C;
+            track = ((u8 *)&D_800BD09E)[-0xF3];
+            temp_a2 = track * 5;
+            temp_a1 = trackData + temp_a2;
+            if ((&D_800BC6D7)[temp_a0_2] == ((u8 *)temp_a1)[0x2929] &&
+                (&D_800BC6D8)[temp_a0_2] == ((u8 *)temp_a1)[0x292A] &&
+                (&D_800BC6D9)[temp_a0_2] == ((u8 *)temp_a1)[0x292B] &&
+                (&D_800BC6D6)[temp_a0_2] == ((u8 *)temp_a1)[0x292C] &&
+                trackData[track * 0x510 + 0xB3])
+              var_s2 = func_80057108(((u8 *)&D_800BD09E)[-0xF0]);
           }
         }
-        else
-        {
-          block_34:
-          var_v0_2 = var_s3 << 0x18;
-
-        }
-        var_v0_2 = var_v0_2 >> 0x18;
+        var_v0_2 = var_s3;
         temp_s0_3 = var_v0_2 * 0x38;
         *((&D_800BBE8C) + temp_s0_3) = 1;
         sprintf((s32 *) (((s8 *) (&D_800BCFA9)) + 0xE), &D_8022EA1C, (((*((u8 *) (((s8 *) (&D_800BCFA9)) + 0))) * 0x134) + ((var_v0_2 * 0xF) + ((&D_800BCFA9) - 0x8D5))) + 6);
@@ -246,7 +221,7 @@ void func_80241164_code_8022EED0(unsigned int arg0)
         var_v0 = var_s3 << 0x18;
       
     }
-    while (temp_v0 < 0x10);
+    while (var_s3 < 0x10);
     func_80225034_code_80222D60((&D_800BD09E) - 0xC06, (*((u8 *) (((s8 *) (&D_800BD09E)) + 0))) == 0xB, 0x1000);
     func_8022489C_code_80222D60((&D_800BD09E) - 0xC06, arg0, 0);
     func_80224D84_code_80222D60(&D_8022EA14, (&D_800BD09E) - 0xC06, 0xFFFF);

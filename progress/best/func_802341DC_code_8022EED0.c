@@ -45,7 +45,7 @@ void func_802341DC_code_8022EED0(s32 arg0)
   s32 temp_s3;
   s32 temp_v0;
   s32 temp_v1;
-  s32 var_a0;
+  s32 var_a0; /* record live baseline */
   s32 var_a3;
   s32 var_s1;
   s32 var_v0;
@@ -166,7 +166,58 @@ void func_802341DC_code_8022EED0(s32 arg0)
           {
             do
             {
- do { do { do { do { do { __repair_phase_temp_a0_3 = idx_copy * 4; } while (0); } while (0); } while (0); } while (0); do { { temp_a1 = (__repair_phase_temp_a0_3 + idx_copy) * 4; *((s8 *) (((s8 *) (__repair_addr = (char *) ((((*((D_802468BD + 0x1) + temp_a1)) * 0x4D0) + D_8024C2E0) + ((var_a3 & 0xFF) * 0x4D0)))) + 0x3BE)) = 1; do { var_a3 += 1; } while (0); do { do { do { do { __repair_phase_temp_a0_3 = idx_copy * 4; } while (0); } while (0); } while (0); } while (0); } } while ((var_a3 & 0xFF) != (*((D_802458BD + 0x1000) + temp_a1))); var_s1 += 1; } while (0);
+              do
+              {
+                do
+                {
+                  do
+                  {
+                    do
+                    {
+                      do
+                      {
+                        __repair_phase_temp_a0_3 = idx_copy * 4;
+                      }
+                      while (0);
+                    }
+                    while (0);
+                  }
+                  while (0);
+                }
+                while (0);
+                do
+                {
+                  {
+                    temp_a1 = (__repair_phase_temp_a0_3 + idx_copy) * 4;
+                    *((s8 *) (((s8 *) (__repair_addr = (char *) ((((*((D_802468BD + 0x1) + temp_a1)) * 0x4D0) + D_8024C2E0) + ((var_a3 & 0xFF) * 0x4D0)))) + 0x3BE)) = 1;
+                    do
+                    {
+                      var_a3 += 1;
+                    }
+                    while (0);
+                    do
+                    {
+                      do
+                      {
+                        do
+                        {
+                          do
+                          {
+                            __repair_phase_temp_a0_3 = idx_copy * 4;
+                          }
+                          while (0);
+                        }
+                        while (0);
+                      }
+                      while (0);
+                    }
+                    while (0);
+                  }
+                }
+                while ((var_a3 & 0xFF) != (*((D_802458BD + 0x1000) + temp_a1)));
+                var_s1 += 1;
+              }
+              while (0);
             }
             while (0);
           }
@@ -183,21 +234,11 @@ void func_802341DC_code_8022EED0(s32 arg0)
           }
           while (0);
           idx_copy = temp_v0;
-          __repair_phase_temp_a0_3 = temp_v0 * 0x14;
+          var_v1 = ((temp_v0 * 4) + temp_v0) * 4; __repair_phase_temp_a0_3 = var_v1;
           __base_D_802468BD = D_802468BD;
           if ((*(__base_D_802468BD + __repair_phase_temp_a0_3)) != 0)
           {
-            loop_goto_1:
-            {
-              do { do { do { do { temp_a1_2 = ((idx_copy * 4) + idx_copy) * 4; } while (0); } while (0); } while (0); } while (0);
-              *((s8 *) (((s8 *) (inline_fn((D_802468BD + 0x1) + temp_a1_2) + inline_fn2(var_a3))) + 0x3BE)) = 0;
-              do
-              {
-                var_a3 += 1;
-              }
-              while (0);
-            }
-
+ do { loop_goto_1: { do { do { do { do { temp_a1_2 = ((idx_copy * 4) + idx_copy) * 4; } while (0); } while (0); } while (0); } while (0); *((s8 *) (((s8 *) (inline_fn((D_802468BD + 0x1) + temp_a1_2) + inline_fn2(var_a3))) + 0x3BE)) = 0; do { var_a3 += 1; } while (0); } } while (0);
             if ((var_a3 & 0xFF) != (*(D_802468BD + temp_a1_2)))
             {
               goto loop_goto_1;
@@ -212,4 +253,3 @@ void func_802341DC_code_8022EED0(s32 arg0)
   }
   while (0);
 }
-

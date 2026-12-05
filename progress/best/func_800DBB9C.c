@@ -26,7 +26,7 @@ void func_800DBB9C(s32 arg0, s32 arg1) {
 int __repair_constant;
 int saved_arg = arg0;
 
-int __repair_literal;
+
 
     u8 *__base_D_80117458;
     s32 __index_D_80117458;
@@ -43,14 +43,14 @@ int __repair_literal;
     u16 var_a2;
     s32 temp_v1;
     u8 *base;
-    s16 neg2;
+    s32 neg2;
     u8 dead;
 
     __base_D_80117458 = 0;
-__repair_literal = 8;
+__repair_constant = 8;
 
 
-    if (((temp_v1 = arg1 & 0xFF) < 0x32U) && (temp_v1_2 = ((u8) temp_v1) * __repair_literal, (((u8) *(D_8011ACC0 + temp_v1_2) < 5U) != 0)) && ((u32) ((u16) arg0) < 0x190U) && (var_a2 = *(u16 *)(D_8011ACC2 + temp_v1_2), var_v1 = var_a2 << 0x10, ((s16) var_a2 != -4)) && ((s16) var_a2 != -2)) {
+    if (((temp_v1 = arg1 & 0xFF) < 0x32U) && (temp_v1_2 = ((u8) temp_v1) * __repair_constant, (((u8) *(D_8011ACC0 + temp_v1_2) < 5U) != 0)) && ((u32) ((u16) arg0) < 0x190U) && (var_a2 = *(u16 *)(D_8011ACC2 + temp_v1_2), var_v1 = var_a2 << 0x10, ((s16) var_a2 != -4)) && ((s16) var_a2 != -2)) {
          dead = 0xFC;
          saved_arg = (s16)arg0;
          temp_a1 = (u8)arg1 * 8; 
@@ -80,7 +80,7 @@ loop_6:
                         if (temp_v1_5 == (s16) var_a2) {
                             do { temp_v0_2 = temp_v1_5 * 0x24;
                             *(s16 *)(D_8011ACC4 + temp_a1) = *(u16 *)(D_8011745C + temp_v0_2);
-                            *(s16 *)(D_8011745A + (*(s16 *)(D_8011745C + temp_v0_2) * 0x24)) = neg2;
+                            *(s16 *)(D_8011745A + (*(s16 *)(D_8011745C + temp_v0_2) * 0x24)) = -2;
                             do { var_v0_2 = var_a2 << 0x10; } while (0); } while (0);
                         } else {
                             temp_v0_2 = (s16) var_a2 * 0x24;
@@ -101,11 +101,7 @@ loop_6:
             }
             do { var_a2 = *(u16 *)(D_8011745A + ((s16) var_a2 * 0x24)); } while (0);
             do { var_v1 = var_a2 << 0x10; } while (0);
-            if ((s16) var_a2 == -2) {
-
-            } else {
-                goto loop_6;
-            }
+            if ((var_v1 >> 16) != neg2) goto loop_6;
         }
     }
 done:

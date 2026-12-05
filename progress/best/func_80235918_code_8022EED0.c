@@ -3,12 +3,12 @@ typedef struct { u8 code, len; } SeqPair;
 #define SEQ(k) (*(SeqPair **)(D_802477F4 + (k)*8))
 #define MODE(k) D_80257B20[(k)*60]
 #define ADD(c,l) do { rows[n].code=(c); rows[n].len=(l); ++n; } while(0)
-#define PREFIX() do { rows[0].code=9; rows[0].len=1; rows[1].code=0; rows[1].len=(u8)pos*2; n=2; } while(0)
+#define PREFIX() do { s32 doubled=(u8)pos*2; rows[0].code=9; rows[0].len=1; rows[1].code=0; rows[1].len=doubled; n=2; } while(0)
 #define FIND_END() do { for (;;) { u8 c=p->code; if (c==255) { --p; break; } p=p+1; } } while(0)
 #define WALK_BACK() do { if (p->code==10) --p; else { if(p->len>=left) { rows[n].code=p->code; rows[n].len=left; } else { rows[n].code=p->code; rows[n].len=p->len; --p; } left-=rows[n].len; ++n; } } while(left>0)
 #define REVERSE() do { s16 last=n-1; if(n) { i=0; do { s8 a=((volatile s8 *)&rows[i])[0], b=((volatile s8 *)&rows[i])[1]; rev[last-i].code=a; rev[last-i].len=b; } while(++i!=n); } i=0; if(n) { do { s8 a=((volatile s8 *)&rev[i])[0], b=((volatile s8 *)&rev[i])[1]; rows[i].code=a; rows[i].len=b; } while(++i!=n); } } while(0)
 void func_80235918_code_8022EED0(u8 id,s32 pos) {
- struct { SeqPair rows[20]; SeqPair rev[20]; u32 pad[2]; } buf;
+ struct { SeqPair rows[20]; SeqPair rev[20]; } buf;
  #define rows buf.rows
  #define rev buf.rev
  SeqPair *p;
@@ -20,7 +20,7 @@ void func_80235918_code_8022EED0(u8 id,s32 pos) {
   p=SEQ(MODE((u8)pos)); FIND_END(); left=(u8)pos*2; n=0;
   if((MODE((u8)pos)==1)&((u8)pos!=0)) special=1;
   if(((u8)(id-3)<2 | (id==5)) && (u8)pos) special=1;
-  if(special) PREFIX(); else if(left>0) WALK_BACK();
+  if(special) { s32 doubled=(u8)pos*2; rows[0].code=9; rows[0].len=1; rows[1].code=0; rows[1].len=doubled; n=2; } else if(left>0) WALK_BACK();
   if((u8)pos) ADD(9,1);
   REVERSE();
   if((MODE((u8)pos)==0x38)&((u8)pos!=0)) PREFIX();
@@ -37,13 +37,13 @@ void func_80235918_code_8022EED0(u8 id,s32 pos) {
    if((((id==1)|(id==6)) || id==7) && (u8)pos && p->code==9) ++p;
    if(p->code==255) break;
    if(p->code==10 && (u8)pos) { ++p; continue; }
-   { s8 a=((volatile s8 *)p)[0], b=((volatile s8 *)p)[1]; rows[n].code=a; rows[n].len=b; ++n; }
+   { rows[n]=*p; ++n; }
    ++p;
   }
   if ((id==0x38)&((u8)pos!=0)) rows[2].len+=(u8)pos*2;
   if ((id==0x3d)&((u8)pos!=0)) rows[1].len+=(u8)pos*2;
   --n; left=(u8)pos*2;
-  if((u8)pos) do { if(rows[n].len<2) --n; else --rows[n].len; } while(--left);
+  if((u8)pos) do { { SeqPair *row=rows+n; if (((volatile SeqPair *)row)->len<2) --n; else --((volatile SeqPair *)row)->len; } } while(--left);
   ++n;
   if((u8)pos) ADD(10,1);
   goto done;

@@ -142,8 +142,8 @@ s32 func_800F3998(void) {
     } else {
         sp37 = 1;
     }
-    var_s6 = 1;
     if (sp37 == 0) {
+        var_s6 = 1;
         ((volatile typeof(rect) *)&rect)->x = 0xA0;
         ((volatile typeof(rect) *)&rect)->y = 0x78;
         ((volatile typeof(rect) *)&rect)->w = 0x140;

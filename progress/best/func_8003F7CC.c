@@ -157,22 +157,12 @@ loop_16:
     spAC = -0xF4240;
     var_s2 = 0;
     var_s4 = 0;
-    late_zero = 0;
-    var_s1 = 0;
-    if (D_800AD208 > late_zero) {
-        do {
-            temp_s0 = (((((var_s1 * 4) + var_s1) * 8) - var_s1) * 0x10) + (u8 *)&D_802081A8;
-            if ((*(u8 *)((s8 *)temp_s0 + 0x12E)) == 0) {
-                temp_a1 = (*(s32 *)((s8 *)temp_s0 + 0xDC));
-                if (temp_a1 < var_s3) {
-                    var_s3 = temp_a1;
-                }
-                var_s1++;
-            } else {
-                var_s1++;
-                continue;
-            }
-        } while ((var_s1 < D_800AD208) & (late_zero + 1));
+    for (var_s1 = 0; (var_s1 < D_800AD208) & (var_s4 == 0); ++var_s1) {
+        temp_s0 = (u8 *)&D_802081A8 + var_s1 * 0x270;
+        if (((u8 *)temp_s0)[0x12E] == 0) {
+            temp_a1 = *(s32 *)((u8 *)temp_s0 + 0xDC);
+            if (temp_a1 < var_s3) var_s3 = temp_a1;
+        }
     }
     if (D_800AD208 > 0) {
         var_s1 = 0;

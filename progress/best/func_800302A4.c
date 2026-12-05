@@ -116,8 +116,8 @@ s16 func_800302A4(s16 arg0, s16 arg1, s32 arg2, s16 arg3, void *arg4_in) {
                 var_s1 = arg1;
                 break;
             }
-        var_v0_2 = var_s1 << 0x10;
-        if ((var_v0_2 >> 0x10) == -1) return -1;
+        temp_a0 = (s16)var_s1;
+        if (temp_a0 == -1) return -1;
         {
             var_a0 = D_800936D8;
             var_v0_2 = var_a0 << 0x10;

@@ -66,7 +66,7 @@ void func_802321FC_code_8022EED0(void) {
     modelScale = D_8022E388;
     modelFactor = D_8022E390;
     for (; (u16)i != 22; ++i) {
-        u16 index = i;
+        u32 index = i & 0xFFFF;
         off = index * 20;
         visible = func_8022FFB8_code_8022EED0(X(off), Y(off), Z(off));
         if (!(visible & 255) & !(func_8022FFB8_code_8022EED0(X(off), Y(off) + 40, Z(off)) & 255)) {
