@@ -14,6 +14,6 @@ void func_800D3764(void) {
     case 0xE: FILL(D_80220924); break;
     case 0x15: FILL(D_80220914); break;
     }
-    next = (v = D_800FFC8C + 1); D_800FFC8C = next;
+    do { next = (v = D_800FFC8C + 1); } while (0); D_800FFC8C = next;
     if (next >= 0x1D) D_800FFC8C = 0;
 }
