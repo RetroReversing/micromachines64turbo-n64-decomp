@@ -22,12 +22,12 @@ void func_800513E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
     s32 a2;
     s32 a3;
-    s32 s0;
-    s32 s1;
+    s16 s0;
+    s16 s1;
     s32 s2;
     s32 s3;
     short t1;
-    s32 t7_copy;
+    s16 t7_copy;
     s32 t6;
     s32 t0;
     s32 a1v;

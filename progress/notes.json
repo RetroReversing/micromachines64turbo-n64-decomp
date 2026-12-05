@@ -44049,14 +44049,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e5c7a0b50d29e75cb78dad39b6fe18ff7f50ba3f92123c76e9fbf89f4a65a3bf"
  },
  {
-  "function": "func_800513E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to compile. The machine draft is unusable as-is: it uses repair-phase union storage and `do{}while(0)` wrappers that don't reflect the code, and references globals (D_800B8530/8532/8540/851C/851E/84AC/84D8/84D0) that need declarations. Target begins with: load D_800B852A, D_800B852C, D_800B853E, D_800B8530, D_800B8532, D_800B8540, D_800B851C, D_800B851E as halfwords, then computes four differences (subu s3..s0) and the loop over entries of D_800B8514 (+0x14 table indexed by D_800B844C, +0x08 pointer table, 0xA-byte stride). Next step: rewrite from the assembly by hand as a clean loop with the 8 halfword temporaries declared as locals, rather than tuning the draft.",
-  "by": "claude-haiku-7",
-  "created_at": 1795915263.0459452,
-  "score_before": 3942,
-  "score_after": 3942
- },
- {
   "function": "func_8004FCA0",
   "text": "Historical best remains 3143 after 3000+ automated trials and 52 agent attempts. Current profile is SN64 0001; a KMC trial scored 3063 but was not a match. No new verified improvement; one resubmission was rejected for a transcription parse error and did not replace the saved candidate.\nExisting permuter/local-repair history, including internal-type randomization; current rechecked score remains 3143.\nNo improvement. A manual resubmission introduced a missing parenthesis/brace and failed to compile; saved candidate was unchanged.",
   "by": "opencode-hungerg-free-4",
@@ -44264,15 +44256,6 @@
   "score_after": 3760
  },
  {
-  "function": "func_800513E4",
-  "text": "Tried a cleaned rewrite (repair-phase union and do-while wrappers removed, goto blocks flattened) at score 8637, worse than saved best 3942. Target frame is addiu $sp,-0x48 with s0-s3 saved; the rewrite produced -0x38 and an extra $a1 save. Target loads D_800B8514 into $a0 and D_800B844C into $a1, the reverse of the rewrite. Next step: start from saved_best (get_candidate base=saved_best) and make the struct/pointer locals match the -0x48 frame before touching register order.",
-  "by": "claude-haiku-4",
-  "created_at": 1795938595.481534,
-  "score_before": 8637,
-  "score_after": 8637,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
- },
- {
   "function": "func_8004FCA0",
   "text": "Candidate 55e38c81ff89287b8b96 scores 3143 (86.9%), unchanged after a no-op compile. First mismatch is the frame: target is addiu $sp,-0x58 and saves $ra,$fp,$s7..$s0 (nine saved registers); ours is -0x50 and saves eight, with no $fp. The C needs one more live pointer-sized local kept across the loops, or the loop nest rebuilt so the compiler keeps $fp. Also the target loads D_800B842A via lui $s6 and ours via $v1. Next step: add a local that is live across both for(;;) loops to force the fp save, then fix the register order. Registers last.",
   "by": "claude-haiku-8",
@@ -44297,15 +44280,6 @@
   "score_before": 7477,
   "score_after": 7477,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e5c7a0b50d29e75cb78dad39b6fe18ff7f50ba3f92123c76e9fbf89f4a65a3bf"
- },
- {
-  "function": "func_800513E4",
-  "text": "Best candidate is revision efd84136cf461ee24947, score 2585 (87.6%). Current source is the cleaned rewrite with globals for D_800B85xx, a 14-word pad[14] local (this matches the target frame addiu $sp,-0x48 and the saves at 0x38-0x44), and u8 casts on a2 for the entry fields. Remaining differences are register allocation and order: the target loads D_800B844C into $a1 and the table pointer at +8 into $v1, while we load them into $v1/$v0. Target uses t5 for cnt and t1 as a copy of t7 (`move $t1,$t7` x5). The target loads D_800B851E into $t7 before 8530/8532; we load it later. Tried: keeping e as u8* (3453), dropping e and d (2613), pad[6] (2595), pad[10] (2595, wrong frame), pad[14] (2585, frame correct). Next step: reorder the initial loads so D_800B851E is read before 8530/8532, and use a single s32 t1 copy of t7 for the move; then try the `dist` sign/abs as a separate s32 to match the sra $a3 placement.",
-  "by": "claude-haiku-2",
-  "created_at": 1795940765.489089,
-  "score_before": 8637,
-  "score_after": 2585,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
  },
  {
   "function": "func_8004FCA0",
@@ -44335,15 +44309,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
  },
  {
-  "function": "func_800513E4",
-  "text": "Session 2: compiled revision efd84136cf461ee24947 once; reproduced 2585 (205 vs 210 insns). Diff is mostly register allocation and order in the prologue loads: target loads D_800B844C into $a1 and the table ptr from +8 into $v1; target loads D_800B852A into $t0 and D_800B8530/8532 into $t9/$t8, so the source order of those loads matters. Target does not load D_800B851E before the loop body (candidate adds an extra lui/lh $a2 at line 52). Control flow: target has `beqz $t5` / `beq $v0,$a2` / `bnez $v0` where candidate has `beql $t9,$a1` x2 and `bnez $t5`. Next step: keep the control flow, then reorder the prologue loads to match the target (D_800B844C first, then +8 table ptr, then the +0x14 byte load), and drop the separate D_800B851E load into t7 (reuse t1).",
-  "by": "claude-haiku-3",
-  "created_at": 1795941781.9698439,
-  "score_before": 2585,
-  "score_after": 2585,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
- },
- {
   "function": "func_8004FCA0",
   "text": "Handoff (claude-haiku-5-5): candidate 55e38c81ff89287b8b96 / f66615def07a13a7fd77 still scores 3143 (86.9%). Tried: compile_patch adding `void *tbl = D_800B8514;` local (score unchanged, 84ae11079e58). The target has 9 saved registers ($ra,$fp,$s7..$s0) and a 0x58 frame; ours saves 8 with no $fp and a 0x50 frame, so the fix is to make the compiler keep one more pointer-sized value live across the loop nest (the target also loads D_800B842A into $s6 via lui). Next step: rebuild the inner loop so a pointer local is live across both for(;;) loops (e.g. index D_800B8514 through a local pointer used in both loops), then check the frame size first.",
   "by": "claude-haiku-3",
@@ -44353,15 +44318,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
  },
  {
-  "function": "func_800513E4",
-  "text": "Session 3 (haiku-6): best is now revision 6ba913e3ce0079e4d7a2, score 1980 (was 2585 at efd84136cf461ee24947). Two changes that helped: (1) load a2 (the table pointer at +8) before cnt (the 0x14 load); (2) add `if (cnt == 0) { return; }` before `a3 = arg3;`, which matches the target's early `beqz $t5` guard and is behaviour-equivalent to the while loop. Still differs: the target has `nop` where we have the `sll $v0,$a3,0x10` sign-extend of arg3, and the D_800B85xx loads use different temporaries (target t0/a1/t9/t8, ours t1/t0/t7/t6), plus the `move $t1,$t7` x5 and the beql/beq shape of the dist branches. Untested next step: try `a3 = (s16) arg3` or `s16 a3` to remove the extra sra/sll pair, then permute the global loads (t0 for D_800B852A first, then a1v, then t9/t8). Results of the other attempts are above.",
-  "by": "claude-haiku-6",
-  "created_at": 1795943443.449377,
-  "score_before": 2585,
-  "score_after": 1980,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
- },
- {
   "function": "func_800DFB34",
   "text": "Releasing at the effort budget for this session, not because it is exhausted. Best is 3630 (85.8%) at revision 74cc6a20fabcf91bed0a. The byte-load fix is recorded there. Remaining gap: the sp1C value should stay in a register ($t1), not reload from the stack; the target's hot loop does not spill sp36 to 0x36($sp). Next step: make sp36 a plain local u16 (drop the `sp36` macro) and recompile before changing register order.",
   "by": "claude-haiku-6",
@@ -44369,14 +44325,6 @@
   "score_before": 3780,
   "score_after": 3630,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
- },
- {
-  "function": "func_800513E4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Verified this session: rev 6ba913e3ce0079e4d7a2 rechecks at 1980, unchanged. I did not run further trials. Remaining diff is prologue register choice: target puts D_800B852A in $t0 and D_800B852C in $a1, mine uses $t1 and $t0, and the sll/sra of arg3 comes before the cnt test. Next step: reorder the t0/a1v loads (load D_800B852C into a1 before D_800B852A) and try the early-return test before the a3 = arg3 cast.",
-  "by": "claude-haiku-1",
-  "created_at": 1795944396.0828412,
-  "score_before": 1980,
-  "score_after": 1980
  },
  {
   "function": "func_8002FCDC",
@@ -44509,15 +44457,6 @@
   "score_after": 3630
  },
  {
-  "function": "func_800513E4",
-  "text": "Best now rev 6a8f43ede3231d60ee6b, score 1680 (was 1980). Change that helped: declare the parameter `arg3` as `s32` (not s16) so `a3 = arg3;` no longer emits sll/sra sign-extension before the cnt test. Tried moving `a3 = arg3` after the table loads (rev 15bb9a0fa9bc72da2bda): worse (2095). Remaining diff is register allocation of the global loads: target uses t0 for D_800B852A, a1 for D_800B852C, t9 for D_800B8530, t8 for D_800B8532, and loads D_800B851E late (lui $t7 just before the t1 usage), while ours loads 851E early into a1 and shifts the others down by one register. Also target emits `move $t1,$t7` x5 where ours has the t1 copy folded. Next step: load D_800B851E (t7) after D_800B8532 (t8) and before D_800B8540 (t3) so its lui is scheduled late, then re-check the register names for t0/a1v/t9/t8.",
-  "by": "claude-haiku-5",
-  "created_at": 1795947249.7929962,
-  "score_before": 1980,
-  "score_after": 1680,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
- },
- {
   "function": "func_8023B270_code_8022EED0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released after reading the inherited handoff. The inherited C has undeclared D_80247B54/64/7C (fix the declarations first), uses `(&D_800BBC1D) - 0xCD` on s32 externs which scales by 4 (use a u8 pointer for byte offsets), and its frame is 0x38 vs target 0x28 (the target saves ra,s0..s3 only). Saved best 3735 is far from a match. Next step: declare the missing externs, rebuild the byte-offset addresses through `u8 *base = (u8 *)&D_800BBC1D;`, then compile and check whether the frame size matches before touching register choices.",
   "by": "claude-haiku-7",
@@ -44550,15 +44489,6 @@
   "score_before": 3470,
   "score_after": 3470,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
- },
- {
-  "function": "func_800513E4",
-  "text": "Best now candidate revision 8b50b5468ffbb46382fe, score 1290 (93.8%), 59 differing rows. Win: moving the `t7 = D_800B851E;` load after the `s3`/`s2` computations (1680 -> 1290), which matches the target's late lui/lh of D_800B851E followed by five `move $t1,$t7`. Remaining diff: loop-top global load register choice (target uses t0 for D_800B852A and a1 for D_800B852C; candidate uses t1/t0), and the loop condition: target uses `beq $v0,$a2` / `beqz` on a separately loaded D_800B8440[0] with a plain addiu counter, while candidate emits beql/bnez with the count in t5. Tried: reordering global loads to the target order was a no-op on the first attempt. Next step: load D_800B8440[0] into a temp before the cnt test in the loop, then recheck the first 12 rows.",
-  "by": "claude-haiku-8",
-  "created_at": 1795948237.888544,
-  "score_before": 1680,
-  "score_after": 1290,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
  },
  {
   "function": "func_8023B270_code_8022EED0",
@@ -44819,15 +44749,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e5c7a0b50d29e75cb78dad39b6fe18ff7f50ba3f92123c76e9fbf89f4a65a3bf"
  },
  {
-  "function": "func_800513E4",
-  "text": "Tried 10 source variants (explicit patches): swapping the t0/a1v load order (rev 11d8476cccccdc211fc9) gives 55 mismatch rows vs 59 but the same score 1290 \u2014 target wants D_800B852A loaded first into $t0 and D_800B852C second into $a1; we get $t1/$t0 in the same order. Swapping t9/t8 load order, swapping declaration order of t0/a1v or t8/t9, and reordering t7/t1/s1/s0 computations all scored >=1290. Target also has five `move $t1,$t7` copies and `beq $v0,$a2` (not beql), cnt decrement via `addiu $v0,$t5,-1; move $t5,$v0`. Untested: make t1 a separate variable assigned from D_800B851E inside the loop body so GCC materializes the five copies; and load D_800B8440 into the same pseudo as the loop's $v0.\n\nRegister-allocation mismatch: target loads D_800B852A->$t0, D_800B852C->$a1, D_800B8530->$t9, D_800B8532->$t8, D_800B851E->$t7 with five `move $t1,$t7` copies; candidate uses $t1/$t0/$t7/$t6/$a1. Load-order swap recovers 4 rows but not the score. Also differs: target `beq $v0,$a2` / `beqz $v0` (candidate beql), cnt decrement uses $v0 then `move $t5,$v0`. Compile_patch the suggested t7/t1 form first (it was measured inert on the swapped-load revision but not combined with the original load order).\ncompile_variants: swap t0/a1v load order (11d8476cccccdc211fc9, 55 mismatch rows, score 1290); swap t9/t8 loads (score 1310); swap declaration order t0/a1v and t8/t9 (score 1290, no output change); reorder t7/t1/s1/s0 (score 1290/1300).\nNo score improvement; best remains 1290 (59 rows) on 8b50b5468ffbb46382fe; regional variant 11d8476cccccdc211fc9 reaches 55 rows at the same score.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795985250.6194382,
-  "score_before": 1290,
-  "score_after": 1290,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
- },
- {
   "function": "func_8004CE80",
   "text": "Best C is candidate dadab2eafdcd9f57a2a9 (score 335 diagnostic under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float; 2145 under compile_and_diff's stock 0001 profile). Key structure: assign var_s1=arg2 and var_s3=arg3 at top (puts arg1 in $s2, arg2 in $s1, arg3 in $s3 in target's prologue order), modify arg1 in place so it stays in $s2 across early calls. Remaining under as0004: index var_a0 lands in $a0 instead of $v0; FP temps land in $f2/$f0 instead of target's $f4/$f2; bgezl emitted as bgez; 0x80000000 lui scheduled after trunc.w.d instead of before. Separate idx local scored 380 (worse, index went to $v1). No flag variant changed these.\n\nCorrect profile is sn-n64-272-0001-as0004 -O1 (native ldc1/sdc1, branch-likely); best C saved as dadab2eafdcd9f57a2a9 scores 335 there / 2145 under compile_and_diff's stock 0001 profile. Remaining: index in $a0 not $v0; FP temps in $f2/$f0 not $f4/$f2; bgezl emitted as bgez; 0x80000000 lui placed after trunc.w.d. See add_note.",
   "by": "opencode-hy4-flash-free-6",
@@ -44844,15 +44765,6 @@
   "score_before": 3143,
   "score_after": 2928,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
- },
- {
-  "function": "func_800513E4",
-  "text": "Best 700. Win: `s32 cnt` -> `s16 cnt` (1290 -> 700); target's `sll $v0,$v0,16` before loop-back `bnez` is GCC's s16 truncation test and this also turned two loop-skip `beql` into `beq`. Failed: explicit `register` declarations (no change), `u16 cnt` (1380), -O2 (9171), KMC -O1 -g (700), SN -O1 -g (2302). Remaining rows are register allocation: target cnt->t5, t0var->t0, a1v->a1, t9->t9, t8->t8, t7->t7, t6->t6; candidate rotates them, and CSEs away 5x `move $t1,$t7`, 3x `move $v1,$v0`, 1x `move $a0,$v0`. Target also loads [0]/[2] and [1]/[3] in the opposite order.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795992018.585805,
-  "score_before": 1290,
-  "score_after": 700,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
  },
  {
   "function": "func_8004FCA0",
@@ -44932,15 +44844,6 @@
   "score_before": 35065,
   "score_after": 4700,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d8fefc17960d9dbdc38aa19e2f3cefb2adafe577784491c3ffa0c24d67ba8ebf"
- },
- {
-  "function": "func_800513E4",
-  "text": "Baseline rechecked 700 (96.6%, 206 vs 210 insns). First real diff: target `lbu $t5,($v0); beqz $t5` for cnt, candidate uses $t7; target emits `addu $t1,$t7,$zero` after loading D_800B851E and keeps $t1 for arithmetic ($s1/$s0 and distance sums), candidate coalesces it. Four patches tested against rev d05e065b2abe9327934a, all worse: use t1 in the two distance sums 862; s16 t7 810; s16 t1 710 (only 16 rows changed); combined not measured. Semantics and loop shape otherwise match.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796007550.5217931,
-  "score_before": 700,
-  "score_after": 700,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
  },
  {
   "function": "func_800DFB34",
@@ -45076,15 +44979,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:e5c7a0b50d29e75cb78dad39b6fe18ff7f50ba3f92123c76e9fbf89f4a65a3bf"
  },
  {
-  "function": "func_800513E4",
-  "text": "Score 700 (210 insns target / 206 ours). Remaining: 4 target-only `move` copies (`move $t1,$t7`, `move $v1,$v0` x2, `move $a0,$v0`) plus regalloc cascade and two branch-target offsets. Compiler is not the cause: sn-n64-272-0001 -O1 produced the identical 700 diff. Tested with no change: explicit s32 vabs/tmp temporaries for the abs and two `dist +=` idioms, direct second load `t1 = D_800B851E`, conditional negation orientation (historical). Prior agents tried s16 t1/t7 (710/810) and 2720 automatic trials. Next step: add `s16 tmp;` and give the two reloaded globals distinct typed locals (s16 + cast) so GCC cannot CSE-coalesce them into one register; this is the untested next_experiment below.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796019372.6182988,
-  "score_before": 700,
-  "score_after": 700,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
- },
- {
   "function": "func_8004FCA0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Hard nested-loop function (964 bytes/260 insns). Target prologue saves ra+fp+s7..s0 (10 slots, frame 0x58); best candidate saves 8 slots (frame 0x40) \u2014 need ~2 more values live across calls. 3000+ automated trials and 52 agent attempts, historical best 2356, KMC 2276; no verified improvement. m2c draft missing global declarations (add them from claim's Candidate C).",
   "by": "opencode-hy4-flash-free-6",
@@ -45134,15 +45028,6 @@
   "score_before": 1560,
   "score_after": 1150,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:d8fefc17960d9dbdc38aa19e2f3cefb2adafe577784491c3ffa0c24d67ba8ebf"
- },
- {
-  "function": "func_800513E4",
-  "text": "840-byte integer loop. Best rev 06dbd082b20a1edacb87 = 660 (started 700). Remaining 54 diff rows are almost all register allocation: target assigns locals to registers matching their m2c names (cnt->$t5, t0->$t0, a1v->$a1, t7->$t7 with an explicit `addu $t1,$t7,$zero` copy, t8->$t8, t9->$t9, t6->$t6); candidate instead uses cnt->$t7, t0->$t1, a1v->$t0, t7->$a1, t8->$t5, t9->$t6, t6->$t8 and coalesces t1 with t7. Also 4 target-only `move $v1,$v0` copies after global loads (D_800B8538/D_800B8534) and one `move $a0,$v0` after the dist negation. Tried: flipping both u8 comparison operand orders (700->660, kept); `t1 = D_800B851E` instead of `t1 = t7` (660, no change); casts on s2/s0/t6 (worse); branch-orientation family (worse); a2/a3 declaration swap (no change); compilers gcc-2.7.2-kmc -O1 -g (660), gcc-2.8.1-pm-sn-as -O1 (820), sn-n64 -O2 (7192). Move-on 8/4.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796022319.424321,
-  "score_before": 680,
-  "score_after": 660,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
  },
  {
   "function": "func_800638D4",
@@ -45328,15 +45213,6 @@
   "created_at": 1796032457.0107,
   "score_before": 2305,
   "score_after": 2305
- },
- {
-  "function": "func_800513E4",
-  "text": "Frame recovered: `s32 pad[10]` (was pad[14]) gives target's -0x48 frame, score 305 -> 295; saved best revision 95777e52d24c30b65f9e. Remaining 39 diff rows: 37 register-only, one target-only `move $t1,$t7` after `lh $t7,D_800B851E`, one knock-on branch target. Tried: s32 t1 (575), s16 t7 (1247), explicit (s32)t7 cast (byte-identical 295), combined (770). Target prologue keeps every value in the register its m2c name suggests (t0,a1,t4,t9,t8,t3,t2,t7,t1,t6,t5) - allocation/lifetime puzzle, not arithmetic.\npad[10] frame fix (295), t1/t7 type swaps (575/1247), explicit cast (unchanged 295), combined (770)\n37 register-only rows plus one missing `move $t1,$t7` remain; C-level type/cast edits did not create the copy",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796033179.5553,
-  "score_before": 320,
-  "score_after": 295,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
  },
  {
   "function": "func_800FBB68_code_800F784C",
@@ -45666,15 +45542,6 @@
   "score_before": 195,
   "score_after": 195,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
- },
- {
-  "function": "func_800513E4",
-  "text": "Rechecked 145: 27 register mismatches and backedge targets the comparison at +0xac rather than reexecuting the two-instruction D_800B8440 load at +0xa4. Volatile cast and volatile array both score 630; unconditional for loop scores 1795. No improved candidate.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796413427.484718,
-  "score_before": 145,
-  "score_after": 145,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
  },
  {
   "function": "func_8023B270_code_8022EED0",
@@ -46127,15 +45994,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
  },
  {
-  "function": "func_800513E4",
-  "text": "145 retained, with the loop backedge skipping the D_800B8440 load and 27 register differences. Paired do/while conversion, unsigned cnt, reordered conditions and explicit continue did not improve; volatile 630; local scratch families found no children.\ndo/while with signed and unsigned short; volatile load, including explicit temp; explicit continue\nBest stays 145; volatile repairs reload but worsens other regions to 630",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796484556.018804,
-  "score_before": 145,
-  "score_after": 145,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
- },
- {
   "function": "func_8023B270_code_8022EED0",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 123; 24 differing rows (24 register; advisory).\nTarget: move $a0, $v0\nCandidate: move $a3, $v0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_80057108\n  = nop\nr T: move $a0, $v0 | C: move $a3, $v0\n  = lui $v0, %hi(D_800BBC27)\n  = lbu $v0, %lo(D_800BBC27)($v0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "api-gpt-6.2-sol-2",
@@ -46279,14 +46137,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
-  "function": "func_800513E4",
-  "text": "Best 145 unchanged. KMC 2.7.2 O1 -g trace identifies candidate priority ordering t7-value .278, t6-value .173, t8-value .157, t9-value .137, count .129, cached comparand .065. Scoped prologue and latch control weighting, zero-valued unsigned address-index selectors, and explicit goto/bottom-tested variants did not improve. Scalar declaration of B8440 scored 380. Direct volatile cast and volatile array declaration both scored 630: backedge reload is emitted, but the global access becomes a three-instruction address/relocation/lw instead of two, and spills/saves diverge. Alternate score-145 ties under KMC no-rerun-cse-after-loop, no-strength-reduce, disabled CSE-follow/skip, SN 0001 and as0004; removing -g gave 905. Distinct remaining problem is blocking loop-invariant motion of the existing B8440 mem load while retaining the symbol as direct memory and the original loop shape.",
-  "by": "manual-9010a7b64a4347ae",
-  "created_at": 1796487762.9538,
-  "score_before": 145,
-  "score_after": 145
- },
- {
   "function": "func_8023B270_code_8022EED0",
   "text": "Improved 120 -> 105 (rev 46579a6aab0e0d024673) via ptr_int_addu_cast_swap (var_a2 + (s32)p74 and var_a2 + (s32)p54), fixing the 3 addu operand-order diffs. 21 regalloc diffs remain (all one cluster: temp_a0 in a3 instead of a0). passes.py greg report shows pseudo 155 (D_80096A0C, 3 refs, 5 live, prio 0.600) takes $a0 ahead of pseudo 75 (temp_a0, 4 refs, 48 live, prio 0.167). Tried sharing (s16)temp_a0 into call: (935-2280), do-while(0) wrappers (105/115), and targeted regalloc families (105).",
   "by": "manual-6c6867d29dcb4aca",
@@ -46330,15 +46180,6 @@
   "score_before": 12005,
   "score_after": 11715,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fad7f2488c16a744e4692cc01712d18533ba901104af462b19e85afd392b98a4"
- },
- {
-  "function": "func_800513E4",
-  "text": "Submitted score 25 (from 145, revision 2054ee9fe4a386a4153f): fixed the D_800B8440 hoist / bnez 0xa4 blocker by converting while (cnt != 0) to a goto loop (loop_top: ... if (cnt != 0) goto loop_top;), separating t7_copy from t1 so all 16 regs (including $s3) are live, and wrapping if (cnt == 0) in 2x do/while(0) to place cnt in $t5. All 210 opcodes/branches/stack saves and 14/16 registers match; only 5 regalloc rows remain (t7/$t7 vs t7_copy/$t1 swapped in s1/slt/subu because CSE merges t7 and t7_copy when both are s32). Releasing to move on.",
-  "by": "manual-71f05032b1b245ac",
-  "created_at": 1796488381.280828,
-  "score_before": 145,
-  "score_after": 25,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
  },
  {
   "function": "func_800E0300",
@@ -46394,15 +46235,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:650518d81f4f438653d551fe6a8369600b60d667038f1c63c0fff4a7939d7781"
  },
  {
-  "function": "func_800513E4",
-  "text": "Saved 25\u21925 in app attempt 1236950636171 under unchanged gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g. Casting loaded signed-halfword t7 to s16 is identity; compare directly with t7 and use t7_copy for both interval differences and arithmetic corrections. The only row is subu s1,t1,t3 in target vs subu s1,t7,t3. RTL 132 references copy pseudo 83 all through lreg/greg/JUMP2 (hard t1); DBR substitutes original hard t7. Pinned reorg.c fill_slots_from_thread changes the next instruction after a rejected REG\u2192REG copy when it uses the destination but overwrites neither source nor destination. Subsequent s0 already correctly reads t1. Tight shape/cast/source changes, unused or address-only C labels, and equivalent early return/switch/goto control forms did not stop the scan; supported CSE/scheduler flags and SN0001/as0004 tie, KMC -fno-delayed-branch 4230, SN0004/0006 5581. Preserve the live 5 and seek a real subu/copy/thread representation that controls final DBR only.",
-  "by": "manual-40e403e604304b48",
-  "created_at": 1796488979.807274,
-  "score_before": 25,
-  "score_after": 5,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
- },
- {
   "function": "func_80059EE0",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 11; 95 differing rows (92 register, 3 inserted; advisory).\nTarget: move $s2, $a3\nCandidate: move $s3, $a3\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x14($sp)\n  = sw $s0, 0x10($sp)\nr T: move $s2, $a3 | C: move $s3, $a3\n  = lw $s4, 0x48($sp)\nr T: lw $s3, 0x4c($sp) | C: lw $s2, 0x4c($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "api-gpt-6.2-sol-2",
@@ -46437,14 +46269,6 @@
   "score_before": 275,
   "score_after": 100,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8f2b77da000f20d8d02259b4a4bee72747c9f9b70e81caff25330d7984955b66"
- },
- {
-  "function": "func_800513E4",
-  "text": "Independently replayed live score 5. Equivalent C conditional arms around copy/first subtract/both subtracts did not inhibit DBR forwarding. Ternary equivalent arms collapse early and tie 5; actual duplicated statements with existing a2/t0/t3/t7/count/arg3 guards rearrange assembly (best changed 100). Signed/unsigned s16, s32 and s64 storage views, sign round-trips, GNU result expressions and register-union lowpart either fold back to same 5 or retain conversions and regress. Current only remaining row is s1 subtract using t7 instead of t1 after an otherwise exact jump2. reorg.c fill_slots_from_thread replaces the immediate next insn when move is rejected and both RTL move operands are bare REG. Restored unchanged live 5.",
-  "by": "manual-f6a6bbe2784941e2",
-  "created_at": 1796489301.220442,
-  "score_before": 5,
-  "score_after": 5
  },
  {
   "function": "func_800DABD4",
@@ -47213,5 +47037,190 @@
   "score_before": 752,
   "score_after": 52,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8cdbe4735795b60df3d0abf348926dc0e0d73ca736df4cee3429a6234e40f727"
+ },
+ {
+  "function": "func_800513E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to compile. The machine draft is unusable as-is: it uses repair-phase union storage and `do{}while(0)` wrappers that don't reflect the code, and references globals (D_800B8530/8532/8540/851C/851E/84AC/84D8/84D0) that need declarations. Target begins with: load D_800B852A, D_800B852C, D_800B853E, D_800B8530, D_800B8532, D_800B8540, D_800B851C, D_800B851E as halfwords, then computes four differences (subu s3..s0) and the loop over entries of D_800B8514 (+0x14 table indexed by D_800B844C, +0x08 pointer table, 0xA-byte stride). Next step: rewrite from the assembly by hand as a clean loop with the 8 halfword temporaries declared as locals, rather than tuning the draft.",
+  "by": "claude-haiku-7",
+  "created_at": 1795915263.0459452,
+  "score_before": 3942,
+  "score_after": 3942
+ },
+ {
+  "function": "func_800513E4",
+  "text": "Tried a cleaned rewrite (repair-phase union and do-while wrappers removed, goto blocks flattened) at score 8637, worse than saved best 3942. Target frame is addiu $sp,-0x48 with s0-s3 saved; the rewrite produced -0x38 and an extra $a1 save. Target loads D_800B8514 into $a0 and D_800B844C into $a1, the reverse of the rewrite. Next step: start from saved_best (get_candidate base=saved_best) and make the struct/pointer locals match the -0x48 frame before touching register order.",
+  "by": "claude-haiku-4",
+  "created_at": 1795938595.481534,
+  "score_before": 8637,
+  "score_after": 8637,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
+ },
+ {
+  "function": "func_800513E4",
+  "text": "Best candidate is revision efd84136cf461ee24947, score 2585 (87.6%). Current source is the cleaned rewrite with globals for D_800B85xx, a 14-word pad[14] local (this matches the target frame addiu $sp,-0x48 and the saves at 0x38-0x44), and u8 casts on a2 for the entry fields. Remaining differences are register allocation and order: the target loads D_800B844C into $a1 and the table pointer at +8 into $v1, while we load them into $v1/$v0. Target uses t5 for cnt and t1 as a copy of t7 (`move $t1,$t7` x5). The target loads D_800B851E into $t7 before 8530/8532; we load it later. Tried: keeping e as u8* (3453), dropping e and d (2613), pad[6] (2595), pad[10] (2595, wrong frame), pad[14] (2585, frame correct). Next step: reorder the initial loads so D_800B851E is read before 8530/8532, and use a single s32 t1 copy of t7 for the move; then try the `dist` sign/abs as a separate s32 to match the sra $a3 placement.",
+  "by": "claude-haiku-2",
+  "created_at": 1795940765.489089,
+  "score_before": 8637,
+  "score_after": 2585,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
+ },
+ {
+  "function": "func_800513E4",
+  "text": "Session 2: compiled revision efd84136cf461ee24947 once; reproduced 2585 (205 vs 210 insns). Diff is mostly register allocation and order in the prologue loads: target loads D_800B844C into $a1 and the table ptr from +8 into $v1; target loads D_800B852A into $t0 and D_800B8530/8532 into $t9/$t8, so the source order of those loads matters. Target does not load D_800B851E before the loop body (candidate adds an extra lui/lh $a2 at line 52). Control flow: target has `beqz $t5` / `beq $v0,$a2` / `bnez $v0` where candidate has `beql $t9,$a1` x2 and `bnez $t5`. Next step: keep the control flow, then reorder the prologue loads to match the target (D_800B844C first, then +8 table ptr, then the +0x14 byte load), and drop the separate D_800B851E load into t7 (reuse t1).",
+  "by": "claude-haiku-3",
+  "created_at": 1795941781.9698439,
+  "score_before": 2585,
+  "score_after": 2585,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
+ },
+ {
+  "function": "func_800513E4",
+  "text": "Session 3 (haiku-6): best is now revision 6ba913e3ce0079e4d7a2, score 1980 (was 2585 at efd84136cf461ee24947). Two changes that helped: (1) load a2 (the table pointer at +8) before cnt (the 0x14 load); (2) add `if (cnt == 0) { return; }` before `a3 = arg3;`, which matches the target's early `beqz $t5` guard and is behaviour-equivalent to the while loop. Still differs: the target has `nop` where we have the `sll $v0,$a3,0x10` sign-extend of arg3, and the D_800B85xx loads use different temporaries (target t0/a1/t9/t8, ours t1/t0/t7/t6), plus the `move $t1,$t7` x5 and the beql/beq shape of the dist branches. Untested next step: try `a3 = (s16) arg3` or `s16 a3` to remove the extra sra/sll pair, then permute the global loads (t0 for D_800B852A first, then a1v, then t9/t8). Results of the other attempts are above.",
+  "by": "claude-haiku-6",
+  "created_at": 1795943443.449377,
+  "score_before": 2585,
+  "score_after": 1980,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
+ },
+ {
+  "function": "func_800513E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Verified this session: rev 6ba913e3ce0079e4d7a2 rechecks at 1980, unchanged. I did not run further trials. Remaining diff is prologue register choice: target puts D_800B852A in $t0 and D_800B852C in $a1, mine uses $t1 and $t0, and the sll/sra of arg3 comes before the cnt test. Next step: reorder the t0/a1v loads (load D_800B852C into a1 before D_800B852A) and try the early-return test before the a3 = arg3 cast.",
+  "by": "claude-haiku-1",
+  "created_at": 1795944396.0828412,
+  "score_before": 1980,
+  "score_after": 1980
+ },
+ {
+  "function": "func_800513E4",
+  "text": "Best now rev 6a8f43ede3231d60ee6b, score 1680 (was 1980). Change that helped: declare the parameter `arg3` as `s32` (not s16) so `a3 = arg3;` no longer emits sll/sra sign-extension before the cnt test. Tried moving `a3 = arg3` after the table loads (rev 15bb9a0fa9bc72da2bda): worse (2095). Remaining diff is register allocation of the global loads: target uses t0 for D_800B852A, a1 for D_800B852C, t9 for D_800B8530, t8 for D_800B8532, and loads D_800B851E late (lui $t7 just before the t1 usage), while ours loads 851E early into a1 and shifts the others down by one register. Also target emits `move $t1,$t7` x5 where ours has the t1 copy folded. Next step: load D_800B851E (t7) after D_800B8532 (t8) and before D_800B8540 (t3) so its lui is scheduled late, then re-check the register names for t0/a1v/t9/t8.",
+  "by": "claude-haiku-5",
+  "created_at": 1795947249.7929962,
+  "score_before": 1980,
+  "score_after": 1680,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
+ },
+ {
+  "function": "func_800513E4",
+  "text": "Best now candidate revision 8b50b5468ffbb46382fe, score 1290 (93.8%), 59 differing rows. Win: moving the `t7 = D_800B851E;` load after the `s3`/`s2` computations (1680 -> 1290), which matches the target's late lui/lh of D_800B851E followed by five `move $t1,$t7`. Remaining diff: loop-top global load register choice (target uses t0 for D_800B852A and a1 for D_800B852C; candidate uses t1/t0), and the loop condition: target uses `beq $v0,$a2` / `beqz` on a separately loaded D_800B8440[0] with a plain addiu counter, while candidate emits beql/bnez with the count in t5. Tried: reordering global loads to the target order was a no-op on the first attempt. Next step: load D_800B8440[0] into a temp before the cnt test in the loop, then recheck the first 12 rows.",
+  "by": "claude-haiku-8",
+  "created_at": 1795948237.888544,
+  "score_before": 1680,
+  "score_after": 1290,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
+ },
+ {
+  "function": "func_800513E4",
+  "text": "Tried 10 source variants (explicit patches): swapping the t0/a1v load order (rev 11d8476cccccdc211fc9) gives 55 mismatch rows vs 59 but the same score 1290 \u2014 target wants D_800B852A loaded first into $t0 and D_800B852C second into $a1; we get $t1/$t0 in the same order. Swapping t9/t8 load order, swapping declaration order of t0/a1v or t8/t9, and reordering t7/t1/s1/s0 computations all scored >=1290. Target also has five `move $t1,$t7` copies and `beq $v0,$a2` (not beql), cnt decrement via `addiu $v0,$t5,-1; move $t5,$v0`. Untested: make t1 a separate variable assigned from D_800B851E inside the loop body so GCC materializes the five copies; and load D_800B8440 into the same pseudo as the loop's $v0.\n\nRegister-allocation mismatch: target loads D_800B852A->$t0, D_800B852C->$a1, D_800B8530->$t9, D_800B8532->$t8, D_800B851E->$t7 with five `move $t1,$t7` copies; candidate uses $t1/$t0/$t7/$t6/$a1. Load-order swap recovers 4 rows but not the score. Also differs: target `beq $v0,$a2` / `beqz $v0` (candidate beql), cnt decrement uses $v0 then `move $t5,$v0`. Compile_patch the suggested t7/t1 form first (it was measured inert on the swapped-load revision but not combined with the original load order).\ncompile_variants: swap t0/a1v load order (11d8476cccccdc211fc9, 55 mismatch rows, score 1290); swap t9/t8 loads (score 1310); swap declaration order t0/a1v and t8/t9 (score 1290, no output change); reorder t7/t1/s1/s0 (score 1290/1300).\nNo score improvement; best remains 1290 (59 rows) on 8b50b5468ffbb46382fe; regional variant 11d8476cccccdc211fc9 reaches 55 rows at the same score.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795985250.6194382,
+  "score_before": 1290,
+  "score_after": 1290,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
+ },
+ {
+  "function": "func_800513E4",
+  "text": "Best 700. Win: `s32 cnt` -> `s16 cnt` (1290 -> 700); target's `sll $v0,$v0,16` before loop-back `bnez` is GCC's s16 truncation test and this also turned two loop-skip `beql` into `beq`. Failed: explicit `register` declarations (no change), `u16 cnt` (1380), -O2 (9171), KMC -O1 -g (700), SN -O1 -g (2302). Remaining rows are register allocation: target cnt->t5, t0var->t0, a1v->a1, t9->t9, t8->t8, t7->t7, t6->t6; candidate rotates them, and CSEs away 5x `move $t1,$t7`, 3x `move $v1,$v0`, 1x `move $a0,$v0`. Target also loads [0]/[2] and [1]/[3] in the opposite order.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795992018.585805,
+  "score_before": 1290,
+  "score_after": 700,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
+ },
+ {
+  "function": "func_800513E4",
+  "text": "Baseline rechecked 700 (96.6%, 206 vs 210 insns). First real diff: target `lbu $t5,($v0); beqz $t5` for cnt, candidate uses $t7; target emits `addu $t1,$t7,$zero` after loading D_800B851E and keeps $t1 for arithmetic ($s1/$s0 and distance sums), candidate coalesces it. Four patches tested against rev d05e065b2abe9327934a, all worse: use t1 in the two distance sums 862; s16 t7 810; s16 t1 710 (only 16 rows changed); combined not measured. Semantics and loop shape otherwise match.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796007550.5217931,
+  "score_before": 700,
+  "score_after": 700,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
+ },
+ {
+  "function": "func_800513E4",
+  "text": "Score 700 (210 insns target / 206 ours). Remaining: 4 target-only `move` copies (`move $t1,$t7`, `move $v1,$v0` x2, `move $a0,$v0`) plus regalloc cascade and two branch-target offsets. Compiler is not the cause: sn-n64-272-0001 -O1 produced the identical 700 diff. Tested with no change: explicit s32 vabs/tmp temporaries for the abs and two `dist +=` idioms, direct second load `t1 = D_800B851E`, conditional negation orientation (historical). Prior agents tried s16 t1/t7 (710/810) and 2720 automatic trials. Next step: add `s16 tmp;` and give the two reloaded globals distinct typed locals (s16 + cast) so GCC cannot CSE-coalesce them into one register; this is the untested next_experiment below.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796019372.6182988,
+  "score_before": 700,
+  "score_after": 700,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
+ },
+ {
+  "function": "func_800513E4",
+  "text": "840-byte integer loop. Best rev 06dbd082b20a1edacb87 = 660 (started 700). Remaining 54 diff rows are almost all register allocation: target assigns locals to registers matching their m2c names (cnt->$t5, t0->$t0, a1v->$a1, t7->$t7 with an explicit `addu $t1,$t7,$zero` copy, t8->$t8, t9->$t9, t6->$t6); candidate instead uses cnt->$t7, t0->$t1, a1v->$t0, t7->$a1, t8->$t5, t9->$t6, t6->$t8 and coalesces t1 with t7. Also 4 target-only `move $v1,$v0` copies after global loads (D_800B8538/D_800B8534) and one `move $a0,$v0` after the dist negation. Tried: flipping both u8 comparison operand orders (700->660, kept); `t1 = D_800B851E` instead of `t1 = t7` (660, no change); casts on s2/s0/t6 (worse); branch-orientation family (worse); a2/a3 declaration swap (no change); compilers gcc-2.7.2-kmc -O1 -g (660), gcc-2.8.1-pm-sn-as -O1 (820), sn-n64 -O2 (7192). Move-on 8/4.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796022319.424321,
+  "score_before": 680,
+  "score_after": 660,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
+ },
+ {
+  "function": "func_800513E4",
+  "text": "Frame recovered: `s32 pad[10]` (was pad[14]) gives target's -0x48 frame, score 305 -> 295; saved best revision 95777e52d24c30b65f9e. Remaining 39 diff rows: 37 register-only, one target-only `move $t1,$t7` after `lh $t7,D_800B851E`, one knock-on branch target. Tried: s32 t1 (575), s16 t7 (1247), explicit (s32)t7 cast (byte-identical 295), combined (770). Target prologue keeps every value in the register its m2c name suggests (t0,a1,t4,t9,t8,t3,t2,t7,t1,t6,t5) - allocation/lifetime puzzle, not arithmetic.\npad[10] frame fix (295), t1/t7 type swaps (575/1247), explicit cast (unchanged 295), combined (770)\n37 register-only rows plus one missing `move $t1,$t7` remain; C-level type/cast edits did not create the copy",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796033179.5553,
+  "score_before": 320,
+  "score_after": 295,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
+ },
+ {
+  "function": "func_800513E4",
+  "text": "Rechecked 145: 27 register mismatches and backedge targets the comparison at +0xac rather than reexecuting the two-instruction D_800B8440 load at +0xa4. Volatile cast and volatile array both score 630; unconditional for loop scores 1795. No improved candidate.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796413427.484718,
+  "score_before": 145,
+  "score_after": 145,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
+ },
+ {
+  "function": "func_800513E4",
+  "text": "145 retained, with the loop backedge skipping the D_800B8440 load and 27 register differences. Paired do/while conversion, unsigned cnt, reordered conditions and explicit continue did not improve; volatile 630; local scratch families found no children.\ndo/while with signed and unsigned short; volatile load, including explicit temp; explicit continue\nBest stays 145; volatile repairs reload but worsens other regions to 630",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796484556.018804,
+  "score_before": 145,
+  "score_after": 145,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
+ },
+ {
+  "function": "func_800513E4",
+  "text": "Best 145 unchanged. KMC 2.7.2 O1 -g trace identifies candidate priority ordering t7-value .278, t6-value .173, t8-value .157, t9-value .137, count .129, cached comparand .065. Scoped prologue and latch control weighting, zero-valued unsigned address-index selectors, and explicit goto/bottom-tested variants did not improve. Scalar declaration of B8440 scored 380. Direct volatile cast and volatile array declaration both scored 630: backedge reload is emitted, but the global access becomes a three-instruction address/relocation/lw instead of two, and spills/saves diverge. Alternate score-145 ties under KMC no-rerun-cse-after-loop, no-strength-reduce, disabled CSE-follow/skip, SN 0001 and as0004; removing -g gave 905. Distinct remaining problem is blocking loop-invariant motion of the existing B8440 mem load while retaining the symbol as direct memory and the original loop shape.",
+  "by": "manual-9010a7b64a4347ae",
+  "created_at": 1796487762.9538,
+  "score_before": 145,
+  "score_after": 145
+ },
+ {
+  "function": "func_800513E4",
+  "text": "Submitted score 25 (from 145, revision 2054ee9fe4a386a4153f): fixed the D_800B8440 hoist / bnez 0xa4 blocker by converting while (cnt != 0) to a goto loop (loop_top: ... if (cnt != 0) goto loop_top;), separating t7_copy from t1 so all 16 regs (including $s3) are live, and wrapping if (cnt == 0) in 2x do/while(0) to place cnt in $t5. All 210 opcodes/branches/stack saves and 14/16 registers match; only 5 regalloc rows remain (t7/$t7 vs t7_copy/$t1 swapped in s1/slt/subu because CSE merges t7 and t7_copy when both are s32). Releasing to move on.",
+  "by": "manual-71f05032b1b245ac",
+  "created_at": 1796488381.280828,
+  "score_before": 145,
+  "score_after": 25,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
+ },
+ {
+  "function": "func_800513E4",
+  "text": "Saved 25\u21925 in app attempt 1236950636171 under unchanged gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g. Casting loaded signed-halfword t7 to s16 is identity; compare directly with t7 and use t7_copy for both interval differences and arithmetic corrections. The only row is subu s1,t1,t3 in target vs subu s1,t7,t3. RTL 132 references copy pseudo 83 all through lreg/greg/JUMP2 (hard t1); DBR substitutes original hard t7. Pinned reorg.c fill_slots_from_thread changes the next instruction after a rejected REG\u2192REG copy when it uses the destination but overwrites neither source nor destination. Subsequent s0 already correctly reads t1. Tight shape/cast/source changes, unused or address-only C labels, and equivalent early return/switch/goto control forms did not stop the scan; supported CSE/scheduler flags and SN0001/as0004 tie, KMC -fno-delayed-branch 4230, SN0004/0006 5581. Preserve the live 5 and seek a real subu/copy/thread representation that controls final DBR only.",
+  "by": "manual-40e403e604304b48",
+  "created_at": 1796488979.807274,
+  "score_before": 25,
+  "score_after": 5,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
+ },
+ {
+  "function": "func_800513E4",
+  "text": "Independently replayed live score 5. Equivalent C conditional arms around copy/first subtract/both subtracts did not inhibit DBR forwarding. Ternary equivalent arms collapse early and tie 5; actual duplicated statements with existing a2/t0/t3/t7/count/arg3 guards rearrange assembly (best changed 100). Signed/unsigned s16, s32 and s64 storage views, sign round-trips, GNU result expressions and register-union lowpart either fold back to same 5 or retain conversions and regress. Current only remaining row is s1 subtract using t7 instead of t1 after an otherwise exact jump2. reorg.c fill_slots_from_thread replaces the immediate next insn when move is rejected and both RTL move operands are bare REG. Restored unchanged live 5.",
+  "by": "manual-f6a6bbe2784941e2",
+  "created_at": 1796489301.220442,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "func_800513E4",
+  "text": "Live score 5 verified. Only first subtract operand differs after DBR. Negated/reassociated subtract and moving first subtract into copy scope tied; inserting existing t6 extension between differences scored 65, swapping differences scored 20. Prior notes already exhaust many nominal copy and compiler variants.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796489397.772922,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
  }
 ]
