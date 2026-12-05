@@ -92,7 +92,10 @@ u8 func_80222D60_code_80222D60(void)
   var_s1 = 0;
   sp1F = func_800E6A94();
   temp_s7 = ((-(D_80125592 != 0)) & (~0x27)) | 0xFFD0;
-  sp2C = (temp_s5 - 0xA) << 0x10;
+  {
+    s32 t = temp_s5 - 0xA;
+    sp2C = t << 0x10;
+  }
   temp_s5_2 = temp_s5 - 8;
   do
   {
@@ -111,7 +114,7 @@ u8 func_80222D60_code_80222D60(void)
       {
         temp_s0_2 = (var_s1 << 5) + ((u8 *)&D_800BBB90);
         func_800577C0(temp_s0_2, 0x80, 0x80, 0x80, 0, 0x1000);
-        func_800578C4(temp_s0_2, (s16) (sp2C >> 0x10), 0);
+        ((s32 (*)(s32 *, s32, s32)) func_800578C4)(temp_s0_2, sp2C >> 0x10, 0);
         func_80057B60(func_800E8B6C(var_s1), temp_s0_2, 1);
         var_s2 = 0;
       }

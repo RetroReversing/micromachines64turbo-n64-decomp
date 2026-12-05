@@ -8572,15 +8572,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
  },
  {
-  "function": "func_80222D60_code_80222D60",
-  "text": "Not matched. Cleaned rewrite (for-loops instead of do{}while(0)/goto) scored 5647; saved best 2370. The first-differing region is the start of the function: target computes the sp24 pointer and calls in a different order, and the stack slots (sp1F/sp2C/sp24) are placed differently. Next step: restore saved_best, keep its structure, and fix the stack-slot layout before touching the inner switch.",
-  "by": "claude-haiku-6",
-  "created_at": 1795916240.537498,
-  "score_before": 5647,
-  "score_after": 5647,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ec42cea213d3cac05268b93fd849b0c48a7766a2330b7003a8c7acded24718d9"
- },
- {
   "function": "func_8023F988_code_8022EED0",
   "text": "Not attempted in earnest. The claimed candidate (rev 2ed2a5fa49ee51c98a6a) does not compile: it has undeclared symbols and a machine-draft type mess. My quick probe was a stub that emits 6 of 309 target instructions (score 30715), so it tells you nothing about the real body. Target is 0x38-byte frame, 309 insns, with many D_80096A0C-relative struct field accesses at offsets 0x84, 0xA8, 0x2928, 0x2A00..0x2A34 and a 0x2B-iteration loop over 4 record fields (0x164, 0x210, 0xB8, 0xC). Next step: redraft from the assembly with a struct for the D_80096A0C record (stride 0x40 for the loop index, 0x510 for the outer block), then fix the loop and branch structure before tuning expressions.",
   "by": "claude-haiku-7",
@@ -20381,15 +20372,6 @@
   "score_after": 6355
  },
  {
-  "function": "func_80222D60_code_80222D60",
-  "text": "Not matched after 2 compiles this claim (best 2715 in my rewrite; saved best 2370 is the better start, restore with get_candidate(base=\"saved_best\")). Finding: the target's `move $s5,$v0` / `move $fp,$v0` right after `jal func_80057108` means func_80057108 should be prototyped as returning s32 (not s16); ours emits `sll 16 / sra 16` from the s16 return. Fix that prototype and the temp_fp/temp_s5 types first. Then the `&D_800BBE30 - 0x38` and `&D_800BBE31 - 0x39 / - 0x2C1` address pattern: target keeps these as addiu from saved $s0/$s1 bases, ours rebuilds them via lui/addiu of D_80096A0C. Next step: change the func_80057108 prototype to s32 and recompile from saved_best.",
-  "by": "claude-haiku-8",
-  "created_at": 1795944465.0618298,
-  "score_before": 2370,
-  "score_after": 2370,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ec42cea213d3cac05268b93fd849b0c48a7766a2330b7003a8c7acded24718d9"
- },
- {
   "function": "func_8023F988_code_8022EED0",
   "text": "Not matched. Saved best 4361 (revision 2ed2a5fa49ee51c98a6a) does not compile as written: undeclared D_800BD07F, D_8025A7F0 and D_80247DC8 need extern declarations, and the variable types are a machine-draft mess (temp_a0_3..6 used before assignment). A stub compile (revision 57c73ebf6f2e9f4b0b80) scored 30910 and tells you nothing. Target is 309 instructions with a 0x38 frame, many D_80096A0C-relative accesses at offsets 0x84, 0xA8, 0x2928, 0x2A00..0x2A34, and calls to func_80059360 and func_800E5300. Next step: declare the globals, then rewrite from get_assembly as structured C, starting with the first sprintf/func_80059360 block, before tuning registers.",
   "by": "claude-haiku-2",
@@ -22064,15 +22046,6 @@
   "score_after": 6355
  },
  {
-  "function": "func_80222D60_code_80222D60",
-  "text": "Still unmatched after the s32 func_80057108 prototype test (score 3095 on that revision; the saved best 2370 is historical). The remaining first mismatch is the function start (sp24 computation and call order, sp2C/sp24 stack slots). Next step: restructure the opening from the saved-best base, not the s32 revision.",
-  "by": "claude-haiku-7",
-  "created_at": 1795948061.312474,
-  "score_before": 2370,
-  "score_after": 2370,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ec42cea213d3cac05268b93fd849b0c48a7766a2330b7003a8c7acded24718d9"
- },
- {
   "function": "func_80225DB4_code_80222D60",
   "text": "Not matched. Best is still the saved 7984 candidate (rev f8fb1e998df0c7b96e9e). I tried one change: `f32 temp_fs0` to `f64 temp_fs0`, which scored 8587 (worse, rev 1023633e8a03ff20f0c1), so discard it. Blockers: (1) the table symbol D_80228440_code_80222D60 is not a known symbol, so the linker diagnostic blocks any real comparison; it needs a rename or an address from the target's relocations before permutations are meaningful. (2) The target frame is 0x50 with an sdc1 $f20 spill at 0x48, while the candidate uses 0x48 with swc1 spills, so the float local types need rechecking against the target's double constant usage. Next step: rename_symbol the table address (from the target relocation), then recompile the saved 7984 candidate before changing any float locals.",
   "by": "claude-haiku-5",
@@ -22641,15 +22614,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bb90f5fd22fcd9d24a234108351ebc03ec9310a36925c9d3183bf3d3325a9be3"
  },
  {
-  "function": "func_80222D60_code_80222D60",
-  "text": "Session haiku-1: restored saved best (2370, rev 9a89e26be089). Tried a clean scratch rewrite (dropped the do/while(0) scaffolding and the switch, if/else-if for the temp_v1 test, s32 temp_fp/temp_s5 with s32 func_80057108 return): scored 9762, far worse, because the target has a 0x58-byte frame with s0-s7/fp/ra saves and the rewrite lost the switch and the first loop's shape. Not a useful direction. Next step: keep the saved-best source and check the frame: target `addiu $sp,-0x58` implies more live locals across the calls than our -0x40. Confirm which locals stay live across the func_800E8BDC/func_800F5480 loop before editing the types.",
-  "by": "claude-haiku-1",
-  "created_at": 1795949077.7205708,
-  "score_before": 2370,
-  "score_after": 2370,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ec42cea213d3cac05268b93fd849b0c48a7766a2330b7003a8c7acded24718d9"
- },
- {
   "function": "func_8002C12C",
   "text": "Under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, four source variants all score 25 (5 regalloc rows; target's first pipe-sync block is lw $v0,($a0); addiu $v1,$v0,8; sw $v1,($a0); sw $a2,($v0); sw $zero,4($v0), ours uses v1 for the loaded pointer). Tried: saved C; `g=*base; *base=g+1;`; `Gfx *n=g+1; *base=n;` with n declared after g and before g. Under the function's own profile (gcc-2.8.1-pm-sn-as) try_local_repairs families (macro_statement_scope, store_run_move, local_read_fence, signedness, declaration_order) all scored 2005 or worse (2065, 2130). Next step: pivot the first block so the post-increment is computed from a temp declared as the pointer load, or try compiler_experiments on -O1 scheduling flags for the sn-n64 profile.",
   "by": "claude-haiku-2",
@@ -23106,15 +23070,6 @@
   "score_before": 470,
   "score_after": 205,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:40586ba3004391756823c64234450d325826f541ae4a48b8c75deb9b39d3ff76"
- },
- {
-  "function": "func_80222D60_code_80222D60",
-  "text": "Session haiku-8 (final): this claim cannot get closer in this session. The candidate at rev 873b3720ca0f scores 2715, worse than the saved best 2370, and the claim's own budget is exhausted (2/4 without improvement). The first mismatch is at the function start: the target has `move $s5,$v0` after the first `jal func_80057108`, but the candidate emits `sll`/`sra` for the `temp_s5` sign-extension and loads `%hi(D_80096A0C)` late. Next step, untested: restore saved_best (rev 9a89e26be089) and drop the `s16 temp_v0`/`temp_s5` integer-width tricks so the first call result sits in `$s5` directly.",
-  "by": "claude-haiku-4",
-  "created_at": 1795950645.553401,
-  "score_before": 2370,
-  "score_after": 2370,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ec42cea213d3cac05268b93fd849b0c48a7766a2330b7003a8c7acded24718d9"
  },
  {
   "function": "func_80237CB0_code_8022EED0",
@@ -24231,15 +24186,6 @@
   "created_at": 1795959024.822484,
   "score_before": 1435,
   "score_after": 1435
- },
- {
-  "function": "func_80222D60_code_80222D60",
-  "text": "Baseline 2370 rechecked. First diff: target move $s5,$v0 (no sign-ext) vs candidate sll/sra; tried s16 temp_s5=2910, s32 func_80057108 return=3095, both=3785. Restored saved_best. Other diffs: D_80096A0C loaded once early by target; target keeps &D_800BBE30 as base with addiu -0x38, candidate uses D_800BBDF8.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795959154.099405,
-  "score_before": 2370,
-  "score_after": 2370,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ec42cea213d3cac05268b93fd849b0c48a7766a2330b7003a8c7acded24718d9"
  },
  {
   "function": "func_8002FCDC",
@@ -31453,15 +31399,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ee8f3a7745bd36e4e9b7a86ba932fc333452c58c676533c96b755d56dad806b9"
  },
  {
-  "function": "func_80222D60_code_80222D60",
-  "text": "Improved 1960 -> 935 (96.6%). Key wins: (1) declare D_800BBE31 as `extern u8` (not s32) so `(&D_800BBE31)-0x39/-0x2C1` emit byte offsets; (2) move `var_a0 = var_s1 << 5;` inside the first loop so `sll $a0,$s1,5` is scheduled inside; (3) use a pointer local `ptrBBE30 = &D_800BBE30` and express the -0x38 as `ptrBBE30 - 0x38` at both call sites (keeps symbol D_800BBE30 as canonical base instead of D_800BBDF8); (4) replace the manual if/goto chain on `*((u8*)D_80096A0C + 0x70)` with `switch (temp_v1) { case 0: s4=2; case 1: case 2: s4=1; }` \u2014 GCC's balanced switch lowering exactly matches the target's beq/slti/beql tree. A struct-typed `BB_E30` version (current rev) produces identical assembly to the simpler `u8*` pointer version (rev 9a4722e23a0441a0a0f0). Remaining ~21 diff rows are register allocation/instruction order only: `addu $v0,$v0,$a0`+`sw $v0,0x24($sp)` (ours uses a0); D_800BBE30 base in $s0 with `addiu $a0,$s0,-0x38` at use (ours precomputes -0x38 into s0); `addiu $s5,$s5,-8` after the `sw 0x2c($sp)`; `lui $t0` vs `$v0` for D_800BBC70; `move $s2,$zero` later. Tried and failed: if-chain restructurings (2760/2265), switch with shared case 1/2 body (2700), case order 1,2,0 (1335), operand-order swap in sp24 sum (no change), local repairs branch_orientation (worse or equal).\nu8 vs struct-typed pointer for D_800BBE30; switch orderings; branch_orientation local repairs; source-level operand swap in `((byte)*0x510)+0xA8 + temp3`\nBest 935 remains; all listed variants were equal or worse. Struct and u8-pointer forms emit identical assembly.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796005280.191288,
-  "score_before": 1960,
-  "score_after": 935,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ec42cea213d3cac05268b93fd849b0c48a7766a2330b7003a8c7acded24718d9"
- },
- {
   "function": "func_8023F988_code_8022EED0",
   "text": "Best 4361 (revision 2ed2a5fa49ee51c98a6a), 120 mismatch rows: 61 register, 16 stack, 28 deleted. Target frame -0x38/ra@0x30 vs candidate -0x40/ra@0x38. Tried this session: raw m2c draft scored 11762 (far worse); removing six unused locals changed nothing (score 4361, zero diff rows changed). Target's four strided comparisons use an s8 sign-extension chain; candidate uses s32 <<0x18 locals inside do-while(0) wrappers. 7 earlier agents and ~5871 trials never improved. Next step: rebuild the four-comparison loop with a single s8 var_v0 chain and identify the spilled local costing the extra 8-byte frame; see get_assembly(focus=\"mismatch\") and last_diff.",
   "by": "opencode-hy4-flash-free-4",
@@ -33264,15 +33201,6 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "func_80222D60_code_80222D60",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 33; 14 differing rows (2 opcode, 9 register, 2 reordered, 1 inserted; advisory).\nTarget: addu $v0, $v0, $a0\nCandidate: addu $v0, $a0, $v0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sll $v0, $v0, 4\n  = addiu $v0, $v0, 0xa8\nr T: addu $v0, $v0, $a0 | C: addu $v0, $a0, $v0\n  = sw $v0, 0x24($sp)\n  = sll $s0, $fp, 0x10\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest verified score 605 (rev 4bb4a38376fd59b214e0, saved_best). Key wins over the 935 handoff baseline: (1) hoist `temp3 = D_80096A0C;` immediately before the final func_80057B60 call so D_80096A0C is loaded before D_80096B10 there; (2) use a SEPARATE `void *base_top = D_80096A0C;` for the top sp24 expression so top base lands in $a0 and final base in $v1 (reusing one temp for both put top base in $a1); (3) move `var_s2 = 0;` to AFTER the three calls in the else branch. Tried and worse: direct `&D_800BBE30 - 0x38` (1040), `temp_v1 = D_800BBE30` before ptrBBE30 call (970), `base_final` separate temp at final (650), reversed final operand order (875), swapping +/- operand order (neutral), various D_800BBC70 pointer forms (neutral). Remaining 14 diff rows: operand-order addu at target rows 33/257/264; D_800BBE30 block rows 68-80 (target keeps base &D_800BBE30 in $s0 and emits addiu $a0/$a1,$s0,-0x38 at each call; ours precomputes offset into $s0 and keeps base in $v0); `addiu $s5,$s5,-8` scheduled one instruction early; D_800BBC70 base in $v0 vs $t0. Next step: declare D_800BBE30 as `extern u8 D_800BBE30[0x100]` and express the two uses as `D_800BBE30[0]` and `&D_800BBE30[-0x38]`, which may keep the base pointer in $s0; also try compiler_experiments with sn-n64-272-0004/0006 for the three addu operand-order rows.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796014412.68082,
-  "score_before": 935,
-  "score_after": 605,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:ec42cea213d3cac05268b93fd849b0c48a7766a2330b7003a8c7acded24718d9"
  },
  {
   "function": "func_800EB6E0",
@@ -35996,15 +35924,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:f31a5704a7d62e8438402f113449cf426a78808a70cab75b78f329a921a93431"
  },
  {
-  "function": "func_80222D60_code_80222D60",
-  "text": "Best 605, purely regalloc/operand order: first diff at target insn 34 (`addu $v0,$v0,$a0` vs ours `addu $v0,$a0,$v0` from `... + base_top`); target keeps `&D_800BBE30` in $s0 with `addiu $a0/$a1,$s0,-0x38` at both call sites, ours materializes the -0x38 pointer into $s0 and uses `move`. Later diffs: BBC70 base in $t0 vs $v0, and two operand-order swaps. Full diff is 19 rows, no semantic opcode differences. 10k+ automated trials by 6 agents never beat 605. Tried this session: 3 branch-orientation local repairs (all worse), no find_similar twin.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796027737.9118469,
-  "score_before": 605,
-  "score_after": 605,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:ec42cea213d3cac05268b93fd849b0c48a7766a2330b7003a8c7acded24718d9"
- },
- {
   "function": "func_8022438C_code_80222D60",
   "text": "85-attempt monster; saved best 3975 at caf19a0fbe99a2dc1ced. Diff is regalloc plus p[-5]/q address materialization and case3 beq/bne inversion. Start from saved_best.\nswapped masked/func-result roles; dropped redundant t copy\nscores 4140 and 4045, both worse than 3975",
   "by": "opencode-hy4-flash-free-7",
@@ -37711,15 +37630,6 @@
   "score_before": 9690,
   "score_after": 9690,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:f31a5704a7d62e8438402f113449cf426a78808a70cab75b78f329a921a93431"
- },
- {
-  "function": "func_80222D60_code_80222D60",
-  "text": "Restored saved_best 600 (282 insns, 14 rows differ). Target materializes one register s0=&D_800BBE30 just before func_80225034 (lui/addiu, lbu a1,(s0), addiu a0,s0,-0x38, later addiu a1,s0,-0x38); ours builds two addresses. Also inst 35 operand order: target addu v0,v0,a0, ours addu v0,a0,v0. Tried: ptr assignment before call 605; address-only pointer 1040; early assignment 955; temp3 reorder 600 unchanged. Function-wide ptrBBE30 is intentionally unassigned in best; do not fix casually.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796037044.5281868,
-  "score_before": 600,
-  "score_after": 600,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:ec42cea213d3cac05268b93fd849b0c48a7766a2330b7003a8c7acded24718d9"
  },
  {
   "function": "func_8022F5CC_code_8022EED0",
@@ -39653,15 +39563,6 @@
   "created_at": 1796050632.531758,
   "score_before": 280,
   "score_after": 280
- },
- {
-  "function": "func_80222D60_code_80222D60",
-  "text": "Best 600 held by 6 agents over ~3200 trials; ~14 diff rows remain. Target keeps one $s0=&D_800BBE30 base; ours builds two addresses. Also operand order addu v0,v0,a0 at row 35. Saved best restored (ba638f621b44049a542a).",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796050648.59861,
-  "score_before": 600,
-  "score_after": 600,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ec42cea213d3cac05268b93fd849b0c48a7766a2330b7003a8c7acded24718d9"
  },
  {
   "function": "func_800EC3C4",
@@ -42220,15 +42121,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
  },
  {
-  "function": "func_80222D60_code_80222D60",
-  "text": "Low progress after 36 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 112; 3 differing rows (1 register, 2 reordered; advisory).\nTarget: \nCandidate: addiu $s5, $s5, -8\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = ori $s7, $v0, 0xffd0\n  = addiu $v0, $s5, -0xa\no T:  | C: addiu $s5, $s5, -8\n  = sll $v0, $v0, 0x10\n  = sw $v0, 0x2c($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796417533.673218,
-  "score_before": 595,
-  "score_after": 65,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:302b39f4059ac9a903250b413b680952eea7dd8cae1ac65af4cddd9734388959"
- },
- {
   "function": "func_80064668",
   "text": "Copying the low-byte count to var_a1 instead of the full input scores 2205 versus verified best 1940, but agrees with the target's explicit andi before the entry branch. The source should use an unsigned byte for D_800BD390, as the table lookup is lbu. Main non-register differences include separately emitted E400/000E constants and the loop-entry counter/dataflow.",
   "by": "api-gpt-6.2-sol-2",
@@ -43021,15 +42913,6 @@
   "score_before": 230,
   "score_after": 230,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ee78bfd2966df0e548ed1fab14055a8b5018ac2d432c7615fb3d3246a513f42c"
- },
- {
-  "function": "func_80222D60_code_80222D60",
-  "text": "Improved 65\u219260 by doing final address addition in u32; only scheduling of addiu s5,s5,-8 remains (must come after sp2C shift/store). Statement permutations, nonvolatile signedness, volatile spill, as0004 and -fno-schedule-insns did not fix it. Current candidate calls func_80057108 through an incompatible return cast at the second site; replacing just that call loses match (360), so any eventual winner should recheck the s16 return ABI. D_80096A0C mode switch also has no default; preserve observed modes while verifying contract.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796425499.137897,
-  "score_before": 65,
-  "score_after": 60,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:302b39f4059ac9a903250b413b680952eea7dd8cae1ac65af4cddd9734388959"
  },
  {
   "function": "func_8022650C_code_80222D60",
@@ -45830,5 +45713,122 @@
   "score_before": 634,
   "score_after": 625,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:9d8ae980f7e2beefbc7b78171baf2b0f6732a969bb69b65a1833a9a4ef8946c4"
+ },
+ {
+  "function": "func_80222D60_code_80222D60",
+  "text": "Not matched. Cleaned rewrite (for-loops instead of do{}while(0)/goto) scored 5647; saved best 2370. The first-differing region is the start of the function: target computes the sp24 pointer and calls in a different order, and the stack slots (sp1F/sp2C/sp24) are placed differently. Next step: restore saved_best, keep its structure, and fix the stack-slot layout before touching the inner switch.",
+  "by": "claude-haiku-6",
+  "created_at": 1795916240.537498,
+  "score_before": 5647,
+  "score_after": 5647,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ec42cea213d3cac05268b93fd849b0c48a7766a2330b7003a8c7acded24718d9"
+ },
+ {
+  "function": "func_80222D60_code_80222D60",
+  "text": "Not matched after 2 compiles this claim (best 2715 in my rewrite; saved best 2370 is the better start, restore with get_candidate(base=\"saved_best\")). Finding: the target's `move $s5,$v0` / `move $fp,$v0` right after `jal func_80057108` means func_80057108 should be prototyped as returning s32 (not s16); ours emits `sll 16 / sra 16` from the s16 return. Fix that prototype and the temp_fp/temp_s5 types first. Then the `&D_800BBE30 - 0x38` and `&D_800BBE31 - 0x39 / - 0x2C1` address pattern: target keeps these as addiu from saved $s0/$s1 bases, ours rebuilds them via lui/addiu of D_80096A0C. Next step: change the func_80057108 prototype to s32 and recompile from saved_best.",
+  "by": "claude-haiku-8",
+  "created_at": 1795944465.0618298,
+  "score_before": 2370,
+  "score_after": 2370,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ec42cea213d3cac05268b93fd849b0c48a7766a2330b7003a8c7acded24718d9"
+ },
+ {
+  "function": "func_80222D60_code_80222D60",
+  "text": "Still unmatched after the s32 func_80057108 prototype test (score 3095 on that revision; the saved best 2370 is historical). The remaining first mismatch is the function start (sp24 computation and call order, sp2C/sp24 stack slots). Next step: restructure the opening from the saved-best base, not the s32 revision.",
+  "by": "claude-haiku-7",
+  "created_at": 1795948061.312474,
+  "score_before": 2370,
+  "score_after": 2370,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ec42cea213d3cac05268b93fd849b0c48a7766a2330b7003a8c7acded24718d9"
+ },
+ {
+  "function": "func_80222D60_code_80222D60",
+  "text": "Session haiku-1: restored saved best (2370, rev 9a89e26be089). Tried a clean scratch rewrite (dropped the do/while(0) scaffolding and the switch, if/else-if for the temp_v1 test, s32 temp_fp/temp_s5 with s32 func_80057108 return): scored 9762, far worse, because the target has a 0x58-byte frame with s0-s7/fp/ra saves and the rewrite lost the switch and the first loop's shape. Not a useful direction. Next step: keep the saved-best source and check the frame: target `addiu $sp,-0x58` implies more live locals across the calls than our -0x40. Confirm which locals stay live across the func_800E8BDC/func_800F5480 loop before editing the types.",
+  "by": "claude-haiku-1",
+  "created_at": 1795949077.7205708,
+  "score_before": 2370,
+  "score_after": 2370,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ec42cea213d3cac05268b93fd849b0c48a7766a2330b7003a8c7acded24718d9"
+ },
+ {
+  "function": "func_80222D60_code_80222D60",
+  "text": "Session haiku-8 (final): this claim cannot get closer in this session. The candidate at rev 873b3720ca0f scores 2715, worse than the saved best 2370, and the claim's own budget is exhausted (2/4 without improvement). The first mismatch is at the function start: the target has `move $s5,$v0` after the first `jal func_80057108`, but the candidate emits `sll`/`sra` for the `temp_s5` sign-extension and loads `%hi(D_80096A0C)` late. Next step, untested: restore saved_best (rev 9a89e26be089) and drop the `s16 temp_v0`/`temp_s5` integer-width tricks so the first call result sits in `$s5` directly.",
+  "by": "claude-haiku-4",
+  "created_at": 1795950645.553401,
+  "score_before": 2370,
+  "score_after": 2370,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ec42cea213d3cac05268b93fd849b0c48a7766a2330b7003a8c7acded24718d9"
+ },
+ {
+  "function": "func_80222D60_code_80222D60",
+  "text": "Baseline 2370 rechecked. First diff: target move $s5,$v0 (no sign-ext) vs candidate sll/sra; tried s16 temp_s5=2910, s32 func_80057108 return=3095, both=3785. Restored saved_best. Other diffs: D_80096A0C loaded once early by target; target keeps &D_800BBE30 as base with addiu -0x38, candidate uses D_800BBDF8.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795959154.099405,
+  "score_before": 2370,
+  "score_after": 2370,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ec42cea213d3cac05268b93fd849b0c48a7766a2330b7003a8c7acded24718d9"
+ },
+ {
+  "function": "func_80222D60_code_80222D60",
+  "text": "Improved 1960 -> 935 (96.6%). Key wins: (1) declare D_800BBE31 as `extern u8` (not s32) so `(&D_800BBE31)-0x39/-0x2C1` emit byte offsets; (2) move `var_a0 = var_s1 << 5;` inside the first loop so `sll $a0,$s1,5` is scheduled inside; (3) use a pointer local `ptrBBE30 = &D_800BBE30` and express the -0x38 as `ptrBBE30 - 0x38` at both call sites (keeps symbol D_800BBE30 as canonical base instead of D_800BBDF8); (4) replace the manual if/goto chain on `*((u8*)D_80096A0C + 0x70)` with `switch (temp_v1) { case 0: s4=2; case 1: case 2: s4=1; }` \u2014 GCC's balanced switch lowering exactly matches the target's beq/slti/beql tree. A struct-typed `BB_E30` version (current rev) produces identical assembly to the simpler `u8*` pointer version (rev 9a4722e23a0441a0a0f0). Remaining ~21 diff rows are register allocation/instruction order only: `addu $v0,$v0,$a0`+`sw $v0,0x24($sp)` (ours uses a0); D_800BBE30 base in $s0 with `addiu $a0,$s0,-0x38` at use (ours precomputes -0x38 into s0); `addiu $s5,$s5,-8` after the `sw 0x2c($sp)`; `lui $t0` vs `$v0` for D_800BBC70; `move $s2,$zero` later. Tried and failed: if-chain restructurings (2760/2265), switch with shared case 1/2 body (2700), case order 1,2,0 (1335), operand-order swap in sp24 sum (no change), local repairs branch_orientation (worse or equal).\nu8 vs struct-typed pointer for D_800BBE30; switch orderings; branch_orientation local repairs; source-level operand swap in `((byte)*0x510)+0xA8 + temp3`\nBest 935 remains; all listed variants were equal or worse. Struct and u8-pointer forms emit identical assembly.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796005280.191288,
+  "score_before": 1960,
+  "score_after": 935,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ec42cea213d3cac05268b93fd849b0c48a7766a2330b7003a8c7acded24718d9"
+ },
+ {
+  "function": "func_80222D60_code_80222D60",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 33; 14 differing rows (2 opcode, 9 register, 2 reordered, 1 inserted; advisory).\nTarget: addu $v0, $v0, $a0\nCandidate: addu $v0, $a0, $v0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sll $v0, $v0, 4\n  = addiu $v0, $v0, 0xa8\nr T: addu $v0, $v0, $a0 | C: addu $v0, $a0, $v0\n  = sw $v0, 0x24($sp)\n  = sll $s0, $fp, 0x10\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest verified score 605 (rev 4bb4a38376fd59b214e0, saved_best). Key wins over the 935 handoff baseline: (1) hoist `temp3 = D_80096A0C;` immediately before the final func_80057B60 call so D_80096A0C is loaded before D_80096B10 there; (2) use a SEPARATE `void *base_top = D_80096A0C;` for the top sp24 expression so top base lands in $a0 and final base in $v1 (reusing one temp for both put top base in $a1); (3) move `var_s2 = 0;` to AFTER the three calls in the else branch. Tried and worse: direct `&D_800BBE30 - 0x38` (1040), `temp_v1 = D_800BBE30` before ptrBBE30 call (970), `base_final` separate temp at final (650), reversed final operand order (875), swapping +/- operand order (neutral), various D_800BBC70 pointer forms (neutral). Remaining 14 diff rows: operand-order addu at target rows 33/257/264; D_800BBE30 block rows 68-80 (target keeps base &D_800BBE30 in $s0 and emits addiu $a0/$a1,$s0,-0x38 at each call; ours precomputes offset into $s0 and keeps base in $v0); `addiu $s5,$s5,-8` scheduled one instruction early; D_800BBC70 base in $v0 vs $t0. Next step: declare D_800BBE30 as `extern u8 D_800BBE30[0x100]` and express the two uses as `D_800BBE30[0]` and `&D_800BBE30[-0x38]`, which may keep the base pointer in $s0; also try compiler_experiments with sn-n64-272-0004/0006 for the three addu operand-order rows.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796014412.68082,
+  "score_before": 935,
+  "score_after": 605,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:ec42cea213d3cac05268b93fd849b0c48a7766a2330b7003a8c7acded24718d9"
+ },
+ {
+  "function": "func_80222D60_code_80222D60",
+  "text": "Best 605, purely regalloc/operand order: first diff at target insn 34 (`addu $v0,$v0,$a0` vs ours `addu $v0,$a0,$v0` from `... + base_top`); target keeps `&D_800BBE30` in $s0 with `addiu $a0/$a1,$s0,-0x38` at both call sites, ours materializes the -0x38 pointer into $s0 and uses `move`. Later diffs: BBC70 base in $t0 vs $v0, and two operand-order swaps. Full diff is 19 rows, no semantic opcode differences. 10k+ automated trials by 6 agents never beat 605. Tried this session: 3 branch-orientation local repairs (all worse), no find_similar twin.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796027737.9118469,
+  "score_before": 605,
+  "score_after": 605,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:ec42cea213d3cac05268b93fd849b0c48a7766a2330b7003a8c7acded24718d9"
+ },
+ {
+  "function": "func_80222D60_code_80222D60",
+  "text": "Restored saved_best 600 (282 insns, 14 rows differ). Target materializes one register s0=&D_800BBE30 just before func_80225034 (lui/addiu, lbu a1,(s0), addiu a0,s0,-0x38, later addiu a1,s0,-0x38); ours builds two addresses. Also inst 35 operand order: target addu v0,v0,a0, ours addu v0,a0,v0. Tried: ptr assignment before call 605; address-only pointer 1040; early assignment 955; temp3 reorder 600 unchanged. Function-wide ptrBBE30 is intentionally unassigned in best; do not fix casually.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796037044.5281868,
+  "score_before": 600,
+  "score_after": 600,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:ec42cea213d3cac05268b93fd849b0c48a7766a2330b7003a8c7acded24718d9"
+ },
+ {
+  "function": "func_80222D60_code_80222D60",
+  "text": "Best 600 held by 6 agents over ~3200 trials; ~14 diff rows remain. Target keeps one $s0=&D_800BBE30 base; ours builds two addresses. Also operand order addu v0,v0,a0 at row 35. Saved best restored (ba638f621b44049a542a).",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796050648.59861,
+  "score_before": 600,
+  "score_after": 600,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ec42cea213d3cac05268b93fd849b0c48a7766a2330b7003a8c7acded24718d9"
+ },
+ {
+  "function": "func_80222D60_code_80222D60",
+  "text": "Low progress after 36 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 112; 3 differing rows (1 register, 2 reordered; advisory).\nTarget: \nCandidate: addiu $s5, $s5, -8\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = ori $s7, $v0, 0xffd0\n  = addiu $v0, $s5, -0xa\no T:  | C: addiu $s5, $s5, -8\n  = sll $v0, $v0, 0x10\n  = sw $v0, 0x2c($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796417533.673218,
+  "score_before": 595,
+  "score_after": 65,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:302b39f4059ac9a903250b413b680952eea7dd8cae1ac65af4cddd9734388959"
+ },
+ {
+  "function": "func_80222D60_code_80222D60",
+  "text": "Improved 65\u219260 by doing final address addition in u32; only scheduling of addiu s5,s5,-8 remains (must come after sp2C shift/store). Statement permutations, nonvolatile signedness, volatile spill, as0004 and -fno-schedule-insns did not fix it. Current candidate calls func_80057108 through an incompatible return cast at the second site; replacing just that call loses match (360), so any eventual winner should recheck the s16 return ABI. D_80096A0C mode switch also has no default; preserve observed modes while verifying contract.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796425499.137897,
+  "score_before": 65,
+  "score_after": 60,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:302b39f4059ac9a903250b413b680952eea7dd8cae1ac65af4cddd9734388959"
  }
 ]
