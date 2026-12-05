@@ -25,13 +25,8 @@ void func_800D7800(u8 *arg0)
   {
     *((u16 *) (arg0 + 0x56)) = *((u16 *) (arg0 + 0x54));
   }
-  tmpA = __repair_inline(*(u16 *)(arg0 + 0x56) + 1);
-  var_a1 = tmpA;
-  tmpA = (s16)tmpA;
-  if (*(u16 *)(arg0 + 0x58) < tmpA)
-  {
-    var_a1 = *((u16 *) (arg0 + 0x54));
-  }
+  { s16 nx = *(u16 *)(arg0 + 0x56) + 1;
+  if (nx > *(u16 *)(arg0 + 0x58)) nx = *(u16 *)(arg0 + 0x54); var_a1 = nx; }
   idxA = (*((u16 *) (arg0 + 0x56))) * 8;
   {
     d272 = (*((s16 *) (D_800BE272 + idxA))) - (*((s16 *) (((u8 *) (*((s32 **) (arg0 + 0x4C)))) + 0xA))); tmpA = (*((s16 *) (D_800BE270 + idxA))) - (*((s16 *) (((u8 *) (*((s32 **) (arg0 + 0x4C)))) + 8))); sp10[0] = tmpA * 0x12; sp10[1] = d272 * 0x12; sp10[2] = -0x578;
