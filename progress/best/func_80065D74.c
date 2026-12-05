@@ -12,12 +12,7 @@ void func_80065D74(void *arg0) {
   s64 ret;
 
   t = osGetTime();
-  if (func_800750F0(t, 0) > 0) {
-    v1 = func_80075320(t);
-  } else {
-    v1 = func_80075320((t & 1) | (t >> 1));
-    v1 += v1;
-  }
+  v1 = (f64)t;
   base = v1 * D_80027178;
 
   if (func_800750F0(*(u64 *)arg0, 0) > 0) {

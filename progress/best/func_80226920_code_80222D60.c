@@ -151,16 +151,15 @@ block_56:
             M2C_FIELD(&D_800BBC64, s8 *, 0) = 0;
             M2C_FIELD(&D_800BBC64, s8 *, 0x1A6) = 9;
             M2C_FIELD(&D_800BBC64, s8 *, 0x1A5) = 0;
-            delta = -0x44;
+            func_800572EC((M2C_UNK *)((s8 *)&D_800BBC64 + 0x1A1), 0, 7, 0, 0, -0x44, 0);
             goto case11_setup;
         } else if ((temp_s0 & 0x800) || (var_s1 & 1)) {
             func_80031B14(0);
             M2C_FIELD(&D_800BBC64, s8 *, 0) = 0;
             M2C_FIELD(&D_800BBC64, s8 *, 0x1A6) = 0xA;
             M2C_FIELD(&D_800BBC64, s8 *, 0x1A5) = 0;
-            delta = 0x44;
+            func_800572EC((M2C_UNK *)((s8 *)&D_800BBC64 + 0x1A1), 0, 7, 0, 0, 0x44, 0);
 case11_setup:
-            func_800572EC((M2C_UNK *)((s8 *)&D_800BBC64 + 0x1A1), 0, 7, 0, 0, delta, 0);
             func_800572EC((M2C_UNK *)((s8 *)&D_800BBC64 + 0x1A0), 3, 7, 0, 0, -0xA0, 0);
             func_800572EC((M2C_UNK *)((s8 *)&D_800BBC64 + 0x1A3), 0, 0xA, 0, 0x3FFF, 0, 1);
         } else if (func_800684A0() & 0x4000) {
@@ -170,16 +169,15 @@ block_52:
             func_8022650C_code_80222D60(var_a0);
             goto block_53;
         } else {
-            s32 ticks = *(volatile s32 *)0x80228460;
-            if (ticks > 0) {
-                *(volatile s32 *)0x80228460 = ticks - 1;
+            if (D_80228460_code_80222D60 > 0) {
+                --D_80228460_code_80222D60;
             } else {
                 func_80225A14_code_80222D60();
             }
         }
         goto block_76;
     case 4: {
-        u8 *p = &D_800BBE0B;
+        u8 * volatile p = &D_800BBE0B;
         if (!(func_8023AA74(p[0]) & 0xFF)) goto block_76;
         var_v0_3 = -0xA0;
         func_800579AC(p - 0x247, 3, 1, 1, var_v0_3, 8, 0x9CU, 0x20U);

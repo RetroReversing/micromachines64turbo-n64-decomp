@@ -28,7 +28,7 @@ inline static int inline_fn(int arg0)
 void func_800638D4(s32 arg0, u8 arg1, u8 arg2, u8 arg3)
 {
   s32 key;
-  s32 var_14 = 0x14;
+  s16 var_14 = 0x14;
   u8 sp1F;
   s32 var_a1;
   void *temp_a0;
@@ -257,13 +257,13 @@ void func_800638D4(s32 arg0, u8 arg1, u8 arg2, u8 arg3)
     else
       if (arg1 != 0)
     {
-      s32 var_19 = 0x19;
+      s16 var_19 = 0x19;
       key = arg1;
       do
       {
         temp_a0 = D_800AD1E4[0];
         D_800AD1E4[0] = temp_a0 + 8;
-        { arg0 = (var_a1 & 0xFF) * 4;
+        { s32 arg0 = (var_a1 & 0xFF) * 4;
         *((s32 *) (((char *) temp_a0) + 0)) = ({ u32 _x = (var_14 + 0xB) << 0xE; u32 _y = (((var_19 + (short)(arg0 + 0x12)) * 4) & 0xFFF) | 0xE4000000; _x | _y; });
         *((s32 *) (((char *) temp_a0) + 4)) = (((var_14 + 9) << 0xE) | (((var_19 + (short)(arg0 + 0xF)) * 4) & 0xFFF));
         temp_v1_28 = D_800AD1E4[0];

@@ -69,13 +69,13 @@ void func_800D0CC0(void)
     var_t0 = 0;
   }
   while (0);
-  { s32 count = D_80097430;
-  if (count > 0)
+  { if (D_80097430 > 0)
   {
+    s32 count = D_80097430;
     do
     {
       int off = (var_t0 << 0x10) >> 0xF;
-      temp_v1 = off + sp;
+      temp_v1 = (char *)off + (unsigned int)sp;
       __repair_phase_storage.pointer = D_800BD3A0;
       ((__repair_record_temp_v1 *) temp_v1)->field_10 = *(u16 *)(off + __repair_phase_storage.pointer);
       ((__repair_record_temp_v1 *) temp_v1)->field_0 = var_t0;
@@ -157,8 +157,8 @@ void func_800D0CC0(void)
           temp_a0_2 = (((s32) (var_t0 << 0x10)) >> 0xF) + sp;
         }
         while (0);
-        *((s8 *) (((char *) ((inline_fn234((char *) temp_a0_2, 0) << 5) + D_80096A0C)) + 0x2988)) = var_a1;
-        *((s8 *) (inline_fn2(D_80096A0C + ((inline_fn234((char *) temp_a0_2, 0) << 5) | 0x10)) + 0x2988)) = var_a1;
+        { s32 base = D_80096A0C; *((s8 *) (inline_fn2(base + (inline_fn234((char *) temp_a0_2, 0) << 5)) + 0x2988)) = var_a1; }
+        { s32 base = D_80096A0C; *((s8 *) (inline_fn2(base + ((inline_fn234((char *) temp_a0_2, 0) << 5) | 0x10)) + 0x2988)) = var_a1; }
         __index_D_802083F0 = inline_fn234((char *) temp_a0_2, 0) * 0x4E0;
         __base_D_802083F0 = D_802083F0;
         *(s16 *)(__base_D_802083F0 + __index_D_802083F0) = var_a1;

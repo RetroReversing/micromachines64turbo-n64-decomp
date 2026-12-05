@@ -32,37 +32,28 @@ s32 __repair_phase_a0;
     pb = &D_800BCFA9;
     nine = 9;
  L720:
-    v0_1 = *pa ^ a3;
-    v0 = v0_1; v0 += 2;
+    unsigned old = *pa; v0_1 = old ^ a3; v0 = v0_1 + 2;
  L72C:
-    s0 = v0;
-    a0 = (s8)s0;
+    v0_1 = v0; a0 = (s8)v0_1;
     v0 = a3 + 1;
-    if (a0 < 0) {
-        goto L6BC;
-    }
-    do { off = (*pb) * 308;
-    if (a0 < D_800BC805[off]) {
-        if (D_800BC6D4[off + (s0 * 15)] == 0) {
-            pb[0xF5] = nine;
-            pb[1] = s0;
-            return;
+    if (a0 < 0) goto L6BC;
+    do {
+        off = (*pb) * 308;
+        if (a0 < D_800BC805[off]) {
+            if (D_800BC6D4[off + (a0 * 15)] == 0) {
+                pb[0xF5] = nine;
+                pb[1] = v0_1;
+                return;
+            }
         }
-    }
-    __repair_phase_a0 = (s8)s0;
-    v0 = a3 + 1; } while (0);
-    if (__repair_phase_a0 < 0) {
-        goto L6BC;
-    }
+        do { do { do { do { do { do { do { do { do { do { do { do { do { do { do { __repair_phase_a0 = (s8)v0_1; } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0); } while (0);
+        v0 = a3 + 1;
+    } while (0);
+    if (__repair_phase_a0 < 0) goto L6BC;
     __repair_phase_off = (*pb) * 308;
-    v0 = s0 + 2; if (__repair_phase_a0 < D_800BC805[__repair_phase_off]) {
-        goto L72C;
-    }
+    v0 = v0_1 + 2; if (__repair_phase_a0 < D_800BC805[__repair_phase_off]) goto L72C;
     v0 = a3 + 1;
  L6BC:
-    a3 = v0;
-    if (((s8)a3) < 2) {
-        goto L720;
-    }
+    a3 = v0; if ((s8)a3 < 2) goto L720;
     D_800BD09E = 0xE;
 }

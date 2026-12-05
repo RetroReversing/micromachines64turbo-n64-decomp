@@ -15,14 +15,25 @@ extern s32 D_800B2748;
 extern void *D_80132838;
 extern u8 D_801D22E0[];
 
-s32 func_8003DA10(void *arg0, void *arg1) {
+s32 func_8003DA10(void *input, void *result) {
+    void *arg0 = input;
+    void *arg1 = result;
     s32 temp_s2, temp_s2_2, temp_lo, temp_lo_2, temp_lo_3, temp_lo_4, temp_a3, temp_v0, temp_v0_3;
     s16 temp_v0_2;
     s32 var_s4, temp_out18, temp_out18_2, temp_x, temp_x_2;
     u16 temp_a0_2, temp_a0_4;
     u16 var_v1, temp_a0, temp_a0_3, temp_v1, temp_v1_2;
-    void *temp_t0, *temp_t0_2, *var_s0;
+    void *temp_t0, *var_s0;
+#define temp_t0_2 temp_t0
+#define temp_out18_2 temp_out18
     u8 *tile_ptr;
+#define temp_s2_2 temp_s2
+#define temp_lo_4 temp_lo
+#define temp_a0_4 temp_a0_2
+#define temp_v0_3 temp_v0
+#define temp_x_2 temp_x
+#define temp_a0_3 temp_a0
+#define temp_v1_2 temp_v1
 
     var_s4 = 0xF4240;
     *(s16 *)((s8 *)arg1 + 0x26) = 1;
@@ -111,7 +122,7 @@ s32 func_8003DA10(void *arg0, void *arg1) {
                                 temp_a0_4 = tile_ptr[(temp_x_2 * 8) + temp_lo_4];
                                 if ((temp_a0_4 & 0xFFFF) != 8) {
                                     var_s4 = temp_s2_2;
-                                    *(s32 *)((s8 *)arg1 + 0) = temp_s2_2;
+                                    *(s32 *)((s8 *)arg1 + 0) = var_s4;
                                     *(u16 *)((s8 *)arg1 + 4) = D_800B2732;
                                     *(u16 *)((s8 *)arg1 + 6) = *(u16 *)((s8 *)&D_800B2730 + 6);
                                     *(s16 *)((s8 *)arg1 + 8) = 0;

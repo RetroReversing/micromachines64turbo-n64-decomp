@@ -64,10 +64,10 @@ void func_80240BDC_code_8022EED0(s32 arg0, s32 arg1, s32 *arg2, s32 arg3)
       {
         goto __repair_rows;
       }
-    }
+    } else { var_a2 = &D_800BCFA9; }
     {
-      u8 *selection = (u8 *)&D_800BCFA9;
-      if (((u8 *)&D_800BC807)[*(volatile u8 *)selection * 0x134] == 4) {
+      u8 *selection = (u8 *)var_a2;
+      if (((u8 *)&D_800BC807)[*selection * 0x134] == 4) {
         { long long phantom_wide2 = arg0; }
         selection[0xF5] = 9;
       }
@@ -98,6 +98,7 @@ void func_80240BDC_code_8022EED0(s32 arg0, s32 arg1, s32 *arg2, s32 arg3)
       goto block_22;
 
     case 11:
+      var_a2 = &D_800BD09E;
       if (((*((u8 *) (((char *) (&D_800BD09E)) + (-0xE9)))) == 0) || ((var_v0_2 = 0xE, (*((u8 *) (((s8 *) (&D_800BC805)) + ((*((u8 *) (((char *) (&D_800BD09E)) + (-0xF5)))) * 0x134)))) == 0)))
       {
         var_v0_2 = 0xC;
@@ -107,8 +108,8 @@ void func_80240BDC_code_8022EED0(s32 arg0, s32 arg1, s32 *arg2, s32 arg3)
         var_v0_2 = 0xE;
       }
     }
-      *((u8 *) (((char *) (&D_800BD09E)) + 0)) = var_v0_2;
-      goto block_22;
+      *(u8 *)var_a2 = var_v0_2;
+      break;
 
     case 13:
 

@@ -73,8 +73,9 @@ extern void *D_80108220;
 s32 func_800F3998(void) {
     struct { u16 x, y, w, h; } rect;
     volatile typeof(rect) *bounds = &rect;
-    s32 sp28;
-    volatile u8 sp37;
+    struct { s32 hud; u8 padding[11]; volatile u8 done; u8 workspace[56]; } status;
+#define sp28 status.hud
+#define sp37 status.done
     s16 var_a2;
     s32 var_s4;
     s32 temp_a0_2;
@@ -227,7 +228,7 @@ block_45:
                         M2C_FIELD(temp_s2, s16 *, 0x62) = (s16) (bounds->x + M2C_FIELD(temp_s2, u16 *, 0x5E) + var_s4);
                         M2C_FIELD(temp_s2, s16 *, 0x64) = (s16) (bounds->y + M2C_FIELD(temp_s2, u16 *, 0x60));
                         M2C_FIELD(M2C_FIELD(temp_s2, s32 **, 0x74), s16 *, 0x18) = (s16) (((M2C_FIELD(temp_s2, s16 *, 0x4C) << 0xC) / 360) - 0x155);
-                        var_s6 &= func_800F0810(temp_s2, var_s0);
+                        var_s6 &= (u8)func_800F0810(temp_s2, var_s0);
                         var_s0 += 1;
                         var_a0 = var_s0 << 7;
                     } while (var_s0 < D_80093274);

@@ -29,8 +29,8 @@ s32 __repair_phase_off;
   L58C:
   if (((s8) a1) == 1)
   {
-    v0 = *pb;
-    off = v0 * 308;
+    s32 index = *pb;
+    off = index * 308;
     if (D_800BC805[off] & 1)
     {
       v0_b1 = pb[1];
@@ -58,9 +58,10 @@ s32 __repair_phase_off;
     off = (*pb) * 308;
   }
   while (0);
+  s32 scaled; do { scaled = (u32)a0 << 4; } while(0);
   if (a0 < D_800BC805[off])
   {
-    if (D_800BC6D4[off + (a0 * 15)] == 0)
+    if (D_800BC6D4[(scaled-a0)+off] == 0)
     {
       func_80031B14(0);
       pb[0xF5] = nine;
@@ -83,8 +84,7 @@ s32 __repair_phase_off;
   v0 = a1 + 1;
   L6BC:
   a1 = v0;
-
-  if (((s8) a1) < 2)
+  if (((s8) v0) < 2)
   {
     goto L58C;
   }

@@ -27,8 +27,8 @@ extern void *D_80108220;
 
 void func_800F211C(void) {
     void *p80096A0C;
-    u16 sp2E;
-    u16 sp36;
+    s16 sp2E;
+    s16 sp36;
     s32 var_a1;
     s32 var_a1_2;
     s32 var_a1_3;
@@ -82,6 +82,7 @@ block_6:
             }
         }
         do {
+            void *p80096A0C;
             var_v0_2 = var_s0 << 5;
             temp_s1 = var_v0_2 + 0x2A8;
             func_800579AC(temp_s1 + D_80108220, 3, 1, 1, -0x90, (s32) (s16) ((var_s0 * 0x10) - 0x2C), 0x40, 0xC);

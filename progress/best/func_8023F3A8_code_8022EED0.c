@@ -91,16 +91,13 @@ volatile unsigned short func_8023F3A8_code_8022EED0(s32 arg0, s8 *arg1)
       if (inline_fn(__repair_temp_v1_2_wide_) < 5)
       {
         do { __repair_temp_v1_2_wide = __repair_temp_v1_2_wide_; } while (0);
-        if (((s32) __repair_temp_v1_2_wide) >= 3)
-        {
-          return 0;
+        if (__repair_temp_v1_2_wide < 3) {
+          if (__repair_temp_v1_2_wide != 0) {
+            var_v0_2 = 2;
+            goto block_27;
+          }
         }
-        if (__repair_temp_v1_2_wide == 0)
-        {
-          return 0;
-        }
-        var_v0_2 = 2;
-        goto block_27;
+        return 0;
       }
       var_v0_2 = 5;
       if (__repair_temp_v1_2_wide_ != 5)

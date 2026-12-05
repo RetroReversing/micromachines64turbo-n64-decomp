@@ -4,7 +4,7 @@ typedef struct { u32 w0,w1; } FillPacket;
 #define PUT(dst,x,y,op) do { \
   s32 tx = (x); s32 bits; s32 ty; \
   if (tx >= 0) { if (tx < 321) { bits = tx & 1023; bits <<= 14; bits |= (op); } else bits = (op) | (320 << 14); } else bits = (op); \
-  ty = (y); \
+  if (bits == 0) ty = (y); else ty = (y); \
   if (ty >= 0) { if (ty < 241) (dst) = bits | ((ty & 1023) << 2); else (dst) = bits | (240 << 2); } else (dst) = bits; \
 } while (0)
 #define RECT(x,y,s,t) do { FillPacket *p = PACKET(); PUT(p->w0,x,y,0xF6000000); PUT(p->w1,s,t,0); } while (0)

@@ -305,11 +305,10 @@ block_67:
                 return;
             }
             if (temp_a1_3 < 0) {
-                var_v0_9 = D_80100672 + var_a0;
+                *(volatile u16 *)&D_80100672 += var_a0;
             } else {
-                var_v0_9 = D_80100672 - var_a0;
+                *(volatile u16 *)&D_80100672 -= var_a0;
             }
-            D_80100672 = var_v0_9;
         } else {
             goto loop_16;
         }

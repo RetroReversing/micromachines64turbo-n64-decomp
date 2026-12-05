@@ -277,15 +277,12 @@ for (;;)
             }
             else if (D_800932B9 != 0)
             {
+                u8 result;
                 if (((s32) D_800AD20F >> D_800AD1D2) & 1)
-                {
-                    var_v0_2 = func_80032020(D_800AD1D2) & 0xFF;
-                }
+                    result = func_80032020(D_800AD1D2);
                 else
-                {
-                    var_v0_2 = 1 & 0xFF;
-                }
-                if (var_v0_2 != 0)
+                    result = 1;
+                if (result != 0)
                 {
                     if (D_800AD1D2 == 3)
                     {

@@ -65,7 +65,7 @@ void func_80055848(void *arg0) {
         do { do { var_a1 = temp_v0_4; } while (0); } while (0);
         var_a0 = *(u16 *)((temp_v0_4 >> 15) + (u32)temp_s3 + 2);
         temp_v0_4 = var_a0 << 16;
-        if ((s16)var_a0 < 0) {
+        if ((var_v0_3 = temp_v0_4) < 0) {
             do {
                 if ((temp_v0_4 >> 16) == -1) {
                     *(u16 *)(temp_s1 + 0xE) = *(u16 *)((var_a1 >> 15) + (u32)temp_s3);
@@ -98,10 +98,8 @@ void func_80055848(void *arg0) {
     *(s16 *)((s8 *)arg0 + 0xCA) = -(func_800494A0((*(s16 *)((s8 *)arg0 + 0x16E) * 0xAB) + 0x800) / 16);
     *(s16 *)((s8 *)arg0 + 0xCE) = D_800B8654 + (((s16)D_80096518 * (s16)*(u16 *)(temp_s1 + 0x10)) / 12);
     var_v0_3 = func_800494A0(*(s16 *)((s8 *)arg0 + 0x16E) * 0x55);
-    if (var_v0_3 < 0) {
-        var_v0_3 += 0xF;
-    }
-    *(s16 *)((s8 *)arg0 + 0xCE) = D_800B8654 + (var_v0_3 >>= 4);
+    { s32 q = var_v0_3 / 16;
+    *(s16 *)((s8 *)arg0 + 0xCE) = D_800B8654 + q; }
     *(s16 *)((s8 *)arg0 + 0xCC) = func_800494A0(*(s16 *)((s8 *)arg0 + 0x16E) * 0x55) / 12;
     temp_v0_6 = (u16)*(s16 *)((s8 *)arg0 + 0x16E) + 1;
     *(s16 *)((s8 *)arg0 + 0x16E) = temp_v0_6;

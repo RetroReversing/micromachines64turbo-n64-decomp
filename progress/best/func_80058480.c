@@ -45,10 +45,11 @@ s32 func_80058480(s32 arg0) {
       (*(s8 *)((s8 *)(D_80096A0C + var_s2) + 0x69)) = 0;
     }
     (*(u8 *)((s8 *)D_80096A0C + 0x6E)) = 1U;
-    (*(u8 *)((s8 *)D_80096A0C + 0x71)) = (*(u8 *)((s8 *)D_80096A0C + 0x70)) = 0U;
+    *(u8 *)((s8 *)D_80096A0C + 0x70) = 0; *(u8 *)((s8 *)D_80096A0C + 0x71) = 0;
     (*(s8 *)((s8 *)D_80096A0C + 0x6F)) = 1;
     (*(s8 *)((s8 *)D_80096A0C + 0x72)) = 0;
-    (*(s8 *)((s8 *)D_80096A0C + 0x73)) = (*(s8 *)((s8 *)D_80096A0C + 0x74)) = 1;
+    (*(s8 *)((s8 *)D_80096A0C + 0x74)) = 1;
+    (*(s8 *)((s8 *)D_80096A0C + 0x73)) = 1;
     (*(s16 *)((s8 *)D_80096A0C + 0x34C0)) = 2;
     for (var_s2 = 0; var_s2 < 4; var_s2++)
     {
@@ -82,16 +83,21 @@ s32 func_80058480(s32 arg0) {
     temp_v1_2 = (*(u8 *)((s8 *)D_80096A0C + 0x70));
     if ((temp_v1_2 >= 2) && ((temp_v1_2 < 5) || (temp_v1_2 == 0xB)))
     {
-      temp_v0 = (*(u8 *)((s8 *)D_80096A0C + 0x6E));
+      s8 *base = D_80096A0C;
+      temp_v0 = *(u8 *)(base + 0x6E);
+      var_s2 = 0;
       if (temp_v0 > 0)
       {
-        var_s2 = 0;
+        s8 *row = base + var_s2;
         do
         {
-          (*(s8 *)((s8 *)(D_80096A0C + var_s2) + 0x2964)) = var_s2;
+          row[0x2964] = var_s2;
           var_s2 += 1;
+          base = D_80096A0C;
+          temp_v0 = *(u8 *)(base + 0x6E);
+          row = base + var_s2;
         }
-        while (var_s2 < (*(u8 *)((s8 *)D_80096A0C + 0x6E)));
+        while (var_s2 < temp_v0);
       }
     }
     (*(s8 *)((s8 *)D_80096A0C + 0x2950)) = 0;
@@ -114,17 +120,21 @@ s32 func_80058480(s32 arg0) {
     while (var_s2 < 8);
     for (var_s2 = 0; var_s2 < 8; var_s2++)
     {
+      s8 *firstBase = D_80096A0C;
       temp_a0 = var_s2 * 0x10;
-      (*(s8 *)((s8 *)(D_80096A0C + temp_a0) + 0x2989)) = var_s2;
+      (firstBase + temp_a0)[0x2989] = var_s2;
       (*(s8 *)((s8 *)(D_80096A0C + temp_a0) + 0x2988)) = var_s2;
       (*(s8 *)((s8 *)(D_80096A0C + temp_a0) + 0x298A)) = var_s2;
       if ((*(u8 *)((s8 *)D_80096A0C + 0x71)) != 2)
       {
-        temp_v0 = (*(u8 *)((s8 *)D_80096A0C + 0x70));
+        s8 *base = D_80096A0C;
+        temp_v0 = *(u8 *)(base + 0x70);
         if (temp_v0 != 9)
         {
-          temp_v1_3 = -((u32)(temp_v0 ^ 7) < 1U) & var_s2;
-          (*(s8 *)((s8 *)(D_80096A0C + temp_a0) + 0x298C)) = temp_v1_3;
+          s8 *dest = base + temp_a0;
+          u32 eq = (temp_v0 ^ 7) < 1U;
+          temp_v1_3 = 0U - eq;
+          dest[0x298C] = temp_v1_3 & var_s2;
           (*(s8 *)((s8 *)(D_80096A0C + temp_a0) + 0x298B)) = var_s2;
           (*(u8 *)((s8 *)(D_80096A0C + var_s2) + 0xA0)) = (*(u8 *)((s8 *)(D_80096A0C + temp_a0) + 0x298B));
         }

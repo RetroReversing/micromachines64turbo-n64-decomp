@@ -108,7 +108,9 @@ loop_3:
             }
             else
             {
-                var_v0_2 = D_80096A0C + (var_s2 * 0x10);
+                s32 slot = var_s2 * 0x10;
+                void *base = D_80096A0C;
+                var_v0_2 = base + slot;
             }
             temp_s3 = M2C_FIELD(var_v0_2, u8 *, 0x298C);
             M2C_FIELD(((s8 *) var_s1), u16 *, 0x11C) = (u16) *(u16 *)((temp_s3 * 2) + (u8 *)&D_800B2CD8);
@@ -154,14 +156,20 @@ block_13:
                 s32 var_a2_a2;
                 if (D_80093264 == 1)
                 {
-                    var_a0_3 = var_s2 * 0x270;
+                    var_a0_3 = (var_s2 << 2) + var_s2;
+                    var_a0_3 <<= 3;
+                    var_a0_3 -= var_s2;
+                    var_a0_3 <<= 4;
                     temp = var_s2 & 7;
                     var_v0_3 = temp;
                     var_a2_a2 = (&D_8009416C)[var_v0_3];
                 }
                 else
                 {
-                    var_a0_3 = var_s2 * 0x270;
+                    var_a0_3 = (var_s2 << 2) + var_s2;
+                    var_a0_3 <<= 3;
+                    var_a0_3 -= var_s2;
+                    var_a0_3 <<= 4;
                     var_v0_3 = *((u8 *)((s8 *)&D_800941DC + (var_s2 & 7)));
                     var_a2_a2 = (&D_8009416C)[var_v0_3];
                 }
@@ -264,21 +272,11 @@ block_13:
             M2C_FIELD(((s8 *) var_s1), s8 *, 0x22A) = 0;
             M2C_FIELD(((s8 *) var_s1), s16 *, 0x236) = -1;
             M2C_FIELD(((s8 *) var_s1), s32 *, 0x218) = 0;
-            if (D_80093268 != 0)
-            {
-                var_a1 = -1;
-                if (M2C_FIELD(((s8 *) var_s1), s16 *, 0x216) <= 0)
-                {
-                    goto block_31;
-                }
-            }
+            if (D_80093268 != 0 && M2C_FIELD((s8 *)var_s1, s16 *, 0x216) > 0)
+                func_80040F2C((s8 *)var_s1, -1);
             else
-            {
-block_31:
-                var_a1 = 0;
-            }
+                func_80040F2C((s8 *)var_s1, 0);
             var_s2 += 1;
-            func_80040F2C(((s8 *) var_s1), var_a1);
             M2C_FIELD(((s8 *) var_s1), s32 *, 0x23C) = 0;
             M2C_FIELD(((s8 *) var_s1), s32 *, 0x240) = 0x7FFFFFFF;
             M2C_FIELD(((s8 *) var_s1), s32 *, 0x244) = 0x7FFFFFFF;

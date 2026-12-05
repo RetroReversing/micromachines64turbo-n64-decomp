@@ -148,7 +148,7 @@ s32 func_800EE494(void)
         case 19:
 
         case 21:
-          var_a3 = D_801080D5 - (temp_v1_3 + 0x20);
+          var_a3 = D_801080D5 + (~(temp_v1_3 + 0x20) + 1);
           var_s1 = var_a3;
           var_a2 = (s8)D_801080D6;
           temp_v1_2 = temp_v1_3 / 2;
@@ -163,7 +163,7 @@ s32 func_800EE494(void)
         case 17:
 
         case 20:
-          var_a3 = D_801080D5 - (temp_v1_3 + 0x20);
+          var_a3 = D_801080D5 + (~(temp_v1_3 + 0x20) + 1);
           var_s1 = var_a3;
           var_a2 = (s8)D_801080D6;
           temp_v1_2 = temp_v1_3 / 2;
@@ -208,7 +208,7 @@ s32 func_800EE494(void)
 
       var_s1 = var_a3;
       var_a2 = ((s8) D_801080D6) - 0x10;
-      var_s0 = ((s8) D_801080D6) + (temp_s0 - 0x10);
+      var_s0 = (s8)D_801080D6 - (~(temp_s0 - 0x10) + 1);
       block_6:
       var_a0 = var_s1 + 0xA0;
 
@@ -244,7 +244,7 @@ s32 func_800EE494(void)
           (((*((u8 *) (((char *) D_80096A0C) + 0x70))) == 7) ||
            ((temp_a0 = *((s32 *) (((char *) D_80096A0C) + 0x70)) & 0xFFFF0000),
             (((((u32) temp_a0 ^ 0x04010000) < 1U) | (((u32) temp_a0 ^ 0x06010000) < 1U)))) ||
-           ((var_a0_2 = 0x5B), (temp_a0 == 0x06020000))))
+           ((temp_a0 == 0x06020000) || ((var_a0_2 = 0x5B), 0))))
       {
         *((s8 *) (((char *) D_80108220) + 0xE7)) = 0;
         switch (D_80107EA8)
