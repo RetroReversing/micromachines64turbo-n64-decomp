@@ -63,17 +63,19 @@ void func_80050714(void) {
     (*(u16 *)((s8 *)&D_800B84C8 + 0)) = (u16) ((s32) (D_800B8526 * func_80049530(var_a0)) >> 0xC);
     (*(s16 *)((s8 *)&D_800B84C8 + 2)) = (s16) ((s32) (D_800B8526 * func_800494A0(var_a0)) >> 0xC);
     temp_s0_2 = (s32) (D_800B8420 * *(s16 *)(D_80095D08 + (D_800B84E2 * 2))) >> 8;
-    __repair_phase_temp_v1 = D_800B8528 & 0x7FF;
-    var_a0_2 = ((s16) __repair_phase_temp_v1);
-    __repair_phase_temp_v1 = var_a0_2;
-    if (((s16) __repair_phase_temp_v1) != 0x400) {
-        if (!(D_800B8528 & 0x400)) goto phase_positive;
-        { s32 neg = -((s16) __repair_phase_temp_v1); var_a0_2 = neg & 0x3FF; }
-        goto phase_ready;
-phase_positive:
-        var_a0_2 &= 0x3FF;
+    { s32 first_input = D_800B8528;
+    var_a0_2 = ({
+      s32 phase = ({ first_input & 0x7FF; });
+      s32 dest; do { dest = phase; } while(0);
+      if ((s16)phase != 0x400) {
+        if (!(first_input & 0x400)) goto first_pos;
+        dest = ({ s32 n = -phase; n; }) & 0x3FF;
+        goto first_done;
+first_pos:    dest &= 0x3FF;
+      }
+first_done: dest;
+    });
     }
-phase_ready:
     if (D_800B8548 != 0) {
       s16 var_v0_1;
         var_v0_1 = func_800494A0((s16) var_a0_2);
@@ -85,15 +87,17 @@ phase_ready:
     }
     (*(u16 *)((s8 *)&D_800B84C8 + 0)) = (u16) ((*(u16 *)((s8 *)&D_800B84C8 + 0)) + ((s32) (D_800B853A * temp_s0_2) >> 0xC));
     do { temp_a1_2 = D_800B8528 - 0x400; } while (0);
-    __repair_phase_temp_v1 = temp_a1_2 & 0x7FF;
-    var_a0_3 = __repair_phase_temp_v1;
-    if (__repair_phase_temp_v1 != 0x400) {
-        if ((temp_a1_2 & 0x400) == 0) {
-            var_a0_3 &= 0x3FF;
-        } else {
-            var_a0_3 = -__repair_phase_temp_v1 & 0x3FF;
-        }
-    }
+    var_a0_3 = ({
+      s32 phase = ({ temp_a1_2 & 0x7FF; });
+      s32 dest; do { dest = phase; } while(0);
+      if ((s16)phase != 0x400) {
+        if (!(temp_a1_2 & 0x400)) goto pos;
+        dest = ({ s32 n = -phase; n; }) & 0x3FF;
+        goto done;
+pos:    dest &= 0x3FF;
+      }
+done: dest;
+    });
     if ((D_800B8528 & 0x400) != (D_800B8548 << 0xA)) {
         s16 var_v0_2_a1;
         var_v0_2_a1 = -func_800494A0((s16) var_a0_3);
