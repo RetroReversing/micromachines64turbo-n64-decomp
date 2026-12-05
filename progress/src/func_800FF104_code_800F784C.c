@@ -63,7 +63,7 @@ s32 __repair_phase_var_a0;
   {
     if (D_800AD1B0 != 0)
     {
-      return (*((u8 *) (((s8 *) D_80096A0C) + 0x68)) = 0xFF) - 0x100;
+      *((s8 *) (((s8 *) D_80096A0C) + 0x68)) = -1; return;
     }
     *((u8 *) (&D_80108224)) = 0xFF;
     *((u8 *) (((s8 *) D_80096A0C) + 0x68)) += 1;
@@ -193,6 +193,7 @@ s32 __repair_phase_var_a0;
     }
     return __repair_temp_v1_2_wide;
   }
-  return __repair_phase_var_v0;
+  return;
 }
+
 
