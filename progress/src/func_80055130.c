@@ -73,9 +73,11 @@ void func_80055130(void *arg0) {
     (*(u16 *)((s8 *)arg0 + 0x6A)) = (u16) (*(u16 *)((s8 *)D_800958D0 + 0xE));
     (*(u16 *)((s8 *)arg0 + 0x6C)) = (u16) (*(u16 *)((s8 *)D_800958D0 + 0x10));
     func_8004B210(arg0 + 0x5C, sp10);
-    *(volatile s32 *)((s8 *)arg0 + 0x1F4);
-    temp_v0_4 = (u16) (*(s16 *)((s8 *)arg0 + 0x176)) - 1;
-    (*(s16 *)((s8 *)arg0 + 0x176)) = temp_v0_4;
+    { u32 raw = *(volatile u32 *)((s8 *)arg0 + 0x1F4);
+      u32 sh = raw << 2;
+    if (sh & 3U) { temp_v0_4 = (u16) (*(s16 *)((s8 *)arg0 + 0x176)) - 1; } else { temp_v0_4 = (u16) (*(s16 *)((s8 *)arg0 + 0x176)) - 1; }
+    (*(s16 *)((s8 *)arg0 + 0x176 + ((sh << 30) >> 30))) = temp_v0_4;
+    }
     if ((temp_v0_4 << 0x10) == 0) {
         func_80054190(arg0);
     }

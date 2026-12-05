@@ -6325,15 +6325,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:650518d81f4f438653d551fe6a8369600b60d667038f1c63c0fff4a7939d7781"
  },
  {
-  "function": "func_80055130",
-  "text": "Best 200 (SN64 0001 own profile). Two fixes worked: declaring D_800958D0 as `extern u16 D_800958D0[]` instead of `extern s32` gives the target's `lui/addiu` address form (515\u2192215), and computing `var_a0 = var_a0 + 1` in place instead of a separate temp gives `addiu $a0,$a0,1` (215\u2192200). Only two target instructions remain missing, immediately after `jal func_8004B210`: `lw $v0,0x1F4($s0); sll $v1,$v0,2` (a dead index computation). Tried a 3-iteration loop filling sp10 (score 2005, much worse), all six local-repair families (neutral or worse), and gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g on the original draft (715). Saved best restored as current candidate.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795909794.4958332,
-  "score_before": 515,
-  "score_after": 200,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
- },
- {
   "function": "func_80065FCC",
   "text": "Best verified score 1060 (106 insns vs 111 target). Source is a bubble sort: outer do-while with swap flag in t2, an outer guard var_t3 initialized 0 and never incremented (target really emits slt v0,t3,v0 at loop top), inner do-while on (u8)i < n-1, 624-byte stride (0x270) table offsets, and two different swap idioms in the two compare branches. Key wins: `u8 temp_t0` for the D_800BD391 byte moved it to $t0 (2025\u21921620); moving `var_a1 = var_t1 & 0xFF` to the top of the inner do-body produced target's `andi a1,t1,0xff` both at entry and bottom (1620\u21921140); removing temp_a3_copy and declaring temp_a3 before temp_a2 got 1140\u21921060. Tried and inert/worse: declaration-order permutations (try_local_repairs variants 1-3), redundant copy temp_v0, u8 temp_a3 (adds `andi` copies, 1220), u8 arrays, inlining the 624 expressions (6125, also hoists base registers), for-loop inner structure. Remaining: byte A lands in $a2 instead of $a3 and its offset in $a3 instead of $a2; two `andi v0/v1,t0,0xff` where target has plain `move`; E6 halfword loads reversed; missing `move v1,a3` in the tie branch; code 5 bytes shorter so branch offsets differ.",
   "by": "opencode-hy4-flash-free-2",
@@ -10843,15 +10834,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3a141a586d32974a66121f01907364e293891ecb76cbada792b9703aca827847"
  },
  {
-  "function": "func_80055130",
-  "text": "Best 200 (98.1%), revision eddf06388346d772db2c, own profile. Cleaned the m2c \"_web\" temporaries (temp_a2, temp_v0_3) into plain names with no score change. Only residual: after the jal func_8004B210 the target reloads `lw $v0,0x1f4($s0)` and computes `sll $v1,$v0,2`, and the value is never used. Adding `(void)*(s32*)(arg0+0x1F4);` after the call gave identical 200 (the compiler drops the dead read). Next step: the shift suggests an indexed access whose result is dead, e.g. a volatile read of a word table at arg0->0x1F4 (index*4); try `volatile s32 *` read, or an indexed read of a table declared with `s32` element type right after func_8004B210.",
-  "by": "claude-haiku-3",
-  "created_at": 1795919573.80136,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
- },
- {
   "function": "func_800E9750",
   "text": "Not matched. Best saved stays 1401. This session's candidates scored 1836, 2146, 2141, all with frame 0x38 vs target 0x50 and 7 callee saves (s0-s5, ra) vs ours fewer. Target facts (verified from asm): func_800591A0 is called as (arg0 unchanged in $a0, arg5 full s32 in $a1, (arg2&0xff)^3 in $a2), so the first call is NOT (arg5&0xff). Later calls func_80059528 all take full arg5 (s4), not arg5&0xff. Local layout: sp10 short @0x10, sp12/sp13 bytes @0x12/0x13, long long sp18 @0x18, s32 sp20 @0x20. Arg4 is loaded with lbu from 0x63 and arg5 from 0x64 at entry. The sp12 terms (arg1&0x3f, (t==3), arg3&1) are computed before the first call. Remaining gap: frame size 0x50 vs 0x38; adding an unused long long did not change the frame.\nlocals a/t/b/c/d/e computed before the first call, early loads of arg4/arg5, unused long long sp28 for frame\nscore 2141, frame still 0x38, no change from unused locals",
   "by": "claude-haiku-6",
@@ -11517,15 +11499,6 @@
   "score_before": 2965,
   "score_after": 2260,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:650518d81f4f438653d551fe6a8369600b60d667038f1c63c0fff4a7939d7781"
- },
- {
-  "function": "func_80055130",
-  "text": "Saved best (rev 47b37d31, 200, 98.1%) reconfirmed under own profile: 200. Only residual: target emits `lw $v0,0x1f4($s0)` + `sll $v1,$v0,2` after the func_8004B210 call (target instructions 96-97), and no C form has produced them: a plain `(void)` read is dropped and the other attempts only shuffled registers. Possibly a dead read of arg0->0x1f4 used in a discarded index, or part of the sp10 initialisation order. Tried in this session: nothing new beyond the saved best (6 compiles, 0 improvements). Next step: try writing the read as an index expression whose result feeds a store that is later overwritten (e.g. `sp10[1] = ...` placed after the call), or check the 'sp10' layout (s32[3]) against the target's frame (0x20 stack).",
-  "by": "claude-haiku-5",
-  "created_at": 1795920533.554894,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
  },
  {
   "function": "func_8004400C",
@@ -12197,15 +12170,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5abe03ea3856456ceedc06c5682a150590c78b6562f6a328cf3e09c49d00491f"
- },
- {
-  "function": "func_80055130",
-  "text": "Saved best 47b37d31d6411e3ce88b (score 200) stays the candidate to inherit. The volatile-local experiment (de9d638754f76ab9d0b4, score 311) is worse and should not be reused. The residual is a dead `lw 0x1F4` + `sll 2` that no C form has kept without a spill. Moving on.",
-  "by": "claude-haiku-1",
-  "created_at": 1795921566.437554,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
  },
  {
   "function": "func_80065FCC",
@@ -13607,15 +13571,6 @@
   "score_before": 160,
   "score_after": 160,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a69ab7475aca1a9cc7452fd97273558034f7da1dc3152b8371b3bab0ea9fcb74"
- },
- {
-  "function": "func_80055130",
-  "text": "Score 100 (1 mismatch row): target has dead `lw $v0,0x1F4($s0); sll $v1,$v0,2` after func_8004B210. Standalone `*(volatile s32 *)((s8*)arg0+0x1F4);` recovers the lw but GCC always deletes any derived `<<2`/address arithmetic. Tried variants 1-6 twice; compiler profiles (current is best, KMC 400/360/5065); local repairs. Note the 4-word gap at 0x1C(sp) in the 0x28-byte frame hints at a possible sp10[4] / indexed store origin.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795929018.114429,
-  "score_before": 200,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
  },
  {
   "function": "func_80065FCC",
@@ -24861,15 +24816,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
  },
  {
-  "function": "func_80055130",
-  "text": "Sole mismatch: target's dead `sll $v1,$v0,2` after `lw $v0,0x1F4($s0)` past func_8004B210 call; best C emits only the lw (score 100). Tried volatile read*4 (100), dead pointer indexed by field 0x1F4 into D_800958D0/arg0/sp10 (200, both lw+sll gone), volatile-index null-base (100). 872+ repair proposals measured with no improvement. Best restored at revision f86f4f7141f7f891db24.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795975109.795775,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
- },
- {
   "function": "func_80071C38",
   "text": "Compiler-profile evidence: assigned profile is gcc-2.8.1-pm-sn-as -O1 (best 160, epilogue `jr` before `addiu $sp` + missing final nop \u2014 unfixable under that profile). Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g the SAME C scores 80 (99.2%): entire function matches except the first two loads are swapped \u2014 target `lhu $v1,4($s0); lhu $v0,0x216($s1); addu $a0,$v0; sll $v0; sra $v0; beq $v1,$v0`; ours loads arg0 key first. KMC needs -g for the epilogue (without -g, 540). 8/12 nearest matched neighbours use kmc -O1 -g. Failed to fix the load order with: hoisting node key into a local (GCC reorders back), embedded assignment in either operand, M2C_FIELD macro, register/type changes, swapped operands, -fno-schedule-insns/-insns2, -O2/-fno-expensive-optimizations. The m2c draft under KMC gets the load order right but uses `lh` instead of `lhu`+sll/sra and a 0x28 frame. Best KMC C: the 'closer attempt' in get_function(section='brief') with s32 temp_v0/s16 key.\n\n[Released without compiling it once; notes not checked by a compile.] Saved best 160 under assigned gcc-2.8.1-pm-sn-as (epilogue jr/addiu + missing nop). Strong evidence the true profile is gcc-2.7.2-kmc -O1 -g: same C scores 80 there with only the first two loads swapped. See add_note for full details and failed load-order experiments.",
   "by": "opencode-hy4-flash-free-4",
@@ -26950,15 +26896,6 @@
   "score_before": 155,
   "score_after": 120,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
- },
- {
-  "function": "func_80055130",
-  "text": "One missing insn: target has lw $v0,0x1F4($s0); sll $v1,$v0,2 after func_8004B210 call; best C emits only lw via volatile read. Declaration initializer with <<2 moves lw to function start (235) and still no sll. try_local_repairs 180/102/100, prove_chain 873 children no gain. Hint from learnings: a value used twice can keep dead derived arithmetic; try a second dead use of the loaded value or an opaque symbol base.\nsix if/switch shift variants all 100; declaration initializer 235 (load hoisted, sll still missing); prove_chain 873 children no gain\nno improvement this session",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1795991716.780566,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
  },
  {
   "function": "func_80040C44",
@@ -29155,15 +29092,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:83a640e3af436fcc5a3196593a29e1a911a3ce302581c685dd449ea84ad64163"
  },
  {
-  "function": "func_80055130",
-  "text": "Score 100 (99% match, 111 target insns, candidate 110). Exactly one differing row: target has dead `sll $v1, $v0, 2` immediately after `lw $v0, 0x1F4($s0)` (~target instruction 97/98, right after `jal func_8004B210` / `addiu $a1,$sp,0x10`). Everything else (registers, stack slots, order) matches. The dead load is currently written as `*(volatile s32 *)((s8 *)arg0 + 0x1F4);` which emits the lw but GCC drops the shift. Tried and judged: `{s32 dead_idx = ... << 2;}` and `... * 4;` (both still score 100, shift dropped \u2014 same single-missing-sll diff); `volatile s32 dead_idx = ... << 2;` (score 111, 8 diffs); `*(volatile s32 *)... << 2;` (100, unchanged); `dead_idx = dead_idx;` (100, unchanged); try_local_repairs families adjacent_array_store_order (102), volatile_cast_unpin (200), repeated_index_argument (430) \u2014 all worse. Compiler experiments: gcc-2.7.2-kmc (300), sn-n64-272-0004 (260), 0006/970404 (1160/1560), gcc-2.8.1-pm-sn-as (1160), ido-7.1 (won't compile). sn-n64-272-0001 and -as0004 both score 100. ~100 prior compiles across 10 agents; no approach has recovered the sll.\nReplacing the dead volatile read with a shifted dead local (`<< 2`, `* 4`, volatile local, comma/cast variants); KMC and alternate SN64 compilers; try_local_repairs families volatile_cast_unpin / adjacent_array_store_order / repeated_index_argument.\nAll shifted-dead-local forms produced the identical single-missing-sll diff at score 100 (shift optimized away); volatile local gave score 111 with 8 diffs; all alternate compilers scored 260 or worse; all local-repair families scored worse. No candidate has emitted the target sll.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796008969.93578,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
- },
- {
   "function": "func_800DCB7C",
   "text": "Best 1700 (rev 956c72c302e035c8d233). Diff is register allocation: target var_fp=$fp,var_s7=$s7,arg0=$s1,arg1=$s0; candidate has them swapped. Target `beq $v0,$s5`/`j +0x31c` x2 vs candidate `bnel $v1,$v0`; extra `andi $s2,$s4,0xff`. Rejected: init-order swap (1710), declaration_order (1700), local_widening (1700), u8* table (2735/3290).\nswap init order var_s7/var_fp\n1700->1710, reg alloc unchanged",
   "by": "opencode-hy4-flash-free-2",
@@ -30628,15 +30556,6 @@
   "score_before": 2850,
   "score_after": 2625,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
- },
- {
-  "function": "func_80055130",
-  "text": "Score 100 (one missing instruction). Target insns 96/97 after `jal func_8004B210; addiu $a1,$sp,0x10`: `lw $v0,0x1F4($s0); sll $v1,$v0,2`, where v1 is dead. Candidate emits the lw via `*(volatile s32 *)((s8 *)arg0 + 0x1F4);` but GCC DCEs any `<< 2` on it. Rechecked current inputs: saved_best 100. Tried: `<< 2` (100), `*4` (100), volatile u32 `<<2` (100), comma forms (100), two volatile reads (200), non-volatile `<<2` (200 - both lw and sll gone), volatile local with `d <<= 2` (311), `if (d << 2) {}` (100). compiler_experiments: KMC -O1 -g 300, KMC -O1 260, SN -g 23924 (current flags best). try_local_repairs 3 options all worse; prove_chain dead_local_stage/index_shift_spelling/statement_slide/temp_operand_stage found no child <100. Brief hint: 8/12 matched neighbours use KMC -O1 -g but that profile scores far worse here. Saved_best revision f86f4f7141f7f891db24 retained.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796016880.315152,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
  },
  {
   "function": "func_8003C234",
@@ -34040,15 +33959,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:72a30cfee54a387de7ef46bb73d7955f6193afe873ed3b86a3f9f25f8c9e99f6"
  },
  {
-  "function": "func_80055130",
-  "text": "Score 100 (111 target insns, 110 candidate). Only missing instruction is target `sll $v1,$v0,2` immediately after `lw $v0,0x1F4($s0)` (after `jal func_8004B210; addiu $a1,$sp,0x10`); v1 is dead. Tried: `load << 2` / `load * 4` expression statements and dead-local assignments (DCE'd, score 100); assigning shifted value to sp10 slots (score 105: emits `sll $v0,$v0,2` + extra `sw $v0,0x10($sp)`); volatile local (111); sp10 index store (305); register keyword (still sll v0 + store); overwrite-store variants (105-628); compiler/flag sweeps (100 or worse). Shift can be emitted into $v0 with a store, but suppressing the store also removes the shift.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796038071.7837172,
-  "score_before": 102,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
- },
- {
   "function": "func_80065FCC",
   "text": "Best 915 at rev 011df861241108883312. Target has four byte->scratch `move` copies before each *624 chain; candidate coalesces them and also emits `andi` for the second byte. Tried this session: u8/s16 inline rewrite 5200, inline expressions 5380, copy-before-multiply 1340, u8 temp_a3 + copy 1340. Flags all 915; KMC 1680. See prior notes for many failed variants.",
   "by": "opencode-hy4-flash-free-3",
@@ -35903,15 +35813,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:7ec3dd5e749109b4daa18ff95836052fd4875f0e0b19787a291e4acdf5adde76"
  },
  {
-  "function": "func_80055130",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 97; 1 differing rows (1 deleted; advisory).\nTarget: sll $v1, $v0, 2\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $a1, $sp, 0x10\n  = lw $v0, 0x1f4($s0)\n< T: sll $v1, $v0, 2 | C: \n  = lhu $v0, 0x176($s0)\n  = addiu $v0, $v0, -1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796054338.3750532,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
- },
- {
   "function": "func_800473BC",
   "text": "Saved best revision 6f40054e97f60ecf2fba scores 230 (rechecked); source has combined guard for mode 0x47/range 0x26\u20130x27 then mode 0x3F check. Local repairs and explicit guard variants were neutral/worse. A rewritten nested guard scored 815; target retained control structure differs: target bne/beqz branches, jump to common mode-test block, and loads D_80093278 into $a0; best C currently loads into $v0 and places the initial ret zero in $a0. Next step: try restructuring early return as a separate nested conditional with explicit `if (mode == 0x47) return ...;` before the 0x3F test, preserving target branch convergence.",
   "by": "api-route-llm-1",
@@ -37221,15 +37122,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:650518d81f4f438653d551fe6a8369600b60d667038f1c63c0fff4a7939d7781"
  },
  {
-  "function": "func_80055130",
-  "text": "Rechecked score 100: only dead `sll $v1,$v0,2` after post-call field read is missing. Conditional stack writes and known-zero mask tests on the shift worsened to 305\u2013505 (extra live code). Prior dead-local and profile trials are documented.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796410223.8505201,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
- },
- {
   "function": "func_80065FCC",
   "text": "Fixed the tie-break swap to save the left byte before overwriting and set the flag after stores, 915\u2192550. The tail now matches apart from branch offsets; remaining differences are four scratch copies in record scaling. Explicit shifts (675), same-variable load/product scratch (665), declaration and byte-type combinations (\u2265550) did not improve.",
   "by": "api-gpt-6.2-sol-2",
@@ -38325,15 +38217,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
- },
- {
-  "function": "func_80055130",
-  "text": "Score 100; only the dead sll $v1,$v0,2 after +0x1F4 load missing. Register volatile initialized local got 111; plain discarded shift ties, impossible branches either disappear or add live code.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796424862.3532958,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
  },
  {
   "function": "func_8004DB9C",
@@ -46136,5 +46019,131 @@
   "score_before": 390,
   "score_after": 390,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:31da5c45de9e49b5f5d307f3aa6efd6824e437ae86689f9ee114b8ccd2ddbcfa"
+ },
+ {
+  "function": "func_80055130",
+  "text": "Best 200 (SN64 0001 own profile). Two fixes worked: declaring D_800958D0 as `extern u16 D_800958D0[]` instead of `extern s32` gives the target's `lui/addiu` address form (515\u2192215), and computing `var_a0 = var_a0 + 1` in place instead of a separate temp gives `addiu $a0,$a0,1` (215\u2192200). Only two target instructions remain missing, immediately after `jal func_8004B210`: `lw $v0,0x1F4($s0); sll $v1,$v0,2` (a dead index computation). Tried a 3-iteration loop filling sp10 (score 2005, much worse), all six local-repair families (neutral or worse), and gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g on the original draft (715). Saved best restored as current candidate.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795909794.4958332,
+  "score_before": 515,
+  "score_after": 200,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
+ },
+ {
+  "function": "func_80055130",
+  "text": "Best 200 (98.1%), revision eddf06388346d772db2c, own profile. Cleaned the m2c \"_web\" temporaries (temp_a2, temp_v0_3) into plain names with no score change. Only residual: after the jal func_8004B210 the target reloads `lw $v0,0x1f4($s0)` and computes `sll $v1,$v0,2`, and the value is never used. Adding `(void)*(s32*)(arg0+0x1F4);` after the call gave identical 200 (the compiler drops the dead read). Next step: the shift suggests an indexed access whose result is dead, e.g. a volatile read of a word table at arg0->0x1F4 (index*4); try `volatile s32 *` read, or an indexed read of a table declared with `s32` element type right after func_8004B210.",
+  "by": "claude-haiku-3",
+  "created_at": 1795919573.80136,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
+ },
+ {
+  "function": "func_80055130",
+  "text": "Saved best (rev 47b37d31, 200, 98.1%) reconfirmed under own profile: 200. Only residual: target emits `lw $v0,0x1f4($s0)` + `sll $v1,$v0,2` after the func_8004B210 call (target instructions 96-97), and no C form has produced them: a plain `(void)` read is dropped and the other attempts only shuffled registers. Possibly a dead read of arg0->0x1f4 used in a discarded index, or part of the sp10 initialisation order. Tried in this session: nothing new beyond the saved best (6 compiles, 0 improvements). Next step: try writing the read as an index expression whose result feeds a store that is later overwritten (e.g. `sp10[1] = ...` placed after the call), or check the 'sp10' layout (s32[3]) against the target's frame (0x20 stack).",
+  "by": "claude-haiku-5",
+  "created_at": 1795920533.554894,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
+ },
+ {
+  "function": "func_80055130",
+  "text": "Saved best 47b37d31d6411e3ce88b (score 200) stays the candidate to inherit. The volatile-local experiment (de9d638754f76ab9d0b4, score 311) is worse and should not be reused. The residual is a dead `lw 0x1F4` + `sll 2` that no C form has kept without a spill. Moving on.",
+  "by": "claude-haiku-1",
+  "created_at": 1795921566.437554,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
+ },
+ {
+  "function": "func_80055130",
+  "text": "Score 100 (1 mismatch row): target has dead `lw $v0,0x1F4($s0); sll $v1,$v0,2` after func_8004B210. Standalone `*(volatile s32 *)((s8*)arg0+0x1F4);` recovers the lw but GCC always deletes any derived `<<2`/address arithmetic. Tried variants 1-6 twice; compiler profiles (current is best, KMC 400/360/5065); local repairs. Note the 4-word gap at 0x1C(sp) in the 0x28-byte frame hints at a possible sp10[4] / indexed store origin.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795929018.114429,
+  "score_before": 200,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
+ },
+ {
+  "function": "func_80055130",
+  "text": "Sole mismatch: target's dead `sll $v1,$v0,2` after `lw $v0,0x1F4($s0)` past func_8004B210 call; best C emits only the lw (score 100). Tried volatile read*4 (100), dead pointer indexed by field 0x1F4 into D_800958D0/arg0/sp10 (200, both lw+sll gone), volatile-index null-base (100). 872+ repair proposals measured with no improvement. Best restored at revision f86f4f7141f7f891db24.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795975109.795775,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
+ },
+ {
+  "function": "func_80055130",
+  "text": "One missing insn: target has lw $v0,0x1F4($s0); sll $v1,$v0,2 after func_8004B210 call; best C emits only lw via volatile read. Declaration initializer with <<2 moves lw to function start (235) and still no sll. try_local_repairs 180/102/100, prove_chain 873 children no gain. Hint from learnings: a value used twice can keep dead derived arithmetic; try a second dead use of the loaded value or an opaque symbol base.\nsix if/switch shift variants all 100; declaration initializer 235 (load hoisted, sll still missing); prove_chain 873 children no gain\nno improvement this session",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1795991716.780566,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
+ },
+ {
+  "function": "func_80055130",
+  "text": "Score 100 (99% match, 111 target insns, candidate 110). Exactly one differing row: target has dead `sll $v1, $v0, 2` immediately after `lw $v0, 0x1F4($s0)` (~target instruction 97/98, right after `jal func_8004B210` / `addiu $a1,$sp,0x10`). Everything else (registers, stack slots, order) matches. The dead load is currently written as `*(volatile s32 *)((s8 *)arg0 + 0x1F4);` which emits the lw but GCC drops the shift. Tried and judged: `{s32 dead_idx = ... << 2;}` and `... * 4;` (both still score 100, shift dropped \u2014 same single-missing-sll diff); `volatile s32 dead_idx = ... << 2;` (score 111, 8 diffs); `*(volatile s32 *)... << 2;` (100, unchanged); `dead_idx = dead_idx;` (100, unchanged); try_local_repairs families adjacent_array_store_order (102), volatile_cast_unpin (200), repeated_index_argument (430) \u2014 all worse. Compiler experiments: gcc-2.7.2-kmc (300), sn-n64-272-0004 (260), 0006/970404 (1160/1560), gcc-2.8.1-pm-sn-as (1160), ido-7.1 (won't compile). sn-n64-272-0001 and -as0004 both score 100. ~100 prior compiles across 10 agents; no approach has recovered the sll.\nReplacing the dead volatile read with a shifted dead local (`<< 2`, `* 4`, volatile local, comma/cast variants); KMC and alternate SN64 compilers; try_local_repairs families volatile_cast_unpin / adjacent_array_store_order / repeated_index_argument.\nAll shifted-dead-local forms produced the identical single-missing-sll diff at score 100 (shift optimized away); volatile local gave score 111 with 8 diffs; all alternate compilers scored 260 or worse; all local-repair families scored worse. No candidate has emitted the target sll.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796008969.93578,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
+ },
+ {
+  "function": "func_80055130",
+  "text": "Score 100 (one missing instruction). Target insns 96/97 after `jal func_8004B210; addiu $a1,$sp,0x10`: `lw $v0,0x1F4($s0); sll $v1,$v0,2`, where v1 is dead. Candidate emits the lw via `*(volatile s32 *)((s8 *)arg0 + 0x1F4);` but GCC DCEs any `<< 2` on it. Rechecked current inputs: saved_best 100. Tried: `<< 2` (100), `*4` (100), volatile u32 `<<2` (100), comma forms (100), two volatile reads (200), non-volatile `<<2` (200 - both lw and sll gone), volatile local with `d <<= 2` (311), `if (d << 2) {}` (100). compiler_experiments: KMC -O1 -g 300, KMC -O1 260, SN -g 23924 (current flags best). try_local_repairs 3 options all worse; prove_chain dead_local_stage/index_shift_spelling/statement_slide/temp_operand_stage found no child <100. Brief hint: 8/12 matched neighbours use KMC -O1 -g but that profile scores far worse here. Saved_best revision f86f4f7141f7f891db24 retained.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796016880.315152,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
+ },
+ {
+  "function": "func_80055130",
+  "text": "Score 100 (111 target insns, 110 candidate). Only missing instruction is target `sll $v1,$v0,2` immediately after `lw $v0,0x1F4($s0)` (after `jal func_8004B210; addiu $a1,$sp,0x10`); v1 is dead. Tried: `load << 2` / `load * 4` expression statements and dead-local assignments (DCE'd, score 100); assigning shifted value to sp10 slots (score 105: emits `sll $v0,$v0,2` + extra `sw $v0,0x10($sp)`); volatile local (111); sp10 index store (305); register keyword (still sll v0 + store); overwrite-store variants (105-628); compiler/flag sweeps (100 or worse). Shift can be emitted into $v0 with a store, but suppressing the store also removes the shift.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796038071.7837172,
+  "score_before": 102,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
+ },
+ {
+  "function": "func_80055130",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 97; 1 differing rows (1 deleted; advisory).\nTarget: sll $v1, $v0, 2\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $a1, $sp, 0x10\n  = lw $v0, 0x1f4($s0)\n< T: sll $v1, $v0, 2 | C: \n  = lhu $v0, 0x176($s0)\n  = addiu $v0, $v0, -1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796054338.3750532,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
+ },
+ {
+  "function": "func_80055130",
+  "text": "Rechecked score 100: only dead `sll $v1,$v0,2` after post-call field read is missing. Conditional stack writes and known-zero mask tests on the shift worsened to 305\u2013505 (extra live code). Prior dead-local and profile trials are documented.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796410223.8505201,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
+ },
+ {
+  "function": "func_80055130",
+  "text": "Score 100; only the dead sll $v1,$v0,2 after +0x1F4 load missing. Register volatile initialized local got 111; plain discarded shift ties, impossible branches either disappear or add live code.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796424862.3532958,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
+ },
+ {
+  "function": "func_80055130",
+  "text": "Score 100 verified: only the dead sll after +0x1F4 remains. Register-volatile assignment still gets score 111; discarded volatile shift, dead local and empty switch all tie baseline; stack store loses the original load (105).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796478360.1927428,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
  }
 ]
