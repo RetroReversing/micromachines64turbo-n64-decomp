@@ -14,7 +14,7 @@ inline static s32 scale_height(s32 h, int shift, s32 dist) { return ((s32)(h << 
 void func_80046518(void *arg0) {
   struct { u8 a[0x14]; u8 b[0xC]; u16 v[3]; } scratch;
 #define sp38 scratch.v
-  s32 x, y, bound_y, bound_x, ret, distance, min, tag;
+  s32 x, y, bound_x, bound_y, ret, distance, min, tag;
   void *obj;
   bound_x = D_80094450;
   bound_y = D_80094454;
@@ -30,7 +30,7 @@ void func_80046518(void *arg0) {
     tag = func_80047388(obj);
     min = 1;
     if (W(obj,0x18) < 0x191) min = D_80094458;
-    distance = func_8004AEA4(obj + 8, sp38);
+    do { do { distance = func_8004AEA4(obj + 8, sp38); } while (0); } while (0);
     if (distance < min || D_80132834 / 4 < distance) {
       s32 i = INDEX;
       if (i >= 0) { func_80044B70(i); INDEX = -1; B(obj,0x64) = 0; }
@@ -115,3 +115,4 @@ finish: ;
     obj = *(void **)((s8 *)obj+0x20);
   } while (obj != NULL);
 }
+

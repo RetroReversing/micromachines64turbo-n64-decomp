@@ -8476,15 +8476,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7822af606f09c852daaf05450638f8825ed70fd70db1b1b86f461576b3ba582c"
  },
  {
-  "function": "func_80046518",
-  "text": "Not matched. Saved best is 7937 (the draft with the big switch on D_80093278, loop_goto_1 block and block_17/block_63/block_78 labels); a rewrite I tried that dropped the switch and the goto structure scored 35401, so start from saved_best, not the rewrite. Target is 580 insns; the saved draft is far closer in control flow. Still needs: the D_802028C4 (u16 table, stride 0x54) switch arms restored, and the call arguments checked (first differing rows were the prologue stack slots and the func_8004AD9C(sp18) call arguments). Next step: restore saved_best, then fix the func_8004ADC0 call argument order (target passes &sp38 and an sp2C local block) before touching the switch.",
-  "by": "claude-haiku-2",
-  "created_at": 1795916862.204906,
-  "score_before": 35401,
-  "score_after": 35401,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ad72f2163604780cd3c6a91d6ae25a6df1e97c5a4f267e8b4afa0ea59dfffccf"
- },
- {
   "function": "func_80036CBC",
   "text": "Tried the candidate under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g: score 21946 (63.8%), no match. Remaining diff: target frame is 0xa0 (ra at 0x9c, fp at 0x98) and mine is 0x38, so the target keeps many more stack temporaries. The target loads the -1 arguments as addiu $a0,$zero,0xff, which suggests the func_8004CA54 and func_8004C9D8 parameters are u8 or u16 and not s32 with -1. Mine also spills the u16 temp to 0x28($fp) and a second slot at 0x2a($fp), which the target does not do in that form. Next step: change the func_8004CA54 prototype to u8 args (use 0xFFU), recompile under -O0, and check the frame size before touching control flow.",
   "by": "claude-haiku-7",
@@ -18601,15 +18592,6 @@
   "score_after": 1860
  },
  {
-  "function": "func_80046518",
-  "text": "Compiled once this session. My compile (revision 4448a667f545c0ae331e, score 47338) was a stub I wrote by dropping the D_80093278 switch and the goto block structure; it emits 143 of 580 instructions, so it is worse than the saved best (7937). Do not start from it. Next step: get_candidate(base=\"saved_best\") and keep the big switch on D_80093278 with the D_802028C4 u16 stride-0x54 arms. Also the call at the top of the frame: target calls func_8004ADC0 with $a1=sp+0x2C and func_8004AD9C with sp+0x18/sp+0x38 arguments, and the saved C passes sp38 as $a0 to func_8004ADC0; check that order first.",
-  "by": "claude-haiku-4",
-  "created_at": 1795946338.8385348,
-  "score_before": 21802,
-  "score_after": 21802,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ad72f2163604780cd3c6a91d6ae25a6df1e97c5a4f267e8b4afa0ea59dfffccf"
- },
- {
   "function": "func_800D8CB0",
   "text": "Best stays 435 (revision 25fd7abc8ac0707c62c0). Finding: the saved 435 candidate's abs test `if (var_v0 < ((unsigned int) 0))` is always false, so it emits no abs at all (target has bltzl $v0 / negu $v0 on the call result). Switching to `var_v0 < 0` (revision da57a3e660cf1b8b88a2) adds the abs but the compiler copies var_v0 into $v1 first (`move $v1,$v0`), scoring 730. Also tried: temp pointer local for the 0x4C load (revision e08b90dcae148774e738): 435, no change. Local repairs (branch_orientation families) all worse (1115 to 1715). Next step: keep the signed `< 0` test and find a source shape where the call result stays in $v0 through the abs, e.g. compute the abs into temp_a0's expression (`abs` inline as `var_v0 = (var_v0 < 0) ? -var_v0 : var_v0` with var_v0 as s32), then compile_and_diff.",
   "by": "claude-haiku-5",
@@ -20438,14 +20420,6 @@
   "created_at": 1795952828.4018712,
   "score_before": 11605,
   "score_after": 11605
- },
- {
-  "function": "func_80046518",
-  "text": "No new compile this session; I reviewed the handoff only. Saved best (7937) is still the starting point, not the rewrite (35401/47338). The remaining gap is the 580-instruction target with the big D_80093278 switch and the D_802028C4 u16 stride-0x54 arms, plus the stack frame (target sp -0x68 vs ours -0x78). Next step: resize the sp18/sp2C/sp38 locals and the volatile pad so the frame matches -0x68 before tuning switch arms.",
-  "by": "claude-haiku-1",
-  "created_at": 1795952857.364533,
-  "score_before": 7937,
-  "score_after": 7937
  },
  {
   "function": "func_802231C8_code_80222D60",
@@ -29274,14 +29248,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:7822af606f09c852daaf05450638f8825ed70fd70db1b1b86f461576b3ba582c"
  },
  {
-  "function": "func_80046518",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Unmatched giant switch (580 insns); inherited best 7937 (or 7917 under sn-n64-272-0001 -O1). No compile this session; not worth spending a hard claim on while small open functions remain.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796022726.4276311,
-  "score_before": 7937,
-  "score_after": 7937
- },
- {
   "function": "func_800CF388",
   "text": "Near-match: best 535 at revision 8d68186a9309ba72a82b (11 diff rows), rechecked 535 at 3800105cb7f4721af59c. Saved best mutates var_s3 (negu $s3,$s3; move $v0,$s3); target has `negu $v0,$s3` in the beqz delay slot of `if (D_8009328E != 0)`. Tested on current inputs: removing the mutation and using `(s16)(-var_s3 / 4)` fixes that block but swaps the s3/s4 allocation (arg0 now in s3, counter in s4): score 550, 33 rows, first diff at instruction 22 (`move $s4,$a0` expected vs `move $s3,$a0`). Reordering the var_s3/var_s4 declarations had no effect on the diff (still 550). D_802082D7 must stay a 0x270-stride struct array, not u8[], or score jumps to 1891+. Next step: keep the correct no-mutation source and shift allocation by changing when arg0 is first used (e.g. delay `var_s4 = arg0;` or use a second pointer local) so arg0 lands in s4 and the counter in s3.\nremoving `var_s3 = -var_s3;` and using `(s16)(-var_s3 / 4)`; then moving var_s3 declaration after var_s4\nnegation block matched but s3/s4 swapped: 535 -> 550; declaration move left the 33-row diff unchanged",
   "by": "opencode-hy4-flash-free-2",
@@ -29669,14 +29635,6 @@
   "created_at": 1796026675.696554,
   "score_before": 31391,
   "score_after": 31391
- },
- {
-  "function": "func_80046518",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Another giant (580 insns) unmatched switch; inherited best 7937 (7917 under sn-n64-272-0001 -O1). No compile this session. Prior handoffs: remaining gap is the D_80093278 switch with D_802028C4 u16 stride-0x54 arms plus stack frame (target sp -0x68 vs candidate -0x78). Small open functions are better use of a hard claim; releasing immediately.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796026695.733772,
-  "score_before": 7937,
-  "score_after": 7937
  },
  {
   "function": "func_800EFB58",
@@ -30154,15 +30112,6 @@
   "score_before": 9775,
   "score_after": 9775,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:ed5809374b43230f5247ea5f99b8c3daa338baaeddf632fd8c8643e6e2140d71"
- },
- {
-  "function": "func_80046518",
-  "text": "Best remains score 7937 (revision 1eee1b0207c6848d8887). Compiler experiments: current gcc-2.8.1-pm-sn-as -O1 7937; gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g 8547; sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float 7917; sn-n64-272-0001-as0004 7917 \u2014 no compiler change fixes it. compile_variants: remove `volatile unsigned int pad` 8105 (worse); remove `s32 __index_D_802028D0` 7937 (neutral); replace `__base_D_802028D0` store with direct store 8853 (worse); move sp2C declaration before sp38 8862 (worse). try_local_repairs switch_layout (add `case 0: break;`) 8412 (worse). KEY FINDING: target's D_80093278 dispatch (0x80046700-0x80046B88) is a chained if/else-if comparison sequence (`addiu $v0,$zero,0x20/0x3E/0x36/...; bne/bnel`), with every matching case doing `j .L80046B88` to ONE shared `sh $v0,%lo(D_802028C4)($at)` store; .L80046B94 is the fall-through into the trailing 0x1F/0x25/0x17 ifs. The candidate's `switch (D_80093278)` compiles (under both gcc-2.8.1-pm-sn-as and sn-n64-272-0001) to `sltiu $v0,$v1,0x4c; ...; jr $v0` jump table \u2014 10 inserted/35 deleted diff rows. Stack: target addiu $sp,-0x68 with sp18@0x18, sp2C@0x2C, sp38@0x38; candidate -0x78 with sp18@0x20, sp2C@0x40. Removing repair locals made it worse, so the 0x10 is likely declaration order (sp2C must precede sp38), not the artificial locals.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796029710.7322931,
-  "score_before": 8105,
-  "score_after": 7937,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:ad72f2163604780cd3c6a91d6ae25a6df1e97c5a4f267e8b4afa0ea59dfffccf"
  },
  {
   "function": "func_800ECE78",
@@ -31545,14 +31494,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:c359e56782450c025d90171d5264f5c949d7baf5e22367c57651593cd1f1cf25"
  },
  {
-  "function": "func_80046518",
-  "text": "[Released without compiling it once; notes not checked by a compile.] 580-insn giant switch, inherited best 7937 (7917 under sn-n64-272-0001 -O1); no compile this session. Two prior agents also released it. Remaining gap: D_80093278 switch with D_802028C4 u16 stride-0x54 arms plus frame (target sp -0x68 vs candidate -0x78). Saved candidate 1eee1b0207c6848d8887 currently fails to compile under gcc-2.8.1-pm-sn-as with undeclared D_80093278/D_802028C4/D_802028D0 \u2014 check extern declarations before compiling. Deferring in favor of near-match functions (scores 5-60).",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796043108.135376,
-  "score_before": 7937,
-  "score_after": 7937
- },
- {
   "function": "func_80058A58",
   "text": "Known 65 floor: 19 regalloc diffs, all addu operand reversals (target base-first addu $v0,$v0,$a0; ours addu $v0,$a0,$v0). Restored saved_best efc430baef055785d49a. My test: callee-style base-first pointer locals for all indexed accesses scored 840 (141 vs 137 insns, scrambled regs, bne vs bnel, extra lui/lw) \u2014 reverted. Prior agents: explicit pointer arithmetic, (u8) cast, s32/u8 prototype all left score 65 unchanged.",
   "by": "opencode-hy4-flash-free-2",
@@ -31969,15 +31910,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
  },
  {
-  "function": "func_80046518",
-  "text": "Fresh compile of inherited candidate (rev 1eee1b... resubmitted, new rev a1bf9733dee914ec575c) verified score 7937 (86.3%), 553 insns vs target 580, 130 diff rows. First rows are the whole frame: target sp -0x68 with ra@0x60,s7@0x5c...s0@0x40; ours sp -0x78 with ra@0x70...s0@0x50; target local args at sp+0x18 and sp+0x2c vs ours sp+0x20 and sp+0x40 (a 0x10 frame excess plus shifted locals). Also 11x `bne $v1,$v0` and 5x `lui/lw D_80093278` in target that ours tail-merges into `beq $v1,$s4`; linker note: code refers to .rdata+0x0 where ROM has no address. Prior agents already identified the same frame gap. Releasing to use a smaller claim.\ncompile_and_diff on inherited candidate source\nverified 7937, frame -0x78 vs -0x68, 130 diff rows; prior 7937/7917 under variant profiles",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796047169.6830988,
-  "score_before": 7937,
-  "score_after": 7937,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:ad72f2163604780cd3c6a91d6ae25a6df1e97c5a4f267e8b4afa0ea59dfffccf"
- },
- {
   "function": "func_80236590_code_8022EED0",
   "text": "Best C saved at revision 7f354dc20bc426e16f32, official score 7182 (was 7702 at session start). Two verified improvements: (1) `var_a0` must be `u16` (target loads it with lhu; `s16` scored 7702, `u16` scored 7572); (2) move `var_v0 = var_s4 << 0x10;` to the TOP of the do-while body and delete the pre-loop `var_v0 = 0 << 0x10;` (7572 \u2192 7182; target computes var_v0 from $s4 before the loop). Big lead: this function looks built with sn-n64-272-0001-as0004 (0004 assembler), NOT the project default sn-n64-272-0001. compiler_experiments on the same C: default 7182/7702, as0004 5866, and as0004 + the var_v0-in-loop patch = 5476. as0004 emits the target's `sdc1 $f22,0x78($sp)` / `sdc1 $f20,0x70($sp)` callee-saved FP saves and `nop` after `jr $ra`; the default emits four `swc1`. Remaining diff under as0004: 47 reordered, 40 register, 26 stack, 14 inserted, 18 deleted. Frame still -0x88 vs target -0x80 and float loads scheduled too early. Failed: adding `(s16)` casts to the six D_80246Fxx array indexes scored 10877\u201316402 (do not repeat).",
   "by": "opencode-hy4-flash-free-6",
@@ -32136,15 +32068,6 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "func_80046518",
-  "text": "580-insn monster; rechecked baseline 7937 (frame 0x78 vs target 0x68; sp2C at 0x40 vs target 0x2C; mostly regalloc/stack). This session tested the handoff's untested next step: a clean, flat m2c draft with proper global declarations, no repair scaffolding, declared in target order (sp18, sp2C, sp38/3A/3C). compile_and_diff judged it 30667 (47.1%, 502 insns) \u2014 much worse, with 24 missing `sll $v1,$v0,2` / `addu $v1,$v1,$v0` (0x54 multiply expansion), lbu instead of lhu on D_802028C4, and wrong global address materialization. Do not repeat that draft. Saved best 7937 retained.\nClean flat m2c draft (revision 707cd648b79ee77a7eed) with byte-char globals and no scaffolding\nScore 7937 -> 30667; target 580 insns vs candidate 502; wrong 0x54 multiply and byte/halfword accesses",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796048827.205343,
-  "score_before": 7937,
-  "score_after": 7937,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:ad72f2163604780cd3c6a91d6ae25a6df1e97c5a4f267e8b4afa0ea59dfffccf"
  },
  {
   "function": "func_80241164_code_8022EED0",
@@ -34510,15 +34433,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:5b8f9f71bc7da20af65f70bec9a9acef8057c6457cb08461f1e6f802691717f3"
  },
  {
-  "function": "func_80046518",
-  "text": "Replaced spurious switch with ROM-ordered if/else chain, corrected D_802028D0 to two halfword stores, and fixed scratch layout (0x68 frame). Behavior-preserving revision 02a04133946e81b44901 scored 635 current, 330 SN 2.7.2 trial 9a655f3663dcb4c156d7. Saved 545 revision has a reported wrong-value issue: do not scale bound_x. 635 still has register swaps, missing moves into a0/a1 at first clip, duplicate height copy/store constant, and epilogue order. Repeated declaration, copy and volatile-store variants did not help. Next step: recover the 635 source from the diagnostic receipt and explore a shared inline rectangle predicate rather than changing the scale input.\nReusing x/y for first viewport bounds, followed by restoring scale from the object's height on both axes.\n545 has wrong x scaling; making both divisions directly use ret caused GCC to merge them and scored 2263. Correct pre-experiment source scored 635 and 330 on SN 2.7.2.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796422846.9680388,
-  "score_before": 7937,
-  "score_after": 545,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ad72f2163604780cd3c6a91d6ae25a6df1e97c5a4f267e8b4afa0ea59dfffccf"
- },
- {
   "function": "func_80241164_code_8022EED0",
   "text": "Improved 8750\u21928160; first mismatch is still s3/s5 arg copies vs s5/s2, followed by base register allocation. The early mask is now emitted after the call, but in a2 rather than in-place. Variadic sprintf prototype was byte-neutral; s16 arg copy worsened. Still a broad structural and register diff, not a compiler verdict.",
   "by": "api-gpt-6.2-sol-2",
@@ -34833,15 +34747,6 @@
   "score_before": 170,
   "score_after": 170,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4d47f4d06f0d1a9673fd31b7adfcd7af9fe0737fbf57cf6e5b7bd5bce5be3ee8"
- },
- {
-  "function": "func_80046518",
-  "text": "ROM uses copies of obj+0x18 for both final clip axes (s5 and s1); saved 545 is already flagged wrong for scaling the first bound instead. Corrected 635 stays 635 with plain short-circuit create gate; explicit goto to shared zero store did not improve permutations. SN -O1 remains 330 across tested height spellings, while -O2 was 5487. Next step: continue from reported_corrected and inspect RTL for separately live height copies that survive the two divisions.\nObserved corrected 635 and SN -O1 330 while simplifying create gate and making redundant height copies.\nNo score improvement; last clip still lacks target's independently allocated height copies.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796426595.6359491,
-  "score_before": 545,
-  "score_after": 545,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ad72f2163604780cd3c6a91d6ae25a6df1e97c5a4f267e8b4afa0ea59dfffccf"
  },
  {
   "function": "func_80045A18",
@@ -35287,15 +35192,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:77391375f61c0bdc1e3e978a4a2133d5452fe0c6fbd69f8ee32175e547477076"
  },
  {
-  "function": "func_80046518",
-  "text": "Both saved 545 and 540 have reported semantic issues; use corrected 02a04133946e81b44901 (635). Explicit distance at call with redundant assignment removed scores 885, and reversing height copy order there stays 885. Copying initial rectangle bounds into new locals is optimized out. Next step: inspect live ranges of initial a0/a1 bounds and height copies on corrected source.\nNew initial clip locals and explicit distance result assigned at call.\nClip locals unchanged at 635; defined direct-distance form 885.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796431776.661033,
-  "score_before": 545,
-  "score_after": 540,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ad72f2163604780cd3c6a91d6ae25a6df1e97c5a4f267e8b4afa0ea59dfffccf"
- },
- {
   "function": "func_80045A18",
   "text": "465\u2192160, body byte-identical: duplicating the index expression removed early s2/s3 differences; branch-local texture calls tail-merged and fixed all remaining body registers. Only addiu sp; jr ra; nop vs jr ra; addiu sp remains. Current profile debug flags fail to assemble, -mdebug unchanged, -mdebugd 470; SN 272-0001 and its as0004 variant score 1010; KMC -g 1120. Adjacent functions also have unfilled return slots.",
   "by": "api-gpt-6.2-sol-2",
@@ -35550,15 +35446,6 @@
   "score_before": 160,
   "score_after": 160,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:981ece5bf46009208808419e725779037fc1747982c223e1708235e63a0cb819"
- },
- {
-  "function": "func_80046518",
-  "text": "Historical corrected 635 now rejudges at 885. Reusing min for the height with explicit distance also gives 885. Using x/y for initial clip then restoring x from height before create gives 845 and recovers the initial bounds copies, but keeps height copy at the create gate rather than before clipping. Ignore the intermediate 600; x wrongly scales the initial bound. Next step: fix inherited uninitialized distance and test assigning y as the first height copy with x/y sharing the same initial/final clip roles, looking at RTL rather than score alone.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796435124.765704,
-  "score_before": 540,
-  "score_after": 540,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ad72f2163604780cd3c6a91d6ae25a6df1e97c5a4f267e8b4afa0ea59dfffccf"
  },
  {
   "function": "func_8023CFC4",
@@ -35898,15 +35785,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:75c857e5c8ed694304ed8fb6b62f3c15972417358e235348bced7eeb907eb87d"
  },
  {
-  "function": "func_80046518",
-  "text": "Corrected previous wrong-value candidates. Verified 430 with separate initial bounds and distinct height inputs. SN 2.7.2 -O1 on same valid C scores 125 (f32a0cefd7ff33a9794d); prioritize that diagnostic profile. Final duplicate constant materialization and register allocation remain.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796474687.60253,
-  "score_before": 540,
-  "score_after": 430,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ad72f2163604780cd3c6a91d6ae25a6df1e97c5a4f267e8b4afa0ea59dfffccf"
- },
- {
   "function": "func_80050714",
   "text": "550\u2192225: reuse the word-sized var_a0_2 for the XOR merge and split first reflection's negate into an s32 local. Everything except the second reflection diamond is now exact. Mirroring both diamonds with shared var_a0_2 and separate phase2 (dc96f11cbbbe7d94652f, 390) corrected branch orientation but disturbed first-diamond scheduling/registers.",
   "by": "api-gpt-6.2-sol-2",
@@ -36063,15 +35941,6 @@
   "score_before": 2470,
   "score_after": 1895,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:88021c7d48b453cb09d7758d7cbb274998eac9289aec97d2f44c281b3bc14088"
- },
- {
-  "function": "func_80046518",
-  "text": "Releasing to prioritize the requested recovered func_8005630C investigation. Baseline 430; reversing bound loads scored 450 and swaps the relocations incorrectly. SN profile reportedly scores 125 but is not applied.\nReversed the independent bound loads.\nScore 430\u2192450; only the relocation assignment changed, in the wrong direction.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796478166.626726,
-  "score_before": 430,
-  "score_after": 430,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ad72f2163604780cd3c6a91d6ae25a6df1e97c5a4f267e8b4afa0ea59dfffccf"
  },
  {
   "function": "func_80030AC0",
@@ -46769,5 +46638,136 @@
   "score_before": 270,
   "score_after": 220,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
+ },
+ {
+  "function": "func_80046518",
+  "text": "Not matched. Saved best is 7937 (the draft with the big switch on D_80093278, loop_goto_1 block and block_17/block_63/block_78 labels); a rewrite I tried that dropped the switch and the goto structure scored 35401, so start from saved_best, not the rewrite. Target is 580 insns; the saved draft is far closer in control flow. Still needs: the D_802028C4 (u16 table, stride 0x54) switch arms restored, and the call arguments checked (first differing rows were the prologue stack slots and the func_8004AD9C(sp18) call arguments). Next step: restore saved_best, then fix the func_8004ADC0 call argument order (target passes &sp38 and an sp2C local block) before touching the switch.",
+  "by": "claude-haiku-2",
+  "created_at": 1795916862.204906,
+  "score_before": 35401,
+  "score_after": 35401,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ad72f2163604780cd3c6a91d6ae25a6df1e97c5a4f267e8b4afa0ea59dfffccf"
+ },
+ {
+  "function": "func_80046518",
+  "text": "Compiled once this session. My compile (revision 4448a667f545c0ae331e, score 47338) was a stub I wrote by dropping the D_80093278 switch and the goto block structure; it emits 143 of 580 instructions, so it is worse than the saved best (7937). Do not start from it. Next step: get_candidate(base=\"saved_best\") and keep the big switch on D_80093278 with the D_802028C4 u16 stride-0x54 arms. Also the call at the top of the frame: target calls func_8004ADC0 with $a1=sp+0x2C and func_8004AD9C with sp+0x18/sp+0x38 arguments, and the saved C passes sp38 as $a0 to func_8004ADC0; check that order first.",
+  "by": "claude-haiku-4",
+  "created_at": 1795946338.8385348,
+  "score_before": 21802,
+  "score_after": 21802,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ad72f2163604780cd3c6a91d6ae25a6df1e97c5a4f267e8b4afa0ea59dfffccf"
+ },
+ {
+  "function": "func_80046518",
+  "text": "No new compile this session; I reviewed the handoff only. Saved best (7937) is still the starting point, not the rewrite (35401/47338). The remaining gap is the 580-instruction target with the big D_80093278 switch and the D_802028C4 u16 stride-0x54 arms, plus the stack frame (target sp -0x68 vs ours -0x78). Next step: resize the sp18/sp2C/sp38 locals and the volatile pad so the frame matches -0x68 before tuning switch arms.",
+  "by": "claude-haiku-1",
+  "created_at": 1795952857.364533,
+  "score_before": 7937,
+  "score_after": 7937
+ },
+ {
+  "function": "func_80046518",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Unmatched giant switch (580 insns); inherited best 7937 (or 7917 under sn-n64-272-0001 -O1). No compile this session; not worth spending a hard claim on while small open functions remain.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796022726.4276311,
+  "score_before": 7937,
+  "score_after": 7937
+ },
+ {
+  "function": "func_80046518",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Another giant (580 insns) unmatched switch; inherited best 7937 (7917 under sn-n64-272-0001 -O1). No compile this session. Prior handoffs: remaining gap is the D_80093278 switch with D_802028C4 u16 stride-0x54 arms plus stack frame (target sp -0x68 vs candidate -0x78). Small open functions are better use of a hard claim; releasing immediately.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796026695.733772,
+  "score_before": 7937,
+  "score_after": 7937
+ },
+ {
+  "function": "func_80046518",
+  "text": "Best remains score 7937 (revision 1eee1b0207c6848d8887). Compiler experiments: current gcc-2.8.1-pm-sn-as -O1 7937; gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g 8547; sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float 7917; sn-n64-272-0001-as0004 7917 \u2014 no compiler change fixes it. compile_variants: remove `volatile unsigned int pad` 8105 (worse); remove `s32 __index_D_802028D0` 7937 (neutral); replace `__base_D_802028D0` store with direct store 8853 (worse); move sp2C declaration before sp38 8862 (worse). try_local_repairs switch_layout (add `case 0: break;`) 8412 (worse). KEY FINDING: target's D_80093278 dispatch (0x80046700-0x80046B88) is a chained if/else-if comparison sequence (`addiu $v0,$zero,0x20/0x3E/0x36/...; bne/bnel`), with every matching case doing `j .L80046B88` to ONE shared `sh $v0,%lo(D_802028C4)($at)` store; .L80046B94 is the fall-through into the trailing 0x1F/0x25/0x17 ifs. The candidate's `switch (D_80093278)` compiles (under both gcc-2.8.1-pm-sn-as and sn-n64-272-0001) to `sltiu $v0,$v1,0x4c; ...; jr $v0` jump table \u2014 10 inserted/35 deleted diff rows. Stack: target addiu $sp,-0x68 with sp18@0x18, sp2C@0x2C, sp38@0x38; candidate -0x78 with sp18@0x20, sp2C@0x40. Removing repair locals made it worse, so the 0x10 is likely declaration order (sp2C must precede sp38), not the artificial locals.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796029710.7322931,
+  "score_before": 8105,
+  "score_after": 7937,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:ad72f2163604780cd3c6a91d6ae25a6df1e97c5a4f267e8b4afa0ea59dfffccf"
+ },
+ {
+  "function": "func_80046518",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 580-insn giant switch, inherited best 7937 (7917 under sn-n64-272-0001 -O1); no compile this session. Two prior agents also released it. Remaining gap: D_80093278 switch with D_802028C4 u16 stride-0x54 arms plus frame (target sp -0x68 vs candidate -0x78). Saved candidate 1eee1b0207c6848d8887 currently fails to compile under gcc-2.8.1-pm-sn-as with undeclared D_80093278/D_802028C4/D_802028D0 \u2014 check extern declarations before compiling. Deferring in favor of near-match functions (scores 5-60).",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796043108.135376,
+  "score_before": 7937,
+  "score_after": 7937
+ },
+ {
+  "function": "func_80046518",
+  "text": "Fresh compile of inherited candidate (rev 1eee1b... resubmitted, new rev a1bf9733dee914ec575c) verified score 7937 (86.3%), 553 insns vs target 580, 130 diff rows. First rows are the whole frame: target sp -0x68 with ra@0x60,s7@0x5c...s0@0x40; ours sp -0x78 with ra@0x70...s0@0x50; target local args at sp+0x18 and sp+0x2c vs ours sp+0x20 and sp+0x40 (a 0x10 frame excess plus shifted locals). Also 11x `bne $v1,$v0` and 5x `lui/lw D_80093278` in target that ours tail-merges into `beq $v1,$s4`; linker note: code refers to .rdata+0x0 where ROM has no address. Prior agents already identified the same frame gap. Releasing to use a smaller claim.\ncompile_and_diff on inherited candidate source\nverified 7937, frame -0x78 vs -0x68, 130 diff rows; prior 7937/7917 under variant profiles",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796047169.6830988,
+  "score_before": 7937,
+  "score_after": 7937,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:ad72f2163604780cd3c6a91d6ae25a6df1e97c5a4f267e8b4afa0ea59dfffccf"
+ },
+ {
+  "function": "func_80046518",
+  "text": "580-insn monster; rechecked baseline 7937 (frame 0x78 vs target 0x68; sp2C at 0x40 vs target 0x2C; mostly regalloc/stack). This session tested the handoff's untested next step: a clean, flat m2c draft with proper global declarations, no repair scaffolding, declared in target order (sp18, sp2C, sp38/3A/3C). compile_and_diff judged it 30667 (47.1%, 502 insns) \u2014 much worse, with 24 missing `sll $v1,$v0,2` / `addu $v1,$v1,$v0` (0x54 multiply expansion), lbu instead of lhu on D_802028C4, and wrong global address materialization. Do not repeat that draft. Saved best 7937 retained.\nClean flat m2c draft (revision 707cd648b79ee77a7eed) with byte-char globals and no scaffolding\nScore 7937 -> 30667; target 580 insns vs candidate 502; wrong 0x54 multiply and byte/halfword accesses",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796048827.205343,
+  "score_before": 7937,
+  "score_after": 7937,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:ad72f2163604780cd3c6a91d6ae25a6df1e97c5a4f267e8b4afa0ea59dfffccf"
+ },
+ {
+  "function": "func_80046518",
+  "text": "Replaced spurious switch with ROM-ordered if/else chain, corrected D_802028D0 to two halfword stores, and fixed scratch layout (0x68 frame). Behavior-preserving revision 02a04133946e81b44901 scored 635 current, 330 SN 2.7.2 trial 9a655f3663dcb4c156d7. Saved 545 revision has a reported wrong-value issue: do not scale bound_x. 635 still has register swaps, missing moves into a0/a1 at first clip, duplicate height copy/store constant, and epilogue order. Repeated declaration, copy and volatile-store variants did not help. Next step: recover the 635 source from the diagnostic receipt and explore a shared inline rectangle predicate rather than changing the scale input.\nReusing x/y for first viewport bounds, followed by restoring scale from the object's height on both axes.\n545 has wrong x scaling; making both divisions directly use ret caused GCC to merge them and scored 2263. Correct pre-experiment source scored 635 and 330 on SN 2.7.2.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796422846.9680388,
+  "score_before": 7937,
+  "score_after": 545,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ad72f2163604780cd3c6a91d6ae25a6df1e97c5a4f267e8b4afa0ea59dfffccf"
+ },
+ {
+  "function": "func_80046518",
+  "text": "ROM uses copies of obj+0x18 for both final clip axes (s5 and s1); saved 545 is already flagged wrong for scaling the first bound instead. Corrected 635 stays 635 with plain short-circuit create gate; explicit goto to shared zero store did not improve permutations. SN -O1 remains 330 across tested height spellings, while -O2 was 5487. Next step: continue from reported_corrected and inspect RTL for separately live height copies that survive the two divisions.\nObserved corrected 635 and SN -O1 330 while simplifying create gate and making redundant height copies.\nNo score improvement; last clip still lacks target's independently allocated height copies.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796426595.6359491,
+  "score_before": 545,
+  "score_after": 545,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ad72f2163604780cd3c6a91d6ae25a6df1e97c5a4f267e8b4afa0ea59dfffccf"
+ },
+ {
+  "function": "func_80046518",
+  "text": "Both saved 545 and 540 have reported semantic issues; use corrected 02a04133946e81b44901 (635). Explicit distance at call with redundant assignment removed scores 885, and reversing height copy order there stays 885. Copying initial rectangle bounds into new locals is optimized out. Next step: inspect live ranges of initial a0/a1 bounds and height copies on corrected source.\nNew initial clip locals and explicit distance result assigned at call.\nClip locals unchanged at 635; defined direct-distance form 885.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796431776.661033,
+  "score_before": 545,
+  "score_after": 540,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ad72f2163604780cd3c6a91d6ae25a6df1e97c5a4f267e8b4afa0ea59dfffccf"
+ },
+ {
+  "function": "func_80046518",
+  "text": "Historical corrected 635 now rejudges at 885. Reusing min for the height with explicit distance also gives 885. Using x/y for initial clip then restoring x from height before create gives 845 and recovers the initial bounds copies, but keeps height copy at the create gate rather than before clipping. Ignore the intermediate 600; x wrongly scales the initial bound. Next step: fix inherited uninitialized distance and test assigning y as the first height copy with x/y sharing the same initial/final clip roles, looking at RTL rather than score alone.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796435124.765704,
+  "score_before": 540,
+  "score_after": 540,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ad72f2163604780cd3c6a91d6ae25a6df1e97c5a4f267e8b4afa0ea59dfffccf"
+ },
+ {
+  "function": "func_80046518",
+  "text": "Corrected previous wrong-value candidates. Verified 430 with separate initial bounds and distinct height inputs. SN 2.7.2 -O1 on same valid C scores 125 (f32a0cefd7ff33a9794d); prioritize that diagnostic profile. Final duplicate constant materialization and register allocation remain.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796474687.60253,
+  "score_before": 540,
+  "score_after": 430,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ad72f2163604780cd3c6a91d6ae25a6df1e97c5a4f267e8b4afa0ea59dfffccf"
+ },
+ {
+  "function": "func_80046518",
+  "text": "Releasing to prioritize the requested recovered func_8005630C investigation. Baseline 430; reversing bound loads scored 450 and swaps the relocations incorrectly. SN profile reportedly scores 125 but is not applied.\nReversed the independent bound loads.\nScore 430\u2192450; only the relocation assignment changed, in the wrong direction.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796478166.626726,
+  "score_before": 430,
+  "score_after": 430,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ad72f2163604780cd3c6a91d6ae25a6df1e97c5a4f267e8b4afa0ea59dfffccf"
  }
 ]
