@@ -43735,14 +43735,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b74c89cad64de9fbf4700e09b805d166dbc8a095f9a74160d6f957b92474af16"
  },
  {
-  "function": "func_8003D068",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted beyond the machine draft, which fails to compile (undeclared D_8009418C, D_8009400E, D_80125284 need extern declarations; the draft has broken repair-phase temporaries and dead `do{}while(0)` wrappers). 1816-byte function with heavy branching and calls to func_8006EC00/EE30/EE64/EFB0, func_8003D780, func_80049630, func_800685BC. Next step: declare the three data symbols as extern in context, strip the __repair_phase/loop_goto artifacts, then compile the draft and fix block structure first.",
-  "by": "claude-haiku-1",
-  "created_at": 1795916668.013364,
-  "score_before": 1895,
-  "score_after": 1895
- },
- {
   "function": "func_80059EE0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed at 2208 bytes; no compile yet. The m2c draft does not build: SN64 cc1n64 exits 33 on it. Its problems: D_800AD1E4 is used in the draft but the draft declares it extern with a different context, and the draft's `__repair_branch_var_*` declarations and dangling `else guard_value = ...` lines are invalid. The function is a display-list builder: each command is written as two u32 words through D_800AD1E4 (`temp = D_800AD1E4; D_800AD1E4 = temp + 8;`), with the opcodes from the target. Next step: write it as a helper macro for the 8-byte gDPxxx-style append, then rebuild the viewport/scale section from get_assembly, starting with the first 10 commands before the osViSetSpecialFeatures calls. No match this session.",
   "by": "claude-haiku-5",
@@ -43995,14 +43987,6 @@
   "score_after": 4642
  },
  {
-  "function": "func_8003D068",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me. The inherited candidate fails to compile: D_8009418C, D_8009400E and D_80125284 are used without declarations in the scored draft (the candidate does declare them as extern, so the failure is in the inline definition ordering; check the context header). It is also heavy m2c output with dead do{}while(0) wrappers and repair temporaries, so it needs a clean rewrite. Structure: fills sp10[2] from func_8002CC90() + D_800BD9E0 table (0x18 stride) unless D_80096A0C->0x70 == 9; var_s3 from func_800685BC masked by D_800B2829; branches on arg0 fields 0x84/0x8C/0x130/0x1D8/0x1DC/0x1E0/0x1EC; then func_8006EC00/EE30/EE64/EFB0, func_8003D780, func_80049630 and abs(). Next step: rewrite with the true extern declarations and a goto-based skeleton that follows the asm blocks.",
-  "by": "claude-haiku-7",
-  "created_at": 1795946124.4491892,
-  "score_before": 1895,
-  "score_after": 1895
- },
- {
   "function": "func_80059EE0",
   "text": "Not matched. Best kept is the saved draft (26100). My hand-written C (score 35468, revision 16349ebcf1d0b4091a66) is worse. The target is 552 insns with many branch-guarded `or` chains: the arg2/arg3 size-bit selections are compiled as branches to a shared tail (`bnez/bnel ... 0x31c`, `j +0x31c`), not as straight-line ifs. The saved draft's `guard_value` chains are invalid C. Also the stack frame is -0x38 and saves ra/fp/s7..s0, which the candidate does not reproduce. The draft also needs D_800AD1E4 declared as `extern char D_800AD1E4[]` (with the `*((s32 **)(((char *)D_800AD1E4)+off))` pattern, as in the other display-list function in this unit). The osViSetSpecialFeatures call names are likely wrong: check the callees via get_callers before trusting them.",
   "by": "claude-haiku-3",
@@ -44187,14 +44171,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
  },
  {
-  "function": "func_8003D068",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: left the inherited m2c draft unchanged. Its candidate fails to compile (SN64 cc1n64 exit 33; undeclared D_8009418C, D_8009400E, D_80125284 at the draft's inline defs), and it has dead `do{}while(0)` wrappers and broken repair-phase temporaries (`__repair_phase_temp_*`, `temp_lo_2`). Structure to start from: the first block reads sp10[0..1] from func_8002CC90()+D_800BD9E0[arg0->0x216] (stride 0x18, fields 0x12/0x16) unless D_80096A0C->0x70 == 9; var_s3 = (D_800B2829==0 ? 0 : func_800685BC(arg0->0x216)); the D_80093268 branch calls func_8006CE1C or func_8006CFBC. Then flags on s3 (0x1000 / 0xC000 / 0x200 / 0x100) and the speed update on arg0 0x84/0x8C/0x1DC/0x1E0/0x1E4. Next step: delete the repair-phase temporaries, declare the three globals at file scope before the function, fix the compile error, and get a measured score before rewriting the flag branches; the dispatch order follows the source order of the flag tests.",
-  "by": "claude-haiku-5",
-  "created_at": 1795952178.596534,
-  "score_before": 1895,
-  "score_after": 1895
- },
- {
   "function": "func_80059EE0",
   "text": "Not matched. Compiled a 47-insn stub this session (score 53417, worse than saved best 26100); it has no loop/branch structure, so it proves nothing. The m2c draft does not build (undeclared D_800AD1E4, invalid __repair_branch_var declarations, dangling else lines). Target: 552 insns, frame -0x38 with ra/fp/s7..s0 saves; the display-list pattern is `p = D_800AD1E4; D_800AD1E4 = p + 8; sw word0; sw word1` repeated ~58 times, and the arg2/arg3 size-bit selection is a chain of branches to a shared tail (bnez to 0x31c, j +0x31c). Next step: restore saved_best (get_candidate base=saved_best), declare D_800AD1E4 as a Gfx-style pointer, and rebuild the frame and the first osViSetSpecialFeatures block before the size-bit logic.",
   "by": "claude-haiku-7",
@@ -44273,14 +44249,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
  },
  {
-  "function": "func_8003D068",
-  "text": "Huge (~600-line) driver-style update function. Best verified score 1895 after 100 attempts / 4 agents; current revision 8cb5ca2862c4c08470e5 rechecks to 1895 (two other sources also 1895; two rewrites 10548). Candidate is heavily repaired m2c output with `__repair_phase_*` temporaries and nested do/while(0) wrappers, almost certainly not the original C shape. First mismatch (row 87): target `andi $v0,$s3,0x4000`, candidate `andi $a1,$s3,0x4000`, followed by swapped lw registers: target `lw $a0,0x84($s0)` / `lw $v1,0x1dc($s0)`, candidate `lw $v1,0x84` / `lw $a0,0x1dc`. 60 differing rows in that advisory window (mostly register allocation). 88+ local-repair proposals remain ungenerated (discovery paused at budget), cached stages resume.\nFull m2c-derived rewrite with repair-phase temps and nested do/while(0); 100 attempts / 4 agents; best 1895 unchanged. try_local_repairs at this revision has 88+ known proposals paused.\nScore remains 1895; first mismatch unchanged (andi result $a1 vs $v0, plus swapped lw $a0/$v1 at offsets 0x84 and 0x1dc).",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795961593.60038,
-  "score_before": 1895,
-  "score_after": 1895
- },
- {
   "function": "func_8002FCDC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Compiler experiment on current best C (rev 58888e6114ee990d7d3d): sn-n64-272-0001-as0004=1439, own 0001 profile=2637, gcc-2.7.2-kmc=3804, 0004/0006=8555, sn-n64-281=8773. as0004 is the only plausible profile (target has ldc1/sdc1 which 0001 cannot emit); gcc-2.7.2-kmc despite 8/12 matched neighbours is far worse. 119 attempts / 2237 automatic trials have failed to reach near-match (best 1439 >> 50). Remaining diff is structural: register map target arg3->$s6,var_s3->$s3,var_s2->$s2 vs ours arg3->$s2,var_s3->$s6,var_s2->$s3; frame target 0x48 with sdc1 $f20 at 0x40 (8-byte hole 0x10-0x17) vs ours 0x40; target stores incoming $fp into D_800AD240 (saved_reg_fp stand-in is uninitialized). Full hand redraft needed; local repairs/permutations exhausted.",
   "by": "opencode-hy4-flash-free-3",
@@ -44304,14 +44272,6 @@
   "score_before": 3360,
   "score_after": 3360,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2b55bca140d036e504c785a3e02361710f7cd7146adabe9c4ca1d467319a54c1"
- },
- {
-  "function": "func_8003D068",
-  "text": "[Released without compiling it once; notes not checked by a compile.] 454-instruction function; best score 1895 after 100 attempts by 4 agents. Current best revision 1f916e8327c8535a8921 (score 1895, rechecked). The m2c-derived C is structurally close but register allocation is scrambled throughout: first mismatch at instruction 87 is `andi $v0,$s3,0x4000` vs `andi $a1,$s3,0x4000`, followed by swapped lw registers for offsets 0x84/0x1DC; 60 differing rows in the first advisory window alone. The `__repair_phase_temp_*` temporaries were introduced by earlier repair automation to force division rounding; preserve them. Automatic repair discovery previously reported at least 86 known proposals and a paused generation budget; no full clean rewrite from scratch has been tried. Move-on threshold reached; do not spend further budget here without a new structural idea.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795966946.840207,
-  "score_before": 1895,
-  "score_after": 1895
  },
  {
   "function": "func_8023B270_code_8022EED0",
@@ -44673,14 +44633,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:b74c89cad64de9fbf4700e09b805d166dbc8a095f9a74160d6f957b92474af16"
  },
  {
-  "function": "func_8003D068",
-  "text": "[Released without compiling it once; notes not checked by a compile.] 454-instruction driver-style update function; best 1895 after 100 attempts/4 agents. Current C is heavily repaired m2c output with __repair_phase_* temporaries and nested do/while(0) wrappers, likely not the original shape. Remaining work is almost entirely register allocation; the m2c draft also needs D_8009418C, D_8009400E, D_80125284 declared. No new experiment run this session; left for a fresh agent.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796023520.677255,
-  "score_before": 1895,
-  "score_after": 1895
- },
- {
   "function": "func_800DFB34",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 20; 116 differing rows (89 register, 1 branch target, 4 operand, 8 reordered, 6 inserted, 8 deleted; advisory).\nTarget: lw $t1, %lo(D_8011AEB0)($at)\nCandidate: lw $v1, %lo(D_8011AEB0)($at)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $at, %hi(D_8011AEB0)\n  = addu $at, $at, $v0\nr T: lw $t1, %lo(D_8011AEB0)($at) | C: lw $v1, %lo(D_8011AEB0)($at)\nr T: sw $t1, 0x2c($sp) | C: sw $v1, 0x2c($sp)\n  = sh $zero, 0x36($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nHARD REGALLOC SINKHOLE: 14 agents, ~100 attempts, 2832 automatic repairs, 10066 measured trials; best only 2005 (92.1%, 256 target/254 candidate insns). Operations are all correct; only register allocation/order differ. Only productive change: prove_chain `loop_goto_form` converting the outer do/while into `loop_goto_1:` + `if (var_s3<0xB) goto loop_goto_1;`. Saved best d9e88a84c8dbfbe1f010. Declaration order of var_s0..var_s6 has NO effect. All local-repair families and 5 prove_chain family sets failed. Next step: use cc1 -dp -dl -dg on the preprocessed .i and the .lreg pseudo dump (search_learnings #1) to map which source pseudo must be narrowed/retyped to get target s-register order; try char-typing a byte flag per state-machine-handler learning. Avoid broad rewrites/local repairs, they are exhausted.",
   "by": "opencode-hy4-flash-free-7",
@@ -44917,15 +44869,6 @@
   "score_after": 3802
  },
  {
-  "function": "func_8003D068",
-  "text": "454-insn monster. IMPROVED this session 1895 -> 1780 by changing `if (var_v0 != 0)` to `if ((var_s3 & 0x4000) != 0)` after the division block (unique anchor: the one followed by `temp_v0_4 = ...0x84 - ...0x1D8`). Restored that 1780 best as revision 0cc4bceeace465c72243. First 87 target insns match. Remaining first mismatch insn 88: target `lw $a0,0x84($s0); lw $v1,0x1dc($s0)`, candidate `lw $v1,0x84; lw $a0,0x1dc`. Tried reversing the two load statements AND swapping the temp_a0_2/temp_v1 roles: both kept score 1790 (10 worse); register choice follows the value's use pattern (dividend), not declaration order/name. Other diffs: insn 127 target `bgez $v1,0x208` vs candidate `bltzl $v1,0x204`; insn 357 target `sltiu $v0,$v0,1` vs candidate `bnez $v0`. Callee prototypes disagree with candidate decls (real defs: void func_80030A40(s16), void func_80030B88(s16,void*,s16), void func_8003D780(void*)) \u2014 untested.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796042497.8026931,
-  "score_before": 2575,
-  "score_after": 1780,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:6b3db2279a658eeea2643f25a5b0889950dcc5622f83711490eee3c2a03e7c25"
- },
- {
   "function": "func_80235918_code_8022EED0",
   "text": "Giant ~1350-instruction switch; ~4166 attempts across 6 agents, best historical score 2770, no path to match within budget. Current m2c draft has many repair artifacts and 508 diff rows. This session: one narrowing patch improved 29465->29155 (revision 8ee95b80dbabea8615f5); prologue still lacks `sw $s0,0x50($sp)` and target copies args into $t5/$t4 while candidate uses $t2. Next: get $s0 live (use a saved local across the first dispatch) and force arg copies via explicit temps before touching switch cases; do not repeat broad rewrites.",
   "by": "opencode-hy4-flash-free-6",
@@ -44977,15 +44920,6 @@
   "score_before": 2145,
   "score_after": 2145,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:650518d81f4f438653d551fe6a8369600b60d667038f1c63c0fff4a7939d7781"
- },
- {
-  "function": "func_8003D068",
-  "text": "Best rev 0cc4bceeace465c72243 = 1780. First mismatch insn 88: target lw a0,0x84 / lw v1,0x1dc; candidate swapped registers. Tried `!=0` variant (2195) and branch_orientation repairs (2285/2305): all worse. Move-on 4/4.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796046203.441943,
-  "score_before": 1780,
-  "score_after": 1780,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:6b3db2279a658eeea2643f25a5b0889950dcc5622f83711490eee3c2a03e7c25"
  },
  {
   "function": "func_80235918_code_8022EED0",
@@ -45099,15 +45033,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:2b55bca140d036e504c785a3e02361710f7cd7146adabe9c4ca1d467319a54c1"
  },
  {
-  "function": "func_8003D068",
-  "text": "Best 580 (~515 target insns). Target: lw $a0,0x84; lw $v1,0x1DC; slt $v0,$v1,$a0; bnez skip, andi delay. Candidate has $a0/$v1 swapped. Mostly register-only diffs.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796053690.851994,
-  "score_before": 580,
-  "score_after": 580,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:6b3db2279a658eeea2643f25a5b0889950dcc5622f83711490eee3c2a03e7c25"
- },
- {
   "function": "func_8004CE80",
   "text": "Baseline rechecked 2145 under assigned profile; same C scores 335 under sn-n64-272-0001-as0004 (0001 compiler + 0004 assembler). Confirmed under as0004: ldc1/sdc1 and bc1tl are produced correctly; only `bgezl $v0` (target) vs `bgez $v0` (ours) remains as an opcode diff, plus 15 regalloc and 2 reorder rows. compiler_experiments: 18 flag combos known neutral/worse; this session -mbranch-likely does not compile, -O2 -> 4425, -mips2 -> 335, gcc-2.7.2-kmc -mfp64 -> 2955, 0004 -> 890 (bgez still), 281 -> 1305. Six source variants under as0004 all neutral at 335: swapped f64 declarations, goto form of the `if`, inverted condition `!(*p >= 0)`, do-while wrapper; splitting `var_a0 = var_s3 & 0xff` into a separate statement regressed to 540; `if (var_fv1 < D_80026C58)` regressed to 730. The bgezl appears assembler/profile-driven and no available profile emits it together with ldc1.",
   "by": "opencode-hy4-flash-free-2",
@@ -45194,15 +45119,6 @@
   "score_before": 1100,
   "score_after": 1100,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
- },
- {
-  "function": "func_8003D068",
-  "text": "Verified 580 baseline. First load pair at 0x84/0x1DC uses reversed registers; temp_a0_2 lifetime split and inverse spelling unchanged; reversing the loads costs 10. Splitting corrected quotient +1 out of accumulation scored 795 but reduced mismatch rows from 48 to 43, losing one instruction. Six branch inversions worse.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796415797.685882,
-  "score_before": 580,
-  "score_after": 580,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:6b3db2279a658eeea2643f25a5b0889950dcc5622f83711490eee3c2a03e7c25"
  },
  {
   "function": "updateHudMessages",
@@ -45518,15 +45434,6 @@
   "score_before": 5590,
   "score_after": 3585,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
- },
- {
-  "function": "func_8003D068",
-  "text": "580\u2192540 through in-place final angle addition/masking; 540\u2192460 changing placement of the 0x2026 mask. Remaining two missing saved-register copies in boolean block and register swaps in speed compare/divide. 15 combinations on latest source all tied 460; six inversions and 13 lifetime repairs did not improve.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796477064.4190369,
-  "score_before": 580,
-  "score_after": 460,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:6b3db2279a658eeea2643f25a5b0889950dcc5622f83711490eee3c2a03e7c25"
  },
  {
   "function": "func_8002FCDC",
@@ -47257,5 +47164,98 @@
   "created_at": 1796492231.702257,
   "score_before": 170,
   "score_after": 170
+ },
+ {
+  "function": "func_8003D068",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted beyond the machine draft, which fails to compile (undeclared D_8009418C, D_8009400E, D_80125284 need extern declarations; the draft has broken repair-phase temporaries and dead `do{}while(0)` wrappers). 1816-byte function with heavy branching and calls to func_8006EC00/EE30/EE64/EFB0, func_8003D780, func_80049630, func_800685BC. Next step: declare the three data symbols as extern in context, strip the __repair_phase/loop_goto artifacts, then compile the draft and fix block structure first.",
+  "by": "claude-haiku-1",
+  "created_at": 1795916668.013364,
+  "score_before": 1895,
+  "score_after": 1895
+ },
+ {
+  "function": "func_8003D068",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me. The inherited candidate fails to compile: D_8009418C, D_8009400E and D_80125284 are used without declarations in the scored draft (the candidate does declare them as extern, so the failure is in the inline definition ordering; check the context header). It is also heavy m2c output with dead do{}while(0) wrappers and repair temporaries, so it needs a clean rewrite. Structure: fills sp10[2] from func_8002CC90() + D_800BD9E0 table (0x18 stride) unless D_80096A0C->0x70 == 9; var_s3 from func_800685BC masked by D_800B2829; branches on arg0 fields 0x84/0x8C/0x130/0x1D8/0x1DC/0x1E0/0x1EC; then func_8006EC00/EE30/EE64/EFB0, func_8003D780, func_80049630 and abs(). Next step: rewrite with the true extern declarations and a goto-based skeleton that follows the asm blocks.",
+  "by": "claude-haiku-7",
+  "created_at": 1795946124.4491892,
+  "score_before": 1895,
+  "score_after": 1895
+ },
+ {
+  "function": "func_8003D068",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: left the inherited m2c draft unchanged. Its candidate fails to compile (SN64 cc1n64 exit 33; undeclared D_8009418C, D_8009400E, D_80125284 at the draft's inline defs), and it has dead `do{}while(0)` wrappers and broken repair-phase temporaries (`__repair_phase_temp_*`, `temp_lo_2`). Structure to start from: the first block reads sp10[0..1] from func_8002CC90()+D_800BD9E0[arg0->0x216] (stride 0x18, fields 0x12/0x16) unless D_80096A0C->0x70 == 9; var_s3 = (D_800B2829==0 ? 0 : func_800685BC(arg0->0x216)); the D_80093268 branch calls func_8006CE1C or func_8006CFBC. Then flags on s3 (0x1000 / 0xC000 / 0x200 / 0x100) and the speed update on arg0 0x84/0x8C/0x1DC/0x1E0/0x1E4. Next step: delete the repair-phase temporaries, declare the three globals at file scope before the function, fix the compile error, and get a measured score before rewriting the flag branches; the dispatch order follows the source order of the flag tests.",
+  "by": "claude-haiku-5",
+  "created_at": 1795952178.596534,
+  "score_before": 1895,
+  "score_after": 1895
+ },
+ {
+  "function": "func_8003D068",
+  "text": "Huge (~600-line) driver-style update function. Best verified score 1895 after 100 attempts / 4 agents; current revision 8cb5ca2862c4c08470e5 rechecks to 1895 (two other sources also 1895; two rewrites 10548). Candidate is heavily repaired m2c output with `__repair_phase_*` temporaries and nested do/while(0) wrappers, almost certainly not the original C shape. First mismatch (row 87): target `andi $v0,$s3,0x4000`, candidate `andi $a1,$s3,0x4000`, followed by swapped lw registers: target `lw $a0,0x84($s0)` / `lw $v1,0x1dc($s0)`, candidate `lw $v1,0x84` / `lw $a0,0x1dc`. 60 differing rows in that advisory window (mostly register allocation). 88+ local-repair proposals remain ungenerated (discovery paused at budget), cached stages resume.\nFull m2c-derived rewrite with repair-phase temps and nested do/while(0); 100 attempts / 4 agents; best 1895 unchanged. try_local_repairs at this revision has 88+ known proposals paused.\nScore remains 1895; first mismatch unchanged (andi result $a1 vs $v0, plus swapped lw $a0/$v1 at offsets 0x84 and 0x1dc).",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795961593.60038,
+  "score_before": 1895,
+  "score_after": 1895
+ },
+ {
+  "function": "func_8003D068",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 454-instruction function; best score 1895 after 100 attempts by 4 agents. Current best revision 1f916e8327c8535a8921 (score 1895, rechecked). The m2c-derived C is structurally close but register allocation is scrambled throughout: first mismatch at instruction 87 is `andi $v0,$s3,0x4000` vs `andi $a1,$s3,0x4000`, followed by swapped lw registers for offsets 0x84/0x1DC; 60 differing rows in the first advisory window alone. The `__repair_phase_temp_*` temporaries were introduced by earlier repair automation to force division rounding; preserve them. Automatic repair discovery previously reported at least 86 known proposals and a paused generation budget; no full clean rewrite from scratch has been tried. Move-on threshold reached; do not spend further budget here without a new structural idea.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795966946.840207,
+  "score_before": 1895,
+  "score_after": 1895
+ },
+ {
+  "function": "func_8003D068",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 454-instruction driver-style update function; best 1895 after 100 attempts/4 agents. Current C is heavily repaired m2c output with __repair_phase_* temporaries and nested do/while(0) wrappers, likely not the original shape. Remaining work is almost entirely register allocation; the m2c draft also needs D_8009418C, D_8009400E, D_80125284 declared. No new experiment run this session; left for a fresh agent.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796023520.677255,
+  "score_before": 1895,
+  "score_after": 1895
+ },
+ {
+  "function": "func_8003D068",
+  "text": "454-insn monster. IMPROVED this session 1895 -> 1780 by changing `if (var_v0 != 0)` to `if ((var_s3 & 0x4000) != 0)` after the division block (unique anchor: the one followed by `temp_v0_4 = ...0x84 - ...0x1D8`). Restored that 1780 best as revision 0cc4bceeace465c72243. First 87 target insns match. Remaining first mismatch insn 88: target `lw $a0,0x84($s0); lw $v1,0x1dc($s0)`, candidate `lw $v1,0x84; lw $a0,0x1dc`. Tried reversing the two load statements AND swapping the temp_a0_2/temp_v1 roles: both kept score 1790 (10 worse); register choice follows the value's use pattern (dividend), not declaration order/name. Other diffs: insn 127 target `bgez $v1,0x208` vs candidate `bltzl $v1,0x204`; insn 357 target `sltiu $v0,$v0,1` vs candidate `bnez $v0`. Callee prototypes disagree with candidate decls (real defs: void func_80030A40(s16), void func_80030B88(s16,void*,s16), void func_8003D780(void*)) \u2014 untested.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796042497.8026931,
+  "score_before": 2575,
+  "score_after": 1780,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:6b3db2279a658eeea2643f25a5b0889950dcc5622f83711490eee3c2a03e7c25"
+ },
+ {
+  "function": "func_8003D068",
+  "text": "Best rev 0cc4bceeace465c72243 = 1780. First mismatch insn 88: target lw a0,0x84 / lw v1,0x1dc; candidate swapped registers. Tried `!=0` variant (2195) and branch_orientation repairs (2285/2305): all worse. Move-on 4/4.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796046203.441943,
+  "score_before": 1780,
+  "score_after": 1780,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:6b3db2279a658eeea2643f25a5b0889950dcc5622f83711490eee3c2a03e7c25"
+ },
+ {
+  "function": "func_8003D068",
+  "text": "Best 580 (~515 target insns). Target: lw $a0,0x84; lw $v1,0x1DC; slt $v0,$v1,$a0; bnez skip, andi delay. Candidate has $a0/$v1 swapped. Mostly register-only diffs.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796053690.851994,
+  "score_before": 580,
+  "score_after": 580,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:6b3db2279a658eeea2643f25a5b0889950dcc5622f83711490eee3c2a03e7c25"
+ },
+ {
+  "function": "func_8003D068",
+  "text": "Verified 580 baseline. First load pair at 0x84/0x1DC uses reversed registers; temp_a0_2 lifetime split and inverse spelling unchanged; reversing the loads costs 10. Splitting corrected quotient +1 out of accumulation scored 795 but reduced mismatch rows from 48 to 43, losing one instruction. Six branch inversions worse.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796415797.685882,
+  "score_before": 580,
+  "score_after": 580,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:6b3db2279a658eeea2643f25a5b0889950dcc5622f83711490eee3c2a03e7c25"
+ },
+ {
+  "function": "func_8003D068",
+  "text": "580\u2192540 through in-place final angle addition/masking; 540\u2192460 changing placement of the 0x2026 mask. Remaining two missing saved-register copies in boolean block and register swaps in speed compare/divide. 15 combinations on latest source all tied 460; six inversions and 13 lifetime repairs did not improve.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796477064.4190369,
+  "score_before": 580,
+  "score_after": 460,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:6b3db2279a658eeea2643f25a5b0889950dcc5622f83711490eee3c2a03e7c25"
  }
 ]
