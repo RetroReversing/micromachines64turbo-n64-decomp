@@ -83,7 +83,7 @@ char *__repair_phase_sum;
       do
     {
       var_v1 = var_s1 + var_s0;
-      { u8 *p; do { do { p = var_s4 + var_s0; } while (0); } while (0); *var_v1 = *p; }
+      *var_v1 = *(var_s4 + var_s0);
       sum = __base_D_80125FA0 + var_s0;
       *sum = 0;
       var_a0 = 0;
@@ -128,22 +128,14 @@ __repair_literal = 0x10;
       temp_a0 = var_s1 + var_s0;
       if (var_s0 == 3)
       {
-        {
-          { u8 *__fence_var_s5; do { __fence_var_s5 = var_s5; } while (0); var_v0_2 = __fence_var_s5 + var_s0; }
-        }
+        { u8 *__f; do { __f = var_s1; } while (0); }
         if ((*((u8 *) (((s8 *) D_80096A0C) + 0x70))) == 0xB)
         {
           sp10[3] &= 0xFB;
           temp_a0 = var_s1 + var_s0;
-          goto block_27;
         }
       }
-      else
-      {
-        block_27:
-        { u8 *p; do { p = var_s5 + var_s0; } while (0); var_v0_2 = p; }
-      }
-      *temp_a0 &= ~(*var_v0_2);
+      *temp_a0 &= ~(*(var_s5 + var_s0));
       var_a0_3 = 0;
       var_a3 = var_s1 + var_s0;
       do
@@ -202,3 +194,4 @@ __repair_literal = 0x10;
   }
 
 }
+
