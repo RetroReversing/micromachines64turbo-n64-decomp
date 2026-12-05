@@ -9,9 +9,10 @@ extern s64 func_80075130(f64);
 
 void func_80066E04(void) {
     u64 t;
+    u32 hold;
     u64 *p;
     u64 *q;
-    f64 fs0, fa0, fs1;
+    f64 fs0, fa0, fs1, sum;
 
     t = osGetTime();
     p = D_800BD2C0;
@@ -21,6 +22,7 @@ void func_80066E04(void) {
         fs0 = func_80075320(p[0]);
     } else {
         fs0 = func_80075320((q[0] & 1) | (q[0] >> 1));
+        hold = (u32)(fs0 * (1.0 / 4294967296.0));
         fs0 += fs0;
     }
 
@@ -28,6 +30,7 @@ void func_80066E04(void) {
         fa0 = func_80075320(t);
     } else {
         fa0 = func_80075320((t & 1) | (t >> 1));
+        hold = (u32)(fa0 * (1.0 / 4294967296.0));
         fa0 += fa0;
     }
 
@@ -40,6 +43,10 @@ void func_80066E04(void) {
         fa0 = fs1 - (fa0 + fa0);
     }
 
-    p[0] = (u64)func_80075130(fa0 + fs0);
-    D_800BD388 = 0;
+    sum = fs0 + fa0;
+    hold = (u32)(fs0 * (1.0 / 18446744073709551616.0));
+    p[0] = (u64)func_80075130(sum);
+
+    hold = 0; D_800BD388 = hold;
 }
+
