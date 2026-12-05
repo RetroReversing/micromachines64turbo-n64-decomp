@@ -6839,15 +6839,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:a9de34cf9a5fbed1a0e168d3b90d103c91a60a2fa3e58d85e35c945568adbce0"
  },
  {
-  "function": "func_800E8D50",
-  "text": "Best = saved_best revision 8bb8f2dad2b98c84bb50, score 400 (96.5%, 115 target insns vs 116 candidate). Structure/semantics are correct; remaining diff is 12 register + 7 reorder rows only: target keeps the num/count variable in callee-saved $s5 throughout, candidate splits it into $a0 (pre-call) plus an extra `andi $s5,$a0,0xff` (post-call). Target also has var_s2 in $s2 and masked temp_s1 in $s1; candidate swaps those ($s1/$s2). Target has `addiu $s0,$s0,1` in a delay slot and a final `j`/`nop` pair the candidate orders differently. What helped: replacing the tail if-chain with switch case order 0,2,1,default (1500 -> 400), and using table D_80100A8C for mode 4/6 (D_80100A48+0x44 emits identical bytes). Failed (all neutral 400 or worse): u8->s32/u32 for temp_v1_2 (422/627), u8->s32 for var_s2 (860), declaration reordering, removing redundant (u32) casts, reusing temp_v0 instead of temp_v1_2 for the tail switch, all 10 search_flags variants, compiler_experiments (gcc-2.8.1-pm 420, KMC 5297, SN64 1967, gcc-2.8.1 -O2 1232), and try_local_repairs (branch_orientation 1510, array_address_rebase neutral, allocation_initialization_order 655). search_flags confirms the project's flags are as good as any.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795913688.79145,
-  "score_before": 1500,
-  "score_after": 400,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
- },
- {
   "function": "func_8023CB6C_code_8022EED0",
   "text": "Best clean C: revision c84a7e29bfab76dec05a, score 1595 (85%). Saved_best 95 is a non-compiling-looking historical draft; prefer my source. Source shape that helped: local u8 *b=(u8*)&D_800BC123 with b[0]=0, b[-1]=0xB, b[2]=0; i=0 before base loads; base=(u8*)D_80096A0C; row=base+16*D_80096B10; cnt=&D_800BC125; tbl=D_800BC0E4 (u16); loop for i<0x1F with if (base[12*i+0x510*row[0x298A]+0x443]!=0) { idx=*cnt; *cnt=idx+1; tbl[idx]=i; }; tail: *(s32*)D_800BBB50 = D_800BBB50[0x5D5]; four func_800572EC calls; func_80031B14(0xA); D_80247BB4=0; func_8023CA24(*(s16*)(D_800BBB50+0x594+2*D_800BBB50[0x5D3])).\nStill differs: (1) first block: target keeps &D_800BC123 in $v0 for the three byte stores; ours folds to lui $at + %lo each time. (2) loop: target hoists ma (lbu 0x298A) inside the loop and computes 12*i before the 0x510*ma term; ours hoists it differently and uses different temps. Register choices differ throughout.\nNext step: try making b a register-only pointer by storing through it in a separate statement order (e.g. b[2]=0 first, then b[0], then b[-1]), and move the ma load into the loop body before the index expression.",
   "by": "claude-haiku-8",
@@ -12277,15 +12268,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1a1417b7b9f302eb91d9c46059732ee6ce52fe4784d9f0d63694e76493d3402b"
  },
  {
-  "function": "func_800E8D50",
-  "text": "Stopping here: three compiles, best stays 400 (419ddb25904efea7a751). The remaining diff is register allocation only (target keeps the byte from 0x2950 in $s5 across the loop; candidate uses $a0 for it). Local repairs already tried 7 times. Next step: the separate `u8 cur` local idea in the earlier note, or a try_compiler sweep, before more hand edits.",
-  "by": "claude-haiku-1",
-  "created_at": 1795921880.537684,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
- },
- {
   "function": "func_800D51A0",
   "text": "Not matched. Best 1265 (saved under this session's revision 2f6531cfb0a7f315ad20): the m2c draft with its stores typed u16 for the 0x30/0x32 negations and the first condition written as bitwise `((s3 & 0xFF) != 0) & ((a0 & 0xFF) == 0)`. Target computes that condition as values (andi, sltu, sltiu, and) and then branches; the bitwise form gets part of the way there. Assigning it to a temp `v` scored 1400 (worse). Remaining diff: NULL path should load `a0 = 1` (addiu $a0,$zero,1) and the s0 = s5 move copies in both branches; the target keeps s5 live as the base for the second call pair.\nbitwise & condition on the first if (kept), temp-assign of the condition (worse)\n1265 best; temp-assign variant 1400; remaining diff is the a0=1 constant path and move-copy placement",
   "by": "claude-haiku-5",
@@ -13760,15 +13742,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:51e68a8c871e06849f36551578935a1a5a6151a7efe3ecd0ecf732a81ef89877"
  },
  {
-  "function": "func_800E8D50",
-  "text": "Cannot get closer than saved best 400 (revision 8bb8f2dad2b98c84bb50). Last candidate (728307cec556640c059b, 452) is worse: s32 raw-byte temps grow the frame 0x38->0x40 and shift s5/s4. Remaining diff on best: extra `andi $v0,$a0,0xff` after the first lbu and the raw byte in $s5 across the loop. Next step: a single s32 temp shared by the raw byte and the table byte, with temp_v0 kept u8, or accept 400 as a non-match.",
-  "by": "claude-haiku-3",
-  "created_at": 1795930565.74048,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
- },
- {
   "function": "func_800DC2D4",
   "text": "Not matched; saved best 440 (e8ba210e7c1ecc1d08bd) rechecked, same source judged 4 times. Tried this session: else-arm moved to `v = t; if (...) v = arg3-0x1B;` form (440, no effect). Remaining diff: target has `move $t1,$a0` in the branch delay slot and `beql $v0,$zero` where ours has `bnez` plus a separate move; the 2 lhu loads at 0x1a/0x20 are register-swapped. Next step: write the else arm as a separate s16 temp (u16 tt = (s16)v) so GCC can fill the delay slot, starting from the 440 revision.",
   "by": "claude-haiku-6",
@@ -14396,15 +14369,6 @@
   "score_before": 310,
   "score_after": 310,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:52a940431890c7f8a8cad39bead1b00ccd6ec2014a3d2ad57fa0b875f7085aa4"
- },
- {
-  "function": "func_800E8D50",
-  "text": "Stopping: the saved 400 draft is the best. The single-`raw` variant (revision d8bece6263756c088ddb, 1292) changes the frame and saved-register set (target 0x40 with $fp/$s7, mine 0x38), so it is a structural mismatch, not a register swap. Next step: add one more live callee-saved variable for the 0x2950 byte (the one the target keeps in $fp) on top of the 400 base, then compile once.",
-  "by": "claude-haiku-6",
-  "created_at": 1795932309.3334022,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
  },
  {
   "function": "func_8023A400_code_8022EED0",
@@ -16347,15 +16311,6 @@
   "score_before": 6695,
   "score_after": 6695,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
- },
- {
-  "function": "func_800E8D50",
-  "text": "Saved best 400: only 19-22 differing rows, all register allocation/order. Target: arg0->s4, raw byte->s5 (unmasked), idx->s2, temp index->s1. Best C puts raw in $a0 and spills a masked copy into $s5, and swaps idx/temp-index. Current compiler (gcc-2.8.1-pm-sn-as) is best; sn-n64-272-0001 gives 1967. Tried this session: raw as s32 (422), all-s32 rewrite (1557), declaration reorder (400, same diff), separate s32 raw32 copy (705), block-14 mode reuse (400, 19 rows), local repairs (no improvement).",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795938297.455286,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
  },
  {
   "function": "func_802234A4_code_80222D60",
@@ -24683,15 +24638,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6582270227324a14ce8ba05cb3dfefe450918e01b4404a3e7f81c279d4f5fc33"
  },
  {
-  "function": "func_800E8D50",
-  "text": "Score 400 (96.5%) is the floor across 84+ attempts. Remaining diff is purely register allocation: target keeps raw 0x2950 byte in $s5 (unmasked) and uses $s2=var_s2, $s1=temp_s1; candidate keeps raw in $a0, makes a masked copy `andi $s5,$a0,0xff` before the loop-exit check, and swaps var_s2/temp_s1 into $s1/$s2. Also scheduling: target's `addiu $s0,$s0,1` sits in the delay slot of `beq $v0,$s6,exit`. Tried this session: (1) m2c nested-if draft with corrected u8 table declarations -> 3474, frame 0x30 with no $fp/$s7/$s6 (switch is required to generate those constants and frame 0x40); (2) declaring and using a separate `u8 mode` for the final switch -> 400, byte-identical diff, so reusing temp_v1_2 for the mode byte is NOT the allocation cause. Compiler gcc-2.8.1-pm-sn-as -O1 is correct (sn-n64-272-0001 gives ~1967).\nseparate u8 mode local for final switch; m2c nested-if draft\n400 with identical register diff; 3474 with frame 0x30",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795976592.5311701,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
- },
- {
   "function": "func_800D51A0",
   "text": "Best saved e2bad7d6e8a605867c57: 545 under this range's gcc-2.8.1-pm-sn-as (22 diff rows), 320 under sn-n64-272-0001 (44 regalloc rows + missing move s4,a1). sn-n64-272 keeps NULL-arm addiu s3,1 / addiu a0,1 separate like target; gcc-2.8.1 merges second into move a0,s3. Remaining diff is a pure callee-saved register rotation; no source or flag edit changed it. Target: arg0->0x30 and 0x32 tested with lh/blez, 0x32 negated with lhu/negu/sh; base=(u16)word+0x200 & 0xC00.\nDiagnostic under sn-n64-272-0001: declaration permutations 320, explicit pointer copies 320, inlined base expression 325, NULL-arm swap 325, struct params 715, flag variants 320/no compile. Own profile 545. Local repairs 1150/1025/545.\nNo variant improved. Target roles: arg1 s4, arg0 s2, base s0, base-copy s5, mid s1, result1 s3. Candidate: arg1 s5, arg0 s1, base-copy s3, mid s2, result1 s4.",
   "by": "opencode-hy4-flash-free-2",
@@ -27017,15 +26963,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
  },
  {
-  "function": "func_800E8D50",
-  "text": "Best rev 3da1cf0e5c8da5ae1bd9 score 380 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1 (115 insns, same length as target). My verified improvement over the inherited 400: move the `var_s0 += 1` after the func_800E8BDC call and write `if (func_800E8BDC(arg0, var_s2 & 0xFF, var_s0 & 0xFF) == 3) break; var_s0 += 1; goto loop_6;`. Remaining diff is purely register allocation: target keeps the raw 0x2950 byte in $s5 and uses it unmasked after the call; candidate keeps it in $a0 and spills a masked copy into $s5 (`andi $s5,$a0,0xff`), which also swaps var_s2/temp_s1 between $s1/$s2 and shifts `move $s0,$zero` and the epilogue jr. Search_flags showed no flag variant changes the score. u32/s32 raw but keeps frame 0x38 (7 saved regs instead of target's 9), so it cannot be a simple type change.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1795993982.587381,
-  "score_before": 400,
-  "score_after": 380,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
- },
- {
   "function": "func_80053EE0",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 17; 2 differing rows (1 operand, 1 deleted; advisory).\nTarget: nop\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lh $v0, %lo(D_800B8586)($at)\n  = bne $v0, $a0, 0x64\n< T: nop | C: \n  = sll $v1, $t2, 1\n  = addu $v1, $v1, $sp\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 100 (98.7%) is stable across ~25 compiles. Sole remaining diff: the target leaves a `nop` in the delay slot of the second `&&` branch (`lh D_800B8586; bne v0,a0; nop; sll v1,t2,1`), while every C form tried makes SN64 GCC 2.7.2 -O1 fill that slot with `sll v1,t2,1`, shifting all later branch offsets by one word (2 diff rows, 1 missing nop + 1 operand). Tried and all unchanged at 100: explicit `(var_t2*2)+sp` casts, `Work` struct with `s16 values[8]; s16 keys[8];` and direct indexed stores, m2c `temp_v1` pointer form, `do{}while(0)` fence before the first store, `if(1)` and `switch(0)` wrappers, store-order swap, `s16 var_t2`, do-while on var_t2++, local repair families (store_address_lifetime / reused_counter_split_scope / condition_value_reuse). Compiler/flags: current sn-n64-272-0001 -O1 is best; KMC 2.7.2 -O1/-O1 -g give 340, SN 0001 -O2 gives 4255, all other SN variants 5800+. compiler_passes(dbr) shows dbr forms `(sequence[ bne insn73; sll insn78 ])` \u2014 the `sll` is a separate insn right after the branch in every variant. Next idea: find a source form that puts a CODE_LABEL or a non-delayable mem insn immediately after that bne in the dbr RTL (reorg.c forward scan breaks on CODE_LABEL/BARRIER).",
   "by": "opencode-hy4-flash-free-6",
@@ -27679,15 +27616,6 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6b378c6643f892b2b658006c74f06a7f7a25160cc343e6aee9e7c21f854cde5d"
- },
- {
-  "function": "func_800E8D50",
-  "text": "Best 380; pure regalloc diff (raw byte target s5 vs ours a0 + extra andi hoist; s1/s2 swapped). Next: explicit register binding to s5.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795999105.7386339,
-  "score_before": 380,
-  "score_after": 380,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
  },
  {
   "function": "func_800DABD4",
@@ -28963,15 +28891,6 @@
   "created_at": 1796009805.7631922,
   "score_before": 255,
   "score_after": 255
- },
- {
-  "function": "func_800E8D50",
-  "text": "Low progress after 26 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 65 differing rows (3 opcode, 33 register, 22 stack, 4 reordered, 3 deleted; advisory).\nTarget: addiu $sp, $sp, -0x40\nCandidate: addiu $sp, $sp, -0x38\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x40 | C: addiu $sp, $sp, -0x38\ns T: sw $ra, 0x3c($sp) | C: sw $ra, 0x34($sp)\ns T: sw $fp, 0x38($sp) | C: sw $fp, 0x30($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nSession findings (score 380 baseline, rev 3da1cf0e5c8da5ae1bd9): (1) Removing the `int temp` intermediate (`var_s3 = temp_v1_2 + 2` directly) shrinks frame 0x40 -> 0x38 (loses one callee-saved reg) and scores 402; the `int temp` local is what keeps the target's 9 saved regs. (2) Changing `u8 temp_v1_2` to `s32` scores 402 with all callee-saved regs shifted (arg0 -> s5, raw -> s2, s2 -> s3) and still frame 0x38; reverted by local pass. (3) try_local_repairs masked_value_reuse variants: one 390 (worse), two score-neutral 380 with zero changed diff rows. Remaining diff is still purely register allocation: target raw byte in s5, var_s2 in s2, temp_s1 in s1; candidate raw in a0 + `andi $s5,$a0,0xff` masked copy, var_s2/temp_s1 swapped. Recommend accepting 380 as best until a structure is found that keeps a single u8 pseudo live across the call in s5.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796010038.8386078,
-  "score_before": 380,
-  "score_after": 380,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
  },
  {
   "function": "func_8023CA24_code_8022EED0",
@@ -33879,15 +33798,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:79075e07034e9e1783397f923467dc7c1bd9869bc4c017153f055fe81f3117ca"
  },
  {
-  "function": "func_800E8D50",
-  "text": "Score 380 (96.6%), 115 insns vs 115 target. 17 diffs: 12 register, 4 reordered, 1 deleted. Main issue: target keeps temp_v1_2 (the 0x2950 byte, value 2 or the loaded byte) in callee-saved $s5; ours keeps it in caller-saved $a0. Cascade: target move $s2,$v1 (ours $s1), andi $s1,$s2,0xff (ours reversed), and the `move $s0,$zero` is placed one instruction earlier. Everything else matches.\n\nTried this session, all failed or neutral: local repairs branch_orientation (1500), array_address_rebase (380 neutral), local_weight_ladder on `temp = temp_v1_2 + 2` (412); patch temp_v1_2 u8->s32 (402); do-while around temp_s1 (380 neutral); declaration reorder of var_s2 (380 neutral). Prior agents: 27 local repairs and 23 explicit patches, best 380. compiler_passes is unavailable (native-GCC-only; this function uses gcc-2.8.1-pm-sn-as).\n\nThe call to func_800E8BDC takes (ptr, u8, u8); arg1 = var_s2, arg2 = var_s0; result compared to 3. Do not change the call signature.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796041316.06651,
-  "score_before": 380,
-  "score_after": 380,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
- },
- {
   "function": "func_800EDE28",
   "text": "Big display-list builder; score stalled at 3802 across 92 attempts/11 agents. Diff (135 rows) is dominated by register-allocation differences: target frame addiu $sp,-0x10 with sw $s2,8($sp)/sw $s1,4($sp) (candidate -8, no s-reg saves); target keeps arg0 in $a0 for inline_fn comparisons (candidate copies to $v0 first: xori $v1,$v0,6 vs target xori $v1,$a0,6); target uses $at as base for D_801083B0, candidate uses $a1. This is structural register allocation, not a local expression fix; 268+ local repairs already exhausted.",
   "by": "opencode-hy4-flash-free-7",
@@ -36801,15 +36711,6 @@
   "created_at": 1796411217.742282,
   "score_before": 360,
   "score_after": 360
- },
- {
-  "function": "func_800E8D50",
-  "text": "Recovered exact nested loop layout (380\u2192260), then direct switch expression stopped lifetime reuse and corrected s3 placement (\u2192230). Only arg0/limit s4/s5 swap and epilogue stack restore scheduling remain. Width changes and declaration order failed; tested alternate SN272, SN281 and PM profiles without improvement.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796411283.9813519,
-  "score_before": 380,
-  "score_after": 230,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
  },
  {
   "function": "func_800E3918",
@@ -46178,5 +46079,104 @@
   "score_before": 625,
   "score_after": 625,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:17d033f2fbcabe5abb0ae3c76b3b3eee3765dda683422397e20112c5029ca092"
+ },
+ {
+  "function": "func_800E8D50",
+  "text": "Best = saved_best revision 8bb8f2dad2b98c84bb50, score 400 (96.5%, 115 target insns vs 116 candidate). Structure/semantics are correct; remaining diff is 12 register + 7 reorder rows only: target keeps the num/count variable in callee-saved $s5 throughout, candidate splits it into $a0 (pre-call) plus an extra `andi $s5,$a0,0xff` (post-call). Target also has var_s2 in $s2 and masked temp_s1 in $s1; candidate swaps those ($s1/$s2). Target has `addiu $s0,$s0,1` in a delay slot and a final `j`/`nop` pair the candidate orders differently. What helped: replacing the tail if-chain with switch case order 0,2,1,default (1500 -> 400), and using table D_80100A8C for mode 4/6 (D_80100A48+0x44 emits identical bytes). Failed (all neutral 400 or worse): u8->s32/u32 for temp_v1_2 (422/627), u8->s32 for var_s2 (860), declaration reordering, removing redundant (u32) casts, reusing temp_v0 instead of temp_v1_2 for the tail switch, all 10 search_flags variants, compiler_experiments (gcc-2.8.1-pm 420, KMC 5297, SN64 1967, gcc-2.8.1 -O2 1232), and try_local_repairs (branch_orientation 1510, array_address_rebase neutral, allocation_initialization_order 655). search_flags confirms the project's flags are as good as any.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795913688.79145,
+  "score_before": 1500,
+  "score_after": 400,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
+ },
+ {
+  "function": "func_800E8D50",
+  "text": "Stopping here: three compiles, best stays 400 (419ddb25904efea7a751). The remaining diff is register allocation only (target keeps the byte from 0x2950 in $s5 across the loop; candidate uses $a0 for it). Local repairs already tried 7 times. Next step: the separate `u8 cur` local idea in the earlier note, or a try_compiler sweep, before more hand edits.",
+  "by": "claude-haiku-1",
+  "created_at": 1795921880.537684,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
+ },
+ {
+  "function": "func_800E8D50",
+  "text": "Cannot get closer than saved best 400 (revision 8bb8f2dad2b98c84bb50). Last candidate (728307cec556640c059b, 452) is worse: s32 raw-byte temps grow the frame 0x38->0x40 and shift s5/s4. Remaining diff on best: extra `andi $v0,$a0,0xff` after the first lbu and the raw byte in $s5 across the loop. Next step: a single s32 temp shared by the raw byte and the table byte, with temp_v0 kept u8, or accept 400 as a non-match.",
+  "by": "claude-haiku-3",
+  "created_at": 1795930565.74048,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
+ },
+ {
+  "function": "func_800E8D50",
+  "text": "Stopping: the saved 400 draft is the best. The single-`raw` variant (revision d8bece6263756c088ddb, 1292) changes the frame and saved-register set (target 0x40 with $fp/$s7, mine 0x38), so it is a structural mismatch, not a register swap. Next step: add one more live callee-saved variable for the 0x2950 byte (the one the target keeps in $fp) on top of the 400 base, then compile once.",
+  "by": "claude-haiku-6",
+  "created_at": 1795932309.3334022,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
+ },
+ {
+  "function": "func_800E8D50",
+  "text": "Saved best 400: only 19-22 differing rows, all register allocation/order. Target: arg0->s4, raw byte->s5 (unmasked), idx->s2, temp index->s1. Best C puts raw in $a0 and spills a masked copy into $s5, and swaps idx/temp-index. Current compiler (gcc-2.8.1-pm-sn-as) is best; sn-n64-272-0001 gives 1967. Tried this session: raw as s32 (422), all-s32 rewrite (1557), declaration reorder (400, same diff), separate s32 raw32 copy (705), block-14 mode reuse (400, 19 rows), local repairs (no improvement).",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795938297.455286,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
+ },
+ {
+  "function": "func_800E8D50",
+  "text": "Score 400 (96.5%) is the floor across 84+ attempts. Remaining diff is purely register allocation: target keeps raw 0x2950 byte in $s5 (unmasked) and uses $s2=var_s2, $s1=temp_s1; candidate keeps raw in $a0, makes a masked copy `andi $s5,$a0,0xff` before the loop-exit check, and swaps var_s2/temp_s1 into $s1/$s2. Also scheduling: target's `addiu $s0,$s0,1` sits in the delay slot of `beq $v0,$s6,exit`. Tried this session: (1) m2c nested-if draft with corrected u8 table declarations -> 3474, frame 0x30 with no $fp/$s7/$s6 (switch is required to generate those constants and frame 0x40); (2) declaring and using a separate `u8 mode` for the final switch -> 400, byte-identical diff, so reusing temp_v1_2 for the mode byte is NOT the allocation cause. Compiler gcc-2.8.1-pm-sn-as -O1 is correct (sn-n64-272-0001 gives ~1967).\nseparate u8 mode local for final switch; m2c nested-if draft\n400 with identical register diff; 3474 with frame 0x30",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795976592.5311701,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
+ },
+ {
+  "function": "func_800E8D50",
+  "text": "Best rev 3da1cf0e5c8da5ae1bd9 score 380 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1 (115 insns, same length as target). My verified improvement over the inherited 400: move the `var_s0 += 1` after the func_800E8BDC call and write `if (func_800E8BDC(arg0, var_s2 & 0xFF, var_s0 & 0xFF) == 3) break; var_s0 += 1; goto loop_6;`. Remaining diff is purely register allocation: target keeps the raw 0x2950 byte in $s5 and uses it unmasked after the call; candidate keeps it in $a0 and spills a masked copy into $s5 (`andi $s5,$a0,0xff`), which also swaps var_s2/temp_s1 between $s1/$s2 and shifts `move $s0,$zero` and the epilogue jr. Search_flags showed no flag variant changes the score. u32/s32 raw but keeps frame 0x38 (7 saved regs instead of target's 9), so it cannot be a simple type change.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1795993982.587381,
+  "score_before": 400,
+  "score_after": 380,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
+ },
+ {
+  "function": "func_800E8D50",
+  "text": "Best 380; pure regalloc diff (raw byte target s5 vs ours a0 + extra andi hoist; s1/s2 swapped). Next: explicit register binding to s5.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795999105.7386339,
+  "score_before": 380,
+  "score_after": 380,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
+ },
+ {
+  "function": "func_800E8D50",
+  "text": "Low progress after 26 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 65 differing rows (3 opcode, 33 register, 22 stack, 4 reordered, 3 deleted; advisory).\nTarget: addiu $sp, $sp, -0x40\nCandidate: addiu $sp, $sp, -0x38\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x40 | C: addiu $sp, $sp, -0x38\ns T: sw $ra, 0x3c($sp) | C: sw $ra, 0x34($sp)\ns T: sw $fp, 0x38($sp) | C: sw $fp, 0x30($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nSession findings (score 380 baseline, rev 3da1cf0e5c8da5ae1bd9): (1) Removing the `int temp` intermediate (`var_s3 = temp_v1_2 + 2` directly) shrinks frame 0x40 -> 0x38 (loses one callee-saved reg) and scores 402; the `int temp` local is what keeps the target's 9 saved regs. (2) Changing `u8 temp_v1_2` to `s32` scores 402 with all callee-saved regs shifted (arg0 -> s5, raw -> s2, s2 -> s3) and still frame 0x38; reverted by local pass. (3) try_local_repairs masked_value_reuse variants: one 390 (worse), two score-neutral 380 with zero changed diff rows. Remaining diff is still purely register allocation: target raw byte in s5, var_s2 in s2, temp_s1 in s1; candidate raw in a0 + `andi $s5,$a0,0xff` masked copy, var_s2/temp_s1 swapped. Recommend accepting 380 as best until a structure is found that keeps a single u8 pseudo live across the call in s5.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796010038.8386078,
+  "score_before": 380,
+  "score_after": 380,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
+ },
+ {
+  "function": "func_800E8D50",
+  "text": "Score 380 (96.6%), 115 insns vs 115 target. 17 diffs: 12 register, 4 reordered, 1 deleted. Main issue: target keeps temp_v1_2 (the 0x2950 byte, value 2 or the loaded byte) in callee-saved $s5; ours keeps it in caller-saved $a0. Cascade: target move $s2,$v1 (ours $s1), andi $s1,$s2,0xff (ours reversed), and the `move $s0,$zero` is placed one instruction earlier. Everything else matches.\n\nTried this session, all failed or neutral: local repairs branch_orientation (1500), array_address_rebase (380 neutral), local_weight_ladder on `temp = temp_v1_2 + 2` (412); patch temp_v1_2 u8->s32 (402); do-while around temp_s1 (380 neutral); declaration reorder of var_s2 (380 neutral). Prior agents: 27 local repairs and 23 explicit patches, best 380. compiler_passes is unavailable (native-GCC-only; this function uses gcc-2.8.1-pm-sn-as).\n\nThe call to func_800E8BDC takes (ptr, u8, u8); arg1 = var_s2, arg2 = var_s0; result compared to 3. Do not change the call signature.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796041316.06651,
+  "score_before": 380,
+  "score_after": 380,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
+ },
+ {
+  "function": "func_800E8D50",
+  "text": "Recovered exact nested loop layout (380\u2192260), then direct switch expression stopped lifetime reuse and corrected s3 placement (\u2192230). Only arg0/limit s4/s5 swap and epilogue stack restore scheduling remain. Width changes and declaration order failed; tested alternate SN272, SN281 and PM profiles without improvement.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796411283.9813519,
+  "score_before": 380,
+  "score_after": 230,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
  }
 ]

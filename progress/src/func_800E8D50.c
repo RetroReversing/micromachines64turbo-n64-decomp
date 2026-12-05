@@ -12,7 +12,6 @@ void func_800E8D50(void *arg0) {
     u8 temp_v1_2;
     u8 var_s2;
     u8 var_s3;
-    int temp;
 
     if ((u8) (*(u8 *)((s8 *)D_80096A0C + 0x2950)) < 3U) {
         var_s3 = 4;
@@ -21,15 +20,16 @@ void func_800E8D50(void *arg0) {
     } else {
         temp_v1_2 = (*(u8 *)((s8 *)D_80096A0C + 0x2950));
         temp_v0 = temp_v1_2;
-        temp = temp_v1_2 + 2;
-        var_s3 = temp;
+        var_s3 = temp_v1_2 + 2;
     }
     var_s2 = temp_v0;
     for (; var_s2 <= temp_v1_2; var_s2++) {
         for (var_s0 = 0; ; var_s0++) {
             temp_v0 = (*(u8 *)((s8 *)D_80096A0C + 0x70));
             temp_v1 = var_s0 & 0xFF;
-            if ((temp_v0 == 4) || (temp_v0 == 6)) {
+            if (temp_v0 == 4) goto LoopUseAlternate;
+            if (temp_v0 == 6) {
+            LoopUseAlternate:
                 var_v0 = temp_v1 < (s32) D_80100A8C[var_s2];
             } else {
                 var_v0 = temp_v1 < (s32) D_80100A48[var_s2];
@@ -63,3 +63,4 @@ void func_800E8D50(void *arg0) {
         }
     }
 }
+
