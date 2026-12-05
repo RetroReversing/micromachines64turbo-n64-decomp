@@ -85,13 +85,13 @@ void func_800EDE28(unsigned int arg0, unsigned int arg1, s16 arg2)
     if (temp2 >= 0x11) goto texture_ready;
   }
   {
+    s32 *tex;
     arg0 = (s16)arg0;
     if (((inline_fn(arg0, 6) | inline_fn(arg0, 0xA)) != 0) || ((temp2 = ((u32) (var_a1 - 0x10)) < 2U, (temp2 & inline_fn(arg0, 5)) != 0)) || (temp2 & inline_fn(arg0, 0x11)))
     {
-      s32 *var_v0_a1;
-      var_v0_a1 = &D_E05C2A0;
       D_80108144 = &D_E064EA0;
-      D_80108140 = var_v0_a1;
+      tex = &D_E05C2A0;
+      goto set_texture;
     }
     else
     {
@@ -140,7 +140,9 @@ void func_800EDE28(unsigned int arg0, unsigned int arg1, s16 arg2)
 
       }
 
-      D_80108140 = var_v0_a2;
+      tex = var_v0_a2;
+set_texture:
+      D_80108140 = tex;
     }
   }
 texture_ready:
@@ -216,8 +218,8 @@ texture_ready:
   temp_v0 = *__base_D_800AD1E4;
   *__base_D_800AD1E4 = temp_v0 + 8;
   *((s32 *) (((char *) temp_v0) + 0)) = 0xE7000000;
-  var_t1 = 0;
   *((s32 *) (((char *) temp_v0) + 4)) = 0;
+  var_t1 = 0;
   do
   {
     var_t0 = 0;
@@ -225,7 +227,7 @@ texture_ready:
     temp_t2 = (((var_t1 + 0x20) * 4) & 0xFFF) << 0xC;
     temp_v1_20 = arg1 + var_t1;
     temp_t6 = (((temp_v1_20 + 0x20) * 4) & 0xFFF) << 0xC;
-    temp_t5 = (s16) arg2;
+    temp_t5 = (s16)(arg2 + var_t1) - var_t1;
     temp_t4 = ((temp_v1_20 * 4) & 0xFFF) << 0xC;
     loop_19:
     temp_v1_21 = *__base_D_800AD1E4;

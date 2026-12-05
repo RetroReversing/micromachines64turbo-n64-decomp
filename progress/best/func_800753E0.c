@@ -12,13 +12,19 @@ extern u8 D_800275A0[];
     if (rl_ < m) { rl_ += (d); ql_--; if (rl_ >= (d)) { if (rl_ < m) { ql_--; rl_ += (d); } } } \
     (q) = (qh_ << 16) | ql_; (r) = rl_ - m; \
 } while (0)
-u64 func_800753E0(u32 n1, u32 n0, u32 d1, u32 d0, u32 *rp) {
+u64 func_800753E0(u64 n, u64 d, u32 *rp) {
+    union { u64 ll; struct { u32 high, low; } s; } nu, du;
+    u32 n1, n0, d1, d0;
     u32 q1, q0, r1, r0;
     u32 shift, back;
+    nu.ll = n;
+    n1 = nu.s.high; n0 = nu.s.low;
+    d1 = du.s.high; d0 = du.s.low;
+    du.ll = d;
     if (d1 == 0) {
         if (n1 < d0) {
-            shift = WIDTH(d0);
-            shift = 32 - (D_800275A0[d0 >> shift] + shift);
+            u32 width = WIDTH(d0);
+            shift = 32 - (D_800275A0[d0 >> width] + width);
             if (shift != 0) {
                 u32 high = n1 << shift;
                 d0 <<= shift;
@@ -31,7 +37,7 @@ u64 func_800753E0(u32 n1, u32 n0, u32 d1, u32 d0, u32 *rp) {
                 qh = n1 / dh; r = n1 % dh;
                 dl = d0 & 0xffff;
                 m = qh * dl;
-                r = (r << 16) | (n0 >> 16);
+                { u32 digit = n0 >> 16; r = (r << 16) | digit; }
                 if (r < m) {
                     r += d0;
                     --qh;
@@ -52,10 +58,10 @@ digit2:       ;
             }
             q1 = 0;
         } else {
-            u32 n2;
+            u32 n2, width;
             if (!d0) d0 = 1U / d1;
-            shift = WIDTH(d0);
-            shift = 32 - (D_800275A0[d0 >> shift] + shift);
+            width = WIDTH(d0);
+            shift = 32 - (D_800275A0[d0 >> width] + width);
             back = 32 - shift;
             if (!shift) {
                 n1 -= d0;
@@ -74,8 +80,8 @@ digit2:       ;
         q0 = q1 = 0;
         if (rp) { r0 = n0; r1 = n1; goto store; }
     } else {
-        shift = WIDTH(d1);
-        shift = 32 - (D_800275A0[d1 >> shift] + shift);
+        u32 width = WIDTH(d1);
+        shift = 32 - (D_800275A0[d1 >> width] + width);
         back = 32 - shift;
         if (!shift) {
             if ((d1 < n1) | (n0 >= d0)) {
@@ -116,14 +122,10 @@ shift_again:            qshift = qh << 16;
                 }
                 q0 = qshift | ql; n1 = r - m;
             }
+            hi = ((u64)q0 * d0) >> 32;
             lo = q0 * d0;
-            prod = (u64)q0 * d0;
-            hi = prod >> 32;
-            if (n1 < hi) {
-                q0--;
-                goto subtract;
-            }
-            if ((hi == n1) & (n0 < lo)) {
+            /* Keep the low and high words separate across the correction. */
+            if (n1 < hi || ((hi == n1) & (n0 < lo))) {
                 u32 l;
                 q0--;
 subtract:

@@ -58,7 +58,7 @@ typedef struct { u8 f[4]; } Copy4;
 #define D_800AD1E4 (*(void **)((char *)&D_800AD200 - 0x1C))
 
 void func_80067540(void *arg0) {
-    void **gfxp = &D_800AD1E4;
+    s16 *projected;
     Copy4 sp18;
     u16 sp20[3];
     f32 temp_fs0;
@@ -256,8 +256,8 @@ void func_80067540(void *arg0) {
             temp_lo = 0x2580 / temp_v0_5;
             temp_a1 = -temp_lo;
             {
-                s16 x = M2C_FIELD(&D_800BD400, s16 *, 0);
-                s16 *xy = (s16 *)&D_800BD400;
+                s16 x = projected[0];
+                s16 *xy = projected;
                 s16 y;
                 if (x < temp_a1) goto skip_sprite;
                 if (temp_lo + 0x140 < x) goto skip_sprite;

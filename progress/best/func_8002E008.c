@@ -234,7 +234,7 @@ for (;;)
     temp_s0_5 = M2C_FIELD(D_800AD200, s32 **, -0x1C);
     M2C_FIELD(D_800AD200, s32 **, -0x1C) = (void *) (temp_s0_5 + 8);
     ((__repair_field_0 *)temp_s0_5)->value = 0xBC003806;
-    do { M2C_FIELD(temp_s0_5, s32 *, 4) = osVirtualToPhysical(D_8009426C);
+    { M2C_FIELD(temp_s0_5, s32 *, 4) = osVirtualToPhysical(D_8009426C);
     func_8002B030(d1e4);
     {
         void *reread = *(void * volatile *)D_800AD200;
@@ -243,7 +243,7 @@ for (;;)
         *(s32 **)((s8 *)reread + 0x1130C) = (void *) ((s8 *)reread + 0x1908);
     }
     temp = (u8) var_s1;
-    func_8002B33C(d1e4, *(s32 *)(D_80093210 + (D_80093230 * 4)), temp); } while (0);
+    func_8002B33C(d1e4, *(s32 *)(D_80093210 + (D_80093230 * 4)), temp); }
     func_8002B514();
     if ((u32) (var_s1 - 0x10) >= 2U)
     {
@@ -324,11 +324,10 @@ block_39:
         case 13:                                    /* switch 2 */
             if (D_800932B4 == 0)
             {
-do
 {
                 var_s1 = (s32) D_800932B6;
                 D_800932B4 = 5;
-} while (0);
+}
 }
 else
 {

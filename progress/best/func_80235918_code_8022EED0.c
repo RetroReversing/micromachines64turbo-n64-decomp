@@ -6,7 +6,7 @@ typedef struct { u8 code, len; } SeqPair;
 #define PREFIX() do { rows[0].code=9; rows[0].len=1; rows[1].code=0; rows[1].len=(u8)pos*2; n=2; } while(0)
 #define FIND_END() do { for (;;) { if (p->code==255) { --p; break; } ++p; } } while(0)
 #define WALK_BACK() do { if (p->code==10) --p; else { if(p->len>=left) { rows[n].code=p->code; rows[n].len=left; } else { rows[n].code=p->code; rows[n].len=p->len; --p; } left-=rows[n].len; ++n; } } while(left>0)
-#define REVERSE() do { s16 last=n-1; if(n) { i=0; do { s8 a=rows[i].code, b=rows[i].len; rev[last-i].code=a; rev[last-i].len=b; } while(++i!=n); } i=0; if(n) { do { s8 a=rev[i].code, b=rev[i].len; rows[i].code=a; rows[i].len=b; } while(++i!=n); } } while(0)
+#define REVERSE() do { s16 last=n-1; if(n) { i=0; do { s8 a=((volatile s8 *)&rows[i])[0], b=((volatile s8 *)&rows[i])[1]; rev[last-i].code=a; rev[last-i].len=b; } while(++i!=n); } i=0; if(n) { do { s8 a=((volatile s8 *)&rev[i])[0], b=((volatile s8 *)&rev[i])[1]; rows[i].code=a; rows[i].len=b; } while(++i!=n); } } while(0)
 void func_80235918_code_8022EED0(u8 id,s32 pos) {
  struct { SeqPair rows[20]; SeqPair rev[20]; u32 pad[2]; } buf;
  #define rows buf.rows
@@ -50,9 +50,12 @@ void func_80235918_code_8022EED0(u8 id,s32 pos) {
    WALK_BACK(); ADD(9,1); REVERSE();
   }
   p=SEQ(id);
-  if(id==0x36) { ADD(0,13); rows[n].code=255; rows[n].len=0; break; }
-  while(p->code!=255) { ADD(p->code,p->len); ++p; }
-  goto done;
+  if(id==0x36) { ADD(0,13); ADD(255,0); break; }
+  copy4:
+  if(p->code==255) goto done;
+  { s8 a=((volatile s8 *)p)[0], b=((volatile s8 *)p)[1]; rows[n].code=a; rows[n].len=b; }
+  ++p; ++n;
+  goto copy4;
  case 5:
   p=SEQ(id); n=0;
   while(p->code!=255) { s8 a=((volatile s8 *)p)[0], b=((volatile s8 *)p)[1]; ADD(a,b); ++p; }
@@ -60,13 +63,13 @@ void func_80235918_code_8022EED0(u8 id,s32 pos) {
   rows[n].code=255; rows[n].len=0;
   break;
  }
- if((type!=2)&((u8)pos!=0)) { MODE((u8)pos)=id; D_80257B21[(u8)pos*60]=pos; }
+ if((type!=2)&((u8)pos!=0)) { MODE((u8)pos)=id; D_80257B21[(u8)pos*60]=n; }
  i=0;
- if((s16)pos>=0) do {
+ if(n>=0) do {
    s32 offset=(u8)pos*40+2*i;
    D_80257E10[offset]=rows[i].code;
    D_80257E11[offset]=rows[i].len;
- } while(++i <= (s16)pos);
+ } while(++i <= n);
 }
 #undef rows
 #undef rev

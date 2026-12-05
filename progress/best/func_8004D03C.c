@@ -49,7 +49,7 @@ s32 func_8004D03C(u8 *arg0, s16 arg1, s16 arg2, f32 arg3, f32 arg4, f32 arg5, s3
   s32 var_s6;
   s32 var_s0;
   u32 temp_v0_4;
-  u32 var_a0_2;
+  u8 var_a0_2;
   char *var_s1;
   char *var_s3;
   s32 temp_v1;
@@ -206,7 +206,7 @@ s32 func_8004D03C(u8 *arg0, s16 arg1, s16 arg2, f32 arg3, f32 arg4, f32 arg5, s3
             {
               do
               {
-                *((u8 *) (((D_800B3C00 * 0x34) + D_800B3C10) + var_a0_2)) = *((u8 *) var_s3);
+                { s32 off = D_800B3C00 * 0x34; char *base = D_800B3C10 + off; base[var_a0_2] = *var_s3; }
                 var_s3 += 1;
                 var_s0 += 1;
                 flag = var_s0 & 0xFF;

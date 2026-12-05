@@ -63,8 +63,7 @@ s32 __repair_phase_var_a0;
   {
     if (D_800AD1B0 != 0)
     {
-      *((s8 *) (((s8 *) D_80096A0C) + 0x68)) = -1;
-      return -1;
+      return (*((u8 *) (((s8 *) D_80096A0C) + 0x68)) = 0xFF) - 0x100;
     }
     *((u8 *) (&D_80108224)) = 0xFF;
     *((u8 *) (((s8 *) D_80096A0C) + 0x68)) += 1;
@@ -76,7 +75,8 @@ s32 __repair_phase_var_a0;
     }
     return __repair_temp_v1_2_wide;
   }
-  temp_v1 = *((u8 *) (((s8 *) D_80096A0C) + 0x70));
+  __repair_operand = D_80096A0C;
+  temp_v1 = *((u8 *) (((s8 *) __repair_operand) + 0x70));
   if (temp_v1 != 0xA)
   {
     __repair_phase___repair_temp_v1_2_wide = 7;

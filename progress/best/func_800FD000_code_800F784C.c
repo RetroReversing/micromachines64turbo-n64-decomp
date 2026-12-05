@@ -132,7 +132,7 @@ block_39:
         term = arg1 << 5;
         func_800577C0(arg0 + term, 0xB4, 0xB4, 0xFF, 0, 0x1000);
         var_a0_3 = term + 0x100;
-        func_800577C0(arg0 + var_a0_3, 0xB4, 0xB4, 0xFF, 0, 0x1000);
+        func_800577C0((var_a0_3 += arg0), 0xB4, 0xB4, 0xFF, 0, 0x1000);
         term += 0x200;
         func_800577C0(arg0 + term, 0xB4, 0xB4, 0xFF, 0, 0x1000);
     } else {

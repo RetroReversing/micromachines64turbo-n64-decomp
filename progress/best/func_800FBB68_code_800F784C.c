@@ -56,7 +56,8 @@ extern u16 D_801083AC;
 extern M2C_UNK D_801083DC;
 
 void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2) {
-    u16 sp26;
+    volatile struct { u16 padding[3]; u16 x; u32 end; } saved;
+#define sp26 saved.x
     M2C_UNK *var_a0;
     M2C_UNK var_a1;
     M2C_UNK var_a2;

@@ -66,7 +66,7 @@ void func_80059EE0(s32 arg0_in, s32 arg1_in, s16 arg2, s16 arg3, s32 arg4, s32 a
     void *temp_v1_9;
   u32 guard_value_3;
   void **dlp;
-#define NEXT(t) dlp = &D_800AD1E4; t = *dlp; *dlp = (void *)((s8 *)t + 8)
+#define NEXT(t) { void **p = &D_800AD1E4; void *cmd = *p; *p = (s8 *)cmd + 8; t = cmd; }
   arg1 = arg1_in;
   arg0 = arg0_in;    NEXT(temp_v1);
     (*(s32 *)((s8 *)temp_v1 + 0)) = 0xE7000000;
@@ -188,7 +188,10 @@ void func_80059EE0(s32 arg0_in, s32 arg1_in, s16 arg2, s16 arg3, s32 arg4, s32 a
     NEXT(temp_v1_19);
     (*(s32 *)((s8 *)temp_v1_19 + 0)) = 0xE7000000;
     (*(s32 *)((s8 *)temp_v1_19 + 4)) = 0;
-    NEXT(temp_v1_20);
+    { void **p = &D_800AD1E4;
+      void *tmp = *p;
+      *p = (s8 *)tmp + 8;
+      temp_v1_20 = tmp; }
     (*(s32 *)((s8 *)temp_v1_20 + 0)) = (s32) (((((s32) (((s32) (arg2 << 0x10) >> 0x11) + 7) >> 3) & 0x1FF) << 9) | 0xF5400000);
     {
         s32 height = (s16)arg3;
@@ -232,18 +235,26 @@ void func_80059EE0(s32 arg0_in, s32 arg1_in, s16 arg2, s16 arg3, s32 arg4, s32 a
     dlp = &D_800AD1E4;
     NEXT(temp_a0);
     (*(s32 *)((s8 *)temp_a0 + 0)) = 0xF2000000;
-    (*(s32 *)((s8 *)temp_a0 + 4)) = (s32) ((((((s32) (arg2 << 0x10) >> 0xE) - 4) & 0xFFF) << 0xC) | ((((s32) (arg3 << 0x10) >> 0xE) - 4) & 0xFFF));
+    { u32 w = (((((s32)((u32)arg2 << 16) >> 14) - 4) & 0xFFF) << 12);
+      u32 h = ((((s32)((u32)arg3 << 16) >> 14) - 4) & 0xFFF);
+      (*(s32 *)((s8 *)temp_a0 + 4)) = w | h; }
     NEXT(temp_a2);
-    arg4 = arg0 + arg2;
-    temp_v0_4 = arg1 + arg3;
-    (*(s32 *)((s8 *)temp_a2 + 0)) = (s32) ((((arg4 * 4) & ((s32) ~(s16) (arg4 * 4) >> 0x1F) & 0xFFF) << 0xC) | (((temp_v0_4 * 4) & ((s32) ~(s16) (temp_v0_4 * 4) >> 0x1F) & 0xFFF) | 0xE4000000));
+    { s32 endX = arg0 + arg2;
+      u32 x = (((endX * 4) & ((s32) ~(s16) (endX * 4) >> 31) & 0xFFF) << 12);
+      s32 endY = arg1 + arg3;
+      u32 y = ((endY * 4) & ((s32) ~(s16) (endY * 4) >> 31) & 0xFFF) | 0xE4000000;
+      (*(s32 *)((s8 *)temp_a2 + 0)) = x | y; }
     temp_a3 = arg0 * 4;
     (*(s32 *)((s8 *)temp_a2 + 4)) = (s32) ((((arg0 * 4) & ((s32) ~temp_a3 >> 0x1F) & 0xFFF) << 0xC) | ((arg1 * 4) & ((s32) ~(s16) (arg1 * 4) >> 0x1F) & 0xFFF));
-    NEXT(temp_v1_21);
+    { void **p = &D_800AD1E4;
+      void *tmp = *p;
+      *p = (s8 *)tmp + 8;
+      temp_v1_21 = tmp; }
     (*(s32 *)((s8 *)temp_v1_21 + 0)) = 0xB4000000;
     if (temp_a3 < 0) {
         temp_a0_2 = temp_a3 * 8;
-        var_a0_2 = (-(temp_a0_2 < 1) & temp_a0_2) * -0x10000;
+        var_a0_2 = -( -(temp_a0_2 < 1) & temp_a0_2 );
+        var_a0_2 = (u32)var_a0_2 << 16;
     } else {
         var_a0_2 = 0;
     }
@@ -261,7 +272,7 @@ void func_80059EE0(s32 arg0_in, s32 arg1_in, s16 arg2, s16 arg3, s32 arg4, s32 a
     NEXT(temp_v1_25);
     (*(s32 *)((s8 *)temp_v1_25 + 0)) = 0xBA001301;
     (*(s32 *)((s8 *)temp_v1_25 + 4)) = 0x80000;
-    osViSetSpecialFeatures(0x40, temp_v1_21, temp_a2);
+    osViSetSpecialFeatures(0x40);
     NEXT(temp_v1_26);
     (*(s32 *)((s8 *)temp_v1_26 + 0)) = 0xBA000602;
     (*(s32 *)((s8 *)temp_v1_26 + 4)) = 0;

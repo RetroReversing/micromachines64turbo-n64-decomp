@@ -84,9 +84,16 @@ void func_800841F0(void) {
     {
         u32 hi = D_8009A600;
         u32 lo = D_8009A604;
-        u32 twice_hi = (hi << 1) | (lo >> 31);
-        u32 thrice_lo = (lo << 1) + lo;
-        ret = func_800753C0(twice_hi + hi + (thrice_lo < lo), thrice_lo, 0, 4);
+        u32 twice_hi = hi << 1;
+        u32 carry = lo >> 31;
+        u32 thrice_lo;
+        twice_hi |= carry;
+        thrice_lo = lo << 1;
+        thrice_lo += lo;
+        carry = thrice_lo < lo;
+        twice_hi += hi;
+        twice_hi += carry;
+        ret = func_800753C0(twice_hi, thrice_lo, 0, 4);
     }
     temp_a0 = D_8000030C;
     *(s64 *)&D_8009A600 = ret;
@@ -113,12 +120,15 @@ void func_800841F0(void) {
         p += 3;
         D_80000194 = *p++;
         D_80000198 = *p++;
-        D_8000019C = *p;
-        D_800001A0 = p[1];
+        t_gk = *p;
+        D_8000019C = t_gk;
+        t_gk = *(p + 1);
+        D_800001A0 = t_gk;
         osWritebackDCache(0x80000180, 0x24);
         osInvalICache(0x80000180, 0x24);
+        t_gk = *reg;
         D_800CCC30 = 1;
-        if (!(*reg & 0x10)) {
+        if (!(t_gk & 0x10)) {
             s32 dest = D_BFF00004;
             if (dest != cart) {
                 s32 *d = (s32 *)(dest | 0x20000000);

@@ -52,16 +52,23 @@ group:
             default: goto next;
         }
     next:
-        i++;
-        b = RELOAD;
-    } while (i < b[0x6E]);
+        {
+            u8 *cur;
+            i++;
+            cur = RELOAD;
+            b = cur;
+            if (i >= cur[0x6E]) goto done;
+        }
+    } while (1);
     goto done;
-solo:
+solo: {
+    u8 *b;
     switch (RELOAD[0x6F]) {
         case 1: SOLO(0x2980,0x20C,0x3BA,0x2A20); func_80059360(dst,name); break;
         case 3: SOLO(0x2984,0x2B8,0x3E5,0x2A30); func_80059360(dst,name); break;
         default: goto done;
     }
+}
 done:
     func_80059094();
 }

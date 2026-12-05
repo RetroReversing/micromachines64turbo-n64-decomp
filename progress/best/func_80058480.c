@@ -83,21 +83,8 @@ s32 func_80058480(s32 arg0) {
     temp_v1_2 = (*(u8 *)((s8 *)D_80096A0C + 0x70));
     if ((temp_v1_2 >= 2) && ((temp_v1_2 < 5) || (temp_v1_2 == 0xB)))
     {
-      s8 *base = D_80096A0C;
-      temp_v0 = *(u8 *)(base + 0x6E);
-      var_s2 = 0;
-      if (temp_v0 > 0)
-      {
-        s8 *row = base + var_s2;
-        do
-        {
-          row[0x2964] = var_s2;
-          var_s2 += 1;
-          base = D_80096A0C;
-          temp_v0 = *(u8 *)(base + 0x6E);
-          row = base + var_s2;
-        }
-        while (var_s2 < temp_v0);
+      for (var_s2 = 0; var_s2 < ((u8 *)D_80096A0C)[0x6E]; ++var_s2) {
+        ((s8 *)D_80096A0C + var_s2)[0x2964] = var_s2;
       }
     }
     (*(s8 *)((s8 *)D_80096A0C + 0x2950)) = 0;

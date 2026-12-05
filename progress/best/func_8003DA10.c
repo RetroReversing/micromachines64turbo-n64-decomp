@@ -27,6 +27,8 @@ s32 func_8003DA10(void *input, void *result) {
 #define temp_t0_2 temp_t0
 #define temp_out18_2 temp_out18
     u8 *tile_ptr;
+    u8 *tile_base = D_801D22E0;
+#define D_801D22E0 tile_base
 #define temp_s2_2 temp_s2
 #define temp_lo_4 temp_lo
 #define temp_a0_4 temp_a0_2
@@ -61,7 +63,7 @@ s32 func_8003DA10(void *input, void *result) {
                             temp_lo_2 = *(s32 *)((s8 *)&D_800B2730 + 4) / *(s32 *)((s8 *)var_s0 + 0x84);
                             if ((temp_lo < *(s32 *)((s8 *)var_s0 + 0xC4)) && (temp_lo_2 < *(s32 *)((s8 *)var_s0 + 0xC8))) {
                                 temp_v0 = temp_lo * *(s32 *)((s8 *)var_s0 + 0x7C);
-                                temp_v0 = temp_lo_2 + temp_v0;
+                                temp_v0 = temp_v0 + temp_lo_2;
                                 temp_out18 = (temp_v0 * 0x14) + *(s32 *)((s8 *)var_s0 + 0x98);
                                 temp_t0 = (s8 *)(temp_v0 * 0xA) + *(s32 *)((s8 *)var_s0 + 0x9C);
                                 temp_a0 = D_800B2732 - (temp_lo * temp_a3);

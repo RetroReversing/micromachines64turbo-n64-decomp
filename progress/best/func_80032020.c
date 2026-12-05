@@ -18,7 +18,7 @@ s32 func_800366F0(s32);
 void func_80036738(void);
 void drawRepairStatusScreen(void);
 void func_8004C9D8(s8, s8, s8, s8, u8, u8, u8);
-void func_8004CA54(s8, s8, s8, s8);
+void func_8004CA54(u8, u8, u8, u8);
 void func_8004CA7C(void);
 M2C_UNK func_80034CAC(s32, s32);
 s32 func_800353E4();

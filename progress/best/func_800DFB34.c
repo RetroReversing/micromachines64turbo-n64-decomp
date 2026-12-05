@@ -22,7 +22,7 @@ extern f32 D_80125010;
 void func_800DFB34(s32 arg0)
 {
   u8 sp[0x40];
-#define sp1C (*(s32 *)(sp + 0x04))
+#define sp1C (*(volatile s32 *)(sp + 0x04))
 #define sp24 (*(s32 *)(sp + 0x0C))
 #define sp2C (*(s32 **)(sp + 0x14))
 #define sp36 (*(u16 *)(sp + 0x1E))
@@ -116,15 +116,7 @@ void func_800DFB34(s32 arg0)
           }
           else
           {
-            {
-              s32 *__fence_sp2C;
-              do
-              {
-                __fence_sp2C = sp2C;
-              }
-              while (0);
-              func_8005E520(__fence_sp2C, sp36, var_s2 & 0xFF, 0x20, 0x20);
-            }
+            func_8005E520(sp2C, sp36, var_s2 & 0xFF, 0x20, 0x20);
             sp2C += 128;
           }
           sp36 += 0x40;
@@ -132,10 +124,9 @@ void func_800DFB34(s32 arg0)
           D_8011AEA0 = temp_a0;
           temp_a1 = (((*((u16 *) (D_8011AEBA + temp_s5))) + sp54) + D_8011EB52) + sp24;
           D_8011AEA2 = temp_a1;
-          temp_a3 = var_s0 + 1;
           D_8011EAD0[var_s0 & 0xFFFF] = temp_a0 - temp_s4;
-          temp_a2 = temp_a1 - temp_s4;
-          D_8011EB10[var_s0 & 0xFFFF] = temp_a2;
+          D_8011EB10[var_s0 & 0xFFFF] = (temp_a2 = temp_a1 - temp_s4);
+          temp_a3 = var_s0 + 1;
           temp_a0_2 = temp_a0 + temp_s4;
           D_8011EAD0[temp_a3 & 0xFFFF] = temp_a0 + temp_s4;
           D_8011EB10[temp_a3 & 0xFFFF] = temp_a2;

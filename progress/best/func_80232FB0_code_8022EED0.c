@@ -121,8 +121,8 @@ void func_80232FB0_code_8022EED0(void) {
     temp_s0 = M2C_FIELD(D_800AD200, s32 **, 0x1130C);
     M2C_FIELD(D_800AD200, s32 **, 0x1130C) = (void *) (temp_s0 + 0x4C0);
     do { var_a3 = 0; } while (0);
-    var_v1 = var_a3 << 0x10;
     do {
+        var_v1 = var_a3 << 0x10;
         temp_v1_16 = var_v1 >> 0xD;
         temp_v1_18 = *(u16 *)(D_80246824 + temp_v1_16);
         temp_a2 = *(u16 *)(D_80246826 + temp_v1_16) + 2;

@@ -229,7 +229,7 @@ s32 func_800EE494(void)
     if (inline_fn(*((u8 *) (((char *) D_80108220) + 0x894))))
     {
       *((s8 *) (((char *) D_80108220) + 0xD0)) = 0;
-      func_80059160(((struct { s32 first; s32 rest[4]; } *)&D_801083DC)[func_800EB0A8(D_801080CA, ((u8 *)&D_801080CC)[D_801080CA])].first, D_80108220 + 6);
+      { s32 offset = func_800EB0A8(D_801080CA, ((u8 *)&D_801080CC)[D_801080CA]); offset = offset * 5; offset <<= 2; func_80059160(*(s32 *)((u8 *)&D_801083DC + offset), D_80108220 + 6); }
       func_80057B60(D_80108220 + 6, D_80108220 + 0xC8, 1);
       *((s8 *) (((char *) D_80108220) + 0xD0)) = 1;
       if (func_800ECE78() & 0xFF)

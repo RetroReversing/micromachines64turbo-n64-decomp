@@ -23,7 +23,8 @@ extern char D_8011ACC4[];
 extern char D_8011ACC6[];
 
 void func_800DBB9C(s32 arg0, s32 arg1) {
-short __repair_constant;
+int __repair_constant;
+int saved_arg = arg0;
 
 int __repair_literal;
 
@@ -43,21 +44,25 @@ int __repair_literal;
     s32 temp_v1;
     u8 *base;
     s16 neg2;
+    u8 dead;
 
     __base_D_80117458 = 0;
 __repair_literal = 8;
 
 
     if (((temp_v1 = arg1 & 0xFF) < 0x32U) && (temp_v1_2 = ((u8) temp_v1) * __repair_literal, (((u8) *(D_8011ACC0 + temp_v1_2) < 5U) != 0)) && ((u32) ((u16) arg0) < 0x190U) && (var_a2 = *(u16 *)(D_8011ACC2 + temp_v1_2), var_v1 = var_a2 << 0x10, ((s16) var_a2 != -4)) && ((s16) var_a2 != -2)) {
-         temp_a1 = (arg1 & 0xFF) + ((arg1 & 0xFF) * 7); 
+         dead = 0xFC;
+         saved_arg = (s16)arg0;
+         temp_a1 = (u8)arg1 * 8; 
+         __repair_constant = -4;
          base = (u8 *)(D_8011ACC0 + temp_a1);
          neg2 = -2;
 loop_6:
         temp_v1_3 = var_v1 >> 0x10;
         __index_D_80117458 = temp_v1_3 * 0x24;
         __base_D_80117458 = (u8 *)D_80117458;
-        if (*(__base_D_80117458 + __index_D_80117458) != 0xFC) {
-            if (temp_v1_3 == (s16)arg0) {
+        if (*(__base_D_80117458 + __index_D_80117458) != dead) {
+            if (temp_v1_3 == saved_arg) {
                 if (*(s16 *)(D_8011ACC6 + temp_a1) == 1) {
                     *(s16 *)(D_8011ACC2 + temp_a1) = __repair_constant;
                     *(s16 *)(D_8011ACC4 + temp_a1) = __repair_constant;
@@ -86,7 +91,7 @@ loop_6:
     var_v0 = (s16) (var_v0_2 >> 0x10);
     }
                 }
-                *(D_80117458 + (var_v0 * 0x24)) = 0xFC;
+                *(D_80117458 + (var_v0 * 0x24)) = dead;
                 if (var_v0 < D_80117432) {
                     do { D_80117432 = (s16) var_a2; } while (0);
                 }

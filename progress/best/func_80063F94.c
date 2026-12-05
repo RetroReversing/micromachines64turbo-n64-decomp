@@ -170,7 +170,9 @@ void func_80063F94(s32 arg0, u8 arg1, s32 arg2, u8 arg3)
   *((s32 *) (((s8 *) temp_v0_8) + 4)) = 0;
   temp_v1_14 = D_800AD1E4[0];
   D_800AD1E4[0] = temp_v1_14 + 8;
-  *((s32 *) (((s8 *) temp_v1_14) + 0)) = (s32) (((((sp34 + 0x10) * 4) & 0xFFF) | 0xE4000000) | 0x10C000);
+  { u32 cmd = 0xE4000000;
+    u32 x = 0x10C000;
+    *((s32 *) (((s8 *) temp_v1_14) + 0)) = ((((sp34 + 0x10) * 4) & 0xFFF) | cmd) | x; }
   *((s32 *) (((s8 *) temp_v1_14) + 4)) = 0xCC0C4;
   temp_v1_15 = D_800AD1E4[0];
   D_800AD1E4[0] = temp_v1_15 + 8;
@@ -198,14 +200,15 @@ void func_80063F94(s32 arg0, u8 arg1, s32 arg2, u8 arg3)
     temp_s0 = 0;
     if (arg3 == 0)
     {
-      gRawWords(D_800AD1E4[0]++, ((((sp34 + 0xB) * 4) & 0xFFF) | 0xE4000000) | 0xDC000, (((sp34 - (arg1 - 0xB)) * 4) & 0xFFF) | 0xD4000);
+      gRawWords(D_800AD1E4[0]++, ((((sp34 + 0xB) * 4) & 0xFFF) | 0xE4000000) | 0xDC000, (((sp34 - (s16)(arg1 - 0xB)) * 4) & 0xFFF) | 0xD4000);
       gRawWords(D_800AD1E4[0]++, 0xB4000000, 0);
       gRawWords(D_800AD1E4[0]++, 0xB3000000, 0x04000400);
     }
     else
-      if (arg1 != 0)
     {
+      u32 limit;
       s32 sp34;
+      if ((limit = arg1) == 0) goto finish;
       do
       {
         temp_v1_22 = D_800AD1E4[0];
@@ -224,9 +227,10 @@ void func_80063F94(s32 arg0, u8 arg1, s32 arg2, u8 arg3)
         temp_s0 += 1;
         *((s32 *) (((s8 *) temp_v1_23) + 4)) = 0x04000400;
       }
-      while (((u32) (temp_s0 & 0xFF)) < arg1);
+      while (((u32) (temp_s0 & 0xFF)) < limit);
     }
   }
+finish:
   temp_v1_24 = D_800AD1E4[0];
   D_800AD1E4[0] = temp_v1_24 + 8;
   *((s32 *) (((s8 *) temp_v1_24) + 0)) = 0xE7000000;
