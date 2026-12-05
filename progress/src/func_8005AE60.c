@@ -7,6 +7,7 @@ void func_8005AE60(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   s32 temp_v0_5;
   s32 temp_v0_6;
   s32 var_a0;
+  s32 y_tail;
   void *temp_a3_1;
   void *temp_a3_2;
   void *temp_v0_2;
@@ -33,6 +34,7 @@ void func_8005AE60(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   void *temp_v1_8;
   void *temp_v1_9;
   void *temp;
+  y_tail = arg1;
   __base_D_800AD1E4 = &D_800AD1E4;
   temp = *__base_D_800AD1E4;
   temp_v1 = temp;
@@ -157,11 +159,11 @@ void func_8005AE60(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     *((s32 *) (((char *) temp_v1_19) + 4)) = var_a0;
   }
   while (0);
-  if (((s16) arg1) < 0)
+  if (((s16) y_tail) < 0)
   {
-    temp_v0_6 = arg1 << 0x12;
+    temp_v0_6 = y_tail << 0x12;
     temp_v0_6 >>= 0xD;
-    *((s32 *) (((char *) temp_v1_19) + 4)) = (s32) (((-((-((((s32) (arg1 << 0x12)) >> 0xD) < 1)) & (((s32) (arg1 << 0x12)) >> 0xD))) & 0xFFFF) | var_a0);
+    *((s32 *) (((char *) temp_v1_19) + 4)) = (s32) (((-((-((((s32) (y_tail << 0x12)) >> 0xD) < 1)) & (((s32) (y_tail << 0x12)) >> 0xD))) & 0xFFFF) | var_a0);
   }
   {
     void **__base2_D_800AD1E4;
@@ -172,3 +174,4 @@ void func_8005AE60(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   *((s32 *) (((char *) temp_v1_21) + 0)) = 0xB3000000;
   *((s32 *) (((char *) temp_v1_21) + 4)) = 0x04000400;
 }
+

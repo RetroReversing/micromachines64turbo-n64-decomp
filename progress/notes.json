@@ -7756,15 +7756,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b9d8cb3084299bafd9b9ca8c26709184b3b932d5ef9ce6b3f41e8d84556d6546"
  },
  {
-  "function": "func_8005AE60",
-  "text": "Re-checked the saved candidate (revision 73cd62b1592078f0e0d1, score 840, unchanged). No improvement this session. Remaining diff per the last trial: the target materializes &D_800AD1E4 with `lui $a0,%hi` + `addiu $a0,%lo` and passes it on as the base (`move $a1,$v1` pattern), while the candidate loads the sbase with `lui $v0,0xe700` and reuses $t1 for the list pointer. The first 0xE7000000 word and the fence block are right in both. The register-only differences (rows 6, 7, 66-71, 109, 141, 160-161) follow from the base-address materialization. Next step: try a local `void **base = &D_800AD1E4;` used only for the first and last word writes, keeping the other writes through the global, then re-measure. Macro-style direct writes were already tried and score 21190.",
-  "by": "claude-haiku-2",
-  "created_at": 1795915489.493252,
-  "score_before": 21190,
-  "score_after": 840,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
- },
- {
   "function": "func_800E0E94",
   "text": "Tried one m2c-style draft (typedef M2C_UNK = s32 needed in the source). Result: score 3920, worse than saved best 2300. Control flow is wrong: the target branches on temp_a0 == 1 with beq/beql, and the arg0 == 2 and >= 2 structure does not match the m2c shape. Next step: rebuild the arg0 dispatch (==1, ==0, >=2 / ==2) from get_assembly lines 20-35 before tuning the D_8011EB68/70/72 stores.",
   "by": "claude-haiku-6",
@@ -16340,15 +16331,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:63ddd96eea8f5f61b51a490fe3edfe0f66418b0607529c5a4de7828e775aba75"
  },
  {
-  "function": "func_8005AE60",
-  "text": "Cannot get closer with local repairs: all remaining rows are register allocation of the display-list constants (target keeps 0xE7000000 in $t1 and the pointer in $v1; ours uses $v0). Next step: rewrite each Gfx command as an explicit w0/w1 local pair in target order, so GCC allocates the constant to $t1.",
-  "by": "claude-haiku-6",
-  "created_at": 1795938779.222187,
-  "score_before": 840,
-  "score_after": 840,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
- },
- {
   "function": "func_800CFDEC",
   "text": "Stuck at saved best 1120 (39 mismatch rows). try_local_repairs on revision 25bcbc0a09a50e1be578 (target_call_arity, single_use_inline, local_weight_ladder) gave no gain: 1130 or 1120. The loop structure is the blocker. The target frame is 0x40 with saves of ra,s3,s2,s1,s0; the saved best has extra saves (0x50 frame). Next step: write the first do-while over D_800AD208 with a single index variable (no var_s2 reuse as a found flag), and make the second loop (D_8009328E path) use the same index so the saved-register count drops to s0..s3.",
   "by": "claude-haiku-1",
@@ -17062,15 +17044,6 @@
   "score_before": 1900,
   "score_after": 1900,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b4d91f5f7e2a8b57f0a687641f13f9ab3630d3ede36ede9325241d0c3e4e32db"
- },
- {
-  "function": "func_8005AE60",
-  "text": "Session (haiku-7): saved best 840 (rev 8e57e419b2aa65562a42) still stands; I did not improve it. Tried two rewrites of the display-list stores: (a) per-command `gp = D_800AD1E4; D_800AD1E4 = gp+1` with a Gfx2 struct, scored 12355; (b) base-pointer form `Gfx2 **base = &D_800AD1E4; gp = *base; *base = gp+1;` with Gfx2 w0/w1 pairs, scored 5955. Both still miss the target's pattern: target loads `lui $t0,%hi / addiu $t0,%lo` once and keeps $t0 as the base for all 25 lw/sw pairs, and holds 0xE7000000 in $t1. Form (b) is closest to that but the register rotation ($t2/$t3/$t1) keeps the base wrong. Next step: start from the saved 840 source and only change how the base is materialized (single `&D_800AD1E4` pointer kept live), not the Gfx pair structure.",
-  "by": "claude-haiku-7",
-  "created_at": 1795941003.360846,
-  "score_before": 840,
-  "score_after": 840,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
  },
  {
   "function": "func_800D4978",
@@ -20781,15 +20754,6 @@
   "score_before": 1140,
   "score_after": 1130,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:46c5f30e2bcb61557625661feed1a6e0c152e99e941c57938b8fc8c1b17bad54"
- },
- {
-  "function": "func_8005AE60",
-  "text": "Best 840 (rev 8e57e419b2aa65562a42). Target: base D_800AD1E4 in $t0, constant 0xE7000000 reused in $t1, display pointer $v1. Candidate uses $v0/$a1 and emits extra lui $a1,0xe700. do-while fence keeps base in $t0; removing it cost 310 points. Remaining 44 diff rows mostly display-list constant register allocation.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795953829.514466,
-  "score_before": 840,
-  "score_after": 840,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
  },
  {
   "function": "func_800413C8",
@@ -24910,15 +24874,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
  },
  {
-  "function": "func_8005AE60",
-  "text": "Best 840, profile-independent. Target: base D_800AD1E4 in $t0, display pointer $v1, constant 0xE7000000 CSE'd once in $t1 and reused across four no-op commands. Candidate re-materializes the constant in $v0/$a1. The do-while fence around __base_D_800AD1E4 is essential (removing it cost 310 points next agent). Next step: try a helper/macro that emits the constant from a single precomputed local in a way GCC keeps in a register, or an entirely different display-list push structure.\nScore 840 unchanged across SN64/KMC with and without -g; named local `s32 e700 = 0xE7000000;` used in all four stores produced identical instructions (no CSE). Prior agents: Gfx2 per-command form 12355, base-pointer form 5955, removing do-while fence cost 310 points.\nTarget materializes 0xE7000000 once as `lui $t1,0xe700` and reuses $t1 for 4 stores; candidate emits `lui $v0,0xe700` + `lui $a1,0xe700` and uses $v0/$a1. Base is in $t0 (fence keeps it); display pointer target $v1 vs candidate $v0.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795986016.95798,
-  "score_before": 840,
-  "score_after": 840,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
- },
- {
   "function": "func_80048D94",
   "text": "Hard 237-insn function; best 1145 unchanged across 68 compiles and ~5207 automatic trials. First real diff is register allocation in the division-by-5 magic multiply (`mfhi $t0; sra $v1,$t0,1` target vs `mfhi $v1; sra $v1,$v1,1` candidate), plus a branch target 0x10 off and a missing `move $s3,$s0`. Compiler experiments on revision 0c0b8bcd3221ae5a5c63: sn-n64-272-0001 -O1 -> 1340, gcc-2.7.2-kmc -O1 -> 5544, current gcc-2.8.1-pm-sn-as -> 1145; neighbour compiler evidence does not transfer.",
   "by": "opencode-hy4-flash-free-2",
@@ -25598,15 +25553,6 @@
   "score_before": 1290,
   "score_after": 700,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
- },
- {
-  "function": "func_8005AE60",
-  "text": "Best 840 (rev 8e57e419b2aa65562a42, restored via saved_best). Target: base D_800AD1E4 in $t0, 0xE7000000 materialized once at insn 6 into $t1 and reused at insns 70/109/141, display ptr $v1 (or $v0 at the four no-op sites). Candidate uses $v0/$a1 and emits an extra lui $a1,0xe700 at insn 69. Failed this session: hoisting the constant into `s32 noop = 0xE7000000;` and substituting it in all four writes -> 1355 (GCC moved the lui to the very top into $t0 and shifted every base/display register). The do-while fence around __base_D_800AD1E4 is essential; removing it cost 310 points for a previous agent.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795992112.7582889,
-  "score_before": 840,
-  "score_after": 840,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
  },
  {
   "function": "func_8003C234",
@@ -28405,15 +28351,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
  },
  {
-  "function": "func_8005AE60",
-  "text": "Improved 840 -> 285 (98.8%, 238 target vs 237 ours). Winning edits, all on the m2c-style __base_D_800AD1E4 source: (1) final B300 command uses a FRESH block-scope base pointer (`void **__base2=&D_800AD1E4; temp_v1_21=*__base2; *__base2=temp_v1_21+8;`) -> 630; (2) `var_a0 = (-var_a0) << 0x10;` instead of `var_a0 *= -0x10000;` -> 375; (3) uninitialized `s32 cmdE700;` assigned at first use and reused for all four 0xE7000000 no-op stores -> 285. Neutral: adding cmdE600 local for the two 0xE6000000 stores (byte-identical, rev b48f7ee3). Worse: direct global access for final block (1135), temp_a3 copy at B400 (680), initialized-u32 noop (885), `var_a0 = -(((...))<<16)` (645). Remaining 38 diffs: 37 register + 1 missing `move $a1,$v1` at B400 entry. Target arg1 copy in $t2 vs ours $t3; target display pointer $v0 (no-op blocks)/$a3 (E400 math) vs ours $t2; target 0xE6000000 in $a3 vs ours $a1; target loads B400 display pointer into $v1 then copies to $a1, ours loads straight into $a1. See add_note/share_knowledge for reusable display-list findings.\ncmdE600 local (identical output); temp_a3 copy at B400 before cmdE700 was applied (680, worse); declaration-order and register-keyword trials by prior agents (inert at this family)\nBest is rev 2833ea990e163a254f1a at 285; 37 register diffs + missing move $a1,$v1 at B400 remain",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796014270.5126662,
-  "score_before": 840,
-  "score_after": 285,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
- },
- {
   "function": "func_80047F7C",
   "text": "Score 5 (92 insns), only remaining diff is register choice for the loop-entry guard: target `addu $a2,$t3,$zero; blez $t3` vs ours `move $a2,$t3; blez $a2` (the copy itself matches; the guard tests the copy instead of its source). $t3 = D_80093274 loaded once at function entry; $a2 = loop-bound copy used by `slt $v0,$a0,$a2`. Tried and WORSE: adding `if (limit > 0) { for (k < count) ... }` (score 385, node moves a1\u2192a2). Historical tried (all worse, per earlier handoff): k<count, k<(limit=count), count>0 wrapper, count>0&&k<limit, direct global condition, hoisted duplicate load, 3 local-repair families; 586+ automatic local-weight/temporary trials found 0 improvements.",
   "by": "opencode-hy4-flash-free-3",
@@ -29315,15 +29252,6 @@
   "score_after": 260
  },
  {
-  "function": "func_8005AE60",
-  "text": "Display-list writer: ~30 sequential 8-byte writes through global D_800AD1E4. C structure/constants are all correct; ONLY register allocation differs (37 reg + 1 missing `move $a1,$v1`). 95 attempts/11 agents, best 285. Measured local families exhausted/worse. next_experiment: reorder variable declarations so arg1's early copy lands in $t2 (target) not $t3 (candidate); the target reuses arg regs a0-a3 as temps at the tail, suggesting fewer live temps there.\nlocal repair variants single_use_inline / last_shift_reuse / signedness (compare=true, 3 variants), plus review of dead arg reuse; all scored 285 or worse. Caller contract s32(s16,s32,s32,s32) noted but arg0 used as full 32-bit (no sign-ext insn in target), so s16 signature likely adds instructions.\nScore stuck at 285; variants 1 and 2 scored 535/440 (worse), variant 3 unchanged at 285. Diff is 37 register + 1 missing (target `move $a1,$v1` after `lw $v1,($t0)`).",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796020172.332709,
-  "score_before": 285,
-  "score_after": 285,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
- },
- {
   "function": "func_80034CAC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Extent problem: symbol is 1780 bytes / 445 insns and contains many complete functions (jr $ra at 0x80034D38, plus further prologues and jr $ra through 0x80035388). get_boundary_evidence confirms edges to func_800353A0 at 0x800353A0 and multiple internal returns; first body 0x80034CAC-0x80034D37 is a complete 35-insn function. split_end at 0x80034D38 was already proposed by earlier agents (opencode-hy4-flash-free-3, claude-haiku-3) \u2014 do not retry until the split is applied. No C for this extent can match.",
   "by": "opencode-hy4-flash-free-2",
@@ -29735,15 +29663,6 @@
   "score_before": 360,
   "score_after": 360,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:fc9499f954544a60a84be40eb06f75c3c63299ae55b7a5846bda4876c273daa0"
- },
- {
-  "function": "func_8005AE60",
-  "text": "Best 285 (98.8%); all remaining diffs are register allocation: target arg1 copy $t2, coord result $a2, coord pointer $a3, E600 const $a3; ours arg1 copy $t3, coord result $a1, coord pointer $t2, E600 const $a1. greg: pseudo 73 (arg1, 8 refs/206 live, prio .117) -> $t3, pseudo 82 (pointer, 9 refs/46 live, .587) -> $t2; need reversed. No change (285): explicit arg1_copy local (s32/s16) used only in final test; staging word0/word1 in fresh locals; current/KMC -O1 -g. Worse (400): reuse arg1 as final scratch pointer with saved ysave (emits two copies t3,t4). Other compilers 1010-2020. Local repairs/declaration swaps no gain.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796022906.424447,
-  "score_before": 285,
-  "score_after": 285,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
  },
  {
   "function": "func_800CF388",
@@ -34764,15 +34683,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b4d91f5f7e2a8b57f0a687641f13f9ab3630d3ede36ede9325241d0c3e4e32db"
  },
  {
-  "function": "func_8005AE60",
-  "text": "Improved 135\u2192125 by splitting negation and shift. 25 register-only differences remain (E600 $a3 vs $a1, pointer $a3 vs $a2, upper X $a2 vs $a1, arg1 $a1 until lower mask vs $t2 throughout). Pointer staging and -g unchanged; SN 0004/970404 worse.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796414977.1272058,
-  "score_before": 135,
-  "score_after": 125,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
- },
- {
   "function": "func_8004FCA0",
   "text": "Rechecked 1843, improved historical baseline already saved by autopilot. Explicit loop invariant rewrite 2677; common tail exit 1863; s32 bound 2548. Alternate SN/KMC O1 profiles 6482\u20138152. Frame remains 0x40 versus 0x58, and inner x limit sign-extension is hoisted in candidate but not ROM.",
   "by": "api-gpt-6.2-sol-2",
@@ -36616,15 +36526,6 @@
   "score_before": 4230,
   "score_after": 4125,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:7ec3dd5e749109b4daa18ff95836052fd4875f0e0b19787a291e4acdf5adde76"
- },
- {
-  "function": "func_8005AE60",
-  "text": "Rechecked 125, only 25 register differences. Reusing arg3 for E600, writing the lower Y mask back to arg1 with a saved Y for the tail, and staging X/Y masks did not improve. GCC greg confirms arg1 copy is correctly $t2 at entry and the tail, only the rectangle uses need $a1.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796476275.172068,
-  "score_before": 125,
-  "score_after": 125,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
  },
  {
   "function": "func_8022650C_code_80222D60",
@@ -46627,5 +46528,122 @@
   "score_before": 125,
   "score_after": 125,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:3681ec4bff8b7a6d4ecf8f78ae97b13e97f8eed8e7404fc5059124ba771032e3"
+ },
+ {
+  "function": "func_8005AE60",
+  "text": "Re-checked the saved candidate (revision 73cd62b1592078f0e0d1, score 840, unchanged). No improvement this session. Remaining diff per the last trial: the target materializes &D_800AD1E4 with `lui $a0,%hi` + `addiu $a0,%lo` and passes it on as the base (`move $a1,$v1` pattern), while the candidate loads the sbase with `lui $v0,0xe700` and reuses $t1 for the list pointer. The first 0xE7000000 word and the fence block are right in both. The register-only differences (rows 6, 7, 66-71, 109, 141, 160-161) follow from the base-address materialization. Next step: try a local `void **base = &D_800AD1E4;` used only for the first and last word writes, keeping the other writes through the global, then re-measure. Macro-style direct writes were already tried and score 21190.",
+  "by": "claude-haiku-2",
+  "created_at": 1795915489.493252,
+  "score_before": 21190,
+  "score_after": 840,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
+ },
+ {
+  "function": "func_8005AE60",
+  "text": "Cannot get closer with local repairs: all remaining rows are register allocation of the display-list constants (target keeps 0xE7000000 in $t1 and the pointer in $v1; ours uses $v0). Next step: rewrite each Gfx command as an explicit w0/w1 local pair in target order, so GCC allocates the constant to $t1.",
+  "by": "claude-haiku-6",
+  "created_at": 1795938779.222187,
+  "score_before": 840,
+  "score_after": 840,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
+ },
+ {
+  "function": "func_8005AE60",
+  "text": "Session (haiku-7): saved best 840 (rev 8e57e419b2aa65562a42) still stands; I did not improve it. Tried two rewrites of the display-list stores: (a) per-command `gp = D_800AD1E4; D_800AD1E4 = gp+1` with a Gfx2 struct, scored 12355; (b) base-pointer form `Gfx2 **base = &D_800AD1E4; gp = *base; *base = gp+1;` with Gfx2 w0/w1 pairs, scored 5955. Both still miss the target's pattern: target loads `lui $t0,%hi / addiu $t0,%lo` once and keeps $t0 as the base for all 25 lw/sw pairs, and holds 0xE7000000 in $t1. Form (b) is closest to that but the register rotation ($t2/$t3/$t1) keeps the base wrong. Next step: start from the saved 840 source and only change how the base is materialized (single `&D_800AD1E4` pointer kept live), not the Gfx pair structure.",
+  "by": "claude-haiku-7",
+  "created_at": 1795941003.360846,
+  "score_before": 840,
+  "score_after": 840,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
+ },
+ {
+  "function": "func_8005AE60",
+  "text": "Best 840 (rev 8e57e419b2aa65562a42). Target: base D_800AD1E4 in $t0, constant 0xE7000000 reused in $t1, display pointer $v1. Candidate uses $v0/$a1 and emits extra lui $a1,0xe700. do-while fence keeps base in $t0; removing it cost 310 points. Remaining 44 diff rows mostly display-list constant register allocation.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795953829.514466,
+  "score_before": 840,
+  "score_after": 840,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
+ },
+ {
+  "function": "func_8005AE60",
+  "text": "Best 840, profile-independent. Target: base D_800AD1E4 in $t0, display pointer $v1, constant 0xE7000000 CSE'd once in $t1 and reused across four no-op commands. Candidate re-materializes the constant in $v0/$a1. The do-while fence around __base_D_800AD1E4 is essential (removing it cost 310 points next agent). Next step: try a helper/macro that emits the constant from a single precomputed local in a way GCC keeps in a register, or an entirely different display-list push structure.\nScore 840 unchanged across SN64/KMC with and without -g; named local `s32 e700 = 0xE7000000;` used in all four stores produced identical instructions (no CSE). Prior agents: Gfx2 per-command form 12355, base-pointer form 5955, removing do-while fence cost 310 points.\nTarget materializes 0xE7000000 once as `lui $t1,0xe700` and reuses $t1 for 4 stores; candidate emits `lui $v0,0xe700` + `lui $a1,0xe700` and uses $v0/$a1. Base is in $t0 (fence keeps it); display pointer target $v1 vs candidate $v0.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795986016.95798,
+  "score_before": 840,
+  "score_after": 840,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
+ },
+ {
+  "function": "func_8005AE60",
+  "text": "Best 840 (rev 8e57e419b2aa65562a42, restored via saved_best). Target: base D_800AD1E4 in $t0, 0xE7000000 materialized once at insn 6 into $t1 and reused at insns 70/109/141, display ptr $v1 (or $v0 at the four no-op sites). Candidate uses $v0/$a1 and emits an extra lui $a1,0xe700 at insn 69. Failed this session: hoisting the constant into `s32 noop = 0xE7000000;` and substituting it in all four writes -> 1355 (GCC moved the lui to the very top into $t0 and shifted every base/display register). The do-while fence around __base_D_800AD1E4 is essential; removing it cost 310 points for a previous agent.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795992112.7582889,
+  "score_before": 840,
+  "score_after": 840,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
+ },
+ {
+  "function": "func_8005AE60",
+  "text": "Improved 840 -> 285 (98.8%, 238 target vs 237 ours). Winning edits, all on the m2c-style __base_D_800AD1E4 source: (1) final B300 command uses a FRESH block-scope base pointer (`void **__base2=&D_800AD1E4; temp_v1_21=*__base2; *__base2=temp_v1_21+8;`) -> 630; (2) `var_a0 = (-var_a0) << 0x10;` instead of `var_a0 *= -0x10000;` -> 375; (3) uninitialized `s32 cmdE700;` assigned at first use and reused for all four 0xE7000000 no-op stores -> 285. Neutral: adding cmdE600 local for the two 0xE6000000 stores (byte-identical, rev b48f7ee3). Worse: direct global access for final block (1135), temp_a3 copy at B400 (680), initialized-u32 noop (885), `var_a0 = -(((...))<<16)` (645). Remaining 38 diffs: 37 register + 1 missing `move $a1,$v1` at B400 entry. Target arg1 copy in $t2 vs ours $t3; target display pointer $v0 (no-op blocks)/$a3 (E400 math) vs ours $t2; target 0xE6000000 in $a3 vs ours $a1; target loads B400 display pointer into $v1 then copies to $a1, ours loads straight into $a1. See add_note/share_knowledge for reusable display-list findings.\ncmdE600 local (identical output); temp_a3 copy at B400 before cmdE700 was applied (680, worse); declaration-order and register-keyword trials by prior agents (inert at this family)\nBest is rev 2833ea990e163a254f1a at 285; 37 register diffs + missing move $a1,$v1 at B400 remain",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796014270.5126662,
+  "score_before": 840,
+  "score_after": 285,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
+ },
+ {
+  "function": "func_8005AE60",
+  "text": "Display-list writer: ~30 sequential 8-byte writes through global D_800AD1E4. C structure/constants are all correct; ONLY register allocation differs (37 reg + 1 missing `move $a1,$v1`). 95 attempts/11 agents, best 285. Measured local families exhausted/worse. next_experiment: reorder variable declarations so arg1's early copy lands in $t2 (target) not $t3 (candidate); the target reuses arg regs a0-a3 as temps at the tail, suggesting fewer live temps there.\nlocal repair variants single_use_inline / last_shift_reuse / signedness (compare=true, 3 variants), plus review of dead arg reuse; all scored 285 or worse. Caller contract s32(s16,s32,s32,s32) noted but arg0 used as full 32-bit (no sign-ext insn in target), so s16 signature likely adds instructions.\nScore stuck at 285; variants 1 and 2 scored 535/440 (worse), variant 3 unchanged at 285. Diff is 37 register + 1 missing (target `move $a1,$v1` after `lw $v1,($t0)`).",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796020172.332709,
+  "score_before": 285,
+  "score_after": 285,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
+ },
+ {
+  "function": "func_8005AE60",
+  "text": "Best 285 (98.8%); all remaining diffs are register allocation: target arg1 copy $t2, coord result $a2, coord pointer $a3, E600 const $a3; ours arg1 copy $t3, coord result $a1, coord pointer $t2, E600 const $a1. greg: pseudo 73 (arg1, 8 refs/206 live, prio .117) -> $t3, pseudo 82 (pointer, 9 refs/46 live, .587) -> $t2; need reversed. No change (285): explicit arg1_copy local (s32/s16) used only in final test; staging word0/word1 in fresh locals; current/KMC -O1 -g. Worse (400): reuse arg1 as final scratch pointer with saved ysave (emits two copies t3,t4). Other compilers 1010-2020. Local repairs/declaration swaps no gain.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796022906.424447,
+  "score_before": 285,
+  "score_after": 285,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
+ },
+ {
+  "function": "func_8005AE60",
+  "text": "Improved 135\u2192125 by splitting negation and shift. 25 register-only differences remain (E600 $a3 vs $a1, pointer $a3 vs $a2, upper X $a2 vs $a1, arg1 $a1 until lower mask vs $t2 throughout). Pointer staging and -g unchanged; SN 0004/970404 worse.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796414977.1272058,
+  "score_before": 135,
+  "score_after": 125,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
+ },
+ {
+  "function": "func_8005AE60",
+  "text": "Rechecked 125, only 25 register differences. Reusing arg3 for E600, writing the lower Y mask back to arg1 with a saved Y for the tail, and staging X/Y masks did not improve. GCC greg confirms arg1 copy is correctly $t2 at entry and the tail, only the rectangle uses need $a1.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796476275.172068,
+  "score_before": 125,
+  "score_after": 125,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
+ },
+ {
+  "function": "func_8005AE60",
+  "text": "Rechecked score 125 (25 register-only mismatches). E600 constant carrier, pointer scoping/post-increment, and explicit reversible Y += 32 / -= 32 with saved original did not beat it. lreg/greg: pseudo 73 ($t2) has 8 refs/207 live insns and conflicts with hard a1; the target needs the rectangle uses in a1, not the late halfword test/store uses.\nTested constant carrier, pointer layout, and Y bias/restore permutations.\nNo improvement on the 125 baseline.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796484023.2407339,
+  "score_before": 125,
+  "score_after": 125,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
+ },
+ {
+  "function": "func_8005AE60",
+  "text": "Retained rechecked 125 (25 register-only rows). E600 via arg3 was identical, a do/while E600 constant carrier scored 285, narrowing argument before rectangle scored 675, and a narrowed tail temporary scored 360 (extra sign extension and lost pointer move). Suggested carrier families had no untried applicable variants.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796485955.699692,
+  "score_before": 125,
+  "score_after": 125,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
  }
 ]
