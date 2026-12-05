@@ -1,0 +1,489 @@
+#include "decompdecomp_sync_79a72b853d8838a137ae.h"
+#line 1 "func.c"
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (((struct { __typeof__(*(type_ptr)0) v; } *)((s8 *)(expr) + (offset)))->v)
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+extern unsigned char D_800932B8;
+extern unsigned char D_800932B6;
+extern unsigned char D_800932B9;
+extern unsigned char D_800932BA;
+extern unsigned char D_800932B7;
+s32 func_8002B030();
+s32 func_8002B31C();
+s32 func_8002B33C();
+s32 func_8002B514();
+s32 func_8002B698();
+s32 func_8002CF68();
+s32 func_8002D608();
+s32 func_8002D950();
+s32 func_8002DA88();
+s32 func_8002DC54();
+s32 func_8002DD5C();
+s32 func_8002DDC4();
+s32 func_8002DF80();
+s32 func_8002E9AC();
+s32 func_8002EAB0();
+s32 func_8002F41C();
+s32 func_8002F73C();
+s32 func_8002FB70();
+s32 func_8002FBA4();
+s32 func_8002FC0C();
+s32 func_800307D8();
+s32 func_800308C0();
+s32 func_80030D68();
+s32 func_80030FD0();
+s32 func_8003130C();
+s32 func_800313F4();
+s32 func_8003155C();
+s32 func_80031594();
+s32 func_8003174C();
+s32 func_80031774();
+s32 func_8003187C();
+s32 func_80031970();
+s32 func_80031CC0();
+s32 func_80031D70();
+s32 func_80031DA8();
+s32 func_80032020();
+s32 func_80034938();
+s32 func_800353A0();
+s32 func_8003824C();
+s32 func_80038314();
+s32 func_80042044();
+s32 func_80044588();
+s32 func_80044618();
+s32 func_800446A8();
+s32 func_800448E0();
+s32 func_8004DD60();
+s32 func_8006CBF0();
+s32 func_8006D0BC();
+s32 osVirtualToPhysical();
+s32 func_800DF074();
+s32 func_800E0E94();
+u8 updateControllerPakStatus();
+s32 func_800E180C();
+s32 func_800E183C();
+s32 func_800E22D8();
+s32 func_800E90D8();
+s32 renderEnvironmentOverlay();
+s32 func_800F3998();
+s32 updateRaceTransition();
+s32 func_800FF550_code_800F784C();
+s32 osGetTime();
+s32 osRecvMesg();
+s32 osSendMesg();
+s32 osViBlack();
+extern char D_80093210[];
+extern u8 D_80093218;
+extern s32 D_80093230;
+extern char D_80093240[];
+extern u8 D_80093260;
+extern u8 D_80093268;
+extern u8 D_80093285;
+extern u8 D_80093286;
+extern u8 D_80093287;
+extern u8 D_80093288;
+extern u8 D_8009328D;
+extern u8 D_80093294;
+extern s32 D_800932A4;
+extern u8 D_800932B4;
+extern u8 D_800932B5;
+extern s32 D_800939A4;
+extern void *D_80094254;
+extern void *D_80094260;
+extern void *D_80094264;
+extern void *D_8009426C;
+extern u8 D_80094280;
+extern char D_800AA5B0[];
+extern char D_800AC7BC[];
+extern char D_800ACF40[];
+extern u8 D_800AD1B0;
+extern u8 D_800AD1D2;
+extern void *D_800AD1E4;
+extern void *D_800AD200;
+extern u8 D_800AD20E;
+extern u8 D_800AD20F;
+extern char D_801454E0[];
+
+typedef struct { int value; } __repair_field_0;
+void func_8002E008(void) {
+    s32 temp_v0;
+    s32 temp_v0_2;
+    
+    s32 var_s1;
+    s32 var_s4;
+    s32 var_v0;
+    s32 var_v0_2;
+    s32 var_v0_4;
+    u8 var_v0_3;
+    void *temp_a0;
+    void *temp_s0;
+    void *temp_s0_2;
+    void *temp_s0_3;
+    void *temp_s0_4;
+    void *temp_s0_5;
+    void *temp_v1;
+    void *temp_v1_3;
+    u8 temp;
+    void *cursor_next;
+    void **d1e4;
+    void *volatile *base;
+    s32 one, five;
+
+    var_s4 = 0;
+    var_s1 = 0x10;
+    one = 1;
+    five = 5;
+    d1e4=({base=(void *volatile *)((char *)&D_800AD200); &D_800AD1E4;});
+for (;;)
+{
+    osRecvMesg(D_800AA5B0, D_800AC7BC, 1);
+    osGetTime();
+    if (D_80093218 == one)
+    {
+        var_s1 = 0x11;
+        func_8002B31C(0, 0, 0);
+        func_800307D8();
+        func_8002FB70();
+    }
+    switch (var_s1) {                               /* switch 1; irregular */
+    case 16:                                        /* switch 1 */
+        D_800932B8 = (u8) (D_800932B8 + 1);
+        func_8002B31C(0, 0, 0);
+        if ((u8) D_800932B8 >= 0xFU)
+        {
+            var_s4 = 1;
+            var_s1 = 0xC;
+            osViBlack(0);
+        }
+        else
+        {
+        case 17:                                    /* switch 1 */
+            osViBlack(1);
+        }
+        break;
+    case 4:                                         /* switch 1 */
+        var_s1 = 0;
+        func_8002FB70();
+        func_800446A8();
+        func_80044588();
+        func_800E90D8();
+        func_8003174C();
+        func_80031D70();
+        func_80031774();
+        func_80031970();
+        func_80031CC0();
+        func_80031DA8(0);
+        func_8002FC0C();
+        func_80030FD0();
+        func_8003155C(D_800939A4);
+        func_80031594();
+        func_80034938();
+        break;
+    case 15:                                        /* switch 1 */
+        if (D_800932B5 == 0)
+        {
+            func_8002FB70();
+            func_800446A8();
+            func_80044618();
+            func_80042044();
+            func_80031DA8(0);
+            func_8002FC0C();
+            func_80030FD0();
+            func_80031970();
+            func_80030D68();
+            var_s1 = (s32) D_800932B6;
+            D_800932B5 = five;
+            func_80034938();
+        }
+        else
+        {
+            D_800932B5 -= 1;
+        }
+        func_8002B31C(0, 0, 0);
+        break;
+    }
+    temp_v1 = (D_80093230 * 0x2A970) + D_801454E0;
+    ((__repair_field_0 *)((char *)base))->value = temp_v1;
+    temp_a0 = (s8 *)temp_v1 + 0x11310;
+    M2C_FIELD(((char *)base), s32 **, -0x1C) = temp_a0;
+    M2C_FIELD(((char *)base), s32 **, -0x10) = (void *) (temp_v1 + 0x2A950);
+    M2C_FIELD(((char *)base), s32 **, -0x1C) = (void *) (temp_a0 + 8);
+    *(s32 *)temp_a0 = 0xBC000006;
+    M2C_FIELD(temp_v1, s32 *, 0x11314) = 0;
+    temp_s0 = M2C_FIELD(((char *)base), s32 **, -0x1C);
+    M2C_FIELD(((char *)base), s32 **, -0x1C) = (void *) (temp_s0 + 8);
+    ((__repair_field_0 *)temp_s0)->value = 0xBC000406;
+    M2C_FIELD(temp_s0, s32 *, 4) = osVirtualToPhysical(((__repair_field_0 *)((char *)base))->value);
+    temp_s0_2 = M2C_FIELD(((char *)base), s32 **, -0x1C);
+    M2C_FIELD(((char *)base), s32 **, -0x1C) = (void *) (temp_s0_2 + 8);
+    ((__repair_field_0 *)temp_s0_2)->value = 0xBC000806;
+    M2C_FIELD(temp_s0_2, s32 *, 4) = osVirtualToPhysical(D_80094260);
+    temp_s0_3 = M2C_FIELD(((char *)base), s32 **, -0x1C);
+    M2C_FIELD(((char *)base), s32 **, -0x1C) = (void *) (temp_s0_3 + 8);
+    ((__repair_field_0 *)temp_s0_3)->value = (s32) ((D_80094280 << 0xA) | 0xBC000006);
+    M2C_FIELD(temp_s0_3, s32 *, 4) = osVirtualToPhysical(D_80094254);
+    temp_s0_4 = M2C_FIELD(((char *)base), s32 **, -0x1C);
+    M2C_FIELD(((char *)base), s32 **, -0x1C) = (void *) (temp_s0_4 + 8);
+    ((__repair_field_0 *)temp_s0_4)->value = 0xBC000C06;
+    M2C_FIELD(temp_s0_4, s32 *, 4) = osVirtualToPhysical(D_80094264);
+    temp_s0_5 = M2C_FIELD(((char *)base), s32 **, -0x1C);
+    M2C_FIELD(((char *)base), s32 **, -0x1C) = (void *) (temp_s0_5 + 8);
+    ((__repair_field_0 *)temp_s0_5)->value = 0xBC003806;
+    { M2C_FIELD(temp_s0_5, s32 *, 4) = osVirtualToPhysical(D_8009426C);
+    func_8002B030(d1e4);
+    {
+        { void *out = D_800AD200; void *in; for (in = (*base); 0;) {}
+          *(s32 **)((s8 *)out + 0x11308) = (void *) ((s8 *)in + 8); }
+        { void *out = D_800AD200; void *in; for (in = (*base); 0;) {}
+          *(s32 **)((s8 *)out + 0x1130C) = (void *) ((s8 *)in + 0x1908); }
+    }
+    temp = (u8) var_s1;
+    func_8002B33C(d1e4, *(s32 *)(D_80093210 + (D_80093230 * 4)), temp); }
+    func_8002B514();
+    if ((u32) (var_s1 - 0x10) >= 2U)
+    {
+        func_8003187C();
+        func_8003130C();
+        func_800313F4();
+    }
+    var_v0 = (u32) var_s1 < 0xFU;
+    if (var_v0 != 0)
+    {
+        switch (var_s1) {                           /* switch 2 */
+        case 12:                                    /* switch 2 */
+            if (var_s4 & 0xFF)
+            {
+                var_s4 = 0;
+                func_800448E0();
+                func_800353A0(0x3544, 0x4E563345);
+                func_8002CF68();
+                func_800E0E94(0U);
+                D_800932B9 = one;
+                D_800AD1D2 = 0;
+                D_800932BA = 0U;
+            }
+            if (D_800932BA == 0)
+            {
+                D_800932BA = updateControllerPakStatus();
+                if (D_800932BA == 0)
+                {
+                    func_800E180C();
+                }
+            }
+            else if (D_800932B9 != 0)
+            {
+                u8 result;
+                if (((s32) D_800AD20F >> D_800AD1D2) & 1)
+                    result = func_80032020(D_800AD1D2);
+                else
+                    result = 1;
+                if (result != 0)
+                {
+                    if (D_800AD1D2 == 3)
+                    {
+                        D_800932B9 = 0U;
+                    }
+                    else
+                    {
+                        D_800AD1D2 += 1;
+                    }
+                }
+            }
+            else
+            {
+                temp_v0 = func_800E183C();
+                if ((temp_v0 & 0xFF) != 2)
+                {
+                    var_v0_2 = (u8)temp_v0;
+                }
+                if ((temp_v0 & 0xFF) != 2)
+                {
+                    if (var_v0_2 == 3)
+                    {
+                        var_s1 = 0xF;
+                        D_800932B6 = five;
+                        func_8002B31C(0, 0, 0);
+                        func_8002DC54();
+                        func_8006CBF0();
+                    }
+                    else if (var_v0_2 == 4)
+                    {
+                        goto block_39;
+                    }
+                }
+                else
+                {
+block_39:
+                    var_s1 = 4;
+                }
+                func_800E22D8();
+            }
+            break;
+        case 13:                                    /* switch 2 */
+            if (D_800932B4 == 0)
+            {
+{
+                var_s1 = (s32) D_800932B6;
+                D_800932B4 = five;
+}
+}
+else
+{
+                D_800932B4 -= 1;
+            }
+            func_8002B31C(0, 0, 0);
+            break;
+        case 14:                                    /* switch 2 */
+            var_s1 = 0xC;
+            func_8002FB70();
+            func_80030FD0();
+            func_8002FC0C();
+            func_80031970();
+            func_800448E0();
+            func_800E0E94(D_800932B7);
+            break;
+        case 0:                                     /* switch 2 */
+            if (renderEnvironmentOverlay() & 0xFF)
+            {
+                func_8002B31C(0, 0, 0);
+                if (D_8009328D != 0)
+                {
+                    D_800932B6 = 0xEU;
+                    var_s1 = 0xD;
+                    D_800932B7 = one;
+                }
+                else
+                {
+                    D_800932B6 = five;
+                    var_s1 = 0xF;
+                    func_8002DC54();
+                    func_8006CBF0();
+                }
+            }
+            break;
+        case 5:                                     /* switch 2 */
+            var_v0_3 = updateRaceTransition() & 0xFF;
+            if (var_v0_3 != 0)
+            {
+                var_s1 = 6;
+            }
+            break;
+        case 6:                                     /* switch 2 */
+            if (D_80093287 != 0)
+            {
+              var_v0_4 = 1;
+            }
+            else
+            {
+                var_v0_4 = func_800F3998();
+            }
+            if (var_v0_4 & 0xFF)
+            {
+                var_s1 = 1;
+                func_8002D608();
+                func_8002DD5C();
+                osViBlack(1);
+                func_800DF074();
+                func_8002DDC4();
+                osViBlack(0);
+                func_8002D950();
+            }
+            break;
+        case 8:                                     /* switch 2 */
+            if (func_800FF550_code_800F784C() & 0xFF)
+            {
+                if (D_800AD1B0 != 0)
+                {
+                    if (D_8009328D != 0)
+                    {
+                        D_800932B6 = 0xEU;
+                        D_800932B7 = 2U;
+                        var_s1 = 0xD;
+                    }
+                    else
+                    {
+                        var_s1 = 4;
+                    }
+                }
+                else
+                {
+                    var_s1 = 5;
+                    if (D_80093260 != 0)
+                        var_s1 = 6;
+                }
+            }
+            break;
+        case 1:                                     /* switch 2 */
+            if ((func_8002F41C() == 0) && (D_80093285 == 0))
+            {
+                func_8002DF80();
+                if (D_80093288 == 0)
+                {
+                    func_8002D950();
+                    if (D_80093294 != 0)
+                    {
+                        func_8002D950();
+                    }
+                }
+                func_80038314();
+                func_800308C0();
+                func_8002DA88();
+                if (D_80093288 != 0)
+                {
+                    func_8002E9AC();
+                    func_8002EAB0();
+                    func_8004DD60();
+                }
+            }
+            else if (D_800AD20E != 0)
+            {
+                temp_v0_2 = D_800932A4;
+                D_800932A4 = temp_v0_2 + 1;
+                if (temp_v0_2 == 0xC)
+                {
+                    D_800AD20E = 0;
+                }
+            }
+            else
+            {
+                func_8002FBA4();
+                if ((D_80093268 != 0) && (D_80093286 != 0))
+                {
+                    func_8006D0BC();
+                }
+                func_8002F73C();
+                D_800932B6 = 8U;
+                var_s1 = (-(D_80093287 == 0) & 0xF) | 6;
+                func_8003824C();
+            }
+            break;
+        }
+    }
+    func_8002B698(var_s1);
+    temp_v1_3 = *d1e4;
+    cursor_next = temp_v1_3 + 8;
+    *d1e4 = cursor_next;
+    ((__repair_field_0 *)temp_v1_3)->value = 0xE9000000;
+    M2C_FIELD(temp_v1_3, s32 *, 4) = 0;
+    temp_v1_3 = *d1e4;
+    cursor_next = temp_v1_3 + 8;
+    *d1e4 = cursor_next;
+    ((__repair_field_0 *)temp_v1_3)->value = 0xB8000000;
+    M2C_FIELD(temp_v1_3, s32 *, 4) = 0;
+    osSendMesg(D_800ACF40, D_80093240, 1);
+    continue;
+break;
+}
+}
+
