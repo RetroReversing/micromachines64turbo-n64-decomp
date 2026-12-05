@@ -6325,15 +6325,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:650518d81f4f438653d551fe6a8369600b60d667038f1c63c0fff4a7939d7781"
  },
  {
-  "function": "func_80065FCC",
-  "text": "Best verified score 1060 (106 insns vs 111 target). Source is a bubble sort: outer do-while with swap flag in t2, an outer guard var_t3 initialized 0 and never incremented (target really emits slt v0,t3,v0 at loop top), inner do-while on (u8)i < n-1, 624-byte stride (0x270) table offsets, and two different swap idioms in the two compare branches. Key wins: `u8 temp_t0` for the D_800BD391 byte moved it to $t0 (2025\u21921620); moving `var_a1 = var_t1 & 0xFF` to the top of the inner do-body produced target's `andi a1,t1,0xff` both at entry and bottom (1620\u21921140); removing temp_a3_copy and declaring temp_a3 before temp_a2 got 1140\u21921060. Tried and inert/worse: declaration-order permutations (try_local_repairs variants 1-3), redundant copy temp_v0, u8 temp_a3 (adds `andi` copies, 1220), u8 arrays, inlining the 624 expressions (6125, also hoists base registers), for-loop inner structure. Remaining: byte A lands in $a2 instead of $a3 and its offset in $a3 instead of $a2; two `andi v0/v1,t0,0xff` where target has plain `move`; E6 halfword loads reversed; missing `move v1,a3` in the tie branch; code 5 bytes shorter so branch offsets differ.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795910200.4570491,
-  "score_before": 4770,
-  "score_after": 1060,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
- },
- {
   "function": "__osContAddressCrc",
   "text": "Range check #138: is this part of the game built by KMC GCC 2.7.2 -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations? An agent's C for a function next to __osContAddressCrc matches with it. Match __osContAddressCrc as usual; then try_compiler(\"__osContAddressCrc\", \"gcc-2.7.2-kmc\", \"-G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations\"). Matching with KMC GCC 2.7.2 -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations and not with the project's compiler confirms the range; matching with the project's compiler only shows it was a quirk. Either answer helps.",
   "by": "autopilot",
@@ -10931,15 +10922,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:311092d5fe31009b78803b9018dd28c3ce865f97a46fb951a79ade8240e0d70b"
  },
  {
-  "function": "func_80065FCC",
-  "text": "No match; saved best stays 1060 (u8 temp_t0, do{...}while(0) wrappers, outer guard var_t3 declared last). Tried this session, all no better: s32 temp_t0 without wrappers 1710; s32 temp_t0 with wrappers 1315; var_t3 declared first 1060 (same diff); separate s32 temp_v0 = temp_t0 copy for the second *0x270 \u2192 2360 (target's `move $v0,$t0` needs the copy but reg/loop-increment allocation then breaks). Why stalled: every fix to the unmasked `move $v0,$t0`/`move $v0,$a3` copies shifts the t1/t2/t3 and a1/a2/a3 allocation, and the best still differs in 30 rows. Next step: restore saved_best, and try expressing the swap block as a single do{...}while(0) with temp_v0 = (s32)temp_t0 applied only in the first multiply, or compile_variants over the three loop-increment forms against that baseline.",
-  "by": "claude-haiku-2",
-  "created_at": 1795919720.0938659,
-  "score_before": 1060,
-  "score_after": 1060,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
- },
- {
   "function": "func_8002DDC4",
   "text": "Stopping here. Best kept at de3199240b74 (1610 under own profile; the saved 430 under the function's own profile is still the best). Remaining: the target re-reads D_800AD200 from memory per use and keeps `s1 = &D_800AD200` live; the cursor stores should go through a hoisted `u8 **s1 = (u8 **)D_800AD200`. Next step: try that form, then compile under sn-n64-272-0001 (the 270 profile) for the draft's shape.",
   "by": "claude-haiku-5",
@@ -11596,15 +11578,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
  },
  {
-  "function": "func_80065FCC",
-  "text": "No match this session; saved best stays 1060 (u8 temp_t0 with do{}while(0) wrappers, outer guard var_t3 declared last). Re-scored the candidate at 1060 (90.4%), unchanged. Diff: target uses `move $v0,$t0` where candidate has `andi $v0,$t0,0xff`, and target loads D_800BD390 into $a3 where candidate uses $a2, so temp allocation differs throughout. Next step: try declaring temp_a3 before temp_a2 so the first lbu lands in $a3, or compile the saved C under sn-n64-272-0001 (profile probe gave 1625, not exact).\nRe-scored saved candidate (u8 temp_t0, do{}while(0) wrappers).\nUnchanged output at 1060.",
-  "by": "claude-haiku-5",
-  "created_at": 1795920658.754634,
-  "score_before": 1060,
-  "score_after": 1060,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
- },
- {
   "function": "func_800D5600",
   "text": "Target looks SN64 GCC -O1 (try_compiler sn-n64-272-0001 flags \"-G0 -mips3 -O1 -mgas -meb -mhard-float\"). Plain C with 0x46 halfword switch (cases 1,2,23,6/16/17/20/25/28, and case 0 empty instead of 0x1d) and the linked-list unlink loop as `var_a0_2=var_a1; var_a1=*(s32*)(var_a0_2+0x48); var_v0=var_a1^arg0;` scores 415 (93.7%) under that compiler. Remaining diff: target entry is `lw v0,0x48(a0); move a1,v0; j cond; xor v0,v0,s0` (jumps into the loop condition at +0xbc), and loop back-edge is `bnel v0,0,0xb4` with `move a0,a1` in the delay slot. My while-loop forms put the test at top and use bnel to +0xa4. Next step: try a rotated loop (entry jumps to the cond), e.g. goto-free form that computes xor in the loop tail, under sn-n64-272-0001 -O1 via try_compiler, not kmc (kmc best stays 890; kmc version of the same C scores 1085).",
   "by": "claude-haiku-7",
@@ -12143,15 +12116,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5abe03ea3856456ceedc06c5682a150590c78b6562f6a328cf3e09c49d00491f"
- },
- {
-  "function": "func_80065FCC",
-  "text": "Saved best 2e23f841c5302e5e98f5 (score 1060, rechecked). This session's compile of the same source (declaration order temp_a3 before temp_a2 is NOT what I tried: I resent the identical source) gave 1060 again, flagged as reached 12 times before. Remaining diff: target keeps the loaded byte in $a3 and does `move $v0,$t0` for the second index (no andi); candidate uses andi $v0,$t0,0xff and puts the byte in $a2. Next step: express the second index as an unmasked u8 copy from temp_t0 (`s32 idx2 = temp_t0;` before the *0x270 scale) instead of `var_t1 & 0xFF`, and make the first load's destination the $a3 temp by declaring temp_a3 before the loop-top locals.",
-  "by": "claude-haiku-6",
-  "created_at": 1795921579.174618,
-  "score_before": 1060,
-  "score_after": 1060,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
  },
  {
   "function": "func_8003A194",
@@ -13537,15 +13501,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a69ab7475aca1a9cc7452fd97273558034f7da1dc3152b8371b3bab0ea9fcb74"
  },
  {
-  "function": "func_80065FCC",
-  "text": "Bubble-sort-like function (stride 0x270 = 624 = 39*16 on byte indices D_800BD390/D_800BD391; comparison data at D_802082D8/E6/EA; count D_80093274). Best C is saved_best revision 2e23f841c5302e5e98f5, score 1060, first divergence at instruction 11: target `lbu $a3,BD390` then `move $v0,$a3` and multiply 624 into `$a2`; candidate loads into `$a2`, multiplies in place, and uses `$a3` for the offset \u2014 the two webs are swapped. Other real differences: target `move $v0/$v1,$t0` where candidate emits `andi ...,0xff`; target reloads BD391[a1] after the BD390[a1] store in swap1 and reloads BD390[i] in swap2, candidate reuses cached values. Do NOT retype temp_t0 to s32 (regresses to 1315); do NOT strip the do/while(0) wrappers (identical or worse). Next: try_local_repairs with families store_value_lifetime, paired_load_order, address_taken_local, structured_backedge, or an explicit re-read to force the target's reload shape.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795929152.271827,
-  "score_before": 1060,
-  "score_after": 1060,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
- },
- {
   "function": "func_8004DB9C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Target uses `ldc1` for D_80026C60/D_80026C68; default sn-n64-272-0001 emits two lwc1 and caps at 1355. sn-n64-272-0001-as0004 with same flags gives 605 (best); all other profiles 4450+. as0004 -g / -fno-schedule-insns stay 605, -O2 and -fno-delayed-branch much worse. Residual under as0004: missing `move $a2,$a0` at entry, `addu $a3,$v0,$v1` reordered out of the bnez delay slot, plus ~17 register-allocation diffs. Clean rewrite of all four mode arms scored 5830 \u2014 the saved goto/sparse-local structure is essential. A review-only compiler suggestion was rejected because no exact trial exists.",
   "by": "opencode-hy4-flash-free-4",
@@ -13811,15 +13766,6 @@
   "score_before": 210,
   "score_after": 210,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:51e68a8c871e06849f36551578935a1a5a6151a7efe3ecd0ecf732a81ef89877"
- },
- {
-  "function": "func_80065FCC",
-  "text": "Saved best remains 1060 (revision 2e23f841c5302e5e98f5). Residual: target loads byte into $a3 then `addu $v0,$a3,$zero` and multiplies into $a2; ours loads into $a2 and multiplies in place; same for the second byte ($t0 vs copy in $v0). Tried this session: u8 temp_a3 = 1220 (improves one target region but overall worse); s8 temp_a3 = 2330; u32 temp_a2 and (u32)temp_a3 and explicit u8 cast = 1060 identical; (temp_a3 & 0xFF) = 1140; try_local_repairs` address_taken_local ((void)&temp variants) = 2050/4255/5045. Previously tried: u8->s32 temp_t0 regressed 1315; stripping do/while wrappers or reordering declarations = 1060 identical. store_value_lifetime and paired_load_order families were requested but the repair tool generated only address_taken_local variants.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795930520.855364,
-  "score_before": 1060,
-  "score_after": 1060,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
  },
  {
   "function": "func_800E8D50",
@@ -23796,14 +23742,6 @@
   "score_after": 1225
  },
  {
-  "function": "func_80065FCC",
-  "text": "Profile probe: this saved C scores 1625 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (258 functions of this project were built with it), 2135 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795846912.214477,
-  "score_before": 2135,
-  "score_after": 1625
- },
- {
   "function": "func_800DC2D4",
   "text": "Profile probe: this saved C scores 1625 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (258 functions of this project were built with it), 1925 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -25657,15 +25595,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:853417b5052b07e741703b878e02a00243f73c8103c5a515b714b2d7253d58a3"
  },
  {
-  "function": "func_80065FCC",
-  "text": "Score 1060, stock 0001 confirmed correct (as0004 identical, KMC/281/gcc2.8 all worse). First divergence at instruction 11: target `lbu $a3` (byte kept in $a3, later `sb $a3`) then `addu $v0,$a3,$zero` copy and multiply into `$a2`; ours loads byte into `$a2` and multiplies into `$a3`, with no copy. Same pattern for second byte (target `move $v0,$t0` vs ours `andi $v0,$t0,0xff`). Tried this session: s32/u32 temp_t0 (1315, worse), intermediate var_v0 for multiply (1060 equal), u32 casts (1060 equal), declaration-order swap (1060 equal), local repairs narrow_widening/explicit_loop_backedge/ladder_trim (1315/1145/1405). Prior agents: 14 explicit patches + 7 local repairs, all best 1060. Need a way to make GCC allocate the byte to $a3 and emit the extra copy to $v0 before the *624 strength reduction.\ns32/u32 temp_t0, intermediate var_v0, u32 casts, declaration swap, 3 local-repair families; all worse or score-equal 1060\nBaseline rechecked 1060 every time; first divergence unchanged",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795983096.15983,
-  "score_before": 1060,
-  "score_after": 1060,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
- },
- {
   "function": "func_8023ED14_code_8022EED0",
   "text": "Inherited 3085 -> 1525 (90.4%). Wins: switch tail to `if (v==0 || D_800BCFAB==v) result=0xD; else if (func_802252A8(...)&0xff) { func_8023E448(); goto skip; } else result=0xA; D_800BD09E=result;` gives target's single merged store; `u8 *fab = &D_800BCFAB` hoisted before second loop gives target's `lui a1; addiu a1,a1,lo; lbu v0,0(a1)`; separate `slot` pointer for the 16-byte copy block; `typedef struct { u8 w[4]; s8 b; } Copy5; *(Copy5*)(p+0x2923) = *(Copy5*)(p+0x2928);` recovers target's `lb v1,0x292c(a0); sb v1,0x2927(a0)`. Tried and worse: `s8 v` (1835), `s2 = D_800BCFAB+1` directly (2445), changing call arity (1930), `(void)&s1` (2837). No change: swapping s0/s1 roles, swapping base+offset operands, unused `vt`. Remaining ~71 diff rows are almost entirely register-allocation shifts: target initial temp in $v0 (ours $v1), target signext index in $s1 (ours $s0), target slot base in $v1 (ours $v0), target copy source $a2/dest $a3 (ours $a3/$t0), target 5-byte-copy base $a0 (ours $a2), target second-loop pointer $a1 (ours $a0). Compiler/flags are correct (search_flags and 4 other compilers all worse).",
   "by": "opencode-hy4-flash-free-3",
@@ -26871,15 +26800,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e48075922433b0ce40365cee24382bd6cce5ab94bc7123883b6e970f702b9fa7"
  },
  {
-  "function": "func_80065FCC",
-  "text": "Score 1060 unchanged (best across 8 agents). Target has 111 insns, candidate 106: target loads D_800BD390 byte into $a3 then `addu $v0,$a3,$zero` copy before the 0x270 multiply into $a2; candidate loads into $a2 and multiplies in place into $a3. Target's second byte multiply starts `addu $v0,$t0,$zero`; candidate emits `andi $v0,$t0,0xff`. Tried this session: temp_t0 u8\u2192s32 (1315, much worse); declaration reorderings putting temp_a2 first (1315); adding unused local (1315); `(temp_a3+0)*0x270` (1060 identical); `*(u8*)&temp_a3 * 0x270` (2060). Other agents tried u8/s8 temp_a3 and u32 variants. Compiler stock sn-n64-272-0001 -O1 confirmed correct.\n\nPattern resembles func_8006F8A4: the target copies the loaded byte into a caller-saved scratch ($v0) before the multiply-by-0x270 chain, keeping the source byte in $a3 and product in $a2. Candidate merges source into the multiply's register and swaps $a2/$a3. Score 1060 (111 target vs 106 candidate insns); 4 deleted target `move` copies and 1 extra `andi` in candidate. Avoid `s32 temp_t0` (regresses to 1315). Stock sn-n64-272-0001 -O1 confirmed.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1795992243.8817558,
-  "score_before": 1060,
-  "score_after": 1060,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
- },
- {
   "function": "func_80048B50",
   "text": "Best 1055, 55 rows. Target entry: move $t5,$a2; lh $t0,0xf8($a0); lw $v1,0x108($a0); lw $a2,0x80($v1). Ours: loads base into $t1, divisor into $v1, no arg2 copy; lh scheduled last. Tried staging arg2 into local, staging s16 halfword first, narrow_widening/local_weight_ladder/address_taken_local repairs: all neutral (1055) or worse (1850). Candidate still carries repair artifacts (__repair_temp_lo_q, fence do-while, inline_fn); m2c draft has delay-slot misreads and uninitialized var_a0. Needs a clean rewrite from scratch.\narg2 staging, halfword-first staging, local repair families\nall neutral or worse vs 1055",
   "by": "opencode-hy4-flash-free-4",
@@ -27907,15 +27827,6 @@
   "created_at": 1796000021.0369449,
   "score_before": 10118,
   "score_after": 10118
- },
- {
-  "function": "func_80065FCC",
-  "text": "Best: revision 011df861241108883312, score 915 (21 diff rows: 11 regalloc, 2 operand, 2 reordered, 4 deleted, 1 inserted, 1 opcode). Target 111 insns, draft 107. Fully decoded: outer do-while(var_t2&0xFF) with var_t3 loop; inner do-while(var_t1&0xFF)<(D_80093274-1); var_a1=var_t1&0xFF; bytes D_800BD390[var_a1] and D_800BD391[var_a1]; idx1/idx2 = byte*0x270; checks D_802082D8[idx]==0 twice, then (s16)D_802082E6[idx2] > (s16)D_802082E6[idx1], else equality on E6 and (s16)D_802082EA[idx1] > (s16)D_802082EA[idx2]; swaps the two bytes. Target registers: a3=first byte (kept live), t0=second byte, v0/v1=multiply temps, a2=idx1, a0=idx2, t1=inner loop, t2=var_t2, t3=var_t3. Target emits `move $v0,$a3` (x3), `move $v0,$t0`, `move $v1,$t0`, `move $v1,$a3` before each *0x270; draft instead loads first byte into v1 and emits `andi $v0,$t0,0xff`. FAILED this session: clean for/continue rewrite 3085; s32 temp_t0 1510; u8 temp_a3 1230; direct array accesses in the four multiplies 2600; local repairs s32 temp_t0 1510 / inverted branch 3865 / do-while wrapper on the copy 930; compilers KMC -O1 -g 1680, KMC -O2 5565, 2.8.1 (from earlier). KMC hint in compiler_map is a quirk; current SN64 is correct.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796000057.328176,
-  "score_before": 1060,
-  "score_after": 915,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
  },
  {
   "function": "func_80050B80",
@@ -33825,15 +33736,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:72a30cfee54a387de7ef46bb73d7955f6193afe873ed3b86a3f9f25f8c9e99f6"
  },
  {
-  "function": "func_80065FCC",
-  "text": "Best 915 at rev 011df861241108883312. Target has four byte->scratch `move` copies before each *624 chain; candidate coalesces them and also emits `andi` for the second byte. Tried this session: u8/s16 inline rewrite 5200, inline expressions 5380, copy-before-multiply 1340, u8 temp_a3 + copy 1340. Flags all 915; KMC 1680. See prior notes for many failed variants.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796038163.8329751,
-  "score_before": 5200,
-  "score_after": 1340,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
- },
- {
   "function": "func_802404D4_code_8022EED0",
   "text": "Fresh recheck of saved_best rev 9fe20672f85ebd9e4be2 = 3288 (target 282 insns, ours 277); current 91182b revision rechecks to 3933, so saved_best is the one to inherit.\n\nPersistent first diff: target frame 0x38 with ra@0x30, s1@0x2C, s0@0x28; ours 0x30 with each -8. Outgoing func_800572EC args at 0x10/0x14/0x18 in both, so the target has 2 extra spilled locals (8 bytes) we do not.\n\nTarget case-14 loop registers: D_80096A0C in $t4 (reloaded with lui/lw into $a1 at .L802407BC), D_800BCFAA in $t3, D_800BCFAA[-1]*308 stride in $t5 computed once outside loop and reused for the loop-exit D_800BC805 index check at .L802407E0; count guard is `lbu 0x84($t4); blez` (ours beqz). BC807Ent stride is 0x134 = 308.\n\nTried this session, all judged: (1) exact matched callee prototypes `void func_800572EC(u8*,s32,s32,s16,u16,u16,u8)`, `void func_800E6C9C(u32,s8)`, `void func_80031B14(s32)` \u2014 byte-identical output, still 3288; (2) removing `(s32)` from `if ((s32)D_80096A0C[0x84] > 0)` \u2014 byte-identical, 3288; (3) `off = D_800BCFAA[-1]*308 + D_800BCFAA[0]*15` \u2014 4473, much worse (187 rows changed). `func_8023F988_code_8022EED0` really takes one s8 arg (target `lb $a0` then jal), so do not add args to it.\n\nNext step: reproduce the 8-byte larger frame by giving the D_80096A0C base and the D_800BCFAA[-1]*308 stride-term separate live locals that survive across the loop/join, instead of one hoisted `off`; the target recomputes `off` at the loop head and keeps the stride term in $t5 for the exit check.",
   "by": "opencode-hy4-flash-free-6",
@@ -34490,14 +34392,6 @@
   "score_after": 6355
  },
  {
-  "function": "func_80065FCC",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Score 915 under assigned profile. Target has four byte-to-scratch `addu v0,a3,zero`-style copies before each strength-reduced *0x270 chain (`sll v1,v0,2; addu v1,v1,v0; sll v1,v1,3; subu v1,v1,v0; sll a2,v1,4`); candidate coalesces the byte value into the chain and emits `andi` for the second byte. Prior attempts: inline 5200/5380, copy-before-multiply 1340, u8 temp_a3 1340, all flags 915, KMC 1680. get_function(section=experiment) offers a validated patch (`s32 c = temp_a3; temp_a2 = c * 0x270;`) but that is the already-tried copy-before-multiply form (1340). Need a source form that forces four separate byte\u2192scratch pseudo copies without spilling.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796044539.828129,
-  "score_before": 915,
-  "score_after": 915
- },
- {
   "function": "func_8004CD20",
   "text": "Best 420 under gcc-2.8.1-pm-sn-as judge; same C is 65 under sn-n64-272-0001 (13 register diffs only: base $a2 vs $t6, tail sign/condition $v0 vs $v1). Any exact sn-n64 match needs suggest(). Listed variants were measured; do not repeat. Next: add a new u32 local declared after `temp` and compute `~var_a3 >> 0x1F` into it in the loop tail, so GCC allocates the tail sign pseudo later than the condition pseudo.",
   "by": "opencode-hy4-flash-free-4",
@@ -34686,15 +34580,6 @@
   "score_before": 9060,
   "score_after": 9060,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:a2626e5fc220e8af29e7da5080d03cf3f9a6685e6484edcd0ae1826ade9d3123"
- },
- {
-  "function": "func_80065FCC",
-  "text": "Bubble sort of D_800BD390/D_800BD391 bytes via 0x270-byte records at D_802082D8/E6/EA. Logic right; only register allocation differs (21 rows, best 915 after 6930 prior trials). Target: lbu $a3 then addu $v0,$a3,$zero then scaling into $a2; second byte in $t0 copied to $v0; tie-break swap reloads both bytes. Declaration-only u8/s32/cast changes were tried and failed; rebuild the source so the loaded byte stays live in $a3 and is copied into $v0 for the multiply, with memory reloads in the tie-break swap.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796045897.3296661,
-  "score_before": 1340,
-  "score_after": 915,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
  },
  {
   "function": "func_800EAF64",
@@ -36961,15 +36846,6 @@
   "score_before": 2145,
   "score_after": 2145,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:650518d81f4f438653d551fe6a8369600b60d667038f1c63c0fff4a7939d7781"
- },
- {
-  "function": "func_80065FCC",
-  "text": "Fixed the tie-break swap to save the left byte before overwriting and set the flag after stores, 915\u2192550. The tail now matches apart from branch offsets; remaining differences are four scratch copies in record scaling. Explicit shifts (675), same-variable load/product scratch (665), declaration and byte-type combinations (\u2265550) did not improve.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796410291.439855,
-  "score_before": 915,
-  "score_after": 550,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
  },
  {
   "function": "func_8004DB9C",
@@ -46178,5 +46054,129 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:23bc95e51bb967b9877c87df73a2b3fb874677b80ec9e44da1617cf8d24099fe"
+ },
+ {
+  "function": "func_80065FCC",
+  "text": "Best verified score 1060 (106 insns vs 111 target). Source is a bubble sort: outer do-while with swap flag in t2, an outer guard var_t3 initialized 0 and never incremented (target really emits slt v0,t3,v0 at loop top), inner do-while on (u8)i < n-1, 624-byte stride (0x270) table offsets, and two different swap idioms in the two compare branches. Key wins: `u8 temp_t0` for the D_800BD391 byte moved it to $t0 (2025\u21921620); moving `var_a1 = var_t1 & 0xFF` to the top of the inner do-body produced target's `andi a1,t1,0xff` both at entry and bottom (1620\u21921140); removing temp_a3_copy and declaring temp_a3 before temp_a2 got 1140\u21921060. Tried and inert/worse: declaration-order permutations (try_local_repairs variants 1-3), redundant copy temp_v0, u8 temp_a3 (adds `andi` copies, 1220), u8 arrays, inlining the 624 expressions (6125, also hoists base registers), for-loop inner structure. Remaining: byte A lands in $a2 instead of $a3 and its offset in $a3 instead of $a2; two `andi v0/v1,t0,0xff` where target has plain `move`; E6 halfword loads reversed; missing `move v1,a3` in the tie branch; code 5 bytes shorter so branch offsets differ.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795910200.4570491,
+  "score_before": 4770,
+  "score_after": 1060,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
+ },
+ {
+  "function": "func_80065FCC",
+  "text": "No match; saved best stays 1060 (u8 temp_t0, do{...}while(0) wrappers, outer guard var_t3 declared last). Tried this session, all no better: s32 temp_t0 without wrappers 1710; s32 temp_t0 with wrappers 1315; var_t3 declared first 1060 (same diff); separate s32 temp_v0 = temp_t0 copy for the second *0x270 \u2192 2360 (target's `move $v0,$t0` needs the copy but reg/loop-increment allocation then breaks). Why stalled: every fix to the unmasked `move $v0,$t0`/`move $v0,$a3` copies shifts the t1/t2/t3 and a1/a2/a3 allocation, and the best still differs in 30 rows. Next step: restore saved_best, and try expressing the swap block as a single do{...}while(0) with temp_v0 = (s32)temp_t0 applied only in the first multiply, or compile_variants over the three loop-increment forms against that baseline.",
+  "by": "claude-haiku-2",
+  "created_at": 1795919720.0938659,
+  "score_before": 1060,
+  "score_after": 1060,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
+ },
+ {
+  "function": "func_80065FCC",
+  "text": "No match this session; saved best stays 1060 (u8 temp_t0 with do{}while(0) wrappers, outer guard var_t3 declared last). Re-scored the candidate at 1060 (90.4%), unchanged. Diff: target uses `move $v0,$t0` where candidate has `andi $v0,$t0,0xff`, and target loads D_800BD390 into $a3 where candidate uses $a2, so temp allocation differs throughout. Next step: try declaring temp_a3 before temp_a2 so the first lbu lands in $a3, or compile the saved C under sn-n64-272-0001 (profile probe gave 1625, not exact).\nRe-scored saved candidate (u8 temp_t0, do{}while(0) wrappers).\nUnchanged output at 1060.",
+  "by": "claude-haiku-5",
+  "created_at": 1795920658.754634,
+  "score_before": 1060,
+  "score_after": 1060,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
+ },
+ {
+  "function": "func_80065FCC",
+  "text": "Saved best 2e23f841c5302e5e98f5 (score 1060, rechecked). This session's compile of the same source (declaration order temp_a3 before temp_a2 is NOT what I tried: I resent the identical source) gave 1060 again, flagged as reached 12 times before. Remaining diff: target keeps the loaded byte in $a3 and does `move $v0,$t0` for the second index (no andi); candidate uses andi $v0,$t0,0xff and puts the byte in $a2. Next step: express the second index as an unmasked u8 copy from temp_t0 (`s32 idx2 = temp_t0;` before the *0x270 scale) instead of `var_t1 & 0xFF`, and make the first load's destination the $a3 temp by declaring temp_a3 before the loop-top locals.",
+  "by": "claude-haiku-6",
+  "created_at": 1795921579.174618,
+  "score_before": 1060,
+  "score_after": 1060,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
+ },
+ {
+  "function": "func_80065FCC",
+  "text": "Bubble-sort-like function (stride 0x270 = 624 = 39*16 on byte indices D_800BD390/D_800BD391; comparison data at D_802082D8/E6/EA; count D_80093274). Best C is saved_best revision 2e23f841c5302e5e98f5, score 1060, first divergence at instruction 11: target `lbu $a3,BD390` then `move $v0,$a3` and multiply 624 into `$a2`; candidate loads into `$a2`, multiplies in place, and uses `$a3` for the offset \u2014 the two webs are swapped. Other real differences: target `move $v0/$v1,$t0` where candidate emits `andi ...,0xff`; target reloads BD391[a1] after the BD390[a1] store in swap1 and reloads BD390[i] in swap2, candidate reuses cached values. Do NOT retype temp_t0 to s32 (regresses to 1315); do NOT strip the do/while(0) wrappers (identical or worse). Next: try_local_repairs with families store_value_lifetime, paired_load_order, address_taken_local, structured_backedge, or an explicit re-read to force the target's reload shape.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795929152.271827,
+  "score_before": 1060,
+  "score_after": 1060,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
+ },
+ {
+  "function": "func_80065FCC",
+  "text": "Saved best remains 1060 (revision 2e23f841c5302e5e98f5). Residual: target loads byte into $a3 then `addu $v0,$a3,$zero` and multiplies into $a2; ours loads into $a2 and multiplies in place; same for the second byte ($t0 vs copy in $v0). Tried this session: u8 temp_a3 = 1220 (improves one target region but overall worse); s8 temp_a3 = 2330; u32 temp_a2 and (u32)temp_a3 and explicit u8 cast = 1060 identical; (temp_a3 & 0xFF) = 1140; try_local_repairs` address_taken_local ((void)&temp variants) = 2050/4255/5045. Previously tried: u8->s32 temp_t0 regressed 1315; stripping do/while wrappers or reordering declarations = 1060 identical. store_value_lifetime and paired_load_order families were requested but the repair tool generated only address_taken_local variants.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795930520.855364,
+  "score_before": 1060,
+  "score_after": 1060,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
+ },
+ {
+  "function": "func_80065FCC",
+  "text": "Profile probe: this saved C scores 1625 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (258 functions of this project were built with it), 2135 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795846912.214477,
+  "score_before": 2135,
+  "score_after": 1625
+ },
+ {
+  "function": "func_80065FCC",
+  "text": "Score 1060, stock 0001 confirmed correct (as0004 identical, KMC/281/gcc2.8 all worse). First divergence at instruction 11: target `lbu $a3` (byte kept in $a3, later `sb $a3`) then `addu $v0,$a3,$zero` copy and multiply into `$a2`; ours loads byte into `$a2` and multiplies into `$a3`, with no copy. Same pattern for second byte (target `move $v0,$t0` vs ours `andi $v0,$t0,0xff`). Tried this session: s32/u32 temp_t0 (1315, worse), intermediate var_v0 for multiply (1060 equal), u32 casts (1060 equal), declaration-order swap (1060 equal), local repairs narrow_widening/explicit_loop_backedge/ladder_trim (1315/1145/1405). Prior agents: 14 explicit patches + 7 local repairs, all best 1060. Need a way to make GCC allocate the byte to $a3 and emit the extra copy to $v0 before the *624 strength reduction.\ns32/u32 temp_t0, intermediate var_v0, u32 casts, declaration swap, 3 local-repair families; all worse or score-equal 1060\nBaseline rechecked 1060 every time; first divergence unchanged",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795983096.15983,
+  "score_before": 1060,
+  "score_after": 1060,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
+ },
+ {
+  "function": "func_80065FCC",
+  "text": "Score 1060 unchanged (best across 8 agents). Target has 111 insns, candidate 106: target loads D_800BD390 byte into $a3 then `addu $v0,$a3,$zero` copy before the 0x270 multiply into $a2; candidate loads into $a2 and multiplies in place into $a3. Target's second byte multiply starts `addu $v0,$t0,$zero`; candidate emits `andi $v0,$t0,0xff`. Tried this session: temp_t0 u8\u2192s32 (1315, much worse); declaration reorderings putting temp_a2 first (1315); adding unused local (1315); `(temp_a3+0)*0x270` (1060 identical); `*(u8*)&temp_a3 * 0x270` (2060). Other agents tried u8/s8 temp_a3 and u32 variants. Compiler stock sn-n64-272-0001 -O1 confirmed correct.\n\nPattern resembles func_8006F8A4: the target copies the loaded byte into a caller-saved scratch ($v0) before the multiply-by-0x270 chain, keeping the source byte in $a3 and product in $a2. Candidate merges source into the multiply's register and swaps $a2/$a3. Score 1060 (111 target vs 106 candidate insns); 4 deleted target `move` copies and 1 extra `andi` in candidate. Avoid `s32 temp_t0` (regresses to 1315). Stock sn-n64-272-0001 -O1 confirmed.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1795992243.8817558,
+  "score_before": 1060,
+  "score_after": 1060,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
+ },
+ {
+  "function": "func_80065FCC",
+  "text": "Best: revision 011df861241108883312, score 915 (21 diff rows: 11 regalloc, 2 operand, 2 reordered, 4 deleted, 1 inserted, 1 opcode). Target 111 insns, draft 107. Fully decoded: outer do-while(var_t2&0xFF) with var_t3 loop; inner do-while(var_t1&0xFF)<(D_80093274-1); var_a1=var_t1&0xFF; bytes D_800BD390[var_a1] and D_800BD391[var_a1]; idx1/idx2 = byte*0x270; checks D_802082D8[idx]==0 twice, then (s16)D_802082E6[idx2] > (s16)D_802082E6[idx1], else equality on E6 and (s16)D_802082EA[idx1] > (s16)D_802082EA[idx2]; swaps the two bytes. Target registers: a3=first byte (kept live), t0=second byte, v0/v1=multiply temps, a2=idx1, a0=idx2, t1=inner loop, t2=var_t2, t3=var_t3. Target emits `move $v0,$a3` (x3), `move $v0,$t0`, `move $v1,$t0`, `move $v1,$a3` before each *0x270; draft instead loads first byte into v1 and emits `andi $v0,$t0,0xff`. FAILED this session: clean for/continue rewrite 3085; s32 temp_t0 1510; u8 temp_a3 1230; direct array accesses in the four multiplies 2600; local repairs s32 temp_t0 1510 / inverted branch 3865 / do-while wrapper on the copy 930; compilers KMC -O1 -g 1680, KMC -O2 5565, 2.8.1 (from earlier). KMC hint in compiler_map is a quirk; current SN64 is correct.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796000057.328176,
+  "score_before": 1060,
+  "score_after": 915,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
+ },
+ {
+  "function": "func_80065FCC",
+  "text": "Best 915 at rev 011df861241108883312. Target has four byte->scratch `move` copies before each *624 chain; candidate coalesces them and also emits `andi` for the second byte. Tried this session: u8/s16 inline rewrite 5200, inline expressions 5380, copy-before-multiply 1340, u8 temp_a3 + copy 1340. Flags all 915; KMC 1680. See prior notes for many failed variants.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796038163.8329751,
+  "score_before": 5200,
+  "score_after": 1340,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
+ },
+ {
+  "function": "func_80065FCC",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Score 915 under assigned profile. Target has four byte-to-scratch `addu v0,a3,zero`-style copies before each strength-reduced *0x270 chain (`sll v1,v0,2; addu v1,v1,v0; sll v1,v1,3; subu v1,v1,v0; sll a2,v1,4`); candidate coalesces the byte value into the chain and emits `andi` for the second byte. Prior attempts: inline 5200/5380, copy-before-multiply 1340, u8 temp_a3 1340, all flags 915, KMC 1680. get_function(section=experiment) offers a validated patch (`s32 c = temp_a3; temp_a2 = c * 0x270;`) but that is the already-tried copy-before-multiply form (1340). Need a source form that forces four separate byte\u2192scratch pseudo copies without spilling.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796044539.828129,
+  "score_before": 915,
+  "score_after": 915
+ },
+ {
+  "function": "func_80065FCC",
+  "text": "Bubble sort of D_800BD390/D_800BD391 bytes via 0x270-byte records at D_802082D8/E6/EA. Logic right; only register allocation differs (21 rows, best 915 after 6930 prior trials). Target: lbu $a3 then addu $v0,$a3,$zero then scaling into $a2; second byte in $t0 copied to $v0; tie-break swap reloads both bytes. Declaration-only u8/s32/cast changes were tried and failed; rebuild the source so the loaded byte stays live in $a3 and is copied into $v0 for the multiply, with memory reloads in the tie-break swap.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796045897.3296661,
+  "score_before": 1340,
+  "score_after": 915,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
+ },
+ {
+  "function": "func_80065FCC",
+  "text": "Fixed the tie-break swap to save the left byte before overwriting and set the flag after stores, 915\u2192550. The tail now matches apart from branch offsets; remaining differences are four scratch copies in record scaling. Explicit shifts (675), same-variable load/product scratch (665), declaration and byte-type combinations (\u2265550) did not improve.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796410291.439855,
+  "score_before": 915,
+  "score_after": 550,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
  }
 ]
