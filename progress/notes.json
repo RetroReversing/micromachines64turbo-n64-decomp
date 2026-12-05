@@ -7695,15 +7695,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f83f2014fd26f56f8316db0ade6b96e591ffea0c893f8acc79829f53a4aaf54b"
  },
  {
-  "function": "func_80047AF4",
-  "text": "Releasing now at low effort: the clean rewrite is still far from target (score 5385 vs saved best 1705), and the frame-size and register differences need a restructure this session did not finish. Handoff as in the earlier note: restore saved_best 1705, reduce locals live across the func_80030B88 and func_800494A0 calls to match the 0x28 frame (s0,s1,s2 only), then fix the 0x166 halfword load register.",
-  "by": "claude-haiku-3",
-  "created_at": 1795915415.922807,
-  "score_before": 5385,
-  "score_after": 5385,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e2873b41a92d00d28bccc4594caad6118323383955417af2a7da5eb0fceb414"
- },
- {
   "function": "func_800D4978",
   "text": "Score 70, 14 register-only diffs. Target rotation: a0->$s5, a1->$s4, D_8010A540 base->$s3; candidate a0->$s4, a1->$s3, base->$s5. greg priorities: base 7 refs/192 live=0.073, a1 5/99=0.101, a0 5/100=0.100; target needs base priority above both. Tried: in-place var_s1 increment (score 110, fixed one region but regressed overall), in-place loop var_a0/var_a1 increments (70, unchanged diffs), declaration_order swap (identical 70), (void)&local address_taken_local (190-923, worse), 12 flag variants (all 70), six other compilers (all worse), weight-ladder local repairs from prior agents (no improvement).\nin-place counter increments, declaration order, flags, compilers, address_taken_local\nno change to the cyclic register rotation; best remains 70",
   "by": "opencode-hy4-flash-free-3",
@@ -16261,15 +16252,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5ad60e80fa037f04f5a972a9b4633cd967c428db7e749a6e6b12fa85d11aa36f"
  },
  {
-  "function": "func_80047AF4",
-  "text": "Stopping here: the rewrite from assembly is at 4290 (saved best 1705 kept). The saved-best handoff stands. Key facts from this session's reading: the switch is on *(u8*)(*(u8**)(arg0+0x110)+6); cases 1/11, 2 and 4/10/12 each end in a store to 0x84 or fall into the default tail; the jtbl_80026B10 entry 1 mismatch (0x80047D14 vs ROM 0x80047D18) means one case target is one block off. Next step: restore saved_best, then check the ROM jump-table entries before tuning registers.",
-  "by": "claude-haiku-1",
-  "created_at": 1795938738.3885272,
-  "score_before": 1705,
-  "score_after": 1705,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e2873b41a92d00d28bccc4594caad6118323383955417af2a7da5eb0fceb414"
- },
- {
   "function": "func_8005A780",
   "text": "Best from me: revision 246041b09e14b060a914, score 2675 (89.3%, 231 vs 250 insns). Still worse than saved best 825 (m2c draft), and the claim note's 8b8bed7c44672a4448f3 (1335) was not re-verified. Clean rewrite that works: a local `u32 **pp = (u32 **)&D_800AD1E4;` and per-command `p = *pp; *pp = p + 2; p[0]=...; p[1]=...;` gives the lw/sw-through-$t1 pattern; a plain global-pointer macro does not (score 20735). The CL12 clamp `(x) & ((s32)~(s16)(x) >> 31) & 0xFFF` matches the 0xE4 word. Remaining diff: the B4 command's branchy clamp (target has negu/slti/bgez sequences, about 24 instructions) is written as a placeholder expression and not matched; the 0xE7/0xB6 blocks reorder registers ($t4/$t3 vs $t2/$t1). Next step: write the B4 block as an explicit if (temp < 0) { neg-with-mask } and try declaration order on the p temporaries to fix the register rotation; keep the pp pattern.",
   "by": "claude-haiku-2",
@@ -16950,15 +16932,6 @@
   "created_at": 1795940941.737708,
   "score_before": 305,
   "score_after": 305
- },
- {
-  "function": "func_80047AF4",
-  "text": "Measured: the m2c-based rewrite I compiled scores 2205 (90.8%), worse than saved best 1705; not a match. Draft uses raw *(T*)((s8*)arg0+off) accesses. Mismatch: target does signed halving with `sra $a0,$a0,1` x2 where ours emits `srl`, so the (u16)-cast temp in the 0x1E4 half-division is wrong signedness (use a signed s16 temp). Target also computes `addiu $s1,$s0,0xf4` early; ours has a nop there. The jtbl_80026B10 entry 1 is one block off (0x80047D14 vs ROM 0x80047D18). Frame/regalloc differences remain.\nraw m2c-style rewrite with u16 cast in the 0x1E4 halving\n2205 (worse than saved best 1705); srl instead of sra, branch/order mismatches",
-  "by": "claude-haiku-6",
-  "created_at": 1795940955.470644,
-  "score_before": 1705,
-  "score_after": 1705,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e2873b41a92d00d28bccc4594caad6118323383955417af2a7da5eb0fceb414"
  },
  {
   "function": "updateVehicleVisibility",
@@ -20658,15 +20631,6 @@
   "score_before": 825,
   "score_after": 825,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8bc2df5065e63741fd3b305db8b7d45c63b57c9abe3babb92ccf7c3a95e70ce7"
- },
- {
-  "function": "func_80047AF4",
-  "text": "Best 1705 (92.9%), 242 target insns vs 241 ours; needs structural rewrite. Key facts: compiler puts `addiu $s1,$s0,0xf4` in the bne(0x162==0x1A) delay slot; declare `s8 *s1 = (s8*)arg0+0xF4` early and use s1 for the +0x1C load and the 0x130 byte (=s1+0x3C). Target halves 0x1E4 with signed s16 casts (sll/sra/srl/addu, then sra 1); u16 temp emitted srl and scored 2205. Divide uses s2*0xE00, `div` with zero/overflow breaks, mflo. jtbl_80026B10 entry 1 may be one block off (0x80047D14 vs ROM 0x80047D18). Frame 0x28, only s0/s1/s2 saved: reduce locals live across calls. Cases: 1/11 speed-limited store to 0x84; 2 add 0x210 cap 0x20C; 4/10/12 min(*(s16*)0x1E4*0x3C, speed limit) store; default add 0x1EC cap 0x1DC.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795953970.559448,
-  "score_before": 1705,
-  "score_after": 1705,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e2873b41a92d00d28bccc4594caad6118323383955417af2a7da5eb0fceb414"
  },
  {
   "function": "func_800FC784_code_800F784C",
@@ -24758,15 +24722,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4c5484f18a401d1c6e15482db54c528e562cb59a43998c0df4faead8b1508032"
  },
  {
-  "function": "func_80047AF4",
-  "text": "Best revision 248e4f761b1e7e1b6a7e (1555) has `s8 *s1;` uninitialized - invalid C, needs a valid assignment. Remaining 44 diff rows: missing addiu $s1 in bne delay slot; target tail has j .L80047E78 from case 1/11 else and redundant `bnel $v0,$zero,.L80047E98; sw $v1,0x84($s0)` where candidate duplicates the clamp block with beqz; target mfhi $a3 / mflo $s1 vs candidate $t0/$v1; jtbl_80026B10 byte3 ROM 0x80047D18 vs ours 0x80047D1C (layout symptom). Failed: initializer at top 1575, after 0x162 if 1665, abs 1765, brace reformat 2040, all flags 1705. search_brief notes exact sequences begin with split_multiple_rejoin and target_call_arity.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795986645.3450408,
-  "score_before": 1705,
-  "score_after": 1555,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e2873b41a92d00d28bccc4594caad6118323383955417af2a7da5eb0fceb414"
- },
- {
   "function": "func_8023CA24_code_8022EED0",
   "text": "Best 260 (81 insns vs 82 target). Only two residual groups: (1) 20 register rows in the two 8-byte global copies \u2014 target address in $a1 with data in $v0/$v1, ours address in $t3 with data in $t0/$t1; (2) epilogue \u2014 target `addiu $sp,$sp,0x40; jr $ra; nop`, ours puts the stack addiu in the jr delay slot with no nop. Compiler confirmed gcc-2.8.1-pm-sn-as -O1 (all flag variants identical; -O2/-O3 and other compilers much worse). Tried this session without improvement: shared Byte8* source pointer for both copies (same), u16[4] struct (same), initializer form of copies (525 worse), explicit return (same), s32-field struct (3115), s64 (4309), try_local_repairs (all >=260), prove_chain with 400 judged children (no gain). Shape of lwl/lwr+swl/swr requires u8[8] or u16[4] struct assignment. Un tested idea: introduce a plain copy of arg0 into an a1-preferring pseudo before the copies, or wrap one copy in do{}while(0) to raise its priority, and check whether the stack addiu can be pushed out of the jr delay slot by changing the final call's outgoing-argument shape.",
   "by": "opencode-hy4-flash-free-6",
@@ -26115,15 +26070,6 @@
   "score_before": 2440,
   "score_after": 2375,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8acb4abc941ccc3474b2217e8b7c22a0e0af95b59317e81ee421b6243098331e"
- },
- {
-  "function": "func_80047AF4",
-  "text": "Improved 1555\u2192540 (97.7%, 242/242 insns) with three fixes: (1) uninitialized `s8 *s1` must be `s1 = (s8*)((char*)arg0 + 0xF4);` assigned right after temp_a0 (target: `addiu $s1,$s0,0xF4` in bne delay slot); (2) inline the shift as `temp_a2 = (temp_a0 << 8) - ...` (creates anonymous temp) instead of in-place `temp_a0 = temp_a0 << 8`; (3) move clamp block out of case 1 into `default:` at END of switch with explicit `goto block_43`/`goto block_50` labels \u2014 this was the big win (1345\u2192540). Remaining 21 diff rows: early block register allocation (shift $a2 vs target $v1; var_v0 $a3 vs $v0; var_v0_2 $v1 vs $v0; mfhi $t0 vs $a3), plus case 1/11 mflo $v1 vs $s1 and branch polarity (`beqz $v0,clamp; nop; j end; sw` vs target `bnel $v0,$zero,end; sw; j clamp; nop`). Tried: declaration reorders, type changes (u8/u16/s16/s32), ternary abs, explicit if/else, cast forms \u2014 all 540 or worse. Compiler is gcc-2.7.2-kmc -O1 per m2c; other profiles untested.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795997310.2945762,
-  "score_before": 1555,
-  "score_after": 540,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e2873b41a92d00d28bccc4594caad6118323383955417af2a7da5eb0fceb414"
  },
  {
   "function": "func_80238298_code_8022EED0",
@@ -28183,15 +28129,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
  },
  {
-  "function": "func_80047AF4",
-  "text": "Near-match: score 540 (97.7%), 242/242 insns, revision d608e571117948282590. 21 remaining diff rows, all in two areas: (1) angle block register allocation: target `sll $v1,$a0,8` / `subu $a2,$v1,$v0` / var_v0 in $v0 / field 0x1E4 `lh` into $v1 / `lhu` into $v0, candidate uses $a2/$a3/$v0 respectively; (2) magic divide-by-70 `mfhi $a3` target vs `mfhi $t0` candidate; division `mflo $s1` target vs `mflo $v1` candidate in case 1/11; tail `bnel $v0,$zero,end; sw $s1,0x84($s0)` target vs candidate `beqz; nop; sw; j end`. Compiler variants: current=540, sn-n64-272-0001 -O1=540, gcc-2.7.2-kmc=1140, sn-n64-272-0004=8147, gcc-2.8.1-pm -O2=8897. Tried with NO instruction change: converting case 1/11 nested if to `&&`; splitting divide-by-70 into `temp_v0 = x<<6; (s16)(temp_v0/70)`; both combined. try_local_repairs: branch_orientation=2070, brace-reformat=1030, `abs()` idiom=760 (that variant removed 4 target mismatch sites but introduced 9, so not worth adopting alone). jtbl_80026B10 layout symptom: when branch orientation changed, our case target 0x80047D1C vs ROM 0x80047D18 (a case block differs by 4 bytes). All source-level statement rewrites are canonicalized away; the residual is GCC local register allocation.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796014583.802037,
-  "score_before": 540,
-  "score_after": 540,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:8e2873b41a92d00d28bccc4594caad6118323383955417af2a7da5eb0fceb414"
- },
- {
   "function": "func_800E05AC",
   "text": "Near-match 105 (99.6%), 339/339 insns, only 21 register rows. Saved best rev c01fdfde2306e1c97954 = m2c display-list code + 4 nested do{}while(0) around `var_s0 = D_8011EB7E*0x10;` (fence_statement_deep, 115->105). Target register map: s0=var_s0/i, s1=D_800AD1E4 base, s2=0xFFFFFF00, s3=color, s4=var_s4/0xFA000000(shared), s5=D_8010055C base, s6=var_s6, s7=-1, fp=var_fp. Candidate: s4=var_s0, s0=base, s1=0xFA const, s3=var_s4. Call contract func_800E0300(s32*,s32*,s16,s16). Compiler confirmed SN64 GCC 2.7.2 0001 -O1 (flags/compiler variants ruled out). Deeper fences, declaration permutations, type changes, prove_chain 640 children: no gain.",
   "by": "opencode-hy4-flash-free-4",
@@ -28925,15 +28862,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:97cf65ed8668b049435664f7210ab5eff14ee0b43e4adafdaae5decd704187d6"
  },
  {
-  "function": "func_80047AF4",
-  "text": "Best stays 540 (revision d608e571117948282590, 242/242 insns, ~40 mismatch rows, mostly register allocation). First divergence: target `sll $v1,$a0,8` vs candidate `sll $a2,$a0,8`; 16 register diffs follow. One genuine shape diff remains in case 4/10/12: target `slt v0,s1,D_84; bnel v0,zero,store; nop; j skip; nop; sw s1,D_84` vs candidate `beqz v0,skip; nop; sw; j`. Three measured local repairs all worse: abs() idiom 760 (4 target sites removed, 9 introduced), brace-only 1030, branch-orientation swap 2070. Note: jtbl_80026B10 ROM bytes 80 04 7d 18 differ from a recompiled table 80 04 7d 1c when source shape changes; keep the existing table shape.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796019676.0457358,
-  "score_before": 540,
-  "score_after": 540,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:8e2873b41a92d00d28bccc4594caad6118323383955417af2a7da5eb0fceb414"
- },
- {
   "function": "drawTextureVariant",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
   "by": "opencode-hy4-flash-free-6",
@@ -29442,15 +29370,6 @@
   "score_before": 535,
   "score_after": 535,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:522c904fa1c83a4e8ed11061552c4476f3088b80439d47662ab1c8a81633578d"
- },
- {
-  "function": "func_80047AF4",
-  "text": "Score 540, 242/242 insns, 21 diffs: angle block regs (target sll v1,a0,8 / lh v1,1E4 / lhu v0,1E4 vs ours a2/a3/v0) and case 4/10/12 (target mflo s1, bnel+sw-in-delay-slot vs ours mflo v1, beqz+j). Tried with byte-identical output: nested ifs instead of &&, explicit goto block_43 at fall-through. Branch orientation not source-controlled that way.\nnested ifs; explicit goto block_43\nassembly unchanged, score 540",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796023020.027086,
-  "score_before": 540,
-  "score_after": 540,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:8e2873b41a92d00d28bccc4594caad6118323383955417af2a7da5eb0fceb414"
  },
  {
   "function": "func_800EA940",
@@ -34403,15 +34322,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
  },
  {
-  "function": "func_80047AF4",
-  "text": "Saved 285 (was 310). Separating shift from subtraction and writing direct branch-local 0xBA stores fixed several angle registers. Remaining target switch physically orders cases 1/11, 2, 4/10/12, default; 4/10/12 failure really uses default's 0x1EC/0x1DC, whereas saved C uses case 2's 0x210/0x20C. Restoring target case order and fallthrough gave 1055 (compiler merges duplicate cap checks, removing 8 instructions). Separate early gotos for case 4/10/12 produced 1435; volatile bound read in case 1/11 on that attempt was identical. Do not treat saved C as behavior-correct.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796415230.77379,
-  "score_before": 310,
-  "score_after": 285,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e2873b41a92d00d28bccc4594caad6118323383955417af2a7da5eb0fceb414"
- },
- {
   "function": "func_800E22D8",
   "text": "Baseline rechecked 360: shared case 0/1 call emits move a3,a2 instead of addiu a3,zero,32; the other three rows are the stack-restore/return delay slot. PM and PM-sn-as are identical at -O1, and -fno-peephole and -mips2 are also identical. SN 2.7.2 at matching ABI/optimization scored 915; distinct-symbol subtraction for the height changed the shared call shape and was much worse.",
   "by": "api-gpt-6.2-sol-2",
@@ -35031,15 +34941,6 @@
   "score_before": 545,
   "score_after": 545,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ad72f2163604780cd3c6a91d6ae25a6df1e97c5a4f267e8b4afa0ea59dfffccf"
- },
- {
-  "function": "func_80047AF4",
-  "text": "Explicit angle-limit temporary improved 285\u2192255 and restored a2. Saved 255 has a wrong-switch-store report; corrected alternative ad94ff020b91b5d98810 scores 1000 because the compiler merges eight instructions from the first cap tail. Volatile on individual accesses and -fno-thread-jumps do not stop it; -fno-crossjumping unsupported.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796426657.512717,
-  "score_before": 285,
-  "score_after": 255,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e2873b41a92d00d28bccc4594caad6118323383955417af2a7da5eb0fceb414"
  },
  {
   "function": "func_80045A18",
@@ -36139,15 +36040,6 @@
   "score_before": 150,
   "score_after": 150,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:181f74de7b20930b25490070fb558a5aab56600ed9b3bbcd21a83cbf5ffb911f"
- },
- {
-  "function": "func_80047AF4",
-  "text": "Corrected alternative 43c12330ea9f8b2d9da9 scores 600 vs prior corrected 1000. Early goto on first cap-limit failure restored 4/8 missing instructions; remaining second comparison and conditional store still merge into the later cap body. Volatile compare/store and nesting default under else were identical. Inherited 255 is not semantically correct.\nEarly goto on first limit failure and break on successful first-cap store.\n600 vs corrected baseline 1000; recovered first limit branch but second check/store folded.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796475042.5471501,
-  "score_before": 255,
-  "score_after": 255,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e2873b41a92d00d28bccc4594caad6118323383955417af2a7da5eb0fceb414"
  },
  {
   "function": "func_80065AD8",
@@ -46724,5 +46616,113 @@
   "score_before": 355,
   "score_after": 290,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:92c4a6b21d04804cea21a3a2ea02cd469db9655a78e0149910458e34fc7492ec"
+ },
+ {
+  "function": "func_80047AF4",
+  "text": "Releasing now at low effort: the clean rewrite is still far from target (score 5385 vs saved best 1705), and the frame-size and register differences need a restructure this session did not finish. Handoff as in the earlier note: restore saved_best 1705, reduce locals live across the func_80030B88 and func_800494A0 calls to match the 0x28 frame (s0,s1,s2 only), then fix the 0x166 halfword load register.",
+  "by": "claude-haiku-3",
+  "created_at": 1795915415.922807,
+  "score_before": 5385,
+  "score_after": 5385,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e2873b41a92d00d28bccc4594caad6118323383955417af2a7da5eb0fceb414"
+ },
+ {
+  "function": "func_80047AF4",
+  "text": "Stopping here: the rewrite from assembly is at 4290 (saved best 1705 kept). The saved-best handoff stands. Key facts from this session's reading: the switch is on *(u8*)(*(u8**)(arg0+0x110)+6); cases 1/11, 2 and 4/10/12 each end in a store to 0x84 or fall into the default tail; the jtbl_80026B10 entry 1 mismatch (0x80047D14 vs ROM 0x80047D18) means one case target is one block off. Next step: restore saved_best, then check the ROM jump-table entries before tuning registers.",
+  "by": "claude-haiku-1",
+  "created_at": 1795938738.3885272,
+  "score_before": 1705,
+  "score_after": 1705,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e2873b41a92d00d28bccc4594caad6118323383955417af2a7da5eb0fceb414"
+ },
+ {
+  "function": "func_80047AF4",
+  "text": "Measured: the m2c-based rewrite I compiled scores 2205 (90.8%), worse than saved best 1705; not a match. Draft uses raw *(T*)((s8*)arg0+off) accesses. Mismatch: target does signed halving with `sra $a0,$a0,1` x2 where ours emits `srl`, so the (u16)-cast temp in the 0x1E4 half-division is wrong signedness (use a signed s16 temp). Target also computes `addiu $s1,$s0,0xf4` early; ours has a nop there. The jtbl_80026B10 entry 1 is one block off (0x80047D14 vs ROM 0x80047D18). Frame/regalloc differences remain.\nraw m2c-style rewrite with u16 cast in the 0x1E4 halving\n2205 (worse than saved best 1705); srl instead of sra, branch/order mismatches",
+  "by": "claude-haiku-6",
+  "created_at": 1795940955.470644,
+  "score_before": 1705,
+  "score_after": 1705,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e2873b41a92d00d28bccc4594caad6118323383955417af2a7da5eb0fceb414"
+ },
+ {
+  "function": "func_80047AF4",
+  "text": "Best 1705 (92.9%), 242 target insns vs 241 ours; needs structural rewrite. Key facts: compiler puts `addiu $s1,$s0,0xf4` in the bne(0x162==0x1A) delay slot; declare `s8 *s1 = (s8*)arg0+0xF4` early and use s1 for the +0x1C load and the 0x130 byte (=s1+0x3C). Target halves 0x1E4 with signed s16 casts (sll/sra/srl/addu, then sra 1); u16 temp emitted srl and scored 2205. Divide uses s2*0xE00, `div` with zero/overflow breaks, mflo. jtbl_80026B10 entry 1 may be one block off (0x80047D14 vs ROM 0x80047D18). Frame 0x28, only s0/s1/s2 saved: reduce locals live across calls. Cases: 1/11 speed-limited store to 0x84; 2 add 0x210 cap 0x20C; 4/10/12 min(*(s16*)0x1E4*0x3C, speed limit) store; default add 0x1EC cap 0x1DC.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795953970.559448,
+  "score_before": 1705,
+  "score_after": 1705,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e2873b41a92d00d28bccc4594caad6118323383955417af2a7da5eb0fceb414"
+ },
+ {
+  "function": "func_80047AF4",
+  "text": "Best revision 248e4f761b1e7e1b6a7e (1555) has `s8 *s1;` uninitialized - invalid C, needs a valid assignment. Remaining 44 diff rows: missing addiu $s1 in bne delay slot; target tail has j .L80047E78 from case 1/11 else and redundant `bnel $v0,$zero,.L80047E98; sw $v1,0x84($s0)` where candidate duplicates the clamp block with beqz; target mfhi $a3 / mflo $s1 vs candidate $t0/$v1; jtbl_80026B10 byte3 ROM 0x80047D18 vs ours 0x80047D1C (layout symptom). Failed: initializer at top 1575, after 0x162 if 1665, abs 1765, brace reformat 2040, all flags 1705. search_brief notes exact sequences begin with split_multiple_rejoin and target_call_arity.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795986645.3450408,
+  "score_before": 1705,
+  "score_after": 1555,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e2873b41a92d00d28bccc4594caad6118323383955417af2a7da5eb0fceb414"
+ },
+ {
+  "function": "func_80047AF4",
+  "text": "Improved 1555\u2192540 (97.7%, 242/242 insns) with three fixes: (1) uninitialized `s8 *s1` must be `s1 = (s8*)((char*)arg0 + 0xF4);` assigned right after temp_a0 (target: `addiu $s1,$s0,0xF4` in bne delay slot); (2) inline the shift as `temp_a2 = (temp_a0 << 8) - ...` (creates anonymous temp) instead of in-place `temp_a0 = temp_a0 << 8`; (3) move clamp block out of case 1 into `default:` at END of switch with explicit `goto block_43`/`goto block_50` labels \u2014 this was the big win (1345\u2192540). Remaining 21 diff rows: early block register allocation (shift $a2 vs target $v1; var_v0 $a3 vs $v0; var_v0_2 $v1 vs $v0; mfhi $t0 vs $a3), plus case 1/11 mflo $v1 vs $s1 and branch polarity (`beqz $v0,clamp; nop; j end; sw` vs target `bnel $v0,$zero,end; sw; j clamp; nop`). Tried: declaration reorders, type changes (u8/u16/s16/s32), ternary abs, explicit if/else, cast forms \u2014 all 540 or worse. Compiler is gcc-2.7.2-kmc -O1 per m2c; other profiles untested.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795997310.2945762,
+  "score_before": 1555,
+  "score_after": 540,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e2873b41a92d00d28bccc4594caad6118323383955417af2a7da5eb0fceb414"
+ },
+ {
+  "function": "func_80047AF4",
+  "text": "Near-match: score 540 (97.7%), 242/242 insns, revision d608e571117948282590. 21 remaining diff rows, all in two areas: (1) angle block register allocation: target `sll $v1,$a0,8` / `subu $a2,$v1,$v0` / var_v0 in $v0 / field 0x1E4 `lh` into $v1 / `lhu` into $v0, candidate uses $a2/$a3/$v0 respectively; (2) magic divide-by-70 `mfhi $a3` target vs `mfhi $t0` candidate; division `mflo $s1` target vs `mflo $v1` candidate in case 1/11; tail `bnel $v0,$zero,end; sw $s1,0x84($s0)` target vs candidate `beqz; nop; sw; j end`. Compiler variants: current=540, sn-n64-272-0001 -O1=540, gcc-2.7.2-kmc=1140, sn-n64-272-0004=8147, gcc-2.8.1-pm -O2=8897. Tried with NO instruction change: converting case 1/11 nested if to `&&`; splitting divide-by-70 into `temp_v0 = x<<6; (s16)(temp_v0/70)`; both combined. try_local_repairs: branch_orientation=2070, brace-reformat=1030, `abs()` idiom=760 (that variant removed 4 target mismatch sites but introduced 9, so not worth adopting alone). jtbl_80026B10 layout symptom: when branch orientation changed, our case target 0x80047D1C vs ROM 0x80047D18 (a case block differs by 4 bytes). All source-level statement rewrites are canonicalized away; the residual is GCC local register allocation.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796014583.802037,
+  "score_before": 540,
+  "score_after": 540,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:8e2873b41a92d00d28bccc4594caad6118323383955417af2a7da5eb0fceb414"
+ },
+ {
+  "function": "func_80047AF4",
+  "text": "Best stays 540 (revision d608e571117948282590, 242/242 insns, ~40 mismatch rows, mostly register allocation). First divergence: target `sll $v1,$a0,8` vs candidate `sll $a2,$a0,8`; 16 register diffs follow. One genuine shape diff remains in case 4/10/12: target `slt v0,s1,D_84; bnel v0,zero,store; nop; j skip; nop; sw s1,D_84` vs candidate `beqz v0,skip; nop; sw; j`. Three measured local repairs all worse: abs() idiom 760 (4 target sites removed, 9 introduced), brace-only 1030, branch-orientation swap 2070. Note: jtbl_80026B10 ROM bytes 80 04 7d 18 differ from a recompiled table 80 04 7d 1c when source shape changes; keep the existing table shape.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796019676.0457358,
+  "score_before": 540,
+  "score_after": 540,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:8e2873b41a92d00d28bccc4594caad6118323383955417af2a7da5eb0fceb414"
+ },
+ {
+  "function": "func_80047AF4",
+  "text": "Score 540, 242/242 insns, 21 diffs: angle block regs (target sll v1,a0,8 / lh v1,1E4 / lhu v0,1E4 vs ours a2/a3/v0) and case 4/10/12 (target mflo s1, bnel+sw-in-delay-slot vs ours mflo v1, beqz+j). Tried with byte-identical output: nested ifs instead of &&, explicit goto block_43 at fall-through. Branch orientation not source-controlled that way.\nnested ifs; explicit goto block_43\nassembly unchanged, score 540",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796023020.027086,
+  "score_before": 540,
+  "score_after": 540,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:8e2873b41a92d00d28bccc4594caad6118323383955417af2a7da5eb0fceb414"
+ },
+ {
+  "function": "func_80047AF4",
+  "text": "Saved 285 (was 310). Separating shift from subtraction and writing direct branch-local 0xBA stores fixed several angle registers. Remaining target switch physically orders cases 1/11, 2, 4/10/12, default; 4/10/12 failure really uses default's 0x1EC/0x1DC, whereas saved C uses case 2's 0x210/0x20C. Restoring target case order and fallthrough gave 1055 (compiler merges duplicate cap checks, removing 8 instructions). Separate early gotos for case 4/10/12 produced 1435; volatile bound read in case 1/11 on that attempt was identical. Do not treat saved C as behavior-correct.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796415230.77379,
+  "score_before": 310,
+  "score_after": 285,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e2873b41a92d00d28bccc4594caad6118323383955417af2a7da5eb0fceb414"
+ },
+ {
+  "function": "func_80047AF4",
+  "text": "Explicit angle-limit temporary improved 285\u2192255 and restored a2. Saved 255 has a wrong-switch-store report; corrected alternative ad94ff020b91b5d98810 scores 1000 because the compiler merges eight instructions from the first cap tail. Volatile on individual accesses and -fno-thread-jumps do not stop it; -fno-crossjumping unsupported.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796426657.512717,
+  "score_before": 285,
+  "score_after": 255,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e2873b41a92d00d28bccc4594caad6118323383955417af2a7da5eb0fceb414"
+ },
+ {
+  "function": "func_80047AF4",
+  "text": "Corrected alternative 43c12330ea9f8b2d9da9 scores 600 vs prior corrected 1000. Early goto on first cap-limit failure restored 4/8 missing instructions; remaining second comparison and conditional store still merge into the later cap body. Volatile compare/store and nesting default under else were identical. Inherited 255 is not semantically correct.\nEarly goto on first limit failure and break on successful first-cap store.\n600 vs corrected baseline 1000; recovered first limit branch but second check/store folded.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796475042.5471501,
+  "score_before": 255,
+  "score_after": 255,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e2873b41a92d00d28bccc4594caad6118323383955417af2a7da5eb0fceb414"
  }
 ]

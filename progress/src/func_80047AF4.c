@@ -1,3 +1,4 @@
+int abs(int);
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -65,10 +66,7 @@ void func_80047AF4(void *arg0) {
             temp_v1 = temp_a0 << 8;
             temp_a2 = temp_v1 - M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x138), s16 *, 0xC);
             temp_a0 = (((var_a1 - temp_a2) + 0x800) & 0xFFF) - 0x800;
-            var_v0 = temp_a0;
-            if (temp_a0 < 0) {
-                var_v0 = -var_v0;
-            }
+            var_v0 = abs(temp_a0);
             temp_v1 = M2C_FIELD(arg0, s16 *, 0x1E4);
             if (var_v0 < temp_v1) {
                 var_a1 = temp_a2;
@@ -112,20 +110,21 @@ void func_80047AF4(void *arg0) {
                 }
                 temp_a0_arm = (u16)((u16) M2C_FIELD(arg0, s16 *, 0x1E4));
                 temp_lo = (s32) (var_s2 * 0xE00) / (s32) (func_800494A0((s32) ((s16) temp_a0_arm + ((u32) (temp_a0_arm << 0x10) >> 0x1F)) >> 1) * 2);
-                if (temp_lo < M2C_FIELD(arg0, s32 *, 0x1DC)) {
-                    if (temp_lo < M2C_FIELD(arg0, s32 *, 0x84)) {
-                        M2C_FIELD(arg0, s32 *, 0x84) = temp_lo;
-                        goto block_50;
+                if ((temp_lo < M2C_FIELD(arg0, s32 *, 0x1DC)) && (temp_lo < M2C_FIELD(arg0, s32 *, 0x84))) {
+                    M2C_FIELD(arg0, s32 *, 0x84) = temp_lo;
+                } else {
+                    M2C_FIELD(arg0, s32 *, 0x84) += M2C_FIELD(arg0, s32 *, 0x1EC);
+                    if (M2C_FIELD(arg0, s32 *, 0x84) > M2C_FIELD(arg0, s32 *, 0x1DC)) {
+                        M2C_FIELD(arg0, s32 *, 0x84) = M2C_FIELD(arg0, s32 *, 0x1DC);
                     }
                 }
-                goto block_43;
-            default:
-block_43:
-                temp_v1 = M2C_FIELD(arg0, s32 *, 0x84) + M2C_FIELD(arg0, s32 *, 0x1EC);
-                M2C_FIELD(arg0, s32 *, 0x84) = temp_v1;
-                var_v1 = M2C_FIELD(arg0, s32 *, 0x1DC);
-                var_v0_3 = (M2C_FIELD(arg0, s32 *, 0x1DC)) < temp_v1;
-goto block_44;
+                break;
+            case 2:
+                M2C_FIELD(arg0, s32 *, 0x84) += M2C_FIELD(arg0, s32 *, 0x210);
+                if (M2C_FIELD(arg0, s32 *, 0x84) > M2C_FIELD(arg0, s32 *, 0x20C)) {
+                    M2C_FIELD(arg0, s32 *, 0x84) = M2C_FIELD(arg0, s32 *, 0x20C);
+                }
+                break;
             case 4:
             case 10:
             case 12:
@@ -142,19 +141,15 @@ goto block_44;
                 }
                 if ((var_s1 < M2C_FIELD(arg0, s32 *, 0x1DC)) && (var_s1 < M2C_FIELD(arg0, s32 *, 0x84))) {
                     M2C_FIELD(arg0, s32 *, 0x84) = var_s1;
-                    goto block_50;
+                    break;
                 }
                 /* fall through */
-            case 2:
-                temp_v0_7 = M2C_FIELD(arg0, s32 *, 0x84) + M2C_FIELD(arg0, s32 *, 0x210);
-                M2C_FIELD(arg0, s32 *, 0x84) = temp_v0_7;
-                var_v1 = M2C_FIELD(arg0, s32 *, 0x20C);
-                var_v0_3 = (M2C_FIELD(arg0, s32 *, 0x20C)) < temp_v0_7;
-                block_44:
-                if (var_v0_3 != 0) {
-                    M2C_FIELD(arg0, s32 *, 0x84) = var_v1;
+            default:
+block_43:
+                M2C_FIELD(arg0, s32 *, 0x84) += M2C_FIELD(arg0, s32 *, 0x1EC);
+                if (M2C_FIELD(arg0, s32 *, 0x84) > M2C_FIELD(arg0, s32 *, 0x1DC)) {
+                    M2C_FIELD(arg0, s32 *, 0x84) = M2C_FIELD(arg0, s32 *, 0x1DC);
                 }
-block_50:
                 break;
             }
         }
