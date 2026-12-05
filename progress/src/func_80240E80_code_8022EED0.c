@@ -20,15 +20,18 @@ void func_80240E80_code_8022EED0(void)
     var_v1 = temp_s0;
     break;
   case 0xC:
-    if (base[-0xE9] == 0 || D_800BC805[base[-0xF5] * 0x134] == 0)
-    {
-      var_v0 = 0xB;
-      if (D_800BC807[D_800BCFA9 * 0x134] == 4)
-        var_v0 = 0xE;
-    }
-    else
-      var_v0 = 0xE;
-    *base = var_v0;
+    do { base = D_800BD09E; } while (0);
+    if (base[-0xE9] == 0) goto fallback;
+    if (D_800BC805[base[-0xF5] * 0x134] != 0) goto write_e;
+fallback:
+    if (D_800BC807[D_800BCFA9 * 0x134] != 4) goto write_b;
+write_e:
+    *base = 0xE;
+    goto done;
+write_b:
+    *base = 0xB;
+done:
+    ;
     var_v1 = temp_s0;
     break;
   case 0xB:
@@ -48,3 +51,4 @@ void func_80240E80_code_8022EED0(void)
     func_80031B14(0);
   }
 }
+
