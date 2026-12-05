@@ -10,7 +10,7 @@ void func_800E3640(u32 lo, u32 hi)
         i = lo + ((n / D_80124FF4) >> 1) * D_80124FF4;
         p = i;
         if (n >= D_80124FFC) {
-            n = lo;
+            do { n = lo; } while (0);
             if (D_80124FF0(lo, i) > 0) j = lo;
             else j = i;
             next = hi - D_80124FF4;
@@ -36,18 +36,17 @@ void func_800E3640(u32 lo, u32 hi)
             while (i < p && D_80124FF0(i, p) <= 0) i += D_80124FF4;
             while (p < j) {
                 if (D_80124FF0(p, j) <= 0) {
-                    j -= D_80124FF4;
+                    do { do { do { do { do { j -= D_80124FF4; } while (0); } while (0); } while (0); } while (0); } while (0);
                 } else {
                     next = i + D_80124FF4;
                     if (i == p) {
-                        p = j;
                         n = j;
+                        p = j;
                         goto exchange;
                     }
                     n = j;
                     goto retreat;
                 }
-                j -= D_80124FF4;
             }
             if (i == p) break;
             n = p;
@@ -80,4 +79,5 @@ exchange:
             hi = j;
         }
     } while (n >= D_80124FF8);
+    lo = j;
 }
