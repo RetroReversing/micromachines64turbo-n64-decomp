@@ -20,7 +20,7 @@ s32 func_80049530(s32);                             /* extern */
 M2C_UNK func_8004AD48(void *);                      /* extern */
 M2C_UNK func_8004AD9C(void *);                      /* extern */
 M2C_UNK func_8004ADC0(void *, M2C_UNK *);           /* extern */
-M2C_UNK func_8006EA48(void *, s32, s32);            /* extern */
+void func_8006EA48(void *, s16, s16);            /* extern */
 extern s16 D_800B26F0;
 extern s16 D_800B26F2;
 extern u8 D_800B26F4[];
@@ -65,22 +65,11 @@ void func_8003BFA0(void *arg0, void *arg1) {
                         M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0xEC), u16 *, 8) = (u16) -(s32) M2C_FIELD(temp_s2, u16 *, 8);
                     }
                     if (M2C_FIELD(arg0, s16 *, 0x11C) == 6) {
-                        temp_v0 = func_80049530((s32) (M2C_FIELD(arg0, s16 *, 0x7C) * 3) >> 1) * 0x4B0;
-                        func_8006EA48(M2C_FIELD(arg0, M2C_UNK **, 0xEC), 0x4B, temp_v0 >> 0x10);
+                        temp_v0 = func_80049530((s32) (M2C_FIELD(arg0, s16 *, 0x7C) * 3) >> 1) * 75; func_8006EA48(M2C_FIELD(arg0, M2C_UNK **, 0xEC), 0x4B, temp_v0 >> 12);
                     }
                     temp_v1 = M2C_FIELD(arg0, s32 *, 0x1F4);
                     if (temp_v1 != M2C_FIELD(arg0, s32 *, 0x1F8)) {
-                        var_a2_2 = temp_v1 * 5;
-                        var_a2 = var_a2_2 * 15;
-                        temp_v0 = var_a2;
-                        if (temp_v0 >= 0) {
-                            temp_v0 = var_a2;
-                        } else {
-                            temp_v0 = var_a2 + 0xFFF;
-                        }
-                        temp_v0 = temp_v0 * 0x10;
-                        temp_v0 >>= 0x10;
-                        func_8006EA48(M2C_FIELD(arg0, M2C_UNK **, 0xEC), temp_v0, temp_v0);
+temp_v0 = temp_v1 * 75 / 4096; func_8006EA48(M2C_FIELD(arg0, M2C_UNK **, 0xEC), temp_v0, temp_v0);
                         M2C_FIELD(arg0, s32 *, 0x1F8) = (s32) M2C_FIELD(arg0, s32 *, 0x1F4);
                     }
                     M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0xEC), s8 *, 0x19) = 1;
