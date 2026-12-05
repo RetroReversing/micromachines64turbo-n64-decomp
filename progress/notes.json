@@ -8239,15 +8239,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:59f2523b7f8829cd98764026648261f9a5145e3e29b6dc81f93625bd920da229"
  },
  {
-  "function": "func_802265F8_code_80222D60",
-  "text": "Draft fixed to compile (revision a24d62abcb4000a72468, score 2438; 206 vs 202 insns). Blocked by the linker: D_802288C0_code_80222D60 is not a known symbol, so the score is capped until that data is named or defined. Remaining differences: frame -0x38 vs target -0x30; D_802288C0 indexed via lui $at + lbu (a u8 table, not pointer+offset); bit test should be `(1 << n) & mask` as sllv/and instead of srav+andi. Next step: name the data at 0x802288C0 as a u8 table and recompile, then fix the frame.",
-  "by": "claude-haiku-5",
-  "created_at": 1795915790.323641,
-  "score_before": 2438,
-  "score_after": 2438,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:99a508a025723a3782bad61f954719a83184eb981bb259a02b3344505c994279"
- },
- {
   "function": "func_80227648_code_80222D60",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted beyond the m2c draft this session; no compile was run after claim. The draft uses raw M2C_FIELD offsets for the display-list pointer (D_800AD1E4 with +8 advance), D_800AD200 at 0x11308, and D_8024C2E8 at stride 0xB80 (+0x870 / +0x87B fields). Best known: 4860 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (try_compiler), 6680 under the function's own profile. Next step: replace the raw offsets with a struct for the display-list state and the per-slot struct (guess_struct on arg6 slots), then compile once to find the first mismatch in the stack layout (sp10/sp20/sp28 arrays).",
   "by": "claude-haiku-4",
@@ -19246,15 +19237,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
  },
  {
-  "function": "func_802265F8_code_80222D60",
-  "text": "Stub candidate (90 of 202 insns, score 11908) is worse than saved best 2438 (revision a24d62abcb4000a72468). Did not finish the control flow: I read target lines 0-130 of 215 only. Confirmed from the asm: frame is -0x30 with $ra at 0x28, $s1 at 0x24, $s0 at 0x20; bit test is sllv/and on D_800BBE0B[0] against the word at D_800BBE0B-0xB; D_800BBE0D gates a branch in the second block; D_802288C0 is indexed as lui $at + addu + lbu (a u8 table). Next step: restore saved best with get_candidate(base=\"saved_best\"), then rebuild the missing tail (target lines 130-215, the 0x8022679C branch and the 0x80226908 join) from get_assembly paging before changing registers. Name D_802288C0_code_80222D60 first or the score stays capped.",
-  "by": "claude-haiku-6",
-  "created_at": 1795941743.023511,
-  "score_before": 2438,
-  "score_after": 2438,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:99a508a025723a3782bad61f954719a83184eb981bb259a02b3344505c994279"
- },
- {
   "function": "func_8023CA24_code_8022EED0",
   "text": "Best 395 (rev b50174a626f6079fe1fb, s16 arg0). Remaining diff: target has `move $s0,$a0` at entry and `move $s2,$s0`; ours emits `move $s2,$a0`. Also the 8-byte struct copies (sp18/sp20) use $v0/$v1 via lwl/lwr through $a1 in target but $t0/$t1 via $t3 in ours. Tried this claim: s16 arg0 variant (395, same), s32 x/temp_s2 chain (2914 then 395). Frame size: target -0x40, the s32 x variants give -0x48, so the extra saved slot is probably wrong. Next step: keep the s16 arg0 form and try declaring arg0 as s32 with only the first use `temp_s2 = arg0` before the first func_80044A90 call so the value must survive the call in $s0.",
   "by": "claude-haiku-7",
@@ -19946,14 +19928,6 @@
   "created_at": 1795943835.309649,
   "score_before": 1100,
   "score_after": 1100
- },
- {
-  "function": "func_802265F8_code_80222D60",
-  "text": "Session haiku-8: compiled a reduced stub (revision 7ccad443451db75b8b95). It fails: D_800BBDFE and D_800BBE00 undeclared in the source. Declare them from get_context/get_function(section=\"declarations\") before comparing. Saved best 2438 is still blocked by the unnamed symbol D_802288C0_code_80222D60 (linker data check). Next step: declare D_800BBDFE/D_800BBE00 and D_802288C0 (as a u8 table), then re-score the full m2c candidate rather than a stub.",
-  "by": "claude-haiku-8",
-  "created_at": 1795943835.939931,
-  "score_before": 2438,
-  "score_after": 2438
  },
  {
   "function": "buildCameraViewDisplayList",
@@ -21555,15 +21529,6 @@
   "score_after": 1100
  },
  {
-  "function": "func_802265F8_code_80222D60",
-  "text": "Fixed compile errors (func_80059360 takes (void*, void*); func_800572EC 7 args; D_802288C0 used by its ROM name, since the code_80222D60 suffix is not a ROM symbol). Tried unsigned/signed casts on the bit test (1 << D_800BBE0B[0]) & mask.\nScore 2085 (89.6%), 203 vs 202 insns. Cast changes had no effect. Remaining diff: target does addiu $v1,1; sllv; lw; and; bnez with no srav/andi, so the '!( ... & ... )' condition is compiled as a comparison against 0 in mine.",
-  "by": "claude-haiku-4",
-  "created_at": 1795947368.794483,
-  "score_before": 2438,
-  "score_after": 2085,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:99a508a025723a3782bad61f954719a83184eb981bb259a02b3344505c994279"
- },
- {
   "function": "func_800477F8",
   "text": "Current inherited C (revision 0995701b523969f727f5) scores 190 (98.6%) on this session's compile. Target 141 insns, ours 141; 8 rows differ, all in the ordering of the first addiu $s2 increments around the first jal func_80047724 (target: addiu $s2 before the call that sets $a1=1; ours: call with $a1=1 first then addiu). Tried this session: only the saved candidate (190), no variant. Next step: restructure the prologue so the first call is made with `temp_s2_2` already incremented, i.e. `temp_s7 = func(arg0, 1); temp_s2_2 = arg0 + 1; sp14 = func(temp_s2_2, 1); temp_s2_2 += 1;`, and check the row order with compile_and_diff.",
   "by": "claude-haiku-1",
@@ -22192,15 +22157,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
  },
  {
-  "function": "func_802265F8_code_80222D60",
-  "text": "No match this session. My trial was a stub (score 17233), so it is not a valid comparison; the saved best 2085 (full body) is still the starting point. Use get_candidate(base=\"saved_best\"). Still open: the target does `addiu $sp,-0x30` with saves at 0x20-0x28, and a `move $s0,$v0` after the first call. Next step: restore the saved best, then fix the frame size (0x30 vs 0x20) by checking for extra locals that stay live across the calls.",
-  "by": "claude-haiku-1",
-  "created_at": 1795948352.0959182,
-  "score_before": 2085,
-  "score_after": 2085,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:99a508a025723a3782bad61f954719a83184eb981bb259a02b3344505c994279"
- },
- {
   "function": "func_8003E01C",
   "text": "Released at saved best 60 (revision 0ce8a1f6c4b459eb252b, restored via get_candidate saved_best). Tried and worse: the arg2*0x14 reorder in the else-branch address; splitting that address into `s32 off`/`s32 base` locals (score 1532, adds a stack slot). try_local_repairs batch: all 60. Remaining diff: target does `mflo; lw $a1,0x98($s0); addu $a0,$a0,$s5` (arg2 add after base load) and keeps arg1 in $s3 via `move $s3,$a1` at row 9. Next step: keep saved-best C and try a single expression with the base load first, without new locals.",
   "by": "claude-haiku-4",
@@ -22637,15 +22593,6 @@
   "score_before": 16887,
   "score_after": 13510,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b0b0d474f5a24e484c49eb11a8ba09971aabbdde2204725697c63435680cd6c5"
- },
- {
-  "function": "func_802265F8_code_80222D60",
-  "text": "Saved best 2085 (revision 36129ef67741af78271c), rechecked. Blocker: the source names the table `D_802288C0_code_80222D60`, which the linker does not know (the assembly shows `?D_802288C0_code_80222D60`), so every compile reports a link diagnostic. Not yet tested: rename the table to the ROM-style name `D_802288C0` (via rename_symbol or the source name) to clear the diagnostic, then re-measure. Second diff after that: the target computes the bit test as `addiu $v1,$zero,1; sllv $v1,$v1,$v0; and` but the candidate emits `srav; andi 1`, so the `!((1 << D_800BBE0B[0]) & *(s32 *)(D_800BBE0B - 0xB))` expression needs rewriting (try `(s32)1 << ...`). Next step: fix the symbol name first, then compare.",
-  "by": "claude-haiku-7",
-  "created_at": 1795949334.029643,
-  "score_before": 2085,
-  "score_after": 2085,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:99a508a025723a3782bad61f954719a83184eb981bb259a02b3344505c994279"
  },
  {
   "function": "func_800753E0",
@@ -29941,15 +29888,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:57c5415fe4b978d2cd8f35723ab015890029782cb1271bba49c712f1526a93b0"
  },
  {
-  "function": "func_802265F8_code_80222D60",
-  "text": "Score 1885 (from 2085) with plain global name `D_802288C0` (the suffixed `D_802288C0_code_80222D60` is NOT a known linker symbol despite appearing in target assembly \u2014 it causes a link diagnostic). Key fix: the table index read at `D_800BBE00[-2]` must be `*(u16 *)` (lhu), not `*(s16 *)` (lh): 2085 -> 1885. Bit-test `(1 << D_800BBE0B[0]) & *(s32 *)(D_800BBE0B - 0xB)` is folded by the compiler into `srav/andi 1`; target has `sllv/and`. Tried u32/1U operands, reversed operands, `& 0xFF` on the shift amount, distinct symbol D_800BBE00 for the word, volatile \u2014 all unchanged. Prototype corrections to matched callee signatures made it worse (2285), so keep the original caller prototypes. Compiler profiles all equal or worse (current best; as0004 same; gcc-2.8.1 2010; -O2 16047). Remaining diffs are mostly register allocation and add-operand order (~31 rows), plus call-setup delay-slot ordering near `func_800572EC`.\n\nImproved 2085 -> 1885 this session. Revision d108b3c056a2d3263705: 1885, 202 target / 203 candidate insns, no link diagnostics. Verified fixes: use plain global D_802288C0 (suffixed D_802288C0_code_80222D60 is not a linker-known symbol); read table index at D_800BBE00[-2] as *(u16 *) (lhu), not *(s16 *) (lh). Failed approaches (all 1885 or worse): corrected callee prototypes (2285), bit-test spelling variants u32/1U/reversed/& 0xFF/volatile/distinct symbol D_800BBE00 (all unchanged), compiler profiles (current 1885, as0004 1885, gcc-2.8.1 2010, -O2 16047, gcc-2.7.2-kmc 3435), try_local_repairs matched_integer_prototype / asm_symbol_access_type / callee_parameter_width (1885/2250/1885). Remaining 31 diff rows: compiler folds `(1<<byte)&word` into srav/andi 1 while target keeps addiu/sllv/and; plus 17 register-allocation diffs, add-operand order, and call-setup delay-slot ordering near func_800572EC.\ncompile_variants with u32/1U/reversed/& 0xFF/volatile operands and a distinct D_800BBE00 symbol; compiler_experiments across 5 profiles; try_local_repairs with 3 families\nall bit-test spellings produced identical output (srav/andi 1); no profile produced sllv/and; best remains 1885",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795995764.34108,
-  "score_before": 2085,
-  "score_after": 1885,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:99a508a025723a3782bad61f954719a83184eb981bb259a02b3344505c994279"
- },
- {
   "function": "func_800E4120",
   "text": "Restored saved_best (score 110, rev ad6e4f7564d27c6d8a10). Only 3 instruction rows differ there: target `lw $v0,0xa8($s2); addu $a0,$v0,$zero; sra $v0,$v0,8`, saved best emits `lw $a0,...; sra $v0,$a0,8` (no copy). Trials: (1) second load into temp_v1 \u2192 1215; (2) direct memory read in if + do-while \u2192 595; (3) `temp = var_a2 - 0x800;` before direct read + do-while \u2192 315 (var-first order correct but loop reloaded: extra `sll $v0,$s1` + `lw $v0`, no copy); (4) temp_v0 for if, direct read in do-while \u2192 315 same output; (5) plain `while` with direct read \u2192 625, 91 insns and copy pattern `lw $v1; move $a0,$v1; sra $v1,$v1,8` appeared but load hoisted BEFORE var sign-extension/addiu (target var first). All worse than 110. `__repair_phase_var_a1` local is needed to keep shared call at .L800E425C. Callee declaration advisory: matched func_800E4350 is void(s32, Func4350Obj*, s16); candidate declares s32(s16, void*, s16) \u2014 jointly changing prototype and all three calls is untested here.",
   "by": "opencode-hy4-flash-free-5",
@@ -30495,15 +30433,6 @@
   "created_at": 1795999327.735779,
   "score_before": 1365,
   "score_after": 1365
- },
- {
-  "function": "func_802265F8_code_80222D60",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nProgress 2026-11-30: best score improved 1885 -> 1855 -> 1515, saved candidate revision 00053673fb05662c550b. Key fix: declare `u32 mask;`, then in the condition write `if ((D_800BBE0B[2] != 0) || !((mask = 1u << D_800BBE0B[0]) & (u32)*(s32 *)(D_800BBE0B - 0xB)))`. The assignment inside the short-circuit makes GCC emit target's `lbu v0,2(a0); bnez; lbu v0,(a0); addiu v1,1; sllv v1,v1,v0; lw v0,-0xb(a0); and v1,v1,v0`. Inline `1 << D_800BBE0B[0]` optimizes to srav/andi (score 1885); hoisting `mask` before the if computes it too early (1855). Remaining 25 diff rows are almost all `addu` operand order (target base-first `addu $v0,$v1,$v0`, ours index-first `addu $v0,$v0,$v1`) plus one `lhu` register swap and relocation renderings of D_802288C0. Tried 5 rewrites of one 0x298A store (index-first expression, pointer arithmetic, pointer/index locals, u32 casts): all 1515 with identical output; do not repeat. Next step: investigate why GCC canonicalizes these pointer-plus-index additions index-first; try changing the global's declaration type (e.g. `extern u8 *D_80096A0C;` instead of `void *`) or introducing a real struct type for the 0x298A/0x2964 arrays, and recompile.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795999329.923022,
-  "score_before": 1885,
-  "score_after": 1515,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:99a508a025723a3782bad61f954719a83184eb981bb259a02b3344505c994279"
  },
  {
   "function": "func_8023E564_code_8022EED0",
@@ -32028,15 +31957,6 @@
   "created_at": 1796009805.7631922,
   "score_before": 255,
   "score_after": 255
- },
- {
-  "function": "func_802265F8_code_80222D60",
-  "text": "Best 630 (revision a940799f4c12810f8cbe). Key verified fix: replace `extern u8 D_802288C0[];` with `#define D_802288C0 ((u8 *)0x802288C0)` so the ROM's resolved literal `lui $at,0x8023; lbu -0x7740($at)` matches (1515 -> 630). Remaining 27 diff rows: 18 regalloc, 6 reordered, 2 operand, 1 extra `addiu $a2,$zero,1`. The consistent structural difference is operand order in address adds: target `addu $v0,$v1,$v0` / `addu $at,$at,$v0` (base first), candidate `addu $v0,$v0,$v1` / `addu $at,$v0,$at` (index first); also target puts `addiu $v0,$zero,2` in the bnez delay slot while candidate puts `addiu $a0,$zero,3`, and target's jal delay slot is `addiu $a0,$zero,3` while candidate has `addiu $a2,$zero,1`. Tried and judged: swapping the `&&` operands of the final condition = 1270 (worse); hoisting `(D_80096B14==2)` into `temp_s0` = 1830 (worse); replacing D_802288C0[i] with `*(u8 *)(0x802288C0 + i)` = 630 with same instruction diff; declaring `extern u8 *D_80096A0C` and dropping casts = 630 with identical instruction diff.\nNumeric-address macro for D_802288C0, condition-operand swaps, explicit pointer addition, typed global pointer.\n1515 -> 630 only from the numeric-address macro; all other attempts returned 630 with an unchanged 27-row diff or worse.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796009812.7883189,
-  "score_before": 1515,
-  "score_after": 630,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:99a508a025723a3782bad61f954719a83184eb981bb259a02b3344505c994279"
  },
  {
   "function": "func_8023E6F0_code_8022EED0",
@@ -35051,15 +34971,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:988eb9c746c5b7461d7cdf60d0ca79e749d817c3d3be8df463a5bbe6758afdc7"
  },
  {
-  "function": "func_802265F8_code_80222D60",
-  "text": "Score 630 (96.8%, 202 target/204 candidate). Key verified prior fix: `#define D_802288C0 ((u8 *)0x802288C0)` instead of extern u8[] (1515->630). Remaining 27 rows: 18 regalloc, 6 reordered, 2 operand, 1 extra `addiu $a2,$zero,1`. All remaining addu diffs are operand order: target puts D_80096A0C base first (`addu $v0,$v1,$v0`, `addu $v1,$v0,$v1`, `addu $v1,$a0,$v0`, `addu $v0,$a0,$v0`), ours puts index first. Tried and REJECTED (identical output): explicit pointer arithmetic `*((u8*)D_80096A0C + idx*0x10 + 0x298A)`; staged `{u8 *b = (u8*)D_80096A0C; b[b[0x86]*0x10+0x298A]=b[0x84];}`. Local-repair families goto_leaf/matched_integer_prototype/goto_paths_written_out/scaled_offset_local all identical 630; asm_symbol_access_type 830; volatile_reload 4010. prove_chain byte_pointer_sum_int_first/member_array_rows/row_subscript/etc found 0 applicable children. Next step: search_learnings entries #5 'int + (pointer + int)' and #6 'member array rows addu order' suggest the operand order comes from GCC's rtl canonicalization (pseudo regno order), not source associativity; try a different global declaration type or a helper macro that creates the base pseudo before the index pseudo, or compiler_experiments with -O2. Saved best a940799f4c12810f8cbe.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796024966.168108,
-  "score_before": 630,
-  "score_after": 630,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:99a508a025723a3782bad61f954719a83184eb981bb259a02b3344505c994279"
- },
- {
   "function": "func_80230EE4_code_8022EED0",
   "text": "Best remains 725 (revision 0a4a3197ef861e581ca4, frame 0xd8, $s0-$s4 only). Diff is essentially all regalloc: target keeps D_80244056 base in $a2, product (arg1*0x72) in $a0, (arg0&FFFF)*2 in $a1, combined pointer in $a3; candidate has base $a3, product $v1, x2 in $a2, combined $a1. Target also hoists `lh $v1,($t0)` BEFORE `addiu $a2,$a2,0x72` (candidate loads after temp_a3 is formed). Frame and instruction multiset otherwise match exactly, so this is a lifetime/declaration-order problem, not missing logic. Tried this session: (1) try_compiler sn-n64-272-0001-as0004 on near-current C -> 848, frame 0xe0, extra $s5, so that profile is worse; (2) full 2D-array rewrite `extern s16 D_80244056[][0x39]` with `&D[y][x]`, `[y+1]`, `[y+2]` and an s16* loop pointer -> 4543 regression (frame 0xe0, $s5, loop `andi $v1,$a0,0xff`, fp loads changed): the original source does NOT use typed 2D indexing; keep the explicit `char*`/`*0x72` byte arithmetic. Guidance already on record: previously exact repair sequences for this function start with asm_symbol_access_type and address_alias_spelling; ~2348 automatic repair trials at 0a4a... produced no match.",
   "by": "opencode-hy4-flash-free-6",
@@ -36829,15 +36740,6 @@
   "score_after": 45
  },
  {
-  "function": "func_802265F8_code_80222D60",
-  "text": "Improved 630 -> 610 (rev 6be37463df59745a4492). Verified: rewriting the four `((u8*)D_80096A0C)[idx] = ...` stores as `*((u8 *)((u32)D_80096A0C + idx)) = ...` flips GCC's addu operand order to base-first and removes 8 mismatch sites. Does NOT work for the D_802288C0 raw-address table macro (GCC canonicalizes the constant to second operand regardless), and declaring `extern u8 D_802288C0_code_80222D60[]` fails the linker data check (unknown symbol) -> score 1515. Move-on budget hit; remaining 23 rows are 14 register, 6 reordered, 2 operand, 1 extra. Remaining big blocks: register swaps in the D_80096A0C/D_802288C0 store region; `lui/lw D_80096A0C` hoisted too late before the final condition; bnez/bne delay slots (target fills with `addiu $v0,zero,2` and `addiu $a0,$a1,4`, ours has `addiu $a0,zero,3` early + nop); final jal delay slot (target `addiu $a0,zero,3`, ours `addiu $a2,zero,1`). No flag/compiler variant helps (current compiler best).",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796033315.062285,
-  "score_before": 630,
-  "score_after": 610,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:99a508a025723a3782bad61f954719a83184eb981bb259a02b3344505c994279"
- },
- {
   "function": "func_80225A84_code_80222D60",
   "text": "Important: the m2c `__base_D_800BBE04 - 0x90` offsets are in s32* units, so byte offset = 4x (0x90 -> target -0x240, 0xAC -> -0x2B0, 0x9E -> -0x278, 0x80 -> -0x200, 0x70 -> -0x1C0, 0x88 -> -0x220). Writing the target byte offsets literally into the s32* expression quadrupled them and scored 5145; saved best ad020c63186269b4f4f6 (4635) has the correct original spellings. Remaining diffs are control flow / call argument registers and two retained-copy instructions (`lbu $v1,1($v1)` vs our `lb`; target's final `move $v0,$s3`), not arithmetic. Changing the +1 reads from s8 to u8 fixes lbu but flips the three comparisons to sltiu (5035).\n\nSaved best ad020c63186269b4f4f6 (4635) is correct; do not change the s32* pointer offsets (they are in 4-byte units - see note). Tried u8 reads at D_800BBE09+1 (fixes lbu but flips slti->sltiu, 5035), explicit (s32) cast (no effect), and literal byte offsets (5145, much worse). Remaining: control-flow/call-argument registers, target-only retained copies (`move $v0,$s3` on the byte<2 return), target `lbu` + signed compares vs s8 `lb` + signed compares.\nu8 inline reads (5035), (s32) cast (no change), byte-unit offsets (5145)\nbest remains 4635; three slti vs sltiu opcodes and retained-copy instructions still differ",
   "by": "opencode-hy4-flash-free-5",
@@ -37164,15 +37066,6 @@
   "created_at": 1796035363.961201,
   "score_before": 75900,
   "score_after": 75900
- },
- {
-  "function": "func_802265F8_code_80222D60",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nProgress 610 -> 600 (rev a643a5d0d9bed0be85c4): rewriting the two remaining `((u8*)D_80096A0C)[temp_v0(+_2) + 0x2964] = ((u8*)D_80096A0C)[temp_v0(+_2)*0x10 + 0x298A]` stores as `*((u8 *)((u32)D_80096A0C + temp_v0(+_2) + 0x2964)) = *((u8 *)((u32)D_80096A0C + temp_v0(+_2)*0x10 + 0x298A))` fixed 2 rows (each patch alone -> 605, both -> 600).\nFAILED / UNCHANGED (do not repeat): applying the same `(u32)` cast reasoning to the four `*0x10` addresses by (a) putting the offset first with the cast on the base, and (b) removing the cast to plain pointer arithmetic \u2014 all produced byte-identical output (score 600, 0 rows changed). Local repairs tried: inline goto_leaf (600 equal), branch_orientation inversions (1730, worse). Handoff from prior agent: flag/compiler variants no gain; named data symbol D_802288C0_code_80222D60 fails linker.\nRemaining 21 diff rows: five `addu` operand-order rows (target base-first, candidate offset-first) at the *0x10 addresses (instruction 59, 110, ~114) and the *0x510+0xB3 final test (~instruction 179), plus D_802288C0 constant-table `addu $at,$at,$vX` rows (constant always canonicalized to second operand), and tail delay-slot scheduling around the final condition (target sets v0=2 in bnez delay slot and a0=3/a2=1 later; candidate sets a0=3 early and recomputes a2=1 at the final jal). Next untested idea: restructure the `&&` final condition into nested `if`s or share the literal 1 between the `1 << D_800BBE00[0xB]` expression and the `func_8022650C(3, D_800BBE00, 1)` call via one local, to get $a2=1 live across the block.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796035379.365694,
-  "score_before": 610,
-  "score_after": 600,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:99a508a025723a3782bad61f954719a83184eb981bb259a02b3344505c994279"
  },
  {
   "function": "func_80047F7C",
@@ -41665,15 +41558,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b4d91f5f7e2a8b57f0a687641f13f9ab3630d3ede36ede9325241d0c3e4e32db"
  },
  {
-  "function": "func_802265F8_code_80222D60",
-  "text": "Confirmed one-argument callee from its own code; dropping bogus arguments D_800BBE00 and 1 fixed the delay slots and exact length (600\u2192180). Remaining 12 register/operand-order and 4 schedule rows. Array-pointer stride syntax was neutral; call scopes neutral or worse.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796414879.892983,
-  "score_before": 600,
-  "score_after": 180,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b4e7f643b5790f0d2f9e03ec2d2e2b98712bb0a47728ee9272e0d98f11f2dac0"
- },
- {
   "function": "func_8005AE60",
   "text": "Improved 135\u2192125 by splitting negation and shift. 25 register-only differences remain (E600 $a3 vs $a1, pointer $a3 vs $a2, upper X $a2 vs $a1, arg1 $a1 until lower mask vs $t2 throughout). Pointer staging and -g unchanged; SN 0004/970404 worse.",
   "by": "api-gpt-6.2-sol-2",
@@ -45830,5 +45714,121 @@
   "score_before": 265,
   "score_after": 265,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
+ },
+ {
+  "function": "func_802265F8_code_80222D60",
+  "text": "Draft fixed to compile (revision a24d62abcb4000a72468, score 2438; 206 vs 202 insns). Blocked by the linker: D_802288C0_code_80222D60 is not a known symbol, so the score is capped until that data is named or defined. Remaining differences: frame -0x38 vs target -0x30; D_802288C0 indexed via lui $at + lbu (a u8 table, not pointer+offset); bit test should be `(1 << n) & mask` as sllv/and instead of srav+andi. Next step: name the data at 0x802288C0 as a u8 table and recompile, then fix the frame.",
+  "by": "claude-haiku-5",
+  "created_at": 1795915790.323641,
+  "score_before": 2438,
+  "score_after": 2438,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:99a508a025723a3782bad61f954719a83184eb981bb259a02b3344505c994279"
+ },
+ {
+  "function": "func_802265F8_code_80222D60",
+  "text": "Stub candidate (90 of 202 insns, score 11908) is worse than saved best 2438 (revision a24d62abcb4000a72468). Did not finish the control flow: I read target lines 0-130 of 215 only. Confirmed from the asm: frame is -0x30 with $ra at 0x28, $s1 at 0x24, $s0 at 0x20; bit test is sllv/and on D_800BBE0B[0] against the word at D_800BBE0B-0xB; D_800BBE0D gates a branch in the second block; D_802288C0 is indexed as lui $at + addu + lbu (a u8 table). Next step: restore saved best with get_candidate(base=\"saved_best\"), then rebuild the missing tail (target lines 130-215, the 0x8022679C branch and the 0x80226908 join) from get_assembly paging before changing registers. Name D_802288C0_code_80222D60 first or the score stays capped.",
+  "by": "claude-haiku-6",
+  "created_at": 1795941743.023511,
+  "score_before": 2438,
+  "score_after": 2438,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:99a508a025723a3782bad61f954719a83184eb981bb259a02b3344505c994279"
+ },
+ {
+  "function": "func_802265F8_code_80222D60",
+  "text": "Session haiku-8: compiled a reduced stub (revision 7ccad443451db75b8b95). It fails: D_800BBDFE and D_800BBE00 undeclared in the source. Declare them from get_context/get_function(section=\"declarations\") before comparing. Saved best 2438 is still blocked by the unnamed symbol D_802288C0_code_80222D60 (linker data check). Next step: declare D_800BBDFE/D_800BBE00 and D_802288C0 (as a u8 table), then re-score the full m2c candidate rather than a stub.",
+  "by": "claude-haiku-8",
+  "created_at": 1795943835.939931,
+  "score_before": 2438,
+  "score_after": 2438
+ },
+ {
+  "function": "func_802265F8_code_80222D60",
+  "text": "Fixed compile errors (func_80059360 takes (void*, void*); func_800572EC 7 args; D_802288C0 used by its ROM name, since the code_80222D60 suffix is not a ROM symbol). Tried unsigned/signed casts on the bit test (1 << D_800BBE0B[0]) & mask.\nScore 2085 (89.6%), 203 vs 202 insns. Cast changes had no effect. Remaining diff: target does addiu $v1,1; sllv; lw; and; bnez with no srav/andi, so the '!( ... & ... )' condition is compiled as a comparison against 0 in mine.",
+  "by": "claude-haiku-4",
+  "created_at": 1795947368.794483,
+  "score_before": 2438,
+  "score_after": 2085,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:99a508a025723a3782bad61f954719a83184eb981bb259a02b3344505c994279"
+ },
+ {
+  "function": "func_802265F8_code_80222D60",
+  "text": "No match this session. My trial was a stub (score 17233), so it is not a valid comparison; the saved best 2085 (full body) is still the starting point. Use get_candidate(base=\"saved_best\"). Still open: the target does `addiu $sp,-0x30` with saves at 0x20-0x28, and a `move $s0,$v0` after the first call. Next step: restore the saved best, then fix the frame size (0x30 vs 0x20) by checking for extra locals that stay live across the calls.",
+  "by": "claude-haiku-1",
+  "created_at": 1795948352.0959182,
+  "score_before": 2085,
+  "score_after": 2085,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:99a508a025723a3782bad61f954719a83184eb981bb259a02b3344505c994279"
+ },
+ {
+  "function": "func_802265F8_code_80222D60",
+  "text": "Saved best 2085 (revision 36129ef67741af78271c), rechecked. Blocker: the source names the table `D_802288C0_code_80222D60`, which the linker does not know (the assembly shows `?D_802288C0_code_80222D60`), so every compile reports a link diagnostic. Not yet tested: rename the table to the ROM-style name `D_802288C0` (via rename_symbol or the source name) to clear the diagnostic, then re-measure. Second diff after that: the target computes the bit test as `addiu $v1,$zero,1; sllv $v1,$v1,$v0; and` but the candidate emits `srav; andi 1`, so the `!((1 << D_800BBE0B[0]) & *(s32 *)(D_800BBE0B - 0xB))` expression needs rewriting (try `(s32)1 << ...`). Next step: fix the symbol name first, then compare.",
+  "by": "claude-haiku-7",
+  "created_at": 1795949334.029643,
+  "score_before": 2085,
+  "score_after": 2085,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:99a508a025723a3782bad61f954719a83184eb981bb259a02b3344505c994279"
+ },
+ {
+  "function": "func_802265F8_code_80222D60",
+  "text": "Score 1885 (from 2085) with plain global name `D_802288C0` (the suffixed `D_802288C0_code_80222D60` is NOT a known linker symbol despite appearing in target assembly \u2014 it causes a link diagnostic). Key fix: the table index read at `D_800BBE00[-2]` must be `*(u16 *)` (lhu), not `*(s16 *)` (lh): 2085 -> 1885. Bit-test `(1 << D_800BBE0B[0]) & *(s32 *)(D_800BBE0B - 0xB)` is folded by the compiler into `srav/andi 1`; target has `sllv/and`. Tried u32/1U operands, reversed operands, `& 0xFF` on the shift amount, distinct symbol D_800BBE00 for the word, volatile \u2014 all unchanged. Prototype corrections to matched callee signatures made it worse (2285), so keep the original caller prototypes. Compiler profiles all equal or worse (current best; as0004 same; gcc-2.8.1 2010; -O2 16047). Remaining diffs are mostly register allocation and add-operand order (~31 rows), plus call-setup delay-slot ordering near `func_800572EC`.\n\nImproved 2085 -> 1885 this session. Revision d108b3c056a2d3263705: 1885, 202 target / 203 candidate insns, no link diagnostics. Verified fixes: use plain global D_802288C0 (suffixed D_802288C0_code_80222D60 is not a linker-known symbol); read table index at D_800BBE00[-2] as *(u16 *) (lhu), not *(s16 *) (lh). Failed approaches (all 1885 or worse): corrected callee prototypes (2285), bit-test spelling variants u32/1U/reversed/& 0xFF/volatile/distinct symbol D_800BBE00 (all unchanged), compiler profiles (current 1885, as0004 1885, gcc-2.8.1 2010, -O2 16047, gcc-2.7.2-kmc 3435), try_local_repairs matched_integer_prototype / asm_symbol_access_type / callee_parameter_width (1885/2250/1885). Remaining 31 diff rows: compiler folds `(1<<byte)&word` into srav/andi 1 while target keeps addiu/sllv/and; plus 17 register-allocation diffs, add-operand order, and call-setup delay-slot ordering near func_800572EC.\ncompile_variants with u32/1U/reversed/& 0xFF/volatile operands and a distinct D_800BBE00 symbol; compiler_experiments across 5 profiles; try_local_repairs with 3 families\nall bit-test spellings produced identical output (srav/andi 1); no profile produced sllv/and; best remains 1885",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795995764.34108,
+  "score_before": 2085,
+  "score_after": 1885,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:99a508a025723a3782bad61f954719a83184eb981bb259a02b3344505c994279"
+ },
+ {
+  "function": "func_802265F8_code_80222D60",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nProgress 2026-11-30: best score improved 1885 -> 1855 -> 1515, saved candidate revision 00053673fb05662c550b. Key fix: declare `u32 mask;`, then in the condition write `if ((D_800BBE0B[2] != 0) || !((mask = 1u << D_800BBE0B[0]) & (u32)*(s32 *)(D_800BBE0B - 0xB)))`. The assignment inside the short-circuit makes GCC emit target's `lbu v0,2(a0); bnez; lbu v0,(a0); addiu v1,1; sllv v1,v1,v0; lw v0,-0xb(a0); and v1,v1,v0`. Inline `1 << D_800BBE0B[0]` optimizes to srav/andi (score 1885); hoisting `mask` before the if computes it too early (1855). Remaining 25 diff rows are almost all `addu` operand order (target base-first `addu $v0,$v1,$v0`, ours index-first `addu $v0,$v0,$v1`) plus one `lhu` register swap and relocation renderings of D_802288C0. Tried 5 rewrites of one 0x298A store (index-first expression, pointer arithmetic, pointer/index locals, u32 casts): all 1515 with identical output; do not repeat. Next step: investigate why GCC canonicalizes these pointer-plus-index additions index-first; try changing the global's declaration type (e.g. `extern u8 *D_80096A0C;` instead of `void *`) or introducing a real struct type for the 0x298A/0x2964 arrays, and recompile.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795999329.923022,
+  "score_before": 1885,
+  "score_after": 1515,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:99a508a025723a3782bad61f954719a83184eb981bb259a02b3344505c994279"
+ },
+ {
+  "function": "func_802265F8_code_80222D60",
+  "text": "Best 630 (revision a940799f4c12810f8cbe). Key verified fix: replace `extern u8 D_802288C0[];` with `#define D_802288C0 ((u8 *)0x802288C0)` so the ROM's resolved literal `lui $at,0x8023; lbu -0x7740($at)` matches (1515 -> 630). Remaining 27 diff rows: 18 regalloc, 6 reordered, 2 operand, 1 extra `addiu $a2,$zero,1`. The consistent structural difference is operand order in address adds: target `addu $v0,$v1,$v0` / `addu $at,$at,$v0` (base first), candidate `addu $v0,$v0,$v1` / `addu $at,$v0,$at` (index first); also target puts `addiu $v0,$zero,2` in the bnez delay slot while candidate puts `addiu $a0,$zero,3`, and target's jal delay slot is `addiu $a0,$zero,3` while candidate has `addiu $a2,$zero,1`. Tried and judged: swapping the `&&` operands of the final condition = 1270 (worse); hoisting `(D_80096B14==2)` into `temp_s0` = 1830 (worse); replacing D_802288C0[i] with `*(u8 *)(0x802288C0 + i)` = 630 with same instruction diff; declaring `extern u8 *D_80096A0C` and dropping casts = 630 with identical instruction diff.\nNumeric-address macro for D_802288C0, condition-operand swaps, explicit pointer addition, typed global pointer.\n1515 -> 630 only from the numeric-address macro; all other attempts returned 630 with an unchanged 27-row diff or worse.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796009812.7883189,
+  "score_before": 1515,
+  "score_after": 630,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:99a508a025723a3782bad61f954719a83184eb981bb259a02b3344505c994279"
+ },
+ {
+  "function": "func_802265F8_code_80222D60",
+  "text": "Score 630 (96.8%, 202 target/204 candidate). Key verified prior fix: `#define D_802288C0 ((u8 *)0x802288C0)` instead of extern u8[] (1515->630). Remaining 27 rows: 18 regalloc, 6 reordered, 2 operand, 1 extra `addiu $a2,$zero,1`. All remaining addu diffs are operand order: target puts D_80096A0C base first (`addu $v0,$v1,$v0`, `addu $v1,$v0,$v1`, `addu $v1,$a0,$v0`, `addu $v0,$a0,$v0`), ours puts index first. Tried and REJECTED (identical output): explicit pointer arithmetic `*((u8*)D_80096A0C + idx*0x10 + 0x298A)`; staged `{u8 *b = (u8*)D_80096A0C; b[b[0x86]*0x10+0x298A]=b[0x84];}`. Local-repair families goto_leaf/matched_integer_prototype/goto_paths_written_out/scaled_offset_local all identical 630; asm_symbol_access_type 830; volatile_reload 4010. prove_chain byte_pointer_sum_int_first/member_array_rows/row_subscript/etc found 0 applicable children. Next step: search_learnings entries #5 'int + (pointer + int)' and #6 'member array rows addu order' suggest the operand order comes from GCC's rtl canonicalization (pseudo regno order), not source associativity; try a different global declaration type or a helper macro that creates the base pseudo before the index pseudo, or compiler_experiments with -O2. Saved best a940799f4c12810f8cbe.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796024966.168108,
+  "score_before": 630,
+  "score_after": 630,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:99a508a025723a3782bad61f954719a83184eb981bb259a02b3344505c994279"
+ },
+ {
+  "function": "func_802265F8_code_80222D60",
+  "text": "Improved 630 -> 610 (rev 6be37463df59745a4492). Verified: rewriting the four `((u8*)D_80096A0C)[idx] = ...` stores as `*((u8 *)((u32)D_80096A0C + idx)) = ...` flips GCC's addu operand order to base-first and removes 8 mismatch sites. Does NOT work for the D_802288C0 raw-address table macro (GCC canonicalizes the constant to second operand regardless), and declaring `extern u8 D_802288C0_code_80222D60[]` fails the linker data check (unknown symbol) -> score 1515. Move-on budget hit; remaining 23 rows are 14 register, 6 reordered, 2 operand, 1 extra. Remaining big blocks: register swaps in the D_80096A0C/D_802288C0 store region; `lui/lw D_80096A0C` hoisted too late before the final condition; bnez/bne delay slots (target fills with `addiu $v0,zero,2` and `addiu $a0,$a1,4`, ours has `addiu $a0,zero,3` early + nop); final jal delay slot (target `addiu $a0,zero,3`, ours `addiu $a2,zero,1`). No flag/compiler variant helps (current compiler best).",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796033315.062285,
+  "score_before": 630,
+  "score_after": 610,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:99a508a025723a3782bad61f954719a83184eb981bb259a02b3344505c994279"
+ },
+ {
+  "function": "func_802265F8_code_80222D60",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nProgress 610 -> 600 (rev a643a5d0d9bed0be85c4): rewriting the two remaining `((u8*)D_80096A0C)[temp_v0(+_2) + 0x2964] = ((u8*)D_80096A0C)[temp_v0(+_2)*0x10 + 0x298A]` stores as `*((u8 *)((u32)D_80096A0C + temp_v0(+_2) + 0x2964)) = *((u8 *)((u32)D_80096A0C + temp_v0(+_2)*0x10 + 0x298A))` fixed 2 rows (each patch alone -> 605, both -> 600).\nFAILED / UNCHANGED (do not repeat): applying the same `(u32)` cast reasoning to the four `*0x10` addresses by (a) putting the offset first with the cast on the base, and (b) removing the cast to plain pointer arithmetic \u2014 all produced byte-identical output (score 600, 0 rows changed). Local repairs tried: inline goto_leaf (600 equal), branch_orientation inversions (1730, worse). Handoff from prior agent: flag/compiler variants no gain; named data symbol D_802288C0_code_80222D60 fails linker.\nRemaining 21 diff rows: five `addu` operand-order rows (target base-first, candidate offset-first) at the *0x10 addresses (instruction 59, 110, ~114) and the *0x510+0xB3 final test (~instruction 179), plus D_802288C0 constant-table `addu $at,$at,$vX` rows (constant always canonicalized to second operand), and tail delay-slot scheduling around the final condition (target sets v0=2 in bnez delay slot and a0=3/a2=1 later; candidate sets a0=3 early and recomputes a2=1 at the final jal). Next untested idea: restructure the `&&` final condition into nested `if`s or share the literal 1 between the `1 << D_800BBE00[0xB]` expression and the `func_8022650C(3, D_800BBE00, 1)` call via one local, to get $a2=1 live across the block.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796035379.365694,
+  "score_before": 610,
+  "score_after": 600,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:99a508a025723a3782bad61f954719a83184eb981bb259a02b3344505c994279"
+ },
+ {
+  "function": "func_802265F8_code_80222D60",
+  "text": "Confirmed one-argument callee from its own code; dropping bogus arguments D_800BBE00 and 1 fixed the delay slots and exact length (600\u2192180). Remaining 12 register/operand-order and 4 schedule rows. Array-pointer stride syntax was neutral; call scopes neutral or worse.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796414879.892983,
+  "score_before": 600,
+  "score_after": 180,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b4e7f643b5790f0d2f9e03ec2d2e2b98712bb0a47728ee9272e0d98f11f2dac0"
  }
 ]
