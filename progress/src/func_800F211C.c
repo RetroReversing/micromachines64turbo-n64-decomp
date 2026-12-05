@@ -101,7 +101,9 @@ block_6:
             p80096A0C = D_80096A0C;
             var_a0 = p80096A0C + var_s0;
 compare_first:
-            if (*(u8 *)((s8 *)var_a0 + 0x296C) == *(u8 *)((s8 *)p80096A0C + var_s0 / 2 + 0x2974)) {
+            p80096A0C += var_s0 / 2;
+            var_a0 = (void *)(unsigned)*(u8 *)((u8 *)var_a0 + 0x296C);
+            if ((unsigned)var_a0 == *(u8 *)((u8 *)p80096A0C + 0x2974)) {
                 func_800577C0((var_s0 << 5) + 0x2A8 + D_80108220, 0xFF, 0xFF, 0, 0, 0x1000);
             } else {
                 func_800577C0((var_s0 << 5) + 0x2A8 + D_80108220, 0, 0xFF, 0, 0, 0x1000);
