@@ -1,5 +1,5 @@
 s32 func_8004C9D8();
-s32 func_8004D03C(s32 *, s16, s16, s32, f32, f32, s32, s32, s32, u8 *);
+s32 func_8004D03C(s32 *, s16, s16, f32, f32, f32, s32, s32, s32, u8 *);
 s8 func_8004DB9C();
 s16 func_800E6280();
 extern s32 D_800CDC28;

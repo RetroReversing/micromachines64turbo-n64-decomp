@@ -1,7 +1,7 @@
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
-#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_FIELD(expr, type_ptr, offset) (((struct { char pad[(offset)]; __typeof__(*(type_ptr)0) value; } *)(expr))->value)
 #define M2C_BITWISE(type, expr) ((type)(expr))
 #define M2C_ERROR(desc) (0)
 #define M2C_CARRY 0
@@ -65,8 +65,8 @@ extern u8 D_800AF8A4;
 extern u8 D_800AF8A5;
 extern s8 D_800AF8A6;
 extern s32 D_800AF8A8;
-extern M2C_UNK D_800B00B0;
-extern M2C_UNK D_800B0218;
+extern u8 D_800B00B0;
+extern u8 D_800B0218;
 
 s32 func_80032020(u8 arg0) {
     u8 sp28;

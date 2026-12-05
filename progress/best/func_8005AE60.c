@@ -141,14 +141,14 @@ void func_8005AE60(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   do
   {
     *((s32 *) (((char *) temp_a3_2) + 4)) = (s32) (((((arg0 * 4) & (((s32) (~temp_a0)) >> 0x1F)) & 0xFFF) << 0xC) | (((arg1 * 4) & (((s32) (~((s16) (arg1 * 4)))) >> 0x1F)) & 0xFFF));
-    temp_v1_19 = *__base_D_800AD1E4;
-    *__base_D_800AD1E4 = temp_v1_19 + 8;
+    temp_v1_19 = (*__base_D_800AD1E4 += 8) - 8;
     *((s32 *) (((char *) temp_v1_19) + 0)) = 0xB4000000;
     if (temp_a0 < 0)
     {
       temp_v0_6 = temp_a0 * 8;
       var_a0 = (-(temp_v0_6 < 1)) & temp_v0_6;
-      var_a0 = (-var_a0) << 0x10;
+      var_a0 = -var_a0;
+      var_a0 <<= 0x10;
     }
     else
     {

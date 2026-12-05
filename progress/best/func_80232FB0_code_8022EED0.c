@@ -31,7 +31,7 @@ void func_80232FB0_code_8022EED0(void) {
     s16 temp_a0;
     s16 temp_a2;
     s16 temp_v0_3;
-    u16 temp_v1_18;
+    s32 temp_v1_18;
     u16 temp_v1_19_1;
     u16 temp_v1_19_1_1;
     s16 temp_v1_20;

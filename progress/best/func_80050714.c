@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_800494A0(s32);
 s32 func_80049530(s32);
-s32 func_800509BC(s32);
+void func_800509BC(void);
 extern u8 D_80095D08[];
 extern s16 D_800B8420;
 extern s32 D_800B8430;
@@ -48,17 +48,18 @@ void func_80050714(void) {
     temp_a2 = (*(s32 *)((s8 *)&D_800B84F0 + 0)) - (*(s32 *)((s8 *)&D_800B8430 + 0));
     (void)&temp_a1;
     temp_a1 = (*(s32 *)((s8 *)&D_800B84F0 + 4)) - (*(s32 *)((s8 *)&D_800B8430 + 4));
-    temp_a0 = (((s32) (temp_s0 * temp_a2) >> 8) + (*(s32 *)((s8 *)&D_800B8430 + 0))) - ((s32) ((((s32) (var_v0_raw << 0xC) >> 0x10)) * temp_a1) >> 8);
+    temp_a0 = (((s32) (temp_a2 * temp_s0) >> 8) + (*(s32 *)((s8 *)&D_800B8430 + 0))) - ((s32) ((((s32) (var_v0_raw << 0xC) >> 0x10)) * temp_a1) >> 8);
     (*(s32 *)((s8 *)&D_800B84F0 + 0)) = temp_a0;
     (*(s32 *)((s8 *)&D_800B84F0 + 4)) = (s32) (((s32) ((((s32) (var_v0_raw << 0xC) >> 0x10)) * temp_a2) >> 8) + (*(s32 *)((s8 *)&D_800B8430 + 4)) + ((s32) (temp_s0 * temp_a1) >> 8));
     (*(s32 *)((s8 *)&D_800B84F0 + (-8))) = (s32) (*(s32 *)((s8 *)&D_800B8430 + 0));
     (*(s32 *)((s8 *)&D_800B84F0 + (-4))) = (s32) (*(s32 *)((s8 *)&D_800B8430 + 4));
-    func_800509BC(temp_a0);
+    func_800509BC();
     if (D_800B8520 != 0) {
-        var_a0 = D_800B8528 ^ 0xF800;
+        var_a0_2 = D_800B8528 ^ 0xF800;
     } else {
-        var_a0 = D_800B8528;
+        var_a0_2 = D_800B8528;
     }
+    var_a0 = (s16)var_a0_2;
     (*(u16 *)((s8 *)&D_800B84C8 + 0)) = (u16) ((s32) (D_800B8526 * func_80049530(var_a0)) >> 0xC);
     (*(s16 *)((s8 *)&D_800B84C8 + 2)) = (s16) ((s32) (D_800B8526 * func_800494A0(var_a0)) >> 0xC);
     temp_s0_2 = (s32) (D_800B8420 * *(s16 *)(D_80095D08 + (D_800B84E2 * 2))) >> 8;
@@ -66,12 +67,13 @@ void func_80050714(void) {
     var_a0_2 = ((s16) __repair_phase_temp_v1);
     __repair_phase_temp_v1 = var_a0_2;
     if (((s16) __repair_phase_temp_v1) != 0x400) {
-        if (!(D_800B8528 & 0x400)) {
-            var_a0_2 &= 0x3FF;
-        } else {
-            var_a0_2 = -((s16) __repair_phase_temp_v1) & 0x3FF;
-        }
+        if (!(D_800B8528 & 0x400)) goto phase_positive;
+        { s32 neg = -((s16) __repair_phase_temp_v1); var_a0_2 = neg & 0x3FF; }
+        goto phase_ready;
+phase_positive:
+        var_a0_2 &= 0x3FF;
     }
+phase_ready:
     if (D_800B8548 != 0) {
       s16 var_v0_1;
         var_v0_1 = func_800494A0((s16) var_a0_2);

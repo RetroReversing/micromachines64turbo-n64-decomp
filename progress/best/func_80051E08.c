@@ -92,13 +92,13 @@ void func_80051E08(void *arg0)
               D_800B8536 = 1;
               D_800B84A0 = 1;
             }
-            D_800B8428 = (s16) (((s32) (D_800B8428 * (*((s32 *) (((s8 *) D_800B8514) + 0xC))))) >> 0xC);
+            { s32 v = D_800B8428; v *= *(s32 *)((s8 *)D_800B8514 + 0xC); D_800B8428 = v >> 12; }
             temp_a1_2 = inline_fn((s32) D_800B8498) - (((u16) (*((s16 *) (((s8 *) D_800B8514) + 4)))) * 8);
             *((s16 *) (((s8 *) (&D_800B8400)) + 0)) = temp_a1_2;
             *((s16 *) (((s8 *) (&D_800B8400)) + 2)) = (s16) (inline_fn((s32) D_800B849C) - (((u16) (*((s16 *) (((s8 *) D_800B8514) + 6)))) * 8));
             if (D_800B84A0 != 0)
             {
-              *((s16 *) (((s8 *) (&D_800B8400)) + 0)) = (s16) (((s32) (temp_a1_2 * 0x1064)) / 4096);
+              *((s16 *) (((s8 *) (&D_800B8400)) + 0)) = (s16) (((s32) ((s16)temp_a1_2 * 0x1064)) / 4096);
               __base_D_800B8402 = &D_800B8402;
               *__base_D_800B8402 = (s16) (((s32) ((*__base_D_800B8402) * 0x1064)) / 4096);
             }
@@ -123,6 +123,7 @@ void func_80051E08(void *arg0)
     }
     while (var_s0 != NULL);
   }
+#define temp_s4_2 temp_s4
   temp_v0 = D_800BD414;
   if (temp_v0 != NULL)
   {
@@ -137,14 +138,15 @@ void func_80051E08(void *arg0)
         temp_a0 = (*((s16 *) (((s8 *) temp_v0) + 2))) << 8;
         temp_a0_2 = D_800B849C - temp_a0;
         D_800B849C = temp_a0_2;
-        if ((((__repair_phase_temp_s3 > 0xFFFF6A00) && (__repair_phase_temp_s3 < 0x9600)) && (temp_a0_2 > 0xFFFF6A00)) && ((temp_a1_2 = temp_a0_2 < 0x9600) != 0))
+        if (__repair_phase_temp_s3 <= -0x9600) goto restore;
+        if (!(__repair_phase_temp_s3 < 0x9600 && temp_a0_2 > -0x9600)) goto restore;
+        if (!(temp_a1_2 = temp_a0_2 < 0x9600)) goto restore;
+        func_8004EB70(0, &D_800B8478, &D_800B8458);
+        if (D_800B84A0 != 0)
         {
-          func_8004EB70(0, &D_800B8478, &D_800B8458);
-          if (D_800B84A0 != 0)
-          {
-            D_800B8550 = (s16) (((s32) (D_800B8420 * D_800B8424)) >> 0xC);
-          }
+          D_800B8550 = (s16) (((s32) (D_800B8420 * D_800B8424)) >> 0xC);
         }
+      restore:
         D_800B8498 += temp_s4_2;
         D_800B849C += temp_a0;
       }

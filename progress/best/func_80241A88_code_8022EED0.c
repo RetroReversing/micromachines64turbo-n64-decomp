@@ -1,10 +1,11 @@
 void func_800578C4(void *, s16, s16);
-void func_800EA908(s16);
+s32 *func_800EA908(s16);
+#define TEXT(id) func_800EA908(id)
 void func_802247E0(char *, int);
 void func_8022489C_code_80222D60(void *, s16, s16);
 s32 func_802252A8_code_80222D60(s32);
 void func_8023E0A0_code_8022EED0(s32);
-s16 func_80057108(u8);
+s32 func_80057108(u8);
 s32 func_80057B60(s32 *, u8 *, s32);
 s32 func_800EABB0(s16, s16, s16, s16);
 s32 func_800EAD20(s32 *, s32, s16, s16);
@@ -17,8 +18,9 @@ extern s32 D_800BBE10;
 extern u8 D_800BBE30;
 extern s32 D_800BBE4F;
 extern s32 D_800BC1F0;
-extern s32 D_800BC210;
-extern s32 D_800BC226;
+typedef struct { u8 pad[0x16]; u16 y; u8 tail[0x20]; } ScoreboardRow;
+extern ScoreboardRow D_800BC210[8];
+#define D_800BC226 (D_800BC210[0].y)
 extern s32 D_800BC3D0;
 extern s32 D_800BC3F0;
 extern s8 D_800BC508;
@@ -58,19 +60,19 @@ extern s32 D_80247E2C;
 
 void func_80241A88_code_8022EED0(void) {
     s32 unset_v0;
-    s32 sp20;
+    s32 sp20[38];
     s32 *var_a0_2;
     s32 *var_a0_5;
-    f32 temp_f20;
+    f64 temp_f20;
     s16 temp_a3;
     s16 temp_s0;
     s16 temp_s1;
     s16 temp_s3;
     s16 var_a0;
     s16 var_a0_3;
-    s16 var_s1;
-    s16 var_s2;
-    s16 var_s5;
+    s32 var_s1;
+    s32 var_s2;
+    s32 var_s5;
     s32 temp_a2;
     s32 var_a2;
     s32 var_s2_2;
@@ -87,7 +89,7 @@ void func_80241A88_code_8022EED0(void) {
     s8 var_s3_2;
     u32 var_v1;
     u8 *var_a1;
-    u8 var_s6;
+    s32 var_s6;
     void *temp_s0_3;
 
     var_s1 = 0;
@@ -124,20 +126,17 @@ block_14:
             }
             goto block_14;
         }
-        func_800578C4(&D_800BBE10, 0, (s16)(var_a2 >> 0x10));
+        func_800578C4(&D_800BBE10, 0, var_s2);
         temp_s0 = var_s2 * -1;
         func_800578C4(&D_800BC3D0, temp_s0, 6);
         func_800578C4(&D_800BC1F0, temp_s0, 0);
         func_8022489C_code_80222D60(&D_800BC3F0, temp_s0, 0);
         func_8022489C_code_80222D60(&D_800BC508, temp_s0, 0);
         var_s3 = 0;
-        var_v0 = 0;
         do {
-            func_8022489C_code_80222D60(((var_v0 >> 0x18) * 0x38) + &D_800BC210, (s16)(var_s2 * -1), 0);
-            temp_v0 = var_s3 + 1;
-            var_s3 = temp_v0;
-            var_v0 = var_s3 << 0x18;
-        } while (temp_v0 < 8);
+            func_8022489C_code_80222D60(var_s3 * 0x38 + (s8 *)&D_800BC210, (s16)-var_s2, 0);
+            ++var_s3;
+        } while (var_s3 < 8);
         func_800578C4(&D_800BBE30, var_s1, 0);
         func_8022489C_code_80222D60(&D_800BC540, var_s1, 0);
         func_8022489C_code_80222D60(&D_800BC578, var_s1, 0);
@@ -157,18 +156,18 @@ block_14:
 block_22:
         func_80225034_code_80222D60((s8 *)&D_800BC508, var_s2_2 & 0xFF, 0x1000);
         if (D_800BCFB5 != 0) {
-            func_800EA908(0x8C);
-            func_80057B60(unset_v0, (u8 *)&D_800BCFB5 - 0xDC5, 0);
+            func_80057B60(TEXT(0x8C), (u8 *)&D_800BCFB5 - 0xDC5, 0);
             var_s3_2 = 0;
             do {
-                func_800EAD20(&D_80247E24, 0xFFFF, (s16)(*(u16 *)&D_800BC1F0 + *(u16 *)((s8 *)&D_800BC1F0 + 0x12) + 0xA0), (s16)(*(&D_800BC226 + (var_s3_2 * 0x38)) + 0x79));
-                if (var_s3_2 < *(s32 *)((s8 *)D_80096A0C + 0x84)) {
+                func_800EAD20(&D_80247E24, 0xFFFF, (s16)(*(u16 *)&D_800BC1F0 + *(u16 *)((s8 *)&D_800BC1F0 + 0x12) + 0xA0), (s16)(D_800BC210[var_s3_2].y + 0x79));
+                if (var_s3_2 < *(u8 *)((s8 *)D_80096A0C + 0x84)) {
                     var_s2_3 = 0;
                     if (*(u8 *)((s8 *)&D_800BC1F0 + 0xEAE) == 0xA) {
                         var_s2_3 = var_s3_2 == *(u8 *)((s8 *)&D_800BC1F0 + 0xDBB);
                     }
+                    var_v0 = (-((func_802252A8_code_80222D60(var_s3_2) & 0xFF) == 0) & 0xFF) | 0x7F;
                     temp_s0_2 = (var_s3_2 * 0x38) + (s8 *)&D_800BC210;
-                    func_802247E0((char *)temp_s0_2, (-((func_802252A8_code_80222D60((s32)var_s3_2) & 0xFF) == 0) & 0xFF) | 0x7F);
+                    func_802247E0((char *)temp_s0_2, var_v0);
                     func_80225034_code_80222D60(temp_s0_2, var_s2_3 & 0xFF, 0x1000);
                     func_80224D84_code_80222D60((s32 *)((var_s3_2 * 0x510) + (s8 *)D_80096A0C + 0xA9), temp_s0_2, 0);
                 }
@@ -189,19 +188,19 @@ block_22:
             func_80227A24_code_80222D60(temp_s3, temp_s1, 0, temp_f20, temp_f20, temp_f20, *(u8 *)((s8 *)temp_s0_3 + 0xA), 0);
             func_80227A24_code_80222D60(temp_s3, temp_s1, 0, temp_f20, temp_f20, temp_f20, 0xB, *(u8 *)((s8 *)temp_s0_3 + 0xA));
             func_800EABB0(0, 0, 0x140, 0xF0);
-            func_800EA908(0xBF);
-            func_800EA908(0xC0);
-            func_800EA908(0xC1);
-            sprintf((char *)((s8 *)&D_800BCFB6 + 1), (char *)&D_8022EA70, unset_v0, *(u16 *)((s8 *)temp_s0_3 + 0x36C), unset_v0, *(u16 *)((s8 *)temp_s0_3 + 0x368), unset_v0, *(u16 *)((s8 *)temp_s0_3 + 0x36A));
+            {
+                s32 *textBF = TEXT(0xBF);
+                s32 *textC0 = TEXT(0xC0);
+                s32 *textC1 = TEXT(0xC1);
+                sprintf((char *)((s8 *)&D_800BCFB6 + 1), (char *)&D_8022EA70, textBF, *(u16 *)((s8 *)temp_s0_3 + 0x36C), textC0, *(u16 *)((s8 *)temp_s0_3 + 0x368), textC1, *(u16 *)((s8 *)temp_s0_3 + 0x36A));
+            }
             func_80057B60((s32 *)((s8 *)&D_800BCFB6 + 1), (u8 *)&D_800BCFB6 - 0xBE6, 0xFFFF);
             func_802247E0((char *)((s8 *)&D_800BCFB6 - 0xBC6), func_80057108(*(u8 *)((s8 *)&D_800BCFB6 - 8)) & 0xFF);
             func_80225034_code_80222D60((s8 *)((s8 *)&D_800BCFB6 - 0xBC6), *(u8 *)((s8 *)&D_800BCFB6 + 0xE8) == 0xF, 0x1000);
-            func_800EA908(0xA4);
-            func_80224D84_code_80222D60(unset_v0, (s8 *)((s8 *)&D_800BCFB6 - 0xBC6), 0xFFFF);
+            func_80224D84_code_80222D60(TEXT(0xA4), (s8 *)&D_800BCFB6 - 0xBC6, 0xFFFF);
             var_a0 = 0xDE;
         }
-        func_800EA908(var_a0);
-        func_80224D84_code_80222D60(unset_v0, &D_800BC508, 0xFFFF);
+        func_80224D84_code_80222D60(TEXT(var_a0), &D_800BC508, 0xFFFF);
         switch (var_s6) {
         case 41:
             var_a0_2 = &D_8022EA80;
@@ -220,8 +219,7 @@ block_77:
         case 37:
             var_a0_3 = 0xF8;
 block_75:
-            func_800EA908(var_a0_3);
-            var_a0_2 = unset_v0;
+            var_a0_2 = TEXT(var_a0_3);
             goto block_76;
         case 39:
             var_a0_3 = 0xF9;

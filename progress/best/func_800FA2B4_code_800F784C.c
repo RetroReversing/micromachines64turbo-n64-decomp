@@ -1,7 +1,6 @@
 typedef s32 M2C_UNK;
 typedef struct { u8 raw[8]; } Blk8;
 typedef union { Blk8 blk; s16 h[4]; } Pair8;
-
 s32 func_800570B8();
 s32 func_80057108();
 M2C_UNK func_800572EC(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
@@ -22,13 +21,11 @@ extern void *D_80096A0C;
 extern Blk8 D_800CE270;
 extern M2C_UNK D_800CE454;
 extern f64 D_800CE460;
-extern M2C_UNK D_801081EC;
+extern M2C_UNK D_801081EC[];
 extern s32 D_80108204;
 extern void *D_80108220;
-
-void func_800FA2B4_code_800F784C(s32 arg0, s32 arg1, f32 unused_parameter, s32 arg2) {
-int __repair_literal;
-
+void func_800FA2B4_code_800F784C(s32 arg0, s16 arg1, s16 arg2) {
+    int __repair_literal;
     Pair8 p;
     s32 sp28[10];
     Blk8 sp3C;
@@ -40,9 +37,8 @@ int __repair_literal;
     u8 temp_v1;
     s8 temp_v1_2;
     s32 var_a0;
-
     p.blk = D_800CE270;
-    func_80057108(*(u8 *)(D_80108220 + 0xFCC), &D_800CE270);
+    func_80057108(*(u8 *)(D_80108220 + 0xFCC));
     if (*(u8 *)(D_80108220 + 0xFF3) != 0) {
         *(s16 *)(D_80108220 + 0xBE) = (s16) (s32) ((f64) *(s16 *)(D_80108220 + 0xBE) + D_800CE460);
         p.h[0] = 0x3C;
@@ -52,7 +48,7 @@ int __repair_literal;
         sp28[7] = (s32) p.h[0];
         sp28[8] = (s32) temp_v0;
         sp28[9] = 0;
-        sp3C = *(Blk8 *)(D_80108220 + 0xBC);
+        *(Blk8 *)&sp28[5] = *(Blk8 *)(D_80108220 + 0xBC);
         var_v0 = 0x1333;
         if (D_80108204 == 2) {
             var_v0 = 0xC00;
@@ -60,7 +56,7 @@ int __repair_literal;
         sp28[1] = var_v0;
         sp28[2] = var_v0;
         sp28[3] = var_v0;
-        sp28[0] = *((M2C_UNK *)((s8 *)&D_801081EC + D_80108204));
+        sp28[0] = D_801081EC[D_80108204];
         func_800EFB58(sp28, 0, 0);
     } else {
         if (!(func_800570B8(*(u8 *)(D_80108220 + 0xFCD)) & 0xFF)) {
@@ -104,10 +100,10 @@ int __repair_literal;
         func_80057B60(func_800EA908(0x69), D_80108220 + 0x56C, 0);
     }
     if ((*(u8 *)(D_80108220 + 0xFF5) == 9) && (func_800684A0() & 0x9000) && !(func_800570B8(*(u8 *)(D_80108220 + 0xFCC)) & 0xFF)) {
-        temp_v1_2 = *(s8 *)(D_80096A0C + 0x70);
-__repair_literal = 0;
-
-        if (((s32) temp_v1_2 < 3) && ((s32) temp_v1_2 >= __repair_literal)) {
+        switch ((s32)*(u8 *)(D_80096A0C + 0x70)) {
+        case 0:
+        case 1:
+        case 2:
             if (*(u8 *)(D_80096A0C + 0x2950) == 5) {
                 var_a0_2 = 0xA;
             } else {
@@ -115,7 +111,8 @@ __repair_literal = 0;
                 func_800E6C9C(5, 3);
                 var_a0_2 = 6;
             }
-        } else {
+            break;
+        default:
             *(s8 *)(D_80108220 + 0xFC4) = 0;
             func_800E6C9C(5, 3);
             var_a0_2 = 0xB;

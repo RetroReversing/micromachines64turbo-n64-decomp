@@ -43,9 +43,10 @@ __repair_temp_a3_arm = temp_a3;
                             if (*(s16 *)(D_802082E6 + temp_v1) == *(s16 *)(D_802082E6 + temp_a0)) {
                                 if (*(s16 *)(D_802082EA + temp_a0) > *(s16 *)(D_802082EA + temp_v1)) {
                                     temp_v1 = var_t1 & 0xFF;
-                                    var_t2 = 1;
+                                    temp_a0 = *(D_800BD390 + temp_v1);
                                     *(D_800BD390 + temp_v1) = *(D_800BD391 + temp_v1);
-                                    *(D_800BD391 + temp_v1) = *(D_800BD390 + temp_v1);
+                                    *(D_800BD391 + temp_v1) = temp_a0;
+                                    var_t2 = 1;
                                 }
                             }
                         }

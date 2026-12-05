@@ -29,7 +29,7 @@ s32 func_800684A0(void *);                          /* extern */
 s32 func_800E89D0();                     /* extern */
 s32 func_800E8A18(u8, s32);                         /* extern */
 s32 func_800E8A8C();                                /* extern */
-M2C_UNK *func_800E8B6C(u8);                         /* extern */
+M2C_UNK *func_800E8B6C(s32);                         /* extern */
 s32 func_800E8BDC(void *, u8, s32);                 /* extern */
 M2C_UNK *func_800EA908(M2C_UNK);                    /* extern */
 M2C_UNK func_800F5480_code_800F4F08(s32, s16, s16); /* extern */
@@ -55,7 +55,7 @@ extern u16 D_801083AA;
 extern u16 D_801083AC;
 extern M2C_UNK D_801083DC;
 
-void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s16 arg2) {
+void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2) {
     u16 sp26;
     M2C_UNK *var_a0;
     M2C_UNK var_a1;
@@ -91,8 +91,8 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s16 arg2) {
     u8 temp_v1_2;
     u8 temp_v1_3;
     u8 temp_v1_5;
-    u8 var_s1;
-    u8 var_s1_2;
+    s32 var_s1;
+    s32 var_s1_2;
     void *temp_a1_2;
     void *temp_fp;
     void *temp_v1_4;
@@ -175,9 +175,8 @@ block_31:
     temp_v1_3 = M2C_FIELD(D_80096A0C, u8 *, 0x70);
     if ((temp_v1_3 == 4) || (temp_v1_3 == 6)) {
         var_s1 = 0;
-        var_s0 = 0 * 8;
         do {
-            temp_s0_3 = ((var_s0 - var_s1) * 8) + 0x54C;
+            temp_s0_3 = var_s1 * 56 + 0x54C;
             func_8022489C_code_80222D60(temp_s0_3 + D_80108220, arg2, 0);
             func_80225034_code_80222D60(temp_s0_3 + D_80108220, var_s1 == M2C_FIELD(D_80096A0C, u8 *, 0x2950), 0x1800);
             func_80224D84_code_80222D60(func_800E8B6C(var_s1), temp_s0_3 + D_80108220, 0);
@@ -193,15 +192,10 @@ block_31:
             do {
                 temp_a0 = var_s1_2 << 5;
                 if (var_s1_2 == M2C_FIELD(D_80096A0C, u8 *, 0x2950)) {
-                    var_a0_2 = temp_a0 + 0x30C + temp_v1_4;
-                    var_a1 = 0xFF;
-                    var_a2 = 0xFF;
+                    func_800577C0(temp_a0 + 0x30C + temp_v1_4, 0xFF, 0xFF, 0xFF, 0, 0x1000);
                 } else {
-                    var_a0_2 = temp_a0 + 0x30C + D_80108220;
-                    var_a1 = 0xB4;
-                    var_a2 = 0xB4;
+                    func_800577C0(temp_a0 + 0x30C + D_80108220, 0xB4, 0xB4, 0xFF, 0, 0x1000);
                 }
-                func_800577C0(var_a0_2, var_a1, var_a2, 0xFF);
                 temp_s0_4 = (var_s1_2 << 5) + 0x30C;
                 func_800578C4(temp_s0_4 + D_80108220, (s16) sp26, 0);
                 func_80057B60(func_800E8B6C(var_s1_2), temp_s0_4 + D_80108220, 0);
@@ -241,7 +235,8 @@ block_50:
                     goto loop_43;
                 }
                 var_s1_2 += 1;
-            } while ((s32) var_s1_2 < (s32) M2C_FIELD(D_80108220, u8 *, 0x6D6));
+                temp_v1_4 = D_80108220;
+            } while (var_s1_2 < M2C_FIELD(temp_v1_4, u8 *, 0x6D6));
         }
     }
     if ((func_800F844C_code_800F784C(M2C_FIELD(D_80108220, u8 *, 0x6D4) == 2) & 0xFF) || (D_801083AA != 0)) {
@@ -272,7 +267,7 @@ block_50:
                 }
                 break;
             case 1:                                 /* switch 2 */
-                if (!(func_800570B8(M2C_FIELD(D_80108220, u8 *, 0x6D9), 1) & 0xFF)) {
+                if (!(func_800570B8(M2C_FIELD(D_80108220, u8 *, 0x6D9)) & 0xFF)) {
                     D_801083AA = 2;
                 }
                 break;
@@ -281,7 +276,7 @@ block_50:
                 D_801083AA = 3;
                 break;
             case 3:                                 /* switch 2 */
-                if (!(func_800570B8(M2C_FIELD(D_80108220, u8 *, 0x6D9), 1) & 0xFF)) {
+                if (!(func_800570B8(M2C_FIELD(D_80108220, u8 *, 0x6D9)) & 0xFF)) {
                     D_801083AA = 4;
                 }
                 break;
@@ -306,7 +301,7 @@ block_50:
             }
         } else {
             temp_s0_5 = M2C_FIELD(D_80096A0C, u8 *, 0x2951);
-            if ((s32) temp_s0_5 >= func_800E89D0(M2C_FIELD(D_80096A0C, u8 *, 0x2950), 1)) {
+            if ((s32) temp_s0_5 >= func_800E89D0(M2C_FIELD(D_80096A0C, u8 *, 0x2950))) {
                 var_s1_3 = 0;
                 if (M2C_FIELD(D_80096A0C, u8 *, 0x70) == 0) {
 loop_89:

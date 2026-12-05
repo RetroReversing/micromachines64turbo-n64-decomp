@@ -37,18 +37,15 @@ s32 func_8005107C(void)
   var_s3 = 1;
   if (temp_a0 != 0)
   {
+    s32 mode;
     D_800B84D8 = D_800B8440;
-    var_a0 = (u16) (((*((u16 *) (((char *) D_800B8440) + 8))) & 0x7FF) ^ 0x400);
-    D_800B844A = var_a0;
-    var_v0 = var_a0 | 0xF800;
-    if (temp_a0 == 0x40)
-    {
-      goto block_24;
-    }
-    else
-    {
+    mode = (u16) (((*((u16 *) (((char *) D_800B8440) + 8))) & 0x7FF) ^ 0x400);
+    D_800B844A = mode;
+    if (temp_a0 != 0x40) {
+      var_v0 = mode | 0xF800;
       goto block_23;
     }
+    goto block_24;
   }
   D_800B844C = D_800B8444;
   var_s2 = 1;

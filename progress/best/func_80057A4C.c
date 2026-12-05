@@ -2,18 +2,16 @@ s32 func_8004D03C(s32 *, s32, s16, s32, s32, s32, s32, s32, s32, s8 *);
 s8 func_8004DB9C(s32, s32);
 extern s32 D_80026E88;
 extern f64 D_80026E90;
-
 s16 func_80057A4C(s32 arg0_in, s32 arg1, s8 arg2_in, void *arg3) {
   s8 arg2;
-  s32 arg0;
+  s16 arg0;
     s8 sp28[2];
     int var_a2;
     s32 var_a1;
-    unsigned short temp_s2;
+    u8 temp_s2;
     u8 temp_s3;
   arg0 = arg0_in;
   arg2 = arg2_in;
-
     do {
     temp_s2 = (*(u8 *)((s8 *)arg3 + 0x1E));
     temp_s3 = (*(u8 *)((s8 *)arg3 + 0x1F));
@@ -29,12 +27,14 @@ s16 func_80057A4C(s32 arg0_in, s32 arg1, s8 arg2_in, void *arg3) {
             var_a2 = (*(u16 *)((s8 *)arg3 + 0x10)) + 0x78;
         }
         func_8004D03C(&D_80026E88, var_a1 >> 0x10, var_a2, 0, 0, 0, 0, 0, 0, sp28);
-        temp_s2 = func_8004DB9C(arg2 & 0xFF, temp_s2 & 0xFF);
-        if (temp_s3 == 0) {
-            s16 x = (s16) temp_s2;
-            temp_s2 = (s32) ((2.0 * (f64) x) / D_80026E90);
+        {
+          s16 delta = func_8004DB9C(arg2 & 0xFF, temp_s2 & 0xFF);
+          if (temp_s3 == 0) {
+              s16 x = (s16)delta;
+              delta = (s32) ((2.0 * (f64) x) / D_80026E90);
+          }
+          arg0 = delta + arg0;
         }
-        arg0 = temp_s2 + arg0;
     }
     return arg0;
 }

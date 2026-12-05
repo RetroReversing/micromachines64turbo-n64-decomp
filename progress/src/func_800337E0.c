@@ -22,12 +22,12 @@ extern M2C_UNK D_800AD480;
 extern M2C_UNK D_800AF630;
 extern M2C_UNK D_800AF670;
 extern M2C_UNK D_800AF688;
-extern M2C_UNK func_80033968;
+extern M2C_UNK controllerPakWorkerThread;
 
 void func_800337E0(void) {
     func_8003388C();
     osCreateMesgQueue(&D_800AD460, &D_800AD478, 1);
     osCreateMesgQueue(&D_800AF670, &D_800AF688, 1);
-    osCreateThread(&D_800AD480, 8, &func_80033968, 0, &D_800AF630, 0xB);
+    osCreateThread(&D_800AD480, 8, &controllerPakWorkerThread, 0, &D_800AF630, 0xB);
     osStartThread(&D_800AD480);
 }

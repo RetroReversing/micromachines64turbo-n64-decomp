@@ -127,21 +127,13 @@ block_14:
             }
             if (var_s1 >= 2) {
                 var_a0_2 = D_800936D8;
-                orig_idx = var_a0_2;
                 if (*(D_800AD220 + D_800936D8) != 0) {
-var_v1_2 = var_a0_2 << 0x10;
-loop_26:
-                    temp_v1 = ((var_v1_2 >> 0x10) + 1) % 24;
-                    var_a0_2 = temp_v1;
-                    if (temp_v1 != D_800936D8) {
-                        var_v1_2 = var_a0_2 << 0x10;
-                        if (*(D_800AD220 + temp_v1) == 0) {
-                            goto block_28;
-                        }
-                        goto loop_26;
-                    }
-                } else {
-block_28:
+                    do {
+                        var_a0_2 = (var_a0_2 + 1) % 24;
+                        if (var_a0_2 == D_800936D8) return;
+                    } while (*(D_800AD220 + var_a0_2));
+                }
+                {
                     D_800936D8 = var_a0_2;
                     if (D_80093440 != 0) {
                         var_s2_2 = func_8002F9D0(*(s32 *)(D_800933C8 + ((s16) var_s3 * 4)), (s16) var_s2);

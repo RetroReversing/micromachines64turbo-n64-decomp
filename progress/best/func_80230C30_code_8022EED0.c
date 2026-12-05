@@ -54,12 +54,13 @@ void func_80230C30_code_8022EED0(void) {
     coef.c = D_80248130.h5;
     i = 0;
     out = sp30;
-    (void)&zero;
     zero = 0.0f;
     j = 0;
     do {
+        s32 row;
         j = 0;
-        base = i * 3;
+        row = i;
+        base = row * 3;
         do {
             idx_1 = base + j * 0xAB;
             sp10[0] = D_80248160[idx_1];
@@ -90,7 +91,7 @@ void func_80230C30_code_8022EED0(void) {
                 v1_3 = 0xFF;
             }
             rgb[2] = v1_3;
-            idx_2 = (i * 3) + j * 0xAB;
+            idx_2 = (row * 3) + j * 0xAB;
             D_8024A220[idx_2] = ((u8 *)rgb)[1];
             D_8024A221[idx_2] = ((u8 *)rgb)[3];
             D_8024A222[idx_2] = ((u8 *)rgb)[5];

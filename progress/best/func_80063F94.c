@@ -194,11 +194,7 @@ void func_80063F94(s32 arg0, u8 arg1, s32 arg2, u8 arg3)
   *((s32 *) (((s8 *) temp_v1_18) + 4)) = 0xEBEBEBFF;
   if (D_8009328E == 0)
   {
-    {
-      Gfx *gfx = D_800AD1E4[0];
-      gDPPipeSync(gfx++);
-      D_800AD1E4[0] = gfx;
-    }
+    gDPPipeSync(D_800AD1E4[0]++);
     temp_s0 = 0;
     if (arg3 == 0)
     {
@@ -218,6 +214,7 @@ void func_80063F94(s32 arg0, u8 arg1, s32 arg2, u8 arg3)
         sp34 = (temp_s0 & 0xFF) * 4;
         *((s32 *) (((s8 *) temp_a0) + 0)) = (s32) ((0x37 << 0xE) | ((((((s16) sp2E) - (named_sum = sp34 - 0xB)) * 4) & 0xFFF) | 0xE4000000));
         *((s32 *) (((s8 *) temp_a0) + 4)) = (s32) ((0x35 << 0xE) | (((((s16) sp2E) - (sp34 - 8)) * 4) & 0xFFF));
+        temp_v1_22 = D_800AD1E4[0];
         D_800AD1E4[0] = temp_v1_22 + 8;
         *((s32 *) (((s8 *) temp_v1_22) + 0)) = 0xB4000000;
         *((s32 *) (((s8 *) temp_v1_22) + 4)) = 0;

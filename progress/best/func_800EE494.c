@@ -11,7 +11,7 @@ s32 func_800E6A94();
 s32 func_800E8B6C(u8);
 s32 *func_800E909C(u8);
 s32 *func_800EA908(s32);
-s32 func_800EB0A8(u8, volatile unsigned long long);
+s32 func_800EB0A8(s32, s32);
 s32 func_800EC880(void *, s32);
 s32 func_800EC968(void *, s32);
 s32 func_800ECE78();
@@ -149,9 +149,10 @@ s32 func_800EE494(void)
 
         case 21:
           var_a3 = D_801080D5 - (temp_v1_3 + 0x20);
-          temp_v1_2 = temp_v1_3 / 2;
           var_s1 = var_a3;
-          var_a2 = ((s8) D_801080D6) + (temp_v1_2 - 0x10);
+          var_a2 = (s8)D_801080D6;
+          temp_v1_2 = temp_v1_3 / 2;
+          { s32 adjustment = temp_v1_2 - 0x10; var_a2 += adjustment; }
           var_s0 = (((s8) D_801080D6) + (temp_s0 - 0x10)) + temp_v1_2;
           goto block_6;
 
@@ -163,10 +164,12 @@ s32 func_800EE494(void)
 
         case 20:
           var_a3 = D_801080D5 - (temp_v1_3 + 0x20);
-          temp_v1_3 = temp_v1_3 / 2;
           var_s1 = var_a3;
-          var_s0 = (((s8) D_801080D6) + (temp_s0 - 0x10)) - temp_v1_3;
-          var_a2 = ((s8) D_801080D6) - (temp_v1_3 + 0x10);
+          var_a2 = (s8)D_801080D6;
+          temp_v1_2 = temp_v1_3 / 2;
+          { s32 adjustment = temp_v1_2 + 0x10; var_a2 -= adjustment; }
+          var_s0 = (s8)D_801080D6;
+          var_s0 = (var_s0 + (temp_s0 - 0x10)) - temp_v1_2;
           goto block_6;
 
       }
@@ -226,7 +229,7 @@ s32 func_800EE494(void)
     if (inline_fn(*((u8 *) (((char *) D_80108220) + 0x894))))
     {
       *((s8 *) (((char *) D_80108220) + 0xD0)) = 0;
-      func_80059160(*((&D_801083DC) + (func_800EB0A8(D_801080CA, *((&D_801080CC) + D_801080CA)) * 0x14)), D_80108220 + 6);
+      func_80059160(((struct { s32 first; s32 rest[4]; } *)&D_801083DC)[func_800EB0A8(D_801080CA, ((u8 *)&D_801080CC)[D_801080CA])].first, D_80108220 + 6);
       func_80057B60(D_80108220 + 6, D_80108220 + 0xC8, 1);
       *((s8 *) (((char *) D_80108220) + 0xD0)) = 1;
       if (func_800ECE78() & 0xFF)
@@ -239,36 +242,19 @@ s32 func_800EE494(void)
       var_a0_2 = 0x22;
       if ((D_8009328D == 0) &&
           (((*((u8 *) (((char *) D_80096A0C) + 0x70))) == 7) ||
-           (((temp_a0 = *((s32 *) (((char *) D_80096A0C) + 0x70))) & 0xFFFF0000),
+           ((temp_a0 = *((s32 *) (((char *) D_80096A0C) + 0x70)) & 0xFFFF0000),
             (((((u32) temp_a0 ^ 0x04010000) < 1U) | (((u32) temp_a0 ^ 0x06010000) < 1U)))) ||
-           ((var_a0_2 = 0x5B), ((temp_a0 & 0xFFFF0000) == 0x06020000))))
+           ((var_a0_2 = 0x5B), (temp_a0 == 0x06020000))))
       {
         *((s8 *) (((char *) D_80108220) + 0xE7)) = 0;
         switch (D_80107EA8)
         {
-          case 0:
-            var_a1 = &D_800CDFFC;
-            break;
-
-          case 1:
-            var_a1 = &D_800CE008;
-            break;
-
-          case 2:
-            var_a1 = &D_800CE014;
-            break;
-
-          case 3:
-            var_a1 = &D_800CE028;
-            break;
-
-          default:
-            var_a1 = &D_800CE034;
-            break;
-
+          case 0: func_80059360((s32 *)sp20, &D_800CDFFC); break;
+          case 1: func_80059360((s32 *)sp20, &D_800CE008); break;
+          case 2: func_80059360((s32 *)sp20, &D_800CE014); break;
+          case 3: func_80059360((s32 *)sp20, &D_800CE028); break;
+          default: func_80059360((s32 *)sp20, &D_800CE034); break;
         }
-
-        func_80059360(sp20, var_a1);
         func_80057B60(sp20, D_80108220 + 0xC8, 1);
         *((s8 *) (((char *) D_80108220) + 0xE7)) = 1;
       }
@@ -371,7 +357,7 @@ s32 func_800EE494(void)
             func_800591A0(*((s32 *) (((char *) (D_80096A0C + ((*((u8 *) (((char *) D_80096A0C) + 0x72))) << 6))) + 0x2A30)), D_80108220 + 0x6A);
           }
 
-            sprintf(D_80108220 + 6, func_800EA908(0x29), (s32 *) (*((u8 *) (((char *) D_80096A0C) + 0x6F))), (u8) (D_80108220 + 0x6A));
+            sprintf(D_80108220 + 6, func_800EA908(0x29), (s32 *) (*((u8 *) (((char *) D_80096A0C) + 0x6F))), D_80108220 + 0x6A);
             break;
 
           case 5:
@@ -396,7 +382,7 @@ s32 func_800EE494(void)
             sprintf(sp40, func_800EA908(var_a0_8), (s32 *) (*((u8 *) (((char *) D_80096A0C) + 0x6E))));
             temp_s0_5 = func_800EA908(0x71);
             sprintf(spA8, temp_s0_5, func_800E909C(*((u8 *) (((char *) D_80096A0C) + 0x2950))));
-            sprintf(D_80108220 + 6, &D_800CE04C, sp40, (u8) spA8, func_800E8B6C(*((u8 *) (((char *) D_80096A0C) + 0x2950))));
+            sprintf(D_80108220 + 6, &D_800CE04C, sp40, spA8, func_800E8B6C(*((u8 *) (((char *) D_80096A0C) + 0x2950))));
             break;
 
           case 9:

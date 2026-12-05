@@ -22,6 +22,7 @@ extern u8 *D_80096A0C;
 
 void func_802404D4_code_8022EED0(void)
 {
+    s32 unused[2];
     s32 a3;
     s32 t1;
     s32 off;
@@ -66,37 +67,40 @@ void func_802404D4_code_8022EED0(void)
             t1 = 1;
             if (D_800BC805[D_800BCFA9[0]].p != 0)
             {
-                for (;;)
+                u8 *initial = D_80096A0C;
+                s32 index = D_800BCFAA[-1];
+                do
                 {
+                    u8 *ctx = initial;
+                    s32 count = ctx[0x84];
                     a3 = 0;
-                    if ((s32)D_80096A0C[0x84] > 0)
+                    if (count > 0)
                     {
+                        u8 *scan;
                         off = D_800BCFAA[0] * 15 + D_800BCFAA[-1] * 308;
+                        scan = ctx;
                         do
                         {
+                            u8 *tags;
                             a2 = a3 * 5;
-                            if (D_800BC6D7[off] == D_80096A0C[a2 + 0x2929] &&
-                                D_800BC6D8[off] == D_80096A0C[a2 + 0x292A] &&
-                                D_800BC6D9[off] == D_80096A0C[a2 + 0x292B] &&
-                                D_800BC6D6[off] == D_80096A0C[a2 + 0x292C])
+                            tags = scan + a2;
+                            if (D_800BC6D7[off] == tags[0x2929] &&
+                                D_800BC6D8[off] == tags[0x292A] &&
+                                D_800BC6D9[off] == tags[0x292B] &&
+                                D_800BC6D6[off] == tags[0x292C])
                             {
-                                t1 &= -(D_80096A0C[a3 * 0x510 + 0xB3] == 0);
+                                t1 &= -(scan[a3 * 0x510 + 0xB3] == 0);
                             }
                             a3++;
-                        } while (a3 < (s32)D_80096A0C[0x84] && (t1 & 0xFF) != 0);
+                            ctx = D_80096A0C;
+                            scan = ctx;
+                        } while ((a3 < (s32)ctx[0x84]) & ((t1 & 0xFF) != 0));
                     }
-                    if ((t1 & 0xFF) == 0)
-                    {
-                        D_800BCFAA[0]++;
-                        if (D_800BCFAA[0] < D_800BC805[D_800BCFAA[-1]].p)
-                        {
-                            t1 = 1;
-                            continue;
-                        }
-                        return;
-                    }
-                    break;
-                }
+                    if ((t1 & 0xFF) != 0) goto case14_success;
+                    D_800BCFAA[0]++;
+                    t1 = 1;
+                } while (D_800BCFAA[0] < D_800BC805[index].p);
+                return;
                 func_8023F988_code_8022EED0((s8)D_800BCFAA[0]);
                 D_800BCFAA[0xF4] = 0x11;
                 return;
@@ -124,6 +128,11 @@ void func_802404D4_code_8022EED0(void)
 
     case 9:
         func_8023F988_code_8022EED0((s8)D_800BCFAA[0]);
+        return;
+
+    case14_success:
+        func_8023F988_code_8022EED0((s8)D_800BCFAA[0]);
+        D_800BCFAA[0xF4] = 0x11;
         return;
 
     case 15:

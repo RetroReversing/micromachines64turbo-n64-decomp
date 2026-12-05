@@ -75,7 +75,7 @@ s32 __repair_phase_temp;
     gRawWords(D_800AD1E4[0]++, 0xFA000000, var_s0 | ~0xFF);
     __repair_phase_temp = D_80122525 * 4;
     func_800E0300(*(s32 *)((s8 *)&D_8010055C + __repair_phase_temp), *(s32 *)((s8 *)&D_80100584 + __repair_phase_temp), 0x82, var_fp);
-    gRawWords(D_800AD1E4[0]++, 0xFA000000, (var_s0 ^ 0xFF) | ~0xFF);
+    gRawWords(D_800AD1E4[0]++, 0xFA000000, (var_s0 ^= 0xFF) | ~0xFF);
     func_800E0300((s32 *)D_201BA60, &D_2020A60, 0x82, var_fp);
     return;
   }

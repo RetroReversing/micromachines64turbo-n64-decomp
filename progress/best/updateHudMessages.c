@@ -10,7 +10,7 @@ extern u8 D_800BE200;
 extern s16 D_800BE202;
 extern s32 D_800BE204;
 extern char D_800BE208[];
-extern char D_800BE20C[];
+extern s8 D_800BE20C[];
 extern char D_800BE210[];
 extern char D_800BE220[];
 extern char D_800BE230[];
@@ -36,7 +36,7 @@ extern char D_E0B47B0[];
 
 void updateHudMessages(void) {
   s32 var_a0_2_b1;
-  s32 *var_a1;
+  char *var_a1;
   s16 *temp_a0;
   s16 *temp_a0_2;
   s16 *temp_s2;
@@ -97,27 +97,16 @@ void updateHudMessages(void) {
           temp_v0 = func_800296B0(0x78);
           if ((u32) (temp_v0 & 0xFF) < 0x28U)
           {
-          var_a0 = (void *)((__repair_i * 0x4D0)); var_a0 = (void *)((char *)var_a0 + (s32)(D_800BEFD0));
-          var_a1 = D_E0B4530;
+              func_800E775C(D_800BEFD0 + __repair_i * 0x4D0, D_E0B4530, 0);
+          }
+          else if ((u32) (temp_v0 & 0xFF) < 0x50U)
+          {
+              func_800E775C(D_800BEFD0 + __repair_i * 0x4D0, D_E0B45F0, 0);
           }
           else
           {
-          if ((u32) (temp_v0 & 0xFF) < 0x50U)
-          {
-          var_a0 = (void *)((__repair_i * 0x4D0)); var_a0 = (void *)((char *)var_a0 + (s32)(D_800BEFD0));
-          var_a1 = D_E0B45F0;
+              func_800E775C(D_800BEFD0 + __repair_i * 0x4D0, D_E0B46C0, 0);
           }
-          else
-          {
-          var_a0 = (__repair_i * 0x4D0) + D_800BEFD0;
-          var_a1 = D_E0B46C0;
-          }
-          }
-          do
-          {
-          func_800E775C(var_a0, var_a1, 0);
-          }
-          while (0);
           *(s16 *)((__repair_i * 2) + D_800BE250) = func_800296B0(0xA) + 0x19;
           }
           }
@@ -180,7 +169,7 @@ void updateHudMessages(void) {
             *(D_800BE20C + var_a0_2_b1) = 3;
           }
         }
-        temp_a0_2 = (var_s0_2 * 2) + D_800BE210;
+        temp_a0_2 = (s16 *)D_800BE210 + (var_s1_2 & 0xff);
         temp_v0_4 = *temp_a0_2;
         if (temp_v0_4 > 0)
         {

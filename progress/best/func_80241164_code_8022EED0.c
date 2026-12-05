@@ -6,7 +6,7 @@ s32 func_80057B60();
 s32 *func_800EA908();
 s32 func_800EAD20();
 s32 func_802247E0();
-s32 func_8022489C_code_80222D60();
+s32 func_8022489C_code_80222D60(void *, s16, s32);
 s32 func_80224D84_code_80222D60();
 s32 func_80225034_code_80222D60();
 s32 func_8023E0A0_code_8022EED0();
@@ -79,7 +79,10 @@ void func_80241164_code_8022EED0(unsigned int arg0)
   temp_s0_2 = temp_s0 & 0xFFFF;
   temp = temp_s0_2;
   D_80247E18 = (D_80247E18 + 1) % 30;
-  sprintf((s32 *) (((s8 *) (&D_800BCFA9)) + 0xE), func_800EA908(0xA5), temp + 1);
+  {
+    s32 *fmt = func_800EA908(0xA5);
+    sprintf((s32 *) (((s8 *) (&D_800BCFA9)) + 0xE), fmt, (u16) temp + 1);
+  }
   if (D_80107EA8 == 1)
   {
     var_a1 = (arg0_s3 + 8) << 0x10;
@@ -90,7 +93,7 @@ void func_80241164_code_8022EED0(unsigned int arg0)
   }
   func_800578C4(&D_800BBE50, var_a1 >> 0x10, 0);
   temp_a0 = ((char *) (&D_800BCFB4)) + 3;
-  func_80057B60(temp_a0, (s32 *) (((s8 *) temp_a0) - 0x1167), 0);
+  func_80057B60((char *)&D_800BCFB4 + 3, (char *)&D_800BCFB4 + 3 - 0x1167, 0);
   if ((*((u8 *) (((s8 *) (&D_800BD09E)) + 0))) == 0x16)
   {
     func_800577C0((&D_800BD09E) - 0x126E, 0x80, 0x80, 0x80, 0, 0x1000);
@@ -150,17 +153,13 @@ void func_80241164_code_8022EED0(unsigned int arg0)
       temp_v1_3 = (*((u8 *) (((s8 *) (&D_800BCFA9)) + 0))) * 0x134;
       if (__repair_phase_temp_s0_2 < ((s32) (*((&D_800BC805) + temp_v1_3))))
       {
-        if (((*((u8 *) (((s8 *) (&D_800BCFA9)) + 0xC))) == 0) || ((var_s2 = 0x7F, (*((&D_800BC6D4) + ((__repair_phase_temp_s0_2 * 0xF) + temp_v1_3))) == 0)))
+        var_s2 = 0x7F;
+        if ((!*((u8 *)&D_800BCFA9 + 0xC) || !(&D_800BC6D4)[__repair_phase_temp_s0_2 * 15 + temp_v1_3]) && !D_8025A7E0)
+          var_s2 = 0xFF;
+        temp_v1 = *(u8 *)&D_800BD09E;
+        if (temp_v1 < 0x14)
         {
-          var_s2 = 0x7F;
-          if (D_8025A7E0 == 0)
-          {
-            var_s2 = 0xFF;
-          }
-        }
-        if (((s32) (*((u8 *) (((s8 *) (&D_800BD09E)) + 0)))) < 0x14)
-        {
-          if (((s32) (*((u8 *) (((s8 *) (&D_800BD09E)) + 0)))) >= 0x10)
+          if (temp_v1 >= 0x10)
           {
             temp_a0_2 = (var_s3 * 0xF) + ((*((u8 *) (((s8 *) (&D_800BD09E)) + (-0xF5)))) * 0x134);
             temp_a2 = (*((u8 *) (((s8 *) (&D_800BD09E)) + (-0xF3)))) * 5;

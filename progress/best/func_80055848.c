@@ -63,12 +63,12 @@ void func_80055848(void *arg0) {
         var_s0 = *(u16 *)(temp_s1 + 8);
         temp_v0_4 = var_s0 << 16;
         do { do { var_a1 = temp_v0_4; } while (0); } while (0);
-        var_a0 = temp_s3[(temp_v0_4 >> 15) / 2 + 1];
+        var_a0 = *(u16 *)((temp_v0_4 >> 15) + (u32)temp_s3 + 2);
         temp_v0_4 = var_a0 << 16;
-        if (temp_v0_4 < 0) {
+        if ((s16)var_a0 < 0) {
             do {
                 if ((temp_v0_4 >> 16) == -1) {
-                    *(u16 *)(temp_s1 + 0xE) = temp_s3[(var_a1 >> 15) / 2];
+                    *(u16 *)(temp_s1 + 0xE) = *(u16 *)((var_a1 >> 15) + (u32)temp_s3);
                     var_s0 += 2;
                 } else {
                     var_s0 = 0;
@@ -76,7 +76,7 @@ void func_80055848(void *arg0) {
                     func_8002FCDC(0x64, 0, 0x80, (s8 *)arg0 + 0xD4);
                 }
                 do { do { do { var_a1 = var_s0 << 16; } while (0); } while (0); } while (0);
-                var_a0 = temp_s3[(var_a1 >> 15) / 2 + 1];
+                var_a0 = *(u16 *)((var_a1 >> 15) + (u32)temp_s3 + 2);
                 temp_v0_4 = var_a0 << 16;
             } while (temp_v0_4 < 0);
         }

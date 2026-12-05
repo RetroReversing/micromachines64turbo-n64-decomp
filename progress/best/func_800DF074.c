@@ -113,33 +113,12 @@ void func_800DF074(void)
   do
   {
     buildCameraDisplayList(&D_8011AE70.unk0);
-    loop_3:
-    if (var_s1 != NULL)
-    {
-      if ((*((u8 *) (((s8 *) var_s1) + 0x72))) != 0)
-      {
-        if (var_s1 != NULL)
-        {
-          var_v0_2 = var_s4 & 0xFF;
-        }
-        else
-        {
-          goto block_6;
-        }
-      }
-      else
-      {
-        var_s1 = inline_fn((s32 **) (((s8 *) var_s1) + 0x20));
-        goto loop_3;
-      }
+    while (var_s1 != NULL && !*((u8 *)var_s1 + 0x72)) {
+      var_s1 = inline_fn((s32 **)((u8 *)var_s1 + 0x20));
     }
-    else
-    {
-      block_6:
-      var_s4 = 1;
-      var_v0_2 = 1 & 0xFF;
-    }
-
+    if (var_s1 == NULL) var_s4 = 1;
+    status_ready:
+    var_v0_2 = var_s4 & 0xFF;
     if (var_v0_2 == 0)
     {
       temp_a0 = ((*((s32 *) (((*((s32 *) (((s8 *) var_s1) + 0x10))) * 4) + D_800B2D90))) & 0xFFFFFF) + D_80094254;

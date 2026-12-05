@@ -134,10 +134,11 @@ void func_8002E008(void) {
     void *temp_v1_3;
     u8 temp;
     void *cursor_next;
-    void **d1e4 = &D_800AD1E4;
+    void **d1e4;
 
     var_s4 = 0;
     var_s1 = 0x10;
+    d1e4 = &D_800AD1E4;
 for (;;)
 {
     osRecvMesg(D_800AA5B0, D_800AC7BC, 1);
@@ -208,7 +209,7 @@ for (;;)
     }
     temp_v1 = (D_80093230 * 0x2A970) + D_801454E0;
     ((__repair_field_0 *)D_800AD200)->value = temp_v1;
-    temp_a0 = temp_v1 + 0x11310;
+    temp_a0 = (s8 *)temp_v1 + 0x11310;
     M2C_FIELD(D_800AD200, s32 **, -0x1C) = temp_a0;
     M2C_FIELD(D_800AD200, s32 **, -0x10) = (void *) (temp_v1 + 0x2A950);
     M2C_FIELD(D_800AD200, s32 **, -0x1C) = (void *) (temp_a0 + 8);
@@ -397,25 +398,24 @@ else
         case 8:                                     /* switch 2 */
             if (func_800FF550_code_800F784C() & 0xFF)
             {
-                if (D_800AD1B0 == 0)
+                if (D_800AD1B0 != 0)
                 {
-                    var_s1 = 5;
-                    var_v0_3 = D_80093260;
-                    if (var_v0_3 != 0)
+                    if (D_8009328D != 0)
                     {
-                        var_s1 = 6;
+                        D_800932B6 = 0xEU;
+                        D_800932B7 = 2U;
+                        var_s1 = 0xD;
                     }
-                    break;
-                }
-                if (D_8009328D != 0)
-                {
-                    D_800932B6 = 0xEU;
-                    D_800932B7 = 2U;
-                    var_s1 = 0xD;
+                    else
+                    {
+                        var_s1 = 4;
+                    }
                 }
                 else
                 {
-                    var_s1 = 4;
+                    var_s1 = 5;
+                    if (D_80093260 != 0)
+                        var_s1 = 6;
                 }
             }
             break;

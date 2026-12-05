@@ -65,13 +65,12 @@ void func_80240BDC_code_8022EED0(s32 arg0, s32 arg1, s32 *arg2, s32 arg3)
         goto __repair_rows;
       }
     }
-      if ((*((u8 *) (((s8 *) (&D_800BC807)) + ((*((u8 *) (((char *) (&D_800BCFA9)) + 0))) * 0x134)))) == 4)
     {
+      u8 *selection = (u8 *)&D_800BCFA9;
+      if (((u8 *)&D_800BC807)[*(volatile u8 *)selection * 0x134] == 4) {
         { long long phantom_wide2 = arg0; }
-      ((s8 *) var_a2)[0xF5] = (s8)var_a3;
-    }
-    else
-    {
+        selection[0xF5] = 9;
+      }
     }
       if (((*((u8 *) (0 + ((char *) (&D_800BD09E))))) == 9) && ((*((u8 *) (((char *) (&D_800BD09E)) + (-0xE9)))) != 0))
     {

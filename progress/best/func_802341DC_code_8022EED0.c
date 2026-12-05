@@ -59,9 +59,10 @@ void func_802341DC_code_8022EED0(s32 arg0)
   temp_s3 = arg0 & 0xFF;
   do
   {
-    if ((var_s1 & 0xFF) != temp_s3)
+    var_v0 = var_s1 & 0xFF;
+    if (var_v0 != temp_s3)
     {
-      var_v1 = var_s1 & 0xFF;
+      var_v1 = (u8)var_s1;
       if ((((u32) ((unsigned char) (arg0 - 2))) >= 2U) & (temp_s3 != 4))
       {
         var_a0 = var_v1 * 4;

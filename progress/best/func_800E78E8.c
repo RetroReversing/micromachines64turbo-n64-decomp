@@ -28,6 +28,7 @@ s32 func_800E78E8(void *arg0) {
     s32 a2v;
     s32 temp_a1;
 s32 __repair_phase_temp_a1;
+    s16 scan;
     s32 temp_s1;
     s32 temp_s2;
     s32 temp_s5;
@@ -122,23 +123,22 @@ block_15:
             var_s4 = (var_v0_2 = var_s4 + 1);
         } while (var_s4 != (*(s32 *)((s8 *)arg0 + 0x3C8)));
         cond = 1;
-        var_s4 = 0;
+        scan = 0;
         if ((*(s32 *)((s8 *)arg0 + 0x3C8)) != 0) {
-            temp_s2 = 0 << 0x10;
+            s32 count = *(volatile s32 *)((s8 *)arg0 + 0x3C8);
             do {
-                temp = arg0 + ((temp_s2 >> 0xB) + 0x3D0);
+                temp = arg0 + ((((s32)scan << 16) >> 11) + 0x3D0);
                 a2v = (*(u8 *)((s8 *)temp + 2));
                 __repair_phase_temp_a1 = (*(u8 *)((s8 *)temp + 0));
                 x5 = (*(u8 *)((s8 *)temp + 0xA));
                 x6 = (*(u8 *)((s8 *)temp + 8));
-                cond = ((s32)x5 >= (s32)x6) & ((s32)((*(u8 *)((s8 *)temp + 6))) >= (s32)((*(u8 *)((s8 *)temp + 4))));
+                cond = ((s32)x5 >= (s32)x6) & ((s32)(s16)*(u8 *)((s8 *)temp + 6) >= (s32)(s16)*(u8 *)((s8 *)temp + 4));
                 if ((cond == 0) || (var_v0_4 = var_s4 + 1, (a2v < __repair_phase_temp_a1))) {
                     cond = 0;
-                    var_v0_4 = var_s4 + 1;
+                    var_v0_4 = scan + 1;
                 }
-                var_s4 = (var_v0_4 = var_s4 + 1);
-                temp_s2 = var_s4 << 0x10;
-            } while (var_s4 != (*(s32 *)((s8 *)arg0 + 0x3C8)));
+                scan = (var_v0_4 = scan + 1);
+            } while (scan != count);
         }
     }
     if (cond & 0xFF) {

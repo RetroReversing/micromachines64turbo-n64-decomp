@@ -88,11 +88,9 @@ void *__repair_phase_var_a0_2;
     /*__repair_loop_weight*/do {do { var_s2 = 0; } while (0);} while (0);
     if (var_s2 < D_80093274)
     {
-        var_v0 = 0 * 4;
-        
         do
         {
-            var_s1 = (u32) (((((var_v0 + var_s2) * 8) - var_s2) * 0x10) + (u8 *)&D_802081A8);
+            var_s1 = (s32)((u8 *)&D_802081A8 + var_s2 * 0x270);
             var_a0 = ((s8 *) var_s1);
             var_v1 = 0;
 loop_3:
@@ -200,7 +198,7 @@ block_13:
             {
                 var_a0_4 = *((u16 *)((s8 *)&D_80094164 + (temp_s3 * 2)));
             }
-            M2C_FIELD(((s8 *) var_s1), s16 *, 0x94) = func_80044D48(var_a0_4, &D_800941D4, &D_800941D4, var_s0 & 0xFFFF, 1);
+            M2C_FIELD(((s8 *) var_s1), s16 *, 0x94) = func_80044D48(var_a0_4, &D_800941D4, &D_800941D4, var_s0 & 0xFFFF, 0, 1);
             func_80044A68(M2C_FIELD(((s8 *) var_s1), s16 *, 0x94), 0);
             M2C_FIELD(((s8 *) var_s1), u16 *, 0x5C) = (u16) M2C_FIELD(&D_800958D0, u16 *, 0);
             M2C_FIELD(((s8 *) var_s1), u16 *, 0x5E) = (u16) M2C_FIELD(&D_800958D0, u16 *, 2);

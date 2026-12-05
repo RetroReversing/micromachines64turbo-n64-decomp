@@ -78,9 +78,8 @@ if (D_80117439 != 0)
         break;
       }
       var_s3 += 1;
-      var_s1 += 1;
     }
-    while (((u32) (var_s3 & 0xFF)) < ((u8) D_80117439));
+    while (var_s1++, ((u32) (var_s3 & 0xFF)) < ((u8) D_80117439));
   }
   } while (0);
 }

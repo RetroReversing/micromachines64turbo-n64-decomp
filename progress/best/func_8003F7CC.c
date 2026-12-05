@@ -62,8 +62,8 @@ void func_8003F7CC(void *arg0) {
     char sp70[0x10];
     s32 sp80[2];
     volatile s32 sp88[4];
-    s32 sp9C;
     s32 spA4;
+    s32 sp9C;
     s32 spAC;
     u16 *spB4;
     volatile s32 spB8[2];
@@ -136,12 +136,7 @@ s32 __repair_phase_temp_a0_2;
         D_800B28A8 = var_fv0;
     }
     D_800B2858 = (s32) D_800B28A8;
-    if ((D_800AD1A8 != -1) || ((*(u8 *)((s8 *)arg0 + 0x66)) != 0) || (D_800941A4 != 0)) {
-        sp48[0] = 0;
-        sp48[1] = 0;
-        sp48[2] = 0;
-        goto block_67;
-    }
+    if ((D_800AD1A8 != -1) || ((*(u8 *)((s8 *)arg0 + 0x66)) != 0) || (D_800941A4 != 0)) goto reset_rest;
     func_8004BBC8(0x140, 0xF0);
     func_8004BBE0(0x200);
     spB4 = sp40;
@@ -172,10 +167,12 @@ loop_16:
                 if (temp_a1 < var_s3) {
                     var_s3 = temp_a1;
                 }
+                var_s1++;
+            } else {
+                var_s1++;
+                continue;
             }
-            var_s1 += 1;
-            
-        } while ((var_s1 < D_800AD208) & 1);
+        } while ((var_s1 < D_800AD208) & (late_zero + 1));
     }
     if (D_800AD208 > 0) {
         var_s1 = 0;
@@ -223,12 +220,13 @@ loop_16:
         } while (var_s1 < D_800AD208);
     }
     if (var_s4 != 0) {
-        temp_lo = (s32) (var_s2 * 2) / var_s4;
+        var_s2 = (s32) (var_s2 * 2) / var_s4;
+#define temp_lo var_s2
         temp_a0 = (s32) (var_fp + var_s7) / 2;
         sp80[0] = temp_a0;
         temp_v0 = (s32) (var_s6 + var_s5) / 2;
         sp80[1] = temp_v0;
-        sp80[0] = temp_a0 - 0x140;
+        sp80[0] = (temp_a0 -= 0x140);
         temp_v0_2 = temp_v0 - 0xF0; var_v1 = temp_lo * temp_v0_2;
         sp80[1] = temp_v0_2;
         if (var_v1 < 0) {
@@ -245,8 +243,8 @@ loop_16:
         func_8004ADC0(spB4, sp48);
         func_8004AD48(sp10);
         func_8004ADC0(spB4, sp58);
-        *(F32x3 *)&sp48[0] = *(F32x3 *)&sp58[0];
-        sp48[3] = sp58[3];
+        { typedef struct { s32 x, y, z, w; } CameraVec;
+          *(CameraVec *)&sp48[0] = *(CameraVec *)&sp58[0]; }
         sp9C += 1;
         var_v0_4 = abs(sp80[0]);
         if (var_v0_4 < 3) {
@@ -259,7 +257,7 @@ loop_16:
 block_53:
         if (sp9C >= 8) {
 block_54:
-            func_8004BBC8((s32) ((s16) (*(u16 *)((s8 *)&D_80125000 + 0)) + ((u32) ((*(u16 *)((s8 *)&D_80125000 + 0)) << 0x10) >> 0x1F)) >> 1, (s32) ((s16) (*(u16 *)((s8 *)&D_80125000 + 2)) + ((u32) ((*(s16 *)((s8 *)&D_80125000 + 2)) << 0x10) >> 0x1F)) >> 1);
+            func_8004BBC8((s16)((u16 *)&D_80125000)[0] / 2, (s16)((u16 *)&D_80125000)[1] / 2);
             func_8004BBE0(0x100);
             if (sp9C < 8) {
                 D_80094028 = 0;
@@ -271,10 +269,15 @@ block_54:
                 if (temp_v1_6 == 1) {
                     func_800CFDEC();
                 }
-                if (temp_v1_6 == 2) {
+                if (D_80093264 == 2) {
                     func_800D041C();
                 }
             }
+            goto block_67;
+reset_rest:
+            sp48[0] = 0;
+            sp48[1] = 0;
+            sp48[2] = 0;
 block_67:
             var_a0 = 0xF;
             if (D_800AD1A8 == -1) {

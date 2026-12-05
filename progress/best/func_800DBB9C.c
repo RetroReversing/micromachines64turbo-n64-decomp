@@ -23,7 +23,7 @@ extern char D_8011ACC4[];
 extern char D_8011ACC6[];
 
 void func_800DBB9C(s32 arg0, s32 arg1) {
-short __repair_constant = -4;
+short __repair_constant;
 
 int __repair_literal;
 

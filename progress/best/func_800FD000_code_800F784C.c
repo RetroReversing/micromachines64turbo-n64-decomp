@@ -51,8 +51,8 @@ void func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2) {
     (*(s8 *)((s8 *)D_80108220[0] + 6)) = 0;
     var_s1 = 0;
     if (D_8009328E != 0) {
-        temp_s0 = (u8) ((((struct __rows_D_80096A0C_20 *)D_80096A0C[0])->e[arg1].ma)) >> 1;
         var_s7 = arg1 * 2;
+        temp_s0 = (u8) ((((struct __rows_D_80096A0C_20 *)D_80096A0C[0])->e[arg1].ma)) >> 1;
         if (arg2 == 3) {
             if (var_s6 & 0xFF) {
                 if ((*(u8 *)((s8 *)D_80096A0C[0] + 0x70)) != 6) {
@@ -60,7 +60,7 @@ void func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2) {
                 }
                 var_s1 = (*(s32 *)((s8 *)((arg1 * 4) + D_80108220[0]) + 0x52C)) == 0;
             }
-            var_s3 = (*(u8 *)((s8 *)(D_80096A0C[0] + (var_s7 * 0x10)) + 0x2988));
+            { u8 *base = D_80096A0C[0]; s32 off = var_s7 * 0x10; var_s3 = (base + off)[0x2988]; }
             var_v0 = (u32)var_s1 & 0xFF;
         } else {
             if (var_s6 & 0xFF) {
@@ -94,7 +94,7 @@ void func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2) {
             }
             var_s3 = (*(u8 *)((s8 *)(D_80096A0C[0] + (arg1 * 0x10)) + 0x2988));
             temp_a0 = (*(u8 *)((s8 *)D_80096A0C[0] + 0x70));
-            if (((s32) temp_a0 < 3) && ((s32) temp_a0 >= 0)) {
+            if (temp_a0 < 3 && (s32)(s16)temp_a0 >= 0) {
                 temp_s0_2 = (*(u8 *)((s8 *)D_80096A0C[0] + 0x2951));
                 if (temp_s0_2 == (func_800E89D0((*(u8 *)((s8 *)D_80096A0C[0] + 0x2950))) - 1)) {
                     var_s1 = arg1 > 0;
@@ -129,21 +129,20 @@ block_39:
         }
     }
     if (var_s1 != 0) {
-        func_800577C0(arg0 + (arg1 << 5), 0xB4, 0xB4, 0xFF, 0, 0x1000);
-        func_800577C0(arg0 + ((arg1 << 5) + 0x100), 0xB4, 0xB4, 0xFF, 0, 0x1000);
-        term = (arg1 << 5) + 0x200;
-        var_a0_3 = arg0 + term;
-        var_a1 = 0xB4;
-        var_a2 = 0xB4;
+        term = arg1 << 5;
+        func_800577C0(arg0 + term, 0xB4, 0xB4, 0xFF, 0, 0x1000);
+        var_a0_3 = term + 0x100;
+        func_800577C0(arg0 + var_a0_3, 0xB4, 0xB4, 0xFF, 0, 0x1000);
+        term += 0x200;
+        func_800577C0(arg0 + term, 0xB4, 0xB4, 0xFF, 0, 0x1000);
     } else {
-        func_800577C0(arg0 + (arg1 << 5), 0xFF, 0xFF, 0xFF, 0, 0x1000);
-        func_800577C0(arg0 + ((arg1 << 5) + 0x100), 0xFF, 0xFF, 0xFF, 0, 0x1000);
-        term_ = (arg1 << 5) + 0x200;
-        var_a0_3 = arg0 + term_;
-        var_a1 = 0xFF;
-        var_a2 = 0xFF;
+        term_ = arg1 << 5;
+        func_800577C0(arg0 + term_, 0xFF, 0xFF, 0xFF, 0, 0x1000);
+        var_a0_3 = term_ + 0x100;
+        func_800577C0(arg0 + var_a0_3, 0xFF, 0xFF, 0xFF, 0, 0x1000);
+        term_ += 0x200;
+        func_800577C0(arg0 + term_, 0xFF, 0xFF, 0xFF, 0, 0x1000);
     }
-    func_800577C0(var_a0_3, var_a1, var_a2, 0xFF);
     if ((arg2 != 3) || (var_v0_2 = var_s6 & 0xFF, ((*(u8 *)((s8 *)D_80108220[0] + 0xFF5)) != 4))) {
         (*(s32 *)((s8 *)((arg1 * 4) + D_80108220[0]) + 0xFD0)) = (s32) var_s3;
         var_v0_2 = var_s6 & 0xFF;

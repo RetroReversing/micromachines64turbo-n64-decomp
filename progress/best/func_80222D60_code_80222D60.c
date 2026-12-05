@@ -52,7 +52,10 @@ u8 func_80222D60_code_80222D60(void)
   temp_s5 = ((s32 (*)(u8)) func_80057108)(*((u8 *) (((char *) (&D_800BBE31)) + 1)));
   do { base_top = D_80096A0C;
   temp4 = D_80096B10 * 0x10;
-  temp3 = (((*((u8 *) (((char *) (base_top + temp4)) + 0x298A))) * 0x510) + 0xA8) + base_top;
+  {
+    u32 off = *((u8 *)base_top + temp4 + 0x298A) * 0x510 + 0xA8;
+    temp3 = (void *)(2u * off - (off - (u32)base_top));
+  }
   sp24 = temp3;
   func_8022489C_code_80222D60((&D_800BBE31) - 0x39, 0, temp_fp);
   func_800578C4((&D_800BBE31) - 0x2C1, temp_fp, 0);
@@ -67,10 +70,12 @@ u8 func_80222D60_code_80222D60(void)
     var_a0 = var_s1 << 5;
   }
   while (var_s1 < 6);
-  func_80225034_code_80222D60((&D_800BBE30) - 0x38, D_800BBE30 == 2, 0x1800);
+  ptrBBE30 = &D_800BBE30;
+  temp2 = *ptrBBE30 == 2;
+  func_80225034_code_80222D60(ptrBBE30 - 0x38, temp2, 0x1800);
   if (D_80125592 == 0)
   {
-    func_80224D84_code_80222D60(&D_80222C30, ptrBBE30 - 0x38, 1);
+    func_80224D84_code_80222D60(&D_80222C30, (u8 *)((u32)ptrBBE30 * 2 - ((u32)ptrBBE30 + 0x38)), 1);
   } } while (0);
   temp_v1 = *((u8 *) (((char *) D_80096A0C) + 0x70));
   switch (temp_v1) {
@@ -95,7 +100,8 @@ u8 func_80222D60_code_80222D60(void)
     {
       if (D_80125592 != 0)
       {
-        temp_s0 = (void *) (var_s1 * 0x38); temp_s0 = (void *) (((char *) temp_s0) + ((s32) (&D_800BBC70)));
+        u8 *rowBase = (u8 *)&D_800BBC70;
+        temp_s0 = (void *)((u32)rowBase + (u32)(var_s1 * 0x38));
         func_8022489C_code_80222D60(temp_s0, temp_fp, 0);
         func_80225034_code_80222D60(temp_s0, (*((u8 *) (((char *) D_80096A0C) + 0x2950))) == var_s1, 0x1800);
         func_80224D84_code_80222D60(func_800E8B6C(var_s1), temp_s0, 1);
@@ -172,6 +178,6 @@ u8 func_80222D60_code_80222D60(void)
   while (var_s1 < 6);
   temp3 = D_80096A0C;
   __repair_ptr1 = temp3 + (D_80096B10 * 0x10);
-  func_80057B60((((*((u8 *) (((char *)(__repair_ptr1)) + 0x298A))) * 0x510) + temp3) + 0xA9, &D_800BBB70, 1);
+  func_80057B60((void *)(((u32)(*((u8 *)__repair_ptr1 + 0x298A)) * 0x510 + (u32)temp3) + 0xA9), &D_800BBB70, 1);
   return sp1F;
 }

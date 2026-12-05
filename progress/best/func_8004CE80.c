@@ -51,12 +51,7 @@ s32 func_8004CE80(f32 arg0, s8 *arg1, s32 arg2, s32 arg3)
   if ((*temp_v0_2) < 0) {
     var_fv1 = temp_ft0 * (var_fv1 + D_80026C50);
   }
-  if (!(D_80026C58 <= var_fv1)) {
-    var_a0 = (s32) var_fv1;
-    var_a3 = var_s3 << 0x18;
-  } else {
-    var_a0 = (s32) (var_fv1 - D_80026C58); var_a0 = var_a0 | 0x80000000;
-    var_a3 = var_s3 << 0x18;
-  }
+  var_a0 = (u32)var_fv1;
+  var_a3 = var_s3 << 0x18;
   return (var_s0 + func_8004CD20(var_a0, arg1, var_s1 & 0xff, var_a3 >> 0x18, 1, 0)) & 0xff;
 }

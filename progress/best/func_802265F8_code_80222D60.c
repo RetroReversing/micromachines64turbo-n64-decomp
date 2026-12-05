@@ -76,6 +76,6 @@ block_19:
             func_80031B14(0xA);
             return;
         }
-        func_8022650C_code_80222D60(3, D_800BBE00, 1);
+        func_8022650C_code_80222D60(3);
     }
 }

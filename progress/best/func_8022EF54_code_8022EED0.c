@@ -106,19 +106,15 @@ void func_8022EF54_code_8022EED0(void)
     sp10[0] = *(const s32 *)((char *)temp_v0 + 0x10);
     sp10[1] = -(*(const s32 *)((char *)temp_v0 + 0x14));
 
-    temp_fs3 = ((f32) sp10[0]) * func_80075A30(temp_fs0_2);
-    sp10[2] = (s32) (temp_fs3 - (((f32) sp10[1]) * ({ func_80076950(temp_fs0_2); })));
-    temp_fs2 = ((f32) sp10[0]) * func_80076950(temp_fs0_2);
-    sp10[3] = (s32) (temp_fs2 + (((f32) sp10[1]) * ({ func_80075A30(temp_fs0_2); })));
+    temp_fs3 = (f32)sp10[0];
+    temp_fs3 *= func_80075A30(temp_fs0_2);
+    sp10[2] = (s32)(temp_fs3 - (f32)sp10[1] * func_80076950(temp_fs0_2));
+    temp_fs2 = (f32)sp10[0];
+    temp_fs2 *= func_80076950(temp_fs0_2);
+    sp10[3] = (s32)(temp_fs2 + (f32)sp10[1] * func_80075A30(temp_fs0_2));
     if ((*(const u16 *)((char *)temp_v0 + 2)) & 0x10)
     {
-      sp10[1] = sp10[1];
-      do { { var_a0 = (&D_80247E4C.unkC) + 8;
-      if (sp10[1] < 0)
-      {
-        sp10[1] += 7;
-      }
-      *((f32 *) (((char *) (&D_80247E4C.unkC)) + 8)) = (f32) ((*((f32 *) (((char *) (&D_80247E4C.unkC)) + 8))) - ((f32) (sp10[1] >> 3))); } } while (0);
+      D_80247E4C.unk14 -= (f32)(sp10[1] / 8);
       if (D_80247E4C.unk14 < D_8022E1E8)
       {
         D_80247E4C.unk14 = D_8022E1E8;
@@ -130,12 +126,7 @@ void func_8022EF54_code_8022EED0(void)
     }
     else
     {
-      sp10[2] = sp10[2];
-      if (sp10[2] < 0)
-      {
-        sp10[2] += 3;
-      }
-      *((f32 *) (((char *) (&D_80247E4C.unk24)) + 0)) = (f32) (((f32) (sp10[2] >> 2)) + (*((f32 *) (((char *) (&D_80247E4C.unk24)) + 0))));
+      *(f32 *)&D_80247E4C.unk24 += (f32)(sp10[2] / 4);
       var_v0_3 = sp10[3];
       var_a0 = &D_80247E4C.unk2C; do { } while (0);
       D_80247E4C.unk2C += (f32) (var_v0_3 / 0x4);

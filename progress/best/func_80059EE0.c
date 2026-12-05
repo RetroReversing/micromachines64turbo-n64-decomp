@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 osViSetSpecialFeatures(); /* extern */
 extern void *D_800AD1E4;
 
-void func_80059EE0(s32 arg0_in, s32 arg1_in, s16 arg2, s32 arg3, s32 arg4, s32 arg5) {
+void func_80059EE0(s32 arg0_in, s32 arg1_in, s16 arg2, s16 arg3, s32 arg4, s32 arg5) {
   s32 arg1;
   s32 arg0;
   u32 guard_value;
@@ -65,8 +65,8 @@ void func_80059EE0(s32 arg0_in, s32 arg1_in, s16 arg2, s32 arg3, s32 arg4, s32 a
     void *temp_v1_8;
     void *temp_v1_9;
   u32 guard_value_3;
-  void **dlp = &D_800AD1E4;
-#define NEXT(t) t = *dlp; *dlp = (void *)((s8 *)t + 8)
+  void **dlp;
+#define NEXT(t) dlp = &D_800AD1E4; t = *dlp; *dlp = (void *)((s8 *)t + 8)
   arg1 = arg1_in;
   arg0 = arg0_in;    NEXT(temp_v1);
     (*(s32 *)((s8 *)temp_v1 + 0)) = 0xE7000000;
@@ -122,38 +122,12 @@ void func_80059EE0(s32 arg0_in, s32 arg1_in, s16 arg2, s32 arg3, s32 arg4, s32 a
     (*(s32 *)((s8 *)temp_v1_15 + 4)) = arg4;
     NEXT(temp_v1_16);
     (*(s32 *)((s8 *)temp_v1_16 + 0)) = 0xF5500000;
-    if (arg3 < 3) {
-s32 __repair_branch_var_v1_0;
-
-        __repair_branch_var_v1_0 = 0x07004000;
-    } else if (arg3 < 5) {
-s32 __repair_branch_var_v1_1;
-
-        __repair_branch_var_v1_1 = 0x07008000;
-    } else if (arg3 < 9) {
-s32 __repair_branch_var_v1_2;
-
-        __repair_branch_var_v1_2 = 0x0700C000;
-    } else if (arg3 < 0x11) {
-s32 __repair_branch_var_v1_3;
-
-        __repair_branch_var_v1_3 = 0x07010000;
-    } else if (arg3 < 0x21) {
-s32 __repair_branch_var_v1_4;
-
-        __repair_branch_var_v1_4 = 0x07014000;
-    } else if (arg3 < 0x41) {
-s32 __repair_branch_var_v1_5;
-
-        __repair_branch_var_v1_5 = 0x07018000;
-    } else guard_value = (arg3 < 0x81);
-    var_v1 = 0x0701C000;
-    if (guard_value) {
-    } else {
-        var_v1 = 0x07020000;
-        if (arg3 >= 0x101) {
-            if (arg3 < 0x201) { var_v1 = 0x07024000; } else { var_v1 = (-(arg3 >= 0x401) & 0x0702C000) | 0x07028000; }
-        }
+    {
+        s32 depth = (s16)arg3;
+        var_v1 = depth < 3 ? 0x07004000 : depth < 5 ? 0x07008000 : depth < 9 ? 0x0700C000 :
+            depth < 0x11 ? 0x07010000 : depth < 0x21 ? 0x07014000 : depth < 0x41 ? 0x07018000 :
+            depth < 0x81 ? 0x0701C000 : depth < 0x101 ? 0x07020000 : depth < 0x201 ? 0x07024000 :
+            ((-(depth >= 0x401) & 0x0702C000) | 0x07028000);
     }
     var_v0 = var_v1 | 0x10;
     if (arg2 >= 3) {
@@ -187,6 +161,7 @@ s32 __repair_branch_var_v1_5;
         }
     }
     (*(s32 *)((s8 *)temp_v1_16 + 4)) = var_v0;
+    dlp = &D_800AD1E4;
     NEXT(temp_v1_17);
     (*(s32 *)((s8 *)temp_v1_17 + 0)) = 0xE6000000;
     (*(s32 *)((s8 *)temp_v1_17 + 4)) = 0;
@@ -202,39 +177,25 @@ s32 __repair_branch_var_v1_5;
     if (var_a0 >= 0x800) {
         var_a0 = 0x7FF;
     }
+    var_a0 = ((var_a0 & 0xFFF) << 0xC) | 0x07000000;
     if ((arg2 / 16) > 0) {
         var_v0_3 = (var_v1_2 / (s32) (arg2 / 16)) & 0xFFF;
     } else {
         var_v0_3 = var_v1_2 & 0xFFF;
     }
-    (*(s32 *)((s8 *)temp_v1_18 + 4)) = (s32) (((var_a0 & 0xFFF) << 0xC) | 0x07000000 | var_v0_3);
+    (*(s32 *)((s8 *)temp_v1_18 + 4)) = (var_a0 | var_v0_3);
+    dlp = &D_800AD1E4;
     NEXT(temp_v1_19);
     (*(s32 *)((s8 *)temp_v1_19 + 0)) = 0xE7000000;
     (*(s32 *)((s8 *)temp_v1_19 + 4)) = 0;
     NEXT(temp_v1_20);
     (*(s32 *)((s8 *)temp_v1_20 + 0)) = (s32) (((((s32) (((s32) (arg2 << 0x10) >> 0x11) + 7) >> 3) & 0x1FF) << 9) | 0xF5400000);
-    guard_value = (arg3 < 3);
-    var_v1_3 = 0x4000;
-    if (guard_value) {
-    } else if (arg3 < 5) {
-        var_v1_3 = 0x8000;
-    } else if (arg3 < 9) {
-        var_v1_3 = 0xC000;
-    } else if (arg3 < 0x11) {
-        var_v1_3 = 0x10000;
-    } else if (arg3 < 0x21) {
-        var_v1_3 = 0x14000;
-    } else if (arg3 < 0x41) {
-        var_v1_3 = 0x18000;
-    } else guard_value_3 = (arg3 < 0x81);
-    var_v1_3 = 0x1C000;
-    if (guard_value_3) {
-    } else if (arg3 < 0x101) {
-        var_v1_3 = 0x20000;
-    } else if (arg3 < 0x201) {
-        var_v1_3 = 0x24000;
-    } else {
-        var_v1_3 = (-(arg3 >= 0x401) & 0x2C000) | 0x28000;
+    {
+        s32 height = (s16)arg3;
+        var_v1_3 = height < 3 ? 0x4000 : height < 5 ? 0x8000 : height < 9 ? 0xC000 :
+            height < 0x11 ? 0x10000 : height < 0x21 ? 0x14000 : height < 0x41 ? 0x18000 :
+            height < 0x81 ? 0x1C000 : height < 0x101 ? 0x20000 : height < 0x201 ? 0x24000 :
+            ((-(height >= 0x401) & 0x2C000) | 0x28000);
     }
     var_v0_4 = var_v1_3 | 0x10;
     if (arg2 >= 3) {
@@ -268,6 +229,7 @@ s32 __repair_branch_var_v1_5;
         }
     }
     (*(s32 *)((s8 *)temp_v1_20 + 4)) = var_v0_4;
+    dlp = &D_800AD1E4;
     NEXT(temp_a0);
     (*(s32 *)((s8 *)temp_a0 + 0)) = 0xF2000000;
     (*(s32 *)((s8 *)temp_a0 + 4)) = (s32) ((((((s32) (arg2 << 0x10) >> 0xE) - 4) & 0xFFF) << 0xC) | ((((s32) (arg3 << 0x10) >> 0xE) - 4) & 0xFFF));

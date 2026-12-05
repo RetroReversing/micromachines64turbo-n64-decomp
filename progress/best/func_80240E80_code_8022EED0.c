@@ -12,8 +12,7 @@ void func_80240E80_code_8022EED0(void)
   s32 var_v1;
   u8 temp_s0;
 
-  base = &D_800BD09E[0];
-  temp_s0 = D_800BD09E[0];
+  { u8 *p = D_800BD09E; temp_s0 = *p; }
   switch (D_800BD09E[0])
   {
   case 9:
@@ -37,7 +36,7 @@ void func_80240E80_code_8022EED0(void)
     var_v1 = temp_s0;
     break;
   case 0xE:
-    D_800BD09E[0] = 0xE;
+    D_800BD09E[0] = 0xB;
     var_v1 = temp_s0;
     break;
   default:

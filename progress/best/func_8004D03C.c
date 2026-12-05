@@ -1,5 +1,8 @@
 s32 func_8004CD20();
-s32 func_8004CE80(f32, int, void *, s32, s32);
+s32 func_8004CE80(f32, void *, s32, s32);
+#define FORMAT_FLOAT(f, ignored, dest, len, prec) ({ unsigned int room = 0x23; unsigned int off = D_800B3C00 * 0x34; char *base = D_800B3C10 + (var_s0 & 255); func_8004CE80(f, base + off, (room - var_s0) & 255, prec); })
+#define func_8004CE80(f, ignored, dest, len, prec) FORMAT_FLOAT(f, ignored, dest, len, prec)
+#define FORMAT_INT() ({ unsigned int room = 0x23; unsigned int off = D_800B3C00 * 0x34; char *base = D_800B3C10 + (var_s0 & 255); func_8004CD20(*var_fp, base + off, (room - var_s0) & 255, 0xA, 0, 0); })
 extern u16 D_800B3C00;
 extern char D_800B3C10[];
 extern char D_800B3C33[];
@@ -107,7 +110,8 @@ s32 func_8004D03C(u8 *arg0, s16 arg1, s16 arg2, f32 arg3, f32 arg4, f32 arg5, s3
         if (flag)
         {
           
-          if (((u32) ((temp_v1_2) & 0xFF)) >= 6U)
+          var_s4 = temp_v1_2;
+          if (((u32) ((var_s4) & 0xFF)) >= 6U)
           {
             var_s4 = 5;
           }
@@ -138,7 +142,7 @@ s32 func_8004D03C(u8 *arg0, s16 arg1, s16 arg2, f32 arg3, f32 arg4, f32 arg5, s3
           {
             if (((u32) (var_s2 & 0xFF)) < 3U)
             {
-              var_s0 += func_8004CE80(*var_s5, var_a0, ((D_800B3C00 * 0x34) + (var_s0 & 0xFF)) + D_800B3C10, (0x23 - var_s0) & 0xFF, 5 & 0xFF);
+              var_s0 += func_8004CE80(*var_s5, var_a0, ((D_800B3C00 * 0x34) + (var_s0 & 0xFF)) + D_800B3C10, (0x23 - var_s0) & 0xFF, var_s4 & 0xFF);
               var_s2 += 1;
               temp_v0_2 = var_s2 & 0xFF;
               if (temp_v0_2 == 1)
@@ -166,7 +170,7 @@ s32 func_8004D03C(u8 *arg0, s16 arg1, s16 arg2, f32 arg3, f32 arg4, f32 arg5, s3
           {
             if (((u32) (var_s6 & 0xFF)) < 3U)
             {
-              var_s0 += func_8004CD20(*var_fp, (D_800B3C00 * 0x34) + ((var_s0 & 0xFF) + D_800B3C10), (0x23 - var_s0) & 0xFF, 0xA, 0, 0);
+              var_s0 += FORMAT_INT();
               var_s6 += 1;
               temp_v0_3 = var_s6 & 0xFF;
               if (temp_v0_3 == 1)
@@ -192,7 +196,7 @@ s32 func_8004D03C(u8 *arg0, s16 arg1, s16 arg2, f32 arg3, f32 arg4, f32 arg5, s3
           }
           else if ((*((u8 *) var_s1)) == 0x25)
           {
-            *((u8 *) (inline_fn(D_800B3C00, D_800B3C10) + (var_s0 & 0xFF))) = 0x25;
+            { s32 off = D_800B3C00 * 0x34; u32 pos = var_s0 & 255; char *base = D_800B3C10 + off; base[pos] = 0x25; }
             goto block_43;
           }
           else if ((*((u8 *) var_s1)) == 0x73)
@@ -221,7 +225,7 @@ s32 func_8004D03C(u8 *arg0, s16 arg1, s16 arg2, f32 arg3, f32 arg4, f32 arg5, s3
       }
       else
       {
-        *((u8 *) (((D_800B3C00 * 0x34) + D_800B3C10) + (var_s0 & 0xFF))) = *((u8 *) var_s1);
+        { s32 off = D_800B3C00 * 0x34; u32 pos = var_s0 & 255; char *base = D_800B3C10 + off; base[pos] = *(u8 *)var_s1; }
         block_43:
         var_s0 += 1;
 

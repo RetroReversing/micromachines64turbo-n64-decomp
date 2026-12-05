@@ -209,10 +209,10 @@ s32 __repair_phase_temp_a0_2;
     {
       func_80030A40(__repair_phase_temp_a0_2);
       *((s16 *) (((char *) arg0) + 0x234)) = -1;
-      var_v1 = var_s3 & 0x2026;
     }
-    temp_v0_5 = (temp_s2 & 0x2026) != 0;
+    var_v1 = var_s3 & 0x2026;
     temp_v1_7 = var_v1 != 0;
+    temp_v0_5 = (temp_s2 & 0x2026) != 0;
     if (temp_v1_7 & (temp_v1_7 ^ temp_v0_5))
     {
       do
@@ -489,7 +489,7 @@ s32 __repair_phase_temp_a0_2;
         while (0);
       }
     }
-    temp_s1 = var_s1_2 + (((s16) (*((s16 *) (((char *) arg0) + 0xB6)))) / 64);
+    var_s1_2 += (((s16) (*((s16 *) (((char *) arg0) + 0xB6)))) / 64);
     loop_goto_1:
     {
       do
@@ -503,12 +503,12 @@ s32 __repair_phase_temp_a0_2;
     {
       goto loop_goto_1;
     }
-    temp_s1_2 = temp_s1 & 0xFFF;
-    *((s16 *) (((char *) arg0) + 0xCE)) = temp_s1_2;
+    var_s1_2 &= 0xFFF;
+    *((s16 *) (((char *) arg0) + 0xCE)) = var_s1_2;
     temp_a0_4 = *((s32 **) (((char *) arg0) + 0xEC));
     if (temp_a0_4 != NULL)
     {
-      *((s16 *) (((char *) temp_a0_4) + 0xC)) = temp_s1_2;
+      *((s16 *) (((char *) temp_a0_4) + 0xC)) = var_s1_2;
     }
   }
 }

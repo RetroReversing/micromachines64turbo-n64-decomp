@@ -17,7 +17,7 @@ inline static s32 *inline_fn2()
 
 volatile unsigned short func_8023F3A8_code_8022EED0(s32 arg0, s8 *arg1)
 {
-    s32 *__base_D_800BC804;
+    u8 * const __base_D_800BC804 = (u8 *)&D_800BC804;
   s32 __repair_temp_v1_2_wide_;
   s32 __repair_temp_v1_2_wide;
   s32 __repair_temp_v1_wide_;
@@ -63,30 +63,21 @@ volatile unsigned short func_8023F3A8_code_8022EED0(s32 arg0, s8 *arg1)
     goto block_27;
   }
   block_9:
-  if ((*((u8 *) (((s8 *) inline_fn2()) + 0xB))) != 0)
   {
-    var_v1 = (*((u8 *) (((s8 *) inline_fn2()) + 0))) + 5;
-    var_v0_3 = var_v1;
-    if (var_v1 < 0)
-    {
-      do { __repair_temp_v1_2_wide = (*((u8 *) (((s8 *) inline_fn2()) + 0))); } while (0); var_v0_3 = __repair_temp_v1_2_wide + 8;
+    u8 *p = (u8 *)&D_800BCFA9;
+    s32 idx;
+    if (((u8 *)&D_800BCFA9)[0xB] != 0) {
+      idx = p[0];
+      var_v1 = idx + 5;
+      var_v0_3 = var_v1 >= 0 ? var_v1 : idx + 8;
+    } else {
+      idx = *(u8 *)&D_800BCFA9;
+      var_v1 = idx + 3;
+      var_v0_3 = var_v1 >= 0 ? var_v1 : idx + 6;
     }
+    var_v0_3 &= 0x1FC;
+    p[0] = var_v1 - var_v0_3;
   }
-  else
-  {
-    var_v1 = (*((u8 *) (((s8 *) inline_fn2()) + 0))) + 3;
-    if (var_v1 >= 0)
-    {
-      var_v0_3 = var_v1;
-    }
-    else
-    {
-      var_v0_3 = (*((u8 *) (((s8 *) inline_fn2()) + 0))) + 6;
-    }
-  }
-
-  var_v0_3 &= 0x1FC;
-  *((u8 *) (((s8 *) inline_fn2()) + 0)) = (u8) (var_v1 - var_v0_3);
   var_v0 = 0;
   if (!(arg0 & 0xFF))
   {
@@ -118,7 +109,7 @@ volatile unsigned short func_8023F3A8_code_8022EED0(s32 arg0, s8 *arg1)
       }
       goto block_27;
     }
-    *((s8 *) (((s8 *) (__base_D_800BC804)) + ((*((u8 *) (((s8 *) inline_fn2()) + 0))) * 0x134))) = 0;
+    (D_800BC007 + 0x7FD)[(*(u8 *)&D_800BCFA9) * 0x134] = 0;
     var_v0_2 = 4;
     goto block_27;
   }

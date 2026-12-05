@@ -21,7 +21,7 @@ extern s32 D_800BD0A4;
 s32 func_80056A30(void)
 {
     s32 temp_s1;
-    s32 temp_v0;
+    u8 temp_v0;
     s32 var_a0_4;
     u8 temp_s0;
 
@@ -63,7 +63,7 @@ s32 func_80056A30(void)
         if ((((u8 *)D_80096A0C)[0x70] == 8) && (D_800BBC79[0] != 0)) {
             D_800BBC79[-1] = 3;
             D_800BBC79[1] = 1;
-        } else if (((u32)(*(volatile u8 *)((u8 *)D_80096A0C + 0x70) - 3) < 2) ||
+        } else if (((u32)(((u8 *)*(void *volatile *)&D_80096A0C)[0x70] - 3) < 2) ||
                    ((((u8 *)D_80096A0C)[0x70] == 9) && (D_800BBC79[0] >= ((u8 *)D_80096A0C)[0x6E] - 2)) ||
                    (D_800BBC79[0] >= ((u8 *)D_80096A0C)[0x6E] - 1)) {
             D_800BBC78[0] = 3;
@@ -112,9 +112,7 @@ do_update:
                     func_800572EC(&D_800BBC78[6], 2, 0x1E, 0, 0, 0x2000, 1);
                     func_800572EC(&D_800BBC78[5], 0, 1, 0, 0, 0, 1);
                     func_80031B14(9);
-                    return 0;
                 }
-                return 0;
             }
         }
         return 0;

@@ -1,3 +1,4 @@
+static __inline__ s32 __repair_inline(s32 a) { return a; }
 u32 func_800296B0();
 s32 func_80049630();
 extern char D_800BE270[];
@@ -24,8 +25,10 @@ void func_800D7800(u8 *arg0)
   {
     *((u16 *) (arg0 + 0x56)) = *((u16 *) (arg0 + 0x54));
   }
- do { var_a1 = (*((u16 *) (arg0 + 0x56))) + 1; } while (0);
-  if (((s16) var_a1) > ((s32) (*((u16 *) (arg0 + 0x58)))))
+  tmpA = __repair_inline(*(u16 *)(arg0 + 0x56) + 1);
+  var_a1 = tmpA;
+  tmpA = (s16)tmpA;
+  if (*(u16 *)(arg0 + 0x58) < tmpA)
   {
     var_a1 = *((u16 *) (arg0 + 0x54));
   }
@@ -63,3 +66,4 @@ void func_800D7800(u8 *arg0)
   *((s16 *) (arg0 + 0x3C)) = 0;
   *((s16 *) (arg0 + 0x50)) = (s16) ((func_800296B0(0x7FFF) >> 8) + 0xF0);
 }
+

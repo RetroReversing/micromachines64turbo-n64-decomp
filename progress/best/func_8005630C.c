@@ -114,7 +114,18 @@ volatile unsigned char func_8005630C(void)
   else
   {
     temp_v1_2 = *((u8 *) (((char *) D_80096A0C) + 0x70));
- { if (temp_v1_2 != 9) { if (inline_fn(temp_v1_2) < 0xA) { if (((s32) temp_v1_2) < 5) { if (((s32) temp_v1_2) < 3) { {var_a1 = func_800EA908(0xD7); var_a2 = var_a2 & 0xFF; goto block_22;} } goto block_20; } {var_a1 = func_800EA908(0xD7); var_a2 = var_a2 & 0xFF; goto block_22;} } { { do { temp_s0_4 = 0xA; } while (0); } } if (temp_v1_2 != temp_s0_4) { block_21: var_a1 = func_800EA908(0xD7); var_a2 = var_a2 & 0xFF; goto block_22; } block_20: func_80059360(&D_800BBBA8, (u8 *) func_800EA908(0x5B)); } else { { do { do { do { temp_s0_4 = func_800EA908(0x59); } while (0); } while (0); } while (0); } var_a1 = temp_s0_4; do { var_a2 = func_80057DF0(temp_s2 & 0xFF); } while (0); block_22: sprintf(&D_800BBBA8, var_a1, (long long) var_a2); } }
+    switch (temp_v1_2) {
+    case 9:
+      temp_s0_4 = func_800EA908(0x59);
+      sprintf(&D_800BBBA8, temp_s0_4, func_80057DF0(temp_s2 & 0xFF));
+      break;
+    case 3: case 4: case 10:
+      func_80059360(&D_800BBBA8, (u8 *)func_800EA908(0x5B));
+      break;
+    default:
+      sprintf(&D_800BBBA8, func_800EA908(0xD7), (u8)var_a2);
+      break;
+    }
   }
   func_80225034_code_80222D60((&D_800BBC78.unk0) - 0x108, D_800BBC78.unk0 == 2, 0x1800);
   func_80224D84_code_80222D60((&D_800BBC78.unk0) - 0xD0, ((&D_800BBC78.unk0) - 0xD0) - 0x38, 1);

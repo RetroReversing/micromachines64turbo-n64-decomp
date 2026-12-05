@@ -65,9 +65,7 @@ void func_80053270(void)
   {
     temp_v1 = D_800B8564;
     temp_v1_old = temp_v1;
-    temp = temp_v1 + 1;
-    temp_v1 = temp;
-    D_800B8564 = temp_v1;
+    D_800B8564 = temp_v1 + 1;
     temp_s3 = (temp_v1_old * 0xA) + ((u8 *)&D_80095ED0);
     temp_v1_2 = *((s16 *) (((char *) temp_s3) + 0));
     switch (temp_v1_2)
@@ -131,14 +129,16 @@ void func_80053270(void)
 
       case 3:
         var_s2 = 0;
+        temp = D_80093264[0];
         for (; var_s2 < 8; var_s2++)
       {
-        if ((D_800B8584[(var_s2 * 2) + var_s2].f0 != 0) && (D_80093264[0] == 1))
+        if (!D_800B8584[(var_s2 * 2) + var_s2].f0) continue;
+        if (temp == 1)
         {
-          var_a1 = (u32) ((var_s2 * 0x270) + ((u8 *)&D_802081A8));
-          *((u16 *) (((char *) ((void *) var_a1)) + 0x3C)) = (u16) (*((s16 *) (((char *) temp_s3) + 2)));
-          *((u16 *) (((char *) ((void *) var_a1)) + 0x3E)) = (u16) (*((s16 *) (((char *) temp_s3) + 4)));
-          *((u16 *) (((char *) ((void *) var_a1)) + 0x40)) = (u16) (*((s16 *) (((char *) temp_s3) + 6)));
+          temp_s0_4 = (var_s2 * 0x270) + ((u8 *)&D_802081A8);
+          ((u16 *)temp_s0_4)[0x1E] = ((u16 *)temp_s3)[1];
+          ((u16 *)temp_s0_4)[0x1F] = ((u16 *)temp_s3)[2];
+          ((u16 *)temp_s0_4)[0x20] = ((u16 *)temp_s3)[3];
         }
       }
 
@@ -192,17 +192,17 @@ void func_80053270(void)
         }
         }
         D_80100669 = 0;
-        var_a0 = sp20[0];
-        var_a1 = sp20[1];
-        var_a2 = sp20[2];
-        func_800E4974(var_a0, var_a1, var_a2, 1);
+        { s32 param = *(s16 *)((char *)temp_s3 + 8);
+        func_800E4974(sp20[0], sp20[1], sp20[2], 1, param); }
         return;
 
       case 6:
         var_s2 = 0;
+        temp = D_80093264[0];
         for (; var_s2 < 8; var_s2++)
       {
-        if ((D_800B8584[(var_s2 * 2) + var_s2].f0 != 0) && (D_80093264[0] == 1))
+        if (!D_800B8584[(var_s2 * 2) + var_s2].f0) continue;
+        if (temp == 1)
         {
           temp_s0_4 = (var_s2 * 0x270) + ((u8 *)&D_802081A8);
           *((s16 *) (((char *) temp_s0_4) + 0x3C)) = (s16) (((s32) (((*((s16 *) (((char *) temp_s3) + 2))) - (*((s32 *) (((char *) temp_s0_4) + 0xD4)))) << 8)) / ((s16) (*((s16 *) (((char *) temp_s3) + 8)))));
@@ -224,7 +224,7 @@ void func_80053270(void)
         var_a1 = (s32) (*((s16 *) (((char *) temp_s3) + 4)));
         var_a2 = (s32) (*((s16 *) (((char *) temp_s3) + 6)));
       {
-        func_800E4974((s16) var_a0, (s16) var_a1, (s16) var_a2, 1);
+        func_800E4974(var_a0, var_a1, var_a2, 1, *(s16 *)((char *)temp_s3 + 8));
         return;
       }
 

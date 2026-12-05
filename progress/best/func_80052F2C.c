@@ -74,11 +74,11 @@ unsigned long func_80052F2C(void *arg0, u32 arg1)
       *((s32 *) (((u8 *) arg0) + 0x1F4)) = d;
       v = d * 0x4B;
       temp_v0 = v;
-      t = (s16) (v / 0x1000);
+      temp_v0 = v / 0x1000;
       p = *((void **) (((u8 *) arg0) + 0xEC));
       if (p != NULL)
     {
-      func_8006EA48(p, t, t);
+      func_8006EA48(p, (s16)temp_v0, (s16)temp_v0);
       *((s8 *) (((u8 *) (*((void **) (((u8 *) arg0) + 0xEC)))) + 0x19)) = 0;
     }
       *((s8 *) (((u8 *) arg0) + 0x22A)) = 1;

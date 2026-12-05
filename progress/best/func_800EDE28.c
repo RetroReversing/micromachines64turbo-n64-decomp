@@ -81,9 +81,12 @@ void func_800EDE28(unsigned int arg0, unsigned int arg1, s16 arg2)
   temp_v1 = *((u16 *) (((char *) D_80108220) + 0x898));
   temp2 = (s32) temp_v1;
   temp = temp2;
-  if ((temp >= 0x15) || (temp2 < 0x11))
+  if (temp < 0x15) {
+    if (temp2 >= 0x11) goto texture_ready;
+  }
   {
-    if ((((inline_fn((s32)(s16)arg0, 6) | inline_fn((s32)(s16)arg0, 0xA)) != 0) || ((temp2 = ((u32) (var_a1 - 0x10)) < 2U, (temp2 & inline_fn(arg0, 5)) != 0))) || (temp2 & inline_fn(arg0, 0x11)))
+    arg0 = (s16)arg0;
+    if (((inline_fn(arg0, 6) | inline_fn(arg0, 0xA)) != 0) || ((temp2 = ((u32) (var_a1 - 0x10)) < 2U, (temp2 & inline_fn(arg0, 5)) != 0)) || (temp2 & inline_fn(arg0, 0x11)))
     {
       s32 *var_v0_a1;
       var_v0_a1 = &D_E05C2A0;
@@ -140,6 +143,7 @@ void func_800EDE28(unsigned int arg0, unsigned int arg1, s16 arg2)
       D_80108140 = var_v0_a2;
     }
   }
+texture_ready:
   __base_D_800AD1E4 = &D_800AD1E4;
   temp_v1_3 = *__base_D_800AD1E4;
   *__base_D_800AD1E4 = temp_v1_3 + 8;
@@ -220,9 +224,9 @@ void func_800EDE28(unsigned int arg0, unsigned int arg1, s16 arg2)
     temp_t3 = ((var_t1 * 4) & 0xFFF) << 0xC;
     temp_t2 = (((var_t1 + 0x20) * 4) & 0xFFF) << 0xC;
     temp_v1_20 = arg1 + var_t1;
-    temp_t4 = ((temp_v1_20 * 4) & 0xFFF) << 0xC;
     temp_t6 = (((temp_v1_20 + 0x20) * 4) & 0xFFF) << 0xC;
     temp_t5 = (s16) arg2;
+    temp_t4 = ((temp_v1_20 * 4) & 0xFFF) << 0xC;
     loop_19:
     temp_v1_21 = *__base_D_800AD1E4;
 
@@ -291,6 +295,7 @@ void func_800EDE28(unsigned int arg0, unsigned int arg1, s16 arg2)
     var_t1 += 0x20;
   }
   while (var_t1 < 0xE0U);
+  __base_D_800AD1E4 = &D_800AD1E4;
   temp_v1_30 = *__base_D_800AD1E4;
   *__base_D_800AD1E4 = temp_v1_30 + 8;
   *((s32 *) (((char *) temp_v1_30) + 0)) = 0xE7000000;

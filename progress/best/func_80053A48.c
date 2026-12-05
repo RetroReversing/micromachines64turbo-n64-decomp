@@ -18,7 +18,7 @@ inline static s8 *inline_fn(s16 *arg0)
   return (s8 *) arg0;
 }
 
-void func_80053A48(s16 arg0, f32 unused_parameter, s32 arg1)
+void func_80053A48(s16 arg0, s32 arg1)
 {
   
 s32 __repair_phase___index_D_800B8594;
@@ -54,14 +54,11 @@ s32 __repair_phase___index_D_800B8594;
     while (0);
   }
   while (0);
-  temp2 = var_s4 * 4;
-  a0x = arg0;
-  var_v0 = temp2;
-  key = a0x;
+  key = arg0;
+  var_v0 = var_s4 * 4;
   do
   {
-    temp2 = key * 0x18;
-    temp_s1 = ((var_v0 + var_s4) * 2) + D_80095ED0;
+    temp_s1 = (var_s4 * 10) + D_80095ED0;
     temp_v1 = *((s16 *) (inline_fn(temp_s1) + 0));
     var_s4 += 1;
     switch (temp_v1)
@@ -81,10 +78,10 @@ s32 __repair_phase___index_D_800B8594;
         break;
 
       case 3:
-        arg1 = key * 0x18;
-        *((s16 *) (D_800B8588 + arg1)) = (u16) (*((s16 *) (inline_fn(temp_s1) + 2)));
-        *((s16 *) (D_800B858A + arg1)) = (u16) (*((s16 *) (inline_fn(temp_s1) + 4)));
-        *((s16 *) (D_800B858C + arg1)) = (u16) (*((s16 *) (inline_fn(temp_s1) + 6)));
+        var_v0 = key * 0x18;
+        *((s16 *) (D_800B8588 + var_v0)) = (u16) (*((s16 *) (inline_fn(temp_s1) + 2)));
+        *((s16 *) (D_800B858A + var_v0)) = (u16) (*((s16 *) (inline_fn(temp_s1) + 4)));
+        *((s16 *) (D_800B858C + var_v0)) = (u16) (*((s16 *) (inline_fn(temp_s1) + 6)));
         break;
 
       case 5:
@@ -110,11 +107,12 @@ s32 __repair_phase___index_D_800B8594;
         break;
 
       case 6:
-        var_s2 = (u32) ((key * 0x270) + D_802081A8);
-        *((s16 *) (D_800B8588 + temp2)) = (s16) (((s32) (((*((s16 *) (inline_fn(temp_s1) + 2))) - (*((s32 *) (inline_fn(((void *) var_s2)) + 0xD4)))) << 8)) / ((s16) (*((u16 *) (inline_fn(temp_s1) + 8)))));
-        *((s16 *) (D_800B858A + temp2)) = (s16) (((s32) (((*((s16 *) (inline_fn(temp_s1) + 4))) - (*((s32 *) (inline_fn(((void *) var_s2)) + 0xD8)))) << 8)) / ((s16) (*((u16 *) (inline_fn(temp_s1) + 8)))));
-        temp_a0 = (s16) (*((u16 *) (inline_fn(temp_s1) + 8)));
-        *((s16 *) (D_800B858C + temp2)) = (((s32) (((*((s16 *) (inline_fn(temp_s1) + 6))) - (*((s32 *) (inline_fn(((void *) var_s2)) + 0xDC)))) << 8)) / temp_a0) - (temp_a0 * 0x64);
+        temp_s0 = (key * 0x270) + D_802081A8;
+        temp2 = key * 0x18;
+        *((s16 *) (D_800B8588 + temp2)) = (s16) (((temp_s1[1] - *(s32 *)(inline_fn(temp_s0) + 0xD4)) << 8) / temp_s1[4]);
+        *((s16 *) (D_800B858A + temp2)) = (s16) (((temp_s1[2] - *(s32 *)(inline_fn(temp_s0) + 0xD8)) << 8) / temp_s1[4]);
+        temp_a0 = temp_s1[4];
+        *((s16 *) (D_800B858C + temp2)) = (((temp_s1[3] - *(s32 *)(inline_fn(temp_s0) + 0xDC)) << 8) / temp_a0) - (temp_a0 * 0x64);
         break;
 
     case 1:
@@ -145,10 +143,10 @@ s32 __repair_phase___index_D_800B8594;
     var_v0 = var_s4 * 4;
   }
   while ((temp_v0 != 3) & (temp_v0 != 6));
-  arg1 = 0;
-  for (; arg1 < 8; arg1++)
+  temp = 0;
+  do
   {
-    temp_v1_2 = ((arg1 * 2) + arg1) * 8;
+    temp_v1_2 = ((temp * 2) + temp) * 8;
     if (((*(D_800B8584 + temp_v1_2)) != 0) && ((*((s16 *) (D_800B8586 + temp_v1_2))) == ((s16) sp36)))
     {
       if ((var_s2 - D_800B8570) < (*((s32 *) (D_800B8580 + temp_v1_2))))
@@ -156,7 +154,7 @@ s32 __repair_phase___index_D_800B8594;
         var_s2 = (*((s32 *) (D_800B8580 + temp_v1_2))) + D_800B8570;
       }
     }
-  }
+  } while (++temp < 8);
 
   *((s32 *) (D_800B8580 + (((s16) ((u16) sp2E)) * 0x18))) = var_s2;
   if (((((u32) ((sp36 - 0xB) & 0xFFFF)) < 2U) & (((s16) ((u16) sp2E)) == 0)) && (D_80093268 == 0))

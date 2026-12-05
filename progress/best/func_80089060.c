@@ -77,7 +77,7 @@ long func_80089060(void *arg0, volatile int arg1)
     *((f32 *) (((char *) arg0) + 0x4C)) = (f32) (*((f32 *) inline_fn((char *) arg0, 0x50)));
     temp_v1_2 = *((u8 **) (((char *) arg0) + 4));
     *((u8 **) (((char *) arg0) + 4)) = (u8 *) inline_fn(temp_v1_2, 1);
-    sp18_entry = (s32) (*temp_v1_2);
+    sp18 = (s32) (*temp_v1_2);
     if ((*((u8 *) inline_fn((char *) arg0, 0xD2))) == 0)
     {
       *((u8 *) (((char *) arg0) + 0xBB)) = (u8) (*((u8 *) inline_fn((char *) arg0, 0xD3)));
@@ -174,7 +174,7 @@ long func_80089060(void *arg0, volatile int arg1)
       sp1C = (s32) (*((u16 *) (((char *) arg0) + 0xAE)));
       if ((*((s32 **) (((char *) arg0) + 0x74))) != NULL)
       {
-        sp1C = (s32) (*((s32 *) ((sp1C * 2) + (*((s32 *) (((char *) (*((s32 **) inline_fn((char *) arg0, 0x74)))) + 0x20))))));
+        sp1C = (s32) (*((u16 *) ((sp1C * 2) + (*((s32 *) (((char *) (*((s32 **) inline_fn((char *) arg0, 0x74)))) + 0x20))))));
       }
       else
       {

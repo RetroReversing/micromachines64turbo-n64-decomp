@@ -57,7 +57,7 @@ void func_800D0CC0(void)
   s32 var_t1;
   s32 var_v0;
   s32 var_v0_2;
-  s8 var_a1;
+  s16 var_a1;
   u16 temp_v1_3;
   void *temp_a0;
   void *temp_a0_2;
@@ -69,21 +69,22 @@ void func_800D0CC0(void)
     var_t0 = 0;
   }
   while (0);
-  if (D_80097430 > 0)
+  { s32 count = D_80097430;
+  if (count > 0)
   {
     do
     {
-      {
-        temp_v1 = ((var_t0 << 0x10) >> 0xF) + sp;
-      }
+      int off = (var_t0 << 0x10) >> 0xF;
+      temp_v1 = off + sp;
       __repair_phase_storage.pointer = D_800BD3A0;
-      ((__repair_record_temp_v1 *) temp_v1)->field_10 = *((u16 *) (((var_t0 << 0x10) >> 0xF) + __repair_phase_storage.pointer));
+      ((__repair_record_temp_v1 *) temp_v1)->field_10 = *(u16 *)(off + __repair_phase_storage.pointer);
       ((__repair_record_temp_v1 *) temp_v1)->field_0 = var_t0;
       temp_v0 = var_t0 + 1;
       var_t0 = temp_v0;
     }
-    while (temp_v0 < D_80097430);
-  }
+    while (temp_v0 < count);
+  } }
+  { int sort = D_80097430 - 1 > 0;
   do
   {
     var_t1 = 0;
@@ -92,9 +93,10 @@ void func_800D0CC0(void)
       var_t0 = 0;
     }
     while (0);
-    if ((((D_80097430 - 1) - 1) + 1) >= (0 + 1))
+    if (sort)
     {
-      var_v0_2 = inline_fn();
+      s32 last = D_80097430 - 1;
+      var_v0_2 = var_t0 << 16;
       do
       {
         __repair_phase_storage.value = var_v0_2 >> 0xF;
@@ -127,10 +129,10 @@ void func_800D0CC0(void)
         }
         while (0);
       }
-      while (temp_v0 < (D_80097430 - 1));
+      while (temp_v0 < last);
     }
   }
-  while ((var_t1 & 0xFF) == 1);
+  while ((var_t1 & 0xFF) == 1); }
   var_a1 = 0;
   if (D_8009328E != 0)
   {

@@ -1,157 +1,83 @@
 extern s32 (*D_80124FF0)(u32, u32);
-extern s32 D_80124FF4;
-extern s32 D_80124FF8;
-extern s32 D_80124FFC;
-inline static int inline_fn(s32 arg0)
+extern s32 D_80124FF4, D_80124FF8, D_80124FFC;
+void func_800E3640(u32 lo, u32 hi)
 {
-  return arg0 != 0;
-}
-
-void func_800E3640(u32 arg0, u32 arg1)
-{
-  u32 __repair_entry_var_s6;
-  
-  s32 var_s2;
-s32 __repair_phase_var_s2;
-  
-s32 __repair_phase_var_v1;
-s32 __repair_phase___repair_phase_var_v1;
-  u32 temp_s1_1;
-  u32 temp_s1_2;
-  u32 var_s0;
-  u32 var_s1;
-  
-  u32 var_s3;
-  u32 var_s4;
-  u32 var_s5;
-  u32 var_s6;
-  u32 var_v0;
-  u8 temp_a0;
-  u32 temp;
-  do
-  {
-    var_s5 = arg0;
-    var_s6 = arg1;
-    __repair_phase_var_v1 = var_s6 - var_s5;
-  }
-  while (0);
-  do
-  {
-    temp = var_s5 + ((((s32) (__repair_phase_var_v1 / ((s32) D_80124FF4))) >> 1) * D_80124FF4);
-    var_s1 = temp;
-    var_s3 = var_s1;
-    __repair_entry_var_s6 = var_s5;
-    do { do { do { if (__repair_phase_var_v1 >= D_80124FFC)
-    {
-      if (D_80124FF0(var_s5, var_s1) > 0)
-      {
-        var_s0 = var_s5;
-        var_s5 = var_s0;
-      }
-      else
-      {
-        var_s0 = var_s1;
-      }
-      temp_s1_1 = __repair_entry_var_s6 - D_80124FF4;
-      if (D_80124FF0(var_s0, temp_s1_1) > 0)
-      {
-        var_v0 = var_s5;
-        if (var_s0 == var_s5)
-        {
-          var_v0 = var_s1;
+    u32 j, i, p, next;
+    s32 n = hi - lo;
+    s32 count;
+    u8 c;
+    do {
+        i = lo + ((n / D_80124FF4) >> 1) * D_80124FF4;
+        p = i;
+        if (n >= D_80124FFC) {
+            n = lo;
+            if (D_80124FF0(lo, i) > 0) j = lo;
+            else j = i;
+            next = hi - D_80124FF4;
+            if (D_80124FF0(j, next) > 0) {
+                j = j != (u32)n ? (u32)n : i;
+                if (D_80124FF0(j, next) < 0) j = next;
+            }
+            if (j != i) {
+                count = D_80124FF4;
+                do {
+                    c = *(u8 *)i;
+                    *(u8 *)i = *(u8 *)j;
+                    i++;
+                    *(u8 *)j = c;
+                    count--;
+                    j++;
+                } while (count);
+            }
         }
-        var_s0 = var_v0;
-        if (D_80124FF0(var_s0, temp_s1_1) < 0)
-        {
-          var_s0 = temp_s1_1;
+        i = lo;
+        j = hi - D_80124FF4;
+        for (;;) {
+            while (i < p && D_80124FF0(i, p) <= 0) i += D_80124FF4;
+            while (p < j) {
+                if (D_80124FF0(p, j) <= 0) {
+                    j -= D_80124FF4;
+                } else {
+                    next = i + D_80124FF4;
+                    if (i == p) {
+                        p = j;
+                        n = j;
+                        goto exchange;
+                    }
+                    n = j;
+                    goto retreat;
+                }
+                j -= D_80124FF4;
+            }
+            if (i == p) break;
+            n = p;
+            p = i;
+            next = i;
+retreat:
+            j -= D_80124FF4;
+exchange:
+            count = D_80124FF4;
+            do {
+                c = *(u8 *)i;
+                *(u8 *)i = *(u8 *)n;
+                i++;
+                *(u8 *)n = c;
+                count--;
+                n++;
+            } while (count);
+            i = next;
         }
-      }
-      if (var_s0 != var_s1)
-      {
-        __repair_phase_var_s2 = D_80124FF4;
-        do
-        {
-          temp_a0 = *((u8 *) var_s1);
-          *((u8 *) var_s1) = *((u8 *) var_s0);
-          var_s1 += 1;
-          *((u8 *) var_s0) = temp_a0;
-          __repair_phase_var_s2 -= 1;
-          var_s0 += 1;
+        j = p;
+        i = j + D_80124FF4;
+        n = j - lo;
+        p = hi - i;
+        if ((s32)p >= n) {
+            if (n >= D_80124FF8) func_800E3640(lo, j);
+            lo = i;
+            n = p;
+        } else {
+            if ((s32)p >= D_80124FF8) func_800E3640(i, hi);
+            hi = j;
         }
-        while (inline_fn(__repair_phase_var_s2));
-      }
-    } } while (0); } while (0); } while (0);
-    var_s1 = var_s5;
-    var_s0 = var_s6 - D_80124FF4;
-  scan:
-    while (var_s1 < var_s3 && D_80124FF0(var_s1, var_s3) <= 0)
-    {
-      var_s1 += D_80124FF4;
-    }
-    while (var_s3 < var_s0)
-    {
-      if (D_80124FF0(var_s3, var_s0) <= 0)
-      {
-        var_s0 -= D_80124FF4;
-        continue;
-      }
-      var_s4 = var_s1 + D_80124FF4;
-      if (var_s1 != var_s3)
-      {
-        __repair_entry_var_s6 = var_s0;
-        block_25:
-        var_s0 -= D_80124FF4;
-      }
-      else
-      {
-        __repair_entry_var_s6 = var_s0;
-        var_s3 = var_s0;
-      }
-      __repair_phase___repair_phase_var_v1 = D_80124FF4;
-      do
-      {
-        temp_a0 = *((u8 *) var_s1);
-        *((u8 *) var_s1) = *((u8 *) __repair_entry_var_s6);
-        var_s1 += 1;
-        *((u8 *) __repair_entry_var_s6) = temp_a0;
-        __repair_phase___repair_phase_var_v1 -= 1;
-        __repair_entry_var_s6 += 1;
-      }
-      while (inline_fn(__repair_phase___repair_phase_var_v1));
-      var_s1 = var_s4;
-      goto scan;
-    }
-
-    __repair_entry_var_s6 = var_s3;
-    if (var_s1 == var_s3)
-    {
-      temp_s1_2 = var_s3 + D_80124FF4;
-      var_s2 = var_s3 - var_s5;
-      __repair_phase_var_v1 = var_s6 - temp_s1_2;
-      if (__repair_phase_var_v1 >= var_s2)
-      {
-        if (var_s2 >= D_80124FF8)
-        {
-          func_800E3640(var_s5, var_s3);
-        }
-        var_s5 = temp_s1_2;
-        var_s2 = __repair_phase_var_v1;
-      }
-      else
-      {
-        if (__repair_phase_var_v1 >= D_80124FF8)
-        {
-          func_800E3640(temp_s1_2, var_s6);
-        }
-        var_s6 = var_s3;
-      }
-    }
-    else
-    {
-      var_s3 = var_s1;
-      var_s4 = var_s1;
-      goto block_25;
-    }
-  }
-  while (var_s2 >= D_80124FF8);
+    } while (n >= D_80124FF8);
 }

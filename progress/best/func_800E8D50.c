@@ -25,41 +25,24 @@ void func_800E8D50(void *arg0) {
         var_s3 = temp;
     }
     var_s2 = temp_v0;
-    if ((u32) (temp_v1_2 & 0xFF) >= temp_v0) {
-        var_s0 = 0;
-        for (;;) {
-            temp_s1 = var_s2 & 0xFF;
-loop_6:
+    for (; var_s2 <= temp_v1_2; var_s2++) {
+        for (var_s0 = 0; ; var_s0++) {
             temp_v0 = (*(u8 *)((s8 *)D_80096A0C + 0x70));
             temp_v1 = var_s0 & 0xFF;
             if ((temp_v0 == 4) || (temp_v0 == 6)) {
-                var_v0 = temp_v1 < (s32) *(D_80100A8C + temp_s1);
+                var_v0 = temp_v1 < (s32) D_80100A8C[var_s2];
             } else {
-                var_v0 = temp_v1 < (s32) *(D_80100A48 + temp_s1);
+                var_v0 = temp_v1 < (s32) D_80100A48[var_s2];
             }
-            if (var_v0 != 0) {
-                if (func_800E8BDC(arg0, var_s2 & 0xFF, var_s0 & 0xFF) == 3) {
-                    break;
-                }
-                var_s0 += 1;
-                goto loop_6;
-            } else {
-                var_s2 += 1;
-                var_s0 = 0;
-                if (temp_v1_2 < (u32) (var_s2 & 0xFF)) {
-                    goto block_14;
-                }
-                continue;
-            }
-            break;
+            if (!var_v0) break;
+            if (func_800E8BDC((s32)arg0, var_s2, var_s0 & 0xFF) == 3) return;
         }
-    } else {
-block_14:
+    }
+    {
         if ((u32) (var_s3 & 0xFF) >= 7U) {
             var_s3 = 6;
         }
-        temp_v1_2 = (*(u8 *)((s8 *)D_80096A0C + 0x70));
-        switch (temp_v1_2) {
+        switch (*(u8 *)((s8 *)D_80096A0C + 0x70)) {
         case 0:
             if ((u8) (*(u8 *)((s8 *)arg0 + 0x372)) < (u32) (var_s3 & 0xFF)) {
                 (*(u8 *)((s8 *)arg0 + 0x372)) = var_s3;

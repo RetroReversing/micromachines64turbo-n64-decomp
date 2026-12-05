@@ -62,28 +62,23 @@ void func_80047AF4(void *arg0) {
         }
         if (M2C_FIELD(arg0, s16 *, 0xB8) == 0) {
             var_a1 = M2C_FIELD(arg0, u16 *, 0xCE) & 0xFFF;
-            temp_a2 = (temp_a0 << 8) - M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x138), s16 *, 0xC);
+            temp_v1 = temp_a0 << 8;
+            temp_a2 = temp_v1 - M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x138), s16 *, 0xC);
             temp_a0 = (((var_a1 - temp_a2) + 0x800) & 0xFFF) - 0x800;
             var_v0 = temp_a0;
             if (temp_a0 < 0) {
                 var_v0 = -var_v0;
             }
-            var_v0_2 = -temp_a0;
-            if (var_v0 < M2C_FIELD(arg0, s16 *, 0x1E4)) {
+            temp_v1 = M2C_FIELD(arg0, s16 *, 0x1E4);
+            if (var_v0 < temp_v1) {
                 var_a1 = temp_a2;
-                goto block_19;
-            }
-            if (temp_a0 > 0) {
-                
-                var_a1 -= (M2C_FIELD(arg0, s16 *, 0x1E4));
-                var_v0_2 = -(M2C_FIELD(arg0, s16 *, 0x1E4));
-                goto block_19;
-            }
-            if (temp_a0 < 0) {
+                M2C_FIELD(arg0, s16 *, 0xBA) = -temp_a0;
+            } else if (temp_a0 > 0) {
+                var_a1 -= M2C_FIELD(arg0, s16 *, 0x1E4);
+                M2C_FIELD(arg0, s16 *, 0xBA) = -M2C_FIELD(arg0, s16 *, 0x1E4);
+            } else if (temp_a0 < 0) {
                 var_a1 += M2C_FIELD(arg0, s16 *, 0xBA);
-                var_v0_2 = (s16) (u16) M2C_FIELD(arg0, s16 *, 0x1E4);
-block_19:
-                M2C_FIELD(arg0, s16 *, 0xBA) = var_v0_2;
+                M2C_FIELD(arg0, s16 *, 0xBA) = M2C_FIELD(arg0, u16 *, 0x1E4);
             }
             var_a1 += ((s16) M2C_FIELD(arg0, s16 *, 0xB6) / 64);
             M2C_FIELD(arg0, s16 *, 0xB6) = (s16) ((M2C_FIELD(arg0, s16 *, 0xB6) << 6) / 70);

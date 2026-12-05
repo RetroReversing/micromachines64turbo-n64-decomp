@@ -32,7 +32,7 @@ inline static int inline_fn()
   return 1;
 }
 
-void func_800FF104_code_800F784C(void)
+s32 func_800FF104_code_800F784C(void)
 {
   void *__repair_operand;
   s32 __repair_temp_v1_2_wide;
@@ -84,15 +84,15 @@ s32 __repair_phase_var_a0;
     {
       if ((double) (temp_v1 != 7))
       {
-        if (((D_80093268 != 0) && ((*((u8 *) (((s8 *) D_80096A0C) + 0x71))) == 1)) && ((*((u8 *) (((s8 *) D_80096A0C) + 0x296C))) != 0))
+        if (((D_80093268 != 0) && ((*((u8 *) (((s8 *) __repair_operand) + 0x71))) == 1)) && ((*((u8 *) (((s8 *) __repair_operand) + 0x296C))) != 0))
         {
-          *((s32 *) (((s8 *) D_80096A0C) + 0x2984)) = 0x7FFFFFFF;
-          *((s32 *) (((s8 *) D_80096A0C) + 0x2980)) = 0x7FFFFFFF;
+          *((s32 *) (((s8 *) __repair_operand) + 0x2984)) = 0x7FFFFFFF;
+          *((s32 *) (((s8 *) __repair_operand) + 0x2980)) = 0x7FFFFFFF;
           D_800AD1B0 = 0;
         }
         goto block_16;
       }
-      return __repair_phase___repair_temp_v1_2_wide;
+      return temp_v1;
     }
     block_16:
     func_80058CE4();
@@ -121,11 +121,11 @@ s32 __repair_phase_var_a0;
         block_22:
         *((s8 *) (((s8 *) D_80096A0C) + 0x296D)) = (s8) ((*((u8 *) (((s8 *) D_80096A0C) + 0x71))) != 0);
 
-        if ((*((u8 *) (((s8 *) D_80096A0C) + 0x71))) != 0)
+        if (*(u8 *)((u8 *)*(void **)(unsigned long)(void *)&D_80096A0C + 0x71) != 0)
         {
           if ((*((u8 *) (((s8 *) D_80096A0C) + 0x296C))) == ((*((u8 *) (((s8 *) D_80096A0C) + 0x6E))) - 1))
           {
-            func_800F30A8(5);
+            func_800F30A8();
             *((s8 *) (((s8 *) D_80096A0C) + 0x296D)) = 0;
             *((s32 *) (((s8 *) D_80096A0C) + 0x2970)) = 0x7FFFFFFF;
             *((u8 *) (((s8 *) D_80096A0C) + 0x296C)) = 0U;
@@ -138,9 +138,9 @@ s32 __repair_phase_var_a0;
             __repair_phase_var_a0 = 0;
             while (__repair_phase_var_a0 < ((s32) (*((u8 *) (((s8 *) D_80096A0C) + 0x6E)))))
             {
-              __repair_operand = D_80096A0C;
-              temp_v1_3 = __repair_operand + (__repair_phase_var_a0 * 0x10);
-              *((s32 *) (((s8 *) (__repair_operand + (__repair_phase_var_a0 * 0x10))) + 0x2984)) = 0x7FFFFFFF;
+              void *base = D_80096A0C;
+              temp_v1_3 = base + (__repair_phase_var_a0 * 0x10);
+              *((s32 *) (((s8 *) (base + (__repair_phase_var_a0 * 0x10))) + 0x2984)) = 0x7FFFFFFF;
               *((s32 *) (((s8 *) temp_v1_3) + 0x2980)) = 0x7FFFFFFF;
               *((u8 *) (((s8 *) temp_v1_3) + 0x298A)) = (u8) (*((u8 *) (((s8 *) (D_80096A0C + __repair_phase_var_a0)) + 0x2964)));
               __repair_phase_var_a0 += 1;
@@ -153,20 +153,22 @@ s32 __repair_phase_var_a0;
         }
         goto block_34;
       }
-      block_34:
-      func_800E6C9C(5, 3);
-
-      goto block_35;
+      goto block_34;
     }
     func_8005901C();
     func_800FEED8_code_800F784C();
     func_80059094();
-    __repair_temp_v1_2_wide = 1;
-    if ((*((u8 *) (((s8 *) D_80096A0C) + 0x297D))) == 3)
+    if ((*((u8 *) (((s8 *) D_80096A0C) + 0x297D))) != 3)
     {
-      func_800F30A8();
-      func_8005901C();
-      block_35:
+      return 1;
+    }
+    func_800F30A8();
+    func_8005901C();
+    goto block_35;
+    block_34:
+    func_800E6C9C(5, 3);
+    block_35:
+    {
       if (D_800AD1B0 == 0)
       {
         func_800F5E14_code_800F4F08(1);

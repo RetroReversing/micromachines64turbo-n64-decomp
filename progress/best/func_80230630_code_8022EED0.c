@@ -93,43 +93,22 @@ void func_80230630_code_8022EED0(void)
   D_80100AC4 = 8;
   func_80235840_code_8022EED0();
   func_8022EED0_code_8022EED0();
-  var_s0 = 0;
-  do
-  {
-    var_v0 = 0 << 0x10;
-    for (;;)
-    {
-      var_v0_2 = var_s0 << 0x10;
-      if ((((var_s1 == 0) | ((var_v0 >> 0x10) == 0)) != 0) || ((var_v0_2 = var_s0 << 0x10, ((var_s1 == 0x39) | ((var_v0 >> 0x10) == 0x31)) != 0)))
-      {
-{
-        var_v0_6 = ((var_v0_2 >> 0x10) * 0xAB); temp_v1_2 = (var_s1 * 3) + var_v0_6;
-        *(D_80248160 + temp_v1_2) = 0;
-        *(D_80248161 + temp_v1_2) = 0x7F;
-        *(D_80248162 + temp_v1_2) = 0;
-        temp2 = var_s0 + 1;
-        temp_v0 = temp2;
-}
-}
-      else
-      {
-        func_80230EE4_code_8022EED0(var_s1 & 0xFFFF, var_s0 & 0xFFFF);
-        temp_v0 = var_s0 + 1;
-      }
-      var_s0 = temp_v0;
-      var_v0 = var_s0 << 0x10;
-      if (temp_v0 != 0x31)
-      {
-        continue;
-      }
-      break;
-    }
-
+  do {
     var_s0 = 0;
-    temp_v0 = var_s1 + 1;
-    var_s1 = temp_v0;
-  }
-  while (temp_v0 != 0x39);
+    do {
+      if (((s16)var_s1 == 0) | (var_s0 == 0) || ((s16)var_s1 == 0x39) | (var_s0 == 0x31)) {
+        temp_v1_2 = (s16)var_s1 * 3 + var_s0 * 0xAB;
+        D_80248160[temp_v1_2] = 0;
+        D_80248161[temp_v1_2] = 0x7F;
+        D_80248162[temp_v1_2] = 0;
+      } else {
+        func_80230EE4_code_8022EED0((u16)var_s1, (u16)var_s0);
+      }
+      ++var_s0;
+    } while (var_s0 != 0x31);
+    temp = var_s1 + 1;
+    var_s1 = temp;
+  } while ((s16)temp != 0x39);
   sp20[0] = D_8022E290;
   sp20[1] = D_8022E294;
   sp20[2] = D_8022E298;
@@ -189,10 +168,9 @@ do
   }
   while (temp_v0_2 != 0x16);
   var_s2_2 = 0;
-  var_v1 = 0 << 0x10;
   do
   {
-    temp_v1_2 = (var_v1 >> 0x10); temp_a0 = temp_v1_2 * 0x14;
+    temp_a0 = var_s2_2 * 0x14;
     temp_a1 = *(D_802468BC + temp_a0);
     if ((temp_a1 & 0xFF) != 0xFA)
     {
@@ -203,8 +181,7 @@ do
         do
         {
           temp_s1_2 = (D_80246F24 * 0x4D0) + D_8024C2E0;
-          temp_a0 = temp_a1 & 0xFF;
-    temp_s0_2 = ((temp_a0) + var_s3) * 0x14;
+          temp_s0_2 = ((temp_a1 & 0xFF) + var_s3) * 0x14;
           func_800E76F4(temp_s1_2, *((s32 *) (D_80246C40 + temp_s0_2)), 0, *((D_80245C48 + 0x1000) + temp_s0_2));
           func_800E775C(temp_s1_2, *((s32 *) (D_80246C44 + temp_s0_2)), 0);
           *((f32 *) (((char *) temp_s1_2) + 0x3B8)) = *((f32 *) (D_80246C4C + temp_s0_2));

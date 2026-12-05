@@ -49,7 +49,7 @@ int func_80225A84_code_80222D60(void)
     }
     if (var_v1 != 5)
     {
-      __repair_var_s3_arm = var_s3;
+
       if (var_v1 < ((unsigned short) 6U))
       {
         if (var_v1 < 4U)
@@ -79,6 +79,7 @@ int func_80225A84_code_80222D60(void)
           var_a2 = -((s16) (*__base_D_800BBDFC));
           func_800578C4(&D_800BBC04, 0, var_a2);
         }
+        __base_D_800BBDFC = &D_800BBDFC;
         func_800578C4((u16 *) (((s8 *) __base_D_800BBDFC) - 0x1B8), 0, (s16) (((s32) (*__base_D_800BBDFC)) * (-1)));
         func_800578C4((u16 *) (((s8 *) __base_D_800BBDFC) - 0x218), 0, (s16) (((s32) (*__base_D_800BBDFC)) * (-1)));
         func_800578C4((u16 *) (((s8 *) __base_D_800BBDFC) - 0x238), 8, (s16) (((s32) (*__base_D_800BBDFC)) * (-1)));
@@ -86,19 +87,8 @@ int func_80225A84_code_80222D60(void)
         func_8022489C_code_80222D60((u16 *) (((s8 *) __base_D_800BBDFC) - 0x270), 0, (s16) (((s32) (*__base_D_800BBDFC)) * (-1)));
         return var_s3;
       }
-      block_23:
-      temp_s2 = func_80057108(*((u8 *) (((s8 *) __base_D_800BBE04) + 0x0)));
-
-      if (func_80225150_code_80222D60(*((u16 *) (((s8 *) __base_D_800BBE04) + (-6)))) != 2)
-      {
-        var_s0 = (s16) temp_s2;
-        func_800578C4(&D_800BBC04, var_s0, 0);
-        var_a0 = &D_800BBC44;
-        goto block_28;
-      }
-      func_800578C4(__base_D_800BBE04 - 0x80, (s16) temp_s2, 0x30);
-      return __repair_var_s3_arm;
     }
+    __base_D_800BBE04 = &D_800BBE04;
     do
     {
       temp_s2 = func_80057108(*((u8 *) (((s8 *) __base_D_800BBE04) + 0x0)));
@@ -121,6 +111,17 @@ int func_80225A84_code_80222D60(void)
       return var_s3;
     }
     return var_s3;
+    block_23:
+    __base_D_800BBE04 = &D_800BBE04;
+    temp_s2 = func_80057108(*(u8 *)__base_D_800BBE04);
+    if (func_80225150_code_80222D60(*(u16 *)((s8 *)__base_D_800BBE04 - 6)) == 2) {
+      func_800578C4((u16 *)(__base_D_800BBE04 - 0x80), (s16) temp_s2, 0x30);
+      return var_s3;
+    }
+    var_s0 = (s16)temp_s2;
+    func_800578C4(&D_800BBC04, var_s0, 0);
+    var_a0 = &D_800BBC44;
+    goto block_28;
   }
   var_v0 = *((u8 *) (((s8 *) (&D_800BBE09)) + 0));
   return var_v0;

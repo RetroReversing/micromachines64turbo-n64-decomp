@@ -123,12 +123,10 @@ s32 func_80058480(s32 arg0) {
         temp_v0 = (*(u8 *)((s8 *)D_80096A0C + 0x70));
         if (temp_v0 != 9)
         {
-          s32 __repair_branch_sum_0;
-          __repair_branch_sum_0 = D_80096A0C + var_s2;
-          temp_v1_3 = -(temp_v0 == 7) & var_s2;
+          temp_v1_3 = -((u32)(temp_v0 ^ 7) < 1U) & var_s2;
           (*(s8 *)((s8 *)(D_80096A0C + temp_a0) + 0x298C)) = temp_v1_3;
           (*(s8 *)((s8 *)(D_80096A0C + temp_a0) + 0x298B)) = var_s2;
-          (*(u8 *)((s8 *)__repair_branch_sum_0 + 0xA0)) = (*(u8 *)((s8 *)(D_80096A0C + temp_a0) + 0x298B));
+          (*(u8 *)((s8 *)(D_80096A0C + var_s2) + 0xA0)) = (*(u8 *)((s8 *)(D_80096A0C + temp_a0) + 0x298B));
         }
       }
     }
@@ -150,13 +148,9 @@ s32 func_80058480(s32 arg0) {
     for (var_s2 = 0; var_s2 < 8; var_s2++)
     {
       (*(s8 *)((s8 *)(D_80096A0C + var_s2) + 0x79)) = var_s2;
-      var_s2 = 1;
     }
+    return 1;
   }
-  else
-  {
-    var_s2 = 0;
-  }
-  return var_s2;
+  return 0;
 }
 

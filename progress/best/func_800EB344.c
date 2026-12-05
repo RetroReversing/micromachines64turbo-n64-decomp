@@ -80,10 +80,10 @@ char *__repair_phase_sum;
       var_s4 = D_801080E0;
     }
       var_s1 = &sp10[0];
-      var_v1 = var_s1 + var_s0;
       do
     {
-      *var_v1 = *(var_s4 + var_s0);
+      var_v1 = var_s1 + var_s0;
+      { u8 *p; do { do { p = var_s4 + var_s0; } while (0); } while (0); *var_v1 = *p; }
       sum = __base_D_80125FA0 + var_s0;
       *sum = 0;
       var_a0 = 0;
@@ -141,7 +141,7 @@ __repair_literal = 0x10;
       else
       {
         block_27:
-        var_v0_2 = var_s5 + var_s0;
+        { u8 *p; do { p = var_s5 + var_s0; } while (0); var_v0_2 = p; }
       }
       *temp_a0 &= ~(*var_v0_2);
       var_a0_3 = 0;

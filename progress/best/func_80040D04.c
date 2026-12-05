@@ -48,12 +48,15 @@ void func_80040D04(void *arg0) {
 block_4:
         (*(s16 *)((s8 *)arg0 + 0x228)) = var_v0;
     }
+#define add_0x1B00 temp_lo
     temp_v0_2 = (*(s32 *)((s8 *)arg0 + 0x84));
-    var_s2 = abs(temp_v0_2);
-    add_0x1B00 = (s32) ((var_s2 + (*(s16 *)((s8 *)arg0 + 0x220))) * 0x780) / (s32) (*(s32 *)((s8 *)arg0 + 0x20C)) + 0x1B00;
+    temp_lo = abs(temp_v0_2);
+    temp_lo += *(s16 *)((s8 *)arg0 + 0x220);
+    add_0x1B00 = (temp_lo * 0x780) / *(s32 *)((s8 *)arg0 + 0x20C) + 0x1B00;
     add_0x1B00 = add_0x1B00 + (*(s32 *)((s8 *)arg0 + 0x224));
     var_a1 = ((*(s32 *)((s8 *)arg0 + 0x1F4)) + 0x2000) / 3;
-    temp_lo = (s32) ((add_0x1B00 << 0xC) / var_a1);
+    var_v1 = add_0x1B00 << 0xC;
+    temp_lo = var_v1 / var_a1;
     var_s1 = (*(s16 *)((s8 *)arg0 + 0x222)); temp_lo_2 = var_s1 * ((*(s32 *)((s8 *)arg0 + 0x1F4)));
     do { var_v1 = temp_lo_2; } while (0);
     if (temp_lo_2 < 0) {

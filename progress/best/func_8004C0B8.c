@@ -39,7 +39,7 @@ s32 func_8004C0B8(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4)
   s32 temp_v0_3;
   s32 temp_v1_2;
   s32 prev_s3;
-  s32 var_a2;
+  u8 var_a2;
   s32 var_s3;
   s32 var_v0_4;
   s32 var_a3;
@@ -110,7 +110,7 @@ s32 func_8004C0B8(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4)
             {
               if ((*((s16 *) (D_800B3882 + temp_a0_2))) == (*(s16 *)(D_800B3880 + 2)))
               {
-                { s32 flag = (*((s16 *) (D_800B3884 + temp_a0_2))) != (*(s16 *)(D_800B3880 + 4)); var_a2 &= -flag; }
+                if (*((s16 *) (D_800B3884 + temp_a0_2)) == *(s16 *)(D_800B3880 + 4)) var_a2 = 0;
                 goto block_11;
               }
             }
@@ -128,6 +128,9 @@ s32 func_8004C0B8(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4)
           temp_fv1_2 = *((f32 *) (((char *) temp_a0_3_2) + 8));
           if ((256.0f) <= temp_fv1_2)
           {
+            s32 off = var_s3 * 0x2C;
+            s32 *dst = (s32 *)(D_800B3888 + off);
+            (void)dst;
             *((s32 *) (D_800B3888 + (var_s3 * 0x2C))) = (s32) ((((*((f32 *) (((char *) temp_a0_3_2) + 0))) * (256.0f)) / temp_fv1_2) + ((f32) temp_t3));
             *((s32 *) (D_800B388C + (var_s3 * 0x2C))) = (s32) ((((*((f32 *) (((char *) temp_a0_3_2) + 4))) * (256.0f)) / (*((f32 *) (((char *) temp_a0_3_2) + 8)))) + ((f32) temp_t2));
             *((s32 *) (D_800B3890 + (var_s3 * 0x2C))) = (s32) (*((f32 *) (((char *) temp_a0_3_2) + 8)));
@@ -135,7 +138,7 @@ s32 func_8004C0B8(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4)
           }
           else
           {
-            temp_v1_2 = var_s3 * 0x2C;
+            { s32 k = var_s3 * 2; temp_v1_2 = (((k + var_s3) * 4) - var_s3) * 4; }
             temp_a0_3_2 = (void *)(s32)var_a3;
             temp_a0_3_2 = (sp1A0 + ((s32)temp_a0_3_2 * 0xC));
             *((s32 *) (D_800B3888 + temp_v1_2)) = (s32) (((f32) temp_t3) + (*((f32 *) (((char *) temp_a0_3_2) + 0))));

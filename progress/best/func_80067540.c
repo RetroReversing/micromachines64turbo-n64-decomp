@@ -55,10 +55,10 @@ extern s32 D_80132834;
 
 typedef struct { u8 f[4]; } Copy4;
 #define D_800271A8 (*(Copy4 *)&D_800271A8)
-#define D_800AD1E4 (*gfxp)
+#define D_800AD1E4 (*(void **)((char *)&D_800AD200 - 0x1C))
 
 void func_80067540(void *arg0) {
-    void **gfxp = (void **)0x800AD1E4;
+    void **gfxp = &D_800AD1E4;
     Copy4 sp18;
     u16 sp20[3];
     f32 temp_fs0;
@@ -69,7 +69,7 @@ void func_80067540(void *arg0) {
     f32 temp_fs2;
     s16 var_a0;
     s16 var_v0;
-    s16 var_v0_2;
+    s32 var_v0_2;
     s32 temp_a1;
     s32 temp_fv0;
     s32 temp_fv0_2;
@@ -144,8 +144,6 @@ void func_80067540(void *arg0) {
     sp18 = D_800271A8;
     var_s1 = D_800BD414;
     if (var_s1 != NULL) {
-        void **gfxp = &D_800AD1E4;
-#define D_800AD1E4 (*gfxp)
         M2C_FIELD(&D_800BD400, u16 *, 0) = (u16) M2C_FIELD(arg0, u16 *, 0x16);
         M2C_FIELD(&D_800BD400, u16 *, 2) = (u16) M2C_FIELD(arg0, u16 *, 0x1A);
         M2C_FIELD(&D_800BD400, u16 *, 4) = (u16) M2C_FIELD(arg0, u16 *, 0x1E);
@@ -249,18 +247,24 @@ void func_80067540(void *arg0) {
             temp_v0_5 = func_8004AEA4(var_s1, &D_800BD400);
             if (temp_v0_5 < 0x40) {
                 M2C_FIELD(var_s1, s8 *, 0x18) = 0;
-            } else if (((s32) D_80132834 / 4) < temp_v0_5) {
+                goto advance_sprite; /* label is at the loop test via the loop increment below */
+            }
+            if (D_80132834 / 4 < temp_v0_5) {
                 M2C_FIELD(var_s1, s8 *, 0x18) = 0;
-            } else {
-                temp_lo = 0x2580 / temp_v0_5;
-                temp_a1 = -temp_lo;
-                if ((s16) M2C_FIELD(&D_800BD400, u16 *, 0) < temp_a1) {
-                    M2C_FIELD(var_s1, s8 *, 0x18) = 0;
-                } else if ((temp_lo + 0x140) < (s16) M2C_FIELD(&D_800BD400, u16 *, 0)) {
-                    M2C_FIELD(var_s1, s8 *, 0x18) = 0;
-                } else if ((s16) M2C_FIELD(&D_800BD400, u16 *, 2) < temp_a1) {
-                    M2C_FIELD(var_s1, s8 *, 0x18) = 0;
-                } else if ((temp_lo + 0xF0) < (s16) M2C_FIELD(&D_800BD400, u16 *, 2)) {
+                goto advance_sprite;
+            }
+            temp_lo = 0x2580 / temp_v0_5;
+            temp_a1 = -temp_lo;
+            {
+                s16 x = M2C_FIELD(&D_800BD400, s16 *, 0);
+                s16 *xy = (s16 *)&D_800BD400;
+                s16 y;
+                if (x < temp_a1) goto skip_sprite;
+                if (temp_lo + 0x140 < x) goto skip_sprite;
+                y = xy[1];
+                if (y < temp_a1) goto skip_sprite;
+                if (temp_lo + 0xF0 < y) {
+                skip_sprite:
                     M2C_FIELD(var_s1, s8 *, 0x18) = 0;
                 } else {
                     M2C_FIELD(var_s1, s8 *, 0x18) = 1;
@@ -284,6 +288,7 @@ void func_80067540(void *arg0) {
                     func_8004AD9C(&D_800BD3E0);
                 }
             }
+        advance_sprite:
             var_s1 = M2C_FIELD(var_s1, M2C_UNK **, 8);
         } while (var_s1 != NULL);
         temp_v1_22 = D_800AD1E4;
@@ -313,11 +318,12 @@ void func_80067540(void *arg0) {
                         }
                         var_a0 = var_v0;
                     }
-                    var_v0_2 = var_a0 / 1000;
-                    if (var_v0_2 < 0) {
-                        var_v0_2 = -var_v0_2;
+                    {
+                        s32 base = (s32)(temp_fs2 / D_800271AC);
+                        var_v0_2 = (s16)(var_a0 / 1000);
+                        if (var_v0_2 < 0) var_v0_2 = -var_v0_2;
+                        temp_v1_24 = base + var_v0_2 + D_8009745C;
                     }
-                    temp_v1_24 = (s32) (temp_fs2 / D_800271AC) + var_v0_2 + D_8009745C;
                     temp_v1_25 = temp_v1_24 & ((s32) ~temp_v1_24 >> 0x1F);
                     var_a1 = temp_v1_25;
                     if (temp_v1_25 >= 0xC) {

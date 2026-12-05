@@ -20,18 +20,21 @@ void func_800F9044_code_800F784C(s32 arg0, s32 arg1)
 {
 void * __repair_operand;
 
-  struct 
-  {
-    s16 f88;
-    s16 f8A;
-    s16 f8C;
-  } __repair_frame;
-  u16 sp14;
-  s32 sp18;
-  s32 sp1C;
-  s32 sp20;
-  s32 sp48[12];
-  f32 sp78[4];
+  struct {
+    volatile u16 x, y, z;
+    volatile s32 tx, ty, tz;
+    u8 pad[0x24];
+    s32 colors[12];
+    f32 xy[4];
+    struct { s16 f88, f8A, f8C; } scale;
+  } transform;
+#define __repair_frame transform.scale
+#define sp14 transform.z
+#define sp18 transform.tx
+#define sp1C transform.ty
+#define sp20 transform.tz
+#define sp48 transform.colors
+#define sp78 transform.xy
   f32 temp_fs0;
   f32 temp_fs0_2;
   f32 temp_fs1;
@@ -94,7 +97,12 @@ void * __repair_operand;
   *((s32 *) (((char *) temp_s2) + 0)) = 0x01040040;
   temp_s0_2 = osVirtualToPhysical(temp_s0);
   *((s32 *) (((char *) temp_s2) + 4)) = (s32) ((temp_s0_2 - osVirtualToPhysical(*((s32 **) (((char *) D_800AD1E4) + 0x1C)))) + 0x01000000);
-  sp14 = (((arg0 << 0x10) >> 4) / 360) - (((s32) (((s32) (arg0 << 0x10)) >> 4)) >> 0x1F);
+  transform.x = 0;
+  transform.y = 0;
+  {
+    s32 scaled = (arg0 << 16) >> 4;
+    sp14 = scaled / 360;
+  }
   sp18 = 0;
   sp1C = 0;
   sp20 = arg1;
@@ -117,18 +125,18 @@ void * __repair_operand;
   sp48[9] = temp_v0_3;
   __repair_rows:
   {
+    u16 angle = sp14;
+    void *scene = D_80108220;
     temp_s0_3 = var_s2 * 8;
-    temp_v1 = D_80108220 + temp_s0_3;
-    (void) sp78;
- do { sp78[0] = (f32) (*((s16 *) (((char *) temp_v1) + 0x54C))); } while (0);
+    temp_v1 = scene + temp_s0_3;
+    sp78[0] = (f32) (*((s16 *) (((char *) temp_v1) + 0x54C)));
     sp78[1] = (f32) (*((s16 *) (((char *) temp_v1) + 0x54E)));
-    temp_fs1 = (f32) ((s16) sp14);
+    temp_fs1 = (f32) ((s16) angle);
     temp_fs0 = func_80075A30(temp_fs1) * sp78[0];
     sp78[2] = temp_fs0 - (func_80076950(temp_fs1) * sp78[1]);
     temp_fs0_2 = func_80076950(temp_fs1) * sp78[0];
     sp78[3] = temp_fs0_2 + (func_80075A30(temp_fs1) * sp78[1]);
-    __repair_operand = D_80108220;
-    temp_v1_2 = __repair_operand + temp_s0_3;
+    { void *base = D_80108220; s32 off = temp_s0_3; temp_v1_2 = base + off; }
     *((s16 *) (((char *) temp_v1_2) + 0x74C)) = (s16) ((s32) sp78[2]);
     *((s16 *) (((char *) temp_v1_2) + 0x74E)) = (s16) ((s32) sp78[3]);
     var_s2 += 1;
@@ -196,7 +204,7 @@ void * __repair_operand;
     *((u8 *) (((char *) temp_s1) + 0xD)) = (u8) sp48[4];
     *((u8 *) (((char *) temp_s1) + 0xE)) = (u8) sp48[8];
     *((u8 *) (((char *) temp_s1) + 0xF)) = 0xFF;
-    __repair_operand = D_80108220; temp_v1_12 = __repair_operand + (var_s2 * 8);
+    { void *base = D_80108220; s32 offset = var_s2 << 3; temp_v1_12 = base + offset; }
     *((u16 *) (((char *) temp_s1) + 0x10)) = (u16) (*((u16 *) (((char *) temp_v1_12) + 0x74C)));
     *((u16 *) (((char *) temp_s1) + 0x12)) = (u16) (*((u16 *) (((char *) temp_v1_12) + 0x74E)));
     *((s16 *) (((char *) temp_s1) + 0x14)) = 0;
@@ -207,13 +215,15 @@ void * __repair_operand;
     *((u8 *) (((char *) temp_s1) + 0x1D)) = (u8) sp48[5];
     *((u8 *) (((char *) temp_s1) + 0x1E)) = (u8) sp48[9];
     *((u8 *) (((char *) temp_s1) + 0x1F)) = 0xFF;
+    __repair_operand = D_80108220;
     temp_v1_13 = var_s2 + 2;
     var_v0 = temp_v1_13;
     if (temp_v1_13 < 0)
     {
       var_v0 = var_s2 + 0x41;
     }
-    *((u16 *) (((char *) temp_s1) + 0x20)) = (u16) (*((u16 *) (((char *) (__repair_operand + ((temp_v1_13 - ((var_v0 >> 6) << 6)) * 8))) + 0x74C)));
+    *((u16 *) (((char *) temp_s1) + 0x20)) = (u16) (*((u16 *) (((char *) (__repair_operand + ((temp_v1_13 - ((var_v0 >> 6) << 6)) << 3))) + 0x74C)));
+    __repair_operand = D_80108220;
     temp_v1_14 = var_s2 + 2;
     var_v0_2 = temp_v1_14;
     if (temp_v1_14 < 0)
@@ -229,20 +239,22 @@ void * __repair_operand;
     *((u8 *) (((char *) temp_s1) + 0x2D)) = (u8) sp48[6];
     *((u8 *) (((char *) temp_s1) + 0x2E)) = (u8) sp48[10];
     *((u8 *) (((char *) temp_s1) + 0x2F)) = 0xFF;
+    __repair_operand = D_80108220;
     temp_v1_15 = var_s2 + 1;
     var_v0_3 = temp_v1_15;
     if (temp_v1_15 < 0)
     {
       var_v0_3 = var_s2 + 0x40;
     }
-    *((u16 *) (((char *) temp_s1) + 0x30)) = (u16) (*((u16 *) (((char *) (__repair_operand + ((temp_v1_15 - ((var_v0_3 >> 6) << 6)) * 8))) + 0x74C)));
+    *((u16 *) (((char *) temp_s1) + 0x30)) = (u16) (*((u16 *) (((char *) (__repair_operand + ((temp_v1_15 - ((var_v0_3 >> 6) << 6)) << 3))) + 0x74C)));
+    __repair_operand = D_80108220;
     temp_v1_16 = var_s2 + 1;
     var_v0_4 = temp_v1_16;
     if (temp_v1_16 < 0)
     {
       var_v0_4 = var_s2 + 0x40;
     }
-    *((u16 *) (((char *) temp_s1) + 0x32)) = (u16) (*((u16 *) (((char *) (__repair_operand + ((temp_v1_16 - ((var_v0_4 >> 6) << 6)) * 8))) + 0x74E)));
+    *((u16 *) (((char *) temp_s1) + 0x32)) = (u16) (*((u16 *) (((char *) (__repair_operand + ((temp_v1_16 - ((var_v0_4 >> 6) << 6)) << 3))) + 0x74E)));
     *((s16 *) (((char *) temp_s1) + 0x34)) = 0;
     *((s16 *) (((char *) temp_s1) + 0x36)) = 0;
     *((s16 *) (((char *) temp_s1) + 0x38)) = 0;

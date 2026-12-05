@@ -79,19 +79,25 @@ void func_800841F0(void) {
     temp_a0 = sp14 & ~0xF;
     sp14 = temp_a0;
     if (temp_a0 != 0) {
-        D_8009A600 = 0;
-        D_8009A604 = temp_a0;
+        *(u64 *)&D_8009A600 = temp_a0;
     }
-    ret = func_800753C0((D_8009A600 * 2 | ((u32) D_8009A604 >> 31)) + D_8009A600 + ((D_8009A604 * 3) < (u32) D_8009A604), D_8009A604 * 3, 0, 4);
-    D_8009A600 = (s32) ret;
-    D_8009A604 = (u32) (ret >> 32);
+    {
+        u32 hi = D_8009A600;
+        u32 lo = D_8009A604;
+        u32 twice_hi = (hi << 1) | (lo >> 31);
+        u32 thrice_lo = (lo << 1) + lo;
+        ret = func_800753C0(twice_hi + hi + (thrice_lo < lo), thrice_lo, 0, 4);
+    }
+    temp_a0 = D_8000030C;
+    *(s64 *)&D_8009A600 = ret;
 
-    if (D_8000030C == 0) {
+    if (temp_a0 == 0) {
         bzero(D_8000031C, 0x40);
     }
-    if (D_80000300 == 0) {
+    temp_a0 = D_80000300;
+    if (temp_a0 == 0) {
         D_8009A608 = 0x02F5B2D2;
-    } else if (D_80000300 == 2) {
+    } else if (temp_a0 == 2) {
         D_8009A608 = 0x02E6025C;
     } else {
         D_8009A608 = 0x02E6D354;
@@ -116,17 +122,16 @@ void func_800841F0(void) {
             s32 dest = D_BFF00004;
             if (dest != cart) {
                 s32 *d = (s32 *)(dest | 0x20000000);
-                s32 *s = cart;
+                s32 *s = &D_BFF00000;
                 var_a0 = 0x800;
                 do {
-                    t_gk = *s;
-                    if (s) { *d = t_gk; } else { *d = t_gk; }
-                    s++;
+                    t_gk = *s++;
                     var_a0--;
+                    *d = t_gk;
+                    d++;
                 } while (var_a0 != 0);
-                d++;
             }
-            ((s32 (*)())(D_BFF00004 + 8))(0x4B4D4300, 0, D_BFF00004);
+            ((s32 (*)())(dest + 8))(0x4B4D4300, 0, dest);
         }
     }
 }
