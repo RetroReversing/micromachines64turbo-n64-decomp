@@ -108,7 +108,7 @@ extern char D_800ACF40[];
 extern u8 D_800AD1B0;
 extern u8 D_800AD1D2;
 extern void *D_800AD1E4;
-extern char D_800AD200[];
+extern void *D_800AD200;
 extern u8 D_800AD20E;
 extern u8 D_800AD20F;
 extern char D_801454E0[];
@@ -135,15 +135,19 @@ void func_8002E008(void) {
     u8 temp;
     void *cursor_next;
     void **d1e4;
+    void *volatile *base;
+    s32 one, five;
 
     var_s4 = 0;
     var_s1 = 0x10;
-    d1e4 = &D_800AD1E4;
+    one = 1;
+    five = 5;
+    d1e4=({base=(void *volatile *)((char *)&D_800AD200); &D_800AD1E4;});
 for (;;)
 {
     osRecvMesg(D_800AA5B0, D_800AC7BC, 1);
     osGetTime();
-    if (D_80093218 == 1)
+    if (D_80093218 == one)
     {
         var_s1 = 0x11;
         func_8002B31C(0, 0, 0);
@@ -197,7 +201,7 @@ for (;;)
             func_80031970();
             func_80030D68();
             var_s1 = (s32) D_800932B6;
-            D_800932B5 = 5;
+            D_800932B5 = five;
             func_80034938();
         }
         else
@@ -208,39 +212,39 @@ for (;;)
         break;
     }
     temp_v1 = (D_80093230 * 0x2A970) + D_801454E0;
-    ((__repair_field_0 *)D_800AD200)->value = temp_v1;
+    ((__repair_field_0 *)((char *)base))->value = temp_v1;
     temp_a0 = (s8 *)temp_v1 + 0x11310;
-    M2C_FIELD(D_800AD200, s32 **, -0x1C) = temp_a0;
-    M2C_FIELD(D_800AD200, s32 **, -0x10) = (void *) (temp_v1 + 0x2A950);
-    M2C_FIELD(D_800AD200, s32 **, -0x1C) = (void *) (temp_a0 + 8);
+    M2C_FIELD(((char *)base), s32 **, -0x1C) = temp_a0;
+    M2C_FIELD(((char *)base), s32 **, -0x10) = (void *) (temp_v1 + 0x2A950);
+    M2C_FIELD(((char *)base), s32 **, -0x1C) = (void *) (temp_a0 + 8);
     *(s32 *)temp_a0 = 0xBC000006;
     M2C_FIELD(temp_v1, s32 *, 0x11314) = 0;
-    temp_s0 = M2C_FIELD(D_800AD200, s32 **, -0x1C);
-    M2C_FIELD(D_800AD200, s32 **, -0x1C) = (void *) (temp_s0 + 8);
+    temp_s0 = M2C_FIELD(((char *)base), s32 **, -0x1C);
+    M2C_FIELD(((char *)base), s32 **, -0x1C) = (void *) (temp_s0 + 8);
     ((__repair_field_0 *)temp_s0)->value = 0xBC000406;
-    M2C_FIELD(temp_s0, s32 *, 4) = osVirtualToPhysical(((__repair_field_0 *)D_800AD200)->value);
-    temp_s0_2 = M2C_FIELD(D_800AD200, s32 **, -0x1C);
-    M2C_FIELD(D_800AD200, s32 **, -0x1C) = (void *) (temp_s0_2 + 8);
+    M2C_FIELD(temp_s0, s32 *, 4) = osVirtualToPhysical(((__repair_field_0 *)((char *)base))->value);
+    temp_s0_2 = M2C_FIELD(((char *)base), s32 **, -0x1C);
+    M2C_FIELD(((char *)base), s32 **, -0x1C) = (void *) (temp_s0_2 + 8);
     ((__repair_field_0 *)temp_s0_2)->value = 0xBC000806;
     M2C_FIELD(temp_s0_2, s32 *, 4) = osVirtualToPhysical(D_80094260);
-    temp_s0_3 = M2C_FIELD(D_800AD200, s32 **, -0x1C);
-    M2C_FIELD(D_800AD200, s32 **, -0x1C) = (void *) (temp_s0_3 + 8);
+    temp_s0_3 = M2C_FIELD(((char *)base), s32 **, -0x1C);
+    M2C_FIELD(((char *)base), s32 **, -0x1C) = (void *) (temp_s0_3 + 8);
     ((__repair_field_0 *)temp_s0_3)->value = (s32) ((D_80094280 << 0xA) | 0xBC000006);
     M2C_FIELD(temp_s0_3, s32 *, 4) = osVirtualToPhysical(D_80094254);
-    temp_s0_4 = M2C_FIELD(D_800AD200, s32 **, -0x1C);
-    M2C_FIELD(D_800AD200, s32 **, -0x1C) = (void *) (temp_s0_4 + 8);
+    temp_s0_4 = M2C_FIELD(((char *)base), s32 **, -0x1C);
+    M2C_FIELD(((char *)base), s32 **, -0x1C) = (void *) (temp_s0_4 + 8);
     ((__repair_field_0 *)temp_s0_4)->value = 0xBC000C06;
     M2C_FIELD(temp_s0_4, s32 *, 4) = osVirtualToPhysical(D_80094264);
-    temp_s0_5 = M2C_FIELD(D_800AD200, s32 **, -0x1C);
-    M2C_FIELD(D_800AD200, s32 **, -0x1C) = (void *) (temp_s0_5 + 8);
+    temp_s0_5 = M2C_FIELD(((char *)base), s32 **, -0x1C);
+    M2C_FIELD(((char *)base), s32 **, -0x1C) = (void *) (temp_s0_5 + 8);
     ((__repair_field_0 *)temp_s0_5)->value = 0xBC003806;
     { M2C_FIELD(temp_s0_5, s32 *, 4) = osVirtualToPhysical(D_8009426C);
     func_8002B030(d1e4);
     {
-        void *reread = *(void * volatile *)D_800AD200;
-        *(s32 **)((s8 *)reread + 0x11308) = (void *) ((s8 *)reread + 8);
-        reread = *(void * volatile *)D_800AD200;
-        *(s32 **)((s8 *)reread + 0x1130C) = (void *) ((s8 *)reread + 0x1908);
+        { void *out = D_800AD200; void *in; for (in = (*base); 0;) {}
+          *(s32 **)((s8 *)out + 0x11308) = (void *) ((s8 *)in + 8); }
+        { void *out = D_800AD200; void *in; for (in = (*base); 0;) {}
+          *(s32 **)((s8 *)out + 0x1130C) = (void *) ((s8 *)in + 0x1908); }
     }
     temp = (u8) var_s1;
     func_8002B33C(d1e4, *(s32 *)(D_80093210 + (D_80093230 * 4)), temp); }
@@ -263,7 +267,7 @@ for (;;)
                 func_800353A0(0x3544, 0x4E563345);
                 func_8002CF68();
                 func_800E0E94(0U);
-                D_800932B9 = 1U;
+                D_800932B9 = one;
                 D_800AD1D2 = 0;
                 D_800932BA = 0U;
             }
@@ -306,7 +310,7 @@ for (;;)
                     if (var_v0_2 == 3)
                     {
                         var_s1 = 0xF;
-                        D_800932B6 = 5U;
+                        D_800932B6 = five;
                         func_8002B31C(0, 0, 0);
                         func_8002DC54();
                         func_8006CBF0();
@@ -329,7 +333,7 @@ block_39:
             {
 {
                 var_s1 = (s32) D_800932B6;
-                D_800932B4 = 5;
+                D_800932B4 = five;
 }
 }
 else
@@ -355,11 +359,11 @@ else
                 {
                     D_800932B6 = 0xEU;
                     var_s1 = 0xD;
-                    D_800932B7 = 1U;
+                    D_800932B7 = one;
                 }
                 else
                 {
-                    D_800932B6 = 5U;
+                    D_800932B6 = five;
                     var_s1 = 0xF;
                     func_8002DC54();
                     func_8006CBF0();
