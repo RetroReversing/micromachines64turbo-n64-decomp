@@ -17,7 +17,6 @@ inline static s8 *inline_fn2(s8 *arg0, int arg1)
 
 s32 func_80058480(s32 arg0)
 {
-  volatile u64 scratch;
   void *D_80096A0C_base;
   s32 temp_a0;
   s32 temp_s0;
@@ -89,22 +88,13 @@ s32 func_80058480(s32 arg0)
     }
 
     temp_v1_2 = *((u8 *) inline_fn2((s8 *) D_80096A0C, 0x70));
-    if ((temp_v1_2 >= 2) && ((temp_v1_2 < 5) || (temp_v1_2 == 0xB)))
-    {
-      s8 *base = D_80096A0C;
-      s32 count = ((u8 *) base)[0x6E];
-      var_s2 = 0;
-      if (count > 0)
-      {
-        do
-        {
-          (base + var_s2)[0x2964] = var_s2;
-          ++var_s2;
-          base = D_80096A0C;
-        }
-        while (var_s2 < ((u8 *) base)[0x6E]);
-      }
-    }
+    if (temp_v1_2 < 2) goto skipPlayers;
+    if (temp_v1_2 < 5) goto fillPlayers;
+    if (temp_v1_2 != 0xB) goto skipPlayers;
+fillPlayers:
+    for (var_s2 = 0; var_s2 < ((u8 *)D_80096A0C)[0x6E]; ++var_s2)
+      ((s8 *)D_80096A0C + var_s2)[0x2964] = var_s2;
+skipPlayers:
     *((s8 *) inline_fn2((s8 *) D_80096A0C, 0x2950)) = 0;
     *((s8 *) inline_fn2((s8 *) D_80096A0C, 0x2953)) = 0;
     func_80058250();
