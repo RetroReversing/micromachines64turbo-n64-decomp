@@ -10,6 +10,7 @@ void func_80240BDC_code_8022EED0(s32 arg0, s32 arg1, s32 *arg2, s32 arg3)
 {
   s8 __repair_narrow_0;
   s32 wide_sum;
+  volatile struct { s32 a, b; } frame;
   s32 *var_a2;
   s32 var_a3;
   s32 temp_v1;
@@ -57,11 +58,10 @@ void func_80240BDC_code_8022EED0(s32 arg0, s32 arg1, s32 *arg2, s32 arg3)
       }
       while (0);
       var_a3 = 9;
-      var_v0 = var_a0 * 0x10;
       __repair_rows:
       {
- do { do { if ((*((u8 *) (((s8 *) D_800BC6D4) + ((var_v0 - var_a0) + var_a1)))) == 0) { ((s8 *) var_a2)[0xF5] = (s8) var_a3; } } while (0); var_a0 += 1; } while (0);
-        var_v0 = var_a0 + (var_a0 * 0xF);
+        var_v0 = var_a0 * 0x10;
+ do { do { if ((*((u8 *) (((s8 *) D_800BC6D4) + ((var_v0 - var_a0) + var_a1)))) == 0) { ((s8 *) var_a2)[0xF5] = (s8) var_a3; } } while (0); do { do { do { var_a0 += 1; } while(0); } while(0); } while(0); } while (0);
       }
 
       if (var_a0 < ((s32) (*((u8 *) (((s8 *) (&D_800BC805)) + ((*((u8 *) (((char *) (&D_800BCFA9)) + 0))) * 0x134))))))
@@ -72,16 +72,7 @@ void func_80240BDC_code_8022EED0(s32 arg0, s32 arg1, s32 *arg2, s32 arg3)
     {
       do
       {
-        u8 *selection = (u8 *) (&D_800BCFA9);
-        if (temp > 0)
-        {
-          var_a2 = (s32 *) selection;
-        }
-        else
-        {
-          var_a2 = (s32 *) selection;
-        }
-        selection = (u8 *) var_a2;
+        u8 *selection; do { selection = (u8 *) (&D_800BCFA9); } while(0);
         if (((u8 *) (&D_800BC807))[(*selection) * 0x134] == 4)
         {
           {
@@ -118,21 +109,24 @@ void func_80240BDC_code_8022EED0(s32 arg0, s32 arg1, s32 *arg2, s32 arg3)
       *((u8 *) (((char *) (&D_800BD09E)) + 0)) = (u8) 0xC;
       goto block_22;
 
-    case 11:
-      var_a2 = &D_800BD09E;
-      if (((*((u8 *) (((char *) (&D_800BD09E)) + (-0xE9)))) == 0) || ((var_v0_2 = 0xE, (*((u8 *) (((s8 *) (&D_800BC805)) + ((*((u8 *) (((char *) (&D_800BD09E)) + (-0xF5)))) * 0x134)))) == 0)))
-    {
-      var_v0_2 = 0xC;
-      if ((*((u8 *) (((s8 *) (&D_800BC807)) + ((*((u8 *) (((char *) (&D_800BCFA9)) + 0))) * 0x134)))) == 4)
-      {
-        {
-          long long phantom_wide = arg0;
+    case 11: {
+      var_a0 = (s32)&D_800BD09E;
+      if ((*((u8 *) (((char *) (&D_800BD09E)) + (-0xE9)))) != 0) {
+        if ((*((u8 *) (((s8 *) (&D_800BC805)) + ((*((u8 *) (((char *) (&D_800BD09E)) + (-0xF5)))) * 0x134)))) != 0) {
+          goto c11_fourteen;
         }
-        var_v0_2 = 0xE;
       }
-    }
-      *((u8 *) var_a2) = var_v0_2;
+      if ((*((u8 *) (((s8 *) (&D_800BC807)) + ((*((u8 *) (((char *) (&D_800BCFA9)) + 0))) * 0x134)))) == 4) {
+        goto c11_fourteen;
+      }
+      var_v0_2 = 12;
+      goto c11_store;
+    c11_fourteen:
+      var_v0_2 = 14;
+    c11_store:
+      *((u8 *)var_a0) = (u8)var_v0_2;
       break;
+    }
 
     case 13:
 
