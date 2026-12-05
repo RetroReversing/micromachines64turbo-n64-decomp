@@ -14,10 +14,10 @@ s16 func_80057A4C(s32 arg0_in, s32 arg1, s8 arg2_in, void *arg3) {
   arg2 = arg2_in;
     do {
     temp_s2 = (*(u8 *)((s8 *)arg3 + 0x1E));
+    } while (0);
     temp_s3 = (*(u8 *)((s8 *)arg3 + 0x1F));
     sp28[0] = arg2;
     sp28[1] = 0;
-    } while (0);
     if (arg3 != NULL) {
         if (((*(s32 *)((s8 *)arg3 + 0x18)) == 0) && ((*(s16 *)((s8 *)arg3 + 0x1C)) == 0x1000)) {
             var_a1 = (arg0_in + 0xA0) << 0x10;
