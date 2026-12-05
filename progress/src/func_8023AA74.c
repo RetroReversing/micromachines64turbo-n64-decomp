@@ -103,10 +103,13 @@ s32 func_8023AA74(s32 arg0)
     }
     break;
   }
-  b = D_800BC428.b0;
-  sum = ((b << 2) + b) << 1;
-  sum += D_800BC428.b1;
-  func_8023A608_code_8022EED0(sum);
+  sum = D_800BC428.b0;
+  func_8023A608_code_8022EED0(({
+    s32 five = (sum << 2) + sum;
+    s32 ten = five << 1;
+    s32 ones = D_800BC428.b1;
+    ten + ones;
+  }));
 
   return 0;
 }
