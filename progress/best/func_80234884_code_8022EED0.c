@@ -420,10 +420,13 @@ void func_80234884_code_8022EED0(s32 arg0)
 
       case 8:
         {
-          u8 i;
-          for (i = 0; i < ((u8 *)D_80096A0C)[0x84]; ++i) {
-            if (((u8 *)D_80096A0C)[0xB3 + i * 0x510] != 0) ++var_s1;
-          }
+          u8 i = 0;
+          u8 *p = D_80096A0C;
+          if (p[0x84]) do {
+            if (p[0xB3 + i * 0x510] != 0) ++var_s1;
+            ++i;
+            p = D_80096A0C;
+          } while (i < p[0x84]);
         }
         if ((var_s1 & 0xFF) && ((*((u8 *) (((char *) D_80096A0C) + 0x70))) != 0xA))
       {

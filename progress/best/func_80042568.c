@@ -521,7 +521,7 @@ block_49:
     do {
         s32 limit = (u16)D_800B31B4 - 1;
         var_a2 = 0;
-        for (var_s3_6 = 0; var_s3_6 < limit; ) {
+        for (var_s3_6 = 0; var_s3_6 < limit; ++var_s3_6) {
             u16 old;
             var_a1 = var_s3_6 * 4;
             temp_a0 = (var_s3_6 + 1) * 4;

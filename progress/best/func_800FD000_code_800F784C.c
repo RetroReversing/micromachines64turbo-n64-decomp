@@ -43,11 +43,7 @@ void func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2) {
     s32 var_s3;
     register void *temp_v0_2;
 
-    var_s6 = 0;
-    if ((((*(u8 *)((s8 *)D_80108220[0] + 0xFF5)) == 4) | (arg2 == 5)) || (arg1 > 0) || (func_800F557C_code_800F4F08() != 0)) {
-        var_s6 = 1;
-    }
-    var_s7 = arg1;
+    var_s6 = 0; if ((((*(u8 *)((s8 *)D_80108220[0] + 0xFF5)) == 4) | (arg2 == 5))) goto setflag; if (arg1 > 0) { var_s6=1; goto copyflag; } if (func_800F557C_code_800F4F08() != 0) goto setflag; var_s7 = arg1; goto initdone; setflag: var_s6=1; copyflag: var_s7 = arg1; initdone:;
     (*(s8 *)((s8 *)D_80108220[0] + 6)) = 0;
     var_s1 = 0;
     if (D_8009328E != 0) {

@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 s32 osViSetSpecialFeatures(); /* extern */
 extern void *D_800AD1E4;
 
-void func_80059EE0(s32 arg0_in, s32 arg1_in, s16 arg2, s16 arg3_in, s32 arg4, s32 arg5) {
-    s16 arg3 = arg3_in;
+void func_80059EE0(s32 arg0_in, s32 arg1_in, s16 arg2_in, s16 arg3_in, s32 arg4, s32 arg5) {
+    s16 arg2; s16 arg3;
   s32 arg1;
   s32 arg0;
   u32 guard_value;
@@ -68,8 +68,7 @@ void func_80059EE0(s32 arg0_in, s32 arg1_in, s16 arg2, s16 arg3_in, s32 arg4, s3
   u32 guard_value_3;
   void **dlp;
 #define NEXT(t) { void **p = &D_800AD1E4; void *cmd = *p; *p = (s8 *)cmd + 8; t = cmd; }
-  arg1 = arg1_in;
-  arg0 = arg0_in;    NEXT(temp_v1);
+  arg0=arg0_in; arg1=arg1_in; arg2=arg2_in; arg3=arg3_in;    NEXT(temp_v1);
     (*(s32 *)((s8 *)temp_v1 + 0)) = 0xE7000000;
     (*(s32 *)((s8 *)temp_v1 + 4)) = 0;
     NEXT(temp_v1_2);
@@ -181,11 +180,13 @@ void func_80059EE0(s32 arg0_in, s32 arg1_in, s16 arg2, s16 arg3_in, s32 arg4, s3
     var_a0 = ((var_a0 & 0xFFF) << 0xC) | 0x07000000;
     if ((arg2 / 16) > 0) {
         var_v0_3 = (var_v1_2 / (s32) (arg2 / 16)) & 0xFFF;
+        (*(s32 *)((s8 *)temp_v1_18 + 4)) = (var_a0 | var_v0_3);
+        dlp = &D_800AD1E4;
     } else {
         var_v0_3 = var_v1_2 & 0xFFF;
+        (*(s32 *)((s8 *)temp_v1_18 + 4)) = (var_a0 | var_v0_3);
+        dlp = &D_800AD1E4;
     }
-    (*(s32 *)((s8 *)temp_v1_18 + 4)) = (var_a0 | var_v0_3);
-    dlp = &D_800AD1E4;
     NEXT(temp_v1_19);
     (*(s32 *)((s8 *)temp_v1_19 + 0)) = 0xE7000000;
     (*(s32 *)((s8 *)temp_v1_19 + 4)) = 0;
@@ -240,9 +241,9 @@ void func_80059EE0(s32 arg0_in, s32 arg1_in, s16 arg2, s16 arg3_in, s32 arg4, s3
       u32 h = ((((s32)((u32)arg3 << 16) >> 14) - 4) & 0xFFF);
       (*(s32 *)((s8 *)temp_a0 + 4)) = w | h; }
     NEXT(temp_a2);
-    { s32 endX = arg0 + arg2;
+    { u32 endX = (u32)arg0 + (s32)arg2;
       u32 x = (((endX * 4) & ((s32) ~(s16) (endX * 4) >> 31) & 0xFFF) << 12);
-      u16 endY = arg1 + arg3;
+      u32 endY = (u32)arg1 + (u16)arg3;
       u32 y = ((endY * 4) & ((s32) ~(s16) (endY * 4) >> 31) & 0xFFF) | 0xE4000000;
       (*(s32 *)((s8 *)temp_a2 + 0)) = x | y; }
     temp_a3 = arg0 * 4;

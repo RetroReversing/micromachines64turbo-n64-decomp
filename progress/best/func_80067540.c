@@ -244,6 +244,7 @@ void func_80067540(void *arg0) {
         M2C_FIELD(temp_v0_4, s32 *, 0) = 0xE7000000;
         M2C_FIELD(temp_v0_4, s32 *, 4) = 0;
         do {
+            projected = (s16 *)&D_800BD400;
             temp_v0_5 = func_8004AEA4(var_s1, &D_800BD400);
             if (temp_v0_5 < 0x40) {
                 M2C_FIELD(var_s1, s8 *, 0x18) = 0;

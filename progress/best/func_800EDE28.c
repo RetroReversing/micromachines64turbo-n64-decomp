@@ -77,17 +77,21 @@ void func_800EDE28(unsigned int arg0, unsigned int arg1, s16 arg2)
   s32 temp;
   s32 temp2;
   s32 var_a1;
-  var_a1 = D_801083B0[*((u8 *)((char *) D_80096A0C + 0x72))];
+  var_a1 = D_801083B0[*((u8 *) (((char *) D_80096A0C) + 0x72))];
   temp_v1 = *((u16 *) (((char *) D_80108220) + 0x898));
   temp2 = (s32) temp_v1;
   temp = temp2;
-  if (temp < 0x15) {
-    if (temp2 >= 0x11) goto texture_ready;
+  if (temp < 0x15)
+  {
+    if (temp2 >= 0x11)
+    {
+      goto texture_ready;
+    }
   }
   {
     s32 *tex;
-    arg0 = (s16)arg0;
-    if (((inline_fn(arg0, 6) | inline_fn(arg0, 0xA)) != 0) || ((temp2 = ((u32) (var_a1 - 0x10)) < 2U, (temp2 & inline_fn(arg0, 5)) != 0)) || (temp2 & inline_fn(arg0, 0x11)))
+    arg0 = (s16) arg0;
+    if ((((inline_fn(arg0, 6) | inline_fn(arg0, 0xA)) != 0) || ((temp2 = ((u32) (var_a1 - 0x10)) < 2U, (temp2 & inline_fn(arg0, 5)) != 0))) || (temp2 & inline_fn(arg0, 0x11)))
     {
       D_80108144 = &D_E064EA0;
       tex = &D_E05C2A0;
@@ -141,12 +145,14 @@ void func_800EDE28(unsigned int arg0, unsigned int arg1, s16 arg2)
       }
 
       tex = var_v0_a2;
-set_texture:
+      set_texture:
       D_80108140 = tex;
+
     }
   }
-texture_ready:
+  texture_ready:
   __base_D_800AD1E4 = &D_800AD1E4;
+
   temp_v1_3 = *__base_D_800AD1E4;
   *__base_D_800AD1E4 = temp_v1_3 + 8;
   *((s32 *) (((char *) temp_v1_3) + 0)) = 0xE7000000;
@@ -228,7 +234,7 @@ texture_ready:
     temp_t2 = (((var_t1 + 0x20) * 4) & 0xFFF) << 0xC;
     temp_v1_20 = arg1 + var_t1;
     temp_t6 = (((temp_v1_20 + 0x20) * 4) & 0xFFF) << 0xC;
-    temp_t5 = (s16)(arg2 + var_t1) - var_t1;
+    temp_t5 = (s16)((arg2 ^ var_t1) ^ var_t1);
     temp_t4 = ((temp_v1_20 * 4) & 0xFFF) << 0xC;
     loop_19:
     temp_v1_21 = *__base_D_800AD1E4;
@@ -276,10 +282,7 @@ texture_ready:
     while (0);
     {
       {
-        {
-          *((s32 *) (((char *) temp_a1_2) + 0)) = (s32) (((((temp_a3 + 0x20) * 4) & 0xFFF) | 0xE4000000) | temp_t6);
-          *((s32 *) (((char *) temp_a1_2) + 4)) = (s32) (temp_t4 | ((temp_a3 * 4) & 0xFFF));
-        }
+ do { { *((s32 *) (((char *) temp_a1_2) + 0)) = (s32) (((((temp_a3 + 0x20) * 4) & 0xFFF) | 0xE4000000) | temp_t6); *((s32 *) (((char *) temp_a1_2) + 4)) = (s32) (temp_t4 | ((temp_a3 * 4) & 0xFFF)); } } while (0);
       }
     }
     temp_v1_28 = *__base_D_800AD1E4;

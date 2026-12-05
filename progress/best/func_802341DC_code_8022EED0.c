@@ -66,7 +66,7 @@ void func_802341DC_code_8022EED0(s32 arg0)
       if ((((u32) ((unsigned char) (arg0 - 2))) >= 2U) & (temp_s3 != 4))
       {
         var_a0 = var_v1 * 4;
-        if ((((u32) ((unsigned char) (arg0 - 5))) >= 2U) && ((((((u32) ((var_s1 - 2) & 0xFF)) < 2U) | (var_v0 == 4)) && ((var_v1 = var_s1 & 0xFF, 1))) || ((var_v1 = var_s1 & 0xFF, var_a0 = var_v1 * 4, idx_copy = var_v1, ((u32) ((var_s1 - 5) & 0xFF)) < 2U))))
+        if ((((u32) ((unsigned char) (arg0 - 5))) >= 2U) && ((((((u32) ((var_s1 - 2) & 0xFF)) < 2U) | (var_v0 == 4)) && ((var_v1 = var_s1, 1))) || ((var_v1 = var_s1 & 0xFF, var_a0 = var_v1 * 4, idx_copy = var_v1, ((u32) ((var_s1 - 5) & 0xFF)) < 2U))))
         {
           __base_D_802468BF = D_802468BF;
           *(__base_D_802468BF + (var_v1 * 0x14)) = 0;

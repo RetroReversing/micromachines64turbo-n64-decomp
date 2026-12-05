@@ -4,7 +4,7 @@ typedef struct { u8 code, len; } SeqPair;
 #define MODE(k) D_80257B20[(k)*60]
 #define ADD(c,l) do { rows[n].code=(c); rows[n].len=(l); ++n; } while(0)
 #define PREFIX() do { rows[0].code=9; rows[0].len=1; rows[1].code=0; rows[1].len=(u8)pos*2; n=2; } while(0)
-#define FIND_END() do { for (;;) { if (p->code==255) { --p; break; } ++p; } } while(0)
+#define FIND_END() do { for (;;) { u8 c=p->code; if (c==255) { --p; break; } p=p+1; } } while(0)
 #define WALK_BACK() do { if (p->code==10) --p; else { if(p->len>=left) { rows[n].code=p->code; rows[n].len=left; } else { rows[n].code=p->code; rows[n].len=p->len; --p; } left-=rows[n].len; ++n; } } while(left>0)
 #define REVERSE() do { s16 last=n-1; if(n) { i=0; do { s8 a=((volatile s8 *)&rows[i])[0], b=((volatile s8 *)&rows[i])[1]; rev[last-i].code=a; rev[last-i].len=b; } while(++i!=n); } i=0; if(n) { do { s8 a=((volatile s8 *)&rev[i])[0], b=((volatile s8 *)&rev[i])[1]; rows[i].code=a; rows[i].len=b; } while(++i!=n); } } while(0)
 void func_80235918_code_8022EED0(u8 id,s32 pos) {

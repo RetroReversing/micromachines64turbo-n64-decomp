@@ -58,8 +58,9 @@ extern M2C_UNK D_800BBE0F;
 extern M2C_UNK D_800BD0A0;
 extern s32 D_800BD0A4;
 extern u8 D_80125590;
-extern s32 D_80228460_code_80222D60;
-extern s32 D_802286F0_code_80222D60;
+typedef struct { char pad[0x8460]; s32 countdown; char pad2[0x28c]; s32 previous; } OverlayState;
+#define D_80228460_code_80222D60 (((OverlayState *)0x80220000)->countdown)
+#define D_802286F0_code_80222D60 (((OverlayState *)0x80220000)->previous)
 #define D_802288C0_code_80222D60 (*(u8 *)0x802288C0)
 
 s32 func_80226920_code_80222D60(void) {
@@ -120,7 +121,7 @@ s32 func_80226920_code_80222D60(void) {
                 func_802424D8(0, *(&D_802288C0_code_80222D60 + D_800BBDFE));
                 break;
             case 11:
-                *(s32 *)0x80228460 = 6;
+                D_80228460_code_80222D60 = 6;
                 break;
             }
         }
@@ -131,12 +132,9 @@ s32 func_80226920_code_80222D60(void) {
                 func_802253FC_code_80222D60();
                 func_800E6A18(func_800EA908(0x76), -1, 0);
                 func_800E6C9C(5, 3);
-block_53:
-                func_80031B14(0xA);
-            } else {
-block_56:
-                D_800BBE09 = 3;
+                goto block_53;
             }
+            goto block_56;
         }
         goto block_76;
     case 2:
@@ -167,8 +165,7 @@ case11_setup:
             func_800598D0();
             var_a0 = 3;
 block_52:
-            func_8022650C_code_80222D60(var_a0);
-            goto block_53;
+            goto block_52_late;
         } else {
             if (D_80228460_code_80222D60 > 0) {
                 --D_80228460_code_80222D60;
@@ -219,10 +216,16 @@ block_45:
             goto block_52;
         }
         goto block_76;
+block_52_late:
+        func_8022650C_code_80222D60(var_a0);
+block_53:
+        func_80031B14(0xA);
+        goto block_76;
     case 7:
         if (func_80242BBC() & 0xFF) {
             func_8005992C();
-            goto block_56;
+block_56:
+            D_800BBE09 = 3;
         }
         goto block_76;
     case 3:
@@ -242,7 +245,9 @@ block_45:
                 var_a0_2 = 0;
                 if (D_800BBE0D == 0) {
                     do {
-                        M2C_FIELD((D_80096A0C + var_a0_2), u8 *, 0x79) = (u8) (&D_800BBDF4)[var_a0_2];
+                        u8 *dst = (u8 *)D_80096A0C;
+                        s32 idx = var_a0_2;
+                        dst[idx + 0x79] = (u8) (&D_800BBDF4)[idx];
                         temp_v0_2 = var_a0_2 + 1;
                         var_a0_2 = temp_v0_2;
                     } while (temp_v0_2 < 8);
@@ -270,7 +275,7 @@ block_45:
                     }
 block_74:
                     D_800BD0A4 = var_v0_5;
-                    var_a0_3 = D_800BD0A4;
+                    var_a0_3 = *(volatile s32 *)&D_800BD0A4;
 block_75:
                     func_80059868(var_a0_3);
                     return 0;

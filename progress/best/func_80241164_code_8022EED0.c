@@ -75,13 +75,13 @@ void func_80241164_code_8022EED0(unsigned int arg0)
   void *var_s0_2;
   int temp;
   arg0_s3 = arg0;
-  temp_s0 = *((u8 *) (((s8 *) (&D_800BCFA9)) + 0));
-  temp_s0_2 = temp_s0 & 0xFFFF;
-  temp = temp_s0_2;
-  D_80247E18 = (D_80247E18 + 1) % 30;
   {
-    s32 *fmt = func_800EA908(0xA5);
-    sprintf((s32 *) (((s8 *) (&D_800BCFA9)) + 0xE), fmt, (u16) temp + 1);
+    u8 *menu = &D_800BCFA9;
+    u16 count = *menu;
+    s32 *fmt;
+    D_80247E18 = (D_80247E18 + 1) % 30;
+    fmt = func_800EA908(0xA5);
+    sprintf(menu + 0xE, fmt, count + 1);
   }
   if (D_80107EA8 == 1)
   {
@@ -97,12 +97,15 @@ void func_80241164_code_8022EED0(unsigned int arg0)
   if ((*((u8 *) (((s8 *) (&D_800BD09E)) + 0))) == 0x16)
   {
     func_800577C0((&D_800BD09E) - 0x126E, 0x80, 0x80, 0x80, 0, 0x1000);
-    var_a0 = func_800EA908(0x9F);
-    var_a1_2 = (&D_800BD09E) - 0x126E;
-    var_a2 = 0;
-    goto block_58;
+    func_80057B60(func_800EA908(0x9F), (&D_800BD09E) - 0x126E, 0);
+    return;
   }
-  if ((*((u8 *) (((s8 *) (&D_800BD09E)) + 0))) != 0x17)
+  if (*(u8 *)&D_800BD09E == 0x17)
+  {
+    func_800577C0((&D_800BD09E) - 0x126E, 0x80, 0x80, 0x80, 0, 0x1000);
+    func_80057B60(func_800EA908(0x53), (&D_800BD09E) - 0x126E, 0);
+    return;
+  }
   {
     temp_v1 = (*((u8 *) (((s8 *) (&D_800BCFA9)) + 0))) * 0x134;
     if (((*((&D_800BC807) + temp_v1)) == 4) || ((*((&D_800BC806) + temp_v1)) == 4))
@@ -147,7 +150,7 @@ void func_80241164_code_8022EED0(unsigned int arg0)
     while (0);
     do
     {
-      __repair_phase_temp_s0_2 = var_v0 >> 0x18;
+      __repair_phase_temp_s0_2 = var_s3;
       temp_v0_2 = __repair_phase_temp_s0_2 * 0x38;
       func_800EAD20(&D_80247E1C, 0, (s16) ((*(u16 *)((u8 *)&D_800BBE84 + temp_v0_2)) + (arg0 + 0xA0)), (s16) ((*(u16 *)((u8 *)&D_800BBE86 + temp_v0_2)) + 0x79));
       temp_v1_3 = (*((u8 *) (((s8 *) (&D_800BCFA9)) + 0))) * 0x134;
@@ -162,8 +165,9 @@ void func_80241164_code_8022EED0(unsigned int arg0)
           if (temp_v1 >= 0x10)
           {
             temp_a0_2 = (var_s3 * 0xF) + ((*((u8 *) (((s8 *) (&D_800BD09E)) + (-0xF5)))) * 0x134);
+            temp_a1 = (void *)D_80096A0C;
             temp_a2 = (*((u8 *) (((s8 *) (&D_800BD09E)) + (-0xF3)))) * 5;
-            temp_a1 = D_80096A0C + temp_a2;
+            temp_a1 = (u8 *)temp_a1 + temp_a2;
             var_v0_2 = var_s3 << 0x18;
             if ((*((&D_800BC6D7) + temp_a0_2)) == (*((u8 *) (((s8 *) temp_a1) + 0x2929))))
             {

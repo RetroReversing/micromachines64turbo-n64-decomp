@@ -114,8 +114,8 @@ void func_802321FC_code_8022EED0(void) {
         case 4: goto four_models;
         case 2:
             { s32 thirdOff = (u16)i * 20;
-              s32 secondOff = (i << 4) + (i << 2);
-              s32 firstOff = (i + (i << 2)) << 2;
+              s32 secondOff = (u16)i * 20;
+              s32 firstOff = (u16)i * 20;
             for (j = 0; (u16)j != 2; ++j) {
                 m = D_8024C2E0 + MODEL(i * 20) + (u16)j;
                 if (SPECIAL(m)) {
@@ -163,13 +163,13 @@ void func_802321FC_code_8022EED0(void) {
             break;
         four_models: {
             u32 k;
+            s32 caseOff = (u16)i * 20;
             for (k = 0; (u16)k != 4; ++k) {
-                m = D_8024C2E0 + (MODEL(i * 20) + k);
+                m = D_8024C2E0 + MODEL(caseOff) + (u16)k;
                 if (SPECIAL(m)) {
                     func_8002C12C(0);
                 }
-                off = i * 20;
-                OFFSET_TRANSFORM(off, m, group.p[k]);
+                OFFSET_TRANSFORM(caseOff, m, group.p[(u16)k]);
                 MATRIX_CMD(matrix);
                 func_800E7DD4(m);
                 CMD(0xBD000000, 0);

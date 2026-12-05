@@ -28,6 +28,8 @@ typedef union
 } Gfx;
 extern Gfx *D_800AD1E4[];
 typedef struct { s32 * v; } Field_s32;
+static inline u32 packRect(u32 cmd,u32 x,s32 y) { return (((y*4)&0xFFF)|cmd)|x; }
+static inline u32 packX(s32 x,s32 off) { return (x + off) << 14; }
 void func_80063F94(s32 arg0, u8 arg1, s32 arg2, u8 arg3)
 {
     int named_sum;
@@ -170,8 +172,8 @@ void func_80063F94(s32 arg0, u8 arg1, s32 arg2, u8 arg3)
   *((s32 *) (((s8 *) temp_v0_8) + 4)) = 0;
   temp_v1_14 = D_800AD1E4[0];
   D_800AD1E4[0] = temp_v1_14 + 8;
-  { u32 cmd = 0xE4000000;
-    u32 x = 0x10C000;
+  { u32 x = 0x10C000;
+    u32 cmd = 0xE4000000;
     *((s32 *) (((s8 *) temp_v1_14) + 0)) = ((((sp34 + 0x10) * 4) & 0xFFF) | cmd) | x; }
   *((s32 *) (((s8 *) temp_v1_14) + 4)) = 0xCC0C4;
   temp_v1_15 = D_800AD1E4[0];
@@ -200,7 +202,7 @@ void func_80063F94(s32 arg0, u8 arg1, s32 arg2, u8 arg3)
     temp_s0 = 0;
     if (arg3 == 0)
     {
-      gRawWords(D_800AD1E4[0]++, ((((sp34 + 0xB) * 4) & 0xFFF) | 0xE4000000) | 0xDC000, (((sp34 - (s16)(arg1 - 0xB)) * 4) & 0xFFF) | 0xD4000);
+      gRawWords(D_800AD1E4[0]++, packRect(0xE4000000, 0xDC000, sp34 + 0xB), (((sp34 - (s16)(arg1 - 0xB)) * 4) & 0xFFF) | 0xD4000);
       gRawWords(D_800AD1E4[0]++, 0xB4000000, 0);
       gRawWords(D_800AD1E4[0]++, 0xB3000000, 0x04000400);
     }
@@ -208,15 +210,18 @@ void func_80063F94(s32 arg0, u8 arg1, s32 arg2, u8 arg3)
     {
       u32 limit;
       s32 sp34;
-      if ((limit = arg1) == 0) goto finish;
+      if (arg1 == 0) goto finish;
+      limit = arg1;
       do
       {
         temp_v1_22 = D_800AD1E4[0];
         temp_a0 = D_800AD1E4[0];
         D_800AD1E4[0] = temp_a0 + 8;
         sp34 = (temp_s0 & 0xFF) * 4;
-        *((s32 *) (((s8 *) temp_a0) + 0)) = (s32) ((0x37 << 0xE) | ((((((s16) sp2E) - (named_sum = sp34 - 0xB)) * 4) & 0xFFF) | 0xE4000000));
-        *((s32 *) (((s8 *) temp_a0) + 4)) = (s32) ((0x35 << 0xE) | (((((s16) sp2E) - (sp34 - 8)) * 4) & 0xFFF));
+        { s32 off = sp34 - 0xB;
+          *((s32 *) (((s8 *) temp_a0) + 0)) = packRect(0xE4000000, packX(20, 35), (s16)sp2E - off); }
+        { s32 off = sp34 - 8;
+          *((s32 *) (((s8 *) temp_a0) + 4)) = ((((s16) sp2E - off) * 4) & 0xFFF) | (0x35 << 0xE); }
         temp_v1_22 = D_800AD1E4[0];
         D_800AD1E4[0] = temp_v1_22 + 8;
         *((s32 *) (((s8 *) temp_v1_22) + 0)) = 0xB4000000;

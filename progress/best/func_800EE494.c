@@ -156,7 +156,7 @@ s32 func_800EE494(void)
           s32 adjustment = temp_v1_2 - 0x10;
           var_a2 += adjustment;
         }
-          var_s0 = (((s8) D_801080D6) + (temp_s0 - 0x10)) + temp_v1_2;
+          var_s0 = ((s8) D_801080D6) - (0x10 - temp_s0) + temp_v1_2;
           goto block_6;
 
         case 12:
@@ -175,7 +175,7 @@ s32 func_800EE494(void)
           var_a2 -= adjustment;
         }
           var_s0 = (s8) D_801080D6;
-          var_s0 = (var_s0 + (temp_s0 - 0x10)) - temp_v1_2;
+          var_s0 = (var_s0 - (0x10 - temp_s0)) - temp_v1_2;
           goto block_6;
 
       }

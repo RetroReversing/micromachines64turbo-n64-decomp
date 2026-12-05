@@ -292,8 +292,9 @@ loop_33:
                         if ((s32) var_v0_4 < 0) {
                             var_v0_4 += 3;
                         }
-                        var_v0_5 = var_v1_3 & 0xFFF;
-                        if (((s32) var_v0_4 >> 2) > 0) {
+                        if (((s32) var_v0_4 >> 2) <= 0) {
+                            var_v0_5 = var_v1_3 & 0xFFF;
+                        } else {
                             s32 divisor = M2C_FIELD(__repair_entry_temp_s0, u8 *, 0);
                             if (divisor < 0) divisor += 3;
                             var_v0_5 = (var_v1_3 / (divisor >> 2)) & 0xFFF;

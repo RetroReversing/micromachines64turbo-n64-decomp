@@ -1,11 +1,11 @@
 #define sp1C (*(volatile s32 *)(sp + 0x04))
-#define sp24 (*(s32 *)(sp + 0x0C))
+
 #define sp2C (*(s32 **)(sp + 0x14))
 #define sp36 (*(u16 *)(sp + 0x1E))
-#define sp3C (*(s32 *)(sp + 0x24))
+
 #define sp44 (*(void **)(sp + 0x2C))
-#define sp4C (*(s32 *)(sp + 0x34))
-#define sp54 (*(s32 *)(sp + 0x3C))
+
+
 extern s16 D_80094434[2];
 s32 func_8005E520();
 void func_800DF728(s32, s32);
@@ -29,7 +29,8 @@ extern u16 D_8011EB52;
 extern f32 D_80125010;
 void func_800DFB34(s32 arg0)
 {
-  u8 sp[0x40];
+  u8 sp[0x30];
+  s32 sp3C, sp54, sp24, sp4C;
   s32 temp_a0;
   s32 temp_a0_2;
   s32 temp_a1;
@@ -107,7 +108,7 @@ void func_800DFB34(s32 arg0)
       sp54 = (var_s3 - 5) * var_s6;
       for (;;)
       {
-        temp = (*((volatile s32 *) (sp + 0x34))) + var_s1;
+        temp = sp4C + var_s1;
         temp_v1 = ((u8 *) sp44)[temp];
         if (temp_v1 != 0)
         {
