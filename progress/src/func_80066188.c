@@ -29,6 +29,8 @@ s16 func_80066188(u32 arg0, s32 arg1) {
   u8 __repair_frame[8];
   s32 __repair_index;
   s32 var_a2;
+  s32 R;
+  s32 V;
   int var_t0;
   int var_v0_2;
   int var_v0_3;
@@ -71,10 +73,8 @@ s16 func_80066188(u32 arg0, s32 arg1) {
     {
       var_t0 = D_800BD39C - 1;
     }
-    var_a2 = arg1 << 0x10;
-    var_v0_2 = var_a2 >> 16;
-    var_v0_2 = abs(var_v0_2);
-    /*__repair_loop_weight*/do {do {{ var_a3 = 0; }} while (0);} while (0);
+    R=(s32)((u32)arg1 << 16); var_a2=R; V = R >> 16; var_v0_2=abs(V);
+    var_a3 = 0;
     if (var_v0_2 > 0)
     {
       __repair_index = var_t1 & 0xFF;
@@ -82,10 +82,10 @@ s16 func_80066188(u32 arg0, s32 arg1) {
       {
         if (var_a2 > 0)
         {
-          if ((((s16 *) D_800BD3A0)[__repair_index]) < var_t0)
+          do { if ((((s16 *) D_800BD3A0)[__repair_index]) < var_t0)
           {
             ((s16 *) D_800BD3A0)[__repair_index] = (((s16 *) D_800BD3A0)[__repair_index]) + 1;
-          }
+          } } while (0);
         }
         else
         {
@@ -93,13 +93,15 @@ s16 func_80066188(u32 arg0, s32 arg1) {
           {
             ((s16 *) D_800BD3A0)[__repair_index] = (((s16 *) D_800BD3A0)[__repair_index]) - 1;
           }
-            var_a3 += 1;
         }
+        ++var_a3;
         var_a2 = arg1 << 16;
         var_v0_3 = abs(var_a2 >> 16);
       }
       while (var_a3 < var_v0_3);
     }
   }
-  return *(s16 *)(D_800BD3A0 + ((var_t1 & 0xFF) * 2));
+  R = (var_t1 & 0xFF) * 2;
+  return *(s16 *)(D_800BD3A0 + R);
 }
+
