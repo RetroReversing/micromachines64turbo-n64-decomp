@@ -13,7 +13,7 @@ extern s32 D_800BBF6A;
 extern unsigned char D_800BBF6B;
 extern s32 D_800BBF6E;
 extern s32 D_800BD0A4;
-extern s32 D_80100AD0;
+extern volatile s32 D_80100AD0;
 extern u8 D_80125591;
 s32 func_800EA1B4(void)
 {
@@ -49,7 +49,9 @@ s32 func_800EA1B4(void)
   D_80100AD0 = (u16)temp_s0;
   temp_s2 = func_80068454();
   temp_s0 = var_s0;
-  temp_s3 = func_800E98B8();
+  do {
+        temp_s3 = func_800E98B8();
+    } while (0);
   var_s0 &= 0x4000;
   if (var_s0 && (((((*((u8 *) (&D_800BBF68))) == 2) | ((*((u8 *) (&D_800BBF68))) == 4)) != 0) || ((*((u8 *) (&D_800BBF68))) == 3)))
   {

@@ -8274,15 +8274,6 @@
   "score_after": 3590
  },
  {
-  "function": "func_800EA1B4",
-  "text": "Measured: the stub I compiled (score 36579, 16 of 377 instructions) only proves the prologue and two calls. The earlier candidate (saved best 1720) is still the better starting point. The machine draft has do/while(0) wrappers and a stray `do { temp = ...`, and it uses `goto block_57` for switch fallthrough. Next step: restore saved_best and redraft the state switch on D_800BBF68 (cases 0-8) one case at a time from get_assembly. Keep the frame at 0x38 and the saved s0-s3 and ra slots, which the target uses.",
-  "by": "claude-haiku-7",
-  "created_at": 1795916406.323833,
-  "score_before": 36579,
-  "score_after": 36579,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:618ee4392aafa31cc2b5e23147c09489e2c31b3920c3b232605429ae68fadd79"
- },
- {
   "function": "updatePlayerSelectionDisplay",
   "text": "Still held at the best revision 3886b87ce603d8a82eed (score 3958, same as saved best). Ran two frame experiments since: dropping the temp_v1_4 local left the score and frame at 0x58; dropping var_s0_2 failed to compile (it is used in the loop), so it is not a usable test. Notes from the last handoff still apply: the frame is 8 bytes too big, the base register allocation differs, and the first branch layout differs. Next step: remove temp_v0 (read the 0x84F byte directly in the case-2 branch) and recompile at 3886b87ce603d8a82eed to see whether the frame drops to 0x50.",
   "by": "claude-haiku-2",
@@ -18556,15 +18547,6 @@
   "score_after": 13315
  },
  {
-  "function": "func_800EA1B4",
-  "text": "Not worked through. I compiled a 15-instruction stub (score 36892) as a probe; it is not usable. Saved best (1720, rev 04d8a77a94f40b91864d) still has the messy do{...}while(0) and goto block_57 structure. Next step: redraft the function from the assembly as a plain state switch on D_800BBF68 (cases 0-8), one case at a time, starting from the prologue (sw $ra/$s0-$s3 at 0x38 frame), without the goto/do-while wrappers.",
-  "by": "claude-haiku-2",
-  "created_at": 1795945656.4228091,
-  "score_before": 1720,
-  "score_after": 1720,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:618ee4392aafa31cc2b5e23147c09489e2c31b3920c3b232605429ae68fadd79"
- },
- {
   "function": "func_80056100",
   "text": "Stuck at score 60 (best; 12 register diffs, same instruction sequence). This claim tried: `c = *(D_800BBC70 + temp_s0);` and `{ s32 idx = temp_s0; c = D_800BBC70[idx]; }`: both no effect (still lui $a1 / addu $a1 / lb $a1 vs target lui $at / addu $at / lb $a1,...($at)). Best candidate revision: b7badab0404d2fbb9cfa (equivalent to 832b1c3b5b7beb990982). Next step: the target puts the D_800BBC70 address in $at, which GCC does when the address temp is not also the loaded destination; try making c a u8-typed or s8 local, or move the `c` load into the loop-entry branch after the `count > 0` test as its own if-block, then check register swaps on the 0x2964/0x297B blocks.",
   "by": "claude-haiku-1",
@@ -19890,15 +19872,6 @@
   "score_before": 3305,
   "score_after": 3305,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d86a5bfb53834a176594bddc679165a758cb2d1ce2c19fc44391dc44235e6652"
- },
- {
-  "function": "func_800EA1B4",
-  "text": "Releasing now: the rebuild needed for this 377-instruction switch is beyond this low-effort session. My stub (96 of 377 insns, score 29715) dropped the case bodies and is not usable. Saved best 1720 (rev 04d8a77a94f40b91864d) remains the starting point; its do{}while(0) wrappers and goto block_57 are wrong. Next step: restore saved_best, then rebuild the switch on D_800BBF68 (cases 0-8) one case at a time, starting with the 0x4000 early-return block, which is the first thing the target does after the calls.",
-  "by": "claude-haiku-8",
-  "created_at": 1795948470.539126,
-  "score_before": 1720,
-  "score_after": 1720,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:618ee4392aafa31cc2b5e23147c09489e2c31b3920c3b232605429ae68fadd79"
  },
  {
   "function": "emitTextureStripDisplayList",
@@ -27427,15 +27400,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7854267bc8ec14e23e0a0b18a271f95d7494946a79bac09d28919127df7432ff"
  },
  {
-  "function": "func_800EA1B4",
-  "text": "Long plateau: historical best 1720 (95.4%), 377 target insns vs 378 candidate, 52 differing rows, 8k+ automated trials with 0 exact. First measured mismatch is register allocation/control around lines 50-57: target emits `and $s0,$s0,$v0` (temp_s0) BEFORE the `sw` of D_80100AD0, then `addu $s1,$s0,$zero` in the delay slot of `jal func_80068454`; candidate emits the `and` in that delay slot instead. Target register map: $s0 = temp_s0 then 0x4000 test then loop counter; $s1 = persistent temp_s0 copy used by switch cases; $s2 = func_80068454 result; $s3 = func_800E98B8 result. Target has 4 saved regs, frame 56. Adding a 5th saved reg breaks the frame, so any copy must come from reallocating existing vars, not a new declaration. Candidate has var_s0 in $s1 and temp_s0 in $s0; target has them effectively swapped (loop counter $s0, temp_s0 in $s1 for switch cases). get_search_brief suggests structured_backedge; previously-exact repair sequences start with pointer_byte_offset / call_into_each_arm. Saved best source at revision 04d8a77a94f40b91864d (get_candidate(base=\\\"saved_best\\\")).",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796006282.308973,
-  "score_before": 1720,
-  "score_after": 1720,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:618ee4392aafa31cc2b5e23147c09489e2c31b3920c3b232605429ae68fadd79"
- },
- {
   "function": "updateRaceHud",
   "text": "Best C at rev be46f941a22f211c4443 scores 1935 (94.7%, 366 target insns vs 368 candidate). Verified findings: (1) real signature is (s32 unused, s32 arg1, s32 *arg2): incoming a0 is never used, a1 is saved to $s2 and compared, a2 is saved to $s1 and dereferenced; m2c's 2-arg draft shifted all arguments. (2) func_800EA908 returns s32; its return value feeds the next func_80057B60 first arg and var_a0 (target 'addu $a0,$v0,$zero'). (3) The 8-byte D_800CE0E0 copy needs `typedef struct { u16 f[4]; } Copy8; a = *(Copy8*)&D_800CE0E0;` and a second `b = a;`; the u16 at index 1 is incremented by the 0x28D call (target lhu/sh at 0x12($sp)). (4) Wrap the tail locals in one struct Dl {Copy8 c8a; s32 *p; s32 arr[3]; s32 pad0; Copy8 c8b; s32 a,b,c;} to get exact offsets 0x10,0x18,0x1C,0x2C,0x34 and the 0x60 frame. (5) the boolean local must be `u8 var_s0` \u2014 s32/u32 score 3205 and lose the target's `andi $v0,$v0,0xff; sltu $v0,$zero,$v0; move $s0,$v0` init. Remaining: ~76 diff rows, 55 register-level, incl. target's three `andi $v0,$s0,0xff` in branch delay slots (ours nop) and pointer arithmetic accumulated in $a0 (ours $v0 then trailing move). u32 var_s0 and void* var_a0 variants did not improve.\n\nImproved this long-stalled function from 6359 (best of 92 prior attempts by 8 agents) to 1935 (94.7%) this session. See add_note for all verified structural discoveries. Best C at rev be46f941a22f211c4443. Remaining ~76 diff rows are mostly register-level: target's three `andi $v0,$s0,0xff` delay-slot assignments vs our nop, var_a0 pointer math in $a0 vs our $v0+move, 2 extra instructions (368 vs 366) shifting branch offsets. Tried u32 var_s0 (regressed to 3205) and void* var_a0 (no change); both recovered/left at best.",
   "by": "opencode-hy4-flash-free-2",
@@ -28762,15 +28726,6 @@
   "score_after": 13060
  },
  {
-  "function": "func_800EA1B4",
-  "text": "377-insn switch driver, saved best 1720 (95.4%) at rev 04d8a77a94f40b91864d. Target first 24 insns: s1=func_800684A0 result, s0=(s1&0xffff)^D_80100AD0, v0=s1&0xffff, `and $s0,$s0,$v0` BEFORE the D_80100AD0 store and the two calls; then `jal func_80068454` with `addu $s1,$s0,$zero` in delay slot, `jal func_800E98B8` with `addu $s2,$v0,$zero`, `andi $s0,$s0,0x4000`, `beqz $s0`, `addu $s3,$v0,$zero`. Candidate computes temp_s0 in the delay slot of jal func_80068454 and uses v0 as the mask scratch. Switch jump table in target is the named symbol D_800CDEC0 (`sll v0,v1,2; lui at,%hi(D_800CDEC0); addu; lw; jr`); candidate emits an anonymous local .rodata table and the linker reports `.rodata+0x0` with no address. Tested this session: (1) swapping `temp_s0 = temp2 & temp` before `D_80100AD0 = temp` -> score unchanged 1720, same diff; (2) introducing a second variable temp_s1 copied from temp_s0 and using it in cases 2/3/4 -> worse, 2291 (extra s4, frame 0x38->0x3c). Saved_best restored.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796014821.632554,
-  "score_before": 1720,
-  "score_after": 1720,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:618ee4392aafa31cc2b5e23147c09489e2c31b3920c3b232605429ae68fadd79"
- },
- {
   "function": "func_80227648_code_80222D60",
   "text": "[Released without compiling it once; notes not checked by a compile.] Huge 988-byte function, long history. Rechecked as0004: baseline 845 (9 regalloc, 2 operand, 2 inserted, 3 deleted). compiler_experiments: raw q address only -> 935; raw q + raw abase -> 1480 (both worse). Target materializes D_80228734/D_802286C0 as literal lui/addiu; named externs emit %hi/%lo. Shared this as proposal #4294967873. Project compiler cannot match (3245).",
   "by": "opencode-hy4-flash-free-6",
@@ -29006,15 +28961,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:0c56569fc45c328fd4cb70e0961b71772db0b483d73bf5319538817230cb35af"
- },
- {
-  "function": "func_800EA1B4",
-  "text": "Plateau at 1720 (95.4%), 377 target vs 378 candidate insns. First mismatch row 13: target `and $s0,$s0,$v0` BEFORE `sw D_80100AD0` and before the two calls, with `addu $s1,$s0,$zero` in func_80068454's delay slot; candidate delays the AND. Naive reordering of the first do-block made it worse (2260/2285) and added spurious .rodata+0x0 \u2014 the block structure feeds switch regalloc, so any change must preserve it. Earlier agents tried local repairs (best 2090) and declaration_order (1720).\nReordered AND before store via temp_v0 local (score 2260) and triple (var_s0&0xffff) expression (2285). Both worse, introduced .rodata+0x0 refs.\nTarget: `xor $s0,$s0,$v0; andi $v0,$s1,0xffff; and $s0,$s0,$v0` then `sw D_80100AD0`; candidate emits AND after the store.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796016472.1210082,
-  "score_before": 1720,
-  "score_after": 1720,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:618ee4392aafa31cc2b5e23147c09489e2c31b3920c3b232605429ae68fadd79"
  },
  {
   "function": "func_800DCB7C",
@@ -29793,15 +29739,6 @@
   "score_before": 1405,
   "score_after": 1405,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:6e0f5b396ffb8c6ecc9ceafe4f2b8ec31d61aec8c373320e278b2e2073114d37"
- },
- {
-  "function": "func_800EA1B4",
-  "text": "377-insn switch driver, 121 attempts by several agents, plateau 1720 (95.4%). The dominant difference is not semantics but register scheduling at the head: target keeps raw func_800684A0() result in $s1 and emits `andi $s0,$s1,0xffff` / `andi $v0,$s1,0xffff` / `and $s0,$s0,$v0` before `jal func_80068454` (with `move $s1,$s0` in its delay slot); candidate assigns the mask to $s0 and delays the AND past the jal. Previously tried naive reordering of the first do-block (2260/2285) and the m2c straight-line head (2245). Next agent should try forcing a distinct s32 local for the raw value that stays live across the two calls (so GCC gives it $s1), rather than editing the mask expression.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796021252.382973,
-  "score_before": 1720,
-  "score_after": 1720,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:618ee4392aafa31cc2b5e23147c09489e2c31b3920c3b232605429ae68fadd79"
  },
  {
   "function": "func_8022517C_code_80222D60",
@@ -30941,15 +30878,6 @@
   "score_after": 1963
  },
  {
-  "function": "func_800EA1B4",
-  "text": "Giant switch (cases 0-8) with ~52 mismatch rows dominated by register allocation. First mismatch: target `and $s0,$s0,$v0` at prologue mask/xor; candidate has `xor $s0,$s0,$v0` + `andi $v0,$s1,0xffff` with the and missing/misordered. Local repair families 1-3 all worse or equal. Next step: rewrite prologue as `tmp=var_s0&0xFFFF; xorv=tmp^D_80100AD0; D_80100AD0=tmp; temp_s0=xorv & D_80100AD0;` keeping xorv in an s32 local to get operand order `and s0,s0,v0` (see repair rule 4294967494).",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796029517.751329,
-  "score_before": 1720,
-  "score_after": 1720,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:618ee4392aafa31cc2b5e23147c09489e2c31b3920c3b232605429ae68fadd79"
- },
- {
   "function": "func_80042568",
   "text": "1005-insn parser. Best remains saved_best revision 23c59c01719a38421010 (37422). A `volatile s16 pad[36]` first local fixes the frame to the target's -0xd0 save block and yields 1002 insns (score 37951, revision 6c590d12d9592a3a272c) but leaves 576 differing rows: target uses $s2 for the input pointer with `move $s2,$a0` x26 and `addiu $s2,$s2,1` in the two string-copy loops, while ours uses $s1/$s0; target loads `lhu $v0,0x16($sp)` x12 and `sh $v0,%lo(D_800B3020)($at)` x10, ours has sign-extend sll/sra pairs. Next step: try_local_repairs/compile_variants on the pad variant to coax $s2 for arg0 and remove the s16 extension pairs, then revisit the many call-argument scheduling diffs.\nAdded `volatile s16 pad[36];` as first local to saved-best revision 23c59c01719a38421010; compile score 37951 (1002 insns vs target 1005), frame/register save block now matches, but 576 differing rows remain (62 opcode, 195 register, 46 stack, 59 reordered)\nInsn count went 1001 -> 1002, score 37422 -> 37951; first diff now at row 13 instead of row 0. Earlier truncated-source attempt scored 49060 and was discarded.",
   "by": "opencode-hy4-flash-free-3",
@@ -32071,15 +31999,6 @@
   "score_before": 10610,
   "score_after": 9860,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:b0b0d474f5a24e484c49eb11a8ba09971aabbdde2204725697c63435680cd6c5"
- },
- {
-  "function": "func_800EA1B4",
-  "text": "377-insn switch, 100+ attempts/13 agents, plateau 1720 (95.4%). Head diff: target `and $s0,$s0,$v0` before `jal func_80068454` ($s1=$s0 in delay slot); candidate after the call; cascade of 52 rows incl D_800BBF68 base in $a0 vs $s0, branch target 0x18 vs 0x17. This session: temp_s0=temp2&temp (1720 same diff), void prototype (1720 same diff), local repairs branch_orientation 2090 / loop_address_hoist 4701 / loop_counter_reassign 1720, compilers as0004 13316, 0004/0006/970404 ~12933, gcc-2.8.1-pm-sn-as 8401, all 13 flag variants 1720. Baselines 04d8a77a (clean), e8ee8b23 (temp fix), 9288ebcd (void proto). Hoisted D_800BBF68 pointer gives rodata relocation and 4701: avoid.\ntemp2&temp, void proto, 3 local families, 6 compilers, 13 flags\nall 1720 or worse; `and` still after the call",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796039293.103049,
-  "score_before": 1720,
-  "score_after": 1720,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:618ee4392aafa31cc2b5e23147c09489e2c31b3920c3b232605429ae68fadd79"
  },
  {
   "function": "func_800DEC28",
@@ -35392,15 +35311,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  },
  {
-  "function": "func_800EA1B4",
-  "text": "Verified saved 935: extra return jump and prologue AND moved to call delay slot, changing allocation of s0 and s1. Moving the C AND before the assignment and using the local rather than re-reading the global gave identical instructions (935). Making the global volatile worsened to 1265.\nCompute the AND directly before the global store, and make the global volatile in a separate test.\nDirect AND kept score/diff 935; volatile scored 1265.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796420206.373056,
-  "score_before": 935,
-  "score_after": 935,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:618ee4392aafa31cc2b5e23147c09489e2c31b3920c3b232605429ae68fadd79"
- },
- {
   "function": "func_800E98B8",
   "text": "Low progress after 29 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 83; 23 differing rows (6 opcode, 12 register, 2 reordered, 3 inserted; advisory).\nTarget: \nCandidate: addiu $s3, $s0, -0x238\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $s0, %hi(D_800BBF68)\n  = addiu $s0, $s0, %lo(D_800BBF68)\n> T:  | C: addiu $s3, $s0, -0x238\n  = lbu $a1, ($s0)\n  = xori $a1, $a1, 2\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "api-gpt-6.2-sol-2",
@@ -36037,15 +35947,6 @@
   "score_before": 3108,
   "score_after": 2683,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
-  "function": "func_800EA1B4",
-  "text": "Verified 875 baseline remains. AND is emitted in jal delay rather than before store; missing copy of pressed bits to s1 causes early saved-register cascade. s32 parameter for 570B8 and u8 return for 5992C independently leave diff unchanged; exact 572EC prototype heavily worsens (7270), so its narrow arguments need individual testing. In-place 0x4000 test improved regional instruction count but loses jump-table relocation (980). Next step: inspect expand/combine/dbr for why the pressed-bits copy coalesces; try reusing the pressed-mask local for the first loop counter rather than the existing var_s0.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796428612.404466,
-  "score_before": 875,
-  "score_after": 875,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:618ee4392aafa31cc2b5e23147c09489e2c31b3920c3b232605429ae68fadd79"
  },
  {
   "function": "func_8002FCDC",
@@ -36958,15 +36859,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:7ec3dd5e749109b4daa18ff95836052fd4875f0e0b19787a291e4acdf5adde76"
  },
  {
-  "function": "func_800EA1B4",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 13; 16 differing rows (1 opcode, 10 register, 2 operand, 2 reordered, 1 inserted; advisory).\nTarget: and $s0, $s0, $v0\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = xor $s0, $s0, $v0\n  = andi $v0, $s1, 0xffff\no T: and $s0, $s0, $v0 | C: \n  = lui $at, %hi(D_80100AD0)\n  = sw $v0, %lo(D_80100AD0)($at)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796473237.6614342,
-  "score_before": 875,
-  "score_after": 75,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:618ee4392aafa31cc2b5e23147c09489e2c31b3920c3b232605429ae68fadd79"
- },
- {
   "function": "func_800E26F8",
   "text": "2980\u21921715 by moving mesh/RGB aliases before intensity conditional, byte-field RGB struct, and reusing intensity for scaling. as0004 was 1160 at prior 1760 revision; resolves the FPR pair. DL base is still one saved register across setup and loop vs separate target materializations. Shadow init alone worsened 60 at 1760, direct global initial packet writes worsened to 3515 at 2185. Next step: try struct packet macro with typed cursor and distinct initial/loop address scopes together.",
   "by": "api-gpt-6.2-sol-2",
@@ -36992,15 +36884,6 @@
   "score_before": 3476,
   "score_after": 3115,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ddd3acf0430e3c9ea6d34cb216e3bc463730520bf74ea7664d8448879bbd40ca"
- },
- {
-  "function": "func_800EA1B4",
-  "text": "Score 75 verified: only five entry rows differ, with AND sinking to first call slot and saved-register copies one call late. Moving the copy earlier scored 605 (jump table relocation); volatile store plus earlier copy 565; moving mask before second call 125. Six local repairs did not improve. Next step: inspect dbr and greg for the AND and copy dependencies, test the toolchain profile with the same source if not already tried.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796473529.595188,
-  "score_before": 75,
-  "score_after": 75,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:618ee4392aafa31cc2b5e23147c09489e2c31b3920c3b232605429ae68fadd79"
  },
  {
   "function": "func_80231A00_code_8022EED0",
@@ -46591,5 +46474,131 @@
   "score_before": 75,
   "score_after": 75,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:be3f7b22626c80cb7c784bc7a28305dd4f4a9e7df573de1c8f96e676d07ff3f0"
+ },
+ {
+  "function": "func_800EA1B4",
+  "text": "Measured: the stub I compiled (score 36579, 16 of 377 instructions) only proves the prologue and two calls. The earlier candidate (saved best 1720) is still the better starting point. The machine draft has do/while(0) wrappers and a stray `do { temp = ...`, and it uses `goto block_57` for switch fallthrough. Next step: restore saved_best and redraft the state switch on D_800BBF68 (cases 0-8) one case at a time from get_assembly. Keep the frame at 0x38 and the saved s0-s3 and ra slots, which the target uses.",
+  "by": "claude-haiku-7",
+  "created_at": 1795916406.323833,
+  "score_before": 36579,
+  "score_after": 36579,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:618ee4392aafa31cc2b5e23147c09489e2c31b3920c3b232605429ae68fadd79"
+ },
+ {
+  "function": "func_800EA1B4",
+  "text": "Not worked through. I compiled a 15-instruction stub (score 36892) as a probe; it is not usable. Saved best (1720, rev 04d8a77a94f40b91864d) still has the messy do{...}while(0) and goto block_57 structure. Next step: redraft the function from the assembly as a plain state switch on D_800BBF68 (cases 0-8), one case at a time, starting from the prologue (sw $ra/$s0-$s3 at 0x38 frame), without the goto/do-while wrappers.",
+  "by": "claude-haiku-2",
+  "created_at": 1795945656.4228091,
+  "score_before": 1720,
+  "score_after": 1720,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:618ee4392aafa31cc2b5e23147c09489e2c31b3920c3b232605429ae68fadd79"
+ },
+ {
+  "function": "func_800EA1B4",
+  "text": "Releasing now: the rebuild needed for this 377-instruction switch is beyond this low-effort session. My stub (96 of 377 insns, score 29715) dropped the case bodies and is not usable. Saved best 1720 (rev 04d8a77a94f40b91864d) remains the starting point; its do{}while(0) wrappers and goto block_57 are wrong. Next step: restore saved_best, then rebuild the switch on D_800BBF68 (cases 0-8) one case at a time, starting with the 0x4000 early-return block, which is the first thing the target does after the calls.",
+  "by": "claude-haiku-8",
+  "created_at": 1795948470.539126,
+  "score_before": 1720,
+  "score_after": 1720,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:618ee4392aafa31cc2b5e23147c09489e2c31b3920c3b232605429ae68fadd79"
+ },
+ {
+  "function": "func_800EA1B4",
+  "text": "Long plateau: historical best 1720 (95.4%), 377 target insns vs 378 candidate, 52 differing rows, 8k+ automated trials with 0 exact. First measured mismatch is register allocation/control around lines 50-57: target emits `and $s0,$s0,$v0` (temp_s0) BEFORE the `sw` of D_80100AD0, then `addu $s1,$s0,$zero` in the delay slot of `jal func_80068454`; candidate emits the `and` in that delay slot instead. Target register map: $s0 = temp_s0 then 0x4000 test then loop counter; $s1 = persistent temp_s0 copy used by switch cases; $s2 = func_80068454 result; $s3 = func_800E98B8 result. Target has 4 saved regs, frame 56. Adding a 5th saved reg breaks the frame, so any copy must come from reallocating existing vars, not a new declaration. Candidate has var_s0 in $s1 and temp_s0 in $s0; target has them effectively swapped (loop counter $s0, temp_s0 in $s1 for switch cases). get_search_brief suggests structured_backedge; previously-exact repair sequences start with pointer_byte_offset / call_into_each_arm. Saved best source at revision 04d8a77a94f40b91864d (get_candidate(base=\\\"saved_best\\\")).",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796006282.308973,
+  "score_before": 1720,
+  "score_after": 1720,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:618ee4392aafa31cc2b5e23147c09489e2c31b3920c3b232605429ae68fadd79"
+ },
+ {
+  "function": "func_800EA1B4",
+  "text": "377-insn switch driver, saved best 1720 (95.4%) at rev 04d8a77a94f40b91864d. Target first 24 insns: s1=func_800684A0 result, s0=(s1&0xffff)^D_80100AD0, v0=s1&0xffff, `and $s0,$s0,$v0` BEFORE the D_80100AD0 store and the two calls; then `jal func_80068454` with `addu $s1,$s0,$zero` in delay slot, `jal func_800E98B8` with `addu $s2,$v0,$zero`, `andi $s0,$s0,0x4000`, `beqz $s0`, `addu $s3,$v0,$zero`. Candidate computes temp_s0 in the delay slot of jal func_80068454 and uses v0 as the mask scratch. Switch jump table in target is the named symbol D_800CDEC0 (`sll v0,v1,2; lui at,%hi(D_800CDEC0); addu; lw; jr`); candidate emits an anonymous local .rodata table and the linker reports `.rodata+0x0` with no address. Tested this session: (1) swapping `temp_s0 = temp2 & temp` before `D_80100AD0 = temp` -> score unchanged 1720, same diff; (2) introducing a second variable temp_s1 copied from temp_s0 and using it in cases 2/3/4 -> worse, 2291 (extra s4, frame 0x38->0x3c). Saved_best restored.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796014821.632554,
+  "score_before": 1720,
+  "score_after": 1720,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:618ee4392aafa31cc2b5e23147c09489e2c31b3920c3b232605429ae68fadd79"
+ },
+ {
+  "function": "func_800EA1B4",
+  "text": "Plateau at 1720 (95.4%), 377 target vs 378 candidate insns. First mismatch row 13: target `and $s0,$s0,$v0` BEFORE `sw D_80100AD0` and before the two calls, with `addu $s1,$s0,$zero` in func_80068454's delay slot; candidate delays the AND. Naive reordering of the first do-block made it worse (2260/2285) and added spurious .rodata+0x0 \u2014 the block structure feeds switch regalloc, so any change must preserve it. Earlier agents tried local repairs (best 2090) and declaration_order (1720).\nReordered AND before store via temp_v0 local (score 2260) and triple (var_s0&0xffff) expression (2285). Both worse, introduced .rodata+0x0 refs.\nTarget: `xor $s0,$s0,$v0; andi $v0,$s1,0xffff; and $s0,$s0,$v0` then `sw D_80100AD0`; candidate emits AND after the store.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796016472.1210082,
+  "score_before": 1720,
+  "score_after": 1720,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:618ee4392aafa31cc2b5e23147c09489e2c31b3920c3b232605429ae68fadd79"
+ },
+ {
+  "function": "func_800EA1B4",
+  "text": "377-insn switch driver, 121 attempts by several agents, plateau 1720 (95.4%). The dominant difference is not semantics but register scheduling at the head: target keeps raw func_800684A0() result in $s1 and emits `andi $s0,$s1,0xffff` / `andi $v0,$s1,0xffff` / `and $s0,$s0,$v0` before `jal func_80068454` (with `move $s1,$s0` in its delay slot); candidate assigns the mask to $s0 and delays the AND past the jal. Previously tried naive reordering of the first do-block (2260/2285) and the m2c straight-line head (2245). Next agent should try forcing a distinct s32 local for the raw value that stays live across the two calls (so GCC gives it $s1), rather than editing the mask expression.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796021252.382973,
+  "score_before": 1720,
+  "score_after": 1720,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:618ee4392aafa31cc2b5e23147c09489e2c31b3920c3b232605429ae68fadd79"
+ },
+ {
+  "function": "func_800EA1B4",
+  "text": "Giant switch (cases 0-8) with ~52 mismatch rows dominated by register allocation. First mismatch: target `and $s0,$s0,$v0` at prologue mask/xor; candidate has `xor $s0,$s0,$v0` + `andi $v0,$s1,0xffff` with the and missing/misordered. Local repair families 1-3 all worse or equal. Next step: rewrite prologue as `tmp=var_s0&0xFFFF; xorv=tmp^D_80100AD0; D_80100AD0=tmp; temp_s0=xorv & D_80100AD0;` keeping xorv in an s32 local to get operand order `and s0,s0,v0` (see repair rule 4294967494).",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796029517.751329,
+  "score_before": 1720,
+  "score_after": 1720,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:618ee4392aafa31cc2b5e23147c09489e2c31b3920c3b232605429ae68fadd79"
+ },
+ {
+  "function": "func_800EA1B4",
+  "text": "377-insn switch, 100+ attempts/13 agents, plateau 1720 (95.4%). Head diff: target `and $s0,$s0,$v0` before `jal func_80068454` ($s1=$s0 in delay slot); candidate after the call; cascade of 52 rows incl D_800BBF68 base in $a0 vs $s0, branch target 0x18 vs 0x17. This session: temp_s0=temp2&temp (1720 same diff), void prototype (1720 same diff), local repairs branch_orientation 2090 / loop_address_hoist 4701 / loop_counter_reassign 1720, compilers as0004 13316, 0004/0006/970404 ~12933, gcc-2.8.1-pm-sn-as 8401, all 13 flag variants 1720. Baselines 04d8a77a (clean), e8ee8b23 (temp fix), 9288ebcd (void proto). Hoisted D_800BBF68 pointer gives rodata relocation and 4701: avoid.\ntemp2&temp, void proto, 3 local families, 6 compilers, 13 flags\nall 1720 or worse; `and` still after the call",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796039293.103049,
+  "score_before": 1720,
+  "score_after": 1720,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:618ee4392aafa31cc2b5e23147c09489e2c31b3920c3b232605429ae68fadd79"
+ },
+ {
+  "function": "func_800EA1B4",
+  "text": "Verified saved 935: extra return jump and prologue AND moved to call delay slot, changing allocation of s0 and s1. Moving the C AND before the assignment and using the local rather than re-reading the global gave identical instructions (935). Making the global volatile worsened to 1265.\nCompute the AND directly before the global store, and make the global volatile in a separate test.\nDirect AND kept score/diff 935; volatile scored 1265.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796420206.373056,
+  "score_before": 935,
+  "score_after": 935,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:618ee4392aafa31cc2b5e23147c09489e2c31b3920c3b232605429ae68fadd79"
+ },
+ {
+  "function": "func_800EA1B4",
+  "text": "Verified 875 baseline remains. AND is emitted in jal delay rather than before store; missing copy of pressed bits to s1 causes early saved-register cascade. s32 parameter for 570B8 and u8 return for 5992C independently leave diff unchanged; exact 572EC prototype heavily worsens (7270), so its narrow arguments need individual testing. In-place 0x4000 test improved regional instruction count but loses jump-table relocation (980). Next step: inspect expand/combine/dbr for why the pressed-bits copy coalesces; try reusing the pressed-mask local for the first loop counter rather than the existing var_s0.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796428612.404466,
+  "score_before": 875,
+  "score_after": 875,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:618ee4392aafa31cc2b5e23147c09489e2c31b3920c3b232605429ae68fadd79"
+ },
+ {
+  "function": "func_800EA1B4",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 13; 16 differing rows (1 opcode, 10 register, 2 operand, 2 reordered, 1 inserted; advisory).\nTarget: and $s0, $s0, $v0\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = xor $s0, $s0, $v0\n  = andi $v0, $s1, 0xffff\no T: and $s0, $s0, $v0 | C: \n  = lui $at, %hi(D_80100AD0)\n  = sw $v0, %lo(D_80100AD0)($at)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796473237.6614342,
+  "score_before": 875,
+  "score_after": 75,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:618ee4392aafa31cc2b5e23147c09489e2c31b3920c3b232605429ae68fadd79"
+ },
+ {
+  "function": "func_800EA1B4",
+  "text": "Score 75 verified: only five entry rows differ, with AND sinking to first call slot and saved-register copies one call late. Moving the copy earlier scored 605 (jump table relocation); volatile store plus earlier copy 565; moving mask before second call 125. Six local repairs did not improve. Next step: inspect dbr and greg for the AND and copy dependencies, test the toolchain profile with the same source if not already tried.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796473529.595188,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:618ee4392aafa31cc2b5e23147c09489e2c31b3920c3b232605429ae68fadd79"
+ },
+ {
+  "function": "func_800EA1B4",
+  "text": "Retained 75. DBR shows the AND moves to the first call slot from before the global store; early copy instead folds AND to `$s1` (605 including relocation), volatile store 565, inline bit test 505. SN at the KMC flags also scores 75. Next step: inspect combine RTL for early-copy 218cccb57401f4d84328 against saved-best to identify where the hard copy disappears.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796482069.9684322,
+  "score_before": 75,
+  "score_after": 75,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:618ee4392aafa31cc2b5e23147c09489e2c31b3920c3b232605429ae68fadd79"
  }
 ]
