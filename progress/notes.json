@@ -4724,22 +4724,6 @@
   "score_after": 260
  },
  {
-  "function": "func_800E4120",
-  "text": "Small-model attempt at func_800E4120: 0 tries.\nSkipped: saved best 875 is above the 500 cap for this run; no tries made.",
-  "by": "manual-4d0e087c682f41c2",
-  "created_at": 1795810370.464926,
-  "score_before": 875,
-  "score_after": 875
- },
- {
-  "function": "func_800E4120",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_800E4120: 0 tries.\nSkipped: saved best 875 is above the 500 cap for this run; no tries made.",
-  "by": "manual-4d0e087c682f41c2",
-  "created_at": 1795810373.317587,
-  "score_before": 875,
-  "score_after": 875
- },
- {
   "function": "func_800EB104",
   "text": "Small-model attempt at func_800EB104: 2 tries.\n  best 2205 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 2540 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 2570 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nSaved 340 (O1) / 410 (own) is the closest; rewriting the loop in the target's branch order with typed globals scored 2205-2955 (lost the 8-byte frame and the reloads of the global). Only the saved C's shape kept. Not matched.",
   "by": "manual-ef033e9930b74370",
@@ -12136,15 +12120,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bea2ca72b7ac7753f425182354d71e4ce7f274ecdb5f6371ea0197aecdc511c2"
  },
  {
-  "function": "func_800E4120",
-  "text": "Clean rewrite from the asm (signature: u8 *arg0, s16 arg1, s16 arg2, s16 arg3 (modified in place as the loop var), u16 arg4; D_8012502A read as s16 D_8012502A[-1..1]). Best clean candidate: rev d8fb9e22b30b76dc051b, score 890 (saved best 770 is the older messy candidate, still the one to beat). Findings: (1) target keeps arg3 in $s1 and reuses it directly, so modifying the parameter is correct (a separate local adds a `move`). (2) Target loads *(arg0+0xA8) once into a temp for the first compare (lw; move; sra) and reloads it for the second block (lw in the second if) \u2014 the local `t` gets this roughly right but the loop/second-block loads still differ in register and order. (3) Remaining diffs: register allocation (target arg0 in $s2, arg2 in $s3, arg3 in $s1), and the `beql` vs `beqz` form on the second if. Tried: a `v` temp copy of arg3 (1250), modifying arg3 directly (910), temp t for the first load (890). Next step: keep the `t` version, move arg3 to be the loop var of a single `s16` param and try ordering the second if's load before the first loop body, or try the `(int)` casts on the loop conditions as `(s16)` to match the sign-extend sequence; also check the trailing `sh $zero,0xBC` is in the shared tail (target jumps into a shared tail at the final call).",
-  "by": "claude-haiku-5",
-  "created_at": 1795921374.5259159,
-  "score_before": 1250,
-  "score_after": 890,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
- },
- {
   "function": "func_800F55E8_code_800F4F08",
   "text": "Best 6acf70079f9b4e4aac17 / 5dbbad65765a923fad0c (score 15, 90 insns). Only 3 register rows remain, all at the post-call store: target does `lui $v1,D_80108220; lw $v1,%lo($v1)` then `sll $a0,$s0,3`; we do the base load into $a0 and the shift into $v1. Tried: folding the store as `D_80108220 + 0x510 + i*8` (still 15), a `u8 *base` local loaded after the call (still 15), and try_local_repairs families array_index_width, signedness, call_arity, callee_parameter_width, entry_scheduling_scope, store_run_move (best 15; others 205-933). Next step: keep the base pointer as a loop-invariant local declared before the loop and reloaded per iteration (`u8 *dst = D_80108220;` inside the loop before the call) to force the base load to be scheduled before the i*8 shift.",
   "by": "claude-haiku-6",
@@ -12794,15 +12769,6 @@
   "score_before": 5205,
   "score_after": 5205,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dacf2a60635fd5a88caa4e01f624d91e1c48a0ca94adfc05f717cd7ffd895f4b"
- },
- {
-  "function": "func_800E4120",
-  "text": "Best 620 (rev 606a987f9e19b7b1d7ce), down from 770: the second loop test is now `while ((var_a2 + 0x800) < (*(s32*)(arg0+0xA8) >> 8))` (the `+0x1000` was folded into a `+0x1800` operand in the target's view). Remaining diffs: the target loads `*(arg0+0xA8)` once into $v0 and reuses it for the first `if`/`beqz` (mine reloads into $a0 and uses `temp_v0` as the first-loop value, giving a different `beqz` encoding); the extra `move $a3,$s1` copies of arg3 (`var_a0 = var_a2` and the repair temp `__repair_phase_var_a1`) are not in the target. Next step: remove the `__repair_phase_var_a1` temp and the `var_a0 = var_a2` copy, pass `var_a2` directly to the final call, and make the first `if` read `*(s32*)(arg0+0xA8)` directly (not via temp_v0) so the lw lands in $v0.",
-  "by": "claude-haiku-6",
-  "created_at": 1795922351.310956,
-  "score_before": 890,
-  "score_after": 620,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
  },
  {
   "function": "func_8006C15C",
@@ -13972,15 +13938,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b6270f8dfa841d070a1f840099794550b69733da3472b6472629ddbe6d76ec7e"
  },
  {
-  "function": "func_800E4120",
-  "text": "Cannot get closer this session: best stays 620 (revision 606a987f9e19b7b1d7ce, 93.1%). Remaining diff: the target loads *(arg0+0xA8) once into $v0 and uses it for the first `if` (beqz bytes 10400009); ours reloads into $a0 (beqz 1040000a) and adds addiu $v0,$v0,-0x1000 in the first loop. Tried: reusing temp_v0 in the second loop test -> 720 (worse). Next step: restore revision 606a987f9e19b7b1d7ce, then reshape the first `if` so the value comes from a single load into $v0 for the first test, and compare with try_local_repairs.",
-  "by": "claude-haiku-7",
-  "created_at": 1795930441.4390368,
-  "score_before": 620,
-  "score_after": 620,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
- },
- {
   "function": "func_800F7BEC_code_800F784C",
   "text": "Rechecked saved C: 1420, unchanged. Same source has now been judged at this best by several agents. Diffs: target re-derives the D_80096A0C base per block (lui/lw each time), and `addu $a0,$a0,$v0` ordering with the 0xa8 offset; the bne target is 0xec in the target vs 0xd4 here. Next step: a candidate that uses a different if-chain layout for the a2==1 arm (e.g. `else if` on D_80096A0C[0x6F]), not another base-hoisting rewrite (hoisting gave 3045).",
   "by": "claude-haiku-6",
@@ -14607,15 +14564,6 @@
   "score_before": 160,
   "score_after": 160,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97fd823bffe6f6e53d6fe504732eaf0a2299416d9f244676aa48c29d06f06d73"
- },
- {
-  "function": "func_800E4120",
-  "text": "Stalled; the only trial this claim (reuse temp_v0 in the second loop test, 2440) was worse, and the handoff's other suggestions were already recorded as worse (720). Saved best 620 (rev 606a987f9e19b7b1d7ce) stays the starting point. Next step: from the 620 source, reshape the second loop increment to `var_a2 - 0x1000` with a comparison in the target's operand order (`(s16)(var_a2 - 0x1000) ...`), and compare against the first-if `beqz` byte offset 0x09 vs 0x0a.",
-  "by": "claude-haiku-3",
-  "created_at": 1795931570.321264,
-  "score_before": 620,
-  "score_after": 620,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
  },
  {
   "function": "func_800D3914",
@@ -16096,15 +16044,6 @@
   "score_before": 105,
   "score_after": 45,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0c56569fc45c328fd4cb70e0961b71772db0b483d73bf5319538817230cb35af"
- },
- {
-  "function": "func_800E4120",
-  "text": "Best 620 at rev 606a987f9e19b7b1d7ce. Target loop uses s16 var_v0 do-while with `addu $s1,$v0` and `addiu $v0,$s1,-0x1000` in delay slot; each block has one 0xA8 load, a copy to $a0, and two separate sra. Two attempts at duplicate temp + var_v0 form regressed badly. Do not repeat without changing register pressure.\nDuplicate temp + var_v0 do-while loops (revs daf8e554, 7aa4d277)\n620 -> 2800 / 2640; load moved to $a1, counter to $a0, target's move/sra pair lost",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795935475.812592,
-  "score_before": 620,
-  "score_after": 620,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
  },
  {
   "function": "func_800F2F9C",
@@ -22805,15 +22744,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:23eb2efdf7204e1dd3cb24dfc618ee8b34e07400aea1fce8cb4c95e39b604f7b"
  },
  {
-  "function": "func_800E4120",
-  "text": "Improved 620 -> 520 (best rev c029f08398683dcfce39): first loop condition must be `while ((temp_v0 >> 8) < ((short)var_a2) - 0x800)` (not `(var_a2 - 0x1000)`); this removes the extra addiu in the loop. Remaining 9 diffs are register/copy/reload: target `lw $v0,0xA8; move $a0,$v0; sra $v0,$v0,8` and second block `lw $v1,0xA8; move $a0,$v1; sra $v1,$v1,8` with no re-load inside either loop; ours loads into $a0 and re-reads global in second loop, plus extra `move $a3,$s1`. Tried worse: second-block hoist to temp_v1 alone (720 combined / 2205 reusing temp_v0), direct final call `func(var_a2,a1,(s16)arg4)` (615), removing var_a0 (785). Do not repeat those.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795964108.5133471,
-  "score_before": 620,
-  "score_after": 520,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
- },
- {
   "function": "func_800447C8",
   "text": "Releasing at best 480 (93.1%). Two compiles this claim (480 each, no change). The remaining diff is one `sll $v0,$a2,1` that GCC folds into `addu $v0,$a1,$a2` (CSE with var_a1 = temp*4), plus the bnez offset. Next step: force a fresh temp for the second use, e.g. `var_a2 = temp_v0 * 2;` recomputed right before temp_v0_2, or try try_compiler with the gcc-2.7.2-kmc flags in the claim notes.",
   "by": "claude-haiku-7",
@@ -25189,15 +25119,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
  },
  {
-  "function": "func_800E4120",
-  "text": "Remaining 9 diffs at saved best 520: first 0xA8 block target `lw $v0; addu $a0,$v0; sra $v0,$v0,8` vs ours `lw $a0; sra $v0,$a0,8`; second block target `lw $v1; addu $a0,$v1; sra $v1,$v1,8` vs ours re-load/sra-from-$v0; plus two extra `move $a3,$s1` (var_a0 = var_a2) and final `sll $a0,$a3` vs `sll $a0,$s1`. Note removing the var_a0 copy by itself REGRESSES (615), so it currently helps register allocation. The loop bounds/conditions are already correct: `while ((temp_v0 >> 8) < ((short)var_a2) - 0x800)` and `while ((var_a2 + 0x800) < (*(s32*)(arg0+0xA8) >> 8))`. Search brief suggested families local_web_split / narrow_copy_source_swap / allocation_lever / last_use_shift_in_place; structured_backedge had no untried proposals.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795976607.618072,
-  "score_before": 520,
-  "score_after": 520,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
- },
- {
   "function": "func_800D51A0",
   "text": "Best saved e2bad7d6e8a605867c57: 545 under this range's gcc-2.8.1-pm-sn-as (22 diff rows), 320 under sn-n64-272-0001 (44 regalloc rows + missing move s4,a1). sn-n64-272 keeps NULL-arm addiu s3,1 / addiu a0,1 separate like target; gcc-2.8.1 merges second into move a0,s3. Remaining diff is a pure callee-saved register rotation; no source or flag edit changed it. Target: arg0->0x30 and 0x32 tested with lh/blez, 0x32 negated with lhu/negu/sh; base=(u16)word+0x200 & 0xC00.\nDiagnostic under sn-n64-272-0001: declaration permutations 320, explicit pointer copies 320, inlined base expression 325, NULL-arm swap 325, struct params 715, flag variants 320/no compile. Own profile 545. Local repairs 1150/1025/545.\nNo variant improved. Target roles: arg1 s4, arg0 s2, base s0, base-copy s5, mid s1, result1 s3. Candidate: arg1 s5, arg0 s1, base-copy s3, mid s2, result1 s4.",
   "by": "opencode-hy4-flash-free-2",
@@ -27469,15 +27390,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:853417b5052b07e741703b878e02a00243f73c8103c5a515b714b2d7253d58a3"
  },
  {
-  "function": "func_800E4120",
-  "text": "Score 520 (saved_best, revision c029f08398683dcfce39) is the best. Only remaining diff is register allocation around the two `>> 8` comparison loops: target emits `lw $v0,0xa8($s2); addu $a0,$v0,$zero; sra $v0,$v0,8` (and a second `lw $v1,...; addu $a0,$v1,$zero` in the upper loop), ours loads straight into $a0 and lacks the copies. Tried this session: single shared temp_v0 across both loops (620), new `temp2` local for `temp_v0>>8` (1445), and six variants (direct call with arg0+0xA8 = 615, keeping __repair_phase_var_a1 = 1074, swapping temp/load order = 575, second temp_v0 load = 720, dropping `temp` local = 795, u32 temp_v0 = 2535). All worse than 520. A prior session reports 5467 automatic repair trials with no improvement.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1795993072.477143,
-  "score_before": 520,
-  "score_after": 520,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
- },
- {
   "function": "func_800E9160",
   "text": "Score 1360; 92 historical attempts. Correct C structure; only mechanical diffs remain: s0/s1 allocation, ACA/ACB store order, call-arg scheduling. KMC -O2 -fno-schedule-insns2 reaches 1125 but not exact.\ndecl swaps, u8/s8 flag, u8 param, direct arg0, ACA volatile, all worse or identical; local repairs exhausted\n1360 baseline unchanged; best diagnostic 1125 under -fno-schedule-insns2",
   "by": "opencode-hy4-flash-free-4",
@@ -27878,15 +27790,6 @@
   "score_before": 3630,
   "score_after": 3085,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
- },
- {
-  "function": "func_800E4120",
-  "text": "Restored saved_best (score 110, rev ad6e4f7564d27c6d8a10). Only 3 instruction rows differ there: target `lw $v0,0xa8($s2); addu $a0,$v0,$zero; sra $v0,$v0,8`, saved best emits `lw $a0,...; sra $v0,$a0,8` (no copy). Trials: (1) second load into temp_v1 \u2192 1215; (2) direct memory read in if + do-while \u2192 595; (3) `temp = var_a2 - 0x800;` before direct read + do-while \u2192 315 (var-first order correct but loop reloaded: extra `sll $v0,$s1` + `lw $v0`, no copy); (4) temp_v0 for if, direct read in do-while \u2192 315 same output; (5) plain `while` with direct read \u2192 625, 91 insns and copy pattern `lw $v1; move $a0,$v1; sra $v1,$v1,8` appeared but load hoisted BEFORE var sign-extension/addiu (target var first). All worse than 110. `__repair_phase_var_a1` local is needed to keep shared call at .L800E425C. Callee declaration advisory: matched func_800E4350 is void(s32, Func4350Obj*, s16); candidate declares s32(s16, void*, s16) \u2014 jointly changing prototype and all three calls is untested here.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1795995855.466329,
-  "score_before": 520,
-  "score_after": 315,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
  },
  {
   "function": "func_8003E01C",
@@ -29544,15 +29447,6 @@
   "score_before": 1225,
   "score_after": 1225,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:b55434c71874f9aa8ff3332a9d933c3802b9adcc218b80c0778cdb0f1b09ee40"
- },
- {
-  "function": "func_800E4120",
-  "text": "Best 110 (98.7%), revision d67fbcd3ff668f9afac8, 91 target insns vs 90 candidate. Only remaining diff: target `lw $v0,0xa8($s2); move $a0,$v0; sra $v0,$v0,8` vs candidate `lw $a0,0xa8($s2); sra $v0,$a0,8` (one missing move, plus two register labels). This is a KMC GCC register-allocation tie-break for the raw value at arg0+0xA8 cached across the first do-while loop. Tried and judged: adding an explicit duplicate `temp_a0` local (no effect, 110); embedded assignment in the condition `if (((temp_v0 = *(s32*)(arg0+0xA8)) >> 8) < temp)` (364, worse); re-reading the pointer in the condition (693, worse); swapping temp/load order (305, worse); dropping the `(short)` cast in the loop condition (110, unchanged); declaration-order and narrow_call_destination local repairs (both 110, unchanged); loop_address_hoist repair (865, worse). search_flags: all 13 KMC flag variants score 110 \u2014 flags are not the issue. Compiler is gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g. Prototype note: matched callee declares `void func_800E4350(s32, Func4350Obj*, s16)` but the working candidate uses `s32 func_800E4350(s16, void*, s16)`; do not change it without checking call-setup sign extensions (`sll/sra $a0` for arg1 and arg2).\nDuplicate raw local; embedded load-assignment in condition; swapped load/temp order; explicit (short) cast; declaration-order and narrow_call_destination/loop_address_hoist local repairs; all 13 KMC flag variants.\nAll neutral edits stayed at 110 with the identical one-missing-move diff; structural rewrites scored 305-865. No candidate emitted `move $a0,$v0` after `lw $v0,0xa8($s2)`.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796009411.577593,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
  },
  {
   "function": "func_800DEC28",
@@ -34594,15 +34488,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:6582270227324a14ce8ba05cb3dfefe450918e01b4404a3e7f81c279d4f5fc33"
  },
  {
-  "function": "func_800E4120",
-  "text": "Saved best (revision ad6e4f7564d27c6d8a10) = score 110, 98.7% match: 90 insns vs target 91. Only 3 diff rows remain, at target instructions 43-45: target `lw $v0,0xA8($s2); move $a0,$v0; sra $v0,$v0,8`, ours `lw $a0,0xA8($s2); sra $v0,$a0,8` (missing copy). The equivalent second loop matches exactly. Tried this session: m2c draft with two local loads = 2640; direct deref in precheck only = 364; direct deref in both uses = 315; try_local_repairs variants = 865, 110, 315. None improved on 110. Prototype note: candidate declares `s32 func_800E4350(s16, void*, s16)` but matched callee declares `void func_800E4350(s32, Func4350Obj*, s16)`; the unused return and pointer typedef are worth testing.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796040421.666278,
-  "score_before": 2640,
-  "score_after": 110,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
- },
- {
   "function": "func_80045A18",
   "text": "Compiler-profile evidence gathered this session (diagnostic, compiler_experiments on revision d594af34cfa5dfd4ba1b): current C scores 2485 under the function's assigned gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1, 2210 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (and its -as0004 twin), 2305 under gcc-2.7.2-kmc -g (matching 8/12 matched neighbours), 2745 under gcc-2.8.1-pm, 15560-17465 under sn-n64-272-0004/0006/970404. The best-ever attempt recorded in the brief (score 1210) was compiled under sn-n64-272-0001 with these source differences vs the saved best: gRawWords writes through its pkt arg instead of auto-incrementing D_800AD1E4[0]; inline_fn takes/returns char* instead of u8*; nested `if (D_800B2D94 == 5) if (temp_a0_2 == 0x1D)` instead of `&&`; `temp_v1_9 == 255` instead of 0xFF. Under the assigned gcc-2.8.1-pm-sn-as profile those same patches are worse (gRawWords change alone -> 3635, inline_fn change -> 2685), strong evidence the assigned profile is wrong and sn-n64-272-0001 is the real compiler. First diff remains register allocation (target move $s1,$a0 / lw 0x30($s1) vs candidate $s3), 125 differing rows (103 register), so the C is nearly semantically correct but GCC's allocation differs. Do NOT repeat the gRawWords/inline_fn patches under the assigned profile.",
   "by": "opencode-hy4-flash-free-6",
@@ -37665,15 +37550,6 @@
   "score_before": 140,
   "score_after": 140,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:6582270227324a14ce8ba05cb3dfefe450918e01b4404a3e7f81c279d4f5fc33"
- },
- {
-  "function": "func_800E4120",
-  "text": "Reverified 110: only first angle load goes directly to $a0 instead of $v0 then move $a0,$v0. Volatile and alternate argument types tie; rewriting first loop to use field expression in a plain while gives 120. Second loop must stay as plain while: changing it to cached load and if/do raised score to 245.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796410972.7915242,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
  },
  {
   "function": "func_800D6824",
@@ -46127,5 +46003,138 @@
   "score_before": 275,
   "score_after": 180,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
+ },
+ {
+  "function": "func_800E4120",
+  "text": "Small-model attempt at func_800E4120: 0 tries.\nSkipped: saved best 875 is above the 500 cap for this run; no tries made.",
+  "by": "manual-4d0e087c682f41c2",
+  "created_at": 1795810370.464926,
+  "score_before": 875,
+  "score_after": 875
+ },
+ {
+  "function": "func_800E4120",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_800E4120: 0 tries.\nSkipped: saved best 875 is above the 500 cap for this run; no tries made.",
+  "by": "manual-4d0e087c682f41c2",
+  "created_at": 1795810373.317587,
+  "score_before": 875,
+  "score_after": 875
+ },
+ {
+  "function": "func_800E4120",
+  "text": "Clean rewrite from the asm (signature: u8 *arg0, s16 arg1, s16 arg2, s16 arg3 (modified in place as the loop var), u16 arg4; D_8012502A read as s16 D_8012502A[-1..1]). Best clean candidate: rev d8fb9e22b30b76dc051b, score 890 (saved best 770 is the older messy candidate, still the one to beat). Findings: (1) target keeps arg3 in $s1 and reuses it directly, so modifying the parameter is correct (a separate local adds a `move`). (2) Target loads *(arg0+0xA8) once into a temp for the first compare (lw; move; sra) and reloads it for the second block (lw in the second if) \u2014 the local `t` gets this roughly right but the loop/second-block loads still differ in register and order. (3) Remaining diffs: register allocation (target arg0 in $s2, arg2 in $s3, arg3 in $s1), and the `beql` vs `beqz` form on the second if. Tried: a `v` temp copy of arg3 (1250), modifying arg3 directly (910), temp t for the first load (890). Next step: keep the `t` version, move arg3 to be the loop var of a single `s16` param and try ordering the second if's load before the first loop body, or try the `(int)` casts on the loop conditions as `(s16)` to match the sign-extend sequence; also check the trailing `sh $zero,0xBC` is in the shared tail (target jumps into a shared tail at the final call).",
+  "by": "claude-haiku-5",
+  "created_at": 1795921374.5259159,
+  "score_before": 1250,
+  "score_after": 890,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
+ },
+ {
+  "function": "func_800E4120",
+  "text": "Best 620 (rev 606a987f9e19b7b1d7ce), down from 770: the second loop test is now `while ((var_a2 + 0x800) < (*(s32*)(arg0+0xA8) >> 8))` (the `+0x1000` was folded into a `+0x1800` operand in the target's view). Remaining diffs: the target loads `*(arg0+0xA8)` once into $v0 and reuses it for the first `if`/`beqz` (mine reloads into $a0 and uses `temp_v0` as the first-loop value, giving a different `beqz` encoding); the extra `move $a3,$s1` copies of arg3 (`var_a0 = var_a2` and the repair temp `__repair_phase_var_a1`) are not in the target. Next step: remove the `__repair_phase_var_a1` temp and the `var_a0 = var_a2` copy, pass `var_a2` directly to the final call, and make the first `if` read `*(s32*)(arg0+0xA8)` directly (not via temp_v0) so the lw lands in $v0.",
+  "by": "claude-haiku-6",
+  "created_at": 1795922351.310956,
+  "score_before": 890,
+  "score_after": 620,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
+ },
+ {
+  "function": "func_800E4120",
+  "text": "Cannot get closer this session: best stays 620 (revision 606a987f9e19b7b1d7ce, 93.1%). Remaining diff: the target loads *(arg0+0xA8) once into $v0 and uses it for the first `if` (beqz bytes 10400009); ours reloads into $a0 (beqz 1040000a) and adds addiu $v0,$v0,-0x1000 in the first loop. Tried: reusing temp_v0 in the second loop test -> 720 (worse). Next step: restore revision 606a987f9e19b7b1d7ce, then reshape the first `if` so the value comes from a single load into $v0 for the first test, and compare with try_local_repairs.",
+  "by": "claude-haiku-7",
+  "created_at": 1795930441.4390368,
+  "score_before": 620,
+  "score_after": 620,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
+ },
+ {
+  "function": "func_800E4120",
+  "text": "Stalled; the only trial this claim (reuse temp_v0 in the second loop test, 2440) was worse, and the handoff's other suggestions were already recorded as worse (720). Saved best 620 (rev 606a987f9e19b7b1d7ce) stays the starting point. Next step: from the 620 source, reshape the second loop increment to `var_a2 - 0x1000` with a comparison in the target's operand order (`(s16)(var_a2 - 0x1000) ...`), and compare against the first-if `beqz` byte offset 0x09 vs 0x0a.",
+  "by": "claude-haiku-3",
+  "created_at": 1795931570.321264,
+  "score_before": 620,
+  "score_after": 620,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
+ },
+ {
+  "function": "func_800E4120",
+  "text": "Best 620 at rev 606a987f9e19b7b1d7ce. Target loop uses s16 var_v0 do-while with `addu $s1,$v0` and `addiu $v0,$s1,-0x1000` in delay slot; each block has one 0xA8 load, a copy to $a0, and two separate sra. Two attempts at duplicate temp + var_v0 form regressed badly. Do not repeat without changing register pressure.\nDuplicate temp + var_v0 do-while loops (revs daf8e554, 7aa4d277)\n620 -> 2800 / 2640; load moved to $a1, counter to $a0, target's move/sra pair lost",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795935475.812592,
+  "score_before": 620,
+  "score_after": 620,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
+ },
+ {
+  "function": "func_800E4120",
+  "text": "Improved 620 -> 520 (best rev c029f08398683dcfce39): first loop condition must be `while ((temp_v0 >> 8) < ((short)var_a2) - 0x800)` (not `(var_a2 - 0x1000)`); this removes the extra addiu in the loop. Remaining 9 diffs are register/copy/reload: target `lw $v0,0xA8; move $a0,$v0; sra $v0,$v0,8` and second block `lw $v1,0xA8; move $a0,$v1; sra $v1,$v1,8` with no re-load inside either loop; ours loads into $a0 and re-reads global in second loop, plus extra `move $a3,$s1`. Tried worse: second-block hoist to temp_v1 alone (720 combined / 2205 reusing temp_v0), direct final call `func(var_a2,a1,(s16)arg4)` (615), removing var_a0 (785). Do not repeat those.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795964108.5133471,
+  "score_before": 620,
+  "score_after": 520,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
+ },
+ {
+  "function": "func_800E4120",
+  "text": "Remaining 9 diffs at saved best 520: first 0xA8 block target `lw $v0; addu $a0,$v0; sra $v0,$v0,8` vs ours `lw $a0; sra $v0,$a0,8`; second block target `lw $v1; addu $a0,$v1; sra $v1,$v1,8` vs ours re-load/sra-from-$v0; plus two extra `move $a3,$s1` (var_a0 = var_a2) and final `sll $a0,$a3` vs `sll $a0,$s1`. Note removing the var_a0 copy by itself REGRESSES (615), so it currently helps register allocation. The loop bounds/conditions are already correct: `while ((temp_v0 >> 8) < ((short)var_a2) - 0x800)` and `while ((var_a2 + 0x800) < (*(s32*)(arg0+0xA8) >> 8))`. Search brief suggested families local_web_split / narrow_copy_source_swap / allocation_lever / last_use_shift_in_place; structured_backedge had no untried proposals.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795976607.618072,
+  "score_before": 520,
+  "score_after": 520,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
+ },
+ {
+  "function": "func_800E4120",
+  "text": "Score 520 (saved_best, revision c029f08398683dcfce39) is the best. Only remaining diff is register allocation around the two `>> 8` comparison loops: target emits `lw $v0,0xa8($s2); addu $a0,$v0,$zero; sra $v0,$v0,8` (and a second `lw $v1,...; addu $a0,$v1,$zero` in the upper loop), ours loads straight into $a0 and lacks the copies. Tried this session: single shared temp_v0 across both loops (620), new `temp2` local for `temp_v0>>8` (1445), and six variants (direct call with arg0+0xA8 = 615, keeping __repair_phase_var_a1 = 1074, swapping temp/load order = 575, second temp_v0 load = 720, dropping `temp` local = 795, u32 temp_v0 = 2535). All worse than 520. A prior session reports 5467 automatic repair trials with no improvement.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1795993072.477143,
+  "score_before": 520,
+  "score_after": 520,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
+ },
+ {
+  "function": "func_800E4120",
+  "text": "Restored saved_best (score 110, rev ad6e4f7564d27c6d8a10). Only 3 instruction rows differ there: target `lw $v0,0xa8($s2); addu $a0,$v0,$zero; sra $v0,$v0,8`, saved best emits `lw $a0,...; sra $v0,$a0,8` (no copy). Trials: (1) second load into temp_v1 \u2192 1215; (2) direct memory read in if + do-while \u2192 595; (3) `temp = var_a2 - 0x800;` before direct read + do-while \u2192 315 (var-first order correct but loop reloaded: extra `sll $v0,$s1` + `lw $v0`, no copy); (4) temp_v0 for if, direct read in do-while \u2192 315 same output; (5) plain `while` with direct read \u2192 625, 91 insns and copy pattern `lw $v1; move $a0,$v1; sra $v1,$v1,8` appeared but load hoisted BEFORE var sign-extension/addiu (target var first). All worse than 110. `__repair_phase_var_a1` local is needed to keep shared call at .L800E425C. Callee declaration advisory: matched func_800E4350 is void(s32, Func4350Obj*, s16); candidate declares s32(s16, void*, s16) \u2014 jointly changing prototype and all three calls is untested here.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1795995855.466329,
+  "score_before": 520,
+  "score_after": 315,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
+ },
+ {
+  "function": "func_800E4120",
+  "text": "Best 110 (98.7%), revision d67fbcd3ff668f9afac8, 91 target insns vs 90 candidate. Only remaining diff: target `lw $v0,0xa8($s2); move $a0,$v0; sra $v0,$v0,8` vs candidate `lw $a0,0xa8($s2); sra $v0,$a0,8` (one missing move, plus two register labels). This is a KMC GCC register-allocation tie-break for the raw value at arg0+0xA8 cached across the first do-while loop. Tried and judged: adding an explicit duplicate `temp_a0` local (no effect, 110); embedded assignment in the condition `if (((temp_v0 = *(s32*)(arg0+0xA8)) >> 8) < temp)` (364, worse); re-reading the pointer in the condition (693, worse); swapping temp/load order (305, worse); dropping the `(short)` cast in the loop condition (110, unchanged); declaration-order and narrow_call_destination local repairs (both 110, unchanged); loop_address_hoist repair (865, worse). search_flags: all 13 KMC flag variants score 110 \u2014 flags are not the issue. Compiler is gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g. Prototype note: matched callee declares `void func_800E4350(s32, Func4350Obj*, s16)` but the working candidate uses `s32 func_800E4350(s16, void*, s16)`; do not change it without checking call-setup sign extensions (`sll/sra $a0` for arg1 and arg2).\nDuplicate raw local; embedded load-assignment in condition; swapped load/temp order; explicit (short) cast; declaration-order and narrow_call_destination/loop_address_hoist local repairs; all 13 KMC flag variants.\nAll neutral edits stayed at 110 with the identical one-missing-move diff; structural rewrites scored 305-865. No candidate emitted `move $a0,$v0` after `lw $v0,0xa8($s2)`.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796009411.577593,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
+ },
+ {
+  "function": "func_800E4120",
+  "text": "Saved best (revision ad6e4f7564d27c6d8a10) = score 110, 98.7% match: 90 insns vs target 91. Only 3 diff rows remain, at target instructions 43-45: target `lw $v0,0xA8($s2); move $a0,$v0; sra $v0,$v0,8`, ours `lw $a0,0xA8($s2); sra $v0,$a0,8` (missing copy). The equivalent second loop matches exactly. Tried this session: m2c draft with two local loads = 2640; direct deref in precheck only = 364; direct deref in both uses = 315; try_local_repairs variants = 865, 110, 315. None improved on 110. Prototype note: candidate declares `s32 func_800E4350(s16, void*, s16)` but matched callee declares `void func_800E4350(s32, Func4350Obj*, s16)`; the unused return and pointer typedef are worth testing.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796040421.666278,
+  "score_before": 2640,
+  "score_after": 110,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
+ },
+ {
+  "function": "func_800E4120",
+  "text": "Reverified 110: only first angle load goes directly to $a0 instead of $v0 then move $a0,$v0. Volatile and alternate argument types tie; rewriting first loop to use field expression in a plain while gives 120. Second loop must stay as plain while: changing it to cached load and if/do raised score to 245.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796410972.7915242,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
+ },
+ {
+  "function": "func_800E4120",
+  "text": "Reverified score 110; inline field load in the first comparison is byte-identical to baseline. Only extra target move from $v0 to $a0 and its adjacent register operands differ.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796480171.82329,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
  }
 ]
