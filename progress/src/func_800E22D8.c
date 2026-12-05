@@ -141,7 +141,7 @@ void func_800E22D8(void) {
         (*__base_D_800AD1E4) = temp_v1_14 + 8;
         (*(s32 *)((s8 *)temp_v1_14 + 0)) = 0x03880010;
         (*(s32 **)((s8 *)temp_v1_14 + 4)) = (void *) (D_801004F8 - 8);
-        if ((D_8011EB88 == 0) && (D_8011EB72 != 2) && ((u8) D_8011EB72 >= 3U)) {
+        if (D_8011EB88 == 0) if (D_8011EB72 != 2) if (D_8011EB72 >= 3) {
             func_800E87B8(D_801219A0);
             drawTiledTextureRegionAlt(0x70, 0x40, 0x68, D_8011EB74, D_20557F0, D_20573F0, 0);
         }
