@@ -14,15 +14,15 @@ void func_8022AE98_code_8022AE98(s32 x,s32 y,s32 s,s32 row,s32 pal) {
     {
         DLWord *p = *gfxp;
         *gfxp = p + 1;
-        WORD(p->w0,PACK(row<<5)<<12,(tl = PACK(s<<6)),0xF4000000);
-        end += 16;
+        { u32 hi = PACK(row<<5)<<12; u32 lo = (tl = PACK(s<<6)) | 0xF4000000; p->w0 = hi | lo; }
+        do { end += 16; } while (0);
         WORD(p->w1,PACK(end<<1)<<12,(br = PACK((s<<6)+64)),0x07000000);
     }
     CMD(0xE7000000,0);
     CMD(0xF5400200,((pal&15)<<20)|0x10040);
     {
         DLWord *p = (*gfxp)++;
-        WORD(p->w0,PACK(row<<6)<<12,tl,0xF2000000);
+        { u32 hi=PACK(row<<6)<<12; u32 lo=tl|0xF2000000; p->w0=hi|lo; }
         p->w1=(PACK(end<<2)<<12)|br;
     }
     {
