@@ -22,7 +22,7 @@ void func_80224D84_code_80222D60(u8 *arg0, u8 *arg1, s32 arg2) {
     s32 a;
     s32 a0sum;
     s32 a1;
-    s32 a1c;
+    unsigned long a1c;
     s32 a0c;
     s16 s1;
     s16 s2;
@@ -62,7 +62,10 @@ mode1:
     return;
 
 mode2:
-    flag = (-(*(u8 *)(arg1 + 0x36) != 0)) & 0xFF;
+    flag = *(u8 *)(arg1 + 0x36);
+    flag = (flag != 0);
+    flag = -flag;
+    flag &= 0xFF;
     gdl = &D_800AD1E4;
     p_1 = *gdl;
     *gdl = p_1 + 2;
@@ -80,10 +83,17 @@ mode2:
     *gdl = p_4 + 2;
     p_4[0] = 0xB900031D;
     p_4[1] = 0x5041C8;
-    p_5 = *gdl;
+    a1c = (unsigned long)*gdl;
+    p_5 = (s32 *)a1c;
     *gdl = p_5 + 2;
     p_5[0] = 0xFA000000;
-    p_5[1] = (*(u8 *)(arg1 + 0x1E) << 24) | (*(u8 *)(arg1 + 0x1F) << 16) | (*(u8 *)(arg1 + 0x20) << 8) | (flag | 0xAA);
+    {
+        u32 rgb = ((u32)*(u8 *)(arg1 + 0x1E) << 24)
+                 | ((u32)*(u8 *)(arg1 + 0x1F) << 16)
+                 | ((u32)*(u8 *)(arg1 + 0x20) << 8);
+        flag |= 0xAA;
+        p_5[1] = rgb | flag;
+    }
 
     { func_802249A0_code_80222D60(s1, s4, s5, s2); }
     frame.f10 = (s4 - s1) + 1;
