@@ -6,11 +6,12 @@ f32 func_80075A30(f32);
 f32 func_80076950(f32);
 s32 osVirtualToPhysical(s32 *);
 void guLookAt(s32 *, f32, f32, f32, f32, f32, f32, f32, f32, f32);
-void guPerspective(s32 *, u16 *, f32, s32, f32, f32, f32);
+void guPerspective(s32 *, u16 *, f32, f32, f32, f32, f32);
 
 typedef struct { s32 w0; s32 w1; } GfxCmd;
 typedef struct { s32 v; } Field_s32;
-extern GfxCmd *D_800AD1E4;
+typedef struct { GfxCmd *cursor; char reserved[24]; s32 *arena; } GfxState;
+extern GfxState D_800AD1E4;
 extern void *D_800AD200;
 extern f32 D_800CDB30;
 extern f32 D_800CDB34;
@@ -44,6 +45,7 @@ void func_800E4CA8(const void *arg0)
   
 s32 __repair_result_temp_v0_1;
   u16 sp58;
+  s32 segment_bias;
   GfxCmd *temp_v1;
   GfxCmd *temp_s2;
   GfxCmd *temp_s0_3;
@@ -58,10 +60,10 @@ s32 __repair_result_temp_v0_1;
   D_8012501C = (((Field_s32 *) (((char *) p800AD200) + 0x11308))->v);
   p800AD200 = D_800AD200;
   (((Field_s32 *) (((char *) p800AD200) + 0x11308))->v) = (s32 *) (((((Field_s32 *) (((char *) p800AD200) + 0x11308))->v)) + 0x40);
-  guPerspective(D_8012501C, &sp58, (f32) (2.0 * ((((f64) ((f32) func_80029910(D_800CDB30, D_800CDB34))) * D_800CDB38) / D_800CDB40)), 0x3FAAAAAB, D_801005E0, D_801005E4, D_800CDB48);
+  guPerspective(D_8012501C, &sp58, (f32) (2.0 * ((((f64) ((f32) func_80029910(D_800CDB30, D_800CDB34))) * D_800CDB38) / D_800CDB40)), 1.3333333730697632f, D_801005E0, D_801005E4, D_800CDB48);
   {
     GfxCmd **dl;
-    dl = &D_800AD1E4;
+    dl = &D_800AD1E4.cursor;
     temp_v1 = *dl;
     *dl = temp_v1 + 1;
     temp_v1->w0 = 0xBC00000E;
@@ -72,11 +74,16 @@ s32 __repair_result_temp_v0_1;
   sp28[0] = (*(const s32 *) ((const char *) arg0 + 0x18)) - D_80100670[0];
   sp28[1] = (*(const s32 *) ((const char *) arg0 + 0x1C)) - D_80100670[1];
   sp28[2] = *(const s32 *) ((const char *) arg0 + 0x20);
-  do { temp_fs1 = (f32) (*(const s32 *) ((const char *) arg0 + 0x70)); } while (0);
-  temp_fs0 = (f32) (-((((f64) ((f32) temp_s1)) * D_800CDB50) / D_800CDB58));
-  D_80125008[0] = (f32) sp28[0] - temp_fs1 * func_80076950(temp_fs0);
-  temp_fs1_2 = (f32) (*(const s32 *) ((const char *) arg0 + 0x70));
-  D_80125008[1] = (f32) sp28[1] - temp_fs1_2 * func_80075A30(temp_fs0);
+  {
+    f32 xy, trig;
+    D_80125008[0] = (xy = sp28[0], temp_fs1 = (f32) (*(const s32 *) ((const char *) arg0 + 0x70)), temp_fs0 = (f32) (-((((f64) ((f32) temp_s1)) * D_800CDB50) / D_800CDB58)), trig = func_80076950(temp_fs0), temp_fs1 *= trig, xy -= temp_fs1);
+    xy = sp28[1];
+    temp_fs1 = (f32) (*(const s32 *) ((const char *) arg0 + 0x70));
+    trig = func_80075A30(temp_fs0);
+    temp_fs1 *= trig;
+    xy -= temp_fs1;
+    D_80125008[1] = xy;
+  }
   D_80125008[2] = (f32) (sp28[2] - (*(const s32 *) ((const char *) arg0 + 0x10)));
   func_80067474(D_80125008, sp28);
   if ((f32) (*(const s32 *) ((const char *) arg0 + 0x20)) <= D_80125008[2])
@@ -97,6 +104,7 @@ s32 __repair_result_temp_v0_1;
     guLookAt(D_80125354, (f32) var_ft3, (f32) var_ft1, (f32) var_ft0,
              (f32) (((f64) sp28[0]) * D_800CDB68), (f32) (((f64) sp28[1]) * D_800CDB68),
              (f32) (((f64) sp28[2]) * D_800CDB68), var_v0_1, var_v0_2, 0.0f);
+    segment_bias = 0x01000000;
   }
   else
   {
@@ -114,20 +122,21 @@ s32 __repair_result_temp_v0_1;
     guLookAt(D_80125354, (f32) var_ft2, (f32) var_ft1, (f32) var_ft0,
              (f32) (((f64) sp28[0]) * D_800CDB78), (f32) (((f64) sp28[1]) * D_800CDB78),
              (f32) (((f64) sp28[2]) * D_800CDB78), var_fs1, var_ft3, 0.0f);
+    segment_bias = 0x01000000;
   }
   {
     GfxCmd **dl;
-    dl = &D_800AD1E4;
+    dl = &D_800AD1E4.cursor;
     temp_s2 = *dl;
     *dl = temp_s2 + 1;
     temp_s2->w0 = 0x01030040;
     __repair_result_temp_v0_1 = osVirtualToPhysical(D_8012501C);
-    temp_s2->w1 = __repair_result_temp_v0_1 - osVirtualToPhysical((s32 *) D_800AD200) + 0x01000000;
+    temp_s2->w1 = (__repair_result_temp_v0_1 = (__repair_result_temp_v0_1 - osVirtualToPhysical(D_800AD1E4.arena)) + segment_bias);
     temp_s2 = *dl;
     *dl = temp_s2 + 1;
     temp_s2->w0 = 0x01010040;
     __repair_result_temp_v0_1 = osVirtualToPhysical(D_80125354);
-    temp_s2->w1 = __repair_result_temp_v0_1 - osVirtualToPhysical((s32 *) D_800AD200) + 0x01000000;
+    temp_s2->w1 = (__repair_result_temp_v0_1 = (__repair_result_temp_v0_1 - osVirtualToPhysical(D_800AD1E4.arena)) + segment_bias);
     temp_s0_3 = *dl;
     *dl = temp_s0_3 + 1;
     temp_s0_3->w0 = 0x01020040;
