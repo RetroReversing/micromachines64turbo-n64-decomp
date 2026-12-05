@@ -7896,15 +7896,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aaa8e66935fbadb4038499ca5c40317e30b7290af5c55c3d56793900c42b0094"
  },
  {
-  "function": "func_8005630C",
-  "text": "Not matched. My latest candidate (revision 37cc6d6850984b389b54, score 17878) is a stub: it dropped most of the target's control flow (271 target insns vs 121 emitted), so it is worse than the saved best (2740). Restore get_candidate(base=\"saved_best\") before any work. Draft notes: the m2c draft has undeclared globals (D_8009654C, D_80026E28/2C/30, D_80096A0C, D_80107EA8, D_800BBC79, D_800BBBA8) and uses goto block_21/block_20 inside a do-while; the struct access base &D_800BBC78.unk5 with negative offsets (-0x12D, -0x10D, -0xD0, -0x108, -0x128) is the frame-addressing pattern. Target frame is 0x50 with s0-s4 and ra saved, plus a sdc1 at 0x48; the saved-best candidate uses 0x40-ish frames. Next step: from the saved best, keep the complete if/else and do-while structure, and fix the frame size and the negative-offset address formulas before register tuning.",
-  "by": "claude-haiku-8",
-  "created_at": 1795915890.816854,
-  "score_before": 17878,
-  "score_after": 17878,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8acb4abc941ccc3474b2217e8b7c22a0e0af95b59317e81ee421b6243098331e"
- },
- {
   "function": "initializeTrackObjects",
   "text": "Not matched. Machine draft (score 1786) has the right control flow but the wrong frame: target saves $ra at 0x30($sp) and reloads D_800BE268 (lui/lbu/sw 0x10($sp)) four times, once per use, instead of holding it in a register. Saved best 1210 is the better starting point (get_candidate base=saved_best). Next step: in the saved best, rewrite the four D_800BE268 uses as direct global reads/writes (no cached local) to match the extra lbu sequences, then check the frame size.",
   "by": "claude-haiku-7",
@@ -17179,14 +17170,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8bc2df5065e63741fd3b305db8b7d45c63b57c9abe3babb92ccf7c3a95e70ce7"
  },
  {
-  "function": "func_8005630C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Current candidate (dcc15b5383688e5bb871) is a stub that scored worse than saved best 2740; restore saved_best before editing. The 271-insn target needs its full control flow (several sprintf/func_800EFF40 arms and the D_80096554 ring-index wrap), so expect many iterations. Next step: rebuild the function from the saved best's control flow, not from the m2c draft, and declare the undeclared globals listed in the draft check first.",
-  "by": "claude-haiku-2",
-  "created_at": 1795942298.442067,
-  "score_before": 2740,
-  "score_after": 2740
- },
- {
   "function": "func_8002F41C",
   "text": "Still 605 (96.5%) at revision 80ac56c13893230d8d57. Tried this session: (a) declaring temp_v0 and assigning `temp_v0 = D_80093274; temp_a0 = temp_v0;` inside the `temp_s0 & 4` block gives the same 605 and the same diff (revision d76f2e1a937ba7919a02). The remaining diff is one target `move $a0,$v0` after the `lw $v0,%lo(D_80093274)` that the candidate lacks, so the value is likely passed as an argument (or copied to an a0-based temp) at a point where the candidate does not need a copy. Next step: find the call or use that consumes $a0 right after the D_80093274 load in the target (check get_assembly focus=mismatch around row 88), then write that value as a direct argument to that call rather than through a temp. Do not repeat the temp_v0 rename.",
   "by": "claude-haiku-8",
@@ -18667,15 +18650,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b9d8cb3084299bafd9b9ca8c26709184b3b932d5ef9ce6b3f41e8d84556d6546"
  },
  {
-  "function": "func_8005630C",
-  "text": "Best saved 2440 (90.9%) at revision f3537bd1bcccb511633b. Two wins this session: the D_80096524 table read is `(f64)((f32)(*(s16 *)(...)))` (target does cvt.s.w then cvt.d.s; the old f32 read gave 2740). Tried and rejected: declaring temp_s3 as s16 (2760, worse; target keeps the first call's result in $s3 without an sll/sra, while the second call's result gets sll/sra into $s1); local repairs loop_address_hoist/signedness/declaration_order (4115, worse). Remaining diffs: the register assignment of temp_s3 vs temp_s1 ($s3 vs $s1) around the first call, the lbu $v0,-4($s0) reload (target re-reads the byte instead of reusing temp4), and the tail branch layout around the sprintf/goto block (target `beqz` to 0x3a0 vs ours to 0x368; the goto-based do/while tail is probably wrong). Next step: rewrite the do/while tail as a plain if/else chain and re-read the first mismatch; try `temp4` re-read as `*((u8 *)(...-4))` directly in the `temp2 = ...` expression to force the lbu.",
-  "by": "claude-haiku-1",
-  "created_at": 1795947669.8347788,
-  "score_before": 2740,
-  "score_after": 2440,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8acb4abc941ccc3474b2217e8b7c22a0e0af95b59317e81ee421b6243098331e"
- },
- {
   "function": "func_800DD230",
   "text": "Session 3 (haiku-8): saved best 575 (rev 7c62716ff4cf) rechecked, unchanged. Diff is confined to the loop cursor: target keeps the raw u16 slot index in $s4, computes `sll $v0,$s4,16`, moves it to $a0, then `sra $v1,$a0,16` before the x36 stride (sll 3; addu; sll 2). Mine multiplies after the index step (sll 3; addu; sll 4 = x144). Next step (untested): write the index as `s32 idx = (s32)var_s4 << 16;` at the loop head and derive the element pointer from `(idx >> 16) * 0x24`, keeping the tail update on the raw value. The separate-temp attempt scored 575 and did not change the stride.",
   "by": "claude-haiku-8",
@@ -19225,15 +19199,6 @@
   "score_after": 2765
  },
  {
-  "function": "func_8005630C",
-  "text": "Session claude-haiku-7: no match. Compiled the saved_best source (rev f3537bd1bccc, historical 2440) and got 3970 at rev 89aaf663ed6d974ee20d, the same as the if-chain variant, so the compile may have been served from the current candidate; re-verify the baseline before trusting any score. Target differences start at the first call sequence: the target has `j func_8005630C+0x3a0` twice, `lbu $v0,-4($s0)`, `beq $v1,$v0,0x358`, `beqz $v0,0x344`, `addiu $v0,$zero,0xa`; the candidate has extra `move $s2,$v0`, `xori` and `sltu` for the do/while switch. The do/while `goto` tail in saved best is not the target shape. Next step: rewrite the 0x70 tail as a switch-like if chain with `temp_s4` (the value from `lbu -4`) kept as u8 and check whether the target's `beq $v1,$v0` compares against the 0xA constant before the j-chain.",
-  "by": "claude-haiku-7",
-  "created_at": 1795948866.688672,
-  "score_before": 2440,
-  "score_after": 2440,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8acb4abc941ccc3474b2217e8b7c22a0e0af95b59317e81ee421b6243098331e"
- },
- {
   "function": "func_80045A18",
   "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-8: no compiles run on this claim. The saved candidate does not compile under the function's profile (undeclared var_a0 and osRecvMesg used as a value, D_800BFE40 undeclared), so restore the saved best (4580) before editing. Next step: fix the undeclared names first, then the remaining diffs: the target keeps the arg in $s1 (candidate uses $s3), and its loads are lbu $v1,0x50($s1) x3 where the candidate uses wider loads.",
   "by": "claude-haiku-2",
@@ -19612,14 +19577,6 @@
   "score_before": 360,
   "score_after": 360,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d35c57006483160d14f8eafb7c8019a62ae233f3814d46304e1f322e568cf76d"
- },
- {
-  "function": "func_8005630C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released so the claim is not held. Saved best (2440, rev f3537bd1bccc) is from earlier agents and was not re-verified.",
-  "by": "claude-haiku-5",
-  "created_at": 1795950746.854091,
-  "score_before": 2440,
-  "score_after": 2440
  },
  {
   "function": "func_8002C12C",
@@ -25204,15 +25161,6 @@
   "score_after": 1955
  },
  {
-  "function": "func_8005630C",
-  "text": "Improved inherited best 2440 \u2192 2375 (91.2%). Kept fixes: matched-callee prototypes (func_800578C4(void*,s16,s16), func_80057B60(u8*,void*,s32), func_80059360(u8*,u8*)) with (u8*) casts at call sites; forced the target's duplicate `lbu v0,-4(s0)` by making the first byte read `volatile u8*` and the second ordinary. Target frame 0x50, saves ra/s4/s3/s2/s1/s0 at 0x44..0x28 and sdc1 fs0 at 0x48. Remaining 50 diff rows: (a) s-register rotation \u2014 target temp_s3\u2192s3, temp_s2\u2192s2, temp_s4\u2192s4; candidate temp_s3\u2192s4, temp_s2\u2192s3, temp_s4\u2192s2; declaration reordering had NO effect on codegen; (b) target's second func_80057108 result goes to both s3 (raw) and s1 (sign-extended via sll/sra); writing temp_s1=temp_s3 from one call scored 3021 (worse), so keep two calls; (c) switch chain: target case-9 (0x59) block is laid out before case-10 (0x5B) and default (0xD7); candidate has default first; (d) `sra a2,v0,0x1f` extra from `(long long)var_a2` cast in sprintf \u2014 removing the cast scored 2785 (worse), so keep it. sn-n64-272-0001 compiler scored 3780 (worse than KMC 2375) despite target's ldc1 double loads; current KMC is the right effective compiler.\nDeclaration reorder, s16 temp_s3 type, discarding first func_80057108 result, removing (long long) cast, sn compiler.\nDeclaration reorder and s16 type were codegen-neutral or worse (2760); single-call variant 3021; cast removal 2785; all reverted. Best stays 2375 with volatile duplicate load and corrected prototypes.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795997277.153261,
-  "score_before": 2440,
-  "score_after": 2375,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8acb4abc941ccc3474b2217e8b7c22a0e0af95b59317e81ee421b6243098331e"
- },
- {
   "function": "func_80238298_code_8022EED0",
   "text": "Best 1230 (92.1%, 157 target vs 155 ours). All differences are in switch dispatch + case 0/case 2 blocks around the func_800570B8 call. Target: beq $v1,$v0,0x22c (case-2 block at end, after main loop), bnez $v0,0x258 x2, j 0x258, addiu $v0,1; ours: beq $v1,$v0,0xb8, bnel $v0,$zero,0x250, j 0x250, sltu $v0,$zero,$v0. Tried: (a) && combined conditions in both cases -> 1630; (b) explicit early-return form in both cases -> 1745; (c) case-2-only nested-if (target nonzero returns 1) -> 1630. All worse. The m2c nested-if draft is the best. try_local_repairs crashes with KeyError 'unsigned char' on the `extern unsigned char D_800BBC4D[];` declaration.",
   "by": "opencode-hy4-flash-free-7",
@@ -25438,15 +25386,6 @@
   "score_before": 45,
   "score_after": 45,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c38f0c9d79e713ea30d95cf5a6a8abcaf7a4507603ee0f9f5a50f40859615659"
- },
- {
-  "function": "func_8005630C",
-  "text": "Best 2375 (91.2%). Target 271 insns, candidate 274. Two structural gaps remain: (1) regalloc permutation of the three byte-derived temporaries \u2014 target $s2=temp_s2 (byte>>1), $s3=temp_s3 (first func_80057108 result), $s4=temp_s4 (byte+1); candidate $s3=temp_s2, $s4=temp_s3, $s2=temp_s4; (2) switch-case layout \u2014 target emits the temp_v1_2==9 arm (call 0x59) before the 0xD7 arm and shares one sprintf at +0x3b8; candidate emits 0xD7 first. Also target has no early `sll/sra` of the first call result and no `nop` after mtc1/mfc1; those are scheduling effects of the same register pressure. The `volatile u8*` first byte read (to force the target's duplicate lbu) is already in the saved C and must be kept.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796000353.112472,
-  "score_before": 2375,
-  "score_after": 2375,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8acb4abc941ccc3474b2217e8b7c22a0e0af95b59317e81ee421b6243098331e"
  },
  {
   "function": "func_80047F7C",
@@ -26339,15 +26278,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:0c56569fc45c328fd4cb70e0961b71772db0b483d73bf5319538817230cb35af"
- },
- {
-  "function": "func_8005630C",
-  "text": "Hard 271-insn function; best verified score 2375 after 100 attempts/3031 auto trials by 10 agents. Target's first 20 insns: `jal func_80057108` (byte +0), `nop`, `lbu $a0,1($s0)`, `jal func_80057108`, delay-slot `addu $s3,$v0,$zero` (= FIRST result raw), then `sll $v0,$v0,16; sra $s1,$v0,16` (= sign-ext SECOND result). Candidate instead hoists `sll $v0,$v0,16` before the second call, sign-extends the FIRST result into $s1, keeps second raw in $s4; all later uses are semantically equivalent but sign-extension-at-definition is on the wrong result. dbr RTL shows insn 17 ashift scheduled before the second call (insn 629). Tried 6 variants on revision e6fc89b41792f12a8a8e: int temp_s1 (2885), s16 temp_s3 (2550), s32 func_80057108 prototype (2555), explicit (s16)/(s32) casts, swapped declaration order \u2014 all worse or equal 2375.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796009467.943915,
-  "score_before": 2375,
-  "score_after": 2375,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:8acb4abc941ccc3474b2217e8b7c22a0e0af95b59317e81ee421b6243098331e"
  },
  {
   "function": "func_800DED54",
@@ -28423,14 +28353,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:4573c87e1c86367f227ce12b959cf4af2326321d0c7a73051c2d74843e4586ea"
  },
  {
-  "function": "func_8005630C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile spent this session. 271-insn -O1 function with 125 prior attempts and best 2375; lower-yield than the open near-match functions (scores 5-60) listed by list_functions. Saved best and handoffs left untouched.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796025787.9791548,
-  "score_before": 2375,
-  "score_after": 2375
- },
- {
   "function": "func_800E82C4",
   "text": "Compiled the handoff step (u8 b with explicit s32 cast): still exactly the same 9 register rows, score 45, a known minimum reached 71/78 times by 8-9 agents. Twin func_800E7858 stuck identically after 294 attempts. Register allocation (byte in v1, arg2 ext in v0) survives every tested type/cast/temporary shape; no promising untested source change remains. Release for queue progress.\nu8 b + cast 45; baseline 45; both identical diffs\nByte load remains v1, arg2 extension v0",
   "by": "opencode-hy4-flash-free-4",
@@ -29110,14 +29032,6 @@
   "score_after": 75900
  },
  {
-  "function": "func_8005630C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Inherited handoffs report 125 prior attempts, best score 2375 (271-insn function; local repairs best 3120), i.e. much lower yield than open near-match functions with scores 5-60. Released to pivot to a near-match; saved best untouched.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796030814.7567449,
-  "score_before": 2375,
-  "score_after": 2375
- },
- {
   "function": "func_80042568",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. 1005-insn parser, saved best 37422 after many prior attempts; frame/large structural diffs. Released to take a concrete near-match (score 5) instead.",
   "by": "opencode-hy4-flash-free-6",
@@ -29432,15 +29346,6 @@
   "score_before": 4635,
   "score_after": 4635,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:7b95975105d2db8e7ec91d3a1c7beed9052d3d2686b50f6c1c97d745357667ae"
- },
- {
-  "function": "func_8005630C",
-  "text": "Compiled the inherited candidate once: score 2375 rechecked (271 insns target / 274 candidate, 50 diff rows). Remaining mismatch starts in the prologue: target keeps `temp_s3` result in $s3 and does the s16 conversion earlier; candidate uses $s4 and reorders the sll/sra; also target-only `j func_8005630C+0x3a0` and different sprintf argument load order. 125+ prior attempts on this function with no better score; pivoting to a near-match function with higher yield.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796033445.416055,
-  "score_before": 2375,
-  "score_after": 2375,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:8acb4abc941ccc3474b2217e8b7c22a0e0af95b59317e81ee421b6243098331e"
  },
  {
   "function": "func_8022517C_code_80222D60",
@@ -32704,15 +32609,6 @@
   "score_before": 4635,
   "score_after": 2995,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
- },
- {
-  "function": "func_8005630C",
-  "text": "Canonical sparse switch plus correct sprintf integer arguments recovered the late dispatch (2110\u2192830). Remaining differences begin at the first two func_80057108 calls (when s16 narrowing occurs and s1/s2/s3 allocation) and include extra nops. s32 prototype alone scored 1010; explicit shifts or widening the second temporary scored 1045; branch inversions did not help.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796416971.537786,
-  "score_before": 2110,
-  "score_after": 830,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8acb4abc941ccc3474b2217e8b7c22a0e0af95b59317e81ee421b6243098331e"
  },
  {
   "function": "func_800E4CA8",
@@ -47222,5 +47118,127 @@
   "score_before": 3476,
   "score_after": 3115,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ddd3acf0430e3c9ea6d34cb216e3bc463730520bf74ea7664d8448879bbd40ca"
+ },
+ {
+  "function": "func_8005630C",
+  "text": "Not matched. My latest candidate (revision 37cc6d6850984b389b54, score 17878) is a stub: it dropped most of the target's control flow (271 target insns vs 121 emitted), so it is worse than the saved best (2740). Restore get_candidate(base=\"saved_best\") before any work. Draft notes: the m2c draft has undeclared globals (D_8009654C, D_80026E28/2C/30, D_80096A0C, D_80107EA8, D_800BBC79, D_800BBBA8) and uses goto block_21/block_20 inside a do-while; the struct access base &D_800BBC78.unk5 with negative offsets (-0x12D, -0x10D, -0xD0, -0x108, -0x128) is the frame-addressing pattern. Target frame is 0x50 with s0-s4 and ra saved, plus a sdc1 at 0x48; the saved-best candidate uses 0x40-ish frames. Next step: from the saved best, keep the complete if/else and do-while structure, and fix the frame size and the negative-offset address formulas before register tuning.",
+  "by": "claude-haiku-8",
+  "created_at": 1795915890.816854,
+  "score_before": 17878,
+  "score_after": 17878,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8acb4abc941ccc3474b2217e8b7c22a0e0af95b59317e81ee421b6243098331e"
+ },
+ {
+  "function": "func_8005630C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Current candidate (dcc15b5383688e5bb871) is a stub that scored worse than saved best 2740; restore saved_best before editing. The 271-insn target needs its full control flow (several sprintf/func_800EFF40 arms and the D_80096554 ring-index wrap), so expect many iterations. Next step: rebuild the function from the saved best's control flow, not from the m2c draft, and declare the undeclared globals listed in the draft check first.",
+  "by": "claude-haiku-2",
+  "created_at": 1795942298.442067,
+  "score_before": 2740,
+  "score_after": 2740
+ },
+ {
+  "function": "func_8005630C",
+  "text": "Best saved 2440 (90.9%) at revision f3537bd1bcccb511633b. Two wins this session: the D_80096524 table read is `(f64)((f32)(*(s16 *)(...)))` (target does cvt.s.w then cvt.d.s; the old f32 read gave 2740). Tried and rejected: declaring temp_s3 as s16 (2760, worse; target keeps the first call's result in $s3 without an sll/sra, while the second call's result gets sll/sra into $s1); local repairs loop_address_hoist/signedness/declaration_order (4115, worse). Remaining diffs: the register assignment of temp_s3 vs temp_s1 ($s3 vs $s1) around the first call, the lbu $v0,-4($s0) reload (target re-reads the byte instead of reusing temp4), and the tail branch layout around the sprintf/goto block (target `beqz` to 0x3a0 vs ours to 0x368; the goto-based do/while tail is probably wrong). Next step: rewrite the do/while tail as a plain if/else chain and re-read the first mismatch; try `temp4` re-read as `*((u8 *)(...-4))` directly in the `temp2 = ...` expression to force the lbu.",
+  "by": "claude-haiku-1",
+  "created_at": 1795947669.8347788,
+  "score_before": 2740,
+  "score_after": 2440,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8acb4abc941ccc3474b2217e8b7c22a0e0af95b59317e81ee421b6243098331e"
+ },
+ {
+  "function": "func_8005630C",
+  "text": "Session claude-haiku-7: no match. Compiled the saved_best source (rev f3537bd1bccc, historical 2440) and got 3970 at rev 89aaf663ed6d974ee20d, the same as the if-chain variant, so the compile may have been served from the current candidate; re-verify the baseline before trusting any score. Target differences start at the first call sequence: the target has `j func_8005630C+0x3a0` twice, `lbu $v0,-4($s0)`, `beq $v1,$v0,0x358`, `beqz $v0,0x344`, `addiu $v0,$zero,0xa`; the candidate has extra `move $s2,$v0`, `xori` and `sltu` for the do/while switch. The do/while `goto` tail in saved best is not the target shape. Next step: rewrite the 0x70 tail as a switch-like if chain with `temp_s4` (the value from `lbu -4`) kept as u8 and check whether the target's `beq $v1,$v0` compares against the 0xA constant before the j-chain.",
+  "by": "claude-haiku-7",
+  "created_at": 1795948866.688672,
+  "score_before": 2440,
+  "score_after": 2440,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8acb4abc941ccc3474b2217e8b7c22a0e0af95b59317e81ee421b6243098331e"
+ },
+ {
+  "function": "func_8005630C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released so the claim is not held. Saved best (2440, rev f3537bd1bccc) is from earlier agents and was not re-verified.",
+  "by": "claude-haiku-5",
+  "created_at": 1795950746.854091,
+  "score_before": 2440,
+  "score_after": 2440
+ },
+ {
+  "function": "func_8005630C",
+  "text": "Improved inherited best 2440 \u2192 2375 (91.2%). Kept fixes: matched-callee prototypes (func_800578C4(void*,s16,s16), func_80057B60(u8*,void*,s32), func_80059360(u8*,u8*)) with (u8*) casts at call sites; forced the target's duplicate `lbu v0,-4(s0)` by making the first byte read `volatile u8*` and the second ordinary. Target frame 0x50, saves ra/s4/s3/s2/s1/s0 at 0x44..0x28 and sdc1 fs0 at 0x48. Remaining 50 diff rows: (a) s-register rotation \u2014 target temp_s3\u2192s3, temp_s2\u2192s2, temp_s4\u2192s4; candidate temp_s3\u2192s4, temp_s2\u2192s3, temp_s4\u2192s2; declaration reordering had NO effect on codegen; (b) target's second func_80057108 result goes to both s3 (raw) and s1 (sign-extended via sll/sra); writing temp_s1=temp_s3 from one call scored 3021 (worse), so keep two calls; (c) switch chain: target case-9 (0x59) block is laid out before case-10 (0x5B) and default (0xD7); candidate has default first; (d) `sra a2,v0,0x1f` extra from `(long long)var_a2` cast in sprintf \u2014 removing the cast scored 2785 (worse), so keep it. sn-n64-272-0001 compiler scored 3780 (worse than KMC 2375) despite target's ldc1 double loads; current KMC is the right effective compiler.\nDeclaration reorder, s16 temp_s3 type, discarding first func_80057108 result, removing (long long) cast, sn compiler.\nDeclaration reorder and s16 type were codegen-neutral or worse (2760); single-call variant 3021; cast removal 2785; all reverted. Best stays 2375 with volatile duplicate load and corrected prototypes.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795997277.153261,
+  "score_before": 2440,
+  "score_after": 2375,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8acb4abc941ccc3474b2217e8b7c22a0e0af95b59317e81ee421b6243098331e"
+ },
+ {
+  "function": "func_8005630C",
+  "text": "Best 2375 (91.2%). Target 271 insns, candidate 274. Two structural gaps remain: (1) regalloc permutation of the three byte-derived temporaries \u2014 target $s2=temp_s2 (byte>>1), $s3=temp_s3 (first func_80057108 result), $s4=temp_s4 (byte+1); candidate $s3=temp_s2, $s4=temp_s3, $s2=temp_s4; (2) switch-case layout \u2014 target emits the temp_v1_2==9 arm (call 0x59) before the 0xD7 arm and shares one sprintf at +0x3b8; candidate emits 0xD7 first. Also target has no early `sll/sra` of the first call result and no `nop` after mtc1/mfc1; those are scheduling effects of the same register pressure. The `volatile u8*` first byte read (to force the target's duplicate lbu) is already in the saved C and must be kept.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796000353.112472,
+  "score_before": 2375,
+  "score_after": 2375,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8acb4abc941ccc3474b2217e8b7c22a0e0af95b59317e81ee421b6243098331e"
+ },
+ {
+  "function": "func_8005630C",
+  "text": "Hard 271-insn function; best verified score 2375 after 100 attempts/3031 auto trials by 10 agents. Target's first 20 insns: `jal func_80057108` (byte +0), `nop`, `lbu $a0,1($s0)`, `jal func_80057108`, delay-slot `addu $s3,$v0,$zero` (= FIRST result raw), then `sll $v0,$v0,16; sra $s1,$v0,16` (= sign-ext SECOND result). Candidate instead hoists `sll $v0,$v0,16` before the second call, sign-extends the FIRST result into $s1, keeps second raw in $s4; all later uses are semantically equivalent but sign-extension-at-definition is on the wrong result. dbr RTL shows insn 17 ashift scheduled before the second call (insn 629). Tried 6 variants on revision e6fc89b41792f12a8a8e: int temp_s1 (2885), s16 temp_s3 (2550), s32 func_80057108 prototype (2555), explicit (s16)/(s32) casts, swapped declaration order \u2014 all worse or equal 2375.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796009467.943915,
+  "score_before": 2375,
+  "score_after": 2375,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:8acb4abc941ccc3474b2217e8b7c22a0e0af95b59317e81ee421b6243098331e"
+ },
+ {
+  "function": "func_8005630C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile spent this session. 271-insn -O1 function with 125 prior attempts and best 2375; lower-yield than the open near-match functions (scores 5-60) listed by list_functions. Saved best and handoffs left untouched.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796025787.9791548,
+  "score_before": 2375,
+  "score_after": 2375
+ },
+ {
+  "function": "func_8005630C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Inherited handoffs report 125 prior attempts, best score 2375 (271-insn function; local repairs best 3120), i.e. much lower yield than open near-match functions with scores 5-60. Released to pivot to a near-match; saved best untouched.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796030814.7567449,
+  "score_before": 2375,
+  "score_after": 2375
+ },
+ {
+  "function": "func_8005630C",
+  "text": "Compiled the inherited candidate once: score 2375 rechecked (271 insns target / 274 candidate, 50 diff rows). Remaining mismatch starts in the prologue: target keeps `temp_s3` result in $s3 and does the s16 conversion earlier; candidate uses $s4 and reorders the sll/sra; also target-only `j func_8005630C+0x3a0` and different sprintf argument load order. 125+ prior attempts on this function with no better score; pivoting to a near-match function with higher yield.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796033445.416055,
+  "score_before": 2375,
+  "score_after": 2375,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:8acb4abc941ccc3474b2217e8b7c22a0e0af95b59317e81ee421b6243098331e"
+ },
+ {
+  "function": "func_8005630C",
+  "text": "Canonical sparse switch plus correct sprintf integer arguments recovered the late dispatch (2110\u2192830). Remaining differences begin at the first two func_80057108 calls (when s16 narrowing occurs and s1/s2/s3 allocation) and include extra nops. s32 prototype alone scored 1010; explicit shifts or widening the second temporary scored 1045; branch inversions did not help.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796416971.537786,
+  "score_before": 2110,
+  "score_after": 830,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8acb4abc941ccc3474b2217e8b7c22a0e0af95b59317e81ee421b6243098331e"
+ },
+ {
+  "function": "func_8005630C",
+  "text": "Verified 830. Matched callee is s16(s32); using that declaration is output-identical. Candidate schedules the first result's narrowing before/across second call, swaps s2/s3, and has six extra COP1 transfer nops. SN 0001, 0004 and 970404 were worse; KMC -mgas and -mcpu=4600/r4000 unchanged.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796486540.143453,
+  "score_before": 830,
+  "score_after": 830,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8acb4abc941ccc3474b2217e8b7c22a0e0af95b59317e81ee421b6243098331e"
+ },
+ {
+  "function": "func_8005630C",
+  "text": "Verified 830 unchanged. Splitting first call into a block-local s16 then assigning after second call reached 845 (regional gain); adding a do/while to the copy worsened to 2065. Word call via cast reached 1010; changing the index to u8 was output-identical. Compiler profile variants with -mips2/-mno-gas/-mno-check-zero-division did not compile as submitted.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796491949.520996,
+  "score_before": 830,
+  "score_after": 830,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8acb4abc941ccc3474b2217e8b7c22a0e0af95b59317e81ee421b6243098331e"
  }
 ]

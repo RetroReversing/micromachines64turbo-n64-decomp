@@ -1,4 +1,4 @@
-s16 func_80057108(u8);
+s32 func_80057108(u8);
 void func_800578C4(void *, s16, s16);
 void func_80057B60(u8 *, void *, s32);
 s32 func_80057DF0(s32);
@@ -55,7 +55,7 @@ volatile unsigned char func_8005630C(void)
   u8 temp_s0;
   s32 temp_v1_2;
   temp_s3 = func_80057108(*((u8 *) (((char *) (&D_800BBC78.unk5)) + 0)));
-  temp_s1 = func_80057108(*((u8 *) (((char *) (&D_800BBC78.unk5)) + 1)));
+  temp_s1 = ((s32)((u32)func_80057108(*(&D_800BBC78.unk5 + 1)) << 16)) >> 16;
   temp_s2 = (*((volatile u8 *) (((char *) (&D_800BBC78.unk5)) + (-4)))) >> 1;
   var_a2 = (*((u8 *) (((char *) (&D_800BBC78.unk5)) + (-4)))) + 1;
   func_800578C4((&D_800BBC78.unk5) - 0x12D, func_80057108(*((u8 *) (((char *) (&D_800BBC78.unk5)) + (-2)))), 0);
@@ -63,7 +63,7 @@ volatile unsigned char func_8005630C(void)
   if (((*((u8 *) (((char *) (&D_800BBC78.unk5)) + (-5)))) != 4) & ((*((u8 *) (((char *) (&D_800BBC78.unk5)) + (-5)))) != 0))
   {
     temp_fs0 = ((f32) temp_s1) / D_80026E00;
-    sp18[0] = (s32) (-temp_s3);
+    sp18[0] = (s32) (-(s16)temp_s3);
     sp18[1] = -0x3C;
     sp18[2] = 0;
     *((u16 *) (((char *) (&D_8009654E)) + 0)) = (u16) ((*((u16 *) (((char *) (&D_8009654E)) + 0))) + 0x44);
@@ -80,12 +80,8 @@ volatile unsigned char func_8005630C(void)
       {
         func_800EFF40(sp18, &D_8009654C, temp_fs0 / D_80026E28, 0, 2);
       }
-      var_v0 = temp_s3 << 0x10;
     }
-    else
-    {
-      var_v0 = temp_s3 << 0x10;
-    }
+    var_v0 = (u32)temp_s3 << 16;
     sp18[0] = var_v0 >> 0x10;
     sp18[1] = -0x3C;
     sp18[2] = 0;
