@@ -37,7 +37,7 @@ s32 func_800E9160(s32 arg0) {
         D_80100ACB = 2;
         break;
     case 2:
-        func_80234884_code_8022EED0(s0 & 0xFF);
+        do { func_80234884_code_8022EED0(s0 & 0xFF); } while (0);
         break;
     }
     func_8022F444_code_8022EED0(D_80100ACA);
@@ -54,11 +54,16 @@ s32 func_800E9160(s32 arg0) {
     func_8002B4CC(0, 0x3F800000, 0, 0, 0, 1);
     s1 = 1;
     D_80100AC8 = 0;
-    /*__repair_loop_weight*/do {do {do { s0 = 0; } while (0);} while (0);} while (0);
-    do {
-        *((s8 *)D_80096A0C + ((s0 & 0xFF) + ((s0 & 0xFF) * 0xF)) + 0x2989) = s0;
-        s0++;
-    } while ((u32)(s0 & 0xFF) < 8U);
+    {
+        u32 i;
+        do {do {do { i = 0; } while (0);} while (0);} while (0);
+        do {
+            s8 *base = D_80096A0C;
+            base += (i & 255) * 16;
+            base[0x2989] = i;
+            i++;
+        } while ((i & 255) < 8);
+    }
     goto post;
 
 loop1:
