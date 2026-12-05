@@ -36,16 +36,16 @@ void func_80038DA4(void *arg0) {
     if (((temp_v0 == 0xB) | (temp_v0 == 7)) != 0) {
         D_800B2820 = 1;
         if ((D_80093268 != 0) && ((*(s16 *)((s8 *)arg0 + 0x216)) == 1)) {
-            var_a1 = ((*(s16 *)((s8 *)&D_802082DC + 0)) * 0x510) + 0xA8 + p80096A0C;
+            { u32 idx=(u32)(*(s16 *)((s8 *)&D_802082DC + 0)); var_a1=(void *)(({u32 off=((((((idx<<2)+idx)<<4)+idx)<<4) + 0xA8U); off;}) + (u32)p80096A0C); }
             var_v1 = (*(s16 *)((s8 *)&D_802082DC + (-0x18)));
         } else {
-            temp = ((*(s16 *)((s8 *)arg0 + 0x134)) * 0x510) + 0xA8;
-            __branch_p80096A0C = D_80096A0C;
-            var_a1 = temp + __branch_p80096A0C;
+            var_v1=(*(s16 *)((s8 *)arg0 + 0x134)); temp=var_v1 * 0x510 + 0xA8;
+            __branch_p80096A0C=D_80096A0C;
+            var_a1 = (void *)((u32)(temp) + (u32)__branch_p80096A0C);
             var_v1 = (*(s16 *)((s8 *)arg0 + 0x11C));
         }
         var_a1 += ((var_v1 * 0xC) + 0x39A);
-        base93BA0 += var_v1 * 20;
+        if (((u32)var_v1 & 1U)) { base93BA0 = ((s8 *)D_80093BA0 + var_v1 * 20); } else { base93BA0 = ((s8 *)D_80093BA0 + var_v1 * 20); }
         (*(s32 *)((s8 *)arg0 + 0x1EC)) = (s32) (*(u8 *)((s8 *)var_a1 + 1));
         (*(s32 *)((s8 *)arg0 + 0x1DC)) = (s32) ((*(u8 *)((s8 *)var_a1 + 2)) * 0x64);
         (*(s32 *)((s8 *)arg0 + 0x1D0)) = (s32) ((*(u8 *)((s8 *)var_a1 + 3)) * 0xA);
@@ -67,12 +67,11 @@ void func_80038DA4(void *arg0) {
         func_80039454(arg0, (*(s16 *)((s8 *)arg0 + 0x122)));
     }
     (*(s32 *)((s8 *)arg0 + 0x204)) = (s32) (*(s32 *)((s8 *)arg0 + 0x1D4));
-    p80096A0C = D_80096A0C;
-    temp_v0_2 = (*(s16 *)((s8 *)arg0 + 0x216));
-    p80096A0C = (u8 *)p80096A0C + temp_v0_2 * 16;
-    if (*(u8 *)((u8 *)p80096A0C + 0x298D) != 0) {
+    { u8 *last = D_80096A0C; s32 offset=(*(s16 *)((s8 *)arg0 + 0x216)); u8 *row=(u8 *)((u32)last + (u32)offset*16U);
+    if (row[0x298d] != 0) {
         temp_v0_2 = (*(s32 *)((s8 *)arg0 + 0x1D4)) * 2;
         (*(s32 *)((s8 *)arg0 + 0x1D4)) = temp_v0_2;
         (*(s32 *)((s8 *)arg0 + 0x204)) = temp_v0_2;
     }
+  }
 }
