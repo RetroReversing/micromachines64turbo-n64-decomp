@@ -66,7 +66,7 @@ void func_80227648_code_80222D60(s16 arg0, s16 arg1, s16 arg2, f32 arg3, f32 arg
     if ((u8) temp_v0 < 8) {
         u8 *q;
         var_s3 = (arg6 * 0xB80) + (u8 *)&D_8024C2E8;
-        q = (u8 *)&D_80228734 + (temp_v0 * 0x30);
+        { s32 row = temp_v0; u8 *base = (u8 *)&D_80228734; q = base + (row + row + row) * 16; }
         { u8 *abase = (u8 *)&D_802286C0; s32 aoff = arg6 * 2; temp_a2 = abase + aoff; }
         if (M2C_FIELD(var_s3, s32 *, 0x870) == *(s32 *)(q + (M2C_FIELD(temp_a2, s16 *, 0) * 4))) {
             if (M2C_FIELD(var_s3, u8 *, 0x87B) != 0) {

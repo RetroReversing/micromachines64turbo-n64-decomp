@@ -60,15 +60,7 @@ void func_80240BDC_code_8022EED0(s32 arg0, s32 arg1, s32 *arg2, s32 arg3)
       var_v0 = var_a0 * 0x10;
       __repair_rows:
       {
-        do
-        {
-          if ((*((u8 *) (((s8 *) D_800BC6D4) + ((var_v0 - var_a0) + var_a1)))) == 0)
-          {
-            ((s8 *) var_a2)[0xF5] = (s8) var_a3;
-          }
-        }
-        while (0);
-        var_a0 += 1;
+ do { do { if ((*((u8 *) (((s8 *) D_800BC6D4) + ((var_v0 - var_a0) + var_a1)))) == 0) { ((s8 *) var_a2)[0xF5] = (s8) var_a3; } } while (0); var_a0 += 1; } while (0);
         var_v0 = var_a0 + (var_a0 * 0xF);
       }
 
@@ -78,8 +70,27 @@ void func_80240BDC_code_8022EED0(s32 arg0, s32 arg1, s32 *arg2, s32 arg3)
       }
     }
     {
-      u8 *selection = (u8 *) (&D_800BCFA9);
- do { if (temp > 0) { var_a2 = (s32 *) selection; } else { var_a2 = (s32 *) selection; } selection = (u8 *) var_a2; if (((u8 *) (&D_800BC807))[(*selection) * 0x134] == 4) { { long long phantom_wide2 = arg0; } selection[0xF5] = 9; } } while (0);
+      do
+      {
+        u8 *selection = (u8 *) (&D_800BCFA9);
+        if (temp > 0)
+        {
+          var_a2 = (s32 *) selection;
+        }
+        else
+        {
+          var_a2 = (s32 *) selection;
+        }
+        selection = (u8 *) var_a2;
+        if (((u8 *) (&D_800BC807))[(*selection) * 0x134] == 4)
+        {
+          {
+            long long phantom_wide2 = arg0;
+          }
+          selection[0xF5] = 9;
+        }
+      }
+      while (0);
     }
       if (((*((u8 *) (0 + ((char *) (&D_800BD09E))))) == 9) && ((*((u8 *) (((char *) (&D_800BD09E)) + (-0xE9)))) != 0))
     {
@@ -96,6 +107,8 @@ void func_80240BDC_code_8022EED0(s32 arg0, s32 arg1, s32 *arg2, s32 arg3)
         ;
 
 
+        ;
+        ;
         ;
       }
     }

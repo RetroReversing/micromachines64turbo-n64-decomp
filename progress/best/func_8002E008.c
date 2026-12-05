@@ -297,7 +297,10 @@ for (;;)
             else
             {
                 temp_v0 = func_800E183C();
-                var_v0_2 = temp_v0 & 0xFF;
+                if ((temp_v0 & 0xFF) != 2)
+                {
+                    var_v0_2 = (u8)temp_v0;
+                }
                 if ((temp_v0 & 0xFF) != 2)
                 {
                     if (var_v0_2 == 3)

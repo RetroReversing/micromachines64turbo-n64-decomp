@@ -42,16 +42,24 @@ s32 func_8004CE80(f32 arg0, s8 *arg1, s32 arg2, s32 arg3)
   if (var_v1 < 0) {
     var_v1 = -var_v1;
   }
-  do {
-    temp_ft0 = ((f64) (var_v1 & 0xFFFF) / D_80026C48) + (*((f64 *) (D_80095C68 + ((var_a0 = var_s3 & 0xff) * 8))));
-  } while (0);
+  var_fv1 = (f64)(var_v1 & 0xffff) / D_80026C48;
+  var_a0 = var_s3 & 0xff;
+  temp_ft0 = var_fv1 + *(f64 *)(D_80095C68 + 8 * var_a0);
   __base_D_80095C3C = D_80095C3C;
   temp_v0_2 = (var_a0 * 4) + __base_D_80095C3C;
-  var_fv1 = temp_ft0 * ((f64) (*temp_v0_2));
-  if ((*temp_v0_2) < 0) {
-    var_fv1 = temp_ft0 * (var_fv1 + D_80026C50);
+  {
+    f64 product;
+    var_fv1 = (f64)*temp_v0_2;
+    product = temp_ft0 * var_fv1;
+    var_fv1 = product;
+    if (*temp_v0_2 < 0) {
+      var_fv1 += D_80026C50;
+      product = temp_ft0 * var_fv1;
+      var_fv1 = product;
+    }
   }
   var_a0 = (u32)var_fv1;
   var_a3 = var_s3 << 0x18;
-  return (var_s0 + func_8004CD20(var_a0, arg1, var_s1 & 0xff, var_a3 >> 0x18, 1, 0)) & 0xff;
+  do { var_s0 += func_8004CD20(var_a0, arg1, var_s1 & 0xff, var_a3 >> 0x18, 1, 0); } while (0);
+  return var_s0 & 0xff;
 }

@@ -35,7 +35,7 @@ extern s32 func_8022FFB8_code_8022EED0();
 #define SPECIAL(m) ((m)->model == &D_3049480 || (m)->model == &D_3025BD8)
 #define SCALE_MODEL(m) (scale[0] = scale[1] = scale[2] = (s16)(s32)((f64)(m)->scale * modelScale * modelFactor))
 #define MODEL_ANGLES(off, m) do { rotation[2] = 0; rotation[0] = 0; rotation[1] = (s16)(s32)((f64)((f32)(YAW(off) + (m)->yaw) * angleScale) / angleDivisor); } while (0)
-#define OFFSET_TRANSFORM(off, m, p) do { matrix = D_800AD200->next++; MODEL_ANGLES(off, m); pos[0] = (s32)((f32)(X(off) + (p).xyz[0]) * posScale); pos[1] = (s32)((f32)(Y(off) + ((p).xyz[1] + 39)) * posScale); pos[2] = (s32)((f32)(Z(off) + (p).xyz[2]) * posScale); SCALE_MODEL(m); buildTransformMatrix(pos, rotation, scale, matrix); } while (0)
+#define OFFSET_TRANSFORM(offset, m, p) do { matrix = D_800AD200->next; D_800AD200->next = matrix + 1; MODEL_ANGLES(offset, m); off = (offset); pos[0] = (s32)((f32)(X(off) + (p).xyz[0]) * posScale); pos[1] = (s32)((f32)(Y(off) + ((p).xyz[1] + 39)) * posScale); pos[2] = (s32)((f32)(Z(off) + (p).xyz[2]) * posScale); SCALE_MODEL(m); buildTransformMatrix(pos, rotation, scale, matrix); } while (0)
 
 void func_802321FC_code_8022EED0(void) {
     s32 pos[3];
@@ -90,11 +90,13 @@ void func_802321FC_code_8022EED0(void) {
             if (SPECIAL(m)) {
                 func_8002C12C(0);
             }
-            matrix = D_800AD200->next++;
-            MODEL_ANGLES(i * 20, m);
-            pos[0] = (s32)((f32)X(i * 20) * posScale);
-            pos[1] = (s32)((f32)(Y(i * 20) + 39) * posScale);
-            pos[2] = (s32)((f32)Z(i * 20) * posScale);
+            matrix = D_800AD200->next;
+            D_800AD200->next = matrix + 1;
+            off = i * 20;
+            MODEL_ANGLES(off, m);
+            pos[0] = (s32)((f32)X(off) * posScale);
+            pos[1] = (s32)((f32)(Y(off) + 39) * posScale);
+            pos[2] = (s32)((f32)Z(off) * posScale);
             SCALE_MODEL(m);
             buildTransformMatrix(pos, rotation, scale, matrix);
             MATRIX_CMD(matrix);
@@ -114,12 +116,30 @@ void func_802321FC_code_8022EED0(void) {
                     CMD(0xB7000000, 0x22205);
                     func_8002C12C(0);
                 }
-                if ((i == 13) | (i == 18)) {
-                    OFFSET_TRANSFORM(i * 20, m, third.p[j]);
-                } else if ((u16)(i - 8) < 2) {
-                    OFFSET_TRANSFORM(i * 20, m, second.p[(u16)j]);
-                } else {
-                    OFFSET_TRANSFORM(i * 20, m, first.p[(u16)j]);
+                {
+                    PositionOffset *p;
+                    s32 z;
+#define OFFSET_XY(tbl) do { \
+    matrix = D_800AD200->next; \
+    D_800AD200->next = matrix + 1; \
+    off = i * 20; \
+    MODEL_ANGLES(off, m); \
+    p = &(tbl).p[(u16)j]; \
+    pos[0] = (s32)((f32)(X(off) + p->xyz[0]) * posScale); \
+    pos[1] = (s32)((f32)(Y(off) + (p->xyz[1] + 39)) * posScale); \
+    z = Z(off); \
+} while (0)
+                    if ((i == 13) | (i == 18)) {
+                        OFFSET_XY(third);
+                    } else if ((u16)(i - 8) < 2) {
+                        OFFSET_XY(second);
+                    } else {
+                        OFFSET_XY(first);
+                    }
+#undef OFFSET_XY
+                    pos[2] = (s32)((f32)(z + p->xyz[2]) * posScale);
+                    SCALE_MODEL(m);
+                    buildTransformMatrix(pos, rotation, scale, matrix);
                 }
                 MATRIX_CMD(matrix);
                 func_800E7DD4(m);
@@ -137,7 +157,8 @@ void func_802321FC_code_8022EED0(void) {
                 if (SPECIAL(m)) {
                     func_8002C12C(0);
                 }
-                OFFSET_TRANSFORM(i * 20, m, group.p[k]);
+                off = i * 20;
+                OFFSET_TRANSFORM(off, m, group.p[k]);
                 MATRIX_CMD(matrix);
                 func_800E7DD4(m);
                 CMD(0xBD000000, 0);

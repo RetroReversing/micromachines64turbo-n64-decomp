@@ -27,6 +27,7 @@ void func_800513E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     s32 s2;
     s32 s3;
     short t1;
+    s32 t7_copy;
     s32 t6;
     s32 t0;
     s32 a1v;
@@ -41,10 +42,7 @@ void func_800513E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 
     a2 = ((s32 *) (*((s32 *) ((u8 *) D_800B8514 + 8))))[D_800B844C];
     cnt = *((u8 *) (*((s32 *) ((u8 *) D_800B8514 + 0x14))) + D_800B844C);
-    if (cnt == 0)
-    {
-        return;
-    }
+    do { do { if (cnt == 0) { return; } } while (0); } while (0);
     t0 = D_800B852A;
     a1v = D_800B852C;
     t4 = D_800B853E;
@@ -56,12 +54,11 @@ void func_800513E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     s3 = t2 - t4;
     s2 = t9 - t2;
     t7 = D_800B851E;
-    t1 = t7;
-    do { s1 = t1 - t3; s0 = t8 - t1;
+    do { t7_copy = (s16)t7; } while (0);
+    do { s1 = t7_copy - t3; s0 = t8 - t7_copy;
     t6 = (s16) t2;
 
-    while (cnt != 0)
-    {
+loop_top:
         if (D_800B8440[0] != a2 && (((u8 *) a2)[4] & 0xC0))
         {
             do { t1 = 0xFFF;
@@ -106,12 +103,12 @@ do {
                 {
                     if (D_800B8538 < t7)
                     {
-                        t1 += t7 - D_800B8538;
+                        t1 += t7_copy - D_800B8538;
                     }
                 }
                 else
                 {
-                    t1 += (u16) D_800B8544 - t7;
+                    t1 += (u16) D_800B8544 - t7_copy;
                 }
             }
             else if (D_800B8538 == t3 || D_800B8544 == t8)
@@ -151,5 +148,8 @@ do {
         }
         cnt--;
         a2 += 10;
-    } } while (0);
+        if (cnt != 0) goto loop_top;
+    } while (0);
 }
+
+

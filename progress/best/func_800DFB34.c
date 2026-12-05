@@ -107,7 +107,8 @@ void func_800DFB34(s32 arg0)
       temp = (var_s3 - 5); sp54 = temp * var_s6;
       for (;;)
       {
-        temp_v1 = *((u8 *) ((sp44 + sp4C) + var_s1));
+        temp = *(volatile s32 *)(sp + 0x34) + var_s1;
+        temp_v1 = ((u8 *)sp44)[temp];
         if (temp_v1 != 0)
         {
           if (temp_v1 == 2)

@@ -44,6 +44,7 @@ void func_80232FB0_code_8022EED0(void) {
     u8 temp_v1_21;
     s32 var_a3;
     s32 var_s0;
+    s16 leftX;
     s32 var_v0;
     s32 var_v1;
     u8 temp_v1_17;
@@ -155,7 +156,7 @@ void func_80232FB0_code_8022EED0(void) {
         M2C_FIELD(temp_v0_2, s16 *, 4) = temp_a0;
         M2C_FIELD(temp_v0_2, s16 *, 6) = 0;
         M2C_FIELD(temp_v0_2, s16 *, 8) = -0x20;
-        M2C_FIELD(temp_v0_2, u16 *, 0xA) = -0x20;
+        M2C_FIELD(temp_v0_2, s16 *, 0xA) = -0x20;
         M2C_FIELD(temp_v0_2, s8 *, 0xC) = 0;
         M2C_FIELD(temp_v0_2, s8 *, 0xD) = 0x7F;
         M2C_FIELD(temp_v0_2, s8 *, 0xE) = 0;
@@ -182,7 +183,7 @@ void func_80232FB0_code_8022EED0(void) {
         M2C_FIELD(temp_v0_2, s8 *, 0x2D) = 0x7F;
         M2C_FIELD(temp_v0_2, s8 *, 0x2E) = 0;
         M2C_FIELD(temp_v0_2, u8 *, 0x2F) = 0xFF;
-        M2C_FIELD(temp_v0_2, s16 *, 0x30) = var_s0;
+        M2C_FIELD(temp_v0_2, s16 *, 0x30) = leftX;
         M2C_FIELD(temp_v0_2, s16 *, 0x32) = temp_a2;
         M2C_FIELD(temp_v0_2, s16 *, 0x34) = temp_v1_19_1_1;
         M2C_FIELD(temp_v0_2, s16 *, 0x36) = 0;
@@ -195,7 +196,7 @@ void func_80232FB0_code_8022EED0(void) {
         var_a3 += 1;
         var_v1 = var_a3 << 0x10;
     } while ((var_a3 & 0xFFFF) != 0x13);
-    var_s0 = osVirtualToPhysical(temp_s0, var_s0, var_s0, var_a3);
+    var_s0 = osVirtualToPhysical(temp_s0, var_s0);
     var_s0 = (var_s0 - osVirtualToPhysical(D_800AD200)) + 0x01000000;
     if ((var_s1 << 0x10) > 0) {
         do {
@@ -212,8 +213,8 @@ void func_80232FB0_code_8022EED0(void) {
                 do {
                     temp_a1_3 = ((var_a3_2 * 2) & 0xFF) << 0x10;
                     temp_a2_2 = (*(M2CCommandPair **) &D_800AD1E4)++;
-                    temp_v1_21 = ((var_a3_2 + 2) * 2);
-                    M2C_FIELD(temp_a2_2, s32 *, 0) = (s32) (temp_a1_3 | (((var_a3_2 + 1) << 9) & 0xFE00) | temp_v1_21 | 0xB1000000);
+                    temp_a1_3 |= 0;
+                    M2C_FIELD(temp_a2_2, s32 *, 0) = (s32) (temp_a1_3 | (((var_a3_2 + 1) << 9) & 0xFE00) | (temp_v1_21 = ((var_a3_2 + 2) * 2)) | 0xB1000000);
                     temp_a1_4 = temp_a1_3 | (temp_v1_21 << 8) | (((var_a3_2 + 3) * 2) & 0xFF);
                     temp_v0_3 = var_a3_2 + 4;
                     var_a3_2 = temp_v0_3;

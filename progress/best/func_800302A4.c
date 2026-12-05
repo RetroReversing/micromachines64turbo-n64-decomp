@@ -111,7 +111,7 @@ s16 func_800302A4(s16 arg0, s16 arg1, s32 arg2, s16 arg3, void *arg4_in) {
         if ((var_v0_2 >> 0x10) != -1) {
             var_a0 = D_800936D8;
             var_v0_2 = var_a0 << 0x10;
-            if (*(D_800AD220 + (s16) var_a0) != 0) {
+            if (*(D_800AD220 + (var_v0_2 >> 0x10)) != 0) {
                 do {
                     var_a0 = ((var_v0_2 >> 0x10) + 1) % 24;
                     if ((s16) var_a0 == (s16) D_800936D8) {

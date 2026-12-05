@@ -365,8 +365,13 @@ block_92:
     case 2:
         if (!(func_800570B8((s32) M2C_FIELD(&D_800BBF0C, u8 *, 0)) & 0xFF)) {
             M2C_FIELD(&D_800BBF0C, s8 *, 2) = 0;
-            if (M2C_FIELD((D_80096A0C + (M2C_FIELD(&D_800BBF0C, u8 *, -5) * 0x510)), u8 *, 0xB3) != 0) {
-                M2C_FIELD(&D_800BBF0C, s8 *, 2) = (s8) (func_8023FE5C_code_8022EED0(M2C_FIELD(&D_800BBF0C, u8 *, -5)) == 0);
+            {
+                u8 *base = D_80096A0C;
+                u8 idx = M2C_FIELD(&D_800BBF0C, u8 *, -5);
+                base += idx * 0x510;
+                if (base[0xB3]) {
+                    M2C_FIELD(&D_800BBF0C, s8 *, 2) = func_8023FE5C_code_8022EED0(idx) == 0;
+                }
             }
             if (M2C_FIELD(&D_800BBF0E, u8 *, 0) != 0) {
                 M2C_FIELD(&D_800BBF0E, u8 *, -0xA) = (u8) M2C_FIELD(&D_800BBF0E, u8 *, -9);

@@ -220,6 +220,7 @@ texture_ready:
   *((s32 *) (((char *) temp_v0) + 0)) = 0xE7000000;
   *((s32 *) (((char *) temp_v0) + 4)) = 0;
   var_t1 = 0;
+  arg1 <<= 16;
   do
   {
     var_t0 = 0;

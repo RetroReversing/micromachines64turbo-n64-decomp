@@ -174,25 +174,11 @@ unsigned int __repair_phase_var_v0;
 
             }
             block_23:
-            __repair_phase_var_v0 = D_800B8524;
-
-            if (__repair_phase_var_v0 == 0)
-            {
-              return (s32) __repair_phase_var_v0;
-            }
-            else
-            {
-              if (D_800B8508 != 0)
-              {
-                func_80050064();
-              }
-              var_v0 = D_800B8524;
-              if ((var_v0 == 0) || ((var_v0 = D_800B8508, var_v0 == 0)))
-              {
-                break;
-              }
-              continue;
-            }
+            if (!D_800B8524) return 0;
+            if (D_800B8508) func_80050064();
+            if (!D_800B8524) return 0;
+            if (!D_800B8508) return 0;
+            continue;
           }
           block_20:
           return 0;

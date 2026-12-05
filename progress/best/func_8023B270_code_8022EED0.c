@@ -81,12 +81,12 @@ s32 func_8023B270_code_8022EED0(void)
     var_a2 = var_s0 * 2;
     goto alt_table;
 main_table:
-    var_a1_2 = *(s16 *)(var_a2 + p74) - (named_sum_2 = (s16)temp_a0 + 0x14);
+    var_a1_2 = *(s16 *)(var_a2 + (s32)p74) - (named_sum_2 = (s16)temp_a0 + 0x14);
     var_v1 = *(s16 *)((u8 *)D_80247B7C + var_a2);
     var_a0_2 = (u32)(temp_a0 << 16) >> 31;
     goto call;
 alt_table:
-    var_a1_2 = *(s16 *)(var_a2 + p54) - (named_sum = (s16)temp_a0 + 0x14);
+    var_a1_2 = *(s16 *)(var_a2 + (s32)p54) - (named_sum = (s16)temp_a0 + 0x14);
     var_v1 = *(s16 *)((u8 *)D_80247B64 + var_a2);
     var_a0_2 = (u32)(temp_a0 << 16) >> 31;
 call:
@@ -96,3 +96,4 @@ call:
   } if (var_s0 < 8) { goto loop_0; }
   return temp_s3 & 0xFF;
 }
+

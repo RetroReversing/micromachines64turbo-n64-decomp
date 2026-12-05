@@ -15,7 +15,8 @@ typedef s32 M2C_UNK32;
 s32 osViSetSpecialFeatures(); /* extern */
 extern void *D_800AD1E4;
 
-void func_80059EE0(s32 arg0_in, s32 arg1_in, s16 arg2, s16 arg3, s32 arg4, s32 arg5) {
+void func_80059EE0(s32 arg0_in, s32 arg1_in, s16 arg2, s16 arg3_in, s32 arg4, s32 arg5) {
+    s16 arg3 = arg3_in;
   s32 arg1;
   s32 arg0;
   u32 guard_value;
@@ -127,7 +128,7 @@ void func_80059EE0(s32 arg0_in, s32 arg1_in, s16 arg2, s16 arg3, s32 arg4, s32 a
         var_v1 = depth < 3 ? 0x07004000 : depth < 5 ? 0x07008000 : depth < 9 ? 0x0700C000 :
             depth < 0x11 ? 0x07010000 : depth < 0x21 ? 0x07014000 : depth < 0x41 ? 0x07018000 :
             depth < 0x81 ? 0x0701C000 : depth < 0x101 ? 0x07020000 : depth < 0x201 ? 0x07024000 :
-            ((-(depth >= 0x401) & 0x0702C000) | 0x07028000);
+            ({ s32 suffix = -(depth >= 0x401) & 0x0702C000; suffix | 0x07028000; });
     }
     var_v0 = var_v1 | 0x10;
     if (arg2 >= 3) {
@@ -198,7 +199,7 @@ void func_80059EE0(s32 arg0_in, s32 arg1_in, s16 arg2, s16 arg3, s32 arg4, s32 a
         var_v1_3 = height < 3 ? 0x4000 : height < 5 ? 0x8000 : height < 9 ? 0xC000 :
             height < 0x11 ? 0x10000 : height < 0x21 ? 0x14000 : height < 0x41 ? 0x18000 :
             height < 0x81 ? 0x1C000 : height < 0x101 ? 0x20000 : height < 0x201 ? 0x24000 :
-            ((-(height >= 0x401) & 0x2C000) | 0x28000);
+            ({ s32 suffix = -(height >= 0x401) & 0x2C000; suffix | 0x28000; });
     }
     var_v0_4 = var_v1_3 | 0x10;
     if (arg2 >= 3) {

@@ -43,7 +43,15 @@ void func_800DABD4(s16 arg0, s16 arg1)
     GFX(gfxp, 0xFCFFFFFF, 0xFFFCF279);
     GFX(gfxp, 0xBB000001, 0x80008000);
     GFX(gfxp, 0xBA000E02, 0x8000);
-    GFX(gfxp, 0xE7000000, 0);
+    {
+      Gfx *packet;
+      do {
+        packet = *gfxp;
+      } while (0);
+      *gfxp = packet + 1;
+      packet->words.w0 = 0xE7000000;
+      packet->words.w1 = 0;
+    }
   }
   cur = D_80117424;
   if (cur != NULL)

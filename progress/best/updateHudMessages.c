@@ -121,9 +121,9 @@ void updateHudMessages(void) {
       }
   }
   do { var_s1_2 = 0; } while (0);
-  var_s0_2 = var_s1_2 & 0xFF;
   do
   {
+    do { var_s0_2 = var_s1_2 & 0xFF; } while(0);
     if (*(D_800BE208 + var_s0_2) == 1)
     {
       var_a0_2 = var_s0_2 * 4;
@@ -146,10 +146,10 @@ void updateHudMessages(void) {
         else
         {
           var_s0_2 = var_s1_2 & 0xFF;
-          if (*(D_800BE20C + temp_v1) == 3)
+          do { if (*(D_800BE20C + temp_v1) == 3)
           {
             *(s16 *)((temp_v1 * 2) + D_800BE210) = 0xA;
-          }
+          } } while (0);
         }
         var_a0_2 = var_s0_2 * 4;
       }
@@ -188,8 +188,6 @@ void updateHudMessages(void) {
       }
     }
     var_s1_2 += 1;
-    var_s0_2 = var_s1_2 & 0xFF;
-  }
-  while ((u32) (var_s1_2 & 0xFF) < 4U);
+  } while ((u8)var_s1_2 < 4U);
 }
 

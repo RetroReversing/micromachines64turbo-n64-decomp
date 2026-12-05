@@ -150,8 +150,8 @@ void func_80053270(void)
         D_800B856C = (s32) (*((s16 *) (((char *) temp_s3) + 8)));
         return;
 
-      case 5:
-        var_s4_2 = 0;
+      case 5: {
+        s32 var_s4_2 = 0;
         var_s2_3 = 0;
         for (; var_s2_3 < 8; var_s2_3++) {
         temp_a1 = ((var_s2_3 * 2) + var_s2_3) * 8;
@@ -170,6 +170,7 @@ void func_80053270(void)
             *((s16 *) (((char *) temp_s0_4) + 0xCE)) = 0xC00;
             if (D_800B8578 >= 5)
             {
+              var_s1 = 0xC00;
               if (var_s4_2 & 1)
               {
                 *((s32 *) (((char *) temp_s0_4) + 0)) = (s32) (func_80049530(0xC00) + (*((s32 *) (((char *) temp_s0_4) + 0))));
@@ -177,8 +178,8 @@ void func_80053270(void)
               }
               else
               {
-                *((s32 *) (((char *) temp_s0_4) + 0)) = (s32) ((*((s32 *) (((char *) temp_s0_4) + 0))) - func_80049530(0xC00));
-                *((s32 *) (((char *) temp_s0_4) + 4)) = (s32) ((*((s32 *) (((char *) temp_s0_4) + 4))) - func_800494A0(0xC00));
+                *((s32 *) (((char *) temp_s0_4) + 0)) = (s32) ((*((s32 *) (((char *) temp_s0_4) + 0))) - func_80049530(var_s1));
+                *((s32 *) (((char *) temp_s0_4) + 4)) = (s32) ((*((s32 *) (((char *) temp_s0_4) + 4))) - func_800494A0(var_s1));
               }
             }
             *((s32 *) (((char *) temp_s0_4) + 0xC)) = (s32) (*((s32 *) (((char *) temp_s0_4) + 0)));
@@ -195,7 +196,7 @@ void func_80053270(void)
         { s32 param = *(s16 *)((char *)temp_s3 + 8);
         func_800E4974(sp20[0], sp20[1], sp20[2], 1, param); }
         return;
-
+      }
       case 6:
         var_s2 = 0;
         temp = D_80093264[0];

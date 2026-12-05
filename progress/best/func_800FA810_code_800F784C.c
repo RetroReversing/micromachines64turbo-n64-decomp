@@ -108,10 +108,10 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2) {
     s32 temp_v0;
     s32 temp_v0_2;
     u8 temp_a2;
-    u8 temp_v1_11;
-    u8 temp_v1_17;
+    s32 temp_v1_11;
+    s32 temp_v1_17;
     u8 temp_v1_7;
-    u8 temp_v1_8;
+    s32 temp_v1_8;
     u8 temp_v1_9;
     u8 var_a0_2;
     u8 var_a0_3;
@@ -141,10 +141,16 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2) {
     void *temp_v1_6;
     void *var_a0;
 
-    temp_s3 = (M2C_FIELD(D_80096A0C, u8 *, 0x298A) * 0x510) + 0xA8 + D_80096A0C;
-    temp_v1 = D_80096A0C + ((D_80093274 - 1) * 0x10);
-    temp_s4 = (M2C_FIELD(temp_v1, u8 *, 0x298A) * 0x510) + 0xA8 + D_80096A0C;
-    temp_s2 = D_800B2CD8[M2C_FIELD(temp_v1, u8 *, 0x2989)];
+    {
+        unsigned char *base = D_80096A0C;
+        unsigned char *last;
+        unsigned int mode;
+        temp_s3 = (M2C_FIELD(base, u8 *, 0x298A) * 0x510 + 0xA8) + base;
+        last = base + ((D_80093274 - 1) * 0x10);
+        temp_s4 = (M2C_FIELD(last, u8 *, 0x298A) * 0x510 + 0xA8) + base;
+        mode = last[0x2989];
+        temp_s2 = *(s16 *)((u8 *)D_800B2CD8 + (mode << 1));
+    }
     temp_v1_2 = M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0);
     M2C_FIELD(&D_800AD1E4, M2C_UNK **, 0) = (void *) ((char *)temp_v1_2 + 8);
     M2C_FIELD(temp_v1_2, s32 *, 0) = 0xE7000000;

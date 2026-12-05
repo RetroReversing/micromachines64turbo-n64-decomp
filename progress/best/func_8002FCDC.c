@@ -44,7 +44,7 @@ extern char D_800AD2D0[];
 extern u8 D_800B2D94;
 extern char D_801D20D0[];
 
-void func_8002FCDC(s16 arg0, s32 arg1, s16 arg2, void *arg3) {
+void func_8002FCDC(s16 arg0, s16 arg1, s16 arg2, void *arg3) {
     s32 saved_reg_fp;
     f32 var_a1_2;
     f32 var_fs0;
@@ -115,7 +115,7 @@ block_14:
                 var_a0 += 0x7F;
             }
             do { do { temp_s5 = (u32) var_a0 >> 7; } while (0); } while (0);
-            temp_s7 = *(u16 *)(D_80093446 + (arg0 * 6)) + arg1;
+            temp_s7 = *(s16 *)(D_80093446 + (arg0 * 6)) + arg1;
             if (arg3 == NULL) {
                 do { var_v1 = 0; } while (0);
             } else {

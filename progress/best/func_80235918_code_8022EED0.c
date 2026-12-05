@@ -58,7 +58,10 @@ void func_80235918_code_8022EED0(u8 id,s32 pos) {
   goto copy4;
  case 5:
   p=SEQ(id); n=0;
-  while(p->code!=255) { s8 a=((volatile s8 *)p)[0], b=((volatile s8 *)p)[1]; ADD(a,b); ++p; }
+   copy5:
+ if (p->code==255) goto done;
+ { s8 a=((volatile s8 *)p)[0], b=((volatile s8 *)p)[1]; rows[n].code=a; rows[n].len=b; }
+ ++p; ++n; goto copy5;
  done:
   rows[n].code=255; rows[n].len=0;
   break;

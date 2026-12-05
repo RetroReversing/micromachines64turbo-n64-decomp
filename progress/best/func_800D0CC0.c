@@ -152,12 +152,10 @@ void func_800D0CC0(void)
         {
           var_a1 += 1;
         } } while (0); } while (0);
-        do
-        {
+        { s32 base = D_80096A0C;
           temp_a0_2 = (((s32) (var_t0 << 0x10)) >> 0xF) + sp;
+          *((s8 *) (inline_fn2(base + (inline_fn234((char *) temp_a0_2, 0) << 5)) + 0x2988)) = var_a1;
         }
-        while (0);
-        { s32 base = D_80096A0C; *((s8 *) (inline_fn2(base + (inline_fn234((char *) temp_a0_2, 0) << 5)) + 0x2988)) = var_a1; }
         { s32 base = D_80096A0C; *((s8 *) (inline_fn2(base + ((inline_fn234((char *) temp_a0_2, 0) << 5) | 0x10)) + 0x2988)) = var_a1; }
         __index_D_802083F0 = inline_fn234((char *) temp_a0_2, 0) * 0x4E0;
         __base_D_802083F0 = D_802083F0;

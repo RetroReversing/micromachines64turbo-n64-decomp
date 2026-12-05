@@ -190,6 +190,8 @@ block_31:
         temp_v1_4 = D_80108220;
         var_s1_2 = 0;
         if ((s32) M2C_FIELD(D_80108220, u8 *, 0x6D6) > 0) {
+            s32 narrowed = (s16)arg2;
+            s32 arg2 = narrowed;
             do {
                 temp_a0 = var_s1_2 << 5;
                 if (var_s1_2 == M2C_FIELD(D_80096A0C, u8 *, 0x2950)) {

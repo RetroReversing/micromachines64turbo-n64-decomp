@@ -89,7 +89,8 @@ void func_800E0300(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   *((s32 *) (((s8 *) temp_a1) + 4)) = (s32) (((((arg2 * 4) & (((s32) (~temp_a2)) >> 0x1F)) & 0xFFF) << 0xC) | (((((s32) (~((s16) (arg3 * 4)))) >> 0x1F) & (arg3 * 4)) & 0xFFF));
   temp_v1_12 = *__base_D_800AD1E4;
   *__base_D_800AD1E4 = temp_v1_12 + 8;
-  *((s32 *) (((s8 *) temp_v1_12) + 0)) = 0xB4000000;
+  void *b4 = temp_v1_12;
+  *((s32 *) (((s8 *) b4) + 0)) = 0xB4000000;
   if (temp_a2 < 0)
   {
     temp_v0_4 = temp_a2 * 8;
@@ -99,11 +100,11 @@ void func_800E0300(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   {
     var_a2 = 0;
   }
-  *((s32 *) (((s8 *) temp_v1_12) + 4)) = var_a2;
+  *((s32 *) (((s8 *) b4) + 4)) = var_a2;
   if (((s16) arg3) < 0)
   {
     temp_v0_4_web = ((s32) (arg3 << 0x12)) >> 0xD;
-    *((s32 *) (((s8 *) temp_v1_12) + 4)) = (s32) (((-((-(temp_v0_4_web < 1)) & temp_v0_4_web)) & 0xFFFF) | var_a2);
+    *((s32 *) (((s8 *) b4) + 4)) = (s32) (((-((-(temp_v0_4_web < 1)) & temp_v0_4_web)) & 0xFFFF) | var_a2);
   }
   __base_D_800AD1E4 = &D_800AD1E4;
   temp_v1_14 = *__base_D_800AD1E4;
@@ -111,4 +112,5 @@ void func_800E0300(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
   *((s32 *) (((s8 *) temp_v1_14) + 0)) = 0xB3000000;
   *((s32 *) (((s8 *) temp_v1_14) + 4)) = 0x04000400;
 }
+
 
