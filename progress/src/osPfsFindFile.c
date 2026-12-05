@@ -8,7 +8,7 @@
 /* identical to func_8006D840 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPfsFindFile in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 s32 __osCheckId(void *);
-s32 func_8007C6D0(void *, s32, u16, u8 *);
+s32 __osContRamRead(void *, s32, u16, u8 *);
 typedef struct {
     u32 game_code;
     u16 company_code;
@@ -33,7 +33,7 @@ typedef struct {
 } PfsT;
 
 /* Searches the pak directory for the file matching the company code, game code, game name and extension. Stores its index in fileNo, or -1 if not found. */
-s32 func_8007E270(PfsT *pfs, u16 companyCode, u32 gameCode, u8 *gameName, u8 *extName, s32 *fileNo)
+s32 osPfsFindFile(PfsT *pfs, u16 companyCode, u32 gameCode, u8 *gameName, u8 *extName, s32 *fileNo)
 {
     s32 entryIndex;
     int charIndex;
@@ -48,7 +48,7 @@ s32 func_8007E270(PfsT *pfs, u16 companyCode, u32 gameCode, u8 *gameName, u8 *ex
         return ret;
     }
     for (entryIndex = 0; entryIndex < pfs->dir_size; entryIndex++) {
-        if ((ret = func_8007C6D0(pfs->queue, pfs->channel, pfs->dir_table + entryIndex, (u8 *) &entry)) != 0) {
+        if ((ret = __osContRamRead(pfs->queue, pfs->channel, pfs->dir_table + entryIndex, (u8 *) &entry)) != 0) {
             return ret;
         }
         if (entry.company_code == companyCode && entry.game_code == gameCode) {

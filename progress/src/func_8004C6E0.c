@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_80029BB8();
+f32 vec3Dot();
 
 typedef struct { f32 x, y, z; } F32x3;
 s32 func_8004C6E0(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
@@ -36,7 +36,7 @@ s32 func_8004C6E0(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
     var_s1 = arg3;
     var_s4 = arg1;
     var_s2 = arg4;
-    var_fs0 = func_80029BB8(arg0, arg2);
+    var_fs0 = vec3Dot(arg0, arg2);
     var_s3 = 1;
     if (!((*(f32 *)((s8 *)arg2 + 0xC)) <= var_fs0)) {
         var_s3 = 0;
@@ -50,7 +50,7 @@ s32 func_8004C6E0(void *arg0, void *arg1, void *arg2, void *arg3, void *arg4) {
           *(F32x3 *)((char *)(var_s2) + 0x0) = *(F32x3 *)((char *)(var_s4) + 0x0);
           var_s2 += 0xC;
       }
-      temp_fv0 = func_80029BB8(arg0 + (temp_hi * 0xC), arg2);
+      temp_fv0 = vec3Dot(arg0 + (temp_hi * 0xC), arg2);
       var_a0 = 1;
       if (!((*(f32 *)((s8 *)arg2 + 0xC)) <= temp_fv0)) {
           var_a0 = 0;

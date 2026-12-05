@@ -14,7 +14,7 @@ extern s32 osRecvMesg(s32, void *, s32);
  * its data and returns a code: 2 when the status reports both busy bits, 1
  * when the pak id is not 0x100, 4 when the flag bit 4 is set, and otherwise
  * the result of the first request (0 on success). */
-s32 func_8007F290(s32 mq, s32 channel)
+s32 getPakStatus(s32 mq, s32 channel)
 {
   int timeout;
   s32 status[2];

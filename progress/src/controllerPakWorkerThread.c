@@ -1,5 +1,5 @@
 void func_800338E8();
-s32 func_80034A4C(),func_80033928(),readWriteControllerPakFile(),func_8007E0E0(),func_8007E270(),func_8007E820(),osPfsAllocateFile(),osPfsDeleteFile(),osPfsFreeBlocks(),osPfsIsPlug(),osPfsRepairId(),osRecvMesg(),osSendMesg();
+s32 func_80034A4C(),func_80033928(),readWriteControllerPakFile(),func_8007E0E0(),osPfsFindFile(),func_8007E820(),osPfsAllocateFile(),osPfsDeleteFile(),osPfsFreeBlocks(),osPfsIsPlug(),osPfsRepairId(),osRecvMesg(),osSendMesg();
 extern s32 D_80093B5C;
 extern char D_800AD128[],D_800AD460[],D_800AF670[],D_800AF690[],D_800AF6C0[],D_800AF880[],D_800AF890[];
 extern s32 D_800AF860,D_800AF864,D_800AF868,D_800AF870,D_800AF894;
@@ -11,7 +11,7 @@ extern s32 D_800B00B0[],D_800B00C8[][16],D_800B01C8[],D_800B0218[],D_800B0228[];
 extern u8 D_800B00C0,D_800B01D8[][16];
 #define PFS (port*104 + D_800AF6C0)
 #define RES D_800B0218[port]
-#define FIND func_8007E270(PFS,D_800AF86C,D_800AF870,D_800AF880,D_800AF890,&D_800AF894)
+#define FIND osPfsFindFile(PFS,D_800AF86C,D_800AF870,D_800AF880,D_800AF890,&D_800AF894)
 #define RW(op) readWriteControllerPakFile(PFS,D_800AF894,op,D_800AF868,D_800AF864,D_800AF860)
 void controllerPakWorkerThread(void) {
     struct {u32 cmd; s32 port;} *msg;

@@ -1,4 +1,4 @@
-s32 func_80028A50(u8 *arg0) {
+s32 nameLengthWithNul(u8 *arg0) {
     u8 *var_v1;
     u8 temp_v0;
 

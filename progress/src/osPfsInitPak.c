@@ -7,8 +7,8 @@
 /* identical to func_800966C0 in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006F470 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPfsInitPak in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007E920 in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007E920 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osPfsInitPak in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
+/* identical to osPfsInitPak in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 typedef struct OSMesgQueue_s {
     void    *mtqueue;
     void    *fullqueue;
@@ -48,10 +48,10 @@ typedef struct {
 
 extern void  func_800774C4(void);
 extern void  func_80077530(void);
-extern s32   func_8007F290(OSMesgQueue *queue, int channel);
+extern s32   getPakStatus(OSMesgQueue *queue, int channel);
 extern void  func_8007ACA0(const void *, void *, int);
 extern s32   __osPfsSelectBank(OSPfs *pfs, u8 bank);
-extern s32   func_8007C6D0(OSMesgQueue *mq, int channel, u16 address, u8 *buffer);
+extern s32   __osContRamRead(OSMesgQueue *mq, int channel, u16 address, u8 *buffer);
 extern s32   __osIdCheckSum(u16 *ptr, u16 *csum, u16 *icsum);
 extern s32   __osCheckPackId(OSPfs *pfs, __OSPackId *temp);
 extern s32   __osRepairPackId(OSPfs *pfs, __OSPackId *badid, __OSPackId *newid);
@@ -60,7 +60,7 @@ extern s32   osPfsChecker(OSPfs *pfs);
 /* Initialises the controller pak on a channel: reads the pak ID block (page 1),
  * checks its checksums and repairs the ID when they are bad, fills in the pfs
  * layout (banks, inode and directory tables), then reads the label (page 7). */
-s32 func_8007E920(OSMesgQueue* queue, OSPfs* pfs, int channel) {
+s32 osPfsInitPak(OSMesgQueue* queue, OSPfs* pfs, int channel) {
 
     s32 ret = 0;
     u16 sum;
@@ -71,7 +71,7 @@ s32 func_8007E920(OSMesgQueue* queue, OSPfs* pfs, int channel) {
 
     func_800774C4();
 
-    ret = func_8007F290(queue, channel);
+    ret = getPakStatus(queue, channel);
 
     func_80077530();
 
@@ -84,7 +84,7 @@ s32 func_8007E920(OSMesgQueue* queue, OSPfs* pfs, int channel) {
     pfs->status = 0;
 
     ret =  __osPfsSelectBank(( pfs ), (  0 ))  ; if (ret != 0) return ret ;
-    ret =  func_8007C6D0(pfs->queue, pfs->channel, 1 , temp) ; if (ret != 0) return ret ;
+    ret =  __osContRamRead(pfs->queue, pfs->channel, 1 , temp) ; if (ret != 0) return ret ;
 
     __osIdCheckSum((u16*)temp, &sum, &isum);
     id = (__OSPackId*)temp;
@@ -133,7 +133,7 @@ s32 func_8007E920(OSMesgQueue* queue, OSPfs* pfs, int channel) {
     pfs->minode_table = (1 + pfs->banks) * 8 ;
     pfs->dir_table = pfs->minode_table + (pfs->banks * 8 );
 
-    ret =  func_8007C6D0(pfs->queue, pfs->channel, 7 , pfs->label) ; if (ret != 0) return ret ;
+    ret =  __osContRamRead(pfs->queue, pfs->channel, 7 , pfs->label) ; if (ret != 0) return ret ;
 
     ret = osPfsChecker(pfs);
     pfs->status |= 0x1 ;

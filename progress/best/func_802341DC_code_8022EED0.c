@@ -46,7 +46,6 @@ void func_802341DC_code_8022EED0(s32 arg0)
   s32 temp_v0;
   s32 temp_v1;
   s32 var_a0;
-  
   s32 var_a3;
   s32 var_s1;
   s32 var_v0;
@@ -63,11 +62,11 @@ void func_802341DC_code_8022EED0(s32 arg0)
     var_v0 = var_s1 & 0xFF;
     if (var_v0 != temp_s3)
     {
-      var_v1 = (u8)var_s1;
+      var_v1 = (u8) var_s1;
       if ((((u32) ((unsigned char) (arg0 - 2))) >= 2U) & (temp_s3 != 4))
       {
         var_a0 = var_v1 * 4;
-        if ((((u32) ((unsigned char) (arg0 - 5))) >= 2U) && (((var_v1 = var_s1 & 0xFF, ((((u32) ((var_s1 - 2) & 0xFF)) < 2U) | ((var_s1 & 0xFF) == 4)) != 0)) || ((var_a0 = var_v1 * 4, (((u32) ((var_s1 - 5) & 0xFF)) < 2U) != 0))))
+        if ((((u32) ((unsigned char) (arg0 - 5))) >= 2U) && ((((((u32) ((var_s1 - 2) & 0xFF)) < 2U) | (var_v0 == 4)) && ((var_v1 = var_s1 & 0xFF, 1))) || ((var_v1 = var_s1 & 0xFF, var_a0 = var_v1 * 4, idx_copy = var_v1, ((u32) ((var_s1 - 5) & 0xFF)) < 2U))))
         {
           __base_D_802468BF = D_802468BF;
           *(__base_D_802468BF + (var_v1 * 0x14)) = 0;
@@ -134,91 +133,83 @@ void func_802341DC_code_8022EED0(s32 arg0)
       }
     }
     else
-    {
       if ((*((s32 *) (((s8 *) temp_s0_2) + 0x3B0))) != D_E09E028)
-      {
-        func_800E775C(temp_s0_2, D_E09E028, 0);
-      }
+    {
+      func_800E775C(temp_s0_2, D_E09E028, 0);
     }
   }
   else
-  {
     if ((*((s32 *) (((s8 *) temp_s0_2) + 0x3B0))) != D_E09E230)
-    {
-      func_800E775C(temp_s0_2, D_E09E230, 0);
-    }
+  {
+    func_800E775C(temp_s0_2, D_E09E230, 0);
   }
   var_s1 = 0;
-  var_v1 = 0 & 0xFF;
   loop_literal0 = 0x16;
-  /*__repair_hoisted_constant*/do { do
+  do
   {
-    __repair_phase_temp_a0_3 = (var_v1 * 5) * 4;
-    idx_copy = var_v1;
-    if ((*(D_802468BC + __repair_phase_temp_a0_3)) == 0xFA)
+    do
     {
-      var_s1 += 1; }
-    else
-    {
-      temp_v0 = var_s1 & 0xFF;
-      if (var_v1 == (arg0 & 0xFF))
+      var_v1 = var_s1 & 0xFF;
+      __repair_phase_temp_a0_3 = (var_v1 * 5) * 4;
+      idx_copy = var_v1;
+      if ((*(D_802468BC + __repair_phase_temp_a0_3)) == 0xFA)
       {
-        var_a3 = 0;
-        if ((*(D_802468BD + __repair_phase_temp_a0_3)) != 0)
-        {
-          __repair_phase_temp_a0_3 = idx_copy * 4;
-          do {
-              {
-                temp_a1 = (__repair_phase_temp_a0_3 + idx_copy) * 4;
-                *((s8 *) (((s8 *) (__repair_addr = (char *) ((((*((D_802468BD + 0x1) + temp_a1)) * 0x4D0) + D_8024C2E0) + ((var_a3 & 0xFF) * 0x4D0)))) + 0x3BE)) = 1;
-                do
-                {
-                  var_a3 += 1;
-                }
-                while (0);
-                __repair_phase_temp_a0_3 = idx_copy * 4;
-              }
-          } while ((var_a3 & 0xFF) != (*((D_802458BD + 0x1000) + temp_a1)));
-          var_s1 += 1;
-        }
-        else
-        {
-          var_s1 += 1;
-        }
+        var_s1 += 1;
       }
       else
       {
-        do
+        temp_v0 = var_s1 & 0xFF;
+        if (var_v1 == (arg0 & 0xFF))
         {
           var_a3 = 0;
-        }
-        while (0);
-        idx_copy = temp_v0;
-        __repair_phase_temp_a0_3 = temp_v0 * 0x14;
-        __base_D_802468BD = D_802468BD;
-        if ((*(__base_D_802468BD + __repair_phase_temp_a0_3)) != 0)
-        {
-          loop_goto_1:
+          if ((*(D_802468BD + __repair_phase_temp_a0_3)) != 0)
           {
-            temp_a1_2 = ((idx_copy * 4) + idx_copy) * 4;
-            *((s8 *) (((s8 *) (inline_fn((D_802468BD + 0x1) + temp_a1_2) + inline_fn2(var_a3))) + 0x3BE)) = 0;
             do
             {
-              var_a3 += 1;
+ do { do { do { do { do { __repair_phase_temp_a0_3 = idx_copy * 4; } while (0); } while (0); } while (0); } while (0); do { { temp_a1 = (__repair_phase_temp_a0_3 + idx_copy) * 4; *((s8 *) (((s8 *) (__repair_addr = (char *) ((((*((D_802468BD + 0x1) + temp_a1)) * 0x4D0) + D_8024C2E0) + ((var_a3 & 0xFF) * 0x4D0)))) + 0x3BE)) = 1; do { var_a3 += 1; } while (0); do { do { do { do { __repair_phase_temp_a0_3 = idx_copy * 4; } while (0); } while (0); } while (0); } while (0); } } while ((var_a3 & 0xFF) != (*((D_802458BD + 0x1000) + temp_a1))); var_s1 += 1; } while (0);
             }
             while (0);
           }
-
-          if ((var_a3 & 0xFF) != (*(D_802468BD + temp_a1_2)))
+          else
           {
-            goto loop_goto_1;
+            var_s1 += 1;
           }
         }
-        var_s1 += 1;
+        else
+        {
+          do
+          {
+            var_a3 = 0;
+          }
+          while (0);
+          idx_copy = temp_v0;
+          __repair_phase_temp_a0_3 = temp_v0 * 0x14;
+          __base_D_802468BD = D_802468BD;
+          if ((*(__base_D_802468BD + __repair_phase_temp_a0_3)) != 0)
+          {
+            loop_goto_1:
+            {
+              do { do { do { do { temp_a1_2 = ((idx_copy * 4) + idx_copy) * 4; } while (0); } while (0); } while (0); } while (0);
+              *((s8 *) (((s8 *) (inline_fn((D_802468BD + 0x1) + temp_a1_2) + inline_fn2(var_a3))) + 0x3BE)) = 0;
+              do
+              {
+                var_a3 += 1;
+              }
+              while (0);
+            }
+
+            if ((var_a3 & 0xFF) != (*(D_802468BD + temp_a1_2)))
+            {
+              goto loop_goto_1;
+            }
+          }
+          var_s1 += 1;
+        }
       }
+      var_v1 = var_s1 & 0xFF;
     }
-    var_v1 = var_s1 & 0xFF;
+    while (var_v1 != 0x16);
   }
-  while (var_v1 != 0x16); } while (0);
+  while (0);
 }
 

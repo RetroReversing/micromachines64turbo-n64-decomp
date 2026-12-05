@@ -67,7 +67,7 @@ s32 func_80226920_code_80222D60(void) {
     s32 var_s1;
     s32 var_s2;
     s32 var_s7;
-    s32 var_s7_arm;
+#define var_s7_arm var_s7
     s32 delta;
 #define delta_PLACEHOLDER delta
     M2C_UNK var_a0;
@@ -82,7 +82,7 @@ s32 func_80226920_code_80222D60(void) {
     s32 var_v0_5;
     u16 var_v0_4;
     s32 temp_s6;
-    u8 temp_v1_2;
+    s32 temp_v1_2;
     u16 var_v0_2;
 
     temp_s6 = M2C_FIELD(D_80096A0C, u8 *, 0x85);
@@ -96,7 +96,7 @@ s32 func_80226920_code_80222D60(void) {
     temp_v1 = var_s0 ^ D_802286F0_code_80222D60;
     temp_v0 = var_s0 & 0xFFFF;
     D_802286F0_code_80222D60 = temp_v0;
-    var_s0 = temp_v1 & temp_v0;
+    var_s0 = temp_v0 & temp_v1;
 #define temp_s0 var_s0
     if (D_800BBE0D != 0) {
         var_s1 = func_80068454();
@@ -112,7 +112,7 @@ s32 func_80226920_code_80222D60(void) {
     case 1:
         if (!(func_800570B8((s32) M2C_FIELD(&D_800BBE04, u8 *, 0)) & 0xFF) && !(func_800570B8((s32) M2C_FIELD(&D_800BBE04, u8 *, 1)) & 0xFF) && (var_s2 & 0xFF)) {
             M2C_FIELD(&D_800BBE04, u8 *, 5) = (u8) M2C_FIELD(&D_800BBE04, u8 *, 6);
-            switch (M2C_FIELD(&D_800BBE04, volatile u8 *, 5)) {
+            switch (M2C_FIELD(&D_800BBE04, u8 *, 5)) {
             case 6:
                 func_802424D8(1, 0);
                 break;
@@ -288,15 +288,20 @@ block_76:
 tail_loaded:
         state = (u8 *)&D_800BBE08;
         switch (temp_v1_2) {
-        case 9:
-            D_800BBDFE = D_800BBDFE == temp_s6 ? 0 : D_800BBDFE + 1;
+        case 9: {
+            volatile u16 *index = &D_800BBDFE;
+            *index = *index == temp_s6 ? 0 : *index + 1;
+        }
             state[0] = state[1];
             state[2] = 0xB;
             state[1] = 1;
             var_v0_3 = 0x44;
             break;
         case 10:
-            D_800BBDFE = D_800BBDFE == 0 ? temp_s6 : D_800BBDFE - 1;
+            {
+                volatile u16 *index = &D_800BBDFE;
+                *index = *index == 0 ? temp_s6 : *index - 1;
+            }
             state[0] = state[1];
             state[2] = 0xB;
             state[1] = 1;

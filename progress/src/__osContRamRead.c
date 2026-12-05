@@ -26,14 +26,14 @@ s32 func_800774C4();
 s32 func_80077530();
 s32 __osSiRawStartDma();
 s32 func_8007ACA0();
-u32 func_8007F290();
+u32 getPakStatus();
 s32 osRecvMesg(s32, s32, s32);
 
 /* Reads one 32-byte block from controller-pak RAM at 'address' into 'buffer',
  * building the PIF command block in D_800C6A00 (reused when the same channel
  * was used last). Retries up to 3 times on a bad data CRC, then returns the
- * result (0 ok, 1 error, 4 retry exhausted, or the error from func_8007F290). */
-u32 func_8007C6D0(s32 mq, s32 channel, u16 address, s32 buffer)
+ * result (0 ok, 1 error, 4 retry exhausted, or the error from getPakStatus). */
+u32 __osContRamRead(s32 mq, s32 channel, u16 address, s32 buffer)
 {
     u32 res;
     s32 i;
@@ -70,7 +70,7 @@ u32 func_8007C6D0(s32 mq, s32 channel, u16 address, s32 buffer)
         res = (((__OSContRamReadFormat *)cmd)->rxsize & 0xC0) >> 4;
         if (res == 0) {
             if (__osContDataCrc(((__OSContRamReadFormat *)cmd)->data) != ((__OSContRamReadFormat *)cmd)->datacrc) {
-                res = func_8007F290(mq, channel);
+                res = getPakStatus(mq, channel);
                 if (res != 0) {
                     break;
                 }

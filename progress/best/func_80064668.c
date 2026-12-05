@@ -114,7 +114,8 @@ void func_80064668(s32 arg0, s32 arg1) {
     (*(s32 *)((s8 *)temp_v0_2 + 4)) = 0;
     var_t0 = (u32) ((D_800AD1E4.block));
     (D_800AD1E4.block) = ((void *) var_t0) + 8;
-    { u32 xl = 59 << 2; u32 w0;
+    { u32 xl = 59 << 2; u32 w0, xbits;
+    xbits = (xl & 0xFFF) << 12;
     __repair_var_t0_1 = (arg1 & 0xFF); temp_v1_10 = __repair_var_t0_1 * 0xE;
     if ((s32) xl < 0) xl = 0;
     w0 = (((temp_v1_10 + 0x38) * 4) & 0xFFF) | 0xE4000000;

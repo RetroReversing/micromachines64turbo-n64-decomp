@@ -10,7 +10,7 @@ extern s8 D_800C678F;
 extern s8 D_800C6790;
 extern s8 D_800C6791;
 
-void func_800777F0(void) {
+void piCaptureBusTiming(void) {
     D_800C6719 = 0;
     D_800C6791 = 1;
     D_800C6715 = (s8) *(volatile s32 *)0xA4600014;

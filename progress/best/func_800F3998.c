@@ -166,8 +166,8 @@ s32 func_800F3998(void) {
             if ((u32) (M2C_FIELD(D_80108220, u16 *, 0x898) - 2) >= 2U) {
                 var_s0 = 0;
                 if (D_80093274 > 0) {
-                    var_a0 = 0 << 7;
                     do {
+                        var_a0 = var_s0 << 7;
                         temp_s2 = var_a0 + 0x320 + D_80108220;
                         if (M2C_FIELD(D_80108220, u16 *, 0x898) != 0) {
                             var_s4 = func_80057108(M2C_FIELD((D_80108220 + var_a0), u8 *, 0x38A));

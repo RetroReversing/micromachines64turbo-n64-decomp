@@ -49,14 +49,7 @@ s32 func_8004CE80(f32 arg0, s8 *arg1, s32 arg2, s32 arg3)
   temp_v0_2 = (var_a0 * 4) + __base_D_80095C3C;
   {
     f64 product;
-    var_fv1 = (f64)*temp_v0_2;
-    product = temp_ft0 * var_fv1;
-    var_fv1 = product;
-    if (*temp_v0_2 < 0) {
-      var_fv1 += D_80026C50;
-      product = temp_ft0 * var_fv1;
-      var_fv1 = product;
-    }
+    var_fv1 = temp_ft0 * (f64)(u32)*temp_v0_2;
   }
   var_a0 = (u32)var_fv1;
   var_a3 = var_s3 << 0x18;

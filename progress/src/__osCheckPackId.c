@@ -55,8 +55,8 @@ static inline static static static void checksum(u16 *p, u16 *sum, u16 *inv)
 }
 
 s32 __osPfsSelectBank(void *, s32);
-s32 func_8007C6D0(s32, s32, u16, u16 *);
-s32 func_8007D880(s32, s32, u16, u16 *, s32);
+s32 __osContRamRead(s32, s32, u16, u16 *);
+s32 __osContRamWrite(s32, s32, u16, u16 *, s32);
 
 /* Checks the controller pak ID block. Four copies live in the pak at the page numbers in
    banks[]; the first copy whose checksum matches the stored words at buf[14]/buf[15] is
@@ -89,7 +89,7 @@ s32 func_8007D880(s32, s32, u16, u16 *, s32);
     banks[2] = 4;
     banks[3] = lastPage;
     loop_3:
-    ret = func_8007C6D0(*((s32 *) (((s8 *) pfs) + 4)), *((s32 *) (((s8 *) pfs) + 8)), *page, buf);
+    ret = __osContRamRead(*((s32 *) (((s8 *) pfs) + 4)), *((s32 *) (((s8 *) pfs) + 8)), *page, buf);
 
     if (ret == 0)
     {
@@ -128,7 +128,7 @@ s32 func_8007D880(s32, s32, u16, u16 *, s32);
       {
         if (i != badCopy)
         {
-          err = func_8007D880(*((s32 *) (((s8 *) pfs) + 4)), *((s32 *) (((s8 *) pfs) + 8)), *writePage, buf, writeFlag);
+          err = __osContRamWrite(*((s32 *) (((s8 *) pfs) + 4)), *((s32 *) (((s8 *) pfs) + 8)), *writePage, buf, writeFlag);
           if (err != 0)
           {
             return err;

@@ -66,7 +66,7 @@ s32 func_800EE494(void)
   s16 temp_v0;
   s16 var_a0;
   s32 temp_a0;
-  s32 temp_v1_2;
+  short temp_v1_2;
   s16 temp_v1_3;
   s32 var_a0_6;
   s32 var_a2;
@@ -148,11 +148,14 @@ s32 func_800EE494(void)
         case 19:
 
         case 21:
-          var_a3 = D_801080D5 + (~(temp_v1_3 + 0x20) + 1);
+          var_a3 = D_801080D5 + ((~(temp_v1_3 + 0x20)) + 1);
           var_s1 = var_a3;
-          var_a2 = (s8)D_801080D6;
+          var_a2 = (s8) D_801080D6;
           temp_v1_2 = temp_v1_3 / 2;
-          { s32 adjustment = temp_v1_2 - 0x10; var_a2 += adjustment; }
+        {
+          s32 adjustment = temp_v1_2 - 0x10;
+          var_a2 += adjustment;
+        }
           var_s0 = (((s8) D_801080D6) + (temp_s0 - 0x10)) + temp_v1_2;
           goto block_6;
 
@@ -163,12 +166,15 @@ s32 func_800EE494(void)
         case 17:
 
         case 20:
-          var_a3 = D_801080D5 + (~(temp_v1_3 + 0x20) + 1);
+          var_a3 = D_801080D5 + ((~(temp_v1_3 + 0x20)) + 1);
           var_s1 = var_a3;
-          var_a2 = (s8)D_801080D6;
+          var_a2 = (s8) D_801080D6;
           temp_v1_2 = temp_v1_3 / 2;
-          { s32 adjustment = temp_v1_2 + 0x10; var_a2 -= adjustment; }
-          var_s0 = (s8)D_801080D6;
+        {
+          s32 adjustment = temp_v1_2 + 0x10;
+          var_a2 -= adjustment;
+        }
+          var_s0 = (s8) D_801080D6;
           var_s0 = (var_s0 + (temp_s0 - 0x10)) - temp_v1_2;
           goto block_6;
 
@@ -208,13 +214,17 @@ s32 func_800EE494(void)
 
       var_s1 = var_a3;
       var_a2 = ((s8) D_801080D6) - 0x10;
-      var_s0 = (s8)D_801080D6 - (~(temp_s0 - 0x10) + 1);
+      var_s0 = ((s8) D_801080D6) - ((~(temp_s0 - 0x10)) + 1);
       block_6:
       var_a0 = var_s1 + 0xA0;
 
       if (temp_t0 == 0x1000)
       {
-        do { func_80059EE0((s16) (var_a3 + 0xA0), (s16) (var_a2 + 0x78), 0x40, 0x30, ((s32 *) (&D_80107FCC))[D_80107ED0], ((s32 *) (&D_80108048))[D_80107ED0], 0xFF); } while (0);
+        do
+        {
+          func_80059EE0((s16) (var_a3 + 0xA0), (s16) (var_a2 + 0x78), 0x40, 0x30, ((s32 *) (&D_80107FCC))[D_80107ED0], ((s32 *) (&D_80108048))[D_80107ED0], 0xFF);
+        }
+        while (0);
         var_a0 = var_s1 + 0xA0;
       }
       func_80059EE0(var_a0, (s16) (var_s0 + 0x78), 0x40, 0x30, ((s32 *) (&D_80107ED4))[D_80107ED0], ((s32 *) (&D_80107F50))[D_80107ED0], 0xFF);
@@ -229,7 +239,11 @@ s32 func_800EE494(void)
     if (inline_fn(*((u8 *) (((char *) D_80108220) + 0x894))))
     {
       *((s8 *) (((char *) D_80108220) + 0xD0)) = 0;
-      { s32 offset = func_800EB0A8(D_801080CA, ((u8 *)&D_801080CC)[D_801080CA]); offset = offset * 5; offset <<= 2; func_80059160(*(s32 *)((u8 *)&D_801083DC + offset), D_80108220 + 6); }
+      {
+        s32 offset = func_800EB0A8(D_801080CA, ((u8 *) (&D_801080CC))[D_801080CA]);
+        offset = offset * 5; offset <<= 2;
+        func_80059160(*((s32 *) (((u8 *) (&D_801083DC)) + offset)), D_80108220 + 6);
+      }
       func_80057B60(D_80108220 + 6, D_80108220 + 0xC8, 1);
       *((s8 *) (((char *) D_80108220) + 0xD0)) = 1;
       if (func_800ECE78() & 0xFF)
@@ -240,21 +254,33 @@ s32 func_800EE494(void)
     else
     {
       var_a0_2 = 0x22;
-      if ((D_8009328D == 0) &&
-          (((*((u8 *) (((char *) D_80096A0C) + 0x70))) == 7) ||
-           ((temp_a0 = *((s32 *) (((char *) D_80096A0C) + 0x70)) & 0xFFFF0000),
-            (((((u32) temp_a0 ^ 0x04010000) < 1U) | (((u32) temp_a0 ^ 0x06010000) < 1U)))) ||
-           ((temp_a0 == 0x06020000) || ((var_a0_2 = 0x5B), 0))))
+      if ((D_8009328D == 0) && ((((*((u8 *) (((char *) D_80096A0C) + 0x70))) == 7) || ((temp_a0 = (*((s32 *) (((char *) D_80096A0C) + 0x70))) & 0xFFFF0000, ((((u32) temp_a0) ^ 0x04010000) < 1U) | ((((u32) temp_a0) ^ 0x06010000) < 1U)))) || ((temp_a0 == 0x06020000) || ((var_a0_2 = 0x5B, 0)))))
       {
         *((s8 *) (((char *) D_80108220) + 0xE7)) = 0;
         switch (D_80107EA8)
         {
-          case 0: func_80059360((s32 *)sp20, &D_800CDFFC); break;
-          case 1: func_80059360((s32 *)sp20, &D_800CE008); break;
-          case 2: func_80059360((s32 *)sp20, &D_800CE014); break;
-          case 3: func_80059360((s32 *)sp20, &D_800CE028); break;
-          default: func_80059360((s32 *)sp20, &D_800CE034); break;
+          case 0:
+            func_80059360((s32 *) sp20, &D_800CDFFC);
+            break;
+
+          case 1:
+            func_80059360((s32 *) sp20, &D_800CE008);
+            break;
+
+          case 2:
+            func_80059360((s32 *) sp20, &D_800CE014);
+            break;
+
+          case 3:
+            func_80059360((s32 *) sp20, &D_800CE028);
+            break;
+
+          default:
+            func_80059360((s32 *) sp20, &D_800CE034);
+            break;
+
         }
+
         func_80057B60(sp20, D_80108220 + 0xC8, 1);
         *((s8 *) (((char *) D_80108220) + 0xE7)) = 1;
       }

@@ -103,7 +103,8 @@ s32 func_8023AA74(s32 arg0)
     }
     break;
   }
-  sum = D_800BC428.b0 * 10;
+  b = D_800BC428.b0;
+  sum = ((b << 2) + b) << 1;
   sum += D_800BC428.b1;
   func_8023A608_code_8022EED0(sum);
 

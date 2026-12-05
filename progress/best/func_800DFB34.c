@@ -104,7 +104,7 @@ void func_800DFB34(s32 arg0)
       temp_s5 = sp3C * 4;
       sp44 = temp_s5 + D_8011AEC0;
       sp4C = var_s3 * 0xB;
-      temp = var_s3 - 5; sp54 = temp * var_s6;
+      sp54 = (var_s3 - 5) * var_s6;
       for (;;)
       {
         temp = (*((volatile s32 *) (sp + 0x34))) + var_s1;

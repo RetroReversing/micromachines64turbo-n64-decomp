@@ -182,20 +182,24 @@ void func_8004DD60(void) {
                 var_v1 = (s32 *)D_800AD1E4++;
                 M2C_FIELD(var_v1, s32 *, 0) = 0xFCFFB3FF;
                 var_v0 = 0xFF65FEFF;
-                goto block_6;
-            }
-            if (M2C_FIELD(temp_s2, u8 *, 0x2E) == 1) {
-                var_v1 = (s32 *)D_800AD1E4++;
-                M2C_FIELD(var_v1, s32 *, 0) = 0xFC30B261;
-                var_v0 = 0xFF67FFFF;
-block_6:
                 M2C_FIELD(var_v1, s32 *, 4) = var_v0;
                 temp_a0 = D_800AD1E4;
                 D_800AD1E4 = (s8 *) temp_a0 + 8;
                 M2C_FIELD(temp_a0, s32 *, 0) = 0xFA000000;
                 M2C_FIELD(temp_a0, s32 *, 4) = (s32) ((M2C_FIELD(temp_s2, u8 *, 0x2A) << 0x18) | (M2C_FIELD(temp_s2, u8 *, 0x2B) << 0x10) | (M2C_FIELD(temp_s2, u8 *, 0x2C) << 8) | M2C_FIELD(temp_s2, u8 *, 0x2D));
             } else {
-                gDPSetCombine(D_800AD1E4++, 0xffffff, 0xFFFCF279);
+                if (M2C_FIELD(temp_s2, u8 *, 0x2E) == 1) {
+                    var_v1 = (s32 *)D_800AD1E4++;
+                    M2C_FIELD(var_v1, s32 *, 0) = 0xFC30B261;
+                    var_v0 = 0xFF67FFFF;
+                    M2C_FIELD(var_v1, s32 *, 4) = var_v0;
+                    temp_a0 = D_800AD1E4;
+                    D_800AD1E4 = (s8 *) temp_a0 + 8;
+                    M2C_FIELD(temp_a0, s32 *, 0) = 0xFA000000;
+                    M2C_FIELD(temp_a0, s32 *, 4) = (s32) ((M2C_FIELD(temp_s2, u8 *, 0x2A) << 0x18) | (M2C_FIELD(temp_s2, u8 *, 0x2B) << 0x10) | (M2C_FIELD(temp_s2, u8 *, 0x2C) << 8) | M2C_FIELD(temp_s2, u8 *, 0x2D));
+                } else {
+                    gDPSetCombine(D_800AD1E4++, 0xffffff, 0xFFFCF279);
+                }
             }
             temp_v1_9 = M2C_FIELD(temp_s2, u8 *, 0x29);
             switch (temp_v1_9) {                    /* switch 1; irregular */

@@ -17,7 +17,7 @@
 /* identical to func_80022340 in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPfsChecker in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPfsChecker in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007D880 in WCW MAYHEM (local match library) (matched), with its names changed by decompdecomp */
+/* identical to __osContRamWrite in WCW MAYHEM (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPfsChecker in I.S.S.2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPfsChecker in HYDRO THUNDER (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800B54D0_program_80000400 in EXCITEBIKE64 (local match library) (matched), with its names changed by decompdecomp */
@@ -90,8 +90,8 @@ extern s32 corrupted_init(OSPfs *pfs, __OSInodeCache *cache);
 extern s32 corrupted(OSPfs *pfs, __OSInodeUnit fpage, __OSInodeCache *cache);
 extern s32 __osCheckId(OSPfs *pfs);
 extern s32 __osGetId(OSPfs *pfs);
-extern s32 func_8007C6D0(OSMesgQueue *mq, int channel, u16 address, u8 *buffer);
-extern s32 func_8007D880(OSMesgQueue *mq, int channel, u16 address, u8 *buffer, int force);
+extern s32 __osContRamRead(OSMesgQueue *mq, int channel, u16 address, u8 *buffer);
+extern s32 __osContRamWrite(OSMesgQueue *mq, int channel, u16 address, u8 *buffer, int force);
 extern s32 __osPfsRWInode(OSPfs *pfs, __OSInode *inode, u8 flag, u8 bank);
 extern s32 __osPfsSelectBank(OSPfs *pfs, u8 bank);
 extern void bzero(void *, int);
@@ -124,7 +124,7 @@ s32 osPfsChecker(OSPfs* pfs) {
     if (ret != 0) return ret;
 
     for (idx = 0; idx < pfs->dir_size; idx++) {
-        ret = func_8007C6D0(pfs->queue, pfs->channel, pfs->dir_table + idx, (u8*)&tmp_dir);
+        ret = __osContRamRead(pfs->queue, pfs->channel, pfs->dir_table + idx, (u8*)&tmp_dir);
         if (ret != 0) return ret;
 
         if (tmp_dir.company_code != 0 || tmp_dir.game_code != 0) {
@@ -169,7 +169,7 @@ s32 osPfsChecker(OSPfs* pfs) {
                     ret = __osPfsSelectBank(pfs, 0);
                     if (ret != 0) return ret;
                 }
-                ret = func_8007D880(pfs->queue, pfs->channel, pfs->dir_table + idx, (u8*)&tmp_dir, 0);
+                ret = __osContRamWrite(pfs->queue, pfs->channel, pfs->dir_table + idx, (u8*)&tmp_dir, 0);
                 if (ret != 0) return ret;
                 fixed++;
             }
@@ -177,7 +177,7 @@ s32 osPfsChecker(OSPfs* pfs) {
     }
 
     for (idx = 0; idx < pfs->dir_size; idx++) {
-        ret = func_8007C6D0(pfs->queue, pfs->channel, pfs->dir_table + idx, (u8*)&tmp_dir);
+        ret = __osContRamRead(pfs->queue, pfs->channel, pfs->dir_table + idx, (u8*)&tmp_dir);
         if (ret != 0) return ret;
 
         if (tmp_dir.company_code != 0 && tmp_dir.game_code != 0 &&

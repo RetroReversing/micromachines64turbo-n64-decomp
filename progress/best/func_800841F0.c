@@ -24,7 +24,7 @@ s64 func_800753C0();
 s32 func_80084530();
 s32 func_80084550();
 s32 func_800845C0();
-s32 func_80084610();
+s32 cartReadWord();
 s32 osInvalICache();
 s32 osMapTLBRdb();
 s32 osWritebackDCache();
@@ -74,7 +74,7 @@ void func_800841F0(void) {
     osWritebackDCache(0x80000000, 0x190);
     osInvalICache(0x80000000, 0x190);
     osMapTLBRdb();
-    func_80084610(4, &sp14);
+    cartReadWord(4, &sp14);
 
     temp_a0 = sp14 & ~0xF;
     sp14 = temp_a0;

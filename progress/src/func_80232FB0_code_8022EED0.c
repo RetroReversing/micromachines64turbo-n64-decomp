@@ -1,4 +1,4 @@
-s32 osVirtualToPhysical();
+s32 osVirtualToPhysical(void *);
 extern char D_30748D0[];
 extern void *D_800AD1E4;
 extern void *D_800AD200;
@@ -11,6 +11,11 @@ typedef struct
   unsigned int w0;
   unsigned int w1;
 } M2CCommandPair;
+inline static int inline_fn(u16 arg0, s32 arg1)
+{
+  return arg0 + arg1;
+}
+
 void func_80232FB0_code_8022EED0(void)
 {
   s32 unset_t3;
@@ -55,7 +60,7 @@ void func_80232FB0_code_8022EED0(void)
   void *temp_v1_7;
   void *temp_v1_8;
   void *temp_v1_9;
-  int late_zero;
+  int late_zero; s32 t0_bits, t0_word;
   temp_v1 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
   *((s32 *) (((char *) temp_v1) + 0)) = 0xE7000000;
   *((s32 *) (((char *) temp_v1) + 4)) = 0;
@@ -121,7 +126,7 @@ void func_80232FB0_code_8022EED0(void)
     var_v1 = var_a3 << 0x10;
     temp_v1_16 = var_v1 >> 0xD;
     temp_v1_18 = *((u16 *) (D_80246824 + temp_v1_16));
-    temp_a2 = (*((u16 *) (D_80246826 + temp_v1_16))) + 2;
+    temp_a2 = inline_fn(*((u16 *) (D_80246826 + temp_v1_16)), 2);
     temp_v1_19_1 = *((u16 *) (D_80246828 + temp_v1_16));
     temp_v1_17 = *(D_8024682A + temp_v1_16);
     switch (temp_v1_17)
@@ -149,7 +154,7 @@ void func_80232FB0_code_8022EED0(void)
     }
 
     var_v0 = var_a3 << 0x10;
-    temp_v0_2 = (var_v0 >> 0xA) + temp_s0;
+    temp_v0_2 = (void *) ((var_v0 >> 0xA) + (s32)temp_s0);
     leftX = temp_v1_18 - unset_t3;
     *((s16 *) (((char *) temp_v0_2) + 0)) = leftX;
     *((s16 *) (((char *) temp_v0_2) + 2)) = temp_a2;
@@ -157,13 +162,12 @@ void func_80232FB0_code_8022EED0(void)
     *((s16 *) (((char *) temp_v0_2) + 4)) = temp_a0;
     *((s16 *) (((char *) temp_v0_2) + 6)) = 0;
     *((s16 *) (((char *) temp_v0_2) + 8)) = -0x20;
-    *((u16 *) (((char *) temp_v0_2) + 0xA)) = -0x20;
+    *((s16 *) (((char *) temp_v0_2) + 0xA)) = -0x20;
     *((s8 *) (((char *) temp_v0_2) + 0xC)) = 0;
     *((s8 *) (((char *) temp_v0_2) + 0xD)) = 0x7F;
     *((s8 *) (((char *) temp_v0_2) + 0xE)) = 0;
     *((u8 *) (((char *) temp_v0_2) + 0xF)) = 0xFF;
-    temp_v1_18 = temp_v1_18 + unset_t3;
-    *((s16 *) (((char *) temp_v0_2) + 0x10)) = temp_v1_18;
+    *((s16 *) (((char *) temp_v0_2) + 0x10)) = inline_fn(temp_v1_18, unset_t3);
     *((s16 *) (((char *) temp_v0_2) + 0x12)) = temp_a2;
     *((s16 *) (((char *) temp_v0_2) + 0x14)) = temp_a0;
     *((s16 *) (((char *) temp_v0_2) + 0x16)) = 0;
@@ -173,9 +177,9 @@ void func_80232FB0_code_8022EED0(void)
     *((s8 *) (((char *) temp_v0_2) + 0x1D)) = 0x7F;
     *((s8 *) (((char *) temp_v0_2) + 0x1E)) = 0;
     *((u8 *) (((char *) temp_v0_2) + 0x1F)) = 0xFF;
-    *((s16 *) (((char *) temp_v0_2) + 0x20)) = temp_v1_18;
+    *((s16 *) (((char *) temp_v0_2) + 0x20)) = inline_fn(temp_v1_18, unset_t3);
     *((s16 *) (((char *) temp_v0_2) + 0x22)) = temp_a2;
-    temp_v1_19_1_1 = temp_v1_19_1 + unset_t2;
+    temp_v1_19_1_1 = inline_fn(temp_v1_19_1, unset_t2);
     *((s16 *) (((char *) temp_v0_2) + 0x24)) = temp_v1_19_1_1;
     *((s16 *) (((char *) temp_v0_2) + 0x26)) = 0;
     *((s16 *) (((char *) temp_v0_2) + 0x28)) = 0x7E0;
@@ -198,7 +202,7 @@ void func_80232FB0_code_8022EED0(void)
     var_v1 = var_a3 << 0x10;
   }
   while ((var_a3 & 0xFFFF) != 0x13);
-  var_s0 = osVirtualToPhysical(temp_s0, temp_s0);
+  var_s0 = osVirtualToPhysical(temp_s0);
   var_s0 = (var_s0 - osVirtualToPhysical(D_800AD200)) + 0x01000000;
   if ((var_s1 << 0x10) > 0)
   {
@@ -213,10 +217,36 @@ void func_80232FB0_code_8022EED0(void)
       {
         var_t0 = 0x20;
       }
-      temp_a1_2 = (*((M2CCommandPair **) (&D_800AD1E4)))++;
-      *((s32 *) (((char *) temp_a1_2) + 0)) = (s32) ((((var_t0 << 0xA) | ((var_t0 * 0x10) - 1)) & 0xFFFF) | 0x04000000);
+      {
+        void **cursor = &D_800AD1E4;
+        temp_a1_2 = *cursor;
+        *cursor = (M2CCommandPair *)temp_a1_2 + 1;
+        t0_word = ({
+          s32 raw = (s32)((u32)var_t0 << 16);
+          if (var_t0 & 1)
+            t0_bits = raw;
+          else
+            t0_bits = raw;
+          raw >> 16;
+        });
+      }
+      *((s32 *) (((char *) temp_a1_2) + 0)) = (s32) ((((t0_word << 0xA) | ((t0_word * 0x10) - 1)) & 0xFFFF) | 0x04000000);
       *((s32 *) (((char *) temp_a1_2) + 4)) = var_s0;
- do { var_a3_2 = 0; late_zero = 0; if (var_t0 > late_zero) { do { temp_a2_2 = (*((M2CCommandPair **) (&D_800AD1E4)))++; temp_a1_3 = ((var_a3_2 * 2) & 0xFF) << 0x10; temp_a1_3 |= 0; *((s32 *) (((char *) temp_a2_2) + 0)) = (s32) (((temp_a1_3 | (((var_a3_2 + 1) << 9) & 0xFE00)) | (temp_v1_21 = (var_a3_2 + 2) * 2)) | 0xB1000000); temp_a1_4 = (temp_a1_3 | (temp_v1_21 << 8)) | (((var_a3_2 + 3) * 2) & 0xFF); temp_v0_3 = var_a3_2 + 4; var_a3_2 = temp_v0_3; *((s32 *) (((char *) temp_a2_2) + 4)) = temp_a1_4; } while (temp_v0_3 < var_t0); } } while (0);
+      do
+      {
+        var_a3_2 = 0; late_zero = 0;
+        if (t0_word > late_zero)
+        {
+          do
+          {
+            temp_a2_2 = (*((M2CCommandPair **) (&D_800AD1E4)))++; temp_a1_3 = ((var_a3_2 * 2) & 0xFF) << 0x10; temp_a1_3 |= 0;
+            *((s32 *) (((char *) temp_a2_2) + 0)) = (s32) (((temp_a1_3 | (((var_a3_2 + 1) << 9) & 0xFE00)) | (temp_v1_21 = (var_a3_2 + 2) * 2)) | 0xB1000000); temp_a1_4 = (temp_a1_3 | (temp_v1_21 << 8)) | (((var_a3_2 + 3) * 2) & 0xFF); temp_v0_3 = var_a3_2 + 4; var_a3_2 = temp_v0_3;
+            *((s32 *) (((char *) temp_a2_2) + 4)) = temp_a1_4;
+          }
+          while (temp_v0_3 < (t0_bits >> 16));
+        }
+      }
+      while (0);
       temp_v1_20 = var_s1 - var_t0;
       var_s1 = temp_v1_20;
       var_s0 += ((s32) (var_t0 << 0x10)) >> 0xC;
@@ -224,3 +254,4 @@ void func_80232FB0_code_8022EED0(void)
     while ((temp_v1_20 << 0x10) > 0);
   }
 }
+

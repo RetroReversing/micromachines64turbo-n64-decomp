@@ -49,7 +49,7 @@ typedef struct {
 } OSPfs;
 
 extern s32 __osPfsSelectBank(OSPfs *pfs, u8 bank);
-extern s32 func_8007C6D0(OSMesgQueue *mq, int channel, u16 address, u8 *buffer);
+extern s32 __osContRamRead(OSMesgQueue *mq, int channel, u16 address, u8 *buffer);
 extern u8 __osContAddressCrc(u16 addr);
 static OSPifRam __MotorDataBuf[4] __attribute__((aligned(8)));
 
@@ -98,7 +98,7 @@ s32 osMotorInit(OSMesgQueue *mq, OSPfs *pfs, int channel) {
         return ret;
     }
 
-    ret = func_8007C6D0(mq, channel, ((0x8000) / 32), temp);
+    ret = __osContRamRead(mq, channel, ((0x8000) / 32), temp);
 
     if (ret == 2) {
         ret = 0x4;
@@ -119,7 +119,7 @@ s32 osMotorInit(OSMesgQueue *mq, OSPfs *pfs, int channel) {
         return ret;
     }
 
-    ret = func_8007C6D0(mq, channel, ((0x8000) / 32), temp);
+    ret = __osContRamRead(mq, channel, ((0x8000) / 32), temp);
     if (ret == 2) {
         ret = 0x4;
     }

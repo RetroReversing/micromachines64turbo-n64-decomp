@@ -52,16 +52,22 @@ void func_802321FC_code_8022EED0(void) {
     s32 visible;
     RenderMatrix *matrix;
     SceneryModel *m;
-    f32 angleScale = D_8022E370;
-    f64 angleDivisor = D_8022E378;
-    f32 posScale = D_8022E380;
-    f64 modelScale = D_8022E388;
-    f64 modelFactor = D_8022E390;
-
-    RenderState * const render = &D_800AD1E4;
-
-    for (i = 0; i != 22; ++i) {
-        off = i * 20;
+    f32 angleScale;
+    f64 angleDivisor;
+    f32 posScale;
+    f64 modelScale;
+    f64 modelFactor;
+    RenderState *render;
+    i = 0;
+    angleScale = D_8022E370;
+    angleDivisor = D_8022E378;
+    posScale = D_8022E380;
+    render = &D_800AD1E4;
+    modelScale = D_8022E388;
+    modelFactor = D_8022E390;
+    for (; (u16)i != 22; ++i) {
+        u16 index = i;
+        off = index * 20;
         visible = func_8022FFB8_code_8022EED0(X(off), Y(off), Z(off));
         if (!(visible & 255) & !(func_8022FFB8_code_8022EED0(X(off), Y(off) + 40, Z(off)) & 255)) {
             continue;
@@ -82,18 +88,19 @@ void func_802321FC_code_8022EED0(void) {
             CMD(0x06000000, &D_30002C0);
         }
         CMD(0xBD000000, 0);
-        if (SLOT(D_802468BC, u8, i * 20) == 250) {
+        off = (u16)i * 20;
+        if (SLOT(D_802468BC, u8, off) == 250) {
             continue;
         }
-        switch (SLOT(D_802468BD, u8, i * 20)) {
+        switch (SLOT(D_802468BD, u8, off)) {
         case 1:
-            m = D_8024C2E0 + MODEL(i * 20);
+            m = D_8024C2E0 + MODEL((u16)i * 20);
             if (SPECIAL(m)) {
                 func_8002C12C(0);
             }
             matrix = D_800AD200->next;
             D_800AD200->next = matrix + 1;
-            off = i * 20;
+            off = (u16)i * 20;
             MODEL_ANGLES(off, m);
             pos[0] = (s32)((f32)X(off) * posScale);
             pos[1] = (s32)((f32)(Y(off) + 39) * posScale);
@@ -106,11 +113,11 @@ void func_802321FC_code_8022EED0(void) {
             break;
         case 4: goto four_models;
         case 2:
-            { s32 thirdOff = i * 20;
+            { s32 thirdOff = (u16)i * 20;
               s32 secondOff = (i << 4) + (i << 2);
               s32 firstOff = (i + (i << 2)) << 2;
             for (j = 0; (u16)j != 2; ++j) {
-                m = D_8024C2E0 + MODEL(i * 20) + j;
+                m = D_8024C2E0 + MODEL(i * 20) + (u16)j;
                 if (SPECIAL(m)) {
                     CMD(0xE7000000, 0);
                     CMD(0xB900031D, 0x552038);
@@ -155,8 +162,8 @@ void func_802321FC_code_8022EED0(void) {
             }
             break;
         four_models: {
-            u16 k;
-            for (k = 0; k != 4; ++k) {
+            u32 k;
+            for (k = 0; (u16)k != 4; ++k) {
                 m = D_8024C2E0 + (MODEL(i * 20) + k);
                 if (SPECIAL(m)) {
                     func_8002C12C(0);

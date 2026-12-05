@@ -133,13 +133,13 @@ s32 func_80058480(s32 arg0)
       if ((*((u8 *) inline_fn2((s8 *) D_80096A0C, 0x71))) != 2)
       {
         s8 *base = D_80096A0C;
-        s8 *dest = inline_fn2(base, temp_a0);
         temp_v0 = *((u8 *) inline_fn2(base, 0x70));
+        base += temp_a0;
         if (temp_v0 != 9)
         {
           u32 eq = (temp_v0 ^ 7) < 1U;
           ;
-          dest[0x298C] = (0U - eq) & var_s2;
+          base[0x298C] = (0U - eq) & var_s2;
           *((s8 *) inline_fn2((s8 *) inline_fn2(D_80096A0C, temp_a0), 0x298B)) = var_s2;
           *((u8 *) inline_fn2((s8 *) inline_fn2(D_80096A0C, var_s2), 0xA0)) = *((u8 *) inline_fn2((s8 *) inline_fn2(D_80096A0C, temp_a0), 0x298B));
         }
@@ -171,4 +171,5 @@ s32 func_80058480(s32 arg0)
   }
   return 0;
 }
+
 

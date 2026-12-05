@@ -36,8 +36,8 @@ typedef struct S_osPfsInitPak_arg1
 } S_osPfsInitPak_arg1;
 s32 __osPfsSelectBank(void *, s32);
 u32 osGetCount(void);
-s32 func_8007C6D0(s32, s32, s32, u8 *);
-s32 func_8007D880(s32, s32, u16, u8 *, s32);
+s32 __osContRamRead(s32, s32, s32, u8 *);
+s32 __osContRamWrite(s32, s32, u16, u8 *, s32);
 static inline static u16 inline_fn(u16 *arg0)
 {
   return *arg0;
@@ -83,7 +83,7 @@ static inline static u16 inline_fn(u16 *arg0)
     {
       return err;
     }
-    if (err = func_8007C6D0(pfs->unk_04, pfs->unk_08, 0, blockA))
+    if (err = __osContRamRead(pfs->unk_04, pfs->unk_08, 0, blockA))
     {
       return err;
     }
@@ -93,11 +93,11 @@ static inline static u16 inline_fn(u16 *arg0)
       blockA[idx] = (u8) (~blockA[idx]);
     }
 
-    if (err = func_8007D880(pfs->unk_04, pfs->unk_08, 0, blockA, 0))
+    if (err = __osContRamWrite(pfs->unk_04, pfs->unk_08, 0, blockA, 0))
     {
       return err;
     }
-    if (err = func_8007C6D0(pfs->unk_04, pfs->unk_08, 0, blockB))
+    if (err = __osContRamRead(pfs->unk_04, pfs->unk_08, 0, blockB))
     {
       return err;
     }
@@ -121,7 +121,7 @@ static inline static u16 inline_fn(u16 *arg0)
         {
           return err;
         }
-        if (err = func_8007C6D0(pfs->unk_04, pfs->unk_08, 0, blockA))
+        if (err = __osContRamRead(pfs->unk_04, pfs->unk_08, 0, blockA))
         {
           return err;
         }
@@ -185,13 +185,13 @@ static inline static u16 inline_fn(u16 *arg0)
   keys[3] = 6;
   for (idx = 0; idx < 4; idx++)
   {
-    if (err = func_8007D880(pfs->unk_04, pfs->unk_08, (u16) keys[idx], (u8 *) dst, 1))
+    if (err = __osContRamWrite(pfs->unk_04, pfs->unk_08, (u16) keys[idx], (u8 *) dst, 1))
     {
       return err;
     }
   }
 
-  if (err = func_8007C6D0(pfs->unk_04, pfs->unk_08, 1, blockA))
+  if (err = __osContRamRead(pfs->unk_04, pfs->unk_08, 1, blockA))
   {
     return err;
   }

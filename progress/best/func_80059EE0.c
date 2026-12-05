@@ -124,7 +124,7 @@ void func_80059EE0(s32 arg0_in, s32 arg1_in, s16 arg2, s16 arg3_in, s32 arg4, s3
     NEXT(temp_v1_16);
     (*(s32 *)((s8 *)temp_v1_16 + 0)) = 0xF5500000;
     {
-        s32 depth = (s32) ((u32)arg3 << 16) >> 16;
+        s32 depth = arg3;
         var_v1 = depth < 3 ? 0x07004000 : depth < 5 ? 0x07008000 : depth < 9 ? 0x0700C000 :
             depth < 0x11 ? 0x07010000 : depth < 0x21 ? 0x07014000 : depth < 0x41 ? 0x07018000 :
             depth < 0x81 ? 0x0701C000 : depth < 0x101 ? 0x07020000 : depth < 0x201 ? 0x07024000 :

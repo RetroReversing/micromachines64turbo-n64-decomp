@@ -26,7 +26,7 @@ extern u8 D_8024A220[];
 extern u8 D_8024A221[];
 extern u8 D_8024A222[];
 void func_80029B4C(f32 *, u8 *);
-f32 func_80029BB8(u8 *, f32 *);
+f32 vec3Dot(u8 *, f32 *);
 
 void func_80230C30_code_8022EED0(void) {
     f32 sp10[3];
@@ -67,7 +67,7 @@ void func_80230C30_code_8022EED0(void) {
             sp10[1] = D_80248161[idx_1];
             sp10[2] = D_80248162[idx_1];
             func_80029B4C(sp10, out);
-            t = func_80029BB8(out, sp20);
+            t = vec3Dot(out, sp20);
             if (t < zero) {
                 t = zero;
             }

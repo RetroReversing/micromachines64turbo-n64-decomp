@@ -28,13 +28,13 @@ void func_8022489C_code_80222D60(void *, s16, s16); /* matched callee */
 s32 func_8023EB80_code_8022EED0(void); /* matched callee */
 void func_80240FB8_code_8022EED0(void); /* matched callee */
 s16 func_80057108(u8);                              /* extern */
-void func_800572EC(void *, s32, s32, s32, s32, s32, s32);
+void func_800572EC(u8 *, s32, s32, s16, s16, s16, u8);
 s32 func_800E6A94();                                /* extern */
 M2C_UNK func_800E6C9C(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_8023E1F8_code_8022EED0();              /* extern */
 M2C_UNK func_8023E6F0_code_8022EED0(M2C_UNK);       /* extern */
 M2C_UNK func_8023ED14_code_8022EED0();              /* extern */
-M2C_UNK func_8023EF94_code_8022EED0(u8);            /* extern */
+void func_8023EF94_code_8022EED0(s32);            /* extern */
 s32 func_8023F3A8_code_8022EED0(M2C_UNK, M2C_UNK *); /* extern */
 s32 func_8023F690_code_8022EED0(M2C_UNK, M2C_UNK *); /* extern */
 M2C_UNK func_8023F988_code_8022EED0(s8, M2C_UNK *); /* extern */
@@ -124,22 +124,19 @@ skip_input:
         func_800572EC(&D_800BCFA9 + 3, 2, 0x1E, 0, -0x100, 0, 1);
         func_80031B14(9);
         temp_v0_2 = func_8023F3A8_code_8022EED0(1, &sp20);
-        var_v0 = 0x14;
         if (temp_v0_2 & 0xFF) {
             if (*((u8 *)&D_800BC807 + (M2C_FIELD(&D_800BCFA9, u8 *, 0) * 0x134)) == 5) {
                 M2C_FIELD(&D_800BCFA9, s32 *, -0x9C1) = 1;
                 M2C_FIELD(&D_800BCFA9, s8 *, 0xF6) = 0x1A;
             } else {
-                var_v0 = 0x15;
                 if (*((u8 *)&D_800BC807 + (M2C_FIELD(&D_800BCFA9, u8 *, 0) * 0x134)) == 4) {
                     M2C_FIELD(&D_800BCFA9, s8 *, 0xF6) = 0xD;
                 } else {
-                    goto block_13;
+                    M2C_FIELD(&D_800BD09F, s8 *, 0) = 0x15;
                 }
             }
         } else {
-block_13:
-            M2C_FIELD(&D_800BD09F, s8 *, 0) = var_v0;
+            M2C_FIELD(&D_800BD09F, s8 *, 0) = 0x14;
         }
         if (M2C_FIELD(&D_800BCFB5, u8 *, 0) == 0) {
             if (((M2C_FIELD(&D_800BCFB5, u8 *, 0xEA) == 0x14) | (M2C_FIELD(&D_800BCFB5, u8 *, 0xEA) == 0x1A)) != 0) {

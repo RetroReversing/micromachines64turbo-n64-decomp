@@ -26,7 +26,7 @@ extern s32 D_800CCBBC;
 extern s32 D_800CCBC0;
 extern void *D_800CCC24;
 
-void *func_80083C10(void) {
+void *pushStreamRecord(void) {
     s32 *__base_D_800CCBB4;
     s32 temp_a0;
     void *temp_s0;

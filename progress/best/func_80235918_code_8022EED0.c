@@ -55,17 +55,18 @@ void func_80235918_code_8022EED0(u8 id,s32 pos) {
   }
   p=SEQ(id);
   if(id==0x36) { ADD(0,13); ADD(255,0); break; }
-  copy4:
-  if(p->code==255) goto done;
-  { s8 a=((volatile s8 *)p)[0], b=((volatile s8 *)p)[1]; rows[n].code=a; rows[n].len=b; }
-  ++p; ++n;
-  goto copy4;
+  for (;;) {
+   if(p->code==255) goto done;
+   { s8 a=((volatile s8 *)p)[0], b=((volatile s8 *)p)[1]; rows[n].code=a; rows[n].len=b; }
+   ++p; ++n;
+  }
  case 5:
   p=SEQ(id); n=0;
-   copy5:
- if (p->code==255) goto done;
- { s8 a=((volatile s8 *)p)[0], b=((volatile s8 *)p)[1]; rows[n].code=a; rows[n].len=b; }
- ++p; ++n; goto copy5;
+  for (;;) {
+   if (p->code==255) goto done;
+   { SeqPair *dst=rows+n; s8 a=((volatile s8 *)p)[0], b=((volatile s8 *)p)[1]; dst->code=a; dst->len=b; }
+   ++p; ++n;
+  }
  done:
   rows[n].code=255; rows[n].len=0;
   break;
