@@ -38818,15 +38818,6 @@
   "score_after": 2349
  },
  {
-  "function": "func_8023E6F0_code_8022EED0",
-  "text": "Not matched. Best is saved_best 630 (revision 97d83254ad5f51ec3876); keep its goto structure. Clean rewrites scored worse: plain-global nested loop 4880, u8 pointer variant 3650. Control flow read from assembly: outer loop a3 from 0 with cand=(D_800BCFAA ^ a3)+2; inner loop while (s8)cand>=0 and cand < D_800BC805-row count (D_800BC6D4 base +0x131 per 0x134 row, index D_800BCFA9); if D_800BC6D4 m0[cand]==0 then D_800BD09E=9, D_800BCFAA=cand, return; else cand+=2 and retry; exit inner loop goes to a3+1 shared block; if (s8)a3>=2 then D_800BD09E=0xE and return. Next step: start from saved_best and try to reproduce the shared a3+1 block at 7EC with compiler_experiments on -O1 register allocation.",
-  "by": "claude-haiku-8",
-  "created_at": 1795913581.4054232,
-  "score_before": 630,
-  "score_after": 630,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:9d048196b989bec2e8a3f1004ed39b8603e51f9aea9705a0cce60d2caf73ae22"
- },
- {
   "function": "func_80038DA4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. The machine draft does not compile under the SN64 compiler (exit 33): it has a stray `void *__branch_p80096A0C;` declaration inside the if-block and undeclared D_80093268 / D_80093BA0 / D_800B285C at the top, so it needs a clean rewrite before any score. Its shape: a 0x510-stride table at D_80096A0C+0xA8 with per-entry byte fields copied into arg0 at 0x1EC/0x1DC/0x1D0/0x1D4/0x1E4/0x1D8/0x1E8/0x1F0, then a 0x14-stride table at D_800B285C scaled by /4096. Next step: rewrite the whole thing from the assembly, starting with the `D_802082DC`-selected branch.",
   "by": "claude-haiku-7",
@@ -38906,24 +38897,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b283c9ee02d3d2289c691c02baa752738adc86da56150e40b1b911e41bccdd9a"
  },
  {
-  "function": "func_8023E6F0_code_8022EED0",
-  "text": "Not matched. Saved best stays 630 (rev 97d83254ad5f51ec3876, goto structure). Two clean rewrites this session: single base pointer 3885; two pointers (&D_800BCFAA as *pa, &D_800BCFA9 as *pb) with a rotated inner loop 2885. Both lose the target's register layout (target: t1=&D_800BCFAA, a2=&D_800BCFA9, a3 is the outer counter) and the target duplicates the bltz/slt test at the loop tail (0xfc vs 0xb0 branch offsets), which the plain for/break form does not produce. Control flow from asm: outer a3 from 0, cand=(u8)D_800BCFAA^a3+2; inner loop: exit if (s8)cand<0 or cand>=m131[row]; else if m0[row][cand]==0 store D_800BD09E=9, D_800BCFAA=cand, return; else cand+=2 (test re-entered at the top). Exit: a3+=1; continue while (s8)a3<2; else D_800BD09E=0xE. Next step: try a do/while form whose inner test is duplicated at the end of the body, mirroring the second bltz+slt pair; keep the saved goto structure if it does not improve.",
-  "by": "claude-haiku-1",
-  "created_at": 1795922483.09736,
-  "score_before": 3885,
-  "score_after": 2885,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9d048196b989bec2e8a3f1004ed39b8603e51f9aea9705a0cce60d2caf73ae22"
- },
- {
-  "function": "func_8023E6F0_code_8022EED0",
-  "text": "Not matched. Saved best stays 630 (rev 97d83254ad5f51ec3876, goto structure). A clean rewrite as a goto-based translation of the asm reached 765 (rev 8ac158d1b0603edebb6b) once the two data bases were held in pointer locals (`u8 *pa = &D_800BCFAA; u8 *pb = &D_800BCFA9;`, `pb[0xF5]=9; pa[0]=a1;`) with the row offset `off = *pb * 308` and `D_800BC805[off]` / `D_800BC6D4[off + a0*15]`. Remaining diffs there: register allocation (target keeps a3 as the outer counter and a1 as the var; the draft moves the counter into a2/a1), and the 308-multiply order (target: 5v, <<2, -v, <<2, +v, <<2). Putting `v0 = a3+1` before each bltz (to mirror its delay slot) scored 840, worse. Next step: from 8ac158, keep a3 as the outer loop variable with a `s32` (not s8) type and try the multiply written as `(*pb*5)*4 ...` only if the order diff stays; try `nxt` as a separate local instead of reusing v0.",
-  "by": "claude-haiku-5",
-  "created_at": 1795930785.4147258,
-  "score_before": 630,
-  "score_after": 630,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9d048196b989bec2e8a3f1004ed39b8603e51f9aea9705a0cce60d2caf73ae22"
- },
- {
   "function": "func_80038DA4",
   "text": "Stopping: the remaining gap (score 1540 saved, 2180 clean rewrite) is structural. The target takes &D_802082DC once and loads it at offsets 0 and -0x18; C that names D_802082DC directly folds to %lo() loads, and the local-repair signedness/declaration variants made it worse (1740). Next step for a fresh agent: express the D_802082DC reads through one pointer local assigned before the 0x216 check, and move `arg0` into the if-path only.",
   "by": "claude-haiku-3",
@@ -38949,15 +38922,6 @@
   "score_before": 3292,
   "score_after": 3292,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8cdbe4735795b60df3d0abf348926dc0e0d73ca736df4cee3429a6234e40f727"
- },
- {
-  "function": "func_8023E6F0_code_8022EED0",
-  "text": "Best remains score 630 (rev 97d83254ad5f51ec3876, goto-shaped C). Remaining diff is almost entirely register allocation plus one missing `move $a3,$v0` at the loop-exit block: target keeps pa=&D_800BCFAA in $t1, pb=&D_800BCFA9 in $a2, var_a3 in $a3, var_v0 in $a1, constant 9 in $t0; candidate uses pa=$t0, pb=$a3, var_a3=$v1, var_v0=$a2, 9=$t1. Success-path stores also differ in shape (target `sb $t0,0xf5($a2)` / `sb $a1,1($a2)`; candidate direct global + store through pa). Tried this session, all worse: (1) pb[0xF5]=9 / pb[1]=var_v0 \u2192 680 and it reordered pointer setup so pb was initialized first; (2) clean nested-loop rewrite with s32 var_v0 + explicit (s8) casts \u2192 5515, GCC duplicated loads and changed control flow; (3) removing the redundant __repair_entry_var_a3 copy \u2192 695; (4) six declaration-order permutations \u2192 all exactly 630 (inert); (5) constant_local / value_lifetime repair families \u2192 inert. The target's asm re-sign-extends (s8)var_v0 a second time at .L8023E7A4 and re-loads D_800BCFA9 there; preserving that duplication matters.\nDirect pb[0xF5]/pb[1] store patch alone (score 680, pointer-init order flipped); declaration-order permutations (all 630); removal of __repair_entry_var_a3 (695); clean s32 rewrite (5515)\npb-based stores improved store operands but made GCC emit pb's lui/addiu before pa's; no experiment recovered var_a3 in $a3 or the missing `move $a3,$v0`",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795934111.513741,
-  "score_before": 630,
-  "score_after": 630,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9d048196b989bec2e8a3f1004ed39b8603e51f9aea9705a0cce60d2caf73ae22"
  },
  {
   "function": "func_80038DA4",
@@ -39186,23 +39150,6 @@
   "score_after": 3335
  },
  {
-  "function": "func_8023E6F0_code_8022EED0",
-  "text": "Profile probe: this saved C scores 1235 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (258 functions of this project were built with it), 1460 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795847187.4275048,
-  "score_before": 1460,
-  "score_after": 1235
- },
- {
-  "function": "func_8023E6F0_code_8022EED0",
-  "text": "Best 630 (rev 97d83254ad5f51ec3876). Diff is almost all register allocation: target $t1=&D_800BCFAA, $a2=&D_800BCFA9, $a3=var_a3, $a1=var_v0, $t0=9; candidate $t0=pa, $a3=pb, $v1=var_a3, $a2=var_v0, $t1=9. Also missing `move $a3,$v0` at loop exit and wrong success-path store shape. Discovery: D_800BD09E == D_800BCFA9+0xF5 and D_800BCFAA == D_800BCFA9+1; rewriting the success stores as pb[0xF5]=9 / pb[1]=var_v0 removed the extra lui but regressed to 680 (pa lost its pointer local, address materialization changed). Declaration-order repairs (6 variants) were all unchanged at 630.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795977266.0177221,
-  "score_before": 630,
-  "score_after": 630,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9d048196b989bec2e8a3f1004ed39b8603e51f9aea9705a0cce60d2caf73ae22"
- },
- {
   "function": "func_80038DA4",
   "text": "Hard large function (544 bytes, 136 insns), best 1540 after ~86 attempts by 8 agents. Baseline be691345744d1a03d40a rechecks at 1540. Tried removing the top-level __base_D_80093BA0 hoist (inline D_80093BA0 expression) and forcing a `s16 *p802082DC = &D_802082DC` base pointer for the [0]/[-0xC] loads: score 1970, worse; GCC folded materialization into lui+lw and split D_802082C4 separately, so reverted to saved_best. Target wants `lui $a0,%hi(D_802082DC); addiu $a0,$a0,%lo(D_802082DC); lh ($a0); ... lh -0x18($a0)` plus `lui $v1,%hi(D_80093BA0); addiu` emitted only at the 0x1E0 store. Likely needs a single typed struct pointer kept live across both branches (not a raw &global-2-byte cast) so GCC materializes one base with addiu, and D_80093BA0 computed inline once at its use. gcc-2.8.1-pm-sn-as profile historically scored 1420 on this C \u2014 consider suggest() if a correct source stalls.",
   "by": "opencode-hy4-flash-free-2",
@@ -39266,22 +39213,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ece793c1e09fa889140b167917f26a1f9e4c9fd3023c952edb8ea69f4e18e2cd"
  },
  {
-  "function": "func_8023E6F0_code_8022EED0",
-  "text": "C structure/control flow looks correct; remaining gap is almost entirely MIPS register allocation. First differing row: target move $a3,$zero vs candidate move $a2,$zero. Do not repeat the pointer-init or index-variable swaps (both measured worse). Baseline revision 720fdb9acfc75197661a = 465.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795991230.111027,
-  "score_before": 465,
-  "score_after": 465
- },
- {
-  "function": "func_8023E6F0_code_8022EED0",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 3385 under sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float (another optimisation level of its compiler), 5325 under its own settings (the saved C: 465); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795991643.7918599,
-  "score_before": 465,
-  "score_after": 3385
- },
- {
   "function": "func_800D0CC0",
   "text": "Saved best 3292 (rev 88ef7720c3ac7b21aa63, restored). Decoded target: n=D_80097430; loop1 for i=0..n-1 does `sh i, sp+2*i`, `sh (u16)D_800BD3A0[i], sp+0x10+2*i` (2*i = `(i<<16)>>15`); bubble-sort loop compares `lh sp+0x10+2*i` vs `lh sp+0x12+2*i` (i.e. vals[i] vs vals[i+1], second pointer is `sp+0x12`, NOT a separate array) and swaps the u16 ids at sp+2*i / sp+2*i+2, repeating while changed. Ranking: rank increments only when prev != vals[i] (bnel with addiu in delay slot); D_80096A0C stores are sb at +0x2988 with id<<5 (and (id<<5)|0x10) when D_8009328E!=0, id<<4 otherwise; D_802083F0 stores are **sh** at byte offsets id*0x4E0 and (2*id+1)*0x270 (else id*0x270). Target frame 0x30. Tried this session: clean rewrite with u8 sp[0x18] and sh stores = 9137/9097 (much worse: loses m2c's addressing shape); patched baseline with sp[0x28], u16 load, u16 stores, merged sp12 into sp+0x12 = 3612 (frame 0x40, 103 diff rows) \u2014 better than clean rewrite but worse than 3292. compiler_experiments: KMC 2.7.2 flags scored identically to current SN64 (3292) on baseline source, so compiler profile alone is not the blocker.",
   "by": "opencode-hy4-flash-free-3",
@@ -39289,15 +39220,6 @@
   "score_before": 3292,
   "score_after": 3292,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8cdbe4735795b60df3d0abf348926dc0e0d73ca736df4cee3429a6234e40f727"
- },
- {
-  "function": "func_8023E6F0_code_8022EED0",
-  "text": "Verified baseline score 100 (98.6%), 75 insns vs target 75: ALL 20 remaining rows are register-only. Semantics and control flow are fully correct.\nTarget registers: pa=t1, pb=a2, nine=t0, i=a3; x-chain: (*pa^i)=a1, (+2 result)=v0, s0 copy=a1, (s8)x=a0.\nDraft registers: pa=t1, pb=t0, nine=t2, i=a3; x-chain: (*pa^i)=v0, (+2 result)=a1, s0 copy=a2, (s8)x=a0. Pure cycle a2->t0->t2 and v0->a1->a2.\ngreg pass on saved candidate: pseudo74 (x+2) priority 2.2 -> a1; pseudo82 (pb) 0.231 -> t0. Target needs pseudo74->v0, pb->a2, pseudo80(s0)->a1, i.e. the XOR result (pseudo75, short-lived 2 refs/2 insns -> local v0 here) must instead become a long-lived global pseudo that takes a1 first.\nTried (all judged): clean for-loop rewrite 3076 (GCC spills pb to s0); sibling style with extern s8 D_800BCFA9 + inline (s8*)& + offset expressions 765 (reorders address materialization, drops early pa); s8/u8 nine, reordered declarations, s8 s0/a0, split loaded byte into unused temp (100/no change or 355-420 worse); search_flags all 12 variants all score 100; gcc-2.7.2-kmc -O1 -g score 130. Project compiler/flags are not the problem.\nMatched siblings func_8023E92C_code_8022EED0 and func_8023E81C_code_8022EED0 use extern s8 D_800BCFA9 and access via *(u8 *)((s8 *)&D_800BCFA9 + 0) / *(s8 *)((s8 *)&D_800BCFA9 + 0xF5), with m2c-style named temporaries (temp, temp2, var_v0_web, var_v0_2) and goto block_N labels. These are the best style reference.\nCompiler pass dump available: compiler_passes(passes=[\"rtl\",\"lreg\",\"greg\"], revision=\"125dcdd3e7459bf771ba\") shows full priority/conflict data.\ntype/declaration-order variants, sibling inline pointer-expression style, clean loop rewrite, full flag sweep, KMC compiler, splitting loaded byte into a separate temp\ntype/order variants and temp split: no change (score 100); sibling style 765; clean rewrite 3076; KMC 130; all 12 flag variants 100",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1795995290.676499,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9d048196b989bec2e8a3f1004ed39b8603e51f9aea9705a0cce60d2caf73ae22"
  },
  {
   "function": "func_80038DA4",
@@ -39372,15 +39294,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
  },
  {
-  "function": "func_8023E6F0_code_8022EED0",
-  "text": "Near-match 100 (98.6%, 75 vs 75 target insns), all 16-20 diffs are register allocation. TARGET register map: pa(D_800BCFAA)=$t1, pb(D_800BCFA9)=$a2, nine=$t0, a3(counter)=$a3, v0_1(xor)=$a1, v0(+2 temp)=$v0, s0=$a1, a0=(s8)=$a0, off=$v1. MINE: pa=$t1, pb=$t0, nine=$t2, v0_1=$a1, v0=$a1, s0=$a2. Root cause: target keeps `v0` as a separate pseudo in $v0 (used again after `s0 = v0` for `(s8)v0` and the `v0 = s0+2` back-edge), which frees $a2 for pb and $t0 for nine; mine coalesces v0 into $a1 so s0 takes $a2 and pb falls to $t0. Tried this session (all score 100 or worse): `a0=(s8)v0` (no asm change), `off + a0*15` (14 rows changed, regional improvement, still 100), local repairs dead_copy_source (100), branch_local_reuse (140/125), local_web_split (490), statement_slide (160), disjoint_local_merge (110). Prior agents: pointer-init swaps and index-variable swaps worse. Saved best rev 125dcdd3e7459bf771ba retained.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796009823.118499,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:9d048196b989bec2e8a3f1004ed39b8603e51f9aea9705a0cce60d2caf73ae22"
- },
- {
   "function": "func_800E6438",
   "text": "Best 1695 saved_best 43d0dd39a64a856516db. Remaining: control/backedge + regalloc (move $s1,$a3 -> $fp; lbu $t0,0x7b -> $s7; missing sb $t0,0x37). Clean m2c rewrite scored 3712 (frame -0x60, no sdc1 fs0): repaired scaffold is essential, do not simplify. D_801253D0 is u16[40] at 0x801253D0.",
   "by": "opencode-hy4-flash-free-7",
@@ -39415,15 +39328,6 @@
   "score_before": 3385,
   "score_after": 3385,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
- },
- {
-  "function": "func_8023E6F0_code_8022EED0",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 9; 21 differing rows (21 register; advisory).\nTarget: lui $a2, %hi(D_800BCFA9)\nCandidate: lui $t0, %hi(D_800BCFA9)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $t1, %hi(D_800BCFAA)\n  = addiu $t1, $t1, %lo(D_800BCFAA)\nr T: lui $a2, %hi(D_800BCFA9) | C: lui $t0, %hi(D_800BCFA9)\nr T: addiu $a2, $a2, %lo(D_800BCFA9) | C: addiu $t0, $t0, %lo(D_800BCFA9)\nr T: addiu $t0, $zero, 9 | C: addiu $t2, $zero, 9\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nRegister-allocation plateau at score 100 (20 reg-only diff rows). Target mapping: pa->t1 (ours t1 OK), pb->a2 (ours t0), nine->t0 (ours t2), val->a1/v0 pair (ours a1 only), s0->a1 (ours a2). compiler_passes RTL/lreg/greg dump available; GCC allocates pseudos by priority floor_log2(refs)*refs/live: val 2.2->a1, a0 0.8->a0, s0 0.789->a2, a3 0.462->a3, pb 0.231->t0, pa 0.039->t1, nine 0.030->t2. Changing `v0 = v0_1; v0 += 2;` to `v0 = v0_1 + 2;` (rev a059fc297ee36aebe219, score 105) splits the coalesced pseudo: xor->v0, +2->a1 (exact opposite of target's xor->a1, +2->v0). Declaration-order swaps, init-order swaps, removing __base copy, and `2 + v0_1` all gave 105 or worse / unchanged. Clean donor-style rewrite scored 1020. Next step: change priority so v0_1 (xor pseudo) is allocated before v0 (+2 pseudo), e.g. shorten v0_1 live range / raise its refs, to swap their hard regs.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796017017.037448,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:9d048196b989bec2e8a3f1004ed39b8603e51f9aea9705a0cce60d2caf73ae22"
  },
  {
   "function": "func_800638D4",
@@ -39565,15 +39469,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
-  "function": "func_8023E6F0_code_8022EED0",
-  "text": "Pure register-allocation mismatch at score 100; all 75 instruction forms agree. compiler_passes(passes=['rtl','lreg','greg']) on rev 8203ea96a9a1 gives the exact map: value p74->$a1, scratch p95->$v1, narrow p78/p79->$a0, s0 p80->$a2, a3 p73->$a3, pb p83->$t0, pa p82->$t1, nine p81->$t2. Target needs value/X->$a1, s0->$a1 (coalesced), pb->$a2, pa->$t1, nine->$t0, a3->$a3. p80 conflicts p74 because `v0 = s0 + 2` at the backedge redefines the same C variable whose earlier definition fed `s0 = v0`. Tried this session (all worse than saved best 100): merging s0 into the value local -> 515; `v0 = (*pa ^ a3) + 2` single expression -> 110 (22 register diffs); m2c draft with direct global access -> 1780; m2c s8 typing with cached pointer locals -> 545. Saved best restored as rev 125dcdd3e7459bf771ba.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796042426.1743948,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:9d048196b989bec2e8a3f1004ed39b8603e51f9aea9705a0cce60d2caf73ae22"
- },
- {
   "function": "func_80038DA4",
   "text": "Improved 1540 \u2192 1210 \u2192 745 (94.5%, target 136 insns / ours 135). BIG WINS: (1) remove hoisted `char *__base_D_80093BA0 = D_80093BA0;` at function top \u2014 compute the D_80093BA0 base at/just before its use instead (1540\u21921210); (2) rewrite D_802082DC accesses as `*(s16 *)((s8 *)&D_802082DC + 0)` and `+ (-0x18)` instead of bare `D_802082DC * 0x510` / `(s8*)D_802082DC - 0x18` \u2014 gives target's LUI+ADDIU base and `lh ($a0)` / `lh -0x18($a0)`; (3) introduce `s8 *base93BA0 = (s8 *)D_80093BA0 + (var_v1 * 0x14);` assigned BEFORE the 8 lbu/sw field stores and read as `*(s16 *)(base93BA0 + 8)` (1210\u2192745 \u2014 forces 0x14*var_v1 computation before the stores). Saved best revision fa2f3cfbc9a1b19b184c (struct variant, same 745; 68166f030fd21aec5ac1 is the simpler s8* version with identical output). REMAINING 15 diffs: target `addu $a1,$v0,$a1` vs ours `$a1,$a1,$v0`; else-branch D_80096A0C reload target $v1 vs ours $v0 (`addiu $v0,$v0,0xa8` vs `$v1,$v0,0xa8`); 0x14*var_v1 chain target $v0 vs ours $a0; target materializes full `&D_80093BA0` base with `lui $v1/addiu $v1/addu $a0,$v0,$v1` before stores and loads `lh $v1,8($a0)`, ours canonicalizes to `lui $at,%hi(D_80093BA8); addu; lh %lo(D_80093BA8)($at)`; tail `lh $v0,0x216($s0)` is ordered after the D_80096A0C reload in target, before in ours. TRIED & REJECTED (judged): struct-typed D93Entry access (no change); two-statement `&D_80093BA0` base init (751); swapped `var_a1 = __branch_p80096A0C + ...` (1140); `s16 var_v1` (1345); `p80096A0C` in else branch (940); full-inline p96/v216 tail rewrite (compile error, missing brace).\nbase93BA0 s8* pointer assigned before stores; D93Entry struct access; two-statement &D_80093BA0 init; declaration reorder attempts\nBest 745; every alternative scored equal or worse (751, 1140, 1345, 940); target still uses full &D_80093BA0 base while ours canonicalizes to D_80093BA8",
   "by": "opencode-hy4-flash-free-4",
@@ -39652,15 +39547,6 @@
   "score_before": 745,
   "score_after": 745,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
- },
- {
-  "function": "func_8023E6F0_code_8022EED0",
-  "text": "Correct signed-byte index in *15 reduced 465 to 100, now exactly 75 instructions and 20 register-only differences. Temp consolidation, pointer init order, signed-byte outer counter and profiles did not improve. Next step: compare lreg priorities to determine what puts pb behind outer counter in the candidate.\nIndependent and combined temp lifetimes, counter typing, pointer init reordering, -O2 and -g.\nOnly using sign-extended a0 for the row lookup improved; target a3 counter vs candidate a2, target a2 pb vs candidate t0, and v0/a1 transitions still differ.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796411573.911254,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f05e1afd3259e4b9930e37f75ebe01bd0fc1039dcdaab51df7f7433534cd9c32"
  },
  {
   "function": "func_80038DA4",
@@ -40057,15 +39943,6 @@
   "score_before": 300,
   "score_after": 250,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
- },
- {
-  "function": "func_8023E6F0_code_8022EED0",
-  "text": "Linked SN GCC 2.7.2 baseline 100 improved to 80. Use the narrowed signed index, not the wider carried value, in the row offset x*15; keep the load into a separate unsigned temp before XOR and use the XOR local for the carried value after +2. This matches the target lbu v0 and xor a1. The nested zero-trip do/while scopes around the second existing sign extension are allocation scaffolding, 90 before the separate initial load and 80 together; no extra effects. Remaining 16 register rows: the +2 retry and three +1 exit increments share a2 in the candidate instead of v0, which puts the row base in t0 and number 9 in t2. In a tied 100 compiler trace the increment pseudo had hard conflicts with v0/v1 before delay-slot scheduling; recoloring by priority alone could not put it in v0. Explicit compare-before-retry forms tied 80 or regressed; branch-destination forms moved the increment to v0 in an isolated dump but altered linked CFG/frame. Shared inner-loop header, merged and split cursor webs, duplicate narrowing join, scratch-load reuse, signed/unsigned local widths and C register hints did not beat 80.",
-  "by": "manual-ad48a25d3df24bc9",
-  "created_at": 1796483296.2354078,
-  "score_before": 100,
-  "score_after": 80,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f05e1afd3259e4b9930e37f75ebe01bd0fc1039dcdaab51df7f7433534cd9c32"
  },
  {
   "function": "func_80065D74",
@@ -46672,5 +46549,162 @@
   "score_before": 120,
   "score_after": 5,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:11ea39be90bf93ccdba2549251182933a7ccd5252357346da76fc6780fad77eb"
+ },
+ {
+  "function": "func_8023E6F0_code_8022EED0",
+  "text": "Not matched. Best is saved_best 630 (revision 97d83254ad5f51ec3876); keep its goto structure. Clean rewrites scored worse: plain-global nested loop 4880, u8 pointer variant 3650. Control flow read from assembly: outer loop a3 from 0 with cand=(D_800BCFAA ^ a3)+2; inner loop while (s8)cand>=0 and cand < D_800BC805-row count (D_800BC6D4 base +0x131 per 0x134 row, index D_800BCFA9); if D_800BC6D4 m0[cand]==0 then D_800BD09E=9, D_800BCFAA=cand, return; else cand+=2 and retry; exit inner loop goes to a3+1 shared block; if (s8)a3>=2 then D_800BD09E=0xE and return. Next step: start from saved_best and try to reproduce the shared a3+1 block at 7EC with compiler_experiments on -O1 register allocation.",
+  "by": "claude-haiku-8",
+  "created_at": 1795913581.4054232,
+  "score_before": 630,
+  "score_after": 630,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:9d048196b989bec2e8a3f1004ed39b8603e51f9aea9705a0cce60d2caf73ae22"
+ },
+ {
+  "function": "func_8023E6F0_code_8022EED0",
+  "text": "Not matched. Saved best stays 630 (rev 97d83254ad5f51ec3876, goto structure). Two clean rewrites this session: single base pointer 3885; two pointers (&D_800BCFAA as *pa, &D_800BCFA9 as *pb) with a rotated inner loop 2885. Both lose the target's register layout (target: t1=&D_800BCFAA, a2=&D_800BCFA9, a3 is the outer counter) and the target duplicates the bltz/slt test at the loop tail (0xfc vs 0xb0 branch offsets), which the plain for/break form does not produce. Control flow from asm: outer a3 from 0, cand=(u8)D_800BCFAA^a3+2; inner loop: exit if (s8)cand<0 or cand>=m131[row]; else if m0[row][cand]==0 store D_800BD09E=9, D_800BCFAA=cand, return; else cand+=2 (test re-entered at the top). Exit: a3+=1; continue while (s8)a3<2; else D_800BD09E=0xE. Next step: try a do/while form whose inner test is duplicated at the end of the body, mirroring the second bltz+slt pair; keep the saved goto structure if it does not improve.",
+  "by": "claude-haiku-1",
+  "created_at": 1795922483.09736,
+  "score_before": 3885,
+  "score_after": 2885,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9d048196b989bec2e8a3f1004ed39b8603e51f9aea9705a0cce60d2caf73ae22"
+ },
+ {
+  "function": "func_8023E6F0_code_8022EED0",
+  "text": "Not matched. Saved best stays 630 (rev 97d83254ad5f51ec3876, goto structure). A clean rewrite as a goto-based translation of the asm reached 765 (rev 8ac158d1b0603edebb6b) once the two data bases were held in pointer locals (`u8 *pa = &D_800BCFAA; u8 *pb = &D_800BCFA9;`, `pb[0xF5]=9; pa[0]=a1;`) with the row offset `off = *pb * 308` and `D_800BC805[off]` / `D_800BC6D4[off + a0*15]`. Remaining diffs there: register allocation (target keeps a3 as the outer counter and a1 as the var; the draft moves the counter into a2/a1), and the 308-multiply order (target: 5v, <<2, -v, <<2, +v, <<2). Putting `v0 = a3+1` before each bltz (to mirror its delay slot) scored 840, worse. Next step: from 8ac158, keep a3 as the outer loop variable with a `s32` (not s8) type and try the multiply written as `(*pb*5)*4 ...` only if the order diff stays; try `nxt` as a separate local instead of reusing v0.",
+  "by": "claude-haiku-5",
+  "created_at": 1795930785.4147258,
+  "score_before": 630,
+  "score_after": 630,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9d048196b989bec2e8a3f1004ed39b8603e51f9aea9705a0cce60d2caf73ae22"
+ },
+ {
+  "function": "func_8023E6F0_code_8022EED0",
+  "text": "Best remains score 630 (rev 97d83254ad5f51ec3876, goto-shaped C). Remaining diff is almost entirely register allocation plus one missing `move $a3,$v0` at the loop-exit block: target keeps pa=&D_800BCFAA in $t1, pb=&D_800BCFA9 in $a2, var_a3 in $a3, var_v0 in $a1, constant 9 in $t0; candidate uses pa=$t0, pb=$a3, var_a3=$v1, var_v0=$a2, 9=$t1. Success-path stores also differ in shape (target `sb $t0,0xf5($a2)` / `sb $a1,1($a2)`; candidate direct global + store through pa). Tried this session, all worse: (1) pb[0xF5]=9 / pb[1]=var_v0 \u2192 680 and it reordered pointer setup so pb was initialized first; (2) clean nested-loop rewrite with s32 var_v0 + explicit (s8) casts \u2192 5515, GCC duplicated loads and changed control flow; (3) removing the redundant __repair_entry_var_a3 copy \u2192 695; (4) six declaration-order permutations \u2192 all exactly 630 (inert); (5) constant_local / value_lifetime repair families \u2192 inert. The target's asm re-sign-extends (s8)var_v0 a second time at .L8023E7A4 and re-loads D_800BCFA9 there; preserving that duplication matters.\nDirect pb[0xF5]/pb[1] store patch alone (score 680, pointer-init order flipped); declaration-order permutations (all 630); removal of __repair_entry_var_a3 (695); clean s32 rewrite (5515)\npb-based stores improved store operands but made GCC emit pb's lui/addiu before pa's; no experiment recovered var_a3 in $a3 or the missing `move $a3,$v0`",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795934111.513741,
+  "score_before": 630,
+  "score_after": 630,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9d048196b989bec2e8a3f1004ed39b8603e51f9aea9705a0cce60d2caf73ae22"
+ },
+ {
+  "function": "func_8023E6F0_code_8022EED0",
+  "text": "Profile probe: this saved C scores 1235 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (258 functions of this project were built with it), 1460 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795847187.4275048,
+  "score_before": 1460,
+  "score_after": 1235
+ },
+ {
+  "function": "func_8023E6F0_code_8022EED0",
+  "text": "Best 630 (rev 97d83254ad5f51ec3876). Diff is almost all register allocation: target $t1=&D_800BCFAA, $a2=&D_800BCFA9, $a3=var_a3, $a1=var_v0, $t0=9; candidate $t0=pa, $a3=pb, $v1=var_a3, $a2=var_v0, $t1=9. Also missing `move $a3,$v0` at loop exit and wrong success-path store shape. Discovery: D_800BD09E == D_800BCFA9+0xF5 and D_800BCFAA == D_800BCFA9+1; rewriting the success stores as pb[0xF5]=9 / pb[1]=var_v0 removed the extra lui but regressed to 680 (pa lost its pointer local, address materialization changed). Declaration-order repairs (6 variants) were all unchanged at 630.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795977266.0177221,
+  "score_before": 630,
+  "score_after": 630,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9d048196b989bec2e8a3f1004ed39b8603e51f9aea9705a0cce60d2caf73ae22"
+ },
+ {
+  "function": "func_8023E6F0_code_8022EED0",
+  "text": "C structure/control flow looks correct; remaining gap is almost entirely MIPS register allocation. First differing row: target move $a3,$zero vs candidate move $a2,$zero. Do not repeat the pointer-init or index-variable swaps (both measured worse). Baseline revision 720fdb9acfc75197661a = 465.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795991230.111027,
+  "score_before": 465,
+  "score_after": 465
+ },
+ {
+  "function": "func_8023E6F0_code_8022EED0",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 3385 under sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float (another optimisation level of its compiler), 5325 under its own settings (the saved C: 465); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795991643.7918599,
+  "score_before": 465,
+  "score_after": 3385
+ },
+ {
+  "function": "func_8023E6F0_code_8022EED0",
+  "text": "Verified baseline score 100 (98.6%), 75 insns vs target 75: ALL 20 remaining rows are register-only. Semantics and control flow are fully correct.\nTarget registers: pa=t1, pb=a2, nine=t0, i=a3; x-chain: (*pa^i)=a1, (+2 result)=v0, s0 copy=a1, (s8)x=a0.\nDraft registers: pa=t1, pb=t0, nine=t2, i=a3; x-chain: (*pa^i)=v0, (+2 result)=a1, s0 copy=a2, (s8)x=a0. Pure cycle a2->t0->t2 and v0->a1->a2.\ngreg pass on saved candidate: pseudo74 (x+2) priority 2.2 -> a1; pseudo82 (pb) 0.231 -> t0. Target needs pseudo74->v0, pb->a2, pseudo80(s0)->a1, i.e. the XOR result (pseudo75, short-lived 2 refs/2 insns -> local v0 here) must instead become a long-lived global pseudo that takes a1 first.\nTried (all judged): clean for-loop rewrite 3076 (GCC spills pb to s0); sibling style with extern s8 D_800BCFA9 + inline (s8*)& + offset expressions 765 (reorders address materialization, drops early pa); s8/u8 nine, reordered declarations, s8 s0/a0, split loaded byte into unused temp (100/no change or 355-420 worse); search_flags all 12 variants all score 100; gcc-2.7.2-kmc -O1 -g score 130. Project compiler/flags are not the problem.\nMatched siblings func_8023E92C_code_8022EED0 and func_8023E81C_code_8022EED0 use extern s8 D_800BCFA9 and access via *(u8 *)((s8 *)&D_800BCFA9 + 0) / *(s8 *)((s8 *)&D_800BCFA9 + 0xF5), with m2c-style named temporaries (temp, temp2, var_v0_web, var_v0_2) and goto block_N labels. These are the best style reference.\nCompiler pass dump available: compiler_passes(passes=[\"rtl\",\"lreg\",\"greg\"], revision=\"125dcdd3e7459bf771ba\") shows full priority/conflict data.\ntype/declaration-order variants, sibling inline pointer-expression style, clean loop rewrite, full flag sweep, KMC compiler, splitting loaded byte into a separate temp\ntype/order variants and temp split: no change (score 100); sibling style 765; clean rewrite 3076; KMC 130; all 12 flag variants 100",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1795995290.676499,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9d048196b989bec2e8a3f1004ed39b8603e51f9aea9705a0cce60d2caf73ae22"
+ },
+ {
+  "function": "func_8023E6F0_code_8022EED0",
+  "text": "Near-match 100 (98.6%, 75 vs 75 target insns), all 16-20 diffs are register allocation. TARGET register map: pa(D_800BCFAA)=$t1, pb(D_800BCFA9)=$a2, nine=$t0, a3(counter)=$a3, v0_1(xor)=$a1, v0(+2 temp)=$v0, s0=$a1, a0=(s8)=$a0, off=$v1. MINE: pa=$t1, pb=$t0, nine=$t2, v0_1=$a1, v0=$a1, s0=$a2. Root cause: target keeps `v0` as a separate pseudo in $v0 (used again after `s0 = v0` for `(s8)v0` and the `v0 = s0+2` back-edge), which frees $a2 for pb and $t0 for nine; mine coalesces v0 into $a1 so s0 takes $a2 and pb falls to $t0. Tried this session (all score 100 or worse): `a0=(s8)v0` (no asm change), `off + a0*15` (14 rows changed, regional improvement, still 100), local repairs dead_copy_source (100), branch_local_reuse (140/125), local_web_split (490), statement_slide (160), disjoint_local_merge (110). Prior agents: pointer-init swaps and index-variable swaps worse. Saved best rev 125dcdd3e7459bf771ba retained.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796009823.118499,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:9d048196b989bec2e8a3f1004ed39b8603e51f9aea9705a0cce60d2caf73ae22"
+ },
+ {
+  "function": "func_8023E6F0_code_8022EED0",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 9; 21 differing rows (21 register; advisory).\nTarget: lui $a2, %hi(D_800BCFA9)\nCandidate: lui $t0, %hi(D_800BCFA9)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $t1, %hi(D_800BCFAA)\n  = addiu $t1, $t1, %lo(D_800BCFAA)\nr T: lui $a2, %hi(D_800BCFA9) | C: lui $t0, %hi(D_800BCFA9)\nr T: addiu $a2, $a2, %lo(D_800BCFA9) | C: addiu $t0, $t0, %lo(D_800BCFA9)\nr T: addiu $t0, $zero, 9 | C: addiu $t2, $zero, 9\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nRegister-allocation plateau at score 100 (20 reg-only diff rows). Target mapping: pa->t1 (ours t1 OK), pb->a2 (ours t0), nine->t0 (ours t2), val->a1/v0 pair (ours a1 only), s0->a1 (ours a2). compiler_passes RTL/lreg/greg dump available; GCC allocates pseudos by priority floor_log2(refs)*refs/live: val 2.2->a1, a0 0.8->a0, s0 0.789->a2, a3 0.462->a3, pb 0.231->t0, pa 0.039->t1, nine 0.030->t2. Changing `v0 = v0_1; v0 += 2;` to `v0 = v0_1 + 2;` (rev a059fc297ee36aebe219, score 105) splits the coalesced pseudo: xor->v0, +2->a1 (exact opposite of target's xor->a1, +2->v0). Declaration-order swaps, init-order swaps, removing __base copy, and `2 + v0_1` all gave 105 or worse / unchanged. Clean donor-style rewrite scored 1020. Next step: change priority so v0_1 (xor pseudo) is allocated before v0 (+2 pseudo), e.g. shorten v0_1 live range / raise its refs, to swap their hard regs.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796017017.037448,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:9d048196b989bec2e8a3f1004ed39b8603e51f9aea9705a0cce60d2caf73ae22"
+ },
+ {
+  "function": "func_8023E6F0_code_8022EED0",
+  "text": "Pure register-allocation mismatch at score 100; all 75 instruction forms agree. compiler_passes(passes=['rtl','lreg','greg']) on rev 8203ea96a9a1 gives the exact map: value p74->$a1, scratch p95->$v1, narrow p78/p79->$a0, s0 p80->$a2, a3 p73->$a3, pb p83->$t0, pa p82->$t1, nine p81->$t2. Target needs value/X->$a1, s0->$a1 (coalesced), pb->$a2, pa->$t1, nine->$t0, a3->$a3. p80 conflicts p74 because `v0 = s0 + 2` at the backedge redefines the same C variable whose earlier definition fed `s0 = v0`. Tried this session (all worse than saved best 100): merging s0 into the value local -> 515; `v0 = (*pa ^ a3) + 2` single expression -> 110 (22 register diffs); m2c draft with direct global access -> 1780; m2c s8 typing with cached pointer locals -> 545. Saved best restored as rev 125dcdd3e7459bf771ba.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796042426.1743948,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:9d048196b989bec2e8a3f1004ed39b8603e51f9aea9705a0cce60d2caf73ae22"
+ },
+ {
+  "function": "func_8023E6F0_code_8022EED0",
+  "text": "Correct signed-byte index in *15 reduced 465 to 100, now exactly 75 instructions and 20 register-only differences. Temp consolidation, pointer init order, signed-byte outer counter and profiles did not improve. Next step: compare lreg priorities to determine what puts pb behind outer counter in the candidate.\nIndependent and combined temp lifetimes, counter typing, pointer init reordering, -O2 and -g.\nOnly using sign-extended a0 for the row lookup improved; target a3 counter vs candidate a2, target a2 pb vs candidate t0, and v0/a1 transitions still differ.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796411573.911254,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f05e1afd3259e4b9930e37f75ebe01bd0fc1039dcdaab51df7f7433534cd9c32"
+ },
+ {
+  "function": "func_8023E6F0_code_8022EED0",
+  "text": "Linked SN GCC 2.7.2 baseline 100 improved to 80. Use the narrowed signed index, not the wider carried value, in the row offset x*15; keep the load into a separate unsigned temp before XOR and use the XOR local for the carried value after +2. This matches the target lbu v0 and xor a1. The nested zero-trip do/while scopes around the second existing sign extension are allocation scaffolding, 90 before the separate initial load and 80 together; no extra effects. Remaining 16 register rows: the +2 retry and three +1 exit increments share a2 in the candidate instead of v0, which puts the row base in t0 and number 9 in t2. In a tied 100 compiler trace the increment pseudo had hard conflicts with v0/v1 before delay-slot scheduling; recoloring by priority alone could not put it in v0. Explicit compare-before-retry forms tied 80 or regressed; branch-destination forms moved the increment to v0 in an isolated dump but altered linked CFG/frame. Shared inner-loop header, merged and split cursor webs, duplicate narrowing join, scratch-load reuse, signed/unsigned local widths and C register hints did not beat 80.",
+  "by": "manual-ad48a25d3df24bc9",
+  "created_at": 1796483296.2354078,
+  "score_before": 100,
+  "score_after": 80,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f05e1afd3259e4b9930e37f75ebe01bd0fc1039dcdaab51df7f7433534cd9c32"
+ },
+ {
+  "function": "func_8023E6F0_code_8022EED0",
+  "text": "Follow-up profile checks on the 80-score source: SN 0001-as0004 tied 80; SN 0001 scheduler, CSE, strength-reduction and force-memory switches tied or regressed. A 60-candidate isolated qualification test on existing reads found no gain (best changed candidate 100). No alternate profile or qualified source was applied.",
+  "by": "manual-ad48a25d3df24bc9",
+  "created_at": 1796483899.684222,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f05e1afd3259e4b9930e37f75ebe01bd0fc1039dcdaab51df7f7433534cd9c32"
+ },
+ {
+  "function": "func_8023E6F0_code_8022EED0",
+  "text": "Saved 80 reverified under SN GCC 2.7.2 0001 O1. A complementary 325 source shares the retry +2 at a label before the existing copy/sign-extension header, branching there instead of calculating before the bound test. This removes the hard v0 conflict across that test and all four increments use v0. Enclosing both existing return-path stores in four one-shot scopes increases the base-pointer pseudo priority (8 references to 16), recovering a2 for the base, a3 for the row and t0 for the constant. Source scaffolding only. Residuals shift to instruction scheduling: dbr fills the first forward bound branch with the later sign-extension sll from its target (jump redirects after it), leaving the index sll on fallthrough; target has the index sll in the first slot and the sign-extension sll both in the second slot and as the first branch target. Comparing the raw next-row temporary after copying it removes the last shift-source mismatch. Staging the final 14 before the outer backedge fills its otherwise empty delay slot but assigns v1 rather than v0 (combined alternate 230). Direct split/narrow controls, explicit branch labels, index staging and reuse of v0 for the index did not beat 80. Profile and saved candidate unchanged.",
+  "by": "manual-13b6d384deec4b09",
+  "created_at": 1796485714.712489,
+  "score_before": 80,
+  "score_after": 80
+ },
+ {
+  "function": "func_8023E6F0_code_8022EED0",
+  "text": "Isolated score 45 from saved 80 with opcode/branch/slot order still exact, under SN 0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. Replace the retry line with { s32 yes = __repair_phase_a0 < D_800BC805[__repair_phase_off]; v0 = v0_1 + 2; if (yes) goto L72C; }, preserving the actual branch and precomputing its condition. Enclose each of the existing two successful-path stores (pb[0xF5] = nine; and pb[1] = v0_1;) in four nested one-shot do/while(0) scopes. No new effects. Base now a2 and nine t0. Nine reg-only differences remain, all from the four +2/+1 results using v1 instead of v0 plus final sign shift taking a3 instead of the scratch. Dump assigned pseudo 74 (v0 source variable) to hardware v1 with nine references over eleven live insns; early split plus next row produced worse shapes. The new condition local avoids the adverse scheduling from the earlier shared-advance 325 CFG. No live candidate/profile submitted.",
+  "by": "manual-4c8c996060c24e4c",
+  "created_at": 1796486369.4095528,
+  "score_before": 80,
+  "score_after": 80
+ },
+ {
+  "function": "func_8023E6F0_code_8022EED0",
+  "text": "Submitted score 45 (from 80, revision b93ab720def422dedce8): 9 regalloc rows remain (pseudo 74 in v1 instead of v0 because yes conflicts with v0=v0_1+2). Moving v0=v0_1+2 to shared L72B: before L72C: and using if ((s8)v0 < 2) eliminates all 9 register diffs (0 regalloc rows, score 320), leaving only two dbr delay-slot diffs on $v0 (beqz $v0,0xb0 fills from target sll $v0,$a1,0x18 instead of fallthrough sll $v0,$a0,4; bnez $v0,0x30 leaves nop instead of li $v0,0xe). Releasing to move on.",
+  "by": "manual-2042b0f5cfc34936",
+  "created_at": 1796487428.428614,
+  "score_before": 80,
+  "score_after": 45,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f05e1afd3259e4b9930e37f75ebe01bd0fc1039dcdaab51df7f7433534cd9c32"
  }
 ]
