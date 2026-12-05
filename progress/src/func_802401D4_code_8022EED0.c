@@ -96,11 +96,12 @@ void func_802401D4_code_8022EED0(s8 arg0)
     while (0);
   }
   while (var_s2 & 0xFF);
-  func_80059360((u8 *)((u8 *)&D_800BCFA9 + (*(u8 *)((s8 *)D_800BCF66 + 0x43)) * 0x134 + (2 * (2 * arg0)) - 0x7E5), (&D_800BCFA9) + 0xF0);
+  { u8 *p = &D_800BCFA9; s32 product = *p * 0x134; u8 *offset = p - 0x7E5; func_80059360(offset + product + arg0 * 4, (&D_800BCFA9) + 0xF0);
   func_800E52A0(0, temp_s5, w & 0xFFFF, &D_8025A7F0);
   sprintf((&D_800BCFA9) + 0xE, &D_8022E978, (s32 *) 3, *((u8 *) (((char *) temp_s5) + 0xA)), temp_s5 + 1);
-  if (func_8023037C_code_8022EED0((&D_800BCFA9) + 0xD6, ((&D_800BCFA9) + 0xE) + 0xE2, (unsigned int) (*(u8 *)((s8 *)D_800BCF66 + 0x43)), &D_8025A7F0, (w + 0x7F) & 0xF80, (&D_800BCFA9) + 0xE, &D_80247BC4) & 0xFF)
+  if (func_8023037C_code_8022EED0((&D_800BCFA9) + 0xD6, ((&D_800BCFA9) + 0xE) + 0xE2, (unsigned int) *p, &D_8025A7F0, (w + 0x7F) & 0xF80, (&D_800BCFA9) + 0xE, &D_80247BC4) & 0xFF)
   {
     { char *__repair_store_address = (char *)D_80096A0C; __repair_store_address += (arg0 * 0x510); *(s8 *)(__repair_store_address + 0xB3) = 1; }
+  }
   }
 }
