@@ -27,10 +27,11 @@ typedef struct {
     f32 unkC;
     u8 pad10[0x4];
     f32 unk14;
-    s32 unk18;
-    u8 pad1C[0x8];
-    s32 unk24;
-    u8 pad28[0x4];
+    f32 unk18;
+    f32 unk1C;
+    f32 unk20;
+    f32 unk24;
+    f32 unk28;
     f32 unk2C;
 } Record_D_80247E4C;
 extern Record_D_80247E4C D_80247E4C;
@@ -54,6 +55,7 @@ void func_8022EF54_code_8022EED0(void)
   void *temp_v0;
   void *temp_v1;
   f32 temp_fs3;
+  s32 mode;
   temp_v0 = func_8002CC90();
   if ((*(const u16 *)((char *)temp_v0 + 6)) & 0x20)
   {
@@ -66,10 +68,10 @@ void func_8022EF54_code_8022EED0(void)
       *((s32 *) (((char *) (&D_80247E48)) + 0)) = 1;
     }
   }
-  if ((*((s32 *) (((char *) (&D_80247E48)) + 0))) != 0)
+  mode = *((s32 *)((char *)&D_80247E48 + 0));
+  if (mode != 0)
   {
-    sp10[1] = 1;
-    if ((*((s32 *) (((char *) (&D_80247E48)) + 0))) == sp10[1])
+    if (mode == 1)
     {
       temp_v1 = func_80236DD4_code_8022EED0();
       if ((*(const u16 *)((char *)temp_v0 + 2)) & 4)
@@ -148,8 +150,11 @@ void func_8022EF54_code_8022EED0(void)
 
         D_80247E4C.unk0 = (D_80247E4C.unk0 + D_8022E1FC);
     }
-    *((f32 *) (((char *) (&D_80247E4C.unk18)) + 0)) = (f32) ((({ func_80076950((f32) ((((f64) (*((f32 *) (((char *) (&D_80247E4C.unk18)) + (-0xC))))) * (temp_fs1 = D_8022E200)) / (temp_fs0_3 = D_8022E208))); }) * (*((f32 *) (((char *) (&D_80247E4C.unk18)) + (-0x18))))) + (*((f32 *) (((char *) (&D_80247E4C.unk18)) + 0xC))));
-    *((f32 *) (((char *) (&D_80247E4C.unk18)) + 4)) = (f32) ((func_80076950((f32) ((((f64) (*((f32 *) (((char *) (&D_80247E4C.unk18)) + (-0x4))))) * temp_fs1) / temp_fs0_3)) * (*((f32 *) (((char *) (&D_80247E4C.unk18)) + (-0x18))))) + (*((f32 *) (((char *) (&D_80247E4C.unk18)) + 0x10))));
-    *((f32 *) (((char *) (&D_80247E4C.unk18)) + 8)) = (f32) ((func_80075A30((f32) ((((f64) (*((f32 *) (((char *) (&D_80247E4C.unk18)) + (-0xC))))) * temp_fs1) / temp_fs0_3)) * (*((f32 *) (((char *) (&D_80247E4C.unk18)) + (-0x18))))) + (*((f32 *) (((char *) (&D_80247E4C.unk18)) + 0x14))));
+    do {
+      var_a0 = (f32 *)((char *)&D_80247E4C + 0x18);
+    } while (0);
+    (*(f32 *)((char *)var_a0 + (0))) = (f32) ((({ func_80076950((f32) ((((f64) (*(f32 *)((char *)var_a0 + (-12)))) * (temp_fs1 = D_8022E200)) / (temp_fs0_3 = D_8022E208))); }) * (*(f32 *)((char *)var_a0 + (-24)))) + ((*(f32 *)((char *)var_a0 + (12)))));
+    (*(f32 *)((char *)var_a0 + (4))) = (f32) ((func_80076950((f32) ((((f64) (*(f32 *)((char *)var_a0 + (-4)))) * temp_fs1) / temp_fs0_3)) * (*(f32 *)((char *)var_a0 + (-24)))) + ((*(f32 *)((char *)var_a0 + (16)))));
+    (*(f32 *)((char *)var_a0 + (8))) = (f32) ((func_80075A30((f32) ((((f64) (*(f32 *)((char *)var_a0 + (-12)))) * temp_fs1) / temp_fs0_3)) * (*(f32 *)((char *)var_a0 + (-24)))) + ((*(f32 *)((char *)var_a0 + (20)))));
   }
 }
