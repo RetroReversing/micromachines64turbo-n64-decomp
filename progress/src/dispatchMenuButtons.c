@@ -4,7 +4,7 @@ s32 raiseMenuConfirmFlag();
 s32 getPadHeldButtons();
 s32 getPadPressedBits();
 s32 startMenuTransition(s32, s32);
-s32 func_8023F75C_code_8022EED0();
+s32 cancelMenuSlotSelection();
 s32 commitMenuSlotSelection();
 s32 advanceMenuStateMachine();
 s32 handleSlotMenuState();
@@ -53,7 +53,7 @@ dispatchMenuButtons(void)
     if (buttons & 2)
     {
         playSfx(6);
-        func_8023F75C_code_8022EED0();
+        cancelMenuSlotSelection();
         return;
     }
     if (buttons & 1)

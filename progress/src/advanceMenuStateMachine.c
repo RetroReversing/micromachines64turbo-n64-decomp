@@ -2,7 +2,7 @@ s32 startMenuAnim();
 s32 startMenuTransition(s32, s32);
 s32 playSfx(s32);
 void commitMenuSlotSelection(void);
-void func_8023F75C_code_8022EED0(void);
+void cancelMenuSlotSelection(void);
 void addHighScoreEntry(s8);
 typedef struct { u8 p; u8 pad[0x133]; } BC807Ent;
 extern BC807Ent slotEntryCount[];
@@ -73,7 +73,7 @@ void advanceMenuStateMachine(void)
   }
   break;
  case 11: commitMenuSlotSelection(); return;
- case 12: func_8023F75C_code_8022EED0(); return;
+ case 12: cancelMenuSlotSelection(); return;
  case 10: {
   u8 *currentState = &menuStates[1]; currentState[0] = 0x12;
   startMenuAnim(currentState - 0xF1, 3, 0xF, 0, 0, 0x80, 1);
