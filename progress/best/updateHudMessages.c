@@ -1,6 +1,6 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 lcgRandomMod();
-s32 func_800D2EFC();
+s32 playHudSfxAtObjectPosition();
 s32 setRacerSlotData();
 s32 func_800E78E8();
 s32 setPlayerSlotData();
@@ -79,7 +79,7 @@ void updateHudMessages(void) {
     {
       setPlayerSlotData(playerRacerSlot, D_E0B4118, 0);
       playerNodeType = lcgRandomMod(0x41) + 0xF;
-      func_800D2EFC(playerNode);
+      playHudSfxAtObjectPosition(playerNode);
     }
     updateHudAnimation(playerRacerSlot);
     playerNodeType = (u16) playerNodeType - 1;

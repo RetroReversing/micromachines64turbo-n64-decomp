@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK updateObjectPoseState(void *);                      /* extern */
 extern void *gObjectListHead;
 
-void func_800D4BA0(void) {
+void updateAllObjectPoses(void) {
     void *var_s0;
 
     var_s0 = gObjectListHead;

@@ -28,7 +28,7 @@ s32 func_80060FEC();
 s32 func_8006134C();
 s32 func_80065018();
 s32 func_80067540();
-s32 func_800D4BA0();
+s32 updateAllObjectPoses();
 s32 func_800DAF6C();
 s32 updateEnvVectors();
 s32 queueMarkedSlotsForSort();
@@ -64,7 +64,7 @@ void drawSceneFrame(void) {
     updateEnvVectors();
     appendLightSetupCommands();
     updateRacerLabels(origin.rotMatrix);
-    func_800D4BA0();
+    updateAllObjectPoses();
     func_800E26A8();
     func_8012DFA0(origin.rotMatrix);
     queueMarkedSlotsForSort();

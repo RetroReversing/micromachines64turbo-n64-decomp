@@ -14,13 +14,14 @@ typedef s32 M2C_UNK32;
 
 s32 playSfxAtPosition(s32, s32, s32, s32 *); /* extern */
 
-void func_800D2EFC(const void *arg0) {
-    s32 sp10[3];
+/* Plays sound effect 0x35 at the three s16 position values stored at offsets 8, 0xA and 0xC of the object. */
+void playHudSfxAtObjectPosition(const void *object) {
+    s32 position[3];
     s16 *temp;
 
-    temp = (const s16 *)((s8 *)arg0 + 8);
-    sp10[0] = (s32) (*temp);
-    sp10[1] = (s32) (*(const s16 *)((s8 *)arg0 + 0xA));
-    sp10[2] = (s32) (*(const s16 *)((s8 *)arg0 + 0xC));
-    do { playSfxAtPosition(0x35, 0, 0x80, sp10); } while (0);
+    temp = (const s16 *)((s8 *)object + 8);
+    position[0] = (s32) (*temp);
+    position[1] = (s32) (*(const s16 *)((s8 *)object + 0xA));
+    position[2] = (s32) (*(const s16 *)((s8 *)object + 0xC));
+    do { playSfxAtPosition(0x35, 0, 0x80, position); } while (0);
 }
