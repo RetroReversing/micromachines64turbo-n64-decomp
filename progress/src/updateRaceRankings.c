@@ -7,7 +7,7 @@ extern char D_802083F0[];
 #define get(p, off) (*((s16 *) ((p) + (off))))
 #define odd(p) ((get((p), 0) * 2) + 1)
 #define ptr(v) ((char *)(v))
-void func_800D0CC0(void)
+void updateRaceRankings(void)
 {
   u16 ids[8];
   s16 keys[8];

@@ -1,6 +1,6 @@
 s32 func_800668D0(s32, s32);
 s32 func_800CEA20(void);
-s32 func_800D0CC0();
+s32 updateRaceRankings();
 extern s8 D_80093285;
 extern s32 D_800FFC70;
 void func_800D0C38(void *arg0)
@@ -19,7 +19,7 @@ void func_800D0C38(void *arg0)
   {
     func_800CEA20();
     D_80093285 = 1;
-    func_800D0CC0();
+    updateRaceRankings();
     func_800668D0(0, 0);
   }
 }

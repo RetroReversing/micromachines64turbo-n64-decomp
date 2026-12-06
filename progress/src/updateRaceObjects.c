@@ -30,7 +30,7 @@ s32 func_80040D04();
 s32 func_8004100C();
 s32 updateCarTrackCollision();
 s32 func_80054228();
-s32 func_80054B5C();
+s32 updateEffectEmitter();
 s32 func_80054F68();
 s32 func_80055130();
 s32 func_800553BC();
@@ -105,7 +105,7 @@ extern u32 D_801E5280[][8];
                     func_8006EB18(raceObject);
                     break;
                 case 5:
-                    func_80054B5C(raceObject);
+                    updateEffectEmitter(raceObject);
                     break;
                 case 6:
                     func_80055130(raceObject);
