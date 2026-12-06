@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 s32 lcgRandomMod(s32);                         /* extern */
 s32 spawnEffect(void *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 void *allocObjectNode();                              /* extern */
-extern s32 effectSpawnLimit;
+extern s32 effectFreeCount;
 extern s32 D_8010FAF8;
 
-/* Spawns a burst of 4 to 7 debris objects at pos, each with a random velocity and a fixed lifetime, while effectSpawnLimit is positive. */ /* Spawns a burst of 4 to 7 debris objects at pos (16.8 fixed point), each with random velocity and a fixed lifetime, while effectSpawnLimit is positive. */ void spawnDebrisBurst(void *pos) {
+/* Spawns a burst of 4 to 7 debris objects at pos, each with a random velocity and a fixed lifetime, while effectFreeCount is positive. */ /* Spawns a burst of 4 to 7 debris objects at pos (16.8 fixed point), each with random velocity and a fixed lifetime, while effectFreeCount is positive. */ void spawnDebrisBurst(void *pos) {
     s32 burstCount;
     s32 burstIndex;
     void *debris;
@@ -30,7 +30,7 @@ extern s32 D_8010FAF8;
     burstIndex = 0;
     if (burstIndex < burstCount) {
         do {
-            if (effectSpawnLimit > 0) {
+            if (effectFreeCount > 0) {
                 debris = allocObjectNode();
                 if (debris != NULL) {
                     (*(s32 *)((s8 *)debris + 0)) = (s32) ((*(s32 *)((s8 *)pos + 0)) << 8);

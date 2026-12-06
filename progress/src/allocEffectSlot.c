@@ -1,22 +1,22 @@
-extern s32 effectSpawnLimit;
-extern u16 effectSearchStart;
+extern s32 effectFreeCount;
+extern u16 effectFirstFreeIndex;
 extern char effectPool[];
 typedef struct { s16 status; u8 pad[28]; } Slot30;
 extern Slot30 effectSlotStatus[];
 
-/* Claims the next free effect slot from effectPool, searching from effectSearchStart, and returns its address, or NULL when effectSpawnLimit is used up. */ void *allocEffectSlot(void) {
+/* Claims the next free effect slot from effectPool, searching from effectFirstFreeIndex, and returns its address, or NULL when effectFreeCount is used up. */ void *allocEffectSlot(void) {
     s16 slot;
     s16 nextSlot;
 
-    if (effectSpawnLimit <= 0) {
+    if (effectFreeCount <= 0) {
         return NULL;
     }
-    effectSpawnLimit -= 1;
-    slot = effectSearchStart;
+    effectFreeCount -= 1;
+    slot = effectFirstFreeIndex;
     nextSlot = slot + 1;
     while (nextSlot < 0x96) {
         if (effectSlotStatus[nextSlot].status == -1) {
-            effectSearchStart = nextSlot;
+            effectFirstFreeIndex = nextSlot;
             nextSlot = 0x96;
         }
         nextSlot += 1;

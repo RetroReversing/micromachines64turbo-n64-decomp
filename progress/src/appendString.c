@@ -1,27 +1,27 @@
-/* Appends the NUL-terminated string src to the end of dst, copying the terminator too. */ void appendString(u8 *dst, u8 *src) {
-    u8 *dstCursor;
-    u8 *srcCursor;
+void appendString(u8 *arg0, u8 *arg1) {
+    u8 *a0;
+    u8 *a1;
     s32 v0;
     s32 v1;
 
-    dstCursor = dst;
-    srcCursor = src;
+    a0 = arg0;
+    a1 = arg1;
     v1 = 0;
-    if (*dstCursor == 0) {
+    if (*a0 == 0) {
         goto block_7;
     }
 loop_1:
-    dstCursor += 1;
-    if (*dstCursor != 0) {
+    a0 += 1;
+    if (*a0 != 0) {
         goto loop_1;
     }
     v0 = v1 & 0xFF;
     goto block_8;
 block_3:
-    *dstCursor = *srcCursor;
-    if (*srcCursor != 0) {
-        dstCursor += 1;
-        srcCursor += 1;
+    *a0 = *a1;
+    if (*a1 != 0) {
+        a0 += 1;
+        a1 += 1;
         goto block_7;
     }
     v1 = 1;

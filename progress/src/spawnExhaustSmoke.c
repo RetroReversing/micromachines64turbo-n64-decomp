@@ -16,13 +16,13 @@ s32 fixedSin12(s16);                             /* extern */
 s32 fixedCos12(s16);                             /* extern */
 s32 spawnEffect(s32, s16 *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
 void *allocObjectNode();                              /* extern */
-extern s32 effectSpawnLimit;
+extern s32 effectFreeCount;
 
 /* Spawns a smoke effect from an object's exhaust, drifting out along its heading, if an effect slot is free. */ s32 spawnExhaustSmoke(s32 effectId, void *obj) {
     s16 velocity[3];
     void *effect;
 
-    if (effectSpawnLimit > 0) {
+    if (effectFreeCount > 0) {
         effect = allocObjectNode();
         if (effect != NULL) {
             M2C_FIELD(effect, s16 *, 0x46) = 0x19;

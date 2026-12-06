@@ -1,10 +1,10 @@
 s32 lcgRandomMod();
 s32 spawnEffect();
 void *allocObjectNode();
-extern s32 effectSpawnLimit;
+extern s32 effectFreeCount;
 extern s16 effectVelocity[];
 
-/* Spawns one effect object at origin, offset by a random jitter, copying three values from the emitter, while effectSpawnLimit allows it. */ /* Spawns one effect object at origin, offset by a random jitter, using the emitter's colour and lifetime values, while effectSpawnLimit allows it. */ void spawnJitteredEffect(void *origin, void *emitter) {
+/* Spawns one effect object at origin, offset by a random jitter, copying three values from the emitter, while effectFreeCount allows it. */ /* Spawns one effect object at origin, offset by a random jitter, using the emitter's colour and lifetime values, while effectFreeCount allows it. */ void spawnJitteredEffect(void *origin, void *emitter) {
     void *node;
     s32 jitterX;
     s32 jitterY;
@@ -17,7 +17,7 @@ extern s16 effectVelocity[];
     effectVelocity[0] = 0;
     effectVelocity[1] = 0x400;
     effectVelocity[2] = 0;
-    if (effectSpawnLimit > 0) {
+    if (effectFreeCount > 0) {
         node = allocObjectNode();
         if (node != NULL) {
             *(s32 *)((s8 *)node + 0) = *(s32 *)((s8 *)origin + 0) << 8;

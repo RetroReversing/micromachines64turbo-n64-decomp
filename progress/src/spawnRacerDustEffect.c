@@ -2,7 +2,7 @@ s32 fixedSin12(s32);
 s32 fixedCos12(s32);
 s32 spawnEffect(void *, void *, s16, s16, s32, s32, s32, s32, s32, s32, s32);
 void *allocObjectNode(void);
-extern s32 effectSpawnLimit;
+extern s32 effectFreeCount;
 extern s16 dustEffectVector[];
 extern s16 dustEffectHeading;
 
@@ -25,7 +25,7 @@ extern s16 dustEffectHeading;
     } else if (speedDivisor >= 0x11) {
         speedDivisor = 0x10;
     }
-    if (effectSpawnLimit > 0) {
+    if (effectFreeCount > 0) {
         effect = allocObjectNode();
         if (effect != NULL) {
             angle = heading;

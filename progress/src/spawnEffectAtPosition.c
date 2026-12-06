@@ -6,7 +6,7 @@ typedef s32 M2C_UNK;
 
 s32 spawnEffect(void *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32);
 void *allocObjectNode();
-extern s32 effectSpawnLimit;
+extern s32 effectFreeCount;
 extern M2C_UNK D_8010FB28;
 
 /* Spawns an effect object at a source position (scaled to 8.8 fixed point), if the effect limit allows one, and initialises its lifetime, speed and draw fields. */ void *spawnEffectAtPosition(void *sourcePos) {
@@ -15,7 +15,7 @@ extern M2C_UNK D_8010FB28;
     M2C_FIELD(&D_8010FB28, s16 *, 0) = 0;
     M2C_FIELD(&D_8010FB28, s16 *, 2) = 0;
     M2C_FIELD(&D_8010FB28, s16 *, 4) = 0;
-    if (effectSpawnLimit > 0) {
+    if (effectFreeCount > 0) {
         effect = allocObjectNode();
         if (effect != NULL) {
             M2C_FIELD(effect, s32 *, 0) = (s32) (M2C_FIELD(sourcePos, s32 *, 0) << 8);
