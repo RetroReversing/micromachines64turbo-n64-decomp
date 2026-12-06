@@ -1,7 +1,7 @@
 s32 setRacerTrackProbes(s32 *, s16, s16, s16, s32);
 s32 func_800E4640(s32 *, s32, s32, s32);
 s32 func_800E4950(s32, s32);
-s32 func_800E4B6C(s32 *);
+s32 stepCameraSway(s32 *);
 s32 func_802345E8_code_8022EED0(f32 *);
 void *getFlyCameraTarget(void);
 s32 func_80236DE4_code_8022EED0();
@@ -132,7 +132,7 @@ inline static s8 *inline_fn()
             }
         }
         if ((*((u8 *) (((char *) camera) + 0x66))) != 0) {
-            func_800E4B6C(camera);
+            stepCameraSway(camera);
         } else {
             *((Block4_s32 *) (((char *) camera) + 0x18)) = *((Block4_s32 *) (&cameraOffset[0]));
         }

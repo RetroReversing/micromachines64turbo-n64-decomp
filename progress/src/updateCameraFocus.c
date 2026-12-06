@@ -14,7 +14,7 @@ extern char D_80208308[];
 void *findCameraFocusRacer(void);
 void func_800E4640(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void updateRacerTrackProbes(void *arg0, u16 arg1);
-void func_800E4B6C(void *arg0, s32 arg1, s32 arg2);
+void stepCameraSway(void *arg0, s32 arg1, s32 arg2);
 void func_8003F7CC(void *arg0);
 
 /* Updates the camera focus: with no focus racer selected it frames the centre
@@ -44,7 +44,7 @@ s32 __repair_phase_sel;
     maxX = -0xF4240;
     maxZ = -0xF4240;
     if (*(u8 *)((s8 *)camera + 0x66) != 0) {
-        func_800E4B6C(camera, -0xF4240, -0xF4240);
+        stepCameraSway(camera, -0xF4240, -0xF4240);
         goto ret_f7cc;
     }
     if (currentRacerIndex == -1) {
