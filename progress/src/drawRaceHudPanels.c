@@ -59,7 +59,7 @@ typedef struct
   unsigned int w0;
   unsigned int w1;
 } M2CCommandPair;
-void func_80065018(void)
+/* Draws the in-race HUD overlay: stopwatch and lap counter, countdown digits, racer position badges in race mode, and the banner and fade elements. */ void drawRaceHudPanels(void)
 {
   s32 temp_s0;
   s32 temp_v1_18;
