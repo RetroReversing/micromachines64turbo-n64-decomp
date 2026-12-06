@@ -8,7 +8,7 @@ s32 updateRaceEndMenuFrame(void);
 extern u8 raceEndPanelRight;
 extern u8 D_800BBBA9;
 extern s32 raceEndChoice;
-s32 updateRaceEndMenu(void) {
+/* Race end menu state machine: waits for the panel to slide in, lets A/Start pick an option, slides out, and returns 1 when the menu is finished. */ s32 updateRaceEndMenu(void) {
     s32 changedBits;
     s32 heldBits;
     s32 pressedBits;
