@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK releaseUsedSlot(s32);                         /* extern */
 extern s32 usedSlotHead;
 
-void releaseAllUsedSlots(void) {
+/* Releases every slot on the used-slot list until the list is empty. */ void releaseAllUsedSlots(void) {
     if (usedSlotHead != -1) {
         do {
             releaseUsedSlot(usedSlotHead);
