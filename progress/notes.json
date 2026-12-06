@@ -6489,15 +6489,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:38163587a103c90943c305cb59b1b49d2b57c5d3603a807876f607cc1353ab61"
  },
  {
-  "function": "checkPlayerRaceResult",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 16; 13 differing rows (1 opcode, 1 branch target, 8 reordered, 1 inserted, 2 deleted; advisory).\nTarget: beqz $v0, 0x7c\nCandidate: beqz $v0, 0x5c\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addu $v1, $a2, $v0\n  = lbu $v0, 0x2989($v1)\ni T: beqz $v0, 0x7c | C: beqz $v0, 0x5c\n  = addiu $a0, $a0, 1\n  = slt $v0, $a0, $a1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest verified score 200 at revision 6632f418f516aaa06d44 (only 1 extra instruction remains: a `blez $a1, 0x5c` loop pre-test). Everything else is byte-identical.\n\nWinning source shape: m2c draft with `var_v0 = var_a0 * 0x10` (inline offset), a plain `for (var_a0 = 0; var_a0 < var_a1; var_a0++)` loop with `break`, `do { var_a2 = D_80096A0C; } while (0);` wrapper (forces the second D_80093274 load into a1), a `switch` on byte 0x70, and crucially the default case written as `if (temp_s0 == (func_800E89D0(...) - 1)) { return *arg0 == 0; } return *arg0 < 2;` (equality form). NO `volatile scratch` local is needed; frame is naturally 0x28.\n\nTried and worse: do-while with break (1848, emits bnel), m2c goto loop (758), for(;;) with two breaks (1848), goto block_13 shared label (1000), m2c goto loop + volatile u64 scratch (750), if/else-if dispatch instead of switch (780 with old loop). All loop rewrites that remove the pre-test change register allocation or break-block placement.\n\nNext step: find a loop form with no pre-test that keeps the for-loop's register allocation and break-block placement \u2014 e.g. try `__builtin_expect(var_a1 > 0, 1)` in the enclosing condition, or a do-while whose bottom condition uses a separate already-positive variable, then check the single `blez` row with last_diff.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795911993.111497,
-  "score_before": 1236,
-  "score_after": 200,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:0b5f0e622264e5b5b464869825b88340a44b44635b52314ad7753dd843db8053"
- },
- {
   "function": "spawnTrackMarkerNode",
   "text": "Big win: `typedef struct { u32 f[2]; } __attribute__((packed)) Copy8; *(Copy8*)sp30 = *(Copy8*)&D_800CD894;` turns lw/sw into lwl/lwr+swl/swr (1685->310). D_800CD89C uses a normal 4-word Copy16 aggregate copy. Remaining diff is only register allocation in the first 40 instructions: target uses a1 for both global addresses, a0 for D_800CD89C's 3rd word (which clobbers a0 and forces `andi v0,s1`), v0/v1 for the table index and halfword loads; candidate uses a2 for addresses, a1 for the 3rd word, a0 for table pointer. Backed proposal #4294967426 with the packed-attribute detail.\nPacked Copy8 struct (1685->310); u8[] declaration no effect; base temp/explicit idx/block-scoped tbl all stayed 310; local repairs statement_slide 1358, s32 decls 330; reordered copies 1090\nAll 83 instructions now match; 24 rows remain pure register allocation: global addresses in a2 instead of a1, tbl pointer in a0 instead of v0, index computed from a0 in sll order instead of from s1.",
   "by": "opencode-hy4-flash-free-3",
@@ -11901,15 +11892,6 @@
   "score_after": 510
  },
  {
-  "function": "checkPlayerRaceResult",
-  "text": "Not closer: clean rewrite stalls at 560-605 vs saved best 200. Frame matches (0x28 with unused `s32 pad[2]`). Remaining diff is the entry load of D_80093274: target loads it twice (blez test, then lui/lw into $a1 as the loop bound), GCC reuses the test value, and the volatile form adds an addiu of the address. Next step: keep the saved best 200 as base, and test the pad[2] frame on it, since it might recover the frame without the rewrite's structure.",
-  "by": "claude-haiku-3",
-  "created_at": 1795920942.2913952,
-  "score_before": 613,
-  "score_after": 560,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0b5f0e622264e5b5b464869825b88340a44b44635b52314ad7753dd843db8053"
- },
- {
   "function": "func_80047780",
   "text": "Still best = saved C (score 10); only diff is the missing `move $t0,$a1` before `blez $a1`. This session's extra trials were all worse: `n = (u16)arg1` after `arg1 &= 0xFFFF` gives `andi $t0,$a1,0xffff` (200); `u16 arg1` param gives beqz (305); other orderings 105-420. Next step: find a source where the andi result lives in a1 for blez while a separate copy goes to t0 for the loop bound, e.g. the loop bound computed from a different expression than the test.",
   "by": "claude-haiku-4",
@@ -12500,15 +12482,6 @@
   "created_at": 1795921888.2779222,
   "score_before": 900,
   "score_after": 900
- },
- {
-  "function": "checkPlayerRaceResult",
-  "text": "Compiled the saved-best source with the M2C macros expanded to plain casts: 608 (f44c6438901ead18ac78), worse than the saved 200 (6632f418f516aaa06d44). Diff: target frame is 0x28 with ra/s1/s0 saved; mine is 0x20 with the same saves, and the target reloads D_80093274 into $a1 (lui/lw) for the loop bound where mine copies $v0. The stack difference is the first mismatch. Next step: keep the saved 200 as base, add a `s32 pad[2]` local (per the earlier note) to reach the 0x28 frame, then make the loop bound a fresh read of D_80093274.",
-  "by": "claude-haiku-1",
-  "created_at": 1795921920.1684191,
-  "score_before": 560,
-  "score_after": 560,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0b5f0e622264e5b5b464869825b88340a44b44635b52314ad7753dd843db8053"
  },
  {
   "function": "getRacerPlace",
@@ -13213,15 +13186,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b41e43cc1077379ca535d92d08ccdadb5d98fdbae062f33850dc1a219f8de64"
- },
- {
-  "function": "checkPlayerRaceResult",
-  "text": "Releasing early: this claim's rewrites (608, then 600 with pad[2]) stay 400 points behind the saved best 200, and the remaining gap is a single loop-bound load that the saved best's structure handles differently. Further compiles of rewrites cannot close it. Saved best 200 stands. Next step: start from saved_best (200), add `s32 pad[2]` for the 0x28 frame, and test a loop bound that is reloaded from D_80093274 after the blez test (target: `lui $a1,%hi(D_80093274); lw $a1,%lo(D_80093274)($a1)`).",
-  "by": "claude-haiku-2",
-  "created_at": 1795923026.093514,
-  "score_before": 560,
-  "score_after": 560,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0b5f0e622264e5b5b464869825b88340a44b44635b52314ad7753dd843db8053"
  },
  {
   "function": "stringsEqualUpTo",
@@ -14682,15 +14646,6 @@
   "score_before": 480,
   "score_after": 480,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6422f505b716e670fd548b436cd24edf7fd4e1d750a2113820ee5cd2229cf314"
- },
- {
-  "function": "checkPlayerRaceResult",
-  "text": "Saved best 200 (rev 6632f418) matches everything except an extra loop-entry `blez $a1` + `nop` (its `for (var_a0=0; var_a0<var_a1; var_a0++)` emits an entry test; target's loop is tested only at the bottom). Best of my attempts: rev 5de9f3a3a53d81c8ee21, score 750. It keeps saved best's switch/calls, replaces the loop with a goto form using an inline `var_a2 + var_a0*0x10` offset (so `sll $v0,$a0,4` matches), and adds `s32 pad[2]; if (pad == (s32*)0) return 0;` which supplies the target's 8 unused frame bytes (frame 0x28, saves at 0x20/0x1c/0x18) with no emitted code. Plain unused pad[2] does nothing; the impossible address test is what forces allocation. Remaining 13 diff rows in rev 5de9f3 are all block placement: target puts the `*arg0 = byte[0x2988]-1` found block AFTER the switch dispatch (beqz jumps forward to 0x7c, block ends with `j` back to switch start) while rev 5de9f3 puts it right after the loop (beqz to 0x5c plus a `j` to the switch); this also flips case-2's `beq` to `bne`. Failed: label `found:` after the whole switch (1040 \u2014 found block landed at 0xfc), `for(;;)`/`do...while` (1308 \u2014 GCC rotated the loop and re-added an entry test), verbatim m2c draft with one argument (2683).\ngoto-found label after the switch; do-while and for(;;) loop forms; verbatim m2c draft\nscores 1040, 1308, 2683 versus 750 for the goto loop with an inline offset and pad[2]",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795931430.7604742,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0b5f0e622264e5b5b464869825b88340a44b44635b52314ad7753dd843db8053"
  },
  {
   "function": "updateStartGridPosition",
@@ -55400,5 +55355,50 @@
   "created_at": 1795839884.365449,
   "score_before": 746,
   "score_after": 536
+ },
+ {
+  "function": "checkPlayerRaceResult",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 16; 13 differing rows (1 opcode, 1 branch target, 8 reordered, 1 inserted, 2 deleted; advisory).\nTarget: beqz $v0, 0x7c\nCandidate: beqz $v0, 0x5c\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addu $v1, $a2, $v0\n  = lbu $v0, 0x2989($v1)\ni T: beqz $v0, 0x7c | C: beqz $v0, 0x5c\n  = addiu $a0, $a0, 1\n  = slt $v0, $a0, $a1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest verified score 200 at revision 6632f418f516aaa06d44 (only 1 extra instruction remains: a `blez $a1, 0x5c` loop pre-test). Everything else is byte-identical.\n\nWinning source shape: m2c draft with `var_v0 = var_a0 * 0x10` (inline offset), a plain `for (var_a0 = 0; var_a0 < var_a1; var_a0++)` loop with `break`, `do { var_a2 = D_80096A0C; } while (0);` wrapper (forces the second D_80093274 load into a1), a `switch` on byte 0x70, and crucially the default case written as `if (temp_s0 == (func_800E89D0(...) - 1)) { return *arg0 == 0; } return *arg0 < 2;` (equality form). NO `volatile scratch` local is needed; frame is naturally 0x28.\n\nTried and worse: do-while with break (1848, emits bnel), m2c goto loop (758), for(;;) with two breaks (1848), goto block_13 shared label (1000), m2c goto loop + volatile u64 scratch (750), if/else-if dispatch instead of switch (780 with old loop). All loop rewrites that remove the pre-test change register allocation or break-block placement.\n\nNext step: find a loop form with no pre-test that keeps the for-loop's register allocation and break-block placement \u2014 e.g. try `__builtin_expect(var_a1 > 0, 1)` in the enclosing condition, or a do-while whose bottom condition uses a separate already-positive variable, then check the single `blez` row with last_diff.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795911993.111497,
+  "score_before": 1236,
+  "score_after": 200,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:0b5f0e622264e5b5b464869825b88340a44b44635b52314ad7753dd843db8053"
+ },
+ {
+  "function": "checkPlayerRaceResult",
+  "text": "Not closer: clean rewrite stalls at 560-605 vs saved best 200. Frame matches (0x28 with unused `s32 pad[2]`). Remaining diff is the entry load of D_80093274: target loads it twice (blez test, then lui/lw into $a1 as the loop bound), GCC reuses the test value, and the volatile form adds an addiu of the address. Next step: keep the saved best 200 as base, and test the pad[2] frame on it, since it might recover the frame without the rewrite's structure.",
+  "by": "claude-haiku-3",
+  "created_at": 1795920942.2913952,
+  "score_before": 613,
+  "score_after": 560,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0b5f0e622264e5b5b464869825b88340a44b44635b52314ad7753dd843db8053"
+ },
+ {
+  "function": "checkPlayerRaceResult",
+  "text": "Compiled the saved-best source with the M2C macros expanded to plain casts: 608 (f44c6438901ead18ac78), worse than the saved 200 (6632f418f516aaa06d44). Diff: target frame is 0x28 with ra/s1/s0 saved; mine is 0x20 with the same saves, and the target reloads D_80093274 into $a1 (lui/lw) for the loop bound where mine copies $v0. The stack difference is the first mismatch. Next step: keep the saved 200 as base, add a `s32 pad[2]` local (per the earlier note) to reach the 0x28 frame, then make the loop bound a fresh read of D_80093274.",
+  "by": "claude-haiku-1",
+  "created_at": 1795921920.1684191,
+  "score_before": 560,
+  "score_after": 560,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0b5f0e622264e5b5b464869825b88340a44b44635b52314ad7753dd843db8053"
+ },
+ {
+  "function": "checkPlayerRaceResult",
+  "text": "Releasing early: this claim's rewrites (608, then 600 with pad[2]) stay 400 points behind the saved best 200, and the remaining gap is a single loop-bound load that the saved best's structure handles differently. Further compiles of rewrites cannot close it. Saved best 200 stands. Next step: start from saved_best (200), add `s32 pad[2]` for the 0x28 frame, and test a loop bound that is reloaded from D_80093274 after the blez test (target: `lui $a1,%hi(D_80093274); lw $a1,%lo(D_80093274)($a1)`).",
+  "by": "claude-haiku-2",
+  "created_at": 1795923026.093514,
+  "score_before": 560,
+  "score_after": 560,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0b5f0e622264e5b5b464869825b88340a44b44635b52314ad7753dd843db8053"
+ },
+ {
+  "function": "checkPlayerRaceResult",
+  "text": "Saved best 200 (rev 6632f418) matches everything except an extra loop-entry `blez $a1` + `nop` (its `for (var_a0=0; var_a0<var_a1; var_a0++)` emits an entry test; target's loop is tested only at the bottom). Best of my attempts: rev 5de9f3a3a53d81c8ee21, score 750. It keeps saved best's switch/calls, replaces the loop with a goto form using an inline `var_a2 + var_a0*0x10` offset (so `sll $v0,$a0,4` matches), and adds `s32 pad[2]; if (pad == (s32*)0) return 0;` which supplies the target's 8 unused frame bytes (frame 0x28, saves at 0x20/0x1c/0x18) with no emitted code. Plain unused pad[2] does nothing; the impossible address test is what forces allocation. Remaining 13 diff rows in rev 5de9f3 are all block placement: target puts the `*arg0 = byte[0x2988]-1` found block AFTER the switch dispatch (beqz jumps forward to 0x7c, block ends with `j` back to switch start) while rev 5de9f3 puts it right after the loop (beqz to 0x5c plus a `j` to the switch); this also flips case-2's `beq` to `bne`. Failed: label `found:` after the whole switch (1040 \u2014 found block landed at 0xfc), `for(;;)`/`do...while` (1308 \u2014 GCC rotated the loop and re-added an entry test), verbatim m2c draft with one argument (2683).\ngoto-found label after the switch; do-while and for(;;) loop forms; verbatim m2c draft\nscores 1040, 1308, 2683 versus 750 for the goto loop with an inline offset and pad[2]",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795931430.7604742,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0b5f0e622264e5b5b464869825b88340a44b44635b52314ad7753dd843db8053"
  }
 ]

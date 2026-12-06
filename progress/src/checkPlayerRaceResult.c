@@ -21,49 +21,49 @@ s32 lookupRaceTable(u8, s32, void *);                 /* extern */
 extern s32 raceObjectCount;
 extern void *gameState;
 
-s32 checkPlayerRaceResult(s32 *arg0, s32 arg1, void *arg2) {
+/* Checks whether the player has won the current race: finds the first racer still running, stores its place in *currentPlace, then applies the rule for the current race mode. */ s32 checkPlayerRaceResult(s32 *currentPlace, s32 fallbackCount, void *fallbackBase) {
     s32 pad[2];
-    s32 var_a0;
-    s32 var_a1;
-    s32 var_v0;
-    u8 temp_s0;
-    u8 temp_v1_2;
-    void *temp_v1;
-    void *var_a2;
+    s32 racerIndex;
+    s32 racerTotal;
+    s32 threshold;
+    u8 playerSlot;
+    u8 raceMode;
+    void *racerRecord;
+    void *racerBase;
 
-    var_a1 = arg1;
-    var_a2 = arg2;
-    var_a0 = 0;
+    racerTotal = fallbackCount;
+    racerBase = fallbackBase;
+    racerIndex = 0;
     if (raceObjectCount > 0) {
-        do { var_a2 = gameState; } while (0);
-        var_a1 = raceObjectCount;
-        var_a0 = 0;
+        do { racerBase = gameState; } while (0);
+        racerTotal = raceObjectCount;
+        racerIndex = 0;
         while (1) {
-            temp_v1 = var_a2 + var_a0 * 0x10;
-            var_a0++;
-            if (M2C_FIELD(temp_v1, u8 *, 0x2989) == 0) {
-                *arg0 = M2C_FIELD(temp_v1, u8 *, 0x2988) - 1;
+            racerRecord = racerBase + racerIndex * 0x10;
+            racerIndex++;
+            if (M2C_FIELD(racerRecord, u8 *, 0x2989) == 0) {
+                *currentPlace = M2C_FIELD(racerRecord, u8 *, 0x2988) - 1;
                 break;
             }
-            if (var_a0 >= var_a1) break;
+            if (racerIndex >= racerTotal) break;
         }
     }
-    temp_v1_2 = M2C_FIELD(gameState, u8 *, 0x70);
-    switch (temp_v1_2) {
+    raceMode = M2C_FIELD(gameState, u8 *, 0x70);
+    switch (raceMode) {
     case 1:
-        return *arg0 == 0;
+        return *currentPlace == 0;
     case 2:
-        var_v0 = getRaceResultValue(var_a0, var_a1, var_a2);
-        *arg0 = 0;
+        threshold = getRaceResultValue(racerIndex, racerTotal, racerBase);
+        *currentPlace = 0;
         if (M2C_FIELD(gameState, u8 *, 0x6F) == 1) {
-            return M2C_FIELD(gameState, s32 *, 0x2980) < var_v0;
+            return M2C_FIELD(gameState, s32 *, 0x2980) < threshold;
         }
-        return M2C_FIELD(gameState, s32 *, 0x2984) < var_v0;
+        return M2C_FIELD(gameState, s32 *, 0x2984) < threshold;
     default:
-        temp_s0 = M2C_FIELD(gameState, u8 *, 0x2951);
-        if (temp_s0 == (lookupRaceTable(M2C_FIELD(gameState, u8 *, 0x2950), var_a1, var_a2) - 1)) {
-            return *arg0 == 0;
+        playerSlot = M2C_FIELD(gameState, u8 *, 0x2951);
+        if (playerSlot == (lookupRaceTable(M2C_FIELD(gameState, u8 *, 0x2950), racerTotal, racerBase) - 1)) {
+            return *currentPlace == 0;
         }
-        return *arg0 < 2;
+        return *currentPlace < 2;
     }
 }
