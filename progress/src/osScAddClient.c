@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 s32 func_80083EA0(s32);                             /* extern */
 
-void osScAddClient(void *arg0, void *arg1, s32 arg2) {
-    s32 temp_v0;
+/* Pushes a client onto the front of the scheduler's client list (at offset 0x260) with interrupts masked, storing its message queue pointer in the node. */ void osScAddClient(void *scheduler, void *client, s32 msgQueue) {
+    s32 savedIntMask;
 
-    temp_v0 = func_80083EA0(1);
-    M2C_FIELD(arg1, s32 *, 4) = arg2;
-    M2C_FIELD(arg1, M2C_UNK **, 0) = (void *) M2C_FIELD(arg0, M2C_UNK **, 0x260);
-    M2C_FIELD(arg0, M2C_UNK **, 0x260) = arg1;
-    func_80083EA0(temp_v0);
+    savedIntMask = func_80083EA0(1);
+    M2C_FIELD(client, s32 *, 4) = msgQueue;
+    M2C_FIELD(client, M2C_UNK **, 0) = (void *) M2C_FIELD(scheduler, M2C_UNK **, 0x260);
+    M2C_FIELD(scheduler, M2C_UNK **, 0x260) = client;
+    func_80083EA0(savedIntMask);
 }
