@@ -4966,15 +4966,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:cc04962742db24abaeaf0664c9897bab511b609853fe6e7fdea86350a0b28c14"
  },
  {
-  "function": "clearPadErrorBits",
-  "text": "Improved inherited best 180 -> 70 (33 instructions, only 14 register-allocation rows differ). Key fix: keep the reloaded `temp_v1 = *temp_a0;` in a variable after `var_v0 = temp_v1 & 0x300`, and write the final store as `*temp_a0 = temp_v1 & 0xFDFF;` instead of `*temp_a0 &= 0xFDFF;`; this removes the extra lhu and makes all instruction opcodes/order match. Remaining register mapping target=>ours: counter a1=>a2, D_8009B750 base t1=>t2, const 0x300 a2=>t1, var_v0 v0=>a1. Tried with no change: declaration reorder (var_a1 first), try_local_repairs allocation_schedule_bridge/loop_weight_scope, direct `D_8009B750` expression (much worse, 515), clean for-loop rewrite (1455). Saved best revision d3c11f276f6f3ef7a2de.\ndeclaration reorder, loop_weight fences, direct D_8009B750 (all unchanged at 70 or worse)\nall 33 opcodes and operands match; only register assignment differs in 14 rows",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795892036.770587,
-  "score_before": 180,
-  "score_after": 70,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:8f69b55d120addd327fdd879a24676ab291e48cd19a13302ae105ccfeae2b264"
- },
- {
   "function": "multiplyMatrix3x3",
   "text": "Best score 160 (95.8%) with clean f32-pointer rewrite, revision 75441def0df15bb2fc08. Target 39 insns, candidate 38 (missing `addu $t1, $t2, $t4`, a second pc computation). Remaining diffs: 12 regalloc + 2 branch-encoding operands + 1 deleted insn. Target registers: i=t3, j=t0, k=a3, cbase(i*12+arg2)=t4, abase(i*12+arg0)=t5, j4=t2, pc=t1. Candidate: i=t2, j=t0, k=a3, cbase=t5, abase=t4, j4 transient in v0, pc=t1. Effective compiler is sn-n64-272-0001 at -O1 (flags -G0 -mips3 -O1 -mgas -meb -mhard-float); -O2/-O3 score 3180, so do not suggest flags. The earlier `cvt.s.w` extra was an alignment artifact of the s32 temp, eliminated by using f32 pointers. Failed approaches: explicit cbase/abase hoisting (420), persistent j4 variable (470), changing only temp/temp2 to f32 without fixing casts (380). Next: make the zero-store and the accumulation loop use two syntactically distinct pc expressions so the compiler emits the extra `addu $t1,$t2,$t4` and shifts j4 into t2; then tune cbase/abase priority (target needs cbase allocated before abase).\nclean f32-pointer rewrite (285->160); explicit cbase/abase hoisting (420); persistent j4 variable (470); s32->f32 temp patch (380)\nbest is the clean rewrite at 160; all three register-allocation tweaks were worse",
   "by": "opencode-hy4-flash-free-2",
@@ -56768,5 +56759,14 @@
   "score_before": 1070,
   "score_after": 1070,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
+ },
+ {
+  "function": "clearPadErrorBits",
+  "text": "Improved inherited best 180 -> 70 (33 instructions, only 14 register-allocation rows differ). Key fix: keep the reloaded `temp_v1 = *temp_a0;` in a variable after `var_v0 = temp_v1 & 0x300`, and write the final store as `*temp_a0 = temp_v1 & 0xFDFF;` instead of `*temp_a0 &= 0xFDFF;`; this removes the extra lhu and makes all instruction opcodes/order match. Remaining register mapping target=>ours: counter a1=>a2, D_8009B750 base t1=>t2, const 0x300 a2=>t1, var_v0 v0=>a1. Tried with no change: declaration reorder (var_a1 first), try_local_repairs allocation_schedule_bridge/loop_weight_scope, direct `D_8009B750` expression (much worse, 515), clean for-loop rewrite (1455). Saved best revision d3c11f276f6f3ef7a2de.\ndeclaration reorder, loop_weight fences, direct D_8009B750 (all unchanged at 70 or worse)\nall 33 opcodes and operands match; only register assignment differs in 14 rows",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795892036.770587,
+  "score_before": 180,
+  "score_after": 70,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:8f69b55d120addd327fdd879a24676ab291e48cd19a13302ae105ccfeae2b264"
  }
 ]
