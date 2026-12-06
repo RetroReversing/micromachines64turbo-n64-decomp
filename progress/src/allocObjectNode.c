@@ -15,22 +15,22 @@ typedef s32 M2C_UNK32;
 extern void *freeObjectList;
 extern void *gObjectListHead;
 
-void *allocObjectNode(void) {
-    void *var_v1;
+/* Takes the first node off the free object list, pushes it onto the active object list, and clears its flag fields. */ void *allocObjectNode(void) {
+    void *node;
 
-    var_v1 = freeObjectList;
-    if (var_v1 != NULL) {
+    node = freeObjectList;
+    if (node != NULL) {
         do {
-            var_v1 = M2C_FIELD(var_v1, M2C_UNK **, 0x48);
-        } while (var_v1 != NULL);
+            node = M2C_FIELD(node, M2C_UNK **, 0x48);
+        } while (node != NULL);
     }
-    var_v1 = freeObjectList;
-    if (var_v1 != NULL) {
-        freeObjectList = M2C_FIELD(var_v1, M2C_UNK **, 0x48);
-        M2C_FIELD(var_v1, M2C_UNK **, 0x48) = (void *) gObjectListHead;
-        gObjectListHead = var_v1;
-        M2C_FIELD(var_v1, s16 *, 0x46) = 0;
-        M2C_FIELD(var_v1, s8 *, 0x45) = 0;
+    node = freeObjectList;
+    if (node != NULL) {
+        freeObjectList = M2C_FIELD(node, M2C_UNK **, 0x48);
+        M2C_FIELD(node, M2C_UNK **, 0x48) = (void *) gObjectListHead;
+        gObjectListHead = node;
+        M2C_FIELD(node, s16 *, 0x46) = 0;
+        M2C_FIELD(node, s8 *, 0x45) = 0;
     }
-    return var_v1;
+    return node;
 }
