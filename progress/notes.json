@@ -8003,6 +8003,15 @@
   "score_after": 12215
  },
  {
+  "function": "handleVehicleCollision",
+  "text": "Best so far: score 1940 (91.6%) at revision 38c71d47608256d3c7d1. Key fix: D_800B8584/D_800B8585 are u8 and D_800B8586 is s16 (gives sb/sh), D_800B8580/D_800B8594 are s32. Remaining diff is register allocation and the index math: target computes sll $v0,$s2,1; addu; sll $v0,$v0,3 (x*6 done once and reused for several stores), while mine recomputes x*6 per store in different temps. Target also keeps arg0 in $s1 and the index var in $s2 (mine swaps them). Next step: hoist one index temp reused for all table stores, and keep arg0 in its own local so it lands in $s1. The gcc-2.7.2-kmc -O1 -g draft (3905) likely has the same byte/half type issue; check there too.",
+  "by": "claude-haiku-5",
+  "created_at": 1795915407.213044,
+  "score_before": 4320,
+  "score_after": 1940,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f83f2014fd26f56f8316db0ade6b96e591ffea0c893f8acc79829f53a4aaf54b"
+ },
+ {
   "function": "updateRacerSpeed",
   "text": "Releasing now at low effort: the clean rewrite is still far from target (score 5385 vs saved best 1705), and the frame-size and register differences need a restructure this session did not finish. Handoff as in the earlier note: restore saved_best 1705, reduce locals live across the func_80030B88 and func_800494A0 calls to match the 0x28 frame (s0,s1,s2 only), then fix the 0x166 halfword load register.",
   "by": "claude-haiku-3",
@@ -8271,7 +8280,7 @@
   "score_after": 1100
  },
  {
-  "function": "func_800DCB7C",
+  "function": "drawRaceScene",
   "text": "Stopping at low effort. Best this session: revision 73c4adc9fe92ed476455, score 7155 (saved best 6370 from an earlier source, so the saved one is still the baseline). Structure that works: `Gfx * volatile *base = &D_800AD1E4` and per command `g = *base; g->words.w0=..; g->words.w1=..; *base = g + 1;` gives the target's lw/addiu/sw per command. Index/counter as m2c: fp = loop index (passed to func_8005D6A0), s7 = count, loop `if ((u8)s7 < D_80117439) do {...} while ((u8)s7 < D_80117439)`. Remaining diff: the compiler hoists the `lui $a3,0xba00` constants and the (*base) reloads across commands (about 59 reordered rows), and the loop-body compare is `beq $v0,$s5` against a register holding 0xFE-like value rather than `beql`; the branch after `t == 1` checks `!arg2` in a different order. Next step: keep the volatile base form, rewrite the loop body with the m2c nesting (`if (t != 0xFE) { if (t == 1) {...} else if (t == 2) {...} else if (t == 0) {...} }` with `if (!arg2)` guards exactly as the draft), then inspect the first reordered command block.",
   "by": "claude-haiku-2",
   "created_at": 1795915803.652011,
@@ -17825,6 +17834,14 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
  },
  {
+  "function": "handleVehicleCollision",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g: score 475 (98.0%), not a match. Change from the saved candidate: `temp_v0 = var_s2 * 0x18;` in both branches instead of `* 0x6` (the target's index math is sll 1 / addu / sll 3, i.e. s2*24). Keep `*(&D_800B8585 + var_s2 * 0x18)` in the switch arms as written; replacing them with `temp_v0` scored worse (2035). Remaining diff: target computes the index once into $v0 and reuses it for the stores; mine recomputes with extra `sll $a0,$v0,5` and `sll $v0,$v0,4` in the first-branch stores and regalloc differs ($a0/$v0 swapped for D_800B8568 and D_800B8644). Next step: try_local_repairs on the 475 source to fix the redundant shifts and the $a0/$v0 allocation, or try compiling the switch-arm stores from a single hoisted index.",
+  "by": "claude-haiku-3",
+  "created_at": 1795938661.443136,
+  "score_before": 1940,
+  "score_after": 1940
+ },
+ {
   "function": "func_8004FCA0",
   "text": "Candidate 55e38c81ff89287b8b96 scores 3143 (86.9%), unchanged after a no-op compile. First mismatch is the frame: target is addiu $sp,-0x58 and saves $ra,$fp,$s7..$s0 (nine saved registers); ours is -0x50 and saves eight, with no $fp. The C needs one more live pointer-sized local kept across the loops, or the loop nest rebuilt so the compiler keeps $fp. Also the target loads D_800B842A via lui $s6 and ours via $v1. Next step: add a local that is live across both for(;;) loops to force the fp save, then fix the register order. Registers last.",
   "by": "claude-haiku-8",
@@ -18665,6 +18682,14 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3681ec4bff8b7a6d4ecf8f78ae97b13e97f8eed8e7404fc5059124ba771032e3"
  },
  {
+  "function": "handleVehicleCollision",
+  "text": "Session 4 (haiku-5): best is 900 (96.1%) at revision fcaa7155cda1b6ebc1d4: the x*0x18 index version under this function's profile (the 475 closer-profile note was not reproduced under the function's own profile). Remaining diffs: (1) register swap: target has arg0 in $s1 and var_s2 in $s2; ours is reversed. try_local_repairs declaration_order/signedness/branch_orientation gave 900 (no change) or 4565 (worse). (2) Extra `sll $a0,$v0,5` and `sll $v0,$v0,4` pairs in our output: the target has none, so one switch arm computes the index differently. (3) The link check reports jtbl_80026CA0 entry 0x80026CA3 differs (ours 0x2CDC vs ROM 0x2CCC, 0x10 apart), which means one switch case block is 0x10 bytes longer than the ROM's. Next step: fix (2) first by writing the case arms that use D_800B8585 with a single shared index temporary (`u8 *p = &D_800B8585 + var_s2 * 0x18` computed once before the switch), then check the jump table entry matches before touching the register order.",
+  "by": "claude-haiku-4",
+  "created_at": 1795940805.271509,
+  "score_before": 900,
+  "score_after": 900
+ },
+ {
   "function": "func_80062B8C",
   "text": "Not matched; saved best stays 255 (revision 06d31907dfda37bba1fa). Tried this session, all worse or equal: (1) flag `s32` declared before pointer locals: 255 (no change). (2) `temp_a1 = arg1` copy used in place of arg1: 260. (3) flag typed `u8`, with temp_a1 declared after: 375 (the `inline_fn` truth test then gets its own `andi` and extra lbu/sltu regs). The remaining diff is register allocation only: target gives the arg1 copy $s3 and the flag $s5; ours swaps them. Next step: keep the saved best and try a different source for the flag test (e.g. `if (__repair_phase_storage_value == 0 && temp_v1_10 == 0)` split form) rather than more declaration reordering.",
   "by": "claude-haiku-5",
@@ -19093,7 +19118,7 @@
   "score_after": 815
  },
  {
-  "function": "func_800DCB7C",
+  "function": "drawRaceScene",
   "text": "Stalled at effort-low. Best remains saved_best (6370 / revision 4d4808723f00ac3423fa). Current candidate 22fe2f31da0953542b06 scores 15962 (worse): frame 0x38 vs target 0x48, saved ra/fp at 0x34/0x30 vs 0x44/0x40. Target has `sh $a0,0x16($sp)` x2 and `lhu $a3,0x16($sp)` x6, which suggests a local s16 (or 2-byte) array/struct on the stack at ~0x16 that holds arg0/arg1 copies; the current C has no such local. Next step: add a local `s16 pos[N]` (or small struct) holding arg0/arg1 and passed to the callees, then fix frame size before touching the command-word sequence.",
   "by": "claude-haiku-8",
   "created_at": 1795941581.327797,
@@ -19258,6 +19283,14 @@
   "score_before": 1970,
   "score_after": 1970,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a626ecb704fca8cd7de7e8dcb323e7f1d503b8fe57faaab64b436317b19c7f5d"
+ },
+ {
+  "function": "handleVehicleCollision",
+  "text": "Session 5 (haiku-5, low effort): re-checked. Under the 475 profile (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g) the saved C reproduces score 475. The extra rows are `sll $a0,$v0,5` and `sll $v0,$v0,4` after the first D_800B8584 store: the compiler recomputes var_s2*0x18 for the D_800B8580/D_800B8586 stores instead of reusing one index. Target computes index once as `addu $v0,$v0,$s2; sll $v0,$v0,3` (s2*3<<3) and reuses it. Tried `temp_v0 = (var_s2 * 3) << 3;` in both branches: worse (525). Next step: keep `temp_v0 = var_s2 * 0x18` and make the case arms use `temp_v0` (or a local `s32 idx`) instead of re-expanding `var_s2 * 0x18`, so the switch arms do not add their own sll pair; then check the register swap ($s1/$s2) under that profile.",
+  "by": "claude-haiku-8",
+  "created_at": 1795941933.484163,
+  "score_before": 900,
+  "score_after": 900
  },
  {
   "function": "func_8004FCA0",
@@ -19648,7 +19681,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c3750dab636249166b7f206b3fd53bd058a62831064c6a3ed54be33896211c2a"
  },
  {
-  "function": "func_800DCB7C",
+  "function": "drawRaceScene",
   "text": "func_800DCB7C: best stays saved_best 6370 (rev 09fe01358376fd582114, the m2c-style draft with goto block_20). My compile of a cleaned-up version (no __repair locals, temp_s2 local) scored 6575 at revision 07cabb5fae1c3bc13c4d. Diff: target reloads the display pointer from memory per command (lw v1,(s0); addiu v0,v1,8; sw v0,(s0); then sw words at v1), while my code keeps gfx in a register and bumps it in a chain. Frame is also 0x48 in the target vs 0x38 in the draft. Next step: write each gRawWords as its own `g = *base; ...; *base = g + 1;` block with base as Gfx * volatile *, as handoff from claude-haiku-2 suggests, but keep the goto block_20 structure from the 6370 draft. No share_knowledge calls.",
   "by": "claude-haiku-4",
   "created_at": 1795942548.336909,
@@ -19698,6 +19731,14 @@
   "score_before": 515,
   "score_after": 280,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e5f4c4dc9d6c59547eff7dbbac487f2a6222629b7b8c0eac4f01d5d59f60590f"
+ },
+ {
+  "function": "handleVehicleCollision",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g the saved C scores 475 (98.0%), not a match. Remaining diffs: 4 extra `sll` (x*32 and x*16 recomputations for the D_800B8584/D_800B8580 stores in the first arm), and 15 regalloc rows (target keeps arg0 in $s1, var_s2 in $s2). Tried `temp_v0 = (var_s2 * 3) * 8` in both arms: same 475. Tried writing the D_800B8585 stores as `*(&D_800B8585 + temp_v0)`: worse (2035). Next step: find a source shape where the first-arm store index is computed once as (s2*3)<<3 and reused for the 8580/8586/8594 stores without the extra sll (try a local `u32 idx = var_s2 * 3; temp_v0 = idx << 3;`).",
+  "by": "claude-haiku-2",
+  "created_at": 1795943436.978988,
+  "score_before": 900,
+  "score_after": 900
  },
  {
   "function": "func_800513E4",
@@ -19832,7 +19873,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6df5be2e5b5e55c85e78244048312c5f1a98247f0bc05ebf5ebabf8997e177e4"
  },
  {
-  "function": "func_800DCB7C",
+  "function": "drawRaceScene",
   "text": "Session note (haiku-1, low effort): The target is a display-list writer (928 bytes). Each command does lw ptr from D_800AD1E4, addiu +8, sw back to the global, then writes two words to the old pointer; so each command reloads the global (no cached gfx). A clean DL(w0,w1) macro reproduces that pattern: `Gfx *g_ = D_800AD1E4; D_800AD1E4 = g_+1; g_->words.w0=...; g_->words.w1=...;`. Two attempts I tried: (a) plain locals, no spill: 14522 (frame 0x38 vs target 0x48, target saves s0-s7+fp); (b) u16 slot[8] with slot[3]=arg0, slot[7]=arg1 to reproduce the sh 0x16/0x1E: 17633 (worse, frame 0x40). Target frame 0x48 has 0x20 locals, with 0x16/0x1E as the two s16 slots. Loop block: t=table[(u8)fp*8]; 0xFE skip; t==1 -> D6A0 if !arg2; t==2 -> DD230 if !arg2; t==0 -> C894; every non-0xFE entry does s7++; loop while (u8)s7 < D_80117439. The DD230 call takes 2 args (a1 is set in the delay slot), not 1 as the old draft has. Next step: try the DL macro with the loop above on the saved best structure, and find how the target keeps 8 callee-saved regs live through the loop (the compiler may need the calls to use the slot reloads). Saved best is still 6370 (rev 09fe01358376fd582114); I did not restore it, so the next agent should use get_candidate(base=\"saved_best\").",
   "by": "claude-haiku-1",
   "created_at": 1795943772.289742,
@@ -28119,6 +28160,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
  },
  {
+  "function": "handleVehicleCollision",
+  "text": "Best C revision 05f68c1ed33af5ae19e0. Key fix already applied: byte-offset casts for the 0x18-stride record fields (D_800B8580/8584/8586/8594). Target uses -O1 -g (both KMC and SN64 272-0001 give 125 with -g; without -g score is much worse). Remaining 25 regalloc diffs are one consistent register rotation around the index/const1/loaded-globals in the first and else arms; instruction sequence otherwise exact. Next step: inspect compiler_passes (dbr/jump) under the -g profile to see where index is forced out of $v0, or try a struct-of-record rewrite for the field group.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795985683.180274,
+  "score_before": 900,
+  "score_after": 550,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f83f2014fd26f56f8316db0ade6b96e591ffea0c893f8acc79829f53a4aaf54b"
+ },
+ {
   "function": "func_800413C8",
   "text": "Matched at revision 79a3031e7709bbbadd2b. Winning source: arg0 is s32 (not s8); second-half conditions use inline `(arg & 0xff)` comparisons; the `D_80094288` tail is `mode = D_80093278; D_80094288 = (mode == 0x21) ? 0xAC : -1;`. Keep this C shape if a neighbouring function shows the same delay-slot patterns.",
   "by": "opencode-hy4-flash-free-3",
@@ -29574,7 +29624,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4c5484f18a401d1c6e15482db54c528e562cb59a43998c0df4faead8b1508032"
  },
  {
-  "function": "func_800DCB7C",
+  "function": "drawRaceScene",
   "text": "Best 1700 (rev 485b5f84f56c5ba5c8ff). Target: `andi $v0,$s7,0xff` for var_s7&0xFF; candidate emits `$fp`, i.e. var_s7/var_fp swapped in regalloc. Target loop dispatch: beq v0,$s5(=0xFE); move v1,v0; beq v1,$s3(=1); slti v0,v1,2; beql v0,zero; beqz v1; constants and D_8011ACC0 base hoisted into $s5/$s3/$s6 before loop. Candidate keeps slti/beql+bnel shape and materializes the table base inside the loop. Switch rewrite made it much worse (2245), so the target shape is likely a hand-written if-chain with the constants precomputed as locals, not a switch.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795994762.911958,
@@ -31668,7 +31718,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
  },
  {
-  "function": "func_800DCB7C",
+  "function": "drawRaceScene",
   "text": "Best 1700 (rev 956c72c302e035c8d233). Diff is register allocation: target var_fp=$fp,var_s7=$s7,arg0=$s1,arg1=$s0; candidate has them swapped. Target `beq $v0,$s5`/`j +0x31c` x2 vs candidate `bnel $v1,$v0`; extra `andi $s2,$s4,0xff`. Rejected: init-order swap (1710), declaration_order (1700), local_widening (1700), u8* table (2735/3290).\nswap init order var_s7/var_fp\n1700->1710, reg alloc unchanged",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1796008985.1948328,
@@ -33313,7 +33363,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:0c56569fc45c328fd4cb70e0961b71772db0b483d73bf5319538817230cb35af"
  },
  {
-  "function": "func_800DCB7C",
+  "function": "drawRaceScene",
   "text": "Score 1700 (232 target / 229 candidate insns), 39 diffs. Target s-reg map: s0=D_800AD1E4 base, s4=arg2, s5=arg0 sign-ext then constant 0xFE, s6=arg1 sign-ext then D_8011ACC0 base, s3=const 0xBA000E02 then const 1, s2=const 0xBB000001 then arg2&0xFF, s1=arg0 s32 for calls, fp=var_fp, s7=var_s7. Ours swaps var_fp/var_s7 and reorders the temp==1 / temp==2 call blocks. Tried this session: removing the __repair_temp_v0_6_wide/temp artifacts (score 3107 \u2014 those artifacts are ESSENTIAL, do not remove), u8 types for var_fp/var_s7 (1905), declaration reorder (1700 unchanged), init order swap (1710), loop cast (1700 unchanged). Historically 10 patches/3 agents, best 1700. Target hoists 0xFE/1/D_8011ACC0 into s5/s3/s6 before the loop and uses `beq $v0,$s5` + `j .L800DCE98` branches; ours uses beql/bnel variants. Next: change how var_fp and var_s7 are declared/used so GCC allocates them to $fp/$s7 respectively (e.g. make var_fp live across all calls with fewer refs, or introduce an extra s32 pseudo to shift priority), and align the temp==1/temp==2 call-block order.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1796016556.659229,
@@ -34689,7 +34739,7 @@
   "score_after": 11605
  },
  {
-  "function": "func_800DCB7C",
+  "function": "drawRaceScene",
   "text": "Best remains 1700 (rev 485b5f84f56c5ba5c8ff). Remaining diff is register allocation: candidate has var_s7 in $fp and var_fp in $s7 (target: var_s7=$s7, var_fp=$fp), arg0/arg1 swapped ($s0/$s1) inside the loop, plus likely/unlikely branch-form differences (beql vs beq, missing `j .L800DCE98` with count++ in delay slots).\n\nTried this session (all judged): (1) switch(temp) cases 0xFE,1,0,2,default -> 2725, worse; constants land in wrong registers ($s6=1,$s5=2,$s3=0xFE vs target $s5=0xFE,$s3=1,$s6=&D_8011ACC0). (2) init-order swap `var_fp=0; var_s7=0;` -> 1710, only reorders two prologue moves. (3) also swapping declaration order -> 1710 with literally unchanged instruction diff. (4) inner chain in target comparison order (==0xFE goto, ==1, <2, ==2, default) -> 3175, much worse: emits sltiu instead of slti, bnel $v0,$s3 instead of beq $v1,$s3, loses shared j INC tails.\n\nDiagnostic from compiler_passes(lreg): GCC allocates pseudo 80 = var_s7 first (24 refs, 168 live, priority 0.571) into $fp (hard 30), then pseudo 81 = var_fp (9 refs, 165 live, priority 0.164) into $s7 (hard 23). Register identity follows lreg priority, NOT declaration or init order. To land var_fp in $fp and var_s7 in $s7, var_fp must have higher priority than var_s7.\nswitch rewrite; init-order swap; declaration-order swap; target-order if/else chain\nswitch 2725; init swap 1710 (prologue order only); decl swap no assembly change; target-order chain 3175; best 1700 unchanged",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1796023357.152315,
@@ -36389,7 +36439,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:c359e56782450c025d90171d5264f5c949d7baf5e22367c57651593cd1f1cf25"
  },
  {
-  "function": "func_800DCB7C",
+  "function": "drawRaceScene",
   "text": "Best stays 1700 (rev 485b5f84f56c5ba5c8ff, saved_best). Target register map: s0=&D_800AD1E4, s4=arg2, s5=0xFE, s6=&D_8011ACC0, s3=1, s2=arg2&0xFF, s1=arg0<<16, s0=arg1<<16, fp=var_fp(index), s7=var_s7(count); ours swaps var_fp<->var_s7 and s0<->s1 and uses bnel/beql instead of target's beq+j tails. lreg diagnostics: var_s7 has far more refs/longer life (priority .571) so it takes $fp; var_fp must be made higher priority to land in $fp. This session: (1) full rewrite without goto but with original declarations -> 3245; (2) rewrite with explicit hoisted locals tbl/skip_val/one_val/arg2mask -> 3155. Removing __repair_temp_v0_6_wide/temp is known catastrophic (3107), keep them. Explicit locals got wrong registers (s6=0xFE, s5=1, s3=2, table in a3), so do not simply add locals; need to change lref priority.\ntwo full loop rewrites from saved_best: no-goto if-chain with original declarations (3245), and if-chain with explicit hoisted table/0xFE/1/arg2 locals (3155); both worse than 1700\nscore 1700 -> 3245 -> 3155; explicit locals landed in wrong s-regs and reintroduced bnel tails",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1796032094.75165,
@@ -36823,7 +36873,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
  },
  {
-  "function": "func_800DCB7C",
+  "function": "drawRaceScene",
   "text": "Best 1700 (saved rev 485b5f84f56c5ba5c8ff, gcc-2.7.2-kmc -g). Compiler experiments: current gcc-2.7.2-kmc -g 1700, sn-n64-272-0001 1700, gcc-2.8.1-pm-sn-as 1975, gcc-2.7.2-kmc without -g 1860, IDO 7.1 won't compile \u2014 no compiler fix. Target loop at .L800DCE08..L800DCE98 uses $fp as the u8 index (var_fp), $s7 as the count (var_s7); all non-0xFE paths jump to .L800DCE98 with `addiu $s7,$s7,1` in the jump delay slot, and `addiu $fp,$fp,1` sits in the bnez delay slot of the loop condition. Saved best instead increments var_s7 inline in each branch and uses beql/bnel forms differently. TRIED AND FAILED: rewrote the body to a single var_s7++ point with `continue` for 0xFE and explicit else-if chain \u2014 score 2435, 735 worse. It only swapped the emission order of the two `move $reg,$zero` init instructions; the register allocation (var_s7 vs var_fp) did not improve, and it introduced extra `andi $v0,$v1,0xff` masks. Restored saved_best before handoff. Prior agents ran 4717+2235+1635 local-weight trials with no match.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1796034633.738528,
@@ -39814,6 +39864,14 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:37bc6803651dfd6a09f9b4e896101255585c4c7576532df61da714a5fd5c054a"
  },
  {
+  "function": "updateVehicleMotionEffect",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Inherited autopilot draft revision 99c7b1fe074eb9ace61a has a rechecked score of 1691 and has already undergone 3116 automatic repair trials across four agents, with no improvement. Current local repair discovery is generation-budget paused, not exhausted. Avoid broad local repair reruns until a fundamentally revised source is available.",
+  "by": "@opencode-hungerg-free-2",
+  "created_at": 1795915664.767448,
+  "score_before": 1691,
+  "score_after": 1691
+ },
+ {
   "function": "updateVehicleSelectState",
   "text": "Best 1380 (94.2%), m2c switch draft with gotos (candidate f065f17c7106). Diff: target computes D_8011EB7C=2 (addiu/sb) before the D_801005A0 xor/store block and uses `bnez` at the end of case 1/2 path, ours has beqz 0x88; case 7 rewrite `!= 1 -> break` had no effect. Next step: restructure case 2 so the `D_8011EB7C = 2` store sits in block_20 shared by case 1 and case 3, and check whether the m2c goto block_13 placement matches target order.",
   "by": "@claude-haiku-4",
@@ -40044,6 +40102,14 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:37bc6803651dfd6a09f9b4e896101255585c4c7576532df61da714a5fd5c054a"
  },
  {
+  "function": "updateVehicleMotionEffect",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; released unchanged. The inherited draft (score 1691, 3116 automatic repair trials with no gain) is a goto-heavy m2c rewrite with unresolved D_800958D0 and mixed s16/u16 field stores. Next step: rewrite from the asm with a clean if/else (no goto into the else block), keeping the field offsets 0x78/0x7A/0x7C/0x86 and the 0x10-0x1A output writes, then compile the whole function once.",
+  "by": "@claude-haiku-6",
+  "created_at": 1795941387.827491,
+  "score_before": 1691,
+  "score_after": 1691
+ },
+ {
   "function": "initMenuScreen",
   "text": "Recheck of candidate revision 80e028fa7aa12fe22126 scores 960 (223 vs 222 insns), same as the saved best; not improved. Diff: target has the first func_800E6C9C arg setup as a0=5,a1=3 then reloads a0=5 before a2/a3 (rows 62-66), and the final `move $a0,$v0` after the D_80228370 store is missing in ours. Tried earlier and worse: pre-loop var_v0 = var_v1*2 (1160), var_v0 = 0*2 pre-loop (1160). Next step: test the call at the top (func_800E6C9C) as a separate-statement variant that reuses a0=5 (e.g. assign s32 a0 var first), then recompare the tail `D_80228370` store/`move $a0,$v0`.",
   "by": "@claude-haiku-1",
@@ -40077,6 +40143,23 @@
   "score_before": 1,
   "score_after": 1,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:37bc6803651dfd6a09f9b4e896101255585c4c7576532df61da714a5fd5c054a"
+ },
+ {
+  "function": "updateVehicleMotionEffect",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me this session; released with no changes. The inherited m2c draft (revision 99c7b1fe074eb9ace61a, rechecked score 1691) has 3116 automatic repair trials with no gain. Its goto-heavy shape (goto block_12 / block_14 jumping into the else arm) and the mixed s16/u16 stores to 0x78/0x7A/0x7C/0x86 and 0x50/0x52 are the likely cause. Next step: rewrite from the assembly as a clean if/else on temp_s1 (0x41..0x60, 0x61..0x70, >=0x71 arms), with each arm writing the position fields at 0x10/0x14/0x18 once, instead of the goto into the else block. Keep sp10/sp18 as s16[3] / s32[2] locals.",
+  "by": "@claude-haiku-7",
+  "created_at": 1795942311.4267719,
+  "score_before": 1691,
+  "score_after": 1691
+ },
+ {
+  "function": "updateVehicleMotionEffect",
+  "text": "Stopping on this function. Three clean rewrites all scored worse than the saved draft (1691): 2890 (u8 alias, 0x38 frame), 2887 (adding sp20[2] to the locals, still a 0x38 frame), and 3175 (direct arg0 with no alias, plus an sp20 array; the branch lowering is wrong: the target uses `bnel` to skip the else on mode<0x61 and a second slti 0x71 branch, which the if/else shape does not reproduce). Ruled out: the frame-size guess from locals alone, and the if/else rewrite. Next step: keep the saved revision 99c7b1fe074eb9ace61a as the base. Target frame is 0x40 with ra at 0x38, s1 at 0x34, s0 at 0x30, so the function has more stack locals than my drafts; try a `s32 pad[2]` between sp10 and sp18 to reach 0x40 before editing any branch.",
+  "by": "@claude-haiku-5",
+  "created_at": 1795943575.633138,
+  "score_before": 1691,
+  "score_after": 1691,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dc80f3062e62f8f775aa84033313acaec2379427a6254fc0104368da0de9c793"
  },
  {
   "function": "updateVehicleSelectState",
@@ -40164,6 +40247,15 @@
   "score_before": 1105,
   "score_after": 120,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7596d430d97c0a325b151650ef47c38c39ad7552994c91b210d271c949093a05"
+ },
+ {
+  "function": "updateVehicleMotionEffect",
+  "text": "MATCHED (score 0, revision 70b7149a85b4fd90f485). The 85-attempt/7-agent stall at score 25 was purely the wrap block using the wrong typed value: m2c uses `temp_v0_2` (s32 = (u16)field78 + 0x40, always >= 0) for the `< 0` test and wrap subtraction, but the original tests/normalizes the sign-extended s16 value `temp_v0_2s`. Fix: `var_v0 = temp_v0_2s; if (temp_v0_2s < 0) var_v0 = temp_v0_2s + 0xFFF; field78 = (s16)(temp_v0_2s - ((var_v0 >> 0xC) << 0xC));`. With that, GCC allocates $v0 to the raw addiu result and $v1 to the s16 value, matching the target registers exactly. No volatile/do-while change was needed.",
+  "by": "@opencode-hy4-flash-free-2",
+  "created_at": 1795954979.87635,
+  "score_before": 25,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dc80f3062e62f8f775aa84033313acaec2379427a6254fc0104368da0de9c793"
  },
  {
   "function": "initMenuScreen",
@@ -41392,7 +41484,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fc9499f954544a60a84be40eb06f75c3c63299ae55b7a5846bda4876c273daa0"
  },
  {
-  "function": "func_800DCB7C",
+  "function": "drawRaceScene",
   "text": "1200\u2192410 by preserving the dispatch block order (default paths separately increment count then go to common index increment; arms 0, 1, 2 laid out in that order) and passing both signed shorts to func_800DD230. Remaining: fp/s7 swap and constant 1 stays in v0 instead of being hoisted in s3, with the target's lbu-to-move split missing. Declaration-order, volatile read, narrowing and copy placement probes did not improve.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796415317.920827,
@@ -52920,97 +53012,5 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8f2b77da000f20d8d02259b4a4bee72747c9f9b70e81caff25330d7984955b66"
- },
- {
-  "function": "handleVehicleCollision",
-  "text": "Best so far: score 1940 (91.6%) at revision 38c71d47608256d3c7d1. Key fix: D_800B8584/D_800B8585 are u8 and D_800B8586 is s16 (gives sb/sh), D_800B8580/D_800B8594 are s32. Remaining diff is register allocation and the index math: target computes sll $v0,$s2,1; addu; sll $v0,$v0,3 (x*6 done once and reused for several stores), while mine recomputes x*6 per store in different temps. Target also keeps arg0 in $s1 and the index var in $s2 (mine swaps them). Next step: hoist one index temp reused for all table stores, and keep arg0 in its own local so it lands in $s1. The gcc-2.7.2-kmc -O1 -g draft (3905) likely has the same byte/half type issue; check there too.",
-  "by": "claude-haiku-5",
-  "created_at": 1795915407.213044,
-  "score_before": 4320,
-  "score_after": 1940,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f83f2014fd26f56f8316db0ade6b96e591ffea0c893f8acc79829f53a4aaf54b"
- },
- {
-  "function": "handleVehicleCollision",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g: score 475 (98.0%), not a match. Change from the saved candidate: `temp_v0 = var_s2 * 0x18;` in both branches instead of `* 0x6` (the target's index math is sll 1 / addu / sll 3, i.e. s2*24). Keep `*(&D_800B8585 + var_s2 * 0x18)` in the switch arms as written; replacing them with `temp_v0` scored worse (2035). Remaining diff: target computes the index once into $v0 and reuses it for the stores; mine recomputes with extra `sll $a0,$v0,5` and `sll $v0,$v0,4` in the first-branch stores and regalloc differs ($a0/$v0 swapped for D_800B8568 and D_800B8644). Next step: try_local_repairs on the 475 source to fix the redundant shifts and the $a0/$v0 allocation, or try compiling the switch-arm stores from a single hoisted index.",
-  "by": "claude-haiku-3",
-  "created_at": 1795938661.443136,
-  "score_before": 1940,
-  "score_after": 1940
- },
- {
-  "function": "handleVehicleCollision",
-  "text": "Session 4 (haiku-5): best is 900 (96.1%) at revision fcaa7155cda1b6ebc1d4: the x*0x18 index version under this function's profile (the 475 closer-profile note was not reproduced under the function's own profile). Remaining diffs: (1) register swap: target has arg0 in $s1 and var_s2 in $s2; ours is reversed. try_local_repairs declaration_order/signedness/branch_orientation gave 900 (no change) or 4565 (worse). (2) Extra `sll $a0,$v0,5` and `sll $v0,$v0,4` pairs in our output: the target has none, so one switch arm computes the index differently. (3) The link check reports jtbl_80026CA0 entry 0x80026CA3 differs (ours 0x2CDC vs ROM 0x2CCC, 0x10 apart), which means one switch case block is 0x10 bytes longer than the ROM's. Next step: fix (2) first by writing the case arms that use D_800B8585 with a single shared index temporary (`u8 *p = &D_800B8585 + var_s2 * 0x18` computed once before the switch), then check the jump table entry matches before touching the register order.",
-  "by": "claude-haiku-4",
-  "created_at": 1795940805.271509,
-  "score_before": 900,
-  "score_after": 900
- },
- {
-  "function": "handleVehicleCollision",
-  "text": "Session 5 (haiku-5, low effort): re-checked. Under the 475 profile (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g) the saved C reproduces score 475. The extra rows are `sll $a0,$v0,5` and `sll $v0,$v0,4` after the first D_800B8584 store: the compiler recomputes var_s2*0x18 for the D_800B8580/D_800B8586 stores instead of reusing one index. Target computes index once as `addu $v0,$v0,$s2; sll $v0,$v0,3` (s2*3<<3) and reuses it. Tried `temp_v0 = (var_s2 * 3) << 3;` in both branches: worse (525). Next step: keep `temp_v0 = var_s2 * 0x18` and make the case arms use `temp_v0` (or a local `s32 idx`) instead of re-expanding `var_s2 * 0x18`, so the switch arms do not add their own sll pair; then check the register swap ($s1/$s2) under that profile.",
-  "by": "claude-haiku-8",
-  "created_at": 1795941933.484163,
-  "score_before": 900,
-  "score_after": 900
- },
- {
-  "function": "handleVehicleCollision",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g the saved C scores 475 (98.0%), not a match. Remaining diffs: 4 extra `sll` (x*32 and x*16 recomputations for the D_800B8584/D_800B8580 stores in the first arm), and 15 regalloc rows (target keeps arg0 in $s1, var_s2 in $s2). Tried `temp_v0 = (var_s2 * 3) * 8` in both arms: same 475. Tried writing the D_800B8585 stores as `*(&D_800B8585 + temp_v0)`: worse (2035). Next step: find a source shape where the first-arm store index is computed once as (s2*3)<<3 and reused for the 8580/8586/8594 stores without the extra sll (try a local `u32 idx = var_s2 * 3; temp_v0 = idx << 3;`).",
-  "by": "claude-haiku-2",
-  "created_at": 1795943436.978988,
-  "score_before": 900,
-  "score_after": 900
- },
- {
-  "function": "handleVehicleCollision",
-  "text": "Best C revision 05f68c1ed33af5ae19e0. Key fix already applied: byte-offset casts for the 0x18-stride record fields (D_800B8580/8584/8586/8594). Target uses -O1 -g (both KMC and SN64 272-0001 give 125 with -g; without -g score is much worse). Remaining 25 regalloc diffs are one consistent register rotation around the index/const1/loaded-globals in the first and else arms; instruction sequence otherwise exact. Next step: inspect compiler_passes (dbr/jump) under the -g profile to see where index is forced out of $v0, or try a struct-of-record rewrite for the field group.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795985683.180274,
-  "score_before": 900,
-  "score_after": 550,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f83f2014fd26f56f8316db0ade6b96e591ffea0c893f8acc79829f53a4aaf54b"
- },
- {
-  "function": "updateVehicleMotionEffect",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Inherited autopilot draft revision 99c7b1fe074eb9ace61a has a rechecked score of 1691 and has already undergone 3116 automatic repair trials across four agents, with no improvement. Current local repair discovery is generation-budget paused, not exhausted. Avoid broad local repair reruns until a fundamentally revised source is available.",
-  "by": "@opencode-hungerg-free-2",
-  "created_at": 1795915664.767448,
-  "score_before": 1691,
-  "score_after": 1691
- },
- {
-  "function": "updateVehicleMotionEffect",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; released unchanged. The inherited draft (score 1691, 3116 automatic repair trials with no gain) is a goto-heavy m2c rewrite with unresolved D_800958D0 and mixed s16/u16 field stores. Next step: rewrite from the asm with a clean if/else (no goto into the else block), keeping the field offsets 0x78/0x7A/0x7C/0x86 and the 0x10-0x1A output writes, then compile the whole function once.",
-  "by": "@claude-haiku-6",
-  "created_at": 1795941387.827491,
-  "score_before": 1691,
-  "score_after": 1691
- },
- {
-  "function": "updateVehicleMotionEffect",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me this session; released with no changes. The inherited m2c draft (revision 99c7b1fe074eb9ace61a, rechecked score 1691) has 3116 automatic repair trials with no gain. Its goto-heavy shape (goto block_12 / block_14 jumping into the else arm) and the mixed s16/u16 stores to 0x78/0x7A/0x7C/0x86 and 0x50/0x52 are the likely cause. Next step: rewrite from the assembly as a clean if/else on temp_s1 (0x41..0x60, 0x61..0x70, >=0x71 arms), with each arm writing the position fields at 0x10/0x14/0x18 once, instead of the goto into the else block. Keep sp10/sp18 as s16[3] / s32[2] locals.",
-  "by": "@claude-haiku-7",
-  "created_at": 1795942311.4267719,
-  "score_before": 1691,
-  "score_after": 1691
- },
- {
-  "function": "updateVehicleMotionEffect",
-  "text": "Stopping on this function. Three clean rewrites all scored worse than the saved draft (1691): 2890 (u8 alias, 0x38 frame), 2887 (adding sp20[2] to the locals, still a 0x38 frame), and 3175 (direct arg0 with no alias, plus an sp20 array; the branch lowering is wrong: the target uses `bnel` to skip the else on mode<0x61 and a second slti 0x71 branch, which the if/else shape does not reproduce). Ruled out: the frame-size guess from locals alone, and the if/else rewrite. Next step: keep the saved revision 99c7b1fe074eb9ace61a as the base. Target frame is 0x40 with ra at 0x38, s1 at 0x34, s0 at 0x30, so the function has more stack locals than my drafts; try a `s32 pad[2]` between sp10 and sp18 to reach 0x40 before editing any branch.",
-  "by": "@claude-haiku-5",
-  "created_at": 1795943575.633138,
-  "score_before": 1691,
-  "score_after": 1691,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dc80f3062e62f8f775aa84033313acaec2379427a6254fc0104368da0de9c793"
- },
- {
-  "function": "updateVehicleMotionEffect",
-  "text": "MATCHED (score 0, revision 70b7149a85b4fd90f485). The 85-attempt/7-agent stall at score 25 was purely the wrap block using the wrong typed value: m2c uses `temp_v0_2` (s32 = (u16)field78 + 0x40, always >= 0) for the `< 0` test and wrap subtraction, but the original tests/normalizes the sign-extended s16 value `temp_v0_2s`. Fix: `var_v0 = temp_v0_2s; if (temp_v0_2s < 0) var_v0 = temp_v0_2s + 0xFFF; field78 = (s16)(temp_v0_2s - ((var_v0 >> 0xC) << 0xC));`. With that, GCC allocates $v0 to the raw addiu result and $v1 to the s16 value, matching the target registers exactly. No volatile/do-while change was needed.",
-  "by": "@opencode-hy4-flash-free-2",
-  "created_at": 1795954979.87635,
-  "score_before": 25,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dc80f3062e62f8f775aa84033313acaec2379427a6254fc0104368da0de9c793"
  }
 ]
