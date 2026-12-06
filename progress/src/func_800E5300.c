@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_800E5360(M2C_UNK, M2C_UNK *, M2C_UNK, s32, s32); /* extern */
-M2C_UNK func_800E542C(M2C_UNK *, s32);              /* extern */
+M2C_UNK writeSlotLabel(M2C_UNK *, s32);              /* extern */
 
 void func_800E5300(s32 arg0, M2C_UNK arg1, u16 arg2, s32 arg3) {
     char sp18[0x10];
 
-    func_800E542C(sp18, arg0 & 0xFF);
+    writeSlotLabel(sp18, arg0 & 0xFF);
     func_800E5360(1, sp18, arg1, arg2 & 0xFFFF, arg3);
 }

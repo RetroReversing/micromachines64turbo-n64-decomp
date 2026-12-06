@@ -23,30 +23,30 @@ extern M2C_UNK D_800CDBA8;
 extern M2C_UNK D_800CDBB0;
 extern M2C_UNK D_800CDBB4;
 
-void func_800E542C(s32 arg0, s32 arg1) {
-    M2C_UNK sp18;
-    u32 temp_v1;
+/* Writes the fixed label string for slot kinds 0 to 4 to dest, or formats a numbered label for other kinds. */ void writeSlotLabel(s32 dest, s32 index) {
+    M2C_UNK label;
+    u32 kind;
 
-    temp_v1 = arg1 & 0xFF;
-    switch (temp_v1) {
+    kind = index & 0xFF;
+    switch (kind) {
     case 0:
-        copyString(arg0, &D_800CDB80, arg1);
+        copyString(dest, &D_800CDB80, index);
         return;
     case 1:
-        copyString(arg0, &D_800CDB88, arg1);
+        copyString(dest, &D_800CDB88, index);
         return;
     case 2:
-        copyString(arg0, &D_800CDB90, arg1);
+        copyString(dest, &D_800CDB90, index);
         return;
     case 3:
-        copyString(arg0, &D_800CDB9C, arg1);
+        copyString(dest, &D_800CDB9C, index);
         return;
     case 4:
-        copyString(arg0, &D_800CDBA8, arg1);
+        copyString(dest, &D_800CDBA8, index);
         return;
     default:
-        sprintf(&sp18, &D_800CDBB0, arg1 & 0xFF);
-        func_800E5360(0, &sp18, &D_800CDBB4, 6, arg0);
+        sprintf(&label, &D_800CDBB0, index & 0xFF);
+        func_800E5360(0, &label, &D_800CDBB4, 6, dest);
         return;
     }
 }
