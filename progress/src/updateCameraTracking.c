@@ -1,12 +1,12 @@
 s32 setRacerTrackProbes(s32 *, s16, s16, s16, s32);
-s32 func_800E4640(s32 *, s32, s32, s32);
+s32 setCameraTarget(s32 *, s32, s32, s32);
 s32 func_800E4950(s32, s32);
 s32 stepCameraSway(s32 *);
 s32 func_802345E8_code_8022EED0(f32 *);
 void *getFlyCameraTarget(void);
 s32 func_80236DE4_code_8022EED0();
 extern s8 sequenceTweenBusy;
-extern s8 D_80100669;
+extern s8 cameraLeashEnabled;
 extern s8 D_8010066A;
 extern s32 leashRadius;
 extern s32 cameraState;
@@ -96,23 +96,23 @@ inline static s8 *inline_fn()
     }
     if (D_802440A4 == 0) {
         sequenceTweenBusy = 0;
-        D_80100669 = 1;
+        cameraLeashEnabled = 1;
         D_8010066A = 0;
         leashRadius = 0x14;
-        func_800E4640(camera, cameraOffset[0], cameraOffset[1], cameraOffset[2]);
+        setCameraTarget(camera, cameraOffset[0], cameraOffset[1], cameraOffset[2]);
     } else if (D_802440A4 == 2) {
         func_800E4950(1, 1);
         sequenceTweenBusy = 0;
-        D_80100669 = 1;
+        cameraLeashEnabled = 1;
         D_8010066A = 1;
         leashRadius = 0xA;
-        func_800E4640(camera, cameraOffset[0], cameraOffset[1], cameraOffset[2]);
+        setCameraTarget(camera, cameraOffset[0], cameraOffset[1], cameraOffset[2]);
         setRacerTrackProbes(&cameraState, *((s16 *) (((char *) (&D_80244042)) + 0)), *((s16 *) (((char *) (&D_80244042)) + 2)), *((s16 *) (((char *) (&D_80244042)) + (-2))), 1);
     } else {
         temp_a0 = 0x1E;
         if (D_802440B4 == 0) {
             func_800E4950(1, temp_a0);
-            func_800E4640(camera, cameraOffset[0], cameraOffset[1], cameraOffset[2]);
+            setCameraTarget(camera, cameraOffset[0], cameraOffset[1], cameraOffset[2]);
         } else {
             if (D_802440A8.f0 == targetPos[0]) {
                 temp_a0_b1 = 0xA;
@@ -122,13 +122,13 @@ inline static s8 *inline_fn()
                     }
                 } else {
                     func_800E4950(1, temp_a0_b1);
-                    func_800E4640(camera, cameraOffset[0], cameraOffset[1], cameraOffset[2]);
+                    setCameraTarget(camera, cameraOffset[0], cameraOffset[1], cameraOffset[2]);
                 }
             } else {
                 block_21:
                 temp_a0 = 0xA;
                 func_800E4950(1, temp_a0);
-                func_800E4640(camera, cameraOffset[0], cameraOffset[1], cameraOffset[2]);
+                setCameraTarget(camera, cameraOffset[0], cameraOffset[1], cameraOffset[2]);
             }
         }
         if ((*((u8 *) (((char *) camera) + 0x66))) != 0) {

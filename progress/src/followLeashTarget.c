@@ -20,7 +20,7 @@ s32 fixedSin12(s32);
 s32 fixedCos12(s32);
 f32 sqrtf(f32);
 s32 atan2Angle(s32, s32);
-extern s8 D_80100669;
+extern s8 cameraLeashEnabled;
 extern u8 D_8010066A;
 extern s32 leashRadius;
 
@@ -52,7 +52,7 @@ void followLeashTarget(void *racer, s32 targetX, s32 targetY, s32 targetZ) {
         D_8010066A = 0;
         M2C_FIELD(racer, s8 *, 0x68) = 1;
         M2C_FIELD(racer, s16 *, 0x74) = 0x3E8;
-        D_80100669 = 0;
+        cameraLeashEnabled = 0;
         M2C_FIELD(racer, s32 *, 0x18) = targetX;
         M2C_FIELD(racer, s32 *, 0x1C) = targetY;
         M2C_FIELD(racer, s32 *, 0x20) = targetZ;
@@ -65,7 +65,7 @@ void followLeashTarget(void *racer, s32 targetX, s32 targetY, s32 targetZ) {
         M2C_FIELD(racer, s32 *, 0x1C) = targetY;
         if (var_s2 < leashRadius)
         {
-            D_80100669 = 0;
+            cameraLeashEnabled = 0;
             D_8010066A = 0;
             goto block_12;
         }

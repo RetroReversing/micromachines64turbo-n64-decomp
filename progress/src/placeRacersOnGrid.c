@@ -20,7 +20,7 @@ extern char gridOffsetX[];
 extern char gridOffsetZ[];
 extern s32 currentRacerIndex;
 extern s32 gridRotation;
-extern s8 D_80100669;
+extern s8 cameraLeashEnabled;
 extern s8 D_8010066A;
 extern char raceObjects[];
 typedef struct { u16 f0; u8 pad[622]; } Slot_802082E6;
@@ -84,7 +84,7 @@ void placeRacersOnGrid(void) {
             slot += 1;
         } while (slot < raceObjectCount);
     }
-    D_80100669 = 1;
+    cameraLeashEnabled = 1;
     D_8010066A = 1;
     currentRacerIndex = -1;
 }

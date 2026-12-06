@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800E4640(s32, s32, s32, s32);               /* extern */
+M2C_UNK setCameraTarget(s32, s32, s32, s32);               /* extern */
 extern s32 currentRacerIndex;
 extern M2C_UNK racerPosX;
 extern M2C_UNK racerPosZ;
@@ -22,5 +22,5 @@ void func_80041144(s32 arg0) {
     s32 temp_v0;
 
     temp_v0 = currentRacerIndex * 0x9c;
-    func_800E4640(arg0, *(&racerPosX + temp_v0), *(&racerPosZ + temp_v0), *(&D_80208284 + temp_v0));
+    setCameraTarget(arg0, *(&racerPosX + temp_v0), *(&racerPosZ + temp_v0), *(&D_80208284 + temp_v0));
 }

@@ -18,7 +18,7 @@ extern s32 activeScriptCount;
 extern s32 D_800B8644;
 extern s32 settleTarget;
 extern s32 settleTimer;
-extern s8 D_80100669;
+extern s8 cameraLeashEnabled;
 
 typedef struct {
     s32 m0;
@@ -141,6 +141,6 @@ extern IndexedRow scriptSlotTimers[];
     func_8003C9B4(vehicle);
     func_8003C9E8(vehicle);
     if ((raceMode == 1) || (currentRacerIndex == *(s16 *)((s8 *)vehicle + 0x216))) {
-        D_80100669 = 1;
+        cameraLeashEnabled = 1;
     }
 }

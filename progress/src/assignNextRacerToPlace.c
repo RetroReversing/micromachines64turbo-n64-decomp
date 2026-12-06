@@ -7,7 +7,7 @@ extern s32 racerSlotCount;
 extern s8 countdownBeepReady;
 extern u8 startGridPositions[];
 extern s16 startGridFallbackPos;
-extern s8 D_80100669;
+extern s8 cameraLeashEnabled;
 extern u8 raceObjects[];
 extern u8 D_802082D6[];
 extern u8 D_802082D7[];
@@ -97,7 +97,7 @@ void assignNextRacerToPlace(void *playerObj)
                     }
                     while (((s32) racerIdx) < racerSlotCount);
                 }
-                D_80100669 = 1;
+                cameraLeashEnabled = 1;
                 showRacerNameBanner(currentRacerIndex);
                 spawnRaceMessage(0);
             }

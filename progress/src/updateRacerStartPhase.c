@@ -18,12 +18,12 @@ s32 placeRacersOnGrid();                            /* extern */
 s32 pollRaceStartGate(void *);                          /* extern */
 s32 recycleListNode(void *);                      /* extern */
 s32 func_800D07F8(s32, s32 *, s16);     /* extern */
-s32 func_800E4640(s32 *, s32, s32, s32);    /* extern */
+s32 setCameraTarget(s32 *, s32, s32, s32);    /* extern */
 extern s32 raceMode;
 extern s32 currentRacerIndex;
 extern s32 racerSlotCount;
 extern u8 gridPlacementPending;
-extern s8 D_80100669;
+extern s8 cameraLeashEnabled;
 extern s32 cameraState;
 extern s32 D_801252F4;
 extern s32 func_80054B20;
@@ -66,7 +66,7 @@ extern s32 func_80054B20;
 block_15:
                 if (gridPlacementPending != 0) {
                     placeRacersOnGrid();
-                    D_80100669 = 1;
+                    cameraLeashEnabled = 1;
                     gridPlacementPending = 0;
                 } else {
                     func_8003E854(racer);
@@ -78,9 +78,9 @@ block_15:
                         posX = (*(s32 *)((s8 *)racer + 0)) / 0x100;
                         posY = (*(s32 *)((s8 *)racer + 4)) / 0x100;
                         posZ = (*(s32 *)((s8 *)racer + 8)) / 0x100;
-                        func_800E4640(&cameraState, posX, posY, posZ);
+                        setCameraTarget(&cameraState, posX, posY, posZ);
                     } else if ((*(s16 *)((s8 *)racer + 0x216)) < racerSlotCount) {
-                        D_80100669 = 1;
+                        cameraLeashEnabled = 1;
                     }
                 }
             }

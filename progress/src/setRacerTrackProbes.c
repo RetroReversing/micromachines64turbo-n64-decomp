@@ -1,5 +1,5 @@
 s32 updateTrackProbe(s16, void *, s16);
-extern u8 D_8010066B;
+extern u8 cameraHoldFlag;
 extern s32 D_8012502A;
 /* Places a racer's three track probes along its track position, wrapping the third probe's position to the nearest lap-half. */ void setRacerTrackProbes(void *racer, s16 probeX0, long probeX1, s16 trackPos, u16 probeRange)
 {
@@ -9,7 +9,7 @@ extern s32 D_8012502A;
   void *probeTarget;
   void *__repair_phase_var_a1;
   wrappedPos = trackPos;
-  if (D_8010066B != 0)
+  if (cameraHoldFlag != 0)
   {
     updateTrackProbe(*((s16 *) (((char *) (&D_8012502A)) + 0)), racer + 0x80, 0x46);
     updateTrackProbe(*((s16 *) (((char *) (&D_8012502A)) + 2)), racer + 0x94, 0x46);

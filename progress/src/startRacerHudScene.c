@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK applyPhysicsTuning(void *);                      /* extern */
 M2C_UNK func_8006EFB0();                            /* extern */
 extern s32 raceHudPage;
-extern s8 D_80100669;
+extern s8 cameraLeashEnabled;
 
 void startRacerHudScene(void *arg0) {
 
@@ -29,5 +29,5 @@ void startRacerHudScene(void *arg0) {
         M2C_FIELD(arg0, s16 *, 0x11C) = 0x24;
     }
     applyPhysicsTuning(arg0);
-    D_80100669 = 1;
+    cameraLeashEnabled = 1;
 }

@@ -10,7 +10,7 @@ s32 updateRacerTrackProbes(s32 *, s32);
 extern s32 raceMode;
 extern u8 altSoundMode;
 extern s32 D_80094190;
-extern s8 D_8010066B;
+extern s8 cameraHoldFlag;
 extern s32 cameraState;
 unsigned long setupRaceObject(void *arg0, u32 arg1)
 {
@@ -98,7 +98,7 @@ unsigned long setupRaceObject(void *arg0, u32 arg1)
       *((s32 *) (((u8 *) arg0) + 0xD8)) = (*((s32 *) (((u8 *) arg0) + 4))) >> 8;
       if ((raceMode == 1) || ((*((s16 *) (((u8 *) arg0) + 0x216))) == 0))
     {
-      D_8010066B = 1;
+      cameraHoldFlag = 1;
       updateRacerTrackProbes(&cameraState, 0);
     }
       return;
@@ -115,7 +115,7 @@ unsigned long setupRaceObject(void *arg0, u32 arg1)
       func_800D3724(arg0);
       if ((raceMode == 1) || ((*((s16 *) (((u8 *) arg0) + 0x216))) == 0))
     {
-      D_8010066B = 0;
+      cameraHoldFlag = 0;
       updateRacerTrackProbes(&cameraState, 0);
     }
       return;

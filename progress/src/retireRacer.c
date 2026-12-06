@@ -17,7 +17,7 @@ M2C_UNK assignStartGridSlot(s32);                         /* extern */
 M2C_UNK resetRacerRespawn();                            /* extern */
 extern s32 gRacerCount;
 extern s32 D_800AD1AC;
-extern s8 D_80100669;
+extern s8 cameraLeashEnabled;
 
 void retireRacer(s32 arg0) {
     resetRacerRespawn();
@@ -26,5 +26,5 @@ void retireRacer(s32 arg0) {
     }
     func_800531E8(arg0);
     D_800AD1AC -= 1;
-    D_80100669 = 1;
+    cameraLeashEnabled = 1;
 }

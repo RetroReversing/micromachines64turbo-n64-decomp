@@ -13,7 +13,7 @@ s32 freeObjectNode(void *);
 void *func_800CEB10(s32);
 s32 findTrackCellById(s32 *, s32);
 s32 func_800E428C(void *, s16, s16, s16);
-s32 func_800E4640(s32 *, s32, s32, s32);
+s32 setCameraTarget(s32 *, s32, s32, s32);
 s32 func_800E4950(s32, s32);
 extern s32 raceObjectCount;
 extern s32 raceHudPage;
@@ -30,7 +30,7 @@ extern s32 D_800AD1AC;
 extern s32 racerSlotCount;
 extern s32 gridRotation;
 extern s16 D_800BD398;
-extern s8 D_80100669;
+extern s8 cameraLeashEnabled;
 extern u8 D_80108740;
 extern s32 raceStartGateSlot;
 extern s32 D_8012509C;
@@ -71,7 +71,7 @@ void func_800CF388(void *arg0) {
         var_a1 = (*(s32 *)((s8 *)temp_s0 + 0)) / 0x100;
         var_a2 = (*(s32 *)((s8 *)temp_s0 + 4)) / 0x100;
         var_a3 = (*(s32 *)((s8 *)temp_s0 + 8));
-        func_800E4640(&cameraState, var_a1, var_a2, var_a3 / 0x100);
+        setCameraTarget(&cameraState, var_a1, var_a2, var_a3 / 0x100);
         func_8006EFB0(temp_s0);
         (*(s32 *)((s8 *)temp_s0 + 0x1F4)) = (s32) D_80094190;
         (*(u8 *)((s8 *)var_s4 + 0x14)) = 1U;
@@ -180,7 +180,7 @@ void func_800CF388(void *arg0) {
         }
         func_80066C60((s16) var_s6);
         if (vec3Length((*(s32 *)((s8 *)&D_80125298 + 0)) - racerPosX, (*(s32 *)((s8 *)&D_80125298 + 4)) - racerPosZ, (*(s32 *)((s8 *)&D_80125298 + 8)) - D_80208284, (*(s32 *)((s8 *)&D_80125298 + 0))) <= 0x1869F) {
-            D_80100669 = 1;
+            cameraLeashEnabled = 1;
             func_800E4950(1, 0x1E);
         } else {
             (*(s16 *)((s8 *)&D_801252F4 + 0)) = 0x3E8;

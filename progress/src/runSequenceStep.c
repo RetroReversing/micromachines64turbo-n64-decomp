@@ -28,7 +28,7 @@ typedef struct
 extern Slot_800B8584 scriptSlotActive[];
 extern s32 D_800B8594;
 extern u8 D_800B8640;
-extern s8 D_80100669;
+extern s8 cameraLeashEnabled;
 extern s32 cameraState;
 extern s32 D_80125298;
 extern u8 D_801252E6;
@@ -80,7 +80,7 @@ void runSequenceStep(void)
         return;
       }
         startSequenceTween(*((s16 *) (((char *) temp_s3) + 2)), *((s16 *) (((char *) temp_s3) + 4)), *((s16 *) (((char *) temp_s3) + 6)), 0, (s32) (*((s16 *) (((char *) temp_s3) + 8))));
-        D_80100669 = 0;
+        cameraLeashEnabled = 0;
         return;
 
       case 1:
@@ -203,7 +203,7 @@ void runSequenceStep(void)
           }
         }
 
-        D_80100669 = 0;
+        cameraLeashEnabled = 0;
         {
           s32 param = *((s16 *) (((char *) temp_s3) + 8));
           startSequenceTween(sp20[0], sp20[1], sp20[2], 1, param);
@@ -237,7 +237,7 @@ void runSequenceStep(void)
       }
 
       case 7:
-        D_80100669 = 0;
+        cameraLeashEnabled = 0;
         var_a0 = (s32) (*((s16 *) (((char *) temp_s3) + 2)));
         var_a1 = (s32) (*((s16 *) (((char *) temp_s3) + 4)));
         var_a2 = (s32) (*((s16 *) (((char *) temp_s3) + 6)));

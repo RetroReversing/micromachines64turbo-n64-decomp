@@ -17,7 +17,7 @@ M2C_UNK func_80061320(M2C_UNK, s32, s32);           /* extern */
 M2C_UNK func_800D3EE8();                            /* extern */
 M2C_UNK updateRacerTrackProbes(M2C_UNK *, M2C_UNK);          /* extern */
 extern u8 D_800B8640;
-extern s8 D_8010066B;
+extern s8 cameraHoldFlag;
 extern M2C_UNK cameraState;
 extern s32 D_80125298;
 
@@ -33,11 +33,11 @@ extern s32 D_80125298;
     func_80061320(0xFA, swayStep, (fixedSin12(phase + 0x820) + 0x1000) / 33);
     if (D_80125298 < 0x2EE0) {
         if (D_800B8640 != 0) {
-            D_8010066B = 0;
+            cameraHoldFlag = 0;
         }
     } else if (D_800B8640 == 0) {
         func_800D3EE8();
-        D_8010066B = 1;
+        cameraHoldFlag = 1;
         updateRacerTrackProbes(&cameraState, 0);
     }
 }

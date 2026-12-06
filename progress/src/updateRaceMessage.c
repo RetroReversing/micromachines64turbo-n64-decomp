@@ -18,7 +18,7 @@ s32 getRacerPlace();
 s32 getRaceResultValue();
 s32 func_8006EFB0();
 s32 freeObjectNode();
-s32 func_800E4640();
+s32 setCameraTarget();
 s32 func_800E4950();
 s32 func_800E5900();
 extern s32 raceMode;
@@ -46,7 +46,7 @@ extern char D_802083F0[];
             posX += 0xFF;
         }
         posY = (*(s32 *)((s8 *)racer + 4));
-        func_800E4640(cameraState, posX >> 8, posY / 0x100, ((*(s32 *)((s8 *)racer + 8))) / 0x100);
+        setCameraTarget(cameraState, posX >> 8, posY / 0x100, ((*(s32 *)((s8 *)racer + 8))) / 0x100);
         func_8006EFB0(racer);
         (*(s32 *)((s8 *)racer + 0x1F4)) = (s32) D_80094190;
         (*(u8 *)((s8 *)message + 0xE)) = 1U;

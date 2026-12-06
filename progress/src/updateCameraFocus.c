@@ -12,7 +12,7 @@ extern char D_802082B8[];
 extern char D_802082D4[];
 extern char D_80208308[];
 void *findCameraFocusRacer(void);
-void func_800E4640(void *arg0, s32 arg1, s32 arg2, s32 arg3);
+void setCameraTarget(void *arg0, s32 arg1, s32 arg2, s32 arg3);
 void updateRacerTrackProbes(void *arg0, u16 arg1);
 void stepCameraSway(void *arg0, s32 arg1, s32 arg2);
 void func_8003F7CC(void *arg0);
@@ -86,7 +86,7 @@ s32 __repair_phase_sel;
                 focusBounds.w[0] = centerX;
                 centerZ = (maxZ + minZ) / 2;
                 focusBounds.w[1] = centerZ;
-                func_800E4640(camera, centerX, centerZ, focusBounds.w[2]);
+                setCameraTarget(camera, centerX, centerZ, focusBounds.w[2]);
                 __repair_phase_sel = (u32) (findCameraFocusRacer());
                 if (((void *) __repair_phase_sel) == NULL) {
                     viewType = 0;
@@ -119,7 +119,7 @@ s32 __repair_phase_sel;
             focusHeight = *(s32 *)(D_80208284 + currentRacerIndex * 0x270);
             *(u8 *)((s8 *)camera + 0x67) = 1;
         }
-        func_800E4640(camera, c0, c1, focusHeight);
+        setCameraTarget(camera, c0, c1, focusHeight);
         viewParam = *(u8 *)(*(s8 **)(D_802082B8 + currentRacerIndex * 0x270) + 7);
         updateRacerTrackProbes(camera, viewParam);
     }
