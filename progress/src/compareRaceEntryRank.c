@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 
 extern s32 gameState;
 
-s32 func_80058E40(void *arg0, void *arg1) {
+/* Sort comparator: orders two race entries by the rank word (offset 0x416) of the racers they point to, ascending. */ s32 compareRaceEntryRank(void *entryA, void *entryB) {
     s32 *__base_D_80096A0C;
-    s32 temp;
-    u16 *temp2;
-    s32 first;
+    s32 racerBase;
+    u16 *rankPtr;
+    s32 rankA;
     __base_D_80096A0C = &gameState;/*__repair_loop_weight*/do {
-    temp = *__base_D_80096A0C;} while (0);
-    do { temp2 = (u16 *)((s8 *)(temp + ((*(u8 *)((s8 *)arg1 + 0xA)) * 0x510)) + 0x416); } while (0);
-    first = (*temp2);
-    temp = temp + ((*(u8 *)((s8 *)arg0 + 0xA)) * 0x510);
-    return first - (*(u16 *)((s8 *)temp + 0x416));
+    racerBase = *__base_D_80096A0C;} while (0);
+    do { rankPtr = (u16 *)((s8 *)(racerBase + ((*(u8 *)((s8 *)entryB + 0xA)) * 0x510)) + 0x416); } while (0);
+    rankA = (*rankPtr);
+    racerBase = racerBase + ((*(u8 *)((s8 *)entryA + 0xA)) * 0x510);
+    return rankA - (*(u16 *)((s8 *)racerBase + 0x416));
 }

@@ -1947,7 +1947,7 @@
   "score_after": 8
  },
  {
-  "function": "func_80058E40",
+  "function": "compareRaceEntryRank",
   "text": "Hand-off of func_80058E40: best 10 (2 differing rows) in /tmp/dd-mm-h3/work/func_80058E40.best.c.\n\nRemaining rows (marker | target | candidate):\n  r | addu $a2, $a2, $v0 | addu $v0, $v0, $a2\n  r | lhu $v0, 0x416($a2) | lhu $v0, 0x416($v0)\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $a2 (2 rows):\n  why not $a2: block-local: local-alloc gives quantities registers in priority order and $a2 was taken or tied up in that block (also in $a2: pseudo 75 (0.09)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a2: block-local: local-alloc gives quantities registers in priority order and $a2 was taken or tied up in that block (also in $a2: pseudo 75 (0.09)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a2: block-local: local-alloc gives quantities registers in priority order and $a2 was taken or tied up in that block (also in $a2: pseudo 75 (0.09)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $a2 where the target has $v0 (1 row):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 76 (2.00), pseudo 79 (2.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - saved draft (m2c, paired temp pointers): 10 (2 regalloc rows: target reuses the base register for the arg0 address, addu a2,a2,v0, and the second lhu uses a2)\n  - reassign base temp = temp + mul0 before the return: 265 (first lhu merged into the return)\n  - u16 first = *temp2 then off0 = mul; first - *(temp+off0): 260 (first load sinks past the multiply)\n  - forced multiply register off0 with temp = temp + off0: 265\n  - volatile-pinned first load: 350\n  - second address spellings (temp + mul, mul + temp, nested parens, *(...) form): all 10\n\nFindings:\ncse.c ~4436 puts a register second in a commutative op when the other operand is an expression; expand_binop (optabs.c ~405) swaps when the destination equals operand 1. Same-register accumulate of a call result was solved on func_800E6280 by a separate destination (temp = call + acc; acc = temp). Not yet solved here: the base pointer dies on its second use and the target ties its output to it.",
   "by": "manual-0ca9696512144e3f",
   "created_at": 1795700216.300591,
@@ -1971,7 +1971,7 @@
   "score_after": 15
  },
  {
-  "function": "func_80058E40",
+  "function": "compareRaceEntryRank",
   "text": "[Released without compiling it once; notes not checked by a compile.] Saved draft is 10 (two regalloc rows on the arg0 address base register). Tried base reassignment, forced multiply register, early loads and volatile pin: all worse. Handoff note is on the function.",
   "by": "manual-0ca9696512144e3f",
   "created_at": 1795700232.853916,
@@ -5016,6 +5016,15 @@
   "score_before": 105,
   "score_after": 100,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:7b41e43cc1077379ca535d92d08ccdadb5d98fdbae062f33850dc1a219f8de64"
+ },
+ {
+  "function": "getViewTransform",
+  "text": "Matched with `typedef struct { s32 f[8]; } CopyStruct; extern CopyStruct D_800B37E0; void func_8004BED0(CopyStruct *arg0) { *arg0 = D_800B37E0; }`. Note the 100%-similar twins func_8004BC40 / func_8004BBF0 use the opposite direction (`global = *arg0`); check which side is loaded before adapting a twin.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795895494.23551,
+  "score_before": 80,
+  "score_after": 0,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:ad0dd8eb49c3a58e3d97f1d9fb99f079bcb37bf74f14e01f3a86800bd00c4592"
  },
  {
   "function": "applyRotationToTransformSlot",
@@ -23664,6 +23673,14 @@
   "score_after": 601
  },
  {
+  "function": "getViewTransform",
+  "text": "Profile probe: this saved C scores 690 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g -fforce-addr (the target reads offsets off a register holding a symbol's address), 1035 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795825854.423871,
+  "score_before": 1035,
+  "score_after": 690
+ },
+ {
   "function": "func_800366F0",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 150 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (another optimisation level of its compiler), the saved C scores 835 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -24694,6 +24711,14 @@
   "created_at": 1795875158.941462,
   "score_before": 22712,
   "score_after": 11145
+ },
+ {
+  "function": "getViewTransform",
+  "text": "Profile probe: this saved C scores 535 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g -fforce-addr (the target reads offsets off a register holding a symbol's address), 870 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795879345.657734,
+  "score_before": 870,
+  "score_after": 535
  },
  {
   "function": "allocRecordGrid",
@@ -57425,28 +57450,12 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
  },
  {
-  "function": "getViewTransform",
-  "text": "Matched with `typedef struct { s32 f[8]; } CopyStruct; extern CopyStruct D_800B37E0; void func_8004BED0(CopyStruct *arg0) { *arg0 = D_800B37E0; }`. Note the 100%-similar twins func_8004BC40 / func_8004BBF0 use the opposite direction (`global = *arg0`); check which side is loaded before adapting a twin.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795895494.23551,
-  "score_before": 80,
-  "score_after": 0,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:ad0dd8eb49c3a58e3d97f1d9fb99f079bcb37bf74f14e01f3a86800bd00c4592"
- },
- {
-  "function": "getViewTransform",
-  "text": "Profile probe: this saved C scores 690 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g -fforce-addr (the target reads offsets off a register holding a symbol's address), 1035 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795825854.423871,
-  "score_before": 1035,
-  "score_after": 690
- },
- {
-  "function": "getViewTransform",
-  "text": "Profile probe: this saved C scores 535 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g -fforce-addr (the target reads offsets off a register holding a symbol's address), 870 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795879345.657734,
-  "score_before": 870,
-  "score_after": 535
+  "function": "func_8003F7CC",
+  "text": "Verified 1536 (36 advisory mismatch rows). Main regions: iteration count sp+bc vs +9c, two volatile address workarounds, first raceObjects base hoisted, v1 vs v0 for second-loop stride, and six post-mflo nops. Padded scratch aggregate scored 2387, isolated removal of the pivot/origin workarounds scored 2021/1754. Diagnostic current source on sn-n64-272-0001-as0004 at -O1 scored 936 (receipt c939842eb61922275327), no profile applied.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796548903.819989,
+  "score_before": 1536,
+  "score_after": 1536,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:a6b5b7769faa0694cda50966121e6cb6a1c830cd883f9e032c174c007bb1d5ed"
  }
 ]

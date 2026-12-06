@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 M2C_UNK sortElementsByCompare(s32, s32, M2C_UNK, M2C_UNK *); /* extern */
 extern s32 raceObjectCount;
 extern s32 gameState;
-extern M2C_UNK func_80058E40;
+extern M2C_UNK compareRaceEntryRank;
 
 void func_80058FA4(void) {
-    sortElementsByCompare(gameState + 0x2980, raceObjectCount, 0x10, &func_80058E40);
+    sortElementsByCompare(gameState + 0x2980, raceObjectCount, 0x10, &compareRaceEntryRank);
 }
