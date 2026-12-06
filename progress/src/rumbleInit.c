@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80037B80();                            /* extern */
+M2C_UNK initRumbleMesgQueue();                            /* extern */
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK *, s32); /* extern */
 M2C_UNK osStartThread(M2C_UNK *);                   /* extern */
@@ -27,7 +27,7 @@ extern s8 rumbleStopped;
 extern M2C_UNK rumbleThreadMain;
 
 /* Sets up the rumble message queues and starts the rumble thread, then clears the disabled and stopped flags. */ void rumbleInit(void) {
-    func_80037B80();
+    initRumbleMesgQueue();
     osCreateMesgQueue(&gRumbleRequestQueue, &D_800B0258, 1);
     osCreateMesgQueue(&gRumbleReplyQueue, &D_800B0278, 1);
     osCreateThread(&D_800B0280, 8, &rumbleThreadMain, 0, &gRumblePaks, 0xB);

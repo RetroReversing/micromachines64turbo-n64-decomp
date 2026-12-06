@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
-extern M2C_UNK D_800B2600;
+extern M2C_UNK rumbleMesgQueue;
 
 void func_80037BC4(void) {
     M2C_UNK sp10;
 
-    osRecvMesg(&D_800B2600, &sp10, 1);
+    osRecvMesg(&rumbleMesgQueue, &sp10, 1);
 }
