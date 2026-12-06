@@ -3,7 +3,7 @@ extern u8 pulseRising;
 extern u16 pulseLevel;
 extern u8 pulseColour;
 
-/* Sets the object's highlight flag and draws it with a colour that pulses between 10 and 255 while active, or in grey when inactive. */ void drawPulsingHighlight(void *object, s32 active) {
+/* Sets the object's highlight flag and draws it with a pulse colour whose level ramps between 100 and 255 while active, or in grey when inactive. */ /* Sets the object's highlight flag and draws it with a colour that pulses between 10 and 255 while active, or in grey when inactive. */ void drawPulsingHighlight(void *object, s32 active) {
     u16 newLevel;
     u8 colour;
 
