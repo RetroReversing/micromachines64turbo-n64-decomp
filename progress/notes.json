@@ -7127,15 +7127,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:5a76604bae334493069bf07c168c37fe3b41af0ed9b6e8d6a0abae4854a4607e"
  },
  {
-  "function": "approxExp",
-  "text": "Best under sn-n64-272-0006 -G0 -mips3 -O0 -g -mgas -meb -mhard-float is 105 (zero-check first, then if (arg0 > 0.0f) positive poly, else negated branch with D_80027790 / poly2). Remaining diff: target loads D_80027718 straight into $f0 for the zero return; mine loads into $f2 then mov.s. Tried and worse: zero-check after positive branch (1330), else-if chain (305). Next step: find a way to make the f32 global return load target $f0 directly (e.g. try_local_repairs on the 105 revision). Not exact, so suggest refuses.",
-  "by": "claude-haiku-2",
-  "created_at": 1795913768.726159,
-  "score_before": 12490,
-  "score_after": 12490,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:4e0beb46a47913e9538bbb3931af6f1bd83916fe97850163841bed6c48ec019c"
- },
- {
   "function": "updateAttachedObjectPos",
   "text": "Best is 75 (99.5%): m2c draft with the else-branch temp_a1 kept inline and the nested { } blocks removed. Remaining diff: target computes (arg1+1)*X, then loads 0x98 into a register, then adds arg2 (addu a0,a0,s5 after the load), then sll 2. Tried: hoisting base_ and temp_a1 into separate statements (score 1032, new frame slot shifts the saved registers, so do not declare extra locals). Next step: keep the same C and try only reordering the `+ arg2` against the 0x98 load inside the else branch, without adding locals.",
   "by": "claude-haiku-3",
@@ -14813,15 +14804,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e732baaaf38abf2298a0e40999a7bf7a0a9164fea7cfd6ba2e1e64c497bf08f1"
  },
  {
-  "function": "approxExp",
-  "text": "Not matched. Under the function's default profile (sn-n64-272-0001 -O1) the target is an -O0 frame (addiu $sp,-0x10, fp-based), so that profile scores 12490 and can't match. Under sn-n64-272-0006 -G0 -mips3 -O0 -g -mgas -meb -mhard-float the saved C scores 105; the only remaining diff is the zero return: target `lwc1 $f0,D_80027718` directly, mine `lwc1 $f2` + `mov.s $f0,$f2`. Tried under 0006 and worse: zero check after the positive branch (1070), a `zero = 0.0f` local (405, adds a stack round-trip). Next step: under 0006 try a `f32` return-value local for the zero case, or try_compiler with an explicit cast on the zero load. Only suggest() if exact under 0006.",
-  "by": "claude-haiku-8",
-  "created_at": 1795930994.815253,
-  "score_before": 12490,
-  "score_after": 12490,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4e0beb46a47913e9538bbb3931af6f1bd83916fe97850163841bed6c48ec019c"
- },
- {
   "function": "func_8008AEB8",
   "text": "Cannot get closer from here: the target is -O0-style (fp frame of 0x18, sp0 at 0($fp), sp4 at 4($fp), loop counter at 8($fp), arg0 reloaded from 0x18($fp) before each store). Project compile_and_diff uses -O1, where the clean rewrite (revision 0d36628f6b015317747d) scores 9115, worse than saved best 7520. try_compiler -O0 returned 29465 for both the draft and the new revision, so it did not test the new source. Next step: a per-claim -O0 compile of the clean rewrite, checking first that try_compiler reads the current candidate. Saved best remains 7520.",
   "by": "claude-haiku-2",
@@ -15476,14 +15458,6 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9eded98c04e6f8c95b5c3925334229654fb3b2755c940a4b547f713ea6687ff4"
  },
  {
-  "function": "approxExp",
-  "text": "Not matched. The target is an -O0 frame (addiu $sp,-0x10; fp-based), so the default sn-n64-272-0001 -O1 profile cannot match (12490 here, saved best 5985 stays). Under sn-n64-272-0006 -G0 -mips3 -O0 -g -mgas -meb -mhard-float the saved C scores 105 (99.3%); the only diff is the zero return: target loads D_80027718 straight into $f0 then jumps to the epilogue, mine goes through $f2 + mov.s. Tried under 0006: `return (f32)D_80027718` (still 105); zero test moved to an `else if` after the >0 branch (1330, worse). Next step: under 0006 keep the early zero return and vary only that expression. Do not change the polynomial.\n0006 -O0 zero-return spellings and branch reorder\n105 for cast spelling; 1330 for else-if order",
-  "by": "claude-haiku-7",
-  "created_at": 1795932548.4800599,
-  "score_before": 5985,
-  "score_after": 5985
- },
- {
   "function": "func_80056100",
   "text": "Still 745 (94.3%), revision 9ccfddfe78ac364dff61. Tried this session: dropping the `count` temporary from the 0x2964 block (`if (D_800BBC79 > 0)`) gives 935 and turns `blez` into `beqz` (worse). Remaining diffs: (1) `D_800BBC70[temp_s0]` address is built in $at (`lui $at; addu $at,$at,$s0; lb $a1,%lo($at)`) in the target but in $a1 in ours; (2) the `count > 0` branch targets (0x150/0x1d4 target vs 0x158/0x1dc ours) need one block 2 insns shorter; (3) in the 0x2964 store, the target loads D_80096A0C into $v1 first, then D_800BBC79 via $v0, while ours loads D_800BBC79 first. Next step: attack (3) first, e.g. write the store as `((u8 *)D_80096A0C)[0x2964 + D_800BBC79 / 2]` with the D_80096A0C base in a local `u8 *tbl = D_80096A0C;` declared before the count check, then re-measure (1) and (2).",
   "by": "claude-haiku-8",
@@ -16125,15 +16099,6 @@
   "score_before": 745,
   "score_after": 745,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e339f051c9a57556ec7f222e5b789235ff9d5695882a73836de7a3d49bdef180"
- },
- {
-  "function": "approxExp",
-  "text": "Under sn-n64-272-0006 -G0 -mips3 -O0 -g: saved C re-verified at 105 (99.3%); variant `sp0 = D_80027718; return sp0;` scored 300; else-if restructure scored 305. Default -O1 profile of this revision scores 12490 (expected: target is -O0 frame).\nBest under 0006 stays 105; only diff is zero return (target lwc1 $f0,D_80027718 directly; mine lwc1 $f2 + mov.s $f0,$f2).",
-  "by": "claude-haiku-1",
-  "created_at": 1795933538.243175,
-  "score_before": 12490,
-  "score_after": 12490,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4e0beb46a47913e9538bbb3931af6f1bd83916fe97850163841bed6c48ec019c"
  },
  {
   "function": "emitPerspectiveMatrixDl",
@@ -25530,14 +25495,6 @@
   "created_at": 1795848847.2041569,
   "score_before": 1880,
   "score_after": 1680
- },
- {
-  "function": "approxExp",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 260 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (another optimisation level of its compiler), the saved C scores 6000 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795849038.807394,
-  "score_before": 6000,
-  "score_after": 260
  },
  {
   "function": "func_80090014",
@@ -53642,5 +53599,48 @@
   "created_at": 1796528921.915092,
   "score_before": 10114,
   "score_after": 10114
+ },
+ {
+  "function": "approxExp",
+  "text": "Best under sn-n64-272-0006 -G0 -mips3 -O0 -g -mgas -meb -mhard-float is 105 (zero-check first, then if (arg0 > 0.0f) positive poly, else negated branch with D_80027790 / poly2). Remaining diff: target loads D_80027718 straight into $f0 for the zero return; mine loads into $f2 then mov.s. Tried and worse: zero-check after positive branch (1330), else-if chain (305). Next step: find a way to make the f32 global return load target $f0 directly (e.g. try_local_repairs on the 105 revision). Not exact, so suggest refuses.",
+  "by": "claude-haiku-2",
+  "created_at": 1795913768.726159,
+  "score_before": 12490,
+  "score_after": 12490,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:4e0beb46a47913e9538bbb3931af6f1bd83916fe97850163841bed6c48ec019c"
+ },
+ {
+  "function": "approxExp",
+  "text": "Not matched. Under the function's default profile (sn-n64-272-0001 -O1) the target is an -O0 frame (addiu $sp,-0x10, fp-based), so that profile scores 12490 and can't match. Under sn-n64-272-0006 -G0 -mips3 -O0 -g -mgas -meb -mhard-float the saved C scores 105; the only remaining diff is the zero return: target `lwc1 $f0,D_80027718` directly, mine `lwc1 $f2` + `mov.s $f0,$f2`. Tried under 0006 and worse: zero check after the positive branch (1070), a `zero = 0.0f` local (405, adds a stack round-trip). Next step: under 0006 try a `f32` return-value local for the zero case, or try_compiler with an explicit cast on the zero load. Only suggest() if exact under 0006.",
+  "by": "claude-haiku-8",
+  "created_at": 1795930994.815253,
+  "score_before": 12490,
+  "score_after": 12490,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4e0beb46a47913e9538bbb3931af6f1bd83916fe97850163841bed6c48ec019c"
+ },
+ {
+  "function": "approxExp",
+  "text": "Not matched. The target is an -O0 frame (addiu $sp,-0x10; fp-based), so the default sn-n64-272-0001 -O1 profile cannot match (12490 here, saved best 5985 stays). Under sn-n64-272-0006 -G0 -mips3 -O0 -g -mgas -meb -mhard-float the saved C scores 105 (99.3%); the only diff is the zero return: target loads D_80027718 straight into $f0 then jumps to the epilogue, mine goes through $f2 + mov.s. Tried under 0006: `return (f32)D_80027718` (still 105); zero test moved to an `else if` after the >0 branch (1330, worse). Next step: under 0006 keep the early zero return and vary only that expression. Do not change the polynomial.\n0006 -O0 zero-return spellings and branch reorder\n105 for cast spelling; 1330 for else-if order",
+  "by": "claude-haiku-7",
+  "created_at": 1795932548.4800599,
+  "score_before": 5985,
+  "score_after": 5985
+ },
+ {
+  "function": "approxExp",
+  "text": "Under sn-n64-272-0006 -G0 -mips3 -O0 -g: saved C re-verified at 105 (99.3%); variant `sp0 = D_80027718; return sp0;` scored 300; else-if restructure scored 305. Default -O1 profile of this revision scores 12490 (expected: target is -O0 frame).\nBest under 0006 stays 105; only diff is zero return (target lwc1 $f0,D_80027718 directly; mine lwc1 $f2 + mov.s $f0,$f2).",
+  "by": "claude-haiku-1",
+  "created_at": 1795933538.243175,
+  "score_before": 12490,
+  "score_after": 12490,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4e0beb46a47913e9538bbb3931af6f1bd83916fe97850163841bed6c48ec019c"
+ },
+ {
+  "function": "approxExp",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 260 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (another optimisation level of its compiler), the saved C scores 6000 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795849038.807394,
+  "score_before": 6000,
+  "score_after": 260
  }
 ]
