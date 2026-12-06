@@ -7589,15 +7589,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
  },
  {
-  "function": "updateRotatingMarker",
-  "text": "Clean rewrite from asm: s1 = u16 arg0+0x82; sp10[0]=func_800494A0(arg0->0x80 s16)*4, sp10[1]=func_80049530(...)*2, sp10[2]=0; calls func_8004AD48(arg0+0x60), func_8004AD9C(&D_800958D0), func_8004ADC0(sp10,sp18 s32[3]); arg0->0x80 += 0x40 with %0x1000 wrap when >=0x1001; if ((s16)s1 % 5 == 0) func_8006EA1C(arg0->0x4C, D_80100460) then D_80100460++ wrapping to 0x30 at >=0x40; if s1>=0x41 += of 0x30/0x32/0x34 into 0/4/8 (else self-stores); sums (x + sp18)/256 into 0x10/0x14/0x18; copy 0x12/0x16/0x1A to *(0x4C)+0/2/4; then 0x58 compare with func_800D96C4 and s1-- at 0x82. Compiled: 4035-4230 (revision b818b8b023f05a796d22), far worse than saved best 40. The self-stores and the exact arithmetic on sp18 are being dropped/rescheduled. Next step: start from the saved 40 C and only fix the copy block order; do not use this rewrite as a base.",
-  "by": "claude-haiku-8",
-  "created_at": 1795914643.107197,
-  "score_before": 4230,
-  "score_after": 4035,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:d668f6382dafdcff9e078b6f5a251eed7288ecbd2ca6454bf738372211734ae2"
- },
- {
   "function": "func_800FD6DC_code_800F784C",
   "text": "Not matched. Best score 1450 (91.5%) is the machine draft with gotos kept (revision 2cfee663d54475c32d3b). Three rewrites this session scored worse: (a) `temp_v1 != 0` in the arg0==3 block gave 1515; (b) a structured rewrite with if/else blocks gave 3065, because the sprintf-path message pointer was reloaded into $v0 instead of kept in $s0; (c) try_local_repairs on the saved best only produced goto_leaf, signedness and declaration_order variants, none of which were measured. Why it can't get closer by small edits: the 684-byte body has the arg0==3 tail, the 0x2951 counter update and the sprintf path interleaved in ways the draft's gotos don't reproduce. Next step: start from the sprintf path (lines 1-20 of the target). Reproduce `lui/lw D_80108220` reloading after sprintf with a separate pointer local, then rebuild the arg0==3 tail as one if/else on temp_v1 with 7 and 4 arms.",
   "by": "claude-haiku-5",
@@ -17552,15 +17543,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:133f6d67ba37c68d7dbd40de51543b04c98c66e6b6593e9211a2be63d51a4f51"
  },
  {
-  "function": "updateRotatingMarker",
-  "text": "Not matched. Best 40 (saved_best, rev 70b4a4db6b8099df2a12, mangled source). Clean rewrite (s8 *a param, if s1>=0x41 adds+POS+COPY else noop+POS+COPY) scores 4035. Remaining gap: the target's no-op lw/sw of fields 0,4,8 in the s1<0x41 path are removed by GCC when written as plain `*(s32*)(a+0)=*(s32*)(a+0)`; try the comma/|| form from saved_best that keeps them. Also target stores raw 0x80 value (sh v0) before the sll, ours reuses v1.\nClean rewrite with s8 *a param; POS and COPY duplicated in both arms of if (s1>=0x41).\nscore 4035; no match",
-  "by": "claude-haiku-3",
-  "created_at": 1795938338.2643409,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d668f6382dafdcff9e078b6f5a251eed7288ecbd2ca6454bf738372211734ae2"
- },
- {
   "function": "func_8023FE5C_code_8022EED0",
   "text": "Stalled at 260 after two compiles this claim (no improvement). Moving the loop-start `p = &D_800BD099;` into the loop changed nothing. Remaining diff is the address-temp lifetime around the pre-loop `*p -= 1` and the loop start; the candidate CSEs both into one register. Next step: try a distinct pointer local for the pre-loop decrement, or a compiler_experiments probe of the CSE behaviour.",
   "by": "claude-haiku-7",
@@ -18299,15 +18281,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:89971307e7b67662ae861f486e5c060bbd25b2aa3eb830ad6c424a3f0797dca8"
  },
  {
-  "function": "updateRotatingMarker",
-  "text": "Not matched; saved best 40 stands. Clean rewrite (rev 7ac9ef84227ad511ac17) scores 4010 because the +0x40 store and >=0x1001 wrap shape differ from the target's; further work should start from the saved 40 candidate, not this rewrite.",
-  "by": "claude-haiku-1",
-  "created_at": 1795940077.925892,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d668f6382dafdcff9e078b6f5a251eed7288ecbd2ca6454bf738372211734ae2"
- },
- {
   "function": "func_80238298_code_8022EED0",
   "text": "Not matched. Compiled the saved candidate once (revision 0bc6a504114ac6edd2c6): score 3711, 158 vs 157 insns. The frame is the problem, not registers. The target saves ra at 0x34($sp) with s0-s2 at 0x28-0x30. Ours saves ra at 0x30 and keeps an extra saved value (s3 at 0x2c), so one live value crosses the func_800570B8/func_80237CB0 calls that the target does not keep. Also: the target tests D_800BBC4C==1 with beql/beq chains, and ours uses bnez/bne with a leading move $v0,$zero. Next step: drop temp_s2 (or temp_s1) across the call to func_80237CB0 so the live set is only s0,s1,s2, then re-derive the D_800BBC4C==1 branch shape from the target's jump list before touching registers.",
   "by": "claude-haiku-8",
@@ -18775,15 +18748,6 @@
   "score_before": 70,
   "score_after": 55,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fbc5cfe239d3cf2e1f52c457987b35e86e9e142c4a8ea4e28a48206fd578adcb"
- },
- {
-  "function": "updateRotatingMarker",
-  "text": "Not matched; best stays 40 (rev 70b4a4db6b8099df2a12 / f0b930fc90da430fa80e, same score). Remaining diff is register-only: target uses $v0 for the first `sll $v0,$s1,0x10` and reuses $v0 for the later sra, with `lh $v1,0x58($s0)` before the bne; ours uses $v1 for the sll and $v0 for the lh. Tried: casting var_v0_3 to (s16) in the == 0x58 compare -> 275 (worse, do not repeat). Next step: declare var_v1 before var_v0_3 (or reuse var_v0_3 instead of var_v1) to flip the $v0/$v1 allocation of the two sll temps, keeping the 40 candidate as base.",
-  "by": "claude-haiku-6",
-  "created_at": 1795941077.9806879,
-  "score_before": 40,
-  "score_after": 40,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d668f6382dafdcff9e078b6f5a251eed7288ecbd2ca6454bf738372211734ae2"
  },
  {
   "function": "func_80238298_code_8022EED0",
@@ -23339,15 +23303,6 @@
   "score_after": 22795
  },
  {
-  "function": "updateRotatingMarker",
-  "text": "Score 25. Target: var_v0_3 in $v0 at both sll sites, sra $v0,$v0,16, lh $v1,0x58($s0), bne $v0,$v1. Ours: $v1 and swapped. Removing comma assignment breaks delay slot (456). Operand swap moves var to $a0 (80).\nOperand swaps, s16/s32 f58 local, declaration reorder, removing var_v0_3, local repairs; all 80/455/456/no change.\nBest stays 25 at rev 1291998e014627f804ea; 5 register rows only. Comma assignment is required for delay slot.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795953085.008615,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d668f6382dafdcff9e078b6f5a251eed7288ecbd2ca6454bf738372211734ae2"
- },
- {
   "function": "func_80226920_code_80222D60",
   "text": "Progress: the draft now COMPILES. Changing the extern to `M2C_UNK func_800572EC();` (unprototyped, revision 35b04b99fd3928fb41c2) removes the \"too few arguments\" error. Score 27265 (54% match, 597 vs 593 insns). Remaining diffs are mostly registers/order from the goto-heavy case structure, plus linker errors: D_802286F0_code_80222D60 / D_80228460_code_80222D60 / D_802288C0_code_80222D60 were not known symbols. I renamed D_802286F0 to D_802286F0_code_80222D60 with rename_symbol; this may need a fresh compile to confirm. Next step: recompile the 35b04b revision to confirm the link errors are gone, then fix the case 11/case 3 goto structure against last_diff. Do not compile stubs over this revision.",
   "by": "claude-haiku-1",
@@ -23762,15 +23717,6 @@
   "score_before": 7984,
   "score_after": 7984,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:409ed23833af0bd9fe27df6c80c81ca1a501eb217e6ab2fdbf1abf3005c3d599"
- },
- {
-  "function": "updateRotatingMarker",
-  "text": "Matched (score 0, 184 insns) by replacing m2c's `if (cond || (blockA, var_v0_3 = temp_s1<<16, cond)) {blockB;}` with two plain sequential ifs `if ((s16)temp_s1 >= 0x41) {blockA} if ((s16)temp_s1 < 0x41) {blockB}` and using `((s16)temp_s1)` directly in the two trailing comparisons. This fixed the 5 remaining register-allocation diffs ($v1 vs $v0 for the `sll $s1,16`). Clean C structure beats synthetic temporaries for register allocation here.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795956592.349449,
-  "score_before": 25,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d668f6382dafdcff9e078b6f5a251eed7288ecbd2ca6454bf738372211734ae2"
  },
  {
   "function": "func_800F8178_code_800F784C",
@@ -53311,5 +53257,59 @@
   "created_at": 1796526916.293628,
   "score_before": 460,
   "score_after": 460
+ },
+ {
+  "function": "updateRotatingMarker",
+  "text": "Clean rewrite from asm: s1 = u16 arg0+0x82; sp10[0]=func_800494A0(arg0->0x80 s16)*4, sp10[1]=func_80049530(...)*2, sp10[2]=0; calls func_8004AD48(arg0+0x60), func_8004AD9C(&D_800958D0), func_8004ADC0(sp10,sp18 s32[3]); arg0->0x80 += 0x40 with %0x1000 wrap when >=0x1001; if ((s16)s1 % 5 == 0) func_8006EA1C(arg0->0x4C, D_80100460) then D_80100460++ wrapping to 0x30 at >=0x40; if s1>=0x41 += of 0x30/0x32/0x34 into 0/4/8 (else self-stores); sums (x + sp18)/256 into 0x10/0x14/0x18; copy 0x12/0x16/0x1A to *(0x4C)+0/2/4; then 0x58 compare with func_800D96C4 and s1-- at 0x82. Compiled: 4035-4230 (revision b818b8b023f05a796d22), far worse than saved best 40. The self-stores and the exact arithmetic on sp18 are being dropped/rescheduled. Next step: start from the saved 40 C and only fix the copy block order; do not use this rewrite as a base.",
+  "by": "claude-haiku-8",
+  "created_at": 1795914643.107197,
+  "score_before": 4230,
+  "score_after": 4035,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:d668f6382dafdcff9e078b6f5a251eed7288ecbd2ca6454bf738372211734ae2"
+ },
+ {
+  "function": "updateRotatingMarker",
+  "text": "Not matched. Best 40 (saved_best, rev 70b4a4db6b8099df2a12, mangled source). Clean rewrite (s8 *a param, if s1>=0x41 adds+POS+COPY else noop+POS+COPY) scores 4035. Remaining gap: the target's no-op lw/sw of fields 0,4,8 in the s1<0x41 path are removed by GCC when written as plain `*(s32*)(a+0)=*(s32*)(a+0)`; try the comma/|| form from saved_best that keeps them. Also target stores raw 0x80 value (sh v0) before the sll, ours reuses v1.\nClean rewrite with s8 *a param; POS and COPY duplicated in both arms of if (s1>=0x41).\nscore 4035; no match",
+  "by": "claude-haiku-3",
+  "created_at": 1795938338.2643409,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d668f6382dafdcff9e078b6f5a251eed7288ecbd2ca6454bf738372211734ae2"
+ },
+ {
+  "function": "updateRotatingMarker",
+  "text": "Not matched; saved best 40 stands. Clean rewrite (rev 7ac9ef84227ad511ac17) scores 4010 because the +0x40 store and >=0x1001 wrap shape differ from the target's; further work should start from the saved 40 candidate, not this rewrite.",
+  "by": "claude-haiku-1",
+  "created_at": 1795940077.925892,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d668f6382dafdcff9e078b6f5a251eed7288ecbd2ca6454bf738372211734ae2"
+ },
+ {
+  "function": "updateRotatingMarker",
+  "text": "Not matched; best stays 40 (rev 70b4a4db6b8099df2a12 / f0b930fc90da430fa80e, same score). Remaining diff is register-only: target uses $v0 for the first `sll $v0,$s1,0x10` and reuses $v0 for the later sra, with `lh $v1,0x58($s0)` before the bne; ours uses $v1 for the sll and $v0 for the lh. Tried: casting var_v0_3 to (s16) in the == 0x58 compare -> 275 (worse, do not repeat). Next step: declare var_v1 before var_v0_3 (or reuse var_v0_3 instead of var_v1) to flip the $v0/$v1 allocation of the two sll temps, keeping the 40 candidate as base.",
+  "by": "claude-haiku-6",
+  "created_at": 1795941077.9806879,
+  "score_before": 40,
+  "score_after": 40,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d668f6382dafdcff9e078b6f5a251eed7288ecbd2ca6454bf738372211734ae2"
+ },
+ {
+  "function": "updateRotatingMarker",
+  "text": "Score 25. Target: var_v0_3 in $v0 at both sll sites, sra $v0,$v0,16, lh $v1,0x58($s0), bne $v0,$v1. Ours: $v1 and swapped. Removing comma assignment breaks delay slot (456). Operand swap moves var to $a0 (80).\nOperand swaps, s16/s32 f58 local, declaration reorder, removing var_v0_3, local repairs; all 80/455/456/no change.\nBest stays 25 at rev 1291998e014627f804ea; 5 register rows only. Comma assignment is required for delay slot.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795953085.008615,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d668f6382dafdcff9e078b6f5a251eed7288ecbd2ca6454bf738372211734ae2"
+ },
+ {
+  "function": "updateRotatingMarker",
+  "text": "Matched (score 0, 184 insns) by replacing m2c's `if (cond || (blockA, var_v0_3 = temp_s1<<16, cond)) {blockB;}` with two plain sequential ifs `if ((s16)temp_s1 >= 0x41) {blockA} if ((s16)temp_s1 < 0x41) {blockB}` and using `((s16)temp_s1)` directly in the two trailing comparisons. This fixed the 5 remaining register-allocation diffs ($v1 vs $v0 for the `sll $s1,16`). Clean C structure beats synthetic temporaries for register allocation here.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795956592.349449,
+  "score_before": 25,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d668f6382dafdcff9e078b6f5a251eed7288ecbd2ca6454bf738372211734ae2"
  }
 ]
