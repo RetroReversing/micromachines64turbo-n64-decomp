@@ -3,7 +3,7 @@ typedef struct { s32 p0; s32 p4; } AudioFrameBuf;
 typedef struct { u32 w0,w1; } Cmd;
 s32 osVirtualToPhysical(s32);
 Cmd *alAudioFrame(Cmd *, s32 *, s32, s32);
-s32 func_800910A0(void);
+s32 readAiStatus(void);
 void piStartDma(s32, s32);
 void tickAudioTimers(void);
 s32 audioGetDmaLength(void);
@@ -32,7 +32,7 @@ void audioThreadLoop(s32 arg0) {
     while (1) {
         audioTaskOps->wait();
         tickAudioTimers();
-        if (func_800910A0() & 0x80000000) continue;
+        if (readAiStatus() & 0x80000000) continue;
         if (prevAudioFrame != NULL)
             piStartDma(prevAudioFrame->p0, prevAudioFrame->p4 << 2);
         buf = &audioFrameBufs[frameCount % 3];
