@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK drainRacerEffectState();                            /* extern */
 
-void func_800713BC(void *arg0) {
+/* Drains the racer's current effect state to idle, then sets the state to 10 and resets the flag at 0x254 and the counter at 0x258. */ void resetRacerEffectToState10(void *racer) {
     drainRacerEffectState();
-    M2C_FIELD(arg0, s16 *, 0x24A) = 0xA;
-    M2C_FIELD(arg0, s8 *, 0x254) = 1;
-    M2C_FIELD(arg0, s16 *, 0x258) = 3;
+    M2C_FIELD(racer, s16 *, 0x24A) = 0xA;
+    M2C_FIELD(racer, s8 *, 0x254) = 1;
+    M2C_FIELD(racer, s16 *, 0x258) = 3;
 }

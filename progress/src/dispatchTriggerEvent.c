@@ -23,8 +23,8 @@ s32 startRacerEffect(void *);                 /* extern */
 s32 startRacerSceneEvent(void *);                 /* extern */
 s32 startRacerSceneEvents(void);                    /* extern */
 s32 startTimedObjectSound(void *);                 /* extern */
-s32 func_800713BC(void *);                 /* extern */
-s32 func_800716B0(void *);                 /* extern */
+s32 resetRacerEffectToState10(void *);                 /* extern */
+s32 resetRacerEffectToState11(void *);                 /* extern */
 s32 startRacerHudScenes(void);                    /* extern */
 s32 spawnJitterOnIdleRacers();                            /* extern */
 extern void *activeTriggerList;
@@ -76,10 +76,10 @@ void dispatchTriggerEvent(void *actor, s32 triggerRec) {
             startTimedObjectSound(actor);
             break;
         case 10:
-            func_800713BC(actor);
+            resetRacerEffectToState10(actor);
             break;
         case 11:
-            func_800716B0(actor);
+            resetRacerEffectToState11(actor);
             break;
         case 12:
             initRacerEventObjects();

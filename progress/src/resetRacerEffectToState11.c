@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK drainRacerEffectState();                            /* extern */
 
-void func_800716B0(void *arg0) {
+void resetRacerEffectToState11(void *arg0) {
     drainRacerEffectState();
     M2C_FIELD(arg0, s16 *, 0x24A) = 0xB;
     M2C_FIELD(arg0, s8 *, 0x254) = 1;

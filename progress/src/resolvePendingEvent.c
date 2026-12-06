@@ -10,8 +10,8 @@ s32 resetRacerEffectToState8(void *);
 s32 startRacerEffect(void *);
 s32 startRacerSceneEvent(void *);
 s32 startTimedObjectSound(void *);
-s32 func_800713BC(void *);
-s32 func_800716B0(void *);
+s32 resetRacerEffectToState10(void *);
+s32 resetRacerEffectToState11(void *);
 extern void *D_800C41E0;
 extern void *D_800C41E4;
 
@@ -42,8 +42,8 @@ void resolvePendingEvent(void *actor) {
     case 7: startRacerSceneEvent(actor); break;
     case 8: resetRacerEffectToState8(actor); break;
     case 9: startTimedObjectSound(actor); break;
-    case 10: func_800713BC(actor); break;
-    case 11: func_800716B0(actor); break;
+    case 10: resetRacerEffectToState10(actor); break;
+    case 11: resetRacerEffectToState11(actor); break;
     }
     (*(u16 *)((s8 *)actor + 0x258)) = (u16) (*(u16 *)((s8 *)event + 2));
     if (event == pendingEventList) {
