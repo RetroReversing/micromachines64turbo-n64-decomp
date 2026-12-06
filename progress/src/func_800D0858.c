@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK swapRacerDoubleBuffer(void *);
 M2C_UNK func_8006D748(void *);
 M2C_UNK freeObjectNode(void *);
-M2C_UNK func_800D6ED4(void *, void *);
+M2C_UNK spawnRandomDebris(void *, void *);
 
 void func_800D0858(void *arg0) {
     u16 temp_v0;
@@ -28,8 +28,8 @@ void func_800D0858(void *arg0) {
     temp_s3 = (s16) temp_v0;
     temp_s1 = M2C_FIELD(arg0, void **, 0x10);
     if (M2C_FIELD(temp_s1, u8 *, 0x9B) != 0) {
-        func_800D6ED4((s8 *)temp_s1 + 0xD4, temp_s1);
-        func_800D6ED4((s8 *)temp_s1 + 0xD4, temp_s1);
+        spawnRandomDebris((s8 *)temp_s1 + 0xD4, temp_s1);
+        spawnRandomDebris((s8 *)temp_s1 + 0xD4, temp_s1);
     }
     if (temp_s3 == 0xF) {
         swapRacerDoubleBuffer(temp_s1);
