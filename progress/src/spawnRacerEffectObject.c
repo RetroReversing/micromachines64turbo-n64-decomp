@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 void *popFreeObjectNode();                              /* extern */
 extern M2C_UNK tickRacerEffectTimer;
 
-void spawnRacerEffectObject(void *arg0) {
-    void *temp_v0;
+/* Takes a free object node for a racer effect (type 0x15), sets its timer from the racer's +0x222 value, and links it back to the racer. */ void spawnRacerEffectObject(void *racer) {
+    void *effect;
 
-    temp_v0 = popFreeObjectNode();
-    M2C_FIELD(temp_v0, s16 *, 0) = 0x15;
-    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &tickRacerEffectTimer;
-    M2C_FIELD(temp_v0, u16 *, 0xC) = (u16) M2C_FIELD(arg0, u16 *, 0x222);
-    M2C_FIELD(temp_v0, M2C_UNK **, 0x10) = arg0;
+    effect = popFreeObjectNode();
+    M2C_FIELD(effect, s16 *, 0) = 0x15;
+    M2C_FIELD(effect, M2C_UNK **, 4) = &tickRacerEffectTimer;
+    M2C_FIELD(effect, u16 *, 0xC) = (u16) M2C_FIELD(racer, u16 *, 0x222);
+    M2C_FIELD(effect, M2C_UNK **, 0x10) = racer;
 }
