@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 playSfxAtPosition();
 s32 updateRacerStartSpeeds();
 s32 func_80066CE0();
-s32 func_800CEA20();
+s32 freeObjectNode();
 s32 func_800E4120();
 s32 func_800E4540();
 s32 func_800E4624();
@@ -62,7 +62,7 @@ static inline short __repair_store_halfword(int x){x=(unsigned int)x<<16;x=(int)
         updateRacerStartSpeeds();
         (*(u8 *)&D_8009418D) = 0;
         (*(u16 *)&D_801252F4) = 0x3E8;
-        do { func_800CEA20(raceState); } while (0);
+        do { freeObjectNode(raceState); } while (0);
         (*(u8 *)&raceStartInProgress) = 0;
     }
     if ((frameTimerS16 < 3) != 0) {

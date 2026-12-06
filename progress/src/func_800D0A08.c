@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_8006D748(void *);                      /* extern */
 M2C_UNK func_8006EA0C(void *, s32);                 /* extern */
 M2C_UNK func_8006EA2C(void *, s32, s32, M2C_UNK);   /* extern */
-M2C_UNK func_800CEA20(void *);                      /* extern */
+M2C_UNK freeObjectNode(void *);                      /* extern */
 M2C_UNK func_800D71B0(void *, void *);              /* extern */
 
 void func_800D0A08(void *arg0) {
@@ -41,7 +41,7 @@ void func_800D0A08(void *arg0) {
     func_8006EA0C(temp_s1, temp & 0xFF);
     M2C_FIELD(temp_s1, u16 *, 0xC) = (u16) (M2C_FIELD(temp_s1, u16 *, 0xC) + 0x46);
     if (temp_v0_s16 == 0x1E) {
-        func_800CEA20(arg0);
+        freeObjectNode(arg0);
         func_8006D748(temp_s1);
     }
 }

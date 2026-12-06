@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800CEA20();                            /* extern */
+s32 freeObjectNode();                            /* extern */
 
 void func_800D3CAC(void *arg0) {
     u16 temp_v0;
@@ -25,6 +25,6 @@ void func_800D3CAC(void *arg0) {
     temp = (s16) (((s32) ~__repair_narrow_temp_v0 >> 0x1F) & __repair_narrow_temp_v0);
     (*(s16 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x10)) + 0x222)) = temp;
     if ((s16) (*(u16 *)((s8 *)arg0 + 0xC)) <= 0) {
-        func_800CEA20();
+        freeObjectNode();
     }
 }

@@ -17,7 +17,7 @@ s32 func_80055D54();
 s32 func_800589B0();
 s32 func_80059264();
 s32 func_8006EFB0();
-s32 func_800CEA20();
+s32 freeObjectNode();
 s32 func_800E4640();
 s32 func_800E4950();
 s32 func_800E5900();
@@ -64,6 +64,6 @@ extern char D_802083F0[];
     }
     D_801252EC.value -= 0x14;
     if ((s16) (*(u16 *)((s8 *)message + 0xC)) == -0x3E8) {
-        func_800CEA20(message);
+        freeObjectNode(message);
     }
 }

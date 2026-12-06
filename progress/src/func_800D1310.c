@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 s32 func_80066C7C(s32);                     /* extern */
 s32 func_80066C94(s32);                     /* extern */
 s32 func_80066CB0(s32, s32);                /* extern */
-s32 func_800CEA20(void *);                      /* extern */
+s32 freeObjectNode(void *);                      /* extern */
 extern u8 D_8009418D;
-extern s32 D_800FFC70;
+extern s32 gBannerPhase;
 
 void func_800D1310(void *arg0) {
     s32 var_s1;
@@ -33,7 +33,7 @@ void func_800D1310(void *arg0) {
     temp_v0 = (*(u16 *)((s8 *)arg0 + 0x14));
     var_s1 = (s16) temp_v0;
     } while (0);
-    if ((D_8009418D == 0) || (D_800FFC70 != 3)) {
+    if ((D_8009418D == 0) || (gBannerPhase != 3)) {
         if (var_s1 < 0xA0) {
             (*(u16 *)((s8 *)arg0 + 0x14)) = 0xA0U;
             var_s1 = 0xA0;
@@ -75,6 +75,6 @@ block_19:
     }
     if (var_s1 == 0xC8) {
         func_80066C7C(3);
-        func_800CEA20(arg0);
+        freeObjectNode(arg0);
     }
 }

@@ -18,7 +18,7 @@ s32 func_800668D0();
 void *func_800CE9D0();
 void *func_800CEB10();
 extern u8 D_8009328E;
-extern s32 D_800FFC70;
+extern s32 gBannerPhase;
 extern s32 func_800D0C38;
 
 void func_800D0F68(s32 arg0) {
@@ -40,5 +40,5 @@ void func_800D0F68(s32 arg0) {
     func_800668D0(1, var_v0);
     M2C_FIELD(temp_v0, s16 *, 0x14) = 0;
     M2C_FIELD(temp_v0, s16 *, 0x16) = arg0;
-    D_800FFC70 = 2;
+    gBannerPhase = 2;
 }

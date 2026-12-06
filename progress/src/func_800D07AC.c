@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800CEA20();                            /* extern */
+M2C_UNK freeObjectNode();                            /* extern */
 
 void func_800D07AC(void *arg0) {
     s32 temp_v0;
@@ -20,7 +20,7 @@ void func_800D07AC(void *arg0) {
     temp_v0 = M2C_FIELD(arg0, s32 *, 0x10) - 1;
     M2C_FIELD(arg0, s32 *, 0x10) = temp_v0;
     if (temp_v0 == 0) {
-        func_800CEA20();
+        freeObjectNode();
         M2C_FIELD(arg0, M2C_UNK (**)(s32), 0xC)(M2C_FIELD(arg0, s32 *, 0x14));
     }
 }

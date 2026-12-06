@@ -9,7 +9,7 @@ s32 func_80054EBC(void *);
 s32 func_800556F8(void *);
 s32 func_80066C60(s16);
 s32 func_8006EFB0(void *);
-s32 func_800CEA20(void *);
+s32 freeObjectNode(void *);
 void *func_800CEB10(s32);
 s32 func_800CEE1C(s32 *, s32);
 s32 func_800E428C(void *, s16, s16, s16);
@@ -198,7 +198,7 @@ void func_800CF388(void *arg0) {
     if ((*(s16 *)((s8 *)var_s4 + 0xC)) == 0) {
         racePhysicsActive = 1;
         D_8009418D = 0;
-        func_800CEA20(var_s4);
+        freeObjectNode(var_s4);
         i = 0;
         if (racerSlotCount > 0) {
             u8 *base = (u8 *)&raceObjects;

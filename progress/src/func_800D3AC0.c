@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800CEA20();
+s32 freeObjectNode();
 extern s32 D_80093264;
 extern s32 raceObjectCount;
 extern u8 scriptSlotActive[];
@@ -37,7 +37,7 @@ void func_800D3AC0(void *arg0) {
         }
         goto scan_done;
 exhausted:
-        func_800CEA20(arg0);
+        freeObjectNode(arg0);
         return;
 scan_done:
         temp = var_s0 * 2;
@@ -50,7 +50,7 @@ scan_done:
             do { var_s0 += 1; } while (0);
         }
         if ((var_s0 == raceObjectCount) || (D_80093264 != 1)) {
-            func_800CEA20(arg0);
+            freeObjectNode(arg0);
         }
         M2C_FIELD(arg0, s16 *, 0x1C) = 0;
         do { M2C_FIELD(arg0, s16 *, 0x1E) = var_s0; } while (0);

@@ -1,7 +1,7 @@
 void func_80066C94(s32);
 void func_80066CB0(s32, void *);
 void *func_800CE9D0();
-extern s32 D_800FFC70;
+extern s32 gBannerPhase;
 extern s32 updateScrollingBanner;
 void func_800D065C(s16 arg0)
 {
@@ -20,5 +20,5 @@ void func_800D065C(s16 arg0)
   func_80066CB0(1, temp_v0 + 0xC);
   *((s16 *) (((char *) temp_v0) + 0x14)) = 0;
   *((s16 *) (((char *) temp_v0) + 0x16)) = arg0;
-  D_800FFC70 = 1;
+  gBannerPhase = 1;
 }

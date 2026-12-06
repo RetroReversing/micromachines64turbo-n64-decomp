@@ -19,10 +19,10 @@ s32 getRacerName(s16);                             /* extern */
 s32 func_800667B8(s32);                             /* extern */
 s32 func_80066C7C(s32);                     /* extern */
 s32 func_80066CB0(s32, s32);                /* extern */
-s32 func_800CEA20(void *);                      /* extern */
+s32 freeObjectNode(void *);                      /* extern */
 extern u8 D_8009328E;
 extern s32 D_800CD360;
-extern s32 D_800FFC70;
+extern s32 gBannerPhase;
 
 /* Advances one scrolling race-result banner each frame: moves it, eases it to the top and prints the racer name, then frees it once it leaves the screen. */ void updateScrollingBanner(void *banner) {
     s32 frame;
@@ -43,7 +43,7 @@ extern s32 D_800FFC70;
     (*(u16 *)((s8 *)banner + 0x14)) = frameU16;
     
     frameRaw = (s16) frameU16;
-    if ((D_800FFC70 != 1) & (frameRaw < 0xA0)) {
+    if ((gBannerPhase != 1) & (frameRaw < 0xA0)) {
         (*(u16 *)((s8 *)banner + 0x14)) = 0xA0U;
         frame = 0xA0;
     } else {
@@ -89,6 +89,6 @@ block_18:
     }
     if ((*(s16 *)((s8 *)banner + 0xC)) < -0xC8) {
         func_80066C7C(1);
-        func_800CEA20(banner);
+        freeObjectNode(banner);
     }
 }

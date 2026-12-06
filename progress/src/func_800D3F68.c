@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80030A40(s16);                         /* extern */
-M2C_UNK func_800CEA20(void *);                      /* extern */
+M2C_UNK freeObjectNode(void *);                      /* extern */
 void *func_800CEB10(M2C_UNK);                       /* extern */
 
 void func_800D3F68(void) {
@@ -23,6 +23,6 @@ void func_800D3F68(void) {
     if (temp_v0 != NULL) {
         func_80030A40(M2C_FIELD(temp_v0, s16 *, 0xC));
         func_80030A40(M2C_FIELD(temp_v0, s16 *, 0xE));
-        func_800CEA20(temp_v0);
+        freeObjectNode(temp_v0);
     }
 }

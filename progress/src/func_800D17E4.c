@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8004C9D8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
 M2C_UNK func_80066838(s32, M2C_UNK);                /* extern */
-M2C_UNK func_800CEA20(void *);                      /* extern */
+M2C_UNK freeObjectNode(void *);                      /* extern */
 s32 getHudString(M2C_UNK);                         /* extern */
 
 void func_800D17E4(void *arg0) {
@@ -30,6 +30,6 @@ void func_800D17E4(void *arg0) {
         func_80066838(getHudString(0x70), 0x50);
     }
     if (__repair_narrow_temp_v0 <= 0) {
-        func_800CEA20(arg0);
+        freeObjectNode(arg0);
     }
 }

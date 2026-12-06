@@ -5,7 +5,7 @@ typedef struct Node {
 extern Node *D_80108744;
 extern Node *D_80108748;
 extern s32 D_80108750;
-void func_800CEA20(Node *arg0)
+void freeObjectNode(Node *arg0)
 {
   Node *cur;
   cur = D_80108748;
