@@ -1,5 +1,5 @@
 s32 stringLength();
-s32 func_800593C0(u8 *arg0, u8 *arg1)
+s32 stringsEqual(u8 *arg0, u8 *arg1)
 {
   s32 temp_s0;
   s32 var_s3;

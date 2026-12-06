@@ -1,5 +1,5 @@
 s32 copyString();
-s32 func_800593C0();
+s32 stringsEqual();
 s32 func_800E52A0();
 s32 func_802301F0_code_8022EED0();
 s32 writeSaveSlotRecord();
@@ -51,7 +51,7 @@ u8 *__repair_phase_p;
     for (;;) {
         (*__repair_phase_p)++;
         if (func_80243F00_code_80243F00(entryBuf, __repair_phase_p - 0x1A, __repair_phase_p, fileId) & 0xFF) {
-            if (func_800593C0(entryBuf, entryName) & 0xFF) {
+            if (stringsEqual(entryBuf, entryName) & 0xFF) {
                 found = 1;
                 break;
             }

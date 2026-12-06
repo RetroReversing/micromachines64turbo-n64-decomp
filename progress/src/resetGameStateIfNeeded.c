@@ -1,7 +1,7 @@
 s32 func_80058250();
 s32 resetRaceState(void *);
 s32 copyString(void *, s32 *);
-s32 func_800593C0(void *, s32 *);
+s32 stringsEqual(void *, s32 *);
 extern s32 gameStateSignature;
 extern void *gameState;
 extern s32 D_80096A14[];
@@ -30,7 +30,7 @@ inline static s8 *inline_fn2(s8 *arg0, int arg1)
   void *entryPtr;
   void *entryPtrB;
   void *var_v0_2;
-  if ((arg0 != 0) || ((func_800593C0(gameState, &gameStateSignature) & 0xFF) == 0))
+  if ((arg0 != 0) || ((stringsEqual(gameState, &gameStateSignature) & 0xFF) == 0))
   {
     index = 0;
     copyString(gameState, &gameStateSignature);

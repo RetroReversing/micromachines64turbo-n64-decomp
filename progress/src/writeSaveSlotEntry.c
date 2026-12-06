@@ -1,6 +1,6 @@
 s32 randomRoll32000();
 s32 copyString(u8 *, u8 *);
-s32 func_800593C0(u8 *, s32 *);
+s32 stringsEqual(u8 *, s32 *);
 s32 func_800E52A0(s32, void *, s32, s32 *);
 s32 writeSaveSlotRecord(u8 *, u8 *, int, s32 *, s32, u8 *, s32 *);
 s32 func_8023EA58_code_8022EED0(s8, void *, u8);
@@ -76,7 +76,7 @@ inline static u8 *inline_fn(int arg0)
           nameIdx += 1;
           goto block_13;
         }
-        if (func_800593C0(&D_80247C08, entryBuf) & 0xFF)
+        if (stringsEqual(&D_80247C08, entryBuf) & 0xFF)
         {
           nameTaken = 1;
         }

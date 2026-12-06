@@ -1,5 +1,5 @@
 s32 playSfx();
-s32 func_8023A400_code_8022EED0();
+s32 updateSelectMenuEntries();
 extern char selectMenuState[];
 extern struct { u8 value; } D_800BC427;
 extern char D_80247AE4[];
@@ -11,7 +11,7 @@ s32 func_8023A524_code_8022EED0(s32 arg0) {
         goto case_26;
     }
     if (arg0 == 0x27) {
-        if (func_8023A400_code_8022EED0() & 0xFF) {
+        if (updateSelectMenuEntries() & 0xFF) {
             return 0;
         }
         playSfx(6);
