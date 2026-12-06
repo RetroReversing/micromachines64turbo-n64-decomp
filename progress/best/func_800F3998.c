@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 u8 lcgRandomMod();
 s32 func_8002AFA0();
 s32 getPadInput();
-s32 func_8003A194();
+s32 fillRaceObjectRecords();
 s32 updateRaceObjectSounds();
 s32 func_80041D78();
 s32 func_80043E4C();
@@ -448,7 +448,7 @@ switch_1_17:
                     }
                     initializeRaceHudPlayers();
                     func_80041D78();
-                    func_8003A194();
+                    fillRaceObjectRecords();
                     func_80043E4C();
                     loadRacerAssetBuffers();
                     goto block_145;

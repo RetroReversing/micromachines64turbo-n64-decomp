@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003A194();                            /* extern */
+M2C_UNK fillRaceObjectRecords();                            /* extern */
 M2C_UNK func_80041D78();                            /* extern */
 M2C_UNK func_80043E4C();                            /* extern */
 M2C_UNK loadRacerAssetBuffers();                            /* extern */
@@ -26,7 +26,7 @@ void func_800EBABC(void) {
     M2C_FIELD(gameState, u8 *, 0x298B) = getRacerPlace(0);
     func_800EB9F4(raceHudBase + 0x320, M2C_FIELD(gameState, u8 *, 0x298C), M2C_FIELD(gameState, u8 *, 0x298B));
     func_80041D78();
-    func_8003A194();
+    fillRaceObjectRecords();
     func_80043E4C();
     loadRacerAssetBuffers();
 }

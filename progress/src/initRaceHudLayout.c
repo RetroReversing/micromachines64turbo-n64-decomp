@@ -6,7 +6,7 @@ extern void *raceHudBase;
 void func_80044A90(void);
 void func_8005901C(void);
 void func_80041D78(void);
-void func_8003A194(void);
+void fillRaceObjectRecords(void);
 void func_80043E4C(void);
 void loadRacerAssetBuffers(void);
 s32 spawnSceneObject(s32, void *, void *, s16, u16, u8);
@@ -34,7 +34,7 @@ void initHudPanel(void *, s8, s8, s8, s32, s32, u16, u16);
         } while (racerIdx < statePtr[0x6E]);
     }
     func_80041D78();
-    func_8003A194();
+    fillRaceObjectRecords();
     func_80043E4C();
     loadRacerAssetBuffers();
     initHudPanel((u8 *)raceHudBase + 0x54C, 1, 1, 1, -0xA0, 0x50, 0xA0, 0x10);

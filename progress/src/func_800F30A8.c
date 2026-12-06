@@ -1,6 +1,6 @@
 s32 func_8003155C();
 s32 func_80031594();
-s32 func_8003A194();
+s32 fillRaceObjectRecords();
 s32 func_80041D78();
 s32 func_80043E4C();
 s32 loadRacerAssetBuffers();
@@ -287,7 +287,7 @@ char *__repair_phase___base_D_80108178;
   }
   finish_setup:
   func_80041D78();
-  func_8003A194();
+  fillRaceObjectRecords();
   func_80043E4C();
   loadRacerAssetBuffers();
 }
