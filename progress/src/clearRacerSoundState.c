@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK serviceSoundObjectState();                            /* extern */
 
-void clearRacerSoundState(void *arg0) {
+/* Clears the racer's sound flag and the sound-channel flag of its attached sound object, then services that object's state. */ void clearRacerSoundState(void *racer) {
     void *temp_v0;
 
-    M2C_FIELD(arg0, s8 *, 0x98) = 0;
-    temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0xEC);
+    M2C_FIELD(racer, s8 *, 0x98) = 0;
+    temp_v0 = M2C_FIELD(racer, M2C_UNK **, 0xEC);
     if (temp_v0 != NULL) {
         M2C_FIELD(temp_v0, s8 *, 0x19) = 0;
     }
