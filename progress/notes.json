@@ -3499,7 +3499,7 @@
   "score_after": 210
  },
  {
-  "function": "func_800D1310",
+  "function": "updateSlidingBanner",
   "text": "Small-model attempt at func_800D1310: 1 tries.\n  best 210 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 370 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 610 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 775 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2540 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved best 210 (own), twin of func_800D1554 (same shape, 3 and 0xA0 for 4 and 0x78). No candidate beat it. Remaining rows are the same as the twin: the slti of the 0x1B test in v0 vs a0 and beql vs beqz at the join. Not matched.",
   "by": "manual-8b6c2a5e8cb847b9",
   "created_at": 1795775453.515798,
@@ -3507,7 +3507,7 @@
   "score_after": 210
  },
  {
-  "function": "func_800D1310",
+  "function": "updateSlidingBanner",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_800D1310: 1 tries.\n  best 210 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 370 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 610 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 775 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2540 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved best 210 (own), twin of func_800D1554 (same shape, 3 and 0xA0 for 4 and 0x78). No candidate beat it. Remaining rows are the same as the twin: the slti of the 0x1B test in v0 vs a0 and beql vs beqz at the join. Not matched.",
   "by": "manual-8b6c2a5e8cb847b9",
   "created_at": 1795775454.577642,
@@ -6366,6 +6366,24 @@
   "created_at": 1795909650.128114,
   "score_before": 710,
   "score_after": 710
+ },
+ {
+  "function": "updateRaceObjectAnim",
+  "text": "Best 200 (SN64 0001 own profile). Two fixes worked: declaring D_800958D0 as `extern u16 D_800958D0[]` instead of `extern s32` gives the target's `lui/addiu` address form (515\u2192215), and computing `var_a0 = var_a0 + 1` in place instead of a separate temp gives `addiu $a0,$a0,1` (215\u2192200). Only two target instructions remain missing, immediately after `jal func_8004B210`: `lw $v0,0x1F4($s0); sll $v1,$v0,2` (a dead index computation). Tried a 3-iteration loop filling sp10 (score 2005, much worse), all six local-repair families (neutral or worse), and gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g on the original draft (715). Saved best restored as current candidate.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795909794.4958332,
+  "score_before": 515,
+  "score_after": 200,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
+ },
+ {
+  "function": "sortRacerPositions",
+  "text": "Best verified score 1060 (106 insns vs 111 target). Source is a bubble sort: outer do-while with swap flag in t2, an outer guard var_t3 initialized 0 and never incremented (target really emits slt v0,t3,v0 at loop top), inner do-while on (u8)i < n-1, 624-byte stride (0x270) table offsets, and two different swap idioms in the two compare branches. Key wins: `u8 temp_t0` for the D_800BD391 byte moved it to $t0 (2025\u21921620); moving `var_a1 = var_t1 & 0xFF` to the top of the inner do-body produced target's `andi a1,t1,0xff` both at entry and bottom (1620\u21921140); removing temp_a3_copy and declaring temp_a3 before temp_a2 got 1140\u21921060. Tried and inert/worse: declaration-order permutations (try_local_repairs variants 1-3), redundant copy temp_v0, u8 temp_a3 (adds `andi` copies, 1220), u8 arrays, inlining the 624 expressions (6125, also hoists base registers), for-loop inner structure. Remaining: byte A lands in $a2 instead of $a3 and its offset in $a3 instead of $a2; two `andi v0/v1,t0,0xff` where target has plain `move`; E6 halfword loads reversed; missing `move v1,a3` in the tie branch; code 5 bytes shorter so branch offsets differ.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795910200.4570491,
+  "score_before": 4770,
+  "score_after": 1060,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
  },
  {
   "function": "__osContAddressCrc",
@@ -11108,6 +11126,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3a141a586d32974a66121f01907364e293891ecb76cbada792b9703aca827847"
  },
  {
+  "function": "updateRaceObjectAnim",
+  "text": "Best 200 (98.1%), revision eddf06388346d772db2c, own profile. Cleaned the m2c \"_web\" temporaries (temp_a2, temp_v0_3) into plain names with no score change. Only residual: after the jal func_8004B210 the target reloads `lw $v0,0x1f4($s0)` and computes `sll $v1,$v0,2`, and the value is never used. Adding `(void)*(s32*)(arg0+0x1F4);` after the call gave identical 200 (the compiler drops the dead read). Next step: the shift suggests an indexed access whose result is dead, e.g. a volatile read of a word table at arg0->0x1F4 (index*4); try `volatile s32 *` read, or an indexed read of a table declared with `s32` element type right after func_8004B210.",
+  "by": "claude-haiku-3",
+  "created_at": 1795919573.80136,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
+ },
+ {
   "function": "func_800E9750",
   "text": "Not matched. Best saved stays 1401. This session's candidates scored 1836, 2146, 2141, all with frame 0x38 vs target 0x50 and 7 callee saves (s0-s5, ra) vs ours fewer. Target facts (verified from asm): func_800591A0 is called as (arg0 unchanged in $a0, arg5 full s32 in $a1, (arg2&0xff)^3 in $a2), so the first call is NOT (arg5&0xff). Later calls func_80059528 all take full arg5 (s4), not arg5&0xff. Local layout: sp10 short @0x10, sp12/sp13 bytes @0x12/0x13, long long sp18 @0x18, s32 sp20 @0x20. Arg4 is loaded with lbu from 0x63 and arg5 from 0x64 at entry. The sp12 terms (arg1&0x3f, (t==3), arg3&1) are computed before the first call. Remaining gap: frame size 0x50 vs 0x38; adding an unused long long did not change the frame.\nlocals a/t/b/c/d/e computed before the first call, early loads of arg4/arg5, unused long long sp28 for frame\nscore 2141, frame still 0x38, no change from unused locals",
   "by": "claude-haiku-6",
@@ -11221,6 +11248,15 @@
   "score_before": 420,
   "score_after": 420,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:311092d5fe31009b78803b9018dd28c3ce865f97a46fb951a79ade8240e0d70b"
+ },
+ {
+  "function": "sortRacerPositions",
+  "text": "No match; saved best stays 1060 (u8 temp_t0, do{...}while(0) wrappers, outer guard var_t3 declared last). Tried this session, all no better: s32 temp_t0 without wrappers 1710; s32 temp_t0 with wrappers 1315; var_t3 declared first 1060 (same diff); separate s32 temp_v0 = temp_t0 copy for the second *0x270 \u2192 2360 (target's `move $v0,$t0` needs the copy but reg/loop-increment allocation then breaks). Why stalled: every fix to the unmasked `move $v0,$t0`/`move $v0,$a3` copies shifts the t1/t2/t3 and a1/a2/a3 allocation, and the best still differs in 30 rows. Next step: restore saved_best, and try expressing the swap block as a single do{...}while(0) with temp_v0 = (s32)temp_t0 applied only in the first multiply, or compile_variants over the three loop-increment forms against that baseline.",
+  "by": "claude-haiku-2",
+  "created_at": 1795919720.0938659,
+  "score_before": 1060,
+  "score_after": 1060,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
  },
  {
   "function": "buildRdpSetupDisplayList",
@@ -11766,6 +11802,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3ae2063ae7643c8e8afb183ac803576694d32ce7099f52e060750cc7b8a0dae"
  },
  {
+  "function": "updateRaceObjectAnim",
+  "text": "Saved best (rev 47b37d31, 200, 98.1%) reconfirmed under own profile: 200. Only residual: target emits `lw $v0,0x1f4($s0)` + `sll $v1,$v0,2` after the func_8004B210 call (target instructions 96-97), and no C form has produced them: a plain `(void)` read is dropped and the other attempts only shuffled registers. Possibly a dead read of arg0->0x1f4 used in a discarded index, or part of the sp10 initialisation order. Tried in this session: nothing new beyond the saved best (6 compiles, 0 improvements). Next step: try writing the read as an index expression whose result feeds a store that is later overwritten (e.g. `sp10[1] = ...` placed after the call), or check the 'sp10' layout (s32[3]) against the target's frame (0x20 stack).",
+  "by": "claude-haiku-5",
+  "created_at": 1795920533.554894,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
+ },
+ {
   "function": "loadAssetRecordBlock",
   "text": "Stalled at saved best 35 (7 register-only rows, 26 prior repeats of the same diff). This session tried: explicit `word &= 0xFFFFFF` (35); `base = (word&0xFFFFFF) + D_B060D1E7` then mask (35 family); add-with-address-first `((s32)D_B060D1E7 + (word & 0xFFFFFF)) & ~0xF` (35, same diff); pointer local `s32 *p; p[2]` (155, worse, table lookup hoisted). Target: lw v0,8(v0) reuses the table-pointer register; mask in v1; and v0,v0,v1; lui/addiu a1 = D_B060D1E7; addu a1,v0,a1. Mine loads the word into a1 and the mask into v0. Next step: try a different hypothesis, e.g. a u32 word with the mask applied through a separate local, or check whether arg1 computation order changes which register holds the table pointer. Do not repeat the forms above.",
   "by": "claude-haiku-1",
@@ -11877,6 +11922,15 @@
   "score_before": 1355,
   "score_after": 1355,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
+ },
+ {
+  "function": "sortRacerPositions",
+  "text": "No match this session; saved best stays 1060 (u8 temp_t0 with do{}while(0) wrappers, outer guard var_t3 declared last). Re-scored the candidate at 1060 (90.4%), unchanged. Diff: target uses `move $v0,$t0` where candidate has `andi $v0,$t0,0xff`, and target loads D_800BD390 into $a3 where candidate uses $a2, so temp allocation differs throughout. Next step: try declaring temp_a3 before temp_a2 so the first lbu lands in $a3, or compile the saved C under sn-n64-272-0001 (profile probe gave 1625, not exact).\nRe-scored saved candidate (u8 temp_t0, do{}while(0) wrappers).\nUnchanged output at 1060.",
+  "by": "claude-haiku-5",
+  "created_at": 1795920658.754634,
+  "score_before": 1060,
+  "score_after": 1060,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
  },
  {
   "function": "func_800D5600",
@@ -12455,6 +12509,24 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5abe03ea3856456ceedc06c5682a150590c78b6562f6a328cf3e09c49d00491f"
  },
  {
+  "function": "updateRaceObjectAnim",
+  "text": "Saved best 47b37d31d6411e3ce88b (score 200) stays the candidate to inherit. The volatile-local experiment (de9d638754f76ab9d0b4, score 311) is worse and should not be reused. The residual is a dead `lw 0x1F4` + `sll 2` that no C form has kept without a spill. Moving on.",
+  "by": "claude-haiku-1",
+  "created_at": 1795921566.437554,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
+ },
+ {
+  "function": "sortRacerPositions",
+  "text": "Saved best 2e23f841c5302e5e98f5 (score 1060, rechecked). This session's compile of the same source (declaration order temp_a3 before temp_a2 is NOT what I tried: I resent the identical source) gave 1060 again, flagged as reached 12 times before. Remaining diff: target keeps the loaded byte in $a3 and does `move $v0,$t0` for the second index (no andi); candidate uses andi $v0,$t0,0xff and puts the byte in $a2. Next step: express the second index as an unmasked u8 copy from temp_t0 (`s32 idx2 = temp_t0;` before the *0x270 scale) instead of `var_t1 & 0xFF`, and make the first load's destination the $a3 temp by declaring temp_a3 before the loop-top locals.",
+  "by": "claude-haiku-6",
+  "created_at": 1795921579.174618,
+  "score_before": 1060,
+  "score_after": 1060,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
+ },
+ {
   "function": "func_8003A194",
   "text": "[Released without compiling it once; notes not checked by a compile.] Tried this session (no match): (1) saved closer-attempt source under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g via try_compiler: 1510, not 1300 as recorded. Target keeps the 0x298C/0x298B loads and the rec base (D_802081A8) computed first; the cleaned loop lacks the `addiu $sp,-8` frame. (2) Hoisting base/tbl pointers and a flat loop under -O2: 3195, worse. Target's address base math is sll/addu/sll/subu/sll (x*0x50-style) which the rewrites fold into a single multiply. Next step: keep the rec base computed from the loop counter in the original 5-op form (i*4+i)*8-i)*0x10 inside the loop, and try -O1 -g with the frame forced by taking the address of a local (volatile-free) before changing the guard.",
   "by": "claude-haiku-5",
@@ -12684,7 +12756,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ec683d57f3ddc79bd5c7dc8341ea3fd6146c533be724225cc162e64b3fd7d322"
  },
  {
-  "function": "func_800D1310",
+  "function": "updateSlidingBanner",
   "text": "Stopping here at low effort. Best is revision d17160ff3542be8ca200 (score 260, 97.6%), not c2c460911fd281afcae8 (380, the current candidate). The only remaining diff is the sign test: target `bltzl $v0` with delay `addiu v0,v1,0x17F`, and the `sh v1,0x12` store placed before the test. The compiler emits `bgez` instead. Next step: try compiler_experiments/try_compiler on d17160ff, or an explicit if/else on the sign of t+0x80.",
   "by": "claude-haiku-2",
   "created_at": 1795921923.93998,
@@ -13937,6 +14009,15 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a69ab7475aca1a9cc7452fd97273558034f7da1dc3152b8371b3bab0ea9fcb74"
  },
  {
+  "function": "updateRaceObjectAnim",
+  "text": "Score 100 (1 mismatch row): target has dead `lw $v0,0x1F4($s0); sll $v1,$v0,2` after func_8004B210. Standalone `*(volatile s32 *)((s8*)arg0+0x1F4);` recovers the lw but GCC always deletes any derived `<<2`/address arithmetic. Tried variants 1-6 twice; compiler profiles (current is best, KMC 400/360/5065); local repairs. Note the 4-word gap at 0x1C(sp) in the 0x28-byte frame hints at a possible sp10[4] / indexed store origin.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795929018.114429,
+  "score_before": 200,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
+ },
+ {
   "function": "updateStartGridPosition",
   "text": "Best verified score 370 (96.7%, 114 target insns vs 115 ours), revision 0a50c18bb55dc6fac679 restored as current. 17 diff rows remain, all in/around the loop: var_t0 is in $t2 (target $t0), var_a2 in $t0 (target $a2), the element pointer in $a2 (target $a0), one extra `sll $a0,$a1,0x10` at loop entry and one extra `sra $v0,$v0,0x10` where target has `sra $v0,$a2,0x10`. Raw m2c draft scored 3352; the score-370 source uses an unused `u8 __repair_frame[8]` to obtain the target's -0x18 frame. Tried and rejected: swapping loop statements (`var_a2 = arg1 << 0x10;` before `var_v0_3 = arg1;` gave 1200) and deriving abs from var_a2 (`var_v0_3 = var_a2 >> 0x10;` gave 1010); both swap all long-lived pseudos (var_t1 falls to $t0, var_t0 to $t1) and replace `bltzl` with `bgez`. try_local_repairs branch_orientation/signedness/declaration_order gave 2475/370/370.",
   "by": "opencode-hy4-flash-free-2",
@@ -13944,6 +14025,15 @@
   "score_before": 1107,
   "score_after": 370,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
+ },
+ {
+  "function": "sortRacerPositions",
+  "text": "Bubble-sort-like function (stride 0x270 = 624 = 39*16 on byte indices D_800BD390/D_800BD391; comparison data at D_802082D8/E6/EA; count D_80093274). Best C is saved_best revision 2e23f841c5302e5e98f5, score 1060, first divergence at instruction 11: target `lbu $a3,BD390` then `move $v0,$a3` and multiply 624 into `$a2`; candidate loads into `$a2`, multiplies in place, and uses `$a3` for the offset \u2014 the two webs are swapped. Other real differences: target `move $v0/$v1,$t0` where candidate emits `andi ...,0xff`; target reloads BD391[a1] after the BD390[a1] store in swap1 and reloads BD390[i] in swap2, candidate reuses cached values. Do NOT retype temp_t0 to s32 (regresses to 1315); do NOT strip the do/while(0) wrappers (identical or worse). Next: try_local_repairs with families store_value_lifetime, paired_load_order, address_taken_local, structured_backedge, or an explicit re-read to force the target's reload shape.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795929152.271827,
+  "score_before": 1060,
+  "score_after": 1060,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
  },
  {
   "function": "func_8004DB9C",
@@ -14263,13 +14353,22 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8790ba5f379b587effeb4d86c6d2ff99a8246032f154a95e4cec42a465c9af67"
  },
  {
-  "function": "func_800D1310",
+  "function": "updateSlidingBanner",
   "text": "Stalled at low effort: the unrepaired source scores 895 and the saved m2c-based 210 is the best. Remaining diff is control-flow shape (beql/bltzl branch-likely forms and a reused 0x1b compare), which needs a restructured conditional, not a register tweak. Next step: start from the saved 210 draft and try only the beql/bltzl shape with the 0x1b compare reused in $v0. Compile needs `extern u8 D_8009418D; extern s32 D_800FFC70;` in the source.",
   "by": "claude-haiku-4",
   "created_at": 1795930520.2686982,
   "score_before": 210,
   "score_after": 210,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:51e68a8c871e06849f36551578935a1a5a6151a7efe3ecd0ecf732a81ef89877"
+ },
+ {
+  "function": "sortRacerPositions",
+  "text": "Saved best remains 1060 (revision 2e23f841c5302e5e98f5). Residual: target loads byte into $a3 then `addu $v0,$a3,$zero` and multiplies into $a2; ours loads into $a2 and multiplies in place; same for the second byte ($t0 vs copy in $v0). Tried this session: u8 temp_a3 = 1220 (improves one target region but overall worse); s8 temp_a3 = 2330; u32 temp_a2 and (u32)temp_a3 and explicit u8 cast = 1060 identical; (temp_a3 & 0xFF) = 1140; try_local_repairs` address_taken_local ((void)&temp variants) = 2050/4255/5045. Previously tried: u8->s32 temp_t0 regressed 1315; stripping do/while wrappers or reordering declarations = 1060 identical. store_value_lifetime and paired_load_order families were requested but the repair tool generated only address_taken_local variants.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795930520.855364,
+  "score_before": 1060,
+  "score_after": 1060,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
  },
  {
   "function": "updateModeProgress",
@@ -15075,7 +15174,7 @@
   "score_after": 2818
  },
  {
-  "function": "func_800D1310",
+  "function": "updateSlidingBanner",
   "text": "Matched with direct comparison `if (var_s1 < 0x1B)` at the final branch (no boolean temp). m2c's `var_v0 = var_s1 < 0x1B` comma temp caused `slti $a0` + `beqz`; removing it gave `slti $v0` in the guard's delay slot and the target's `beql`. Keep the m2c `__repair_narrow_temp_v1` local and the `do {...} while(0)` wrapper \u2014 removing them regressed badly (1270/747).",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795932352.862251,
@@ -25030,6 +25129,14 @@
   "score_after": 1225
  },
  {
+  "function": "sortRacerPositions",
+  "text": "Profile probe: this saved C scores 1625 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (258 functions of this project were built with it), 2135 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795846912.214477,
+  "score_before": 2135,
+  "score_after": 1625
+ },
+ {
   "function": "func_8023E6F0_code_8022EED0",
   "text": "Profile probe: this saved C scores 1235 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (258 functions of this project were built with it), 1460 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -25933,6 +26040,15 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
+ },
+ {
+  "function": "updateRaceObjectAnim",
+  "text": "Sole mismatch: target's dead `sll $v1,$v0,2` after `lw $v0,0x1F4($s0)` past func_8004B210 call; best C emits only the lw (score 100). Tried volatile read*4 (100), dead pointer indexed by field 0x1F4 into D_800958D0/arg0/sp10 (200, both lw+sll gone), volatile-index null-base (100). 872+ repair proposals measured with no improvement. Best restored at revision f86f4f7141f7f891db24.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795975109.795775,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
  },
  {
   "function": "func_80071C38",
@@ -26983,6 +27099,15 @@
   "score_before": 2025,
   "score_after": 2025,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:853417b5052b07e741703b878e02a00243f73c8103c5a515b714b2d7253d58a3"
+ },
+ {
+  "function": "sortRacerPositions",
+  "text": "Score 1060, stock 0001 confirmed correct (as0004 identical, KMC/281/gcc2.8 all worse). First divergence at instruction 11: target `lbu $a3` (byte kept in $a3, later `sb $a3`) then `addu $v0,$a3,$zero` copy and multiply into `$a2`; ours loads byte into `$a2` and multiplies into `$a3`, with no copy. Same pattern for second byte (target `move $v0,$t0` vs ours `andi $v0,$t0,0xff`). Tried this session: s32/u32 temp_t0 (1315, worse), intermediate var_v0 for multiply (1060 equal), u32 casts (1060 equal), declaration-order swap (1060 equal), local repairs narrow_widening/explicit_loop_backedge/ladder_trim (1315/1145/1405). Prior agents: 14 explicit patches + 7 local repairs, all best 1060. Need a way to make GCC allocate the byte to $a3 and emit the extra copy to $v0 before the *624 strength reduction.\ns32/u32 temp_t0, intermediate var_v0, u32 casts, declaration swap, 3 local-repair families; all worse or score-equal 1060\nBaseline rechecked 1060 every time; first divergence unchanged",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795983096.15983,
+  "score_before": 1060,
+  "score_after": 1060,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
  },
  {
   "function": "removeSlotEntry",
@@ -28236,6 +28361,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
  },
  {
+  "function": "updateRaceObjectAnim",
+  "text": "One missing insn: target has lw $v0,0x1F4($s0); sll $v1,$v0,2 after func_8004B210 call; best C emits only lw via volatile read. Declaration initializer with <<2 moves lw to function start (235) and still no sll. try_local_repairs 180/102/100, prove_chain 873 children no gain. Hint from learnings: a value used twice can keep dead derived arithmetic; try a second dead use of the loaded value or an opaque symbol base.\nsix if/switch shift variants all 100; declaration initializer 235 (load hoisted, sll still missing); prove_chain 873 children no gain\nno improvement this session",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1795991716.780566,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
+ },
+ {
   "function": "func_80040C44",
   "text": "Matched at revision adb56febb26d0234e417. The two bitfield-packing blocks (write to D_800B2CB8 and D_800B2CBA) must use identical C idioms with FRESH temporaries each: `temp4 = (*(volatile u16 *)ptr) & 0x1F;` (mask read first, volatile), `row = __repair_inline(*ptr);` (plain shift read via identity helper), then `temp3 = row >> 9; temp = row >> 15;` and the address temp computed before the store. Using a statement expression `({ inline_fn(temp_a2); })` for the second block's mask left the shift read first and the address add too early (score 275). Only changing the mask to volatile in the second block also failed (595); the whole fresh-temporary mirror is required.",
   "by": "opencode-hy4-flash-free-7",
@@ -28340,6 +28474,15 @@
   "score_before": 170,
   "score_after": 170,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e48075922433b0ce40365cee24382bd6cce5ab94bc7123883b6e970f702b9fa7"
+ },
+ {
+  "function": "sortRacerPositions",
+  "text": "Score 1060 unchanged (best across 8 agents). Target has 111 insns, candidate 106: target loads D_800BD390 byte into $a3 then `addu $v0,$a3,$zero` copy before the 0x270 multiply into $a2; candidate loads into $a2 and multiplies in place into $a3. Target's second byte multiply starts `addu $v0,$t0,$zero`; candidate emits `andi $v0,$t0,0xff`. Tried this session: temp_t0 u8\u2192s32 (1315, much worse); declaration reorderings putting temp_a2 first (1315); adding unused local (1315); `(temp_a3+0)*0x270` (1060 identical); `*(u8*)&temp_a3 * 0x270` (2060). Other agents tried u8/s8 temp_a3 and u32 variants. Compiler stock sn-n64-272-0001 -O1 confirmed correct.\n\nPattern resembles func_8006F8A4: the target copies the loaded byte into a caller-saved scratch ($v0) before the multiply-by-0x270 chain, keeping the source byte in $a3 and product in $a2. Candidate merges source into the multiply's register and swaps $a2/$a3. Score 1060 (111 target vs 106 candidate insns); 4 deleted target `move` copies and 1 extra `andi` in candidate. Avoid `s32 temp_t0` (regresses to 1315). Stock sn-n64-272-0001 -O1 confirmed.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1795992243.8817558,
+  "score_before": 1060,
+  "score_after": 1060,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
  },
  {
   "function": "parseHexByte",
@@ -29674,6 +29817,15 @@
   "score_after": 10118
  },
  {
+  "function": "sortRacerPositions",
+  "text": "Best: revision 011df861241108883312, score 915 (21 diff rows: 11 regalloc, 2 operand, 2 reordered, 4 deleted, 1 inserted, 1 opcode). Target 111 insns, draft 107. Fully decoded: outer do-while(var_t2&0xFF) with var_t3 loop; inner do-while(var_t1&0xFF)<(D_80093274-1); var_a1=var_t1&0xFF; bytes D_800BD390[var_a1] and D_800BD391[var_a1]; idx1/idx2 = byte*0x270; checks D_802082D8[idx]==0 twice, then (s16)D_802082E6[idx2] > (s16)D_802082E6[idx1], else equality on E6 and (s16)D_802082EA[idx1] > (s16)D_802082EA[idx2]; swaps the two bytes. Target registers: a3=first byte (kept live), t0=second byte, v0/v1=multiply temps, a2=idx1, a0=idx2, t1=inner loop, t2=var_t2, t3=var_t3. Target emits `move $v0,$a3` (x3), `move $v0,$t0`, `move $v1,$t0`, `move $v1,$a3` before each *0x270; draft instead loads first byte into v1 and emits `andi $v0,$t0,0xff`. FAILED this session: clean for/continue rewrite 3085; s32 temp_t0 1510; u8 temp_a3 1230; direct array accesses in the four multiplies 2600; local repairs s32 temp_t0 1510 / inverted branch 3865 / do-while wrapper on the copy 930; compilers KMC -O1 -g 1680, KMC -O2 5565, 2.8.1 (from earlier). KMC hint in compiler_map is a quirk; current SN64 is correct.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796000057.328176,
+  "score_before": 1060,
+  "score_after": 915,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
+ },
+ {
   "function": "func_80050B80",
   "text": "Near-match held at score 20 (rev 334781b921e373c10cd5). Only residual: target `beql $v0,$zero,0x88` (lands on `lw $v1,4($a0)` that reloads y0 and adds it) vs draft's `beql ...0x8c` (skips that add, leaving y0 uninit on the `product&mask==0` path); plus 2 register diffs. Tried this session, all worse than 20: adding `y0=arg0->y0` inside `if(result==0)` (1955), hoisting y0 load before the mask checks (145 \u2013 CSEs with the top `lw` and shifts registers), `||`/`&&` combined conditions (1975/1205), `goto` into a shared block with the load (635), using `arg0->y0` directly in the final expression (250), and 3 local single_use_inline/address_taken_local/dead_scratch_reuse repairs (300/1160/90). Previous agent reports ~6949 automatic trials with no better score.",
   "by": "opencode-hy4-flash-free-7",
@@ -30855,6 +31007,15 @@
   "score_before": 2235,
   "score_after": 1180,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:83a640e3af436fcc5a3196593a29e1a911a3ce302581c685dd449ea84ad64163"
+ },
+ {
+  "function": "updateRaceObjectAnim",
+  "text": "Score 100 (99% match, 111 target insns, candidate 110). Exactly one differing row: target has dead `sll $v1, $v0, 2` immediately after `lw $v0, 0x1F4($s0)` (~target instruction 97/98, right after `jal func_8004B210` / `addiu $a1,$sp,0x10`). Everything else (registers, stack slots, order) matches. The dead load is currently written as `*(volatile s32 *)((s8 *)arg0 + 0x1F4);` which emits the lw but GCC drops the shift. Tried and judged: `{s32 dead_idx = ... << 2;}` and `... * 4;` (both still score 100, shift dropped \u2014 same single-missing-sll diff); `volatile s32 dead_idx = ... << 2;` (score 111, 8 diffs); `*(volatile s32 *)... << 2;` (100, unchanged); `dead_idx = dead_idx;` (100, unchanged); try_local_repairs families adjacent_array_store_order (102), volatile_cast_unpin (200), repeated_index_argument (430) \u2014 all worse. Compiler experiments: gcc-2.7.2-kmc (300), sn-n64-272-0004 (260), 0006/970404 (1160/1560), gcc-2.8.1-pm-sn-as (1160), ido-7.1 (won't compile). sn-n64-272-0001 and -as0004 both score 100. ~100 prior compiles across 10 agents; no approach has recovered the sll.\nReplacing the dead volatile read with a shifted dead local (`<< 2`, `* 4`, volatile local, comma/cast variants); KMC and alternate SN64 compilers; try_local_repairs families volatile_cast_unpin / adjacent_array_store_order / repeated_index_argument.\nAll shifted-dead-local forms produced the identical single-missing-sll diff at score 100 (shift optimized away); volatile local gave score 111 with 8 diffs; all alternate compilers scored 260 or worse; all local-repair families scored worse. No candidate has emitted the target sll.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796008969.93578,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
  },
  {
   "function": "drawRaceScene",
@@ -32527,6 +32688,15 @@
   "score_before": 2850,
   "score_after": 2625,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
+ },
+ {
+  "function": "updateRaceObjectAnim",
+  "text": "Score 100 (one missing instruction). Target insns 96/97 after `jal func_8004B210; addiu $a1,$sp,0x10`: `lw $v0,0x1F4($s0); sll $v1,$v0,2`, where v1 is dead. Candidate emits the lw via `*(volatile s32 *)((s8 *)arg0 + 0x1F4);` but GCC DCEs any `<< 2` on it. Rechecked current inputs: saved_best 100. Tried: `<< 2` (100), `*4` (100), volatile u32 `<<2` (100), comma forms (100), two volatile reads (200), non-volatile `<<2` (200 - both lw and sll gone), volatile local with `d <<= 2` (311), `if (d << 2) {}` (100). compiler_experiments: KMC -O1 -g 300, KMC -O1 260, SN -g 23924 (current flags best). try_local_repairs 3 options all worse; prove_chain dead_local_stage/index_shift_spelling/statement_slide/temp_operand_stage found no child <100. Brief hint: 8/12 matched neighbours use KMC -O1 -g but that profile scores far worse here. Saved_best revision f86f4f7141f7f891db24 retained.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796016880.315152,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
  },
  {
   "function": "updateCameraFocus",
@@ -36422,6 +36592,24 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
+  "function": "updateRaceObjectAnim",
+  "text": "Score 100 (111 target insns, 110 candidate). Only missing instruction is target `sll $v1,$v0,2` immediately after `lw $v0,0x1F4($s0)` (after `jal func_8004B210; addiu $a1,$sp,0x10`); v1 is dead. Tried: `load << 2` / `load * 4` expression statements and dead-local assignments (DCE'd, score 100); assigning shifted value to sp10 slots (score 105: emits `sll $v0,$v0,2` + extra `sw $v0,0x10($sp)`); volatile local (111); sp10 index store (305); register keyword (still sll v0 + store); overwrite-store variants (105-628); compiler/flag sweeps (100 or worse). Shift can be emitted into $v0 with a store, but suppressing the store also removes the shift.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796038071.7837172,
+  "score_before": 102,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
+ },
+ {
+  "function": "sortRacerPositions",
+  "text": "Best 915 at rev 011df861241108883312. Target has four byte->scratch `move` copies before each *624 chain; candidate coalesces them and also emits `andi` for the second byte. Tried this session: u8/s16 inline rewrite 5200, inline expressions 5380, copy-before-multiply 1340, u8 temp_a3 + copy 1340. Flags all 915; KMC 1680. See prior notes for many failed variants.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796038163.8329751,
+  "score_before": 5200,
+  "score_after": 1340,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
+ },
+ {
   "function": "advanceMenuStateMachine",
   "text": "Fresh recheck of saved_best rev 9fe20672f85ebd9e4be2 = 3288 (target 282 insns, ours 277); current 91182b revision rechecks to 3933, so saved_best is the one to inherit.\n\nPersistent first diff: target frame 0x38 with ra@0x30, s1@0x2C, s0@0x28; ours 0x30 with each -8. Outgoing func_800572EC args at 0x10/0x14/0x18 in both, so the target has 2 extra spilled locals (8 bytes) we do not.\n\nTarget case-14 loop registers: D_80096A0C in $t4 (reloaded with lui/lw into $a1 at .L802407BC), D_800BCFAA in $t3, D_800BCFAA[-1]*308 stride in $t5 computed once outside loop and reused for the loop-exit D_800BC805 index check at .L802407E0; count guard is `lbu 0x84($t4); blez` (ours beqz). BC807Ent stride is 0x134 = 308.\n\nTried this session, all judged: (1) exact matched callee prototypes `void func_800572EC(u8*,s32,s32,s16,u16,u16,u8)`, `void func_800E6C9C(u32,s8)`, `void func_80031B14(s32)` \u2014 byte-identical output, still 3288; (2) removing `(s32)` from `if ((s32)D_80096A0C[0x84] > 0)` \u2014 byte-identical, 3288; (3) `off = D_800BCFAA[-1]*308 + D_800BCFAA[0]*15` \u2014 4473, much worse (187 rows changed). `func_8023F988_code_8022EED0` really takes one s8 arg (target `lb $a0` then jal), so do not add args to it.\n\nNext step: reproduce the 8-byte larger frame by giving the D_80096A0C base and the D_800BCFAA[-1]*308 stride-term separate live locals that survive across the loop/join, instead of one hoisted `off`; the target recomputes `off` at the loop head and keeps the stride term in $t5 for the exit check.",
   "by": "opencode-hy4-flash-free-6",
@@ -37223,6 +37411,14 @@
   "score_after": 275
  },
  {
+  "function": "sortRacerPositions",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Score 915 under assigned profile. Target has four byte-to-scratch `addu v0,a3,zero`-style copies before each strength-reduced *0x270 chain (`sll v1,v0,2; addu v1,v1,v0; sll v1,v1,3; subu v1,v1,v0; sll a2,v1,4`); candidate coalesces the byte value into the chain and emits `andi` for the second byte. Prior attempts: inline 5200/5380, copy-before-multiply 1340, u8 temp_a3 1340, all flags 915, KMC 1680. get_function(section=experiment) offers a validated patch (`s32 c = temp_a3; temp_a2 = c * 0x270;`) but that is the already-tried copy-before-multiply form (1340). Need a source form that forces four separate byte\u2192scratch pseudo copies without spilling.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796044539.828129,
+  "score_before": 915,
+  "score_after": 915
+ },
+ {
   "function": "formatIntDigits",
   "text": "Best 420 under gcc-2.8.1-pm-sn-as judge; same C is 65 under sn-n64-272-0001 (13 register diffs only: base $a2 vs $t6, tail sign/condition $v0 vs $v1). Any exact sn-n64 match needs suggest(). Listed variants were measured; do not repeat. Next: add a new u32 local declared after `temp` and compute `~var_a3 >> 0x1F` into it in the loop tail, so GCC allocates the tail sign pseudo later than the condition pseudo.",
   "by": "opencode-hy4-flash-free-4",
@@ -37436,6 +37632,15 @@
   "score_before": 9060,
   "score_after": 9060,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:a2626e5fc220e8af29e7da5080d03cf3f9a6685e6484edcd0ae1826ade9d3123"
+ },
+ {
+  "function": "sortRacerPositions",
+  "text": "Bubble sort of D_800BD390/D_800BD391 bytes via 0x270-byte records at D_802082D8/E6/EA. Logic right; only register allocation differs (21 rows, best 915 after 6930 prior trials). Target: lbu $a3 then addu $v0,$a3,$zero then scaling into $a2; second byte in $t0 copied to $v0; tie-break swap reloads both bytes. Declaration-only u8/s32/cast changes were tried and failed; rebuild the source so the loaded byte stays live in $a3 and is copied into $v0 for the multiply, with memory reloads in the tie-break swap.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796045897.3296661,
+  "score_before": 1340,
+  "score_after": 915,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
  },
  {
   "function": "func_800EAF64",
@@ -38519,6 +38724,15 @@
   "score_before": 40927,
   "score_after": 40927,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:7ec3dd5e749109b4daa18ff95836052fd4875f0e0b19787a291e4acdf5adde76"
+ },
+ {
+  "function": "updateRaceObjectAnim",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 97; 1 differing rows (1 deleted; advisory).\nTarget: sll $v1, $v0, 2\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $a1, $sp, 0x10\n  = lw $v0, 0x1f4($s0)\n< T: sll $v1, $v0, 2 | C: \n  = lhu $v0, 0x176($s0)\n  = addiu $v0, $v0, -1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796054338.3750532,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
  },
  {
   "function": "func_800473BC",
@@ -39865,6 +40079,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:55f27273db93fbd62460c81abfda1c26deca1dbeaf587ff9eda227f7ce9a276a"
  },
  {
+  "function": "updateRaceObjectAnim",
+  "text": "Rechecked score 100: only dead `sll $v1,$v0,2` after post-call field read is missing. Conditional stack writes and known-zero mask tests on the shift worsened to 305\u2013505 (extra live code). Prior dead-local and profile trials are documented.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796410223.8505201,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
+ },
+ {
   "function": "updateRaceStopwatch",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
   "by": "api-gpt-6.2-sol-2",
@@ -39872,6 +40095,15 @@
   "score_before": 275,
   "score_after": 275,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
+ },
+ {
+  "function": "sortRacerPositions",
+  "text": "Fixed the tie-break swap to save the left byte before overwriting and set the flag after stores, 915\u2192550. The tail now matches apart from branch offsets; remaining differences are four scratch copies in record scaling. Explicit shifts (675), same-variable load/product scratch (665), declaration and byte-type combinations (\u2265550) did not improve.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796410291.439855,
+  "score_before": 915,
+  "score_after": 550,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
  },
  {
   "function": "func_8004DB9C",
@@ -41238,6 +41470,15 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
+ },
+ {
+  "function": "updateRaceObjectAnim",
+  "text": "Score 100; only the dead sll $v1,$v0,2 after +0x1F4 load missing. Register volatile initialized local got 111; plain discarded shift ties, impossible branches either disappear or add live code.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796424862.3532958,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
  },
  {
   "function": "func_8004DB9C",
@@ -43823,6 +44064,15 @@
   "score_before": 130,
   "score_after": 130,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:304387295e8b540a5a3561117c7210bd60851c61073c82e120e914aaec7c4bf4"
+ },
+ {
+  "function": "updateRaceObjectAnim",
+  "text": "Score 100 verified: only the dead sll after +0x1F4 remains. Register-volatile assignment still gets score 111; discarded volatile shift, dead local and empty switch all tie baseline; stack store loses the original load (105).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796478360.1927428,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
  },
  {
   "function": "func_80226920_code_80222D60",
@@ -54057,253 +54307,12 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
  },
  {
-  "function": "updateRaceObjectAnim",
-  "text": "Best 200 (SN64 0001 own profile). Two fixes worked: declaring D_800958D0 as `extern u16 D_800958D0[]` instead of `extern s32` gives the target's `lui/addiu` address form (515\u2192215), and computing `var_a0 = var_a0 + 1` in place instead of a separate temp gives `addiu $a0,$a0,1` (215\u2192200). Only two target instructions remain missing, immediately after `jal func_8004B210`: `lw $v0,0x1F4($s0); sll $v1,$v0,2` (a dead index computation). Tried a 3-iteration loop filling sp10 (score 2005, much worse), all six local-repair families (neutral or worse), and gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g on the original draft (715). Saved best restored as current candidate.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795909794.4958332,
-  "score_before": 515,
-  "score_after": 200,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
- },
- {
-  "function": "updateRaceObjectAnim",
-  "text": "Best 200 (98.1%), revision eddf06388346d772db2c, own profile. Cleaned the m2c \"_web\" temporaries (temp_a2, temp_v0_3) into plain names with no score change. Only residual: after the jal func_8004B210 the target reloads `lw $v0,0x1f4($s0)` and computes `sll $v1,$v0,2`, and the value is never used. Adding `(void)*(s32*)(arg0+0x1F4);` after the call gave identical 200 (the compiler drops the dead read). Next step: the shift suggests an indexed access whose result is dead, e.g. a volatile read of a word table at arg0->0x1F4 (index*4); try `volatile s32 *` read, or an indexed read of a table declared with `s32` element type right after func_8004B210.",
-  "by": "claude-haiku-3",
-  "created_at": 1795919573.80136,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
- },
- {
-  "function": "updateRaceObjectAnim",
-  "text": "Saved best (rev 47b37d31, 200, 98.1%) reconfirmed under own profile: 200. Only residual: target emits `lw $v0,0x1f4($s0)` + `sll $v1,$v0,2` after the func_8004B210 call (target instructions 96-97), and no C form has produced them: a plain `(void)` read is dropped and the other attempts only shuffled registers. Possibly a dead read of arg0->0x1f4 used in a discarded index, or part of the sp10 initialisation order. Tried in this session: nothing new beyond the saved best (6 compiles, 0 improvements). Next step: try writing the read as an index expression whose result feeds a store that is later overwritten (e.g. `sp10[1] = ...` placed after the call), or check the 'sp10' layout (s32[3]) against the target's frame (0x20 stack).",
-  "by": "claude-haiku-5",
-  "created_at": 1795920533.554894,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
- },
- {
-  "function": "updateRaceObjectAnim",
-  "text": "Saved best 47b37d31d6411e3ce88b (score 200) stays the candidate to inherit. The volatile-local experiment (de9d638754f76ab9d0b4, score 311) is worse and should not be reused. The residual is a dead `lw 0x1F4` + `sll 2` that no C form has kept without a spill. Moving on.",
-  "by": "claude-haiku-1",
-  "created_at": 1795921566.437554,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
- },
- {
-  "function": "updateRaceObjectAnim",
-  "text": "Score 100 (1 mismatch row): target has dead `lw $v0,0x1F4($s0); sll $v1,$v0,2` after func_8004B210. Standalone `*(volatile s32 *)((s8*)arg0+0x1F4);` recovers the lw but GCC always deletes any derived `<<2`/address arithmetic. Tried variants 1-6 twice; compiler profiles (current is best, KMC 400/360/5065); local repairs. Note the 4-word gap at 0x1C(sp) in the 0x28-byte frame hints at a possible sp10[4] / indexed store origin.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795929018.114429,
-  "score_before": 200,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
- },
- {
-  "function": "updateRaceObjectAnim",
-  "text": "Sole mismatch: target's dead `sll $v1,$v0,2` after `lw $v0,0x1F4($s0)` past func_8004B210 call; best C emits only the lw (score 100). Tried volatile read*4 (100), dead pointer indexed by field 0x1F4 into D_800958D0/arg0/sp10 (200, both lw+sll gone), volatile-index null-base (100). 872+ repair proposals measured with no improvement. Best restored at revision f86f4f7141f7f891db24.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795975109.795775,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
- },
- {
-  "function": "updateRaceObjectAnim",
-  "text": "One missing insn: target has lw $v0,0x1F4($s0); sll $v1,$v0,2 after func_8004B210 call; best C emits only lw via volatile read. Declaration initializer with <<2 moves lw to function start (235) and still no sll. try_local_repairs 180/102/100, prove_chain 873 children no gain. Hint from learnings: a value used twice can keep dead derived arithmetic; try a second dead use of the loaded value or an opaque symbol base.\nsix if/switch shift variants all 100; declaration initializer 235 (load hoisted, sll still missing); prove_chain 873 children no gain\nno improvement this session",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1795991716.780566,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
- },
- {
-  "function": "updateRaceObjectAnim",
-  "text": "Score 100 (99% match, 111 target insns, candidate 110). Exactly one differing row: target has dead `sll $v1, $v0, 2` immediately after `lw $v0, 0x1F4($s0)` (~target instruction 97/98, right after `jal func_8004B210` / `addiu $a1,$sp,0x10`). Everything else (registers, stack slots, order) matches. The dead load is currently written as `*(volatile s32 *)((s8 *)arg0 + 0x1F4);` which emits the lw but GCC drops the shift. Tried and judged: `{s32 dead_idx = ... << 2;}` and `... * 4;` (both still score 100, shift dropped \u2014 same single-missing-sll diff); `volatile s32 dead_idx = ... << 2;` (score 111, 8 diffs); `*(volatile s32 *)... << 2;` (100, unchanged); `dead_idx = dead_idx;` (100, unchanged); try_local_repairs families adjacent_array_store_order (102), volatile_cast_unpin (200), repeated_index_argument (430) \u2014 all worse. Compiler experiments: gcc-2.7.2-kmc (300), sn-n64-272-0004 (260), 0006/970404 (1160/1560), gcc-2.8.1-pm-sn-as (1160), ido-7.1 (won't compile). sn-n64-272-0001 and -as0004 both score 100. ~100 prior compiles across 10 agents; no approach has recovered the sll.\nReplacing the dead volatile read with a shifted dead local (`<< 2`, `* 4`, volatile local, comma/cast variants); KMC and alternate SN64 compilers; try_local_repairs families volatile_cast_unpin / adjacent_array_store_order / repeated_index_argument.\nAll shifted-dead-local forms produced the identical single-missing-sll diff at score 100 (shift optimized away); volatile local gave score 111 with 8 diffs; all alternate compilers scored 260 or worse; all local-repair families scored worse. No candidate has emitted the target sll.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796008969.93578,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
- },
- {
-  "function": "updateRaceObjectAnim",
-  "text": "Score 100 (one missing instruction). Target insns 96/97 after `jal func_8004B210; addiu $a1,$sp,0x10`: `lw $v0,0x1F4($s0); sll $v1,$v0,2`, where v1 is dead. Candidate emits the lw via `*(volatile s32 *)((s8 *)arg0 + 0x1F4);` but GCC DCEs any `<< 2` on it. Rechecked current inputs: saved_best 100. Tried: `<< 2` (100), `*4` (100), volatile u32 `<<2` (100), comma forms (100), two volatile reads (200), non-volatile `<<2` (200 - both lw and sll gone), volatile local with `d <<= 2` (311), `if (d << 2) {}` (100). compiler_experiments: KMC -O1 -g 300, KMC -O1 260, SN -g 23924 (current flags best). try_local_repairs 3 options all worse; prove_chain dead_local_stage/index_shift_spelling/statement_slide/temp_operand_stage found no child <100. Brief hint: 8/12 matched neighbours use KMC -O1 -g but that profile scores far worse here. Saved_best revision f86f4f7141f7f891db24 retained.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796016880.315152,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
- },
- {
-  "function": "updateRaceObjectAnim",
-  "text": "Score 100 (111 target insns, 110 candidate). Only missing instruction is target `sll $v1,$v0,2` immediately after `lw $v0,0x1F4($s0)` (after `jal func_8004B210; addiu $a1,$sp,0x10`); v1 is dead. Tried: `load << 2` / `load * 4` expression statements and dead-local assignments (DCE'd, score 100); assigning shifted value to sp10 slots (score 105: emits `sll $v0,$v0,2` + extra `sw $v0,0x10($sp)`); volatile local (111); sp10 index store (305); register keyword (still sll v0 + store); overwrite-store variants (105-628); compiler/flag sweeps (100 or worse). Shift can be emitted into $v0 with a store, but suppressing the store also removes the shift.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796038071.7837172,
-  "score_before": 102,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
- },
- {
-  "function": "updateRaceObjectAnim",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 97; 1 differing rows (1 deleted; advisory).\nTarget: sll $v1, $v0, 2\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $a1, $sp, 0x10\n  = lw $v0, 0x1f4($s0)\n< T: sll $v1, $v0, 2 | C: \n  = lhu $v0, 0x176($s0)\n  = addiu $v0, $v0, -1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796054338.3750532,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
- },
- {
-  "function": "updateRaceObjectAnim",
-  "text": "Rechecked score 100: only dead `sll $v1,$v0,2` after post-call field read is missing. Conditional stack writes and known-zero mask tests on the shift worsened to 305\u2013505 (extra live code). Prior dead-local and profile trials are documented.",
+  "function": "setupRaceObject",
+  "text": "PM O2 score 140 unchanged after folding product/divide; scratch families declined. SN 0001 and as0004 O1 true void both 20 (fb8f0c58b2608e7693be, 1024f8a26ce1873210de), SN 0004 O1 1560; retaining unsigned long gives 120. Explicit product expansion or moving the quotient into the pointer branch regresses. Next step: change the local carrier of the first product while preserving the shared call-argument narrowing and late quotient.\nFused product/divide and verified the true-void SN O1 profiles.\nPM remains 140; SN 0001 and as0004 tie at 20 with true void.",
   "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796410223.8505201,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
- },
- {
-  "function": "updateRaceObjectAnim",
-  "text": "Score 100; only the dead sll $v1,$v0,2 after +0x1F4 load missing. Register volatile initialized local got 111; plain discarded shift ties, impossible branches either disappear or add live code.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796424862.3532958,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
- },
- {
-  "function": "updateRaceObjectAnim",
-  "text": "Score 100 verified: only the dead sll after +0x1F4 remains. Register-volatile assignment still gets score 111; discarded volatile shift, dead local and empty switch all tie baseline; stack store loses the original load (105).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796478360.1927428,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
- },
- {
-  "function": "sortRacerPositions",
-  "text": "Best verified score 1060 (106 insns vs 111 target). Source is a bubble sort: outer do-while with swap flag in t2, an outer guard var_t3 initialized 0 and never incremented (target really emits slt v0,t3,v0 at loop top), inner do-while on (u8)i < n-1, 624-byte stride (0x270) table offsets, and two different swap idioms in the two compare branches. Key wins: `u8 temp_t0` for the D_800BD391 byte moved it to $t0 (2025\u21921620); moving `var_a1 = var_t1 & 0xFF` to the top of the inner do-body produced target's `andi a1,t1,0xff` both at entry and bottom (1620\u21921140); removing temp_a3_copy and declaring temp_a3 before temp_a2 got 1140\u21921060. Tried and inert/worse: declaration-order permutations (try_local_repairs variants 1-3), redundant copy temp_v0, u8 temp_a3 (adds `andi` copies, 1220), u8 arrays, inlining the 624 expressions (6125, also hoists base registers), for-loop inner structure. Remaining: byte A lands in $a2 instead of $a3 and its offset in $a3 instead of $a2; two `andi v0/v1,t0,0xff` where target has plain `move`; E6 halfword loads reversed; missing `move v1,a3` in the tie branch; code 5 bytes shorter so branch offsets differ.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795910200.4570491,
-  "score_before": 4770,
-  "score_after": 1060,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
- },
- {
-  "function": "sortRacerPositions",
-  "text": "No match; saved best stays 1060 (u8 temp_t0, do{...}while(0) wrappers, outer guard var_t3 declared last). Tried this session, all no better: s32 temp_t0 without wrappers 1710; s32 temp_t0 with wrappers 1315; var_t3 declared first 1060 (same diff); separate s32 temp_v0 = temp_t0 copy for the second *0x270 \u2192 2360 (target's `move $v0,$t0` needs the copy but reg/loop-increment allocation then breaks). Why stalled: every fix to the unmasked `move $v0,$t0`/`move $v0,$a3` copies shifts the t1/t2/t3 and a1/a2/a3 allocation, and the best still differs in 30 rows. Next step: restore saved_best, and try expressing the swap block as a single do{...}while(0) with temp_v0 = (s32)temp_t0 applied only in the first multiply, or compile_variants over the three loop-increment forms against that baseline.",
-  "by": "claude-haiku-2",
-  "created_at": 1795919720.0938659,
-  "score_before": 1060,
-  "score_after": 1060,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
- },
- {
-  "function": "sortRacerPositions",
-  "text": "No match this session; saved best stays 1060 (u8 temp_t0 with do{}while(0) wrappers, outer guard var_t3 declared last). Re-scored the candidate at 1060 (90.4%), unchanged. Diff: target uses `move $v0,$t0` where candidate has `andi $v0,$t0,0xff`, and target loads D_800BD390 into $a3 where candidate uses $a2, so temp allocation differs throughout. Next step: try declaring temp_a3 before temp_a2 so the first lbu lands in $a3, or compile the saved C under sn-n64-272-0001 (profile probe gave 1625, not exact).\nRe-scored saved candidate (u8 temp_t0, do{}while(0) wrappers).\nUnchanged output at 1060.",
-  "by": "claude-haiku-5",
-  "created_at": 1795920658.754634,
-  "score_before": 1060,
-  "score_after": 1060,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
- },
- {
-  "function": "sortRacerPositions",
-  "text": "Saved best 2e23f841c5302e5e98f5 (score 1060, rechecked). This session's compile of the same source (declaration order temp_a3 before temp_a2 is NOT what I tried: I resent the identical source) gave 1060 again, flagged as reached 12 times before. Remaining diff: target keeps the loaded byte in $a3 and does `move $v0,$t0` for the second index (no andi); candidate uses andi $v0,$t0,0xff and puts the byte in $a2. Next step: express the second index as an unmasked u8 copy from temp_t0 (`s32 idx2 = temp_t0;` before the *0x270 scale) instead of `var_t1 & 0xFF`, and make the first load's destination the $a3 temp by declaring temp_a3 before the loop-top locals.",
-  "by": "claude-haiku-6",
-  "created_at": 1795921579.174618,
-  "score_before": 1060,
-  "score_after": 1060,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
- },
- {
-  "function": "sortRacerPositions",
-  "text": "Bubble-sort-like function (stride 0x270 = 624 = 39*16 on byte indices D_800BD390/D_800BD391; comparison data at D_802082D8/E6/EA; count D_80093274). Best C is saved_best revision 2e23f841c5302e5e98f5, score 1060, first divergence at instruction 11: target `lbu $a3,BD390` then `move $v0,$a3` and multiply 624 into `$a2`; candidate loads into `$a2`, multiplies in place, and uses `$a3` for the offset \u2014 the two webs are swapped. Other real differences: target `move $v0/$v1,$t0` where candidate emits `andi ...,0xff`; target reloads BD391[a1] after the BD390[a1] store in swap1 and reloads BD390[i] in swap2, candidate reuses cached values. Do NOT retype temp_t0 to s32 (regresses to 1315); do NOT strip the do/while(0) wrappers (identical or worse). Next: try_local_repairs with families store_value_lifetime, paired_load_order, address_taken_local, structured_backedge, or an explicit re-read to force the target's reload shape.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795929152.271827,
-  "score_before": 1060,
-  "score_after": 1060,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
- },
- {
-  "function": "sortRacerPositions",
-  "text": "Saved best remains 1060 (revision 2e23f841c5302e5e98f5). Residual: target loads byte into $a3 then `addu $v0,$a3,$zero` and multiplies into $a2; ours loads into $a2 and multiplies in place; same for the second byte ($t0 vs copy in $v0). Tried this session: u8 temp_a3 = 1220 (improves one target region but overall worse); s8 temp_a3 = 2330; u32 temp_a2 and (u32)temp_a3 and explicit u8 cast = 1060 identical; (temp_a3 & 0xFF) = 1140; try_local_repairs` address_taken_local ((void)&temp variants) = 2050/4255/5045. Previously tried: u8->s32 temp_t0 regressed 1315; stripping do/while wrappers or reordering declarations = 1060 identical. store_value_lifetime and paired_load_order families were requested but the repair tool generated only address_taken_local variants.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795930520.855364,
-  "score_before": 1060,
-  "score_after": 1060,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
- },
- {
-  "function": "sortRacerPositions",
-  "text": "Profile probe: this saved C scores 1625 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (258 functions of this project were built with it), 2135 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795846912.214477,
-  "score_before": 2135,
-  "score_after": 1625
- },
- {
-  "function": "sortRacerPositions",
-  "text": "Score 1060, stock 0001 confirmed correct (as0004 identical, KMC/281/gcc2.8 all worse). First divergence at instruction 11: target `lbu $a3` (byte kept in $a3, later `sb $a3`) then `addu $v0,$a3,$zero` copy and multiply into `$a2`; ours loads byte into `$a2` and multiplies into `$a3`, with no copy. Same pattern for second byte (target `move $v0,$t0` vs ours `andi $v0,$t0,0xff`). Tried this session: s32/u32 temp_t0 (1315, worse), intermediate var_v0 for multiply (1060 equal), u32 casts (1060 equal), declaration-order swap (1060 equal), local repairs narrow_widening/explicit_loop_backedge/ladder_trim (1315/1145/1405). Prior agents: 14 explicit patches + 7 local repairs, all best 1060. Need a way to make GCC allocate the byte to $a3 and emit the extra copy to $v0 before the *624 strength reduction.\ns32/u32 temp_t0, intermediate var_v0, u32 casts, declaration swap, 3 local-repair families; all worse or score-equal 1060\nBaseline rechecked 1060 every time; first divergence unchanged",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795983096.15983,
-  "score_before": 1060,
-  "score_after": 1060,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
- },
- {
-  "function": "sortRacerPositions",
-  "text": "Score 1060 unchanged (best across 8 agents). Target has 111 insns, candidate 106: target loads D_800BD390 byte into $a3 then `addu $v0,$a3,$zero` copy before the 0x270 multiply into $a2; candidate loads into $a2 and multiplies in place into $a3. Target's second byte multiply starts `addu $v0,$t0,$zero`; candidate emits `andi $v0,$t0,0xff`. Tried this session: temp_t0 u8\u2192s32 (1315, much worse); declaration reorderings putting temp_a2 first (1315); adding unused local (1315); `(temp_a3+0)*0x270` (1060 identical); `*(u8*)&temp_a3 * 0x270` (2060). Other agents tried u8/s8 temp_a3 and u32 variants. Compiler stock sn-n64-272-0001 -O1 confirmed correct.\n\nPattern resembles func_8006F8A4: the target copies the loaded byte into a caller-saved scratch ($v0) before the multiply-by-0x270 chain, keeping the source byte in $a3 and product in $a2. Candidate merges source into the multiply's register and swaps $a2/$a3. Score 1060 (111 target vs 106 candidate insns); 4 deleted target `move` copies and 1 extra `andi` in candidate. Avoid `s32 temp_t0` (regresses to 1315). Stock sn-n64-272-0001 -O1 confirmed.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1795992243.8817558,
-  "score_before": 1060,
-  "score_after": 1060,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
- },
- {
-  "function": "sortRacerPositions",
-  "text": "Best: revision 011df861241108883312, score 915 (21 diff rows: 11 regalloc, 2 operand, 2 reordered, 4 deleted, 1 inserted, 1 opcode). Target 111 insns, draft 107. Fully decoded: outer do-while(var_t2&0xFF) with var_t3 loop; inner do-while(var_t1&0xFF)<(D_80093274-1); var_a1=var_t1&0xFF; bytes D_800BD390[var_a1] and D_800BD391[var_a1]; idx1/idx2 = byte*0x270; checks D_802082D8[idx]==0 twice, then (s16)D_802082E6[idx2] > (s16)D_802082E6[idx1], else equality on E6 and (s16)D_802082EA[idx1] > (s16)D_802082EA[idx2]; swaps the two bytes. Target registers: a3=first byte (kept live), t0=second byte, v0/v1=multiply temps, a2=idx1, a0=idx2, t1=inner loop, t2=var_t2, t3=var_t3. Target emits `move $v0,$a3` (x3), `move $v0,$t0`, `move $v1,$t0`, `move $v1,$a3` before each *0x270; draft instead loads first byte into v1 and emits `andi $v0,$t0,0xff`. FAILED this session: clean for/continue rewrite 3085; s32 temp_t0 1510; u8 temp_a3 1230; direct array accesses in the four multiplies 2600; local repairs s32 temp_t0 1510 / inverted branch 3865 / do-while wrapper on the copy 930; compilers KMC -O1 -g 1680, KMC -O2 5565, 2.8.1 (from earlier). KMC hint in compiler_map is a quirk; current SN64 is correct.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796000057.328176,
-  "score_before": 1060,
-  "score_after": 915,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
- },
- {
-  "function": "sortRacerPositions",
-  "text": "Best 915 at rev 011df861241108883312. Target has four byte->scratch `move` copies before each *624 chain; candidate coalesces them and also emits `andi` for the second byte. Tried this session: u8/s16 inline rewrite 5200, inline expressions 5380, copy-before-multiply 1340, u8 temp_a3 + copy 1340. Flags all 915; KMC 1680. See prior notes for many failed variants.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796038163.8329751,
-  "score_before": 5200,
-  "score_after": 1340,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
- },
- {
-  "function": "sortRacerPositions",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Score 915 under assigned profile. Target has four byte-to-scratch `addu v0,a3,zero`-style copies before each strength-reduced *0x270 chain (`sll v1,v0,2; addu v1,v1,v0; sll v1,v1,3; subu v1,v1,v0; sll a2,v1,4`); candidate coalesces the byte value into the chain and emits `andi` for the second byte. Prior attempts: inline 5200/5380, copy-before-multiply 1340, u8 temp_a3 1340, all flags 915, KMC 1680. get_function(section=experiment) offers a validated patch (`s32 c = temp_a3; temp_a2 = c * 0x270;`) but that is the already-tried copy-before-multiply form (1340). Need a source form that forces four separate byte\u2192scratch pseudo copies without spilling.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796044539.828129,
-  "score_before": 915,
-  "score_after": 915
- },
- {
-  "function": "sortRacerPositions",
-  "text": "Bubble sort of D_800BD390/D_800BD391 bytes via 0x270-byte records at D_802082D8/E6/EA. Logic right; only register allocation differs (21 rows, best 915 after 6930 prior trials). Target: lbu $a3 then addu $v0,$a3,$zero then scaling into $a2; second byte in $t0 copied to $v0; tie-break swap reloads both bytes. Declaration-only u8/s32/cast changes were tried and failed; rebuild the source so the loaded byte stays live in $a3 and is copied into $v0 for the multiply, with memory reloads in the tie-break swap.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796045897.3296661,
-  "score_before": 1340,
-  "score_after": 915,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
- },
- {
-  "function": "sortRacerPositions",
-  "text": "Fixed the tie-break swap to save the left byte before overwriting and set the flag after stores, 915\u2192550. The tail now matches apart from branch offsets; remaining differences are four scratch copies in record scaling. Explicit shifts (675), same-variable load/product scratch (665), declaration and byte-type combinations (\u2265550) did not improve.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796410291.439855,
-  "score_before": 915,
-  "score_after": 550,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
+  "created_at": 1796532582.8493881,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:181f74de7b20930b25490070fb558a5aab56600ed9b3bbcd21a83cbf5ffb911f"
  }
 ]

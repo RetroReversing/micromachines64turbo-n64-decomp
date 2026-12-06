@@ -2,7 +2,7 @@ void func_80066C94(s32);
 void func_80066CB0(s32, void *);
 void *func_800CE9D0();
 extern s32 gBannerPhase;
-extern s32 func_800D1310;
+extern s32 updateSlidingBanner;
 void func_800D14CC(void)
 {
   u16 sp10;
@@ -12,7 +12,7 @@ void func_800D14CC(void)
   sp12 = -0x46;
   temp_v0 = func_800CE9D0();
   *((s16 *) (((char *) temp_v0) + 0)) = 7;
-  *((s32 **) (((char *) temp_v0) + 4)) = &func_800D1310;
+  *((s32 **) (((char *) temp_v0) + 4)) = &updateSlidingBanner;
   func_80066C94(3);
   *((s16 *) (((char *) temp_v0) + 0xC)) = *((volatile u16 *) &sp10);
   *((s16 *) (((char *) temp_v0) + 0xE)) = *((volatile u16 *) &sp12);
