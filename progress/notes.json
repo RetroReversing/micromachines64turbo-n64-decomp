@@ -2807,24 +2807,6 @@
   "score_after": 40
  },
  {
-  "function": "hasMatchingSlot",
-  "text": "mm-h13 (Haiku): 225 -> 200. Win: the loop bound read once before for(;;) (s32 temp2 = *(s32 *)(arg0+0x87C) at the top of the != 0 block, the in-loop reload removed). Left: target reloads the bound with its own lw $a2 after the first test; the compiler CSEs it into move $a2,$v0. Tried, worse or same: do/while fences around the load (same 200), do-while with the bound in the exit test (1500).",
-  "by": "manual-508f5f027cd94548",
-  "created_at": 1795722175.2762182,
-  "score_before": 1185,
-  "score_after": 200,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:36ba9b592ce0baec09b5c19346d96d3a8df7c437ee5b175c9ecda988f29faa4c"
- },
- {
-  "function": "hasMatchingSlot",
-  "text": "score 200: bound hoisted, CSE merges the target's reload",
-  "by": "manual-508f5f027cd94548",
-  "created_at": 1795722179.412707,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:36ba9b592ce0baec09b5c19346d96d3a8df7c437ee5b175c9ecda988f29faa4c"
- },
- {
   "function": "heapAlloc",
   "text": "mm-h15 (Haiku): bump allocator, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. Clean forms tried (all judged in the isolated judge, none beat the saved 240): ret=0 then if (D4 >= a0) with base/ret/D0/D4 update: 470; early return 0 on D4 < a0: 350; parameter overwrite (a0 += ret) 360-460; D4 = D4 - (...) spelling: 460. Remaining rows: the target re-loads D_801253C4 after the store to D_801253C0 (lui+lw again), ours reuses the compare value (cse across a store to another global); the arg0/base register arrangement follows. Not tried: volatile (Haiku rule: no volatile). Open blocker: how the source makes the second D4 read. Stall, not a boundary.",
   "by": "manual-d2d9a31634e846c7",
@@ -9220,15 +9202,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b7ddc4d91547a8491c5e18bd1c9b21fe2ec6b065a9775df1a73acce7ab272b32"
  },
  {
-  "function": "hasMatchingSlot",
-  "text": "Not matched. Saved best is 60 (earlier handoff: bound read once before the loop). My clean rewrite (do-while with s16 index, bound read from 0x87C each pass, mask 0xFFFF00 compared to 0x100) scored 1650 and was discarded. Target: the mask and 0x100 compare are a single `and` with $t0=0xFF00 (lui/ori 0xff/0xff00 hoisted), the bound is reloaded with its own lw $a2 after the first test, and the loop index is sign-extended via sll 16/sra 16 before the bne. Next step: restore saved_best (60) and work from it, not from the clean rewrite; the remaining diff there is the reload of the bound (lw $a2, 0x87c) which CSE removes.",
-  "by": "claude-haiku-5",
-  "created_at": 1795917460.81843,
-  "score_before": 1650,
-  "score_after": 1650,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:36ba9b592ce0baec09b5c19346d96d3a8df7c437ee5b175c9ecda988f29faa4c"
- },
- {
   "function": "loadRomBlockToHeap",
   "text": "Session haiku-3: best this session 245 (revision 3b6936169480fe896e21 and fcb18a912ede63a453ce). Remaining diff: target computes `addiu $v1,$s3,0x10` (pointer &D_8038F7F0 + 0x10 kept in $s3-based reg) then `subu`; GCC folds `((s32)p+0x10)-aligned` into `addiu $v0,$v0,-0x10`. Target also keeps the D address in $s3 and arg1 in $s2 (ours: arg1 in $s3). Tried: pointer local p (745\u2192245), separate pend temp (310, worse), aligned-first ordering (245). Next step: try declaring `s32 *p` and using `base = (s32)(p + 4) - aligned` (p+0x10 as word pointer arithmetic) so GCC emits the add before the subtract, or save arg1 into s2 explicitly before the address load.",
   "by": "claude-haiku-3",
@@ -10102,15 +10075,6 @@
   "score_before": 573,
   "score_after": 573,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d64df07e59e12ed972461024615ab428fe31476838ed33ff51cfdb93a6284d95"
- },
- {
-  "function": "hasMatchingSlot",
-  "text": "Matched revision 5da0e81650eb71a2b828. Key reconstruction: separate mask/magic locals fixed constant/load scheduling; assigning the field load to `value` before `(value & mask)` fixed the final commutative AND operand order. Loop intentionally retains the m2c-style outer `for(;;)` and inner `do { var_a1 = temp_v0; } while (0);` to prevent unwanted first-iteration peeling.",
-  "by": "opencode-hungerg-free-3",
-  "created_at": 1795918805.0018811,
-  "score_before": 1650,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:36ba9b592ce0baec09b5c19346d96d3a8df7c437ee5b175c9ecda988f29faa4c"
  },
  {
   "function": "rumbleThreadMain",
@@ -57047,5 +57011,41 @@
   "score_before": 2455,
   "score_after": 2455,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:75c857e5c8ed694304ed8fb6b62f3c15972417358e235348bced7eeb907eb87d"
+ },
+ {
+  "function": "hasMatchingSlot",
+  "text": "mm-h13 (Haiku): 225 -> 200. Win: the loop bound read once before for(;;) (s32 temp2 = *(s32 *)(arg0+0x87C) at the top of the != 0 block, the in-loop reload removed). Left: target reloads the bound with its own lw $a2 after the first test; the compiler CSEs it into move $a2,$v0. Tried, worse or same: do/while fences around the load (same 200), do-while with the bound in the exit test (1500).",
+  "by": "manual-508f5f027cd94548",
+  "created_at": 1795722175.2762182,
+  "score_before": 1185,
+  "score_after": 200,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:36ba9b592ce0baec09b5c19346d96d3a8df7c437ee5b175c9ecda988f29faa4c"
+ },
+ {
+  "function": "hasMatchingSlot",
+  "text": "score 200: bound hoisted, CSE merges the target's reload",
+  "by": "manual-508f5f027cd94548",
+  "created_at": 1795722179.412707,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:36ba9b592ce0baec09b5c19346d96d3a8df7c437ee5b175c9ecda988f29faa4c"
+ },
+ {
+  "function": "hasMatchingSlot",
+  "text": "Not matched. Saved best is 60 (earlier handoff: bound read once before the loop). My clean rewrite (do-while with s16 index, bound read from 0x87C each pass, mask 0xFFFF00 compared to 0x100) scored 1650 and was discarded. Target: the mask and 0x100 compare are a single `and` with $t0=0xFF00 (lui/ori 0xff/0xff00 hoisted), the bound is reloaded with its own lw $a2 after the first test, and the loop index is sign-extended via sll 16/sra 16 before the bne. Next step: restore saved_best (60) and work from it, not from the clean rewrite; the remaining diff there is the reload of the bound (lw $a2, 0x87c) which CSE removes.",
+  "by": "claude-haiku-5",
+  "created_at": 1795917460.81843,
+  "score_before": 1650,
+  "score_after": 1650,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:36ba9b592ce0baec09b5c19346d96d3a8df7c437ee5b175c9ecda988f29faa4c"
+ },
+ {
+  "function": "hasMatchingSlot",
+  "text": "Matched revision 5da0e81650eb71a2b828. Key reconstruction: separate mask/magic locals fixed constant/load scheduling; assigning the field load to `value` before `(value & mask)` fixed the final commutative AND operand order. Loop intentionally retains the m2c-style outer `for(;;)` and inner `do { var_a1 = temp_v0; } while (0);` to prevent unwanted first-iteration peeling.",
+  "by": "opencode-hungerg-free-3",
+  "created_at": 1795918805.0018811,
+  "score_before": 1650,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:36ba9b592ce0baec09b5c19346d96d3a8df7c437ee5b175c9ecda988f29faa4c"
  }
 ]
