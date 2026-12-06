@@ -22,7 +22,7 @@ s32 func_80040FD8(void *);                      /* extern */
 s32 func_800480EC(void *, s32);             /* extern */
 s32 func_80048A18(void *, s32);             /* extern */
 s32 updateCarTrackCollision(void *, s32);                 /* extern */
-s32 func_80049148(void *, s32);                 /* extern */
+s32 updateCarPhysics(void *, s32);                 /* extern */
 s32 fixedSin12(s16);                             /* extern */
 s32 fixedCos12();                        /* extern */
 s32 handleVehicleCollision(void *, s32);                 /* extern */
@@ -286,7 +286,7 @@ block_94:
         }
         break;
     case 32:
-        func_80049148(arg0, temp_a1);
+        updateCarPhysics(arg0, temp_a1);
         break;
     case 33:
         if ((*(u8 *)((s8 *)arg0 + 0x12F)) == 0) {
