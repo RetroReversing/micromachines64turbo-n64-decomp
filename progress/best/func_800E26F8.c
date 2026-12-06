@@ -1,6 +1,6 @@
 extern void *gfxCursor;
 extern f32 D_800CD9F0;
-extern s32 sortQueueCount, D_80130FA0, D_80132834, D_80132840, D_801328C0;
+extern s32 sortQueueCount, gSessionOverlayDataStart, D_80132834, D_80132840, D_801328C0;
 extern u8 D_80132850[], D_80132898;
 typedef struct { f32 depth; u8 index; u8 pad[3]; } DrawOrder;
 typedef struct { u8 transform[0x20]; u8 *color; s32 a,b; u16 type; u16 pad; } DrawItem;
@@ -41,7 +41,7 @@ void func_800E26F8(void) {
     { u8 *rgb = D_80132850;
     DrawItem *mesh = item;
     if (D_80132898 && (d=func_8013095C(item->color)-400)>=0) { intensity=128-d/((D_80132834-400)/88); if (intensity<40) intensity=40; } else intensity=128;
-    intensity=(intensity*D_80130FA0)>>12;
+    intensity=(intensity*gSessionOverlayDataStart)>>12;
     scale=intensity;
     { typedef struct { u8 r,g,b; } RGB; RGB *out=(RGB *)rgb;
     out->r=(u32)(scale*mesh->color[0xA0])>>7;

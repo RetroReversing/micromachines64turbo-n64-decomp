@@ -27,7 +27,7 @@ M2C_UNK func_8003A25C();                            /* extern */
 M2C_UNK splitRaceHudPage(u8 *, u8 *);                  /* extern */
 M2C_UNK enterGameMode(u8, u8);                      /* extern */
 M2C_UNK loadRacerAssetBuffers();                            /* extern */
-M2C_UNK func_80044738();                            /* extern */
+M2C_UNK loadSessionOverlay();                            /* extern */
 M2C_UNK func_80044A40();                            /* extern */
 M2C_UNK func_80044A90();                            /* extern */
 M2C_UNK func_80044E8C();                            /* extern */
@@ -111,7 +111,7 @@ void resetGameSession(void) {
 
     func_8002FB70();
     releaseCurrentGroupSlot();
-    func_80044738();
+    loadSessionOverlay();
     func_800E61C0();
     func_800316C4();
     func_8002C3A0();

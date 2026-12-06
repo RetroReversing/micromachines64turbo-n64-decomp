@@ -22,7 +22,7 @@ extern M2C_UNK D_800A7CE0;
 extern M2C_UNK D_800AA520;
 extern s32 D_800AA590;
 extern M2C_UNK renderState;
-extern M2C_UNK D_801328D0;
+extern M2C_UNK gSessionOverlayBssStart;
 extern M2C_UNK D_801334D0;
 extern M2C_UNK D_801354D8;
 extern M2C_UNK D_801454D8;
@@ -51,7 +51,7 @@ void queueRenderTask(void *task) {
     M2C_FIELD(task, M2C_UNK **, 0x3C) = &D_801454D8;
     M2C_FIELD(task, s32 *, 0x24) = 0x1000;
     M2C_FIELD(task, s32 *, 0x2C) = 0x800;
-    M2C_FIELD(task, M2C_UNK **, 0x48) = &D_801328D0;
+    M2C_FIELD(task, M2C_UNK **, 0x48) = &gSessionOverlayBssStart;
     M2C_FIELD(task, s32 *, 0x4C) = 0xC00;
     M2C_FIELD(task, s32 *, 0) = 0;
     M2C_FIELD(task, s32 *, 8) = 0x63;
