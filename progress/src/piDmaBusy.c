@@ -1,6 +1,6 @@
 static __inline__ int __repair_inline(s32 a, s32 b) { return a < b; }
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 piDmaBusy(void) {
+/* Returns nonzero while a PI DMA transfer is busy (reads PI_STATUS bit 31 via the register at 0xA450000C). */ s32 piDmaBusy(void) {
   s32 temp;
     temp = *(volatile s32 *)0xA450000C;
     return __repair_inline(temp, 0);
