@@ -1,4 +1,4 @@
-/* identical to func_8004624C (matched), with its names changed by decompdecomp */
+/* identical to releaseCollisionNodeCopy (matched), with its names changed by decompdecomp */
 typedef struct Node {
     char pad[0x20];
     struct Node *next;
