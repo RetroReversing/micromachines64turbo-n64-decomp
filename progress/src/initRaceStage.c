@@ -6,7 +6,7 @@ s32 initRaceMarkersCopy();
 s32 initializeTrackObjects();
 s32 spawnRacerNodes();
 s32 initRacerSlots();
-s32 func_8006BE2C();
+s32 initAiRacerSlots();
 s32 setupRacerSlotsFromNodes();
 s32 initRacerSlotsFromNodes();
 s32 collectRacerNodes();
@@ -14,7 +14,7 @@ s32 func_8006C668();
 s32 func_8006C774();
 extern s8 playerNodeFound;
 extern char markerActive[];
-extern char racerSlotUsed[];
+extern char aiRacerSlotUsed[];
 extern s8 playerRacerFound;
 extern s8 D_800BE258;
 extern char leftRacerNode[];
@@ -31,7 +31,7 @@ extern char leftRacerNode[];
     } while ((u8) i < 4);
     i = 0;
     do {
-        racerSlotUsed[(u8) i] = 0;
+        aiRacerSlotUsed[(u8) i] = 0;
         i++;
     } while ((u8) i < 3);
     i = 0;
@@ -65,7 +65,7 @@ extern char leftRacerNode[];
         spawnRacerNodes();
         return;
     case 0x1F:
-        func_8006BE2C();
+        initAiRacerSlots();
         return;
     case 0x20:
         initRacerSlots();

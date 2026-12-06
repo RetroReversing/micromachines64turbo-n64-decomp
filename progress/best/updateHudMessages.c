@@ -13,8 +13,8 @@ extern char markerActive[];
 extern s8 markerState[];
 extern char markerTimer[];
 extern char markerNodes[];
-extern char racerSlotUsed[];
-extern char racerSlotNodes[];
+extern char aiRacerSlotUsed[];
+extern char aiRacerSlotNodes[];
 extern char D_800BE250[];
 extern u8 playerRacerFound;
 extern u8 playerSlotIndex;
@@ -87,9 +87,9 @@ void updateHudMessages(void) {
   {
       u8 __repair_i;
       for (__repair_i = 0; __repair_i < 3; __repair_i++) {
-          if (*(racerSlotUsed + __repair_i) == 1)
+          if (*(aiRacerSlotUsed + __repair_i) == 1)
           {
-          if (*(s32 *)((__repair_i * 4) + racerSlotNodes) == lastCollidedNode)
+          if (*(s32 *)((__repair_i * 4) + aiRacerSlotNodes) == lastCollidedNode)
           {
           lastCollidedNode = 0;
           if (*(s16 *)((__repair_i * 2) + D_800BE250) == 0)

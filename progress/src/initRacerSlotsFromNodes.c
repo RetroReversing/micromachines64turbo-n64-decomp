@@ -4,8 +4,8 @@ s32 initRacerSlotEntries();
 s32 setRacerSlotData();
 extern void *nodeDataTable;
 extern void *collisionNodeList;
-extern char racerSlotUsed[];
-extern char racerSlotNodes[];
+extern char aiRacerSlotUsed[];
+extern char aiRacerSlotNodes[];
 extern s8 playerRacerFound;
 extern u8 playerSlotIndex;
 extern u8 racerSlotNext;
@@ -44,8 +44,8 @@ void initRacerSlotsFromNodes(void)
                 initRacerSlotEntries(aiSlot, (*(s32 *)((s8 *)nodeDataTable + 0x60)), 0, 2);
                 setRacerSlotData(aiSlot, D_E0B4530, 0);
                 (*(u8 *)((s8 *)node + 0x74)) = (u8) (aiRacerCount - 0x1A);
-                *(racerSlotUsed + aiRacerCount) = 1;
-                *(s32 *)(racerSlotNodes + (aiRacerCount * 4)) = node;
+                *(aiRacerSlotUsed + aiRacerCount) = 1;
+                *(s32 *)(aiRacerSlotNodes + (aiRacerCount * 4)) = node;
                 aiRacerCount += 1;
             }
             node = (*(s32 **)((s8 *)node + 0x20));

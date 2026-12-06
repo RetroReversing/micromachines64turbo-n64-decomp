@@ -16,8 +16,8 @@ s32 initRacerSlotEntries();
 s32 setRacerSlotData();
 extern void *nodeDataTable;
 extern void *collisionNodeList;
-extern char racerSlotUsed[];
-extern char racerSlotNodes[];
+extern char aiRacerSlotUsed[];
+extern char aiRacerSlotNodes[];
 extern char aiRacerSlotArray[];
 extern s32 leftRacerNode;
 extern char D_E0B4530[];
@@ -36,8 +36,8 @@ void func_8006C668(void) {
                 initRacerSlotEntries(temp_s0, M2C_FIELD(nodeDataTable, s32 *, 0x60), 0, 2);
                 setRacerSlotData(temp_s0, D_E0B4530, 0);
                 M2C_FIELD(var_s3, s8 *, 0x74) = (s8) (var_s2 - 0x1A);
-                *(racerSlotUsed + var_s2) = 1;
-                *(s32 *)((var_s2 * 4) + racerSlotNodes) = var_s3;
+                *(aiRacerSlotUsed + var_s2) = 1;
+                *(s32 *)((var_s2 * 4) + aiRacerSlotNodes) = var_s3;
                 var_s2 += 1;
             }
             var_s3 = M2C_FIELD(var_s3, s32 **, 0x20);

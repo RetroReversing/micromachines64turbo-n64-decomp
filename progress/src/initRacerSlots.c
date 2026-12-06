@@ -17,8 +17,8 @@ s32 initRacerSlotEntries();
 s32 setRacerSlotData();
 extern void *nodeDataTable;
 extern void *collisionNodeList;
-extern char racerSlotUsed[];
-extern char racerSlotNodes[];
+extern char aiRacerSlotUsed[];
+extern char aiRacerSlotNodes[];
 extern s32 D_800BE264;
 extern u8 racerSlotNext;
 extern char aiRacerSlotArray[];
@@ -54,8 +54,8 @@ typedef struct { void * value; } __repair_field_0;
                 initRacerSlotEntries(slot, M2C_FIELD(nodeDataTable, s32 *, 0x60), 0, 2);
                 setRacerSlotData(slot, D_E0B4530, 0);
                 M2C_FIELD(node, s8 *, 0x74) = (s8) (slotIndex - 0x1A);
-                *(racerSlotUsed + slotIndex) = 1;
-                *(s32 *)((slotIndex * 4) + racerSlotNodes) = node;/*__repair_loop_weight*/__repair_rows: {do {do {
+                *(aiRacerSlotUsed + slotIndex) = 1;
+                *(s32 *)((slotIndex * 4) + aiRacerSlotNodes) = node;/*__repair_loop_weight*/__repair_rows: {do {do {
                 slotIndex += 1;} while (0);} while (0);}
 if (0) goto __repair_rows;
             }
