@@ -1,5 +1,5 @@
 typedef s32 M2C_UNK;
-extern M2C_UNK func_800386C8(s32, s32);
+extern M2C_UNK updateRacerLabel(s32, s32);
 extern s32 raceObjectCount;
 extern s32 D_800B28AC;
 typedef struct { u8 f0; u8 pad[15]; } Slot_80208240;
@@ -15,6 +15,6 @@ void func_80038600(s32 arg0) {
         }
     }
     for (i = 0; i < raceObjectCount; i++) {
-        func_800386C8(i, arg0);
+        updateRacerLabel(i, arg0);
     }
 }
