@@ -3426,22 +3426,6 @@
   "score_after": 120
  },
  {
-  "function": "updateRacerScreenMarker",
-  "text": "Small-model attempt at func_800D9C6C: 5 tries.\n  best 270 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 930 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 1190 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1210 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2375 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nmm-h22: 5 tries, none beat the saved 175. The target reads the 16-byte buffer returned by func_8004ADC0 at offsets 2, 6 and 10 (s16 elements 1, 3, 5), so the stack frame can match with s16 sp18[8] and no volatile. That version gives frame 0x40 but moves arg0 from s1 to s2 and the score rises to 280. Also tried: swapped pointer declarations, s32 type for temp_s2, restoring the do-while fence (270). Next step: find what keeps arg0 in s1 with the s16 buffer.",
-  "by": "manual-8ca4b385d1484111",
-  "created_at": 1795775229.139329,
-  "score_before": 175,
-  "score_after": 175
- },
- {
-  "function": "updateRacerScreenMarker",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_800D9C6C: 5 tries.\n  best 270 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 930 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 1190 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1210 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2375 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nmm-h22: 5 tries, none beat the saved 175. The target reads the 16-byte buffer returned by func_8004ADC0 at offsets 2, 6 and 10 (s16 elements 1, 3, 5), so the stack frame can match with s16 sp18[8] and no volatile. That version gives frame 0x40 but moves arg0 from s1 to s2 and the score rises to 280. Also tried: swapped pointer declarations, s32 type for temp_s2, restoring the do-while fence (270). Next step: find what keeps arg0 in s1 with the s16 buffer.",
-  "by": "manual-8ca4b385d1484111",
-  "created_at": 1795775229.82635,
-  "score_before": 175,
-  "score_after": 175
- },
- {
   "function": "setPlayerSlotData",
   "text": "Small-model attempt at func_800E80A8: 2 tries.\n  best 205 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 570 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 805 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 825 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3620 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved best 205 under own profile. Only remaining row: the second loop's entry, target keeps sll $s0,$s3,16 where the C folds the known zero counter to move $s0,$zero; var_s0 = var_s3 << 16 folds the same. Not fixed. The draft's loop is a do/while with if(0) goto scaffolding that a faithful rewrite should replace.",
   "by": "manual-a36574cc211b43f9",
@@ -12595,15 +12579,6 @@
   "score_after": 2295
  },
  {
-  "function": "updateRacerScreenMarker",
-  "text": "Clean rewrite compiles at 280 (97.2%), above the saved best 175. Remaining diffs are register allocation: target keeps arg0 in $s1 and temp_s2 in $s2; the rewrite puts arg0 in $s2 and temp_s2 in $s0, and one arg0->0x38 reload differs. Declaration-order swap: no change. Next step: start from saved_best (175); try an arg0 local copy taken before first use so GCC assigns $s1.",
-  "by": "claude-haiku-3",
-  "created_at": 1795921757.3071969,
-  "score_before": 175,
-  "score_after": 175,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ca35663599984ae28aaae5a75071889016239486c95361f647eb0feae570735f"
- },
- {
   "function": "measureTextEntryWidth",
   "text": "Still 30 (6 register rows) under the function's own profile. Tried: (1) the saved C recompiled, unchanged, score 30; (2) the byte temp moved to a separate `u8 *p` assigned before `tile = *p;`, score 30 with identical diff. Neither changed the allocation. The target loads the byte into $a0 and computes tile in $v0 (addu $v0,$v0,$t3; lbu $a0,($v0); addiu $v0,$a0,-0x20), while mine loads into $v1. Next step: a variant where the loaded byte is itself the (u8) cast of an expression, e.g. tile = (u8)*p with the range check on a separate s32, or the table read through a `u8 *base` local that is set after the divisor switch. Untested. Note: s32 i was already tried (worse, 995).",
   "by": "claude-haiku-2",
@@ -13315,14 +13290,6 @@
   "score_before": 1335,
   "score_after": 1335,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b425df98952cbc9008bb63554d73e8c7e5c569947c09795fd03820e66314a850"
- },
- {
-  "function": "updateRacerScreenMarker",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this claim; I did not change the candidate. Caution: the current candidate has a placeholder `volatile short sp1A;` that is read uninitialised in three stores, so it is not valid evidence. Do not build on it. Next step: restore saved_best (score 175) with get_candidate(base=\"saved_best\"), then try the local-copy idea from the earlier handoff (copy arg0 into a local before first use so GCC assigns $s1), and compare the 0x40 vs 0x48 frame residual before changing other code.",
-  "by": "claude-haiku-1",
-  "created_at": 1795922708.222903,
-  "score_before": 175,
-  "score_after": 175
  },
  {
   "function": "expandSiblingBounds",
@@ -14227,14 +14194,6 @@
   "score_before": 105,
   "score_after": 105,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0c56569fc45c328fd4cb70e0961b71772db0b483d73bf5319538817230cb35af"
- },
- {
-  "function": "updateRacerScreenMarker",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. get_candidate(base=\"saved_best\") returns the same source as the current candidate, including the invalid placeholder `volatile short sp1A;` (read uninitialised in three stores), so the saved score 175 is not valid evidence. Do not trust 175 until a corrected version compiles. Next step: remove the placeholder; define sp1A as a real local or read the values from sp10/sp18 explicitly, then compile once. Also note the frame residual in the handoff: target frame is 0x40 with saves at 0x38..0x28, draft is 0x48, so one local of 8 bytes must be dropped.",
-  "by": "claude-haiku-4",
-  "created_at": 1795930427.6490471,
-  "score_before": 175,
-  "score_after": 175
  },
  {
   "function": "func_800D9840",
@@ -54677,5 +54636,46 @@
   "score_before": 445,
   "score_after": 445,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:e7ddb8b494e46b0f066011e626b9eb8771f23674b48063bfca2b28a215ba9141"
+ },
+ {
+  "function": "updateRacerScreenMarker",
+  "text": "Small-model attempt at func_800D9C6C: 5 tries.\n  best 270 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 930 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 1190 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1210 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2375 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nmm-h22: 5 tries, none beat the saved 175. The target reads the 16-byte buffer returned by func_8004ADC0 at offsets 2, 6 and 10 (s16 elements 1, 3, 5), so the stack frame can match with s16 sp18[8] and no volatile. That version gives frame 0x40 but moves arg0 from s1 to s2 and the score rises to 280. Also tried: swapped pointer declarations, s32 type for temp_s2, restoring the do-while fence (270). Next step: find what keeps arg0 in s1 with the s16 buffer.",
+  "by": "manual-8ca4b385d1484111",
+  "created_at": 1795775229.139329,
+  "score_before": 175,
+  "score_after": 175
+ },
+ {
+  "function": "updateRacerScreenMarker",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_800D9C6C: 5 tries.\n  best 270 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 930 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 1190 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1210 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2375 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nmm-h22: 5 tries, none beat the saved 175. The target reads the 16-byte buffer returned by func_8004ADC0 at offsets 2, 6 and 10 (s16 elements 1, 3, 5), so the stack frame can match with s16 sp18[8] and no volatile. That version gives frame 0x40 but moves arg0 from s1 to s2 and the score rises to 280. Also tried: swapped pointer declarations, s32 type for temp_s2, restoring the do-while fence (270). Next step: find what keeps arg0 in s1 with the s16 buffer.",
+  "by": "manual-8ca4b385d1484111",
+  "created_at": 1795775229.82635,
+  "score_before": 175,
+  "score_after": 175
+ },
+ {
+  "function": "updateRacerScreenMarker",
+  "text": "Clean rewrite compiles at 280 (97.2%), above the saved best 175. Remaining diffs are register allocation: target keeps arg0 in $s1 and temp_s2 in $s2; the rewrite puts arg0 in $s2 and temp_s2 in $s0, and one arg0->0x38 reload differs. Declaration-order swap: no change. Next step: start from saved_best (175); try an arg0 local copy taken before first use so GCC assigns $s1.",
+  "by": "claude-haiku-3",
+  "created_at": 1795921757.3071969,
+  "score_before": 175,
+  "score_after": 175,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ca35663599984ae28aaae5a75071889016239486c95361f647eb0feae570735f"
+ },
+ {
+  "function": "updateRacerScreenMarker",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this claim; I did not change the candidate. Caution: the current candidate has a placeholder `volatile short sp1A;` that is read uninitialised in three stores, so it is not valid evidence. Do not build on it. Next step: restore saved_best (score 175) with get_candidate(base=\"saved_best\"), then try the local-copy idea from the earlier handoff (copy arg0 into a local before first use so GCC assigns $s1), and compare the 0x40 vs 0x48 frame residual before changing other code.",
+  "by": "claude-haiku-1",
+  "created_at": 1795922708.222903,
+  "score_before": 175,
+  "score_after": 175
+ },
+ {
+  "function": "updateRacerScreenMarker",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. get_candidate(base=\"saved_best\") returns the same source as the current candidate, including the invalid placeholder `volatile short sp1A;` (read uninitialised in three stores), so the saved score 175 is not valid evidence. Do not trust 175 until a corrected version compiles. Next step: remove the placeholder; define sp1A as a real local or read the values from sp10/sp18 explicitly, then compile once. Also note the frame residual in the handoff: target frame is 0x40 with saves at 0x38..0x28, draft is 0x48, so one local of 8 bytes must be dropped.",
+  "by": "claude-haiku-4",
+  "created_at": 1795930427.6490471,
+  "score_before": 175,
+  "score_after": 175
  }
 ]
