@@ -12,7 +12,7 @@ extern s32 menuTransitionIndex;
 
 s32 isMenuAnimRunning(s32);
 void playSfx(s32);
-s32 func_8005630C(void);
+s32 updateSecondaryMenuDisplay(void);
 s32 func_80056100(void);
 s32 func_800684A0(void);
 void startMenuAnim(u8 *, s32, s32, s16, u16, u16, u8);
@@ -31,7 +31,7 @@ s32 updateSecondaryMenuState(void)
     u8 gameMode;
     u8 mode;
 
-    frameReady = func_8005630C();
+    frameReady = updateSecondaryMenuDisplay();
     switch (secondaryMenuState.phase) {
     case 0:
         if (!(isMenuAnimRunning(secondaryMenuState.animSlot[1]) & 0xFF)) {

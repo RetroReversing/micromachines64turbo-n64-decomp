@@ -38,88 +38,88 @@ inline static s32 inline_fn(u8 arg0)
   return (s32) arg0;
 }
 
-volatile unsigned char func_8005630C(void)
+/* Refreshes the secondary menu's bar, tick and text display from its current state; returns the menu's done flag. */ volatile unsigned char updateSecondaryMenuDisplay(void)
 {
-  s32 sp18[3];
-  f32 temp_fs0;
-  s16 temp_s1;
-  int temp_s3;
-  s16 temp_v1;
-  s32 temp_s0_2;
-  s32 temp_s0_3;
-  s32 temp_s0_4;
-  s32 var_a1;
-  u8 var_a2;
-  s32 var_v0;
-  u32 temp_s2;
-  u8 temp_s0;
-  s32 temp_v1_2;
-  temp_s3 = func_80057108(*((u8 *) (((char *) (&secondaryMenuState.unk5)) + 0)));
-  temp_s1 = ((s32)((u32)func_80057108(*(&secondaryMenuState.unk5 + 1)) << 16)) >> 16;
-  temp_s2 = (*((volatile u8 *) (((char *) (&secondaryMenuState.unk5)) + (-4)))) >> 1;
-  var_a2 = (*((u8 *) (((char *) (&secondaryMenuState.unk5)) + (-4)))) + 1;
+  s32 barArgs[3];
+  f32 barFraction;
+  s16 sliderValue;
+  int speedValue;
+  s16 sampleIndex;
+  s32 stringBuf;
+  s32 stringBufB;
+  s32 stringBufC;
+  s32 unusedA1;
+  u8 paramB;
+  s32 speedShifted;
+  u32 unitIndex;
+  u8 selectedRow;
+  s32 gameMode;
+  speedValue = func_80057108(*((u8 *) (((char *) (&secondaryMenuState.unk5)) + 0)));
+  sliderValue = ((s32)((u32)func_80057108(*(&secondaryMenuState.unk5 + 1)) << 16)) >> 16;
+  unitIndex = (*((volatile u8 *) (((char *) (&secondaryMenuState.unk5)) + (-4)))) >> 1;
+  paramB = (*((u8 *) (((char *) (&secondaryMenuState.unk5)) + (-4)))) + 1;
   func_800578C4((&secondaryMenuState.unk5) - 0x12D, func_80057108(*((u8 *) (((char *) (&secondaryMenuState.unk5)) + (-2)))), 0);
   func_8022489C_code_80222D60((&secondaryMenuState.unk5) - 0x10D, 0, func_80057108(*((u8 *) (((char *) (&secondaryMenuState.unk5)) + (-1)))));
   if (((*((u8 *) (((char *) (&secondaryMenuState.unk5)) + (-5)))) != 4) & ((*((u8 *) (((char *) (&secondaryMenuState.unk5)) + (-5)))) != 0))
   {
-    temp_fs0 = ((f32) temp_s1) / D_80026E00;
-    sp18[0] = (s32) (-(s16)temp_s3);
-    sp18[1] = -0x3C;
-    sp18[2] = 0;
+    barFraction = ((f32) sliderValue) / D_80026E00;
+    barArgs[0] = (s32) (-(s16)speedValue);
+    barArgs[1] = -0x3C;
+    barArgs[2] = 0;
     *((u16 *) (((char *) (&D_8009654E)) + 0)) = (u16) ((*((u16 *) (((char *) (&D_8009654E)) + 0))) + 0x44);
     *((s16 *) (((char *) (&D_8009654E)) + (-2))) = (s16) ((s32) ((((((f64) ((f32) (*((s16 *) (((s8 *) (&D_80096524)) + (D_80096554 * 2)))))) * D_80026E08) / D_80026E10) * D_80026E18) / D_80026E20));
-    temp_v1 = D_80096554 + 1;
-    D_80096554 = temp_v1;
-    temp_s0 = 0x14;
-    if (temp_v1 == temp_s0)
+    sampleIndex = D_80096554 + 1;
+    D_80096554 = sampleIndex;
+    selectedRow = 0x14;
+    if (sampleIndex == selectedRow)
     {
       D_80096554 = 0;
     }
     if (secondaryMenuState.unk0 == 3)
     {
       {
-        func_800EFF40(sp18, &D_8009654C, temp_fs0 / D_80026E28, 0, 2);
+        func_800EFF40(barArgs, &D_8009654C, barFraction / D_80026E28, 0, 2);
       }
     }
-    var_v0 = (u32)temp_s3 << 16;
-    sp18[0] = var_v0 >> 0x10;
-    sp18[1] = -0x3C;
-    sp18[2] = 0;
-    temp_s0 = secondaryMenuState.unk0;
-    if ((temp_s0 != 3) || ((func_800EFF40(sp18, &D_8009654C, temp_fs0 / D_80026E2C, 1, 2), secondaryMenuState.unk0 != temp_s0)))
+    speedShifted = (u32)speedValue << 16;
+    barArgs[0] = speedShifted >> 0x10;
+    barArgs[1] = -0x3C;
+    barArgs[2] = 0;
+    selectedRow = secondaryMenuState.unk0;
+    if ((selectedRow != 3) || ((func_800EFF40(barArgs, &D_8009654C, barFraction / D_80026E2C, 1, 2), secondaryMenuState.unk0 != selectedRow)))
     {
-      sp18[0] = 0;
-      func_800EFF40(sp18, &D_8009654C, temp_fs0 / D_80026E30, 2, 2);
+      barArgs[0] = 0;
+      func_800EFF40(barArgs, &D_8009654C, barFraction / D_80026E30, 2, 2);
     }
   }
   if ((*((u8 *) (((char *) gameState) + 0x71))) == 2)
   {
     if (((D_80107EA8 == 3) | (D_80107EA8 == 1)) != 0)
     {
-      temp_s0_2 = func_800EA908(0x58);
+      stringBuf = func_800EA908(0x58);
       {
-        { sprintf((&secondaryMenuState.unk1) - 0xD1, temp_s0_2, (secondaryMenuState.unk1 & 1) + 1, func_80057DF0(temp_s2 & 0xFF)); }
+        { sprintf((&secondaryMenuState.unk1) - 0xD1, stringBuf, (secondaryMenuState.unk1 & 1) + 1, func_80057DF0(unitIndex & 0xFF)); }
       }
     }
     else
     {
-      temp_s0_3 = func_800EA908(0x58);
-      { sprintf((&secondaryMenuState.unk1) - 0xD1, temp_s0_3, func_80057DF0(temp_s2 & 0xFF), (secondaryMenuState.unk1 & 1) + 1); }
+      stringBufB = func_800EA908(0x58);
+      { sprintf((&secondaryMenuState.unk1) - 0xD1, stringBufB, func_80057DF0(unitIndex & 0xFF), (secondaryMenuState.unk1 & 1) + 1); }
     }
   }
   else
   {
-    temp_v1_2 = *((u8 *) (((char *) gameState) + 0x70));
-    switch (temp_v1_2) {
+    gameMode = *((u8 *) (((char *) gameState) + 0x70));
+    switch (gameMode) {
     case 9:
-      temp_s0_4 = func_800EA908(0x59);
-      sprintf(&D_800BBBA8, temp_s0_4, func_80057DF0(temp_s2 & 0xFF));
+      stringBufC = func_800EA908(0x59);
+      sprintf(&D_800BBBA8, stringBufC, func_80057DF0(unitIndex & 0xFF));
       break;
     case 3: case 4: case 10:
       func_80059360(&D_800BBBA8, (u8 *)func_800EA908(0x5B));
       break;
     default:
-      sprintf(&D_800BBBA8, func_800EA908(0xD7), (u8)var_a2);
+      sprintf(&D_800BBBA8, func_800EA908(0xD7), (u8)paramB);
       break;
     }
   }
