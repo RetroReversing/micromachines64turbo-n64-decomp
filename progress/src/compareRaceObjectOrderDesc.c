@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 compareRaceObjectOrderDesc(void *arg0, void *arg1) {
-    return M2C_FIELD(arg1, u8 *, 8) - M2C_FIELD(arg0, u8 *, 8);
+/* qsort comparator: orders race objects by the byte at offset 8, descending. */ s32 compareRaceObjectOrderDesc(void *objectA, void *objectB) {
+    return M2C_FIELD(objectB, u8 *, 8) - M2C_FIELD(objectA, u8 *, 8);
 }
