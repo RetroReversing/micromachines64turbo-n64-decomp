@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 void *popFreeObjectNode();                              /* extern */
 extern M2C_UNK tickTimeoutNode;
 
-void spawnTimeoutNode(s32 arg0) {
-    void *temp_v0;
+/* Takes a free object node, tags it as a timeout (type 0x12), installs tickTimeoutNode as its tick callback and stores the owning state at +0xC. */ void spawnTimeoutNode(s32 state) {
+    void *node;
 
-    temp_v0 = popFreeObjectNode();
-    M2C_FIELD(temp_v0, s16 *, 0) = 0x12;
-    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &tickTimeoutNode;
-    M2C_FIELD(temp_v0, s32 *, 0xC) = arg0;
+    node = popFreeObjectNode();
+    M2C_FIELD(node, s16 *, 0) = 0x12;
+    M2C_FIELD(node, M2C_UNK **, 4) = &tickTimeoutNode;
+    M2C_FIELD(node, s32 *, 0xC) = state;
 }
