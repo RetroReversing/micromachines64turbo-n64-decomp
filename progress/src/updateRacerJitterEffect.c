@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK freeEffectSlot(void *);                      /* extern */
 M2C_UNK func_8006EA0C(void *, s32);                 /* extern */
-M2C_UNK func_8006EA2C(void *, s32, s32, M2C_UNK);   /* extern */
+M2C_UNK setObjectColor(void *, s32, s32, M2C_UNK);   /* extern */
 M2C_UNK freeObjectNode(void *);                      /* extern */
 M2C_UNK spawnJitteredEffect(void *, void *);              /* extern */
 
@@ -37,7 +37,7 @@ M2C_UNK spawnJitteredEffect(void *, void *);              /* extern */
     M2C_FIELD(trailBlock, u16 *, 2) = (u16) M2C_FIELD(racer, u16 *, 0xDA);
     M2C_FIELD(trailBlock, u16 *, 4) = (u16) M2C_FIELD(racer, u16 *, 0xDE);
     fade = 0xFF - (tick * 5);
-    func_8006EA2C(trailBlock, ~tick & 0xFF, (-0x24 - tick) & 0xFF, 0x64);
+    setObjectColor(trailBlock, ~tick & 0xFF, (-0x24 - tick) & 0xFF, 0x64);
     func_8006EA0C(trailBlock, fade & 0xFF);
     M2C_FIELD(trailBlock, u16 *, 0xC) = (u16) (M2C_FIELD(trailBlock, u16 *, 0xC) + 0x46);
     if (tick == 0x1E) {

@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK writeSpStatus(M2C_UNK);                     /* extern */
 
-void requestRspYield(void) {
+/* Asks the RSP to yield its current task by writing the SP_SET_YIELD bit to SP status. */ void requestRspYield(void) {
     writeSpStatus(0x400);
 }
