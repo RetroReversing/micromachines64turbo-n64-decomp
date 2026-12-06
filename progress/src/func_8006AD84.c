@@ -11,7 +11,7 @@ extern char D_800BE208[];
 extern char D_800BE20C[];
 extern char D_800BE210[];
 extern char D_800BE220[];
-extern u8 D_800BE268;
+extern u8 racerSlotNext;
 extern char D_800BE450[];
 extern char D_800BFE40[];
 extern char D_800C1B20[];
@@ -30,7 +30,7 @@ void func_8006AD84(void)
     void *temp_s0;
     void *var_s2;
 
-    D_800BE268 = 0;
+    racerSlotNext = 0;
     var_s3 = 0;
     func_80069F94();
     var_s2 = collisionNodeList;
@@ -50,11 +50,11 @@ void func_8006AD84(void)
             *(s16 *)((s8 *)var_s2 + 0) = 0;
             *(s16 *)((s8 *)var_s2 + 2) = 0;
             *(s16 *)((s8 *)var_s2 + 4) = 0;
-            func_800E76F4(D_800BE268 * 0x4D0 + D_800BFE40, *(s32 *)((*(s32 *)((s8 *)var_s2 + 0x10)) * 4 + D_800B2D90), 0, 3);
-            func_800E775C(D_800BE268 * 0x4D0 + D_800BFE40, D_E0B42F8, 1);
-            *(u8 *)((s8 *)var_s2 + 0x74) = D_800BE268;
-            func_800D7F24(D_800C2E64[0], 0x12, 0x18, 0x32, (s32) D_800BE268);
-            D_800BE268 += 1;
+            func_800E76F4(racerSlotNext * 0x4D0 + D_800BFE40, *(s32 *)((*(s32 *)((s8 *)var_s2 + 0x10)) * 4 + D_800B2D90), 0, 3);
+            func_800E775C(racerSlotNext * 0x4D0 + D_800BFE40, D_E0B42F8, 1);
+            *(u8 *)((s8 *)var_s2 + 0x74) = racerSlotNext;
+            func_800D7F24(D_800C2E64[0], 0x12, 0x18, 0x32, (s32) racerSlotNext);
+            racerSlotNext += 1;
         }
         if (*(s32 *)((s8 *)var_s2 + 0x10) == 0x22) {
             temp_s1 = var_s3 & 0xFF;

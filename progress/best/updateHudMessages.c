@@ -13,8 +13,8 @@ extern char D_800BE208[];
 extern s8 D_800BE20C[];
 extern char D_800BE210[];
 extern char D_800BE220[];
-extern char D_800BE230[];
-extern char D_800BE240[];
+extern char racerSlotUsed[];
+extern char racerSlotNodes[];
 extern char D_800BE250[];
 extern u8 D_800BE256;
 extern u8 D_800BE257;
@@ -87,9 +87,9 @@ void updateHudMessages(void) {
   {
       u8 __repair_i;
       for (__repair_i = 0; __repair_i < 3; __repair_i++) {
-          if (*(D_800BE230 + __repair_i) == 1)
+          if (*(racerSlotUsed + __repair_i) == 1)
           {
-          if (*(s32 *)((__repair_i * 4) + D_800BE240) == lastCollidedNode)
+          if (*(s32 *)((__repair_i * 4) + racerSlotNodes) == lastCollidedNode)
           {
           lastCollidedNode = 0;
           if (*(s16 *)((__repair_i * 2) + D_800BE250) == 0)

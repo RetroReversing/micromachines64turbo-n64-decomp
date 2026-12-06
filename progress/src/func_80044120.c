@@ -1,7 +1,7 @@
 s32 func_8002FAD4(s32, s32);
 s16 func_8002FC9C(s32);
 s16 func_800411B0(s32);
-s32 func_80042154(s16, s32);
+s32 loadAssetPairToSlot(s16, s32);
 extern s32 D_800936E0;
 extern s32 D_800936E8;
 extern void *gameState;
@@ -35,7 +35,7 @@ void func_80044120(u8 arg0) {
             temp_s1 = var_s0 * 2;
             temp_s2 = (s16 *)((u8 *)(temp_s1 + (int) p2));
             *temp_s2 = temp_v0;
-            func_80042154(temp_v0, var_s0);
+            loadAssetPairToSlot(temp_v0, var_s0);
             if (flag && (var_s0 < 4)) {
                 p0 = (u8 *)&D_800936E0;
                 p1 = (u8 *)&D_800936E8;

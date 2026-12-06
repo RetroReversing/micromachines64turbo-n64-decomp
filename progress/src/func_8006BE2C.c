@@ -16,8 +16,8 @@ s32 func_800E76F4();
 s32 func_800E775C();
 extern void *D_800B2D90;
 extern void *collisionNodeList;
-extern char D_800BE230[];
-extern char D_800BE240[];
+extern char racerSlotUsed[];
+extern char racerSlotNodes[];
 extern char D_800BEFD0[];
 extern s32 D_800C2E60;
 extern char D_E0B4530[];
@@ -36,8 +36,8 @@ void func_8006BE2C(void) {
                 func_800E76F4(temp_s0, M2C_FIELD(D_800B2D90, s32 *, 0x60), 0, 2);
                 func_800E775C(temp_s0, D_E0B4530, 0);
                 M2C_FIELD(var_s3, s8 *, 0x74) = (s8) (var_s2 - 0x1A);
-                *(D_800BE230 + var_s2) = 1;
-                *(s32 *)((var_s2 * 4) + D_800BE240) = var_s3;
+                *(racerSlotUsed + var_s2) = 1;
+                *(s32 *)((var_s2 * 4) + racerSlotNodes) = var_s3;
                 var_s2 += 1;
             }
             var_s3 = M2C_FIELD(var_s3, s32 **, 0x20);

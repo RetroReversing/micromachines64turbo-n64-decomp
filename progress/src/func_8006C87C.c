@@ -9,12 +9,12 @@ s32 func_8006BB28();
 s32 func_8006BE2C();
 s32 func_8006BF38();
 s32 func_8006C15C();
-s32 func_8006C348();
+s32 collectRacerNodes();
 s32 func_8006C668();
 s32 func_8006C774();
 extern s8 D_800BE200;
 extern char D_800BE208[];
-extern char D_800BE230[];
+extern char racerSlotUsed[];
 extern s8 D_800BE256;
 extern s8 D_800BE258;
 extern char D_800C2E60[];
@@ -31,7 +31,7 @@ void func_8006C87C(s32 arg0) {
     } while ((u8) i < 4);
     i = 0;
     do {
-        D_800BE230[(u8) i] = 0;
+        racerSlotUsed[(u8) i] = 0;
         i++;
     } while ((u8) i < 3);
     i = 0;
@@ -77,7 +77,7 @@ void func_8006C87C(s32 arg0) {
         func_8006C15C();
         return;
     case 0x23:
-        func_8006C348();
+        collectRacerNodes();
         return;
     case 0x25:
         func_8006C668();

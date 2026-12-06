@@ -17,10 +17,10 @@ s32 func_800E76F4();
 s32 func_800E775C();
 extern void *D_800B2D90;
 extern void *collisionNodeList;
-extern char D_800BE230[];
-extern char D_800BE240[];
+extern char racerSlotUsed[];
+extern char racerSlotNodes[];
 extern s32 D_800BE264;
-extern u8 D_800BE268;
+extern u8 racerSlotNext;
 extern char D_800BEFD0[];
 extern char D_800BFE40[];
 extern char D_800C2E60[];
@@ -37,7 +37,7 @@ void func_8006BB28(void) {
     void *temp_s0;
     void *var_s3;
 
-    D_800BE268 = 0;
+    racerSlotNext = 0;
     var_s3 = collisionNodeList;
     var_s2 = 0;
     if (var_s3 != NULL) {
@@ -54,8 +54,8 @@ void func_8006BB28(void) {
                 func_800E76F4(temp_s0, M2C_FIELD(D_800B2D90, s32 *, 0x60), 0, 2);
                 func_800E775C(temp_s0, D_E0B4530, 0);
                 M2C_FIELD(var_s3, s8 *, 0x74) = (s8) (var_s2 - 0x1A);
-                *(D_800BE230 + var_s2) = 1;
-                *(s32 *)((var_s2 * 4) + D_800BE240) = var_s3;/*__repair_loop_weight*/__repair_rows: {do {do {
+                *(racerSlotUsed + var_s2) = 1;
+                *(s32 *)((var_s2 * 4) + racerSlotNodes) = var_s3;/*__repair_loop_weight*/__repair_rows: {do {do {
                 var_s2 += 1;} while (0);} while (0);}
 if (0) goto __repair_rows;
             }
@@ -63,17 +63,17 @@ if (0) goto __repair_rows;
         } while (var_s3 != NULL);
     }
     if ((((__repair_field_0 *)D_800C2E60)->value != NULL) && (M2C_FIELD(D_800C2E60, s32 **, 4) != NULL)) {
-        D_800BE264 = func_800D8AC0(M2C_FIELD(D_800C2E60, s32 **, 4), ((__repair_field_0 *)D_800C2E60)->value, 0x12C, 0, (s32) D_800BE268, (unsigned char)(D_800BE268 + 1));
+        D_800BE264 = func_800D8AC0(M2C_FIELD(D_800C2E60, s32 **, 4), ((__repair_field_0 *)D_800C2E60)->value, 0x12C, 0, (s32) racerSlotNext, (unsigned char)(racerSlotNext + 1));
         var_s3 = M2C_FIELD(D_800C2E60, s32 **, 4);
-        func_800E76F4((D_800BE268 * 0x4D0) + D_800BFE40, *(s32 *)((M2C_FIELD(var_s3, s32 *, 0x10) * 4) + D_800B2D90), 0, 2);
-        func_800E775C((D_800BE268 * 0x4D0) + D_800BFE40, D_E0B3BF0, 0);
-        M2C_FIELD(var_s3, u8 *, 0x74) = (u8) D_800BE268;
-        D_800BE268 += 1;
+        func_800E76F4((racerSlotNext * 0x4D0) + D_800BFE40, *(s32 *)((M2C_FIELD(var_s3, s32 *, 0x10) * 4) + D_800B2D90), 0, 2);
+        func_800E775C((racerSlotNext * 0x4D0) + D_800BFE40, D_E0B3BF0, 0);
+        M2C_FIELD(var_s3, u8 *, 0x74) = (u8) racerSlotNext;
+        racerSlotNext += 1;
         var_s3 = ((__repair_field_0 *)D_800C2E60)->value;
-        func_800E76F4((D_800BE268 * 0x4D0) + D_800BFE40, *(s32 *)((M2C_FIELD(var_s3, s32 *, 0x10) * 4) + D_800B2D90), 0, 2);
-        func_800E775C((D_800BE268 * 0x4D0) + D_800BFE40, D_E0B3C90, 0);
-        M2C_FIELD(var_s3, u8 *, 0x74) = (u8) D_800BE268;
-        D_800BE268 += 1;
+        func_800E76F4((racerSlotNext * 0x4D0) + D_800BFE40, *(s32 *)((M2C_FIELD(var_s3, s32 *, 0x10) * 4) + D_800B2D90), 0, 2);
+        func_800E775C((racerSlotNext * 0x4D0) + D_800BFE40, D_E0B3C90, 0);
+        M2C_FIELD(var_s3, u8 *, 0x74) = (u8) racerSlotNext;
+        racerSlotNext += 1;
     }
     D_800C2E68 = 0;
 }

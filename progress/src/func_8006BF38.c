@@ -19,11 +19,11 @@ s32 func_800E76F4();
 s32 func_800E775C();
 extern void *D_800B2D90;
 extern void *collisionNodeList;
-extern char D_800BE230[];
-extern char D_800BE240[];
+extern char racerSlotUsed[];
+extern char racerSlotNodes[];
 extern s8 D_800BE256;
 extern u8 D_800BE257;
-extern u8 D_800BE268;
+extern u8 racerSlotNext;
 extern char D_800BEFD0[];
 extern char D_800BFE40[];
 extern void *D_800C2E60;
@@ -36,7 +36,7 @@ void func_8006BF38(void) {
     void *temp_s0;
     void *var_s2;
 
-    D_800BE268 = 0;
+    racerSlotNext = 0;
     var_s3 = 0;
     func_8006A83C();
     var_s2 = collisionNodeList;
@@ -46,20 +46,20 @@ void func_8006BF38(void) {
                 D_800C2E60 = var_s2;
             }
             if (M2C_FIELD(var_s2, s32 *, 0x10) == 0x2C) {
-                func_800E76F4((D_800BE268 * 0x4D0) + D_800BFE40, M2C_FIELD(D_800B2D90, s32 *, 0xB0), 0, 2);
-                func_800E775C((D_800BE268 * 0x4D0) + D_800BFE40, D_E0B4880, 1);
-                D_800BE257 = D_800BE268;
+                func_800E76F4((racerSlotNext * 0x4D0) + D_800BFE40, M2C_FIELD(D_800B2D90, s32 *, 0xB0), 0, 2);
+                func_800E775C((racerSlotNext * 0x4D0) + D_800BFE40, D_E0B4880, 1);
+                D_800BE257 = racerSlotNext;
                 D_800BE256 = 1;
-                M2C_FIELD(var_s2, u8 *, 0x74) = (u8) D_800BE268;
-                D_800BE268 += 1;
+                M2C_FIELD(var_s2, u8 *, 0x74) = (u8) racerSlotNext;
+                racerSlotNext += 1;
             }
             if (M2C_FIELD(var_s2, s32 *, 0x10) == 0x18) {
                 temp_s0 = (var_s3 * 0x4D0) + D_800BEFD0;
                 func_800E76F4(temp_s0, M2C_FIELD(D_800B2D90, s32 *, 0x60), 0, 2);
                 func_800E775C(temp_s0, D_E0B4530, 0);
                 M2C_FIELD(var_s2, u8 *, 0x74) = (u8) (var_s3 - 0x1A);
-                *(D_800BE230 + var_s3) = 1;
-                *(s32 *)(D_800BE240 + (var_s3 * 4)) = var_s2;
+                *(racerSlotUsed + var_s3) = 1;
+                *(s32 *)(racerSlotNodes + (var_s3 * 4)) = var_s2;
                 var_s3 += 1;
             }
             var_s2 = M2C_FIELD(var_s2, s32 **, 0x20);

@@ -1,26 +1,42 @@
-s32 func_8002B4CC(s32, s32, s32, s32, s32, s32);
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)
+extern u32 m2c_bits;
+#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))
+extern f32 m2c_fbits;
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+s32 func_8002B4CC();
 s32 emitTiledRectGrid(s32, s32, s32, s32, s32 *, s32);
-s32 func_8002C0E4(s32 *);
+s32 func_8002C0E4();
 s32 playSfx();
-s32 func_80031F0C(s32);
-s32 func_80031F38(s32);
+s32 func_80031F0C();
+s32 func_80031F38();
 s32 func_800575DC();
 s32 func_80058A58();
 s32 func_80058CE4();
 s32 func_800595E0(u8, s32 (**)(), s32 *);
 s32 getMenuConfirmFlag();
-s32 func_800681C8(s32);
+s32 func_800681C8();
 s32 getPadHeldButtons();
 s32 getPadPressedBits();
-s32 func_800E78E8(s32);
-s32 func_800EA940(s32);
-s32 func_802341DC_code_8022EED0(u8);
+s32 func_800E78E8();
+s32 func_800EA940();
+s32 func_802341DC_code_8022EED0();
 void *func_80234648_code_8022EED0(f32, f32, u8 *, u8 *, u8 *, u8 *);
-s32 func_80236380_code_8022EED0(u8, s32);
+s32 func_80236380_code_8022EED0();
 void *getFlyCameraTarget();
 s32 func_80236DE4_code_8022EED0();
 s32 func_802378B0_code_8022EED0();
-s32 func_80237C54_code_8022EED0(s32, u8);
+s32 func_80237C54_code_8022EED0();
 extern s32 raceObjectCount;
 extern void *gameState;
 extern s32 D_80096B14;
@@ -422,11 +438,11 @@ void func_80234884_code_8022EED0(s32 arg0)
       case 8:
         {
           u8 i = 0;
-          u8 *p = *(u8 *volatile *)&gameState;
+          u8 *p = *(s32 *)(u8 *volatile *)&gameState;
           if (p[0x84]) do {
             if (p[0xB3 + i * 0x510]) ++var_s1;
             ++i;
-            p = *(u8 *volatile *)&gameState;
+            p = *(s32 *)(u8 *volatile *)&gameState;
           } while (i < p[0x84]);
         }
         if ((var_s1 & 0xFF) && ((*((u8 *) (((char *) gameState) + 0x70))) != 0xA))

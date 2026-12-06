@@ -1,7 +1,7 @@
 s32 func_8004360C();
 s32 func_80043928();
-extern s32 D_800B2D60;
-extern s32 D_800B2D64;
+extern s32 assetInfoTable;
+extern s32 assetRomAddrs;
 extern char D_B060D1D0[];
 inline static void *inline_fn(void *arg0, int arg1)
 {
@@ -15,12 +15,12 @@ s32 func_800449BC(s32 arg0)
   {
     func_8004360C(D_B060D1D0, arg0, 4);
     temp_s1 = D_B060D1D0 + 4;
-    D_800B2D60 = arg0;
+    assetInfoTable = arg0;
     do { do { func_80043928(arg0, temp_s1, 0x300); } while (0); } while (0);
   }
   while (0);
   arg0 += 0x300;
-  D_800B2D64 = arg0;
+  assetRomAddrs = arg0;
   do { do { func_80043928(arg0, inline_fn(temp_s1, 0x300), 0x80); } while (0); } while (0);
   return 0x80 + arg0;
 }
