@@ -1,6 +1,6 @@
 s32 func_80041734();
 s32 func_8004360C();
-s32 func_80043728();
+s32 initHudSlotEntry();
 s32 func_8004383C();
 s32 func_80043928();
 s32 loadRaceHudPage();
@@ -62,7 +62,7 @@ extern s32 gTrackDataBase;
         func_800E6240(func_800E6270(1) - (blockPtr += D_800B2D98));
     }
     for (blockIndex = 0; blockIndex < D_800B2D6C; blockIndex++) {
-        func_80043728(blockIndex);
+        initHudSlotEntry(blockIndex);
     }
     heapCursor = (heapCursor + 0xF) & ~0xF;
     blockSize = D_800B2D7C - heapCursor;
