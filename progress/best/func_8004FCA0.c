@@ -1,6 +1,6 @@
 s32 func_8004FAA4();
 s32 func_8004FC10();
-s32 func_80050064();
+s32 advanceRacerTrackPoint();
 extern u16 D_800B842A;
 extern u16 D_800B842C;
 extern s32 cellIndex;
@@ -173,7 +173,7 @@ unsigned int __repair_phase_var_v0;
             }
             block_23:
             if (!D_800B8524) return var_v0;
-            if (D_800B8508) func_80050064();
+            if (D_800B8508) advanceRacerTrackPoint();
             if (!D_800B8524) return var_v0;
             if (!D_800B8508) return var_v0;
             continue;

@@ -31,15 +31,15 @@ extern u16 D_800B84F6;
 extern s32 D_800B8508;
 extern s32 D_800B850C;
 
-void func_80050064(void) {
-    s16 temp_s0;
-    s16 temp_s1;
-    s16 temp_s3;
-    s16 temp_v0_2;
-    s16 var_s1;
-    s32 temp_v0;
-    s8 *temp;
-    u16 *temp2;
+/* Per-frame update of the racer's track point: resets it when the racer reaches the goal, otherwise advances it along the racer's heading and wraps it when it leaves the course. */ void advanceRacerTrackPoint(void) {
+    s16 deltaX;
+    s16 deltaZ;
+    s16 segmentLength;
+    s16 headingOffset;
+    s16 heading;
+    s32 angle;
+    s8 *pointBase;
+    u16 *pointStep;
 
     if ((((*(s32 *)((s8 *)&D_800B8430 + 0)) == (*(s32 *)((s8 *)&racerX + 0))) && ((*(s32 *)((s8 *)&D_800B8430 + 4)) = (s32) (*(s32 *)((s8 *)&racerX + 4)), ((*(s32 *)((s8 *)&racerX + 4)) != 0))) || ((*(s16 *)((s8 *)&D_800B84B8 + 2)) != 0)) {
         (*(s16 *)((s8 *)&D_800B84B8 + 2)) = 0;
@@ -49,19 +49,19 @@ void func_80050064(void) {
         return;
     }
     D_800B84BA = (s16) ((u16) D_800B84BA + 1);
-    temp = (s8 *)&D_800B84F4;
-    temp2 = (u16 *)(temp + (-6));
-    temp_s1 = D_800B84F6 - (*temp2);
-    temp_s0 = (*(u16 *)((s8 *)&D_800B84F4 + (-2))) - (*(u16 *)((s8 *)&D_800B84F4 + (-0xA)));
-    temp_s3 = func_80050B44(temp_s0, temp_s1);
-    temp_v0 = atan2Angle(temp_s0, temp_s1);
-    temp_v0_2 = temp_v0 + 0x40;
-    var_s1 = temp_v0_2;
-    if (temp_v0_2 >= 0x800) {
-        var_s1 = temp_v0 - 0xFC0;
+    pointBase = (s8 *)&D_800B84F4;
+    pointStep = (u16 *)(pointBase + (-6));
+    deltaZ = D_800B84F6 - (*pointStep);
+    deltaX = (*(u16 *)((s8 *)&D_800B84F4 + (-2))) - (*(u16 *)((s8 *)&D_800B84F4 + (-0xA)));
+    segmentLength = func_80050B44(deltaX, deltaZ);
+    angle = atan2Angle(deltaX, deltaZ);
+    headingOffset = angle + 0x40;
+    heading = headingOffset;
+    if (headingOffset >= 0x800) {
+        heading = angle - 0xFC0;
     }
-    (*(s32 *)((s8 *)&D_800B84F4 + 0)) = (s32) (((s32) (temp_s3 * fixedSin12(var_s1)) >> 0xC) + (*(s32 *)((s8 *)&D_800B84F4 + (-8))));
-    (*(s32 *)((s8 *)&D_800B84F4 + (-4))) = (s32) (((s32) (temp_s3 * fixedCos12(var_s1)) >> 0xC) + (*(s32 *)((s8 *)&D_800B84F4 + (-0xC))));
+    (*(s32 *)((s8 *)&D_800B84F4 + 0)) = (s32) (((s32) (segmentLength * fixedSin12(heading)) >> 0xC) + (*(s32 *)((s8 *)&D_800B84F4 + (-8))));
+    (*(s32 *)((s8 *)&D_800B84F4 + (-4))) = (s32) (((s32) (segmentLength * fixedCos12(heading)) >> 0xC) + (*(s32 *)((s8 *)&D_800B84F4 + (-0xC))));
     if ((*(s32 *)((s8 *)&D_800B84F4 + 0)) <= 0) {
         func_80051BC4(&D_800B84F4);
     }
