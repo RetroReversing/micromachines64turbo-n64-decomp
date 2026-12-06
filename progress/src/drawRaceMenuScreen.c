@@ -23,7 +23,7 @@ M2C_UNK func_80225034_code_80222D60(u8 *, s32, M2C_UNK); /* extern */
 extern void *gameState;
 extern u8 D_800BBBE1;
 
-s32 func_8023AD40_code_8022EED0(void) {
+/* Draws the race menu screen: positions its two option rows from the current HUD slot value, draws the title and cursors, and returns the menu transition state. */ s32 drawRaceMenuScreen(void) {
     char frame_pad[40];
     u8 *__base_D_800BBBE1;
     s16 temp_s0;
