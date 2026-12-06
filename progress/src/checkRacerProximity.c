@@ -18,7 +18,7 @@ s32 func_8005FE90();
 s32 func_80060B9C();
 s32 stepProjectile();
 s32 freeObject();
-s32 func_800D610C();
+s32 spawnProjectileSpark();
 s32 updateRacerScreenMarker();
 extern s32 raceObjectCount;
 extern s16 D_800936DA;
@@ -83,7 +83,7 @@ int abs(int);
     M2C_FIELD(arg0, u16 *, 0x52) = temp_v0;
     if (!(temp_v0 & 0xFFFF) || (var_s1 & 0xFF)) {
         temp_s3 = arg0 + 0x10;
-        func_800D610C(temp_s3, var_a1);
+        spawnProjectileSpark(temp_s3, var_a1);
         if (var_s1 & 0xFF) {
             func_8005FE90(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 0x18), 0xC8, 0);
             temp_s1 = var_s2 * 0x270;

@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 void *allocPoolNode();                              /* extern */
 void *allocObjectNode();                              /* extern */
 
-void func_800D610C(void *arg0) {
+void spawnProjectileSpark(void *arg0) {
     void *temp_v0;
     void *temp_v0_2;
 

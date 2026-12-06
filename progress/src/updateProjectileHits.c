@@ -4,7 +4,7 @@ s32 respawnCarOnTrack();
 s32 func_8005FE90();
 s32 stepProjectile();
 s32 freeObject();
-s32 func_800D610C();
+s32 spawnProjectileSpark();
 extern s32 raceObjectCount;
 extern s32 sideMarkerCount;
 extern char raceObjects[];
@@ -54,7 +54,7 @@ void updateProjectileHits(void *projectile) {
             if ((hit & 0xFF) != 0) {
                 playSfxAtPosition(0x13, 0, 0x80, (projectile + 0x10));
                 func_8005FE90(*(s32 *)((s8 *)projectile + 0x10), *(s32 *)((s8 *)projectile + 0x10), *(s32 *)((s8 *)projectile + 0x10), 0xC8, 6);
-                func_800D610C((projectile + 0x10));
+                spawnProjectileSpark((projectile + 0x10));
                 respawnCarOnTrack((hitIndex * 0x270) + raceObjects, 1);
                 steerRaceObjectsToward((projectile + 0x10));
                 freeObject(projectile);
