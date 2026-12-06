@@ -18,7 +18,7 @@ s32 spawnEffect(s32 *, M2C_UNK *, s32, s32, s32, s32, s32, s32, s32, s32, s32); 
 void *func_800CE9D0();                              /* extern */
 extern M2C_UNK sideMarkerTemplate;
 extern s16 D_800FFC88;
-extern M2C_UNK func_800D2F40;
+extern M2C_UNK updateSideMarker;
 
 /* Spawns two side marker objects placed at 0xF0 either side of the racer's heading. */ void *spawnSideMarkers(void *racer) {
     s32 markerPos[3];
@@ -27,7 +27,7 @@ extern M2C_UNK func_800D2F40;
 
     marker = func_800CE9D0();
     M2C_FIELD(marker, s16 *, 0) = 0x14;
-    M2C_FIELD(marker, M2C_UNK **, 4) = &func_800D2F40;
+    M2C_FIELD(marker, M2C_UNK **, 4) = &updateSideMarker;
     M2C_FIELD(marker, s16 *, 0xC) = 0x14;
     M2C_FIELD(marker, s16 *, 0xE) = 0;
     markerFlags = 0x40;
