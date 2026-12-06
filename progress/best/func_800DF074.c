@@ -28,7 +28,7 @@ extern s32 D_80093278;
 extern s32 D_80094254;
 extern char gfxCursor[];
 extern s32 D_800B2D90;
-extern void *D_800B2FF8;
+extern void *collisionNodeList;
 extern f64 D_800CD8D8;
 extern s32 *D_801004D0;
 extern char D_801004D4[];
@@ -109,7 +109,7 @@ void func_800DF074(void)
   D_8011AE70.unk0 = (f32) ((0.0f - ((f64) D_8011AE80.unk0)) * D_800CD8D8);
   D_8011AE70.unk4 = (f32) ((0.0f - ((f64) D_8011AE80.unk4)) * D_800CD8D8);
   D_8011AE70.unk8 = (f32) ((0.0f - ((f64) D_8011AE80.unk8)) * D_800CD8D8);
-  var_s1 = D_800B2FF8;
+  var_s1 = collisionNodeList;
   do
   {
     buildCameraDisplayList(&D_8011AE70.unk0);

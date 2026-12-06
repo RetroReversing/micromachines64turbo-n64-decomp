@@ -3,7 +3,7 @@ s16 func_80057108();
 s32 startMenuAnim();
 s32 func_800578C4();
 s32 func_800F5CD0_code_800F4F08();
-s32 func_800F5E14_code_800F4F08();
+s32 updateRaceHudStandings();
 s32 func_800F6230_code_800F4F08();
 s32 func_800F6910();
 s32 func_800F784C_code_800F784C();
@@ -137,5 +137,5 @@ inline static u32 inline_fn(s8 *arg0)
   func_800FD614_code_800F784C((s8 *) raceHudBase + 0x54C, 3, arg1);
   func_800F6230_code_800F4F08();
   func_800FD614_code_800F784C((s8 *) raceHudBase + 0x20C, 5, baseY);
-  func_800F5E14_code_800F4F08(0);
+  updateRaceHudStandings(0);
 }

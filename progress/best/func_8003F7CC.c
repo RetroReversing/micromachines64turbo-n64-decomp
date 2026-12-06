@@ -212,7 +212,9 @@ loop_16:
     if (var_s4 != 0) {
         var_s2 = (s32) (var_s2 * 2) / var_s4;
 #define temp_lo var_s2
-        temp_a0 = (s32) (var_fp + var_s7) / 2;
+        temp_a0 = var_fp + var_s7;
+        temp_a0 += (u32)temp_a0 >> 31;
+        temp_a0 >>= 1;
         sp80[0] = temp_a0;
         temp_v0 = (s32) (var_s6 + var_s5) / 2;
         sp80[1] = temp_v0;

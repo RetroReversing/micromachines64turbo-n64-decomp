@@ -21,7 +21,7 @@ extern u16 D_80095CC8[];
 extern s16 D_800B8448;
 extern u16 D_800B844A;
 extern s16 D_800B84C0;
-extern M2C_UNK D_800B84C8;
+extern M2C_UNK vehicleMoveDelta;
 extern void *D_800B84D8;
 extern u16 D_800B84E2;
 extern u16 D_800B8520;
@@ -43,7 +43,7 @@ void func_8005059C(void) {
     D_800B8546 = temp_v0;
     D_800B84E2 = D_80095CC8[temp_v0];
     D_800B8528 = M2C_FIELD(D_800B84D8, u16 *, 8) & 0x7FF;
-    D_800B8522 = func_80049630(M2C_FIELD(&D_800B84C8, s16 *, 0), M2C_FIELD(&D_800B84C8, s16 *, 2));
+    D_800B8522 = func_80049630(M2C_FIELD(&vehicleMoveDelta, s16 *, 0), M2C_FIELD(&vehicleMoveDelta, s16 *, 2));
     if (D_800B8546 != 0) {
         D_800B84C0 = D_800B8546;
     }
@@ -52,7 +52,7 @@ void func_8005059C(void) {
     if (temp_v1 >= 0x800U) {
         D_800B844A = temp_v1 - 0x1000;
     }
-    D_800B8448 = func_80050B44(M2C_FIELD(&D_800B84C8, s16 *, 0), M2C_FIELD(&D_800B84C8, s16 *, 2));
+    D_800B8448 = func_80050B44(M2C_FIELD(&vehicleMoveDelta, s16 *, 0), M2C_FIELD(&vehicleMoveDelta, s16 *, 2));
     func_80050A50((D_800B8528 - D_800B8522) & 0x7FF);
     func_80050AC4((D_800B8528 - D_800B8522) & 0x7FF);
     temp_v0_2 = D_800B8520 ^ D_800B8548;

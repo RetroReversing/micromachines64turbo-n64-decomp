@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 
 extern s16 D_800B842A;
 extern u16 D_800B842C;
-extern s32 D_800B8498;
-extern s32 D_800B849C;
-extern s16 D_800B84C8;
+extern s32 scratchPosX;
+extern s32 scratchPosZ;
+extern s16 vehicleMoveDelta;
 extern s32 D_800B84CA;
 extern s32 D_800B84E8;
 extern s32 D_800B84EC;
@@ -31,28 +31,28 @@ void func_8004F45C(void) {
     s32 *temp;
 
     if ((*(s16 *)((s8 *)&D_800B84CA + 0)) < 0) {
-        var_v0 = (*(s16 *)((s8 *)&D_800B84CA + 0)) + D_800B849C;
+        var_v0 = (*(s16 *)((s8 *)&D_800B84CA + 0)) + scratchPosZ;
     } else {
-        var_v0 = D_800B849C;
+        var_v0 = scratchPosZ;
     }
     D_800B842C = (u16) ((s32) (var_v0 - 0x100) >> 0xD);
     var_v0_2 = D_800B842C;
     D_800B851A = var_v0_2 << 5;
     temp = (s32 *)((s8 *)&D_800B84EC + 0);
-    temp_v1 = D_800B849C - ((s32) (var_v0_2 << 0x15) >> 8);
+    temp_v1 = scratchPosZ - ((s32) (var_v0_2 << 0x15) >> 8);
     (*temp) = temp_v1;
     (*(s32 *)((s8 *)&D_800B84EC + 8)) = (s32) ((*(s16 *)((s8 *)&D_800B84CA + 0)) + temp_v1);
     if ((*(s16 *)((s8 *)&D_800B84CA + (-2))) < 0) {
       s32 var_v0_2_1;
-        var_v0_2_1 = (*(s16 *)((s8 *)&D_800B84CA + (-2))) + D_800B8498;
+        var_v0_2_1 = (*(s16 *)((s8 *)&D_800B84CA + (-2))) + scratchPosX;
       D_800B842A = (u16) ((s32) (var_v0_2_1 - 0x100) >> 0xD);
     } else {
       s32 var_v0_2_2;
-        var_v0_2_2 = D_800B8498;
+        var_v0_2_2 = scratchPosX;
       D_800B842A = (u16) ((s32) (var_v0_2_2 - 0x100) >> 0xD);
     }
     
     D_800B8518 = D_800B842A << 5;
-    (*(s32 *)((s8 *)&D_800B84E8 + 0)) = (temp_v1_2 = D_800B8498 - ((s32) (D_800B842A << 0x15) >> 8));
-    (*(s32 *)((s8 *)&D_800B84E8 + 8)) = (s32) (D_800B84C8 + temp_v1_2);
+    (*(s32 *)((s8 *)&D_800B84E8 + 0)) = (temp_v1_2 = scratchPosX - ((s32) (D_800B842A << 0x15) >> 8));
+    (*(s32 *)((s8 *)&D_800B84E8 + 8)) = (s32) (vehicleMoveDelta + temp_v1_2);
 }

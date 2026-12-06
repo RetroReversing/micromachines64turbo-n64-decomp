@@ -10,7 +10,7 @@ void func_80059058(void);
 void func_80059094(void);
 void func_800F6230_code_800F4F08(void);
 s32 func_800F5750_code_800F4F08(s32 *, s32 *);
-void func_800F5E14_code_800F4F08(s32, s32, s32, s32);
+void updateRaceHudStandings(s32, s32, s32, s32);
 void func_800F5810_code_800F4F08(s32);
 extern u8 D_80093268;
 extern u8 D_8009328E;
@@ -57,7 +57,7 @@ void func_800F6594_code_800F4F08(void)
     switch (temp_v0_2)
     {
       case 3:
-        func_800F5E14_code_800F4F08(0, temp_a1, temp_a2, temp_a3);
+        updateRaceHudStandings(0, temp_a1, temp_a2, temp_a3);
         do
       {
         if ((*((u8 *) (gameState + 0x71))) != 0)

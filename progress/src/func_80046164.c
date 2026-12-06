@@ -1,6 +1,6 @@
 extern s32 D_80094430;
 extern s32 *D_800B2FF4;
-extern s32 D_800B2FF8;
+extern s32 collisionNodeList;
 extern char D_801D9220[];
 extern char D_801D9234[];
 extern char D_801D9238[];
@@ -29,6 +29,6 @@ void func_80046164(void) {
         *(s32 *)(D_801D9240 + j) = 0;
     }
     D_800B2FF4 = (s32 *)D_801D9220;
-    D_800B2FF8 = 0;
+    collisionNodeList = 0;
     D_80094430 = 0;
 }

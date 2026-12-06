@@ -18,8 +18,8 @@ s32 func_8004F64C();                                /* extern */
 M2C_UNK func_8004FCA0();                            /* extern */
 M2C_UNK func_80050F68();                            /* extern */
 extern s16 D_80095CC0;
-extern s32 D_800B8498;
-extern s32 D_800B849C;
+extern s32 scratchPosX;
+extern s32 scratchPosZ;
 extern s16 D_800B84AA;
 extern s32 D_800B84B0;
 extern u8 D_800B84E0;
@@ -53,8 +53,8 @@ loop_1:
             func_8004F5D0();
         } while (func_8004F64C() & 0xFF);
     }
-    D_800B8498 = (D_800B8518 << 8) + M2C_FIELD(&D_800B84F0, s32 *, 0);
-    D_800B849C = (D_800B851A << 8) + M2C_FIELD(&D_800B84F0, s32 *, 4);
+    scratchPosX = (D_800B8518 << 8) + M2C_FIELD(&D_800B84F0, s32 *, 0);
+    scratchPosZ = (D_800B851A << 8) + M2C_FIELD(&D_800B84F0, s32 *, 4);
     D_800B84B0 = 0;
     return var_s0 & 0xFF;
 }

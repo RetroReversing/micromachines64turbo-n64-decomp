@@ -5,7 +5,7 @@ s32 func_800E775C();
 s32 func_800E78E8();
 s32 func_800E80A8();
 s32 updateHudAnimation();
-extern s32 D_800B8438;
+extern s32 lastCollidedNode;
 extern u8 D_800BE200;
 extern s16 D_800BE202;
 extern s32 D_800BE204;
@@ -58,9 +58,9 @@ void updateHudMessages(void) {
   }
   if (D_800BE258 == 1)
   {
-    if (D_800BE25C == D_800B8438)
+    if (D_800BE25C == lastCollidedNode)
     {
-      D_800B8438 = 0;
+      lastCollidedNode = 0;
       if (D_800BE260 == 0)
       {
         func_800E775C((D_800BE259 * 0x4D0) + D_800BFE40, D_E0B47B0, 0);
@@ -89,9 +89,9 @@ void updateHudMessages(void) {
       for (__repair_i = 0; __repair_i < 3; __repair_i++) {
           if (*(D_800BE230 + __repair_i) == 1)
           {
-          if (*(s32 *)((__repair_i * 4) + D_800BE240) == D_800B8438)
+          if (*(s32 *)((__repair_i * 4) + D_800BE240) == lastCollidedNode)
           {
-          D_800B8438 = 0;
+          lastCollidedNode = 0;
           if (*(s16 *)((__repair_i * 2) + D_800BE250) == 0)
           {
           temp_v0 = func_800296B0(0x78);
@@ -127,9 +127,9 @@ void updateHudMessages(void) {
     if (*(D_800BE208 + var_s0_2) == 1)
     {
       var_a0_2 = var_s0_2 * 4;
-      if (*(s32 *)(D_800BE220 + var_a0_2) == D_800B8438)
+      if (*(s32 *)(D_800BE220 + var_a0_2) == lastCollidedNode)
       {
-        D_800B8438 = 0;
+        lastCollidedNode = 0;
         temp_s2 = (var_s0_2 * 2) + D_800BE210;
         temp_v1 = var_s1_2 & 0xFF;
         if ((*temp_s2 == 0) && (*(D_800BE20C + var_s0_2) == 2))

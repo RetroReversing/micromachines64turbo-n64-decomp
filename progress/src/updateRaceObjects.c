@@ -35,7 +35,7 @@ s32 func_80054F68();
 s32 func_80055130();
 s32 func_800553BC();
 s32 func_800555F4();
-s32 func_80055848();
+s32 updateBobbingAnimation();
 s32 func_80055E80();
 s32 func_80068F50();
 s32 func_8006EB18();
@@ -98,7 +98,7 @@ extern u32 D_801E5280[][8];
                     func_80054228(raceObject);
                     break;
                 case 3:
-                    func_80055848(raceObject);
+                    updateBobbingAnimation(raceObject);
                     objectTail = raceObject + 0xF4;
                     findNearestObjectHit(raceObject + 0xD4, objectTail);
                     func_8003BFA0(raceObject, objectTail);

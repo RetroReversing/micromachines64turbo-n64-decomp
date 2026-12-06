@@ -5,7 +5,7 @@ s32 func_800E775C();
 s32 func_800E7FD4();
 s32 func_800E80A8();
 extern s32 D_800B2D90;
-extern void *D_800B2FF8;
+extern void *collisionNodeList;
 extern s8 D_800BE200;
 extern s16 D_800BE202;
 extern void *D_800BE204;
@@ -25,7 +25,7 @@ extern char D_E0B42F8[];
   void *trackObject;
   D_800BE268 = 0;
   initializeTrackMarkerTable();
-  trackObject = D_800B2FF8;
+  trackObject = collisionNodeList;
   if (trackObject != NULL)
   {
     do

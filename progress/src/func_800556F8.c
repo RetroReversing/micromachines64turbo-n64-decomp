@@ -3,7 +3,7 @@ void *func_80068BC0(void);
 s32 func_800E4120(s32 *, s32, s32, s32, s32);
 extern s32 D_800AD208;
 extern s16 D_800B8652;
-extern u16 D_800B8654;
+extern u16 bobBaseOffset;
 extern s32 D_80125280;
 extern s32 D_80125340;
 extern u8 D_8012535C;
@@ -31,7 +31,7 @@ void func_800556F8(u8 *arg0) {
     *(s16 *)(arg0 + 0xCC) = 0;
     *(s8 *)(arg0 + 0x98) = 1;
     *(s8 *)(arg0 + 0x24C) = 0;
-    D_800B8654 = *(u16 *)(arg0 + 0xCE);
+    bobBaseOffset = *(u16 *)(arg0 + 0xCE);
     D_800B8652 = 0;
     func_8002FCDC(6, 0, 0x80, arg0 + 0xD4);
     if (*(s16 *)(arg0 + 0x216) < D_800AD208) {

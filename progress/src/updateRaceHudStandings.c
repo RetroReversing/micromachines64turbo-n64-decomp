@@ -16,7 +16,7 @@ extern void *gameState;
 extern void *raceHudBase;
 
 typedef struct { u16 v; } Field_u16;
-void func_800F5E14_code_800F4F08(s32 arg0) {
+void updateRaceHudStandings(s32 arg0) {
 void * __repair_operand;
 
 

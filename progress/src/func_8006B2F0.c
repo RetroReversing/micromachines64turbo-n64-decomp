@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 s32 func_800E76F4();
 s32 func_800E775C();
 extern void *D_800B2D90;
-extern void *D_800B2FF8;
+extern void *collisionNodeList;
 extern char D_800BE208[];
 extern char D_800BE20C[];
 extern char D_800BE210[];
@@ -31,7 +31,7 @@ void func_8006B2F0(void) {
     void *temp_s0;
     void *var_s3;
 
-    var_s3 = D_800B2FF8;
+    var_s3 = collisionNodeList;
     var_s4 = 0;
     if (var_s3 != NULL) {
         do {

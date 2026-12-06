@@ -18,7 +18,7 @@ extern u8 D_80095D08[];
 extern s16 D_800B8420;
 extern s32 D_800B8430;
 extern u16 D_800B844A;
-extern s32 D_800B84C8;
+extern s32 vehicleMoveDelta;
 extern struct { u16 value; } D_800B84CA;
 extern s16 D_800B84E2;
 extern s32 D_800B84F0;
@@ -60,8 +60,8 @@ void func_80050714(void) {
         var_a0_2 = D_800B8528;
     }
     var_a0 = (s16)var_a0_2;
-    (*(u16 *)((s8 *)&D_800B84C8 + 0)) = (u16) ((s32) (D_800B8526 * fixedCos12(var_a0)) >> 0xC);
-    (*(s16 *)((s8 *)&D_800B84C8 + 2)) = (s16) ((s32) (D_800B8526 * fixedSin12(var_a0)) >> 0xC);
+    (*(u16 *)((s8 *)&vehicleMoveDelta + 0)) = (u16) ((s32) (D_800B8526 * fixedCos12(var_a0)) >> 0xC);
+    (*(s16 *)((s8 *)&vehicleMoveDelta + 2)) = (s16) ((s32) (D_800B8526 * fixedSin12(var_a0)) >> 0xC);
     temp_s0_2 = (s32) (D_800B8420 * *(s16 *)(D_80095D08 + (D_800B84E2 * 2))) >> 8;
     { s32 first_input = D_800B8528;
     var_a0_2 = ({
@@ -85,7 +85,7 @@ first_done: dest;
         var_v0_2_ = -fixedSin12((s16) var_a0_2);
       D_800B853A = var_v0_2_;
     }
-    (*(u16 *)((s8 *)&D_800B84C8 + 0)) = (u16) ((*(u16 *)((s8 *)&D_800B84C8 + 0)) + ((s32) (D_800B853A * temp_s0_2) >> 0xC));
+    (*(u16 *)((s8 *)&vehicleMoveDelta + 0)) = (u16) ((*(u16 *)((s8 *)&vehicleMoveDelta + 0)) + ((s32) (D_800B853A * temp_s0_2) >> 0xC));
     do { temp_a1_2 = D_800B8528 - 0x400; } while (0);
     var_a0_3 = ({
       s32 phase = ({ temp_a1_2 & 0x7FF; });

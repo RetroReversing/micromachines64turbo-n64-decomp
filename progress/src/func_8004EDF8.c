@@ -3,8 +3,8 @@ extern s16 D_800B8420;
 extern s32 D_800B8424;
 extern s32 D_800B8458;
 extern s32 D_800B8478;
-extern s32 D_800B8498;
-extern s32 D_800B849C;
+extern s32 scratchPosX;
+extern s32 scratchPosZ;
 extern s16 D_800B84A0;
 extern s16 D_800B8550;
 extern void *D_800BD414;
@@ -27,11 +27,11 @@ void func_8004EDF8(void)
     {
       D_800B84A0 = 0;
       temp_s2 = (*((s16 *) (((char *) var_s0) + 0))) << 8;
-      temp_a0 = D_800B8498 - temp_s2;
-      D_800B8498 = temp_a0;
+      temp_a0 = scratchPosX - temp_s2;
+      scratchPosX = temp_a0;
       temp_s1 = (*((s16 *) (((char *) var_s0) + 2))) << 8;
-      temp_v1 = D_800B849C - temp_s1;
-      D_800B849C = temp_v1;
+      temp_v1 = scratchPosZ - temp_s1;
+      scratchPosZ = temp_v1;
       if (temp_a0 > min)
       {
         if (temp_a0 < max)
@@ -49,8 +49,8 @@ void func_8004EDF8(void)
           }
         }
       }
-      D_800B8498 += temp_s2;
-      D_800B849C += temp_s1;
+      scratchPosX += temp_s2;
+      scratchPosZ += temp_s1;
       var_s0 = *((s32 **) (((char *) var_s0) + 8));
     }
     while (var_s0 != NULL);

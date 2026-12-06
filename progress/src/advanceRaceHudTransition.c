@@ -7,7 +7,7 @@ s32 func_80059094();
 s32 func_800E6C9C();
 s32 func_800F30A8();
 s32 func_800F5A04_code_800F4F08();
-s32 func_800F5E14_code_800F4F08();
+s32 updateRaceHudStandings();
 s32 func_800F6594_code_800F4F08();
 s32 func_800FE61C_code_800F784C();
 s32 func_800FEED8_code_800F784C();
@@ -171,7 +171,7 @@ s32 slotIndex;
     {
       if (D_800AD1B0 == 0)
       {
-        func_800F5E14_code_800F4F08(1);
+        updateRaceHudStandings(1);
       }
 
       *((s8 *) (((s8 *) raceHudBase) + 0xFF5)) = 0;

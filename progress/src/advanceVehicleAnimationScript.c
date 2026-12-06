@@ -36,75 +36,75 @@ extern void func_8008A47C(void *);
 extern void func_8008A5EC(void *);
 extern s32 func_8008B7B8(void *);
 
-/* Advance animation-script records for this vehicle and update their timing and state. */ s32 advanceVehicleAnimationScript(void *vehicle, s32 scriptId)
+/* Advances the animation-script records bound to this vehicle, running opcodes until each record reaches a timed wait, then updates its timing and state. */ /* Advance animation-script records for this vehicle and update their timing and state. */ s32 advanceVehicleAnimationScript(void *vehicle, s32 scriptId)
 {
-    s32 vehicleId;
-    u8 opcode;
-    u8 *script;
-    s32 index;
-    s32 value;
-    RecF8 *record;
+    s32 vehicleSlot;
+    u8 opcodeByte;
+    u8 *scriptPtr;
+    s32 recordIndex;
+    s32 delayValue;
+    RecF8 *animRecord;
 
-    vehicleId = func_8008B7B8(vehicle);
-    index = 0;
-    record = (RecF8 *)D_800CCF3C;
-    while (index < D_800CCF34) {
-        if ((record->f44 == vehicleId) && (record->f74 == vehicle) && (record->f04 != NULL)) {
-            while (record->f04 != NULL) {
-                script = record->f04;
-                if ((u8)*script >= 0x80U) {
-                    if ((*script == 0xAB) && (script[1] == scriptId)) {
+    vehicleSlot = func_8008B7B8(vehicle);
+    recordIndex = 0;
+    animRecord = (RecF8 *)D_800CCF3C;
+    while (recordIndex < D_800CCF34) {
+        if ((animRecord->f44 == vehicleSlot) && (animRecord->f74 == vehicle) && (animRecord->f04 != NULL)) {
+            while (animRecord->f04 != NULL) {
+                scriptPtr = animRecord->f04;
+                if ((u8)*scriptPtr >= 0x80U) {
+                    if ((*scriptPtr == 0xAB) && (scriptPtr[1] == scriptId)) {
                         break;
                     }
-                    opcode = *script++;
-                    record->f04 = ((Handler)D_8009A640[opcode & 0x7F & 0xFF].p)(record, script);
+                    opcodeByte = *scriptPtr++;
+                    animRecord->f04 = ((Handler)D_8009A640[opcodeByte & 0x7F & 0xFF].p)(animRecord, scriptPtr);
                     continue;
                 }
-                value = *record->f04++;
-                if (record->fD2 != 0) {
-                    record->fBB = *record->f04++;
-                    if ((u8)record->fBB >= 0x80U) {
-                        record->fBB = record->fBB & 0x7F;
-                        record->fD2 = 0U;
-                        record->fD3 = record->fBB;
+                delayValue = *animRecord->f04++;
+                if (animRecord->fD2 != 0) {
+                    animRecord->fBB = *animRecord->f04++;
+                    if ((u8)animRecord->fBB >= 0x80U) {
+                        animRecord->fBB = animRecord->fBB & 0x7F;
+                        animRecord->fD2 = 0U;
+                        animRecord->fD3 = animRecord->fBB;
                     }
                 } else {
-                    record->fBB = record->fD3;
+                    animRecord->fBB = animRecord->fD3;
                 }
-                if ((record->fAC != 0) && (record->fB7 == 0)) {
-                    record->f9A = record->fAC;
+                if ((animRecord->fAC != 0) && (animRecord->fB7 == 0)) {
+                    animRecord->f9A = animRecord->fAC;
                 } else {
-                    record->fB7 = 0U;
-                    opcode = *record->f04++;
-                    if (opcode < 0x80U) {
-                        record->f9A = opcode;
+                    animRecord->fB7 = 0U;
+                    opcodeByte = *animRecord->f04++;
+                    if (opcodeByte < 0x80U) {
+                        animRecord->f9A = opcodeByte;
                     } else {
-                        record->f9A = (u16)(((opcode & 0x7F & 0xFF) << 8) + *record->f04++);
+                        animRecord->f9A = (u16)(((opcodeByte & 0x7F & 0xFF) << 8) + *animRecord->f04++);
                     }
                 }
-                record->f0C = record->f0C + record->f9A * 256;
+                animRecord->f0C = animRecord->f0C + animRecord->f9A * 256;
             }
-            record->f3C = record->f0C;
-            if (record->f04 != NULL) {
-                script = record->f04 + 2;
-                value = *script++;
-                if (value >= 0x80) {
-                    value &= 0x7F;
-                    value = value << 8;
-                    value = value | *script++;
+            animRecord->f3C = animRecord->f0C;
+            if (animRecord->f04 != NULL) {
+                scriptPtr = animRecord->f04 + 2;
+                delayValue = *scriptPtr++;
+                if (delayValue >= 0x80) {
+                    delayValue &= 0x7F;
+                    delayValue = delayValue << 8;
+                    delayValue = delayValue | *scriptPtr++;
                 }
-                record->f0C = record->f0C - value * 256;
-                record->fAA = 0;
-                record->f9A = (u16)value;
-                record->f04 = script;
+                animRecord->f0C = animRecord->f0C - delayValue * 256;
+                animRecord->fAA = 0;
+                animRecord->f9A = (u16)delayValue;
+                animRecord->f04 = scriptPtr;
             }
-            record->f40 = record->f0C;
-            if (record->f38 != 0) func_8008A47C(record);
-            if (record->f34 != 0) func_8008A5EC(record);
+            animRecord->f40 = animRecord->f0C;
+            if (animRecord->f38 != 0) func_8008A47C(animRecord);
+            if (animRecord->f34 != 0) func_8008A5EC(animRecord);
         }
-        index++;
-        record++;
+        recordIndex++;
+        animRecord++;
     }
-    func_800883D8(vehicleId);
-    return vehicleId;
+    func_800883D8(vehicleSlot);
+    return vehicleSlot;
 }

@@ -1,7 +1,7 @@
 s32 func_80044B70(), func_80044D48(), func_80047388(), func_800473BC(), loadTransformMatrix(), setTransformOrigin(), transformPointByMatrix(), func_8004AEA4();
 extern s32 D_80093278, D_80094430, D_80094450, D_80094454, D_80094458, D_80132834;
 extern char viewCamera[];
-extern void *D_800B2FF8;
+extern void *collisionNodeList;
 extern char D_802028C4[], D_802028CC[], D_802028D0[], D_802028D9[], D_802028DC[], D_802028E8[];
 #define W(p,o) (*(s32 *)((s8 *)(p)+(o)))
 #define H(p,o) (*(s16 *)((s8 *)(p)+(o)))
@@ -25,7 +25,7 @@ void func_80046518(void *arg0) {
   loadTransformMatrix(arg0);
   transformPointByMatrix(sp38, scratch.b);
   setTransformOrigin(scratch.a);
-  obj = D_800B2FF8;
+  obj = collisionNodeList;
   if (obj != NULL) do {
     tag = func_80047388(obj);
     min = 1;

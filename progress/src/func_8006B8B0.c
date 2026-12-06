@@ -3,7 +3,7 @@ extern void func_800D7F24(void *, s32, s32, s32, s32);
 extern void func_800E76F4(void *, s32, s32, s32);
 extern void func_800E775C(void *, void *, s32);
 extern s32 *D_800B2D90;
-extern void *D_800B2FF8;
+extern void *collisionNodeList;
 extern u8 D_800BE268;
 extern char D_800BFE40[];
 extern void *D_800C2E60;
@@ -22,7 +22,7 @@ void func_8006B8B0(void)
 
     D_800BE268 = 0;
     func_8006A6F4();
-    var_s0 = D_800B2FF8;
+    var_s0 = collisionNodeList;
     if (var_s0 != NULL) {
         base60 = &D_800C2E60;
         one = 1;

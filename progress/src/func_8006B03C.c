@@ -5,7 +5,7 @@ s32 func_800E775C();
 s32 func_800E7FD4();
 s32 func_800E80A8();
 extern void *D_800B2D90;
-extern void *D_800B2FF8;
+extern void *collisionNodeList;
 extern s8 D_800BE200;
 extern s16 D_800BE202;
 extern void *D_800BE204;
@@ -32,7 +32,7 @@ void func_8006B03C(void)
   var_s3 = 0;
   func_8006A1B0();
   D_800BE268 = 0;
-  var_s2 = D_800B2FF8;
+  var_s2 = collisionNodeList;
   while (var_s2 != NULL)
   {
     if ((*((s32 *) (((s8 *) var_s2) + 0x10))) == 0x32)

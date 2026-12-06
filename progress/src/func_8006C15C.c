@@ -17,7 +17,7 @@ s32 func_800D88E8();
 s32 func_800E76F4();
 s32 func_800E775C();
 extern void *D_800B2D90;
-extern void *D_800B2FF8;
+extern void *collisionNodeList;
 extern char D_800BE230[];
 extern char D_800BE240[];
 extern s8 D_800BE256;
@@ -35,7 +35,7 @@ void func_8006C15C(void) {
     void *var_s2;
 
     D_800BE268 = 0;
-    var_s2 = D_800B2FF8;
+    var_s2 = collisionNodeList;
     var_s3 = 0;
     if (var_s2 != NULL) {
         do {
