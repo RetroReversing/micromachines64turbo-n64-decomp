@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK clearMenuPickSlots(s32);                         /* extern */
 extern s32 gameState;
-extern s8 D_80125591;
+extern s8 menuEntryMode;
 
-/* Sets the menu-pick flag at D_80125591 and empties the eight pick slots in the game state's pick table at offset 0x79. */ void clearGameMenuPickSlots(void) {
-    D_80125591 = 1;
+/* Sets the menu-pick flag at menuEntryMode and empties the eight pick slots in the game state's pick table at offset 0x79. */ void clearGameMenuPickSlots(void) {
+    menuEntryMode = 1;
     clearMenuPickSlots(gameState + 0x79);
 }

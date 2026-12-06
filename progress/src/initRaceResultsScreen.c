@@ -16,7 +16,7 @@ extern char D_800BBDA0[];
 extern char D_800BBF6B[];
 extern char raceEndPanelImage[];
 extern s32 prevButtons;
-extern u8 D_80125591;
+extern u8 menuEntryMode;
 
 /* Builds the race results screen: HUD panels, per-row panels for the four racers, then the result message. */
 void initRaceResultsScreen(void) {
@@ -54,7 +54,7 @@ void initRaceResultsScreen(void) {
     menuState[1] = 0;
     startMenuAnim(menuState + 2, 2, 0x1E, 0, 0x140, 0, 1);
     playSfx(9);
-    if (((D_80125591 == 1) | (D_80125591 == 3)) != 0) {
+    if (((menuEntryMode == 1) | (menuEntryMode == 3)) != 0) {
         message = getHudString(0x88);
         messageY = 0x23;
       setHudText(message, messageY, 0);

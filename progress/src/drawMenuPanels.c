@@ -37,7 +37,7 @@ extern char D_800CDEB8[];
 extern char D_800CDEBC[];
 extern struct { s32 text; s32 rest[4]; } D_801083DC[];
 extern char D_800BBEA0[];
-extern u8 D_80125591;
+extern u8 menuEntryMode;
 
 /* Draws the menu panels and entry labels for the current menu state and returns its result. */ s32 drawMenuPanels(void) {
     u8 *widgetBase;
@@ -100,7 +100,7 @@ extern u8 D_80125591;
         entryId = D_800BBF69 + entryIndex;
         if (entryId < 0x2B) {
             drawHudText(D_801083DC[entryId].text, entryIndex * 0x60 + (s32)entryBase, 1);
-            switch (D_80125591) {
+            switch (menuEntryMode) {
             case 0:
                 bannerOffsetA = (entryId << 6) + 0x2A00;
                 appendRaceTimeText(bannerOffsetA + gameState, D_800BBDD8);

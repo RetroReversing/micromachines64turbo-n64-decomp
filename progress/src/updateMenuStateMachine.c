@@ -14,7 +14,7 @@ extern unsigned char D_800BBF6B;
 extern s32 D_800BBF6E;
 extern s32 menuTransitionIndex;
 extern volatile s32 prevButtons;
-extern u8 D_80125591;
+extern u8 menuEntryMode;
 /* Advances the menu state machine each frame from newly pressed buttons and the current state. */ s32 updateMenuStateMachine(void)
 {
   s32 pressed;
@@ -231,7 +231,7 @@ extern u8 D_80125591;
       if (!(temp_s3 & 0xFF)) return 0;
       var_v0_6 = 1;
       if (!(getMenuConfirmFlag() & 0xFF)) {
-        if (((u32)(D_80125591 - 2)) < 2U) {
+        if (((u32)(menuEntryMode - 2)) < 2U) {
           menuTransitionIndex = 6;
           runMenuTransition(6);
           return 0;
