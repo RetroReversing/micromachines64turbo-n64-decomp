@@ -31,7 +31,7 @@ s32 dispatchRacerEffectState(void *);                      /* extern */
 s32 func_8007046C(void *);                      /* extern */
 s32 func_80070A5C(void *);                      /* extern */
 s32 func_80071BD0(void *, s32);                 /* extern */
-s32 func_800D0940(void *);                      /* extern */
+s32 spawnRacerTrailEffect(void *);                      /* extern */
 extern u8 altSoundMode;
 extern s32 raceHudPage;
 extern s16 D_800936DA;
@@ -200,7 +200,7 @@ block_95:
                 }
             }
             if ((*(u8 *)((s8 *)arg0 + 0x9F)) == 0) {
-                func_800D0940(arg0);
+                spawnRacerTrailEffect(arg0);
             }
         }
         break;
