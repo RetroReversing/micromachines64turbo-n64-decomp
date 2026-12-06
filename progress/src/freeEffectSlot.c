@@ -12,18 +12,18 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s16 effectSearchStart;
-extern s32 effectSpawnLimit;
+extern s16 effectFirstFreeIndex;
+extern s32 effectFreeCount;
 
-void freeEffectSlot(void *arg0) {
-    s16 temp_v0;
+/* Marks an effect slot as free (index -1), returns it to the free count, and lowers effectFirstFreeIndex if this slot comes before it. */ void freeEffectSlot(void *slot) {
+    s16 slotIndex;
 
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s16 *, 0x1A) = -1;
-        effectSpawnLimit += 1;
-        temp_v0 = M2C_FIELD(arg0, s16 *, 0x1C);
-        if (temp_v0 < effectSearchStart) {
-            effectSearchStart = temp_v0;
+    if (slot != NULL) {
+        M2C_FIELD(slot, s16 *, 0x1A) = -1;
+        effectFreeCount += 1;
+        slotIndex = M2C_FIELD(slot, s16 *, 0x1C);
+        if (slotIndex < effectFirstFreeIndex) {
+            effectFirstFreeIndex = slotIndex;
         }
     }
 }
