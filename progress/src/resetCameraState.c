@@ -18,7 +18,7 @@ extern s8 cameraAssistEnabled;
 extern s32 cameraSwayVelocity;
 extern s32 cameraAssistLevel;
 
-void resetCameraState(s32 arg0) {
+/* Zeroes the camera offset and sway state, enables camera assist, and sets sway velocity to the negated argument */ void resetCameraState(s32 swayVelocity) {
     M2C_FIELD(&cameraOffsetVec, s16 *, 0) = 0;
     M2C_FIELD(&cameraOffsetVec, s16 *, 2) = 0;
     M2C_FIELD(&cameraOffsetVec, s16 *, 4) = 0;
@@ -26,6 +26,6 @@ void resetCameraState(s32 arg0) {
     M2C_FIELD(&cameraSwayOffset, s32 *, 0) = 0;
     M2C_FIELD(&cameraSwayOffset, s32 *, -8) = 0;
     M2C_FIELD(&cameraSwayOffset, s32 *, -4) = 0;
-    cameraSwayVelocity = -arg0;
+    cameraSwayVelocity = -swayVelocity;
     cameraAssistLevel = 0;
 }
