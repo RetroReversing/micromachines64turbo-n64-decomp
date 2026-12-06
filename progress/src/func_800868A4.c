@@ -12,8 +12,8 @@ typedef struct {
     char padB2[0x7E];
 } Rec_800868A4;
 
-extern s32 D_800CCF34;
-extern void *D_800CCF3C;
+extern s32 objectSlotCount;
+extern void *fixedSlotPool;
 extern s32 func_8008B610(s32, s32, s16, s16, s32);
 
 u8 *func_800868A4(void *arg0, u8 *arg1)
@@ -37,8 +37,8 @@ u8 *func_800868A4(void *arg0, u8 *arg1)
     --((Rec_800868A4 *)arg0)->field48;
     if (sp24 != 0) {
         sp18 = 0;
-        sp20 = (Rec_800868A4 *)D_800CCF3C;
-        while (sp18 < D_800CCF34) {
+        sp20 = (Rec_800868A4 *)fixedSlotPool;
+        while (sp18 < objectSlotCount) {
             if (sp20->field44 == sp24) {
                 sp20->field44 = ((Rec_800868A4 *)arg0)->field44;
                 sp20->field7C = ((Rec_800868A4 *)arg0)->field7C;

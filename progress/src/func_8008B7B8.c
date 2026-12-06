@@ -32,9 +32,9 @@ typedef struct Rec {
 } Rec;
 
 s32 func_8008AEB8(void *);
-s32 func_8008B0F0(void *, s32);
+s32 findFreeObjectSlot(void *, s32);
 void func_8008B450(s32 *, s32, s32);
-extern s32 D_800CCF3C;
+extern s32 fixedSlotPool;
 extern s32 D_800CCF50;
 extern s32 D_800CCF58;
 
@@ -55,7 +55,7 @@ s32 func_8008B7B8(void *arg0) {
         func_8008B450(ctl->a14, (s32)arg0, n);
     }
     id = D_800CCF50++;
-    rec = (Rec *)(D_800CCF3C + func_8008B0F0(ctl, -1) * 0x130);
+    rec = (Rec *)(fixedSlotPool + findFreeObjectSlot(ctl, -1) * 0x130);
     func_8008AEB8(rec);
     rec->fd2 = 1;
     rec->w0 = rec->w0 | 3;
@@ -64,7 +64,7 @@ s32 func_8008B7B8(void *arg0) {
     rec->f44 = id;
     for (i = 0; i < n; i++) {
         if (ctl->a0c[i] != 0) {
-            rec = (Rec *)(D_800CCF3C + func_8008B0F0(ctl, i) * 0x130);
+            rec = (Rec *)(fixedSlotPool + findFreeObjectSlot(ctl, i) * 0x130);
             func_8008AEB8(rec);
             rec->fd2 = 1;
             rec->w0 = rec->w0 | 1;

@@ -1,6 +1,6 @@
 s32 func_8008B51C(void *, s32, s32, s32, s32, s32);
-extern s32 D_800CCF34;
-extern void *D_800CCF40;
+extern s32 objectSlotCount;
+extern void *dynamicSlotPool;
 
 typedef struct {
     char pad_0[0x1C];
@@ -31,8 +31,8 @@ s32 func_8008B610(char *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     }
     sp1C = arg4 + 1;
     sp18 = 4;
-    sp20 = (Rec8008B610 *)D_800CCF40;
-    while (sp18 < D_800CCF34) {
+    sp20 = (Rec8008B610 *)dynamicSlotPool;
+    while (sp18 < objectSlotCount) {
         if (sp20->field_4 == 0) {
             return func_8008B51C(sp20, arg0, arg1, arg2, arg3, arg4);
         }

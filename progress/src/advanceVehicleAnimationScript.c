@@ -29,8 +29,8 @@ typedef struct {
 typedef u8 *(*Handler)(void *, u8 *);
 typedef struct { u32 p; } HandlerEnt;
 extern HandlerEnt D_8009A640[];
-extern s32 D_800CCF34;
-extern void *D_800CCF3C;
+extern s32 objectSlotCount;
+extern void *fixedSlotPool;
 extern s32 func_800883D8(s32);
 extern void func_8008A47C(void *);
 extern void func_8008A5EC(void *);
@@ -47,8 +47,8 @@ extern s32 func_8008B7B8(void *);
 
     vehicleSlot = func_8008B7B8(vehicle);
     recordIndex = 0;
-    animRecord = (RecF8 *)D_800CCF3C;
-    while (recordIndex < D_800CCF34) {
+    animRecord = (RecF8 *)fixedSlotPool;
+    while (recordIndex < objectSlotCount) {
         if ((animRecord->f44 == vehicleSlot) && (animRecord->f74 == vehicle) && (animRecord->f04 != NULL)) {
             while (animRecord->f04 != NULL) {
                 scriptPtr = animRecord->f04;

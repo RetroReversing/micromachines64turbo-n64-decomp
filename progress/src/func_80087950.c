@@ -1,5 +1,5 @@
-extern s32 D_800CCF34;
-extern void *D_800CCF3C;
+extern s32 objectSlotCount;
+extern void *fixedSlotPool;
 
 typedef struct {
     char pad_0[4];
@@ -16,9 +16,9 @@ s32 func_80087950(s32 arg0)
     Rec *sp8;
 
     sp0 = 0;
-    sp8 = (Rec *)D_800CCF3C;
+    sp8 = (Rec *)fixedSlotPool;
     sp4 = 0;
-    while (sp0 < D_800CCF34) {
+    while (sp0 < objectSlotCount) {
         if (sp8->field_4 != 0) {
             if ((sp8->field_78 != 0 && (arg0 & 1)) ||
                 (sp8->field_78 == 0 && (arg0 & 2))) {

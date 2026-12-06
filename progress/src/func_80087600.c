@@ -20,8 +20,8 @@ typedef struct {
 
 s32 func_8008B51C(void *, void *, s32, s32, s32, s32);
 s32 func_8008B610(void *, s32, s32, s32, s32);
-extern s32 D_800CCF34;
-extern ActorRec_80087600 *D_800CCF40;
+extern s32 objectSlotCount;
+extern ActorRec_80087600 *dynamicSlotPool;
 extern s32 D_800CCF58;
 extern Rec_80087600 *D_800CCF68;
 extern Rec_80087600 *D_800CCF6C;
@@ -48,8 +48,8 @@ s32 func_80087600(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4)
     }
     if (arg3 != 0) {
         sp18 = 4;
-        sp1C = D_800CCF40;
-        while (sp18 < D_800CCF34) {
+        sp1C = dynamicSlotPool;
+        while (sp18 < objectSlotCount) {
             if ((sp1C->mA6 == arg0) && (sp1C->m78 == sp24)) {
                 if (arg4 == -1) {
                     arg4 = sp24->voices[arg0].value;
