@@ -4,7 +4,7 @@
 #define VX (*(volatile s32 *)((s8 *)arg0+0x3C8))
 #define UPDATE(p,d,x,j,k) t = SH(p,d); SH(p,d) = (s32)((f32)t + (f32)((k SH(x,j)) - t)*rate)
 void setRacerSlotData(void *, s32, s32);
-void *func_800E7858(void *, s16, s32, s32);
+void *getSlotTableAddr(void *, s16, s32, s32);
 extern f64 D_800CDCA0;
 s32 func_800E78E8(void *arg0) {
  f32 rate; f64 one; s32 t; s16 i,n,m,flags; s32 cond,a,bb,s1,s2,s5,s6,x5,x6;
@@ -19,7 +19,7 @@ s32 func_800E78E8(void *arg0) {
    flags=(s5>=s6)&(s1>=s2);
    if (!flags || (n=i+1,a<b)) {
     if (a<b) {
-     q=func_800E7858(arg0,i,a,1);
+     q=getSlotTableAddr(arg0,i,a,1);
      rate=(f32)(one/(f64)(UB(q,6)-UB(p,1)));
      UPDATE(p,0x12,q,0,+); UPDATE(p,0x14,q,2,+); UPDATE(p,0x16,q,4,+);
      UB(p,1)++;
@@ -27,7 +27,7 @@ s32 func_800E78E8(void *arg0) {
      a=s1;
     } else { a=s1; }
     if (a<s2) {
-     r=func_800E7858(arg0,i,a,0);
+     r=getSlotTableAddr(arg0,i,a,0);
      rate=(f32)(one/(f64)(UB(r,6)-UB(p,5)));
      UPDATE(p,0xC,r,0,-); UPDATE(p,0xE,r,2,-); UPDATE(p,0x10,r,4,-);
      UB(p,5)++;
@@ -36,7 +36,7 @@ s32 func_800E78E8(void *arg0) {
     a=s5;
     if (a<s6) {
      s1=(s16)i;
-     s=func_800E7858(arg0,s1,a,2);
+     s=getSlotTableAddr(arg0,s1,a,2);
      rate=(f32)(one/(f64)(UB(s,6)-UB(p,9)));
      UPDATE(p,0x18,s,0,+); UPDATE(p,0x1A,s,2,+); n=i+1; UPDATE(p,0x1C,s,4,+);
      UB(p,9)++;

@@ -2,7 +2,7 @@
  * in the object at +0x348, +0x368 or +0x388; the entry is picked by the byte at
  * slot index (slot << 1) plus column, and each entry is 8 bytes past a 0x10 header.
  * Returns 0 for an unknown kind. */
-s32 getSlotTableAddr(s32 obj, s16 slot, s16 column, s32 kind) {
+/* Returns the address of a slot table entry. kind selects one of three byte tables in the object at +0x348, +0x368 or +0x388; the entry is picked by the byte at slot index (slot << 1) plus column, and each entry is 8 bytes past a 0x10 header. An unknown kind returns an unset value. */ s32 getSlotTableAddr(s32 obj, s16 slot, s16 column, s32 kind) {
     s32 entry;
     s32 offset;
     s32 sel = kind & 0xFF;
