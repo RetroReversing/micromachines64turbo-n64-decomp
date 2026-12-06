@@ -17,39 +17,40 @@ M2C_UNK func_80027F38(s32);                         /* extern */
 M2C_UNK func_80028064(M2C_UNK, s32, s32);           /* extern */
 s32 issueDiskCommand(M2C_UNK, s32, u32, M2C_UNK);      /* extern */
 
-s32 func_80028C44(s32 arg0, s32 arg1, u32 arg2) {
-    s32 temp_s5;
-    s32 temp_v0;
-    s32 var_s2;
-    s32 var_s3;
-    u32 var_a2;
-    u32 var_s1;
+/* Reads size bytes from disk in chunks of at most 0x8000 bytes, with interrupts disabled, and returns the number of bytes read. */
+s32 piReadChunked(s32 diskAddr, s32 destAddr, u32 size) {
+    s32 savedIntState;
+    s32 bytesRead;
+    s32 totalRead;
+    s32 dest;
+    u32 chunkSize;
+    u32 remaining;
 
-    var_s3 = arg1;
-    var_s1 = arg2;
-    temp_s5 = func_80027F00();
-    var_s2 = 0;
-    if (var_s1 != 0) {
+    dest = destAddr;
+    remaining = size;
+    savedIntState = func_80027F00();
+    totalRead = 0;
+    if (remaining != 0) {
 for (;;)
 {
-        var_a2 = var_s1;
-        if (var_s1 > 0x8000U) {
-            var_a2 = 0x8000;
+        chunkSize = remaining;
+        if (remaining > 0x8000U) {
+            chunkSize = 0x8000;
         }
-        temp_v0 = issueDiskCommand(0x505, arg0, var_a2, 0);
-        if (temp_v0 != 0) {
-            func_80028064(0xB1FF0000, var_s3, temp_v0);
+        bytesRead = issueDiskCommand(0x505, diskAddr, chunkSize, 0);
+        if (bytesRead != 0) {
+            func_80028064(0xB1FF0000, dest, bytesRead);
             loop_goto_1:
             {
- var_s3 += temp_v0;
+ dest += bytesRead;
             }
             if (0)
             {
                 goto loop_goto_1;
             }
-            do { var_s1 -= temp_v0; } while (0);
-            do { var_s2 += temp_v0; } while (0);
-            if (var_s1 == 0) {
+            do { remaining -= bytesRead; } while (0);
+            do { totalRead += bytesRead; } while (0);
+            if (remaining == 0) {
                 goto block_6;
             }
             continue;
@@ -58,8 +59,7 @@ break;
 }
     } else {
 block_6:
-        func_80027F38(temp_s5);
+        func_80027F38(savedIntState);
     }
-    return var_s2;
+    return totalRead;
 }
-
