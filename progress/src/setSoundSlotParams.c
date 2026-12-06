@@ -13,17 +13,17 @@ typedef s32 M2C_UNK32;
 #endif
 
 typedef struct { u16 f0; u8 pad[6]; } Slot_800B2868;
-extern Slot_800B2868 D_800B2868[];
+extern Slot_800B2868 soundSlotTable[];
 extern M2C_UNK D_800B286A;
 extern M2C_UNK D_800B286C;
 
-void setSoundSlotParams(s32 arg0, void *arg1) {
-    s32 temp_a0;
-    s32 temp;
+/* Copies a sound entry's three u16 fields from record into the slot table at slotId. */ void setSoundSlotParams(s32 slotId, void *record) {
+    s32 slotByteOffset;
+    s32 slotOffset;
 
-    temp = arg0 * 8;
-    temp_a0 = temp;
-    do { D_800B2868[arg0].f0 = M2C_FIELD(arg1, u16 *, 0x10); } while (0);
-    *((s16 *)((s8 *)&D_800B286A + temp_a0)) = M2C_FIELD(arg1, u16 *, 0x12);
-    *((s16 *)((s8 *)&D_800B286C + temp_a0)) = M2C_FIELD(arg1, u16 *, 0x14);
+    slotOffset = slotId * 8;
+    slotByteOffset = slotOffset;
+    do { soundSlotTable[slotId].f0 = M2C_FIELD(record, u16 *, 0x10); } while (0);
+    *((s16 *)((s8 *)&D_800B286A + slotByteOffset)) = M2C_FIELD(record, u16 *, 0x12);
+    *((s16 *)((s8 *)&D_800B286C + slotByteOffset)) = M2C_FIELD(record, u16 *, 0x14);
 }
