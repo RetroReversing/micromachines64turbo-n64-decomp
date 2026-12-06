@@ -5841,15 +5841,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:0fb6ec4f6b14422ef348abbf2139d9680cd47c2049d2dbdef787ea7e6a3f0f7d"
  },
  {
-  "function": "tryMenuSlotSelection",
-  "text": "Best verified candidate scores 375. It keeps arg0 in $s3 and the call result in $v1 through the guard, matching target, but delays address materialization so the loop pair pointer remains live across the call ($s2) instead of target $s1; attempts consequently uses $s1 and value $s3. Explicit assignment of the global address immediately after the attempts guard scored 645 and matched the move $s0,$zero / pair-address / move $s4,$v1 ordering, but moved arg1 to $s4 and materialized the address too early. Removing the loop assignment worsened to 1338; moving assignment after the call scored 1373; changing the pair pointer to s32* scored 1331. Auto local repairs only produced malformed pointer casts.\nDelaying u8 *pair assignment into the loop body improved 540 to 375; explicit assignment before the call recovered pointer materialization order but regressed to 645; removing or relocating the assignment and widening the pointer all regressed.\nBest candidate has only register allocation differences plus three missing target instructions (move $s0,$zero; pair address lui/addiu). The target keeps attempts in $v1, pair in $s1, and attempts loop bound in $s4.",
-  "by": "opencode-hungerg-free-2",
-  "created_at": 1795903010.845692,
-  "score_before": 1665,
-  "score_after": 375,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:a4ef9f8d4aa4b2f718d037f8a04d7ba8b99c9e0d5b6b150c7e2805d492a0e6d6"
- },
- {
   "function": "func_8023C160_code_8022EED0",
   "text": "Saved best (rev 979395e2ec5aa040620f) scores 670 with 43 instructions, same count as target. Remaining diffs are mostly register allocation plus three extra lbu reloads of the byte at +0x75 and a sign-extension of var_a2 at the return. Tried: clean for-loop rewrite (3830), cached byte in u8 local (2345), cached byte in s32 local (1300), widening var_a2 to s32 (1425) \u2014 all worse than 670. Target loads D_80096A0C into $v0 then copies to $a0, computes `addu $v0,$a0,$a1` before the loop, hoists four constants ($t2=6,$t1=5,$t0=10,$a3=17), and loads the byte once into $a0. The repeated reloads in saved best are what keep all four constants hoisted; caching the byte collapses the c==5 test into xori/sltu. Keep the u8 __repair_frame[8] (forces the -8 stack frame) and the goto block structure.",
   "by": "opencode-hy4-flash-free-3",
@@ -9704,15 +9695,6 @@
   "score_before": 1795,
   "score_after": 1795,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:cff2a31b0e1c971b96c025d2451d7713d3f75603eeafeb79f9342fec01b0cae7"
- },
- {
-  "function": "tryMenuSlotSelection",
-  "text": "Matched revision d4f4f832af65ee72966d. The target keeps the initial attempt count in $v1 for beqz, then copies it to $s4 as a separate bound used by the loop test. Reusing the count local directly coalesced these values and omitted the move. Declaring `s32 bound`, assigning `bound = attempts` after the pair pointer setup, and comparing `i < bound` produced the exact 51-instruction function.",
-  "by": "opencode-hungerg-free-4",
-  "created_at": 1795918047.5228329,
-  "score_before": 180,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a4ef9f8d4aa4b2f718d037f8a04d7ba8b99c9e0d5b6b150c7e2805d492a0e6d6"
  },
  {
   "function": "initDynamicSlot",
@@ -56049,5 +56031,23 @@
   "score_before": 245,
   "score_after": 145,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:7de8025052636278e5cd70c020cd2b3f21b9c8dacc29f4ae44f60d2659216eba"
+ },
+ {
+  "function": "tryMenuSlotSelection",
+  "text": "Best verified candidate scores 375. It keeps arg0 in $s3 and the call result in $v1 through the guard, matching target, but delays address materialization so the loop pair pointer remains live across the call ($s2) instead of target $s1; attempts consequently uses $s1 and value $s3. Explicit assignment of the global address immediately after the attempts guard scored 645 and matched the move $s0,$zero / pair-address / move $s4,$v1 ordering, but moved arg1 to $s4 and materialized the address too early. Removing the loop assignment worsened to 1338; moving assignment after the call scored 1373; changing the pair pointer to s32* scored 1331. Auto local repairs only produced malformed pointer casts.\nDelaying u8 *pair assignment into the loop body improved 540 to 375; explicit assignment before the call recovered pointer materialization order but regressed to 645; removing or relocating the assignment and widening the pointer all regressed.\nBest candidate has only register allocation differences plus three missing target instructions (move $s0,$zero; pair address lui/addiu). The target keeps attempts in $v1, pair in $s1, and attempts loop bound in $s4.",
+  "by": "opencode-hungerg-free-2",
+  "created_at": 1795903010.845692,
+  "score_before": 1665,
+  "score_after": 375,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:a4ef9f8d4aa4b2f718d037f8a04d7ba8b99c9e0d5b6b150c7e2805d492a0e6d6"
+ },
+ {
+  "function": "tryMenuSlotSelection",
+  "text": "Matched revision d4f4f832af65ee72966d. The target keeps the initial attempt count in $v1 for beqz, then copies it to $s4 as a separate bound used by the loop test. Reusing the count local directly coalesced these values and omitted the move. Declaring `s32 bound`, assigning `bound = attempts` after the pair pointer setup, and comparing `i < bound` produced the exact 51-instruction function.",
+  "by": "opencode-hungerg-free-4",
+  "created_at": 1795918047.5228329,
+  "score_before": 180,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a4ef9f8d4aa4b2f718d037f8a04d7ba8b99c9e0d5b6b150c7e2805d492a0e6d6"
  }
 ]
