@@ -13,20 +13,20 @@ typedef s32 M2C_UNK32;
 
 void *__allocParam();
 
-void alSynStopVoice(void *arg0, void *arg1) {
-    void *temp_a0;
-    void *temp_v0;
-    s32 temp_v1;
+/* Stops a voice: if it has a client, allocates a stop event (type 0xF) stamped with the synth's time and sends it to the client's handler. */ void alSynStopVoice(void *synth, void *voice) {
+    void *client;
+    void *event;
+    s32 eventTime;
 
-    if (M2C_FIELD(arg1, M2C_UNK **, 8) != NULL) {
-        temp_v0 = __allocParam();
-        if (temp_v0 != NULL) {
-            temp_v1 = M2C_FIELD(arg0, s32 *, 0x1C) + M2C_FIELD(M2C_FIELD(arg1, M2C_UNK **, 8), s32 *, 0xD8);
-            M2C_FIELD(temp_v0, s16 *, 8) = 0xF;
-            M2C_FIELD(temp_v0, s32 *, 0) = 0;
-            M2C_FIELD(temp_v0, s32 *, 4) = temp_v1;
-            temp_a0 = M2C_FIELD(M2C_FIELD(arg1, M2C_UNK **, 8), M2C_UNK **, 0xC);
-            M2C_FIELD(temp_a0, M2C_UNK (**)(void *, M2C_UNK, void *), 8)(temp_a0, 3, temp_v0);
+    if (M2C_FIELD(voice, M2C_UNK **, 8) != NULL) {
+        event = __allocParam();
+        if (event != NULL) {
+            eventTime = M2C_FIELD(synth, s32 *, 0x1C) + M2C_FIELD(M2C_FIELD(voice, M2C_UNK **, 8), s32 *, 0xD8);
+            M2C_FIELD(event, s16 *, 8) = 0xF;
+            M2C_FIELD(event, s32 *, 0) = 0;
+            M2C_FIELD(event, s32 *, 4) = eventTime;
+            client = M2C_FIELD(M2C_FIELD(voice, M2C_UNK **, 8), M2C_UNK **, 0xC);
+            M2C_FIELD(client, M2C_UNK (**)(void *, M2C_UNK, void *), 8)(client, 3, event);
         }
     }
 }
