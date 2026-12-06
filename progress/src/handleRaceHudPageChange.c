@@ -11,7 +11,7 @@ void func_80059094(void);
 void func_800F6230_code_800F4F08(void);
 s32 loadRaceTimes(s32 *, s32 *);
 void updateRaceHudStandings(s32, s32, s32, s32);
-void func_800F5810_code_800F4F08(s32);
+void setRacePlaceHudEntry(s32);
 extern u8 altSoundMode;
 extern u8 D_8009328E;
 extern s8 *gameState;
@@ -62,16 +62,16 @@ inline static int inline_fn(s32 arg0, int arg1)
       {
         if ((*((u8 *) (gameState + 0x71))) != 0)
         {
-          func_800F5810_code_800F4F08(1);
+          setRacePlaceHudEntry(1);
         }
         else
           if ((altSoundMode == 0) || ((loadRaceTimes(&timeA, &timeB) & 0xFF) != 0))
         {
-          func_800F5810_code_800F4F08(1);
+          setRacePlaceHudEntry(1);
         }
         else
         {
-          func_800F5810_code_800F4F08(3);
+          setRacePlaceHudEntry(3);
         }
       }
       while (0);
@@ -79,12 +79,12 @@ inline static int inline_fn(s32 arg0, int arg1)
 
       case 5:
         func_800F6230_code_800F4F08();
-        func_800F5810_code_800F4F08(1);
+        setRacePlaceHudEntry(1);
         break;
 
       case 8:
         func_80059094();
-        func_800F5810_code_800F4F08(3);
+        setRacePlaceHudEntry(3);
         break;
 
       case 9:
@@ -94,12 +94,12 @@ inline static int inline_fn(s32 arg0, int arg1)
       {
         func_80059094();
       }
-        func_800F5810_code_800F4F08(1);
+        setRacePlaceHudEntry(1);
         break;
 
       case 7:
         func_80059058();
-        func_800F5810_code_800F4F08(3);
+        setRacePlaceHudEntry(3);
         break;
 
     }
