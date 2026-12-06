@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80051B60(s32 *);                       /* extern */
-M2C_UNK func_80051BC4(M2C_UNK *);                   /* extern */
+M2C_UNK wrapRacerX(s32 *);                       /* extern */
+M2C_UNK wrapRacerZ(M2C_UNK *);                   /* extern */
 extern s32 gRacerShadowX;
 extern M2C_UNK gRacerShadowZ;
 
@@ -27,10 +27,10 @@ extern M2C_UNK gRacerShadowZ;
     M2C_FIELD(&gRacerShadowZ, s32 *, -8) = (s32) (M2C_FIELD(&gRacerShadowZ, s32 *, -8) + 0x80);
     M2C_FIELD(&gRacerShadowZ, s32 *, -0xC) = (s32) (M2C_FIELD(&gRacerShadowZ, s32 *, -0xC) - 0x80);
     if (newShadowZ <= 0) {
-        func_80051BC4(&gRacerShadowZ);
+        wrapRacerZ(&gRacerShadowZ);
     }
     shadowXPtr = &gRacerShadowX;
     if ((*shadowXPtr) <= 0) {
-        func_80051B60(shadowXPtr);
+        wrapRacerX(shadowXPtr);
     }
 }

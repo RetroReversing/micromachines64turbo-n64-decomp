@@ -17,8 +17,8 @@ s32 fixedCos12(s16);                             /* extern */
 s32 atan2Angle(s16, s16);                        /* extern */
 s16 func_80050B44(s16, s16);                        /* extern */
 s32 advanceRacerPosition(void);        /* extern */
-void func_80051B60(s32 *);                       /* extern */
-s32 func_80051BC4(s32 *);                   /* extern */
+void wrapRacerX(s32 *);                       /* extern */
+s32 wrapRacerZ(s32 *);                   /* extern */
 extern s32 bestTargetX;
 extern s32 currentSegment;
 extern s32 gridPos;
@@ -63,12 +63,12 @@ extern s32 tieCellIndex;
     (*(s32 *)((s8 *)&gRacerShadowZ + 0)) = (s32) (((s32) (segmentLength * fixedSin12(heading)) >> 0xC) + (*(s32 *)((s8 *)&gRacerShadowZ + (-8))));
     (*(s32 *)((s8 *)&gRacerShadowZ + (-4))) = (s32) (((s32) (segmentLength * fixedCos12(heading)) >> 0xC) + (*(s32 *)((s8 *)&gRacerShadowZ + (-0xC))));
     if ((*(s32 *)((s8 *)&gRacerShadowZ + 0)) <= 0) {
-        func_80051BC4(&gRacerShadowZ);
+        wrapRacerZ(&gRacerShadowZ);
     }
     {
         s32 *p0 = &gRacerShadowX;
         if (*p0 <= 0) {
-            func_80051B60(p0);
+            wrapRacerX(p0);
         }
     }
 }

@@ -1,8 +1,8 @@
 s32 selectContainingCell();
 s32 updateRacerLineSlope();
 s32 advanceRacerTrackPoint();
-extern u16 D_800B842A;
-extern u16 D_800B842C;
+extern u16 racerWrapCountX;
+extern u16 racerWrapCountZ;
 extern s32 cellIndex;
 extern u8 stopOnFirstSelect;
 extern s32 racerX;
@@ -24,7 +24,7 @@ extern u16 D_800B853E;
 extern u16 D_800B8540;
 inline static s16 inline_fn()
 {
-  return (s16) D_800B842A;
+  return (s16) racerWrapCountX;
 }
 
 s32 func_8004FCA0(void)
@@ -75,11 +75,11 @@ unsigned int __repair_phase_var_v0;
       var_v0_2 = D_800B84F6;
     }
     D_800B8540 = var_v0_2;
-    temp = D_800B842A & (((s32) (~inline_fn())) >> 0x1F);
+    temp = racerWrapCountX & (((s32) (~inline_fn())) >> 0x1F);
     temp_v0 = temp;
     if (temp_v0 < (*((s16 *) (((char *) segmentGrid) + 0))))
     {
-      temp_v0_2 = (((s16) D_800B8530) / 8192) + D_800B842A;
+      temp_v0_2 = (((s16) D_800B8530) / 8192) + racerWrapCountX;
       var_s5 = temp_v0_2;
       temp_v1 = *((s16 *) (((char *) segmentGrid) + 0));
       if (temp_v0_2 >= temp_v1)
@@ -88,11 +88,11 @@ unsigned int __repair_phase_var_v0;
       }
       if (((s16) var_s5) >= 0)
       {
-        temp = D_800B842C & (((s32) (~((s16) D_800B842C))) >> 0x1F);
+        temp = racerWrapCountZ & (((s32) (~((s16) racerWrapCountZ))) >> 0x1F);
         temp_v0_3 = temp;
         if (temp_v0_3 < (*((s16 *) (((char *) segmentGrid) + 2))))
         {
-          temp_v0_4 = (((s16) D_800B8532) / 8192) + D_800B842C;
+          temp_v0_4 = (((s16) D_800B8532) / 8192) + racerWrapCountZ;
           var_a1 = temp_v0_4;
           temp_v1_2 = *((s16 *) (((char *) segmentGrid) + 2));
           if (temp_v0_4 >= temp_v1_2)
@@ -106,7 +106,7 @@ unsigned int __repair_phase_var_v0;
             do
             {
               temp_v0_3_copy = temp_v0_3;
-              temp = (temp_v0_3_copy - ((s16) D_800B842C)); cellOffsetZ = temp << 0xD;
+              temp = (temp_v0_3_copy - ((s16) racerWrapCountZ)); cellOffsetZ = temp << 0xD;
             }
             while (0);
             do

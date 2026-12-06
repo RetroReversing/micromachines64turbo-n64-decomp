@@ -2,8 +2,8 @@ s32 fixedSin12(s32);
 s32 fixedCos12(s32);
 s32 updateRacerSegment();
 void func_80051B3C(void);
-void func_80051B60(s32 *);
-void func_80051BC4(s32 *);
+void wrapRacerX(s32 *);
+void wrapRacerZ(s32 *);
 extern u16 gRacerFrameCount;
 extern u16 racerHeading;
 extern s32 racerX;
@@ -27,18 +27,18 @@ void advanceRacerPosition(void) {
     axisPtr = &racerZ;
     newRacerZ = headingStep + *axisPtr;
     *axisPtr = newRacerZ;
-    if (newRacerZ <= 0) { func_80051BC4(axisPtr); }
+    if (newRacerZ <= 0) { wrapRacerZ(axisPtr); }
     axisPtr = &gRacerShadowZ;
     newZ2 = headingStep + *axisPtr;
     *axisPtr = newZ2;
-    if (newZ2 <= 0) { func_80051BC4(axisPtr); }
+    if (newZ2 <= 0) { wrapRacerZ(axisPtr); }
     headingStep = fixedCos12(racerHeading) >> 4;
     axisPtr = &racerX;
     newRacerX = headingStep + *axisPtr;
     *axisPtr = newRacerX;
-    if (newRacerX <= 0) { func_80051B60(axisPtr); }
+    if (newRacerX <= 0) { wrapRacerX(axisPtr); }
     axisPtr = &gRacerShadowX;
     newX2 = headingStep + *axisPtr;
     *axisPtr = newX2;
-    if (newX2 <= 0) { func_80051B60(axisPtr); }
+    if (newX2 <= 0) { wrapRacerX(axisPtr); }
 }

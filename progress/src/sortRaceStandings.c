@@ -15,17 +15,17 @@ typedef s32 M2C_UNK32;
 M2C_UNK sortElementsByCompare(void *, s32, M2C_UNK, M2C_UNK *); /* extern */
 extern s32 raceObjectCount;
 extern void *gameState;
-extern M2C_UNK func_80058E20;
-extern M2C_UNK func_80058E30;
+extern M2C_UNK compareRaceEntryWord0;
+extern M2C_UNK compareRaceEntryWord4;
 
-void func_80058F40(void) {
+void sortRaceStandings(void) {
     M2C_UNK *var_a3;
 
     if (M2C_FIELD(gameState, u8 *, 0x6F) == 1) {
-        var_a3 = &func_80058E20;
+        var_a3 = &compareRaceEntryWord0;
       sortElementsByCompare(gameState + 0x2980, raceObjectCount, 0x10, var_a3);
     } else {
-        var_a3 = &func_80058E30;
+        var_a3 = &compareRaceEntryWord4;
       sortElementsByCompare(gameState + 0x2980, raceObjectCount, 0x10, var_a3);
     }
 }

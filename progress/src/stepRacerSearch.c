@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 s32 func_8004FCA0();
 s32 advanceRacerPosition();
-s32 func_80051B60();
-s32 func_80051BC4();
+s32 wrapRacerX();
+s32 wrapRacerZ();
 extern u8 stopOnFirstSelect;
 extern s32 gRacerShadowX;
 extern s32 gRacerShadowZ;
@@ -26,11 +26,11 @@ extern u8 bestTargetInitDone;
     s32 *shadowXPtr;
     shadowZPtr = &gRacerShadowZ;
     if ((*shadowZPtr) <= 0) {
-        func_80051BC4(shadowZPtr);
+        wrapRacerZ(shadowZPtr);
     }
     shadowXPtr = &gRacerShadowX;
     if ((*shadowXPtr) <= 0) {
-        func_80051B60(shadowXPtr);
+        wrapRacerX(shadowXPtr);
     }
 loop_4:
     func_8004FCA0();

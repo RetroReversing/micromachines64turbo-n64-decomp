@@ -1,6 +1,6 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 
-s32 func_80058F40();                            /* extern */
+s32 sortRaceStandings();                            /* extern */
 s32 func_8005901C();                      /* extern */
 s32 func_80059118();                            /* extern */
 s32 getRaceResultValue(void);                          /* extern */
@@ -46,7 +46,7 @@ void *__repair_phase_temp_a0;
     case 4:
     case 11:
         raceObjectCount = (s32) (*(u8 *)((char *)(gameState) + 0x6E));
-        func_80058F40();
+        sortRaceStandings();
         if ((arg0 & 0xFF)) {
             __repair_phase_var_s0_3 = 0;
             if (raceObjectCount > 0) {
