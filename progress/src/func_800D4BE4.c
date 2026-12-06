@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80046020(s32, u16 *, void *);          /* extern */
+M2C_UNK setTransformSlotPose(s32, u16 *, void *);          /* extern */
 M2C_UNK func_800464BC(s32, u16 *, void *);          /* extern */
 M2C_UNK func_80069AA4(void *);              /* extern */
 M2C_UNK func_80069B4C(void *);              /* extern */
@@ -37,7 +37,7 @@ void func_800D4BE4(void *arg0) {
         sp10[1] = M2C_FIELD(arg0, u16 *, 0x16);
         sp10[2] = M2C_FIELD(arg0, u16 *, 0x1A);
         temp_a2 = M2C_FIELD(arg0, M2C_UNK **, 0x4C);
-        func_80046020(M2C_FIELD(temp_a2, s32 *, 0x14), sp10, temp_a2);
+        setTransformSlotPose(M2C_FIELD(temp_a2, s32 *, 0x14), sp10, temp_a2);
         return;
     case 15:
         func_80069AA4(arg0);

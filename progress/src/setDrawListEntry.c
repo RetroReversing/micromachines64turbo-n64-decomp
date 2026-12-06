@@ -3,7 +3,7 @@ extern u8 D_80117430;
 extern u8 drawListCount;
 extern char drawListEntries[];
 
-void func_800DC828(s8 arg0, s32 arg1) {
+void setDrawListEntry(s8 arg0, s32 arg1) {
     *(drawListEntries + ((arg1 & 0xFF) * 8)) = arg0;
     drawListCount += 1;
     D_80117430 += 1;

@@ -11,7 +11,7 @@
 s32 buildTransformMatrix(s32 *, s16 *, s16 *, s32);
 s32 playSfxAtPosition(s32, s32, s32, s32);
 s32 emitObjectDisplayList(void *);
-s32 func_80046020(s32, void *, void *, void *);
+s32 setTransformSlotPose(s32, void *, void *, void *);
 s32 buildRotationMatrix(s16 *, s32 *);
 s32 func_8004AD28(s32 *, s32 *);
 s32 func_8004B210(s32 *, s32 *);
@@ -53,7 +53,7 @@ extern s32 D_80108210;
 extern void *raceHudBase;
 extern u8 D_80125FEC;
 extern s32 D_80126000;
-extern s32 D_80202898;
+extern s32 transformSlots;
 extern s32 D_E00ED60;
 extern s32 D_E00FBC0;
 inline static char *inline_fn(int arg0)
@@ -409,18 +409,18 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
       {
         temp_a2 = *((u8 *) (((char *) raceHudBase) + 0x5D7));
         ;
-        func_80046020(*((s32 *) (((char *) ((temp_a2 * 4) + raceHudBase)) + 0x5B0)), ((temp_a2 * 8) + 0x56E) + raceHudBase, ((temp_a2 * 8) + 0x58E) + raceHudBase, raceHudBase);
+        setTransformSlotPose(*((s32 *) (((char *) ((temp_a2 * 4) + raceHudBase)) + 0x5B0)), ((temp_a2 * 8) + 0x56E) + raceHudBase, ((temp_a2 * 8) + 0x58E) + raceHudBase, raceHudBase);
         {
           char *hud = raceHudBase;
           u8 index = hud[0x5D7];
           s32 object = *(s32 *)(hud + index * 4 + 0x5B0);
-          char *entry = (char *)&D_80202898 + object * 0x54;
+          char *entry = (char *)&transformSlots + object * 0x54;
           sp70[0] = 0xCCC;
           sp70[1] = 0xCCC;
           sp70[2] = 0xCCC;
           func_8004B210((s32 *)entry, sp70);
         }
-        emitObjectDisplayList(((*((s32 *) (((char *) (((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 4) + raceHudBase)) + 0x5B0))) * 0x54) + ((char *) (&D_80202898)));
+        emitObjectDisplayList(((*((s32 *) (((char *) (((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 4) + raceHudBase)) + 0x5B0))) * 0x54) + ((char *) (&transformSlots)));
       }
       temp_v1_10 = *((s32 **) inline_fn(0));
       *((s32 **) inline_fn(0)) = (void *) (temp_v1_10 + 8);

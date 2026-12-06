@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 buildRotationMatrix();
-extern char D_80202898[];
+extern char transformSlots[];
 
-void func_80046020(s32 arg0, void *arg1, void *arg2) {
+void setTransformSlotPose(s32 arg0, void *arg1, void *arg2) {
     void *temp_s0;
 
-    temp_s0 = (arg0 * 0x54) + D_80202898;
+    temp_s0 = (arg0 * 0x54) + transformSlots;
     M2C_FIELD(temp_s0, u16 *, 0x20) = (u16) M2C_FIELD(arg2, u16 *, 0);
     M2C_FIELD(temp_s0, u16 *, 0x22) = (u16) M2C_FIELD(arg2, u16 *, 2);
     M2C_FIELD(temp_s0, u16 *, 0x24) = (u16) M2C_FIELD(arg2, u16 *, 4);

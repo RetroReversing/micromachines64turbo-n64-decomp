@@ -18,7 +18,7 @@ M2C_UNK func_80044A90();                            /* extern */
 s32 func_80044D48(M2C_UNK, s16 *, s16 *, M2C_UNK, s32, s32); /* extern */
 M2C_UNK initResourceSlotTable();                            /* extern */
 M2C_UNK func_8006D630();                            /* extern */
-M2C_UNK func_800DC86C();                            /* extern */
+M2C_UNK resetDrawLists();                            /* extern */
 M2C_UNK initPlayerSlotEntries(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK setPlayerSlotData(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK D_2049DC0;
@@ -118,7 +118,7 @@ block_11:
     D_8011EB74 = 0xF0;
     initResourceSlotTable();
     func_8006D630();
-    func_800DC86C();
+    resetDrawLists();
     initPlayerSlotEntries(&D_8011EBA0, &D_20557B0, &D_E0B6178, 2);
     setPlayerSlotData(&D_8011EBA0, &D_E0B6178, 0);
     func_80044A90();

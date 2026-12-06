@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80046020(s32, u16 *, u16 *);           /* extern */
+s32 setTransformSlotPose(s32, u16 *, u16 *);           /* extern */
 s32 func_800460A8(s32, u16 *);                  /* extern */
 
 void func_80069AA4(void *arg0) {
@@ -29,7 +29,7 @@ void func_80069AA4(void *arg0) {
     sp10[0] = (*(volatile u16 *)((s8 *)arg0 + 0x12));
     sp10[1] = (*(volatile u16 *)((s8 *)arg0 + 0x16));
     sp10[2] = (*(u16 *)((s8 *)arg0 + 0x1A));
-    func_80046020(temp_s2, sp10, sp18);
+    setTransformSlotPose(temp_s2, sp10, sp18);
     sp18[0] = (*(volatile u16 *)((s8 *)arg0 + 0x50));
     sp18[1] = (*(volatile u16 *)((s8 *)arg0 + 0x52));
     sp18[2] = 0;

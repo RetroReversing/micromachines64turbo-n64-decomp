@@ -5,10 +5,10 @@ extern u8 gfxCursor[];
 #define DL (*(u32 **)gfxCursor)
 extern u8 *gameState, *raceHudBase;
 extern u8 altSoundMode, D_8009328E;
-extern u8 D_80108210[], D_8010838C[], D_80202898[];
+extern u8 D_80108210[], D_8010838C[], transformSlots[];
 extern f32 D_800CE3D8, D_800CE3DC, D_800CE3E0;
 extern s32 D_801081E4, D_80125FF0;
-s32 buildTransformMatrix(), emitObjectDisplayList(), func_80046020(), setHudElementPos(), drawHudText(), getRacerName(), func_800E909C(), getHudString(), func_800EABB0(), drawFillRect(), updateBlinkPhase(), osVirtualToPhysical();
+s32 buildTransformMatrix(), emitObjectDisplayList(), setTransformSlotPose(), setHudElementPos(), drawHudText(), getRacerName(), func_800E909C(), getHudString(), func_800EABB0(), drawFillRect(), updateBlinkPhase(), osVirtualToPhysical();
 void func_80227A24_code_80222D60(s16, s16, s16, f32, f32, f32, u32, s32);
 #define CMD(w0,w1) { u32 *p = DL; DL = p+2; p[0] = (w0); p[1] = (u32)(w1); }
 #define HUDVAL(base,type,off) (*(type *)((base)+(off)))
@@ -57,8 +57,8 @@ void drawRaceRankPanel(s32 arg0, s16 arg1) {
         CMD(0x03880010,D_80108210-8);
         i = 0;
         do {
-            func_80046020(({ u8 *base = raceHudBase; base += i << 3; *(s32 *)(base+0x510); }), &pos[i], &rot[i]);
-            emitObjectDisplayList(D_80202898 + *(s32 *)((u32)raceHudBase - (0u - ((u32)i << 3)) + 0x510)*84);
+            setTransformSlotPose(({ u8 *base = raceHudBase; base += i << 3; *(s32 *)(base+0x510); }), &pos[i], &rot[i]);
+            emitObjectDisplayList(transformSlots + *(s32 *)((u32)raceHudBase - (0u - ((u32)i << 3)) + 0x510)*84);
         } while (++i < 2);
         CMD(0xE7000000,0);
         CMD(0xB6000000,0x20000);

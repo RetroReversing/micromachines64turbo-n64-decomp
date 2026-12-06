@@ -2,7 +2,7 @@ s32 func_80044C74();
 s32 queueObjectForSort();
 extern u8 D_800AD1D6;
 extern s32 activeSlotHead;
-extern char D_80202898[];
+extern char transformSlots[];
 extern char D_802028D0[];
 extern char D_802028D2[];
 extern char D_802028DC[];
@@ -22,7 +22,7 @@ void func_80045924(void) {
                 *(u16 *)(D_802028D2 + offset) != 0) {
                 ptr = *(void **)(D_802028DC + offset);
                 if (ptr == NULL || *((u8 *)ptr + 0xAE) != 0 || D_800AD1D6 == 0) {
-                    queueObjectForSort(D_80202898 + ((((i * 4) + i) * 4 + i) * 4));
+                    queueObjectForSort(transformSlots + ((((i * 4) + i) * 4 + i) * 4));
                 }
             }
             nextOffset = (((i * 4) + i) * 4 + i) * 4;

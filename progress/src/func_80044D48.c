@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 buildRotationMatrix();
 extern s32 D_800B2FDC;
 extern s32 activeSlotHead;
-extern char D_80202898[];
+extern char transformSlots[];
 extern char D_802028E0[];
 
 s32 func_80044D48(s32 arg0, void *arg1, void *arg2, s16 arg3, u16 arg4, u8 arg5) {
@@ -31,7 +31,7 @@ s32 func_80044D48(s32 arg0, void *arg1, void *arg2, s16 arg3, u16 arg4, u8 arg5)
     D_800B2FDC = *(s32 *)(D_802028E0 + temp_s0);
     *(s32 *)(D_802028E0 + temp_s0) = activeSlotHead;
     activeSlotHead = temp_s1;
-    temp_s0_2 = temp_s0 + D_80202898;
+    temp_s0_2 = temp_s0 + transformSlots;
     M2C_FIELD(temp_s0_2, s32 *, 0x4C) = -1;
     M2C_FIELD(temp_s0_2, u16 *, 0x20) = (u16) M2C_FIELD(arg2, u16 *, 0);
     M2C_FIELD(temp_s0_2, u16 *, 0x22) = (u16) M2C_FIELD(arg2, u16 *, 2);

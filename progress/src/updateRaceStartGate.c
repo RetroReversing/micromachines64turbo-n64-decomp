@@ -3,7 +3,7 @@ extern u8 racePhysicsActive;
 extern s32 racerSlotCount;
 extern s8 D_80108740;
 extern u8 gRaceResetPending;
-extern char D_80202898[];
+extern char transformSlots[];
 extern char raceObjects[];
 extern char D_802082D6[];
 
@@ -64,7 +64,7 @@ extern char D_802082D6[];
   }
   if (racePhysicsActive != 0)
   {
-    trackRec = *(const s32 *) ((s8 *) racerState + 0x30) * 0x54 + D_80202898;
+    trackRec = *(const s32 *) ((s8 *) racerState + 0x30) * 0x54 + transformSlots;
     *(u16 *) ((s8 *) trackRec + 0x2A) += 3;
     *(s16 *) ((s8 *) racerInput + 0x10) = 0;
     *(s16 *) ((s8 *) racerInput + 0x12) = 3;

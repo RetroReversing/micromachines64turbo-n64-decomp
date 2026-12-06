@@ -1,7 +1,7 @@
 extern int renderState;
 s32 buildTransformMatrix();
 s32 emitObjectDisplayList();
-s32 func_80046020();
+s32 setTransformSlotPose();
 s32 isMenuAnimRunning();
 s16 getHudSlotValue();
 s32 startMenuAnim();
@@ -24,7 +24,7 @@ extern f32 D_800CE438;
 extern char D_80108210[];
 extern void *raceHudBase;
 extern f32 D_80125FE4;
-extern char D_80202898[];
+extern char transformSlots[];
 void func_800F9708_code_800F784C(void)
 {
   volatile s32 sp20[3];
@@ -183,8 +183,8 @@ void func_800F9708_code_800F784C(void)
     *((s32 **) (((s8 *) gfxCursor) + 0)) = (void *) (temp_v1_10 + 8);
     *((s32 *) (((s8 *) temp_v1_10) + 0)) = 0x03880010;
     *((s32 *) (((s8 *) temp_v1_10) + 4)) = (void *) (D_80108210 - 8);
-    func_80046020(*((s32 *) (base + 0xD4)), sp30, base + 0xBC);
-    emitObjectDisplayList(((*((s32 *) (((s8 *) raceHudBase) + 0xD4))) * 0x54) + D_80202898);
+    setTransformSlotPose(*((s32 *) (base + 0xD4)), sp30, base + 0xBC);
+    emitObjectDisplayList(((*((s32 *) (((s8 *) raceHudBase) + 0xD4))) * 0x54) + transformSlots);
     temp_v0 = *((s32 **) (((s8 *) gfxCursor) + 0));
     *((s32 **) (((s8 *) gfxCursor) + 0)) = (void *) (temp_v0 + 8);
     *((s32 *) (((s8 *) temp_v0) + 0)) = 0xE7000000;

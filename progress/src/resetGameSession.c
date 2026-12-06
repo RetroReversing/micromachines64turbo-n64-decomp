@@ -55,7 +55,7 @@ M2C_UNK func_800D1A14(s32);                         /* extern */
 M2C_UNK setSessionTimers(s32);                         /* extern */
 M2C_UNK startRaceHudPageSound(s32);                         /* extern */
 M2C_UNK func_800D4CD0();                            /* extern */
-M2C_UNK func_800DC86C();                            /* extern */
+M2C_UNK resetDrawLists();                            /* extern */
 M2C_UNK func_800E3B00(M2C_UNK *);                   /* extern */
 M2C_UNK func_800E4C68();                            /* extern */
 M2C_UNK func_800E61C0();                            /* extern */
@@ -142,7 +142,7 @@ void resetGameSession(void) {
     func_800E3B00(&D_80125280);
     func_8005E910();
     func_8006D630();
-    func_800DC86C();
+    resetDrawLists();
     D_80093285 = 0;
     D_80093286 = 0;
     D_80093287 = 0;

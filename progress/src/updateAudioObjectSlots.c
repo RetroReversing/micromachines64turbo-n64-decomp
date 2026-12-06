@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 func_80044A68();
 s32 releaseSlot();
 s16 func_80044D48();
-s32 func_80046020();
+s32 setTransformSlotPose();
 s32 func_8004B0A0();
 s32 func_8006EA90();
 s32 func_8006F098();
@@ -25,7 +25,7 @@ extern char secondarySlotIds[];
 extern s32 D_80094190;
 extern char D_800941A8[];
 extern s32 D_800B28AC;
-extern char D_80202898[];
+extern char transformSlots[];
 extern char D_802028D3[];
 extern char D_802028DC[];
 
@@ -79,8 +79,8 @@ extern char D_802028DC[];
         
         slotOffset = (slotScaled + activeSlot) * 4;
         *(s32 *)(D_802028DC + slotOffset) = M2C_FIELD(audioObj, s32 *, 0x138);
-        func_80046020(activeSlot, param, audioObj + 0xCA);
-        slotEntry = slotOffset + D_80202898;
+        setTransformSlotPose(activeSlot, param, audioObj + 0xCA);
+        slotEntry = slotOffset + transformSlots;
         func_8004B0A0(slotEntry, audioObj + 0x5C, slotEntry);
     } else {
         func_80044A68(M2C_FIELD(audioObj, s16 *, 0x94), 0);

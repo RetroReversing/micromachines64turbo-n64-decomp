@@ -16,7 +16,7 @@ M2C_UNK updateSpeedGauge();                            /* extern */
 M2C_UNK func_8006FB74();                            /* extern */
 M2C_UNK func_80070350();                            /* extern */
 M2C_UNK func_800709A0();                            /* extern */
-M2C_UNK func_80070B10();                            /* extern */
+M2C_UNK updateObjectTransform();                            /* extern */
 
 void func_8006EA90(void *arg0) {
     u16 temp_v0;
@@ -36,7 +36,7 @@ void func_8006EA90(void *arg0) {
         func_800709A0();
         return;
     case 7:
-        func_80070B10();
+        updateObjectTransform();
         /* fallthrough */
     case 12:
     default:

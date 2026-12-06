@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 typedef struct { u16 f[4]; } Copy8;
 
-void func_80046020(s32, void *, void *);
+void setTransformSlotPose(s32, void *, void *);
 void func_8004C9D8(s8, s8, s8, s8, u8, u8, u8);
 void func_8004CA54(u8, u8, u8, u8);
 void func_8006E9BC(void *, void *);
@@ -63,7 +63,7 @@ extern M2C_UNK D_801005E8;
 extern M2C_UNK D_80107EC0;
 extern M2C_UNK D_80108160;
 extern s32 raceHudBase;
-extern M2C_UNK D_80202898;
+extern M2C_UNK transformSlots;
 
 u8 func_800F0810(u32 arg0, s32 arg1) {
     s32 sp28[4];
@@ -240,8 +240,8 @@ u8 func_800F0810(u32 arg0, s32 arg1) {
             M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1_10 + 8);
             M2C_FIELD(temp_v1_10, s32 *, 0) = 0x03880010;
             M2C_FIELD(temp_v1_10, M2C_UNK **, 4) = (void *) ((u8 *)&D_80107EC0 - 8);
-            func_80046020(M2C_FIELD(arg0, s32 *, 0x6C), &sp38, (u8 *)M2C_FIELD(arg0, M2C_UNK **, 0x74) + 0x14);
-            emitObjectDisplayList((M2C_FIELD(arg0, s32 *, 0x6C) * 0x54) + (u8 *)&D_80202898);
+            setTransformSlotPose(M2C_FIELD(arg0, s32 *, 0x6C), &sp38, (u8 *)M2C_FIELD(arg0, M2C_UNK **, 0x74) + 0x14);
+            emitObjectDisplayList((M2C_FIELD(arg0, s32 *, 0x6C) * 0x54) + (u8 *)&transformSlots);
             temp_v0_2 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
             M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v0_2 + 8);
             M2C_FIELD(temp_v0_2, s32 *, 0) = 0xBD000000;
