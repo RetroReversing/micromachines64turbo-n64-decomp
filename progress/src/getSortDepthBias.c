@@ -16,73 +16,73 @@ extern s32 raceHudPage;
 extern s32 D_801DD93C;
 extern s16 D_801DE204;
 
-int func_800E325C(void *arg0, s32 arg1) {
-    s32 var_v0;
-    s32 var_v0_2;
-    s32 var_v0_3;
-    s32 var_v0_4;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    void *temp_a0;
-    int temp;
+/* Returns the sort depth bias for a HUD object, chosen by the current race HUD page and the object's type. */ int getSortDepthBias(void *object, s32 defaultBias) {
+    s32 bias;
+    s32 bias2;
+    s32 bias3;
+    s32 bias4;
+    s32 objType;
+    s32 objType2;
+    void *linkedPtr;
+    int isSpecialType;
 
     switch (raceHudPage - 2) {
     case 0:
-        var_v0 = 0;
-        if ((*(s32 *)((s8 *)arg0 + 0x30)) != 0x18) {
-            temp_a0 = (*(s32 **)((s8 *)arg0 + 0x44));
-            do { if (temp_a0 == &D_801DD93C) {
+        bias = 0;
+        if ((*(s32 *)((s8 *)object + 0x30)) != 0x18) {
+            linkedPtr = (*(s32 **)((s8 *)object + 0x44));
+            do { if (linkedPtr == &D_801DD93C) {
   s16 *temp2;
-                temp2 = (s16 *)((s8 *)temp_a0 + 4);
+                temp2 = (s16 *)((s8 *)linkedPtr + 4);
                 return (*temp2) - 0xA;
             } } while (0);
         default:
 
-            var_v0 = arg1;
+            bias = defaultBias;
             /* Duplicate return node #16. Try simplifying control flow for better match */
-            return var_v0;
+            return bias;
         }
-        return var_v0;
+        return bias;
     case 11:
-        var_v0_2 = arg1;
-        if ((u32) ((*(s32 *)((s8 *)arg0 + 0x30)) - 0x18) < 3U) {
+        bias2 = defaultBias;
+        if ((u32) ((*(s32 *)((s8 *)object + 0x30)) - 0x18) < 3U) {
             return D_801DE204;
         }
         /* Duplicate return node #16. Try simplifying control flow for better match */
-        return var_v0_2;
+        return bias2;
     case 12:
-        temp_v0 = (*(s32 *)((s8 *)arg0 + 0x30));
-        temp = (temp_v0 == 0x29) | (temp_v0 == 0x31);
-        if (temp != 0) {
-            { unsigned long long phantom_wide = arg1; }
+        objType = (*(s32 *)((s8 *)object + 0x30));
+        isSpecialType = (objType == 0x29) | (objType == 0x31);
+        if (isSpecialType != 0) {
+            { unsigned long long phantom_wide = defaultBias; }
             return -0x108;
         }
         {
 
-return (arg1);
+return (defaultBias);
 }
     case 29:
     case 30:
     case 31:
     case 33:
-        temp_v0 = (*(s32 *)((s8 *)arg0 + 0x30));
-        var_v0_3 = arg1;
-        if (((temp_v0 == 0x1D) | (temp_v0 == 0x28)) != 0) {
-            return (*(s16 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x44)) + 4));
+        objType = (*(s32 *)((s8 *)object + 0x30));
+        bias3 = defaultBias;
+        if (((objType == 0x1D) | (objType == 0x28)) != 0) {
+            return (*(s16 *)((s8 *)(*(s32 **)((s8 *)object + 0x44)) + 4));
         }
         /* Duplicate return node #16. Try simplifying control flow for better match */
-        return var_v0_3;
+        return bias3;
     case 60:
-        if (((*(s32 *)((s8 *)arg0 + 0x30))) == 2) {
+        if (((*(s32 *)((s8 *)object + 0x30))) == 2) {
             return 0;
         }
-            var_v0_4 = arg1;
-            if (((*(s32 *)((s8 *)arg0 + 0x30))) == 5) {
-                { long long phantom_wide2 = arg1; }
+            bias4 = defaultBias;
+            if (((*(s32 *)((s8 *)object + 0x30))) == 5) {
+                { long long phantom_wide2 = defaultBias; }
                 return 0x64;
             }
             /* Duplicate return node #16. Try simplifying control flow for better match */
-            return var_v0_4;
+            return bias4;
     case 1:
     case 2:
     case 3:
@@ -138,5 +138,5 @@ return (arg1);
     case 59:
         break;
     }
-    return arg1;
+    return defaultBias;
 }

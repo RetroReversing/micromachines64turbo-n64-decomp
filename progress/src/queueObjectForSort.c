@@ -1,6 +1,6 @@
 s32 findSortDepthMidpoint(void *, s32);
 s32 func_800E346C(void *, s32);
-s32 func_800E325C(void *, s16);
+s32 getSortDepthBias(void *, s16);
 f32 func_800E3368(void *);
 f32 limitRaceHudValue(void *, f32);
 extern u32 gNodeTableCount;
@@ -38,7 +38,7 @@ void queueObjectForSort(void *object)
   }
   else
   {
-    depth = findSortDepthMidpoint((void *) sortKey, func_800E325C(object, *((s16 *) (((char *) object) + 0x2C))));
+    depth = findSortDepthMidpoint((void *) sortKey, getSortDepthBias(object, *((s16 *) (((char *) object) + 0x2C))));
     *((f32 *) (((s8 *) (&sortQueueDepths)) + (sortQueueCount * 8))) = ((f32) depth) + func_800E3368(object);
   }
   *((s8 *) (((s8 *) (&sortQueueKinds)) + (sortQueueCount * 8))) = D_801005D3;
