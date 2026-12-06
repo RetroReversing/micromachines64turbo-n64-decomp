@@ -5832,7 +5832,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:a4ef9f8d4aa4b2f718d037f8a04d7ba8b99c9e0d5b6b150c7e2805d492a0e6d6"
  },
  {
-  "function": "func_8023C160_code_8022EED0",
+  "function": "isRacerListUniform",
   "text": "Saved best (rev 979395e2ec5aa040620f) scores 670 with 43 instructions, same count as target. Remaining diffs are mostly register allocation plus three extra lbu reloads of the byte at +0x75 and a sign-extension of var_a2 at the return. Tried: clean for-loop rewrite (3830), cached byte in u8 local (2345), cached byte in s32 local (1300), widening var_a2 to s32 (1425) \u2014 all worse than 670. Target loads D_80096A0C into $v0 then copies to $a0, computes `addu $v0,$a0,$a1` before the loop, hoists four constants ($t2=6,$t1=5,$t0=10,$a3=17), and loads the byte once into $a0. The repeated reloads in saved best are what keep all four constants hoisted; caching the byte collapses the c==5 test into xori/sltu. Keep the u8 __repair_frame[8] (forces the -8 stack frame) and the goto block structure.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795903015.711648,
@@ -9621,7 +9621,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
  },
  {
-  "function": "func_8023C160_code_8022EED0",
+  "function": "isRacerListUniform",
   "text": "Compiled a clean rewrite of the loop (no degenerate do-while/goto): 1505, worse than saved best 670. Target keeps the frame (addiu $sp,-8), loads D_80096A0C into $v0 and reuses it, and branches on the byte at +0x75 with separate lbu reloads. Next step: restore saved best 670 (rev 979395e2) and try the 330 KMC -O2 -g profile via try_compiler; do not start from this rewrite.",
   "by": "claude-haiku-6",
   "created_at": 1795917867.070754,
@@ -10347,7 +10347,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
  },
  {
-  "function": "func_8023C160_code_8022EED0",
+  "function": "isRacerListUniform",
   "text": "Not matched. Under the function's own profile best stays 670. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g the kept `char var_a2` source scores 330 (92.3%). Remaining diffs there: target's return uses `addu $v0,$a0,$a1` for the record pointer and `sltiu $v0,$a2,1` from a plain s32 (mine has a stray `sll $v0,$a2,0x18` from the char counter). Clean rewrites (single loop with if/else on byte value, 3575 under default profile) and an s32 var_a2 -O2 version (3085) were worse. The target has an 8-byte frame (`addiu $sp,-8`) that none of my variants reproduce.\nNext step: start from the -O2 330 source, change only the counter type and the `u8 __repair_frame[8]` frame, keep the loop structure; the target keeps the record pointer in $a0 across the block, not reloaded from $v0.",
   "by": "claude-haiku-8",
   "created_at": 1795918862.959466,
@@ -10884,7 +10884,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:59f4cafd787ee9912288828d3909321725697900d1aff225555a57f3b0064fba"
  },
  {
-  "function": "func_8023C160_code_8022EED0",
+  "function": "isRacerListUniform",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed as a queued neighbour and released without an attempt this session. No findings yet; start from get_function(section=\"brief\").",
   "by": "claude-haiku-2",
   "created_at": 1795919568.865545,
@@ -13306,7 +13306,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8790ba5f379b587effeb4d86c6d2ff99a8246032f154a95e4cec42a465c9af67"
  },
  {
-  "function": "func_8023C160_code_8022EED0",
+  "function": "isRacerListUniform",
   "text": "Built at -O2, not -O1: same C scores 670 at -O1 (saved best rev 979395e2ec5aa040620f) and 330 at -O2 under GCC 2.7.2 SN/KMC. Target has 8-byte frame (u8 __repair_frame[8]), hoisted constants in $t2/$t1/$t0/$a3 and beql/bnel branches. Keep dummy loop_goto_1/nested do-while locals from saved source (removing them costs 165+); keep char/u8 var_a2 (s32 changes ==5 to xori/sltu). Remaining -O2 diffs: target `lui/lw v0` + `move a0,v0` + `addu v0,a0,a1` and no extra `andi v0,a2,0xff`. Need exact -O2 match before suggest() can apply profile.\n-O2 source variants: s32 var_a2, u8 pointers, base local, clean for-loop; 12 compiler/flag trials\n-O2 saves m2c source at 330 vs 670 at -O1; remaining diffs only base pointer $a0-vs-$v0, ptr addu register, extra andi",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795924915.156922,
@@ -13440,7 +13440,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
  },
  {
-  "function": "func_8023C160_code_8022EED0",
+  "function": "isRacerListUniform",
   "text": "Best diagnostic under the profile that matches the target (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g) is score 220, from this source (not saved as candidate because compile_and_diff judges under the function's own -O1 profile):\n\n```c\nextern void *D_80096A0C;\ns32 func_8023C160_code_8022EED0(void) {\n  u8 __repair_frame[8]; void *p80096A0C; s32 var_a1; char var_a2; s32 var_v1;\n  u8 temp_a0; void *var_v0; s32 temp; s32 temp2;\n  var_v1 = 0; var_a1 = 0;\n  loop_goto_1: { do { do { var_a2 = 0; } while (0); } while (0); }\n  if (0) { goto loop_goto_1; }\n  temp2 = (s32) (*((u8 *) (((s8 *) D_80096A0C) + 0x6E)));\n  if (temp2 > 0) {\n    p80096A0C = D_80096A0C;\n    do {\n      temp = (s32) (*((u8 *) (((s8 *) p80096A0C) + var_a1 + 0x75)));\n      if (temp != 6) {\n        if (temp < 7) { if (temp != 5) var_a2 += 1; goto block_12; }\n        if (temp != 0xA) {\n          if (temp != 0x11) { var_a2 += 1; goto block_12; }\n          var_a1 += 1;\n        } else goto block_11;\n      } else { block_11: var_v1 += 1; block_12: var_a1 += 1; }\n      p80096A0C = D_80096A0C;\n    } while (var_a1 < ((s32) (*((u8 *) (((s8 *) D_80096A0C) + 0x6E)))));\n  }\n  return (var_v1 == 0) | (var_a2 == 0);\n}\n```\nThis fixed the missing pre-loop `addu $v0,$a0,$a1` that the saved 330 source lacked. Remaining at 220: target has `lui/lw $v0` + `move $a0,$v0` + `lbu $v0,0x6e($v0)`; ours has `lui/lw $a0` and no copy. Also target ends `sltiu $v0,$a2,1`, ours adds `sll $v0,$a2,0x18` (char var_a2 sign extension); changing var_a2 to s32 fixes that but switches the loop's `!=5` from `beql` to `xori/sltu` (score 1070+). Keep `char var_a2` and `s32 temp`. Tried without effect: u8 var_a2 (andi instead of sll, 330); volatile length loads (changes blez\u2192beqz, 420); pointer casts through u32/s32 and named addr local (220, unchanged); u8* pointer type (230, flips addu operand order); direct D+index without p80096A0C (2065, breaks signed comparisons). Next step: force a second pointer pseudo for the initial D load (target keeps D in v0 and copies to a0) without breaking the CSE that gives `beql` comparisons \u2014 try a struct-field access for the length (e.g. `((Rec *)D)->count`) while keeping `p80096A0C` for the byte load, then suggest() the -O2 profile if exact.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795926461.87761,
@@ -13484,7 +13484,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e1f8487e965e529a08f15ce7debaa400861931d8a47cf0cf805641146dac621c"
  },
  {
-  "function": "func_8023C160_code_8022EED0",
+  "function": "isRacerListUniform",
   "text": "Reached score 360/43 insns (from inherited 670). Structure that matches 39/43 target instructions: `for (i=0; i<(s32)*(u8*)((s8*)D_80096A0C+0x6E); i++)` reading the byte ONCE via `*(u8*)((s8*)D_80096A0C+i+0x75)`, then `switch` on {6,0xA}->right++, {5,0x11}->skip, default->wrong++, return `(right==0)|(wrong==0)`. Dummy `u8 __repair_frame[1];` is required to emit the target's unused 8-byte stack frame ([8] gives 0x10). ONLY remaining diff: target `bnel $a0,$a3(0x11),0x78` / delay `addiu $a2,$a2,1` / fallthrough `j 0x7c` / delay `addiu $a1,$a1,1`; ours `beql $a0,$a3,0x7c` / delay `addiu $a1,$a1,1` / fallthrough `j 0x78` / delay `addiu $a2,$a2,1`. Semantically identical; purely GCC switch decision-tree block layout for the highest case value.\nswitch with default first/last, case 0x11 last, separate case labels, full if-else chains (with/without c<7), while loop with explicit i++ in every switch arm, signedness/cast variants, frame-size variants\nAll kept score 360 or worse (if-else chains 2597-3075). The beql/bnel polarity row never changed.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795926714.450092,
@@ -13848,7 +13848,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:35af13f67aab7df977cd5d9257b522c0c2b7afbf62ad79548a4ab1317da7f94b"
  },
  {
-  "function": "func_8023C160_code_8022EED0",
+  "function": "isRacerListUniform",
   "text": "Tried one structural rewrite (if/else chain over c with a cached `u8 *p = D_80096A0C` and the loop bound re-read through the global): score 4830, far worse than the saved switch-based best (360). The target's switch is a jump-free compare chain: case 6 and 0xA share a v1++ path; 5 and 0x11 are plain a1++ paths; the <7 test uses slti. Target keeps the global reloaded at loop end (lui/lw/lbu 0x6E/slt) and computes the byte pointer as `addu $v0,$a0,$a1` at both entry and loop tail. Next step: start from the saved switch best (360) and make the case grouping match the target's branch order (`beq 6` first, then `slti 7`), keeping `var_a1 += 1` as a separate tail statement rather than in each case.",
   "by": "claude-haiku-4",
   "created_at": 1795930375.871312,
@@ -20493,7 +20493,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dcbd2fbcfaf42c418d2d419ee05595809274a346f9186a53e49d0ba938dfb435"
  },
  {
-  "function": "func_8023C160_code_8022EED0",
+  "function": "isRacerListUniform",
   "text": "Switch-based candidate (rev 4b4a6e383922a72537e4) scores 360 (43/43 insns). Remaining diff is one branch shape: target has `bnel $a0,$a3,0x78` followed by `addiu $a2,$a2,1; j +0x7c; addiu $a1,$a1,1`, ours emits `beql` and the increments in the other order. Tried this session: none new beyond the candidate's recheck (score stays 360, flagged as an already-judged source).",
   "by": "claude-haiku-4",
   "created_at": 1795946933.6632938,
@@ -22056,7 +22056,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a626ecb704fca8cd7de7e8dcb323e7f1d503b8fe57faaab64b436317b19c7f5d"
  },
  {
-  "function": "func_8023C160_code_8022EED0",
+  "function": "isRacerListUniform",
   "text": "Best 360 (91.6%) at rev b190b41f76b00126f6e6: the switch body inside a while loop (`var_a1 = 0; while (var_a1 < n) { ...switch...; var_a1++; }`). A for-loop version of the same switch is also 360, but the while form matches the loop shape better. Only 4 rows differ: target `bnel $a0,$a3,0x78` then `addiu $a2`, `j +0x7c`, `addiu $a1`; ours `beql` with `addiu $a1` first. Tried: if/else-if chain (2950, worse, rev b1bfe191e04dd2e19ab3); case 5/0x11 with `var_a1 += 0` (360, no change). Next step: make the default arm's increment fall into the loop tail so the branch sense flips to bnel, e.g. invert the 5/0x11 test or place `var_a2++` after the switch under an if.\nswitch inside while loop, with var_a1++ at the tail\n360 (from 360 saved); remaining diff is bnel/beql and increment order",
   "by": "claude-haiku-7",
   "created_at": 1795950739.067701,
@@ -24111,7 +24111,7 @@
   "score_after": 235
  },
  {
-  "function": "func_8023C160_code_8022EED0",
+  "function": "isRacerListUniform",
   "text": "Profile probe: this saved C scores 330 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (another optimisation level of its compiler), 670 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795827286.584269,
@@ -25450,7 +25450,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a3be2414fc2017e6477c7b05c46a9eb98cfe0593a0fbae1b7adbeea005440a5a"
  },
  {
-  "function": "func_8023C160_code_8022EED0",
+  "function": "isRacerListUniform",
   "text": "Best 360/43 insns (39 rows match) with revision 4b4a6e383922a72537e4 (saved_best; the ed680bec... variant is the same code with default case in a different source position). Only 4 differing rows remain, all one dispatch decision: target `bnel $a0,$a3(0x11),.L1D8` with delay `addiu $a2,$a2,1` then `j .L1DC; addiu $a1,$a1,1`; ours `beql $a0,$a3,.L1DC` with delay `addiu $a1,$a1,1` then `j .Lcont; addiu $a2,$a2,1`. Logically equivalent; purely GCC 2.7.2 switch-dispatch polarity. Tried and judged worse: m2c do-while/if-else chain (3360), for-loop + explicit if-else (2595), switch((u32)temp) (560), s32 loads (910), default-with-if(temp!=0x11) (1760), case reorder (no change). search_flags: all 12 variants 360; compiler_experiments: 0004/0006/970404/281/gcc-2.8.1 all worse (1790-2265). Brief's 220-score gcc-2.7.2-kmc -O2 C uses a different register allocation (char var_a2, do-while) and is not better under the project profile.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795974164.08431,
@@ -27484,7 +27484,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
  },
  {
-  "function": "func_8023C160_code_8022EED0",
+  "function": "isRacerListUniform",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2475 under sn-n64-272-0001 -G0 -mips3 -O2 -mgas -meb -mhard-float (another optimisation level of its compiler), 3360 under its own settings (the saved C: 360); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795989505.9778,
