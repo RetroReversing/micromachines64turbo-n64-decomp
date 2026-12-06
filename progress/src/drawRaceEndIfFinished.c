@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK drawRaceEndFrame();              /* extern */
-extern u8 D_80100ACA;
+extern u8 raceStatus;
 
-void func_800E9378(void) {
-    if (D_80100ACA == 2) {
+/* Draws the race-end screen when the race status byte is 2 (finished). */ void drawRaceEndIfFinished(void) {
+    if (raceStatus == 2) {
         drawRaceEndFrame();
     }
 }

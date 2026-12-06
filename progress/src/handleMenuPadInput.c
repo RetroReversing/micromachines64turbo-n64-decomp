@@ -3,7 +3,7 @@ extern volatile u8 D_8009328D;
 extern s8 levelResetPending;
 extern u8 D_80100AC8;
 extern u8 D_80100AC9;
-extern u8 D_80100ACA;
+extern u8 raceStatus;
 extern volatile u8 D_80100ACB;
 
 s32 func_8002B4BC(void);
@@ -28,10 +28,10 @@ void func_80234884_code_8022EED0(s32 arg0);
         goto loop1;
     }
     if (D_80100ACB != 0) {
-        do { D_80100ACA = D_80100ACB; } while (0);
+        do { raceStatus = D_80100ACB; } while (0);
         do { D_80100ACB = 0; } while (0);
     }
-    switch (D_80100ACA) {
+    switch (raceStatus) {
     case 1:
         *((s8 *)gameState + 0x73) = 1;
         D_80100ACB = 2;
@@ -40,7 +40,7 @@ void func_80234884_code_8022EED0(s32 arg0);
         do { func_80234884_code_8022EED0(s0 & 0xFF); } while (0);
         break;
     }
-    handleFlyCameraCommand(D_80100ACA);
+    handleFlyCameraCommand(raceStatus);
     if (D_80100AC8 == 0) {
         return s1 & 0xFF;
     }
