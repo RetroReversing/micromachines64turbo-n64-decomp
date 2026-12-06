@@ -1,7 +1,7 @@
 s32 func_8005B7DC();
 s32 func_8005CED0();
 s32 func_800DD0DC();
-s32 func_800DD890();
+s32 processPolySlot();
 extern u8 drawListCount;
 extern char D_80117458[];
 extern char drawListEntries[];
@@ -80,7 +80,7 @@ if (drawListCount != 0)
         }
         break;
        case 3:
-        func_800DD890(entryIndex & 0xFF);
+        processPolySlot(entryIndex & 0xFF);
         break;
       }
       processedCount += 1;

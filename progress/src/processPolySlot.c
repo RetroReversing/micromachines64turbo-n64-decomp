@@ -21,7 +21,7 @@ extern char polyVertRows[];
 extern char polySlotStarts[];
 extern char drawListPolyCount[];
 
-void func_800DD890(s32 arg0_in_in) {
+void processPolySlot(s32 arg0_in_in) {
   s32 arg0_in;
   s32 arg0;
     s32 temp_s1;

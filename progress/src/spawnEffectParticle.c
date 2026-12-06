@@ -17,30 +17,30 @@ extern f32 m2c_fbits;
 
 u32 lcgRandomMod(u32); /* matched callee */
 void * allocObjectNode(void); /* matched callee */
-/* Allocates an effect particle, copies the source position into it, gives it random motion and a lifetime, and returns it (or NULL when no node is free). */ void *spawnEffectParticle(void *srcPos, void *arg1, s16 tag, s8 kind) {
-    void *particle;
-    void *result;
+void *spawnEffectParticle(void *arg0, void *arg1, s16 arg2, s8 arg3) {
+    void *temp_v0;
+    void *var_v0;
 
-    particle = allocObjectNode();
-    result = NULL;
-    if (particle != NULL) {
-        M2C_FIELD(particle, s32 *, 0) = (s32) M2C_FIELD(srcPos, s32 *, 0);
-        M2C_FIELD(particle, s32 *, 4) = (s32) M2C_FIELD(srcPos, s32 *, 4);
-        M2C_FIELD(particle, s32 *, 8) = (s32) M2C_FIELD(srcPos, s32 *, 8);
-        M2C_FIELD(particle, s32 *, 0x10) = (s32) ((s32) M2C_FIELD(particle, s32 *, 0) >> 8);
-        M2C_FIELD(particle, s32 *, 0x14) = (s32) ((s32) M2C_FIELD(particle, s32 *, 4) >> 8);
-        M2C_FIELD(particle, s32 *, 0x18) = (s32) ((s32) M2C_FIELD(particle, s32 *, 8) >> 8);
-        M2C_FIELD(particle, s16 *, 0x54) = tag;
-        M2C_FIELD(particle, s16 *, 0x50) = lcgRandomMod(0x1000U);
-        M2C_FIELD(particle, s16 *, 0x4E) = lcgRandomMod(0x400U);
-        M2C_FIELD(particle, s16 *, 0x4C) = lcgRandomMod(0x400U);
-        M2C_FIELD(particle, s16 *, 0x30) = (s16) ((lcgRandomMod(0x7FFFU) >> 9) - 0x20);
-        M2C_FIELD(particle, s16 *, 0x32) = (s16) ((lcgRandomMod(0x7FFFU) >> 2) - 0x1000);
-        M2C_FIELD(particle, s16 *, 0x34) = (s16) ((u32) -lcgRandomMod(0x7FFFU) >> 3);
-        M2C_FIELD(particle, s16 *, 0x46) = 0xA;
-        M2C_FIELD(particle, s8 *, 0x58) = kind;
-        M2C_FIELD(particle, s16 *, 0x56) = (s16) ((lcgRandomMod(0x7FFFU) >> 0xB) + 0x1388);
-        result = particle;
+    temp_v0 = allocObjectNode();
+    var_v0 = NULL;
+    if (temp_v0 != NULL) {
+        M2C_FIELD(temp_v0, s32 *, 0) = (s32) M2C_FIELD(arg0, s32 *, 0);
+        M2C_FIELD(temp_v0, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 4);
+        M2C_FIELD(temp_v0, s32 *, 8) = (s32) M2C_FIELD(arg0, s32 *, 8);
+        M2C_FIELD(temp_v0, s32 *, 0x10) = (s32) ((s32) M2C_FIELD(temp_v0, s32 *, 0) >> 8);
+        M2C_FIELD(temp_v0, s32 *, 0x14) = (s32) ((s32) M2C_FIELD(temp_v0, s32 *, 4) >> 8);
+        M2C_FIELD(temp_v0, s32 *, 0x18) = (s32) ((s32) M2C_FIELD(temp_v0, s32 *, 8) >> 8);
+        M2C_FIELD(temp_v0, s16 *, 0x54) = arg2;
+        M2C_FIELD(temp_v0, s16 *, 0x50) = lcgRandomMod(0x1000U);
+        M2C_FIELD(temp_v0, s16 *, 0x4E) = lcgRandomMod(0x400U);
+        M2C_FIELD(temp_v0, s16 *, 0x4C) = lcgRandomMod(0x400U);
+        M2C_FIELD(temp_v0, s16 *, 0x30) = (s16) ((lcgRandomMod(0x7FFFU) >> 9) - 0x20);
+        M2C_FIELD(temp_v0, s16 *, 0x32) = (s16) ((lcgRandomMod(0x7FFFU) >> 2) - 0x1000);
+        M2C_FIELD(temp_v0, s16 *, 0x34) = (s16) ((u32) -lcgRandomMod(0x7FFFU) >> 3);
+        M2C_FIELD(temp_v0, s16 *, 0x46) = 0xA;
+        M2C_FIELD(temp_v0, s8 *, 0x58) = arg3;
+        M2C_FIELD(temp_v0, s16 *, 0x56) = (s16) ((lcgRandomMod(0x7FFFU) >> 0xB) + 0x1388);
+        var_v0 = temp_v0;
     }
-    return result;
+    return var_v0;
 }

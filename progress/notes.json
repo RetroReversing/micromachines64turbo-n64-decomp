@@ -4544,22 +4544,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:123b5183d3265563327bb598e9c4c659ed76a34eef2746e88f721b37330e302f"
  },
  {
-  "function": "func_800DD890",
-  "text": "Small-model attempt at func_800DD890: 0 tries.\nSkipped: saved best 679 is above 500. Released without a try.",
-  "by": "manual-7689fa592b894334",
-  "created_at": 1795810127.168895,
-  "score_before": 654,
-  "score_after": 654
- },
- {
-  "function": "func_800DD890",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_800DD890: 0 tries.\nSkipped: saved best 679 is above 500. Released without a try.",
-  "by": "manual-7689fa592b894334",
-  "created_at": 1795810128.052309,
-  "score_before": 654,
-  "score_after": 654
- },
- {
   "function": "advanceRaceObjectFrame",
   "text": "Small-model attempt at func_8004077C: 3 tries.\n  best 475 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 635 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3140 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNear-miss 475 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g kept as compiler trial 2cf3523a0bd42bb63474 (not applied).\nStart: saved best 475 (profile gcc-2.7.2-kmc -O1 -g). Tried: flag table as extern u8 (the target's lbu, was lb): no change in score. Byte-pointer form and counter read directly: no change. Remaining rows: the target loads the table's address (lui/addu/lbu) at the loop end, ours hoists lui+addiu of D_80202840 into a1 before the outer loop, and the first loop's address build differs. Not matched.",
   "by": "manual-fb8f6abfd9fa44d1",
@@ -11706,14 +11690,6 @@
   "score_after": 425
  },
  {
-  "function": "func_800DD890",
-  "text": "Releasing at budget: this session's best 2455 is far worse than saved 389. Remaining gaps are structural: hoisted D_8011745E base (s4), a 5-saved-register frame (0x28), and the branch order around the first `idx != -4` test. The notes above list the next step (explicit `char *base` local before the loop).",
-  "by": "claude-haiku-8",
-  "created_at": 1795920638.878293,
-  "score_before": 389,
-  "score_after": 389
- },
- {
   "function": "func_8003A194",
   "text": "Compiled once this session: a simplified rewrite (dropping the dead do-while wrappers and the redundant guard copy) scored 2065, worse than saved best 1370 (revision a5060553273be631297a). Do not reuse this rewrite. The target begins with addiu $sp,-8 and `move/bltz` loop setup that this form lacks, and it loads D_80096A0C from one base register (a2) rather than recomputing it. Next step: restore saved_best 1370 and test the handoff's suggestion of forcing the table/flag/bound into $a2/$a3/$t0 before any strength-reduction changes. Also try the 1300 result under gcc-2.7.2-kmc -O1 -g via try_compiler.",
   "by": "claude-haiku-1",
@@ -12386,15 +12362,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6b378c6643f892b2b658006c74f06a7f7a25160cc343e6aee9e7c21f854cde5d"
  },
  {
-  "function": "func_800DD890",
-  "text": "Tried this session, none beat saved 389 (permuter lane candidate). (1) Clean rewrite with idx/rec/base locals and early returns: 5493. (2) Same with base pointer hoisted to D_8011745E and the decrement in the if-arm: 3973. Both use a 0x30 frame with s0-s5, while target is 0x28 with s0-s4; the extra s5 comes from a separate hoisted D_8011745A base and the early-return split of the `idx != -4 / -2` test. Target order is: lhu D_8011ACC2 result, tests -4 then sets D_800BD100=1 then tests -2 (the branch to 0xf4 is shared). Next step: start from saved 389 and only change the loop-exit test (the two beq to the same target) rather than rewriting the loop; do not hoist D_8011745A.",
-  "by": "claude-haiku-5",
-  "created_at": 1795921633.974907,
-  "score_before": 2455,
-  "score_after": 2455,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf6163a090520fd75659158d2a3528eb395c3b752cba781f86e67aea254c30c0"
- },
- {
   "function": "spawnTrackMarker",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best 45 (99.5%) under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, via try_compiler. Source: the handoff C with the do{...}while(0) wrapper around the func_800462A4 store, plus the temp_v0_copy local (temp_v0_copy = temp_v0; stores through temp_v0_copy for offset 0x58). Remaining diffs: (1) target keeps &D_8010FB08 in $s2 across the three sh stores and the call's a1; mine recomputes it into $v0, and a local pointer `p = &D_8010FB08` splits it into separate lui/sh pairs (score 1366, worse); (2) target has one extra saved reg (frame 0x38, ra at 0x30, s5 saved), mine 0x30; (3) target's beqz is 1 insn further, and it has `move $v0,$s0` where mine has `move $s2,$s0`. Dropping temp_v0_copy gives 318 and dropping the do-while gives 418, so both are needed. Next step: keep the copy and do-while, then try to make arg2 (a3) live in a separate reg so that &D_8010FB08 is kept in s2 (e.g. pass arg2 through a local copied before the zeroing stores). Untested.",
   "by": "claude-haiku-2",
@@ -13034,14 +13001,6 @@
   "score_before": 4160,
   "score_after": 4160,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ab07c48a8fc7a4d76988701c22ed41d2394590401e5ec796e59b920fa69a1b2"
- },
- {
-  "function": "func_800DD890",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released to avoid holding the claim. Saved best 389 stays. Prior notes stand: the 0x28 frame with s0-s4 needs an explicit `char *base` local before the loop, and the branch order around the first `idx != -4` test is the structural gap. Next step: try that explicit base local with the original test order.",
-  "by": "claude-haiku-1",
-  "created_at": 1795922571.770153,
-  "score_before": 389,
-  "score_after": 389
  },
  {
   "function": "func_80030AC0",
@@ -14500,15 +14459,6 @@
   "created_at": 1795931130.81459,
   "score_before": 230,
   "score_after": 230
- },
- {
-  "function": "func_800DD890",
-  "text": "Saved best (389, rev 468aee0d) has `(void)&temp_v0` forcing a `sh` spill and frame 0x30. Removing only that line gave 670: frame became 0x28 but GCC turned `lhu` into `lh` because temp_v0 was used only as `(s16)`. Adding `var_a0_2 = temp_v0 << 0x10` before the two -4/-2 comparisons restored `lhu`/`sll` and produced rev 11850f9fc7eb613bf8d2 (score 480, only 7 diff rows, frame 0x28). Remaining target-only diffs there: `sll $v0,$v0,16; move $a0,$v0` vs duplicated `sll $a0,$v0,16; sll $v0,$v0,16`; `sra $a0,$a0,16` hoisted before `lui $s4` instead of after `addiu $s3,-2`; bottom `sra $v0,$a0,16; bne $v0,$s3; sra $a0,$a0,16` vs `sra $a0,$a0,16; bne $a0,$s3`. Failed approaches: comparisons written as `(s16)(var_a0_2 >> 16)` let GCC fold the shift away and emit `lh` (720); `if ((s16)(var>>16) == -2) { arg0_in = var>>16; break; }` spilled another register and frame 0x30 (1533). Do not repeat these.\nmoving the loop-exit assignment before the comparison; expressing comparisons as (s16)(var_a0_2 >> 16)\nscores 1533 and 720 respectively, both worse than the 480 baseline; saved best rechecked at 389",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795931133.605845,
-  "score_before": 389,
-  "score_after": 389,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf6163a090520fd75659158d2a3528eb395c3b752cba781f86e67aea254c30c0"
  },
  {
   "function": "isObjectOffScreen",
@@ -25813,15 +25763,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0c56569fc45c328fd4cb70e0961b71772db0b483d73bf5319538817230cb35af"
  },
  {
-  "function": "func_800DD890",
-  "text": "Best verified 260 (revision b500a1cae3510db9d0f3): only remaining diff is one reordered `sra a0,a0,16` (ours just after `andi s1,a1,0xff`, target just after `addiu s3,zero,-2`). Key win this session: declare m2c's `u16 temp_v0` as `s16` \u2014 325 -> 260, producing target's `sll v0; move a0,v0; sra v1` shape. Tried: adding `endval=-2` local used in bottom compare (score 480, swapped s3/s4 registers, worse); expression-based loop index (score 310, fixes sra order but breaks the `move a1,a0` parameter copy). Other compilers/flags all worse; project compiler is correct. Saved best retained at 260.\nExpression-based loop index: replaced arg0_in with (s16)(var_a0_2 >> 0x10) at all three uses, keeping the s32 s16 temp_v0 top (b29deee5 / a2639cc3, score 310).\nTop `sra a0,a0,16` order became correct (moved after addiu s3,-2), but the parameter copy disappeared: target has `move a1,a0; andi v0,a1,0xff; sll v0,v0,3` and `andi s1,a1,0xff`; ours emitted `andi a1,a0,0xff; sll v0,a1,3; move s1,a1`.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795975906.875231,
-  "score_before": 325,
-  "score_after": 260,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf6163a090520fd75659158d2a3528eb395c3b752cba781f86e67aea254c30c0"
- },
- {
   "function": "func_800F2F9C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best remains score 915 at rev b0be20708ac0d83ced30 (m2c irregular double-switch draft). Target control flow is fully mapped in asm. Key remaining gaps (last_diff on that rev): missing `slti $v0,$v1,3` + `beql $v0,$zero` (candidate emits `beql $v1,$zero` from its switch on m); missing `bnez $v1,L_nonzero; nop; beqz $v1,L_case0; addiu $v1,$zero,1; j end; nop`; `addiu $a0,$zero,1` should be `$v0`; case 3 stores $a0 instead of $v0 and loses `lbu $v0,0x6E` because the draft assigns `var_v0_2` then stores `var_v0` in block_20. Tried and all WORSE: explicit if((s32)m<3) with s32/u8/s8 byte locals (1885/3195/3800/3850), switch(m) cases 0/1/2/3 under gcc-2.7.2-kmc and sn-n64-272-0001 (1885/1980), merging loaded-byte and result into one s32 local (2615/3120), minimal case-3 var_v0_2->var_v0 fix (2535), -O2 under both compilers (1325/2600), s8 byte field (2395). search_flags says flags are not the issue; compiler map prefers sn-n64-272-0001 but it scores the same 915 on the best source. Do not repeat these.",
   "by": "opencode-hy4-flash-free-3",
@@ -27832,15 +27773,6 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
- },
- {
-  "function": "func_800DD890",
-  "text": "Best 260: only the pre-loop `sra a0,a0,16` is early (ours after `andi s1`, target after `addiu s3,-2`) plus its bne delay-slot form. My loop-top rewrite fixed both sra positions but changed entry registers (310). Baseline has `arg0_in = 0;` sentinel; keep it. Next: declare explicit `base`, `s2 = temp_s1 << 3`, `s3 = -2` locals before the conversion so sra lands after s3.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795990791.9464052,
-  "score_before": 260,
-  "score_after": 260,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf6163a090520fd75659158d2a3528eb395c3b752cba781f86e67aea254c30c0"
  },
  {
   "function": "allocSlotAssetBuffer",
@@ -55444,5 +55376,73 @@
   "score_before": 2455,
   "score_after": 2455,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:75c857e5c8ed694304ed8fb6b62f3c15972417358e235348bced7eeb907eb87d"
+ },
+ {
+  "function": "processPolySlot",
+  "text": "Small-model attempt at func_800DD890: 0 tries.\nSkipped: saved best 679 is above 500. Released without a try.",
+  "by": "manual-7689fa592b894334",
+  "created_at": 1795810127.168895,
+  "score_before": 654,
+  "score_after": 654
+ },
+ {
+  "function": "processPolySlot",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_800DD890: 0 tries.\nSkipped: saved best 679 is above 500. Released without a try.",
+  "by": "manual-7689fa592b894334",
+  "created_at": 1795810128.052309,
+  "score_before": 654,
+  "score_after": 654
+ },
+ {
+  "function": "processPolySlot",
+  "text": "Releasing at budget: this session's best 2455 is far worse than saved 389. Remaining gaps are structural: hoisted D_8011745E base (s4), a 5-saved-register frame (0x28), and the branch order around the first `idx != -4` test. The notes above list the next step (explicit `char *base` local before the loop).",
+  "by": "claude-haiku-8",
+  "created_at": 1795920638.878293,
+  "score_before": 389,
+  "score_after": 389
+ },
+ {
+  "function": "processPolySlot",
+  "text": "Tried this session, none beat saved 389 (permuter lane candidate). (1) Clean rewrite with idx/rec/base locals and early returns: 5493. (2) Same with base pointer hoisted to D_8011745E and the decrement in the if-arm: 3973. Both use a 0x30 frame with s0-s5, while target is 0x28 with s0-s4; the extra s5 comes from a separate hoisted D_8011745A base and the early-return split of the `idx != -4 / -2` test. Target order is: lhu D_8011ACC2 result, tests -4 then sets D_800BD100=1 then tests -2 (the branch to 0xf4 is shared). Next step: start from saved 389 and only change the loop-exit test (the two beq to the same target) rather than rewriting the loop; do not hoist D_8011745A.",
+  "by": "claude-haiku-5",
+  "created_at": 1795921633.974907,
+  "score_before": 2455,
+  "score_after": 2455,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf6163a090520fd75659158d2a3528eb395c3b752cba781f86e67aea254c30c0"
+ },
+ {
+  "function": "processPolySlot",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released to avoid holding the claim. Saved best 389 stays. Prior notes stand: the 0x28 frame with s0-s4 needs an explicit `char *base` local before the loop, and the branch order around the first `idx != -4` test is the structural gap. Next step: try that explicit base local with the original test order.",
+  "by": "claude-haiku-1",
+  "created_at": 1795922571.770153,
+  "score_before": 389,
+  "score_after": 389
+ },
+ {
+  "function": "processPolySlot",
+  "text": "Saved best (389, rev 468aee0d) has `(void)&temp_v0` forcing a `sh` spill and frame 0x30. Removing only that line gave 670: frame became 0x28 but GCC turned `lhu` into `lh` because temp_v0 was used only as `(s16)`. Adding `var_a0_2 = temp_v0 << 0x10` before the two -4/-2 comparisons restored `lhu`/`sll` and produced rev 11850f9fc7eb613bf8d2 (score 480, only 7 diff rows, frame 0x28). Remaining target-only diffs there: `sll $v0,$v0,16; move $a0,$v0` vs duplicated `sll $a0,$v0,16; sll $v0,$v0,16`; `sra $a0,$a0,16` hoisted before `lui $s4` instead of after `addiu $s3,-2`; bottom `sra $v0,$a0,16; bne $v0,$s3; sra $a0,$a0,16` vs `sra $a0,$a0,16; bne $a0,$s3`. Failed approaches: comparisons written as `(s16)(var_a0_2 >> 16)` let GCC fold the shift away and emit `lh` (720); `if ((s16)(var>>16) == -2) { arg0_in = var>>16; break; }` spilled another register and frame 0x30 (1533). Do not repeat these.\nmoving the loop-exit assignment before the comparison; expressing comparisons as (s16)(var_a0_2 >> 16)\nscores 1533 and 720 respectively, both worse than the 480 baseline; saved best rechecked at 389",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795931133.605845,
+  "score_before": 389,
+  "score_after": 389,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf6163a090520fd75659158d2a3528eb395c3b752cba781f86e67aea254c30c0"
+ },
+ {
+  "function": "processPolySlot",
+  "text": "Best verified 260 (revision b500a1cae3510db9d0f3): only remaining diff is one reordered `sra a0,a0,16` (ours just after `andi s1,a1,0xff`, target just after `addiu s3,zero,-2`). Key win this session: declare m2c's `u16 temp_v0` as `s16` \u2014 325 -> 260, producing target's `sll v0; move a0,v0; sra v1` shape. Tried: adding `endval=-2` local used in bottom compare (score 480, swapped s3/s4 registers, worse); expression-based loop index (score 310, fixes sra order but breaks the `move a1,a0` parameter copy). Other compilers/flags all worse; project compiler is correct. Saved best retained at 260.\nExpression-based loop index: replaced arg0_in with (s16)(var_a0_2 >> 0x10) at all three uses, keeping the s32 s16 temp_v0 top (b29deee5 / a2639cc3, score 310).\nTop `sra a0,a0,16` order became correct (moved after addiu s3,-2), but the parameter copy disappeared: target has `move a1,a0; andi v0,a1,0xff; sll v0,v0,3` and `andi s1,a1,0xff`; ours emitted `andi a1,a0,0xff; sll v0,a1,3; move s1,a1`.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795975906.875231,
+  "score_before": 325,
+  "score_after": 260,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf6163a090520fd75659158d2a3528eb395c3b752cba781f86e67aea254c30c0"
+ },
+ {
+  "function": "processPolySlot",
+  "text": "Best 260: only the pre-loop `sra a0,a0,16` is early (ours after `andi s1`, target after `addiu s3,-2`) plus its bne delay-slot form. My loop-top rewrite fixed both sra positions but changed entry registers (310). Baseline has `arg0_in = 0;` sentinel; keep it. Next: declare explicit `base`, `s2 = temp_s1 << 3`, `s3 = -2` locals before the conversion so sra lands after s3.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795990791.9464052,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf6163a090520fd75659158d2a3528eb395c3b752cba781f86e67aea254c30c0"
  }
 ]
