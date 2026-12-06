@@ -17,7 +17,7 @@ extern void *gameState;
 extern s16 localPlayerSlot;
 extern s8 D_80125592;
 
-void func_80059A90(void) {
+/* Same reset as resetLocalPlayerState, but leaves the game state's mode at 0 (idle) instead of 1. */ void resetLocalPlayerIdle(void) {
     localPlayerSlot = 0;
     D_80125592 = 1;
     M2C_FIELD(gameState, u8 *, 0x2953) = (u8) M2C_FIELD(gameState, u8 *, 0x298A);
