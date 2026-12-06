@@ -3,7 +3,7 @@ s32 stringsEqual();
 s32 encodeSlotLabelField();
 s32 func_802301F0_code_8022EED0();
 s32 writeSaveSlotRecord();
-s32 func_8023059C_code_8022EED0();
+s32 callPakAndCheck();
 s32 func_802305E4_code_8022EED0();
 s32 computeSaveSlotChecksum();
 s32 readPakEntryName();
@@ -64,7 +64,7 @@ u8 *__repair_phase_p;
     if (!(found & 0xFF)) {
         return 0;
     }
-    if (func_8023059C_code_8022EED0(pakTempBuf, pakTempBuf + 0x1A, fileId, &pakResult) == 0) {
+    if (callPakAndCheck(pakTempBuf, pakTempBuf + 0x1A, fileId, &pakResult) == 0) {
         return 0;
     }
     func_802305E4_code_8022EED0(pakTempBuf, pakTempBuf + 0x1A, fileId);
