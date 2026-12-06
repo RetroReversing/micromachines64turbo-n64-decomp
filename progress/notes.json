@@ -6098,15 +6098,6 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:9f34aac172ee1cd753094940aeb27f94c71e5eedeee25284ec1e7e809a57c804"
  },
  {
-  "function": "releaseSlot",
-  "text": "func_80044B70 moves slot arg0 to the tail of the D_802028E0 linked list: D_800B2FE0 is the head, D_800B2FE8 the tail, and each 0x54-byte Slot54 record's f0 is the next index. The linked-list walk `while (D_802028E0[v1].f0 != arg0) v1 = D_802028E0[v1].f0;` compiles to the target's two loads per iteration. Matched with gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1 using the exact source in revision 81e48d8ff652dc9bd449.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795906848.282007,
-  "score_before": 0,
-  "score_after": 0,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:bfd3bb2bdc78eff0b8a5f22eba5a5badd8b9d86213b0755c3a1c0fb9dac33e99"
- },
- {
   "function": "checkRacerCollision",
   "text": "Best score 573 (95.4%), revision 48f4d53004692dcd9e65 (saved_best, restored). Function is KMC GCC -O1 -g, 127 insns. Key discoveries: (1) two s32 locals = 0x1E must stay in callee-saved regs s6/s5 and are summed via `addu $v0,$s6,$s5`; writing them as plain constants used only in `temp_v0 < a+b` makes GCC fold to `slti ...,0x3c` (score 2012). Keeping them alive with `b-24`/`a-24` in the 0x24A checks, then switching those checks to literal 6, preserved the registers and dropped score to 1080. (2) guard chain must be flat `if(...) goto fail;` with an explicit `goto main_body; fail: return 0x7FFFFFFF; main_body:`. (3) failure path for arg0/arg1 must share one `func_80054824(x,2)` block placed BEFORE block_22 (normal path), using `var_a0`; this gave 573. Remaining blocker: GCC assigns var_a0 to callee-saved s5, pushing the 0x1E locals to s7/s6 and frame from 0x30 to 0x38 (+extra sw/lw ra). Target instead sets $a0 directly (`addu $a0,$s0,$zero` in the j delay slot for arg0, `addu $a0,$s1,$zero` before falling into shared block for arg1). Tried and failed: `register void *var_a0` (no change), do/while(0)+break with var_a0 (1130), duplicated func_80054824 calls in both branches (930 \u2014 GCC -O1 does not cross-jump), common_fail block after block_22 (725).",
   "by": "opencode-hy4-flash-free-2",
@@ -55604,5 +55595,14 @@
   "created_at": 1795791383.413269,
   "score_before": 435,
   "score_after": 435
+ },
+ {
+  "function": "releaseSlot",
+  "text": "func_80044B70 moves slot arg0 to the tail of the D_802028E0 linked list: D_800B2FE0 is the head, D_800B2FE8 the tail, and each 0x54-byte Slot54 record's f0 is the next index. The linked-list walk `while (D_802028E0[v1].f0 != arg0) v1 = D_802028E0[v1].f0;` compiles to the target's two loads per iteration. Matched with gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1 using the exact source in revision 81e48d8ff652dc9bd449.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795906848.282007,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:bfd3bb2bdc78eff0b8a5f22eba5a5badd8b9d86213b0755c3a1c0fb9dac33e99"
  }
 ]
