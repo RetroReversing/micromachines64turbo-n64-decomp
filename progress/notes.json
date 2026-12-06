@@ -2765,24 +2765,6 @@
   "score_after": 220
  },
  {
-  "function": "minChildField2",
-  "text": "mm-h13 (Haiku): 210 -> 5. Win: loop bound read once before the loop (target lhu $t0 before the sll): u16 limit = *(u16 *)((s8 *)temp_a0_2 + 0x16) assigned right after the fence; while (temp_v0 < (s32) limit). Left: one regalloc row, target addu $a0,$v0,$a0 (index in $v0 first) vs ours addu $a0,$a0,$v0. Tried, no change: operand swap, (s32) index cast, pointer-local base+index (h5), index local (615, worse), fence removed (830, worse).",
-  "by": "manual-508f5f027cd94548",
-  "created_at": 1795721948.628801,
-  "score_before": 210,
-  "score_after": 5,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:b7dab807719c8d654fb6fa8436bc671865ddc2d6427221cf11a4cf1d0dc0706e"
- },
- {
-  "function": "minChildField2",
-  "text": "score 5: loop bound local closes all but the addu operand order (index in $v0 first); sum spellings tried, none flips it",
-  "by": "manual-508f5f027cd94548",
-  "created_at": 1795721952.026558,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:b7dab807719c8d654fb6fa8436bc671865ddc2d6427221cf11a4cf1d0dc0706e"
- },
- {
   "function": "func_800EA8B8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Saved 220. The inline returns the sra index plus (arg2+arg3); the target loads the element with lh (fixed by (s16 *) on the inline result, still 220). Remaining: the target adds the index into the address register it then loads through (addu a1,a1,v0; lh v1,0(a1)); ours sums into v0 (addu v0,v0,a1; lh v1,0(v0)), and operand swaps in the helper do not change it. Blocker: which operand the address sum ties to.",
   "by": "manual-9a41b952bbe24484",
@@ -2999,22 +2981,6 @@
   "score_after": 2
  },
  {
-  "function": "minChildField2",
-  "text": "Hand-off of func_80049CA0: best 5 (1 differing rows) in /tmp/dd-mm-h16/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | addu $a0, $v0, $a0 | addu $a0, $a0, $v0\n\nRegister pairs (explain_regs.py):\n  $a0 where the target has $v0 (1 row):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 86 (2.00), pseudo 87 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0).\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $v0 where the target has $a0 (1 row):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 72 (0.60), pseudo 80 (0.73)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 72 (0.60), pseudo 80 (0.73)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 72 (0.60), pseudo 80 (0.73)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0).\n\nTried (approach: score):\n  - operand swap in both sums (base first or index first, A-F): 5 (canonicalised)\n  - (s32) and (s8 *) casts on base or index in the if and fence: 5 or 420 (base cast without index)\n  - pointer local base+index with the fence removed (temp_a0_2 = (s8*)temp_a0 + arg1*0x18): 830, addiu ,0xc lost\n  - separate destination temp_a0_2 = (arg1*0x18)+temp_a0 in its own statement: 710\n  - index local idx=arg1*0x18 declared first, before or after temp_a0: 735 to 1090\n  - struct array member e[arg1] over arg0 with pad[0xC], both forms: 360 to 965\n\nFindings:\nOnly one addu row differs (target addu $a0,$v0,$a0 with the index first). GCC 2.7.2 canonicalises the operand order of the base+index sum, so source order does not move it. Needed: a form that gives the sum a lower pseudo number on the index, or the addiu before the sll.",
-  "by": "manual-ea6e083508cd422e",
-  "created_at": 1795722809.60921,
-  "score_before": 5,
-  "score_after": 5
- },
- {
-  "function": "minChildField2",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Stalled at 5: one addu operand-order row, canonicalised by GCC 2.7.2; see the handoff note.",
-  "by": "manual-ea6e083508cd422e",
-  "created_at": 1795722828.759319,
-  "score_before": 5,
-  "score_after": 5
- },
- {
   "function": "func_80044280",
   "text": "mm-h15 (Haiku): 3 rows of a byte-indexed pointer table (B[12*a0] selects a row of pointers), gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. Best 5 (saved 280): off = a0*12; idx = B[off]*4 (u8 load then scale, statement order matters); base = D_A8 + off; three u16 stores through *(s32*)(base + B[off]*4). Remaining 1 row: the first row's addu operand order (addu v0,a2,v0 where the target has addu v0,v0,a2): cse canonicalises the sum for all spellings tried (base+idx, idx+base, integer base, u8 idx). Not solved.",
   "by": "manual-4254ab6099b04ce7",
@@ -3039,22 +3005,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:dc79a351be5df36330e12df0a6563e4c6d17e8f54023804df8047b62695cadb7"
- },
- {
-  "function": "minChildField2",
-  "text": "Small-model attempt at func_80049CA0: 3 tries.\n  best 830 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 830 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 990 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1445 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1630 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nfunc_80049CA0: saved best 5 (own) carries a do{}while(0) fence on the base copy (temp_a0). Fence-free forms: 830 (the sum comes into a1's copy, target has move $v1,$a1 at entry and a sum into a0). Pointer-local sum (hint 2) and a copied counter/parameter did not reproduce the fence's copy. Open: a non-fence way to keep the base copy and the sum a0 = v0 + a0.",
-  "by": "manual-cf4bfaf7acc040ff",
-  "created_at": 1795723093.289539,
-  "score_before": 5,
-  "score_after": 5
- },
- {
-  "function": "minChildField2",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80049CA0: 3 tries.\n  best 830 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 830 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 990 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1445 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1630 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nfunc_80049CA0: saved best 5 (own) carries a do{}while(0) fence on the base copy (temp_a0). Fence-free forms: 830 (the sum comes into a1's copy, target has move $v1,$a1 at entry and a sum into a0). Pointer-local sum (hint 2) and a copied counter/parameter did not reproduce the fence's copy. Open: a non-fence way to keep the base copy and the sum a0 = v0 + a0.",
-  "by": "manual-cf4bfaf7acc040ff",
-  "created_at": 1795723149.306599,
-  "score_before": 5,
-  "score_after": 5
  },
  {
   "function": "minChildField4",
@@ -3123,22 +3073,6 @@
   "created_at": 1795723890.454293,
   "score_before": 2,
   "score_after": 2
- },
- {
-  "function": "minChildField2",
-  "text": "mm-h15 (Haiku): a min-scan over 0x18-byte rows (u16 min at +4 seeds it, a row count at +0x16, s16 entries at row + i*4 + 2), target frame 8 bytes with no call. Clean forms: 865-1175 (the frame and the register rows: the target recomputes the row address for the count and the loop, and it keeps the 8-byte frame). Saved 5 uses fences. The frame needs a phantom local, which Haiku rules forbid. Stall.",
-  "by": "manual-4254ab6099b04ce7",
-  "created_at": 1795723965.905377,
-  "score_before": 5,
-  "score_after": 5
- },
- {
-  "function": "minChildField2",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Clean forms 865-1175 vs saved 5 (fence form). 8-byte frame with no call needs a phantom local.",
-  "by": "manual-4254ab6099b04ce7",
-  "created_at": 1795723975.111019,
-  "score_before": 5,
-  "score_after": 5
  },
  {
   "function": "minChildField4",
@@ -4645,22 +4579,6 @@
   "created_at": 1795810379.7312698,
   "score_before": 410,
   "score_after": 410
- },
- {
-  "function": "minChildField2",
-  "text": "Small-model attempt at func_80049CA0: 4 tries.\n  best 5 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 165 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1630 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved best 5 under own profile, one regalloc row: target addu $a0,$v0,$a0 (offset first) vs ours addu $a0,$a0,$v0. Tried operand swap (same), char-pointer add (same), and removing the do-while fence (score 830: the fence is load-bearing). Not matched.",
-  "by": "manual-76e9438543b140d7",
-  "created_at": 1795810483.685832,
-  "score_before": 5,
-  "score_after": 5
- },
- {
-  "function": "minChildField2",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80049CA0: 4 tries.\n  best 5 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 165 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1630 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved best 5 under own profile, one regalloc row: target addu $a0,$v0,$a0 (offset first) vs ours addu $a0,$a0,$v0. Tried operand swap (same), char-pointer add (same), and removing the do-while fence (score 830: the fence is load-bearing). Not matched.",
-  "by": "manual-76e9438543b140d7",
-  "created_at": 1795810487.432605,
-  "score_before": 5,
-  "score_after": 5
  },
  {
   "function": "minChildField4",
@@ -56342,5 +56260,87 @@
   "created_at": 1795676254.666852,
   "score_before": 1150,
   "score_after": 937
+ },
+ {
+  "function": "minChildField2",
+  "text": "mm-h13 (Haiku): 210 -> 5. Win: loop bound read once before the loop (target lhu $t0 before the sll): u16 limit = *(u16 *)((s8 *)temp_a0_2 + 0x16) assigned right after the fence; while (temp_v0 < (s32) limit). Left: one regalloc row, target addu $a0,$v0,$a0 (index in $v0 first) vs ours addu $a0,$a0,$v0. Tried, no change: operand swap, (s32) index cast, pointer-local base+index (h5), index local (615, worse), fence removed (830, worse).",
+  "by": "manual-508f5f027cd94548",
+  "created_at": 1795721948.628801,
+  "score_before": 210,
+  "score_after": 5,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:b7dab807719c8d654fb6fa8436bc671865ddc2d6427221cf11a4cf1d0dc0706e"
+ },
+ {
+  "function": "minChildField2",
+  "text": "score 5: loop bound local closes all but the addu operand order (index in $v0 first); sum spellings tried, none flips it",
+  "by": "manual-508f5f027cd94548",
+  "created_at": 1795721952.026558,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:b7dab807719c8d654fb6fa8436bc671865ddc2d6427221cf11a4cf1d0dc0706e"
+ },
+ {
+  "function": "minChildField2",
+  "text": "Hand-off of func_80049CA0: best 5 (1 differing rows) in /tmp/dd-mm-h16/start/best.c.\n\nRemaining rows (marker | target | candidate):\n  r | addu $a0, $v0, $a0 | addu $a0, $a0, $v0\n\nRegister pairs (explain_regs.py):\n  $a0 where the target has $v0 (1 row):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 86 (2.00), pseudo 87 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0).\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $v0 where the target has $a0 (1 row):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 72 (0.60), pseudo 80 (0.73)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 72 (0.60), pseudo 80 (0.73)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 72 (0.60), pseudo 80 (0.73)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0).\n\nTried (approach: score):\n  - operand swap in both sums (base first or index first, A-F): 5 (canonicalised)\n  - (s32) and (s8 *) casts on base or index in the if and fence: 5 or 420 (base cast without index)\n  - pointer local base+index with the fence removed (temp_a0_2 = (s8*)temp_a0 + arg1*0x18): 830, addiu ,0xc lost\n  - separate destination temp_a0_2 = (arg1*0x18)+temp_a0 in its own statement: 710\n  - index local idx=arg1*0x18 declared first, before or after temp_a0: 735 to 1090\n  - struct array member e[arg1] over arg0 with pad[0xC], both forms: 360 to 965\n\nFindings:\nOnly one addu row differs (target addu $a0,$v0,$a0 with the index first). GCC 2.7.2 canonicalises the operand order of the base+index sum, so source order does not move it. Needed: a form that gives the sum a lower pseudo number on the index, or the addiu before the sll.",
+  "by": "manual-ea6e083508cd422e",
+  "created_at": 1795722809.60921,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "minChildField2",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stalled at 5: one addu operand-order row, canonicalised by GCC 2.7.2; see the handoff note.",
+  "by": "manual-ea6e083508cd422e",
+  "created_at": 1795722828.759319,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "minChildField2",
+  "text": "Small-model attempt at func_80049CA0: 3 tries.\n  best 830 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 830 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 990 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1445 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1630 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nfunc_80049CA0: saved best 5 (own) carries a do{}while(0) fence on the base copy (temp_a0). Fence-free forms: 830 (the sum comes into a1's copy, target has move $v1,$a1 at entry and a sum into a0). Pointer-local sum (hint 2) and a copied counter/parameter did not reproduce the fence's copy. Open: a non-fence way to keep the base copy and the sum a0 = v0 + a0.",
+  "by": "manual-cf4bfaf7acc040ff",
+  "created_at": 1795723093.289539,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "minChildField2",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80049CA0: 3 tries.\n  best 830 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 830 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 990 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1445 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1630 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nfunc_80049CA0: saved best 5 (own) carries a do{}while(0) fence on the base copy (temp_a0). Fence-free forms: 830 (the sum comes into a1's copy, target has move $v1,$a1 at entry and a sum into a0). Pointer-local sum (hint 2) and a copied counter/parameter did not reproduce the fence's copy. Open: a non-fence way to keep the base copy and the sum a0 = v0 + a0.",
+  "by": "manual-cf4bfaf7acc040ff",
+  "created_at": 1795723149.306599,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "minChildField2",
+  "text": "mm-h15 (Haiku): a min-scan over 0x18-byte rows (u16 min at +4 seeds it, a row count at +0x16, s16 entries at row + i*4 + 2), target frame 8 bytes with no call. Clean forms: 865-1175 (the frame and the register rows: the target recomputes the row address for the count and the loop, and it keeps the 8-byte frame). Saved 5 uses fences. The frame needs a phantom local, which Haiku rules forbid. Stall.",
+  "by": "manual-4254ab6099b04ce7",
+  "created_at": 1795723965.905377,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "minChildField2",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Clean forms 865-1175 vs saved 5 (fence form). 8-byte frame with no call needs a phantom local.",
+  "by": "manual-4254ab6099b04ce7",
+  "created_at": 1795723975.111019,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "minChildField2",
+  "text": "Small-model attempt at func_80049CA0: 4 tries.\n  best 5 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 165 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1630 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved best 5 under own profile, one regalloc row: target addu $a0,$v0,$a0 (offset first) vs ours addu $a0,$a0,$v0. Tried operand swap (same), char-pointer add (same), and removing the do-while fence (score 830: the fence is load-bearing). Not matched.",
+  "by": "manual-76e9438543b140d7",
+  "created_at": 1795810483.685832,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "minChildField2",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80049CA0: 4 tries.\n  best 5 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 165 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1630 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved best 5 under own profile, one regalloc row: target addu $a0,$v0,$a0 (offset first) vs ours addu $a0,$a0,$v0. Tried operand swap (same), char-pointer add (same), and removing the do-while fence (score 830: the fence is load-bearing). Not matched.",
+  "by": "manual-76e9438543b140d7",
+  "created_at": 1795810487.432605,
+  "score_before": 5,
+  "score_after": 5
  }
 ]
