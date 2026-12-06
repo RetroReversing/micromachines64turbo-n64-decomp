@@ -48,7 +48,7 @@ extern u32 rmonSavedSpDmem1;
 extern u32 rmonSavedSpDmem2;
 extern u32 rmonSavedSpDmem3;
 
-/* Debug monitor: loads the 32 RSP vector registers from the request via LWC2, then restores the saved RSP state and sends a reply. */ s32 __rmonSetVRegs(KKObjectRequest* request) {
+/* Debug monitor: loads the 32 RSP vector registers from the request via LWC2, then restores the saved RSP state and sends a reply. */ /* Debug monitor: loads the 32 RSP vector registers from the request via LWC2, then restores the saved RSP state and sends a reply. */ s32 __rmonSetVRegs(KKObjectRequest* request) {
     KKObjectEvent reply;
     s32 vreg;
     u32 lwc2Word;
