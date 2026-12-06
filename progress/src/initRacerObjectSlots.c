@@ -1,5 +1,5 @@
 s32 loadTrackMarkers();
-s32 func_800D7AB8();
+s32 spawnRacerTrackFollower();
 s32 createRacerObject();
 s32 initRacerSlotEntries();
 s32 setRacerSlotData();
@@ -43,7 +43,7 @@ extern char D_E0B4460[];
             initPlayerSlotEntries(playerRacerSlot, *(s32 *)((*(s32 *)((s8 *)node + 0x10)) * 4 + nodeDataTable), 0, 0xB);
             setPlayerSlotData(playerRacerSlot, D_E0B3EC8, 0);
             *(u8 *)((s8 *)node + 0x74) = 0xFA;
-            func_800D7AB8(leftRacerNode[0], 0, 0x11);
+            spawnRacerTrackFollower(leftRacerNode[0], 0, 0x11);
         }
         if (*(s32 *)((s8 *)node + 0x10) == 0x2D) {
             rightRacerNode[0] = node;
