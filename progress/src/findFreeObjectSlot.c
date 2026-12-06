@@ -16,8 +16,8 @@ typedef struct {
     s32 *keys;
 } SlotRequest;
 
-extern s32 objectSlotCount;
-extern ObjectSlot *fixedSlotPool;
+extern s32 gObjectSlotCount;
+extern ObjectSlot *gObjectSlotPool;
 extern ObjectSlot *dynamicSlotPool;
 
 /* Returns the index of a free object slot for this request, preferring the slot whose key matches the hint. */
@@ -29,7 +29,7 @@ s32 findFreeObjectSlot(SlotRequest *request, s32 hint) {
 
     if (hint < 0) {
         slot = 0;
-        entry = fixedSlotPool;
+        entry = gObjectSlotPool;
         while (slot < 4) {
             if (entry->active == 0) {
                 return slot;
@@ -41,7 +41,7 @@ s32 findFreeObjectSlot(SlotRequest *request, s32 hint) {
 block_7: ;
     slot = 4;
     entry = dynamicSlotPool;
-    while (slot < objectSlotCount) {
+    while (slot < gObjectSlotCount) {
         if (entry->active == 0) {
             return slot;
         }
@@ -53,7 +53,7 @@ block_18: ;
     entry = dynamicSlotPool;
     bestPriority = 0x7FFFFFFF;
     bestSlot = 3;
-    while (slot < objectSlotCount) {
+    while (slot < gObjectSlotCount) {
         if (entry->inUse != 0 && entry->priority <= bestPriority) {
             bestPriority = entry->priority;
             bestSlot = slot;
@@ -67,7 +67,7 @@ block_18: ;
 block_23: ;
     slot = 4;
     entry = dynamicSlotPool;
-    while (slot < objectSlotCount) {
+    while (slot < gObjectSlotCount) {
         if (entry->inUse == 0 && entry->owner != request) {
             return slot;
         }
@@ -76,12 +76,12 @@ block_23: ;
 block_30: ;
     slot = 4;
     entry = dynamicSlotPool;
-    while (slot < objectSlotCount) {
+    while (slot < gObjectSlotCount) {
         if (entry->owner == request && request->keys[hint] == entry->key) {
             return slot;
         }
         slot++;
         entry++;
     }
-    return (hint % (objectSlotCount - 4)) + 4;
+    return (hint % (gObjectSlotCount - 4)) + 4;
 }

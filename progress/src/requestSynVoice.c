@@ -20,7 +20,7 @@ typedef struct {
 
 s32 initDynamicSlot(void *, void *, s32, s32, s32, s32);
 s32 allocateDynamicSlot(void *, s32, s32, s32, s32);
-extern s32 objectSlotCount;
+extern s32 gObjectSlotCount;
 extern ActorRec_80087600 *dynamicSlotPool;
 extern s32 D_800CCF58;
 extern Rec_80087600 *gVoiceRecQueue;
@@ -50,7 +50,7 @@ s32 requestSynVoice(s32 voiceIndex, s32 arg1, s32 arg2, s32 searchExisting, s32 
     if (searchExisting != 0) {
         i = 4;
         slotRec = dynamicSlotPool;
-        while (i < objectSlotCount) {
+        while (i < gObjectSlotCount) {
             if ((slotRec->mA6 == voiceIndex) && (slotRec->m78 == voiceRec)) {
                 if (requestedValue == -1) {
                     requestedValue = voiceRec->voices[voiceIndex].value;

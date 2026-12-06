@@ -18,7 +18,7 @@ s32 func_80030A10();
 s32 func_80030AC0();
 s32 func_80030D1C();
 s16 func_80030ED8();
-s32 func_80087950();
+s32 countSlotsByFilter();
 s32 setOwnedSlotState();
 s32 setSlotLevelByObjectId();
 extern f32 D_80025E08;
@@ -73,7 +73,7 @@ s16 func_800302A4(s16 arg0, s16 arg1, s32 arg2, s16 arg3, void *arg4_in) {
 #define arg0 a0_copy
 #define arg1 a1_copy
 #define arg2 a2_copy
-    if (func_80087950(3) >= 0x18) goto no_slot;
+    if (countSlotsByFilter(3) >= 0x18) goto no_slot;
     do { a0_copy = (s16)a0_copy; a1_copy = (s16)a1_copy; } while (0);
     {
         if (arg0 == D_800936DA) {

@@ -1,5 +1,5 @@
-extern s32 objectSlotCount;
-extern void *fixedSlotPool;
+extern s32 gObjectSlotCount;
+extern void *gObjectSlotPool;
 extern s32 D_800CCF44;
 
 typedef struct {
@@ -27,8 +27,8 @@ typedef struct {
         obj->field9C = (u16)scaledValue;
     } else {
         slotIndex = 0;
-        slot = (Rec *)fixedSlotPool;
-        while (slotIndex < objectSlotCount) {
+        slot = (Rec *)gObjectSlotPool;
+        while (slotIndex < gObjectSlotCount) {
             if (slot->field74 == obj->field74) {
                 slot->fieldA8 = (u16)scaledValue;
                 slot->field9C = (u16)weightedValue;

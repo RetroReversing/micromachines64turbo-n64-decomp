@@ -1,5 +1,5 @@
-extern s32 objectSlotCount;
-extern SlotRecord *fixedSlotPool;
+extern s32 gObjectSlotCount;
+extern SlotRecord *gObjectSlotPool;
 
 /* Completes pending requests in the fixed slot pool whose category matches categoryMask.
  * Bit 0 selects slots with a category, bit 1 selects slots without one. */
@@ -10,8 +10,8 @@ void completePendingSlots(s32 categoryMask, s32 requestValue) {
 
     resultValue = requestValue != 0 ? requestValue : 1;
     slotIndex = 0;
-    slot = fixedSlotPool;
-    while (slotIndex < objectSlotCount) {
+    slot = gObjectSlotPool;
+    while (slotIndex < gObjectSlotCount) {
         if ((slot->category != 0 && (categoryMask & 1)) ||
             (slot->category == 0 && (categoryMask & 2))) {
             if (slot->active != 0 && slot->requestState == -1) {

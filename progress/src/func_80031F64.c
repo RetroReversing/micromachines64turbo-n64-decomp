@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK addFormattedTextEntry(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
 s32 getPadPressedBits();                                /* extern */
-s32 func_80087950(M2C_UNK);                         /* extern */
+s32 countSlotsByFilter(M2C_UNK);                         /* extern */
 extern M2C_UNK D_80025F70;
 extern s32 D_80093A80;
 extern u8 D_80093A84;
@@ -31,7 +31,7 @@ void func_80031F64(void) {
         D_80093A84 = 1 - D_80093A84;
     }
     if (D_80093A84 != 0) {
-        temp_s0 = func_80087950(2);
-        addFormattedTextEntry(&D_80025F70, 0x28, 0x28, 0, 0, 0, temp_s0, func_80087950(1), 0, 0);
+        temp_s0 = countSlotsByFilter(2);
+        addFormattedTextEntry(&D_80025F70, 0x28, 0x28, 0, 0, 0, temp_s0, countSlotsByFilter(1), 0, 0);
     }
 }

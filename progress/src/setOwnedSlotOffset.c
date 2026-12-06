@@ -1,5 +1,5 @@
-extern s32 objectSlotCount;
-extern void *fixedSlotPool;
+extern s32 gObjectSlotCount;
+extern void *gObjectSlotPool;
 
 typedef struct {
     char pad_0[0x30];
@@ -19,9 +19,9 @@ s32 setOwnedSlotOffset(s32 arg0, f32 arg1)
     if (arg0 == 0) return 0;
 start:
     sp4 = 0;
-    sp0 = (Rec *)fixedSlotPool;
+    sp0 = (Rec *)gObjectSlotPool;
     sp8 = 0;
-    while (sp4 < objectSlotCount) {
+    while (sp4 < gObjectSlotCount) {
         if (sp0->field_44 == arg0) {
             sp0->field_30 = arg1 + sp0->field_90;
             sp8++;

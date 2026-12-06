@@ -1,5 +1,5 @@
 s32 initDynamicSlot(void *, s32, s32, s32, s32, s32);
-extern s32 objectSlotCount;
+extern s32 gObjectSlotCount;
 extern void *dynamicSlotPool;
 
 typedef struct {
@@ -33,7 +33,7 @@ s32 allocateDynamicSlot(char *entryTable, s32 entryIndex, s32 arg2, s32 arg3, s3
     bestPriority = priority + 1;
     slotIndex = 4;
     slot = (Rec8008B610 *)dynamicSlotPool;
-    while (slotIndex < objectSlotCount) {
+    while (slotIndex < gObjectSlotCount) {
         if (slot->field_4 == 0) {
             return initDynamicSlot(slot, entryTable, entryIndex, arg2, arg3, priority);
         }

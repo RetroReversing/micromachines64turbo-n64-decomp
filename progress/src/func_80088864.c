@@ -1,5 +1,5 @@
-extern s32 objectSlotCount;
-extern void *fixedSlotPool;
+extern s32 gObjectSlotCount;
+extern void *gObjectSlotPool;
 
 typedef struct {
     char pad_0[0x44];
@@ -24,8 +24,8 @@ s32 func_80088864(s32 arg0)
     if (arg0 == 0) return 0;
 start:
     sp4 = 0;
-    sp0 = (Rec *)fixedSlotPool;
-    while (sp4 < objectSlotCount) {
+    sp0 = (Rec *)gObjectSlotPool;
+    while (sp4 < gObjectSlotCount) {
         if (sp0->field_44 == arg0) {
             if (sp0->field_74 != NULL) {
                 return ((Thing *)sp0->field_74)->field_20;

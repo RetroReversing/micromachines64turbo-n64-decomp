@@ -1,7 +1,7 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 func_8002F9D0();
 s8 func_80031C14();
-s32 func_80087950();
+s32 countSlotsByFilter();
 s32 setOwnedSlotState();
 s32 setSlotLevelByObjectId();
 s32 setOwnedSlotOffset(s32, f32);
@@ -21,7 +21,7 @@ extern char D_801D20D0[];
     int slotOffset4;
     int entryOffset6;
 
-    if ((func_80087950(3) < 0x18) && ((u16) sfxIndex < 0xC)) {
+    if ((countSlotsByFilter(3) < 0x18) && ((u16) sfxIndex < 0xC)) {
         do { slotByteOffset = slotIndex * 4; } while (0);
         prevSlot = *(s32 *)(D_800AD408 + slotByteOffset);
         if (prevSlot != 0) {

@@ -1,5 +1,5 @@
-extern s32 objectSlotCount;
-extern void *fixedSlotPool;
+extern s32 gObjectSlotCount;
+extern void *gObjectSlotPool;
 
 typedef struct {
     s32 flags;
@@ -22,9 +22,9 @@ s32 setOwnedSlotState(s32 ownerId, s32 newState) {
     if (ownerId == 0) return 0;
     stateOrDefault = newState ? newState : 1;
     i = 0;
-    slot = fixedSlotPool;
+    slot = gObjectSlotPool;
     count = 0;
-    while (i < objectSlotCount) {
+    while (i < gObjectSlotCount) {
         if (slot->ownerId == ownerId && slot->state == -1) {
             if (slot->flags & 1) {
                 slot->param = 1;

@@ -1,5 +1,5 @@
-extern s32 objectSlotCount;
-extern void *fixedSlotPool;
+extern s32 gObjectSlotCount;
+extern void *gObjectSlotPool;
 typedef struct {
     char pad_0[0x44]; s32 field_44; char pad_48[0x50];
     u16 field_98; char pad_9A[2]; s16 field_9C; char pad_9E[0xA];
@@ -11,8 +11,8 @@ typedef struct {
     if (scale <= 0) scale = 1;
     else if (scale >= 0x101) scale = 0x100;
 start: ;
-    index = 0; slot = (Rec *)fixedSlotPool; matchCount = 0;
-    while (index < objectSlotCount) {
+    index = 0; slot = (Rec *)gObjectSlotPool; matchCount = 0;
+    while (index < gObjectSlotCount) {
         if (slot->field_44 == owner) {
             slot->field_98 = (u16)scale;
             slot->field_9C = (slot->field_A8 * scale) >> 7;

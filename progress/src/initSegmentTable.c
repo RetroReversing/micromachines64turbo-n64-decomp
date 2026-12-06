@@ -3,7 +3,7 @@ s32 func_8003155C();
 s32 func_80031594();
 s32 func_80087044();
 s32 completePendingSlots();
-s32 func_80087950();
+s32 countSlotsByFilter();
 s32 func_80088164();
 extern s32 currentGroupSlot;
 extern s8 D_8009399C;
@@ -38,7 +38,7 @@ extern char D_B02D57A0[];
     func_80087044(2, 0x7FFF);
     completePendingSlots(2, 0);
     do {
-    } while (func_80087950(2) != 0);
+    } while (countSlotsByFilter(2) != 0);
     dmaRomToRam((s32)D_B02D2AA0, segmentLoadBase, (s32)D_B02D57A0 - (s32)D_B02D2AA0);
     func_80088164(segmentLoadBase, (s32)D_B01F5720);
     currentGroupSlot = 0;

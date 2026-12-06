@@ -12,8 +12,8 @@ typedef struct {
     char padB2[0x7E];
 } Rec_800868A4;
 
-extern s32 objectSlotCount;
-extern void *fixedSlotPool;
+extern s32 gObjectSlotCount;
+extern void *gObjectSlotPool;
 extern s32 allocateDynamicSlot(s32, s32, s16, s16, s32);
 
 /* Reads one spawn record from a byte stream (a 1- or 2-byte index), allocates a dynamic slot for it and copies the spawner's fields into any pool slot that got the new id; returns the advanced stream pointer. */ u8 *parseAndSpawnRecord(void *spawner, u8 *stream)
@@ -37,8 +37,8 @@ extern s32 allocateDynamicSlot(s32, s32, s16, s16, s32);
     --((Rec_800868A4 *)spawner)->field48;
     if (slotId != 0) {
         slotIndex = 0;
-        slot = (Rec_800868A4 *)fixedSlotPool;
-        while (slotIndex < objectSlotCount) {
+        slot = (Rec_800868A4 *)gObjectSlotPool;
+        while (slotIndex < gObjectSlotCount) {
             if (slot->field44 == slotId) {
                 slot->field44 = ((Rec_800868A4 *)spawner)->field44;
                 slot->field7C = ((Rec_800868A4 *)spawner)->field7C;

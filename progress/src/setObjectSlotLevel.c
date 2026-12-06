@@ -1,5 +1,5 @@
-extern s32 objectSlotCount;
-extern void *fixedSlotPool;
+extern s32 gObjectSlotCount;
+extern void *gObjectSlotPool;
 
 typedef struct {
     char pad_0[0x44];
@@ -24,9 +24,9 @@ typedef struct {
     }
 start:
     index = 0;
-    slot = (Rec *)fixedSlotPool;
+    slot = (Rec *)gObjectSlotPool;
     matchCount = 0;
-    while (index < objectSlotCount) {
+    while (index < gObjectSlotCount) {
         if (slot->field_44 == objectId) {
             slot->field_CB = (u8)level;
             slot->field_CC = 0xFF;

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8002F9D0(M2C_UNK *, s8);                   /* extern */
-s32 func_80087950(M2C_UNK);                         /* extern */
+s32 countSlotsByFilter(M2C_UNK);                         /* extern */
 M2C_UNK setOwnedSlotState(s32, M2C_UNK);                /* extern */
 M2C_UNK setSlotLevelByObjectId(s32, M2C_UNK);                /* extern */
 M2C_UNK setOwnedSlotOffset(s32, f32);                /* extern */
@@ -22,7 +22,7 @@ extern M2C_UNK D_801CE6C0;
 
 void func_800318CC(s8 arg0) {
 
-    if ((func_80087950(3) < 0x18) && (arg0 != -1)) {
+    if ((countSlotsByFilter(3) < 0x18) && (arg0 != -1)) {
         if (D_80093998 != 0) {
             setOwnedSlotState(D_80093998, 0);
         }

@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK completePendingSlots(M2C_UNK, M2C_UNK);            /* extern */
-s32 func_80087950(M2C_UNK);                         /* extern */
+s32 countSlotsByFilter(M2C_UNK);                         /* extern */
 
 void func_8002FB70(void) {
     completePendingSlots(3, 0);
     do {
 
-    } while (func_80087950(3) != 0);
+    } while (countSlotsByFilter(3) != 0);
 }

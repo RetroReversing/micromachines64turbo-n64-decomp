@@ -17,7 +17,7 @@ s32 func_80030A10();
 s32 func_80030D1C();
 s16 func_80030ED8();
 s8 func_80031C14();
-s32 func_80087950();
+s32 countSlotsByFilter();
 s32 setSlotLevelByObjectId();
 s32 setOwnedSlotOffset(s32, f32);                    /* extern */
 extern f32 D_80025DE0;
@@ -71,7 +71,7 @@ void playSfxAtPosition(s16 arg0, s16 arg1, s16 arg2, void *arg3) {
 
     temp_s7 = arg2;
     var_fs0 = 0.0f;
-    if (func_80087950(3) < 0x18) {
+    if (countSlotsByFilter(3) < 0x18) {
         if (D_80093440 != 0) {
             var_fs0 = D_80025DE0;
             if (arg0 < 0x32) {
