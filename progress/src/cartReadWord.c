@@ -6,7 +6,7 @@
 /* identical to cartReadWord in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 extern u32 osRomBase;
 
-/* Waits for the PI DMA controller to go idle, then reads one 32-bit word from cart ROM at osRomBase + romOffset. */ s32 cartReadWord(u32 romOffset, u32 *outWord) {
+/* Waits for the PI DMA controller to go idle, then reads one 32-bit word from cart ROM at osRomBase + romOffset. */ /* Waits for the PI DMA controller to go idle, then reads one 32-bit word from cart ROM at osRomBase + romOffset. */ s32 cartReadWord(u32 romOffset, u32 *outWord) {
     register u32 piStatus;
 
     while (piStatus = *(volatile u32 *)0xA4600010, piStatus & 3) {
