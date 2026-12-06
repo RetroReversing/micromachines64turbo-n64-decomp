@@ -4,9 +4,9 @@ s32 func_8004DB9C();
 s32 func_800E6280();
 extern s32 D_800CDC28;
 extern u16 menuWobbleTable[];
-extern s16 D_8012542E;
+extern s16 textCenterX;
 extern u8 D_80125430;
-void func_800E6438(u8 *str, s16 len, u32 width, s32 offset, u8 draw)
+void drawTextLine(u8 *str, s16 len, u32 width, s32 offset, u8 draw)
 {
   struct 
   {
@@ -28,7 +28,7 @@ void func_800E6438(u8 *str, s16 len, u32 width, s32 offset, u8 draw)
   f32 zero;
   text.mode = draw;
   initial = func_800E6280(str, len);
-  prev = D_8012542E;
+  prev = textCenterX;
   if (D_80125430)
   {
     s32 r = (s16) initial;
@@ -38,7 +38,7 @@ void func_800E6438(u8 *str, s16 len, u32 width, s32 offset, u8 draw)
   {
     value = prev + 17;
   }
-  D_8012542E = value;
+  textCenterX = value;
   D_80125430 = 0;
   {
     s32 expected = (u16) width;
@@ -56,7 +56,7 @@ void func_800E6438(u8 *str, s16 len, u32 width, s32 offset, u8 draw)
   }
   diff >>= 2;
   {
-    s32 vertical = ((u16) D_8012542E) - diff;
+    s32 vertical = ((u16) textCenterX) - diff;
     xb += 3; yb = vertical + 3;
   }
   rem = initial;

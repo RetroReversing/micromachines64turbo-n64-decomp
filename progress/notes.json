@@ -606,6 +606,14 @@
   "score_after": null
  },
  {
+  "function": "__osCheckPackId",
+  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 356-byte function fingerprint 5324ec68a12bfe2d1e1c86f51f33a493d703e344; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1795635773.312875,
+  "score_before": null,
+  "score_after": null
+ },
+ {
   "function": "__osGetId",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 460-byte function fingerprint 61396a76e873a3df97774c810a320cce7df64f25; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
@@ -6498,7 +6506,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:35af13f67aab7df977cd5d9257b522c0c2b7afbf62ad79548a4ab1317da7f94b"
  },
  {
-  "function": "func_800E6300",
+  "function": "measureTextBlock",
   "text": "Major correction found: D_800CDC20 is an 8-byte struct of two u16 fields copied by the target's lwl/lwr and swl/swr sequence; m2c's separate M2C_UNALIGNED32 loads caused unresolved M2C_UNALIGNED32 calls and a bogus 0x70 frame. A candidate-local TextBounds {u16 unk0, unk2} aggregate copy improved score 3952 to 2488. Remaining blocker is original source shape: target uses the bounds struct at sp+0x10 and keeps a width-array base pointer in s3; my pointer-arithmetic version re-materializes sp each width store. A separate dummy u16 array did not change code unless its address was actually used. Widths array sizes 1/8/32 tied or worsened. Volatile frame padding, address-taken scalar, and branch orientation all worsened. Preserve revision 2ed9130dbc7d9b71ab83 as the best clean typed source.",
   "by": "opencode-hungerg-free-2",
   "created_at": 1795911506.022263,
@@ -6569,7 +6577,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:2a9c9a92885fd85f5efdbae681b60f676ae29da180a5ff634fd7c4949ab6556b"
  },
  {
-  "function": "func_800E6300",
+  "function": "measureTextBlock",
   "text": "Caller func_800E6688 matches with `s32 func_800E6300(u8 *arg0)`: the function receives the text/string pointer in $a0 and returns an s32 later masked with 0xFFFF. The matched caller currently declares it with an empty prototype and relies on incoming $a0 for the first call, so adding this prototype globally would require a harmless source cleanup there.",
   "by": "opencode-hungerg-free-1",
   "created_at": 1795912611.858311,
@@ -6577,7 +6585,7 @@
   "score_after": 2488
  },
  {
-  "function": "func_800E6438",
+  "function": "drawTextLine",
   "text": "Only matched caller func_800E6688 establishes the signature `s32 func_800E6438(u8 *arg0, s16 arg1, s32 arg2, s16 arg3, s32 arg4)`; callers ignore the return. Arguments 1 and 3 are sign-extended from 16-bit values, argument 2 is a value masked with 0xFFFF, and argument 4 is a 0/1 mode. This prototype is now in shared context.h.",
   "by": "opencode-hungerg-free-1",
   "created_at": 1795912611.9536052,
@@ -7408,7 +7416,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:a793651b623dac2ca815c3ee6db5f9c82cb3aac0efc8b1a4c9c33f9b31dfd1a2"
  },
  {
-  "function": "func_800E6438",
+  "function": "drawTextLine",
   "text": "Current best in my session: revision a9b6b8939b30611250e1, score 2615 (saved best from earlier agent is 2349, different source; keep that unless yours beats it). Rewrote from asm: prologue copies arg0->s6, arg1->s3, arg2->s0, arg3->s7 (declared s16 to avoid sll/sra), arg4->sp37 (u8). Prototype used: `s32 func_8004D03C(s32 *, s16, s16, f32, f32, f32, s32, s32, s32, u8 *)` \u2014 arg3 is passed as float zero (mfc1 a3,$f20), zf is a local f32 = 0.0f set before the loop; that gives the sdc1 $f20 and 0x68 frame. `cur` is s32 (lh load). Remaining diff is almost all register allocation in the block computing d = (arg2&0xFFFF) - (s16)v and the two signed /2 steps (target keeps the (s16)v in $v1 and the andi in $v0; ours uses $a0/$v0 swapped), plus `move $s4,$a1` and `lbu` copying sp37. Next step: try writing the first D_80125430 branch with `s16 a` and the division as explicit `(d + (d < 0)) >> 1`-style is NOT equivalent; stay with `/ 2`, but reorder so `a = (s16) v` is computed before the `if` (target computes it in $v1 before branch). Not yet tried: the frame-size mismatch is already fixed; check whether the ordering of `D_8012542E` reload vs `fp` expression matters.",
   "by": "claude-haiku-1",
   "created_at": 1795914558.152309,
@@ -15759,7 +15767,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7fd511e64530280dba82a09802ad1a95a60f9beb7f035f018308b118487a0ef3"
  },
  {
-  "function": "func_800E6438",
+  "function": "drawTextLine",
   "text": "Stopping after 3 compiles this claim, no improvement beyond 3105 (saved best 2349). Tried: (a) clean rewrite re-compiled, (b) copying arg0 into a `u8 *` local and arg3 into an s16 local before the loop. Result (b): GCC still gives arg0 $s7/arg2 $s0 and spills arg3 (`sh $a3,0x36($sp)`), so declaration-order copies alone do not fix the prologue allocation. Also the `lbu 0x7b($sp)` load for arg4 appears in the target before the first jal but is emitted late in my versions. Next step: start from saved_best (revision d750c73ccf404fee7a9f), not from the clean rewrite, and attack the arg4 stack load/`sb $t0,0x37($sp)` ordering before touching registers.",
   "by": "claude-haiku-8",
   "created_at": 1795933499.171297,
@@ -16659,7 +16667,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
  },
  {
-  "function": "func_800E6438",
+  "function": "drawTextLine",
   "text": "Stopping: this session's budget is nearly used, and the remaining diff is argument register allocation (arg1 in $s3, arg2 in $s0, D_8012542E loaded before the D_80125430 branch), which needs several structural trials I could not finish here. Best measured this session 2705 (revision f6c8e5bcecb63038f005); saved best 2349 stays. Frame 0x68 is solved by `f32 zf = 0.0f` as the float args plus `sp37 = arg4`. Next step: restructure the first branch so the lh of D_8012542E happens before the D_80125430 test, then recheck arg2 allocation.",
   "by": "claude-haiku-6",
   "created_at": 1795936126.3317912,
@@ -16948,7 +16956,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6d5984a18ea822e9a42b162ab2654094d786e05bc78d23faa587055e5d81c65f"
  },
  {
-  "function": "func_800E6438",
+  "function": "drawTextLine",
   "text": "Session 2026-11-29: the rewrite scored 3520 (worse than saved 2349). The remaining gap is the argument-register and stack-slot layout (arg3 kept on the stack by the draft, target keeps it in $s1) plus the D_8012542E caching, which needs a restructured prologue; one compile cannot show that. Next step: make arg3 a plain s32 local copied before any call, and read D_8012542E once into a local used by both branches. Structure notes are in the previous release record.",
   "by": "claude-haiku-3",
   "created_at": 1795937993.015012,
@@ -23925,7 +23933,7 @@
   "score_after": 170
  },
  {
-  "function": "func_800E6438",
+  "function": "drawTextLine",
   "text": "Improved 2349\u21921724 this session: cached D_8012542E in an s32 local after the func_800E6280 call (gives lh), reordered initial arg copies (arg1,arg2,arg3,arg0), kept arg3_local. Remaining: frame 0x60 vs target 0x68 (24 stack-offset rows), arg3 in $fp not $s1, missing sb t0,0x37(sp), signed-division register order, inline_fn operand order. sp28[8], s32 temp in inline_fn gave no change.\ns16 cached\u2192s32 cached (1924\u21921724); move cached after call + reorder arg copies (2144\u21921924); inline_fn temp (no change); sp28[8] (no change)\nScore 1724, 62 diff rows; frame still 0x60.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795968530.458726,
@@ -26545,7 +26553,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c38f0c9d79e713ea30d95cf5a6a8abcaf7a4507603ee0f9f5a50f40859615659"
  },
  {
-  "function": "func_800E6438",
+  "function": "drawTextLine",
   "text": "Saved best 1724 restored (rev 67322608fa8c842338c9). Remaining diff: frame 0x60 vs target 0x68 (24 stack-offset rows, all saves shifted by 8); target `lbu $t0,0x7b($sp); sb $t0,0x37($sp)` for arg4 vs candidate uses $s7 and has no store; arg3 in $fp vs target $s1; several register-order diffs in the signed-division and inline_fn blocks; target `sra $s0,$s0,0x17` vs candidate 0x16. Tried and judged this session: `volatile u8 sp37` gave 2175 (it DID fix frame to 0x68 and produced a store, but placed it at 0x30 not 0x37, and changed arg3 into $s7); `f32 zf = 0.0f` declared at top and used for both float args gave 1784 (frame still 0x60, added mtc1/nop). Prior handoff: frame 0x68 needs f32 zf plus sp37=arg4 (gave 2705), then cached D_8012542E and arg-copy reorder gave 1724. Next step: find a form that keeps the 1724 allocation but grows the frame by 8 and forces the sp37 store at 0x37 - try declaring an f32 local that is address-taken/passed by reference, or move sp37's declaration after the arg-copy line, and check whether the 8-byte frame gap is a float-pair spill slot.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795980893.357785,
@@ -26757,7 +26765,7 @@
   "score_after": 2818
  },
  {
-  "function": "func_800E6438",
+  "function": "drawTextLine",
   "text": "Best 1724 (rev 67322608fa8c842338c9). Target prologue: frame -0x68, sdc1 $fs0,0x60($sp), arg0->$s6, arg1->$s3, arg2->$s0, arg3->$s1, lbu $t0,0x7B($sp); sb $t0,0x37($sp). Baseline has frame -0x60, arg3 in $fp, no sb, signed-division regs swapped, sra $s0 by 0x16 vs target 0x17. Key layout deduction: target local bytes are sp[0]=0x28, sp[1]=0x29, sp[0xF]=0x37, callee-saves 0x38-0x5F, f64 at 0x60-0x67 => a single u8 sp[16] plus an f64 local.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795982014.9125068,
@@ -29203,7 +29211,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aaa8e66935fbadb4038499ca5c40317e30b7290af5c55c3d56793900c42b0094"
  },
  {
-  "function": "func_800E6438",
+  "function": "drawTextLine",
   "text": "No improvement across 4 compiles this lease; best still 1724 (62 differing rows). Full target assembly recovered (156 lines) and the C is semantically correct; remaining gap is register allocation / frame layout, not logic. Learned: target frame -0x68 with saved block s0-s7,fp,ra at 0x38..0x5c and sdc1 fs0 at 0x60; candidate frame -0x60 with same 11 saved regs 8 bytes lower. Target keeps arg3 in $s1 then copies to $s7, arg4 byte reloaded from 0x37($sp) inside loop; candidate keeps arg3 in $fp and arg4 in $s7. Target computes (u16)D_8012542E - (v0>>2) + 3 into $fp; candidate's addiu $fp,$v1,3 is missing. Tried: hoisting the 0.0f init before loop (score 1784 when too early, 1724 when placed just before do-block), and volatile u8 sp37 (score 2175, much worse \u2014 it changes arg4 into $a3/$v0 and store to 0x30).\nMoved `__repair_float_constant = 0.0f;` to just before the do-block (preserves 1724 but fixes mtc1 ordering vs the too-early hoist). Tried `volatile u8 sp37` (2175, worse).\nAt 1724: target has addiu $fp,$v1,3, move $s7,$s1 and lbu $t0,0x37($sp); candidate has none of these. volatile makes arg4 a live reg and shifts the frame wrong.",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1795996677.870883,
@@ -31466,7 +31474,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:53f5b0776342cdc35ebb95589db7e4d542776c161b8188b491af1f2b7dc51482"
  },
  {
-  "function": "func_800E6438",
+  "function": "drawTextLine",
   "text": "Best 1695 saved_best 43d0dd39a64a856516db. Remaining: control/backedge + regalloc (move $s1,$a3 -> $fp; lbu $t0,0x7b -> $s7; missing sb $t0,0x37). Clean m2c rewrite scored 3712 (frame -0x60, no sdc1 fs0): repaired scaffold is essential, do not simplify. D_801253D0 is u16[40] at 0x801253D0.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1796011473.1002188,
@@ -32783,7 +32791,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
  },
  {
-  "function": "func_800E6438",
+  "function": "drawTextLine",
   "text": "Best stays 1695 at rev 43d0dd39a64a856516db. Remaining gap is regalloc/frame, not logic. Tried this session: (1) u8 sp28[16] with arg4 in sp28[15] scored 2105: frame becomes -0x68 and sb to 0x37 appears, but arg3 moves to $s7 (target $s1) and arg4 load hoists before arg copies. (2) separate temp_s5/temp_s2 locals scored 3174: frame -0x70 and arg3 spilled. Clean m2c rewrite known bad (3712). The __repair_* scaffolding and do/while(0) wrappers are essential; do not simplify.\nsp28[16]+sp28[15]=arg4 gave 2105; separate temp_s5/temp_s2 gave 3174\n16-byte array fixes frame to -0x68 and 0x37 store but moves arg3 to $s7 and hoists arg4 load",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1796018085.607442,
@@ -37918,7 +37926,7 @@
   "score_after": 8750
  },
  {
-  "function": "func_800E6438",
+  "function": "drawTextLine",
   "text": "Best 1695 at rev 43d0dd39a64a856516db (restored). Target frame -0x68, lbu t0,0x7b + sb t0,0x37, arg3 in $s1; baseline $fp/$s7 and no flag store. sn-as0004 -g gives 1595.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1796048960.575731,
@@ -40271,7 +40279,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:31da5c45de9e49b5f5d307f3aa6efd6824e437ae86689f9ee114b8ccd2ddbcfa"
  },
  {
-  "function": "func_800E6438",
+  "function": "drawTextLine",
   "text": "Fourth arg of func_8004D03C must be float (mfc1); this saved 1535. as0004 -g diagnostic 1335, trial 94b5bc74d85fb03d5d33. Separate volatile flag scored 2199 on old base, and a combined permutation of last-byte flag, index type, invariant vertical base and hoisted x bias did not improve. Saved C has two known semantic defects recorded in quality report.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796412828.787743,
@@ -41519,7 +41527,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:11ea39be90bf93ccdba2549251182933a7ccd5252357346da76fc6780fad77eb"
  },
  {
-  "function": "func_800E6438",
+  "function": "drawTextLine",
   "text": "Semantic rewrite with separate x/y, s8 index and untruncated subtraction for x scored 2290 at best; volatile mode plus chr[7] restores frame size but not stack byte offset. Saved 1535 still has the reported semantic defects.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796426241.251173,
@@ -44035,7 +44043,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:be3f7b22626c80cb7c784bc7a28305dd4f4a9e7df573de1c8f96e676d07ff3f0"
  },
  {
-  "function": "func_800E6438",
+  "function": "drawTextLine",
   "text": "1535\u21921010 with valid invariant vertical base, singly scaled signed byte index and untruncated remaining width. Aggregate matched both byte stack offsets and frame. as0004 -g rechecked 810 (trial 38cd2c3724d52c19632c); -0004 was worse. Local repair batch retained 1010. Remaining prologue/lifetime allocation, extra nops and y arithmetic association.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796479885.3923972,
@@ -45622,7 +45630,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fc9499f954544a60a84be40eb06f75c3c63299ae55b7a5846bda4876c273daa0"
  },
  {
-  "function": "func_800E6438",
+  "function": "drawTextLine",
   "text": "Durable best alternate trial 7533c84262aea07c8e87 scored 120 on sn-n64-272-0001-as0004 -G0 -mips3 -mgp32 -mfp32 -O1 -g. Live KMC baseline 1010 retained. Starting 810 under alternate: separate glyph half-minus-32 then add ->610; split remainder next local/commit/use and vertical +3 staging ->490; split horizontal pre-subtract and y pre-add, then originally volatile mode read before the pure final y add ->160, same delay slots and instruction structure; half=diff/2; xb=half-148 ->135; explicit separate narrow expected/measured operands ->120. No changes to observable memory operation count. Remaining 24 register rows: argument moves, mode carrier at entry and inside loop, P80 prefix v1 vs v0 (has hard v0 conflict), loop P123 signed length reused for both pointer and table index; target uses raw saved s3 for index. Direct SN as0004 -da output unchanged, lifetime guard/width/mode/destructive prefix controls tied or worsened. Do not apply alternate until exact.",
   "by": "manual-84516a2149e54a48",
   "created_at": 1796488230.1703901,
@@ -45709,7 +45717,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:064eccadf4c503b56b04e037db6c23d03d7bebb1ab373c04da5c5556e303c537"
  },
  {
-  "function": "func_800E6438",
+  "function": "drawTextLine",
   "text": "Replayed durable alternate 7533c84262aea07c8e87 at 120 on SN 0001-as0004 -G0 -mips3 -mgp32 -mfp32 -O1 -g. Distinct caller-compatible full-width incoming length test did not improve even with explicit s16 at guard, pointer access and initial measure call and unchanged low-byte table index. Matched caller func_800E6688 passes sign-extended a1 with old-style declaration. Unsigned addition only in table index tied at 120, reordered sum scored 135, using narrow/split index controls regressed. Word-width draw formal, cast to byte at store, was worse. No live source/profile changes. Archive 120 remains the prior structural baseline.",
   "by": "manual-76432eff4e3a4032",
   "created_at": 1796488478.242623,
@@ -45787,7 +45795,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
  },
  {
-  "function": "func_800E6438",
+  "function": "drawTextLine",
   "text": "Current KMC baseline rechecked at 1010. Unsigned idx addition, separating signed len for the character access, and declaration regrouping did not improve; moving idx add before character load scored 1200; reversing glyph/vertical-half temp computation 1170. Historical SN 0001-as0004 trial 7533c84262aea07c8e87 remains the promising 120/24-register-only source. Next: on that SN source test a scoped full-width index copy before character access, with its subtraction after character access, to separate s0 from the signed length scratch.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796488611.762016,
@@ -46729,7 +46737,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
  },
  {
-  "function": "func_800E6438",
+  "function": "drawTextLine",
   "text": "Fifth batch F1 independently replayed durable alternate trial 7533c84262aea07c8e87 linked at 120 (24 register-only rows) under sn-n64-272-0001-as0004 -G0 -mips3 -mgp32 -mfp32 -O1 -g, no profile apply. Separate positive countdown derived after the original signed guard across u32/s32/u16, preserving reverse byte order, 24 controls best 760. Use of one real local for both existing mode-byte loads changes prologue register from v0 to v1, sharing v1 with the loop load, but target uses t0 at both. Twelve mode controls tie 120 unfenced or score 125 fenced. Reusing prior center or stored accumulator to hold expected-width operand scores 150+; source-local expected/measured narrow declarations tie 120. Durable alternate remains the correct starting point; no saved change.",
   "by": "manual-802ead41b1594c20",
   "created_at": 1796492637.156987,
@@ -47871,7 +47879,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
  },
  {
-  "function": "func_800E6438",
+  "function": "drawTextLine",
   "text": "Sixth batch E3 reverified frozen trial 7533c84262aea07c8e87 at 120 with SN64 GCC 2.7.2 0001/as0004, -G0 -mips3 -mgp32 -mfp32 -O1 -g. All 24 mismatches are register choices. Alternate RTL dumps succeeded: length pseudo 73 already globally s3, width 75 s0, offset 76 s1, with the split incoming a1 narrow value in another pseudo. So the three prologue move rows concern copy order despite matching final homes. Existing mode stack byte is emitted through v0 at entry and v1 in-loop; target wants t0 both times. Reload separately spills t0 for the table-base instruction. The loop character pointer length extension uses s0 where target uses v0 with reversed address operands. 43 real parameter/character/y/destructive arithmetic controls and then 47 loop staging forms preserved best 120, with 16 initial declaration errors. The 26 corrected C90 and explicit narrow-consumption controls all compiled, but every changed cursor/word-length shape regressed to >=440. No live profile applied. A distinct next lever would need to change the prologue move order or reload role while leaving the verified loop register lifetimes intact.",
   "by": "manual-08cc0928b0cb4c60",
   "created_at": 1796499462.2441778,
@@ -48278,7 +48286,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:cb2d8927bf55faf34fa592b0e7a50a58ea1a6a5b52009f95123e795d4701c144"
  },
  {
-  "function": "func_800E6438",
+  "function": "drawTextLine",
   "text": "1010\u2192995 on normal judge via signed expected/measured temporaries. Rearranging glyph-index calculation, moving it across glyph-width call, narrowing w, or prebiasing off did not help. Historical alternate profile 120 remains distinct from the normal candidate.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796504740.134013,
@@ -48384,7 +48392,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:90c2bcc30bcc278fb2c773dfb165a0a11daa12a6dd02ff9703fce8af375653c3"
  },
  {
-  "function": "func_800E6438",
+  "function": "drawTextLine",
   "text": "Saved 995\u2192320 under normal judge by porting frozen SN diagnostic source, including separate half/vertical/pre_y/glyph_half and mode lifetime. SN272 0001-as0004 removes two extra nops (120). On that profile direct /4 scores 470, plain s32 len 750, u16 index len 205 and integer address addition 120. Normal explicit sign-bit correction for half also unchanged.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796505569.712297,
@@ -49703,7 +49711,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
-  "function": "func_800E6438",
+  "function": "drawTextLine",
   "text": "Verified 295 (19 register rows, 2 nops). On as0004, separating the unsigned halfword load from subtraction ties 95, as does staging the mode byte in u32; manual half sign correction reaches 120. Normal narrowing initial or prev is worse (>900), declaration permutations and splitting loop rem tie.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796512885.791698,
@@ -49978,7 +49986,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
-  "function": "func_800E6438",
+  "function": "drawTextLine",
   "text": "Rechecked 295: 19 register rows, two extra nops (alternate as0004 at 95 still useful). Declaration neighbors, count staging, draw staging, and vertical compound subtraction tied; local len copy 490 and conditional half-bias 320.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796514453.946006,
@@ -50515,7 +50523,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
-  "function": "func_800E6438",
+  "function": "drawTextLine",
   "text": "Verified 295; as0004 -G0 -mips3 -mgp32 -mfp32 -O1 -g verified 95 and removes precisely the two nops, leaving 19 register rows. Mode u8 local, count copy, and removing dead rem assignment tied; negating measured then adding worsened to 310.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796518716.900156,
@@ -51035,7 +51043,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e08d8f5dc390ad38451c41c8ef9e2a5159d07b655e71930f52dd1c0d77ea84b9"
  },
  {
-  "function": "func_800E6438",
+  "function": "drawTextLine",
   "text": "Active score 295, two nops absent under AS0004 score 95. Remaining registers: entry move order and mode t0; horizontal/vertical bias block swaps v0/v1 throughout. Prototyping measure with s32 return tied, s16 was 1095, inlining diff operands 310, register keyword tied. Budget stopped batch after register keyword.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796522008.952078,
@@ -51467,7 +51475,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:88021c7d48b453cb09d7758d7cbb274998eac9289aec97d2f44c281b3bc14088"
  },
  {
-  "function": "func_800E6438",
+  "function": "drawTextLine",
   "text": "Rechecked 295 (19 register rows + assembler nops after mtc1 and mfc1). Same source under as0004 scores 95 with either -fno-schedule-insns or -fcaller-saves; don't apply a profile until exact. Separate quarter copy improved one region but scored 760 normal/560 alternate. Next step: inspect expand/jump on a K&R-form definition to isolate incoming a1 copy before narrow conversion.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796523276.885637,
@@ -53790,7 +53798,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:181f74de7b20930b25490070fb558a5aab56600ed9b3bbcd21a83cbf5ffb911f"
  },
  {
-  "function": "func_800E6438",
+  "function": "drawTextLine",
   "text": "K&R definition retains all three prologue move differences (295 normal, 95 as0004); subtracting into expected retains 95, and expressing the quarter as /4 regresses the as0004 trial to 390. Lifetime families had no untried variants.\nK&R form and equivalent center-offset arithmetic under as0004\nK&R and destructive subtraction did not change score; replacing explicit quarter rounding with /4 worsened it.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796530631.866644,
@@ -54025,7 +54033,7 @@
   "score_after": 725
  },
  {
-  "function": "func_800E6438",
+  "function": "drawTextLine",
   "text": "Normal profile rechecked 295 (19 register rows, two inserted nops); explicit callee prototypes and len predecrement were identical. Destructive vertical-coordinate calculation scores 345 normally, 145 with AS0004 either with or without -g. Keep the closer historical AS0004 trial as the diagnostic starting point.\nChanged diff / 2 arithmetic shape and separately made vertical a destructive computation.\nCurrent-profile baseline unchanged as best; explicit sign-bit formula scored 490 or 555, destructive vertical 345.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796531649.589334,
@@ -54631,7 +54639,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
  },
  {
-  "function": "func_800E6438",
+  "function": "drawTextLine",
   "text": "Current-profile 295 reverified: 19 register rows and two NOPs. Negated subtraction, source-destination local changes, do/while(0) around initial call and sign-bit test emitted identical output. Wrapping mode store worsens to 340. Historical AS0004 is already closer; avoid further normal-profile algebraic reshaping.\nEquivalent subtraction shapes, do/while(0) phase changes, and alternate sign test\nBest remains 295; mode-store phase worsens to 340.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796534311.185654,
@@ -54799,11 +54807,65 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
  },
  {
-  "function": "__osCheckPackId",
-  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 356-byte function fingerprint 5324ec68a12bfe2d1e1c86f51f33a493d703e344; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
-  "by": "autopilot",
-  "created_at": 1795635773.312875,
-  "score_before": null,
-  "score_after": null
+  "function": "func_80042568",
+  "text": "Saved 935 rechecked; 31 advisory differences. Sort offset rewrites using prior offset +4 or unsigned multiplication scored 1130\u20131245, so retained baseline. Earlier room/object slot hoisting remains unresolved.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796535251.214685,
+  "score_before": 935,
+  "score_after": 935,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:a80b44b3612c22c70346f2ba14fc1aa2d45f6f2457aa9e500f6a0d8af70115f7"
+ },
+ {
+  "function": "osViSetSpecialFeatures",
+  "text": "Polish fails even with no renames: the shown source reports score 585 when reapplied (reordered loads of __osViNext->modep, regalloc). Target loads modep before the control &= ~0x10000 store. Needs a source reorder check, not a rename.\n\n[Released without compiling it once; notes not checked by a compile.] Same as previous release: the claimed source does not reproduce the target (score 585) even with no edits, so polish cannot run. Needs a source-level check of the modep load order before any rename.\n\n[Released without compiling it once; notes not checked by a compile.] Tried polish with renames and with no renames: both rejected (score 585) with the same reordered modep load. claim_readable keeps returning this function, so the queue is stuck here.",
+  "by": "claude-haiku-5-5-25",
+  "created_at": 1796535264.3258612,
+  "score_before": 585,
+  "score_after": 585,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:56a5ddaefd204ef1c4e2abe5588fdbce76befefcd373cc8d230927a50ad8a8c0"
+ },
+ {
+  "function": "func_802257E4_code_80222D60",
+  "text": "Verified 335. Suffixed extern unresolved (630); known base D_80228734 with addends at indexed sites also scores 630 per site, despite correcting addu order. Setting bare numeric base in the dynamic path scores 385; guard/signature variants did not improve.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796535288.396511,
+  "score_before": 335,
+  "score_after": 335,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:6dc2018191b2fe7b26ec9a45162dcd47de7ffd716ff0f8bda8658826a6e3eca5"
+ },
+ {
+  "function": "osViSetSpecialFeatures",
+  "text": "Still blocked. compile_and_diff says it is already matched, but polish_function with renames {func->features} reports score 585 against the target. Diff: target loads modep (lw 8($a0)) before the control &= ~0x10000 store, and the state store (sh) sits in the jal __osRestoreInt delay slot. Shown C has the modep load after the control store. A reorder to load modep first was not compiled (compile_and_diff refused because it is marked matched). Next step: check whether the saved match actually reproduces before any further edits.\n\n[Released without compiling it once; notes not checked by a compile.] Re-claimed immediately after release; still no readable progress. Polish with the 'func' to 'features' rename gives score 585 (reorder: modep load before the control store, sh in the jal delay slot). Needs a source-level check that the saved match reproduces before any edit.",
+  "by": "claude-haiku-5-5-25",
+  "created_at": 1796535302.819266,
+  "score_before": 585,
+  "score_after": 585,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:56a5ddaefd204ef1c4e2abe5588fdbce76befefcd373cc8d230927a50ad8a8c0"
+ },
+ {
+  "function": "func_8004DB9C",
+  "text": "Active 0001 profile still scores 755 and expands both symbolic double loads. AS0004 remains the best diagnostic, historical trial 49bbf942acaab96c05c1 at 10. Replacing the second double staging with an in-place shift in that shape produces 65 (extra allocation differences).\nRechecked the normal profile and tested explicit -O1 AS0004 with final address/add staging and in-place shift.\nNo improvement over historical AS0004 score 10; active profile still expands both loads.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796535327.035546,
+  "score_before": 755,
+  "score_after": 755,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
+ },
+ {
+  "function": "setupRaceObject",
+  "text": "[Released without compiling it once; notes not checked by a compile.] True void on current C reverified at 20 under SN 0001 -O1 (trial 3e3890cb7cf155fda6b2); PM -O1 gives 180 with this signature. Explicit shift/add for remainder under SN on current non-void shape gave 120, so not directly comparable to the alternate void best of 15.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796535348.478566,
+  "score_before": 140,
+  "score_after": 140
+ },
+ {
+  "function": "osViSetSpecialFeatures",
+  "text": "Not made readable. The shown matched C does not reproduce the saved match in the current compile: a rename-only polish scores 585. Only the 0x80 branch and the state/restore tail differ from the target. The target loads __osViNext->control, then modep, then does the `&= ~0x10000` store. My version loads modep first, which scores 390 with a local `OSViMode *mode` in that branch. Also the target puts `sh` in the jal __osRestoreInt delay slot. Next: confirm the saved match against the ROM before further source edits, then try an expression or temporary shape that loads modep after control and before the first store.",
+  "by": "claude-haiku-5-5-25",
+  "created_at": 1796535350.4543738,
+  "score_before": 585,
+  "score_after": 390,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:56a5ddaefd204ef1c4e2abe5588fdbce76befefcd373cc8d230927a50ad8a8c0"
  }
 ]

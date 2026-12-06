@@ -1,10 +1,10 @@
 s32 func_800E6280(u8 *, s32);
-extern s8 D_8012542D;
-extern s16 D_8012542E;
+extern s8 textLineIndex;
+extern s16 textCenterX;
 extern s8 D_80125430;
 typedef struct { u16 f[4]; } Copy8;
 
-s32 func_800E6300(u8 *arg0) {
+s32 measureTextBlock(u8 *arg0) {
     Copy8 bounds;
     u16 *base;
     s16 temp_v0_3;
@@ -48,8 +48,8 @@ s32 func_800E6300(u8 *arg0) {
     } else {
         var_v0 = -0x52;
     }
-    D_8012542E = var_v0;
+    textCenterX = var_v0;
     D_80125430 = 1;
-    D_8012542D = 0;
+    textLineIndex = 0;
     return var_s2 & 0xFFFF;
 }
