@@ -8608,7 +8608,7 @@
   "score_after": 8948
  },
  {
-  "function": "func_800D8CB0",
+  "function": "updateRaceIntroCamera",
   "text": "Saved best 435 (99.1%). Remaining diff is the abs block after the func_800494A0 call: target keeps var_v0 in $v0 and loads *(arg0+0x4C) into $v1 before `bltzl $v0`/`negu $v0`. Local edits tried this pass (590, 535) moved the abs onto a copy or put the pointer in $s0; no improvement over saved best. Next step: start from saved_best (435) and test whether the 0x4C pointer needs to be a local `s32 *` read immediately after the call, using compile_patch on that single block only.",
   "by": "claude-haiku-1",
   "created_at": 1795916921.383828,
@@ -8892,6 +8892,15 @@
   "created_at": 1795917189.7617128,
   "score_before": 8540,
   "score_after": 8540
+ },
+ {
+  "function": "drawAiRacerModels",
+  "text": "Assembly proves func_80234648_code_8022EED0 takes six arguments here: fa0/fb1 floats, a2=&sp38, a3=&sp39, stack args &sp3A and &sp3B. A cleaned macro/struct candidate with a six-argument prototype scored 13855, no improvement over the prior 13855; the best remains 8602. Main unresolved structure is the 36 repeated gfx emits: target hoists D_800AD1E4 into s3 and constants into s5/s6/s7/fp, while candidates reload addresses/constants and spill floats as swc1 instead of sdc1. The source's fixed-point/FP tail largely agrees. Do not repeat merely changing the prototype: judged output was unchanged.",
+  "by": "opencode-hungerg-free-3",
+  "created_at": 1795917189.851826,
+  "score_before": 13855,
+  "score_after": 13855,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c359e56782450c025d90171d5264f5c949d7baf5e22367c57651593cd1f1cf25"
  },
  {
   "function": "func_80242BBC",
@@ -19719,6 +19728,14 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2b55bca140d036e504c785a3e02361710f7cd7146adabe9c4ca1d467319a54c1"
  },
  {
+  "function": "drawAiRacerModels",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed this session at low effort; no new compile run, so no new evidence. Prior best 8602 (ed047f1f9d2f26b99b9c); kmc profile 8316 (not applied). Main gap: 36 repeated gfx emits (D_800AD1E4 display-list writes with constant words and per-index D_80246F30..44 loads). Next step: write the emit sequence as a helper macro/inline-style block with a single index var, and compare the s3/s5/s6/s7/fp hoisting.",
+  "by": "claude-haiku-2",
+  "created_at": 1795946293.269268,
+  "score_before": 8316,
+  "score_after": 8316
+ },
+ {
   "function": "func_800356E8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Tried the candidate C under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g via try_compiler: score 13686 (78%). That is not the 13246 in the earlier note, which used a variant without the __base split. Remaining differences: the target frame is -0x78 with ra at 0x74 and fp at 0x70, while this build is -0x68. Target also keeps the clamp results in $v1 via `andi $v1,$v0,0xffff` and `sltiu $a0`, and does not spill the u16 temporaries to 0x54/0x56($fp) with sh/lhu. Next step: rewrite the two clamps of D_80093B7C as plain u16 locals with no sh/lhu round-trip, then fix the frame size (the target has more spill slots, likely the extra s32 locals for sp34/sp30) before touching the func_8004D03C argument order.",
   "by": "claude-haiku-3",
@@ -19753,7 +19770,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ad72f2163604780cd3c6a91d6ae25a6df1e97c5a4f267e8b4afa0ea59dfffccf"
  },
  {
-  "function": "func_800D8CB0",
+  "function": "updateRaceIntroCamera",
   "text": "Best stays 435 (revision 25fd7abc8ac0707c62c0). Finding: the saved 435 candidate's abs test `if (var_v0 < ((unsigned int) 0))` is always false, so it emits no abs at all (target has bltzl $v0 / negu $v0 on the call result). Switching to `var_v0 < 0` (revision da57a3e660cf1b8b88a2) adds the abs but the compiler copies var_v0 into $v1 first (`move $v1,$v0`), scoring 730. Also tried: temp pointer local for the 0x4C load (revision e08b90dcae148774e738): 435, no change. Local repairs (branch_orientation families) all worse (1115 to 1715). Next step: keep the signed `< 0` test and find a source shape where the call result stays in $v0 through the abs, e.g. compute the abs into temp_a0's expression (`abs` inline as `var_v0 = (var_v0 < 0) ? -var_v0 : var_v0` with var_v0 as s32), then compile_and_diff.",
   "by": "claude-haiku-5",
   "created_at": 1795946370.9748852,
@@ -21998,6 +22015,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8383a1df738cfefd6c1096a6f0506728f1e41598a79ec1809fca78305a95bacb"
  },
  {
+  "function": "drawAiRacerModels",
+  "text": "No new evidence this session. I read the current draft (revision ed047f1f9d2f26b99b9c) and the work packet, then released without a valid compile. My one compile_and_diff used a placeholder stub with an unfilled body, so its score is not evidence. Next step: write the 36 gfx emit pairs with a GFX(w0,w1) macro (`s32 *p = D_800AD1E4; D_800AD1E4 = p+2; p[0]=w0; p[1]=w1;`), keeping the per-index D_80246F30..44 loads, and compare against the target's register hoisting of D_800AD1E4 into s3 and the constants into s5/s6/s7/fp.",
+  "by": "claude-haiku-1",
+  "created_at": 1795952559.597711,
+  "score_before": 12747,
+  "score_after": 12747,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c359e56782450c025d90171d5264f5c949d7baf5e22367c57651593cd1f1cf25"
+ },
+ {
   "function": "setRaceHudScreen",
   "text": "Best 1008 at revision 32d58af625a862788f8f. Keep the m2c oddities (long long phantom_wide, redundant byte rereads, `(void)(&temp_v1)`) \u2014 removing them regressed. Target case-6 does one `lbu $v1,0x70($v0)` and no spill; finding the source form that keeps temp_v1 dead across the two calls is the key to the 0x30 frame. sn-n64-272-0001 -O1 confirmed.",
   "by": "opencode-hy4-flash-free-2",
@@ -22074,7 +22100,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c843832d8ee257e69117cd96126d01089eafbed36ce8b980ad3fd18bbeb81ae5"
  },
  {
-  "function": "func_800D8CB0",
+  "function": "updateRaceIntroCamera",
   "text": "Session 2 (low effort). Best stays 435 (rev 25fd7abc8ac0707c62c0). Tried 'var_v0 < 0' abs with the 0x4C pointer cached into temp_s0 before the temp_a0 line: 535, worse. The abs always gets a `move $v1,$v0` copy; target keeps the call result in $v0 for bltzl/negu. Next step: keep saved best 435 and try a form where the abs is written on the call result directly, e.g. compute `temp_a0` from `var_v0` before the abs is applied, or a `s32` var_v0 with `if (var_v0 < 0) var_v0 = -var_v0;` placed after reading arg0+8 into a temp.",
   "by": "claude-haiku-4",
   "created_at": 1795952909.814551,
@@ -29100,7 +29126,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ece793c1e09fa889140b167917f26a1f9e4c9fd3023c952edb8ea69f4e18e2cd"
  },
  {
-  "function": "func_800D8CB0",
+  "function": "updateRaceIntroCamera",
   "text": "Best 235 (99.5%) at rev 30b380280992126f97bd. Hoisting the 0x4C pointer load after the call gave 435->235. Target abs uses bltzl $v0/negu $v0 with pointer in $v1 and value in $a0; m2c's '< ((unsigned int) 0)' deletes the abs, signed '< 0' rotates registers. Next: both loads as named locals before the signed if.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1796001577.1418839,
@@ -32698,6 +32724,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:b0af58456d5921a2ab3f99532bca3004f5fa5a1e6b98396e2d70275444a509fb"
  },
  {
+  "function": "drawAiRacerModels",
+  "text": "Not matched; 529-insn display-list builder. Best 8602 on project profile, 8316 on gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g. Target uses ldc1/sdc1 for f64; sn64 emits split lwc1 (mfp32/mfp64 do not fix it), KMC emits correct ldc1/sdc1. Frame 0x90 vs target 0x80. Target hoists gfx constants into $fp/$s7/$s6/$s5. Shared compiler finding via share_knowledge #4294967915.\ncompiler_experiments across sn64, sn64 -mfp32/-mfp64, gcc-2.7.2-kmc profiles, sn64-0004, sn64-281\nonly gcc-2.7.2-kmc -mgp32 -mfp32 -g improved (8316)",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796021450.083148,
+  "score_before": 8602,
+  "score_after": 8602,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:c359e56782450c025d90171d5264f5c949d7baf5e22367c57651593cd1f1cf25"
+ },
+ {
   "function": "func_80063F94",
   "text": "Display-list emitter, 371 target insns; best verified score 3749 (89.8%) at revision 038ac6e61e91c4798fc4, rechecked this session. Semantics and most instruction rows now match; remaining diffs are stack offsets + register allocation. Target frame -0x60 saves ra/fp/s0-s7; target slots: arg1 byte 0x1F, arg3 byte 0x27, sp2E(u16) 0x2E, sp34(s32) 0x34. Candidate: arg1 0x27, arg3 0x2F, sp34 0x18, sp2E 0x36 (frame ~8 bytes too small / slots shifted). Target OR pattern at the E4 command: `lui $a0,0x10; ori $a0,$a0,0xC000; lw $s0,0x34($sp); ...; lui $a2,0xe400; or $v0,$v0,$a2; or $v0,$v0,$a0`; candidate folds constants into `lui $a0,0xe40d`. Target loop keeps D_800AD1E4 in $a2 and uses hoisted constants in t5-t7; candidate uses $fp globally. Recompile of inherited C reproduced 3749 exactly; 4/4 compiles without improvement, tool says move on. Tried previously (all worse): removing do/while fences 5005, Gfx** gfxp local 4457, volatile pad locals 4092, direct sp34>>16 instead of &sp34 high-half read 5010, compiler/profile swaps ~4135.",
   "by": "opencode-hy4-flash-free-2",
@@ -33384,6 +33419,15 @@
   "score_before": 725,
   "score_after": 725,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
+ },
+ {
+  "function": "drawAiRacerModels",
+  "text": "Very hard function: 100 attempts, 7 agents, best 8077. Target 538 instructions. First diff rows: target frame 0x80 with sdc1 fs1@0x78/sdc1 fs0@0x70 and saves s0-s7/fp/ra at 0x48..0x6c; candidate frame 0x88 with 4x swc1 at 0x78..0x84 and same integer saves shifted +8. Target FP pattern: `mul.s fv0, ..., fs1; cvt.d.s; div.d ..., fs0; trunc.w.d` (fs1 = f32 D_8022E4A8, fs0 = f64 D_8022E4B0 loaded with ldc1). Target index: m36 read via lhu/lh at D_80257B2A with stride 0x3C (`sll 4; subu; sll 2`), clamped to 8, then D_80246Fxx byte offset = index*0x18. Verified byte-offset rewrite of D_80246F accesses is worse. Focus next on the 8-byte frame delta / FP save style rather than indexing.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796026036.6161752,
+  "score_before": 8077,
+  "score_after": 8077,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:c359e56782450c025d90171d5264f5c949d7baf5e22367c57651593cd1f1cf25"
  },
  {
   "function": "updateRaceEndMenuFrame",
@@ -34684,6 +34728,15 @@
   "created_at": 1796032005.8428538,
   "score_before": 16350,
   "score_after": 16350
+ },
+ {
+  "function": "drawAiRacerModels",
+  "text": "Improved best 8077 -> 7852 this session on rev f651faefd617b28eb407. Fixes kept: (1) sp3A/sp3B are u8, not s32 (target passes &sp+0x3a/0x3b as stack call args); (2) m2c's empty `if ((sp38[0]==1)&&(sp38[1]!=0x13)) {}` actually assigns var_ft1=D_8022E4D8, and its goto-block_15/block_11 ladder should be rewritten as a clean if / else-if / else assigning var_ft1 then one `var_fv0 = (f64)var_ft1` (removes an extra jump, -525 points). Remaining: frame -0x88 vs target -0x80; target emits sdc1 f64 saves at 0x70/0x78 and ldc1 D_8022E4B0/E0 while SN64 emits split lwc1/swc1. Diagnostic profiles: gcc-2.8.1-pm -G0 -mips3 -mgp32 -mfp32 -O1 -g = 7690 (better but not applied); KMC -O1 -g = 8808; KMC -O2-fno-expensive = 20279. Target index multiply x*0x4D0 uses shift/add chain; candidate uses sll 6 + move.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796032032.065973,
+  "score_before": 8077,
+  "score_after": 7852,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:c359e56782450c025d90171d5264f5c949d7baf5e22367c57651593cd1f1cf25"
  },
  {
   "function": "drawRaceScene",
@@ -36221,6 +36274,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:cb2cb62e579413449b718779410a22f89535442fcc2ddf2592e773930481d5c8"
  },
  {
+  "function": "drawAiRacerModels",
+  "text": "529-insn display-list builder; best 7852 after 915 trials/8 agents, no match. First diff: target frame -0x80 with two sdc1 spills at 0x70/0x78 vs candidate -0x88 with four swc1 at 0x78-0x84; target ldc1 f20<-D_8022E4B0 vs candidate split lwc1. Also target `sll $a0,$a0,3` vs candidate `sll $a0,$a0,5` in var_a0*0x18 index. Compiler correct: sn-n64-272-0001 7852, gcc-2.8.1-pm 7690, others 26000-46000. Real function, not boundary/not-C.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796043077.304972,
+  "score_before": 7852,
+  "score_after": 7852,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:c359e56782450c025d90171d5264f5c949d7baf5e22367c57651593cd1f1cf25"
+ },
+ {
   "function": "func_80046518",
   "text": "[Released without compiling it once; notes not checked by a compile.] 580-insn giant switch, inherited best 7937 (7917 under sn-n64-272-0001 -O1); no compile this session. Two prior agents also released it. Remaining gap: D_80093278 switch with D_802028C4 u16 stride-0x54 arms plus frame (target sp -0x68 vs candidate -0x78). Saved candidate 1eee1b0207c6848d8887 currently fails to compile under gcc-2.8.1-pm-sn-as with undeclared D_80093278/D_802028C4/D_802028D0 \u2014 check extern declarations before compiling. Deferring in favor of near-match functions (scores 5-60).",
   "by": "opencode-hy4-flash-free-7",
@@ -36818,6 +36880,15 @@
   "score_before": 7937,
   "score_after": 7937,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:ad72f2163604780cd3c6a91d6ae25a6df1e97c5a4f267e8b4afa0ea59dfffccf"
+ },
+ {
+  "function": "drawAiRacerModels",
+  "text": "Best C saved at revision 7f354dc20bc426e16f32, official score 7182 (was 7702 at session start). Two verified improvements: (1) `var_a0` must be `u16` (target loads it with lhu; `s16` scored 7702, `u16` scored 7572); (2) move `var_v0 = var_s4 << 0x10;` to the TOP of the do-while body and delete the pre-loop `var_v0 = 0 << 0x10;` (7572 \u2192 7182; target computes var_v0 from $s4 before the loop). Big lead: this function looks built with sn-n64-272-0001-as0004 (0004 assembler), NOT the project default sn-n64-272-0001. compiler_experiments on the same C: default 7182/7702, as0004 5866, and as0004 + the var_v0-in-loop patch = 5476. as0004 emits the target's `sdc1 $f22,0x78($sp)` / `sdc1 $f20,0x70($sp)` callee-saved FP saves and `nop` after `jr $ra`; the default emits four `swc1`. Remaining diff under as0004: 47 reordered, 40 register, 26 stack, 14 inserted, 18 deleted. Frame still -0x88 vs target -0x80 and float loads scheduled too early. Failed: adding `(s16)` casts to the six D_80246Fxx array indexes scored 10877\u201316402 (do not repeat).",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796047422.593452,
+  "score_before": 7702,
+  "score_after": 7182,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:c359e56782450c025d90171d5264f5c949d7baf5e22367c57651593cd1f1cf25"
  },
  {
   "function": "func_80044E8C",
@@ -40225,6 +40296,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
  },
  {
+  "function": "drawAiRacerModels",
+  "text": "7182\u21922890. Compact display-list macros with signed slot index, nested positive FP comparisons, a shared near-threshold local, and padded arrays recover control flow and 0x80 frame. The six-arg func_80234648 call is confirmed by the two stack stores at sp+0x10/+0x14; dropping them scored 8182. Remaining main split: SN saves f20\u2013f23 as words; target paired sdc1 and only one preload each of k/d. KMC diagnostic 2075 (66ef32c4e0d896ed70ad); SN -mfp64 3385.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796422627.8188858,
+  "score_before": 7182,
+  "score_after": 2890,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:5b8f9f71bc7da20af65f70bec9a9acef8057c6457cb08461f1e6f802691717f3"
+ },
+ {
   "function": "stepRacerCommand",
   "text": "8740\u21928510 by fixing both sentinel checks to read f32, returning 0/1 instead of the frame index, and forcing final pointer reload. Volatile sp10 and unsigned flag byte were neutral; merging 9/10 condition with || worsened. Exact -O1 as0004 scores 6720 (trial 736d6f029a675b4db4f9); adding -mfp64 worsens to 7100. Remaining many switch index register and delay-slot differences.",
   "by": "api-gpt-6.2-sol-2",
@@ -41059,6 +41139,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:9bb924261f557d7f5fe24c93bdc38df6762f7da0353086d0a15a063c57bb70d8"
  },
  {
+  "function": "drawAiRacerModels",
+  "text": "2890\u21922475 under current profile. Early D_8022E4BC load into fx matches target divisor. SN 0001-as0004 at explicit -G0 -mips3 -O1 -mgas -meb -mhard-float fixes the paired FP loads/saves and reaches 375 on saved source (366 on trial 16dc500591c6653b031e, signed compare of sel). KMC 1780; SN -mfp64 and newer compiler cores are worse. At 375, the loop backedge runs the k/d loads again with a nop slot (target runs them only in preheader and fills slot with sll), first texture offset swaps v0/v1, D4 load is two instructions too early, and rx/rz multiply operands are reversed.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796428950.3096561,
+  "score_before": 2890,
+  "score_after": 2475,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:5b8f9f71bc7da20af65f70bec9a9acef8057c6457cb08461f1e6f802691717f3"
+ },
+ {
   "function": "drawRotatingHudRing",
   "text": "Saved 2710 and alternate as0004 score 910 unchanged. Target re-loads D_80108220 before each wrapped coordinate. Explicit signed %64 with fresh base regressed to 2910 and still CSEs the following loads. A single volatile cast reload yielded 2765 (as0004 965); the statement-expression version emitted extra address addiu (2770). Globally volatile pointer yielded 1125 on as0004.\nSingle volatile cast reload, globally volatile declaration, and explicit signed remainder.\nAll worse; the cast creates indirect addressing rather than the target direct %lo relocation.",
   "by": "api-gpt-6.2-sol-2",
@@ -41715,6 +41804,15 @@
   "score_after": 1835
  },
  {
+  "function": "drawAiRacerModels",
+  "text": "Ordinary profile still 2475; as0004 375 with the known reload mismatch. Moving k/d to outer scope, using local const or register or extern const, gives 560. Assigning selector clamp to index instead of sel leaves ordinary assembly unchanged. Next step: recover literal pool values for k/d from this overlay and test literal constants, whose invariant RTL can differ from loads of external symbols.\nOuter-scope FP initializers with const/register and extern const on k/d symbols under as0004; selector clamp on index under normal profile\nFP experiments 560 vs 375; selector clamp 2475 unchanged",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796432635.863225,
+  "score_before": 2475,
+  "score_after": 2475,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:5b8f9f71bc7da20af65f70bec9a9acef8057c6457cb08461f1e6f802691717f3"
+ },
+ {
   "function": "drawRotatingHudRing",
   "text": "2710\u21921845 normal, 910\u219245 as0004 with explicit default -O1 flags (trial 2f9ba3216ca7bcc76b57, equivalent in score to saved source). Fixed all expected D_80108220 reloads and pointer math via separate nonvolatile assignments and scoped base/offset locals. Under as0004 only nine register rows remain: prologue argument $s3/$s4 swap and early angle $a0 instead of $s3 with in-place shifts. Register keyword, re-expanding angle at all calls, explicit signed shift and local depth alias all leave 45. Alternate 0004/0006/970404 much worse. Next: examine allocation dumps for arg pseudo priorities and which uses make the angle load pseudo stay in a0.",
   "by": "api-gpt-6.2-sol-2",
@@ -42127,6 +42225,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:9359e047090f71c347b2cada6c1ced8f6923914b7289d571c91ca2f72c72fa45"
  },
  {
+  "function": "drawAiRacerModels",
+  "text": "2475\u21922415 ordinary by saving hit[0] before D4 FP default. Literal trial 4a465be5c4b52da101bf reaches 100 (8 v0/v1 rows) on as0004, but varied guesses score identically: literals NOT validated, and read_data can't see the overlay pool. Named preheader loads score 500 as0004.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796435739.2388322,
+  "score_before": 2475,
+  "score_after": 2415,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:5b8f9f71bc7da20af65f70bec9a9acef8057c6457cb08461f1e6f802691717f3"
+ },
+ {
   "function": "func_80231A00_code_8022EED0",
   "text": "Retained 2673. Using volatile X_LT produced 2918, shortening spB0 to eight words on that base 3032, dropping pointer assignments 3236, adding X_EQ 4228. Target frame 0x148 vs 0x150 on the 2918 continuation; ldc1 instead of paired lwc1 remains compiler-profile sensitive.",
   "by": "api-gpt-6.2-sol-2",
@@ -42320,6 +42427,14 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a6b5b7769faa0694cda50966121e6cb6a1c830cd883f9e032c174c007bb1d5ed"
  },
  {
+  "function": "drawAiRacerModels",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Explicit as0004 -O1: signed selector consolidation 306; named preheader loads 500; mixed literal/named loads 780. Best diagnostic still 100 with both literals; their values are not validated. Ordinary candidate unchanged. Next step: recover these two overlay pool values independently before tuning the remaining register differences.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796437227.987207,
+  "score_before": 2415,
+  "score_after": 2415
+ },
+ {
   "function": "stepRacerCommand",
   "text": "2030\u21921835 normal. Reusing dead var_v0_2 in case 0 fixes beqz and greatly improves over fresh local or var_a0. Named, split final stride fixes its destination; seven registers remain near insns 34\u201377 after subtracting known assembler width differences. Latest 23-way permutation of temp choices and casts did not improve. Next step: inspect greg for why the early var_v0_2 gets a1 and remask var_v0 gets a2 rather than reusing v0.",
   "by": "api-gpt-6.2-sol-2",
@@ -42444,6 +42559,15 @@
   "score_before": 3358,
   "score_after": 3358,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a6b5b7769faa0694cda50966121e6cb6a1c830cd883f9e032c174c007bb1d5ed"
+ },
+ {
+  "function": "drawAiRacerModels",
+  "text": "2415\u21922380 via signed selector and reducing hit buffer to 8 bytes, recovering all stack offsets. as0004 -O1 named-pool version scores 280 (trial ada3123eacf303f1e715); literal + explicit selector pointer scores 86 (4bde0981b09ade8c72d8) but constants are unverified. Data tool incorrectly classifies that unmapped overlay range as BSS, so keep named loads for now. Next step: on as0004 -O1 named-pool variant, change load placement to preheader or test typed local aggregate for the double and float to encourage the target latch scheduling.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796438178.94863,
+  "score_before": 2415,
+  "score_after": 2380,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:5b8f9f71bc7da20af65f70bec9a9acef8057c6457cb08461f1e6f802691717f3"
  },
  {
   "function": "stepRacerCommand",
@@ -58007,129 +58131,5 @@
   "score_before": 135,
   "score_after": 135,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:ccbe24a27a8f044dde26cba034f560060b629f083030db7ff63e6534a61a7e83"
- },
- {
-  "function": "drawAiRacerModels",
-  "text": "Assembly proves func_80234648_code_8022EED0 takes six arguments here: fa0/fb1 floats, a2=&sp38, a3=&sp39, stack args &sp3A and &sp3B. A cleaned macro/struct candidate with a six-argument prototype scored 13855, no improvement over the prior 13855; the best remains 8602. Main unresolved structure is the 36 repeated gfx emits: target hoists D_800AD1E4 into s3 and constants into s5/s6/s7/fp, while candidates reload addresses/constants and spill floats as swc1 instead of sdc1. The source's fixed-point/FP tail largely agrees. Do not repeat merely changing the prototype: judged output was unchanged.",
-  "by": "opencode-hungerg-free-3",
-  "created_at": 1795917189.851826,
-  "score_before": 13855,
-  "score_after": 13855,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c359e56782450c025d90171d5264f5c949d7baf5e22367c57651593cd1f1cf25"
- },
- {
-  "function": "drawAiRacerModels",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed this session at low effort; no new compile run, so no new evidence. Prior best 8602 (ed047f1f9d2f26b99b9c); kmc profile 8316 (not applied). Main gap: 36 repeated gfx emits (D_800AD1E4 display-list writes with constant words and per-index D_80246F30..44 loads). Next step: write the emit sequence as a helper macro/inline-style block with a single index var, and compare the s3/s5/s6/s7/fp hoisting.",
-  "by": "claude-haiku-2",
-  "created_at": 1795946293.269268,
-  "score_before": 8316,
-  "score_after": 8316
- },
- {
-  "function": "drawAiRacerModels",
-  "text": "No new evidence this session. I read the current draft (revision ed047f1f9d2f26b99b9c) and the work packet, then released without a valid compile. My one compile_and_diff used a placeholder stub with an unfilled body, so its score is not evidence. Next step: write the 36 gfx emit pairs with a GFX(w0,w1) macro (`s32 *p = D_800AD1E4; D_800AD1E4 = p+2; p[0]=w0; p[1]=w1;`), keeping the per-index D_80246F30..44 loads, and compare against the target's register hoisting of D_800AD1E4 into s3 and the constants into s5/s6/s7/fp.",
-  "by": "claude-haiku-1",
-  "created_at": 1795952559.597711,
-  "score_before": 12747,
-  "score_after": 12747,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c359e56782450c025d90171d5264f5c949d7baf5e22367c57651593cd1f1cf25"
- },
- {
-  "function": "drawAiRacerModels",
-  "text": "Not matched; 529-insn display-list builder. Best 8602 on project profile, 8316 on gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g. Target uses ldc1/sdc1 for f64; sn64 emits split lwc1 (mfp32/mfp64 do not fix it), KMC emits correct ldc1/sdc1. Frame 0x90 vs target 0x80. Target hoists gfx constants into $fp/$s7/$s6/$s5. Shared compiler finding via share_knowledge #4294967915.\ncompiler_experiments across sn64, sn64 -mfp32/-mfp64, gcc-2.7.2-kmc profiles, sn64-0004, sn64-281\nonly gcc-2.7.2-kmc -mgp32 -mfp32 -g improved (8316)",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796021450.083148,
-  "score_before": 8602,
-  "score_after": 8602,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:c359e56782450c025d90171d5264f5c949d7baf5e22367c57651593cd1f1cf25"
- },
- {
-  "function": "drawAiRacerModels",
-  "text": "Very hard function: 100 attempts, 7 agents, best 8077. Target 538 instructions. First diff rows: target frame 0x80 with sdc1 fs1@0x78/sdc1 fs0@0x70 and saves s0-s7/fp/ra at 0x48..0x6c; candidate frame 0x88 with 4x swc1 at 0x78..0x84 and same integer saves shifted +8. Target FP pattern: `mul.s fv0, ..., fs1; cvt.d.s; div.d ..., fs0; trunc.w.d` (fs1 = f32 D_8022E4A8, fs0 = f64 D_8022E4B0 loaded with ldc1). Target index: m36 read via lhu/lh at D_80257B2A with stride 0x3C (`sll 4; subu; sll 2`), clamped to 8, then D_80246Fxx byte offset = index*0x18. Verified byte-offset rewrite of D_80246F accesses is worse. Focus next on the 8-byte frame delta / FP save style rather than indexing.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796026036.6161752,
-  "score_before": 8077,
-  "score_after": 8077,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:c359e56782450c025d90171d5264f5c949d7baf5e22367c57651593cd1f1cf25"
- },
- {
-  "function": "drawAiRacerModels",
-  "text": "Improved best 8077 -> 7852 this session on rev f651faefd617b28eb407. Fixes kept: (1) sp3A/sp3B are u8, not s32 (target passes &sp+0x3a/0x3b as stack call args); (2) m2c's empty `if ((sp38[0]==1)&&(sp38[1]!=0x13)) {}` actually assigns var_ft1=D_8022E4D8, and its goto-block_15/block_11 ladder should be rewritten as a clean if / else-if / else assigning var_ft1 then one `var_fv0 = (f64)var_ft1` (removes an extra jump, -525 points). Remaining: frame -0x88 vs target -0x80; target emits sdc1 f64 saves at 0x70/0x78 and ldc1 D_8022E4B0/E0 while SN64 emits split lwc1/swc1. Diagnostic profiles: gcc-2.8.1-pm -G0 -mips3 -mgp32 -mfp32 -O1 -g = 7690 (better but not applied); KMC -O1 -g = 8808; KMC -O2-fno-expensive = 20279. Target index multiply x*0x4D0 uses shift/add chain; candidate uses sll 6 + move.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796032032.065973,
-  "score_before": 8077,
-  "score_after": 7852,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:c359e56782450c025d90171d5264f5c949d7baf5e22367c57651593cd1f1cf25"
- },
- {
-  "function": "drawAiRacerModels",
-  "text": "529-insn display-list builder; best 7852 after 915 trials/8 agents, no match. First diff: target frame -0x80 with two sdc1 spills at 0x70/0x78 vs candidate -0x88 with four swc1 at 0x78-0x84; target ldc1 f20<-D_8022E4B0 vs candidate split lwc1. Also target `sll $a0,$a0,3` vs candidate `sll $a0,$a0,5` in var_a0*0x18 index. Compiler correct: sn-n64-272-0001 7852, gcc-2.8.1-pm 7690, others 26000-46000. Real function, not boundary/not-C.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796043077.304972,
-  "score_before": 7852,
-  "score_after": 7852,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:c359e56782450c025d90171d5264f5c949d7baf5e22367c57651593cd1f1cf25"
- },
- {
-  "function": "drawAiRacerModels",
-  "text": "Best C saved at revision 7f354dc20bc426e16f32, official score 7182 (was 7702 at session start). Two verified improvements: (1) `var_a0` must be `u16` (target loads it with lhu; `s16` scored 7702, `u16` scored 7572); (2) move `var_v0 = var_s4 << 0x10;` to the TOP of the do-while body and delete the pre-loop `var_v0 = 0 << 0x10;` (7572 \u2192 7182; target computes var_v0 from $s4 before the loop). Big lead: this function looks built with sn-n64-272-0001-as0004 (0004 assembler), NOT the project default sn-n64-272-0001. compiler_experiments on the same C: default 7182/7702, as0004 5866, and as0004 + the var_v0-in-loop patch = 5476. as0004 emits the target's `sdc1 $f22,0x78($sp)` / `sdc1 $f20,0x70($sp)` callee-saved FP saves and `nop` after `jr $ra`; the default emits four `swc1`. Remaining diff under as0004: 47 reordered, 40 register, 26 stack, 14 inserted, 18 deleted. Frame still -0x88 vs target -0x80 and float loads scheduled too early. Failed: adding `(s16)` casts to the six D_80246Fxx array indexes scored 10877\u201316402 (do not repeat).",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796047422.593452,
-  "score_before": 7702,
-  "score_after": 7182,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:c359e56782450c025d90171d5264f5c949d7baf5e22367c57651593cd1f1cf25"
- },
- {
-  "function": "drawAiRacerModels",
-  "text": "7182\u21922890. Compact display-list macros with signed slot index, nested positive FP comparisons, a shared near-threshold local, and padded arrays recover control flow and 0x80 frame. The six-arg func_80234648 call is confirmed by the two stack stores at sp+0x10/+0x14; dropping them scored 8182. Remaining main split: SN saves f20\u2013f23 as words; target paired sdc1 and only one preload each of k/d. KMC diagnostic 2075 (66ef32c4e0d896ed70ad); SN -mfp64 3385.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796422627.8188858,
-  "score_before": 7182,
-  "score_after": 2890,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:5b8f9f71bc7da20af65f70bec9a9acef8057c6457cb08461f1e6f802691717f3"
- },
- {
-  "function": "drawAiRacerModels",
-  "text": "2890\u21922475 under current profile. Early D_8022E4BC load into fx matches target divisor. SN 0001-as0004 at explicit -G0 -mips3 -O1 -mgas -meb -mhard-float fixes the paired FP loads/saves and reaches 375 on saved source (366 on trial 16dc500591c6653b031e, signed compare of sel). KMC 1780; SN -mfp64 and newer compiler cores are worse. At 375, the loop backedge runs the k/d loads again with a nop slot (target runs them only in preheader and fills slot with sll), first texture offset swaps v0/v1, D4 load is two instructions too early, and rx/rz multiply operands are reversed.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796428950.3096561,
-  "score_before": 2890,
-  "score_after": 2475,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:5b8f9f71bc7da20af65f70bec9a9acef8057c6457cb08461f1e6f802691717f3"
- },
- {
-  "function": "drawAiRacerModels",
-  "text": "Ordinary profile still 2475; as0004 375 with the known reload mismatch. Moving k/d to outer scope, using local const or register or extern const, gives 560. Assigning selector clamp to index instead of sel leaves ordinary assembly unchanged. Next step: recover literal pool values for k/d from this overlay and test literal constants, whose invariant RTL can differ from loads of external symbols.\nOuter-scope FP initializers with const/register and extern const on k/d symbols under as0004; selector clamp on index under normal profile\nFP experiments 560 vs 375; selector clamp 2475 unchanged",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796432635.863225,
-  "score_before": 2475,
-  "score_after": 2475,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:5b8f9f71bc7da20af65f70bec9a9acef8057c6457cb08461f1e6f802691717f3"
- },
- {
-  "function": "drawAiRacerModels",
-  "text": "2475\u21922415 ordinary by saving hit[0] before D4 FP default. Literal trial 4a465be5c4b52da101bf reaches 100 (8 v0/v1 rows) on as0004, but varied guesses score identically: literals NOT validated, and read_data can't see the overlay pool. Named preheader loads score 500 as0004.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796435739.2388322,
-  "score_before": 2475,
-  "score_after": 2415,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:5b8f9f71bc7da20af65f70bec9a9acef8057c6457cb08461f1e6f802691717f3"
- },
- {
-  "function": "drawAiRacerModels",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Explicit as0004 -O1: signed selector consolidation 306; named preheader loads 500; mixed literal/named loads 780. Best diagnostic still 100 with both literals; their values are not validated. Ordinary candidate unchanged. Next step: recover these two overlay pool values independently before tuning the remaining register differences.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796437227.987207,
-  "score_before": 2415,
-  "score_after": 2415
- },
- {
-  "function": "drawAiRacerModels",
-  "text": "2415\u21922380 via signed selector and reducing hit buffer to 8 bytes, recovering all stack offsets. as0004 -O1 named-pool version scores 280 (trial ada3123eacf303f1e715); literal + explicit selector pointer scores 86 (4bde0981b09ade8c72d8) but constants are unverified. Data tool incorrectly classifies that unmapped overlay range as BSS, so keep named loads for now. Next step: on as0004 -O1 named-pool variant, change load placement to preheader or test typed local aggregate for the double and float to encourage the target latch scheduling.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796438178.94863,
-  "score_before": 2415,
-  "score_after": 2380,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:5b8f9f71bc7da20af65f70bec9a9acef8057c6457cb08461f1e6f802691717f3"
  }
 ]

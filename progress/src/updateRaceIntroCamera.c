@@ -37,7 +37,7 @@ extern char D_E0B3AA0[];
 extern char D_E0B3B50[];
 extern char D_E0B3BF0[];
 extern char D_E0B3C90[];
-void func_800D8CB0(void *arg0)
+/* Per-frame update for the race intro flyover: timed sound cues, exhaust smoke, and the camera sweep, then the timer and the next cue. */ void updateRaceIntroCamera(void *arg0)
 {
   s16 sp18[3];
   u16 sp20[3];

@@ -28,7 +28,7 @@ M2C_UNK updateTrackMarkerPath(void *);                      /* extern */
 M2C_UNK updateTrackMarkerMotion(void *);                      /* extern */
 M2C_UNK updateVehicleMotionEffect(void *);                      /* extern */
 M2C_UNK updateOrbitingObject(void *);                      /* extern */
-M2C_UNK func_800D8CB0(void *);                      /* extern */
+M2C_UNK updateRaceIntroCamera(void *);                      /* extern */
 M2C_UNK updateTimedObject(void *);                      /* extern */
 M2C_UNK updateRotatingMarker(void *);                      /* extern */
 extern u8 gBlinkPhase;
@@ -110,7 +110,7 @@ void updateObjectList(void) {
                 obj = nextObj;
                 break;
             case 19:
-                func_800D8CB0(obj);
+                updateRaceIntroCamera(obj);
                 obj = nextObj;
                 break;
             case 16:
