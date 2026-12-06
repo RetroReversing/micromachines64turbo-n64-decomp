@@ -24,52 +24,52 @@ typedef struct {
     u8 releaseDuration;
     u8 padC9[4];
     u8 releaseFrom;
-} SomeStruct;
+} VoiceEnvelope;
 
 /* Advances a voice's volume envelope (attack/decay/sustain/release) by one tick. */
-void updateVoiceEnvelope(SomeStruct *v) {
+void updateVoiceEnvelope(VoiceEnvelope *voice) {
     u32 elapsed;
 
-    if ((v->time >= v->releaseTime) && (v->stage < 4)) {
-        v->stage = 4;
-        v->tickCount = 1;
-        v->releaseFrom = v->level;
+    if ((voice->time >= voice->releaseTime) && (voice->stage < 4)) {
+        voice->stage = 4;
+        voice->tickCount = 1;
+        voice->releaseFrom = voice->level;
     }
-    D_800CCF98 = v->tickCount;
-    v->tickCount--;
-    if (v->tickCount == 0) {
-        v->tickCount = v->tickReload;
-        switch (v->stage) {
+    D_800CCF98 = voice->tickCount;
+    voice->tickCount--;
+    if (voice->tickCount == 0) {
+        voice->tickCount = voice->tickReload;
+        switch (voice->stage) {
         case 1:
-            elapsed = ((v->time - v->startTime) >> 8) * v->timeScale >> 0xA;
-            if ((s32)elapsed < (s32)v->attackTime) {
-                v->level = v->startLevel + (s32)(v->attackSlope * (f32)(s32)elapsed);
+            elapsed = ((voice->time - voice->startTime) >> 8) * voice->timeScale >> 0xA;
+            if ((s32)elapsed < (s32)voice->attackTime) {
+                voice->level = voice->startLevel + (s32)(voice->attackSlope * (f32)(s32)elapsed);
                 return;
             } else {
-                v->stage++;
-                v->level = v->peakLevel;
+                voice->stage++;
+                voice->level = voice->peakLevel;
                 return;
             }
         case 2:
-            elapsed = (((v->time - v->startTime) >> 8) - v->attackTime) * v->timeScale >> 0xA;
-            if ((s32)elapsed < (s32)v->decayTime) {
-                v->level = v->peakLevel + (s32)(v->decaySlope * (f32)(s32)elapsed);
+            elapsed = (((voice->time - voice->startTime) >> 8) - voice->attackTime) * voice->timeScale >> 0xA;
+            if ((s32)elapsed < (s32)voice->decayTime) {
+                voice->level = voice->peakLevel + (s32)(voice->decaySlope * (f32)(s32)elapsed);
                 return;
             } else {
-                v->stage++;
-                v->level = v->sustainLevel;
+                voice->stage++;
+                voice->level = voice->sustainLevel;
                 return;
             }
         case 3:
             break;
         case 4:
-            elapsed = ((v->time - v->releaseTime) >> 8) * v->timeScale >> 0xA;
-            if ((s32)elapsed < (s32)v->releaseDuration) {
-                v->level = v->releaseFrom - (s32)(v->releaseSlope * (f32)(s32)elapsed * (f32)v->releaseFrom);
+            elapsed = ((voice->time - voice->releaseTime) >> 8) * voice->timeScale >> 0xA;
+            if ((s32)elapsed < (s32)voice->releaseDuration) {
+                voice->level = voice->releaseFrom - (s32)(voice->releaseSlope * (f32)(s32)elapsed * (f32)voice->releaseFrom);
                 return;
             } else {
-                v->stage++;
-                v->level = 0;
+                voice->stage++;
+                voice->level = 0;
                 return;
             }
         }
