@@ -14,21 +14,21 @@ typedef s32 M2C_UNK32;
 
 void *allocEffectSlot();                              /* extern */
 
-/* Allocates an effect slot from the pool and fills in its position, size, colour and type fields from the source and offset data, returning the slot or NULL if none is free. */ /* Allocates an effect slot from the pool and fills in its position, size, colour and type fields from the source and offset data, returning the slot or NULL if none is free. */ void *spawnEffect(void *src, void *srcOffset, s16 posX, s16 posY, u8 arg4, u8 arg5, u8 arg6, u8 arg7, u8 arg8, u8 arg9, u8 arg10) {
+/* Allocates an effect slot from the pool and fills in its position, size, colour and type fields from the source and offset data, returning the slot or NULL if none is free. */ /* Allocates an effect slot from the pool and fills in its position, size, colour and type fields from the source and offset data, returning the slot or NULL if none is free. */ /* Allocates an effect slot from the pool and fills in its position, size, colour and type fields from the source and offset data, returning the slot or NULL if none is free. */ void *spawnEffect(void *src, void *srcOffset, s16 posX, s16 posY, u8 typeA, u8 typeB, u8 colourR, u8 colourG, u8 colourB, u8 colourA, u8 param) {
     u8 savedTypeA;
     u8 savedTypeB;
     void *effect;
 
-    savedTypeA = arg4;
-    savedTypeB = arg5;
+    savedTypeA = typeA;
+    savedTypeB = typeB;
     effect = allocEffectSlot();
     if (effect != NULL) {
         M2C_FIELD(effect, s16 *, 0x10) = posX;
         M2C_FIELD(effect, s16 *, 0x12) = posY;
-        M2C_FIELD(effect, u8 *, 0x14) = arg6;
-        M2C_FIELD(effect, u8 *, 0x15) = arg7;
-        M2C_FIELD(effect, u8 *, 0x16) = arg8;
-        M2C_FIELD(effect, u8 *, 0x17) = arg9;
+        M2C_FIELD(effect, u8 *, 0x14) = colourR;
+        M2C_FIELD(effect, u8 *, 0x15) = colourG;
+        M2C_FIELD(effect, u8 *, 0x16) = colourB;
+        M2C_FIELD(effect, u8 *, 0x17) = colourA;
         M2C_FIELD(effect, u16 *, 0) = (u16) M2C_FIELD(src, u16 *, 2);
         M2C_FIELD(effect, u16 *, 2) = (u16) M2C_FIELD(src, u16 *, 6);
         M2C_FIELD(effect, s16 *, 4) = (s16) (M2C_FIELD(src, u16 *, 0xA) - 4);
@@ -37,7 +37,7 @@ void *allocEffectSlot();                              /* extern */
         M2C_FIELD(effect, u16 *, 0xC) = (u16) M2C_FIELD(srcOffset, u16 *, 4);
         M2C_FIELD(effect, u8 *, 0x18) = savedTypeA;
         M2C_FIELD(effect, u8 *, 0x19) = savedTypeB;
-        M2C_FIELD(effect, s16 *, 0x1A) = (s16) (arg10 & 0xFF);
+        M2C_FIELD(effect, s16 *, 0x1A) = (s16) (param & 0xFF);
     }
     return effect;
 }
