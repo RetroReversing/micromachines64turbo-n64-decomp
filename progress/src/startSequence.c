@@ -3,7 +3,7 @@ extern char D_800964E8[];
 extern s32 sequenceCursor;
 extern s32 D_800B856C;
 
-void startSequence(s32 arg0) {
-    sequenceCursor = (s32) *(s16 *)(D_800964E8 + (arg0 * 2));
+/* Starts a race sequence for the given stage: loads its start cursor from the stage table and clears the sequence counter. */ void startSequence(s32 stage) {
+    sequenceCursor = (s32) *(s16 *)(D_800964E8 + (stage * 2));
     D_800B856C = 0;
 }
