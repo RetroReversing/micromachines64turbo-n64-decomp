@@ -4640,22 +4640,6 @@
   "score_after": 875
  },
  {
-  "function": "classifyRaceStatus",
-  "text": "Small-model attempt at func_800EB104: 2 tries.\n  best 2205 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 2540 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 2570 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nSaved 340 (O1) / 410 (own) is the closest; rewriting the loop in the target's branch order with typed globals scored 2205-2955 (lost the 8-byte frame and the reloads of the global). Only the saved C's shape kept. Not matched.",
-  "by": "manual-ef033e9930b74370",
-  "created_at": 1795810379.2890618,
-  "score_before": 410,
-  "score_after": 410
- },
- {
-  "function": "classifyRaceStatus",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_800EB104: 2 tries.\n  best 2205 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 2540 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 2570 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nSaved 340 (O1) / 410 (own) is the closest; rewriting the loop in the target's branch order with typed globals scored 2205-2955 (lost the 8-byte frame and the reloads of the global). Only the saved C's shape kept. Not matched.",
-  "by": "manual-ef033e9930b74370",
-  "created_at": 1795810379.7312698,
-  "score_before": 410,
-  "score_after": 410
- },
- {
   "function": "minChildField2",
   "text": "Small-model attempt at func_80049CA0: 4 tries.\n  best 5 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 165 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1630 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved best 5 under own profile, one regalloc row: target addu $a0,$v0,$a0 (offset first) vs ours addu $a0,$a0,$v0. Tried operand swap (same), char-pointer add (same), and removing the do-while fence (score 830: the fence is load-bearing). Not matched.",
   "by": "manual-76e9438543b140d7",
@@ -9477,15 +9461,6 @@
   "score_after": 1195
  },
  {
-  "function": "classifyRaceStatus",
-  "text": "Not matched. Best (2270, revision b74db40a773401560a94): structure uses `||` for the type test (0x70 == 7 || == 0xB), do/while loop over base+i+0x75 with `c==5 | c==0x11` as bitwise OR of booleans, and `ret = ((c==6)|(c==0xA))==0`. Target has a frame (`addiu sp,-8`) which my frame[8] array provides. Target differences: the type test compiles as `beq v1,7 -> body; bne v1,0xB -> return 2` (my || form gives xori/sltiu/beqz chains); the target reloads D_80096A0C via lui/lw at the loop-continue point (not a cached base); a2 is the return register and is kept across the loop. Tried: early return form for the type test (3630, worse); -O1 -g with a cached base pointer (4170). Next step: write the type test as nested ifs (if (t == 7) goto body; if (t != 0xB) return 2;) and reload the global at the loop continue, keeping ret in the return register.",
-  "by": "claude-haiku-7",
-  "created_at": 1795917575.661798,
-  "score_before": 3970,
-  "score_after": 2270,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dc9ff89d621558adc9a7b5440a1de1a2c99db22b9398f4a4470b388cfc073bde"
- },
- {
   "function": "func_800E7858",
   "text": "Best 265 (36/36 insns, control flow matches). Remaining diffs are register/order only: target computes a0+idx then lbu into $v0, and sign-extends arg2 into $v1 after the load; candidate loads into $v1 and puts arg2 in $v0. Tried this session on bacdc59dcebdf5c9be40: (s8*)->(u8*) base cast in all three loads (265), (s32)arg0 with (b+arg2)<<3 (265), reordering arg0 in the t0 sum (270, worse). Next step: try making the arg2 sign-extension a separate local declared after the switch (s32 c = arg2;) so its register lifetime starts after the load, or try a volatile-free reorder of the default/goto path.",
   "by": "claude-haiku-5",
@@ -10558,15 +10533,6 @@
   "score_after": 4000
  },
  {
-  "function": "classifyRaceStatus",
-  "text": "Near match: revision 316d3517de6362b021ec scores 285 with project KMC -O2 and 115 with KMC -O2 -g. Base-plus-index byte load recovered both target addu instructions. Only KMC -O2 -g blocker is missing move $v1,$v0 after loading D_80096A0C; candidate loads directly into $v1. Tried pointer/integer types, count-first/direct-global forms, union/struct temporaries, reload removal, local repairs, compilers and flags without improvement.",
-  "by": "opencode-hungerg-free-2",
-  "created_at": 1795919120.434172,
-  "score_before": 2270,
-  "score_after": 285,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dc9ff89d621558adc9a7b5440a1de1a2c99db22b9398f4a4470b388cfc073bde"
- },
- {
   "function": "func_800CE950",
   "text": "Best 30 (99.0%), revision fec76e54237e0bd5e2dc (same C as the 7ad13f04a6b460f6fb0a recheck). Only diff: register choice. Target holds cell in $v0 and the stored value in $v1 (`subu v0; sll v0,v0,3; addu v1,v0,a1; addu at,at,v0; sw v1`); ours holds cell in $v1 and value in $v0. Tried earlier: integer-add value form (30), cell = ((i*8)-i)*8 with no t (35), and several declaration/temporary variants; 20 compiles with no better score. Next step: a pointer-typed local `s32 *p = (s32 *)(D_801DF460 + cell)` and store `*p = value`, which changes which temp gets the sll result.",
   "by": "claude-haiku-6",
@@ -11267,15 +11233,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:79075e07034e9e1783397f923467dc7c1bd9869bc4c017153f055fe81f3117ca"
  },
  {
-  "function": "classifyRaceStatus",
-  "text": "Not matched under the function's own profile; saved best stays 285 (rev 316d3517de6362b021ec). Target structure, decoded from assembly: frame `addiu sp,-8`; t=D[0x70]; if (t==7) goto body; if (t!=0xB) return 2 (a2=2); body: count=D[0x6E]; i=0; if (count<=0) return 2; loop: c=D[i+0x75]; if (c==5||c==0x11) { i++; if (i<count) continue; return 2 } else { return !(c==6||c==0xA) }. Note the return value lives in $a2 and the loop reloads the global base (lui/lw) at the loop bottom. Tried this session: clean if/else version with `||` (3235) and with nested `if (t!=7){if(t!=0xB)return 2;}` plus cached `p` and `u8 frame[8]` (2655); both worse than 285. The notes say 115 under KMC -O2 -g with the base-plus-index load. Next step: under that profile, emit the loop as `do { c = base[i+0x75]; ... } while` with the `return 2` path explicit, and try try_compiler for the frame; the remaining diff is the missing `move $v1,$v0` after the global load.",
-  "by": "claude-haiku-4",
-  "created_at": 1795920102.694905,
-  "score_before": 285,
-  "score_after": 285,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dc9ff89d621558adc9a7b5440a1de1a2c99db22b9398f4a4470b388cfc073bde"
- },
- {
   "function": "accumulateElapsedTime",
   "text": "Tried: (1) saved-best C recompiled, score 3476 (71.2%). Target has 0x38 frame, sw $ra at 0x20, s3 as the global base; candidate has 0x30 frame and s2 base. Target also has 6x `and $a0,$v0,$a0`/`and $a1,$v1,$a1` with `addiu $a0,$zero,0`, `addiu $a1,$zero,1`, which the C does not yet explain. (2) Whole-u64 rewrite of the shifts (x=hi<<32|lo, pass x>>1 as one u64): worse, 6275. Moving on after 2 compiles with no improvement (budget 3). Next step: read get_assembly(function=\"func_80066E04\", start=40, limit=40, focus=\"page\") and find the C expression producing `lo & 1` and `hi & 0` in the else branches; add that term to revision c4cf34b335c16ac8928f, keeping the 3-arg func_80075320 call shape. Do not retry the whole-u64 rewrite.",
   "by": "claude-haiku-5",
@@ -11884,15 +11841,6 @@
   "score_before": 395,
   "score_after": 395,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:621389db353876fb161a7494a17896e046039e0a17f2c997cf1762e2ebbff2f5"
- },
- {
-  "function": "classifyRaceStatus",
-  "text": "Two clean rewrites this session scored worse than the saved best 285: (a) `if (t != 7 && t != 0xB) return 2;` scored 3500 (compiles to xori/sltu chains instead of beq/bne); (b) nested `if (t != 7) { if (t != 0xB) return 2; }` scored 2905 (the target's second branch and count load are mis-scheduled, and the `lui/lw` for D_80096A0C is emitted into the wrong block). Saved best 285 remains. Next step: start from saved_best and keep the target's `beq $v1,$v0` on 7 with `move $v0,$a2` return forms; the m2c candidate under gcc-2.7.2-kmc -O2 -g scored 115 and is the closest known shape.",
-  "by": "claude-haiku-2",
-  "created_at": 1795921083.5204968,
-  "score_before": 285,
-  "score_after": 285,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dc9ff89d621558adc9a7b5440a1de1a2c99db22b9398f4a4470b388cfc073bde"
  },
  {
   "function": "advanceRacerPosition",
@@ -12543,15 +12491,6 @@
   "score_before": 135,
   "score_after": 135,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a9c9a92885fd85f5efdbae681b60f676ae29da180a5ff634fd7c4949ab6556b"
- },
- {
-  "function": "classifyRaceStatus",
-  "text": "Not matched. Saved best stays 285 (rev 316d3517de6362b021ec). Four compiles this session, none better: 2675, 3340, 2170, 3435. Structure is right in the best-shaped attempts (the target's `lbu $v1,0x70` then `bne 0xB` returning a2=2, then a blez on count, then the 5/0x11 loop with a D reload inside the increment block). The remaining gap is the t==7||t==0xB test: the target compares t with 7 and branches with beq straight to the body, but C `||` gives xori/sltiu/or. The `if (t!=7) { if (t!=0xB) goto done; }` form gets the branches but puts the pointer in $v1/$a0 instead of $v0 and loses the preset a2 move. Next step: start from saved 285 and change only the first test to the nested-if form, keeping a2 (r) preset to 2 before any branch.",
-  "by": "claude-haiku-1",
-  "created_at": 1795922114.793334,
-  "score_before": 285,
-  "score_after": 285,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dc9ff89d621558adc9a7b5440a1de1a2c99db22b9398f4a4470b388cfc073bde"
  },
  {
   "function": "spawnTrackMarkerNode",
@@ -13268,15 +13207,6 @@
   "score_before": 150,
   "score_after": 150,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3bd29ccc1b484aab8b8722a3eaaf5f14582e2836cfca95b828b127cd60bc0ae9"
- },
- {
-  "function": "classifyRaceStatus",
-  "text": "Best saved C (rev 316d3517de6362b021ec) scores 285 under the claim's gcc-2.7.2-kmc -O2 profile; under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float the SAME C scores 115 (97.3%) with only 3 register diffs + one missing instruction. Compiler map says SN64 0001 -O1 is the real compiler; the assigned KMC -O2 profile is wrong. Residual under SN64: target has `addu $v1,$v0,$zero` (move v1,v0) right after body's `lui/lw D_80096A0C`, before `lbu $v0,0x6E($v0)`; ours loads D directly into v1. All else (loop, epilogue, frame) matches. Tried: count read direct from D vs pointer local (no change), separate loop-base pointer var (extra `addu v1,v0,a1` at increment, score 230/240), u32-cast base (240), volatile count load (315), single pointer for whole function (335), switch form (still 115), clean m2c goto-loop (much worse). gcc -g and sn-n64-0001-as0004 also 115; 0004/0006 = 315, 970404 = 1272. Need a source form that makes GCC allocate the count-load base pseudo to v0 (coalescing with the lbu result) and a second, longer-lived base pseudo to v1; once exact under SN64, call suggest(function, compiler, flags, source) to save the profile.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795924564.247551,
-  "score_before": 285,
-  "score_after": 285,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dc9ff89d621558adc9a7b5440a1de1a2c99db22b9398f4a4470b388cfc073bde"
  },
  {
   "function": "getRacerSetupIndex",
@@ -24127,14 +24057,6 @@
   "score_after": 10
  },
  {
-  "function": "classifyRaceStatus",
-  "text": "Profile probe: this saved C scores 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (8 of its 12 nearest matched neighbours were built with it), 410 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795827305.571467,
-  "score_before": 410,
-  "score_after": 340
- },
- {
   "function": "isPointOnScreen",
   "text": "Profile probe: this saved C scores 4 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (258 functions of this project were built with it), 604 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -25414,15 +25336,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
  },
  {
-  "function": "classifyRaceStatus",
-  "text": "Hard claim: best C (rev 316d3517de6362b021ec) is 285 under assigned gcc-2.7.2-kmc -O2 (no -g), but the SAME C scores 115 (97.3%) under gcc-2.7.2-kmc -O1/-O2 -g and SN64 0001 -O1/-O2/-O3. Assigned profile is likely wrong: target has an 8-byte frame and `addiu sp,sp,8; jr; nop` epilogue that only -g/SN64 profiles reproduce; no-g puts stack restore in jr delay slot. Residual under all 115 profiles: exactly one missing instruction, target `addu $v1,$v0,$zero` right after body's `lui/lw D_80096A0C` and before `lbu $v0,0x6E(v0)`; ours keeps D in v1 and loads count from v1 (3 register diffs + branch-offset shifts follow). Target then uses v1 as loop base (`addu $v0,$v1,$a1`) and reloads D into v1 at loop bottom. Tried (no improvement over 115): second pointer var assigned from D (CSE merges it), copy var from count pointer (copy appears after lbu into t0, 130/640), struct GameState draft (2595), natural for-loop (1145), integer pointer copy (455), s32 locals (115), inlined address expressions (455), prove_chain over 8 copy/regalloc families (378 children, none beat 285). Next: the missing move is a regalloc/copy-pseudo artifact; create two NON-CSE-able pseudos for the body D load (low-priority count base dying at lbu, high-priority loop base live across loop) under KMC -O1 -g, e.g. volatile alias for count read or typed struct field staging. suggest() refuses non-exact C, so only suggest the -g/SN64 profile once exact.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795973873.9954119,
-  "score_before": 285,
-  "score_after": 285,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dc9ff89d621558adc9a7b5440a1de1a2c99db22b9398f4a4470b388cfc073bde"
- },
- {
   "function": "func_80225218_code_80222D60",
   "text": "Best 325 (SN64 GCC -O1). Target: ptr = arg0*0x510+0xA8+D_80096A0C in a1, D_80096A0C base in a0, all constants/return values materialized directly in $v0 in branch delay slots. Saved best uses two sentinel_const locals (=7) to force prologue registers right (base a0, ptr a1), but those sentinels then occupy a3/a2, so constants 7/0/1 land in a3/a2 and var_v0 needs `move v0,a2` at return; branch targets end up 0x84 vs target 0x88. Literal-constant version scores 435: constants land in v0 correctly but the whole base/ptr shifts to a1/a2 and return to a0. Tried one sentinel, u8 sentinel: all still 325 with same diff. Need a way to keep base a0/ptr a1 without live sentinel locals occupying a2/a3.\ntwo sentinel locals; literal constants; one sentinel; u8 sentinel for second comparison\nsentinel variants all 325 with constants in a3/a2; literal 435 with base/ptr shifted to a1/a2",
   "by": "opencode-hy4-flash-free-3",
@@ -25760,14 +25673,6 @@
   "created_at": 1795977089.349694,
   "score_before": 25,
   "score_after": 25
- },
- {
-  "function": "classifyRaceStatus",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best C (rev 316d3517de6362b021ec) scores 285 under the claim's assigned gcc-2.7.2-kmc -O2, but the SAME C scores 115 (97.3%) under sn-n64-272-0001 -O1 (compiler map says SN64 0001 is the real compiler for this unit). Target: 42 insns, 8-byte frame, epilogue addiu sp,8 / jr / nop. Residual under SN64 is ONLY: target has `lui $v0,%hi(D); lw $v0,%lo(D)($v0); addu $v1,$v0,$zero; lbu $v0,0x6E($v0)` after the state branch; ours has D in $v1 and `lbu $v0,0x6E($v1)`, i.e. the explicit pointer copy into $v1 is missing (3 regalloc diffs follow from it). Everything else (branch order, bnel delay slot, loop back-edge reload of D, sltiu comparisons, constants 7/0xB/5/0x11/6/0xA/2) matches. Tried and failed to emit that copy: two distinct pointer locals assigned from D; explicit `var = p` copy (dead-code eliminated); integer reuse t=(s32)D; base=(u8*)t; t=*(t+0x6E); M2C_FIELD draft; sn-n64-272-0004/-0006 (315); -O2/-O3 and -fno-cse-follow-jumps (all still 115); -fno-cse/-fno-copyprop/-fno-regmove do not compile. A struct with a zero-offset field (`base = &q->f0`) DOES emit a copy but into $a0 and uses it for the 0x6E load (score 1485) \u2014 wrong register/order.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795977241.4520462,
-  "score_before": 285,
-  "score_after": 285
  },
  {
   "function": "findFreeMenuSlot",
@@ -56396,5 +56301,100 @@
   "score_before": 3430,
   "score_after": 3430,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
+ },
+ {
+  "function": "classifyRaceStatus",
+  "text": "Small-model attempt at func_800EB104: 2 tries.\n  best 2205 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 2540 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 2570 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nSaved 340 (O1) / 410 (own) is the closest; rewriting the loop in the target's branch order with typed globals scored 2205-2955 (lost the 8-byte frame and the reloads of the global). Only the saved C's shape kept. Not matched.",
+  "by": "manual-ef033e9930b74370",
+  "created_at": 1795810379.2890618,
+  "score_before": 410,
+  "score_after": 410
+ },
+ {
+  "function": "classifyRaceStatus",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_800EB104: 2 tries.\n  best 2205 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 2540 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 2570 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nSaved 340 (O1) / 410 (own) is the closest; rewriting the loop in the target's branch order with typed globals scored 2205-2955 (lost the 8-byte frame and the reloads of the global). Only the saved C's shape kept. Not matched.",
+  "by": "manual-ef033e9930b74370",
+  "created_at": 1795810379.7312698,
+  "score_before": 410,
+  "score_after": 410
+ },
+ {
+  "function": "classifyRaceStatus",
+  "text": "Not matched. Best (2270, revision b74db40a773401560a94): structure uses `||` for the type test (0x70 == 7 || == 0xB), do/while loop over base+i+0x75 with `c==5 | c==0x11` as bitwise OR of booleans, and `ret = ((c==6)|(c==0xA))==0`. Target has a frame (`addiu sp,-8`) which my frame[8] array provides. Target differences: the type test compiles as `beq v1,7 -> body; bne v1,0xB -> return 2` (my || form gives xori/sltiu/beqz chains); the target reloads D_80096A0C via lui/lw at the loop-continue point (not a cached base); a2 is the return register and is kept across the loop. Tried: early return form for the type test (3630, worse); -O1 -g with a cached base pointer (4170). Next step: write the type test as nested ifs (if (t == 7) goto body; if (t != 0xB) return 2;) and reload the global at the loop continue, keeping ret in the return register.",
+  "by": "claude-haiku-7",
+  "created_at": 1795917575.661798,
+  "score_before": 3970,
+  "score_after": 2270,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dc9ff89d621558adc9a7b5440a1de1a2c99db22b9398f4a4470b388cfc073bde"
+ },
+ {
+  "function": "classifyRaceStatus",
+  "text": "Near match: revision 316d3517de6362b021ec scores 285 with project KMC -O2 and 115 with KMC -O2 -g. Base-plus-index byte load recovered both target addu instructions. Only KMC -O2 -g blocker is missing move $v1,$v0 after loading D_80096A0C; candidate loads directly into $v1. Tried pointer/integer types, count-first/direct-global forms, union/struct temporaries, reload removal, local repairs, compilers and flags without improvement.",
+  "by": "opencode-hungerg-free-2",
+  "created_at": 1795919120.434172,
+  "score_before": 2270,
+  "score_after": 285,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dc9ff89d621558adc9a7b5440a1de1a2c99db22b9398f4a4470b388cfc073bde"
+ },
+ {
+  "function": "classifyRaceStatus",
+  "text": "Not matched under the function's own profile; saved best stays 285 (rev 316d3517de6362b021ec). Target structure, decoded from assembly: frame `addiu sp,-8`; t=D[0x70]; if (t==7) goto body; if (t!=0xB) return 2 (a2=2); body: count=D[0x6E]; i=0; if (count<=0) return 2; loop: c=D[i+0x75]; if (c==5||c==0x11) { i++; if (i<count) continue; return 2 } else { return !(c==6||c==0xA) }. Note the return value lives in $a2 and the loop reloads the global base (lui/lw) at the loop bottom. Tried this session: clean if/else version with `||` (3235) and with nested `if (t!=7){if(t!=0xB)return 2;}` plus cached `p` and `u8 frame[8]` (2655); both worse than 285. The notes say 115 under KMC -O2 -g with the base-plus-index load. Next step: under that profile, emit the loop as `do { c = base[i+0x75]; ... } while` with the `return 2` path explicit, and try try_compiler for the frame; the remaining diff is the missing `move $v1,$v0` after the global load.",
+  "by": "claude-haiku-4",
+  "created_at": 1795920102.694905,
+  "score_before": 285,
+  "score_after": 285,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dc9ff89d621558adc9a7b5440a1de1a2c99db22b9398f4a4470b388cfc073bde"
+ },
+ {
+  "function": "classifyRaceStatus",
+  "text": "Two clean rewrites this session scored worse than the saved best 285: (a) `if (t != 7 && t != 0xB) return 2;` scored 3500 (compiles to xori/sltu chains instead of beq/bne); (b) nested `if (t != 7) { if (t != 0xB) return 2; }` scored 2905 (the target's second branch and count load are mis-scheduled, and the `lui/lw` for D_80096A0C is emitted into the wrong block). Saved best 285 remains. Next step: start from saved_best and keep the target's `beq $v1,$v0` on 7 with `move $v0,$a2` return forms; the m2c candidate under gcc-2.7.2-kmc -O2 -g scored 115 and is the closest known shape.",
+  "by": "claude-haiku-2",
+  "created_at": 1795921083.5204968,
+  "score_before": 285,
+  "score_after": 285,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dc9ff89d621558adc9a7b5440a1de1a2c99db22b9398f4a4470b388cfc073bde"
+ },
+ {
+  "function": "classifyRaceStatus",
+  "text": "Not matched. Saved best stays 285 (rev 316d3517de6362b021ec). Four compiles this session, none better: 2675, 3340, 2170, 3435. Structure is right in the best-shaped attempts (the target's `lbu $v1,0x70` then `bne 0xB` returning a2=2, then a blez on count, then the 5/0x11 loop with a D reload inside the increment block). The remaining gap is the t==7||t==0xB test: the target compares t with 7 and branches with beq straight to the body, but C `||` gives xori/sltiu/or. The `if (t!=7) { if (t!=0xB) goto done; }` form gets the branches but puts the pointer in $v1/$a0 instead of $v0 and loses the preset a2 move. Next step: start from saved 285 and change only the first test to the nested-if form, keeping a2 (r) preset to 2 before any branch.",
+  "by": "claude-haiku-1",
+  "created_at": 1795922114.793334,
+  "score_before": 285,
+  "score_after": 285,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dc9ff89d621558adc9a7b5440a1de1a2c99db22b9398f4a4470b388cfc073bde"
+ },
+ {
+  "function": "classifyRaceStatus",
+  "text": "Best saved C (rev 316d3517de6362b021ec) scores 285 under the claim's gcc-2.7.2-kmc -O2 profile; under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float the SAME C scores 115 (97.3%) with only 3 register diffs + one missing instruction. Compiler map says SN64 0001 -O1 is the real compiler; the assigned KMC -O2 profile is wrong. Residual under SN64: target has `addu $v1,$v0,$zero` (move v1,v0) right after body's `lui/lw D_80096A0C`, before `lbu $v0,0x6E($v0)`; ours loads D directly into v1. All else (loop, epilogue, frame) matches. Tried: count read direct from D vs pointer local (no change), separate loop-base pointer var (extra `addu v1,v0,a1` at increment, score 230/240), u32-cast base (240), volatile count load (315), single pointer for whole function (335), switch form (still 115), clean m2c goto-loop (much worse). gcc -g and sn-n64-0001-as0004 also 115; 0004/0006 = 315, 970404 = 1272. Need a source form that makes GCC allocate the count-load base pseudo to v0 (coalescing with the lbu result) and a second, longer-lived base pseudo to v1; once exact under SN64, call suggest(function, compiler, flags, source) to save the profile.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795924564.247551,
+  "score_before": 285,
+  "score_after": 285,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dc9ff89d621558adc9a7b5440a1de1a2c99db22b9398f4a4470b388cfc073bde"
+ },
+ {
+  "function": "classifyRaceStatus",
+  "text": "Profile probe: this saved C scores 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (8 of its 12 nearest matched neighbours were built with it), 410 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795827305.571467,
+  "score_before": 410,
+  "score_after": 340
+ },
+ {
+  "function": "classifyRaceStatus",
+  "text": "Hard claim: best C (rev 316d3517de6362b021ec) is 285 under assigned gcc-2.7.2-kmc -O2 (no -g), but the SAME C scores 115 (97.3%) under gcc-2.7.2-kmc -O1/-O2 -g and SN64 0001 -O1/-O2/-O3. Assigned profile is likely wrong: target has an 8-byte frame and `addiu sp,sp,8; jr; nop` epilogue that only -g/SN64 profiles reproduce; no-g puts stack restore in jr delay slot. Residual under all 115 profiles: exactly one missing instruction, target `addu $v1,$v0,$zero` right after body's `lui/lw D_80096A0C` and before `lbu $v0,0x6E(v0)`; ours keeps D in v1 and loads count from v1 (3 register diffs + branch-offset shifts follow). Target then uses v1 as loop base (`addu $v0,$v1,$a1`) and reloads D into v1 at loop bottom. Tried (no improvement over 115): second pointer var assigned from D (CSE merges it), copy var from count pointer (copy appears after lbu into t0, 130/640), struct GameState draft (2595), natural for-loop (1145), integer pointer copy (455), s32 locals (115), inlined address expressions (455), prove_chain over 8 copy/regalloc families (378 children, none beat 285). Next: the missing move is a regalloc/copy-pseudo artifact; create two NON-CSE-able pseudos for the body D load (low-priority count base dying at lbu, high-priority loop base live across loop) under KMC -O1 -g, e.g. volatile alias for count read or typed struct field staging. suggest() refuses non-exact C, so only suggest the -g/SN64 profile once exact.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795973873.9954119,
+  "score_before": 285,
+  "score_after": 285,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dc9ff89d621558adc9a7b5440a1de1a2c99db22b9398f4a4470b388cfc073bde"
+ },
+ {
+  "function": "classifyRaceStatus",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best C (rev 316d3517de6362b021ec) scores 285 under the claim's assigned gcc-2.7.2-kmc -O2, but the SAME C scores 115 (97.3%) under sn-n64-272-0001 -O1 (compiler map says SN64 0001 is the real compiler for this unit). Target: 42 insns, 8-byte frame, epilogue addiu sp,8 / jr / nop. Residual under SN64 is ONLY: target has `lui $v0,%hi(D); lw $v0,%lo(D)($v0); addu $v1,$v0,$zero; lbu $v0,0x6E($v0)` after the state branch; ours has D in $v1 and `lbu $v0,0x6E($v1)`, i.e. the explicit pointer copy into $v1 is missing (3 regalloc diffs follow from it). Everything else (branch order, bnel delay slot, loop back-edge reload of D, sltiu comparisons, constants 7/0xB/5/0x11/6/0xA/2) matches. Tried and failed to emit that copy: two distinct pointer locals assigned from D; explicit `var = p` copy (dead-code eliminated); integer reuse t=(s32)D; base=(u8*)t; t=*(t+0x6E); M2C_FIELD draft; sn-n64-272-0004/-0006 (315); -O2/-O3 and -fno-cse-follow-jumps (all still 115); -fno-cse/-fno-copyprop/-fno-regmove do not compile. A struct with a zero-offset field (`base = &q->f0`) DOES emit a copy but into $a0 and uses it for the 0x6E load (score 1485) \u2014 wrong register/order.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795977241.4520462,
+  "score_before": 285,
+  "score_after": 285
  }
 ]
