@@ -11,7 +11,7 @@ extern s32 D_800BBE00;
 extern s32 D_800BBE04[];
 extern s32 D_800BD0A0[];
 
-void func_8022626C_code_80222D60(void) {
+void initMenuPanelsScreen(void) {
     s32 temp_a0;
     s32 var_a1;
     s8 *flag;

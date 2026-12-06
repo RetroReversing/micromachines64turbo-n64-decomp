@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8022626C_code_80222D60();              /* extern */
+M2C_UNK initMenuPanelsScreen();              /* extern */
 extern void *gameState;
 extern s32 D_802286F0_code_80222D60;
 
 void func_80227264_code_80222D60(void) {
     D_802286F0_code_80222D60 = 0xFFFF;
     M2C_FIELD(gameState, s8 *, 0x86) = 0;
-    func_8022626C_code_80222D60();
+    initMenuPanelsScreen();
 }

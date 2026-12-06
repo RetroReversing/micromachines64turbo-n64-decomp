@@ -7776,6 +7776,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c5683197c618092a7afeb7db5f7a236ceeef13578bfed4c84c4ffcd72da8262"
  },
  {
+  "function": "spawnRacerDustEffect",
+  "text": "Best is 395 with 10 differing rows, all cascading from placement/lifetime of the 0x7D0 multiplier. Target loads it once into s7 in the bgtz delay slot before the D_800C40E4 test; candidate loads it after the null test, uses a0 for the first mult and s7 for the second. Tried: s16 local initialized at declaration (same 395/output), direct 0x7D0 literals (2489, lost s7 frame and changed division lowering), s32 local historically (2489). Keep the saved-best s16 local and m2c arithmetic.",
+  "by": "opencode-hungerg-free-3",
+  "created_at": 1795915092.922993,
+  "score_before": 395,
+  "score_after": 395,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6f3ee84931bbcacb5c300b308dea00b68cdc182bff6aa2900242cf999f46bf6b"
+ },
+ {
   "function": "func_8023F3A8_code_8022EED0",
   "text": "Best candidate rev 59c633fa922d6f796b54: score 3335 (82%). Gain came from casting the D_800BCFA9 pointer to s8* before subtracting 0x205 (`((s8 *) inline_fn2()) - 0x205`), which fixed the addiu operand. Remaining: branch polarity in the temp_v1 == 4 / <5 / <3 chain (target branches `beqz $v0,0x148` to the shared store where the candidate branches on the wrong test), the second-half `beq $v1,$v0` / `bnez $v1` pair, and the `* 0x134` indexing (target uses sll/addu shape). Register swap s1/s2 follows from the branch fix. Next step: rewrite the first temp_v1 chain as `if (temp_v1 == 4) {...} else if (temp_v1 < 5) {...}` with the shared store in the else arm, then recompile and check the branch polarity.",
   "by": "claude-haiku-5",
@@ -16274,6 +16283,15 @@
   "score_after": 1195
  },
  {
+  "function": "spawnRacerDustEffect",
+  "text": "Best 245 (98.5%), not exact (revision 0121ca9235179a57be24). Wins: a local `s16 k` set to 0x7D0 at function top (before the D_8010FB00 stores) keeps the multiply as `mult`, not shifts; `v1 = *(s32 *)((s8 *)arg0 + 0);` loaded into a temp before the first store puts the lw in the mult latency slot. Rejected: literal 0x7D0 (2489); `k` set mid-block (920); `k` removed from top (1265); operand swap `(v0/0x1000)+(v1<<8)` (250); `v0 = v0 / 0x1000;` as a separate statement (400, the division moves to $a0 and stays there). Remaining diff: the signed /0x1000 is computed into $a0 (`move $a0,$v0; addiu $a0,$v0,0xfff; sra $v0,$a0,0xc`) while the target does it in place in $v0, and the `sll $v1,$v1,8` is scheduled after the division in the target. Next step: try a s32 temp declared before the block (`s32 q;` then `q = v0 / 0x1000;` used in the first store), or move the `sll` of v1 to after the division.",
+  "by": "claude-haiku-4",
+  "created_at": 1795933664.579623,
+  "score_before": 395,
+  "score_after": 245,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6f3ee84931bbcacb5c300b308dea00b68cdc182bff6aa2900242cf999f46bf6b"
+ },
+ {
   "function": "updateRaceStartTimer",
   "text": "Not matched. Best now 823 (95.1%), revision d78901391fa04c1a943f: a clean C rewrite with `s32 one = 1` as a named local (this is the trick that moved the score from ~3000 to ~1225), n = (s16)t with t an s32, the store back via *(u16*), `D_800941A4 = 1` as a literal, and the 0x12C/0xFA choice written as two calls with the same arguments. Remaining diffs: the target frame is 0x30 with ra at 0x2c and no s3, mine is 0x38 with ra at 0x30 and uses s3 (extra live value, probably `one` or `i` surviving across the loop), and the target keeps constant 1 in $s2 and the counter in $s1 while mine swaps them.\nTried and not helpful: reordering the declarations of one/n (no effect, 1225); a literal `D_800941A4 = 1` with `one` used only later (823, the best); the earlier version with s16 n and the constant in a plain assignment (3030-3150).\nNext step: drop `i` and `d`/`q` to block scope inside the branches that use them, or write the loop with a pointer walk (`for (p = D_802081A8; p < D_802081A8 + n*0x270...)` is wrong, so keep the index) to remove the extra live register. Then compile and check the frame size first, registers last.",
   "by": "claude-haiku-1",
@@ -17323,6 +17341,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:05d0497e1914e77af82a6c1c05e0488f509f7e3748cfa519ab87be57310b5b5a"
  },
  {
+  "function": "spawnRacerDustEffect",
+  "text": "Best 245 (98.5%), revision 0121ca9235179a57be24, rechecked. Remaining diff is scheduling of the two multiply sites: the target loads `lw $v1,(arg0)` and does `mult $v0,$s7` before the `sll`s, and keeps the second product in $v0 for the `addiu 0xfff` rounding; mine emits an extra `move $a0,$v0` and uses $a0 for the rounded value. Earlier local-variable placements (k at top, literal 0x7D0, mid-block k) were worse. Next step: write the rounding as `t = (product + 0xFFF) >> 12` with its own s32 temp used only there, so GCC stops copying the product into $a0.",
+  "by": "claude-haiku-1",
+  "created_at": 1795938022.788362,
+  "score_before": 245,
+  "score_after": 245,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6f3ee84931bbcacb5c300b308dea00b68cdc182bff6aa2900242cf999f46bf6b"
+ },
+ {
   "function": "func_8006F190",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released to stop cleanly when session capacity was nearly used. Notes from the previous claims stand. Note for the next agent: the 1000-score candidate under sn-n64-272-0001-as0004 is the one to start from, and the open items are the bc1f/bc1fl branch form, the v0/v1 swap, the missing sll/sra truncation in the angle/9 division, and the f0/f2 FP register allocation. Also check D_80027500 is set up as extern data, since the linker reported a data mismatch there.",
   "by": "claude-haiku-2",
@@ -18123,6 +18150,14 @@
   "score_before": 305,
   "score_after": 305,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:335534c394d274ad89c1e4639ac9e691c97d5d58dde03e4db59193d8acd9c52a"
+ },
+ {
+  "function": "spawnRacerDustEffect",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond one try_local_repairs probe (baseline 245 rechecked, no patch kept). Its generated variants were type-width hacks (s16 func_8006D79C param, s16 stores for the s32 p+0/p+4 fields, typedef member structs) and one reported 'progress changed while compiling', with no variant score shown, so none was judged. Next step: keep the saved 245 C; the open diff is scheduling of the two mult sites (target loads (arg0) and mults $v0,$s7 before the sll's, and keeps the second product in $v0 for the addiu 0xfff rounding; mine adds a move $a0,$v0). Try compile_patch on the rounding expression order only, not on types.",
+  "by": "claude-haiku-7",
+  "created_at": 1795939935.6244779,
+  "score_before": 245,
+  "score_after": 245
  },
  {
   "function": "func_800F8178_code_800F784C",
@@ -53417,38 +53452,12 @@
   "score_after": null
  },
  {
-  "function": "spawnRacerDustEffect",
-  "text": "Best is 395 with 10 differing rows, all cascading from placement/lifetime of the 0x7D0 multiplier. Target loads it once into s7 in the bgtz delay slot before the D_800C40E4 test; candidate loads it after the null test, uses a0 for the first mult and s7 for the second. Tried: s16 local initialized at declaration (same 395/output), direct 0x7D0 literals (2489, lost s7 frame and changed division lowering), s32 local historically (2489). Keep the saved-best s16 local and m2c arithmetic.",
-  "by": "opencode-hungerg-free-3",
-  "created_at": 1795915092.922993,
-  "score_before": 395,
-  "score_after": 395,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6f3ee84931bbcacb5c300b308dea00b68cdc182bff6aa2900242cf999f46bf6b"
- },
- {
-  "function": "spawnRacerDustEffect",
-  "text": "Best 245 (98.5%), not exact (revision 0121ca9235179a57be24). Wins: a local `s16 k` set to 0x7D0 at function top (before the D_8010FB00 stores) keeps the multiply as `mult`, not shifts; `v1 = *(s32 *)((s8 *)arg0 + 0);` loaded into a temp before the first store puts the lw in the mult latency slot. Rejected: literal 0x7D0 (2489); `k` set mid-block (920); `k` removed from top (1265); operand swap `(v0/0x1000)+(v1<<8)` (250); `v0 = v0 / 0x1000;` as a separate statement (400, the division moves to $a0 and stays there). Remaining diff: the signed /0x1000 is computed into $a0 (`move $a0,$v0; addiu $a0,$v0,0xfff; sra $v0,$a0,0xc`) while the target does it in place in $v0, and the `sll $v1,$v1,8` is scheduled after the division in the target. Next step: try a s32 temp declared before the block (`s32 q;` then `q = v0 / 0x1000;` used in the first store), or move the `sll` of v1 to after the division.",
-  "by": "claude-haiku-4",
-  "created_at": 1795933664.579623,
-  "score_before": 395,
-  "score_after": 245,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6f3ee84931bbcacb5c300b308dea00b68cdc182bff6aa2900242cf999f46bf6b"
- },
- {
-  "function": "spawnRacerDustEffect",
-  "text": "Best 245 (98.5%), revision 0121ca9235179a57be24, rechecked. Remaining diff is scheduling of the two multiply sites: the target loads `lw $v1,(arg0)` and does `mult $v0,$s7` before the `sll`s, and keeps the second product in $v0 for the `addiu 0xfff` rounding; mine emits an extra `move $a0,$v0` and uses $a0 for the rounded value. Earlier local-variable placements (k at top, literal 0x7D0, mid-block k) were worse. Next step: write the rounding as `t = (product + 0xFFF) >> 12` with its own s32 temp used only there, so GCC stops copying the product into $a0.",
-  "by": "claude-haiku-1",
-  "created_at": 1795938022.788362,
-  "score_before": 245,
-  "score_after": 245,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6f3ee84931bbcacb5c300b308dea00b68cdc182bff6aa2900242cf999f46bf6b"
- },
- {
-  "function": "spawnRacerDustEffect",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked beyond one try_local_repairs probe (baseline 245 rechecked, no patch kept). Its generated variants were type-width hacks (s16 func_8006D79C param, s16 stores for the s32 p+0/p+4 fields, typedef member structs) and one reported 'progress changed while compiling', with no variant score shown, so none was judged. Next step: keep the saved 245 C; the open diff is scheduling of the two mult sites (target loads (arg0) and mults $v0,$s7 before the sll's, and keeps the second product in $v0 for the addiu 0xfff rounding; mine adds a move $a0,$v0). Try compile_patch on the rounding expression order only, not on types.",
-  "by": "claude-haiku-7",
-  "created_at": 1795939935.6244779,
-  "score_before": 245,
-  "score_after": 245
+  "function": "func_80234884_code_8022EED0",
+  "text": "Saved best confirmed through get_search_brief. Early X shift alone scored 10840 vs saved 10250; -mfp64 and a volatile first double access failed to improve it. as0004 on this variant scores 8905 but prior diagnostic seed is closer (7625).\nMoved the existing X coordinate shift earlier and probed -mfp64 and volatile f64.\nThe first ldc1 remains unmatched and the judged score worsened.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796527816.624232,
+  "score_before": 10250,
+  "score_after": 10250,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:80c9c7f2105de6a849f6b432692058621b13e4edabee8b77ff7f85b2661e9732"
  }
 ]
