@@ -167,7 +167,8 @@ loop_16:
     if (racerSlotCount > 0) {
         var_s1 = 0;
         var_v0_2 = 0 * 4;
-        do {
+        loop_goto_1:
+        {
             temp_s0 = ((((var_v0_2 + var_s1) * 8) - var_s1) * 0x10) + (u8 *)&raceObjects;
             if ((*(u8 *)((s8 *)temp_s0 + 0x12E)) == 0) {
                 sp38[0] = (*(u16 *)((s8 *)temp_s0 + 0xD6));
@@ -207,7 +208,11 @@ loop_16:
             }
             var_s1 += 1;
             var_v0_2 = var_s1 * 4;
-        } while (var_s1 < racerSlotCount);
+        }
+        if (var_s1 < racerSlotCount)
+        {
+            goto loop_goto_1;
+        }
     }
     if (var_s4 != 0) {
         var_s2 = (s32) (var_s2 * 2) / var_s4;
