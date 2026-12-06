@@ -50,7 +50,7 @@ extern s16 D_801080C6;
 extern s16 D_801080C8;
 extern u8 transitionNeedsInit;
 extern void *raceHudBase;
-extern u8 D_801083B0[];
+extern u8 hudEntryKeys[];
 extern s32 D_801083DC;
 extern s32 D_801083E0;
 extern u16 transitionTimer;
@@ -145,7 +145,7 @@ extern u16 transitionTimer;
         if ((*(u8 *)((s8 *)gameState + 0x70)) == 0xA) {
             goto __shared_return_1;
         }
-        raceHudPage = (s32) *(D_801083B0 + (*(u8 *)((s8 *)gameState + 0x72)));
+        raceHudPage = (s32) *(hudEntryKeys + (*(u8 *)((s8 *)gameState + 0x72)));
         __shared_return_1:
     return 1;
     }

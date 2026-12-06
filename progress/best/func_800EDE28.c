@@ -4,7 +4,7 @@ extern u8 hudFoundGroup;
 extern s32 *D_80108140;
 extern s32 *D_80108144;
 extern void *raceHudBase;
-extern u8 D_801083B0[];
+extern u8 hudEntryKeys[];
 extern s32 D_E038AA0;
 extern s32 D_E0416A0;
 extern s32 D_E0418A0;
@@ -77,7 +77,7 @@ void func_800EDE28(unsigned int arg0, unsigned int arg1, s16 arg2)
   s32 temp;
   s32 temp2;
   s32 var_a1;
-  var_a1 = D_801083B0[*((u8 *) (((char *) gameState) + 0x72))];
+  var_a1 = hudEntryKeys[*((u8 *) (((char *) gameState) + 0x72))];
   temp_v1 = *((u16 *) (((char *) raceHudBase) + 0x898));
   temp2 = (s32) temp_v1;
   temp = temp2;

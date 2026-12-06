@@ -7,7 +7,7 @@ s32 func_800EA940();
 s32 updateRaceCallouts();
 s32 func_800F6910();
 s32 setRaceHudScreen();
-s32 func_800F7AF8_code_800F784C();
+s32 beginRaceResultsScreen();
 u8 updateGameOverFlow();
 s32 buildScreenTextureDisplayList();
 s32 advanceRaceHudTransition();
@@ -58,7 +58,7 @@ block_5:
             if (raceFlowReady != 0) {
                 nextScreen = 0xB;
                 if (D_800AD1B0 == 0 && (nextScreen = 3, *((u8 *)gameState + 0x70) == 8)) {
-                    func_800F7AF8_code_800F784C(3);
+                    beginRaceResultsScreen(3);
                 } else {
                     setRaceHudScreen(nextScreen, 1, 1);
                 }

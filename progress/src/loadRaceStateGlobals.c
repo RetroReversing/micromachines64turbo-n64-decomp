@@ -21,7 +21,7 @@ extern s32 raceHudPage;
 extern s8 D_8009328D;
 extern s8 D_8009328E;
 extern void *gameState;
-extern char D_801083B0[];
+extern char hudEntryKeys[];
 
 /* Copies race state from gameState into the race mode, sound, HUD page and finish globals. */ void loadRaceStateGlobals(void) {
     s8 flag;
@@ -30,7 +30,7 @@ extern char D_801083B0[];
     resetGameStateIfNeeded(0);
     racersFinished = (s32) M2C_FIELD(gameState, u8 *, 0x6E);
     D_8009326C = (s32) M2C_FIELD(gameState, u8 *, 0x6F);
-    raceHudPage = (s32) *(D_801083B0 + M2C_FIELD(gameState, u8 *, 0x72));
+    raceHudPage = (s32) *(hudEntryKeys + M2C_FIELD(gameState, u8 *, 0x72));
     D_8009328D = M2C_FIELD(gameState, s8 *, 0x68) > 0;
     raceType = M2C_FIELD(gameState, u8 *, 0x70);
     switch (raceType) {

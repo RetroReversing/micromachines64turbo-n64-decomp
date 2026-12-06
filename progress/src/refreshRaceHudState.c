@@ -29,7 +29,7 @@ extern u8 hudFoundGroup;
 extern char hudFoundEntry[];
 extern char D_80108118[];
 extern u8 lastRaceHudPage;
-extern char D_801083B0[];
+extern char hudEntryKeys[];
 
 /* Chooses the race HUD page for the current race mode, stores it, and returns whether the HUD needs a redraw. */ s32 refreshRaceHudState(s32 forceRefresh) {
     s32 needRedraw;
@@ -52,7 +52,7 @@ extern char D_801083B0[];
         M2C_FIELD(gameState, u8 *, 0x72) = (u8) lookupHudGroupEntry((s32) hudFoundGroup, (s32) *(hudFoundEntry + hudFoundGroup));
     }
     if (M2C_FIELD(gameState, u8 *, 0x70) != 0xA) {
-        raceHudPage = (s32) *(D_801083B0 + M2C_FIELD(gameState, u8 *, 0x72));
+        raceHudPage = (s32) *(hudEntryKeys + M2C_FIELD(gameState, u8 *, 0x72));
     }
     needRedrawFlag = needRedraw & 0xFF;
     return (needRedrawFlag != 0) || (lastRaceHudPage != raceHudPage) || (M2C_FIELD(gameState, u8 *, 0x70) == 0xA);

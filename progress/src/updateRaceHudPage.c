@@ -17,10 +17,10 @@ extern s32 raceHudPage;
 extern void *gameState;
 extern s8 playerHudAssetIndex;
 extern void *raceHudBase;
-extern char D_801083B0[];
+extern char hudEntryKeys[];
 
 /* Sets the race HUD page from the game state's page code, refreshes the player's HUD asset index, and clears the flag at offset 0x893 of the HUD base. */ void updateRaceHudPage(void) {
-    raceHudPage = (s32) *(D_801083B0 + M2C_FIELD(gameState, u8 *, 0x72));
+    raceHudPage = (s32) *(hudEntryKeys + M2C_FIELD(gameState, u8 *, 0x72));
     playerHudAssetIndex = getRacerAssetIndex(0);
     M2C_FIELD(raceHudBase, s8 *, 0x893) = 0;
 }

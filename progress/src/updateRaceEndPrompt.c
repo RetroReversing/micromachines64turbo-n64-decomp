@@ -21,7 +21,7 @@ s32 func_800E909C(u8);
 s32 getHudString(s32);
 s32 checkPlayerRaceResult(s32 *);
 s32 setRaceHudScreen(s32, s32, s32);
-s32 func_800F7AF8_code_800F784C();
+s32 beginRaceResultsScreen();
 s32 showRaceEndHudScreen();
 s32 refreshRaceHudScreen();
 s32 updateRaceMenuChoice(s32);
@@ -85,7 +85,7 @@ block_other:
           if (D_8009328E == 0) goto block_24;
           goto block_26;
         }
-        func_800F7AF8_code_800F784C();
+        beginRaceResultsScreen();
         return;
       }
 block_24:
@@ -94,7 +94,7 @@ block_24:
         s32 idx = base[0x298A];
         u16 storedSlotValue = *(u16 *)(base + ((idx * 81) << 4) + 0x416);
         if ((s32)storedSlotValue >= func_800E909C(*(u8 *)((s8 *)gameState + 0x2950))) {
-          func_800F7AF8_code_800F784C();
+          beginRaceResultsScreen();
           return;
         }
       }

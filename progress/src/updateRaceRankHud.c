@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 drawHudText();
 void *getHudString();
-s32 func_800F7AF8_code_800F784C();
+s32 beginRaceResultsScreen();
 s32 updateRaceMenuChoice();
 s32 drawRaceRankPanel();
 extern void *gameState;
@@ -32,7 +32,7 @@ extern s32 raceHudBase;
     drawHudText(getHudString(0x44), raceHudBase + 0x1AC, 0);
     drawHudText((M2C_FIELD(gameState, u8 *, 0x297A) * 0x510) + gameState + 0xA9, raceHudBase + 0x1EC, 0);
     if (updateRaceMenuChoice(0) & 0xFF) {
-        func_800F7AF8_code_800F784C();
+        beginRaceResultsScreen();
         if ((u8) M2C_FIELD(gameState, u8 *, 0x6E) >= 5U) {
             M2C_FIELD(gameState, s8 *, 0x297D) = 0;
             i = 0;

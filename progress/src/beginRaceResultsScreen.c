@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK startMenuTransition(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK setRaceHudScreen(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
-void func_800F7AF8_code_800F784C(void) {
+/* Starts the menu transition and switches the race HUD to the results screen (HUD screen 9). */ void beginRaceResultsScreen(void) {
     startMenuTransition(6, 1);
     setRaceHudScreen(9, 1, 1);
 }

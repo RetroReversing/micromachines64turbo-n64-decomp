@@ -14,7 +14,7 @@ extern s32 D_800CE0E8[];
 extern s32 D_80108148[];
 extern s32 D_80108150[];
 extern u8 D_80108154[];
-extern u8 D_801083B0[];
+extern u8 hudEntryKeys[];
 
 /* Draws a 256-unit square grid of lines, one every 32 units, centred on the view rect's centre point, on top of a filled background rect. */
 void drawCenteredGrid(u16 *viewRect)
@@ -66,7 +66,7 @@ void drawCenteredGrid(u16 *viewRect)
     func_8004AD28(matrix, transformParams);
     loadTransformMatrix(matrix);
     setTransformOrigin(matrix);
-    if ((u32) (D_801083B0[*(u8 *)((u8 *)gameState + 0x72)] - 0x10) < 2U) {
+    if ((u32) (hudEntryKeys[*(u8 *)((u8 *)gameState + 0x72)] - 0x10) < 2U) {
         lineG = 0x68;
         lineB = 0x68;
         lineR = 0x68;

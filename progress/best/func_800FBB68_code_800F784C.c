@@ -17,7 +17,7 @@ s32 *getHudString(s32);
 s32 drawHudSpriteById(s32, s16, s16);
 s32 updateBlinkPhase();
 s32 setRaceHudScreen(s32, s32, s32);
-s32 func_800F7AF8_code_800F784C();
+s32 beginRaceResultsScreen();
 s32 updateRaceMenuChoice(s32);
 s32 func_800FEE28_code_800F784C();
 s32 setMenuHudPos(void *, s16, s32);
@@ -419,7 +419,7 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
           }
           while (0);
         }
-        func_800F7AF8_code_800F784C();
+        beginRaceResultsScreen();
       }
       else
       {
