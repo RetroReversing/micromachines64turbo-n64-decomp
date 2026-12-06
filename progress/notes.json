@@ -6141,6 +6141,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:48bf8700ac578fd4d5b84dd50210c2def98fd04e78d1ba04e3ef164aff7aa0b7"
  },
  {
+  "function": "drawTextCharAndAdvance",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 6; 18 differing rows (14 register, 2 inserted, 2 deleted; advisory).\nTarget: move $t0, $a1\nCandidate: move $s1, $a0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x34($sp)\n  = sw $s0, 0x30($sp)\nr T: move $t0, $a1 | C: move $s1, $a0\nr T: move $s0, $a0 | C: move $a0, $a1\nr T: move $s1, $a2 | C: move $s2, $a2\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest verified score 470 (revision c40bf01acb1645e5b26b). Improvements found: (1) remove `u8 temp; (s8)(s32)` truncation of float result and assign directly to s32 temp_s2 (650->620); (2) use `arg0 = temp_s2 + arg0` operand order with an explicit var_s0 local holding arg0 (620->575); (3) remove the comma expression from the if condition and assign var_a2 AFTER var_a1 in the if body \u2014 this generates the target `move $t0,$a1` chain (575->480); (4) add `s16 x = (s16)temp_s2;` local in the float branch (480->470, fixes bnez offset to 0xe8). Remaining: 14 register-allocation diffs (target $s0=arg0,$s1=arg2,$s2=temp_s2,$s3=temp_s3; candidate $s1=arg0,$a0=arg1,$s2=arg2,$s0=temp_s2), plus target `sll $v0,$v1,16; sra $v0,$v0,16` before mtc1 missing and two extra assembler NOPs (after mtc1 and mfc1). -O2 is far worse (2185); -O1 -g is correct. Declaration-order, type and flag changes tried with no gain. Next step: find a source shape that gives arg0/arg2/temp_s2 the $s0/$s1/$s2 allocation \u2014 likely a different lifetime for the s8 return value of func_8004DB9C so GCC cannot fold the explicit (s16) cast away.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795907428.381535,
+  "score_before": 650,
+  "score_after": 470,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
+ },
+ {
   "function": "allocSlotAssetBuffer",
   "text": "Best 627 (91%) at revision 7b7885c42bed560a078f. Main blocker: target frame -0x30 with 5 saved regs at 0x18..0x28; every candidate gets -0x28 with saves at 0x10..0x20 (8 extra bytes of local space in the original, source unknown). Secondary: p pointer lives in $v0 in target but $v1 in ours; the running sum stays in $s0 in target but is moved to $v0 in ours; target's pbase is `sll $v0,$a2,1; addu $v0,$v0,$a2; sll $v0,$v0,2`.",
   "by": "opencode-hy4-flash-free-3",
@@ -10398,6 +10407,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:18c79957fc6316ccc627c148c4906677533024eda4fb95738984daeb5d161b50"
  },
  {
+  "function": "drawTextCharAndAdvance",
+  "text": "Session 2 (haiku-4): saved 470 candidate re-measured (rev 60d6bd961f89056bdb3c). Tried casting the float-path result to (s16) in the division assignment: 670 (worse). Target has an extra `sll $v0,X,16; sra $v0,$v0,16` pair after the float->int result (mfc1 $v1,$f2; addu $s0,$v1,$s0; sll $v0,$s0,16), i.e. the s16 truncation of the sum is applied to the intermediate, not to the final result. Next step: move the s16 truncation onto the `temp_s2 + arg0` sum (e.g. `s16 sum = (s16)(temp_s2 + arg0)` before the return) and compare against the saved 470 layout, rather than casting inside the division.",
+  "by": "claude-haiku-4",
+  "created_at": 1795918855.52079,
+  "score_before": 470,
+  "score_after": 470,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
+ },
+ {
   "function": "func_8023C160_code_8022EED0",
   "text": "Not matched. Under the function's own profile best stays 670. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g the kept `char var_a2` source scores 330 (92.3%). Remaining diffs there: target's return uses `addu $v0,$a0,$a1` for the record pointer and `sltiu $v0,$a2,1` from a plain s32 (mine has a stray `sll $v0,$a2,0x18` from the char counter). Clean rewrites (single loop with if/else on byte value, 3575 under default profile) and an s32 var_a2 -O2 version (3085) were worse. The target has an 8-byte frame (`addiu $sp,-8`) that none of my variants reproduce.\nNext step: start from the -O2 330 source, change only the counter type and the `u8 __repair_frame[8]` frame, keep the loop structure; the target keeps the record pointer in $a0 across the block, not reloaded from $v0.",
   "by": "claude-haiku-8",
@@ -11184,6 +11202,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:84c7b52a971f6629971daec827ad3ad81806aa6c7b55c89058fd2863bef45382"
  },
  {
+  "function": "drawTextCharAndAdvance",
+  "text": "Session haiku-8: five independent s16-cast variants on the saved 470 candidate (rev c40bf01acb1645e5b26b) all scored 470, no change. Tried: (temp_s2 + 0), ((temp_s2<<16)>>16), (s32)(s8) double cast, a temp s32 y, and (s16) on the func_8004DB9C call. The target's sll/sra 16 pair after the bnez delay slot (on the temp_s3==0 fallthrough) is still dropped because gcc sees temp_s2 as already sign-extended from the s8 return. Next step: try declaring the call result as a different type, or a store/load of temp_s2 through a s16 local before the float path.",
+  "by": "claude-haiku-8",
+  "created_at": 1795919885.330327,
+  "score_before": 470,
+  "score_after": 470,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
+ },
+ {
   "function": "func_800911E0",
   "text": "Best 325 under gcc-2.7.2-kmc -O2 -fno-expensive-optimizations -g. Target tail: `lui a1,0xa450; ori a1,a1,4; addu a0,v0; addu v0,zero,zero; lui v1,%hi(D_A4500000); sw a0,D; sw s1,0(a1)`. Ours: `lui v1; ori v1; sw v0,D(at); sw s1,(v1); addiu v0,-1`. Weird `var_v0=0; var_v0=-1;` before if is needed to keep return in $v0 and $ra at 0x18. Tried return-0 variants, phys local, hw pointer, O0/O1/sn64/2.8.1: all worse (520-4005). Next: find a source form emitting result into $a0 and zero into $v0.\nreturn/explicit-zero/phys-local/C-compiler variants\nbest stays 325",
   "by": "opencode-hy4-flash-free-2",
@@ -11811,6 +11838,15 @@
   "score_before": 110,
   "score_after": 110,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c1221409d13455b309856cc700dbc3137e0bdd676e416978d11991033a8abdfe"
+ },
+ {
+  "function": "drawTextCharAndAdvance",
+  "text": "Stalled: saved 470 candidate remeasured (14+ prior compiles of this source across agents, no better). Target has an extra `sll $v0,$v1,16; sra $v0,$v0,16` after `sra $v1,$v0,24`, the s16 truncation of the func_8004DB9C result, and register assignments differ (arg0 in s0, arg2 in s1, temp_s2 in s2). Next step (untested): make the func_8004DB9C result a `s8` local and assign temp_s2 from (s16) of it only on the temp_s3==0 path, to produce the sra-24/sll-16/sra-16 chain.",
+  "by": "claude-haiku-6",
+  "created_at": 1795920836.437688,
+  "score_before": 470,
+  "score_after": 470,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
  },
  {
   "function": "updatePadInput",
@@ -13473,6 +13509,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:922fe916626bc45f5b4eeeba3c3cf004be0c476750d656f2c33c7ab57db61eda"
  },
  {
+  "function": "drawTextCharAndAdvance",
+  "text": "Rechecked saved best rev c40bf01a at 470 under gcc-2.7.2-kmc -O1 -g. Diff: 14 register rows plus target-only `sll $v0,$v1,16; sra $v0,$v0,16` before mtc1, and candidate-only nops after mtc1/mfc1. Target entry order is move $t0,$a1; move $s0,$a0; move $s1,$a2; lbu $s2,0x1E; lbu $s3,0x1F; candidate uses $s1=arg0,$a0=arg1,$s2=arg2,$s0=temp_s2. Experiments tried via try_compiler (all worse than 470): var_s0=s16 local (545, fixes $s0/$s2/$s3 allocation but leaves $s0/$s1 move order, missing $t0, missing s16 pair, addu operand order, nops); same with explicit (s8) cast on call (545); with s16 x call-result temp and separate s32 r (910 vs 545 with single join); sn-n64-272-0001 -O1 (635, emits lwc1 x2 instead of target ldc1, so KMC is the correct compiler); KMC -O1 without -g (555); s16 arg0 parameter (1045); staged t0=arg1 local is optimized away. Explicit (s8) cast on the call result applied to the saved best left score unchanged at 470. Key unresolved: the target's s16 sign-extension pair on the (s8) call result is folded by GCC whenever the result is a single s32 variable; only an s16 local plus a separate s32 accumulator reproduces the pair, but that changes control flow. Saved best restored.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795926208.841022,
+  "score_before": 470,
+  "score_after": 470,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
+ },
+ {
   "function": "func_8023C160_code_8022EED0",
   "text": "Best diagnostic under the profile that matches the target (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g) is score 220, from this source (not saved as candidate because compile_and_diff judges under the function's own -O1 profile):\n\n```c\nextern void *D_80096A0C;\ns32 func_8023C160_code_8022EED0(void) {\n  u8 __repair_frame[8]; void *p80096A0C; s32 var_a1; char var_a2; s32 var_v1;\n  u8 temp_a0; void *var_v0; s32 temp; s32 temp2;\n  var_v1 = 0; var_a1 = 0;\n  loop_goto_1: { do { do { var_a2 = 0; } while (0); } while (0); }\n  if (0) { goto loop_goto_1; }\n  temp2 = (s32) (*((u8 *) (((s8 *) D_80096A0C) + 0x6E)));\n  if (temp2 > 0) {\n    p80096A0C = D_80096A0C;\n    do {\n      temp = (s32) (*((u8 *) (((s8 *) p80096A0C) + var_a1 + 0x75)));\n      if (temp != 6) {\n        if (temp < 7) { if (temp != 5) var_a2 += 1; goto block_12; }\n        if (temp != 0xA) {\n          if (temp != 0x11) { var_a2 += 1; goto block_12; }\n          var_a1 += 1;\n        } else goto block_11;\n      } else { block_11: var_v1 += 1; block_12: var_a1 += 1; }\n      p80096A0C = D_80096A0C;\n    } while (var_a1 < ((s32) (*((u8 *) (((s8 *) D_80096A0C) + 0x6E)))));\n  }\n  return (var_v1 == 0) | (var_a2 == 0);\n}\n```\nThis fixed the missing pre-loop `addu $v0,$a0,$a1` that the saved 330 source lacked. Remaining at 220: target has `lui/lw $v0` + `move $a0,$v0` + `lbu $v0,0x6e($v0)`; ours has `lui/lw $a0` and no copy. Also target ends `sltiu $v0,$a2,1`, ours adds `sll $v0,$a2,0x18` (char var_a2 sign extension); changing var_a2 to s32 fixes that but switches the loop's `!=5` from `beql` to `xori/sltu` (score 1070+). Keep `char var_a2` and `s32 temp`. Tried without effect: u8 var_a2 (andi instead of sll, 330); volatile length loads (changes blez\u2192beqz, 420); pointer casts through u32/s32 and named addr local (220, unchanged); u8* pointer type (230, flips addu operand order); direct D+index without p80096A0C (2065, breaks signed comparisons). Next step: force a second pointer pseudo for the initial D load (target keeps D in v0 and copies to a0) without breaking the CSE that gives `beql` comparisons \u2014 try a struct-field access for the length (e.g. `((Rec *)D)->count`) while keeping `p80096A0C` for the byte load, then suggest() the -O2 profile if exact.",
   "by": "opencode-hy4-flash-free-4",
@@ -13657,6 +13702,15 @@
   "score_before": 7104,
   "score_after": 7104,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:34ac3b7ff26d3099557e9b7692768fbf01ad12676ab3b380d16548b92e163b0a"
+ },
+ {
+  "function": "drawTextCharAndAdvance",
+  "text": "Rechecked saved best at 470 (93.1%) under gcc-2.7.2-kmc -O1 -g; prior agents already reached this source 14 times. Diff: 14 register rows plus target-only `sll v0,v1,16; sra v0,v0,16` after `sra v1,v0,24` (double sign-extension of the func_8004DB9C s8 result before mtc1). Register roles differ throughout (target arg0\u2192s0, arg1\u2192t0, arg2\u2192s1, byte from 0x1E\u2192s2). No time spent on variants this session; switching to untried functions.\nBaseline recompile only (score 470); prior agents tried s16-x, var_s0, operand-order and flag variants, all 545-1045 or worse\nUnchanged at 470; diff remains 14 register rows plus two missing sll/sra instructions",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795928661.611465,
+  "score_before": 470,
+  "score_after": 470,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
  },
  {
   "function": "updateRaceStopwatch",
@@ -26590,6 +26644,15 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5216683d6c8dec3a3ebb5b17d13a6aa16f6a8f22d190684f61b2d2b383439082"
  },
  {
+  "function": "drawTextCharAndAdvance",
+  "text": "Best 470 at rev c40bf01acb1645e5b26b. compiler_passes lreg/greg priority table: temp_s2 6 refs/46 live/prio .261->s0; arg0 5/63/.159->s1; arg2 3/38/.079->s2; temp_s3 2/46/.043->s3. Target wants arg0->s0, arg2->s1, temp_s2->s2, so temp_s2 priority must drop below arg0/arg2 (split byte-load var from result var to cut its 6 refs). Variant A (s16 var_s0 + s8 var_v1, sp28 stores before byte loads, rev b63c360d5cb169606039) got arg0->s0/arg2->s1 but 1330: wrong move/store order and float path sll/sra 24 instead of target sll/sra 16. Prototype s8->s32 alone: 565. Target float: unconditional sll 24/sra 24 (s8) before bnez, then conditional sll 16/sra 16 (s16) before mtc1; two nops vanish when s16 pair is present.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1795982534.8766878,
+  "score_before": 470,
+  "score_after": 470,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
+ },
+ {
   "function": "scanTrackObjectsInRange",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nPlateau 195 (10 rows): multiply block regalloc reversed (target D_800B8420->$v0, D_800B8424->$v1, mult v0,v1, mflo $v0, sra v0,v0,0xc; draft uses v1/v0, mflo $a3) plus epilogue (target addiu $sp; jr; nop, draft jr; addiu $sp with no nop). No look-alikes. Tested this session, all identical 195: removing all five dead u8 counters, dropping the s32 cast, casting either factor, swapping operands, and three local-temporary forms; compiler_experiments on 6 compilers (sn-n64-272-0001/0001-as0004/0004/0006, gcc-2.8.1-pm-sn-as, KMC) \u2014 KMC and 2.8.1 both 195, others much worse. search_flags previously 10 variants with no gain. The epilogue shape suggests SN64-style return generation, but SN64 builds score much worse overall. Untried: restructure the enclosing if (e.g. early return/goto out of the loop) so the store's value pseudo is produced before the multiply loads, or change D_800B8420's declaration so the first load pseudo gets priority for $v0.",
   "by": "opencode-hy4-flash-free-7",
@@ -27771,6 +27834,15 @@
   "score_before": 110,
   "score_after": 110,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:eb0ebf5e4f89212c419f0549c73a5498bc9e62f34b20f11f96d668f6ce730279"
+ },
+ {
+  "function": "drawTextCharAndAdvance",
+  "text": "Baseline rechecked 355 at rev f2b9c1c6bd73555d60df. Residual: target register order arg0->s0, arg1->t0, arg2->s1, byte-load temp->s2, flag->s3; ours arg0->s2 and byte-load->s0. Also extra nops after mtc1/mfc1 and an extra `andi v0,s0,0xffff` before the final add in ours. This session's compile_variants on rev f2b9: temp_s2 s16=455, s32=445 (improves a target region but worse overall), `(s8)` cast variant=650; two variants failed to compile only because independent patches referenced undeclared names (the split result variable and the direct `arg0` parameter ideas were NOT actually tested). Move-on 6/6.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1795990956.403247,
+  "score_before": 360,
+  "score_after": 355,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
  },
  {
   "function": "updateSlotMenuState",
@@ -30415,6 +30487,15 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:2ae46f9424a698f420af60351da4e4bde71490b375cab5120ff691999231f357"
+ },
+ {
+  "function": "drawTextCharAndAdvance",
+  "text": "Best 355 (94.8%). Residual: target register roles arg0->s0, arg1->t0, arg2->s1, byte-load->s2, flag->s3; ours arg0->s2, byte-load->s0. Target also lacks two nops (after mtc1 and mfc1) and lacks our extra `andi v0,s0,0xffff` before the final add; target computes `addiu a1,a0,0xa0` with the original a0 register. This session's rewrite splitting the byte-load into `u8 raw` and the result into `s32 v` removed the `andi 0xffff` and one nop but scored 435: arg0 landed in s1 and arg2 in s0 (opposite of target), and the (s16)v sign extension was optimized away. Six follow-up patches (s32 arg2, use arg0 directly, explicit s16 x, reorder s0 assignment, s16 s0, s32 raw) all scored 435 or worse. Prior agent's greg analysis: need temp_s2 priority below arg0/arg2 by splitting the byte-load var from the result var \u2014 done, but arg2/arg0 still swapped.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796007788.953571,
+  "score_before": 355,
+  "score_after": 355,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
  },
  {
   "function": "func_80237884_code_8022EED0",
@@ -34845,6 +34926,15 @@
   "score_after": 16989
  },
  {
+  "function": "drawTextCharAndAdvance",
+  "text": "Small function, best score 350 (95.0%) at revision b69c4b4db4ca90f35176; restored as current candidate before release. Remaining 12 differing rows: (1) register allocation swap \u2014 target puts the result/arg0 copy in s0 and the 0x1E byte load in s2, ours puts arg0 in s2 and the byte load in s0; this propagates to `addiu a1,a0,0xa0` (target uses the original a0, ours uses s2), `andi a1,s2,0xff` vs s0, final `addu s0,v1,s0` vs `addu s2,s2,v0`, and `sll v0,s0,16` vs s2. (2) two extra nops in ours after `mtc1` and `mfc1`. (3) extra `andi v0,s0,0xffff` before the final add, from temp_s2 being `unsigned short`; changing to s32 scored 445 (worse). (4) bnez target 0xe8 vs ours 0xf0/0xec, a consequence of the two nops. Tried: using arg0_in directly in var_a1 improved 355\u2192350; swapping the if-branch statement order scored 455; removing the do-while scored 370; swapping arg0/arg2 assignment order scored 360; changing arg2 to s16 370; three local-repair families all worse; search_flags across 13 flag variants found no improvement (all 350).",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796030454.558878,
+  "score_before": 355,
+  "score_after": 350,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
+ },
+ {
   "function": "func_800F0810",
   "text": "Giant 699-insn function; 146 prior attempts, best verified 8021 (saved_best 73bd21d305ce10ade531). This session: one try_local_repairs(compare=true, 3 trials) on 664e8b315371a6942687 - hoisting D_800AD1E4 base gave 9376, unset_v0 s32->u32 identical 8311, moving sp7F declaration gave 8309; all far from match. Recovered saved_best. Frame 224 candidate vs 216 target; ~169-171 mismatch rows; prototype disagreements on func_8002AA1C/func_800576E4/func_80057B60 unresolved. A separate as0004 profile scored 7008 on similar source.",
   "by": "opencode-hy4-flash-free-4",
@@ -35572,6 +35662,15 @@
   "created_at": 1796034197.603803,
   "score_before": 3099,
   "score_after": 3099
+ },
+ {
+  "function": "drawTextCharAndAdvance",
+  "text": "Best 350. Diffs: s0/s2 swap; missing move t0,a1; target uses a0 in addiu a1,a0,0xa0; missing sll v0,v0,24 and sll/sra 16; addu s0,v1,s0; two nops. as0004 assembler removes nops: 530 -> 320. m2c s16 arg0 wrong (1745).",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796034228.332696,
+  "score_before": 520,
+  "score_after": 520,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
  },
  {
   "function": "allocSlotAssetBuffer",
@@ -38037,6 +38136,15 @@
   "score_after": 12707
  },
  {
+  "function": "drawTextCharAndAdvance",
+  "text": "Best 350 restored (rev b69c4b4db4ca90f35176). Target regs: arg0->s0, arg1->t0, arg2->s1, byte@0x1E->s2, byte@0x1F->s3; v1 holds the func_8004DB9C result and the FP result. Best diff: arg0 in s2 / byte in s0 (swap), extra `andi v0,s0,0xffff` before final add, 2 nops, bnez target 0xf0 vs 0xe8. lreg priority = floor_log2(refs)*refs/live (compiler_passes(passes=[\"lreg\"])): best has temp_s2(u16) 7/46=.304->s0, arg2 4/38=.211->s1, arg0 4/63=.127->s2, temp_s3 3/47=.064->s3. Need arg0 priority above arg2. Trial results this session: (a) split temp_s2 into u8 b1e + s32 var_v1 (rev 70e51c5) = 435: removes andi+nops, correct s2/s3 for bytes, but arg2 .211 takes s0 and arg0 .133 takes s1, and the target's `sll v0,v1,16; sra v0,v0,16` s16 pair is folded away; (b) same + separate `s32 a0arg = arg2 & 0xFF` (rev e77c318) = 445: no register change, bnez 0xe4; (c) removed arg2 local + u32 var_v1 (rev 294ac2d) = 1855: linker `.rodata+0x0` error from unsigned FP conversion, FP code badly wrong. Confirmed gcc-2.7.2-kmc is right compiler (sn-n64-272-0001 emits lwc1 not ldc1). Caller func_80057B60 (matched) declares `s32 func_80057A4C(s32,s32,u8,void*,s32)` and passes 5 args; the 5th is unused by the callee.\nSplit temp_s2 into u8 b1e + s32 var_v1 (score 435); adding `s32 a0arg = arg2 & 0xFF` did NOT lower lreg arg2 refs from 4 (score 445). Eliminating the arg2 local with u32 var_v1 scored 1855 (unsigned FP link error).\nSplit removed the extra `andi 0xffff` and both nops and put bytes in s2/s3, but arg2 (.211) took s0 and arg0 (.133) took s1; the `(s16)` cast pair on the func result was folded because var_v1 is s32 assigned from an s8 return.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796052602.5622752,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
+ },
+ {
   "function": "func_800E78E8",
   "text": "Restored saved_best (rev 21db8ef132b214c8809a, score 1810) before handing off. Attempted a twin-style rewrite adapted from matched func_800E8354 (removed cond/x5/x6/x1/x2 locals, reused temp_a2 across the three checks, inlined second-loop condition) -> score 2595 (worse), rev d73ca89bfd89a092d0e1. The rewrite changed D_800CDCA0 handling from ldc1 $fs0 to separate lwc1 loads and moved arg0 from $s3 to $s1; register pressure/lifetime, not control flow, is the likely blocker. Target first mismatch remains sdc1 $f20,0x30($sp) vs swc1 $f21 plus register shifts ($s3/$s4/$a3 in target). Earlier report: same C scores 910 under sn-n64-272-0001-as0004, so compiler profile is suspect.",
   "by": "opencode-hy4-flash-free-6",
@@ -39556,6 +39664,15 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
+ },
+ {
+  "function": "drawTextCharAndAdvance",
+  "text": "Baseline verified 350. Signed short temp or final cast scored 450; int temp 440 partially improved a region; splitting result into s32 or changing callee return to s32 scored 645. Baseline still has s0/s2 swap, andi after FP block, two nops, branch displacement.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796409963.561194,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
  },
  {
   "function": "allocSlotAssetBuffer",
@@ -43194,6 +43311,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e2873b41a92d00d28bccc4594caad6118323383955417af2a7da5eb0fceb414"
  },
  {
+  "function": "drawTextCharAndAdvance",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 7; 10 differing rows (7 register, 3 inserted; advisory).\nTarget: move $s0, $a0\nCandidate: move $s1, $a0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s0, 0x30($sp)\n  = move $t0, $a1\nr T: move $s0, $a0 | C: move $s1, $a0\nr T: move $s1, $a2 | C: move $s0, $a2\n  = lbu $s2, 0x1e($a3)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796475258.6772952,
+  "score_before": 350,
+  "score_after": 230,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
+ },
+ {
   "function": "updateBobbingAnimation",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 78; 7 differing rows (1 opcode, 6 register; advisory).\nTarget: addiu $v0, $v0, -0x9c\nCandidate: addiu $v1, $v0, -0x9c\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $v0, 0x18($s1)\n  = lw $v0, 0x18($s1)\nr T: addiu $v0, $v0, -0x9c | C: addiu $v1, $v0, -0x9c\nr T: bgez $v0, 0x148 | C: bgez $v1, 0x148\nr T: sw $v0, 0x18($s1) | C: sw $v1, 0x18($s1)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "api-gpt-6.2-sol-2",
@@ -43632,6 +43758,15 @@
   "score_before": 700,
   "score_after": 310,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
+ },
+ {
+  "function": "drawTextCharAndAdvance",
+  "text": "Saved 230. SN 0001-as0004 O1 trial 64f6e4efe7454327f138 scores 30, eliminating both FP nops; only s0/s1 swap remains. Direct narrow signature got prologue right but diverged in coordinate setup. SN register qualifier, declaration order, and debug flags did not affect score 30.\nSN 0001-as0004 O1 on saved C; signature narrowing and register-allocation tweaks.\nSix s0/s1 differences remain under SN; two assembler FP hazard nops also remain on effective profile.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796479100.262218,
+  "score_before": 230,
+  "score_after": 230,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
  },
  {
   "function": "parseHexByte",
@@ -55345,140 +55480,5 @@
   "score_before": 2990,
   "score_after": 2990,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:7ec3dd5e749109b4daa18ff95836052fd4875f0e0b19787a291e4acdf5adde76"
- },
- {
-  "function": "drawTextCharAndAdvance",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 6; 18 differing rows (14 register, 2 inserted, 2 deleted; advisory).\nTarget: move $t0, $a1\nCandidate: move $s1, $a0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x34($sp)\n  = sw $s0, 0x30($sp)\nr T: move $t0, $a1 | C: move $s1, $a0\nr T: move $s0, $a0 | C: move $a0, $a1\nr T: move $s1, $a2 | C: move $s2, $a2\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest verified score 470 (revision c40bf01acb1645e5b26b). Improvements found: (1) remove `u8 temp; (s8)(s32)` truncation of float result and assign directly to s32 temp_s2 (650->620); (2) use `arg0 = temp_s2 + arg0` operand order with an explicit var_s0 local holding arg0 (620->575); (3) remove the comma expression from the if condition and assign var_a2 AFTER var_a1 in the if body \u2014 this generates the target `move $t0,$a1` chain (575->480); (4) add `s16 x = (s16)temp_s2;` local in the float branch (480->470, fixes bnez offset to 0xe8). Remaining: 14 register-allocation diffs (target $s0=arg0,$s1=arg2,$s2=temp_s2,$s3=temp_s3; candidate $s1=arg0,$a0=arg1,$s2=arg2,$s0=temp_s2), plus target `sll $v0,$v1,16; sra $v0,$v0,16` before mtc1 missing and two extra assembler NOPs (after mtc1 and mfc1). -O2 is far worse (2185); -O1 -g is correct. Declaration-order, type and flag changes tried with no gain. Next step: find a source shape that gives arg0/arg2/temp_s2 the $s0/$s1/$s2 allocation \u2014 likely a different lifetime for the s8 return value of func_8004DB9C so GCC cannot fold the explicit (s16) cast away.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795907428.381535,
-  "score_before": 650,
-  "score_after": 470,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
- },
- {
-  "function": "drawTextCharAndAdvance",
-  "text": "Session 2 (haiku-4): saved 470 candidate re-measured (rev 60d6bd961f89056bdb3c). Tried casting the float-path result to (s16) in the division assignment: 670 (worse). Target has an extra `sll $v0,X,16; sra $v0,$v0,16` pair after the float->int result (mfc1 $v1,$f2; addu $s0,$v1,$s0; sll $v0,$s0,16), i.e. the s16 truncation of the sum is applied to the intermediate, not to the final result. Next step: move the s16 truncation onto the `temp_s2 + arg0` sum (e.g. `s16 sum = (s16)(temp_s2 + arg0)` before the return) and compare against the saved 470 layout, rather than casting inside the division.",
-  "by": "claude-haiku-4",
-  "created_at": 1795918855.52079,
-  "score_before": 470,
-  "score_after": 470,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
- },
- {
-  "function": "drawTextCharAndAdvance",
-  "text": "Session haiku-8: five independent s16-cast variants on the saved 470 candidate (rev c40bf01acb1645e5b26b) all scored 470, no change. Tried: (temp_s2 + 0), ((temp_s2<<16)>>16), (s32)(s8) double cast, a temp s32 y, and (s16) on the func_8004DB9C call. The target's sll/sra 16 pair after the bnez delay slot (on the temp_s3==0 fallthrough) is still dropped because gcc sees temp_s2 as already sign-extended from the s8 return. Next step: try declaring the call result as a different type, or a store/load of temp_s2 through a s16 local before the float path.",
-  "by": "claude-haiku-8",
-  "created_at": 1795919885.330327,
-  "score_before": 470,
-  "score_after": 470,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
- },
- {
-  "function": "drawTextCharAndAdvance",
-  "text": "Stalled: saved 470 candidate remeasured (14+ prior compiles of this source across agents, no better). Target has an extra `sll $v0,$v1,16; sra $v0,$v0,16` after `sra $v1,$v0,24`, the s16 truncation of the func_8004DB9C result, and register assignments differ (arg0 in s0, arg2 in s1, temp_s2 in s2). Next step (untested): make the func_8004DB9C result a `s8` local and assign temp_s2 from (s16) of it only on the temp_s3==0 path, to produce the sra-24/sll-16/sra-16 chain.",
-  "by": "claude-haiku-6",
-  "created_at": 1795920836.437688,
-  "score_before": 470,
-  "score_after": 470,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
- },
- {
-  "function": "drawTextCharAndAdvance",
-  "text": "Rechecked saved best rev c40bf01a at 470 under gcc-2.7.2-kmc -O1 -g. Diff: 14 register rows plus target-only `sll $v0,$v1,16; sra $v0,$v0,16` before mtc1, and candidate-only nops after mtc1/mfc1. Target entry order is move $t0,$a1; move $s0,$a0; move $s1,$a2; lbu $s2,0x1E; lbu $s3,0x1F; candidate uses $s1=arg0,$a0=arg1,$s2=arg2,$s0=temp_s2. Experiments tried via try_compiler (all worse than 470): var_s0=s16 local (545, fixes $s0/$s2/$s3 allocation but leaves $s0/$s1 move order, missing $t0, missing s16 pair, addu operand order, nops); same with explicit (s8) cast on call (545); with s16 x call-result temp and separate s32 r (910 vs 545 with single join); sn-n64-272-0001 -O1 (635, emits lwc1 x2 instead of target ldc1, so KMC is the correct compiler); KMC -O1 without -g (555); s16 arg0 parameter (1045); staged t0=arg1 local is optimized away. Explicit (s8) cast on the call result applied to the saved best left score unchanged at 470. Key unresolved: the target's s16 sign-extension pair on the (s8) call result is folded by GCC whenever the result is a single s32 variable; only an s16 local plus a separate s32 accumulator reproduces the pair, but that changes control flow. Saved best restored.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795926208.841022,
-  "score_before": 470,
-  "score_after": 470,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
- },
- {
-  "function": "drawTextCharAndAdvance",
-  "text": "Rechecked saved best at 470 (93.1%) under gcc-2.7.2-kmc -O1 -g; prior agents already reached this source 14 times. Diff: 14 register rows plus target-only `sll v0,v1,16; sra v0,v0,16` after `sra v1,v0,24` (double sign-extension of the func_8004DB9C s8 result before mtc1). Register roles differ throughout (target arg0\u2192s0, arg1\u2192t0, arg2\u2192s1, byte from 0x1E\u2192s2). No time spent on variants this session; switching to untried functions.\nBaseline recompile only (score 470); prior agents tried s16-x, var_s0, operand-order and flag variants, all 545-1045 or worse\nUnchanged at 470; diff remains 14 register rows plus two missing sll/sra instructions",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795928661.611465,
-  "score_before": 470,
-  "score_after": 470,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
- },
- {
-  "function": "drawTextCharAndAdvance",
-  "text": "Best 470 at rev c40bf01acb1645e5b26b. compiler_passes lreg/greg priority table: temp_s2 6 refs/46 live/prio .261->s0; arg0 5/63/.159->s1; arg2 3/38/.079->s2; temp_s3 2/46/.043->s3. Target wants arg0->s0, arg2->s1, temp_s2->s2, so temp_s2 priority must drop below arg0/arg2 (split byte-load var from result var to cut its 6 refs). Variant A (s16 var_s0 + s8 var_v1, sp28 stores before byte loads, rev b63c360d5cb169606039) got arg0->s0/arg2->s1 but 1330: wrong move/store order and float path sll/sra 24 instead of target sll/sra 16. Prototype s8->s32 alone: 565. Target float: unconditional sll 24/sra 24 (s8) before bnez, then conditional sll 16/sra 16 (s16) before mtc1; two nops vanish when s16 pair is present.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1795982534.8766878,
-  "score_before": 470,
-  "score_after": 470,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
- },
- {
-  "function": "drawTextCharAndAdvance",
-  "text": "Baseline rechecked 355 at rev f2b9c1c6bd73555d60df. Residual: target register order arg0->s0, arg1->t0, arg2->s1, byte-load temp->s2, flag->s3; ours arg0->s2 and byte-load->s0. Also extra nops after mtc1/mfc1 and an extra `andi v0,s0,0xffff` before the final add in ours. This session's compile_variants on rev f2b9: temp_s2 s16=455, s32=445 (improves a target region but worse overall), `(s8)` cast variant=650; two variants failed to compile only because independent patches referenced undeclared names (the split result variable and the direct `arg0` parameter ideas were NOT actually tested). Move-on 6/6.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1795990956.403247,
-  "score_before": 360,
-  "score_after": 355,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
- },
- {
-  "function": "drawTextCharAndAdvance",
-  "text": "Best 355 (94.8%). Residual: target register roles arg0->s0, arg1->t0, arg2->s1, byte-load->s2, flag->s3; ours arg0->s2, byte-load->s0. Target also lacks two nops (after mtc1 and mfc1) and lacks our extra `andi v0,s0,0xffff` before the final add; target computes `addiu a1,a0,0xa0` with the original a0 register. This session's rewrite splitting the byte-load into `u8 raw` and the result into `s32 v` removed the `andi 0xffff` and one nop but scored 435: arg0 landed in s1 and arg2 in s0 (opposite of target), and the (s16)v sign extension was optimized away. Six follow-up patches (s32 arg2, use arg0 directly, explicit s16 x, reorder s0 assignment, s16 s0, s32 raw) all scored 435 or worse. Prior agent's greg analysis: need temp_s2 priority below arg0/arg2 by splitting the byte-load var from the result var \u2014 done, but arg2/arg0 still swapped.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796007788.953571,
-  "score_before": 355,
-  "score_after": 355,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
- },
- {
-  "function": "drawTextCharAndAdvance",
-  "text": "Small function, best score 350 (95.0%) at revision b69c4b4db4ca90f35176; restored as current candidate before release. Remaining 12 differing rows: (1) register allocation swap \u2014 target puts the result/arg0 copy in s0 and the 0x1E byte load in s2, ours puts arg0 in s2 and the byte load in s0; this propagates to `addiu a1,a0,0xa0` (target uses the original a0, ours uses s2), `andi a1,s2,0xff` vs s0, final `addu s0,v1,s0` vs `addu s2,s2,v0`, and `sll v0,s0,16` vs s2. (2) two extra nops in ours after `mtc1` and `mfc1`. (3) extra `andi v0,s0,0xffff` before the final add, from temp_s2 being `unsigned short`; changing to s32 scored 445 (worse). (4) bnez target 0xe8 vs ours 0xf0/0xec, a consequence of the two nops. Tried: using arg0_in directly in var_a1 improved 355\u2192350; swapping the if-branch statement order scored 455; removing the do-while scored 370; swapping arg0/arg2 assignment order scored 360; changing arg2 to s16 370; three local-repair families all worse; search_flags across 13 flag variants found no improvement (all 350).",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796030454.558878,
-  "score_before": 355,
-  "score_after": 350,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
- },
- {
-  "function": "drawTextCharAndAdvance",
-  "text": "Best 350. Diffs: s0/s2 swap; missing move t0,a1; target uses a0 in addiu a1,a0,0xa0; missing sll v0,v0,24 and sll/sra 16; addu s0,v1,s0; two nops. as0004 assembler removes nops: 530 -> 320. m2c s16 arg0 wrong (1745).",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796034228.332696,
-  "score_before": 520,
-  "score_after": 520,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
- },
- {
-  "function": "drawTextCharAndAdvance",
-  "text": "Best 350 restored (rev b69c4b4db4ca90f35176). Target regs: arg0->s0, arg1->t0, arg2->s1, byte@0x1E->s2, byte@0x1F->s3; v1 holds the func_8004DB9C result and the FP result. Best diff: arg0 in s2 / byte in s0 (swap), extra `andi v0,s0,0xffff` before final add, 2 nops, bnez target 0xf0 vs 0xe8. lreg priority = floor_log2(refs)*refs/live (compiler_passes(passes=[\"lreg\"])): best has temp_s2(u16) 7/46=.304->s0, arg2 4/38=.211->s1, arg0 4/63=.127->s2, temp_s3 3/47=.064->s3. Need arg0 priority above arg2. Trial results this session: (a) split temp_s2 into u8 b1e + s32 var_v1 (rev 70e51c5) = 435: removes andi+nops, correct s2/s3 for bytes, but arg2 .211 takes s0 and arg0 .133 takes s1, and the target's `sll v0,v1,16; sra v0,v0,16` s16 pair is folded away; (b) same + separate `s32 a0arg = arg2 & 0xFF` (rev e77c318) = 445: no register change, bnez 0xe4; (c) removed arg2 local + u32 var_v1 (rev 294ac2d) = 1855: linker `.rodata+0x0` error from unsigned FP conversion, FP code badly wrong. Confirmed gcc-2.7.2-kmc is right compiler (sn-n64-272-0001 emits lwc1 not ldc1). Caller func_80057B60 (matched) declares `s32 func_80057A4C(s32,s32,u8,void*,s32)` and passes 5 args; the 5th is unused by the callee.\nSplit temp_s2 into u8 b1e + s32 var_v1 (score 435); adding `s32 a0arg = arg2 & 0xFF` did NOT lower lreg arg2 refs from 4 (score 445). Eliminating the arg2 local with u32 var_v1 scored 1855 (unsigned FP link error).\nSplit removed the extra `andi 0xffff` and both nops and put bytes in s2/s3, but arg2 (.211) took s0 and arg0 (.133) took s1; the `(s16)` cast pair on the func result was folded because var_v1 is s32 assigned from an s8 return.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796052602.5622752,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
- },
- {
-  "function": "drawTextCharAndAdvance",
-  "text": "Baseline verified 350. Signed short temp or final cast scored 450; int temp 440 partially improved a region; splitting result into s32 or changing callee return to s32 scored 645. Baseline still has s0/s2 swap, andi after FP block, two nops, branch displacement.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796409963.561194,
-  "score_before": 350,
-  "score_after": 350,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
- },
- {
-  "function": "drawTextCharAndAdvance",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 7; 10 differing rows (7 register, 3 inserted; advisory).\nTarget: move $s0, $a0\nCandidate: move $s1, $a0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s0, 0x30($sp)\n  = move $t0, $a1\nr T: move $s0, $a0 | C: move $s1, $a0\nr T: move $s1, $a2 | C: move $s0, $a2\n  = lbu $s2, 0x1e($a3)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796475258.6772952,
-  "score_before": 350,
-  "score_after": 230,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
- },
- {
-  "function": "drawTextCharAndAdvance",
-  "text": "Saved 230. SN 0001-as0004 O1 trial 64f6e4efe7454327f138 scores 30, eliminating both FP nops; only s0/s1 swap remains. Direct narrow signature got prologue right but diverged in coordinate setup. SN register qualifier, declaration order, and debug flags did not affect score 30.\nSN 0001-as0004 O1 on saved C; signature narrowing and register-allocation tweaks.\nSix s0/s1 differences remain under SN; two assembler FP hazard nops also remain on effective profile.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796479100.262218,
-  "score_before": 230,
-  "score_after": 230,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
  }
 ]
