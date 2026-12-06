@@ -19,7 +19,7 @@ extern u8 altSoundMode;
 extern s32 raceObjectCount;
 extern s32 raceHudPage;
 extern char raceObjects[];
-extern s32 func_8003D7D4;
+extern s32 loadRacerPhysicsForIndex;
 
 /* Keeps each racer's speed inside its start band (42x to 48x its base value);
  * racers above the band are reset and play a sound, others are capped. */
@@ -80,7 +80,7 @@ void updateRacerStartSpeeds(void) {
           block_16:
           (*(s32 *)((s8 *)racer + 0x1D0)) = 0;
           (*(s32 *)((s8 *)racer + 0x1D4)) = 0xF;
-          scheduleObjectCallback(0x32, &func_8003D7D4, (*(s16 *)((s8 *)racer + 0x216)));
+          scheduleObjectCallback(0x32, &loadRacerPhysicsForIndex, (*(s16 *)((s8 *)racer + 0x216)));
           index += 1;
         } else {
           goto block_20;
