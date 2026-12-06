@@ -65,7 +65,7 @@ static inline void CleanupFromRCPop(int isVector) {
 /* Reads register regNumber through the RCP scalar unit: saves the SP state and DMEM words,
  * runs one SU load into the DMEM word, reads the result, then restores the saved state.
  * Returns 0 if the RSP is running. */
-u32 rmonGetRcpRegister(int regNumber) {
+/* Reads register regNumber through the RCP scalar unit: saves the SP state and DMEM words, runs one SU load into the DMEM word, reads the result, then restores the saved state. Returns 0 if the RSP is running. */ u32 rmonGetRcpRegister(int regNumber) {
     u32 contents;
 
     if (__rmonRCPrunning()) {
