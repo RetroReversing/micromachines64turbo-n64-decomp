@@ -4,52 +4,52 @@ extern s16 textCenterX;
 extern s8 D_80125430;
 typedef struct { u16 f[4]; } Copy8;
 
-s32 measureTextBlock(u8 *arg0) {
-    Copy8 bounds;
-    u16 *base;
-    s16 temp_v0_3;
-    s16 var_v0;
-    s32 var_a2;
-    u8 var_s1;
-    u16 temp_v0;
-    u16 var_s2;
-    u8 *var_a3;
-    u8 *var_s0;
-    u8 temp_v1;
+/* Measures each newline-separated line of a string, keeps the widest, and sets the text centre and line state. */ s32 measureTextBlock(u8 *text) {
+    Copy8 lineWidths;
+    u16 *widths;
+    s16 slack;
+    s16 centerX;
+    s32 lineLen;
+    u8 lineCount;
+    u16 lineWidth;
+    u16 maxWidth;
+    u8 *lineStart;
+    u8 *cursor;
+    u8 ch;
 
-    var_s0 = arg0;
-    var_a3 = var_s0;
-    var_s1 = 0;
-    var_a2 = 0;
-    bounds = *(Copy8 *)&D_800CDC20;
-    var_s2 = 0;
-    base = bounds.f;
+    cursor = text;
+    lineStart = cursor;
+    lineCount = 0;
+    lineLen = 0;
+    lineWidths = *(Copy8 *)&D_800CDC20;
+    maxWidth = 0;
+    widths = lineWidths.f;
     for (;;) {
-        temp_v1 = *var_s0;
-        if (temp_v1 == 0xA || temp_v1 == 0) {
-            temp_v0 = func_800E6280(var_a3, var_a2);
-            base[var_s1] = temp_v0;
-            var_a3 = var_s0 + 1;
-            var_a2 = -1;
-            if (base[var_s1] > (var_s2 & 0xFFFF)) {
-                var_s2 = temp_v0;
+        ch = *cursor;
+        if (ch == 0xA || ch == 0) {
+            lineWidth = func_800E6280(lineStart, lineLen);
+            widths[lineCount] = lineWidth;
+            lineStart = cursor + 1;
+            lineLen = -1;
+            if (widths[lineCount] > (maxWidth & 0xFFFF)) {
+                maxWidth = lineWidth;
             }
-            var_s1 += 1;
-            if (*var_s0 == 0) {
+            lineCount += 1;
+            if (*cursor == 0) {
                 break;
             }
         }
-        var_a2 += 1;
-        var_s0 += 1;
+        lineLen += 1;
+        cursor += 1;
     }
-    temp_v0_3 = bounds.f[1] - (bounds.f[0] + 0x44);
-    if (temp_v0_3 > 0) {
-        var_v0 = (temp_v0_3 / 2) - 0x52;
+    slack = lineWidths.f[1] - (lineWidths.f[0] + 0x44);
+    if (slack > 0) {
+        centerX = (slack / 2) - 0x52;
     } else {
-        var_v0 = -0x52;
+        centerX = -0x52;
     }
-    textCenterX = var_v0;
+    textCenterX = centerX;
     D_80125430 = 1;
     textLineIndex = 0;
-    return var_s2 & 0xFFFF;
+    return maxWidth & 0xFFFF;
 }

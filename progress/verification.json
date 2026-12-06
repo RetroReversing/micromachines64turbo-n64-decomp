@@ -74341,6 +74341,76 @@
    "unit": "code_800D2EFC_08F49C",
    "mode": "rom"
   },
+  "drawMenuIconRow": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "9672fa010a06adf01074c9720ee46031f5d9e101"
+   },
+   "symbols_sha256": "4ce1350035a27b9cea76d0a778743ec31b0c9aa6e265f040817bcb5cea4c1bd2",
+   "recorded_at": 1796536650.0522199,
+   "attempt_id": 1236950651708,
+   "source_sha256": "9eb39c599b8af4f8e52a30ff4159d0bc5d0ffe45d75a21108a3f3247bca1520d",
+   "header_sha256": "423031d3de04171fcf7dc92bb0de245a53ea6323a629f1bea79c29591fc8530d",
+   "context_version": 1190,
+   "compiler": {
+    "toolchain": "sn-n64-272-0001",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O1",
+     "-mgas",
+     "-meb",
+     "-mhard-float"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-272-0001",
+    "registry_sha256": "d114c75d556c2640c501077678a2f7968eae05bfb6f60074bd764112c3808ea2",
+    "install_sha256": "60745b28c3e547b54e1c7ce9dc16282f13a56fbd1d2c77c8a110ca1625e6a5a9",
+    "executables": {
+     "cc1n64.exe": "f19bab2b617b50ab949e437284f3e2a6b19fe69e6f2e9d54b2994e801bbb5179"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-272-0001",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O1",
+      "-mgas",
+      "-meb",
+      "-mhard-float"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "9672fa010a06adf01074c9720ee46031f5d9e101",
+     "game_code": "NV3E",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "fa40ffae2e724e6ce8d22706624dee1f28e99880f0398aedf57b50ebe1d4711f",
+    "context_sha256": "423031d3de04171fcf7dc92bb0de245a53ea6323a629f1bea79c29591fc8530d"
+   },
+   "target_sha256": "4ca656f17a42ea02b218ad3f389d25f126657746594743f8847be8ec9c73b6cc",
+   "relocations_sha256": "0d924384ef811a403ef92d26ca28c16db64f64bf342dbe7d673f39a80a080de3",
+   "vram": 2148428000,
+   "unit": "code_800D2EFC_08F590",
+   "mode": "rom"
+  },
   "updateMenuTransition": {
    "format": 1,
    "verdict": "exact",
@@ -90847,6 +90917,7 @@
   "c8d27f134573309715570d49f165b864312cb41db2570d1584d3281bac99ac42": "s32 func_800E6280(u8 *, s32);\nextern s8 textLineIndex;\nextern s16 textCenterX;\nextern s8 D_80125430;\ntypedef struct { u16 f[4]; } Copy8;\n\n/* Measures each newline-separated line of a string, keeps the widest, and sets the text centre and line state. */ s32 measureTextBlock(u8 *text) {\n    Copy8 lineWidths;\n    u16 *widths;\n    s16 slack;\n    s16 centerX;\n    s32 lineLen;\n    u8 lineCount;\n    u16 lineWidth;\n    u16 maxWidth;\n    u8 *lineStart;\n    u8 *cursor;\n    u8 ch;\n\n    cursor = text;\n    lineStart = cursor;\n    lineCount = 0;\n    lineLen = 0;\n    lineWidths = *(Copy8 *)&D_800CDC20;\n    maxWidth = 0;\n    widths = lineWidths.f;\n    for (;;) {\n        ch = *cursor;\n        if (ch == 0xA || ch == 0) {\n            lineWidth = func_800E6280(lineStart, lineLen);\n            widths[lineCount] = lineWidth;\n            lineStart = cursor + 1;\n            lineLen = -1;\n            if (widths[lineCount] > (maxWidth & 0xFFFF)) {\n                maxWidth = lineWidth;\n            }\n            lineCount += 1;\n            if (*cursor == 0) {\n                break;\n            }\n        }\n        lineLen += 1;\n        cursor += 1;\n    }\n    slack = lineWidths.f[1] - (lineWidths.f[0] + 0x44);\n    if (slack > 0) {\n        centerX = (slack / 2) - 0x52;\n    } else {\n        centerX = -0x52;\n    }\n    textCenterX = centerX;\n    D_80125430 = 1;\n    textLineIndex = 0;\n    return maxWidth & 0xFFFF;\n}\n",
   "8c436744a26dbd42c7c9e46e550c17c51ef729e4687c805fc5678bbf2dde622c": "s32 measureTextBlock();\ns32 drawTextLine();\nextern u8 textLineIndex;\n\n/* Draws a multi-line text block line by line, centring each line within the block's measured width. */ void drawWrappedText(u8 *text)\n{\n  s16 lineLen;\n  s16 prevLineLen;\n  s16 lastLineLen;\n  s32 lastLineLenSaved;\n  s32 isLastLine;\n  s32 maxWidth;\n  u8 *blockStart;\n  u8 *lineStart;\n  u8 *cursor;\n\n  cursor = text;\n  maxWidth = measureTextBlock();\n  blockStart = cursor;\n  lineStart = blockStart;\n  lastLineLen = 0;\n  lineLen = 0;\n  prevLineLen = 0;\n  if (*blockStart != 0)\n  {\n    do\n    {\n      if (*cursor == 0xA)\n      {\n        lastLineLen = lineLen;\n        drawTextLine(lineStart, lineLen, maxWidth & 0xFFFF, prevLineLen, 0);\n        lineStart = cursor + 1;\n        prevLineLen = lastLineLen;\n        textLineIndex += 1;\n        lineLen = 0;\n      }\n      else\n      {\n        lineLen += 1;\n      }\n      cursor += 1;\n    }\n    while (*cursor != 0);\n  }\n  lastLineLenSaved = lastLineLen;\n  isLastLine = 1;\n  if (lastLineLenSaved > (lineLen + 1))\n  {\n    do\n    {\n      do\n      {\n        drawTextLine(lineStart, (s16) (lineLen + 1), maxWidth & 0xFFFF, prevLineLen, isLastLine);\n      }\n      while (0);\n    }\n    while (0);\n    maxWidth = measureTextBlock(blockStart);\n    drawTextLine(blockStart, lastLineLenSaved, maxWidth & 0xFFFF, 0, isLastLine);\n  }\n  else\n  {\n    drawTextLine(lineStart, (s16) (lineLen + 1), maxWidth & 0xFFFF, prevLineLen, isLastLine);\n    maxWidth = measureTextBlock(blockStart);\n    drawTextLine(blockStart, lastLineLen, maxWidth & 0xFFFF, 0, isLastLine);\n  }\n}\n",
   "e65217d9873a4e4d4ee94a58a2ddf1d7d2f9db849b4c474e286730e839ad1b0d": "s32 func_8005AE60(s16, s32, s32, s32);\nextern s32 D_80100870;\nextern s32 D_80100874;\nextern s32 D_80100878;\nextern u16 D_80125420;\n\nvoid func_800E67EC(s32 arg0) {\n    s32 y;\n    u32 i;\n    s32 mask;\n    s32 z;\n    s32 *p;\n    s32 t;\n    s32 k;\n\n    y = 0x70;\n    i = 0;\n    mask = 1;\n    p = &D_80100878;\n    k = 0x120000;\n    do {\n        if (arg0 & (mask << i)) {\n            z = y - 0x20;\n            y = z;\n            z += 0xA0;\n            func_8005AE60((s16)(D_80125420 + z), 0x12, p[0], p[1]);\n            do { func_8005AE60((s16)(D_80125420 + z), k >> 16,\n                          (t = (i + 3) * 8, *(s32 *)((s8 *)&D_80100870 + t)),\n                          *(s32 *)((s8 *)&D_80100874 + t)); } while (0);\n        }\n        i++;\n    } while (i < 0x20U);\n}\n",
+  "9eb39c599b8af4f8e52a30ff4159d0bc5d0ffe45d75a21108a3f3247bca1520d": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nu16 getHudSlotValue(u8);                              /* extern */\nM2C_UNK emitTextureRectDl(s16, M2C_UNK, s32, s32);      /* extern */\nextern M2C_UNK D_80100870;\nextern M2C_UNK D_80100874;\nextern M2C_UNK D_80100880;\nextern u16 D_80125420;\nextern u8 menuMainAnimSlot;\nextern u8 menuTransitionParam;\nextern s32 menuTransitionState;\n\n/* Draws the menu icon row: nine slot icons plus the highlighted icon, positioned from the HUD slot value. */ void drawMenuIconRow(s32 highlightIndex) {\n  void *iconTable;\n    s16 nextSlot;\n    s16 slotIndex;\n    s32 highlightOffset;\n    s32 var_v0;\n\n    if (highlightIndex != -1) {\n        slotIndex = 0;\n        if ((menuTransitionState != 4) && (menuTransitionParam & 2)) {\n            D_80125420 = getHudSlotValue(menuMainAnimSlot);\n        }\n        iconTable = &D_80100870;\ndo {\n            emitTextureRectDl((s16) (D_80125420 + ((slotIndex << 0x10) >> 0xB)), 0x12, M2C_FIELD(iconTable, s32 *, 0), M2C_FIELD(iconTable, s32 *, 4));\n            nextSlot = slotIndex + 1;\n            slotIndex = nextSlot;\n        } while (nextSlot != 9);\n        emitTextureRectDl((s16) (D_80125420 + 0x110), 0x12, M2C_FIELD(&D_80100880, s32 *, 0), M2C_FIELD(&D_80100880, s32 *, 4));\n        highlightOffset = highlightIndex * 2;\n        emitTextureRectDl((s16) (D_80125420 + 0x110), 0x12, *(&D_80100870 + highlightOffset), *(&D_80100874 + highlightOffset));\n    }\n}\n",
   "5c825035894f73245bcc648b8c2561366ac0a490001e418b74583b6c8a53ddc7": "s32 isMenuAnimRunning();\ns32 getHudSlotValue();\ns32 func_800E6688();\ns32 func_800E67EC();\ns32 func_800E68E0();\nextern char menuWobbleTable[];\nextern u8 D_80125423;\nextern u8 D_80125424;\nextern u32 menuTransitionState;\nextern s8 menuTransitionOffset;\nextern char D_80125440[];\nextern s32 menuTransitionSpan;\nextern s32 D_80125494;\nextern s32 D_80125498;\n\n/* Advances the menu transition one frame: fills the wobble table with triangular\n * offsets while the menu moves, and returns 1 once the transition has finished. */\ns32 updateMenuTransition(void)\n{\n    s32 index;\n    s32 value;\n\n    func_800E6688(D_80125440);\n    func_800E68E0(D_80125498);\n    func_800E67EC(D_80125494);\n    getHudSlotValue(D_80125423);\n    switch (menuTransitionState) {\n    case 0:\n    case 1:\n    case 2:\n    case 3:\n        break;\n    case 4:\n        return (isMenuAnimRunning(D_80125423) & 0xFF) == 0;\n    case 5:\n        value = menuTransitionOffset + menuTransitionSpan;\n        if (value == 0) {\n            menuTransitionState = 4;\n            break;\n        }\n        if (D_80125424 & 1) {\n            for (index = 0; index < menuTransitionSpan; index++) {\n                value = menuTransitionOffset + index;\n                if (value >= 0) {\n                    s32 mirrorIndex = menuTransitionSpan - 1;\n                    ((s16 *)menuWobbleTable)[mirrorIndex - index] = (value * (value + 1)) / 2;\n                }\n            }\n        }\n        break;\n    case 6:\n        value = menuTransitionOffset + menuTransitionSpan + 15;\n        if (value == 0) {\n            menuTransitionState = 4;\n            break;\n        }\n        if (D_80125424 & 1) {\n            for (index = 0; index < menuTransitionSpan; index++) {\n                value = menuTransitionOffset + index;\n                if (value <= 0) {\n                    ((s16 *)menuWobbleTable)[index] = (value * (value - 1)) / 2;\n                }\n            }\n        }\n        break;\n    }\n    menuTransitionOffset = menuTransitionOffset - 1;\n    return 0;\n}",
   "88aaf00ccb959053c77078d052c710da977d5c1ca12f4104c5df5cc4248695c5": "s32 startMenuAnim();\nextern s16 menuWobbleTable[];\nextern s32 menuMainAnimSlot;\nextern s32 menuSpanAnimSlot;\nextern s8 menuTransitionParam;\nextern u32 menuTransitionState;\nextern s8 menuTransitionOffset;\nextern s32 menuTransitionSpan;\n\n/* Switches the menu transition to state, stores its parameter, resets the wobble table for that state, and starts the matching menu slide animations. */\nvoid startMenuTransition(u32 newState, s8 transitionParam)\n{\n    s32 i;\n\n    menuTransitionParam = transitionParam;\n    menuTransitionState = newState;\n    switch (newState) {\n    case 2:\n        for (i = 0; i < 0x28; i++) {\n            menuWobbleTable[i] = 0xC8;\n        }\n        startMenuAnim(&menuMainAnimSlot, 0, 1, 0, -0x140, -0x140, 1);\n        menuTransitionState = 4;\n        menuTransitionOffset = 0;\n        break;\n    case 3:\n        for (i = 0; i < 0x28; i++) {\n            menuWobbleTable[i] = 0;\n        }\n        /* fallthrough */\n    case 0:\n    case 1:\n        startMenuAnim(&menuMainAnimSlot, 0, 1, 0, -0x140, -0x140, 1);\n        menuTransitionState = 4;\n        menuTransitionOffset = 0;\n        break;\n    case 5:\n        startMenuAnim(&menuMainAnimSlot, 2, 0xF, 0, -0x140, 0, 1);\n        menuTransitionOffset = 0xF;\n        for (i = 0; i < 0x28; i++) {\n            menuWobbleTable[i] = 0xC8;\n        }\n        break;\n    case 6:\n        startMenuAnim(&menuMainAnimSlot, 3, 0xF, 0, 0, -0x140, 1);\n        menuTransitionOffset = 0;\n        for (i = 0; i < 0x28; i++) {\n            menuWobbleTable[i] = 0;\n        }\n        break;\n    default:\n        break;\n    }\n    startMenuAnim(&menuSpanAnimSlot, 0, 0xF, menuTransitionSpan, 0, 0, 1);\n}",
   "1b86f35190ff81889a10b153759cffbad30df7452be48292f6fbd2ff99bca6f9": "extern u8 menuAnimIds[];\nextern s32 gameState;\nextern s16 D_80096B10;\nextern u8 slotTable[];\nextern u8 menuTextBuf[];\nextern u8 D_800CDC70[];\nextern u8 menuItems[];\nextern u8 menuItemCursors[];\nextern u8 D_800BBCE0[];\n\ns16 getHudSlotValue(u8);\ns32 setHudElementPos(void *, s16, s32);\ns32 drawHudText(void *, void *, s32);\ns32 updateMenuTransition(void);\nvoid *getHudString(s32);\ns32 func_8022489C_code_80222D60(void *, s16, s32);\ns32 drawMenuCursor(void *, void *, s32);\ns32 func_80225034_code_80222D60(void *, s32, s32);\ns32 sprintf(void *, void *, void *, s32);\n\n/* Refreshes the menu HUD: draws the header text, the six menu items with cursors, and the back item. */ s32 updateMenuHud(void) {\n    s16 slotValue;\n    s32 transitionState;\n    s32 animId;\n    s32 i;\n    s32 gameBase;\n    void *hudString;\n    u8 *itemPtr;\n\n    getHudSlotValue(menuAnimIds[0]);\n    slotValue = getHudSlotValue(menuAnimIds[1]);\n    transitionState = updateMenuTransition();\n    animId = menuAnimIds[-8];\n    if (animId < 0) {\n        goto end;\n    }\n    if (animId < 2) {\n        goto body;\n    }\n    if (animId != 3) {\n        goto end;\n    }\nbody:\n    hudString = getHudString(0xD5);\n    gameBase = gameState;\n    sprintf(menuTextBuf, D_800CDC70, hudString, ((struct { u8 pad[0x2980]; struct { u8 p0[0xA]; u8 ma; u8 pb[5]; } e[1]; } *)gameBase)->e[D_80096B10].ma * 0x510 + gameBase + 0xA9);\n    \n    setHudElementPos(slotTable, slotValue, 0);\n    drawHudText(menuTextBuf, menuTextBuf - 0x1C8, 0);\n    i = 0;\n    do {\n        func_8022489C_code_80222D60(menuItems + i * 56, slotValue, 0);\n        func_80225034_code_80222D60(menuItems + i * 56, *(s32 *)(menuItems + 0x254) == i, 0x1800);\n        drawMenuCursor(menuItemCursors + i * 40, menuItems + i * 56, 0);\n        i++;\n    } while (i < 6);\n    func_8022489C_code_80222D60(D_800BBCE0, slotValue, 0);\n    itemPtr = menuItems + 0x254;\n    func_80225034_code_80222D60(menuItems + 0x254 - 0x104, *(s32 *)itemPtr == 6, 0x1800);\n    drawMenuCursor(getHudString(0), menuItems + 0x254 - 0x104, 0);\nend:\n    return transitionState & 0xFF;\n}\n",

@@ -22,26 +22,26 @@ extern u8 menuMainAnimSlot;
 extern u8 menuTransitionParam;
 extern s32 menuTransitionState;
 
-void func_800E68E0(s32 arg0) {
-  void *D_80100870_arg;
-    s16 temp_v0;
-    s16 var_s0;
-    s32 temp_v0_2;
+/* Draws the menu icon row: nine slot icons plus the highlighted icon, positioned from the HUD slot value. */ void drawMenuIconRow(s32 highlightIndex) {
+  void *iconTable;
+    s16 nextSlot;
+    s16 slotIndex;
+    s32 highlightOffset;
     s32 var_v0;
 
-    if (arg0 != -1) {
-        var_s0 = 0;
+    if (highlightIndex != -1) {
+        slotIndex = 0;
         if ((menuTransitionState != 4) && (menuTransitionParam & 2)) {
             D_80125420 = getHudSlotValue(menuMainAnimSlot);
         }
-        D_80100870_arg = &D_80100870;
+        iconTable = &D_80100870;
 do {
-            emitTextureRectDl((s16) (D_80125420 + ((var_s0 << 0x10) >> 0xB)), 0x12, M2C_FIELD(D_80100870_arg, s32 *, 0), M2C_FIELD(D_80100870_arg, s32 *, 4));
-            temp_v0 = var_s0 + 1;
-            var_s0 = temp_v0;
-        } while (temp_v0 != 9);
+            emitTextureRectDl((s16) (D_80125420 + ((slotIndex << 0x10) >> 0xB)), 0x12, M2C_FIELD(iconTable, s32 *, 0), M2C_FIELD(iconTable, s32 *, 4));
+            nextSlot = slotIndex + 1;
+            slotIndex = nextSlot;
+        } while (nextSlot != 9);
         emitTextureRectDl((s16) (D_80125420 + 0x110), 0x12, M2C_FIELD(&D_80100880, s32 *, 0), M2C_FIELD(&D_80100880, s32 *, 4));
-        temp_v0_2 = arg0 * 2;
-        emitTextureRectDl((s16) (D_80125420 + 0x110), 0x12, *(&D_80100870 + temp_v0_2), *(&D_80100874 + temp_v0_2));
+        highlightOffset = highlightIndex * 2;
+        emitTextureRectDl((s16) (D_80125420 + 0x110), 0x12, *(&D_80100870 + highlightOffset), *(&D_80100874 + highlightOffset));
     }
 }
