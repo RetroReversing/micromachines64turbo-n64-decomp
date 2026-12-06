@@ -15,11 +15,11 @@ typedef s32 M2C_UNK32;
 M2C_UNK freeObjectNode(s32);                         /* extern */
 s32 findActiveObjectByKey(M2C_UNK);                         /* extern */
 
-void func_800D4370(void) {
-    s32 temp_v0;
+/* Finds the active object with key 0x16 and returns it to the free list. */ void freeObjectWithKey16(void) {
+    s32 object;
 
-    temp_v0 = findActiveObjectByKey(0x16);
-    if (temp_v0 != 0) {
-        freeObjectNode(temp_v0);
+    object = findActiveObjectByKey(0x16);
+    if (object != 0) {
+        freeObjectNode(object);
     }
 }
