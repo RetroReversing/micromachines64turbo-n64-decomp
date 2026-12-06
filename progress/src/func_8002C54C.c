@@ -9,7 +9,7 @@ extern char D_8009B63B[];
 extern char D_8009B658[];
 extern char D_8009B65A[];
 extern char D_8009B65B[];
-extern char D_8009B680[];
+extern char racerSlotTable[];
 extern char D_8009B682[];
 extern char D_8009B684[];
 extern char D_8009B686[];
@@ -28,7 +28,7 @@ void func_8002C54C(void) {
     var_a0 = 0;
     do {
         temp_v0 = ((var_a0 * 2) + var_a0) * 8;
-        *(s16 *)(D_8009B680 + temp_v0) = 0;
+        *(s16 *)(racerSlotTable + temp_v0) = 0;
         *(s16 *)(D_8009B682 + temp_v0) = 0;
         *(s16 *)(D_8009B684 + temp_v0) = 0;
         *(s16 *)(D_8009B686 + temp_v0) = 0;

@@ -20,14 +20,14 @@ typedef struct {
 } State740;
 extern State740 D_8009B740;
 extern struct { signed char value; } D_8009B750;
-s32 func_8002C894();
+s32 updateRacerSlotFlags();
 extern char D_8009B648[];
 extern char D_8009B64A[];
 extern char D_8009B64B[];
 extern char D_8009B658[];
 extern char D_8009B65A[];
 extern char D_8009B65B[];
-extern char D_8009B680[];
+extern char racerSlotTable[];
 
 s32 *func_8002CBA0(void) {
     s32 temp_v0;
@@ -41,7 +41,7 @@ s32 *func_8002CBA0(void) {
     D_8009B740.flag = 0;
     var_s0 = 0;
     do {
-        func_8002C894(var_s0);
+        updateRacerSlotFlags(var_s0);
         temp = var_s0 * 4;
         temp_v0 = temp;
         *(D_8009B65B + temp_v0) = *(D_8009B64B + temp_v0);
@@ -52,5 +52,5 @@ s32 *func_8002CBA0(void) {
         }
         var_s0 += 1;
     } while (var_s0 < 4U);
-    return D_8009B680;
+    return racerSlotTable;
 }

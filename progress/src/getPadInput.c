@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_8009B680;
+extern M2C_UNK racerSlotTable;
 
 M2C_UNK *getPadInput(void) {
-    return &D_8009B680;
+    return &racerSlotTable;
 }
