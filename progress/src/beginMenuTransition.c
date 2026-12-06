@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800575DC();                            /* extern */
+M2C_UNK resetHudSlotStates();                            /* extern */
 M2C_UNK func_80058CE4();                            /* extern */
 M2C_UNK runMenuTransition(s32);                         /* extern */
 extern M2C_UNK D_80096B1C;
@@ -35,7 +35,7 @@ extern s8 D_8024611D;
     }
     if (menuTransitionIndex != 0xE) {
         func_80058CE4();
-        func_800575DC();
+        resetHudSlotStates();
         runMenuTransition(menuTransitionIndex);
     }
     ((void (*)()) *((M2C_UNK *)((s8 *)&D_80096B1C + (menuTransitionIndex * 8))))(0, 0);

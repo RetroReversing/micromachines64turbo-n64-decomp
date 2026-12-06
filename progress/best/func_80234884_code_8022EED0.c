@@ -20,7 +20,7 @@ s32 func_8002C0E4();
 s32 playSfx();
 s32 func_80031F0C();
 s32 func_80031F38();
-s32 func_800575DC();
+s32 resetHudSlotStates();
 s32 assignRacerSlots();
 s32 func_80058CE4();
 s32 beginMenuTransition(u8, s32 (**)(), s32 *);
@@ -349,7 +349,7 @@ void func_80234884_code_8022EED0(s32 arg0)
         selectMode = 2;
         (*(u8 *)&D_80125590) = 0;
         func_80058CE4();
-        func_800575DC();
+        resetHudSlotStates();
         var_s2_3 = 0;
         if (getMenuConfirmFlag() & 0xFF)
         {

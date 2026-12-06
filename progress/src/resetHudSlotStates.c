@@ -1,7 +1,7 @@
 typedef struct { u8 f0; u8 pad[35]; } Slot_80096574;
 extern Slot_80096574 gHudSlots[];
 
-void func_800575DC(void) {
+void resetHudSlotStates(void) {
     s32 i;
     i = 0;
     do {

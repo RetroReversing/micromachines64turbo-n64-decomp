@@ -21,7 +21,7 @@ s32 func_8003155C(s32);                         /* extern */
 s32 func_80031594();                            /* extern */
 s32 func_8004DD60();                            /* extern */
 s32 startMenuAnim(void *, s32, s32, s32, s32, s32, s32); /* extern */
-s32 func_800575DC();                            /* extern */
+s32 resetHudSlotStates();                            /* extern */
 s32 initHudPanel(void *, s32, s32, s32, s32, s32, s32, s32); /* extern */
 s32 func_80058CE4();                            /* extern */
 s32 func_80059094();                            /* extern */
@@ -78,7 +78,7 @@ extern u16 transitionTimer;
         D_80107EB0 = 0xFFFF;
         refreshRaceHudState(1);
         func_80058CE4();
-        func_800575DC();
+        resetHudSlotStates();
         updateRaceObjectCounts();
         p = raceHudBase;
         *(s32 *)p = 0;

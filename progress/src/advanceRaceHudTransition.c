@@ -1,6 +1,6 @@
 s32 initResourceSlotTable();
 s32 startMenuAnim();
-s32 func_800575DC();
+s32 resetHudSlotStates();
 s32 func_80058CE4();
 s32 func_8005901C();
 s32 func_80059094();
@@ -97,7 +97,7 @@ s32 slotIndex;
     block_16:
     func_80058CE4();
 
-    func_800575DC();
+    resetHudSlotStates();
     if ((*((u8 *) (((s8 *) gameState) + 0x70))) != 8)
     {
       __repair_temp_v1_2_wide_b1 = *((u8 *) (((s8 *) gameState) + 0x70));

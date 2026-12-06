@@ -6,7 +6,7 @@ s32 func_80043E4C();
 s32 loadRacerAssetBuffers();
 s32 func_80044A90();
 s32 startMenuAnim();
-s32 func_800575DC();
+s32 resetHudSlotStates();
 s32 initHudPanel();
 s32 getRacerPlace();
 s32 randomRoll32000();
@@ -79,7 +79,7 @@ char *__repair_phase___base_D_80108178;
   func_80058CE4();
   func_80044A90();
   func_8006D630();
-  func_800575DC();
+  resetHudSlotStates();
   if (((((u32) ((*((u8 *) (((char *) gameState) + 0x70))) - 3)) < 2U) && ((*((u8 *) (((char *) gameState) + 0x71))) == 1)) && ((*((u8 *) (((char *) gameState) + 0x296C))) != ((*((u8 *) (((char *) gameState) + 0x6E))) - 1)))
   {
     func_8003155C(D_800939BC);
