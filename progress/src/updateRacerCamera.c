@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8003C9B4(void *);                      /* extern */
-s32 func_8003CA1C(void *);                      /* extern */
+s32 updateRacerEngineSound(void *);                      /* extern */
 s32 func_8003CD38(void *, s32);                 /* extern */
 s32 fixedSin12();                  /* extern */
 s32 fixedCos12(int);                             /* extern */
@@ -72,7 +72,7 @@ void updateRacerCamera(void *racer) {
     transformPointByMatrix(racer + 0x3C, &D_800B2710);
     dx = targetX - D_800B2712;
     dz = targetZ - D_800B2716;
-    func_8003CA1C(racer);
+    updateRacerEngineSound(racer);
 
     if ((*(s16 *)((s8 *)racer + 0xBE)) < 0x1E) {
         (*(s16 *)((s8 *)racer + 0xBE)) = (s16) ((*(s16 *)((s8 *)racer + 0xBE)) + 1);

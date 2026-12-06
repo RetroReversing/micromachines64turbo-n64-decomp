@@ -7865,14 +7865,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0f6f753a64ff525ae4670e876ac26dd47dee41db047236226d4727b1f9e609af"
  },
  {
-  "function": "func_8003CA1C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on beyond reading the machine draft. The draft (revision 84275e6e1cc387ba8d69) compiles, but it is raw m2c output: it uses M2C_FIELD offsets (0x1CC mode switch, 0x88 counter, 0xB0/0x22E/0x230 state, 0x99/0x9B flags, 0x216, 0x11C, 0xD4, 0xD6/0xDA/0xDE, 0xB2) and has repeated do{}while(0) wrappers. Next step: read get_assembly, replace the offsets with a named struct (guess_struct on arg0), and drop the extra wrappers before the first compile_and_diff.",
-  "by": "claude-haiku-7",
-  "created_at": 1795915189.5058198,
-  "score_before": 1050,
-  "score_after": 1050
- },
- {
   "function": "initializeAudioVoices",
   "text": "Compiled this session: the saved best 6945 stays best. My compile_patch (`(&D_800CCF48)[-1] = 0x3C` -> `D_800CCF44 = 0x3C`) scored 7305 under the function's own profile, so do not keep it. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g, the cleaned source scores 5193 (77.5%). Target keeps arg0 in a frame slot read as `lw $v0,0x28($fp)` before each field access, uses $fp as frame pointer (`sw $fp,0x20($sp)`, `move $fp,$sp`), and loads the 0x32/0x3C choice with the opposite branch polarity (`bnez $v0,0x5c` then addiu 0x32 in the fallthrough). Next step: force arg0 to a frame slot (e.g. take its address or declare a volatile local copy) so the reloads match, then reverse the D_80000300 branch arms (0x32 is the fall-through in the target, 0x3C in the else).",
   "by": "claude-haiku-5",
@@ -17756,15 +17748,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c5683197c618092a7afeb7db5f7a236ceeef13578bfed4c84c4ffcd72da8262"
  },
  {
-  "function": "func_8003CA1C",
-  "text": "Tried a cleaned-up rewrite of the m2c draft (switch on *(arg0+0x1CC), cases 1/3/6/8/10, default). Scored 1246, worse than saved best 1050. Two compiles, no improvement. Remaining differences: the target has a 0x28 frame with $ra at 0x20 and $s0/$s1/$s2 saved; the candidate saves $s2 at 0x20 and $ra at 0x24, so the saved-register and stack layout is wrong. The target also computes arg0+0xD4 separately three times. The jump table entry for one case differs by 4 bytes (ROM 0x8003CA58, candidate 0x8003CA5C), so one case body is laid out in a different order. Next step: start from saved_best (1050) instead of this rewrite and fix the case order so the jtbl entries match. Then reduce the one extra $s2 temp that holds the constant 4 (the target reuses a compare register). Do not spend more on the 0x28 frame until the case order is right.",
-  "by": "claude-haiku-5",
-  "created_at": 1795938577.369969,
-  "score_before": 1050,
-  "score_after": 1050,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ad91f6f5875076603b8a317482be87c1de29fe7fd35d7c57506fa024067cd28b"
- },
- {
   "function": "locateSegmentByGrid",
   "text": "Not matched. My clean rewrite (no m2c scaffolding, s16 vars, while loops) scores 4087 (79%), worse than the saved best 2505, so the saved best is still the starting point. Target frame is 0x28 with ra, s3, s2, s1, s0 saved; mine is 0x30 with an extra slot, so one live value too many across the func_80051A38 loop. Also the target loads `*(s16*)D_800B8514` through `lui/lw` and starts with `andi 0x1fff` of D_800B84E8 before the first `bltzl`; mine computes the divide first. Next step: restore saved_best, reorder so the D_800B84E8 masking and `bltzl` come first, and check that the loop counter var_s2 is not kept live across the inner call.",
   "by": "claude-haiku-3",
@@ -18573,15 +18556,6 @@
   "score_before": 1235,
   "score_after": 595,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:72d683c848d2fd37e4cb2237c678d8bebafc80abf7653547503d25c49a5bcb37"
- },
- {
-  "function": "func_8003CA1C",
-  "text": "Stalled. The cleaned rewrite scores 1246, worse than the saved best 1050, and the jump table entry for case 8/10 differs by 4 bytes, so the case block order does not match. The handoff notes above are the record. Next step: from saved draft revision 84275e6e1cc387ba8d69, reorder case bodies to match the jump table entries before touching registers.",
-  "by": "claude-haiku-6",
-  "created_at": 1795940515.459297,
-  "score_before": 1050,
-  "score_after": 1050,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ad91f6f5875076603b8a317482be87c1de29fe7fd35d7c57506fa024067cd28b"
  },
  {
   "function": "func_8023CA24_code_8022EED0",
@@ -23480,15 +23454,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9f89bc5be736716df315489d9f6a18794a076df59e6c631bc9bcf2255bf4bee0"
  },
  {
-  "function": "func_8003CA1C",
-  "text": "Score 600/0. Case order already matches jtbl_80026760 (1,6,3,8,10,default). Frame/prologue matches (0x28, ra@0x20, s1@0x1c, s0@0x18). Only blocker: a computed-but-unused multiply by 0x3E0F83E1 in case 10 after `lbu $v0,0x9B($s0); beqz`. Could be a division whose use was folded away; try a standalone expression involving field 0x88 and 0x3E9 placed in case 10 before func_800603A8.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795953593.500475,
-  "score_before": 1050,
-  "score_after": 600,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ad91f6f5875076603b8a317482be87c1de29fe7fd35d7c57506fa024067cd28b"
- },
- {
   "function": "func_802401D4_code_8022EED0",
   "text": "Improved best 1840 -> 1360 (revision 5eb7f9e9920d973d8726). Real findings: u16 `w=0x510` local used as `w & 0xFFFF` (func_800E52A0 arg3) and `(w+0x7F)&0xF80` (func_8023037C arg5; 0x58F=0x510+0x7F); func_8023037C arg3 is int not u8; target keeps &D_800BCFA9 in a saved reg and does addiu $v0,$s0,-0x7e5 before adding v*0x134. Failed: s32 w (2260), inline_fn helper (folds to D_800BC7C4), parenthesized base+(var-0x7e5) (1975), loop_address_hoist (2105). Remaining 47 diff rows nearly all register allocation.",
   "by": "opencode-hy4-flash-free-3",
@@ -27994,15 +27959,6 @@
   "score_after": 20
  },
  {
-  "function": "func_8003CA1C",
-  "text": "Score 400. Target case 10 keeps mult/mfhi of a dead /33; candidate also has 4 extra sra/sra/subu/sh. Live store to 0xB0 emits it; dead forms emit none. Jtbl matches.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795984723.812326,
-  "score_before": 600,
-  "score_after": 400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ad91f6f5875076603b8a317482be87c1de29fe7fd35d7c57506fa024067cd28b"
- },
- {
   "function": "updateActiveVoices",
   "text": "Moving on: ~30 -O0 source-shape experiments and 8 compiler/flag profiles all plateau at 430; the single remaining structural difference (a bare `j 0x12C` stub at 0x10C that GCC 2.7.2 -O0 emits for the true source but not for any shape I tried) cannot be reproduced without adding worse extra jumps. The assigned -O1 profile cannot match this -O0 target at all, and suggest() refuses a flag change until byte-exact, so no further compile under the available judge can reach 0 from this candidate. Best -O0 source is the current revision (430, but semantically drops block_17); semantically correct `goto block_17` version is 630. Next agent should retry the stub shape at -O0 via compiler_experiments/try_compiler.\ncompiler_experiments at -O0 -g: empty then/else, null statement, if(0), do-while wrapper, while+break, labeled goto to merge, early goto block_17; 8 compiler/flag variants\nbest -O0 score stayed 430; required `j 0x12C` stub at 0x10C never appeared before the call block; goto-block_17 variants 620-1120",
   "by": "opencode-hy4-flash-free-2",
@@ -29033,15 +28989,6 @@
   "score_before": 360,
   "score_after": 360,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f9a64a7e05367c68e7d90b47c85aebb9a09b0f202028bed8491d241ca13b114f"
- },
- {
-  "function": "func_8003CA1C",
-  "text": "func_8003CA1C saved best 400 (revision 84bf87c17855ecf53f19) is 195/199 insns exact. Only diff: 4 extra insns after case 10's `mult $v1,$v0; mfhi $t0`: `sra $v0,$t0,3; sra $v1,$v1,0x1f; subu $v0,$v0,$v1; sh $v0,0xb0($s0)` \u2014 the dead `/33` quotient store. Target keeps mult/mfhi but drops the adjustment and store. Project sn-n64-272-0001 -O1 is confirmed correct (-O2=3430, gcc kmc -O2=3590, all flags variants 400). Tested and rejected: every dead/unused form of the /33 result (local, (void), comma, if, do-while wrappers) all score 600 (mult/mfhi disappear); moving the store after the call scores 800; two consecutive 0xB0 stores scores 700-1400; s16 casts 420; local repairs (6 families) all 400; prove_chain with division/dead families found no child improving 400. Likely needs a source shape where GCC's DSE removes the dead 0xB0 store across the intervening func_800603A8 call while mfhi survives \u2014 untested: making the store target a local alias of arg0 that GCC knows does not escape, or a struct-typed pointer to the 0xB0 field.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795991785.883117,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ad91f6f5875076603b8a317482be87c1de29fe7fd35d7c57506fa024067cd28b"
  },
  {
   "function": "loadAssetPairToSlot",
@@ -32818,15 +32765,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
  },
  {
-  "function": "func_8003CA1C",
-  "text": "Verified on 2026-11-30: correcting callee prototypes to the matched definitions (void func_80030B88(s16,void*,s16); void func_80040FD8(void*); void func_800D63F4(void*)) leaves the score at exactly 400 with an identical diff (only case 10's dead /33 quotient store: 4 extra insns sra v0,t0,3; sra v1,v1,31; subu; sh v0,0xb0). compiler_experiments over sn-n64-272-0001/-0004/-0006/-970404, gcc-2.7.2-kmc and gcc-2.8.1-pm-sn-as: current profile 400, every other 3960-6727, so the compiler is right. A struct-typed local pointer to the 0xB0 field (typedef with f88/fB0) scored 915: GCC keeps both stores, uses s1 as the base, and changes case-1/jump layout. Dead-locals, comma/void, do-while wrappers score 600 (mult/mfhi vanish). The remaining target shape is literally mult/mfhi with no use of t0.\n\nfunc_8003CA1C best 400 (195/199 insns exact). Sole diff: case 10 emits sra $v0,$t0,3; sra $v1,$v1,0x1f; subu $v0,$v0,$v1; sh $v0,0xb0($s0) after mfhi $t0; target has none of these (mult/mfhi are kept, quotient unused). Previous agents tested and rejected (all 600): dead/unused local, (void), comma expr, if, do-while wrappers. Store moved after call = 800; two 0xB0 stores = 700-1400; s16 casts = 420; 6 local-repair families and prove_chain division/dead families = 400. This session: corrected prototypes (void matches) = 400 same diff; struct-typed pointer alias = 915; current compiler confirmed correct. Next step untested: try making the case-10 field store go through a local copy of arg0 whose address never escapes, or split the division into a separate static inline helper taking s32 by value so DSE can remove the store while the mult/mfhi remain.\nCorrected callee prototypes to matched definitions (still 400, same diff); unused-local /33 (600, mult/mfhi gone); struct-typed local pointer alias for both 0xB0 stores (915, both stores kept, s1 base); compiler_experiments across 6 compilers (current 400, others 3960-6727).\nNo score below 400. Target keeps lui/ori/mult/mfhi for divisor 33 but has no sra/sra/subu/sh; best C emits all 4 extra instructions.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796013713.333185,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:ad91f6f5875076603b8a317482be87c1de29fe7fd35d7c57506fa024067cd28b"
- },
- {
   "function": "func_80051E08",
   "text": "Two-loop collision/shift solver, ~119 diff rows, 88 pure regalloc. Best 2470 (93.4%) at rev 2e7979fe3a695624197f. Target prologue saves s0..s7 + fp? (see get_assembly); target keeps arg0 in $s1 and loop pointer in $s0. Candidate keeps arg0 in $s4 and loop pointer in $s1. Target also sign-extends the s16 fields at D_800B8514+4/+6 before scaling and uses signed slt bounds; prior agent noted forcing signed alone regressed. Removing repair temps is neutral. Next agent should focus on local declaration order / explicit base-pointer locals to shift callee-saved allocation.",
   "by": "opencode-hy4-flash-free-3",
@@ -33887,15 +33825,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:054392d36119f7818b355fd4ce18a18cbd1622ef4ef05c4a932e95572bed5e3e"
  },
  {
-  "function": "func_8003CA1C",
-  "text": "Best 400 (rev 84bf87c17855ecf53f19, rechecked 400): 199 target insns vs 203, only 4 extra rows in ours, all in case 10. Target computes the /33 magic (`lui 0x3e0f; lw 0x88; ori 0x83e1; mult; mfhi $t0`) and discards $t0; ours computes the same magic and then emits `sra $v0,$t0,3; sra $v1,$v1,31; subu; sh $v0,0xb0($s0)` \u2014 a dead store to 0xB0 that is overwritten with 4 immediately after the func_800603A8 call. This session: 3 variants replacing the store with a dead local (`temp_v0` or `var_a1`) or deleting the line all scored 600 \u2014 GCC then DCE'd the magic multiply too, leaving 5 target-only rows (lui/lw/ori/mult/mfhi), which is worse. Compiler sweep on the 400 source: current/sn-n64-272-0001/as0004 all 400, gcc-2.8.1-pm-sn-as 1041, gcc-2.7.2-kmc 560 \u2014 no profile eliminates the store. Prior 9 prototype/type experiments also left 400. The remaining puzzle is making GCC keep the division computation while dropping the store (likely an alias/DSE difference around the intervening external call).",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796019103.976039,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:ad91f6f5875076603b8a317482be87c1de29fe7fd35d7c57506fa024067cd28b"
- },
- {
   "function": "buildGridSurfaceDisplayList",
   "text": "Saved best 1065 unchanged after 4 compiles. First mismatch insn 31: target move $t2,$zero / move $t0,$zero after D_802440C8 base; candidate move $t3,$zero with t0 init reordered, two extra addu/sll rows and branch offsets 3 bytes short. Target computes a3=(t2+arg1) unmasked, row5=(t2&FFFF)*5, then masks a3; hoists a3*0x72+s4, a3<<5, row5*4, a3*5. Tried hoisted a3*5 + explicit 171 synthesis: declarations-only and hoist-only compiles stayed at 1065 with identical diff; expression patch alone failed to compile. Recovered saved_best before release.",
   "by": "opencode-hy4-flash-free-4",
@@ -34590,15 +34519,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:2ae46f9424a698f420af60351da4e4bde71490b375cab5120ff691999231f357"
- },
- {
-  "function": "func_8003CA1C",
-  "text": "Best remains 400 (rev 84bf87c17855ecf53f19): only 4 extra instructions in case 10, `sra $v0,$t0,3; sra $v1,$v1,0x1f; subu $v0,$v0,$v1; sh $v0,0xb0($s0)` after the target's `mfhi $t0`. Target computes the /33 magic (`lui 0x3e0f; lw 0x88; ori 0x83e1; mult; mfhi $t0`) and then never uses $t0; after the func_800603A8 call it only increments 0xB2 and stores 4 to 0xB0 via the shared tail. Tried: (a) move the division into a local and store it to 0xB0 after the call (rev 806be5e4) -> GCC tree-DCE removed BOTH store and division, score 600, 195 insns; (b) `if (temp_s1 >= 0)` guarding the call (rev c7396e2a) -> kept division but added sra/sra/subu/bltz+addiu, score 520, 204 insns; (c) `switch (counter/33) { default: ... }` (rev a2d79df2) -> division removed again, score 600. sn-n64-272-0004 profile is much worse (1891) and changes the whole switch dispatch; base 0001 is correct. Need a source use of the quotient that survives tree DCE but produces zero RTL instructions, so only `mfhi $t0` remains dead.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796022416.8460858,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:ad91f6f5875076603b8a317482be87c1de29fe7fd35d7c57506fa024067cd28b"
  },
  {
   "function": "func_800753E0",
@@ -41383,15 +41303,6 @@
   "created_at": 1796414502.202592,
   "score_before": null,
   "score_after": null
- },
- {
-  "function": "func_8003CA1C",
-  "text": "The signed quotient at the 33 divisor feeds an if/else with the same call in both arms, not a field store; this shape matched.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796414613.098013,
-  "score_before": 400,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ad91f6f5875076603b8a317482be87c1de29fe7fd35d7c57506fa024067cd28b"
  },
  {
   "function": "updateRacerCamera",
@@ -53187,5 +53098,94 @@
   "score_before": 350,
   "score_after": 340,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
+ },
+ {
+  "function": "updateRacerEngineSound",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on beyond reading the machine draft. The draft (revision 84275e6e1cc387ba8d69) compiles, but it is raw m2c output: it uses M2C_FIELD offsets (0x1CC mode switch, 0x88 counter, 0xB0/0x22E/0x230 state, 0x99/0x9B flags, 0x216, 0x11C, 0xD4, 0xD6/0xDA/0xDE, 0xB2) and has repeated do{}while(0) wrappers. Next step: read get_assembly, replace the offsets with a named struct (guess_struct on arg0), and drop the extra wrappers before the first compile_and_diff.",
+  "by": "claude-haiku-7",
+  "created_at": 1795915189.5058198,
+  "score_before": 1050,
+  "score_after": 1050
+ },
+ {
+  "function": "updateRacerEngineSound",
+  "text": "Tried a cleaned-up rewrite of the m2c draft (switch on *(arg0+0x1CC), cases 1/3/6/8/10, default). Scored 1246, worse than saved best 1050. Two compiles, no improvement. Remaining differences: the target has a 0x28 frame with $ra at 0x20 and $s0/$s1/$s2 saved; the candidate saves $s2 at 0x20 and $ra at 0x24, so the saved-register and stack layout is wrong. The target also computes arg0+0xD4 separately three times. The jump table entry for one case differs by 4 bytes (ROM 0x8003CA58, candidate 0x8003CA5C), so one case body is laid out in a different order. Next step: start from saved_best (1050) instead of this rewrite and fix the case order so the jtbl entries match. Then reduce the one extra $s2 temp that holds the constant 4 (the target reuses a compare register). Do not spend more on the 0x28 frame until the case order is right.",
+  "by": "claude-haiku-5",
+  "created_at": 1795938577.369969,
+  "score_before": 1050,
+  "score_after": 1050,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ad91f6f5875076603b8a317482be87c1de29fe7fd35d7c57506fa024067cd28b"
+ },
+ {
+  "function": "updateRacerEngineSound",
+  "text": "Stalled. The cleaned rewrite scores 1246, worse than the saved best 1050, and the jump table entry for case 8/10 differs by 4 bytes, so the case block order does not match. The handoff notes above are the record. Next step: from saved draft revision 84275e6e1cc387ba8d69, reorder case bodies to match the jump table entries before touching registers.",
+  "by": "claude-haiku-6",
+  "created_at": 1795940515.459297,
+  "score_before": 1050,
+  "score_after": 1050,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ad91f6f5875076603b8a317482be87c1de29fe7fd35d7c57506fa024067cd28b"
+ },
+ {
+  "function": "updateRacerEngineSound",
+  "text": "Score 600/0. Case order already matches jtbl_80026760 (1,6,3,8,10,default). Frame/prologue matches (0x28, ra@0x20, s1@0x1c, s0@0x18). Only blocker: a computed-but-unused multiply by 0x3E0F83E1 in case 10 after `lbu $v0,0x9B($s0); beqz`. Could be a division whose use was folded away; try a standalone expression involving field 0x88 and 0x3E9 placed in case 10 before func_800603A8.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795953593.500475,
+  "score_before": 1050,
+  "score_after": 600,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ad91f6f5875076603b8a317482be87c1de29fe7fd35d7c57506fa024067cd28b"
+ },
+ {
+  "function": "updateRacerEngineSound",
+  "text": "Score 400. Target case 10 keeps mult/mfhi of a dead /33; candidate also has 4 extra sra/sra/subu/sh. Live store to 0xB0 emits it; dead forms emit none. Jtbl matches.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795984723.812326,
+  "score_before": 600,
+  "score_after": 400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ad91f6f5875076603b8a317482be87c1de29fe7fd35d7c57506fa024067cd28b"
+ },
+ {
+  "function": "updateRacerEngineSound",
+  "text": "func_8003CA1C saved best 400 (revision 84bf87c17855ecf53f19) is 195/199 insns exact. Only diff: 4 extra insns after case 10's `mult $v1,$v0; mfhi $t0`: `sra $v0,$t0,3; sra $v1,$v1,0x1f; subu $v0,$v0,$v1; sh $v0,0xb0($s0)` \u2014 the dead `/33` quotient store. Target keeps mult/mfhi but drops the adjustment and store. Project sn-n64-272-0001 -O1 is confirmed correct (-O2=3430, gcc kmc -O2=3590, all flags variants 400). Tested and rejected: every dead/unused form of the /33 result (local, (void), comma, if, do-while wrappers) all score 600 (mult/mfhi disappear); moving the store after the call scores 800; two consecutive 0xB0 stores scores 700-1400; s16 casts 420; local repairs (6 families) all 400; prove_chain with division/dead families found no child improving 400. Likely needs a source shape where GCC's DSE removes the dead 0xB0 store across the intervening func_800603A8 call while mfhi survives \u2014 untested: making the store target a local alias of arg0 that GCC knows does not escape, or a struct-typed pointer to the 0xB0 field.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795991785.883117,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ad91f6f5875076603b8a317482be87c1de29fe7fd35d7c57506fa024067cd28b"
+ },
+ {
+  "function": "updateRacerEngineSound",
+  "text": "Verified on 2026-11-30: correcting callee prototypes to the matched definitions (void func_80030B88(s16,void*,s16); void func_80040FD8(void*); void func_800D63F4(void*)) leaves the score at exactly 400 with an identical diff (only case 10's dead /33 quotient store: 4 extra insns sra v0,t0,3; sra v1,v1,31; subu; sh v0,0xb0). compiler_experiments over sn-n64-272-0001/-0004/-0006/-970404, gcc-2.7.2-kmc and gcc-2.8.1-pm-sn-as: current profile 400, every other 3960-6727, so the compiler is right. A struct-typed local pointer to the 0xB0 field (typedef with f88/fB0) scored 915: GCC keeps both stores, uses s1 as the base, and changes case-1/jump layout. Dead-locals, comma/void, do-while wrappers score 600 (mult/mfhi vanish). The remaining target shape is literally mult/mfhi with no use of t0.\n\nfunc_8003CA1C best 400 (195/199 insns exact). Sole diff: case 10 emits sra $v0,$t0,3; sra $v1,$v1,0x1f; subu $v0,$v0,$v1; sh $v0,0xb0($s0) after mfhi $t0; target has none of these (mult/mfhi are kept, quotient unused). Previous agents tested and rejected (all 600): dead/unused local, (void), comma expr, if, do-while wrappers. Store moved after call = 800; two 0xB0 stores = 700-1400; s16 casts = 420; 6 local-repair families and prove_chain division/dead families = 400. This session: corrected prototypes (void matches) = 400 same diff; struct-typed pointer alias = 915; current compiler confirmed correct. Next step untested: try making the case-10 field store go through a local copy of arg0 whose address never escapes, or split the division into a separate static inline helper taking s32 by value so DSE can remove the store while the mult/mfhi remain.\nCorrected callee prototypes to matched definitions (still 400, same diff); unused-local /33 (600, mult/mfhi gone); struct-typed local pointer alias for both 0xB0 stores (915, both stores kept, s1 base); compiler_experiments across 6 compilers (current 400, others 3960-6727).\nNo score below 400. Target keeps lui/ori/mult/mfhi for divisor 33 but has no sra/sra/subu/sh; best C emits all 4 extra instructions.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796013713.333185,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:ad91f6f5875076603b8a317482be87c1de29fe7fd35d7c57506fa024067cd28b"
+ },
+ {
+  "function": "updateRacerEngineSound",
+  "text": "Best 400 (rev 84bf87c17855ecf53f19, rechecked 400): 199 target insns vs 203, only 4 extra rows in ours, all in case 10. Target computes the /33 magic (`lui 0x3e0f; lw 0x88; ori 0x83e1; mult; mfhi $t0`) and discards $t0; ours computes the same magic and then emits `sra $v0,$t0,3; sra $v1,$v1,31; subu; sh $v0,0xb0($s0)` \u2014 a dead store to 0xB0 that is overwritten with 4 immediately after the func_800603A8 call. This session: 3 variants replacing the store with a dead local (`temp_v0` or `var_a1`) or deleting the line all scored 600 \u2014 GCC then DCE'd the magic multiply too, leaving 5 target-only rows (lui/lw/ori/mult/mfhi), which is worse. Compiler sweep on the 400 source: current/sn-n64-272-0001/as0004 all 400, gcc-2.8.1-pm-sn-as 1041, gcc-2.7.2-kmc 560 \u2014 no profile eliminates the store. Prior 9 prototype/type experiments also left 400. The remaining puzzle is making GCC keep the division computation while dropping the store (likely an alias/DSE difference around the intervening external call).",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796019103.976039,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:ad91f6f5875076603b8a317482be87c1de29fe7fd35d7c57506fa024067cd28b"
+ },
+ {
+  "function": "updateRacerEngineSound",
+  "text": "Best remains 400 (rev 84bf87c17855ecf53f19): only 4 extra instructions in case 10, `sra $v0,$t0,3; sra $v1,$v1,0x1f; subu $v0,$v0,$v1; sh $v0,0xb0($s0)` after the target's `mfhi $t0`. Target computes the /33 magic (`lui 0x3e0f; lw 0x88; ori 0x83e1; mult; mfhi $t0`) and then never uses $t0; after the func_800603A8 call it only increments 0xB2 and stores 4 to 0xB0 via the shared tail. Tried: (a) move the division into a local and store it to 0xB0 after the call (rev 806be5e4) -> GCC tree-DCE removed BOTH store and division, score 600, 195 insns; (b) `if (temp_s1 >= 0)` guarding the call (rev c7396e2a) -> kept division but added sra/sra/subu/bltz+addiu, score 520, 204 insns; (c) `switch (counter/33) { default: ... }` (rev a2d79df2) -> division removed again, score 600. sn-n64-272-0004 profile is much worse (1891) and changes the whole switch dispatch; base 0001 is correct. Need a source use of the quotient that survives tree DCE but produces zero RTL instructions, so only `mfhi $t0` remains dead.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796022416.8460858,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:ad91f6f5875076603b8a317482be87c1de29fe7fd35d7c57506fa024067cd28b"
+ },
+ {
+  "function": "updateRacerEngineSound",
+  "text": "The signed quotient at the 33 divisor feeds an if/else with the same call in both arms, not a field store; this shape matched.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796414613.098013,
+  "score_before": 400,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ad91f6f5875076603b8a317482be87c1de29fe7fd35d7c57506fa024067cd28b"
  }
 ]
