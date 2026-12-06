@@ -28,8 +28,8 @@ s32 getHudString();
 #define getHudString(a) (msg = getHudString(a))
 #define unset_a2 0
 #define temp_s1_2 temp_s1
-s32 func_800EB0A8();
-#define func_800EB0A8(a,b) (unset_v0 = func_800EB0A8(a,b))
+s32 lookupHudGroupEntry();
+#define lookupHudGroupEntry(a,b) (unset_v0 = lookupHudGroupEntry(a,b))
 s32 func_800EB1AC();
 s32 func_800EB1F4();
 s32 isRaceEndState();
@@ -136,7 +136,7 @@ s32 func_800ECE78(void) {
             }
             if (temp_s1_2 & 0x9000) {
                 temp_v0_4 = func_800EB1AC((hudFoundGroup + 7) % 8);
-                func_800EB0A8(temp_v0_4, (s32) *(hudFoundEntry + temp_v0_4));
+                lookupHudGroupEntry(temp_v0_4, (s32) *(hudFoundEntry + temp_v0_4));
                 M2C_FIELD(gameState, u8 *, 0x72) = (u8) unset_v0;
                 func_800FEE54_code_800F784C();
                 func_800ECD54();
@@ -164,7 +164,7 @@ s32 func_800ECE78(void) {
                     s32 index = hudFoundGroup;
                     s32 prev = (u8)hudFoundEntry[index] - 1;
                     s32 count = (u8)hudGroupCounts[index];
-                    func_800EB0A8(index, (prev + count) % count);
+                    lookupHudGroupEntry(index, (prev + count) % count);
                 }
                 M2C_FIELD(gameState, u8 *, 0x72) = (u8) unset_v0;
                 func_800FEE54_code_800F784C();
@@ -196,7 +196,7 @@ s32 func_800ECE78(void) {
                 func_800FEE54_code_800F784C();
                 func_800FEEAC_code_800F784C();
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0x15U;
-                func_800EB0A8((s32) hudFoundGroup, (s32) *(hudFoundEntry + hudFoundGroup));
+                lookupHudGroupEntry((s32) hudFoundGroup, (s32) *(hudFoundEntry + hudFoundGroup));
                 M2C_FIELD(gameState, u8 *, 0x72) = (u8) unset_v0;
                 startMenuAnim(raceHudBase + 0x88D, 3, 0xF, 0, 0U, 0x140U, 1U);
                 startMenuAnim(raceHudBase + 0x281, 3, 0xF, 0, 0U, 0x140U, 1U);
@@ -228,7 +228,7 @@ s32 func_800ECE78(void) {
                     s32 index = hudFoundGroup;
                     s32 next = (u8)hudFoundEntry[index] + 1;
                     s32 count = (u8)hudGroupCounts[index];
-                    func_800EB0A8(index, (next + count) % count);
+                    lookupHudGroupEntry(index, (next + count) % count);
                 }
                 M2C_FIELD(gameState, u8 *, 0x72) = (u8) unset_v0;
                 func_800FEE54_code_800F784C();
@@ -254,7 +254,7 @@ s32 func_800ECE78(void) {
             }
             if (temp_s1_2 & 0x9000) {
                 temp_v0_6 = func_800EB1F4((hudFoundGroup + 1) % 8);
-                func_800EB0A8(temp_v0_6, (s32) *(hudFoundEntry + temp_v0_6));
+                lookupHudGroupEntry(temp_v0_6, (s32) *(hudFoundEntry + temp_v0_6));
                 M2C_FIELD(gameState, u8 *, 0x72) = (u8) unset_v0;
                 func_800FEE54_code_800F784C();
                 func_800ECD54();
@@ -314,7 +314,7 @@ s32 func_800ECE78(void) {
             hudFoundGroup = func_800EB1F4((hudFoundGroup + 1) % 8);
 block_82:
             getHudString(0x21);
-            func_800EB0A8((s32) hudFoundGroup, (s32) *(hudFoundEntry + hudFoundGroup));
+            lookupHudGroupEntry((s32) hudFoundGroup, (s32) *(hudFoundEntry + hudFoundGroup));
             setRaceStatusText(msg, M2C_FIELD(D_801083E0 + unset_v0 * 20, s32 *, 0));
             goto block_87;
         case 21:
@@ -350,10 +350,10 @@ block_87:
         temp_s0 = gameState;
         if (M2C_FIELD(temp_s0, u8 *, 0x70) == 3) {
             if (M2C_FIELD(temp_s0, u8 *, 0x6F) == 1) {
-                func_800EB0A8((s32) hudFoundGroup, (s32) *(hudFoundEntry + hudFoundGroup));
+                lookupHudGroupEntry((s32) hudFoundGroup, (s32) *(hudFoundEntry + hudFoundGroup));
                 formatRaceTime(M2C_FIELD((void *)((u32)temp_s0 - (0U-(u32)unset_v0 * 64U)), s32 *, 0x2A00), raceHudBase + 0x6A);
             } else {
-                func_800EB0A8((s32) hudFoundGroup, (s32) *(hudFoundEntry + hudFoundGroup));
+                lookupHudGroupEntry((s32) hudFoundGroup, (s32) *(hudFoundEntry + hudFoundGroup));
                 temp_s0 += unset_v0 * 64;
                 formatRaceTime(M2C_FIELD(temp_s0, s32 *, 0x2A10), raceHudBase + 0x6A);
             }

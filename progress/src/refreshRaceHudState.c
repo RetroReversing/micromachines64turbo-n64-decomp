@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 void initResourceSlotTable();
 s32 randomRoll32000();
 s32 getCurrentHudEntry();
-s32 func_800EB0A8();
+s32 lookupHudGroupEntry();
 s32 findHudEntry();
 void updateStatusFlags();
 extern s32 raceHudPage;
@@ -49,7 +49,7 @@ extern char D_801083B0[];
     } else if (((((M2C_FIELD(gameState, u8 *, 0x70)) == 0) | ((M2C_FIELD(gameState, u8 *, 0x70)) == 2)) != 0) || ((((M2C_FIELD(gameState, u8 *, 0x70)) == 1) | ((M2C_FIELD(gameState, u8 *, 0x70)) == 6)) != 0) || (M2C_FIELD(gameState, u8 *, 0x70) == 4)) {
         M2C_FIELD(gameState, u8 *, 0x72) = (u8) getCurrentHudEntry();
     } else {
-        M2C_FIELD(gameState, u8 *, 0x72) = (u8) func_800EB0A8((s32) hudFoundGroup, (s32) *(hudFoundEntry + hudFoundGroup));
+        M2C_FIELD(gameState, u8 *, 0x72) = (u8) lookupHudGroupEntry((s32) hudFoundGroup, (s32) *(hudFoundEntry + hudFoundGroup));
     }
     if (M2C_FIELD(gameState, u8 *, 0x70) != 0xA) {
         raceHudPage = (s32) *(D_801083B0 + M2C_FIELD(gameState, u8 *, 0x72));

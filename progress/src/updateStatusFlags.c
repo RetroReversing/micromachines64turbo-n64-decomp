@@ -1,4 +1,4 @@
-s8 func_800EB0A8();
+s8 lookupHudGroupEntry();
 s32 classifyRaceStatus();
 u8 func_800EB1F4();
 s32 fillHudGroupIds();
@@ -183,7 +183,7 @@ __repair_literal = 0x10;
     }
     while (slot < 8);
       hudFoundGroup = func_800EB1F4(hudFoundGroup, pendingPtr, slotBase, flagsPtr);
-      *((s8 *) (((s8 *) gameState) + 0x72)) = func_800EB0A8(hudFoundGroup, *(hudFoundEntry + hudFoundGroup));
+      *((s8 *) (((s8 *) gameState) + 0x72)) = lookupHudGroupEntry(hudFoundGroup, *(hudFoundEntry + hudFoundGroup));
       stateByte2 = *((u8 *) (((s8 *) gameState) + 0x70));
       if (((((stateByte2 == 6) | (stateByte2 == 4)) != 0) && ((*((u8 *) (((s8 *) gameState) + 0x2950))) == 6)) && (D_80108225 != 0))
     {

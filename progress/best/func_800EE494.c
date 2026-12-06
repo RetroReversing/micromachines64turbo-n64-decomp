@@ -11,7 +11,7 @@ s32 updateMenuTransition();
 s32 getHudTableValue(u8);
 s32 *func_800E909C(u8);
 s32 *getHudString(s32);
-s32 func_800EB0A8(s32, s32);
+s32 lookupHudGroupEntry(s32, s32);
 s32 buildRacerNameList(void *, s32);
 s32 formatRacerStatusText(void *, s32);
 s32 func_800ECE78();
@@ -240,7 +240,7 @@ s32 func_800EE494(void)
     {
       *((s8 *) (((char *) raceHudBase) + 0xD0)) = 0;
       {
-        s32 offset = func_800EB0A8(hudFoundGroup, ((u8 *) (&hudFoundEntry))[hudFoundGroup]);
+        s32 offset = lookupHudGroupEntry(hudFoundGroup, ((u8 *) (&hudFoundEntry))[hudFoundGroup]);
         offset = offset * 5; offset <<= 2;
         func_80059160(*((s32 *) (((u8 *) (&D_801083DC)) + offset)), raceHudBase + 6);
       }
