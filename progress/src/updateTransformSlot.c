@@ -2,6 +2,6 @@
 s32 multiplyMatrixInPlace();
 extern char transformSlots[];
 
-/* Multiplies the 0x54-byte matrix stored in the given transform slot into the current view matrix. */ void updateTransformSlot(s32 slotIndex) {
+/* Multiplies the 0x54-byte matrix stored in the given transform slot in place. */ /* Multiplies the 0x54-byte matrix stored in the given transform slot into the current view matrix. */ void updateTransformSlot(s32 slotIndex) {
     multiplyMatrixInPlace((slotIndex * 0x54) + transformSlots);
 }
