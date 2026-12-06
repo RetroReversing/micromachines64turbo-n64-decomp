@@ -19,14 +19,14 @@ extern s32 gRacerSegmentIndex;
 extern u16 D_800B84B8;
 extern s32 bestSegment;
 
-void stepRacerTrackSegment(void) {
-    u16 temp_v0;
+/* Advances the racer to its best track segment; every fifth step calls func_8004F558 and restarts the step count. */ void stepRacerTrackSegment(void) {
+    u16 newStepCount;
 
     updateRacerTrackSegment();
     gRacerSegmentIndex = bestSegment;
-    temp_v0 = gSegmentStepCount + 1;
-    gSegmentStepCount = temp_v0;
-    if ((s16) temp_v0 == 5) {
+    newStepCount = gSegmentStepCount + 1;
+    gSegmentStepCount = newStepCount;
+    if ((s16) newStepCount == 5) {
         func_8004F558();
         gSegmentStepCount = 0;
     }
