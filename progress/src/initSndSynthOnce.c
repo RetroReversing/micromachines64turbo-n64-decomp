@@ -18,14 +18,14 @@ extern f32 m2c_fbits;
 
 M2C_UNK initializeAudioAuxiliaryBus(s32, s32);                    /* extern */
 M2C_UNK func_80090794(s32);                         /* extern */
-extern s32 D_8009A700;
+extern s32 sndSynthPtr;
 extern s32 D_800CCFA0;
 
-void func_8008FB10(s32 arg0, s32 arg1) {
-    if (D_8009A700 == 0) {
-        D_8009A700 = arg0;
-        func_80090794(arg1);
-        D_800CCFA0 = D_8009A700;
-        initializeAudioAuxiliaryBus(D_8009A700, arg1);
+/* Records the sound synth pointer and sets it up with the mix parameters the first time it is called; later calls do nothing. */ void initSndSynthOnce(s32 synth, s32 mixParams) {
+    if (sndSynthPtr == 0) {
+        sndSynthPtr = synth;
+        func_80090794(mixParams);
+        D_800CCFA0 = sndSynthPtr;
+        initializeAudioAuxiliaryBus(sndSynthPtr, mixParams);
     }
 }

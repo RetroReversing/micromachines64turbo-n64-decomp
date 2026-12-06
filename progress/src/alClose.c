@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8008F6D0();                            /* extern */
-extern s32 D_8009A700;
+extern s32 sndSynthPtr;
 
 void alClose(void) {
-    if (D_8009A700 != 0) {
+    if (sndSynthPtr != 0) {
         func_8008F6D0();
-        D_8009A700 = 0;
+        sndSynthPtr = 0;
     }
 }

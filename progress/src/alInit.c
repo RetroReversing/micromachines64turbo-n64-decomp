@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK alSynNew();                            /* extern */
-extern s32 D_8009A700;
+extern s32 sndSynthPtr;
 
 void alInit(s32 arg0) {
-    if (D_8009A700 == 0) {
-        D_8009A700 = arg0;
+    if (sndSynthPtr == 0) {
+        sndSynthPtr = arg0;
         alSynNew();
     }
 }

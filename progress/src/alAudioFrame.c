@@ -45,7 +45,7 @@ typedef struct {
 s32 __nextSampleTime();       /* extern */
 void _collectPVoices(AlSynth *);                       /* extern */
 s32 _timeToSamplesNoRound(AlSynth *, s32);             /* extern */
-extern s32 *D_8009A700;
+extern s32 *sndSynthPtr;
 
 /* Appends audio commands for up to samplesNeeded samples to cmdList, writes the
  * command count to *cmdLenOut, and returns the position after the last command. */
@@ -61,7 +61,7 @@ void *alAudioFrame(void *cmdList, s32 *cmdLenOut, s32 outAddr, s32 samplesNeeded
     s32 samplesLeft;
     s32 curAddr;
 
-    synth = (AlSynth *)D_8009A700;
+    synth = (AlSynth *)sndSynthPtr;
     samplesLeft = samplesNeeded;
     cmd = cmdList;
     curAddr = outAddr;

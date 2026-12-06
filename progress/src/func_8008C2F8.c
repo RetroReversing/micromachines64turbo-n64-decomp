@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_8009A700;
+extern void *sndSynthPtr;
 
 void func_8008C2F8(M2C_UNK *arg0) {
     void *__repair_link_base;
 
-    __repair_link_base = D_8009A700;
+    __repair_link_base = sndSynthPtr;
     *arg0 = M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C);
     M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C) = arg0;
 }

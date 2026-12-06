@@ -1,4 +1,4 @@
-void func_8008FB10(s32, s32);
+void initSndSynthOnce(s32, s32);
 s32 *initRomTransferQueue(s32, s32);
 s32 audioComputeFrameCount(f32, f32, f32, s32);
 s32 audioHeapAlloc(s32);
@@ -50,7 +50,7 @@ typedef struct {
     flagsByte = (u8)initFlags;
     actualFreq = osAiSetFrequency(R->f2C);
     audioBuffer = (s32)func_80091F6C();
-    func_8008FB10((s32)&sndSynthState, (s32)&mixParams);
+    initSndSynthOnce((s32)&sndSynthState, (s32)&mixParams);
     if (R->f2C < 0x5622) {
         bufferSize = 0x50;
     } else {

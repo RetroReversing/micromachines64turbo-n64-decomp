@@ -38,7 +38,7 @@ typedef struct AlFxBank {
     AlFxParam *params;
 } AlFxBank;
 
-extern u8 *D_8009A700;
+extern u8 *sndSynthPtr;
 extern f64 D_80027EC0;
 extern f64 D_80027EC8;
 
@@ -70,7 +70,7 @@ void alLowPassSetCutoff(void *);
         bank->params[slotId].vC = value;
         break;
     case 5:
-        bank->params[slotId].rate = (f32)((f64)((f32)value / 1000.0f) * 2.0 / (f64)*(s32 *)(D_8009A700 + 0x44));
+        bank->params[slotId].rate = (f32)((f64)((f32)value / 1000.0f) * 2.0 / (f64)*(s32 *)(sndSynthPtr + 0x44));
         break;
     case 6: {
         f64 scaled = (f64)(f32)value / D_80027EC0;
