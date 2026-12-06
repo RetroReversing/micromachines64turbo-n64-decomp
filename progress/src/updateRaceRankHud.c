@@ -24,23 +24,23 @@ s32 drawRaceRankPanel();
 extern void *gameState;
 extern s32 raceHudBase;
 
-void func_800FCED0_code_800F784C(s32 arg0, s16 arg1) {
-    s32 var_v1;
-    s32 var_v1_2;
+/* Draws the race rank panel and HUD labels; when the menu choice is confirmed, resets per-racer HUD state. */ void updateRaceRankHud(s32 slot, s16 rank) {
+    s32 i;
+    s32 j;
 
-    drawRaceRankPanel(arg0, arg1);
+    drawRaceRankPanel(slot, rank);
     drawHudText(getHudString(0x44), raceHudBase + 0x1AC, 0);
     drawHudText((M2C_FIELD(gameState, u8 *, 0x297A) * 0x510) + gameState + 0xA9, raceHudBase + 0x1EC, 0);
     if (updateRaceMenuChoice(0) & 0xFF) {
         func_800F7AF8_code_800F784C();
         if ((u8) M2C_FIELD(gameState, u8 *, 0x6E) >= 5U) {
             M2C_FIELD(gameState, s8 *, 0x297D) = 0;
-            var_v1 = 0;
+            i = 0;
 for (;;)
 {
-            M2C_FIELD((gameState + var_v1), u8 *, 0x2974) = 0x80;
-            var_v1 += 1;
-            if (var_v1 < 4) {
+            M2C_FIELD((gameState + i), u8 *, 0x2974) = 0x80;
+            i += 1;
+            if (i < 4) {
                 continue;
             }
 break;
@@ -50,10 +50,10 @@ break;
         }
         M2C_FIELD(gameState, s8 *, 0x297E) = 0;
         M2C_FIELD(gameState, u8 *, 0x297A) = 0x80U;
-        var_v1_2 = 0;
+        j = 0;
         do {
-            M2C_FIELD((gameState + var_v1_2), u8 *, 0x2978) = 0x80;
-            var_v1_2 += 1;
-        } while (var_v1_2 < 2);
+            M2C_FIELD((gameState + j), u8 *, 0x2978) = 0x80;
+            j += 1;
+        } while (j < 2);
     }
 }
