@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80057FAC();                            /* extern */
+M2C_UNK resetRaceSlotTables();                            /* extern */
 M2C_UNK func_800580D8();                            /* extern */
 M2C_UNK func_80058100();                            /* extern */
 M2C_UNK func_80058140();                            /* extern */
@@ -27,7 +27,7 @@ void func_80058250(void) {
     temp_v1 = M2C_FIELD(gameState, u8 *, 0x70);
     switch (temp_v1) {
     case 8:
-        func_80057FAC();
+        resetRaceSlotTables();
         break;
     case 4:
         func_800581F8();
