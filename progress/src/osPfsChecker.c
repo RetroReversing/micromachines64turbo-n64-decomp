@@ -86,7 +86,7 @@ typedef struct {
     u8 map[(8 * 32)];
 } __OSInodeCache;
 
-extern s32 corrupted_init(OSPfs *pfs, __OSInodeCache *cache);
+extern s32 buildPfsInodeCache(OSPfs *pfs, __OSInodeCache *cache);
 extern s32 pfsCountInodePageCopies(OSPfs *pfs, __OSInodeUnit fpage, __OSInodeCache *cache);
 extern s32 __osCheckId(OSPfs *pfs);
 extern s32 __osGetId(OSPfs *pfs);
@@ -120,7 +120,7 @@ s32 osPfsChecker(OSPfs* pfs) {
         return ret;
     }
 
-    ret = corrupted_init(pfs, &cache);
+    ret = buildPfsInodeCache(pfs, &cache);
     if (ret != 0) return ret;
 
     for (idx = 0; idx < pfs->dir_size; idx++) {
