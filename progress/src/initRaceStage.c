@@ -19,8 +19,8 @@ extern s8 playerRacerFound;
 extern s8 D_800BE258;
 extern char leftRacerNode[];
 
-void func_8006C87C(s32 arg0) {
-    char *base;
+/* Clears the race marker, slot and node state, then runs the setup routine for the requested race stage code. */ void initRaceStage(s32 stageCode) {
+    char *nodePtr;
     s32 i;
 
     playerNodeFound = 0;
@@ -35,14 +35,14 @@ void func_8006C87C(s32 arg0) {
         i++;
     } while ((u8) i < 3);
     i = 0;
-    base = leftRacerNode;
+    nodePtr = leftRacerNode;
     do {
-        *(s32 *) (base + (u8) i * 4) = 0;
+        *(s32 *) (nodePtr + (u8) i * 4) = 0;
         i++;
     } while ((u8) i < 0xA);
     playerRacerFound = 0;
     D_800BE258 = 0;
-    switch (arg0 & 0xFFFF) {
+    switch (stageCode & 0xFFFF) {
     case 0xB:
         initRaceObjectSlots();
         return;
