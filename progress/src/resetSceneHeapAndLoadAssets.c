@@ -1,5 +1,5 @@
 s32 loadAssetPairToSlot();
-s32 func_800449BC();
+s32 loadAssetTableFromRom();
 extern s32 dmaHeapTop;
 extern s32 sceneHeapBase;
 extern s32 dmaHeapFree;
@@ -9,7 +9,7 @@ extern char ramHeapEnd[];
 void resetSceneHeapAndLoadAssets(s32 slot, s32 assetId) {
     s32 x;
     x = (sceneHeapBase + 7) & ~7;
-    x = (func_800449BC(x) + 7) & ~7;
+    x = (loadAssetTableFromRom(x) + 7) & ~7;
     dmaHeapTop = x;
     loadAssetPairToSlot(slot, assetId);
     dmaHeapFree = ramHeapEnd - dmaHeapTop;

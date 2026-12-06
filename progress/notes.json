@@ -4930,6 +4930,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:a5f5f89826e296b113456ed249b122e7bce7497aa86ce33749429597d7c44e1d"
  },
  {
+  "function": "setRaceHudPageForState",
+  "text": "Matched with: switch on (arg0 & 0xFF), an early `default: goto skip;`, cases 0..5 ending in break and case 6 falling out of the switch, then `D_80093278 = var_v0; skip: D_80093278 += arg1 & 0xFF;`. This is the gcc-2.7.2-kmc -O1 jump-table shape: cases branch to the shared store, the last case falls through into it, and the store falls through into the default/add block. A trailing `default: D += ...; return;` instead emits a jr and a second copy of the store, so it cannot match.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795891051.58898,
+  "score_before": 1480,
+  "score_after": 0,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:39bb22f3c42cd152baf32f6b598a30b123d5a0b55d5c99e1e1adad0d0c93b944"
+ },
+ {
   "function": "swapPaletteRedBlue",
   "text": "Hard, heavily explored (36 attempts, best 755). Confirmed target shape from assembly: 48 insns; hoisted outside loop in this order: t6=&D_800B2830, t5=&D_800B2830+2, t4=0x8000, t3=&D_800B2CB8, t2=&D_800B2CBA, t1=i (starts with move $t1,$zero). Loop: i=0,2,...,14; a3=i*2 (sll $a3,$t1,1) is a BYTE offset added to u16 bases; *p+=0x22; *(p+1)=0x8000; then two separate lhu of each source (defeat CSE with volatile/helpers), store dst0 (sh, 16-bit) and dst1 (s16). Target computes dst0 address `addu $t0,$a3,$t3` LATE, after `srl $a1,$v1,15`, not at the top of the bit-expression. Tried: (1) clean for-loop with u16 bases -> 3170 (wrong base for +2, single loads, early dst0), (2) saved_best with all pointer arithmetic rewritten as char* offsets -> 1865: removes the bogus `sll $a3,$t1,3` but shifts every register and hoists dst0 address too early. Saved best 2ac73eb912409d3e183d (score 755) is restored and retained.\nchanged temp_v1/temp_a2/temp2 and the s16 store to (char*)&SYM + temp_a3, keeping __repair_inline/inline_fn helpers; judged score 1865 (vs 755 baseline)\nextra `sll $a3,$t1,3` disappeared, but base registers shifted t6->t5/t5->t4/t3->t2 and `addu $t0,$a3,$t2` moved to row 17 (target has no instruction there; target computes dst0 late)",
   "by": "opencode-hy4-flash-free-2",
@@ -56786,14 +56795,5 @@
   "score_before": 2990,
   "score_after": 2990,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:7ec3dd5e749109b4daa18ff95836052fd4875f0e0b19787a291e4acdf5adde76"
- },
- {
-  "function": "setRaceHudPageForState",
-  "text": "Matched with: switch on (arg0 & 0xFF), an early `default: goto skip;`, cases 0..5 ending in break and case 6 falling out of the switch, then `D_80093278 = var_v0; skip: D_80093278 += arg1 & 0xFF;`. This is the gcc-2.7.2-kmc -O1 jump-table shape: cases branch to the shared store, the last case falls through into it, and the store falls through into the default/add block. A trailing `default: D += ...; return;` instead emits a jr and a second copy of the store, so it cannot match.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795891051.58898,
-  "score_before": 1480,
-  "score_after": 0,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:39bb22f3c42cd152baf32f6b598a30b123d5a0b55d5c99e1e1adad0d0c93b944"
  }
 ]

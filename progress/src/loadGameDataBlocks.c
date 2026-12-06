@@ -7,7 +7,7 @@ s32 loadRaceHudPage();
 s32 loadRaceHudPageAlt();
 s32 loadSlotAssetTable();
 s32 allocSlotAssetBuffer();
-s32 func_800449BC();
+s32 loadAssetTableFromRom();
 u32 *heapAlloc();
 s32 func_800E6240();
 s32 func_800E6270();
@@ -32,7 +32,7 @@ extern s32 gTrackDataBase;
     s32 blockSize;
     s32 blockIndex;
 
-    func_800449BC(heapAlloc(0x380, 0));
+    loadAssetTableFromRom(heapAlloc(0x380, 0));
     allocSlotAssetBuffer();
     loadSlotAssetTable(1);
     heapCursor = (gTrackDataEnd + 0xF) & ~0xF;
