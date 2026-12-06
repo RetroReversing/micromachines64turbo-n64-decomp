@@ -33,7 +33,7 @@ s32 func_800DAF6C();
 s32 updateEnvVectors();
 s32 queueMarkedSlotsForSort();
 s32 func_800E26A8();
-s32 func_800E26C0();
+s32 sortDrawQueueByDepth();
 s32 func_800E26F8();
 s32 setDefaultViewport();
 s32 setupSceneCamera();
@@ -70,7 +70,7 @@ void drawSceneFrame(void) {
     queueMarkedSlotsForSort();
     func_80046518(origin.rotMatrix);
     queueActiveSlotsForSort();
-    func_800E26C0();
+    sortDrawQueueByDepth();
     func_800E26F8();
     func_80130EA8();
     func_800DAF6C();

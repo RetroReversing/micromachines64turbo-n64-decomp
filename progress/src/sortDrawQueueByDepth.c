@@ -17,6 +17,6 @@ extern s32 sortQueueCount;
 extern M2C_UNK sortQueueDepths;
 extern M2C_UNK compareFloatValues;
 
-void func_800E26C0(void) {
+/* Sorts the queued draw entries by depth, using 8-byte records and compareFloatValues. */ void sortDrawQueueByDepth(void) {
     sortRecords(&sortQueueDepths, sortQueueCount, 8, &compareFloatValues);
 }
