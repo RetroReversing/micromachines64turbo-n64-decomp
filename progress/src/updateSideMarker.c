@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK releaseSlotFade(s16);                         /* extern */
 M2C_UNK freeEffectSlot(s32);                         /* extern */
-M2C_UNK func_8006EA1C(s32, s32);                    /* extern */
+M2C_UNK setSpriteAngle(s32, s32);                    /* extern */
 M2C_UNK freeObjectNode(void *);                      /* extern */
 extern f32 sideMarkerTable[];
 
@@ -22,8 +22,8 @@ extern f32 sideMarkerTable[];
     u16 frame;
     u16 lifetime;
 
-    func_8006EA1C(M2C_FIELD(marker, s32 *, 0x14), (((s32) (M2C_FIELD(marker, u16 *, 0xE) << 0x10) >> 0x12) + 0x40) & 0xFFFF);
-    func_8006EA1C(M2C_FIELD(marker, s32 *, 0x18), (((s32) (M2C_FIELD(marker, u16 *, 0xE) << 0x10) >> 0x12) + 0x40) & 0xFFFF);
+    setSpriteAngle(M2C_FIELD(marker, s32 *, 0x14), (((s32) (M2C_FIELD(marker, u16 *, 0xE) << 0x10) >> 0x12) + 0x40) & 0xFFFF);
+    setSpriteAngle(M2C_FIELD(marker, s32 *, 0x18), (((s32) (M2C_FIELD(marker, u16 *, 0xE) << 0x10) >> 0x12) + 0x40) & 0xFFFF);
     frame = M2C_FIELD(marker, u16 *, 0xE) + 1;
     M2C_FIELD(marker, u16 *, 0xE) = frame;
     if ((s16) frame >= 0x10) {

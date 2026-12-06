@@ -1,4 +1,4 @@
-s32 func_8006EA1C(void *, u16);
+s32 setSpriteAngle(void *, u16);
 s32 freeObject(void *);
 /* Steps the object's position and velocity, animates its frame and frees it once its height drops below the limit. */ void updateObjectPhysics(void *arg0)
 {
@@ -25,7 +25,7 @@ s32 freeObject(void *);
   {
     *((u16 *) (((char *) arg0) + 0x52)) = 0x26U;
   }
-  func_8006EA1C(*((s32 **) (((char *) arg0) + 0x4C)), *((u16 *) (((char *) arg0) + 0x52)));
+  setSpriteAngle(*((s32 **) (((char *) arg0) + 0x4C)), *((u16 *) (((char *) arg0) + 0x52)));
   if ((*((s32 *) (((char *) arg0) + 0x18))) < (*((s16 *) (((char *) arg0) + 0x58))))
   {
     freeObject(arg0);

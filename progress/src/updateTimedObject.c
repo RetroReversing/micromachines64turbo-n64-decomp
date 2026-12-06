@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK setSpriteAlpha(s32, u8);                     /* extern */
-M2C_UNK func_8006EA1C(s32, M2C_UNK);                /* extern */
+M2C_UNK setSpriteAngle(s32, M2C_UNK);                /* extern */
 M2C_UNK freeObject(void *);                      /* extern */
 extern u8 D_8010045E;
 
@@ -28,7 +28,7 @@ extern u8 D_8010045E;
         M2C_FIELD(obj, u16 *, 0x50) = 0xAU;
     }
     if (M2C_FIELD(obj, u16 *, 0x50) == 0xA) {
-        func_8006EA1C(M2C_FIELD(obj, s32 *, 0x4C), 0x45);
+        setSpriteAngle(M2C_FIELD(obj, s32 *, 0x4C), 0x45);
     }
     prevTimer = M2C_FIELD(obj, u16 *, 0x50);
     M2C_FIELD(obj, u16 *, 0x50) = (u16) (prevTimer - 1);

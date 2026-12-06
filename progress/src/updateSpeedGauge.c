@@ -19,7 +19,7 @@ void buildRotationMatrix();
 void loadTransformMatrix();
 void setTransformOrigin();
 void transformPointByMatrix();
-void func_8006EA1C();
+void setSpriteAngle();
 void setObjectSize();
 extern f64 D_80027500;
 extern f64 D_80027508;
@@ -75,7 +75,7 @@ extern f64 D_80027510;
 fsat:
     { f64 t = ratio - D_80027510; s32 sign = 0x80000000; angleIndex = (s32)t | sign; }
 fdone:
-    func_8006EA1C(gaugeSprite, angleIndex & 0xFFFF);
+    setSpriteAngle(gaugeSprite, angleIndex & 0xFFFF);
     (*(u16 *)((s8 *)gaugeSprite + 0)) = (u16) (*(u16 *)((s8 *)gaugeRecord + 0x10));
     (*(u16 *)((s8 *)gaugeSprite + 2)) = (u16) (*(u16 *)((s8 *)gaugeRecord + 0x12));
     (*(u16 *)((s8 *)gaugeSprite + 4)) = (u16) (*(u16 *)((s8 *)gaugeRecord + 0x14));
