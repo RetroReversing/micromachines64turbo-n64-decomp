@@ -33,30 +33,16 @@ void func_80053EE0(s32 arg0)
   temp = scriptSlotTimers[0].p;
   base_val = temp;
   var_t2 = 0;
-  do
+  for (var_a2 = 0; var_a2 < 8; var_a2++)
   {
-    var_a2 = 0;
-  }
-  while (0);
-  do
-  {
+    temp_a1 = var_a2 * 24;
+    if ((scriptSlotActive[temp_a1] != 0) && (*(s16 *)(scriptSlotId + temp_a1) == arg0))
     {
-      temp_a1 = (var_a2 * 3) * 8;
-      var_a2 += 1;
-      do
-      {
-        if (((*(scriptSlotActive + temp_a1)) != 0) && ((*((s16 *) (scriptSlotId + temp_a1))) == arg0))
-        {
-          ;
-          *((u16 *) (((char *) ((var_t2 * 2) + sp)) + 0)) = (u16) (*((u16 *) (D_800B8582 + temp_a1)));
-          *((s16 *) (((char *) ((var_t2 * 2) + sp)) + 0x10)) = var_t2;
-          var_t2 += 1;
-        }
-      }
-      while (0);
+      *(u16 *)(sp + var_t2 * 2) = *(u16 *)(D_800B8582 + temp_a1);
+      *(s16 *)(sp + var_t2 * 2 + 0x10) = var_t2;
+      var_t2 += 1;
     }
   }
-  while (inline_fn(var_a2, 8));
   limit = var_t2 - 1;
   swap = (s16 *) (sp + 0x12);
   do

@@ -5866,15 +5866,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:e1f8487e965e529a08f15ce7debaa400861931d8a47cf0cf805641146dac621c"
  },
  {
-  "function": "func_80053EE0",
-  "text": "Best 1168 (83.9%) at rev ec321591122548e3cca1, improved from inherited 1228 by deleting the line `__base_D_800B8580 = &D_800B8580;` (GCC then omits an extra `lui/addiu %lo` address materialization). Remaining 24 diff rows: frame 0x140 vs 0x40 (arrays u8 sp[256]+char sp12[0x2E] far too large; target uses ~32 bytes of live arrays at sp+0 and sp+0x10), t4 = sp+0x100 vs sp+0x12, early `lui/lw $t6,D_800B8580` missing, 13 register diffs. FAILED approaches: Rec8 8-byte struct-array rewrite (1993); clean-array rewrite with `(i*3)*8` offsets (2572); `u8 sp[18]` + `char sp12[16]` size reductions (score unchanged \u2014 scoring dominated by register diffs); `sp12 + ((j+1)*2)` (1672); direct `D_800B8580[]` array rewrite with `D_800B8580[idx*6]` store (1318 \u2014 wrong address form `addiu $a3,%lo` and extra global reloads). Data layout: D_800B8580/8582/8584/8586 are overlapping views of the same 24-byte records; stride is `(i*3)*8` (see shared knowledge #4294967405).",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795908133.1109068,
-  "score_before": 1228,
-  "score_after": 1168,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
- },
- {
   "function": "getTextCharOffset",
   "text": "Best is the restored saved_best revision 8eccb3fc817cfcac69f9 (rechecked score 634, 81 insns vs target 86). Remaining target-only rows: `andi $v0,$s2,0xff` x2 (divisor mask), `bne $v0,$at,0xb4` x2, frame -0x28 with 5 saved regs (s0=ptr, s1=a3, s2=a2, s3=a3), `sll $v1,$v1,1`, `div $zero,$v1,$v0`, `bnez $v0`, `sll $v0,$s1,24` in if-branch delay slot and `sll $v0,$s3,24` in else. Candidate instead: no divisor mask (`div $zero,$v0/$v1,$s1`), frame -0x20, s1=a2/s2=a3/no s3, `sll $v0,$v1,1`, `bnez $s1`, `sll $a3,$s2,24` x2. Critical finding: adding the divisor mask (`(arg2 & 0xFF)` or `(u8)arg2` parameter) makes GCC cross-jump/merge the two division blocks into a shared helper (`j func_8004DA3C+0x94`), dropping to 69 insns and score 1994. Target avoids the merge only because its two branch-tail `sll ...,24` use DIFFERENT hard registers (s1 vs s3). Tried and failed to reproduce that: two s32 locals (a3a/a3b), two distinct static inline shift helpers, two explicit return blocks (changed bne\u2192beq, score 2619), u8 parameter (score 1994), and compiler profiles sn-n64-272-0004/0006 and gcc-2.7.2-kmc (diagnostic 2443/2453/3892, all worse than current 1994). Clean single-variable source without the __repair_rows wrappers also merged (2099).",
   "by": "opencode-hy4-flash-free-2",
@@ -9938,15 +9929,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c1221409d13455b309856cc700dbc3137e0bdd676e416978d11991033a8abdfe"
  },
  {
-  "function": "func_80053EE0",
-  "text": "(claude-haiku-7) Two rewrites tried, both worse than saved 1278: record-scan with buf[16] (2127) and buf[20] (2175, frame grew but still wrong). Target keeps D_800B8580 loaded (lui/lw $t6) before the first loop and uses `addiu $t4,$sp,0x12` for the sort base; ours recomputes the address after the first loop. Next step: keep the saved best; start from rev ec321591122548e3cca1 (1168 per prior note) and rework only the frame size, not the record scan.",
-  "by": "claude-haiku-7",
-  "created_at": 1795918957.661941,
-  "score_before": 2127,
-  "score_after": 2127,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
- },
- {
   "function": "checkNearbyRacerHeading",
   "text": "Not matched. My clean rewrite (for-loop, pointer-based table lookup, the 0x9C stride for D_8020827C/D_80208280) scored 2561, worse than the saved 795. Target keeps the frame with sw $ra at 0x38($sp) and an extra stack slot; the rewrite spills $ra at 0x3c and assigns s3..s6 to the globals' high halves. Next step: keep the saved m2c draft's frame and the `temp_s2 << 5` / `temp_s2 * 4` split, and only change the loop's address computation.",
   "by": "claude-haiku-8",
@@ -10653,14 +10635,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c1221409d13455b309856cc700dbc3137e0bdd676e416978d11991033a8abdfe"
  },
  {
-  "function": "func_80053EE0",
-  "text": "Session haiku-8: a clean rewrite with plain for-loops (s16 keys[8]/idx[8] local arrays, index i*8 for the table reads) scored 4660, far worse than the saved best 1278. The target's loop index is not i*8: it computes (2*a + a)*8 style addresses (sll a,1; addu with a; sll 3), so the first table read is at base+ (a*8) with a running var_v0 that is 2*a. Target also keeps D_800B8580 loaded in $t6 before the first loop and uses sp+0x12 as the sort base. The 0x40 frame means the local arrays are only about 0x20 bytes total; the saved candidate's sp[256] is far too large. Next step: restore saved_best (rev ec321591122548e3cca1) and fix the frame size by shrinking the sp array first, then recheck the loop index form against the target's sll/addu sequence.",
-  "by": "claude-haiku-8",
-  "created_at": 1795919939.052316,
-  "score_before": 1168,
-  "score_after": 1168
- },
- {
   "function": "resetRaceSlotTables",
   "text": "Not matched. Best 645 (91.4%, rev 4dceabb11e4559e721da) is better than the saved 510 in terms of readable C, but both are off. The best 645 source: first loop `((u8*)D)[i+0x296C] = ((u8*)D)[(h=i/2)+0x2964]; ((u8*)D)[h+0x2974] = ((u8*)D)[h+0x2964]; j=(i<0)?i+3:i; ((u8*)D)[(j>>2)+0x2978]=0xFF; i++; if(i<8) continue; break;` in for(;;), else-branch do-while with i/2 and j. Tried: inline ternary in the index (2515, worse), j removed in the else only (not separately measured). Remaining diff: target reads D_80096A0C once into $v0 and reuses it for address math, with `bgez $a1` and no reload; my version reloads `lui/lw` per access and computes `srl/addu/sra` for i/2 into $v1/$v0 differently. Next step: try caching the base in a typed local `u8 *base` only inside the loop body (not in the else), and test whether the else loop lives in its own block.",
   "by": "claude-haiku-4",
@@ -11315,15 +11289,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b41e43cc1077379ca535d92d08ccdadb5d98fdbae062f33850dc1a219f8de64"
- },
- {
-  "function": "func_80053EE0",
-  "text": "Session haiku-9: merging sp12 into one sp[0x40] buffer (sp+0x12 offset for the swap target) scored 1617, worse than saved 1278; frame became 0x50 (target 0x40). Target keeps D_800B8580 in $t6 via lui/lw before the first loop and computes the sort base as addiu $t4,$sp,0x12; the candidate rebuilds the address with lui/addiu into $t5 after the loop. Untested next step: keep the saved 1278 revision and make the first table loop's D_800B8580 load a hoisted local (s32 base = D_800B8580) before the scan, so the lui/lw lands at the start of the function.\nsingle merged sp[0x40] buffer with sp+0x12 offset\nscore 1617 (worse than saved 1278); frame 0x50 vs target 0x40",
-  "by": "claude-haiku-6",
-  "created_at": 1795920958.6799822,
-  "score_before": 1278,
-  "score_after": 1278,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
  },
  {
   "function": "updateRaceCallouts",
@@ -12964,15 +12929,6 @@
   "created_at": 1795927058.0152268,
   "score_before": 280,
   "score_after": 280
- },
- {
-  "function": "func_80053EE0",
-  "text": "Target is a gather/bubble-sort/scatter routine. Structural facts established by reading assembly: frame 0x40 with no $ra save; keys are s16 at sp+0 stride 2, order indices u16 at sp+0x10 stride 2, and the 'swap' buffer at sp+0x12 is just order+1 (bubble sort swaps order[j] with order[j+1]); gather reads D_800B8584[24*i] (u8), *(s16*)(D_800B8586+24*i), *(u16*)(D_800B8582+24*i); final scatter writes *(s32*)(D_800B8580 + idx*0x18) = val with val = *(s32*)D_800B8580 loaded at function start, val += D_800B8570 each iteration; using an s32* pointer local for D_800B8580 emits sll $v0,$v0,5 and a base in a register instead of lui/addu/sw %lo. Frame 0x40 needs `u8 sp[0x30]` (GCC adds 0x10 of overhead). Target registers: count=$t2, sorted=$t1, val=$t6, count-1=$t5/$t3, swap base=$t4, i/j/k=$a2; saved best has count=$t1, sorted=$t2, val loaded late. Reverted to saved_best 1278.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795927457.5826728,
-  "score_before": 1278,
-  "score_after": 1278,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
  },
  {
   "function": "allocSlotAssetBuffer",
@@ -24554,15 +24510,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
  },
  {
-  "function": "func_80053EE0",
-  "text": "Gather/bubble-sort/scatter, 88-target-insn routine; saved best 1218 at rev 54445b7c94130d81342e. Target frame 0x40, no $ra save. Validated pieces (each in a worse full candidate): `u8 sp[0x30]` with sp12 removed gives frame 0x40; hoisted `s16 *swap=(s16*)(sp+0x12)` gives target `addiu $t4,$sp,0x12`; `extern s32 D_800B8580[]` + `D_800B8580[idx*6]=val` gives target `lui $at; addu; sw %lo(sym)($at)`. Target registers: count $t2, sorted $t1, val $t6, count-1 $t5/$t3, swap $t4, i/j/k $a2. Deleting `__base_D_800B8580 = &D_800B8580;` was the only score improvement this session (1278->1218).\nFrame shrinks, sp12 rebasing, hoisted D_800B8580 load, s16* swap local, direct D_800B8580[idx*6] store, declaration reorder; local repairs\nBest 1218 by deleting `__base_D_800B8580 = &D_800B8580;`. sp[0x20]->frame 0x30, sp[0x30]->frame 0x40. Clean rewrites 1545-1802 (worse); local repairs no gain",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795974638.118628,
-  "score_before": 1278,
-  "score_after": 1218,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
- },
- {
   "function": "updateRacerPositionRecord",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nNear-match: score 35, only 7 register rows (rows 7-13). Target keeps the 0x266 load in $v0, copies to $s2, and computes the *0x270 stride chain entirely in $s0; our candidate loads into $s0, copies to $s2, computes chain in $v0 then final `sll $s0,$v0,4`. Tried and FAILED (all keep score 35 / same diff): separate `temp_s2` copy as s32 (GCC CSEs it, score 922 with frame regression), as u16 (`andi` instead of target's `sll/sra`, score 635), as s16 with a second 0x266 load, inlining the load into the chain expression, swapping declarations, `register` keyword, -g/-O0/-fno-* flag variants, and all other compiler IDs (KMC 370, 2.8.1 402, sn64-0004/0006 3317). search_flags: all 12 flag variants score 35. Next untested idea: change the struct-field type/width at 0x266 (e.g. access via a struct member typed u16/s32) so GCC's allocator puts the raw load in $v0; or try a different expression spelling for the stride that keeps the multiply chain in its destination register.",
   "by": "opencode-hy4-flash-free-2",
@@ -26279,15 +26226,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e52afada1dded0902eb15510338a159289cfb9f36b5d8d7ad92b2e41fa0e4cf"
  },
  {
-  "function": "func_80053EE0",
-  "text": "Progress this session: 1218 -> 880 -> 240 -> 225 -> 210 (97.3%). Best source rev f9286e1a229946e70111. Structural fixes that worked: (1) `typedef struct { s32 p; u8 pad[20]; } Rec24; extern Rec24 D_800B8580[];` with `D_800B8580[order].p = val` and `base_val = D_800B8580[0].p` fixes the scatter addressing to target's `lui $at; addu $at,$at,off; sw %lo(sym)($at)` (880->240). (2) hoisting base load to function top and moving swap pointer setup after gather. (3) removing m2c's `var_v0 = i*2` temp and writing `(var_a2 * 3) * 8` fixed 6 early regalloc rows (240->225). (4) named `limit = var_t2 - 1` before swap fixed the $t5/$t4 ordering (225->210). Remaining 24 rows: 22 regalloc, 1 missing `nop` after `bne $v0,$a0`, 1 branch-offset byte. Root regalloc: target count in $t2 / flag in $t1, ours count in $t1 / flag in $t2; scatter $a rotation target (k=$a2,step=$a1,acc=$a0) vs ours (k=$a0,step=$a2,acc=$a1). Tried with no effect: declaration reorder, u8/u32 count/flag types, operand-order flips, early extra flag assignment, all other compilers. register asm declarations do not compile with this SN64. Next step: restructure outer bubble loop so count gets $t2 (e.g. compute count-1 into two distinct live temps or move flag computation into a comparison expression).\n\nImproved 1218\u2192880\u2192240\u2192225\u2192210. Winning changes: Rec24 struct-array for D_800B8580 with `[order].p` scatter; hoisted base load; `(var_a2*3)*8` instead of m2c `var_v0=i*2` temp; named `limit = var_t2 - 1` before swap. Remaining: 22 regalloc rows (count $t1 vs target $t2, flag $t2 vs $t1, scatter $a rotation), 1 missing nop after `bne $v0,$a0`, 1 branch-offset byte. A failed last edit put var_t1 inside the do-block but the while condition uses it; restored saved_best rev f9286e1a229946e70111. Next: restructure outer bubble loop so count lands in $t2 (e.g. wrap the do-while in a block with a block-local flag declared before it, with correct scope).",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1795987583.352892,
-  "score_before": 1218,
-  "score_after": 210,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
- },
- {
   "function": "getSlotTableAddr",
   "text": "[Released without compiling it once; notes not checked by a compile.] Score 45 (9 register-only rows): target lbu->$v0 / sign-extended arg2->$v1, ours reversed; final staged in $t0 in target. search_flags: all 12 variants score 45. Tried idx=b+arg2 (50), explicit casts, named temp, u8 b \u2014 all 45 or worse. Prior 57 patches + 145 repair families also failed. Saved best rev 87d3552317523fc3cc5f kept.",
   "by": "opencode-hy4-flash-free-5",
@@ -26784,15 +26722,6 @@
   "score_before": 980,
   "score_after": 975,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:223d2b88f65bcb3a93089f5a8e4dc601b13dccd1239ab8fe18b92c3c71b41e5d"
- },
- {
-  "function": "func_80053EE0",
-  "text": "Score 150 (98.1%) at rev c10c851560d8a25daea3; 12 diff rows unchanged across 115+ historical attempts and this session. Only real opcode diff: target has `nop` in the second gather branch's delay slot (`bne $v0,$a0,.Lskip`), ours has the body's `sll $v1,$t2,1` there (dbr pass confirms it was moved into the slot). Four branch-offset rows follow from that single missing word. Remaining 7 rows are a pure $a0/$a1/$a2 rotation in the scatter loop (target k=$a2, step=$a1, acc=$a0; ours k=$a0, step=$a2, acc=$a1) plus `addu $a1,$t0,$sp` vs `$a1,$sp,$t0`. Tried this session with identical instruction output: operand order in temp_a1_2, removing the empty `;`, nested if instead of `&&`, declaration_order swap, sum_shape family, and type changes u32 acc/step/base, u16 count/k, u8 flag (u16 count=945, u16 k=360, others unchanged). search_flags: all 12 variants 150. Past repair example #4294968119 (same compiler, pure regalloc 375->0) suggests narrowing/widening a reused temp web may be the key.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795991356.75244,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
  },
  {
   "function": "initBootHardware",
@@ -27352,15 +27281,6 @@
   "score_before": 400,
   "score_after": 380,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
- },
- {
-  "function": "func_80053EE0",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 17; 2 differing rows (1 operand, 1 deleted; advisory).\nTarget: nop\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lh $v0, %lo(D_800B8586)($at)\n  = bne $v0, $a0, 0x64\n< T: nop | C: \n  = sll $v1, $t2, 1\n  = addu $v1, $v1, $sp\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 100 (98.7%) is stable across ~25 compiles. Sole remaining diff: the target leaves a `nop` in the delay slot of the second `&&` branch (`lh D_800B8586; bne v0,a0; nop; sll v1,t2,1`), while every C form tried makes SN64 GCC 2.7.2 -O1 fill that slot with `sll v1,t2,1`, shifting all later branch offsets by one word (2 diff rows, 1 missing nop + 1 operand). Tried and all unchanged at 100: explicit `(var_t2*2)+sp` casts, `Work` struct with `s16 values[8]; s16 keys[8];` and direct indexed stores, m2c `temp_v1` pointer form, `do{}while(0)` fence before the first store, `if(1)` and `switch(0)` wrappers, store-order swap, `s16 var_t2`, do-while on var_t2++, local repair families (store_address_lifetime / reused_counter_split_scope / condition_value_reuse). Compiler/flags: current sn-n64-272-0001 -O1 is best; KMC 2.7.2 -O1/-O1 -g give 340, SN 0001 -O2 gives 4255, all other SN variants 5800+. compiler_passes(dbr) shows dbr forms `(sequence[ bne insn73; sll insn78 ])` \u2014 the `sll` is a separate insn right after the branch in every variant. Next idea: find a source form that puts a CODE_LABEL or a non-delayable mem insn immediately after that bne in the dbr RTL (reorg.c forward scan breaks on CODE_LABEL/BARRIER).",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1795993989.6621,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
  },
  {
   "function": "updateMenuAnimState",
@@ -33498,15 +33418,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
-  "function": "func_80053EE0",
-  "text": "Best 100 (98.7%, target 79 insns / ours 78). Only 2 rows: (1) target has `nop` in delay slot of `bne $v0,$a0,.L80053F48` (instruction 17) where ours has none; (2) consequently `bnez $v0,.L80053EF8` branch displacement is -0x16 in target vs -0x15 in ours (bytes 1440ffea vs 1440ffeb). All other 77 instructions match. The missing nop is a delay-slot-filling difference (reorg): our compiled dbr pass fills the slot with `sll $v1,$t2,1`. Flags/compilers/proof chains cannot change it; a source construct that creates a code label or scheduling fence at the start of the if body is likely needed. Candidate c5e4c902e75ee9a5c16b is restored best.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796031002.514737,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
- },
- {
   "function": "computeTrackSegmentNormal",
   "text": "200-insn function, 2396 attempts/14 agents, best 500. Identical C scores 260 under sn-n64-272-0001-as0004 vs 500 under project compiler \u2014 likely wrong assembler variant for this file. Under as0004 diff is 16 regalloc + 6 reorder: target masked arg1 in $v0, product in $a0; candidate swapped. Target loads lh ($t0) before addiu $a2,0x72; candidate after. Target increments base a2 twice in same reg; candidate uses $v0. Target ldc1 D_8022E2B8 once right before first mul.d; candidate earlier. Tried: inline mask -> 450; move scale load -> 260; early t0 capture -> 260/290; full rewrite -> frame 0xd8->0xe0, 1568.",
   "by": "opencode-hy4-flash-free-7",
@@ -34423,15 +34334,6 @@
   "score_before": 430,
   "score_after": 420,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:223d2b88f65bcb3a93089f5a8e4dc601b13dccd1239ab8fe18b92c3c71b41e5d"
- },
- {
-  "function": "func_80053EE0",
-  "text": "Score 100: only missing nop in bne delay slot (+ cascading branch offsets). Volatile sp, nested ifs, flag tests all unchanged. Gather i*24, bubble sort, scatter.\nvolatile sp; nested if; flags\nsame 100, missing nop unchanged",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796036565.317312,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
  },
  {
   "function": "scanObjectGrids",
@@ -36325,15 +36227,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ad58d77747c0b50db0927d761f72ae522c63f5c63a3efc8c5df1955abcade71c"
  },
  {
-  "function": "func_80053EE0",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nSession 2026-11-30: best still 100 (only missing `nop` in bne delay slot + cascading bnez offset). Confirmed with fresh trials: (1) compilers KMC 2.7.2 -O1 -g=340, SN 0001/as0004 -O1=100, SN 0001/as0004 -O1 -g/-g3=100, SN 0004/0006=2707, 970404=3236, GCC 2.8.1=1137; (2) SN 0001 flag variants -O2/-O3=4255, all -O1 variants (-g, -fno-peephole, -fno-schedule-insns2, -fno-strength-reduce, -fno-schedule-insns)=100; (3) source variants all produced byte-identical 100 code: nested if, goto/labels at body start, `continue` guards, `(s16*)sp + var_t2` indexing, empty do-while/switch/if(1)/for(;;) wrappers around the body, u16/s16 count. compiler_passes(dbr) confirms the body's `sll $v1,$t2,1` is a standalone insn right after the bne in every form; reorg.c's forward scan fills the slot from it. prove_chain with branch_slot_scope/guard_compare_first/nonvoid_no_return/paired_integer_lifetimes found no improving child. Next step: find a source form that leaves a CODE_LABEL or a non-delayable insn immediately after that bne in dbr RTL (reorg.c forward scan breaks on CODE_LABEL/BARRIER), or accept that this single nop may need a different SN64 reorg build.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796053044.7048562,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
- },
- {
   "function": "projectSegmentZAtTargetX",
   "text": "Matched at rev 7e1cbc0c7338c3d42fd1 (42/42). Final C uses no y0 local; at the shared join it does `result = product >> 8; product = arg0->y0; result += product;` so gcc reuses product's $v1 for the reload and both branches target the same `lw v1,4(a0); j; addu`.",
   "by": "opencode-hy4-flash-free-5",
@@ -37703,15 +37596,6 @@
   "score_before": 150,
   "score_after": 40,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:6422f505b716e670fd548b436cd24edf7fd4e1d750a2113820ee5cd2229cf314"
- },
- {
-  "function": "func_80053EE0",
-  "text": "Reverified score 100. SN 0001 dbr explicitly fills the second bne delay slot from its fallthrough with sll v1,t2,1; target has a nop. This accounts for the entire byte difference including the backward branch displacement. Nested if, early continue, and volatile destination were identical; volatile condition load scored 500, typed slot local 110.\nNested if, continue guards, volatile load/store, typed slot staging, dbr dump.\nNo improvement; confirmed GCC dbr performs the speculative fill.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796410089.02822,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
  },
  {
   "function": "updateRacerPositionRecord",
@@ -41113,22 +40997,6 @@
   "score_after": 145
  },
  {
-  "function": "func_80053EE0",
-  "text": "Reverified saved score 100 with SN GCC 2.7.2 0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. The second gather guard's dbr pass fills the target's empty delay slot with the following counter shift. Direct volatile source-table load tied 100. Staged sample, volatile scaled-index or pointer, and volatile counter scored 417\u20132447. Guard break, goto, inverted condition, and switch on difference all tied 100. Combined counter increment scored 375 and boolean switch 405. There is no recorded score 0 in attempt history. If revisited, inspect KMC's 340-score trial rows for whether it naturally preserves the empty slot. The requested project batch finished on other functions.",
-  "by": "manual-a1c7cff8bac640c3",
-  "created_at": 1796477369.686372,
-  "score_before": 100,
-  "score_after": 100
- },
- {
-  "function": "func_80053EE0",
-  "text": "[Released without compiling it once; notes not checked by a compile.] The requested batch closed after the tenth exact match elsewhere. Detailed trials recorded in the function note.",
-  "by": "manual-a1c7cff8bac640c3",
-  "created_at": 1796477369.8752909,
-  "score_before": 100,
-  "score_after": 100
- },
- {
   "function": "startPositionalSound",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 9; 32 differing rows (18 register, 2 branch target, 7 reordered, 3 inserted, 2 deleted; advisory).\nTarget: lw $s4, 0x40($sp)\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x14($sp)\n  = sw $s0, 0x10($sp)\no T: lw $s4, 0x40($sp) | C: \nr T: move $s3, $a0 | C: move $s0, $a0\nr T: move $s2, $a1 | C: move $s1, $a1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "api-gpt-6.2-sol-2",
@@ -42404,15 +42272,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b4d91f5f7e2a8b57f0a687641f13f9ab3630d3ede36ede9325241d0c3e4e32db"
  },
  {
-  "function": "func_80053EE0",
-  "text": "KMC -O1 -g also drops the same nop, and adds sign-load/address-register mismatches (340). Volatile empty aggregate read compiles identically, volatile pointer and typed union store worsen (565/340). SN -fno-delayed-branch globally produces 1765, so it does not isolate the gather guard.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796486617.708432,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
- },
- {
   "function": "drawHudSprite",
   "text": "Block-local cursor alias and staging old command pointer before assignment reduced saved score from 2330 to 1930. Target cursor and arg4 carriers now match, arg3/arg5 remain swapped and setup move order differs. Argument alias variants did not improve; advertised repair families had no children.",
   "by": "api-gpt-6.2-sol-2",
@@ -42554,14 +42413,6 @@
   "score_before": 23038,
   "score_after": 19442,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:04b4a96870fd55f8b6404154be03abc3e59b2125962f9de188c08bfba717abc9"
- },
- {
-  "function": "func_80053EE0",
-  "text": "Verified saved score 100 (missing nop in bne $v0,$a0,0x68 delay slot; reorg fills it with sll $v1,$t2,1). Ran prove_chain.py --families all --children 40 (400 judged variants): 0 improving children. Leaving at saved 100.",
-  "by": "manual-44faeca93a614807",
-  "created_at": 1796487484.632184,
-  "score_before": 100,
-  "score_after": 100
  },
  {
   "function": "updateTwoDigitEntry",
@@ -42767,15 +42618,6 @@
   "created_at": 1796488230.966368,
   "score_before": 225,
   "score_after": 225
- },
- {
-  "function": "func_80053EE0",
-  "text": "Score 100: dbr explicitly puts insn 79 (sll v1,t2,1) in jump insn 73's non-annulled delay slot; target leaves nop. Switch, goto, continue, and typed two-array gather view all unchanged. Volatile tag load scores 505, value temporary 340. as0004 at matching O1, mips2, -g and -fno-thread-jumps all 100; SN 0004/0006 O1 2707.\nChecked dbr and tested alternate guard CFGs plus equivalent profiles.\ndbr confirms compiler, not assembler, inserts the shift. No gain from alternate guard forms or as0004.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796488260.9635048,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
  },
  {
   "function": "playSeqVoiceNote",
@@ -43631,15 +43473,6 @@
   "score_after": 10483
  },
  {
-  "function": "func_80053EE0",
-  "text": "Verified score 100, only gather tag-mismatch slot (sll instead of nop). Typed key temporary 340; explicit byte-offset shift temporary 110; unsigned count increment ties. Earlier control-flow and compiler probes were unproductive.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796492599.609503,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
- },
- {
   "function": "drawTextLine",
   "text": "Fifth batch F1 independently replayed durable alternate trial 7533c84262aea07c8e87 linked at 120 (24 register-only rows) under sn-n64-272-0001-as0004 -G0 -mips3 -mgp32 -mfp32 -O1 -g, no profile apply. Separate positive countdown derived after the original signed guard across u32/s32/u16, preserving reverse byte order, 24 controls best 760. Use of one real local for both existing mode-byte loads changes prologue register from v0 to v1, sharing v1 with the loop load, but target uses t0 at both. Twelve mode controls tie 120 unfenced or score 125 fenced. Reusing prior center or stored accumulator to hold expected-width operand scores 150+; source-local expected/measured narrow declarations tie 120. Durable alternate remains the correct starting point; no saved change.",
   "by": "manual-802ead41b1594c20",
@@ -43925,14 +43758,6 @@
   "score_before": 305,
   "score_after": 275,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:90c2bcc30bcc278fb2c773dfb165a0a11daa12a6dd02ff9703fce8af375653c3"
- },
- {
-  "function": "func_80053EE0",
-  "text": "Reverified saved 100. Actual local counts/indexes stay 0..8; limit ranges -1..7 and the sort comparison is guarded by limit>0. Joint s16/u16/s8/u8 gather and sort index/count changes with narrowed helper comparator and signed limit are faithful but score 2640\u20134350; no function parameter ABI modified. One retained-label C diagnostic: ordinary label or disposable GNU label address ties 100; static label initializer forces an RTL label before the store and stops speculative fallthrough sll, but reorg then fills the guard slot with the taken edge\u2019s slti and rotates local registers, score 375. This was never submitted. No inline machine code, profile, or candidate changed.",
-  "by": "manual-68f536a935a64518",
-  "created_at": 1796494277.9796832,
-  "score_before": 100,
-  "score_after": 100
  },
  {
   "function": "func_800F3998",
@@ -44300,15 +44125,6 @@
   "score_before": 555,
   "score_after": 545,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
- },
- {
-  "function": "func_80053EE0",
-  "text": "Verified score 100. The dbr dump shows GCC explicitly putting shift insn 79 into the tag mismatch branch sequence; this is not assembler reordering. Volatile key read/store, split guards, typed stack indexing, and 31 combinations fail to improve. as0004, mips2 and disabling either instruction scheduling pass separately each tie 100.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796496612.174695,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
  },
  {
   "function": "func_800EDE28",
@@ -44720,15 +44536,6 @@
   "score_before": 6555,
   "score_after": 5035,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
- },
- {
-  "function": "func_80053EE0",
-  "text": "Only omitted nop after tag mismatch branch and consequent backedge displacement. Using an explicit pair pointer in gather scores 110; postincrement with a saved index scores 465. Historical dbr confirms scheduler fills the slot.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796501695.706025,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
  },
  {
   "function": "func_80241A88_code_8022EED0",
@@ -45293,15 +45100,6 @@
   "score_before": 3055,
   "score_after": 3055,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
- },
- {
-  "function": "func_80053EE0",
-  "text": "Verified 100: tag mismatch branch takes the following index shift as its delay slot; target leaves nop, changing gather backedge displacement. Explicit goto guards tie, preloading key scores 340, disabling delayed branches scores 1765, tested alternate SN releases at -O1 all exceed 2700.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796507900.815778,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
  },
  {
   "function": "func_80226920_code_80222D60",
@@ -45893,15 +45691,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
  },
  {
-  "function": "func_80053EE0",
-  "text": "Verified 100, just the bne slot nop and resulting backedge displacement. Splitting indexed stores scored 160, pointer with captured index 110, volatile tag load 500; nested condition, no thread jumps, and no schedule-insns2 all tie. Next step: try struct-backed short arrays with an inline append helper to affect scheduler's block metadata.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796512373.14496,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
- },
- {
   "function": "func_80227A24_code_80222D60",
   "text": "FP callee saves still split into swc1 pairs instead of sdc1; explicit float parameters and -mfp64 both worsened. Sharing default HUD call and reordering sp20 zero stores also worsened. Next step: verify historical 6600 AS0004 source under explicit -O1 (omitting flags selected -O2), then inspect any remaining jump-table relocation separately.\n-mfp64, float parameter declarations, reordered bitcasts and zero stores, shared default HUD call\nAll worsened verified 9065; -mfp64 9465; FP spill pair remains first mismatch on retained candidate.",
   "by": "api-gpt-6.2-sol-2",
@@ -46262,15 +46051,6 @@
   "score_before": 335,
   "score_after": 335,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:6dc2018191b2fe7b26ec9a45162dcd47de7ffd716ff0f8bda8658826a6e3eca5"
- },
- {
-  "function": "func_80053EE0",
-  "text": "Still verified 100: missing nop after tag bne and shifted gather backedge. Typed gather arrays produced identical code; redundant bound worsened to 700. Applicable structured-backedge/guard/orientation local repairs are exhausted for this revision.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796515209.204923,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
  },
  {
   "function": "func_800DBB9C",
@@ -48155,15 +47935,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:fad7f2488c16a744e4692cc01712d18533ba901104af462b19e85afd392b98a4"
  },
  {
-  "function": "func_80053EE0",
-  "text": "Reverified score 100: only missing nop after scriptSlotId bne, with shifted backedge displacement. GCC dbr confirms reorg moves the fallthrough sll into the slot. Explicit common-skip goto instead duplicates the taken-path slti into the slot (210); local key preload 340; alternate stack types add a base copy without restoring nop (250). Same -O1 on SN 0001-as0004 ties; other examined profiles worsen.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796525860.398654,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
- },
- {
   "function": "func_80241A88_code_8022EED0",
   "text": "Best 6975 restored. f32 alone at 7095 still emits paired swc1 rather than sdc1. Rewriting menu case 20 to share the direct HUD draw tail scored 7220. Switch relocs and FP save still unresolved.",
   "by": "api-gpt-6.2-sol-2",
@@ -48997,15 +48768,6 @@
   "score_after": null
  },
  {
-  "function": "func_80053EE0",
-  "text": "Remaining mismatch is the sole ID-compare slot: reorg fills it with the first gather index shift. Typed gather arrays, nested break/continue guards, and -g/-fno-schedule-insns2/-fno-thread-jumps all retain 100; -fno-delayed-branch reaches 1765. Prior broad repair search also stalled. Next step: try the typed aggregate for the entire stack object, with direct subscripts for both gather and sort, then compare dbr with the saved gather-only conversion.\nTyped aggregate in gather only; volatile gather fields and guard rewrites; specific reorg-adjacent flag diagnostics.\nBest remains 100: bne lacks its target nop.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796529116.9901261,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
- },
- {
   "function": "unsignedDivMod64",
   "text": "Runtime proposal substantiated with quotient and remainder wrappers. Saved 4465 uses uninitialized divisor words; initialized union scores 4555. Extracting divisor with shifts scored 4785; four word args scored 4885 and is diagnostic-only. Next step: begin from a defined initialized union and test a single 64-bit product split with a union, rather than recomputing its high and low expressions.\nDivisor shifts and four-word arguments.\n4785 and 4885 versus initialized union 4555; no valid improvement.",
   "by": "api-gpt-6.2-sol-2",
@@ -49722,15 +49484,6 @@
   "score_after": 9729
  },
  {
-  "function": "func_80053EE0",
-  "text": "Gather aggregate/typed-array addressing and nested rather than && guards all reverify 100; speculative shift in ID-compare delay slot remains. An extra break guard worsens to 500.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796531041.460334,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
- },
- {
   "function": "func_802397E8_code_8022EED0",
   "text": "Saved 2220. Cases 8/4 still merge the 0xA store; guard inversion, different store alias, and duplicating startMenuAnim all worsened. Case 10 global reload after anim/SFX is explicitly present in ROM: index via volatile global ties at 2220 and recovers the reload; prefer it over the cached index unless callee side effects are ruled out.",
   "by": "api-gpt-6.2-sol-2",
@@ -49897,15 +49650,6 @@
   "score_before": 6820,
   "score_after": 1130,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:cb2d8927bf55faf34fa592b0e7a50a58ea1a6a5b52009f95123e795d4701c144"
- },
- {
-  "function": "func_80053EE0",
-  "text": "Continue guards reverified score 100 with identical instruction output. DBR confirms sll is in the equality branch's sequence, not moved by assembler. Same -O1 flags with 0001-as0004 ties 100, KMC 340, later SN compilers 2707+; -fno-delayed-branch gives 1765.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796532362.690551,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
  },
  {
   "function": "func_800EAF64",
@@ -50343,15 +50087,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:05d0497e1914e77af82a6c1c05e0488f509f7e3748cfa519ab87be57310b5b5a"
  },
  {
-  "function": "func_80053EE0",
-  "text": "Rechecked 100 (only nop missing after scriptSlotId bne). Empty do/switch or bounded if don't change code; switch on the equality scores 405. AS0004 also 100; 0004 and 970404 >2700.\nEmpty control-flow forms, switch dispatch, and three alternate compiler profiles.\n0001 and AS0004 both fill the one target nop with the following sll.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796534354.231103,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
- },
- {
   "function": "func_800DBB9C",
   "text": "Best rechecked 690. Correcting return signature to void alone scored 885 here, 680 under SN 0001; reverted to saved best for continuation. Inverting the bottom guard or testing the saved arg in the entry guard was neutral. Remaining structural mismatches are the early a0\u2192a3 copy, epilogue jump and likely backedge.",
   "by": "api-gpt-6.2-sol-2",
@@ -50586,15 +50321,6 @@
   "created_at": 1796535579.289452,
   "score_before": 124181,
   "score_after": 124181
- },
- {
-  "function": "func_80053EE0",
-  "text": "Only missing nop after ID guard. Reverified 100 with unsigned comparison, unsigned subtraction test, and const volatile load; -fno-schedule-insns2 also 100. SN 0006/281 are 2707/2877. Prior saved notes isolate DBR fallthrough speculation.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796535600.209633,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
  },
  {
   "function": "func_8004FCA0",
@@ -51420,15 +51146,6 @@
   "score_before": 2551,
   "score_after": 2551,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:06ba43aff502cb26ab74fb7818d0c1993ae50ae06182cd1f269ba231b6fba312"
- },
- {
-  "function": "func_80053EE0",
-  "text": "DBR dump identifies insn 79 (v1=t2<<1) in insn 73's bne delay slot; exact target leaves it in fallthrough. Shared typed pointer scored 110, volatile value-load-first 645, equality operand reversal 105 vs 100. No untried applicable branch repair variants.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796539026.5962722,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
  },
  {
   "function": "func_800E26F8",
@@ -53777,15 +53494,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:e7ddb8b494e46b0f066011e626b9eb8771f23674b48063bfca2b28a215ba9141"
  },
  {
-  "function": "func_80053EE0",
-  "text": "Reverified 100. jump2 has bne followed by sll v1,t2,1 outside the branch; dbr explicitly packs the sll into the delay slot. -fno-delayed-branch is 1765; as0004 at the exact -O1 flags ties 100, other SN272 variants and KMC are worse. Guard inversion ties; staging the key load (340), making it volatile (645), and volatile ID (500) do not help.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796551960.729959,
-  "score_before": 340,
-  "score_after": 210,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
- },
- {
   "function": "func_80241A88_code_8022EED0",
   "text": "Rechecked 775. The first state range check reuses its load for the equality where target reloads. Volatile on equality gave 1680, on range 1875; using existing temp_s0 for the first row loop 1020, var_s2 for highlight 840, and f32 895. All combinations lose. as0004 at project flags gives 1075 even though it fixes paired FP saves in other functions.",
   "by": "api-gpt-6.2-sol-2",
@@ -54412,15 +54120,6 @@
   "score_before": 3180,
   "score_after": 3180,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:e08d8f5dc390ad38451c41c8ef9e2a5159d07b655e71930f52dd1c0d77ea84b9"
- },
- {
-  "function": "func_80053EE0",
-  "text": "Baseline 100: missing nop at second gather branch. Struct-based gather worsens (1835); staged typed scratch access 340, unsigned count 300. SN 970404 3236, current restricted -O2 ties 100. Next step: expand both short-circuit guards into explicit gotos to a label before the loop test (include label; initial probe failed because it omitted the label).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796553741.420956,
-  "score_before": 210,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
  },
  {
   "function": "setMenuItemValue",
@@ -58487,5 +58186,324 @@
   "score_before": 85,
   "score_after": 85,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Best 1168 (83.9%) at rev ec321591122548e3cca1, improved from inherited 1228 by deleting the line `__base_D_800B8580 = &D_800B8580;` (GCC then omits an extra `lui/addiu %lo` address materialization). Remaining 24 diff rows: frame 0x140 vs 0x40 (arrays u8 sp[256]+char sp12[0x2E] far too large; target uses ~32 bytes of live arrays at sp+0 and sp+0x10), t4 = sp+0x100 vs sp+0x12, early `lui/lw $t6,D_800B8580` missing, 13 register diffs. FAILED approaches: Rec8 8-byte struct-array rewrite (1993); clean-array rewrite with `(i*3)*8` offsets (2572); `u8 sp[18]` + `char sp12[16]` size reductions (score unchanged \u2014 scoring dominated by register diffs); `sp12 + ((j+1)*2)` (1672); direct `D_800B8580[]` array rewrite with `D_800B8580[idx*6]` store (1318 \u2014 wrong address form `addiu $a3,%lo` and extra global reloads). Data layout: D_800B8580/8582/8584/8586 are overlapping views of the same 24-byte records; stride is `(i*3)*8` (see shared knowledge #4294967405).",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795908133.1109068,
+  "score_before": 1228,
+  "score_after": 1168,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "(claude-haiku-7) Two rewrites tried, both worse than saved 1278: record-scan with buf[16] (2127) and buf[20] (2175, frame grew but still wrong). Target keeps D_800B8580 loaded (lui/lw $t6) before the first loop and uses `addiu $t4,$sp,0x12` for the sort base; ours recomputes the address after the first loop. Next step: keep the saved best; start from rev ec321591122548e3cca1 (1168 per prior note) and rework only the frame size, not the record scan.",
+  "by": "claude-haiku-7",
+  "created_at": 1795918957.661941,
+  "score_before": 2127,
+  "score_after": 2127,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Session haiku-8: a clean rewrite with plain for-loops (s16 keys[8]/idx[8] local arrays, index i*8 for the table reads) scored 4660, far worse than the saved best 1278. The target's loop index is not i*8: it computes (2*a + a)*8 style addresses (sll a,1; addu with a; sll 3), so the first table read is at base+ (a*8) with a running var_v0 that is 2*a. Target also keeps D_800B8580 loaded in $t6 before the first loop and uses sp+0x12 as the sort base. The 0x40 frame means the local arrays are only about 0x20 bytes total; the saved candidate's sp[256] is far too large. Next step: restore saved_best (rev ec321591122548e3cca1) and fix the frame size by shrinking the sp array first, then recheck the loop index form against the target's sll/addu sequence.",
+  "by": "claude-haiku-8",
+  "created_at": 1795919939.052316,
+  "score_before": 1168,
+  "score_after": 1168
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Session haiku-9: merging sp12 into one sp[0x40] buffer (sp+0x12 offset for the swap target) scored 1617, worse than saved 1278; frame became 0x50 (target 0x40). Target keeps D_800B8580 in $t6 via lui/lw before the first loop and computes the sort base as addiu $t4,$sp,0x12; the candidate rebuilds the address with lui/addiu into $t5 after the loop. Untested next step: keep the saved 1278 revision and make the first table loop's D_800B8580 load a hoisted local (s32 base = D_800B8580) before the scan, so the lui/lw lands at the start of the function.\nsingle merged sp[0x40] buffer with sp+0x12 offset\nscore 1617 (worse than saved 1278); frame 0x50 vs target 0x40",
+  "by": "claude-haiku-6",
+  "created_at": 1795920958.6799822,
+  "score_before": 1278,
+  "score_after": 1278,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Target is a gather/bubble-sort/scatter routine. Structural facts established by reading assembly: frame 0x40 with no $ra save; keys are s16 at sp+0 stride 2, order indices u16 at sp+0x10 stride 2, and the 'swap' buffer at sp+0x12 is just order+1 (bubble sort swaps order[j] with order[j+1]); gather reads D_800B8584[24*i] (u8), *(s16*)(D_800B8586+24*i), *(u16*)(D_800B8582+24*i); final scatter writes *(s32*)(D_800B8580 + idx*0x18) = val with val = *(s32*)D_800B8580 loaded at function start, val += D_800B8570 each iteration; using an s32* pointer local for D_800B8580 emits sll $v0,$v0,5 and a base in a register instead of lui/addu/sw %lo. Frame 0x40 needs `u8 sp[0x30]` (GCC adds 0x10 of overhead). Target registers: count=$t2, sorted=$t1, val=$t6, count-1=$t5/$t3, swap base=$t4, i/j/k=$a2; saved best has count=$t1, sorted=$t2, val loaded late. Reverted to saved_best 1278.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795927457.5826728,
+  "score_before": 1278,
+  "score_after": 1278,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Gather/bubble-sort/scatter, 88-target-insn routine; saved best 1218 at rev 54445b7c94130d81342e. Target frame 0x40, no $ra save. Validated pieces (each in a worse full candidate): `u8 sp[0x30]` with sp12 removed gives frame 0x40; hoisted `s16 *swap=(s16*)(sp+0x12)` gives target `addiu $t4,$sp,0x12`; `extern s32 D_800B8580[]` + `D_800B8580[idx*6]=val` gives target `lui $at; addu; sw %lo(sym)($at)`. Target registers: count $t2, sorted $t1, val $t6, count-1 $t5/$t3, swap $t4, i/j/k $a2. Deleting `__base_D_800B8580 = &D_800B8580;` was the only score improvement this session (1278->1218).\nFrame shrinks, sp12 rebasing, hoisted D_800B8580 load, s16* swap local, direct D_800B8580[idx*6] store, declaration reorder; local repairs\nBest 1218 by deleting `__base_D_800B8580 = &D_800B8580;`. sp[0x20]->frame 0x30, sp[0x30]->frame 0x40. Clean rewrites 1545-1802 (worse); local repairs no gain",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795974638.118628,
+  "score_before": 1278,
+  "score_after": 1218,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Progress this session: 1218 -> 880 -> 240 -> 225 -> 210 (97.3%). Best source rev f9286e1a229946e70111. Structural fixes that worked: (1) `typedef struct { s32 p; u8 pad[20]; } Rec24; extern Rec24 D_800B8580[];` with `D_800B8580[order].p = val` and `base_val = D_800B8580[0].p` fixes the scatter addressing to target's `lui $at; addu $at,$at,off; sw %lo(sym)($at)` (880->240). (2) hoisting base load to function top and moving swap pointer setup after gather. (3) removing m2c's `var_v0 = i*2` temp and writing `(var_a2 * 3) * 8` fixed 6 early regalloc rows (240->225). (4) named `limit = var_t2 - 1` before swap fixed the $t5/$t4 ordering (225->210). Remaining 24 rows: 22 regalloc, 1 missing `nop` after `bne $v0,$a0`, 1 branch-offset byte. Root regalloc: target count in $t2 / flag in $t1, ours count in $t1 / flag in $t2; scatter $a rotation target (k=$a2,step=$a1,acc=$a0) vs ours (k=$a0,step=$a2,acc=$a1). Tried with no effect: declaration reorder, u8/u32 count/flag types, operand-order flips, early extra flag assignment, all other compilers. register asm declarations do not compile with this SN64. Next step: restructure outer bubble loop so count gets $t2 (e.g. compute count-1 into two distinct live temps or move flag computation into a comparison expression).\n\nImproved 1218\u2192880\u2192240\u2192225\u2192210. Winning changes: Rec24 struct-array for D_800B8580 with `[order].p` scatter; hoisted base load; `(var_a2*3)*8` instead of m2c `var_v0=i*2` temp; named `limit = var_t2 - 1` before swap. Remaining: 22 regalloc rows (count $t1 vs target $t2, flag $t2 vs $t1, scatter $a rotation), 1 missing nop after `bne $v0,$a0`, 1 branch-offset byte. A failed last edit put var_t1 inside the do-block but the while condition uses it; restored saved_best rev f9286e1a229946e70111. Next: restructure outer bubble loop so count lands in $t2 (e.g. wrap the do-while in a block with a block-local flag declared before it, with correct scope).",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1795987583.352892,
+  "score_before": 1218,
+  "score_after": 210,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Score 150 (98.1%) at rev c10c851560d8a25daea3; 12 diff rows unchanged across 115+ historical attempts and this session. Only real opcode diff: target has `nop` in the second gather branch's delay slot (`bne $v0,$a0,.Lskip`), ours has the body's `sll $v1,$t2,1` there (dbr pass confirms it was moved into the slot). Four branch-offset rows follow from that single missing word. Remaining 7 rows are a pure $a0/$a1/$a2 rotation in the scatter loop (target k=$a2, step=$a1, acc=$a0; ours k=$a0, step=$a2, acc=$a1) plus `addu $a1,$t0,$sp` vs `$a1,$sp,$t0`. Tried this session with identical instruction output: operand order in temp_a1_2, removing the empty `;`, nested if instead of `&&`, declaration_order swap, sum_shape family, and type changes u32 acc/step/base, u16 count/k, u8 flag (u16 count=945, u16 k=360, others unchanged). search_flags: all 12 variants 150. Past repair example #4294968119 (same compiler, pure regalloc 375->0) suggests narrowing/widening a reused temp web may be the key.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795991356.75244,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 17; 2 differing rows (1 operand, 1 deleted; advisory).\nTarget: nop\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lh $v0, %lo(D_800B8586)($at)\n  = bne $v0, $a0, 0x64\n< T: nop | C: \n  = sll $v1, $t2, 1\n  = addu $v1, $v1, $sp\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 100 (98.7%) is stable across ~25 compiles. Sole remaining diff: the target leaves a `nop` in the delay slot of the second `&&` branch (`lh D_800B8586; bne v0,a0; nop; sll v1,t2,1`), while every C form tried makes SN64 GCC 2.7.2 -O1 fill that slot with `sll v1,t2,1`, shifting all later branch offsets by one word (2 diff rows, 1 missing nop + 1 operand). Tried and all unchanged at 100: explicit `(var_t2*2)+sp` casts, `Work` struct with `s16 values[8]; s16 keys[8];` and direct indexed stores, m2c `temp_v1` pointer form, `do{}while(0)` fence before the first store, `if(1)` and `switch(0)` wrappers, store-order swap, `s16 var_t2`, do-while on var_t2++, local repair families (store_address_lifetime / reused_counter_split_scope / condition_value_reuse). Compiler/flags: current sn-n64-272-0001 -O1 is best; KMC 2.7.2 -O1/-O1 -g give 340, SN 0001 -O2 gives 4255, all other SN variants 5800+. compiler_passes(dbr) shows dbr forms `(sequence[ bne insn73; sll insn78 ])` \u2014 the `sll` is a separate insn right after the branch in every variant. Next idea: find a source form that puts a CODE_LABEL or a non-delayable mem insn immediately after that bne in the dbr RTL (reorg.c forward scan breaks on CODE_LABEL/BARRIER).",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1795993989.6621,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Best 100 (98.7%, target 79 insns / ours 78). Only 2 rows: (1) target has `nop` in delay slot of `bne $v0,$a0,.L80053F48` (instruction 17) where ours has none; (2) consequently `bnez $v0,.L80053EF8` branch displacement is -0x16 in target vs -0x15 in ours (bytes 1440ffea vs 1440ffeb). All other 77 instructions match. The missing nop is a delay-slot-filling difference (reorg): our compiled dbr pass fills the slot with `sll $v1,$t2,1`. Flags/compilers/proof chains cannot change it; a source construct that creates a code label or scheduling fence at the start of the if body is likely needed. Candidate c5e4c902e75ee9a5c16b is restored best.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796031002.514737,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Score 100: only missing nop in bne delay slot (+ cascading branch offsets). Volatile sp, nested ifs, flag tests all unchanged. Gather i*24, bubble sort, scatter.\nvolatile sp; nested if; flags\nsame 100, missing nop unchanged",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796036565.317312,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nSession 2026-11-30: best still 100 (only missing `nop` in bne delay slot + cascading bnez offset). Confirmed with fresh trials: (1) compilers KMC 2.7.2 -O1 -g=340, SN 0001/as0004 -O1=100, SN 0001/as0004 -O1 -g/-g3=100, SN 0004/0006=2707, 970404=3236, GCC 2.8.1=1137; (2) SN 0001 flag variants -O2/-O3=4255, all -O1 variants (-g, -fno-peephole, -fno-schedule-insns2, -fno-strength-reduce, -fno-schedule-insns)=100; (3) source variants all produced byte-identical 100 code: nested if, goto/labels at body start, `continue` guards, `(s16*)sp + var_t2` indexing, empty do-while/switch/if(1)/for(;;) wrappers around the body, u16/s16 count. compiler_passes(dbr) confirms the body's `sll $v1,$t2,1` is a standalone insn right after the bne in every form; reorg.c's forward scan fills the slot from it. prove_chain with branch_slot_scope/guard_compare_first/nonvoid_no_return/paired_integer_lifetimes found no improving child. Next step: find a source form that leaves a CODE_LABEL or a non-delayable insn immediately after that bne in dbr RTL (reorg.c forward scan breaks on CODE_LABEL/BARRIER), or accept that this single nop may need a different SN64 reorg build.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796053044.7048562,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Reverified score 100. SN 0001 dbr explicitly fills the second bne delay slot from its fallthrough with sll v1,t2,1; target has a nop. This accounts for the entire byte difference including the backward branch displacement. Nested if, early continue, and volatile destination were identical; volatile condition load scored 500, typed slot local 110.\nNested if, continue guards, volatile load/store, typed slot staging, dbr dump.\nNo improvement; confirmed GCC dbr performs the speculative fill.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796410089.02822,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Reverified saved score 100 with SN GCC 2.7.2 0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. The second gather guard's dbr pass fills the target's empty delay slot with the following counter shift. Direct volatile source-table load tied 100. Staged sample, volatile scaled-index or pointer, and volatile counter scored 417\u20132447. Guard break, goto, inverted condition, and switch on difference all tied 100. Combined counter increment scored 375 and boolean switch 405. There is no recorded score 0 in attempt history. If revisited, inspect KMC's 340-score trial rows for whether it naturally preserves the empty slot. The requested project batch finished on other functions.",
+  "by": "manual-a1c7cff8bac640c3",
+  "created_at": 1796477369.686372,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "[Released without compiling it once; notes not checked by a compile.] The requested batch closed after the tenth exact match elsewhere. Detailed trials recorded in the function note.",
+  "by": "manual-a1c7cff8bac640c3",
+  "created_at": 1796477369.8752909,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "KMC -O1 -g also drops the same nop, and adds sign-load/address-register mismatches (340). Volatile empty aggregate read compiles identically, volatile pointer and typed union store worsen (565/340). SN -fno-delayed-branch globally produces 1765, so it does not isolate the gather guard.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796486617.708432,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Verified saved score 100 (missing nop in bne $v0,$a0,0x68 delay slot; reorg fills it with sll $v1,$t2,1). Ran prove_chain.py --families all --children 40 (400 judged variants): 0 improving children. Leaving at saved 100.",
+  "by": "manual-44faeca93a614807",
+  "created_at": 1796487484.632184,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Score 100: dbr explicitly puts insn 79 (sll v1,t2,1) in jump insn 73's non-annulled delay slot; target leaves nop. Switch, goto, continue, and typed two-array gather view all unchanged. Volatile tag load scores 505, value temporary 340. as0004 at matching O1, mips2, -g and -fno-thread-jumps all 100; SN 0004/0006 O1 2707.\nChecked dbr and tested alternate guard CFGs plus equivalent profiles.\ndbr confirms compiler, not assembler, inserts the shift. No gain from alternate guard forms or as0004.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796488260.9635048,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Verified score 100, only gather tag-mismatch slot (sll instead of nop). Typed key temporary 340; explicit byte-offset shift temporary 110; unsigned count increment ties. Earlier control-flow and compiler probes were unproductive.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796492599.609503,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Reverified saved 100. Actual local counts/indexes stay 0..8; limit ranges -1..7 and the sort comparison is guarded by limit>0. Joint s16/u16/s8/u8 gather and sort index/count changes with narrowed helper comparator and signed limit are faithful but score 2640\u20134350; no function parameter ABI modified. One retained-label C diagnostic: ordinary label or disposable GNU label address ties 100; static label initializer forces an RTL label before the store and stops speculative fallthrough sll, but reorg then fills the guard slot with the taken edge\u2019s slti and rotates local registers, score 375. This was never submitted. No inline machine code, profile, or candidate changed.",
+  "by": "manual-68f536a935a64518",
+  "created_at": 1796494277.9796832,
+  "score_before": 100,
+  "score_after": 100
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Verified score 100. The dbr dump shows GCC explicitly putting shift insn 79 into the tag mismatch branch sequence; this is not assembler reordering. Volatile key read/store, split guards, typed stack indexing, and 31 combinations fail to improve. as0004, mips2 and disabling either instruction scheduling pass separately each tie 100.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796496612.174695,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Only omitted nop after tag mismatch branch and consequent backedge displacement. Using an explicit pair pointer in gather scores 110; postincrement with a saved index scores 465. Historical dbr confirms scheduler fills the slot.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796501695.706025,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Verified 100: tag mismatch branch takes the following index shift as its delay slot; target leaves nop, changing gather backedge displacement. Explicit goto guards tie, preloading key scores 340, disabling delayed branches scores 1765, tested alternate SN releases at -O1 all exceed 2700.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796507900.815778,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Verified 100, just the bne slot nop and resulting backedge displacement. Splitting indexed stores scored 160, pointer with captured index 110, volatile tag load 500; nested condition, no thread jumps, and no schedule-insns2 all tie. Next step: try struct-backed short arrays with an inline append helper to affect scheduler's block metadata.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796512373.14496,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Still verified 100: missing nop after tag bne and shifted gather backedge. Typed gather arrays produced identical code; redundant bound worsened to 700. Applicable structured-backedge/guard/orientation local repairs are exhausted for this revision.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796515209.204923,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Reverified score 100: only missing nop after scriptSlotId bne, with shifted backedge displacement. GCC dbr confirms reorg moves the fallthrough sll into the slot. Explicit common-skip goto instead duplicates the taken-path slti into the slot (210); local key preload 340; alternate stack types add a base copy without restoring nop (250). Same -O1 on SN 0001-as0004 ties; other examined profiles worsen.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796525860.398654,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Remaining mismatch is the sole ID-compare slot: reorg fills it with the first gather index shift. Typed gather arrays, nested break/continue guards, and -g/-fno-schedule-insns2/-fno-thread-jumps all retain 100; -fno-delayed-branch reaches 1765. Prior broad repair search also stalled. Next step: try the typed aggregate for the entire stack object, with direct subscripts for both gather and sort, then compare dbr with the saved gather-only conversion.\nTyped aggregate in gather only; volatile gather fields and guard rewrites; specific reorg-adjacent flag diagnostics.\nBest remains 100: bne lacks its target nop.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796529116.9901261,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Gather aggregate/typed-array addressing and nested rather than && guards all reverify 100; speculative shift in ID-compare delay slot remains. An extra break guard worsens to 500.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796531041.460334,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Continue guards reverified score 100 with identical instruction output. DBR confirms sll is in the equality branch's sequence, not moved by assembler. Same -O1 flags with 0001-as0004 ties 100, KMC 340, later SN compilers 2707+; -fno-delayed-branch gives 1765.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796532362.690551,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Rechecked 100 (only nop missing after scriptSlotId bne). Empty do/switch or bounded if don't change code; switch on the equality scores 405. AS0004 also 100; 0004 and 970404 >2700.\nEmpty control-flow forms, switch dispatch, and three alternate compiler profiles.\n0001 and AS0004 both fill the one target nop with the following sll.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796534354.231103,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Only missing nop after ID guard. Reverified 100 with unsigned comparison, unsigned subtraction test, and const volatile load; -fno-schedule-insns2 also 100. SN 0006/281 are 2707/2877. Prior saved notes isolate DBR fallthrough speculation.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796535600.209633,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "DBR dump identifies insn 79 (v1=t2<<1) in insn 73's bne delay slot; exact target leaves it in fallthrough. Shared typed pointer scored 110, volatile value-load-first 645, equality operand reversal 105 vs 100. No untried applicable branch repair variants.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796539026.5962722,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Reverified 100. jump2 has bne followed by sll v1,t2,1 outside the branch; dbr explicitly packs the sll into the delay slot. -fno-delayed-branch is 1765; as0004 at the exact -O1 flags ties 100, other SN272 variants and KMC are worse. Guard inversion ties; staging the key load (340), making it volatile (645), and volatile ID (500) do not help.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796551960.729959,
+  "score_before": 340,
+  "score_after": 210,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Baseline 100: missing nop at second gather branch. Struct-based gather worsens (1835); staged typed scratch access 340, unsigned count 300. SN 970404 3236, current restricted -O2 ties 100. Next step: expand both short-circuit guards into explicit gotos to a label before the loop test (include label; initial probe failed because it omitted the label).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796553741.420956,
+  "score_before": 210,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Verified saved 100: eager dbr moves the scratch-index sll into the ID branch delay slot. Explicit two-skip goto fills from the opposite (taken) thread instead, score 210; nested if, one continue, and explicit break tie 100. Volatile dummy read produces extra instructions (510).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796554752.5919518,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "func_80053EE0",
+  "text": "Only the missing ID branch delay-slot nop persists (100). Exact two-goto form with loop-tail label scored 210. Pair-of-arrays scratch view and <=7 tie; volatile ID 500. dbr confirms sll moved speculatively from the fallthrough thread, not by the assembler. Nearby profiles at their default O2 were substantially worse.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796571664.644758,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
  }
 ]
