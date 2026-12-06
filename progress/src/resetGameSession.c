@@ -19,7 +19,7 @@ M2C_UNK func_8002FB70();                            /* extern */
 M2C_UNK resetSlotFadeState();                            /* extern */
 M2C_UNK func_80030D40();                            /* extern */
 M2C_UNK releaseCurrentGroupSlot();                            /* extern */
-M2C_UNK func_800316C4();                            /* extern */
+M2C_UNK initSegmentBuffers();                            /* extern */
 M2C_UNK func_80031970();                            /* extern */
 M2C_UNK func_80031DA8(M2C_UNK);                     /* extern */
 M2C_UNK func_80037FC4(s32);                         /* extern */
@@ -113,7 +113,7 @@ void resetGameSession(void) {
     releaseCurrentGroupSlot();
     loadSessionOverlay();
     func_800E61C0();
-    func_800316C4();
+    initSegmentBuffers();
     loadProjectionParams();
     func_80031970();
     func_80031DA8(1);

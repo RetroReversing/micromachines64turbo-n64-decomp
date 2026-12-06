@@ -5,8 +5,8 @@ s32 loadAssetPairToSlot(s16, s32);
 extern s32 slotAltIds;
 extern s32 slotAssetIdCopies;
 extern void *gameState;
-extern s32 D_800AD44C;
-extern s32 D_800AD450;
+extern s32 groupSlotTable;
+extern s32 groupTable;
 extern s32 slotAssetIds;
 
 /* Loads the asset pair for each active slot (2 slots, or gameState's count when state is 7) and records its id; if reload is set, the first four slots also fill the alt-id tables. */ void loadSlotAssetTable(u8 reload) {
@@ -21,7 +21,7 @@ extern s32 slotAssetIds;
     u8 *idBase;
 
     if (reload & 0xFF) {
-        loadAssetSegmentPair(D_800AD450, D_800AD44C);
+        loadAssetSegmentPair(groupTable, groupSlotTable);
     }
     slotCount = 2;
     if ((*(u8 *)((s8 *)gameState + 0x70)) == 7) {
@@ -39,7 +39,7 @@ extern s32 slotAssetIds;
             if (wantAlt && (slot < 4)) {
                 altIds = (u8 *)&slotAltIds;
                 idCopies = (u8 *)&slotAssetIdCopies;
-                *(s16 *)((u8 *)(byteOffset + (int) altIds)) = func_8002FC9C(D_800AD44C);
+                *(s16 *)((u8 *)(byteOffset + (int) altIds)) = func_8002FC9C(groupSlotTable);
                 *(s16 *)((u8 *)(byteOffset + (int) idCopies)) = *idEntry;
             }
             slot += 1;

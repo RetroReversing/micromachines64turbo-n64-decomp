@@ -25,7 +25,7 @@ extern M2C_UNK D_2049DC0;
 extern M2C_UNK D_20557B0;
 extern M2C_UNK slotAltIds;
 extern M2C_UNK slotAssetIdCopies;
-extern s32 D_800AD44C;
+extern s32 groupSlotTable;
 extern s8 gSoundTableMode;
 extern s32 D_8011EB60;
 extern s8 raceStartPhase;
@@ -88,9 +88,9 @@ block_10:
         gSoundTableMode = 5;
         func_80031DA8(1);
         D_8011EB60 = 0;
-        M2C_FIELD(&slotAltIds, s16 *, 0) = func_8002FC9C(D_800AD44C);
+        M2C_FIELD(&slotAltIds, s16 *, 0) = func_8002FC9C(groupSlotTable);
         M2C_FIELD(&slotAssetIdCopies, s16 *, 0) = 0x1B;
-        M2C_FIELD(&slotAltIds, s16 *, 2) = func_8002FC9C(D_800AD44C);
+        M2C_FIELD(&slotAltIds, s16 *, 2) = func_8002FC9C(groupSlotTable);
         M2C_FIELD(&slotAssetIdCopies, s16 *, 2) = 0xC;
         goto block_11;
     case 2:
