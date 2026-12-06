@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK racerTargetX;
 
-void resetRacerTargetPoint(void) {
+/* Sets the racer target point to the maximum 0x7FFF on both axes (no target). */ void resetRacerTargetPoint(void) {
     M2C_FIELD(&racerTargetX, s32 *, 0) = 0x7FFF;
     M2C_FIELD(&racerTargetX, s32 *, 4) = 0x7FFF;
 }
