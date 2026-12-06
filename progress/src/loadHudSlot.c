@@ -1,7 +1,7 @@
 typedef struct { s32 f0; s32 f4; u16 f8; u16 fA; } Rec12B;
 extern s32 sHudBufferBase;
 extern Rec12B *hudSlotTable;
-void func_80044330(u16 *, u16 *, u32);
+void copyHalfwordBuffer(u16 *, u16 *, u32);
 
 /* Copies a HUD slot's image from srcSlot into the HUD buffer as dstSlot, using dstOffset if nonzero, and returns the offset just past it. */ s32 loadHudSlot(s16 srcSlot, s16 dstSlot, s32 dstOffset) {
     s32 size;
@@ -18,6 +18,6 @@ void func_80044330(u16 *, u16 *, u32);
     }
     hudSlotTable[dstSlot].f8 = hudSlotTable[srcSlot].f8;
     hudSlotTable[dstSlot].fA = hudSlotTable[srcSlot].fA;
-    func_80044330((u16 *)srcPtr, (u16 *)(offset + sHudBufferBase), size);
+    copyHalfwordBuffer((u16 *)srcPtr, (u16 *)(offset + sHudBufferBase), size);
     return offset + size;
 }

@@ -12,6 +12,6 @@ extern Rec12 *hudSlotTable;
     } else {
         dstOffset = hudSlotTable[dstSlot].f4;
     }
-    func_80044330(srcHeader, (u16 *)((char *)gRecordTable + dstOffset), headerSize);
+    copyHalfwordBuffer(srcHeader, (u16 *)((char *)gRecordTable + dstOffset), headerSize);
     return dstOffset + headerSize;
 }
