@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 s32 func_80083EA0(s32);                             /* extern */
 
-void alSynAddPlayer(void *arg0, void *arg1) {
-    s32 temp_v0;
+/* Pushes a player onto the front of the synth's player list (head pointer at offset 0) with interrupts masked, and copies the synth's field at 0x20 into the player's field at 0x10. */ void alSynAddPlayer(void *synth, void *player) {
+    s32 savedIntState;
 
-    temp_v0 = func_80083EA0(1);
-    M2C_FIELD(arg1, s32 *, 0x10) = (s32) M2C_FIELD(arg0, s32 *, 0x20);
-    M2C_FIELD(arg1, M2C_UNK **, 0) = (void *) M2C_FIELD(arg0, M2C_UNK **, 0);
-    M2C_FIELD(arg0, M2C_UNK **, 0) = arg1;
-    func_80083EA0(temp_v0);
+    savedIntState = func_80083EA0(1);
+    M2C_FIELD(player, s32 *, 0x10) = (s32) M2C_FIELD(synth, s32 *, 0x20);
+    M2C_FIELD(player, M2C_UNK **, 0) = (void *) M2C_FIELD(synth, M2C_UNK **, 0);
+    M2C_FIELD(synth, M2C_UNK **, 0) = player;
+    func_80083EA0(savedIntState);
 }
