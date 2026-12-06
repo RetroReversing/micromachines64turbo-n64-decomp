@@ -15,9 +15,10 @@ typedef s32 M2C_UNK32;
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
 extern M2C_UNK controllerPakThreadStack;
-extern M2C_UNK D_800AF640;
+extern M2C_UNK controllerPakMsgQueue;
 
-void func_8003388C(void) {
-    osCreateMesgQueue(&D_800AF640, &controllerPakThreadStack, 1);
-    osSendMesg(&D_800AF640, 0, 0);
+/* Creates the controller pak message queue for the pak thread and posts one initial message to it. */
+void initControllerPakQueue(void) {
+    osCreateMesgQueue(&controllerPakMsgQueue, &controllerPakThreadStack, 1);
+    osSendMesg(&controllerPakMsgQueue, 0, 0);
 }

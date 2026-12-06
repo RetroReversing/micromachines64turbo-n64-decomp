@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern M2C_UNK D_800AF640;
+extern M2C_UNK controllerPakMsgQueue;
 
 void func_80033928(void) {
-    osSendMesg(&D_800AF640, 0, 0);
+    osSendMesg(&controllerPakMsgQueue, 0, 0);
 }
