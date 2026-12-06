@@ -1,7 +1,7 @@
 s32 getPadHeldButtons();
 s32 getPadPressedBits();
 s32 playMenuSfx();
-s32 func_800FEE54_code_800F784C();
+s32 playMenuAltSfx();
 extern void *raceHudBase;
 inline static s32 inline_fn()
 {
@@ -22,7 +22,7 @@ inline static s32 inline_fn()
   while (0);
   if (pressed & 0x9000)
   {
-    func_800FEE54_code_800F784C();
+    playMenuAltSfx();
     return 1;
   }
   if ((*((u8 *) (((char *) raceHudBase) + 0xFF2))) != 0)

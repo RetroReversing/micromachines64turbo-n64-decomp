@@ -35,7 +35,7 @@ s32 initRaceHudPanels();                            /* extern */
 s32 updateRaceObjectCounts();                            /* extern */
 s32 buildScreenTextureDisplayList();              /* extern */
 s32 setRaceStatusText(s32, s32);      /* extern */
-s32 func_800FEE54_code_800F784C();              /* extern */
+s32 playMenuAltSfx();              /* extern */
 s32 func_800FEE80_code_800F784C();              /* extern */
 extern s32 raceHudPage;
 extern u8 D_8009328D;
@@ -130,7 +130,7 @@ extern u16 transitionTimer;
     if (pressedButtons & 0x9000) {
         transitionRequested = 1;
         if (transitionActive & 0xFF) {
-            func_800FEE54_code_800F784C();
+            playMenuAltSfx();
         }
     }
     if (D_8009328D != 0) {

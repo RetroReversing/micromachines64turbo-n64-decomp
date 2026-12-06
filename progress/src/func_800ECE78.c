@@ -39,7 +39,7 @@ void updateRaceHudPage();
 void func_800ECE64();
 void setRaceStatusText();
 void playMenuSfx();
-void func_800FEE54_code_800F784C();
+void playMenuAltSfx();
 void func_800FEE80_code_800F784C();
 void func_800FEEAC_code_800F784C();
 void setMenuHudPos();
@@ -138,7 +138,7 @@ s32 func_800ECE78(void) {
                 temp_v0_4 = findPrevHudGroupWithCount((hudFoundGroup + 7) % 8);
                 lookupHudGroupEntry(temp_v0_4, (s32) *(hudFoundEntry + temp_v0_4));
                 M2C_FIELD(gameState, u8 *, 0x72) = (u8) unset_v0;
-                func_800FEE54_code_800F784C();
+                playMenuAltSfx();
                 computeHudGroupIndex();
                 startMenuAnim(raceHudBase + 0x88D, 3, 0xF, 0, 0U, 0x140U, 1U);
                 startMenuAnim(raceHudBase + 0x88C, 3, 0xF, 0, 0U, -0x140U, 1U);
@@ -167,7 +167,7 @@ s32 func_800ECE78(void) {
                     lookupHudGroupEntry(index, (prev + count) % count);
                 }
                 M2C_FIELD(gameState, u8 *, 0x72) = (u8) unset_v0;
-                func_800FEE54_code_800F784C();
+                playMenuAltSfx();
                 computeHudGroupIndex();
                 startMenuAnim(raceHudBase + 0x88D, 3, 0xF, 0, 0U, 0x140U, 1U);
                 startMenuAnim(raceHudBase + 0x88C, 3, 0xF, 0, 0U, -0x140U, 1U);
@@ -193,7 +193,7 @@ s32 func_800ECE78(void) {
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0x10U;
             }
             if (temp_s1_2 & 0x9000) {
-                func_800FEE54_code_800F784C();
+                playMenuAltSfx();
                 func_800FEEAC_code_800F784C();
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0x15U;
                 lookupHudGroupEntry((s32) hudFoundGroup, (s32) *(hudFoundEntry + hudFoundGroup));
@@ -231,7 +231,7 @@ s32 func_800ECE78(void) {
                     lookupHudGroupEntry(index, (next + count) % count);
                 }
                 M2C_FIELD(gameState, u8 *, 0x72) = (u8) unset_v0;
-                func_800FEE54_code_800F784C();
+                playMenuAltSfx();
                 computeHudGroupIndex();
                 startMenuAnim(raceHudBase + 0x88D, 3, 0xF, 0, 0U, 0x140U, 1U);
                 startMenuAnim(raceHudBase + 0x88C, 3, 0xF, 0, 0U, 0x140U, 1U);
@@ -256,7 +256,7 @@ s32 func_800ECE78(void) {
                 temp_v0_6 = findNextHudGroupWithCount((hudFoundGroup + 1) % 8);
                 lookupHudGroupEntry(temp_v0_6, (s32) *(hudFoundEntry + temp_v0_6));
                 M2C_FIELD(gameState, u8 *, 0x72) = (u8) unset_v0;
-                func_800FEE54_code_800F784C();
+                playMenuAltSfx();
                 computeHudGroupIndex();
                 startMenuAnim(raceHudBase + 0x88D, 3, 0xF, 0, 0U, 0x140U, 1U);
                 startMenuAnim(raceHudBase + 0x88C, 3, 0xF, 0, 0U, 0x140U, 1U);

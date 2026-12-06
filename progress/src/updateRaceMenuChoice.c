@@ -22,7 +22,7 @@ s32 getPadPressedBits();                                /* extern */
 s32 *getHudString(s32);                    /* extern */
 s32 updateRaceAwardState();                  /* extern */
 s32 updateRaceMenuInput();                  /* extern */
-s32 func_800FEE54_code_800F784C(void);        /* extern */
+s32 playMenuAltSfx(void);        /* extern */
 s32 setMenuHudPos(void *, s32, s16); /* extern */
 s32 drawMenuCursor(s32 *, void *, s32); /* extern */
 s32 drawPulsingHighlight(void *, u8, s32); /* extern */
@@ -67,13 +67,13 @@ extern void *raceHudBase;
         }
         if ((((*(u8 *)((s8 *)g + 0x977)) == 0) && (temp_s1 & 0x9000)) || (temp_v0 = (*(u8 *)((s8 *)raceHudBase + 0x977)), (((temp_v0 != 0) & (temp_v0 != 6)) != 0))) {
             if (((*(u8 *)((s8 *)raceHudBase + 0x977)) == 0) && (temp_s1 & 0x9000)) {
-                func_800FEE54_code_800F784C();
+                playMenuAltSfx();
             }
             return (updateRaceAwardState() & 0xFF) == 0;
         }
     }
     if (temp_s1 & 0x9000) {
-        func_800FEE54_code_800F784C();
+        playMenuAltSfx();
         return 1;
     }
     return 0;

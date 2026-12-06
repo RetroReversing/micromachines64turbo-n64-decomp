@@ -8,7 +8,7 @@ s32 buildRotationMatrix();
 s32 func_8004AD28();
 s32 transformVec3ByObjectMatrix();
 s32 func_800EBB40();
-s32 func_800FEE54_code_800F784C();
+s32 playMenuAltSfx();
 extern char slotAltIds[];
 extern void *gameState;
 extern s16 D_80108124;
@@ -103,7 +103,7 @@ block_21:
     }
     (*(u16 *)((s8 *)kart + 0x4C)) = newSteer;
     if ((buttons & 0x1000) && ((*(u8 *)((s8 *)kart + 0x1C)) == 0) && ((*(u16 *)((s8 *)raceHudBase + 0x898)) == 8)) {
-        func_800FEE54_code_800F784C();
+        playMenuAltSfx();
         if ((*(u8 *)((s8 *)gameState + 0x70)) == 9) {
             func_800EBB40();
         } else {

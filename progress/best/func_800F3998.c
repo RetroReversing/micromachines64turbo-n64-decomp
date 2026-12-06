@@ -52,7 +52,7 @@ s32 func_800F211C();
 s32 initializeRaceHudPlayers();
 s32 func_800F30A8();
 s32 buildScreenTextureDisplayList();
-s32 func_800FEE54_code_800F784C();
+s32 playMenuAltSfx();
 s32 func_800FEE80_code_800F784C();
 s32 func_800FEEAC_code_800F784C();
 s32 setHudSlotEntry();
@@ -481,7 +481,7 @@ switch_1_18:
                     }
                     startMenuAnim(raceHudBase + 0x88C, 3, 0xF, 0, 0, 0x140, 1);
                     startMenuAnim(raceHudBase + 0x38A, 3, 0xF, 0, 0, -0x140, 1);
-                    func_800FEE54_code_800F784C();
+                    playMenuAltSfx();
                     func_800FEEAC_code_800F784C();
                 }
                 goto block_145;
