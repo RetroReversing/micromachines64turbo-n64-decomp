@@ -6720,7 +6720,7 @@ extern u32		osGetCount(void);
 
 extern s32 	osRomType;	 
 extern void 	*osRomBase;	 
-extern s32 	osTvType;	 
+extern s32 	D_80000300;	 
 extern s32 	osResetType;	 
 extern s32 	osCicId;
 extern s32 	osVersion;

@@ -70,7 +70,7 @@
 typedef struct { s32 unk0; s32 unk4; } R8;
 typedef struct { s16 unk0; s16 pad2; s32 pad4; R8 *unk8; s32 unkC; } V;
 extern s32 D_80000300;
-extern u8 D_800990C0[];
+extern u8 __osViContext[];
 extern s16 D_800990C2;
 extern s32 D_800990C4;
 extern s16 D_800990F2;
@@ -85,9 +85,9 @@ extern s32 __osViSwapContext(void);
 extern void bzero(void *, s32);
 
 /* Zeroes the VI context buffer, picks the per-TV-type context table, and resets the VI controller. */ void __osViInit(void) {
-    bzero(D_800990C0, 0x60);
-    __osViCurr = D_800990C0;
-    __osViNext = (V *)(D_800990C0 + 0x30);
+    bzero(__osViContext, 0x60);
+    __osViCurr = __osViContext;
+    __osViNext = (V *)(__osViContext + 0x30);
     D_800990F2 = 1;
     D_800990C2 = 1;
     D_800990F4 = 0x80000000;

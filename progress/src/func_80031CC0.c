@@ -3,7 +3,7 @@ s32 dmaRomToRam();
 s32 func_80030D68();
 s32 func_80031DA8();
 s32 func_80088164();
-s32 func_8008850C();
+s32 relocateVoiceRecord();
 s32 func_800886D4();
 extern char D_801D1790[];
 extern char D_801D20D0[];
@@ -23,7 +23,7 @@ void func_80031CC0(void) {
     }
     dmaRomToRam(D_B03E8150, D_801D20D0, D_B03E8320 - (s32) &D_B03E8150);
     func_80088164(D_801D1790, D_B03D1330);
-    func_8008850C(D_801D20D0);
+    relocateVoiceRecord(D_801D20D0);
     func_800886D4(D_801D20D0, D_801D1790);
     func_80030D68();
     func_80031DA8(0);
