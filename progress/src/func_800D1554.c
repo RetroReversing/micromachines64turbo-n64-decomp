@@ -17,7 +17,7 @@ s32 func_80066C7C(s32);                     /* extern */
 s32 func_80066C94(s32);                     /* extern */
 s32 func_80066CB0(s32, s32);                /* extern */
 s32 func_800CEA20(void *);                      /* extern */
-extern s32 D_800B8560;
+extern s32 sequenceState;
 extern s32 D_800FFC70;
 
 void func_800D1554(void *arg0) {
@@ -34,7 +34,7 @@ void func_800D1554(void *arg0) {
     temp_v0 = (*(u16 *)((s8 *)arg0 + 0x14));
     var_s1 = (s16) temp_v0;
     } while (0);
-    if ((D_800B8560 >= 2) || (D_800FFC70 != 4)) {
+    if ((sequenceState >= 2) || (D_800FFC70 != 4)) {
         if (var_s1 < 0x78) {
             (*(u16 *)((s8 *)arg0 + 0x14)) = 0x78U;
             var_s1 = 0x78;

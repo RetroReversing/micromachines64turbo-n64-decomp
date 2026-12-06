@@ -3,7 +3,7 @@ typedef struct { s32 w[4]; } Vec4;
 extern Vec4 D_8002674C;
 extern s32 D_800AD1A8;
 extern s32 D_800AD208;
-extern s32 D_800B8560;
+extern s32 sequenceState;
 extern char raceObjects[];
 extern char D_8020827C[];
 extern char D_80208280[];
@@ -46,7 +46,7 @@ s32 __repair_phase_sel;
     }
     if (D_800AD1A8 == -1) {
         flag = 0;
-        if (D_800B8560 != 2) {
+        if (sequenceState != 2) {
             i = 0;
             if (D_800AD208 > 0) {
                 do {

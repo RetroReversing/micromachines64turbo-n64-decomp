@@ -4,12 +4,12 @@ extern u8 D_80093268;
 extern char D_80095ED0[];
 extern char D_800964E8[];
 extern s32 D_800B8570;
-extern char D_800B8580[];
-extern char D_800B8584[];
-extern char D_800B8586[];
-extern char D_800B8588[];
-extern char D_800B858A[];
-extern char D_800B858C[];
+extern char scriptSlotTimers[];
+extern char scriptSlotActive[];
+extern char scriptSlotId[];
+extern char scriptSlotParamX[];
+extern char scriptSlotParamY[];
+extern char scriptSlotParamZ[];
 extern char D_800B8594[];
 extern char data_802081A8[];
 extern char raceObjects[];
@@ -81,9 +81,9 @@ void runObjectScript(s16 objIndex, s32 scriptId)
 
       case 3:
         var_v0 = key * 0x18;
-        *((s16 *) (D_800B8588 + var_v0)) = (u16) (*((s16 *) (inline_fn(temp_s1) + 2)));
-        *((s16 *) (D_800B858A + var_v0)) = (u16) (*((s16 *) (inline_fn(temp_s1) + 4)));
-        *((s16 *) (D_800B858C + var_v0)) = (u16) (*((s16 *) (inline_fn(temp_s1) + 6)));
+        *((s16 *) (scriptSlotParamX + var_v0)) = (u16) (*((s16 *) (inline_fn(temp_s1) + 2)));
+        *((s16 *) (scriptSlotParamY + var_v0)) = (u16) (*((s16 *) (inline_fn(temp_s1) + 4)));
+        *((s16 *) (scriptSlotParamZ + var_v0)) = (u16) (*((s16 *) (inline_fn(temp_s1) + 6)));
         break;
 
       case 5:
@@ -113,10 +113,10 @@ void runObjectScript(s16 objIndex, s32 scriptId)
       case 6:
         temp_s0 = (key * 0x270) + raceObjects;
         temp2 = key * 0x18;
-        *((s16 *) (D_800B8588 + temp2)) = (s16) (((temp_s1[1] - *(s32 *)(inline_fn(temp_s0) + 0xD4)) << 8) / temp_s1[4]);
-        *((s16 *) (D_800B858A + temp2)) = (s16) (((temp_s1[2] - *(s32 *)(inline_fn(temp_s0) + 0xD8)) << 8) / temp_s1[4]);
+        *((s16 *) (scriptSlotParamX + temp2)) = (s16) (((temp_s1[1] - *(s32 *)(inline_fn(temp_s0) + 0xD4)) << 8) / temp_s1[4]);
+        *((s16 *) (scriptSlotParamY + temp2)) = (s16) (((temp_s1[2] - *(s32 *)(inline_fn(temp_s0) + 0xD8)) << 8) / temp_s1[4]);
         temp_a0 = temp_s1[4];
-        *((s16 *) (D_800B858C + temp2)) = (((temp_s1[3] - *(s32 *)(inline_fn(temp_s0) + 0xDC)) << 8) / temp_a0) - (temp_a0 * 0x64);
+        *((s16 *) (scriptSlotParamZ + temp2)) = (((temp_s1[3] - *(s32 *)(inline_fn(temp_s0) + 0xDC)) << 8) / temp_a0) - (temp_a0 * 0x64);
         break;
 
     case 1:
@@ -154,11 +154,11 @@ void runObjectScript(s16 objIndex, s32 scriptId)
 scan_repeat:
   {
     temp_v1_2 = ((var_s4 * 2) + var_s4) * 8;
-    if (((*(D_800B8584 + temp_v1_2)) != 0) && ((*((s16 *) (D_800B8586 + temp_v1_2))) == source_id))
+    if (((*(scriptSlotActive + temp_v1_2)) != 0) && ((*((s16 *) (scriptSlotId + temp_v1_2))) == source_id))
     {
-      if ((var_s2 - video_base) < (*((s32 *) (D_800B8580 + temp_v1_2))))
+      if ((var_s2 - video_base) < (*((s32 *) (scriptSlotTimers + temp_v1_2))))
       {
-        s32 slot_value = (*((s32 *) (D_800B8580 + temp_v1_2)));
+        s32 slot_value = (*((s32 *) (scriptSlotTimers + temp_v1_2)));
         var_s2 = slot_value + video_base;
       }
     }
@@ -166,7 +166,7 @@ scan_repeat:
   }
   }
 
-  *((s32 *) (D_800B8580 + (((s16) ((u16) sp2E)) * 0x18))) = var_s2;
+  *((s32 *) (scriptSlotTimers + (((s16) ((u16) sp2E)) * 0x18))) = var_s2;
   if (((((u32) ((sp36 - 0xB) & 0xFFFF)) < 2U) & (((s16) ((u16) sp2E)) == 0)) && (D_80093268 == 0))
   {
     func_80053EE0((s16) sp36);

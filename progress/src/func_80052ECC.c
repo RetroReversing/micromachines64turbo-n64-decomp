@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 D_80093264;
-extern s32 D_800B8560;
-extern char D_800B8585[];
-extern s32 D_800B8648;
+extern s32 sequenceState;
+extern char scriptSlotFlag[];
+extern s32 settleTarget;
 
 void func_80052ECC(void *arg0) {
-    if ((D_800B8560 == 1) || (D_80093264 != 1)) {
-        *(D_800B8585 + (M2C_FIELD(arg0, s16 *, 0x216) * 0x18)) = 1;
-        D_800B8648 += 1;
+    if ((sequenceState == 1) || (D_80093264 != 1)) {
+        *(scriptSlotFlag + (M2C_FIELD(arg0, s16 *, 0x216) * 0x18)) = 1;
+        settleTarget += 1;
     }
 }

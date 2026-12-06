@@ -1,13 +1,13 @@
 extern s32 D_80093264;
 extern s32 D_80093270;
 extern s32 D_80093278;
-extern s32 D_800B8560;
-extern s32 D_800B8564;
+extern s32 sequenceState;
+extern s32 sequenceCursor;
 extern s32 D_800B8570;
-extern s32 D_800B8578;
+extern s32 activeScriptCount;
 typedef struct { u8 f0; u8 pad[7]; } Slot_800B8584;
-extern Slot_800B8584 D_800B8584[];
-extern s32 D_800B8648;
+extern Slot_800B8584 scriptSlotActive[];
+extern s32 settleTarget;
 
 void func_80052620(void) {
     s32 var_a0;
@@ -16,14 +16,14 @@ void func_80052620(void) {
 
     var_v1 = 0;
     do {
-        D_800B8584[(var_v1 * 2) + var_v1].f0 = 0;
+        scriptSlotActive[(var_v1 * 2) + var_v1].f0 = 0;
         var_v1 += 1;
         
     } while (var_v1 < 8);
-    D_800B8578 = 0;
-    D_800B8648 = 0;
-    D_800B8560 = 0;
-    D_800B8564 = -1;
+    activeScriptCount = 0;
+    settleTarget = 0;
+    sequenceState = 0;
+    sequenceCursor = -1;
     var_a0 = 0xC;
     if (D_80093278 == 0x18) {
         goto half;

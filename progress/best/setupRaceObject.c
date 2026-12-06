@@ -12,7 +12,7 @@ extern u8 D_80093268;
 extern s32 D_80094190;
 extern s8 D_8010066B;
 extern s32 D_80125280;
-unsigned long func_80052F2C(void *arg0, u32 arg1)
+unsigned long setupRaceObject(void *arg0, u32 arg1)
 {
   s32 temp_v0;
   s32 temp_a2_1;

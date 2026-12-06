@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 func_800CEA20();
 extern s32 D_80093264;
 extern s32 raceObjectCount;
-extern u8 D_800B8584[];
+extern u8 scriptSlotActive[];
 extern char D_800B8590[];
 
 void func_800D3AC0(void *arg0) {
@@ -29,7 +29,7 @@ void func_800D3AC0(void *arg0) {
 
     if (M2C_FIELD(arg0, s16 *, 0x1C) == 0) {
         var_s0 = M2C_FIELD(arg0, s16 *, 0x1E);
-        while (*(D_800B8584 + var_s0 * 0x18) == 0) {
+        while (*(scriptSlotActive + var_s0 * 0x18) == 0) {
             var_s0 += 1;
             if (var_s0 == raceObjectCount) {
                 goto exhausted;

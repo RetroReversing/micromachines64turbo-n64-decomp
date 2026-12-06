@@ -1,7 +1,7 @@
 s32 func_8003EDC4();
 extern s32 D_800AD208;
-extern s32 D_800B8560;
-extern u8 D_800B8584[];
+extern s32 sequenceState;
+extern u8 scriptSlotActive[];
 extern char raceObjects[];
 inline static int inline_fn(int arg0)
 {
@@ -84,10 +84,10 @@ s32 func_800CFA70(s16 *arg0, s16 *arg1, s32 arg2)
           s1 = (*((s16 *) (p + 0x13E))) - 0x3E8;
         }
         else
-          if (D_800B8560 == 1)
+          if (sequenceState == 1)
         {
           s32 k = (*((s16 *) (p + 0x216))) * 0x18;
-          if (inline_fn(*(D_800B8584 + k)))
+          if (inline_fn(*(scriptSlotActive + k)))
           {
             s1 = (*((s16 *) (p + 0x13E))) + 0x3E8;
           }

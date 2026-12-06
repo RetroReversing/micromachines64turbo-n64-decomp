@@ -1,7 +1,7 @@
 extern s32 D_800AD208;
-extern s32 D_800B8560;
+extern s32 sequenceState;
 typedef struct { u8 f0; u8 pad[23]; } Slot_800B8584;
-extern Slot_800B8584 D_800B8584[];
+extern Slot_800B8584 scriptSlotActive[];
 extern char raceObjects[];
 
 void *func_8003C528(void)
@@ -23,7 +23,7 @@ void *func_8003C528(void)
             continue;
         }
         if ((*(s32 *)(p + 0x9C) & 0xFFFF0000) ||
-            (D_800B8560 == 1 && D_800B8584[*(s16 *)(p + 0x216)].f0 != 0)) {
+            (sequenceState == 1 && scriptSlotActive[*(s16 *)(p + 0x216)].f0 != 0)) {
             v = *(s16 *)(p + 0x13E) - 0x3E8;
         } else {
             v = *(s16 *)(p + 0x13E);

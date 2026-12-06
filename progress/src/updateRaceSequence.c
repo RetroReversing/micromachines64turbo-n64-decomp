@@ -1,0 +1,105 @@
+void setupRaceObject(void *, s32);
+void startSequence(s32);
+void runSequenceStep(void);
+void runObjectScript(s32,s32);
+void func_8005401C(void);
+void func_800CFDEC(void);
+void func_800D1730(void);
+extern s32 D_80093264, raceObjectCount, D_80093278, D_800AD1A8;
+extern s32 sequenceState, sequenceCursor, sequenceTick, raceStage, activeScriptCount, settleTarget, settleTimer;
+extern s32 scriptSlotTimers[];
+extern u8 scriptSlotActive[], scriptSlotFlag[];
+extern s16 scriptSlotId[];
+extern u16 scriptSlotParamX[], scriptSlotParamY[], scriptSlotParamZ[];
+extern u8 raceObjects[];
+extern u16 D_802081E4[], D_802081E6[], D_802081E8[];
+#define SLOT(sym, off) (*(__typeof__(*(sym)) *)((u8 *)(sym) + (off)))
+
+/* Advances the race sequence each frame. While a sequence is active, it waits for the
+ * objects to settle, runs the sequence steps, and spawns or times each script slot;
+ * otherwise it runs every active script slot and then the sequence step. */
+void updateRaceSequence(void) {
+    s32 i, slotOff, slotOff2, objOff, settledCount;
+    u8 *objects;
+    s32 *timers;
+    s32 mode = D_80093264;
+    if (mode == 1) {
+        switch (sequenceState) {
+        case 1:
+            settledCount = 0;
+            for (i = 0; i < raceObjectCount; i++) {
+                objects = raceObjects;
+                settledCount += (*(u16 *)(objects + i * 0x270 + 0x12E) == 0);
+            }
+            if (settleTarget == settledCount) {
+                if (settleTarget == 1) {
+                    func_800CFDEC();
+                    sequenceState = 0;
+                    settleTarget = 0;
+                    break;
+                }
+            } else {
+                if (++settleTimer == 60) {
+                    func_800D1730();
+                }
+                if (settleTimer != 120) break;
+                if (raceStage != 4 || D_80093278 == 5) {
+                    func_8005401C();
+                    break;
+                }
+            }
+            sequenceState = 2;
+            sequenceTick = 0;
+            startSequence(raceStage);
+            break;
+        case 2:
+            goto update;
+        case 3:
+            for (i = 0; i < raceObjectCount; i++) {
+                slotOff = i * 24;
+                if (SLOT(scriptSlotTimers, slotOff) != sequenceTick) continue;
+                if (!scriptSlotActive[slotOff]) continue;
+                setupRaceObject(raceObjects + 0x270 * i, SLOT(scriptSlotId, slotOff));
+                scriptSlotActive[slotOff] = 0;
+                if (--activeScriptCount == 0) {
+                    sequenceState = 0;
+                    settleTarget = 0;
+                }
+            }
+            sequenceTick++;
+            break;
+        }
+    } else {
+        for (i = 0; i < raceObjectCount; i++) {
+            timers = scriptSlotTimers;
+            slotOff = i * 24;
+            if (!scriptSlotActive[slotOff]) continue;
+            if (SLOT(scriptSlotTimers, slotOff) == 0) {
+                if (!scriptSlotFlag[slotOff]) continue;
+                runObjectScript((s16)i, SLOT(scriptSlotId, slotOff));
+                if (i == D_800AD1A8) {
+                    startSequence(SLOT(scriptSlotId, slotOff));
+                }
+            } else {
+                slotOff2 = i * 24;
+                if (scriptSlotActive[slotOff2]) {
+                    s32 *timerPtr = (s32 *)(slotOff2 + (u32)timers);
+                    s32 timerLeft = SLOT(scriptSlotTimers, slotOff2) - 1;
+                    *timerPtr = timerLeft;
+                    if (timerLeft == 0) {
+                        objOff = i * 0x270;
+                        setupRaceObject(raceObjects + objOff, SLOT(scriptSlotId, slotOff2));
+                        scriptSlotActive[slotOff2] = 0;
+                        SLOT(D_802081E4, objOff) = SLOT(scriptSlotParamX, slotOff2);
+                        SLOT(D_802081E6, objOff) = SLOT(scriptSlotParamY, slotOff2);
+                        SLOT(D_802081E8, objOff) = SLOT(scriptSlotParamZ, slotOff2);
+                    }
+                }
+            }
+        }
+        if (sequenceCursor >= 0) {
+update:
+            runSequenceStep();
+        }
+    }
+}

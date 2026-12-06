@@ -10,14 +10,14 @@ extern void func_8006EFE8(void *);
 extern void func_800D3D00(void *);
 extern s32 D_80093264;
 extern s32 D_800AD1A8;
-extern s32 D_800B8560;
-extern s32 D_800B8568;
+extern s32 sequenceState;
+extern s32 sequenceTick;
 extern s32 D_800B8570;
-extern u32 D_800B8574;
-extern s32 D_800B8578;
+extern u32 raceStage;
+extern s32 activeScriptCount;
 extern s32 D_800B8644;
-extern s32 D_800B8648;
-extern s32 D_800B864C;
+extern s32 settleTarget;
+extern s32 settleTimer;
 extern s8 D_80100669;
 
 typedef struct {
@@ -28,7 +28,7 @@ typedef struct {
     char pad8[0xC];
     s32 m14;
 } IndexedRow;
-extern IndexedRow D_800B8580[];
+extern IndexedRow scriptSlotTimers[];
 
 void handleVehicleCollision(void *vehicle, u32 collisionType) {
     s32 playerIndex;
@@ -39,23 +39,23 @@ void handleVehicleCollision(void *vehicle, u32 collisionType) {
     func_80071AD8();
     normalizedType = collisionType;
     if (D_80093264 == 1) {
-        if ((D_800B8560 >= 2) || ((D_800B8560 == D_80093264) && (normalizedType != D_800B8574))) {
+        if ((sequenceState >= 2) || ((sequenceState == D_80093264) && (normalizedType != raceStage))) {
             func_80054824(vehicle, 1);
             return;
         }
-        collisionCount = D_800B8578 + 1;
-        D_800B8578 = collisionCount;
+        collisionCount = activeScriptCount + 1;
+        activeScriptCount = collisionCount;
         if (collisionCount == 1) {
-            D_800B864C = 0;
-            D_800B8574 = normalizedType;
-            D_800B8568 = 0;
-            D_800B8560 = collisionCount;
+            settleTimer = 0;
+            raceStage = normalizedType;
+            sequenceTick = 0;
+            sequenceState = collisionCount;
         }
-        D_800B8580[playerIndex].m4 = 1;
-        D_800B8580[playerIndex].m0 = D_800B8568;
-        D_800B8580[playerIndex].m6 = (s16) normalizedType;
-        D_800B8580[playerIndex].m14 = D_800B8644;
-        D_800B8568 += D_800B8570;
+        scriptSlotTimers[playerIndex].m4 = 1;
+        scriptSlotTimers[playerIndex].m0 = sequenceTick;
+        scriptSlotTimers[playerIndex].m6 = (s16) normalizedType;
+        scriptSlotTimers[playerIndex].m14 = D_800B8644;
+        sequenceTick += D_800B8570;
     } else {
         if ((u32)(normalizedType - 9) < 2U) {
             normalizedType += 2;
@@ -64,10 +64,10 @@ void handleVehicleCollision(void *vehicle, u32 collisionType) {
             normalizedType = 0xF;
         }
         playerIndex = *(s16 *)((s8 *)vehicle + 0x216);
-        D_800B8580[playerIndex].m4 = 1;
-        D_800B8580[playerIndex].m6 = (s16) normalizedType;
-        D_800B8580[playerIndex].m14 = D_800B8644;
-        D_800B8580[playerIndex].m0 = 0;
+        scriptSlotTimers[playerIndex].m4 = 1;
+        scriptSlotTimers[playerIndex].m6 = (s16) normalizedType;
+        scriptSlotTimers[playerIndex].m14 = D_800B8644;
+        scriptSlotTimers[playerIndex].m0 = 0;
     }
     if (normalizedType < 0x10U) {
         switch (normalizedType) {
@@ -81,8 +81,8 @@ void handleVehicleCollision(void *vehicle, u32 collisionType) {
             *(s32 *)((s8 *)vehicle + 0x84) = 0;
             func_800D3D00(vehicle);
             func_8002FCDC(0x32, 0, 0x80, (s8 *)vehicle + 0xD4);
-            D_800B8648 += 1;
-            D_800B8580[playerIndex].m5 = 1;
+            settleTarget += 1;
+            scriptSlotTimers[playerIndex].m5 = 1;
             break;
         case 4:
             *(s8 *)((s8 *)vehicle + 0x12C) = 1;
@@ -90,22 +90,22 @@ void handleVehicleCollision(void *vehicle, u32 collisionType) {
             *(s32 *)((s8 *)vehicle + 0x84) = 0;
             func_800D3D00(vehicle);
             func_8002FCDC(0x35, 0, 0x80, (s8 *)vehicle + 0xD4);
-            D_800B8648 += 1;
-            D_800B8580[playerIndex].m5 = 1;
+            settleTarget += 1;
+            scriptSlotTimers[playerIndex].m5 = 1;
             break;
         case 5:
         case 15:
             *(s8 *)((s8 *)vehicle + 0x12C) = 1;
             *(s8 *)((s8 *)vehicle + 0x98) = 1;
             *(s32 *)((s8 *)vehicle + 0x84) = 0;
-            D_800B8580[playerIndex].m5 = 0;
+            scriptSlotTimers[playerIndex].m5 = 0;
             func_80055340(vehicle);
             break;
         case 6:
             *(s8 *)((s8 *)vehicle + 0x12C) = 1;
             *(s8 *)((s8 *)vehicle + 0x98) = 1;
             *(s32 *)((s8 *)vehicle + 0x84) = 0;
-            D_800B8580[playerIndex].m5 = 0;
+            scriptSlotTimers[playerIndex].m5 = 0;
             func_8006EFE8(vehicle);
             *(s8 *)((s8 *)vehicle + 0x254) = 0;
             func_8005502C(vehicle);
@@ -114,7 +114,7 @@ void handleVehicleCollision(void *vehicle, u32 collisionType) {
             *(s8 *)((s8 *)vehicle + 0x12C) = 1;
             *(s8 *)((s8 *)vehicle + 0x98) = 1;
             *(s32 *)((s8 *)vehicle + 0x84) = 0;
-            D_800B8580[playerIndex].m5 = 0;
+            scriptSlotTimers[playerIndex].m5 = 0;
             func_80055578(vehicle);
             break;
         case 7:
@@ -125,16 +125,16 @@ void handleVehicleCollision(void *vehicle, u32 collisionType) {
             *(s8 *)((s8 *)vehicle + 0x12C) = 1;
             *(s8 *)((s8 *)vehicle + 0x98) = 0;
             *(s32 *)((s8 *)vehicle + 0x84) = 0;
-            D_800B8648 += 1;
-            D_800B8580[playerIndex].m5 = 1;
+            settleTarget += 1;
+            scriptSlotTimers[playerIndex].m5 = 1;
             break;
         case 13:
             *(s8 *)((s8 *)vehicle + 0x12C) = 1;
             *(s8 *)((s8 *)vehicle + 0x98) = 0;
             *(s32 *)((s8 *)vehicle + 0x84) = 0;
             func_800D3D00(vehicle);
-            D_800B8648 += 1;
-            D_800B8580[playerIndex].m5 = 1;
+            settleTarget += 1;
+            scriptSlotTimers[playerIndex].m5 = 1;
             break;
         }
     }

@@ -16,16 +16,16 @@ extern s32 D_80093264[];
 extern u8 D_80093268;
 extern s32 D_80093278;
 extern s32 D_80095ED0;
-extern s32 D_800B8560;
-extern s32 D_800B8564;
+extern s32 sequenceState;
+extern s32 sequenceCursor;
 extern s32 D_800B856C;
-extern s32 D_800B8578;
+extern s32 activeScriptCount;
 typedef struct 
 {
   u8 f0;
   u8 pad[7];
 } Slot_800B8584;
-extern Slot_800B8584 D_800B8584[];
+extern Slot_800B8584 scriptSlotActive[];
 extern s32 D_800B8594;
 extern u8 D_800B8640;
 extern s8 D_80100669;
@@ -33,7 +33,7 @@ extern s32 D_80125280;
 extern s32 D_80125298;
 extern u8 D_801252E6;
 extern s32 raceObjects;
-void func_80053270(void)
+void runSequenceStep(void)
 {
   u16 sp18[3];
   s32 sp20[3];
@@ -62,9 +62,9 @@ void func_80053270(void)
   }
   if (D_801252E6 == 0)
   {
-    temp_v1 = D_800B8564;
+    temp_v1 = sequenceCursor;
     temp_v1_old = temp_v1;
-    D_800B8564 = temp_v1 + 1;
+    sequenceCursor = temp_v1 + 1;
     temp_s3 = (temp_v1_old * 0xA) + ((u8 *) (&D_80095ED0));
     temp_v1_2 = *((s16 *) (((char *) temp_s3) + 0));
     switch (temp_v1_2)
@@ -92,14 +92,14 @@ void func_80053270(void)
         var_s2 = 0;
         for (; var_s2 < 8; var_s2++)
       {
-        if ((D_800B8584[(var_s2 * 2) + var_s2].f0 != 0) && (D_80093264[0] == 1))
+        if ((scriptSlotActive[(var_s2 * 2) + var_s2].f0 != 0) && (D_80093264[0] == 1))
         {
           var_s4_2 = (u32) ((var_s2 * 0x270) + ((u8 *) (&raceObjects)));
           *((u16 *) (((char *) ((void *) var_s4_2)) + 0xCE)) = (u16) (*((s16 *) (((char *) temp_s3) + 8)));
           *((s32 *) (((char *) ((void *) var_s4_2)) + 0)) = (s32) ((*((s16 *) (((char *) temp_s3) + 2))) << 8);
           *((s32 *) (((char *) ((void *) var_s4_2)) + 4)) = (s32) ((*((s16 *) (((char *) temp_s3) + 4))) << 8);
           *((s32 *) (((char *) ((void *) var_s4_2)) + 8)) = (s32) ((*((s16 *) (((char *) temp_s3) + 6))) << 8);
-          if (D_800B8578 >= 5)
+          if (activeScriptCount >= 5)
           {
             var_s1 = 0xC00;
             if (D_80093278 != 0x22)
@@ -136,7 +136,7 @@ void func_80053270(void)
         guard3 = D_80093264[0];
         for (; var_s2 < 8; var_s2++)
       {
-        if (!D_800B8584[(var_s2 * 2) + var_s2].f0)
+        if (!scriptSlotActive[(var_s2 * 2) + var_s2].f0)
         {
           continue;
         }
@@ -149,8 +149,8 @@ void func_80053270(void)
         }
       }
 
-        D_800B8560 = 3;
-        D_800B8564 = -1;
+        sequenceState = 3;
+        sequenceCursor = -1;
         return;
       }
 
@@ -165,7 +165,7 @@ void func_80053270(void)
         for (; var_s2_3 < 8; var_s2_3++)
         {
           temp_a1 = ((var_s2_3 * 2) + var_s2_3) * 8;
-          if (D_800B8584[(var_s2_3 * 2) + var_s2_3].f0 != 0)
+          if (scriptSlotActive[(var_s2_3 * 2) + var_s2_3].f0 != 0)
           {
             temp_s0_4 = (var_s2_3 * 0x270) + ((u8 *) (&raceObjects));
             sp18[0] = (u16) (*((s16 *) (((char *) temp_s3) + 2)));
@@ -178,7 +178,7 @@ void func_80053270(void)
               *((s32 *) (((char *) temp_s0_4) + 4)) = (s32) (sp20[1] << 8);
               *((s32 *) (((char *) temp_s0_4) + 8)) = (s32) (sp20[2] << 8);
               *((s16 *) (((char *) temp_s0_4) + 0xCE)) = 0xC00;
-              if (D_800B8578 >= 5)
+              if (activeScriptCount >= 5)
               {
                 var_s1 = 0xC00;
                 if (var_s4_2 & 1)
@@ -216,7 +216,7 @@ void func_80053270(void)
         temp = D_80093264[0];
         for (; var_s2 < 8; var_s2++)
       {
-        if (!D_800B8584[(var_s2 * 2) + var_s2].f0)
+        if (!scriptSlotActive[(var_s2 * 2) + var_s2].f0)
         {
           continue;
         }
@@ -231,8 +231,8 @@ void func_80053270(void)
       }
 
       {
-        D_800B8560 = 3;
-        D_800B8564 = -1;
+        sequenceState = 3;
+        sequenceCursor = -1;
         return;
       }
 

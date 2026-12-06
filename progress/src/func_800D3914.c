@@ -2,7 +2,7 @@ s32 func_800CEA20();
 s32 func_800D759C(void *arg0, s32 arg1);
 extern s32 D_80093264;
 extern s32 raceObjectCount;
-extern char D_800B8584[];
+extern char scriptSlotActive[];
 extern char D_800B8590[];
 
 void func_800D3914(void *arg0)
@@ -16,7 +16,7 @@ void func_800D3914(void *arg0)
 
   var_s0 = *((s16 *) (((char *) arg0) + 0x1E));
   var_a0 = arg0 + 0xC;
-  if (*(D_800B8584 + (var_s0 * 0x18)) == 0)
+  if (*(scriptSlotActive + (var_s0 * 0x18)) == 0)
   {
     s32 count = raceObjectCount;
   loop_3:
@@ -27,7 +27,7 @@ void func_800D3914(void *arg0)
     while (0);
     if (var_s0 != count)
     {
-      if (*(D_800B8584 + (var_s0 * 0x18)) != 0)
+      if (*(scriptSlotActive + (var_s0 * 0x18)) != 0)
       {
         var_a0 = arg0 + 0xC;
         goto block_6;

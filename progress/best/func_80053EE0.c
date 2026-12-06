@@ -4,10 +4,10 @@ typedef struct
   s32 p;
   u8 pad[20];
 } Rec24;
-extern Rec24 D_800B8580[];
+extern Rec24 scriptSlotTimers[];
 extern char D_800B8582[];
-extern char D_800B8584[];
-extern char D_800B8586[];
+extern char scriptSlotActive[];
+extern char scriptSlotId[];
 inline static int inline_fn(s32 arg0, s32 arg1)
 {
   return arg0 < arg1;
@@ -30,7 +30,7 @@ void func_80053EE0(s32 arg0)
   u16 temp_a0;
   void *temp_v1;
   s32 temp;
-  temp = D_800B8580[0].p;
+  temp = scriptSlotTimers[0].p;
   base_val = temp;
   var_t2 = 0;
   do
@@ -45,7 +45,7 @@ void func_80053EE0(s32 arg0)
       var_a2 += 1;
       do
       {
-        if (((*(D_800B8584 + temp_a1)) != 0) && ((*((s16 *) (D_800B8586 + temp_a1))) == arg0))
+        if (((*(scriptSlotActive + temp_a1)) != 0) && ((*((s16 *) (scriptSlotId + temp_a1))) == arg0))
         {
           ;
           *((u16 *) (((char *) ((var_t2 * 2) + sp)) + 0)) = (u16) (*((u16 *) (D_800B8582 + temp_a1)));
@@ -104,7 +104,7 @@ void func_80053EE0(s32 arg0)
     step = D_800B8570;
     do
     {
-      D_800B8580[*((s16 *) (((char *) ((var_a2 * 2) + sp)) + 0x10))].p = var_a0;
+      scriptSlotTimers[*((s16 *) (((char *) ((var_a2 * 2) + sp)) + 0x10))].p = var_a0;
       var_a2 += 1;
       var_a0 += step;
     }
