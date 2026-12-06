@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK loadTurboSettings();                            /* extern */
 M2C_UNK loadRaceStandards();                            /* extern */
 
-void func_8003A16C(void) {
+/* Loads the turbo settings and then the race standards tables. */ void loadTurboAndRaceData(void) {
     loadTurboSettings();
     loadRaceStandards();
 }
