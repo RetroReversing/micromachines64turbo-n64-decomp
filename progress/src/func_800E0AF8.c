@@ -1,4 +1,4 @@
-s32 func_80029910(f32, f32);
+s32 atan2Angle12(f32, f32);
 s32 func_8007B520(void *, s32, f32, f32, f32, f32, f32, f32, s32, f32, s32);
 s32 osVirtualToPhysical(void *);
 s32 guPerspective(void *, u16 *, f32, f32, f32, f32, f32);
@@ -14,7 +14,7 @@ extern f32 D_800CD918;
 extern f32 D_800CD91C;
 extern u32 D_80100508;
 extern void *D_8011EB78;
-extern void *D_80125354;
+extern void *viewMatrix;
 
 #define DLP (*(u8 **)gfxCursor)
 
@@ -28,18 +28,18 @@ void func_800E0AF8(void) {
     s32 s0;
     s32 s0_2;
 
-    D_80125354 = *(void **)((u8 *)renderState[0] + 0x11308);
+    viewMatrix = *(void **)((u8 *)renderState[0] + 0x11308);
     *(u8 **)((u8 *)renderState[0] + 0x11308) = *(u8 **)((u8 *)renderState[0] + 0x11308) + 0x40;
     D_8011EB78 = *(void **)((u8 *)renderState[0] + 0x11308);
     *(u8 **)((u8 *)renderState[0] + 0x11308) = *(u8 **)((u8 *)renderState[0] + 0x11308) + 0x40;
-    func_80029910(D_800CD900, D_800CD904);
+    atan2Angle12(D_800CD900, D_800CD904);
     fs0 = D_800CD908;
     guPerspective(D_8011EB78, &sp30, 68.0f, 1.27f, fs0, D_800CD90C, fs0);
     v1 = DLP;
     DLP = v1 + 8;
     *(u32 *)v1 = 0xBC00000E;
     *(u32 *)(v1 + 4) = sp30;
-    func_8007B520(D_80125354, gfxCursor[3], -76.0f, 104.0f, D_800CD910, D_800CD914, D_800CD918, D_800CD91C, 0, fs0, 0);
+    func_8007B520(viewMatrix, gfxCursor[3], -76.0f, 104.0f, D_800CD910, D_800CD914, D_800CD918, D_800CD91C, 0, fs0, 0);
     v1 = DLP;
     DLP = v1 + 8;
     *(u32 *)v1 = 0x03840010;
@@ -56,7 +56,7 @@ void func_800E0AF8(void) {
     s2b = DLP;
     DLP = s2b + 8;
     *(u32 *)s2b = 0x01010040;
-    s0_2 = osVirtualToPhysical(D_80125354);
+    s0_2 = osVirtualToPhysical(viewMatrix);
     *(u32 *)(s2b + 4) = (s0_2 - osVirtualToPhysical((void *)gfxCursor[7])) + 0x01000000;
     s0p = DLP;
     DLP = s0p + 8;

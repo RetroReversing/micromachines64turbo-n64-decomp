@@ -28,118 +28,119 @@ extern f32 D_801005E0;
 extern f32 D_801005E4;
 extern s32 D_80100628;
 extern s16 D_80100670[2];
-extern f32 D_80125008[3];
-extern s32 *D_8012501C;
-extern s32 *D_80125354;
+extern f32 cameraEyePos[3];
+extern s32 *projMatrix;
+extern s32 *viewMatrix;
 
 inline static s32 **inline_fn(void *arg0)
 {
   return (s32 **) (((char *) arg0) + 0x11308);
 }
 
-void setupSceneCamera(const void *arg0)
+/* Sets up the scene camera: builds the perspective and look-at matrices from the
+   scene object's position and yaw, then appends their display-list commands. */
+void setupSceneCamera(const void *sceneObj)
 {
-  void *p800AD200;
-  s32 sp28[12];
-  s32 temp_s1;
-  
-s32 __repair_result_temp_v0_1;
-  u16 sp58;
-  s32 segment_bias;
-  GfxCmd *temp_v1;
-  GfxCmd *temp_s2;
-  GfxCmd *temp_s0_3;
-  f32 temp_fs0;
-  f32 temp_fs1;
-  f32 temp_fs1_2;
-  p800AD200 = renderState;
-  D_80125354 = *inline_fn(p800AD200);
-  p800AD200 = renderState; do { } while (0);
-  *inline_fn(p800AD200) = (s32 *) (((((Field_s32 *) (((char *) p800AD200) + 0x11308))->v)) + 0x40);
-  p800AD200 = renderState;
-  D_8012501C = (((Field_s32 *) (((char *) p800AD200) + 0x11308))->v);
-  p800AD200 = renderState;
-  (((Field_s32 *) (((char *) p800AD200) + 0x11308))->v) = (s32 *) (((((Field_s32 *) (((char *) p800AD200) + 0x11308))->v)) + 0x40);
-  guPerspective(D_8012501C, &sp58, (f32) (2.0 * ((((f64) ((f32) func_80029910(D_800CDB30, D_800CDB34))) * D_800CDB38) / D_800CDB40)), 1.3333333730697632f, D_801005E0, D_801005E4, D_800CDB48);
+  void *renderCtx;
+  s32 focusOffset[12];
+  s32 yaw;
+  u16 perspNorm;
+  s32 segmentBias;
+  GfxCmd *cmd;
+  GfxCmd *cmd2;
+  GfxCmd *cmd3;
+  f32 yawRad;
+  f32 eyeOffset;
+  s32 __repair_result_temp_v0_1;
+
+  renderCtx = renderState;
+  viewMatrix = *inline_fn(renderCtx);
+  renderCtx = renderState; do { } while (0);
+  *inline_fn(renderCtx) = (s32 *) (((((Field_s32 *) (((char *) renderCtx) + 0x11308))->v)) + 0x40);
+  renderCtx = renderState;
+  projMatrix = (((Field_s32 *) (((char *) renderCtx) + 0x11308))->v);
+  renderCtx = renderState;
+  (((Field_s32 *) (((char *) renderCtx) + 0x11308))->v) = (s32 *) (((((Field_s32 *) (((char *) renderCtx) + 0x11308))->v)) + 0x40);
+  guPerspective(projMatrix, &perspNorm, (f32) (2.0 * ((((f64) ((f32) func_80029910(D_800CDB30, D_800CDB34))) * D_800CDB38) / D_800CDB40)), 1.3333333730697632f, D_801005E0, D_801005E4, D_800CDB48);
   {
-    GfxCmd **dl;
-    dl = &gfxCursor.cursor;
-    temp_v1 = *dl;
-    *dl = temp_v1 + 1;
-    temp_v1->w0 = 0xBC00000E;
-    temp_v1->w1 = sp58;
+    GfxCmd **dlPtr;
+    dlPtr = &gfxCursor.cursor;
+    cmd = *dlPtr;
+    *dlPtr = cmd + 1;
+    cmd->w0 = 0xBC00000E;
+    cmd->w1 = perspNorm;
   }
-  temp_s1 = *(const s16 *) ((const char *) arg0 + 4);
-  temp_s1 = (0x1800 - temp_s1) & 0xFFF;
-  sp28[0] = (*(const s32 *) ((const char *) arg0 + 0x18)) - D_80100670[0];
-  sp28[1] = (*(const s32 *) ((const char *) arg0 + 0x1C)) - D_80100670[1];
-  sp28[2] = *(const s32 *) ((const char *) arg0 + 0x20);
+  yaw = *(const s16 *) ((const char *) sceneObj + 4);
+  yaw = (0x1800 - yaw) & 0xFFF;
+  focusOffset[0] = (*(const s32 *) ((const char *) sceneObj + 0x18)) - D_80100670[0];
+  focusOffset[1] = (*(const s32 *) ((const char *) sceneObj + 0x1C)) - D_80100670[1];
+  focusOffset[2] = *(const s32 *) ((const char *) sceneObj + 0x20);
   {
-    f32 xy, trig;
-    D_80125008[0] = (xy = sp28[0], temp_fs1 = (f32) (*(const s32 *) ((const char *) arg0 + 0x70)), temp_fs0 = (f32) (-((((f64) ((f32) temp_s1)) * D_800CDB50) / D_800CDB58)), trig = sinRadians(temp_fs0), temp_fs1 *= trig, xy -= temp_fs1);
-    xy = sp28[1];
-    temp_fs1 = (f32) (*(const s32 *) ((const char *) arg0 + 0x70));
-    trig = cosRadians(temp_fs0);
-    temp_fs1 *= trig;
-    xy -= temp_fs1;
-    D_80125008[1] = xy;
+    f32 eyeCoord, trigVal;
+    cameraEyePos[0] = (eyeCoord = focusOffset[0], eyeOffset = (f32) (*(const s32 *) ((const char *) sceneObj + 0x70)), yawRad = (f32) (-((((f64) ((f32) yaw)) * D_800CDB50) / D_800CDB58)), trigVal = sinRadians(yawRad), eyeOffset *= trigVal, eyeCoord -= eyeOffset);
+    eyeCoord = focusOffset[1];
+    eyeOffset = (f32) (*(const s32 *) ((const char *) sceneObj + 0x70));
+    trigVal = cosRadians(yawRad);
+    eyeOffset *= trigVal;
+    eyeCoord -= eyeOffset;
+    cameraEyePos[1] = eyeCoord;
   }
-  D_80125008[2] = (f32) (sp28[2] - (*(const s32 *) ((const char *) arg0 + 0x10)));
-  func_80067474(D_80125008, sp28);
-  if ((f32) (*(const s32 *) ((const char *) arg0 + 0x20)) <= D_80125008[2])
+  cameraEyePos[2] = (f32) (focusOffset[2] - (*(const s32 *) ((const char *) sceneObj + 0x10)));
+  func_80067474(cameraEyePos, focusOffset);
+  if ((f32) (*(const s32 *) ((const char *) sceneObj + 0x20)) <= cameraEyePos[2])
   {
-    f64 temp_fs0_2;
-    f64 var_ft3;
-    f64 var_ft1;
-    f64 var_ft0;
-    f32 var_v0_1;
-    f32 var_v0_2;
-    f32 var_v0_3;
-    var_v0_1 = (f32) ((f64) func_800494A0(temp_s1) / (temp_fs0_2 = D_800CDB60));
-    var_v0_2 = (f32) ((f64) (-func_80049530(temp_s1)) / temp_fs0_2);
-    var_ft3 = ((f64) D_80125008[0]) * D_800CDB68;
-    var_ft1 = ((f64) D_80125008[1]) * D_800CDB68;
-    var_ft0 = ((f64) D_80125008[2]) * D_800CDB68;
-    var_v0_3 = (f32) ((f64) sp28[0]) * D_800CDB68;
-    guLookAt(D_80125354, (f32) var_ft3, (f32) var_ft1, (f32) var_ft0,
-             (f32) (((f64) sp28[0]) * D_800CDB68), (f32) (((f64) sp28[1]) * D_800CDB68),
-             (f32) (((f64) sp28[2]) * D_800CDB68), var_v0_1, var_v0_2, 0.0f);
-    segment_bias = 0x01000000;
+    f64 upScale;
+    f64 eyeScaledX;
+    f64 eyeScaledY;
+    f64 eyeScaledZ;
+    f32 upX;
+    f32 upY;
+    f32 focusScaledX;
+    upX = (f32) ((f64) func_800494A0(yaw) / (upScale = D_800CDB60));
+    upY = (f32) ((f64) (-func_80049530(yaw)) / upScale);
+    eyeScaledX = ((f64) cameraEyePos[0]) * D_800CDB68;
+    eyeScaledY = ((f64) cameraEyePos[1]) * D_800CDB68;
+    eyeScaledZ = ((f64) cameraEyePos[2]) * D_800CDB68;
+    focusScaledX = (f32) ((f64) focusOffset[0]) * D_800CDB68;
+    guLookAt(viewMatrix, (f32) eyeScaledX, (f32) eyeScaledY, (f32) eyeScaledZ,
+             (f32) (((f64) focusOffset[0]) * D_800CDB68), (f32) (((f64) focusOffset[1]) * D_800CDB68),
+             (f32) (((f64) focusOffset[2]) * D_800CDB68), upX, upY, 0.0f);
+    segmentBias = 0x01000000;
   }
   else
   {
-    f64 temp_fs0_3;
-    f64 var_ft2;
-    f64 var_ft1;
-    f64 var_ft0;
-    f32 var_fs1;
-    f32 var_ft3;
-    var_fs1 = (f32) ((f64) (-func_800494A0(temp_s1)) / (temp_fs0_3 = D_800CDB70));
-    var_ft3 = (f32) ((f64) func_80049530(temp_s1) / temp_fs0_3);
-    var_ft2 = ((f64) D_80125008[0]) * D_800CDB78;
-    var_ft1 = ((f64) D_80125008[1]) * D_800CDB78;
-    var_ft0 = ((f64) D_80125008[2]) * D_800CDB78;
-    guLookAt(D_80125354, (f32) var_ft2, (f32) var_ft1, (f32) var_ft0,
-             (f32) (((f64) sp28[0]) * D_800CDB78), (f32) (((f64) sp28[1]) * D_800CDB78),
-             (f32) (((f64) sp28[2]) * D_800CDB78), var_fs1, var_ft3, 0.0f);
-    segment_bias = 0x01000000;
+    f64 lookScale;
+    f64 eyeScaledX;
+    f64 eyeScaledY;
+    f64 eyeScaledZ;
+    f32 upX;
+    f32 upY;
+    upX = (f32) ((f64) (-func_800494A0(yaw)) / (lookScale = D_800CDB70));
+    upY = (f32) ((f64) func_80049530(yaw) / lookScale);
+    eyeScaledX = ((f64) cameraEyePos[0]) * D_800CDB78;
+    eyeScaledY = ((f64) cameraEyePos[1]) * D_800CDB78;
+    eyeScaledZ = ((f64) cameraEyePos[2]) * D_800CDB78;
+    guLookAt(viewMatrix, (f32) eyeScaledX, (f32) eyeScaledY, (f32) eyeScaledZ,
+             (f32) (((f64) focusOffset[0]) * D_800CDB78), (f32) (((f64) focusOffset[1]) * D_800CDB78),
+             (f32) (((f64) focusOffset[2]) * D_800CDB78), upX, upY, 0.0f);
+    segmentBias = 0x01000000;
   }
   {
-    GfxCmd **dl;
-    dl = &gfxCursor.cursor;
-    temp_s2 = *dl;
-    *dl = temp_s2 + 1;
-    temp_s2->w0 = 0x01030040;
-    __repair_result_temp_v0_1 = osVirtualToPhysical(D_8012501C);
-    temp_s2->w1 = (__repair_result_temp_v0_1 = (__repair_result_temp_v0_1 - osVirtualToPhysical(gfxCursor.arena)) + segment_bias);
-    temp_s2 = *dl;
-    *dl = temp_s2 + 1;
-    temp_s2->w0 = 0x01010040;
-    __repair_result_temp_v0_1 = osVirtualToPhysical(D_80125354);
-    temp_s2->w1 = (__repair_result_temp_v0_1 = (__repair_result_temp_v0_1 - osVirtualToPhysical(gfxCursor.arena)) + segment_bias);
-    temp_s0_3 = *dl;
-    *dl = temp_s0_3 + 1;
-    temp_s0_3->w0 = 0x01020040;
-    temp_s0_3->w1 = osVirtualToPhysical(&D_80100628);
+    GfxCmd **dlPtr;
+    dlPtr = &gfxCursor.cursor;
+    cmd2 = *dlPtr;
+    *dlPtr = cmd2 + 1;
+    cmd2->w0 = 0x01030040;
+    __repair_result_temp_v0_1 = osVirtualToPhysical(projMatrix);
+    cmd2->w1 = (__repair_result_temp_v0_1 = (__repair_result_temp_v0_1 - osVirtualToPhysical(gfxCursor.arena)) + segmentBias);
+    cmd2 = *dlPtr;
+    *dlPtr = cmd2 + 1;
+    cmd2->w0 = 0x01010040;
+    __repair_result_temp_v0_1 = osVirtualToPhysical(viewMatrix);
+    cmd2->w1 = (__repair_result_temp_v0_1 = (__repair_result_temp_v0_1 - osVirtualToPhysical(gfxCursor.arena)) + segmentBias);
+    cmd3 = *dlPtr;
+    *dlPtr = cmd3 + 1;
+    cmd3->w0 = 0x01020040;
+    cmd3->w1 = osVirtualToPhysical(&D_80100628);
   }
 }

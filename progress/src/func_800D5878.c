@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_80029910(f32, f32);                        /* extern */
+s16 atan2Angle12(f32, f32);                        /* extern */
 s16 func_800302A4();
 s32 func_8005FE90();
 s32 func_80060B9C();
@@ -44,7 +44,7 @@ void func_800D5878(void *arg0) {
 
     func_800D4FB0(arg0, sp18, 1, 0);
     var_s1 = 0;
-    M2C_FIELD(arg0, s16 *, 0x50) = func_80029910((f32) M2C_FIELD(arg0, s16 *, 0x30), (f32) M2C_FIELD(arg0, s16 *, 0x32));
+    M2C_FIELD(arg0, s16 *, 0x50) = atan2Angle12((f32) M2C_FIELD(arg0, s16 *, 0x30), (f32) M2C_FIELD(arg0, s16 *, 0x32));
     M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x4C), u16 *, 4) = (u16) M2C_FIELD(arg0, u16 *, 0x12);
     M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x4C), u16 *, 6) = (u16) M2C_FIELD(arg0, u16 *, 0x16);
     M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x4C), u16 *, 8) = (u16) M2C_FIELD(arg0, u16 *, 0x1A);

@@ -3,7 +3,7 @@ extern char D_80092CC0[];
 extern char D_80093CC0[];
 extern char D_800944C0[];
 
-s32 func_80049530(s32 arg0) {
+s32 fixedCos12(s32 arg0) {
     s32 temp_a0;
 
     temp_a0 = arg0 & 0xFFF;

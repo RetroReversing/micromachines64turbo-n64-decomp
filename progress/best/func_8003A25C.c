@@ -3,8 +3,8 @@ s32 func_8003EE04(void *, s32 *, s16, s16);
 s32 func_80040F2C(s8 *, s32);
 s32 func_80044A68(s16, s32);
 s16 func_80044D48();
-s32 func_800494A0(s32);
-s32 func_80049530(s32);
+s32 fixedSin12(s32);
+s32 fixedCos12(s32);
 s32 func_800495C0(s32);
 s32 func_8006D8A8(u16, s32, s32);
 s32 func_80071B70();
@@ -306,9 +306,9 @@ void func_8003A25C(void)
   {
     var_s1 = D_800974B4;
   }
-  temp_s0 = func_800494A0(D_800974B0);
+  temp_s0 = fixedSin12(D_800974B0);
   D_800B2850 = ((s32) (temp_s0 * 0xC)) / func_800495C0(var_s1);
-  temp_s0_2 = func_80049530(D_800974B0);
+  temp_s0_2 = fixedCos12(D_800974B0);
   D_800B2854 = ((s32) ((-temp_s0_2) * 0xC)) / func_800495C0(var_s1);
   D_800B2CE8 = 0;
   D_800B28B4 = 0;

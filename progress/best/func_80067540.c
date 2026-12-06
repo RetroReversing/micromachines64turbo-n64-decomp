@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80029910(f32, f32); /* matched callee */
+s32 atan2Angle12(f32, f32); /* matched callee */
 void loadTransformMatrix(void *); /* matched callee */
 void setTransformOrigin(void *); /* matched callee */
 void transformPointByMatrix(void *, void *); /* matched callee */
@@ -50,7 +50,7 @@ extern f32 D_800BD40C;
 extern void *D_800BD414;
 extern u16 D_8011EB50;
 extern u16 D_8011EB52;
-extern M2C_UNK D_80125008;
+extern M2C_UNK cameraEyePos;
 extern s32 D_80132834;
 
 typedef struct { u8 f[4]; } Copy4;
@@ -303,10 +303,10 @@ void func_80067540(void *arg0) {
         if (var_s1_2 != NULL) {
             do {
                 if (M2C_FIELD(var_s1_2, u8 *, 0x18) == 1) {
-                    temp_fs1 = M2C_FIELD(&D_80125008, f32 *, 0) - (f32) M2C_FIELD(var_s1_2, s16 *, 0);
-                    temp_fs0 = M2C_FIELD(&D_80125008, f32 *, 4) - (f32) M2C_FIELD(var_s1_2, s16 *, 2);
+                    temp_fs1 = M2C_FIELD(&cameraEyePos, f32 *, 0) - (f32) M2C_FIELD(var_s1_2, s16 *, 0);
+                    temp_fs0 = M2C_FIELD(&cameraEyePos, f32 *, 4) - (f32) M2C_FIELD(var_s1_2, s16 *, 2);
                     temp_fs2 = sqrtf((temp_fs1 * temp_fs1) + (temp_fs0 * temp_fs0));
-                    temp_v0_6 = func_80029910(temp_fs1, temp_fs0);
+                    temp_v0_6 = atan2Angle12(temp_fs1, temp_fs0);
                     M2C_FIELD(var_s1_2, f32 *, 0x10) = (f32) (temp_fs1 / temp_fs2);
                     M2C_FIELD(var_s1_2, f32 *, 0x14) = (f32) (temp_fs0 / temp_fs2);
                     temp_v1_23 = (s32) (temp_v0_6 << 0x10) >> 0x14;

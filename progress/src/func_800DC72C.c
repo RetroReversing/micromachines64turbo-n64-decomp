@@ -5,7 +5,7 @@ extern f32 D_800CD8B4;
 extern char D_80117440[];
 extern char D_8011744C[];
 extern f32 D_8011AC98[3][3];
-extern s32 D_80125354;
+extern s32 viewMatrix;
 
 void func_800DC72C(void) {
     f32 mtx[4][4];
@@ -14,7 +14,7 @@ void func_800DC72C(void) {
     u8 i;
     u8 j;
 
-    guMtxL2F(mtx, D_80125354);
+    guMtxL2F(mtx, viewMatrix);
     for (i = 0; i < 3; i++) {
         for (j = 0; j < 3; j++) {
             D_8011AC98[i][j] = mtx[j][i];

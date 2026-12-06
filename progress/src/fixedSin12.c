@@ -2,7 +2,7 @@
 extern char D_800934C0[];
 extern char D_800944C0[];
 
-s32 func_800494A0(s32 arg0) {
+s32 fixedSin12(s32 arg0) {
     s32 temp_a0;
 
     temp_a0 = arg0 & 0xFFF;
