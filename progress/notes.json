@@ -1947,14 +1947,6 @@
   "score_after": 8
  },
  {
-  "function": "compareRaceEntryRank",
-  "text": "Hand-off of func_80058E40: best 10 (2 differing rows) in /tmp/dd-mm-h3/work/func_80058E40.best.c.\n\nRemaining rows (marker | target | candidate):\n  r | addu $a2, $a2, $v0 | addu $v0, $v0, $a2\n  r | lhu $v0, 0x416($a2) | lhu $v0, 0x416($v0)\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $a2 (2 rows):\n  why not $a2: block-local: local-alloc gives quantities registers in priority order and $a2 was taken or tied up in that block (also in $a2: pseudo 75 (0.09)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a2: block-local: local-alloc gives quantities registers in priority order and $a2 was taken or tied up in that block (also in $a2: pseudo 75 (0.09)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a2: block-local: local-alloc gives quantities registers in priority order and $a2 was taken or tied up in that block (also in $a2: pseudo 75 (0.09)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $a2 where the target has $v0 (1 row):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 76 (2.00), pseudo 79 (2.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - saved draft (m2c, paired temp pointers): 10 (2 regalloc rows: target reuses the base register for the arg0 address, addu a2,a2,v0, and the second lhu uses a2)\n  - reassign base temp = temp + mul0 before the return: 265 (first lhu merged into the return)\n  - u16 first = *temp2 then off0 = mul; first - *(temp+off0): 260 (first load sinks past the multiply)\n  - forced multiply register off0 with temp = temp + off0: 265\n  - volatile-pinned first load: 350\n  - second address spellings (temp + mul, mul + temp, nested parens, *(...) form): all 10\n\nFindings:\ncse.c ~4436 puts a register second in a commutative op when the other operand is an expression; expand_binop (optabs.c ~405) swaps when the destination equals operand 1. Same-register accumulate of a call result was solved on func_800E6280 by a separate destination (temp = call + acc; acc = temp). Not yet solved here: the base pointer dies on its second use and the target ties its output to it.",
-  "by": "manual-0ca9696512144e3f",
-  "created_at": 1795700216.300591,
-  "score_before": 10,
-  "score_after": 10
- },
- {
   "function": "stringsEqual",
   "text": "mm-h4 (Haiku): saved best 15 = the two lbu temporaries swapped (target loads *s1 into v0 for the loop test, *s2 into v1; ours the reverse). Fixing the call to pass arg0 (func_8005939C(arg0), the target passes a0) keeps 15; fence removal keeps 15. Tried loop forms: while, for with and without temp, temp = *s2 copy, xor spelling (20), u8 temp_v0 (15), u8 temp (115). Profiles: kmc -O2 1385, gcc-2.8.1-pm 975, sn-n64-272-0001 15, sn-n64-272-0004 1225. passes (kmc -O1 -g): pseudo of the loop test value gets v1 (priority 3.43) and hard reg 2 (v0) is live over it, so v0 is taken elsewhere in the loop. Unresolved: what keeps v0 live across the loop.",
   "by": "manual-e42a5383357d4359",
@@ -1969,14 +1961,6 @@
   "created_at": 1795700230.021549,
   "score_before": 15,
   "score_after": 15
- },
- {
-  "function": "compareRaceEntryRank",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved draft is 10 (two regalloc rows on the arg0 address base register). Tried base reassignment, forced multiply register, early loads and volatile pin: all worse. Handoff note is on the function.",
-  "by": "manual-0ca9696512144e3f",
-  "created_at": 1795700232.853916,
-  "score_before": 10,
-  "score_after": 10
  },
  {
   "function": "resetSceneHeapAndLoadAssets",
@@ -57457,5 +57441,21 @@
   "score_before": 1536,
   "score_after": 1536,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:a6b5b7769faa0694cda50966121e6cb6a1c830cd883f9e032c174c007bb1d5ed"
+ },
+ {
+  "function": "compareRaceEntryRank",
+  "text": "Hand-off of func_80058E40: best 10 (2 differing rows) in /tmp/dd-mm-h3/work/func_80058E40.best.c.\n\nRemaining rows (marker | target | candidate):\n  r | addu $a2, $a2, $v0 | addu $v0, $v0, $a2\n  r | lhu $v0, 0x416($a2) | lhu $v0, 0x416($v0)\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $a2 (2 rows):\n  why not $a2: block-local: local-alloc gives quantities registers in priority order and $a2 was taken or tied up in that block (also in $a2: pseudo 75 (0.09)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a2: block-local: local-alloc gives quantities registers in priority order and $a2 was taken or tied up in that block (also in $a2: pseudo 75 (0.09)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a2: block-local: local-alloc gives quantities registers in priority order and $a2 was taken or tied up in that block (also in $a2: pseudo 75 (0.09)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $a2 where the target has $v0 (1 row):\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 76 (2.00), pseudo 79 (2.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n\nTried (approach: score):\n  - saved draft (m2c, paired temp pointers): 10 (2 regalloc rows: target reuses the base register for the arg0 address, addu a2,a2,v0, and the second lhu uses a2)\n  - reassign base temp = temp + mul0 before the return: 265 (first lhu merged into the return)\n  - u16 first = *temp2 then off0 = mul; first - *(temp+off0): 260 (first load sinks past the multiply)\n  - forced multiply register off0 with temp = temp + off0: 265\n  - volatile-pinned first load: 350\n  - second address spellings (temp + mul, mul + temp, nested parens, *(...) form): all 10\n\nFindings:\ncse.c ~4436 puts a register second in a commutative op when the other operand is an expression; expand_binop (optabs.c ~405) swaps when the destination equals operand 1. Same-register accumulate of a call result was solved on func_800E6280 by a separate destination (temp = call + acc; acc = temp). Not yet solved here: the base pointer dies on its second use and the target ties its output to it.",
+  "by": "manual-0ca9696512144e3f",
+  "created_at": 1795700216.300591,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "compareRaceEntryRank",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved draft is 10 (two regalloc rows on the arg0 address base register). Tried base reassignment, forced multiply register, early loads and volatile pin: all worse. Handoff note is on the function.",
+  "by": "manual-0ca9696512144e3f",
+  "created_at": 1795700232.853916,
+  "score_before": 10,
+  "score_after": 10
  }
 ]
