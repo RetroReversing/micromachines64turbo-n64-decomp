@@ -5092,15 +5092,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:8f69b55d120addd327fdd879a24676ab291e48cd19a13302ae105ccfeae2b264"
  },
  {
-  "function": "multiplyMatrix3x3",
-  "text": "Best score 160 (95.8%) with clean f32-pointer rewrite, revision 75441def0df15bb2fc08. Target 39 insns, candidate 38 (missing `addu $t1, $t2, $t4`, a second pc computation). Remaining diffs: 12 regalloc + 2 branch-encoding operands + 1 deleted insn. Target registers: i=t3, j=t0, k=a3, cbase(i*12+arg2)=t4, abase(i*12+arg0)=t5, j4=t2, pc=t1. Candidate: i=t2, j=t0, k=a3, cbase=t5, abase=t4, j4 transient in v0, pc=t1. Effective compiler is sn-n64-272-0001 at -O1 (flags -G0 -mips3 -O1 -mgas -meb -mhard-float); -O2/-O3 score 3180, so do not suggest flags. The earlier `cvt.s.w` extra was an alignment artifact of the s32 temp, eliminated by using f32 pointers. Failed approaches: explicit cbase/abase hoisting (420), persistent j4 variable (470), changing only temp/temp2 to f32 without fixing casts (380). Next: make the zero-store and the accumulation loop use two syntactically distinct pc expressions so the compiler emits the extra `addu $t1,$t2,$t4` and shifts j4 into t2; then tune cbase/abase priority (target needs cbase allocated before abase).\nclean f32-pointer rewrite (285->160); explicit cbase/abase hoisting (420); persistent j4 variable (470); s32->f32 temp patch (380)\nbest is the clean rewrite at 160; all three register-allocation tweaks were worse",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795892627.168195,
-  "score_before": 285,
-  "score_after": 160,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:e2c7d0299f289499e63a0ad07735105f707e264fd426fa49a603ea6d2f053a1f"
- },
- {
   "function": "__osContGetInitData",
   "text": "Best 1050 (76.6%), revision 4de226eb642f44bfbb00, improved from inherited 1380 by moving `data` initialization inside the `if` block (removes the two hoisted lui/addiu at entry and fixes some registers). Target 45 insns, candidate 47. Core blockers: (1) entry check is `blez $v0` on an `lbu`-loaded count while all tried C forms give `beqz` (GCC range-propagates `(s32)u8 > 0` to `!= 0`); `extern s8` gives `lb` + `blez` and scores 1470. (2) register allocation: target outButtons=t1, data=t0; candidate outButtons=t0, data=t1. (3) error branch target `bnez`, candidate `bnel` plus an extra `addiu $a3,$a3,1` in the branch delay slot. Deferring `data` and declaring it first did not change register assignment. `if (error==0) {...}` is worse (1295, stores $zero instead of the computed error). Compiler profile gcc-2.7.2-kmc -G0 -mips3 -O1 -g; best flags without -g score 890 but no flag/compiler variant is exact. func_8007E650 is a 100%-similar 45-insn twin (also open, score 5462) and may be easier to crack first.\ndeferred data init (1380->1050); data declared first (no change); if(error==0) instead of goto (1295); s8 count extern (1470); >=1 instead of >0 (no change); -O2/-O3 and 8 other compilers (all worse)\nbest C keeps goto-next error skip and data initialized inside the if block",
   "by": "opencode-hy4-flash-free-2",
@@ -56459,5 +56450,14 @@
   "score_before": 85,
   "score_after": 85,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "multiplyMatrix3x3",
+  "text": "Best score 160 (95.8%) with clean f32-pointer rewrite, revision 75441def0df15bb2fc08. Target 39 insns, candidate 38 (missing `addu $t1, $t2, $t4`, a second pc computation). Remaining diffs: 12 regalloc + 2 branch-encoding operands + 1 deleted insn. Target registers: i=t3, j=t0, k=a3, cbase(i*12+arg2)=t4, abase(i*12+arg0)=t5, j4=t2, pc=t1. Candidate: i=t2, j=t0, k=a3, cbase=t5, abase=t4, j4 transient in v0, pc=t1. Effective compiler is sn-n64-272-0001 at -O1 (flags -G0 -mips3 -O1 -mgas -meb -mhard-float); -O2/-O3 score 3180, so do not suggest flags. The earlier `cvt.s.w` extra was an alignment artifact of the s32 temp, eliminated by using f32 pointers. Failed approaches: explicit cbase/abase hoisting (420), persistent j4 variable (470), changing only temp/temp2 to f32 without fixing casts (380). Next: make the zero-store and the accumulation loop use two syntactically distinct pc expressions so the compiler emits the extra `addu $t1,$t2,$t4` and shifts j4 into t2; then tune cbase/abase priority (target needs cbase allocated before abase).\nclean f32-pointer rewrite (285->160); explicit cbase/abase hoisting (420); persistent j4 variable (470); s32->f32 temp patch (380)\nbest is the clean rewrite at 160; all three register-allocation tweaks were worse",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795892627.168195,
+  "score_before": 285,
+  "score_after": 160,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:e2c7d0299f289499e63a0ad07735105f707e264fd426fa49a603ea6d2f053a1f"
  }
 ]
