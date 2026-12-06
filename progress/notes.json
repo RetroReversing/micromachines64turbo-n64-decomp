@@ -7085,14 +7085,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:a869ffba61c404bfd9e599a08c87a3c5fa434524e013cf15a09876e5d612b798"
  },
  {
-  "function": "updateRumbleEffects",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not worked; no compile was run. The m2c draft uses many unnamed globals (D_800B2620 table with 0x18 stride, D_800B25D0/25D1 bitmasks, D_800B2680/2682/2683 flags) and a 4-iteration loop over var_s1. Next step: write a struct for the 0x18 table entries (fields at 0, 4, 8, 0xC, 0x10, 0x14), then compile the loop skeleton before tuning registers.",
-  "by": "claude-haiku-5",
-  "created_at": 1795913743.498494,
-  "score_before": 380,
-  "score_after": 380
- },
- {
   "function": "updateRumbleOscillator",
   "text": "[Released without compiling it once; notes not checked by a compile.] Unattempted in this session. The machine draft does not compile: it references D_80093268 and D_800BD9E0 in a form the declarations don't cover, and it contains a 'web' temp chain from the 0x7FFF random helper func_800296B0 that is likely garbage. Structure notes: the function starts with a one-time init guarded by arg0+0x30==0 (set to 3); when arg0+0x1CC is 4 or 8 and D_8009418C != 0, it computes two random-based offsets via func_800296B0(0x7FFF) and writes arg0+0x34/0x38, then calls func_8003F6D0(arg0, arg0+0x3C, ...) and possibly func_80037FE4 via a D_800BD9E0 table. Next step: rebuild a clean draft from the assembly, starting with the prologue and the arg0+0x30 guard, then the random-helper expression.",
   "by": "claude-haiku-8",
@@ -15818,15 +15810,6 @@
   "score_after": 2925
  },
  {
-  "function": "updateRumbleEffects",
-  "text": "Haiku-6: my skeleton (loop only, 12422) is a stub and is not a usable base; the saved best 380 stays (recover with get_candidate(base=\"saved_best\")). The target is 173 insns, needs a 0x30 frame with s1..s5 saved, and calls func_8002C52C/func_8002C53C at the top. Next step: redraft from the target assembly, not from the m2c draft. Declare the globals (D_800B2620 0x18-stride table, D_800B2634, D_800B25D0/25D1 bitmasks, D_800B2680/2682/2683, D_80093B90) and write the per-channel body for var_s1 = 0..3 with the state-machine branches (`goto block_33` join) in full before tuning registers.",
-  "by": "claude-haiku-6",
-  "created_at": 1795933039.606164,
-  "score_before": 380,
-  "score_after": 380,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3b136a99a26267eb6ecda39564ed94f55ef0549bedaa85ccd32e479adc495027"
- },
- {
   "function": "func_8003E01C",
   "text": "Not matched. Measured: flat rewrite of the draft (nested blocks removed) scores 135 (99.1%), 160 insns, only register/order differences. try_local_repairs variant 1 (drop var_s3, reuse temp_s3 for the running sum) scores 120; the inline byte-address helper and u32 var_s3 variants score 135 (no change). Saved best is still 75 (m2c draft with the else-branch `temp_a1` kept inline, from an earlier agent); restore it with get_candidate(base=\"saved_best\") first. Remaining diff: target keeps arg1 in $s3 (`move $s3,$a1`) and loads 0x14 into $s0, ours the reverse; the `addu $a0,$a0,$s5` before the 0x98 load is also out of order. Next step (untested): from the 75 version, declare temp_s2 before temp_s0 and compile once; if the rows 9-23 registers don't move, the struct pointer order needs a different source form.",
   "by": "claude-haiku-1",
@@ -16941,15 +16924,6 @@
   "score_before": 2855,
   "score_after": 2855,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:158e5570af2362228a4371937fbc7892c015f3c2f72c03b1aae290a4c58d514d"
- },
- {
-  "function": "updateRumbleEffects",
-  "text": "No match. Saved best stays 380 (m2c draft, revision 367e6d4d2b17b5d0ca0f). Best rewrite scored 1035 (revision b116d22b631d3598c988), worse than 380. Asm structure is confirmed: early return on D_800B2682 with D_800B2683 flag; 4-iteration loop with bit=1<<s1 recomputed at the loop tail; entry = s4 + s1*4 with lhu&4 and lbu+2 &1 checks; else-branch clears D_800B25D1 bit; bit-clear path writes D_800B2620[s1*0x18] and D_800B2634 via lui/at; the w0!=0 path uses a lui/addiu pointer and handles counters at 0x0/0x4/0x8/0xC/0x10. Remaining diff is register allocation: target keeps the flag in $s3 and constant 1 in $s2 (ours swaps them); $s5 holds the C53C mask and $s4 the C52C pointer. Declaration reordering and the local-repair families (signedness, declaration_order, guard_shape) did not change the score. Next step: start from saved_best and look for a source form that makes GCC keep 1 in $s2 and the flag in $s3, e.g. the flag assigned before the loop with no separate var_v0 temp.",
-  "by": "claude-haiku-8",
-  "created_at": 1795935899.135616,
-  "score_before": 380,
-  "score_after": 380,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3b136a99a26267eb6ecda39564ed94f55ef0549bedaa85ccd32e479adc495027"
  },
  {
   "function": "func_800E9160",
@@ -53356,5 +53330,31 @@
   "score_before": 45,
   "score_after": 45,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:f204a27a6ce5e9f78a123715c8dec317b7c6c815d8850f6db91ae69a27c5aae8"
+ },
+ {
+  "function": "updateRumbleEffects",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not worked; no compile was run. The m2c draft uses many unnamed globals (D_800B2620 table with 0x18 stride, D_800B25D0/25D1 bitmasks, D_800B2680/2682/2683 flags) and a 4-iteration loop over var_s1. Next step: write a struct for the 0x18 table entries (fields at 0, 4, 8, 0xC, 0x10, 0x14), then compile the loop skeleton before tuning registers.",
+  "by": "claude-haiku-5",
+  "created_at": 1795913743.498494,
+  "score_before": 380,
+  "score_after": 380
+ },
+ {
+  "function": "updateRumbleEffects",
+  "text": "Haiku-6: my skeleton (loop only, 12422) is a stub and is not a usable base; the saved best 380 stays (recover with get_candidate(base=\"saved_best\")). The target is 173 insns, needs a 0x30 frame with s1..s5 saved, and calls func_8002C52C/func_8002C53C at the top. Next step: redraft from the target assembly, not from the m2c draft. Declare the globals (D_800B2620 0x18-stride table, D_800B2634, D_800B25D0/25D1 bitmasks, D_800B2680/2682/2683, D_80093B90) and write the per-channel body for var_s1 = 0..3 with the state-machine branches (`goto block_33` join) in full before tuning registers.",
+  "by": "claude-haiku-6",
+  "created_at": 1795933039.606164,
+  "score_before": 380,
+  "score_after": 380,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3b136a99a26267eb6ecda39564ed94f55ef0549bedaa85ccd32e479adc495027"
+ },
+ {
+  "function": "updateRumbleEffects",
+  "text": "No match. Saved best stays 380 (m2c draft, revision 367e6d4d2b17b5d0ca0f). Best rewrite scored 1035 (revision b116d22b631d3598c988), worse than 380. Asm structure is confirmed: early return on D_800B2682 with D_800B2683 flag; 4-iteration loop with bit=1<<s1 recomputed at the loop tail; entry = s4 + s1*4 with lhu&4 and lbu+2 &1 checks; else-branch clears D_800B25D1 bit; bit-clear path writes D_800B2620[s1*0x18] and D_800B2634 via lui/at; the w0!=0 path uses a lui/addiu pointer and handles counters at 0x0/0x4/0x8/0xC/0x10. Remaining diff is register allocation: target keeps the flag in $s3 and constant 1 in $s2 (ours swaps them); $s5 holds the C53C mask and $s4 the C52C pointer. Declaration reordering and the local-repair families (signedness, declaration_order, guard_shape) did not change the score. Next step: start from saved_best and look for a source form that makes GCC keep 1 in $s2 and the flag in $s3, e.g. the flag assigned before the loop with no separate var_v0 temp.",
+  "by": "claude-haiku-8",
+  "created_at": 1795935899.135616,
+  "score_before": 380,
+  "score_after": 380,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3b136a99a26267eb6ecda39564ed94f55ef0549bedaa85ccd32e479adc495027"
  }
 ]
