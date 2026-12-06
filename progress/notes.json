@@ -6256,15 +6256,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
  },
  {
-  "function": "getTextCharOffset",
-  "text": "Best is the restored saved_best revision 8eccb3fc817cfcac69f9 (rechecked score 634, 81 insns vs target 86). Remaining target-only rows: `andi $v0,$s2,0xff` x2 (divisor mask), `bne $v0,$at,0xb4` x2, frame -0x28 with 5 saved regs (s0=ptr, s1=a3, s2=a2, s3=a3), `sll $v1,$v1,1`, `div $zero,$v1,$v0`, `bnez $v0`, `sll $v0,$s1,24` in if-branch delay slot and `sll $v0,$s3,24` in else. Candidate instead: no divisor mask (`div $zero,$v0/$v1,$s1`), frame -0x20, s1=a2/s2=a3/no s3, `sll $v0,$v1,1`, `bnez $s1`, `sll $a3,$s2,24` x2. Critical finding: adding the divisor mask (`(arg2 & 0xFF)` or `(u8)arg2` parameter) makes GCC cross-jump/merge the two division blocks into a shared helper (`j func_8004DA3C+0x94`), dropping to 69 insns and score 1994. Target avoids the merge only because its two branch-tail `sll ...,24` use DIFFERENT hard registers (s1 vs s3). Tried and failed to reproduce that: two s32 locals (a3a/a3b), two distinct static inline shift helpers, two explicit return blocks (changed bne\u2192beq, score 2619), u8 parameter (score 1994), and compiler profiles sn-n64-272-0004/0006 and gcc-2.7.2-kmc (diagnostic 2443/2453/3892, all worse than current 1994). Clean single-variable source without the __repair_rows wrappers also merged (2099).",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795908346.21541,
-  "score_before": 634,
-  "score_after": 634,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:a8a6e115a4fba3e031715f3a3da3c1930b7afa2e65a6003b11c902c1ffe81c10"
- },
- {
   "function": "func_8006D3E4",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 50; 5 differing rows (5 register; advisory).\nTarget: sll $v0, $v1, 2\nCandidate: sll $v1, $v1, 2\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sltiu $v0, $v0, 9\n  = beqz $v0, 0x130\nr T: sll $v0, $v1, 2 | C: sll $v1, $v1, 2\nr T: addu $v1, $sp, $v0 | C: addu $v0, $sp, $v1\nr T: addu $v0, $sp, $v0 | C: addu $v1, $sp, $v1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest score 5 (revision 4f2bf5fa3ef8794979b0, saved_best). Source: struct Data40 {s32 v[10];} copies of D_80027360/D_80027388; pointer `s32 *pa = &a.v[D_80093278 - 0x1F]` before `end = b.v[...]`, then `idx = *pa`; Entity24 {s16 f0; s8 pad[22];} gives the 24-byte stride and signed lh. Only one diff remains: target `addu $v1, $sp, $v0` vs ours `addu $v1, $v0, $sp` (instruction ~52). Direct array accesses give sp-first operand order but CSE/register issues (score 80/225); pointer-init gives correct registers but reversed add operands. Tried: n local, casts, a.v+index, &a.v[0]+n-31, array-of-structs d[2], all SN64 flags, gcc-2.7.2-kmc profiles (score 5/20/180). Next step: find a source form that yields base-first addu for the a-address while keeping sll into $v0 and loads b-then-a (e.g. a direct memory operand whose address is materialized into a temp register, or a different compiler pass/profile for that one add).",
   "by": "opencode-hy4-flash-free-3",
@@ -10655,15 +10646,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a3be2414fc2017e6477c7b05c46a9eb98cfe0593a0fbae1b7adbeea005440a5a"
  },
  {
-  "function": "getTextCharOffset",
-  "text": "Best 215 (97.5%), revision 1f49c8d424d78378201f. Shape is right: u8 *s0 = D_800B8330 + (D_800B3C38[arg0*0x34] << 5); a0 = (u8)func_8004D9A4(arg0, (arg1+1)&0xFF); if a0==0xFF uses s0[2]+s0[3], else s0[2]+((u8*)*(s32*)(s0+0x10))[a0]; divisor (arg2 & 0xFF) with signed `/`; tail (s16)(-((s16)(v1*(s8)arg3)/2)). Remaining diff: the target copies arg3 into s1 before the call (`move $s1,$a3`), then arg2 into s2, then `move $s3,$s1`; the 215 version has the copies in the wrong order and the frame is one register short. Tried: separate `a3` local (2449), x/y copies with `y=x` in else (2684); both worse.\ncopy arg3 to a local before the call and reuse the copy in both branches, plus a second copy in the else branch\nworse: 2449 and 2684; frame shrank to 0x20 and the copies went to the wrong registers",
-  "by": "claude-haiku-6",
-  "created_at": 1795919082.2772422,
-  "score_before": 2194,
-  "score_after": 215,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8a6e115a4fba3e031715f3a3da3c1930b7afa2e65a6003b11c902c1ffe81c10"
- },
- {
   "function": "formatIntDigits",
   "text": "Not matched; saved best stays 1400 (m2c-based draft at ec186f8aec021af8a3ed). Rewrites tried this session: clean number-to-string C (5460), same with bitwise & conditions (3920, best of the rewrites), plus a u8 table pointer local (3920, no change). The bitwise-& rewrite has the right instruction vocabulary but the wrong control-flow layout: target keeps count in $t3, value in $t4, table base in $t6, and the digit loop is a do-while entered only when (~idx>>31)&(count<width). Next step: start from the 1400 draft and change only the loop body to the do-while/bitwise form, then fix the sign-extension of the s8 index (sll 24 / sra 22) before touching registers.",
   "by": "claude-haiku-5",
@@ -11406,15 +11388,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ffa218de0a97fe8ff3d54cf1f5b8e9790473d4bad98ee1c16039fcfa54166871"
  },
  {
-  "function": "getTextCharOffset",
-  "text": "Best stays at 215 (97.5%), revision 6d652ed0c5c89431b72e. Remaining diff: the target copies arg3 and arg2 into callee-saved registers before the call to func_8004D9A4 (`move $s1,$a3`, `move $s2,$a2`, `move $s3,$s1`) and uses a 0x28 frame with 5 saved registers. Tried: copying arg2/arg3 into locals before the call (score 2904, worse). That version lost the frame and the saved-register layout.\ncopy arg3 and arg2 into locals before the func_8004D9A4 call, with the divisor and multiplier kept in those locals\nscore 2904: frame became 0x20 with 4 saved registers, and the stack layout and branch shapes diverged",
-  "by": "claude-haiku-1",
-  "created_at": 1795920091.973849,
-  "score_before": 215,
-  "score_after": 215,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8a6e115a4fba3e031715f3a3da3c1930b7afa2e65a6003b11c902c1ffe81c10"
- },
- {
   "function": "func_80050B80",
   "text": "Releasing as stalled: the saved draft (20) is the closest; my clean rewrite (1515) lacks the break-7/break-6 divide and overflow checks and the registers are fully different. Handoff notes above already cover the failed y0-at-top variants (485, 50, 1205). Next step for a fresh agent: rebuild from the saved draft rev 334781b9 and change only the first-branch load order (x0 load into $a1 after the y1-y0 subu), not the join.",
   "by": "claude-haiku-2",
@@ -12120,15 +12093,6 @@
   "score_before": 195,
   "score_after": 195,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e1f8487e965e529a08f15ce7debaa400861931d8a47cf0cf805641146dac621c"
- },
- {
-  "function": "getTextCharOffset",
-  "text": "Tried computing `d = arg2; t = arg3 << 24;` before the func_8004D9A4 call: scored 2634 (worse than saved 215). The target keeps arg3 and arg2 live across the call in s1/s2/s3 and uses a 0x28 frame with 5 saved registers; the pre-call copy version gets a 0x20 frame and wrong saved-register order. Saved best 215 stands. Next step: keep the saved candidate and force a 0x28 frame by adding a second live local across the call (e.g. keep `arg3` as an s8 parameter used after the call, and copy `arg2` into `s2` via `u8 d2 = arg2` after the call), without moving the copies ahead of it.",
-  "by": "claude-haiku-2",
-  "created_at": 1795921119.142338,
-  "score_before": 215,
-  "score_after": 215,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8a6e115a4fba3e031715f3a3da3c1930b7afa2e65a6003b11c902c1ffe81c10"
  },
  {
   "function": "accumulateElapsedTime",
@@ -13769,15 +13733,6 @@
   "score_before": 75,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bc9e61433551ce356f5398c391c04635fb0ac5ae462f30fafac5c5fbaab020e1"
- },
- {
-  "function": "getTextCharOffset",
-  "text": "Saved best 215 is pure register-allocation mismatch: target s1=arg3, s2=arg2, s3=copy-of-arg3, s0=table base; candidate has s1=base, s2=arg3, s0=arg2, s3=copy, plus a missing `move $a0,$v0` after the jal. Target frame 0x28 with ra/s3/s2/s1/s0 saved at 0x20/0x1C/0x18/0x14/0x10. Tried and failed: moving `d = arg2` before the call (575), separate top-of-function copies of arg3/arg2 with a merged branch result (2904 \u2014 lost $s3 and frame became 0x20), changing t/d types to s8/u8 (2729), removing the (u8) cast on the call result (no change), and four declaration-order permutations (all exactly unchanged). try_local_repairs families (split_multiple_rejoin, signedness, declaration_order) were all worse or equal. Reverted to saved_best 1f49c8d.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795927579.833517,
-  "score_before": 215,
-  "score_after": 215,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8a6e115a4fba3e031715f3a3da3c1930b7afa2e65a6003b11c902c1ffe81c10"
  },
  {
   "function": "updateRaceObjectSounds",
@@ -54936,5 +54891,50 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "getTextCharOffset",
+  "text": "Best is the restored saved_best revision 8eccb3fc817cfcac69f9 (rechecked score 634, 81 insns vs target 86). Remaining target-only rows: `andi $v0,$s2,0xff` x2 (divisor mask), `bne $v0,$at,0xb4` x2, frame -0x28 with 5 saved regs (s0=ptr, s1=a3, s2=a2, s3=a3), `sll $v1,$v1,1`, `div $zero,$v1,$v0`, `bnez $v0`, `sll $v0,$s1,24` in if-branch delay slot and `sll $v0,$s3,24` in else. Candidate instead: no divisor mask (`div $zero,$v0/$v1,$s1`), frame -0x20, s1=a2/s2=a3/no s3, `sll $v0,$v1,1`, `bnez $s1`, `sll $a3,$s2,24` x2. Critical finding: adding the divisor mask (`(arg2 & 0xFF)` or `(u8)arg2` parameter) makes GCC cross-jump/merge the two division blocks into a shared helper (`j func_8004DA3C+0x94`), dropping to 69 insns and score 1994. Target avoids the merge only because its two branch-tail `sll ...,24` use DIFFERENT hard registers (s1 vs s3). Tried and failed to reproduce that: two s32 locals (a3a/a3b), two distinct static inline shift helpers, two explicit return blocks (changed bne\u2192beq, score 2619), u8 parameter (score 1994), and compiler profiles sn-n64-272-0004/0006 and gcc-2.7.2-kmc (diagnostic 2443/2453/3892, all worse than current 1994). Clean single-variable source without the __repair_rows wrappers also merged (2099).",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795908346.21541,
+  "score_before": 634,
+  "score_after": 634,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:a8a6e115a4fba3e031715f3a3da3c1930b7afa2e65a6003b11c902c1ffe81c10"
+ },
+ {
+  "function": "getTextCharOffset",
+  "text": "Best 215 (97.5%), revision 1f49c8d424d78378201f. Shape is right: u8 *s0 = D_800B8330 + (D_800B3C38[arg0*0x34] << 5); a0 = (u8)func_8004D9A4(arg0, (arg1+1)&0xFF); if a0==0xFF uses s0[2]+s0[3], else s0[2]+((u8*)*(s32*)(s0+0x10))[a0]; divisor (arg2 & 0xFF) with signed `/`; tail (s16)(-((s16)(v1*(s8)arg3)/2)). Remaining diff: the target copies arg3 into s1 before the call (`move $s1,$a3`), then arg2 into s2, then `move $s3,$s1`; the 215 version has the copies in the wrong order and the frame is one register short. Tried: separate `a3` local (2449), x/y copies with `y=x` in else (2684); both worse.\ncopy arg3 to a local before the call and reuse the copy in both branches, plus a second copy in the else branch\nworse: 2449 and 2684; frame shrank to 0x20 and the copies went to the wrong registers",
+  "by": "claude-haiku-6",
+  "created_at": 1795919082.2772422,
+  "score_before": 2194,
+  "score_after": 215,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8a6e115a4fba3e031715f3a3da3c1930b7afa2e65a6003b11c902c1ffe81c10"
+ },
+ {
+  "function": "getTextCharOffset",
+  "text": "Best stays at 215 (97.5%), revision 6d652ed0c5c89431b72e. Remaining diff: the target copies arg3 and arg2 into callee-saved registers before the call to func_8004D9A4 (`move $s1,$a3`, `move $s2,$a2`, `move $s3,$s1`) and uses a 0x28 frame with 5 saved registers. Tried: copying arg2/arg3 into locals before the call (score 2904, worse). That version lost the frame and the saved-register layout.\ncopy arg3 and arg2 into locals before the func_8004D9A4 call, with the divisor and multiplier kept in those locals\nscore 2904: frame became 0x20 with 4 saved registers, and the stack layout and branch shapes diverged",
+  "by": "claude-haiku-1",
+  "created_at": 1795920091.973849,
+  "score_before": 215,
+  "score_after": 215,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8a6e115a4fba3e031715f3a3da3c1930b7afa2e65a6003b11c902c1ffe81c10"
+ },
+ {
+  "function": "getTextCharOffset",
+  "text": "Tried computing `d = arg2; t = arg3 << 24;` before the func_8004D9A4 call: scored 2634 (worse than saved 215). The target keeps arg3 and arg2 live across the call in s1/s2/s3 and uses a 0x28 frame with 5 saved registers; the pre-call copy version gets a 0x20 frame and wrong saved-register order. Saved best 215 stands. Next step: keep the saved candidate and force a 0x28 frame by adding a second live local across the call (e.g. keep `arg3` as an s8 parameter used after the call, and copy `arg2` into `s2` via `u8 d2 = arg2` after the call), without moving the copies ahead of it.",
+  "by": "claude-haiku-2",
+  "created_at": 1795921119.142338,
+  "score_before": 215,
+  "score_after": 215,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8a6e115a4fba3e031715f3a3da3c1930b7afa2e65a6003b11c902c1ffe81c10"
+ },
+ {
+  "function": "getTextCharOffset",
+  "text": "Saved best 215 is pure register-allocation mismatch: target s1=arg3, s2=arg2, s3=copy-of-arg3, s0=table base; candidate has s1=base, s2=arg3, s0=arg2, s3=copy, plus a missing `move $a0,$v0` after the jal. Target frame 0x28 with ra/s3/s2/s1/s0 saved at 0x20/0x1C/0x18/0x14/0x10. Tried and failed: moving `d = arg2` before the call (575), separate top-of-function copies of arg3/arg2 with a merged branch result (2904 \u2014 lost $s3 and frame became 0x20), changing t/d types to s8/u8 (2729), removing the (u8) cast on the call result (no change), and four declaration-order permutations (all exactly unchanged). try_local_repairs families (split_multiple_rejoin, signedness, declaration_order) were all worse or equal. Reverted to saved_best 1f49c8d.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795927579.833517,
+  "score_before": 215,
+  "score_after": 215,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8a6e115a4fba3e031715f3a3da3c1930b7afa2e65a6003b11c902c1ffe81c10"
  }
 ]
