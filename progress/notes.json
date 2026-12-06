@@ -2225,22 +2225,6 @@
   "score_after": 55
  },
  {
-  "function": "resetRaceHudState",
-  "text": "mm-h3 (Haiku): saved best 60, two rows: target loads D_80108220 then stores sh zero 0x18(sp) before sw zero 0xc4(a2); ours stores sw first. Tried: sp18[0]=0 before the 0xC4 store (ours hoists the sh above the lui/lw: 60), sp18 array initializer (1942).",
-  "by": "manual-0ca9696512144e3f",
-  "created_at": 1795700853.2699149,
-  "score_before": 60,
-  "score_after": 60
- },
- {
-  "function": "resetRaceHudState",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Store order of sh/sw. See note.",
-  "by": "manual-0ca9696512144e3f",
-  "created_at": 1795700853.521952,
-  "score_before": 60,
-  "score_after": 60
- },
- {
   "function": "func_800EB1AC",
   "text": "Hand-off of func_800EB1AC: best 110 (3 differing rows) in /tmp/dd-mm-h1/cands/f6_v1.c.\n\nRemaining rows (marker | target | candidate):\n  > |  | nop\n  r | sra $a0, $v0, 3 | sra $v0, $v0, 3\n  r | sll $v0, $a0, 3 | sll $v0, $v0, 3\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $a0 (2 rows):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 73 (3.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 73 (3.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 73 (3.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0).\n\nTried (approach: score):\n  - saved best (score 25): 25\n  - loop with the increment inside the test's branch, semantically the asm's loop (v = m+7 each pass): 110, one delay-slot nop differs\n  - increment before the early return or the test: 710 (reorg/loop rotation changes)\n  - while-loop spellings: 710\n  - sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (the function's profile) and -G8 -mips2 -O2: 25; sn-n64-272-0004 535; sn-n64-281 535; kmc 435\n\nFindings:\nTarget is SN 2.7.2 (the function's profile). Target loop: test table[a0] != 0 -> return a0 with v1 = a0 + 7 in the bnez delay slot; else loop: v0 = (v1 < 0) ? a0 + 14 : v1; a0 = v1 - (v0 >> 3) * 8; v1 = a0 + 7; repeat while table[a0] == 0. The saved best never updates its v2 (arg + 7) inside the loop, so it is not the asm's loop. Open: the delay-slot fill of addiu v1 into bnez, and the sra result landing in a0 (target) not v0 (tie to its dying operand).",
   "by": "manual-1992539e111f4fb5",
@@ -3899,22 +3883,6 @@
   "created_at": 1795791236.5398452,
   "score_before": 55,
   "score_after": 55
- },
- {
-  "function": "resetRaceHudState",
-  "text": "Small-model attempt at func_800F63D8_code_800F4F08: 4 tries.\n  best 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 60 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 220 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 380 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2169 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved 60 under own profile. Tried: sp18[0]=0 before the 0xC4 store (60, row order moved), table pointer local (351, extra saved register). Left: one store-order row, sh/sw/lw around the 0xC4 store; the target loads D_80108220 before the sh.",
-  "by": "manual-d7a90f8d1c7e4794",
-  "created_at": 1795791236.682061,
-  "score_before": 60,
-  "score_after": 60
- },
- {
-  "function": "resetRaceHudState",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_800F63D8_code_800F4F08: 4 tries.\n  best 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 60 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 220 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 380 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2169 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved 60 under own profile. Tried: sp18[0]=0 before the 0xC4 store (60, row order moved), table pointer local (351, extra saved register). Left: one store-order row, sh/sw/lw around the 0xC4 store; the target loads D_80108220 before the sh.",
-  "by": "manual-d7a90f8d1c7e4794",
-  "created_at": 1795791237.22479,
-  "score_before": 60,
-  "score_after": 60
  },
  {
   "function": "func_80041E88",
@@ -55595,5 +55563,37 @@
   "score_before": 120,
   "score_after": 120,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
+ },
+ {
+  "function": "resetRaceHudState",
+  "text": "mm-h3 (Haiku): saved best 60, two rows: target loads D_80108220 then stores sh zero 0x18(sp) before sw zero 0xc4(a2); ours stores sw first. Tried: sp18[0]=0 before the 0xC4 store (ours hoists the sh above the lui/lw: 60), sp18 array initializer (1942).",
+  "by": "manual-0ca9696512144e3f",
+  "created_at": 1795700853.2699149,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "resetRaceHudState",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Store order of sh/sw. See note.",
+  "by": "manual-0ca9696512144e3f",
+  "created_at": 1795700853.521952,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "resetRaceHudState",
+  "text": "Small-model attempt at func_800F63D8_code_800F4F08: 4 tries.\n  best 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 60 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 220 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 380 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2169 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved 60 under own profile. Tried: sp18[0]=0 before the 0xC4 store (60, row order moved), table pointer local (351, extra saved register). Left: one store-order row, sh/sw/lw around the 0xC4 store; the target loads D_80108220 before the sh.",
+  "by": "manual-d7a90f8d1c7e4794",
+  "created_at": 1795791236.682061,
+  "score_before": 60,
+  "score_after": 60
+ },
+ {
+  "function": "resetRaceHudState",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_800F63D8_code_800F4F08: 4 tries.\n  best 60 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 60 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 220 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 380 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2169 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved 60 under own profile. Tried: sp18[0]=0 before the 0xC4 store (60, row order moved), table pointer local (351, extra saved register). Left: one store-order row, sh/sw/lw around the 0xC4 store; the target loads D_80108220 before the sh.",
+  "by": "manual-d7a90f8d1c7e4794",
+  "created_at": 1795791237.22479,
+  "score_before": 60,
+  "score_after": 60
  }
 ]
