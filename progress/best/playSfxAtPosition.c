@@ -28,7 +28,7 @@ extern f64 D_80025DF8;
 extern f32 D_80025E00;
 extern f32 D_80025E04;
 extern char gAssetSlots[];
-extern u8 D_80093440;
+extern u8 soundBanksReady;
 extern char D_80093446[];
 extern char D_80093448[];
 extern s16 D_800936D8;
@@ -72,7 +72,7 @@ void playSfxAtPosition(s16 arg0, s16 arg1, s16 arg2, void *arg3) {
     temp_s7 = arg2;
     var_fs0 = 0.0f;
     if (countSlotsByFilter(3) < 0x18) {
-        if (D_80093440 != 0) {
+        if (soundBanksReady != 0) {
             var_fs0 = D_80025DE0;
             if (arg0 < 0x32) {
                 if ((gSoundTableMode == 2) && ((u32) ((unsigned short)(arg0 - 0x18)) < 6U)) {
@@ -136,7 +136,7 @@ block_14:
                 }
                 {
                     D_800936D8 = var_a0_2;
-                    if (D_80093440 != 0) {
+                    if (soundBanksReady != 0) {
                         var_s2_2 = tryAllocVoiceSlot(*(s32 *)(gAssetSlots + ((s16) var_s3 * 4)), (s16) var_s2);
                           if ((s16) var_s3 == (s16) segmentBTableIndex) {
                               if (arg0 == 0x27) {

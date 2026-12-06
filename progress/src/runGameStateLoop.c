@@ -51,7 +51,7 @@ s32 tickKeypadCharTimer();
 s32 resetKeypadState();
 s32 loadOverlaySegments();
 s32 resetAssetSlots();
-s32 func_80031DA8();
+s32 setSoundBanksReady();
 s32 func_80032020();
 s32 resetPadState();
 s32 setSaveKeys();
@@ -181,7 +181,7 @@ for (;;)
         loadSoundBank();
         resetKeypadState();
         loadOverlaySegments();
-        func_80031DA8(0);
+        setSoundBanksReady(0);
         resetSlotFadeState();
         initSegmentTable();
         setPendingSegmentGroup(segmentIdTable);
@@ -195,7 +195,7 @@ for (;;)
             loadMainOverlay();
             loadBaseOverlay();
             loadBootAssets();
-            func_80031DA8(0);
+            setSoundBanksReady(0);
             resetSlotFadeState();
             initSegmentTable();
             resetKeypadState();

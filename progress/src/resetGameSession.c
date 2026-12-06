@@ -21,7 +21,7 @@ M2C_UNK loadAllAssetSegments();                            /* extern */
 M2C_UNK releaseCurrentGroupSlot();                            /* extern */
 M2C_UNK initSegmentBuffers();                            /* extern */
 M2C_UNK resetKeypadState();                            /* extern */
-M2C_UNK func_80031DA8(M2C_UNK);                     /* extern */
+M2C_UNK setSoundBanksReady(M2C_UNK);                     /* extern */
 M2C_UNK setRumbleActive(s32);                         /* extern */
 M2C_UNK func_8003A25C();                            /* extern */
 M2C_UNK splitRaceHudPage(u8 *, u8 *);                  /* extern */
@@ -116,7 +116,7 @@ void resetGameSession(void) {
     initSegmentBuffers();
     loadProjectionParams();
     resetKeypadState();
-    func_80031DA8(1);
+    setSoundBanksReady(1);
     resetSlotFadeState();
     loadAllAssetSegments();
     initSlotDataPool();

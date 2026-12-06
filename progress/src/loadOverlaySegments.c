@@ -1,7 +1,7 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 dmaRomToRam();
 s32 loadAssetSegments();
-s32 func_80031DA8();
+s32 setSoundBanksReady();
 s32 relocateAssetSegment();
 s32 relocateVoiceRecord();
 s32 setSegmentRecordLink();
@@ -26,5 +26,5 @@ extern char romOverlayDataEnd[];
     relocateVoiceRecord(overlayDataRam);
     setSegmentRecordLink(overlayDataRam, overlayCodeRam);
     loadAssetSegments();
-    func_80031DA8(0);
+    setSoundBanksReady(0);
 }

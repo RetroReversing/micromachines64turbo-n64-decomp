@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s16 registerAssetSlot(s32);                             /* extern */
-M2C_UNK func_80031DA8(M2C_UNK);                     /* extern */
+M2C_UNK setSoundBanksReady(M2C_UNK);                     /* extern */
 M2C_UNK resetSlotsAndForward();                            /* extern */
 s32 spawnSceneObject(M2C_UNK, s16 *, s16 *, M2C_UNK, s32, s32); /* extern */
 M2C_UNK initResourceSlotTable();                            /* extern */
@@ -86,7 +86,7 @@ void setupRaceStart(s8 startMode) {
         D_8011EB72 = 1;
 block_10:
         gSoundTableMode = 5;
-        func_80031DA8(1);
+        setSoundBanksReady(1);
         D_8011EB60 = 0;
         M2C_FIELD(&slotAltIds, s16 *, 0) = registerAssetSlot(groupSlotTable);
         M2C_FIELD(&slotAssetIdCopies, s16 *, 0) = 0x1B;
