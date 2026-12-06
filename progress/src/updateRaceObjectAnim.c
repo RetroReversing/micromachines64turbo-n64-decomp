@@ -19,7 +19,7 @@ s32 fixedSin12();
 void func_8004B210();
 void func_80054190();
 void func_8006EA0C();
-void func_8006EA48();
+void setObjectSize();
 extern u16 viewCamera[];
 
 /* Per-frame update for a race object: advances its animation frame and timers, copies the view camera into its transform, and resets its frame count when it runs out. */
@@ -54,7 +54,7 @@ void updateRaceObjectAnim(void *arg0) {
     func_8006EA0C((*(s32 **)((s8 *)arg0 + 0x16C)), ((0x46 - (*(s16 *)((s8 *)arg0 + 0x176))) * 2) & 0xFF);
     swayY = 0xAA - (fixedSin12((*(s16 *)((s8 *)arg0 + 0x176)) * 0x22) / 40);
     (*(s16 *)((s8 *)arg0 + 0x172)) = swayY;
-    func_8006EA48((*(s32 **)((s8 *)arg0 + 0x16C)), swayY, swayY);
+    setObjectSize((*(s32 **)((s8 *)arg0 + 0x16C)), swayY, swayY);
     (*(u16 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x16C)) + 0xC)) = (u16) (*(u16 *)((s8 *)arg0 + 0x170));
     (*(u16 *)((s8 *)arg0 + 0x170)) = (u16) ((*(u16 *)((s8 *)arg0 + 0x170)) + 0xC8);
     spin = (*(u16 *)((s8 *)arg0 + 0x178)) - 0x3C;

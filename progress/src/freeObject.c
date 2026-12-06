@@ -3,7 +3,7 @@ extern void *gObjectListHead;
 void func_80068BF8(void *arg0);
 void func_8006D748(void *arg0);
 
-void func_800D5600(void *arg0) {
+void freeObject(void *arg0) {
     void *var_a0_2;
 
     if (arg0 != NULL) {

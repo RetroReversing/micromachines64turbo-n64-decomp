@@ -17,7 +17,7 @@ s16 func_800302A4();
 s32 func_8005FE90();
 s32 func_80060B9C();
 s32 stepProjectile();
-s32 func_800D5600();
+s32 freeObject();
 s32 func_800D610C();
 s32 updateRacerScreenMarker();
 extern s32 raceObjectCount;
@@ -92,7 +92,7 @@ int abs(int);
             }
             *(s16 *)(D_80208260 + (((((var_s2 * 4) + var_s2) * 8) - var_s2) * 0x10)) = 0x40;
         }
-        func_800D5600(arg0);
+        freeObject(arg0);
         return;
     }
     func_80060B9C((s16) M2C_FIELD(arg0, u16 *, 0x12), (s16) M2C_FIELD(arg0, u16 *, 0x16), (s16) M2C_FIELD(arg0, u16 *, 0x1A));

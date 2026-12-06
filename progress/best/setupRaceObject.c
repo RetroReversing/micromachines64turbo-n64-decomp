@@ -1,7 +1,7 @@
 s32 playSfxAtPosition(s32, s32, s32, void *);
 s32 func_80040F2C(void *, s32);
 s32 func_80047588(s32);
-s32 func_8006EA48(void *, s16, s16);
+s32 setObjectSize(void *, s16, s16);
 s32 dispatchRacerEffectState(void *);
 s32 func_8007046C(void *);
 s32 func_80071BD0(void *);
@@ -78,7 +78,7 @@ unsigned long setupRaceObject(void *arg0, u32 arg1)
       p = *((void **) (((u8 *) arg0) + 0xEC));
       if (p != NULL)
     {
-      func_8006EA48(p, (s16)temp_v0, (s16)temp_v0);
+      setObjectSize(p, (s16)temp_v0, (s16)temp_v0);
       *((s8 *) (((u8 *) (*((void **) (((u8 *) arg0) + 0xEC)))) + 0x19)) = 0;
     }
       *((s8 *) (((u8 *) arg0) + 0x22A)) = 1;
@@ -108,7 +108,7 @@ unsigned long setupRaceObject(void *arg0, u32 arg1)
       p = *((void **) (((u8 *) arg0) + 0xEC));
       if (p != NULL)
     {
-      do { t = 9; } while (0); func_8006EA48(p, t, t);
+      do { t = 9; } while (0); setObjectSize(p, t, t);
     }
       *((s8 *) (((u8 *) arg0) + 0x22A)) = 0;
       func_80040F2C(arg0, 0);

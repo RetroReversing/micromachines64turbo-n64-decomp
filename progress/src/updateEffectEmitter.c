@@ -1,4 +1,4 @@
-extern void func_800D5600(void *);
+extern void freeObject(void *);
 extern void func_80068BF8(void *);
 extern void func_80038B7C(void *);
 extern void func_80038B58(void *);
@@ -26,7 +26,7 @@ extern s32 func_800D73D4(void *, void *, s16, u8);
                 slotChild = *(void **)((char *)slotPtr + 0x168);
                 slotIndex++;
                 if (slotChild != 0) {
-                    func_800D5600(slotChild);
+                    freeObject(slotChild);
                     *(void **)((char *)slotPtr + 0x168) = 0;
                 }
             } while (slotIndex < *(s16 *)((char *)arg0 + 0x1C0));
@@ -91,7 +91,7 @@ extern s32 func_800D73D4(void *, void *, s16, u8);
         for (slotIndex = 0; slotIndex < *(s16 *)((char *)arg0 + 0x1C0); slotIndex++) {
             loopChild = *(void **)((char *)arg0 + slotIndex * 4 + 0x168);
             if (loopChild != 0) {
-                func_800D5600(loopChild);
+                freeObject(loopChild);
                 *(void **)((char *)arg0 + slotIndex * 4 + 0x168) = 0;
             }
         }

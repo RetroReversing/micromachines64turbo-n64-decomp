@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK releaseSlot(s32);                         /* extern */
 M2C_UNK func_80046F14(void *);                      /* extern */
-M2C_UNK func_800D5600(void *);                      /* extern */
+M2C_UNK freeObject(void *);                      /* extern */
 
 void func_800D6C0C(void *arg0) {
     s32 temp_a0;
@@ -27,5 +27,5 @@ void func_800D6C0C(void *arg0) {
         M2C_FIELD(temp_s0, s32 *, 0x14) = -1;
     }
     func_80046F14(temp_s0);
-    func_800D5600(arg0);
+    freeObject(arg0);
 }

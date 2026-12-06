@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8006EA0C(s32, u8);                     /* extern */
 M2C_UNK func_8006EA1C(s32, M2C_UNK);                /* extern */
-M2C_UNK func_800D5600(void *);                      /* extern */
+M2C_UNK freeObject(void *);                      /* extern */
 extern u8 D_8010045E;
 
 void func_800D960C(void *arg0) {
@@ -34,6 +34,6 @@ void func_800D960C(void *arg0) {
     M2C_FIELD(arg0, u16 *, 0x50) = (u16) (temp_v1 - 1);
     if (temp_v1 == 0) {
         D_8010045E = 0xA;
-        func_800D5600(arg0);
+        freeObject(arg0);
     }
 }

@@ -1,5 +1,5 @@
 s32 func_8006EA1C(void *, u16);
-s32 func_800D5600(void *);
+s32 freeObject(void *);
 void func_800D76EC(void *arg0)
 {
   s32 var_v0;
@@ -28,7 +28,7 @@ void func_800D76EC(void *arg0)
   func_8006EA1C(*((s32 **) (((char *) arg0) + 0x4C)), *((u16 *) (((char *) arg0) + 0x52)));
   if ((*((s32 *) (((char *) arg0) + 0x18))) < (*((s16 *) (((char *) arg0) + 0x58))))
   {
-    func_800D5600(arg0);
+    freeObject(arg0);
   }
 }
 

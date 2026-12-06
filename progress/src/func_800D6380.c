@@ -1,6 +1,6 @@
 s32 func_80060BE8();
 s32 stepProjectile();
-s32 func_800D5600();
+s32 freeObject();
 void func_800D6380(void *arg0)
 {
   void *arg0_plus_10;
@@ -19,6 +19,6 @@ void func_800D6380(void *arg0)
       arg0_plus_10 = arg0 + 0x10;
       func_80060BE8(arg0_plus_10, var_v0 / 0x4, 0);
     }
-    func_800D5600(arg0);
+    freeObject(arg0);
   }
 }

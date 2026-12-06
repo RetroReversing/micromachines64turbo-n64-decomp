@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8006EA0C(s32, s32);                    /* extern */
-s32 func_8006EA48(s32, s16, s16);               /* extern */
-s32 func_800D5600();                            /* extern */
+s32 setObjectSize(s32, s16, s16);               /* extern */
+s32 freeObject();                            /* extern */
 
 void func_800D733C(void *arg0) {
     s16 temp_s0;
@@ -25,12 +25,12 @@ void func_800D733C(void *arg0) {
     temp_v0 = (*(u16 *)((s8 *)arg0 + 0x50)) - 1;
     (*(u16 *)((s8 *)arg0 + 0x50)) = temp_v0;
     if (!(temp_v0 & 0xFFFF)) {
-        func_800D5600();
+        freeObject();
         return;
     }
     temp_v0_2 = 0x14 - (*(u16 *)((s8 *)arg0 + 0x50));
     temp = (0xE6 - (temp_v0_2 * 8)) & 0xFF;
     temp_s0 = 0x50 - (temp_v0_2 * 2);
     func_8006EA0C((*(s32 *)((s8 *)arg0 + 0x4C)), temp);
-    func_8006EA48((*(s32 *)((s8 *)arg0 + 0x4C)), temp_s0, temp_s0);
+    setObjectSize((*(s32 *)((s8 *)arg0 + 0x4C)), temp_s0, temp_s0);
 }

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 playSfxAtPosition();
 s32 respawnCarOnTrack();
-s32 func_800D5600();
+s32 freeObject();
 extern s32 raceObjectCount;
 extern char raceObjects[];
 
@@ -52,6 +52,6 @@ void func_800D6D90(void *arg0) {
     temp_v0 = M2C_FIELD(arg0, u16 *, 0x4C) + 1;
     M2C_FIELD(arg0, u16 *, 0x4C) = temp_v0;
     if ((temp_v0 & 0xFFFF) == M2C_FIELD(arg0, u16 *, 0x50)) {
-        func_800D5600(arg0);
+        freeObject(arg0);
     }
 }

@@ -16,7 +16,7 @@ s32 playSfxAtPosition();
 s32 updateRaceObjectCatchUp();
 s32 func_8005FE90();
 s32 stepProjectile();
-s32 func_800D5600();
+s32 freeObject();
 s32 func_800D610C();
 s32 updateRacerScreenMarker();
 
@@ -30,7 +30,7 @@ void func_800D6040(void *arg0) {
         func_8005FE90(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 0x18), 0xC8, 1);
         do { do { do { func_800D610C((arg0 + 0x10));
         updateRaceObjectCatchUp((arg0 + 0x10), 0x258); } while (0); } while (0); } while (0);
-        do { func_800D5600(arg0); } while (0);
+        do { freeObject(arg0); } while (0);
         return;
     }
     updateRacerScreenMarker(arg0, sp18);

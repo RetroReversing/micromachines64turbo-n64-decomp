@@ -16,7 +16,7 @@ s32 buildRotationMatrix(s32, s32 *);              /* extern */
 s32 loadTransformMatrix(s32 *);                   /* extern */
 s32 setTransformOrigin(s32 *);                   /* extern */
 s32 transformPointByMatrix(s16 *, void *);               /* extern */
-s32 func_800D5600(void *);                      /* extern */
+s32 freeObject(void *);                      /* extern */
 
 void func_800D74EC(void *arg0) {
     struct { s16 sp10[3]; unsigned char gap_16[2]; char sp18[0x14]; s32 sp2C[3]; } repair_stack_record;
@@ -38,6 +38,6 @@ void func_800D74EC(void *arg0) {
     temp = (void *) (*(u16 *)((s8 *)arg0 + 0x56)); temp_v0 = (u32) temp - 1;
     (*(u16 *)((s8 *)arg0 + 0x56)) = temp_v0;
     if ((temp_v0 << 0x10) <= 0) {
-        func_800D5600(arg0);
+        freeObject(arg0);
     }
 }

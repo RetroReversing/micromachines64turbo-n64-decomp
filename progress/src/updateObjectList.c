@@ -20,7 +20,7 @@ M2C_UNK func_800D6380(void *);                      /* extern */
 M2C_UNK func_800D672C(void *);                      /* extern */
 M2C_UNK updateMissile(void *);                      /* extern */
 M2C_UNK func_800D6D90(void *);                      /* extern */
-M2C_UNK func_800D7064(void *);                      /* extern */
+M2C_UNK updateObjectMotion(void *);                      /* extern */
 M2C_UNK func_800D733C(void *);                      /* extern */
 M2C_UNK func_800D74EC(void *);                      /* extern */
 M2C_UNK func_800D76EC(void *);                      /* extern */
@@ -114,7 +114,7 @@ void updateObjectList(void) {
                 obj = nextObj;
                 break;
             case 16:
-                func_800D7064(obj);
+                updateObjectMotion(obj);
                 obj = nextObj;
                 break;
             case 17:

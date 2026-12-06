@@ -20,7 +20,7 @@ s32 fixedCos12(s32);                             /* extern */
 M2C_UNK loadTransformMatrix(void *);                      /* extern */
 M2C_UNK setTransformOrigin(void *);                      /* extern */
 M2C_UNK transformPointByMatrix(void *, M2C_UNK *);           /* extern */
-void func_8006EA48(void *, s16, s16);            /* extern */
+void setObjectSize(void *, s16, s16);            /* extern */
 extern s16 markerScreenX;
 extern s16 markerScreenY;
 extern u8 D_800B26F4[];
@@ -65,11 +65,11 @@ extern s32 D_800B2854;
                         M2C_FIELD(M2C_FIELD(raceObj, M2C_UNK **, 0xEC), u16 *, 8) = (u16) -(s32) M2C_FIELD(entity, u16 *, 8);
                     }
                     if (M2C_FIELD(raceObj, s16 *, 0x11C) == 6) {
-                        scaledVal = fixedCos12((s32) (M2C_FIELD(raceObj, s16 *, 0x7C) * 3) >> 1) * 75; func_8006EA48(M2C_FIELD(raceObj, M2C_UNK **, 0xEC), 0x4B, scaledVal >> 12);
+                        scaledVal = fixedCos12((s32) (M2C_FIELD(raceObj, s16 *, 0x7C) * 3) >> 1) * 75; setObjectSize(M2C_FIELD(raceObj, M2C_UNK **, 0xEC), 0x4B, scaledVal >> 12);
                     }
                     curVal = M2C_FIELD(raceObj, s32 *, 0x1F4);
                     if (curVal != M2C_FIELD(raceObj, s32 *, 0x1F8)) {
-scaledVal = curVal * 75 / 4096; func_8006EA48(M2C_FIELD(raceObj, M2C_UNK **, 0xEC), scaledVal, scaledVal);
+scaledVal = curVal * 75 / 4096; setObjectSize(M2C_FIELD(raceObj, M2C_UNK **, 0xEC), scaledVal, scaledVal);
                         M2C_FIELD(raceObj, s32 *, 0x1F8) = (s32) M2C_FIELD(raceObj, s32 *, 0x1F4);
                     }
                     M2C_FIELD(M2C_FIELD(raceObj, M2C_UNK **, 0xEC), s8 *, 0x19) = 1;

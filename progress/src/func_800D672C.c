@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 lcgRandomMod(M2C_UNK);                         /* extern */
 M2C_UNK func_8006EA0C(s32, u8);                     /* extern */
 M2C_UNK func_8006EA60(s32, M2C_UNK, M2C_UNK);       /* extern */
-M2C_UNK func_800D5600(void *);                      /* extern */
+M2C_UNK freeObject(void *);                      /* extern */
 
 void func_800D672C(void *arg0) {
     M2C_UNK var_a2;
@@ -36,6 +36,6 @@ void func_800D672C(void *arg0) {
     M2C_FIELD(arg0, u16 *, 0x50) = (u16) (M2C_FIELD(arg0, u16 *, 0x50) - (lcgRandomMod(6) + 6));
     func_8006EA0C(M2C_FIELD(arg0, s32 *, 0x4C), M2C_FIELD(arg0, u8 *, 0x51));
     if ((s16) M2C_FIELD(arg0, u16 *, 0x50) < 0xF) {
-        func_800D5600(arg0);
+        freeObject(arg0);
     }
 }

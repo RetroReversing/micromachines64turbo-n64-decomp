@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8006EA48(void *arg0, s16 arg1, s16 arg2) {
+void setObjectSize(void *arg0, s16 arg1, s16 arg2) {
     if (arg0 != NULL) {
         M2C_FIELD(arg0, s16 *, 0x10) = arg1;
         M2C_FIELD(arg0, s16 *, 0x12) = arg2;
