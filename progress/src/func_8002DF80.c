@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80066D30();                            /* extern */
+M2C_UNK captureTimeBase();                            /* extern */
 extern s8 cameraAssistSuppressed;
 extern s8 D_8009328B;
 extern s32 D_800AD19C;
@@ -29,7 +29,7 @@ void func_8002DF80(void) {
         if (temp_v0 == 2) {
             D_800AD19C = 0;
             cameraAssistSuppressed = 1;
-            func_80066D30();
+            captureTimeBase();
             D_8009328B = 1;
         }
     } else {

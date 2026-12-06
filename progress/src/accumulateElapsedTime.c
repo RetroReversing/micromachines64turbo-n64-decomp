@@ -1,13 +1,13 @@
 extern f64 D_80027188;
 extern u64 gAccumulatedTime[1];
-extern u64 gTimeBase;
-extern s8 gTimeFlag;
+extern u64 gTimeBaseHi;
+extern s8 gTimeBaseCaptured;
 extern u64 osGetTime(void);
 extern s32 func_800750F0(u64, u64);
 extern f64 func_80075320(u64);
 extern s64 doubleToFixed64(f64);
 
-/* Adds the time elapsed since gTimeBase to the accumulated 64-bit timer, then clears gTimeFlag. */
+/* Adds the time elapsed since gTimeBaseHi to the accumulated 64-bit timer, then clears gTimeBaseCaptured. */
 void accumulateElapsedTime(void) {
     u64 nowTicks;
     u32 scratch;
@@ -37,10 +37,10 @@ void accumulateElapsedTime(void) {
 
     scaledNow = elapsedSecs * D_80027188;
 
-    if (func_800750F0(gTimeBase, 0) > 0) {
-        elapsedSecs = scaledNow - func_80075320(gTimeBase);
+    if (func_800750F0(gTimeBaseHi, 0) > 0) {
+        elapsedSecs = scaledNow - func_80075320(gTimeBaseHi);
     } else {
-        elapsedSecs = func_80075320((gTimeBase & 1) | (gTimeBase >> 1));
+        elapsedSecs = func_80075320((gTimeBaseHi & 1) | (gTimeBaseHi >> 1));
         elapsedSecs = scaledNow - (elapsedSecs + elapsedSecs);
     }
 
@@ -49,5 +49,5 @@ void accumulateElapsedTime(void) {
     accumTime[0] = (u64)doubleToFixed64(newAccum);
 
     scratch = 0;
-    gTimeFlag = scratch;
+    gTimeBaseCaptured = scratch;
 }

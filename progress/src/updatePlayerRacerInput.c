@@ -3,7 +3,7 @@ void func_80030A40(s16);
 void updateSoundChannelVolume(s16, void *, s16);
 void func_8003D780(void *);
 s32 atan2Angle(s32, s32);
-void func_80066D30(void);
+void captureTimeBase(void);
 s32 func_800685BC(s32);
 void recordInputSample(s32, s16, s16);
 s32 readRecordedInputFrame(u16 *, u16 *);
@@ -115,7 +115,7 @@ void updatePlayerRacerInput(void *arg0)
   if ((temp_s4 & 0x1000) && (D_800AD1A0 == 0))
   {
     cameraAssistSuppressed = 1;
-    func_80066D30();
+    captureTimeBase();
     D_800B28B0 = (s32) (*((s16 *) (((char *) arg0) + 0x216)));
   }
   if ((*((u8 *) (((char *) arg0) + 0x130))) != 0)
