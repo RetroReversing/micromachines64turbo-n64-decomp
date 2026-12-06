@@ -38,7 +38,7 @@ extern f32 D_800271BC;
 extern f32 D_800271C0;
 extern M2C_UNK viewCamera;
 extern u8 D_8009745C;
-extern s32 D_800974B0;
+extern s32 gHeadingAngle;
 extern u16 D_800974B2;
 extern void *gfxCursor;
 extern M2C_UNK renderState;
@@ -311,7 +311,7 @@ void func_80067540(void *arg0) {
                     M2C_FIELD(var_s1_2, f32 *, 0x14) = (f32) (temp_fs0 / temp_fs2);
                     temp_v1_23 = (s32) (temp_v0_6 << 0x10) >> 0x14;
                     var_a0 = temp_v1_23;
-                    if ((temp_v1_23 - D_800974B0) > 0) {
+                    if ((temp_v1_23 - gHeadingAngle) > 0) {
                         var_a0 = temp_v1_23 - D_800974B2;
                     } else {
                         var_a0 = D_800974B2 - var_a0;

@@ -27,8 +27,8 @@ extern s32 D_800941CC;
 extern s32 D_800941D0;
 extern s32 D_80094450;
 extern s32 D_80094454;
-extern s32 D_800974B0;
-extern s32 D_800974B4;
+extern s32 gHeadingAngle;
+extern s32 gElevationAngle;
 extern s32 D_800974B8;
 extern s32 D_800974BC;
 extern s32 D_800974C0;
@@ -71,8 +71,8 @@ void func_800D1A14(u32 arg0) {
     func_800D198C(0x9C4, 0x9C4, 0x9C4);
     func_800D19A4(0, 0, 0);
     func_800D19BC(0, 0, 0);
-    D_800974B0 = -1;
-    D_800974B4 = -1;
+    gHeadingAngle = -1;
+    gElevationAngle = -1;
     func_800D19D4(0x64, 0x64, 0x64);
     D_800BD914 = 0;
     D_80094194 = 0x30D40;
@@ -94,8 +94,8 @@ void func_800D1A14(u32 arg0) {
 case 0: break;
 
     case 0x1:
-        D_800974B0 = 0x9C4;
-        D_800974B4 = 0x2BC;
+        gHeadingAngle = 0x9C4;
+        gElevationAngle = 0x2BC;
         D_800974B8 = 0x898;
         D_800974BC = 0x1F4;
         D_800974C0 = 0x1F4;
@@ -115,8 +115,8 @@ case 0: break;
     case 0x45:
         goto shared_tail;
     case 0x2:
-        D_800974B0 = 0x9C4;
-        D_800974B4 = 0x2BC;
+        gHeadingAngle = 0x9C4;
+        gElevationAngle = 0x2BC;
         D_800974B8 = 0x898;
         D_800974BC = 0x1F4;
         D_800974C0 = 0x1F4;
@@ -133,8 +133,8 @@ case 0: break;
         D_80094454 = var_v0;
         break;
     case 0x3:
-        D_800974B0 = 0x9C4;
-        D_800974B4 = 0x2BC;
+        gHeadingAngle = 0x9C4;
+        gElevationAngle = 0x2BC;
         D_800974B8 = 0x898;
         D_800974BC = 0x1F4;
         D_800974C0 = 0x1F4;
@@ -150,8 +150,8 @@ case 0: break;
         D_80132834 = 0x1388;
         break;
     case 0x4:
-        D_800974B0 = 0x9C4;
-        D_800974B4 = 0x1F4;
+        gHeadingAngle = 0x9C4;
+        gElevationAngle = 0x1F4;
         D_800974B8 = 0x898;
         D_800974BC = 0x1F4;
         D_800974C0 = 0x1F4;
@@ -170,8 +170,8 @@ case 0: break;
         D_800B2864 = 0x3E8;
         /* fallthrough */
     case 0x6:
-        D_800974B0 = 0x9C4;
-        D_800974B4 = 0x2BC;
+        gHeadingAngle = 0x9C4;
+        gElevationAngle = 0x2BC;
         D_800974B8 = 0x9C4;
         D_800974BC = 0x1F4;
         D_800974C0 = 0x1F4;
@@ -187,8 +187,8 @@ case 0: break;
         D_80132834 = 0x1388;
         break;
     case 0x7:
-        D_800974B0 = 0x9C4;
-        D_800974B4 = 0x2BC;
+        gHeadingAngle = 0x9C4;
+        gElevationAngle = 0x2BC;
         D_800974B8 = 0x898;
         D_800974BC = 0x1F4;
         D_800974C0 = 0x1F4;
@@ -205,8 +205,8 @@ case 0: break;
         D_80094454 = var_v0;
         break;
     case 0xB:
-        D_800974B0 = 0x1F4;
-        D_800974B4 = 0x2BC;
+        gHeadingAngle = 0x1F4;
+        gElevationAngle = 0x2BC;
         D_800974B8 = 0x898;
         D_800974BC = 0x1F4;
         D_800974C0 = 0x1F4;
@@ -220,8 +220,8 @@ case 0: break;
         func_800D19EC(5, 0, 5);
         break;
     case 0xC:
-        D_800974B0 = 0x1F4;
-        D_800974B4 = 0x2BC;
+        gHeadingAngle = 0x1F4;
+        gElevationAngle = 0x2BC;
         D_800974B8 = 0x898;
         D_800974BC = 0x1F4;
         D_800974C0 = 0x1F4;
@@ -235,8 +235,8 @@ case 0: break;
         func_800D19EC(5, 0, 5);
         break;
     case 0xD:
-        D_800974B0 = 0x1F4;
-        D_800974B4 = 0x2BC;
+        gHeadingAngle = 0x1F4;
+        gElevationAngle = 0x2BC;
         D_800974B8 = 0x898;
         D_800974BC = 0x1F4;
         D_800974C0 = 0x1F4;
@@ -248,8 +248,8 @@ case 0: break;
         func_800D19EC(3, 3, 3);
         break;
     case 0xE:
-        D_800974B0 = 0x1F4;
-        D_800974B4 = 0x12C;
+        gHeadingAngle = 0x1F4;
+        gElevationAngle = 0x12C;
         D_800974B8 = 0x898;
         D_800974BC = 0x1F4;
         D_800974C0 = 0x1F4;
@@ -262,8 +262,8 @@ case 0: break;
         D_80132898 = 0;
         break;
     case 0xF:
-        D_800974B0 = 0x1F4;
-        D_800974B4 = 0x2BC;
+        gHeadingAngle = 0x1F4;
+        gElevationAngle = 0x2BC;
         D_800974B8 = 0x898;
         D_800974BC = 0x1F4;
         D_800974C0 = 0x1F4;
@@ -279,8 +279,8 @@ case 0: break;
         break;
     case 0x10:
     case 0x11:
-        D_800974B0 = 0x1F4;
-        D_800974B4 = 0x258;
+        gHeadingAngle = 0x1F4;
+        gElevationAngle = 0x258;
         D_800974B8 = 0x898;
         D_800974BC = 0x1F4;
         D_800974C0 = 0x1F4;
@@ -297,8 +297,8 @@ case 0: break;
     case 0x15:
     case 0x16:
     case 0x17:
-        D_800974B0 = 0x1F4;
-        D_800974B4 = 0x2BC;
+        gHeadingAngle = 0x1F4;
+        gElevationAngle = 0x2BC;
         D_800974B8 = 0x514;
         D_800974BC = 0x1F4;
         D_800974C0 = 0x1F4;
@@ -314,8 +314,8 @@ case 0: break;
         break;
     case 0x18:
     case 0x19:
-        D_800974B0 = 0x1F4;
-        D_800974B4 = 0x2BC;
+        gHeadingAngle = 0x1F4;
+        gElevationAngle = 0x2BC;
         D_800974B8 = 0x898;
         D_800974BC = 0x1F4;
         D_800974C0 = 0x1F4;
@@ -330,8 +330,8 @@ case 0: break;
         D_80094198 = 0x1E;
         break;
     case 0x1F:
-        D_800974B0 = 0x92E;
-        D_800974B4 = 0x258;
+        gHeadingAngle = 0x92E;
+        gElevationAngle = 0x258;
         D_800974B8 = 0xA8C;
         D_800974BC = 0x320;
         D_800974C0 = 0xC1C;
@@ -349,8 +349,8 @@ block_22:
         var_a2 = 2;
         goto block_40;
     case 0x20:
-        D_800974B0 = 0x92E;
-        D_800974B4 = 0x2BC;
+        gHeadingAngle = 0x92E;
+        gElevationAngle = 0x2BC;
         D_800974B8 = 0x190;
         D_800974BC = 0xA;
         D_800974C0 = 0xC1C;
@@ -363,8 +363,8 @@ block_22:
         D_80132834 = 0x1F40;
         break;
     case 0x21:
-        D_800974B0 = 0x92E;
-        D_800974B4 = 0x2BC;
+        gHeadingAngle = 0x92E;
+        gElevationAngle = 0x2BC;
         D_800974B8 = 0x320;
         D_800974BC = -0x12C;
         D_800974C0 = 0xE74;
@@ -379,8 +379,8 @@ block_22:
         var_a2 = 0;
         goto block_40;
     case 0x22:
-        D_800974B0 = 0x92E;
-        D_800974B4 = 0x384;
+        gHeadingAngle = 0x92E;
+        gElevationAngle = 0x384;
         D_800974B8 = 0x44C;
         D_800974BC = -0x258;
         D_800974C0 = 0x92E;
@@ -395,8 +395,8 @@ block_22:
         D_80094198 = 0x1E;
         break;
     case 0x23:
-        D_800974B0 = 0x92E;
-        D_800974B4 = 0x1C2;
+        gHeadingAngle = 0x92E;
+        gElevationAngle = 0x1C2;
         D_800974B8 = 0xBB8;
         D_800974BC = 0x2BC;
         D_800974C0 = 0x92E;
@@ -409,8 +409,8 @@ block_22:
         D_80094194 = 0x83D60;
         goto shared_tail;
     case 0x24:
-        D_800974B0 = 0x92E;
-        D_800974B4 = 0x2BC;
+        gHeadingAngle = 0x92E;
+        gElevationAngle = 0x2BC;
         D_800974B8 = 0x5DC;
         D_800974BC = 0x2BC;
         D_800974C0 = 0xBB8;
@@ -428,8 +428,8 @@ block_22:
         D_800941D0 = 1;
         break;
     case 0x25:
-        D_800974B0 = 0x92E;
-        D_800974B4 = 0x2BC;
+        gHeadingAngle = 0x92E;
+        gElevationAngle = 0x2BC;
         D_800974B8 = 0x190;
         D_800974BC = 0x2BC;
         D_800974C0 = 0xBB8;
@@ -442,8 +442,8 @@ block_22:
         var_a2_5 = 0;
         goto block_22;
     case 0x33:
-        D_800974B0 = 0x578;
-        D_800974B4 = 0x2BC;
+        gHeadingAngle = 0x578;
+        gElevationAngle = 0x2BC;
         D_800974B8 = 0x898;
         D_800974BC = 0x2BC;
         D_800974C0 = 0xBB8;
@@ -460,8 +460,8 @@ block_22:
     case 0x35:
     case 0x36:
     case 0x37:
-        D_800974B0 = 0x578;
-        D_800974B4 = 0x2BC;
+        gHeadingAngle = 0x578;
+        gElevationAngle = 0x2BC;
         D_800974B8 = 0x898;
         D_800974BC = 0x2BC;
         D_800974C0 = 0xBB8;
@@ -478,8 +478,8 @@ block_22:
         M2C_FIELD(&D_80125020, u8 *, 2) = var_v0_2;
         break;
     case 0x38:
-        D_800974B0 = 0x578;
-        D_800974B4 = 0x2BC;
+        gHeadingAngle = 0x578;
+        gElevationAngle = 0x2BC;
         D_800974B8 = 0x898;
         D_800974BC = 0x2BC;
         D_800974C0 = 0xBB8;
@@ -501,8 +501,8 @@ block_33:
         D_80094194 = 0x1F40;
         break;
     case 0x3D:
-        D_800974B0 = 0x5DC;
-        D_800974B4 = 0x2BC;
+        gHeadingAngle = 0x5DC;
+        gElevationAngle = 0x2BC;
         D_800974B8 = 0x898;
         D_800974BC = -0x4B0;
         D_800974C0 = 0x1F4;
@@ -516,8 +516,8 @@ block_33:
         var_a2 = 4;
         goto block_40;
     case 0x3E:
-        D_800974B0 = 0x5DC;
-        D_800974B4 = 0x2BC;
+        gHeadingAngle = 0x5DC;
+        gElevationAngle = 0x2BC;
         D_800974B8 = 0x898;
         D_800974BC = -0x4B0;
         D_800974C0 = 0x1F4;
@@ -531,8 +531,8 @@ block_33:
         D_8009419C = 0x32;
         break;
     case 0x3F:
-        D_800974B0 = 0x5DC;
-        D_800974B4 = 0x2BC;
+        gHeadingAngle = 0x5DC;
+        gElevationAngle = 0x2BC;
         D_800974B8 = 0x898;
         D_800974BC = -0x4B0;
         D_800974C0 = 0x1F4;
@@ -546,8 +546,8 @@ block_33:
         D_800C2EB4 = 1;
         break;
     case 0x40:
-        D_800974B0 = 0x6A4;
-        D_800974B4 = 0x2BC;
+        gHeadingAngle = 0x6A4;
+        gElevationAngle = 0x2BC;
         D_800974B8 = 0x7D0;
         D_800974BC = 0x1F4;
         D_800974C0 = 0x578;
@@ -561,8 +561,8 @@ block_33:
         var_a2 = 3;
         goto block_40;
     case 0x41:
-        D_800974B0 = 0x6A4;
-        D_800974B4 = 0x1F4;
+        gHeadingAngle = 0x6A4;
+        gElevationAngle = 0x1F4;
         D_800974B8 = 0x7D0;
         D_800974BC = 0x1F4;
         D_800974C0 = 0x1F4;
@@ -591,8 +591,8 @@ shared_tail:
     case 0x4D:
     case 0x4E:
     case 0x4F:
-        D_800974B0 = 0x1F4;
-        D_800974B4 = 0x2BC;
+        gHeadingAngle = 0x1F4;
+        gElevationAngle = 0x2BC;
         D_800974B8 = 0x7D0;
         D_800974BC = 0x1F4;
         D_800974C0 = 0x1F4;

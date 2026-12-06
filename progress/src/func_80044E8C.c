@@ -1,5 +1,5 @@
 void angleToDirection(s32, s32, s8 *);
-extern s32 D_800974B0, D_800974B4, D_800974B8, D_800974BC, D_800974C0, D_800974C4;
+extern s32 gHeadingAngle, gElevationAngle, D_800974B8, D_800974BC, D_800974C0, D_800974C4;
 extern s8 D_800B2F60, D_800B2F61, D_800B2F62, D_800B2F64, D_800B2F65, D_800B2F66;
 extern s8 D_800B2F68, D_800B2F69, D_800B2F6A, D_800B2F6C, D_800B2F6D, D_800B2F6E;
 extern s8 D_800B2F78, D_800B2F79, D_800B2F7A, D_800B2F7C, D_800B2F7D, D_800B2F7E;
@@ -9,7 +9,7 @@ extern s16 D_800C2ECE, D_800C2ED0, D_800C2ED2, D_800C2ED4, D_800C2ED6, D_800C2ED
 #define STORE(out,in,den,mul) do { extern f64 D_##den, D_##mul; q = (f64)(f32)D_##in; p = (0x##den >= 0x80026A40 ? 256.0 : 4096.0); q /= p; p = 255.0; p = p * q; D_##out = (u32)p; } while (0)
 void func_80044E8C(void) {
     f64 q, p;
-    angleToDirection(-D_800974B4, D_800974B0, &D_800B2F68);
+    angleToDirection(-gElevationAngle, gHeadingAngle, &D_800B2F68);
     angleToDirection(-D_800974BC, D_800974B8, &D_800B2F78);
     angleToDirection(-D_800974C4, D_800974C0, &D_800B2F88);
     STORE(800B2F68,800C2EC8,80026890,80026898);

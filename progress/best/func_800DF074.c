@@ -18,7 +18,7 @@ extern void *D_80093210[];
 extern int D_80093214;
 s32 gfxEmitClearFrame();
 s32 func_800DE0D0();
-s32 func_800DE314();
+s32 updateViewVector();
 s32 buildCameraDisplayList();
 s32 func_800DE9C4();
 s32 buildTrackCellTable();
@@ -105,7 +105,7 @@ void func_800DF074(void)
   gTrackDataCursor = D_803DA800;
   gTrackTileCount = 0;
   var_s3 = 0;
-  func_800DE314(&D_8011AE80.unk0);
+  updateViewVector(&D_8011AE80.unk0);
   D_8011AE70.unk0 = (f32) ((0.0f - ((f64) D_8011AE80.unk0)) * D_800CD8D8);
   D_8011AE70.unk4 = (f32) ((0.0f - ((f64) D_8011AE80.unk4)) * D_800CD8D8);
   D_8011AE70.unk8 = (f32) ((0.0f - ((f64) D_8011AE80.unk8)) * D_800CD8D8);

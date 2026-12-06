@@ -26,8 +26,8 @@ M2C_UNK func_80068C90(u16, s16 *, s16 *);           /* extern */
 s32 func_8012C9E0(s32, s32);                        /* extern */
 s16 *func_8012D90C();                               /* extern */
 extern s32 raceHudPage;
-extern s32 D_800974B0;
-extern s32 D_800974B4;
+extern s32 gHeadingAngle;
+extern s32 gElevationAngle;
 extern s8 D_800AD1D6;
 extern u8 D_800B2CF0;
 extern s16 D_800B2D08;
@@ -245,11 +245,11 @@ second_byte:
     sp12 = func_80047780(&sp12, 2);
     var_s2 += 2;
     temp_s2_2 = var_s2;
-    if (D_800974B0 == -1) {
-        D_800974B0 = (s32) sp10;
+    if (gHeadingAngle == -1) {
+        gHeadingAngle = (s32) sp10;
     }
-    if (D_800974B4 == -1) {
-        D_800974B4 = (s32) sp12;
+    if (gElevationAngle == -1) {
+        gElevationAngle = (s32) sp12;
     }
     func_800477C8(&sp14, temp_s2_2, 1);
     sp14 = func_80047780(&sp14, 1);

@@ -29,8 +29,8 @@ extern s32 D_800941D4;
 extern s32 D_800941DC;
 extern s32 viewCamera;
 extern void *gameState;
-extern s32 D_800974B0;
-extern s32 D_800974B4;
+extern s32 gHeadingAngle;
+extern s32 gElevationAngle;
 extern s32 currentRacerIndex;
 extern s8 inputLocked;
 extern s32 inputLockTimer;
@@ -296,17 +296,17 @@ void func_8003A25C(void)
   {
     currentRacerIndex = 0;
   }
-  if (D_800974B4 < 0x190)
+  if (gElevationAngle < 0x190)
   {
     var_s1 = 0x190;
   }
   else
   {
-    var_s1 = D_800974B4;
+    var_s1 = gElevationAngle;
   }
-  var_s0 = fixedSin12(D_800974B0);
+  var_s0 = fixedSin12(gHeadingAngle);
   D_800B2850 = ((s32) (var_s0 * 0xC)) / func_800495C0(var_s1);
-  temp_s0_2 = fixedCos12(D_800974B0);
+  temp_s0_2 = fixedCos12(gHeadingAngle);
   D_800B2854 = ((s32) ((-temp_s0_2) * 0xC)) / func_800495C0(var_s1);
   rankedRacerCount = 0;
   gridRotation = 0;
