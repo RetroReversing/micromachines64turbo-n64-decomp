@@ -1,4 +1,4 @@
-s32 func_800E3130(void *, s32);
+s32 findSortDepthMidpoint(void *, s32);
 s32 func_800E346C(void *, s32);
 s32 func_800E325C(void *, s16);
 f32 func_800E3368(void *);
@@ -29,7 +29,7 @@ void queueObjectForSort(void *object)
   *((s32 *) (((s8 *) (&sortQueueObjects)) + entryOffset)) = object;
   if (((u32) gNodeTableCount) < inline_fn((u32 *) (((char *) object) + 0x30)))
   {
-    sortKey = func_800E3130((void *) sortKey, func_800E346C(object, (s32) (*((s16 *) (((char *) object) + 0x2C)))));
+    sortKey = findSortDepthMidpoint((void *) sortKey, func_800E346C(object, (s32) (*((s16 *) (((char *) object) + 0x2C)))));
     if (D_800B2D94 == 6)
     {
       sortKey = (s32) func_800E3518(object, (f32) sortKey);
@@ -38,7 +38,7 @@ void queueObjectForSort(void *object)
   }
   else
   {
-    depth = func_800E3130((void *) sortKey, func_800E325C(object, *((s16 *) (((char *) object) + 0x2C))));
+    depth = findSortDepthMidpoint((void *) sortKey, func_800E325C(object, *((s16 *) (((char *) object) + 0x2C))));
     *((f32 *) (((s8 *) (&sortQueueDepths)) + (sortQueueCount * 8))) = ((f32) depth) + func_800E3368(object);
   }
   *((s8 *) (((s8 *) (&sortQueueKinds)) + (sortQueueCount * 8))) = D_801005D3;
