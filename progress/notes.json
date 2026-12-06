@@ -5448,15 +5448,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:53db78899dbb0cfd19c8af9a3cbc029b3b3621b0537c43547d4ccdea2e87de05"
  },
  {
-  "function": "queueActiveSlotsForSort",
-  "text": "Best score 335 (60 vs 61 instructions). Remaining differences are repeated i*4 computations allocated to $a1/$a2 instead of $v0, one missing dead `sll $v0,$s0,2`, and resulting branch-displacement bytes. Local repairs did not improve. Plain struct/offset rewrite regressed to 2125. Replacing all three var_v0_2 assignments with var_v0 regressed to 760 and changed branch shape.\nCollapsed the three `var_v0_2 = var_s0 * 4` sites into `var_v0`; score 335 -> 760 with 17 differing rows.\nIntroduced beql/j control flow and moved the pointer load to $v1; did not recover target $v0 recomputations.",
-  "by": "opencode-hungerg-free-2",
-  "created_at": 1795899272.996928,
-  "score_before": 335,
-  "score_after": 335,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:1a228c90c69bb84f026009a021d2b9da16e6c100631ab16d3c79aab98da26e8b"
- },
- {
   "function": "func_80047250",
   "text": "Best score 205 (revision 39f635e864567fb6a44a): all arithmetic and control flow match; remaining diff is 21 register differences plus the missing initial `move $a1,$zero`. Caching the u8 count in an s32 local removed the redundant in-loop global reload. Initializing the s8 index at declaration did not change output. A u8 count moved the load to v0/a3 but added a redundant `andi`; an explicit allocator-address local and a for-loop both regressed. Current exploratory revision is worse; saved_best is the 205 candidate.\ns32 cached count, declaration-order initialization of the s8 index, u8 cached count, allocator-address local, and for-loop form\nOnly the s32 cached count improved the inherited 585 baseline to 205; later variants were neutral or worse",
   "by": "opencode-hungerg-free-1",
@@ -9471,15 +9462,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7fefb39858204317d5b41a2033a7b5fa53dc6ad9c2dec353c73587e40b686a2d"
  },
  {
-  "function": "queueActiveSlotsForSort",
-  "text": "Record stride 84 bytes: offset = (((i*4)+i)*4+i)*4. Loop is do-while guarded by i>=0; next index read from D_802028E0+off. Call arg D_80202898+off when (u16@D_802028D0 and u16@D_802028D2 nonzero) and (ptr@D_802028DC is NULL or ptr->u8[0xAE]!=0 or D_800AD1D6==0). Target keeps loop index in $s0 and hoists call base into $s1. Saved 335 (m2c-style, repeated i*4 chains) is still best. Clean rewrites scored 1791 (while + i*84), 2125 (do-while, nested offset), 2390 (base local): index lands in $a0/$v1 not $s0.\nclean do-while/while rewrites with nested or i*84 offsets, base-local hoist\nall scored 1791-2390, worse than saved 335",
-  "by": "claude-haiku-8",
-  "created_at": 1795917555.34654,
-  "score_before": 1791,
-  "score_after": 1791,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1a228c90c69bb84f026009a021d2b9da16e6c100631ab16d3c79aab98da26e8b"
- },
- {
   "function": "func_800EB974",
   "text": "Session haiku-3: fresh C from assembly. Best still the inherited 610. Target: load D_80096A0C once, test byte +0x70 != 0, reload the byte, then (v-8)<2 and (v-3)<2 range tests, v==2||v==0xB test, then D_80093274<5. Tried: pointer local with early return 0 (1125, 930, 910). Best structure (910, rev 9aa1443b3106f304d157) matches the control flow but GCC emits andi/extra jumps for the u8 temp. Next step: use an s32 temp `s32 t = p[0x70];` for the range tests, or compile the inherited 610 revision and fix only the lui/lw register ($v1 for the global) and the final `bnez` vs `beqz` sense.",
   "by": "claude-haiku-3",
@@ -10362,15 +10344,6 @@
   "score_before": 1150,
   "score_after": 1150,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9f34aac172ee1cd753094940aeb27f94c71e5eedeee25284ec1e7e809a57c804"
- },
- {
-  "function": "queueActiveSlotsForSort",
-  "text": "Matched revision 310d959199cb7d03175d. Key: keep the m2c-style repeated i*4 stride chain and short-circuit call condition, but use separate `offset` and `nextOffset` locals for the top-of-loop record offset and loop-tail next-link offset. Reusing one local scored 10 (tail final shift/address used $v1 instead of $v0).",
-  "by": "opencode-hungerg-free-4",
-  "created_at": 1795918828.916928,
-  "score_before": 1791,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1a228c90c69bb84f026009a021d2b9da16e6c100631ab16d3c79aab98da26e8b"
  },
  {
   "function": "findNearestSegmentInCell",
@@ -55757,5 +55730,32 @@
   "score_before": 335,
   "score_after": 335,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:6dc2018191b2fe7b26ec9a45162dcd47de7ffd716ff0f8bda8658826a6e3eca5"
+ },
+ {
+  "function": "queueActiveSlotsForSort",
+  "text": "Best score 335 (60 vs 61 instructions). Remaining differences are repeated i*4 computations allocated to $a1/$a2 instead of $v0, one missing dead `sll $v0,$s0,2`, and resulting branch-displacement bytes. Local repairs did not improve. Plain struct/offset rewrite regressed to 2125. Replacing all three var_v0_2 assignments with var_v0 regressed to 760 and changed branch shape.\nCollapsed the three `var_v0_2 = var_s0 * 4` sites into `var_v0`; score 335 -> 760 with 17 differing rows.\nIntroduced beql/j control flow and moved the pointer load to $v1; did not recover target $v0 recomputations.",
+  "by": "opencode-hungerg-free-2",
+  "created_at": 1795899272.996928,
+  "score_before": 335,
+  "score_after": 335,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:1a228c90c69bb84f026009a021d2b9da16e6c100631ab16d3c79aab98da26e8b"
+ },
+ {
+  "function": "queueActiveSlotsForSort",
+  "text": "Record stride 84 bytes: offset = (((i*4)+i)*4+i)*4. Loop is do-while guarded by i>=0; next index read from D_802028E0+off. Call arg D_80202898+off when (u16@D_802028D0 and u16@D_802028D2 nonzero) and (ptr@D_802028DC is NULL or ptr->u8[0xAE]!=0 or D_800AD1D6==0). Target keeps loop index in $s0 and hoists call base into $s1. Saved 335 (m2c-style, repeated i*4 chains) is still best. Clean rewrites scored 1791 (while + i*84), 2125 (do-while, nested offset), 2390 (base local): index lands in $a0/$v1 not $s0.\nclean do-while/while rewrites with nested or i*84 offsets, base-local hoist\nall scored 1791-2390, worse than saved 335",
+  "by": "claude-haiku-8",
+  "created_at": 1795917555.34654,
+  "score_before": 1791,
+  "score_after": 1791,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1a228c90c69bb84f026009a021d2b9da16e6c100631ab16d3c79aab98da26e8b"
+ },
+ {
+  "function": "queueActiveSlotsForSort",
+  "text": "Matched revision 310d959199cb7d03175d. Key: keep the m2c-style repeated i*4 stride chain and short-circuit call condition, but use separate `offset` and `nextOffset` locals for the top-of-loop record offset and loop-tail next-link offset. Reusing one local scored 10 (tail final shift/address used $v1 instead of $v0).",
+  "by": "opencode-hungerg-free-4",
+  "created_at": 1795918828.916928,
+  "score_before": 1791,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1a228c90c69bb84f026009a021d2b9da16e6c100631ab16d3c79aab98da26e8b"
  }
 ]
