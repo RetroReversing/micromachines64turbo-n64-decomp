@@ -27,56 +27,56 @@ M2C_UNK func_800719CC(void *);                      /* extern */
 M2C_UNK func_80071AD8(void *);                      /* extern */
 M2C_UNK resolvePendingEvent(void *);                      /* extern */
 
-void dispatchRacerEffectState(void *arg0) {
-    s32 temp_s1;
+/* Runs the racer's current effect-state handler, clears the pending flag on state change, and resolves matching triggers and events. */ void dispatchRacerEffectState(void *racer) {
+    s32 effectState;
 
-    temp_s1 = M2C_FIELD(arg0, u16 *, 0x24A);
-    switch (temp_s1) {
+    effectState = M2C_FIELD(racer, u16 *, 0x24A);
+    switch (effectState) {
     case 1:
-        func_8006F380(arg0);
+        func_8006F380(racer);
         break;
     case 2:
-        func_8006FE80(arg0);
+        func_8006FE80(racer);
         break;
     case 3:
-        func_80070278(arg0);
+        func_80070278(racer);
         break;
     case 5:
-        func_80070508(arg0);
+        func_80070508(racer);
         break;
     case 6:
-        func_80070AD4(arg0);
+        func_80070AD4(racer);
         break;
     case 7:
-        func_80070C6C(arg0);
+        func_80070C6C(racer);
         break;
     case 8:
-        func_80070588(arg0);
+        func_80070588(racer);
         break;
     case 9:
-        func_80071278(arg0);
+        func_80071278(racer);
         break;
     case 10:
-        func_800713FC(arg0);
+        func_800713FC(racer);
         break;
     case 11:
-        func_800716F0(arg0);
+        func_800716F0(racer);
         break;
     case 12:
-        func_800719CC(arg0);
+        func_800719CC(racer);
         break;
     case 4: break;
     default:
-        func_80071AD8(arg0);
+        func_80071AD8(racer);
         break;
     }
-    if ((M2C_FIELD(arg0, s16 *, 0x11C) == 0xE) & (temp_s1 != 0)) {
-        M2C_FIELD(arg0, s16 *, 0x25A) = 0;
+    if ((M2C_FIELD(racer, s16 *, 0x11C) == 0xE) & (effectState != 0)) {
+        M2C_FIELD(racer, s16 *, 0x25A) = 0;
     }
-    startMatchingTriggerEffects(arg0);
-    if (((s32) temp_s1 < 7)) {
-        if (((s32) temp_s1 >= 5)) {
-            resolvePendingEvent(arg0);
+    startMatchingTriggerEffects(racer);
+    if (((s32) effectState < 7)) {
+        if (((s32) effectState >= 5)) {
+            resolvePendingEvent(racer);
         }
     }
 }
