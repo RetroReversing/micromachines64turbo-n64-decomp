@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK buildTransformMatrix(s32 *, s16 *, s16 *, s32);
-M2C_UNK func_80031820(s8, u8, void *);
+M2C_UNK updateKeypadChar(s8, u8, void *);
 M2C_UNK updateHudAnimation(void *);
 M2C_UNK drawObjectPartsWide(void *);
 s32 getRacerSetupIndex(s32);
@@ -75,7 +75,7 @@ extern M2C_UNK racerSlotBase;
             if (M2C_FIELD(slotData, u8 *, 0x87B) != 0) {
                 if (*((u8 *)&D_802286E0 + slot) == 0) {
                     *((u8 *)&D_802286E0 + slot) = 1;
-                    func_80031820(iconId, M2C_FIELD(slotPalEntry, u8 *, 1), slotPalEntry);
+                    updateKeypadChar(iconId, M2C_FIELD(slotPalEntry, u8 *, 1), slotPalEntry);
                 }
             } else {
                 *((u8 *)&D_802286E0 + slot) = 0;

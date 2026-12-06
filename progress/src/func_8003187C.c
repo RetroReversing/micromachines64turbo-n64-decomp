@@ -13,17 +13,17 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK setTrackedSlotObject(s8);                          /* extern */
-extern s8 D_80093441;
-extern s8 D_80093442;
+extern s8 keypadCharIndex;
+extern s8 keypadChar;
 
 void func_8003187C(void) {
     s8 temp_v0;
 
-    if (D_80093442 > 0) {
-        temp_v0 = D_80093442 - 1;
-        D_80093442 = temp_v0;
+    if (keypadChar > 0) {
+        temp_v0 = keypadChar - 1;
+        keypadChar = temp_v0;
         if ((temp_v0 << 0x18) == 0) {
-            setTrackedSlotObject(D_80093441);
+            setTrackedSlotObject(keypadCharIndex);
         }
     }
 }

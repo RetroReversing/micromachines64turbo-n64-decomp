@@ -13,7 +13,7 @@ typedef union { u32 i; f32 f; } M2C_UF32;
 #endif
 
 void buildTransformMatrix(void *, void *, void *, void *);
-void func_80031820(s8, s32);
+void updateKeypadChar(s8, s32);
 void updateHudAnimation(void *);
 void drawObjectPartsWide(void *);
 s32 osVirtualToPhysical(s32);
@@ -144,7 +144,7 @@ void func_80227A24_code_80222D60(s16 arg0, s16 arg1, s16 arg2, u32 arg3, u32 arg
             if (M2C_FIELD(temp_a1, u8 *, 0x87B) != 0) {
                 if (*(&D_802286B8_code_80222D60 + arg6) == 0) {
                     *(&D_802286B8_code_80222D60 + arg6) = 1;
-                    func_80031820((s8) arg6, M2C_FIELD(temp_a2, u8 *, 1));
+                    updateKeypadChar((s8) arg6, M2C_FIELD(temp_a2, u8 *, 1));
                 }
             } else {
                 *(&D_802286B8_code_80222D60 + arg6) = 0;
