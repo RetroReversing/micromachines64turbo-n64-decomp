@@ -19,7 +19,7 @@ u32 lcgRandomMod(u32); /* matched callee */
 s32 randomRoll32000(void); /* matched callee */
 void * func_800E5170(void *); /* matched callee */
 void emitSparkleRenderModes(void); /* matched callee */
-M2C_UNK func_800E5200(void *, M2C_UNK *);           /* extern */
+M2C_UNK forEachListNode(void *, M2C_UNK *);           /* extern */
 M2C_UNK buildPaletteDisplayList();              /* extern */
 extern void *sparkleList;
 extern M2C_UNK updateSparkleParticle;
@@ -56,7 +56,7 @@ s32 updateHudSparkleEmitter(s32 spawnRequested) {
     }
     buildPaletteDisplayList();
     if (sparkleList != NULL) {
-        func_800E5200(sparkleList, &updateSparkleParticle);
+        forEachListNode(sparkleList, &updateSparkleParticle);
     }
     emitSparkleRenderModes();
     if (sparkleList == NULL) {
