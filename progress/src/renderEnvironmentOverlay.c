@@ -13,7 +13,7 @@ typedef struct
   unsigned int w0;
   unsigned int w1;
 } M2CCommandPair;
-/* Picks the environment effect for the camera's tile, then queues its display-list state (fog/combine setup) when the effect is active. */ s32 renderEnvironmentOverlay(void)
+/* Looks up the environment effect for the camera's tile and queues its RDP display-list state. */ /* Picks the environment effect for the camera's tile, then queues its display-list state (fog/combine setup) when the effect is active. */ s32 renderEnvironmentOverlay(void)
 {
   u8 envKind;
   u8 envId;
