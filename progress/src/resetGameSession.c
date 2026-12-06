@@ -47,7 +47,7 @@ M2C_UNK func_80068C80();                            /* extern */
 M2C_UNK resetSoundTriggers();                            /* extern */
 M2C_UNK initRaceStage(s32);                         /* extern */
 M2C_UNK snapshotRaceHudEntries();                            /* extern */
-M2C_UNK func_8006D5FC();                            /* extern */
+M2C_UNK clearSideMarkerTable();                            /* extern */
 M2C_UNK initEffectSlotPool();                            /* extern */
 M2C_UNK initObjectNodePool();                            /* extern */
 M2C_UNK spawnRaceStartTimer();                            /* extern */
@@ -155,7 +155,7 @@ void resetGameSession(void) {
     loadRacerAssetBuffers();
     resetRaceCountdownState();
     resetSoundTriggers();
-    func_8006D5FC();
+    clearSideMarkerTable();
     setSessionTimers(raceHudPage);
     spawnRaceStartTimer();
     startRaceHudPageSound(raceHudPage);

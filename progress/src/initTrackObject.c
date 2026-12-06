@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *allocTrackObjectNode();
+void *takeFreeTrackObject();
 
 /* Takes a node from the track object free list and fills it from a 6-byte source record, plus an extra word at offset 0x0C. */ void initTrackObject(s32 unusedIndex, void *srcRecord, s32 extraValue) {
     void *node;
 
-    node = allocTrackObjectNode();
+    node = takeFreeTrackObject();
     M2C_FIELD(node, u16 *, 0) = (u16) M2C_FIELD(srcRecord, u16 *, 0);
     M2C_FIELD(node, u16 *, 2) = (u16) M2C_FIELD(srcRecord, u16 *, 2);
     M2C_FIELD(node, u16 *, 4) = (u16) M2C_FIELD(srcRecord, u16 *, 4);

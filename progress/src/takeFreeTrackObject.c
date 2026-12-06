@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 extern void *trackObjectFreeList;
 extern void *trackObjectList;
 
-s32 allocTrackObjectNode(void) {
-    void *temp_v0;
+/* Pops the head of the free track object list, pushes it onto the active track object list, and returns it. */ s32 takeFreeTrackObject(void) {
+    void *node;
 
-    temp_v0 = trackObjectFreeList;
-    trackObjectFreeList = M2C_FIELD(temp_v0, M2C_UNK **, 8);
-    M2C_FIELD(temp_v0, M2C_UNK **, 8) = (void *) trackObjectList;
-    trackObjectList = temp_v0;
-    return (s32) temp_v0;
+    node = trackObjectFreeList;
+    trackObjectFreeList = M2C_FIELD(node, M2C_UNK **, 8);
+    M2C_FIELD(node, M2C_UNK **, 8) = (void *) trackObjectList;
+    trackObjectList = node;
+    return (s32) node;
 }
