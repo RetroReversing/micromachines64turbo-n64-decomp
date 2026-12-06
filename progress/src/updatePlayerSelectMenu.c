@@ -15,29 +15,29 @@ extern ModeStruct D_800BBE30;
 extern s32 menuTransitionIndex;
 extern u8 D_80125590;
 extern u8 D_80125592;
-extern s32 D_80228350;
+extern s32 lastPadPressedBits;
 
-s32 func_802234A4_code_80222D60(void)
+/* Runs one frame of the player-select menu: moves the cursor with the pad, starts the exit animation on confirm, and returns 1 when a player choice is confirmed. */ s32 updatePlayerSelectMenu(void)
 {
-  s32 s0;
-  s32 s1;
-  s32 s2;
-  s32 v;
-  s32 v1;
-  s32 mode;
+  s32 pressed;
+  s32 confirmPressed;
+  s32 held;
+  s32 changedBits;
+  s32 pressedBits;
+  s32 menuState;
 
-  s0 = getPadPressedBits();
-  v = s0 ^ D_80228350;
-  v1 = s0 & 0xFFFF;
-  D_80228350 = v1;
-  s0 = v & v1;
-  s2 = getPadHeldButtons();
-  s1 = drawPlayerSelectRows();
-  mode = D_800BBE30.b0;
-  switch (mode) {
+  pressed = getPadPressedBits();
+  changedBits = pressed ^ lastPadPressedBits;
+  pressedBits = pressed & 0xFFFF;
+  lastPadPressedBits = pressedBits;
+  pressed = changedBits & pressedBits;
+  held = getPadHeldButtons();
+  confirmPressed = drawPlayerSelectRows();
+  menuState = D_800BBE30.b0;
+  switch (menuState) {
   case 0:
     if (!(isMenuAnimRunning(D_800BBE30.b1) & 0xFF)) {
-      if (s1 & 0xFF) {
+      if (confirmPressed & 0xFF) {
         D_800BBE30.b0 = 2;
       }
     }
@@ -45,7 +45,7 @@ s32 func_802234A4_code_80222D60(void)
   case 2:
     if (D_80125592 != 0)
     {
-      if ((s0 & 0x800) || (s2 & 1))
+      if ((pressed & 0x800) || (held & 1))
       {
         if (((u8 *)gameState)[0x2950] != 0)
         {
@@ -53,7 +53,7 @@ s32 func_802234A4_code_80222D60(void)
           ((u8 *)gameState)[0x2950] = ((u8 *)gameState)[0x2950] - 1;
         }
       }
-      if ((s0 & 0x400) || (s2 & 2))
+      if ((pressed & 0x400) || (held & 2))
       {
         if ((s32) ((u8 *)gameState)[0x2950] < D_800BBE30.b4 - 1)
         {
@@ -62,12 +62,12 @@ s32 func_802234A4_code_80222D60(void)
         }
       }
     }
-    if (s0 & 0x4000)
+    if (pressed & 0x4000)
     {
       raiseMenuConfirmFlag();
       goto block_25;
     }
-    if (!(s0 & 0x9000))
+    if (!(pressed & 0x9000))
     {
       return 0;
     }
@@ -83,7 +83,7 @@ block_25:
     if (isMenuAnimRunning(D_800BBE30.b1) & 0xFF) {
       return 0;
     }
-    if (!(s1 & 0xFF)) {
+    if (!(confirmPressed & 0xFF)) {
       return 0;
     }
     if (D_80125590 == 0) {

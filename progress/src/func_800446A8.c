@@ -4,7 +4,7 @@ s32 func_8002FA20();
 s32 osInvalDCache();
 s32 osInvalICache();
 extern char D_80222C30[];
-extern char D_80228350[];
+extern char lastPadPressedBits[];
 extern char D_80228888[];
 extern char D_802288C0[];
 extern char D_802288D0[];
@@ -21,7 +21,7 @@ void func_800446A8(void) {
     temp = __base_func_80227A24_code_80222D60 + 0x241;
     osInvalICache(&drawPlayerSelectRows, (s32) temp - (s32) &drawPlayerSelectRows);
     __base_D_80228888 = D_80228888;
-    osInvalDCache(D_80228350, (s32) __base_D_80228888 - (s32) &D_80228350);
+    osInvalDCache(lastPadPressedBits, (s32) __base_D_80228888 - (s32) &lastPadPressedBits);
     func_8002FA20(D_B00B7440, D_80222C30, (s32) D_B00BD0D0 - (s32) &D_B00B7440);
     bzero(D_802288C0, (s32) D_802288D0 - (s32) &D_802288C0);
 }
