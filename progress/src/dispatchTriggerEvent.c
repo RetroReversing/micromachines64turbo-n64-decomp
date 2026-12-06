@@ -22,7 +22,7 @@ s32 func_80070548(void *);                 /* extern */
 s32 func_80070A5C(void *);                 /* extern */
 s32 startRacerSceneEvent(void *);                 /* extern */
 s32 startRacerSceneEvents(void);                    /* extern */
-s32 func_800711FC(void *);                 /* extern */
+s32 startTimedObjectSound(void *);                 /* extern */
 s32 func_800713BC(void *);                 /* extern */
 s32 func_800716B0(void *);                 /* extern */
 s32 startRacerHudScenes(void);                    /* extern */
@@ -73,7 +73,7 @@ void dispatchTriggerEvent(void *actor, s32 triggerRec) {
             func_80070548(actor);
             break;
         case 9:
-            func_800711FC(actor);
+            startTimedObjectSound(actor);
             break;
         case 10:
             func_800713BC(actor);

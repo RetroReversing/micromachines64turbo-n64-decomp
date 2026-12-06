@@ -17,13 +17,13 @@ M2C_UNK func_80060718(s8);                          /* extern */
 M2C_UNK func_8006EFB0();                            /* extern */
 extern s16 D_800936DA;
 
-void func_800711FC(void *arg0) {
+/* Puts the object into effect mode 9 with a 180-frame timer, starts the sound effect and stores its slot id in the object. */ void startTimedObjectSound(void *object) {
     func_8006EFB0();
-    M2C_FIELD(arg0, s16 *, 0x24A) = 9;
-    M2C_FIELD(arg0, s8 *, 0x254) = 1;
-    M2C_FIELD(arg0, s16 *, 0x258) = 0xB4;
-    M2C_FIELD(arg0, s16 *, 0x25A) = 0;
-    M2C_FIELD(arg0, s16 *, 0x236) = func_800302A4(D_800936DA, 0x21, 0, 0x80, arg0 + 0xD4);
-    M2C_FIELD(arg0, s32 *, 0x250) = 0x3F80;
-    func_80060718(M2C_FIELD(arg0, s8 *, 0x217));
+    M2C_FIELD(object, s16 *, 0x24A) = 9;
+    M2C_FIELD(object, s8 *, 0x254) = 1;
+    M2C_FIELD(object, s16 *, 0x258) = 0xB4;
+    M2C_FIELD(object, s16 *, 0x25A) = 0;
+    M2C_FIELD(object, s16 *, 0x236) = func_800302A4(D_800936DA, 0x21, 0, 0x80, object + 0xD4);
+    M2C_FIELD(object, s32 *, 0x250) = 0x3F80;
+    func_80060718(M2C_FIELD(object, s8 *, 0x217));
 }
