@@ -25,19 +25,19 @@ extern s32 alFxPull;
 extern s32 func_8008ED44;
 extern s32 alFxParamHdl;
 
-void initSoundFxState(FxRec *arg0, ParamRec *arg1, s32 arg2)
+/* Sets up the sound effect state: installs the effect callback and pull/param handles, allocates its audio heap blocks, and loads the sample bank table. */ void initSoundFxState(FxRec *fx, ParamRec *params, s32 heap)
 {
-    FxRec *sp18;
+    FxRec *fxRec;
 
-    sp18 = arg0;
-    func_8008E590(sp18, 0, (s32)&func_8008ED44, 5);
-    sp18->field4 = &alFxPull;
-    arg0->field28 = &alFxParamHdl;
-    D_800CCFB0 = alHeapDBAlloc(0, 0, arg2, func_800907D4(), 0x28);
-    D_800CCFB4 = alHeapDBAlloc(0, 0, arg2, func_80090890(), 2);
-    D_800CCFB8 = alHeapDBAlloc(0, 0, arg2, 1, 0x34);
-    D_800CCFBC = alHeapDBAlloc(0, 0, arg2, 1, 0x20);
-    D_800CCFC0 = alHeapDBAlloc(0, 0, arg2, 1, 0x30);
-    D_800CCFC4 = alHeapDBAlloc(0, 0, arg2, 1, 8);
-    loadSampleBankTable(arg1->field20);
+    fxRec = fx;
+    func_8008E590(fxRec, 0, (s32)&func_8008ED44, 5);
+    fxRec->field4 = &alFxPull;
+    fx->field28 = &alFxParamHdl;
+    D_800CCFB0 = alHeapDBAlloc(0, 0, heap, func_800907D4(), 0x28);
+    D_800CCFB4 = alHeapDBAlloc(0, 0, heap, func_80090890(), 2);
+    D_800CCFB8 = alHeapDBAlloc(0, 0, heap, 1, 0x34);
+    D_800CCFBC = alHeapDBAlloc(0, 0, heap, 1, 0x20);
+    D_800CCFC0 = alHeapDBAlloc(0, 0, heap, 1, 0x30);
+    D_800CCFC4 = alHeapDBAlloc(0, 0, heap, 1, 8);
+    loadSampleBankTable(params->field20);
 }
