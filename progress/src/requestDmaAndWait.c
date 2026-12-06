@@ -1,4 +1,4 @@
-s32 getDmaRequestQueue(s32);
+s32 getScDmaQueue(s32);
 s32 osRecvMesg(s32, s32, s32);
 s32 osSendMesg(s32, s32 *, s32);
 extern s32 D_80071DE0;
@@ -62,6 +62,6 @@ typedef struct {
     sp4C = 0;
     sp58 = 0;
     sp5C = 0;
-    osSendMesg(getDmaRequestQueue(scSchedulerHandle), &sp10, 1);
+    osSendMesg(getScDmaQueue(scSchedulerHandle), &sp10, 1);
     osRecvMesg(scClient + 0x30, 0, 1);
 }

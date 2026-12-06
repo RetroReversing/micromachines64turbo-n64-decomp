@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 getDmaRequestQueue(M2C_UNK *);
+s32 getScDmaQueue(M2C_UNK *);
 M2C_UNK osSendMesg(s32, void *, M2C_UNK);
 M2C_UNK osWritebackDCacheAll();
 extern M2C_UNK D_80071DE0;
@@ -58,5 +58,5 @@ void queueRenderTask(void *task) {
     M2C_FIELD(task, M2C_UNK **, 0x50) = &D_800AA520;
     M2C_FIELD(task, M2C_UNK **, 0x54) = (void *) (task + 0x68);
     M2C_FIELD(task, s32 *, 0xC) = (s32) M2C_FIELD(task, s32 *, 0x88);
-    osSendMesg(getDmaRequestQueue(&D_800A7CE0), task, 1);
+    osSendMesg(getScDmaQueue(&D_800A7CE0), task, 1);
 }

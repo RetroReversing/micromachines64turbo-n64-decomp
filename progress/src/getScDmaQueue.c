@@ -1,0 +1,1 @@
+/* Returns the DMA request message queue stored inside the scheduler struct. */ unsigned int getScDmaQueue(unsigned int scheduler, unsigned int unused1, unsigned int unused2, unsigned int unused3) { return scheduler + (120); }
