@@ -45,8 +45,8 @@ typedef struct {
     u8 activebank;
 } PfsHandle;
 
-/* Reads the directory entry for file fileNo from the controller pak and fills state with its size, game code, company code and names; returns 0 on success. */ s32 pfsGetFileState(PfsHandle *pfs, s32 fileNo, PfsState *state) {
-    s32 ret;
+/* Reads the directory entry for file fileNo from the controller pak and fills state with its size, game code, company code and names; walks the inode chain to count the file's pages and returns 0 on success. */ /* Reads the directory entry for file fileNo from the controller pak and fills state with its size, game code, company code and names; returns 0 on success. */ s32 pfsGetFileState(PfsHandle *pfs, s32 fileNo, PfsState *state) {
+    s32 err;
     s32 pageCount;
     PfsInode inode;
     PfsDir dir;
@@ -59,19 +59,19 @@ typedef struct {
     if (!(pfs->status & 1)) {
         return 5;
     }
-    ret = __osCheckId(pfs);
-    if (ret != 0) {
-        return ret;
+    err = __osCheckId(pfs);
+    if (err != 0) {
+        return err;
     }
     if (pfs->activebank != 0) {
-        ret = __osPfsSelectBank(pfs, 0);
-        if (ret != 0) {
-            return ret;
+        err = __osPfsSelectBank(pfs, 0);
+        if (err != 0) {
+            return err;
         }
     }
-    ret = __osContRamRead(pfs->queue, pfs->channel, (u16) (pfs->dir_table + fileNo), (u8 *) &dir);
-    if (ret != 0) {
-        return ret;
+    err = __osContRamRead(pfs->queue, pfs->channel, (u16) (pfs->dir_table + fileNo), (u8 *) &dir);
+    if (err != 0) {
+        return err;
     }
     if (dir.company_code == 0 || dir.game_code == 0) {
         return 5;
@@ -85,9 +85,9 @@ typedef struct {
         }
         if (page.inode_t.bank != bank) {
             bank = page.inode_t.bank;
-            ret = __osPfsRWInode(pfs, &inode, 0, page.inode_t.bank);
-            if (ret != 0) {
-                return ret;
+            err = __osPfsRWInode(pfs, &inode, 0, page.inode_t.bank);
+            if (err != 0) {
+                return err;
             }
         }
         pageCount++;
