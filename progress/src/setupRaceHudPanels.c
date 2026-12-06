@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK initHudPanel(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
 M2C_UNK buildRaceHudRingTable();              /* extern */
 M2C_UNK initRaceHudPanelRows();              /* extern */
-M2C_UNK func_800FE45C_code_800F784C();              /* extern */
+M2C_UNK initRaceHudPanelSet();              /* extern */
 M2C_UNK initRaceHudSidePanels();              /* extern */
 M2C_UNK initCenteredHudPanel(s32, s32, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
 extern void *gameState;
@@ -32,7 +32,7 @@ void setupRaceHudPanels(void) {
     gameMode = ((u8 *)gameState)[0x70];
     switch (gameMode - 1) {
     case 0:
-        func_800FE45C_code_800F784C();
+        initRaceHudPanelSet();
         break;
     case 4:
     case 5:
