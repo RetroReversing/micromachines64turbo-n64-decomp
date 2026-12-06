@@ -1,4 +1,4 @@
-extern u8 D_8011EB68;
+extern u8 raceStartPhase;
 extern s16 D_8011EB6A;
 extern u8 D_8011EB6C;
 extern s8 D_8011EB6E;
@@ -29,10 +29,10 @@ u8 func_800E11EC(void) {
         } else if ((u8) func_8002B4BC() == 1) {
             D_8011EB6A = 0;
             D_8011EB6C = 0;
-            if (D_8011EB68 == 0) {
+            if (raceStartPhase == 0) {
                 func_8002B31C(0, 0, 0);
             }
-            D_8011EB68 += 1;
+            raceStartPhase += 1;
             D_8011EB6E = 1;
             ret = 1;
         }

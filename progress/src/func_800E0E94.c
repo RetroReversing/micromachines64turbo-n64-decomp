@@ -28,12 +28,12 @@ extern M2C_UNK D_800936E8;
 extern s32 D_800AD44C;
 extern s8 D_800B2D94;
 extern s32 D_8011EB60;
-extern s8 D_8011EB68;
+extern s8 raceStartPhase;
 extern s16 D_8011EB6A;
 extern s8 D_8011EB6C;
 extern s8 D_8011EB6D;
 extern s8 D_8011EB6E;
-extern s16 D_8011EB70;
+extern s16 countdownFrames;
 extern s8 D_8011EB72;
 extern s16 D_8011EB74;
 extern s8 D_8011EB7C;
@@ -73,15 +73,15 @@ void func_800E0E94(s8 arg0) {
     temp_a0 = arg0 & 0xFF;
     switch (temp_a0) {
     case 0:
-        D_8011EB68 = 0;
+        raceStartPhase = 0;
         D_80122525 = 2;
-        D_8011EB70 = 0;
+        countdownFrames = 0;
         D_8011EB72 = 1;
         D_80122520 = 0;
         goto block_10;
     case 1:
-        D_8011EB68 = 3;
-        D_8011EB70 = 0;
+        raceStartPhase = 3;
+        countdownFrames = 0;
         D_8011EB72 = 1;
 block_10:
         D_800B2D94 = 5;
@@ -93,11 +93,11 @@ block_10:
         M2C_FIELD(&D_800936E8, s16 *, 2) = 0xC;
         goto block_11;
     case 2:
-        D_8011EB68 = 4;
+        raceStartPhase = 4;
         func_800E7FD4(&D_801219A0, &D_2049DC0, &D_E0B6058, 2);
         func_800E80A8(&D_801219A0, &D_E0B6058, 0);
         D_8011EB72 = 3;
-        D_8011EB70 = 0xCB;
+        countdownFrames = 0xCB;
         break;
     default:
         break;

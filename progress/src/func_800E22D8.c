@@ -31,7 +31,7 @@ extern char D_20557F0[];
 extern char D_20573F0[];
 extern void *gfxCursor;
 extern char D_801004F8[];
-extern u8 D_8011EB68;
+extern u8 raceStartPhase;
 extern u8 D_8011EB6E;
 extern u8 D_8011EB72;
 extern s16 D_8011EB74;
@@ -62,7 +62,7 @@ void func_800E22D8(void) {
         D_8011EB6E = 0;
         return;
     }
-    switch (D_8011EB68) {
+    switch (raceStartPhase) {
     case 0:
         if (D_80122520 == 0) {
             func_8002B31C(0x6B, 0, 0x4A);

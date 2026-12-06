@@ -70,7 +70,7 @@ s32 func_800DF074();
 s32 func_800E0E94();
 u8 updateControllerPakStatus();
 s32 func_800E180C();
-s32 func_800E183C();
+s32 updateRaceStartSequence();
 s32 func_800E22D8();
 s32 func_800E90D8();
 s32 renderEnvironmentOverlay();
@@ -300,7 +300,7 @@ for (;;)
             }
             else
             {
-                temp_v0 = func_800E183C();
+                temp_v0 = updateRaceStartSequence();
                 if ((temp_v0 & 0xFF) != 2)
                 {
                     var_v0_2 = (u8)temp_v0;

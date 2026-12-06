@@ -8,7 +8,7 @@ void func_800EA7A0();
 extern char D_80100598[];
 extern s32 D_801005A0;
 extern s16 D_801005A4;
-extern s8 D_8011EB68;
+extern s8 raceStartPhase;
 extern s8 D_8011EB6E;
 extern u8 D_8011EB7C;
 extern u16 D_8011EB7E;
@@ -122,7 +122,7 @@ block_26:
         break;
     case 7:
         if ((func_8002B4BC() & 0xFF) == 1) {
-            D_8011EB68 = 6;
+            raceStartPhase = 6;
         }
         break;
     }
