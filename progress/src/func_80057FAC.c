@@ -1,4 +1,4 @@
-s32 func_80057E1C();
+s32 initRaceSlotOrder();
 extern void *gameState;
 inline static u8 *inline_fn(s8 *arg0)
 {
@@ -78,7 +78,7 @@ void func_80057FAC(void)
     while (var_a1 < 8);
     do
     {
-      func_80057E1C();
+      initRaceSlotOrder();
     }
     while (0);
   }

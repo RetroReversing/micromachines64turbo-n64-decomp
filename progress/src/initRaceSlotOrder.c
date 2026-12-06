@@ -12,28 +12,28 @@ inline static int inline_fn2(int arg0)
   return arg0 * 0x10;
 }
 
-void func_80057E1C(void *arg0, void *arg1)
+/* Initialises the per-racer slot table in the race state: random slot indices, reset flags, and the order table built from them. */ void initRaceSlotOrder(void *arg0, void *arg1)
 {
   int __repair_literal;
   s32 temp_a1;
-  s32 temp_v0_2;
+  s32 randomRoll;
   s32 var_a0_2;
   s32 var_s0_4;
   int __repair_phase_var_s0_4;
-  u8 temp_v0;
+  u8 objectCount;
   s32 pad[4];
-  temp_v0 = *((u8 *) (((s8 *) gameState) + 0x6E));
-  raceObjectCount = (s32) temp_v0;
+  objectCount = *((u8 *) (((s8 *) gameState) + 0x6E));
+  raceObjectCount = (s32) objectCount;
   __repair_phase_var_s0_4 = 0;
-  if (temp_v0 != 0)
+  if (objectCount != 0)
   {
     do
     {
-      temp_v0_2 = randomRoll32000();
+      randomRoll = randomRoll32000();
       {
         s8 *q = (s8 *) gameState;
         q = q + (__repair_phase_var_s0_4 * 0x10);
-        *(q + 0x2989) = (s8) (temp_v0_2 % ((s32) raceObjectCount));
+        *(q + 0x2989) = (s8) (randomRoll % ((s32) raceObjectCount));
       }
       __repair_literal = 0x10;
       *((u8 *) (((s8 *) (gameState + (__repair_phase_var_s0_4 * __repair_literal))) + 0x298A)) = (u8) (*((u8 *) (((s8 *) (gameState + __repair_phase_var_s0_4)) + 0x2964)));

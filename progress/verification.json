@@ -36723,6 +36723,76 @@
    "unit": "code_8004351C_032F60",
    "mode": "rom"
   },
+  "initRaceSlotOrder": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "9672fa010a06adf01074c9720ee46031f5d9e101"
+   },
+   "symbols_sha256": "836aec226d20770845c1f0e7b14729c16a8530299c9dd5488d4b22a72dfad963",
+   "recorded_at": 1796534125.2809129,
+   "attempt_id": 1236950650241,
+   "source_sha256": "fa8401a09105001bb8e9154625969f32a65e6a1a1f8e1a6ada62d300c06a26c1",
+   "header_sha256": "423031d3de04171fcf7dc92bb0de245a53ea6323a629f1bea79c29591fc8530d",
+   "context_version": 1190,
+   "compiler": {
+    "toolchain": "sn-n64-272-0001",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O1",
+     "-mgas",
+     "-meb",
+     "-mhard-float"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-272-0001",
+    "registry_sha256": "d114c75d556c2640c501077678a2f7968eae05bfb6f60074bd764112c3808ea2",
+    "install_sha256": "60745b28c3e547b54e1c7ce9dc16282f13a56fbd1d2c77c8a110ca1625e6a5a9",
+    "executables": {
+     "cc1n64.exe": "f19bab2b617b50ab949e437284f3e2a6b19fe69e6f2e9d54b2994e801bbb5179"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-272-0001",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O1",
+      "-mgas",
+      "-meb",
+      "-mhard-float"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "9672fa010a06adf01074c9720ee46031f5d9e101",
+     "game_code": "NV3E",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "fa40ffae2e724e6ce8d22706624dee1f28e99880f0398aedf57b50ebe1d4711f",
+    "context_sha256": "423031d3de04171fcf7dc92bb0de245a53ea6323a629f1bea79c29591fc8530d"
+   },
+   "target_sha256": "a558140dd4ebbcccf90961addc88a058fd0b1cbf5ad48d1fb6f59d7c037de6de",
+   "relocations_sha256": "292c3c47a1aa1d5fe7cbb64e391678c07734a879e1c92ddaa0173a836f303320",
+   "vram": 2147843612,
+   "unit": "code_8004351C_03321C",
+   "mode": "rom"
+  },
   "func_80057FAC": {
    "format": 1,
    "verdict": "exact",
@@ -88920,6 +88990,7 @@
   "fabb05d4c1901ba61eca76e9d1f51152b296495c68103ad1455697da8c105399": "s8 func_80057010();\nu8 func_8005704C();\nextern char D_80096574[];\nextern const char D_80096588[];\nextern char D_80096590[];\n\n/* Starts a menu animation on a UI slot: claims a new slot id, sets the slot's step from startVal to endVal over the frame count, and stores its mode and flags. */\nvoid startMenuAnim(u8 *slotIdPtr, s32 animMode, s32 frames, s16 holdFrames, u16 startVal, u16 endVal, u8 flags)\n{\n  u32 frameProduct;\n  s16 triangleSum;\n  u8 oldId;\n  s32 entryOffset;\n  s32 currentId;\n  void *entry;\n\n  frameProduct = frames * (frames + 1);\n  triangleSum = ((u32) (frameProduct + (frameProduct >> 0x1F))) >> 1;\n  oldId = *slotIdPtr;\n  if (oldId < 0x20U)\n  {\n    entryOffset = oldId * 0x24;\n    currentId = func_80057010(oldId);\n    if ((*(D_80096588 + entryOffset)) == (currentId & 0xFF))\n    {\n      entryOffset = (*slotIdPtr) * 0x24;\n      if ((*((s32 *) (D_80096590 + entryOffset))) == slotIdPtr)\n      {\n        *(D_80096574 + entryOffset) = 5;\n      }\n    }\n  }\n  *slotIdPtr = func_8005704C();\n  entry = ((*slotIdPtr) * 0x24) + D_80096574;\n  switch (animMode)\n  {\n    case 0:\n        {\n      *((s32 *) (((s8 *) entry) + 0x18)) = (s32) (((s32) ((((s16) endVal) - ((s16) startVal)) << 0xC)) / frames);\n    }\n        *((s32 *) (((s8 *) entry) + 4)) = (s32) ((s16) startVal);\n        break;\n\n    case 1:\n        {\n      *((s32 *) (((s8 *) entry) + 0x18)) = (s32) (((s32) ((((s16) startVal) - ((s16) endVal)) << 0xC)) / frames);\n    }\n        *((s32 *) (((s8 *) entry) + 4)) = (s32) ((s16) endVal);\n        frames += 0x11;\n        break;\n\n    case 2:\n    {\n        unsigned int fromVal;\n        s32 shifted;\n        s32 startInt;\n        fromVal = (s16) startVal;\n        shifted = endVal << 0x10;\n        startInt = shifted >> 0x10;\n        *((s32 *) (((s8 *) entry) + 0x18)) = (s32) (((s32) ((fromVal - startInt) << 0xC)) / (triangleSum));\n        *((s32 *) (((s8 *) entry) + 4)) = startInt;\n        break;\n    }\n\n    case 3:\n    {\n        unsigned int fromVal;\n        s32 shifted;\n        s32 startInt;\n        fromVal = (s16) endVal;\n        shifted = startVal << 0x10;\n        startInt = shifted >> 0x10;\n        *((s32 *) (((s8 *) entry) + 0x18)) = (s32) (((s32) ((fromVal - startInt) << 0xC)) / (triangleSum));\n        *((s32 *) (((s8 *) entry) + 4)) = startInt;\n        break;\n    }\n\n    case 4:\n        {\n      *((s32 *) (((s8 *) entry) + 0x18)) = (s32) (((s32) ((((s16) startVal) - ((s16) endVal)) << 0xC)) / (triangleSum));\n    }\n        *((s32 *) (((s8 *) entry) + 4)) = (s32) ((s16) endVal);\n        frames += 0x11;\n        break;\n\n}\n\n  *((u8 *) (((s8 *) entry) + 0)) = animMode;\n  *((s16 *) (((s8 *) entry) + 2)) = frames;\n  *((s8 *) (((s8 *) entry) + 1)) = (s8) ((((s32) (*((s32 *) (((s8 *) entry) + 0x18)))) >> 0x1F) | 1);\n  *((u8 *) (((s8 *) entry) + 0x10)) = flags;\n  *((s32 *) (((s8 *) entry) + 0xC)) = (s32) ((s16) startVal);\n  *((s32 *) (((s8 *) entry) + 8)) = (s32) ((s16) endVal);\n  *((s16 *) (((s8 *) entry) + 0x20)) = holdFrames;\n  do {\n      *((u8 **) (((s8 *) entry) + 0x1C)) = slotIdPtr;\n      *((s16 *) (((s8 *) entry) + 0x22)) = 0;\n      *((s8 *) (((s8 *) entry) + 0x14)) = func_80057010(*slotIdPtr);\n  } while (0);\n}\n",
   "bfdfa7a3b5d74939d3377e5d007862425a93fc78721ca896208ba536acc88419": "s32 func_8004D03C(s32 *, s32, s16, s32, s32, s32, s32, s32, s32, s8 *);\ns8 func_8004DB9C(s32, s32);\nextern s32 D_80026E88;\nextern f64 D_80026E90;\ns16 func_80057A4C(s32 arg0_in, s32 arg1, s8 arg2_in, void *arg3) {\n  s8 arg2;\n  s16 arg0;\n    s8 sp28[2];\n    int var_a2;\n    s32 var_a1;\n    u8 temp_s2;\n    u8 temp_s3;\n  arg0 = arg0_in;\n  arg2 = arg2_in;\n    do {\n    temp_s2 = (*(u8 *)((s8 *)arg3 + 0x1E));\n    } while (0);\n    temp_s3 = (*(u8 *)((s8 *)arg3 + 0x1F));\n    sp28[0] = arg2;\n    sp28[1] = 0;\n    if (arg3 != NULL) {\n        if (((*(s32 *)((s8 *)arg3 + 0x18)) == 0) && ((*(s16 *)((s8 *)arg3 + 0x1C)) == 0x1000)) {\n            var_a1 = (arg0_in + 0xA0) << 0x10;\n            var_a2 = arg1 + 0x78;\n        } else {\n            var_a1 = ((*(u16 *)((s8 *)arg3 + 0xE)) + 0xA0) << 0x10;\n            var_a2 = (*(u16 *)((s8 *)arg3 + 0x10)) + 0x78;\n        }\n        func_8004D03C(&D_80026E88, var_a1 >> 0x10, var_a2, 0, 0, 0, 0, 0, 0, sp28);\n        {\n          s16 delta = func_8004DB9C(arg2 & 0xFF, temp_s2 & 0xFF);\n          if (temp_s3 == 0) {\n              s16 x = (s16)delta;\n              delta = (s32) ((2.0 * (f64) x) / D_80026E90);\n          }\n          arg0 = delta + arg0;\n        }\n    }\n    return arg0;\n}",
   "657c2e308eb88bf6c55eb567902321364578e4de69c64724ae29eeb653ba3e74": "typedef struct {\n    u16 f00;\n    u16 f02;\n    s16 f04;\n    s16 f06;\n    u8  f08;\n    u8  f09;\n    u8  f0A;\n    u8  f0B;\n    u8  f0C;\n    u8  pad0D[5];\n    u16 f12;\n    u16 f14;\n    u8  pad16[8];\n    u8  f1E;\n    u8  f1F;\n} Arg1;\n\ns32 func_8004C9D8(s32, s32, s32, s32, s32, s32, s32);\ns32 func_8004CA54(u8, u8, u8, s32);\ns32 func_80057620(s32, s32);\ns16 func_8005766C(s32, s32, u8 *);\ns16 func_800576E4(s32, s32, u8 *);\ns32 func_80057A4C(s32, s32, u8, void *, s32);\n\n/* Draws a multi-line text string at the layout's origin: the block is aligned vertically by f09, and each\n   line horizontally by f08, advancing one line per newline until the string ends. */\nvoid drawHudText(u8 *arg0, void *arg1_in, s32 arg2_in)\n{\n    u8 *cursor;\n    Arg1 *layout;\n    u8 originX, originY;\n    s32 originXs, originYs;\n    s32 flags;\n    s16 blockWidth, lineWidth;\n    s16 lineY;\n    s16 lineX;\n    u8 alignY;\n\n    cursor = arg0;\n    layout = arg1_in;\n    flags = arg2_in;\n    originX = layout->f1E;\n    originY = layout->f1F;\n    originXs = originX & 0xFF;\n    originYs = originY & 0xFF;\n    func_8004C9D8(originXs, originYs, 0, 0, 0, 1, 0);\n    func_8004CA54(layout->f0A, layout->f0B, layout->f0C, 0xFF);\n    blockWidth = func_8005766C(originXs, originYs, cursor);\n    alignY = layout->f09;\n    switch (alignY) {\n    case 0:\n        lineY = layout->f02 + layout->f14;\n        break;\n    case 1:\n        lineY = layout->f02 + layout->f14 + ((s32)layout->f06 - (s32)blockWidth) / 2;\n        break;\n    case 2:\n        lineY = layout->f02 + layout->f14 + (u16)layout->f06 - blockWidth;\n        break;\n    default:\n        return;\n    }\n    if (*cursor == 0) return;\n    while (1) {\n        lineWidth = func_800576E4(originX & 0xFF, originY & 0xFF, cursor);\n        switch (layout->f08) {\n        case 0:\n            lineX = layout->f00 + layout->f12;\n            break;\n        case 1:\n            lineX = layout->f00 + layout->f12 + ((s32)layout->f04 - (s32)lineWidth) / 2;\n            break;\n        case 2:\n            lineX = layout->f00 + layout->f12 + (u16)layout->f04 - lineWidth;\n            break;\n        default:\n            return;\n        }\n        while (*cursor != 0xA && *cursor != 0) {\n            lineX = func_80057A4C((s16)lineX, lineY, *cursor, layout, flags & 0xFFFF);\n            cursor++;\n        }\n        lineY += func_80057620(originX & 0xFF, originY & 0xFF);\n        { s32 b = (*cursor != 0); cursor = cursor + b; }\n        if (*cursor == 0) break;\n    }\n}\n",
+  "fa8401a09105001bb8e9154625969f32a65e6a1a1f8e1a6ada62d300c06a26c1": "s32 randomRoll32000();\ns32 func_80059094();\nextern s32 raceObjectCount;\nextern void *gameState;\ninline static s8 *inline_fn(s8 *arg0)\n{\n  return arg0 + 0x296C;\n}\n\ninline static int inline_fn2(int arg0)\n{\n  return arg0 * 0x10;\n}\n\n/* Initialises the per-racer slot table in the race state: random slot indices, reset flags, and the order table built from them. */ void initRaceSlotOrder(void *arg0, void *arg1)\n{\n  int __repair_literal;\n  s32 temp_a1;\n  s32 randomRoll;\n  s32 var_a0_2;\n  s32 var_s0_4;\n  int __repair_phase_var_s0_4;\n  u8 objectCount;\n  s32 pad[4];\n  objectCount = *((u8 *) (((s8 *) gameState) + 0x6E));\n  raceObjectCount = (s32) objectCount;\n  __repair_phase_var_s0_4 = 0;\n  if (objectCount != 0)\n  {\n    do\n    {\n      randomRoll = randomRoll32000();\n      {\n        s8 *q = (s8 *) gameState;\n        q = q + (__repair_phase_var_s0_4 * 0x10);\n        *(q + 0x2989) = (s8) (randomRoll % ((s32) raceObjectCount));\n      }\n      __repair_literal = 0x10;\n      *((u8 *) (((s8 *) (gameState + (__repair_phase_var_s0_4 * __repair_literal))) + 0x298A)) = (u8) (*((u8 *) (((s8 *) (gameState + __repair_phase_var_s0_4)) + 0x2964)));\n      __repair_phase_var_s0_4 += 1;\n    }\n    while (__repair_phase_var_s0_4 < raceObjectCount);\n  }\n  func_80059094();\n  __repair_phase_var_s0_4 = 0;\n  do\n  {\n    *((u8 *) (((s8 *) (gameState + __repair_phase_var_s0_4)) + 0x296C)) = 0x80;\n    __repair_phase_var_s0_4 += 1;\n  }\n  while (__repair_phase_var_s0_4 < 8);\n  __repair_phase_var_s0_4 = 0;\n  if (raceObjectCount > 0)\n  {\n    do\n    {\n      *((u8 *) inline_fn((s8 *) (gameState - (-(((__repair_phase_var_s0_4 >> 1) ^ 3) + ((__repair_phase_var_s0_4 & 1) << 2)))))) = (u8) (*((u8 *) (((s8 *) (gameState + inline_fn2(__repair_phase_var_s0_4))) + 0x298A)));\n      __repair_phase_var_s0_4 += 1;\n    }\n    while (__repair_phase_var_s0_4 < raceObjectCount);\n  }\n  __repair_phase_var_s0_4 = 0;\n  do\n  {\n    if (((*((u8 *) (((s8 *) (gameState + __repair_phase_var_s0_4)) + 0x296C))) == 0x80) && ((*((u8 *) (((s8 *) (gameState + __repair_phase_var_s0_4)) + 0x296D))) == (*((u8 *) (((s8 *) (gameState + __repair_phase_var_s0_4)) + 0x296C)))))\n    {\n      *((u8 *) (((s8 *) (gameState + (__repair_phase_var_s0_4 / 2))) + 0x2974)) = 0x80;\n    }\n    __repair_phase_var_s0_4 += 2;\n  }\n  while (__repair_phase_var_s0_4 < 8);\n}\n\n",
   "0b2b2e68f61351c47152026fe96110f501ffb9067ec1c826ad1904aad6250a48": "s32 func_80057E1C();\nextern void *D_80096A0C;\ninline static u8 *inline_fn(s8 *arg0)\n{\n  return (u8 *) (arg0 + 0x2978);\n}\n\ninline static u8 *inline_fn2(s32 arg0)\n{\n  return (u8 *) (((s8 *) (D_80096A0C + arg0)) + 0x2978);\n}\n\ninline static void *inline_fn23()\n{\n  return D_80096A0C;\n}\n\nvoid func_80057FAC(void)\n{\n  s32 temp_v1;\n  s32 var_a1;\n  s32 var_v0;\n  s32 var_v0_2;\n  *((s8 *) (((s8 *) inline_fn23()) + 0x297D)) = (s8) (((u8) (*((u8 *) (((s8 *) D_80096A0C) + 0x6E)))) < 5U);\n  *((s8 *) (((s8 *) inline_fn23()) + 0x297E)) = 0;\n  *((u8 *) (((s8 *) inline_fn23()) + 0x297A)) = 0xFF;\n  do\n  {\n    var_a1 = 0;\n  }\n  while (0);\n  if ((*((u8 *) (((s8 *) inline_fn23()) + 0x6E))) == 4)\n  {\n    for (;;)\n    {\n      do\n      {\n        *((u8 *) (((s8 *) (inline_fn23() + var_a1)) + 0x296C)) = (u8) (*((u8 *) (((s8 *) (D_80096A0C + (temp_v1 = var_a1 / 2))) + 0x2964)));\n      }\n      while (0);\n      *((u8 *) (((s8 *) (D_80096A0C + temp_v1)) + 0x2974)) = (u8) (*((u8 *) (((s8 *) (inline_fn23() + temp_v1)) + 0x2964)));\n      {\n        s32 sum = (s32) inline_fn23() + (var_a1 / 4);\n        *((u8 *) sum + 0x2978) = 0xFF;\n      }\n      do\n      {\n        var_a1 += 1;\n      }\n      while (0);\n      if (var_a1 < 8)\n      {\n        continue;\n      }\n      break;\n    }\n\n  }\n  else\n  {\n    do\n    {\n      do\n      {\n        *((u8 *) (((s8 *) (inline_fn23() + (var_a1 / 2))) + 0x2974)) = 0xFF;\n      }\n      while (0);\n      {\n        s32 sum = (s32) inline_fn23() + (var_a1 / 4);\n        *((u8 *) sum + 0x2978) = 0xFF;\n      }\n      do\n      {\n        var_a1 += 1;\n      }\n      while (0);\n    }\n    while (var_a1 < 8);\n    do\n    {\n      func_80057E1C();\n    }\n    while (0);\n  }\n}\n",
   "662c0301724a2c7a6f6b08885b5b2656c0473e39f701c57594cfc242019ebc02": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nvoid func_80058140(void) {\n\n}\n",
   "76c32e5f6fbc2428df777fe45fb318240247997b6681c752efd116ac0ec91658": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern void *D_80096A0C;\n\nvoid func_800581CC(void) {\n    s8 var_v1;\n\n    M2C_FIELD(D_80096A0C, s8 *, 0x2951) = 0;\n    var_v1 = 3;\n    if (M2C_FIELD(D_80096A0C, u8 *, 0x6D) != 0) {\n        var_v1 = 9;\n    }\n    M2C_FIELD(D_80096A0C, s8 *, 0x2952) = var_v1;\n}\n",
