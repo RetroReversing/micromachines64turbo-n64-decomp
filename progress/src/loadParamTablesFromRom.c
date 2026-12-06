@@ -21,32 +21,32 @@ extern s32 D_80093F00;
 extern s32 romReadPos;
 extern u8 D_800B2828;
 
-void loadParamTablesFromRom(void) {
-    u8 held_59 = 59;
-    s8 *var_s0_2;
-    s8 *var_s0;
-    s8 var_v1;
-    s8 var_v1_2;
+/* Loads the parameter tables from the ROM stream: a byte table at D_80093EAC, then 6-byte records at D_80093F00, each byte read through func_80039D4C. */ void loadParamTablesFromRom(void) {
+    u8 readArg = 59;
+    s8 *recordPtr;
+    s8 *bytePtr;
+    s8 nextByte;
+    s8 nextRecordByte;
 
     romReadPos = func_80028B4C(&D_800266FC, 0, 0);
-    var_s0 = &D_80093EAC;
-    var_v1 = func_80039D4C(0x3B);
+    bytePtr = &D_80093EAC;
+    nextByte = func_80039D4C(0x3B);
     do {
-        *var_s0 = var_v1;
-        var_v1 = func_80039D4C(held_59);
-        var_s0 += 1;
+        *bytePtr = nextByte;
+        nextByte = func_80039D4C(readArg);
+        bytePtr += 1;
     } while (D_800B2828 == 0);
-    var_s0_2 = (s8 *) &D_80093F00;
-    var_v1_2 = func_80039D4C(held_59);
+    recordPtr = (s8 *) &D_80093F00;
+    nextRecordByte = func_80039D4C(readArg);
     do {
-        (*(s8 *)((s8 *)var_s0_2 + 0)) = var_v1_2;
-        (*(s8 *)((s8 *)var_s0_2 + 1)) = func_80039D4C(held_59);
-        (*(s8 *)((s8 *)var_s0_2 + 2)) = func_80039D4C(held_59);
-        (*(s8 *)((s8 *)var_s0_2 + 3)) = func_80039D4C(held_59);
-        (*(s8 *)((s8 *)var_s0_2 + 4)) = func_80039D4C(held_59);
-        (*(s8 *)((s8 *)var_s0_2 + 5)) = func_80039D4C(held_59);
-        var_v1_2 = func_80039D4C(held_59);
-        var_s0_2 += 6;
+        (*(s8 *)((s8 *)recordPtr + 0)) = nextRecordByte;
+        (*(s8 *)((s8 *)recordPtr + 1)) = func_80039D4C(readArg);
+        (*(s8 *)((s8 *)recordPtr + 2)) = func_80039D4C(readArg);
+        (*(s8 *)((s8 *)recordPtr + 3)) = func_80039D4C(readArg);
+        (*(s8 *)((s8 *)recordPtr + 4)) = func_80039D4C(readArg);
+        (*(s8 *)((s8 *)recordPtr + 5)) = func_80039D4C(readArg);
+        nextRecordByte = func_80039D4C(readArg);
+        recordPtr += 6;
     } while (D_800B2828 == 0);
     func_80028BDC(romReadPos);
 }
