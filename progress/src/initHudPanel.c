@@ -15,15 +15,15 @@ typedef s32 M2C_UNK32;
 M2C_UNK setHudPanelTint(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK setHudPanelPosition(void *, s16, s16);            /* extern */
 
-void initHudPanel(void *arg0, s8 arg1, s8 arg2, s8 arg3, s32 arg4, s32 arg5, u16 arg6, u16 arg7) {
-    M2C_FIELD(arg0, s8 *, 0x1E) = arg1;
-    M2C_FIELD(arg0, s8 *, 0x1F) = 1;
-    M2C_FIELD(arg0, s8 *, 8) = arg2;
-    M2C_FIELD(arg0, s8 *, 9) = arg3;
-    M2C_FIELD(arg0, u16 *, 4) = arg6;
-    M2C_FIELD(arg0, u16 *, 6) = arg7;
-    M2C_FIELD(arg0, s16 *, 0x12) = 0;
-    M2C_FIELD(arg0, s16 *, 0x14) = 0;
-    setHudPanelTint(arg0, 0xFF, 0xFF, 0xFF, 0, 0x1000);
-    setHudPanelPosition(arg0, (s16) arg4, (s16) arg5);
+/* Initializes a HUD panel: stores its settings, clears its offset state, sets full white tint, and places it at x, y. */ void initHudPanel(void *panel, s8 arg1, s8 arg2, s8 arg3, s32 x, s32 y, u16 arg6, u16 arg7) {
+    M2C_FIELD(panel, s8 *, 0x1E) = arg1;
+    M2C_FIELD(panel, s8 *, 0x1F) = 1;
+    M2C_FIELD(panel, s8 *, 8) = arg2;
+    M2C_FIELD(panel, s8 *, 9) = arg3;
+    M2C_FIELD(panel, u16 *, 4) = arg6;
+    M2C_FIELD(panel, u16 *, 6) = arg7;
+    M2C_FIELD(panel, s16 *, 0x12) = 0;
+    M2C_FIELD(panel, s16 *, 0x14) = 0;
+    setHudPanelTint(panel, 0xFF, 0xFF, 0xFF, 0, 0x1000);
+    setHudPanelPosition(panel, (s16) x, (s16) y);
 }
