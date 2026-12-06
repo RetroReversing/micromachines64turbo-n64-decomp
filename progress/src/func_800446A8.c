@@ -7,9 +7,9 @@ extern char gHeapBase[];
 extern char lastPadPressedBits[];
 extern char D_80228888[];
 extern char raceEntryOrder[];
-extern char D_802288D0[];
+extern char gBaseOverlayRam[];
 extern char D_B00B7440[];
-extern char D_B00BD0D0[];
+extern char gBaseOverlayRom[];
 extern s32 drawPlayerSelectRows;
 extern s32 func_80227A24_code_80222D60;
 
@@ -22,7 +22,7 @@ void func_800446A8(void) {
     osInvalICache(&drawPlayerSelectRows, (s32) temp - (s32) &drawPlayerSelectRows);
     __base_D_80228888 = D_80228888;
     osInvalDCache(lastPadPressedBits, (s32) __base_D_80228888 - (s32) &lastPadPressedBits);
-    dmaRomToRam(D_B00B7440, gHeapBase, (s32) D_B00BD0D0 - (s32) &D_B00B7440);
-    bzero(raceEntryOrder, (s32) D_802288D0 - (s32) &raceEntryOrder);
+    dmaRomToRam(D_B00B7440, gHeapBase, (s32) gBaseOverlayRom - (s32) &D_B00B7440);
+    bzero(raceEntryOrder, (s32) gBaseOverlayRam - (s32) &raceEntryOrder);
 }
 

@@ -26661,7 +26661,7 @@
    "unit": "code_8004351C_01F988",
    "mode": "rom"
   },
-  "func_80044618": {
+  "loadBaseOverlay": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -26671,12 +26671,12 @@
     "platform": "n64",
     "rom_sha1": "9672fa010a06adf01074c9720ee46031f5d9e101"
    },
-   "symbols_sha256": "620fc2c778225c88c9cc1803f5dcb4784da858c53439e8dd7d9e94191d77d113",
-   "recorded_at": 1796437773.26764,
-   "attempt_id": 1236950621488,
-   "source_sha256": "5983b9758da58e4a41135a1c3cf66b9f3637c43882f28e72d09a8e4cae9d7e68",
-   "header_sha256": "79a72b853d8838a137aee7b3d5d12d86bcc9242b6cd200528ebfd7925a1dfdfa",
-   "context_version": 270,
+   "symbols_sha256": "a61cbc57c34b3c70330b9fe941bc5768da897e98bf0caf16529256a2dbbf2da8",
+   "recorded_at": 1796544252.9055371,
+   "attempt_id": 1236950656105,
+   "source_sha256": "722f5404de81e833d178293fa8d6a28f3bfcab1fe839c45e28cc99c686863c9d",
+   "header_sha256": "423031d3de04171fcf7dc92bb0de245a53ea6323a629f1bea79c29591fc8530d",
+   "context_version": 1190,
    "compiler": {
     "toolchain": "gcc-2.7.2-kmc",
     "flags": [
@@ -26714,7 +26714,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -26723,25 +26723,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O1",
-     "-g",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "fa40ffae2e724e6ce8d22706624dee1f28e99880f0398aedf57b50ebe1d4711f",
-    "context_sha256": "79a72b853d8838a137aee7b3d5d12d86bcc9242b6cd200528ebfd7925a1dfdfa"
+    "context_sha256": "423031d3de04171fcf7dc92bb0de245a53ea6323a629f1bea79c29591fc8530d"
    },
    "target_sha256": "b977e0b5b47c60ad619281a8d0397f503e043e50618ab00210b77e68acea67f4",
    "relocations_sha256": "d38adbc3cea1ed877181242b546769671db3e163de813f4be73167d286cb658b",
@@ -102877,7 +102861,7 @@
   "e2c04131adee7b11b14785bfdd442acff47d8c4ec385a9a0583a0dcbbadacae6": "typedef struct { s32 f0; s32 f4; u16 f8; u16 fA; } Rec12B;\nextern s32 sHudBufferBase;\nextern Rec12B *hudSlotTable;\nvoid func_80044330(u16 *, u16 *, u32);\n\n/* Copies a HUD slot's image from srcSlot into the HUD buffer as dstSlot, using dstOffset if nonzero, and returns the offset just past it. */ s32 loadHudSlot(s16 srcSlot, s16 dstSlot, s32 dstOffset) {\n    s32 size;\n    s32 offset;\n    s32 srcPtr;\n\n    size = ((s32)hudSlotTable[srcSlot].fA * hudSlotTable[srcSlot].f8) / 2;\n    srcPtr = sHudBufferBase + hudSlotTable[srcSlot].f0;\n    if (dstOffset != 0) {\n        offset = dstOffset;\n        hudSlotTable[dstSlot].f0 = offset;\n    } else {\n        offset = hudSlotTable[dstSlot].f0;\n    }\n    hudSlotTable[dstSlot].f8 = hudSlotTable[srcSlot].f8;\n    hudSlotTable[dstSlot].fA = hudSlotTable[srcSlot].fA;\n    func_80044330((u16 *)srcPtr, (u16 *)(offset + sHudBufferBase), size);\n    return offset + size;\n}\n",
   "df0897c415420dbea7f8bf4d66220ffb0488c606f3204779c0dd01a55a427921": "typedef struct { s32 f0; s32 f4; s32 f8; } Rec12;\nextern void *gRecordTable;\nextern Rec12 *hudSlotTable;\n\n/* Copies a 0x20-byte HUD slot header to another slot and returns the offset after it; a nonzero newOffset resets the destination offset first. */ s32 copyHudSlotHeader(s16 srcSlot, s16 dstSlot, s32 newOffset) {\n    s32 dstOffset;\n    s32 headerSize = 0x20;\n    u16 *srcHeader = (u16 *)((char *)gRecordTable + hudSlotTable[srcSlot].f4);\n    if (newOffset != 0) {\n        dstOffset = newOffset;\n        hudSlotTable[dstSlot].f4 = dstOffset;\n    } else {\n        dstOffset = hudSlotTable[dstSlot].f4;\n    }\n    func_80044330(srcHeader, (u16 *)((char *)gRecordTable + dstOffset), headerSize);\n    return dstOffset + headerSize;\n}\n",
   "55eb2155320fd4051a19804329e0477726099181e5290aa97d15a5d13c3605dd": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */\ns32 bzero();\ns32 dmaRomToRam();\ns32 osInvalDCache();\ns32 osInvalICache();\nextern char gAuxOverlayRam[];\nextern char D_80243F70[];\nextern char D_80247DE4[];\nextern char gAuxOverlayBssStart[];\nextern char gAuxOverlayBssEnd[];\nextern char gAuxOverlayRom[];\nextern char gAuxOverlayRomEnd[];\nextern s32 func_8022EED0_code_8022EED0;\nextern s32 func_80243F00_code_80243F00;\n\n/* Loads the auxiliary overlay: invalidates its code and data caches, DMAs it from ROM into gAuxOverlayRam, and clears its BSS range. */ void loadAuxOverlay(void) {\n    s32 *__base_func_80243F00_code_80243F00;\n    char *__base_D_80247DE4;\n    s32 *temp;\n    __base_func_80243F00_code_80243F00 = &func_80243F00_code_80243F00;\n    temp = __base_func_80243F00_code_80243F00 + 0x3;\n    osInvalICache(&func_8022EED0_code_8022EED0, (s32) temp - (s32) &func_8022EED0_code_8022EED0);\n    __base_D_80247DE4 = D_80247DE4;\n    osInvalDCache(D_80243F70, (s32) __base_D_80247DE4 - (s32) &D_80243F70);\n    dmaRomToRam(gAuxOverlayRom, gAuxOverlayRam, (s32) gAuxOverlayRomEnd - (s32) &gAuxOverlayRom);\n    bzero(gAuxOverlayBssStart, (s32) gAuxOverlayBssEnd - (s32) &gAuxOverlayBssStart);\n}\n\n",
-  "5983b9758da58e4a41135a1c3cf66b9f3637c43882f28e72d09a8e4cae9d7e68": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */\ns32 bzero();\ns32 func_8002FA20();\ns32 osInvalDCache();\ns32 osInvalICache();\nextern char D_802288D0[];\nextern char D_80228E30[];\nextern char D_8022B2F4[];\nextern char D_8022B300[];\nextern char D_8022B312[];\nextern char D_8022B320[];\nextern char D_8022E1B0[];\nextern char D_B00BD0D0[];\nextern char D_B00BFB20[];\n\nvoid func_80044618(void) {\n    osInvalICache(D_80228E30, D_8022B2F4 - (s32) &D_80228E30);\n    osInvalDCache(D_8022B300, D_8022B312 - (s32) &D_8022B300);\n    func_8002FA20(D_B00BD0D0, D_802288D0, D_B00BFB20 - (s32) &D_B00BD0D0);\n    bzero(D_8022B320, D_8022E1B0 - (s32) &D_8022B320);\n}\n",
+  "722f5404de81e833d178293fa8d6a28f3bfcab1fe839c45e28cc99c686863c9d": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */\ns32 bzero();\ns32 dmaRomToRam();\ns32 osInvalDCache();\ns32 osInvalICache();\nextern char gBaseOverlayRam[];\nextern char gBaseOverlayCodeStart[];\nextern char gBaseOverlayCodeEnd[];\nextern char gBaseOverlayDataStart[];\nextern char gBaseOverlayDataEnd[];\nextern char gBaseOverlayBssStart[];\nextern char gAuxOverlayRam[];\nextern char gBaseOverlayRom[];\nextern char gAuxOverlayRom[];\n\n/* Loads the base overlay: invalidates its code and data caches, DMAs it from ROM into gBaseOverlayRam, and clears its BSS range up to gAuxOverlayRam. */ void loadBaseOverlay(void) {\n    osInvalICache(gBaseOverlayCodeStart, gBaseOverlayCodeEnd - (s32) &gBaseOverlayCodeStart);\n    osInvalDCache(gBaseOverlayDataStart, gBaseOverlayDataEnd - (s32) &gBaseOverlayDataStart);\n    dmaRomToRam(gBaseOverlayRom, gBaseOverlayRam, gAuxOverlayRom - (s32) &gBaseOverlayRom);\n    bzero(gBaseOverlayBssStart, gAuxOverlayRam - (s32) &gBaseOverlayBssStart);\n}\n",
   "6f1c33bddc5197a71a90f90dda6320083bd434ae8f3c7e15dbc1b5885fe0cd7a": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */\ns32 bzero();\ns32 func_8002FA20();\ns32 osInvalDCache();\ns32 osInvalICache();\nextern char D_80222C30[];\nextern char D_80228350[];\nextern char D_80228888[];\nextern char D_802288C0[];\nextern char D_802288D0[];\nextern char D_B00B7440[];\nextern char D_B00BD0D0[];\nextern s32 func_80222D60_code_80222D60;\nextern s32 func_80227A24_code_80222D60;\n\nvoid func_800446A8(void) {\n    s32 *__base_func_80227A24_code_80222D60;\n    char *__base_D_80228888;\n    s32 *temp;\n    __base_func_80227A24_code_80222D60 = &func_80227A24_code_80222D60;\n    temp = __base_func_80227A24_code_80222D60 + 0x241;\n    osInvalICache(&func_80222D60_code_80222D60, (s32) temp - (s32) &func_80222D60_code_80222D60);\n    __base_D_80228888 = D_80228888;\n    osInvalDCache(D_80228350, (s32) __base_D_80228888 - (s32) &D_80228350);\n    func_8002FA20(D_B00B7440, D_80222C30, (s32) D_B00BD0D0 - (s32) &D_B00B7440);\n    bzero(D_802288C0, (s32) D_802288D0 - (s32) &D_802288C0);\n}\n\n",
   "a854ca0369c5985387b9491ed48a8e89a133ee45fc6edffcd5a353c87c166b36": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\ns32 bzero();\ns32 func_8002FA20();\ns32 osInvalDCache();\ns32 osInvalICache();\nextern char D_8012C880[];\nextern char D_80130FA0[];\nextern char D_80130FE6[];\nextern char D_801328D0[];\nextern char D_B00B13F0[];\nextern char D_B00B7440[];\nextern s32 func_8012C910;\n\nvoid func_80044738(void) {\n    loop_goto_1:\n    {\n osInvalICache(&func_8012C910, D_80130FA0 - (s32) &func_8012C910);\n    }\n    if (0)\n    {\n        do { goto loop_goto_1; } while (0);\n    }\n    osInvalDCache(D_80130FA0, D_80130FE6 - (s32) &D_80130FA0);\n    func_8002FA20(D_B00B13F0, D_8012C880, D_B00B7440 - (s32) &D_B00B13F0);\n    {\n        extern char D_801328d0[];\n        bzero(D_801328D0, (s32) D_801328d0 - (s32) &D_801328D0);\n    }\n}\n",
   "98715780737964460baaaa8b11863e3ad436c89e59ff4562d46a0f7950e17a82": "s16 getSlotAssetIndex();\ns32 heapAlloc();\nextern s32 dmaHeapTop;\nextern void *gameState;\nextern s32 assetInfoTable;\nextern s32 assetRomAddrs;\n/* Adds up the heap bytes needed by the active slots' asset records, allocates one aligned buffer for them, and stores its start in dmaHeapTop. */\nvoid allocSlotAssetBuffer(s32 arg0, s32 arg1, s32 arg2) {\n    u8 pad[8]; s32 assetIndex, byteOffset, halfIndex, slot, slotCount, totalSize; s32 *record;\n    do { byteOffset = arg1; } while (0);\n    halfIndex = arg2;\n    slotCount = 2;\n    if (*(u8 *)((s8 *)gameState + 0x70) == 7) slotCount = *(u8 *)((s8 *)gameState + 0x6E);\n    slot = 0;\n    totalSize = 0;\n    if (slotCount != 0) {\n        do {\n            s32 tmp;\n            assetIndex = (s16)getSlotAssetIndex(slot);\n            { s32 base; do { base = assetRomAddrs; } while (0); byteOffset = assetIndex * 4; arg2 = *(s32 *)(byteOffset + base); }\n            halfIndex = (assetIndex *= 2);\n            if (arg2 != 0) {\n                s32 hi = *(s32 *)((s8 *)(((byteOffset + halfIndex) * 4) + assetInfoTable) + 4);\n                tmp = hi - arg2; totalSize += tmp;\n            }\n            { s32 base; do { base = assetInfoTable; } while (0); record = (s32 *)(((halfIndex << 1) + halfIndex) * 4 + base); }\n            {\n                s32 t2 = record[2]; s32 t1; do { t1 = record[1]; } while (0);\n                tmp = t2 - t1; totalSize += tmp;\n                { s32 hi, lo; do { hi = record[5]; } while (0); lo = record[4]; totalSize += hi - lo; }\n            }\n            totalSize = ((totalSize + 0xF) & ~0xF) + 0x40;\n            slot += 1;\n        } while (slot < slotCount);\n    }\n    dmaHeapTop = heapAlloc(totalSize, 0, halfIndex);\n}\n",

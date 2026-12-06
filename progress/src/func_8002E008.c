@@ -59,7 +59,7 @@ s32 rumbleStopAllChannels();
 s32 updateRumbleEffects();
 s32 loadBootAssets();
 s32 loadAuxOverlay();
-s32 func_80044618();
+s32 loadBaseOverlay();
 s32 func_800446A8();
 s32 initAssetHeap();
 s32 func_8004DD60();
@@ -193,7 +193,7 @@ for (;;)
         {
             func_8002FB70();
             func_800446A8();
-            func_80044618();
+            loadBaseOverlay();
             loadBootAssets();
             func_80031DA8(0);
             resetSlotFadeState();
