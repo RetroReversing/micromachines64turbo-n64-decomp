@@ -12,7 +12,7 @@ extern u8 altSoundMode;
 extern s32 D_80094190;
 extern s8 cameraHoldFlag;
 extern s32 cameraState;
-unsigned long setupRaceObject(void *arg0, u32 arg1)
+void setupRaceObject(void *arg0, u32 arg1)
 {
   s32 temp_v0;
   s32 temp_a2_1;
@@ -22,6 +22,8 @@ unsigned long setupRaceObject(void *arg0, u32 arg1)
   u16 hpu;
   s16 t;
   void *p;
+  s32 q; s32 m; s32 w;
+  s32 y;
   *((s8 *) (((u8 *) arg0) + 0x12C)) = 0;
   *((s8 *) (((u8 *) arg0) + 0x98)) = 1;
   *((s8 *) (((u8 *) arg0) + 0x99)) = 0;
@@ -87,12 +89,17 @@ unsigned long setupRaceObject(void *arg0, u32 arg1)
       if (altSoundMode == 0)
     {
       hpu = *((u16 *) (((u8 *) arg0) + 0x216));
-      temp_a2_1 = hpu & 3;
-      temp_v0 = (s16)hpu / 4;
-      temp_a2_2 = temp_a2_1 * 0x3000;
-      temp_v0 = (u32)temp_v0 << 14;
-      *((s32 *) (((u8 *) arg0) + 0)) = (temp_a2_2 + temp_v0) + (*((s32 *) (((u8 *) arg0) + 0)));
-      *((s32 *) (((u8 *) arg0) + 4)) = (*((s32 *) (((u8 *) arg0) + 4))) - (temp_a2_2 - temp_v0);
+      m = hpu & 3;
+      v = (s16) hpu;
+      if (v < 0)
+      {
+        v += 3;
+      }
+      q = v >> 2;
+      temp_a2_2 = m * 0x3000;
+      y = (s32)((u32)q << 14);
+      *((s32 *) (((u8 *) arg0) + 0)) = (temp_a2_2 + y) + (*((s32 *) (((u8 *) arg0) + 0)));
+      *((s32 *) (((u8 *) arg0) + 4)) = (*((s32 *) (((u8 *) arg0) + 4))) - (temp_a2_2 - y);
     }
       *((s32 *) (((u8 *) arg0) + 0xD4)) = (*((s32 *) (((u8 *) arg0) + 0))) >> 8;
       *((s32 *) (((u8 *) arg0) + 0xD8)) = (*((s32 *) (((u8 *) arg0) + 4))) >> 8;
@@ -104,11 +111,12 @@ unsigned long setupRaceObject(void *arg0, u32 arg1)
       return;
 
     case 8:
+      do { temp_v0 = 9; } while (0);
       *((s32 *) (((u8 *) arg0) + 0x1F4)) = 0x1F0;
       p = *((void **) (((u8 *) arg0) + 0xEC));
       if (p != NULL)
     {
-      do { t = 9; } while (0); setObjectSize(p, t, t);
+      setObjectSize(p, temp_v0, temp_v0);
     }
       *((s8 *) (((u8 *) arg0) + 0x22A)) = 0;
       setRacerEngineSound(arg0, 0);
@@ -131,4 +139,3 @@ unsigned long setupRaceObject(void *arg0, u32 arg1)
   }
 
 }
-
