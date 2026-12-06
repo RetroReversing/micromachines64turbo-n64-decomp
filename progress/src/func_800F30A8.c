@@ -17,7 +17,7 @@ s32 func_800EB0A0();
 s32 refreshRaceHudState();
 s32 func_800EB974();
 s32 startRaceHudMenuAnims();
-s32 func_800F207C();
+s32 refreshRaceDisplayIfVisible();
 s32 func_800F211C();
 s32 initializeRaceHudPlayers();
 s32 func_800F2F94();
@@ -87,7 +87,7 @@ char *__repair_phase___base_D_80108178;
   }
   if (((*((u8 *) (((char *) gameState) + 0x70))) == 8) || (lastRaceHudPage != raceHudPage))
   {
-    func_800F207C();
+    refreshRaceDisplayIfVisible();
     initHudPanel(raceHudBase + 0xA8, 3, 2, 0, -0xA0, -0x46, 0x130, 0xC);
     initHudPanel(raceHudBase + 0xC8, 1, 1, 1, -0x88, 0x46, 0x110, 0x10);
     initHudPanel(raceHudBase + 0xE8, 3, 0, 2, -0x90, -0x42, 0x60, (s32) D_801080C6);
@@ -107,7 +107,7 @@ char *__repair_phase___base_D_80108178;
       case 2:
 
       case 6:
-        func_800F207C();
+        refreshRaceDisplayIfVisible();
         break;
 
       case 3:
@@ -115,7 +115,7 @@ char *__repair_phase___base_D_80108178;
       case 4:
         if (((*((u8 *) (((char *) gameState) + 0x71))) != 0) && ((*((u8 *) (((char *) gameState) + 0x296D))) != 0))
       {
-        func_800F207C();
+        refreshRaceDisplayIfVisible();
         if ((*((u8 *) (((char *) raceHudBase) + 0x894))) != 0)
         {
           var_a0 = D_800939B4;

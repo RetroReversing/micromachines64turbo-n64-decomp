@@ -30,7 +30,7 @@ s32 startMenuTransition(s32, s32);            /* extern */
 s32 func_800EA940(s32);                     /* extern */
 s32 refreshRaceHudState(s32);                     /* extern */
 s32 func_800EE494();                                /* extern */
-s32 func_800F207C();                            /* extern */
+s32 refreshRaceDisplayIfVisible();                            /* extern */
 s32 initRaceHudPanels();                            /* extern */
 s32 updateRaceObjectCounts();                            /* extern */
 s32 buildScreenTextureDisplayList();              /* extern */
@@ -98,7 +98,7 @@ extern u16 transitionTimer;
         func_80031594();
         startMenuAnim(raceHudBase + 0x88C, 2, 0xF, 0, -0x140, 0, 1);
         startMenuAnim(raceHudBase + 0x88D, 2, 0xF, 0, 0x140, 0, 1);
-        func_800F207C();
+        refreshRaceDisplayIfVisible();
         startMenuAnim(raceHudBase + 0x890, 4, 7, 0, -0x100, 0, 1);
         startMenuAnim(raceHudBase + 0x88F, 2, 7, 0, 0, 0x1000, 1);
         startMenuTransition(5, 3);
