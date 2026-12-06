@@ -7154,15 +7154,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:02233c57bf4b5aefe7e9b30c848893d972e27c7ea46a4b26a70c21660738fa72"
  },
  {
-  "function": "updateRubberBandSpeed",
-  "text": "Not matched. Saved best 260 (m2c-based draft, revision 76f0c03369e2fdd8d82e) stays best. Clean rewrites reached 1035 at best (revision caaec0e69c483f454a7d / d631a51a59fe5a769ecc). Five variants of the (x+0xFFF)>>12 rounding (if/else, temp r, ternary) all compile to the same instructions: the compiler keeps the branch operand in $v0 as bltzl, while the target branches on $a1 with `move $v0,$a1` in the delay slot. Ruled out: temp-r form, if/else-with-assign form, a1-as-temp form. Next step: change the source hypothesis rather than the rounding (e.g. compute var from a single signed product shared by both rounding sites, or test a function-level signature variant) and verify with get_assembly(focus=\"mismatch\").",
-  "by": "claude-haiku-1",
-  "created_at": 1795913813.531672,
-  "score_before": 260,
-  "score_after": 260,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
- },
- {
   "function": "func_80049F40",
   "text": "Releasing: this session is ending at low effort, so I can't take this further now. The best is 3945 (70.5%) with a switch-on-arg2 structure. Next step for the next agent: restore saved_best (2510), then try one shared epilogue for the four cases (break instead of return, a single `if (t < x) x = t;` at the end) to match the target's tail-jump to func_80049F40+0x204.",
   "by": "claude-haiku-7",
@@ -15775,15 +15766,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
  },
  {
-  "function": "updateRubberBandSpeed",
-  "text": "Haiku-6: a clean rewrite (no __repair junk, same control flow as the m2c draft) scores 1005 (revision b80d0f13c96a7c0e3aa7); the ternary-rounding form for the final `lo` scores 2105. Saved best 260 (revision 76f0c03369e2fdd8d82e) stays. Target keeps the rounded value in $a1 (`mflo $a1; bgez $a1; move $v0,$a1; addiu $v0,$a1,0xfff; sra $a1,$v0,12`) and the non-negative branch joins at a shared block, which the C ternary does not reproduce. Next step: keep the saved 260 draft and fix its join shape with a shared goto label (block_20 style) for the rounding, rather than rewriting the whole function.",
-  "by": "claude-haiku-6",
-  "created_at": 1795933001.8483121,
-  "score_before": 260,
-  "score_after": 260,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
- },
- {
   "function": "respawnCarOnTrack",
   "text": "Best 865 (95.4%) from the m2c draft, revision 1ae1426dcdf12b41ba1c. Tried without improvement: `D_80093278 / 10 == 3` (2096ccdabdcf9bf67e30), a local `temp_v1 = D_80093278` before the divide (644696ec3f461a5a38b6), branch orientation, and declaration order. A from-scratch rewrite with typed FLD() accesses scored 4280, so keep the draft structure. Remaining diffs: the divide-by-10 sequence loads the magic into the other register from the target, and the `func_80037FE4(..., 1)` call uses `addiu $a2,$zero,1` where ours uses `move $a2,$a1`. Next step: pass the literal 1 as the third argument in the tail call, and check that the 0x11C switch emits two `addiu $v0,zero,5`.",
   "by": "claude-haiku-2",
@@ -16771,15 +16753,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ab07c48a8fc7a4d76988701c22ed41d2394590401e5ec796e59b920fa69a1b2"
  },
  {
-  "function": "updateRubberBandSpeed",
-  "text": "Not matched. Saved best stays 1005 (revision b80d0f13c96a7c0e3aa7). Tried the explicit temp form `t = a; if (a < 0) t = a + 0xFFF; a = t >> 12;` for both a and b: it scored 1340 (revision d7a192e4105372550059), worse. The a/b rounding now matches better, but the var_a0 selection after it changed: target uses `beqz`/`j`/`move $a0,$a1` for the `var_a0 >= 0x1001` test and our `bnez` plus `bltzl` differs. Next step: keep the temp form for a and b, then rewrite the var_a0 selection (the `if (s0 < s1)` arm and its `>= 0x1001` / `< 0x1000` tests) to the target's branch layout. Work from d7a192e4105372550059 and not from the saved best.\nexplicit temp t for the a and b rounding (t = a; if (a<0) t = a+0xFFF; a = t>>12)\nscore 1340, worse than saved 1005; a/b block improved, var_a0 selection branch layout changed (bnez/bltzl vs target beqz/j/move)",
-  "by": "claude-haiku-4",
-  "created_at": 1795935709.950188,
-  "score_before": 260,
-  "score_after": 260,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
- },
- {
   "function": "updateRaceObjectMarker",
   "text": "Stuck at 25 (99.8%). Only rounding tail rows 139-143 differ: target keeps the *0x4B product in $v0 and the rounded value in $a2; candidate swaps them. Tried: plain if/else in both arms (25, same swap); earlier 20 local repairs and 5 patches (best 25). Next step: a separate s32 product local used only in the sign test, otherwise accept 25 as near-match.",
   "by": "claude-haiku-6",
@@ -17113,15 +17086,6 @@
   "created_at": 1795937786.465984,
   "score_before": 2925,
   "score_after": 2925
- },
- {
-  "function": "updateRubberBandSpeed",
-  "text": "Not matched. Best known remains 260 (revision 76f0c03369e2fdd8d82e). Candidate b80d0f13c96a7c0e3aa7 scores 1005 (93.7%). This session tried two non-improving variants: (1) the candidate unchanged, 1005; (2) lo rounding via a separate temp `t = lo; if (lo < 0) t = lo + 0xFFF; func_80039454(p, t >> 12);`, which also scores 1005 with the same diff, so the temp does not change the shape. Measured first mismatch: target `mflo $a1; bgez $a1,0x114; move $v0,$a1; addiu $v0,$a1,0xfff; sra $a1,$v0,12`; ours `mflo $a0; bltzl $a0,0x110; addiu $a0,$a0,0xfff; sra $a0,$a0,12`. Target keeps the product in $a1 and branches on bgez with the non-negative path sharing a block, so this is a branch-shape and register issue at the lo rounding, repeated in the other rounding blocks. Next step: try writing the lo block as a single if/else that assigns the shifted value to separate variables on each arm, or use compile_variants on the lo block only to force the bgez-then-move shape. Do not repeat the ternary (2105) or explicit a/b temp (1340) forms.",
-  "by": "claude-haiku-8",
-  "created_at": 1795937808.286124,
-  "score_before": 260,
-  "score_after": 260,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
  },
  {
   "function": "func_800346D4",
@@ -18004,15 +17968,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5386a8081e84ed6517e96fc60b12da7e8f8c453831a1e82db4194bf989c457d8"
  },
  {
-  "function": "updateRubberBandSpeed",
-  "text": "Revision 4696c645373b87831878 (the candidate C, same as b80d0f13c96a) scores 1005; no change this session. Remaining diff: target does `mflo $a1` then `bgez $a1` and `move $v0,$a1` x3 where ours does `mflo $a0` and `bltzl $a0`. This points at the lo rounding and var_a0 selection being merged differently. Five prior compiles reached this same diff. Next step: make the final `lo` value live in $a1 by assigning it through a fresh s32 declared after var_a0 (not reusing var_a0), so the bgez/move sequence is produced. Not tried yet.",
-  "by": "claude-haiku-3",
-  "created_at": 1795939737.200702,
-  "score_before": 260,
-  "score_after": 260,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
- },
- {
   "function": "func_80038DA4",
   "text": "Best remains saved 1540 (revision be691345744d1a03d40a, 88.6%, 135 vs 136 insns). Tried this session: case-local `s16 *pc = &D_802082DC;` with pc[0] and *(s16*)((s8*)pc-0x18) reads -> 1785 (worse). The compiler folds -0x18 into the symbol (lui/lh D_802082C4), so target's addiu $a0,%lo(D_802082DC) never appears. Remaining diff is only the D_802082DC reads and the register/order that follows.\ncase-local s16 *pc = &D_802082DC with pc[0] and *(s16*)((s8*)pc-0x18) reads (revision 2f293ffa5919939ed752)\nscored 1785, worse than saved 1540; compiler folds -0x18 into symbol D_802082C4",
   "by": "claude-haiku-5",
@@ -18595,15 +18550,6 @@
   "score_before": 255,
   "score_after": 255,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2c91e82d5ee1f63aef1d1e35dda17ff409f8ac102a3150c0f683fc17c676848d"
- },
- {
-  "function": "updateRubberBandSpeed",
-  "text": "Not matched; best stays 1005 (revision b80d0f13c96a, saved source). Tried this session: (1) `a`-only temp form `t = a; if (a<0) t = a+0xFFF; a = t>>12` -> 1650; (2) `a` and `b` temp form plus `lo` temp form -> 1870. The in-place `+= 0xFFF` form of `a`/`b`/`lo` in the 1005 source is closer; the temp forms move the rounding into $v0 and flip the branch sense. Next step: keep the 1005 source and change only the `lo` block (temp form, final call `func_80039454(p, t >> 12)`) with `var_a0` declared per branch, so the `slt` compare reads $a1.",
-  "by": "claude-haiku-7",
-  "created_at": 1795940866.621778,
-  "score_before": 260,
-  "score_after": 260,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
  },
  {
   "function": "updateMenuCursorInput",
@@ -19611,15 +19557,6 @@
   "score_before": 995,
   "score_after": 995,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5386a8081e84ed6517e96fc60b12da7e8f8c453831a1e82db4194bf989c457d8"
- },
- {
-  "function": "updateRubberBandSpeed",
-  "text": "Best 1005 (revision b80d0f13c96a7c0e3aa7); historical 260 draft at revision 76f0c03369e2fdd8d82e is not recoverable via get_candidate bases. Target rounding: mflo $aN; bgez $aN; addu $v0,$aN,$zero; addiu $v0,$aN,0xFFF; label; sra $aN,$v0,12; non-negative path joins a shared block. if/temp, ternary and inline-helper forms all emit bltzl. Target also keeps base D_802081A8 in $a2 (ours $v1) and reloads 0x142($s2) after mflo for s0. Next: explicit goto cross-jump for rounding arms from the 1005 draft; or search_flags/compiler_experiments for the bgez shape.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795942976.690735,
-  "score_before": 260,
-  "score_after": 260,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
  },
  {
   "function": "func_8003A930",
@@ -26866,15 +26803,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b425df98952cbc9008bb63554d73e8c7e5c569947c09795fd03820e66314a850"
  },
  {
-  "function": "updateRubberBandSpeed",
-  "text": "Best verified 940 (160 target / 158 candidate insns). Key improvement this session: changed all three round-by-4096 sites from `if (x<0) x+=0xFFF; x>>=12;` to `x = (x<0)?(x+0xFFF):x; x>>=12;`, which now exactly reproduces the target shape `mflo $aN; bgez $aN; move $v0,$aN; addiu $v0,$aN,0xfff; sra $aN,$v0,12` (score 1005 -> 940). Remaining 24 rows stem from one register swap: target holds `a`/`var_a0` in $a1 and `d` in $a0; candidate holds `a`/`var_a0` in $a0 and `d` in $a1. That swap also changes the branch shape: target has `slt; beqz; subu $v0,$a1,$a2; j join; move $a0,$a1`, candidate fuses the `slti` range check into a `bnez` delay slot. Tried with no effect: declaration_order (s0/s1/v and a/d), d assignment hoisted before the call, mapped_register_lifetime/value_lifetime/typed_temporary (not applicable), split_multiple_rejoin/target_call_arity. Swapping a/b computation order -> 985; combined d-hoist + a/b swap -> 1643; full interpolation ternary -> 1775.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795980053.2244039,
-  "score_before": 260,
-  "score_after": 260,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
- },
- {
   "function": "initResultsMenu",
   "text": "Best score 300/98.3%: 186 target insns vs 187 ours; only divergence is the sign extension of s8 var_s3 when assigned to s32 var_a1 (`sll $v0,$s3,0x18; sra $a1,$v0,0x18` vs target `addu $a1,$s3,$zero` after `lui/addiu $a0,D_800BBBA8; j +0x2c4`). Keep var_s3 as s8/s16: s32 var_s3 changes the switch shape and jumps to +0x2b4 (720). All cast/type-pun variants tried were worse. Move-on limit reached.\ns8 var_s3 + `var_a1 = var_s3` (score 300, only 2 differing rows: target `addu $a1,$s3,$zero` vs ours `sll $v0,$s3,0x18; sra $a1,$v0,0x18`); six variants: s32 var_s3=720, u8 var_s3=920, (u8)var_s3=920, *(s32*)&var_s3=1416, s16 var_s3=300, (s32)(u8)var_s3=920\nNo variant improved on 300; s8/s16 var_s3 keep the target's inner-switch shape and $s3 assignment, s32/u8 change the switch and jump targets",
   "by": "opencode-hy4-flash-free-2",
@@ -28809,15 +28737,6 @@
   "created_at": 1795991837.73374,
   "score_before": 690,
   "score_after": 690
- },
- {
-  "function": "updateRubberBandSpeed",
-  "text": "Saved best 435: 9 diff rows, wrong rounding shape (bgezl vs bgez). Single-multiply ternary fixes shape but swaps a/d registers (940). Declaration reorder alone: no change. Next step: compute d before a.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795991915.622211,
-  "score_before": 260,
-  "score_after": 260,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
  },
  {
   "function": "func_800CEE1C",
@@ -31724,15 +31643,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:bca043fe816732c582bd749145e0dea05c102a1687889f80eff09393cd16e157"
  },
  {
-  "function": "updateRubberBandSpeed",
-  "text": "Rechecked saved best rev 16b72b63af60b4d553fc = 435 (97.2%, 160 insns), only 9 diff rows: site-A rounding has target `mflo a1; bgez a1; move v0,a1; addiu v0,a1,0xfff; sra a1,v0,12` vs candidate `mflo v0; bgezl v0; sra a1,v0,12 (delay); addiu a1,v0,0xfff; sra a1,a1,12`; site-B rounding shape matches but result is in v0 instead of a0. IMPORTANT: the second 0x142 load must be from `p` (not D_802081A8 base) or GCC CSEs them away (score 595, missing load). Tried: (1) rewriting `a` as three statements `a = v*D; a=(a<0)?(a+0xFFF):a; a>>=12;` fixes the bgez/move shape but makes a land in a0 and d in a1, score 940; (2) additionally moving `d = s1 - s0;` before the `a` block pushes subu out of the beqz delay slot and scores 1335. Both reverted; saved best restored.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796010188.595103,
-  "score_before": 595,
-  "score_after": 435,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
- },
- {
   "function": "func_800E78E8",
   "text": "Best verified 2455 (rev 472ce0842e95c1cb6d31), 315 target insns. Blocker is compiler profile, not C: target has `ldc1 $f20, %lo(D_800CDCA0)($at)` + `sdc1 $f20,0x30($sp)`; project sn-n64-272-0001 -O1 emits paired `lwc1/swc1` at D_800CDCA0 and D_800CDCA4. All regalloc diffs (a3/t2, s4/s1, s1/s2, a1/a0) follow from that FP shape. Prior agents measured as0004 -O1 = 1555 with essentially this same source (score 3425/3490 on older C); proposal #4294967458 for the as0004 profile already has two models agreeing and awaits user approval. Do not spend more cycles on local repairs: 3635 automatic trials + 9060 local_weight_ladder + 3408 run_weight_scope + 1006 temporary_hoist trials achieved 0 improvements. This session: fresh typed m2c draft with `u8` fields and prototype `func_800E7858(void*,s16,u8,M2C_UNK)` scored 7275 (much worse) \u2014 do not reuse; restored saved_best. Next step: wait for/apply the as0004 compiler proposal; after it is applied, recompile rev 472ce0842e95c1cb6d31 under that profile and then tune register lifetimes (target wants a3=flag, s4=loop index, s1/s2/a2/a1 = the six u8 fields).",
   "by": "opencode-hy4-flash-free-3",
@@ -32601,15 +32511,6 @@
   "score_before": 165,
   "score_after": 165,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:3681ec4bff8b7a6d4ecf8f78ae97b13e97f8eed8e7404fc5059124ba771032e3"
- },
- {
-  "function": "updateRubberBandSpeed",
-  "text": "Matched at revision 43c9e8bc4233795d98d0 (160 insns, byte-identical). Winning shape: for each phase, `R = angle * K; var_v0 = R; if (R < 0) var_v0 = R + 0xFFF; R = var_v0 >> 0xC;` with R = var_a1 for phase D_800941CC ($a1) and R = temp_a1 for phase D_800941C8 ($v1); var_v0 is the shared rounding temp in $v0. Keep the __repair_rows / if(0) goto and goto block_20 / do{}while(0) scaffolding: removing them flips branch orientation (bnez vs beqz) and rotates the angle into $a0. Struct-field access on the global D_802081A8 breaks address formation; use byte-offset casts.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796013902.841475,
-  "score_before": 435,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
  },
  {
   "function": "func_8004C0B8",
@@ -53521,5 +53422,104 @@
   "score_before": 250,
   "score_after": 250,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:59f4cafd787ee9912288828d3909321725697900d1aff225555a57f3b0064fba"
+ },
+ {
+  "function": "updateRubberBandSpeed",
+  "text": "Not matched. Saved best 260 (m2c-based draft, revision 76f0c03369e2fdd8d82e) stays best. Clean rewrites reached 1035 at best (revision caaec0e69c483f454a7d / d631a51a59fe5a769ecc). Five variants of the (x+0xFFF)>>12 rounding (if/else, temp r, ternary) all compile to the same instructions: the compiler keeps the branch operand in $v0 as bltzl, while the target branches on $a1 with `move $v0,$a1` in the delay slot. Ruled out: temp-r form, if/else-with-assign form, a1-as-temp form. Next step: change the source hypothesis rather than the rounding (e.g. compute var from a single signed product shared by both rounding sites, or test a function-level signature variant) and verify with get_assembly(focus=\"mismatch\").",
+  "by": "claude-haiku-1",
+  "created_at": 1795913813.531672,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
+ },
+ {
+  "function": "updateRubberBandSpeed",
+  "text": "Haiku-6: a clean rewrite (no __repair junk, same control flow as the m2c draft) scores 1005 (revision b80d0f13c96a7c0e3aa7); the ternary-rounding form for the final `lo` scores 2105. Saved best 260 (revision 76f0c03369e2fdd8d82e) stays. Target keeps the rounded value in $a1 (`mflo $a1; bgez $a1; move $v0,$a1; addiu $v0,$a1,0xfff; sra $a1,$v0,12`) and the non-negative branch joins at a shared block, which the C ternary does not reproduce. Next step: keep the saved 260 draft and fix its join shape with a shared goto label (block_20 style) for the rounding, rather than rewriting the whole function.",
+  "by": "claude-haiku-6",
+  "created_at": 1795933001.8483121,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
+ },
+ {
+  "function": "updateRubberBandSpeed",
+  "text": "Not matched. Saved best stays 1005 (revision b80d0f13c96a7c0e3aa7). Tried the explicit temp form `t = a; if (a < 0) t = a + 0xFFF; a = t >> 12;` for both a and b: it scored 1340 (revision d7a192e4105372550059), worse. The a/b rounding now matches better, but the var_a0 selection after it changed: target uses `beqz`/`j`/`move $a0,$a1` for the `var_a0 >= 0x1001` test and our `bnez` plus `bltzl` differs. Next step: keep the temp form for a and b, then rewrite the var_a0 selection (the `if (s0 < s1)` arm and its `>= 0x1001` / `< 0x1000` tests) to the target's branch layout. Work from d7a192e4105372550059 and not from the saved best.\nexplicit temp t for the a and b rounding (t = a; if (a<0) t = a+0xFFF; a = t>>12)\nscore 1340, worse than saved 1005; a/b block improved, var_a0 selection branch layout changed (bnez/bltzl vs target beqz/j/move)",
+  "by": "claude-haiku-4",
+  "created_at": 1795935709.950188,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
+ },
+ {
+  "function": "updateRubberBandSpeed",
+  "text": "Not matched. Best known remains 260 (revision 76f0c03369e2fdd8d82e). Candidate b80d0f13c96a7c0e3aa7 scores 1005 (93.7%). This session tried two non-improving variants: (1) the candidate unchanged, 1005; (2) lo rounding via a separate temp `t = lo; if (lo < 0) t = lo + 0xFFF; func_80039454(p, t >> 12);`, which also scores 1005 with the same diff, so the temp does not change the shape. Measured first mismatch: target `mflo $a1; bgez $a1,0x114; move $v0,$a1; addiu $v0,$a1,0xfff; sra $a1,$v0,12`; ours `mflo $a0; bltzl $a0,0x110; addiu $a0,$a0,0xfff; sra $a0,$a0,12`. Target keeps the product in $a1 and branches on bgez with the non-negative path sharing a block, so this is a branch-shape and register issue at the lo rounding, repeated in the other rounding blocks. Next step: try writing the lo block as a single if/else that assigns the shifted value to separate variables on each arm, or use compile_variants on the lo block only to force the bgez-then-move shape. Do not repeat the ternary (2105) or explicit a/b temp (1340) forms.",
+  "by": "claude-haiku-8",
+  "created_at": 1795937808.286124,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
+ },
+ {
+  "function": "updateRubberBandSpeed",
+  "text": "Revision 4696c645373b87831878 (the candidate C, same as b80d0f13c96a) scores 1005; no change this session. Remaining diff: target does `mflo $a1` then `bgez $a1` and `move $v0,$a1` x3 where ours does `mflo $a0` and `bltzl $a0`. This points at the lo rounding and var_a0 selection being merged differently. Five prior compiles reached this same diff. Next step: make the final `lo` value live in $a1 by assigning it through a fresh s32 declared after var_a0 (not reusing var_a0), so the bgez/move sequence is produced. Not tried yet.",
+  "by": "claude-haiku-3",
+  "created_at": 1795939737.200702,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
+ },
+ {
+  "function": "updateRubberBandSpeed",
+  "text": "Not matched; best stays 1005 (revision b80d0f13c96a, saved source). Tried this session: (1) `a`-only temp form `t = a; if (a<0) t = a+0xFFF; a = t>>12` -> 1650; (2) `a` and `b` temp form plus `lo` temp form -> 1870. The in-place `+= 0xFFF` form of `a`/`b`/`lo` in the 1005 source is closer; the temp forms move the rounding into $v0 and flip the branch sense. Next step: keep the 1005 source and change only the `lo` block (temp form, final call `func_80039454(p, t >> 12)`) with `var_a0` declared per branch, so the `slt` compare reads $a1.",
+  "by": "claude-haiku-7",
+  "created_at": 1795940866.621778,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
+ },
+ {
+  "function": "updateRubberBandSpeed",
+  "text": "Best 1005 (revision b80d0f13c96a7c0e3aa7); historical 260 draft at revision 76f0c03369e2fdd8d82e is not recoverable via get_candidate bases. Target rounding: mflo $aN; bgez $aN; addu $v0,$aN,$zero; addiu $v0,$aN,0xFFF; label; sra $aN,$v0,12; non-negative path joins a shared block. if/temp, ternary and inline-helper forms all emit bltzl. Target also keeps base D_802081A8 in $a2 (ours $v1) and reloads 0x142($s2) after mflo for s0. Next: explicit goto cross-jump for rounding arms from the 1005 draft; or search_flags/compiler_experiments for the bgez shape.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795942976.690735,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
+ },
+ {
+  "function": "updateRubberBandSpeed",
+  "text": "Best verified 940 (160 target / 158 candidate insns). Key improvement this session: changed all three round-by-4096 sites from `if (x<0) x+=0xFFF; x>>=12;` to `x = (x<0)?(x+0xFFF):x; x>>=12;`, which now exactly reproduces the target shape `mflo $aN; bgez $aN; move $v0,$aN; addiu $v0,$aN,0xfff; sra $aN,$v0,12` (score 1005 -> 940). Remaining 24 rows stem from one register swap: target holds `a`/`var_a0` in $a1 and `d` in $a0; candidate holds `a`/`var_a0` in $a0 and `d` in $a1. That swap also changes the branch shape: target has `slt; beqz; subu $v0,$a1,$a2; j join; move $a0,$a1`, candidate fuses the `slti` range check into a `bnez` delay slot. Tried with no effect: declaration_order (s0/s1/v and a/d), d assignment hoisted before the call, mapped_register_lifetime/value_lifetime/typed_temporary (not applicable), split_multiple_rejoin/target_call_arity. Swapping a/b computation order -> 985; combined d-hoist + a/b swap -> 1643; full interpolation ternary -> 1775.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795980053.2244039,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
+ },
+ {
+  "function": "updateRubberBandSpeed",
+  "text": "Saved best 435: 9 diff rows, wrong rounding shape (bgezl vs bgez). Single-multiply ternary fixes shape but swaps a/d registers (940). Declaration reorder alone: no change. Next step: compute d before a.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795991915.622211,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
+ },
+ {
+  "function": "updateRubberBandSpeed",
+  "text": "Rechecked saved best rev 16b72b63af60b4d553fc = 435 (97.2%, 160 insns), only 9 diff rows: site-A rounding has target `mflo a1; bgez a1; move v0,a1; addiu v0,a1,0xfff; sra a1,v0,12` vs candidate `mflo v0; bgezl v0; sra a1,v0,12 (delay); addiu a1,v0,0xfff; sra a1,a1,12`; site-B rounding shape matches but result is in v0 instead of a0. IMPORTANT: the second 0x142 load must be from `p` (not D_802081A8 base) or GCC CSEs them away (score 595, missing load). Tried: (1) rewriting `a` as three statements `a = v*D; a=(a<0)?(a+0xFFF):a; a>>=12;` fixes the bgez/move shape but makes a land in a0 and d in a1, score 940; (2) additionally moving `d = s1 - s0;` before the `a` block pushes subu out of the beqz delay slot and scores 1335. Both reverted; saved best restored.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796010188.595103,
+  "score_before": 595,
+  "score_after": 435,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
+ },
+ {
+  "function": "updateRubberBandSpeed",
+  "text": "Matched at revision 43c9e8bc4233795d98d0 (160 insns, byte-identical). Winning shape: for each phase, `R = angle * K; var_v0 = R; if (R < 0) var_v0 = R + 0xFFF; R = var_v0 >> 0xC;` with R = var_a1 for phase D_800941CC ($a1) and R = temp_a1 for phase D_800941C8 ($v1); var_v0 is the shared rounding temp in $v0. Keep the __repair_rows / if(0) goto and goto block_20 / do{}while(0) scaffolding: removing them flips branch orientation (bnez vs beqz) and rotates the angle into $a0. Struct-field access on the global D_802081A8 breaks address formation; use byte-offset casts.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796013902.841475,
+  "score_before": 435,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
  }
 ]
