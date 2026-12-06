@@ -30,8 +30,8 @@ s32 getHudString();
 #define temp_s1_2 temp_s1
 s32 lookupHudGroupEntry();
 #define lookupHudGroupEntry(a,b) (unset_v0 = lookupHudGroupEntry(a,b))
-s32 func_800EB1AC();
-s32 func_800EB1F4();
+s32 findPrevHudGroupWithCount();
+s32 findNextHudGroupWithCount();
 s32 isRaceEndState();
 void computeHudGroupIndex();
 void updateRaceHudGroup();
@@ -135,7 +135,7 @@ s32 func_800ECE78(void) {
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0xFU;
             }
             if (temp_s1_2 & 0x9000) {
-                temp_v0_4 = func_800EB1AC((hudFoundGroup + 7) % 8);
+                temp_v0_4 = findPrevHudGroupWithCount((hudFoundGroup + 7) % 8);
                 lookupHudGroupEntry(temp_v0_4, (s32) *(hudFoundEntry + temp_v0_4));
                 M2C_FIELD(gameState, u8 *, 0x72) = (u8) unset_v0;
                 func_800FEE54_code_800F784C();
@@ -253,7 +253,7 @@ s32 func_800ECE78(void) {
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0xFU;
             }
             if (temp_s1_2 & 0x9000) {
-                temp_v0_6 = func_800EB1F4((hudFoundGroup + 1) % 8);
+                temp_v0_6 = findNextHudGroupWithCount((hudFoundGroup + 1) % 8);
                 lookupHudGroupEntry(temp_v0_6, (s32) *(hudFoundEntry + temp_v0_6));
                 M2C_FIELD(gameState, u8 *, 0x72) = (u8) unset_v0;
                 func_800FEE54_code_800F784C();
@@ -271,7 +271,7 @@ s32 func_800ECE78(void) {
                 startMenuAnim(raceHudBase + 0x88D, 2, 0xF, 0, 0x140U, 0U, 1U);
                 startMenuAnim(raceHudBase + 0x88C, 2, 0xF, 0, 0x140U, 0U, 1U);
                 func_800FEE80_code_800F784C();
-                hudFoundGroup = func_800EB1AC((hudFoundGroup + 7) % 8);
+                hudFoundGroup = findPrevHudGroupWithCount((hudFoundGroup + 7) % 8);
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0xCU;
                 goto block_82;
             }
@@ -311,7 +311,7 @@ s32 func_800ECE78(void) {
             startMenuAnim(raceHudBase + 0x88C, 2, 0xF, 0, -0x140U, 0U, 1U);
             func_800FEE80_code_800F784C();
             M2C_FIELD(raceHudBase, u16 *, 0x898) = 0x10U;
-            hudFoundGroup = func_800EB1F4((hudFoundGroup + 1) % 8);
+            hudFoundGroup = findNextHudGroupWithCount((hudFoundGroup + 1) % 8);
 block_82:
             getHudString(0x21);
             lookupHudGroupEntry((s32) hudFoundGroup, (s32) *(hudFoundEntry + hudFoundGroup));

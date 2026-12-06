@@ -2109,7 +2109,7 @@
   "score_after": 80
  },
  {
-  "function": "func_800EB1F4",
+  "function": "findNextHudGroupWithCount",
   "text": "mm-h2 (Haiku): saved best 25 stays at 25; prove_chain --families all (350 children, 200 judged): no child under 25. Target: the parameter m (arg0) sits in $a0 and is the scanned index (the loop writes the modulo back into $a0), j = m+1 in $v1 is the loop test value, and D_80125FA0[m] is tested at top and bottom. explain_regs: pseudo 73 (the parameter, 10 refs, global) keeps $a0 by incoming-argument copy; the target has the counter in $v1. Clean rewrite (m = arg0; j = m + 1; do { t = j; if (j < 0) t = m + 8; m = j - ((t >> 3) * 8); j = m + 1; } while (D[m] == 0); return m;) scores 710: the guard before the loop is laid out as a jump to the bottom test, while the target keeps the top test with a pre-loop bnez. Gap: loop layout for a do-while behind an if-guard, and the parameter-to-counter register swap.",
   "by": "manual-f67c7d6d6802481a",
   "created_at": 1795700738.1223612,
@@ -2117,7 +2117,7 @@
   "score_after": 25
  },
  {
-  "function": "func_800EB1F4",
+  "function": "findNextHudGroupWithCount",
   "text": "[Released without compiling it once; notes not checked by a compile.] Plateau at 25 (see note).",
   "by": "manual-f67c7d6d6802481a",
   "created_at": 1795700741.109288,
@@ -2173,7 +2173,7 @@
   "score_after": 60
  },
  {
-  "function": "func_800EB1AC",
+  "function": "findPrevHudGroupWithCount",
   "text": "Hand-off of func_800EB1AC: best 110 (3 differing rows) in /tmp/dd-mm-h1/cands/f6_v1.c.\n\nRemaining rows (marker | target | candidate):\n  > |  | nop\n  r | sra $a0, $v0, 3 | sra $v0, $v0, 3\n  r | sll $v0, $a0, 3 | sll $v0, $v0, 3\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $a0 (2 rows):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 73 (3.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 73 (3.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 73 (3.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0).\n\nTried (approach: score):\n  - saved best (score 25): 25\n  - loop with the increment inside the test's branch, semantically the asm's loop (v = m+7 each pass): 110, one delay-slot nop differs\n  - increment before the early return or the test: 710 (reorg/loop rotation changes)\n  - while-loop spellings: 710\n  - sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (the function's profile) and -G8 -mips2 -O2: 25; sn-n64-272-0004 535; sn-n64-281 535; kmc 435\n\nFindings:\nTarget is SN 2.7.2 (the function's profile). Target loop: test table[a0] != 0 -> return a0 with v1 = a0 + 7 in the bnez delay slot; else loop: v0 = (v1 < 0) ? a0 + 14 : v1; a0 = v1 - (v0 >> 3) * 8; v1 = a0 + 7; repeat while table[a0] == 0. The saved best never updates its v2 (arg + 7) inside the loop, so it is not the asm's loop. Open: the delay-slot fill of addiu v1 into bnez, and the sra result landing in a0 (target) not v0 (tie to its dying operand).",
   "by": "manual-1992539e111f4fb5",
   "created_at": 1795700913.1284978,
@@ -2181,7 +2181,7 @@
   "score_after": 25
  },
  {
-  "function": "func_800EB1AC",
+  "function": "findPrevHudGroupWithCount",
   "text": "[Released without compiling it once; notes not checked by a compile.] Stuck at 25 (saved). See the hand-off note.",
   "by": "manual-1992539e111f4fb5",
   "created_at": 1795700921.150989,
@@ -2608,6 +2608,22 @@
   "score_after": 4
  },
  {
+  "function": "getCupRaceCount",
+  "text": "mm-h13 (Haiku): best stays 200. Target keeps one shared epilogue: the 0x800E89F0 arm ends with `j .L800E8A10` and the 0x800E8A04 arm falls into `.L800E8A10: jr $ra`. Every ours spelling duplicates `jr $ra` into the first arm (if/else assigning a result local, pointer-select then load, goto join, do-while fence before return): rows stay 1 opcode (j vs jr) with the best. Return type u8 adds andi 0xff per arm (s32 return drops it but loses the shared exit with char[] externs, lb instead of lbu; u8 arrays keep lbu but lose the shared exit). Profiles: gcc-2.8.1-pm-sn-as -O2 = 200, gcc-2.7.2-kmc = 1355, sn-n64-272-0001 -O2 = 1195. Left: compiler decision on return duplication under -O1 (jump.c); not a permuter family yet.",
+  "by": "manual-508f5f027cd94548",
+  "created_at": 1795721757.895672,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "getCupRaceCount",
+  "text": "[Released without compiling it once; notes not checked by a compile.] shared-epilogue return duplication (j vs jr) under gcc-2.8.1-pm-sn-as -O1; no profile or shape closed it",
+  "by": "manual-508f5f027cd94548",
+  "created_at": 1795721767.628584,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
   "function": "loadRomBlockToHeap",
   "text": "[Released without compiling it once; notes not checked by a compile.] Saved 215 (m2c-style union with fences). Six rows: the store *arg0 = temp_a1 belongs before the rounding (250 when moved), and the base+0x10 must reuse the register that holds &D_8038F7F0 (addiu v1,s3,0x10): spelling it as (u32)&D + 0x10 or the stored pointer gives lui/addiu or extra loads (250, 280). A plain s32 *ph local (280) puts the parameter copies in other saved registers (ours s1/s3, target s0/s2). Blocker: register order of the entry parameter copies and the base local.",
   "by": "manual-9a41b952bbe24484",
@@ -2677,7 +2693,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:b2bf3b18503631eac308f261d80841dafce97153a4c1a82d83a01d4fd41b4a9d"
  },
  {
-  "function": "func_800EB1AC",
+  "function": "findPrevHudGroupWithCount",
   "text": "[Released without compiling it once; notes not checked by a compile.] Stopped: best rewrite 100 (saved 25 is better). The target is a wrap-around table search that returns a0 with the loop's a0 reassigned each pass (v1 = a0 + 7; v0 = v1 or a0 + 14 when v1 < 0; a0 = ((v0 >> 3) << 3) subtraction). The early return's delay slot and the v1 init are the extra nop; moving v1 before the test gives 700. Family chain stalls at 100.",
   "by": "manual-07ebc2e5fe1a4983",
   "created_at": 1795722066.803777,
@@ -3733,7 +3749,7 @@
   "score_after": 20
  },
  {
-  "function": "func_800EB1F4",
+  "function": "findNextHudGroupWithCount",
   "text": "Small-model attempt at func_800EB1F4: 3 tries.\n  best 15 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 415 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 425 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 425 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 425 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nSaved 25 -> 15 under own profile: quotient (var_v0 >> 3) stored in var_a0 before the subtraction (the target's sra into $a0). Tried: subtraction into index register (200, worse), rewrite of the do loop from the draft (910). Left: subu result and the addiu $v1,$a0,1 slot in the target's delay slot.",
   "by": "manual-5bb6312c55ed42ea",
   "created_at": 1795791320.2137358,
@@ -9029,6 +9045,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ec683d57f3ddc79bd5c7dc8341ea3fd6146c533be724225cc162e64b3fd7d322"
  },
  {
+  "function": "getCupRaceCount",
+  "text": "Score 200 (88.8%), the same as the saved best. Only diff: target's final instruction is `j func_800E89D0+0x40` (branch to the shared `jr $ra` epilogue), ours is `jr $ra`. Simple C shape: `temp = *(u8*)(D_80096A0C+0x70); if (temp==4||temp==6) return D_80100A8C[arg0]; return D_80100A48[arg0];`. Prior agents also got 200 with goto/if-else variants, so this is a shape problem. Next step: try a single shared return via a result local with `goto end`-style layout (`u8 var; if (...) var = A[arg0]; else var = B[arg0]; return var;` was not tested with `u8` return).",
+  "by": "claude-haiku-1",
+  "created_at": 1795917422.297031,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:629ebb75d6681c6da843ae822851c8dd9e71f23f0006b7efba5adbc823ea492d"
+ },
+ {
   "function": "stringsEqualUpTo",
   "text": "[Released without compiling it once; notes not checked by a compile.] Checked the -O0 hypothesis: sn-n64-272-0001 -O0 scores 8978 with $fp frames, so the target is -O1 (it uses $s0-$s5 saved registers, no $fp). Saved best (score 30) stays. Remaining diff is only the $s4/$s5 swap of result/len1, which earlier agents tried with declaration permutations and local repairs (16 + 11 trials). Next step: try a version where len1 is declared after the while loop's result variable, or keep result in a volatile temp, and check whether the inlined `-(c == *s2)` form changes the allocation.",
   "by": "claude-haiku-7",
@@ -9802,6 +9827,15 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97fd823bffe6f6e53d6fe504732eaf0a2299416d9f244676aa48c29d06f06d73"
  },
  {
+  "function": "getCupRaceCount",
+  "text": "Best score 200: only target `j .L800E8A10` versus candidate `jr $ra`. Direct returns and ternary both scored 200. Pointer selection scored 770. Shared u8 result and shared s32 value with u8 return scored 500 due to two extra `andi` instructions. Shared s32 result with s32 function return scored 200 but still used `jr $ra`.\nDirect u8 returns 200; ternary 200; pointer selection 770; shared u8 result 500; shared s32 value/u8 return 500; shared s32 value/s32 return 200.\nThe s32 return removes truncation but does not change the final jr to the target jump.",
+  "by": "opencode-hungerg-free-1",
+  "created_at": 1795918599.305161,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:629ebb75d6681c6da843ae822851c8dd9e71f23f0006b7efba5adbc823ea492d"
+ },
+ {
   "function": "getRacerHudAssetIndex",
   "text": "(claude-haiku-7) Clean rewrite reaches 285 (92.8%, rev dbfe480b3c715597c91c), still worse than saved 210. Structure: early return of 0xE when p6A!=0 && D93268==0 && p71!=0 && p70!=7; then table/p75 path. Remaining diff: target's early 0xE path and the 0x7/0xB path jump to one shared `jr $ra` at +0x98 (ours has separate jr), and D_80093278 is loaded into $v0 for the final add (ours uses $a0). A single-result-variable version (rev 0efbbefb173373adb8db) gave the same 285 with identical instructions. Earlier `u8 v` assignment-then-return variants added andi 0xff (1165).\nearly return 0xE, p70 table dispatch with base local\n285 (92.8%); remaining diff is shared epilogue jump and D_80093278 register",
   "by": "claude-haiku-7",
@@ -10494,6 +10528,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4b6c33ec014fa993bba699cebdc80c523e86acdb642610b10092953296b92c1e"
  },
  {
+  "function": "getCupRaceCount",
+  "text": "Best stays 200. Tried a single-exit `u8 ret` if/else (98c0c28da5a52914959f): 500, because the u8 return adds two `andi $v0,$v0,0xff`; the target returns the raw lbu value with no mask. Target layout: the first branch ends with `j` to one shared `jr $ra` at the end; ours duplicates `jr $ra` in each path. Next step: return an s32 from a single exit (`s32 ret` with a `u8` load into it) so no mask is emitted, then check whether the shared epilogue appears; do not repeat the u8 variants.",
+  "by": "claude-haiku-2",
+  "created_at": 1795919536.541208,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:629ebb75d6681c6da843ae822851c8dd9e71f23f0006b7efba5adbc823ea492d"
+ },
+ {
   "function": "linkNodeFreeList",
   "text": "Best: 135 (revision 71d6dfea676fa99f63e5), faithful: `u8 frame[8]`, `arg2 = arg2 - 1; bound = arg2; ...` loop storing q into *p, then `*(s32*)p = 0`. Remaining diff: target emits `move $a0,$a2` right after the decrement (bound copy before blez); ours doesn't. Tried: separate n temp (135), `bound = arg2 - 1` with `if (bound > 0)` (135, still no move), frame-less version (505). Saved best 40 is unfaithful; don't restore it. Next step: a bound copy that is live across the blez only if the loop's `i` is kept in $v1 and bound in $a0, e.g. make `i` an s32 declared after `bound`, or compare `i < arg2` directly after storing `bound` into a volatile-free temp.",
   "by": "claude-haiku-8",
@@ -11183,6 +11226,15 @@
   "score_before": 35,
   "score_after": 35,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4b6c33ec014fa993bba699cebdc80c523e86acdb642610b10092953296b92c1e"
+ },
+ {
+  "function": "getCupRaceCount",
+  "text": "Not matched; best 200 (rev 9e153989e67861386508). Only remaining diff: target `j .L800E8A10` to a shared `jr $ra`; candidate emits `jr $ra` on each path. Tried: u8 local return (500, andi masks), goto done with u8 return (500), goto done with s32 r (200), if/else with inline condition and s32 r (200, same diff). Next step: needs a different source hypothesis for the shared epilogue (e.g., the function's return value comes from a common join after a non-trivial statement); the return-shape variants are exhausted.",
+  "by": "claude-haiku-8",
+  "created_at": 1795920541.529908,
+  "score_before": 200,
+  "score_after": 200,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:629ebb75d6681c6da843ae822851c8dd9e71f23f0006b7efba5adbc823ea492d"
  },
  {
   "function": "setRaceStatusText",
@@ -57627,57 +57679,5 @@
   "score_before": 890,
   "score_after": 265,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:59f4cafd787ee9912288828d3909321725697900d1aff225555a57f3b0064fba"
- },
- {
-  "function": "getCupRaceCount",
-  "text": "mm-h13 (Haiku): best stays 200. Target keeps one shared epilogue: the 0x800E89F0 arm ends with `j .L800E8A10` and the 0x800E8A04 arm falls into `.L800E8A10: jr $ra`. Every ours spelling duplicates `jr $ra` into the first arm (if/else assigning a result local, pointer-select then load, goto join, do-while fence before return): rows stay 1 opcode (j vs jr) with the best. Return type u8 adds andi 0xff per arm (s32 return drops it but loses the shared exit with char[] externs, lb instead of lbu; u8 arrays keep lbu but lose the shared exit). Profiles: gcc-2.8.1-pm-sn-as -O2 = 200, gcc-2.7.2-kmc = 1355, sn-n64-272-0001 -O2 = 1195. Left: compiler decision on return duplication under -O1 (jump.c); not a permuter family yet.",
-  "by": "manual-508f5f027cd94548",
-  "created_at": 1795721757.895672,
-  "score_before": 200,
-  "score_after": 200
- },
- {
-  "function": "getCupRaceCount",
-  "text": "[Released without compiling it once; notes not checked by a compile.] shared-epilogue return duplication (j vs jr) under gcc-2.8.1-pm-sn-as -O1; no profile or shape closed it",
-  "by": "manual-508f5f027cd94548",
-  "created_at": 1795721767.628584,
-  "score_before": 200,
-  "score_after": 200
- },
- {
-  "function": "getCupRaceCount",
-  "text": "Score 200 (88.8%), the same as the saved best. Only diff: target's final instruction is `j func_800E89D0+0x40` (branch to the shared `jr $ra` epilogue), ours is `jr $ra`. Simple C shape: `temp = *(u8*)(D_80096A0C+0x70); if (temp==4||temp==6) return D_80100A8C[arg0]; return D_80100A48[arg0];`. Prior agents also got 200 with goto/if-else variants, so this is a shape problem. Next step: try a single shared return via a result local with `goto end`-style layout (`u8 var; if (...) var = A[arg0]; else var = B[arg0]; return var;` was not tested with `u8` return).",
-  "by": "claude-haiku-1",
-  "created_at": 1795917422.297031,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:629ebb75d6681c6da843ae822851c8dd9e71f23f0006b7efba5adbc823ea492d"
- },
- {
-  "function": "getCupRaceCount",
-  "text": "Best score 200: only target `j .L800E8A10` versus candidate `jr $ra`. Direct returns and ternary both scored 200. Pointer selection scored 770. Shared u8 result and shared s32 value with u8 return scored 500 due to two extra `andi` instructions. Shared s32 result with s32 function return scored 200 but still used `jr $ra`.\nDirect u8 returns 200; ternary 200; pointer selection 770; shared u8 result 500; shared s32 value/u8 return 500; shared s32 value/s32 return 200.\nThe s32 return removes truncation but does not change the final jr to the target jump.",
-  "by": "opencode-hungerg-free-1",
-  "created_at": 1795918599.305161,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:629ebb75d6681c6da843ae822851c8dd9e71f23f0006b7efba5adbc823ea492d"
- },
- {
-  "function": "getCupRaceCount",
-  "text": "Best stays 200. Tried a single-exit `u8 ret` if/else (98c0c28da5a52914959f): 500, because the u8 return adds two `andi $v0,$v0,0xff`; the target returns the raw lbu value with no mask. Target layout: the first branch ends with `j` to one shared `jr $ra` at the end; ours duplicates `jr $ra` in each path. Next step: return an s32 from a single exit (`s32 ret` with a `u8` load into it) so no mask is emitted, then check whether the shared epilogue appears; do not repeat the u8 variants.",
-  "by": "claude-haiku-2",
-  "created_at": 1795919536.541208,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:629ebb75d6681c6da843ae822851c8dd9e71f23f0006b7efba5adbc823ea492d"
- },
- {
-  "function": "getCupRaceCount",
-  "text": "Not matched; best 200 (rev 9e153989e67861386508). Only remaining diff: target `j .L800E8A10` to a shared `jr $ra`; candidate emits `jr $ra` on each path. Tried: u8 local return (500, andi masks), goto done with u8 return (500), goto done with s32 r (200), if/else with inline condition and s32 r (200, same diff). Next step: needs a different source hypothesis for the shared epilogue (e.g., the function's return value comes from a common join after a non-trivial statement); the return-shape variants are exhausted.",
-  "by": "claude-haiku-8",
-  "created_at": 1795920541.529908,
-  "score_before": 200,
-  "score_after": 200,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:629ebb75d6681c6da843ae822851c8dd9e71f23f0006b7efba5adbc823ea492d"
  }
 ]
