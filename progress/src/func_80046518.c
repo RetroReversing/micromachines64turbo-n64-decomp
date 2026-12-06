@@ -1,4 +1,4 @@
-s32 releaseSlot(), spawnSceneObject(), func_80047388(), isRaceHudEntryVisible(), loadTransformMatrix(), setTransformOrigin(), transformPointByMatrix(), projectPointToScreen();
+s32 releaseSlot(), spawnSceneObject(), getCollisionNodeId(), isRaceHudEntryVisible(), loadTransformMatrix(), setTransformOrigin(), transformPointByMatrix(), projectPointToScreen();
 extern s32 raceHudPage, D_80094430, D_80094450, D_80094454, D_80094458, D_80132834;
 extern char viewCamera[];
 extern void *collisionNodeList;
@@ -27,7 +27,7 @@ void func_80046518(void *arg0) {
   setTransformOrigin(scratch.a);
   obj = collisionNodeList;
   if (obj != NULL) do {
-    tag = func_80047388(obj);
+    tag = getCollisionNodeId(obj);
     min = 1;
     if (W(obj,0x18) < 0x191) min = D_80094458;
     do { do { distance = projectPointToScreen(obj + 8, sp38); } while (0); } while (0);

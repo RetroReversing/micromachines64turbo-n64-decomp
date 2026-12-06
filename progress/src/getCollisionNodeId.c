@@ -13,6 +13,6 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern M2C_UNK slotPoolHeader;
-s32 func_80047388(s32 arg0) {
-    return (s32) (((arg0 - (s32) &slotPoolHeader) * -0x11111111) << 13) >> 16;
+/* Returns a collision node's index in the 120-byte node pool, as a signed 16-bit id. */ s32 getCollisionNodeId(s32 node) {
+    return (s32) (((node - (s32) &slotPoolHeader) * -0x11111111) << 13) >> 16;
 }
