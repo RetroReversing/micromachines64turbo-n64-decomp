@@ -36,7 +36,7 @@ s32 isRaceEndState();
 void computeHudGroupIndex();
 void updateRaceHudGroup();
 void updateRaceHudPage();
-void func_800ECE64();
+void setRaceHudMenuReady();
 void setRaceStatusText();
 void playMenuSfx();
 void playMenuAltSfx();
@@ -113,7 +113,7 @@ extern char hudGroupCounts[];
     temp_s1_2 = temp_v0 & temp_v1;
     temp_s2 = getPadHeldButtons();
     if (M2C_FIELD(raceHudBase, u8 *, 0x893) == 0) {
-        func_800ECE64();
+        setRaceHudMenuReady();
         startMenuAnim(raceHudBase + 0x890, 4, 7, 0, -0x100U, 0U, 1U);
         startMenuAnim(raceHudBase + 0x88F, 2, 7, 0, 0U, 0x1000U, 1U);
     }

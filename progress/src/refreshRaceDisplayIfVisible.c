@@ -16,7 +16,7 @@ M2C_UNK func_800EB9EC(M2C_UNK);                     /* extern */
 M2C_UNK computeHudGroupIndex(void *);                      /* extern */
 M2C_UNK updateRaceHudGroup();                            /* extern */
 M2C_UNK updateRaceHudPage();                            /* extern */
-M2C_UNK func_800ECE64();                            /* extern */
+M2C_UNK setRaceHudMenuReady();                            /* extern */
 extern u8 D_8009328D;
 extern void *gameState;
 
@@ -26,6 +26,6 @@ extern void *gameState;
         computeHudGroupIndex(gameState);
         updateRaceHudGroup();
         updateRaceHudPage();
-        func_800ECE64();
+        setRaceHudMenuReady();
     }
 }
