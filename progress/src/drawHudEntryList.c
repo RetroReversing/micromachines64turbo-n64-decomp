@@ -1,7 +1,7 @@
 extern s16 getHudSlotValue(u8);
 extern void setHudElementPos(void *, s16, s16);
 extern void drawHudText(u8 *, void *, s32);
-extern void func_80059790(void *, s32);
+extern void pulseHudEntryTint(void *, s32);
 extern void *getHudString(s16);
 extern s32 sprintf();
 extern void *gameState;
@@ -43,7 +43,7 @@ inline static int inline_fn()
   {
     *dst = *(((u8 *) (&D_80247AE4)) + i);
     p = (u8 *) (((i << 3) << 2) + ((u32) src));
-    func_80059790(p, i == arg0);
+    pulseHudEntryTint(p, i == arg0);
     setHudElementPos(p, temp_s4, 0);
     drawHudText(dst, p, 0);
     i += 1;
