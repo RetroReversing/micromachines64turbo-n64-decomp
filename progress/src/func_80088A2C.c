@@ -1,16 +1,16 @@
-extern s32 D_800CCF74;
-extern s32 D_800CCF78;
-extern s32 D_800CCF7C;
-extern s32 D_800CCF80;
+extern s32 gEventQueueRead;
+extern s32 gEventQueueWrite;
+extern s32 gEventQueueCapacity;
+extern s32 gEventQueueBuffer;
 
 s32 func_80088B00(s32);
 
 void func_80088A2C(void) {
-    if (D_800CCF74 == D_800CCF78) return;
+    if (gEventQueueRead == gEventQueueWrite) return;
 start:
-    while (D_800CCF74 != D_800CCF78) {
-        func_80088B00(D_800CCF74 * 8 + D_800CCF80);
-        D_800CCF74++;
-        if (D_800CCF74 == D_800CCF7C) D_800CCF74 = 0;
+    while (gEventQueueRead != gEventQueueWrite) {
+        func_80088B00(gEventQueueRead * 8 + gEventQueueBuffer);
+        gEventQueueRead++;
+        if (gEventQueueRead == gEventQueueCapacity) gEventQueueRead = 0;
     }
 }

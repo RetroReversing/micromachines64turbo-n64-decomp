@@ -10,7 +10,7 @@ typedef s32 M2C_UNK32;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-s32 func_80088BC8();
+s32 enqueueEventRecord();
 extern s32 D_800CCF64;
 s32 func_80088430(volatile unsigned long arg0)
 {
@@ -22,6 +22,6 @@ s32 func_80088430(volatile unsigned long arg0)
   __repair_frame.f10 = 2;
   __repair_frame.f14 = arg0;
   D_800CCF64 = arg0;
-  return func_80088BC8(&__repair_frame);
+  return enqueueEventRecord(&__repair_frame);
 }
 
