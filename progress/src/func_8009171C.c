@@ -1,5 +1,5 @@
 s32 osVirtualToPhysical(s32);
-void *func_80091804(s32, s32);
+void *getCachedRomBlock(s32, s32);
 
 typedef struct {
     u8 pad0[0xC];
@@ -11,7 +11,7 @@ s32 func_8009171C(s32 arg0, s32 arg1, s32 arg2) {
     void *sp10;
     s32 sp14;
 
-    sp10 = func_80091804(arg0, arg1);
+    sp10 = getCachedRomBlock(arg0, arg1);
     if (sp10 == NULL) {
         return osVirtualToPhysical(arg0);
     }

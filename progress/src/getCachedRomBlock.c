@@ -27,7 +27,7 @@ extern s32 D_800CD228;
 extern s32 D_800CD22C;
 s32 osEPiStartDma(s32, void *, s32);
 
-Blk *func_80091804(u32 arg0, s32 arg1) {
+Blk *getCachedRomBlock(u32 arg0, s32 arg1) {
     Blk *sp10;
     Blk *sp14;
     Blk *sp18;

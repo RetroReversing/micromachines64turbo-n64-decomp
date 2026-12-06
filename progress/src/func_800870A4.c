@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK func_800883D8(s32);                         /* extern */
-s32 func_8008B7B8(s32);                             /* extern */
+s32 spawnObjectGroup(s32);                             /* extern */
 
 s32 func_800870A4(s32 arg0) {
     
     s32 temp_v0;
 
-    temp_v0 = func_8008B7B8(arg0);
+    temp_v0 = spawnObjectGroup(arg0);
     
     func_800883D8(temp_v0);
     return temp_v0;
