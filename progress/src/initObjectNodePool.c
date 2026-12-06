@@ -1,6 +1,6 @@
 extern s32 *freeObjectNodeList;
 extern s32 activeObjectList;
-extern s32 D_8010874C;
+extern s32 objectUpdateCount;
 extern s32 raceStageCounter;
 extern char objectNodePool[];
 extern char D_801DF460[];
@@ -26,5 +26,5 @@ extern char D_801DF490[];
     freeObjectNodeList = (s32 *)objectNodePool;
     activeObjectList = 0;
     raceStageCounter = 0x1E;
-    D_8010874C = 0;
+    objectUpdateCount = 0;
 }

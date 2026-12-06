@@ -74999,6 +74999,78 @@
    "unit": "code_800CE950",
    "mode": "rom"
   },
+  "updateActiveObjects": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "9672fa010a06adf01074c9720ee46031f5d9e101"
+   },
+   "symbols_sha256": "c947fbad464e09e85fc2f757be2e2e6ca206e31a07245a43f96e69dd572a44c3",
+   "recorded_at": 1796547680.137009,
+   "attempt_id": 1236950658149,
+   "source_sha256": "3796c2df26edfd0c711ce16a68c7616b64c3e815ecf69b8556be53c6e1c05b34",
+   "header_sha256": "423031d3de04171fcf7dc92bb0de245a53ea6323a629f1bea79c29591fc8530d",
+   "context_version": 1190,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O1",
+     "-g"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O1",
+      "-g"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "9672fa010a06adf01074c9720ee46031f5d9e101",
+     "game_code": "NV3E",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "fa40ffae2e724e6ce8d22706624dee1f28e99880f0398aedf57b50ebe1d4711f",
+    "context_sha256": "423031d3de04171fcf7dc92bb0de245a53ea6323a629f1bea79c29591fc8530d"
+   },
+   "target_sha256": "6c770f1531639113dd7530133a8260aeb253f399c565af5f254e4a04a8567c47",
+   "relocations_sha256": "5040e0108b2b01e3aeeb634500a0f1c7d0745e8de8a16b3aee12a13bfaf2d391",
+   "vram": 2148330160,
+   "unit": "code_800CE950",
+   "mode": "rom"
+  },
   "updateRaceStartTimer": {
    "format": 1,
    "verdict": "exact",
@@ -111558,6 +111630,7 @@
   "6b9b2869775c2f35207150aea211650d84f3ee9f9fffa712dbc4522b7d94925d": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid alHeapInit(void *arg0, s32 arg1, s32 arg2) {\n    s32 temp_v1;\n\n    temp_v1 = 0x10 - (arg1 & 0xF);\n    if (temp_v1 != 0x10) {\n        M2C_FIELD(arg0, s32 *, 0) = (s32) (arg1 + temp_v1);\n    } else {\n        M2C_FIELD(arg0, s32 *, 0) = arg1;\n    }\n    M2C_FIELD(arg0, s32 *, 8) = arg2;\n    M2C_FIELD(arg0, s32 *, 0xC) = 0;\n    M2C_FIELD(arg0, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 0);\n}\n",
   "812df6b02950407b27f523585690779af44fa7085022ae42cbf765bd1c79ff21": "extern s32 *freeObjectNodeList;\nextern s32 activeObjectList;\nextern s32 D_8010874C;\nextern s32 raceStageCounter;\nextern char objectNodePool[];\nextern char D_801DF460[];\nextern char D_801DF490[];\n\n/* Links the 30 pooled object nodes into the free list, then clears the active list and resets the stage counter */ void initObjectNodePool(void) {\n    s32 nodeOffset;\n    s32 lastNodeOffset;\n    s32 nodeIndex;\n    s32 scaledIndex;\n    s32 lastScaledIndex;\n\n    nodeIndex = 0;\n    do {\n        scaledIndex = (nodeIndex << 3) - nodeIndex;\n        nodeOffset = scaledIndex << 3;\n        *(s32 *)(D_801DF460 + nodeOffset) = (s32)(D_801DF490 + nodeOffset);\n        nodeIndex++;\n    } while (nodeIndex < 0x1D);\n    lastScaledIndex = (nodeIndex << 3) - nodeIndex;\n    lastNodeOffset = lastScaledIndex << 3;\n    *(s32 *)(D_801DF460 + lastNodeOffset) = 0;\n    freeObjectNodeList = (s32 *)objectNodePool;\n    activeObjectList = 0;\n    raceStageCounter = 0x1E;\n    D_8010874C = 0;\n}\n",
   "c1c506ee90d65e63259ce4427a609a1e92fb17a85c0e09e393af73e444adea39": "typedef struct Node {\n  char pad[8];\n  struct Node *next;\n} Node;\nextern Node *freeObjectNodeList;\nextern Node *activeObjectList;\nextern s32 raceStageCounter;\n\n/* Unlinks a node from the active object list and pushes it onto the free list. */\nvoid freeObjectNode(Node *node)\n{\n  Node *cur;\n  cur = activeObjectList;\n  if (cur == node)\n  {\n    activeObjectList = node->next;\n  }\n  else\n  {\n    while ((cur->next != node) & (cur != NULL))\n    {\n      cur = cur->next;\n    }\n    if (cur != NULL)\n    {\n      cur->next = node->next;\n    }\n  }\n  node->next = freeObjectNodeList;\n  freeObjectNodeList = node;\n  raceStageCounter += 1;\n}",
+  "3796c2df26edfd0c711ce16a68c7616b64c3e815ecf69b8556be53c6e1c05b34": "typedef struct ObjectNode {\n    u16 key;\n    u16 unk02;\n    void (*update)(struct ObjectNode *);\n    struct ObjectNode *next;\n} ObjectNode;\n\nextern ObjectNode *activeObjectList;\nextern s32 objectUpdateCount;\n\n/* Runs every active object's update callback once per frame. */\nvoid updateActiveObjects(void) {\n    ObjectNode *node;\n    ObjectNode *next;\n\n    objectUpdateCount += 1;\n    node = activeObjectList;\n    if (node != NULL) {\n        do {\n            next = node->next;\n            node->update(node);\n            node = next;\n        } while (node != NULL);\n    }\n}",
   "7c3d02c30019b7290e509c6921f99b0bedca4912a71ddc410a05c5c4617ed168": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 playSfxAtPosition();\ns32 func_8003D810();\ns32 func_80066CE0();\ns32 func_800CEA20();\ns32 func_800E4120();\ns32 func_800E4540();\ns32 func_800E4624();\nextern s32 D_80093270;\nextern s32 D_80093278;\nextern u8 D_80093284;\nextern s8 racePhysicsActive;\nextern s8 D_8009418D;\nextern s8 raceStartInProgress;\nextern s8 countdownBeepEnabled;\nextern s8 countdownBeepReady;\nextern char D_80125280[];\nextern s16 D_801252F4;\nextern char D_80125300[];\nextern char D_80125314[];\nextern char D_80125328[];\nextern char raceObjects[];\nstatic inline short __repair_store_halfword(int x){x=(unsigned int)x<<16;x=(int)x>>16;return x;}\n\n\n/* Advances the race start countdown timer, playing the start cues and enabling physics at the GO frame. */ void updateRaceStartTimer(void *raceState) {\n    s32 frameTimerS16;\n    s32 unusedA0;\n    s32 messageDuration;\n    s32 unusedA2;\n    s32 beepIndex;\n    s32 isPastStart;\n    s32 unusedV0_3;\n    s32 unusedV0_4;\n    s32 objectIndex;\n    s32 frameTimer;\n    void *objectPtr;\n\n    (*(u8 *)&raceStartInProgress) = 1;\n    frameTimer = (*(u16 *)((s8 *)raceState + 0xC)) + 1;\n    (*(u16 *)((s8 *)raceState + 0xC)) = __repair_store_halfword(frameTimer);\n    if ((frameTimerS16 = (s16) frameTimer) == 0xB8) {\n        if (D_80093284 == 0) {\n            func_80066CE0();\n            (*(u8 *)&countdownBeepReady) = 1;\n            (*(u8 *)&countdownBeepEnabled) = 1;\n        }\n        (*(u8 *)&racePhysicsActive) = 1;\n        func_8003D810();\n        (*(u8 *)&D_8009418D) = 0;\n        (*(u16 *)&D_801252F4) = 0x3E8;\n        do { func_800CEA20(raceState); } while (0);\n        (*(u8 *)&raceStartInProgress) = 0;\n    }\n    if ((frameTimerS16 < 3) != 0) {\n        func_800E4624(D_80125300, 0x1F4);\n        if (D_80093278 == 2) {\n            messageDuration = 0x1F4;\n        \n        func_800E4624(D_80125314, messageDuration);} else {\n            messageDuration = 0x12C;\n        \n        func_800E4624(D_80125314, messageDuration);}\n        func_800E4624(D_80125328, 0x800);\n        func_800E4540(D_80125280);\n    }\n    if (frameTimerS16 == 3) {\n        if ((D_80093278 / 10) == 2) {\n            unusedA2 = 0x12C;\n          func_800E4120(D_80125280, 0x12C, unusedA2, 0x578, 0x46);\n        } else {\n            unusedA2 = 0xFA;\n          func_800E4120(D_80125280, 0x12C, unusedA2, 0x578, 0x46);\n        }\n    }\n    if (frameTimerS16 == 0x50) {\n        func_800E4120(D_80125280, 0, 0x320, 0, 0x46);\n    }\n    isPastStart = frameTimerS16 < 0x81;\n    if (isPastStart == 0) {\n        objectIndex = 0;\n        if (D_80093270 > (0)) {\n            do {\n                objectPtr = (((((objectIndex * 4) + objectIndex) * 8) - objectIndex) * 0x10) + raceObjects;\n                if (frameTimerS16 & 8) {\n                    (*(u8 *)((s8 *)objectPtr + 0x24C)) = 0;\n                } else {\n                    (*(u8 *)((s8 *)objectPtr + 0x24C)) = 1;\n                }\n                objectIndex += 1;\n                \n            } while (objectIndex < D_80093270);\n        }\n    }\n    if ((frameTimerS16 >= 0x67) && (D_80093284 == 0)) {\n        s32 delayFromStart = frameTimerS16 - 0x68;\n        beepIndex = delayFromStart / 40;\n        if (delayFromStart == beepIndex * 0x28) {\n            if (beepIndex < 2)\n            {\n              playSfxAtPosition(0, 0, 0x80, 0);\n            }\n            else\n            {\n              playSfxAtPosition(1, 0, 0x80, 0);\n            }\n        }\n    }\n}\n",
   "896a8547baeb8c8c2753e828f9639703879aad2ed7a073678092826d77a3254b": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid *func_800CE9D0();                              /* extern */\nextern s8 D_8009418C;\nextern M2C_UNK func_800CEB40;\n\nvoid func_800CEDE0(void) {\n    void *temp_v0;\n\n    temp_v0 = func_800CE9D0();\n    M2C_FIELD(temp_v0, s16 *, 0) = 1;\n    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &func_800CEB40;\n    D_8009418C = 0;\n    M2C_FIELD(temp_v0, s16 *, 0xC) = 0;\n}\n",
   "b4beca39e7df8093d735d4533d19a8fe5f14156b51aa79176a233ce39d41b104": "#define FIELD(p,T,n) (*(T *)((char *)(p)+(n)))\nextern s32 raceObjectCount;\nextern void *objectListHead;\ntypedef struct { s32 f0; u8 pad[12]; } Slot_802082B8;\nextern Slot_802082B8 D_802082B8[];\n\n/* Searches the track grids of the race objects flagged at +0xA4 for the cell whose id matches cellId. On a hit it records the owning object, column, row and cell address in outCell and writes the address into each race slot. */\nvoid findTrackCellById(void *outCell, s16 cellId) {\n char pad[24];\n s32 row,col,i,objectCount,bound,id,skipType,cellIndex,gridBase;\n void *obj,*out,*cellPtr;\n u16 cellId16; u8 cellType;\n obj=objectListHead;\n out=outCell;\n if(obj){\n skipType=8; id=cellId; objectCount=raceObjectCount;\n do {\n if(FIELD(obj,u16,0xA4)){\n row=0;\n if(FIELD(obj,s32,0x7C)>0) do {\n col=0;\n if(FIELD(obj,s32,0x78)>0) do {\n cellIndex=row+col*FIELD(obj,s32,0x7C);\n gridBase=FIELD(obj,s32,0x9C);\n cellPtr=(void *)(cellIndex*10+gridBase);\n cellId16=FIELD(cellPtr,u16,4);\n cellType=FIELD(cellPtr,u8,6);\n if(cellType==skipType) { ++col; continue; }\n if((cellId16&65535)!=id) { ++col; continue; }\n  FIELD(out,void *,0)=obj;\n FIELD(out,s16,4)=col;\n FIELD(out,s16,6)=row;\n FIELD(out,s32,8)=(row+col*FIELD(obj,s32,0x7C))*10+FIELD(obj,s32,0x9C);\n bound=objectCount; i=0;\n if(objectCount>0) do {\n D_802082B8[(i*4+i)*8-i].f0=FIELD(out,s32,8);\n ++i;\n } while(i<bound);\n ++col;\n } while(col<FIELD(obj,s32,0x78));\n ++row;\n } while(row<FIELD(obj,s32,0x7C));\n }\n obj=FIELD(obj,void *,0xC0);\n if(!obj) { if(objectCount<=0) return; }\n } while(obj);\n }\n}",

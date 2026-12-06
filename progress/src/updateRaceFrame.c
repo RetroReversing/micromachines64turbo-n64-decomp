@@ -10,7 +10,7 @@ s32 func_8005EA88();
 s32 updateRaceCountdownSfx();
 s32 updateHudMessages();
 s32 updateWobble();
-s32 func_800CEAB0();
+s32 updateActiveObjects();
 s32 updateObjectList();
 s32 runDrawList();
 s32 updateCameraAngles();
@@ -37,7 +37,7 @@ char __repair_stack_padding[8];
             updateRaceObjects();
             updateAllRacers();
             updateRaceSequence();
-            func_800CEAB0();
+            updateActiveObjects();
             updateObjectList();
             func_8005EA88();
             if (cameraAssistEnabled != 0) {
