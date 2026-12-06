@@ -20,7 +20,7 @@ extern s32 gActiveRacerCount;
 extern s8 cameraLeashEnabled;
 
 /* Retires a racer: resets its respawn, puts it back on the start grid unless only two racers remain, releases its script slot and clears the camera leash. */
-void retireRacer(s32 racerIndex) {
+/* Retires a racer: resets its respawn, returns it to the start grid unless only two racers remain, releases its script slot, decrements the active racer count and enables the camera leash. */ void retireRacer(s32 racerIndex) {
     resetRacerRespawn();
     if (gRacerCount != 2) {
         assignStartGridSlot(racerIndex);
