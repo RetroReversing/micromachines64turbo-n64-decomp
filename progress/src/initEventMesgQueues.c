@@ -18,7 +18,7 @@ M2C_UNK osViSetEvent(M2C_UNK *, s32, M2C_UNK);      /* extern */
 extern M2C_UNK viEventMesgQueue;
 extern M2C_UNK D_800A7F68;
 extern M2C_UNK D_800A7F80;
-extern M2C_UNK D_800A7F88;
+extern M2C_UNK dmaMsgQueue;
 extern M2C_UNK D_800AA520;
 extern M2C_UNK D_800AA538;
 extern M2C_UNK D_800AA550;
@@ -39,7 +39,7 @@ extern M2C_UNK siEventMesgQueue;
 
 /* Creates the game's message queues, then subscribes the SP and SI event queues and the VI retrace queue. */
 void initEventMesgQueues(void) {
-    osCreateMesgQueue(&D_800A7F88, &D_800AC7D8, 0x190);
+    osCreateMesgQueue(&dmaMsgQueue, &D_800AC7D8, 0x190);
     osCreateMesgQueue(&D_800AA550, &D_800AA5F4, 1);
     osCreateMesgQueue(&spEventMesgQueue, &D_800AC7A8, 1);
     osSetEventMesg(4, &spEventMesgQueue, D_800AC7BC);
