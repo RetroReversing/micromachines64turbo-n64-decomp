@@ -37,7 +37,7 @@ inline static s32 inline_fn23(s32 arg0)
   return (s32) (arg0 << 0xC);
 }
 
-/* Per-frame player input: reads the pad (or recorded input), updates the racer's speed and steering target from the pressed buttons and stick, and applies the racer state effects. */ void updatePlayerRacerInput(void *arg0)
+/* Per-frame player input: reads the pad (or recorded input), updates the racer's speed and steering target from the pressed buttons and stick, and applies the racer state effects. */ /* Per-frame player input: reads the pad (or recorded input), updates the racer's speed and steering target from the pressed buttons and stick, and applies the racer state effects. */ void updatePlayerRacerInput(void *arg0)
 {
   u16 sp10[2];
   s32 temp_a0_2;
@@ -75,7 +75,7 @@ inline static s32 inline_fn23(s32 arg0)
   s32 var_a0_2;
   s32 var_a1;
   s32 buttons;
-  s32 var_s5;
+  s32 hasStickInput;
   s32 var_v0;
   s32 var_v0_2;
   s32 var_v0_3;
@@ -85,7 +85,7 @@ inline static s32 inline_fn23(s32 arg0)
   s32 temp_v1_8;
   void *temp_a0_4;
   void *temp_v0;
-  var_s5 = 0;
+  hasStickInput = 0;
   if ((*((u8 *) (((char *) gameState) + 0x70))) == 9)
   {
     sp10[0] = 0;
@@ -345,7 +345,7 @@ inline static s32 inline_fn23(s32 arg0)
       targetSpeed = 0;
       if (buttons & 0x200)
       {
-        var_s5 = 1;
+        hasStickInput = 1;
         var_v0_7 = *((s16 *) (((char *) arg0) + 0x1E4));
         targetSpeed = -var_v0_7;
         goto block_87;
@@ -353,19 +353,19 @@ inline static s32 inline_fn23(s32 arg0)
       if (buttons & 0x100)
       {
         var_v0_7 = *((s16 *) (((char *) arg0) + 0x1E4));
-        var_s5 = 1;
+        hasStickInput = 1;
         goto block_86;
       }
       if (D_8009400E == 1)
       {
         if ((((s16) sp10[0]) != 0) || (((s16) sp10[1]) != 0))
         {
-          var_s5 = 1;
+          hasStickInput = 1;
           temp_a1 = (atan2Angle((s16) sp10[1], (s16) sp10[0]) - D_80125284) & 0xFFF;
           temp_a0_3 = temp_a1 - (*((s16 *) (((char *) arg0) + 0xCE)));
           if (temp_a0_3 == 0)
           {
-            var_s5 = 0;
+            hasStickInput = 0;
             *((s16 *) (((char *) arg0) + 0xBA)) = 0;
           }
           else
@@ -442,7 +442,7 @@ inline static s32 inline_fn23(s32 arg0)
         {
           do
           {
-            var_s5 = 1;
+            hasStickInput = 1;
             var_v0_7 = (((s16) sp10[0]) * (*((s16 *) (((char *) arg0) + 0x1E4)))) / 50;
             block_86:
             targetSpeed += var_v0_7;
@@ -456,7 +456,7 @@ inline static s32 inline_fn23(s32 arg0)
         var_s1_2 = targetSpeed + (*((s16 *) (((char *) arg0) + 0xCE)));
       }
       var_v0_2 = D_8009400E == 0;
-      if (var_v0_2 & (var_s5 ^ 1))
+      if (var_v0_2 & (hasStickInput ^ 1))
       {
         var_a0_2 = var_s1_2 + (*((s16 *) (((char *) arg0) + 0xB4)));
         temp_v1_10 = var_a0_2 + 0xFF;
@@ -488,7 +488,7 @@ inline static s32 inline_fn23(s32 arg0)
           var_s1_2 = var_a0_2 - (*((s16 *) (((char *) arg0) + 0xB4)));
         }
       }
-      if (var_s5 & 0xFF)
+      if (hasStickInput & 0xFF)
       {
         var_v0_9 = abs(*((s32 *) (((char *) arg0) + 0x84)));
         if ((var_v0_9 < 0x190) && ((!(buttons & 0xC000)) || ((*((u8 *) (((char *) arg0) + 0x130))) != 0)))
