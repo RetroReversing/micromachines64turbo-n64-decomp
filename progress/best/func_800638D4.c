@@ -226,7 +226,7 @@ void func_800638D4(s32 arg0, u8 arg1, u8 arg2, u8 arg3)
   gfxCursor[0] = temp_v1_21 + 8;
   *((s32 *) (((char *) temp_v1_21) + 0)) = (  {
     u32 b = 0xAC000;
-    u32 a = 0xE4000000;
+    short a = 0xE4000000;
     (a | ((((arg2 & 0xFF) * 0x38) + 0x74) & 0xFFF)) | b;
   }
 );
@@ -263,7 +263,7 @@ void func_800638D4(s32 arg0, u8 arg1, u8 arg2, u8 arg3)
       {
         gRawWords(gfxCursor[0]++, (        {
           u32 _x = 0x7C000;
-          u32 _y = ((arg1 + 0x28) * inline_fn2());
+          u32 _y = (arg1 + 0x28) * inline_fn2();
           key = 0xE4000000;
           _y |= key;
           _y | _x;
@@ -290,7 +290,11 @@ void func_800638D4(s32 arg0, u8 arg1, u8 arg2, u8 arg3)
             _x | _y;
           }
 );
- do { *((s32 *) (((char *) temp_a0) + inline_fn2())) = ((var_14 + 9) << 0xE) | (((var_19 + ((short) (arg0 + 0xF))) * 4) & 0xFFF); } while (0);
+          do
+          {
+            *((s32 *) (((char *) temp_a0) + inline_fn2())) = (((var_14 + 9) << 5) << 9) | (((var_19 + ((short) (arg0 + 0xF))) * 4) & 0xFFF);
+          }
+          while (0);
           temp_v1_28 = gfxCursor[0];
           gfxCursor[0] = temp_v1_28 + 8;
           *((s32 *) (((char *) temp_v1_28) + 0)) = 0xB4000000;
@@ -331,3 +335,4 @@ void func_800638D4(s32 arg0, u8 arg1, u8 arg2, u8 arg3)
   *((s32 *) (((char *) temp_v0_17) + 0)) = 0xE7000000;
   *((s32 *) (((char *) temp_v0_17) + inline_fn2())) = 0;
 }
+
