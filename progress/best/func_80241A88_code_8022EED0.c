@@ -316,7 +316,8 @@ block_70:
         case 23:
             var_a0_3 = 0x53;
 block_75:
-            var_a0_2 = TEXT(var_a0_3);
+            drawHudText(TEXT(var_a0_3), &D_800BBE30, 0);
+            return;
 block_76:
             var_a1 = &D_800BBE30;
 block_77:

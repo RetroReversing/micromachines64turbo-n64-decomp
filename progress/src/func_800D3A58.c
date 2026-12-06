@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *func_800CE9D0();                              /* extern */
-extern M2C_UNK func_800D3914;
+extern M2C_UNK updateEffectSpawner;
 
 void func_800D3A58(s32 arg0, s32 arg1, s32 arg2) {
     void *temp_v0;
 
     temp_v0 = func_800CE9D0();
     M2C_FIELD(temp_v0, s16 *, 0) = 0xE;
-    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &func_800D3914;
+    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &updateEffectSpawner;
     M2C_FIELD(temp_v0, s16 *, 0x1C) = 0;
     M2C_FIELD(temp_v0, s32 *, 0xC) = arg0;
     M2C_FIELD(temp_v0, s32 *, 0x10) = arg1;

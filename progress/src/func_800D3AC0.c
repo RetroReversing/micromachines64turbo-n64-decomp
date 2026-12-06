@@ -16,7 +16,7 @@ s32 freeObjectNode();
 extern s32 raceMode;
 extern s32 raceObjectCount;
 extern u8 scriptSlotActive[];
-extern char D_800B8590[];
+extern char scriptSlotEffects[];
 
 void func_800D3AC0(void *arg0) {
     s16 temp_v0;
@@ -43,10 +43,10 @@ scan_done:
         temp = var_s0 * 2;
         var_v0 = temp;
          temp_a0 = var_s0 * 0x18; 
-        temp_v1 = *(s32 *)(D_800B8590 + temp_a0);
+        temp_v1 = *(s32 *)(scriptSlotEffects + temp_a0);
         if (temp_v1 != NULL) {
             M2C_FIELD(temp_v1, s16 *, 0x34) = -0x2EE0;
-            M2C_FIELD(M2C_FIELD(*(s32 *)(D_800B8590 + temp_a0), s32 **, 0x4C), s8 *, 0x19) = 1;
+            M2C_FIELD(M2C_FIELD(*(s32 *)(scriptSlotEffects + temp_a0), s32 **, 0x4C), s8 *, 0x19) = 1;
             do { var_s0 += 1; } while (0);
         }
         if ((var_s0 == raceObjectCount) || (raceMode != 1)) {
