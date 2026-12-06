@@ -22,7 +22,7 @@ void func_800712B4(void *arg0) {
                     } else {
                         a2 = (s16)*p / 5;
                     }
-                    func_800D6C68(sp10, arg0, (s16)a2);
+                    spawnPositionedSound(sp10, arg0, (s16)a2);
                 }
             }
         }

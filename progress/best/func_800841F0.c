@@ -41,7 +41,7 @@ extern s32 D_8000030C;
 extern char D_8000031C[];
 extern s32 D_8009A600;
 extern u32 D_8009A604;
-extern s32 D_8009A608;
+extern s32 osViClock;
 extern s32 D_800CCC30;
 extern s32 D_BFF00000;
 extern s32 D_BFF00004;
@@ -103,11 +103,11 @@ void func_800841F0(void) {
     }
     temp_a0 = D_80000300;
     if (temp_a0 == 0) {
-        D_8009A608 = 0x02F5B2D2;
+        osViClock = 0x02F5B2D2;
     } else if (temp_a0 == 2) {
-        D_8009A608 = 0x02E6025C;
+        osViClock = 0x02E6025C;
     } else {
-        D_8009A608 = 0x02E6D354;
+        osViClock = 0x02E6D354;
     }
 
     if ((D_800CCC30 == 0) && (D_BFF00000 == 0x4B4D4300)) {
