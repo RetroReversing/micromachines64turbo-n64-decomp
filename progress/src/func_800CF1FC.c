@@ -35,7 +35,7 @@ void func_800CF12C(void *);
 extern Quad D_800CD350;
 extern Quad D_800CD358;
 extern s32 D_80108758;
-extern void func_800CEF58(void);
+extern void updateRaceStartGate(void);
 void func_800CF1FC(Quad *arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5, s32 arg6, long arg7)
 {
   Trio sp18;
@@ -47,7 +47,7 @@ void func_800CF1FC(Quad *arg0, s16 arg1, s16 arg2, s16 arg3, s32 arg4, s32 arg5,
   sp28 = D_800CD358;
   t = func_800CE9D0();
   t->kind = 0xA;
-  t->fn = func_800CEF58;
+  t->fn = updateRaceStartGate;
   t->owner = arg0;
   t->a10 = arg1;
   t->a12 = arg2;

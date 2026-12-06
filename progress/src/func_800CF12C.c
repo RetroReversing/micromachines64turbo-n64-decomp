@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s8 D_80108740;
-extern s8 D_80108754;
+extern s8 gRaceResetPending;
 extern s32 D_802028C0;
 extern s32 D_802028C2;
 extern s32 D_802028C4;
@@ -36,5 +36,5 @@ void func_800CF12C(void *arg0) {
     (*(s16 *)((s8 *)temp_a1 + 0x12)) = 0;
     (*(s16 *)((s8 *)temp_a1 + 0x14)) = 0;
     D_80108740 = 0;
-    D_80108754 = 0;
+    gRaceResetPending = 0;
 }
