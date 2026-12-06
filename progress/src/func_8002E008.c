@@ -31,7 +31,7 @@ s32 finishGfxDisplayList();
 s32 buildRdpSetupDisplayList();
 s32 updateCameraAssistTimer();
 s32 emitClearScreenGfx();
-s32 func_8002EAB0();
+s32 updateRestartMenu();
 s32 updateMenuCursorInput();
 s32 copyRacerResultsToState();
 s32 drainPendingSlots();
@@ -440,7 +440,7 @@ else
                 if (cameraAssistSuppressed != 0)
                 {
                     emitClearScreenGfx();
-                    func_8002EAB0();
+                    updateRestartMenu();
                     func_8004DD60();
                 }
             }

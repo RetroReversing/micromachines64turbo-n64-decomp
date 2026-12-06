@@ -16,7 +16,7 @@ extern char D_8010839C[];
 extern char D_8010839D[];
 extern char D_801083A4[];
 extern char D_801083A5[];
-void func_800F9044_code_800F784C(s32 arg0, s32 arg1)
+void drawRotatingHudRing(s32 arg0, s32 arg1)
 {
 void * __repair_operand;
 

@@ -41,7 +41,7 @@ extern s16 cameraAssistTimer;
 extern s8 D_800AD20E;
 extern s16 racerNameBank;
 
-void func_8002EAB0(void) {
+void updateRestartMenu(void) {
     s32 buttons;
     s32 held;
     s32 pressed;
