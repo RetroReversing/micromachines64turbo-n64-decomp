@@ -1,7 +1,7 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_80054E04();
+s32 initRaceObject();
 extern char raceObjects[];
 
 void func_80054B20(s32 arg0) {
-    func_80054E04((arg0 * 0x270) + raceObjects);
+    initRaceObject((arg0 * 0x270) + raceObjects);
 }
