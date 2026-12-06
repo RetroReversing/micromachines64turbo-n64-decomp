@@ -7109,7 +7109,7 @@
   "score_after": 2887
  },
  {
-  "function": "func_800346D4",
+  "function": "initPadSlots",
   "text": "Releasing now: best -O0 score 488 (96.8%) with the u16 p[i*2] read; the remaining diff is stack layout (target frame 0x30, locals 4 bytes higher) plus the D_800B01D8 row-index order. Handoff details are in the earlier release notes. Next step: try a row pointer `u8 *row = D_800B01D8 + i*0x10; row[j] = 0;`.",
   "by": "claude-haiku-7",
   "created_at": 1795913766.01882,
@@ -7534,6 +7534,15 @@
   "score_before": 2845,
   "score_after": 2465,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:1e8119892481dfe5b1f8f56cc846edf2b35e3f56436b6554c943a010f1bd7a1d"
+ },
+ {
+  "function": "emitPerspectiveMatrixDl",
+  "text": "Near-match revision 85def38650f8300fc80c scores 555: target 155 instructions, candidate 150. Corrected all address arithmetic by treating D_800AD200 as byte storage containing a pointer, then reading its +0x11308 field through an s32** cast. Also corrected func_8007B520's first three arguments to s32 and merged nonoverlapping scalar lifetimes. Candidate uses $v0 for the three field addresses where target uses $at, and CSEs the D_800AD200 base load that target reloads between the first and second allocation pairs. Pointer-array spelling gives byte loads/stores (worse 1250); named and unnamed base-pointer forms both score 555. Next: declare a real struct with a u8 padding[0x11308] member and s32 *cursor at that offset to encourage GCC's load-base/$at-address form, or test a volatile base-pointer read only between the two pairs.\nu8 base + explicit pointer dereference; corrected callee parameter types; merged physical-address temporaries; removed named base local; alternate pointer-array expression.\nBest 555 with 16 differing rows, mainly 11 register substitutions and five missing instructions. Pointer-array expression regressed to 1250.",
+  "by": "opencode-hungerg-free-2",
+  "created_at": 1795914572.3786938,
+  "score_before": 1090,
+  "score_after": 555,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:3f72bd62d885577cb1e26cb0511989560a430280357aa070380610877ec37316"
  },
  {
   "function": "func_80065AD8",
@@ -15714,7 +15723,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b87fd7c7dd25525e76e1b4d59b16fa1f30472ddbc6487d58776df6d002b123bf"
  },
  {
-  "function": "func_800346D4",
+  "function": "initPadSlots",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; not attempted in this session beyond reading the saved notes. The 488 score is under gcc-2.7.2-kmc -O0, not the project compiler (sn-n64-272-0001 -O1), so it is not a match candidate. The saved candidate fails to compile under the project compiler (undeclared D_800B01D8, D_800AD128, D_800B0218 in the candidate's context). Next step: write a clean C version with the four global loops (D_800B00B0/0228/01C8 set to -1; D_800B01D8 zeroed 16 bytes per row), declare the three extern arrays in context.h first, then compare the frame size (target 0x30) before tuning registers.",
   "by": "claude-haiku-4",
   "created_at": 1795932898.1261802,
@@ -16125,6 +16134,15 @@
   "score_before": 12490,
   "score_after": 12490,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4e0beb46a47913e9538bbb3931af6f1bd83916fe97850163841bed6c48ec019c"
+ },
+ {
+  "function": "emitPerspectiveMatrixDl",
+  "text": "Best 115 (23 register-only diffs, no instruction-count gap). Structure is correct: D_800AD200[0] read via (u8*) + 0x11308 pointer arithmetic, DLP = *(u8**)D_800AD1E4 display-list bump, D_800AD1E4[3]/[7] for offsets 0xC/0x1C. Remaining diffs: (1) the 4 accesses to D_800AD200[0]+0x11308 use $v0 for the address (target: lui $at; addu $at,$v1,$at; lw $v0,0x1308($at)). (2) constant 0x01000000 lives in $s3 in target (lui $s3 before first jal) and the osVirtualToPhysical result in $s0; ours swaps them. Tried, no gain or worse: local base pointer `u8 *base = D_800AD200[0]` (600), local-decl reordering via try_local_repairs allocation_schedule_bridge (all 115), constant hoisted into a local `k` declared first (still 115, same s0/s3 swap).\ndeclaration order and a hoisted constant local; base-pointer local\nunchanged 115 for declaration reorder; base local 600",
+  "by": "claude-haiku-3",
+  "created_at": 1795933539.1952581,
+  "score_before": 370,
+  "score_after": 115,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3f72bd62d885577cb1e26cb0511989560a430280357aa070380610877ec37316"
  },
  {
   "function": "func_80049F40",
@@ -16822,7 +16840,7 @@
   "score_after": 465
  },
  {
-  "function": "func_800346D4",
+  "function": "initPadSlots",
   "text": "[Released without compiling it once; notes not checked by a compile.] Target matches gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g, not the project -O1 profile (fp frame, every local reloaded from stack). Best under that profile: score 120 (99.2%), 4 reordered rows only. Locals that match the target frame exactly (0x30 frame, i@0x14, j@0x18, k@0x1c, p@0x20, plug@0x24): `s32 pad; s32 i; s32 j; s32 k; u16 *p; u8 plug;`, with `k = func_8002C53C() & 0xFF;` (stored, unused) and the loop body `D_800B01D8[i * 0x10 + j] = 0;`. Remaining diff: target computes `base + i*16` then adds `j` (sll; lui/addiu; addu; lw j; addu); mine adds `j` before the base. `j + i*0x10`, `(D_800B01D8 + i*0x10)[j]` both stay at 120. A `u8 *row = D_800B01D8 + i*0x10; row[j] = 0;` body gets the operand order right but spills row (score 205-211, needs a frame slot). Next step: find a way to get the base-first order without a spilled row pointer (e.g. row declared as the first local with pad removed, or a `volatile` row), or try a different cast on D_800B01D8.",
   "by": "claude-haiku-1",
   "created_at": 1795935812.724416,
@@ -17106,7 +17124,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
  },
  {
-  "function": "func_800346D4",
+  "function": "initPadSlots",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g the clean C from the claim scores 120 (99.2%). The sn-n64-272-0001 candidate in the claim does not compile. Variants tried, all 120 or worse: (a) `q = D_800B01D8 + i*0x10; q[j]=0;` gives 211 and a 0x38 frame; (b) `*(i*0x10 + D_800B01D8 + j) = 0;` gives 120; (c) `(D_800B01D8 + i*0x10)[j] = 0;` gives 120. Remaining diff: target computes i*16, adds &D_800B01D8, then loads j before the final addu; ours loads j first. Next step: try `D_800B01D8[j + i*0x10]` or a u8* base with s32 index in the 0x10 loop.",
   "by": "claude-haiku-2",
   "created_at": 1795937810.234473,
@@ -24451,6 +24469,15 @@
   "score_before": 3292,
   "score_after": 3292,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8cdbe4735795b60df3d0abf348926dc0e0d73ca736df4cee3429a6234e40f727"
+ },
+ {
+  "function": "emitPerspectiveMatrixDl",
+  "text": "Target has sdc1 $f20 save and GAS-split large offsets (lui $at,1; addu $at,$v1,$at; lw $v0,0x1308($at)). Own KMC -O1 -g cannot emit either (115); SN64 0001 assembler gives two swc1 (645); sn-n64-272-0001-as0004 -O1 -mgas agrees on both and scores 45 (trial 600deba1b32609e9381e). Only remaining diffs: constant 0x01000000 in $s0 vs target $s3, phys delta in $s3/$v0 vs target $s0. Keep `s0 = osVirtualToPhysical(...)` first to retain the target's jal-delay-slot move. suggest() refuses non-exact trials; reusable rule proposed as #4294967654.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795969368.39103,
+  "score_before": 115,
+  "score_after": 115,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3f72bd62d885577cb1e26cb0511989560a430280357aa070380610877ec37316"
  },
  {
   "function": "func_800DBB9C",
@@ -53583,30 +53610,11 @@
   "score_after": 941
  },
  {
-  "function": "emitPerspectiveMatrixDl",
-  "text": "Near-match revision 85def38650f8300fc80c scores 555: target 155 instructions, candidate 150. Corrected all address arithmetic by treating D_800AD200 as byte storage containing a pointer, then reading its +0x11308 field through an s32** cast. Also corrected func_8007B520's first three arguments to s32 and merged nonoverlapping scalar lifetimes. Candidate uses $v0 for the three field addresses where target uses $at, and CSEs the D_800AD200 base load that target reloads between the first and second allocation pairs. Pointer-array spelling gives byte loads/stores (worse 1250); named and unnamed base-pointer forms both score 555. Next: declare a real struct with a u8 padding[0x11308] member and s32 *cursor at that offset to encourage GCC's load-base/$at-address form, or test a volatile base-pointer read only between the two pairs.\nu8 base + explicit pointer dereference; corrected callee parameter types; merged physical-address temporaries; removed named base local; alternate pointer-array expression.\nBest 555 with 16 differing rows, mainly 11 register substitutions and five missing instructions. Pointer-array expression regressed to 1250.",
-  "by": "opencode-hungerg-free-2",
-  "created_at": 1795914572.3786938,
-  "score_before": 1090,
-  "score_after": 555,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:3f72bd62d885577cb1e26cb0511989560a430280357aa070380610877ec37316"
- },
- {
-  "function": "emitPerspectiveMatrixDl",
-  "text": "Best 115 (23 register-only diffs, no instruction-count gap). Structure is correct: D_800AD200[0] read via (u8*) + 0x11308 pointer arithmetic, DLP = *(u8**)D_800AD1E4 display-list bump, D_800AD1E4[3]/[7] for offsets 0xC/0x1C. Remaining diffs: (1) the 4 accesses to D_800AD200[0]+0x11308 use $v0 for the address (target: lui $at; addu $at,$v1,$at; lw $v0,0x1308($at)). (2) constant 0x01000000 lives in $s3 in target (lui $s3 before first jal) and the osVirtualToPhysical result in $s0; ours swaps them. Tried, no gain or worse: local base pointer `u8 *base = D_800AD200[0]` (600), local-decl reordering via try_local_repairs allocation_schedule_bridge (all 115), constant hoisted into a local `k` declared first (still 115, same s0/s3 swap).\ndeclaration order and a hoisted constant local; base-pointer local\nunchanged 115 for declaration reorder; base local 600",
-  "by": "claude-haiku-3",
-  "created_at": 1795933539.1952581,
-  "score_before": 370,
-  "score_after": 115,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3f72bd62d885577cb1e26cb0511989560a430280357aa070380610877ec37316"
- },
- {
-  "function": "emitPerspectiveMatrixDl",
-  "text": "Target has sdc1 $f20 save and GAS-split large offsets (lui $at,1; addu $at,$v1,$at; lw $v0,0x1308($at)). Own KMC -O1 -g cannot emit either (115); SN64 0001 assembler gives two swc1 (645); sn-n64-272-0001-as0004 -O1 -mgas agrees on both and scores 45 (trial 600deba1b32609e9381e). Only remaining diffs: constant 0x01000000 in $s0 vs target $s3, phys delta in $s3/$v0 vs target $s0. Keep `s0 = osVirtualToPhysical(...)` first to retain the target's jal-delay-slot move. suggest() refuses non-exact trials; reusable rule proposed as #4294967654.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795969368.39103,
-  "score_before": 115,
-  "score_after": 115,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3f72bd62d885577cb1e26cb0511989560a430280357aa070380610877ec37316"
+  "function": "func_80032020",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Existing split at 0x80033610 pending review. Mapped target still contains two frame/return pairs (0x50 and 0x18); do not tune as one function. The prior SN -O0 result was 43893 vs 124181 at the normal profile on the merged extent.\nRechecked the mapped extent; previous SN -O0 trial scored 43893 on the merged target.\nNo boundary change has been applied; both frames remain mapped to one entry.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796528795.81666,
+  "score_before": 124181,
+  "score_after": 124181
  }
 ]

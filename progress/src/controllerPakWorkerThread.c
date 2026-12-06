@@ -1,16 +1,16 @@
 void func_800338E8();
 s32 func_80034A4C(),func_80033928(),readWriteControllerPakFile(),func_8007E0E0(),osPfsFindFile(),func_8007E820(),osPfsAllocateFile(),osPfsDeleteFile(),osPfsFreeBlocks(),osPfsIsPlug(),osPfsRepairId(),osRecvMesg(),osSendMesg();
 extern s32 D_80093B5C;
-extern char D_800AD128[],D_800AD460[],D_800AF670[],D_800AF690[],D_800AF6C0[],D_800AF880[],D_800AF890[];
+extern char pfsHandle[],D_800AD460[],D_800AF670[],D_800AF690[],D_800AF6C0[],D_800AF880[],D_800AF890[];
 extern s32 D_800AF860,D_800AF864,D_800AF868,D_800AF870,D_800AF894;
 extern u16 D_800AF86C;
 extern char D_800AF8B0[][16][32];
 extern u16 D_800AF8B8[][16][16];
 extern u32 D_800AF8B4[][16][8];
-extern s32 D_800B00B0[],D_800B00C8[][16],D_800B01C8[],D_800B0218[],D_800B0228[];
-extern u8 D_800B00C0,D_800B01D8[][16];
+extern s32 padPrimaryIndex[],D_800B00C8[][16],padTertiaryIndex[],padPakStatus[],padSecondaryIndex[];
+extern u8 D_800B00C0,padBuffers[][16];
 #define PFS (port*104 + D_800AF6C0)
-#define RES D_800B0218[port]
+#define RES padPakStatus[port]
 #define FIND osPfsFindFile(PFS,D_800AF86C,D_800AF870,D_800AF880,D_800AF890,&D_800AF894)
 #define RW(op) readWriteControllerPakFile(PFS,D_800AF894,op,D_800AF868,D_800AF864,D_800AF860)
 void controllerPakWorkerThread(void) {
@@ -31,28 +31,28 @@ void controllerPakWorkerThread(void) {
             break;
         case 1:
             err=0;
-            RES=func_8007E820(PFS,&D_800B0228[port],&D_800B00B0[port]);
+            RES=func_8007E820(PFS,&padSecondaryIndex[port],&padPrimaryIndex[port]);
             if (RES!=0) err=1;
             for (i=0;i<16;i++) {
                 D_800B00C8[port][i]=func_8007E0E0(PFS,i,D_800AF8B0[port][i]);
-                if (D_800B00C8[port][i]==0) D_800B01D8[port][i]=1;
-                else D_800B01D8[port][i]=0;
+                if (D_800B00C8[port][i]==0) padBuffers[port][i]=1;
+                else padBuffers[port][i]=0;
             }
-            RES=osPfsFreeBlocks(PFS,&D_800B01C8[port]);
+            RES=osPfsFreeBlocks(PFS,&padTertiaryIndex[port]);
             if (RES!=0) err=1;
-            D_800B01C8[port]=D_800B01C8[port]>>8;
+            padTertiaryIndex[port]=padTertiaryIndex[port]>>8;
             if (err) {
-                D_800B0228[port]=-1;
-                D_800B00B0[port]=-1;
-                D_800B01C8[port]=-1;
+                padSecondaryIndex[port]=-1;
+                padPrimaryIndex[port]=-1;
+                padTertiaryIndex[port]=-1;
             }
             break;
         case 2:
             RES=osPfsDeleteFile(PFS,D_800AF8B8[port][D_80093B5C][0],D_800AF8B4[port][D_80093B5C][0],&D_800AF8B0[port][D_80093B5C][14],&D_800AF8B0[port][D_80093B5C][10]);
-            if (RES==0) D_800B01D8[port][D_800AF894]=0;
+            if (RES==0) padBuffers[port][D_800AF894]=0;
             break;
         case 3:
-            if (osPfsIsPlug(D_800AD128,&D_800B00C0)==0) {
+            if (osPfsIsPlug(pfsHandle,&D_800B00C0)==0) {
                 if ((D_800B00C0 >> port)&1) RES=1;
                 else RES=0;
             } else RES=0;
@@ -75,7 +75,7 @@ void controllerPakWorkerThread(void) {
         case 7:
             RES=FIND;
             if (RES==5) RES=osPfsAllocateFile(PFS,D_800AF86C,D_800AF870,D_800AF880,D_800AF890,D_800AF864,&D_800AF894);
-            if (RES==0) D_800B01D8[port][D_800AF894]=1;
+            if (RES==0) padBuffers[port][D_800AF894]=1;
             break;
         case 9:
             RES=osPfsRepairId(PFS);

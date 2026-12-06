@@ -65,8 +65,8 @@ extern u8 D_800AF8A4;
 extern u8 D_800AF8A5;
 extern s8 D_800AF8A6;
 extern s32 D_800AF8A8;
-extern u8 D_800B00B0;
-extern u8 D_800B0218;
+extern u8 padPrimaryIndex;
+extern u8 padPakStatus;
 
 s32 func_80032020(u8 arg0) {
     u8 sp28;
@@ -119,7 +119,7 @@ loop_1:
             return D_80093A90 == 0;
         }
         func_80034C34(D_80093B74);
-        if (*(s32 *)((D_80093B74 * 4) + &D_800B0218) == 0) {
+        if (*(s32 *)((D_80093B74 * 4) + &padPakStatus) == 0) {
             D_800AF8A4 = 4;
             goto block_17;
         }
@@ -399,7 +399,7 @@ block_62:
             } else if (M2C_FIELD(sp2C, u16 *, 6) & 0x1000 & 0xFFFF) {
                 D_800AF8A4 = 7;
             }
-        } else if ((*(s32 *)((D_80093B74 * 4) + &D_800B00B0) < 0x10) && (func_800366F0(D_80093B74) >= 8)) {
+        } else if ((*(s32 *)((D_80093B74 * 4) + &padPrimaryIndex) < 0x10) && (func_800366F0(D_80093B74) >= 8)) {
             if (D_80093A90 != 0) {
                 D_800AF8A4 = 2;
             }
@@ -417,7 +417,7 @@ block_62:
     case 1:
         D_80093B72 = 1;
         func_80034C34(D_80093B74);
-        if (*(s32 *)((D_80093B74 * 4) + &D_800B0218) == 0) {
+        if (*(s32 *)((D_80093B74 * 4) + &padPakStatus) == 0) {
             D_80093B62 = 0;
             D_800AF8A4 = 4;
         }
@@ -462,7 +462,7 @@ block_152:
                     D_80093B71 = 0;
                     D_800AF8A4 = 0;
                 }
-            } else if ((*(s32 *)((D_80093B74 * 4) + &D_800B00B0) < 0x10) && (func_800366F0(D_80093B74) >= 8)) {
+            } else if ((*(s32 *)((D_80093B74 * 4) + &padPrimaryIndex) < 0x10) && (func_800366F0(D_80093B74) >= 8)) {
                 D_80093A90 = 0;
             } else {
                 D_80093B71 = 0;
@@ -504,7 +504,7 @@ block_175:
                         D_80093B71 = 0;
                         D_800AF8A4 = 0;
                     }
-                } else if ((*(s32 *)((D_80093B74 * 4) + &D_800B00B0) < 0x10) && (func_800366F0(D_80093B74) >= 8)) {
+                } else if ((*(s32 *)((D_80093B74 * 4) + &padPrimaryIndex) < 0x10) && (func_800366F0(D_80093B74) >= 8)) {
                     D_80093A90 = 0;
                 } else {
                     D_80093B71 = 0;
@@ -521,7 +521,7 @@ block_175:
         D_80093B72 = 1;
         D_800AF8A8 = func_800353E4();
         func_80034CAC(D_80093B74, D_800AF8A8);
-        if (*(s32 *)((D_80093B74 * 4) + &D_800B0218) == 0) {
+        if (*(s32 *)((D_80093B74 * 4) + &padPakStatus) == 0) {
             func_80034C34(D_80093B74);
             D_800AF8A5 = 0;
             D_800AF8A4 = 2;

@@ -3,8 +3,8 @@ s32 copyString();
 extern char D_800AF8B0[];
 extern char D_800AF8B4[];
 extern char D_800AF8B8[];
-extern char D_800B01D8[];
-extern char D_800B0228[];
+extern char padBuffers[];
+extern char padSecondaryIndex[];
 void func_8023021C_code_8022EED0(s32 arg0, void *arg1)
 {
   char *__base_D_800AF8B0;
@@ -21,11 +21,11 @@ void func_8023021C_code_8022EED0(s32 arg0, void *arg1)
   {
     *((u16 *) (((char *) arg1) + 0x40)) = 0U;
     do { do { var_s3 = 0; } while (0); } while (0);
-    if ((*((u32 *) (D_800B0228 + (arg0 * 4)))) != (-1))
+    if ((*((u32 *) (padSecondaryIndex + (arg0 * 4)))) != (-1))
     {
       {
         u8 *bp;
-        bp = D_800B01D8;
+        bp = padBuffers;
         temp_s6 = bp + (arg0 * 0x10);
       }
       temp_s5 = arg0 << 9;

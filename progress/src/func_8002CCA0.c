@@ -35,7 +35,7 @@ extern M2C_UNK D_800AC7B0;
 extern s32 D_800AC7BC;
 extern M2C_UNK D_800AC7D8;
 extern M2C_UNK D_800ACF40;
-extern M2C_UNK D_800AD128;
+extern M2C_UNK pfsHandle;
 
 void func_8002CCA0(void) {
     osCreateMesgQueue(&D_800A7F88, &D_800AC7D8, 0x190);
@@ -49,6 +49,6 @@ void func_8002CCA0(void) {
     osCreateMesgQueue(&D_800AA520, &D_800AA5D0, 8);
     osCreateMesgQueue(&D_800AA538, D_800AA5F0, 1);
     osCreateMesgQueue(&D_800A7F68, &D_800AA58C, 1);
-    osCreateMesgQueue(&D_800AD128, &D_800AC7B0, 1);
-    osSetEventMesg(5, &D_800AD128, 1);
+    osCreateMesgQueue(&pfsHandle, &D_800AC7B0, 1);
+    osSetEventMesg(5, &pfsHandle, 1);
 }

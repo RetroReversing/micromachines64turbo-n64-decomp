@@ -15,7 +15,7 @@ extern char D_8009B684[];
 extern char D_8009B686[];
 extern char D_8009B688[];
 extern char D_8009B750[];
-extern char D_800AD128[];
+extern char pfsHandle[];
 
 void func_8002C54C(void) {
     s32 temp_v0;
@@ -23,7 +23,7 @@ void func_8002C54C(void) {
     s32 var_a0;
     s32 var_v0;
 
-    osContInit(D_800AD128, D_8009B750, D_8009B750 - 0x118);
+    osContInit(pfsHandle, D_8009B750, D_8009B750 - 0x118);
     { u8 *p; do { p = (u8 *) &D_8009B740; } while (0); *(s32 *) p = 0; *(s32 *) (p + 0x4) = 0; }
     var_a0 = 0;
     do {

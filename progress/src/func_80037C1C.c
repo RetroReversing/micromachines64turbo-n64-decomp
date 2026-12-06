@@ -5,7 +5,7 @@ s32 func_80083EA0();
 s32 osMotorInit();
 s32 osRecvMesg();
 s32 osSendMesg();
-extern char D_800AD128[];
+extern char pfsHandle[];
 extern char D_800B0240[];
 extern char D_800B0260[];
 extern char D_800B2430[];
@@ -55,7 +55,7 @@ void func_80037C1C(void)
       var_s3 &= temp_v0;
       __index_D_800B2430 = temp_s0 * 0x68;
       temp_s1_2 = D_800B2430 + __index_D_800B2430;
-      if (osMotorInit(D_800AD128, temp_s1_2, temp_s0) == 0)
+      if (osMotorInit(pfsHandle, temp_s1_2, temp_s0) == 0)
       {
         var_s2 = temp_s4 | var_s5_1;
         __osMotorAccess(temp_s1_2, 0);
@@ -77,7 +77,7 @@ void func_80037C1C(void)
         var_s3 &= temp_v0;
         __index_D_800B2430 = temp_s0 * 0x68;
         temp_s1_2 = D_800B2430 + __index_D_800B2430;
-        if (osMotorInit(D_800AD128, temp_s1_2, temp_s0) == 0)
+        if (osMotorInit(pfsHandle, temp_s1_2, temp_s0) == 0)
         {
           var_s2 = temp_s4 | var_s5_2;
           __osMotorAccess(temp_s1_2, 0);

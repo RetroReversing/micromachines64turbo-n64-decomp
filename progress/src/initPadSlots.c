@@ -1,0 +1,45 @@
+extern s32 padPrimaryIndex[];
+extern s32 padSecondaryIndex[];
+extern s32 padTertiaryIndex[];
+extern u8 padBuffers[][0x10];
+extern s32 padPakStatus[];
+extern s32 pfsHandle;
+
+void func_800337E0(void);
+void *getPadStatusTable(void);
+u8 getActivePadMask(void);
+s32 func_80034A4C(s32);
+s32 osPfsIsPlug(void *, u8 *);
+
+/* Resets the per-controller slot state, then marks each pad slot's pak status from the pfs plug mask and pad status. */ void initPadSlots(void) {
+    s32 unusedPad;
+    s32 i;
+    s32 byteIndex;
+    s32 activePadMask;
+    u16 *padStatus;
+    u8 plugMask;
+
+    func_800337E0();
+    for (i = 0; i < 4; i++) {
+        padPrimaryIndex[i] = -1;
+        padSecondaryIndex[i] = -1;
+        padTertiaryIndex[i] = -1;
+        for (byteIndex = 0; byteIndex < 0x10; byteIndex++) {
+            padBuffers[i][byteIndex] = 0;
+        }
+    }
+    activePadMask = getActivePadMask() & 0xFF;
+    padStatus = getPadStatusTable();
+    osPfsIsPlug(&pfsHandle, &plugMask);
+    for (i = 0; i < 4; i++) {
+        if (((s32) plugMask >> i) & 1) {
+            if ((padStatus[i * 2] & 1) && (padStatus[i * 2] & 4)) {
+                padPakStatus[i] = func_80034A4C(i);
+            } else {
+                padPakStatus[i] = 1;
+            }
+        } else {
+            padPakStatus[i] = 1;
+        }
+    }
+}
