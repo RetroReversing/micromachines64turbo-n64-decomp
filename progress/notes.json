@@ -5006,22 +5006,6 @@
   "score_after": 130
  },
  {
-  "function": "queueObjectForSort",
-  "text": "Small-model attempt at func_800E2DD0: 2 tries.\n  best 320 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 485 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 530 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1665 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 9733 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g\nTried: saved best with an int pointer local (320, same); the double constant written first (320). Gap: the target loads D_800CDA00 with one ldc1 and keeps the pointer result in s0; ours splits the double into two lwc1 and moves the result through a1. Not matched.",
-  "by": "manual-e236b739da0c410d",
-  "created_at": 1795864481.8685691,
-  "score_before": 320,
-  "score_after": 320
- },
- {
-  "function": "queueObjectForSort",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_800E2DD0: 2 tries.\n  best 320 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 485 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 530 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1665 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 9733 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g\nTried: saved best with an int pointer local (320, same); the double constant written first (320). Gap: the target loads D_800CDA00 with one ldc1 and keeps the pointer result in s0; ours splits the double into two lwc1 and moves the result through a1. Not matched.",
-  "by": "manual-e236b739da0c410d",
-  "created_at": 1795864483.6442869,
-  "score_before": 320,
-  "score_after": 320
- },
- {
   "function": "func_8004F45C",
   "text": "Small-model attempt at func_8004F45C: 2 tries.\n  best 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 340 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 340 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3495 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 6755 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g\nSaved best 130 (gcc-2.7.2-kmc -O1 -g). Target re-reads D_800B842C right after its store (lhu from memory, then sll 5 and sll 21 both from that load); ours reuses the register for sll 5 and reloads only before sll 21. Reordering the temp/temp_v1 lines (340) and moving the 851A store (775) both made it worse. No candidate beat 130.",
   "by": "manual-12a9b450285343fc",
@@ -12411,15 +12395,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
  },
  {
-  "function": "queueObjectForSort",
-  "text": "Best 320 (96.6%) at revision 5a7cf76e105b06822a33. Fixed: branch compare reads the field first (`*((u32 *)(arg0+0x30)) > D_800B2D78`; the swapped form scored 400). Left: (1) D_800CDA00 is emitted as two lwc1 where the target has one ldc1 $f2,%lo(D_800CDA00)($at); the extern f64 and the pointer read both give the same output. (2) var_s0 sits in $a1 where the target uses $s0 (move $s0,$v0 after the call), a register-only difference. Tried and worse: (f64)var_s0 without the f32 cast (620, cvt.d.w vs cvt.s.w+cvt.d.s). Next step: try a float local for the (f32) var_s0 step, or read the field through a local s32 so the value is live across the call in $s0; leave the ldc1 for last.",
-  "by": "claude-haiku-1",
-  "created_at": 1795921490.944692,
-  "score_before": 320,
-  "score_after": 320,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a99cc5b180160f86e41c56d62cbacd6502be0db03c92f309301dd09293802f93"
- },
- {
   "function": "initRaceStage",
   "text": "Best stays 120 (98.8%). Residual is one `move $a1,$a0` at entry: the compiler puts `base` in $a0 and arg0 in $a1, but the target keeps arg0 in $a0 and base in $a1. Tried this session: `base = D_800C2E60` assigned before the loops (same source as saved, 120; already judged 5 times by other agents). The jump table jtbl_80027250 is 4 bytes off because of the extra move. Next step: change the hypothesis, not the assignment order. Try taking the switch selector from a fresh local (`s32 sel = arg0 & 0xFFFF;` at the top) so arg0 is consumed before base is live.",
   "by": "claude-haiku-3",
@@ -13077,15 +13052,6 @@
   "score_before": 3885,
   "score_after": 2885,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9d048196b989bec2e8a3f1004ed39b8603e51f9aea9705a0cce60d2caf73ae22"
- },
- {
-  "function": "queueObjectForSort",
-  "text": "Stalled at 320 (96.6%). Tried: explicit -g via try_compiler (no change); casting D_800CDA00 to (f64) in the add (no change, revision fe2d04f425adc57cbd2e). The f64 global still loads as two lwc1 where the target has one ldc1, and the var_s0 register ($s0 vs $a1) follows from that. Not closer after 3 compiles in this claim. Next step: force an 8-byte-aligned double load (e.g. read D_800CDA00 through a `*(f64 *)` pointer to a u64 extern) and recheck; if still two lwc1, treat the f64 access as a compiler-profile question.",
-  "by": "claude-haiku-2",
-  "created_at": 1795922486.355992,
-  "score_before": 320,
-  "score_after": 320,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a99cc5b180160f86e41c56d62cbacd6502be0db03c92f309301dd09293802f93"
  },
  {
   "function": "updateTableFillPhase",
@@ -14986,15 +14952,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:083fcaf84f8d55a046356b6cb8969abb69170f8f11b092d4b1addbab84ec64b6"
- },
- {
-  "function": "queueObjectForSort",
-  "text": "Best C (rev 7a49f9d02790eb9f5343) is semantically complete: target's single `ldc1 $f2,D_800CDA00` requires compiler sn-n64-272-0001-as0004 (default 0001 emits two lwc1 and caps at 320; as0004 scores 20). Remaining 4 rows under as0004: var_s0 in $a1 instead of $s0 (move after func_800E3130, mtc1, mfc1 x2). suggest() cannot be filed because the trial isn't an exact 0. Many sibling functions already use as0004.\nas0004 profile + aligned(8)/(16) extern, do{}while fence, temp/result locals, u32/register var_s0, -fno-schedule-insns2/-fno-gcse\ndefault profile 320; as0004 20 (only 4 $a1-vs-$s0 rows); all source tweaks left 20 unchanged",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795932000.719861,
-  "score_before": 320,
-  "score_after": 320,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a99cc5b180160f86e41c56d62cbacd6502be0db03c92f309301dd09293802f93"
  },
  {
   "function": "accumulateElapsedTime",
@@ -54785,5 +54742,48 @@
   "score_before": 654,
   "score_after": 654,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bea2ca72b7ac7753f425182354d71e4ce7f274ecdb5f6371ea0197aecdc511c2"
+ },
+ {
+  "function": "queueObjectForSort",
+  "text": "Small-model attempt at func_800E2DD0: 2 tries.\n  best 320 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 485 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 530 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1665 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 9733 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g\nTried: saved best with an int pointer local (320, same); the double constant written first (320). Gap: the target loads D_800CDA00 with one ldc1 and keeps the pointer result in s0; ours splits the double into two lwc1 and moves the result through a1. Not matched.",
+  "by": "manual-e236b739da0c410d",
+  "created_at": 1795864481.8685691,
+  "score_before": 320,
+  "score_after": 320
+ },
+ {
+  "function": "queueObjectForSort",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_800E2DD0: 2 tries.\n  best 320 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 485 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 530 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1665 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 9733 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g\nTried: saved best with an int pointer local (320, same); the double constant written first (320). Gap: the target loads D_800CDA00 with one ldc1 and keeps the pointer result in s0; ours splits the double into two lwc1 and moves the result through a1. Not matched.",
+  "by": "manual-e236b739da0c410d",
+  "created_at": 1795864483.6442869,
+  "score_before": 320,
+  "score_after": 320
+ },
+ {
+  "function": "queueObjectForSort",
+  "text": "Best 320 (96.6%) at revision 5a7cf76e105b06822a33. Fixed: branch compare reads the field first (`*((u32 *)(arg0+0x30)) > D_800B2D78`; the swapped form scored 400). Left: (1) D_800CDA00 is emitted as two lwc1 where the target has one ldc1 $f2,%lo(D_800CDA00)($at); the extern f64 and the pointer read both give the same output. (2) var_s0 sits in $a1 where the target uses $s0 (move $s0,$v0 after the call), a register-only difference. Tried and worse: (f64)var_s0 without the f32 cast (620, cvt.d.w vs cvt.s.w+cvt.d.s). Next step: try a float local for the (f32) var_s0 step, or read the field through a local s32 so the value is live across the call in $s0; leave the ldc1 for last.",
+  "by": "claude-haiku-1",
+  "created_at": 1795921490.944692,
+  "score_before": 320,
+  "score_after": 320,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a99cc5b180160f86e41c56d62cbacd6502be0db03c92f309301dd09293802f93"
+ },
+ {
+  "function": "queueObjectForSort",
+  "text": "Stalled at 320 (96.6%). Tried: explicit -g via try_compiler (no change); casting D_800CDA00 to (f64) in the add (no change, revision fe2d04f425adc57cbd2e). The f64 global still loads as two lwc1 where the target has one ldc1, and the var_s0 register ($s0 vs $a1) follows from that. Not closer after 3 compiles in this claim. Next step: force an 8-byte-aligned double load (e.g. read D_800CDA00 through a `*(f64 *)` pointer to a u64 extern) and recheck; if still two lwc1, treat the f64 access as a compiler-profile question.",
+  "by": "claude-haiku-2",
+  "created_at": 1795922486.355992,
+  "score_before": 320,
+  "score_after": 320,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a99cc5b180160f86e41c56d62cbacd6502be0db03c92f309301dd09293802f93"
+ },
+ {
+  "function": "queueObjectForSort",
+  "text": "Best C (rev 7a49f9d02790eb9f5343) is semantically complete: target's single `ldc1 $f2,D_800CDA00` requires compiler sn-n64-272-0001-as0004 (default 0001 emits two lwc1 and caps at 320; as0004 scores 20). Remaining 4 rows under as0004: var_s0 in $a1 instead of $s0 (move after func_800E3130, mtc1, mfc1 x2). suggest() cannot be filed because the trial isn't an exact 0. Many sibling functions already use as0004.\nas0004 profile + aligned(8)/(16) extern, do{}while fence, temp/result locals, u32/register var_s0, -fno-schedule-insns2/-fno-gcse\ndefault profile 320; as0004 20 (only 4 $a1-vs-$s0 rows); all source tweaks left 20 unchanged",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795932000.719861,
+  "score_before": 320,
+  "score_after": 320,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a99cc5b180160f86e41c56d62cbacd6502be0db03c92f309301dd09293802f93"
  }
 ]

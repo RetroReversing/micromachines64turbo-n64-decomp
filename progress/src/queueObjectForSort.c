@@ -17,28 +17,29 @@ inline static u32 inline_fn(u32 *arg0)
   return (u32) (*arg0);
 }
 
-void queueObjectForSort(void *arg0)
+/* Adds an object to the sort queue, computing its depth key from its track position or fallback value. */
+void queueObjectForSort(void *object)
 {
-  s32 temp_s0_2;
-  s32 temp_v0;
-  s32 var_s0;
-  var_s0 = (s32) *((void **) ((char *) arg0 + 0x44));
-  temp_v0 = sortQueueCount * 0x30;
-  *((s16 *) (((s8 *) (&sortQueueFlags)) + temp_v0)) = 1;
-  *((s32 *) (((s8 *) (&sortQueueObjects)) + temp_v0)) = arg0;
-  if (((u32) gNodeTableCount) < inline_fn((u32 *) (((char *) arg0) + 0x30)))
+  s32 depth;
+  s32 entryOffset;
+  s32 sortKey;
+  sortKey = (s32) *((void **) ((char *) object + 0x44));
+  entryOffset = sortQueueCount * 0x30;
+  *((s16 *) (((s8 *) (&sortQueueFlags)) + entryOffset)) = 1;
+  *((s32 *) (((s8 *) (&sortQueueObjects)) + entryOffset)) = object;
+  if (((u32) gNodeTableCount) < inline_fn((u32 *) (((char *) object) + 0x30)))
   {
-    var_s0 = func_800E3130((void *) var_s0, func_800E346C(arg0, (s32) (*((s16 *) (((char *) arg0) + 0x2C)))));
+    sortKey = func_800E3130((void *) sortKey, func_800E346C(object, (s32) (*((s16 *) (((char *) object) + 0x2C)))));
     if (D_800B2D94 == 6)
     {
-      var_s0 = (s32) func_800E3518(arg0, (f32) var_s0);
+      sortKey = (s32) func_800E3518(object, (f32) sortKey);
     }
-    *((f32 *) (((s8 *) (&sortQueueDepths)) + (sortQueueCount * 8))) = (f32) ((f64) ((f32) var_s0) + D_800CDA00);
+    *((f32 *) (((s8 *) (&sortQueueDepths)) + (sortQueueCount * 8))) = (f32) ((f64) ((f32) sortKey) + D_800CDA00);
   }
   else
   {
-    temp_s0_2 = func_800E3130((void *) var_s0, func_800E325C(arg0, *((s16 *) (((char *) arg0) + 0x2C))));
-    *((f32 *) (((s8 *) (&sortQueueDepths)) + (sortQueueCount * 8))) = ((f32) temp_s0_2) + func_800E3368(arg0);
+    depth = func_800E3130((void *) sortKey, func_800E325C(object, *((s16 *) (((char *) object) + 0x2C))));
+    *((f32 *) (((s8 *) (&sortQueueDepths)) + (sortQueueCount * 8))) = ((f32) depth) + func_800E3368(object);
   }
   *((s8 *) (((s8 *) (&sortQueueKinds)) + (sortQueueCount * 8))) = D_801005D3;
   sortQueueCount += 1;
