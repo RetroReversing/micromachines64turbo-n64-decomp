@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80058D20(s32, s32, M2C_UNK, M2C_UNK *); /* extern */
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern s32 gameState;
 extern M2C_UNK func_80058F00;
 
 void func_80059094(void) {
-    func_80058D20(gameState + 0x2980, D_80093274, 0x10, &func_80058F00);
+    func_80058D20(gameState + 0x2980, raceObjectCount, 0x10, &func_80058F00);
 }

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void func_80039454(void *, s32); /* matched callee */
 s32 func_80039244(void *); /* extern */
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern s32 D_80094024;
 extern s32 D_800941C0;
 extern s32 D_800941C4;
@@ -26,7 +26,7 @@ extern s32 D_800941C8;
 extern s32 D_800941CC;
 extern u16 D_800941D2;
 extern s32 D_800B31B0;
-extern u8 D_802081A8[];
+extern u8 raceObjects[];
 extern s16 D_802082C8;
 
 void func_80038FC4(void) {
@@ -57,15 +57,15 @@ s32 __repair_phase_temp_v1;
     {
         temp_v0 = D_80094024 + 1;
         D_80094024 = temp_v0;
-        if (temp_v0 >= (D_80093274 * 0xA))
+        if (temp_v0 >= (raceObjectCount * 0xA))
         {
             D_80094024 = 0;
         }
         temp_v1 = D_80094024 / 10;
-        { temp_s2 = ((u8 *) D_802081A8) + temp_v1 * 0x270; }
+        { temp_s2 = ((u8 *) raceObjects) + temp_v1 * 0x270; }
         if ((D_80094024 == (temp_v1 * 0xA)) && ((*(s16 *)((s8 *)temp_s2 + 0x120)) != 0))
         {
-            temp_s1 = ((*(s16 *)((s8 *)D_802081A8 + 0x13E)) * (temp_a1_1 = D_800B31B0 - 1)) + (*(s16 *)((s8 *)D_802081A8 + 0x142));
+            temp_s1 = ((*(s16 *)((s8 *)raceObjects + 0x13E)) * (temp_a1_1 = D_800B31B0 - 1)) + (*(s16 *)((s8 *)raceObjects + 0x142));
             temp_s0 = ((*(s16 *)((s8 *)temp_s2 + 0x13E)) * temp_a1_1) + (*(s16 *)((s8 *)temp_s2 + 0x142));
             func_80039244(temp_s2);
             __repair_phase_temp_v1 = (s16)((*(s16 *)((s8 *)temp_s2 + 0x124)));

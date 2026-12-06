@@ -1,6 +1,6 @@
 s32 func_8005B220(void);
 void func_800DC828(s32, s32);
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern u8 D_80093277;
 extern s8 D_80117430;
 extern s16 D_80117432;
@@ -52,5 +52,5 @@ void func_800DC86C(void) {
     if (D_80117437 < 2) {
         D_80117437 = 2;
     }
-    D_80117438 = 0x23 - D_80093274 * 3;
+    D_80117438 = 0x23 - raceObjectCount * 3;
 }

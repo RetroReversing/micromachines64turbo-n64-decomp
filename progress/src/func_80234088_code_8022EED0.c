@@ -24,7 +24,7 @@ M2C_UNK func_8022F48C_code_8022EED0();              /* extern */
 M2C_UNK func_8022FE80_code_8022EED0();              /* extern */
 M2C_UNK func_80231A00_code_8022EED0();              /* extern */
 M2C_UNK func_802321FC_code_8022EED0();              /* extern */
-M2C_UNK func_80232FB0_code_8022EED0();              /* extern */
+M2C_UNK emitHudPanelDisplayList();              /* extern */
 M2C_UNK drawTransformedObjectList();              /* extern */
 M2C_UNK func_80233F64_code_8022EED0();              /* extern */
 M2C_UNK func_80236590_code_8022EED0();              /* extern */
@@ -73,7 +73,7 @@ block_4:
     func_80236590_code_8022EED0();
     drawTransformedObjectList();
     func_802321FC_code_8022EED0();
-    func_80232FB0_code_8022EED0();
+    emitHudPanelDisplayList();
     if ((M2C_FIELD(gameState, u8 *, 0x73) == 0) || (D_80246150 != 0)) {
         func_80233F64_code_8022EED0();
     }

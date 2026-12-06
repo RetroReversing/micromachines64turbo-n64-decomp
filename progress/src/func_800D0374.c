@@ -4,7 +4,7 @@ s32 func_80040FD8();
 s32 func_80054824();
 s32 func_8006EFB0();
 s32 func_80071AD8();
-extern char D_802081A8[];
+extern char raceObjects[];
 extern char D_802082D5[];
 extern char D_802082D6[];
 extern char D_802083CA[];
@@ -14,7 +14,7 @@ void func_800D0374(s32 arg0) {
     void *temp_s1;
 
     temp_s0 = arg0 * 0x270;
-    temp_s1 = temp_s0 + D_802081A8;
+    temp_s1 = temp_s0 + raceObjects;
     func_80054824(temp_s1, 2);
     *(D_802082D5 + temp_s0) = 1;
     *(D_802082D6 + temp_s0) = 1;

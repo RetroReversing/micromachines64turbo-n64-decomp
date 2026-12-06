@@ -4,7 +4,7 @@ s32 func_80040638();
 s32 func_800681C8(s32);
 s32 func_800684A0();
 s16 func_8006862C(s32);
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern s8 D_80093285;
 extern u8 D_8009328D;
 extern u8 D_8009328F;
@@ -62,7 +62,7 @@ s32 func_8002F41C(void) {
             if ((temp_s0 & 0x2000) != 0) {
                 if (temp_s0 & 4) {
                     var_v1 = 0;
-                    while (var_v1 < D_80093274) {
+                    while (var_v1 < raceObjectCount) {
                         var_v0_9 = (((var_v1 * 4 + var_v1) * 8) - var_v1) * 16;
                         var_v1 += 1;
                         *(s16 *)((char *)D_802083F0 + var_v0_9) = var_v1;

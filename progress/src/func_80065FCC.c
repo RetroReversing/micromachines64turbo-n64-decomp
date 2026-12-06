@@ -1,4 +1,4 @@
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern char D_800BD390[];
 extern char D_800BD391[];
 extern char D_802082D8[];
@@ -21,7 +21,7 @@ void func_80065FCC(void) {
     do {
         var_t2 = 0;
         var_t1 = 0;
-        if (var_t3 < (D_80093274 - 1)) {
+        if (var_t3 < (raceObjectCount - 1)) {
             do {
                 var_a1 = var_t1 & 0xFF;
                 temp_a3 = *(D_800BD390 + var_a1);
@@ -54,7 +54,7 @@ void func_80065FCC(void) {
                 }
                 var_t1 += 1;
                 do { var_a1 = var_t1 & 0xFF; } while (0);
-            } while ((var_t1 & 0xFF) < (D_80093274 - 1));
+            } while ((var_t1 & 0xFF) < (raceObjectCount - 1));
         }
     } while (var_t2 & 0xFF);
 }

@@ -21,7 +21,7 @@ void *func_80236DD4_code_8022EED0();
 s32 func_80236DE4_code_8022EED0();
 s32 func_802378B0_code_8022EED0();
 s32 func_80237C54_code_8022EED0(s32, u8);
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern void *gameState;
 extern s32 D_80096B14;
 extern s8 menuConfirmFlag;
@@ -344,7 +344,7 @@ void func_80234884_code_8022EED0(s32 arg0)
         }
         else
         {
-          D_80093274 = (s32) (*((u8 *) (((char *) gameState) + 0x6E)));
+          raceObjectCount = (s32) (*((u8 *) (((char *) gameState) + 0x6E)));
           do
           {
             var_s2_4 = 0;

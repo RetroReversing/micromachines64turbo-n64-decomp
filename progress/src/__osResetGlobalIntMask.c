@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 s32 __osDisableInt();                               /* extern */
 M2C_UNK __osRestoreInt(s32);                        /* extern */
-extern s32 D_8009A610;
+extern s32 leoIntFlags;
 
 void __osResetGlobalIntMask(s32 arg0) {
     s32 temp_v0;
 
     temp_v0 = __osDisableInt();
-    D_8009A610 &= ~arg0 | 0x401;
+    leoIntFlags &= ~arg0 | 0x401;
     __osRestoreInt(temp_v0);
 }

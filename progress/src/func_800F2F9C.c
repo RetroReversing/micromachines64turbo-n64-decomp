@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 
 extern u8 D_80093268;
 extern s32 D_80093270;
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern void *volatile gameState;
 
 void func_800F2F9C(void) {
@@ -31,20 +31,20 @@ void func_800F2F9C(void) {
             temp_v0 = *(u8 *)((s8 *)gameState + 0x70);
             switch ((s32)temp_v0) {
             case 0:
-                D_80093274 = 5;
+                raceObjectCount = 5;
                 return;
             case 1:
-                D_80093274 = 2;
+                raceObjectCount = 2;
                 return;
             default:
-                D_80093274 = 1;
+                raceObjectCount = 1;
                 return;
             }
         case 1:
         case 2:
             var_v0 = *(u8 *)((s8 *)gameState + 0x6E);
             D_80093270 = var_v0;
-            D_80093274 = var_v0;
+            raceObjectCount = var_v0;
             return;
         case 3:
             if (*(u8 *)((s8 *)gameState + 0x70) == 8) {
@@ -57,6 +57,6 @@ void func_800F2F9C(void) {
             return;
         }
     }
-    D_80093274 = var_v0;
+    raceObjectCount = var_v0;
     D_80093270 = var_v0;
 }

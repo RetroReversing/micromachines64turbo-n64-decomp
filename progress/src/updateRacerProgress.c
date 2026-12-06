@@ -36,7 +36,7 @@ M2C_UNK func_800E4120(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 extern s32 D_80093264;
 extern u8 D_80093268;
 extern s32 D_8009326C;
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern u8 D_8009418C;
 extern s32 D_800AD208;
 extern u8 D_800B3020[];
@@ -46,7 +46,7 @@ extern M2C_UNK D_80125280;
 extern M2C_UNK func_8003EF4C;
 extern M2C_UNK func_800D17AC;
 
-void func_8003EF78(void *arg0) {
+void updateRacerProgress(void *arg0) {
     s16 temp_v0;
     s16 temp_v0_2;
     s16 temp_v0_3;
@@ -140,8 +140,8 @@ void func_8003EF78(void *arg0) {
                                 func_8006EE30(arg0);
                                 func_80040628(arg0);
                                 var_s1 = 2;
-                                if (D_80093274 < 2) {
-                                    var_s1 = D_80093274;
+                                if (raceObjectCount < 2) {
+                                    var_s1 = raceObjectCount;
                                 }
                                 temp_v0_3 = func_8003F46C(arg0);
                                 M2C_FIELD(arg0, s16 *, 0x248) = temp_v0_3;

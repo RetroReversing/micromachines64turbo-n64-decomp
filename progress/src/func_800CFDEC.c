@@ -35,7 +35,7 @@ extern s32 D_800AD1A8;
 extern s32 D_800AD1AC;
 extern s32 D_800AD208;
 extern s16 D_800BD39C;
-extern char D_802081A8[];
+extern char raceObjects[];
 extern s32 func_800CF388;
 
 void func_800CFDEC(void) {
@@ -66,7 +66,7 @@ void func_800CFDEC(void) {
                 temp_v0 = func_800CE9D0();
                 M2C_FIELD(temp_v0, s16 *, 0) = 2;
                 M2C_FIELD(temp_v0, s32 **, 4) = &func_800CF388;
-                M2C_FIELD(temp_v0, s32 **, 0x10) = (void *) ((sp20[0] * 0x270) + D_802081A8);
+                M2C_FIELD(temp_v0, s32 **, 0x10) = (void *) ((sp20[0] * 0x270) + raceObjects);
                 M2C_FIELD(temp_v0, s16 *, 0xC) = 0xFA;
                 if (D_80093295 != 0) {
                     M2C_FIELD(temp_v0, s16 *, 0xC) = 0x65;
@@ -82,7 +82,7 @@ void func_800CFDEC(void) {
             }
             if (D_800AD208 > 0) {
                 do {
-                    temp_s1 = (var_s2 * 0x270) + D_802081A8;
+                    temp_s1 = (var_s2 * 0x270) + raceObjects;
                     if (M2C_FIELD(temp_s1, u16 *, 0x12E) == 0) {
                         M2C_FIELD(temp_s1, s16 *, 0x7C) = 0;
                         M2C_FIELD(temp_s1, s16 *, 0x7E) = 0;
@@ -115,7 +115,7 @@ void func_800CFDEC(void) {
                 var_s2 = 0;
                 if (D_800AD208 > 0) {
                     do {
-                        temp_s1 = (var_s2 * 0x270) + D_802081A8;
+                        temp_s1 = (var_s2 * 0x270) + raceObjects;
                         if (M2C_FIELD(temp_s1, u16 *, 0x12E) == 0) {
                             if (var_a1 < 0) {
                                 var_a1 = var_s2 >> 1;

@@ -5,9 +5,9 @@ s32 func_8005FE90();
 s32 func_800D4FB0();
 s32 func_800D5600();
 s32 func_800D610C();
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern s32 D_800BE1F0;
-extern char D_802081A8[];
+extern char raceObjects[];
 int abs(int);
 
 void func_800D5BD0(void *arg0) {
@@ -23,9 +23,9 @@ void func_800D5BD0(void *arg0) {
     func_800D4FB0(arg0, sp18, 1, 1);
     var_s1 = 0;
     var_s2 = 0;
-    if (D_80093274 > 0) {
+    if (raceObjectCount > 0) {
         do {
-            temp_a0 = (var_s2 * 0x270) + D_802081A8;
+            temp_a0 = (var_s2 * 0x270) + raceObjects;
             if (*(u16 *)((s8 *)temp_a0 + 0x12E) == 0) {
                 var_s1 = 0;
                 if (*(u16 *)((s8 *)temp_a0 + 0x160) == 0) {
@@ -53,12 +53,12 @@ void func_800D5BD0(void *arg0) {
                 func_8002FCDC(0x13, 0, 0x80, (arg0 + 0x10));
                 func_8005FE90(*(s32 *)((s8 *)arg0 + 0x10), *(s32 *)((s8 *)arg0 + 0x10), *(s32 *)((s8 *)arg0 + 0x10), 0xC8, 6);
                 func_800D610C((arg0 + 0x10));
-                func_80054824((var_s4 * 0x270) + D_802081A8, 1);
+                func_80054824((var_s4 * 0x270) + raceObjects, 1);
                 func_80040194((arg0 + 0x10));
                 func_800D5600(arg0);
                 D_800BE1F0 -= 1;
             }
             var_s2 += 1;
-        } while ((var_s2 < D_80093274) & !(var_s1 & 0xFF));
+        } while ((var_s2 < raceObjectCount) & !(var_s1 & 0xFF));
     }
 }

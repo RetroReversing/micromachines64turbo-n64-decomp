@@ -32,7 +32,7 @@ extern s16 D_801252F4;
 extern char D_80125300[];
 extern char D_80125314[];
 extern char D_80125328[];
-extern char D_802081A8[];
+extern char raceObjects[];
 static inline short __repair_store_halfword(int x){x=(unsigned int)x<<16;x=(int)x>>16;return x;}
 
 
@@ -94,7 +94,7 @@ void func_800CEB40(void *arg0) {
         var_v1 = 0;
         if (D_80093270 > (0)) {
             do {
-                temp_v0_2 = (((((var_v1 * 4) + var_v1) * 8) - var_v1) * 0x10) + D_802081A8;
+                temp_v0_2 = (((((var_v1 * 4) + var_v1) * 8) - var_v1) * 0x10) + raceObjects;
                 if (temp_v0_s16 & 8) {
                     (*(u8 *)((s8 *)temp_v0_2 + 0x24C)) = 0;
                 } else {

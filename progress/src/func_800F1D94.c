@@ -1,4 +1,4 @@
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern u8 *gameState;
 extern s32 D_80108220;
 extern u16 D_8010816C[];
@@ -54,17 +54,17 @@ L1E3C:
     goto L2024;
 
 L1E58:
-    if (D_80093274 < 5) {
-        s0 = func_800F1D48(arg0, D_80093274, 0x40, 0xA);
+    if (raceObjectCount < 5) {
+        s0 = func_800F1D48(arg0, raceObjectCount, 0x40, 0xA);
         a1 = func_800F1D48(0, 1, 0x58, 0x10) + 0x10;
         goto L2024;
     }
-    a1 = D_80093274 / 2;
+    a1 = raceObjectCount / 2;
     if (arg0 < a1) {
         s0 = func_800F1D48(arg0, a1, 0x40, 0xA);
         arg0 = 0;
     } else {
-        a1 = D_80093274;
+        a1 = raceObjectCount;
         x = a1 / 2;
         arg0 -= x;
         a1 -= x;
@@ -75,12 +75,12 @@ L1E58:
     goto L2024;
 
 L1F0C:
-    if (D_80093274 == 6) goto L1F78;
-    if (D_80093274 < 7) {
-        if (D_80093274 == 4) goto L1F4C;
+    if (raceObjectCount == 6) goto L1F78;
+    if (raceObjectCount < 7) {
+        if (raceObjectCount == 4) goto L1F4C;
         goto L2024;
     }
-    if (D_80093274 == 8) goto L1FE8;
+    if (raceObjectCount == 8) goto L1FE8;
     goto L2024;
 
 L1F4C:

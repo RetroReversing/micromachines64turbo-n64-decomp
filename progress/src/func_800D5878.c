@@ -20,9 +20,9 @@ s32 func_800D4FB0();
 s32 func_800D5600();
 s32 func_800D610C();
 s32 func_800D9C6C();
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern s16 D_800936DA;
-extern char D_802081A8[];
+extern char raceObjects[];
 extern char D_80208260[];
 extern char D_802083E0[];
 
@@ -50,9 +50,9 @@ void func_800D5878(void *arg0) {
     M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x4C), u16 *, 8) = (u16) M2C_FIELD(arg0, u16 *, 0x1A);
     func_800D9C6C(arg0, sp18);
     var_a1 = 0;
-    if (D_80093274 > 0) {
+    if (raceObjectCount > 0) {
         do {
-            temp_a0 = (((((var_a1 * 4) + var_a1) * 8) - var_a1) * 0x10) + D_802081A8;
+            temp_a0 = (((((var_a1 * 4) + var_a1) * 8) - var_a1) * 0x10) + raceObjects;
             if (M2C_FIELD(temp_a0, u16 *, 0x12E) == 0) {
                 var_v0_2 = abs(M2C_FIELD(temp_a0, s32 *, 0) - M2C_FIELD(arg0, s32 *, 0));
                 var_s1 = 0;
@@ -77,7 +77,7 @@ void func_800D5878(void *arg0) {
             }
             var_a1 += 1;
             
-        } while ((var_a1 < D_80093274) & !(var_s1 & 0xFF));
+        } while ((var_a1 < raceObjectCount) & !(var_s1 & 0xFF));
     }
     temp_v0 = M2C_FIELD(arg0, u16 *, 0x52) - 1;
     M2C_FIELD(arg0, u16 *, 0x52) = temp_v0;

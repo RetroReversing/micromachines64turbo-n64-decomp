@@ -34,7 +34,7 @@ s32 func_800FA710_code_800F784C();
 s32 func_800FEEAC_code_800F784C();
 s32 osVirtualToPhysical(s32);
 s32 sprintf(s32 *, s32, s32 *);
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern void *gameState;
 extern s8 D_800AD1B0;
 extern s32 gfxCursor;
@@ -133,7 +133,7 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
     unsigned char *last;
     unsigned int mode;
     temp_s3 = (((*((u8 *) (((char *) base) + 0x298A))) * 0x510) + 0xA8) + base;
-    last = base + ((D_80093274 - 1) * 0x10);
+    last = base + ((raceObjectCount - 1) * 0x10);
     temp_s4 = (((*((u8 *) (((char *) last) + 0x298A))) * 0x510) + 0xA8) + base;
     mode = last[0x2989];
     temp_s2 = D_800B2CD8[mode];
@@ -189,7 +189,7 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
       D_80125FEC = 0;
       if (!(isMenuAnimRunning(*((u8 *) (((char *) D_80108220) + 0x5CF))) & 0xFF))
     {
-      if ((*((u8 *) (((char *) D_80108220) + 0x5D7))) == (D_80093274 - 1))
+      if ((*((u8 *) (((char *) D_80108220) + 0x5D7))) == (raceObjectCount - 1))
       {
         temp_v0 = temp_s2 * 0xC;
         if (((u8) (*((u8 *) (((char *) (temp_s3 + temp_v0)) + 0x39A)))) >= ((u8) (*((u8 *) (((char *) (temp_s4 + temp_v0)) + 0x39A)))))
@@ -202,7 +202,7 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
         }
         else
         {
-          if ((*((u8 *) (((char *) D_80108220) + 0x5D7))) == (D_80093274 - 1))
+          if ((*((u8 *) (((char *) D_80108220) + 0x5D7))) == (raceObjectCount - 1))
           {
             temp_v0_2 = temp_s2 * 0xC;
             var_s0 = *((u8 *) (((char *) (temp_s3 + temp_v0_2)) + 0x39A));
@@ -233,7 +233,7 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
         startMenuAnim(D_80108220 + 0x5D0, 2, 0xF, 7, 0x4B0, 0xBB8, 1);
         func_800FEEAC_code_800F784C();
       }
-      if ((*((u8 *) (((char *) D_80108220) + 0x5D7))) == (D_80093274 - 1))
+      if ((*((u8 *) (((char *) D_80108220) + 0x5D7))) == (raceObjectCount - 1))
       {
         temp_v0_3 = temp_s4 + (temp_s2 * 0xC);
         *((s8 *) (((char *) temp_v0_3) + 0x39A)) = 0;

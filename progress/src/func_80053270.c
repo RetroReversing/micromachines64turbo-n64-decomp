@@ -32,7 +32,7 @@ extern s8 D_80100669;
 extern s32 D_80125280;
 extern s32 D_80125298;
 extern u8 D_801252E6;
-extern s32 D_802081A8;
+extern s32 raceObjects;
 void func_80053270(void)
 {
   u16 sp18[3];
@@ -94,7 +94,7 @@ void func_80053270(void)
       {
         if ((D_800B8584[(var_s2 * 2) + var_s2].f0 != 0) && (D_80093264[0] == 1))
         {
-          var_s4_2 = (u32) ((var_s2 * 0x270) + ((u8 *) (&D_802081A8)));
+          var_s4_2 = (u32) ((var_s2 * 0x270) + ((u8 *) (&raceObjects)));
           *((u16 *) (((char *) ((void *) var_s4_2)) + 0xCE)) = (u16) (*((s16 *) (((char *) temp_s3) + 8)));
           *((s32 *) (((char *) ((void *) var_s4_2)) + 0)) = (s32) ((*((s16 *) (((char *) temp_s3) + 2))) << 8);
           *((s32 *) (((char *) ((void *) var_s4_2)) + 4)) = (s32) ((*((s16 *) (((char *) temp_s3) + 4))) << 8);
@@ -142,7 +142,7 @@ void func_80053270(void)
         }
         if (guard3 == 1)
         {
-          temp_s0_4 = (var_s2 * 0x270) + ((u8 *) (&D_802081A8));
+          temp_s0_4 = (var_s2 * 0x270) + ((u8 *) (&raceObjects));
           ((u16 *) temp_s0_4)[0x1E] = ((u16 *) temp_s3)[1];
           ((u16 *) temp_s0_4)[0x1F] = ((u16 *) temp_s3)[2];
           ((u16 *) temp_s0_4)[0x20] = ((u16 *) temp_s3)[3];
@@ -167,7 +167,7 @@ void func_80053270(void)
           temp_a1 = ((var_s2_3 * 2) + var_s2_3) * 8;
           if (D_800B8584[(var_s2_3 * 2) + var_s2_3].f0 != 0)
           {
-            temp_s0_4 = (var_s2_3 * 0x270) + ((u8 *) (&D_802081A8));
+            temp_s0_4 = (var_s2_3 * 0x270) + ((u8 *) (&raceObjects));
             sp18[0] = (u16) (*((s16 *) (((char *) temp_s3) + 2)));
             sp18[1] = (u16) (*((s16 *) (((char *) temp_s3) + 4)));
             sp18[2] = (u16) (*((s16 *) (((char *) temp_s3) + 6)));
@@ -222,7 +222,7 @@ void func_80053270(void)
         }
         if (temp == 1)
         {
-          temp_s0_4 = (var_s2 * 0x270) + ((u8 *) (&D_802081A8));
+          temp_s0_4 = (var_s2 * 0x270) + ((u8 *) (&raceObjects));
           *((s16 *) (((char *) temp_s0_4) + 0x3C)) = (s16) (((s32) (((*((s16 *) (((char *) temp_s3) + 2))) - (*((s32 *) (((char *) temp_s0_4) + 0xD4)))) << 8)) / ((s16) (*((s16 *) (((char *) temp_s3) + 8)))));
           *((s16 *) (((char *) temp_s0_4) + 0x3E)) = (s16) (((s32) (((*((s16 *) (((char *) temp_s3) + 4))) - (*((s32 *) (((char *) temp_s0_4) + 0xD8)))) << 8)) / ((s16) (*((s16 *) (((char *) temp_s3) + 8)))));
           temp_a0 = *((s16 *) (((char *) temp_s3) + 8));

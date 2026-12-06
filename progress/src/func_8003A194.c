@@ -1,8 +1,8 @@
 extern u8 D_80093268;
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern void *gameState;
 extern char D_800B2CD8[];
-extern char D_802081A8[];
+extern char raceObjects[];
 typedef struct {
     u8 pad_0[0x11C];
     u16 field_11C;
@@ -23,8 +23,8 @@ void func_8003A194(void) {
     char *base96;
     s32 flag;
     var_a0 = 0;
-    if (D_80093274 > 0) {
-        recbase = D_802081A8;
+    if (raceObjectCount > 0) {
+        recbase = raceObjects;
         flag = D_80093268;
         base96 = gameState;
         tab = D_800B2CD8;
@@ -47,6 +47,6 @@ void func_8003A194(void) {
             }
             ((Rec *)temp_a1)->field_136 = (s16)var_v0_3;
             var_a0 += 1;
-        } while (var_a0 < D_80093274);
+        } while (var_a0 < raceObjectCount);
     }
 }

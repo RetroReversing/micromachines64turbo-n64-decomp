@@ -1,7 +1,7 @@
 /* adapted from similar verified C in func_8006FA40 in MICROMACHINES64TURBO (matched), with its names changed by decompdecomp */
 s32 func_80049630();
 s32 func_80070F20();
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern char D_801E5280[];
 extern char D_8020827C[];
 extern char D_80208280[];
@@ -22,7 +22,7 @@ void func_800710C8(void *arg0)
   void *temp_s4;
   temp_s2 = *((s16 *) (((char *) arg0) + 0x216));
   var_s0 = 0;
-  if (var_s0 < D_80093274)
+  if (var_s0 < raceObjectCount)
   {
     base = D_801E5280;
     temp_s5 = temp_s2 * 4;
@@ -51,7 +51,7 @@ void func_800710C8(void *arg0)
       }
       var_s0 += 1;
     }
-    while (var_s0 < D_80093274);
+    while (var_s0 < raceObjectCount);
   }
 }
 

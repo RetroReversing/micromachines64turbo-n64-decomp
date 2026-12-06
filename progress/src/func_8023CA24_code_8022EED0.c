@@ -22,7 +22,7 @@ void func_80044A90();
 s32 func_80044D48();
 s32 func_80043E70();
 
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern u8 *gameState;
 extern s16 D_80096B10;
 extern s32 D_800B2D78;
@@ -43,7 +43,7 @@ void func_8023CA24_code_8022EED0(s32 arg0)
     sp18 = D_8022E88C;
     sp20 = D_8022E894;
     func_80044A90();
-    D_80093274 = 1;
+    raceObjectCount = 1;
     arg0 = (s16)arg0;
     func_80041E88(arg0, 3);
     {

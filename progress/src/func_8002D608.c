@@ -63,7 +63,7 @@ M2C_UNK func_8012C910();                            /* extern */
 M2C_UNK func_8012CA88();                            /* extern */
 M2C_UNK func_8012D944();                            /* extern */
 extern u8 D_80093268;
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern s32 D_80093278;
 extern s8 D_80093285;
 extern s8 D_80093286;
@@ -148,7 +148,7 @@ void func_8002D608(void) {
     func_8002F6E0();
     func_8004EA90();
     if (D_80093268 != 0) {
-        D_80093274 = 2;
+        raceObjectCount = 2;
     }
     func_8003A25C();
     func_80043E70();

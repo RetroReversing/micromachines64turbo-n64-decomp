@@ -3,8 +3,8 @@ s32 func_80049530();
 s32 func_80049630();
 s32 func_80054824();
 s32 func_800689B0();
-extern s32 D_80093274;
-extern char D_802081A8[];
+extern s32 raceObjectCount;
+extern char raceObjects[];
 extern char D_802081E4[];
 extern char D_802081E6[];
 extern char D_8020827C[];
@@ -32,7 +32,7 @@ void func_8003FF48(void *arg0, s32 arg1)
   s32 var_v0_2;
   s32 var_v1;
   var_s1 = 0;
-  if (var_s1 < D_80093274)
+  if (var_s1 < raceObjectCount)
   {
     do
     {
@@ -52,7 +52,7 @@ void func_8003FF48(void *arg0, s32 arg1)
         }
         if (temp_a0_1 >= 0x3E8)
         {
-          func_80054824((var_s1 * 0x270) + D_802081A8, 1);
+          func_80054824((var_s1 * 0x270) + raceObjects, 1);
           var_s1 += 1;
         }
         else
@@ -88,6 +88,6 @@ void func_8003FF48(void *arg0, s32 arg1)
 
       }
     }
-    while (var_s1 < D_80093274);
+    while (var_s1 < raceObjectCount);
   }
 }

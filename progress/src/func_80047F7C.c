@@ -1,4 +1,4 @@
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern s32 D_800B3018;
 extern s32 D_800B31B0;
 extern void *objectListHead;
@@ -34,7 +34,7 @@ void func_80047F7C(void) {
     node = objectListHead;
     if (node != NULL) {
         info = &D_800B3010;
-        count = D_80093274;
+        count = raceObjectCount;
         src = &D_800B3018;
         do {
             if (node->enabled != 0) {

@@ -4,7 +4,7 @@ extern s32 D_800AD208;
 extern s8 D_80108740;
 extern u8 D_80108754;
 extern char D_80202898[];
-extern char D_802081A8[];
+extern char raceObjects[];
 extern char D_802082D6[];
 
 void func_800CEF58(void *arg0, s16 arg1)
@@ -33,7 +33,7 @@ void func_800CEF58(void *arg0, s16 arg1)
       temp_v1 = ((((var_a0 + (var_a0 * 3)) + var_a0) * 8) - var_a0) * 0x10;
       if (*(D_802082D6 + temp_v1) == 0)
       {
-        temp_v0 = temp_v1 + D_802081A8;
+        temp_v0 = temp_v1 + raceObjects;
         temp_a1 = *(const s16 *) ((s8 *) temp_v0 + 0x146);
         if (*(const s32 *) ((s8 *) temp_v0 + 0x138) == *(s32 **) ((s8 *) arg0 + 0xC))
           var_a3 = 1;

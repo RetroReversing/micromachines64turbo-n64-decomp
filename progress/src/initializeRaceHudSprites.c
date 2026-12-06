@@ -2,7 +2,7 @@ s32 startMenuAnim();
 s32 func_800E6C9C(s32, s32);
 s32 func_800EB974();
 s32 func_800FEEAC_code_800F784C();
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern u8 *gameState;
 extern u8 *D_80108220;
 
@@ -47,7 +47,7 @@ extern u8 *D_80108220;
     func_800FEEAC_code_800F784C();
     playerIndex = 0;
     zeroPlayers = 0;
-    if (D_80093274 > zeroPlayers)
+    if (raceObjectCount > zeroPlayers)
     {
         do
         {
@@ -56,7 +56,7 @@ extern u8 *D_80108220;
             else
                 startMenuAnim(D_80108220 + (playerIndex << 7) + 0x38A, 3, 0xF, playerIndex * 3, 0, -0x140, 1);
             playerIndex++;
-        } while (playerIndex < D_80093274);
+        } while (playerIndex < raceObjectCount);
     }
     if (gameState[0x70] != 9 || (D_80108220[0x31E] + 1) == ((u8)(D_80108220[0x891]) >> 1))
     {

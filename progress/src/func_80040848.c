@@ -14,7 +14,7 @@ extern s8 D_800BD39E;
 extern u8 D_800BD3A0[];
 extern s16 D_800BD3A2;
 extern s8 D_80100669;
-extern u8 D_802081A8[];
+extern u8 raceObjects[];
 extern u8 D_802082D6[];
 extern u8 D_802082D7[];
 extern u8 D_802082D8;
@@ -73,7 +73,7 @@ void func_80040848(void *arg0)
             {
               D_800AD1A8 = var_s0;
               {
-                u8 *bp = D_802081A8;
+                u8 *bp = raceObjects;
                 temp_s1 = inline_fn(bp, var_s0 * 0x270);
               }
               *((s8 *) inline_fn((s8 *) temp_s1, 0x98)) = 1;
@@ -81,7 +81,7 @@ void func_80040848(void *arg0)
               *((s8 *) inline_fn((s8 *) temp_s1, 0x12C)) = 0;
               goto block_20;
             } } while (0);
-            temp_s1 = (u8 *) (D_802081A8 + var_s0 * 0x270);
+            temp_s1 = (u8 *) (raceObjects + var_s0 * 0x270);
             if ((*((u16 *) inline_fn((s8 *) temp_s1, 0x12E))) == 0)
             {
               func_800D0374(var_s0);

@@ -6,12 +6,12 @@ void transformPointByMatrix(void *, void *);
 s32 func_8004AEA4(u16 *, u16 *);
 extern char viewCamera[];
 extern s32 D_80132834;
-extern char D_802081A8[];
+extern char raceObjects[];
 #define F(e,t,o) (*(t)((s8 *)(e) + (o)))
 typedef struct { char s10[0x14]; char s24[0xC]; u16 s30[3]; u16 gap; u16 s38[3]; u16 gap2; u16 s40; u16 s42; } S;
 void func_800386C8(s32 arg0, void *arg1) {
     S s; s32 c1=0x32, c2=0x32, a, b, v; void *t; s32 pad;
-    t = (arg0 * 0x270) + D_802081A8;
+    t = (arg0 * 0x270) + raceObjects;
     s.s30[0]=F(arg1,u16*,0x16); s.s30[1]=F(arg1,u16*,0x1A); s.s30[2]=F(arg1,u16*,0x1E);
     setTransformOrigin(viewCamera); loadTransformMatrix(arg1); transformPointByMatrix(s.s30,s.s24); setTransformOrigin(s.s10);
     s.s38[0]=F(t,u16*,0xD6); s.s38[1]=F(t,u16*,0xDA);

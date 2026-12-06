@@ -46,7 +46,7 @@ extern f32 D_800B28A8;
 extern s16 D_80100670;
 extern u16 D_80100672;
 extern s32 D_80125000;
-extern s32 D_802081A8;
+extern s32 raceObjects;
 
 int abs(int);
 typedef struct { f32 x, y, z; } F32x3;
@@ -158,7 +158,7 @@ loop_16:
     var_s2 = 0;
     var_s4 = 0;
     for (var_s1 = 0; (var_s1 < D_800AD208) & (var_s4 == 0); ++var_s1) {
-        temp_s0 = (u8 *)&D_802081A8 + var_s1 * 0x270;
+        temp_s0 = (u8 *)&raceObjects + var_s1 * 0x270;
         if (((u8 *)temp_s0)[0x12E] == 0) {
             temp_a1 = *(s32 *)((u8 *)temp_s0 + 0xDC);
             if (temp_a1 < var_s3) var_s3 = temp_a1;
@@ -168,7 +168,7 @@ loop_16:
         var_s1 = 0;
         var_v0_2 = 0 * 4;
         do {
-            temp_s0 = ((((var_v0_2 + var_s1) * 8) - var_s1) * 0x10) + (u8 *)&D_802081A8;
+            temp_s0 = ((((var_v0_2 + var_s1) * 8) - var_s1) * 0x10) + (u8 *)&raceObjects;
             if ((*(u8 *)((s8 *)temp_s0 + 0x12E)) == 0) {
                 sp38[0] = (*(u16 *)((s8 *)temp_s0 + 0xD6));
                 sp38[1] = (*(u16 *)((s8 *)temp_s0 + 0xDA));

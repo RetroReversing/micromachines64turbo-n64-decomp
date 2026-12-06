@@ -27,7 +27,7 @@ s32 func_802273C8_code_80222D60();
 extern s32 D_80093264;
 extern u8 D_80093268;
 extern s32 D_80093270;
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern s32 D_80093278;
 extern u8 D_8009328D;
 extern s32 D_800939B4;
@@ -42,7 +42,7 @@ extern void *D_80108220;
 extern u8 D_80108224;
 inline static int inline_fn(int arg0)
 {
-  return D_80093274 > arg0;
+  return raceObjectCount > arg0;
 }
 
 void func_800F30A8(void)
@@ -189,7 +189,7 @@ char *__repair_phase___base_D_80108178;
                 }
                 { char *__repair_store_address = (char *)gameState; __repair_store_address += (var_s1 * 0x10); *(u8 *)(__repair_store_address + 0x298A) = temp_s0; }
                 var_s1 += 1;
-                if (var_s1 < D_80093274)
+                if (var_s1 < raceObjectCount)
                 {
                   continue;
                 }
@@ -224,7 +224,7 @@ char *__repair_phase___base_D_80108178;
           case 3:
             if ((*((u8 *) (((char *) gameState) + 0x70))) == 9)
           {
-            D_80093274 = 2;
+            raceObjectCount = 2;
             D_80093270 = 2;
           }
             break;
@@ -240,7 +240,7 @@ char *__repair_phase___base_D_80108178;
             {
               startMenuAnim(D_80108220 + 0x88C, 0, 1, 0, 0x140, 0x140, 1);
               startMenuAnim(D_80108220 + 0x88D, 0, 1, 0, 0x140, 0x140, 1);
-              if (((u8)(((u8)(*(volatile u8 *)(((char *) gameState) + 0x70)) - 1))) < 2U || (((*((u8 *) (((char *) gameState) + 0x70))) == 6) && (D_80093274 < 5)))
+              if (((u8)(((u8)(*(volatile u8 *)(((char *) gameState) + 0x70)) - 1))) < 2U || (((*((u8 *) (((char *) gameState) + 0x70))) == 6) && (raceObjectCount < 5)))
               {
                 func_800E6C9C(5, 3);
               }
@@ -269,7 +269,7 @@ char *__repair_phase___base_D_80108178;
     temp_s0_3 = func_80058C94();
     func_800E6C9C(6, 3);
     D_80093270 = 0;
-    D_80093274 = 4;
+    raceObjectCount = 4;
     D_80093264 = 0;
     D_80093268 = 0;
     *((s8 *) (((char *) gameState) + 0x6F)) = 1;

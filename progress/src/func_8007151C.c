@@ -1,4 +1,4 @@
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern s32 D_801E5280[][8];
 extern s32 D_8020827C[];
 extern s32 D_80208280[];
@@ -18,7 +18,7 @@ void func_8007151C(void *arg0) {
     if (timer != 0) {
         *(s16 *)((u8 *)arg0 + 0x25A) = timer - 1;
     }
-    for (i = 0; i < D_80093274; i++) {
+    for (i = 0; i < raceObjectCount; i++) {
         if (i != s2) {
             s32 v;
             if (i < s2) {

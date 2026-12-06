@@ -12,7 +12,7 @@ s32 func_800CEE1C(void *, s32);
 extern s32 D_80093264;
 extern u8 D_80093268;
 extern s32 D_80093270;
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern u8 D_80093284;
 extern s32 D_80094010;
 extern s32 D_80094024;
@@ -42,7 +42,7 @@ extern s32 D_800B2CD8;
 extern s32 D_800B2CE8;
 extern s32 D_800B3010;
 extern s8 D_800B8656;
-extern s32 D_802081A8;
+extern s32 raceObjects;
 struct __rows_D_80096A0C_10
 {
   char pad[0x2980];
@@ -80,11 +80,11 @@ void func_8003A25C(void)
   D_80094028 = 0;
   D_8009402C = 2;
   var_s2 = 0;
-  if (var_s2 < D_80093274)
+  if (var_s2 < raceObjectCount)
   {
     do
     {
-      var_s1 = (s32) (((u8 *) (&D_802081A8)) + (var_s2 * 0x270));
+      var_s1 = (s32) (((u8 *) (&raceObjects)) + (var_s2 * 0x270));
       var_a0 = (s8 *) var_s1;
       var_v1 = 0;
       loop_3:
@@ -145,7 +145,7 @@ void func_8003A25C(void)
         s32 var_a2_a1;
         var_a2_a1 = D_8009416C;
         temp_v0_2 = D_8009417C;
-        var_a0_2 = (var_s2 * 0x270) + ((u8 *) (&D_802081A8));
+        var_a0_2 = (var_s2 * 0x270) + ((u8 *) (&raceObjects));
         func_8003EE04(var_a0_2, &D_800B3010, var_a2_a1, temp_v0_2);
       }
       else
@@ -170,7 +170,7 @@ void func_8003A25C(void)
           var_v0_3 = *((u8 *) (((s8 *) (&D_800941DC)) + (var_s2 & 7)));
           var_a2_a2 = (&D_8009416C)[var_v0_3];
         }
-        __repair_phase_var_a0_2 = var_a0_3 + ((u8 *) (&D_802081A8));
+        __repair_phase_var_a0_2 = var_a0_3 + ((u8 *) (&raceObjects));
         temp_v0_2 = (&D_8009417C)[var_v0_3];
         func_8003EE04(__repair_phase_var_a0_2, &D_800B3010, var_a2_a2, temp_v0_2);
       }
@@ -187,7 +187,7 @@ void func_8003A25C(void)
         var_s0 = ((struct __rows_D_80096A0C_10 *) gameState)->e[var_s2].mb;
       }
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0x136)) = (s16) var_s0;
-      if (D_80093274 < 2)
+      if (raceObjectCount < 2)
       {
         *((s16 *) (((char *) ((s8 *) var_s1)) + 0x92)) = func_80044D48(*((u16 *) ((temp_s3 * 2) + ((u8 *) (&D_8009415C)))), &D_800941D4, &D_800941D4, var_s0 & 0xFFFF, 0, 1);
       }
@@ -284,7 +284,7 @@ void func_8003A25C(void)
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0x244)) = 0x7FFFFFFF;
       var_v0 = var_s2 * 4;
     }
-    while (var_s2 < D_80093274);
+    while (var_s2 < raceObjectCount);
   }
   func_80071B70();
   D_800B8656 = 0;

@@ -21,7 +21,7 @@ s32 func_800FEEAC_code_800F784C();              /* extern */
 s32 func_800FEED8_code_800F784C(void);        /* extern */
 s32 func_802248D4_code_80222D60(void *, void *, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 extern s32 D_80093270;
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern void *gameState;
 extern void *D_80108220;
 
@@ -181,7 +181,7 @@ do {
         (*(s32 **)((s8 *)D_80108220 + 0x488)) = temp_v1_3;
         (*(s32 **)((s8 *)D_80108220 + 0x48C)) = temp_v1_3;
     }
-    D_80093274 = 2;
+    raceObjectCount = 2;
     D_80093270 = 2;
     if (*(u8 *)((s8 *)gameState + 0x6E) < 5U) {
         if ((*(s32 *)((s8 *)gameState + 0x297C) & 0xFFFF00) == 0x10000) goto block_61;

@@ -21,7 +21,7 @@ extern s32 D_80094458;
 extern s32 D_800AD1A8;
 extern char D_80125280[];
 extern s8 D_801252E9;
-extern char D_802081A8[];
+extern char raceObjects[];
 extern s32 func_800D1014;
 
 void func_800D1240(s16 arg0) {
@@ -37,7 +37,7 @@ void func_800D1240(s16 arg0) {
     func_800E4120(D_80125280, 0x190, 0x190, 0x200, 0x46);
     D_801252E9 = 1;
     D_80094458 = -0x100;
-    temp_s0 = (D_800AD1A8 * 0x270) + D_802081A8;
+    temp_s0 = (D_800AD1A8 * 0x270) + raceObjects;
     M2C_FIELD(temp_s0, s32 *, 0x28) = 0;
     func_8006EFB0(temp_s0);
     func_80038B58(temp_s0);

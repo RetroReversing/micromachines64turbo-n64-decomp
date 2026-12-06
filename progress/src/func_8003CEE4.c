@@ -5,11 +5,11 @@ s32 func_80047AF4();
 extern s32 D_80093264;
 extern u8 D_80093268;
 extern s32 D_80093270;
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern s32 D_800AD208;
 extern s8 D_800B2829;
 extern s32 D_800B282C;
-extern char D_802081A8[];
+extern char raceObjects[];
 extern char D_8020822C[];
 extern char D_802082C8[];
 extern char D_802082D4[];
@@ -26,7 +26,7 @@ void func_8003CEE4(void) {
     s32 temp;
 
     var_s0 = 0;
-    while (var_s0 < D_80093274)
+    while (var_s0 < raceObjectCount)
     {
             temp_a0 = ((((var_s0 * 4) + var_s0) * 8) - var_s0) * 0x10; __repair_temp_a0_q = temp_a0;
             { { {
@@ -35,13 +35,13 @@ void func_8003CEE4(void) {
 { __repair_temp_a0_arm = __repair_temp_a0_q; }
                 if (*(s16 *)(D_802082C8 + __repair_temp_a0_arm) != 0) {
                     if (D_80093268 == 0) {
-                    func_80047AF4(__repair_temp_a0_q + D_802081A8);
+                    func_80047AF4(__repair_temp_a0_q + raceObjects);
                     var_s0 += 1;
                 } else {
                     goto block_12;
                 }
                 } else {
-                    func_8003D068((var_s0 * 0x270) + D_802081A8);
+                    func_8003D068((var_s0 * 0x270) + raceObjects);
                     var_s0 += 1;
                 }
             } else {

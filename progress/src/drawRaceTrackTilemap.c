@@ -16,7 +16,7 @@ s32 osVirtualToPhysical(s32);
 void func_800DC0D8(s32, u8 *, s16, s32, s32, u8 *);
 extern M2C_UNK D_2071780;
 extern M2C_UNK D_2072380;
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern void *gfxCursor;
 extern void *renderState;
 extern u8 D_80100478;
@@ -112,7 +112,7 @@ extern u8 D_802083F1[];
     M2C_FIELD(temp_v0_2, s32 *, 0) = 0xE7000000;
     M2C_FIELD(temp_v0_2, s32 *, 4) = 0;
     playerIndex = 0;
-    if (D_80093274 > 0) {
+    if (raceObjectCount > 0) {
         do {
             playerDataOffset = (playerIndex & 0xFF) * 0x270;
             if (D_80208298[playerDataOffset] == 1) {
@@ -174,7 +174,7 @@ extern u8 D_802083F1[];
                 }
             }
             playerIndex += 1;
-        } while ((playerIndex & 0xFF) < D_80093274);
+        } while ((playerIndex & 0xFF) < raceObjectCount);
     }
     temp_v1_18 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
     M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = temp_v1_18 + 8;

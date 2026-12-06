@@ -33,7 +33,7 @@ M2C_UNK func_80060BE8(void *, s16, M2C_UNK);        /* extern */
 M2C_UNK func_8006D3E4(void *);                      /* extern */
 s32 func_8012DDF0(void *, s32);                     /* extern */
 extern u8 D_80093268;
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern u8 D_80093290;
 extern u8 D_8009418C;
 extern s32 D_80094194;
@@ -165,10 +165,10 @@ block_34:
                 if ((M2C_FIELD(arg0, u8 *, 0x9B) != 0) && (M2C_FIELD(arg0, u8 *, 0x99) != 0) && ((D_80093268 == 0) || (M2C_FIELD(arg0, s16 *, 0x216) <= 0)) && ((temp_v1_2 = (u16) M2C_FIELD(arg0, s16 *, 0x11C), temp_s1_2 = arg0 + 0xD4, (((u32) (temp_v1_2 - 5) < 2U) != 0)) || ((((s16) temp_v1_2 == 0x11) | ((s16) temp_v1_2 == 10)) != 0))) {
                     func_8002FCDC(0x37, 0, 0x80, temp_s1_2);
                     var_a1 = 0x1F4;
-                    if (D_80093274 >= 3) {
+                    if (raceObjectCount >= 3) {
                         func_80060BE8(temp_s1_2, var_a1, 0);
                     } else {
-                        var_a1 = 0x1F4 - (D_80093274 * 0x32);
+                        var_a1 = 0x1F4 - (raceObjectCount * 0x32);
                         func_80060BE8((arg0 + 0xD4), var_a1, 0);
                     }
                 }

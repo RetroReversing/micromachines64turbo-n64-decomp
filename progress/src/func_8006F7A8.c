@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_800689B0();
-extern s32 D_80093274;
-extern char D_802081A8[];
+extern s32 raceObjectCount;
+extern char raceObjects[];
 extern char D_8020827C[];
 extern char D_80208280[];
 extern char D_80208284[];
@@ -32,10 +32,10 @@ void func_8006F7A8(void *arg0) {
     temp_s3 = M2C_FIELD(arg0, s16 *, 0x26A);
     do { temp_s2 = M2C_FIELD(arg0, s16 *, 0x26C); } while (0);
     do { var_s0 = 0; } while (0);
-    if (var_s0 < D_80093274) {
+    if (var_s0 < raceObjectCount) {
         do {
             temp_v1 = ((((var_s0 * 4) + var_s0) * 8) - var_s0) * 0x10;
-            if ((temp_v1 + D_802081A8) != arg0) {
+            if ((temp_v1 + raceObjects) != arg0) {
                 var_v0_2 = temp_s2 - *(s32 *)(D_80208284 + temp_v1);
                 if (var_v0_2 < 0) {
                     var_v0_2 = -var_v0_2;
@@ -46,6 +46,6 @@ void func_8006F7A8(void *arg0) {
             }
             do { var_s0 += 1; } while (0);
             
-        } while (var_s0 < D_80093274);
+        } while (var_s0 < raceObjectCount);
     }
 }

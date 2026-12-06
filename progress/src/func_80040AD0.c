@@ -1,8 +1,8 @@
 s32 func_80044280();
 s32 func_800442FC();
 extern u8 D_80093268;
-extern s32 D_80093274;
-extern char D_802081A8[];
+extern s32 raceObjectCount;
+extern char raceObjects[];
 extern s16 D_800B2868[][4];
 inline static s16 *inline_fn(s32 arg0)
 {
@@ -23,14 +23,14 @@ void func_80040AD0(void)
   var_s1 = 1;
   if (D_80093268 == 0)
   {
-    var_s1 = D_80093274;
+    var_s1 = raceObjectCount;
   }
   var_s0 = 0;
   if ((var_s0 + 1) <= var_s1)
   {
     do
     {
-      temp_a0 = (((((var_s0 * 4) + var_s0) * 8) - var_s0) * 0x10) + D_802081A8;
+      temp_a0 = (((((var_s0 * 4) + var_s0) * 8) - var_s0) * 0x10) + raceObjects;
       var_a3 = *((const s16 *) (((s8 *) temp_a0) + 0xBC));
       temp_v0 = (*((const u16 *) (((s8 *) temp_a0) + 0x11C))) - 4;
       switch (temp_v0)

@@ -1,5 +1,5 @@
 s32 osVirtualToPhysical(void *);
-extern char D_30748D0[];
+extern char hudPanelTexture[];
 extern void *gfxCursor;
 extern void *renderState;
 extern char D_80246824[];
@@ -16,7 +16,7 @@ inline static int inline_fn(u16 arg0, s32 arg1)
   return arg0 + arg1;
 }
 
-void func_80232FB0_code_8022EED0(void)
+void emitHudPanelDisplayList(void)
 {
   s32 unset_t3;
   s32 unset_t2;
@@ -90,7 +90,7 @@ void func_80232FB0_code_8022EED0(void)
   *((s32 *) (((char *) temp_v1_9) + 4)) = 0;
   temp_v1_10 = (*((M2CCommandPair **) (&gfxCursor)))++;
   *((s32 *) (((char *) temp_v1_10) + 0)) = 0xFD900000;
-  *((s32 **) (((char *) temp_v1_10) + 4)) = D_30748D0;
+  *((s32 **) (((char *) temp_v1_10) + 4)) = hudPanelTexture;
   temp_v1_11 = (*((M2CCommandPair **) (&gfxCursor)))++;
   *((s32 *) (((char *) temp_v1_11) + 0)) = 0xF5900000;
   *((s32 *) (((char *) temp_v1_11) + 4)) = 0x07080200;

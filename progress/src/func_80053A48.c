@@ -12,7 +12,7 @@ extern char D_800B858A[];
 extern char D_800B858C[];
 extern char D_800B8594[];
 extern char data_802081A8[];
-extern char D_802081A8[];
+extern char raceObjects[];
 inline static s8 *inline_fn(s16 *arg0)
 {
   return (s8 *) arg0;
@@ -64,7 +64,7 @@ s32 __repair_phase___index_D_800B8594;
     switch (temp_v1)
     {
       case 2:
-        { u8 *bp = D_802081A8; temp_s0 = bp + key * 0x270; }
+        { u8 *bp = raceObjects; temp_s0 = bp + key * 0x270; }
         *((s32 *) (inline_fn(temp_s0) + 0)) = (s32) ((*((s16 *) (inline_fn(temp_s1) + 2))) << 8);
         *((s32 *) (inline_fn(temp_s0) + 4)) = (s32) ((*((s16 *) (inline_fn(temp_s1) + 4))) << 8);
         *((s32 *) (inline_fn(temp_s0) + 8)) = (s32) ((*((s16 *) (inline_fn(temp_s1) + 6))) << 8);
@@ -109,7 +109,7 @@ s32 __repair_phase___index_D_800B8594;
         break;
 
       case 6:
-        temp_s0 = (key * 0x270) + D_802081A8;
+        temp_s0 = (key * 0x270) + raceObjects;
         temp2 = key * 0x18;
         *((s16 *) (D_800B8588 + temp2)) = (s16) (((temp_s1[1] - *(s32 *)(inline_fn(temp_s0) + 0xD4)) << 8) / temp_s1[4]);
         *((s16 *) (D_800B858A + temp2)) = (s16) (((temp_s1[2] - *(s32 *)(inline_fn(temp_s0) + 0xD8)) << 8) / temp_s1[4]);

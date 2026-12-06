@@ -59,7 +59,7 @@ s32 func_802257E4_code_80222D60();
 s32 func_8022596C_code_80222D60();
 extern u8 D_80093268;
 extern s32 D_80093270;
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern u8 D_8009328D;
 extern u8 D_8009328E;
 extern void *gameState;
@@ -155,7 +155,7 @@ s32 func_800F3998(void) {
         if (M2C_FIELD(D_80108220, u16 *, 0x898) != 0) {
             temp_a0 = (M2C_FIELD(D_80108220, u16 *, 0x720) + 1) % 15;
             M2C_FIELD(D_80108220, u16 *, 0x720) = temp_a0;
-            if ((M2C_FIELD(gameState, u8 *, 0x71) != 1) || (var_v0 = 1, ((D_80093274 < 5) != 0))) {
+            if ((M2C_FIELD(gameState, u8 *, 0x71) != 1) || (var_v0 = 1, ((raceObjectCount < 5) != 0))) {
                 var_v0 = func_800E6A94();
             }
             D_801080D7 = var_v0;
@@ -165,7 +165,7 @@ s32 func_800F3998(void) {
             }
             if ((u32) (M2C_FIELD(D_80108220, u16 *, 0x898) - 2) >= 2U) {
                 var_s0 = 0;
-                if (D_80093274 > 0) {
+                if (raceObjectCount > 0) {
                     do {
                         var_a0 = var_s0 << 7;
                         temp_s2 = var_a0 + 0x320 + D_80108220;
@@ -182,7 +182,7 @@ s32 func_800F3998(void) {
                             if (var_s0 < (s32) M2C_FIELD(gameState, u8 *, 0x6E)) {
                                 temp_v1 = func_800685BC(var_s0);
                                 if ((M2C_FIELD(gameState, u8 *, 0x71) == 0) && (temp_v1 & 0x1000) && (M2C_FIELD(temp_s2, u8 *, 0x1C) == 0)) {
-                                    for (var_a0_2 = 1; var_a0_2 < D_80093274; var_a0_2++) {
+                                    for (var_a0_2 = 1; var_a0_2 < raceObjectCount; var_a0_2++) {
                                         M2C_FIELD((D_80108220 + (var_a0_2 << 7)), s8 *, 0x39F) = 1;
                                     }
                                 }
@@ -231,7 +231,7 @@ block_45:
                         var_s6 &= (u8)func_800F0810(temp_s2, var_s0);
                         var_s0 += 1;
                         var_a0 = var_s0 << 7;
-                    } while (var_s0 < D_80093274);
+                    } while (var_s0 < raceObjectCount);
                 }
                 func_80040AD0();
             }
@@ -312,9 +312,9 @@ switch_1_12:
                         break;
                     default:                        /* switch 3 */
                         M2C_FIELD(D_80108220, u16 *, 0x898) = 1U;
-                        temp_a3 = D_80093274;
+                        temp_a3 = raceObjectCount;
                         var_s0_2 = 0;
-                        if (D_80093274 > 0) {
+                        if (raceObjectCount > 0) {
                             do {
                                 temp_a0_2 = var_s0_2 << 7;
                                 if (M2C_FIELD(gameState, u8 *, 0x71) == 2) {
@@ -323,13 +323,13 @@ switch_1_12:
                                     var_a3 = temp_a3 - (var_s0_2 & 0xFE);
                                 } else {
                                     var_a0_4 = temp_a0_2 + D_80108220;
-                                    temp_a3 = D_80093274;
+                                    temp_a3 = raceObjectCount;
                                     temp_a3 -= 1;
                                     var_a3 = temp_a3 - var_s0_2;
                                 }
                                 startMenuAnim(var_a0_4 + 0x38A, 2, 0xF, var_a3 * 3, -0x140, 0, 1);
                                 var_s0_2 += 1;
-                                temp_a3 = D_80093274;
+                                temp_a3 = raceObjectCount;
                             } while (var_s0_2 < temp_a3);
                         }
                         break;
@@ -386,15 +386,15 @@ switch_1_15:
                 if (!(isMenuAnimRunning(M2C_FIELD(D_80108220, u8 *, 0x310)) & 0xFF)) {
                     M2C_FIELD(D_80108220, u16 *, 0x898) = 1U;
                     startMenuAnim(D_80108220 + 0x31C, 2, 0xF, 0, 0x140, 0, 1);
-                    temp_a3_2 = D_80093274;
+                    temp_a3_2 = raceObjectCount;
                     var_s0_4 = 0;
-                    if (D_80093274 > 0) {
+                    if (raceObjectCount > 0) {
                         var_a0_5 = 0 << 7;
                         do {
                             startMenuAnim(var_a0_5 + D_80108220 + 0x38A, 2, 0xF, ((temp_a3_2 - 1) - var_s0_4) * 3, -0x140, 0, 1);
                             var_s0_4 += 1;
                             var_a0_5 = var_s0_4 << 7;
-                        } while (var_s0_4 < (temp_a3_2 = D_80093274));
+                        } while (var_s0_4 < (temp_a3_2 = raceObjectCount));
                     }
                 }
                 goto block_145;
@@ -435,14 +435,14 @@ switch_1_17:
                     startMenuAnim(D_80108220 + 0x88C, 2, 0xF, 0, 0x140, 0, 1);
                     var_s0_5 = 0;
                     func_800FEE80_code_800F784C();
-                    temp_a3_3 = D_80093274;
-                    if (D_80093274 > 0) {
+                    temp_a3_3 = raceObjectCount;
+                    if (raceObjectCount > 0) {
                         var_a0_6 = 0 << 7;
                         do {
                             startMenuAnim(var_a0_6 + D_80108220 + 0x38A, 2, 0xF, ((temp_a3_3 - 1) - var_s0_5) * 3, -0x140, 0, 1);
                             var_s0_5 += 1;
                             var_a0_6 = var_s0_5 << 7;
-                        } while (var_s0_5 < (temp_a3_3 = D_80093274));
+                        } while (var_s0_5 < (temp_a3_3 = raceObjectCount));
                     }
                     initializeRaceHudPlayers();
                     func_80041D78();
@@ -512,17 +512,17 @@ switch_1_20:
                         M2C_FIELD(D_80108220, s16 *, 0x896) = 0x3C;
                     } else {
                         M2C_FIELD(D_80108220, u16 *, 0x898) = 9U;
-                        if (D_80093274 >= 2) {
+                        if (raceObjectCount >= 2) {
                             var_s1 = 0;
-                            if (D_80093274 != 0) {
+                            if (raceObjectCount != 0) {
                                 do {
                                     M2C_FIELD(D_80108220, u8 *, 0x892) = var_s1;
                                     var_s1 += 1;
                                     temp_s0 = func_800589B0(M2C_FIELD(D_80108220, u8 *, 0x892)) & 0xFF;
                                     func_802257E4_code_80222D60(temp_s0, (func_800296B0(2) + 1) & 0xFF, 0, 0);
-                                } while (var_s1 != D_80093274);
+                                } while (var_s1 != raceObjectCount);
                             }
-                            M2C_FIELD(D_80108220, u8 *, 0x892) = func_800296B0(D_80093274 - 1);
+                            M2C_FIELD(D_80108220, u8 *, 0x892) = func_800296B0(raceObjectCount - 1);
                         } else {
                             M2C_FIELD(D_80108220, u8 *, 0x892) = 0U;
                         }
@@ -535,12 +535,12 @@ switch_1_21:
                 var_s0_6 = 1;
                 if (D_8009328E == 0) {
                     var_s1_2 = 0;
-                    if (D_80093274 != 0) {
+                    if (raceObjectCount != 0) {
                         do {
                             M2C_FIELD(D_80108220, u8 *, 0x892) = var_s1_2;
                             var_s1_2 += 1;
                             var_s0_6 &= -((func_8022596C_code_80222D60(func_800589B0(M2C_FIELD(D_80108220, u8 *, 0x892))) & 0xFF) != 0);
-                        } while (var_s1_2 != D_80093274);
+                        } while (var_s1_2 != raceObjectCount);
                     }
                 }
                 if (var_s0_6 & 0xFF) {
@@ -549,7 +549,7 @@ switch_1_21:
                 goto block_145;
             case 10:                                /* switch 2 */
 switch_1_22:
-                if (!(isMenuAnimRunning(M2C_FIELD((D_80108220 + ((D_80093274 - 1) << 7)), u8 *, 0x38A)) & 0xFF)) {
+                if (!(isMenuAnimRunning(M2C_FIELD((D_80108220 + ((raceObjectCount - 1) << 7)), u8 *, 0x38A)) & 0xFF)) {
 block_144:
                     M2C_FIELD(D_80108220, u16 *, 0x898) = 0xBU;
                 }
@@ -563,22 +563,22 @@ block_153:
         if (sp37 && M2C_FIELD(D_80108220, u8 *, 0x895) != 0) {
             if ((D_8009328D == 0) && (M2C_FIELD(gameState, u8 *, 0x70) != 0xA)) {
                 var_s0_7 = 0;
-                if (D_80093274 > 0) {
+                if (raceObjectCount > 0) {
                     do {
                         temp_a0_3 = M2C_FIELD((D_80108220 + (var_s0_7 << 7)), s32 *, 0x390);
                         var_s0_7 += 1;
                         func_8006D748(temp_a0_3);
-                    } while (var_s0_7 < D_80093274);
+                    } while (var_s0_7 < raceObjectCount);
                 }
             }
             if (M2C_FIELD(gameState, u8 *, 0x70) == 9) {
                 temp_v0_5 = M2C_FIELD(gameState, u8 *, 0x6E);
-                D_80093274 = (s32) temp_v0_5;
+                raceObjectCount = (s32) temp_v0_5;
                 D_80093270 = (s32) temp_v0_5;
                 func_80058A58(gameState);
             }
             var_s0_8 = 0;
-            if (D_80093274 > 0) {
+            if (raceObjectCount > 0) {
                 var_a0_7 = 0 << 7;
                 do {
                     temp_a1_2 = var_s0_8 * 0x10;
@@ -593,7 +593,7 @@ block_153:
                     }
                     var_s0_8 += 1;
                     var_a0_7 = var_s0_8 << 7;
-                } while (var_s0_8 < D_80093274);
+                } while (var_s0_8 < raceObjectCount);
             }
         }
         func_8004DD60();

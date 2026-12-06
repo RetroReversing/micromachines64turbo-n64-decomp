@@ -1,4 +1,4 @@
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern char D_800B2DA8[];
 extern char D_800B2DB0[];
 extern char D_800B2DB1[];
@@ -13,7 +13,7 @@ s32 findObjectEntry(s32 arg0, s32 arg1) {
     s32 temp2;
 
     var_a2 = 0;
-    if (D_80093274 > 0) {
+    if (raceObjectCount > 0) {
         do {
             temp2 = var_a2 * 3;
             temp_v1 = temp2 * 4;
@@ -25,7 +25,7 @@ s32 findObjectEntry(s32 arg0, s32 arg1) {
                 return *(s32 *)(__base_D_800B2DA8 + temp_v1 +
                                 *(D_800B2DB2 + temp_v1) * 4);
             }
-        } while (var_a2 < D_80093274);
+        } while (var_a2 < raceObjectCount);
     }
     return 0;
 }

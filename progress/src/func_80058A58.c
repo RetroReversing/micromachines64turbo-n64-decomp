@@ -5,7 +5,7 @@ typedef struct {
 } Table10;
 s32 func_800589B0(s32);
 extern u8 D_80026FB4[];
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern u8 *gameState;
 extern u8 D_80096A10[];
 
@@ -20,7 +20,7 @@ void func_80058A58(void)
     sp10 = *(Copy8 *)D_80026FB4;
     if (gameState[0x70] == 9 || gameState[0x71] == 2)
     {
-        for (i = 0; i < D_80093274; i++)
+        for (i = 0; i < raceObjectCount; i++)
         {
             ((Table10 *)gameState)->e[i].f0 = i;
             ((Table10 *)gameState)->e[i].f1 = D_80096A10[i / 2];
@@ -29,14 +29,14 @@ void func_80058A58(void)
     }
     else
     {
-        for (i = 0; i < D_80093274; i++)
+        for (i = 0; i < raceObjectCount; i++)
         {
             v = (func_800589B0(i)) & 0xFF;
             ((Table10 *)gameState)->e[i].f1 = v;
             ((Table10 *)gameState)->e[i].f2 = (gameState[0x70] == 7) ? i : 0;
             ((s8 *)&sp10)[v] = -1;
         }
-        for (i = 0; i < D_80093274; i++)
+        for (i = 0; i < raceObjectCount; i++)
         {
             for (j = 0; j < i; j++)
             {

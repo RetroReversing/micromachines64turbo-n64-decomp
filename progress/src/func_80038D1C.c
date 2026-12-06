@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80039454();
-extern s32 D_80093274;
-extern char D_802081A8[];
+extern s32 raceObjectCount;
+extern char raceObjects[];
 
 void func_80038D1C(void) {
     s32 var_s0;
@@ -24,14 +24,14 @@ void func_80038D1C(void) {
 char __repair_stack_padding[8];
 
     var_s0 = 0;
-    if (D_80093274 > 0) {
+    if (raceObjectCount > 0) {
         do {
-            temp_v1 = (((((var_s0 * 4) + var_s0) * 8) - var_s0) * 0x10) + D_802081A8;
+            temp_v1 = (((((var_s0 * 4) + var_s0) * 8) - var_s0) * 0x10) + raceObjects;
             if (M2C_FIELD(temp_v1, s16 *, 0x120) != 0) {
                 func_80039454(temp_v1, M2C_FIELD(temp_v1, s16 *, 0x122));
             }
             var_s0 += 1;
             
-        } while (var_s0 < D_80093274);
+        } while (var_s0 < raceObjectCount);
     }
 }

@@ -2,7 +2,7 @@ s32 func_8003EDC4();
 extern s32 D_800AD208;
 extern s32 D_800B8560;
 extern u8 D_800B8584[];
-extern char D_802081A8[];
+extern char raceObjects[];
 inline static int inline_fn(int arg0)
 {
   return arg0 != 0;
@@ -26,7 +26,7 @@ s32 func_800CFA70(s16 *arg0, s16 *arg1, s32 arg2)
   t1 = 0xF4240; t0 = 0xF4240; a3 = 0xFFF0BDC0; a1 = 0xFFF0BDC0;
   for (i = 0; i < D_800AD208; i++)
   {
-    p = D_802081A8 + (i * 0x270);
+    p = raceObjects + (i * 0x270);
     if ((*((u8 *) (p + 0x12E))) == 0)
     {
       if ((*((s16 *) (p + 0xE4))) < t1)
@@ -50,7 +50,7 @@ s32 func_800CFA70(s16 *arg0, s16 *arg1, s32 arg2)
 
   for (i = 0; i < D_800AD208; i++)
   {
-    p = D_802081A8 + (i * 0x270);
+    p = raceObjects + (i * 0x270);
     if ((*((u8 *) (p + 0x12E))) == 0)
     {
       if (((((*((s16 *) (p + 0xE4))) == t1) || ((*((s16 *) (p + 0xE4))) == a3)) || ((*((s16 *) (p + 0xE6))) == t0)) || ((*((s16 *) (p + 0xE6))) == a1))
@@ -76,7 +76,7 @@ s32 func_800CFA70(s16 *arg0, s16 *arg1, s32 arg2)
   while (0);
   for (i = 0; i < D_800AD208; i++)
   {
-      p = D_802081A8 + (i * 0x270);
+      p = raceObjects + (i * 0x270);
       if (((*((u16 *) (p + 0x12E))) == 0) && ((*((u8 *) (p + 0xA3))) != 0))
       {
         if (inline_fn((*((u32 *) (p + 0x9C))) & 0xFFFF0000U) & inline_fn(arg2 & 0xFF))
@@ -100,12 +100,12 @@ s32 func_800CFA70(s16 *arg0, s16 *arg1, s32 arg2)
         {
           s1 = *((s16 *) (p + 0x13E));
         }
-        if ((s1 < s6) || ((s1 == s6) && (((*((s16 *) (p + 0x142))) < s5) || (((*((s16 *) (p + 0x142))) == s5) && ((func_8003EDC4(p, D_802081A8 + ((*arg1) * 0x270)) & 0xFF) == 0)))))
+        if ((s1 < s6) || ((s1 == s6) && (((*((s16 *) (p + 0x142))) < s5) || (((*((s16 *) (p + 0x142))) == s5) && ((func_8003EDC4(p, raceObjects + ((*arg1) * 0x270)) & 0xFF) == 0)))))
         {
           s6 = s1; s5 = *((s16 *) (p + 0x142));
           *arg1 = i;
         }
-        if ((s3 < s1) || ((s1 == s3) && ((s4 < (*((s16 *) (p + 0x142)))) || (((*((s16 *) (p + 0x142))) == s4) && (func_8003EDC4(p, D_802081A8 + ((*arg0) * 0x270)) & 0xFF)))))
+        if ((s3 < s1) || ((s1 == s3) && ((s4 < (*((s16 *) (p + 0x142)))) || (((*((s16 *) (p + 0x142))) == s4) && (func_8003EDC4(p, raceObjects + ((*arg0) * 0x270)) & 0xFF)))))
         {
           s3 = s1; s4 = *((s16 *) (p + 0x142));
           *arg0 = i;

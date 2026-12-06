@@ -16,8 +16,8 @@ s32 func_8002FCDC();
 s32 func_80054824();
 s32 func_800689B0();
 s32 func_80070E78();
-extern s32 D_80093274;
-extern char D_802081A8[];
+extern s32 raceObjectCount;
+extern char raceObjects[];
 extern char D_8020827C[];
 extern char D_80208280[];
 extern char D_80208284[];
@@ -38,10 +38,10 @@ void func_80070F84(void *arg0) {
     temp_s5 = M2C_FIELD(arg0, s16 *, 0x262);
     temp_s4 = M2C_FIELD(arg0, s16 *, 0x264);
     var_s1 = 0;
-    if (var_s1 < D_80093274) {
+    if (var_s1 < raceObjectCount) {
         do {
             do { temp_s0 = ((((var_s1 * 4) + var_s1) * 8) - var_s1) * 0x10; } while (0);
-            temp_s3 = temp_s0 + D_802081A8;
+            temp_s3 = temp_s0 + raceObjects;
             if (temp_s3 != arg0) {
                 do { do { do { var_v0_2 = temp_s4 - *(s32 *)(D_80208284 + temp_s0); } while (0); } while (0); } while (0);
                 if (var_v0_2 < 0) {
@@ -54,6 +54,6 @@ void func_80070F84(void *arg0) {
             }
             var_s1 += 1;
             
-        } while (var_s1 < D_80093274);
+        } while (var_s1 < raceObjectCount);
     }
 }

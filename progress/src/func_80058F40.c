@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80058D20(void *, s32, M2C_UNK, M2C_UNK *); /* extern */
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern void *gameState;
 extern M2C_UNK func_80058E20;
 extern M2C_UNK func_80058E30;
@@ -23,9 +23,9 @@ void func_80058F40(void) {
 
     if (M2C_FIELD(gameState, u8 *, 0x6F) == 1) {
         var_a3 = &func_80058E20;
-      func_80058D20(gameState + 0x2980, D_80093274, 0x10, var_a3);
+      func_80058D20(gameState + 0x2980, raceObjectCount, 0x10, var_a3);
     } else {
         var_a3 = &func_80058E30;
-      func_80058D20(gameState + 0x2980, D_80093274, 0x10, var_a3);
+      func_80058D20(gameState + 0x2980, raceObjectCount, 0x10, var_a3);
     }
 }

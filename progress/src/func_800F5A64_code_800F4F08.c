@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 func_80059264(s32, s32, void *);                /* extern */
 s32 func_800E89D0(u8, s32, void *);                 /* extern */
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern void *gameState;
 
 s32 func_800F5A64_code_800F4F08(s32 *arg0, s32 arg1, void *arg2) {
@@ -34,9 +34,9 @@ s32 func_800F5A64_code_800F4F08(s32 *arg0, s32 arg1, void *arg2) {
     var_a1 = arg1;
     var_a2 = arg2;
     var_a0 = 0;
-    if (D_80093274 > 0) {
+    if (raceObjectCount > 0) {
         do { var_a2 = gameState; } while (0);
-        var_a1 = D_80093274;
+        var_a1 = raceObjectCount;
         var_a0 = 0;
         while (1) {
             temp_v1 = var_a2 + var_a0 * 0x10;

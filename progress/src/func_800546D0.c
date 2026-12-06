@@ -1,7 +1,7 @@
 extern s32 D_800AD208;
 extern u8 D_800B8650;
 extern u8 D_800B8656;
-extern u8 D_802081A8[];
+extern u8 raceObjects[];
 
 s32 func_800546D0(u8 *arg0) {
     s32 a1;
@@ -19,7 +19,7 @@ s32 func_800546D0(u8 *arg0) {
         return 1;
     }
     for (a1 = 0; a1 < D_800AD208; a1++) {
-        cell = D_802081A8 + a1 * 0x270;
+        cell = raceObjects + a1 * 0x270;
         if (*(u16 *)(cell + 0x12E) == 0 && *(u8 *)(cell + 0x9C) == 0) {
             f = (*(u16 *)(cell + 0x160) == 2);
             a2 &= -f;
@@ -31,7 +31,7 @@ s32 func_800546D0(u8 *arg0) {
     }
     a2 = 1;
     for (a1 = 0; a1 < D_800AD208; a1++) {
-        cell = D_802081A8 + a1 * 0x270;
+        cell = raceObjects + a1 * 0x270;
         if (*(u16 *)(cell + 0x12E) == 0) {
             f = (*(s16 *)(cell + 0x132) != 0);
             a2 &= -f;

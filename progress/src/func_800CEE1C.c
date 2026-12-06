@@ -1,5 +1,5 @@
 #define FIELD(p,T,n) (*(T *)((char *)(p)+(n)))
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern void *objectListHead;
 typedef struct { s32 f0; u8 pad[12]; } Slot_802082B8;
 extern Slot_802082B8 D_802082B8[];
@@ -11,7 +11,7 @@ void func_800CEE1C(void *arg0, s16 arg1) {
  p=objectListHead;
  out=arg0;
  if(p){
- skip=8; id=arg1; n=D_80093274;
+ skip=8; id=arg1; n=raceObjectCount;
  do {
  if(FIELD(p,u16,0xA4)){
  row=0;

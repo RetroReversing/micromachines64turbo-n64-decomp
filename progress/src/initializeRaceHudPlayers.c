@@ -10,7 +10,7 @@ s32 func_8006D630();
 s32 func_800EB9F4(void *, u8, u8);
 s32 func_800EBABC(void);
 s32 func_800F1D94(s32);
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern void *gameState;
 extern void *D_80108220;
 struct __rows_D_80096A0C_10
@@ -48,7 +48,7 @@ inline static void *inline_fn_r(s32 off, s32 base)
   func_80044A90();
   func_8006D630();
   __repair_literal = 0;
-  if (D_80093274 > __repair_literal)
+  if (raceObjectCount > __repair_literal)
   {
     do
     {
@@ -117,7 +117,7 @@ inline static void *inline_fn_r(s32 off, s32 base)
       func_800577C0(hudElements, 0x80, 0x80, 0x80, 0, 0x1000);
       playerIndex += 1;
     }
-    while (playerIndex < D_80093274);
+    while (playerIndex < raceObjectCount);
   }
   if ((*((u8 *) (((s8 *) gameState) + 0x70))) != 9)
   {

@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_800E61EC(s32, M2C_UNK);                    /* extern */
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern s32 D_80094274;
 
 void func_80043E18(void) {
-    D_80094274 = func_800E61EC(D_80093274 << 5, 0);
+    D_80094274 = func_800E61EC(raceObjectCount << 5, 0);
 }

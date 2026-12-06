@@ -1,5 +1,5 @@
-extern s32 D_80093274;
-extern char D_802081A8[];
+extern s32 raceObjectCount;
+extern char raceObjects[];
 extern char D_802081E4[];
 extern char D_802081E6[];
 extern char D_8020827C[];
@@ -23,9 +23,9 @@ void func_8006FEBC(void *arg0) {
     s32 pad[2];
 
     i = 0;
-    if (D_80093274 > 0) {
+    if (raceObjectCount > 0) {
         do {
-            if ((D_802081A8 + ((i * 5) * 8 - i) * 16) != arg0) {
+            if ((raceObjects + ((i * 5) * 8 - i) * 16) != arg0) {
                 dx = *(s32 *)((char *) arg0 + 0xD4) - *(s32 *)(D_8020827C + ((i * 5) * 8 - i) * 16);
                 dz = *(s32 *)((char *) arg0 + 0xD8) - *(s32 *)(D_80208280 + ((i * 5) * 8 - i) * 16);
                 spd = func_800689B0(dx, dz) / 600;
@@ -49,7 +49,7 @@ void func_8006FEBC(void *arg0) {
                 *(u16 *)(D_802081E6 + off) = *(u16 *)(D_802081E6 + off2) - ((spd * (t << 3)) / 0x1000);
             }
             i++;
-        } while (i < D_80093274);
+        } while (i < raceObjectCount);
     }
     *(u16 *)((char *) arg0 + 0x260) = (*(s16 *)((char *) arg0 + 0x258) * 4) / 10;
     *(u16 *)((char *) arg0 + 0x25E) = *(s16 *)((char *) arg0 + 0x258) * 2;

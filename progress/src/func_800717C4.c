@@ -1,4 +1,4 @@
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern s32 D_801E5280[][8];
 typedef struct {
     char pad0[0x2];
@@ -24,7 +24,7 @@ void func_800717C4(void *arg0) {
     if (timer != 0) {
         *(s16 *)((u8 *)arg0 + 0x25C) = timer - 1;
     }
-    for (i = 0; i < D_80093274; i++) {
+    for (i = 0; i < raceObjectCount; i++) {
         if (i != s2) {
             if (i < s2) {
                 v = D_801E5280[i][s2];

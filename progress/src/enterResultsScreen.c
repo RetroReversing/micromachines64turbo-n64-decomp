@@ -55,21 +55,21 @@ typedef struct {
 } OffsetRowTable;
 extern OffsetRowTable D_800BBC24;
 
-void func_8023B564(void) {
+/* Sets up the results screen: resets the menu state, spawns the three menu sprites, animates the menu entries and shows the message for the current game mode. */ void enterResultsScreen(void) {
     
-    s32 temp_a0;
-    s32 temp_s3;
-    s32 var_a0_2;
-    s32 var_a1_2;
-    s32 var_s0;
-    u8 var_v0_2;
-    s8 var_a0;
-    s8 var_a1;
-    s8 var_v0;
-    s8 var_v1_2;
-    u8 var_v1;
+    s32 modeWord;
+    s32 clampValue;
+    s32 unusedA0;
+    s32 unusedA1;
+    s32 entryIndex;
+    u8 clampedByte;
+    s8 unusedS8A0;
+    s8 isSpecialMode;
+    s8 unusedS8V0;
+    s8 unusedS8V1;
+    u8 unusedU8V1;
 
-    do { do { do { temp_s3 = func_8006862C(0); } while (0); } while (0); } while (0);
+    do { do { do { clampValue = func_8006862C(0); } while (0); } while (0); } while (0);
     D_80247B50 = 0xFFFF;
     func_800E6C9C(5, 3);
     playSfx(9);
@@ -81,12 +81,12 @@ void func_8023B564(void) {
     D_800BBC24.rows[0].m4 = (u8) (((*(s32 *)((s8 *)gameState + 0x70)) & 0xFFFF0000) == 0x09030000);
     D_800BBC24.rows[0].m5 = (s8) (((*(s32 *)((s8 *)gameState + 0x70)) & 0xFFFF0000) == 0x08030000);
     D_800BBC24.rows[0].m1 = ((*(u8 *)((s8 *)gameState + 0x71)) == 2) || (D_800BBC24.rows[0].m4 != 0);
-    temp_a0 = (*(s32 *)((s8 *)gameState + 0x70)) & 0xFFFF0000;
-    var_a1 = 0;
-    if ((((temp_a0 == 0x08030000) | (temp_a0 == 0x03010000)) != 0) || (temp_a0 == 0x04010000)) {
-        var_a1 = 1;
+    modeWord = (*(s32 *)((s8 *)gameState + 0x70)) & 0xFFFF0000;
+    isSpecialMode = 0;
+    if ((((modeWord == 0x08030000) | (modeWord == 0x03010000)) != 0) || (modeWord == 0x04010000)) {
+        isSpecialMode = 1;
     }
-    D_800BBC2A = var_a1;
+    D_800BBC2A = isSpecialMode;
     (*(s8 *)((s8 *)&D_800BBC29 + 0)) = (s8) ((*(u8 *)((s8 *)&D_800BBC29 + 1)) == 0);
     (*(s8 *)((s8 *)&D_800BBC29 + (-0x11))) = 0;
     *((s8 *)&D_800BBC29 - 0xF) = (((u8 *)&D_800BBC29)[-1] || ((u8 *)&D_800BBC29)[3]) ? 4 : 2;
@@ -94,11 +94,11 @@ void func_8023B564(void) {
     *(u8 *)&D_800BBC1C = ((volatile u8 *)&D_800BBC1C)[0xC] ? 2 : 1;
     startMenuAnim(&D_800BBC1D, 2, 0xF, 0, 0x140, 0, 1);
     startMenuAnim(&D_800BBC1E, 2, 0xF, 0, 0x140, 0, 1);
-    var_s0 = 0;
+    entryIndex = 0;
     do {
-        startMenuAnim(var_s0 + (u8 *)&D_800BBC1F, 0, 1, 0, 0x140, 0x140, 0);
-        var_s0 += 1;
-    } while (var_s0 < 8);
+        startMenuAnim(entryIndex + (u8 *)&D_800BBC1F, 0, 1, 0, 0x140, 0x140, 0);
+        entryIndex += 1;
+    } while (entryIndex < 8);
     playSfx(0xA);
     if (D_800BBC28 != 0) {
         (*(u8 *)((s8 *)gameState + 0x6E)) = (u8) ((*(u8 *)((s8 *)gameState + 0x6E)) & 0xFE);
@@ -111,8 +111,8 @@ void func_8023B564(void) {
     }
     {
         u8 *p = gameState;
-        if (temp_s3 < p[0x6E]) {
-            p[0x6E] = temp_s3 < *D_800BBC1A ? *(D_800BAC1A + 0x1000) : temp_s3;
+        if (clampValue < p[0x6E]) {
+            p[0x6E] = clampValue < *D_800BBC1A ? *(D_800BAC1A + 0x1000) : clampValue;
         }
     }
     if ((*(u8 *)((s8 *)gameState + 0x70)) == 3) {

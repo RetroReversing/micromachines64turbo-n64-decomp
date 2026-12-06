@@ -6,7 +6,7 @@ s32 func_80044B70();
 s16 func_80044D48();
 s32 func_8006D748();
 s32 func_8006D8A8();
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern char D_8009415C[];
 extern char D_80094164[];
 extern char D_80094238[];
@@ -18,7 +18,7 @@ extern char D_800B2DAC[];
 extern char D_800B2DB0[];
 extern char D_800B2DB1[];
 extern char D_800B2DB2[];
-extern char D_802081A8[];
+extern char raceObjects[];
 
 void func_8004038C(void *arg0)
 {
@@ -47,7 +47,7 @@ void func_8004038C(void *arg0)
     temp_v0 = func_80044D48(*(u16 *)(D_80094164 + temp_s0), D_80094238, D_80094238, (*(u16 *)((s8 *)arg0 + 0x136)), 0, 1);
     (*(s16 *)((s8 *)arg0 + 0x94)) = temp_v0;
     func_80044A68(temp_v0, 0);
-    if (D_80093274 < 2) {
+    if (raceObjectCount < 2) {
         (*(s16 *)((s8 *)arg0 + 0x92)) = func_80044D48(*(u16 *)(D_8009415C + temp_s0), D_80094238, D_80094238, (*(u16 *)((s8 *)arg0 + 0x136)), 0, 1);
     } else {
         (*(s16 *)((s8 *)arg0 + 0x92)) = -1;
@@ -60,7 +60,7 @@ void func_8004038C(void *arg0)
     func_80038DA4(arg0);
     func_80040F2C(arg0, 0);
     (*(s16 *)((s8 *)arg0 + 0xA6)) = 0;
-    temp_a2 = (s32)(arg0 - (s32) &D_802081A8);
+    temp_a2 = (s32)(arg0 - (s32) &raceObjects);
     prod_0 = temp_a2 * (s32)0x96F96F97;
     temp_a2 = prod_0 >> 4;
     temp_a1 = temp_a2 * 0xC;

@@ -55,22 +55,22 @@ extern s32 D_801083DC;
 extern s32 D_801083E0;
 extern u16 transitionTimer;
 
-/* Handle transition input and initialize or advance the race-transition display. */ s32 updateRaceTransition(void) {
+/* Handles transition input and initialises or advances the race-transition display. */ /* Handle transition input and initialize or advance the race-transition display. */ s32 updateRaceTransition(void) {
     s32 transitionActive;
-    s32 temp_v0;
+    s32 layoutParam;
     s32 pressedButtons;
-    s32 temp_v0_3;
-    s32 temp_v0_5;
+    s32 trackOffset;
+    s32 changedButtons;
     s32 transitionRequested;
-    u16 temp_v0_4;
+    u16 nextTransitionTimer;
     u8 mode;
     u8 showAlternateLayout;
 
     pressedButtons = func_800684A0();
     transitionRequested = 0;
-    temp_v0_5 = pressedButtons ^ D_80107EB4;
+    changedButtons = pressedButtons ^ D_80107EB4;
     D_80107EB4 = pressedButtons & 0xFFFF;
-    pressedButtons = temp_v0_5 & D_80107EB4;
+    pressedButtons = changedButtons & D_80107EB4;
     func_800EA940(0);
     func_8002AFA0(&gfxCursor);
     if (transitionNeedsInit != 0) {
@@ -90,11 +90,11 @@ extern u16 transitionTimer;
         }
         q[0x894] = showAlternateLayout;
         if ((*(u8 *)((s8 *)D_80108220 + 0x894)) != 0) {
-            temp_v0 = D_800939B4;
+            layoutParam = D_800939B4;
         } else {
-            temp_v0 = D_800939BC;
+            layoutParam = D_800939BC;
         }
-        func_8003155C(temp_v0);
+        func_8003155C(layoutParam);
         func_80031594();
         startMenuAnim(D_80108220 + 0x88C, 2, 0xF, 0, -0x140, 0, 1);
         startMenuAnim(D_80108220 + 0x88D, 2, 0xF, 0, 0x140, 0, 1);
@@ -115,8 +115,8 @@ extern u16 transitionTimer;
         if ((*(u8 *)((s8 *)D_80108220 + 0x894)) != 0) {
             func_800F2D24();
         } else {
-            temp_v0_3 = (*(u8 *)((s8 *)gameState + 0x72)) * 0x14;
-            func_800FED24_code_800F784C(*(s32 *)((u8 *)&D_801083DC + temp_v0_3), *(s32 *)((u8 *)&D_801083E0 + temp_v0_3));
+            trackOffset = (*(u8 *)((s8 *)gameState + 0x72)) * 0x14;
+            func_800FED24_code_800F784C(*(s32 *)((u8 *)&D_801083DC + trackOffset), *(s32 *)((u8 *)&D_801083E0 + trackOffset));
         }
         if (D_8009328D != 0) {
             transitionTimer = 0x3C;
@@ -134,9 +134,9 @@ extern u16 transitionTimer;
         }
     }
     if (D_8009328D != 0) {
-        temp_v0_4 = transitionTimer - 1;
-        transitionTimer = temp_v0_4;
-        if ((temp_v0_4 << 0x10) <= 0) {
+        nextTransitionTimer = transitionTimer - 1;
+        transitionTimer = nextTransitionTimer;
+        if ((nextTransitionTimer << 0x10) <= 0) {
             transitionRequested = 1;
         }
     }

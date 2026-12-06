@@ -1,7 +1,7 @@
 s32 func_80049630(s32, s32);
 void func_800705B4(void *);
 void func_80070718(void *);
-extern s32 D_80093274;
+extern s32 raceObjectCount;
 extern s32 D_801E5280[][8];
 extern s32 D_8020827C[];
 extern s32 D_80208280[];
@@ -19,7 +19,7 @@ void func_8007081C(void *arg0, s32 arg1) {
     if (*(s16 *)((u8 *)arg0 + 0x25C) != 0) {
         *(s16 *)((u8 *)arg0 + 0x25C) = *(s16 *)((u8 *)arg0 + 0x25C) - 1;
     }
-    for (i = 0; i < D_80093274; i++) {
+    for (i = 0; i < raceObjectCount; i++) {
         if (i != s2) {
             if (i < s2) {
                 v = D_801E5280[i][s2];

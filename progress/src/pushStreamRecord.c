@@ -24,7 +24,7 @@ extern s8 D_800CCBB8;
 extern s8 D_800CCBB9;
 extern s32 D_800CCBBC;
 extern s32 D_800CCBC0;
-extern void *D_800CCC24;
+extern void *leoWorkBuf;
 
 void *pushStreamRecord(void) {
     s32 *__base_D_800CCBB4;
@@ -46,7 +46,7 @@ void *pushStreamRecord(void) {
     temp_a0 = __osDisableInt();
     temp_v1 = D_8009A2DC;
     D_8009A2DC = temp_s0;
-    D_800CCC24 = temp_s0;
+    leoWorkBuf = temp_s0;
     (*(s32 **)((s8 *)__base_D_800CCBB4 + (-4))) = temp_v1;
     __osRestoreInt(temp_a0);
     return temp_s0;

@@ -27,7 +27,7 @@ extern s32 D_80094190;
 extern s32 D_800AD1A8;
 extern char D_80125280[];
 extern struct { s32 value; } D_801252EC;
-extern char D_802081A8[];
+extern char raceObjects[];
 extern char D_80208308[];
 extern s32 D_802083EC;
 extern char D_802083F0[];
@@ -38,7 +38,7 @@ void func_800D1014(void *arg0) {
     u16 temp_v0;
     void *temp_s0;
 
-    temp_s0 = (D_800AD1A8 * 0x270) + D_802081A8;
+    temp_s0 = (D_800AD1A8 * 0x270) + raceObjects;
     if (((*(u16 *)((s8 *)temp_s0 + 0x160)) == 0) && ((*(u8 *)((s8 *)arg0 + 0xE)) == 0) && ((*(s16 *)((s8 *)arg0 + 0x10)) == 1)) {
         func_800E4950(0, 0x3C);
         var_a1 = (*(s32 *)((s8 *)temp_s0 + 0));
@@ -58,7 +58,7 @@ void func_800D1014(void *arg0) {
         if (*(u16 *)(D_80208308 + (D_800AD1A8 * 0x270)) != 0) {
             (*(u16 *)((s8 *)arg0 + 0xC)) = 0xBFU;
         } else if ((((*(s16 *)(D_802083F0 + (D_800AD1A8 * 0x270)) == 1) || (D_80093264 == 1)) && (D_80093268 == 0)) || ((D_80093268 != 0) && (D_802083EC < func_80059264()))) {
-            func_80055D54((D_800AD1A8 * 0x270) + D_802081A8);
+            func_80055D54((D_800AD1A8 * 0x270) + raceObjects);
             func_800E5900((func_800589B0(D_800AD1A8) & 0xFF) + 8);
         }
     }

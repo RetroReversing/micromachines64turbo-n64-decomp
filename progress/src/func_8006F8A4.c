@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_800494A0();
 s32 func_80049530();
-extern char D_802081A8[];
+extern char raceObjects[];
 extern char D_802081AC[];
 extern char D_802081B0[];
 extern char D_802081E4[];
@@ -36,7 +36,7 @@ void func_8006F8A4(void *arg0) {
     raw_idx = temp_v0;
     temp_s0 = ((((raw_idx << 2) + raw_idx) << 3) - raw_idx) << 4;
     temp = (*(s16 *)((s8 *)arg0 + 0x268)) << 8;
-    *(s32 *)(D_802081A8 + temp_s0) = temp;
+    *(s32 *)(raceObjects + temp_s0) = temp;
     temp2 = (*(s16 *)((s8 *)arg0 + 0x26A)) << 8;
     *(s32 *)(D_802081AC + temp_s0) = temp2;
     temp_s3 = arg0 + 0x258;
