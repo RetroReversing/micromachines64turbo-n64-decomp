@@ -3,7 +3,7 @@ s32 dmaRomToRam();
 s32 setMasterVolumes();
 s32 relocateAssetSegment();
 s32 relocateVoiceRecord();
-s32 func_800886D4();
+s32 setSegmentRecordLink();
 extern char D_801CC4A0[];
 extern char slotObjectTemplate[];
 extern char D_B02D9450[];
@@ -23,6 +23,6 @@ extern char D_B03D1330[];
     dmaRomToRam(D_B03D0D10, slotObjectTemplate, D_B03D1330 - (s32) &D_B03D0D10);
     relocateAssetSegment(D_801CC4A0, D_B02D9450);
     relocateVoiceRecord(slotObjectTemplate);
-    func_800886D4(slotObjectTemplate, D_801CC4A0);
+    setSegmentRecordLink(slotObjectTemplate, D_801CC4A0);
     setMasterVolumes(1, 0x7FFF);
 }

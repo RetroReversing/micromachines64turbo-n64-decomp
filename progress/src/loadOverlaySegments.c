@@ -4,7 +4,7 @@ s32 loadAssetSegments();
 s32 func_80031DA8();
 s32 relocateAssetSegment();
 s32 relocateVoiceRecord();
-s32 func_800886D4();
+s32 setSegmentRecordLink();
 extern char overlayCodeRam[];
 extern char overlayDataRam[];
 extern char D_B03D1330[];
@@ -24,7 +24,7 @@ extern char romOverlayDataEnd[];
     dmaRomToRam(romOverlayDataStart, overlayDataRam, romOverlayDataEnd - (s32) &romOverlayDataStart);
     relocateAssetSegment(overlayCodeRam, D_B03D1330);
     relocateVoiceRecord(overlayDataRam);
-    func_800886D4(overlayDataRam, overlayCodeRam);
+    setSegmentRecordLink(overlayDataRam, overlayCodeRam);
     loadAssetSegments();
     func_80031DA8(0);
 }

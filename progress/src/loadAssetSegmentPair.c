@@ -2,7 +2,7 @@
 s32 dmaRomToRam();
 s32 relocateAssetSegment();
 s32 relocateVoiceRecord();
-s32 func_800886D4();
+s32 setSegmentRecordLink();
 extern char gAuxOverlayRomEnd[];
 extern char D_B00DB4D0[];
 extern char D_B011DDD0[];
@@ -14,5 +14,5 @@ extern char segmentARomStart[];
     do { } while (0);
     relocateAssetSegment(ramCodeBase, D_B00DB4D0);
     relocateVoiceRecord(ramDataBase);
-    func_800886D4(ramDataBase, ramCodeBase);
+    setSegmentRecordLink(ramDataBase, ramCodeBase);
 }

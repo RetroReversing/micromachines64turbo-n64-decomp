@@ -17,6 +17,12 @@ typedef volatile u32 vu32;
 typedef volatile s32 vs32;
 typedef int s32_bool;
 
+/* Asset segment record: four reserved words, then the link value that setSegmentRecordLink writes. */
+typedef struct SegmentRecord {
+    s32 reserved[4];
+    s32 link;
+} SegmentRecord;
+
 #define NULL ((void *)0)
 #define TRUE 1
 #define FALSE 0
