@@ -16,7 +16,7 @@ s32 lcgRandomMod(M2C_UNK);                         /* extern */
 M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, s16, void *); /* extern */
 M2C_UNK queueRumbleEffect(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 s32 projectObjectToScreen(void *, void *, void *, void *, void *); /* extern */
-M2C_UNK func_8003B7E8(void *);                      /* extern */
+M2C_UNK updateObjectPolarOffset(void *);                      /* extern */
 M2C_UNK updateCarRespawnState(void *, s32);                 /* extern */
 M2C_UNK updateRacerCamera(void *);                      /* extern */
 M2C_UNK func_8003C9B4(void *);                      /* extern */
@@ -117,7 +117,7 @@ void func_8003B0B0(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xD4) = (s32) ((s32) M2C_FIELD(arg0, s32 *, 0) / 256);
     M2C_FIELD(arg0, s32 *, 0xD8) = (s32) ((s32) M2C_FIELD(arg0, s32 *, 4) / 256);
     updateRacerSurface(arg0);
-    func_8003B7E8(arg0);
+    updateObjectPolarOffset(arg0);
     temp_s2 = arg0 + 0xF4;
     temp_s1 = findNearestObjectHit(arg0 + 0xD4, temp_s2) << 8;
     M2C_FIELD(arg0, s32 *, 0x1C) = (s32) (temp_s1 - M2C_FIELD(arg0, s32 *, 8));
