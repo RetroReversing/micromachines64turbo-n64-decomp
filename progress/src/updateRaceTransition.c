@@ -31,10 +31,10 @@ s32 func_800EA940(s32);                     /* extern */
 s32 refreshRaceHudState(s32);                     /* extern */
 s32 func_800EE494();                                /* extern */
 s32 func_800F207C();                            /* extern */
-s32 func_800F2D24();                            /* extern */
+s32 initRaceHudPanels();                            /* extern */
 s32 func_800F2F9C();                            /* extern */
 s32 buildScreenTextureDisplayList();              /* extern */
-s32 func_800FED24_code_800F784C(s32, s32);      /* extern */
+s32 setRaceStatusText(s32, s32);      /* extern */
 s32 func_800FEE54_code_800F784C();              /* extern */
 s32 func_800FEE80_code_800F784C();              /* extern */
 extern s32 raceHudPage;
@@ -113,10 +113,10 @@ extern u16 transitionTimer;
         initHudPanel(raceHudBase + 0x128, 3, 2, 2, 0x2B, -0x42, 0x60, (s32) D_801080C6);
         initHudPanel(raceHudBase + 0x148, 3, 2, 2, 0x2B, -0x43, 0x60, (s32) D_801080C8);
         if ((*(u8 *)((s8 *)raceHudBase + 0x894)) != 0) {
-            func_800F2D24();
+            initRaceHudPanels();
         } else {
             trackOffset = (*(u8 *)((s8 *)gameState + 0x72)) * 0x14;
-            func_800FED24_code_800F784C(*(s32 *)((u8 *)&D_801083DC + trackOffset), *(s32 *)((u8 *)&D_801083E0 + trackOffset));
+            setRaceStatusText(*(s32 *)((u8 *)&D_801083DC + trackOffset), *(s32 *)((u8 *)&D_801083E0 + trackOffset));
         }
         if (D_8009328D != 0) {
             transitionTimer = 0x3C;

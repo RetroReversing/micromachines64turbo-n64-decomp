@@ -3,7 +3,7 @@ s32 startMenuAnim(void *, s32, s32, s32, s32, s32, s32);
 s32 startMenuTransition(s32, s32);
 s32 getHudString(s32);
 s32 func_800F6594_code_800F4F08(void);
-s32 func_800FED24_code_800F784C(s32, s32);
+s32 setRaceStatusText(s32, s32);
 s32 func_800FEEAC_code_800F784C();
 extern u8 D_8009328E;
 extern s32 D_800939C4;
@@ -96,7 +96,7 @@ extern s8 D_80108338;
         if ((*((u8 *) (((s8 *) raceHudBase) + 0xFF4))) == 9)
         {
           *((s8 *) (((s8 *) raceHudBase) + 0x6D7)) = 1;
-          func_800FED24_code_800F784C(getHudString(0x61), 0);
+          setRaceStatusText(getHudString(0x61), 0);
           return;
         }
 

@@ -1,7 +1,7 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 extern char D_801083B0[];
 
-s32 func_800FFC30_code_800F784C(s32 arg0) {
+s32 findHudEntry(s32 arg0) {
     s32 var_v1;
 
     var_v1 = 0;

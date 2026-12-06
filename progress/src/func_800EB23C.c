@@ -2,7 +2,7 @@
 
 s32 func_80058C94(void);
 extern s32 gameState;
-extern char D_80125FA8[];
+extern char hudGroupEntryIds[];
 
 void func_800EB23C(s32 arg0) {
     u8 var_s0;
@@ -23,7 +23,7 @@ void func_800EB23C(s32 arg0) {
             temp_v0 = func_80058C94();
             base = gameState;
             for (var_a1 = var_s2; 0; ) {}
-            M2C_FIELD((base + var_s2), u8 *, 0x2954) = (u8) *(D_80125FA8 + (temp_v0 % arg0));
+            M2C_FIELD((base + var_s2), u8 *, 0x2954) = (u8) *(hudGroupEntryIds + (temp_v0 % arg0));
             var_a0 = 0;
             if (cond) {
                 do {

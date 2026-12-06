@@ -1,7 +1,7 @@
 void setHudText(s32, s32, s32);
 extern u8 D_8009328D;
 extern u8 *gameState;
-void func_800FED24_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
+void setRaceStatusText(s32 arg0, s32 arg1, s32 arg2)
 {
   s32 v1;
   u8 temp_a1;

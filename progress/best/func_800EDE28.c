@@ -1,6 +1,6 @@
 extern void *gameState;
 extern void *gfxCursor;
-extern u8 D_801080CA;
+extern u8 hudFoundGroup;
 extern s32 *D_80108140;
 extern s32 *D_80108144;
 extern void *raceHudBase;
@@ -100,7 +100,7 @@ void func_800EDE28(unsigned int arg0, unsigned int arg1, s16 arg2)
     else
     {
       s32 *var_v0_a2;
-      switch (D_801080CA)
+      switch (hudFoundGroup)
       {
         case 0:
           D_80108144 = &D_E04A4A0;

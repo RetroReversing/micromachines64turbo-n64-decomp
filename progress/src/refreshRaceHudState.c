@@ -20,13 +20,13 @@ void initResourceSlotTable();
 s32 func_80058C94();
 s32 func_800E8A8C();
 s32 func_800EB0A8();
-s32 func_800FFC30_code_800F784C();
+s32 findHudEntry();
 void updateStatusFlags();
 extern s32 raceHudPage;
 extern u8 D_8009328D;
 extern void *gameState;
-extern u8 D_801080CA;
-extern char D_801080CC[];
+extern u8 hudFoundGroup;
+extern char hudFoundEntry[];
 extern char D_80108118[];
 extern u8 lastRaceHudPage;
 extern char D_801083B0[];
@@ -45,11 +45,11 @@ extern char D_801083B0[];
         updateStatusFlags();
     }
     if (D_8009328D != 0) {
-        M2C_FIELD(gameState, u8 *, 0x72) = (u8) func_800FFC30_code_800F784C((s32) *(D_80108118 + (func_80058C94() % 7)));
+        M2C_FIELD(gameState, u8 *, 0x72) = (u8) findHudEntry((s32) *(D_80108118 + (func_80058C94() % 7)));
     } else if (((((M2C_FIELD(gameState, u8 *, 0x70)) == 0) | ((M2C_FIELD(gameState, u8 *, 0x70)) == 2)) != 0) || ((((M2C_FIELD(gameState, u8 *, 0x70)) == 1) | ((M2C_FIELD(gameState, u8 *, 0x70)) == 6)) != 0) || (M2C_FIELD(gameState, u8 *, 0x70) == 4)) {
         M2C_FIELD(gameState, u8 *, 0x72) = (u8) func_800E8A8C();
     } else {
-        M2C_FIELD(gameState, u8 *, 0x72) = (u8) func_800EB0A8((s32) D_801080CA, (s32) *(D_801080CC + D_801080CA));
+        M2C_FIELD(gameState, u8 *, 0x72) = (u8) func_800EB0A8((s32) hudFoundGroup, (s32) *(hudFoundEntry + hudFoundGroup));
     }
     if (M2C_FIELD(gameState, u8 *, 0x70) != 0xA) {
         raceHudPage = (s32) *(D_801083B0 + M2C_FIELD(gameState, u8 *, 0x72));

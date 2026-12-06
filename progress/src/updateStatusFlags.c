@@ -3,8 +3,8 @@ s32 func_800EB104();
 u8 func_800EB1F4();
 s32 func_800EB23C();
 extern void *gameState;
-extern u8 D_801080CA;
-extern char D_801080CC[];
+extern u8 hudFoundGroup;
+extern char hudFoundEntry[];
 extern char D_801080D8[];
 extern char D_801080E0[];
 extern char D_801080E8[];
@@ -14,7 +14,7 @@ extern char D_80108100[];
 extern char D_80108108[];
 extern char D_80108110[];
 extern u8 D_80108225;
-extern char D_80125FA0[];
+extern char hudGroupCounts[];
 /* Rebuilds the per-slot status flags from gameState and the mask tables, then updates the cached index and status byte. */ void updateStatusFlags(s32 arg0, u8 *arg1, int arg2, u8 *arg3)
 {
 int __repair_literal;
@@ -45,7 +45,7 @@ int __repair_literal;
   s32 stateTmp;
   char *pendingSum;
 char *pendingSlot;
-  pendingBase = D_80125FA0;
+  pendingBase = hudGroupCounts;
   pendingPtr = arg1;
   do
   {
@@ -170,9 +170,9 @@ __repair_literal = 0x10;
         pendingValue = pendingBase + slot;
       }
       while (0);
-      if (((u8) (*(D_801080CC + slot))) >= ((u8) (*pendingValue)))
+      if (((u8) (*(hudFoundEntry + slot))) >= ((u8) (*pendingValue)))
       {
-        *(D_801080CC + slot) = *pendingValue - 1;
+        *(hudFoundEntry + slot) = *pendingValue - 1;
       }
       do
       {
@@ -182,8 +182,8 @@ __repair_literal = 0x10;
       slotPtr = slotFlagsPtr + slot;
     }
     while (slot < 8);
-      D_801080CA = func_800EB1F4(D_801080CA, pendingPtr, slotBase, flagsPtr);
-      *((s8 *) (((s8 *) gameState) + 0x72)) = func_800EB0A8(D_801080CA, *(D_801080CC + D_801080CA));
+      hudFoundGroup = func_800EB1F4(hudFoundGroup, pendingPtr, slotBase, flagsPtr);
+      *((s8 *) (((s8 *) gameState) + 0x72)) = func_800EB0A8(hudFoundGroup, *(hudFoundEntry + hudFoundGroup));
       stateByte2 = *((u8 *) (((s8 *) gameState) + 0x70));
       if (((((stateByte2 == 6) | (stateByte2 == 4)) != 0) && ((*((u8 *) (((s8 *) gameState) + 0x2950))) == 6)) && (D_80108225 != 0))
     {

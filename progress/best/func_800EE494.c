@@ -35,8 +35,8 @@ extern s32 D_80107FCC;
 extern s32 D_80108048;
 extern u16 D_801080C6;
 extern u16 D_801080C8;
-extern u8 D_801080CA;
-extern s32 D_801080CC;
+extern u8 hudFoundGroup;
+extern s32 hudFoundEntry;
 extern s8 D_801080D5;
 extern u8 D_801080D6;
 extern u8 D_801080D7;
@@ -240,7 +240,7 @@ s32 func_800EE494(void)
     {
       *((s8 *) (((char *) raceHudBase) + 0xD0)) = 0;
       {
-        s32 offset = func_800EB0A8(D_801080CA, ((u8 *) (&D_801080CC))[D_801080CA]);
+        s32 offset = func_800EB0A8(hudFoundGroup, ((u8 *) (&hudFoundEntry))[hudFoundGroup]);
         offset = offset * 5; offset <<= 2;
         func_80059160(*((s32 *) (((u8 *) (&D_801083DC)) + offset)), raceHudBase + 6);
       }
