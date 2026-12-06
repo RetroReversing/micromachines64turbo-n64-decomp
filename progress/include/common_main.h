@@ -23,9 +23,9 @@ typedef int s32_bool;
 #define ARRAY_COUNT(arr) (s32)(sizeof(arr) / sizeof(arr[0]))
 
 s32 func_80030AC0(s16, s32);
-s32 func_800F1D48(s32, s32, s16, s16);
-f32 func_80075A30(f32);
-f32 func_80076950(f32);
+s32 hudSlotOffset(s32, s32, s16, s16);
+f32 cosRadians(f32);
+f32 sinRadians(f32);
 
 typedef struct { s32 f[8]; } CopyStruct32x8;
 typedef struct { u16 unk0; u16 unk2; } TextBounds;
@@ -49,7 +49,7 @@ typedef struct {
 typedef union { f32 f; s32 i; } FloatBits;
 static inline s8 cvt8(s32 v) { return (s8)v; }
 
-/* Layout of the object-stack record used by func_80085E88 / func_8008602C */
+/* Layout of the object-stack record used by pushMmRecState / popMmRecState */
 typedef struct {
     char p0[0x24]; f32 f24; char p28[0xC];
     s32 f34; s32 f38; char p3C[0x30];
