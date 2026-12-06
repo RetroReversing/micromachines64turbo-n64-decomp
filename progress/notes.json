@@ -2109,6 +2109,22 @@
   "score_after": 80
  },
  {
+  "function": "findNextHudGroupWithCount",
+  "text": "mm-h2 (Haiku): saved best 25 stays at 25; prove_chain --families all (350 children, 200 judged): no child under 25. Target: the parameter m (arg0) sits in $a0 and is the scanned index (the loop writes the modulo back into $a0), j = m+1 in $v1 is the loop test value, and D_80125FA0[m] is tested at top and bottom. explain_regs: pseudo 73 (the parameter, 10 refs, global) keeps $a0 by incoming-argument copy; the target has the counter in $v1. Clean rewrite (m = arg0; j = m + 1; do { t = j; if (j < 0) t = m + 8; m = j - ((t >> 3) * 8); j = m + 1; } while (D[m] == 0); return m;) scores 710: the guard before the loop is laid out as a jump to the bottom test, while the target keeps the top test with a pre-loop bnez. Gap: loop layout for a do-while behind an if-guard, and the parameter-to-counter register swap.",
+  "by": "manual-f67c7d6d6802481a",
+  "created_at": 1795700738.1223612,
+  "score_before": 25,
+  "score_after": 25
+ },
+ {
+  "function": "findNextHudGroupWithCount",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Plateau at 25 (see note).",
+  "by": "manual-f67c7d6d6802481a",
+  "created_at": 1795700741.109288,
+  "score_before": 25,
+  "score_after": 25
+ },
+ {
   "function": "_filterBuffer",
   "text": "mm-h4 (Haiku): saved best 100. The saved C returns arg3 unchanged, but the target returns arg3 + 0x18 (six words written: the display-list cursor advanced by 3 Gfx) and has addiu $s0,$s0,0x18 then move $v0,$s0 after the last store. Adding return (s32)((s8*)arg3 + 0x18) gives 105 (the increment row is then present but the move and the store order differ). Reassigning arg3 before the store gives 520. Unsolved: the cursor update that gives the addiu on s0 then a move to v0 (the target keeps the cursor in s0 and returns a copy after the increment).",
   "by": "manual-e42a5383357d4359",
@@ -2155,6 +2171,22 @@
   "created_at": 1795700853.521952,
   "score_before": 60,
   "score_after": 60
+ },
+ {
+  "function": "findPrevHudGroupWithCount",
+  "text": "Hand-off of func_800EB1AC: best 110 (3 differing rows) in /tmp/dd-mm-h1/cands/f6_v1.c.\n\nRemaining rows (marker | target | candidate):\n  > |  | nop\n  r | sra $a0, $v0, 3 | sra $v0, $v0, 3\n  r | sll $v0, $a0, 3 | sll $v0, $v0, 3\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $a0 (2 rows):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 73 (3.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 73 (3.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 73 (3.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0).\n\nTried (approach: score):\n  - saved best (score 25): 25\n  - loop with the increment inside the test's branch, semantically the asm's loop (v = m+7 each pass): 110, one delay-slot nop differs\n  - increment before the early return or the test: 710 (reorg/loop rotation changes)\n  - while-loop spellings: 710\n  - sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (the function's profile) and -G8 -mips2 -O2: 25; sn-n64-272-0004 535; sn-n64-281 535; kmc 435\n\nFindings:\nTarget is SN 2.7.2 (the function's profile). Target loop: test table[a0] != 0 -> return a0 with v1 = a0 + 7 in the bnez delay slot; else loop: v0 = (v1 < 0) ? a0 + 14 : v1; a0 = v1 - (v0 >> 3) * 8; v1 = a0 + 7; repeat while table[a0] == 0. The saved best never updates its v2 (arg + 7) inside the loop, so it is not the asm's loop. Open: the delay-slot fill of addiu v1 into bnez, and the sra result landing in a0 (target) not v0 (tie to its dying operand).",
+  "by": "manual-1992539e111f4fb5",
+  "created_at": 1795700913.1284978,
+  "score_before": 25,
+  "score_after": 25
+ },
+ {
+  "function": "findPrevHudGroupWithCount",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stuck at 25 (saved). See the hand-off note.",
+  "by": "manual-1992539e111f4fb5",
+  "created_at": 1795700921.150989,
+  "score_before": 25,
+  "score_after": 25
  },
  {
   "function": "adjustSortKey",
@@ -2659,6 +2691,14 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:b2bf3b18503631eac308f261d80841dafce97153a4c1a82d83a01d4fd41b4a9d"
+ },
+ {
+  "function": "findPrevHudGroupWithCount",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stopped: best rewrite 100 (saved 25 is better). The target is a wrap-around table search that returns a0 with the loop's a0 reassigned each pass (v1 = a0 + 7; v0 = v1 or a0 + 14 when v1 < 0; a0 = ((v0 >> 3) << 3) subtraction). The early return's delay slot and the v1 init are the extra nop; moving v1 before the test gives 700. Family chain stalls at 100.",
+  "by": "manual-07ebc2e5fe1a4983",
+  "created_at": 1795722066.803777,
+  "score_before": 25,
+  "score_after": 25
  },
  {
   "function": "commitWideHudSlotTable",
@@ -3707,6 +3747,15 @@
   "created_at": 1795791279.2239091,
   "score_before": 20,
   "score_after": 20
+ },
+ {
+  "function": "findNextHudGroupWithCount",
+  "text": "Small-model attempt at func_800EB1F4: 3 tries.\n  best 15 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 415 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 425 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 425 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 425 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nSaved 25 -> 15 under own profile: quotient (var_v0 >> 3) stored in var_a0 before the subtraction (the target's sra into $a0). Tried: subtraction into index register (200, worse), rewrite of the do loop from the draft (910). Left: subu result and the addiu $v1,$a0,1 slot in the target's delay slot.",
+  "by": "manual-5bb6312c55ed42ea",
+  "created_at": 1795791320.2137358,
+  "score_before": 25,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:db8c0784496cef1f1ab431e7f317631ce6c90ff2b87d38a41c56df2ee5f877bc"
  },
  {
   "function": "sumGroupSlots",
@@ -57632,52 +57681,12 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:59f4cafd787ee9912288828d3909321725697900d1aff225555a57f3b0064fba"
  },
  {
-  "function": "findPrevHudGroupWithCount",
-  "text": "Hand-off of func_800EB1AC: best 110 (3 differing rows) in /tmp/dd-mm-h1/cands/f6_v1.c.\n\nRemaining rows (marker | target | candidate):\n  > |  | nop\n  r | sra $a0, $v0, 3 | sra $v0, $v0, 3\n  r | sll $v0, $a0, 3 | sll $v0, $v0, 3\n\nRegister pairs (explain_regs.py):\n  $v0 where the target has $a0 (2 rows):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 73 (3.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 73 (3.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 73 (3.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0).\n\nTried (approach: score):\n  - saved best (score 25): 25\n  - loop with the increment inside the test's branch, semantically the asm's loop (v = m+7 each pass): 110, one delay-slot nop differs\n  - increment before the early return or the test: 710 (reorg/loop rotation changes)\n  - while-loop spellings: 710\n  - sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (the function's profile) and -G8 -mips2 -O2: 25; sn-n64-272-0004 535; sn-n64-281 535; kmc 435\n\nFindings:\nTarget is SN 2.7.2 (the function's profile). Target loop: test table[a0] != 0 -> return a0 with v1 = a0 + 7 in the bnez delay slot; else loop: v0 = (v1 < 0) ? a0 + 14 : v1; a0 = v1 - (v0 >> 3) * 8; v1 = a0 + 7; repeat while table[a0] == 0. The saved best never updates its v2 (arg + 7) inside the loop, so it is not the asm's loop. Open: the delay-slot fill of addiu v1 into bnez, and the sra result landing in a0 (target) not v0 (tie to its dying operand).",
-  "by": "manual-1992539e111f4fb5",
-  "created_at": 1795700913.1284978,
-  "score_before": 25,
-  "score_after": 25
- },
- {
-  "function": "findPrevHudGroupWithCount",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Stuck at 25 (saved). See the hand-off note.",
-  "by": "manual-1992539e111f4fb5",
-  "created_at": 1795700921.150989,
-  "score_before": 25,
-  "score_after": 25
- },
- {
-  "function": "findPrevHudGroupWithCount",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Stopped: best rewrite 100 (saved 25 is better). The target is a wrap-around table search that returns a0 with the loop's a0 reassigned each pass (v1 = a0 + 7; v0 = v1 or a0 + 14 when v1 < 0; a0 = ((v0 >> 3) << 3) subtraction). The early return's delay slot and the v1 init are the extra nop; moving v1 before the test gives 700. Family chain stalls at 100.",
-  "by": "manual-07ebc2e5fe1a4983",
-  "created_at": 1795722066.803777,
-  "score_before": 25,
-  "score_after": 25
- },
- {
-  "function": "findNextHudGroupWithCount",
-  "text": "mm-h2 (Haiku): saved best 25 stays at 25; prove_chain --families all (350 children, 200 judged): no child under 25. Target: the parameter m (arg0) sits in $a0 and is the scanned index (the loop writes the modulo back into $a0), j = m+1 in $v1 is the loop test value, and D_80125FA0[m] is tested at top and bottom. explain_regs: pseudo 73 (the parameter, 10 refs, global) keeps $a0 by incoming-argument copy; the target has the counter in $v1. Clean rewrite (m = arg0; j = m + 1; do { t = j; if (j < 0) t = m + 8; m = j - ((t >> 3) * 8); j = m + 1; } while (D[m] == 0); return m;) scores 710: the guard before the loop is laid out as a jump to the bottom test, while the target keeps the top test with a pre-loop bnez. Gap: loop layout for a do-while behind an if-guard, and the parameter-to-counter register swap.",
-  "by": "manual-f67c7d6d6802481a",
-  "created_at": 1795700738.1223612,
-  "score_before": 25,
-  "score_after": 25
- },
- {
-  "function": "findNextHudGroupWithCount",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Plateau at 25 (see note).",
-  "by": "manual-f67c7d6d6802481a",
-  "created_at": 1795700741.109288,
-  "score_before": 25,
-  "score_after": 25
- },
- {
-  "function": "findNextHudGroupWithCount",
-  "text": "Small-model attempt at func_800EB1F4: 3 tries.\n  best 15 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 415 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 425 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 425 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 425 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\nSaved 25 -> 15 under own profile: quotient (var_v0 >> 3) stored in var_a0 before the subtraction (the target's sra into $a0). Tried: subtraction into index register (200, worse), rewrite of the do loop from the draft (910). Left: subu result and the addiu $v1,$a0,1 slot in the target's delay slot.",
-  "by": "manual-5bb6312c55ed42ea",
-  "created_at": 1795791320.2137358,
-  "score_before": 25,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:db8c0784496cef1f1ab431e7f317631ce6c90ff2b87d38a41c56df2ee5f877bc"
+  "function": "func_80235918_code_8022EED0",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 2; 84 differing rows (1 opcode, 61 register, 3 branch target, 2 operand, 2 reordered, 7 inserted, 8 deleted; advisory).\nTarget: move $t5, $a0\nCandidate: move $t4, $a1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $sp, $sp, -0x58\n  = sw $s0, 0x50($sp)\nr T: move $t5, $a0 | C: move $t4, $a1\nr T: move $t4, $a1 | C: move $t5, $a0\n  = andi $v0, $t5, 0xff\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nRevision 671e0bc6fe5d0538500d improved verified 2095 -> 2085 by using cached byte length `left` for the loop entry check. Tied: merging i=0 into branch expression, computing last from n rather than count, and comparing first ++i against count. Worsened: folding n++ into sentinel row assignment, widening id to s32. Next step: examine first remaining mismatch on this revision for branch/delay-slot scheduling before touching later loops.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796549893.4138129,
+  "score_before": 3405,
+  "score_after": 2085,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:fad7f2488c16a744e4692cc01712d18533ba901104af462b19e85afd392b98a4"
  }
 ]

@@ -20,9 +20,9 @@ M2C_UNK getPadInput();                            /* extern */
 M2C_UNK updateFlyCamera();              /* extern */
 extern s8 gAuxOverlayBssStart;
 
-void func_8022F444_code_8022EED0(s32 arg0) {
+/* Polls pad input and, when command is 2, flags the overlay and updates the fly camera. */ void handleFlyCameraCommand(s32 command) {
     getPadInput();
-    if ((arg0 & 0xFF) == 2) {
+    if ((command & 0xFF) == 2) {
         gAuxOverlayBssStart = 1;
         updateFlyCamera();
     }
