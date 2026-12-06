@@ -968,6 +968,14 @@
   "score_after": null
  },
  {
+  "function": "rmonGetRcpRegister",
+  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 212-byte function fingerprint 0e2086c0dad4028fca9dedd49661effd0f436536; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1795635845.803443,
+  "score_before": null,
+  "score_after": null
+ },
+ {
   "function": "__rmonGetSRegs",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 408-byte function fingerprint 623d6f096440483fbc5fd077b3ef699aee0def7a; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
@@ -1099,6 +1107,15 @@
   "score_before": 2698,
   "score_after": 2378,
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:70ef9fc9a5bb435e90507e4fddfd0de03d8de1ec6ae106bcc0943fcae472b7ac"
+ },
+ {
+  "function": "captureTimeBase",
+  "text": "Profile probe: this saved C scores 2144 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 2464 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1795636277.120286,
+  "score_before": 2464,
+  "score_after": 2144,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:7a7c71506d489ecb02dc4dd7a9b4c0ba8cfb3a1cb4e02d917f3a30ecadf2b908"
  },
  {
   "function": "atanTableAngle",
@@ -5404,6 +5421,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:6b55f14bf5f24d57209813c991ceac035e4661f1d66bf51a4bf6e59728fe186a"
  },
  {
+  "function": "captureTimeBase",
+  "text": "Best candidate 1025 uses a SplitTime union to store func_80075130's two return words directly, which matches the final global stores. Corrected signatures: func_800750F0(s64,s64) is the signed 64-bit comparator at 0x800750F0; func_80075130 returns s64; func_80075320 returns f64. Remaining target-only sequence is the explicit two-word logical right shift (addiu 0/1, two ANDs, srl/sll/or) plus one call-scheduling difference. A simple u64 time>>1 candidate scored 1235; explicit u64 word-mask reconstruction scored 2950; KMC O2/O1 mips2 and alternate compilers did not improve.\nSeparate u32 lo/hi with two-argument func_80075320 scored 1025; direct one-argument u64 shift scored 1235; u64 mask-based reconstruction scored 2950.\nBest candidate retains correct true-path time arguments and direct v0/v1 stores but has extra high-word extraction and andi/sll operations in the false path.",
+  "by": "opencode-hungerg-free-1",
+  "created_at": 1795899021.285967,
+  "score_before": 1775,
+  "score_after": 1025,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:7a7c71506d489ecb02dc4dd7a9b4c0ba8cfb3a1cb4e02d917f3a30ecadf2b908"
+ },
+ {
   "function": "atan2Angle",
   "text": "Matched with this shape: one s32 index variable holds 511 at entry and is later overwritten with `(ptr-base)>>1`; the initial pointer uses `(u16)index * 2` with u16* pointer arithmetic; loop is `while (step > 0) { ptr +=/-= step; step >>= 1; }`; final y>=0 block is `if (arg0 < 0) return 0x800-(index&0xFFFF); else return index&0xFFFF;` (inverted from m2c's draft) to get plain `bgez` not `bgezl`; and the pointer difference must go through a separate u32 temporary before shifting (`u32 diff = (u32)((s32)ptr-(s32)&table); index = diff >> 1;`) so the target computes `subu $v0,...` then `srl $a3,$v0,1`. Winning revision fcfeb41fd5cb16a1db42. abs(int) prototype needed.",
   "by": "opencode-hy4-flash-free-2",
@@ -9321,6 +9347,15 @@
   "score_after": 755
  },
  {
+  "function": "captureTimeBase",
+  "text": "Best now 1020 (80.7%), revision 26509bfc4b1c266b66d4: the saved-best structure with the else-branch hi/lo computed as in the target order. Still differs: first-branch compare emits `blez $v0,0x64` vs target `0x5c` (one extra instruction before the call; the candidate's `srl $v1,$s0,0` / `move $v0,$zero` pair comes from the (u32) casts of time). The else branch uses extra `and` rows: target computes (time&1) with a 0 hi half folded to `addiu $a0,$zero,0`, candidate keeps and-masking per-word. Tried: swapping the first call's arg order to (hi,lo) (1955 -> 1750 with the union-free rewrite), and `half = (time>>1)|(time&1)` with `seconds+seconds` (1750). Next step: write the else branch as a single u64 `half` expression with the time&1 term applied to the low word only, and check that the first call is func_80075320(hi, lo) with hi = (u32)(time>>32) taken from s0 directly.",
+  "by": "claude-haiku-2",
+  "created_at": 1795917436.877215,
+  "score_before": 1955,
+  "score_after": 1020,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7a7c71506d489ecb02dc4dd7a9b4c0ba8cfb3a1cb4e02d917f3a30ecadf2b908"
+ },
+ {
   "function": "appendLightSetupCommands",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session beyond reading the saved draft. The target has no $fp frame (leaf-style loop, -O1 shape), so the -O0 profile is unlikely. Saved best (score 205, revision 39f635e864567fb6a44a) has all arithmetic and control flow right, with 21 register rows and a missing leading `move $a1,$zero`. The saved draft does not compile (D_800AD1E4, D_800B2F68, D_800B2F60 declarations are wrong), so rebuild from the best revision via get_candidate, not from the draft shown. Next step: fix the declaration of D_800AD1E4 as a struct pointer and re-check the allocation of the loop index.",
   "by": "claude-haiku-7",
@@ -9952,6 +9987,15 @@
   "score_before": 415,
   "score_after": 415,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4ede23f2507e0ed70bb0a8efa9698531896167b2f283aa63ee41f48e0094b7a1"
+ },
+ {
+  "function": "captureTimeBase",
+  "text": "Release reason: the 1020 plateau needs a restructured else branch (u64 temporaries vs. the target's 32-bit word ops), which this session did not get to. Handoff as in the earlier note: best 1020 (revision 26509bfc4b1c); signed s64 time gives the same score. Next step: rewrite the else branch with u32 shifts of the saved hi/lo words, and check the 0x5c branch target.",
+  "by": "claude-haiku-6",
+  "created_at": 1795918404.220094,
+  "score_before": 1020,
+  "score_after": 1020,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7a7c71506d489ecb02dc4dd7a9b4c0ba8cfb3a1cb4e02d917f3a30ecadf2b908"
  },
  {
   "function": "initAssetHeap",
@@ -10715,6 +10759,15 @@
   "score_before": 1031,
   "score_after": 1031,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af241c77b11f9e9b1a10557bbeb5ad18ef4e5504571b3009cf19eb35d757d487"
+ },
+ {
+  "function": "captureTimeBase",
+  "text": "Tried the suggested u32-shift else branch (no u64 bit temporaries): scored 1280, worse than saved best 1020. The target's else branch needs the and-mask from the u64 low bit (`and` with a constant 1 on both words) in the form the saved best already has, so the plain u32 version loses that structure. Still differs from saved best: branch target 0x5c vs 0x64 at the first blez, and the extra srl/move rows from the (u32) casts. Next step: keep the saved best (26509bfc4b1c266b66d4) and try a different cast on the osGetTime result for the first test (e.g. compare the signed s64 value via a separate s32 flag) rather than rewriting the else branch.",
+  "by": "claude-haiku-1",
+  "created_at": 1795919393.030288,
+  "score_before": 1020,
+  "score_after": 1020,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7a7c71506d489ecb02dc4dd7a9b4c0ba8cfb3a1cb4e02d917f3a30ecadf2b908"
  },
  {
   "function": "updateRacerPositionRecord",
@@ -12915,6 +12968,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aadeb63c7806b29d886b5b54072073dd1fb49c710aadc104507e995fda015e14"
  },
  {
+  "function": "captureTimeBase",
+  "text": "Best 160. Only diff: target mul.d; jal; nop vs candidate jal; mul.d. Twin func_80065A08 matched has same shape via struct-field store. Try a cast/pointer store to globals, or another compiler profile.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795922584.050658,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7a7c71506d489ecb02dc4dd7a9b4c0ba8cfb3a1cb4e02d917f3a30ecadf2b908"
+ },
+ {
   "function": "fillHudGroupIds",
   "text": "Session haiku-5 (claude-haiku-5-5): 3 more compiles, none better than saved 820. Clean rewrites from the target asm (s1 counter, s2 = s1 byte index, s4 = (s2!=0) hoisted outside the retry do-while, inner for over k<s1 setting s0) score 1953 (u8 s1/s2/k), 2103 (u8 s1 with while loop), 1953 (s32 s0/s4/k). All add a 6th callee-saved register (copy of arg0 into s5, or s3 holding a copy), giving frame 0x30 instead of the target's 0x28, and the hoisted s4 gets moved to s5/s3. Next step: keep arg0 live in $s3 with no copy by making the modulo the only use of arg0 and dropping the separate r temp (e.g. store `D_80125FA8[func_80058C94() % arg0]` directly into the byte), then check whether s4 is still a 5th reg; or start from saved 820 under try_compiler sn-n64-272-0001 (760) as the brief suggests.",
   "by": "claude-haiku-2",
@@ -13143,6 +13205,15 @@
   "score_before": 35,
   "score_after": 35,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4b6c33ec014fa993bba699cebdc80c523e86acdb642610b10092953296b92c1e"
+ },
+ {
+  "function": "captureTimeBase",
+  "text": "Score 160, only 3 rows: target mul.d then jal func_80075130 then nop; ours jal then mul.d in delay slot. All else byte-identical. Matched twin func_80065A08 uses identical inline expression/s64 return and still gets nop; adopting its structure kept same diff (be108bb4c9fc8). Failed: cast, separate f=f*D, do/while around mul and around call, reversed operands, flags -fno-schedule-insns{,2}/-fno-gcse/-fno-peephole/-fno-strength-reduce (all 160), -O2 (585), Pair struct return (808). Saved_best e27feb5b restored.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795923695.521781,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7a7c71506d489ecb02dc4dd7a9b4c0ba8cfb3a1cb4e02d917f3a30ecadf2b908"
  },
  {
   "function": "func_8003A194",
@@ -13818,6 +13889,15 @@
   "created_at": 1795930379.581981,
   "score_before": 3476,
   "score_after": 3476
+ },
+ {
+  "function": "captureTimeBase",
+  "text": "Best 160 (revision e27feb5b1854). Only diff: target keeps `ldc1; mul.d $f12,$f0,$f12; jal func_80075130; nop` (no delay-slot fill), ours fills the jal delay slot with mul.d. Tried this session: scaled-temp and inlined `seconds * D_80027180` argument forms (both 160, same diff). sn-n64-272-0001-as0004 gives 909 (-O2 frame, wrong profile). Next step: find a source form that stops GCC filling the delay slot with a call-argument producer, e.g. multiply feeding the call via a cast through a second union, or accept as a non-match.",
+  "by": "claude-haiku-3",
+  "created_at": 1795930405.343773,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7a7c71506d489ecb02dc4dd7a9b4c0ba8cfb3a1cb4e02d917f3a30ecadf2b908"
  },
  {
   "function": "buildSelectableSlotList",
@@ -15397,6 +15477,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8b8f49abafead31605de43133e6a70dd2c793315f6142b8545955129641adda8"
  },
  {
+  "function": "captureTimeBase",
+  "text": "Range check #143: this function's C matches with SN64 GCC 2.7.2 (0001 + 0004 assembler) -G0 -mips3 -O1, but its neighbours are built by the project's compiler (they say so). Look for C that matches with the project's compiler.",
+  "by": "autopilot",
+  "created_at": 1795933386.078513,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7a7c71506d489ecb02dc4dd7a9b4c0ba8cfb3a1cb4e02d917f3a30ecadf2b908"
+ },
+ {
   "function": "allocPolySlot",
   "text": "Tried this session (all worse than saved best 1480): (a) key-based c8af rewrite 2855 (best of my tries, same as before); (b) signed `(arg0 & 0xFF)` inline without u32 key -> slti instead of target sltiu (4215); (c) u16 a2 with (s16)a2 returns and s32 cur -> 4820. Findings: target needs `u32 key = arg0` (sltiu unsigned compare, key kept in $a3 via move). Every candidate gets an unexplained `addiu $sp,$sp,-8` frame that the target lacks; not caused by key, cur, a2 types tried so far. The saved best 1480 is an m2c-style draft (do-while/goto) that is not clean.\nremoving the -8 frame: test whether the while loop on cur or the return-a2 duplicates cause the stack slot (e.g. rewrite the loop as for/goto or drop cur entirely by using D_80117432 directly)\nnot yet tested; (c) type-only change worsened to 4820",
   "by": "claude-haiku-3",
@@ -16084,6 +16173,15 @@
   "score_before": 3476,
   "score_after": 395,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7e2816f4ddd480847b6c516dcc022a9be1324b96c7bb51452dd89beafa30b972"
+ },
+ {
+  "function": "captureTimeBase",
+  "text": "Range check #144: this function's C matches with SN64 GCC 2.7.2 (0001 + 0004 assembler) -G0 -mips3 -O1, but its neighbours are built by the project's compiler (they say so). Look for C that matches with the project's compiler.",
+  "by": "autopilot",
+  "created_at": 1795935209.067511,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7a7c71506d489ecb02dc4dd7a9b4c0ba8cfb3a1cb4e02d917f3a30ecadf2b908"
  },
  {
   "function": "drawObjectPartsWide",
@@ -24127,7 +24225,7 @@
   "score_after": 201
  },
  {
-  "function": "func_80088A2C",
+  "function": "drainEventQueue",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 515 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 2346 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795830129.552087,
@@ -24255,7 +24353,7 @@
   "score_after": 1536
  },
  {
-  "function": "func_8008BA9C",
+  "function": "setSlotFlagsByOwner",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 875 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (another optimisation level of its compiler), the saved C scores 2302 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795831263.043006,
@@ -24415,7 +24513,7 @@
   "score_after": 400
  },
  {
-  "function": "func_80090954",
+  "function": "loadSampleBankById",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 680 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (another optimisation level of its compiler), the saved C scores 1806 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795832098.5264919,
@@ -24487,7 +24585,7 @@
   "score_after": 1761
  },
  {
-  "function": "func_80088B00",
+  "function": "dispatchEventRecord",
   "text": "Profile probe: this saved C scores 3322 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (11 of its 12 nearest matched neighbours were built with it), 3946 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795832282.646234,
@@ -25183,7 +25281,7 @@
   "score_after": 1761
  },
  {
-  "function": "func_80088B00",
+  "function": "dispatchEventRecord",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 3462 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -fno-expensive-optimizations -g (another optimisation level of its compiler), 4141 under its own settings (the saved C: 3351); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795887749.335181,
@@ -26715,6 +26813,14 @@
   "score_before": 395,
   "score_after": 375,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7e2816f4ddd480847b6c516dcc022a9be1324b96c7bb51452dd89beafa30b972"
+ },
+ {
+  "function": "captureTimeBase",
+  "text": "Range check #146: this function's C matches with SN64 GCC 2.7.2 (0001 + 0004 assembler) -G0 -mips3 -O1, but its neighbours are built by the project's compiler (they say so). Look for C that matches with the project's compiler.",
+  "by": "autopilot",
+  "created_at": 1795983899.3959901,
+  "score_before": 160,
+  "score_after": 0
  },
  {
   "function": "updateRaceHudSlotQueue",
@@ -55891,109 +55997,12 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:b58178acd9c13141eacca26a145388e925e31e128b638bb289bb27694e041c76"
  },
  {
-  "function": "captureTimeBase",
-  "text": "Profile probe: this saved C scores 2144 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 2464 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1795636277.120286,
-  "score_before": 2464,
-  "score_after": 2144,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:7a7c71506d489ecb02dc4dd7a9b4c0ba8cfb3a1cb4e02d917f3a30ecadf2b908"
- },
- {
-  "function": "captureTimeBase",
-  "text": "Best candidate 1025 uses a SplitTime union to store func_80075130's two return words directly, which matches the final global stores. Corrected signatures: func_800750F0(s64,s64) is the signed 64-bit comparator at 0x800750F0; func_80075130 returns s64; func_80075320 returns f64. Remaining target-only sequence is the explicit two-word logical right shift (addiu 0/1, two ANDs, srl/sll/or) plus one call-scheduling difference. A simple u64 time>>1 candidate scored 1235; explicit u64 word-mask reconstruction scored 2950; KMC O2/O1 mips2 and alternate compilers did not improve.\nSeparate u32 lo/hi with two-argument func_80075320 scored 1025; direct one-argument u64 shift scored 1235; u64 mask-based reconstruction scored 2950.\nBest candidate retains correct true-path time arguments and direct v0/v1 stores but has extra high-word extraction and andi/sll operations in the false path.",
-  "by": "opencode-hungerg-free-1",
-  "created_at": 1795899021.285967,
-  "score_before": 1775,
-  "score_after": 1025,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:7a7c71506d489ecb02dc4dd7a9b4c0ba8cfb3a1cb4e02d917f3a30ecadf2b908"
- },
- {
-  "function": "captureTimeBase",
-  "text": "Best now 1020 (80.7%), revision 26509bfc4b1c266b66d4: the saved-best structure with the else-branch hi/lo computed as in the target order. Still differs: first-branch compare emits `blez $v0,0x64` vs target `0x5c` (one extra instruction before the call; the candidate's `srl $v1,$s0,0` / `move $v0,$zero` pair comes from the (u32) casts of time). The else branch uses extra `and` rows: target computes (time&1) with a 0 hi half folded to `addiu $a0,$zero,0`, candidate keeps and-masking per-word. Tried: swapping the first call's arg order to (hi,lo) (1955 -> 1750 with the union-free rewrite), and `half = (time>>1)|(time&1)` with `seconds+seconds` (1750). Next step: write the else branch as a single u64 `half` expression with the time&1 term applied to the low word only, and check that the first call is func_80075320(hi, lo) with hi = (u32)(time>>32) taken from s0 directly.",
-  "by": "claude-haiku-2",
-  "created_at": 1795917436.877215,
-  "score_before": 1955,
-  "score_after": 1020,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7a7c71506d489ecb02dc4dd7a9b4c0ba8cfb3a1cb4e02d917f3a30ecadf2b908"
- },
- {
-  "function": "captureTimeBase",
-  "text": "Release reason: the 1020 plateau needs a restructured else branch (u64 temporaries vs. the target's 32-bit word ops), which this session did not get to. Handoff as in the earlier note: best 1020 (revision 26509bfc4b1c); signed s64 time gives the same score. Next step: rewrite the else branch with u32 shifts of the saved hi/lo words, and check the 0x5c branch target.",
-  "by": "claude-haiku-6",
-  "created_at": 1795918404.220094,
-  "score_before": 1020,
-  "score_after": 1020,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7a7c71506d489ecb02dc4dd7a9b4c0ba8cfb3a1cb4e02d917f3a30ecadf2b908"
- },
- {
-  "function": "captureTimeBase",
-  "text": "Tried the suggested u32-shift else branch (no u64 bit temporaries): scored 1280, worse than saved best 1020. The target's else branch needs the and-mask from the u64 low bit (`and` with a constant 1 on both words) in the form the saved best already has, so the plain u32 version loses that structure. Still differs from saved best: branch target 0x5c vs 0x64 at the first blez, and the extra srl/move rows from the (u32) casts. Next step: keep the saved best (26509bfc4b1c266b66d4) and try a different cast on the osGetTime result for the first test (e.g. compare the signed s64 value via a separate s32 flag) rather than rewriting the else branch.",
-  "by": "claude-haiku-1",
-  "created_at": 1795919393.030288,
-  "score_before": 1020,
-  "score_after": 1020,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7a7c71506d489ecb02dc4dd7a9b4c0ba8cfb3a1cb4e02d917f3a30ecadf2b908"
- },
- {
-  "function": "captureTimeBase",
-  "text": "Best 160. Only diff: target mul.d; jal; nop vs candidate jal; mul.d. Twin func_80065A08 matched has same shape via struct-field store. Try a cast/pointer store to globals, or another compiler profile.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795922584.050658,
-  "score_before": 160,
-  "score_after": 160,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7a7c71506d489ecb02dc4dd7a9b4c0ba8cfb3a1cb4e02d917f3a30ecadf2b908"
- },
- {
-  "function": "captureTimeBase",
-  "text": "Score 160, only 3 rows: target mul.d then jal func_80075130 then nop; ours jal then mul.d in delay slot. All else byte-identical. Matched twin func_80065A08 uses identical inline expression/s64 return and still gets nop; adopting its structure kept same diff (be108bb4c9fc8). Failed: cast, separate f=f*D, do/while around mul and around call, reversed operands, flags -fno-schedule-insns{,2}/-fno-gcse/-fno-peephole/-fno-strength-reduce (all 160), -O2 (585), Pair struct return (808). Saved_best e27feb5b restored.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795923695.521781,
-  "score_before": 160,
-  "score_after": 160,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7a7c71506d489ecb02dc4dd7a9b4c0ba8cfb3a1cb4e02d917f3a30ecadf2b908"
- },
- {
-  "function": "captureTimeBase",
-  "text": "Best 160 (revision e27feb5b1854). Only diff: target keeps `ldc1; mul.d $f12,$f0,$f12; jal func_80075130; nop` (no delay-slot fill), ours fills the jal delay slot with mul.d. Tried this session: scaled-temp and inlined `seconds * D_80027180` argument forms (both 160, same diff). sn-n64-272-0001-as0004 gives 909 (-O2 frame, wrong profile). Next step: find a source form that stops GCC filling the delay slot with a call-argument producer, e.g. multiply feeding the call via a cast through a second union, or accept as a non-match.",
-  "by": "claude-haiku-3",
-  "created_at": 1795930405.343773,
-  "score_before": 160,
-  "score_after": 160,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7a7c71506d489ecb02dc4dd7a9b4c0ba8cfb3a1cb4e02d917f3a30ecadf2b908"
- },
- {
-  "function": "captureTimeBase",
-  "text": "Range check #143: this function's C matches with SN64 GCC 2.7.2 (0001 + 0004 assembler) -G0 -mips3 -O1, but its neighbours are built by the project's compiler (they say so). Look for C that matches with the project's compiler.",
-  "by": "autopilot",
-  "created_at": 1795933386.078513,
-  "score_before": 160,
-  "score_after": 160,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7a7c71506d489ecb02dc4dd7a9b4c0ba8cfb3a1cb4e02d917f3a30ecadf2b908"
- },
- {
-  "function": "captureTimeBase",
-  "text": "Range check #144: this function's C matches with SN64 GCC 2.7.2 (0001 + 0004 assembler) -G0 -mips3 -O1, but its neighbours are built by the project's compiler (they say so). Look for C that matches with the project's compiler.",
-  "by": "autopilot",
-  "created_at": 1795935209.067511,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7a7c71506d489ecb02dc4dd7a9b4c0ba8cfb3a1cb4e02d917f3a30ecadf2b908"
- },
- {
-  "function": "captureTimeBase",
-  "text": "Range check #146: this function's C matches with SN64 GCC 2.7.2 (0001 + 0004 assembler) -G0 -mips3 -O1, but its neighbours are built by the project's compiler (they say so). Look for C that matches with the project's compiler.",
-  "by": "autopilot",
-  "created_at": 1795983899.3959901,
-  "score_before": 160,
-  "score_after": 0
- },
- {
-  "function": "rmonGetRcpRegister",
-  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 212-byte function fingerprint 0e2086c0dad4028fca9dedd49661effd0f436536; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
-  "by": "autopilot",
-  "created_at": 1795635845.803443,
-  "score_before": null,
-  "score_after": null
+  "function": "func_802341DC_code_8022EED0",
+  "text": "Kept 125. Duplicated mask with goto produced an extra jump and worse allocation (830); staging shared mask via comma expression scored 415. Second-loop staging alone scored 135. Next step: inspect dbr and jump2 dumps for why duplicated index masks fail to become a common delay-slot instruction.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796540898.526023,
+  "score_before": 125,
+  "score_after": 125,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:9d2f2e15360b46a738ee6c17b34d7b638963bbc9197b784b04e4104c4ca2b40e"
  }
 ]

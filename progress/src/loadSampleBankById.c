@@ -27,7 +27,7 @@ typedef struct {
     s32 m34;
 } Rec_func_80090954_D_800CCFA0;
 
-s32 func_80090954(s32 arg0) {
+s32 loadSampleBankById(s32 arg0) {
     if (arg0 >= D_8009ABB0) {
         return 1;
     }

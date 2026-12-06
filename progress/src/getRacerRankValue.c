@@ -4,8 +4,8 @@ extern s32 racersFinished;
 extern s32 raceObjectCount;
 extern u8 D_8009328D;
 extern s16 D_800941B0[];
-extern s16 D_80094120[];
-extern s16 D_80094030[];
+extern s16 gRaceStandardsB[];
+extern s16 gRaceStandardsA[];
 extern s16 D_80094250;
 extern void *gameState;
 
@@ -35,9 +35,9 @@ extern void *gameState;
         cupIndex = ((u8 *)gameState)[0x2950];
         courseIndex = ((u8 *)gameState)[0x2951];
         if (raceMode == 1) {
-            value = D_80094120[cupIndex * 5 + courseIndex];
+            value = gRaceStandardsB[cupIndex * 5 + courseIndex];
         } else {
-            value = D_80094030[((rank * 16 - rank) * 2) + (cupIndex * 5 + courseIndex)];
+            value = gRaceStandardsA[((rank * 16 - rank) * 2) + (cupIndex * 5 + courseIndex)];
         }
     } else {
         value = rank * 0x64 + 0xE10;

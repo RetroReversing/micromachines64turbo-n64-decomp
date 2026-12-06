@@ -8,7 +8,7 @@ typedef struct {
     u8 pad1[0xE8];
 } Rec;
 
-void func_8008BA9C(s32 arg0, s32 arg1, s32 arg2) {
+void setSlotFlagsByOwner(s32 arg0, s32 arg1, s32 arg2) {
     s32 sp0;
     Rec *sp4;
 
