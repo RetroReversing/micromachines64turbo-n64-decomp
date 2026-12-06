@@ -3,7 +3,7 @@ s32 updateRaceObjects();
 s32 updateCameraFocus();
 s32 updateAllRacers();
 s32 updateRaceObjectSounds();
-s32 func_80040C44();
+s32 swapPaletteRedBlue();
 s32 updateCameraAssistSway();
 s32 updateRaceSequence();
 s32 func_8005EA88();
@@ -46,7 +46,7 @@ char __repair_stack_padding[8];
             updateCameraFocus(cameraState);
             updateCameraChannels(cameraState);
             frameIndex += 1;
-            func_80040C44();
+            swapPaletteRedBlue();
             D_800AD1D0 += 1;
         } while (frameIndex < D_800932A0);
     }

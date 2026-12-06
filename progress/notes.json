@@ -5065,7 +5065,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:39bb22f3c42cd152baf32f6b598a30b123d5a0b55d5c99e1e1adad0d0c93b944"
  },
  {
-  "function": "func_80040C44",
+  "function": "swapPaletteRedBlue",
   "text": "Hard, heavily explored (36 attempts, best 755). Confirmed target shape from assembly: 48 insns; hoisted outside loop in this order: t6=&D_800B2830, t5=&D_800B2830+2, t4=0x8000, t3=&D_800B2CB8, t2=&D_800B2CBA, t1=i (starts with move $t1,$zero). Loop: i=0,2,...,14; a3=i*2 (sll $a3,$t1,1) is a BYTE offset added to u16 bases; *p+=0x22; *(p+1)=0x8000; then two separate lhu of each source (defeat CSE with volatile/helpers), store dst0 (sh, 16-bit) and dst1 (s16). Target computes dst0 address `addu $t0,$a3,$t3` LATE, after `srl $a1,$v1,15`, not at the top of the bit-expression. Tried: (1) clean for-loop with u16 bases -> 3170 (wrong base for +2, single loads, early dst0), (2) saved_best with all pointer arithmetic rewritten as char* offsets -> 1865: removes the bogus `sll $a3,$t1,3` but shifts every register and hoists dst0 address too early. Saved best 2ac73eb912409d3e183d (score 755) is restored and retained.\nchanged temp_v1/temp_a2/temp2 and the s16 store to (char*)&SYM + temp_a3, keeping __repair_inline/inline_fn helpers; judged score 1865 (vs 755 baseline)\nextra `sll $a3,$t1,3` disappeared, but base registers shifted t6->t5/t5->t4/t3->t2 and `addu $t0,$a3,$t2` moved to row 17 (target has no instruction there; target computes dst0 late)",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795891238.1502342,
@@ -5137,7 +5137,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:ffa218de0a97fe8ff3d54cf1f5b8e9790473d4bad98ee1c16039fcfa54166871"
  },
  {
-  "function": "func_80040C44",
+  "function": "swapPaletteRedBlue",
   "text": "Cannot get closer within the no-improvement budget. Best remains 755. Baseline has an extra sll by 3, sw instead of sh, a missing input reload, early output-address setup and swapped masks in the second expression. Direct volatile-array and scalar/byte-pointer rewrites scored 2975, 1980 and 2210; the latter also aliased D_800B2CB8 and D_800B2CBA to one address. Saved best has been restored.",
   "by": "opencode-hungerg-free-1",
   "created_at": 1795894301.319027,
@@ -9339,7 +9339,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ffa218de0a97fe8ff3d54cf1f5b8e9790473d4bad98ee1c16039fcfa54166871"
  },
  {
-  "function": "func_80040C44",
+  "function": "swapPaletteRedBlue",
   "text": "No compile this session. Saved best 755 (rev 2ac73eb912409d3e183d). Known: target hoists addresses (&D_800B2830, +2, &D_800B2CB8, &D_800B2CBA) before the loop; the candidate's sw/sh and extra sll by 3 differ. Handoff from earlier agents still applies: try_local_repairs on the hoisted-address and store-width rows.",
   "by": "claude-haiku-6",
   "created_at": 1795917436.856288,
@@ -10052,7 +10052,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e4243507586f6867e0f93757139d565c1b126e5c8adb744dfef7f0c2c4e642fe"
  },
  {
-  "function": "func_80040C44",
+  "function": "swapPaletteRedBlue",
   "text": "(claude-haiku-7) Clean rewrite beats the saved 755 candidate only in structure, not score. Best this session: 2060 (rev a22b37ef64a9fe1c0622): loop i step 2, o=i*2, four hoisted u8* bases (&D_800B2830, &D_800B2832, &D_800B2CB8, &D_800B2CBA), k=0x8000 hoisted before b3. Remaining diffs: target loads *v with lhu into $v0 for the andi and $v1 for the shifts; ours loads into $a0 and andi goes to $v1 (register order), plus hoisted-constant register order. Tried and worse: single pointer base + off (3375), base-pointer version with inline 0x8000 (2235). Next step: try_local_repairs on the register rows of a22b37ef64a9fe1c0622, or write the and-mask as (*v & 0x1F) computed before the store to +0x22.\nfour hoisted u8* bases with o=i*2 and hoisted k=0x8000\nscore 2060, register-only diffs remain (lhu into $a0 vs $v0)",
   "by": "claude-haiku-7",
   "created_at": 1795918515.569865,
@@ -10918,7 +10918,7 @@
   "score_after": 830
  },
  {
-  "function": "func_80040C44",
+  "function": "swapPaletteRedBlue",
   "text": "Best this claim: 2230 (53.5%), rev ce73c735c17c99b54604. Structure: loop var t1 step 2, off = t1<<1, four u8* bases (&D_800B2830, &D_800B2832, &D_800B2CB8, &D_800B2CBA) set before the loop (needs separate extern for D_800B2832, not +2 from D830, which gives a wrong address-computation shape). Remaining diff: target reloads *(b0+off) with lhu per term (lhu v0 for andi 0x1F, lhu v1 for shifts); ours loads once into a temp. Tried: reloading per term in one expression (2325, worse; the compiler then reuses a0 and adds extra addu). Also the handoff's draft (m2c, 'repair_inline' helper) fails to compile (undeclared D_800B2CB8 in that source). Next step: keep the 2230 source, split the `*p += 0x22` / store into the form the target uses (lhu v0,(v1); addiu; sh) and reload only for the `& 0x1F` term; also `ori $t4,0x8000` is hoisted before the base setup in the target.",
   "by": "claude-haiku-5",
   "created_at": 1795919573.755002,
@@ -11470,7 +11470,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dacf2a60635fd5a88caa4e01f624d91e1c48a0ca94adfc05f717cd7ffd895f4b"
  },
  {
-  "function": "func_80040C44",
+  "function": "swapPaletteRedBlue",
   "text": "Best remains score 755 (source kept as saved_best, revision b58e59a81f94d28acb57). Full target decoded: 5 loop-invariant base registers hoisted in first-use order t6=&D_800B2830, t5=&D_800B2830+2, t4=0x8000, t3=&D_800B2CB8, t2=&D_800B2CBA; loop is `sll a3,t1,1; ...; addiu t1,t1,2; slti v0,t1,0x10; bnez v0,loop; sh a1,0(a3)` (second store in delay slot, a3 reused as the D_800B2CBA base). D_800B2CB8 store is 16-bit `sh`, not `sw`. Each result block reads its source u16 twice: first `lhu v0` for `&0x1F`, then `lhu v1` for `>>15`, `>>9`, `&0x3E0`; result = (v>>15) | (((v&0x1F)<<11) | (v&0x3E0)) | ((v>>9)&0x3E). Tested and rejected: (1) clean char* byte-offset rewrite with u16[] globals \u2014 score 2015, prologue register order wrong (t5 instead of t6) and D_800B2CBA base not hoisted; (2) 755 source with char* arithmetic \u2014 1865; (3) same with u8 globals \u2014 1865 (identical output to #2). Best new experiment: declare the three globals as `u16` and set `temp_a3 = var_t1` (NOT var_t1*2) so the u16 pointer scaling itself emits `sll a3,t1,1`; combined with 755's inline-helper read pattern this scored 920 with 48 insns (revision e33bf92f98d0ab850309) \u2014 its remaining diff is 22 register rows plus `move a0,v0` where target has the second `lhu v1,(v1)`. Need to force a genuine second load (target has two lhu of the same address; GCC CSE collapses the helper read into a move). Revive from that 920 source rather than the 755 one.\nu16 globals + temp_a3=var_t1 + inline_fn(ptr)&0x1F read before *ptr, plus u16* result store\nscore 920 (48 insns, correct shift-1 and sh); second source read became `move a0,$v0` instead of target's second `lhu v1,($v1)`; register allocation differs in ~22 rows",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795920405.049134,
@@ -12660,7 +12660,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:52e2e6ff0e0ae05d229ede8ef0f9b8adab17791b81a32cbccbcee8af33e7f0f8"
  },
  {
-  "function": "func_80040C44",
+  "function": "swapPaletteRedBlue",
   "text": "Best 445 (rev 7723921c): u16 externs for D_800B2830/D_800B2832/D_800B2CB8/D_800B2CBA and `temp_a3 = var_t1` with u16* pointer arithmetic gives the target's 5 hoisted bases (t6..t2), single `sll a3,t1,1`, sh stores and correct first-term OR chain. Remaining: (1) target first term has TWO lhu of *temp_v1 (v0 for &0x1F, v1 for shifts); ours CSEs to one lhu (48 vs 47 insns, branch off by one). (2) `addu t0,a3,t3` is emitted too early in ours (row 17 vs target row 23). (3) second term masks/register assignment differ: target lhu v0/(a2),andi v0; lhu v1/(a2); srl a0,v1,9; srl a1,v1,15; andi v1,v1,3E0; andi a0,a0,3E; ours uses a0 for the raw load and v1 for >>9. Tried and worse: `temp_v1_2 = inline_fn(temp_v1)` pointer helper forces a 2nd load but scores 575 (`move a0,v1` instead of target lhu v1, and a0/a1 shift roles swapped); `__repair_inline` on mask operand 1225; volatile pointers 1100/1025/1090; moving temp2 assignment alone 595; symmetric second term 720; s32 globs 755; char* arithmetic 1865.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795922241.454016,
@@ -19941,7 +19941,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:219c53f36682ba4f0f3e44eff8465aeb597f77a1724e62a35a2b9eff6a82f547"
  },
  {
-  "function": "func_80040C44",
+  "function": "swapPaletteRedBlue",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed in a batch but not attempted; no compile was run. Please reclaim it fresh.",
   "by": "claude-haiku-1",
   "created_at": 1795945978.795975,
@@ -26268,7 +26268,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e6b7d1cd15a408619ed7d16ecf48bd1e3f217bda766a0ad4d5f9da707b56d000"
  },
  {
-  "function": "func_80040C44",
+  "function": "swapPaletteRedBlue",
   "text": "Best 335 rev 48a457b: first term matches target exactly. Fix: mask read FIRST as volatile cast (`temp4 = (*(volatile u16*)temp_v1) & 0x1F;`), then plain shift read via `__repair_inline(*temp_v1)`. Worse: plain-first/volatile-second 555; volatile externs 2940; second-block volatile mask 595; fresh temp3b/temp4b helper-first 665; helper swaps 690/790. Remaining 14 rows: addu t0,a3,t3 too early; second term loads reversed and masks swapped (target lhu v0/andi/lhu v1/srl a0,srl a1/addu a3/andi v1,3E0/andi a0,3E). Reusing temp3/temp4 in second block wrecked first-block registers.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1795981047.000798,
@@ -27594,7 +27594,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6b55f14bf5f24d57209813c991ceac035e4661f1d66bf51a4bf6e59728fe186a"
  },
  {
-  "function": "func_80040C44",
+  "function": "swapPaletteRedBlue",
   "text": "Best 315. Remaining 12 rows are scheduling: addu t0,a3,t3 too early; second-block shift read before mask read; addu a3,a3,t2 too early. Verified mask swap 335->315; moving temp2 later unchanged. Failed: first-block volatile/inline idiom copied to second block (595/810), new temp4b (510), inline_fn-only (455). SN64 gives same diff.",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1795990108.2332869,
@@ -27901,7 +27901,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
  },
  {
-  "function": "func_80040C44",
+  "function": "swapPaletteRedBlue",
   "text": "Matched at revision adb56febb26d0234e417. The two bitfield-packing blocks (write to D_800B2CB8 and D_800B2CBA) must use identical C idioms with FRESH temporaries each: `temp4 = (*(volatile u16 *)ptr) & 0x1F;` (mask read first, volatile), `row = __repair_inline(*ptr);` (plain shift read via identity helper), then `temp3 = row >> 9; temp = row >> 15;` and the address temp computed before the store. Using a statement expression `({ inline_fn(temp_a2); })` for the second block's mask left the shift read first and the address add too early (score 275). Only changing the mask to volatile in the second block also failed (595); the whole fresh-temporary mirror is required.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1795991734.762742,
