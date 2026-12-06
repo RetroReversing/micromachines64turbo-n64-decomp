@@ -9,7 +9,7 @@ extern char padCurStickY[];
 extern char D_8009B658[];
 extern char D_8009B65A[];
 extern char D_8009B65B[];
-extern char racerSlotTable[];
+extern char padInputTable[];
 extern char D_8009B682[];
 extern char D_8009B684[];
 extern char D_8009B686[];
@@ -28,7 +28,7 @@ extern char siEventMesgQueue[];
     slot = 0;
     do {
         slotOffset = ((slot * 2) + slot) * 8;
-        *(s16 *)(racerSlotTable + slotOffset) = 0;
+        *(s16 *)(padInputTable + slotOffset) = 0;
         *(s16 *)(D_8009B682 + slotOffset) = 0;
         *(s16 *)(D_8009B684 + slotOffset) = 0;
         *(s16 *)(D_8009B686 + slotOffset) = 0;

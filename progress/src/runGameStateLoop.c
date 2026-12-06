@@ -22,7 +22,7 @@ s32 setClearColor();
 s32 gfxEmitClearFrame();
 s32 updateTimedFadeLevel();
 s32 drawScreenFadeOverlay();
-s32 func_8002CF68();
+s32 saveKeyCheckStub();
 s32 resetGameSession();
 s32 updateRaceFrame();
 s32 drawSceneFrame();
@@ -265,7 +265,7 @@ for (;;)
                 var_s4 = 0;
                 initAssetHeap();
                 setSaveKeys(0x3544, 0x4E563345);
-                func_8002CF68();
+                saveKeyCheckStub();
                 setupRaceStart(0U);
                 D_800932B9 = one;
                 D_800AD1D2 = 0;

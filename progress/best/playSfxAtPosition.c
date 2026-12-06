@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 extern s32 D_80125340[3];
 s32 tryAllocVoiceSlot();
 s32 squaredLengthS32Vec3();
-s32 func_80030D1C();
+s32 setActiveSoundBank();
 s16 lookupSoundTableValue();
 s8 mapSfxIdToSlot();
 s32 countSlotsByFilter();
@@ -77,27 +77,27 @@ void playSfxAtPosition(s16 arg0, s16 arg1, s16 arg2, void *arg3) {
             if (arg0 < 0x32) {
                 if ((gSoundTableMode == 2) && ((u32) ((unsigned short)(arg0 - 0x18)) < 6U)) {
                     var_s3 = segmentDTableIndex;
-                    func_80030D1C(2);
+                    setActiveSoundBank(2);
                     var_s2 = *(u16 *)(D_80093958 + (arg0 * 2));
                     var_v0 = var_s2 << 0x10;
                 } else {
                     var_s3 = segmentBTableIndex;
-                    func_80030D1C(1);
+                    setActiveSoundBank(1);
                     var_s2 = *(u16 *)(D_80093710 + ((s32) (arg0 << 0x10) >> 0xF));
                     var_v0 = var_s2 << 0x10;
                 }
             } else {
                 if (arg0 == 0x64) {
                     var_s3 = segmentBTableIndex;
-                    func_80030D1C(1);
+                    setActiveSoundBank(1);
                     var_s2 = 3;
                 } else if (arg0 == 0x65) {
                     var_s3 = segmentBTableIndex;
-                    func_80030D1C(1);
+                    setActiveSoundBank(1);
                     var_s2 = 4;
                 } else {
                     var_s3 = segmentDTableIndex;
-                    func_80030D1C(2);
+                    setActiveSoundBank(2);
                     var_s2 = lookupSoundTableValue(arg0);
                 }
                 var_v0 = var_s2 << 0x10;
@@ -160,7 +160,7 @@ block_14:
                     } else {
                         if (arg0 == 0x3E) {
                             temp_s3 = segmentBTableIndex;
-                            func_80030D1C(1);
+                            setActiveSoundBank(1);
                             temp_v0 = tryAllocVoiceSlot(*(s32 *)(gAssetSlots + ((s32) (temp_s3 << 0x10) >> 0xE)), D_80093756);
                             setSlotLevelByObjectId(temp_v0, (s32) ((f32) var_s1 * D_80025E00));
                             var_a1_2 = 5.0f;

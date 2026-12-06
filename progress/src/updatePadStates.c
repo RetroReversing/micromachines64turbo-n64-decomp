@@ -27,7 +27,7 @@ extern char padPrevStickY[];
 extern char D_8009B658[];
 extern char D_8009B65A[];
 extern char D_8009B65B[];
-extern char racerSlotTable[];
+extern char padInputTable[];
 
 /* Advances the poll counter, refreshes each pad's current and previous state, and marks pads with no input as connected in contConnectedMask. */ s32 *updatePadStates(void) {
     s32 padOffset;
@@ -52,5 +52,5 @@ extern char racerSlotTable[];
         }
         padIndex += 1;
     } while (padIndex < 4U);
-    return racerSlotTable;
+    return padInputTable;
 }

@@ -16,7 +16,7 @@ extern M2C_UNK D_80125340;
 s32 tryAllocVoiceSlot();
 s32 squaredLengthS32Vec3();
 s32 func_80030AC0();
-s32 func_80030D1C();
+s32 setActiveSoundBank();
 s16 lookupSoundTableValue();
 s32 countSlotsByFilter();
 s32 setGroupSlotState();
@@ -42,7 +42,7 @@ extern char slotFadeObjectIds[];
 extern char D_800AD360[];
 extern char D_800AD3C0[];
 extern s16 activeSoundSlot;
-extern s16 D_800AD448;
+extern s16 activeSoundBank;
 extern u8 gSoundTableMode;
 
 s16 startPositionalSound(s16 arg0, s16 arg1, s32 arg2, s16 arg3, void *arg4_in) {
@@ -78,14 +78,14 @@ s16 startPositionalSound(s16 arg0, s16 arg1, s32 arg2, s16 arg3, void *arg4_in) 
     {
         if (arg0 == D_800936DA) {
             if (arg1 < 0x32) {
-                func_80030D1C(1);
+                setActiveSoundBank(1);
                 arg0 = (s16) segmentBTableIndex;
             } else {
-                func_80030D1C(2);
+                setActiveSoundBank(2);
                 arg0 = (s16) segmentDTableIndex;
             }
         }
-        switch (D_800AD448) {
+        switch (activeSoundBank) {
             case 0:
                 var_s1 = *(u8 *)(D_800936F0 + *(s16 *)(slotAssetIdCopies + (activeSoundSlot * 2)));
                 var_s1 += arg1;
@@ -93,7 +93,7 @@ s16 startPositionalSound(s16 arg0, s16 arg1, s32 arg2, s16 arg3, void *arg4_in) 
             case 1:
                 if ((gSoundTableMode == 2) && (((u32) ((u16)((u16)arg1 - 0x18)) < 6U) != 0)) {
                     arg0 = (s16) segmentDTableIndex;
-                    func_80030D1C(2);
+                    setActiveSoundBank(2);
                     var_s1 = (s16) *(u16 *)(D_80093958 + ((s32)((u32)(u16)arg1 << 16) >> 15));
                 } else {
                     var_s1 = (s16) *(u16 *)(D_80093710 + ((s32)(arg1 << 0x10) >> 0xF));
@@ -102,11 +102,11 @@ s16 startPositionalSound(s16 arg0, s16 arg1, s32 arg2, s16 arg3, void *arg4_in) 
             case 2:
                 if (arg1 == 0x64) {
                     arg0 = (s16) segmentBTableIndex;
-                    func_80030D1C(1);
+                    setActiveSoundBank(1);
                     var_s1 = 3;
                 } else if (arg1 == 0x65) {
                     arg0 = (s16) segmentBTableIndex;
-                    func_80030D1C(1);
+                    setActiveSoundBank(1);
                     var_s1 = 4;
                 } else {
                     var_s1 = lookupSoundTableValue(arg1);

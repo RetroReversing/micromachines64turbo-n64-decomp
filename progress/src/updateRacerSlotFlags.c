@@ -1,4 +1,4 @@
-extern char racerSlotTable[];
+extern char padInputTable[];
 typedef struct 
 {
   s32 w[2];
@@ -22,8 +22,8 @@ typedef struct
   void *slot;
   void *slotState;
   void *velocity;
-  slot = (racerIndex * 0x18) + racerSlotTable;
-  inputEntry = (racerIndex * 0x10) + (racerSlotTable + 0x80);
+  slot = (racerIndex * 0x18) + padInputTable;
+  inputEntry = (racerIndex * 0x10) + (padInputTable + 0x80);
   *((u16 *) (((s8 *) slot) + 0)) = (u16) (*((u16 *) (((s8 *) slot) + 2)));
   if ((*((u16 *) (((s8 *) inputEntry) + 0xE))) == 0xFFFF)
   {
@@ -40,12 +40,12 @@ typedef struct
   *((u16 *) (((s8 *) inputEntry) + 4)) = 0U;
   *((u16 *) (((s8 *) inputEntry) + 6)) = 0U;
   *((u16 *) (((s8 *) inputEntry) + 8)) = 0U;
-  slotState = (racerIndex * 0x18) + racerSlotTable;
-  velocity = (racerIndex * 8) + (racerSlotTable + 0x60);
-  if (((u32) (*((u32 *) (((s8 *) racerSlotTable) + 0xC8)))) >= 2U)
+  slotState = (racerIndex * 0x18) + padInputTable;
+  velocity = (racerIndex * 8) + (padInputTable + 0x60);
+  if (((u32) (*((u32 *) (((s8 *) padInputTable) + 0xC8)))) >= 2U)
   {
-    *((s32 *) (((s8 *) velocity) + 0)) = (s32) (((s32) (*((s32 *) (((s8 *) velocity) + 0)))) / ((s32) (*((u32 *) (((s8 *) racerSlotTable) + 0xC8)))));
-    *((s32 *) (((s8 *) velocity) + 4)) = (s32) (((s32) (*((s32 *) (((s8 *) velocity) + 4)))) / ((s32) (*((u32 *) (((s8 *) racerSlotTable) + 0xC8)))));
+    *((s32 *) (((s8 *) velocity) + 0)) = (s32) (((s32) (*((s32 *) (((s8 *) velocity) + 0)))) / ((s32) (*((u32 *) (((s8 *) padInputTable) + 0xC8)))));
+    *((s32 *) (((s8 *) velocity) + 4)) = (s32) (((s32) (*((s32 *) (((s8 *) velocity) + 4)))) / ((s32) (*((u32 *) (((s8 *) padInputTable) + 0xC8)))));
   }
   clampLow = 0x32;
   if ((*((s32 *) (((s8 *) velocity) + 0))) >= 0x33)
