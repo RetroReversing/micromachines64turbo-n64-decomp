@@ -16,7 +16,7 @@ u8 lcgRandomMod();
 s32 func_8002AFA0();
 s32 getPadInput();
 s32 func_8003A194();
-s32 func_80040AD0();
+s32 updateRaceObjectSounds();
 s32 func_80041D78();
 s32 func_80043E4C();
 s32 loadRacerAssetBuffers();
@@ -233,7 +233,7 @@ block_45:
                         var_a0 = var_s0 << 7;
                     } while (var_s0 < raceObjectCount);
                 }
-                func_80040AD0();
+                updateRaceObjectSounds();
             }
             temp_v0 = M2C_FIELD(gameState, u8 *, 0x70);
             {

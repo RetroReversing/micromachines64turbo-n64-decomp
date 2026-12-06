@@ -2,7 +2,7 @@
 s32 updateRaceObjects();
 s32 updateCameraFocus();
 s32 updateAllRacers();
-s32 func_80040AD0();
+s32 updateRaceObjectSounds();
 s32 func_80040C44();
 s32 func_80047418();
 s32 updateRaceSequence();
@@ -58,6 +58,6 @@ char __repair_stack_padding[8];
     }
     runDrawList();
     updateHudMessages();
-    func_80040AD0();
+    updateRaceObjectSounds();
     D_800AD1A0 = 0;
 }
