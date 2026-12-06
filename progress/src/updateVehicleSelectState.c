@@ -19,13 +19,13 @@ extern s8 D_8011EB85;
 extern u16 D_8011EB86;
 extern u8 D_80122525;
 
-void updateVehicleSelectState(void) {
-    s32 temp_s0;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 temp_v1;
+/* Runs one step of the vehicle-select screen state machine: car choice, countdown and transition to the race start. */ void updateVehicleSelectState(void) {
+    s32 dpadState;
+    s32 buttonsPressed;
+    s32 buttonChanges;
+    s32 buttonsNow;
     u8 temp_v0_3;
-    u8 var_v0;
+    u8 nextCarIndex;
 
     switch (D_8011EB7C) {
     case 0:
@@ -41,34 +41,34 @@ void updateVehicleSelectState(void) {
     default:
         return;
     case 2:
-        temp_s0 = func_80068454();
-        temp_v1 = func_800684A0();
-        temp_v0_2 = temp_v1 ^ D_801005A0;
-        D_801005A0 = temp_v1;
-        temp_v0 = temp_v0_2 & temp_v1;
-        temp_v1 = temp_v0;
-        if ((temp_s0 & 4) || (temp_v1 & 0x200)) {
+        dpadState = func_80068454();
+        buttonsNow = func_800684A0();
+        buttonChanges = buttonsNow ^ D_801005A0;
+        D_801005A0 = buttonsNow;
+        buttonsPressed = buttonChanges & buttonsNow;
+        buttonsNow = buttonsPressed;
+        if ((dpadState & 4) || (buttonsNow & 0x200)) {
             if (D_80122525 != 0) {
                 D_8011EB7E = 0xB;
                 D_8011EB85 = 1;
-                var_v0 = D_80122525 - 1;
+                nextCarIndex = D_80122525 - 1;
                 goto block_13;
             }
             goto block_14;
         }
-        if ((temp_s0 & 8) || (temp_v1 & 0x100)) {
+        if ((dpadState & 8) || (buttonsNow & 0x100)) {
             if ((u8) D_80122525 < 4U) {
                 D_8011EB7E = 0xB;
                 D_8011EB85 = -1;
-                var_v0 = D_80122525 + 1;
+                nextCarIndex = D_80122525 + 1;
 block_13:
-                D_80122525 = var_v0;
+                D_80122525 = nextCarIndex;
                 D_8011EB7C = 3;
                 playSfx(0);
             }
 block_14:
             D_801005A4 = 0;
-        } else if ((temp_v1 & 0x9000) || (D_801005A4 >= 0x26C)) {
+        } else if ((buttonsNow & 0x9000) || (D_801005A4 >= 0x26C)) {
             D_8011EB7E = 0xF;
             D_8011EB7C = 4;
             D_801005A4 = 0;
