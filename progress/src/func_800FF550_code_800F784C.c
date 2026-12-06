@@ -10,8 +10,8 @@ s32 func_800F784C_code_800F784C();
 s32 func_800F7AF8_code_800F784C();
 u8 updateGameOverFlow();
 s32 buildScreenTextureDisplayList();
-s32 func_800FF104_code_800F784C();
-s32 func_800FF7E8_code_800F784C();
+s32 advanceRaceHudTransition();
+s32 updateRaceRecords();
 u8 func_8022B190();
 extern u8 D_80093260;
 extern void *gameState;
@@ -33,7 +33,7 @@ s32 func_800FF550_code_800F784C(void) {
             goto block_5;
         }
     }
-    if (func_800FF104_code_800F784C() & 0xFF) {
+    if (advanceRaceHudTransition() & 0xFF) {
         return 1;
     }
     if (D_80093260 != 0) {
@@ -83,7 +83,7 @@ block_5:
     func_8004DD60();
     if (s0 == 0) {
         D_801083AE = 1;
-        func_800FF7E8_code_800F784C();
+        updateRaceRecords();
         return 1;
     }
     return 0;

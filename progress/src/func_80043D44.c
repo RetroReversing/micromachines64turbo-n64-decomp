@@ -11,13 +11,13 @@ extern char D_8012C880[];
 extern char D_B0076000[];
 extern char D_B00B13F0[];
 extern s32 func_800CE950;
-extern s32 func_800FF7E8_code_800F784C;
+extern s32 updateRaceRecords;
 
 void func_80043D44(void) {
     s32 *__base_func_800FF7E8_code_800F784C;
     char *__base_D_801086C1;
     s32 *temp;
-    __base_func_800FF7E8_code_800F784C = &func_800FF7E8_code_800F784C;
+    __base_func_800FF7E8_code_800F784C = &updateRaceRecords;
     temp = __base_func_800FF7E8_code_800F784C + 0xF6;
     osInvalICache(&func_800CE950, (s32) temp - (s32) &func_800CE950);
     __base_D_801086C1 = D_801086C1;

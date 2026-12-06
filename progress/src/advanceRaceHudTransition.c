@@ -32,28 +32,28 @@ inline static int inline_fn()
   return 1;
 }
 
-s32 func_800FF104_code_800F784C(void)
+/* Advances the race HUD transition: resets HUD state, runs the per-phase setup, slides menus in or out, and returns 1 while the transition is still pending. */ s32 advanceRaceHudTransition(void)
 {
   void *__repair_operand;
   s32 __repair_temp_v1_2_wide;
   s32 __repair_temp_v1_2_wide_b1;
 s32 __repair_phase___repair_temp_v1_2_wide;
   
-s32 __repair_phase_var_a0;
+s32 slotIndex;
   s32 __repair_phase_var_v0;
   
-  s8 var_v1;
-  u8 temp_v1;
+  s8 anyRaceFlagSet;
+  u8 raceState;
   u8 temp_v1_2;
-  void *temp_v1_3;
+  void *slotPtr;
   D_801081E8 = 0xFFFF;
   D_80093260 = 0;
-  var_v1 = 0;
+  anyRaceFlagSet = 0;
   if (((D_80093297 != 0) || (D_80093296 != 0)) || (D_8009329A != 0))
   {
-    var_v1 = 1;
+    anyRaceFlagSet = 1;
   }
-  D_8010824C = var_v1;
+  D_8010824C = anyRaceFlagSet;
   D_801260F0 = 1;
   D_801260F1 = 1;
   func_802273C8_code_80222D60(0);
@@ -76,13 +76,13 @@ s32 __repair_phase_var_a0;
     return __repair_temp_v1_2_wide;
   }
   __repair_operand = gameState;
-  temp_v1 = *((u8 *) (((s8 *) __repair_operand) + 0x70));
-  if (temp_v1 != 0xA)
+  raceState = *((u8 *) (((s8 *) __repair_operand) + 0x70));
+  if (raceState != 0xA)
   {
     __repair_phase___repair_temp_v1_2_wide = 7;
     if (D_800AD1B0 != 0)
     {
-      if ((double) (temp_v1 != 7))
+      if ((double) (raceState != 7))
       {
         if (((D_80093268 != 0) && ((*((u8 *) (((s8 *) __repair_operand) + 0x71))) == 1)) && ((*((u8 *) (((s8 *) __repair_operand) + 0x296C))) != 0))
         {
@@ -92,7 +92,7 @@ s32 __repair_phase_var_a0;
         }
         goto block_16;
       }
-      return temp_v1;
+      return raceState;
     }
     block_16:
     func_80058CE4();
@@ -135,15 +135,15 @@ s32 __repair_phase_var_a0;
           {
             func_800E6C9C(5, 3);
             *((s8 *) (((s8 *) gameState) + 0x296D)) = 0;
-            __repair_phase_var_a0 = 0;
-            while (__repair_phase_var_a0 < ((s32) (*((u8 *) (((s8 *) gameState) + 0x6E)))))
+            slotIndex = 0;
+            while (slotIndex < ((s32) (*((u8 *) (((s8 *) gameState) + 0x6E)))))
             {
-              void *base = gameState;
-              temp_v1_3 = base + (__repair_phase_var_a0 * 0x10);
-              *((s32 *) (((s8 *) (base + (__repair_phase_var_a0 * 0x10))) + 0x2984)) = 0x7FFFFFFF;
-              *((s32 *) (((s8 *) temp_v1_3) + 0x2980)) = 0x7FFFFFFF;
-              *((u8 *) (((s8 *) temp_v1_3) + 0x298A)) = (u8) (*((u8 *) (((s8 *) (gameState + __repair_phase_var_a0)) + 0x2964)));
-              __repair_phase_var_a0 += 1;
+              void *gameBase = gameState;
+              slotPtr = gameBase + (slotIndex * 0x10);
+              *((s32 *) (((s8 *) (gameBase + (slotIndex * 0x10))) + 0x2984)) = 0x7FFFFFFF;
+              *((s32 *) (((s8 *) slotPtr) + 0x2980)) = 0x7FFFFFFF;
+              *((u8 *) (((s8 *) slotPtr) + 0x298A)) = (u8) (*((u8 *) (((s8 *) (gameState + slotIndex)) + 0x2964)));
+              slotIndex += 1;
             }
 
             goto block_35;

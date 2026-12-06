@@ -25,7 +25,7 @@ extern u8 D_8010824C;
     { u8 *p = RELOAD; u8 *slot = p + p[0x298A] * 0x510; (slot + p[0x72])[tag] = result; } \
     {u8 *p=RELOAD; u8 *record=p+p[0x72]*64; s32 incoming=WORD(p,t); if(incoming>=WORD(record,rec)) goto done; WORD(record,rec)=incoming;} name=func_800588E4(0); \
     { u8 *p = RELOAD; {u32 off=p[0x72]*64U; dst=(u8 *)(({u32 r=off+(u32)p; r;}) + (rec+4));} }
-void func_800FF7E8_code_800F784C(void) {
+void updateRaceRecords(void) {
     volatile u64 scratch;
     s32 state, i, time, result;
     u8 *b, *row, *dst, *name;
