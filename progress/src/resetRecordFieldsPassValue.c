@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 #endif
 
 typedef struct { unsigned char pad_0[104]; int field_68; unsigned char pad_6C[105]; signed char field_D5; } __repair_record_arg0;
-s32 func_80085A5C(void *arg0, s32 arg1) {
-    ((__repair_record_arg0*)arg0)->field_D5 = 0;
-    ((__repair_record_arg0*)arg0)->field_68 = 0;
-    return arg1;
+/* Clears two flag fields of the record and returns the second argument unchanged. */ s32 resetRecordFieldsPassValue(void *record, s32 value) {
+    ((__repair_record_arg0*)record)->field_D5 = 0;
+    ((__repair_record_arg0*)record)->field_68 = 0;
+    return value;
 }
