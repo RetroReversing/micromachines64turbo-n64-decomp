@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80038B7C();                            /* extern */
-M2C_UNK func_80052ECC(void *);                      /* extern */
+M2C_UNK settleScriptSlot(void *);                      /* extern */
 
 void func_800554A4(void *arg0) {
     M2C_FIELD(arg0, s16 *, 0x160) = 0;
@@ -21,5 +21,5 @@ void func_800554A4(void *arg0) {
     M2C_FIELD(arg0, s16 *, 0x3C) = 0;
     M2C_FIELD(arg0, s16 *, 0x3E) = 0;
     M2C_FIELD(arg0, s16 *, 0x40) = 0;
-    func_80052ECC(arg0);
+    settleScriptSlot(arg0);
 }

@@ -7,7 +7,7 @@ extern s32 D_800B8570;
 extern s32 activeScriptCount;
 typedef struct { u8 f0; u8 pad[7]; } Slot_800B8584;
 extern Slot_800B8584 scriptSlotActive[];
-extern s32 settleTarget;
+extern s32 settleCount;
 
 /* Clears the script slots and sequence state, then sets the settle target from the HUD page and how many racers have finished. */ void resetScriptSequence(void) {
     s32 var_a0;
@@ -21,7 +21,7 @@ extern s32 settleTarget;
         
     } while (var_v1 < 8);
     activeScriptCount = 0;
-    settleTarget = 0;
+    settleCount = 0;
     sequenceState = 0;
     sequenceCursor = -1;
     var_a0 = 0xC;

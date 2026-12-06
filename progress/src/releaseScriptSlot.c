@@ -2,7 +2,7 @@
 extern s32 sequenceState;
 extern s32 activeScriptCount;
 extern char scriptSlotActive[];
-extern s32 settleTarget;
+extern s32 settleCount;
 
 void releaseScriptSlot(s32 arg0) {
     s32 temp_v0;
@@ -15,7 +15,7 @@ void releaseScriptSlot(s32 arg0) {
         activeScriptCount = temp_v0;
         if (temp_v0 == 0) {
             sequenceState = 0;
-            settleTarget = 0;
+            settleCount = 0;
         }
     }
 }

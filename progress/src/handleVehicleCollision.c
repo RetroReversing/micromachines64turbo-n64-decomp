@@ -16,7 +16,7 @@ extern s32 D_800B8570;
 extern u32 raceStage;
 extern s32 activeScriptCount;
 extern s32 D_800B8644;
-extern s32 settleTarget;
+extern s32 settleCount;
 extern s32 settleTimer;
 extern s8 cameraLeashEnabled;
 
@@ -81,7 +81,7 @@ extern IndexedRow scriptSlotTimers[];
             *(s32 *)((s8 *)vehicle + 0x84) = 0;
             spawnRacerEffectObject(vehicle);
             playSfxAtPosition(0x32, 0, 0x80, (s8 *)vehicle + 0xD4);
-            settleTarget += 1;
+            settleCount += 1;
             scriptSlotTimers[playerIndex].m5 = 1;
             break;
         case 4:
@@ -90,7 +90,7 @@ extern IndexedRow scriptSlotTimers[];
             *(s32 *)((s8 *)vehicle + 0x84) = 0;
             spawnRacerEffectObject(vehicle);
             playSfxAtPosition(0x35, 0, 0x80, (s8 *)vehicle + 0xD4);
-            settleTarget += 1;
+            settleCount += 1;
             scriptSlotTimers[playerIndex].m5 = 1;
             break;
         case 5:
@@ -125,7 +125,7 @@ extern IndexedRow scriptSlotTimers[];
             *(s8 *)((s8 *)vehicle + 0x12C) = 1;
             *(s8 *)((s8 *)vehicle + 0x98) = 0;
             *(s32 *)((s8 *)vehicle + 0x84) = 0;
-            settleTarget += 1;
+            settleCount += 1;
             scriptSlotTimers[playerIndex].m5 = 1;
             break;
         case 13:
@@ -133,7 +133,7 @@ extern IndexedRow scriptSlotTimers[];
             *(s8 *)((s8 *)vehicle + 0x98) = 0;
             *(s32 *)((s8 *)vehicle + 0x84) = 0;
             spawnRacerEffectObject(vehicle);
-            settleTarget += 1;
+            settleCount += 1;
             scriptSlotTimers[playerIndex].m5 = 1;
             break;
         }

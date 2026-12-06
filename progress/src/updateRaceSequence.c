@@ -6,9 +6,9 @@ void retireIdleRacers(void);
 void checkRaceFinish(void);
 void spawnSlideBanner(void);
 extern s32 raceMode, raceObjectCount, raceHudPage, currentRacerIndex;
-extern s32 sequenceState, sequenceCursor, sequenceTick, raceStage, activeScriptCount, settleTarget, settleTimer;
+extern s32 sequenceState, sequenceCursor, sequenceTick, raceStage, activeScriptCount, settleCount, settleTimer;
 extern s32 scriptSlotTimers[];
-extern u8 scriptSlotActive[], scriptSlotFlag[];
+extern u8 scriptSlotActive[], scriptSlotFlags[];
 extern s16 scriptSlotId[];
 extern u16 scriptSlotParamX[], scriptSlotParamY[], scriptSlotParamZ[];
 extern u8 raceObjects[];
@@ -31,11 +31,11 @@ void updateRaceSequence(void) {
                 objects = raceObjects;
                 settledCount += (*(u16 *)(objects + i * 0x270 + 0x12E) == 0);
             }
-            if (settleTarget == settledCount) {
-                if (settleTarget == 1) {
+            if (settleCount == settledCount) {
+                if (settleCount == 1) {
                     checkRaceFinish();
                     sequenceState = 0;
-                    settleTarget = 0;
+                    settleCount = 0;
                     break;
                 }
             } else {
@@ -63,7 +63,7 @@ void updateRaceSequence(void) {
                 scriptSlotActive[slotOff] = 0;
                 if (--activeScriptCount == 0) {
                     sequenceState = 0;
-                    settleTarget = 0;
+                    settleCount = 0;
                 }
             }
             sequenceTick++;
@@ -75,7 +75,7 @@ void updateRaceSequence(void) {
             slotOff = i * 24;
             if (!scriptSlotActive[slotOff]) continue;
             if (SLOT(scriptSlotTimers, slotOff) == 0) {
-                if (!scriptSlotFlag[slotOff]) continue;
+                if (!scriptSlotFlags[slotOff]) continue;
                 runObjectScript((s16)i, SLOT(scriptSlotId, slotOff));
                 if (i == currentRacerIndex) {
                     startSequence(SLOT(scriptSlotId, slotOff));

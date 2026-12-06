@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 extern s32 raceMode;
 extern s32 sequenceState;
-extern char scriptSlotFlag[];
-extern s32 settleTarget;
+extern char scriptSlotFlags[];
+extern s32 settleCount;
 
-void func_80052ECC(void *arg0) {
+/* When the sequence is running or no race is active, marks obj's script slot as settled and increments settleCount. */ void settleScriptSlot(void *obj) {
     if ((sequenceState == 1) || (raceMode != 1)) {
-        *(scriptSlotFlag + (M2C_FIELD(arg0, s16 *, 0x216) * 0x18)) = 1;
-        settleTarget += 1;
+        *(scriptSlotFlags + (M2C_FIELD(obj, s16 *, 0x216) * 0x18)) = 1;
+        settleCount += 1;
     }
 }
