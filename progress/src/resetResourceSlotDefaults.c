@@ -11,7 +11,7 @@ extern s8 D_800B83D8;
 extern s8 D_800B83D9;
 extern s8 D_800B83DA;
 
-void func_8004C970(void) {
+/* Sets the default values for the resource slot table's trailing flag bytes; called at the end of initResourceSlotTable. */ void resetResourceSlotDefaults(void) {
     (*(u8 *)&D_800B83D0) = 1;
     (*(u8 *)&D_800B83D1) = 1;
     (*(u8 *)&D_800B83D2) = 0;
