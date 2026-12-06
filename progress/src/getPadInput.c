@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK racerSlotTable;
 
-M2C_UNK *getPadInput(void) {
+/* Returns the base of the per-controller pad input table, whose entries hold the button halfwords read by the pad helpers. */ M2C_UNK *getPadInput(void) {
     return &racerSlotTable;
 }
