@@ -7,7 +7,7 @@ s32 updateRaceHudStandings();
 s32 func_800F6230_code_800F4F08();
 s32 func_800F6910();
 s32 setRaceHudScreen();
-s32 func_800FD614_code_800F784C();
+s32 drawRacerHudRows();
 extern s32 raceObjectCount;
 extern void *gameState;
 extern void *raceHudBase;
@@ -98,7 +98,7 @@ inline static u32 inline_fn(s8 *arg0)
           setRaceHudScreen(5, 0, 0);
           func_800F6910();
           startMenuAnim((s8 *) raceHudBase + 0xFCE, 0, 1, 0, 0, 0, 1);
-          func_800FD614_code_800F784C((s8 *) raceHudBase + 0x20C, 5, baseY);
+          drawRacerHudRows((s8 *) raceHudBase + 0x20C, 5, baseY);
           return;
         }
         startMenuAnim((s8 *) raceHudBase + 0x84D, 0, 1, 0, 0, 0, 1);
@@ -134,8 +134,8 @@ inline static u32 inline_fn(s8 *arg0)
     setHudElementPos(highlightOffset + raceHudBase, baseY, 0);
   }
 
-  func_800FD614_code_800F784C((s8 *) raceHudBase + 0x54C, 3, arg1);
+  drawRacerHudRows((s8 *) raceHudBase + 0x54C, 3, arg1);
   func_800F6230_code_800F4F08();
-  func_800FD614_code_800F784C((s8 *) raceHudBase + 0x20C, 5, baseY);
+  drawRacerHudRows((s8 *) raceHudBase + 0x20C, 5, baseY);
   updateRaceHudStandings(0);
 }

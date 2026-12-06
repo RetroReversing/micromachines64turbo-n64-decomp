@@ -21,22 +21,22 @@ extern s32 raceObjectCount;
 extern u8 D_8009328E;
 extern void *gameState;
 
-void func_800FD614_code_800F784C(s32 arg0, M2C_UNK arg1, s16 arg2) {
-    s32 var_s0;
-    u32 var_s1;
+/* Draws the HUD row for each racer (or each race object) in the current mode, using the racer count for the active screen. */ void drawRacerHudRows(s32 panelBase, M2C_UNK rowMode, s16 rowValue) {
+    s32 racerIndex;
+    u32 racerCount;
 
     if (D_8009328E != 0) {
-        var_s1 = (u8) M2C_FIELD(gameState, u8 *, 0x6E) >> 1;
+        racerCount = (u8) M2C_FIELD(gameState, u8 *, 0x6E) >> 1;
     } else if (M2C_FIELD(gameState, u8 *, 0x70) == 0) {
-        var_s1 = (u32) raceObjectCount;
+        racerCount = (u32) raceObjectCount;
     } else {
-        var_s1 = (u32) M2C_FIELD(gameState, u8 *, 0x6E);
+        racerCount = (u32) M2C_FIELD(gameState, u8 *, 0x6E);
     }
-    var_s0 = 0;
-    if (var_s0 < (s32) var_s1) {
+    racerIndex = 0;
+    if (racerIndex < (s32) racerCount) {
         do {
-            func_800FD000_code_800F784C(arg0, var_s0, arg1, arg2);
-            var_s0 += 1;
-        } while (var_s0 < (s32) var_s1);
+            func_800FD000_code_800F784C(panelBase, racerIndex, rowMode, rowValue);
+            racerIndex += 1;
+        } while (racerIndex < (s32) racerCount);
     }
 }

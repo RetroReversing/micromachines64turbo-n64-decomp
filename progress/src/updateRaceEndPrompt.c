@@ -26,7 +26,7 @@ s32 func_800F7B2C_code_800F784C();
 s32 func_800F7BAC_code_800F784C();
 s32 updateRaceMenuChoice(s32);
 s32 drawRaceRankPanel(s32, s16);
-s32 func_800FD614_code_800F784C(s32, s32, s16);
+s32 drawRacerHudRows(s32, s32, s16);
 s32 sprintf(s32, s32, s32);
 extern u8 D_8009328E;
 extern void *gameState;
@@ -57,7 +57,7 @@ block_6:
     drawHudText(hudString, raceHudBase + 0x1AC, 0);
   }
   drawRaceRankPanel(promptScreen, slideLeftPanel);
-  func_800FD614_code_800F784C(raceHudBase + 0x20C, promptScreen, slideRightPanel);
+  drawRacerHudRows(raceHudBase + 0x20C, promptScreen, slideRightPanel);
   if (updateRaceMenuChoice(0) & 0xFF) {
     if (promptScreen == 3) {
       gameModeValue = *(u8 *)((s8 *)gameState + 0x70);
