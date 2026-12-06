@@ -30,7 +30,7 @@ M2C_UNK updateVehicleMotionEffect(void *);                      /* extern */
 M2C_UNK func_800D89B8(void *);                      /* extern */
 M2C_UNK func_800D8CB0(void *);                      /* extern */
 M2C_UNK func_800D960C(void *);                      /* extern */
-M2C_UNK func_800D998C(void *);                      /* extern */
+M2C_UNK updateRotatingMarker(void *);                      /* extern */
 extern u8 D_8010FB68;
 extern u8 D_8010FB69;
 extern void *D_80117424;
@@ -125,7 +125,7 @@ void func_800D4DD4(void) {
                 var_a0 = temp_s0;
                 break;
             case 21:
-                func_800D998C(var_a0);
+                updateRotatingMarker(var_a0);
                 var_a0 = temp_s0;
                 break;
             case 25:
