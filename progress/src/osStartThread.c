@@ -21,29 +21,29 @@ M2C_UNK __osDispatchThread(void);                      /* extern */
 extern void *__osRunQueue;
 extern void *__osRunningThread;
 
-void osStartThread(void *arg0) {
-    s32 temp_s2;
-    void *var_a1;
-    void **temp_v0;
+/* Starts a stopped thread by queueing it on the run queue, then yields to it if it has a higher priority than the running thread. */ void osStartThread(void *thread) {
+    s32 savedInt;
+    void *queueThread;
+    void **queueHead;
 
-    temp_s2 = __osDisableInt();
-    if ((M2C_FIELD(arg0, u16 *, 0x10)) != 1) {
-        if ((M2C_FIELD(arg0, u16 *, 0x10)) == 8) {
-            M2C_FIELD(arg0, u16 *, 0x10) = 2U;
-            var_a1 = arg0;
-            __osEnqueueThread(&__osRunQueue, var_a1);
+    savedInt = __osDisableInt();
+    if ((M2C_FIELD(thread, u16 *, 0x10)) != 1) {
+        if ((M2C_FIELD(thread, u16 *, 0x10)) == 8) {
+            M2C_FIELD(thread, u16 *, 0x10) = 2U;
+            queueThread = thread;
+            __osEnqueueThread(&__osRunQueue, queueThread);
         }
     } else {
-        temp_v0 = M2C_FIELD(arg0, void ***, 8);
-        if ((temp_v0 == NULL) || (temp_v0 == &__osRunQueue)) {
-            M2C_FIELD(arg0, u16 *, 0x10) = 2U;
-            var_a1 = arg0;
-          __osEnqueueThread(&__osRunQueue, var_a1);
+        queueHead = M2C_FIELD(thread, void ***, 8);
+        if ((queueHead == NULL) || (queueHead == &__osRunQueue)) {
+            M2C_FIELD(thread, u16 *, 0x10) = 2U;
+            queueThread = thread;
+          __osEnqueueThread(&__osRunQueue, queueThread);
         } else {
-            M2C_FIELD(arg0, u16 *, 0x10) = 8U;
-            __osEnqueueThread(M2C_FIELD(arg0, void ***, 8), arg0);
-            var_a1 = __osPopThread(M2C_FIELD(arg0, void ***, 8));
-          __osEnqueueThread(&__osRunQueue, var_a1);
+            M2C_FIELD(thread, u16 *, 0x10) = 8U;
+            __osEnqueueThread(M2C_FIELD(thread, void ***, 8), thread);
+            queueThread = __osPopThread(M2C_FIELD(thread, void ***, 8));
+          __osEnqueueThread(&__osRunQueue, queueThread);
         }
     }
     if (__osRunningThread == NULL) {
@@ -52,5 +52,5 @@ void osStartThread(void *arg0) {
         M2C_FIELD(__osRunningThread, s16 *, 0x10) = 2;
         __osEnqueueAndYield(&__osRunQueue);
     }
-    __osRestoreInt(temp_s2);
+    __osRestoreInt(savedInt);
 }
