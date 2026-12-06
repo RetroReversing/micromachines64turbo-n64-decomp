@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_8004D84C();
+s16 getTextEntryX();
 s32 func_8004D9A4();
 s32 func_8004DA3C();
 extern f32 D_80026C70;
@@ -173,7 +173,7 @@ void func_8004DD60(void) {
         temp_fs2 = D_80026C70;
         do {
             var_s0 = var_fp & 0xFFFF;
-            var_fs0 = (f32) func_8004D84C(var_s0);
+            var_fs0 = (f32) getTextEntryX(var_s0);
             temp_v0 = var_s0 * 0x34;
             var_s5 = *(u16 *)(D_800B3C36 + temp_v0);
             temp_s0 = ((u8)gTextFontIndex[temp_v0] << 5) + gFontMaps;
