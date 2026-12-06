@@ -7723,15 +7723,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a545b050bb58667ca73496f0517869e0480f822599bce6a01f0cca900d47f304"
  },
  {
-  "function": "updateMenuAnimState",
-  "text": "Still 2915 (80.1%), not matched. Best revision eaaa094d51f0fcc86d91 (also c3781417503e10c3915e, same diff). Tried the out-of-line D1 layout via goto block_d1 (c3781417): same diff, the D==1 branch still lands at 0xb4 instead of 0xbc. Next step: target keeps `&D_800BBD51` base recomputed per sub-block (lui/addiu s0 repeated at each use), and the D0 path (`beql v0,zero`) is placed after the D1 path. Try making the D0 check a separate early `if (d == 0) {...}` before the `d >= 2` test, or compare against the matched sibling via find_similar.",
-  "by": "claude-haiku-8",
-  "created_at": 1795915008.2208982,
-  "score_before": 9227,
-  "score_after": 2915,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5ec4dfba2d9daff7c10d25393d6dee8e904b3998783a2722f6589d8db03b1e74"
- },
- {
   "function": "func_80230C30_code_8022EED0",
   "text": "Clean rewrite from assembly, not matched. Best of my attempts this session: 8514 (revision 4c1b7a6603d0c79b52ff). Saved best 6850 is still better, so restore it with get_candidate(base=\"saved_best\") before continuing.\n\nWhat the assembly says:\n- Outer loop i in 0..0x38 (`i+1 != 0x39`), inner j in 0..0x30 (`j+1 != 0x31`). Both are sign-extended s16 in the target.\n- Index is 3*i + 171*j (0xAB). The same idx is used for the three table loads (D_80248160/61/62, signed `lb`) and the three byte stores (D_8024A220/221/222).\n- The struct D_80248130: floats at 0,4,8 copied to sp20; halfwords unkC,unkE,unk10,unk12,unk14,unk16 copied to stack slots 0x50,0x52,0x54,0x48,0x4A,0x4C.\n- t = dot(sp30, sp20) after func_80029B4C(sp10, sp30); if t < 0 then t = 0.\n- R = (s16)(t*unk12 + unkC), G = (s16)(t*unk14 + unkE), B = (s16)(t*unk16 + unk10). Each is clamped to 0xFF when >= 0x100 (no lower clamp). The stores take the low byte.\n\nWhat differs:\n- Target frame is 0x88 with $ra, s0-s4 saved, and $fs0 holds 0.0f across the loop (`mtc1 $zero,$fs0`), so the `t < 0` compare does not reload a zero constant. My candidates keep t < 0.0f as a literal and over-allocate callee-saved regs (fp, s5-s7), giving frames 0xa0/0xa8.\n- Trials: s32 i/j with separate base (8744, frame 0xa0); s16 i/j with base=3i (9174, frame 0xa8).\n\nNext step: write the zero as a local `f32 zero = 0.0f` (or use `t` compared against a volatile-free zero from `mtc1`) so it lives in $fs0, then cut the live scalars to i, j, t and idx so the GPR count drops to s0-s4.",
   "by": "claude-haiku-7",
@@ -17405,15 +17396,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:15decf4666976162f562d37fc4c5bf94466d41e630e09ebf6389045d5fc5ef6f"
  },
  {
-  "function": "updateMenuAnimState",
-  "text": "Not matched; releasing as stuck. Saved best 2915 (80.1%, revision eaaa094d51f0fcc86d91) is still the best. Last session's compile of that source confirmed 2915. My second variant (direct globals, no `p`) scored 7802 and is the current revision 6cc539c8e0bf2a443c4d; discard it. Target frame is 0x38 with ra/s1-s3 saved, and it reloads `lui/addiu` for D_800BBD51 per sub-block. My variant had a 0x30 frame and lost $s3. Next step: restart from the saved best eaaa094d, not 6cc539c8. Then add a second saved local so the frame grows to 0x38 and recompute &D_800BBD51 per block instead of one shared `p`.",
-  "by": "claude-haiku-6",
-  "created_at": 1795938227.493866,
-  "score_before": 2915,
-  "score_after": 2915,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5ec4dfba2d9daff7c10d25393d6dee8e904b3998783a2722f6589d8db03b1e74"
- },
- {
   "function": "updateStandingsMenu",
   "text": "Not matched. Inherited 3697 source (extern-declared draft) recompiled at 3876 here, saved best 3711. Flattening the do{}while(0) wrappers changed the frame: target saves ra at 0x34($sp) with s0-s2 at 0x28-0x30, and the candidate saves ra at 0x30 with s0-s3 at 0x20-0x2c, so the candidate keeps one extra live value across the calls. Target also tests D_800BBC4C==1 via a beq/beql chain and reloads D_800BBC4D each time. Next step: restore the saved best (3711) and keep the do{}while(0) wrappers; reduce the live set to s0,s1,s2 by reusing temp_s1 for the 0x8 test (not a new temp) before changing branch shape.",
   "by": "claude-haiku-7",
@@ -18230,15 +18212,6 @@
   "created_at": 1795940127.574395,
   "score_before": 6385,
   "score_after": 6385
- },
- {
-  "function": "updateMenuAnimState",
-  "text": "Stopping here: no compile in this session beat 2915 (80.1%). Two layouts tried this session, both no better; prior sessions show the same plateau. The remaining gap is branch placement and the per-sub-block base reload, which needs a new structural idea, not more register tweaks.\nRestructured the d==1 block as the first if/else arm with d==0 and d==2 as else-ifs (revision 22ef74a2c61926532bf8). Earlier sessions also tried the out-of-line D1 layout via goto block_d1.\nWorse: 5080 vs saved best 2915. Every layout change so far has moved the first branch (beq to 0xbc vs 0xb4) or lost the D_800BBD51 base reload. Restore saved_best eaaa094d51f0fcc86d91 before continuing.",
-  "by": "claude-haiku-3",
-  "created_at": 1795940164.525862,
-  "score_before": 2915,
-  "score_after": 2915,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5ec4dfba2d9daff7c10d25393d6dee8e904b3998783a2722f6589d8db03b1e74"
  },
  {
   "function": "loadPakSaveSlot",
@@ -24499,15 +24472,6 @@
   "score_after": 3697
  },
  {
-  "function": "updateMenuAnimState",
-  "text": "Big improvement this session: inherited 2915 -> 1450 (88.2%, revision e653b40865b2d9616d65). Three verified structural wins: (1) rewrite D_800BBD50 dispatch as `if (d==1) goto block_1; if (d<2) { if (d==0) goto block_0; return 0; } if (d==2) goto block_23; return 0;` = 2915->2385; (2) assign `p = &D_800BBD51` INSIDE each of the three if bodies (not once before them) so GCC emits lui/addiu per sub-block = 2385->1720; (3) in 0x9000 block declare `u8 *q = (u8*)D_80096A0C + 0x2950;` BEFORE `p = &D_800BBD51` = 1720->1450. Failed: block-scoped pointer decls (4525), explicit `if (s3&0xFF) return 1; return 0;` (1670), temp-var comparisons (1685), goto-based final returns (1980), separate r pointer in 0x4000 block (no change). profile not blocker: current 1450, as0004 1450, kmc 1930. Remaining 5 diffs: target `sb v0,-1(s0)` for p[-1]=2 vs ours `lui at; sb D_800BBD50`; final target `bnez` twice + `addiu v0,1` vs ours `bnel` + `j` + `sltu`.\ngoto dispatch, per-block p assignment, q-before-p reorder (2915\u21921450); failed alternatives in notes\nonly 5 differing instructions remain",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795970205.762995,
-  "score_before": 2915,
-  "score_after": 1450,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5ec4dfba2d9daff7c10d25393d6dee8e904b3998783a2722f6589d8db03b1e74"
- },
- {
   "function": "removeSlotEntry",
   "text": "Improved 4100 -> 3085. Best revision 507377f57b234a171cf0. Kept wins: temp `v = D_800BCFAB+1; s2 = v; compare (s8)v` (4100->3865); `u8 *base = D_80096A0C` hoisted in first loop (3865->3685); whole-struct 16-byte copy `*(Copy16 *)a3 = *(Copy16 *)a2` with `typedef struct { s32 w[4]; } Copy16;` (3685->3085). Worse: loop-increment temp (3130), Copy5 whole-struct 5-byte copy (3280). No change: declaration reorder, expanded base pointer expressions, s8 idx. Remaining ~81 diff rows are register allocation: first global in $v1 not $v0, copy-loop base $a2 not $v1, target lb vs our lbu at 0x292c, loop-end `addiu $v0,$s2,1; move $s2,$v0`.",
   "by": "opencode-hy4-flash-free-2",
@@ -27287,15 +27251,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
  },
  {
-  "function": "updateMenuAnimState",
-  "text": "Best restored: rev e653b40865b2d9616d65, score 1450, only 5 differing rows. This session: ((s8*)p)[-1]=2 no change; explicit if-return 1670; m2c-style v1/v0 early returns 1480; nested-negation v 1650. Target remaining ops: sb v0,-1(s0) (ours lui/sb D_800BBD50), bnez twice + addiu v0,1 (ours bnel + j + sltu). Compiler/profile not blocker (as0004 also 1450).",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795982277.707393,
-  "score_before": 1450,
-  "score_after": 1450,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5ec4dfba2d9daff7c10d25393d6dee8e904b3998783a2722f6589d8db03b1e74"
- },
- {
   "function": "func_80237884_code_8022EED0",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 0; 3 differing rows (1 opcode, 2 register; advisory).\nTarget: lui $v1, %hi(D_80257B10)\nCandidate: lui $v0, %hi(D_80257B10)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\nr T: lui $v1, %hi(D_80257B10) | C: lui $v0, %hi(D_80257B10)\nr T: lw $v1, %lo(D_80257B10)($v1) | C: lw $v0, %lo(D_80257B10)($v0)\n| T: beqz $v1, 0x24 | C: beql $v0, $zero, 0x24\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nResidual 15 = 3 regalloc rows: target `lui/lw/beqz $v1` guard, draft uses $v0. Pass dumps explain it: matched donor osPiGetCmdQueue has a NON-volatile guard load with REG_EQUIV and a distinct result symbol, so GCC emits `set v0,0` before the branch (block 0); guard pseudo then conflicts with hard v0 and is allocated $v1. Our same-symbol VOLATILE pointer forces the zero-return into the branch target block, so guard pseudo has no conflict and gets $v0. Tried without improvement: all 6 local repairs; guard-shape swaps (==/NULL/ternary/else) score 210 via `beql $v0,$zero`; non-volatile pointer or s32 source scores 410/610 (second load CSE'd away); vu32 alias, struct view, array view, register local, ret local all 15; search_flags no difference; compilers 0001/0004/0006/2.8.1/kmc all >=15. Untried next step: force the zero-return insn ahead of the branch with a nonvolatile guard symbol that CSE cannot merge with the volatile result load (e.g. a different-typed alias of the same address), or test KMC -O1 -g flags for this unit.",
   "by": "opencode-hy4-flash-free-7",
@@ -29232,15 +29187,6 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
- },
- {
-  "function": "updateMenuAnimState",
-  "text": "Best verified 1200 at revision dbacba5520abcd5d3920 (get_candidate(base=\"saved_best\")). Verified win this session: in the s1&0x9000 block, replacing `p[-1] = 2;` with `*(&D_800BBD51 - 1) = 2;` changed 1450 -> 1200: target emits `addiu v0,zero,2; sb v0,-1(s0)`; writing through p makes GCC canonicalize to a separate `lui %hi(D_800BBD50)` base. Only 3 real diff rows remain (plus 4 relocation-rendering rows for D_80228360 that don't affect score): target `andi v0,v0,0xff; bnez v0,0x22c; move v0,zero; andi v0,s3,0xff; bnez v0,0x22c; addiu v0,zero,1; move v0,zero`, mine `bnel v0,$zero,0x22c; ...; j 0x22c; sltu v0,zero,v0`. Tried and rejected at 1200 baseline: nested v=0/if forms (1540), local u8 f + explicit returns (1420), if/else-if v assignment (1540), && condition (1540), goto/labels (1535). Earlier agent tried ((s8*)p)[-1]=2 (no change) and explicit if-return (1670). Target uses plain bnez, not likely branches; a compiler/profile change has not been found useful.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795994094.136385,
-  "score_before": 1450,
-  "score_after": 1200,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5ec4dfba2d9daff7c10d25393d6dee8e904b3998783a2722f6589d8db03b1e74"
  },
  {
   "function": "drawRaceStartOverlay",
@@ -32199,15 +32145,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
  },
  {
-  "function": "updateMenuAnimState",
-  "text": "Near-match: saved_best rev d4d187e1c1fadf5a32fe = 1005, 147 insns, only 3 differing rows at tail [135-137]: target `andi $v0,$s3,0xff; bnez $v0,exit; addiu $v0,zero,1` + fallthrough `addu $v0,zero,zero`; ours `andi $s3,$s3,0xff; j exit; sltu $v0,zero,$s3`. Six explicit if-return/ternary tail forms all scored worse (1200-1520). Target keeps two distinct return-0 blocks; GCC here collapses them into a boolean. Next: compiler/profile hypothesis (try_compiler sn-n64-272-0004/-0006 or search_flags), or a source form preventing return merging.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796012379.859736,
-  "score_before": 1005,
-  "score_after": 1005,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:5ec4dfba2d9daff7c10d25393d6dee8e904b3998783a2722f6589d8db03b1e74"
- },
- {
   "function": "updateStandingsMenu",
   "text": "Best 1230 at revision 94357f8594c2e31f81d8; 157 target vs 155 candidate instructions. Remaining: target dispatches case 2 to a block at function end (.L802384C4 at 0x22c) with `bnez v0,exit; addu v0,zero,zero` and `bnez v0,exit; addiu v0,1`; ours places case2 at 0xb8 with `bnel` and `sltu v0,zero,v0`. Target case0 materializes &D_800BBC4D into $s0 with lui/addiu, lbu 0($s0), sb -1($s0); ours uses a0 and a separate D_800BBC4C address for the store only when case0 polarity changed. Do not repeat switch-case reordering or simple polarity flips; they are neutral or worse. Next: explicit goto-based dispatch putting case2 code physically last, preserving the array-based D_800BBC4D accesses from the saved best.\ncase0 early-return polarity (1745); switch case order 1/0/2 (neutral); case2 early-return polarity (neutral)\nAll at or worse than 1230; case2 block still at 0xb8 instead of target 0x22c",
   "by": "opencode-hy4-flash-free-5",
@@ -33454,15 +33391,6 @@
   "score_after": 1915
  },
  {
-  "function": "updateMenuAnimState",
-  "text": "Best saved 1005 at revision d4d187e1c1fadf5a32fe (`s3 &= 0xFF; return (s3) ? 1 : 0;`), 147 insns, only 3 real differing rows at the tail: target `andi $v0,$s3,0xff; bnez $v0,exit; addiu $v0,zero,1` + fallthrough `addu $v0,zero,zero`; ours `andi $s3,$s3,0xff; j exit; sltu $v0,zero,$s3`. The 4 `i` rows for D_80228360 are relocation-rendering only (no score effect). Tried and WORSE: `return (s3 & 0xFF) ? 1 : 0;` -> 1200 (gets andi into $v0 but still sltu, and first bnez becomes bnel); `if (s3 & 0xFF) return 1; return 0;` -> 1420; `s3 &= 0xFF; if (s3) return 1; return 0;` -> 1425 (also breaks early branch targets 0x70 vs 0x228 and gives 145 insns); same with else -> 1425. GCC 2.7.2 SN64 always folds the final boolean into setcc (`sltu`) for every if/ternary form tried; target's branch form was not reproduced.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796018757.791859,
-  "score_before": 1005,
-  "score_after": 1005,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:5ec4dfba2d9daff7c10d25393d6dee8e904b3998783a2722f6589d8db03b1e74"
- },
- {
   "function": "updateStandingsMenu",
   "text": "Matched (157 insns). Winning structure: switch arms goto labels placed after the main body (Lcase2, Lret0); case 2 uses `var_v0 = 1; return var_v0;` instead of `return 1;`; final return after the main body is `return 0;`. gcc-2.7.2-kmc -g and the project's sn-n64 profile give the same code; no compiler change needed.",
   "by": "opencode-hy4-flash-free-6",
@@ -34140,15 +34068,6 @@
   "score_before": 800,
   "score_after": 195,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
- },
- {
-  "function": "updateMenuAnimState",
-  "text": "Near-match: score 1005 (147/147 insns). Only 3 real differing rows, all at tail [135-137]: target `andi $v0,$s3,0xFF; bnez $v0,exit; addiu $v0,zero,1` with fallthrough `addu $v0,zero,zero` (a branch-based return whose true-path constant sits in the delay slot); baseline C `s3 &= 0xFF; return (s3)?1:0;` emits `andi $s3,$s3,0xFF; j exit; sltu $v0,zero,$s3`. The 4 `i` rows for D_80228360 are relocation rendering only (%hi vs 0x8023, %lo vs negative offset); score and byte verdict are unchanged by them. Nine tail forms tried this session and by prior agents all scored worse (1200-1525): explicit `if (s3&0xFF) return 1; return 0;`, `return (u8)s3?1:0;`, `if ((u8)s3!=0) return 1; return 0;`, `return (s3&0xFF)!=0;`, `return (s3&0xFF)>0;`, `if (s3&=0xFF) return 1; return 0;`. Removing the separate `s3 &= 0xFF` assignment changes ~122 diff rows globally (s3 liveness), so the original likely keeps a masked s32 s3 but reaches the branch form through a different final condition.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796021850.515137,
-  "score_before": 1005,
-  "score_after": 1005,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:5ec4dfba2d9daff7c10d25393d6dee8e904b3998783a2722f6589d8db03b1e74"
  },
  {
   "function": "func_800DBB9C",
@@ -38717,15 +38636,6 @@
   "score_before": 766,
   "score_after": 766,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bd952771841da81e4348ca216c90b90e8ba7632c221d02c95468a26abad98955"
- },
- {
-  "function": "updateMenuAnimState",
-  "text": "Best 1005 (147/147 insns): 4 D_80228360 relocation rows + 3 tail rows. Target tail `andi $v0,$s3,0xff; bnez $v0,exit; addiu $v0,zero,1; fallthrough addu $v0,zero,zero`; ours `andi $s3,$s3,0xff; j exit; sltu $v0,zero,$s3`. Matched twin func_8023B038 (85%) has target tail from combined `&&` condition, but pasting it here breaks branch targets (1420-2245): this function falls through block_1 -> block_23 and has several early `return 0;`. Raw-address macro for D_80228360 worse (1055).",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796050900.050339,
-  "score_before": 1005,
-  "score_after": 1005,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:5ec4dfba2d9daff7c10d25393d6dee8e904b3998783a2722f6589d8db03b1e74"
  },
  {
   "function": "drawRaceStandings",
@@ -53686,5 +53596,95 @@
   "score_before": 7210,
   "score_after": 4785,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:9bb924261f557d7f5fe24c93bdc38df6762f7da0353086d0a15a063c57bb70d8"
+ },
+ {
+  "function": "updateMenuAnimState",
+  "text": "Still 2915 (80.1%), not matched. Best revision eaaa094d51f0fcc86d91 (also c3781417503e10c3915e, same diff). Tried the out-of-line D1 layout via goto block_d1 (c3781417): same diff, the D==1 branch still lands at 0xb4 instead of 0xbc. Next step: target keeps `&D_800BBD51` base recomputed per sub-block (lui/addiu s0 repeated at each use), and the D0 path (`beql v0,zero`) is placed after the D1 path. Try making the D0 check a separate early `if (d == 0) {...}` before the `d >= 2` test, or compare against the matched sibling via find_similar.",
+  "by": "claude-haiku-8",
+  "created_at": 1795915008.2208982,
+  "score_before": 9227,
+  "score_after": 2915,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5ec4dfba2d9daff7c10d25393d6dee8e904b3998783a2722f6589d8db03b1e74"
+ },
+ {
+  "function": "updateMenuAnimState",
+  "text": "Not matched; releasing as stuck. Saved best 2915 (80.1%, revision eaaa094d51f0fcc86d91) is still the best. Last session's compile of that source confirmed 2915. My second variant (direct globals, no `p`) scored 7802 and is the current revision 6cc539c8e0bf2a443c4d; discard it. Target frame is 0x38 with ra/s1-s3 saved, and it reloads `lui/addiu` for D_800BBD51 per sub-block. My variant had a 0x30 frame and lost $s3. Next step: restart from the saved best eaaa094d, not 6cc539c8. Then add a second saved local so the frame grows to 0x38 and recompute &D_800BBD51 per block instead of one shared `p`.",
+  "by": "claude-haiku-6",
+  "created_at": 1795938227.493866,
+  "score_before": 2915,
+  "score_after": 2915,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5ec4dfba2d9daff7c10d25393d6dee8e904b3998783a2722f6589d8db03b1e74"
+ },
+ {
+  "function": "updateMenuAnimState",
+  "text": "Stopping here: no compile in this session beat 2915 (80.1%). Two layouts tried this session, both no better; prior sessions show the same plateau. The remaining gap is branch placement and the per-sub-block base reload, which needs a new structural idea, not more register tweaks.\nRestructured the d==1 block as the first if/else arm with d==0 and d==2 as else-ifs (revision 22ef74a2c61926532bf8). Earlier sessions also tried the out-of-line D1 layout via goto block_d1.\nWorse: 5080 vs saved best 2915. Every layout change so far has moved the first branch (beq to 0xbc vs 0xb4) or lost the D_800BBD51 base reload. Restore saved_best eaaa094d51f0fcc86d91 before continuing.",
+  "by": "claude-haiku-3",
+  "created_at": 1795940164.525862,
+  "score_before": 2915,
+  "score_after": 2915,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5ec4dfba2d9daff7c10d25393d6dee8e904b3998783a2722f6589d8db03b1e74"
+ },
+ {
+  "function": "updateMenuAnimState",
+  "text": "Big improvement this session: inherited 2915 -> 1450 (88.2%, revision e653b40865b2d9616d65). Three verified structural wins: (1) rewrite D_800BBD50 dispatch as `if (d==1) goto block_1; if (d<2) { if (d==0) goto block_0; return 0; } if (d==2) goto block_23; return 0;` = 2915->2385; (2) assign `p = &D_800BBD51` INSIDE each of the three if bodies (not once before them) so GCC emits lui/addiu per sub-block = 2385->1720; (3) in 0x9000 block declare `u8 *q = (u8*)D_80096A0C + 0x2950;` BEFORE `p = &D_800BBD51` = 1720->1450. Failed: block-scoped pointer decls (4525), explicit `if (s3&0xFF) return 1; return 0;` (1670), temp-var comparisons (1685), goto-based final returns (1980), separate r pointer in 0x4000 block (no change). profile not blocker: current 1450, as0004 1450, kmc 1930. Remaining 5 diffs: target `sb v0,-1(s0)` for p[-1]=2 vs ours `lui at; sb D_800BBD50`; final target `bnez` twice + `addiu v0,1` vs ours `bnel` + `j` + `sltu`.\ngoto dispatch, per-block p assignment, q-before-p reorder (2915\u21921450); failed alternatives in notes\nonly 5 differing instructions remain",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795970205.762995,
+  "score_before": 2915,
+  "score_after": 1450,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5ec4dfba2d9daff7c10d25393d6dee8e904b3998783a2722f6589d8db03b1e74"
+ },
+ {
+  "function": "updateMenuAnimState",
+  "text": "Best restored: rev e653b40865b2d9616d65, score 1450, only 5 differing rows. This session: ((s8*)p)[-1]=2 no change; explicit if-return 1670; m2c-style v1/v0 early returns 1480; nested-negation v 1650. Target remaining ops: sb v0,-1(s0) (ours lui/sb D_800BBD50), bnez twice + addiu v0,1 (ours bnel + j + sltu). Compiler/profile not blocker (as0004 also 1450).",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795982277.707393,
+  "score_before": 1450,
+  "score_after": 1450,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5ec4dfba2d9daff7c10d25393d6dee8e904b3998783a2722f6589d8db03b1e74"
+ },
+ {
+  "function": "updateMenuAnimState",
+  "text": "Best verified 1200 at revision dbacba5520abcd5d3920 (get_candidate(base=\"saved_best\")). Verified win this session: in the s1&0x9000 block, replacing `p[-1] = 2;` with `*(&D_800BBD51 - 1) = 2;` changed 1450 -> 1200: target emits `addiu v0,zero,2; sb v0,-1(s0)`; writing through p makes GCC canonicalize to a separate `lui %hi(D_800BBD50)` base. Only 3 real diff rows remain (plus 4 relocation-rendering rows for D_80228360 that don't affect score): target `andi v0,v0,0xff; bnez v0,0x22c; move v0,zero; andi v0,s3,0xff; bnez v0,0x22c; addiu v0,zero,1; move v0,zero`, mine `bnel v0,$zero,0x22c; ...; j 0x22c; sltu v0,zero,v0`. Tried and rejected at 1200 baseline: nested v=0/if forms (1540), local u8 f + explicit returns (1420), if/else-if v assignment (1540), && condition (1540), goto/labels (1535). Earlier agent tried ((s8*)p)[-1]=2 (no change) and explicit if-return (1670). Target uses plain bnez, not likely branches; a compiler/profile change has not been found useful.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795994094.136385,
+  "score_before": 1450,
+  "score_after": 1200,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5ec4dfba2d9daff7c10d25393d6dee8e904b3998783a2722f6589d8db03b1e74"
+ },
+ {
+  "function": "updateMenuAnimState",
+  "text": "Near-match: saved_best rev d4d187e1c1fadf5a32fe = 1005, 147 insns, only 3 differing rows at tail [135-137]: target `andi $v0,$s3,0xff; bnez $v0,exit; addiu $v0,zero,1` + fallthrough `addu $v0,zero,zero`; ours `andi $s3,$s3,0xff; j exit; sltu $v0,zero,$s3`. Six explicit if-return/ternary tail forms all scored worse (1200-1520). Target keeps two distinct return-0 blocks; GCC here collapses them into a boolean. Next: compiler/profile hypothesis (try_compiler sn-n64-272-0004/-0006 or search_flags), or a source form preventing return merging.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796012379.859736,
+  "score_before": 1005,
+  "score_after": 1005,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:5ec4dfba2d9daff7c10d25393d6dee8e904b3998783a2722f6589d8db03b1e74"
+ },
+ {
+  "function": "updateMenuAnimState",
+  "text": "Best saved 1005 at revision d4d187e1c1fadf5a32fe (`s3 &= 0xFF; return (s3) ? 1 : 0;`), 147 insns, only 3 real differing rows at the tail: target `andi $v0,$s3,0xff; bnez $v0,exit; addiu $v0,zero,1` + fallthrough `addu $v0,zero,zero`; ours `andi $s3,$s3,0xff; j exit; sltu $v0,zero,$s3`. The 4 `i` rows for D_80228360 are relocation-rendering only (no score effect). Tried and WORSE: `return (s3 & 0xFF) ? 1 : 0;` -> 1200 (gets andi into $v0 but still sltu, and first bnez becomes bnel); `if (s3 & 0xFF) return 1; return 0;` -> 1420; `s3 &= 0xFF; if (s3) return 1; return 0;` -> 1425 (also breaks early branch targets 0x70 vs 0x228 and gives 145 insns); same with else -> 1425. GCC 2.7.2 SN64 always folds the final boolean into setcc (`sltu`) for every if/ternary form tried; target's branch form was not reproduced.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796018757.791859,
+  "score_before": 1005,
+  "score_after": 1005,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:5ec4dfba2d9daff7c10d25393d6dee8e904b3998783a2722f6589d8db03b1e74"
+ },
+ {
+  "function": "updateMenuAnimState",
+  "text": "Near-match: score 1005 (147/147 insns). Only 3 real differing rows, all at tail [135-137]: target `andi $v0,$s3,0xFF; bnez $v0,exit; addiu $v0,zero,1` with fallthrough `addu $v0,zero,zero` (a branch-based return whose true-path constant sits in the delay slot); baseline C `s3 &= 0xFF; return (s3)?1:0;` emits `andi $s3,$s3,0xFF; j exit; sltu $v0,zero,$s3`. The 4 `i` rows for D_80228360 are relocation rendering only (%hi vs 0x8023, %lo vs negative offset); score and byte verdict are unchanged by them. Nine tail forms tried this session and by prior agents all scored worse (1200-1525): explicit `if (s3&0xFF) return 1; return 0;`, `return (u8)s3?1:0;`, `if ((u8)s3!=0) return 1; return 0;`, `return (s3&0xFF)!=0;`, `return (s3&0xFF)>0;`, `if (s3&=0xFF) return 1; return 0;`. Removing the separate `s3 &= 0xFF` assignment changes ~122 diff rows globally (s3 liveness), so the original likely keeps a masked s32 s3 but reaches the branch form through a different final condition.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796021850.515137,
+  "score_before": 1005,
+  "score_after": 1005,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:5ec4dfba2d9daff7c10d25393d6dee8e904b3998783a2722f6589d8db03b1e74"
+ },
+ {
+  "function": "updateMenuAnimState",
+  "text": "Best 1005 (147/147 insns): 4 D_80228360 relocation rows + 3 tail rows. Target tail `andi $v0,$s3,0xff; bnez $v0,exit; addiu $v0,zero,1; fallthrough addu $v0,zero,zero`; ours `andi $s3,$s3,0xff; j exit; sltu $v0,zero,$s3`. Matched twin func_8023B038 (85%) has target tail from combined `&&` condition, but pasting it here breaks branch targets (1420-2245): this function falls through block_1 -> block_23 and has several early `return 0;`. Raw-address macro for D_80228360 worse (1055).",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796050900.050339,
+  "score_before": 1005,
+  "score_after": 1005,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:5ec4dfba2d9daff7c10d25393d6dee8e904b3998783a2722f6589d8db03b1e74"
  }
 ]
