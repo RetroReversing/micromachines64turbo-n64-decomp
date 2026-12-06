@@ -1,6 +1,6 @@
 s32 osVirtualToPhysical();
 s32 addShortVec3();
-s32 func_800D9F34();
+s32 subtractShortVec3();
 s32 scaleSpriteAxis();
 extern char *renderState[];
 extern char spriteAxisU[];
@@ -60,7 +60,7 @@ typedef struct {
     vertices[1].cn[2] = 0xFF;
     vertices[1].cn[3] = 0xFF;
 
-    func_800D9F34(center, axisUScaled, corner);
+    subtractShortVec3(center, axisUScaled, corner);
     vertices[2].ob[0] = corner[0];
     vertices[2].ob[1] = corner[1];
     vertices[2].ob[2] = corner[2];
@@ -73,7 +73,7 @@ typedef struct {
     vertices[2].cn[2] = 0xFF;
     vertices[2].cn[3] = 0xFF;
 
-    func_800D9F34(center, axisVScaled, corner);
+    subtractShortVec3(center, axisVScaled, corner);
     vertices[3].ob[0] = corner[0];
     vertices[3].ob[1] = corner[1];
     vertices[3].ob[2] = corner[2];
