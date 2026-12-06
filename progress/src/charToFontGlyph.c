@@ -1,11 +1,11 @@
-u8 func_800362E0(u8 arg0) {
-    if ((arg0 >= 0x30U) && (arg0 < 0x3AU)) {
-        return (arg0 + 0xE0) & 0xFF;
+/* Maps an ASCII character to its index in the text font table: digits, uppercase letters and punctuation get glyph indices, and other characters pass through unchanged. */ u8 charToFontGlyph(u8 ch) {
+    if ((ch >= 0x30U) && (ch < 0x3AU)) {
+        return (ch + 0xE0) & 0xFF;
     }
-    if ((arg0 >= 0x41U) && (arg0 < 0x5BU)) {
-        return (arg0 + 0xD9) & 0xFF;
+    if ((ch >= 0x41U) && (ch < 0x5BU)) {
+        return (ch + 0xD9) & 0xFF;
     }
-    switch (arg0) {
+    switch (ch) {
     case 0x20: return 0xF;
     case 0x21: return 0x34;
     case 0x22: return 0x35;
@@ -21,6 +21,6 @@ u8 func_800362E0(u8 arg0) {
     case 0x3D: return 0x3F;
     case 0x3F: return 0x40;
     case 0x40: return 0x41;
-    default: return arg0;
+    default: return ch;
     }
 }

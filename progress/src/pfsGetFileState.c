@@ -45,7 +45,7 @@ typedef struct {
     u8 activebank;
 } PfsHandle;
 
-/* Reads the directory entry for file fileNo from the controller pak and fills state with its size, game code, company code and names; returns 0 on success. */ s32 func_8007E0E0(PfsHandle *pfs, s32 fileNo, PfsState *state) {
+/* Reads the directory entry for file fileNo from the controller pak and fills state with its size, game code, company code and names; returns 0 on success. */ s32 pfsGetFileState(PfsHandle *pfs, s32 fileNo, PfsState *state) {
     s32 ret;
     s32 pageCount;
     PfsInode inode;

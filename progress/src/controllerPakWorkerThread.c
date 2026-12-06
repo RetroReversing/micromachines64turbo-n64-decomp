@@ -1,5 +1,5 @@
 void func_800338E8();
-s32 func_80034A4C(),func_80033928(),readWriteControllerPakFile(),func_8007E0E0(),osPfsFindFile(),func_8007E820(),osPfsAllocateFile(),osPfsDeleteFile(),osPfsFreeBlocks(),osPfsIsPlug(),osPfsRepairId(),osRecvMesg(),osSendMesg();
+s32 func_80034A4C(),func_80033928(),readWriteControllerPakFile(),pfsGetFileState(),osPfsFindFile(),func_8007E820(),osPfsAllocateFile(),osPfsDeleteFile(),osPfsFreeBlocks(),osPfsIsPlug(),osPfsRepairId(),osRecvMesg(),osSendMesg();
 extern s32 D_80093B5C;
 extern char pfsHandle[],D_800AD460[],D_800AF670[],D_800AF690[],D_800AF6C0[],D_800AF880[],D_800AF890[];
 extern s32 D_800AF860,D_800AF864,D_800AF868,D_800AF870,D_800AF894;
@@ -34,7 +34,7 @@ void controllerPakWorkerThread(void) {
             RES=func_8007E820(PFS,&padSecondaryIndex[port],&padPrimaryIndex[port]);
             if (RES!=0) err=1;
             for (i=0;i<16;i++) {
-                D_800B00C8[port][i]=func_8007E0E0(PFS,i,D_800AF8B0[port][i]);
+                D_800B00C8[port][i]=pfsGetFileState(PFS,i,D_800AF8B0[port][i]);
                 if (D_800B00C8[port][i]==0) padBuffers[port][i]=1;
                 else padBuffers[port][i]=0;
             }
@@ -64,7 +64,7 @@ void controllerPakWorkerThread(void) {
         case 5:
             RES=FIND;
             if (RES==0) {
-                D_800B00C8[port][D_800AF894]=func_8007E0E0(PFS,D_800AF894,D_800AF8B0[port][D_800AF894]);
+                D_800B00C8[port][D_800AF894]=pfsGetFileState(PFS,D_800AF894,D_800AF8B0[port][D_800AF894]);
                 RES=D_800B00C8[port][D_800AF894];
                 if (RES==0) RES=RW(0);
             }
