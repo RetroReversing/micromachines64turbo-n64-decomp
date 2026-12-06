@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80054FF8();                            /* extern */
+M2C_UNK releaseRacerModeNode();                            /* extern */
 M2C_UNK releaseObjectResources();                            /* extern */
 M2C_UNK resetRacerScriptState();                            /* extern */
 M2C_UNK resetRacerScriptStateCopy();                            /* extern */
@@ -25,7 +25,7 @@ M2C_UNK func_800560E0();                            /* extern */
     modeState = M2C_FIELD(arg0, u16 *, 0x160);
     switch (modeState) {
     case 1:
-        func_80054FF8();
+        releaseRacerModeNode();
         return;
     case 3:
         endRacerModeState();

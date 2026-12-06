@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK recycleListNode(s32);                         /* extern */
 
-void func_80054FF8(void *arg0) {
-    recycleListNode(M2C_FIELD(arg0, s32 *, 0x168));
-    M2C_FIELD(arg0, s16 *, 0x160) = 0;
+/* Returns the racer's mode node (field 0x168) to the free pool and clears its mode state (0x160). */ void releaseRacerModeNode(void *racer) {
+    recycleListNode(M2C_FIELD(racer, s32 *, 0x168));
+    M2C_FIELD(racer, s16 *, 0x160) = 0;
 }
