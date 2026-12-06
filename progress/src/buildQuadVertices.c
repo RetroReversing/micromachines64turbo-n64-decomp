@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-/* Builds four 0x10-byte corner vertices (plus the 0x10 and 0x20 blocks) for a sprite quad from a rect: x, y and flags at +0, +2 and +4. Each corner is offset by halfSize, uses the same colour bytes from color, and the size term is shifted left by 6. */
+/* Fills a 0x40-byte sprite quad: four 0x10-byte corner vertices at offsets 0x00, 0x10, 0x20 and 0x30. Each corner is the rect's x and y (at +0 and +2, flags at +4) offset by halfSize, and every vertex copies the four colour bytes. The size term is shift << 6. */
 void buildQuadVertices(void *rect, void *color, s32 halfSize, s32 shift, void *vtx) {
     s16 scaledSize;
 
