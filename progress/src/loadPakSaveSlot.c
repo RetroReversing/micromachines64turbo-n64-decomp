@@ -6,7 +6,7 @@ s32 writeSaveSlotRecord();
 s32 func_8023059C_code_8022EED0();
 s32 func_802305E4_code_8022EED0();
 s32 computeSaveSlotChecksum();
-s32 func_80243F00_code_80243F00();
+s32 readPakEntryName();
 s32 sprintf();
 extern s32 gameState;
 extern char D_800BCFB4[];
@@ -50,7 +50,7 @@ u8 *__repair_phase_p;
     __repair_phase_p = &D_800BD099;
     for (;;) {
         (*__repair_phase_p)++;
-        if (func_80243F00_code_80243F00(entryBuf, __repair_phase_p - 0x1A, __repair_phase_p, fileId) & 0xFF) {
+        if (readPakEntryName(entryBuf, __repair_phase_p - 0x1A, __repair_phase_p, fileId) & 0xFF) {
             if (stringsEqual(entryBuf, entryName) & 0xFF) {
                 found = 1;
                 break;

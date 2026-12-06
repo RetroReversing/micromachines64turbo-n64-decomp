@@ -19,12 +19,12 @@ extern f32 m2c_fbits;
 M2C_UNK copyString(s32, M2C_UNK *);              /* extern */
 s32 findPakEntry(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, M2C_UNK *); /* extern */
 
-s32 func_80243F00_code_80243F00(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
-    u8 buf[512];
+/* Looks up a pak entry and, if found, copies its name field (at offset 0x44 of the entry buffer) into name; returns 1 on success. */ s32 readPakEntryName(s32 name, M2C_UNK entryId, M2C_UNK slotIndex, M2C_UNK pakIndex) {
+    u8 entryBuf[512];
 
-    if (!(!(findPakEntry(arg1, arg2, arg3, 0, 0, (M2C_UNK *)buf) & 0xFF)))
+    if (!(!(findPakEntry(entryId, slotIndex, pakIndex, 0, 0, (M2C_UNK *)entryBuf) & 0xFF)))
     {
-    copyString(arg0, (M2C_UNK *)(buf + 0x44));
+    copyString(name, (M2C_UNK *)(entryBuf + 0x44));
     return 1;
     }
     return 0;

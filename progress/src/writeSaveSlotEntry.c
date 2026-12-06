@@ -5,7 +5,7 @@ s32 func_800E52A0(s32, void *, s32, s32 *);
 s32 writeSaveSlotRecord(u8 *, u8 *, int, s32 *, s32, u8 *, s32 *);
 s32 computeSaveSlotChecksum(s8, void *, u8);
 s32 isPakEntryUnique(u8 *, u8 *);
-s32 func_80243F00_code_80243F00(s32 *, void *, void *, u8);
+s32 readPakEntryName(s32 *, void *, void *, u8);
 s32 sprintf();
 extern s32 gameState;
 extern u8 pakEntryNames[];
@@ -71,7 +71,7 @@ inline static u8 *inline_fn(int arg0)
       nameTaken = 0; nameIdx = 0;
       for (;;)
       {
-        if (!(func_80243F00_code_80243F00(entryBuf, ((((nameIdx * 2) + nameIdx) * 4 - nameIdx) * 2) + pakEntryNames, (4 * nameIdx) + pakEntryIds, *((u8 *) (((char *) pakEntryNames) + 0x1A3))) & 0xFF))
+        if (!(readPakEntryName(entryBuf, ((((nameIdx * 2) + nameIdx) * 4 - nameIdx) * 2) + pakEntryNames, (4 * nameIdx) + pakEntryIds, *((u8 *) (((char *) pakEntryNames) + 0x1A3))) & 0xFF))
         {
           nameIdx += 1;
           goto block_13;
