@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_800C2EC0;
 
-void func_800D19D4(s16 arg0, s16 arg1, s16 arg2) {
+void setEnvVec3(s16 arg0, s16 arg1, s16 arg2) {
     M2C_FIELD(&D_800C2EC0, s16 *, 0) = arg0;
     M2C_FIELD(&D_800C2EC0, s16 *, 2) = arg1;
     M2C_FIELD(&D_800C2EC0, s16 *, 4) = arg2;
