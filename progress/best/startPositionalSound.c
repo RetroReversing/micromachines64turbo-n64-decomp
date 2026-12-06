@@ -41,7 +41,7 @@ extern char D_800AD2D0[];
 extern char slotFadeObjectIds[];
 extern char D_800AD360[];
 extern char D_800AD3C0[];
-extern s16 D_800AD404;
+extern s16 activeSoundSlot;
 extern s16 D_800AD448;
 extern u8 gSoundTableMode;
 
@@ -87,7 +87,7 @@ s16 startPositionalSound(s16 arg0, s16 arg1, s32 arg2, s16 arg3, void *arg4_in) 
         }
         switch (D_800AD448) {
             case 0:
-                var_s1 = *(u8 *)(D_800936F0 + *(s16 *)(slotAssetIdCopies + (D_800AD404 * 2)));
+                var_s1 = *(u8 *)(D_800936F0 + *(s16 *)(slotAssetIdCopies + (activeSoundSlot * 2)));
                 var_s1 += arg1;
                 break;
             case 1:

@@ -9208,7 +9208,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_80030D2C": {
+  "setActiveSoundSlot": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -9218,12 +9218,12 @@
     "platform": "n64",
     "rom_sha1": "9672fa010a06adf01074c9720ee46031f5d9e101"
    },
-   "symbols_sha256": "620fc2c778225c88c9cc1803f5dcb4784da858c53439e8dd7d9e94191d77d113",
-   "recorded_at": 1796498533.8592498,
-   "attempt_id": 1236950640339,
-   "source_sha256": "f379c55b7decea5657128cfb561440d7e4c57d5bdb355d01666760866b1c2749",
-   "header_sha256": "79a72b853d8838a137aee7b3d5d12d86bcc9242b6cd200528ebfd7925a1dfdfa",
-   "context_version": 270,
+   "symbols_sha256": "1886bbeabc6390703046215343424b5a7e6069e6a57cfb9d9ef7b3ef55381875",
+   "recorded_at": 1796553187.775321,
+   "attempt_id": 1236950661523,
+   "source_sha256": "a7a36921691563724087afddd3107d9d9dc4f5c869f2bb4f33bc9a6c29dd1362",
+   "header_sha256": "504187d70e36a4da210d37cbf0a144e4c4647a3e4f18ef56defab1fa84341e64",
+   "context_version": 1277,
    "compiler": {
     "toolchain": "gcc-2.7.2-kmc",
     "flags": [
@@ -9261,7 +9261,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -9270,25 +9270,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O1",
-     "-g",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "fa40ffae2e724e6ce8d22706624dee1f28e99880f0398aedf57b50ebe1d4711f",
-    "context_sha256": "79a72b853d8838a137aee7b3d5d12d86bcc9242b6cd200528ebfd7925a1dfdfa"
+    "context_sha256": "504187d70e36a4da210d37cbf0a144e4c4647a3e4f18ef56defab1fa84341e64"
    },
    "target_sha256": "a8e4bf355af04e3232a330e3f080c4a0b92f211ccaa26f533886bc6d15a21b68",
    "relocations_sha256": "d21cf17f7f0d00d2c8eb135f928a6b124ec329ea46529f631c2ba33485fa5a55",
@@ -124705,7 +124689,7 @@
   "1df83b5d874b4a7c55cfd46514444b6b9477dbf67607b6a3e20ad6e8764867bb": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\ns32 setOwnedSlotState();\nextern char slotFadeEnabled[];\nextern char slotFadeObjectIds[];\n\n/* If a fade is active for the slot, clears its owned object state and resets the slot's fade flag and object id. */ void releaseSlotFade(s16 slot) {\n    s32 objectId;\n    s32 slotIndex;\n\n    if (*(slotFadeEnabled + slot) != 0) {\n        objectId = *(s32 *)(slotFadeObjectIds + (slot * 4));\n        if (objectId != 0) {\n            setOwnedSlotState(objectId, 0);\n        }\n        slotIndex = (slot << 0x10) >> 0x10;\n        *(slotFadeEnabled + slotIndex) = 0;\n        *(s32 *)(slotFadeObjectIds + (slotIndex * 4)) = 0;\n    }\n}\n",
   "f00970f8da576aced1213bc64b2ec4d48d5f4839115938a802d4a290aa94e7f5": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 func_80030A10(s32, s32, s32, void *);           /* extern */\nM2C_UNK func_80087C70(s32, s32);                    /* extern */\nextern f32 D_80025E24;\nextern M2C_UNK D_800AD220;\nextern M2C_UNK D_800AD270;\nextern s32 D_800AD300[];\nextern M2C_UNK D_80125340;\n\n/* Ramps a sound channel's volume toward a target that falls off with the distance from the listener, then applies the new volume to the channel. */ void updateSoundChannelVolume(s16 channel, void *srcPos, s16 baseVolume) {\n    s32 curVolume;\n    s32 targetVolume;\n    s32 maxVolume;\n    s32 dist;\n    f32 volF;\n    s32 volDelta;\n\n    if ((channel != -1) && (*((u8 *)((s8 *)&D_800AD220 + channel)) != 0)) {\n        dist = 0;\n        if (srcPos != NULL) {\n            dist = func_80030A10((s32) (M2C_FIELD(srcPos, s32 *, 0) + M2C_FIELD(&D_80125340, s32 *, 0)) >> 6, (s32) (M2C_FIELD(srcPos, s32 *, 4) + M2C_FIELD(&D_80125340, s32 *, 4)) >> 6, (s32) (M2C_FIELD(srcPos, s32 *, 8) + M2C_FIELD(&D_80125340, s32 *, 8)) >> 6, srcPos);\n        }\n        targetVolume = (s32) (baseVolume * 0x15E) / (s32) (dist + 1);\n        maxVolume = (s32) baseVolume;\n        if (maxVolume < targetVolume) {\n            targetVolume = maxVolume;\n        }\n        curVolume = *((s16 *)((s8 *)&D_800AD270 + ((s32) (channel << 0x10) >> 0xF)));\n        if (curVolume < targetVolume) {\n            if ((targetVolume - curVolume) >= 0x200) {\n                curVolume = curVolume + 0x200;\n            } else {\n                curVolume = targetVolume;\n            }\n        } else {\n            volDelta = curVolume - targetVolume;\n            curVolume = curVolume - 0x200;\n            if (volDelta < 0x200) {\n                curVolume = targetVolume;\n            }\n        }\n        volF = (f32) curVolume;\n        volF = volF / D_80025E24;\n        func_80087C70(D_800AD300[channel], (s32) volF);\n        *((s16 *)((s8 *)&D_800AD270 + (channel * 2))) = (s16) curVolume;\n    }\n}\n",
   "03248ee01753348ac2b35af3efcd7680a874617822528676e1306dce90f748ab": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern s16 D_800AD448;\n\nvoid func_80030D1C(s16 arg0) {\n    D_800AD448 = arg0;\n}\n",
-  "f379c55b7decea5657128cfb561440d7e4c57d5bdb355d01666760866b1c2749": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern s16 D_800AD404;\n\nvoid func_80030D2C(s32 arg0) {\n    D_800AD404 = arg0 & 0xFF;\n}\n",
+  "a7a36921691563724087afddd3107d9d9dc4f5c869f2bb4f33bc9a6c29dd1362": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\nextern s16 activeSoundSlot;\n\n/* Stores the sound slot index in activeSoundSlot (the low byte of slot). */ void setActiveSoundSlot(s32 slot) {\n    activeSoundSlot = slot & 0xFF;\n}\n",
   "346a7903865bd41045c425e79793ec936ff393bbe191d24b6f9aabc8312752f9": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK loadAssetSegments();                            /* extern */\nM2C_UNK loadSecondaryAssetSegments();                            /* extern */\n\n/* Loads the primary and secondary asset segments. */ void loadAllAssetSegments(void) {\n    loadAssetSegments();\n    loadSecondaryAssetSegments();\n}\n",
   "88a0c9a09e43271657f496535d4765aac7d299715dc142054f013ef645b576b1": "s32 dmaRomToRam();\ns32 func_8002FC9C();\ns32 func_80088164();\ns32 relocateVoiceRecord();\ns32 func_800886D4();\nextern s16 segmentBTableIndex;\nextern char segmentARamBase[];\nextern char segmentBRamBase[];\nextern char segmentARomStart[];\nextern char segmentARomEnd[];\nextern char segmentBRomStart[];\nextern char segmentBRomEnd[];\n\n/* Copies asset segments A and B from ROM into RAM, relocates them, and records segment B's table index. */\nvoid loadAssetSegments(void) {\n    dmaRomToRam(segmentARomStart, segmentARamBase, segmentARomEnd - (s32) &segmentARomStart);\n    dmaRomToRam(segmentBRomStart, segmentBRamBase, segmentBRomEnd - (s32) &segmentBRomStart);\n    do { } while (0);\n    func_80088164(segmentARamBase, segmentARomEnd);\n    relocateVoiceRecord(segmentBRamBase);\n    func_800886D4(segmentBRamBase, segmentARamBase);\n    segmentBTableIndex = func_8002FC9C(segmentBRamBase);\n}\n",
   "615c40255c5b0484807049ff10510e17bd72b76a50b1e71fe41b6eee12dbf5ee": "s32 dmaRomToRam();\ns32 func_8002FC9C();\ns32 func_80088164();\ns32 relocateVoiceRecord();\ns32 func_800886D4();\nextern s16 segmentDTableIndex;\nextern s32 segmentDRamBase;\nextern s32 segmentCRamBase;\nextern char segmentBRomEnd[];\nextern char segmentCRomEnd[];\nextern char segmentDRomStart[];\nextern char segmentDRomEnd[];\n\n/* Copies asset segments C and D from ROM into RAM, relocates them, and records segment D's table index. */\nvoid loadSecondaryAssetSegments(void) {\n    dmaRomToRam(segmentBRomEnd, segmentCRamBase, segmentCRomEnd - (s32) &segmentBRomEnd);\n    dmaRomToRam(segmentDRomStart, segmentDRamBase, segmentDRomEnd - (s32) &segmentDRomStart);\n    do { } while (0);\n    func_80088164(segmentCRamBase, segmentCRomEnd);\n    relocateVoiceRecord(segmentDRamBase);\n    func_800886D4(segmentDRamBase, segmentCRamBase);\n    segmentDTableIndex = func_8002FC9C(segmentDRamBase);\n}\n",
