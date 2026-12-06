@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK sortRecords(M2C_UNK *, s32, M2C_UNK, M2C_UNK *); /* extern */
-extern s32 D_801005D0;
-extern M2C_UNK D_80124B40;
+extern s32 sortQueueCount;
+extern M2C_UNK sortQueueDepths;
 extern M2C_UNK func_800E2F4C;
 
 void func_800E26C0(void) {
-    sortRecords(&D_80124B40, D_801005D0, 8, &func_800E2F4C);
+    sortRecords(&sortQueueDepths, sortQueueCount, 8, &func_800E2F4C);
 }

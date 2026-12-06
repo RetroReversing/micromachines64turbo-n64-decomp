@@ -1,7 +1,7 @@
 void *func_8006D79C(void *, void *, s16, s16, u8, u8, u8, u8, u8, u8, u8);
 void *allocObjectNode(void);
-s32 func_800D96C4(void *);
-extern s32 trackMarkerTable;
+s32 advanceMarkerWaypoint(void *);
+extern s32 trackMarkerX;
 extern u8 D_800CD894[];
 extern s32 D_800CD89C;
 typedef struct 
@@ -28,7 +28,7 @@ void *func_800D9840(s16 arg0, s16 arg1, s16 arg2)
   s16 *tbl;
   *((Copy8 *) sp30) = *((Copy8 *) (&D_800CD894));
   *((Copy16 *) sp38) = *((Copy16 *) (&D_800CD89C));
-  tbl = (s16 *) inline_fn((u8 *) (&trackMarkerTable), ((u16) a0) * 8);
+  tbl = (s16 *) inline_fn((u8 *) (&trackMarkerX), ((u16) a0) * 8);
   sp38[0] = tbl[0];
   sp38[1] = tbl[1];
   sp38[2] = tbl[2];
@@ -41,7 +41,7 @@ void *func_800D9840(s16 arg0, s16 arg1, s16 arg2)
     *((s16 *) (((char *) temp_v0) + 0x58)) = a2;
     *((s32 **) (((char *) temp_v0) + 0x4C)) = func_8006D79C(sp38, sp30, 0x64, 0x64, 1U, 1U, 0xFFU, 0xFFU, 0xFFU, 0xDCU, 0x30U);
     *((s16 *) (((char *) temp_v0) + 0x46)) = 0x15;
-    func_800D96C4(temp_v0);
+    advanceMarkerWaypoint(temp_v0);
   }
   return temp_v0;
 }

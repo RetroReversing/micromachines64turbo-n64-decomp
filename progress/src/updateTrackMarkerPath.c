@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 updateRacerTrackTarget();
 s32 setPlayerSlotData();
 s32 updateHudAnimation();
-extern char trackMarkerTable[];
+extern char trackMarkerX[];
 extern char trackMarkerY[];
 extern char trackMarkerZ[];
 extern char playerRacerSlot[];
@@ -35,7 +35,7 @@ void updateTrackMarkerPath(void *obj) {
     if (M2C_FIELD(obj, u16 *, 0x50) == 0xC6) {
         M2C_FIELD(obj, s16 *, 0x30) = 0;
         M2C_FIELD(obj, s16 *, 0x32) = 0;
-        M2C_FIELD(obj, s32 *, 0) = (s32) (*(s16 *)(trackMarkerTable + (M2C_FIELD(obj, u16 *, 0x56) * 8)) << 8);
+        M2C_FIELD(obj, s32 *, 0) = (s32) (*(s16 *)(trackMarkerX + (M2C_FIELD(obj, u16 *, 0x56) * 8)) << 8);
         M2C_FIELD(obj, s32 *, 4) = (s32) (*(s16 *)(trackMarkerY + (M2C_FIELD(obj, u16 *, 0x56) * 8)) << 8);
         M2C_FIELD(obj, s32 *, 8) = (s32) (*(s16 *)(trackMarkerZ + (M2C_FIELD(obj, u16 *, 0x56) * 8)) << 8);
     }

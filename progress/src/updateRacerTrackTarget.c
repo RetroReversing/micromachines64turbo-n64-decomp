@@ -1,7 +1,7 @@
 static __inline__ s32 __repair_inline(s32 a) { return a; }
 u32 lcgRandomMod();
 s32 atan2Angle();
-extern char trackMarkerTable[];
+extern char trackMarkerX[];
 extern char trackMarkerY[];
 extern u16 D_8010FB30;
 /* Advances the racer's track-marker index, sets its target position and steering delta toward the next marker. */ void updateRacerTrackTarget(u8 *racer)
@@ -29,10 +29,10 @@ extern u16 D_8010FB30;
   if (nx > *(u16 *)(racer + 0x58)) nx = *(u16 *)(racer + 0x54); nextMarker = nx; }
   markerOffset = (*((u16 *) (racer + 0x56))) * 8;
   {
-    dz = (*((s16 *) (trackMarkerY + markerOffset))) - (*((s16 *) (((u8 *) (*((s32 **) (racer + 0x4C)))) + 0xA))); dx = (*((s16 *) (trackMarkerTable + markerOffset))) - (*((s16 *) (((u8 *) (*((s32 **) (racer + 0x4C)))) + 8))); targetPos[0] = dx * 0x12; targetPos[1] = dz * 0x12; targetPos[2] = -0x578;
+    dz = (*((s16 *) (trackMarkerY + markerOffset))) - (*((s16 *) (((u8 *) (*((s32 **) (racer + 0x4C)))) + 0xA))); dx = (*((s16 *) (trackMarkerX + markerOffset))) - (*((s16 *) (((u8 *) (*((s32 **) (racer + 0x4C)))) + 8))); targetPos[0] = dx * 0x12; targetPos[1] = dz * 0x12; targetPos[2] = -0x578;
     *((u16 *) (racer + 0x30)) = (u16) targetPos[0];
     *((u16 *) (racer + 0x32)) = (u16) targetPos[1];
-    *((u16 *) (racer + 0x34)) = (u16) targetPos[2]; nextMarkerOffset = ((s16) nextMarker) * 8; dz = (*((s16 *) (trackMarkerY + nextMarkerOffset))); angleDelta = (*((s16 *) (trackMarkerY + ((*((u16 *) (racer + 0x56))) * 8)))) - dz; dx = (*((s16 *) (trackMarkerTable + nextMarkerOffset))) - (*((s16 *) (trackMarkerTable + ((*((u16 *) (racer + 0x56))) * 8)))); progress = (*((s16 *) (((u8 *) (*((s32 **) (racer + 0x4C)))) + 4))) + 0xFFF; progress = progress % 4095;
+    *((u16 *) (racer + 0x34)) = (u16) targetPos[2]; nextMarkerOffset = ((s16) nextMarker) * 8; dz = (*((s16 *) (trackMarkerY + nextMarkerOffset))); angleDelta = (*((s16 *) (trackMarkerY + ((*((u16 *) (racer + 0x56))) * 8)))) - dz; dx = (*((s16 *) (trackMarkerX + nextMarkerOffset))) - (*((s16 *) (trackMarkerX + ((*((u16 *) (racer + 0x56))) * 8)))); progress = (*((s16 *) (((u8 *) (*((s32 **) (racer + 0x4C)))) + 4))) + 0xFFF; progress = progress % 4095;
     *((s16 *) (((u8 *) (*((s32 **) (racer + 0x4C)))) + 4)) = progress; angleDelta = atan2Angle(angleDelta, dx); steerTarget = (angleDelta + 0xFFF) % 4095; D_8010FB30 = steerTarget; steerDelta = steerTarget - (*((u16 *) (((u8 *) (*((s32 **) (racer + 0x4C)))) + 4)));
     *((s16 *) (racer + 0x5A)) = steerDelta;
     if (steerDelta >= 0x800)

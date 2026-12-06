@@ -1,6 +1,6 @@
 s32 atan2Angle(s32, s32);
 void buildRotationMatrix(s16 *, char *);
-extern s16 trackMarkerTable;
+extern s16 trackMarkerX;
 extern s16 trackMarkerY;
 extern s16 trackMarkerZ;
 
@@ -27,7 +27,7 @@ void steerToTrackMarker(char *racer)
     }
     idx = *(u16 *)(racer + 0x82) * 8;
     dy = *(s16 *)((char *)&trackMarkerY + idx) - *(s16 *)(*(char **)(racer + 0x4C) + 0xA);
-    dx = *(s16 *)((char *)&trackMarkerTable + idx) - *(s16 *)(*(char **)(racer + 0x4C) + 0x8);
+    dx = *(s16 *)((char *)&trackMarkerX + idx) - *(s16 *)(*(char **)(racer + 0x4C) + 0x8);
     dz = *(s16 *)((char *)&trackMarkerZ + idx) - *(s16 *)(*(char **)(racer + 0x4C) + 0xC);
     angleSum = atan2Angle(-dy, dx) + 0xFFF;
     rem = angleSum - (angleSum / 4095) * 4095;

@@ -4,7 +4,7 @@ s32 loadTransformMatrix(void *);
 s32 setTransformOrigin(s32 *);
 s32 transformPointByMatrix(s16 *, s32 *);
 s32 func_8006EA1C(void *, u16);
-s32 func_800D96C4(void *);
+s32 advanceMarkerWaypoint(void *);
 extern s32 viewCamera;
 extern u16 D_80100460;
 /* Advances a marker's rotation angle, wraps it to one turn, places its screen position from the camera transform and blinks it on a timer. */ void updateRotatingMarker(void *marker)
@@ -73,7 +73,7 @@ extern u16 D_80100460;
   }
   if (((s16) frameCount) == (*((s16 *) (((s8 *) marker) + 0x58))))
   {
-    func_800D96C4(marker);
+    advanceMarkerWaypoint(marker);
   }
   if (((s16) frameCount) > (*((s16 *) (((s8 *) marker) + 0x58))))
   {

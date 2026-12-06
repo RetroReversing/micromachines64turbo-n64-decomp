@@ -1,11 +1,11 @@
 extern void *gfxCursor;
 extern f32 D_800CD9F0;
-extern s32 D_801005D0, D_80130FA0, D_80132834, D_80132840, D_801328C0;
+extern s32 sortQueueCount, D_80130FA0, D_80132834, D_80132840, D_801328C0;
 extern u8 D_80132850[], D_80132898;
 typedef struct { f32 depth; u8 index; u8 pad[3]; } DrawOrder;
 typedef struct { u8 transform[0x20]; u8 *color; s32 a,b; u16 type; u16 pad; } DrawItem;
-extern DrawOrder D_80124B40[];
-extern DrawItem D_801225C0[];
+extern DrawOrder sortQueueDepths[];
+extern DrawItem sortQueueObjects[];
 s32 func_8013095C(void *);
 void func_800617C0(s16,s16);
 void loadTransformMatrix(void *);
@@ -28,13 +28,13 @@ void func_800E26F8(void) {
  D_801328C0=D_80132840;
  D_80132840=0;
  i=0;
- if (i<D_801005D0) {
+ if (i<sortQueueCount) {
   adjust=D_800CD9F0;
   do {
-   item=&D_801225C0[D_80124B40[i].index];
+   item=&sortQueueObjects[sortQueueDepths[i].index];
    switch (item->type) {
    case 0:
-    func_800617C0(lastDepth,(s16)(s32)(D_80124B40[i].depth+adjust));
+    func_800617C0(lastDepth,(s16)(s32)(sortQueueDepths[i].depth+adjust));
     CMD(0xE7000000,0); CMD(0xB900031D,0x552008); CMD(0xFC40FE81,-0xC07); CMD(0xBA000E02,0x8000); CMD(0xB6000000,-1); CMD(0xB7000000,0x1204); CMD(0xBB000001,0x80008000);
     { u8 *rgb = D_80132850;
     DrawItem *mesh = item;
@@ -47,7 +47,7 @@ void func_800E26F8(void) {
     out->b=(u32)(scale*mesh->color[0xA2])>>7; }
     loadTransformMatrix(mesh); setTransformOrigin(mesh);
     func_8012E230(mesh->a,mesh->b,mesh->color); }
-    lastDepth=(s16)(s32)(D_80124B40[i].depth+adjust);
+    lastDepth=(s16)(s32)(sortQueueDepths[i].depth+adjust);
     break;
    case 1:
     if (lastType!=1) { CMD(0xE7000000,0); CMD(0xB6000000,-1); CMD(0xB7000000,0x22205); }
@@ -60,7 +60,7 @@ void func_800E26F8(void) {
    }
    lastType=item->type;
    i++;
-  } while (i<D_801005D0);
+  } while (i<sortQueueCount);
  }
  func_800617C0(lastDepth,-10000);
 }

@@ -16,14 +16,14 @@ s32 func_800E2680();
 s32 func_800E2DA0();
 f32 func_800E34A4(s32, f32);
 extern f64 D_800CD9F8 __attribute__((aligned(8)));
-extern s32 D_801005D0;
+extern s32 sortQueueCount;
 extern u8 D_801005D3;
 extern char D_80122530[];
-extern char D_801225C0[];
+extern char sortQueueObjects[];
 typedef struct { u16 f0; u8 pad[46]; } Slot_801225EC;
-extern Slot_801225EC D_801225EC[];
-extern char D_80124B40[];
-extern char D_80124B44[];
+extern Slot_801225EC sortQueueFlags[];
+extern char sortQueueDepths[];
+extern char sortQueueKinds[];
 typedef struct { s32 w[4]; } Vec4;
 
 void func_800E2C38(s32 arg0, s32 arg1, s32 arg2) {
@@ -40,12 +40,12 @@ void func_800E2C38(s32 arg0, s32 arg1, s32 arg2) {
     func_800E2DA0();
     temp_a1 = (s32) *(f32 *)(D_80122530 + (func_800E2DA0(arg0) * 4));
     temp_a1 = (s32) func_800E34A4(arg0, (f32) temp_a1);
-    temp_s0 = D_801005D0 * 0x30;
-    D_801225EC[D_801005D0].f0 = 0;
-    temp_s0_2 = temp_s0 + D_801225C0;
-    temp_v1 = D_801005D0 * 8;
-    *(f32 *)(D_80124B40 + temp_v1) = (f32) ((f64) (f32) temp_a1 + D_800CD9F8);
-    *(D_80124B44 + temp_v1) = D_801005D3;
+    temp_s0 = sortQueueCount * 0x30;
+    sortQueueFlags[sortQueueCount].f0 = 0;
+    temp_s0_2 = temp_s0 + sortQueueObjects;
+    temp_v1 = sortQueueCount * 8;
+    *(f32 *)(sortQueueDepths + temp_v1) = (f32) ((f64) (f32) temp_a1 + D_800CD9F8);
+    *(sortQueueKinds + temp_v1) = D_801005D3;
     (*(s32 *)((s8 *)temp_s0_2 + 0x20)) = arg0;
     (*(s32 *)((s8 *)temp_s0_2 + 0x28)) = arg2;
     func_8004BED0(temp_s0_2, temp_a1);
@@ -60,5 +60,5 @@ void func_800E2C38(s32 arg0, s32 arg1, s32 arg2) {
             var_t0 += 1;
         } while (var_t0 < arg2);
     }
-    D_801005D0 += 1;
+    sortQueueCount += 1;
 }
