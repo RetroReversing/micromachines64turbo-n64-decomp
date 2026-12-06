@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void subVec3u16(void *arg0, void *arg1, void *arg2) {
-    M2C_FIELD(arg2, s16 *, 0) = (s16) (M2C_FIELD(arg0, u16 *, 0) - M2C_FIELD(arg1, u16 *, 0));
-    M2C_FIELD(arg2, s16 *, 2) = (s16) (M2C_FIELD(arg0, u16 *, 2) - M2C_FIELD(arg1, u16 *, 2));
-    M2C_FIELD(arg2, s16 *, 4) = (s16) (M2C_FIELD(arg0, u16 *, 4) - M2C_FIELD(arg1, u16 *, 4));
+/* Component-wise subtract of two u16 vec3 values (lhs - rhs) into the s16 vector result. */ void subVec3u16(void *lhs, void *rhs, void *result) {
+    M2C_FIELD(result, s16 *, 0) = (s16) (M2C_FIELD(lhs, u16 *, 0) - M2C_FIELD(rhs, u16 *, 0));
+    M2C_FIELD(result, s16 *, 2) = (s16) (M2C_FIELD(lhs, u16 *, 2) - M2C_FIELD(rhs, u16 *, 2));
+    M2C_FIELD(result, s16 *, 4) = (s16) (M2C_FIELD(lhs, u16 *, 4) - M2C_FIELD(rhs, u16 *, 4));
 }
