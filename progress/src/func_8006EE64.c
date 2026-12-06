@@ -25,7 +25,7 @@ M2C_UNK func_800713FC(void *);                      /* extern */
 M2C_UNK func_800716F0(void *);                      /* extern */
 M2C_UNK func_800719CC(void *);                      /* extern */
 M2C_UNK func_80071AD8(void *);                      /* extern */
-M2C_UNK func_80071C38(void *);                      /* extern */
+M2C_UNK resolvePendingEvent(void *);                      /* extern */
 
 void func_8006EE64(void *arg0) {
     s32 temp_s1;
@@ -76,7 +76,7 @@ void func_8006EE64(void *arg0) {
     func_80069294(arg0);
     if (((s32) temp_s1 < 7)) {
         if (((s32) temp_s1 >= 5)) {
-            func_80071C38(arg0);
+            resolvePendingEvent(arg0);
         }
     }
 }

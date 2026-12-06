@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern void *activeTriggerList;
 
-void func_80069468(void *arg0) {
+void releaseActiveTrigger(void *arg0) {
     s16 temp_v0;
     s16 key;
     void *var_v1;

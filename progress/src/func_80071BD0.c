@@ -13,20 +13,20 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80069428();                            /* extern */
-extern void *D_800C41E0;
-extern void *D_800C41E4;
+extern void *freeEventList;
+extern void *pendingEventList;
 
 void func_80071BD0(void *arg0) {
     void *temp_v1;
 
-    temp_v1 = D_800C41E0;
+    temp_v1 = freeEventList;
     if (temp_v1 != NULL) {
-        D_800C41E0 = M2C_FIELD(temp_v1, M2C_UNK **, 8);
+        freeEventList = M2C_FIELD(temp_v1, M2C_UNK **, 8);
         M2C_FIELD(temp_v1, u16 *, 0) = (u16) M2C_FIELD(arg0, u16 *, 0x24A);
         M2C_FIELD(temp_v1, u16 *, 2) = (u16) M2C_FIELD(arg0, u16 *, 0x258);
         M2C_FIELD(temp_v1, u16 *, 4) = (u16) M2C_FIELD(arg0, u16 *, 0x216);
-        M2C_FIELD(temp_v1, M2C_UNK **, 8) = (void *) D_800C41E4;
-        D_800C41E4 = temp_v1;
+        M2C_FIELD(temp_v1, M2C_UNK **, 8) = (void *) pendingEventList;
+        pendingEventList = temp_v1;
         func_80069428();
     }
 }

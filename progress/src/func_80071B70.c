@@ -2,8 +2,8 @@
 extern char D_800C40F8[];
 extern char D_800C40FC[];
 extern u8 D_800C41DC[];
-extern s32 *D_800C41E0;
-extern s32 D_800C41E4;
+extern s32 *freeEventList;
+extern s32 pendingEventList;
 
 void func_80071B70(void) {
     s32 *__base_D_800C41DC;
@@ -20,6 +20,6 @@ do {
     } while (var_a0 < 0x13);
     __base_D_800C41DC = D_800C41DC;
     (*__base_D_800C41DC) = 0;
-    D_800C41E0 = D_800C41DC - 0xEC;
-    D_800C41E4 = 0;
+    freeEventList = D_800C41DC - 0xEC;
+    pendingEventList = 0;
 }

@@ -1,0 +1,63 @@
+s32 releaseActiveTrigger(void *);
+extern void *freeEventList;
+extern void *pendingEventList;
+s32 func_80069468(void *);
+s32 func_8006F3C0(void *);
+s32 func_8006FCE0(void *);
+s32 func_80070238(void *);
+s32 func_8007046C(void *);
+s32 func_80070548(void *);
+s32 func_80070A5C(void *);
+s32 func_80070C94(void *);
+s32 func_800711FC(void *);
+s32 func_800713BC(void *);
+s32 func_800716B0(void *);
+extern void *D_800C41E0;
+extern void *D_800C41E4;
+
+/* Finds the pending event whose id matches actor->0x216, runs its handler by type,
+ * unlinks it from pendingEventList, returns it to freeEventList, and clears its trigger. */
+void resolvePendingEvent(void *actor) {
+    u16 eventType;
+    void *event;
+    void *prev;
+
+    event = pendingEventList;
+    if (event == NULL) {
+        return;
+    }
+    while (*(u16 *)((s8 *)event + 4) != (s16) (*(u16 *)((s8 *)actor + 0x216))) {
+        event = (*(s32 **)((s8 *)event + 8));
+        if (event == NULL) {
+            return;
+        }
+    }
+    eventType = (*(u16 *)((s8 *)event + 0));
+    switch (eventType) {
+    case 1: func_8006F3C0(actor); break;
+    case 2: func_8006FCE0(actor); break;
+    case 3: func_80070238(actor); break;
+    case 5: func_8007046C(actor); break;
+    case 6: func_80070A5C(actor); break;
+    case 7: func_80070C94(actor); break;
+    case 8: func_80070548(actor); break;
+    case 9: func_800711FC(actor); break;
+    case 10: func_800713BC(actor); break;
+    case 11: func_800716B0(actor); break;
+    }
+    (*(u16 *)((s8 *)actor + 0x258)) = (u16) (*(u16 *)((s8 *)event + 2));
+    if (event == pendingEventList) {
+        pendingEventList = (*(s32 **)((s8 *)event + 8));
+    } else {
+        prev = pendingEventList;
+        if ((*(s32 *)((s8 *)prev + 8)) != event) {
+            do {
+                prev = (*(s32 **)((s8 *)prev + 8));
+            } while ((*(s32 *)((s8 *)prev + 8)) != event);
+        }
+        (*(s32 **)((s8 *)prev + 8)) = (void *) (*(s32 **)((s8 *)event + 8));
+    }
+    (*(s32 **)((s8 *)event + 8)) = (void *) freeEventList;
+    freeEventList = event;
+    releaseActiveTrigger(actor);
+}

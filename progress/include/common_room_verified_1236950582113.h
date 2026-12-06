@@ -44,3 +44,12 @@ typedef struct {
     u8 unk1C;
     s8 pad1B[3];
 } InitEntry32;
+
+/* Node in pendingEventList / freeEventList: type at +0, value at +2, id at +4, next at +8. */
+typedef struct PendingEvent {
+    u16 type;
+    u16 value;
+    u16 id;
+    u16 pad06;
+    struct PendingEvent *next;
+} PendingEvent;
