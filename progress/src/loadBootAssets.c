@@ -21,7 +21,7 @@ extern s32 D_8009427C;
 extern s32 D_801253C4;
 extern char D_8025C16F[];
 extern char D_8038F800[];
-extern char D_B03E8320[];
+extern char romOverlayDataEnd[];
 extern char playerDataRomBase[];
 extern char D_E09DEE0[];
 
@@ -40,7 +40,7 @@ extern char D_E09DEE0[];
     dmaRomToRam(playerDataRomBase, ramBufferStart, blockSize);
     D_8009427C = blockSize + D_8009426C;
     romOffsetA = (s32) &D_207B340 & 0xFFFFFF;
-    romSrcB = romOffsetA + D_B03E8320;
+    romSrcB = romOffsetA + romOverlayDataEnd;
     romEndB = func_80041734(1);
     ramBufferB = (D_8009427C + 0xF) & ~0xF;
     gDmaRamBase = ramBufferB;

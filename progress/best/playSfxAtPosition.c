@@ -42,7 +42,7 @@ extern char D_800AD240[];
 extern char D_800AD2A0[];
 extern char D_800AD2D0[];
 extern u8 gSoundTableMode;
-extern char D_801D20D0[];
+extern char overlayDataRam[];
 
 void playSfxAtPosition(s16 arg0, s16 arg1, s16 arg2, void *arg3) {
     s32 saved_reg_fp;
@@ -167,7 +167,7 @@ block_14:
                             var_a0_4 = temp_v0;
                           setOwnedSlotOffset(var_a0_4, var_a1_2);
                         } else {
-                            var_s2_2 = func_8002F9D0(D_801D20D0, (s16) func_80031C14(arg0 & 0xFF));
+                            var_s2_2 = func_8002F9D0(overlayDataRam, (s16) func_80031C14(arg0 & 0xFF));
 block_37:
                             var_a1 = (s32) ((f32) var_s1 * D_80025E04);
                             var_a0_3 = var_s2_2;

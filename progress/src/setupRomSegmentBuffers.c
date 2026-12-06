@@ -22,7 +22,7 @@ extern s32 D_80094278;
 extern s32 D_801253C4;
 extern char D_8025C16F[];
 extern char D_8038F800[];
-extern char D_B03E8320[];
+extern char romOverlayDataEnd[];
 extern char D_B04D35D0[];
 extern char playerDataRomBase[];
 
@@ -48,7 +48,7 @@ s32 __repair_phase_temp_s3_2;
     dmaRomToRam(D_B04D35D0, D_80094264, segSize);
     D_80094278 = segSize + D_80094264;
     segOffset = (s32) &D_207B340 & 0xFFFFFF;
-    segPtr = segOffset + D_B03E8320;
+    segPtr = segOffset + romOverlayDataEnd;
     romEnd = func_80041734(1);
     bufAligned = (D_80094278 + 0xF) & ~0xF;
     gDmaRamBase = bufAligned;

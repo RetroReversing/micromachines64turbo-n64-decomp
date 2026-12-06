@@ -9,7 +9,7 @@ extern f32 D_80025E9C;
 extern u8 D_80093A39[];
 extern u8 D_80093A3C[];
 extern char D_800AD408[];
-extern char D_801D20D0[];
+extern char overlayDataRam[];
 
 /* Plays sound effect sfxIndex (0-11) on its fixed slot when the sound table has room: stops the slot's previous sound, starts the new one, and sets its level and offset. */ /* Plays a sound effect in a free sound slot: stops the slot's previous sound, starts the new one from the sound table, and sets its level and offset. */ void playSfx(s32 sfxIndex) {
     s32 *slotPtr;
@@ -30,7 +30,7 @@ extern char D_801D20D0[];
         entryOffset6 = slotIndex * 6;
         slotOffset4 = slotIndex * 4;
         entryOffset = entryOffset6;
-        newSlot = func_8002F9D0(D_801D20D0, func_80031C14(*(D_80093A39 + entryOffset)));
+        newSlot = func_8002F9D0(overlayDataRam, func_80031C14(*(D_80093A39 + entryOffset)));
         slotPtr = slotOffset4 + D_800AD408;
         *slotPtr = newSlot;
         setSlotLevelByObjectId(newSlot, (s32) ((f32) *(u16 *)(D_80093A3C + entryOffset) * D_80025E9C));

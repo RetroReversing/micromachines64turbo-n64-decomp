@@ -1,0 +1,30 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+s32 dmaRomToRam();
+s32 loadAssetSegments();
+s32 func_80031DA8();
+s32 func_80088164();
+s32 relocateVoiceRecord();
+s32 func_800886D4();
+extern char overlayCodeRam[];
+extern char overlayDataRam[];
+extern char D_B03D1330[];
+extern char romOverlayCodeStart[];
+extern char romOverlayDataStart[];
+extern char romOverlayDataEnd[];
+
+/* DMAs the overlay code and data segments from ROM into RAM, then runs the post-load setup: relocation, table fixups and asset loading. */ void loadOverlaySegments(void) {
+    loop_goto_1:
+    {
+ dmaRomToRam(romOverlayCodeStart, overlayCodeRam, romOverlayDataStart - (s32) &romOverlayCodeStart);
+    }
+    if (0)
+    {
+        do { goto loop_goto_1; } while (0);
+    }
+    dmaRomToRam(romOverlayDataStart, overlayDataRam, romOverlayDataEnd - (s32) &romOverlayDataStart);
+    func_80088164(overlayCodeRam, D_B03D1330);
+    relocateVoiceRecord(overlayDataRam);
+    func_800886D4(overlayDataRam, overlayCodeRam);
+    loadAssetSegments();
+    func_80031DA8(0);
+}

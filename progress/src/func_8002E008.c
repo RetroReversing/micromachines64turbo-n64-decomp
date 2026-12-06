@@ -49,7 +49,7 @@ s32 func_8003174C();
 s32 func_80031774();
 s32 func_8003187C();
 s32 func_80031970();
-s32 func_80031CC0();
+s32 loadOverlaySegments();
 s32 func_80031D70();
 s32 func_80031DA8();
 s32 func_80032020();
@@ -180,7 +180,7 @@ for (;;)
         func_80031D70();
         func_80031774();
         func_80031970();
-        func_80031CC0();
+        loadOverlaySegments();
         func_80031DA8(0);
         func_8002FC0C();
         initSegmentTable();

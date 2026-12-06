@@ -1,6 +1,6 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 extern char D_208DFF0[];
-extern char D_B03E8320[];
+extern char romOverlayDataEnd[];
 extern char D_B04D35D0[];
 
 s32 *func_80041734(s32 arg0) {
@@ -9,6 +9,6 @@ s32 *func_80041734(s32 arg0) {
     if (temp) {
         return D_B04D35D0;
     }
-    return ((s32) &D_208DFF0 & 0xFFFFFF) + D_B03E8320;
+    return ((s32) &D_208DFF0 & 0xFFFFFF) + romOverlayDataEnd;
     return D_B04D35D0;
 }

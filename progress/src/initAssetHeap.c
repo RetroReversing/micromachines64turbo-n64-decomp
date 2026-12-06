@@ -2,7 +2,7 @@ s32 dmaRomToRam();
 s32 func_8002FAD4();
 s32 func_8002FC0C();
 s32 loadSecondaryAssetSegments();
-s32 func_80031CC0();
+s32 loadOverlaySegments();
 s32 func_80041734();
 extern s32 gDmaRamBase;
 extern void *segmentDRamBase;
@@ -11,7 +11,7 @@ extern void *D_800AD44C;
 extern void *D_800AD450;
 extern s32 gHeapEnd;
 extern char gHeapBase[];
-extern char D_B03E8320[];
+extern char romOverlayDataEnd[];
 inline static s32 inline_fn()
 {
   return func_80041734(0);
@@ -25,7 +25,7 @@ inline static s32 inline_fn()
   alignMask = -8;
   heapPtr = gHeapBase;
   func_8002FC0C();
-  func_80031CC0();
+  loadOverlaySegments();
   segmentCRamBase = (s32 *) heapPtr;
   heapPtr += 0x47B8;
   segmentDRamBase = heapPtr;
@@ -39,8 +39,8 @@ inline static s32 inline_fn()
   dmaSize = inline_fn();
   heapPtr = (char *) ((((s32) heapPtr) + 7) & alignMask);
   gDmaRamBase = (s32) heapPtr;
-  dmaSize = dmaSize - ((s32) D_B03E8320);
-  dmaRomToRam(D_B03E8320, heapPtr, dmaSize);
+  dmaSize = dmaSize - ((s32) romOverlayDataEnd);
+  dmaRomToRam(romOverlayDataEnd, heapPtr, dmaSize);
   gHeapEnd = ((dmaSize + gDmaRamBase) + 7) & alignMask;
 }
 
