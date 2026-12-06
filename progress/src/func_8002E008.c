@@ -19,7 +19,7 @@ extern unsigned char D_800932BA;
 extern unsigned char D_800932B7;
 s32 appendRdpInitCommands();
 s32 setSoundCue();
-s32 func_8002B33C();
+s32 gfxEmitClearFrame();
 s32 updateTimedFadeLevel();
 s32 func_8002B698();
 s32 func_8002CF68();
@@ -247,7 +247,7 @@ for (;;)
           *(s32 **)((s8 *)out + 0x1130C) = (void *) ((s8 *)in + 0x1908); }
     }
     temp = (u8) var_s1;
-    func_8002B33C(d1e4, *(s32 *)(D_80093210 + (D_80093230 * 4)), temp); }
+    gfxEmitClearFrame(d1e4, *(s32 *)(D_80093210 + (D_80093230 * 4)), temp); }
     updateTimedFadeLevel();
     if ((u32) (var_s1 - 0x10) >= 2U)
     {

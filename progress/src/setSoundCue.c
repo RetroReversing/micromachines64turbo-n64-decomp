@@ -1,10 +1,10 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern s8 D_800931F9;
-extern s8 D_800931FA;
-extern s8 D_800931FB;
+extern s8 clearColorR;
+extern s8 clearColorG;
+extern s8 clearColorB;
 
 void setSoundCue(s8 arg0, s8 arg1, s8 arg2) {
-    D_800931F9 = arg0;
-    D_800931FA = arg1;
-    D_800931FB = arg2;
+    clearColorR = arg0;
+    clearColorG = arg1;
+    clearColorB = arg2;
 }

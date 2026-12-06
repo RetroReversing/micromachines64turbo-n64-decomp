@@ -16,7 +16,7 @@ typedef struct
 extern Record_D_8011AE80 D_8011AE80;
 extern void *D_80093210[];
 extern int D_80093214;
-s32 func_8002B33C();
+s32 gfxEmitClearFrame();
 s32 func_800DE0D0();
 s32 func_800DE314();
 s32 buildCameraDisplayList();
@@ -235,11 +235,11 @@ void func_800DF074(void)
   }
   while ((var_s3 & 0xFF) == 0);
   buildCameraDisplayList(&D_8011AE70.unk0);
-  func_8002B33C(gfxCursor, D_80093210[0], 6);
-  func_8002B33C(gfxCursor, D_80093210[1], 6);
+  gfxEmitClearFrame(gfxCursor, D_80093210[0], 6);
+  gfxEmitClearFrame(gfxCursor, D_80093210[1], 6);
   func_800DE9C4();
   buildCameraDisplayList(&D_8011AE70.unk0);
-  func_8002B33C(gfxCursor, D_80093210[0], 6);
-  func_8002B33C(gfxCursor, D_80093210[1], 6);
+  gfxEmitClearFrame(gfxCursor, D_80093210[0], 6);
+  gfxEmitClearFrame(gfxCursor, D_80093210[1], 6);
   func_800DE9C4();
 }
