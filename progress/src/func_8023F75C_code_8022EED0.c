@@ -1,4 +1,4 @@
-/* draft from the matched look-alike func_8023F870_code_8022EED0 (99% similar), tried by autopilot */
+/* draft from the matched look-alike commitMenuSlotSelection (99% similar), tried by autopilot */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES

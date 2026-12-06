@@ -5,7 +5,7 @@ s32 getPadHeldButtons();
 s32 getPadPressedBits();
 s32 startMenuTransition(s32, s32);
 s32 func_8023F75C_code_8022EED0();
-s32 func_8023F870_code_8022EED0();
+s32 commitMenuSlotSelection();
 s32 advanceMenuStateMachine();
 s32 handleSlotMenuState();
 s32 func_80240B00_code_8022EED0();
@@ -59,7 +59,7 @@ dispatchMenuButtons(void)
     if (buttons & 1)
     {
         playSfx(6);
-        func_8023F870_code_8022EED0();
+        commitMenuSlotSelection();
         return;
     }
     if ((buttons & 0x200) || (held & 4))
