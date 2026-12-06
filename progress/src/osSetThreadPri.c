@@ -21,25 +21,25 @@ extern void *__osRunQueue;
 extern void *__osRunningThread;
 
 typedef struct { u8 pad_0[0x4]; s32 f4; s32 f8; u8 pad_C[0x4]; u16 f10; } PtrRec_var_s0;
-void osSetThreadPri(void *arg0, s32 arg1) {
-    s32 temp_s2;
-    void *var_s0;
+/* Sets a thread's priority (NULL means the running thread) and yields if the change makes a higher-priority thread ready. */ void osSetThreadPri(void *thread, s32 priority) {
+    s32 savedInt;
+    void *targetThread;
 
-    temp_s2 = __osDisableInt();
-    var_s0 = arg0;
-    if (var_s0 == NULL) {
-        var_s0 = __osRunningThread;
+    savedInt = __osDisableInt();
+    targetThread = thread;
+    if (targetThread == NULL) {
+        targetThread = __osRunningThread;
     }
-    if (((PtrRec_var_s0 *) var_s0)->f4 != arg1) {
-        ((PtrRec_var_s0 *) var_s0)->f4 = arg1;
-        if ((var_s0 != __osRunningThread) && (((PtrRec_var_s0 *) var_s0)->f10 != 1)) {
-            __osDequeueThread(((PtrRec_var_s0 *) var_s0)->f8, var_s0);
-            __osEnqueueThread(((PtrRec_var_s0 *) var_s0)->f8, var_s0);
+    if (((PtrRec_var_s0 *) targetThread)->f4 != priority) {
+        ((PtrRec_var_s0 *) targetThread)->f4 = priority;
+        if ((targetThread != __osRunningThread) && (((PtrRec_var_s0 *) targetThread)->f10 != 1)) {
+            __osDequeueThread(((PtrRec_var_s0 *) targetThread)->f8, targetThread);
+            __osEnqueueThread(((PtrRec_var_s0 *) targetThread)->f8, targetThread);
         }
         if (M2C_FIELD(__osRunningThread, s32 *, 4) < M2C_FIELD(__osRunQueue, s32 *, 4)) {
             M2C_FIELD(__osRunningThread, s16 *, 0x10) = 2;
             __osEnqueueAndYield(&__osRunQueue);
         }
     }
-    __osRestoreInt(temp_s2);
+    __osRestoreInt(savedInt);
 }
