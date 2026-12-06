@@ -18,7 +18,7 @@ s32 setScreenFade();
 s32 emitTiledRectGrid(s32, s32, s32, s32, s32 *, s32);
 s32 copyFrameBuffer();
 s32 playSfx();
-s32 func_80031F0C();
+s32 armPendingRequest();
 s32 func_80031F38();
 s32 resetHudSlotStates();
 s32 assignRacerSlots();
@@ -316,7 +316,7 @@ void func_80234884_code_8022EED0(s32 arg0)
       case 3:
         setScreenFade(0, 0x3F4CCCCD, 0, 0, 0, 8);
         (*(s32 *)&D_80100AC4) = 4;
-        func_80031F0C(0x20);
+        armPendingRequest(0x20);
         break;
 
       case 4:
