@@ -84,7 +84,7 @@ s32 osViBlack();
 extern char D_80093210[];
 extern u8 D_80093218;
 extern s32 D_80093230;
-extern char D_80093240[];
+extern char gfxDoneMsg[];
 extern u8 raceTransitionPending;
 extern u8 altSoundMode;
 extern u8 raceBannerDone;
@@ -104,7 +104,7 @@ extern void *D_8009426C;
 extern u8 D_80094280;
 extern char D_800AA5B0[];
 extern char D_800AC7BC[];
-extern char D_800ACF40[];
+extern char gfxMsgQueue[];
 extern u8 D_800AD1B0;
 extern u8 D_800AD1D2;
 extern void *gfxCursor;
@@ -479,7 +479,7 @@ else
     *d1e4 = cursor_next;
     ((__repair_field_0 *)temp_v1_3)->value = 0xB8000000;
     M2C_FIELD(temp_v1_3, s32 *, 4) = 0;
-    osSendMesg(D_800ACF40, D_80093240, 1);
+    osSendMesg(gfxMsgQueue, gfxDoneMsg, 1);
     continue;
 break;
 }

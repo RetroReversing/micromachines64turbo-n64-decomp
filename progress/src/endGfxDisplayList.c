@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
-extern M2C_UNK D_80093240;
-extern M2C_UNK D_800ACF40;
+extern M2C_UNK gfxDoneMsg;
+extern M2C_UNK gfxMsgQueue;
 extern void *gfxCursor;
 
 typedef struct { s32 f0; s32 f4; } PtrRec_temp_v1;
-void func_800DE9C4(void) {
+void endGfxDisplayList(void) {
     void **__base_D_800AD1E4;
     void *temp_v1;
 
@@ -36,15 +36,15 @@ void func_800DE9C4(void) {
     M2C_FIELD(temp_v1, s32 *, 4) = 0;
     /*__repair_pointer_balance*/if ((unsigned long)__base_D_800AD1E4 & 0x10000) {
 if ((unsigned long)__base_D_800AD1E4 & 0x100) {
-osSendMesg(&D_800ACF40, &D_80093240, 1);
+osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);
 } else {
-osSendMesg(&D_800ACF40, &D_80093240, 1);
+osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);
 }
 } else {
 if ((unsigned long)__base_D_800AD1E4 & 0x100) {
-osSendMesg(&D_800ACF40, &D_80093240, 1);
+osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);
 } else {
-osSendMesg(&D_800ACF40, &D_80093240, 1);
+osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);
 }
 }
 }

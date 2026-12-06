@@ -20,7 +20,7 @@ s32 gfxEmitClearFrame();
 s32 copyFilteredEntries();
 s32 updateViewVector();
 s32 buildCameraDisplayList();
-s32 func_800DE9C4();
+s32 endGfxDisplayList();
 s32 buildTrackCellTable();
 s32 emitObjectMatrixCmd();
 extern char D_80000400[];
@@ -204,7 +204,7 @@ void func_800DF074(void)
     {
       D_8011AE99 = 0;
     }
-    func_800DE9C4();
+    endGfxDisplayList();
     if (!(((u8) sceneSlotCount) < 0x37U))
     {
       block_37:
@@ -237,9 +237,9 @@ void func_800DF074(void)
   buildCameraDisplayList(&D_8011AE70.unk0);
   gfxEmitClearFrame(gfxCursor, D_80093210[0], 6);
   gfxEmitClearFrame(gfxCursor, D_80093210[1], 6);
-  func_800DE9C4();
+  endGfxDisplayList();
   buildCameraDisplayList(&D_8011AE70.unk0);
   gfxEmitClearFrame(gfxCursor, D_80093210[0], 6);
   gfxEmitClearFrame(gfxCursor, D_80093210[1], 6);
-  func_800DE9C4();
+  endGfxDisplayList();
 }
