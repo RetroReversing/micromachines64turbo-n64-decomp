@@ -1,5 +1,5 @@
 s32 updateVehicleTrackPosition(s32, s32 *, s32 *);
-extern s16 D_800B8420;
+extern s16 lateralDampSpeed;
 extern s32 trackScale;
 extern s32 identityMatrix;
 extern s32 inverseScaleMatrix;
@@ -44,7 +44,7 @@ void scanTrackObjectsInRange(void)
               updateVehicleTrackPosition(0, &inverseScaleMatrix, &identityMatrix);
               if (trackInRangeFlag != 0)
               {
-                D_800B8550 = (s16) ((D_800B8420 * trackScale) >> 0xC);
+                D_800B8550 = (s16) ((lateralDampSpeed * trackScale) >> 0xC);
               }
             }
           }

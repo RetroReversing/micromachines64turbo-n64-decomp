@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK updateSoundChannelVolume(s16, void *, s16);            /* extern */
 
-void func_800D3FBC(void *arg0) {
+void runSoundChannelVolume(void *arg0) {
     updateSoundChannelVolume(M2C_FIELD(arg0, s16 *, 0xE), arg0 + 0x10, M2C_FIELD(arg0, s16 *, 0xC));
 }
