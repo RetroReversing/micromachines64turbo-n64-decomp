@@ -7,7 +7,7 @@ s32 getMenuConfirmFlag();
 s32 getPadHeldButtons();
 s32 getPadPressedBits();
 s32 startMenuTransition();
-s32 func_800E8FD4();
+s32 fillGroupSlotFlags();
 s32 drawPlayerSelectRows();
 typedef struct { u8 b0; u8 b1; u8 b2; u8 b3; u8 b4; } ModeStruct;
 extern void *gameState;
@@ -88,7 +88,7 @@ block_25:
     }
     if (D_80125590 == 0) {
       if (!(getMenuConfirmFlag() & 0xFF)) {
-        func_800E8FD4();
+        fillGroupSlotFlags();
       }
       return 1;
     }

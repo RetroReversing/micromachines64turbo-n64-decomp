@@ -3118,7 +3118,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:b8f4d92371d4b0aa8a8197f34b65971ea46f5faf8b43efd25f71402362a78ef7"
  },
  {
-  "function": "func_800E8FD4",
+  "function": "fillGroupSlotFlags",
   "text": "Frame needs an 8-byte local the source lacks; the saved best uses a volatile phantom. Clean rewrite at 1080, not pursued.",
   "by": "manual-ea6e083508cd422e",
   "created_at": 1795723889.1547039,
@@ -9549,7 +9549,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
  },
  {
-  "function": "func_800E8FD4",
+  "function": "fillGroupSlotFlags",
   "text": "Not matched. Best measured: 485 (90.3%) at revision ccefd1908e9a69c4fdd4 under sn-n64-272-0001. Key findings: the target keeps 4 saved regs (ra, s0-s2) with frame 0x28, so the function needs a `volatile u64 pad;` phantom local; D_80096A0C is read once into a register for s2 and p[0x2950] is loaded once into a register before the branch, passed as arg, and used as the table index; the loop reloads D_80096A0C per call. Using s32 for n and k was the step that worked (850 -> 485). Remaining difference: the target puts `move $s0,$zero` (loop counter init) in the beqz delay slot after the branch; ours hoists it before the branch and leaves a nop.\nvolatile u64 pad phantom, p/s2 pointer locals, k and n as s32, for loop over i\n485 (90.3%); only the loop counter init placement differs (target: move $s0,$zero in beqz delay slot)",
   "by": "claude-haiku-1",
   "created_at": 1795917646.762218,
@@ -56094,5 +56094,13 @@
   "score_before": 250,
   "score_after": 250,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:59f4cafd787ee9912288828d3909321725697900d1aff225555a57f3b0064fba"
+ },
+ {
+  "function": "func_800DF074",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Continue from reported_corrected (saved best has the distinct uninitialized consumer buffer). Typing the single ring as void *[3] ties corrected AS0004 O1 at 1126. Folding null handling into the scan body regresses to 1894 AS0004 and 2194 current. Next step: try using the ring as part of an enclosing local aggregate with an inner array member and derive the consumer from the aggregate pointer rather than the array pointer; measure whether loop-invariant stack base hoisting changes.\nTyped ring and null handling in scan body on corrected seed.\nTyped ring ties at 1126 AS0004 O1; body rewrite regresses.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796541502.916793,
+  "score_before": 941,
+  "score_after": 941
  }
 ]

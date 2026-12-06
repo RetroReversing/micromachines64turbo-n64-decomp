@@ -1,7 +1,7 @@
 s32 getRaceSlotTier(s32 arg0, s32 arg1, s32 arg2);
 extern void *gameState;
-extern u8 D_80100A48[];
-extern u8 D_80100A8C[];
+extern u8 groupSlotCounts[];
+extern u8 groupSlotCountsAlt[];
 
 /* Raises the stored unlock level for the current mode, unless a slot in the relevant groups already has the top tier (3). Group range and level depend on the progress byte at gameState+0x2950. */ /* Raises the stored unlock level for the current mode, unless a slot in the relevant groups already has the top tier (3). Group range and level depend on the progress byte at gameState+0x2950. */ void updateModeProgress(void *arg0) {
     s32 temp_s1;
@@ -30,9 +30,9 @@ extern u8 D_80100A8C[];
             if (firstGroup == 4) goto LoopUseAlternate;
             if (firstGroup == 6) {
             LoopUseAlternate:
-                hasMore = slotByte < (s32) D_80100A8C[group];
+                hasMore = slotByte < (s32) groupSlotCountsAlt[group];
             } else {
-                hasMore = slotByte < (s32) D_80100A48[group];
+                hasMore = slotByte < (s32) groupSlotCounts[group];
             }
             if (!hasMore) break;
             if (getRaceSlotTier((s32)arg0, group, slot & 0xFF) == 3) return;
