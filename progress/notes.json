@@ -5377,15 +5377,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:79075e07034e9e1783397f923467dc7c1bd9869bc4c017153f055fe81f3117ca"
  },
  {
-  "function": "dropRacerSideMarker",
-  "text": "Initial candidate's two M2C_UNALIGNED32 operations compile as external helper calls, leaving the destination stack half uninitialized and causing most of the 29-row diff. Replace them with plain 32-bit loads/stores. Typed origin[2] halfword loads regressed to score 3856 because GCC loads the global at D_80027528+2 instead of forming the base once; s16 vs u16 had no effect. Correct argument group is 3 halfwords at arg0+0xD4/+0xD8/+0xDC (callee func_800D5AFC loads words 0,4,8 and u16 globals 0,2,4); the matched peer func_80055578 uses only D6/DA/DE. A delayed function-pointer call is untested and may remove the target delay-slot addiu $a3 from the call's linear alignment.\nTyped s16 origin[2] loads and s32/sp[3] rewrites; both scored 3856 and did not improve the 2178 baseline.\nPlain typed arrays avoided the intended unaligned helper calls but GCC emitted separate global loads and halfword stores, losing target word-copy scheduling.",
-  "by": "opencode-hungerg-free-1",
-  "created_at": 1795898504.590058,
-  "score_before": 3856,
-  "score_after": 3856,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:9e7fbefac1d0516464b39b180eab5a5d92270a470c6f23a9bcc407979ce470cc"
- },
- {
   "function": "updateRacerSkidMarks",
   "text": "Best inherited draft scored 425; native SN compiler cannot recover the counter reload without losing its required post-branch address computation. A typed nonvolatile inline helper scoring 778 left exactly 12 rows: target frame 0x38 vs 0x30 and no lhu reload; forcing the helper volatile restored lhu but loaded via s0 instead of s1. Capturing counter advanced to 0x40 frame; direct counter decrement scored 463 but cached the branch value in s1 and eliminated the target lhu. An added dummy local record ballooned the frame to 0xe0 (934), confirming it was not a sound padding fix. KMC GCC score 825 also has the same missing lhu and extra multiplication NOPs, so no verified alternate profile match. Candidate was restored to saved_best before release.",
   "by": "opencode-hungerg-free-1",
@@ -56040,5 +56031,14 @@
   "score_before": 14160,
   "score_after": 14135,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:b283c9ee02d3d2289c691c02baa752738adc86da56150e40b1b911e41bccdd9a"
+ },
+ {
+  "function": "dropRacerSideMarker",
+  "text": "Initial candidate's two M2C_UNALIGNED32 operations compile as external helper calls, leaving the destination stack half uninitialized and causing most of the 29-row diff. Replace them with plain 32-bit loads/stores. Typed origin[2] halfword loads regressed to score 3856 because GCC loads the global at D_80027528+2 instead of forming the base once; s16 vs u16 had no effect. Correct argument group is 3 halfwords at arg0+0xD4/+0xD8/+0xDC (callee func_800D5AFC loads words 0,4,8 and u16 globals 0,2,4); the matched peer func_80055578 uses only D6/DA/DE. A delayed function-pointer call is untested and may remove the target delay-slot addiu $a3 from the call's linear alignment.\nTyped s16 origin[2] loads and s32/sp[3] rewrites; both scored 3856 and did not improve the 2178 baseline.\nPlain typed arrays avoided the intended unaligned helper calls but GCC emitted separate global loads and halfword stores, losing target word-copy scheduling.",
+  "by": "opencode-hungerg-free-1",
+  "created_at": 1795898504.590058,
+  "score_before": 3856,
+  "score_after": 3856,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:9e7fbefac1d0516464b39b180eab5a5d92270a470c6f23a9bcc407979ce470cc"
  }
 ]
