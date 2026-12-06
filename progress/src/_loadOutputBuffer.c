@@ -8231,7 +8231,7 @@ f32 _doModFunc(ALDelay *d, s32 count);
 
 
 
-Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p)
+/* Queues the audio resampler's output: when resampling is active, loads the input into the resample buffer and emits the resample command; otherwise loads the input straight into the destination buffer. */ Acmd *_loadOutputBuffer(ALFx *r, ALDelay *d, s32 buff, s32 incount, Acmd *p)
 {
     Acmd        *ptr = p;
     s32         ratio, count, rbuff = 640 ;
