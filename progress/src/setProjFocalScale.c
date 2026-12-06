@@ -1,6 +1,6 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 extern s32 projFocalScale;
 
-void setProjFocalScale(s32 arg0) {
-    projFocalScale = arg0;
+/* Stores the projection focal scale used by the viewport setup. */ void setProjFocalScale(s32 scale) {
+    projFocalScale = scale;
 }
