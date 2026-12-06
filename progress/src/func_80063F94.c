@@ -84,7 +84,7 @@ void func_80063F94(s32 arg0, u8 arg1, s32 arg2, u8 arg3)
   }
   while (0);
   sp34 = __repair_phase_temp_s0 + 0x19;
-  sp2E = *(u16 *)((u8 *)&sp34 + 2);
+  sp2E = (u16)sp34;
   temp_v1 = gfxCursor[0];
   gfxCursor[0] = temp_v1 + 8;
   (((Field_s32 *) (((s8 *) temp_v1) + 0))->v) = 0xFD100000;
@@ -174,7 +174,7 @@ void func_80063F94(s32 arg0, u8 arg1, s32 arg2, u8 arg3)
   temp_v1_14 = gfxCursor[0];
   gfxCursor[0] = temp_v1_14 + 8;
   { u32 x = 0x10C000;
-    s32 y = (((temp_s0 = sp34) + 0x10) * 4) & 0xFFF;
+    s32 y = (((temp_s0 = (s16)sp2E) + 0x10) * 4) & 0xFFF;
     u32 cmd = 0xE4000000;
     *((s32 *) (((s8 *) temp_v1_14) + 0)) = (y | cmd) | x; }
   *((s32 *) (((s8 *) temp_v1_14) + 4)) = 0xCC0C4;
@@ -201,6 +201,7 @@ void func_80063F94(s32 arg0, u8 arg1, s32 arg2, u8 arg3)
   if (D_8009328E == 0)
   {
     gDPPipeSync(gfxCursor[0]++);
+    { u8 i;
     if (arg3 == 0)
     {
       Gfx *pkt = gfxCursor[0]++;
@@ -214,12 +215,10 @@ void func_80063F94(s32 arg0, u8 arg1, s32 arg2, u8 arg3)
     }
     else
     {
-      u32 limit;
       s32 sp34;
-      s32 left = 20;
-      temp_s0 = 0;
-      limit = arg1;
-      if (limit != 0) do
+      u8 left = 20;
+      for (i = 0; i < arg1; i++)
+#define temp_s0 i
       {
         temp_a0 = gfxCursor[0];
         gfxCursor[0] = temp_a0 + 8;
@@ -237,12 +236,13 @@ void func_80063F94(s32 arg0, u8 arg1, s32 arg2, u8 arg3)
         temp_v1_23 = gfxCursor[0];
         gfxCursor[0] = temp_v1_23 + 8;
         *((s32 *) (((s8 *) temp_v1_23) + 0)) = 0xB3000000;
-        temp_s0 += 1;
         *((s32 *) (((s8 *) temp_v1_23) + 4)) = 0x04000400;
       }
-      while (((u32) (temp_s0 & 0xFF)) < limit);
+
     }
   }
+  }
+#undef temp_s0
 finish:
   temp_v1_24 = gfxCursor[0];
   gfxCursor[0] = temp_v1_24 + 8;
