@@ -21,8 +21,8 @@ void * func_800E5170(void *); /* matched callee */
 void func_8022ADB4_code_8022ADB4(void); /* matched callee */
 M2C_UNK func_800E5200(void *, M2C_UNK *);           /* extern */
 M2C_UNK buildPaletteDisplayList();              /* extern */
-extern void *D_8022E1A0;
-extern M2C_UNK func_8022B078_code_8022B078;
+extern void *sparkleList;
+extern M2C_UNK updateSparkleParticle;
 
 /* Updates the HUD sparkle emitter. When spawnRequested is set, it takes a free particle and gives it a random position inside a small box, a fixed upward speed and a random palette and frame. Then it refreshes the palette display list and runs the emitter, and returns whether the emitter is still active. */
 s32 updateHudSparkleEmitter(s32 spawnRequested) {
@@ -33,7 +33,7 @@ s32 updateHudSparkleEmitter(s32 spawnRequested) {
     void *particle;
 
     if (spawnRequested != 0) {
-        particle = func_800E5170(D_8022E1A0);
+        particle = func_800E5170(sparkleList);
         if (particle != NULL) {
             M2C_FIELD(particle, s16 *, 4) = (s16) (randomRoll32000() % 20480);
             M2C_FIELD(particle, s16 *, 6) = -0x400;
@@ -55,12 +55,12 @@ s32 updateHudSparkleEmitter(s32 spawnRequested) {
         }
     }
     buildPaletteDisplayList();
-    if (D_8022E1A0 != NULL) {
-        func_800E5200(D_8022E1A0, &func_8022B078_code_8022B078);
+    if (sparkleList != NULL) {
+        func_800E5200(sparkleList, &updateSparkleParticle);
     }
     func_8022ADB4_code_8022ADB4();
-    if (D_8022E1A0 == NULL) {
+    if (sparkleList == NULL) {
         return 0;
     }
-    return M2C_FIELD(D_8022E1A0, s32 *, 4) != 0;
+    return M2C_FIELD(sparkleList, s32 *, 4) != 0;
 }

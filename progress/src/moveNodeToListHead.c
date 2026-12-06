@@ -7,7 +7,7 @@ typedef struct List {
     Node *tail;
 } List;
 
-void func_800E5198(List *arg0, Node *arg1)
+void moveNodeToListHead(List *arg0, Node *arg1)
 {
     Node *var_v1;
     Node *temp_a2;
