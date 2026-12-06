@@ -7491,14 +7491,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:43b2d327f9203bfd948202ee67c272f741e329a9015c7f6c5f24bc2b40ab1fe5"
  },
  {
-  "function": "updateRaceHudScreenState",
-  "text": "Best 1695 (89.7%), revision 958e485af2b16c965bc7. The C is a switch on *(u8*)(D_80108220+0xFF5) with source order case 0, case 2, case 1 (per proposal 4294967437). That order fixed most of the branch layout (3940 -> 1695). Remaining: the target tests v1==1 first (beq to the case1 block, slti/beql), and the case-1 body (ff5 = ff6) sits before the post-switch call; also the s0 flag is in $s0 via andi. Next step: try a switch with case 1 written first but with the empty `case 0:` body kept, or keep the source order and compare the case-1 block layout with last_diff. Early returns: func_800FF104 nonzero or D_80093260 nonzero return 1 (delay slot sets v0=1). repair_exit: D_801083AE=1; func_800FF7E8(); return 1. Else return 0.",
-  "by": "claude-haiku-7",
-  "created_at": 1795914547.6639092,
-  "score_before": 1695,
-  "score_after": 1695
- },
- {
   "function": "func_800EB6E0",
   "text": "Releasing: two rewrites from the m2c draft (3070, 3669) both lost the $s0/$s1 save layout and the 0x20 frame; the saved best 835 permuter source remains the start. Handoff in the previous release note stands.",
   "by": "claude-haiku-3",
@@ -16248,15 +16240,6 @@
   "score_after": 1055
  },
  {
-  "function": "updateRaceHudScreenState",
-  "text": "Best 1185 (92.8%), revision 6248d074d4f51b9ed207. Source needed: `u8 s0;` (not s32), which fixed the andi-on-s0 tests (1695 -> 1185). Remaining diff at the first flag: target does `beql $v0,$zero` on D_801260F1 with delay-slot `move $s0,$zero` (branch-likely); ours computes `sltu $v0,$zero,$v0` then `bnel`. Tried with no change: nesting `if (F0 != 0) { if (F1 == 0) s0 = 0; }` and an else `s0 = 1` (both 1185). Not yet tested: the switch case order (case 1 body before case 0, since target tests v1==1 first). Note the case-1/case-2 bodies are unchanged from the previous handoff.\nu8 s0 declaration; nested F0/F1 if; else s0 = 1 branch\n1695 -> 1185 for u8 s0; the nested and else forms left it at 1185",
-  "by": "claude-haiku-3",
-  "created_at": 1795933614.767966,
-  "score_before": 5092,
-  "score_after": 1185,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:899af04d5274e644320f171ea1ff9f82a3b59176e8dbac8903db3c11eb2f5eb6"
- },
- {
   "function": "func_800E0300",
   "text": "Best candidate 9186054fe5041353ee1f scores 750 (169 vs 171 insns, 95.6%). Remaining diff is register allocation plus one extra `andi $v0,$v0,0xffff` (from u16 temp_v0_3). Target starts with `move $t2,$a3` and loads D_800AD1E4's address via lui/addiu into $a0 at the start of the sequence; candidate keeps the base in $v1 and uses $t1 for arg3. Did not test a copy of arg3 into a local at function entry. Next step: try `s32 t = arg3;` at the top and use `t` for the arg3 expressions, to get the `move $t2,$a3` first and shift the register assignment.",
   "by": "claude-haiku-8",
@@ -17306,14 +17289,6 @@
   "score_after": 1285
  },
  {
-  "function": "updateRaceHudScreenState",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best 1185 (92.8%), revision 6248d074d4f51b9ed207 (the shown candidate, with `u8 s0`). Remaining diff at the first flag test: the target uses `beql $v0,$zero` on D_801260F1 with `move $s0,$zero` in the delay slot; mine computes `sltu $v0,$zero,$v0` then `bnel`. The nested `if (F0 != 0) { if (F1 == 0) s0 = 0; }` form and an else `s0 = 1` were already tried without change. Next step: a try_local_repairs(compare=true) pass on revision 6248d074d4f51b9ed207 to probe the branch form of the D_801260F1 test before rewriting the switch.",
-  "by": "claude-haiku-1",
-  "created_at": 1795937972.577523,
-  "score_before": 1185,
-  "score_after": 1185
- },
- {
   "function": "func_800DD9A8",
   "text": "Not matched. Under the project profile (sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float), the `var_v0` version (s16 walker, declared before the loop) scores 130 (99.2%). The remaining diffs are register allocation only: the target loads D_8011ACC2 into $a3 and puts the D_8011745E base in $t1, while ours uses $v1 and $t0. Local repairs (branch orientation, signedness, declaration order) gave nothing better than the 230 saved candidate: best variant 1880, others equal at 230. Next step: try declaring the D_8011745E base pointer (`temp_a0`-style) before the loop-carried walker, so it takes the lower saved register ($t1), and check whether the D_8011ACC2 load then lands in $a3.",
   "by": "claude-haiku-2",
@@ -18132,15 +18107,6 @@
   "created_at": 1795939876.020129,
   "score_before": 230,
   "score_after": 230
- },
- {
-  "function": "updateRaceHudScreenState",
-  "text": "Saved best 1185 (92.8%) kept; the current candidate 1ac89ecd424faa106192 is 1425 and worse, do not inherit it. Confirmed from this compile: the target tests D_801260F0 first (lbu; beqz skips), then D_801260F1 with `beql $v0,$zero` and `move $s0,$zero` in the delay slot. The nested form `if (F0 != 0) { if (F1 == 0) s0 = 0; }` compiles to `bnez` + `sltiu $v0,$v0,1`, not the branch-likely. Also the flag test order inside the switch block differs (jal D_800F6910 is placed before the 0xff6 load in the target). Next step: keep the saved best and try the flag condition as `s0 = 1; if (F0 != 0) { if (F1 != 0) s0 = 1; else s0 = 0; }` to get a branch-likely; leave the switch placement for last.",
-  "by": "claude-haiku-4",
-  "created_at": 1795939891.240274,
-  "score_before": 1185,
-  "score_after": 1185,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:899af04d5274e644320f171ea1ff9f82a3b59176e8dbac8903db3c11eb2f5eb6"
  },
  {
   "function": "func_800E4350",
@@ -22888,15 +22854,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:53f5b0776342cdc35ebb95589db7e4d542776c161b8188b491af1f2b7dc51482"
  },
  {
-  "function": "updateRaceHudScreenState",
-  "text": "Best 1185 (92.8%), rev 6248d074d4f51b9ed207 restored. This session: 4 boolean forms of the F0/F1 flag test all stayed 1185 or regressed (1860); switch case order 1,0,2 regressed to 1915; case 0,2,1 is best. 15 rows remain: target beql v0,0 + s0=0 delay slot vs sltu/bnel; switch branch targets and jal D_800F6910 vs ff6 load order.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795951583.703941,
-  "score_before": 1185,
-  "score_after": 1185,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:899af04d5274e644320f171ea1ff9f82a3b59176e8dbac8903db3c11eb2f5eb6"
- },
- {
   "function": "drawMenuPanels",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted beyond reading the saved state; no compile this session. The saved m2c draft (rev 357e57daad2589b81fb7) does not compile: undeclared D_80096B10, D_800BBB90, D_800BBDD8, a goto into block_18, and mixed temps. The function is 360 insns with a 4-iteration loop and D_800BBF6A/D_800BBF68 addressed through negative offsets. Next step: read get_assembly and rewrite the control flow from scratch, without goto, keeping D_800BBF6A as a u8 base held across the calls.",
   "by": "claude-haiku-1",
@@ -27271,15 +27228,6 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:07a8ebe3d3571b3e2b9dfefe5baec248a38997b26c6c14238bacf5409847a314"
  },
  {
-  "function": "updateRaceHudScreenState",
-  "text": "Reordering switch cases from 0,2,1 to 0,1,2 (revision 60f7e62750cc7366c470) is the key win: 1185 -> 405. Remaining 3 rows: target uses `beql $v0, $zero, .L800FF5F8; addu $s0, $zero, $zero` after loading D_801260F1, while candidate uses if-conversion `sltu $v0, $zero, $v0; move $s0, $v0`. Try a goto/CFG form that stops GCC folding `if (cond) s0=0;` into a boolean assignment. Repair example #4294968183 (bnez vs bnel via break/return restructure) is a useful reference.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795981598.895759,
-  "score_before": 1185,
-  "score_after": 405,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:899af04d5274e644320f171ea1ff9f82a3b59176e8dbac8903db3c11eb2f5eb6"
- },
- {
   "function": "initResultsMenu",
   "text": "Best 300: target addu $a1,$s3,$zero in delay slot vs baseline s8 var_s3 sll/sra. Target inner switch uses addiu $s3,$zero,imm (s32). Blocker is register allocation with s32 var_s3. Donor func_8023AE5C matched: s32 var_a0/var_a1.",
   "by": "opencode-hy4-flash-free-4",
@@ -29205,15 +29153,6 @@
   "score_after": 1050
  },
  {
-  "function": "updateRaceHudScreenState",
-  "text": "Improved 405 -> 205 via tail rewrite (invert final if). Only 2 rows remain: target beql v0,zero,join; addu s0,zero,zero vs candidate sltu v0,zero,v0; move s0,v0 for the `if (F1==0) s0=0` flag. Tried nested ifs, goto forms, combined condition, s32 s0, condition variants, local repairs: all identical or worse.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795993379.835029,
-  "score_before": 405,
-  "score_after": 205,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:899af04d5274e644320f171ea1ff9f82a3b59176e8dbac8903db3c11eb2f5eb6"
- },
- {
   "function": "parseHexByte",
   "text": "2-digit hex parser, 37 insns. Saved best 145 (rev a816c482c11c9fd8223e). Residual vs target: target prologue `move v1,zero; move a2,zero; sll a3,v1,4` vs ours `move a3,zero` twice and no sll; target beqz delay slot `move v1,a3` vs ours `move t0,a0`; target digit `addiu v0,a3,0xd0; j; addu v1,a1,v0` vs ours `addu v1,v0,a3`; target alpha `addiu v0,v1,0xc9` vs ours `addiu v1,a3,0xc9`; target alpha reload uses v1 vs ours t0. Basically 10 register diffs + one missing `sll a3,v1,4`.\n\nTRIED THIS SESSION (compile_and_diff): (1) explicit `var_v1 = var_a3` before digit test with for(;;) structure: 675, regalloc reshuffled (a2\u2192a3); (2) for(;;) loop with `var_v1=0; var_a3=var_v1*16`: 2730, structure broke (missing byte reloads); (3) saved best with `var_a2=0` before `var_a3=0*0x10`: 150 (nearly equal, 36 insns); (4) same plus `var_v1=0` and `var_a3=var_v1*0x10`: 150, identical diff. Previous agents tried ~62 attempts incl. Deep Permuter families with no improvement over 145.\n\nKey unresolved problem: how to make GCC emit the prologue `sll a3,v1,4` without folding `var_v1*16` to `move a3,zero`. Constant initialization folds; earlier `var_v1=0; var_a3=var_v1*16` attempt scored 350.\nexplicit var_v1=var_a3 before digit test (675); for-loop with var_v1=0 (2730); var_a2-first init ordering (150); var_v1=0 + var_a3=var_v1*16 (150/350 in earlier sessions)\nno improvement over saved best 145",
   "by": "opencode-hy4-flash-free-5",
@@ -29901,15 +29840,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8289de7933ed1cb6640f5ee1b90a670b4d79a493994c555ba774a87a60460e07"
  },
  {
-  "function": "updateRaceHudScreenState",
-  "text": "Near-match at 205 (2 rows only). Target: `beql $v0,$zero,0xa8; move $s0,$zero` after `lbu $v0,D_801260F1`; candidate if-converts to `sltu $v0,$zero,$v0; move $s0,$v0`. My 6 variants this lease: nested ifs / explicit else s0=1 / goto form all stayed 205 with identical instructions; u8 tmp local 545; ternary 880; `if (!D_801260F1)` 905 (also drops the D_801260F0 test entirely). Prior agents tried the same shapes plus s32 s0 and local repairs. This looks like GCC choosing between branch-likely and boolean if-conversion with no C-level lever found so far.\ncompile_variants with nested if, explicit else, goto form, u8 tmp, ternary, and `if (!D_801260F1)`; none beat 205. Repair example 4294968097 (func_800D1310) turned `beqz` into `beql` by removing an assignment embedded in a comma expression from an `||` condition.\nAll control-flow shapes produced identical 2-row diff; the `!D_801260F1` form additionally deleted the D_801260F0 test (905).",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1795996961.6822689,
-  "score_before": 205,
-  "score_after": 205,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:899af04d5274e644320f171ea1ff9f82a3b59176e8dbac8903db3c11eb2f5eb6"
- },
- {
   "function": "quickSortRange",
   "text": "Best 3610 (80.1%), 182 target vs 175 ours. Recursive quicksort. Register-role shift plus structural loop differences; declaration-order and local-repair probes did not help. Needs a whole-block control-flow rewrite, not small patches.",
   "by": "opencode-hy4-flash-free-7",
@@ -30527,15 +30457,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
-  "function": "updateRaceHudScreenState",
-  "text": "Best 205 (2 rows). D_801083AE must be a separate `extern unsigned char` global \u2014 rewriting it as D_801083AC[2] drops to 710 (GCC keeps its address in $s0). The only remaining diff is GCC if-converting `if (F0 != 0 && F1 == 0) s0 = 0;` into `sltu $v0,$zero,$v0; addu $s0,$zero,$v0` instead of target's `beql $v0,$zero,.L; addu $s0,$zero,$zero`. Tried with NO change (205): nested ifs, explicit else at both levels, goto merge form, volatile F1, s8/u16 variants made it worse. s32/u32 s0 -> 720. search_flags: all 12 flag variants 205.\n\nNear-match at 205 (98.7%, only 2 rows). Saved best C is aaaa3182c89c19b42622; equivalent nested-if revision 3241da36ac806eaae8b3. Remaining diff: after `lbu $v0,D_801260F1`, target has `beql $v0,$zero,.L800FF5F8` with `addu $s0,$zero,$zero` in the delay slot; ours if-converts to `sltu $v0,$zero,$v0; addu $s0,$zero,$v0`. Behavior is identical, only codegen differs. Many C shapes and declarations tried (see add_note). `extern volatile u8 D_801260F0;` and separate `extern unsigned char D_801083AE;` are both required. D_801083AC[2] instead of D_801083AE is a known trap (710). Next: try compiler_experiments across sn-n64-272-0004/0006/281 and gcc-2.8.1-pm on the saved best C, or try_local_repairs(compare=true) on revision 3241da36ac806eaae8b3; if none flips the branch, leave at 205.\nNested ifs, explicit else at inner/outer levels, goto-to-merge label, volatile F1 all stayed 205 with identical 2-row diff; s32/u32 s0 720; s8 F1 405; u16 F1 705; D_801083AC[2] alias 710; all 12 flag variants 205.\nTarget still expects `beql $v0,$zero,0xa8; addu $s0,$zero,$zero` after loading D_801260F1; candidate emits `sltu $v0,$zero,$v0; move $s0,$v0`. No source shape found that flips GCC's if-conversion choice.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796001319.2468631,
-  "score_before": 205,
-  "score_after": 205,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:899af04d5274e644320f171ea1ff9f82a3b59176e8dbac8903db3c11eb2f5eb6"
- },
- {
   "function": "updateRaceStopwatch",
   "text": "Compiler detection: func_80065D74's saved C scores 115 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -g, 275 under its own settings. Evidence: 1 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "permuter",
@@ -30745,15 +30666,6 @@
   "score_before": 16331,
   "score_after": 3735,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
- },
- {
-  "function": "updateRaceHudScreenState",
-  "text": "Best 205 (2 diff rows only): target beql $v0,$zero,.L / addu $s0,$zero,$zero; candidate sltu $v0,$zero,$v0 / move $s0,$v0. GCC if-converts `if(F0!=0 && F1==0) s0=0;`. Nested if, else, goto, ternary, u8 tmp all 205 or worse; 12k+ repair trials no gain.\nbranch-else, nested-if, goto, ternary, global-copy variants\nall 205 or worse; sltu/move persists",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796003356.601127,
-  "score_before": 205,
-  "score_after": 205,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:899af04d5274e644320f171ea1ff9f82a3b59176e8dbac8903db3c11eb2f5eb6"
  },
  {
   "function": "updateRacerSlotFlags",
@@ -38682,15 +38594,6 @@
   "score_before": 16989,
   "score_after": 16989,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:625306b9841d3dc0354a032ec461328c5289dfefc2189d99f4a80b002ced26c1"
- },
- {
-  "function": "updateRaceHudScreenState",
-  "text": "Best 205 (98.7%): only 2 diff rows, both in the innermost `if (D_801260F0 != 0 && D_801260F1 == 0) s0 = 0;`. Target emits `beql $v0,$zero,0xa8; addu $s0,$zero,$zero` (optimize_skip branch-likely with the zeroing in the annulled delay slot); ours if-converts to `sltu $v0,$zero,$v0; move $s0,$v0`. Our u8 s0 is correct; u32/s32 s0 score 720 (8 diffs). This session: u32/s32 s0 (720), goto-to-label x2, do-while(0), `!D_801260F1`, nested-if, local repair switch_case_order (205, same diff), asm_symbol_access_type (605), default_into_then (900) \u2014 all worse or identical. Flag experiments: -fno-if-conversion/-fno-if-conversion2/-fno-crossjumping unsupported by sn-n64-272-0001; -fno-delayed-branch 3265; -O2 1310. Compiler experiments: gcc-2.7.2-kmc 2437, sn-0004/0006 4677, gcc-2.8.1-pm-sn-as 765, sn-970404 6347, sn-0001-as0004 205 \u2014 current profile correct. compile_and_diff says move on at 4/4.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796049312.222075,
-  "score_before": 205,
-  "score_after": 205,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:899af04d5274e644320f171ea1ff9f82a3b59176e8dbac8903db3c11eb2f5eb6"
  },
  {
   "function": "updateRaceRankings",
@@ -53468,5 +53371,102 @@
   "score_before": 3865,
   "score_after": 2990,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:7ec3dd5e749109b4daa18ff95836052fd4875f0e0b19787a291e4acdf5adde76"
+ },
+ {
+  "function": "updateRaceHudScreenState",
+  "text": "Best 1695 (89.7%), revision 958e485af2b16c965bc7. The C is a switch on *(u8*)(D_80108220+0xFF5) with source order case 0, case 2, case 1 (per proposal 4294967437). That order fixed most of the branch layout (3940 -> 1695). Remaining: the target tests v1==1 first (beq to the case1 block, slti/beql), and the case-1 body (ff5 = ff6) sits before the post-switch call; also the s0 flag is in $s0 via andi. Next step: try a switch with case 1 written first but with the empty `case 0:` body kept, or keep the source order and compare the case-1 block layout with last_diff. Early returns: func_800FF104 nonzero or D_80093260 nonzero return 1 (delay slot sets v0=1). repair_exit: D_801083AE=1; func_800FF7E8(); return 1. Else return 0.",
+  "by": "claude-haiku-7",
+  "created_at": 1795914547.6639092,
+  "score_before": 1695,
+  "score_after": 1695
+ },
+ {
+  "function": "updateRaceHudScreenState",
+  "text": "Best 1185 (92.8%), revision 6248d074d4f51b9ed207. Source needed: `u8 s0;` (not s32), which fixed the andi-on-s0 tests (1695 -> 1185). Remaining diff at the first flag: target does `beql $v0,$zero` on D_801260F1 with delay-slot `move $s0,$zero` (branch-likely); ours computes `sltu $v0,$zero,$v0` then `bnel`. Tried with no change: nesting `if (F0 != 0) { if (F1 == 0) s0 = 0; }` and an else `s0 = 1` (both 1185). Not yet tested: the switch case order (case 1 body before case 0, since target tests v1==1 first). Note the case-1/case-2 bodies are unchanged from the previous handoff.\nu8 s0 declaration; nested F0/F1 if; else s0 = 1 branch\n1695 -> 1185 for u8 s0; the nested and else forms left it at 1185",
+  "by": "claude-haiku-3",
+  "created_at": 1795933614.767966,
+  "score_before": 5092,
+  "score_after": 1185,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:899af04d5274e644320f171ea1ff9f82a3b59176e8dbac8903db3c11eb2f5eb6"
+ },
+ {
+  "function": "updateRaceHudScreenState",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best 1185 (92.8%), revision 6248d074d4f51b9ed207 (the shown candidate, with `u8 s0`). Remaining diff at the first flag test: the target uses `beql $v0,$zero` on D_801260F1 with `move $s0,$zero` in the delay slot; mine computes `sltu $v0,$zero,$v0` then `bnel`. The nested `if (F0 != 0) { if (F1 == 0) s0 = 0; }` form and an else `s0 = 1` were already tried without change. Next step: a try_local_repairs(compare=true) pass on revision 6248d074d4f51b9ed207 to probe the branch form of the D_801260F1 test before rewriting the switch.",
+  "by": "claude-haiku-1",
+  "created_at": 1795937972.577523,
+  "score_before": 1185,
+  "score_after": 1185
+ },
+ {
+  "function": "updateRaceHudScreenState",
+  "text": "Saved best 1185 (92.8%) kept; the current candidate 1ac89ecd424faa106192 is 1425 and worse, do not inherit it. Confirmed from this compile: the target tests D_801260F0 first (lbu; beqz skips), then D_801260F1 with `beql $v0,$zero` and `move $s0,$zero` in the delay slot. The nested form `if (F0 != 0) { if (F1 == 0) s0 = 0; }` compiles to `bnez` + `sltiu $v0,$v0,1`, not the branch-likely. Also the flag test order inside the switch block differs (jal D_800F6910 is placed before the 0xff6 load in the target). Next step: keep the saved best and try the flag condition as `s0 = 1; if (F0 != 0) { if (F1 != 0) s0 = 1; else s0 = 0; }` to get a branch-likely; leave the switch placement for last.",
+  "by": "claude-haiku-4",
+  "created_at": 1795939891.240274,
+  "score_before": 1185,
+  "score_after": 1185,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:899af04d5274e644320f171ea1ff9f82a3b59176e8dbac8903db3c11eb2f5eb6"
+ },
+ {
+  "function": "updateRaceHudScreenState",
+  "text": "Best 1185 (92.8%), rev 6248d074d4f51b9ed207 restored. This session: 4 boolean forms of the F0/F1 flag test all stayed 1185 or regressed (1860); switch case order 1,0,2 regressed to 1915; case 0,2,1 is best. 15 rows remain: target beql v0,0 + s0=0 delay slot vs sltu/bnel; switch branch targets and jal D_800F6910 vs ff6 load order.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795951583.703941,
+  "score_before": 1185,
+  "score_after": 1185,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:899af04d5274e644320f171ea1ff9f82a3b59176e8dbac8903db3c11eb2f5eb6"
+ },
+ {
+  "function": "updateRaceHudScreenState",
+  "text": "Reordering switch cases from 0,2,1 to 0,1,2 (revision 60f7e62750cc7366c470) is the key win: 1185 -> 405. Remaining 3 rows: target uses `beql $v0, $zero, .L800FF5F8; addu $s0, $zero, $zero` after loading D_801260F1, while candidate uses if-conversion `sltu $v0, $zero, $v0; move $s0, $v0`. Try a goto/CFG form that stops GCC folding `if (cond) s0=0;` into a boolean assignment. Repair example #4294968183 (bnez vs bnel via break/return restructure) is a useful reference.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795981598.895759,
+  "score_before": 1185,
+  "score_after": 405,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:899af04d5274e644320f171ea1ff9f82a3b59176e8dbac8903db3c11eb2f5eb6"
+ },
+ {
+  "function": "updateRaceHudScreenState",
+  "text": "Improved 405 -> 205 via tail rewrite (invert final if). Only 2 rows remain: target beql v0,zero,join; addu s0,zero,zero vs candidate sltu v0,zero,v0; move s0,v0 for the `if (F1==0) s0=0` flag. Tried nested ifs, goto forms, combined condition, s32 s0, condition variants, local repairs: all identical or worse.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795993379.835029,
+  "score_before": 405,
+  "score_after": 205,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:899af04d5274e644320f171ea1ff9f82a3b59176e8dbac8903db3c11eb2f5eb6"
+ },
+ {
+  "function": "updateRaceHudScreenState",
+  "text": "Near-match at 205 (2 rows only). Target: `beql $v0,$zero,0xa8; move $s0,$zero` after `lbu $v0,D_801260F1`; candidate if-converts to `sltu $v0,$zero,$v0; move $s0,$v0`. My 6 variants this lease: nested ifs / explicit else s0=1 / goto form all stayed 205 with identical instructions; u8 tmp local 545; ternary 880; `if (!D_801260F1)` 905 (also drops the D_801260F0 test entirely). Prior agents tried the same shapes plus s32 s0 and local repairs. This looks like GCC choosing between branch-likely and boolean if-conversion with no C-level lever found so far.\ncompile_variants with nested if, explicit else, goto form, u8 tmp, ternary, and `if (!D_801260F1)`; none beat 205. Repair example 4294968097 (func_800D1310) turned `beqz` into `beql` by removing an assignment embedded in a comma expression from an `||` condition.\nAll control-flow shapes produced identical 2-row diff; the `!D_801260F1` form additionally deleted the D_801260F0 test (905).",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1795996961.6822689,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:899af04d5274e644320f171ea1ff9f82a3b59176e8dbac8903db3c11eb2f5eb6"
+ },
+ {
+  "function": "updateRaceHudScreenState",
+  "text": "Best 205 (2 rows). D_801083AE must be a separate `extern unsigned char` global \u2014 rewriting it as D_801083AC[2] drops to 710 (GCC keeps its address in $s0). The only remaining diff is GCC if-converting `if (F0 != 0 && F1 == 0) s0 = 0;` into `sltu $v0,$zero,$v0; addu $s0,$zero,$v0` instead of target's `beql $v0,$zero,.L; addu $s0,$zero,$zero`. Tried with NO change (205): nested ifs, explicit else at both levels, goto merge form, volatile F1, s8/u16 variants made it worse. s32/u32 s0 -> 720. search_flags: all 12 flag variants 205.\n\nNear-match at 205 (98.7%, only 2 rows). Saved best C is aaaa3182c89c19b42622; equivalent nested-if revision 3241da36ac806eaae8b3. Remaining diff: after `lbu $v0,D_801260F1`, target has `beql $v0,$zero,.L800FF5F8` with `addu $s0,$zero,$zero` in the delay slot; ours if-converts to `sltu $v0,$zero,$v0; addu $s0,$zero,$v0`. Behavior is identical, only codegen differs. Many C shapes and declarations tried (see add_note). `extern volatile u8 D_801260F0;` and separate `extern unsigned char D_801083AE;` are both required. D_801083AC[2] instead of D_801083AE is a known trap (710). Next: try compiler_experiments across sn-n64-272-0004/0006/281 and gcc-2.8.1-pm on the saved best C, or try_local_repairs(compare=true) on revision 3241da36ac806eaae8b3; if none flips the branch, leave at 205.\nNested ifs, explicit else at inner/outer levels, goto-to-merge label, volatile F1 all stayed 205 with identical 2-row diff; s32/u32 s0 720; s8 F1 405; u16 F1 705; D_801083AC[2] alias 710; all 12 flag variants 205.\nTarget still expects `beql $v0,$zero,0xa8; addu $s0,$zero,$zero` after loading D_801260F1; candidate emits `sltu $v0,$zero,$v0; move $s0,$v0`. No source shape found that flips GCC's if-conversion choice.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796001319.2468631,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:899af04d5274e644320f171ea1ff9f82a3b59176e8dbac8903db3c11eb2f5eb6"
+ },
+ {
+  "function": "updateRaceHudScreenState",
+  "text": "Best 205 (2 diff rows only): target beql $v0,$zero,.L / addu $s0,$zero,$zero; candidate sltu $v0,$zero,$v0 / move $s0,$v0. GCC if-converts `if(F0!=0 && F1==0) s0=0;`. Nested if, else, goto, ternary, u8 tmp all 205 or worse; 12k+ repair trials no gain.\nbranch-else, nested-if, goto, ternary, global-copy variants\nall 205 or worse; sltu/move persists",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796003356.601127,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:899af04d5274e644320f171ea1ff9f82a3b59176e8dbac8903db3c11eb2f5eb6"
+ },
+ {
+  "function": "updateRaceHudScreenState",
+  "text": "Best 205 (98.7%): only 2 diff rows, both in the innermost `if (D_801260F0 != 0 && D_801260F1 == 0) s0 = 0;`. Target emits `beql $v0,$zero,0xa8; addu $s0,$zero,$zero` (optimize_skip branch-likely with the zeroing in the annulled delay slot); ours if-converts to `sltu $v0,$zero,$v0; move $s0,$v0`. Our u8 s0 is correct; u32/s32 s0 score 720 (8 diffs). This session: u32/s32 s0 (720), goto-to-label x2, do-while(0), `!D_801260F1`, nested-if, local repair switch_case_order (205, same diff), asm_symbol_access_type (605), default_into_then (900) \u2014 all worse or identical. Flag experiments: -fno-if-conversion/-fno-if-conversion2/-fno-crossjumping unsupported by sn-n64-272-0001; -fno-delayed-branch 3265; -O2 1310. Compiler experiments: gcc-2.7.2-kmc 2437, sn-0004/0006 4677, gcc-2.8.1-pm-sn-as 765, sn-970404 6347, sn-0001-as0004 205 \u2014 current profile correct. compile_and_diff says move on at 4/4.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796049312.222075,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:899af04d5274e644320f171ea1ff9f82a3b59176e8dbac8903db3c11eb2f5eb6"
  }
 ]
