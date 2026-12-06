@@ -20,7 +20,7 @@ s32 atan2Angle12(f32, f32); /* matched callee */
 void loadTransformMatrix(void *); /* matched callee */
 void setTransformOrigin(void *); /* matched callee */
 void transformPointByMatrix(void *, void *); /* matched callee */
-void func_80067278(void *, s32); /* matched callee */
+void drawObjectIcon(void *, s32); /* matched callee */
 void func_800DC4B4(void *, void *, s32, s32, void *); /* matched callee */
 s32 osVirtualToPhysical(s32); /* matched callee */
 f32 sqrtf(f32); /* matched callee */
@@ -334,7 +334,7 @@ void func_80067540(void *arg0) {
                     if (temp_v1_25 >= 0xC) {
                         var_a1 = 0xB;
                     }
-                    func_80067278(var_s1_2, (s32) var_a1);
+                    drawObjectIcon(var_s1_2, (s32) var_a1);
                 }
                 var_s1_2 = M2C_FIELD(var_s1_2, M2C_UNK **, 8);
             } while (var_s1_2 != NULL);

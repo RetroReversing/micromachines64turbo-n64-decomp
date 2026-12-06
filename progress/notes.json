@@ -6225,6 +6225,15 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:bfd3bb2bdc78eff0b8a5f22eba5a5badd8b9d86213b0755c3a1c0fb9dac33e99"
  },
  {
+  "function": "checkRacerCollision",
+  "text": "Best score 573 (95.4%), revision 48f4d53004692dcd9e65 (saved_best, restored). Function is KMC GCC -O1 -g, 127 insns. Key discoveries: (1) two s32 locals = 0x1E must stay in callee-saved regs s6/s5 and are summed via `addu $v0,$s6,$s5`; writing them as plain constants used only in `temp_v0 < a+b` makes GCC fold to `slti ...,0x3c` (score 2012). Keeping them alive with `b-24`/`a-24` in the 0x24A checks, then switching those checks to literal 6, preserved the registers and dropped score to 1080. (2) guard chain must be flat `if(...) goto fail;` with an explicit `goto main_body; fail: return 0x7FFFFFFF; main_body:`. (3) failure path for arg0/arg1 must share one `func_80054824(x,2)` block placed BEFORE block_22 (normal path), using `var_a0`; this gave 573. Remaining blocker: GCC assigns var_a0 to callee-saved s5, pushing the 0x1E locals to s7/s6 and frame from 0x30 to 0x38 (+extra sw/lw ra). Target instead sets $a0 directly (`addu $a0,$s0,$zero` in the j delay slot for arg0, `addu $a0,$s1,$zero` before falling into shared block for arg1). Tried and failed: `register void *var_a0` (no change), do/while(0)+break with var_a0 (1130), duplicated func_80054824 calls in both branches (930 \u2014 GCC -O1 does not cross-jump), common_fail block after block_22 (725).",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795906955.813235,
+  "score_before": 2172,
+  "score_after": 573,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:d64df07e59e12ed972461024615ab428fe31476838ed33ff51cfdb93a6284d95"
+ },
+ {
   "function": "func_80051A38",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 24; 4 differing rows (4 register; advisory).\nTarget: addiu $v0, $a3, -1\nCandidate: addiu $v1, $a3, -1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = andi $v0, $v0, 0xc0\n  = beqz $v0, 0xec\nr T: addiu $v0, $a3, -1 | C: addiu $v1, $a3, -1\n  = lbu $v0, ($a2)\n  = lbu $v1, 2($a2)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match: revision a43ea256d87302dc997d scores 20 (65/65 insns, 4 register-only diffs). Source: m2c-shaped body with `s32 cen_x/cen_y/off_x/off_y` locals read in that order just inside `if (var_a3 != 0)` (this fixes the earlier 852C/851C hoist-order mismatch), dx/dy additions first, then `var_a0 -= off_x`, dx<0 test, `var_v1 -= off_y`, dy<0 test. Only remaining diff: GCC puts var_v0 in $v1 but target puts it in $v0 (`addiu $v0,$a3,-1` twice, `move $a3,$v0`, `sll $v0,$v0,0x10`). Tried and rejected: s16/u32/register-qualified var_v0, declaration reorder, removing the duplicate decrement (score 235), `(s16)var_v0` condition, self-shift `var_v0 <<= 16` (score 25), try_local_repairs allocation_schedule_bridge (no change), compiler_experiments with -O2/-fno-schedule-insns/as0004/0004/gcc-2.8.1-pm/970404 (none exact). Next step: find a source form that lets lreg/greg allocate var_v0 to hard reg 2, e.g. make the bottom `sll` a self-assignment of the same pseudo or restructure the final while test.",
   "by": "opencode-hy4-flash-free-3",
@@ -10473,6 +10482,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:663e7fdb78a496d61950f917e70caa40814ecae38ffaa08ddeaa5abf14b0d094"
  },
  {
+  "function": "checkRacerCollision",
+  "text": "Session 2 (haiku-4): kept the saved 573 candidate (rev 48f4d53004692dcd9e65). Tried one variant that inlines func_80054824(arg0/arg1,2) into each branch instead of var_a0 + shared common_fail: scored 990 (worse; target shares the common_fail tail, so keep that structure). Remaining diff vs target: target frame is 0x30 (ra at 0x2c, saves s0,s1,s3,s5,s6 only) while candidate uses 0x38 with s7 extra and copies arg0 into s5 for the common_fail call. Next step: keep the shared common_fail tail and get the call's first arg from $s0 without a copy (e.g. select the pointer in one place with a ternary, or make var_a0 branch-local); try to reduce b/a to one constant so only one callee-saved reg holds 0x1E.",
+  "by": "claude-haiku-4",
+  "created_at": 1795918801.921532,
+  "score_before": 573,
+  "score_after": 573,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d64df07e59e12ed972461024615ab428fe31476838ed33ff51cfdb93a6284d95"
+ },
+ {
   "function": "func_800E803C",
   "text": "Matched revision 5da0e81650eb71a2b828. Key reconstruction: separate mask/magic locals fixed constant/load scheduling; assigning the field load to `value` before `(value & mask)` fixed the final commutative AND operand order. Loop intentionally retains the m2c-style outer `for(;;)` and inner `do { var_a1 = temp_v0; } while (0);` to prevent unwanted first-iteration peeling.",
   "by": "opencode-hungerg-free-3",
@@ -11322,6 +11340,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ec683d57f3ddc79bd5c7dc8341ea3fd6146c533be724225cc162e64b3fd7d322"
  },
  {
+  "function": "checkRacerCollision",
+  "text": "Stalled, no match; saved best 573 kept. Five compiles this session (a/b order swap, var_a0 declaration move, both gave 573 with identical diff; earlier inline variant 990). Why it can't get closer with local edits: the frame difference (0x38 with extra s7 save vs target 0x30 with s0,s1,s3,s5,s6) comes from the var_a0 join forcing arg0/arg1 into a callee-saved register; every rewrite that removes var_a0 changes the shared common_fail tail, which the target keeps. Next step for a fresh agent: test whether the target's shared tail is `func_80054824(arg0 or arg1)` selected by a branch on the `0x24A == 5` compare (i.e. write both arms as `if (...) func_80054824(arg0, 2); else func_80054824(arg1, 2);` after the func_8002FCDC calls, each arm returning temp_v0), and check the frame with compile_and_diff before any register tuning.",
+  "by": "claude-haiku-2",
+  "created_at": 1795919844.1929128,
+  "score_before": 573,
+  "score_after": 573,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d64df07e59e12ed972461024615ab428fe31476838ed33ff51cfdb93a6284d95"
+ },
+ {
   "function": "func_80047780",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 3; 2 differing rows (1 register, 1 deleted; advisory).\nTarget: move $t0, $a1\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $a2, $zero\n  = andi $a1, $a1, 0xffff\n< T: move $t0, $a1 | C: \n  = blez $a1, 0x34\n  = move $a3, $zero\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "opencode-hungerg-free-4",
@@ -11993,6 +12020,15 @@
   "score_before": 1820,
   "score_after": 1652,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
+ },
+ {
+  "function": "checkRacerCollision",
+  "text": "Recompiled saved 573 candidate this session: still 573, same diff. Frame 0x38 with extra `sw $ra,0x30` and s7 save vs target 0x30 with ra at 0x2c. Target keeps arg0/arg1 in s0/s3/s1 and the common_fail arg in a separate reg, while ours routes var_a0 through s5 (4 extra `move $s5`). Untested next step: remove var_a0 by calling func_80054824 with arg0 in one branch and arg1 in the other via separate tails sharing only the return of temp_v0, which forces the join to use a0 directly.",
+  "by": "claude-haiku-6",
+  "created_at": 1795920806.3413508,
+  "score_before": 573,
+  "score_after": 573,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d64df07e59e12ed972461024615ab428fe31476838ed33ff51cfdb93a6284d95"
  },
  {
   "function": "func_800589B0",
@@ -16485,6 +16521,15 @@
   "score_before": 1361,
   "score_after": 561,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e5f4c4dc9d6c59547eff7dbbac487f2a6222629b7b8c0eac4f01d5d59f60590f"
+ },
+ {
+  "function": "checkRacerCollision",
+  "text": "Best 573, rev 48f4d53004692dcd9e65. Only blocker is the join variable var_a0: target frame 0x30 with s0-s6 and a0 set directly in each arm (`move a0,s0` in the j delay slot, `move a0,s1` fall-through) before a single shared `jal func_80054824`; candidate frame 0x38 with extra s7 save and `move a0,s5` at the call. Everything else matches. Type casts on var_a0 change nothing (573). Two separate direct calls in the arms gave 930 (fewer mismatch rows, 14, but extra jal/returns shift offsets). A which-flag ternary at the join gave 1263. Try making GCC tail-merge two call statements, or force the pointer pseudo to prefer a0 (global.c set_preference) without a callee-saved join variable.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795935145.118073,
+  "score_before": 573,
+  "score_after": 573,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d64df07e59e12ed972461024615ab428fe31476838ed33ff51cfdb93a6284d95"
  },
  {
   "function": "func_800D5600",
@@ -53883,48 +53928,12 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:064eccadf4c503b56b04e037db6c23d03d7bebb1ab373c04da5c5556e303c537"
  },
  {
-  "function": "checkRacerCollision",
-  "text": "Best score 573 (95.4%), revision 48f4d53004692dcd9e65 (saved_best, restored). Function is KMC GCC -O1 -g, 127 insns. Key discoveries: (1) two s32 locals = 0x1E must stay in callee-saved regs s6/s5 and are summed via `addu $v0,$s6,$s5`; writing them as plain constants used only in `temp_v0 < a+b` makes GCC fold to `slti ...,0x3c` (score 2012). Keeping them alive with `b-24`/`a-24` in the 0x24A checks, then switching those checks to literal 6, preserved the registers and dropped score to 1080. (2) guard chain must be flat `if(...) goto fail;` with an explicit `goto main_body; fail: return 0x7FFFFFFF; main_body:`. (3) failure path for arg0/arg1 must share one `func_80054824(x,2)` block placed BEFORE block_22 (normal path), using `var_a0`; this gave 573. Remaining blocker: GCC assigns var_a0 to callee-saved s5, pushing the 0x1E locals to s7/s6 and frame from 0x30 to 0x38 (+extra sw/lw ra). Target instead sets $a0 directly (`addu $a0,$s0,$zero` in the j delay slot for arg0, `addu $a0,$s1,$zero` before falling into shared block for arg1). Tried and failed: `register void *var_a0` (no change), do/while(0)+break with var_a0 (1130), duplicated func_80054824 calls in both branches (930 \u2014 GCC -O1 does not cross-jump), common_fail block after block_22 (725).",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795906955.813235,
-  "score_before": 2172,
-  "score_after": 573,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:d64df07e59e12ed972461024615ab428fe31476838ed33ff51cfdb93a6284d95"
- },
- {
-  "function": "checkRacerCollision",
-  "text": "Session 2 (haiku-4): kept the saved 573 candidate (rev 48f4d53004692dcd9e65). Tried one variant that inlines func_80054824(arg0/arg1,2) into each branch instead of var_a0 + shared common_fail: scored 990 (worse; target shares the common_fail tail, so keep that structure). Remaining diff vs target: target frame is 0x30 (ra at 0x2c, saves s0,s1,s3,s5,s6 only) while candidate uses 0x38 with s7 extra and copies arg0 into s5 for the common_fail call. Next step: keep the shared common_fail tail and get the call's first arg from $s0 without a copy (e.g. select the pointer in one place with a ternary, or make var_a0 branch-local); try to reduce b/a to one constant so only one callee-saved reg holds 0x1E.",
-  "by": "claude-haiku-4",
-  "created_at": 1795918801.921532,
-  "score_before": 573,
-  "score_after": 573,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d64df07e59e12ed972461024615ab428fe31476838ed33ff51cfdb93a6284d95"
- },
- {
-  "function": "checkRacerCollision",
-  "text": "Stalled, no match; saved best 573 kept. Five compiles this session (a/b order swap, var_a0 declaration move, both gave 573 with identical diff; earlier inline variant 990). Why it can't get closer with local edits: the frame difference (0x38 with extra s7 save vs target 0x30 with s0,s1,s3,s5,s6) comes from the var_a0 join forcing arg0/arg1 into a callee-saved register; every rewrite that removes var_a0 changes the shared common_fail tail, which the target keeps. Next step for a fresh agent: test whether the target's shared tail is `func_80054824(arg0 or arg1)` selected by a branch on the `0x24A == 5` compare (i.e. write both arms as `if (...) func_80054824(arg0, 2); else func_80054824(arg1, 2);` after the func_8002FCDC calls, each arm returning temp_v0), and check the frame with compile_and_diff before any register tuning.",
-  "by": "claude-haiku-2",
-  "created_at": 1795919844.1929128,
-  "score_before": 573,
-  "score_after": 573,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d64df07e59e12ed972461024615ab428fe31476838ed33ff51cfdb93a6284d95"
- },
- {
-  "function": "checkRacerCollision",
-  "text": "Recompiled saved 573 candidate this session: still 573, same diff. Frame 0x38 with extra `sw $ra,0x30` and s7 save vs target 0x30 with ra at 0x2c. Target keeps arg0/arg1 in s0/s3/s1 and the common_fail arg in a separate reg, while ours routes var_a0 through s5 (4 extra `move $s5`). Untested next step: remove var_a0 by calling func_80054824 with arg0 in one branch and arg1 in the other via separate tails sharing only the return of temp_v0, which forces the join to use a0 directly.",
-  "by": "claude-haiku-6",
-  "created_at": 1795920806.3413508,
-  "score_before": 573,
-  "score_after": 573,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d64df07e59e12ed972461024615ab428fe31476838ed33ff51cfdb93a6284d95"
- },
- {
-  "function": "checkRacerCollision",
-  "text": "Best 573, rev 48f4d53004692dcd9e65. Only blocker is the join variable var_a0: target frame 0x30 with s0-s6 and a0 set directly in each arm (`move a0,s0` in the j delay slot, `move a0,s1` fall-through) before a single shared `jal func_80054824`; candidate frame 0x38 with extra s7 save and `move a0,s5` at the call. Everything else matches. Type casts on var_a0 change nothing (573). Two separate direct calls in the arms gave 930 (fewer mismatch rows, 14, but extra jal/returns shift offsets). A which-flag ternary at the join gave 1263. Try making GCC tail-merge two call statements, or force the pointer pseudo to prefer a0 (global.c set_preference) without a callee-saved join variable.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795935145.118073,
-  "score_before": 573,
-  "score_after": 573,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d64df07e59e12ed972461024615ab428fe31476838ed33ff51cfdb93a6284d95"
+  "function": "setupRaceObject",
+  "text": "Normal PM best still 140. SN 0001 -O1 true void trial 809e1aa4ec1d3de4f2c9 fixes the second region via arg1; only five register differences remain in the first region (product a0 vs a2 and biased dividend a2 vs v0). First product assigned to temp_a2_1 plus explicit bias or /4096 both yield 25. Quotient narrowing early regresses to 615+.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796530617.0362082,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:181f74de7b20930b25490070fb558a5aab56600ed9b3bbcd21a83cbf5ffb911f"
  }
 ]
