@@ -7492,7 +7492,7 @@ extern void		osSyncPrintf(const char *fmt, ...);
 
 
 s32 alResampleParam(void *filter, s32 paramID, void *param);
-/* Pulls one frame of audio through the resampler: runs the source filter, then appends the * resample and state-restore commands to the Acmd list at p. Returns the new end of the list. */ Acmd *alResamplePull(void *filter, s16 *outp, s32 outCnt, s32 sampleOffset, Acmd *p)
+/* Resamples one frame of source audio and appends the resampler's Acmd list to p. */ /* Pulls one frame of audio through the resampler: runs the source filter, then appends the * resample and state-restore commands to the Acmd list at p. Returns the new end of the list. */ Acmd *alResamplePull(void *filter, s16 *outp, s32 outCnt, s32 sampleOffset, Acmd *p)
 {
     ALResampler *resampler = (ALResampler *)filter;
     Acmd        *cmdPtr = p;
