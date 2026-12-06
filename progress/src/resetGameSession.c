@@ -22,7 +22,7 @@ M2C_UNK releaseCurrentGroupSlot();                            /* extern */
 M2C_UNK initSegmentBuffers();                            /* extern */
 M2C_UNK resetKeypadState();                            /* extern */
 M2C_UNK func_80031DA8(M2C_UNK);                     /* extern */
-M2C_UNK func_80037FC4(s32);                         /* extern */
+M2C_UNK setRumbleActive(s32);                         /* extern */
 M2C_UNK func_8003A25C();                            /* extern */
 M2C_UNK splitRaceHudPage(u8 *, u8 *);                  /* extern */
 M2C_UNK enterGameMode(u8, u8);                      /* extern */
@@ -196,7 +196,7 @@ void resetGameSession(void) {
     cheatProgress = 0;
     cheatIndex = -1;
     initEngineSfxTable();
-    func_80037FC4(M2C_FIELD(gameState, u8 *, 0x70) != 9);
+    setRumbleActive(M2C_FIELD(gameState, u8 *, 0x70) != 9);
     D_80132840 = 0;
     D_801328C0 = 0;
     cameraAssistCount = 0;

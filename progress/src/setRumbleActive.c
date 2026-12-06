@@ -3,8 +3,8 @@ extern s8 rumbleMotorMask;
 extern s8 rumbleEffectMask;
 extern s8 rumbleActiveFlag;
 
-void func_80037FC4(s8 arg0) {
+/* Clears the rumble motor and effect masks and stores the active flag. */ void setRumbleActive(s8 active) {
     rumbleEffectMask = 0;
     rumbleMotorMask = 0;
-    rumbleActiveFlag = arg0;
+    rumbleActiveFlag = active;
 }
