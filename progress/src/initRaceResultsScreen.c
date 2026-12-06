@@ -18,16 +18,17 @@ extern char D_800BD0A0[];
 extern s32 prevButtons;
 extern u8 D_80125591;
 
-void func_800E9E58(void) {
-    char *__base_D_800BBBB0;
-    s32 var_a1;
-    s16 temp_s0_2;
-    s32 var_a0;
-    s32 var_s2;
-    char *__base_D_800BBF6B;
-    s32 addr3;
+/* Builds the race results screen: HUD panels, per-row panels for the four racers, then the result message. */
+void initRaceResultsScreen(void) {
+    char *rowBase;
+    s32 message;
+    s16 rowY;
+    s32 messageY;
+    char *animBase;
+    s32 rowPanel;
+    s32 row;
 
-    __base_D_800BBF6B = D_800BBF6B;
+    animBase = D_800BBF6B;
 
     prevButtons = 0xFFFF;
     func_800E6C9C(5, 3);
@@ -37,29 +38,29 @@ void func_800E9E58(void) {
     func_802248D4_code_80222D60(D_800BBD30, D_800BD0A0, 3, 0, 0, 0xAA, 0x4A, 0x65, 0x18, 0x18);
     func_802248D4_code_80222D60(D_800BBD68, D_800BD0A0, 3, 0, 0, 0xAA, 0x6C, 0x60, 0x14, 0x12);
     func_802248D4_code_80222D60(D_800BBDA0, D_800BD0A0, 3, 0, 0, 0xAA, 0x84, 0x65, 0x18, 0x18);
-    var_s2 = 0;
+    row = 0;
     do {
-        __base_D_800BBBB0 = D_800BBBB0;
-        initHudPanel((var_s2 * 0x60) + __base_D_800BBBB0, 3, 0, 1, -0x88, (s32) (s16) ((var_s2 * 0x1C) - 0x24), 0x80, 0x18);
-        initHudPanel((var_s2 * 0x60) + (D_800BBBB0 + 0x20), 3, 1, 0, -0x18, (s32) (temp_s0_2 = (var_s2 * 0x1C) - 0x1E), 0x50, 0x18);
-        addr3 = (s32) __base_D_800BBBB0 + 0x40;
-        addr3 += var_s2 * 0x60;
-        initHudPanel((char *) addr3, 3, 1, 0, 0x40, (s32) temp_s0_2, 0x50, 0x18);
-        __base_D_800BBF6B = D_800BBF6B;
-        startMenuAnim((char *)(var_s2 + (int) __base_D_800BBF6B), 2, 0x1E, var_s2 * 4, 0x140, 0, 1);
-        var_s2 += 1;
-    } while (var_s2 < 4);
+        rowBase = D_800BBBB0;
+        initHudPanel((row * 0x60) + rowBase, 3, 0, 1, -0x88, (s32) (s16) ((row * 0x1C) - 0x24), 0x80, 0x18);
+        initHudPanel((row * 0x60) + (D_800BBBB0 + 0x20), 3, 1, 0, -0x18, (s32) (rowY = (row * 0x1C) - 0x1E), 0x50, 0x18);
+        rowPanel = (s32) rowBase + 0x40;
+        rowPanel += row * 0x60;
+        initHudPanel((char *) rowPanel, 3, 1, 0, 0x40, (s32) rowY, 0x50, 0x18);
+        animBase = D_800BBF6B;
+        startMenuAnim((char *)(row + (int) animBase), 2, 0x1E, row * 4, 0x140, 0, 1);
+        row += 1;
+    } while (row < 4);
     menuState[0] = 0;
     menuState[1] = 0;
     startMenuAnim(menuState + 2, 2, 0x1E, 0, 0x140, 0, 1);
     playSfx(9);
     if (((D_80125591 == 1) | (D_80125591 == 3)) != 0) {
-        var_a0 = getHudString(0x88);
-        var_a1 = 0x23;
-      func_800E6A18(var_a0, var_a1, 0);
+        message = getHudString(0x88);
+        messageY = 0x23;
+      func_800E6A18(message, messageY, 0);
     } else {
-        var_a0 = getHudString(0x89);
-        var_a1 = 0x24;
-      func_800E6A18(var_a0, var_a1, 0);
+        message = getHudString(0x89);
+        messageY = 0x24;
+      func_800E6A18(message, messageY, 0);
     }
 }
