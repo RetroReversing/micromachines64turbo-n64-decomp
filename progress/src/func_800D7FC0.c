@@ -1,11 +1,11 @@
 s32 func_800494A0(s16, s32);
 s32 func_80049530(s16);
-s32 func_8004AD48(void *);
-s32 func_8004AD9C(s32 *);
-s32 func_8004ADC0(s16 *, s32 *, s32 *);
+s32 loadTransformMatrix(void *);
+s32 setTransformOrigin(s32 *);
+s32 transformPointByMatrix(s16 *, s32 *, s32 *);
 s32 func_800D7D10(void *);
 s32 func_800E78E8(void *);
-extern s32 D_800958D0;
+extern s32 viewCamera;
 extern s16 D_800BE270[][4];
 extern s32 D_800BFE40;
 extern u16 D_80100454;
@@ -64,9 +64,9 @@ void func_800D7FC0(void *arg0) {
         sp10[0] = func_800494A0((s16)D_80100454, temp_a1) * 6;
         sp10[1] = func_80049530((s16)D_80100454) * 3;
         sp10[2] = 0;
-        func_8004AD48(arg0 + 0x58);
-        func_8004AD9C(&D_800958D0);
-        func_8004ADC0(sp10, sp18, &sp18[4]);
+        loadTransformMatrix(arg0 + 0x58);
+        setTransformOrigin(&viewCamera);
+        transformPointByMatrix(sp10, sp18, &sp18[4]);
         *(u16 *)((s8 *)arg0 + 0x50) = (sp18[0] + 0x96) >> 7;
         *(u16 *)((s8 *)arg0 + 0x52) = sp18[1] >> 6;
         *(s32 *)((s8 *)arg0 + 0x10) = (*(s32 *)((s8 *)arg0 + 0) + sp18[0]) >> 8;

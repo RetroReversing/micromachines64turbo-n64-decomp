@@ -1,7 +1,7 @@
 extern u8 D_800B3880[];
 extern u8 D_800B3882[];
 extern u8 D_800B3884[];
-s32 func_8004ADC0();
+s32 transformPointByMatrix();
 s32 func_8004C5F0();
 extern f32 D_80026C38;
 extern s32 D_800B3810;
@@ -59,10 +59,10 @@ s32 func_8004C0B8(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4)
   spD8[10] = (f32) (*((s16 *) (((char *) arg2) + 2)));
   var_s3 = 0;
   spD8[11] = (f32) (*((s16 *) (((char *) arg2) + 4)));
-  func_8004ADC0(arg0, sp330);
-  func_8004ADC0(arg1, sp340);
-  func_8004ADC0(arg2, sp350);
-  func_8004ADC0(arg3, sp360);
+  transformPointByMatrix(arg0, sp330);
+  transformPointByMatrix(arg1, sp340);
+  transformPointByMatrix(arg2, sp350);
+  transformPointByMatrix(arg3, sp360);
   sp10[0] = (f32) sp330[0];
   sp10[1] = (f32) sp330[1];
   sp10[2] = (f32) sp330[2];

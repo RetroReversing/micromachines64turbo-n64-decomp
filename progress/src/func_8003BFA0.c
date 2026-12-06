@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_80049530(s32);                             /* extern */
-M2C_UNK func_8004AD48(void *);                      /* extern */
-M2C_UNK func_8004AD9C(void *);                      /* extern */
-M2C_UNK func_8004ADC0(void *, M2C_UNK *);           /* extern */
+M2C_UNK loadTransformMatrix(void *);                      /* extern */
+M2C_UNK setTransformOrigin(void *);                      /* extern */
+M2C_UNK transformPointByMatrix(void *, M2C_UNK *);           /* extern */
 void func_8006EA48(void *, s16, s16);            /* extern */
 extern s16 D_800B26F0;
 extern s16 D_800B26F2;
@@ -48,9 +48,9 @@ void func_8003BFA0(void *arg0, void *arg1) {
             if ((M2C_FIELD(D_800B26F4, s16 *, -4) > 0) && (M2C_FIELD(D_800B26F4, s16 *, -2) > 0) && (M2C_FIELD(D_800B26F4, s16 *, -4) < M2C_FIELD(temp_s2, s16 *, 0x20))) {
                 temp_s0 = temp_s2 + 0x58;
                 if (M2C_FIELD(D_800B26F4, s16 *, -2) < M2C_FIELD(temp_s2, s16 *, 0x2A)) {
-                    func_8004AD9C((temp_s2 + 0x58));
-                    func_8004AD48((temp_s2 + 0x58));
-                    func_8004ADC0(D_800B26F4 - 4, &D_800B2700);
+                    setTransformOrigin((temp_s2 + 0x58));
+                    loadTransformMatrix((temp_s2 + 0x58));
+                    transformPointByMatrix(D_800B26F4 - 4, &D_800B2700);
                     M2C_FIELD(&D_800B2700, s32 *, 0) = (s32) (M2C_FIELD(&D_800B2700, s32 *, 0) + D_800B2850);
                     M2C_FIELD(&D_800B2700, s32 *, 4) = (s32) (M2C_FIELD(&D_800B2700, s32 *, 4) + D_800B2854);
                     M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0xEC), u16 *, 0) = (u16) D_800B2702;

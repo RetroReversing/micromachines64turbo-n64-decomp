@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 
 s32 findNearestObjectHit(void *, void *);                  /* extern */
 s32 func_8004AAC0(s16 *, s32 *);       /* extern */
-s32 func_8004AD48(s32 *);                   /* extern */
-s32 func_8004AD9C(s32 *);                   /* extern */
-s32 func_8004ADC0(s16 *, s32 *);            /* extern */
+s32 loadTransformMatrix(s32 *);                   /* extern */
+s32 setTransformOrigin(s32 *);                   /* extern */
+s32 transformPointByMatrix(s16 *, s32 *);            /* extern */
 s32 func_8006EA90(void *);                      /* extern */
 extern s32 D_80094190;
 extern s32 D_800941E8;
-extern s32 D_800958D0;
+extern s32 viewCamera;
 extern s32 D_800B2750;
 extern s32 D_800B2770;
 extern u16 D_800B2772;
@@ -100,16 +100,16 @@ s32 func_8003E8D0(void *arg0, void *arg1, s32 arg2, s16 arg3) {
     sp10[1] = 0;
     sp10[2] = temp_t0 << 8;
     func_8004AAC0(sp10, &D_800B2750);
-    func_8004AD9C(&D_800958D0);
-    func_8004AD48(&D_800B2750);
-    func_8004ADC0(&sp10[4], &D_800B2770);
+    setTransformOrigin(&viewCamera);
+    loadTransformMatrix(&D_800B2750);
+    transformPointByMatrix(&sp10[4], &D_800B2770);
     (*(s16 *)((s8 *)&D_800B2780 + 0)) = ((*(s16 *)((s8 *)arg1 + 4)) * (*(u32 *)((s8 *)temp_s4 + 0x80))) + var_s3 + D_800B2772;
     (*(s16 *)((s8 *)&D_800B2780 + 2)) = (s16) (((*(s16 *)((s8 *)arg1 + 6)) * (*(u32 *)((s8 *)temp_s4 + 0x84))) + temp_lo + D_800B2776);
     (*(s16 *)((s8 *)&D_800B2780 + 4)) = 0;
     temp_s0 = temp_s4 + 0x58;
-    func_8004AD9C(temp_s0);
-    func_8004AD48(temp_s0);
-    func_8004ADC0(&D_800B2780, &D_800B2790);
+    setTransformOrigin(temp_s0);
+    loadTransformMatrix(temp_s0);
+    transformPointByMatrix(&D_800B2780, &D_800B2790);
     (*(s32 *)((s8 *)arg0 + 0xD4)) = (s32) (*(s32 *)((s8 *)&D_800B2790 + 0));
     (*(s32 *)((s8 *)arg0 + 0xD8)) = (s32) (*(s32 *)((s8 *)&D_800B2790 + 4));
     (*(s32 *)((s8 *)arg0 + 0xDC)) = (s32) (*(s32 *)((s8 *)&D_800B2790 + 8));

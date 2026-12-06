@@ -8,8 +8,8 @@ extern DrawOrder D_80124B40[];
 extern DrawItem D_801225C0[];
 s32 func_8013095C(void *);
 void func_800617C0(s16,s16);
-void func_8004AD48(void *);
-void func_8004AD9C(void *);
+void loadTransformMatrix(void *);
+void setTransformOrigin(void *);
 void func_8012E230(s32,s32,void*);
 void func_80045A18(s32);
 void func_800DFB34(s32);
@@ -44,7 +44,7 @@ void func_800E26F8(void) {
     out->r=(u32)(scale*mesh->color[0xA0])>>7;
     out->g=(u32)(scale*mesh->color[0xA1])>>7;
     out->b=(u32)(scale*mesh->color[0xA2])>>7; } }
-    func_8004AD48(item); func_8004AD9C(item);
+    loadTransformMatrix(item); setTransformOrigin(item);
     func_8012E230(item->a,item->b,item->color);
     lastDepth=(s16)(s32)(D_80124B40[i].depth+adjust);
     break;

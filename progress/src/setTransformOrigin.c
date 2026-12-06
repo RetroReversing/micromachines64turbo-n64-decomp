@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_800B37F4;
 
-void func_8004AD9C(void *arg0) {
+void setTransformOrigin(void *arg0) {
     M2C_FIELD(&D_800B37F4, s32 *, 0) = (s32) M2C_FIELD(arg0, s32 *, 0x14);
     M2C_FIELD(&D_800B37F4, s32 *, 4) = (s32) M2C_FIELD(arg0, s32 *, 0x18);
     M2C_FIELD(&D_800B37F4, s32 *, 8) = (s32) M2C_FIELD(arg0, s32 *, 0x1C);

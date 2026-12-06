@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 extern unsigned short D_80100456;
 s32 func_800494A0();
 s32 func_80049530();
-s32 func_8004AD48();
-s32 func_8004AD9C();
-s32 func_8004ADC0();
-extern char D_800958D0[];
+s32 loadTransformMatrix();
+s32 setTransformOrigin();
+s32 transformPointByMatrix();
+extern char viewCamera[];
 extern char D_80100454[];
 
 void func_800D89B8(void *arg0) {
@@ -38,9 +38,9 @@ void func_800D89B8(void *arg0) {
         sp10[0] = func_800494A0((s16) D_80100456) * 3;
         sp10[1] = func_80049530((s16) D_80100456) * 2;
         sp10[2] = 0;
-        func_8004AD48(arg0 + 0x54);
-        func_8004AD9C(D_800958D0);
-        func_8004ADC0(sp10, sp18, &sp28);
+        loadTransformMatrix(arg0 + 0x54);
+        setTransformOrigin(viewCamera);
+        transformPointByMatrix(sp10, sp18, &sp28);
         M2C_FIELD(arg0, s16 *, 0x78) = (s16) ((s32) (sp18[0] + 0x96) >> 7);
         M2C_FIELD(arg0, s16 *, 0x7A) = (s16) (sp18[1] >> 6);
         rec = M2C_FIELD(arg0, void **, 0x4C);

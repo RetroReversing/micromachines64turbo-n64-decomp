@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #endif
 
 void func_8004AAC0();
-void func_8004AD48();
-void func_8004AD9C();
-void func_8004ADC0();
+void loadTransformMatrix();
+void setTransformOrigin();
+void transformPointByMatrix();
 void func_8006EA1C();
 void func_8006EA48();
 extern f64 D_80027500;
@@ -54,9 +54,9 @@ void func_8006F190(void *arg0) {
     var_s0 = (s16)temp_s0;
     sp38[1] = -var_s0 / 2;
     sp38[2] = 0;
-    func_8004AD9C(sp10);
-    func_8004AD48(sp10);
-    func_8004ADC0(sp38, sp40, &sp50);
+    setTransformOrigin(sp10);
+    loadTransformMatrix(sp10);
+    transformPointByMatrix(sp38, sp40, &sp50);
     (*(u16 *)((s8 *)temp_s2 + 0)) = (u16)sp40[1];
     (*(u16 *)((s8 *)temp_s2 + 2)) = (u16)sp40[3];
     (*(u16 *)((s8 *)temp_s2 + 4)) = (u16)sp40[5];

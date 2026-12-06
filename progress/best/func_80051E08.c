@@ -1,10 +1,10 @@
-s32 func_8004AD48();
-s32 func_8004AD9C(s32 *, s32, s32);
-s32 func_8004ADC0(s32 *, s32 *);
+s32 loadTransformMatrix();
+s32 setTransformOrigin(s32 *, s32, s32);
+s32 transformPointByMatrix(s32 *, s32 *);
 s32 func_8004EB70(s32, s32 *, s32 *);
 s32 func_8004F364();
 s32 func_800523F4(void *, s32);
-extern s32 D_800958D0;
+extern s32 viewCamera;
 extern void *D_800B2FF8;
 extern s32 D_800B8400;
 extern s16 D_800B8402;
@@ -81,12 +81,12 @@ void func_80051E08(void *arg0)
           {
             *((s16 *) (((s8 *) (&D_800B8400)) + 0)) = (s16) inline_fn(temp_a2);
             *((s16 *) (((s8 *) (&D_800B8400)) + 2)) = (s16) inline_fn(temp_a1);
-            func_8004AD9C(&D_800958D0, temp_a1, temp_a2);
-            func_8004AD48(var_s0 + 0x24);
-            func_8004ADC0(&D_800B8400, &D_800B8410);
+            setTransformOrigin(&viewCamera, temp_a1, temp_a2);
+            loadTransformMatrix(var_s0 + 0x24);
+            transformPointByMatrix(&D_800B8400, &D_800B8410);
             D_800B8498 = (((*((s16 *) (((s8 *) D_800B8514) + 4))) * 8) + (*((s32 *) (((s8 *) (&D_800B8410)) + 0)))) * 0x10;
             D_800B849C = (((*((s16 *) (((s8 *) D_800B8514) + 6))) * 8) + (*((s32 *) (((s8 *) (&D_800B8410)) + 4)))) * 0x10;
-            func_8004ADC0(&D_800B84C8, &D_800B8410);
+            transformPointByMatrix(&D_800B84C8, &D_800B8410);
             *((u16 *) (((s8 *) (&D_800B84C8)) + 0)) = (u16) D_800B8412;
             *((u16 *) (((s8 *) (&D_800B84C8)) + 2)) = (u16) (*((u16 *) (((s8 *) (&D_800B8410)) + 6)));
             D_800B8428 = 0;
@@ -104,11 +104,11 @@ void func_80051E08(void *arg0)
               *((s16 *) (((s8 *) (&D_800B8400)) + 0)) = (s16) (((s32) ((s16)temp_a1_2 * 0x1064)) / 4096);
               *__base_D_800B8402 = (s16) (((s32) ((*__base_D_800B8402) * 0x1064)) / 4096);
             }
-            func_8004AD48(var_s0 + 0x44, temp_a1_2);
-            func_8004ADC0(&D_800B8400, &D_800B8410);
+            loadTransformMatrix(var_s0 + 0x44, temp_a1_2);
+            transformPointByMatrix(&D_800B8400, &D_800B8410);
             D_800B8498 = ((s32) (((*((s32 *) (((s8 *) (&D_800B8410)) + 0))) * 0x10) * (*((s32 *) (((s8 *) D_800B8514) + 0x10))))) >> 0xC;
             D_800B849C = ((s32) (((*((s32 *) (((s8 *) (&D_800B8410)) + 4))) * 0x10) * (*((s32 *) (((s8 *) D_800B8514) + 0x10))))) >> 0xC;
-            func_8004ADC0(&D_800B84C8, &D_800B8410);
+            transformPointByMatrix(&D_800B84C8, &D_800B8410);
             *((u16 *) (((s8 *) (&D_800B84C8)) + 0)) = (u16) (((s32) ((*((s32 *) (((s8 *) (&D_800B8410)) + 0))) * (*((s32 *) (((s8 *) D_800B8514) + 0x10))))) >> 0xC);
             *((u16 *) (((s8 *) (&D_800B84C8)) + 2)) = (u16) (((s32) ((*((s32 *) (((s8 *) (&D_800B8410)) + 4))) * (*((s32 *) (((s8 *) D_800B8514) + 0x10))))) >> 0xC);
           }

@@ -1,7 +1,7 @@
 extern s32 D_80093274;
 extern s32 D_800B3018;
 extern s32 D_800B31B0;
-extern void *D_80132838;
+extern void *objectListHead;
 
 typedef struct { u8 pad[4]; u16 half; u8 flag; u8 rest[3]; } Entry10;
 typedef struct { s32 *node; s16 a; s16 b; s32 value; } Info;
@@ -31,7 +31,7 @@ void func_80047F7C(void) {
     u16 h;
 
     D_800B31B0 = 0;
-    node = D_80132838;
+    node = objectListHead;
     if (node != NULL) {
         info = &D_800B3010;
         count = D_80093274;

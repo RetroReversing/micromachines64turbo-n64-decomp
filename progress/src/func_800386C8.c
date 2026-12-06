@@ -1,10 +1,10 @@
 void func_800388C4(void *, s32, s32);
 void func_80038B10(void *);
-void func_8004AD48(void *);
-void func_8004AD9C(void *);
-void func_8004ADC0(void *, void *);
+void loadTransformMatrix(void *);
+void setTransformOrigin(void *);
+void transformPointByMatrix(void *, void *);
 s32 func_8004AEA4(u16 *, u16 *);
-extern char D_800958D0[];
+extern char viewCamera[];
 extern s32 D_80132834;
 extern char D_802081A8[];
 #define F(e,t,o) (*(t)((s8 *)(e) + (o)))
@@ -13,7 +13,7 @@ void func_800386C8(s32 arg0, void *arg1) {
     S s; s32 c1=0x32, c2=0x32, a, b, v; void *t; s32 pad;
     t = (arg0 * 0x270) + D_802081A8;
     s.s30[0]=F(arg1,u16*,0x16); s.s30[1]=F(arg1,u16*,0x1A); s.s30[2]=F(arg1,u16*,0x1E);
-    func_8004AD9C(D_800958D0); func_8004AD48(arg1); func_8004ADC0(s.s30,s.s24); func_8004AD9C(s.s10);
+    setTransformOrigin(viewCamera); loadTransformMatrix(arg1); transformPointByMatrix(s.s30,s.s24); setTransformOrigin(s.s10);
     s.s38[0]=F(t,u16*,0xD6); s.s38[1]=F(t,u16*,0xDA);
     s.s38[2]=F(t,u16*,0xDE) - F(t,s32*,0x28)/256;
     v = func_8004AEA4(s.s38, s.s30);

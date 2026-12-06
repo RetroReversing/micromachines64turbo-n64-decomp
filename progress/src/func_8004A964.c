@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 
 s32 func_80049630(s32, s32);                    /* extern */
 s32 func_8004AAC0(s16 *, s32 *);            /* extern */
-s32 func_8004AD48(s32 *);                   /* extern */
-s32 func_8004AD9C(s32 *);                   /* extern */
-s32 func_8004ADC0(u16 *, s32);                  /* extern */
+s32 loadTransformMatrix(s32 *);                   /* extern */
+s32 setTransformOrigin(s32 *);                   /* extern */
+s32 transformPointByMatrix(u16 *, s32);                  /* extern */
 s32 func_8004B0A0(s32 *, void *, s32);      /* extern */
-extern s32 D_800958D0;
+extern s32 viewCamera;
 extern s32 D_800B37D8;
 
 void func_8004A964(void *arg0, s32 arg1, void *arg2) {
@@ -41,8 +41,8 @@ void func_8004A964(void *arg0, s32 arg1, void *arg2) {
     sp18[0] = M2C_FIELD(arg0, u16 *, 0x16);
     sp18[1] = M2C_FIELD(arg0, u16 *, 0x1A);
     sp18[2] = (*(u16 *)((s8 *)arg0 + 0x1E));
-    func_8004AD9C(&D_800958D0);
-    func_8004AD48(sp20);
-    func_8004ADC0(sp18, arg1 + 0x14);
+    setTransformOrigin(&viewCamera);
+    loadTransformMatrix(sp20);
+    transformPointByMatrix(sp18, arg1 + 0x14);
 }
 

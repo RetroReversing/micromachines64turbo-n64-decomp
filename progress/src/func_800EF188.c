@@ -2,9 +2,9 @@ typedef struct { u8 b[8]; } Blob8;
 typedef struct { s32 f[4]; } Copy4;
 void func_8004AAC0(void *, void *);
 void * func_8004AD28(void *, void *);
-void func_8004AD48(void *);
-void func_8004AD9C(void *);
-void func_8004ADC0(void *, void *);
+void loadTransformMatrix(void *);
+void setTransformOrigin(void *);
+void transformPointByMatrix(void *, void *);
 s32 func_800EAD20(void *, s32, s32, s32);
 s32 func_800EEF9C(s16, s16, s16, s16, s32);
 extern void *D_80096A0C;
@@ -62,8 +62,8 @@ void func_800EF188(u16 *arg0) {
     temp_s4 = (s16) temp_v0 + 0x80;
     func_8004AAC0(D_80108148, sp50);
     func_8004AD28(sp50, sp20);
-    func_8004AD48(sp50);
-    func_8004AD9C(sp50);
+    loadTransformMatrix(sp50);
+    setTransformOrigin(sp50);
     if ((u32) (D_801083B0[*(u8 *)((u8 *)D_80096A0C + 0x72)] - 0x10) < 2U) {
         var_fp = 0x68;
         var_s1 = 0x68;
@@ -101,18 +101,18 @@ void func_800EF188(u16 *arg0) {
     *(u16 *)&sp18.b[0] = temp_s6;
     while ((s16) * (u16 *)&sp18.b[0] <= temp_s4) {
         do { *(u16 *)&sp18.b[2] = temp_s3; } while (0);
-        func_8004ADC0(&sp18, sp30);
+        transformPointByMatrix(&sp18, sp30);
         *(u16 *)&sp18.b[2] = temp_s5;
-        func_8004ADC0(&sp18, sp40);
+        transformPointByMatrix(&sp18, sp40);
         func_800EEF9C(sp30[1], sp30[3], sp40[1], sp40[3], 0);
         *(u16 *)&sp18.b[0] = *(u16 *)&sp18.b[0] + 0x20;
     }
     *(u16 *)&sp18.b[2] = temp_s3;
     while ((s16) * (u16 *)&sp18.b[2] <= temp_s5) {
         *(u16 *)&sp18.b[0] = temp_s6;
-        func_8004ADC0(&sp18, sp30);
+        transformPointByMatrix(&sp18, sp30);
         do { *(u16 *)&sp18.b[0] = temp_s4; } while (0);
-        func_8004ADC0(&sp18, sp40);
+        transformPointByMatrix(&sp18, sp40);
         func_800EEF9C(sp30[1], sp30[3], sp40[1], sp40[3], 1);
         *(u16 *)&sp18.b[2] = *(u16 *)&sp18.b[2] + 0x20;
     }

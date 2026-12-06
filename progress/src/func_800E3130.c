@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_800E2DA0(s32);
 extern f32 D_80122530[];
-extern void *D_80132838;
+extern void *objectListHead;
 
 s32 func_800E3130(void *arg0, s32 arg1) {
     s32 temp_fv1;
@@ -42,7 +42,7 @@ s32 func_800E3130(void *arg0, s32 arg1) {
 block_8:
     var_s3 = -0x1869F;
     var_s2 = 0x1869F;
-    var_s0 = D_80132838;
+    var_s0 = objectListHead;
     if (var_s0 != NULL) {
         f32 *base = D_80122530;
         do {

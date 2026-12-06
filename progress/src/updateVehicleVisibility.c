@@ -21,15 +21,15 @@ s32 func_80049A2C(void *);                      /* extern */
 s32 func_8004A74C(s32 *, void *);               /* extern */
 s32 func_8004A964(s32 *, s32 *, void *); /* extern */
 s32 func_8004AA6C(void *);                      /* extern */
-s32 func_8004AD48();              /* extern */
-s32 func_8004AD9C(s32 *);                   /* extern */
-s32 func_8004ADC0(s16 *, s32 *);            /* extern */
+s32 loadTransformMatrix();              /* extern */
+s32 setTransformOrigin(s32 *);                   /* extern */
+s32 transformPointByMatrix(s16 *, s32 *);            /* extern */
 s32 func_8004B0A0(s32 *, s32, s32 *);   /* extern */
 s32 func_8004BF20(s16, s16, s32, s32);      /* extern */
 s32 func_8004C0B8(void *, void *, void *, void *, s32 *); /* extern */
 s32 func_800E2C38(void *, s32 *, s32);      /* extern */
 extern s32 D_80093278;
-extern s32 D_800958D0;
+extern s32 viewCamera;
 extern u8 D_800AD1D6;
 extern s32 D_800B31C0;
 extern s32 D_800B31D4;
@@ -70,9 +70,9 @@ extern s32 D_8013289C;
     screenPoints[0] = (*(u16 *)((s8 *)vehicleTransform + 0x16)) + (*(u16 *)((s8 *)vehicle + 0));
     screenPoints[1] = (*(u16 *)((s8 *)vehicleTransform + 0x1A)) + (*(u16 *)((s8 *)vehicle + 2));
     screenPoints[2] = (*(u16 *)((s8 *)vehicleTransform + 0x1E)) + (*(u16 *)((s8 *)vehicle + 4));
-    func_8004AD9C(&D_800958D0);
-    func_8004AD48(vehicleTransform);
-    func_8004ADC0(screenPoints, &D_800B31D4);
+    setTransformOrigin(&viewCamera);
+    loadTransformMatrix(vehicleTransform);
+    transformPointByMatrix(screenPoints, &D_800B31D4);
     if ((func_8004A74C(&D_800B31C0, vehicle) & 0xFF) != 0)
     {
         return 0;
@@ -89,8 +89,8 @@ extern s32 D_8013289C;
                     D_800B3324 += 1;
                     func_8004A964(&D_800B31C0, &D_800B31E0, object);
                     func_8004BF20((*(s16 *)((s8 *)object + 8)), (*(s16 *)((s8 *)object + 0xA)), 0x100, D_8013289C);
-                    func_8004AD48(&D_800B31E0);
-                    func_8004AD9C(&D_800B31E0);
+                    loadTransformMatrix(&D_800B31E0);
+                    setTransformOrigin(&D_800B31E0);
                     do { intersectionCount = func_8004C0B8(vehicle + 0x18, vehicle + 0x20, vehicle + 0x28, vehicle + 0x30, &D_800B3200); } while (0);
                     if (intersectionCount >= 2)
                     {
@@ -106,8 +106,8 @@ extern s32 D_8013289C;
                                 pointIndex += 1;
                             } if (pointIndex < intersectionCount) { goto loop_1; }
                         }
-                        func_8004AD48(&D_800B31C0, pointIndex);
-                        func_8004AD9C(&D_800B31C0);
+                        loadTransformMatrix(&D_800B31C0, pointIndex);
+                        setTransformOrigin(&D_800B31C0);
                         do { do { func_800E2C38(vehicle, &D_800B3280, intersectionCount); } while (0); } while (0);
                     }
                     if ((D_800B37D0 != 0) && (D_800AD1D6 != 0))

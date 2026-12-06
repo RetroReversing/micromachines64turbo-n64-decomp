@@ -1,7 +1,7 @@
 s32 func_8004AAC0(u16 *, s32 *);
-s32 func_8004AD48(s32 *);
-s32 func_8004AD9C(s32 *);
-s32 func_8004ADC0(s16 *, s32 *, s32 *);
+s32 loadTransformMatrix(s32 *);
+s32 setTransformOrigin(s32 *);
+s32 transformPointByMatrix(s16 *, s32 *, s32 *);
 
 void func_80070E78(void *arg0) {
     struct {
@@ -23,12 +23,12 @@ void func_80070E78(void *arg0) {
     rec.sp24[0] = *(s32 *)((char *)arg0 + 0xD4);
     rec.sp24[1] = *(s32 *)((char *)arg0 + 0xD8);
     rec.sp24[2] = *(s32 *)((char *)arg0 + 0xDC);
-    func_8004AD9C((s32 *)rec.sp10);
-    func_8004AD48((s32 *)rec.sp10);
+    setTransformOrigin((s32 *)rec.sp10);
+    loadTransformMatrix((s32 *)rec.sp10);
     rec.sp38[0] = 0;
     rec.sp38[1] = -0xD2;
     rec.sp38[2] = 0;
-    func_8004ADC0(rec.sp38, rec.sp40, (s32 *)rec.sp50);
+    transformPointByMatrix(rec.sp38, rec.sp40, (s32 *)rec.sp50);
     *(u16 *)((char *)arg0 + 0x260) = ((u16 *)rec.sp40)[1];
     *(u16 *)((char *)arg0 + 0x262) = ((u16 *)rec.sp40)[3];
     *(u16 *)((char *)arg0 + 0x264) = ((u16 *)rec.sp40)[5];

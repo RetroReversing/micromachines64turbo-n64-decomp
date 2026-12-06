@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 
 s32 func_8004AAC0(u16 *, s32 *);            /* extern */
 s32 func_8004AD28(s32 *, s32 *);        /* extern */
-s32 func_8004AD48(s32 *);                   /* extern */
-s32 func_8004AD9C(s32 *);                       /* extern */
-s32 func_8004ADC0(u16 *, s32 *);                /* extern */
+s32 loadTransformMatrix(s32 *);                   /* extern */
+s32 setTransformOrigin(s32 *);                       /* extern */
+s32 transformPointByMatrix(u16 *, s32 *);                /* extern */
 s32 func_8004AEA4(u16 *, void *);                   /* extern */
 s32 func_8004BBC8(s32, s32);                    /* extern */
 s32 func_8004BBE0(s32);                     /* extern */
@@ -30,7 +30,7 @@ extern f64 D_800267E0;
 extern s32 D_80093264;
 extern s32 D_80094028;
 extern u8 D_800941A4;
-extern s32 D_800958D0;
+extern s32 viewCamera;
 extern s32 D_800AD1A8;
 extern s32 D_800AD208;
 extern u8 D_800B27D4;
@@ -144,10 +144,10 @@ loop_16:
     sp30[0] = D_800B2816 + ((u16 *) sp48)[1];
     sp30[1] = D_800B281A + ((u16 *) sp48)[3];
     sp30[2] = D_800B281E;
-    func_8004AD9C(&D_800958D0);
-    func_8004AD48(&D_800B2814 - 0x14);
-    func_8004ADC0(sp30, &D_800B27D4);
-    func_8004AD9C(&D_800B27D4 - 0x14);
+    setTransformOrigin(&viewCamera);
+    loadTransformMatrix(&D_800B2814 - 0x14);
+    transformPointByMatrix(sp30, &D_800B27D4);
+    setTransformOrigin(&D_800B27D4 - 0x14);
     var_fp = 0xF4240;
     var_s6 = 0xF4240;
     var_s3 = 0xF4240;
@@ -228,11 +228,11 @@ loop_16:
             var_v0_3 += 0xFF;
         }
         __repair_phase_temp_a0_2 = var_v0_3 >> 8; sp40[0] -= __repair_phase_temp_a0_2;
-        func_8004AD9C(&D_800958D0);
-        func_8004AD48(&D_800B27E0);
-        func_8004ADC0(spB4, sp48);
-        func_8004AD48(sp10);
-        func_8004ADC0(spB4, sp58);
+        setTransformOrigin(&viewCamera);
+        loadTransformMatrix(&D_800B27E0);
+        transformPointByMatrix(spB4, sp48);
+        loadTransformMatrix(sp10);
+        transformPointByMatrix(spB4, sp58);
         { typedef struct { s32 x, y, z, w; } CameraVec;
           *(CameraVec *)&sp48[0] = *(CameraVec *)&sp58[0]; }
         sp9C += 1;

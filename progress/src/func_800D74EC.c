@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8004AAC0(s32, s32 *);              /* extern */
-s32 func_8004AD48(s32 *);                   /* extern */
-s32 func_8004AD9C(s32 *);                   /* extern */
-s32 func_8004ADC0(s16 *, void *);               /* extern */
+s32 loadTransformMatrix(s32 *);                   /* extern */
+s32 setTransformOrigin(s32 *);                   /* extern */
+s32 transformPointByMatrix(s16 *, void *);               /* extern */
 s32 func_800D5600(void *);                      /* extern */
 
 void func_800D74EC(void *arg0) {
@@ -30,10 +30,10 @@ void func_800D74EC(void *arg0) {
     repair_stack_record.sp10[0] = 0;
     repair_stack_record.sp10[1] = -(s16) (*(u16 *)((s8 *)arg0 + 0x54));
     repair_stack_record.sp10[2] = 0;
-    func_8004AD9C(repair_stack_record.sp18);
-    func_8004AD48(repair_stack_record.sp18);
+    setTransformOrigin(repair_stack_record.sp18);
+    loadTransformMatrix(repair_stack_record.sp18);
     temp = arg0 + 0x10;
-    func_8004ADC0(repair_stack_record.sp10, temp);
+    transformPointByMatrix(repair_stack_record.sp10, temp);
     (*(u16 *)((s8 *)arg0 + 0x50)) = (u16) ((*(u16 *)((s8 *)arg0 + 0x50)) + 0x64);
     temp = (void *) (*(u16 *)((s8 *)arg0 + 0x56)); temp_v0 = (u32) temp - 1;
     (*(u16 *)((s8 *)arg0 + 0x56)) = temp_v0;

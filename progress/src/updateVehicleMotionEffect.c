@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 s32 func_80030B88();
 s16 func_800494A0();
 u32 func_80049530();
-s32 func_8004AD48();
-s32 func_8004AD9C();
-s32 func_8004ADC0();
+s32 loadTransformMatrix();
+s32 setTransformOrigin();
+s32 transformPointByMatrix();
 s32 func_800D82B4();
 s32 func_800E78E8();
-extern char D_800958D0[];
+extern char viewCamera[];
 extern char D_800BFE40[];
 
 /* Advances an object's motion and updates its linked render/effect state. */
@@ -42,9 +42,9 @@ void updateVehicleMotionEffect(void *object) {
     temp_v0 = func_80049530((*(s16 *)((s8 *)object + 0x78)));
     sp10[1] = ((s16) ((s32) ((temp_v0 >> 0x1F) + temp_v0) >> 1));
     sp10[2] = 0;
-    func_8004AD48(object + 0x58);
-    func_8004AD9C(D_800958D0);
-    func_8004ADC0(sp10, sp18, &sp18[4]);
+    loadTransformMatrix(object + 0x58);
+    setTransformOrigin(viewCamera);
+    transformPointByMatrix(sp10, sp18, &sp18[4]);
     do { temp_v0_2 = (u16) (*(s16 *)((s8 *)object + 0x78)) + 0x40; } while (0);
     (*(volatile s16 *)((s8 *)object + 0x78)) = temp_v0_2;
     temp_v0_2s = (s16) temp_v0_2;

@@ -2,9 +2,9 @@ s32 func_80046020(s16, u16 *, u16 *);
 s32 func_80046100(s16, s32 *);
 s32 func_8004613C(s16, s32);
 s32 func_8004AAC0(u16 *, s32 *);
-s32 func_8004AD48(s32 *);
-s32 func_8004AD9C(s32 *);
-s32 func_8004ADC0(u16 *, s32 *, s32 *);
+s32 loadTransformMatrix(s32 *);
+s32 setTransformOrigin(s32 *);
+s32 transformPointByMatrix(u16 *, s32 *, s32 *);
 s32 func_8004B070(s32 *, s32 *);
 
 struct Frame {
@@ -44,9 +44,9 @@ void func_80070B10(void *arg0) {
     f.sp58[0] = 0;
     f.sp58[1] = -0x50;
     f.sp58[2] = 0;
-    func_8004AD9C(f.sp10);
-    func_8004AD48(f.sp10);
-    func_8004ADC0(f.sp58, f.sp68, &f.sp78);
+    setTransformOrigin(f.sp10);
+    loadTransformMatrix(f.sp10);
+    transformPointByMatrix(f.sp58, f.sp68, &f.sp78);
     f.sp58[0] = f.sp68[1];
     f.sp58[1] = f.sp68[3];
     f.sp58[2] = f.sp68[5];

@@ -1,8 +1,8 @@
 s32 func_8002FCDC(s32, s32, s32, void *);
 s32 func_8004AAC0(u16 *, s32 *);
-s32 func_8004AD48(s32 *);
-s32 func_8004AD9C(s32 *);
-s32 func_8004ADC0(s16 *, u16 *);
+s32 loadTransformMatrix(s32 *);
+s32 setTransformOrigin(s32 *);
+s32 transformPointByMatrix(s16 *, u16 *);
 s32 func_800D5F10(s32 *, u16 *);
 void func_80070718(void *arg0)
 {
@@ -20,10 +20,10 @@ void func_80070718(void *arg0)
   sp5C[1] = (s32) (*((s16 *) (((char *) arg0) + 0x3C)));
   sp5C[2] = (s32) (*((s16 *) (((char *) arg0) + 0x3E)));
   sp5C[3] = (s32) (*((s16 *) (((char *) arg0) + 0x40)));
-  func_8004AD9C(sp48);
+  setTransformOrigin(sp48);
   do
   {
-    func_8004AD48(sp48);
+    loadTransformMatrix(sp48);
   }
   while (0);
   sp40[0] = 0;
@@ -31,7 +31,7 @@ void func_80070718(void *arg0)
   sp40[2] = -0xC80;
   do
   {
-    func_8004ADC0(sp40, sp20);
+    transformPointByMatrix(sp40, sp20);
   }
   while (0);
   sp30[0] = sp20[1];

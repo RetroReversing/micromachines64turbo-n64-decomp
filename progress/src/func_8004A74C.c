@@ -1,7 +1,7 @@
 typedef struct { s16 x; s16 y; s16 z; s16 w; } P4;
 
-void func_8004AD48(void *);
-void func_8004AD9C(void *);
+void loadTransformMatrix(void *);
+void setTransformOrigin(void *);
 s16 func_8004AEA4(s32, P4 *);
 extern P4 D_80026C00;
 extern P4 D_80026C08;
@@ -15,8 +15,8 @@ s32 func_8004A74C(void *arg0, s32 arg1) {
 
     mn = D_80026C00;
     mx = D_80026C08;
-    func_8004AD9C(arg0);
-    func_8004AD48(arg0);
+    setTransformOrigin(arg0);
+    loadTransformMatrix(arg0);
     pts[0].z = func_8004AEA4(arg1 + 0x18, &pts[0]);
     pts[1].z = func_8004AEA4(arg1 + 0x20, &pts[1]);
     pts[2].z = func_8004AEA4(arg1 + 0x28, &pts[2]);

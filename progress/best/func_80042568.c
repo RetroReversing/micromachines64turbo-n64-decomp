@@ -46,7 +46,7 @@ extern M2C_UNK D_80125028;
 extern M2C_UNK D_8012502A;
 extern M2C_UNK D_8012502C;
 extern M2C_UNK D_8012509A;
-extern M2C_UNK D_801D22E0;
+extern M2C_UNK trackTileMap;
 extern M2C_UNK D_801D6020;
 extern M2C_UNK D_80202840;
 
@@ -615,9 +615,9 @@ loop_79:
             u8 *row;
             var_s3_9 = 0;
             temp_s5_3 = var_s1_4 << 6;
-            row = (u8 *)&D_801D22E0 + temp_s5_3;
+            row = (u8 *)&trackTileMap + temp_s5_3;
 loop_87:
-            temp_s0_19 = (temp_s5_3 + (u8 *)&D_801D22E0) + var_s3_9;
+            temp_s0_19 = (temp_s5_3 + (u8 *)&trackTileMap) + var_s3_9;
             func_800477C8(temp_s0_19, var_s2_11, 1);
             row[var_s3_9] = func_80047780(temp_s0_19, 1);
             var_s3_9 += 1;

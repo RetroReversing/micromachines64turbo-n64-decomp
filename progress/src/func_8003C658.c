@@ -18,11 +18,11 @@ s32 func_8003CD38(void *, s32);                 /* extern */
 s32 func_800494A0();                  /* extern */
 s32 func_80049530(int);                             /* extern */
 s32 func_80049630(s16, s16);                        /* extern */
-s32 func_8004AD48(void *);                      /* extern */
-s32 func_8004AD9C(s32 *);                   /* extern */
-s32 func_8004ADC0(s32 *, s32 *);        /* extern */
+s32 loadTransformMatrix(void *);                      /* extern */
+s32 setTransformOrigin(s32 *);                   /* extern */
+s32 transformPointByMatrix(s32 *, s32 *);        /* extern */
 extern u8 D_8009418C;
-extern s32 D_800958D0;
+extern s32 viewCamera;
 extern s32 D_800B2710;
 extern u16 D_800B2712;
 extern s32 D_800B2714[];
@@ -71,9 +71,9 @@ s32 __repair_phase_var_v0_2;
         var_s2 = (*(u16 *)((s8 *)temp_v0 + 0x10)) << 8;
         var_s0 = (*(u16 *)((s8 *)temp_v0 + 0x12)) << 8;
     }
-    func_8004AD9C(&D_800958D0);
-    func_8004AD48((s8 *)(*(s32 **)((s8 *)arg0 + 0x138)) + 0x38);
-    func_8004ADC0(arg0 + 0x3C, &D_800B2710);
+    setTransformOrigin(&viewCamera);
+    loadTransformMatrix((s8 *)(*(s32 **)((s8 *)arg0 + 0x138)) + 0x38);
+    transformPointByMatrix(arg0 + 0x3C, &D_800B2710);
     temp_s4 = var_s2 - D_800B2712;
     temp_s3 = var_s0 - D_800B2716;
     func_8003CA1C(arg0);
@@ -108,11 +108,11 @@ s32 __repair_phase_var_v0_2;
         } } while (0);
     }
     (*(s32 *)((s8 *)D_800B2718 + 0)) = (s32) ((*(s32 *)((s8 *)D_800B2718 + 0)) + 0xC8);
-    func_8004AD48((s8 *)(*(s32 **)((s8 *)arg0 + 0x138)) + 0x58);
+    loadTransformMatrix((s8 *)(*(s32 **)((s8 *)arg0 + 0x138)) + 0x58);
     (*(u16 *)((s8 *)&D_800B2720 + 0)) = (u16) (*(u16 *)((s8 *)D_800B2718 + (-6)));
     (*(u16 *)((s8 *)&D_800B2720 + 2)) = (u16) (*(u16 *)((s8 *)D_800B2718 + (-2)));
     (*(u16 *)((s8 *)&D_800B2720 + 4)) = (u16) D_800B271A;
-    func_8004ADC0(&D_800B2720, D_800B2718 - 8);
+    transformPointByMatrix(&D_800B2720, D_800B2718 - 8);
     { u16 x, y;
     x = *(u16 *)((s8 *)&D_800B2720 + 0);
     y = *(u16 *)((s8 *)&D_800B2720 + 2);

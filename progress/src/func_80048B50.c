@@ -1,4 +1,4 @@
-extern s32 D_801D22E0;
+extern s32 trackTileMap;
 typedef struct {
     s8 pad0[0x78];
     s32 f78;
@@ -79,9 +79,9 @@ block_6:
     sum = 0;
     goto block_13;
   }
-  __base_D_801D22E0 = &D_801D22E0;
+  __base_D_801D22E0 = &trackTileMap;
 block_13:
-  __base_D_801D22E0 = &D_801D22E0;
+  __base_D_801D22E0 = &trackTileMap;
   __repair_phase_sum = ((var_t3 << 6) + (s32)__base_D_801D22E0) + ((var_t2 * 8) + sum);
   temp_v0 = *(u8 *)__repair_phase_sum;
   return (temp_v0 == 1) | (temp_v0 == 0x20);

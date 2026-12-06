@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_80029910(f32, f32); /* matched callee */
-void func_8004AD48(void *); /* matched callee */
-void func_8004AD9C(void *); /* matched callee */
-void func_8004ADC0(void *, void *); /* matched callee */
+void loadTransformMatrix(void *); /* matched callee */
+void setTransformOrigin(void *); /* matched callee */
+void transformPointByMatrix(void *, void *); /* matched callee */
 void func_80067278(void *, s32); /* matched callee */
 void func_800DC4B4(void *, void *, s32, s32, void *); /* matched callee */
 s32 osVirtualToPhysical(s32); /* matched callee */
@@ -36,7 +36,7 @@ extern f32 D_800271B4;
 extern f32 D_800271B8;
 extern f32 D_800271BC;
 extern f32 D_800271C0;
-extern M2C_UNK D_800958D0;
+extern M2C_UNK viewCamera;
 extern u8 D_8009745C;
 extern s32 D_800974B0;
 extern u16 D_800974B2;
@@ -147,10 +147,10 @@ void func_80067540(void *arg0) {
         M2C_FIELD(&D_800BD400, u16 *, 0) = (u16) M2C_FIELD(arg0, u16 *, 0x16);
         M2C_FIELD(&D_800BD400, u16 *, 2) = (u16) M2C_FIELD(arg0, u16 *, 0x1A);
         M2C_FIELD(&D_800BD400, u16 *, 4) = (u16) M2C_FIELD(arg0, u16 *, 0x1E);
-        func_8004AD9C(&D_800958D0);
-        func_8004AD48(arg0);
-        func_8004ADC0(&D_800BD400, &D_800BD3F4);
-        func_8004AD9C(&D_800BD3E0);
+        setTransformOrigin(&viewCamera);
+        loadTransformMatrix(arg0);
+        transformPointByMatrix(&D_800BD400, &D_800BD3F4);
+        setTransformOrigin(&D_800BD3E0);
         temp_v1 = D_800AD1E4;
         D_800AD1E4 = temp_v1 + 8;
         M2C_FIELD(temp_v1, s32 *, 0) = 0xE7000000;
@@ -285,8 +285,8 @@ void func_80067540(void *arg0) {
                     M2C_FIELD(&D_800AD200, M2C_UNK **, -0x1C) = (void *) (temp_v1_21 + 8);
                     M2C_FIELD(temp_v1_21, s32 *, 0) = 0xB1000206;
                     M2C_FIELD(temp_v1_21, s32 *, 4) = 0x60204;
-                    func_8004AD48(arg0);
-                    func_8004AD9C(&D_800BD3E0);
+                    loadTransformMatrix(arg0);
+                    setTransformOrigin(&D_800BD3E0);
                 }
             }
         advance_sprite:

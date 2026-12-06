@@ -1,6 +1,6 @@
-s32 func_80044B70(), func_80044D48(), func_80047388(), func_800473BC(), func_8004AD48(), func_8004AD9C(), func_8004ADC0(), func_8004AEA4();
+s32 func_80044B70(), func_80044D48(), func_80047388(), func_800473BC(), loadTransformMatrix(), setTransformOrigin(), transformPointByMatrix(), func_8004AEA4();
 extern s32 D_80093278, D_80094430, D_80094450, D_80094454, D_80094458, D_80132834;
-extern char D_800958D0[];
+extern char viewCamera[];
 extern void *D_800B2FF8;
 extern char D_802028C4[], D_802028CC[], D_802028D0[], D_802028D9[], D_802028DC[], D_802028E8[];
 #define W(p,o) (*(s32 *)((s8 *)(p)+(o)))
@@ -21,10 +21,10 @@ void func_80046518(void *arg0) {
   sp38[0] = *((u16 *) (((s8 *) arg0) + 0x16));
   sp38[1] = *((volatile u16 *) (((s8 *) arg0) + 0x1A));
   sp38[2] = *((volatile u16 *) (((s8 *) arg0) + 0x1E));
-  func_8004AD9C(D_800958D0);
-  func_8004AD48(arg0);
-  func_8004ADC0(sp38, scratch.b);
-  func_8004AD9C(scratch.a);
+  setTransformOrigin(viewCamera);
+  loadTransformMatrix(arg0);
+  transformPointByMatrix(sp38, scratch.b);
+  setTransformOrigin(scratch.a);
   obj = D_800B2FF8;
   if (obj != NULL) do {
     tag = func_80047388(obj);

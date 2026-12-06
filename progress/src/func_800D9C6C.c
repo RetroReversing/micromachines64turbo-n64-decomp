@@ -1,6 +1,6 @@
-void func_8004AD48(void *);
-void func_8004AD9C(void *);
-void func_8004ADC0(void *, void *);
+void loadTransformMatrix(void *);
+void setTransformOrigin(void *);
+void transformPointByMatrix(void *, void *);
 void func_800D9C6C(void *arg0, void *arg1)
 {
   s16 sp10[3];
@@ -30,9 +30,9 @@ void func_800D9C6C(void *arg0, void *arg1)
               if (temp_a1 < (*((s16 *) (((s8 *) temp_s2) + 0x2A))))
               {
                 temp_s0 = (s8 *) temp_s2 + 0x58;
-                func_8004AD9C(temp_s0);
-                func_8004AD48(temp_s0);
-                func_8004ADC0(sp10, sp18);
+                setTransformOrigin(temp_s0);
+                loadTransformMatrix(temp_s0);
+                transformPointByMatrix(sp10, sp18);
                 *((u16 *) (((s8 *) (*((s32 **) (((s8 *) arg0) + 0x38)))) + 0)) = *(u16 *)(sp18 + 2);
                 *((u16 *) (((s8 *) (*((s32 **) (((s8 *) arg0) + 0x38)))) + 2)) = *(u16 *)(sp18 + 6);
                 *((u16 *) (((s8 *) (*((s32 **) (((s8 *) arg0) + 0x38)))) + 4)) = *(u16 *)(sp18 + 10);

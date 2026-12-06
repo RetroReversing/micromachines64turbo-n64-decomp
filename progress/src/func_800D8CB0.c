@@ -5,15 +5,15 @@ s32 func_80030A40();
 s32 func_800494A0();
 s16 func_80049530();
 s32 func_8004AAC0();
-s32 func_8004AD48();
-s32 func_8004AD9C();
-s32 func_8004ADC0();
+s32 loadTransformMatrix();
+s32 setTransformOrigin();
+s32 transformPointByMatrix();
 s32 func_800D950C();
 s32 func_800E775C();
 s32 func_800E78E8();
 extern char D_20640A0[];
 extern s16 D_800936DA;
-extern char D_800958D0[];
+extern char viewCamera[];
 extern char D_800BFE40[];
 extern u8 D_800FFCD0;
 extern s16 D_80100458;
@@ -100,9 +100,9 @@ void func_800D8CB0(void *arg0)
         sp18[0] = func_800494A0(D_8010FB98);
         sp18[1] = func_80049530(D_8010FB98);
         sp18[2] = 0;
-        func_8004AD48(arg0 + 0x54);
-        func_8004AD9C(D_800958D0);
-        func_8004ADC0(sp18, sp28);
+        loadTransformMatrix(arg0 + 0x54);
+        setTransformOrigin(viewCamera);
+        transformPointByMatrix(sp18, sp28);
         if (D_8010FB98 < (-0x7D00))
         {
           D_8010FB98 = -0x7D01;
@@ -128,9 +128,9 @@ void func_800D8CB0(void *arg0)
         sp18[0] = 0xE6;
         sp18[1] = 0xF;
         sp18[2] = -0x1CC;
-        func_8004AD48(arg0 + 0x54);
-        func_8004AD9C(D_800958D0);
-        func_8004ADC0(sp18, sp28);
+        loadTransformMatrix(arg0 + 0x54);
+        setTransformOrigin(viewCamera);
+        transformPointByMatrix(sp18, sp28);
         sp28[0] += *((s16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x4C)))) + 8));
         sp28[1] += *((s16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x4C)))) + 0xA));
         sp28[2] += *((s16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x4C)))) + 0xC));
@@ -152,9 +152,9 @@ void func_800D8CB0(void *arg0)
         sp18[0] = 0xE6;
         sp18[1] = 0xF;
         sp18[2] = -0x1CC;
-        func_8004AD48(arg0 + 0x54);
-        func_8004AD9C(D_800958D0);
-        func_8004ADC0(sp18, sp28);
+        loadTransformMatrix(arg0 + 0x54);
+        setTransformOrigin(viewCamera);
+        transformPointByMatrix(sp18, sp28);
         sp28[0] += *((s16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x50)))) + 8));
         sp28[1] += *((s16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x50)))) + 0xA));
         sp28[2] += *((s16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x50)))) + 0xC));
