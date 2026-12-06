@@ -9,7 +9,7 @@ extern f64 D_80025C98;
 extern f64 D_80025CA0;
 extern char asinTable[];
 
-/* Returns the inverse sine of sinValue in degrees, clamped to +-90, using asinTable with 1024 steps per unit; returns 0 outside [-1, 1]. */ f32 arcSinDegrees(f32 sinValue) {
+/* Returns the inverse sine of sinValue in degrees using asinTable (1024 steps per unit); returns 0 outside [-1, 1]. */ /* Returns the inverse sine of sinValue in degrees, clamped to +-90, using asinTable with 1024 steps per unit; returns 0 outside [-1, 1]. */ f32 arcSinDegrees(f32 sinValue) {
     f32 absValue;
     s32 tableEntry;
     f64 sinValueF64;
