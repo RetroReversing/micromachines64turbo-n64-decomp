@@ -4275,60 +4275,44 @@ s32 _timeToSamples(ALSynth *synth, s32 micros);
 
 
 
-/* Initializes the synth: sets up the output and DMA fields, creates the save, aux and main buses, the physical voice pool (each with its decoder, resampler and envelope mixer), and the free list of parameter nodes. */ void alSynNew(ALSynth *drvr, ALSynConfig *c)
+/* Initializes the synth: sets up the output and DMA fields, creates the save, aux and main buses, the physical voice pool (each with its decoder, resampler and envelope mixer), and the free list of parameter nodes. */ void alSynNew(ALSynth *drvr, ALSynConfig *config)
 {
     s32         i;
-    ALVoice     *vv;
-    PVoice      *pv;
-    ALVoice     *vvoices;
-    PVoice      *pvoices;
-    ALHeap      *hp = c->heap;
+    ALVoice     *virtVoice;
+    PVoice      *physVoice;
+    ALVoice     *virtVoices;
+    PVoice      *physVoices;
+    ALHeap      *heap = config->heap;
     ALSave      *save;
     ALFilter    *sources;
     ALParam     *params;
-    ALParam     *paramPtr;
+    ALParam     *paramNode;
 
     drvr->head            = 0 ;
-    drvr->numPVoices      = c->maxPVoices;
+    drvr->numPVoices      = config->maxPVoices;
     drvr->curSamples      = 0;
     drvr->paramSamples    = 0;
-    drvr->outputRate      = c->outputRate;
+    drvr->outputRate      = config->outputRate;
     drvr->maxOutSamples   = 160 ;
-    drvr->dma             = (ALDMANew) c->dmaproc;
+    drvr->dma             = (ALDMANew) config->dmaproc;
 
-    save = alHeapDBAlloc(0, 0,( hp ),(  1 ),(  sizeof(ALSave) )) ;
+    save = alHeapDBAlloc(0, 0,( heap ),(  1 ),(  sizeof(ALSave) )) ;
     alSaveNew(save);
     drvr->outputFilter = (ALFilter *)save;
 
-     
-
-
-
-    drvr->auxBus = alHeapDBAlloc(0, 0,( hp ),(  1 ),(  sizeof(ALAuxBus) )) ;
+    drvr->auxBus = alHeapDBAlloc(0, 0,( heap ),(  1 ),(  sizeof(ALAuxBus) )) ;
     drvr->maxAuxBusses = 1;
-    sources = alHeapDBAlloc(0, 0,( hp ),(  c->maxPVoices ),(  sizeof(ALFilter *) )) ;
-    alAuxBusNew(drvr->auxBus, sources, c->maxPVoices);
+    sources = alHeapDBAlloc(0, 0,( heap ),(  config->maxPVoices ),(  sizeof(ALFilter *) )) ;
+    alAuxBusNew(drvr->auxBus, sources, config->maxPVoices);
 
-     
+    drvr->mainBus = alHeapDBAlloc(0, 0,( heap ),(  1 ),(  sizeof(ALMainBus) )) ;
+    sources = alHeapDBAlloc(0, 0,( heap ),(  config->maxPVoices ),(  sizeof(ALFilter *) )) ;
+    alMainBusNew(drvr->mainBus, sources, config->maxPVoices);
 
-
-    drvr->mainBus = alHeapDBAlloc(0, 0,( hp ),(  1 ),(  sizeof(ALMainBus) )) ;
-    sources = alHeapDBAlloc(0, 0,( hp ),(  c->maxPVoices ),(  sizeof(ALFilter *) )) ;
-    alMainBusNew(drvr->mainBus, sources, c->maxPVoices);
-
-    if (c->fxType != 0 ){
-         
-
-
-        alSynAllocFX(drvr, 0, c, hp);
+    if (config->fxType != 0 ){
+        alSynAllocFX(drvr, 0, config, heap);
     } else
-         
-
-
     	func_8008E6F0(drvr->mainBus, AL_FILTER_ADD_SOURCE, &drvr->auxBus[0]);
-
-     
-
 
     drvr->pFreeList.next = 0;
     drvr->pFreeList.prev = 0;
@@ -4337,38 +4321,35 @@ s32 _timeToSamples(ALSynth *synth, s32 micros);
     drvr->pAllocList.next = 0;
     drvr->pAllocList.prev = 0;
 
-    pvoices = alHeapDBAlloc(0, 0,( hp ),(  c->maxPVoices ),(  sizeof(PVoice) )) ;
-    for (i = 0; i < c->maxPVoices; i++) {
-        pv = &pvoices[i];
-        alLink((ALLink *)pv, &drvr->pFreeList);
-        pv->vvoice = 0;
+    physVoices = alHeapDBAlloc(0, 0,( heap ),(  config->maxPVoices ),(  sizeof(PVoice) )) ;
+    for (i = 0; i < config->maxPVoices; i++) {
+        physVoice = &physVoices[i];
+        alLink((ALLink *)physVoice, &drvr->pFreeList);
+        physVoice->vvoice = 0;
 
-        alLoadNew(&pv->decoder, drvr->dma, hp);
-        alLoadParam(&pv->decoder, AL_FILTER_SET_SOURCE, 0);
+        alLoadNew(&physVoice->decoder, drvr->dma, heap);
+        alLoadParam(&physVoice->decoder, AL_FILTER_SET_SOURCE, 0);
 
-        alResampleNew(&pv->resampler, hp);
-        alResampleParam(&pv->resampler, AL_FILTER_SET_SOURCE, &pv->decoder);
+        alResampleNew(&physVoice->resampler, heap);
+        alResampleParam(&physVoice->resampler, AL_FILTER_SET_SOURCE, &physVoice->decoder);
 
-        alEnvmixerNew(&pv->envmixer, hp);
-        alEnvmixerParam(&pv->envmixer, AL_FILTER_SET_SOURCE, &pv->resampler);
+        alEnvmixerNew(&physVoice->envmixer, heap);
+        alEnvmixerParam(&physVoice->envmixer, AL_FILTER_SET_SOURCE, &physVoice->resampler);
 
-        func_8008D8AC(drvr->auxBus, AL_FILTER_ADD_SOURCE, &pv->envmixer);
+        func_8008D8AC(drvr->auxBus, AL_FILTER_ADD_SOURCE, &physVoice->envmixer);
 
-        pv->channelKnob   = (ALFilter *)&pv->envmixer;
+        physVoice->channelKnob   = (ALFilter *)&physVoice->envmixer;
     }
 
     alSaveParam(save, AL_FILTER_SET_SOURCE, drvr->mainBus);
 
-     
-
-
-    params = alHeapDBAlloc(0, 0,( hp ),(  c->maxUpdates ),(  sizeof(ALParam) )) ;
+    params = alHeapDBAlloc(0, 0,( heap ),(  config->maxUpdates ),(  sizeof(ALParam) )) ;
     drvr->paramList = 0;
-    for (i = 0; i < c->maxUpdates; i++) {
-        paramPtr= &params[i];
-        paramPtr->next = drvr->paramList;
-        drvr->paramList = paramPtr;
+    for (i = 0; i < config->maxUpdates; i++) {
+        paramNode = &params[i];
+        paramNode->next = drvr->paramList;
+        drvr->paramList = paramNode;
     }
 
-    drvr->heap = hp;
+    drvr->heap = heap;
 }
