@@ -27,7 +27,7 @@ s32 transformPointByMatrix(s16 *, s32 *);            /* extern */
 s32 func_8004B0A0(s32 *, s32, s32 *);   /* extern */
 s32 initMapProjection(s16, s16, s32, s32);      /* extern */
 s32 func_8004C0B8(void *, void *, void *, void *, s32 *); /* extern */
-s32 func_800E2C38(void *, s32 *, s32);      /* extern */
+s32 pushSortQueueEntry(void *, s32 *, s32);      /* extern */
 extern s32 raceHudPage;
 extern s32 viewCamera;
 extern u8 D_800AD1D6;
@@ -108,7 +108,7 @@ extern s32 D_8013289C;
                         }
                         loadTransformMatrix(&vehicleScreenMatrix, clipPointIndex);
                         setTransformOrigin(&vehicleScreenMatrix);
-                        do { do { func_800E2C38(vehicle, &clipPoints, clipPointCount); } while (0); } while (0);
+                        do { do { pushSortQueueEntry(vehicle, &clipPoints, clipPointCount); } while (0); } while (0);
                     }
                     if ((D_800B37D0 != 0) && (D_800AD1D6 != 0))
                     {

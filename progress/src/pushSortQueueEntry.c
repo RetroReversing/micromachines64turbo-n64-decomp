@@ -26,7 +26,7 @@ extern char sortQueueDepths[];
 extern char sortQueueKinds[];
 typedef struct { s32 w[4]; } Vec4;
 
-void func_800E2C38(s32 arg0, s32 arg1, s32 arg2) {
+void pushSortQueueEntry(s32 arg0, s32 arg1, s32 arg2) {
     volatile u64 scratch;
     s32 temp_a1;
     s32 temp_s0;
