@@ -1,33 +1,3 @@
-/* identical to func_8001B840 in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80091470 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPitch in RAMPAGE2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80094A60 in RAT ATTACK (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPitch in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800A0790 in RAZOR FREESTYLE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800C3FA0 in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800A1A50 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osViSetEvent in RIDGE RACER 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8027F688 in SCARS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007A740 in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8008FC90 in Starshot (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPitch in Supercross (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPitch in RAINBOW SIX (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPitch in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPitch in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800211A0 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8006A370 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPitch in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPitch in VIGILANTE 8 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPitch in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPitch in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8002EBC0 in WCW MAYHEM (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPitch in I.S.S.2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800812F0 in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800B8F68 in Iggy's Reckin' Balls (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPitch in I.S.S.98 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPitch in BASS HUNTER 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to alSynSetPitch in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
-/* adapted from similar verified C in alSynSetPitch in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 typedef s32 AddrWord;
 f32 __cosf(f32);
 typedef s32 VRALValue;
@@ -61,7 +31,7 @@ void *__allocParam();
  * synth clock (+0x1C) plus the effect's time offset (+0xD8), and sent to the effect's handler as type 3. */
 void alSynSetPitch(void *synth, void *voice, f32 pitch)
 {
-  void *handler_obj;
+  void *handlerObj;
   VRALParam *evt;
   s32 time;
   if ((*((void **) (((char *) voice) + 8))) != NULL)
@@ -74,8 +44,8 @@ void alSynSetPitch(void *synth, void *voice, f32 pitch)
       *((f32 *) (((char *) evt) + 0xC)) = pitch;
       evt->next = NULL;
       evt->time = time;
-      handler_obj = *((void **) (((char *) (*((void **) (((char *) voice) + 8)))) + 0xC));
-      (*((s32 (**)(void *, s32, void *)) (((char *) handler_obj) + 8)))(handler_obj, 3, evt);
+      handlerObj = *((void **) (((char *) (*((void **) (((char *) voice) + 8)))) + 0xC));
+      (*((s32 (**)(void *, s32, void *)) (((char *) handlerObj) + 8)))(handlerObj, 3, evt);
     }
   }
 }
