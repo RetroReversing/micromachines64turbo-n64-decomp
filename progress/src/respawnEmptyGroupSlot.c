@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 spawnGroupAndQueueEvent(s32);                             /* extern */
-s32 countOwnedSlots(s32);                             /* extern */
+s32 countGroupSlots(s32);                             /* extern */
 M2C_UNK setSlotLevelByObjectId(s32, s32);                    /* extern */
 M2C_UNK setOwnedSlotOffset(s32, f32);                /* extern */
 M2C_UNK setPrimaryRecord(s32);                         /* extern */
@@ -27,7 +27,7 @@ extern s32 segmentLoadBase;
 /* When group respawn is enabled and the current group slot has no live objects, spawns a replacement slot for the group owner and sets its level and offset. */ void respawnEmptyGroupSlot(void) {
     s32 newSlotId;
 
-    if ((groupRespawnEnabled != 0) && (currentGroupSlot != 0) && (countOwnedSlots(currentGroupSlot) == 0)) {
+    if ((groupRespawnEnabled != 0) && (currentGroupSlot != 0) && (countGroupSlots(currentGroupSlot) == 0)) {
         setPrimaryRecord(segmentLoadBase);
         newSlotId = spawnGroupAndQueueEvent(groupOwnerId);
         currentGroupSlot = newSlotId;

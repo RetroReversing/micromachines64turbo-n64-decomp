@@ -1,5 +1,5 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 setOwnedSlotState();
+s32 setGroupSlotState();
 extern char slotFadeEnabled[];
 extern char slotFadeObjectIds[];
 
@@ -10,7 +10,7 @@ extern char slotFadeObjectIds[];
     if (*(slotFadeEnabled + slot) != 0) {
         objectId = *(s32 *)(slotFadeObjectIds + (slot * 4));
         if (objectId != 0) {
-            setOwnedSlotState(objectId, 0);
+            setGroupSlotState(objectId, 0);
         }
         slotIndex = (slot << 0x10) >> 0x10;
         *(slotFadeEnabled + slotIndex) = 0;

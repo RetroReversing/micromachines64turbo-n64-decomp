@@ -3,8 +3,8 @@ s32 dmaRomToRam();
 s32 releaseCurrentGroupSlot();
 s32 getSegmentSize();
 s32 spawnGroupAndQueueEvent();
-s32 setOwnedSlotState();
-s32 countOwnedSlots();
+s32 setGroupSlotState();
+s32 countGroupSlots();
 s32 setSlotLevelByObjectId();
 s32 setOwnedSlotOffset(s32, f32);
 s32 setPrimaryRecord();
@@ -30,10 +30,10 @@ extern s32 segmentLoadBase;
         dmaRomToRam(segmentId, groupOwnerId, getSegmentSize(segmentId));
         setPrimaryRecord(segmentLoadBase);
         if (currentGroupSlot != 0) {
-            setOwnedSlotState(currentGroupSlot, 0);
+            setGroupSlotState(currentGroupSlot, 0);
             do {
 
-            } while (countOwnedSlots(currentGroupSlot) != 0);
+            } while (countGroupSlots(currentGroupSlot) != 0);
         }
         newGroupSlot = spawnGroupAndQueueEvent(groupOwnerId);
         currentGroupSlot = newGroupSlot;

@@ -8,7 +8,7 @@ typedef struct {
 } Rec;
 
 // Counts the object slots that belong to the given group; returns 0 for group 0.
-s32 countOwnedSlots(s32 groupId)
+s32 countGroupSlots(s32 groupId)
 {
     Rec *slot;
     s32 index;

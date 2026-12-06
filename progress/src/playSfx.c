@@ -2,7 +2,7 @@
 s32 tryAllocVoiceSlot();
 s8 mapSfxIdToSlot();
 s32 countSlotsByFilter();
-s32 setOwnedSlotState();
+s32 setGroupSlotState();
 s32 setSlotLevelByObjectId();
 s32 setOwnedSlotOffset(s32, f32);
 extern f32 D_80025E9C;
@@ -25,7 +25,7 @@ extern char overlayDataRam[];
         do { slotByteOffset = slotIndex * 4; } while (0);
         prevSlot = *(s32 *)(D_800AD408 + slotByteOffset);
         if (prevSlot != 0) {
-            setOwnedSlotState(prevSlot, 0);
+            setGroupSlotState(prevSlot, 0);
         }
         entryOffset6 = slotIndex * 6;
         slotOffset4 = slotIndex * 4;

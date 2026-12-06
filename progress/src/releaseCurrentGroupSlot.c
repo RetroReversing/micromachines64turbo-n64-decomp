@@ -12,16 +12,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK setOwnedSlotState(s32, M2C_UNK);                /* extern */
-s32 countOwnedSlots(s32);                             /* extern */
+M2C_UNK setGroupSlotState(s32, M2C_UNK);                /* extern */
+s32 countGroupSlots(s32);                             /* extern */
 extern s32 currentGroupSlot;
 
-void releaseCurrentGroupSlot(void) {
+/* Releases the current group's pool slots: clears their state, waits until none remain, then clears currentGroupSlot */ void releaseCurrentGroupSlot(void) {
     if (currentGroupSlot != 0) {
-        setOwnedSlotState(currentGroupSlot, 0);
+        setGroupSlotState(currentGroupSlot, 0);
         do {
 
-        } while (countOwnedSlots(currentGroupSlot) != 0);
+        } while (countGroupSlots(currentGroupSlot) != 0);
     }
     currentGroupSlot = 0;
 }

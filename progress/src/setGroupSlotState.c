@@ -13,7 +13,7 @@ typedef struct {
 } FixedSlot;
 
 /* Sets the state of every idle pool slot owned by ownerId to newState. A slot whose flags bit 0 is set is reset to state 0 and its flag cleared instead. Returns the number of slots changed. */
-s32 setOwnedSlotState(s32 ownerId, s32 newState) {
+s32 setGroupSlotState(s32 ownerId, s32 newState) {
     s32 i;
     s32 stateOrDefault;
     s32 count;

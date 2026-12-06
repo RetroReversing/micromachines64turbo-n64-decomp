@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 tryAllocVoiceSlot(M2C_UNK *, s8);                   /* extern */
 s32 countSlotsByFilter(M2C_UNK);                         /* extern */
-M2C_UNK setOwnedSlotState(s32, M2C_UNK);                /* extern */
+M2C_UNK setGroupSlotState(s32, M2C_UNK);                /* extern */
 M2C_UNK setSlotLevelByObjectId(s32, M2C_UNK);                /* extern */
 M2C_UNK setOwnedSlotOffset(s32, f32);                /* extern */
 extern s32 trackedSlotObject;
@@ -24,7 +24,7 @@ extern M2C_UNK slotObjectTemplate;
 
     if ((countSlotsByFilter(3) < 0x18) && (objectType != -1)) {
         if (trackedSlotObject != 0) {
-            setOwnedSlotState(trackedSlotObject, 0);
+            setGroupSlotState(trackedSlotObject, 0);
         }
         trackedSlotObject = tryAllocVoiceSlot(&slotObjectTemplate, objectType);
         setOwnedSlotOffset(trackedSlotObject, 5.0f);

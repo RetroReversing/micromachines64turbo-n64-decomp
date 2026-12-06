@@ -19,7 +19,7 @@ s32 func_80030AC0();
 s32 func_80030D1C();
 s16 lookupSoundTableValue();
 s32 countSlotsByFilter();
-s32 setOwnedSlotState();
+s32 setGroupSlotState();
 s32 setSlotLevelByObjectId();
 extern f32 D_80025E08;
 extern char D_800933C8[];
@@ -154,7 +154,7 @@ have_pos:
             }
             temp_a0 = *(s32 *)(slotFadeObjectIds + ((s16) D_800936D8 * 4));
             if (temp_a0 != 0) {
-                setOwnedSlotState(temp_a0, 0);
+                setGroupSlotState(temp_a0, 0);
             }
             temp_v0 = tryAllocVoiceSlot(*(s32 *)(D_800933C8 + (((s32)(arg0 << 0x10)) >> 0xE)), var_s1);
             *(s32 *)(slotFadeObjectIds + ((s16) D_800936D8 * 4)) = temp_v0;
