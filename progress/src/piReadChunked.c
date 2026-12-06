@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 func_80027F00();                                /* extern */
 M2C_UNK func_80027F38(s32);                         /* extern */
 M2C_UNK func_80028064(M2C_UNK, s32, s32);           /* extern */
-s32 func_8002897C(M2C_UNK, s32, u32, M2C_UNK);      /* extern */
+s32 issueDiskCommand(M2C_UNK, s32, u32, M2C_UNK);      /* extern */
 
 s32 func_80028C44(s32 arg0, s32 arg1, u32 arg2) {
     s32 temp_s5;
@@ -36,7 +36,7 @@ for (;;)
         if (var_s1 > 0x8000U) {
             var_a2 = 0x8000;
         }
-        temp_v0 = func_8002897C(0x505, arg0, var_a2, 0);
+        temp_v0 = issueDiskCommand(0x505, arg0, var_a2, 0);
         if (temp_v0 != 0) {
             func_80028064(0xB1FF0000, var_s3, temp_v0);
             loop_goto_1:

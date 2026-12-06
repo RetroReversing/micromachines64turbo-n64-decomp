@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 
 s32 osDisableInt();                                /* extern */
 M2C_UNK osRestoreInt(s32);                         /* extern */
-s32 func_8002897C(M2C_UNK, s32, M2C_UNK, M2C_UNK);  /* extern */
+s32 issueDiskCommand(M2C_UNK, s32, M2C_UNK, M2C_UNK);  /* extern */
 
 s32 diskRunCommandS16(s32 arg0) {
     s32 temp_s1;
     s32 var_s0;
 
     temp_s1 = osDisableInt();
-    var_s0 = func_8002897C(0x404, arg0, 0, 0);
+    var_s0 = issueDiskCommand(0x404, arg0, 0, 0);
     if (var_s0 & 0x8000) {
         var_s0 |= 0xFFFF0000;
     }

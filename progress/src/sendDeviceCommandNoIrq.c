@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 
 s32 func_80027F00();                                /* extern */
 M2C_UNK func_80027F38(s32);                         /* extern */
-s32 func_8002897C(M2C_UNK, s32, M2C_UNK, M2C_UNK);  /* extern */
+s32 issueDiskCommand(M2C_UNK, s32, M2C_UNK, M2C_UNK);  /* extern */
 
 s32 func_80028DD0(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
     s32 temp_s0;
     s32 temp_s0_2;
 
     temp_s0_2 = func_80027F00();
-    temp_s0 = func_8002897C(0x707, arg0, arg1, arg2);
+    temp_s0 = issueDiskCommand(0x707, arg0, arg1, arg2);
     func_80027F38(temp_s0_2);
     return temp_s0;
 }

@@ -4462,7 +4462,7 @@
   "score_after": 580
  },
  {
-  "function": "func_8002897C",
+  "function": "issueDiskCommand",
   "text": "Small-model attempt at func_8002897C: 3 tries.\n  best 150 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations -g\n  best 310 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 805 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\nDraft under own profile -O2 -fno-expensive-optimizations went 300 to 150 with __builtin_mips_debug_break() in place of M2C_BREAK(1). Only remaining row: target has break 1, the builtin emits break 9 (__builtin_mips_break(1) is not a builtin here). Not matched; no C form found for break 1.",
   "by": "manual-8ff740b4a8174a44",
   "created_at": 1795810012.1938748,
@@ -5875,6 +5875,15 @@
   "score_before": 225,
   "score_after": 225,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:cff2a31b0e1c971b96c025d2451d7713d3f75603eeafeb79f9342fec01b0cae7"
+ },
+ {
+  "function": "initAiRacers",
+  "text": "Saved best rev 8e9287bffbc65e1b9b5a scores 530 (54 target insns). Remaining diffs are register allocation plus a missing hoisted `addiu s1,zero,8`: target keeps the loop counter in $s0 and a separate index in $a0, with `addiu s0,s0,1` in the jal delay slot and `andi v0,s0,0xff` for the loop test; saved best keeps the counter in $s1 and emits an extra `addiu s1,s1,1` plus `move s0,s1`. Tried: adding a `limit=8` local (751, adds a third callee-saved register and a stack slot), a clean do-while rewrite (1266), and 6 local-repair variants (best remained 530; u8 pointer read 730, address hoist 1360, restructured else 1000). The `trunc.w.s` extra appears only in the worse variants with `D_80257AF8 = *(f32*)&D_8022E45C`; keep the saved best's exact expression.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795903186.983077,
+  "score_before": 530,
+  "score_after": 530,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:0d5d1b915cb691c032e47103d42ce9d65f4f2e0590317e0f959f70c6cf8a28bf"
  },
  {
   "function": "worldToScreenPoint",
@@ -9206,7 +9215,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aadeb63c7806b29d886b5b54072073dd1fb49c710aadc104507e995fda015e14"
  },
  {
-  "function": "func_8002897C",
+  "function": "issueDiskCommand",
   "text": "Best 150 (revision f707f092411d8ba84190, __builtin_mips_debug_break()). Only remaining diff is the trap: target `break 1` with no delay slot; ours `break 9` (debug_break). Tried __builtin_mips_break(1) and __builtin_trap(): both link-fail as unknown symbols and emit jal+nop (score 300). try_compiler sn-n64-281 with debug_break: 320, also a jal, no bare break. Next step: check whether any other compiler in the list (sn-n64-272-0004, ido-5.3) emits a bare `break 1` for a debug-break builtin; otherwise this is blocked on a compiler that emits break without a call.",
   "by": "claude-haiku-6",
   "created_at": 1795917254.054711,
@@ -9836,6 +9845,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1472b74976dad9ad65034a6d1656c00dfd03c31bec7b5f10427b419974475d90"
  },
  {
+  "function": "initAiRacers",
+  "text": "Best 630 is inherited rev 8e9287bffbc65e1b9b5a. Clean for-loop rev d9995cf9b11191c1dea1 scores 741: only D_80257AF0 base hoisted to s2; volatile store rev ac2a3c47752e3f742a1f scores 681 and fixes store/call order. Explicit bound/goto rewrites were worse (656/804). -fno-move-loop-invariants and -fno-loop-optimize are unsupported; -O2 scored 2256.\nClean loops, volatile store, bound locals, goto forms, loop flags.\nBest 630; clean form isolated only base-address hoisting to s2.",
+  "by": "opencode-hungerg-free-3",
+  "created_at": 1795918216.123796,
+  "score_before": 951,
+  "score_after": 630,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d5d1b915cb691c032e47103d42ce9d65f4f2e0590317e0f959f70c6cf8a28bf"
+ },
+ {
   "function": "findPakEntry",
   "text": "Matched revision 21ef5b3a12716d145622. Key source shaping: mutate arg4 rather than computing a separate result; write alignment as `arg4 += 0x7F; arg4 &= -0x80;`; for the byte path use `arg4 = byte; temp = arg4 << 8; arg4 = temp - 0x200;`. This produced the target branch-likely delay slot and lbu $s0 / sll $v0,$s0 / addiu $s0,$v0 register sequence. Reversing the if or combining the alignment expression was substantially worse.",
   "by": "opencode-hungerg-free-2",
@@ -9998,7 +10016,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ec683d57f3ddc79bd5c7dc8341ea3fd6146c533be724225cc162e64b3fd7d322"
  },
  {
-  "function": "func_8002897C",
+  "function": "issueDiskCommand",
   "text": "Baseline 1f30bc3125b705ad3b22 matches every instruction/register/order except target `break 1` versus candidate `break 9`. Current compile of __builtin_mips_break(1) scored 300 (unresolved jal + delay-slot arg, branch moved). Diagnostic tests also showed __builtin_break(1) and __builtin_trap() are external calls under KMC; __builtin_mips_debug_break(1) does not compile. SN64 compiler variants do not recognize __builtin_mips_break either. Pure-C substitute remains unknown.\n\nStalled near-match: saved candidate 1f30bc3125b705ad3b22 has only one differing operand, target `break 1` versus `__builtin_mips_debug_break()`'s fixed `break 9` (score 150). A fresh __builtin_mips_break(1) compile scored 300 because KMC emits an unresolved call plus argument setup and shifts the backedge. Diagnostic __builtin_break(1), __builtin_trap(), __builtin_trap(1), and no-argument __builtin_mips_break() also compile as external calls; __builtin_mips_debug_break(1) is rejected. SN64 0001/as0004/0004/0006 compiler experiments likewise left __builtin_mips_break unresolved (score 300). All other instructions, registers, stack slots, and order match in the saved baseline.",
   "by": "opencode-hungerg-free-4",
   "created_at": 1795918439.9104881,
@@ -10627,6 +10645,15 @@
   "score_after": 710
  },
  {
+  "function": "initAiRacers",
+  "text": "Still not matched. Best under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g is 425 (the goto/var_s0 source with `extern f32 D_8022E45C;` and `D_80257AF8 = D_8022E45C;`). Tried since then and worse: hoisted `bound = 8` local with `(var_s0 & 0xFF) != bound` loop test (762), which made the compiler keep the bound in $s2 and shifted the frame. Remaining diff is the loop-counter register: target keeps the counter in $s0 with `addiu $s0,$s0,1` in the jal delay slot and `andi $v0,$s0,0xff` for the test; ours uses $s1 as the counter and copies to $s0 after the call. Next step: try a u8 index declared outside the do-loop with the increment placed before the call, keeping the 425 source otherwise; avoid u8 var_s0 (833) and separate idx (1306).",
+  "by": "claude-haiku-4",
+  "created_at": 1795919247.8834329,
+  "score_before": 630,
+  "score_after": 630,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d5d1b915cb691c032e47103d42ce9d65f4f2e0590317e0f959f70c6cf8a28bf"
+ },
+ {
   "function": "func_800473BC",
   "text": "Best saved revision a04f90ca9eaeb7ff55a6 scores 380. Its first test and range check match, but early return plus nested do/while scaffolding emits two extra move/j pairs before the second mode load; registers for the second load/result also differ. A plain uninitialized-ret + goto shape (revision a49c5b60eb0bb831d4f3) removed the extra jumps but scored 620 because GCC reused the first mode load and inverted the range branch. A ret=1 if/else rewrite was worse (1790).\nEarly return vs ret=0/goto; nested do/while vs plain mode/ret branches; ret initialized to 1 before the first test.\nBest remains 380. Plain goto shape scored 620 and eliminated extra jumps but reused the first global load; initialized if/else scored 1790.",
   "by": "opencode-hungerg-free-2",
@@ -10699,7 +10726,7 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:80a70dd7856e5119eb7d962394e40b59809fdbd9afad67da6ff7422e22b16418"
  },
  {
-  "function": "func_8002897C",
+  "function": "issueDiskCommand",
   "text": "[Released without compiling it once; notes not checked by a compile.] Re-read the handoff; no new compile. Blocker unchanged: the target's single `break 1` (no delay slot) is the only difference (score 150). __builtin_mips_debug_break() emits `break 9`; __builtin_mips_break(1), __builtin_break(1), __builtin_trap() become external calls (300). context.h has no break/intrinsic helper. Next step: a project SDK macro or inline-asm-free compiler capability that emits `break 1`; if none exists, this function is blocked on the compiler, not on the C.",
   "by": "claude-haiku-3",
   "created_at": 1795919387.199553,
@@ -11354,6 +11381,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ee4fad36a591b1e9fc7030fea05556b845cece414a8d9e82a29dc317a3d995bc"
  },
  {
+  "function": "initAiRacers",
+  "text": "This session's compiles, all under the function's own profile: (a) clean do-while with `u8 i`, `idx = i`, store `D_80257AF0[idx*0x3C]=0`, `func(idx)`, tail `D_80257AF0 = 1` \u2192 681 (87.3%). Remaining diff: target keeps the base as `lui $at, %hi(D_80257AF0)` + `addu $at,$at,$v0` + `sb $zero, %lo(...)($at)`, but the candidate hoists the base into $s2 and so saves an extra register (sw $s2 / frame 0x20 vs target's ra/s0/s1). (b) same with `(&D_80257AF0)[idx*0x3C]` and scalar extern \u2192 also 681, no change. (c) increment-before-call with `func(i-1)` \u2192 worse, 1373 (frame 0x28, base in s3). Saved best 630 remains (rev 8e9287bf). Next step: keep the scalar `extern s8 D_80257AF0` and the `i` loop from (a) but make the final store a different expression (e.g. `*((u8 *) &D_80257AF0) = 1;`) so the base is not hoisted; the target needs exactly one saved register (s0) for the loop counter and s1 for the constant 8.",
+  "by": "claude-haiku-5",
+  "created_at": 1795920270.568466,
+  "score_before": 630,
+  "score_after": 630,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d5d1b915cb691c032e47103d42ce9d65f4f2e0590317e0f959f70c6cf8a28bf"
+ },
+ {
   "function": "updateSlotFadeLevels",
   "text": "No match under the function's own profile (best 1117, rev c7ee4d995f6cc03a96f7; recompiled here at 1117 with the f64 `temp_fs1` declared inside the do-body). Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (try_compiler, this session): f64 temp in the do-body = 547 (frame 0x30 target vs 0x28 ours; sdc1/ldc1 of $f22 spill missing); f64 temp before the loop = 585 (ldc1 lands before the lui/addiu pointer setup, not after div.s as in target); inline D_80025E10 in the division = 972. Target keeps D_80025E10 in $f22 across the func_80087C70 call, so the f64 must be a function-scope local live over the call with the load after the pointer setups. Next step: from the 547 source, hoist `s16 *p = D_800AD270; s32 *q = D_800AD300;` before the f64 declaration to move the ldc1; and if an exact kmc result appears, suggest() it for this function only.",
   "by": "claude-haiku-2",
@@ -11398,7 +11434,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:34ac3b7ff26d3099557e9b7692768fbf01ad12676ab3b380d16548b92e163b0a"
  },
  {
-  "function": "func_8002897C",
+  "function": "issueDiskCommand",
   "text": "Cannot get closer with C: the only difference left is the `break 1` operand (target) vs `break 9` (ours), and every project-visible break form either emits break 9 or becomes an external call under gcc-2.7.2-kmc. Verified again this session (score 150, 1 compile). Next step for an SDK owner: find or authorize a macro that emits `break 1` without inline asm; until then this stays at 150.",
   "by": "claude-haiku-2",
   "created_at": 1795920339.420453,
@@ -12007,6 +12043,15 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:79075e07034e9e1783397f923467dc7c1bd9869bc4c017153f055fe81f3117ca"
+ },
+ {
+  "function": "initAiRacers",
+  "text": "Not matched. Three clean do-while variants (u8 i; s32 idx; extern s8 D_80257AF0[] indexed) all score 741, worse than saved 630. Diff: the candidate hoists &D_80257AF0 into $s2 and saves ra with a 0x20 frame, while the target computes the base inline per iteration (lui $at,%hi + addu $at,$at,$v0 + sb $zero,%lo) and saves only s0/s1 plus ra. Next step: keep the loop address inline so no base register is live across the jal; start from the saved 630 candidate and do not add a separate base-pointer local. Further edits of the same shape gave identical output, so the change of hypothesis is needed.",
+  "by": "claude-haiku-1",
+  "created_at": 1795921264.4188979,
+  "score_before": 630,
+  "score_after": 630,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d5d1b915cb691c032e47103d42ce9d65f4f2e0590317e0f959f70c6cf8a28bf"
  },
  {
   "function": "func_80075320",
@@ -13145,7 +13190,7 @@
   "score_after": 2818
  },
  {
-  "function": "func_8002897C",
+  "function": "issueDiskCommand",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked at 150: only diff is target `break 1` vs `__builtin_mips_debug_break()`'s fixed `break 9`. Multiple agents verified __builtin_mips_break(1)/__builtin_break(1)/__builtin_trap() become external calls (300); SN64 variants and IDO don't help. Knowledge proposal #4294967476 covers this. Needs an authorized SDK macro/intrinsic for break 1.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795923265.945386,
@@ -13242,7 +13287,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6661fcdbd67d5c669619a2dab79713d22c05eb9570c21504cf7b6e33a70ccd0a"
  },
  {
-  "function": "func_8002897C",
+  "function": "issueDiskCommand",
   "text": "Stuck at score 150: only differing instruction is target `break 1` versus `__builtin_mips_debug_break()`'s `break 9`. Verified this session: __builtin_trap, __builtin_mips_break(1), __builtin_unreachable become unresolved external calls (300); __builtin_mips_debug_break(1) is a compile error. Proposed set_aside with evidence; no pure C emits break 1 under gcc-2.7.2-kmc.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795924540.339865,
@@ -13339,6 +13384,15 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5abe03ea3856456ceedc06c5682a150590c78b6562f6a328cf3e09c49d00491f"
+ },
+ {
+  "function": "initAiRacers",
+  "text": "Matched byte-exact. Key: D_8022E45C and D_80257AF8 must be f32 (avoids trunc.w.s); loop is a named-label goto loop (a real for/do-while hoists &D_80257AF0 into an extra s2 and fails); compute var_a0 at the top of the loop from var_s0; keep the bound in a named local `s32 var_s1 = 8;` so it lands in s1 across the jal.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795925163.825161,
+  "score_before": 630,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d5d1b915cb691c032e47103d42ce9d65f4f2e0590317e0f959f70c6cf8a28bf"
  },
  {
   "function": "worldToScreenPoint",
@@ -25319,7 +25373,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3ca052833bbd9f7188b0730ee88b04c98f410b4e632c529c4cebaaa979b4c4ce"
  },
  {
-  "function": "func_8002897C",
+  "function": "issueDiskCommand",
   "text": "Blocked on a single instruction, not on the C. Saved candidate 1f30bc3125b705ad3b22 (score 150) matches all 53 target instructions except target `break 1` vs `__builtin_mips_debug_break()`'s hardcoded `break 9`. Verified again this session: __builtin_trap() compiles to an unresolved external call (score 300) under gcc-2.7.2-kmc and to jal+nop under sn-n64-272-0001 (955), gcc-2.8.1-pm-sn-as (975), sn-n64-281 (975), ido-7.1 (8440), sn-n64-272-0006 (955). Prior agents also verified __builtin_mips_break(1), __builtin_break(1), __builtin_unreachable, and __builtin_mips_debug_break(1) either become external calls (300) or fail to compile. context.h has no break macro. Only an SDK macro/intrinsic or inline asm (`break 1`) can emit it; pure C cannot. Knowledge proposal #4294967476 already covers this blocker.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795973062.0319538,
@@ -26103,7 +26157,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:59f4cafd787ee9912288828d3909321725697900d1aff225555a57f3b0064fba"
  },
  {
-  "function": "func_8002897C",
+  "function": "issueDiskCommand",
   "text": "Blocked on one instruction, not the C. Saved best (rv 1f30bc3125b705ad3b22) matches all 53 instructions except target `break 1` vs `__builtin_mips_debug_break()`'s `break 9`. Tried: debug_break(1) compile error; M2C_BREAK(1), __builtin_mips_break, __builtin_trap, __builtin_unreachable, __builtin_debug_break -> unknown symbols (300); inline asm rejected. Compilers: current 150, SN64 955, gcc-2.8.1 975, IDO no compile. Several agents confirm no pure-C path.\ndebug_break(1) compile error; M2C_BREAK(1), mips_break, trap, unreachable unknown symbols; 6 compilers\nNo construct emitted break 1; best stays 150 with one operand diff",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1795980521.626854,
@@ -27460,7 +27514,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7974c9563d06798f970f65b9bc5f191899fae867b72a8c45044b268d36472d87"
  },
  {
-  "function": "func_8002897C",
+  "function": "issueDiskCommand",
   "text": "Blocked on single `break 1` vs builtin's `break 9`; pure C cannot emit it. Best rev 1f30bc3125b705ad3b22 score 150 matches other 53 insns. Tried all builtins/compilers/flags over 7 agents.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1795989343.44366,
@@ -55932,59 +55986,5 @@
   "score_before": 335,
   "score_after": 335,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:6dc2018191b2fe7b26ec9a45162dcd47de7ffd716ff0f8bda8658826a6e3eca5"
- },
- {
-  "function": "initAiRacers",
-  "text": "Saved best rev 8e9287bffbc65e1b9b5a scores 530 (54 target insns). Remaining diffs are register allocation plus a missing hoisted `addiu s1,zero,8`: target keeps the loop counter in $s0 and a separate index in $a0, with `addiu s0,s0,1` in the jal delay slot and `andi v0,s0,0xff` for the loop test; saved best keeps the counter in $s1 and emits an extra `addiu s1,s1,1` plus `move s0,s1`. Tried: adding a `limit=8` local (751, adds a third callee-saved register and a stack slot), a clean do-while rewrite (1266), and 6 local-repair variants (best remained 530; u8 pointer read 730, address hoist 1360, restructured else 1000). The `trunc.w.s` extra appears only in the worse variants with `D_80257AF8 = *(f32*)&D_8022E45C`; keep the saved best's exact expression.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795903186.983077,
-  "score_before": 530,
-  "score_after": 530,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:0d5d1b915cb691c032e47103d42ce9d65f4f2e0590317e0f959f70c6cf8a28bf"
- },
- {
-  "function": "initAiRacers",
-  "text": "Best 630 is inherited rev 8e9287bffbc65e1b9b5a. Clean for-loop rev d9995cf9b11191c1dea1 scores 741: only D_80257AF0 base hoisted to s2; volatile store rev ac2a3c47752e3f742a1f scores 681 and fixes store/call order. Explicit bound/goto rewrites were worse (656/804). -fno-move-loop-invariants and -fno-loop-optimize are unsupported; -O2 scored 2256.\nClean loops, volatile store, bound locals, goto forms, loop flags.\nBest 630; clean form isolated only base-address hoisting to s2.",
-  "by": "opencode-hungerg-free-3",
-  "created_at": 1795918216.123796,
-  "score_before": 951,
-  "score_after": 630,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d5d1b915cb691c032e47103d42ce9d65f4f2e0590317e0f959f70c6cf8a28bf"
- },
- {
-  "function": "initAiRacers",
-  "text": "Still not matched. Best under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g is 425 (the goto/var_s0 source with `extern f32 D_8022E45C;` and `D_80257AF8 = D_8022E45C;`). Tried since then and worse: hoisted `bound = 8` local with `(var_s0 & 0xFF) != bound` loop test (762), which made the compiler keep the bound in $s2 and shifted the frame. Remaining diff is the loop-counter register: target keeps the counter in $s0 with `addiu $s0,$s0,1` in the jal delay slot and `andi $v0,$s0,0xff` for the test; ours uses $s1 as the counter and copies to $s0 after the call. Next step: try a u8 index declared outside the do-loop with the increment placed before the call, keeping the 425 source otherwise; avoid u8 var_s0 (833) and separate idx (1306).",
-  "by": "claude-haiku-4",
-  "created_at": 1795919247.8834329,
-  "score_before": 630,
-  "score_after": 630,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d5d1b915cb691c032e47103d42ce9d65f4f2e0590317e0f959f70c6cf8a28bf"
- },
- {
-  "function": "initAiRacers",
-  "text": "This session's compiles, all under the function's own profile: (a) clean do-while with `u8 i`, `idx = i`, store `D_80257AF0[idx*0x3C]=0`, `func(idx)`, tail `D_80257AF0 = 1` \u2192 681 (87.3%). Remaining diff: target keeps the base as `lui $at, %hi(D_80257AF0)` + `addu $at,$at,$v0` + `sb $zero, %lo(...)($at)`, but the candidate hoists the base into $s2 and so saves an extra register (sw $s2 / frame 0x20 vs target's ra/s0/s1). (b) same with `(&D_80257AF0)[idx*0x3C]` and scalar extern \u2192 also 681, no change. (c) increment-before-call with `func(i-1)` \u2192 worse, 1373 (frame 0x28, base in s3). Saved best 630 remains (rev 8e9287bf). Next step: keep the scalar `extern s8 D_80257AF0` and the `i` loop from (a) but make the final store a different expression (e.g. `*((u8 *) &D_80257AF0) = 1;`) so the base is not hoisted; the target needs exactly one saved register (s0) for the loop counter and s1 for the constant 8.",
-  "by": "claude-haiku-5",
-  "created_at": 1795920270.568466,
-  "score_before": 630,
-  "score_after": 630,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d5d1b915cb691c032e47103d42ce9d65f4f2e0590317e0f959f70c6cf8a28bf"
- },
- {
-  "function": "initAiRacers",
-  "text": "Not matched. Three clean do-while variants (u8 i; s32 idx; extern s8 D_80257AF0[] indexed) all score 741, worse than saved 630. Diff: the candidate hoists &D_80257AF0 into $s2 and saves ra with a 0x20 frame, while the target computes the base inline per iteration (lui $at,%hi + addu $at,$at,$v0 + sb $zero,%lo) and saves only s0/s1 plus ra. Next step: keep the loop address inline so no base register is live across the jal; start from the saved 630 candidate and do not add a separate base-pointer local. Further edits of the same shape gave identical output, so the change of hypothesis is needed.",
-  "by": "claude-haiku-1",
-  "created_at": 1795921264.4188979,
-  "score_before": 630,
-  "score_after": 630,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d5d1b915cb691c032e47103d42ce9d65f4f2e0590317e0f959f70c6cf8a28bf"
- },
- {
-  "function": "initAiRacers",
-  "text": "Matched byte-exact. Key: D_8022E45C and D_80257AF8 must be f32 (avoids trunc.w.s); loop is a named-label goto loop (a real for/do-while hoists &D_80257AF0 into an extra s2 and fails); compute var_a0 at the top of the loop from var_s0; keep the bound in a named local `s32 var_s1 = 8;` so it lands in s1 across the jal.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795925163.825161,
-  "score_before": 630,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d5d1b915cb691c032e47103d42ce9d65f4f2e0590317e0f959f70c6cf8a28bf"
  }
 ]
