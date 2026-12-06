@@ -11,47 +11,47 @@ extern u8 cachedRacerCount;
 s32 func_80235918_code_8022EED0();
 s32 func_802361A8_code_8022EED0();
 
-void initAiRacerPaths(s32 arg0, s32 arg1) {
-    s16 i;
-    s16 next;
-    s32 off;
+/* Initialises the AI path state for every racer, with an alternate timer and path table when altMode is set. */ void initAiRacerPaths(s32 racerSlot, s32 altMode) {
+    s16 racerIndex;
+    s16 nextIndex;
+    s32 recordOff;
 s32 __repair_phase_off;
-    u8 idx;
+    u8 racerIdx;
 
-    if (!(arg1 & 0xFF)) {
-        i = 0;
+    if (!(altMode & 0xFF)) {
+        racerIndex = 0;
         if (cachedRacerCount != 0) {
             do {
-                func_80235918_code_8022EED0(arg0 & 0xFF, i & 0xFF);
-                off = i * 60;
-                *(u8 *)(aiPathIndex + off) = 0;
-                *(s32 *)(aiFramePtr + off) = 0;
-                *(u16 *)(aiTimer + off) = i * 10;
-                *(u8 *)(aiMode + off) = 0;
-                *(s32 *)(D_80257B0C + off) = (arg0 & 0xFF) * 8 + (s32)D_802477F4;
-                *(s32 *)(aiPathPtr + off) = i * 40 + (s32)D_80257E10;
-                next = i + 1;
-                i = next;
-            } while (next != cachedRacerCount);
+                func_80235918_code_8022EED0(racerSlot & 0xFF, racerIndex & 0xFF);
+                recordOff = racerIndex * 60;
+                *(u8 *)(aiPathIndex + recordOff) = 0;
+                *(s32 *)(aiFramePtr + recordOff) = 0;
+                *(u16 *)(aiTimer + recordOff) = racerIndex * 10;
+                *(u8 *)(aiMode + recordOff) = 0;
+                *(s32 *)(D_80257B0C + recordOff) = (racerSlot & 0xFF) * 8 + (s32)D_802477F4;
+                *(s32 *)(aiPathPtr + recordOff) = racerIndex * 40 + (s32)D_80257E10;
+                nextIndex = racerIndex + 1;
+                racerIndex = nextIndex;
+            } while (nextIndex != cachedRacerCount);
         }
     } else {
-        i = 0;
+        racerIndex = 0;
         if (cachedRacerCount != 0) {
             do {
-                idx = i & 0xFF;
-                func_80235918_code_8022EED0(arg0 & 0xFF, idx);
-                func_802361A8_code_8022EED0(idx, arg0 & 0xFF);
-                __repair_phase_off = i * 60;
+                racerIdx = racerIndex & 0xFF;
+                func_80235918_code_8022EED0(racerSlot & 0xFF, racerIdx);
+                func_802361A8_code_8022EED0(racerIdx, racerSlot & 0xFF);
+                __repair_phase_off = racerIndex * 60;
                 *(u8 *)(aiPathIndex + __repair_phase_off) = 0;
                 *(s32 *)(aiFramePtr + __repair_phase_off) = 0;
-                *(u16 *)(aiTimer + __repair_phase_off) = (cachedRacerCount - i) * 10;
+                *(u16 *)(aiTimer + __repair_phase_off) = (cachedRacerCount - racerIndex) * 10;
                 *(u8 *)(aiMode + __repair_phase_off) = 1;
-                *(s32 *)(D_80257B0C + __repair_phase_off) = (arg0 & 0xFF) * 8 + (s32)D_802477F4;
-                *(s32 *)(aiPathPtr + __repair_phase_off) = i * 40 + (s32)D_80257CD0;
-                next = i + 1;
-                i = next;
-                idx = i & 0xFF;
-            } while (next != cachedRacerCount);
+                *(s32 *)(D_80257B0C + __repair_phase_off) = (racerSlot & 0xFF) * 8 + (s32)D_802477F4;
+                *(s32 *)(aiPathPtr + __repair_phase_off) = racerIndex * 40 + (s32)D_80257CD0;
+                nextIndex = racerIndex + 1;
+                racerIndex = nextIndex;
+                racerIdx = racerIndex & 0xFF;
+            } while (nextIndex != cachedRacerCount);
         }
     }
 }
