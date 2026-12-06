@@ -3,7 +3,7 @@ s32 vec3Length(s32, s32, s32);
 s32 applyRacerCollision(void *, void *, s32, s32);
 s32 atan2Angle(s32, s32);
 s32 respawnCarOnTrack(void *, s32);
-s32 func_80070AF8(void *);
+s32 armCarEventTimer(void *);
 int abs(int);
 
 /* Checks whether two racers are close enough to collide. If so, a racer in state 5 is respawned, otherwise the pair is pushed apart with an impulse and flagged for collision. */
@@ -51,10 +51,10 @@ block_22:
         (*(s8 *)((s8 *)racerA + 0xA2)) = 1;
         (*(s8 *)((s8 *)racerB + 0xA2)) = 1;
         if ((*(u16 *)((s8 *)racerA + 0x24A)) == 6) {
-            func_80070AF8(racerA);
+            armCarEventTimer(racerA);
         }
         if ((*(u16 *)((s8 *)racerB + 0x24A)) == 6) {
-            func_80070AF8(racerB);
+            armCarEventTimer(racerB);
         }
 epilogue:
         return dist;

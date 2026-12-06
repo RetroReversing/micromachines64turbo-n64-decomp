@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80070AF8(void *arg0) {
-    if (M2C_FIELD(arg0, s16 *, 0x25A) == 0) {
-        M2C_FIELD(arg0, s16 *, 0x25A) = 0xE;
+/* Starts the car's event timer at 14 frames, but only if it is not already running. */ void armCarEventTimer(void *car) {
+    if (M2C_FIELD(car, s16 *, 0x25A) == 0) {
+        M2C_FIELD(car, s16 *, 0x25A) = 0xE;
     }
 }
