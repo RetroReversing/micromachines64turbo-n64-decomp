@@ -117,7 +117,7 @@ void func_80241164_code_8022EED0(unsigned int arg0)
     return;
   }
   {
-    temp_v1 = (*((u8 *) (((s8 *) (&slotMenuIndex)) + 0))) * 0x134;
+    { s32 index = slotMenuIndex; temp_v1 = index * 0x134; }
     if (((*((&D_800BC807) + temp_v1)) == 4) || ((*((&D_800BC806) + temp_v1)) == 4))
     {
       func_800577C0(&D_800BBE30, 0x80, 0x80, 0x80, 0, 0x1000);

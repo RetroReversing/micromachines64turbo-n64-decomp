@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 func_80049884(s32 *, s16, void *);      /* extern */
 s32 func_80049A2C(void *);                      /* extern */
-s32 func_8004A74C(s32 *, void *);               /* extern */
+s32 isObjectOffScreen(s32 *, void *);               /* extern */
 s32 func_8004A964(s32 *, s32 *, void *); /* extern */
 s32 func_8004AA6C(void *);                      /* extern */
 s32 loadTransformMatrix();              /* extern */
@@ -73,7 +73,7 @@ extern s32 D_8013289C;
     setTransformOrigin(&viewCamera);
     loadTransformMatrix(vehicleTransform);
     transformPointByMatrix(screenPoints, &D_800B31D4);
-    if ((func_8004A74C(&vehicleScreenMatrix, vehicle) & 0xFF) != 0)
+    if ((isObjectOffScreen(&vehicleScreenMatrix, vehicle) & 0xFF) != 0)
     {
         return 0;
     }
