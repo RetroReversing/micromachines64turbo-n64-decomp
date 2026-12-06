@@ -15,6 +15,6 @@ typedef s32 M2C_UNK32;
 void *popFreeObjectNode();                              /* extern */
 extern M2C_UNK updateTableFillPhase;
 
-void func_800D38EC(void) {
+/* Takes a free object node and sets its update callback to updateTableFillPhase. */ void spawnTableFillTask(void) {
     M2C_FIELD(popFreeObjectNode(), M2C_UNK **, 4) = &updateTableFillPhase;
 }

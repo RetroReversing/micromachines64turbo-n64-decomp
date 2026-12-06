@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 getViewTransform();
-s32 func_800E2680();
+s32 allocSortQueueEntries();
 s32 getSortEntryIndex();
 f32 adjustSortKey(s32, f32);
 extern f64 D_800CD9F8 __attribute__((aligned(8)));
@@ -49,7 +49,7 @@ typedef struct { s32 w[4]; } Vec4;
     (*(s32 *)((s8 *)entry + 0x20)) = objectId;
     (*(s32 *)((s8 *)entry + 0x28)) = vecCount;
     getViewTransform(entry, depthKey);
-    vecTable = func_800E2680(vecCount);
+    vecTable = allocSortQueueEntries(vecCount);
     (*(s32 *)((s8 *)entry + 0x24)) = vecTable;
     copyIndex = 0;
     if (vecCount > 0) {

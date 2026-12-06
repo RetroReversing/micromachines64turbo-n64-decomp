@@ -2,7 +2,7 @@ s32 setRaceHudPageCodes();
 s32 spawnRaceStartGate(s32 *, s32, s32, s32, s32, s32, s32, s32);
 s32 spawnRaceHudObject();
 s32 startSwayTask();
-s32 func_800D38EC();
+s32 spawnTableFillTask();
 s32 spawnEffectCycle(s32);
 extern s32 raceMode;
 extern u16 D_80125026;
@@ -70,7 +70,7 @@ extern s32 D_801DDED0;
 
     case 0x21:
       startSwayTask();
-      func_800D38EC();
+      spawnTableFillTask();
       spawnEffectCycle(0);
       *((s16 *) (((s8 *) (&D_8012509A)) + 0)) = 0x12CU;
       return;
