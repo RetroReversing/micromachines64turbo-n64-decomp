@@ -17,7 +17,7 @@ void func_800E3FB4(void *arg0, u16 arg1);
 void func_800E4B6C(void *arg0, s32 arg1, s32 arg2);
 void func_8003F7CC(void *arg0);
 
-void func_8003C234(void *arg0) {
+void updateCameraFocus(void *arg0) {
     Vec4 bnd;
     char pad[8];
     s32 minA;

@@ -1,4 +1,4 @@
-s32 func_80069C9C();
+s32 initTrackMarkerTable();
 s32 func_800D7F24();
 s32 func_800D8498();
 s32 func_800E76F4();
@@ -27,7 +27,7 @@ extern char D_E0B4460[];
     void *node;
 
     objectCount = 0;
-    func_80069C9C();
+    initTrackMarkerTable();
     racerSlotNext = 0;
     node = collisionNodeList;
     if (node != NULL) {
