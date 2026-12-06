@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void setObjectSize(void *arg0, s16 arg1, s16 arg2) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, s16 *, 0x10) = arg1;
-        M2C_FIELD(arg0, s16 *, 0x12) = arg2;
+/* Stores the width and height of an object, if the object pointer is non-null. */ void setObjectSize(void *object, s16 width, s16 height) {
+    if (object != NULL) {
+        M2C_FIELD(object, s16 *, 0x10) = width;
+        M2C_FIELD(object, s16 *, 0x12) = height;
     }
 }

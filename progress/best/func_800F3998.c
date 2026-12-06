@@ -32,7 +32,7 @@ s32 getRaceResultValue();
 s32 initEngineSfxTable();
 s32 updatePadInput();
 s32 getPadPressedBits();
-s32 func_800685BC();
+s32 getMappedPadButtons();
 s32 clearMenuPickSlots();
 s32 freeEffectSlot();
 u8 updateMenuTransition();
@@ -176,9 +176,9 @@ s32 func_800F3998(void) {
                         }
                         if ((u8) M2C_FIELD(temp_s2, u8 *, 0x1C) < 2U) {
                             if (M2C_FIELD(gameState, u8 *, 0x70) == 9) {
-                                updateKartDriving(temp_s2, (u16)func_800685BC((M2C_FIELD(raceHudBase, u8 *, 0x31E) * 2) + var_s0), 0);
+                                updateKartDriving(temp_s2, (u16)getMappedPadButtons((M2C_FIELD(raceHudBase, u8 *, 0x31E) * 2) + var_s0), 0);
                             } else if (var_s0 < (s32) M2C_FIELD(gameState, u8 *, 0x6E)) {
-                                temp_v1 = func_800685BC(var_s0);
+                                temp_v1 = getMappedPadButtons(var_s0);
                                 if ((M2C_FIELD(gameState, u8 *, 0x71) == 0) && (temp_v1 & 0x1000) && (M2C_FIELD(temp_s2, u8 *, 0x1C) == 0)) {
                                     var_a0_2 = 1;
                                     goto check_racers;

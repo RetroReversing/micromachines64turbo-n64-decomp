@@ -4,7 +4,7 @@ void updateSoundChannelVolume(s16, void *, s16);
 void decrementRacerCounter(void *);
 s32 atan2Angle(s32, s32);
 void captureTimeBase(void);
-s32 func_800685BC(s32);
+s32 getMappedPadButtons(s32);
 void recordInputSample(s32, s16, s16);
 s32 readRecordedInputFrame(u16 *, u16 *);
 void dispatchPlayerRacerState(void *);
@@ -97,7 +97,7 @@ inline static s32 inline_fn23(s32 arg0)
     sp10[0] = *((u16 *) (((char *) temp_v0) + 0x12));
     sp10[1] = *((u16 *) (((char *) temp_v0) + 0x16));
   }
-  buttons = (-(inputLocked == 0)) & func_800685BC(*((s16 *) (((char *) arg0) + 0x216)));
+  buttons = (-(inputLocked == 0)) & getMappedPadButtons(*((s16 *) (((char *) arg0) + 0x216)));
   if (altSoundMode != 0)
   {
     if ((*((s16 *) (((char *) arg0) + 0x216))) == 0)

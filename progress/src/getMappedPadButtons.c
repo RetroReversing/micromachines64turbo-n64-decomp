@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 extern s32 gMappedPadButtons[];
 
-s32 func_800685BC(s32 arg0) {
-    return gMappedPadButtons[arg0];
+/* Returns the mapped pad button word for the given player from gMappedPadButtons. */ s32 getMappedPadButtons(s32 player) {
+    return gMappedPadButtons[player];
 }
