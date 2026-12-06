@@ -1,43 +1,44 @@
 s32 func_800F64E0_code_800F4F08();
 extern void *gameState;
-extern u8 D_8010833C[];
-extern s32 D_80108344[];
+extern u8 thresholdAwardIds[];
+extern s32 thresholdPercents[];
 typedef struct { u32 f0; u8 pad[16]; } Slot_801083E4;
 extern Slot_801083E4 D_801083E4[];
 extern Slot_801083E4 D_801083E8[];
 
+/* Awards the first time threshold the player has beaten: compares the player's time against the limit and each tier's percentage of the base time, and grants that tier's award. Returns 1 if an award was given. */
 s32 tryTimeThresholdAward(void)
 {
-  s32 a1;
-  s32 a2;
-  s32 a3;
-  s32 t0;
-  s32 idx;
-  u8 *p;
+  s32 tier;
+  s32 playerTime;
+  s32 baseTime;
+  s32 limitTime;
+  s32 slot;
+  u8 *awardSlot;
 
-  p = (u8 *)gameState + 0xA8;
+  awardSlot = (u8 *)gameState + 0xA8;
   if (((u8 *)gameState)[0x70] == 3) {
-    idx = ((u8 *)gameState)[0x2964];
+    slot = ((u8 *)gameState)[0x2964];
   } else {
-    idx = ((u8 *)gameState)[0x2953];
+    slot = ((u8 *)gameState)[0x2953];
   }
-  p = p + ((((idx << 2) + idx) << 4) + idx) * 16;
+  awardSlot = awardSlot + ((((slot << 2) + slot) << 4) + slot) * 16;
   if (((u8 *)gameState)[0x6F] == 3) {
-    t0 = *(s32 *)((u8 *)gameState + (((u8 *)gameState)[0x72] << 6) + 0x2A10);
+    limitTime = *(s32 *)((u8 *)gameState + (((u8 *)gameState)[0x72] << 6) + 0x2A10);
   } else {
-    t0 = *(s32 *)((u8 *)gameState + (((u8 *)gameState)[0x72] << 6) + 0x2A00);
+    limitTime = *(s32 *)((u8 *)gameState + (((u8 *)gameState)[0x72] << 6) + 0x2A00);
   }
   if (((u8 *)gameState)[0x6F] == 1) {
-    a2 = *(s32 *)((u8 *)gameState + 0x2980);
-    a3 = D_801083E4[((u8 *)gameState)[0x72]].f0;
+    playerTime = *(s32 *)((u8 *)gameState + 0x2980);
+    baseTime = D_801083E4[((u8 *)gameState)[0x72]].f0;
   } else {
-    a2 = *(s32 *)((u8 *)gameState + 0x2984);
-    a3 = D_801083E8[((u8 *)gameState)[0x72]].f0;
+    playerTime = *(s32 *)((u8 *)gameState + 0x2984);
+    baseTime = D_801083E8[((u8 *)gameState)[0x72]].f0;
   }
-  if ((a2 < t0) & (a2 <= 0x7FFFFFFE)) {
-    for (a1 = 0; a1 < 6; a1++) {
-      if (a2 < (a3 * D_80108344[a1]) / 100) {
-        func_800F64E0_code_800F4F08(p, D_8010833C[a1], a2, a3);
+  if ((playerTime < limitTime) & (playerTime <= 0x7FFFFFFE)) {
+    for (tier = 0; tier < 6; tier++) {
+      if (playerTime < (baseTime * thresholdPercents[tier]) / 100) {
+        func_800F64E0_code_800F4F08(awardSlot, thresholdAwardIds[tier], playerTime, baseTime);
         return 1;
       }
     }
