@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 __osEnqueueThread();
 s32 __osPopThread();
-extern char D_8009A388[];
+extern char __osRunQueue[];
 extern void *D_800CCE40;
 extern s32 D_800CCE44;
 
@@ -31,7 +31,7 @@ void __osLeoResume(void) {
             *(s32 *)((((s32) (M2C_FIELD(__repair_ring, s32 *, 0xC) + temp_a0) % temp_v1) * 4) + M2C_FIELD(__repair_ring, s32 *, 0x14)) = D_800CCE44;
             M2C_FIELD(__repair_ring, s32 *, 8) += 1;
             if (*M2C_FIELD(__repair_ring, s32 **, 0) != 0) {
-                __osEnqueueThread(D_8009A388, __osPopThread(__repair_ring, __repair_ring));
+                __osEnqueueThread(__osRunQueue, __osPopThread(__repair_ring, __repair_ring));
             }
         }
     }

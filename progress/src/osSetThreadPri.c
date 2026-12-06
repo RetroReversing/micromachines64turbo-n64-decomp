@@ -17,7 +17,7 @@ s32 __osDisableInt();                               /* extern */
 M2C_UNK __osEnqueueThread(s32, void *);             /* extern */
 M2C_UNK __osRestoreInt(s32);                        /* extern */
 M2C_UNK __osEnqueueAndYield(void **);                     /* extern */
-extern void *D_8009A388;
+extern void *__osRunQueue;
 extern void *__osRunningThread;
 
 typedef struct { u8 pad_0[0x4]; s32 f4; s32 f8; u8 pad_C[0x4]; u16 f10; } PtrRec_var_s0;
@@ -36,9 +36,9 @@ void osSetThreadPri(void *arg0, s32 arg1) {
             __osDequeueThread(((PtrRec_var_s0 *) var_s0)->f8, var_s0);
             __osEnqueueThread(((PtrRec_var_s0 *) var_s0)->f8, var_s0);
         }
-        if (M2C_FIELD(__osRunningThread, s32 *, 4) < M2C_FIELD(D_8009A388, s32 *, 4)) {
+        if (M2C_FIELD(__osRunningThread, s32 *, 4) < M2C_FIELD(__osRunQueue, s32 *, 4)) {
             M2C_FIELD(__osRunningThread, s16 *, 0x10) = 2;
-            __osEnqueueAndYield(&D_8009A388);
+            __osEnqueueAndYield(&__osRunQueue);
         }
     }
     __osRestoreInt(temp_s2);

@@ -17,8 +17,8 @@ M2C_UNK __osEnqueueThread(void **, void *);         /* extern */
 void *__osPopThread(void **);                       /* extern */
 M2C_UNK __osRestoreInt(s32);                        /* extern */
 M2C_UNK __osEnqueueAndYield(void **);                     /* extern */
-M2C_UNK func_80080370(void);                      /* extern */
-extern void *D_8009A388;
+M2C_UNK __osDispatchThread(void);                      /* extern */
+extern void *__osRunQueue;
 extern void *__osRunningThread;
 
 void osStartThread(void *arg0) {
@@ -31,26 +31,26 @@ void osStartThread(void *arg0) {
         if ((M2C_FIELD(arg0, u16 *, 0x10)) == 8) {
             M2C_FIELD(arg0, u16 *, 0x10) = 2U;
             var_a1 = arg0;
-            __osEnqueueThread(&D_8009A388, var_a1);
+            __osEnqueueThread(&__osRunQueue, var_a1);
         }
     } else {
         temp_v0 = M2C_FIELD(arg0, void ***, 8);
-        if ((temp_v0 == NULL) || (temp_v0 == &D_8009A388)) {
+        if ((temp_v0 == NULL) || (temp_v0 == &__osRunQueue)) {
             M2C_FIELD(arg0, u16 *, 0x10) = 2U;
             var_a1 = arg0;
-          __osEnqueueThread(&D_8009A388, var_a1);
+          __osEnqueueThread(&__osRunQueue, var_a1);
         } else {
             M2C_FIELD(arg0, u16 *, 0x10) = 8U;
             __osEnqueueThread(M2C_FIELD(arg0, void ***, 8), arg0);
             var_a1 = __osPopThread(M2C_FIELD(arg0, void ***, 8));
-          __osEnqueueThread(&D_8009A388, var_a1);
+          __osEnqueueThread(&__osRunQueue, var_a1);
         }
     }
     if (__osRunningThread == NULL) {
-        func_80080370();
-    } else if (M2C_FIELD(__osRunningThread, s32 *, 4) < M2C_FIELD(D_8009A388, s32 *, 4)) {
+        __osDispatchThread();
+    } else if (M2C_FIELD(__osRunningThread, s32 *, 4) < M2C_FIELD(__osRunQueue, s32 *, 4)) {
         M2C_FIELD(__osRunningThread, s16 *, 0x10) = 2;
-        __osEnqueueAndYield(&D_8009A388);
+        __osEnqueueAndYield(&__osRunQueue);
     }
     __osRestoreInt(temp_s2);
 }

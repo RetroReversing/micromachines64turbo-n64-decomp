@@ -34,7 +34,7 @@
 /* identical to osDestroyThread in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osDestroyThread in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osDestroyThread in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-s32 func_80080370();
+s32 __osDispatchThread();
 s32 __osDisableInt();
 s32 __osRestoreInt();
 s32 __osDequeueThread();
@@ -99,7 +99,7 @@ walk:
 done:
   if (cur == __osRunningThread)
   {
-    func_80080370();
+    __osDispatchThread();
   }
   __osRestoreInt(savedIntLevel);
 }
