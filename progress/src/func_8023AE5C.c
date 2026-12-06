@@ -27,7 +27,7 @@ extern void *gameState;
 extern char slotTable[];
 extern char raceEndPanel[];
 extern char D_800BBBA8[];
-extern s8 D_800BBBE0;
+extern s8 menuFlowState;
 extern char D_800BD0A0[];
 
 void func_8023AE5C(void) {
@@ -40,7 +40,7 @@ void func_8023AE5C(void) {
     initHudPanel(slotTable, 1, 1, 1, -0xA0, -0x30, 0x140, 0x40);
     func_802248D4_code_80222D60(raceEndPanel, D_800BD0A0, 3, 0, 0, 0xAA, -0x24, 0x30, 0x3C, 0x18);
     func_802248D4_code_80222D60(D_800BBBA8, D_800BD0A0, 3, 0, 0, 0xAA, 0x24, 0x30, 0x3C, 0x18);
-    p = &D_800BBBE0;
+    p = &menuFlowState;
     *p = 0;
     startMenuAnim(p + 1, 2, 0xF, 0, 0x140, 0, 1);
     playSfx(9);

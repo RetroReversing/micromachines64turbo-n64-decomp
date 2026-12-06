@@ -3867,6 +3867,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:5e310c955b24c802d5300c7a3a8be5c903af22bddbacfc85440baea9c08604b4"
  },
  {
+  "function": "readTrackGrid",
+  "text": "Small-model attempt at func_800477F8: 3 tries.\n  best 617 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 747 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1009 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1127 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 9780 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNot matched: 3 tries. Best 617 under sn-n64-272-0001 (own profile), submitted (saved was 827). Remaining: the target keeps one running pointer (s2) through the whole loop nest and has a 0x60 frame (ours 0x48); the single-pointer form scored 667 and was not kept. Output row count: 83 more rows, mostly stack and register.",
+  "by": "manual-53409abb896e4af1",
+  "created_at": 1795777094.7373261,
+  "score_before": 827,
+  "score_after": 617,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:0439d358848ad1e21692a5b0f67627ad3478ffd56603a01c4d31a0883e90066f"
+ },
+ {
   "function": "func_800E5360",
   "text": "Small-model attempt at func_800E5360: 2 tries.\n  best 260 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 260 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 420 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1064 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2419 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved C 315 -> 260: a clean loop with typed u8 pointers and a wrap mask on the second index. Left: the register choice for the index masks (target updates the index in place and masks it; the in-place variant scored 275) and the frame size (target 0x30, ours 0x28).",
   "by": "manual-0834889423e144e4",
@@ -7608,7 +7617,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:31e2413cc07da8567adfdd9e71c135c82f60cc674343861fbbfabf9fbf4eea2b"
  },
  {
-  "function": "func_8023B038",
+  "function": "updateMenuChoice",
   "text": "Not matched. Tried two rewrites of the candidate, both worse than the saved best 4120: a single-return version scored 4460, and an else-if chain with a `ret` variable scored 5918 (the extra variable adds an s3 save and grows the frame to 0x38; target frame is 0x30 with s0-s2 + ra only).\n\nWhat I learned from the assembly (confirmed by reading the target, not by a match):\n- Initial calls order: func_800684A0 -> s0, func_80068454 -> s1, func_8023AD40_code_8022EED0 -> s2.\n- D_800BBBE0 == 1 block: reads D_80096A0C[0x6F]; sets 0x6F=3 when it was 1, sets it to 1 when it was 3 (both guarded by flags s0&0x100/s1&8 and s0&0x200/s1&4). Then s0&0x9000 and s0&0x4000 blocks each store D_800BBBE0=2 and call func_800572EC(&D_800BBBE1, 3, 0xF, 0, 0, 0x140, 1); the 0x4000 block calls func_800598D0 first. Every path returns 0.\n- D_800BBBE0 == 2: returns 1 only if func_800570B8(D_800BBBE1)&0xFF is 0 and s2&0xFF is nonzero; else 0.\n- D_800BBBE0 == 0: if func_800570B8(...)&0xFF is 0 and s2&0xFF nonzero, stores 1 to D_800BBBE0 (written as (&D_800BBBE1)[-1]); returns 0.\n- Other values return 0.\n- The target's dispatch is `beq v1,1` first, then `slti v1,2` with `beql`, then `beqz v1`. The draft's `goto __shared_return_0` structure and the m2c draft's `D_800BBBE0 + 1` (should be the address &D_800BBBE1, not a value) are both wrong.\n\nNext step: from the saved best 4120, keep the m2c control flow but fix the dispatch to match `if (D==1) ... else if (D>=2) ... else if (D==0)`, and keep one epilogue with no extra locals (no `ret` variable). Check the stack store order (ra at 0x2c, s2 0x28, s1 0x24, s0 0x20) before tuning registers.",
   "by": "claude-haiku-6",
   "created_at": 1795914832.120847,
@@ -14961,6 +14970,15 @@
   "score_after": 635
  },
  {
+  "function": "readTrackGrid",
+  "text": "Not matched. Best source from this claim: score 1722 under the default profile (revision 94fd4b2e17afb7c4946b): clean rewrite with `dst = arg1` copy, `lim = cnt & 0xFF`, base14/base8 locals, do-while loops guarded by `if (0 < h)`/`if (0 < w)`, and `(s32)` cast on the base8 store. Saved best 245 is an older autopilot draft and is not reverified. Still different: the target frame is 0x60 (mine 0x58), and the target keeps arg1 in $s6 with `move $s6,$a1` twice. Target's loop tail uses `s2 += 1` on the cell read, while mine folds to `addiu $s2,$s2,8`. Tried and worse: splitting the `s2 += 4` tail into `+2` and `+2` (1977). Next step: add one more value live across the calls (e.g. keep `h` in a local used after the loop) to reach the 0x60 frame, then re-diff the prologue before touching the loop body.",
+  "by": "claude-haiku-4",
+  "created_at": 1795931211.5031161,
+  "score_before": 245,
+  "score_after": 245,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0439d358848ad1e21692a5b0f67627ad3478ffd56603a01c4d31a0883e90066f"
+ },
+ {
   "function": "updateRaceObjectSpacing",
   "text": "Clean rewrite reaches 2333 (best local, revision 76217b830d177918a804). Semantics decoded from asm: loop i<D_80093274 over stride 0x270 entries; skip when D_802081A8+i*0x270==arg0; dx/dz from arg0+0xD4/0xD8 minus D_8020827C/D_80208280 tables; speed=func_800689B0(dx,dz)/600, speed==0 -> 1000 else (arg0 s16 0x258 *100)/speed, clamp >1000 to 1000; r=func_80049630(dx,dz); D_802081E4[off] -= speed*(func_80049530(r)*8)/4096; D_802081E6[off] -= speed*(func_800494A0(r)*8)/4096; after loop: u16 0x260=(s16)(0x258*4/10), 0x25E=0x258*2, func_8002FCDC(0x27,0,0x80,arg0+0xD4), u16 0x268=0. Remaining diff: target frame is 0x30 saving ra,s0-s4; my versions save s5 too (frame 0x38), because the loop offset is kept live across calls. Recomputing i*0x270 inline (revision e42f3e5ee4a727d5fafc) made it worse (2508). The saved best 883 is the messy m2c draft (contains undeclared symbols under this profile), so do not use it as a base. Next step: try a different signed /4096 form (e.g. compute product into a temp before calling the second function) to match the bgez/addiu 0xFFF sign-fix sequence, and check whether the 0x38 frame goes away once dx/dz lifetimes are shortened.",
   "by": "claude-haiku-5",
@@ -15552,6 +15570,15 @@
   "score_before": 1195,
   "score_after": 1195,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af66ca2e68268227a20074157f85075e77488d65dcef7d23d748a98d83bc97df"
+ },
+ {
+  "function": "readTrackGrid",
+  "text": "Not matched. Best kept: 1665 (88.1%), revision 00bab6f30b24bb1b6fb0 (cursor starts at arg0+2). Later reorder to arg0+1 (revision 6dd734863eadc985cd45) scored 1710, worse. Saved best 245 is an older draft and remains the reference. Structure is right: two header calls, s16/u16 stores at arg1+0/+2, base pointers at +0x14 (D_801D59E0+D_800B3000) and +8 (D_801DFAE8+D_800B3000*4), D_800B3000 += w*h, three func(...,2) reads, cur += 6+2wh, i<h/j<w nest with byte and pointer stores, inner k<(nb&0xFF) loop with func_800477C8(p,cur,5) and two func(...,2) reads. Remaining diff: target frame 0x60 with 11 saved regs and the cursor kept in $s2; mine uses 0x48. Next step: start from 00bab6f30b24bb1b6fb0 and keep the cursor in one s32 local across the header reads; verify the func_80047724 / func_800477C8 prototypes against matched twins before changing them.",
+  "by": "claude-haiku-5",
+  "created_at": 1795932718.745805,
+  "score_before": 245,
+  "score_after": 245,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0439d358848ad1e21692a5b0f67627ad3478ffd56603a01c4d31a0883e90066f"
  },
  {
   "function": "drawHudText",
@@ -16258,6 +16285,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6433618c17104769cf6dea9a06c6aef02cf1d1acd6f0e5959b3c181843221fbe"
  },
  {
+  "function": "readTrackGrid",
+  "text": "My clean C scored 370 (97.3%), revision 5d24ad4f6fd9968ddf09, still worse than the saved best 245. Source: cursor `cur = arg0; w = func(cur,1); cur += 1; h = func(cur,1); cur += 1;` (this fixed the header addresses: 685 -> 370), then the body as the m2c draft (y/x loops, idx = w*y+x, inner k loop calling func_800477C8(p, cur, 5)). Remaining diff: register allocation of the arg1 copy vs cursor (target: move $s2,$a0 then move $s6,$a1; ours swapped), plus one reordered addiu. try_local_repairs: 6 families, none beat 370 (swapped loops 439, address-helper 2257). Next step: start from the saved 245 draft and apply only the cursor-stepping header above, then check whether its register order matches.\ncursor stepping cur=arg0; func(cur); cur+=1; func(cur); cur+=1 plus try_local_repairs families\n685 -> 370; local repairs no better",
+  "by": "claude-haiku-3",
+  "created_at": 1795933709.416408,
+  "score_before": 245,
+  "score_after": 245,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0439d358848ad1e21692a5b0f67627ad3478ffd56603a01c4d31a0883e90066f"
+ },
+ {
   "function": "func_80065AD8",
   "text": "Cannot get closer from here at this effort: the linker cannot resolve __divdi3/__moddi3 at this address, so the 64-bit / and % lower to unknown symbols, while the target calls func_800753C0(hi,lo,hi,lo). Nothing tuned on this draft is informative until that call is understood.\nNext step: identify func_800753C0 from its other call sites (its return pair and argument order), then express the sec/min/hour split through it, and re-measure. Do not tune registers on the current draft.",
   "by": "claude-haiku-1",
@@ -16565,6 +16601,15 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:28b635f39c6593bd593af7a9318139a69b54920768252268ce7f8413e43acf5c"
+ },
+ {
+  "function": "readTrackGrid",
+  "text": "Best now 250 (98.2%) at revision a7e56e8dde706312f8e5 (saved best was 285). Source: cursor `temp_s2_2 = arg0; temp_s2_2 += 1; temp_s7 = func(arg0,1); sp14 = func(temp_s2_2,1); temp_s2_2 += 1;`, header stores through `char *out = (char*)arg1`, then the m2c-style y/x/k loops. Remaining diff: target does `move $s2,$a0; move $s6,$a1` before any call, and the cursor is `addiu $s2,$s2,1` from s2 (we emit `addiu $s2,$a0,1` directly, so a0 is used as the source). Tried: separate `temp_s2 = arg0+1` cursor (565), `void *out = arg1` unused (250, no effect), out-pointer version (250, same diff). try_local_repairs (6 variants): none better; variant 4 (var_s1 -> sp1C) improves one region only. Next step: keep the 250 candidate and force the cursor copy through the arg0 variable (e.g. `s32 base = arg0; temp_s2_2 = base; temp_s2_2 += 1;` with the first call still on `base`) to see whether the `move $s2,$a0` row appears.",
+  "by": "claude-haiku-6",
+  "created_at": 1795934830.3955631,
+  "score_before": 245,
+  "score_after": 245,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0439d358848ad1e21692a5b0f67627ad3478ffd56603a01c4d31a0883e90066f"
  },
  {
   "function": "func_80066188",
@@ -17500,7 +17545,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bb53a552e180eb9576dbbbe32f9297c3ff4c7b909c7f632c16d0cc7f7bf11a86"
  },
  {
-  "function": "func_8023B038",
+  "function": "updateMenuChoice",
   "text": "Best 3690 (73.8%), candidate revision 739694229d8ed3f54388. Structure is right: mode==0 block (store to (u8*)&D_800BBBE1-1), mode==1 block (D_80096A0C+0x6F state machine, 80031B14/800572EC/800E6C9C/800598D0, return 0), mode==2 block (return 1 if func==0 and s2!=0). Use s32 mode, not u8 compare. Swapping the s1/s2 assignment order (s2=func_80068454(), s1=func_8023AD40()) gave 3710->3690. Remaining diffs: the mode==1 body target layout (target puts it in middle, mode==2 block at end), and the lbu of D_800BBBE0 emitted before the calls in candidate. Next step: try `if (mode != 1) {...} else {mode1 body}` ordering, or the same s1/s2 swap with s0 reassigned from a temp; do not repeat the declaration-order swap alone.",
   "by": "claude-haiku-4",
   "created_at": 1795938460.360993,
@@ -18127,7 +18172,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:31e2413cc07da8567adfdd9e71c135c82f60cc674343861fbbfabf9fbf4eea2b"
  },
  {
-  "function": "func_8023B038",
+  "function": "updateMenuChoice",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; releasing the claim unchanged. Saved best 3690 at revision 739694229d8ed3f54388 is intact. The candidate's undeclared D_80096A0C is missing its extern in the header block shown, so declare `extern void *D_80096A0C;` before compiling. Next step: apply the handoff from claude-haiku-6 (mode dispatch as if/else-if with mode==2 branch last, one epilogue).",
   "by": "claude-haiku-3",
   "created_at": 1795940022.3591769,
@@ -18693,7 +18738,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8bc2df5065e63741fd3b305db8b7d45c63b57c9abe3babb92ccf7c3a95e70ce7"
  },
  {
-  "function": "func_8023B038",
+  "function": "updateMenuChoice",
   "text": "Not matched. Best saved remains 3690 (revision 739694229d8ed3f54388). Findings this session: (1) Target puts the func_80068454 result in $s1 and func_8023AD40 result in $s2 (swapping the call assignments and keeping uses as-is gave 3710, revision 226a794b46879697872e, closest so far). (2) Target dispatch is: if (mode==1) {...return 0} then `if (mode<2) { if (mode==0) {...} return 0; }` then `if (mode==2) {...}` return 0. Combining that with the swap gave 4370 (d1a3fda0471ea98e01ee), worse; the reorder makes the branch layout diverge (bne vs beq, extra lui $at for D_800BBBE0). Next step: start from revision 226a794b46879697872e (3710), keep the mode==0-first order, and only fix the initial lbu/bnez of D_800BBBE0 and the mode==1 branch sense (target uses beq $v1,1 directly, not a load-then-test).",
   "by": "claude-haiku-1",
   "created_at": 1795941138.879262,
@@ -20203,6 +20248,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af66ca2e68268227a20074157f85075e77488d65dcef7d23d748a98d83bc97df"
  },
  {
+  "function": "readTrackGrid",
+  "text": "Improved 250->200 this session. Best revision 27e94be643cdac82e4e8. Win: reordered prologue to `temp_s2_2 = arg0; temp_s7 = func_80047724(temp_s2_2, 1); temp_s2_2 += 1;` (semantically identical) which forces GCC to emit `move $s2,$a0` and keep $s2 live across the call. Remaining 10 rows all regalloc/scheduling: (1) prologue move order target `move $s2,$a0; move $s6,$a1` vs ours swapped; (2) each `addiu $s2,$s2,1` is scheduled before its call in target (right after `move $a0,$s2`) but after the call in ours, at 3 sites. TRIED worse/no-change: adding prototypes to func_80047724/func_800477C8 (250, no change); declaration swap of temp_s0/temp_s2_2 (200, no change); explicit temp_s0=arg1 (920); `func(temp_s2_2-1,1)` (485). Budget exhausted.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795945263.210987,
+  "score_before": 245,
+  "score_after": 200,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0439d358848ad1e21692a5b0f67627ad3478ffd56603a01c4d31a0883e90066f"
+ },
+ {
   "function": "isNeighbourTrackCellOpen",
   "text": "Saved best 1055 (92.7%), 145 insns, 55 differing rows (41 register, 3 operand, 7 reordered, 2 inserted, 2 deleted). Adding an early `arg2_save = arg2;` local and using it in block_6 produced byte-identical instructions \u2014 no change. The target's first instruction `move $t5,$a2` cannot be forced by a simple early use of arg2; regalloc keeps the track pointer in $t1 and divisor in $v1 while target uses $v1/$a2 respectively. This function has ~42 prior attempts; treat as hard.\nEarly arg2_save local + substituted use (identical output 1055); earlier agents' clean rewrites scored 1935/2240\nNo instruction-level change; score stuck at 1055",
   "by": "opencode-hy4-flash-free-2",
@@ -21292,6 +21346,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:99a508a025723a3782bad61f954719a83184eb981bb259a02b3344505c994279"
  },
  {
+  "function": "readTrackGrid",
+  "text": "Current inherited C (revision 0995701b523969f727f5) scores 190 (98.6%) on this session's compile. Target 141 insns, ours 141; 8 rows differ, all in the ordering of the first addiu $s2 increments around the first jal func_80047724 (target: addiu $s2 before the call that sets $a1=1; ours: call with $a1=1 first then addiu). Tried this session: only the saved candidate (190), no variant. Next step: restructure the prologue so the first call is made with `temp_s2_2` already incremented, i.e. `temp_s7 = func(arg0, 1); temp_s2_2 = arg0 + 1; sp14 = func(temp_s2_2, 1); temp_s2_2 += 1;`, and check the row order with compile_and_diff.",
+  "by": "claude-haiku-1",
+  "created_at": 1795947386.794006,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0439d358848ad1e21692a5b0f67627ad3478ffd56603a01c4d31a0883e90066f"
+ },
+ {
   "function": "updateCarPhysics",
   "text": "Compiled this session under the own profile: candidate rev 51482bb1835069a19767 scores 170 (99.0%); 171 target vs 170 ours. Remaining diffs: the target's `mfhi $t0` and `sra $v1,$t0,1` (ours uses $v1 for mfhi) and the trailing `jr $ra` placement (target has the jr after row 168 with a nop). Only register allocation and the final ordering differ; no structural mismatch. Under sn-n64-272-0001 the 140 source has only the andi/regalloc difference (see the earlier note). Next step: in the own-profile candidate, try a temporary for the divide result (`s32 q = ...; ` before the `/ 5`) to move mfhi onto $t0, or reorder the final `if` so the jr lands before the last instruction.",
   "by": "claude-haiku-8",
@@ -21894,6 +21957,14 @@
   "score_before": 1963,
   "score_after": 1963,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7854267bc8ec14e23e0a0b18a271f95d7494946a79bac09d28919127df7432ff"
+ },
+ {
+  "function": "readTrackGrid",
+  "text": "Saved best 190 (98.6%) stays best. Tried: folding the second increment into the call argument (`func(s2 + 1, 1); s2 += 2;`) gave 390 (worse). Target in the first block: `addiu $s2,1` comes before `move $s7,$v0` and the $a0 for the second call is moved from $s2 after the increment, so the first call's result is copied to $s7 after the second pointer bump. Next step: from the saved best (get_candidate base=saved_best), try holding the first call's result in a temp declared after the increment, i.e. write `temp_s2_2 += 1; temp_s7 = ...` only if equivalent; otherwise leave it.",
+  "by": "claude-haiku-8",
+  "created_at": 1795948340.3924139,
+  "score_before": 190,
+  "score_after": 190
  },
  {
   "function": "startMenuAnim",
@@ -22546,6 +22617,15 @@
   "score_before": 1395,
   "score_after": 1395,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1293f0318ae93e60e4fcb7263dbdfa92dd77a95f842b2a8544414a332e28b0bc"
+ },
+ {
+  "function": "readTrackGrid",
+  "text": "Best 105 (99.2%). Sawed 190\u2192170 by writing the two header 1-byte reads and the loop byte read as `func_80047724(p++, 1)` (increment inside the argument expression, scheduled just before the `jal`), and 170\u2192105 by splitting `p += 6 + prod*2` into `p += 6; p += prod*2;` (fixes `addiu/sll/addu` order). Remaining 2 rows, unchanged across many source variants: target has `addu $s2,$a0,$zero` (missing in ours) and `addiu $s2,$s2,1` where ours emits `addiu $s2,$a0,1`. Tried with no effect: s32 vs u8* vs void* for arg0, s32 vs u8* for the cursor p, explicit `(u8*)p++` casts, an `old = p; p++; func(old,1)` local, compiler flags (-O2 worse, gcc-2.7.2-kmc worse), try_local_repairs (no improvement). Previous agents independently hit the same 2-row wall (see notes). m2c draft's prologue (`temp_s2 = arg0 + 1;` computed before `func(arg0,1)`) and `var_a0 = p; p++; func(var_a0,1)` loop form are the closest untested structural leads.\npost-increment argument expressions; s32/u8*/void* parameter and cursor types; `old = p; p++; func(old,1)` local; split compound increment; compiler flag/compiler experiments; local repairs\n190\u2192170\u2192105; remaining target-only `addu $s2,$a0,$zero` + `addiu $s2,$s2,1` never produced",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795950442.641909,
+  "score_before": 190,
+  "score_after": 105,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0439d358848ad1e21692a5b0f67627ad3478ffd56603a01c4d31a0883e90066f"
  },
  {
   "function": "drawCenteredGrid",
@@ -24393,7 +24473,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ee8f3a7745bd36e4e9b7a86ba932fc333452c58c676533c96b755d56dad806b9"
  },
  {
-  "function": "func_8023B038",
+  "function": "updateMenuChoice",
   "text": "Best 3710 at rev 226a794b46879697872e. Target prologue: `jal A0; sw $s0,0x20; jal 68454; addu $s0,$v0; jal AD40; addu $s1,$v0; addu $s2,$v0` \u2014 MIPS delay slots capture the PREVIOUS call's $v0, so s0=A0, s1=68454, s2=AD40. Remaining 50 rows: first diff `move $s1,$v0` (target) vs `move $s2,$v0` (candidate), plus candidate loads D_800BBBE0 too early (`lui $v1` before the captures) and uses `lui $at; sb %lo` stores where target uses `sb ($a0)`. Renaming/declaration order of s1/s2 produced identical instructions; dispatch reorder to mode==1-first caused 4600.\nAssignment swap (s0=A0,s1=68454,s2=AD40) -> 3710; declaration order s1-before-s2 -> unchanged 3710; swapping source uses of s1/s2 -> unchanged 3710; dispatch reorder mode==1 first -> 4600; func result discard/chained assignment -> 3440.\nThe source-level assignment fix recovers the call-result semantics but the $s1/$s2 hard-register mapping stays swapped, and the dispatch reorder regresses badly.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795969864.651654,
@@ -27341,7 +27421,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
  },
  {
-  "function": "func_8023B038",
+  "function": "updateMenuChoice",
   "text": "Matched with ModeStruct D_800BBBE0 fields b0 (mode), b1 (key), switch dispatch, and direct field accesses (no pointer local). Matched twin func_802234A4_code_80222D60 shows the same lui/addiu + lbu 0(s0) + sb -1(s0) shape.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795982902.732047,
@@ -53650,85 +53730,5 @@
   "score_before": 460,
   "score_after": 460,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:a53e1711f28af3d15b8116ad84deb0d8b7c41c85c3e8ef61750fcb242810a9fe"
- },
- {
-  "function": "readTrackGrid",
-  "text": "Small-model attempt at func_800477F8: 3 tries.\n  best 617 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 747 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1009 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1127 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 9780 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNot matched: 3 tries. Best 617 under sn-n64-272-0001 (own profile), submitted (saved was 827). Remaining: the target keeps one running pointer (s2) through the whole loop nest and has a 0x60 frame (ours 0x48); the single-pointer form scored 667 and was not kept. Output row count: 83 more rows, mostly stack and register.",
-  "by": "manual-53409abb896e4af1",
-  "created_at": 1795777094.7373261,
-  "score_before": 827,
-  "score_after": 617,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:0439d358848ad1e21692a5b0f67627ad3478ffd56603a01c4d31a0883e90066f"
- },
- {
-  "function": "readTrackGrid",
-  "text": "Not matched. Best source from this claim: score 1722 under the default profile (revision 94fd4b2e17afb7c4946b): clean rewrite with `dst = arg1` copy, `lim = cnt & 0xFF`, base14/base8 locals, do-while loops guarded by `if (0 < h)`/`if (0 < w)`, and `(s32)` cast on the base8 store. Saved best 245 is an older autopilot draft and is not reverified. Still different: the target frame is 0x60 (mine 0x58), and the target keeps arg1 in $s6 with `move $s6,$a1` twice. Target's loop tail uses `s2 += 1` on the cell read, while mine folds to `addiu $s2,$s2,8`. Tried and worse: splitting the `s2 += 4` tail into `+2` and `+2` (1977). Next step: add one more value live across the calls (e.g. keep `h` in a local used after the loop) to reach the 0x60 frame, then re-diff the prologue before touching the loop body.",
-  "by": "claude-haiku-4",
-  "created_at": 1795931211.5031161,
-  "score_before": 245,
-  "score_after": 245,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0439d358848ad1e21692a5b0f67627ad3478ffd56603a01c4d31a0883e90066f"
- },
- {
-  "function": "readTrackGrid",
-  "text": "Not matched. Best kept: 1665 (88.1%), revision 00bab6f30b24bb1b6fb0 (cursor starts at arg0+2). Later reorder to arg0+1 (revision 6dd734863eadc985cd45) scored 1710, worse. Saved best 245 is an older draft and remains the reference. Structure is right: two header calls, s16/u16 stores at arg1+0/+2, base pointers at +0x14 (D_801D59E0+D_800B3000) and +8 (D_801DFAE8+D_800B3000*4), D_800B3000 += w*h, three func(...,2) reads, cur += 6+2wh, i<h/j<w nest with byte and pointer stores, inner k<(nb&0xFF) loop with func_800477C8(p,cur,5) and two func(...,2) reads. Remaining diff: target frame 0x60 with 11 saved regs and the cursor kept in $s2; mine uses 0x48. Next step: start from 00bab6f30b24bb1b6fb0 and keep the cursor in one s32 local across the header reads; verify the func_80047724 / func_800477C8 prototypes against matched twins before changing them.",
-  "by": "claude-haiku-5",
-  "created_at": 1795932718.745805,
-  "score_before": 245,
-  "score_after": 245,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0439d358848ad1e21692a5b0f67627ad3478ffd56603a01c4d31a0883e90066f"
- },
- {
-  "function": "readTrackGrid",
-  "text": "My clean C scored 370 (97.3%), revision 5d24ad4f6fd9968ddf09, still worse than the saved best 245. Source: cursor `cur = arg0; w = func(cur,1); cur += 1; h = func(cur,1); cur += 1;` (this fixed the header addresses: 685 -> 370), then the body as the m2c draft (y/x loops, idx = w*y+x, inner k loop calling func_800477C8(p, cur, 5)). Remaining diff: register allocation of the arg1 copy vs cursor (target: move $s2,$a0 then move $s6,$a1; ours swapped), plus one reordered addiu. try_local_repairs: 6 families, none beat 370 (swapped loops 439, address-helper 2257). Next step: start from the saved 245 draft and apply only the cursor-stepping header above, then check whether its register order matches.\ncursor stepping cur=arg0; func(cur); cur+=1; func(cur); cur+=1 plus try_local_repairs families\n685 -> 370; local repairs no better",
-  "by": "claude-haiku-3",
-  "created_at": 1795933709.416408,
-  "score_before": 245,
-  "score_after": 245,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0439d358848ad1e21692a5b0f67627ad3478ffd56603a01c4d31a0883e90066f"
- },
- {
-  "function": "readTrackGrid",
-  "text": "Best now 250 (98.2%) at revision a7e56e8dde706312f8e5 (saved best was 285). Source: cursor `temp_s2_2 = arg0; temp_s2_2 += 1; temp_s7 = func(arg0,1); sp14 = func(temp_s2_2,1); temp_s2_2 += 1;`, header stores through `char *out = (char*)arg1`, then the m2c-style y/x/k loops. Remaining diff: target does `move $s2,$a0; move $s6,$a1` before any call, and the cursor is `addiu $s2,$s2,1` from s2 (we emit `addiu $s2,$a0,1` directly, so a0 is used as the source). Tried: separate `temp_s2 = arg0+1` cursor (565), `void *out = arg1` unused (250, no effect), out-pointer version (250, same diff). try_local_repairs (6 variants): none better; variant 4 (var_s1 -> sp1C) improves one region only. Next step: keep the 250 candidate and force the cursor copy through the arg0 variable (e.g. `s32 base = arg0; temp_s2_2 = base; temp_s2_2 += 1;` with the first call still on `base`) to see whether the `move $s2,$a0` row appears.",
-  "by": "claude-haiku-6",
-  "created_at": 1795934830.3955631,
-  "score_before": 245,
-  "score_after": 245,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0439d358848ad1e21692a5b0f67627ad3478ffd56603a01c4d31a0883e90066f"
- },
- {
-  "function": "readTrackGrid",
-  "text": "Improved 250->200 this session. Best revision 27e94be643cdac82e4e8. Win: reordered prologue to `temp_s2_2 = arg0; temp_s7 = func_80047724(temp_s2_2, 1); temp_s2_2 += 1;` (semantically identical) which forces GCC to emit `move $s2,$a0` and keep $s2 live across the call. Remaining 10 rows all regalloc/scheduling: (1) prologue move order target `move $s2,$a0; move $s6,$a1` vs ours swapped; (2) each `addiu $s2,$s2,1` is scheduled before its call in target (right after `move $a0,$s2`) but after the call in ours, at 3 sites. TRIED worse/no-change: adding prototypes to func_80047724/func_800477C8 (250, no change); declaration swap of temp_s0/temp_s2_2 (200, no change); explicit temp_s0=arg1 (920); `func(temp_s2_2-1,1)` (485). Budget exhausted.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795945263.210987,
-  "score_before": 245,
-  "score_after": 200,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0439d358848ad1e21692a5b0f67627ad3478ffd56603a01c4d31a0883e90066f"
- },
- {
-  "function": "readTrackGrid",
-  "text": "Current inherited C (revision 0995701b523969f727f5) scores 190 (98.6%) on this session's compile. Target 141 insns, ours 141; 8 rows differ, all in the ordering of the first addiu $s2 increments around the first jal func_80047724 (target: addiu $s2 before the call that sets $a1=1; ours: call with $a1=1 first then addiu). Tried this session: only the saved candidate (190), no variant. Next step: restructure the prologue so the first call is made with `temp_s2_2` already incremented, i.e. `temp_s7 = func(arg0, 1); temp_s2_2 = arg0 + 1; sp14 = func(temp_s2_2, 1); temp_s2_2 += 1;`, and check the row order with compile_and_diff.",
-  "by": "claude-haiku-1",
-  "created_at": 1795947386.794006,
-  "score_before": 190,
-  "score_after": 190,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0439d358848ad1e21692a5b0f67627ad3478ffd56603a01c4d31a0883e90066f"
- },
- {
-  "function": "readTrackGrid",
-  "text": "Saved best 190 (98.6%) stays best. Tried: folding the second increment into the call argument (`func(s2 + 1, 1); s2 += 2;`) gave 390 (worse). Target in the first block: `addiu $s2,1` comes before `move $s7,$v0` and the $a0 for the second call is moved from $s2 after the increment, so the first call's result is copied to $s7 after the second pointer bump. Next step: from the saved best (get_candidate base=saved_best), try holding the first call's result in a temp declared after the increment, i.e. write `temp_s2_2 += 1; temp_s7 = ...` only if equivalent; otherwise leave it.",
-  "by": "claude-haiku-8",
-  "created_at": 1795948340.3924139,
-  "score_before": 190,
-  "score_after": 190
- },
- {
-  "function": "readTrackGrid",
-  "text": "Best 105 (99.2%). Sawed 190\u2192170 by writing the two header 1-byte reads and the loop byte read as `func_80047724(p++, 1)` (increment inside the argument expression, scheduled just before the `jal`), and 170\u2192105 by splitting `p += 6 + prod*2` into `p += 6; p += prod*2;` (fixes `addiu/sll/addu` order). Remaining 2 rows, unchanged across many source variants: target has `addu $s2,$a0,$zero` (missing in ours) and `addiu $s2,$s2,1` where ours emits `addiu $s2,$a0,1`. Tried with no effect: s32 vs u8* vs void* for arg0, s32 vs u8* for the cursor p, explicit `(u8*)p++` casts, an `old = p; p++; func(old,1)` local, compiler flags (-O2 worse, gcc-2.7.2-kmc worse), try_local_repairs (no improvement). Previous agents independently hit the same 2-row wall (see notes). m2c draft's prologue (`temp_s2 = arg0 + 1;` computed before `func(arg0,1)`) and `var_a0 = p; p++; func(var_a0,1)` loop form are the closest untested structural leads.\npost-increment argument expressions; s32/u8*/void* parameter and cursor types; `old = p; p++; func(old,1)` local; split compound increment; compiler flag/compiler experiments; local repairs\n190\u2192170\u2192105; remaining target-only `addu $s2,$a0,$zero` + `addiu $s2,$s2,1` never produced",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795950442.641909,
-  "score_before": 190,
-  "score_after": 105,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0439d358848ad1e21692a5b0f67627ad3478ffd56603a01c4d31a0883e90066f"
  }
 ]
