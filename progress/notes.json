@@ -3808,6 +3808,15 @@
   "score_after": 347
  },
  {
+  "function": "parseRomDecimal",
+  "text": "Small-model attempt at func_80039BEC: 3 tries.\n  best 370 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 530 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 970 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1174 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3493 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved C 460 -> 370 (profile 0): the byte pointer starts at &sp10[var_s1] before the digit loop. Left: the buffer base register (target keeps sp+0x10 in s3 and reuses it), and the accumulation loop's index register (target uses a0 and s0 as the divisor); a separate index variable scored 614 and a len>0 guard alone 384.",
+  "by": "manual-c9c03079644d4006",
+  "created_at": 1795776956.112705,
+  "score_before": 460,
+  "score_after": 370,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:1878bd83e798a25ec2b9a0dfe8b943016074b96efbc6af5de1e983e3e4e15cfa"
+ },
+ {
   "function": "updateRaceObjectSpacing",
   "text": "Small-model attempt at func_8006FEBC: 3 tries.\n  best 1169 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 1399 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1599 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2079 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 6579 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nClean rewrite (typed offsets, separate store offsets) scored 1169-3000, worse than the saved 888; the target keeps the arg in s3 and hoists nothing beyond the loop index, the rewrite hoists two global bases. Left: the saved C's structure with its stored-offset temporaries.",
   "by": "manual-2e9d0cf8b9c94ba5",
@@ -6060,7 +6069,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:1472b74976dad9ad65034a6d1656c00dfd03c31bec7b5f10427b419974475d90"
  },
  {
-  "function": "func_800319D8",
+  "function": "keypadToCharIndex",
   "text": "First switch and guards match; second switch is the sole structural mismatch. Target assigns constants 0..6 to v0 in each arm, jumps to one tail that performs addu v0,a2,v0 then narrows by sll/sra 24. Draft sums inside each arm, producing per-arm sll/sra and addu with constants. Compile baseline is score 1915; direct constant returns and direct var_a2+constant returns compile identically to baseline. Local declaration order repairs had no effect. The redraft context argument expects C declarations, not prose.\nCommon goto return, operand reversal, constant returns per arm, direct sums per arm, and declaration-order repairs.\nNo instruction change; all variants remained score 1915. Each arm still narrows its own sum instead of assigning a constant and sharing one tail.",
   "by": "opencode-hungerg-free-1",
   "created_at": 1795905084.1299121,
@@ -6700,7 +6709,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:e3a5699a681442938d4ed30967da714d286ed23a0b44c8323c0249a768aca474"
  },
  {
-  "function": "func_800F12FC",
+  "function": "updateHudPanelPulse",
   "text": "Current compiler metadata is gcc-2.8.1-pm-sn-as, but the C scores 1010 there. Rechecked sn-n64-272-0001-as0004 with -G0 -mips3 -O1 -mgas -meb -mhard-float scores only 120: all instructions/registers match except the two `lui $v0,0x8000` instructions, which target schedules before `trunc.w.s` but candidate schedules after `mfc1`. Tried separate OR assignment, addition, XOR, swapped OR operands, unsigned casts/locals, direct/negated/no-else/ternary branches, reused declarations, -g, and split float subtraction; none improved 120. O2/O3/G8 flag variants were worse.",
   "by": "opencode-hungerg-free-2",
   "created_at": 1795913447.370917,
@@ -9886,7 +9895,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
  },
  {
-  "function": "func_800319D8",
+  "function": "keypadToCharIndex",
   "text": "Matched (79 instructions, byte-identical). Key: the second switch needs one `break` per arm assigning a constant to var_v0, then a single `return (s8)(var_a2 + var_v0);` after the switch, with `default: return -1;`. The target shares one addu/sll/sra tail; per-arm returns do not match.",
   "by": "claude-haiku-1",
   "created_at": 1795918172.297833,
@@ -12033,7 +12042,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bc9e61433551ce356f5398c391c04635fb0ac5ae462f30fafac5c5fbaab020e1"
  },
  {
-  "function": "func_800F12FC",
+  "function": "updateHudPanelPulse",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-272-0001-as0004 the candidate scores 120; the only diff is the two `lui $v0,0x8000` placements (target schedules them before trunc.w.s, candidate after mfc1). This session tried moving the 0x80000000 OR into a separate `red |= 0x80000000;` statement in the else branch: still 120, no change. Next step: try a version that hoists the bias into a local (e.g. `u32 bias = 0x80000000;` declared at top) so GCC hoists lui before the float compare.",
   "by": "claude-haiku-2",
   "created_at": 1795921001.694072,
@@ -12651,7 +12660,7 @@
   "score_after": 690
  },
  {
-  "function": "func_800F12FC",
+  "function": "updateHudPanelPulse",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-272-0001-as0004 the saved candidate scores 120. Only diff: two lui $v0,0x8000 are placed before trunc.w.s in target, after mfc1 in candidate. Tried hoisting 0x80000000 to a top local (310, worse) and an unsigned temp in else branch (130). Earlier OR/add/xor variants stayed at 120.",
   "by": "claude-haiku-5",
   "created_at": 1795921989.0098822,
@@ -14151,7 +14160,7 @@
   "score_after": 2760
  },
  {
-  "function": "func_800F12FC",
+  "function": "updateHudPanelPulse",
   "text": "Under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float the saved candidate scores 120 (98.5%), not a match. Its only diff: target places each `lui $v0,0x8000` before `trunc.w.s`, candidate after `mfc1`. Tried this session: `(s32)((u32)(x - D) | 0x80000000u)` in the else arms under that profile: 2730, much worse (changes the branch structure). Under the function's own profile the candidate scores 1010 (target uses bc1t and ldc1 for the double). Next step: keep the `| 0x80000000` form but move the OR onto the trunc result in each else arm, or test sn-n64-272-0004 for the lui placement.",
   "by": "claude-haiku-3",
   "created_at": 1795930436.916105,
@@ -55069,14 +55078,5 @@
   "created_at": 1796536256.092441,
   "score_before": 12374,
   "score_after": 12374
- },
- {
-  "function": "parseRomDecimal",
-  "text": "Small-model attempt at func_80039BEC: 3 tries.\n  best 370 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 530 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 970 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1174 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3493 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved C 460 -> 370 (profile 0): the byte pointer starts at &sp10[var_s1] before the digit loop. Left: the buffer base register (target keeps sp+0x10 in s3 and reuses it), and the accumulation loop's index register (target uses a0 and s0 as the divisor); a separate index variable scored 614 and a len>0 guard alone 384.",
-  "by": "manual-c9c03079644d4006",
-  "created_at": 1795776956.112705,
-  "score_before": 460,
-  "score_after": 370,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:1878bd83e798a25ec2b9a0dfe8b943016074b96efbc6af5de1e983e3e4e15cfa"
  }
 ]

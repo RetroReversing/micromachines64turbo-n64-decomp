@@ -4,7 +4,7 @@ s32 drawHudText(void *, void *, s32);
 s32 copyString(void *, s32);
 void *getHudString(s32);
 s32 func_800EAF64(s16, s16, s16, s16, s32);
-s32 func_800F12FC(s32);
+s32 updateHudPanelPulse(s32);
 s32 func_8022489C_code_80222D60(void *, s32, s16);
 s32 drawMenuCursor(void *, void *, s32);
 s32 func_80225034_code_80222D60(void *, s32, s32);
@@ -51,8 +51,8 @@ void func_800F143C(void) {
     (*(s32 **)((s8 *)&D_80125F90 + 4)) = getHudString(0x1B);
     (*(s32 **)((s8 *)&D_80125F90 + 8)) = getHudString(0x1C);
     (*(s32 **)((s8 *)&D_80125F90 + 0xC)) = getHudString(0x1D);
-    func_800F12FC((*(s32 *)((s8 *)raceHudBase + 0x488)));
-    func_800F12FC((*(s32 *)((s8 *)raceHudBase + 0x48C)));
+    updateHudPanelPulse((*(s32 *)((s8 *)raceHudBase + 0x488)));
+    updateHudPanelPulse((*(s32 *)((s8 *)raceHudBase + 0x48C)));
     if ((u8) (*(u8 *)((s8 *)gameState + 0x6E)) >= 5U) {
         var_s2 = 0;
         do {
