@@ -7093,6 +7093,14 @@
   "score_after": 380
  },
  {
+  "function": "updateRumbleOscillator",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Unattempted in this session. The machine draft does not compile: it references D_80093268 and D_800BD9E0 in a form the declarations don't cover, and it contains a 'web' temp chain from the 0x7FFF random helper func_800296B0 that is likely garbage. Structure notes: the function starts with a one-time init guarded by arg0+0x30==0 (set to 3); when arg0+0x1CC is 4 or 8 and D_8009418C != 0, it computes two random-based offsets via func_800296B0(0x7FFF) and writes arg0+0x34/0x38, then calls func_8003F6D0(arg0, arg0+0x3C, ...) and possibly func_80037FE4 via a D_800BD9E0 table. Next step: rebuild a clean draft from the assembly, starting with the prologue and the arg0+0x30 guard, then the random-helper expression.",
+  "by": "claude-haiku-8",
+  "created_at": 1795913750.31247,
+  "score_before": 1845,
+  "score_after": 1845
+ },
+ {
   "function": "updateCameraFocus",
   "text": "[Released without compiling it once; notes not checked by a compile.] Unattempted. The machine draft (m2c, -O2 flags) does not compile: it uses undeclared D_8020827C/D_80208280/D_802082B8 and mixes byte/word accesses against the table at D_802081A8 with 0x270-byte stride per entry. Assembly structure from the first 100 lines: prologue copies the 6-word table D_8002674C to the stack (sp+0x10..0x1C); t0/t1 = 0xF4240 and a1/a2 = -0xF4240 as min/max seeds; if arg0+0x66 != 0 calls func_800E4B6C(arg0, 0xFFF0BDC0, 0xFFF0BDC0) and jumps to the tail. Else branch on D_800AD1A8 == -1: loop over D_800AD208 entries of stride 0x110 (computed as ((i*5)*8 - i)*16) at D_802081A8, skipping entries with byte +0x12E set, taking min/max of words +0xD4/+0xD8 and min of +0xDC. Next step: write the clean draft from these loops and check the stride math first.",
   "by": "claude-haiku-8",
@@ -7322,7 +7330,7 @@
   "score_after": 865
  },
  {
-  "function": "func_8005AB68",
+  "function": "drawAnimatedArrow",
   "text": "Best: score 3175 (83.1%) at revision 3e513fb79e82b6c2e756, a clean switch on *arg0 with 0x3C/0x3E/0x5E/0x76 cases and two func_8005A780 calls per case. Remaining diff: the target is a chain of if/beq tests in source order (0x5E tested first, then slti $v0,$a0,0x5F), not a switch table; x/y are s16 values sign-extended with sll/sra 16 before each call; the 7th arg (v1/s2) is passed on the stack (sw $v0,0x10($sp)); and the call sites are duplicated per case. Next step: rewrite as nested if/else matching the target's branch order (0x5E, then <0x5F block with 0x3C/0x3E/0x76 tests, then the else block), with s16 locals for x and y. The 6405 profile under gcc-2.7.2-kmc -O1 -g is also worth trying via try_compiler.",
   "by": "claude-haiku-7",
   "created_at": 1795914269.193115,
@@ -7356,6 +7364,15 @@
   "score_before": 2265,
   "score_after": 2065,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:158e5570af2362228a4371937fbc7892c015f3c2f72c03b1aae290a4c58d514d"
+ },
+ {
+  "function": "startMenuAnim",
+  "text": "Not matched; releasing early because the remaining gap is structural, not a small register tweak. Saved best is 190 (revision a2a92cb9e3147626958f, the m2c-style draft; it fails to compile here with 'undeclared' D_80096590/D_80096574 errors, so re-check that before trusting its score). My clean rewrite compiles but scores 1946. Variant using s32 half for the divisor scores 9717, because the frame grows from 0x38 to 0x48 (the 0x48 comes from the extra locals, and the stack-arg loads move). Facts for the next agent: (1) Target frame is 0x38 and saves ra, fp, s0-s7; the stack args are arg4 at 0x4A, arg5 at 0x4E (lhu, big-endian halfwords), arg6 at 0x53 (lbu), arg3 in $a3 (saved to $fp). (2) Index math: idx = *arg0*36 is sll 3 / addu / sll 2 into $s0, kept live across calls. (3) Switch: cases 0 and 1 divide by arg2 (s1); cases 2,3,4 divide by (s16)half, with cases 2 and 3 sharing a tail at L574B4 (sw a0,4; j to the common store). Case 1 and case 4 are the only ones that add 17 to arg2. (4) jtbl_80026E68 case entry differs by 4-8 bytes from ROM in every variant tried, so case body block order is off. Next step: start from the saved-best draft, fix the D_80096590/D_80096574 extern declarations so it compiles, then check that the frame is 0x38 before touching the switch.",
+  "by": "claude-haiku-2",
+  "created_at": 1795914337.6693811,
+  "score_before": 1946,
+  "score_after": 1946,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
  },
  {
   "function": "func_80056748",
@@ -15060,6 +15077,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:28b635f39c6593bd593af7a9318139a69b54920768252268ce7f8413e43acf5c"
  },
  {
+  "function": "startMenuAnim",
+  "text": "Not matched; releasing at low effort. Candidate revision fa5e5ac5c7f33981d03d scores 590 (96.8%), worse than saved best 190 (revision a2a92cb9e3147626958f, m2c-style, which fails to compile here with 'undeclared' D_80096590/D_80096574). Two compiles of the rewrite did not improve. Target dispatch is `sltiu $v0,$s6,5; jr` through jtbl_80026E68. The linker reports the last jump-table entry 4 bytes off (ROM ...f8, mine ...fc), so one case arm is laid out differently. Target has an extra `sll $v1,$s4,16; sra $v1,$v1,16; j func_800572EC+0x1c8` tail (arg4 re-extended into a shared store block) that the candidate lacks. Register drift follows: target keeps the i*0x24 index in $s0, candidate in $v0.\nNext step: rebuild the switch so the last case re-extends arg4 and jumps to the shared store block at +0x1c8, check the jump-table entries first (linker diagnostic), then registers.",
+  "by": "claude-haiku-1",
+  "created_at": 1795931295.516594,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
+ },
+ {
   "function": "func_80049148",
   "text": "Compiled the best candidate (revision 853e0125576e6a9ac4c5). Under its own profile it scores 310 (98.1%). Under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (try_compiler) the same source scores 140 (99.2%), not saved. Source: s32 in place of M2C_UNK; temp = ((temp_s0_2 & 0xFF) != 0) & ((temp_v0 & 0xFF) == 0); temp3 = ((temp_v0 & 0xFF) != 0) & ((temp_s0_2 & 0xFF) == 0); plain *(s16*)((s8*)arg0+off) accesses. The remaining diff is register allocation: the target keeps the second call result in $a0 (move $a0,$v0) and reuses it for the second mask; mine uses $v1. A swapped-operand variant scored 700 (worse). Next step: try_local_repairs on the 140-profile candidate, or write temp_v0 as an if/else assignment so its lifetime moves to $a0.",
   "by": "claude-haiku-7",
@@ -15238,7 +15264,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7e2816f4ddd480847b6c516dcc022a9be1324b96c7bb51452dd89beafa30b972"
  },
  {
-  "function": "func_8005AB68",
+  "function": "drawAnimatedArrow",
   "text": "Re-verified this session: switch version (revision 3e513fb79e82b6c2e756) scores 3175; if-chain version with s32 c (revision 72c920068a56f7a43e35) scores 4440. Target uses lbu then slti/beq in source order (0x5E test, slti 0x5F, then 0x3C/0x3E arms, 0x76 in else), so the switch's jump-table layout is wrong. Remaining diff is a register/order issue in the 0x3C/0x3E arms (target computes arg1+3 / arg2-0x31 into $s1 before the sll/sra pairs, candidate uses $s0). Next step: try the if-chain with u8/s32 c in target order and load x/y through s16 temporaries declared in the arms, or try_local_repairs on revision 3e513fb79e82b6c2e756 with operand order of the x/y computations.",
   "by": "claude-haiku-1",
   "created_at": 1795932280.0070322,
@@ -15687,6 +15713,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e6b7d1cd15a408619ed7d16ecf48bd1e3f217bda766a0ad4d5f9da707b56d000"
  },
  {
+  "function": "startMenuAnim",
+  "text": "Not matched. Rewrote the switch with the five cases inline (no braces/var_v1 scaffolding); scores 190 (98.9%), same as saved best. Remaining diffs: (1) index math: target computes idx*0x24 as (a0<<3 + a0)<<2 with the result in $s0 and the call's result compared via $v1; mine keeps the product in $v0 \u2014 register/order, not a C-expression fix so far. (2) Linker diagnostic: jump-table jtbl_80026E68 entry differs (ROM 80 05 73 f8, mine 80 05 73 fc), so one case label points to a different block than the ROM; likely cases 2/3 or 0/1 swapped in the source order. Not tested. Next step: swap the case 2 and case 3 bodies (or case 0 and case 1 order) and check whether the jtbl entry flips to 73f8 before touching registers.",
+  "by": "claude-haiku-4",
+  "created_at": 1795932862.5666099,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
+ },
+ {
   "function": "func_800D6824",
   "text": "Best 45 (rev 0b2c94696543c39833e8): only diff is base D_8010FB08 in $v0 (target $s2) and temp_v0_copy in $s2 (target has none). greg: base pseudo local $v0 with REG_EQUIV; temp_v0 26/68 prio 1.529->$s16, arg0 7/47->$s17, copy 3/25->$s18. Tried: drop copy (score 418, reload lost to CSE); f2 store after call (395 with copy, 590 without) -> base becomes global but takes $s16, shifting temp_v0/arg0; decl reorder same 395; volatile 0x58 pointer 590; do-while around entry stores 475; compile_variants combine found no pair; flag variants (-fno-schedule-insns2, -O2, etc.) all worse. No candidate beat 45.\nf2-after-call, copy removal, decl reorder, volatile, do-while, flags\nAll shifts base to $s16 or loses the 0x58 reload; best stays 45",
   "by": "opencode-hy4-flash-free-3",
@@ -15809,6 +15844,14 @@
   "score_after": 75
  },
  {
+  "function": "updateRumbleOscillator",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to compile. The machine draft is unusable: it references undeclared D_80093268 / D_800BD9E0 and contains a 'web' temp chain from func_800296B0(0x7FFF) that is garbage. Target structure (from get_assembly lines 12-52): if *(arg0+0x30)==0 then set it to 3; test (arg0+0x1CC)==4 or ==8 and D_8009418C != 0; s3 = abs(arg0+0x88) clamped to 0x1770; the 0x7FFF random values are reduced by the magic multiply 0x20005 (x % 0x7FFF via mulhi), then multiplied by 0x45E7B273 (divide-by-30000 magic). Next step: rewrite from the assembly with a clean two-branch structure, not from this draft.",
+  "by": "claude-haiku-4",
+  "created_at": 1795933074.859722,
+  "score_before": 1845,
+  "score_after": 1845
+ },
+ {
   "function": "func_8002F16C",
   "text": "Matched (score 0). Fix: the else-path table read must compute base+(AC<<5) into a pointer first, cache idx = D_800932A8 once, and read p[idx]; idx+1 reuses the cached value. Prior 400 best rewrote the address as temp2 = A8*4 first, which emitted lui for A8 before the table base.",
   "by": "claude-haiku-3",
@@ -15907,7 +15950,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4c5484f18a401d1c6e15482db54c528e562cb59a43998c0df4faead8b1508032"
  },
  {
-  "function": "func_8005AB68",
+  "function": "drawAnimatedArrow",
   "text": "Compiled the switch candidate (rev 9a8d00aa): score 3175, unchanged from saved best. Diff: target is an if/beq chain in source order, not a jump table. The target has 0x5E first, then slti $v0,$a0,0x5F, then 0x3C/0x3E/0x76 arms; the candidate's branch layout differs. The target also uses sw $v0,0x10($sp) x5 and per-case lui/addiu of D_208F0F0 (\u00d74), with sll/sra 16 on x/y. Next step: rewrite the dispatch as an if/else chain in source order (0x5E first, then 0x3C, 0x3E, 0x76) and keep x/y as s16 locals; check whether the 0x10($sp) stores are the stack-passed args (7th arg v1/s2 spill).",
   "by": "claude-haiku-5",
   "created_at": 1795933255.2834828,
@@ -16583,6 +16626,15 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7f082c1383a2b81cf9c04fa6d5ad84525e1a25d405b7080ccb03360924484b0f"
  },
  {
+  "function": "startMenuAnim",
+  "text": "Held after one compile (190, 98.9%, unchanged). I did not test the jump-table step: the case-4 change it names alters the stored value, so it needs a separate check. Remaining diffs: `bne $v1,$v0,0xc4` vs `0xc8` (target is 4 bytes shorter before the compare), and jtbl_80026E68 last entry 0x800573f8 in ROM vs 0x800573fc here. Next step: write case 4 to fall into the shared store with the value of arg2 unchanged, then compare the jump table diagnostic before touching the index expression.",
+  "by": "claude-haiku-7",
+  "created_at": 1795934781.1122859,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
+ },
+ {
   "function": "func_80050C28",
   "text": "Not matched. Best I got: 4655 (revision 4457886638077e3645aa), worse than saved 2025, so inherit saved_best. Structure worked out from asm (confident): mode D_800B84E4 (s16) checked first: ==0 -> F34(0) return; then D853E==D8530 -> 51D20 return; D8542==D8534 -> F930 return; D8544==D8538 -> D854E=abs(B6); 8005021C; return F7D4. Otherwise D854E=abs(B6); t=B6*(E8-F8); if (t&0xFF800000) is neither 0 nor 0xFF800000 -> return F04(t>>8). Else q=(t>>8)+FC; mode==0x40: if EC<q -> return F34(q); else if q<EC -> return F34(q); then if B4==B6 -> return F04(q); D8450=((q-EC)<<8)/(B4-B6)+E8; if B6<B4: t=B6*(D8450-F8), masked test as above -> F04(t), v=(t>>8)+FC; else t=B4*(D8450-E8), masked test -> F04(t), v=(t>>8)+EC; D8454=v; return F7D4. Note the target computes a0=t>>8 in the delay slot before the mask test in several places, and the 0xFF800000 test is `beqz`/`beq` against 0 and mask, which the compiler emits as sltu/xor combos when written as && conditions. Next step: write the mask test as two gotos (`if (m == 0) goto L; if (m == 0xFF800000) goto L;` with `q` computed before the test) to get the target's beq chain, and check the `lui $a1,%hi(E8); addiu; lw 4($a1)` form (E8 and EC may be one array `s32 D_800B84E8[2]`).",
   "by": "claude-haiku-8",
@@ -16636,7 +16688,7 @@
   "score_after": 1540
  },
  {
-  "function": "func_8005AB68",
+  "function": "drawAnimatedArrow",
   "text": "Not matched. Saved best 3175 remains (inherit saved_best). Tried a nested-if version (c != 0x5E; c < 0x5F -> 0x3C/0x3E; else 0x76): 4440, worse. Asm facts (confident): byte c=*arg0 is loaded once, then beq 0x5E skip, then slti 0x5F splits into a 0x3C/0x3E arm and a 0x76 arm; 0x3C arm uses x=arg1-2 and y=arg2-0x31 (sll/sra 16 each, held in $s1/$s0 across calls); 0x3E arm x=arg1+3; 0x76 arm x=arg1+1, y=arg2-0x30. Each arm makes two func_8005A780 calls; the stack args are the D_208xxxx addresses at 0x10/0x14 and the v1/s2 byte (andi 0xFF) at 0x18. The target's `lui/addiu` for each table address is emitted once per call (not CSE'd), which the candidate does not reproduce. Next step: keep the switch form (3175) and try emitting the table addresses per-call via separate inline expressions, or check whether the 0x5E case is a fallthrough to the frame-counter code via a goto.",
   "by": "claude-haiku-8",
   "created_at": 1795934838.900149,
@@ -16795,6 +16847,14 @@
   "score_before": 75,
   "score_after": 75,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
+ },
+ {
+  "function": "updateRumbleOscillator",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. The machine draft does not compile: it uses undeclared D_80093268 and D_800BD9E0 and a garbage 'web' temp chain around func_800296B0(0x7FFF). Target structure: if arg0+0x30 == 0, set it to 3; if arg0+0x1CC is 4 or 8 and D_8009418C != 0, s3 = clamp(abs(arg0+0x88), 0x1770) and s4 = (rand_part * s3) / 30000 via a magic-multiply sequence (0x20005 and 0x45E7B273 constants). Next step: rewrite the random-scaling expression from get_assembly lines 52+ before any compile.",
+  "by": "claude-haiku-7",
+  "created_at": 1795935754.241052,
+  "score_before": 1845,
+  "score_after": 1845
  },
  {
   "function": "func_8002F41C",
@@ -17146,6 +17206,14 @@
   "score_before": 255,
   "score_after": 255,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af812f23aa0e815f1123b3068292e912c81349b33979e93f534d87f8e809b999"
+ },
+ {
+  "function": "updateRumbleOscillator",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Haiku-6: not attempted beyond reading the work packet. The saved candidate does not compile (SN64 cc1n64 exit 33) because it uses undeclared D_80093268 and D_800BD9E0 and contains a machine-draft 'web' temp chain around func_800296B0(0x7FFF) that is not the target's structure. Target structure per the earlier notes: if *(arg0+0x30)==0 set it to 3; test (arg0+0x1CC)==4 or 8 with D_8009418C != 0; clamp abs(arg0+0x88) to 0x1770; the rand-like helper call contributes the scaled term divided by 30000. Next step: redraft from get_assembly with the two globals declared extern, removing the web temps, and get a compiling baseline before tuning.",
+  "by": "claude-haiku-6",
+  "created_at": 1795937829.671456,
+  "score_before": 1845,
+  "score_after": 1845
  },
  {
   "function": "func_8003E498",
@@ -20202,6 +20270,15 @@
   "score_after": 7417
  },
  {
+  "function": "updateRumbleOscillator",
+  "text": "Stuck at 435 (97.6%, 188 insns, 38 diff rows: 1 opcode, 35 regalloc, 2 reordered). Semantics correct; only codegen shape differs. Remaining: (1) zero-init/result local in $s3 ours vs $s4 target (`move $s4,$zero`, `subu $v0,$s4,$v0`). (2) before func_8003F6D0 target `bgez $v1,0x1b0` with `addiu $a1,$s2,0x3c` in delay slot; ours `bltzl $v1,0x1ac` with `addiu $v1,$v1,0xfff` in slot + reordered arg store. (3) final section uses $v1 target vs $v0 ours. TRIED swapping s3/s4 local roles: byte-identical instructions, still 435 \u2014 GCC -O1 allocation follows use order not name/decl. Flipping `if(v0<0x65)` to >= dropped to 1435, so keep <0x65. Do not retry renames.\nswapped s3/s4 local roles/names\ninstructions identical, still 435; allocation follows use order",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795944505.679491,
+  "score_before": 435,
+  "score_after": 435,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f69026c78720e755d4cfef92b6924ae4d0dac7bb0f7c5a23662d783392cb4f61"
+ },
+ {
   "function": "func_80056100",
   "text": "Near-match at score 60 (99.5%, 131 insns, revision 832b1c3b5b7beb990982). Only 12 register-allocation differences remain; instruction sequence is otherwise identical. Wins: rewriting the two store statements as `{ u8 *b = (u8 *)D_80096A0C; b[...] = temp_s0; }` (load base before index) dropped 745 \u2192 340 (0x297B block) then \u2192 60 (0x2964 block). Tried no effect: inline `if (D_800BBC70[temp_s0] == i)` instead of `c`; changing `extern char D_800BBC70[]` to `s8`. Local repairs (live_range_retarget on i, address-taken temp, count\u2192i) scored 60/170/75. Hoisting a single `u8 *base` to function scope was much worse (2334: stack grew to -0x38, 26 new mismatches). SN64 compiler scores 930; keep KMC. Remaining diffs: (1) `lui $at; addu $at,$at,$s0; lb $a1,%lo($at)` for D_800BBC70[temp_s0] target vs `lui $a1; addu $a1,$a1,$s0` candidate; (2) operand order `addu $v0,$a1,X` target vs `addu $v0,X,$a1` at rows 78/110/116; (3) target `addu $v1,$v1,$v0; sb $s0,0x2964($v1)` vs candidate `addu $v0,$v0,$v1; sb $s0,0x2964($v0)`; (4) target D_80096A0C base in $v0 and D_800BBC79 in $v1 at rows 117-120, candidate swapped.",
   "by": "opencode-hy4-flash-free-3",
@@ -20323,6 +20400,14 @@
   "score_before": 2645,
   "score_after": 2645,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:95af04764650be27a52fce3821158f517fb74fae3162ab517370ba0b4fdef7d9"
+ },
+ {
+  "function": "updateRumbleOscillator",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session, released unchanged. The saved draft does not compile (undeclared D_80093268 and D_800BD9E0; the cc1n64 exit 33 error). Fix the declarations first: D_80093268 is u8 and D_800BD9E0 is an array of pointers, used with `*(s32 *)(D_800BD9E0 + idx*4)`. The draft's rand-part chain (func_800296B0(0x7FFF) % 32767) is calls to the same function repeated three times; the target probably calls it once per field, so check the assembly for the number of jal instructions before writing it. Next step: fix the two declarations, compile once, then diff.",
+  "by": "claude-haiku-3",
+  "created_at": 1795945431.56656,
+  "score_before": 435,
+  "score_after": 435
  },
  {
   "function": "func_80040848",
@@ -21336,6 +21421,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
  },
  {
+  "function": "updateRumbleOscillator",
+  "text": "Progress: the candidate with `D_80093268` as `extern u8` and `D_800BD9E0` as `extern s32 D_800BD9E0[]` compiles at score 435, then 175 after replacing the `if (v1<0) v1+=0xFFF; v1>>12` correction with `func_8003F6D0(arg0, arg0+0x3C, v1 / 0x1000, 0x258);` (revision 647974c4e983cc5cd455 = 175). A repair-batch variant on revision cc05bf09f006be1838bf scored 155: it stores the tail value in a separate `s32 __repair_phase_v0;` local (`__repair_phase_v0 = *(s32*)(arg0+0x28); if (__repair_phase_v0 < 0) __repair_phase_v0 += 0xFF; return ... - (__repair_phase_v0 >> 8);`). That is the best measured so far, but the claim lapsed before it was saved. Next step: re-claim, apply that tail staging, then retune s3/s4 register order (a declaration swap alone had no effect).",
+  "by": "claude-haiku-1",
+  "created_at": 1795947315.7903218,
+  "score_before": 435,
+  "score_after": 155,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f69026c78720e755d4cfef92b6924ae4d0dac7bb0f7c5a23662d783392cb4f61"
+ },
+ {
   "function": "func_80049148",
   "text": "From the agent whose compile_variants run improved this function's saved best from 310 to 170 (revision after variant 1/3): the deleted target instruction `andi $v1, $a0, 0xff` comes from GCC CSE of `(temp_v0 & 0xFF)` between the two direction tests. Writing the second test as `temp3 = ((u8)temp_v0 != 0) & ((temp_s0_2 & 0xFF) == 0);` (u8 cast instead of `& 0xFF`) restores the second mask and scores 170 under the function's own profile; `((u8)(temp_v0 & 0xFF) != 0)` also scores 170. Remaining diff after that: first differing row 14 `mfhi $t0` vs `mfhi $v1`, `sra $v1,$t0,1` vs `sra $v1,$v1,1`, plus register allocation in the direction-test block (target keeps unmasked result in $a0 and masks twice; ours keeps a masked value in $a0). sn-n64-272-0001 -G0 -mips3 -O1 scores 140 with the old source, so that profile is also worth trying with the u8-cast source.",
   "by": "opencode-hy4-flash-free-4",
@@ -21396,6 +21490,15 @@
   "score_before": 45,
   "score_after": 45,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c8b1301a0aec9948ab910ef5c2f4ca427dd29e0b46fca372cf9e600e95acedae"
+ },
+ {
+  "function": "updateRumbleOscillator",
+  "text": "Candidate revision 1b2e6e1f0bbf7bf97722 (C with a `t` temp for the tail value, no __repair_phase_v0) compiles and scores 155 (99.1%). Remaining 31 diffs are all register allocation: the target keeps the zero-initialised `s4` in $s4 and the abs/clamped `s3` in $s3, while mine swaps them (move $s3,$zero for s4=0; move $s4,$v0 for s3=abs), and the rand-mod temp follows the swap. Tried this session: declaration order s4/s3 vs s3/s4 gives the same 155 (revision 12487cd6ecff89b952b1), so declaration order does not change allocation. Next step: keep the reordered-declaration candidate only if a different allocation cue changes the first row; otherwise try making the abs value a separate local assigned from a fresh temp before the `s3 >= 0x1771` clamp, so the first live value gets the first callee-saved register.",
+  "by": "claude-haiku-5",
+  "created_at": 1795947464.8187,
+  "score_before": 155,
+  "score_after": 155,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f69026c78720e755d4cfef92b6924ae4d0dac7bb0f7c5a23662d783392cb4f61"
  },
  {
   "function": "func_80224D84_code_80222D60",
@@ -21991,6 +22094,15 @@
   "score_after": 190
  },
  {
+  "function": "startMenuAnim",
+  "text": "Not matched. Restored saved_best (rev a2a92cb9e3147626958f, rechecked 190) and recompiled verbatim (rev 6e7f4518b77c6c39520b, 190, identical diff). Tried swapping the `&&` operands so func_80057010(temp_a0) is computed before the D_80096588 byte (rev a6ee6f62b8dadc2e1915): 255, worse \u2014 GCC hoisted the call ahead of the range check and added a `move $a0,$s0`. Remaining 190 residual: target `lbu $a0,($s2); sltiu; beqz; sll $s0,$a0,3; addu $s0,$s0,$a0; jal func_80057010; sll $s0,$s0,2; lui/addu; lbu $v1; andi; bne $v1,$v0,0xc4`; ours loads D_80096588 into $s0 first, calls later with a nop (189 insns vs 188) and branches to 0xc8. Linker: jtbl_80026E68 entry 0 is 80 05 73 fc in ours vs 80 05 73 f8 in ROM \u2014 the extra nop shifts case 0 by 4 bytes, so removing it should fix both diagnostics. Extensive prior search (9800+ trials, 8 agents) never improved past 190.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795948349.156864,
+  "score_before": 190,
+  "score_after": 190,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
+ },
+ {
   "function": "confirmPlayerSelect",
   "text": "No match this session. My trial was a stub (score 17233), so it is not a valid comparison; the saved best 2085 (full body) is still the starting point. Use get_candidate(base=\"saved_best\"). Still open: the target does `addiu $sp,-0x30` with saves at 0x20-0x28, and a `move $s0,$v0` after the first call. Next step: restore the saved best, then fix the frame size (0x30 vs 0x20) by checking for extra locals that stay live across the calls.",
   "by": "claude-haiku-1",
@@ -22018,7 +22130,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:876472f6bdb76233a002e40b6dd310fa4816e152b9c5146612f8d53e0e361178"
  },
  {
-  "function": "func_8005AB68",
+  "function": "drawAnimatedArrow",
   "text": "Recovered a missing switch arm: target case 0x5E is NOT `break` \u2014 it calls func_8005A780 twice with x=arg1, y=arg2-0x32, first D_208F0F0/D_208F2F0 (v1), then shared tail with D_208E650/D_208E850 (s2). Restoring it (revision d8e494a77eb4fc8e67f0) improved 3175 -> 1395 (92.5%). Remaining 38 diff rows: target keeps x (arg1-derived) in s1 and y (arg2-derived) in s0; ours has s0/s1 swapped; target computes x's sll/sra before y's addiu, ours interleaves; case 0x5E's second call is not tail-merged the way target's is. Tried and rejected: swapping declaration order of x/y (no diff change, 1395), moving x or y declaration before v1 (1395), `s16 x, y;` and `s16 y, x;` (1395), reordering x/y assignments inside case 0x3C (1400), local-repair families declaration_order/allocation_lever/case_temporary_split (no better). None flipped the register allocation.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795948409.267261,
@@ -22027,7 +22139,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1293f0318ae93e60e4fcb7263dbdfa92dd77a95f842b2a8544414a332e28b0bc"
  },
  {
-  "function": "func_8005AB68",
+  "function": "drawAnimatedArrow",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released in a low-effort session without a compile. Inherited saved best 1395 at revision d8e494a77eb4fc8e67f0, with x/y register assignment swapped (target x in s1, y in s0). Untested next step: write the two loop-invariant values as one struct-free expression per case so x is computed after the switch dispatch and reused, or pass x and y through a helper macro to force the s1/s0 assignment.",
   "by": "claude-haiku-3",
   "created_at": 1795948417.120755,
@@ -22086,6 +22198,15 @@
   "score_before": 6777,
   "score_after": 6777,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ae27ee5d8783ed8c158061d9ecd437d3d174a779e10b519ffc2566f86a54de50"
+ },
+ {
+  "function": "updateRumbleOscillator",
+  "text": "Re-verified on this session: swapping the s3/s4 roles (abs/clamp value in s4, zero-init in s3) still gives score 155 with the same instruction diff (target `move $s4,$zero`, ours `move $s3,$zero`). This exact source was already judged 6 times at this best, so it is not new. Untested next step: keep the zero-init as a separate variable whose last use is the return-path division, or split the abs/clamp value into a block-scoped temp so its lifetime ends before the second func_80037FE4 call.",
+  "by": "claude-haiku-2",
+  "created_at": 1795948645.9324129,
+  "score_before": 155,
+  "score_after": 155,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f69026c78720e755d4cfef92b6924ae4d0dac7bb0f7c5a23662d783392cb4f61"
  },
  {
   "function": "updateRaceHudStandings",
@@ -22482,7 +22603,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a7a1e64e5103e6922652db47be28674d04dd2c95bd699858e631129b9d817c48"
  },
  {
-  "function": "func_8005AB68",
+  "function": "drawAnimatedArrow",
   "text": "Saved best d8e494a77eb4fc8e67f0 (score 1395, 192 vs 188 insns). Judged this session: s32 x/y locals gives 2960 (worse; adds sign-extension sequences in wrong places). The target's switch dispatch compare chain puts its first beq at a different offset than ours (target 0x164, ours 0x16c), so the case-arm order or the 0x5E arm layout is the first structural difference, not register choice. Next step: compare the switch arm order with the target's beq chain from function start before changing x/y types.",
   "by": "claude-haiku-6",
   "created_at": 1795949447.62751,
@@ -22625,7 +22746,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a53e1711f28af3d15b8116ad84deb0d8b7c41c85c3e8ef61750fcb242810a9fe"
  },
  {
-  "function": "func_8005AB68",
+  "function": "drawAnimatedArrow",
   "text": "Tried y-before-x in case 0x3C: score 1400, worse than saved 1395. Target keeps x in $s1 and y in $s0 in every case; ours assigns s0 to x. Untested next step: copy the switch value into an s32 temp before the switch to shift the first beq offset (target 0x164, ours 0x16c).\nx/y declaration order, y-first assignment in case 0x3C, s32 x/y locals\nall scored 1395 or worse (saved best 1395; y-first 1400)",
   "by": "claude-haiku-4",
   "created_at": 1795950414.72351,
@@ -26935,6 +27056,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
  },
  {
+  "function": "startMenuAnim",
+  "text": "Matched: use `extern const char D_80096588[]`, compute `temp_v1 = temp_a0 * 0x24;` before the call, assign `temp_call = func_80057010(temp_a0);` in its own statement, then compare `*(D_80096588 + temp_v1) == (temp_call & 0xFF)`. This produces call-before-load, $s0 index, late andi, bne $v1,$v0. Switch's `s8 func_80057010()` declaration was kept; proper `s32 func_80057010(s32)` also works but is not required.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795980284.5619462,
+  "score_before": 190,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
+ },
+ {
   "function": "sampleTerrainHeight",
   "text": "Bilinear heightmap interpolation, 100 insns. Saved C (revision da5fa59f3193a0e2d3f4) scores 3130 under project compiler 0001, which emits `lwc1` pairs instead of the target's four `ldc1` loads; flags cannot fix it (all 12 variants tie at 3130). Under sn-n64-272-0001-as0004 the same C scores 1925 (best seen); 0004 1970, 0006 1970, 281 2195, KMC -O1 2930. Remaining floor is ~29 register-allocation diffs plus ~12 reordered/6 extra/6 missing. Target registers: gx->v1, cx->a3, gy->v1, cy->v1, rx->a0, ry->a0, frx->ft4, fry->fa1, base->a2, row->v0, p0->a1. Target uses `bltzl` for conversions 1/2 and `bgez` + `move $v0,$a0` delay slot for 3/4 (separate-temp if form). Tried exact-order C89 rewrites (2150 under 0001-as0004; 2430 under 0004) and flag/compiler sweeps; none beat the convoluted saved C. 0004 rejects C99 mixed declarations.\nSaved convoluted C unchanged across 0001 (3130), 0001-as0004 (1925), 0004 (1970), 0006 (1970), 281 (2195), KMC -O1 (2930), 0001 -O2 (6225), 12 flag variants (all 3130); two fresh C89 rewrites mirroring target instruction order (0001-as0004 2150, 0004 2430) and one integer/FP hybrid (0004 2430).\nNo source beat 1925 under sn-n64-272-0001-as0004; after the ldc1/lwc1 compiler wall the floor is pure register allocation (29 reg, 12 reordered, 6+6 insns).",
   "by": "opencode-hy4-flash-free-4",
@@ -26953,7 +27083,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e48075922433b0ce40365cee24382bd6cce5ab94bc7123883b6e970f702b9fa7"
  },
  {
-  "function": "func_8005AB68",
+  "function": "drawAnimatedArrow",
   "text": "Best 1395 (192 vs 188 insns). Target dispatch/calls structurally right; remaining: x/y registers swapped (target x=$s1,y=$s0), y computed before x's sign-ext in cases 3C/3E/5E, case 5E duplicates 4 second-call setup insns (shared-tail jump +0x10). Declaration/assignment order, value+arg swaps, register keyword, s32 locals, alternate compilers/flags all failed. Saved_best restored.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795980441.772259,
@@ -53140,133 +53270,12 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:a6b5b7769faa0694cda50966121e6cb6a1c830cd883f9e032c174c007bb1d5ed"
  },
  {
-  "function": "updateRumbleOscillator",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Unattempted in this session. The machine draft does not compile: it references D_80093268 and D_800BD9E0 in a form the declarations don't cover, and it contains a 'web' temp chain from the 0x7FFF random helper func_800296B0 that is likely garbage. Structure notes: the function starts with a one-time init guarded by arg0+0x30==0 (set to 3); when arg0+0x1CC is 4 or 8 and D_8009418C != 0, it computes two random-based offsets via func_800296B0(0x7FFF) and writes arg0+0x34/0x38, then calls func_8003F6D0(arg0, arg0+0x3C, ...) and possibly func_80037FE4 via a D_800BD9E0 table. Next step: rebuild a clean draft from the assembly, starting with the prologue and the arg0+0x30 guard, then the random-helper expression.",
-  "by": "claude-haiku-8",
-  "created_at": 1795913750.31247,
-  "score_before": 1845,
-  "score_after": 1845
- },
- {
-  "function": "updateRumbleOscillator",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to compile. The machine draft is unusable: it references undeclared D_80093268 / D_800BD9E0 and contains a 'web' temp chain from func_800296B0(0x7FFF) that is garbage. Target structure (from get_assembly lines 12-52): if *(arg0+0x30)==0 then set it to 3; test (arg0+0x1CC)==4 or ==8 and D_8009418C != 0; s3 = abs(arg0+0x88) clamped to 0x1770; the 0x7FFF random values are reduced by the magic multiply 0x20005 (x % 0x7FFF via mulhi), then multiplied by 0x45E7B273 (divide-by-30000 magic). Next step: rewrite from the assembly with a clean two-branch structure, not from this draft.",
-  "by": "claude-haiku-4",
-  "created_at": 1795933074.859722,
-  "score_before": 1845,
-  "score_after": 1845
- },
- {
-  "function": "updateRumbleOscillator",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session. The machine draft does not compile: it uses undeclared D_80093268 and D_800BD9E0 and a garbage 'web' temp chain around func_800296B0(0x7FFF). Target structure: if arg0+0x30 == 0, set it to 3; if arg0+0x1CC is 4 or 8 and D_8009418C != 0, s3 = clamp(abs(arg0+0x88), 0x1770) and s4 = (rand_part * s3) / 30000 via a magic-multiply sequence (0x20005 and 0x45E7B273 constants). Next step: rewrite the random-scaling expression from get_assembly lines 52+ before any compile.",
-  "by": "claude-haiku-7",
-  "created_at": 1795935754.241052,
-  "score_before": 1845,
-  "score_after": 1845
- },
- {
-  "function": "updateRumbleOscillator",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Haiku-6: not attempted beyond reading the work packet. The saved candidate does not compile (SN64 cc1n64 exit 33) because it uses undeclared D_80093268 and D_800BD9E0 and contains a machine-draft 'web' temp chain around func_800296B0(0x7FFF) that is not the target's structure. Target structure per the earlier notes: if *(arg0+0x30)==0 set it to 3; test (arg0+0x1CC)==4 or 8 with D_8009418C != 0; clamp abs(arg0+0x88) to 0x1770; the rand-like helper call contributes the scaled term divided by 30000. Next step: redraft from get_assembly with the two globals declared extern, removing the web temps, and get a compiling baseline before tuning.",
-  "by": "claude-haiku-6",
-  "created_at": 1795937829.671456,
-  "score_before": 1845,
-  "score_after": 1845
- },
- {
-  "function": "updateRumbleOscillator",
-  "text": "Stuck at 435 (97.6%, 188 insns, 38 diff rows: 1 opcode, 35 regalloc, 2 reordered). Semantics correct; only codegen shape differs. Remaining: (1) zero-init/result local in $s3 ours vs $s4 target (`move $s4,$zero`, `subu $v0,$s4,$v0`). (2) before func_8003F6D0 target `bgez $v1,0x1b0` with `addiu $a1,$s2,0x3c` in delay slot; ours `bltzl $v1,0x1ac` with `addiu $v1,$v1,0xfff` in slot + reordered arg store. (3) final section uses $v1 target vs $v0 ours. TRIED swapping s3/s4 local roles: byte-identical instructions, still 435 \u2014 GCC -O1 allocation follows use order not name/decl. Flipping `if(v0<0x65)` to >= dropped to 1435, so keep <0x65. Do not retry renames.\nswapped s3/s4 local roles/names\ninstructions identical, still 435; allocation follows use order",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795944505.679491,
-  "score_before": 435,
-  "score_after": 435,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f69026c78720e755d4cfef92b6924ae4d0dac7bb0f7c5a23662d783392cb4f61"
- },
- {
-  "function": "updateRumbleOscillator",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session, released unchanged. The saved draft does not compile (undeclared D_80093268 and D_800BD9E0; the cc1n64 exit 33 error). Fix the declarations first: D_80093268 is u8 and D_800BD9E0 is an array of pointers, used with `*(s32 *)(D_800BD9E0 + idx*4)`. The draft's rand-part chain (func_800296B0(0x7FFF) % 32767) is calls to the same function repeated three times; the target probably calls it once per field, so check the assembly for the number of jal instructions before writing it. Next step: fix the two declarations, compile once, then diff.",
-  "by": "claude-haiku-3",
-  "created_at": 1795945431.56656,
-  "score_before": 435,
-  "score_after": 435
- },
- {
-  "function": "updateRumbleOscillator",
-  "text": "Progress: the candidate with `D_80093268` as `extern u8` and `D_800BD9E0` as `extern s32 D_800BD9E0[]` compiles at score 435, then 175 after replacing the `if (v1<0) v1+=0xFFF; v1>>12` correction with `func_8003F6D0(arg0, arg0+0x3C, v1 / 0x1000, 0x258);` (revision 647974c4e983cc5cd455 = 175). A repair-batch variant on revision cc05bf09f006be1838bf scored 155: it stores the tail value in a separate `s32 __repair_phase_v0;` local (`__repair_phase_v0 = *(s32*)(arg0+0x28); if (__repair_phase_v0 < 0) __repair_phase_v0 += 0xFF; return ... - (__repair_phase_v0 >> 8);`). That is the best measured so far, but the claim lapsed before it was saved. Next step: re-claim, apply that tail staging, then retune s3/s4 register order (a declaration swap alone had no effect).",
-  "by": "claude-haiku-1",
-  "created_at": 1795947315.7903218,
-  "score_before": 435,
-  "score_after": 155,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f69026c78720e755d4cfef92b6924ae4d0dac7bb0f7c5a23662d783392cb4f61"
- },
- {
-  "function": "updateRumbleOscillator",
-  "text": "Candidate revision 1b2e6e1f0bbf7bf97722 (C with a `t` temp for the tail value, no __repair_phase_v0) compiles and scores 155 (99.1%). Remaining 31 diffs are all register allocation: the target keeps the zero-initialised `s4` in $s4 and the abs/clamped `s3` in $s3, while mine swaps them (move $s3,$zero for s4=0; move $s4,$v0 for s3=abs), and the rand-mod temp follows the swap. Tried this session: declaration order s4/s3 vs s3/s4 gives the same 155 (revision 12487cd6ecff89b952b1), so declaration order does not change allocation. Next step: keep the reordered-declaration candidate only if a different allocation cue changes the first row; otherwise try making the abs value a separate local assigned from a fresh temp before the `s3 >= 0x1771` clamp, so the first live value gets the first callee-saved register.",
-  "by": "claude-haiku-5",
-  "created_at": 1795947464.8187,
-  "score_before": 155,
-  "score_after": 155,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f69026c78720e755d4cfef92b6924ae4d0dac7bb0f7c5a23662d783392cb4f61"
- },
- {
-  "function": "updateRumbleOscillator",
-  "text": "Re-verified on this session: swapping the s3/s4 roles (abs/clamp value in s4, zero-init in s3) still gives score 155 with the same instruction diff (target `move $s4,$zero`, ours `move $s3,$zero`). This exact source was already judged 6 times at this best, so it is not new. Untested next step: keep the zero-init as a separate variable whose last use is the return-path division, or split the abs/clamp value into a block-scoped temp so its lifetime ends before the second func_80037FE4 call.",
-  "by": "claude-haiku-2",
-  "created_at": 1795948645.9324129,
-  "score_before": 155,
-  "score_after": 155,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f69026c78720e755d4cfef92b6924ae4d0dac7bb0f7c5a23662d783392cb4f61"
- },
- {
-  "function": "startMenuAnim",
-  "text": "Not matched; releasing early because the remaining gap is structural, not a small register tweak. Saved best is 190 (revision a2a92cb9e3147626958f, the m2c-style draft; it fails to compile here with 'undeclared' D_80096590/D_80096574 errors, so re-check that before trusting its score). My clean rewrite compiles but scores 1946. Variant using s32 half for the divisor scores 9717, because the frame grows from 0x38 to 0x48 (the 0x48 comes from the extra locals, and the stack-arg loads move). Facts for the next agent: (1) Target frame is 0x38 and saves ra, fp, s0-s7; the stack args are arg4 at 0x4A, arg5 at 0x4E (lhu, big-endian halfwords), arg6 at 0x53 (lbu), arg3 in $a3 (saved to $fp). (2) Index math: idx = *arg0*36 is sll 3 / addu / sll 2 into $s0, kept live across calls. (3) Switch: cases 0 and 1 divide by arg2 (s1); cases 2,3,4 divide by (s16)half, with cases 2 and 3 sharing a tail at L574B4 (sw a0,4; j to the common store). Case 1 and case 4 are the only ones that add 17 to arg2. (4) jtbl_80026E68 case entry differs by 4-8 bytes from ROM in every variant tried, so case body block order is off. Next step: start from the saved-best draft, fix the D_80096590/D_80096574 extern declarations so it compiles, then check that the frame is 0x38 before touching the switch.",
-  "by": "claude-haiku-2",
-  "created_at": 1795914337.6693811,
-  "score_before": 1946,
-  "score_after": 1946,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
- },
- {
-  "function": "startMenuAnim",
-  "text": "Not matched; releasing at low effort. Candidate revision fa5e5ac5c7f33981d03d scores 590 (96.8%), worse than saved best 190 (revision a2a92cb9e3147626958f, m2c-style, which fails to compile here with 'undeclared' D_80096590/D_80096574). Two compiles of the rewrite did not improve. Target dispatch is `sltiu $v0,$s6,5; jr` through jtbl_80026E68. The linker reports the last jump-table entry 4 bytes off (ROM ...f8, mine ...fc), so one case arm is laid out differently. Target has an extra `sll $v1,$s4,16; sra $v1,$v1,16; j func_800572EC+0x1c8` tail (arg4 re-extended into a shared store block) that the candidate lacks. Register drift follows: target keeps the i*0x24 index in $s0, candidate in $v0.\nNext step: rebuild the switch so the last case re-extends arg4 and jumps to the shared store block at +0x1c8, check the jump-table entries first (linker diagnostic), then registers.",
-  "by": "claude-haiku-1",
-  "created_at": 1795931295.516594,
-  "score_before": 190,
+  "function": "func_800FD000_code_800F784C",
+  "text": "Reverified 190. Correcting return to void gives 230 (one less tail ordering difference, but judged worse); direct signed int comparison eliminates the required second branch (1050). Compatible drawHudText result type alone is neutral. Table array declaration and operand swaps did not provide a new best.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796526687.682852,
+  "score_before": 195,
   "score_after": 190,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
- },
- {
-  "function": "startMenuAnim",
-  "text": "Not matched. Rewrote the switch with the five cases inline (no braces/var_v1 scaffolding); scores 190 (98.9%), same as saved best. Remaining diffs: (1) index math: target computes idx*0x24 as (a0<<3 + a0)<<2 with the result in $s0 and the call's result compared via $v1; mine keeps the product in $v0 \u2014 register/order, not a C-expression fix so far. (2) Linker diagnostic: jump-table jtbl_80026E68 entry differs (ROM 80 05 73 f8, mine 80 05 73 fc), so one case label points to a different block than the ROM; likely cases 2/3 or 0/1 swapped in the source order. Not tested. Next step: swap the case 2 and case 3 bodies (or case 0 and case 1 order) and check whether the jtbl entry flips to 73f8 before touching registers.",
-  "by": "claude-haiku-4",
-  "created_at": 1795932862.5666099,
-  "score_before": 190,
-  "score_after": 190,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
- },
- {
-  "function": "startMenuAnim",
-  "text": "Held after one compile (190, 98.9%, unchanged). I did not test the jump-table step: the case-4 change it names alters the stored value, so it needs a separate check. Remaining diffs: `bne $v1,$v0,0xc4` vs `0xc8` (target is 4 bytes shorter before the compare), and jtbl_80026E68 last entry 0x800573f8 in ROM vs 0x800573fc here. Next step: write case 4 to fall into the shared store with the value of arg2 unchanged, then compare the jump table diagnostic before touching the index expression.",
-  "by": "claude-haiku-7",
-  "created_at": 1795934781.1122859,
-  "score_before": 190,
-  "score_after": 190,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
- },
- {
-  "function": "startMenuAnim",
-  "text": "Not matched. Restored saved_best (rev a2a92cb9e3147626958f, rechecked 190) and recompiled verbatim (rev 6e7f4518b77c6c39520b, 190, identical diff). Tried swapping the `&&` operands so func_80057010(temp_a0) is computed before the D_80096588 byte (rev a6ee6f62b8dadc2e1915): 255, worse \u2014 GCC hoisted the call ahead of the range check and added a `move $a0,$s0`. Remaining 190 residual: target `lbu $a0,($s2); sltiu; beqz; sll $s0,$a0,3; addu $s0,$s0,$a0; jal func_80057010; sll $s0,$s0,2; lui/addu; lbu $v1; andi; bne $v1,$v0,0xc4`; ours loads D_80096588 into $s0 first, calls later with a nop (189 insns vs 188) and branches to 0xc8. Linker: jtbl_80026E68 entry 0 is 80 05 73 fc in ours vs 80 05 73 f8 in ROM \u2014 the extra nop shifts case 0 by 4 bytes, so removing it should fix both diagnostics. Extensive prior search (9800+ trials, 8 agents) never improved past 190.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795948349.156864,
-  "score_before": 190,
-  "score_after": 190,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
- },
- {
-  "function": "startMenuAnim",
-  "text": "Matched: use `extern const char D_80096588[]`, compute `temp_v1 = temp_a0 * 0x24;` before the call, assign `temp_call = func_80057010(temp_a0);` in its own statement, then compare `*(D_80096588 + temp_v1) == (temp_call & 0xFF)`. This produces call-before-load, $s0 index, late andi, bne $v1,$v0. Switch's `s8 func_80057010()` declaration was kept; proper `s32 func_80057010(s32)` also works but is not required.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795980284.5619462,
-  "score_before": 190,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:b58178acd9c13141eacca26a145388e925e31e128b638bb289bb27694e041c76"
  }
 ]

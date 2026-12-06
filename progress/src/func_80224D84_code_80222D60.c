@@ -1,5 +1,5 @@
 s32 drawHudText(u8 *, void *, s32);
-s32 func_8005AB68(u8 *, s16, s16, u8);
+s32 drawAnimatedArrow(u8 *, s16, s16, u8);
 s32 drawFillRect(s16 *, s32, s16, s16);
 s32 emitFillRectDl(s16, s16, s16, s16);
 extern void *gfxCursor;
@@ -58,7 +58,7 @@ void func_80224D84_code_80222D60(u8 *arg0, u8 *arg1, s32 arg2) {
     goto mode2;
 
 mode1:
-    func_8005AB68(arg0, (s16)(a0c + 0xA0), (s16)(a1c + 0xA0), *(u8 *)(arg1 + 0x36));
+    drawAnimatedArrow(arg0, (s16)(a0c + 0xA0), (s16)(a1c + 0xA0), *(u8 *)(arg1 + 0x36));
     return;
 
 mode2:
