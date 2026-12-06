@@ -63,7 +63,7 @@ s32 loadBaseOverlay();
 s32 loadMainOverlay();
 s32 initAssetHeap();
 s32 func_8004DD60();
-s32 func_8006CBF0();
+s32 resetInputRecordState();
 s32 func_8006D0BC();
 s32 osVirtualToPhysical();
 s32 func_800DF074();
@@ -313,7 +313,7 @@ for (;;)
                         D_800932B6 = five;
                         setSoundCue(0, 0, 0);
                         loadRaceStateGlobals();
-                        func_8006CBF0();
+                        resetInputRecordState();
                     }
                     else if (var_v0_2 == 4)
                     {
@@ -366,7 +366,7 @@ else
                     D_800932B6 = five;
                     var_s1 = 0xF;
                     loadRaceStateGlobals();
-                    func_8006CBF0();
+                    resetInputRecordState();
                 }
             }
             break;

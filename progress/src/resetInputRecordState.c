@@ -16,7 +16,7 @@ extern s8 D_800974E8;
 extern s8 gInputRunLength;
 extern M2C_UNK D_801E13E8;
 
-void func_8006CBF0(void) {
+/* Resets the input record buffer sentinels and the run-length counter; called when a race starts. */ void resetInputRecordState(void) {
     M2C_FIELD(&D_801E13E8, s32 *, 0) = -1;
     M2C_FIELD(&D_801E13E8, s32 *, 4) = 0;
     M2C_FIELD(&D_801E13E8, s32 *, 8) = -1;
