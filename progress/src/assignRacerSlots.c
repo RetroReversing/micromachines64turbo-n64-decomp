@@ -9,7 +9,7 @@ extern s32 raceObjectCount;
 extern u8 *gameState;
 extern u8 D_80096A10[];
 
-/* Fills the race table with each racer's slot, giving every racer a unique slot 0-7 when the race is not in progress. */ void assignRacerSlots(void)
+/* Fills the race table entry for each racer: in the menu states it uses the racer index, otherwise it takes the racer's value and resolves duplicates to unique slots 0-7. */ /* Fills the race table with each racer's slot, giving every racer a unique slot 0-7 when the race is not in progress. */ void assignRacerSlots(void)
 {
     Copy8 slotTaken;
     s32 i;
