@@ -1,7 +1,7 @@
 void *getRacerName(s32);
 void sortRaceEntriesByByte9(void);
 void copyString(u8 *, u8 *);
-s32 func_800F55B8_code_800F4F08(void);
+s32 getRaceRecordKey(void);
 extern void *gameState;
 extern u8 cheatHudActive;
 #define GAME_STATE_BYTES ((u8 *)gameState)
@@ -13,7 +13,7 @@ extern u8 cheatHudActive;
     { u8 *p = GAME_STATE; playerRow = p + playerIndex * 16; \
       {u32 off=(u32)p+playerRow[0x298A]*0x510U; u32 port=p[0x72]*4U; recordDst=(u8 *)(port-(0U-off));} } \
     lapTime = RACE_WORD(playerRow,t); if (lapTime >= RACE_WORD(recordDst,wr)) goto next; \
-    RACE_WORD(recordDst,wr) = lapTime; recordResult = func_800F55B8_code_800F4F08(); \
+    RACE_WORD(recordDst,wr) = lapTime; recordResult = getRaceRecordKey(); \
     { u8 *p = GAME_STATE; u8 *q = p + playerIndex * 16; \
       u8 *slot = p + q[0x298A] * 0x510; (slot + p[0x72])[tag] = recordResult; } \
     { u8 *p = GAME_STATE; u8 *q = p + playerIndex * 16; recordDst = p + p[0x72] * 64; \
@@ -23,7 +23,7 @@ extern u8 cheatHudActive;
 #define RECORD_SOLO(t,wr,tag,rec) \
     playerBase=GAME_STATE; {u32 off=(u32)playerBase[0x298A]*0x510U; u32 addr=({u32 v=(u32)playerBase+off;v;}); recordDst=(u8 *)(playerBase[0x72]*4U+addr);} \
     lapTime = RACE_WORD(playerBase,t); if (lapTime >= RACE_WORD(recordDst,wr)) goto done; \
-    RACE_WORD(recordDst,wr) = lapTime; recordResult = func_800F55B8_code_800F4F08(); \
+    RACE_WORD(recordDst,wr) = lapTime; recordResult = getRaceRecordKey(); \
     { u8 *p = GAME_STATE; u8 *slot = p + p[0x298A] * 0x510; (slot + p[0x72])[tag] = recordResult; } \
     {u8 *p=GAME_STATE; u8 *record=p+p[0x72]*64; s32 incoming=RACE_WORD(p,t); if(incoming>=RACE_WORD(record,rec)) goto done; RACE_WORD(record,rec)=incoming;} recordName=getRacerName(0); \
     { u8 *p = GAME_STATE; {u32 off=p[0x72]*64U; recordDst=(u8 *)(({u32 r=off+(u32)p; r;}) + (rec+4));} }
