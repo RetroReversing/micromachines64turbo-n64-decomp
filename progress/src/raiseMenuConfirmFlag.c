@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK playSfx(M2C_UNK);                     /* extern */
 extern s8 menuConfirmFlag;
 
-void raiseMenuConfirmFlag(void) {
+/* Plays the menu confirm sound (effect 7) and raises menuConfirmFlag so the menu code acts on the confirm. */ void raiseMenuConfirmFlag(void) {
     playSfx(7);
     menuConfirmFlag = 1;
 }
