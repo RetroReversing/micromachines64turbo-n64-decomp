@@ -98,7 +98,7 @@ void func_80234884_code_8022EED0(s32 arg0)
   s32 var_a0_3;
   s32 var_a1_2;
   s32 var_s0;
-  s32 var_s1;
+  u8 var_s1;
   s32 var_v0;
   s32 var_v0_3;
   s32 var_v0_4;

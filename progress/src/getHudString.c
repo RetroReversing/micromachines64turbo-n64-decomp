@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800EA8B8(s16, s16);                    /* extern */
+M2C_UNK lookupHudValue(s16, s16);                    /* extern */
 extern s16 D_80107EA8;
 
 void getHudString(s16 arg0) {
-    func_800EA8B8(D_80107EA8, arg0);
+    lookupHudValue(D_80107EA8, arg0);
 }
