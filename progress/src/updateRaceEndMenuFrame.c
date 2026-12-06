@@ -24,7 +24,7 @@ M2C_UNK func_80225034_code_80222D60(void *, M2C_UNK, M2C_UNK); /* extern */
 extern u8 D_800BBBA9[];
 extern M2C_UNK D_8022E5B0;
 
-s32 func_80238510_code_8022EED0(void) {
+s32 updateRaceEndMenuFrame(void) {
     s16 temp_s0;
     u8 *base;
 

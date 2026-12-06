@@ -1,0 +1,58 @@
+s32 playSfx(s32);
+s32 isMenuAnimRunning(u8);
+s32 startMenuAnim(u8 *, s32, s32, s32, s32, s32, s32);
+s32 getPadHeldButtons(void);
+s32 getPadPressedBits(void);
+s32 startMenuTransition(s32, s32);
+s32 updateRaceEndMenuFrame(void);
+extern u8 raceEndPanelRight;
+extern u8 D_800BBBA9;
+extern s32 raceEndChoice;
+s32 updateRaceEndMenu(void) {
+    s32 changedBits;
+    s32 heldBits;
+    s32 pressedBits;
+    s32 menuDone;
+    u8 *animSlot;
+    u8 *statePtr;
+
+    pressedBits = getPadPressedBits();
+    changedBits = pressedBits ^ raceEndChoice;
+    heldBits = pressedBits & 0xFFFF;
+    raceEndChoice = heldBits;
+    pressedBits = changedBits & heldBits;
+    getPadHeldButtons();
+    menuDone = updateRaceEndMenuFrame();
+    switch (raceEndPanelRight) {
+    case 0:
+        animSlot = &D_800BBBA9;
+        if (isMenuAnimRunning(*animSlot) & 0xFF) {
+            return 0;
+        }
+        if (menuDone & 0xFF) {
+            *(animSlot - 1) = 1;
+        }
+        return 0;
+    case 1:
+        if (pressedBits & 0x9000) {
+            playSfx(6);
+            statePtr = &raceEndPanelRight;
+            *statePtr = 2;
+            startMenuAnim(statePtr + 1, 3, 0xF, 0xF, 0, 0x140, 1);
+            startMenuTransition(6, 3);
+            playSfx(0xA);
+        }
+        return 0;
+    case 2:
+        if (isMenuAnimRunning(D_800BBBA9) & 0xFF) {
+            return 0;
+        }
+        if ((u8)menuDone) {
+            return 1;
+        }
+        break;
+    default:
+        return 0;
+    }
+    return 0;
+}
