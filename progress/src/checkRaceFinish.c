@@ -36,7 +36,7 @@ extern s32 gActiveRacerCount;
 extern s32 racerSlotCount;
 extern s16 gGridSpacing;
 extern char raceObjects[];
-extern s32 func_800CF388;
+extern s32 updateRacerRespawnSequence;
 
 /* Once the race is decided, sends the finish event and resets racer state; repeats for the next racer slot. */
 void checkRaceFinish(void) {
@@ -66,7 +66,7 @@ void checkRaceFinish(void) {
             if ((assignStartGridSlot(placings[0]) < gGridSpacing) && (D_8009418D == 0)) {
                 event = popFreeObjectNode();
                 M2C_FIELD(event, s16 *, 0) = 2;
-                M2C_FIELD(event, s32 **, 4) = &func_800CF388;
+                M2C_FIELD(event, s32 **, 4) = &updateRacerRespawnSequence;
                 M2C_FIELD(event, s32 **, 0x10) = (void *) ((placings[0] * 0x270) + raceObjects);
                 M2C_FIELD(event, s16 *, 0xC) = 0xFA;
                 if (cheatToggle7 != 0) {

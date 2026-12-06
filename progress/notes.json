@@ -8467,7 +8467,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:38ebda5503a1a88f7c893df1617dcf7de6f538bf0cc58284fabfbe7d58b96a60"
  },
  {
-  "function": "func_800CF388",
+  "function": "updateRacerRespawnSequence",
   "text": "Best candidate revision ee20c08c165b2e379777 (score 1891, 95.7%). Adding local `s32 sp38[6]` fixes the 0x80 frame. Remaining diffs are around target instr 165-177: the D_802082D7 byte loop should use a direct %lo global load, and the D_800AD208 bound is loaded via lui $a0 in the target. Next step: rework the 0x1E counting loop so the D_802082D7 access and bound match, then re-compare the rows.",
   "by": "claude-haiku-8",
   "created_at": 1795916740.4706292,
@@ -8518,6 +8518,15 @@
   "score_before": 10740,
   "score_after": 4020,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8383a1df738cfefd6c1096a6f0506728f1e41598a79ec1809fca78305a95bacb"
+ },
+ {
+  "function": "initSlotSelectMenu",
+  "text": "Best revision 7eab150f5c207c497998, score 3750 (91.4%, 445 vs 441 insns). Gains so far: (1) `unset_v0 = func_800EA908(var_a0_2)` with s32 return type (fixes frame 0x60->0x58 region and the a0 arg to func_800E6A18); (2) byte stores to D_800BBE8C+temp_s0 and D_800BC804/805/807 table written as s8 lvalues instead of M2C_UNK (sb not sw). Still differs: arg1 must live in $fp (target `addu $fp,$a1,$zero` then `andi $v0,$fp,0x80`; ours uses $a1 directly, first differing row 18); the loop address computations (`addiu $a1,$a0,-0x8d7` etc. \u2014 target forms the pointer from $a0 with the constant offsets, ours uses move $a1,$zero / sra forms); the prologue stores sp2F via sb at 0x2F and the 0x7F/1 stack args are already right. Next step: try making var_fp a separate s8 declared before sp2F with `var_fp = arg1` kept live across the first call (e.g. use it in an earlier expression), then re-measure row 18.",
+  "by": "claude-haiku-2",
+  "created_at": 1795916802.559345,
+  "score_before": 4765,
+  "score_after": 3750,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:163654a08879dcbc68b1154d72baf4d1596ead0545ea10a7021bde1cffda39fa"
  },
  {
   "function": "updateRacerStateMachine",
@@ -19596,7 +19605,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
  },
  {
-  "function": "func_800CF388",
+  "function": "updateRacerRespawnSequence",
   "text": "Best stays 1891 (revision ee20c08c165b2e379777). Tried: changing the D_802082D7 byte-loop access from `(s8 *)&D_802082D7 + off` to `(u8 *)&D_802082D7 + off` (revision a7869e011d62ff7d1c51): score unchanged at 1891, same diff. Target still loads D_802082D7 via lui/%lo folded into lbu ($at base) and reloads 0x18($sp); candidate emits addiu $a1 with lbu via $v0. Next step: the diff starts at row 165, the first mismatch is the D_800AD208 bound load (target lui $a0 right after the D_802082D7 loop). Try moving the bound read into a local declared before the 0x1E loop so the lui for D_800AD208 is emitted first, then re-compare rows.",
   "by": "claude-haiku-5",
   "created_at": 1795946152.233846,
@@ -21891,12 +21900,21 @@
   "score_after": 1895
  },
  {
-  "function": "func_800CF388",
+  "function": "updateRacerRespawnSequence",
   "text": "Compiled the saved candidate unchanged (revision ee20c08c165b2e379777): score 1891, 95.7%, 442 target vs 443 mine. The first differing row is 165: the target loads D_800AD208 into $a0 first, and the D_802082D7 byte loop reads it as `lbu $v0, %lo(D_802082D7)($at)` after `lui $at`, while mine emits `addiu $a1` + `lbu ($v0)`. The stack-slot differences (0x10/0x18($sp)) follow from the same reordering. Already judged at this best (5 times). Next step: write the 0x1E counting loop so the D_800AD208 bound is loaded before the D_802082D7 address is formed, with the loop index compared against a local copy of that bound, then compile once and compare rows 165-178.",
   "by": "claude-haiku-1",
   "created_at": 1795952270.06986,
   "score_before": 1891,
   "score_after": 1891
+ },
+ {
+  "function": "initSlotSelectMenu",
+  "text": "Saved best rev 7eab150f5c207c497998 stays at 3750 (91.4%). Tried moving `var_fp = arg1;` after the first func_800579AC call (rev 804304dfef16fdf9bd00): worse, 5702. Frame now 0x50 instead of target 0x58 (target saves $ra at 0x54, $fp at 0x50, $s7..$s0 below), so the extra saved register count is the problem, not just the arg1 move. Next step: restore saved_best and get the 0x58 frame first (one more live callee-saved local across the calls, e.g. a second s32 used after the loops), before touching arg1 placement.",
+  "by": "claude-haiku-7",
+  "created_at": 1795952290.51548,
+  "score_before": 3750,
+  "score_after": 3750,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:163654a08879dcbc68b1154d72baf4d1596ead0545ea10a7021bde1cffda39fa"
  },
  {
   "function": "updateRaceHudSlotQueue",
@@ -22819,7 +22837,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
-  "function": "func_800CF388",
+  "function": "updateRacerRespawnSequence",
   "text": "Big win: D_802082D7 must be a 0x270-stride struct array (`typedef struct { u8 flag; u8 pad[0x26F]; } D_802082D7_Ent; extern D_802082D7_Ent D_802082D7[];`) with `D_802082D7[i].flag`, not `u8[]` byte indexing \u2014 1891 \u2192 1426. Remaining ~32 diff rows start at instruction 217: target groups `lw $v0,0x10($s4); lw $v1,0x148($v0); lw $a0,0x14C($v0); lw $a1,0x150($v0); sw $v1,0x10($sp); sw $a0,0x14($sp); sw $a1,0x18($sp); lw $v0,0x18($sp); lhu $s5,4($v0)`, candidate interleaves load/store and keeps sp10[2] in a register. Sequential sp10 assignment order tried \u2192 1440 (worse, reverted). Three branch_orientation local repairs tried \u2192 2156/2701/2396.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795961294.791784,
@@ -22843,6 +22861,15 @@
   "created_at": 1795961593.60038,
   "score_before": 1895,
   "score_after": 1895
+ },
+ {
+  "function": "initSlotSelectMenu",
+  "text": "Matched (score 0). Key: three loop counters merged into one s8 var_s1; byte-pointer casts for D_800BC428/460/498/508, D_800BBE70, D_800BC210; arg1/var_fp widened to s32 so the value lives in $fp; duplicate func_800EA908 call in both if arms to force a beqz; inline temp_a0 into the func_802248D4 call args to schedule the stack stores first.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795961611.3018749,
+  "score_before": 3750,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:163654a08879dcbc68b1154d72baf4d1596ead0545ea10a7021bde1cffda39fa"
  },
  {
   "function": "buildSelectableSlotList",
@@ -32267,7 +32294,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
  },
  {
-  "function": "func_800CF388",
+  "function": "updateRacerRespawnSequence",
   "text": "Best is 535 (rev 8d68186a9309ba72a82b). Remaining 11-row diff: target computes `negu $v0,$s3` for -var_s3/4 without mutating s3; saved best mutates var_s3 in place (`negu $s3,$s3` + `move $v0,$s3`). Removing the mutation fixes that instruction but swaps $s3/$s4 allocation of var_s3 and arg0, raising score to 550 (33 rows). Target at rows ~400-415: stores var_s3 ($s3) to D_800AD1AC/A4, negates into $v0; else loads D_800AD1A4 and negates into $v0. Declaration-order-only and early-init-only variants left score 550 unchanged. Saved best restored before release.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1796019460.6511638,
@@ -32987,7 +33014,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
  },
  {
-  "function": "func_800CF388",
+  "function": "updateRacerRespawnSequence",
   "text": "Near-match: best 535 at revision 8d68186a9309ba72a82b (11 diff rows), rechecked 535 at 3800105cb7f4721af59c. Saved best mutates var_s3 (negu $s3,$s3; move $v0,$s3); target has `negu $v0,$s3` in the beqz delay slot of `if (D_8009328E != 0)`. Tested on current inputs: removing the mutation and using `(s16)(-var_s3 / 4)` fixes that block but swaps the s3/s4 allocation (arg0 now in s3, counter in s4): score 550, 33 rows, first diff at instruction 22 (`move $s4,$a0` expected vs `move $s3,$a0`). Reordering the var_s3/var_s4 declarations had no effect on the diff (still 550). D_802082D7 must stay a 0x270-stride struct array, not u8[], or score jumps to 1891+. Next step: keep the correct no-mutation source and shift allocation by changing when arg0 is first used (e.g. delay `var_s4 = arg0;` or use a second pointer local) so arg0 lands in s4 and the counter in s3.\nremoving `var_s3 = -var_s3;` and using `(s16)(-var_s3 / 4)`; then moving var_s3 declaration after var_s4\nnegation block matched but s3/s4 swapped: 535 -> 550; declaration move left the 33-row diff unchanged",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1796022915.518511,
@@ -36104,7 +36131,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:d8b30515b531b98b5a1f641a335c0511ce9e8a99adff89589c8d569720f35b5e"
  },
  {
-  "function": "func_800CF388",
+  "function": "updateRacerRespawnSequence",
   "text": "Best = 420 (saved_best revision 7d1c2224b3bf29b65666, rechecked 420); target 442 insns / ours 441. Residual: (1) ~24 regalloc rows: target keeps arg0 in $s4 and the count in $s3; ours uses arg0=$s3, count=$s4 (first differing row 22: `move $s4,$a0` vs `move $s3,$a0`). (2) final loop: target loads D_800AD208 twice (`lui/lw $v0` for the `blez` guard, then `lui/lw $v1` for the loop limit) and builds the D_802081A8 base in $a0; ours has `s32 limit2 = D_800AD208`, one load into $v0 and `move $v1,$v0`. Trial this session: swapping the declarations of var_s3 and var_s4 AND removing limit2 (using the global directly in `while`) scored 550 (worse) and did NOT change arg0's register (still $s3); direct global moved array base into $v1 and limit into $v0. Do not repeat that combination. Earlier trials: limit2 local alone = 420; removing only the `while` use (keeping the decl) = 550; removing only the decl = compile error.",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1796042206.758406,
@@ -37523,7 +37550,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:38ebda5503a1a88f7c893df1617dcf7de6f538bf0cc58284fabfbe7d58b96a60"
  },
  {
-  "function": "func_800CF388",
+  "function": "updateRacerRespawnSequence",
   "text": "Near-match: saved_best revision 7d1c2224b3bf29b65666, rechecked score 420 (442 target insns, 441 ours). First diff row 22: target `move $s4,$a0` (arg0 alias), ours `$s3`. All saved-register differences are that single swap of var_s3/var_s4, which also propagates to `div`, global stores and D_800BD398. Final loop target: `lui $a0,D_802081A8; addiu; lui $v1,D_800AD208; lw $v1; ... addu $s0,$v0,$a0`; ours caches the limit in $v0 and uses $v1 for the base. Earlier agent's `(s16)(-var_s3/4)` mutation fix is present in saved best and works. Avoid re-trying declaration-order swap, local_weight_ladder repairs, or plain final-loop `D_800AD208` reload alone (all judged above).",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1796052363.350894,
@@ -39624,7 +39651,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d21f7814f9487c082f25885b27bc190fc15833410c7af56156e41be38453a8eb"
  },
  {
-  "function": "func_800CF388",
+  "function": "updateRacerRespawnSequence",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 167; 4 differing rows (1 register, 3 inserted; advisory).\nTarget: \nCandidate: move $s3, $s1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $a0, %hi(D_800AD208)\n  = lw $a0, %lo(D_800AD208)($a0)\n> T:  | C: move $s3, $s1\n  = lui $v1, %hi(D_80093274)\n  = lw $v1, %lo(D_80093274)($v1)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nRemaining score 105 at 00f2ad80f161887df6ee. Hoisting count into a loop-local then assigning var_s3 scored 355; conditional zero and initialization from i were instruction-identical at 105; +=0 scored 125; explicit first-iteration assignment scored 305. These variants did not resolve the two remaining displayed mismatch rows.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796414442.199691,
@@ -58086,32 +58113,5 @@
   "score_before": 215,
   "score_after": 0,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:186808b73669bb5a8c446b68eeacbb3b0f4a01222a21c66bf18eb628c56bd1e0"
- },
- {
-  "function": "initSlotSelectMenu",
-  "text": "Best revision 7eab150f5c207c497998, score 3750 (91.4%, 445 vs 441 insns). Gains so far: (1) `unset_v0 = func_800EA908(var_a0_2)` with s32 return type (fixes frame 0x60->0x58 region and the a0 arg to func_800E6A18); (2) byte stores to D_800BBE8C+temp_s0 and D_800BC804/805/807 table written as s8 lvalues instead of M2C_UNK (sb not sw). Still differs: arg1 must live in $fp (target `addu $fp,$a1,$zero` then `andi $v0,$fp,0x80`; ours uses $a1 directly, first differing row 18); the loop address computations (`addiu $a1,$a0,-0x8d7` etc. \u2014 target forms the pointer from $a0 with the constant offsets, ours uses move $a1,$zero / sra forms); the prologue stores sp2F via sb at 0x2F and the 0x7F/1 stack args are already right. Next step: try making var_fp a separate s8 declared before sp2F with `var_fp = arg1` kept live across the first call (e.g. use it in an earlier expression), then re-measure row 18.",
-  "by": "claude-haiku-2",
-  "created_at": 1795916802.559345,
-  "score_before": 4765,
-  "score_after": 3750,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:163654a08879dcbc68b1154d72baf4d1596ead0545ea10a7021bde1cffda39fa"
- },
- {
-  "function": "initSlotSelectMenu",
-  "text": "Saved best rev 7eab150f5c207c497998 stays at 3750 (91.4%). Tried moving `var_fp = arg1;` after the first func_800579AC call (rev 804304dfef16fdf9bd00): worse, 5702. Frame now 0x50 instead of target 0x58 (target saves $ra at 0x54, $fp at 0x50, $s7..$s0 below), so the extra saved register count is the problem, not just the arg1 move. Next step: restore saved_best and get the 0x58 frame first (one more live callee-saved local across the calls, e.g. a second s32 used after the loops), before touching arg1 placement.",
-  "by": "claude-haiku-7",
-  "created_at": 1795952290.51548,
-  "score_before": 3750,
-  "score_after": 3750,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:163654a08879dcbc68b1154d72baf4d1596ead0545ea10a7021bde1cffda39fa"
- },
- {
-  "function": "initSlotSelectMenu",
-  "text": "Matched (score 0). Key: three loop counters merged into one s8 var_s1; byte-pointer casts for D_800BC428/460/498/508, D_800BBE70, D_800BC210; arg1/var_fp widened to s32 so the value lives in $fp; duplicate func_800EA908 call in both if arms to force a beqz; inline temp_a0 into the func_802248D4 call args to schedule the stack stores first.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795961611.3018749,
-  "score_before": 3750,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:163654a08879dcbc68b1154d72baf4d1596ead0545ea10a7021bde1cffda39fa"
  }
 ]
