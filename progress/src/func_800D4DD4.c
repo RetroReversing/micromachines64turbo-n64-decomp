@@ -25,7 +25,7 @@ M2C_UNK func_800D733C(void *);                      /* extern */
 M2C_UNK func_800D74EC(void *);                      /* extern */
 M2C_UNK func_800D76EC(void *);                      /* extern */
 M2C_UNK func_800D7B34(void *);                      /* extern */
-M2C_UNK func_800D7FC0(void *);                      /* extern */
+M2C_UNK updateTrackMarkerMotion(void *);                      /* extern */
 M2C_UNK updateVehicleMotionEffect(void *);                      /* extern */
 M2C_UNK func_800D89B8(void *);                      /* extern */
 M2C_UNK func_800D8CB0(void *);                      /* extern */
@@ -97,7 +97,7 @@ void func_800D4DD4(void) {
                 var_a0 = temp_s0;
                 break;
             case 15:
-                func_800D7FC0(var_a0);
+                updateTrackMarkerMotion(var_a0);
                 var_a0 = temp_s0;
                 break;
             case 14:

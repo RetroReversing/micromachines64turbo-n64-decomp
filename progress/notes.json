@@ -7101,6 +7101,14 @@
   "score_after": 1845
  },
  {
+  "function": "updateCameraFocus",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Unattempted. The machine draft (m2c, -O2 flags) does not compile: it uses undeclared D_8020827C/D_80208280/D_802082B8 and mixes byte/word accesses against the table at D_802081A8 with 0x270-byte stride per entry. Assembly structure from the first 100 lines: prologue copies the 6-word table D_8002674C to the stack (sp+0x10..0x1C); t0/t1 = 0xF4240 and a1/a2 = -0xF4240 as min/max seeds; if arg0+0x66 != 0 calls func_800E4B6C(arg0, 0xFFF0BDC0, 0xFFF0BDC0) and jumps to the tail. Else branch on D_800AD1A8 == -1: loop over D_800AD208 entries of stride 0x110 (computed as ((i*5)*8 - i)*16) at D_802081A8, skipping entries with byte +0x12E set, taking min/max of words +0xD4/+0xD8 and min of +0xDC. Next step: write the clean draft from these loops and check the stride math first.",
+  "by": "claude-haiku-8",
+  "created_at": 1795913765.9054248,
+  "score_before": 2887,
+  "score_after": 2887
+ },
+ {
   "function": "func_800346D4",
   "text": "Releasing now: best -O0 score 488 (96.8%) with the u16 p[i*2] read; the remaining diff is stack layout (target frame 0x30, locals 4 bytes higher) plus the D_800B01D8 row-index order. Handoff details are in the earlier release notes. Next step: try a row pointer `u8 *row = D_800B01D8 + i*0x10; row[j] = 0;`.",
   "by": "claude-haiku-7",
@@ -7626,7 +7634,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:5216683d6c8dec3a3ebb5b17d13a6aa16f6a8f22d190684f61b2d2b383439082"
  },
  {
-  "function": "func_800D7FC0",
+  "function": "updateTrackMarkerMotion",
   "text": "Matched revision d4737bd3fd2b98227a9b. Key fixes: D_800BE270 is an array of 8-byte rows containing four s16 values (target bases +0/+2/+4), and the timer dispatch must use `if (temp_a1 >= 0x11) { ... } else { ... }` with direct stores, not an m2c goto/join temporary.",
   "by": "opencode-hungerg-free-2",
   "created_at": 1795914791.401779,
@@ -16187,6 +16195,15 @@
   "score_after": 960
  },
  {
+  "function": "updateCameraFocus",
+  "text": "Best 855 (95.4%), not exact (revision ca3b4947587b13238743). Wins: `s32 b6` instead of u8 (removes spurious andi on b6); null-check condition written as `if (((((u32)(b6 - 9) < 3)) | (a1 >= 0x32)) == 0)` (the `!(...)` form scores 1130). Rejected: `&&` guard form (1130); `(u16)a1` in the compare (855, no change); `(u16)a1` at the call site (855, no change). Remaining diff: target does `andi $a1,$v0,0xffff` before the compare and `bnez $v1` on an or-combined flag; mine uses `beql` and places the `addiu $a1,$zero,0x13` and mask after. Next step: restructure the else-branch so a1 is loaded as s32 and masked once before the guard, or write the guard as two separate ifs.",
+  "by": "claude-haiku-4",
+  "created_at": 1795933557.1337988,
+  "score_before": 1130,
+  "score_after": 855,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b0af58456d5921a2ab3f99532bca3004f5fa5a1e6b98396e2d70275444a509fb"
+ },
+ {
   "function": "func_800D82B4",
   "text": "Best 80 (99.3%, 121 insns both). Residual is a pure hard-register swap in the modulo block: target holds the `+0xFFF` dividend and the final remainder in $v0 and the magic 0x80080081 in $v1; ours holds them in $a0/$v0. All later rows follow from that (target lw $v1,0x4C vs ours $v0, subu $v1,$v0,$v1 vs subu $a0,$v1,$v0). No flag variant helps. Useful prior win retained: read the D tables and the arg0+0x4C pointer directly in each s2/s1/s3 expression; do not stage `a` into a local (that was 140). Also `if (n > *(u16 *)(arg0+0x84))` fixed lhu/sltu order (370 -> 140).\nSplit-expression statements (v=call; v+=0xFFF; v%=4095; v-=offset), fresh local r for the call result, moving v/w declarations to the top, declaration_order, allocation_schedule_bridge (sp10[0]=(s1*=4)), and search_flags (12 flag variants). All scored 80 with the identical 16-row $a0/$v0 swap.\nNo change to the instruction diff: target addiu $v0,$v0,0xFFF; lui/ori $v1 magic; ours addiu $a0,$v0,0xFFF; lui/ori $v0 magic. Greg pass shows pseudo 77 prefers a0 (10 refs, 16 live) and takes hard reg 4; higher-priority v0-preferring pseudos 78/156/159/162 occupy $v0.",
   "by": "opencode-hy4-flash-free-2",
@@ -20137,6 +20154,15 @@
   "score_before": 400,
   "score_after": 400,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9e0cab9294d249f9127093079d4d17e20b88465947ec178a26ba8f2c0db902dd"
+ },
+ {
+  "function": "updateCameraFocus",
+  "text": "Best 855 (95.4%, revision ca3b4947587b13238743; 15 mismatch rows). Key remaining diffs: (1) target `sw $a1,0x10($sp)` before a2 computation, candidate after; (2) target `move $a0,$v0; bnez $a0` after func_8003C528 (p held in $a0), candidate `bnez $v0` (p in $v0); (3) target `andi $a1,$v0,0xffff; sltiu $v0,$a1,0x32; bnez $v1,common; j common; addiu $a1,$zero,0x13`, candidate missing the andi, uses `beql $v1,$zero` and has an extra trailing `andi $a1,$a1,0xffff`; (4) `lw $a0,0x20($s0)` reordered. Tried this session: `s32 a1` alone \u2192 1055 (signed `slti` instead of `sltiu`); `s32 a1` + `(u16)a1` cast \u2192 855 but 14 mismatch rows (one fewer, revision 8f90ceaecf2d8332ab71 \u2014 arguably a better start); `(u16)a1` with `u16 a1` \u2192 855 unchanged; `(a1 & 0xFFFF) >= 0x32` \u2192 960 (wrong register + signed compare). The `&&` guard form and `!(...)` form were rejected earlier (1130). The `if (p == NULL)` form is correct (p != NULL scores 1130).\nChanged a1 declaration and compare forms (s32/u16, (u16) cast, & 0xFFFF mask); best 855 with 14 mismatch rows at revision 8f90ceaecf2d8332ab71 (s32 a1 + ((u16)a1) >= 0x32).\ns32 a1 + (u16) cast removes signed slti (fixes 1 row) but `andi $a1,$v0,0xffff` is still missing because GCC knows a1=q[7] is a zero-extended byte; & 0xFFFF mask instead emits wrong-register `andi $v0,$a1,0xffff` + signed slti (score 960, worse).",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795944388.238461,
+  "score_before": 855,
+  "score_after": 855,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b0af58456d5921a2ab3f99532bca3004f5fa5a1e6b98396e2d70275444a509fb"
  },
  {
   "function": "scanSegmentCell",
@@ -26861,6 +26887,15 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
  },
  {
+  "function": "updateCameraFocus",
+  "text": "Score 325 near-match; only 7 diff rows. Target has `addu $a0,$v0,$zero` after jal func_8003C528 (p in a0), candidate branches on $v0; branch offsets shift by 4. Rest of body byte-identical. `if (p == NULL)` polarity is correct (p != NULL scores 1130); u16 a1 already gives the target andi/sltiu.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795978420.119324,
+  "score_before": 325,
+  "score_after": 325,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b0af58456d5921a2ab3f99532bca3004f5fa5a1e6b98396e2d70275444a509fb"
+ },
+ {
   "function": "func_800665A8",
   "text": "Score 360, 13 diff rows. Target materializes zeros into a2/a3 before D_800BD310/314 stores and reuses them at func_80065A08; candidate stores $zero and rematerializes at call. Target also uses a0 for D_800BD2F8 address. Tried zero locals, 4-param signature, struct globals: first two gave identical 360; struct version regressed to 1210.",
   "by": "opencode-hy4-flash-free-2",
@@ -28997,6 +29032,15 @@
   "score_before": 840,
   "score_after": 840,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
+ },
+ {
+  "function": "updateCameraFocus",
+  "text": "Best 290. Remaining 13 rows: target has addu $a0,$v0,$zero after jal func_8003C528 then bnez $a0; ours bnez $v0, shifting all later branch offsets by 4. Sel block: target lui $v0,0x6666 in beqz delay slot with dval in $v1; ours nop and dval in $v0. Tried and judged: p declaration reorder neutral (325), call-result temp staging neutral, s32 return type + cast neutral, branch polarity flips much worse (610/990/1680). Next step: source form forcing p pseudo into $a0 after the call.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795992117.053118,
+  "score_before": 325,
+  "score_after": 290,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b0af58456d5921a2ab3f99532bca3004f5fa5a1e6b98396e2d70275444a509fb"
  },
  {
   "function": "func_8003F46C",
@@ -31922,6 +31966,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:79075e07034e9e1783397f923467dc7c1bd9869bc4c017153f055fe81f3117ca"
  },
  {
+  "function": "updateCameraFocus",
+  "text": "Session: rechecked saved best rev 94ff12e82f0f8544201f = 290 (98.4%, 189 insns, 13 diff rows). Tried six independent patches: func_8003C528 return type u8*, p declared u8*, cast (u8*)(s32) on the call result, p+0x110 cast to u8*, `if (p == (void*)0)` \u2014 all score-neutral 290 with zero changed diff rows. Loading b6/a1 directly from p+0x116/0x117 scored 690 (11 rows but worse). The blocker is unchanged: target emits `addu a0,v0,zero` after `jal func_8003C528` then `bnez a0`; candidate branches on v0. Sel-block: target hoists `lui v0,0x6666` into the beqz delay slot with dval in v1; candidate has nop there and dval in v0. Do not retry the six neutral type/cast forms.\n\nBest 290 (rev 94ff12e82f0f8544201f). Remaining 13 diff rows: (a) missing `addu a0,v0,zero` after jal func_8003C528 (p in $a0 in target, $v0 in candidate), which shifts all subsequent branch offsets by one instruction; (b) sel block has target's `lui v0,0x6666` in the beqz delay slot with dval in v1, candidate nop + dval in v0. Six type/cast patches were score-neutral; direct p+0x116/0x117 byte loads scored 690.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796010318.103953,
+  "score_before": 290,
+  "score_after": 290,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:b0af58456d5921a2ab3f99532bca3004f5fa5a1e6b98396e2d70275444a509fb"
+ },
+ {
   "function": "func_8003E01C",
   "text": "MATCHED (score 0). The single expression in m2c's draft was the problem: GCC -O1 scheduled the 0x98 load on the wrong side of the `+ arg2`. Fix: declare `s32 cs;` in the else block, assign `cs = func_800495C0(-(*(s16 *)((s8 *)temp_s0? use temp_s2 + 0x12)))` FIRST, then `temp_a1 = (arg1+1) * (*(s32 *)((s8 *)temp_s0 + 0x7C));`, then `temp_s3 = (*(s32 *)((s8 *)temp_s0 + 0x98));`, then use `(*(s16 *)((s8 *)((temp_a1 + arg2) * 0x14 + temp_s3 + 0x16)))` plus `cs` in the remaining arithmetic. Hoisting the call avoids keeping the product live across it (an extra `prod` local cost an extra saved register, score 1032).",
   "by": "opencode-hy4-flash-free-7",
@@ -33311,6 +33364,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
  },
  {
+  "function": "updateCameraFocus",
+  "text": "Progressed 290 -> 115 -> 110 on revision f1afbcfd09f902cb70ee. Winning edits: `sel = base + (dval - base)/10` (hoists `lui $v0,0x6666` into the `beqz` delay slot; 290->115), then `s32 q = (dval - base)/10; sel = q + base;` (recovers target's `addu $a3,$v0,$a0`; 115->110). Only 3 rows remain: target has `addu $a0,$v0,$zero` right after `jal func_8003C528`, then `bnez $a0` and `lw $v0,0x110($a0)`; candidate uses $v0 directly. No source-level p tweak changed a single row: tried u8*/s8* p, assignment in condition, branch flip, block-scoped temp, cast of call result, `(s32)p == 0`, declaration-order swap; all 110 with 0 rows changed. Flags and other compilers were much worse (search_flags: project flags best; sn-n64-272-0004/0006, gcc-2.8.1-pm, sn-n64-281 all >5k). try_local_repairs families (prepared_*_scope, ladder_result_narrow, hazard_statement_lines, structured_backedge) reported no untried applicable repairs; all-family compare produced only worse branch_orientation variants.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796016896.617561,
+  "score_before": 290,
+  "score_after": 110,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:b0af58456d5921a2ab3f99532bca3004f5fa5a1e6b98396e2d70275444a509fb"
+ },
+ {
   "function": "func_8023E6F0_code_8022EED0",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 9; 21 differing rows (21 register; advisory).\nTarget: lui $a2, %hi(D_800BCFA9)\nCandidate: lui $t0, %hi(D_800BCFA9)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $t1, %hi(D_800BCFAA)\n  = addiu $t1, $t1, %lo(D_800BCFAA)\nr T: lui $a2, %hi(D_800BCFA9) | C: lui $t0, %hi(D_800BCFA9)\nr T: addiu $a2, $a2, %lo(D_800BCFA9) | C: addiu $t0, $t0, %lo(D_800BCFA9)\nr T: addiu $t0, $zero, 9 | C: addiu $t2, $zero, 9\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nRegister-allocation plateau at score 100 (20 reg-only diff rows). Target mapping: pa->t1 (ours t1 OK), pb->a2 (ours t0), nine->t0 (ours t2), val->a1/v0 pair (ours a1 only), s0->a1 (ours a2). compiler_passes RTL/lreg/greg dump available; GCC allocates pseudos by priority floor_log2(refs)*refs/live: val 2.2->a1, a0 0.8->a0, s0 0.789->a2, a3 0.462->a3, pb 0.231->t0, pa 0.039->t1, nine 0.030->t2. Changing `v0 = v0_1; v0 += 2;` to `v0 = v0_1 + 2;` (rev a059fc297ee36aebe219, score 105) splits the coalesced pseudo: xor->v0, +2->a1 (exact opposite of target's xor->a1, +2->v0). Declaration-order swaps, init-order swaps, removing __base copy, and `2 + v0_1` all gave 105 or worse / unchanged. Clean donor-style rewrite scored 1020. Next step: change priority so v0_1 (xor pseudo) is allocated before v0 (+2 pseudo), e.g. shorten v0_1 live range / raise its refs, to swap their hard regs.",
   "by": "opencode-hy4-flash-free-5",
@@ -34253,6 +34315,15 @@
   "score_before": 860,
   "score_after": 840,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:07a8ebe3d3571b3e2b9dfefe5baec248a38997b26c6c14238bacf5409847a314"
+ },
+ {
+  "function": "updateCameraFocus",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nFloor 110 restored (revision f1afbcfd09f902cb70ee). Only 3 rows remain, all around func_8003C528()'s result: target `addu $a0,$v0,$zero` / `bnez $a0` / `lw $v0,0x110($a0)`; candidate uses $v0 directly. Tried with NO assembly change (all still exactly 110): void*\u2192u8* p type, func_8003C528 return s32, explicit cast, `if (!p)`, declaration-order move of p, staged call result through unused local n, staged q load through n, comma-expression assignment, extra block-scoped temp, q byte loads via explicit pointer arithmetic. try_local_repairs branch-orientation variants 430/810/1510 (worse). Next idea: find a source construct that gives p a $a0 register preference (e.g. pass it as the first argument of a call that GCC folds), or investigate SN64 GCC 2.7.2 register allocation for call-return values.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796021412.846951,
+  "score_before": 110,
+  "score_after": 110,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:b0af58456d5921a2ab3f99532bca3004f5fa5a1e6b98396e2d70275444a509fb"
  },
  {
   "function": "func_80236590_code_8022EED0",
@@ -53172,74 +53243,12 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:e7ddb8b494e46b0f066011e626b9eb8771f23674b48063bfca2b28a215ba9141"
  },
  {
-  "function": "updateCameraFocus",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Unattempted. The machine draft (m2c, -O2 flags) does not compile: it uses undeclared D_8020827C/D_80208280/D_802082B8 and mixes byte/word accesses against the table at D_802081A8 with 0x270-byte stride per entry. Assembly structure from the first 100 lines: prologue copies the 6-word table D_8002674C to the stack (sp+0x10..0x1C); t0/t1 = 0xF4240 and a1/a2 = -0xF4240 as min/max seeds; if arg0+0x66 != 0 calls func_800E4B6C(arg0, 0xFFF0BDC0, 0xFFF0BDC0) and jumps to the tail. Else branch on D_800AD1A8 == -1: loop over D_800AD208 entries of stride 0x110 (computed as ((i*5)*8 - i)*16) at D_802081A8, skipping entries with byte +0x12E set, taking min/max of words +0xD4/+0xD8 and min of +0xDC. Next step: write the clean draft from these loops and check the stride math first.",
-  "by": "claude-haiku-8",
-  "created_at": 1795913765.9054248,
-  "score_before": 2887,
-  "score_after": 2887
- },
- {
-  "function": "updateCameraFocus",
-  "text": "Best 855 (95.4%), not exact (revision ca3b4947587b13238743). Wins: `s32 b6` instead of u8 (removes spurious andi on b6); null-check condition written as `if (((((u32)(b6 - 9) < 3)) | (a1 >= 0x32)) == 0)` (the `!(...)` form scores 1130). Rejected: `&&` guard form (1130); `(u16)a1` in the compare (855, no change); `(u16)a1` at the call site (855, no change). Remaining diff: target does `andi $a1,$v0,0xffff` before the compare and `bnez $v1` on an or-combined flag; mine uses `beql` and places the `addiu $a1,$zero,0x13` and mask after. Next step: restructure the else-branch so a1 is loaded as s32 and masked once before the guard, or write the guard as two separate ifs.",
-  "by": "claude-haiku-4",
-  "created_at": 1795933557.1337988,
-  "score_before": 1130,
-  "score_after": 855,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b0af58456d5921a2ab3f99532bca3004f5fa5a1e6b98396e2d70275444a509fb"
- },
- {
-  "function": "updateCameraFocus",
-  "text": "Best 855 (95.4%, revision ca3b4947587b13238743; 15 mismatch rows). Key remaining diffs: (1) target `sw $a1,0x10($sp)` before a2 computation, candidate after; (2) target `move $a0,$v0; bnez $a0` after func_8003C528 (p held in $a0), candidate `bnez $v0` (p in $v0); (3) target `andi $a1,$v0,0xffff; sltiu $v0,$a1,0x32; bnez $v1,common; j common; addiu $a1,$zero,0x13`, candidate missing the andi, uses `beql $v1,$zero` and has an extra trailing `andi $a1,$a1,0xffff`; (4) `lw $a0,0x20($s0)` reordered. Tried this session: `s32 a1` alone \u2192 1055 (signed `slti` instead of `sltiu`); `s32 a1` + `(u16)a1` cast \u2192 855 but 14 mismatch rows (one fewer, revision 8f90ceaecf2d8332ab71 \u2014 arguably a better start); `(u16)a1` with `u16 a1` \u2192 855 unchanged; `(a1 & 0xFFFF) >= 0x32` \u2192 960 (wrong register + signed compare). The `&&` guard form and `!(...)` form were rejected earlier (1130). The `if (p == NULL)` form is correct (p != NULL scores 1130).\nChanged a1 declaration and compare forms (s32/u16, (u16) cast, & 0xFFFF mask); best 855 with 14 mismatch rows at revision 8f90ceaecf2d8332ab71 (s32 a1 + ((u16)a1) >= 0x32).\ns32 a1 + (u16) cast removes signed slti (fixes 1 row) but `andi $a1,$v0,0xffff` is still missing because GCC knows a1=q[7] is a zero-extended byte; & 0xFFFF mask instead emits wrong-register `andi $v0,$a1,0xffff` + signed slti (score 960, worse).",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795944388.238461,
-  "score_before": 855,
-  "score_after": 855,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b0af58456d5921a2ab3f99532bca3004f5fa5a1e6b98396e2d70275444a509fb"
- },
- {
-  "function": "updateCameraFocus",
-  "text": "Score 325 near-match; only 7 diff rows. Target has `addu $a0,$v0,$zero` after jal func_8003C528 (p in a0), candidate branches on $v0; branch offsets shift by 4. Rest of body byte-identical. `if (p == NULL)` polarity is correct (p != NULL scores 1130); u16 a1 already gives the target andi/sltiu.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795978420.119324,
-  "score_before": 325,
-  "score_after": 325,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b0af58456d5921a2ab3f99532bca3004f5fa5a1e6b98396e2d70275444a509fb"
- },
- {
-  "function": "updateCameraFocus",
-  "text": "Best 290. Remaining 13 rows: target has addu $a0,$v0,$zero after jal func_8003C528 then bnez $a0; ours bnez $v0, shifting all later branch offsets by 4. Sel block: target lui $v0,0x6666 in beqz delay slot with dval in $v1; ours nop and dval in $v0. Tried and judged: p declaration reorder neutral (325), call-result temp staging neutral, s32 return type + cast neutral, branch polarity flips much worse (610/990/1680). Next step: source form forcing p pseudo into $a0 after the call.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795992117.053118,
-  "score_before": 325,
-  "score_after": 290,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b0af58456d5921a2ab3f99532bca3004f5fa5a1e6b98396e2d70275444a509fb"
- },
- {
-  "function": "updateCameraFocus",
-  "text": "Session: rechecked saved best rev 94ff12e82f0f8544201f = 290 (98.4%, 189 insns, 13 diff rows). Tried six independent patches: func_8003C528 return type u8*, p declared u8*, cast (u8*)(s32) on the call result, p+0x110 cast to u8*, `if (p == (void*)0)` \u2014 all score-neutral 290 with zero changed diff rows. Loading b6/a1 directly from p+0x116/0x117 scored 690 (11 rows but worse). The blocker is unchanged: target emits `addu a0,v0,zero` after `jal func_8003C528` then `bnez a0`; candidate branches on v0. Sel-block: target hoists `lui v0,0x6666` into the beqz delay slot with dval in v1; candidate has nop there and dval in v0. Do not retry the six neutral type/cast forms.\n\nBest 290 (rev 94ff12e82f0f8544201f). Remaining 13 diff rows: (a) missing `addu a0,v0,zero` after jal func_8003C528 (p in $a0 in target, $v0 in candidate), which shifts all subsequent branch offsets by one instruction; (b) sel block has target's `lui v0,0x6666` in the beqz delay slot with dval in v1, candidate nop + dval in v0. Six type/cast patches were score-neutral; direct p+0x116/0x117 byte loads scored 690.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796010318.103953,
-  "score_before": 290,
-  "score_after": 290,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:b0af58456d5921a2ab3f99532bca3004f5fa5a1e6b98396e2d70275444a509fb"
- },
- {
-  "function": "updateCameraFocus",
-  "text": "Progressed 290 -> 115 -> 110 on revision f1afbcfd09f902cb70ee. Winning edits: `sel = base + (dval - base)/10` (hoists `lui $v0,0x6666` into the `beqz` delay slot; 290->115), then `s32 q = (dval - base)/10; sel = q + base;` (recovers target's `addu $a3,$v0,$a0`; 115->110). Only 3 rows remain: target has `addu $a0,$v0,$zero` right after `jal func_8003C528`, then `bnez $a0` and `lw $v0,0x110($a0)`; candidate uses $v0 directly. No source-level p tweak changed a single row: tried u8*/s8* p, assignment in condition, branch flip, block-scoped temp, cast of call result, `(s32)p == 0`, declaration-order swap; all 110 with 0 rows changed. Flags and other compilers were much worse (search_flags: project flags best; sn-n64-272-0004/0006, gcc-2.8.1-pm, sn-n64-281 all >5k). try_local_repairs families (prepared_*_scope, ladder_result_narrow, hazard_statement_lines, structured_backedge) reported no untried applicable repairs; all-family compare produced only worse branch_orientation variants.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796016896.617561,
-  "score_before": 290,
-  "score_after": 110,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:b0af58456d5921a2ab3f99532bca3004f5fa5a1e6b98396e2d70275444a509fb"
- },
- {
-  "function": "updateCameraFocus",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nFloor 110 restored (revision f1afbcfd09f902cb70ee). Only 3 rows remain, all around func_8003C528()'s result: target `addu $a0,$v0,$zero` / `bnez $a0` / `lw $v0,0x110($a0)`; candidate uses $v0 directly. Tried with NO assembly change (all still exactly 110): void*\u2192u8* p type, func_8003C528 return s32, explicit cast, `if (!p)`, declaration-order move of p, staged call result through unused local n, staged q load through n, comma-expression assignment, extra block-scoped temp, q byte loads via explicit pointer arithmetic. try_local_repairs branch-orientation variants 430/810/1510 (worse). Next idea: find a source construct that gives p a $a0 register preference (e.g. pass it as the first argument of a call that GCC folds), or investigate SN64 GCC 2.7.2 register allocation for call-return values.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796021412.846951,
-  "score_before": 110,
-  "score_after": 110,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:b0af58456d5921a2ab3f99532bca3004f5fa5a1e6b98396e2d70275444a509fb"
+  "function": "func_8004DD60",
+  "text": "Verified unchanged 3865 ordinary and 1750 as0004 (trial 62f110f48f4d2371719c); -mfp64 worsens to 4320. Direct boolean comparisons and u16 loop index identical; reordering scale assignment 3955, using var_s0 for sp2C 5710, s8 direction 6575. Nonvolatile cursor badly mismatches.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796526558.8726678,
+  "score_before": 3865,
+  "score_after": 3865,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:7ec3dd5e749109b4daa18ff95836052fd4875f0e0b19787a291e4acdf5adde76"
  }
 ]
