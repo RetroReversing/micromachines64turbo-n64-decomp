@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 s32 writeWordIfSpIdle(s32, M2C_UNK);                    /* extern */
 
-void __rmonWriteWordTo(s32 arg0, M2C_UNK arg1) {
+/* Retries writing a word to an SP register address until the SP device is no longer busy. */ void rmonWriteWordWhenSpIdle(s32 address, M2C_UNK value) {
     do {
 
-    } while (writeWordIfSpIdle(arg0, arg1) != 0);
+    } while (writeWordIfSpIdle(address, value) != 0);
 }

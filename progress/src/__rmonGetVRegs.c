@@ -37,7 +37,7 @@ typedef struct BreakInfo {
 extern void __rmonSendReply(KKHeader*, s32, s32);
 typedef KKObjectRequest KKObjectEvent;
 extern u32 __rmonReadWordAt(u32);
-extern void __rmonWriteWordTo(u32, u32);
+extern void rmonWriteWordWhenSpIdle(u32, u32);
 extern s32 __osRdbSend(u8*, u32, u32);
 extern void __rmonSendHeader(KKHeader*, s32, s32);
 extern void __rmonSendData(char*, u32);
@@ -84,17 +84,17 @@ extern u32 rmonSavedSpDmem3;
         instrWord |= (i & 0x1F) << 16;
         instrWord &= 0xFFFF07FF;
         instrWord |= 0x2000;
-        __rmonWriteWordTo(0x04001000, instrWord);
-        __rmonWriteWordTo(0x04080000, 0);
+        rmonWriteWordWhenSpIdle(0x04001000, instrWord);
+        rmonWriteWordWhenSpIdle(0x04080000, 0);
         __rmonStepRCP();
         __rmonSendData((char*)0x04000000, 0x10);
     }
-    __rmonWriteWordTo(0x04000000, rmonSavedSpDmem0);
-    __rmonWriteWordTo(0x04000004, rmonSavedSpDmem1);
-    __rmonWriteWordTo(0x04000008, rmonSavedSpDmem2);
-    __rmonWriteWordTo(0x0400000C, rmonSavedSpDmem2);
-    __rmonWriteWordTo(0x04001000, rmonSavedSpImemWord);
-    __rmonWriteWordTo(0x04080000, rmonSavedSpPc);
+    rmonWriteWordWhenSpIdle(0x04000000, rmonSavedSpDmem0);
+    rmonWriteWordWhenSpIdle(0x04000004, rmonSavedSpDmem1);
+    rmonWriteWordWhenSpIdle(0x04000008, rmonSavedSpDmem2);
+    rmonWriteWordWhenSpIdle(0x0400000C, rmonSavedSpDmem2);
+    rmonWriteWordWhenSpIdle(0x04001000, rmonSavedSpImemWord);
+    rmonWriteWordWhenSpIdle(0x04080000, rmonSavedSpPc);
     return 0;
 }
 

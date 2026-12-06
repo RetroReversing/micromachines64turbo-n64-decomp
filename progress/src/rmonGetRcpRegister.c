@@ -7,7 +7,7 @@
 s32 __rmonRCPrunning(void);
 void __rmonStepRCP(void);
 u32 __rmonReadWordAt(u32 *addr);
-void __rmonWriteWordTo(u32 *addr, u32 data);
+void rmonWriteWordWhenSpIdle(u32 *addr, u32 data);
 extern u32 rmonSavedSpPc;
 extern u32 rmonSavedSpImemWord;
 extern u32 rmonSavedSpDmem0[4];
@@ -36,8 +36,8 @@ static inline void LoadStoreSU(int opcode, int regno) {
     inst.everything = 0;
     inst.scalarop.opcode = opcode;
     inst.scalarop.rt = regno;
-    __rmonWriteWordTo((u32 *) 0x04001000, inst.everything);
-    __rmonWriteWordTo((u32 *) 0x04080000, 0);
+    rmonWriteWordWhenSpIdle((u32 *) 0x04001000, inst.everything);
+    rmonWriteWordWhenSpIdle((u32 *) 0x04080000, 0);
 }
 
 static inline void SetUpForRCPop(int isVector) {
@@ -52,14 +52,14 @@ static inline void SetUpForRCPop(int isVector) {
 }
 
 static inline void CleanupFromRCPop(int isVector) {
-    __rmonWriteWordTo((u32 *) 0x04000000, rmonSavedSpDmem0[0]);
+    rmonWriteWordWhenSpIdle((u32 *) 0x04000000, rmonSavedSpDmem0[0]);
     if (isVector) {
-        __rmonWriteWordTo((u32 *) (0x04000000 + 0x4), rmonSavedSpDmem0[1]);
-        __rmonWriteWordTo((u32 *) (0x04000000 + 0x8), rmonSavedSpDmem0[2]);
-        __rmonWriteWordTo((u32 *) (0x04000000 + 0xC), rmonSavedSpDmem0[2]);
+        rmonWriteWordWhenSpIdle((u32 *) (0x04000000 + 0x4), rmonSavedSpDmem0[1]);
+        rmonWriteWordWhenSpIdle((u32 *) (0x04000000 + 0x8), rmonSavedSpDmem0[2]);
+        rmonWriteWordWhenSpIdle((u32 *) (0x04000000 + 0xC), rmonSavedSpDmem0[2]);
     }
-    __rmonWriteWordTo((u32 *) 0x04001000, rmonSavedSpImemWord);
-    __rmonWriteWordTo((u32 *) 0x04080000, rmonSavedSpPc);
+    rmonWriteWordWhenSpIdle((u32 *) 0x04001000, rmonSavedSpImemWord);
+    rmonWriteWordWhenSpIdle((u32 *) 0x04080000, rmonSavedSpPc);
 }
 
 /* Reads register regNumber through the RCP scalar unit: saves the SP state and DMEM words,

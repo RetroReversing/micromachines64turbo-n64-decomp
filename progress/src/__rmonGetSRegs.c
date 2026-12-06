@@ -34,7 +34,7 @@ typedef struct {
 } KKCpSregEvent;
 
 u32 __rmonReadWordAt(u32 *addr);
-void __rmonWriteWordTo(u32 *addr, u32 val);
+void rmonWriteWordWhenSpIdle(u32 *addr, u32 val);
 int __rmonRCPrunning(void);
 void __rmonStepRCP(void);
 void __rmonSendReply(KKHeader *const block, u32 blockSize, u32 replyType);
@@ -62,14 +62,14 @@ extern u32 rmonSavedSpDmem0;
     for (regno = 0; regno < 32; regno++) {
         inst = 0xAC000000;
         inst |= (regno & 0x1F) << 16;
-        __rmonWriteWordTo((u32 *)0x04001000, inst);
-        __rmonWriteWordTo((u32 *)0x04080000, 0);
+        rmonWriteWordWhenSpIdle((u32 *)0x04001000, inst);
+        rmonWriteWordWhenSpIdle((u32 *)0x04080000, 0);
         __rmonStepRCP();
         reply.registers.sregs[regno] = __rmonReadWordAt((u32 *)0x04000000);
     }
-    __rmonWriteWordTo((u32 *)0x04000000, rmonSavedSpDmem0);
-    __rmonWriteWordTo((u32 *)0x04001000, rmonSavedSpImemWord);
-    __rmonWriteWordTo((u32 *)0x04080000, rmonSavedSpPc);
+    rmonWriteWordWhenSpIdle((u32 *)0x04000000, rmonSavedSpDmem0);
+    rmonWriteWordWhenSpIdle((u32 *)0x04001000, rmonSavedSpImemWord);
+    rmonWriteWordWhenSpIdle((u32 *)0x04080000, rmonSavedSpPc);
 
     reply.registers.sp_dram_addr = __rmonReadWordAt((u32 *)0x04040004);
     reply.registers.sp_mem_addr = __rmonReadWordAt((u32 *)0x04040000);

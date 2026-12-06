@@ -38,7 +38,7 @@ typedef struct {
 } KKObjectEvent;
 
 u32 __rmonReadWordAt(u32 *addr);
-void __rmonWriteWordTo(u32 *addr, u32 val);
+void rmonWriteWordWhenSpIdle(u32 *addr, u32 val);
 int __rmonRCPrunning(void);
 void __rmonStepRCP(void);
 void __rmonSendReply(KKHeader *const block, u32 blockSize, u32 replyType);
@@ -60,22 +60,22 @@ extern u32 rmonSavedSpDmem0;
     rmonSavedSpImemWord = __rmonReadWordAt((u32 *)0x04001000);
     rmonSavedSpDmem0 = __rmonReadWordAt((u32 *)0x04000000);
     for (sregIndex = 0; sregIndex < 32; sregIndex++) {
-        __rmonWriteWordTo((u32 *)0x04000000, request->registers.sregs[sregIndex]);
+        rmonWriteWordWhenSpIdle((u32 *)0x04000000, request->registers.sregs[sregIndex]);
         lwInstr = 0x8C000000;
         lwInstr |= (sregIndex & 0x1F) << 16;
-        __rmonWriteWordTo((u32 *)0x04001000, lwInstr);
-        __rmonWriteWordTo((u32 *)0x04080000, 0);
+        rmonWriteWordWhenSpIdle((u32 *)0x04001000, lwInstr);
+        rmonWriteWordWhenSpIdle((u32 *)0x04080000, 0);
         __rmonStepRCP();
     }
-    __rmonWriteWordTo((u32 *)0x04000000, rmonSavedSpDmem0);
-    __rmonWriteWordTo((u32 *)0x04001000, rmonSavedSpImemWord);
-    __rmonWriteWordTo((u32 *)0x04080000, rmonSavedSpPc);
+    rmonWriteWordWhenSpIdle((u32 *)0x04000000, rmonSavedSpDmem0);
+    rmonWriteWordWhenSpIdle((u32 *)0x04001000, rmonSavedSpImemWord);
+    rmonWriteWordWhenSpIdle((u32 *)0x04080000, rmonSavedSpPc);
 
-    __rmonWriteWordTo((u32 *)0x04040004, request->registers.sp_dram_addr);
-    __rmonWriteWordTo((u32 *)0x04040000, request->registers.sp_mem_addr);
-    __rmonWriteWordTo((u32 *)0x04080000, request->registers.sp_pc & 0xFFF);
-    __rmonWriteWordTo((u32 *)0x0404000C, request->registers.sp_wr_len);
-    __rmonWriteWordTo((u32 *)0x04040010, request->registers.sp_status);
+    rmonWriteWordWhenSpIdle((u32 *)0x04040004, request->registers.sp_dram_addr);
+    rmonWriteWordWhenSpIdle((u32 *)0x04040000, request->registers.sp_mem_addr);
+    rmonWriteWordWhenSpIdle((u32 *)0x04080000, request->registers.sp_pc & 0xFFF);
+    rmonWriteWordWhenSpIdle((u32 *)0x0404000C, request->registers.sp_wr_len);
+    rmonWriteWordWhenSpIdle((u32 *)0x04040010, request->registers.sp_status);
 
     replyEvent.object = request->tid;
     replyEvent.header.code = request->header.code;
