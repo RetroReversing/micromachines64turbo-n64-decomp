@@ -14,19 +14,19 @@ typedef s32 M2C_UNK32;
 
 void *getPadInput();                              /* extern */
 
-s32 getPadHeldButtons(void) {
-    s32 var_s0;
-    s32 var_v1;
-    void *var_a0;
+/* ORs the 0xA button word from each of the four controller entries returned by getPadInput into one bitmask. */ s32 getPadHeldButtons(void) {
+    s32 buttons;
+    s32 padIndex;
+    void *padState;
 
-    var_s0 = 0;
-    var_a0 = getPadInput();
-    var_v1 = 0;
+    buttons = 0;
+    padState = getPadInput();
+    padIndex = 0;
     __repair_rows: {
-        var_s0 |= M2C_FIELD(var_a0, u16 *, 0xA);
-        var_v1 += 1;
-        var_a0 += 0x18;
+        buttons |= M2C_FIELD(padState, u16 *, 0xA);
+        padIndex += 1;
+        padState += 0x18;
     }
-if (var_v1 < 4) goto __repair_rows;
-    return var_s0;
+if (padIndex < 4) goto __repair_rows;
+    return buttons;
 }
