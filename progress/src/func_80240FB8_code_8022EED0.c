@@ -7,7 +7,7 @@ s32 startMenuTransition(s32, s32);
 s32 func_8023F75C_code_8022EED0();
 s32 func_8023F870_code_8022EED0();
 s32 advanceMenuStateMachine();
-s32 func_8024093C_code_8022EED0();
+s32 handleSlotMenuState();
 s32 func_80240B00_code_8022EED0();
 s32 updateSlotMenuState();
 s32 func_80240E80_code_8022EED0();
@@ -76,7 +76,7 @@ void func_80240FB8_code_8022EED0(void)
   }
   if ((temp_s0 & 0x800) || (temp_v1 & 1))
   {
-    func_8024093C_code_8022EED0();
+    handleSlotMenuState();
     return;
   }
   if ((temp_s0 & 0x400) || (temp_v1 & 2))
