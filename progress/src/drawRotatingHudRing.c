@@ -16,7 +16,7 @@ extern char D_8010839C[];
 extern char D_8010839D[];
 extern char D_801083A4[];
 extern char D_801083A5[];
-void drawRotatingHudRing(s32 arg0, s32 arg1)
+/* Draws the rotating HUD ring: advances the ring's animation counter, builds its transform, and writes a 64-point display-list strip with interpolated colours. */ void drawRotatingHudRing(s32 arg0, s32 arg1)
 {
 void * __repair_operand;
 
