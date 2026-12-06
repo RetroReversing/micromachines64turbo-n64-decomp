@@ -17,7 +17,7 @@ M2C_UNK func_80031DA8(M2C_UNK);                     /* extern */
 M2C_UNK func_80044A90();                            /* extern */
 s32 spawnSceneObject(M2C_UNK, s16 *, s16 *, M2C_UNK, s32, s32); /* extern */
 M2C_UNK initResourceSlotTable();                            /* extern */
-M2C_UNK func_8006D630();                            /* extern */
+M2C_UNK initEffectSlotPool();                            /* extern */
 M2C_UNK resetDrawLists();                            /* extern */
 M2C_UNK initPlayerSlotEntries(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK setPlayerSlotData(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
@@ -117,7 +117,7 @@ block_11:
     D_8011EB88 = 0;
     D_8011EB74 = 0xF0;
     initResourceSlotTable();
-    func_8006D630();
+    initEffectSlotPool();
     resetDrawLists();
     initPlayerSlotEntries(&sRacerSlot0, &D_20557B0, &D_E0B6178, 2);
     setPlayerSlotData(&sRacerSlot0, &D_E0B6178, 0);

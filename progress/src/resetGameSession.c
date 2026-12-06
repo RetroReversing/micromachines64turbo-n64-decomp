@@ -48,7 +48,7 @@ M2C_UNK resetSoundTriggers();                            /* extern */
 M2C_UNK initRaceStage(s32);                         /* extern */
 M2C_UNK snapshotRaceHudEntries();                            /* extern */
 M2C_UNK func_8006D5FC();                            /* extern */
-M2C_UNK func_8006D630();                            /* extern */
+M2C_UNK initEffectSlotPool();                            /* extern */
 M2C_UNK initObjectNodePool();                            /* extern */
 M2C_UNK func_800CEDE0();                            /* extern */
 M2C_UNK func_800D1A14(s32);                         /* extern */
@@ -141,7 +141,7 @@ void resetGameSession(void) {
     initNodeFreeList();
     initCameraState(&cameraState);
     func_8005E910();
-    func_8006D630();
+    initEffectSlotPool();
     resetDrawLists();
     raceBannerDone = 0;
     D_80093286 = 0;

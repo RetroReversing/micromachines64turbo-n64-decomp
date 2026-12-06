@@ -1,5 +1,5 @@
 s32 initAiRacerSlot(s32);
-s32 func_80237C54_code_8022EED0(s32, s32);
+s32 setAiRacerSlot(s32, s32);
 extern void *gameState;
 extern f32 D_8022E454;
 extern f32 D_8022E458;
@@ -29,7 +29,7 @@ __repair_rows:
     if ((*((u8 *) (((s8 *) gameState) + 0x73))) != 0)
     {
       D_80257AF8 = D_8022E45C;
-      func_80237C54_code_8022EED0(0, 8);
+      setAiRacerSlot(0, 8);
     }
     else
     {

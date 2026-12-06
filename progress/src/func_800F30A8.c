@@ -11,7 +11,7 @@ s32 initHudPanel();
 s32 getRacerPlace();
 s32 randomRoll32000();
 s32 func_80058CE4();
-s32 func_8006D630();
+s32 initEffectSlotPool();
 s32 startMenuTransition();
 s32 func_800EB0A0();
 s32 refreshRaceHudState();
@@ -78,7 +78,7 @@ char *__repair_phase___base_D_80108178;
   }
   func_80058CE4();
   func_80044A90();
-  func_8006D630();
+  initEffectSlotPool();
   resetHudSlotStates();
   if (((((u32) ((*((u8 *) (((char *) gameState) + 0x70))) - 3)) < 2U) && ((*((u8 *) (((char *) gameState) + 0x71))) == 1)) && ((*((u8 *) (((char *) gameState) + 0x296C))) != ((*((u8 *) (((char *) gameState) + 0x6E))) - 1)))
   {

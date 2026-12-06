@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 initRacerSlotEntries();
 s32 setRacerSlotData();
-s32 func_80237C54_code_8022EED0();
+s32 setAiRacerSlot();
 extern char D_30336E8[];
 extern s32 gameState;
 extern f32 D_8022E450;
@@ -77,5 +77,5 @@ void initAiRacerSlot(s32 racerIndex) {
     slotData = (void *)((racerSlot * 0x4D0)); slotData = (void *)((char *)slotData + (s32)(D_80257F68));
     initRacerSlotEntries(slotData, D_30336E8, 0, 1);
     setRacerSlotData(slotData, D_E0B3618, 0);
-    func_80237C54_code_8022EED0(racerSlot, M2C_FIELD((gameState + racerSlot), u8 *, 0xA0));
+    setAiRacerSlot(racerSlot, M2C_FIELD((gameState + racerSlot), u8 *, 0xA0));
 }

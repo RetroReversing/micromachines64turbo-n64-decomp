@@ -6,7 +6,7 @@ s32 getRacerPlace(s32);
 s32 assignRacerSlots();
 s32 randomRoll32000();
 s32 func_80059094();
-s32 func_8006D630();
+s32 initEffectSlotPool();
 s32 initRacerHudEntry(void *, u8, u8);
 s32 initRaceLocalPlayer(void);
 s32 layoutRaceHudPlayer(s32);
@@ -46,7 +46,7 @@ inline static void *inline_fn_r(s32 off, s32 base)
   playerIndex = 0;
   assignRacerSlots();
   func_80044A90();
-  func_8006D630();
+  initEffectSlotPool();
   __repair_literal = 0;
   if (raceObjectCount > __repair_literal)
   {
