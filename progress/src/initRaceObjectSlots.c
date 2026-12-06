@@ -1,6 +1,6 @@
 s32 initTrackMarkerTable();
 s32 createRacerObject();
-s32 func_800D8498();
+s32 spawnAiRacer();
 s32 initRacerSlotEntries();
 s32 setRacerSlotData();
 extern void *nodeDataTable;
@@ -40,7 +40,7 @@ extern char D_E0B4460[];
                 initRacerSlotEntries((racerSlotNext * 0x4D0) + racerSlots, ((s32 *)nodeDataTable)[((s32 *)node)[4]], 0, 3);
                 setRacerSlotData((racerSlotNext * 0x4D0) + racerSlots, D_E0B39E8, 1);
                 ((u8 *)node)[0x74] = racerSlotNext;
-                func_800D8498(leftRacerNode[0], 0x12, 0x22, racerSlotNext);
+                spawnAiRacer(leftRacerNode[0], 0x12, 0x22, racerSlotNext);
                 racerSlotNext += 1;
             }
             if (((s32 *)node)[4] == 0x2D) {

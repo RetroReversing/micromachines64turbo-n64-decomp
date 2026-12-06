@@ -17,7 +17,7 @@ void *allocObjectNode();                              /* extern */
 M2C_UNK steerToTrackMarker(void *);                      /* extern */
 extern s16 D_800936DA;
 
-void *func_800D8498(s32 arg0, s16 arg1, s16 arg2, s8 arg3) {
+void *spawnAiRacer(s32 arg0, s16 arg1, s16 arg2, s8 arg3) {
     void *var_s0;
 
     if (arg0 != 0) {
