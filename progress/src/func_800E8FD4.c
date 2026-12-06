@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800E8C88();
+s32 setGroupSlotBits();
 extern void *gameState;
 extern char D_80100A48[];
 extern char D_80100A8C[];
@@ -40,7 +40,7 @@ void func_800E8FD4(void) {
     if (var_s1 != 0) {
         s32 var_s0_a1 = 0;
         do {
-            func_800E8C88(temp_s2, M2C_FIELD(gameState, u8 *, 0x2950), var_s0_a1, 3);
+            setGroupSlotBits(temp_s2, M2C_FIELD(gameState, u8 *, 0x2950), var_s0_a1, 3);
             var_s0_a1 += 1;
         } while (var_s0_a1 < (s32) var_s1);
     }
