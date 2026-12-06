@@ -2,7 +2,7 @@ s32 playSfx(s32);
 extern u8 slotEntryPresent[];
 extern u8 slotEntryCount[];
 extern s8 slotMenuIndex;
-extern u8 D_800BCFAA;
+extern u8 slotMenuCursor;
 
 void selectFreeSlotEntry(void) {
     s32 temp_v1_2;
@@ -16,9 +16,9 @@ void selectFreeSlotEntry(void) {
     int temp2;
 
     var_a1 = 0;
-    if (D_800BCFAA & 1) {
+    if (slotMenuCursor & 1) {
         for (;;) {
-            temp = D_800BCFAA & 0xFE;
+            temp = slotMenuCursor & 0xFE;
             var_v0_web = temp + var_a1;
             var_v0 = var_v0_web;
             if (var_v0_web < 0) {

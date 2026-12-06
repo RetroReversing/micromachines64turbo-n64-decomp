@@ -2,7 +2,7 @@ extern u8 slotEntryCount[];
 extern u8 slotEntryPresent[];
 extern u8 slotMenuState;
 extern u8 slotMenuIndex;
-extern u8 D_800BCFAA;
+extern u8 slotMenuCursor;
 void playSfx(s32 arg0);
 
 /* Searches the current menu's slot entries for a free slot (probing from the cursor with stride 2, over two passes); on success stores the slot as the cursor and sets the menu state to 9, otherwise sets the state to 14. Plays a sound when arg0 is zero. */ void findFreeMenuSlot(s32 arg0)
@@ -21,7 +21,7 @@ s32 __repair_phase_a0;
     s32 unusedTemp;
     u8 *__base_D_800BCFAA;
 
-    __base_D_800BCFAA = &D_800BCFAA;
+    __base_D_800BCFAA = &slotMenuCursor;
 
     slot = arg0 & 0xFF;
     if (!slot) {

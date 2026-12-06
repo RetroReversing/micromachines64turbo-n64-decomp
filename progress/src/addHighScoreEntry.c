@@ -1,7 +1,7 @@
 #define U8(p) (*(u8 *)(p))
 #define S32(p) (*(s32 *)(p))
 #define UPDATE_BEST_TIME(timeOffset, bestOffset) do {     char *timeSource = (char *)((u32)(courseSlot * 4) + (u32)recordPtr);     char *stateBase = gameState;     char *bestEntry = stateBase + courseSlot * 64;     s32 newTime = S32(timeSource + (timeOffset));     s32 bestTime = S32(bestEntry + (bestOffset));     if (!(newTime < bestTime)) { if (bestTime != 0x7FFFFFFF) break; }     {       char *state = gameState;       s32 entryOff = courseSlot * 64;       S32(state + entryOff + (bestOffset)) = S32(recordPtr + courseSlot * 4 + (timeOffset));       copyString((void *)(((u32)entryOff - (0U - (u32)state)) + ((bestOffset) + 4U)), recordPtr + 1);     }   } while (0)
-extern u8 D_800BCFAA;
+extern u8 slotMenuCursor;
 extern s32 copyString();
 extern s32 func_800E5300();
 extern s32 findPakEntry();
@@ -26,7 +26,7 @@ inline static u8 *courseTableEntry()
   s32 size;
   do
   {
-    p = (u32) (&D_800BCFAA);
+    p = (u32) (&slotMenuCursor);
   }
   while (0);
 a=({u8 x=*(u8 *)p; u32 y=(u32)x<<4; y-(u32)x;});

@@ -49,7 +49,7 @@ extern M2C_UNK slotEntryCount;
 extern M2C_UNK D_800BC806;
 extern M2C_UNK D_800BC807;
 extern u8 slotMenuIndex;
-extern u8 D_800BCFAA;
+extern u8 slotMenuCursor;
 extern u8 currentSlotIndex;
 extern u8 D_800BCFAC;
 extern u8 D_800BCFAD;
@@ -457,13 +457,13 @@ block_finish:
     case 17:
         if (func_8023EB80_code_8022EED0() & 0xFF) {
             refreshSlotEntryFlags();
-            if ((s32) M2C_FIELD(&D_800BCFAA, u8 *, 0) < (*((u8 *)&slotEntryCount + (M2C_FIELD(&D_800BCFAA, u8 *, -1) * 0x134)) - 1)) {
-                M2C_FIELD(&D_800BCFAA, u8 *, 0) = (u8) (M2C_FIELD(&D_800BCFAA, u8 *, 0) + 1);
+            if ((s32) M2C_FIELD(&slotMenuCursor, u8 *, 0) < (*((u8 *)&slotEntryCount + (M2C_FIELD(&slotMenuCursor, u8 *, -1) * 0x134)) - 1)) {
+                M2C_FIELD(&slotMenuCursor, u8 *, 0) = (u8) (M2C_FIELD(&slotMenuCursor, u8 *, 0) + 1);
                 if (M2C_FIELD(gameState, u8 *, 0x84) == 8) {
-                    M2C_FIELD(&D_800BCFAA, s8 *, 0xF4) = 0xE;
+                    M2C_FIELD(&slotMenuCursor, s8 *, 0xF4) = 0xE;
                 } else {
-                    ((M2C_UNK (*)(s8))addHighScoreEntry)((s8) M2C_FIELD(&D_800BCFAA, u8 *, 0));
-                    M2C_FIELD(&D_800BCFAA, s8 *, 0xF4) = 0x11;
+                    ((M2C_UNK (*)(s8))addHighScoreEntry)((s8) M2C_FIELD(&slotMenuCursor, u8 *, 0));
+                    M2C_FIELD(&slotMenuCursor, s8 *, 0xF4) = 0x11;
                 }
                 goto block_153;
             }

@@ -1,7 +1,7 @@
 extern void *gameState;
 s32 hasSlotWithId(s32);
 
-s32 func_8023E4E8_code_8022EED0(void) {
+s32 hasMissingSlotId(void) {
     s8 i;
 
     i = 0;

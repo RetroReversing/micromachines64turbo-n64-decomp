@@ -1,5 +1,5 @@
 s32 playSfx(s32);
-s32 func_8023E92C_code_8022EED0();
+s32 findFreeSlotByParity();
 extern u8 slotEntryCount[];
 extern u8 D_800BC807[];
 extern u8 slotMenuIndex;
@@ -16,7 +16,7 @@ extern u8 slotMenuState[];
   switch (slotMenuState[0])
   {
   case 9:
-    func_8023E92C_code_8022EED0();
+    findFreeSlotByParity();
     newState = prevState;
     break;
   case 0xC:

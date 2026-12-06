@@ -2,7 +2,7 @@ extern u8 slotEntryCount[];
 extern u8 slotEntryPresent[];
 extern u8 slotMenuState;
 extern u8 slotMenuIndex;
-extern u8 D_800BCFAA;
+extern u8 slotMenuCursor;
 void playSfx(s32 arg0);
 inline static int inline_fn()
 {
@@ -39,7 +39,7 @@ s32 __repair_phase_off;
     }
   }
 
-  __repair_phase_v0 = D_800BCFAA;
+  __repair_phase_v0 = slotMenuCursor;
   __repair_phase_s0 = __repair_phase_v0 ^ a1;
   L5EC:
   v0 = __repair_phase_s0 - 2;

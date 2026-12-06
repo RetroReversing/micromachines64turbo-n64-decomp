@@ -11,7 +11,7 @@ extern s16 D_80247DC8;
 extern u8 D_800BCFB5[];
 extern u8 menuStates[];
 extern u8 slotMenuIndex[];
-extern u8 D_800BCFAA[];
+extern u8 slotMenuCursor[];
 extern u8 slotEntryId3[];
 extern u8 slotEntryId0[];
 extern u8 slotEntryId1[];
@@ -46,7 +46,7 @@ void advanceMenuStateMachine(void)
    if (slotEntryCount[slotMenuIndex[0]].p != 0) {
     u8 *menuCursor; u8 *gameStatePtr; s32 cursorRow;
     do { gameStatePtr = gameState; } while (0);
-    do { menuCursor = D_800BCFAA; } while (0);
+    do { menuCursor = slotMenuCursor; } while (0);
     for (cursorRow = menuCursor[-1]; 0;) {}
     do {
      u8 *scanBase; s32 entryCount;
@@ -80,8 +80,8 @@ void advanceMenuStateMachine(void)
   startMenuAnim(currentState - 0xF0, 0, 0xF, 0, 0x7F, 0xFF, 1);
   playSfx(10); return;
  }
- case 9: addHighScoreEntry((s8)D_800BCFAA[0]); return;
- case14_success: addHighScoreEntry((s8)D_800BCFAA[0]); D_800BCFAA[0xF4] = 0x11; return;
+ case 9: addHighScoreEntry((s8)slotMenuCursor[0]); return;
+ case14_success: addHighScoreEntry((s8)slotMenuCursor[0]); slotMenuCursor[0xF4] = 0x11; return;
  case 15:
   menuStates[0] = menuStates[1]; menuStates[1] = 4; menuStates[2] = 8;
   startMenuAnim(menuStates - 0xF1, 3, 0x1E, 0, 0, 0x100, 1); playSfx(10); return;

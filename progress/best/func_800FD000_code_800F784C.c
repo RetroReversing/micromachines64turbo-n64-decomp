@@ -26,7 +26,7 @@ inline static void *inline_fn(s32 arg0, void *arg1)
   return (arg0 * 0x10) + arg1;
 }
 
-unsigned long long func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
+void func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
 {
   int named_sum;
   int truth;
@@ -162,7 +162,7 @@ unsigned long long func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
 
       var_s3 = *((u8 *) (((s8 *) inline_fn(arg1, gameState[0])) + 0x2988));
       temp_a0 = *((u8 *) (((s8 *) gameState[0]) + 0x70));
-      if ((temp_a0 < 3) && (((s32) ((s16) temp_a0)) >= 0))
+      if (temp_a0 < 3 && (temp_a0 = (s16)temp_a0) >= 0)
       {
         temp_s0_2 = *((u8 *) (((s8 *) gameState[0]) + 0x2951));
         if (temp_s0_2 == (func_800E89D0(*((u8 *) (((s8 *) gameState[0]) + 0x2950))) - 1))

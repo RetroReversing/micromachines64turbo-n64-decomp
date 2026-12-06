@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 f32 cosRadians(f32);                             /* extern */
 f32 sinRadians(f32);                             /* extern */
 
-void func_8002A060(void *arg0, void *arg1) {
+void eulerToRotationMatrix(void *arg0, void *arg1) {
     f32 temp_fs0;
     f32 temp_fs1;
     f32 temp_fs2;
