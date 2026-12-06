@@ -3,8 +3,8 @@ s32 checkPlayerRaceResult(s32 *);
 s32 tryTimeThresholdAward();
 s32 tryCourseAward();
 s32 tryFinalStageAward();
-s32 tryFinalStageAwardAlt(void);
-s32 func_800F7F24_code_800F784C(void);
+s32 tryFinalStageAwardMode2(void);
+s32 tryFinalStageAwardMode1(void);
 s32 tryStartRaceAward();
 s32 tryAwardCupCompletion(void);
 extern u8 cheatPending0;
@@ -70,14 +70,14 @@ body:
         }
         break;
     case 2:
-        if (tryFinalStageAwardAlt() & 0xFF) {
+        if (tryFinalStageAwardMode2() & 0xFF) {
             awarded = 1;
         } else if (tryTimeThresholdAward() & 0xFF) {
             awarded = 1;
         }
         break;
     case 1:
-        if (func_800F7F24_code_800F784C() & 0xFF) {
+        if (tryFinalStageAwardMode1() & 0xFF) {
             awarded = 1;
         }
         break;
