@@ -3,7 +3,7 @@ extern f32 D_80026C40;
 extern f64 D_80026C48;
 extern f64 D_80026C50;
 extern f64 D_80026C58;
-extern char D_80095C3C[];
+extern char powersOf10[];
 extern char D_80095C68[];
 /* Writes a float into buf as decimal digits, with an optional decimal point and decimalPlaces fraction digits; returns the number of characters written. */
 s32 formatFloatDigits(f32 value, s8 *buf, s32 padWidth, s32 decimalPlaces)
@@ -46,7 +46,7 @@ s32 formatFloatDigits(f32 value, s8 *buf, s32 padWidth, s32 decimalPlaces)
   }
   fracValue = (f64)(var_v1 & 0xffff) / D_80026C48;
   roundedFrac = fracValue + *(f64 *)(D_80095C68 + 8 * (var_s3 & 0xff));
-  scaleTableBase = D_80095C3C;
+  scaleTableBase = powersOf10;
   scalePtr = ((var_s3 & 0xff) * 4) + scaleTableBase;
   {
     f64 product;

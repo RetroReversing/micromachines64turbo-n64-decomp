@@ -33,7 +33,7 @@ M2C_UNK addFormattedTextEntry(M2C_UNK *, s16, s16, M2C_UNK, s32, s32, s32, s32, 
 s16 func_800576E4(M2C_UNK, M2C_UNK, s32);
 M2C_UNK drawHudText(M2C_UNK *, s32, M2C_UNK);
 s32 func_800589B0(s32);
-M2C_UNK func_8006D9B4();
+M2C_UNK appendDefaultRdpState();
 M2C_UNK func_8006DD14(void *);
 s32 func_800EABB0(s16, s16, s16, s16);
 M2C_UNK drawFillRect(M2C_UNK *, M2C_UNK, s16, s16);
@@ -189,7 +189,7 @@ u8 func_800F0810(u32 arg0, s32 arg1) {
             sp40[2] = 0;
             func_8006E9E4(M2C_FIELD(arg0, M2C_UNK **, 0x70), sp40);
             func_8006E9BC(M2C_FIELD(arg0, M2C_UNK **, 0x70), sp28);
-            func_8006D9B4();
+            appendDefaultRdpState();
             func_8006DD14(M2C_FIELD(arg0, M2C_UNK **, 0x70));
             temp_v1_3 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
             M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1_3 + 8);

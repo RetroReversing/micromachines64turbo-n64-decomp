@@ -1,6 +1,6 @@
 extern void *gfxCursor;
 
-void func_8006D9B4(void) {
+void appendDefaultRdpState(void) {
     void **base;
     void *p1, *p2, *p3, *p4, *p5, *p6, *p7, *p8, *p9, *p10, *p11, *p12;
 
