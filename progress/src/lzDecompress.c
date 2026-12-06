@@ -1,6 +1,6 @@
 s32 func_800D449C();
 s32 initHuffmanTables();
-s32 func_800D48EC();
+s32 decodeHuffmanSymbol();
 extern s16 gHuffClassBits[];
 extern s32 D_800FFCB8;
 extern s32 D_800FFCC0;
@@ -34,7 +34,7 @@ inline static int inline_fn(s32 arg0, s32 arg1)
   __base_D_800FFCA0 = gHuffClassBits;
   for (;;)
   {
-    symbol = func_800D48EC(arg0);
+    symbol = decodeHuffmanSymbol(arg0);
     if (symbol != 0x100)
     {
       if (!(symbol >= 0x100))

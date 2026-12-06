@@ -68891,7 +68891,7 @@
    "unit": "code_80062B8C_text_4E2B0_063B08",
    "mode": "rom"
   },
-  "_doModFunc": {
+  "doModFunc": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -75383,6 +75383,78 @@
    "relocations_sha256": "f22535fe71a11efbed9f3814a32379d54cc3aa6267dea8fd52f603b37daac3bc",
    "vram": 2148353804,
    "unit": "code_800D2EFC_07D3BC",
+   "mode": "rom"
+  },
+  "decodeHuffmanSymbol": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "9672fa010a06adf01074c9720ee46031f5d9e101"
+   },
+   "symbols_sha256": "f8d60f5e3add6accc55487263d6545b92ff2454fcefd2da06701e5006c83fd36",
+   "recorded_at": 1796545107.94255,
+   "attempt_id": 1236950656721,
+   "source_sha256": "6f4a4cfe4202ae0d22b52191796856234a9e74777d3d21b44511549bccee32f8",
+   "header_sha256": "423031d3de04171fcf7dc92bb0de245a53ea6323a629f1bea79c29591fc8530d",
+   "context_version": 1190,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O1",
+     "-g"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O1",
+      "-g"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "9672fa010a06adf01074c9720ee46031f5d9e101",
+     "game_code": "NV3E",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "fa40ffae2e724e6ce8d22706624dee1f28e99880f0398aedf57b50ebe1d4711f",
+    "context_sha256": "423031d3de04171fcf7dc92bb0de245a53ea6323a629f1bea79c29591fc8530d"
+   },
+   "target_sha256": "b26abb42539432f314a830554d3b447e36b476f83949748c2cf1ecb42ddf8235",
+   "relocations_sha256": "45d4d8f2fbf42a3e25bc70e500989b1d1caf58766c433d7ca3367799540da22d",
+   "vram": 2148354284,
+   "unit": "code_800D2EFC_07D59C",
    "mode": "rom"
   },
   "lzDecompress": {
@@ -104340,6 +104412,7 @@
   "3d4c6dbcde45154e2593cbdf21af56e3145632070ad23aeb2e5ad7b0b265d80d": "extern s16 gHuffClassBits[];\nextern s16 gHuffChild0[];\nextern s16 gHuffChild1[];\nextern s16 gHuffParent[];\nextern s16 gHuffWeight[];\nextern s32 gHuffClassFirst[];\nextern s32 gHuffClassLast[];\nextern s32 gHuffLastCode;\nextern s32 gHuffTableEnd;\n\n/* Builds the LZ decompressor's Huffman tree: parent/weight links for the leaves and internal nodes, child links for the internal nodes, and the first and last code of each length class. */ void initHuffmanTables(void)\n{\n    s32 i;\n    s32 codeBase;\n\n    for (i = 2; i < 0x4EA; i++) {\n        gHuffParent[i] = i / 2;\n        gHuffWeight[i] = 1;\n    }\n    for (i = 1; i < 0x275; i++) {\n        gHuffChild0[i] = i * 2;\n        gHuffChild1[i] = i * 2 + 1;\n    }\n    codeBase = 0;\n    for (i = 0; i < 6; i++) {\n        gHuffClassFirst[i] = codeBase;\n        codeBase += 1 << gHuffClassBits[i];\n        gHuffClassLast[i] = codeBase - 1;\n    }\n    gHuffLastCode = codeBase - 1;\n    gHuffTableEnd = codeBase + 0x3F;\n}",
   "501202a9ee2cda63da4101bfd19f3a3dbed5c00a318d6db4414fe428ddd2efb8": "extern s16 gHuffParent[];\nextern u16 gHuffWeight[];\nextern s16 gHuffChild0[];\nextern s16 gHuffChild1[];\nextern s16 gHuffUpdateCount;\n\n/* Adds a symbol's weight into each ancestor up to the root, then halves all weights when the update count hits 2000. */ void updateHuffmanWeights(s32 node, s32 otherNode) {\n    s32 grandparent;\n    s16 *childLink;\n    s32 sibling = otherNode;\n    s32 symbol;\n\n    do {\n        gHuffWeight[gHuffParent[node]] = gHuffWeight[node] + gHuffWeight[sibling];\n        do { node = gHuffParent[node]; } while (0);\n        if (node != 1) {\n            grandparent = gHuffParent[node];\n            if (gHuffChild0[grandparent] == node) {\n                childLink = &gHuffChild1[grandparent];\n            } else {\n                childLink = &gHuffChild0[gHuffParent[node]];\n            }\n            sibling = *childLink;\n        }\n    } while (node != 1);\n    if (gHuffUpdateCount == 0x7D0) {\n        for (symbol = 1; symbol < 0x4EA; symbol++) {\n            gHuffWeight[symbol] = (s16)gHuffWeight[symbol] >> 1;\n        }\n    }\n}\n",
   "9534cf8abfdd33d2288ffd27c4ee1f1a0764487cd320a46614da17aebb1b882e": "extern s16 gHuffChild0[];\nextern s16 gHuffChild1[];\nextern s16 gHuffParent[];\nextern s16 gHuffWeight[];\n\nvoid func_800D4618(s32 arg0, s32 arg1);\n\n/* Adaptive Huffman update: bumps the weight of a symbol's leaf node (leaves start at node 0x275), then swaps it up the tree past any sibling of lower weight so the tree stays sorted by weight. */\nvoid updateHuffmanSymbol(s32 symbol)\n{\n    s32 node;\n    s32 parentNode;\n    s32 grandParent;\n    s32 sibling;\n    s32 otherChild;\n\n    node = symbol + 0x275;\n    gHuffWeight[node]++;\n    if (gHuffParent[node] != 1) {\n        parentNode = gHuffParent[node];\n        if (gHuffChild0[parentNode] == node) {\n            func_800D4618(node, gHuffChild1[parentNode]);\n        } else {\n            func_800D4618(node, gHuffChild0[parentNode]);\n        }\n        while (1) {\n            grandParent = gHuffParent[parentNode];\n            if (gHuffChild0[grandParent] == parentNode) {\n                sibling = gHuffChild1[grandParent];\n            } else {\n                sibling = gHuffChild0[grandParent];\n            }\n            if (gHuffWeight[node] > gHuffWeight[sibling]) {\n                if (gHuffChild0[grandParent] == parentNode) {\n                    gHuffChild1[grandParent] = node;\n                } else {\n                    gHuffChild0[grandParent] = node;\n                }\n                if (gHuffChild0[parentNode] == node) {\n                    gHuffChild0[parentNode] = sibling;\n                    otherChild = gHuffChild1[parentNode];\n                } else {\n                    gHuffChild1[parentNode] = sibling;\n                    otherChild = gHuffChild0[parentNode];\n                }\n                gHuffParent[sibling] = parentNode;\n                gHuffParent[node] = grandParent;\n                func_800D4618(sibling, otherChild);\n                node = sibling;\n            }\n            node = gHuffParent[node];\n            parentNode = gHuffParent[node];\n            if (parentNode == 1) {\n                break;\n            }\n        }\n    }\n}\n",
+  "6f4a4cfe4202ae0d22b52191796856234a9e74777d3d21b44511549bccee32f8": "s32 readInputBit();\ns32 updateHuffmanSymbol();\nextern char gHuffChild0[];\nextern char gHuffChild1[];\n\n/* Walks the adaptive Huffman tree from the root (node 1), taking one input bit per level, until it reaches a leaf (leaf nodes are numbered from 0x275); then updates the model for that symbol and returns it. */\ns32 decodeHuffmanSymbol(s32 input) {\n    s16 *childPtr;\n    s32 node;\n    s32 symbol;\n\n    node = 1;\n    do {\n        if (readInputBit(input) != 0) {\n            childPtr = (node * 2) + gHuffChild1;\n        } else {\n            childPtr = (node * 2) + gHuffChild0;\n        }\n        node = *childPtr;\n    } while (node < 0x275);\n    symbol = node - 0x275;\n    updateHuffmanSymbol(symbol);\n    return symbol;\n}",
   "6f66334e6651a2cf645e6678748c4c2618c5369c0d39a73db7af0164ed0ff304": "s32 func_800D449C();\ns32 func_800D4518();\ns32 func_800D48EC();\nextern s16 D_800FFCA0[];\nextern s32 D_800FFCB8;\nextern s32 D_800FFCC0;\nextern char D_8010A500[];\nextern s32 D_8010A53C;\nextern u8 D_80109540[];\nextern char D_8010A540[];\ninline static int inline_fn(s32 arg0, s32 arg1)\n{\n  return arg0 + arg1;\n}\n\n/* LZ-decompresses a stream into a ring buffer: symbols below 0x100 are literal bytes, larger ones copy an earlier run, and 0x100 ends the stream. */ void lzDecompress(s32 arg0, s32 arg1)\n{\n  char *__base_D_8010A540;\n  s32 temp_a0;\n  s32 temp_a1;\n  s32 temp_s0;\n  s32 temp_s2;\n  s32 outIndex;\n  s32 temp_v1_2;\n  s32 var_a0;\n  s32 var_a1;\n  s32 var_a2;\n  s32 ringPos;\n  s32 symbol;\n  char *__base_D_800FFCA0;\n  ringPos = 0;\n  func_800D4518();\n  __base_D_8010A540 = D_8010A540;\n  __base_D_800FFCA0 = D_800FFCA0;\n  for (;;)\n  {\n    symbol = func_800D48EC(arg0);\n    if (symbol != 0x100)\n    {\n      if (!(symbol >= 0x100))\n      {\n        outIndex = D_800FFCC0;\n        D_800FFCC0 = inline_fn(outIndex, 1);\n        *((u8 *) inline_fn(arg1, outIndex)) = symbol;\n        D_800FFCB8 += 1;\n        *((u8 *) ((char *)(ringPos + (int) __base_D_8010A540))) = symbol;\n        ringPos = inline_fn(ringPos, 1);\n        ringPos = (-(ringPos != D_8010A53C)) & ringPos;\n      }\n      else\n      {\n        temp_s0 = (((s32) symbol) - ((s32) 0x101)) / 62;\n        temp_s2 = symbol - inline_fn(temp_s0 * 0x3E, 0xFE);\n        var_a0 = ringPos - inline_fn(inline_fn(func_800D449C(arg0, *((s16 *) ((temp_s0 * 2) + __base_D_800FFCA0))), temp_s2), *((s32 *) ((temp_s0 * 4) + D_8010A500)));\n        var_a1 = ringPos;\n        if (var_a0 < 0)\n        {\n          var_a0 += D_8010A53C;\n        }\n        var_a2 = 0;\n        if (var_a2 < temp_s2)\n        {\n          for (;;)\n          {\n          {\n            temp_v1_2 = D_800FFCC0;\n            D_800FFCC0 = inline_fn(temp_v1_2, 1);\n            *((u8 *) inline_fn(arg1, temp_v1_2)) = *((u8 *) (D_8010A540 + var_a0));\n            D_800FFCB8 += 1;\n            *((u8 *) ((char *)(var_a1 + (int) __base_D_8010A540))) = *((u8 *) ((char *)(var_a0 + (int) __base_D_8010A540)));\n            temp_a0 = inline_fn(var_a0, 1);\n            var_a1 = inline_fn(var_a1, 1);\n            var_a1 = (-(var_a1 != D_8010A53C)) & var_a1;\n            var_a0 = (-(temp_a0 != D_8010A53C)) & temp_a0;\n            var_a2 += 1;\n          }\n\n          if (var_a2 < temp_s2)\n          {\n            continue;\n          }\n          break;\n          }\n        }\n        ringPos += temp_s2;\n        if (ringPos >= D_8010A53C)\n        {\n          ringPos -= D_8010A53C;\n        }\n      }\n      continue;\n    }\n    break;\n  }\n\n}\n",
   "dd832ddf3760c3a07386d78047f4518f5d8c0bd6971fc2a7f6d7ae434927a5eb": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK setTransformSlotPose(s32, u16 *, void *);          /* extern */\nM2C_UNK func_800464BC(s32, u16 *, void *);          /* extern */\nM2C_UNK func_80069AA4(void *);              /* extern */\nM2C_UNK func_80069B4C(void *);              /* extern */\nM2C_UNK func_80069BF4(void *);              /* extern */\nM2C_UNK func_8006E9E4(void *, void *, void *);      /* extern */\n\n/* Dispatches on the object's state at 0x46: pushes the position into the pose slot for the states that use one, and forwards the other states to their handlers. */ void updateObjectPoseState(void *arg0) {\n    u16 pos[3];\n    u16 state;\n    void *poseSlot;\n\n    state = M2C_FIELD(arg0, u16 *, 0x46);\n    switch (state) {\n    case 9:\n        pos[0] = M2C_FIELD(arg0, u16 *, 0x12);\n        pos[1] = M2C_FIELD(arg0, u16 *, 0x16);\n        pos[2] = M2C_FIELD(arg0, u16 *, 0x1A) + ((s32) M2C_FIELD(arg0, s32 *, 0x64) >> 8);\n        func_800464BC(M2C_FIELD(arg0, s32 *, 0x58), pos, arg0 + 0x4C);\n        return;\n    case 13:\n        pos[0] = M2C_FIELD(arg0, u16 *, 0x12);\n        pos[1] = M2C_FIELD(arg0, u16 *, 0x16);\n        pos[2] = M2C_FIELD(arg0, u16 *, 0x1A);\n        poseSlot = M2C_FIELD(arg0, M2C_UNK **, 0x4C);\n        setTransformSlotPose(M2C_FIELD(poseSlot, s32 *, 0x14), pos, poseSlot);\n        return;\n    case 15:\n        func_80069AA4(arg0);\n        return;\n    case 14:\n        func_80069B4C(arg0);\n        return;\n    case 18:\n    case 19:\n        func_80069BF4(arg0);\n        return;\n    case 6:\n    case 16:\n    case 17:\n    case 20:\n    case 21:\n    case 28:\n        func_8006E9E4(M2C_FIELD(arg0, M2C_UNK **, 0x4C), arg0 + 0x10, arg0);\n        /* fallthrough */\n    case 1:\n    case 2:\n    case 3:\n    case 4:\n    case 5:\n    default:\n        return;\n    }\n}\n",
   "b0ce933062e9ea08e1a2c9269bac8c500dac7d08f12a53434d2b62d647d77cd3": "typedef struct { s32 a; u8 pad[0x88]; } Ent140;\nextern Ent140 D_8010FC18[];\nextern u8 D_8010FC5C[];\nextern u8 D_20640A0[];\nextern u8 D_8010FBD0[];\nextern u8 trackMarkerTypes[];\nextern u8 D_800FFCD0;\nextern u16 D_8010FB6A;\nextern u8 gBlinkPhase;\nextern u8 gBlinkCounter;\nextern void *D_8010FB50;\nextern void *D_8010FB54;\nextern void *D_8010FB58;\nextern void *freeObjectList;\nextern s32 gObjectListHead;\n\n/* Links the object pool into a free list, resets blink state and object list head, and fills the track marker type table. */ void initObjectPoolsAndMarkers(void)\n{\n    s32 i;\n    for (i = 0; i < 0xDB; i++) {\n        D_8010FC18[i].a = (s32)(D_8010FC5C + i * 0x8C);\n    }\n    D_800FFCD0 = 0;\n    D_8010FB6A = 0;\n    D_8010FC18[i].a = 0;\n    freeObjectList = D_8010FBD0;\n    gObjectListHead = 0;\n    gBlinkCounter = 3;\n    gBlinkPhase = 0;\n    D_8010FB50 = D_20640A0;\n    D_8010FB54 = D_20640A0 + 0x400;\n    D_8010FB58 = D_20640A0 + 0x800;\n    trackMarkerTypes[0] = 0x25;\n    trackMarkerTypes[1] = 0x39;\n    trackMarkerTypes[2] = 0x25;\n    trackMarkerTypes[3] = 0x35;\n    trackMarkerTypes[4] = 0;\n    trackMarkerTypes[5] = 0x3C;\n    trackMarkerTypes[6] = 0x3D;\n    trackMarkerTypes[7] = 0x41;\n}\n",
