@@ -17,7 +17,7 @@ extern s32 D_80094264;
 extern u8 D_80094280;
 extern void *gfxCursor;
 
-void func_8002F7F8(void) {
+void emitSegmentTableGfx(void) {
     void **__base_D_800AD1E4;
     void *temp_v1;
     void *temp_v1_2;
