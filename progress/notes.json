@@ -2781,30 +2781,12 @@
   "score_after": 20
  },
  {
-  "function": "minChildField4",
-  "text": "mm-h13 (Haiku): twin of func_80049CA0 (field +6 instead of +4, same loop). 210 -> 5 with the same loop-bound local (u16 limit read right after the fence; while (temp_v0 < (s32) limit)). Left: the same addu $a0,$v0,$a0 operand-order row (target index first). Same spellings as the twin did not flip it.",
-  "by": "manual-508f5f027cd94548",
-  "created_at": 1795721994.012235,
-  "score_before": 210,
-  "score_after": 5,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:b2bf3b18503631eac308f261d80841dafce97153a4c1a82d83a01d4fd41b4a9d"
- },
- {
   "function": "func_80066548",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80066548: 7 tries.\n  best 20 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 20 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 180 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 290 under sn-n64-272-0001 -G8 -mips2 -O2\n  best 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 450 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nfunc_80066548 stays at 20 (own profile). Target keeps two zero copies (move $v0,$zero / move $v1,$zero, then sw $v0 / sw $v1); the copies are kept only in a s64 zero local (v4, a2/a3 instead of v0/v1) and folded to sw $zero otherwise (s32 locals, lo=hi=0, array view, block-scoped s64, initialised s64, void prototype of func_80065A08: all 20-210). Open: which allocation rule gives v0/v1 instead of a2/a3 for the two zero pseudos.",
   "by": "manual-0d6a440de7d2414e",
   "created_at": 1795721995.7113972,
   "score_before": 20,
   "score_after": 20
- },
- {
-  "function": "minChildField4",
-  "text": "score 5 via loop-bound local; residual addu operand order row (same as twin)",
-  "by": "manual-508f5f027cd94548",
-  "created_at": 1795721997.968394,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:b2bf3b18503631eac308f261d80841dafce97153a4c1a82d83a01d4fd41b4a9d"
  },
  {
   "function": "func_800EB1AC",
@@ -2990,14 +2972,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:dc79a351be5df36330e12df0a6563e4c6d17e8f54023804df8047b62695cadb7"
  },
  {
-  "function": "minChildField4",
-  "text": "Hand-off of func_80049D48: best 5 (1 differing rows) in /tmp/dd-mm-h16/v/twin_clean.c.\n\nRemaining rows (marker | target | candidate):\n  r | addu $a0, $v0, $a0 | addu $a0, $a0, $v0\n\nRegister pairs (explain_regs.py):\n  $a0 where the target has $v0 (1 row):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 86 (2.00), pseudo 87 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0).\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $v0 where the target has $a0 (1 row):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 72 (0.60), pseudo 80 (0.73)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 72 (0.60), pseudo 80 (0.73)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 72 (0.60), pseudo 80 (0.73)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0).\n\nTried (approach: score):\n  - saved best (field +6, lh +4 walk): 5, the same single addu row as func_80049CA0\n  - (arg1 * 3) << 3 in place of arg1 * 0x18: 10\n  - index term as (arg0 + 0xC) instead of temp_a0 in the if: 160\n  - (s8 *) cast on the base assignment: 5\n\nFindings:\nTwin of func_80049CA0 (same loop, same addu row). See the note there: GCC canonicalises the base+index sum; source order and casts do not move it.",
-  "by": "manual-ea6e083508cd422e",
-  "created_at": 1795722922.75824,
-  "score_before": 5,
-  "score_after": 5
- },
- {
   "function": "func_80044280",
   "text": "Best 5 (saved 280): one register row, the first sum's operand order; cse canonicalises the commutative add in every spelling tried.",
   "by": "manual-4254ab6099b04ce7",
@@ -3005,15 +2979,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:dc79a351be5df36330e12df0a6563e4c6d17e8f54023804df8047b62695cadb7"
- },
- {
-  "function": "minChildField4",
-  "text": "Stalled at 5: same single addu operand-order row as func_80049CA0; see its handoff note.",
-  "by": "manual-ea6e083508cd422e",
-  "created_at": 1795723170.351608,
-  "score_before": 5,
-  "score_after": 5,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:b2bf3b18503631eac308f261d80841dafce97153a4c1a82d83a01d4fd41b4a9d"
  },
  {
   "function": "loadAssetRecordBlock",
@@ -3073,22 +3038,6 @@
   "created_at": 1795723890.454293,
   "score_before": 2,
   "score_after": 2
- },
- {
-  "function": "minChildField4",
-  "text": "mm-h15 (Haiku): sibling of func_80049CA0 (min over 0x18-byte rows, seed at +6, entries at +4). Clean forms 495-670; target has the 8-byte frame and the arg0+0xC base; the saved 5 uses fences. Same stall as func_80049CA0.",
-  "by": "manual-4254ab6099b04ce7",
-  "created_at": 1795724025.9041102,
-  "score_before": 5,
-  "score_after": 5
- },
- {
-  "function": "minChildField4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Clean forms 495-670 vs saved 5 (fence form). Frame 8 bytes not reproduced without a phantom local.",
-  "by": "manual-4254ab6099b04ce7",
-  "created_at": 1795724026.479985,
-  "score_before": 5,
-  "score_after": 5
  },
  {
   "function": "func_8023EB80_code_8022EED0",
@@ -4579,22 +4528,6 @@
   "created_at": 1795810379.7312698,
   "score_before": 410,
   "score_after": 410
- },
- {
-  "function": "minChildField4",
-  "text": "Small-model attempt at func_80049D48: 1 tries.\n  best 5 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 165 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1630 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nTwin of func_80049CA0 (same loop, offset 6 and +4): saved best 5, one regalloc row (addu $a0,$v0,$a0 vs addu $a0,$a0,$v0). Tried declaration order: same. Not matched.",
-  "by": "manual-b4dfe3a3aa92481b",
-  "created_at": 1795810531.5085928,
-  "score_before": 5,
-  "score_after": 5
- },
- {
-  "function": "minChildField4",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80049D48: 1 tries.\n  best 5 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 165 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1630 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nTwin of func_80049CA0 (same loop, offset 6 and +4): saved best 5, one regalloc row (addu $a0,$v0,$a0 vs addu $a0,$a0,$v0). Tried declaration order: same. Not matched.",
-  "by": "manual-b4dfe3a3aa92481b",
-  "created_at": 1795810531.838911,
-  "score_before": 5,
-  "score_after": 5
  },
  {
   "function": "func_800ECD54",
@@ -56340,6 +56273,73 @@
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80049CA0: 4 tries.\n  best 5 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 165 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1630 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved best 5 under own profile, one regalloc row: target addu $a0,$v0,$a0 (offset first) vs ours addu $a0,$a0,$v0. Tried operand swap (same), char-pointer add (same), and removing the do-while fence (score 830: the fence is load-bearing). Not matched.",
   "by": "manual-76e9438543b140d7",
   "created_at": 1795810487.432605,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "minChildField4",
+  "text": "mm-h13 (Haiku): twin of func_80049CA0 (field +6 instead of +4, same loop). 210 -> 5 with the same loop-bound local (u16 limit read right after the fence; while (temp_v0 < (s32) limit)). Left: the same addu $a0,$v0,$a0 operand-order row (target index first). Same spellings as the twin did not flip it.",
+  "by": "manual-508f5f027cd94548",
+  "created_at": 1795721994.012235,
+  "score_before": 210,
+  "score_after": 5,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:b2bf3b18503631eac308f261d80841dafce97153a4c1a82d83a01d4fd41b4a9d"
+ },
+ {
+  "function": "minChildField4",
+  "text": "score 5 via loop-bound local; residual addu operand order row (same as twin)",
+  "by": "manual-508f5f027cd94548",
+  "created_at": 1795721997.968394,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:b2bf3b18503631eac308f261d80841dafce97153a4c1a82d83a01d4fd41b4a9d"
+ },
+ {
+  "function": "minChildField4",
+  "text": "Hand-off of func_80049D48: best 5 (1 differing rows) in /tmp/dd-mm-h16/v/twin_clean.c.\n\nRemaining rows (marker | target | candidate):\n  r | addu $a0, $v0, $a0 | addu $a0, $a0, $v0\n\nRegister pairs (explain_regs.py):\n  $a0 where the target has $v0 (1 row):\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  why not $v0: block-local: local-alloc gives quantities registers in priority order and $v0 was taken or tied up in that block (also in $v0: pseudo 86 (2.00), pseudo 87 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0).\n  why not $v0: $v0 is live across it (a fixed use: an argument, return value or call-clobbered register), so it can never get it: shorten its life or move the use of $v0.\n  $v0 where the target has $a0 (1 row):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 72 (0.60), pseudo 80 (0.73)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 72 (0.60), pseudo 80 (0.73)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 72 (0.60), pseudo 80 (0.73)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: incoming-argument copy: insn 4 takes parameter 1 ($a0).\n\nTried (approach: score):\n  - saved best (field +6, lh +4 walk): 5, the same single addu row as func_80049CA0\n  - (arg1 * 3) << 3 in place of arg1 * 0x18: 10\n  - index term as (arg0 + 0xC) instead of temp_a0 in the if: 160\n  - (s8 *) cast on the base assignment: 5\n\nFindings:\nTwin of func_80049CA0 (same loop, same addu row). See the note there: GCC canonicalises the base+index sum; source order and casts do not move it.",
+  "by": "manual-ea6e083508cd422e",
+  "created_at": 1795722922.75824,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "minChildField4",
+  "text": "Stalled at 5: same single addu operand-order row as func_80049CA0; see its handoff note.",
+  "by": "manual-ea6e083508cd422e",
+  "created_at": 1795723170.351608,
+  "score_before": 5,
+  "score_after": 5,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:b2bf3b18503631eac308f261d80841dafce97153a4c1a82d83a01d4fd41b4a9d"
+ },
+ {
+  "function": "minChildField4",
+  "text": "mm-h15 (Haiku): sibling of func_80049CA0 (min over 0x18-byte rows, seed at +6, entries at +4). Clean forms 495-670; target has the 8-byte frame and the arg0+0xC base; the saved 5 uses fences. Same stall as func_80049CA0.",
+  "by": "manual-4254ab6099b04ce7",
+  "created_at": 1795724025.9041102,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "minChildField4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Clean forms 495-670 vs saved 5 (fence form). Frame 8 bytes not reproduced without a phantom local.",
+  "by": "manual-4254ab6099b04ce7",
+  "created_at": 1795724026.479985,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "minChildField4",
+  "text": "Small-model attempt at func_80049D48: 1 tries.\n  best 5 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 165 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1630 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nTwin of func_80049CA0 (same loop, offset 6 and +4): saved best 5, one regalloc row (addu $a0,$v0,$a0 vs addu $a0,$a0,$v0). Tried declaration order: same. Not matched.",
+  "by": "manual-b4dfe3a3aa92481b",
+  "created_at": 1795810531.5085928,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "minChildField4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80049D48: 1 tries.\n  best 5 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 165 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1630 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nTwin of func_80049CA0 (same loop, offset 6 and +4): saved best 5, one regalloc row (addu $a0,$v0,$a0 vs addu $a0,$a0,$v0). Tried declaration order: same. Not matched.",
+  "by": "manual-b4dfe3a3aa92481b",
+  "created_at": 1795810531.838911,
   "score_before": 5,
   "score_after": 5
  }
