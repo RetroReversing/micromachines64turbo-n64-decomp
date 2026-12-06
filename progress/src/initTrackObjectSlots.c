@@ -8,14 +8,14 @@ extern char D_800BD444[];
 extern s32 *D_800BD410;
 extern s32 trackObjectList;
 
-/* Points each of the 45 track-object slots at its record, terminates the slot list with NULL, and resets the pool head and track object list. */ void initTrackObjectSlots(void) {
-    s16 slotIndex = 0;
+void initTrackObjectSlots(void) {
+    s16 var_a0 = 0;
 
     do {
-        D_800BD430[slotIndex].ptr = D_800BD444 + slotIndex * 28;
-        slotIndex += 1;
-    } while (slotIndex < 45);
-    D_800BD430[slotIndex - 1].ptr = NULL;
+        D_800BD430[var_a0].ptr = D_800BD444 + var_a0 * 28;
+        var_a0 += 1;
+    } while (var_a0 < 45);
+    D_800BD430[var_a0 - 1].ptr = NULL;
     D_800BD410 = (s32 *)D_800BD428;
     trackObjectList = 0;
 }

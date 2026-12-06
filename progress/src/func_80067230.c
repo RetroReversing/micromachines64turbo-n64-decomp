@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK updateHeadingVector();                            /* extern */
-M2C_UNK func_80067150(void *);                      /* extern */
+M2C_UNK advanceTrackObjectPhase(void *);                      /* extern */
 extern void *trackObjectList;
 
 void func_80067230(void) {
@@ -23,7 +23,7 @@ void func_80067230(void) {
     var_s0 = trackObjectList;
     if (var_s0 != NULL) {
         do {
-            func_80067150(var_s0);
+            advanceTrackObjectPhase(var_s0);
             var_s0 = M2C_FIELD(var_s0, M2C_UNK **, 8);
         } while (var_s0 != NULL);
     }
