@@ -23,9 +23,9 @@ s32 func_80050F34(void);
 s32 func_80051D20(void);
 int abs(int);
 
-s32 func_80050C28(void) {
-    u32 t;
-    s32 tmp;
+/* Picks the racer's steering target point for the current track state and returns the state code (low byte). */ s32 computeRacerTargetPoint(void) {
+    u32 overflowBits;
+    s32 scaledDelta;
     s32 q;
 
     if (D_800B84E4 == 0) return func_80050F34() & 0xFF;
@@ -37,36 +37,36 @@ s32 func_80050C28(void) {
         return func_8004F7D4() & 0xFF;
     }
     D_800B854E = abs(D_800B84B6);
-    tmp = D_800B84B6 * (racerX.v0 - D_800B84F8);
-    t = tmp & 0xFF800000u;
-    if (t == 0) goto cont0;
-    if (t == 0xFF800000u) goto cont0;
+    scaledDelta = D_800B84B6 * (racerX.v0 - D_800B84F8);
+    overflowBits = scaledDelta & 0xFF800000u;
+    if (overflowBits == 0) goto cont0;
+    if (overflowBits == 0xFF800000u) goto cont0;
     return func_80050F04() & 0xFF;
 cont0:
-    tmp = (tmp >> 8) + D_800B84FC;
+    scaledDelta = (scaledDelta >> 8) + D_800B84FC;
     if (D_800B84E4 == 0x40) {
-        if (racerZ < tmp) return func_80050F34() & 0xFF;
-    } else if (tmp < racerZ) {
+        if (racerZ < scaledDelta) return func_80050F34() & 0xFF;
+    } else if (scaledDelta < racerZ) {
         return func_80050F34() & 0xFF;
     }
     if (D_800B84B4 == D_800B84B6) return func_80050F04() & 0xFF;
-    D_800B8450 = racerX.v0 + (((tmp - racerX.v1) << 8) / (D_800B84B4 - D_800B84B6));
+    D_800B8450 = racerX.v0 + (((scaledDelta - racerX.v1) << 8) / (D_800B84B4 - D_800B84B6));
     if (D_800B84B6 < D_800B84B4) {
-        tmp = D_800B84B6 * (D_800B8450 - D_800B84F8);
-        t = tmp & 0xFF800000u;
-        if (t == 0) goto cont1;
-        if (t == 0xFF800000u) goto cont1;
+        scaledDelta = D_800B84B6 * (D_800B8450 - D_800B84F8);
+        overflowBits = scaledDelta & 0xFF800000u;
+        if (overflowBits == 0) goto cont1;
+        if (overflowBits == 0xFF800000u) goto cont1;
         return func_80050F04() & 0xFF;
 cont1:
-        D_800B8454 = (tmp >> 8) + D_800B84FC;
+        D_800B8454 = (scaledDelta >> 8) + D_800B84FC;
     } else {
-        tmp = D_800B84B4 * (D_800B8450 - racerX.v0);
-        t = tmp & 0xFF800000u;
-        if (t == 0) goto cont2;
-        if (t == 0xFF800000u) goto cont2;
+        scaledDelta = D_800B84B4 * (D_800B8450 - racerX.v0);
+        overflowBits = scaledDelta & 0xFF800000u;
+        if (overflowBits == 0) goto cont2;
+        if (overflowBits == 0xFF800000u) goto cont2;
         return func_80050F04() & 0xFF;
 cont2:
-        D_800B8454 = (tmp >> 8) + racerZ;
+        D_800B8454 = (scaledDelta >> 8) + racerZ;
     }
     return func_8004F7D4() & 0xFF;
 }

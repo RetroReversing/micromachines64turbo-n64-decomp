@@ -16,7 +16,7 @@ s32 func_8004F7D4();                                /* extern */
 s32 func_8004F8C0(void);                       /* extern */
 s32 func_8004F930(M2C_UNK *);                       /* extern */
 M2C_UNK func_8005021C(M2C_UNK *);                   /* extern */
-s32 func_80050C28(M2C_UNK *);                       /* extern */
+s32 computeRacerTargetPoint(M2C_UNK *);                       /* extern */
 extern s16 D_800B84B6;
 extern M2C_UNK racerX;
 extern s16 D_800B8530;
@@ -35,7 +35,7 @@ s32 func_8004F6D4(void) {
 
     do { do { do { do { __base_D_800B84E8 = &racerX; } while (0); } while (0); } while (0); } while (0);
     if ((M2C_FIELD(__base_D_800B84E8, s32 *, 0) < D_800B8534) && (D_800B8542 < M2C_FIELD(__base_D_800B84E8, s32 *, 0)) && (M2C_FIELD(__base_D_800B84E8, s32 *, 4) < D_800B8538) && (D_800B8544 < M2C_FIELD(__base_D_800B84E8, s32 *, 4))) {
-        var_v0 = func_80050C28(__base_D_800B84E8);
+        var_v0 = computeRacerTargetPoint(__base_D_800B84E8);
     } else if (D_800B853E == D_800B8530) {
         var_v0 = func_8004F8C0();
     } else if (D_800B8542 != D_800B8534) {
