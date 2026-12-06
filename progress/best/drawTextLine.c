@@ -50,13 +50,9 @@ void drawTextLine(u8 *str, s16 len, u32 width, s32 offset, u8 draw)
     s32 half = diff / 2;
     xb = half - 148;
   }
-  if (diff <= (0 - 1))
   {
-    diff += 3;
-  }
-  diff >>= 2;
-  {
-    s32 vertical = ((u16) textCenterX) - diff;
+    s32 quarter = diff / 4;
+    s32 vertical = ((u16) textCenterX) - quarter;
     xb += 3; yb = vertical + 3;
   }
   rem = initial;

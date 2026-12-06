@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8007ABC0();                                /* extern */
+s32 __osSpDeviceBusy();                                /* extern */
 extern M2C_UNK D_A0000000;
 
 s32 func_80083530(s32 arg0, s32 arg1) {
-    if (func_8007ABC0() != 0) {
+    if (__osSpDeviceBusy() != 0) {
         return -1;
     }
     *(volatile u32 *)(arg0 | 0xA0000000U) = arg1;

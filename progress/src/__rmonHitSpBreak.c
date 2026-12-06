@@ -29,20 +29,20 @@ extern s32 __rmonGetThreadStatus(s32, s32, KKStatusEvent*);
 extern void __rmonSendReply(KKHeader*, s32, s32);
 extern u8 gRmonBreakPending;
 
-/* Handles an RSP break hit for the debugger: backs up the breakpoint PC by one instruction, reports the thread as stopped with a break-fault status to the host, and sets gRmonBreakPending. */ void __rmonHitSpBreak(void) {
-    KKStatusEvent event;
+/* Handles an RSP break hit for the debugger: backs up the breakpoint PC by one instruction, reports the thread as stopped with a break-fault status to the host, and sets gRmonBreakPending. */ /* Handles an RSP break hit for the debugger: backs up the breakpoint PC by one instruction, reports the thread as stopped with a break-fault status to the host, and sets gRmonBreakPending. */ void __rmonHitSpBreak(void) {
+    KKStatusEvent breakEvent;
 
     __rmonWriteWordTo(0x04080000, __rmonReadWordAt(0x04080000) - 4);
-    __rmonGetThreadStatus(1, 0x3E8, &event);
-    event.status.flags = 1;
-    event.status.why = 2;
-    event.status.info.major = 2;
-    event.status.info.minor = 4;
-    event.header.code = 4;
-    event.status.what = 0;
-    event.status.rv = 0;
-    event.header.error = 0;
-    event.header.length = 0x4C;
-    __rmonSendReply(&event.header, 0x4C, 2);
+    __rmonGetThreadStatus(1, 0x3E8, &breakEvent);
+    breakEvent.status.flags = 1;
+    breakEvent.status.why = 2;
+    breakEvent.status.info.major = 2;
+    breakEvent.status.info.minor = 4;
+    breakEvent.header.code = 4;
+    breakEvent.status.what = 0;
+    breakEvent.status.rv = 0;
+    breakEvent.header.error = 0;
+    breakEvent.header.length = 0x4C;
+    __rmonSendReply(&breakEvent.header, 0x4C, 2);
     gRmonBreakPending = 1;
 }

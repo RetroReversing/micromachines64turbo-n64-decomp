@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8007ABC0();                                /* extern */
+s32 __osSpDeviceBusy();                                /* extern */
 M2C_UNK func_8007B9D0(M2C_UNK);                     /* extern */
 
 void osSpTaskStartGo(void) {
     do {
 
-    } while (func_8007ABC0() != 0);
+    } while (__osSpDeviceBusy() != 0);
     func_8007B9D0(0x125);
 }
