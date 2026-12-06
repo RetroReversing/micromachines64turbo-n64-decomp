@@ -13,7 +13,7 @@ s32 func_800E8B6C(s32);
 M2C_UNK *getHudString(M2C_UNK);
 M2C_UNK emitRacerDisplayList(s32 *, M2C_UNK, M2C_UNK);
 s32 updateBlinkPhase();
-M2C_UNK func_800F62B0_code_800F4F08();
+M2C_UNK resetRaceEndHud();
 M2C_UNK setRaceHudScreen(M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK drawRaceRankPanel(s32, s32);
 M2C_UNK sprintf();
@@ -59,7 +59,7 @@ extern void *raceHudBase;
     } else {
         if (!(isMenuAnimRunning(*(u8 *)(raceHudBase + 0xFCD)) & 0xFF)) {
             if (!(isMenuAnimRunning(*(u8 *)(raceHudBase + 0xFCE)) & 0xFF)) {
-                func_800F62B0_code_800F4F08();
+                resetRaceEndHud();
                 startMenuAnim(raceHudBase + 0xFCC, 2, 0xF, 0x5A, 0x140, 0, 1);
             }
         }
