@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 fixedSin12(s32);                             /* extern */
 s32 fixedCos12(s32);                             /* extern */
 
-/* Moves the object's speed toward targetSpeed by decel (capped at its max speed), writes the resulting x/z velocity from the heading, and records the lowest speed seen. */ void approachHeadingSpeed(void *obj, void *velocity, s32 targetSpeed, s32 decel) {
+/* When targetSpeed is below the object's max speed, sets speed to max minus decel (never below targetSpeed) and writes the x/z velocity from the heading; always keeps the lowest speed seen in the object. */ /* Moves the object's speed toward targetSpeed by decel (capped at its max speed), writes the resulting x/z velocity from the heading, and records the lowest speed seen. */ void approachHeadingSpeed(void *obj, void *velocity, s32 targetSpeed, s32 decel) {
     s32 angle;
     s32 maxSpeed;
     s32 speed;
