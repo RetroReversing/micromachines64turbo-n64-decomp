@@ -14,7 +14,7 @@ s32 *getHudString(s32);
 s32 lookupHudGroupEntry(s32, s32);
 s32 buildRacerNameList(void *, s32);
 s32 formatRacerStatusText(void *, s32);
-s32 func_800ECE78();
+s32 updateRaceHudMenu();
 s32 func_800EDE28(u8, s16, s16);
 s32 sprintf();
 extern u8 D_8009328D;
@@ -246,7 +246,7 @@ s32 func_800EE494(void)
       }
       drawHudText(raceHudBase + 6, raceHudBase + 0xC8, 1);
       *((s8 *) (((char *) raceHudBase) + 0xD0)) = 1;
-      if (func_800ECE78() & 0xFF)
+      if (updateRaceHudMenu() & 0xFF)
       {
         *((u8 *) (((char *) raceHudBase) + 0x894)) = 0U;
       }

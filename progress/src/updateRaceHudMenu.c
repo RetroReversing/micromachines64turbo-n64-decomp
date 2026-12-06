@@ -62,7 +62,7 @@ extern char D_801083DC[];
 extern char D_801083E0[];
 extern char hudGroupCounts[];
 
-s32 func_800ECE78(void) {
+/* Runs the race HUD menu: reads pad input, moves the cursor between menu rows and pages, plays SFX, and returns 1 when the page change is complete. */ s32 updateRaceHudMenu(void) {
     s32 unset_v0;
     s32 msg;
     s16 temp_s3;
