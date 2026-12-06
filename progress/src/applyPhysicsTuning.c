@@ -1,4 +1,4 @@
-s32 func_800395B8(void *, s32);
+s32 applyPageTuning(void *, s32);
 extern s32 raceHudPage;
 extern u8 D_80093284;
 extern u8 D_8009328E;
@@ -25,7 +25,7 @@ extern s16 D_802082C4;
     }
 
     scale = D_800B285C;
-    if (((*(u16 *)((s8 *)racer + 0x24A)) == 0xC) || (((*(s16 *)((s8 *)racer + 0x11E)) != 0) && (D_8009328E == 0)) || !(func_800395B8(racer, scale) & 0xFF)) {
+    if (((*(u16 *)((s8 *)racer + 0x24A)) == 0xC) || (((*(s16 *)((s8 *)racer + 0x11E)) != 0) && (D_8009328E == 0)) || !(applyPageTuning(racer, scale) & 0xFF)) {
         *(s32 *)((s8 *)racer + 0x1D0) = ((*(s16 *)((s8 *)tuning + 0)) * scale) / 4096;
         *(s32 *)((s8 *)racer + 0x1D4) = ((*(s16 *)((s8 *)tuning + 2)) * scale) / 4096;
         *(s32 *)((s8 *)racer + 0x1E8) = ((*(s16 *)((s8 *)tuning + 0xC)) * scale) / 4096;
