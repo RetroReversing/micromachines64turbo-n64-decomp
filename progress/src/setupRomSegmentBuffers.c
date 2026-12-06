@@ -19,9 +19,9 @@ extern s32 gDmaRamBase;
 extern s32 D_80094264;
 extern s32 D_80094268;
 extern s32 D_80094278;
-extern s32 D_801253C4;
+extern s32 dmaHeapFree;
 extern char D_8025C16F[];
-extern char D_8038F800[];
+extern char ramHeapEnd[];
 extern char romOverlayDataEnd[];
 extern char D_B04D35D0[];
 extern char playerDataRomBase[];
@@ -58,5 +58,5 @@ s32 __repair_phase_temp_s3_2;
     pad = segSize + 0x40;
     nextFree = pad + D_80094278;
     D_80094278 = nextFree;
-    D_801253C4 = D_8038F800 - nextFree;
+    dmaHeapFree = ramHeapEnd - nextFree;
 }

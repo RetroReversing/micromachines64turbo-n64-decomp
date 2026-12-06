@@ -17,7 +17,7 @@ s32 emitRdpInitCommands();
 s32 getPadInput();
 s32 fillRaceObjectRecords();
 s32 updateRaceObjectSounds();
-s32 func_80041D78();
+s32 initAssetHeaps();
 s32 func_80043E4C();
 s32 loadRacerAssetBuffers();
 s32 func_8004DD60();
@@ -447,7 +447,7 @@ switch_1_17:
                         } while (var_s0_5 < (temp_a3_3 = raceObjectCount));
                     }
                     initializeRaceHudPlayers();
-                    func_80041D78();
+                    initAssetHeaps();
                     fillRaceObjectRecords();
                     func_80043E4C();
                     loadRacerAssetBuffers();

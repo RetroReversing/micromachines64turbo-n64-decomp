@@ -1,6 +1,6 @@
 typedef struct { u8 b[8]; } Blk8;
 
-void func_80041D78(void);
+void initAssetHeaps(void);
 void func_80043E4C(void);
 void loadRacerAssetBuffers(void);
 void func_80044A90(void);
@@ -32,7 +32,7 @@ struct __rows_D_80108220_8 { char pad[0x510]; struct { s32 m0; char p4[0x4]; } e
         *(s16 *)(D_802082DE - 0x1A) = 6;
         *(s16 *)(D_802082DE + 0x256) = 0x15;
     }
-    func_80041D78();
+    initAssetHeaps();
     func_80043E4C();
     loadRacerAssetBuffers();
     for (hudSlot = 0; hudSlot < 2; hudSlot++) {

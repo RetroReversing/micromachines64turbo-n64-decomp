@@ -44,7 +44,7 @@ extern u8 sceneSlotCount;
 extern char D_8011CCD0[];
 extern char D_8011D6D0[];
 extern char D_8011E0D0[];
-extern char D_8038F800[];
+extern char ramHeapEnd[];
 extern char D_803B5000[];
 extern char D_803DA800[];
 typedef struct 
@@ -93,7 +93,7 @@ void func_800DF074(void)
   *((s32 **) (((s8 *) D_801004D4) + 0)) = D_8011CCD0;
   *((s32 **) (((s8 *) D_801004D4) + 4)) = D_8011D6D0;
   *((s32 **) (((s8 *) D_801004D4) + 8)) = D_8011E0D0;
-  *((s32 **) (((s8 *) D_801004E0) + 0)) = D_8038F800;
+  *((s32 **) (((s8 *) D_801004E0) + 0)) = ramHeapEnd;
   *((s32 **) (((s8 *) D_801004E0) + 4)) = D_803B5000;
   *((s32 **) (((s8 *) D_801004E0) + 8)) = D_80000400;
   sceneSlotCount = 0;

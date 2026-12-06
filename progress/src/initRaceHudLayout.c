@@ -5,7 +5,7 @@ extern void *raceHudBase;
 
 void func_80044A90(void);
 void func_8005901C(void);
-void func_80041D78(void);
+void initAssetHeaps(void);
 void fillRaceObjectRecords(void);
 void func_80043E4C(void);
 void loadRacerAssetBuffers(void);
@@ -33,7 +33,7 @@ void initHudPanel(void *, s8, s8, s8, s32, s32, u16, u16);
             statePtr = gameState;
         } while (racerIdx < statePtr[0x6E]);
     }
-    func_80041D78();
+    initAssetHeaps();
     fillRaceObjectRecords();
     func_80043E4C();
     loadRacerAssetBuffers();
