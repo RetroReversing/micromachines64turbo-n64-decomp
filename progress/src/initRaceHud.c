@@ -27,10 +27,11 @@ extern u8 D_80096A10[];
 extern void *raceHudBase;
 extern M2C_UNK D_802082DE;
 
+/* Resets the race HUD: sets its state fields, starts the menu animations, and points the HUD at the current track index. */
 void initRaceHud(void) {
-    s32 temp_s2;
+    s32 hudIndex;
 
-    temp_s2 = M2C_FIELD(raceHudBase, u8 *, 0x31E);
+    hudIndex = M2C_FIELD(raceHudBase, u8 *, 0x31E);
     M2C_FIELD(raceHudBase, s16 *, 0x898) = 2;
     M2C_FIELD(gameState, s8 *, 0x6E) = 2;
     startMenuAnim(raceHudBase + 0x310, 2, 0xF, 0, 0, 0x1000, 1);
@@ -49,14 +50,14 @@ void initRaceHud(void) {
     startMenuAnim(raceHudBase + 0x31C, 0, 1, 0, 0x140, 0x140, 0);
     func_8006D748(M2C_FIELD(raceHudBase, s32 *, 0x410));
     func_8006D748(M2C_FIELD(raceHudBase, s32 *, 0x390));
-    M2C_FIELD(&D_802082DE, s16 *, 0) = (s16) *(D_80096A10 + temp_s2);
-    M2C_FIELD(&D_802082DE, s16 *, 0x270) = (s16) *(D_80096A10 + temp_s2);
+    M2C_FIELD(&D_802082DE, s16 *, 0) = (s16) *(D_80096A10 + hudIndex);
+    M2C_FIELD(&D_802082DE, s16 *, 0x270) = (s16) *(D_80096A10 + hudIndex);
     M2C_FIELD(&D_802082DE, s16 *, -0x18) = 0;
     M2C_FIELD(&D_802082DE, s16 *, 0x258) = 1;
-    func_800EB9F4(raceHudBase + 0x320, 0, *(D_80096A10 + temp_s2));
-    func_800EB9F4(raceHudBase + 0x3A0, 1, *(D_80096A10 + temp_s2));
+    func_800EB9F4(raceHudBase + 0x320, 0, *(D_80096A10 + hudIndex));
+    func_800EB9F4(raceHudBase + 0x3A0, 1, *(D_80096A10 + hudIndex));
     func_80043E4C();
     func_80043E70();
     func_800685E4(gameState + 0x79);
-    M2C_FIELD((gameState + M2C_FIELD((gameState + temp_s2), u8 *, 0x2964)), u8 *, 0x79) = temp_s2;
+    M2C_FIELD((gameState + M2C_FIELD((gameState + hudIndex), u8 *, 0x2964)), u8 *, 0x79) = hudIndex;
 }
