@@ -1,11 +1,11 @@
-s32 func_800360B8(u8 arg0) {
-    if ((arg0 >= 0x10U) && (arg0 < 0x1AU)) {
-        return (arg0 + 0x20) & 0xFF;
+/* Converts a game font character code to its ASCII equivalent; codes without a mapping become '*'. */ s32 gameCharToAscii(u8 gameChar) {
+    if ((gameChar >= 0x10U) && (gameChar < 0x1AU)) {
+        return (gameChar + 0x20) & 0xFF;
     }
-    if ((arg0 >= 0x1AU) && (arg0 < 0x34U)) {
-        return (arg0 + 0x27) & 0xFF;
+    if ((gameChar >= 0x1AU) && (gameChar < 0x34U)) {
+        return (gameChar + 0x27) & 0xFF;
     }
-    switch (arg0) {
+    switch (gameChar) {
     case 0xF: return 0x20;
     case 0x34: return 0x21;
     case 0x35: return 0x22;
@@ -23,5 +23,5 @@ s32 func_800360B8(u8 arg0) {
     case 0x41: return 0x40;
     default: return 0x2A;
     }
-    return arg0;
+    return gameChar;
 }
