@@ -97856,6 +97856,78 @@
    "unit": "code_80222D60",
    "mode": "rom"
   },
+  "hasRacerSetupIndex": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "9672fa010a06adf01074c9720ee46031f5d9e101"
+   },
+   "symbols_sha256": "f6144bf5fbe4665f6784db955c212f73de03544dab99e5b14561c55c53f62307",
+   "recorded_at": 1796546007.2872808,
+   "attempt_id": 1236950657089,
+   "source_sha256": "561201d97f945835e664613410295f02f3fce0f423ff7a31592649543b1562bc",
+   "header_sha256": "423031d3de04171fcf7dc92bb0de245a53ea6323a629f1bea79c29591fc8530d",
+   "context_version": 1190,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O1",
+     "-g"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O1",
+      "-g"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "9672fa010a06adf01074c9720ee46031f5d9e101",
+     "game_code": "NV3E",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "fa40ffae2e724e6ce8d22706624dee1f28e99880f0398aedf57b50ebe1d4711f",
+    "context_sha256": "423031d3de04171fcf7dc92bb0de245a53ea6323a629f1bea79c29591fc8530d"
+   },
+   "target_sha256": "e323674ae13a07c69bdcaca41186d96af75ac0730f8be488bb3b09806a7cf801",
+   "relocations_sha256": "e35b23966a4c54557bb645d212b51d1040e7c301efe639192397dce0c3b29ee6",
+   "vram": 2149733132,
+   "unit": "code_80222D60",
+   "mode": "rom"
+  },
   "func_80225388_code_80222D60": {
    "format": 1,
    "verdict": "exact",
@@ -107264,6 +107336,7 @@
   "8fa6dfcbce78552523df657c0a44ec9df2c7fa5fae897cba4a5ee18fb5e25ac0": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern void *D_80096A0C;\n\nu32 func_80225150_code_80222D60(s32 arg0) {\n    if (arg0 == M2C_FIELD(D_80096A0C, u8 *, 0x85)) {\n        return 2U;\n    }\n    return (u8) M2C_FIELD((D_80096A0C + arg0), u8 *, 0x8F) >> 7;\n}\n",
   "3884b45398fe841ce23e7ba03e96a31085f0ed2bda07864f362c8d9d71f64018": "extern u8 *gameState;\nu32 getRacerInputMode(s32 racerIndex);\n\n/* Returns a racer's setup index: a direct slot number from gameState, a value from the racer's record in the roster table, or 8 or 2 for the special modes. */\nu8 getRacerSetupIndex(s32 racerIndex) {\n    u32 mode = getRacerInputMode(racerIndex);\n    u8 *base;\n    if (mode == 1) goto direct;\n    if (mode == 0) goto indirect;\n    return (mode == 2) ? 8 : 2;\nindirect:\n    base = gameState;\n    base += ((base + racerIndex)[0x8F] & 0x7F) * 0x510;\n    return base[0xB2];\ndirect:\n    return (gameState + racerIndex)[0x8F] & 0x7F;\n}\n",
   "d508e4df756dac8c1394509817b554f01265549138409c704e2737b56f874688": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#endif\n\nextern void *gameState;\nextern s32 selectMode;\n\n/* Returns 1 when a racer entry must be left out of the selectable list in selection mode 1. Game mode 7 also excludes entries with a nonzero flag byte at 0xB. */ /* Returns 1 when a racer entry must be left out of the selectable list in selection mode 1: game modes 7 and 11 exclude entries whose record at 0x36C is zero. */ s32 isEntryExcludedFromSelect(s32 entryIndex) {\n    s32 var_v0_entry;\n    u8 gameMode;\n    void *entryOffset;\n    void *entryRecord;\n\n    var_v0_entry = 0;\n    do { entryOffset = (void *)((entryIndex * 0x510)); entryRecord = (void *)((char *)entryOffset + (s32)(0xA8 + gameState));\n    if (selectMode == 1) {\n        gameMode = M2C_FIELD(gameState, u8 *, 0x70);\n        if (((gameMode == 0xB) | (gameMode == 7)) != 0) {\n            if ((M2C_FIELD(gameState, u8 *, 0x70) != 7)) {\n                if (M2C_FIELD(entryRecord, u16 *, 0x36C) == 0) {\n                    return 1;\n                }\n            } else if ((M2C_FIELD(entryRecord, u8 *, 0xB) != 0)) {\n                if (M2C_FIELD(entryRecord, u16 *, 0x36C) == 0) {\n                    return 1;\n                }\n            } else {\n                return 1;\n            }\n            return 0;\n        }\n        return 0;\n    } } while (0);\n    return 0;\n}\n",
+  "561201d97f945835e664613410295f02f3fce0f423ff7a31592649543b1562bc": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 getRacerSetupIndex(s32);               /* extern */\nextern void *gameState;\n\n/* Returns nonzero if any racer in the game state has the given setup index. */ s32 hasRacerSetupIndex(s32 setupIndex) {\n    s32 racerIndex;\n\n    racerIndex = 0;\n    if (racerIndex < (s32) M2C_FIELD(gameState, u8 *, 0x85)) {\ndo {\n        if (!(getRacerSetupIndex(racerIndex) != setupIndex))\n      break;\n\n            racerIndex += 1;\n            } while (racerIndex < (s32) M2C_FIELD(gameState, u8 *, 0x85));\n    }\n    return racerIndex < (s32) M2C_FIELD(gameState, u8 *, 0x85);\n}\n",
   "2982d93d6d4d598381595d5415f2b13ff1619ad508a6a93c2194c3f60afaded8": "extern void *D_80096A0C;\n\ns32 func_80225388_code_80222D60(s32 arg0)\n{\n    s32 i;\n    s8 *p;\n    s32 off;\n\n    for (i = 0; i < *((u8 *)D_80096A0C + 0x84); i++) {\n        p = D_80096A0C;\n        off = i * 0x510;\n        if (*((u8 *)(p + off) + 0xB2) == arg0) {\n            break;\n        }\n    }\n    return i < *((u8 *)D_80096A0C + 0x84);\n}\n",
   "477e8e6aa8ca5eb5f5a704f6931a4864ebfac1b8b3660d77eb3629b6695c15c0": "s32 hasSlotWithId();\ns32 func_8022530C_code_80222D60();\ns32 startMenuAnim(void *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);\ns32 func_80225218_code_80222D60();\ns32 func_80225388_code_80222D60();\ns32 resetHudSlots();\ns32 func_8023E110();\nextern void *gameState;\nextern s32 D_80096B14;\nextern char selectCursor[];\nextern char D_802288C0[];\n/* Resets the cursor and menu animations, then fills the gameState slot list with the IDs that are free to select (the second pass runs only in mode 2). Finishes by resetting both HUD slot sets. */ void buildSelectableSlotList(void)\n{\n  s32 entry;\n  s32 slot;\n  s32 entryCount;\n  s32 pad[2];\n  s8 temp_a1;\n  u8 listLen;\n  u8 listLenB;\n  *((u8 *) (((s8 *) gameState) + 0x85)) = 0U;\n  *((s16 *) selectCursor) = 0;\n  *((s8 *) (selectCursor + 0xC)) = 2;\n  *((s8 *) (selectCursor + 0xB)) = 0;\n  startMenuAnim(selectCursor + 6, 1, 0xF, 0, -0x15E, 0, 1);\n  startMenuAnim(selectCursor + 7, 0, 1, 0, 0, 0, 0);\n  entry = 0;\n  func_8023E110();\n  entryCount = *((u8 *) (((s8 *) gameState) + 0x84));\n  if (entryCount > 0)\n  {\n    do\n    {\n      if ((!(hasSlotWithId(entry) & 0xFF)) && (!(func_80225218_code_80222D60(entry) & 0xFF)))\n      {\n        *((s8 *) ((((s8 *) gameState) + (*((u8 *) (((s8 *) gameState) + 0x85)))) + 0x8F)) = (s8) entry;\n        listLen = *((u8 *) (((s8 *) gameState) + 0x85));\n        *((u8 *) (((s8 *) gameState) + 0x85)) = (u8) (listLen + 1);\n        D_802288C0[listLen & 0xFF] = (s8) entry;\n      }\n      entry += 1;\n    }\n    while (entry < ((s32) (*((u8 *) (((s8 *) gameState) + 0x84)))));\n  }\n  if (D_80096B14 == 2)\n  {\n    slot = 0;\n    do\n    {\n      if ((!(func_80225388_code_80222D60(slot) & 0xFF)) && (!(func_8022530C_code_80222D60(slot) & 0xFF)))\n      {\n        ;\n        *((s8 *) ((((s8 *) gameState) + (*((u8 *) (((s8 *) gameState) + 0x85)))) + 0x8F)) = slot | (~0x7F);\n        listLenB = *((u8 *) (((s8 *) gameState) + 0x85));\n        *((u8 *) (((s8 *) gameState) + 0x85)) = (u8) (listLenB + 1);\n        D_802288C0[listLenB & 0xFF] = slot | (~0x7F);\n      }\n      slot += 1;\n    }\n    while ((float) (slot < 8));\n  }\n  resetHudSlots(0);\n  resetHudSlots(1);\n}\n",
   "d6985e15d8b6ab366a4fa2613ca8906736e1c83a3ea4b0c49c6dde673e672176": "void resetRaceState(void *);\nvoid copyString(u8 *, u8 *);\nextern void *gameState;\nextern u8 *racerNameTable[];\nextern u8 raceEntryOrder[];\n\n/* Appends a racer to the race entry list in the game state: initialises its record, stores its id and name, bumps the entry count, and records the new entry in the order table. */ void addRaceEntry(s32 racerId)\n{\n    s32 entryCount;\n    s32 entryOffset;\n    u8 *newEntry;\n\n    entryCount = *((u8 *)gameState + 0x84);\n    entryOffset = entryCount * 0x510;\n    entryOffset += 0xA8;\n    newEntry = (u8 *)(entryOffset + (s32)gameState);\n\n    resetRaceState(newEntry);\n    newEntry[0xA] = racerId;\n    copyString(newEntry + 1, racerNameTable[racerId]);\n    (*((u8 *)gameState + 0x84))++;\n    raceEntryOrder[*((u8 *)gameState + 0x85)] = *((u8 *)gameState + 0x84);\n}\n",

@@ -19,17 +19,17 @@ extern f32 m2c_fbits;
 s32 getRacerSetupIndex(s32);               /* extern */
 extern void *gameState;
 
-s32 func_8022530C_code_80222D60(s32 arg0) {
-    s32 var_s0;
+/* Returns nonzero if any racer in the game state has the given setup index. */ s32 hasRacerSetupIndex(s32 setupIndex) {
+    s32 racerIndex;
 
-    var_s0 = 0;
-    if (var_s0 < (s32) M2C_FIELD(gameState, u8 *, 0x85)) {
+    racerIndex = 0;
+    if (racerIndex < (s32) M2C_FIELD(gameState, u8 *, 0x85)) {
 do {
-        if (!(getRacerSetupIndex(var_s0) != arg0))
+        if (!(getRacerSetupIndex(racerIndex) != setupIndex))
       break;
 
-            var_s0 += 1;
-            } while (var_s0 < (s32) M2C_FIELD(gameState, u8 *, 0x85));
+            racerIndex += 1;
+            } while (racerIndex < (s32) M2C_FIELD(gameState, u8 *, 0x85));
     }
-    return var_s0 < (s32) M2C_FIELD(gameState, u8 *, 0x85);
+    return racerIndex < (s32) M2C_FIELD(gameState, u8 *, 0x85);
 }
