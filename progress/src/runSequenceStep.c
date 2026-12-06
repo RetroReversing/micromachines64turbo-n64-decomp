@@ -5,7 +5,7 @@ s32 setRaceHudPageCodesAlt();
 s32 setRaceHudPageCodes();
 s32 transformPointByPose(void *, s32, u16 *, s32 *);
 s32 func_8006CA2C();
-s32 func_800D3A58(s16, s16, s16);
+s32 createEffectSpawner(s16, s16, s16);
 s32 func_800D3BD0();
 s32 spawnSoundVariation();
 s32 func_800D3F68();
@@ -251,7 +251,7 @@ void runSequenceStep(void)
         return;
 
       case 9:
-        func_800D3A58(*((s16 *) (((char *) temp_s3) + 2)), *((s16 *) (((char *) temp_s3) + 4)), *((s16 *) (((char *) temp_s3) + 6)));
+        createEffectSpawner(*((s16 *) (((char *) temp_s3) + 2)), *((s16 *) (((char *) temp_s3) + 4)), *((s16 *) (((char *) temp_s3) + 6)));
         return;
 
       case 10:

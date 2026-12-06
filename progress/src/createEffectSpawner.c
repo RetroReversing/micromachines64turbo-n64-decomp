@@ -15,15 +15,15 @@ typedef s32 M2C_UNK32;
 void *popFreeObjectNode();                              /* extern */
 extern M2C_UNK updateEffectSpawner;
 
-void func_800D3A58(s32 arg0, s32 arg1, s32 arg2) {
-    void *temp_v0;
+/* Takes a node from the free object list and turns it into an effect spawner at (x, y, z) that runs updateEffectSpawner. */ void createEffectSpawner(s32 x, s32 y, s32 z) {
+    void *spawner;
 
-    temp_v0 = popFreeObjectNode();
-    M2C_FIELD(temp_v0, s16 *, 0) = 0xE;
-    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &updateEffectSpawner;
-    M2C_FIELD(temp_v0, s16 *, 0x1C) = 0;
-    M2C_FIELD(temp_v0, s32 *, 0xC) = arg0;
-    M2C_FIELD(temp_v0, s32 *, 0x10) = arg1;
-    M2C_FIELD(temp_v0, s32 *, 0x14) = arg2;
-    M2C_FIELD(temp_v0, s16 *, 0x1E) = 0;
+    spawner = popFreeObjectNode();
+    M2C_FIELD(spawner, s16 *, 0) = 0xE;
+    M2C_FIELD(spawner, M2C_UNK **, 4) = &updateEffectSpawner;
+    M2C_FIELD(spawner, s16 *, 0x1C) = 0;
+    M2C_FIELD(spawner, s32 *, 0xC) = x;
+    M2C_FIELD(spawner, s32 *, 0x10) = y;
+    M2C_FIELD(spawner, s32 *, 0x14) = z;
+    M2C_FIELD(spawner, s16 *, 0x1E) = 0;
 }
