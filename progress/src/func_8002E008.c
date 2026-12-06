@@ -20,7 +20,7 @@ extern unsigned char D_800932B7;
 s32 appendRdpInitCommands();
 s32 setSoundCue();
 s32 func_8002B33C();
-s32 func_8002B514();
+s32 updateTimedFadeLevel();
 s32 func_8002B698();
 s32 func_8002CF68();
 s32 resetGameSession();
@@ -248,7 +248,7 @@ for (;;)
     }
     temp = (u8) var_s1;
     func_8002B33C(d1e4, *(s32 *)(D_80093210 + (D_80093230 * 4)), temp); }
-    func_8002B514();
+    updateTimedFadeLevel();
     if ((u32) (var_s1 - 0x10) >= 2U)
     {
         func_8003187C();

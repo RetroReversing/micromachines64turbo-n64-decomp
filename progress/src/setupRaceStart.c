@@ -29,8 +29,8 @@ extern s32 D_800AD44C;
 extern s8 D_800B2D94;
 extern s32 D_8011EB60;
 extern s8 raceStartPhase;
-extern s16 D_8011EB6A;
-extern s8 D_8011EB6C;
+extern s16 countdownStep;
+extern s8 countdownStepStarted;
 extern s8 D_8011EB6D;
 extern s8 D_8011EB6E;
 extern s16 countdownFrames;
@@ -52,7 +52,7 @@ extern M2C_UNK D_8011EBA0;
 extern M2C_UNK D_801219A0;
 extern s8 D_80122520;
 extern s8 D_80122521;
-extern s16 D_80122522;
+extern s16 countdownFinalStep;
 extern s8 D_80122524;
 extern s8 D_80122525;
 extern s8 D_80122526;
@@ -69,7 +69,7 @@ void setupRaceStart(s8 startMode) {
     D_80122526 = startMode;
     D_8011EB8A = 0;
     D_80122521 = 0;
-    D_80122522 = 0x50;
+    countdownFinalStep = 0x50;
     D_8011EB8C = 0x127;
     modeIndex = startMode & 0xFF;
     switch (modeIndex) {
@@ -104,14 +104,14 @@ block_10:
         break;
     }
 block_11:
-    D_8011EB6A = 0;
+    countdownStep = 0;
     D_8011EB7C = 0;
     D_8011EB7E = 0x64;
     D_8011EB82 = 0x8C;
     D_8011EB80 = -0x14;
     D_8011EB84 = 0;
     D_8011EB86 = 0;
-    D_8011EB6C = 0;
+    countdownStepStarted = 0;
     D_8011EB6E = 1;
     D_8011EB6D = 0;
     D_8011EB88 = 0;

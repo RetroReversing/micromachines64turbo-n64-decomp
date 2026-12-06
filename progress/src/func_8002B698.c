@@ -1,6 +1,6 @@
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 
-extern s16 D_8009B5F0;
+extern s16 timedFadeLevel;
 extern u8 D_8009B5FD;
 extern u8 D_8009B5FE;
 extern u8 D_8009B5FF;
@@ -10,7 +10,7 @@ void func_8002B698(void)
 {
     void **__base_D_800AD1E4;
     s32 unused[1];
-    s16 temp_a2 = D_8009B5F0;
+    s16 temp_a2 = timedFadeLevel;
     void *temp_v1;
     void *temp_v1_2;
     void *temp_v1_3;

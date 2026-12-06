@@ -9,7 +9,7 @@ s32 func_8004CA54(u8, u8, s32, s32);
 s32 func_800604C4();
 s32 getPadPressedBits();
 s32 func_800E0D64();
-s32 func_800E11EC();
+s32 updateRaceCountdownStep();
 s32 initPlayerSlotEntries();
 s32 setPlayerSlotData();
 s32 updateHudAnimation();
@@ -18,7 +18,7 @@ extern char D_2049DC0[];
 extern char D_80100598[];
 extern s32 D_801005CC;
 extern u8 raceStartPhase;
-extern s16 D_8011EB6A;
+extern s16 countdownStep;
 extern u8 D_8011EB6D;
 extern s8 D_8011EB6E;
 extern u16 countdownFrames;
@@ -27,7 +27,7 @@ extern s16 D_8011EB74;
 extern s8 D_8011EB88;
 extern char D_8011EBA0[];
 extern char D_801219A0[];
-extern s16 D_80122522;
+extern s16 countdownFinalStep;
 extern u8 D_80122525;
 extern u8 D_80122526;
 extern char D_E0B6058[];
@@ -81,7 +81,7 @@ extern char D_E0B6058[];
     phase = raceStartPhase;
     switch (phase) {
     case 0:
-        if ((func_800E11EC() & 0xFF) == 1) {
+        if ((updateRaceCountdownStep() & 0xFF) == 1) {
             result = 1;
         } else {
             func_8004C9D8(1, 1, 0, 0, 0, 1, 0);
@@ -90,16 +90,16 @@ extern char D_E0B6058[];
     default:
         break;
     case 1:
-        func_800E11EC();
+        updateRaceCountdownStep();
         if (raceStartPhase == 2) {
-            D_80122522 = 0xFA;
+            countdownFinalStep = 0xFA;
         }
         break;
     case 2:
         if (pressedButtons & 0x9000) {
-            D_8011EB6A = 0xFA;
+            countdownStep = 0xFA;
         }
-        func_800E11EC();
+        updateRaceCountdownStep();
         break;
     case 3:
         if ((updateHudAnimation(D_8011EBA0) & 0xFF) == 1) {
