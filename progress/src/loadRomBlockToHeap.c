@@ -1,6 +1,6 @@
 s32 func_8004360C();
 s32 func_80043928();
-s32 func_800D43A0();
+s32 lzDecompressBlock();
 s32 heapAlloc();
 extern s8 D_800B2DA4;
 extern s32 D_8038F7F0;
@@ -25,7 +25,7 @@ extern s32 D_8038F7F0;
     func_80043928(sizeWord, blockRomAddr, blockSize);
     *romCursor += blockSize;
     heapBlock = heapAlloc(0, 1);
-    decodedSize = func_800D43A0(heapBlock, sizeWord, blockSize);
+    decodedSize = lzDecompressBlock(heapBlock, sizeWord, blockSize);
     heapAlloc(decodedSize, 1);
     *outBlock = heapBlock;
     D_800B2DA4 = 0;

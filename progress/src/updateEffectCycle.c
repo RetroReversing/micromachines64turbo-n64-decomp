@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 extern s32 effectCycleSlot;
 extern u16 effectCycleIndex;
 
-/* Per-frame update for an effect object: on frames where its flag bit is set, advances the shared effect cycle index (wrapping at 15) and copies it to effectCycleSlot, then bumps the object's frame counter. */ void updateEffectCycle(void *effect) {
-    if (M2C_FIELD(effect, u8 *, 0xC) & 1) {
+void updateEffectCycle(void *arg0) {
+    if (M2C_FIELD(arg0, u8 *, 0xC) & 1) {
         if ((u16) effectCycleIndex >= 0xFU) {
             effectCycleIndex = 0;
         } else {
@@ -24,5 +24,5 @@ extern u16 effectCycleIndex;
         }
         effectCycleSlot = (s32) effectCycleIndex;
     }
-    M2C_FIELD(effect, u8 *, 0xC) = (u8) (M2C_FIELD(effect, u8 *, 0xC) + 1);
+    M2C_FIELD(arg0, u8 *, 0xC) = (u8) (M2C_FIELD(arg0, u8 *, 0xC) + 1);
 }

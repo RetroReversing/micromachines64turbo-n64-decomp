@@ -16,19 +16,19 @@ M2C_UNK lzDecompress(M2C_UNK, s32);                /* extern */
 extern s32 gBitsRemaining;
 extern s32 gBitShiftReg;
 extern s32 gBytesFetched;
-extern s32 D_800FFCB8;
+extern s32 lzBytesWritten;
 extern s32 gInputPos;
-extern s32 D_800FFCC0;
+extern s32 lzWritePos;
 extern s32 gInputSize;
 
-s32 func_800D43A0(s32 arg0, M2C_UNK arg1, s32 arg2) {
+/* Resets the LZ decoder state, decompresses src (srcSize bytes) into dst, and returns the number of bytes written. */ s32 lzDecompressBlock(s32 src, M2C_UNK dst, s32 srcSize) {
     gBitsRemaining = 0;
     gBitShiftReg = 0;
     gBytesFetched = 0;
-    D_800FFCB8 = 0;
+    lzBytesWritten = 0;
     gInputPos = 0;
-    D_800FFCC0 = 0;
-    gInputSize = arg2;
-    lzDecompress(arg1, arg0);
-    return D_800FFCB8;
+    lzWritePos = 0;
+    gInputSize = srcSize;
+    lzDecompress(dst, src);
+    return lzBytesWritten;
 }

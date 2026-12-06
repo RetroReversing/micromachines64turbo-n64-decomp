@@ -2,8 +2,8 @@ s32 lzReadBits();
 s32 initHuffmanTables();
 s32 decodeHuffmanSymbol();
 extern s16 gHuffClassBits[];
-extern s32 D_800FFCB8;
-extern s32 D_800FFCC0;
+extern s32 lzBytesWritten;
+extern s32 lzWritePos;
 extern char gHuffClassFirst[];
 extern s32 gHuffTableEnd;
 extern u8 D_80109540[];
@@ -39,10 +39,10 @@ inline static int inline_fn(s32 arg0, s32 arg1)
     {
       if (!(symbol >= 0x100))
       {
-        outIndex = D_800FFCC0;
-        D_800FFCC0 = inline_fn(outIndex, 1);
+        outIndex = lzWritePos;
+        lzWritePos = inline_fn(outIndex, 1);
         *((u8 *) inline_fn(arg1, outIndex)) = symbol;
-        D_800FFCB8 += 1;
+        lzBytesWritten += 1;
         *((u8 *) ((char *)(ringPos + (int) __base_D_8010A540))) = symbol;
         ringPos = inline_fn(ringPos, 1);
         ringPos = (-(ringPos != gHuffTableEnd)) & ringPos;
@@ -63,10 +63,10 @@ inline static int inline_fn(s32 arg0, s32 arg1)
           for (;;)
           {
           {
-            temp_v1_2 = D_800FFCC0;
-            D_800FFCC0 = inline_fn(temp_v1_2, 1);
+            temp_v1_2 = lzWritePos;
+            lzWritePos = inline_fn(temp_v1_2, 1);
             *((u8 *) inline_fn(arg1, temp_v1_2)) = *((u8 *) (D_8010A540 + var_a0));
-            D_800FFCB8 += 1;
+            lzBytesWritten += 1;
             *((u8 *) ((char *)(var_a1 + (int) __base_D_8010A540))) = *((u8 *) ((char *)(var_a0 + (int) __base_D_8010A540)));
             temp_a0 = inline_fn(var_a0, 1);
             var_a1 = inline_fn(var_a1, 1);
