@@ -7031,15 +7031,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:f787fc6528ff3c70d867b310a8d9e296fe5db98f866f2838fbc2a3ed6ec5e356"
  },
  {
-  "function": "sndLoadEnvelope",
-  "text": "Stopping: five rewrites tried, none beat saved best 5857. Tried: volatile sp0 with arg0/arg1 address-taken and arg1 walked via ++ (6387, 6622); same with temp locals (6622); saved C with (&arg0)/(&arg1) taken (6622); double-precision rewrite dropping the outer (f32) cast (14341). Target frame is 0x10 with fp and spills both params; candidates use an 8-byte frame without fp. Target uses ldc1 on D_800276A0/A8/B0 with cvt.s.w/cvt.d.s; candidates emit lwc1 and cvt.d.w. Next step: check the declared types of the three f64 externs and the float conversion chain before tuning the frame.\nFive rewrites (listed in notes): address-taken params, temp locals, and a double-precision variant. None beat saved best 5857.\nCandidates never reached the target frame (0x10 with fp, both params spilled); f64 division emits lwc1 and cvt.d.w where the target uses ldc1 and cvt.s.w/cvt.d.s.",
-  "by": "claude-haiku-3",
-  "created_at": 1795913695.071341,
-  "score_before": 5857,
-  "score_after": 5857,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:e732baaaf38abf2298a0e40999a7bf7a0a9164fea7cfd6ba2e1e64c497bf08f1"
- },
- {
   "function": "func_8023AE5C",
   "text": "Matched revision ff08f9b380bdab07ff2d. D_800BBBE0 is cleared, then func_800572EC receives &D_800BBBE0+1. The phase switch uses physical case order 3,4,2,0xB and an explicit func_800E6A18(...); return; in every case; a shared post-switch call scored 810 because GCC tail-merged the jumps and omitted three move/jump pairs.",
   "by": "opencode-hungerg-free-3",
@@ -14723,15 +14714,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f787fc6528ff3c70d867b310a8d9e296fe5db98f866f2838fbc2a3ed6ec5e356"
  },
  {
-  "function": "sndLoadEnvelope",
-  "text": "No match this session. Results: (1) saved C under the recorded gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 profile scores 5301 (regalloc-dominated). (2) Taking &arg0/&arg1 plus pointer-walking via arg1 under that profile: 6172, worse. (3) Volatile u8* walker (vp = arg1, vp advanced per byte) under the function's own profile: 7467, worse than saved best 5857. Target frame is 0x10 with fp=sp: arg0 at 0x10($fp), arg1 at 0x14($fp), arg1 reloaded and incremented in memory before each byte load, sp0 at ($fp). Next step: keep the saved 5301 C as the base under kmc and try a volatile-struct or stack-spilled local model for arg1 that mirrors the lw/addiu/sw 0x14 pattern, rather than pointer walking.",
-  "by": "claude-haiku-6",
-  "created_at": 1795930989.3608818,
-  "score_before": 7467,
-  "score_after": 7467,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e732baaaf38abf2298a0e40999a7bf7a0a9164fea7cfd6ba2e1e64c497bf08f1"
- },
- {
   "function": "approxExp",
   "text": "Not matched. Under the function's default profile (sn-n64-272-0001 -O1) the target is an -O0 frame (addiu $sp,-0x10, fp-based), so that profile scores 12490 and can't match. Under sn-n64-272-0006 -G0 -mips3 -O0 -g -mgas -meb -mhard-float the saved C scores 105; the only remaining diff is the zero return: target `lwc1 $f0,D_80027718` directly, mine `lwc1 $f2` + `mov.s $f0,$f2`. Tried under 0006 and worse: zero check after the positive branch (1070), a `zero = 0.0f` local (405, adds a stack round-trip). Next step: under 0006 try a `f32` return-value local for the zero case, or try_compiler with an explicit cast on the zero load. Only suggest() if exact under 0006.",
   "by": "claude-haiku-8",
@@ -15341,15 +15323,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ff044f8b73e609d2f365885b767dec963d46bea9699d9f8b8ab68a7646d49c05"
  },
  {
-  "function": "sndLoadEnvelope",
-  "text": "Not matched. Two compiles this session: a plain pointer walk scored 8340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, and a volatile-byte version under the function's own profile scored 8192 (saved best 5857, rev e4631620ab9b99d6b97b). The target spills arg0/arg1 to 0x10($fp)/0x14($fp) with fp=sp and frame 0x10, and reloads arg1 from that slot before each byte load. Neither candidate does that, so the `addiu $sp,-8` frame and direct `$a1` walk are both wrong. Next step: take the address of both parameters (so GCC must keep them in the frame), then walk arg1 through the stack slot (`lw`, `addiu`, `sw`) before each byte load. Compile under the same profile before changing registers.",
-  "by": "claude-haiku-1",
-  "created_at": 1795932463.9641101,
-  "score_before": 7467,
-  "score_after": 7467,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e732baaaf38abf2298a0e40999a7bf7a0a9164fea7cfd6ba2e1e64c497bf08f1"
- },
- {
   "function": "drawObjectParts",
   "text": "Best: 95 (99.3%) under sn-n64-272-0001-as0004 with `-G0 -mips3 -O1 -mgas -meb -mhard-float` (try_compiler). The default profile scores 995 (92.2%) on the same source because it emits lwc1 pairs for the f64 constant. Source shape: fs2/fs1/fs0 locals copied before the loop; loop index `u8 i`; display-list pointer through a block-scoped `u32 **base = &D_800AD1E4;` in each of two blocks. Only regalloc remains: target holds &D_800AD1E4 in $s2 and the value in $s1; mine swaps them. Untested next step: order the block-scoped declarations (`u32 *p` before `base`) or write the first load as a single `p = *(u32 **)&D_800AD1E4`.",
   "by": "claude-haiku-2",
@@ -15938,15 +15911,6 @@
   "score_before": 315,
   "score_after": 315,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c5b0c158a2fcb63cf7d3ad60a8c1b91e83cf505dac384cac3a727699bff9e863"
- },
- {
-  "function": "sndLoadEnvelope",
-  "text": "Not matched this session; saved best 5857 unchanged. My compile (plain arg1 walk with volatile u8 sp0, own profile) scored 8192. Target has a real frame: addiu $sp,-0x10; sw $fp,8($sp); move $fp,$sp; spills a0/a1 to 0x10/0x14($fp) and reloads arg1 from that slot before every byte load. Candidates without that spill never line up (stack-layout mismatch dominates). Next step: under the function's profile, make arg0/arg1 address-taken locals (e.g. `void *a0 = arg0; u8 *a1 = arg1; (void)&a1;`) so GCC spills them to the frame, then re-check stack rows before touching the arithmetic.",
-  "by": "claude-haiku-5",
-  "created_at": 1795933481.8103611,
-  "score_before": 7467,
-  "score_after": 7467,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e732baaaf38abf2298a0e40999a7bf7a0a9164fea7cfd6ba2e1e64c497bf08f1"
  },
  {
   "function": "func_8023E92C_code_8022EED0",
@@ -53891,5 +53855,41 @@
   "score_before": 7577,
   "score_after": 7577,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:04b4a96870fd55f8b6404154be03abc3e59b2125962f9de188c08bfba717abc9"
+ },
+ {
+  "function": "sndLoadEnvelope",
+  "text": "Stopping: five rewrites tried, none beat saved best 5857. Tried: volatile sp0 with arg0/arg1 address-taken and arg1 walked via ++ (6387, 6622); same with temp locals (6622); saved C with (&arg0)/(&arg1) taken (6622); double-precision rewrite dropping the outer (f32) cast (14341). Target frame is 0x10 with fp and spills both params; candidates use an 8-byte frame without fp. Target uses ldc1 on D_800276A0/A8/B0 with cvt.s.w/cvt.d.s; candidates emit lwc1 and cvt.d.w. Next step: check the declared types of the three f64 externs and the float conversion chain before tuning the frame.\nFive rewrites (listed in notes): address-taken params, temp locals, and a double-precision variant. None beat saved best 5857.\nCandidates never reached the target frame (0x10 with fp, both params spilled); f64 division emits lwc1 and cvt.d.w where the target uses ldc1 and cvt.s.w/cvt.d.s.",
+  "by": "claude-haiku-3",
+  "created_at": 1795913695.071341,
+  "score_before": 5857,
+  "score_after": 5857,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:e732baaaf38abf2298a0e40999a7bf7a0a9164fea7cfd6ba2e1e64c497bf08f1"
+ },
+ {
+  "function": "sndLoadEnvelope",
+  "text": "No match this session. Results: (1) saved C under the recorded gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 profile scores 5301 (regalloc-dominated). (2) Taking &arg0/&arg1 plus pointer-walking via arg1 under that profile: 6172, worse. (3) Volatile u8* walker (vp = arg1, vp advanced per byte) under the function's own profile: 7467, worse than saved best 5857. Target frame is 0x10 with fp=sp: arg0 at 0x10($fp), arg1 at 0x14($fp), arg1 reloaded and incremented in memory before each byte load, sp0 at ($fp). Next step: keep the saved 5301 C as the base under kmc and try a volatile-struct or stack-spilled local model for arg1 that mirrors the lw/addiu/sw 0x14 pattern, rather than pointer walking.",
+  "by": "claude-haiku-6",
+  "created_at": 1795930989.3608818,
+  "score_before": 7467,
+  "score_after": 7467,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e732baaaf38abf2298a0e40999a7bf7a0a9164fea7cfd6ba2e1e64c497bf08f1"
+ },
+ {
+  "function": "sndLoadEnvelope",
+  "text": "Not matched. Two compiles this session: a plain pointer walk scored 8340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, and a volatile-byte version under the function's own profile scored 8192 (saved best 5857, rev e4631620ab9b99d6b97b). The target spills arg0/arg1 to 0x10($fp)/0x14($fp) with fp=sp and frame 0x10, and reloads arg1 from that slot before each byte load. Neither candidate does that, so the `addiu $sp,-8` frame and direct `$a1` walk are both wrong. Next step: take the address of both parameters (so GCC must keep them in the frame), then walk arg1 through the stack slot (`lw`, `addiu`, `sw`) before each byte load. Compile under the same profile before changing registers.",
+  "by": "claude-haiku-1",
+  "created_at": 1795932463.9641101,
+  "score_before": 7467,
+  "score_after": 7467,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e732baaaf38abf2298a0e40999a7bf7a0a9164fea7cfd6ba2e1e64c497bf08f1"
+ },
+ {
+  "function": "sndLoadEnvelope",
+  "text": "Not matched this session; saved best 5857 unchanged. My compile (plain arg1 walk with volatile u8 sp0, own profile) scored 8192. Target has a real frame: addiu $sp,-0x10; sw $fp,8($sp); move $fp,$sp; spills a0/a1 to 0x10/0x14($fp) and reloads arg1 from that slot before every byte load. Candidates without that spill never line up (stack-layout mismatch dominates). Next step: under the function's profile, make arg0/arg1 address-taken locals (e.g. `void *a0 = arg0; u8 *a1 = arg1; (void)&a1;`) so GCC spills them to the frame, then re-check stack rows before touching the arithmetic.",
+  "by": "claude-haiku-5",
+  "created_at": 1795933481.8103611,
+  "score_before": 7467,
+  "score_after": 7467,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e732baaaf38abf2298a0e40999a7bf7a0a9164fea7cfd6ba2e1e64c497bf08f1"
  }
 ]
