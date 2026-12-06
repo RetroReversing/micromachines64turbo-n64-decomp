@@ -12,7 +12,7 @@ extern s8 drawListCount;
 extern char D_80117458[];
 extern u8 drawListEntries[];
 extern char D_8011ACC1[];
-extern char D_8011ACC2[];
+extern char polySlotStarts[];
 extern char D_8011ACC4[];
 extern char D_8011ACC6[];
 
@@ -32,7 +32,7 @@ void func_800DC86C(void) {
     do {
         off = (i << 16) >> 13;
         *(drawListEntries + off) = 0xFE;
-        *(s16 *)(D_8011ACC2 + off) = -4;
+        *(s16 *)(polySlotStarts + off) = -4;
         *(s16 *)(D_8011ACC4 + off) = -4;
         *(s16 *)(D_8011ACC6 + off) = 0;
         *(D_8011ACC1 + off) = 0;

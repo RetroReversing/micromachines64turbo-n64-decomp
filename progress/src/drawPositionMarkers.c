@@ -21,8 +21,8 @@ extern M2C_UNK D_20727A0;
 extern M2C_UNK gfxCursor;
 extern void *renderState;
 typedef struct { u16 f0; u8 pad[34]; } Slot_8011745A;
-extern Slot_8011745A D_8011745A[];
-extern M2C_UNK D_8011745E;
+extern Slot_8011745A polyRows[];
+extern M2C_UNK polyVertRows;
 extern M2C_UNK D_8011ACCE;
 
 /* Emits display-list commands that draw each active position marker (kind 1) whose X lies between minX and maxX, bracketed by render-mode setup and restore. */ void drawPositionMarkers(s16 maxX, s16 minX) {
@@ -85,7 +85,7 @@ extern M2C_UNK D_8011ACCE;
         markerIndexShifted = (s32)((u32)markerIndex << 16);
         {
             while ((s16)markerIndex != -2) {
-                marker = (char *)&D_8011745E + (s16)markerIndex * 0x24;
+                marker = (char *)&polyVertRows + (s16)markerIndex * 0x24;
                 if (M2C_FIELD(marker, u8 *, 0x14) != 1) goto shift_index;
                 markerX = M2C_FIELD(marker, s16 *, 4);
                 if (markerX >= maxX) goto shift_index;
@@ -144,7 +144,7 @@ extern M2C_UNK D_8011ACCE;
                     }
                 }
 shift_index:
-                markerIndex = D_8011745A[(markerIndex * 0x10000) >> 0x10].f0;
+                markerIndex = polyRows[(markerIndex * 0x10000) >> 0x10].f0;
                 markerIndexShifted = (s32)((u32)markerIndex << 16);
             }
         }

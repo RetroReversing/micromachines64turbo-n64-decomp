@@ -7,7 +7,7 @@ typedef struct
 } Slot_8011ACC0;
 extern Slot_8011ACC0 drawListEntries[];
 extern char D_8011ACC1[];
-extern char D_8011ACC2[];
+extern char polySlotStarts[];
 extern char D_8011ACC4[];
 extern char D_8011ACC6[];
 inline static int inline_fn(int arg0)
@@ -34,7 +34,7 @@ void func_800DB8C4(u8 arg0)
     if ((*((s16 *) (D_8011ACC6 + temp_v1_2))) == 0)
     {
       drawListEntries[temp_a1].f0 = 0xFE;
-      *((s16 *) (D_8011ACC2 + temp_v1_2)) = inline_fn(4);
+      *((s16 *) (polySlotStarts + temp_v1_2)) = inline_fn(4);
       *((s16 *) (D_8011ACC4 + temp_v1_2)) = inline_fn(4);
       *((s16 *) (D_8011ACC6 + temp_v1_2)) = 0;
       *((u8 *) (D_8011ACC1 + temp_v1_2)) = 0;

@@ -16,9 +16,9 @@ typedef s32 M2C_UNK32;
 extern s16 D_80117432;
 extern u16 D_80117434;
 extern char D_80117458[];
-extern char D_8011745A[];
+extern char polyRows[];
 extern char drawListEntries[];
-extern char D_8011ACC2[];
+extern char polySlotStarts[];
 extern char D_8011ACC4[];
 extern char D_8011ACC6[];
 
@@ -42,7 +42,7 @@ void func_800DBE68(s32 arg0) {
 do { } while (0);
       if (((u8) *(drawListEntries + temp_v1_2) < 5U))
       {
-        do { var_v0 = (s16)*(u16 *)(D_8011ACC2 + temp_v1_2); } while (0);
+        do { var_v0 = (s16)*(u16 *)(polySlotStarts + temp_v1_2); } while (0);
         while ((var_v0 != -2) & (var_v0 != -4)) {
   s8 *temp2; lit_FC = 0xFC; temp_v1_2 = (arg0 & 0xFF) * 8;
                 temp = var_v0 * 0x24;
@@ -54,11 +54,11 @@ do { } while (0);
                 temp2 = (s8 *)(temp_v1_2 + drawListEntries);
                 (*(s16 *)(temp2 + 6)) = (s16) (*(u16 *)(D_8011ACC6 + temp_v1_2) - 1);
                 __index_D_8011745A = var_v0 * 0x24;
-                __base_D_8011745A = D_8011745A;
+                __base_D_8011745A = polyRows;
                 var_v0 = (s16) (*(u16 *)(__base_D_8011745A + __index_D_8011745A)); } while (0);
             }
         do { do { do { temp_v0 = (arg0 & 0xFF) * 8; } while (0); } while (0); } while (0);
-        *(s16 *)(D_8011ACC2 + temp_v0) = -4;
+        *(s16 *)(polySlotStarts + temp_v0) = -4;
         *(s16 *)(D_8011ACC4 + temp_v0) = -4;
       }
     }

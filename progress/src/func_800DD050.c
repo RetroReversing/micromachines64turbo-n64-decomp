@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_8005CE64();
 extern char D_80117458[];
-extern char D_8011745E[];
+extern char polyVertRows[];
 
 void func_800DD050(s16 arg0, s16 arg1, s32 arg2, s16 arg3, u8 arg4) {
     s32 temp_a0;
@@ -24,7 +24,7 @@ void func_800DD050(s16 arg0, s16 arg1, s32 arg2, s16 arg3, u8 arg4) {
     if (arg3 != -1) {
         temp_a0 = arg3 * 0x24;
         if (*(D_80117458 + temp_a0) == 3) {
-            temp_a0_2 = temp_a0 + D_8011745E;
+            temp_a0_2 = temp_a0 + polyVertRows;
             M2C_FIELD(temp_a0_2, s16 *, 0) = arg0;
             M2C_FIELD(temp_a0_2, s16 *, 2) = arg1;
             M2C_FIELD(temp_a0_2, s16 *, 4) = (s16) (arg2 - 0x1E);

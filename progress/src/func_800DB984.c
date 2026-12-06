@@ -1,10 +1,10 @@
 extern u16 D_80117432;
 extern s16 D_80117434;
 extern char D_80117458[];
-extern char D_8011745A[];
+extern char polyRows[];
 extern char D_8011745C[];
 extern char drawListEntries[];
-extern char D_8011ACC2[];
+extern char polySlotStarts[];
 extern char D_8011ACC4[];
 extern char D_8011ACC6[];
 
@@ -27,11 +27,11 @@ s32 func_800DB984(s32 arg0, s32 arg1) {
             if ((u8) *(drawListEntries + temp_v1_2) < 5U) {
                 temp_a2 = D_80117432;
                 if (*(s16 *)(D_8011ACC6 + temp_v1_2) != 0) goto else_arm;
-                *(s16 *)(D_8011ACC2 + temp_v1_2) = temp_a2;
+                *(s16 *)(polySlotStarts + temp_v1_2) = temp_a2;
                 *(u16 *)(D_8011ACC4 + temp_v1_2) = temp_a2;
                 temp_v1_3 = (s16) temp_a2 * 0x24;
                 *(s16 *)(D_8011745C + temp_v1_3) = -2;
-                *(s16 *)(D_8011745A + temp_v1_3) = -2;
+                *(s16 *)(polyRows + temp_v1_3) = -2;
                 goto common;
 found_return:
                 D_80117432 = var_a0;
@@ -40,8 +40,8 @@ else_arm:
                 temp_v1_4 = (s16) temp_a2 * 0x24;
                 temp_a0 = (arg0 & 0xFF) * 8;
                 *(s16 *)(D_8011745C + temp_v1_4) = *(s16 *)(D_8011ACC4 + temp_a0);
-                *(s16 *)(D_8011745A + temp_v1_4) = -2;
-                *(s16 *)(D_8011745A + (*(s16 *)(D_8011ACC4 + temp_a0) * 0x24)) = temp_a2;
+                *(s16 *)(polyRows + temp_v1_4) = -2;
+                *(s16 *)(polyRows + (*(s16 *)(D_8011ACC4 + temp_a0) * 0x24)) = temp_a2;
                 *(u16 *)(D_8011ACC4 + temp_a0) = temp_a2;
 common:
                 D_80117434 = (u16) D_80117434 + 1;

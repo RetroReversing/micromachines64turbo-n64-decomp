@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 s32 func_8005B4D4();
 s32 func_800DBB9C();
 extern char D_80100470[];
-extern char D_8011745E[];
+extern char polyVertRows[];
 
 void func_800DD0DC(s16 arg0) {
     void *temp_s0;
 
-    temp_s0 = (void *)((char *)((void *)((arg0 * 0x24))) + (s32)(D_8011745E));
+    temp_s0 = (void *)((char *)((void *)((arg0 * 0x24))) + (s32)(polyVertRows));
     M2C_FIELD(temp_s0, u8 *, 0xF) += 1;
     if ((u8) M2C_FIELD(temp_s0, u8 *, 0xF) >= 0x10U) {
         M2C_FIELD(temp_s0, u8 *, 0xF) = 0U;
