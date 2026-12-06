@@ -1,6 +1,6 @@
 extern char D_2059250[];
 extern char D_2059DB0[];
-extern char D_2059E50[];
+extern char spritePaletteTable[];
 extern struct 
 {
   void *block;
@@ -201,7 +201,7 @@ void func_80064668(s32 arg0, s32 arg1)
           arg0 = var_a1; offset = (__repair_var_t0_1 & 0xFF) + 1;
         }
         while (0);
-        *((s32 **) (((s8 *) temp_a0_2) + 4)) = (void *) ((D_802082DE[*(racerRankOrder + (arg0 - offset))].f0 << 5) + D_2059E50);
+        *((s32 **) (((s8 *) temp_a0_2) + 4)) = (void *) ((D_802082DE[*(racerRankOrder + (arg0 - offset))].f0 << 5) + spritePaletteTable);
       }
       temp_v1_20 = gfxCursor.block;
       gfxCursor.block = temp_v1_20 + 8;

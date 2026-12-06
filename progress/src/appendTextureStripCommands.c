@@ -5,7 +5,7 @@
 #define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
 #endif
 extern char D_20594D0[];
-extern char D_2059E50[];
+extern char spritePaletteTable[];
 extern u8 D_8009328E;
 extern u8 D_80097444;
 typedef union 
@@ -115,7 +115,7 @@ extern u8 D_8020854F;
   temp_a1 = gfxCursor.block;
   gfxCursor.block = temp_a1 + 8;
   *((s32 *) (((s8 *) temp_a1) + 0)) = 0xFD100000;
-  *((s32 **) (((s8 *) temp_a1) + 4)) = (void *) ((imageSlot << 5) + D_2059E50);
+  *((s32 **) (((s8 *) temp_a1) + 4)) = (void *) ((imageSlot << 5) + spritePaletteTable);
   temp_v1_8 = gfxCursor.block;
   gfxCursor.block = temp_v1_8 + 8;
   *((s32 *) (((s8 *) temp_v1_8) + 0)) = 0xE8000000;
@@ -146,7 +146,7 @@ extern u8 D_8020854F;
     stripX = 0x28;
  { stripIndex = 0; }
   }
-  temp_t1 = (paletteSlot << 5) + D_2059E50;
+  temp_t1 = (paletteSlot << 5) + spritePaletteTable;
   do
   {
     {
@@ -158,7 +158,7 @@ extern u8 D_8020854F;
               temp_v1_11 = gfxCursor.block;
               gfxCursor.block = temp_v1_11 + 8;
               *((s32 *) (((s8 *) temp_v1_11) + 0)) = 0xFD100000;
-              *((s32 **) (((s8 *) temp_v1_11) + 4)) = (paletteSlot << 5) + D_2059E50;
+              *((s32 **) (((s8 *) temp_v1_11) + 4)) = (paletteSlot << 5) + spritePaletteTable;
               temp_v1_12 = gfxCursor.block;
               gfxCursor.block = temp_v1_12 + 8;
               *((s32 *) (((s8 *) temp_v1_12) + 0)) = 0xE8000000;
@@ -205,7 +205,7 @@ extern u8 D_8020854F;
             {
               temp_v1_17 = gfxCursor.block; gfxCursor.block = temp_v1_17 + 8;
               *((s32 *) (((s8 *) temp_v1_17) + 0)) = 0xFD100000;
-              *((s32 **) (((s8 *) temp_v1_17) + 4)) = (paletteSlot << 5) + D_2059E50; temp_v1_18 = gfxCursor.block; gfxCursor.block = temp_v1_18 + 8;
+              *((s32 **) (((s8 *) temp_v1_17) + 4)) = (paletteSlot << 5) + spritePaletteTable; temp_v1_18 = gfxCursor.block; gfxCursor.block = temp_v1_18 + 8;
               *((s32 *) (((s8 *) temp_v1_18) + 0)) = 0xE8000000;
               *((s32 *) (((s8 *) temp_v1_18) + 4)) = 0; temp_v1_19 = gfxCursor.block; gfxCursor.block = temp_v1_19 + 8;
               *((s32 *) (((s8 *) temp_v1_19) + 0)) = 0xF5000100;
@@ -225,7 +225,7 @@ extern u8 D_8020854F;
         {
           temp_v1_23 = gfxCursor.block; gfxCursor.block = temp_v1_23 + 8;
           *((s32 *) (((s8 *) temp_v1_23) + 0)) = 0xFD100000;
-          *((s32 **) (((s8 *) temp_v1_23) + 4)) = (paletteSlot << 5) + D_2059E50; temp_v1_24 = gfxCursor.block; gfxCursor.block = temp_v1_24 + 8;
+          *((s32 **) (((s8 *) temp_v1_23) + 4)) = (paletteSlot << 5) + spritePaletteTable; temp_v1_24 = gfxCursor.block; gfxCursor.block = temp_v1_24 + 8;
           *((s32 *) (((s8 *) temp_v1_24) + 0)) = 0xE8000000;
           {
             *((s32 *) (((s8 *) temp_v1_24) + 4)) = 0; temp_v1_25 = gfxCursor.block; gfxCursor.block = temp_v1_25 + 8;

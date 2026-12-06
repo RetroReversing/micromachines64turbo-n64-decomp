@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK buildTransformMatrix(s32 *, s16 *, s16 *, s32);    /* extern */
-M2C_UNK func_800DA940(void *, u8, void *);          /* extern */
+M2C_UNK drawPaletteSprite(void *, u8, void *);          /* extern */
 s32 osVirtualToPhysical(s32);                       /* extern */
 extern M2C_UNK D_2064CA0;
 extern M2C_UNK D_20708E0;
@@ -161,7 +161,7 @@ void func_800DAF6C(void) {
         do {
             temp_s0 = M2C_FIELD(var_a2, M2C_UNK **, 0x48);
             if (M2C_FIELD(var_a2, u16 *, 0x46) == 0xA) {
-                func_800DA940(var_a2 + 0x10, M2C_FIELD(var_a2, u8 *, 0x58), var_a2);
+                drawPaletteSprite(var_a2 + 0x10, M2C_FIELD(var_a2, u8 *, 0x58), var_a2);
             }
             var_a2 = temp_s0;
         } while (var_a2 != NULL);
