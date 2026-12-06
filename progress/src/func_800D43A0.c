@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800D4978(M2C_UNK, s32);                /* extern */
+M2C_UNK lzDecompress(M2C_UNK, s32);                /* extern */
 extern s32 D_800FFCAC;
 extern s32 D_800FFCB0;
 extern s32 D_800FFCB4;
@@ -29,6 +29,6 @@ s32 func_800D43A0(s32 arg0, M2C_UNK arg1, s32 arg2) {
     D_800FFCBC = 0;
     D_800FFCC0 = 0;
     D_8010FAD0 = arg2;
-    func_800D4978(arg1, arg0);
+    lzDecompress(arg1, arg0);
     return D_800FFCB8;
 }

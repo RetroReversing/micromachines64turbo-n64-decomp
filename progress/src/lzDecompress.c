@@ -13,7 +13,7 @@ inline static int inline_fn(s32 arg0, s32 arg1)
   return arg0 + arg1;
 }
 
-void func_800D4978(s32 arg0, s32 arg1)
+void lzDecompress(s32 arg0, s32 arg1)
 {
   char *__base_D_8010A540;
   s32 temp_a0;
