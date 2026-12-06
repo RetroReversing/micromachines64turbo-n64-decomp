@@ -1,7 +1,7 @@
 void func_8008FB10(s32, s32);
 s32 *initRomTransferQueue(s32, s32);
-s32 func_80091D20(f32, f32, f32, s32);
-s32 func_80091ECC(s32);
+s32 audioComputeFrameCount(f32, f32, f32, s32);
+s32 audioHeapAlloc(s32);
 void *func_80091F6C(void);
 void osStartThread(void *);
 s32 osAiSetFrequency(s32);
@@ -56,13 +56,13 @@ typedef struct {
     } else {
         bufferSize = 0xF0;
     }
-    frameCount = func_80091D20((f32)R->f34, (f32)actualFreq, (f32)outputFreq, bufferSize);
-    audioCmdBase = func_80091ECC(R->f30 * 8);
-    audioFrameBufs = func_80091ECC(0x18);
+    frameCount = audioComputeFrameCount((f32)R->f34, (f32)actualFreq, (f32)outputFreq, bufferSize);
+    audioCmdBase = audioHeapAlloc(R->f30 * 8);
+    audioFrameBufs = audioHeapAlloc(0x18);
     for (i = 0; i < 3; i++) {
-        *(s32 *)((i * 8) + audioFrameBufs) = func_80091ECC(frameCount * 4);
+        *(s32 *)((i * 8) + audioFrameBufs) = audioHeapAlloc(frameCount * 4);
     }
-    D_800CD190 = func_80091ECC(0x2000);
+    D_800CD190 = audioHeapAlloc(0x2000);
     osCreateThread(&D_800CCFE0, 3, &audioThreadLoop, 0, D_800CD190 + 0x2000, R->fC);
     osStartThread(&D_800CCFE0);
 }

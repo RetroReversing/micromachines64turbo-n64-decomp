@@ -70103,6 +70103,70 @@
    "unit": "code_80062B8C_text_4E2B0_063B08",
    "mode": "rom"
   },
+  "audioComputeFrameCount": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "9672fa010a06adf01074c9720ee46031f5d9e101"
+   },
+   "symbols_sha256": "cb4552db074d7d43187de43704db31c1f6db111c2850f9ffa1a2f56bbbf8ee86",
+   "recorded_at": 1796543101.589571,
+   "attempt_id": 1236950655422,
+   "source_sha256": "78e93d9cc509c2062f4b25ea27f0081bd11c095d12b1b34f4e27c00232310f1f",
+   "header_sha256": "dc6189095b124fa1b61b7a1c0f7276859465e9a204674b3a82ba52ee9a02e950",
+   "context_version": 775,
+   "compiler": {
+    "toolchain": "sn-n64-272-0001-as0004",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-O0"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "sn-n64-272-0001-as0004",
+    "registry_sha256": "0fd5011fba51ed1d754640d214e97ca0834a50c06859f1c573ca626a5bfdca26",
+    "install_sha256": "a089181f1100eafe4f91c6d3aaa3ddcf2fd5c653e1041fbf5e008800b57de3b7",
+    "executables": {
+     "cc1n64.exe": "f19bab2b617b50ab949e437284f3e2a6b19fe69e6f2e9d54b2994e801bbb5179"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "sn-n64-272-0001-as0004",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-O0"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "9672fa010a06adf01074c9720ee46031f5d9e101",
+     "game_code": "NV3E",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "room_verified_1236950582561",
+    "scoring_revision": "fa40ffae2e724e6ce8d22706624dee1f28e99880f0398aedf57b50ebe1d4711f",
+    "context_sha256": "dc6189095b124fa1b61b7a1c0f7276859465e9a204674b3a82ba52ee9a02e950"
+   },
+   "target_sha256": "666b329415a4531addaafe29fe9fab7af176620e51fa9dcb00033664e17905d1",
+   "relocations_sha256": "c1e0ef3530ed54bb041dc10dfbbf9526a437b73cdc8baa4926fda7a9a28ed78c",
+   "vram": 2148080928,
+   "unit": "room_verified_1236950582561",
+   "mode": "rom"
+  },
   "func_80091DC8": {
    "format": 1,
    "verdict": "exact",
@@ -101479,6 +101543,7 @@
   "65c0c4310e07da11e734e270eb3d26fbafdeaa8219854c2ae510e49765c7ae6b": "s32 osVirtualToPhysical(s32);\nvoid *getCachedRomBlock(s32, s32);\n\ntypedef struct {\n    u8 pad0[0xC];\n    s32 mC;\n    s32 m10;\n} Rec;\n\n/* Translates a ROM address to a physical address through its cached ROM block when one exists, and falls back to osVirtualToPhysical otherwise. */ s32 resolveRomAddressToPhysical(s32 address, s32 arg1, s32 arg2) {\n    void *cachedBlock;\n    s32 physicalAddr;\n\n    cachedBlock = getCachedRomBlock(address, arg1);\n    if (cachedBlock == NULL) {\n        return osVirtualToPhysical(address);\n    }\n    if ((address & 0xFF000000) == 0xFF000000) {\n        address &= 0xFFFFFF;\n        address += 0x140000;\n    }\n    physicalAddr = ((Rec *)cachedBlock)->m10 + address - ((Rec *)cachedBlock)->mC;\n    return osVirtualToPhysical(physicalAddr);\n}\n",
   "3327f82600bd10de46a1e3614cc477ff4b2ddaf628ff803fa34b75b475b23baf": "typedef struct Blk {\n    struct Blk *prev;\n    struct Blk *next;\n    s32 f8;\n    u32 start;\n    s32 f10;\n} Blk;\n\ntypedef struct DmaRec {\n    u8 pad0[2];\n    u8 f2;\n    u8 pad3[1];\n    s32 f4;\n    s32 f8;\n    s32 fC;\n    s32 f10;\n} DmaRec;\n\nextern s32 D_800CCF8C;\nextern Blk *D_800CD1F0;\nextern Blk *D_800CD1F4;\nextern s32 D_800CD1FC;\nextern s32 D_800CD204;\nextern s32 D_800CD208;\nextern s32 D_800CD210;\nextern s32 D_800CD228;\nextern s32 D_800CD22C;\ns32 osEPiStartDma(s32, void *, s32);\n\n/* Returns the cached block holding a ROM range, reusing an overlapping block from the LRU list or taking a free one and starting a DMA into it. */ Blk *getCachedRomBlock(u32 romAddr, s32 romSize) {\n    Blk *cur;\n    Blk *blk;\n    Blk *prevBlk;\n    u32 romEnd;\n    s32 piHandle;\n    DmaRec *dmaReq;\n\n    if ((romAddr & 0xFF000000) == 0xFF000000) {\n        piHandle = D_800CD22C;\n        romAddr &= 0xFFFFFF;\n        romAddr += 0x140000;\n    } else {\n        if (D_800CCF8C & 1) {\n            return NULL;\n        }\n        piHandle = D_800CD228;\n    }\n    romEnd = romAddr + romSize;\n    prevBlk = NULL;\n    cur = D_800CD1F0;\n    while (cur != NULL) {\n        if (romAddr < cur->start) {\n            break;\n        }\n        if ((u32)(cur->start + D_800CD204) >= romEnd) {\n            return cur;\n        }\n        prevBlk = cur;\n        cur = cur->next;\n    }\n    blk = D_800CD1F4;\n    if (blk == NULL) {\n        return D_800CD1F0;\n    }\n    D_800CD1F4 = blk->next;\n    if (prevBlk != NULL) {\n        blk->next = prevBlk->next;\n        if (blk->next != NULL) {\n            blk->next->prev = blk;\n        }\n        blk->prev = prevBlk;\n        prevBlk->next = blk;\n    } else {\n        blk->next = D_800CD1F0;\n        blk->prev = NULL;\n        if (D_800CD1F0 != NULL) {\n            D_800CD1F0->prev = blk;\n        }\n        D_800CD1F0 = blk;\n    }\n    blk->start = romAddr & ~1;\n    blk->f8 = 2;\n    dmaReq = (DmaRec *)((u8 *)D_800CD1FC + (D_800CD208++ * 0x18));\n    dmaReq->f2 = 0;\n    dmaReq->f4 = (s32)&D_800CD210;\n    dmaReq->f8 = blk->f10;\n    dmaReq->fC = blk->start;\n    dmaReq->f10 = D_800CD204;\n    osEPiStartDma(piHandle, dmaReq, 0);\n    return blk;\n}\n",
   "e143f60932fd20dd0365c57739aa5924d1edd3c96dfae9e44e22d4254b7b7995": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 osJamMesg();\ns32 osPiGetCmdQueue();\ns32 osSendMesg();\nextern s32 D_8009A2C0;\n\ns32 osEPiStartDma(s32 arg0, void *arg1, s32 arg2) {\n    s16 var_v0;\n\n    if (D_8009A2C0 == 0) {\n        return -1;\n    }\n    M2C_FIELD(arg1, s32 *, 0x14) = arg0;\n    if (arg2 == 0) {\n        M2C_FIELD(arg1, s16 *, 0) = 0xF;\n    } else {\n        M2C_FIELD(arg1, s16 *, 0) = 0x10;\n    }\n    if (M2C_FIELD(arg1, u8 *, 2) != 1) {\n        return osSendMesg(osPiGetCmdQueue(), arg1, 0);\n    }\n    return osJamMesg(osPiGetCmdQueue(), arg1, 0);\n}\n",
+  "78e93d9cc509c2062f4b25ea27f0081bd11c095d12b1b34f4e27c00232310f1f": "extern s32 audioFrameLenAligned;\nextern s32 audioFrameLenBody;\nextern s32 audioSamplesPerFrame;\n\n/* Computes the audio frame layout from the resampled sample count and the AI/output rates: sets the padded frame length and samples-per-frame globals, and returns the total frame count used to size the DMA buffers. */ s32 audioComputeFrameCount(f32 sampleCount, f32 aiFreq, f32 outFreq, s32 samplesPerFrame)\n{\n    f32 scaledLen;\n\n    scaledLen = (sampleCount * aiFreq) / outFreq;\n    audioFrameLenAligned = ((s32)scaledLen + 0xF) & ~0xF;\n    audioFrameLenBody = audioFrameLenAligned - 0x10;\n    audioSamplesPerFrame = samplesPerFrame;\n    return (s32)((s64)audioFrameLenAligned + (samplesPerFrame + 0x10));\n}",
   "ebbb8c0cd168fe2a005807d3c5905499c62c7948e1b2621519d8ac97e156d88f": "s32 func_80091E60(void);\nextern s32 D_800CD330;\nextern s32 D_800CD334;\nextern s32 D_800CD338;\n\ns32 func_80091DC8(void) {\n    s32 temp_v0;\n    temp_v0 = (0x10 + (D_800CD330 + D_800CD338) - ((u32)func_80091E60() >> 2)) & ~0xF;\n    if (temp_v0 < D_800CD334) {\n        return D_800CD334;\n    }\n    return temp_v0;\n}\n",
   "6e1eb06dddf1fc215d4fcc8358c7afa5929887f1cd754ff980d6e0f3111d3354": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\ns32 func_80091E60(void) {\n    return *(volatile s32 *)0xA4500004;\n}\n",
   "cfb7b6a20085d57f037a803d3ded738a25d49073a99626aef39aeda97b530ce9": "/* Copies size bytes from src to dst, safe for overlapping buffers: copies backwards when dst is above src, forwards otherwise. */ void memmoveBytes(u8 *dst, u8 *src, s32 size)\n{\n    u8 *dstCursor;\n    u8 *srcCursor;\n\n    dstCursor = dst;\n    srcCursor = src;\n    if ((u32)srcCursor < (u32)dstCursor) {\n        dstCursor += size;\n        srcCursor += size;\nloop_2:\n        if (--size == -1) goto end_if;\n        *--dstCursor = *--srcCursor;\n        goto loop_2;\nend_if:\n    } else {\nloop_6:\n        if (--size == -1) return;\n        *dstCursor++ = *srcCursor++;\n        goto loop_6;\n    }\n}\n",
