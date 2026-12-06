@@ -72,7 +72,7 @@ u8 updateControllerPakStatus();
 s32 func_800E180C();
 s32 updateRaceStartSequence();
 s32 drawRaceStartOverlay();
-s32 func_800E90D8();
+s32 initLevelAfterOverlay();
 s32 renderEnvironmentOverlay();
 s32 func_800F3998();
 s32 updateRaceTransition();
@@ -175,7 +175,7 @@ for (;;)
         func_8002FB70();
         loadMainOverlay();
         loadAuxOverlay();
-        func_800E90D8();
+        initLevelAfterOverlay();
         func_8003174C();
         func_80031D70();
         loadSoundBank();

@@ -1,6 +1,6 @@
 extern void *gameState;
 extern volatile u8 D_8009328D;
-extern s8 D_80100AC0;
+extern s8 levelResetPending;
 extern u8 D_80100AC8;
 extern u8 D_80100AC9;
 extern u8 D_80100ACA;
@@ -82,7 +82,7 @@ loop1:
 post:
     D_8009328D = *((s8 *)gameState + 0x68) > 0;
     if (D_8009328D != 0) {
-        D_80100AC0 = 1;
+        levelResetPending = 1;
     }
     updateRaceSlotsForState();
     return s1 & 0xFF;

@@ -21,11 +21,11 @@ M2C_UNK func_800E90B0();                            /* extern */
 M2C_UNK buildAllFieldIndexes();                            /* extern */
 M2C_UNK initTrackObjects();              /* extern */
 extern void *gameState;
-extern u8 D_80100AC0;
+extern u8 levelResetPending;
 
-void func_800E90D8(void) {
-    if (D_80100AC0 == 1) {
-        D_80100AC0 = 0;
+/* Runs the level setup steps once an overlay has been loaded: clears the pending reset flag, sets up the segments, projection and track objects, and the field and resource tables. */ void initLevelAfterOverlay(void) {
+    if (levelResetPending == 1) {
+        levelResetPending = 0;
         resetGameStateIfNeeded(1);
     }
     if (M2C_FIELD(gameState, s8 *, 0x68) != 0) {
