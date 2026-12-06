@@ -17,7 +17,7 @@ M2C_UNK func_8002D560();                            /* extern */
 M2C_UNK setupRomSegmentBuffers();                            /* extern */
 M2C_UNK initResourceSlotTable();                            /* extern */
 M2C_UNK resetGameStateIfNeeded(M2C_UNK);                     /* extern */
-M2C_UNK func_800E90B0();                            /* extern */
+M2C_UNK resetAndCountRacers();                            /* extern */
 M2C_UNK buildAllFieldIndexes();                            /* extern */
 M2C_UNK initTrackObjects();              /* extern */
 extern void *gameState;
@@ -33,7 +33,7 @@ extern u8 levelResetPending;
     }
     func_8002D560();
     setupRomSegmentBuffers();
-    func_800E90B0();
+    resetAndCountRacers();
     loadProjectionParams();
     initTrackObjects();
     buildAllFieldIndexes();

@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 
 u32 lcgRandomMod(u32); /* matched callee */
 s32 randomRoll32000(void); /* matched callee */
-void * func_800E5170(void *); /* matched callee */
+void * takeFreeListNode(void *); /* matched callee */
 void emitSparkleRenderModes(void); /* matched callee */
 M2C_UNK forEachListNode(void *, M2C_UNK *);           /* extern */
 M2C_UNK buildPaletteDisplayList();              /* extern */
@@ -33,7 +33,7 @@ s32 updateHudSparkleEmitter(s32 spawnRequested) {
     void *particle;
 
     if (spawnRequested != 0) {
-        particle = func_800E5170(sparkleList);
+        particle = takeFreeListNode(sparkleList);
         if (particle != NULL) {
             M2C_FIELD(particle, s16 *, 4) = (s16) (randomRoll32000() % 20480);
             M2C_FIELD(particle, s16 *, 6) = -0x400;
