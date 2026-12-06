@@ -16,7 +16,7 @@ M2C_UNK func_800D198C(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_800D19A4(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_800D19BC(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_800D19D4(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK func_800D19EC(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
+M2C_UNK packMixLevels(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 extern s32 D_80094194;
 extern s32 D_80094198;
 extern s32 D_8009419C;
@@ -125,7 +125,7 @@ case 0: break;
         func_800D19A4(0, 0, 0);
         func_800D19BC(0, 0, 0);
         func_800D19D4(0x64, 0x64, 0x64);
-        func_800D19EC(5, 5, 2);
+        packMixLevels(5, 5, 2);
         D_80132834 = 0x1770;
         var_v0 = 0x3E8;
         D_800B2864 = 0x3E8; 
@@ -146,7 +146,7 @@ case 0: break;
         var_a0_2 = 0xA;
         var_a1_2 = 0xA;
         var_a2_2 = 0xA; 
-        func_800D19EC(var_a0_2, var_a1_2, var_a2_2);
+        packMixLevels(var_a0_2, var_a1_2, var_a2_2);
         D_80132834 = 0x1388;
         break;
     case 0x4:
@@ -163,7 +163,7 @@ case 0: break;
         var_a0_2 = 5;
         var_a1_2 = 0;
         var_a2_2 = 5;
-        func_800D19EC(var_a0_2, var_a1_2, var_a2_2);
+        packMixLevels(var_a0_2, var_a1_2, var_a2_2);
         D_80132834 = 0x1388;
         break;
     case 0x5:
@@ -183,7 +183,7 @@ case 0: break;
         var_a0_2 = 0;
         var_a1_2 = 0;
         var_a2_2 = 0;
-        func_800D19EC(var_a0_2, var_a1_2, var_a2_2);
+        packMixLevels(var_a0_2, var_a1_2, var_a2_2);
         D_80132834 = 0x1388;
         break;
     case 0x7:
@@ -197,7 +197,7 @@ case 0: break;
         func_800D19A4(0, 0, 0);
         func_800D19BC(0, 0, 0);
         func_800D19D4(0x64, 0x64, 0x64);
-        func_800D19EC(5, 5, 2);
+        packMixLevels(5, 5, 2);
         D_80132834 = 0x1B58;
         D_800B2864 = 0x3E8;
         var_v0 = 0x7D0;
@@ -217,7 +217,7 @@ case 0: break;
         func_800D19A4(0, 0, 0);
         func_800D19BC(0, 0, 0);
         func_800D19D4(0x78, 0x5A, 0x78);
-        func_800D19EC(5, 0, 5);
+        packMixLevels(5, 0, 5);
         break;
     case 0xC:
         gHeadingAngle = 0x1F4;
@@ -232,7 +232,7 @@ case 0: break;
         func_800D19A4(0, 0, 0);
         func_800D19BC(0, 0, 0);
         func_800D19D4(0x78, 0x5A, 0x78);
-        func_800D19EC(5, 0, 5);
+        packMixLevels(5, 0, 5);
         break;
     case 0xD:
         gHeadingAngle = 0x1F4;
@@ -245,7 +245,7 @@ case 0: break;
         func_800D19A4(0, 0, 0);
         func_800D19BC(0, 0, 0);
         func_800D19D4(0x78, 0x78, 0x78);
-        func_800D19EC(3, 3, 3);
+        packMixLevels(3, 3, 3);
         break;
     case 0xE:
         gHeadingAngle = 0x1F4;
@@ -258,7 +258,7 @@ case 0: break;
         func_800D19A4(0, 0, 0);
         func_800D19BC(0, 0, 0);
         func_800D19D4(0x6E, 0x50, 0x64);
-        func_800D19EC(3, 0, 3);
+        packMixLevels(3, 0, 3);
         D_80132898 = 0;
         break;
     case 0xF:
@@ -275,7 +275,7 @@ case 0: break;
         var_a1_3 = 0x32;
         var_a2_4 = 0x46; 
         func_800D19D4(var_a0_4, var_a1_3, var_a2_4);
-        func_800D19EC(0, 0, 0);
+        packMixLevels(0, 0, 0);
         break;
     case 0x10:
     case 0x11:
@@ -292,7 +292,7 @@ case 0: break;
         var_a1_3 = 0x50;
         var_a2_4 = 0x50;
         func_800D19D4(var_a0_4, var_a1_3, var_a2_4);
-        func_800D19EC(0, 0, 0);
+        packMixLevels(0, 0, 0);
         break;
     case 0x15:
     case 0x16:
@@ -307,7 +307,7 @@ case 0: break;
         func_800D19A4(0, 0, 0);
         func_800D19BC(0, 0, 0);
         func_800D19D4(0xB4, 0xA0, 0x78);
-        func_800D19EC(5, 5, 5);
+        packMixLevels(5, 5, 5);
         D_80132834 = 0x1388;
         D_800BD914 = 1; 
         D_80094198 = 0x1E;
@@ -324,7 +324,7 @@ case 0: break;
         func_800D19A4(0x708, 0x190, 0x708);
         func_800D19BC(0, 0, 0);
         func_800D19D4(0x50, 0x50, 0x50);
-        func_800D19EC(2, 2, 2);
+        packMixLevels(2, 2, 2);
         D_80132834 = 0x1388;
         D_800BD914 = 1;
         D_80094198 = 0x1E;
@@ -359,7 +359,7 @@ block_22:
         func_800D19A4(0x3E8, 0x3E8, 0x9C4);
         func_800D19BC(0, 0, 0);
         func_800D19D4(0, 0, 0);
-        func_800D19EC(0, 0, 0);
+        packMixLevels(0, 0, 0);
         D_80132834 = 0x1F40;
         break;
     case 0x21:
@@ -389,7 +389,7 @@ block_22:
         func_800D19A4(0, 0, 0xAF0);
         func_800D19BC(0x47E, 0x76C, 0x76C);
         func_800D19D4(0x46, 0x2D, 0x14);
-        func_800D19EC(0, 0, 0);
+        packMixLevels(0, 0, 0);
         D_80094194 = 0x61A8;
         D_80132834 = 0x1770;
         D_80094198 = 0x1E;
@@ -405,7 +405,7 @@ block_22:
         func_800D19A4(0, 0x5DC, 0x5DC);
         func_800D19BC(0, 0x5DC, 0x5DC);
         func_800D19D4(0x28, 0x28, 0x28);
-        func_800D19EC(0, 0, 0);
+        packMixLevels(0, 0, 0);
         D_80094194 = 0x83D60;
         goto shared_tail;
     case 0x24:
@@ -419,7 +419,7 @@ block_22:
         func_800D19A4(0xBB8, 0, 0xBB8);
         func_800D19BC(0xBB8, 0x5DC, 0);
         func_800D19D4(0, 0, 0);
-        func_800D19EC(0, 0, 0);
+        packMixLevels(0, 0, 0);
         D_80132834 = 0x1770;
         D_800941C0 = 0xF;
         D_800941C4 = 0x14;
@@ -470,7 +470,7 @@ block_22:
         func_800D19A4(0, 0, 0);
         func_800D19BC(0, 0, 0);
         func_800D19D4(0x64, 0x64, 0x64);
-        func_800D19EC(5, 5, 9);
+        packMixLevels(5, 5, 9);
         D_80094194 = 0x1F40;
         M2C_FIELD(&D_80125020, u8 *, 0) = 0xF8U;
         M2C_FIELD(&D_80125020, u8 *, 1) = 0xDEU;
@@ -492,7 +492,7 @@ block_22:
         var_a1_5 = 4;
         var_a2_6 = 4;
 block_33:
-        func_800D19EC(var_a0_6, var_a1_5, var_a2_6);
+        packMixLevels(var_a0_6, var_a1_5, var_a2_6);
     case 0x39:
     case 0x3A:
         M2C_FIELD(&D_80125020, u8 *, 0) = 0xF8U;
@@ -526,7 +526,7 @@ block_33:
         func_800D19A4(0, 0, 0);
         func_800D19BC(0, 0, 0);
         func_800D19D4(0x64, 0x64, 0x64);
-        func_800D19EC(5, 5, 5);
+        packMixLevels(5, 5, 5);
         D_80132834 = 0x1770;
         D_8009419C = 0x32;
         break;
@@ -541,7 +541,7 @@ block_33:
         func_800D19A4(0, 0, 0);
         func_800D19BC(0, 0, 0);
         func_800D19D4(0x3C, 0x3C, 0x3C);
-        func_800D19EC(3, 4, 3);
+        packMixLevels(3, 4, 3);
         D_80132834 = 0x1770;
         D_800C2EB4 = 1;
         break;
@@ -575,7 +575,7 @@ block_33:
         var_a1 = 2;
         var_a2 = 5;
 block_40:
-        func_800D19EC(var_a0, var_a1, var_a2);
+        packMixLevels(var_a0, var_a1, var_a2);
 shared_tail:
         D_80132834 = 0x1770;
         break;
@@ -601,7 +601,7 @@ shared_tail:
         func_800D19A4(0, 0, 0);
         func_800D19BC(0, 0, 0);
         func_800D19D4(0x82, 0x82, 0x82);
-        func_800D19EC(5, 5, 5);
+        packMixLevels(5, 5, 5);
         D_80132834 = 0x1388;
         M2C_FIELD(&D_80125020, u8 *, 0) = 0xABU;
         M2C_FIELD(&D_80125020, u8 *, 1) = 0x97U;
