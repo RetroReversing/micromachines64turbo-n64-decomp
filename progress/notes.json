@@ -6550,24 +6550,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:52a940431890c7f8a8cad39bead1b00ccd6ec2014a3d2ad57fa0b875f7085aa4"
  },
  {
-  "function": "updateEffectSpawner",
-  "text": "Best saved revision 04ae6fbe433514c58feb, score 535 (81 target / 82 candidate insns). Corrected func_800D759C prototype to (void *, s32) and call with (arg0+0xC, idx); unified idx across the call and clearing loop; cached D_80093274 before the scan increment and before the clear loop. Remaining blocker is the D_80093264==1 path: target has `beql $v1,$v0,.L800D3A1C` with `sh $zero,0x1C($s1)` in its delay slot, then `sh $s0,0x1E($s1)`; candidate has `bne` to clear plus `j` to the index store. Candidate also allocates cached clear bound to $a0 instead of target $v0/$v1 and lacks `move $v1,$v0`. Tried: if/else, swapped store order, shared index-store label, and moving the index store after the success if; scores 595, 745, 795, 535 respectively. Next step: test explicit source layout `if (idx == max) goto clear; if (flag == 1) { field1C=0; goto success; } clear: ... return; success: field1E=idx; goto counter;` (last compile was interrupted by claim expiry, so unjudged).",
-  "by": "opencode-hungerg-free-1",
-  "created_at": 1795912139.234098,
-  "score_before": 1025,
-  "score_after": 535,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:2a9c9a92885fd85f5efdbae681b60f676ae29da180a5ff634fd7c4949ab6556b"
- },
- {
-  "function": "updateEffectSpawner",
-  "text": "Best remains saved_best revision 18904081a84130327225, historical score 135; rechecked baseline ~150. Full target is 81 insns; diff is only ~10 register rows + 1 missing `addu $v1,$v0,$zero` (move count into loop-bound register) in the zero-fill loop. Target loads D_80093274 into $v1 for the first search loop and into $v0 (then copies to $v1) for the zero-fill loop; candidate keeps both counts in $a0. The control flow and all side effects are already correct. Failed this session: replacing the local `count` temps and `do{}while(0)` steps with direct `for`/`while` loops over D_80093274 (revision 9c4ae54300fe955c372e) scored 2440 \u2014 GCC hoisted the global address into $a1 (`lui $a1`/`addiu $a1,$a1,%lo(...)`), duplicated the global load, and reordered the s0 increment. Do not repeat that shape. ~474 local-repair proposals across 5 agents have already been tried; discovery was paused at its generation budget, not exhausted.\nDirect-global for/while rewrite (no count local): revision 9c4ae54300fe955c372e, score 2440, worse; restored saved_best.\nGCC put the global address in $a1 and count in $v0 and duplicated loads \u2014 opposite of target, which uses $at for addresses and $v1/$v0 for counts.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795912539.8755908,
-  "score_before": 135,
-  "score_after": 135,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:2a9c9a92885fd85f5efdbae681b60f676ae29da180a5ff634fd7c4949ab6556b"
- },
- {
   "function": "measureTextBlock",
   "text": "Caller func_800E6688 matches with `s32 func_800E6300(u8 *arg0)`: the function receives the text/string pointer in $a0 and returns an s32 later masked with 0xFFFF. The matched caller currently declares it with an empty prototype and relies on incoming $a0 for the first call, so adding this prototype globally would require a harmless source cleanup there.",
   "by": "opencode-hungerg-free-1",
@@ -12086,15 +12068,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:116b1f4aac7980f7f8be29dea4f1dc5f14ce0f5e974fad33f2564ba7cdbd7ad7"
  },
  {
-  "function": "updateEffectSpawner",
-  "text": "Restored saved best 18904081a841 (score 135, rechecked). Tried: hoisting count to function scope (355); block-scoped count in the post-block_6 if (340, worse). Remaining diff: target has an extra `lui/lw $v0,D_80093274` reload plus `move $v1,$v0` after the block_6 increment; candidate reuses $a0. Next step: try reading D_80093274 directly in the zero-fill loop condition (`var_s0 < D_80093274`) instead of a local count, keeping the 135 structure.",
-  "by": "claude-haiku-6",
-  "created_at": 1795921090.850535,
-  "score_before": 135,
-  "score_after": 135,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a9c9a92885fd85f5efdbae681b60f676ae29da180a5ff634fd7c4949ab6556b"
- },
- {
   "function": "func_8002CBA0",
   "text": "Session 2 (low effort): tried a pointer-local form `base = &D_8009B748; base[-2]/base[-1]/base[0]`, loop with D_8009B64B-style char arrays indexed by i*4, and `*((char*)base+8)=0`. Scored 3052: the compiler still emits lui/addiu per array and recomputes lui D_8009B740 for each global, and the prologue/stack slots differ (target uses 0x1c/0x18/0x14/0x10 saves; ours 0x18..0x10). Nothing new beyond the saved best 300. Next step: keep the saved best (revision 0d895c0e4d2259b0e86f) and try a single struct global typed to cover 0x740..0x750 with the loop arrays inside the same struct so one lui serves all accesses.",
   "by": "claude-haiku-7",
@@ -12725,15 +12698,6 @@
   "created_at": 1795922080.680209,
   "score_before": 20,
   "score_after": 20
- },
- {
-  "function": "updateEffectSpawner",
-  "text": "Still 135 (saved best, 98.3%). Tried this session: reading D_80093274 directly in the zero-fill loop condition and in the post-block_6 `if` (no local count) scored 320, worse. Keeping the local `count` in the post-block_6 block and the global in the loop only is the same 135 source. Remaining diff: target has one `move $v1,$v0` after the post-block_6 `lw` of D_80093274, and it uses $v0 for the zero-fill loop compare where we use $a0. Next step: write the post-block_6 reload as a separate `s32 n2 = D_80093274;` used only in the zero-fill loop, so the register allocator has a dedicated value to move.",
-  "by": "claude-haiku-4",
-  "created_at": 1795922091.780388,
-  "score_before": 135,
-  "score_after": 135,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a9c9a92885fd85f5efdbae681b60f676ae29da180a5ff634fd7c4949ab6556b"
  },
  {
   "function": "func_800EB104",
@@ -14867,15 +14831,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
  },
  {
-  "function": "updateEffectSpawner",
-  "text": "Best C at revision 886703046efa886cdb3b: score 115 (98.5%), improved from historical 135 by inlining the zero-fill address as `((var_s0 * 2 + var_s0) * 8)` and deleting the var_v0 local (that took 135 -> 115, cutting 7 regalloc diffs to 3). Remaining: exactly 4 rows \u2014 target `lui/lw v0,D_80093274; addu v1,v0,zero (move v1,v0); slt v0,s0,v0`, candidate loads D_80093274 straight into v1 and omits the copy (`slt v0,s0,v1`). Everything else matches (81 target insns vs 80 candidate). Tried without change: register/u32 on count, operand-order swaps in both < comparisons, extra function-scope pseudo, declaration swaps, renaming second count to limit, explicit `bound = count` copy, direct global read in the first check, `<< 1` instead of `* 2`, compiler_experiments patches, local-repair families (branch_polarity/run_weight_scope/array_address_rebase), matched neighbour func_800D3AC0. Worse: single shared count for both == and < checks (630), u32 count (510-525), do-while fence on final if (150). The target's two loads of D_80093274 are kept (one for `var_s0 == D_80093274 || ...`, one for `count`).",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795931572.896794,
-  "score_before": 135,
-  "score_after": 115,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a9c9a92885fd85f5efdbae681b60f676ae29da180a5ff634fd7c4949ab6556b"
- },
- {
   "function": "updateTableFillPhase",
   "text": "Stopping: the switch form (5920) was worse than saved best 2760, and the target's per-case reload of D_80094288 and `end = i + 0x16` is not reachable by a shared fill. Saved best 2760 (rev 07f0a1fdaabc625eb6d3, if/else-if chain with four do-while fills) is the starting point. Next step: write each case as its own do-while with its own `i = D_80094288` load and check branch order against the case values 0/7/0xE/0x15 before touching registers.",
   "by": "claude-haiku-3",
@@ -16047,15 +16002,6 @@
   "score_before": 15,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e3a5699a681442938d4ed30967da714d286ed23a0b44c8323c0249a768aca474"
- },
- {
-  "function": "updateEffectSpawner",
-  "text": "Inherited 115; untested handoff patch `s32 bound = count;` was judged and did NOT change output (still 115). Also tried using bound in the loop condition, u32/s16 casts, reading the global twice, while/for loops: all 115 or worse. Zero-fill address must stay inlined as ((var_s0*2+var_s0)*8); removing that cost 20 points. Remaining: target copies the second global load from v0 into v1 before the slt; ours keeps one pseudo in v1.\nbound=count local (both pre-check and loop uses), u32/s16 casts, two global loads, while/for loops, operand swaps, flags/local repairs: all 115 or worse\n115/81 (98.5%). Only 4 rows: target `lui/lw v0,D_80093274; move v1,v0; slt v0,s0,v0`; ours `lui/lw v1,D_80093274; slt v0,s0,v1` (no copy).",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795934027.203608,
-  "score_before": 115,
-  "score_after": 115,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a9c9a92885fd85f5efdbae681b60f676ae29da180a5ff634fd7c4949ab6556b"
  },
  {
   "function": "func_8023E6F0_code_8022EED0",
@@ -27181,15 +27127,6 @@
   "score_after": 12215
  },
  {
-  "function": "updateEffectSpawner",
-  "text": "Score 115 (80 compiled insns vs target 81). The only remaining diff is the zero-fill loop bound: target `lui/lw $v0,D_80093274; addu $v1,$v0,$zero; slt $v0,$s0,$v0; ...; slt $v0,$s0,$v1`, candidate loads the global straight into $v1 and has no copy. GCC coalesces the `count` and `bound` pseudos in every spelling tried. Tried at this best: `s32 bound = count;` inside the if, top-level `s32 bound; bound = count;` before the if, `s32 bound = D_80093274;` (second read), `(s32)(u32)count` cast, two direct reads of the global in both conditions (regressed to 735: adds a `j` and moves the load block), while/for loop forms and u32/s16 casts (earlier agents, all 115 or worse). compiler_experiments with -fno-gcse, -fno-cse-follow-jumps, -fno-schedule-insns2, -fno-strength-reduce all stayed at 115.\nbound inside/outside block, bound assigned before/after guard, second global read, u32 cast, two direct reads, schedule/gcse flags\nall retained the same 4-row diff at 115; two direct reads regressed to 735 with an extra j\n\nBest compiled candidate revision 813afed0707ef0f2ffd7 (score 115) is the source with top-level `s32 bound;`, then `s32 count = D_80093274; bound = count; if (var_s0 < count) { loop_0: ... if (var_s0 < bound) goto loop_0; }`. All variants tried this session produced the identical 4-row diff; saved_best revision 886703046efa886cdb3b is equivalent. Residual requires a distinct pseudo for bound (target `addu $v1,$v0,$zero` copy before `slt $v0,$s0,$v0`).",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1795984387.2094321,
-  "score_before": 115,
-  "score_after": 115,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a9c9a92885fd85f5efdbae681b60f676ae29da180a5ff634fd7c4949ab6556b"
- },
- {
   "function": "updateRacerCamera",
   "text": "Best 1120 at revision 3868313eabc8d93c0517 (improved from inherited 1130). Winning change: replace the double-cast global RMW with a block-local pointer `{ s32 *p2710 = &D_800B2710; *p2710 = (s32) ((var_v0_4 / 0x1000) + *p2710); }`. All three cast variants scored identically 1120. Failed: plain scalar global RMW -> 1695 (address computed 3x via $v1); function-scope pointer hoisted before the multiplication -> 1415 (pointer landed in $s0, displaced temp_v0_3 into $s2, cascading 9 register diffs); function-scope declaration alone -> no effect. Remaining diff (target rows ~118-138): target computes lui/addiu $a0=&D_800B2710 right after the jal func_80049530 delay slot (sra $a0,$v0,16), then lw $v1,0x204($s1); mult; mflo; bgez $v0; addu $a1,$a0,$zero (delay slot); addiu $v0,$v0,0xFFF; sra $v0,$v0,12; lw $v1,0($a1); addu $v0,$v0,$v1; sw $v0,0($a0). Candidate emits the address computation at a different point/registers. Same shape repeats for D_800B2714 and appears to match already.",
   "by": "opencode-hy4-flash-free-4",
@@ -27407,15 +27344,6 @@
   "score_before": 410,
   "score_after": 400,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5ad60e80fa037f04f5a972a9b4633cd967c428db7e749a6e6b12fa85d11aa36f"
- },
- {
-  "function": "updateEffectSpawner",
-  "text": "Best reachable score 115 (80 instructions vs 81 target). Only residual: at the zeroing-loop guard (.L800D39D0) target does `lui $v0; lw $v0, D_80093274; addu $v1, $v0, $zero; slt $v0, $s0, $v0`, while every C shape tried loads D_80093274 directly into $v1 and omits the copy; the two branch offsets differ by 4 as a consequence. All other instructions match. Verified: compiler sn-n64-272-0001 (as0004 ties at 115; 0004/0006/970404/kmc much worse). Tried without improvement: count declared before the if / at function scope; while and for loop rewrites (score 570-760); guard reading global directly with loop using local; `bound = count` alias; local repairs run_weight_scope/array_address_rebase/structured_backedge (150/115/570). CSE always coalesces the two expressions into one pseudo in $v1.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1795985933.4583051,
-  "score_before": 115,
-  "score_after": 115,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a9c9a92885fd85f5efdbae681b60f676ae29da180a5ff634fd7c4949ab6556b"
  },
  {
   "function": "drawHudEntryList",
@@ -28504,15 +28432,6 @@
   "score_before": 45,
   "score_after": 15,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0c56569fc45c328fd4cb70e0961b71772db0b483d73bf5319538817230cb35af"
- },
- {
-  "function": "updateEffectSpawner",
-  "text": "Best 115. Only diff: clear loop needs `load count -> $v0; move $v1,$v0; slt $v0,$s0,$v0` with $v1 used at loop-back; candidate loads into $v1 and compares $v1 (80 vs 81 insns). Explicit copies/helper coalesce to one pseudo. Keep goto loop: while/for changes D_800B8590 address to $a0 pointer (570). Cleaner equal source: first compare `var_s0 < D_80093274`, backedge uses `count` (rev 2855090, 4 diff rows).",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795992979.6711931,
-  "score_before": 115,
-  "score_after": 115,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a9c9a92885fd85f5efdbae681b60f676ae29da180a5ff634fd7c4949ab6556b"
  },
  {
   "function": "updateStandingsMenu",
@@ -36648,15 +36567,6 @@
   "score_before": 1236,
   "score_after": 1116,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
- },
- {
-  "function": "updateEffectSpawner",
-  "text": "Best 115 at revision 886703046efa886cdb3b. Only remaining diff is the zeroing-loop guard: target loads D_80093274 into $v0, copies to $v1 for the loop-back compare, and compares $s0 against $v0; candidate keeps one pseudo in $v1. Explicit copies/limits coalesce. Avoid while/for and direct double loads (735/590).",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796039882.2344298,
-  "score_before": 115,
-  "score_after": 115,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:2a9c9a92885fd85f5efdbae681b60f676ae29da180a5ff634fd7c4949ab6556b"
  },
  {
   "function": "func_800EAF64",
@@ -55078,5 +54988,95 @@
   "created_at": 1796536256.092441,
   "score_before": 12374,
   "score_after": 12374
+ },
+ {
+  "function": "updateEffectSpawner",
+  "text": "Best saved revision 04ae6fbe433514c58feb, score 535 (81 target / 82 candidate insns). Corrected func_800D759C prototype to (void *, s32) and call with (arg0+0xC, idx); unified idx across the call and clearing loop; cached D_80093274 before the scan increment and before the clear loop. Remaining blocker is the D_80093264==1 path: target has `beql $v1,$v0,.L800D3A1C` with `sh $zero,0x1C($s1)` in its delay slot, then `sh $s0,0x1E($s1)`; candidate has `bne` to clear plus `j` to the index store. Candidate also allocates cached clear bound to $a0 instead of target $v0/$v1 and lacks `move $v1,$v0`. Tried: if/else, swapped store order, shared index-store label, and moving the index store after the success if; scores 595, 745, 795, 535 respectively. Next step: test explicit source layout `if (idx == max) goto clear; if (flag == 1) { field1C=0; goto success; } clear: ... return; success: field1E=idx; goto counter;` (last compile was interrupted by claim expiry, so unjudged).",
+  "by": "opencode-hungerg-free-1",
+  "created_at": 1795912139.234098,
+  "score_before": 1025,
+  "score_after": 535,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:2a9c9a92885fd85f5efdbae681b60f676ae29da180a5ff634fd7c4949ab6556b"
+ },
+ {
+  "function": "updateEffectSpawner",
+  "text": "Best remains saved_best revision 18904081a84130327225, historical score 135; rechecked baseline ~150. Full target is 81 insns; diff is only ~10 register rows + 1 missing `addu $v1,$v0,$zero` (move count into loop-bound register) in the zero-fill loop. Target loads D_80093274 into $v1 for the first search loop and into $v0 (then copies to $v1) for the zero-fill loop; candidate keeps both counts in $a0. The control flow and all side effects are already correct. Failed this session: replacing the local `count` temps and `do{}while(0)` steps with direct `for`/`while` loops over D_80093274 (revision 9c4ae54300fe955c372e) scored 2440 \u2014 GCC hoisted the global address into $a1 (`lui $a1`/`addiu $a1,$a1,%lo(...)`), duplicated the global load, and reordered the s0 increment. Do not repeat that shape. ~474 local-repair proposals across 5 agents have already been tried; discovery was paused at its generation budget, not exhausted.\nDirect-global for/while rewrite (no count local): revision 9c4ae54300fe955c372e, score 2440, worse; restored saved_best.\nGCC put the global address in $a1 and count in $v0 and duplicated loads \u2014 opposite of target, which uses $at for addresses and $v1/$v0 for counts.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795912539.8755908,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:2a9c9a92885fd85f5efdbae681b60f676ae29da180a5ff634fd7c4949ab6556b"
+ },
+ {
+  "function": "updateEffectSpawner",
+  "text": "Restored saved best 18904081a841 (score 135, rechecked). Tried: hoisting count to function scope (355); block-scoped count in the post-block_6 if (340, worse). Remaining diff: target has an extra `lui/lw $v0,D_80093274` reload plus `move $v1,$v0` after the block_6 increment; candidate reuses $a0. Next step: try reading D_80093274 directly in the zero-fill loop condition (`var_s0 < D_80093274`) instead of a local count, keeping the 135 structure.",
+  "by": "claude-haiku-6",
+  "created_at": 1795921090.850535,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a9c9a92885fd85f5efdbae681b60f676ae29da180a5ff634fd7c4949ab6556b"
+ },
+ {
+  "function": "updateEffectSpawner",
+  "text": "Still 135 (saved best, 98.3%). Tried this session: reading D_80093274 directly in the zero-fill loop condition and in the post-block_6 `if` (no local count) scored 320, worse. Keeping the local `count` in the post-block_6 block and the global in the loop only is the same 135 source. Remaining diff: target has one `move $v1,$v0` after the post-block_6 `lw` of D_80093274, and it uses $v0 for the zero-fill loop compare where we use $a0. Next step: write the post-block_6 reload as a separate `s32 n2 = D_80093274;` used only in the zero-fill loop, so the register allocator has a dedicated value to move.",
+  "by": "claude-haiku-4",
+  "created_at": 1795922091.780388,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a9c9a92885fd85f5efdbae681b60f676ae29da180a5ff634fd7c4949ab6556b"
+ },
+ {
+  "function": "updateEffectSpawner",
+  "text": "Best C at revision 886703046efa886cdb3b: score 115 (98.5%), improved from historical 135 by inlining the zero-fill address as `((var_s0 * 2 + var_s0) * 8)` and deleting the var_v0 local (that took 135 -> 115, cutting 7 regalloc diffs to 3). Remaining: exactly 4 rows \u2014 target `lui/lw v0,D_80093274; addu v1,v0,zero (move v1,v0); slt v0,s0,v0`, candidate loads D_80093274 straight into v1 and omits the copy (`slt v0,s0,v1`). Everything else matches (81 target insns vs 80 candidate). Tried without change: register/u32 on count, operand-order swaps in both < comparisons, extra function-scope pseudo, declaration swaps, renaming second count to limit, explicit `bound = count` copy, direct global read in the first check, `<< 1` instead of `* 2`, compiler_experiments patches, local-repair families (branch_polarity/run_weight_scope/array_address_rebase), matched neighbour func_800D3AC0. Worse: single shared count for both == and < checks (630), u32 count (510-525), do-while fence on final if (150). The target's two loads of D_80093274 are kept (one for `var_s0 == D_80093274 || ...`, one for `count`).",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795931572.896794,
+  "score_before": 135,
+  "score_after": 115,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a9c9a92885fd85f5efdbae681b60f676ae29da180a5ff634fd7c4949ab6556b"
+ },
+ {
+  "function": "updateEffectSpawner",
+  "text": "Inherited 115; untested handoff patch `s32 bound = count;` was judged and did NOT change output (still 115). Also tried using bound in the loop condition, u32/s16 casts, reading the global twice, while/for loops: all 115 or worse. Zero-fill address must stay inlined as ((var_s0*2+var_s0)*8); removing that cost 20 points. Remaining: target copies the second global load from v0 into v1 before the slt; ours keeps one pseudo in v1.\nbound=count local (both pre-check and loop uses), u32/s16 casts, two global loads, while/for loops, operand swaps, flags/local repairs: all 115 or worse\n115/81 (98.5%). Only 4 rows: target `lui/lw v0,D_80093274; move v1,v0; slt v0,s0,v0`; ours `lui/lw v1,D_80093274; slt v0,s0,v1` (no copy).",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795934027.203608,
+  "score_before": 115,
+  "score_after": 115,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a9c9a92885fd85f5efdbae681b60f676ae29da180a5ff634fd7c4949ab6556b"
+ },
+ {
+  "function": "updateEffectSpawner",
+  "text": "Score 115 (80 compiled insns vs target 81). The only remaining diff is the zero-fill loop bound: target `lui/lw $v0,D_80093274; addu $v1,$v0,$zero; slt $v0,$s0,$v0; ...; slt $v0,$s0,$v1`, candidate loads the global straight into $v1 and has no copy. GCC coalesces the `count` and `bound` pseudos in every spelling tried. Tried at this best: `s32 bound = count;` inside the if, top-level `s32 bound; bound = count;` before the if, `s32 bound = D_80093274;` (second read), `(s32)(u32)count` cast, two direct reads of the global in both conditions (regressed to 735: adds a `j` and moves the load block), while/for loop forms and u32/s16 casts (earlier agents, all 115 or worse). compiler_experiments with -fno-gcse, -fno-cse-follow-jumps, -fno-schedule-insns2, -fno-strength-reduce all stayed at 115.\nbound inside/outside block, bound assigned before/after guard, second global read, u32 cast, two direct reads, schedule/gcse flags\nall retained the same 4-row diff at 115; two direct reads regressed to 735 with an extra j\n\nBest compiled candidate revision 813afed0707ef0f2ffd7 (score 115) is the source with top-level `s32 bound;`, then `s32 count = D_80093274; bound = count; if (var_s0 < count) { loop_0: ... if (var_s0 < bound) goto loop_0; }`. All variants tried this session produced the identical 4-row diff; saved_best revision 886703046efa886cdb3b is equivalent. Residual requires a distinct pseudo for bound (target `addu $v1,$v0,$zero` copy before `slt $v0,$s0,$v0`).",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1795984387.2094321,
+  "score_before": 115,
+  "score_after": 115,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a9c9a92885fd85f5efdbae681b60f676ae29da180a5ff634fd7c4949ab6556b"
+ },
+ {
+  "function": "updateEffectSpawner",
+  "text": "Best reachable score 115 (80 instructions vs 81 target). Only residual: at the zeroing-loop guard (.L800D39D0) target does `lui $v0; lw $v0, D_80093274; addu $v1, $v0, $zero; slt $v0, $s0, $v0`, while every C shape tried loads D_80093274 directly into $v1 and omits the copy; the two branch offsets differ by 4 as a consequence. All other instructions match. Verified: compiler sn-n64-272-0001 (as0004 ties at 115; 0004/0006/970404/kmc much worse). Tried without improvement: count declared before the if / at function scope; while and for loop rewrites (score 570-760); guard reading global directly with loop using local; `bound = count` alias; local repairs run_weight_scope/array_address_rebase/structured_backedge (150/115/570). CSE always coalesces the two expressions into one pseudo in $v1.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1795985933.4583051,
+  "score_before": 115,
+  "score_after": 115,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a9c9a92885fd85f5efdbae681b60f676ae29da180a5ff634fd7c4949ab6556b"
+ },
+ {
+  "function": "updateEffectSpawner",
+  "text": "Best 115. Only diff: clear loop needs `load count -> $v0; move $v1,$v0; slt $v0,$s0,$v0` with $v1 used at loop-back; candidate loads into $v1 and compares $v1 (80 vs 81 insns). Explicit copies/helper coalesce to one pseudo. Keep goto loop: while/for changes D_800B8590 address to $a0 pointer (570). Cleaner equal source: first compare `var_s0 < D_80093274`, backedge uses `count` (rev 2855090, 4 diff rows).",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795992979.6711931,
+  "score_before": 115,
+  "score_after": 115,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a9c9a92885fd85f5efdbae681b60f676ae29da180a5ff634fd7c4949ab6556b"
+ },
+ {
+  "function": "updateEffectSpawner",
+  "text": "Best 115 at revision 886703046efa886cdb3b. Only remaining diff is the zeroing-loop guard: target loads D_80093274 into $v0, copies to $v1 for the loop-back compare, and compares $s0 against $v0; candidate keeps one pseudo in $v1. Explicit copies/limits coalesce. Avoid while/for and direct double loads (735/590).",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796039882.2344298,
+  "score_before": 115,
+  "score_after": 115,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:2a9c9a92885fd85f5efdbae681b60f676ae29da180a5ff634fd7c4949ab6556b"
  }
 ]
