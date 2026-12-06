@@ -32,7 +32,7 @@ s32 func_8002DDC4();
 s32 func_8002DF80();
 s32 func_8002E9AC();
 s32 func_8002EAB0();
-s32 func_8002F41C();
+s32 updateMenuCursorInput();
 s32 func_8002F73C();
 s32 func_8002FB70();
 s32 func_8002FBA4();
@@ -423,7 +423,7 @@ else
             }
             break;
         case 1:                                     /* switch 2 */
-            if ((func_8002F41C() == 0) && (D_80093285 == 0))
+            if ((updateMenuCursorInput() == 0) && (D_80093285 == 0))
             {
                 func_8002DF80();
                 if (D_80093288 == 0)

@@ -16,18 +16,18 @@ inline static u16 inline_fn(s32 arg0, s32 arg1)
   return *((u16 *) (((s8 *) (getPadInput() + (((arg0 << 1) + arg1) << 3))) + 0xA));
 }
 
-s32 func_8023AA74(s32 arg0)
+/* Runs one frame of the two-digit number entry: the D-pad changes the tens and ones digits, and A or Start confirms the value. */ /* Runs one frame of the two-digit number entry: the player moves between tens and ones digits, and confirming with A or B sends the value to the menu. */ s32 updateTwoDigitEntry(s32 arg0)
 {
-  s32 temp_s1;
+  s32 pressedBits;
   s32 temp_s1_2;
   s32 temp_v0;
   s32 var_v0;
   s32 var_v1;
-  s32 sum;
+  s32 enteredValue;
   s32 temp_v1;
-  s32 b;
-  u8 *p;
-  int temp;
+  s32 digitValue;
+  u8 *digitPtr;
+  int tensPlace;
   func_800681C8(0);
   switch (D_800BC428.b2)
   {
@@ -44,53 +44,53 @@ s32 func_8023AA74(s32 arg0)
     }
     break;
   default:
-    temp_s1 = D_800BD9C0[arg0];
-    temp_v0 = temp_s1 ^ D_80247AE0;
-    D_80247AE0 = temp_s1;
-    temp_s1_2 = temp_v0 & temp_s1;
-    temp_s1 = temp_s1_2;
+    pressedBits = D_800BD9C0[arg0];
+    temp_v0 = pressedBits ^ D_80247AE0;
+    D_80247AE0 = pressedBits;
+    temp_s1_2 = temp_v0 & pressedBits;
+    pressedBits = temp_s1_2;
     temp_v1 = inline_fn(arg0, arg0);
-    if ((temp_s1 & 0x800) || (temp_v1 & 1))
+    if ((pressedBits & 0x800) || (temp_v1 & 1))
     {
       playSfx(0);
-      p = &D_800BC428.b0;
-      b = *p;
-      var_v1 = b + 3;
+      digitPtr = &D_800BC428.b0;
+      digitValue = *digitPtr;
+      var_v1 = digitValue + 3;
       var_v0 = var_v1;
       if (var_v1 < 0)
       {
-        var_v0 = b + 6;
+        var_v0 = digitValue + 6;
       }
-      *p = var_v1 - (var_v0 & 0x1FC);
+      *digitPtr = var_v1 - (var_v0 & 0x1FC);
     }
-    else if ((temp_s1 & 0x400) || (temp_v1 & 2))
+    else if ((pressedBits & 0x400) || (temp_v1 & 2))
     {
       playSfx(0);
-      p = &D_800BC428.b0;
-      b = *p;
-      var_v1 = b + 5;
+      digitPtr = &D_800BC428.b0;
+      digitValue = *digitPtr;
+      var_v1 = digitValue + 5;
       var_v0 = var_v1;
       if (var_v1 < 0)
       {
-        var_v0 = b + 8;
+        var_v0 = digitValue + 8;
       }
-      *p = var_v1 - (var_v0 & 0x1FC);
+      *digitPtr = var_v1 - (var_v0 & 0x1FC);
     }
-    else if ((temp_s1 & 0x200) || (temp_v1 & 4))
+    else if ((pressedBits & 0x200) || (temp_v1 & 4))
     {
       playSfx(0);
       D_800BC428.b1 = (D_800BC428.b1 + 9) % 10;
     }
-    else if ((temp_s1 & 0x100) || (temp_v1 & 8))
+    else if ((pressedBits & 0x100) || (temp_v1 & 8))
     {
       playSfx(0);
       D_800BC428.b1 = (D_800BC428.b1 + 0xB) % 10;
     }
-    temp = D_800BC428.b0 * 0xA;
-    sum = temp + D_800BC428.b1;
-    if (temp_s1 & 0x9000)
+    tensPlace = D_800BC428.b0 * 0xA;
+    enteredValue = tensPlace + D_800BC428.b1;
+    if (pressedBits & 0x9000)
     {
-      if (func_8023A524_code_8022EED0(sum) & 0xFF)
+      if (func_8023A524_code_8022EED0(enteredValue) & 0xFF)
       {
         if (*((u8 *)&D_800BC428 - 1) != 0)
         {
@@ -103,9 +103,9 @@ s32 func_8023AA74(s32 arg0)
     }
     break;
   }
-  sum = D_800BC428.b0;
+  enteredValue = D_800BC428.b0;
   func_8023A608_code_8022EED0(({
-    s32 five = (sum << 2) + sum;
+    s32 five = (enteredValue << 2) + enteredValue;
     s32 ten = five << 1;
     s32 ones = D_800BC428.b1;
     ten + ones;

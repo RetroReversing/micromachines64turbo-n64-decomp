@@ -6979,6 +6979,14 @@
   "score_after": 7520
  },
  {
+  "function": "initRomTransferQueue",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. The target is -O0 style (frame pointer $fp, every local spilled, lw/sw everywhere), so the unit's effective profile is gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0, not the function's default. A clean C under that profile (try_compiler) scored 5335 (70.2%); the stale handoff C under the default profile scored 11995. Remaining mismatch: call/delay-slot scheduling at the top (target stores $a0/$a1 to 0x20/0x24($fp) then `jal osCartRomInit; nop`), and the struct-field address arithmetic (target computes sll/addu chains per index; mine folds into the base). Next step: under -O0 kmc, write the loop with explicit `s32 *p` local per iteration so the `(i*0x14)+base` chain is spelled as in the target, then compare the first 40 rows with last_diff.",
+  "by": "claude-haiku-7",
+  "created_at": 1795913666.659604,
+  "score_before": 11995,
+  "score_after": 11995
+ },
+ {
   "function": "func_80090CA0",
   "text": "No match. Two measured results this session. (1) Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g the m2c-style scalar-local draft scores 3994; the mismatch is stack/regalloc (target keeps arg0 in $v0 and uses immediate field offsets, while the draft reloads arg0 from its frame). Not a match, and the O0 profile is only a probe. (2) Under the function's own profile (-O1), a `char *p = arg0` rewrite with `s32 sp20[12]` scores 10065, worse than the saved best 8238. Its first diff is the frame: target saves $fp at 0x50($sp) and spills a0/a1/a2 to 0x58/0x5c/0x60($fp), while the candidate uses $s0-$s2 and stores the args at 0x48-0x4c. The target also reloads arg0 from 0x58($fp) for every field, so arg0 is a stack-resident pointer, not a copy in a saved register. Next step: restart from the saved best (8238), keep the original `arg0` (void *) parameter with no p local, and first match the frame layout (fp-based, 0x58 frame); only then adjust the sp20 array and the D_800CD19x stores.",
   "by": "claude-haiku-6",
@@ -7110,7 +7118,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:d1511bf592ab2ea9883177900e6efe23cb660b3b2add80708a543fe0f9b9e8b7"
  },
  {
-  "function": "func_8002F41C",
+  "function": "updateMenuCursorInput",
   "text": "Stopping this claim: I could not get closer in this session. The flattened rewrite is 3023 (saved best 1425). The structure is the problem: the target nests the 0x2000 tests (andi x6, beqz x5) and has a 0x28 frame, which my flattened version lost. Next step: rebuild from the original nested draft (the 0x2000 check wraps the whole branch chain) and match the 0x28 frame before touching registers.",
   "by": "claude-haiku-4",
   "created_at": 1795913766.679502,
@@ -7732,7 +7740,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:133f6d67ba37c68d7dbd40de51543b04c98c66e6b6593e9211a2be63d51a4f51"
  },
  {
-  "function": "func_8023AA74",
+  "function": "updateTwoDigitEntry",
   "text": "Stopping this session on func_8023AA74 (716 bytes, multi-branch with shared goto blocks). Best candidate rev 6e68181d0361fb83189a: 5420 under own profile; 4930 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (not exact). Branch layout and the D_800BC42A==2 polarity differ; the else-arm shared stores (block_17/block_11/block_19) reorder the code. Next step: restructure the else-arm as a nested if/else tree (no goto), test `temp_s1_2 & 0x800` first, and check the `beq $v1,$v0` polarity for `D_800BC42A == 2`.",
   "by": "claude-haiku-5",
   "created_at": 1795914997.274859,
@@ -15915,7 +15923,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7e2816f4ddd480847b6c516dcc022a9be1324b96c7bb51452dd89beafa30b972"
  },
  {
-  "function": "func_8002F41C",
+  "function": "updateMenuCursorInput",
   "text": "Best so far 1165 (93.4%) at revision 7910c64127fcdc12c0b2. Three edits from the 1425 baseline helped: (1) temp_a1 = (temp_s0 ^ D_800AD198) & temp_s0 (1425 -> 1340); (2) use (temp_a1 & 2) at the use site (-> 1220); (3) load D_80093274 into a new s32 temp_a0 before the loop and compare against it (-> 1165). Tried and no gain: try_local_repairs variants (s16 var_s1, s16 f0, temp_a1 declaration move). Remaining diff: target keeps temp_a1 in $a1 and the loop count in $v0 (sll $v0,$v1,2 / addu $v0,$v0,$v1), ours puts temp_a1 in $a2 and the count in $a1/$a0. Next step: try moving the 0x2000 nested checks so the temp_a1 lifetime is shorter, or try the kmc profile noted in the earlier handoff with the current source.",
   "by": "claude-haiku-2",
   "created_at": 1795933249.730772,
@@ -16840,7 +16848,7 @@
   "score_after": 1845
  },
  {
-  "function": "func_8002F41C",
+  "function": "updateMenuCursorInput",
   "text": "Saved best 1165 (93.4%) at revision 7910c64127fcdc12c0b2 is the candidate to inherit. Its structure is the problem: the target nests the 0x2000 tests and has a 0x28 frame, which the flattened rewrite lost (scored 3023). This session I did not measure a new score: my compile attempt omitted the header declarations and failed. Next step: rebuild from the nested draft, wrapping the whole branch in the 0x2000 check, then measure the first mismatch with compile_and_diff using the full header.",
   "by": "claude-haiku-6",
   "created_at": 1795935768.0939991,
@@ -17165,7 +17173,7 @@
   "score_after": 561
  },
  {
-  "function": "func_8002F41C",
+  "function": "updateMenuCursorInput",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session; released to keep the saved best (1165, revision 7910c64127fcdc12c0b2) for the next agent. Handoff from the prior agent still applies: the target nests the 0x2000 tests under one branch and has a 0x28 frame; the flattened rewrite scored 3023, so rebuild from the nested draft. Next step: wrap the whole 0x2000 block in one if (as in the closer-attempt draft at 1195 under gcc-2.7.2-kmc), then compile under the function's own profile to check the frame size first.",
   "by": "claude-haiku-5",
   "created_at": 1795937818.721409,
@@ -17562,7 +17570,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0025876df2953b23931cb46e7c5c0791120e89d72e8d20c0bdde43a28b0f81bd"
  },
  {
-  "function": "func_8023AA74",
+  "function": "updateTwoDigitEntry",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Inherits the previous agent's best (5420 own profile, 4930 under gcc-2.7.2-kmc). Next step: restructure the else arm as a nested if/else tree instead of shared goto blocks, and check the D_800BC42A==2 polarity.",
   "by": "claude-haiku-8",
   "created_at": 1795938340.2667499,
@@ -18091,7 +18099,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
  },
  {
-  "function": "func_8002F41C",
+  "function": "updateMenuCursorInput",
   "text": "This session: compiled the kmc closer attempt (-G0 -mips3 -mgp32 -mfp32 -O1 -g): 1195, unchanged. Tried a flattened variant (removed the nested temp_s0&0x2000 wrapper, one loop counter `n = D_80093274`), compiled under the function's own profile: 2918, worse than saved best 1965. The target has a 0x28 frame and the nested 0x2000 tests; flattening loses both, so do not repeat it. The m2c draft in the claim does not compile (unused volatile u64 scratch, undeclared temps). Next step: start from saved best (get_candidate base=saved_best), keep the nested 0x2000 structure, and try to force a 0x28 frame by adding one more live s32 across the func_8002FCDC call.",
   "by": "claude-haiku-1",
   "created_at": 1795939814.85742,
@@ -18401,7 +18409,7 @@
   "score_after": 2321
  },
  {
-  "function": "func_8023AA74",
+  "function": "updateTwoDigitEntry",
   "text": "Haiku session, low effort, stopping here. Compiled the saved candidate under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g via try_compiler: 4930 (72.5%), not a match. Also tried a short if/else-chain stub (score 13223, rev 73a1033b87d8), which dropped most of the else-arm and is not a usable base. Target layout: `lbu D_800BC42A; beqz -> tail (0x3c)`, then `addiu $v0,2; beq $v1,$v0 -> 0x64`. Its frame is 0x30 with ra, s0, s1 saved, and arg0 lives in $s0. The candidate's frame is 0x20 with arg0 in $s1, so the callee-saved set is wrong.\nNext step: rebuild from the saved candidate, not the stub. Keep the full else-arm and its shared goto blocks, put the ==0 test first as an early goto, and check whether arg0 needs to be live across func_800681C8 (that forces $s0).",
   "by": "claude-haiku-6",
   "created_at": 1795940260.453762,
@@ -18665,7 +18673,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
  },
  {
-  "function": "func_8002F41C",
+  "function": "updateMenuCursorInput",
   "text": "Current best 1760 (revision 8a4b3c455981cf2fcdba). Changed `temp_a1 = (temp_s0 ^ D_800AD198) & temp_s0;` (target has xor then and with $s0), which took 1865 -> 1760. Remaining: the target computes andi $v0,$s0,2 / 4 / 1 tests as separate beqz chains, while ours emits andi $v1,$s0,7 and a compare against 7, and the blez/bne forms differ. Next step: write the final three-flag test (temp_s0 & 4, & 2, & 1) as separate if-blocks instead of the combined `temp` && chain.",
   "by": "claude-haiku-3",
   "created_at": 1795940891.172065,
@@ -18892,7 +18900,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5e72f87ea2e289fbd8b230be12d304ae38f7fe4b819a03b4c32478e18ca5596b"
  },
  {
-  "function": "func_8023AA74",
+  "function": "updateTwoDigitEntry",
   "text": "Haiku-5.5 session, low effort. Compiled the saved candidate under its own profile: score 5420 (177 vs 179 insns), no improvement. Diff shows control-flow shape is wrong, not just registers: the target's branches after the D_800BC42A==2 test are `beqz $v1,0x3c` / `beq $v1,$v0,0x64`, while the candidate emits `bne $v1,$v0`. The target's `lui $s0,%hi(D_800BC42B)` / `addiu $s0,$s0,%lo(D_800BC42B)` comes after the first `j` to the shared tail; the candidate instead uses a pointer local set only on the else path, and that local is read uninitialised on the other path (a source bug to fix first). Next step: compute &D_800BC42B as its own statement in both arms (target materialises it into $s0 before the lbu), keep the ==0 test as an early goto, then re-diff. Do not chase register names until branch targets match.",
   "by": "claude-haiku-2",
   "created_at": 1795941259.4070752,
@@ -19285,7 +19293,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f4629359cae2fc8e0e593c48a1e93c70eefce8ae864e81bfc8a7b69552d36d95"
  },
  {
-  "function": "func_8002F41C",
+  "function": "updateMenuCursorInput",
   "text": "Best now 835 (revision fe5250f9e086e5ce040b), down from 1760. Two changes did it: (1) the final flag test is split into nested ifs (temp_s0&8, &4, &2, &1) instead of one && chain, 1760 -> 910; (2) the do-while loop bound reads D_80093274 once into a new local temp_a0 (declared `s32 temp_a0;`), 910 -> 835. Remaining diffs: target emits `sll $v0,$v1,2` before the store address math and uses $v0 for the loop-bound load; ours uses $a1/$a0 for them, and the andi chain registers differ. Next step: try the loop bound via `var_v0_9 = var_v1 * 4` written as `var_v1 << 2`, or move the `temp_a0` load to after the `var_v0_9 = 0 * 4` line. Tried and rejected: flattening the 0x2000 nesting (worse, see earlier notes).",
   "by": "claude-haiku-7",
   "created_at": 1795942072.2160408,
@@ -19434,7 +19442,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:be3f7b22626c80cb7c784bc7a28305dd4f4a9e7df573de1c8f96e676d07ff3f0"
  },
  {
-  "function": "func_8002F41C",
+  "function": "updateMenuCursorInput",
   "text": "Still 605 (96.5%) at revision 80ac56c13893230d8d57. Tried this session: (a) declaring temp_v0 and assigning `temp_v0 = D_80093274; temp_a0 = temp_v0;` inside the `temp_s0 & 4` block gives the same 605 and the same diff (revision d76f2e1a937ba7919a02). The remaining diff is one target `move $a0,$v0` after the `lw $v0,%lo(D_80093274)` that the candidate lacks, so the value is likely passed as an argument (or copied to an a0-based temp) at a point where the candidate does not need a copy. Next step: find the call or use that consumes $a0 right after the D_80093274 load in the target (check get_assembly focus=mismatch around row 88), then write that value as a direct argument to that call rather than through a temp. Do not repeat the temp_v0 rename.",
   "by": "claude-haiku-8",
   "created_at": 1795942311.5257118,
@@ -19812,7 +19820,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
  },
  {
-  "function": "func_8002F41C",
+  "function": "updateMenuCursorInput",
   "text": "Test the do-while guard on D_80093274 directly, and copy D_80093274 to var_v0 before temp_a0 (revisions cdc1727610e8, bcdaa57343cc).\nNo improvement: guard-on-global stays 605; var_v0 intermediate scores 720. Best remains 605 at 80ac56c13893.",
   "by": "claude-haiku-7",
   "created_at": 1795943736.724743,
@@ -20323,7 +20331,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e48075922433b0ce40365cee24382bd6cce5ab94bc7123883b6e970f702b9fa7"
  },
  {
-  "function": "func_8002F41C",
+  "function": "updateMenuCursorInput",
   "text": "Improved 605->285 this session. Best revision 092cd60d299f1cab97cf. Wins: (1) rewrote loop as `while (var_v1 < D_80093274)` with global in condition -> exact target preheader; (2) computed full scaled byte offset `(((i*4+i)*8)-i)*16` into var_v0_9 before `var_v1 += 1`; (3) removed redundant var_v0 then restored exact target tail structure: `var_v0 = var_s1` copies at beqz/bne delay slots and block_39, E10 path `var_s1=-1` before `D_80093285=1`, goto path keeps D_80093285=1. Remaining 9 rows all regalloc/scheduling: (a) func_8002FCDC call: target `move $a1,$zero`/`move $a3,$zero`, ours `move $a1,$a0`/`move $a3,$a0` (GCC CSE reuses $a0=0); (b) var_v0 allocated to $v1 ours vs $v0 target at 3 `move $v?, $s1` copies plus an extra `move $v0,$v1` at end; (c) epilogue target `addiu $sp; jr $ra; nop` vs ours `jr $ra; addiu $sp`. TRIED worse: E10 reorder without keeping D_80093285 in goto path (820); 380-style tail (320); declaration reorder/register keyword/cast (285, no change). search_flags: project flags best; no flag profile helps. Budget exhausted.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795945136.31173,
@@ -24690,7 +24698,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
  },
  {
-  "function": "func_8023AA74",
+  "function": "updateTwoDigitEntry",
   "text": "Best 1115 (92.6%), 179 insns both. Big wins this session: `switch (D_800BC428.b2)` with cases 0, 2, default (fixes beqz/beq dispatch); declare D_800BC428..D_800BC42B as one struct's u8 fields (CSE base, case-0 `sb -1($s0)`); clean if/else-if chain with combined tests `(temp_s1_2 & 0x800) || (temp_v1 & 1)` etc. (fixes target block placement); `s32 b` local for the digit byte (a `u8` local inserts extra `andi $v...,0xff`); `*((u8 *)&D_800BC428 - 1)` gives target's `lbu` instead of `lb`. Remaining 29 diff rows are almost entirely register allocation: target keeps D_800BD9C0[arg0] in $s1 (candidate uses $v1), inline_fn result in $v1 (candidate $a0), digit-block address base in $a1 with `addiu $a1,$a1,%lo(D_800BC428); lbu $a0,($a1)` plus `sb $v0,($a1)` in the jump delay slot (candidate folds to `lui $a0; lbu %lo($a0)` and a separate `lui $at; sb %lo`). One extra operand difference: target `move $a0,$v1` in the jal delay slot for func_8023A524 (candidate `nop`, sum already in $a0). Failed trials: `register s32` hint, u32 types, declaration reordering, `temp_v1 = inline_fn()` moved before `temp_s1_2` (1801), u8*-pointer locals in digit blocks (3375/1380), s8 cast for -1 load (worse than u8). Flags and other compilers (gcc-2.7.2-kmc 4330, sn-n64-272-0004/0006 5855, sn-n64-281 6015) do not help.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795971123.626823,
@@ -25788,6 +25796,14 @@
   "score_after": 5672
  },
  {
+  "function": "initRomTransferQueue",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 5925 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 (another optimisation level of its compiler), the saved C scores 11995 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795852741.447138,
+  "score_before": 11995,
+  "score_after": 5925
+ },
+ {
   "function": "func_8008804C",
   "text": "Profile probe: this saved C scores 1745 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (12 of its 12 nearest matched neighbours were built with it), 6935 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -26212,7 +26228,7 @@
   "score_after": 135
  },
  {
-  "function": "func_8002F41C",
+  "function": "updateMenuCursorInput",
   "text": "Compiler detection: func_8002F41C's saved C scores 123 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, 285 under its own settings. Evidence: 9 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1795945153.8045282,
@@ -27689,7 +27705,7 @@
   "score_after": 5455
  },
  {
-  "function": "func_8023AA74",
+  "function": "updateTwoDigitEntry",
   "text": "Best rev ea9800d7de659637faab scores 1115 (if/else chain, `BC` struct at D_800BC428). Remaining diffs: target keeps D_800BD9C0[arg0] in $s1, materializes &D_800BC428 into $a1 for b0 load+store; ours uses $v1 and direct %lo addressing; final sum base $s0 vs $v1. Tried and worse: function-scope pointer locals 1146; byte-offset casts 1541; m2c goto drafts 9300/9260; local repairs s32 temp_v1 1180, (void)&temp_s1_2 3602, sum\u2192temp_v0 1125. Keep the if/else chain.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795983322.989326,
@@ -29625,7 +29641,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6e0f5b396ffb8c6ecc9ceafe4f2b8ec31d61aec8c373320e278b2e2073114d37"
  },
  {
-  "function": "func_8023AA74",
+  "function": "updateTwoDigitEntry",
   "text": "Best 205 at revision 4584484fb8f1f974ba33 (179 insns both). Big wins: declare a pointer `u8 *p`, assign `p = &D_800BC428.b0` inside each branch AFTER `func_80031B14(0)`, and use `*p` for the byte load/store \u2014 1115 to 260. Then declare `s32 b;` before `u8 *p;` at function scope \u2014 260 to 205. Remaining 17 register diffs + 2 reordered: target keeps D_800BD9C0[arg0] in $s1 (ours $v1); target keeps the u16 inline_fn result in $v1 (ours $a0); the first sum is computed in $v1 with `move $a0,$v1` in a delay slot (ours computes straight into $a0 with nop); the second sum uses address in $v0 and byte in $v1 (ours reversed). Failed: s32 temp_v1 270, u16 sum 330, s8 *p 1435, local repairs (call arity / switch order / if-else inversion all worse), compiler profiles (as0004 neutral at 260, 0004/0006 5180, gcc-2.8.1 1120). Next: properly move `u16 temp_v1;` to be the FIRST declaration (remove the later one) to try to get it into $v1, and reorder temp_s1 to force $s1.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795995207.1264482,
@@ -32564,7 +32580,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
  },
  {
-  "function": "func_8023AA74",
+  "function": "updateTwoDigitEntry",
   "text": "Improved 205 -> 190 -> 185 this session (best rev 45faa4100493cc2a97dd). Key wins: use temp_s1 as the AND accumulator (`temp_s1_2 = temp_v0 & temp_s1; temp_s1 = temp_s1_2;`) so target's `and $s1,$v0,$s1` is recovered with s1 as live-across-call reg. Remaining 15 diffs: all temp_v1/sum in $a0 vs target $v1: target `nop` in bnez delay slot where ours `move $a0,$v1`; target `andi $v0,$v1,2/4/8` vs ours `$a0`; target first sum in $v1 with `move $a0,$v1` in jal delay slot. s32/u32 temp_v1 gave 250 but only 11 mismatch rows (complementary fix needed). Declaration reorder of temp_s1_2/temp_v1 had no effect.",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1796012900.8306031,
@@ -33738,7 +33754,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:88021c7d48b453cb09d7758d7cbb274998eac9289aec97d2f44c281b3bc14088"
  },
  {
-  "function": "func_8023AA74",
+  "function": "updateTwoDigitEntry",
   "text": "Best stays 185 at rev 45faa4100493cc2a97dd. All 15 remaining diff rows are regalloc/scheduling: target keeps temp_v1 (inline_fn u16) and sum in $v1 and schedules `addu $a0,$v1,$zero` in the jal func_8023A524 delay slot; ours puts `move $a0,$v1` in the earlier `bnez $v0` (after `andi $v0,$s1,0x800`) delay slot instead, so temp_v1/sum land in $a0. First differing row 51: target `nop`, ours `move $a0,$v1`. Tried this session: inlining the sum expression into func_8023A524 (825), moving sum computation inside `if (temp_s1 & 0x9000)` (825), `u32 temp_v1` (250, improved one target region but worse overall). Previous agent tried `s16 temp_v1` (same 185). The `and $s1,$v0,$s1` accumulator fix is already in the best C - keep it. Next step: try `u32 temp_v1` together with a source form that delays the sum-to-$a0 copy until the call (e.g. compute sum only inside the true arm of `if (temp_s1 & 0x9000)` and keep it in a separate local), or inspect compiler_passes dbr/sched2 to see what schedules the copy into the beqz delay slot.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1796018846.594742,
@@ -34460,7 +34476,7 @@
   "score_after": 1120
  },
  {
-  "function": "func_8023AA74",
+  "function": "updateTwoDigitEntry",
   "text": "Pure register-allocation mismatch (10 regalloc + 2 reordered rows), not a semantic bug. Target keeps the inline_fn u16 value in $v1 through the four conditions, computes sum into $v1, and emits `addu $a0,$v1,$zero` in the jal func_8023A524 delay slot; at the end it uses $v0 as the D_800BC428 base. Saved best rev 765aab97457cebb64f56 (score 170) instead copies temp_v1 into $a0 at the first bnez delay slot and computes sum into $a0 directly. Failed trials: `u16 temp_v1` -> `s32 temp_v1` (rev db0f1e5e388d16a05104, score 235): fixes the 4 `andi` register diffs (temp_v1 stays $v1) but leaves 8 diffs (sum in $a0, missing move, end base $v1); inlining sum into the func_8023A524 call = 655; wrapping the temp_v1 assignment in do{}while(0) = 235; changing inline_fn return to s32 = 170 (identical); 10k+ automatic local-repair trials historically yielded no improvement.\ns32 temp_v1 (alone)\n4 andi diffs removed; 8 diffs remain at sum/call and final base",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1796022126.341952,
@@ -41210,7 +41226,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:77391375f61c0bdc1e3e978a4a2133d5452fe0c6fbd69f8ee32175e547477076"
  },
  {
-  "function": "func_8023AA74",
+  "function": "updateTwoDigitEntry",
   "text": "Reverified 170; widening u16 local removes early misplaced move but loses the matching late move (235). Argument/base temporaries and reuse permutations failed; as0004 at -O1 is identical and later SN variants are much worse. Joint known prototype corrections score 370.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796413948.872843,
@@ -42403,7 +42419,7 @@
   "score_after": 725
  },
  {
-  "function": "func_8023AA74",
+  "function": "updateTwoDigitEntry",
   "text": "Best 170 reverified (12 rows). u16 sum achieves late v1 allocation but reverses addu and introduces andi instead of move in delay slot (310). Sinking sum into if 825, pointer temp for final call 1195, moving button assignment across inline call 571. Next step: try u16 sum with a confirmed u16 formal on A524 to test eliminating mask and tune operand order.\nNarrowed sum alone to u16\n310; sum moved to v1 but call delay slot became andi and addu inputs swapped",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796426524.79393,
@@ -44929,7 +44945,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:af66ca2e68268227a20074157f85075e77488d65dcef7d23d748a98d83bc97df"
  },
  {
-  "function": "func_8023AA74",
+  "function": "updateTwoDigitEntry",
   "text": "Reverified 170: inline halfword has an early v1->a0 copy, guarded decimal sum in a0 instead of v1, final decimal sum loads use swapped v0/v1. Widening halfword local fixes early copy but 235 overall. 63 combinations of sum width/order, callee width, inline return/local width and tail expression order did not beat 170. Callee A524's verified C takes s32. Next step: try combining the widened local with staging the sum in the flag expression rather than changing its type.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796480342.037119,
@@ -45225,7 +45241,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:5582429f27978da8f577294a56f9aca84087eaa3aae62801f38ec4d271fbe2d6"
  },
  {
-  "function": "func_8023AA74",
+  "function": "updateTwoDigitEntry",
   "text": "Comma staging reproduces 170; combining with s32 input halfword produces 235, as with widening alone. s16/u32 sum unchanged on widened base; reversing add operands 415; staging tail b1 first 810.\nComma staging, widening halfword, and independent sum/tail edits on widened base.\nNo gain; s32 halfword removes all first-region mismatches but loses the guarded delay-slot move.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796482319.034326,
@@ -45754,7 +45770,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:5216683d6c8dec3a3ebb5b17d13a6aa16f6a8f22d190684f61b2d2b383439082"
  },
  {
-  "function": "func_8023AA74",
+  "function": "updateTwoDigitEntry",
   "text": "Saved 40 from 170: widen inline u16 capture to s32 and compound-stage final decimal sum. Only 8 register differences: guarded sum in a1 vs v1 and tail load/scale in a1/v1 vs v1/a0. Explicit shift expansion tail scored 50, first sum aliases tied; prototype combinations did not beat 40. Claim budget spent.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796485418.23521,
@@ -46246,7 +46262,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
  },
  {
-  "function": "func_8023AA74",
+  "function": "updateTwoDigitEntry",
   "text": "Archived attempt 1236950634134 independently reverified at 40 on sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float; current live best displayed 845. The eight rows are pure allocation. In .lreg of the 40 source pseudo 78 serves guarded decimal result (RTL 326 then move at 334), tail first digit load (432), and shifted tail scale (438). Target roles are v1/v1/a0 respectively; .greg hard-conflicts pseudo 78 with hard 2,3,4 and assigns a1 (9 refs, 12 live). Priority alone cannot solve the merged pseudo. Guard computation from b1 via self-update 360; distinct guarded/final source locals 235; explicit tail shifts in-place 45, fully split digit/scale 215-715; masked flag using dead temp_v0 65; one-shot flag loop 40; guarded compute/control and final call staging tied or regressed. No new exact, same saved source and profile.",
   "by": "manual-15e141c41ba94f2a",
   "created_at": 1796487535.20023,
@@ -47525,7 +47541,7 @@
   "score_after": 140
  },
  {
-  "function": "func_8023AA74",
+  "function": "updateTwoDigitEntry",
   "text": "Live 845\u219240 verified in attempt 1236950638291 (candidate 733f5b62567ea01508b5), same sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. Restored prior controller state XOR before storing the new sample, required by ROM ordering; the saved 845 candidate stored the new sample first and lost transition bits. Used matched func_8023A608_code_8022EED0 void(s32) declaration. Archive 1236950634134 had the faithful computation at equivalent score. Eight register rows remain. Independent controls: 96 pure inline decimal helper shapes best 240; 61 incoming argument/decimal carrier controls best 230. Existing allocator evidence remains that pseudo78 combines guarded decimal result, tail first digit and shifted tail scale, with eventual a1 against target roles v1/v1/a0. Preserve prior-state semantics and byte access order.",
   "by": "manual-4817adaa9424438c",
   "created_at": 1796492529.434317,
@@ -47585,7 +47601,7 @@
   "score_after": 725
  },
  {
-  "function": "func_8023AA74",
+  "function": "updateTwoDigitEntry",
   "text": "Combined known-safe signed-width control after interval-subtract donor matched: decimal scale 0..2550 and result 0..2805 from u8 digits, so jointly narrowing intermediate declarations to s16 is faithful. 76 variants of guarded temp/sum, tail digit/scale and arithmetic staging preserved both s32 callee ABIs and prior-state XOR ordering. Faithful baseline 40; best changed 235. This differs from interval donor where both results already had only signed-short consumers.",
   "by": "manual-4817adaa9424438c",
   "created_at": 1796492775.435136,
@@ -47742,7 +47758,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:9bb924261f557d7f5fe24c93bdc38df6762f7da0353086d0a15a063c57bb70d8"
  },
  {
-  "function": "func_8023AA74",
+  "function": "updateTwoDigitEntry",
   "text": "Independent D2 base/ones carrier hypothesis: target overwrites v0 base with b1; candidate reads b1 into a0. Sixteen active union member or O32 unsigned-long round-trippable address carriers explicitly overwrote the exhausted address with b1, alongside real scale carrier variants, preserving read order and decimal math. Faithful baseline 40, best changed 520.",
   "by": "manual-4817adaa9424438c",
   "created_at": 1796493555.418803,
@@ -48045,7 +48061,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:064eccadf4c503b56b04e037db6c23d03d7bebb1ab373c04da5c5556e303c537"
  },
  {
-  "function": "func_8023AA74",
+  "function": "updateTwoDigitEntry",
   "text": "Hand-off of func_8023AA74: best 40 (8 differing rows) in /tmp/dd-cx-fifth-d2/faithful.c.\n\nRemaining rows (marker | target | candidate):\n  r | addu $v1, $v0, $v1 | addu $a1, $v0, $v1\n  r | move $a0, $v1 | move $a0, $a1\n  r | lbu $v1, ($v0) | lbu $a1, ($v0)\n  r | sll $a0, $v1, 2 | sll $v1, $a1, 2\n  r | addu $a0, $a0, $v1 | addu $v1, $v1, $a1\n  r | sll $a0, $a0, 1 | sll $a1, $v1, 1\n  r | lbu $v0, 1($v0) | lbu $a0, 1($v0)\n  r | addu $a0, $a0, $v0 | addu $a0, $a1, $a0\n\nRegister pairs (explain_regs.py):\n  $a1 where the target has $v1 (5 rows):\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: conflict: insn 372 sets $a1 as argument 2 of the call to func_80059360 (insn 374), C line 97 while pseudo 78 is live: move that argument's computation or the value's last use.\n  cause: conflict: insn 398 sets $a1 as argument 2 of the call to func_800572EC (insn 404), C line 100 while pseudo 78 is live: move that argument's computation or the value's last use.\n  why not $v1: $v1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  why not $v1: block-local: local-alloc gives quantities registers in priority order and $v1 was taken or tied up in that block (also in $v1: pseudo 77 (1.71), pseudo 79 (0.62)). Move it: change its refs/length against those, or make it global (a use in another block).\n  $v1 where the target has $a0 (3 rows):\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 80 (1.20), pseudo 126 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: conflict: insn 177 sets $a0 as argument 1 of the call to func_80031B14 (insn 179), C lines 55, 68, 81 while pseudo 77 is live: move that argument's computation or the value's last use.\n  why not $a0: block-local: local-alloc gives quantities registers in priority order and $a0 was taken or tied up in that block (also in $a0: pseudo 80 (1.20), pseudo 126 (1.00)). Move it: change its refs/length against those, or make it global (a use in another block).\n  cause: conflict: insn 177 sets $a0 as argument 1 of the call to func_80031B14 (insn 179), C lines 55, 68, 81 while pseudo 80 is live: move that argument's computation or the value's last use.\n  $a1 where the target has $a0 (2 rows):\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: conflict: insn 372 sets $a1 as argument 2 of the call to func_80059360 (insn 374), C line 97 while pseudo 78 is live: move that argument's computation or the value's last use.\n  cause: conflict: insn 398 sets $a1 as argument 2 of the call to func_800572EC (insn 404), C line 100 while pseudo 78 is live: move that argument's computation or the value's last use.\n  cause: call-argument copy: insn 334 puts a copy of pseudo 78 into $a0 for the call to func_8023A524_code_8022EED0 (insn 336), argument 1, C line 93. If that call should not take this argument (check signatures.py), drop it; otherwise pass it from another value.\n  why not $a0: $a0 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  cause: conflict: insn 177 sets $a0 as argument 1 of the call to func_80031B14 (insn 179), C lines 55, 68, 81 while pseudo 81 is live: move that argument's computation or the value's last use.\n  why not $a0: block-loc",
   "by": "manual-4817adaa9424438c",
   "created_at": 1796494913.073515,
@@ -48063,7 +48079,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
  },
  {
-  "function": "func_8023AA74",
+  "function": "updateTwoDigitEntry",
   "text": "Hand-off at verified 40. Forty-five minutes elapsed without further progress. Pure pseudo78 allocation web remains; four different control sets did not beat 40. See saved handoff note and attempt 1236950638291.",
   "by": "manual-4817adaa9424438c",
   "created_at": 1796494935.45208,
@@ -48088,7 +48104,7 @@
   "score_after": 555
  },
  {
-  "function": "func_8023AA74",
+  "function": "updateTwoDigitEntry",
   "text": "Low progress after 25 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 121; 9 differing rows (9 register; advisory).\nTarget: sll $v0, $v0, 1\nCandidate: sll $v1, $v0, 1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sll $v0, $v1, 2\n  = addu $v0, $v0, $v1\nr T: sll $v0, $v0, 1 | C: sll $v1, $v0, 1\nr T: lbu $v1, 1($s0) | C: lbu $v0, 1($s0)\nr T: addu $v1, $v0, $v1 | C: addu $a1, $v1, $v0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796495028.648473,
@@ -48168,7 +48184,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b283c9ee02d3d2289c691c02baa752738adc86da56150e40b1b911e41bccdd9a"
  },
  {
-  "function": "func_8023AA74",
+  "function": "updateTwoDigitEntry",
   "text": "Newest live 30 source reverified under SN 0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. Earlier decimal call now exact. Only six physical register rows are left in the terminal call's decimal calculation. Dump attributes them to shared sum pseudo78 at v1 (10 refs, 13 live, priority 2.308) and first-digit b pseudo80 at a0 (9 refs, 13 live, priority 2.077); target wants first digit v1, scale a0 and last digit v0. 63 bounded actual tail lvalue variants (separate/old/dead-argument carrier, unsigned equivalent addition and real shared byte pointer), 42 scopings of existing first-digit load and arithmetic, and 35 jointly disjoint used digit/scale locals including s16/result bounds 2550/2805 did not beat 30. Original reloaded bytes, old-state XOR then store, and verified void(s32) helper preserved throughout. No candidate/profile applied.",
   "by": "manual-19b690e0051e40c2",
   "created_at": 1796495301.574672,
@@ -48485,7 +48501,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b74c89cad64de9fbf4700e09b805d166dbc8a095f9a74160d6f957b92474af16"
  },
  {
-  "function": "func_8023AA74",
+  "function": "updateTwoDigitEntry",
   "text": "Reverified 30: only six register rows in the terminal decimal conversion. Straight multiply and isolated u8 digit edits did not improve; assigning the ones digit back to b improves the terminal region but scores 270 overall, and block-local digit/sum combinations on that seed only recover to 215. Paired lifetime repairs and explicit pointer base did not improve.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796498274.0448132,
@@ -48613,7 +48629,7 @@
   "score_after": 124181
  },
  {
-  "function": "func_8023AA74",
+  "function": "updateTwoDigitEntry",
   "text": "Live exact case 1236950581720 on current SN 0001 -G0 -mips3 -O1 -mgas -meb -mhard-float; 179 instructions. Saved 30 reproduced: only six physical rows in final decimal calculation. Reusing existing sum pseudo for real terminal b0, then reusing b for signed 10x scale with either nested GNU multiply or independent true ones input, scored290 across six controls. Exact shape assigns sum = D_800BC428.b0 then directly calls existing valid void(s32) helper with GNU result s32 five=(sum<<2)+sum; s32 ten=five<<1; s32 ones=D_800BC428.b1; ten+ones. The scope includes the actual final ones load and addition, with no shared outer destination. Source formatting rejudged0 and live matched0. Bounds 0..255 allow all stages in s32; b0 and b1 each read once in same order, correct previous-state XOR/store and earlier helper paths are preserved.",
   "by": "manual-da5b7191d8824965",
   "created_at": 1796499100.6069639,
@@ -53322,21 +53338,5 @@
   "score_before": 125,
   "score_after": 125,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:9d2f2e15360b46a738ee6c17b34d7b638963bbc9197b784b04e4104c4ca2b40e"
- },
- {
-  "function": "initRomTransferQueue",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. The target is -O0 style (frame pointer $fp, every local spilled, lw/sw everywhere), so the unit's effective profile is gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0, not the function's default. A clean C under that profile (try_compiler) scored 5335 (70.2%); the stale handoff C under the default profile scored 11995. Remaining mismatch: call/delay-slot scheduling at the top (target stores $a0/$a1 to 0x20/0x24($fp) then `jal osCartRomInit; nop`), and the struct-field address arithmetic (target computes sll/addu chains per index; mine folds into the base). Next step: under -O0 kmc, write the loop with explicit `s32 *p` local per iteration so the `(i*0x14)+base` chain is spelled as in the target, then compare the first 40 rows with last_diff.",
-  "by": "claude-haiku-7",
-  "created_at": 1795913666.659604,
-  "score_before": 11995,
-  "score_after": 11995
- },
- {
-  "function": "initRomTransferQueue",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 5925 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 (another optimisation level of its compiler), the saved C scores 11995 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795852741.447138,
-  "score_before": 11995,
-  "score_after": 5925
  }
 ]

@@ -38,7 +38,7 @@ s32 drawRaceStandings();                  /* extern */
 M2C_UNK func_8022650C_code_80222D60(M2C_UNK);       /* extern */
 M2C_UNK confirmPlayerSelect();              /* extern */
 M2C_UNK cloneHudTemplate(u8);            /* extern */
-s32 func_8023AA74(u8);                              /* extern */
+s32 updateTwoDigitEntry(u8);                              /* extern */
 M2C_UNK func_802424D8(M2C_UNK, u8);                 /* extern */
 s32 func_80242BBC();                                /* extern */
 extern void *gameState;
@@ -179,7 +179,7 @@ block_52:
         goto block_76;
     case 4: {
         u8 *p = &D_800BBE0B;
-        if (!(func_8023AA74(p[0]) & 0xFF) /****/ && (var_v0_3 = -0xA0)) goto block_76;
+        if (!(updateTwoDigitEntry(p[0]) & 0xFF) /****/ && (var_v0_3 = -0xA0)) goto block_76;
         var_v0_3 = -0xA0;
         initHudPanel(p - 0x247, 3, 1, 1, var_v0_3, 8, 0x9CU, 0x20U);
         func_802248D4_code_80222D60(p - 0x27F, (s32) &D_800BD0A0, 3, 0, 0U, 0xAAU, -0x52, 0x3C, 0x40, 0x14);
