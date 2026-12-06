@@ -42,7 +42,7 @@ extern M2C_UNK D_80228688;
 extern u8 D_802286A8;
 extern u8 D_802286B8;
 extern u8 racerSetupEntries;
-#define D_80228584_code_80222D60 D_80228584
+#define D_80228584_code_80222D60 (*(s32 *)0x80228584)
 #define D_802285A4_code_80222D60 D_802285A4
 #define D_802285A8_code_80222D60 D_802285A8
 #define D_802285C8_code_80222D60 D_802285C8
@@ -53,7 +53,7 @@ extern u8 racerSetupEntries;
 #define D_80228668_code_80222D60 D_80228668
 #define D_80228688_code_80222D60 D_80228688
 #define D_802286A8_code_80222D60 D_802286A8
-#define D_802286B8_code_80222D60 D_802286B8
+#define D_802286B8_code_80222D60 (*(u8 *)0x802286B8)
 #define D_80228734_code_80222D60 racerSetupEntries
 
 void func_80227A24_code_80222D60(s16 arg0, s16 arg1, s16 arg2, u32 arg3, u32 arg4, u32 arg5, u32 arg6, s32 arg7) {

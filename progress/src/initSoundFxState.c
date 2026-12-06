@@ -11,7 +11,7 @@ typedef struct {
 } ParamRec;
 
 s32 alHeapDBAlloc(s32, s32, s32, s32, s32);
-void func_8008E590(void *, s32, s32, s32);
+void alFilterInit(void *, s32, s32, s32);
 s32 loadSampleBankTable(s32);
 s32 getLargestSoundEntryCount(void);
 s32 getMaxEntryCount(void);
@@ -30,7 +30,7 @@ extern s32 alFxParamHdl;
     FxRec *fxRec;
 
     fxRec = fx;
-    func_8008E590(fxRec, 0, (s32)&func_8008ED44, 5);
+    alFilterInit(fxRec, 0, (s32)&func_8008ED44, 5);
     fxRec->field4 = &alFxPull;
     fx->field28 = &alFxParamHdl;
     D_800CCFB0 = alHeapDBAlloc(0, 0, heap, getLargestSoundEntryCount(), 0x28);

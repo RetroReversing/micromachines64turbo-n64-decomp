@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 alHeapDBAlloc();
-s32 func_8008E590();
+s32 alFilterInit();
 extern s32 alEnvmixerPull;
 extern s32 alEnvmixerParam;
 
 /* Initialises an envelope mixer: registers its pull/param callbacks, allocates its 0x50-byte work block from the heap, and sets the default state fields. */ void alEnvmixerNew(void *envmixer, s32 heap) {
-    func_8008E590(envmixer, &alEnvmixerPull, &alEnvmixerParam, 4);
+    alFilterInit(envmixer, &alEnvmixerPull, &alEnvmixerParam, 4);
     M2C_FIELD(envmixer, s32 *, 0x14) = alHeapDBAlloc(0, 0, heap, 1, 0x50);
     M2C_FIELD(envmixer, s32 *, 0x38) = 1;
     M2C_FIELD(envmixer, s32 *, 0x48) = 0;

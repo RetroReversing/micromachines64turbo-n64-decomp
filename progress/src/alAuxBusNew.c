@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8008E590();
+s32 alFilterInit();
 extern s32 alAuxBusPull;
 extern s32 func_8008D8AC;
 
 void alAuxBusNew(void *arg0, s32 arg1, s32 arg2) {
-    func_8008E590(arg0, &alAuxBusPull, &func_8008D8AC, 6);
+    alFilterInit(arg0, &alAuxBusPull, &func_8008D8AC, 6);
     M2C_FIELD(arg0, s32 *, 0x14) = 0;
     M2C_FIELD(arg0, s32 *, 0x18) = arg2;
     M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
