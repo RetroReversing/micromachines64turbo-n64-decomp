@@ -5,7 +5,7 @@ s32 startMenuAnim();
 s32 func_80068454();
 s32 func_800684A0();
 s32 func_800E6C9C();
-s32 func_80237CB0_code_8022EED0();
+s32 drawStandingsRows();
 extern void *gameState;
 extern u8 D_800BBC4C;
 extern u8 D_80247A20;
@@ -33,7 +33,7 @@ s32 func_80238298_code_8022EED0(void)
     }
     while (0);
     temp_s2 = func_80068454();
-    temp_s1 = func_80237CB0_code_8022EED0();
+    temp_s1 = drawStandingsRows();
   }
   while (0);
   switch (D_800BBC4C)

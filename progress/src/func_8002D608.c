@@ -25,7 +25,7 @@ M2C_UNK func_80031DA8(M2C_UNK);                     /* extern */
 M2C_UNK func_80037FC4(s32);                         /* extern */
 M2C_UNK func_8003A25C();                            /* extern */
 M2C_UNK func_80041250(u8 *, u8 *);                  /* extern */
-M2C_UNK func_800413C8(u8, u8);                      /* extern */
+M2C_UNK enterGameMode(u8, u8);                      /* extern */
 M2C_UNK func_80043E70();                            /* extern */
 M2C_UNK func_80044738();                            /* extern */
 M2C_UNK func_80044A40();                            /* extern */
@@ -126,7 +126,7 @@ void func_8002D608(void) {
     func_80041250(&sp10, &sp11);
     func_800D1A14(D_80093278);
     setSoundCue(0, 0, 0);
-    func_800413C8(sp10, sp11);
+    enterGameMode(sp10, sp11);
     func_8012CA88();
     func_8012D944();
     func_80067230();

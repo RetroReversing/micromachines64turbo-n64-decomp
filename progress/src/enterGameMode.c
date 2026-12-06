@@ -50,7 +50,7 @@ extern char D_B09431D0[];
 extern char D_B09DA0A0[];
 extern char D_D078780[];
 
-void func_800413C8(s32 arg0, s32 arg1) {
+void enterGameMode(s32 arg0, s32 arg1) {
     __typeof__(D_80093278) mode;
     s32 temp_s0;
     s32 temp_v0;
