@@ -28,7 +28,7 @@ M2C_UNK startMenuAnim(); /* extern */
 s32 func_800E6A94();                                /* extern */
 M2C_UNK startMenuTransition(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_80238C30_code_8022EED0();              /* extern */
-s32 func_8023FE5C_code_8022EED0(u8);                /* extern */
+s32 loadPakSaveSlot(u8);                /* extern */
 extern void *gameState;
 extern s8 D_80096B18;
 extern s32 D_800BBE38;
@@ -371,7 +371,7 @@ block_92:
                 u8 idx = M2C_FIELD(&D_800BBF0C, u8 *, -5);
                 base += idx * 0x510;
                 if (base[0xB3]) {
-                    M2C_FIELD(&D_800BBF0C, s8 *, 2) = func_8023FE5C_code_8022EED0(idx) == 0;
+                    M2C_FIELD(&D_800BBF0C, s8 *, 2) = loadPakSaveSlot(idx) == 0;
                 }
             }
             if (M2C_FIELD(&D_800BBF0E, u8 *, 0) != 0) {

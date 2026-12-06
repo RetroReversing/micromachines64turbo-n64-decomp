@@ -14,7 +14,7 @@ extern char slotEntryId0[];
 extern char slotEntryId1[];
 extern char slotEntryId2[];
 extern char slotMenuIndex[];
-extern char D_800BD07F[];
+extern char pakTempBuf[];
 extern char pakEntryTag[];
 extern char D_8022E958[];
 extern u16 D_80247DC8;
@@ -71,7 +71,7 @@ s32 addHighScoreEntry(s8 courseIndex)
     do
     {
     }
-    while (!(findPakEntry(D_800BD07F, D_800BD07F + 0x1A, *((u8 *) (((char *) D_800BD07F) + (-0xD6))), D_8025A7F0, (recordSize + 0x7F) & 0xF80, 0) & 0xFF));
+    while (!(findPakEntry(pakTempBuf, pakTempBuf + 0x1A, *((u8 *) (((char *) pakTempBuf) + (-0xD6))), D_8025A7F0, (recordSize + 0x7F) & 0xF80, 0) & 0xFF));
     func_800E5300(0, D_8025A7F0, recordSize & 0xFFFF, recordPtr);
   }
   *((u8 *) (((char *) nameEntryPtr) + 0)) = (u8) (*((u8 *) (((char *) slotMenuIndex) + 0)));

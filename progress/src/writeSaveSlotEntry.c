@@ -11,7 +11,7 @@ extern s32 gameState;
 extern u8 pakEntryNames[];
 extern u8 pakEntryIds[];
 extern u8 slotMenuIndex;
-extern u8 D_800BD07F;
+extern u8 pakTempBuf;
 extern u8 D_800BD099;
 extern s32 pakEntryTag;
 extern s32 D_8022E958;
@@ -51,9 +51,9 @@ inline static u8 *inline_fn(int arg0)
   do
   {
     (*(u8 *)((s8 *)&slotMenuIndex + 0xF0)) += 1;
-    sprintf(&D_800BD07F, &D_8022E958, &pakEntryTag, slotBase + 1);
+    sprintf(&pakTempBuf, &D_8022E958, &pakEntryTag, slotBase + 1);
   }
-  while (!(func_802400F0_code_8022EED0(&D_800BD07F, ((u8 *) ((u8 *) &slotMenuIndex + 0xF0))) & 0xFF));
+  while (!(func_802400F0_code_8022EED0(&pakTempBuf, ((u8 *) ((u8 *) &slotMenuIndex + 0xF0))) & 0xFF));
   do
   {
     entryBuf = entryBufData;
