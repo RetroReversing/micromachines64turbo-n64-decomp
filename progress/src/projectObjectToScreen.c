@@ -12,84 +12,85 @@ struct Rec
   u16 a[4];
   s32 w;
 };
-s32 projectObjectToScreen(u16 *arg0, u16 *arg1, s8 *arg2, u8 *arg3)
+/* Projects an object's offset through the camera matrices into screen coordinates, setting a visibility flag and a depth-scaled offset. */
+s32 projectObjectToScreen(u16 *screenPos, u16 *screenOffset, s8 *visibleFlag, u8 *objRec)
 {
-  struct Rec r;
-  s16 t[3];
-  s32 s5;
-  u8 *obj;
-  s5 = 0;
-  if ((*((u16 *) ((*((u8 **) (arg3 + 0x14))) + 0xA8))) != 0)
+  struct Rec projResult;
+  s16 localPos[3];
+  s32 behindFlag;
+  u8 *objData;
+  behindFlag = 0;
+  if ((*((u16 *) ((*((u8 **) (objRec + 0x14))) + 0xA8))) != 0)
   {
-    s32 v;
-    t[0] = -(*((u16 *) (arg3 + 0x22)));
-    t[1] = 0;
-    t[2] = 0;
-    func_8004AAC0(t, &D_800B26B0);
-    t[0] = 0;
-    t[1] = -(*((u16 *) (arg3 + 0x24)));
-    t[2] = 0;
-    func_8004AAC0(t, &D_800B2690);
+    s32 depth;
+    localPos[0] = -(*((u16 *) (objRec + 0x22)));
+    localPos[1] = 0;
+    localPos[2] = 0;
+    func_8004AAC0(localPos, &D_800B26B0);
+    localPos[0] = 0;
+    localPos[1] = -(*((u16 *) (objRec + 0x24)));
+    localPos[2] = 0;
+    func_8004AAC0(localPos, &D_800B2690);
     func_8004B194(&D_800B2690, &D_800B26B0);
-    t[0] = *((u16 *) (arg3 + 0x22));
-    t[1] = *((u16 *) (arg3 + 0x24));
-    t[2] = 0;
-    func_8004AAC0(t, &D_800B26D0);
-    arg1[1] = *((u16 *) (arg3 + 0x24));
-    arg1[0] = *((u16 *) (arg3 + 0x22));
+    localPos[0] = *((u16 *) (objRec + 0x22));
+    localPos[1] = *((u16 *) (objRec + 0x24));
+    localPos[2] = 0;
+    func_8004AAC0(localPos, &D_800B26D0);
+    screenOffset[1] = *((u16 *) (objRec + 0x24));
+    screenOffset[0] = *((u16 *) (objRec + 0x22));
     setTransformOrigin(&viewCamera);
     loadTransformMatrix(&D_800B26B0);
-    transformPointByMatrix(arg0, &r);
-    v = r.w;
-    if (v < 0)
+    transformPointByMatrix(screenPos, &projResult);
+    depth = projResult.w;
+    if (depth < 0)
     {
-      v = -v;
+      depth = -depth;
     }
-    if (v < 0x1770)
+    if (depth < 0x1770)
     {
-      *arg2 = 1;
-      v = 0x64;
+      *visibleFlag = 1;
+      depth = 0x64;
     }
     else
     {
-      *arg2 = 1;
-      v = -r.w;
-      s5 = 1;
-      if (v < 0)
+      *visibleFlag = 1;
+      depth = -projResult.w;
+      behindFlag = 1;
+      if (depth < 0)
       {
-        v += 3;
+        depth += 3;
       }
-      v = v >> 2;
+      depth = depth >> 2;
     }
-    r.w = v;
+    projResult.w = depth;
     loadTransformMatrix(&D_800B26D0);
   }
   else
   {
-    s32 v;
-    do { setTransformOrigin(&viewCamera); loadTransformMatrix((s32 *) ((*((u8 **) (arg3 + 0x14))) + 0x38)); transformPointByMatrix(arg0, &r); v = r.w; if (v < 0) { v = -v; } if (v < 0x258) { *arg2 = 1; v = 3; } else { *arg2 = 1; s5 = 1; v = (-r.w) / 3; } r.w = v; obj = *((u8 **) (arg3 + 0x14)); } while (0);
-    arg1[1] = -(*((u16 *) (obj + 0xA)));
-    arg1[0] = -(*((u16 *) (obj + 0x8)));
-    loadTransformMatrix((*((u8 **) (arg3 + 0x14))) + 0x58);
+    s32 depth;
+    do { setTransformOrigin(&viewCamera); loadTransformMatrix((s32 *) ((*((u8 **) (objRec + 0x14))) + 0x38)); transformPointByMatrix(screenPos, &projResult); depth = projResult.w; if (depth < 0) { depth = -depth; } if (depth < 0x258) { *visibleFlag = 1; depth = 3; } else { *visibleFlag = 1; behindFlag = 1; depth = (-projResult.w) / 3; } projResult.w = depth; objData = *((u8 **) (objRec + 0x14)); } while (0);
+    screenOffset[1] = -(*((u16 *) (objData + 0xA)));
+    screenOffset[0] = -(*((u16 *) (objData + 0x8)));
+    loadTransformMatrix((*((u8 **) (objRec + 0x14))) + 0x58);
   }
-  t[0] = r.a[1];
-  t[1] = r.a[3];
-  t[2] = ((u16 *) (&r.w))[1];
-  transformPointByMatrix((u16 *) t, &r);
+  localPos[0] = projResult.a[1];
+  localPos[1] = projResult.a[3];
+  localPos[2] = ((u16 *) (&projResult.w))[1];
+  transformPointByMatrix((u16 *) localPos, &projResult);
   do
   {
-    arg0[0] = r.a[1];
+    screenPos[0] = projResult.a[1];
   }
   while (0);
   do
   {
-    arg0[1] = r.a[3];
+    screenPos[1] = projResult.a[3];
   }
   while (0);
   do
   {
-    arg0[2] = ((u16 *) (&r.w))[1];
+    screenPos[2] = ((u16 *) (&projResult.w))[1];
   }
   while (0);
-  return s5 & 0xFF;
+  return behindFlag & 0xFF;
 }
