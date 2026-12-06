@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 M2C_UNK releaseTriggerObject(s32);                         /* extern */
 extern void *activeTriggerList;
 
-void func_80069084(void) {
-    void *var_s0;
+/* Releases the trigger object in each node of the activeTriggerList linked list (next pointer at +0xC, object at +4). */ void releaseActiveTriggers(void) {
+    void *node;
 
-    var_s0 = activeTriggerList;
-    if (var_s0 != NULL) {
+    node = activeTriggerList;
+    if (node != NULL) {
         do {
-            releaseTriggerObject(M2C_FIELD(var_s0, s32 *, 4));
-            var_s0 = M2C_FIELD(var_s0, M2C_UNK **, 0xC);
-        } while (var_s0 != NULL);
+            releaseTriggerObject(M2C_FIELD(node, s32 *, 4));
+            node = M2C_FIELD(node, M2C_UNK **, 0xC);
+        } while (node != NULL);
     }
 }
