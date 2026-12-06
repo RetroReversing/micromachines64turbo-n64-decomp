@@ -7216,7 +7216,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:64fc391a4ca48c655d0901492f71e4e89ca23ce60d55735c8b42949c878f99c7"
  },
  {
-  "function": "func_800E3918",
+  "function": "sortRecords",
   "text": "Best 230 (98.0%) at revision fd5efc5eb5c77d266ee0. Compiles with CmpFn typedef: `typedef s32 (*CmpFn)(u32,u32); extern CmpFn D_80124FF0;` (the plain extern function-pointer form gave 'used prior to declaration'). Swapping the insertion loop's temporaries (scan var s1, shift var s0) moved the score from 280 to 230. Remaining diff: the `bnez $v0, 0x108` branch encoding (byte ...d4 vs ...d5, i.e. a branch-offset/ordering difference) plus register swaps in the insertion block (target `addu $s2,$v1,$v0` vs ours `addu $s2,$s3,$v0`). Next step: change the `s2 = v1 + D_80124FF4` line in the swap loop to use v1 as the base, or try the loop variable names in the selection block.",
   "by": "claude-haiku-8",
   "created_at": 1795914010.913412,
@@ -7348,7 +7348,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:dcbd2fbcfaf42c418d2d419ee05595809274a346f9186a53e49d0ba938dfb435"
  },
  {
-  "function": "func_800E3918",
+  "function": "sortRecords",
   "text": "Best score 230 (120 target insns). Two equivalent-score sources: saved best fd5efc5eb5c77d266ee0 (u32 locals, 27 diff rows) and my u8*-locals rewrite 50ff658972b548029b4e (17 diff rows: 14 regalloc, 2 reorder, 1 operand) \u2014 the u8* rewrite fixed the first loop's register assignment. Remaining in 50ff...: (a) swap-loop bound `addu $s2,$v1,$v0` target vs `$s3` candidate (GCC CSE coalesces v1 with s3); (b) copy loop cursor/source allocated $s0/$s1 in target but $s1/$s0 in candidate; (c) tail `move $s2,$s3` before `sltu $v0,$s2,$s4` in target vs compare-on-s3 with delay-slot move. Tried and rejected: swapping copy-loop variable names -> 280 (fixes copy loop but flips first-loop allocation); fresh copy-loop locals -> 510; `while (s2 < s4)` condition -> 375; `while(1)` with top test -> 1610; renaming/declaration-order changes -> no effect; signed locals -> 1665; loop-tail expression reorder -> no effect. This is heap sort: s3=begin, s4=end, stride=D_80124FF4, comparator=D_80124FF0, calls func_800E3640 to build the initial heap.\nu8* pointer locals plus copy-loop cursor/source variable-name swap and fresh-variable split\nu8* locals reduced diff rows from 27 to 17 at score 230; name swap 280; fresh locals 510; while(s2<s4) 375",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795914323.08511,
@@ -7695,7 +7695,7 @@
   "score_after": 1900
  },
  {
-  "function": "func_800E3640",
+  "function": "quickSortRange",
   "text": "Best this claim: 5475 (revision c2c93cd771b210722970; saved best 4250 from an earlier agent). Structure is right: median-of-3 only when span >= D_80124FFC else pivot=mid and i=lo; Hoare-style partition with a cmp(piv,j)>0 break path (swap i with j, j-=size only if i!=piv) and an i!=piv end path (piv=i, swap with old piv); recursion on the smaller side with cutoff D_80124FF8, outer loop while span >= D_80124FF8. Remaining diff is prologue/register allocation: target saves ra at 0x2c plus s0-s6 and keeps lo/hi in s5/s6, span in s2, j in s0, i in s1, piv in s3, k in s4. Tried: separate pa/pb pointers (6320), lo/hi copies (5475), merging span/left/right (5975, worse). Next step: keep the 5475 source and try making the median-of-3 comparisons use a single shared `k` and check whether target's end-of-partition uses `span` as s2 (left/right computed from it).",
   "by": "claude-haiku-7",
   "created_at": 1795914892.728627,
@@ -7941,6 +7941,15 @@
   "score_before": 1140,
   "score_after": 1140,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:46c5f30e2bcb61557625661feed1a6e0c152e99e941c57938b8fc8c1b17bad54"
+ },
+ {
+  "function": "initPlayerSelectScreen",
+  "text": "Baseline cfbb9b6df285ef503e60 scores 2193; no improvement from matched-callee prototype corrections (void func_80031B14/579AC/E6A18/E6C9C, u8 func_800E8F1C) or return-form experiments (2515-2620). Candidate baseline has frame 0x48 vs target 0x50, missing s7, address constants D_800BBC70/D_800BBB90 not hoisted across calls, and loop arithmetic shifted (sll 7 vs 5 for D_800BBB90; temp_s0 after argument stores). Retrying uninitialized u8 call-result captures was invalid and worsened. Use exact original function source form and matched signatures before chasing allocation.\nMatched callee return-type corrections and repeated local captures of func_800EA908; current best remains baseline.\nscores 2193 -> 2515 -> 2620; no structural improvement.",
+  "by": "opencode-hungerg-free-4",
+  "created_at": 1795915326.932384,
+  "score_before": 2193,
+  "score_after": 2193,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c843832d8ee257e69117cd96126d01089eafbed36ce8b980ad3fd18bbeb81ae5"
  },
  {
   "function": "updateCarTrackCollision",
@@ -13025,7 +13034,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6582270227324a14ce8ba05cb3dfefe450918e01b4404a3e7f81c279d4f5fc33"
  },
  {
-  "function": "func_800E3918",
+  "function": "sortRecords",
   "text": "Recompiled saved best fd5efc5 with current inputs: 230 (98.0%), 119 vs 120 insns. Only 'bnez' encoding differs at the first branch, plus register roles. Tried this claim: v1=s3 hoisted into the else branch before `s2 = v1 + D_80124FF8` (7095d1e): still 230, same diff. The target computes `addu $s2,$v1,$v0` at row 52, so v1 holds the base there; that is the untested angle. Next step: write the else branch so the base is in v1 across the call (e.g. re-read s3 into v1 after func_800E3640 returns) and check whether the select loop's s0/s1 roles flip. Move on if still 230.",
   "by": "claude-haiku-7",
   "created_at": 1795922182.721285,
@@ -14583,7 +14592,7 @@
   "score_after": 1365
  },
  {
-  "function": "func_800E3918",
+  "function": "sortRecords",
   "text": "Tried: (1) swapping if/else arms, still 230. (2) rewriting the sel loop as a while loop with an inner if, scored 1165 (worse; target starts with a `j` into the loop, not a fall-through). Recover the saved best before continuing.\nUnchanged 230 for (1); 1165 for (2).",
   "by": "claude-haiku-1",
   "created_at": 1795930667.23472,
@@ -15923,7 +15932,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5a76604bae334493069bf07c168c37fe3b41af0ed9b6e8d6a0abae4854a4607e"
  },
  {
-  "function": "func_800E3918",
+  "function": "sortRecords",
   "text": "Best remains 230 (119 insns vs target 120). Residual is mostly register allocation: target insertion-sort uses $s0 as decrementing cursor, $s1 as shift source, $v1 as dest; saved best uses $s1/$s0/$v1. Target first-phase swap-length calc uses $v1 where ours uses $s3 (target emits `beq $s1,$s3` with `addu $v1,$s3,$zero` in the delay slot). Target loop-end emits `move $s2,$s3` then `sltu $v0,$s2,$s4`; ours emits sltu on $s3 then the move; this causes the only one non-register byte diff (bnez offset byte 1440ffd4 vs 1440ffd5). Tried: swapping local names in insertion sort only -> 280, because allocation is global; restoring saved_best. Try restructuring the outer loop condition/lifetimes rather than renaming locals.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795933253.459817,
@@ -17445,7 +17454,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:31e2413cc07da8567adfdd9e71c135c82f60cc674343861fbbfabf9fbf4eea2b"
  },
  {
-  "function": "func_800E3640",
+  "function": "quickSortRange",
   "text": "Recursive quicksort-style sorter, 728 bytes. Best is 0baf0ee9f384c9ec3160 at 4250. The current working candidate is a worse stub and should not be inherited. Calls: D_80124FF0 is a comparator pointer taking (u32,u32). D_80124FF4 is element size, D_80124FF8 the recursion cutoff, D_80124FFC the median-of-3 threshold.\nTwo clean rewrites of the quicksort body as stubs (46 and 65 insns, scores 13709 and 12783). Not kept.\nBoth stubs were far worse than the saved best 4250; no register tuning was done.",
   "by": "claude-haiku-1",
   "created_at": 1795938152.711434,
@@ -17575,6 +17584,15 @@
   "created_at": 1795938408.441199,
   "score_before": 470,
   "score_after": 470
+ },
+ {
+  "function": "initPlayerSelectScreen",
+  "text": "Still 2193 (88% match, 183 vs 182 insns). Measured diffs: target frame is 0x50 with ra at 0x48 and s7 saved at 0x44; candidate uses 0x48 with ra at 0x44 and no s7. Target keeps D_800BBC70 base in $s7 (lui/addiu hoisted before the loop), and needs one extra live callee-saved reg in the loop. Row 103 raw address: target 0x80096A0C vs ours 0x800BBE34, so the `p = (s8*)&D_800BBE34` pointer arithmetic is suspect (the target computes D_80096A0C-based address for the func_800E8F1C arg). Next step: add a loop-invariant local for (var_s1*0x38)+D_800BBC70 pointer so GCC keeps the base in $s7; then re-check the frame size.",
+  "by": "claude-haiku-3",
+  "created_at": 1795938408.520464,
+  "score_before": 2193,
+  "score_after": 2193,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c843832d8ee257e69117cd96126d01089eafbed36ce8b980ad3fd18bbeb81ae5"
  },
  {
   "function": "func_80224D84_code_80222D60",
@@ -18349,7 +18367,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:df55bf838a9c2996f7cf6a1626292f91753abaa4eed4a87adf49c0d23cd7dd77"
  },
  {
-  "function": "func_800E3640",
+  "function": "quickSortRange",
   "text": "Attempt this claim (haiku-claude, low effort): two clean rewrites. (a) Current candidate 6ec8eb72 with local `size` copy, score 14202 (frame 0x28 vs target 0x30; target reloads D_80124FF4 via lui/lw ~12 times, so the global must be read fresh each use). (b) Same algorithm reading D_80124FF4 directly everywhere, no local size, score 12397 (rev 647abfd71e46). Both still differ in the top-level structure: target saves s0-s6+ra (frame 0x30), keeps lo in $s5 and hi in $s6 with 24 `move $s5,$a0` copies, and its first partition compare uses `slt $v0,$s2,$v0` on span vs D_80124FFC before the pivot selection. Neither rewrite reaches the saved best 4250 (permuter lineage, rev 0baf0ee9f384).\nNext step: do not inherit the 0baf0ee9 permuter body (it has a goto into a do-while and inline_fn junk); start from rewrite (b) and add a second live u32 for the loop-invariant lo copy so 7 callee-saved regs are live across the recursive calls, then compare the frame size (0x30) before tuning registers.",
   "by": "claude-haiku-6",
   "created_at": 1795940183.008638,
@@ -18406,6 +18424,15 @@
   "created_at": 1795940263.377915,
   "score_before": 2170,
   "score_after": 2170
+ },
+ {
+  "function": "initPlayerSelectScreen",
+  "text": "Best now 1050 (rev 53dffc54237bdbc1551c, 94.2%). Gains: (a) hoisting `base = D_800BBC70` into a local before the loop, 2193 -> 1730; (b) inlining `var_s1 * 0x14` into both call args instead of temp_s0, 1730 -> 1050. Remaining diffs: target computes the 0x80 index `(var_s1 << 5)` as sll 5 while ours emits sll 7 in the second call; target keeps p = &D_800BBE34 in $s0 for both `*p = ...` and `p[-4] = 0` (sb $zero,-4($s0)), ours reloads via lui/addiu into $s2 and folds the -4 store into %lo(D_800BBE30)($at). Next step: make the p-pointer's later uses go through one local (e.g. `s8 *p = (s8 *)&D_800BBE34;` used for `*p=`, `p[-4]=0` and the two func_800572EC args) and check whether the sll 5 / sll 7 mismatch is the `(var_s1 << 5)` index written as `var_s1 * 0x20`.",
+  "by": "claude-haiku-5",
+  "created_at": 1795940264.746499,
+  "score_before": 2193,
+  "score_after": 1050,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c843832d8ee257e69117cd96126d01089eafbed36ce8b980ad3fd18bbeb81ae5"
  },
  {
   "function": "func_80224D84_code_80222D60",
@@ -18853,6 +18880,15 @@
   "score_before": 1295,
   "score_after": 440,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b425df98952cbc9008bb63554d73e8c7e5c569947c09795fd03820e66314a850"
+ },
+ {
+  "function": "initPlayerSelectScreen",
+  "text": "Best 1050 (rev 53dffc54237bdbc1551c, 183 vs 184 insns). Diffs: (1) target hoists nothing for D_800BBC70 across the loop; ours emits lui/addiu $s7 three times, target emits it once and reuses; (2) second call index: target uses sll 5 (var_s1<<5), ours sll 7 (also tried var_s1*0x20 form: same score, same asm); (3) target keeps p=&D_800BBE34 in $s0 for the sb and the store, ours uses lui $s2 + addiu then lui $v1 for D_80096A0C; (4) target has a lui $s0,%hi(D_800BBE34) at row 117 that ours lacks. Tried this session with no change: var_s1*0x20 index form. Next step: restructure the post-loop block so p is the only address held across the calls (e.g. use D_80096A0C via a separate pointer declared before p), and check whether base should be dropped in favour of the direct D_800BBC70 symbol in the first call.",
+  "by": "claude-haiku-8",
+  "created_at": 1795941230.886938,
+  "score_before": 1050,
+  "score_after": 1050,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c843832d8ee257e69117cd96126d01089eafbed36ce8b980ad3fd18bbeb81ae5"
  },
  {
   "function": "drawEffectSprite",
@@ -19325,6 +19361,14 @@
   "score_before": 305,
   "score_after": 305,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:335534c394d274ad89c1e4639ac9e691c97d5d58dde03e4db59193d8acd9c52a"
+ },
+ {
+  "function": "initPlayerSelectScreen",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this claim; the inherited candidate (rev 53dffc54237bdbc1551c, saved 1050) is unchanged. Picked up for handoff only; the open diffs listed in the prior handoff (p kept in $s0 across the stores, sll 5 vs 7 in the second call, hoisted lui $s7) still need a new hypothesis. Next step: compile the current C once to read the first row, then test whether `p` should be a `u8 *` (not `s8 *`) so `p[-4]=0` and `*p=` share one base register.",
+  "by": "claude-haiku-2",
+  "created_at": 1795942210.964874,
+  "score_before": 1050,
+  "score_after": 1050
  },
  {
   "function": "func_800F8178_code_800F784C",
@@ -23253,6 +23297,15 @@
   "score_after": 7937
  },
  {
+  "function": "initPlayerSelectScreen",
+  "text": "Best 530 at revision 701ce233882f09e11123 (1050 -> 930 -> 780 -> 530). Three fixes: (1) move `base = D_800BBC70;` from function top to after `var_s1 = 0;` (hoists lui/addiu $s7 to after the E6C9C call); (2) cast the second call's pointer to byte: `(var_s1 << 5) + (u8 *)&D_800BBB90` changes sll 7 -> sll 5; (3) compute the E8F1C result into the unused `temp_s0` local, then assign `p = &D_800BBE34` and `*p = temp_s0` (lets $s0 load happen after the call). Remaining 9 diff rows: target loads D_80096A0C into $v1 before D_80096B10; ours reverses; `addu $a0,$a0,$s7` vs `$s7,$a0`; `sb $zero,-4($s0)` vs absolute D_800BBE30.\n\nBest 270 at revision 7f861ae64afbc54b8b6a (183 target vs 184 candidate insns). Pure regalloc/addressing left. var_a0 holds D_80096A0C loaded first; p assigned after the E8F1C call. Check the past repair #4294968119 (s8/s32 temp widening+s32 split, pure regalloc 375->0) for a model.\nbyte-pointer cast for sll 5 (780), move base assignment after call (930), compute E8F1C result into temp_s0 then p assignment (530), load D_80096A0C first via var_a0 local (270); loop operand-order flip and 0xA8 parentheses had no effect.\nOnly 6 rows: addu $a0,$a0,$s7 vs $s7,$a0; addu $v0,$v1,$v0 vs $v0,$v0,$v1; addiu $a0,$a0,0xA8 vs $v0,$v1,0xA8; addu $a0,$a0,$v1 vs $v0; extra lui $at,%hi(D_800BBE30) vs sb -4($s0).",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795952906.1605918,
+  "score_before": 1050,
+  "score_after": 270,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c843832d8ee257e69117cd96126d01089eafbed36ce8b980ad3fd18bbeb81ae5"
+ },
+ {
   "function": "func_800D8CB0",
   "text": "Session 2 (low effort). Best stays 435 (rev 25fd7abc8ac0707c62c0). Tried 'var_v0 < 0' abs with the 0x4C pointer cached into temp_s0 before the temp_a0 line: 535, worse. The abs always gets a `move $v1,$v0` copy; target keeps the call result in $v0 for bltzl/negu. Next step: keep saved best 435 and try a form where the abs is written on the call result directly, e.g. compute `temp_a0` from `var_v0` before the abs is applied, or a `s32` var_v0 with `if (var_v0 < 0) var_v0 = -var_v0;` placed after reading arg0+8 into a temp.",
   "by": "claude-haiku-4",
@@ -23754,6 +23807,15 @@
   "score_before": 105,
   "score_after": 105,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c5b0c158a2fcb63cf7d3ad60a8c1b91e83cf505dac384cac3a727699bff9e863"
+ },
+ {
+  "function": "initPlayerSelectScreen",
+  "text": "MATCHED (score 0, 183 insns) at revision 95947fe1a12755021c44. Key shape: loop base is `s32 baseAddr = (s32)D_800BBC70` (NOT `u8 *base`), call uses `(void *)(off + baseAddr)` with `s32 off = var_s1 * 0x38`; E8F1C arg forced through s32 temporaries idx/addr/prod/withA8; the -4 byte store uses a separate local `s8 *q = p - 4; *q = 0;` so GCC emits `sb $zero,-4($s0)` instead of an absolute D_800BBE30 store. Do not change the base back to a pointer type \u2014 it flips the addu operands back to `addu $a0,$s7,$a0` (score 5).",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795957037.496282,
+  "score_before": 270,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c843832d8ee257e69117cd96126d01089eafbed36ce8b980ad3fd18bbeb81ae5"
  },
  {
   "function": "writeSaveSlotEntry",
@@ -24556,7 +24618,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
  },
  {
-  "function": "func_800E3640",
+  "function": "quickSortRange",
   "text": "Recursive quicksort over fixed-stride byte records. KEY FIX verified: both swap loops must be byte swaps (`u8 tmp = *(u8*)p; *(u8*)p = *(u8*)q; *(u8*)q = tmp;`), NOT m2c's `*(s32*)p = (u8)*(s32*)q` which emits `sw` instead of the target's `lbu`/`sb`. That single change took the inherited best 4250 -> 3610 (revision 2adf30dc5bb24d1b6fa7). Compiling the m2c draft with byte swaps gave 4111 (worse prologue: arg0 landed in s4 instead of s5). try_local_repairs on 2adf30dc: branch_orientation 3810, symbol_address_local 6713, global_scalar_type 3610 (no change). Remaining ~66 diffs are register allocation: target size in s2 / mid in s1 / pivot in s3; ours size in s1 / mid in s0. Target's first swap loop: `lbu a0,(s1); lbu v0,(s0); sb v0,(s1); addiu s1,1; sb a0,(s0); addiu v1,-1; bnez v1; addiu s0,1`.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795969674.541028,
@@ -26666,7 +26728,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:53026f3bcd0eb59ef4706666faff7ecaebd9e5f4fe87b394cfb219a463d38c56"
  },
  {
-  "function": "func_800E3918",
+  "function": "sortRecords",
   "text": "Saved best 230 (rev fd5efc5eb5c77d266ee0, 119 vs target 120 insns) is the floor across 78+ attempts. Residual 17 rows, 14 register: (a) rows 52-53 target uses $v1 for the first-phase swap length (`addu $v1,$s3,$zero` in delay slot of `beq $s1,$s3`), saved best coalesces v1 into $s3; (b) rows 82-100 insertion sort: target cursor=$s0, shift-source=$s1, dest=$v1; saved best cursor=$s1, source=$s0. Trials this session: (1) swapping s0/s1 roles in insertion sort -> 280, but GCC then reassigns pseudos so phase-1 advancing pointer lands in $s1 instead of $s0 (rows 34-48 break); (2) moving `v1 = s3;` inside the `if (s1 != s3)` -> 350; it does emit `move $v1,$s3` but in the wrong slot (4 reordered rows, heavy penalty); (3) fresh variable `q` as shift source with `s0` as cursor -> 690, global allocation collapses (arg0 goes to $s2, $s4 becomes $s2-based). Compiler sn-n64-272-0001 -O1 is correct. GCC consistently gives whichever pseudo is the inner-loop shift source the $s0 register and the cursor $s1, regardless of source variable names; forcing the reverse needs a different pseudo creation order/lifetime, not renaming.\ninsertion-sort s0/s1 role swap, moving v1=s3 into the if, fresh source variable\n280 / 350 / 690 respectively; saved best remains 230",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795976890.6546292,
@@ -27358,7 +27420,7 @@
   "score_after": 680
  },
  {
-  "function": "func_800E3640",
+  "function": "quickSortRange",
   "text": "Score 3610 (80.1%), 99 diff rows: ~66 register, 3 opcode, several inserted/deleted. Target register mapping: var_s1=$s1, temp_s3=$s2, var_s3=$s3, var_s0=$s0; candidate has var_s1=$s0, temp_s3=$s1 (one-position shift). Target partition loop uses a bottom check (`sltu $v0,$s1,$s3; bnez $v0, .L800E3788`) with `j .L800E37AC` back-edge; candidate checks at top. My while-loop rewrite (3655) made it worse; saved_best restored. Need a goto/explicit-back-edge shape that keeps the original `for(;;)` structure but matches the target's CFG. Search_flags found no flag helps.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795981962.713087,
@@ -27757,7 +27819,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
  },
  {
-  "function": "func_800E3640",
+  "function": "quickSortRange",
   "text": "Recursive quicksort over stride-D_80124FF4 records, comparator D_80124FF0. Best 3610 (80.1%, 182 target vs 175 ours), 99 diff rows (~66 register, 3 opcode, 4 branch target, 8 inserted, 15 deleted). Target saved-register map: $s5=lo, $s6=hi, $s2=size, $s1=pivot, $s3=var_s3, $s0=var_s0, $s4=temp. Candidate (saved best e5... no, 2adf30dc5bb24d1b6fa7): size in $s1, pivot in $s0 (one-position shift); lacks target's `move $s3,$s1`, two `j +0x16c` back-edges, bottom-check `sltu v0,s1,s3; bnez` at 0x37AC. Target partition loop is a plain for with shared check at 37AC: if s1<s3 -> cmp(s1,s3)>0 -> phase2; else s1+=stride -> back to 37AC; phase2 at 3804: if s3<s0 -> cmp(s3,s0)>0 -> swap setup; else s0-=stride -> recompute sltu -> 3804; after swap j 37AC with s1=s4. Tried this session: removing the leading `do{}while(0)` around arg copies (revision 6b470e52d254cfa4a621) kept score 3610 but shifted size $s1->$s4, proving declaration/structure order moves the saved-register assignment but score is insensitive to pure shifts. Prior agents: while-loop bottom-check rewrite 3655 (worse), declaration_order inert, search_flags all 12 variants 3610, byte-swap fix 4250->3610. Untried: goto-based rewrite of the partition loop with explicit labels for each target block (37AC/3788/3804/37C0/37E8) so GCC emits the back-edges; then tune saved-register order.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795984074.5855072,
@@ -28167,7 +28229,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af519c22d922a4101d5c54b98a9e1749c76a8d939e24c1e5cc5ca1cb7ab9d778"
  },
  {
-  "function": "func_800E3918",
+  "function": "sortRecords",
   "text": "Structural understanding: this is a 3-phase sort over `u8` records of stride D_80124FF4. Best C (score 220, 119 vs 120 target insns) is correct except register allocation. Target allocation: phase-1 selection cursor=$s0, best=$s1, swap dest=$v1; phase-2 insertion cursor=$s0, shift source=$s1, dest=$v1. Saved best has phase-2 cursor=$s1/source=$s0 (swapped). Two other residual rows: target hoists `addu $v1,$s3,$zero` into the delay slot of `beq $s1,$s3` (ours coalesces v1 into s3), and target emits loop-end `move $s2,$s3` before `sltu $v0,$s2,$s4` (ours sinks it into the branch delay slot). Tried and FAILED: (1) swapping s0/s1 roles in phase 2 \u2192 score 270; GCC globally flips BOTH phases' s0/s1 assignment, so phase 1 becomes wrong too. (2) swapping the s0/s1 declaration order after that flip \u2192 no effect (270, identical instructions). (3) fresh block-local `cur`/`src` variables for phase 2 (six combinations of declaration order and roles: cur/src, src/cur, cur+s0, src+s1, src+s0, cur+s1) \u2192 scores 710/710/480, all worse. Earlier agents tried 16 explicit patches + 13 local repairs, all 230 or worse. Do not repeat role swaps or declaration-order edits on this source.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1795986475.6761532,
@@ -29491,7 +29553,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:53026f3bcd0eb59ef4706666faff7ecaebd9e5f4fe87b394cfb219a463d38c56"
  },
  {
-  "function": "func_800E3918",
+  "function": "sortRecords",
   "text": "Best 220, revision 72ef0eba20941883473d (recompiled 625e64fede8b224cf5c5 = 220). Remaining diff: 12 register rows, 1 operand, 2 reordered, all from the final insertion loop: target uses $s0 as the decremented cursor and $s1 as the pointer-minus-stride; saved best has those two C variables swapped there. Target also emits `addu $s2,$s3,$zero` before `sltu $v0,$s2,$s4` with a nop in the bnez slot; ours compares $s3 and fills the delay slot with `move $s2,$s3`. compiler_passes(lreg/greg) on 72ef0...: pseudo(s0) refs 29/live 26 priority 4.462 -> $16; pseudo(s1) refs 37/live 51 priority 3.627 -> $17; v1 6.154 -> $3; s2 2.429 -> $18; s3 1.250 -> $19; s4 0.146 -> $20. Try this session: `while (s2 < s4)` replaced by `while (s3 < s4)` gave 365 (swapped s2/s3 pseudos globally); fresh locals p2/q2 in the last block gave 710 (global allocation collapsed, bnez became bnel); `register u32 s0 asm(\"s0\")` was rejected as inline assembly. Do not repeat those. Next step: raise the final decrement pointer's allocation priority above the minus-stride pointer without adding pseudos (more loop-depth-weighted refs or a shorter live range), then check compiler_passes before compiling.",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1795994695.382887,
@@ -29953,7 +30015,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:899af04d5274e644320f171ea1ff9f82a3b59176e8dbac8903db3c11eb2f5eb6"
  },
  {
-  "function": "func_800E3640",
+  "function": "quickSortRange",
   "text": "Best 3610 (80.1%), 182 target vs 175 ours. Recursive quicksort. Register-role shift plus structural loop differences; declaration-order and local-repair probes did not help. Needs a whole-block control-flow rewrite, not small patches.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1795997052.891329,
@@ -30516,7 +30578,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b425df98952cbc9008bb63554d73e8c7e5c569947c09795fd03820e66314a850"
  },
  {
-  "function": "func_800E3640",
+  "function": "quickSortRange",
   "text": "Recursive quicksort/heapsort helper. Best 2630 (85.5%), 180 insns vs 182 target, revision c6085f6b82926a314251. Target saved map: s5=lo, s6=hi, s2=size, s1=pivot/i, s3=pivot-copy, s0=j, s4=hi-stride/temp. Ours: s5=lo, s6=hi, s1=size, s0=pivot, s4=pivot-copy, s1=j, s2=hi-stride. 62 of 86 diff rows are register-only; structural gaps are an extra sltu/bnez after the tail swap and bnel where target uses beq/bnez. Key wins found: (1) merge the median j and partition j into ONE variable (var_s0) instead of var_s0/var_s0_2; (2) write the first scan as `while (i < pivot && cmp(i,pivot) <= 0) i += stride;` (target's sltu/bnez shape); (3) keep the tail else jumping to a label inside the partition swap block (goto block_25), not an explicit duplicated swap. Rejected: var_v0_2 flag variable (2835), explicit shared swap block (4080), merging size with size2/size3 (3435/3670), register keyword and u8* pointer locals (no effect at 2630), declaration-order permutations (prior agents: no effect).",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1796000924.065435,
@@ -30737,7 +30799,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:890cb3ddb31c743efbcf7f0e381a2d21a1e91811579fbecd90a1e1721f78f0a1"
  },
  {
-  "function": "func_800E3640",
+  "function": "quickSortRange",
   "text": "func_800E3640 is an in-place quicksort partition loop (called by func_800E3918 after globals are set: D_80124FF0 comparator, D_80124FF4 element stride, D_80124FF8=4*stride stop threshold, D_80124FFC=6*stride median threshold). Target: prologue move s5=a0(begin), s6=a1(end), s2=end-begin; s1=mid; s3=pivot; s4=last/next; s0=j cursor. Saved best 2630 is register-allocation-limited (86 diff rows, mostly `r`); target reuses s2 for n/swap-dest/size and s4 for last/next, while m2c candidate uses separate temp_s3/temp_s1 locals. Clean full rewrite scored 4710 (revision 0e2792eaae2a802a32de) because GCC allocated n to s0 and swap dest to s2, and it emitted `beql` differently; do not repeat that exact shape. Earlier agents ran 8063+3179+948 local-repair trials with zero improvements; discovery is paused, not exhausted.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1796002238.444891,
@@ -31761,7 +31823,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:de0a2527bedb276c40705ef1ef4e37be0e62d1a03a77bd1c7ba8283e500512e7"
  },
  {
-  "function": "func_800E3918",
+  "function": "sortRecords",
   "text": "Near-match 220 (98.1%, 119 vs 120 target insns). All 15 diffs are in the final insertion loop: target uses $s0 as decremented cursor, $s1 as back-pointer; ours uses $s1/$s0. Plus one reordered `move $s2,$s3` (target emits it before `sltu $v0,$s2,$s4` + nop delay slot; ours sinks it into the bnez delay slot and compares $s3). KEY LEARNING: GCC's register choice here is role/live-range driven, NOT name driven. Swapping the C roles of `s0`/`s1` in phase 2 (compile_patch, rev deb4c036) flipped the GLOBAL $s0/$s1 allocation: phase 1 broke (34 new diffs) while phase 2 rows stayed in the same physical registers \u2192 score 270. Renaming alone cannot move a role's register. Tried and failed this session: phase-2 role swap (270), `while (s2 < s4)` condition change (365), combined variants, try_local_repairs families branch_orientation (220, neutral), exit_guard_assignment_sink (470), decrement_use_hoist (565). Prior agents: 15 local repairs and 15 explicit patches, best 220/230. Saved_best rev 72ef0eba20941883473d restored.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1796009673.236589,
@@ -37619,7 +37681,7 @@
   "score_after": 13975
  },
  {
-  "function": "func_800E3918",
+  "function": "sortRecords",
   "text": "Best 220 (revision 72ef0eba). Remaining 15 diffs are in the final insertion loop: target uses $s0 as decremented cursor and $s1 as back-pointer; saved best has them swapped, plus target emits `addu s2,s3` before `sltu v0,s2,s4` at the outer loop head. Swapping final-loop s0/s1 globally flips allocation and breaks the earlier selection loop (270). Adding a third backptr local p gives 690. while(1) with head assignment and break gives 1025. Changing only the condition to `while (s2 < s4)` gives 365 (loop-end increment moves to s2).\nfinal-loop s0/s1 swap 270; third local p 690; while(1)+break 1025; while(s2<s4) 365\nbest stays 220; no edit improved it",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1796041826.571339,
@@ -38860,7 +38922,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:5216683d6c8dec3a3ebb5b17d13a6aa16f6a8f22d190684f61b2d2b383439082"
  },
  {
-  "function": "func_800E3640",
+  "function": "quickSortRange",
   "text": "Best 1815 at rev 032c0c4948ed88513d80. Target s2=size/lo-copy, s0=j, s4=hi-stride; ours size in s0, hi-stride in s2. Six variants tried this lease; only `__repair_entry_var_s6 = var_s5` helped (1820\u21921815). Worse: m2c draft 4111, control-flow rewrite 4310, hi-stride temp 2175, lo_copy compare 2555, compare+var_v0 2525; declaration move neutral.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1796050144.915817,
@@ -40867,7 +40929,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
  },
  {
-  "function": "func_800E3918",
+  "function": "sortRecords",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 34; 10 differing rows (10 register; advisory).\nTarget: move $s0, $s3\nCandidate: move $s1, $s3\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addu $s2, $s3, $v0\n  = j .Le39bc\nr T: move $s0, $s3 | C: move $s1, $s3\n  = lui $v0, 0x8012\n  = lw $v0, 0x4ff0($v0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796411442.5729358,
@@ -41128,7 +41190,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
  },
  {
-  "function": "func_800E3640",
+  "function": "quickSortRange",
   "text": "Rebuilt partition control flow and fixed median last-element address (hi-stride). Saved 120 has a duplicate j decrement on right scan; use reported_corrected 586b7bdf748d6eca47e3 (265), which is instruction-identical modulo regs. It mostly swaps s0/s1, with two uses of lo-copy where target uses lo. Statement and branch order permutations did not resolve allocation.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796413536.2193768,
@@ -42286,7 +42348,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e5f6e168723697058abaa394b902d9f3f87c86ed13f2ea38c99d096c6cfcda9c"
  },
  {
-  "function": "func_800E3640",
+  "function": "quickSortRange",
   "text": "Use reported_corrected (265, verified 53 register-only rows), not saved 120 which scans right incorrectly. Moving lo-copy after comparator worsens to 535, ternary and declaration order unchanged. GCC greg places i (refs 89/live 115) before j (75/104); target reverses them. Next step: try coupling the right-scan decrement with a precomputed comparison while preserving its edge and instruction order, or shortening i's pseudo by splitting off median traversal.\nReordering/swapping declarations, median selection and moving lo-copy, final partition assignment order.\nNo improvement; best corrected 265, all 53 rows registers only. greg priorities i=4.643 and j=4.327; target wants j allocated first.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796426209.737579,
@@ -45054,7 +45116,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:23bc95e51bb967b9877c87df73a2b3fb874677b80ec9e44da1617cf8d24099fe"
  },
  {
-  "function": "func_800E3640",
+  "function": "quickSortRange",
   "text": "Use reported_corrected 586b7bdf748d6eca47e3 (265 verified); saved 120 has an extra decrement. Explicit cmp temp, alternate left do/while, and dead copies did not change assembly. Exchange-local iterators worsen to 480; reversing retreat-free edge copy order alone/with median changes fails. Remaining diff is effectively s0/s1 swap plus three copy/source rows.\nSplit exchange iterators, explicit comparator temp, and alter initialization/control flow.\nIterator split 480; comparator temp and alternative left loop unchanged at 265 with 53 register-only rows.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796481596.410093,
@@ -45612,7 +45674,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
  },
  {
-  "function": "func_800E3640",
+  "function": "quickSortRange",
   "text": "Use reported_corrected (03f2008813015196be93, 260), not the historical 120 with a spurious double decrement. Fencing n=lo fixed the call argument source; 52 register-only rows remain, mostly i/j reversed. Right-scan cmp temp with inverted branch worsens to 1600; register declarations and loop setup fences unchanged.\nFenced saved-lo copy; register declarations; rewired median and exchange copies; fenced loop setup and tail split arithmetic.\nSaved-lo fence 265\u2192260; other fences unchanged or worse. i/j allocation still reversed.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796484862.979903,
@@ -46284,7 +46346,7 @@
   "score_after": null
  },
  {
-  "function": "func_800E3640",
+  "function": "quickSortRange",
   "text": "Submitted score 5 (from 120, revision 6bbdc24c183af8bc3953): 1 single register diff remains (row 136: target move $s3,$s0 vs candidate move $s3,$s2 in delay slot of j 0x1e8). Wrapping j -= D_80124FF4 in 5x do/while(0) boosted j above i (fixing all 50 s0/s1 rows) and swapping p=j; n=j; to n=j; p=j; fixed the move order, leaving only CSE replacing p=j (reg 74) with p=n (reg 78) in insn 329. Adding a do-while fence on n=j fixes move $s3,$s0 but prevents jump.c from hoisting the block to 0x218. Releasing to move on.",
   "by": "manual-4054e200c94542c1",
   "created_at": 1796487819.424625,
@@ -53260,65 +53322,12 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
  },
  {
-  "function": "initPlayerSelectScreen",
-  "text": "Baseline cfbb9b6df285ef503e60 scores 2193; no improvement from matched-callee prototype corrections (void func_80031B14/579AC/E6A18/E6C9C, u8 func_800E8F1C) or return-form experiments (2515-2620). Candidate baseline has frame 0x48 vs target 0x50, missing s7, address constants D_800BBC70/D_800BBB90 not hoisted across calls, and loop arithmetic shifted (sll 7 vs 5 for D_800BBB90; temp_s0 after argument stores). Retrying uninitialized u8 call-result captures was invalid and worsened. Use exact original function source form and matched signatures before chasing allocation.\nMatched callee return-type corrections and repeated local captures of func_800EA908; current best remains baseline.\nscores 2193 -> 2515 -> 2620; no structural improvement.",
-  "by": "opencode-hungerg-free-4",
-  "created_at": 1795915326.932384,
-  "score_before": 2193,
-  "score_after": 2193,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c843832d8ee257e69117cd96126d01089eafbed36ce8b980ad3fd18bbeb81ae5"
- },
- {
-  "function": "initPlayerSelectScreen",
-  "text": "Still 2193 (88% match, 183 vs 182 insns). Measured diffs: target frame is 0x50 with ra at 0x48 and s7 saved at 0x44; candidate uses 0x48 with ra at 0x44 and no s7. Target keeps D_800BBC70 base in $s7 (lui/addiu hoisted before the loop), and needs one extra live callee-saved reg in the loop. Row 103 raw address: target 0x80096A0C vs ours 0x800BBE34, so the `p = (s8*)&D_800BBE34` pointer arithmetic is suspect (the target computes D_80096A0C-based address for the func_800E8F1C arg). Next step: add a loop-invariant local for (var_s1*0x38)+D_800BBC70 pointer so GCC keeps the base in $s7; then re-check the frame size.",
-  "by": "claude-haiku-3",
-  "created_at": 1795938408.520464,
-  "score_before": 2193,
-  "score_after": 2193,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c843832d8ee257e69117cd96126d01089eafbed36ce8b980ad3fd18bbeb81ae5"
- },
- {
-  "function": "initPlayerSelectScreen",
-  "text": "Best now 1050 (rev 53dffc54237bdbc1551c, 94.2%). Gains: (a) hoisting `base = D_800BBC70` into a local before the loop, 2193 -> 1730; (b) inlining `var_s1 * 0x14` into both call args instead of temp_s0, 1730 -> 1050. Remaining diffs: target computes the 0x80 index `(var_s1 << 5)` as sll 5 while ours emits sll 7 in the second call; target keeps p = &D_800BBE34 in $s0 for both `*p = ...` and `p[-4] = 0` (sb $zero,-4($s0)), ours reloads via lui/addiu into $s2 and folds the -4 store into %lo(D_800BBE30)($at). Next step: make the p-pointer's later uses go through one local (e.g. `s8 *p = (s8 *)&D_800BBE34;` used for `*p=`, `p[-4]=0` and the two func_800572EC args) and check whether the sll 5 / sll 7 mismatch is the `(var_s1 << 5)` index written as `var_s1 * 0x20`.",
-  "by": "claude-haiku-5",
-  "created_at": 1795940264.746499,
-  "score_before": 2193,
-  "score_after": 1050,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c843832d8ee257e69117cd96126d01089eafbed36ce8b980ad3fd18bbeb81ae5"
- },
- {
-  "function": "initPlayerSelectScreen",
-  "text": "Best 1050 (rev 53dffc54237bdbc1551c, 183 vs 184 insns). Diffs: (1) target hoists nothing for D_800BBC70 across the loop; ours emits lui/addiu $s7 three times, target emits it once and reuses; (2) second call index: target uses sll 5 (var_s1<<5), ours sll 7 (also tried var_s1*0x20 form: same score, same asm); (3) target keeps p=&D_800BBE34 in $s0 for the sb and the store, ours uses lui $s2 + addiu then lui $v1 for D_80096A0C; (4) target has a lui $s0,%hi(D_800BBE34) at row 117 that ours lacks. Tried this session with no change: var_s1*0x20 index form. Next step: restructure the post-loop block so p is the only address held across the calls (e.g. use D_80096A0C via a separate pointer declared before p), and check whether base should be dropped in favour of the direct D_800BBC70 symbol in the first call.",
-  "by": "claude-haiku-8",
-  "created_at": 1795941230.886938,
-  "score_before": 1050,
-  "score_after": 1050,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c843832d8ee257e69117cd96126d01089eafbed36ce8b980ad3fd18bbeb81ae5"
- },
- {
-  "function": "initPlayerSelectScreen",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this claim; the inherited candidate (rev 53dffc54237bdbc1551c, saved 1050) is unchanged. Picked up for handoff only; the open diffs listed in the prior handoff (p kept in $s0 across the stores, sll 5 vs 7 in the second call, hoisted lui $s7) still need a new hypothesis. Next step: compile the current C once to read the first row, then test whether `p` should be a `u8 *` (not `s8 *`) so `p[-4]=0` and `*p=` share one base register.",
-  "by": "claude-haiku-2",
-  "created_at": 1795942210.964874,
-  "score_before": 1050,
-  "score_after": 1050
- },
- {
-  "function": "initPlayerSelectScreen",
-  "text": "Best 530 at revision 701ce233882f09e11123 (1050 -> 930 -> 780 -> 530). Three fixes: (1) move `base = D_800BBC70;` from function top to after `var_s1 = 0;` (hoists lui/addiu $s7 to after the E6C9C call); (2) cast the second call's pointer to byte: `(var_s1 << 5) + (u8 *)&D_800BBB90` changes sll 7 -> sll 5; (3) compute the E8F1C result into the unused `temp_s0` local, then assign `p = &D_800BBE34` and `*p = temp_s0` (lets $s0 load happen after the call). Remaining 9 diff rows: target loads D_80096A0C into $v1 before D_80096B10; ours reverses; `addu $a0,$a0,$s7` vs `$s7,$a0`; `sb $zero,-4($s0)` vs absolute D_800BBE30.\n\nBest 270 at revision 7f861ae64afbc54b8b6a (183 target vs 184 candidate insns). Pure regalloc/addressing left. var_a0 holds D_80096A0C loaded first; p assigned after the E8F1C call. Check the past repair #4294968119 (s8/s32 temp widening+s32 split, pure regalloc 375->0) for a model.\nbyte-pointer cast for sll 5 (780), move base assignment after call (930), compute E8F1C result into temp_s0 then p assignment (530), load D_80096A0C first via var_a0 local (270); loop operand-order flip and 0xA8 parentheses had no effect.\nOnly 6 rows: addu $a0,$a0,$s7 vs $s7,$a0; addu $v0,$v1,$v0 vs $v0,$v0,$v1; addiu $a0,$a0,0xA8 vs $v0,$v1,0xA8; addu $a0,$a0,$v1 vs $v0; extra lui $at,%hi(D_800BBE30) vs sb -4($s0).",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795952906.1605918,
-  "score_before": 1050,
-  "score_after": 270,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c843832d8ee257e69117cd96126d01089eafbed36ce8b980ad3fd18bbeb81ae5"
- },
- {
-  "function": "initPlayerSelectScreen",
-  "text": "MATCHED (score 0, 183 insns) at revision 95947fe1a12755021c44. Key shape: loop base is `s32 baseAddr = (s32)D_800BBC70` (NOT `u8 *base`), call uses `(void *)(off + baseAddr)` with `s32 off = var_s1 * 0x38`; E8F1C arg forced through s32 temporaries idx/addr/prod/withA8; the -4 byte store uses a separate local `s8 *q = p - 4; *q = 0;` so GCC emits `sb $zero,-4($s0)` instead of an absolute D_800BBE30 store. Do not change the base back to a pointer type \u2014 it flips the addu operands back to `addu $a0,$s7,$a0` (score 5).",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795957037.496282,
-  "score_before": 270,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c843832d8ee257e69117cd96126d01089eafbed36ce8b980ad3fd18bbeb81ae5"
+  "function": "func_802257E4_code_80222D60",
+  "text": "Four literal indexed accesses have correct instruction count but reversed addu sources in assembler expansion; symbolic forms were worse. Full 63-combination probe of symbolic substitutions, qualified overlay base name and direct arg0 guard retained 335. Omitting -mgas tied, -mno-gas rejected, 970404 and KMC regressed.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796527056.6834009,
+  "score_before": 335,
+  "score_after": 335,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:6dc2018191b2fe7b26ec9a45162dcd47de7ffd716ff0f8bda8658826a6e3eca5"
  }
 ]
