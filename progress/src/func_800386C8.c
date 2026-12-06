@@ -1,4 +1,4 @@
-void func_800388C4(void *, s32, s32);
+void updateAudioObjectSlots(void *, s32, s32);
 void func_80038B10(void *);
 void loadTransformMatrix(void *);
 void setTransformOrigin(void *);
@@ -23,6 +23,6 @@ void func_800386C8(s32 arg0, void *arg1) {
     if ((v < 0x40) || ((D_80132834 / 4) < v) || ((s16)s.s30[0] < -a) || ((a + 0x140) < (s16)s.s30[0]) || ((s16)s.s30[1] < -b) || ((b + 0xF0) < (s16)s.s30[1]) || (F(t,u8*,0x98) == 0)) {
         func_80038B10(t); F(t,s8*,0x9B)=0; s.s40=0x3E8; return;
     }
-    func_800388C4(t, v, (s32)s.s38);
+    updateAudioObjectSlots(t, v, (s32)s.s38);
     F(t,s8*,0x9B)=1; s.s40=s.s30[0]-5; s.s42=s.s30[1]-0x2D;
 }

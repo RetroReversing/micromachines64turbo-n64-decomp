@@ -1,0 +1,98 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+s32 func_80044A68();
+s32 releaseSlot();
+s16 func_80044D48();
+s32 func_80046020();
+s32 func_8004B0A0();
+s32 func_8006EA90();
+s32 func_8006F098();
+extern u8 altSoundMode;
+extern s32 raceObjectCount;
+extern char secondarySlotIds[];
+extern s32 D_80094190;
+extern char D_800941A8[];
+extern s32 D_800B28AC;
+extern char D_80202898[];
+extern char D_802028D3[];
+extern char D_802028DC[];
+
+/* Keeps an audio object's primary and secondary sound slots in sync with the race state and refreshes its slot entry. */ void updateAudioObjectSlots(void *audioObj, s32 distanceThreshold, s32 param) {
+    s32 activeSlotScaled;
+    s16 currentSlot;
+    s16 oldSlot;
+    s16 primarySlot;
+    s32 activeSlot;
+    s32 slotOffset;
+    s32 var_s0;
+    u8 primaryState;
+    void *slotEntry;
+    s32 slotScaled;
+
+    if (raceObjectCount >= 2) {
+        if ((D_800B28AC == 1) || ((altSoundMode != 0) && (M2C_FIELD(audioObj, s16 *, 0x216) == 0))) {
+            if (M2C_FIELD(audioObj, s16 *, 0x92) == -1) {
+                M2C_FIELD(audioObj, s16 *, 0x92) = func_80044D48(*(u16 *)(secondarySlotIds + (M2C_FIELD(audioObj, s16 *, 0x11E) * 2)), D_800941A8, D_800941A8, M2C_FIELD(audioObj, u16 *, 0x136), 0, 1);
+            }
+        } else {
+            currentSlot = M2C_FIELD(audioObj, s16 *, 0x92);
+            if (currentSlot != -1) {
+                releaseSlot(currentSlot);
+                M2C_FIELD(audioObj, s16 *, 0x92) = -1;
+            }
+        }
+    }
+    if (M2C_FIELD(audioObj, u8 *, 0x24C) == 0) {
+        primarySlot = M2C_FIELD(audioObj, s16 *, 0x92);
+        if (primarySlot >= 0) {
+            primaryState = *(D_802028D3 + (primarySlot * 0x54));
+        } else {
+            primaryState = 0;
+        }
+        if (((((s32) (D_80094190 * 0x82) / 4096) < distanceThreshold) && (D_800B28AC >= 2)) || (primaryState == 0)) {
+          
+            func_80044A68(M2C_FIELD(audioObj, s16 *, 0x94), 1);
+            func_80044A68(M2C_FIELD(audioObj, s16 *, 0x92), 0);
+            activeSlot = M2C_FIELD(audioObj, s16 *, 0x94);
+            activeSlotScaled = activeSlot * 4;
+          slotScaled = (activeSlotScaled + activeSlot) * 4;
+        } else {
+          
+            func_80044A68(M2C_FIELD(audioObj, s16 *, 0x94), 0);
+            func_80044A68(M2C_FIELD(audioObj, s16 *, 0x92), 1);
+            activeSlot = M2C_FIELD(audioObj, s16 *, 0x92);
+            activeSlotScaled = activeSlot * 4;
+          slotScaled = (activeSlotScaled + activeSlot) * 4;
+        }
+        
+        slotOffset = (slotScaled + activeSlot) * 4;
+        *(s32 *)(D_802028DC + slotOffset) = M2C_FIELD(audioObj, s32 *, 0x138);
+        func_80046020(activeSlot, param, audioObj + 0xCA);
+        slotEntry = slotOffset + D_80202898;
+        func_8004B0A0(slotEntry, audioObj + 0x5C, slotEntry);
+    } else {
+        func_80044A68(M2C_FIELD(audioObj, s16 *, 0x94), 0);
+        oldSlot = M2C_FIELD(audioObj, s16 *, 0x92);
+        if (oldSlot >= 0) {
+            func_80044A68(oldSlot, 0);
+        }
+    }
+    if (M2C_FIELD(audioObj, u8 *, 0x254) != 0) {
+        func_8006F098(audioObj);
+    }
+    if (M2C_FIELD(audioObj, u16 *, 0x24A) != 0) {
+        func_8006EA90(audioObj);
+    }
+}
