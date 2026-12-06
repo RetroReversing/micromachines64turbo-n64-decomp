@@ -7821,15 +7821,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
  },
  {
-  "function": "loadPakSaveSlot",
-  "text": "My recheck revision 36bf8728ecc0ed5b7f55 scored 260 (163 vs 165 insns), improving historical 320. Fixed the initial undeclared buffers by local externs and moved size=0x510 before s3=s2[0]. Remaining 14 rows are register/lifetime shape plus two missing address setup instructions around D_800BD099: target uses temporary v1 for *p-=1, then separately establishes s0 for the loop; candidate keeps one s0 pointer. Target also assigns record pointer s6, match flag s5; candidate swaps these (s5/s6). Another agent claimed it immediately after my compile; resume from revision 36bf8728ecc0ed5b7f55 when available.",
-  "by": "opencode-hungerg-free-3",
-  "created_at": 1795915182.928393,
-  "score_before": 320,
-  "score_after": 260,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0025876df2953b23931cb46e7c5c0791120e89d72e8d20c0bdde43a28b0f81bd"
- },
- {
   "function": "drawMenuCursor",
   "text": "Best 825 (95.2%), revision a9a8b989cf2edacb9e23 (or cdaba9459f5c55975716 with an unused a2 copy, same score). Structure is right: mode1 (func_8005AB68 path for c in {0x5E,0x3C,0x3E,0x76}) and mode2 (8-word display list at D_800AD1E4 + func_802249A0/func_800EAD20/func_80057B60). Changing c to s32 gave the slti compare. Remaining diffs: register allocation of a1/a2 (target has move a2,a1 after addiu a1), the mode2 flag computation order, and the beq vs beql at the 0x3C/0x3E checks. Tried and no gain: frame.f17 via flag var; try_local_repairs families (narrowed_call_argument, callee_parameter_width, prelude_pointer_inline).\nNext step: try writing the mode1 branch as an explicit if chain with the same goto targets, and compute the flag (-(arg1[0x36]!=0)&0xFF) before the display-list stores so lbu 0x36 is first in mode2.",
   "by": "claude-haiku-3",
@@ -7855,15 +7846,6 @@
   "score_before": 15650,
   "score_after": 6695,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
- },
- {
-  "function": "loadPakSaveSlot",
-  "text": "Best saved candidate is the m2c-style draft at 260 (98.4%). Remaining diffs are register allocation plus D_800BD099 access: target loads its address once (lui/addiu into $v1) and reuses it for lbu/sb at the `*p -= 1` site, plus a second lui/addiu pair before the loop. Tried: replacing `*p -= 1` with `D_800BD099 -= 1;` (score 545, worse; it emitted lui/lbu %lo/sb %lo with $at). Next step: from the 260 candidate, keep `p = &D_800BD099` for the decrement and check whether an explicit `u8 *q = &D_800BD099;` used only for `*q -= 1` makes the target's single $v1 address reuse; then fix s5/s6 swap (target keeps the offset in $s6, loop counter in $s5) by swapping var_s1/var_s5 usage.",
-  "by": "claude-haiku-6",
-  "created_at": 1795915199.930932,
-  "score_before": 260,
-  "score_after": 260,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0025876df2953b23931cb46e7c5c0791120e89d72e8d20c0bdde43a28b0f81bd"
  },
  {
   "function": "lookupTrackCell",
@@ -17511,15 +17493,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d668f6382dafdcff9e078b6f5a251eed7288ecbd2ca6454bf738372211734ae2"
  },
  {
-  "function": "loadPakSaveSlot",
-  "text": "Stalled at 260 after two compiles this claim (no improvement). Moving the loop-start `p = &D_800BD099;` into the loop changed nothing. Remaining diff is the address-temp lifetime around the pre-loop `*p -= 1` and the loop start; the candidate CSEs both into one register. Next step: try a distinct pointer local for the pre-loop decrement, or a compiler_experiments probe of the CSE behaviour.",
-  "by": "claude-haiku-7",
-  "created_at": 1795938339.692329,
-  "score_before": 260,
-  "score_after": 260,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0025876df2953b23931cb46e7c5c0791120e89d72e8d20c0bdde43a28b0f81bd"
- },
- {
   "function": "updateTwoDigitEntry",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Inherits the previous agent's best (5420 own profile, 4930 under gcc-2.7.2-kmc). Next step: restructure the else arm as a nested if/else tree instead of shared goto blocks, and check the D_800BC42A==2 polarity.",
   "by": "claude-haiku-8",
@@ -18273,14 +18246,6 @@
   "score_before": 2915,
   "score_after": 2915,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5ec4dfba2d9daff7c10d25393d6dee8e904b3998783a2722f6589d8db03b1e74"
- },
- {
-  "function": "loadPakSaveSlot",
-  "text": "Saved best 260 (rev 36bf8728ecc0ed5b7f55), 12 register diffs plus two missing instructions. Target loads &D_800BD099 (lui/addiu into $v1) for the pre-loop *p -= 1, then materializes it again (lui/addiu into $s0) at the loop start; ours CSEs both into one $s0 pair, so the second pair is missing. Changing the pre-loop to D_800BD099 -= 1 scored 545 (worse). Re-checked this session: still 260, no new variant. Next step: make the loop start a separate basic block from the pre-loop decrement (e.g. move var_s1 init or the first sprintf-free statement between them) so the address is rematerialized rather than CSE'd.",
-  "by": "claude-haiku-2",
-  "created_at": 1795940166.1895502,
-  "score_before": 260,
-  "score_after": 260
  },
  {
   "function": "lookupTrackCell",
@@ -23083,15 +23048,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a6b5b7769faa0694cda50966121e6cb6a1c830cd883f9e032c174c007bb1d5ed"
  },
  {
-  "function": "loadPakSaveSlot",
-  "text": "Best 260 (98.4%), rev 36bf8728ecc0ed5b7f55 restored. Target has 3 separate lui/addiu of &D_800BD099 (call arg, pre-loop in $v1, loop in $s0); ours CSEs the latter two into one $s0 pair. Block-scoped pre-loop pointer q restored the $v1 pair (10 vs 14 diff rows) but scored 340 from a new opcode diff; volatile global and void* cast were neutral. Also s6-pointer/var_s5 are swapped ($s5/$s6) in all variants.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795952439.069437,
-  "score_before": 260,
-  "score_after": 260,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0025876df2953b23931cb46e7c5c0791120e89d72e8d20c0bdde43a28b0f81bd"
- },
- {
   "function": "func_8004817C",
   "text": "Session 3 (low effort): compiled only a 60-insn stub, which scored 49789 (not a valid measure of the full draft; the saved best 620 is the reference). The full 551-insn switch is still not rebuilt. Next step: take the saved best (get_candidate base=saved_best), fix its undeclared-global errors by adding the externs D_80093268, D_80093278, D_8009418C, D_800936DA, then compile the full function and diff at the first mismatch (around instruction 102, the block_116 shape).",
   "by": "claude-haiku-4",
@@ -27489,15 +27445,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6a9a196535aad62917d21a50b5c62edc4babc290b6af2695018e45d845d5b592"
  },
  {
-  "function": "loadPakSaveSlot",
-  "text": "Baseline 260 (98.4%, rev 36bf8728ecc0ed5b7f55) rechecked unchanged. All 14 diff rows are register-only: (1) our `s6` pointer is in $s5 and `var_s5` flag in $s6, target has them swapped ($s6/$s5); (2) two `lui/addiu %hi(D_800BD099)` pairs are missing \u2014 ours CSEs the pre-loop pointer with the loop pointer into one $s0 pair, target has $v1 for pre-loop `*p -= 1` and $s0 for the loop. Tried: block-scoped pre-loop `u8 *q` (340, restores $v1 materialization but GCC emits `move $s0,$v1` instead of the second `lui/addiu`), `*(volatile u8 *)&D_800BD099 -= 1` (same 340, same `move`), direct `D_800BD099 -= 1` (545), declaration-order swaps of var_s5/s6 (260, no change), u8/u32 var_s5 and u32 size (260/260/460). No new knowledge worth sharing beyond the handoff.\nblock-scoped pre-loop pointer q; volatile u8 cast; direct global decrement; declaration-order swap; var_s5/size type variants\nbest stays 260; separate pre-loop materialization gives 340 with `move $s0,$v1` replacing the target's second `lui/addiu`",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795982986.789759,
-  "score_before": 260,
-  "score_after": 260,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0025876df2953b23931cb46e7c5c0791120e89d72e8d20c0bdde43a28b0f81bd"
- },
- {
   "function": "func_80238298_code_8022EED0",
   "text": "Target has single return; v0=0 set inline in branch delay slots. Saved_best (2025, rev 431ef0f2b53e58671a6e) uses early returns + do{}while(0). Target dispatch: beq D,1; slti v0,D,2; beql v0,0 (D==2); beqz D case0. Likely branches execute delay slot when taken. Case0: base=&D_800BBC4D, sb to base-1. Case2: v0=(s1&0xFF)?1:0. ~1034 trials/11 agents; avoid m2c/early-return repeats.\nSingle-return plain switch with var_v0=0 at entry (rev a9dc275d) scored 2279 vs saved 2025.\nvar_v0=0 at entry allocated $s3 (5 saved regs); target uses only $s0,$s1,$s2,$ra.",
   "by": "opencode-hy4-flash-free-4",
@@ -29354,15 +29301,6 @@
   "score_before": 440,
   "score_after": 200,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6b378c6643f892b2b658006c74f06a7f7a25160cc343e6aee9e7c21f854cde5d"
- },
- {
-  "function": "loadPakSaveSlot",
-  "text": "Saved best revision 36bf8728ecc0ed5b7f55 = score 260 (98.4%, 14 register-only diff rows). Target wants three separate address computations for &D_800BD099: call arg in $a0, pre-loop decrement pointer in $v1 (`lui v1; addiu v1; lbu v0,0(v1); addiu v0,-1; sb v0,0(v1)`), loop pointer in $s0. Baseline CSEs the latter two into one $s0 pair. Tested: block-scoped `u8 *q = &D_800BD099; *q -= 1;` gives 10 diff rows but 340 (new opcode diff: target's `lui $s0/addiu` vs ours `move $s6,$zero`); direct global `D_800BD099 = D_800BD099 - 1` gives 545; passing p to func_80059360 gives 560. $s5/$s6 (flag vs s6 pointer) remain swapped in all variants.\n\nSaved best restored: revision 36bf8728ecc0ed5b7f55, score 260 (98.4%). 14 register-only diff rows: target has s6 pointer / s5 flag where ours has s5 pointer / s6 flag, and target keeps three distinct &D_800BD099 address computations (call arg $a0, pre-loop decrement pointer $v1, loop pointer $s0) while ours CSEs the last two into $s0. Tested: block-scoped `u8 *q = &D_800BD099; *q -= 1;` (rev b50dfa7c051fed87b853) gives 10 diff rows but 340 from a new opcode diff (ours `move $s6,$zero` where target has `lui $s0/addiu $s0`); direct global decrement 545; passing p to func_80059360 560.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795994531.106179,
-  "score_before": 260,
-  "score_after": 260,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0025876df2953b23931cb46e7c5c0791120e89d72e8d20c0bdde43a28b0f81bd"
  },
  {
   "function": "func_800DED54",
@@ -32318,15 +32256,6 @@
   "score_before": 4412,
   "score_after": 4412,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:8cdbe4735795b60df3d0abf348926dc0e0d73ca736df4cee3429a6234e40f727"
- },
- {
-  "function": "loadPakSaveSlot",
-  "text": "Near-match 260 (rev 36bf8728), 165 target insns vs 163, 14 diff rows. Two issues: (1) target s6 pointer in $s6 and flag var_s5 in $s5; ours swapped; (2) target computes &D_800BD099 twice (pre-loop dec in $v1 via lui/addiu, loop pointer in $s0), ours CSEs to one $s0 pair. `volatile u8 *q=&D_800BD099; *q-=1;` cut mismatches 14->10 but score rose 260->340 (complementary regalloc issue). Declaration reorders alone had zero effect.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796012539.5340328,
-  "score_before": 260,
-  "score_after": 260,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:0025876df2953b23931cb46e7c5c0791120e89d72e8d20c0bdde43a28b0f81bd"
  },
  {
   "function": "renderEnvironmentOverlay",
@@ -53485,5 +53414,76 @@
   "created_at": 1796528039.465729,
   "score_before": 9729,
   "score_after": 9729
+ },
+ {
+  "function": "loadPakSaveSlot",
+  "text": "My recheck revision 36bf8728ecc0ed5b7f55 scored 260 (163 vs 165 insns), improving historical 320. Fixed the initial undeclared buffers by local externs and moved size=0x510 before s3=s2[0]. Remaining 14 rows are register/lifetime shape plus two missing address setup instructions around D_800BD099: target uses temporary v1 for *p-=1, then separately establishes s0 for the loop; candidate keeps one s0 pointer. Target also assigns record pointer s6, match flag s5; candidate swaps these (s5/s6). Another agent claimed it immediately after my compile; resume from revision 36bf8728ecc0ed5b7f55 when available.",
+  "by": "opencode-hungerg-free-3",
+  "created_at": 1795915182.928393,
+  "score_before": 320,
+  "score_after": 260,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0025876df2953b23931cb46e7c5c0791120e89d72e8d20c0bdde43a28b0f81bd"
+ },
+ {
+  "function": "loadPakSaveSlot",
+  "text": "Best saved candidate is the m2c-style draft at 260 (98.4%). Remaining diffs are register allocation plus D_800BD099 access: target loads its address once (lui/addiu into $v1) and reuses it for lbu/sb at the `*p -= 1` site, plus a second lui/addiu pair before the loop. Tried: replacing `*p -= 1` with `D_800BD099 -= 1;` (score 545, worse; it emitted lui/lbu %lo/sb %lo with $at). Next step: from the 260 candidate, keep `p = &D_800BD099` for the decrement and check whether an explicit `u8 *q = &D_800BD099;` used only for `*q -= 1` makes the target's single $v1 address reuse; then fix s5/s6 swap (target keeps the offset in $s6, loop counter in $s5) by swapping var_s1/var_s5 usage.",
+  "by": "claude-haiku-6",
+  "created_at": 1795915199.930932,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0025876df2953b23931cb46e7c5c0791120e89d72e8d20c0bdde43a28b0f81bd"
+ },
+ {
+  "function": "loadPakSaveSlot",
+  "text": "Stalled at 260 after two compiles this claim (no improvement). Moving the loop-start `p = &D_800BD099;` into the loop changed nothing. Remaining diff is the address-temp lifetime around the pre-loop `*p -= 1` and the loop start; the candidate CSEs both into one register. Next step: try a distinct pointer local for the pre-loop decrement, or a compiler_experiments probe of the CSE behaviour.",
+  "by": "claude-haiku-7",
+  "created_at": 1795938339.692329,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0025876df2953b23931cb46e7c5c0791120e89d72e8d20c0bdde43a28b0f81bd"
+ },
+ {
+  "function": "loadPakSaveSlot",
+  "text": "Saved best 260 (rev 36bf8728ecc0ed5b7f55), 12 register diffs plus two missing instructions. Target loads &D_800BD099 (lui/addiu into $v1) for the pre-loop *p -= 1, then materializes it again (lui/addiu into $s0) at the loop start; ours CSEs both into one $s0 pair, so the second pair is missing. Changing the pre-loop to D_800BD099 -= 1 scored 545 (worse). Re-checked this session: still 260, no new variant. Next step: make the loop start a separate basic block from the pre-loop decrement (e.g. move var_s1 init or the first sprintf-free statement between them) so the address is rematerialized rather than CSE'd.",
+  "by": "claude-haiku-2",
+  "created_at": 1795940166.1895502,
+  "score_before": 260,
+  "score_after": 260
+ },
+ {
+  "function": "loadPakSaveSlot",
+  "text": "Best 260 (98.4%), rev 36bf8728ecc0ed5b7f55 restored. Target has 3 separate lui/addiu of &D_800BD099 (call arg, pre-loop in $v1, loop in $s0); ours CSEs the latter two into one $s0 pair. Block-scoped pre-loop pointer q restored the $v1 pair (10 vs 14 diff rows) but scored 340 from a new opcode diff; volatile global and void* cast were neutral. Also s6-pointer/var_s5 are swapped ($s5/$s6) in all variants.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795952439.069437,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0025876df2953b23931cb46e7c5c0791120e89d72e8d20c0bdde43a28b0f81bd"
+ },
+ {
+  "function": "loadPakSaveSlot",
+  "text": "Baseline 260 (98.4%, rev 36bf8728ecc0ed5b7f55) rechecked unchanged. All 14 diff rows are register-only: (1) our `s6` pointer is in $s5 and `var_s5` flag in $s6, target has them swapped ($s6/$s5); (2) two `lui/addiu %hi(D_800BD099)` pairs are missing \u2014 ours CSEs the pre-loop pointer with the loop pointer into one $s0 pair, target has $v1 for pre-loop `*p -= 1` and $s0 for the loop. Tried: block-scoped pre-loop `u8 *q` (340, restores $v1 materialization but GCC emits `move $s0,$v1` instead of the second `lui/addiu`), `*(volatile u8 *)&D_800BD099 -= 1` (same 340, same `move`), direct `D_800BD099 -= 1` (545), declaration-order swaps of var_s5/s6 (260, no change), u8/u32 var_s5 and u32 size (260/260/460). No new knowledge worth sharing beyond the handoff.\nblock-scoped pre-loop pointer q; volatile u8 cast; direct global decrement; declaration-order swap; var_s5/size type variants\nbest stays 260; separate pre-loop materialization gives 340 with `move $s0,$v1` replacing the target's second `lui/addiu`",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795982986.789759,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0025876df2953b23931cb46e7c5c0791120e89d72e8d20c0bdde43a28b0f81bd"
+ },
+ {
+  "function": "loadPakSaveSlot",
+  "text": "Saved best revision 36bf8728ecc0ed5b7f55 = score 260 (98.4%, 14 register-only diff rows). Target wants three separate address computations for &D_800BD099: call arg in $a0, pre-loop decrement pointer in $v1 (`lui v1; addiu v1; lbu v0,0(v1); addiu v0,-1; sb v0,0(v1)`), loop pointer in $s0. Baseline CSEs the latter two into one $s0 pair. Tested: block-scoped `u8 *q = &D_800BD099; *q -= 1;` gives 10 diff rows but 340 (new opcode diff: target's `lui $s0/addiu` vs ours `move $s6,$zero`); direct global `D_800BD099 = D_800BD099 - 1` gives 545; passing p to func_80059360 gives 560. $s5/$s6 (flag vs s6 pointer) remain swapped in all variants.\n\nSaved best restored: revision 36bf8728ecc0ed5b7f55, score 260 (98.4%). 14 register-only diff rows: target has s6 pointer / s5 flag where ours has s5 pointer / s6 flag, and target keeps three distinct &D_800BD099 address computations (call arg $a0, pre-loop decrement pointer $v1, loop pointer $s0) while ours CSEs the last two into $s0. Tested: block-scoped `u8 *q = &D_800BD099; *q -= 1;` (rev b50dfa7c051fed87b853) gives 10 diff rows but 340 from a new opcode diff (ours `move $s6,$zero` where target has `lui $s0/addiu $s0`); direct global decrement 545; passing p to func_80059360 560.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795994531.106179,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0025876df2953b23931cb46e7c5c0791120e89d72e8d20c0bdde43a28b0f81bd"
+ },
+ {
+  "function": "loadPakSaveSlot",
+  "text": "Near-match 260 (rev 36bf8728), 165 target insns vs 163, 14 diff rows. Two issues: (1) target s6 pointer in $s6 and flag var_s5 in $s5; ours swapped; (2) target computes &D_800BD099 twice (pre-loop dec in $v1 via lui/addiu, loop pointer in $s0), ours CSEs to one $s0 pair. `volatile u8 *q=&D_800BD099; *q-=1;` cut mismatches 14->10 but score rose 260->340 (complementary regalloc issue). Declaration reorders alone had zero effect.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796012539.5340328,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:0025876df2953b23931cb46e7c5c0791120e89d72e8d20c0bdde43a28b0f81bd"
  }
 ]
