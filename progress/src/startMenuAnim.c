@@ -1,4 +1,4 @@
-s8 func_80057010();
+s8 orHudSlotFlags();
 u8 allocMenuAnimSlot();
 extern char gHudSlots[];
 extern const char D_80096588[];
@@ -20,7 +20,7 @@ void startMenuAnim(u8 *slotIdPtr, s32 animMode, s32 frames, s16 holdFrames, u16 
   if (oldId < 0x20U)
   {
     entryOffset = oldId * 0x24;
-    currentId = func_80057010(oldId);
+    currentId = orHudSlotFlags(oldId);
     if ((*(D_80096588 + entryOffset)) == (currentId & 0xFF))
     {
       entryOffset = (*slotIdPtr) * 0x24;
@@ -95,6 +95,6 @@ void startMenuAnim(u8 *slotIdPtr, s32 animMode, s32 frames, s16 holdFrames, u16 
   do {
       *((u8 **) (((s8 *) entry) + 0x1C)) = slotIdPtr;
       *((s16 *) (((s8 *) entry) + 0x22)) = 0;
-      *((s8 *) (((s8 *) entry) + 0x14)) = func_80057010(*slotIdPtr);
+      *((s8 *) (((s8 *) entry) + 0x14)) = orHudSlotFlags(*slotIdPtr);
   } while (0);
 }
