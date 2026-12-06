@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 freeObjectNode();                            /* extern */
 
-void func_800D3CAC(void *arg0) {
+void tickRacerEffectTimer(void *arg0) {
     u16 temp_v0;
   s32 __repair_narrow_temp_v0;
   s16 temp;

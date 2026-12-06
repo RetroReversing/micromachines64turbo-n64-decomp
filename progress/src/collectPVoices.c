@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 M2C_UNK alLink(s32, void *);                        /* extern */
 M2C_UNK alUnlink(s32);                              /* extern */
 
-void _collectPVoices(void *arg0) {
-    s32 __repair_transfer_node;
+/* Moves each voice from the synth's active list (offset 20) back onto its free list at offset 4. */ void collectPVoices(void *synth) {
+    s32 voice;
 
-    __repair_transfer_node = M2C_FIELD(arg0, s32 *, 20);
-    while (__repair_transfer_node != 0) {
-        alUnlink(__repair_transfer_node);
-        alLink(__repair_transfer_node, arg0 + 4);
-        __repair_transfer_node = M2C_FIELD(arg0, s32 *, 20);
+    voice = M2C_FIELD(synth, s32 *, 20);
+    while (voice != 0) {
+        alUnlink(voice);
+        alLink(voice, synth + 4);
+        voice = M2C_FIELD(synth, s32 *, 20);
     }
 }

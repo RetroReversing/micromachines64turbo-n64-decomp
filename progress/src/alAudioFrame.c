@@ -43,7 +43,7 @@ typedef struct {
 } AudioCmd;
 
 s32 __nextSampleTime();       /* extern */
-void _collectPVoices(AlSynth *);                       /* extern */
+void collectPVoices(AlSynth *);                       /* extern */
 s32 _timeToSamplesNoRound(AlSynth *, s32);             /* extern */
 extern s32 *sndSynthPtr;
 
@@ -97,7 +97,7 @@ void *alAudioFrame(void *cmdList, s32 *cmdLenOut, s32 outAddr, s32 samplesNeeded
             } while (samplesLeft > 0);
         }
         *cmdLenOut = (s32)(cmd - cmdList) >> 3;
-        _collectPVoices(synth);
+        collectPVoices(synth);
     }
     return cmd;
 }

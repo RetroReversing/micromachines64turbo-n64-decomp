@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *popFreeObjectNode();                              /* extern */
-extern M2C_UNK func_800D3CAC;
+extern M2C_UNK tickRacerEffectTimer;
 
 void spawnRacerEffectObject(void *arg0) {
     void *temp_v0;
 
     temp_v0 = popFreeObjectNode();
     M2C_FIELD(temp_v0, s16 *, 0) = 0x15;
-    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &func_800D3CAC;
+    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &tickRacerEffectTimer;
     M2C_FIELD(temp_v0, u16 *, 0xC) = (u16) M2C_FIELD(arg0, u16 *, 0x222);
     M2C_FIELD(temp_v0, M2C_UNK **, 0x10) = arg0;
 }

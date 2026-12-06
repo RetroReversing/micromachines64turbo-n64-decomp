@@ -71175,7 +71175,7 @@
    "unit": "code_80062B8C_text_4E2B0_063B08",
    "mode": "rom"
   },
-  "_collectPVoices": {
+  "collectPVoices": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -71185,12 +71185,12 @@
     "platform": "n64",
     "rom_sha1": "9672fa010a06adf01074c9720ee46031f5d9e101"
    },
-   "symbols_sha256": "20572f2025f942fd105909da2115fb6efaacd7431fecc6467cde055c2dbb2d65",
-   "recorded_at": 1796413274.60692,
-   "attempt_id": 1236950590135,
-   "source_sha256": "98146d4226dc9eb44685fba6ac966620fc9293c79cba7361f3aa225dcd96ee1d",
-   "header_sha256": "79a72b853d8838a137aee7b3d5d12d86bcc9242b6cd200528ebfd7925a1dfdfa",
-   "context_version": 270,
+   "symbols_sha256": "89f70ae459b9eeed0671bf137f274fb097d55bda7905bd35f36e68a919e3314e",
+   "recorded_at": 1796548758.539275,
+   "attempt_id": 1236950658618,
+   "source_sha256": "ca9921ef746529e852a6144b6e78941ef4a1b2edc55fcf4da3b1193f251f81a9",
+   "header_sha256": "423031d3de04171fcf7dc92bb0de245a53ea6323a629f1bea79c29591fc8530d",
+   "context_version": 1190,
    "compiler": {
     "toolchain": "gcc-2.7.2-kmc",
     "flags": [
@@ -71226,7 +71226,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -71235,24 +71235,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/gcc",
-     "-B/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.7.2-kmc/",
-     "-c",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O2",
-     "-I{include}",
-     "{src}",
-     "-o",
-     "{obj}"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "fa40ffae2e724e6ce8d22706624dee1f28e99880f0398aedf57b50ebe1d4711f",
-    "context_sha256": "79a72b853d8838a137aee7b3d5d12d86bcc9242b6cd200528ebfd7925a1dfdfa"
+    "context_sha256": "423031d3de04171fcf7dc92bb0de245a53ea6323a629f1bea79c29591fc8530d"
    },
    "target_sha256": "05a53b97d0fa0e5f627e5630172431b44c367f37dad43a763b65b54921e1e098",
    "relocations_sha256": "7b5d152efc00fe361a0854295879dacac42b2da47aa7d1bf554a1d9331519857",
@@ -114155,7 +114140,7 @@
   "c8fd25311f3556f512a8dcf2d555ee5bd00df1bcc73d2ddbf271fd875a5b8686": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ntypedef struct AlResampler {\n    s32 unk00;\n    void *(*buildFrame)(void *, s16 *, s32, s32, void *); /* +4 */\n    void (*setBuffer)(void *, s32, s32);                  /* +8 */\n} AlResampler;\n\ntypedef struct AlTimedVoice {\n    s32 unk00;\n    s32 unk04;\n    s32 (*getSamples)(struct AlTimedVoice *); /* +8 */\n    s32 unk0C;\n    s32 samplesOut;                           /* +10 */\n} AlTimedVoice;\n\ntypedef struct AlSynth {\n    s32 running;               /* +00: nonzero while audio is active */\n    s32 pad04[6];\n    s32 clockAligned;          /* +1C: sample clock, kept on 16-sample steps */\n    s32 sampleCount;           /* +20: samples already written to the command list */\n    s32 pad24[5];\n    AlResampler *resampler;    /* +38 */\n    s32 pad3C[2];\n    s32 rateScale;             /* +44: converts time to sample counts */\n    s32 maxBlock;              /* +48: largest sample block per command */\n} AlSynth;\n\ntypedef struct {\n    s32 w0;\n    s32 w1;\n} AudioCmd;\n\ns32 __nextSampleTime();       /* extern */\nvoid _collectPVoices(AlSynth *);                       /* extern */\ns32 _timeToSamplesNoRound(AlSynth *, s32);             /* extern */\nextern s32 *D_8009A700;\n\n/* Appends audio commands for up to samplesNeeded samples to cmdList, writes the\n * command count to *cmdLenOut, and returns the position after the last command. */\nvoid *alAudioFrame(void *cmdList, s32 *cmdLenOut, s32 outAddr, s32 samplesNeeded) {\n    AlSynth *synth;\n    AlTimedVoice *timed;\n    AlResampler *resampler;\n    void *cmd;\n    s16 resultFlags;\n    s32 now;\n    s32 nextTime;\n    s32 chunk;\n    s32 samplesLeft;\n    s32 curAddr;\n\n    synth = (AlSynth *)D_8009A700;\n    samplesLeft = samplesNeeded;\n    cmd = cmdList;\n    curAddr = outAddr;\n    resultFlags = 0;\n    if (synth->running == 0) {\n        *cmdLenOut = 0;\n    } else {\n        now = __nextSampleTime(synth, &timed);\n        synth->clockAligned = now;\n        if ((now - synth->sampleCount) < samplesLeft) {\n            do {\n                synth->clockAligned = (s32)(synth->clockAligned & ~0xF);\n                timed->samplesOut = (s32)(timed->samplesOut + _timeToSamplesNoRound(synth, timed->getSamples(timed)));\n                nextTime = __nextSampleTime(synth, &timed, timed);\n                synth->clockAligned = nextTime;\n            } while ((nextTime - synth->sampleCount) < samplesLeft);\n        }\n        synth->clockAligned = (s32)(synth->clockAligned & ~0xF);\n        if (samplesLeft > 0) {\n            do {\n                chunk = synth->maxBlock;\n                if (samplesLeft < chunk) {\n                    chunk = samplesLeft;\n                }\n                ((AudioCmd *)cmd)->w0 = 0x07000000;\n                ((AudioCmd *)cmd)->w1 = 0;\n                resampler = synth->resampler;\n                resampler->setBuffer(resampler, 6, curAddr);\n                samplesLeft -= chunk;\n                cmd = resampler->buildFrame(resampler, &resultFlags, chunk, synth->sampleCount, cmd + 8);\n                curAddr += chunk * 4;\n                synth->sampleCount = synth->sampleCount + chunk;\n            } while (samplesLeft > 0);\n        }\n        *cmdLenOut = (s32)(cmd - cmdList) >> 3;\n        _collectPVoices(synth);\n    }\n    return cmd;\n}",
   "4c346aa30154be0cff6d5fb9b462a2f37062f1909d987f9fccd2231ac3e10db1": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern void *D_8009A700;\n\nM2C_UNK *__allocParam(void) {\n    M2C_UNK *temp_v0;\n    M2C_UNK *var_v1;\n\n    temp_v0 = M2C_FIELD(D_8009A700, M2C_UNK **, 0x2C);\n    var_v1 = NULL;\n    if (temp_v0 != NULL) {\n        var_v1 = temp_v0;\n        M2C_FIELD(D_8009A700, M2C_UNK **, 0x2C) = (M2C_UNK *) *var_v1;\n        *var_v1 = NULL;\n    }\n    return var_v1;\n}\n",
   "365e5870b3479fe399db9518db0415d5d665efa438c58f0971a7ed90469585e3": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern void *D_8009A700;\n\nvoid func_8008C2F8(M2C_UNK *arg0) {\n    void *__repair_link_base;\n\n    __repair_link_base = D_8009A700;\n    *arg0 = M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C);\n    M2C_FIELD(__repair_link_base, M2C_UNK **, 0x2C) = arg0;\n}\n",
-  "98146d4226dc9eb44685fba6ac966620fc9293c79cba7361f3aa225dcd96ee1d": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK alLink(s32, void *);                        /* extern */\nM2C_UNK alUnlink(s32);                              /* extern */\n\nvoid _collectPVoices(void *arg0) {\n    s32 __repair_transfer_node;\n\n    __repair_transfer_node = M2C_FIELD(arg0, s32 *, 20);\n    while (__repair_transfer_node != 0) {\n        alUnlink(__repair_transfer_node);\n        alLink(__repair_transfer_node, arg0 + 4);\n        __repair_transfer_node = M2C_FIELD(arg0, s32 *, 20);\n    }\n}\n",
+  "ca9921ef746529e852a6144b6e78941ef4a1b2edc55fcf4da3b1193f251f81a9": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK alLink(s32, void *);                        /* extern */\nM2C_UNK alUnlink(s32);                              /* extern */\n\n/* Moves each voice from the synth's active list (offset 20) back onto its free list at offset 4. */ void collectPVoices(void *synth) {\n    s32 voice;\n\n    voice = M2C_FIELD(synth, s32 *, 20);\n    while (voice != 0) {\n        alUnlink(voice);\n        alLink(voice, synth + 4);\n        voice = M2C_FIELD(synth, s32 *, 20);\n    }\n}\n",
   "276697dc010bb9327551c24232c196ca300ee0a9a31fbb78905510b32db4f17b": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK alLink(M2C_UNK, s32);                       /* extern */\nM2C_UNK alUnlink(M2C_UNK);                          /* extern */\n\nvoid _freePVoice(s32 arg0, M2C_UNK arg1) {\n    alUnlink(arg1);\n    alLink(arg1, arg0 + 0x14);\n}\n",
   "168a2d2a7ad79bd087a6ca19b4537e7b30e7ad5a206cd6e02c421014992e758a": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern f64 D_80027D20;\nextern f64 D_80027D28;\n\ns32 _timeToSamplesNoRound(void *arg0, s32 arg1) {\n    return (s32) (f32) (((f64) ((f32) arg1 * (f32) M2C_FIELD(arg0, s32 *, 0x44)) / D_80027D20) + D_80027D28);\n}\n",
   "5b6ae95e2f12434b409d93ed384a45c9d9f8655aa9de806ffbd34a326cdd5a38": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern f64 D_80027D30;\nextern f64 D_80027D38;\n\ns32 _timeToSamples(void *arg0, s32 arg1) {\n    return (s32) (f32) (((f64) ((f32) arg1 * (f32) M2C_FIELD(arg0, s32 *, 0x44)) / D_80027D30) + D_80027D38) & ~0xF;\n}\n",
