@@ -12,32 +12,32 @@ extern IndexedRow racerTrackPoints[];
 s32 atan2Angle(s32, s32);
 void func_800716F8(void *);
 
-void checkRacerBlocking(void *arg0) {
-    s32 i;
-    s32 s2;
-    s32 dist;
-    s32 v;
-    s16 timer;
+/* Counts down the racer's penalty timer and, when another racer is close and the angle is wrong, starts a new penalty and calls the handler. */ void checkRacerBlocking(void *racer) {
+    s32 otherIdx;
+    s32 rankIdx;
+    s32 angleDiff;
+    s32 pairDist;
+    s16 penaltyTimer;
 
-    s2 = *(s16 *)((u8 *)arg0 + 0x216);
-    timer = *(s16 *)((u8 *)arg0 + 0x25C);
-    if (timer != 0) {
-        *(s16 *)((u8 *)arg0 + 0x25C) = timer - 1;
+    rankIdx = *(s16 *)((u8 *)racer + 0x216);
+    penaltyTimer = *(s16 *)((u8 *)racer + 0x25C);
+    if (penaltyTimer != 0) {
+        *(s16 *)((u8 *)racer + 0x25C) = penaltyTimer - 1;
     }
-    for (i = 0; i < raceObjectCount; i++) {
-        if (i != s2) {
-            if (i < s2) {
-                v = racerPairDistance[i][s2];
+    for (otherIdx = 0; otherIdx < raceObjectCount; otherIdx++) {
+        if (otherIdx != rankIdx) {
+            if (otherIdx < rankIdx) {
+                pairDist = racerPairDistance[otherIdx][rankIdx];
             } else {
-                v = racerPairDistance[s2][i];
+                pairDist = racerPairDistance[rankIdx][otherIdx];
             }
-            if (v < 0x2BC && *(s16 *)((u8 *)arg0 + 0x25C) == 0) {
-                dist = atan2Angle(*(s32 *)((u8 *)arg0 + 0xD4) - racerTrackPoints[i].m8,
-                                     *(s32 *)((u8 *)arg0 + 0xD8) - racerTrackPoints[i].mC);
-                dist = ((racerTrackPoints[i].m2 - dist - 0x400) & 0xFFF) - 0xE3;
-                if ((u32)dist >= 0xE3B) {
-                    *(s16 *)((u8 *)arg0 + 0x25C) = 0x1E;
-                    func_800716F8(arg0);
+            if (pairDist < 0x2BC && *(s16 *)((u8 *)racer + 0x25C) == 0) {
+                angleDiff = atan2Angle(*(s32 *)((u8 *)racer + 0xD4) - racerTrackPoints[otherIdx].m8,
+                                     *(s32 *)((u8 *)racer + 0xD8) - racerTrackPoints[otherIdx].mC);
+                angleDiff = ((racerTrackPoints[otherIdx].m2 - angleDiff - 0x400) & 0xFFF) - 0xE3;
+                if ((u32)angleDiff >= 0xE3B) {
+                    *(s16 *)((u8 *)racer + 0x25C) = 0x1E;
+                    func_800716F8(racer);
                 }
             }
         }
