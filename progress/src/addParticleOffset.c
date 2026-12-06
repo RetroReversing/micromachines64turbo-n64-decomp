@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void addParticleOffset(void *arg0, s32 arg1, s32 arg2) {
-    if (arg0 != NULL) {
-        M2C_FIELD(arg0, u16 *, 0x10) = (u16) (arg1 + M2C_FIELD(arg0, u16 *, 0x10));
-        M2C_FIELD(arg0, u16 *, 0x12) = (u16) (arg2 + M2C_FIELD(arg0, u16 *, 0x12));
+/* If particle is non-null, adds dx and dy to its two 16-bit offset fields at 0x10 and 0x12. */ void addParticleOffset(void *particle, s32 dx, s32 dy) {
+    if (particle != NULL) {
+        M2C_FIELD(particle, u16 *, 0x10) = (u16) (dx + M2C_FIELD(particle, u16 *, 0x10));
+        M2C_FIELD(particle, u16 *, 0x12) = (u16) (dy + M2C_FIELD(particle, u16 *, 0x12));
     }
 }
