@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK updateRacerPhase();                            /* extern */
 M2C_UNK updateRacerSoundState();                            /* extern */
-M2C_UNK func_80070380();                            /* extern */
+M2C_UNK updateRacerEffectCountdown();                            /* extern */
 M2C_UNK func_80070590();                            /* extern */
 M2C_UNK func_80070A30();                            /* extern */
 M2C_UNK func_80070DCC();                            /* extern */
@@ -35,7 +35,7 @@ void func_8006EB18(void *arg0) {
         updateRacerSoundState();
         return;
     case 5:
-        func_80070380();
+        updateRacerEffectCountdown();
         return;
     case 6:
         func_80070A30();
