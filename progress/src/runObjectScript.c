@@ -1,5 +1,5 @@
 s32 func_80053EE0();
-s32 func_80055CB4();
+s32 transformPointByPose();
 extern u8 altSoundMode;
 extern char D_80095ED0[];
 extern char D_800964E8[];
@@ -92,7 +92,7 @@ void runObjectScript(s16 objIndex, s32 scriptId)
         inputVec[1] = (u16) (*((s16 *) (inline_fn(temp_s1) + 4)));
         inputVec[2] = (u16) (*((s16 *) (inline_fn(temp_s1) + 6)));
         __repair_phase___index_D_800B8594 = key * 0x18;
-        func_80055CB4(temp_s0, *(s32 *)(D_800B8594 + __repair_phase___index_D_800B8594), inputVec, outVec);
+        transformPointByPose(temp_s0, *(s32 *)(D_800B8594 + __repair_phase___index_D_800B8594), inputVec, outVec);
         *((s32 *) (inline_fn(temp_s0) + 0)) = (s32) (outVec[0] << 8);
         *((s32 *) (inline_fn(temp_s0) + 4)) = (s32) (outVec[1] << 8);
         *((s32 *) (inline_fn(temp_s0) + 8)) = (s32) (outVec[2] << 8);

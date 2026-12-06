@@ -3,7 +3,7 @@ s32 fixedSin12(s16);
 s32 fixedCos12(s32);
 s32 func_800540C0();
 s32 func_80054128();
-s32 func_80055CB4(void *, s32, u16 *, s32 *);
+s32 transformPointByPose(void *, s32, u16 *, s32 *);
 s32 func_8006CA2C();
 s32 func_800D3A58(s16, s16, s16);
 s32 func_800D3BD0();
@@ -171,7 +171,7 @@ void runSequenceStep(void)
             sp18[0] = (u16) (*((s16 *) (((char *) temp_s3) + 2)));
             sp18[1] = (u16) (*((s16 *) (((char *) temp_s3) + 4)));
             sp18[2] = (u16) (*((s16 *) (((char *) temp_s3) + 6)));
-            func_80055CB4(temp_s0_4, *((s32 *) (((s8 *) (&D_800B8594)) + temp_a1)), sp18, sp20);
+            transformPointByPose(temp_s0_4, *((s32 *) (((s8 *) (&D_800B8594)) + temp_a1)), sp18, sp20);
             if (raceMode[0] == 1)
             {
               *((s32 *) (((char *) temp_s0_4) + 0)) = (s32) (sp20[0] << 8);
