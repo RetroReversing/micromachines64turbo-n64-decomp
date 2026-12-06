@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006F14C();                            /* extern */
+M2C_UNK clearObjectFadeSlot();                            /* extern */
 
 void func_80070AD4(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x24C) = 0;
     M2C_FIELD(arg0, s16 *, 0x24A) = 0;
-    func_8006F14C();
+    clearObjectFadeSlot();
 }

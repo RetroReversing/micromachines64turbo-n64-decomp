@@ -1,6 +1,6 @@
 void copyString(void *, void *);
 void startMenuAnim(void *, s32, s32, s32, s32, s32, s32);
-u8 func_80068578(s32);
+u8 findRawPadSlotWithButtons(s32);
 s32 getHudString(s32);
 s32 getRacerInputMode(u16);
 s32 getRacerSetupIndex(u16);
@@ -35,7 +35,7 @@ void confirmPlayerSelect(void) {
         startMenuTransition(6, 3);
         goto block_19;
     }
-    menuPadIndex[0] = func_80068578(0x9000);
+    menuPadIndex[0] = findRawPadSlotWithButtons(0x9000);
     if ((menuPadIndex[2] != 0) || !((slotMask = 1u << menuPadIndex[0]) & (u32)*(s32 *)(menuPadIndex - 0xB))) {
         if (action == 1) {
             if (((u8 *)gameState)[0x84] == 8) {

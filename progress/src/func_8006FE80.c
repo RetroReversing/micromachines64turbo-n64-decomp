@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80060570(u8);                          /* extern */
-M2C_UNK func_8006F14C(void *);                      /* extern */
+M2C_UNK clearObjectFadeSlot(void *);                      /* extern */
 
 void func_8006FE80(void *arg0) {
     func_80060570(M2C_FIELD(arg0, u8 *, 0x217));
     M2C_FIELD(arg0, s16 *, 0x24A) = 0;
-    func_8006F14C(arg0);
+    clearObjectFadeSlot(arg0);
 }

@@ -1,6 +1,6 @@
 s32 playSfx();
 s32 getPadPressedBits();
-s32 func_80068578();
+s32 findRawPadSlotWithButtons();
 s32 clearMenuPickSlots();
 extern s32 prevPadPressedBits;
 extern void *gameState;
@@ -36,7 +36,7 @@ typedef struct {
   if (newPresses & 0x1000)
   {
     playSfx(6);
-    slotIndex = func_80068578(0x1000);
+    slotIndex = findRawPadSlotWithButtons(0x1000);
     if (((MMState *)gameState)->f71 == 2)
     {
       pickCount = menuPickCount;

@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK releaseSlotFade(s16);                         /* extern */
 
-void func_8006F14C(void *arg0) {
-    s16 temp_a0;
+/* If the object at offset 0x236 holds a fade slot, releases that slot and resets the field to -1. */ void clearObjectFadeSlot(void *object) {
+    s16 fadeSlot;
 
-    temp_a0 = M2C_FIELD(arg0, s16 *, 0x236);
-    if (temp_a0 != -1) {
-        releaseSlotFade(temp_a0);
-        M2C_FIELD(arg0, s16 *, 0x236) = -1;
+    fadeSlot = M2C_FIELD(object, s16 *, 0x236);
+    if (fadeSlot != -1) {
+        releaseSlotFade(fadeSlot);
+        M2C_FIELD(object, s16 *, 0x236) = -1;
     }
 }
