@@ -8,7 +8,7 @@ s32 getPadPressedBits(void);
 s32 func_800E909C(s32 a0);
 s32 startMenuAnim(void *a0, s32 a1, s32 a2, s32 a3, s32 a4, s32 a5, s32 a6);
 s32 startMenuTransition(s32 a0, s32 a1);
-void func_80223D10_code_80222D60(void);
+void resetMenuScroll(void);
 s32 updateRaceHudSlots(void);
 extern void *gameState;
 extern u8 D_800BBE0C;
@@ -82,7 +82,7 @@ case1:
     do { p = &D_800BBE12; } while (0);
     if (!(isMenuAnimRunning(p[0]) & 0xFF)) {
         if (p[-5] != 0) {
-            func_80223D10_code_80222D60();
+            resetMenuScroll();
             p[-6] = func_800E909C(p[-3]);
             p[-5] = 0;
             startMenuAnim(p, 2, 0xF, 0, 0, 0x1666, 1);
