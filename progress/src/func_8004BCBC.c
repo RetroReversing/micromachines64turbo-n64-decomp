@@ -1,4 +1,4 @@
-s32 transformVec3ByMatrix(s32 *, s16 *, s16 *);
+s32 transformShortVec3ByMatrix(s32 *, s16 *, s16 *);
 extern s32 normalMatrix;
 extern s32 lightSpaceMatrix;
 extern s32 lightBiasX;
@@ -17,8 +17,8 @@ void func_8004BCBC(s16 *arg0, void *arg1) {
   s32 temp;
   s32 temp2;
 
-  transformVec3ByMatrix(&normalMatrix, arg0, sp10);
-  transformVec3ByMatrix(&lightSpaceMatrix, sp10, sp18);
+  transformShortVec3ByMatrix(&normalMatrix, arg0, sp10);
+  transformShortVec3ByMatrix(&lightSpaceMatrix, sp10, sp18);
   temp_v1 = ((s32) (sp18[0] + lightBiasX)) >> 4;
   temp_v1_2 = temp_v1;
   if (temp_v1_2 >= 0x100)

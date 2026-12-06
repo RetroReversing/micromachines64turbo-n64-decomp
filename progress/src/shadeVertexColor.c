@@ -1,4 +1,4 @@
-s32 transformVec3ByMatrix(s32 *, s16 *, s16 *);
+s32 transformShortVec3ByMatrix(s32 *, s16 *, s16 *);
 extern s32 normalMatrix;
 extern s32 lightSpaceMatrix;
 extern s32 lightBiasX;
@@ -27,8 +27,8 @@ void shadeVertexColor(s16 *normal, void *baseColor, void *outColor)
   s32 finalB;
   s32 lightG;
   s32 lightB;
-  transformVec3ByMatrix(&normalMatrix, normal, transformed);
-  transformVec3ByMatrix(&lightSpaceMatrix, transformed, lightDir);
+  transformShortVec3ByMatrix(&normalMatrix, normal, transformed);
+  transformShortVec3ByMatrix(&lightSpaceMatrix, transformed, lightDir);
   lightR = ((s32) (lightDir[0] + lightBiasX)) >> 4;
   clampTmp = lightR;
   if (clampTmp >= 0x100)
