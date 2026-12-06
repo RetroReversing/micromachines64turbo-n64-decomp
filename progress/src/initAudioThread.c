@@ -2,7 +2,7 @@ void initSndSynthOnce(s32, s32);
 s32 *initRomTransferQueue(s32, s32);
 s32 audioComputeFrameCount(f32, f32, f32, s32);
 s32 audioHeapAlloc(s32);
-void *func_80091F6C(void);
+void *getAudioHeapState(void);
 void osStartThread(void *);
 s32 osAiSetFrequency(s32);
 s32 osCreateThread(void *, s32, void *, s32, s32, s32);
@@ -49,7 +49,7 @@ typedef struct {
     romQueue = (s32)initRomTransferQueue(R->f38, R->f3C);
     flagsByte = (u8)initFlags;
     actualFreq = osAiSetFrequency(R->f2C);
-    audioBuffer = (s32)func_80091F6C();
+    audioBuffer = (s32)getAudioHeapState();
     initSndSynthOnce((s32)&sndSynthState, (s32)&mixParams);
     if (R->f2C < 0x5622) {
         bufferSize = 0x50;

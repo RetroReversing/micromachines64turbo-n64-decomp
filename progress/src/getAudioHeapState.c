@@ -18,6 +18,6 @@ extern f32 m2c_fbits;
 
 extern M2C_UNK audioHeapState;
 
-M2C_UNK *func_80091F6C(void) {
+/* Returns the address of the audio heap state block (audioHeapState). */ M2C_UNK *getAudioHeapState(void) {
     return &audioHeapState;
 }
