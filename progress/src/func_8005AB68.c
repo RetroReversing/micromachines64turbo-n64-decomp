@@ -1,4 +1,4 @@
-s32 func_8005A780(s16, s16, s32, s32, void *, void *, s32);
+s32 emitTexturedSpriteDl(s16, s16, s32, s32, void *, void *, s32);
 extern u8 D_208E210[], D_208E410[], D_208E430[], D_208E630[], D_208E650[], D_208E850[], D_208E870[], D_208EA70[];
 extern u8 D_208ECB0[], D_208EEB0[], D_208EED0[], D_208F0D0[], D_208F0F0[], D_208F2F0[], D_208F310[], D_208F510[];
 extern u8 D_80096C50[];
@@ -21,23 +21,23 @@ void func_8005AB68(u8 *arg0, s16 arg1, s32 arg2, s32 arg3) {
     switch (*arg0) {
     case 0x3C:
         x = arg1 - 2;
-        func_8005A780(x, (s16)(arg2 - 0x31), 0x20, 0x20, D_208ECB0, D_208EEB0, v1);
-        func_8005A780(x, (s16)(arg2 - 0x31), 0x20, 0x20, D_208E210, D_208E410, s2);
+        emitTexturedSpriteDl(x, (s16)(arg2 - 0x31), 0x20, 0x20, D_208ECB0, D_208EEB0, v1);
+        emitTexturedSpriteDl(x, (s16)(arg2 - 0x31), 0x20, 0x20, D_208E210, D_208E410, s2);
         break;
     case 0x3E:
         x = arg1 + 3;
-        func_8005A780(x, (s16)(arg2 - 0x31), 0x20, 0x20, D_208EED0, D_208F0D0, v1);
-        func_8005A780(x, (s16)(arg2 - 0x31), 0x20, 0x20, D_208E430, D_208E630, s2);
+        emitTexturedSpriteDl(x, (s16)(arg2 - 0x31), 0x20, 0x20, D_208EED0, D_208F0D0, v1);
+        emitTexturedSpriteDl(x, (s16)(arg2 - 0x31), 0x20, 0x20, D_208E430, D_208E630, s2);
         break;
     case 0x5E:
         x = arg1;
-        func_8005A780(x, (s16)(arg2 - 0x32), 0x20, 0x20, D_208F0F0, D_208F2F0, v1);
-        func_8005A780(x, (s16)(arg2 - 0x32), 0x20, 0x20, D_208E650, D_208E850, s2);
+        emitTexturedSpriteDl(x, (s16)(arg2 - 0x32), 0x20, 0x20, D_208F0F0, D_208F2F0, v1);
+        emitTexturedSpriteDl(x, (s16)(arg2 - 0x32), 0x20, 0x20, D_208E650, D_208E850, s2);
         break;
     case 0x76:
         x = arg1 + 1;
-        func_8005A780(x, (s16)(arg2 - 0x30), 0x20, 0x20, D_208F310, D_208F510, v1);
-        func_8005A780(x, (s16)(arg2 - 0x30), 0x20, 0x20, D_208E870, D_208EA70, s2);
+        emitTexturedSpriteDl(x, (s16)(arg2 - 0x30), 0x20, 0x20, D_208F310, D_208F510, v1);
+        emitTexturedSpriteDl(x, (s16)(arg2 - 0x30), 0x20, 0x20, D_208E870, D_208EA70, s2);
         break;
     default:
         break;

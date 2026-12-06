@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 
 extern void *gfxCursor;
 
-void func_8005A780(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u32 arg6) {
+void emitTexturedSpriteDl(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, u32 arg6) {
     void **__base_D_800AD1E4;
     s32 arg1_copy;
     s16 temp_a0;
