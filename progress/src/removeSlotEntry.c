@@ -6,8 +6,8 @@ typedef struct { u8 w[4]; s8 b; } Bytes5;
 extern u8 *gameState;
 extern u8 D_800BC1D8;
 extern Slot_800BC218 D_800BC218[];
-extern u8 currentSlotIndex;
-extern s8 slotMenuState;
+extern u8 gCurrentSlotIndex;
+extern s8 gSlotMenuState;
 extern u16 D_80247DC8;
 
 void resetRaceState(void *);
@@ -36,7 +36,7 @@ void removeSlotEntry(void) {
     s32 __repair_phase_s1;
     u8 *__repair_phase_p80096A0C;
 
-    __repair_v_1 = currentSlotIndex + 1;
+    __repair_v_1 = gCurrentSlotIndex + 1;
     __repair_phase_v = __repair_v_1;
     __repair_v_1 = __repair_phase_v;
     do { if ((s8)__repair_phase_v < gameState[0x84]) {
@@ -62,7 +62,7 @@ void removeSlotEntry(void) {
         } while ((s8)__repair_v_1 < gameState[0x84]);
     } } while (0);
     __repair_v_1 = 0;
-    currentIndexPtr = &currentSlotIndex;
+    currentIndexPtr = &gCurrentSlotIndex;
     do {
         state3 = gameState;
         entryC = state3 + (s8)__repair_v_1 * 16;
@@ -76,15 +76,15 @@ void removeSlotEntry(void) {
     __repair_phase_p80096A0C[0x84] = __repair_phase_p80096A0C[0x84] - 1;
     resetRaceState(gameState + (gameState[0x84] * 0x510 + 0xA8));
     __repair___repair_v_1_2 = gameState[0x84];
-    if (__repair___repair_v_1_2 == 0 || currentSlotIndex == __repair___repair_v_1_2) {
+    if (__repair___repair_v_1_2 == 0 || gCurrentSlotIndex == __repair___repair_v_1_2) {
         __repair_phase_v = 0xD;
-    } else if ((hasSlotWithId(currentSlotIndex) & 0xFF) != 0) {
+    } else if ((hasSlotWithId(gCurrentSlotIndex) & 0xFF) != 0) {
         advanceSlotSelection();
         goto skip;
     } else {
         __repair_phase_v = 0xA;
     }
-    slotMenuState = __repair_phase_v;
+    gSlotMenuState = __repair_phase_v;
 skip:
     D_80247DC8 = D_80247DC8 - 1;
     refreshSlotEntryFlags();

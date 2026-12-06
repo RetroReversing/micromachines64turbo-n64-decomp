@@ -5,8 +5,8 @@ extern s8 slotEntryPresent[];
 extern s32 slotEntryCount;
 extern s32 D_800BC807;
 extern s32 slotMenuIndex;
-extern s32 slotMenuState;
-/* Advances the slot-menu state machine (slotMenuState) from its current state, selecting free slot entries and playing a cue when the state changes. */ void updateSlotMenuState(s32 arg0, s32 arg1, s32 *record, s32 newState)
+extern s32 gSlotMenuState;
+/* Advances the slot-menu state machine (gSlotMenuState) from its current state, selecting free slot entries and playing a cue when the state changes. */ void updateSlotMenuState(s32 arg0, s32 arg1, s32 *record, s32 newState)
 {
   s8 __repair_narrow_0;
   s32 wide_sum;
@@ -23,8 +23,8 @@ extern s32 slotMenuState;
   nextStateArg = newState;
   recordPtr = record;
   recordOffset = arg1;
-  prevState = *((u8 *) (((char *) (&slotMenuState)) + 0));
-  switch (*((u8 *) (((char *) (&slotMenuState)) + 0)))
+  prevState = *((u8 *) (((char *) (&gSlotMenuState)) + 0));
+  switch (*((u8 *) (((char *) (&gSlotMenuState)) + 0)))
   {
     case 9:
       selectFreeSlotEntry();
@@ -83,12 +83,12 @@ extern s32 slotMenuState;
       }
       while (0);
     }
-      if (((*((u8 *) (0 + ((char *) (&slotMenuState))))) == 9) && ((*((u8 *) (((char *) (&slotMenuState)) + (-0xE9)))) != 0))
+      if (((*((u8 *) (0 + ((char *) (&gSlotMenuState))))) == 9) && ((*((u8 *) (((char *) (&gSlotMenuState)) + (-0xE9)))) != 0))
     {
-      entryOffset = 7 * ((*((u8 *) (((char *) (&slotMenuState)) + (-0xF5)))) * 44);
+      entryOffset = 7 * ((*((u8 *) (((char *) (&gSlotMenuState)) + (-0xF5)))) * 44);
       if ((*((u8 *) (((s8 *) (&slotEntryCount)) - (-entryOffset)))) != 0)
       {
-        *((s8 *) (((char *) (&slotMenuState)) + (-0xF4))) = (s8) ((s8) ((*((u8 *) (((s8 *) (&slotEntryCount)) + entryOffset))) + 1));
+        *((s8 *) (((char *) (&gSlotMenuState)) + (-0xF4))) = (s8) ((s8) ((*((u8 *) (((s8 *) (&slotEntryCount)) + entryOffset))) + 1));
         stepSlotMenuCursor();
       }
       else
@@ -106,13 +106,13 @@ extern s32 slotMenuState;
       break;
 
     case 14:
-      *((u8 *) (((char *) (&slotMenuState)) + 0)) = (u8) 0xC;
+      *((u8 *) (((char *) (&gSlotMenuState)) + 0)) = (u8) 0xC;
       goto block_22;
 
     case 11: {
-      slotRow = (s32)&slotMenuState;
-      if ((*((u8 *) (((char *) (&slotMenuState)) + (-0xE9)))) != 0) {
-        if ((*((u8 *) (((s8 *) (&slotEntryCount)) + ((*((u8 *) (((char *) (&slotMenuState)) + (-0xF5)))) * 0x134)))) != 0) {
+      slotRow = (s32)&gSlotMenuState;
+      if ((*((u8 *) (((char *) (&gSlotMenuState)) + (-0xE9)))) != 0) {
+        if ((*((u8 *) (((s8 *) (&slotEntryCount)) + ((*((u8 *) (((char *) (&gSlotMenuState)) + (-0xF5)))) * 0x134)))) != 0) {
           goto c11_fourteen;
         }
       }
@@ -131,12 +131,12 @@ extern s32 slotMenuState;
     case 13:
 
     case 15:
-      *((u8 *) (((char *) (&slotMenuState)) + 0)) = (u8) 0xB;
+      *((u8 *) (((char *) (&gSlotMenuState)) + 0)) = (u8) 0xB;
       goto block_22;
 
   }
 
-  if ((prevState & 0xFF) != (*((u8 *) (((char *) (&slotMenuState)) + 0))))
+  if ((prevState & 0xFF) != (*((u8 *) (((char *) (&gSlotMenuState)) + 0))))
   {
     playSfx(0);
   }

@@ -14,11 +14,11 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-extern signed char slotMenuState;
+extern signed char gSlotMenuState;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 
 s32 hasSlotWithId();
-extern u8 currentSlotIndex;
+extern u8 gCurrentSlotIndex;
 
 void func_8023E3D4_code_8022EED0(void) {
     s32 var_s0;
@@ -26,9 +26,9 @@ void func_8023E3D4_code_8022EED0(void) {
     signed char *__base_D_800BD09E;
 
 
-    if ((var_s0 = currentSlotIndex) != 0) {
+    if ((var_s0 = gCurrentSlotIndex) != 0) {
         s8 val = 0xA;
-        __base_D_800BD09E = &slotMenuState;
+        __base_D_800BD09E = &gSlotMenuState;
         var_s0 -= 1;
 for (;;)
 {

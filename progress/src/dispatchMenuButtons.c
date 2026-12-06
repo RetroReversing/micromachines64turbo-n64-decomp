@@ -8,7 +8,7 @@ s32 cancelMenuSlotSelection();
 s32 commitMenuSlotSelection();
 s32 advanceMenuStateMachine();
 s32 handleSlotMenuState();
-s32 func_80240B00_code_8022EED0();
+s32 stepSlotMenuState();
 s32 updateSlotMenuState();
 s32 advanceSlotMenuState();
 extern u8 menuStates[];
@@ -79,6 +79,6 @@ dispatchMenuButtons(void)
     }
     if ((buttons & 0x400) || (held & 2))
     {
-        func_80240B00_code_8022EED0();
+        stepSlotMenuState();
     }
 }

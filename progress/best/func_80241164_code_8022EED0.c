@@ -29,7 +29,7 @@ extern u8 D_800BC806;
 extern u8 D_800BC807;
 extern u8 slotMenuIndex;
 extern u8 D_800BCFB4;
-extern char slotMenuState;
+extern char gSlotMenuState;
 extern s16 D_80107EA8;
 extern s32 D_8022EA14;
 extern s32 D_8022EA18;
@@ -104,16 +104,16 @@ void func_80241164_code_8022EED0(unsigned int arg0)
   setHudElementPos(&D_800BBE50, var_a1 >> 0x10, 0);
   temp_a0 = ((char *) (&D_800BCFB4)) + 3;
   drawHudText(((char *) (&D_800BCFB4)) + 3, (((char *) (&D_800BCFB4)) + 3) - 0x1167, 0);
-  if ((*((u8 *) (((s8 *) (&slotMenuState)) + 0))) == 0x16)
+  if ((*((u8 *) (((s8 *) (&gSlotMenuState)) + 0))) == 0x16)
   {
-    func_800577C0((&slotMenuState) - 0x126E, 0x80, 0x80, 0x80, 0, 0x1000);
-    drawHudText(getHudString(0x9F), (&slotMenuState) - 0x126E, 0);
+    func_800577C0((&gSlotMenuState) - 0x126E, 0x80, 0x80, 0x80, 0, 0x1000);
+    drawHudText(getHudString(0x9F), (&gSlotMenuState) - 0x126E, 0);
     return;
   }
-  if ((*((u8 *) (&slotMenuState))) == 0x17)
+  if ((*((u8 *) (&gSlotMenuState))) == 0x17)
   {
-    func_800577C0((&slotMenuState) - 0x126E, 0x80, 0x80, 0x80, 0, 0x1000);
-    drawHudText(getHudString(0x53), (&slotMenuState) - 0x126E, 0);
+    func_800577C0((&gSlotMenuState) - 0x126E, 0x80, 0x80, 0x80, 0, 0x1000);
+    drawHudText(getHudString(0x53), (&gSlotMenuState) - 0x126E, 0);
     return;
   }
   {
@@ -123,30 +123,30 @@ void func_80241164_code_8022EED0(unsigned int arg0)
       func_800577C0(&D_800BBE30, 0x80, 0x80, 0x80, 0, 0x1000);
       setHudElementPos(&D_800BBE30, (s16) arg0, 0);
       drawHudText(getHudString(0x9C), &D_800BBE30, 0xFFFF);
-      drawPulsingHighlight((&slotMenuState) - 0xC3E, (*((u8 *) (((s8 *) (&slotMenuState)) + 0))) == 0xE, 0x1000);
-      func_8022489C_code_80222D60((&slotMenuState) - 0xC3E, arg0, 0);
-      drawMenuCursor(getHudString(0x9D), (&slotMenuState) - 0xC3E, 0xFFFF);
-      drawPulsingHighlight((&slotMenuState) - 0xC06, (*((u8 *) (((s8 *) (&slotMenuState)) + 0))) == 0xB, 0x1000);
-      func_8022489C_code_80222D60((&slotMenuState) - 0xC06, arg0, 0);
-      drawMenuCursor(&D_8022EA14, (&slotMenuState) - 0xC06, 0xFFFF);
-      drawPulsingHighlight((&slotMenuState) - 0xC76, (*((u8 *) (((s8 *) (&slotMenuState)) + 0))) == 0xC, 0x1000);
-      func_8022489C_code_80222D60((&slotMenuState) - 0xC76, arg0, 0);
+      drawPulsingHighlight((&gSlotMenuState) - 0xC3E, (*((u8 *) (((s8 *) (&gSlotMenuState)) + 0))) == 0xE, 0x1000);
+      func_8022489C_code_80222D60((&gSlotMenuState) - 0xC3E, arg0, 0);
+      drawMenuCursor(getHudString(0x9D), (&gSlotMenuState) - 0xC3E, 0xFFFF);
+      drawPulsingHighlight((&gSlotMenuState) - 0xC06, (*((u8 *) (((s8 *) (&gSlotMenuState)) + 0))) == 0xB, 0x1000);
+      func_8022489C_code_80222D60((&gSlotMenuState) - 0xC06, arg0, 0);
+      drawMenuCursor(&D_8022EA14, (&gSlotMenuState) - 0xC06, 0xFFFF);
+      drawPulsingHighlight((&gSlotMenuState) - 0xC76, (*((u8 *) (((s8 *) (&gSlotMenuState)) + 0))) == 0xC, 0x1000);
+      func_8022489C_code_80222D60((&gSlotMenuState) - 0xC76, arg0, 0);
       var_a0_2 = &D_8022EA18;
-      var_a1_3 = (&slotMenuState) - 0xC76;
+      var_a1_3 = (&gSlotMenuState) - 0xC76;
       {
         drawMenuCursor(var_a0_2, var_a1_3, 0xFFFF);
         return;
       }
     }
     var_s3 = 0;
-    if ((*((u8 *) (((s8 *) (&slotMenuState)) + 0))) != 4)
+    if ((*((u8 *) (((s8 *) (&gSlotMenuState)) + 0))) != 4)
     {
       var_s0 = 0;
-      if ((*((u8 *) (((s8 *) (&slotMenuState)) + (-0xE9)))) == 0)
+      if ((*((u8 *) (((s8 *) (&gSlotMenuState)) + (-0xE9)))) == 0)
       {
-        s32 trackIndex = ((u8 *) (&slotMenuState))[-0xF5];
+        s32 trackIndex = ((u8 *) (&gSlotMenuState))[-0xF5];
         temp_v1_2 = trackIndex * 0x134;
-        if ((((u32) ((*((&D_800BC807) + temp_v1_2)) - 1)) < 2U) && (((*((&slotCapacity) + temp_v1_2)) == 0) || (func_800366F0(*((u8 *) (((s8 *) (&slotMenuState)) + (-0xF5)))) < 8)))
+        if ((((u32) ((*((&D_800BC807) + temp_v1_2)) - 1)) < 2U) && (((*((&slotCapacity) + temp_v1_2)) == 0) || (func_800366F0(*((u8 *) (((s8 *) (&gSlotMenuState)) + (-0xF5)))) < 8)))
         {
           var_s0 = 1;
         }
@@ -175,23 +175,23 @@ void func_80241164_code_8022EED0(unsigned int arg0)
         {
           var_s2 = 0xFF;
         }
-        temp_v1 = *((u8 *) (&slotMenuState));
+        temp_v1 = *((u8 *) (&gSlotMenuState));
         if (temp_v1 < 0x14)
         {
           if (temp_v1 >= 0x10)
           {
             u8 *trackData;
             s32 track;
-            temp_a0_2 = (var_s3 * 0xF) + ((*((u8 *) (((s8 *) (&slotMenuState)) + (-0xF5)))) * 0x134);
+            temp_a0_2 = (var_s3 * 0xF) + ((*((u8 *) (((s8 *) (&gSlotMenuState)) + (-0xF5)))) * 0x134);
             trackData = (u8 *) gameState;
-            track = ((u8 *) (&slotMenuState))[-0xF3];
+            track = ((u8 *) (&gSlotMenuState))[-0xF3];
             temp_a2 = inline_fn2(track);
             temp_a1 = trackData + temp_a2;
             if ((((((&slotEntryId0)[temp_a0_2] == ((u8 *) temp_a1)[0x2929]) && ((&slotEntryId1)[temp_a0_2] == ((u8 *) temp_a1)[0x292A])) && ((&slotEntryId2)[temp_a0_2] == ((u8 *) temp_a1)[0x292B])) && ((&slotEntryId3)[temp_a0_2] == ((u8 *) temp_a1)[0x292C])) && trackData[(track * 0x510) + 0xB3])
             {
               do
               {
-                var_s2 = getHudSlotValue(((u8 *) (&slotMenuState))[-0xF0]);
+                var_s2 = getHudSlotValue(((u8 *) (&gSlotMenuState))[-0xF0]);
               }
               while (0);
             }
@@ -239,16 +239,16 @@ void func_80241164_code_8022EED0(unsigned int arg0)
       temp_v0 = ++var_s3;
     }
     while (((s8) temp_v0) < 0x10);
-    drawPulsingHighlight((&slotMenuState) - 0xC06, (*((u8 *) (((s8 *) (&slotMenuState)) + 0))) == 0xB, 0x1000);
-    func_8022489C_code_80222D60((&slotMenuState) - 0xC06, arg0, 0);
-    drawMenuCursor(&D_8022EA14, (&slotMenuState) - 0xC06, 0xFFFF);
-    drawPulsingHighlight((&slotMenuState) - 0xC76, (*((u8 *) (((s8 *) (&slotMenuState)) + 0))) == 0xC, 0x1000);
-    func_8022489C_code_80222D60((&slotMenuState) - 0xC76, arg0, 0);
-    drawMenuCursor(&D_8022EA18, (&slotMenuState) - 0xC76, 0xFFFF);
-    func_8022489C_code_80222D60((&slotMenuState) - 0xC3E, arg0, 0);
-    if ((*((u8 *) (((s8 *) (&slotMenuState)) + (-0xE9)))) != 0)
+    drawPulsingHighlight((&gSlotMenuState) - 0xC06, (*((u8 *) (((s8 *) (&gSlotMenuState)) + 0))) == 0xB, 0x1000);
+    func_8022489C_code_80222D60((&gSlotMenuState) - 0xC06, arg0, 0);
+    drawMenuCursor(&D_8022EA14, (&gSlotMenuState) - 0xC06, 0xFFFF);
+    drawPulsingHighlight((&gSlotMenuState) - 0xC76, (*((u8 *) (((s8 *) (&gSlotMenuState)) + 0))) == 0xC, 0x1000);
+    func_8022489C_code_80222D60((&gSlotMenuState) - 0xC76, arg0, 0);
+    drawMenuCursor(&D_8022EA18, (&gSlotMenuState) - 0xC76, 0xFFFF);
+    func_8022489C_code_80222D60((&gSlotMenuState) - 0xC3E, arg0, 0);
+    if ((*((u8 *) (((s8 *) (&gSlotMenuState)) + (-0xE9)))) != 0)
     {
-      if ((*((u8 *) (((u8 *) (&slotEntryCount)) + ((*((u8 *) (((s8 *) (&slotMenuState)) + (-0xF5)))) * 0x134)))) == 0)
+      if ((*((u8 *) (((u8 *) (&slotEntryCount)) + ((*((u8 *) (((s8 *) (&gSlotMenuState)) + (-0xF5)))) * 0x134)))) == 0)
       {
         if (((u32) D_80247E18) < 0xFU)
         {
@@ -264,9 +264,9 @@ void func_80241164_code_8022EED0(unsigned int arg0)
           return;
         }
       }
-      drawPulsingHighlight((&slotMenuState) - 0xC3E, (*((u8 *) (((s8 *) (&slotMenuState)) + 0))) == 0xE, 0x1000);
+      drawPulsingHighlight((&gSlotMenuState) - 0xC3E, (*((u8 *) (((s8 *) (&gSlotMenuState)) + 0))) == 0xE, 0x1000);
       var_a0_2 = getHudString(0xA2);
-      var_a1_3 = (&slotMenuState) - 0xC3E;
+      var_a1_3 = (&gSlotMenuState) - 0xC3E;
       drawMenuCursor(var_a0_2, var_a1_3, 0xFFFF);
       return;
     }
@@ -288,10 +288,10 @@ void func_80241164_code_8022EED0(unsigned int arg0)
     var_a2 = 0xFFFF;
     goto block_58;
   }
-  func_800577C0((&slotMenuState) - 0x126E, 0x80, 0x80, 0x80, 0, 0x1000);
+  func_800577C0((&gSlotMenuState) - 0x126E, 0x80, 0x80, 0x80, 0, 0x1000);
   var_a0 = getHudString(0x53);
   var_a2 = 0;
-  var_a1_2 = (&slotMenuState) - 0x126E;
+  var_a1_2 = (&gSlotMenuState) - 0x126E;
   block_58:
   drawHudText(var_a0, var_a1_2, var_a2);
 

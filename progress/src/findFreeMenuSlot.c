@@ -1,6 +1,6 @@
 extern u8 slotEntryCount[];
 extern u8 slotEntryPresent[];
-extern u8 slotMenuState;
+extern u8 gSlotMenuState;
 extern u8 slotMenuIndex;
 extern u8 slotMenuCursor;
 void playSfx(s32 arg0);
@@ -56,6 +56,6 @@ s32 __repair_phase_a0;
     if (__repair_phase_a0 < slotEntryCount[__repair_phase_off]) goto L72B;
  L6BC:
     v0 = pass + 1; pass = v0; if ((s8)pass < 2) goto L720;
-    v0=14; slotMenuState=v0;
+    v0=14; gSlotMenuState=v0;
 }
 

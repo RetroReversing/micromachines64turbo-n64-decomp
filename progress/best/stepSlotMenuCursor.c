@@ -1,6 +1,6 @@
 extern u8 slotEntryCount[];
 extern u8 slotEntryPresent[];
-extern u8 slotMenuState;
+extern u8 gSlotMenuState;
 extern u8 slotMenuIndex;
 extern u8 slotMenuCursor;
 void playSfx(s32 arg0);

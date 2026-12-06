@@ -7,10 +7,10 @@ extern u8 slotCapacity;
 extern u8 slotEntryCount;
 extern u8 D_800BC807;
 extern u8 slotMenuIndex;
-extern u8 currentSlotIndex[];
+extern u8 gCurrentSlotIndex[];
 extern s32 D_800BCFB4;
-extern u8 slotMenuState[];
-/* Runs the action for the current slot-menu state (slotMenuState), stepping the cursor or selecting a slot entry, and plays a cue when the state value changes. */
+extern u8 gSlotMenuState[];
+/* Runs the action for the current slot-menu state (gSlotMenuState), stepping the cursor or selecting a slot entry, and plays a cue when the state value changes. */
 void handleSlotMenuState(void *menuContext)
 {
   u8 prevSlotIndex;
@@ -21,16 +21,16 @@ void handleSlotMenuState(void *menuContext)
   u8 stateAtEntry;
   char stateCopy;
   cursorPtr = menuContext;
-  stateAtEntry = slotMenuState[0];
+  stateAtEntry = gSlotMenuState[0];
   stateValue = stateAtEntry;
-  switch (slotMenuState[0])
+  switch (gSlotMenuState[0])
   {
     case 10:
       stateCopy = stateValue & 0xFF;
-      prevSlotIndex = currentSlotIndex[0] & 0xFF;
+      prevSlotIndex = gCurrentSlotIndex[0] & 0xFF;
       func_8023E3D4_code_8022EED0();
       stateValue = stateCopy;
-      if (prevSlotIndex != currentSlotIndex[0])
+      if (prevSlotIndex != gCurrentSlotIndex[0])
     {
       playSfx(0);
       stateValue = stateValue & 0xFF;
@@ -112,7 +112,7 @@ void handleSlotMenuState(void *menuContext)
 
   }
 
-  if (stateValue != slotMenuState[0])
+  if (stateValue != gSlotMenuState[0])
   {
     playSfx(0);
   }

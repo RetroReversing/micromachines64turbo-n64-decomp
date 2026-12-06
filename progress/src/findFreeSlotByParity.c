@@ -4,7 +4,7 @@ extern u8 slotEntryPresent[];
 extern u8 slotEntryCount[];
 extern s8 slotMenuIndex;
 extern u8 slotMenuCursor;
-extern s8 slotMenuState;
+extern s8 gSlotMenuState;
 
 /* Searches the current menu for a free slot, probing with stride 2 from the cursor's parity; on success it plays a sound, sets menu state 9 and moves the cursor there. If none is free and a slot id is missing, it sets menu state 10. */ void findFreeSlotByParity(s32 slotIndex, s8 probe) {
     s32 menuBase;
@@ -51,6 +51,6 @@ block_8:
         }
     }
     if (hasMissingSlotId() & 0xFF) {
-        slotMenuState = 0xA;
+        gSlotMenuState = 0xA;
     }
 }
