@@ -18,26 +18,26 @@ extern f32 m2c_fbits;
 
 extern s32 gameState;
 
-void computeSaveSlotChecksum(s8 arg0, void *arg1, u8 arg2) {
-    s32 var_a2;
-    u8 *var_a0;
-    int temp;
-    int temp2;
+/* Computes a 3-byte checksum over the 4 bytes of a save slot record in gameState, starting from seed; checksum[0] is an XOR, checksum[1] a sum, and checksum[2] a sum weighted by position. */ void computeSaveSlotChecksum(s8 slotIndex, void *checksum, u8 seed) {
+    s32 i;
+    u8 *src;
+    int slotData;
+    int slotOffset;
 
     do {
-    temp2 = (arg0 * 0x510) + 0xA8;
-    temp = temp2 + gameState;
-    M2C_FIELD(arg1, u8 *, 2) = arg2;
-    M2C_FIELD(arg1, u8 *, 1) = arg2;
-    M2C_FIELD(arg1, u8 *, 0) = arg2;
-    var_a2 = 0;
-    var_a0 = temp;
+    slotOffset = (slotIndex * 0x510) + 0xA8;
+    slotData = slotOffset + gameState;
+    M2C_FIELD(checksum, u8 *, 2) = seed;
+    M2C_FIELD(checksum, u8 *, 1) = seed;
+    M2C_FIELD(checksum, u8 *, 0) = seed;
+    i = 0;
+    src = slotData;
     } while (0);
     do {
-        M2C_FIELD(arg1, u8 *, 0) = (u8) (M2C_FIELD(arg1, u8 *, 0) ^ *var_a0);
-        M2C_FIELD(arg1, u8 *, 1) = (u8) (M2C_FIELD(arg1, u8 *, 1) + *var_a0);
-        M2C_FIELD(arg1, u8 *, 2) = (u8) (M2C_FIELD(arg1, u8 *, 2) + (*var_a0 * (var_a2 & 7)));
-        var_a2 += 1;
-        var_a0 += 1;
-    } while ((u32) (var_a2 & 0xFF) < 4U);
+        M2C_FIELD(checksum, u8 *, 0) = (u8) (M2C_FIELD(checksum, u8 *, 0) ^ *src);
+        M2C_FIELD(checksum, u8 *, 1) = (u8) (M2C_FIELD(checksum, u8 *, 1) + *src);
+        M2C_FIELD(checksum, u8 *, 2) = (u8) (M2C_FIELD(checksum, u8 *, 2) + (*src * (i & 7)));
+        i += 1;
+        src += 1;
+    } while ((u32) (i & 0xFF) < 4U);
 }
