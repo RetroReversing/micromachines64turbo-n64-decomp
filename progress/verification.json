@@ -26030,6 +26030,78 @@
    "unit": "code_8004351C_021564",
    "mode": "rom"
   },
+  "takeFreeSlot": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "9672fa010a06adf01074c9720ee46031f5d9e101"
+   },
+   "symbols_sha256": "45a9e4c1bcdae86419d1cf1d2129b1330b850418cbe793af1f072f7d7f0044ff",
+   "recorded_at": 1796551481.9635441,
+   "attempt_id": 1236950660323,
+   "source_sha256": "a31724a27ff1513ac88b55c1c5340018659666124cb9401784fd404a87e243de",
+   "header_sha256": "504187d70e36a4da210d37cbf0a144e4c4647a3e4f18ef56defab1fa84341e64",
+   "context_version": 1277,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O1",
+     "-g"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O1",
+      "-g"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "9672fa010a06adf01074c9720ee46031f5d9e101",
+     "game_code": "NV3E",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "",
+    "scoring_revision": "fa40ffae2e724e6ce8d22706624dee1f28e99880f0398aedf57b50ebe1d4711f",
+    "context_sha256": "504187d70e36a4da210d37cbf0a144e4c4647a3e4f18ef56defab1fa84341e64"
+   },
+   "target_sha256": "c85fa020530a56c6834beece849addf8b896067b033a89a2a3dc6874dcd02d2b",
+   "relocations_sha256": "5cb22a7e083e38af58d70d4ec89cc810b28d648df74e8c084d402332a6eb8d13",
+   "vram": 2147770908,
+   "unit": "code_8004351C_02161C",
+   "mode": "rom"
+  },
   "releaseCollisionNodeCopy": {
    "format": 1,
    "verdict": "exact",
@@ -122373,6 +122445,7 @@
   "2839f492033c8de6606ba283126129685eb53d0555908695feaa789c285bd61f": "void buildRotationMatrix(void *arg0, void *arg1);\ns32 multiplyMatrixInPlace(s32 arg0, s32 arg1);\nextern char transformSlots[];\n\n/* Builds a rotation matrix from rotation and multiplies it into the transform of slot slotIndex, in place. */\nvoid applyRotationToTransformSlot(s32 slotIndex, void *rotation) {\n    char rotMatrix[0x20];\n    s32 slot;\n\n    slot = slotIndex * 0x54 + (s32)transformSlots;\n    buildRotationMatrix(rotation, rotMatrix);\n    multiplyMatrixInPlace(slot, rotMatrix);\n}\n",
   "875688dcee5e5dd832fb126642600d26981690bef022904d9ebefba78eb86c5e": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\ns32 multiplyMatrixInPlace();\nextern char transformSlots[];\n\n/* Multiplies the 0x54-byte matrix stored in the given transform slot in place. */ /* Multiplies the 0x54-byte matrix stored in the given transform slot into the current view matrix. */ void updateTransformSlot(s32 slotIndex) {\n    multiplyMatrixInPlace((slotIndex * 0x54) + transformSlots);\n}\n",
   "bc42824f4fe9a132d70fac3920f468e0f4b08115a180961c96f7c7b839029ae7": "extern s32 D_80094430;\nextern s32 *slotPoolHeaderPtr;\nextern s32 collisionNodeList;\nextern char slotPoolHeader[];\nextern char slotDataPool[];\nextern char D_801D9238[];\nextern char D_801D9240[];\nextern char D_801D9292[];\nextern char D_801D9294[];\nextern char D_801D9298[];\n\n/* Initializes the 150 slot data entries as a free list, resets the slot pool header pointer, and clears the collision node list. */\nvoid initSlotDataPool(void) {\n    s32 i;\n    s32 off;\n\n    i = 0;\n    do {\n        off = (i * 0x10 - i) * 8;\n        *(s32 *)(D_801D9240 + off) = (s32)D_801D9298 + off;\n        *(s32 *)(slotDataPool + off) = -1;\n        *(u8 *)(D_801D9294 + off) = 0xFF;\n        *(u8 *)(D_801D9292 + off) = 0;\n        *(s32 *)(D_801D9238 + off) = 0x190;\n        i++;\n    } while (i < 0x96);\n    {\n        s32 j;\n        j = (i - 1) * 0x78;\n        *(s32 *)(D_801D9240 + j) = 0;\n    }\n    slotPoolHeaderPtr = (s32 *)slotPoolHeader;\n    collisionNodeList = 0;\n    D_80094430 = 0;\n}\n",
+  "a31724a27ff1513ac88b55c1c5340018659666124cb9401784fd404a87e243de": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nextern void *freeSlotList;\nextern void *collisionNodeList;\n\n/* Pops the head of the free slot list and pushes it onto the collision node list; returns the slot. */ s32 takeFreeSlot(void) {\n    void *slot;\n\n    slot = freeSlotList;\n    freeSlotList = M2C_FIELD(slot, M2C_UNK **, 0x20);\n    M2C_FIELD(slot, M2C_UNK **, 0x20) = (void *) collisionNodeList;\n    collisionNodeList = slot;\n    return (s32) slot;\n}\n",
   "a0d7d58c9d3e305a335dca4bffc0e651f1b439482e68c41ee43a1f3376fe1259": "typedef struct Node {\n    char pad[0x20];\n    struct Node *next;\n} Node;\nextern Node *collisionNodeList;\nextern Node *slotPoolHeaderPtr;\n/* Unlinks node from collisionNodeList and pushes it onto slotPoolHeaderPtr. Same code as releaseCollisionNode. */ void releaseCollisionNodeCopy(Node *node) {\n    Node *prev;\n    prev = collisionNodeList;\n    if (prev == node) {\n        collisionNodeList = node->next;\n    } else {\n        while (prev->next != node) {\n            prev = prev->next;\n        }\n        prev->next = node->next;\n    }\n    node->next = slotPoolHeaderPtr;\n    slotPoolHeaderPtr = node;\n}\n",
   "f70e5ec96b43a58281fdc9b1a5662c422abdc330a87256cbbe234aec9f523cfe": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nvoid *func_8004621C();                              /* extern */\ns32 func_8004AAC0(s16 *, void *);               /* extern */\ns32 func_8004B210(void *, s32 *);               /* extern */\nextern f32 D_80026AD0;\nextern f32 D_80026AD4;\nextern f32 D_80026AD8;\nextern s32 D_800B2F50;\nextern s32 D_80209534;\ntypedef struct { u32 f0; u8 pad[20]; } Slot_80209538;\nextern Slot_80209538 D_80209538[];\nextern s32 D_8020953C;\n\n/* Creates a track marker object for one track node: sets its start and end positions, scales it from the node's length, and stores the owner and vertical offset. */ void *createTrackMarkerObject(s32 trackIndex, void *startPos, void *endPos, void *owner) {\n    s16 offsetVec[3];\n    s32 scaleVec[3];\n    f32 trackLength;\n    s32 markerY;\n    s32 scaleComponent;\n    s32 recordOffset;\n    s32 markerScale;\n    s32 doubledIndex;\n    void *subObj;\n    void *marker;\n\n    marker = func_8004621C();\n    (*(u16 *)((s8 *)marker + 0)) = (u16) (*(u16 *)((s8 *)startPos + 0));\n    (*(u16 *)((s8 *)marker + 2)) = (u16) (*(u16 *)((s8 *)startPos + 2));\n    (*(u16 *)((s8 *)marker + 4)) = (u16) (*(u16 *)((s8 *)startPos + 4));\n    (*(u16 *)((s8 *)marker + 8)) = (u16) (*(u16 *)((s8 *)endPos + 0));\n    (*(u16 *)((s8 *)marker + 0xA)) = (u16) (*(u16 *)((s8 *)endPos + 2));\n    (*(u16 *)((s8 *)marker + 0xC)) = (u16) (*(u16 *)((s8 *)endPos + 4));\n    (*(s32 *)((s8 *)marker + 0x10)) = trackIndex;\n    trackLength = (*(f32 *)((s8 *)((trackIndex * 8) + D_800B2F50) + 0));\n    if ((((*(f32 *)((s8 *)((trackIndex * 8) + D_800B2F50) + 4)) * D_80026AD0) / trackLength) < D_80026AD4) {\n        (*(s32 *)((s8 *)marker + 0x18)) = (s32) ((trackLength * D_80026AD8) / D_80026AD0);\n        doubledIndex = trackIndex * 2;\n    } else {\n        (*(s32 *)((s8 *)marker + 0x18)) = (s32) trackLength;\n        doubledIndex = trackIndex * 2;\n    }\n    recordOffset = (doubledIndex + trackIndex) * 8;\n    \n    markerScale = 0x1000;\n    if (*(s32 *)((s8 *)&D_8020953C + recordOffset) != 0) {\n        markerScale = *(s32 *)((s8 *)&D_80209534 + recordOffset);\n    }\n    markerScale = markerScale * 0x10CC / 4096;\n    (*(s32 *)((s8 *)marker + 0x1C)) = markerScale;\n    offsetVec[0] = 0;\n    offsetVec[1] = 0;\n    offsetVec[2] = -(s16) (*(u16 *)((s8 *)marker + 4));\n    subObj = marker + 0x24;\n    { void *__fence_temp_s0; do { __fence_temp_s0 = subObj; } while (0); func_8004AAC0(offsetVec, __fence_temp_s0); }\n    scaleComponent = 0x01000000 / markerScale;\n    scaleVec[0] = scaleComponent;\n    scaleVec[1] = scaleComponent;\n    scaleVec[2] = scaleComponent;\n    func_8004B210(subObj, scaleVec);\n    offsetVec[0] = 0;\n    offsetVec[1] = 0;\n    offsetVec[2] = (*(u16 *)((s8 *)marker + 4));\n    func_8004AAC0(offsetVec, marker + 0x44);\n    D_80209538[trackIndex].f0 = markerScale;\n    markerY = (*(s16 *)((s8 *)owner + 0xB4));\n    if ((*(u16 *)((s8 *)owner + 0xB2)) != 0) {\n        markerY -= 0x1E;\n    }\n    (*(s16 *)((s8 *)marker + 0x6C)) = markerY;\n    (*(s32 **)((s8 *)marker + 0x68)) = owner;\n    (*(s8 *)((s8 *)marker + 0x6E)) = 1;\n    return marker;\n}\n",
   "4e13fea8f1e079c3afbe27979d9fc72a24ac1766efa2bd825262570283d6c9a3": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK setTransformSlotPose(s32);                         /* extern */\n\n/* Copies the position from pos into the slot's 0x8 fields and the offset from offsetVec into its 0x0 fields, then applies the slot pose when its index at 0x14 is valid. */\nvoid updatePoseSlotVectors(void *poseSlot, void *pos, void *offsetVec) {\n    s32 slotIndex;\n\n    M2C_FIELD(poseSlot, u16 *, 8) = (u16) M2C_FIELD(pos, u16 *, 0);\n    M2C_FIELD(poseSlot, u16 *, 0xA) = (u16) M2C_FIELD(pos, u16 *, 2);\n    M2C_FIELD(poseSlot, u16 *, 0xC) = (u16) M2C_FIELD(pos, u16 *, 4);\n    M2C_FIELD(poseSlot, u16 *, 0) = (u16) M2C_FIELD(offsetVec, u16 *, 0);\n    M2C_FIELD(poseSlot, u16 *, 2) = (u16) M2C_FIELD(offsetVec, u16 *, 2);\n    M2C_FIELD(poseSlot, u16 *, 4) = (u16) M2C_FIELD(offsetVec, u16 *, 4);\n    slotIndex = M2C_FIELD(poseSlot, s32 *, 0x14);\n    if (slotIndex >= 0) {\n        setTransformSlotPose(slotIndex);\n    }\n}\n",

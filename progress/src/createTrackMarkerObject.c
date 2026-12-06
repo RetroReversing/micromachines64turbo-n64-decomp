@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8004621C();                              /* extern */
+void *takeFreeSlot();                              /* extern */
 s32 buildRotationMatrix(s16 *, void *);               /* extern */
 s32 scaleThreeVec3ByAxis(void *, s32 *);               /* extern */
 extern f32 D_80026AD0;
@@ -36,7 +36,7 @@ extern s32 D_8020953C;
     void *subObj;
     void *marker;
 
-    marker = func_8004621C();
+    marker = takeFreeSlot();
     (*(u16 *)((s8 *)marker + 0)) = (u16) (*(u16 *)((s8 *)startPos + 0));
     (*(u16 *)((s8 *)marker + 2)) = (u16) (*(u16 *)((s8 *)startPos + 2));
     (*(u16 *)((s8 *)marker + 4)) = (u16) (*(u16 *)((s8 *)startPos + 4));

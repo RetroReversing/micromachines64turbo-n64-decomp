@@ -3,8 +3,8 @@ typedef struct Node {
     struct Node *next;
 } Node;
 extern Node *collisionNodeList;
-extern Node *slotPoolHeaderPtr;
-/* Unlinks node from collisionNodeList and pushes it onto slotPoolHeaderPtr. Same code as releaseCollisionNode. */ void releaseCollisionNodeCopy(Node *node) {
+extern Node *freeSlotList;
+/* Unlinks node from collisionNodeList and pushes it onto freeSlotList. Same code as releaseCollisionNode. */ void releaseCollisionNodeCopy(Node *node) {
     Node *prev;
     prev = collisionNodeList;
     if (prev == node) {
@@ -15,6 +15,6 @@ extern Node *slotPoolHeaderPtr;
         }
         prev->next = node->next;
     }
-    node->next = slotPoolHeaderPtr;
-    slotPoolHeaderPtr = node;
+    node->next = freeSlotList;
+    freeSlotList = node;
 }

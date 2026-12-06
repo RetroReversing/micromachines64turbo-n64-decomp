@@ -1,5 +1,5 @@
 extern s32 D_80094430;
-extern s32 *slotPoolHeaderPtr;
+extern s32 *freeSlotList;
 extern s32 collisionNodeList;
 extern char slotPoolHeader[];
 extern char slotDataPool[];
@@ -29,7 +29,7 @@ void initSlotDataPool(void) {
         j = (i - 1) * 0x78;
         *(s32 *)(D_801D9240 + j) = 0;
     }
-    slotPoolHeaderPtr = (s32 *)slotPoolHeader;
+    freeSlotList = (s32 *)slotPoolHeader;
     collisionNodeList = 0;
     D_80094430 = 0;
 }

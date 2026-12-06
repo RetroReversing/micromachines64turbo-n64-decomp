@@ -4,7 +4,7 @@ typedef struct Node {
     struct Node *next;
 } Node;
 extern Node *collisionNodeList;
-extern Node *slotPoolHeaderPtr;
+extern Node *freeSlotList;
 /* Unlinks a node from collisionNodeList and pushes it onto the slot pool free list. */ void releaseCollisionNode(Node *node) {
     Node *cursor;
     cursor = collisionNodeList;
@@ -16,6 +16,6 @@ extern Node *slotPoolHeaderPtr;
         }
         cursor->next = node->next;
     }
-    node->next = slotPoolHeaderPtr;
-    slotPoolHeaderPtr = node;
+    node->next = freeSlotList;
+    freeSlotList = node;
 }

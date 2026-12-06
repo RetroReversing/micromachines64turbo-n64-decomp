@@ -12,15 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *slotPoolHeaderPtr;
+extern void *freeSlotList;
 extern void *collisionNodeList;
 
-s32 func_8004621C(void) {
-    void *temp_v0;
+/* Pops the head of the free slot list and pushes it onto the collision node list; returns the slot. */ s32 takeFreeSlot(void) {
+    void *slot;
 
-    temp_v0 = slotPoolHeaderPtr;
-    slotPoolHeaderPtr = M2C_FIELD(temp_v0, M2C_UNK **, 0x20);
-    M2C_FIELD(temp_v0, M2C_UNK **, 0x20) = (void *) collisionNodeList;
-    collisionNodeList = temp_v0;
-    return (s32) temp_v0;
+    slot = freeSlotList;
+    freeSlotList = M2C_FIELD(slot, M2C_UNK **, 0x20);
+    M2C_FIELD(slot, M2C_UNK **, 0x20) = (void *) collisionNodeList;
+    collisionNodeList = slot;
+    return (s32) slot;
 }
