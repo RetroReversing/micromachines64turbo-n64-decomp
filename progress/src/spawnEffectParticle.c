@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 
 u32 lcgRandomMod(u32); /* matched callee */
 void * allocObjectNode(void); /* matched callee */
-void *func_800D73D4(void *arg0, void *arg1, s16 arg2, s8 arg3) {
+void *spawnEffectParticle(void *arg0, void *arg1, s16 arg2, s8 arg3) {
     void *temp_v0;
     void *var_v0;
 

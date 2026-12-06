@@ -3,7 +3,7 @@ extern void func_80068BF8(void *);
 extern void func_80038B7C(void *);
 extern void func_80038B58(void *);
 extern void func_800603A8(s16, s16, s16, s32);
-extern s32 func_800D73D4(void *, void *, s16, u8);
+extern s32 spawnEffectParticle(void *, void *, s16, u8);
 
 /* Runs one tick of an effect emitter: spawns child effects every other tick up to a cap, steps its timer, and frees all children when its lifetime ends. */ void updateEffectEmitter(void *arg0)
 {
@@ -58,7 +58,7 @@ extern s32 func_800D73D4(void *, void *, s16, u8);
         tickCount = *(u16 *)((char *)arg0 + 0x1BC) + 1;
         *(u16 *)((char *)arg0 + 0x1BC) = tickCount;
         if ((s16)tickCount == 1) {
-            spawnedChild = func_800D73D4((char *)arg0 + 0xD4, arg0, *(s16 *)((char *)arg0 + 0x1C8), *(u8 *)((char *)arg0 + 0x137));
+            spawnedChild = spawnEffectParticle((char *)arg0 + 0xD4, arg0, *(s16 *)((char *)arg0 + 0x1C8), *(u8 *)((char *)arg0 + 0x137));
             timerStep = *(s16 *)((char *)arg0 + 0x1C0);
             tickCount = timerStep + 1;
             *(s16 *)((char *)arg0 + 0x1C0) = tickCount;
