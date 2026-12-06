@@ -1,9 +1,9 @@
 s8 gameCharToAscii(u8);
-void copyGameStringToAscii(u8 *arg0, s8 *arg1) {
-    if (arg0 != NULL) {
-        while (*arg0 != 0) {
-            *arg1++ = gameCharToAscii(*arg0++);
+/* Copies a zero-terminated game-font string from src into dst as ASCII, converting each character with gameCharToAscii, and terminates dst. A NULL src yields an empty string. */ void copyGameStringToAscii(u8 *src, s8 *dst) {
+    if (src != NULL) {
+        while (*src != 0) {
+            *dst++ = gameCharToAscii(*src++);
         }
     }
-    *arg1 = 0;
+    *dst = 0;
 }
