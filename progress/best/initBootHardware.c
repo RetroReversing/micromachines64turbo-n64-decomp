@@ -20,7 +20,7 @@ typedef struct { s32 w[4]; } Words16;
 s32 __osSetFpcCsr();
 s32 __osSetSR();
 s32 bzero();
-s64 func_800753C0();
+s64 unsignedDiv64();
 s32 func_80084530();
 s32 osSiRawReadIo();
 s32 writeWordIfSiIdle();
@@ -93,7 +93,7 @@ void initBootHardware(void) {
         carry = thrice_lo < lo;
         twice_hi += hi;
         twice_hi += carry;
-        ret = func_800753C0(twice_hi, thrice_lo, 0, 4);
+        ret = unsignedDiv64(twice_hi, thrice_lo, 0, 4);
     }
     temp_a0 = D_8000030C;
     *(s64 *)&D_8009A600 = ret;

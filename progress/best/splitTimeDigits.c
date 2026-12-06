@@ -5,7 +5,7 @@ typedef struct
   s64 unk10;
   u8 out[8];
 } S;
-s64 func_800753C0(s64, s64);
+s64 unsignedDiv64(s64, s64);
 void captureTimerValue(S *);
 void splitTimeDigits(S *s)
 {
@@ -23,15 +23,15 @@ void splitTimeDigits(S *s)
   __builtin_memcpy((void *)&n, &s->unk8, 8);
   {
     s64 r;
-    r = func_800753C0(n, 10);
+    r = unsignedDiv64(n, 10);
     q1 = r;
     n -= (r * 4 + q1) * 2;
   }
-  q2 = func_800753C0(q1, 10);
+  q2 = unsignedDiv64(q1, 10);
   q1 -= q2 * 10;
-  q3 = func_800753C0(q2, 10);
+  q3 = unsignedDiv64(q2, 10);
   q2 -= q3 * 10;
-  q4 = func_800753C0(q3, 6);
+  q4 = unsignedDiv64(q3, 6);
   q3 -= (s64) (q4 * 6);
   a1 = q4 / 10;
   d4 = q4 - (a1 * 10);

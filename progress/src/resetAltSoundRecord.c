@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK gAltSoundRecord;
 
-/* Resets the alt-sound record: sets its first word to -1, clears the second, and copies the word at offset 0x1F54 into the third. */ void resetAltSoundRecord(void) {
+void resetAltSoundRecord(void) {
     M2C_FIELD(&gAltSoundRecord, s32 *, 0) = -1;
     M2C_FIELD(&gAltSoundRecord, s32 *, 4) = 0;
     M2C_FIELD(&gAltSoundRecord, s32 *, 8) = (s32) M2C_FIELD(&gAltSoundRecord, s32 *, 0x1F54);
