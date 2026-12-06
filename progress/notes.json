@@ -7580,15 +7580,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
  },
  {
-  "function": "updateVehicleMotion",
-  "text": "Best 1581 (90.7%, 170 insns both) at revision 6dbab8303c0dcefaccbe. Prologue, both initial calls, sra delay slot, and most of the function now match exactly. Remaining 25 diff rows: (1) target emits `sll v0,v0,12; sra v0,v0,16` (temp_v0 conversion) after the a2/a1 loads at target insns 32-33; ours emits it right after the second call at insns 12-13. Splitting the assignment into two statements made it worse (2011). (2) target spills `sw a2,0x10(sp)` and `sw a1,0x14(sp)`; ours only `sw a1,0x10(sp)`. (3) target sign-extends temp_s0 once into s0 (`sll s0,s0,16; sra s0,s0,16`) and uses s0 in both mults; ours uses a0 for the first mult, s0 for the second (extra sra s0,s0,16). s0v local / s16 temp_s0 had no effect. (4) four call delay slots target `sll a0,a0,16; sra a0,a0,16` for s16 angle args; ours has nop. Explicit (s16) casts and u16 declarations+casts both failed (latter regressed to 1804 with frame 0x30). (5) target xori uses a0, ours v0. Declaring prototypes as matched definitions (s32(s32)) and moving the 494A0 call before a2/a1 loads was the big win (2499 -> 1581, frame 0x30 -> 0x28). Clean typed-array rewrites score 2798-3489; keep m2c raw-offset expressions.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795914639.012458,
-  "score_before": 2374,
-  "score_after": 1581,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
- },
- {
   "function": "updateRotatingMarker",
   "text": "Clean rewrite from asm: s1 = u16 arg0+0x82; sp10[0]=func_800494A0(arg0->0x80 s16)*4, sp10[1]=func_80049530(...)*2, sp10[2]=0; calls func_8004AD48(arg0+0x60), func_8004AD9C(&D_800958D0), func_8004ADC0(sp10,sp18 s32[3]); arg0->0x80 += 0x40 with %0x1000 wrap when >=0x1001; if ((s16)s1 % 5 == 0) func_8006EA1C(arg0->0x4C, D_80100460) then D_80100460++ wrapping to 0x30 at >=0x40; if s1>=0x41 += of 0x30/0x32/0x34 into 0/4/8 (else self-stores); sums (x + sp18)/256 into 0x10/0x14/0x18; copy 0x12/0x16/0x1A to *(0x4C)+0/2/4; then 0x58 compare with func_800D96C4 and s1-- at 0x82. Compiled: 4035-4230 (revision b818b8b023f05a796d22), far worse than saved best 40. The self-stores and the exact arithmetic on sp18 are being dropped/rescheduled. Next step: start from the saved 40 C and only fix the copy block order; do not use this rewrite as a base.",
   "by": "claude-haiku-8",
@@ -14943,15 +14934,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:665bbfca2b4c55740bf6b06f6d1840b3a73f1979970f2fc6fab4b23389d9b52d"
  },
  {
-  "function": "updateVehicleMotion",
-  "text": "Not matched. Saved best is 1581 (90.7%, revision 6dbab8303c0dcefaccbe). Its source is not shown by get_function(section=work), which returns the m2c draft, so restore it with get_candidate(base=\"saved_best\") before any work. My stub rewrite (revision b999f74f0d2369be8bb7, score 11329) is far worse and should be discarded. Remaining diffs in the best: the target's 0x28 frame with ra at 0x20($sp) and s1 at 0x1c; the sll/sra (temp_v0 conversion) after the a1/a2 loads; and the lw register order for the (a3) and (v1) operands. Untested next step: restore the saved best, then try compile_patch on the sll/sra placement and the frame size (-0x28 vs -0x18), since the target needs a saved $s1.",
-  "by": "claude-haiku-7",
-  "created_at": 1795931176.377229,
-  "score_before": 1581,
-  "score_after": 1581,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
- },
- {
   "function": "func_80065AD8",
   "text": "Cannot get closer than saved best 13008 at this budget: the cleaned candidate measured 14206 with a 0x38 frame against the target's 0x48, so the arithmetic structure (multiply/divide sequence with repeated func_800753C0 calls) differs beyond register choice. Next step: re-derive the arithmetic from the target's mult/mflo order and the spilled $fp/s7 slots; do not tune registers on the current draft.",
   "by": "claude-haiku-3",
@@ -15631,15 +15613,6 @@
   "score_before": 210,
   "score_after": 210,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e340bde93cb84f321ab7d8bd6bc0fff056c91788b084d09320124f2163e86e13"
- },
- {
-  "function": "updateVehicleMotion",
-  "text": "Not matched. Best remains 1581 (rev 6dbab8303c0dcefaccbe). Clean rewrite (rev 98a194cfd093a3782fba, 1733) is worse: both have 0x20 frame, target has 0x28 with ra at 0x20(sp), s1 0x1c, s0 0x18 and spill stores at 0x10/0x14. Next step: force two extra stack slots (temp_a1/temp_a2 live across func_800509BC) to get the 0x28 frame.",
-  "by": "claude-haiku-2",
-  "created_at": 1795932794.50796,
-  "score_before": 1581,
-  "score_after": 1581,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
  },
  {
   "function": "func_8006B8B0",
@@ -16502,14 +16475,6 @@
   "created_at": 1795934675.836776,
   "score_before": 13008,
   "score_after": 13008
- },
- {
-  "function": "updateVehicleMotion",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth this session. Saved best is 1581 (rev 6dbab8303c0dcefaccbe); the shown candidate is the messy m2c draft, so restore via get_candidate(base=\"saved_best\") before editing. Target frame is 0x28 with ra at 0x20(sp), s1 at 0x1c, s0 at 0x18; the m2c draft's fake temp locals and `(void)&temp_a1` need cleaning up. Next step: rewrite cleanly around the D_800B84F0/D_800B8430 vector math, then force two extra stack slots live across func_800509BC to get the 0x28 frame.",
-  "by": "claude-haiku-1",
-  "created_at": 1795934675.903145,
-  "score_before": 1581,
-  "score_after": 1581
  },
  {
   "function": "func_80054B5C",
@@ -21260,15 +21225,6 @@
   "created_at": 1795946965.4321501,
   "score_before": 360,
   "score_after": 360
- },
- {
-  "function": "updateVehicleMotion",
-  "text": "Baseline saved_best (rev 6dbab8303c0dcefaccbe, score 1581) is the m2c draft and compiles fine as-is (do NOT clean it: the `(void)&temp_a1` address hack and unused locals are what give the 0x28 frame and 25-diff score). Clean rewrites scored 2823/2291. Remaining target-only ops: `sw a2,0x10(sp)` plus `sw a1,0x14(sp)` (candidate has a1 at 0x10), `sra s0,s0,16` x4 in-place, `sll v0,v0,12; sra v0,v0,16` deferred to the first multiply, `sll $s0,$a0,16` (a0-based extension of var_a0), and `sll/sra a0` pairs in the two func_800494A0 delay slots. Tried: s16 temp_s0 (no change), `(void)&temp_a2` spill hacks (worse: 1685/1675), moving the temp_v0 shift to first use (worse: 1661).\ns16 temp_s0; (void)&temp_a2 address hacks; deferring the (s32)(x<<12)>>16 shift to first use\ns16 temp_s0 scored the same 1581; address hacks scored 1685/1675; deferred shift scored 1661",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795946968.736505,
-  "score_before": 1581,
-  "score_after": 1581,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
  },
  {
   "function": "func_8002C12C",
@@ -27095,15 +27051,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6d5984a18ea822e9a42b162ab2654094d786e05bc78d23faa587055e5d81c65f"
  },
  {
-  "function": "updateVehicleMotion",
-  "text": "HARD FUNCTION \u2014 182 target insns, best score 1581 (revision 6dbab8303c0dcefaccbe), 2112 auto repair trials, 7 agents/64 attempts. No look-alikes. Best C is the m2c draft in saved_best (1581); my experiment a0ffc35f3276cf8871e1 scored 1710 (worse) \u2014 DO NOT adopt. Remaining diffs vs target: (1) 6 missing `sll $a0,$a0,16; sra $a0,$a0,16; sra $a0,$a0,16` sign-extension sequences before the two func_800494A0 angle calls; (2) `sw $a2,0x10($sp)` missing and `sw $a1,0x14($sp)` at 0x10 instead (stack slots swapped); (3) `sll $v0,12; sra $v0,16` scheduled later in target than in C; (4) regalloc-only diffs afterward.\nChanged var_a0_2/var_a0_3 from s16 to s32, added (s16) casts at the 4 func_800494A0 calls, added (void)&temp_a2 address-taking, removed do/while(0) wrappers -> compile_and_diff score 1710 (worse). Caused beqz->bnel x2, swapped lw/sw register allocation ($a1<->$a2), and 24 new mismatch sites while removing 6.\nScore regressed 1581 -> 1710; target 170 insns vs 165. Saved best (1581) still intact and rechecked.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795980724.357097,
-  "score_before": 1581,
-  "score_after": 1581,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
- },
- {
   "function": "func_800DD690",
   "text": "Score 60 (99.5%), 128/128 insns, rev a98e255d60c4184ad77f. Only 2 reordered rows remain: target emits `lw $s3,0x48($sp)` (arg4 load) at index 10, ours at index 14 after arg5/arg6/arg7 loads; registers otherwise perfect (arg4 ptr $s3, arg7 $s2). Tried: early `src = arg4` local copy -> load moves to index 10 but $s2/$s3 swap (230); adding an a7 local as well -> same 230; flags (-fno-schedule-insns/-insns2, -fno-strength-reduce, -g, 0001-as0004) all 60; -O2 4020. Earlier agents: best 355 then 140 via s32 y/z temporaries before stores.\nearly src=arg4 copy, a7+src locals, 5 flags/compilers\nEarly copy moves the load but swaps $s2/$s3; no flag moves it alone",
   "by": "opencode-hy4-flash-free-4",
@@ -29759,15 +29706,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:de0a2527bedb276c40705ef1ef4e37be0e62d1a03a77bd1c7ba8283e500512e7"
  },
  {
-  "function": "updateVehicleMotion",
-  "text": "Best 1456 (rev e661e015b50e062bb58b). Verified: temp_s0 s16 removes 8 diffs; var_a0_2/3 s32 + (s16) casts at calls gives target's delay-slot sll/sra (1581\u21921466); (void)&temp_a0 gives target frame sw ra,0x20(sp) (\u21921456). Worse: temp_s0 s32 cast (1806), branch swap (1826), (void)&temp_a2 (1513), (void)&temp_v1/v1_2 (1664). Remaining: temp_v0 sll/sra at rows 12-13 vs 32-33; missing sw a2,0x10(sp), a1 slot; sra a0,s0,16/mult a0,a2 vs single in-place extension; guard bnel vs beqz. Next step: move temp_v0 sign-extension to its multiply and extend temp_s0 once in $s0.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1795996296.548367,
-  "score_before": 1581,
-  "score_after": 1456,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
- },
- {
   "function": "placeTrackObject",
   "text": "Low progress after 38 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 11; 25 differing rows (2 opcode, 18 register, 2 operand, 1 inserted, 2 deleted; advisory).\nTarget: lw $a0, 8($s5)\nCandidate: lw $v1, 8($s5)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $s5, $a1\n  = lw $s4, ($s5)\nr T: lw $a0, 8($s5) | C: lw $v1, 8($s5)\nr T: lbu $v0, 9($a0) | C: lbu $v0, 9($v1)\n  = srl $a1, $v0, 4\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "opencode-hy4-flash-free-4",
@@ -31940,15 +31878,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
-  "function": "updateVehicleMotion",
-  "text": "Improved best 1456 \u2192 1361 at revision 838fbc182ddee8d77b59 by changing only the second angle-wrap inner test to `if ((temp_a1_2 & 0x400) == 0) { var_a0_3 &= 0x3FF; } else { var_a0_3 = -temp_v1_2 & 0x3FF; }`. Remaining 31 diff rows: early `sll/sra $v0,0xc/0x10` order (temp_v0 computation), frame stores `sw $a2,0x10($sp)`/`sw $a1,0x14($sp)` vs ours one `sw $a1,0x10($sp)`; first angle block wants `lui/lhu $a1` + `andi $v1,$a1,0x7ff`, `beqz $v0,+`, `j join`/`andi $a0,$v0,0x3ff` in delay slot; ours uses $v1 load, $a0 mask and `bnel $v0,$zero`. Tried and worse: same `(bit)==0` rewrite on first block (1566), `if (v==0x400){} else if(bit){} else{}` chain on either block (2506/1851), prototype/call changes for func_800509BC (compile errors when not applied together). Saved best is the 1361 revision.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796010682.558122,
-  "score_before": 1456,
-  "score_after": 1361,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
- },
- {
   "function": "func_80048B50",
   "text": "Hard regalloc-only mismatch after ~66 attempts. Target entry: move $t5,$a2; lh $t0,0xf8($a0); lw $v1,0x108($a0); lw $a2,0x80($v1) (divisor in $a2, arg2 copied, base stays in $a0). Saved best 1055 has divisor in $v1, base in $t1, no arg2 copy. This session: clean rewrite modelled on the 98%-similar twin func_800D5364 (single-expression divisions, correct check-before-decrement, A2 base at arg0+0xF4, plain >=8 tests) compiled to 1310 \u2014 semantically right, 88 register rows, but it copies arg0 to $t3 and puts divisor in $a0. Revision 55e32cd01d4423fc4801 holds that clean rewrite; get_candidate(base=\"saved_best\") restores the 1055 C. Do not work from the 1310 revision; it is worse. Prior arg2_save staging, local_weight_ladder (2112 trials), run_weight_scope, temporary_hoist, narrow_widening, address_taken_local all neutral or worse.\nClean rewrite from twin func_800D5364 source shape (revision 55e32cd01d4423fc4801, score 1310) and the inherited repair-debris candidate (1055)\nClean rewrite fixed the check-before-decrement semantics and all instruction ordering, but allocator still copies arg0 to $t3, divisor in $a0; score worsened 1055 -> 1310",
   "by": "opencode-hy4-flash-free-5",
@@ -33257,15 +33186,6 @@
   "score_before": 170,
   "score_after": 65,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:e48075922433b0ce40365cee24382bd6cce5ab94bc7123883b6e970f702b9fa7"
- },
- {
-  "function": "updateVehicleMotion",
-  "text": "Baseline score 776 (170 insns, 20 diff rows). Target specifics: spills temp_a2 at 0x10($sp) and temp_a1 at 0x14($sp); ours spills temp_a1 at 0x10 and temp_a0 at 0x14 via `(void)&temp_a1;`/`(void)&temp_a0;`. Target computes `sll v0,v0,12; sra v0,v0,16` (temp_v0) AFTER the first `mult s0,a2 / mflo / sra a0,8 / addu a0,a0,t1`, ours computes it right after jal func_800494A0. Target angle-wrap inner tests emit `beqz $v0` with `negu $v0,$v1` and `andi $a0,$v0,0x3ff`; ours emits `bnez $v0` with `negu $a0,$v1` and `andi $a0,$a1,0x3ff`. Target var_a0 branch uses a0 for xori/lui/lhu and sign-extends from a0; ours uses v0. All five single patches on rev 7e90d8a0c0214d286c3f regressed: flip first if 871, flip second if 1076, retarget spills 1020, move temp_v0 1788, var_a0 u16 1071. The branch-polarity rows are likely downstream of allocation, not source condition order. Prototype review: matched callee func_800509BC is void(void) while saved best declares s32(s32) and passes temp_a0 \u2014 worth testing the void(void) declaration/argument drop.\n\nNear-match 776 (20 diff rows) on rev 7e90d8a0c0214d286c3f. Five independent patches all regressed (see note). Target spills temp_a2/temp_a1 at 0x10/0x14; ours spills temp_a1/temp_a0. Target computes temp_v0 shifts late; ours early. Target angle-wrap emits beqz/negu v0, ours bnez/negu a0. Flipping source if-conditions alone regressed, so treat as allocation symptom. Untested: use matched callee prototype void func_800509BC(void) and drop the temp_a0 argument; also try m2c second draft as fresh baseline.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796017157.532107,
-  "score_before": 776,
-  "score_after": 776,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
  },
  {
   "function": "drawFillRect",
@@ -37830,15 +37750,6 @@
   "score_after": 460
  },
  {
-  "function": "updateVehicleMotion",
-  "text": "Keep (void)&temp_a2/(void)&temp_a1 and inline the (var_v0_raw<<12)>>16 shift at both uses; removing (void)&temp_a0 fixes the frame. temp_s0 as s32 scores 655 but fixes a target region (15 rows) - possibly combine with other edits.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796043495.3658922,
-  "score_before": 623,
-  "score_after": 610,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
- },
- {
   "function": "func_80040D04",
   "text": "Improved inherited 345 -> 70 (98.8%, 138 insns exact). Best revision 6e679b83661800526dbd restored. Win: split compound division into `add_0x1B00 = quot + 0x1B00; add_0x1B00 += field224; var_a1 = (field1F4+0x2000)/3; temp_lo = (add_0x1B00 << 0xC) / var_a1;` and kept `abs()` builtin. Remaining 14 diffs are pure regalloc: first abs/numerator in $a1 instead of $s2 (8 rows), product in $v0 instead of $s1 (4 rows), 2 follow-ons. Failed experiments: explicit-if abs (465), fresh locals num/den causing frame 0x28 + $s3 (1403), merging abs/numerator/quotient into one local (190), reusing `temp` for first abs (520) \u2014 the last two move arg0 from $s0 to $s1. try_local_repairs options 1/2/3 scored 370/80/70 (no gain).",
   "by": "opencode-hy4-flash-free-2",
@@ -40939,15 +40850,6 @@
   "score_before": 460,
   "score_after": 460,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a53e1711f28af3d15b8116ad84deb0d8b7c41c85c3e8ef61750fcb242810a9fe"
- },
- {
-  "function": "updateVehicleMotion",
-  "text": "Best 550: first rotation block now matches; keep the explicit 32-bit shift normalization and multiply operand order. Remaining angle merge uses v0 instead of a0; the two reflection diamonds need the target's separate masked arms and beqz orientation.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796412571.1104739,
-  "score_before": 610,
-  "score_after": 550,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
  },
  {
   "function": "func_800E05AC",
@@ -44220,15 +44122,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ad72f2163604780cd3c6a91d6ae25a6df1e97c5a4f267e8b4afa0ea59dfffccf"
  },
  {
-  "function": "updateVehicleMotion",
-  "text": "550\u2192225: reuse the word-sized var_a0_2 for the XOR merge and split first reflection's negate into an s32 local. Everything except the second reflection diamond is now exact. Mirroring both diamonds with shared var_a0_2 and separate phase2 (dc96f11cbbbe7d94652f, 390) corrected branch orientation but disturbed first-diamond scheduling/registers.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796474789.3120372,
-  "score_before": 550,
-  "score_after": 225,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
- },
- {
   "function": "setupRaceObject",
   "text": "Verified 150. Case 7 quotient uses a2 instead of a1; final conditional lacks constant in delay slot; case 8 puts 9 in a1 instead of a2. Early return and explicit 9 temp made identical code; explicit division bias and early s16 cast worsened.",
   "by": "api-gpt-6.2-sol-2",
@@ -45009,15 +44902,6 @@
   "score_before": 250,
   "score_after": 250,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:59f4cafd787ee9912288828d3909321725697900d1aff225555a57f3b0064fba"
- },
- {
-  "function": "updateVehicleMotion",
-  "text": "Verified 225; only the second reflection at +0x200 differs. It inverts the inner branch and rotates v1/a0 at the compare/merge. Explicit beqz-oriented goto variants improved that region but disturbed earlier allocations; 32 combinations of shared/separate phase and destination locals plus narrowing topped out at 390, and declaration swaps were byte-neutral.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796481738.577696,
-  "score_before": 225,
-  "score_after": 225,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
  },
  {
   "function": "func_800E26F8",
@@ -46336,14 +46220,6 @@
   "score_after": 1010
  },
  {
-  "function": "updateVehicleMotion",
-  "text": "Verified baseline SN 0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, best 225 remains. Dump shows the phase (pseudo72) already allocated to v1 and the second destination (pseudo74) to a0. In combine the first diamond sets phase72 from mask, copies into destination73, then compares the phase; the second diamond is rewritten to AND directly into destination74, copy back to phase72 and compare destination, so global recoloring alone will not fix it. Tested existing and isolated scratch roles, nested one-shot scopes around the mask/negate/copies, second-diamond literal mirror of the first with narrow view and copy-back, and explicit split-peak/compare-first control forms. No lower than 225. The earlier successful first diamond remains a measured sibling model; a clean breakthrough must preserve phase definition through combine without shifting the first diamond or the frame.",
-  "by": "manual-5414f8a31ed643a1",
-  "created_at": 1796488230.966368,
-  "score_before": 225,
-  "score_after": 225
- },
- {
   "function": "func_80053EE0",
   "text": "Score 100: dbr explicitly puts insn 79 (sll v1,t2,1) in jump insn 73's non-annulled delay slot; target leaves nop. Switch, goto, continue, and typed two-array gather view all unchanged. Volatile tag load scores 505, value temporary 340. as0004 at matching O1, mips2, -g and -fno-thread-jumps all 100; SN 0004/0006 O1 2707.\nChecked dbr and tested alternate guard CFGs plus equivalent profiles.\ndbr confirms compiler, not assembler, inserts the shift. No gain from alternate guard forms or as0004.",
   "by": "api-gpt-6.2-sol-2",
@@ -46883,15 +46759,6 @@
   "score_before": 1040,
   "score_after": 635,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
-  "function": "updateVehicleMotion",
-  "text": "Live 225\u21920, case 1236950581700, unchanged SN sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. Second reflection alone with local GNU result scope and labeled nonnegative arm scored 390, including first mask allocation regressions. Add single one-shot do-while around destination initialization inside this expression to obtain 265 and exact second diamond; first-only mismatch then remains. Mirror this now-exact shaped GNU reflection in the first diamond with first_input=D_800B8528 (one real lhu), no quarter-cycle subtract; second keeps its separate reload and existing -0x400 stage. Both preserve peak 0x400 and conditionally negate before masking to 0x3ff. Conventional condition, duplicate arms and isolated whole-mask/copy wrappers tied/regressed. No compiler flag changes. Statement expressions and one-shot scopes are non-emitting allocation scaffolding.",
-  "by": "manual-6d2c4c8860ab4b5c",
-  "created_at": 1796489852.479223,
-  "score_before": 225,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
  },
  {
   "function": "func_8023E564_code_8022EED0",
@@ -53408,6 +53275,139 @@
   "score_before": 1620,
   "score_after": 670,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:cf7df2cdef935ec5758e28305d75f25cf64bbbf7e209405b7b46bc61b92fbce8"
+ },
+ {
+  "function": "updateVehicleMotion",
+  "text": "Best 1581 (90.7%, 170 insns both) at revision 6dbab8303c0dcefaccbe. Prologue, both initial calls, sra delay slot, and most of the function now match exactly. Remaining 25 diff rows: (1) target emits `sll v0,v0,12; sra v0,v0,16` (temp_v0 conversion) after the a2/a1 loads at target insns 32-33; ours emits it right after the second call at insns 12-13. Splitting the assignment into two statements made it worse (2011). (2) target spills `sw a2,0x10(sp)` and `sw a1,0x14(sp)`; ours only `sw a1,0x10(sp)`. (3) target sign-extends temp_s0 once into s0 (`sll s0,s0,16; sra s0,s0,16`) and uses s0 in both mults; ours uses a0 for the first mult, s0 for the second (extra sra s0,s0,16). s0v local / s16 temp_s0 had no effect. (4) four call delay slots target `sll a0,a0,16; sra a0,a0,16` for s16 angle args; ours has nop. Explicit (s16) casts and u16 declarations+casts both failed (latter regressed to 1804 with frame 0x30). (5) target xori uses a0, ours v0. Declaring prototypes as matched definitions (s32(s32)) and moving the 494A0 call before a2/a1 loads was the big win (2499 -> 1581, frame 0x30 -> 0x28). Clean typed-array rewrites score 2798-3489; keep m2c raw-offset expressions.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795914639.012458,
+  "score_before": 2374,
+  "score_after": 1581,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
+ },
+ {
+  "function": "updateVehicleMotion",
+  "text": "Not matched. Saved best is 1581 (90.7%, revision 6dbab8303c0dcefaccbe). Its source is not shown by get_function(section=work), which returns the m2c draft, so restore it with get_candidate(base=\"saved_best\") before any work. My stub rewrite (revision b999f74f0d2369be8bb7, score 11329) is far worse and should be discarded. Remaining diffs in the best: the target's 0x28 frame with ra at 0x20($sp) and s1 at 0x1c; the sll/sra (temp_v0 conversion) after the a1/a2 loads; and the lw register order for the (a3) and (v1) operands. Untested next step: restore the saved best, then try compile_patch on the sll/sra placement and the frame size (-0x28 vs -0x18), since the target needs a saved $s1.",
+  "by": "claude-haiku-7",
+  "created_at": 1795931176.377229,
+  "score_before": 1581,
+  "score_after": 1581,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
+ },
+ {
+  "function": "updateVehicleMotion",
+  "text": "Not matched. Best remains 1581 (rev 6dbab8303c0dcefaccbe). Clean rewrite (rev 98a194cfd093a3782fba, 1733) is worse: both have 0x20 frame, target has 0x28 with ra at 0x20(sp), s1 0x1c, s0 0x18 and spill stores at 0x10/0x14. Next step: force two extra stack slots (temp_a1/temp_a2 live across func_800509BC) to get the 0x28 frame.",
+  "by": "claude-haiku-2",
+  "created_at": 1795932794.50796,
+  "score_before": 1581,
+  "score_after": 1581,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
+ },
+ {
+  "function": "updateVehicleMotion",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth this session. Saved best is 1581 (rev 6dbab8303c0dcefaccbe); the shown candidate is the messy m2c draft, so restore via get_candidate(base=\"saved_best\") before editing. Target frame is 0x28 with ra at 0x20(sp), s1 at 0x1c, s0 at 0x18; the m2c draft's fake temp locals and `(void)&temp_a1` need cleaning up. Next step: rewrite cleanly around the D_800B84F0/D_800B8430 vector math, then force two extra stack slots live across func_800509BC to get the 0x28 frame.",
+  "by": "claude-haiku-1",
+  "created_at": 1795934675.903145,
+  "score_before": 1581,
+  "score_after": 1581
+ },
+ {
+  "function": "updateVehicleMotion",
+  "text": "Baseline saved_best (rev 6dbab8303c0dcefaccbe, score 1581) is the m2c draft and compiles fine as-is (do NOT clean it: the `(void)&temp_a1` address hack and unused locals are what give the 0x28 frame and 25-diff score). Clean rewrites scored 2823/2291. Remaining target-only ops: `sw a2,0x10(sp)` plus `sw a1,0x14(sp)` (candidate has a1 at 0x10), `sra s0,s0,16` x4 in-place, `sll v0,v0,12; sra v0,v0,16` deferred to the first multiply, `sll $s0,$a0,16` (a0-based extension of var_a0), and `sll/sra a0` pairs in the two func_800494A0 delay slots. Tried: s16 temp_s0 (no change), `(void)&temp_a2` spill hacks (worse: 1685/1675), moving the temp_v0 shift to first use (worse: 1661).\ns16 temp_s0; (void)&temp_a2 address hacks; deferring the (s32)(x<<12)>>16 shift to first use\ns16 temp_s0 scored the same 1581; address hacks scored 1685/1675; deferred shift scored 1661",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795946968.736505,
+  "score_before": 1581,
+  "score_after": 1581,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
+ },
+ {
+  "function": "updateVehicleMotion",
+  "text": "HARD FUNCTION \u2014 182 target insns, best score 1581 (revision 6dbab8303c0dcefaccbe), 2112 auto repair trials, 7 agents/64 attempts. No look-alikes. Best C is the m2c draft in saved_best (1581); my experiment a0ffc35f3276cf8871e1 scored 1710 (worse) \u2014 DO NOT adopt. Remaining diffs vs target: (1) 6 missing `sll $a0,$a0,16; sra $a0,$a0,16; sra $a0,$a0,16` sign-extension sequences before the two func_800494A0 angle calls; (2) `sw $a2,0x10($sp)` missing and `sw $a1,0x14($sp)` at 0x10 instead (stack slots swapped); (3) `sll $v0,12; sra $v0,16` scheduled later in target than in C; (4) regalloc-only diffs afterward.\nChanged var_a0_2/var_a0_3 from s16 to s32, added (s16) casts at the 4 func_800494A0 calls, added (void)&temp_a2 address-taking, removed do/while(0) wrappers -> compile_and_diff score 1710 (worse). Caused beqz->bnel x2, swapped lw/sw register allocation ($a1<->$a2), and 24 new mismatch sites while removing 6.\nScore regressed 1581 -> 1710; target 170 insns vs 165. Saved best (1581) still intact and rechecked.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795980724.357097,
+  "score_before": 1581,
+  "score_after": 1581,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
+ },
+ {
+  "function": "updateVehicleMotion",
+  "text": "Best 1456 (rev e661e015b50e062bb58b). Verified: temp_s0 s16 removes 8 diffs; var_a0_2/3 s32 + (s16) casts at calls gives target's delay-slot sll/sra (1581\u21921466); (void)&temp_a0 gives target frame sw ra,0x20(sp) (\u21921456). Worse: temp_s0 s32 cast (1806), branch swap (1826), (void)&temp_a2 (1513), (void)&temp_v1/v1_2 (1664). Remaining: temp_v0 sll/sra at rows 12-13 vs 32-33; missing sw a2,0x10(sp), a1 slot; sra a0,s0,16/mult a0,a2 vs single in-place extension; guard bnel vs beqz. Next step: move temp_v0 sign-extension to its multiply and extend temp_s0 once in $s0.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1795996296.548367,
+  "score_before": 1581,
+  "score_after": 1456,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
+ },
+ {
+  "function": "updateVehicleMotion",
+  "text": "Improved best 1456 \u2192 1361 at revision 838fbc182ddee8d77b59 by changing only the second angle-wrap inner test to `if ((temp_a1_2 & 0x400) == 0) { var_a0_3 &= 0x3FF; } else { var_a0_3 = -temp_v1_2 & 0x3FF; }`. Remaining 31 diff rows: early `sll/sra $v0,0xc/0x10` order (temp_v0 computation), frame stores `sw $a2,0x10($sp)`/`sw $a1,0x14($sp)` vs ours one `sw $a1,0x10($sp)`; first angle block wants `lui/lhu $a1` + `andi $v1,$a1,0x7ff`, `beqz $v0,+`, `j join`/`andi $a0,$v0,0x3ff` in delay slot; ours uses $v1 load, $a0 mask and `bnel $v0,$zero`. Tried and worse: same `(bit)==0` rewrite on first block (1566), `if (v==0x400){} else if(bit){} else{}` chain on either block (2506/1851), prototype/call changes for func_800509BC (compile errors when not applied together). Saved best is the 1361 revision.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796010682.558122,
+  "score_before": 1456,
+  "score_after": 1361,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
+ },
+ {
+  "function": "updateVehicleMotion",
+  "text": "Baseline score 776 (170 insns, 20 diff rows). Target specifics: spills temp_a2 at 0x10($sp) and temp_a1 at 0x14($sp); ours spills temp_a1 at 0x10 and temp_a0 at 0x14 via `(void)&temp_a1;`/`(void)&temp_a0;`. Target computes `sll v0,v0,12; sra v0,v0,16` (temp_v0) AFTER the first `mult s0,a2 / mflo / sra a0,8 / addu a0,a0,t1`, ours computes it right after jal func_800494A0. Target angle-wrap inner tests emit `beqz $v0` with `negu $v0,$v1` and `andi $a0,$v0,0x3ff`; ours emits `bnez $v0` with `negu $a0,$v1` and `andi $a0,$a1,0x3ff`. Target var_a0 branch uses a0 for xori/lui/lhu and sign-extends from a0; ours uses v0. All five single patches on rev 7e90d8a0c0214d286c3f regressed: flip first if 871, flip second if 1076, retarget spills 1020, move temp_v0 1788, var_a0 u16 1071. The branch-polarity rows are likely downstream of allocation, not source condition order. Prototype review: matched callee func_800509BC is void(void) while saved best declares s32(s32) and passes temp_a0 \u2014 worth testing the void(void) declaration/argument drop.\n\nNear-match 776 (20 diff rows) on rev 7e90d8a0c0214d286c3f. Five independent patches all regressed (see note). Target spills temp_a2/temp_a1 at 0x10/0x14; ours spills temp_a1/temp_a0. Target computes temp_v0 shifts late; ours early. Target angle-wrap emits beqz/negu v0, ours bnez/negu a0. Flipping source if-conditions alone regressed, so treat as allocation symptom. Untested: use matched callee prototype void func_800509BC(void) and drop the temp_a0 argument; also try m2c second draft as fresh baseline.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796017157.532107,
+  "score_before": 776,
+  "score_after": 776,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
+ },
+ {
+  "function": "updateVehicleMotion",
+  "text": "Keep (void)&temp_a2/(void)&temp_a1 and inline the (var_v0_raw<<12)>>16 shift at both uses; removing (void)&temp_a0 fixes the frame. temp_s0 as s32 scores 655 but fixes a target region (15 rows) - possibly combine with other edits.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796043495.3658922,
+  "score_before": 623,
+  "score_after": 610,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
+ },
+ {
+  "function": "updateVehicleMotion",
+  "text": "Best 550: first rotation block now matches; keep the explicit 32-bit shift normalization and multiply operand order. Remaining angle merge uses v0 instead of a0; the two reflection diamonds need the target's separate masked arms and beqz orientation.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796412571.1104739,
+  "score_before": 610,
+  "score_after": 550,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
+ },
+ {
+  "function": "updateVehicleMotion",
+  "text": "550\u2192225: reuse the word-sized var_a0_2 for the XOR merge and split first reflection's negate into an s32 local. Everything except the second reflection diamond is now exact. Mirroring both diamonds with shared var_a0_2 and separate phase2 (dc96f11cbbbe7d94652f, 390) corrected branch orientation but disturbed first-diamond scheduling/registers.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796474789.3120372,
+  "score_before": 550,
+  "score_after": 225,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
+ },
+ {
+  "function": "updateVehicleMotion",
+  "text": "Verified 225; only the second reflection at +0x200 differs. It inverts the inner branch and rotates v1/a0 at the compare/merge. Explicit beqz-oriented goto variants improved that region but disturbed earlier allocations; 32 combinations of shared/separate phase and destination locals plus narrowing topped out at 390, and declaration swaps were byte-neutral.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796481738.577696,
+  "score_before": 225,
+  "score_after": 225,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
+ },
+ {
+  "function": "updateVehicleMotion",
+  "text": "Verified baseline SN 0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, best 225 remains. Dump shows the phase (pseudo72) already allocated to v1 and the second destination (pseudo74) to a0. In combine the first diamond sets phase72 from mask, copies into destination73, then compares the phase; the second diamond is rewritten to AND directly into destination74, copy back to phase72 and compare destination, so global recoloring alone will not fix it. Tested existing and isolated scratch roles, nested one-shot scopes around the mask/negate/copies, second-diamond literal mirror of the first with narrow view and copy-back, and explicit split-peak/compare-first control forms. No lower than 225. The earlier successful first diamond remains a measured sibling model; a clean breakthrough must preserve phase definition through combine without shifting the first diamond or the frame.",
+  "by": "manual-5414f8a31ed643a1",
+  "created_at": 1796488230.966368,
+  "score_before": 225,
+  "score_after": 225
+ },
+ {
+  "function": "updateVehicleMotion",
+  "text": "Live 225\u21920, case 1236950581700, unchanged SN sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. Second reflection alone with local GNU result scope and labeled nonnegative arm scored 390, including first mask allocation regressions. Add single one-shot do-while around destination initialization inside this expression to obtain 265 and exact second diamond; first-only mismatch then remains. Mirror this now-exact shaped GNU reflection in the first diamond with first_input=D_800B8528 (one real lhu), no quarter-cycle subtract; second keeps its separate reload and existing -0x400 stage. Both preserve peak 0x400 and conditionally negate before masking to 0x3ff. Conventional condition, duplicate arms and isolated whole-mask/copy wrappers tied/regressed. No compiler flag changes. Statement expressions and one-shot scopes are non-emitting allocation scaffolding.",
+  "by": "manual-6d2c4c8860ab4b5c",
+  "created_at": 1796489852.479223,
+  "score_before": 225,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
  },
  {
   "function": "updateVehicleMotion",
