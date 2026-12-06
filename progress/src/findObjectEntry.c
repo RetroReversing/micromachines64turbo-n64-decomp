@@ -1,5 +1,5 @@
 extern s32 raceObjectCount;
-extern char racerBufferAddrA[];
+extern char racerBufferPtrs[];
 extern char racerBufferParamA[];
 extern char racerBufferParamB[];
 extern char racerBufferDirty[];
@@ -21,7 +21,7 @@ extern char racerBufferDirty[];
             slotCopy = slotTriple;
             if (*(racerBufferParamA + entryOffset) == (keyA & 0xFF) &&
                 *(racerBufferParamB + entryOffset) == (keyB & 0xFF)) {
-                __base_D_800B2DA8 = racerBufferAddrA;
+                __base_D_800B2DA8 = racerBufferPtrs;
                 return *(s32 *)(__base_D_800B2DA8 + entryOffset +
                                 *(racerBufferDirty + entryOffset) * 4);
             }

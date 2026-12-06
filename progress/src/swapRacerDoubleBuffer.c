@@ -13,7 +13,7 @@ extern char D_80094238[];
 extern char oddBankBufferBase[];
 extern char evenBankBufferBase[];
 extern char slotAssetIds[];
-extern char racerBufferAddrA[];
+extern char racerBufferPtrs[];
 extern char racerBufferAddrB[];
 extern char racerBufferParamA[];
 extern char racerBufferParamB[];
@@ -68,18 +68,18 @@ extern char raceObjects[];
     *(racerBufferParamB + recordOffset) = (*(u8 *)((s8 *)racer + 0x137));
     if (newBank & 1) {
         oddBufferOffset = racerIndex << 6;
-        *(s32 *)(racerBufferAddrA + recordOffset) = oddBufferOffset + oddBankBufferBase;
+        *(s32 *)(racerBufferPtrs + recordOffset) = oddBufferOffset + oddBankBufferBase;
         *(s32 *)(racerBufferAddrB + recordOffset) = oddBufferOffset + (oddBankBufferBase + 0x20);
         pairIndex = racerIndex * 2;
     } else {
         evenRecordOffset = racerIndex * 0xC;
         evenBufferOffset = racerIndex << 6;
-        *(s32 *)(racerBufferAddrA + evenRecordOffset) = evenBufferOffset + evenBankBufferBase;
+        *(s32 *)(racerBufferPtrs + evenRecordOffset) = evenBufferOffset + evenBankBufferBase;
         *(s32 *)(racerBufferAddrB + evenRecordOffset) = evenBufferOffset + (evenBankBufferBase + 0x20);
         pairIndex = racerIndex * 2;
     }
     recordByteOffset = (pairIndex + racerIndex) * 4;
-    loadAssetRecordBlock(*(s32 *)(racerBufferAddrA + recordByteOffset), *(racerBufferParamA + recordByteOffset), *(racerBufferParamB + recordByteOffset));
+    loadAssetRecordBlock(*(s32 *)(racerBufferPtrs + recordByteOffset), *(racerBufferParamA + recordByteOffset), *(racerBufferParamB + recordByteOffset));
     loadAssetRecordBlock(*(s32 *)(racerBufferAddrB + recordByteOffset), *(racerBufferParamA + recordByteOffset), *(racerBufferParamB + recordByteOffset));
     *(racerBufferDirty + recordByteOffset) = 0;
 }

@@ -1,4 +1,4 @@
-s32 func_80044280();
+s32 storeRacerBufferVec3();
 s32 func_800442FC();
 extern u8 altSoundMode;
 extern s32 raceObjectCount;
@@ -65,7 +65,7 @@ void updateRaceObjectSounds(void)
           }
           while (ch < 3);
           func_800442FC(objIndex);
-          func_80044280(objIndex, channelLevels);
+          storeRacerBufferVec3(objIndex, channelLevels);
         }
           break;
 

@@ -3,7 +3,7 @@ s32 func_80044244();
 extern u8 altSoundMode;
 extern s32 raceObjectCount;
 extern s32 racerAssetHeapCursor;
-extern char racerBufferAddrA[];
+extern char racerBufferPtrs[];
 extern char racerBufferAddrB[];
 extern char racerBufferParamA[];
 extern char racerBufferParamB[];
@@ -39,7 +39,7 @@ void loadRacerAssetBuffers(void) {
             *(racerBufferParamB + bufferOffset) = *(D_802082DF + recordOffset);
             racerIndex += 1;
             loadAssetRecordBlock(racerAssetHeapCursor, *(racerBufferParamA + bufferOffset), *(racerBufferParamB + bufferOffset));
-            *(s32 *)(racerBufferAddrA + bufferOffset) = racerAssetHeapCursor;
+            *(s32 *)(racerBufferPtrs + bufferOffset) = racerAssetHeapCursor;
             nextAddr = racerAssetHeapCursor + 0x20;
             racerAssetHeapCursor = nextAddr;
             loadAssetRecordBlock(nextAddr, *(racerBufferParamA + bufferOffset), *(racerBufferParamB + bufferOffset));
@@ -62,7 +62,7 @@ void loadRacerAssetBuffers(void) {
         loop_1: {
             soundOffset = soundIndex * 4;
             soundParam = *(s16 *)(D_802082C6 + ((((soundOffset + soundIndex) * 8) - soundIndex) * 0x10));
-            soundBufferAddr = *(s32 *)(racerBufferAddrA + (soundIndex * 0xC));
+            soundBufferAddr = *(s32 *)(racerBufferPtrs + (soundIndex * 0xC));
             soundIndex += 1;
             func_80044244(soundParam, soundBufferAddr);
         } if (soundIndex < loopCount) { goto loop_1; }
