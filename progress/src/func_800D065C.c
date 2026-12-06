@@ -2,7 +2,7 @@ void func_80066C94(s32);
 void func_80066CB0(s32, void *);
 void *func_800CE9D0();
 extern s32 D_800FFC70;
-extern s32 func_800D0424;
+extern s32 updateScrollingBanner;
 void func_800D065C(s16 arg0)
 {
   u16 sp10;
@@ -12,7 +12,7 @@ void func_800D065C(s16 arg0)
   sp12 = 0x98;
   temp_v0 = func_800CE9D0();
   *((s16 *) (((char *) temp_v0) + 0)) = 3;
-  *((s32 **) (((char *) temp_v0) + 4)) = &func_800D0424;
+  *((s32 **) (((char *) temp_v0) + 4)) = &updateScrollingBanner;
   func_80066C94(1);
   *((s16 *) (((char *) temp_v0) + 0xC)) = *((volatile u16 *) &sp10);
   *((s16 *) (((char *) temp_v0) + 0xE)) = *((volatile u16 *) &sp12);
