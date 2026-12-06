@@ -1,6 +1,6 @@
 s32 playSfx();
-f32 func_80075A30(f32);
-f32 func_80076950(f32);
+f32 cosRadians(f32);
+f32 sinRadians(f32);
 s32 func_800E775C();
 s8 func_800E78E8();
 extern f32 D_8022E4F4;
@@ -223,15 +223,15 @@ unsigned char func_80236E40_code_8022EED0(s32 arg0, s32 arg1)
     {
 #define slot ((f32 **)(D_80257B18 + temp_s0))
       f32 *frame = *slot;
-      temp_fs1 = func_80075A30(temp_fs0) * frame[0];
+      temp_fs1 = cosRadians(temp_fs0) * frame[0];
       frame = *slot;
-      temp_fs1 -= func_80076950(temp_fs0) * frame[2];
+      temp_fs1 -= sinRadians(temp_fs0) * frame[2];
       sp10[0] = temp_fs1;
       sp10[1] = (*slot)[1];
       frame = *slot;
-      temp_fs1 = func_80076950(temp_fs0) * frame[0];
+      temp_fs1 = sinRadians(temp_fs0) * frame[0];
       frame = *slot;
-      temp_fs1 += func_80075A30(temp_fs0) * frame[2];
+      temp_fs1 += cosRadians(temp_fs0) * frame[2];
       sp10[2] = temp_fs1;
 #undef slot
     }

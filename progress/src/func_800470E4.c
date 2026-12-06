@@ -1,8 +1,8 @@
 extern f64 D_80026AF8;
 extern f64 D_80026B00;
 extern f32 D_80026B08;
-f32 func_80075A30(f32);
-f32 func_80076950(f32);
+f32 cosRadians(f32);
+f32 sinRadians(f32);
 
 void func_800470E4(s32 arg0, s32 arg1, f32 *arg2) {
     f64 k;
@@ -20,11 +20,11 @@ void func_800470E4(s32 arg0, s32 arg1, f32 *arg2) {
     n0 = -arg0;
     n1 = -arg1;
     t0 = (f32)((f64)(f32)n0 * (k = D_80026AF8) / (d = D_80026B00));
-    s3 = func_80076950(t0);
-    s4 = func_80075A30(t0);
+    s3 = sinRadians(t0);
+    s4 = cosRadians(t0);
     t1 = (f32)((f64)(f32)n1 * k / d);
-    s1 = func_80076950(t1);
-    fv0 = func_80075A30(t1);
+    s1 = sinRadians(t1);
+    fv0 = cosRadians(t1);
 
     arg2[0] = 0.0f;
     arg2[1] = D_80026B08;

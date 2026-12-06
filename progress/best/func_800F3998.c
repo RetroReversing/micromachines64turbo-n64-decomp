@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 u8 func_800296B0();
 s32 func_8002AFA0();
-s32 func_8002CC90();
+s32 getPadInput();
 s32 func_8003A194();
 s32 func_80040AD0();
 s32 func_80041D78();
@@ -188,16 +188,16 @@ s32 func_800F3998(void) {
                                 }
                                 if (M2C_FIELD(gameState, u8 *, 0x70) == 8) {
                                     if (var_s0 == 0) {
-                                        var_s3 = func_8002CC90() + (M2C_FIELD(gameState, u8 *, 0x297B) * 0x18);
+                                        var_s3 = getPadInput() + (M2C_FIELD(gameState, u8 *, 0x297B) * 0x18);
                                     }
                                     if (var_s0 == 1) {
-                                        var_v0_2 = func_8002CC90();
+                                        var_v0_2 = getPadInput();
                                         var_a0_3 = M2C_FIELD(gameState, u8 *, 0x297C);
                                         var_v1 = var_a0_3 * 2;
                                         goto block_37;
                                     }
                                 } else {
-                                    var_v0_2 = func_8002CC90();
+                                    var_v0_2 = getPadInput();
                                     var_a0_3 = *(s32 *)(D_800BD9E0 + (var_s0 * 4));
                                     var_v1 = var_a0_3 * 2;
 block_37:

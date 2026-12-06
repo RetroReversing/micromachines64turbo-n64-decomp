@@ -1,6 +1,6 @@
 s32 buildTransformMatrix();
-f32 func_80075A30(f32);
-f32 func_80076950(f32);
+f32 cosRadians(f32);
+f32 sinRadians(f32);
 s32 func_800F8FC8_code_800F784C();
 s32 osVirtualToPhysical();
 extern char gfxCursor[];
@@ -135,10 +135,10 @@ void * __repair_operand;
     sp78[0] = (f32) (*((s16 *) (((char *) temp_v1) + 0x54C)));
     sp78[1] = (f32) (*((s16 *) (((char *) temp_v1) + 0x54E)));
     temp_v0 = (u32)angle << 16; temp_v0 >>= 16; temp_fs1 = (f32)temp_v0;
-    temp_fs0 = func_80075A30(temp_fs1) * sp78[0];
-    sp78[2] = temp_fs0 - (func_80076950(temp_fs1) * sp78[1]);
-    temp_fs0_2 = func_80076950(temp_fs1) * sp78[0];
-    sp78[3] = temp_fs0_2 + (func_80075A30(temp_fs1) * sp78[1]);
+    temp_fs0 = cosRadians(temp_fs1) * sp78[0];
+    sp78[2] = temp_fs0 - (sinRadians(temp_fs1) * sp78[1]);
+    temp_fs0_2 = sinRadians(temp_fs1) * sp78[0];
+    sp78[3] = temp_fs0_2 + (cosRadians(temp_fs1) * sp78[1]);
     { void *base = D_80108220; s32 off = temp_s0_3; temp_v1_2 = base + off; }
     *((s16 *) (((char *) temp_v1_2) + 0x74C)) = (s16) ((s32) sp78[2]);
     *((s16 *) (((char *) temp_v1_2) + 0x74E)) = (s16) ((s32) sp78[3]);

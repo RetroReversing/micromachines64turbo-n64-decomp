@@ -17,7 +17,7 @@ s32 func_800EA940(s32);
 s32 func_802341DC_code_8022EED0(u8);
 void *func_80234648_code_8022EED0(f32, f32, u8 *, u8 *, u8 *, u8 *);
 s32 func_80236380_code_8022EED0(u8, s32);
-void *func_80236DD4_code_8022EED0();
+void *getFlyCameraTarget();
 s32 func_80236DE4_code_8022EED0();
 s32 func_802378B0_code_8022EED0();
 s32 func_80237C54_code_8022EED0(s32, u8);
@@ -123,7 +123,7 @@ void func_80234884_code_8022EED0(s32 arg0)
   (*(u8 *)&D_80100AC9) = 0;
   if (!(arg0 & 0xFF))
   {
-    temp_v0_4 = func_80236DD4_code_8022EED0();
+    temp_v0_4 = getFlyCameraTarget();
     func_80234648_code_8022EED0(*((f32 *) (((char *) temp_v0_4) + 4)), *((f32 *) (((char *) temp_v0_4) + 0xC)), &sp18, &D_80248124, &D_80248125, &D_80248126);
     var_v1 = (s32) (((f64) (*((f32 *) (((char *) temp_v0_4) + 4)))) + D_8022E3F0);
     if (var_v1 < 0)
@@ -164,14 +164,14 @@ void func_80234884_code_8022EED0(s32 arg0)
       case 0:
         if (*((u8 *)gameState + 0x73) == 0) goto case_zero_default;
         func_80236380_code_8022EED0(0x37U, 0);
-        *((f32 *) (((char *) func_80236DD4_code_8022EED0()) + 8)) = (f32) D_8022E424;
+        *((f32 *) (((char *) getFlyCameraTarget()) + 8)) = (f32) D_8022E424;
         goto set_state_one;
       case_zero_default:
         var_a0 = 0x38;
         goto block_101;
 
       case 1:
-        temp_s0 = func_80236DD4_code_8022EED0();
+        temp_s0 = getFlyCameraTarget();
         if (func_80236DE4_code_8022EED0() & 0xFF)
       {
         D_80248120 = func_80234648_code_8022EED0(*((f32 *) (((char *) temp_s0) + 4)), *((f32 *) (((char *) temp_s0) + 0xC)), &sp18, &D_80248124, &D_80248125, &D_80248126);
@@ -275,7 +275,7 @@ void func_80234884_code_8022EED0(s32 arg0)
       else
         if (temp_s3 & 0x4000)
       {
-        temp_v0_10 = func_80236DD4_code_8022EED0();
+        temp_v0_10 = getFlyCameraTarget();
         var_v1_3 = (s32) (((f64) (*((f32 *) (((char *) temp_v0_10) + 4)))) + D_8022E428);
         if (var_v1_3 < 0)
         {
@@ -394,7 +394,7 @@ void func_80234884_code_8022EED0(s32 arg0)
         break;
 
       case 6:
-        temp_v0_16 = func_80236DD4_code_8022EED0();
+        temp_v0_16 = getFlyCameraTarget();
         func_80234648_code_8022EED0(*((f32 *) (((char *) temp_v0_16) + 4)), *((f32 *) (((char *) temp_v0_16) + 0xC)), &sp18, &D_80248124, &D_80248125, &D_80248126);
         if (sp18 != 1)
       {
@@ -406,7 +406,7 @@ void func_80234884_code_8022EED0(s32 arg0)
 
       case 7:
         func_800EA940(0);
-        temp_v0_17 = func_80236DD4_code_8022EED0();
+        temp_v0_17 = getFlyCameraTarget();
         func_80234648_code_8022EED0(*((f32 *) (((char *) temp_v0_17) + 4)), *((f32 *) (((char *) temp_v0_17) + 0xC)), &sp18, &D_80248124, &D_80248125, &D_80248126);
         var_a0 = D_80248126;
         block_101:
@@ -447,7 +447,7 @@ void func_80234884_code_8022EED0(s32 arg0)
     }
 
 
-    temp_v0_18 = func_80236DD4_code_8022EED0();
+    temp_v0_18 = getFlyCameraTarget();
     var_v1_4 = (s32) (((f64) (*((f32 *) (((char *) temp_v0_18) + 4)))) + D_8022E438);
     if (var_v1_4 < 0)
     {

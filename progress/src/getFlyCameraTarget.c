@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_80257AF0;
 
-M2C_UNK *func_80236DD4_code_8022EED0(void) {
+M2C_UNK *getFlyCameraTarget(void) {
     return &D_80257AF0;
 }

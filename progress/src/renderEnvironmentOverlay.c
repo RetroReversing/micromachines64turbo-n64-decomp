@@ -3,7 +3,7 @@ s32 func_800686B4(s32, u32);
 s32 func_800E9160(s32);
 s32 func_800E9378();
 s32 func_80234648_code_8022EED0(f32, f32, u8 *, u8 *, u8 *, u8 *);
-void *func_80236DD4_code_8022EED0();
+void *getFlyCameraTarget();
 extern void *gfxCursor;
 extern f64 D_800CDEA0;
 extern f64 D_800CDEA8;
@@ -45,7 +45,7 @@ s32 renderEnvironmentOverlay(void)
   void *temp_v1_9;
   u32 temp;
   /* Selects an environment effect and emits its display-list state. */
-  temp_v0 = func_80236DD4_code_8022EED0();
+  temp_v0 = getFlyCameraTarget();
   func_80234648_code_8022EED0(*((f32 *) (((char *) temp_v0) + 4)), *((f32 *) (((char *) temp_v0) + 0xC)), &sp18, &sp19, &sp1A, &sp1B);
   var_v1 = (s32) (((f64) (*((f32 *) (((char *) temp_v0) + 4)))) + D_800CDEA0);
   if (var_v1 < 0)

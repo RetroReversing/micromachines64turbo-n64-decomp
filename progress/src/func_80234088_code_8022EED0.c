@@ -28,7 +28,7 @@ M2C_UNK emitHudPanelDisplayList();              /* extern */
 M2C_UNK drawTransformedObjectList();              /* extern */
 M2C_UNK func_80233F64_code_8022EED0();              /* extern */
 M2C_UNK func_80236590_code_8022EED0();              /* extern */
-M2C_UNK func_80236DD4_code_8022EED0();              /* extern */
+M2C_UNK getFlyCameraTarget();              /* extern */
 extern M2C_UNK D_30750D0;
 extern void *gameState;
 extern void *gfxCursor;
@@ -68,7 +68,7 @@ block_4:
     M2C_FIELD(temp_v1_3, s32 *, 0) = 0xB7000000;
     M2C_FIELD(temp_v1_3, s32 *, 4) = 0x2204;
     func_8002AFA0();
-    func_80236DD4_code_8022EED0();
+    getFlyCameraTarget();
     func_80231A00_code_8022EED0();
     func_80236590_code_8022EED0();
     drawTransformedObjectList();

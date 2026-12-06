@@ -40,7 +40,7 @@
 /* identical to func_800DCB30 in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80094E70 in HERCULES (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800FDC50 in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80075A30 in Glover (local match library) (matched), with its names changed by decompdecomp */
+/* identical to cosRadians in Glover (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000C280 in Forsaken (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001E890 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80005500 in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
@@ -48,13 +48,13 @@
 /* identical to func_800683E0 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800401D0 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8005BAB0 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80075A30 in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80075A30 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80075A30 in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80075A30 in TWINE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80075A30 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80075A30 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80075A30 in V-RALLY (matched), with its names changed by decompdecomp */
+/* identical to cosRadians in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to cosRadians in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to cosRadians in BASSMASTERS2000 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to cosRadians in TWINE (local match library) (matched), with its names changed by decompdecomp */
+/* identical to cosRadians in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to cosRadians in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
+/* identical to cosRadians in V-RALLY (matched), with its names changed by decompdecomp */
  
 
 
@@ -3492,7 +3492,7 @@ static const fu	zero = {0x00000000};
 
 
 /* Single-precision cosine: reduces the angle to [-pi/4, pi/4] by quadrant and evaluates a polynomial; NaN input returns NaN. */ float
-func_80075A30 ( float angle )
+cosRadians ( float angle )
 {
 float	absAngle;
 double	reduced;

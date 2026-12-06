@@ -1,4 +1,4 @@
-void *func_8002CC90();
+void *getPadInput();
 extern s32 D_80093B74;
 extern volatile s32 D_800AF898;
 extern s32 D_800AF89C;
@@ -17,7 +17,7 @@ s32 func_800353E4(void)
   char *__base_D_800B0228;
   s32 n_80093b74;
   __base_D_800B0228 = D_800B0228;
-  sp10 = func_8002CC90();
+  sp10 = getPadInput();
   n_80093b74 = D_80093B74;
   while ((sp14 = 0) < n_80093b74)
   {

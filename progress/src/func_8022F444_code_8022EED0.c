@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002CC90();                            /* extern */
-M2C_UNK func_8022EF54_code_8022EED0();              /* extern */
+M2C_UNK getPadInput();                            /* extern */
+M2C_UNK updateFlyCamera();              /* extern */
 extern s8 D_80247E40;
 
 void func_8022F444_code_8022EED0(s32 arg0) {
-    func_8002CC90();
+    getPadInput();
     if ((arg0 & 0xFF) == 2) {
         D_80247E40 = 1;
-        func_8022EF54_code_8022EED0();
+        updateFlyCamera();
     }
 }

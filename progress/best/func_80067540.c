@@ -141,7 +141,10 @@ void func_80067540(void *arg0) {
     void *var_s1_3;
     void *var_s1_4;
 
-    sp18 = D_800271A8;
+    {
+        const Copy4 *initial = &D_800271A8;
+        sp18 = *initial;
+    }
     var_s1 = D_800BD414;
     if (var_s1 != NULL) {
         M2C_FIELD(&D_800BD400, u16 *, 0) = (u16) M2C_FIELD(arg0, u16 *, 0x16);
@@ -244,8 +247,8 @@ void func_80067540(void *arg0) {
         M2C_FIELD(temp_v0_4, s32 *, 0) = 0xE7000000;
         M2C_FIELD(temp_v0_4, s32 *, 4) = 0;
         do {
+            temp_v0_5 = func_8004AEA4(var_s1, (s32 *)((char *)&D_800BD3F4 + 12));
             projected = (s16 *)&D_800BD400;
-            temp_v0_5 = func_8004AEA4(var_s1, &D_800BD400);
             if (temp_v0_5 < 0x40) {
                 M2C_FIELD(var_s1, s8 *, 0x18) = 0;
                 goto advance_sprite; /* label is at the loop test via the loop increment below */

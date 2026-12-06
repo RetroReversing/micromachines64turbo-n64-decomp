@@ -1,4 +1,4 @@
-s32 func_8002CC90();
+s32 getPadInput();
 s32 playSfx(s32);
 s32 isMenuAnimRunning(u8);
 s32 startMenuAnim(u8 *, s32, s32, s32, s32, s32, s32);
@@ -13,7 +13,7 @@ extern s32 D_800BD9C0[];
 extern s32 D_80247AE0;
 inline static u16 inline_fn(s32 arg0, s32 arg1)
 {
-  return *((u16 *) (((s8 *) (func_8002CC90() + (((arg0 << 1) + arg1) << 3))) + 0xA));
+  return *((u16 *) (((s8 *) (getPadInput() + (((arg0 << 1) + arg1) << 3))) + 0xA));
 }
 
 s32 func_8023AA74(s32 arg0)

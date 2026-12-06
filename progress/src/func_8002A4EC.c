@@ -1,5 +1,5 @@
-f32 func_80075A30(f32);
-f32 func_80076950(f32);
+f32 cosRadians(f32);
+f32 sinRadians(f32);
 extern f32 D_80025CC0;
 extern f32 D_80025CC4;
 extern f32 D_80025CC8;
@@ -9,8 +9,8 @@ void func_8002A4EC(u8 arg0, f32 arg1, f32 *arg2)
     f32 temp_fs1;
     f32 temp_fv1;
 
-    temp_fs1 = func_80075A30(arg1);
-    temp_fv1 = func_80076950(arg1);
+    temp_fs1 = cosRadians(arg1);
+    temp_fv1 = sinRadians(arg1);
     switch (arg0) {
     case 0:
         arg2[0] = D_80025CC0;

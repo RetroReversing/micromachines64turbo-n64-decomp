@@ -1,4 +1,4 @@
-void *func_8002CC90();
+void *getPadInput();
 
 s32 func_800683A0(s8 *arg0) {
     s32 i;
@@ -6,7 +6,7 @@ s32 func_800683A0(s8 *arg0) {
     u8 *q;
 
     acc = 0;
-    q = func_8002CC90();
+    q = getPadInput();
     i = 0;
     do {
         if (arg0[i] == -1) {

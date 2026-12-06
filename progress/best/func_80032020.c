@@ -8,7 +8,7 @@ typedef s32 M2C_UNK;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void * func_8002CC90(void);
+void * getPadInput(void);
 void func_80033744(u8 *);
 s32 func_80034B90(s32);
 void func_80034C34(s32);
@@ -80,7 +80,7 @@ s32 func_80032020(u8 arg0) {
 
     sp28 = arg0;
     D_80093B74 = (s32) sp28;
-    sp2C = func_8002CC90();
+    sp2C = getPadInput();
     sp34 = 0;
 loop_1:
     if (sp34 < D_80093B74) {

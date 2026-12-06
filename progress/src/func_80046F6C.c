@@ -1,5 +1,5 @@
-f32 func_80075A30(f32);
-f32 func_80076950(f32);
+f32 cosRadians(f32);
+f32 sinRadians(f32);
 extern f64 D_80026AE0;
 extern f64 D_80026AE8;
 extern f32 D_80026AF0;
@@ -28,15 +28,15 @@ void func_80046F6C(s32 arg0, s32 arg1, void *arg2)
   {
     do
     {
-      temp_fs1 = func_80076950(temp_fs0);
+      temp_fs1 = sinRadians(temp_fs0);
     }
     while (0);
   }
   while (0);
-  temp_fs4 = func_80075A30(temp_fs0);
+  temp_fs4 = cosRadians(temp_fs0);
   temp_fs0_2 = (f32) ((((f64) ((f32) arg1)) * temp_fs3) / temp_fs2);
-  temp_fs2_2 = func_80076950(temp_fs0_2);
-  temp_fv0 = func_80075A30(temp_fs0_2);
+  temp_fs2_2 = sinRadians(temp_fs0_2);
+  temp_fv0 = cosRadians(temp_fs0_2);
   sp20[0] = 0.0f;
   sp20[1] = D_80026AF0;
   sp20[2] = 0.0f;

@@ -6900,7 +6900,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:ff044f8b73e609d2f365885b767dec963d46bea9699d9f8b8ab68a7646d49c05"
  },
  {
-  "function": "func_80231204_code_8022EED0",
+  "function": "sampleTerrainHeight",
   "text": "Not matched. Best saved remains 3130 (under own profile). My clean rewrite (revision f8f0fdaf845448df07c6) scored 5370: first mismatch is the constant load and conversion sequence, target uses ldc1 (f64 constants loaded as doubles, via cvt.d.s on arg0/arg1) and mfc1 into $v1, while mine emits lwc1 and uses $a1 for the temp. Decoded structure: ix=(s32)(arg0_d+D_8022E2C0), if ix<0 ix+=0x1F, col=((u32)ix>>5)&0xFFFF; iy likewise with D_8022E2C8 -> row; fxi from arg0 with D_8022E2D0, fyi from arg1 with D_8022E2D8, frac = v-((adj>>5)<<5); p=(s16*)(D_802440C8+row*0x72+col*2), q=p+0x72 bytes; A=p[0],B=p[1],C=q[0],D=q[1]; fx=frac_x/E0, fy=frac_y/E0; L=lerp_x(lerp_y(A,C),lerp_y(B,D)); M=lerp_y(lerp_x(A,B),lerp_x(C,D)); return (L+M)/E4 (order of +/- operands from asm). Next step: first fix the double-precision constant sequence (cvt.d.s then ldc1 per conversion, keep the (f64) add before trunc.w.d), then the interpolation expression order. Use the best saved draft for the register side.",
   "by": "claude-haiku-3",
   "created_at": 1795913610.371687,
@@ -8599,7 +8599,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:306a48168d2a2df87ea3472cdcd3222f2aa87d5a21af3ba634c151e2536886ea"
  },
  {
-  "function": "func_8022EF54_code_8022EED0",
+  "function": "updateFlyCamera",
   "text": "Not matched. Saved best is 9920 (own profile); the same C scores 6355 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, so that profile is the closer one to test with try_compiler. My rewrite this session (sp10[4] locals, D_80247E4C.unk-offset stores, extra `D_80247E4C.unkC += 0` line) scored 12837 under the function's own profile and is worse. Target uses ldc1 for the D_8022E1C0/C8/D0/D8/E0/E200/E208 f64 constants and keeps s0-s2 + f20-f25 saved; my build loads them with lwc1 and spills to 0x2c($sp). Next step: restore saved_best, then try_compiler with gcc-2.7.2-kmc flags and check whether the f64-constant loads become ldc1 before any register edits.",
   "by": "claude-haiku-8",
   "created_at": 1795916283.7019022,
@@ -13483,7 +13483,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:791ed35401b8ea129b2c915707ed08eabff5c0875150ab75dc39b761694753b8"
  },
  {
-  "function": "func_80231204_code_8022EED0",
+  "function": "sampleTerrainHeight",
   "text": "Not matched. Saved best stays 3130. My clean bilinear rewrite scores 7045 (current best; 7225 before swapping arg0/arg1 order). Structure is right: col from arg0+D_8022E2C0 (&0x1F adjust, >>5, &0xFFFF), row from arg1+D_8022E2C8 (>>5), fractions via D_8022E2D0/D_8022E2D8 with (x - ((x adj>>5)<<5)) / D_8022E2E0, table row stride 0x72, c00/c01/c10/c11 s16 loads, result ((a+(b-a)*tx)+(c+(d-c)*ty))/D_8022E2E4 with a=c00+(c10-c00)*ty, b=c01+(c11-c01)*ty, c=c00+(c01-c00)*tx, d=c10+(c11-c10)*tx. Remaining diff is mainly constant loading: target uses one ldc1 per f64 constant, mine emits lwc1 pairs (and a stray lwc1 of +4). -g via try_compiler (sn-n64-272-0001 -G0 -mips3 -O1 -g -mgas -meb -mhard-float) gives the same 7045. Reordering arg0 before arg1 helped slightly. Next step: find a source form that makes the f64 constants load via ldc1 (e.g. compile a single-constant probe function, or test whether the constants should be declared as double arrays / address-of forms), before tuning the expression.",
   "by": "claude-haiku-1",
   "created_at": 1795922676.8355389,
@@ -14776,7 +14776,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ac0a7d72dd739da38a42e3875b32d31b7e98ec8010510e59d0910e2512076d45"
  },
  {
-  "function": "func_80231204_code_8022EED0",
+  "function": "sampleTerrainHeight",
   "text": "Haiku-5.5 low-effort pass, not matched. Clean rewrite (rev 27575a9e15711abd97c0) scores 10410 under the default profile; under sn-n64-272-0001-as0004 it scores 9970. Both are worse than saved best 3130. The target does a separate `cvt.d.s` + `ldc1` + `add.d` + `trunc.w.d` + `mfc1` sequence for each of the four coordinate offsets (D_8022E2C0/C8/D0/D8), each with its own `bltzl` +0x1F fixup, and the table reads come after. My version folds the four offsets into fewer expressions and gets the argument order wrong. Next step: rebuild the function from the target's offset sequence, one coordinate at a time (x0, then y0, then x1, then y1), checking the first differing row after each. Do not start from the machine draft.\nFolded the four offsets into compact expressions with a shared base pointer (rev 27575a9e15711abd97c0, score 10410; as0004 profile 9970).\nBoth scored far worse than saved best 3130; the first mismatch is at the cvt.d.s/ldc1 offset sequence, not the table reads.",
   "by": "claude-haiku-4",
   "created_at": 1795930905.79658,
@@ -15446,7 +15446,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b425df98952cbc9008bb63554d73e8c7e5c569947c09795fd03820e66314a850"
  },
  {
-  "function": "func_80231204_code_8022EED0",
+  "function": "sampleTerrainHeight",
   "text": "Not matched; saved best stays 3130 (default profile). Measured this session: clean bilinear rewrite under default profile scores 8850 (ldc1 vs lwc1 mismatch dominates: target loads each f64 constant with one ldc1, mine emits two lwc1). Under sn-n64-272-0001-as0004 the same source scores 8275, still far off (target computes all four (x+C)->int conversions first in a fixed order, then the fraction). Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g the brief's C scores 3080. Next step: keep the brief's kmc structure (it's closest) and try the ldc1 profile hypothesis there with try_compiler(sn-n64-272-0001-as0004) only after fixing the int-fraction order; the target's fraction is `sra/sll/subu` on the integer then `mtc1`+`cvt.s.w`.",
   "by": "claude-haiku-7",
   "created_at": 1795932438.7742798,
@@ -18324,7 +18324,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:cf7df2cdef935ec5758e28305d75f25cf64bbbf7e209405b7b46bc61b92fbce8"
  },
  {
-  "function": "func_80231204_code_8022EED0",
+  "function": "sampleTerrainHeight",
   "text": "Saved best 3130 restored as current candidate (rev fb350d3a55cddc90ab8c); rechecked baseline under current inputs is 3315. This session: baseline recompile = 3315 (ldc1 vs two lwc1 dominates). Failed experiments: __attribute__((aligned(8))) on the four extern f64 = byte-identical 3315; struct-wrapped f64 with #define field access = 3915 (worse); raw-address macros `(*(f64*)0x8022E2C0)` = 3915 (worse); an unused LD64 macro = identical. Compiler experiments on baseline: gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g = 3115 (best profile seen), -mfp64 = 3660, as0004 = 5870, gcc-2.8.1-pm = 9335, sn-n64-281 = 4040. A full clean restructure (hoisted fx/fy numerators, removed col &0xFFFF mask, explicit a/b/c/d locals) regressed to 5475 \u2014 GCC reordered the four cvt.d.s/ldc1/add.d/trunc.w.d blocks; do not repeat. Target specifics: col index is `(u32)col >> 5` with NO 0xFFFF mask; row index is masked; four f64 constants load with one ldc1 each; target computes fx numerator as $ft4 and fy as $fa1 before table loads, divides fy first then fx, and uses table stride 114 with row offset 2 bytes.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795940066.907176,
@@ -20297,7 +20297,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:306a48168d2a2df87ea3472cdcd3222f2aa87d5a21af3ba634c151e2536886ea"
  },
  {
-  "function": "func_8022EF54_code_8022EED0",
+  "function": "updateFlyCamera",
   "text": "[Released without compiling it once; notes not checked by a compile.] Profile probe: this C under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g scores 6515 (not exact; the earlier 6355 result was on a slightly different source). The -mgp32 profile is closer than the function's own profile (9920) but still wrong. The remaining diff is in the f64 path: the target keeps `lwc1 -0x18; cvt.d.s; mul.d $f22; div.d $f20; cvt.s.d` inline, while the draft splits the calls and spills through sp10[] at 0x10/0x14. Next step: rewrite the rotation block as one expression per f32 result with no temp_fs1/temp_fs0 locals, and make the sp10 spills match the target's stack slots (0x10/0x14/0x18) before touching register choice.",
   "by": "claude-haiku-7",
   "created_at": 1795944457.7827551,
@@ -21938,7 +21938,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f3c8a7c51abbe1afb6ea24f2488fb85433ed7f7a179bb15f7cc74a682165f695"
  },
  {
-  "function": "func_8022EF54_code_8022EED0",
+  "function": "updateFlyCamera",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released to free the claim. The current draft fails to compile (undeclared D_8022E1FC, D_8022E200, D_8022E208 in the header, cc1n64 exit 33). Next step: declare those three externs, compile once under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (the closer profile at 6355), then work the f64 path (ldc1 for D_8022E1C0/C8/D0/D8/E0/E200/E208).",
   "by": "claude-haiku-3",
   "created_at": 1795948051.726061,
@@ -26073,7 +26073,7 @@
   "score_after": 6630
  },
  {
-  "function": "func_8022EF54_code_8022EED0",
+  "function": "updateFlyCamera",
   "text": "Profile probe: this saved C scores 7313 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g -fforce-addr (the target reads offsets off a register holding a symbol's address), 9103 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795863036.671551,
@@ -27045,7 +27045,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f9a64a7e05367c68e7d90b47c85aebb9a09b0f202028bed8491d241ca13b114f"
  },
  {
-  "function": "func_80231204_code_8022EED0",
+  "function": "sampleTerrainHeight",
   "text": "Best inherited C (revision a751f15461b3b15db033, score 3130 under project default sn-n64-272-0001) cannot match: target loads each f64 global with `ldc1`, while 0001 emits two `lwc1` for every spelling tried (extern f64, local f64 assigned from global). Fresh compiler_experiments on that exact revision: sn-n64-272-0004 and -0006 score 1970 (best known), gcc-2.7.2-kmc -O1 2930, sn-n64-272-970404 3660, gcc-2.8.1-pm-sn-as 3965, default 0001 3130. Flags (-g, -fno-schedule-insns, -fno-schedule-insns2, -fno-strength-reduce) do not change 0004/0006. Alternative sources under 0004 all got worse: m2c draft 2680, clean rewrite with separate xi/yi 3410, hoisted xi variable 3880. The nested do/while blocks in the inherited source are what keep the four conversions ordered; preserve them. Next agent should work only under 0004/0006 and aim at the first structural diff: target has `srl $a3,$v1,5` immediately after the first bltzl and `mfc1 $v1` (candidate defers the shift and uses other registers), plus the sra/sll/subu/mtc1/cvt.s.w remainder blocks occur earlier in the target. Once exact under 0004/0006, apply with suggest(function, compiler=\"sn-n64-272-0004\", flags=\"-G0 -mips3 -O1 -mgas -meb -mhard-float\", source=...).\ncompiler profile sweep and three source-shape rewrites (clean bilinear C, m2c draft, hoisted xi) under 0004/0006\ninherited 1970 under 0004 remains best; clean 3410, m2c 2680, hoisted-xi 3880; default 0001 is capped by fixed lwc1-vs-ldc1 opcode diff",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795978682.383668,
@@ -27205,7 +27205,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
  },
  {
-  "function": "func_80231204_code_8022EED0",
+  "function": "sampleTerrainHeight",
   "text": "Bilinear heightmap interpolation, 100 insns. Saved C (revision da5fa59f3193a0e2d3f4) scores 3130 under project compiler 0001, which emits `lwc1` pairs instead of the target's four `ldc1` loads; flags cannot fix it (all 12 variants tie at 3130). Under sn-n64-272-0001-as0004 the same C scores 1925 (best seen); 0004 1970, 0006 1970, 281 2195, KMC -O1 2930. Remaining floor is ~29 register-allocation diffs plus ~12 reordered/6 extra/6 missing. Target registers: gx->v1, cx->a3, gy->v1, cy->v1, rx->a0, ry->a0, frx->ft4, fry->fa1, base->a2, row->v0, p0->a1. Target uses `bltzl` for conversions 1/2 and `bgez` + `move $v0,$a0` delay slot for 3/4 (separate-temp if form). Tried exact-order C89 rewrites (2150 under 0001-as0004; 2430 under 0004) and flag/compiler sweeps; none beat the convoluted saved C. 0004 rejects C99 mixed declarations.\nSaved convoluted C unchanged across 0001 (3130), 0001-as0004 (1925), 0004 (1970), 0006 (1970), 281 (2195), KMC -O1 (2930), 0001 -O2 (6225), 12 flag variants (all 3130); two fresh C89 rewrites mirroring target instruction order (0001-as0004 2150, 0004 2430) and one integer/FP hybrid (0004 2430).\nNo source beat 1925 under sn-n64-272-0001-as0004; after the ldc1/lwc1 compiler wall the floor is pure register allocation (29 reg, 12 reordered, 6+6 insns).",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795980351.622454,
@@ -28423,7 +28423,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:348513191a644266cfa36287c9efc22c858214ed632e4a8cf8258b51e3fbf9e6"
  },
  {
-  "function": "func_80231204_code_8022EED0",
+  "function": "sampleTerrainHeight",
   "text": "Best verified compiler for this function is sn-n64-272-0001-as0004 (score 345 = 96.5%); base sn-n64-272-0001 gives 1545 (84.5%) for the SAME source. Current candidate revision 5642722d3a6f7b12715f is the 345-source (closer attempt with col/row/fx/fy locals). Under as0004 the remaining diff is 29 pure FP/integer regalloc rows + 1 reordered instruction: target computes P10-P00 (sub.s) BEFORE the lui/lwc1/div of E0; ours after. Target mapping: P00=$f8, P01=$f6, P10=$f4, P11=$f12, E0/tx=$f10, ty=$f14, fx=$f16; ours: P00=$f8, P01=$f12, P11=$f10, P10=$f2, E0=$f6. Also target `addu $a1,$v1,$a1` and `addiu $a2,$a2,0x72` vs ours `addu $a1,$a1,$v1` / `addiu $v0,$v0,0x72`. Tried and FAILED under as0004 (all stayed 345 or worse): temp_fv1=A named temp; tx named temp; temp_a1 operand swap; base72 pointer local; fx/fy declaration reorder (all ~345), base72 block 515, tx temp 355. Other compilers with the same source: sn-n64-272-0004/0006=390, sn-n64-281=430, 970404=1085, gcc-2.8.1-pm-sn-as=2185, as0004 -O2=8170. Next step: reconstruct the original expression evaluation order using named temporaries in the m2c draft style (A,B,C,D computed in target order) and try under as0004; fixing the one reordered sub.s may cascade the regalloc into place.\n\n[Released without compiling it once; notes not checked by a compile.] Best source is candidate 5642722d3a6f7b12715f (score 345 under sn-n64-272-0001-as0004, 1545 under base). Remaining diff is 29 FP/integer regalloc rows plus one reordered sub.s: target computes P10-P00 before the E0 div, ours after. Target FP mapping P00=$f8,P01=$f6,P10=$f4,P11=$f12,E0/tx=$f10,ty=$f14,fx=$f16; ours P00=$f8,P01=$f12,P11=$f10,P10=$f2,E0=$f6. Tried without improvement: named A temp, named tx temp, inline_fn conversions, straight-line loads, declaration reorder, operand swaps, base72 pointer. Other compilers worse.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1795986864.673285,
@@ -31364,7 +31364,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:064eccadf4c503b56b04e037db6c23d03d7bebb1ab373c04da5c5556e303c537"
  },
  {
-  "function": "func_8022EF54_code_8022EED0",
+  "function": "updateFlyCamera",
   "text": "Hard 316-insn function, 91 prior attempts, no match. TARGET GEOMETRY: frame -0x48; saves ra@0x28, s1@0x24, s0@0x20, sdc1 fs2@0x40, fs1@0x38, fs0@0x30. Base symbols used as address registers: D_80247E48 (mode s32, +8 f32 D_80247E50), D_80247E58 (+0/+8), D_80247E70 (-0x24,-0x20,-0x18,0,4,8,-0xC,-0x8,-0x4), D_80247E64 (-0xC,-0x4,0,4,8,0xC,0x10,0x14,-0x18), plus D_80247E4C/D_80247E60/D_80247E78. Field map of one 4-byte-strided struct at base 0x80247E48: +0 mode, +4 D_80247E4C, +8 D_80247E50, +0x10 D_80247E58, +0x18 D_80247E60, +0x1C D_80247E64, +0x20 D_80247E68, +0x24 D_80247E6C, +0x28 D_80247E70, +0x2C D_80247E74, +0x30 D_80247E78. VERIFIED PROTOTYPES from target args: func_80076950(f32) (fa0 = angle, cvt.s.d in jal delay slot), func_80231204_code_8022EED0(f32,f32) (fa0/fa1, returns f32). SCORES UNDER gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g: saved_best struct Record_D_80247E4C ~6355-6970; single State struct at D_80247E48 with correct prototypes 7632; m2c draft with M2C_FIELD bases 13181; separate extern f32 globals + explicit pointer locals 22362 (much worse - GCC materialized 36 separate LUI). Keep f64 constants (D_8022E1C0/C8 and D_8022E200/208) in locals assigned ONCE so they land in fs1/fs0 held across jals; target loads them AFTER the angle load (lwc1 fa0,-0x18(s0); cvt.d.s; then lui/ldc1/mul.d/div.d).",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1796005767.378915,
@@ -32525,7 +32525,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:a5c100b74afd0f41bea263bb40f794e115de43277165480ce006977d9f3e1322"
  },
  {
-  "function": "func_8022EF54_code_8022EED0",
+  "function": "updateFlyCamera",
   "text": "[Released without compiling it once; notes not checked by a compile.] 316-insn float-heavy function, 91 prior attempts, best 9920 under its own profile / 6355 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g. compiler_map shows no alternate profile confirmed at 0x8022EF54 itself (nearest KMC range is 0x802253FC-0x802255C8). Inherited C still has a GCC statement expression `({ func_80076950(); })` in the first store of the else branch, and temp_fs0_3 is assigned only inside the flag-4/flag-8 if-else. Target geometry from handoff: frame -0x48, saves ra@0x28, s1@0x24, s0@0x20 and sdc1 fs2@0x40, fs1@0x38, fs0@0x30. No fresh compile this session.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1796011841.377174,
@@ -32827,7 +32827,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:fc9499f954544a60a84be40eb06f75c3c63299ae55b7a5846bda4876c273daa0"
  },
  {
-  "function": "func_8022EF54_code_8022EED0",
+  "function": "updateFlyCamera",
   "text": "Improved historical best 9920 -> 9567 (69.7%, 316 target vs 328 candidate insns) by fixing call arities: func_80076950 really takes f32 and must receive the angle in all 5 calls; func_80231204_code_8022EED0 takes 2 floats (fa0/fa1), no third pointer; final-block second angle uses D_80247E4C.unk18-0x4; temp_fs0_3 = D_8022E208 must be unconditional. Tried and rejected: clean rewrite with `f32 *p` bases (24752 under SN64, 22502 KMC mfp32) \u2014 destroys the target's lui/addiu address register form; KMC 2.7.2 mfp32/mfp64 (7017/7542), gcc-2.8.1-pm mfp32/mfp64 (8657/9172), SN64 mfp64 (9802), sn-281/0004/0006 (15-16k), local repair families (10010/10851). SN64 default profile remains best; search_flags confirms no flag variant helps. Remaining diffs: prologue frame 0x40 vs 0x48 and swc1-pair spills vs target sdc1 f20/f22/f24; target ldc1 f64 loads vs ours lwc1 pairs; address/load order at diff rows ~124, 209/211, 307.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1796013139.579314,
@@ -35838,7 +35838,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:67c6c1efeba13d405960613a3d38257a8ad695a64e52570b0875cc87f85c0a3b"
  },
  {
-  "function": "func_8022EF54_code_8022EED0",
+  "function": "updateFlyCamera",
   "text": "Verified baseline this session: score 9567 (69.7%), candidate 328 insns vs target 316; same source as historical best, no progress. Handoff / next step: rebuild from the m2c draft using separate externs D_80247E58/60/64/70/78 with their own types instead of one Record_D_80247E4C struct, and make each f64 product/divisor an explicit local kept live across the sin/cos calls so GCC keeps fs0/fs1/fs2 and emits ldc1 for D_8022E1C0/1C8/200/208 and frame -0x48. First diffs: target sdc1 fs0@0x30, fs1@0x38, fs2@0x40 vs candidate swc1 singles at 0x30/0x34/0x38/0x3c; target ldc1 D_8022E1C0 into f22 x6 vs candidate lwc1 split x13. Raw-address hints: row 124 target D_80247E58 vs ours D_8022E1D0; row 209 target D_80247E60 vs ours D_8022E1EC; row 211 reversed; row 307 target D_80247E64 vs ours D_80247E58. Prototype uncertainty: saved best func_80076950(f32) & func_80231204(f32,f32); the 6355 KMC attempt used func_80076950(void) & func_80231204(f32,f32,f32*) plus an invalid GCC statement expression. Compiler map suggests gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g; under it this source scores 6355 vs 9567 under project SN64 0001, so test with try_compiler before committing edits. 122 differing rows; not register-only.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1796028316.628151,
@@ -37485,7 +37485,7 @@
   "score_after": 250
  },
  {
-  "function": "func_8022EF54_code_8022EED0",
+  "function": "updateFlyCamera",
   "text": "316-insn controller function; best 9567 after 98 attempts/8 agents. Experiments this session: (1) baseline a5563cba0599cc83f474 rechecked 9567; (2) all-separate-globals rewrite 05b0702248d0e146057a scored 18512 under sn-n64 and 15387 under gcc-2.7.2-kmc \u2014 much worse, do not repeat; (3) declaring D_80247E48 as a struct {s32 unk0; pad4; f32 unk8} and using .unk0/.unk8 (revision f4c57731137a2aa2abca) kept 9567 under sn-n64 but improved gcc-2.7.2-kmc to 7017 (try_compiler, diagnostic). Target's prologue saves three 8-byte FP regs (sdc1 at 0x30/0x38/0x40) and loads D_8022E1C0/D_8022E1C8 with ldc1; our best saves four f32 regs and loads the doubles as two lwc1 halves. Target also materializes separate base pointers (lui+addiu) for D_80247E50, D_80247E58, D_80247E64, D_80247E70 and uses lwc1 with negative offsets from those bases; the struct-at-D_80247E4C draft canonicalizes to one base instead. Next step: test the f4c revision on gcc-2.7.2-kmc with a source where the f64 globals are hoisted into locals before the first call (to get sdc1 saves), and suggest to the user switching this file's compiler from sn-n64-272-0001 to gcc-2.7.2-kmc (7017 vs 9567 on identical C).\nstruct D_80247E48 declaration; all-separate-globals rewrite; baseline\nf4c kept 9567 under sn-n64 but try_compiler gcc-2.7.2-kmc gave 7017; separate globals gave 18512/15387",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1796037698.226173,
@@ -38333,7 +38333,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
-  "function": "func_8022EF54_code_8022EED0",
+  "function": "updateFlyCamera",
   "text": "Stalled at 9567 (SN64). Target -0x48 frame, three sdc1 f64 spills; candidate -0x40, two. KMC 2.7.2 -mgp32 -mfp32 scores 7017 on same C; second profile 7077 with f64 temp_fs0_2. Target loads D_8022E1C0/C8 at point of use; candidate hoists them. Brief has malformed 6355 KMC variant.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1796044406.082914,
@@ -39786,7 +39786,7 @@
   "score_after": 3922
  },
  {
-  "function": "func_8022EF54_code_8022EED0",
+  "function": "updateFlyCamera",
   "text": "Profile probe: this saved C scores 7017 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (598 functions of this project were built with it), 9567 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1796069019.079227,
@@ -41939,7 +41939,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:3d77b8a92c682750c4d6ddcf02f9b6181ac63d586c9b49a31e62ec8cc698fa70"
  },
  {
-  "function": "func_8022EF54_code_8022EED0",
+  "function": "updateFlyCamera",
   "text": "Saved C has correct 0x48 frame and three saved FP pairs but SN64 splits each pair into swc1/lwc1. KMC -O1 -g with -mgp32 -mfp32 confirms 4200; SN64 7140. Separate-symbol rewrite and volatile stack forcing regressed. The 'unkC + 8' pointer assignment is dead; actual store uses byte offset +8, as in target.\nVolatile stack array and separate multiply temporaries; union storage and profile probes\nVolatile trials 8720/9480 vs 7140; union ties; KMC 4200 on tied C",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796419506.529717,
@@ -42988,7 +42988,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:3d77b8a92c682750c4d6ddcf02f9b6181ac63d586c9b49a31e62ec8cc698fa70"
  },
  {
-  "function": "func_8022EF54_code_8022EED0",
+  "function": "updateFlyCamera",
   "text": "Signed /8 and /4 eliminated spurious stack bias writes; staging the two first-operand float conversions reduced SN64 to 4792. KMC -G0 -mips3 -mgp32 -mfp32 -O1 -g scores 2332 (trial 38d94d79ad45aca2a573), producing paired FP ops; volatile sp10[0] read regresses there. Remaining early-angle source needs to materialize &unkC in s0, reused for +8 height access. Next step: retain that true float-field pointer across angle calculation and height update under KMC.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796428152.8357499,
@@ -43788,7 +43788,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:3d77b8a92c682750c4d6ddcf02f9b6181ac63d586c9b49a31e62ec8cc698fa70"
  },
  {
-  "function": "func_8022EF54_code_8022EED0",
+  "function": "updateFlyCamera",
   "text": "Explicit angle pointer alone unchanged at 4792 under SN64; using angle[2] for heights made KMC worse (4472). Staging first y conversion matches the frame and improves KMC 2332\u21922050 (88c6a845a663c08a5a98), but SN64 4792\u21925180 due to split saves and other output. Next stage the second y conversion on the KMC diagnostic seed, where the original repeats the stack conversion before the fourth trig call.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796433032.910201,
@@ -43985,7 +43985,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:17d033f2fbcabe5abb0ae3c76b3b3eee3765dda683422397e20112c5029ca092"
  },
  {
-  "function": "func_8022EF54_code_8022EED0",
+  "function": "updateFlyCamera",
   "text": "Both Y conversions staged under KMC yielded 2140 versus prior best diagnostic 2050. Under current compiler two shared trig scratch variables 5050, height pointer 4917, volatile array 8102. Array length 6 gets frame size but shifts saves and does not fix paired FP ops (4796).\nStaged Y conversions and expanded array; tried separate height pointer.\nBest 4792 unchanged; better diagnostic 2050 has paired loads/saves.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796434635.001069,
@@ -45354,7 +45354,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:92c4a6b21d04804cea21a3a2ea02cd469db9655a78e0149910458e34fc7492ec"
  },
  {
-  "function": "func_8022EF54_code_8022EED0",
+  "function": "updateFlyCamera",
   "text": "Active SN64 0001 4792 splits all double loads/saves (not source load width); -mgp32/-mfp32 unchanged, -mfp64 5057. as0004 with explicit -G0 -mips3 -O1 -mgas -meb -mhard-float recovers paired FP, baseline 1932, staged both Y conversions 1380 (trial d9422754be8cdc797c51); flags must be explicit because diagnostic default is O2. KMC best 2050. Explicit globals height/position worse 6752/6942 under current. Next: retrieve the 1380 diagnostic and run try_compiler with exact C/flags to inspect its diff, then attack residual stack/lifetimes; cannot review or apply noncurrent non-exact seed.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796480984.549013,
@@ -45507,7 +45507,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bb90f5fd22fcd9d24a234108351ebc03ec9310a36925c9d3183bf3d3325a9be3"
  },
  {
-  "function": "func_8022EF54_code_8022EED0",
+  "function": "updateFlyCamera",
   "text": "[Released without compiling it once; notes not checked by a compile.] Active profile still splits paired FP ops. Under as0004 staging both Y conversions reproduces 1380; shared x/y compound assignment also 1380. SN 0004 is 12964. Removing sp10[1]=1 alone worsens as0004 baseline to 1942. Next step: on the staged-Y as0004 source test extracting the movement array into an address-taken local struct, so the four stack slots remain without the extra mode-compare store.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796482099.302381,
@@ -46529,7 +46529,7 @@
   "score_after": 10
  },
  {
-  "function": "func_8022EF54_code_8022EED0",
+  "function": "updateFlyCamera",
   "text": "Active profile still splits paired FP ops and has a 0x40 frame vs 0x48. Explicit shared x/y stages give as0004 1380 (trial 38f6f46d927b6054670d); making the array volatile worsens as0004 to 5092, and volatile alias for just four conversions/stores gives 3210. Next: use a non-volatile stack aggregate for the four movement slots and test how to retain stack loads without extra volatile moves.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796487331.552994,
@@ -46892,7 +46892,7 @@
   "score_after": 1010
  },
  {
-  "function": "func_8022EF54_code_8022EED0",
+  "function": "updateFlyCamera",
   "text": "Saved C rechecked at 4792; staged Y at 5020 active, 1380 diagnostic as0004. Named stack struct via s32 alias also 1380 on staged source (trial 2f380e8c0bbcae67dfb1), so no change. Removing synthetic array write in mode 1 scored 1400 under as0004; volatile clamp 2090. Next step: compare -mips2 with as0004 on the staged source to check whether double pairing and stack-slot use are ABI-dependent.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796488480.472805,
@@ -47550,7 +47550,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:90c2bcc30bcc278fb2c773dfb165a0a11daa12a6dd02ff9703fce8af375653c3"
  },
  {
-  "function": "func_8022EF54_code_8022EED0",
+  "function": "updateFlyCamera",
   "text": "4792\u21924500 active, 1380\u2192750 with as0004 -mips3 O1. In-expression double assignments fixed load order, reversed upper-clamp comparison fixed operand loads, and volatile flag read after height store fixed branch delay slot. as0004 -mips2 did not improve. Remaining as0004 diff: synthetic mode-arm stack store (dropping it shrinks frame), and derived s1 base in final three float outputs. Symbolic f32 array base rewrite regressed badly; single field substitutions unchanged.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796490935.494972,
@@ -47974,7 +47974,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:064eccadf4c503b56b04e037db6c23d03d7bebb1ab373c04da5c5556e303c537"
  },
  {
-  "function": "func_8022EF54_code_8022EED0",
+  "function": "updateFlyCamera",
   "text": "Active 4500, as0004 O1 750. Direct mode test worsened active to 4510; O1 mode temporary 1455, volatile array 3290, six-element array 774. Separate symbolic output array on direct-mode candidate gave 7110 active, with per-field relocations. Next step: model both early and late vector groups as nonoverlapping embedded substructs in one enclosing global and test under as0004 O1.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796492949.2290401,
@@ -52491,5 +52491,41 @@
   "score_before": 1085,
   "score_after": 1085,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:11831659ba7b7c57b5f6e811850452932191f8ec99b700c4eb477ecd518429f7"
+ },
+ {
+  "function": "func_800638D4",
+  "text": "Best 350 retained. FA000000 is in t0 rather than a1, E4000000 is materialized too early in the arg2 rectangle, and loop registers differ. Prior breadth plus current explicit reuse/operand-order tests did not improve; direct E4 OR folded two constants and scored 1569; scratch families declined the macros.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796522247.28073,
+  "score_before": 350,
+  "score_after": 350,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
+ },
+ {
+  "function": "func_8023E564_code_8022EED0",
+  "text": "Retained 10; shift in branch slot and subtract source use a2 instead of v0. Sinking shift into guarded block scores 220; staging compare into v0 before shift scores 90 with register changes throughout; phased subtraction scores 75. as0004 gives same 10.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796522295.2215219,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
+ },
+ {
+  "function": "func_80052F2C",
+  "text": "PM best reverified 140. Separate scoped row temporary ties at 140, explicit shift/add 145, swapping scaling statements 355, staging coordinate load/add 240. SN 0001 O1 void body reverified 20; the historical SN biased solution remains closer at 15.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796522341.4526348,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:181f74de7b20930b25490070fb558a5aab56600ed9b3bbcd21a83cbf5ffb911f"
+ },
+ {
+  "function": "func_80231A00_code_8022EED0",
+  "text": "Direct signed /32 worsened to 2965 (target uses an explicit logical shift), SN 0001 -mfp64 with explicit bias scored 2495 and SN 0006 13618. Restored historical 2455.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796522358.594663,
+  "score_before": 2455,
+  "score_after": 2455,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:75c857e5c8ed694304ed8fb6b62f3c15972417358e235348bced7eeb907eb87d"
  }
 ]

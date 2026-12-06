@@ -24,8 +24,8 @@ typedef int s32_bool;
 
 s32 func_80030AC0(s16, s32);
 s32 func_800F1D48(s32, s32, s16, s16);
-f32 func_80075A30(f32);
-f32 func_80076950(f32);
+f32 cosRadians(f32);
+f32 sinRadians(f32);
 
 typedef struct { s32 f[8]; } CopyStruct32x8;
 typedef struct { u16 unk0; u16 unk2; } TextBounds;

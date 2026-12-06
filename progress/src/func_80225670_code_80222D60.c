@@ -1,4 +1,4 @@
-s32 func_8002CC90();
+s32 getPadInput();
 s32 playSfx(s32);
 s32 raiseMenuConfirmFlag();
 u16 func_80068454();
@@ -27,13 +27,13 @@ s32 func_80225670_code_80222D60(void)
         s0 = 0;
         s2 = func_80068454();
         do {
-            p = (char *)func_8002CC90() + s0 * 24;
+            p = (char *)getPadInput() + s0 * 24;
             s1 |= *(u16 *)(p + 6);
             s0++;
         } while (s0 < 4);
         v0 = s1 & 0x800;
     } else {
-        p = (char *)func_8002CC90();
+        p = (char *)getPadInput();
         p = p + D_800BBE0B * 24;
         s1 |= *(u16 *)(p + 6);
         s2 = *(u16 *)(p + 0xA);

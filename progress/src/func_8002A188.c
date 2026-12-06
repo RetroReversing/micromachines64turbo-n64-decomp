@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_80075A30(f32);                             /* extern */
-f32 func_80076950(f32);                             /* extern */
+f32 cosRadians(f32);                             /* extern */
+f32 sinRadians(f32);                             /* extern */
 
 void func_8002A188(void *arg0, void *arg1) {
     f32 temp_fs0;
@@ -27,12 +27,12 @@ void func_8002A188(void *arg0, void *arg1) {
     f32 temp_ft2;
     f32 temp_fv0;
 
-    temp_fs4 = func_80076950(M2C_FIELD(arg0, f32 *, 0));
-    temp_fs2 = func_80075A30(M2C_FIELD(arg0, f32 *, 0));
-    temp_fs3 = func_80076950(M2C_FIELD(arg0, f32 *, 4));
-    temp_fs0 = func_80075A30(M2C_FIELD(arg0, f32 *, 4));
-    temp_fs1 = func_80076950(M2C_FIELD(arg0, f32 *, 8));
-    temp_fv0 = func_80075A30(M2C_FIELD(arg0, f32 *, 8));
+    temp_fs4 = sinRadians(M2C_FIELD(arg0, f32 *, 0));
+    temp_fs2 = cosRadians(M2C_FIELD(arg0, f32 *, 0));
+    temp_fs3 = sinRadians(M2C_FIELD(arg0, f32 *, 4));
+    temp_fs0 = cosRadians(M2C_FIELD(arg0, f32 *, 4));
+    temp_fs1 = sinRadians(M2C_FIELD(arg0, f32 *, 8));
+    temp_fv0 = cosRadians(M2C_FIELD(arg0, f32 *, 8));
     M2C_FIELD(arg1, f32 *, 0) = (f32) (temp_fs0 * temp_fv0);
     temp_ft2 = temp_fs2 * temp_fs0;
     temp_ft1 = temp_fs4 * temp_fs3;

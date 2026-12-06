@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_800E3B00(M2C_UNK *);                   /* extern */
 M2C_UNK func_800E428C(M2C_UNK *, s16, s16, s16);    /* extern */
 M2C_UNK func_8022F554_code_8022EED0();              /* extern */
-M2C_UNK func_80236DD4_code_8022EED0();              /* extern */
+M2C_UNK getFlyCameraTarget();              /* extern */
 extern M2C_UNK D_80125280;
 extern M2C_UNK D_80125298;
 extern M2C_UNK D_80244042;
 
 void func_8022EED0_code_8022EED0(void) {
-    func_80236DD4_code_8022EED0();
+    getFlyCameraTarget();
     func_8022F554_code_8022EED0();
     func_800E3B00(&D_80125280);
     func_800E428C(&D_80125280, M2C_FIELD(&D_80244042, s16 *, 0), M2C_FIELD(&D_80244042, s16 *, 2), M2C_FIELD(&D_80244042, s16 *, -2));

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8002CC90();                              /* extern */
+void *getPadInput();                              /* extern */
 
 s32 func_80068454(void) {
     s32 var_s0;
@@ -20,7 +20,7 @@ s32 func_80068454(void) {
     void *var_a0;
 
     var_s0 = 0;
-    var_a0 = func_8002CC90();
+    var_a0 = getPadInput();
     var_v1 = 0;
     __repair_rows: {
         var_s0 |= M2C_FIELD(var_a0, u16 *, 0xA);

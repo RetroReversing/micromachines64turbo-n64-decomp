@@ -3,7 +3,7 @@ s32 func_800E4640(s32 *, s32, s32, s32);
 s32 func_800E4950(s32, s32);
 s32 func_800E4B6C(s32 *);
 s32 func_802345E8_code_8022EED0(f32 *);
-void *func_80236DD4_code_8022EED0(void);
+void *getFlyCameraTarget(void);
 s32 func_80236DE4_code_8022EED0();
 extern s8 D_80100668;
 extern s8 D_80100669;
@@ -73,7 +73,7 @@ void func_8022F5CC_code_8022EED0(s32 *arg0)
         var_v1 += 0xFFF;
     }
     *((s32 *) (((char *) arg0) + 0x6C)) = var_v1;
-    temp_s0 = func_80236DD4_code_8022EED0();
+    temp_s0 = getFlyCameraTarget();
     if (D_802440A4 == 0) {
         if ((*((f32 *) (((char *) temp_s0) + 4))) >= D_8022E21C) {
             sp28[0] = 0x670;

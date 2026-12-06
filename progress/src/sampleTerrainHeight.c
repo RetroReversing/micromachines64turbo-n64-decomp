@@ -5,7 +5,7 @@ extern f64 D_8022E2D8;
 extern f32 D_8022E2E0;
 extern f32 D_8022E2E4;
 extern char D_802440C8[];
-f32 func_80231204_code_8022EED0(f32 arg0, f32 arg1)
+f32 sampleTerrainHeight(f32 arg0, f32 arg1)
 {
   char *__base_D_802440C8;
   char *b72;

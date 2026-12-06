@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_80247E48;
+extern M2C_UNK flyCamMode;
 
 M2C_UNK *func_8022EF44_code_8022EED0(void) {
-    return &D_80247E48;
+    return &flyCamMode;
 }

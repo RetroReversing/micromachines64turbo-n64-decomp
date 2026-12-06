@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-f32 func_80075A30(f32);                             /* extern */
-f32 func_80076950(f32);                             /* extern */
+f32 cosRadians(f32);                             /* extern */
+f32 sinRadians(f32);                             /* extern */
 extern f64 D_800CE3E8;
 extern f64 D_800CE3F0;
 extern f64 D_800CE3F8;
@@ -49,10 +49,10 @@ s32 __repair_operand;
         } else {
             sp10[1] = D_800CE404;
         }
-        temp_fs0 = func_80075A30(temp_fs1) * sp10[0];
-        sp10[2] = temp_fs0 - (func_80076950(temp_fs1) * sp10[1]);
-        temp_fs0_2 = func_80076950(temp_fs1) * sp10[0];
-        sp10[3] = temp_fs0_2 + (func_80075A30(temp_fs1) * sp10[1]);
+        temp_fs0 = cosRadians(temp_fs1) * sp10[0];
+        sp10[2] = temp_fs0 - (sinRadians(temp_fs1) * sp10[1]);
+        temp_fs0_2 = sinRadians(temp_fs1) * sp10[0];
+        sp10[3] = temp_fs0_2 + (cosRadians(temp_fs1) * sp10[1]);
         __repair_operand = D_80108220;
         temp = var_s0 * 8;
         temp_v1 = __repair_operand + temp;

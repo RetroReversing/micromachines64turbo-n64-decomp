@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 u8 func_8002C53C(void);                                /* extern */
-void *func_8002CC90();                              /* extern */
+void *getPadInput();                              /* extern */
 extern void *gameState;
 extern s32 D_800AD1B4;
 extern u8 D_800BD998;
@@ -35,7 +35,7 @@ void func_800681C8(s32 arg0) {
 
     temp_v0 = func_8002C53C();
     D_800BD998 = 0;
-    var_a1 = func_8002CC90();
+    var_a1 = getPadInput();
     var_a2 = 0;
     base = gameState;
     do {

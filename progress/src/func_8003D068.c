@@ -1,4 +1,4 @@
-void *func_8002CC90(void);
+void *getPadInput(void);
 void func_80030A40(s16);
 void func_80030B88(s16, void *, s16);
 void func_8003D780(void *);
@@ -93,7 +93,7 @@ void func_8003D068(void *arg0)
   }
   else
   {
-    temp_v0 = func_8002CC90() + ((*((s32 *) (((s8 *) (&D_800BD9E0)) + ((*((s16 *) (((char *) arg0) + 0x216))) * 4)))) * 0x18);
+    temp_v0 = getPadInput() + ((*((s32 *) (((s8 *) (&D_800BD9E0)) + ((*((s16 *) (((char *) arg0) + 0x216))) * 4)))) * 0x18);
     sp10[0] = *((u16 *) (((char *) temp_v0) + 0x12));
     sp10[1] = *((u16 *) (((char *) temp_v0) + 0x16));
   }
