@@ -254,13 +254,7 @@ block_152:
             playSfx(6);
             if (M2C_FIELD(&D_800BC5E8, s32 *, 0) != 0) {
                 if (M2C_FIELD(&D_800BC5E8, s32 *, 0) == 1) {
-block_107:
-                    startMenuAnim(&D_800BCFAC, 3, 0x1E, 0, 0, 0x100, 1);
-                    playSfx(0xA);
-                    M2C_FIELD(&D_800BD09D, u8 *, 0) = (u8) M2C_FIELD(&D_800BD09D, u8 *, 1);
-                    M2C_FIELD(&D_800BD09D, u8 *, 1) = 4U;
-                    M2C_FIELD(&D_800BD09D, s8 *, 2) = 0x28;
-                    goto block_153;
+                    goto block_107;
                 }
                 return 0;
             }
@@ -367,22 +361,12 @@ block_151:
         }
         if ((var_s0 & 0x9000) != 0) {
             playSfx(6);
-            if (M2C_FIELD(&D_800BC5E8, s32 *, 0) != 1) {
-                if (M2C_FIELD(&D_800BC5E8, s32 *, 0) >= 2) {
-                    if (M2C_FIELD(&D_800BC5E8, s32 *, 0) != 2) {
-                        return 0;
-                    }
-                    func_800366C8();
-                    M2C_FIELD(&D_800BD09D, u8 *, 0) = (u8) M2C_FIELD(&D_800BD09D, u8 *, 1);
-                    M2C_FIELD(&D_800BD09D, s8 *, 2) = 1;
-                    M2C_FIELD(&D_800BD09D, u8 *, 1) = 4U;
-                    startMenuAnim(&D_800BD09D - 0xF1, 3, 0x1E, 0, 0, 0x100, 1);
-                    playSfx(0xA);
-                    return 0;
-                }
-                if (M2C_FIELD(&D_800BC5E8, s32 *, 0) != 0) {
-                    return 0;
-                }
+            switch (D_800BC5E8) {
+            case 2:
+                goto option_two;
+            default:
+                return 0;
+            case 0:
                 if (func_80034B90((s32) M2C_FIELD(&D_800BCFA9, u8 *, 0)) == 0) {
                     D_80247BC0 = 1;
                     startMenuAnim(&D_800BCFAC, 3, 0x1E, 0, 0, 0x100, 1);
@@ -395,16 +379,31 @@ block_151:
                 M2C_FIELD(&D_800BD09D, u8 *, 1) = 4U;
                 M2C_FIELD(&D_800BD09D, s8 *, 2) = 0x1F;
                 goto block_153;
+            case 1:
+                if (D_80247BC1 == 0) {
+                    goto block_107;
+                }
+                M2C_FIELD(&D_800BD09D, u8 *, 0) = (u8) M2C_FIELD(&D_800BD09D, u8 *, 1);
+                M2C_FIELD(&D_800BD09D, s8 *, 2) = 0x1C;
+                M2C_FIELD(&D_800BD09D, u8 *, 1) = 4U;
+                var_a0_3 = &D_800BD09D - 0xF1;
+                goto block_151;
+block_107:
+                startMenuAnim(&D_800BCFAC, 3, 0x1E, 0, 0, 0x100, 1);
+                playSfx(0xA);
+                M2C_FIELD(&D_800BD09D, u8 *, 0) = (u8) M2C_FIELD(&D_800BD09D, u8 *, 1);
+                M2C_FIELD(&D_800BD09D, u8 *, 1) = 4U;
+                M2C_FIELD(&D_800BD09D, s8 *, 2) = 0x28;
+                goto block_153;
+option_two:
+                func_800366C8();
+                M2C_FIELD(&D_800BD09D, u8 *, 0) = (u8) M2C_FIELD(&D_800BD09D, u8 *, 1);
+                M2C_FIELD(&D_800BD09D, s8 *, 2) = 1;
+                M2C_FIELD(&D_800BD09D, u8 *, 1) = 4U;
+                startMenuAnim(&D_800BD09D - 0xF1, 3, 0x1E, 0, 0, 0x100, 1);
+                playSfx(0xA);
+                return 0;
             }
-            if (D_80247BC1 == 0) {
-                goto block_107;
-            }
-            M2C_FIELD(&D_800BD09D, u8 *, 0) = (u8) M2C_FIELD(&D_800BD09D, u8 *, 1);
-            M2C_FIELD(&D_800BD09D, s8 *, 2) = 0x1C;
-            M2C_FIELD(&D_800BD09D, u8 *, 1) = 4U;
-            var_a0_3 = &D_800BD09D - 0xF1;
-            goto block_151;
-            goto block_153;
         }
         /* Duplicate return node #154. Try simplifying control flow for better match */
         return 0;

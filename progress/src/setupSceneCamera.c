@@ -37,7 +37,7 @@ inline static s32 **inline_fn(void *arg0)
   return (s32 **) (((char *) arg0) + 0x11308);
 }
 
-void func_800E4CA8(const void *arg0)
+void setupSceneCamera(const void *arg0)
 {
   void *p800AD200;
   s32 sp28[12];

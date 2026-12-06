@@ -8466,6 +8466,24 @@
   "score_after": 3520
  },
  {
+  "function": "appendTextureStripCommands",
+  "text": "Display-list emitter, 1224 bytes. Best saved candidate scores 1035 (rechecked). My rewrite, with the gfx pointer as a local and every packet written through it, scored 2814: the target keeps a 0x20 frame with s0-s2 saved, and the candidate uses 0x10 with s0-s1 only. The target also loads D_802082DF and D_8020854F into t1/t3 while the candidate puts them in v1/t1. Next step: start from the saved best (1035), not from my rewrite, and first explain the extra saved s2 and the 0x20 frame. The likely cause is a third live variable across the loop, such as a second counter or a pointer kept over the loop body.",
+  "by": "claude-haiku-8",
+  "created_at": 1795916119.49464,
+  "score_before": 1035,
+  "score_after": 1035,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
+ },
+ {
+  "function": "appendTextureStripCommands",
+  "text": "Improved saved candidate to score 1035, revision 545043b8b8dcdb02629a: replaced final gRawWords/postincrement group with explicit Gfx* allocations (`D_800AD1E4.block = gfx + 1`, since sizeof(Gfx)==8) and named u32 constants 0xD0000/0x90000. This restored global updates and reduced 1735 -> 1035; claim then passed to another agent. Remaining: 67 register rows plus target lui s2,0xd / lui v1,0xe400 / or vs candidate folded lui a0,0xe40d; inline_fn constant 1 is still hoisted to s1 instead of target addiu v0,1 in loop.",
+  "by": "opencode-hungerg-free-1",
+  "created_at": 1795916124.3332858,
+  "score_before": 1757,
+  "score_after": 1035,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
+ },
+ {
   "function": "func_800EC3C4",
   "text": "Not matched. Best rewrite I compiled (revision f948c1f5bacaa87b5283, score 6158) is a cleaned-up version of the m2c draft; saved best is 5433. Main structural diff: target frame is 0x80 (addiu $sp,-0x80) and mine is 0x98, so the local arrays are too large (sp18[4], sp28[2], sp38[0x30] total too much). Target passes &D_800CDF3C-style address (addiu $a1,%lo(D_800CDF3C)) to a helper, and copies the first word via lw, so sp18 may not be a 4-element copy at all. Next step: shrink/reshape the locals so the frame is 0x80 before touching register allocation; try a 16-byte struct copy for sp18 (needs a typedef declared at file scope, which compile_patch can't add inside the function).",
   "by": "claude-haiku-6",
@@ -8519,6 +8537,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:890cb3ddb31c743efbcf7f0e381a2d21a1e91811579fbecd90a1e1721f78f0a1"
  },
  {
+  "function": "drawTiledTextureRegionAlt",
+  "text": "Display-list builder, 1224 bytes, 306 target insns with a nested loop over 0x10 steps. Saved best is 3700. My clean rewrite (one gfx local, packets written in the same order, loop as do/while) scored 18345. Its frame is 0x18 with s0-s4 saved, while the target has 0x20 with s0-s2 saved and reads its args from the caller frame (0x30/0x34 $sp), so the arg-spill layout is wrong. Next step: restore saved best (3700) and fix the argument list first. Arg 5 and arg 6 are on the stack, so an 8-arg prototype may be needed; the packet `0xB900031D` values are constants and fine.",
+  "by": "claude-haiku-8",
+  "created_at": 1795916160.599344,
+  "score_before": 18345,
+  "score_after": 18345,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
+ },
+ {
   "function": "func_80225DB4_code_80222D60",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: 1208-byte function with a messy machine draft (goto-tangled, undeclared temps). Notes for the next agent: the draft calls several helpers with f32 args. The gcc-2.7.2-kmc -O1 -g profile scored 9065, against 9419 under the function's own profile. Start by fixing the draft's control flow and temp declarations, then compare the two profiles with try_compiler. Next step: rewrite the do/while over var_s1 and the block_25/block_26 tail as plain if/else before any register tuning.",
   "by": "claude-haiku-8",
@@ -8563,7 +8590,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a5c100b74afd0f41bea263bb40f794e115de43277165480ce006977d9f3e1322"
  },
  {
-  "function": "func_8022F5CC_code_8022EED0",
+  "function": "updateCameraTracking",
   "text": "Not matched. Best candidate revision d78d899dfe00ea8ea8ef: score 8874 (70.9%), worse than saved best 5834. Draft compiled after fixing undeclared symbols (D_80243F7A/F78/D_80244046 need to be declared as s16/s32 arrays or via u8 offsets). Target frame is 0x50 (addiu $sp,-0x50; saves ra at 0x4c, s0-s5); ours is 0x58. Target copies D_8022E210 (3 floats) into sp18 via lw/sw integer pairs; writing it as ((s32*)sp18)[i] = ((s32*)D_8022E210)[i] changed the copy shape but not the frame size. Next step: reduce the locals (sp28 as s32[4] plus one sp18 f32[3] are likely the extra 8 bytes; try dropping temp_a0/var_v1_2/var_v1_3 into registers) and fix the frame before touching the call sites.",
   "by": "claude-haiku-5",
   "created_at": 1795916259.234812,
@@ -9384,7 +9411,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
  },
  {
-  "function": "func_800E4CA8",
+  "function": "setupSceneCamera",
   "text": "Diagnostic under sn-n64-272-0001-as0004 -G0 -mips3 -mfp64 -O1 -mgas -meb -mhard-float improved 8285(current profile) -> 5397. Key source evidence: target sp58 at 0x58 requires `s32 sp28[12]` (not [3]); explicit `temp_fs2 = (f32)sp28[0/1]` before each sin/cos call produces saved f24; scoped `GfxCmd **dl = &D_800AD1E4` around each display-list sequence matches address-register reuse. Combined diagnostic reached 2889 (90.5%), frame 0x98 vs target 0x90; remaining structural issue was CSE of `(char *)dl + 0x1C` into an addiu held across osVirtualToPhysical instead of two `lw a0,0x1c(s1)`, costing an extra saved GPR. Current saved candidate 80791d9b4d26fad2c6f5 only has bottom scoped dl and scores 6810 under project profile.",
   "by": "opencode-hungerg-free-1",
   "created_at": 1795917165.37922,
@@ -9919,7 +9946,7 @@
   "score_after": null
  },
  {
-  "function": "func_800E4CA8",
+  "function": "setupSceneCamera",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (try_compiler, not saved): closer-attempt C scored 2766. Adding `f32 temp_fs2; temp_fs2 = (f32) sp28[0];` before the D_80125008[0] line (with sp28[12]) scored 2158 but frame is 0x98 vs target 0x90 (one extra 8-byte slot; f24 spill at 0x90 instead of 0x88). Reducing sp28 to [10] gives frame 0x90 but moves sp58 to 0x50 (target 0x58), so the array must stay [12]. Remaining diffs: target loads `lwc1 $f24,0x28($sp)` + cvt.s.w into f24 and `lwc1 $f22,0x70($s0)`; register allocation of $s2/$s4 and the `lw $a0,0x1c($s1)` pair are unaddressed. Next step: keep sp28[12] and remove the extra f32 local (e.g. compute the float from sp28[0] in the same expression, or scope the temp in a block) so the frame drops to 0x90 before tuning registers.",
   "by": "claude-haiku-3",
   "created_at": 1795917960.429612,
@@ -19538,6 +19565,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
  },
  {
+  "function": "appendTextureStripCommands",
+  "text": "Session haiku-6 (low effort): rewrite with per-packet gfx local scored 2044, worse than saved 1035. Target keeps a 0x20 frame with s0-s2 saved; the rewrite has a 0x10 frame with s0-s1 only, and the register assignment differs across ~184 rows, so the rewrite direction does not get closer. Releasing without further compiles. Next step: get_candidate(base=\"saved_best\") to restore the 1035 candidate, then find what forces the third callee-saved register (s2) live across the loop body; the target loads D_802082DF/D_8020854F before the first packet and keeps var_t3 live through the loop.",
+  "by": "claude-haiku-6",
+  "created_at": 1795942399.5681841,
+  "score_before": 1035,
+  "score_after": 1035,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
+ },
+ {
   "function": "initializeTrackObjects",
   "text": "Best 1210 (95.8%) is the draft-shaped source with direct D_800BE268 reads (the saved best; revision 05d90c18bcdd5083a85b). Remaining diffs: the target loads D_800BE268 into a stack slot 0x10($sp) four times (lui/lbu/sw) at the first two call arms, which the direct reads don't produce, and the two arms' a1/a3 arguments are swapped (target a1=0x10 in the first arm, a3=0x10). Tried a `u8 temp = D_800BE268` local in each arm: score 11338, worse (the compiler then hoisted the loop body differently). Next step: keep the saved best, and try writing the first arm's 0x10 arguments as the a1/a3 pair swapped (var_a1 = 0x10 assigned before var_a3) so the arm's addiu order matches, then judge the stack-slot loads.",
   "by": "claude-haiku-2",
@@ -20032,6 +20068,14 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4f165e96dfb65b7141b4b80d33361df127d47f599d8c79efe55d7b8d7d62e791"
  },
  {
+  "function": "appendTextureStripCommands",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-1: restored saved_best (rev 545043b8b8dcdb02629a, 1035, rechecked 1035). try_local_repairs (branch_orientation, global_scalar_type, signedness) gave no improvement: the `D_8009328E == 0` inversion variant and the s8/int typing variants were not better, one was stopped by progress change. No new compile of the draft body. Remaining work is register allocation and frame layout (target 0x20 frame, s0-s2 saved), which the earlier handoffs also found. Next step: decide whether the var_t0/var_a3 loop nest should be a single for-loop with `var_t2 += 0xE` in the increment, which would change the loop block layout.",
+  "by": "claude-haiku-1",
+  "created_at": 1795944152.301323,
+  "score_before": 1035,
+  "score_after": 1035
+ },
+ {
   "function": "func_800DD230",
   "text": "Tried a separate s32 temp for (var_s4 << 16) at the loop-index update (compile_patch on rev 7c62716ff4cf): still score 575, no improvement, 1 compile. Diff at the loop tail: target computes idx*36 as `sll v0,v1,3; addu; sll v0,v0,2` (x36 via 9*4) with the sign-extended index in $v1 from `sra $v1,$a0,16`; candidate computes `sll v1,v0,3; addu; sll v1,v1,4` (x144), so the stride multiply is applied to a different value or with a different shift. Next step: check whether the 0x24 stride multiply sits on the sign-extended index (s16 cast) of the raw<<16 value, i.e. write `temp_s1 = ((s16)(raw<<16 >> 16) * 0x24) + &D_8011745E` with raw in s32 and compare the sll amounts first.",
   "by": "claude-haiku-3",
@@ -20137,6 +20181,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:963a523b944c2eba26fd0404920a79a0ba16cbdb2643cdf2fd512a317d1d016d"
  },
  {
+  "function": "drawTiledTextureRegionAlt",
+  "text": "Saved best 3700 (revision 51ab9cb559bbdb9a37a4) is an m2c draft with repair artifacts (`goto __repair_rows`, undeclared temp_t4 use); not clean C. Clean single-gfx-pointer rewrite (same packet order, for/do-while loop) scored 16331, worse. Diff: target has `addiu $sp,-0x20` saving $s0/$s1/$s2 and reads args 5-6 from the caller frame; the rewrite uses `-0x30` with $fp/$s3-$s7. Reason for releasing now: the frame and arg-spill layout must be fixed before the packet order matters, and I did not get that working. Next step: reduce live locals to the loop counter, row count and two texture offsets so the frame is 0x20 with three callee-saved registers; then compare packet order. Do not start from the saved-best repair draft.",
+  "by": "claude-haiku-7",
+  "created_at": 1795944364.499146,
+  "score_before": 18345,
+  "score_after": 16331,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
+ },
+ {
   "function": "func_800E78E8",
   "text": "Cleaned the draft (removed goto/duplicate label, declared temp_a2, rewrote both loop conditions as (s5>=s6)&&(s1>=s2)); 1 compile under the project profile\nScore 18459, far worse than saved best 4325. Frame is 0x40 vs target 0x38 and the saved-register layout is shifted (the draft uses s7 and f20/f21 double spills; target spills f20 as sdc1 at 0x30).",
   "by": "claude-haiku-5",
@@ -20199,7 +20252,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7381aec9257e7b90e914c9c831fff6ab9c04253d910054ce33ee3b8145a25d49"
  },
  {
-  "function": "func_800E4CA8",
+  "function": "setupSceneCamera",
   "text": "Not matched. Best 5580 (314 vs 304 insns), same source re-checked this session. Main differing rows: target loads D_800CDB38 with `ldc1` x8 and keeps f64 temporaries in $f24 spilled via sdc1/ldc1 at 0x88($sp); ours uses `lwc1 %lo(D_800CDB38)` x16 and swc1 spills, so our f64 constants are being loaded as f32 words. Also frame: target $ra at 0x70 (frame 0x90), ours at 0x78. Closer-attempt C (score 2158 under sn-n64-272-0001-as0004) adds an f32 temp for (f32)sp28[0] but frame becomes 0x98. Next step: find which expression makes the constant load width f32 (try declaring the D_800CDB38/40/50/58 uses through an f64 temp per statement, as the target's ldc1 pattern suggests), keep sp28[12] and the scoped dl blocks.",
   "by": "claude-haiku-8",
   "created_at": 1795944415.709468,
@@ -20235,7 +20288,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ad58d77747c0b50db0927d761f72ae522c63f5c63a3efc8c5df1955abcade71c"
  },
  {
-  "function": "func_8022F5CC_code_8022EED0",
+  "function": "updateCameraTracking",
   "text": "Not matched. Saved best 5834 is the full-body draft (goto-based). This session I compiled a clean stub covering only the prologue and the first dispatch (revision 7e3d02e21bf9bab72779): score 26949, 85 of 305 instructions, so it is not a useful base. The target frame is 0x50 with ra at 0x4c and s0-s5 saved; the draft's frame is 0x58. Next step: keep the full-body draft as the base and fix the frame size and the saved-register set first, then the D_802440A4 dispatch order. Declarations for D_80243F7A/F78/D_80244046 must be in the header or the compile fails.",
   "by": "claude-haiku-2",
   "created_at": 1795944448.583988,
@@ -21745,7 +21798,7 @@
   "score_after": 2890
  },
  {
-  "function": "func_800E4CA8",
+  "function": "setupSceneCamera",
   "text": "Re-checked this session: the complete candidate (revision 07975accec1211655189) scores 5580 (314 vs 304 insns). It is not an improvement. Remaining gaps: (1) target loads D_800CDB38/D_800CDB40/etc. with `ldc1` (f64 pair loads), while ours emits `lwc1` word pairs, and the 0x3FAAAAAB guPerspective path also differs; (2) frame is 0x90 in the target, ours 0x98 (ra at 0x70 vs 0x78); (3) target spills f24/f22/f20 with sdc1 at 0x88/0x80/0x78, ours uses swc1 pairs. The claim-level budget for unimproved compiles ran out (0/10 improvements). Next step: check whether the f64 constants are read through a typed global like `D_800CDB38` declared as `f64` in the shared header; if not, try declaring the four f64 constants with a local `f64 temp` copy before the guPerspective call to force ldc1. Do not re-compile the candidate as-is.",
   "by": "claude-haiku-5",
   "created_at": 1795947898.954249,
@@ -21760,6 +21813,15 @@
   "created_at": 1795947909.432251,
   "score_before": 4325,
   "score_after": 4325
+ },
+ {
+  "function": "drawTiledTextureRegionAlt",
+  "text": "Tried a clean gRawWords rewrite (one Gfx pointer kept in a register, packets in the same order): score 23550, worse than saved 3700. It emits only 124 of the target's 306 instructions. The target reloads D_800AD1E4[0] before each packet (lw $v1,($a1); addiu $v0,$v1,8; sw $v0,D; sw words) and so does the m2c draft, so the register-held pointer is the wrong shape. The frame is also wrong: the target has addiu $sp,-0x20 with s0-s2 saved and reads arg5/arg6 from 0x34($sp)/0x3b($sp), which suggests the parameter types or count are off. Next step: start from the saved best (get_candidate base=saved_best), keep the per-packet global reload pattern, and fix the parameter list (s32 arg5 and u8 arg6 read from the caller's frame) before changing the loop body.",
+  "by": "claude-haiku-1",
+  "created_at": 1795947914.812764,
+  "score_before": 16331,
+  "score_after": 16331,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
  },
  {
   "function": "func_80065AD8",
@@ -21833,7 +21895,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a2e3c3f6e30797e2b55f375ad8830e06b746b7184982bd9b0141181c70187a17"
  },
  {
-  "function": "func_8022F5CC_code_8022EED0",
+  "function": "updateCameraTracking",
   "text": "Not matched; no progress this session. Saved best 5834 (full-body draft) is unchanged. Caution: a compile this session used a placeholder stub (score 30212), not the full body; ignore that revision 831aea458f3bcdea0e4c. The full handoff candidate (revision d78d899dfe00ea8ea8ef, score 8874) was not re-verified this session. Target frame is 0x50 (ra at 0x4c, s0-s5 saved); the draft's frame is 0x58. Next step: start from the saved best 5834 full-body draft, not the stub, and fix the frame size first.",
   "by": "claude-haiku-8",
   "created_at": 1795947998.695461,
@@ -30260,6 +30322,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ece793c1e09fa889140b167917f26a1f9e4c9fd3023c952edb8ea69f4e18e2cd"
  },
  {
+  "function": "appendTextureStripCommands",
+  "text": "Baseline 725 (97.6%), 41 diff rows mostly register allocation. Target hoists 14 loop-invariant constants into t2/a3/a2/s0/t1/t9/t8/t7/t6/t5/t4/t3/s2/s1 before the loop; ours hoists fewer and reuses t2. Target has var_t3 in t3, var_t2 in t2, 0xF5000100 in t8; ours var_t3 in t2, var_t2 in t8. Target materializes constant 1 in v0 at the loop condition; ours hoists 1 into s1. Tried & WORSE: inline_fn()->1 (757), u32 var_v0=0xD0000 (870 \u2014 GCC folds 0xE4000000|0xD0000 into `lui $a0,0xe40d`, target keeps separate `lui $v1,0xe400` + two ORs). NEUTRAL: inline_fn2(temp_v1_22)->temp_v1_22, var_t2/var_t3 declaration-order swap.\ninline_fn->1 (757), inline_fn2 identity (725), decl swap (725), u32 var_v0 (870)\nbest stayed 725; register allocation unchanged at first mismatch",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795997843.30917,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
+ },
+ {
   "function": "func_80240BDC_code_8022EED0",
   "text": "Best 1505 (91%, 169 target vs 166 ours), 24 diff rows dominated by address-base canonicalization and register choice. Target keeps &D_800BD09E as one base with negative offsets (-0xE9,-0xF5); ours canonicalizes to lower symbol D_800BCFB5. Target sll $v0,$a0,4; ours sll $t0,$a0,4. Tried this session: struct Cfa declaration at D_800BCFA9 (1505, no change); var_v0-var_a0 -> var_a0*0xF (1536, worse, also shrank frame 0x20->0x18); local repairs (default_into_then 1850, loop_address_hoist 3038, both worse). Saved best restored (6aee4cba26f610eed6d7). Frame 0x20 is load-bearing.",
   "by": "opencode-hy4-flash-free-7",
@@ -30957,6 +31028,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c5683197c618092a7afeb7db5f7a236ceeef13578bfed4c84c4ffcd72da8262"
  },
  {
+  "function": "drawTiledTextureRegionAlt",
+  "text": "Rewrote clean C with `s32 **gp=&D_800AD1E4` and PKT macro; 26318->21563->5010->3735 (307 vs 306 insns). Only structural diff left: 5 callee-saved regs (frame -0x18) vs target 3 (-0x20); removing 2 also fixes all stack args (0x28->0x30, 0x2c->0x34, 0x33->0x3b) and gp register t0->a1. Saved best 3700 has repair artifacts.\ninlined loop temporaries into expressions\n3735, 132 diffs, 5 callee-saved regs",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796003348.1301591,
+  "score_before": 16331,
+  "score_after": 3735,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
+ },
+ {
   "function": "func_800FF550_code_800F784C",
   "text": "Best 205 (2 diff rows only): target beql $v0,$zero,.L / addu $s0,$zero,$zero; candidate sltu $v0,$zero,$v0 / move $s0,$v0. GCC if-converts `if(F0!=0 && F1==0) s0=0;`. Nested if, else, goto, ternary, u8 tmp all 205 or worse; 12k+ repair trials no gain.\nbranch-else, nested-if, goto, ternary, global-copy variants\nall 205 or worse; sltu/move persists",
   "by": "opencode-hy4-flash-free-5",
@@ -30984,7 +31064,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
  },
  {
-  "function": "func_800E4CA8",
+  "function": "setupSceneCamera",
   "text": "Best under the project's default profile is 5580 (revision 69484a0fef569e9ab077, 119+ attempts by 7 agents). Blocker: the target loads every f64 constant with `ldc1` and spills 3 f64 callee-saved regs with `sdc1` at 0x78/0x80/0x88; the default sn-n64-272-0001 profile emits two `lwc1` words per f64 and `swc1` spills, which no source edit has fixed. The identical C built with sn-n64-272-0001-as0004 emits the target's ldc1/sdc1 shape and scores 2158-1813 (94%). Correction found this session: the target calls `osVirtualToPhysical` with the *loaded pointer value* at D_800AD1E4+0x1C (`lw $a0,0x1c($s1)`), not with `&D_800AD1E4+0x1C`; declare `s32 osVirtualToPhysical(s32);` and pass `*(s32*)((char*)dl + 0x1C)` in both display-list commands. That change improved as0004 from 2158 to 1813 but made the default profile slightly worse (5580 -> 5607). Remaining under as0004: frame -0x98 vs target -0x90 (8 bytes), f32 temp swap (target f24 = sp28[0] at 0x28, f22 = arg0+0x70; ours the reverse), `lui $s2,%hi(D_80125008)` scheduling, ~41 regalloc rows. `suggest()` refuses a profile change until the C matches exactly under that profile.\nDiagnostic try_compiler under sn-n64-272-0001-as0004 with the osVirtualToPhysical argument corrected to the loaded value at D_800AD1E4+0x1C and with temp_fs2 present\nas0004 score 2158 -> 1813 (ldc1/sdc1 shape now matches); default profile 5580 -> 5607 (worse, still lwc1 pairs)",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1796003459.120865,
@@ -31161,7 +31241,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:409ed23833af0bd9fe27df6c80c81ca1a501eb217e6ab2fdbf1abf3005c3d599"
  },
  {
-  "function": "func_8022F5CC_code_8022EED0",
+  "function": "updateCameraTracking",
   "text": "Score improved 5834 -> 5764 (81%) but 90 differing rows remain; 3962+ trials by 8 agents. Target copies D_8022E210's 3 words to stack 0x18/0x1c/0x20 with integer lw/sw (single base lui $a1/addiu $a1, then lw $v0/$v1/$a0 at +0/+4/+8), then reads them back with lwc1. Replacing the original f32 lwc1/swc1 copy with s32 casts and pointer locals fixed the opcode class (5834->5764) but GCC still emits a separate lui/addiu per word instead of one base. Other confirmed target-vs-candidate type mismatches: D_80243F78 and D_80243F7A are read with lhu (so u16 arrays, not extern s32); D_8022E220 uses ldc1 (f64); branch at D_802440A4==2 target is bne, ours beq (control-flow inversion). memcpy variant scored 5819 (worse); extern s32 D_8022E210[3] alone was neutral.\ns32 pointer casts, pointer-local src/dst, memcpy, array extern declaration\nscore 5834->5764 with integer copy; array extern alone neutral; memcpy worse (5819)",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1796005189.494901,
@@ -31893,7 +31973,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:90c2bcc30bcc278fb2c773dfb165a0a11daa12a6dd02ff9703fce8af375653c3"
  },
  {
-  "function": "func_800E4CA8",
+  "function": "setupSceneCamera",
   "text": "Compiler-profile evidence (diagnostic only, not applied): the recorded 'closer attempt' C scores 1813/94% under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float versus 5580/83% under the project default 0001 on the same shape. Current saved C: 2392 under as0004; under as0004, 0004=10532, 0006=15787, KMC -O1 -g=3922, as0004 -O2=24207. Target has ldc1 for all f64 constants and three sdc1 spills (fs0/1/2 at 0x78/0x80/0x88); default profile emits lwc1 pairs/swc1. The third spill requires an f32 temp_fs2 kept live across the two trig calls, but that grows the frame 0x90 -> 0x98. Reducing sp28[12] to sp28[10] restores frame 0x90 and target saved-register offsets but moves sp58 from 0x58 to 0x50 (score 1936 instead of 1813). `register f32 temp_fs2` has no effect. Replacing the tail's D_800AD200 operand with dl[7] (dl=&D_800AD1E4) or a fake struct at D_800AD1E4 does NOT stop GCC canonicalizing it to `lw $a0,%lo(D_800AD200)($a0)`; a struct rewrite plus an f32* dst pointer scored 5243 (much worse; GCC based D_80125008 accesses on D_8012500C/D_80125010).\n\n[Released without compiling it once; notes not checked by a compile.] Hard structural case (~120 attempts by prior agents). Best recorded C is the 'closer attempt' in get_function(section='brief'), score 1813 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float (default 0001 gives 5580 on the same shape). I confirmed 1813, and tried: sp28[10] (frame fixed but sp58 moves 0x58->0x50, score 1936); `register f32 temp_fs2` (no change); dl[7] instead of *(s32*)((char*)dl+0x1C) (no change); fake struct at D_800AD1E4 with field at 0x1C plus f32* dst for D_80125008 (much worse, 5243). Remaining diffs: target `lw $a0,0x1c($s1)` x2 (ours canonicalizes to D_800AD200), target's single `lui $s2,%hi(D_80125008)` before the loads (ours has two later), f24/f22 swap, frame 0x90 vs 0x98 with temp_fs2, and temp_s1 loaded into $s1 rather than $v1. See add_note for compiler-profile evidence.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1796009584.548717,
@@ -32107,6 +32187,14 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:f9a64a7e05367c68e7d90b47c85aebb9a09b0f202028bed8491d241ca13b114f"
  },
  {
+  "function": "appendTextureStripCommands",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Display-list emitter, 306 insns. Rechecked baseline 725 (97.6%), 41 diff rows, almost all register allocation. No new compile this session (prior agents already spent 7330 attempts; best unchanged). Confirmed from last_diff: target hoists BOTH loop-invariant constants `lui $s2,0xd` (0xD0000) and `lui $s1,9` (0x90000) before the loop and materializes `addiu $v0,$zero,1` at the loop condition (`andi $v1,$t0,0xff; bne $v1,$v0`), while ours folds 0xD0000 into the E4000000 constant and hoists 1 into $s1. Target keeps var_t3 in $t3, var_t2 in $t2, 0xF5000100 in $t8; ours has var_t3 in $t2, var_t2 in $t8. Prior tested and WORSE: inline_fn()->1 (757), u32 var_v0=0xD0000 (870, folds `lui $a0,0xe40d`); NEUTRAL: inline_fn2 identity, var_t2/var_t3 declaration-order swap.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796010450.740475,
+  "score_before": 725,
+  "score_after": 725
+ },
+ {
   "function": "func_80058A58",
   "text": "Session: rechecked saved best rev dd4d0ce41 = 170 (98.7%, 137 target / 136 candidate insns, 17 diff rows). Tried: `continue;` after inner j-loop (neutral 170), `continue;` inside k-loop instead of `goto next` (370, worse), `continue;` inside j-loop body (neutral 170). All six source operand-order/type forms recorded by earlier agents remain worse or neutral. Compiler experiments: current sn-n64-272-0001 = 170; gcc-2.8.1-pm-sn-as = 1881; sn-n64-272-0006 = 6194; gcc-2.7.2-kmc = 3134, so the project compiler is correct. Remaining blocker: 14 addu operand-order rows (target base-first `addu v0,v0,a0`, candidate index-first `addu v0,a0,v0`) plus one missing `j` at k-loop exit; neither `continue` nor local-repair families add_helper_operand_swap/operand_temporary/address_temporary/goto_tail_order/loop_tail_update_order/comparison_sides/indexed_record_operand_order changed anything.",
   "by": "opencode-hy4-flash-free-6",
@@ -32187,7 +32275,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:409ed23833af0bd9fe27df6c80c81ca1a501eb217e6ab2fdbf1abf3005c3d599"
  },
  {
-  "function": "func_8022F5CC_code_8022EED0",
+  "function": "updateCameraTracking",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released uncompiled to pivot to near-matched functions (several open functions have best scores 5-60). Existing handoff: best 5764 own SN64 (90 differing rows, 3962+ trials/8 agents); KMC -G0 -mips3 -mgp32 -mfp32 -O1 -g scores 5639. Target copies D_8022E210's three words to stack 0x18/0x1c/0x20 with integer lw/sw through one base (lui $a1/addiu $a1), reads back with lwc1. Keep that s32-copy shape.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1796010824.770714,
@@ -32238,6 +32326,15 @@
   "score_before": 205,
   "score_after": 205,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:181f74de7b20930b25490070fb558a5aab56600ed9b3bbcd21a83cbf5ffb911f"
+ },
+ {
+  "function": "drawTiledTextureRegionAlt",
+  "text": "Best C (score 1079) is the adapted func_8002BBDC source with plain locals m21a/m21b/m24/me4 for the OR masks. Remaining diff is almost entirely register allocation: target prologue s0=arg0,t9=arg1,s2=arg2,s1=arg4,a2=arg5,a3=arg3 and frame -0x20; candidate uses s1=arg0,s0=arg1,s2=arg2,a2=arg4,t0=arg5 and frame -0x28. Hoisted constants are one register position off (target t7=FD48,t8=0xF5480600; candidate t8/t9). Do not re-add `(void)&local` hacks (they add 8 bytes of frame). Try a for-loop form or different declaration order to shift GCC allocation.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796011024.573323,
+  "score_before": 3700,
+  "score_after": 1079,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
  },
  {
   "function": "func_800EF188",
@@ -32301,6 +32398,15 @@
   "score_before": 1045,
   "score_after": 1045,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
+ },
+ {
+  "function": "drawTiledTextureRegionAlt",
+  "text": "Best remains 1079 (saved_best revision 6af988b4da6d7871fefe). Established facts: (1) compiler for this range is gcc-2.7.2-kmc -O1, and target frame is -0x20 so the three stack args are read at 0x30($sp)=arg4 -> s1, 0x34($sp)=arg5 (dead, reused as loop temp a2), 0x3B($sp)=arg6 byte -> a0; saved_best compiles frame -0x28 and reads them 8 bytes higher. (2) Target FD100000+4 stores s1=arg4, but saved_best stores arg5. (3) Target uses beqz guards (if arg0!=0 / arg1!=0, not >0), hoists temp_t4=((t2*4)&FFF)<<12, temp_t3=(((t2+0x10)*4)&FFF)<<12 and temp_v1_17=arg2+t2 before the inner loop (m2c draft has these; saved_best computes inline inside). (4) Target merges the B900031D w1 store after the branch (sw v0,4(v1) at .L800E1F54); saved_best duplicates it in both arms plus __repair_phase_temp_a1_a1 scaffolding. (5) TRIED AND FAILED: full m2c-draft rewrite with `extern s32 *D_800AD1E4;` and pointer +=8 scored 21635 \u2014 GCC emits lui of the global on EVERY write (~59 lui, %lo operands) instead of caching one base register. Keep the `extern Gfx *D_800AD1E4[]` / `D_800AD1E4[0]++` form, which generates target's `lw v1,0(a1)` / `sw v0,0(a1)` shape. Do not repeat that rewrite.\nm2c-style full rewrite with extern s32 *D_800AD1E4 and direct pointer increments\nscore 21635 (worse); target's cached base register lost; saved_best still 1079",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796011239.1034188,
+  "score_before": 1079,
+  "score_after": 1079,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
  },
  {
   "function": "func_800E3C3C",
@@ -32427,6 +32533,15 @@
   "score_after": 6355
  },
  {
+  "function": "appendTextureStripCommands",
+  "text": "Display-list emitter, 306 insns, best 725 (97.6%) at rev 4ffa85f87a21028cd4af. Remaining diff: target hoists BOTH lui $s2,0xd (0xD0000) and lui $s1,9 (0x90000) before the loop and materializes addiu $v0,$zero,1 at the loop condition; ours has only lui $s2,9 and hoists 1 into $s1. Also a cyclic register swap: target var_t3=$t3, var_t2=$t2, 0xF5000100=$t8; ours var_t3=$t2, var_t2=$t8, 0xF5000100=$t2. Tried this session: u32 var_v0 gave 870 (GCC folds 0xE4000000|0xD0000 into lui $a0,0xe40d); a separate mask0 temp gave 3065 (extra saved $s3). Compiler experiments: no profile beats 725. Prior agents tested inline_fn->1 (757), inline_fn2 identity and decl-order swap (neutral).",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796011894.1861691,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
+ },
+ {
   "function": "func_80240E80_code_8022EED0",
   "text": "Best 600 (76/78 insns) unchanged after 5 more compiles this session. Remaining 14 diff rows: target entry base `lui/addiu $v0,D_800BD09E` + `lbu $s0/$v1,0($v0)`, ours $a1; target case 0xC recomputes fresh base `lui/addiu $a0,D_800BD09E` and loads negative offsets -0xE9/-0xF5 from $a0, ours reuses $a1 (no fresh lui/addiu); target constants in that block use $v0 and the branch is `bnez $v0,$zero` (non-likely), ours uses $a0 and `bnel`. Case/default constant order (0xB vs 0xE at dispatch) is a downstream effect of that block.\nTried this session (all worse or equal): direct `D_800BD09E[-0xE9]`/`[-0xF5]` with no local base -> 1515; the address folds to symbol D_800BCFB5 with offsets 0/-0xC, confirming CSE folds negative indices to a new symbol, so a pointer variable is required to keep base D_800BD09E. `(u32)` cast and `volatile u8*` variants of the case-0xC base either unchanged (600) or worse (990/1145); `/*__repair_loop_weight*/do{}while(0)` around base assignment/entry load made it worse (790/855); struct-field form needs all accesses converted together (partial patches failed to compile). Prior agents' 125 attempts and 4 local-search families found no improvement over 600.",
   "by": "opencode-hy4-flash-free-6",
@@ -32471,7 +32586,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:bca043fe816732c582bd749145e0dea05c102a1687889f80eff09393cd16e157"
  },
  {
-  "function": "func_800E4CA8",
+  "function": "setupSceneCamera",
   "text": "Best project-profile score 5580/5607; correct profile is sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float, where the same shape scores 1813 (94%) but not 0. Target frame 0x90 with sdc1 spills f20/f22/f24 at 0x78/0x80/0x88; ours frame 0x98 with spills at 0x80/0x88/0x90 \u2014 an extra 8-byte slot (from `temp_fs2`) pushes the save area. Other differences: `lui $s2,%hi(D_80125008)` must be emitted early (target) but ours emits it just before first D_80125008 use; f24/f22 swapped for `(f32)sp28[0]` vs `(f32)arg0->0x70`; `lh $s1,4($s0)` vs ours `lh $v1`; tail wants `lw $a0,0x1c($s1)` instead of reloading D_800AD200. Tried this session (all judged under as0004): baseline 1813; swapping temp_fs1/temp_fs2 order 1953; early p25008 local 1813; extra declaration 1813; temp_fs2 removal 2392; inline (f32)sp28[0] 2283; tail p800AD200 2058; a4 temporary 1813; declaration order 1813; local repairs 5607/6002/7042 (project). Other compilers far worse: 970404 10650, sn-n64-281 15100, gcc-2.8.1-pm-sn-as 7065, KMC -O1 -g 3343.\nJudged the saved candidate and 11 source/profile variants under sn-n64-272-0001-as0004; baseline 1813, none improved. Tested temp_fs2 reorder, local p25008, tail pointer, a4 temporary, declaration order, and local repairs.\nFrame stays 0x98 with sdc1 f20/f22/f24 at 0x80/0x88/0x90 (target 0x90 with 0x78/0x80/0x88); no variant reached 0 or improved 1813.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1796012138.890107,
@@ -32632,7 +32747,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:bb53a552e180eb9576dbbbe32f9297c3ff4c7b909c7f632c16d0cc7f7bf11a86"
  },
  {
-  "function": "func_8022F5CC_code_8022EED0",
+  "function": "updateCameraTracking",
   "text": "Improved 5764 -> 2620 (91.4%). Kept: Vec3_2E210 struct copy, D_802440A4 if/else chain with >= D_8022E21C, Vec3_f32 struct for D_802440A8. Remaining: target bc1f delay slots addiu a0,1 / addiu a1,0xA vs candidate nop/addiu a0,1; target ldc1 for D_8022E220/D_8022E228 vs candidate lwc1 pairs. Tried no-effect: void prototypes, aligned attribute, hoisted temp_a0. Reverted: separate call sites (2620->2670).",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1796012787.521077,
@@ -33540,6 +33655,15 @@
   "score_before": 610,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:6c3da25d9557811b8f6107941fe9078e071e21ccc7054b955e3d6a7da70e797c"
+ },
+ {
+  "function": "drawTiledTextureRegionAlt",
+  "text": "Large display-list builder (306 insns). Saved best 1079 at rev 6af988b4da6d7871fefe (96.4%), rechecked 1079. Target: frame -0x20, saves s0/s1/s2 at 0x10/0x14/0x18, stack args read 0x30(arg4)->s1, 0x34(arg5)->a2, 0x3b(arg6)->a0; prologue move s0,a0; move t9,a1; move s2,a2. Baseline candidate: frame -0x28, saves at 0x18/0x1c/0x20, reads 0x38/0x3c/0x43, prologue s1,a0; s0,a1; s2,a2. Removing the artificial `__repair_phase_temp_a1_a1` local (0x504240 literal) changed NOTHING (same 1079, same diff). Unifying the two branch pointer locals var_v1_a1/var_v1 into one var_v1 AND removing `(void)&temp_a0;` gave 1130: stack arg offsets now match target (0x30/0x34/0x3b) but added an extra `sw $s3,0x1c($sp)` and register allocation became s1=arg0, s0=arg1, s3=arg2 (target s0/t9/s2). Most of the ~67 remaining diffs are register allocation, not dataflow. arg5 store must be `sw $a2,4($v1)` (target) not `sw $t0,4($v1)`.\nremove __repair_phase_temp_a1_a1 (neutral, 1079); unify var_v1_a1 into var_v1 + drop (void)&temp_a0 (1130, extra s3 save); compile_variants patches are independent\nUnifying var_v1 fixed stack-arg offsets to target 0x30/0x34/0x3b but introduced sw $s3,0x1c($sp) and different arg registers",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796017452.275598,
+  "score_before": 2670,
+  "score_after": 1079,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
  },
  {
   "function": "func_802388E0_code_8022EED0",
@@ -35120,6 +35244,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:b5bf2ccf4e406c000dc882fc54a71c5ca9af4a1ea8a8ba18d1c13b90e780a71b"
  },
  {
+  "function": "appendTextureStripCommands",
+  "text": "Score-725 display-list emitter (306 insns, 7330 historic attempts). One fresh compile of cleaned draft = 790; restoring saved_best (rev 4ffa85f87a21028cd4af) is required before continuing. Target hoists ALL loop-invariant constants before .L80064D60: s0=FD100000, t9=E8000000, t8=F5000100, t7=07000000, t6=E6000000, t5=F0000000, t4=0703C000, t3=E7000000, s2=D0000, s1=90000; comparison uses `addiu v0,zero,1` + `bne v1,v0`. Removing the nested do{}while(0) wrappers or typing var_v0 as u32 folds D0000 into `lui a0,0xe40d` and costs 65 points. Match donor func_80233A34_code_8022EED0 exists (63% similar). Next step: preserve the nested do-while skeleton and hoist the constants as loop-invariant locals, then fix `var_t0 == 1` comparison operand order.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796026033.811223,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
+ },
+ {
   "function": "func_80236590_code_8022EED0",
   "text": "Very hard function: 100 attempts, 7 agents, best 8077. Target 538 instructions. First diff rows: target frame 0x80 with sdc1 fs1@0x78/sdc1 fs0@0x70 and saves s0-s7/fp/ra at 0x48..0x6c; candidate frame 0x88 with 4x swc1 at 0x78..0x84 and same integer saves shifted +8. Target FP pattern: `mul.s fv0, ..., fs1; cvt.d.s; div.d ..., fs0; trunc.w.d` (fs1 = f32 D_8022E4A8, fs0 = f64 D_8022E4B0 loaded with ldc1). Target index: m36 read via lhu/lh at D_80257B2A with stride 0x3C (`sll 4; subu; sll 2`), clamped to 8, then D_80246Fxx byte offset = index*0x18. Verified byte-offset rewrite of D_80246F accesses is worse. Focus next on the 8-byte frame delta / FP save style rather than indexing.",
   "by": "opencode-hy4-flash-free-2",
@@ -35441,7 +35574,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:c8b1301a0aec9948ab910ef5c2f4ca427dd29e0b46fca372cf9e600e95acedae"
  },
  {
-  "function": "func_800E4CA8",
+  "function": "setupSceneCamera",
   "text": "Large 304-insn function. Default profile sn-n64-272-0001 best 5580 (12 agents, ~7445 trials). KEY LEAD: built with the 0004 assembler \u2014 try_compiler(compiler=\"sn-n64-272-0001-as0004\", flags=\"-G0 -mips3 -O1 -mgas -meb -mhard-float\") on the \"closer attempt\" C in section=brief reproduces score 1813 (94%). To save an exact as0004 result use suggest(function, compiler, flags, source, text). Verified structural deltas at 1813: target frame -0x90 vs candidate -0x98 (8-byte local excess); target has NO `lui $s2,%hi(D_80125008)` x2 / `addiu $s2,$s2,%lo(...)` that candidate emits; target has `lw $a0,0x1c($s1)` x2 vs candidate `lw $a0,%lo(D_800AD200)($a0)` x2; target cvt.s.w $f24,$f24 and lwc1 $f22,0x70($s0) (candidate swaps f22/f24); guPerspective call/delay-slot `addiu $a1,$sp,0x58` ordering differs; `lh $s1,4($s0)` vs candidate `lh $v1,4($s0)`. Prototype disputes: matched callee osVirtualToPhysical is s32(s32) not s32(s32*); func_8002DA88 caller declares this function s32() (void return unproven).",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1796027217.0768142,
@@ -35456,6 +35589,15 @@
   "score_before": 9378,
   "score_after": 8735,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
+ },
+ {
+  "function": "drawTiledTextureRegionAlt",
+  "text": "Best 1079 (96.4%) at rev 6af988b4da6d7871fefe, rechecked 1079 with current headers. Target 306 insns / ours 309. Persistent differences: frame -0x20 vs -0x28 (stack args 0x30/0x34/0x3b vs 0x38/0x3c/0x43), regalloc (target arg0=s0, arg1=t9, arg4=s1, arg5=a2; ours arg0=s1, arg1=s0, arg4=a2, arg5=t0), 46 register / 9 stack / 3 operand / 4 reordered / 3 inserted / 2 deleted rows.\nTried this session (all worse): (1) removing `(void)&temp_a0;` -> 60 mismatch rows (down from 67) but score 1080; removing only __repair_phase_temp_a1_a1 declaration -> no change 1079; (2) full m2c draft with `extern s32 *D_800AD1E4;` -> 26318, because gcc reloads the global pointer into $v1 for every write instead of keeping the base in $a1; the saved best's `extern Gfx *D_800AD1E4[];` + gRawWords macro is essential; (3) hoisting temp_t4/temp_t3/temp_v1_17 out of the inner loop -> 2844, frame balloons to -0x30 (7 saved regs). The target's precomputations come from CSE of inline expressions, NOT explicit locals: do not hoist.\nNext step: on rev 6af988b4da6d7871fefe try removing BOTH `(void)&temp_a0;` and the __repair_phase_temp_a1_a1 scaffolding (direct `= 0x504240;` store) in one compile; if frame becomes -0x20, use try_local_repairs(compare=true) to fix arg0/arg1/arg4/arg5 mapping.\nremoving (void)&temp_a0; alone (1080), m2c draft (26318), explicit hoist of loop constants (2844)\n(void)&temp_a0 removal lowered mismatch rows 67->60 but score 1080; m2c draft 26318; hoist 2844 with frame -0x30",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796027302.270784,
+  "score_before": 1079,
+  "score_after": 1079,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
  },
  {
   "function": "func_800E78E8",
@@ -35565,7 +35707,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:ad58d77747c0b50db0927d761f72ae522c63f5c63a3efc8c5df1955abcade71c"
  },
  {
-  "function": "func_8022F5CC_code_8022EED0",
+  "function": "updateCameraTracking",
   "text": "[Released without compiling it once; notes not checked by a compile.] Released uncompiled to pivot to near-matched functions (several open ones sit at scores 5-60). Prior agents: 5764 -> 2620 under own profile; score 1635 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float from an earlier compile. Remaining diffs: bc1f delay slots (target addiu a0,1 / addiu a1,0xA vs nop/addiu a0,1), ldc1 for D_8022E220/D_8022E228 vs lwc1 pairs. Machine-draft check failed on undeclared D_80243F7A/D_80243F78/D_80244046; declare them in the candidate before compiling.",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1796027759.689883,
@@ -36330,6 +36472,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
+  "function": "appendTextureStripCommands",
+  "text": "func_80064B50 (306 insns) best 725 (97.6%, 41 diff rows: 35 register, 2 operand, 1 extra, 3 missing). This session rechecked baseline 725 and tested 12 alternatives; none improved. Target register map: var_t3=t3, var_t2=t2, hoisted 0xF5000100=t8, 0xD0000=s2, 0x90000=s1; candidate has var_t3=t2, var_t2=t8, constant=t2, 0x90000=s2, plus an extra hoisted `addiu $s1,zero,1` from inline_fn(). Target compares `(var_t0&0xFF)` with in-loop `addiu $v0,zero,1` and uses `bne $v1,$v0`; candidate compares in $v0 against hoisted s1. Tested and rejected: literal 1 instead of inline_fn() (757), var_v0 u32/s32 and direct literals for 0xD0000/0x90000 (870-1142), declaration-order swaps (725 unchanged), branch_orientation/or_chain_order/narrow_widening local repairs (745-1480). Compiler experiments confirm sn-n64-272-0001 is correct (alternatives 14428-19495).\ninline_fn->literal 1; var_v0/v1 type and literal rewrites; declaration-order swaps; three local repair families; four compiler profiles\nAll alternatives scored 725 (unchanged) or worse (745-19495); baseline retained",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796031511.298225,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
+ },
+ {
   "function": "func_80040AD0",
   "text": "Near-match: score 120, 93/93 insns, only 4 reordered rows. Candidate hoists `lui/addiu $s4,%hi/lo(D_800B2868)` to preheader positions 18-19 (right after jump-table base); target hoists them to 23-24, after `addiu $s2,$sp,0x10` and the `0x55555556` magic. Tried this session (all neutral or worse): RHS operand swaps and `inline_fn(...)[idx]` spelling (120, identical assembly); extracted `rem` local (885); extracted `row_ptr` local (120); both locals + call-site global reference via inline_fn array parameter (678/885, frame/regalloc changed). Historical: direct 2D indexing 270, macro inline_fn 275, division/var_a2 statement swaps 180. Saved best restored at revision 44e825be757097a8c0d6.",
   "by": "opencode-hy4-flash-free-2",
@@ -36692,6 +36843,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
  },
  {
+  "function": "appendTextureStripCommands",
+  "text": "Best 725 (rev 4ffa85f87a21028cd4af) restored. Tested the handoff lead: target has `lui $s2,0xd` (0xD0000) and `lui $s1,9` (0x90000) hoisted just BEFORE the loop (near row ~130 in the diff), not at function start. Moving u32 var_v0=0xD0000 / var_v1=0x90000 to function scope emitted them at rows 4-5 (way too early) and score dropped to 1385 (123 diff rows). Keeping them inside the loop body is better (725) even though target places them before the loop. Also tried var_v0 type u8->u32 alone: 870 (worse). 41 remaining diff rows are almost all register allocation (35 register, 2 operand, 1 inserted, 3 deleted), incl. var_t3 expected in $t3 but ours in $t2, var_t2 expected $t2 but ours $t8/$t7, and inline_fn()'s constant 1 expected in $v0 but ours hoisted to $s1.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796033483.0701509,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
+ },
+ {
   "function": "func_80085E88",
   "text": "[Released without compiling it once; notes not checked by a compile.] Target is built UNoptimized (-O0-style: `addiu sp,-0x10; sw fp,8(sp); addu fp,sp,zero; sw a0,0x10(fp);` every local spilled). Assigned gcc-2.7.2-kmc -O1 gives ~6877; sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float -g gives 25-60. A suggest() for the -O0 profile already exists from an earlier agent. Rec struct (confirmed): `typedef struct { char p0[0x34]; s32 f34; s32 f38; char p3C[0x34]; f32 f70; char p74[0x2E]; u16 fA2; u16 fA4; char pA6[0x16]; u8 fBC; char pBD[0x1E]; u8 fDB; char pDC[4]; u8 *ptrs[4]; s32 a1[4]; s32 a2[4]; u16 h1[4]; u16 h2[4]; u8 b1[4]; u8 b2[4]; s8 b3[4]; } Rec85;` with ptrs at 0xE0, a1 at 0xF0, a2 at 0x100, h1 at 0x110, h2 at 0x118, b1 at 0x120, b2 at 0x124, b3 at 0x128, fDB at 0xDB. Score-25 formulation (5 register diffs, 99.8%): saturation `({ register s32 mask; !(limit <= temp_fv0) ? (s32)temp_fv0 : ((temp_fv0 = temp_fv0 - limit), (mask = 0x80000000, (s32)temp_fv0 | mask)); })` \u2014 mask lands in $v1 and the conversion in $a0, the reverse of the target. Score-60 formulation (only 2 rows, 99.4%): replace that with a statement-expression with NO named local and a literal: `({ !(limit <= temp_fv0) ? (s32)temp_fv0 : ((temp_fv0 = temp_fv0 - limit), (s32)temp_fv0 | 0x80000000); })` \u2014 this gets all registers right (conversion $v1, mask literal $a0, `or $v1,$v1,$a0`, shared `sb`) and removes the extra store; the ONLY remaining diff is that GCC emits `lui $a0,0x8000` after `mfc1` while the target emits it before `trunc.w.s`. Tried to force the earlier `lui`: literal on either side of `|`, `(s32)0x80000000`, `-2147483647-1`, named `register s32` result/mask at statement-expression or function scope (all changed allocation or scored worse: 160/205/225/410/800), an unused extra register local (53, frame grew to -0x18), nested statement-expression (270). -fno-strength-reduce did not change the 60.",
   "by": "opencode-hy4-flash-free-3",
@@ -36776,7 +36936,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
  },
  {
-  "function": "func_800E4CA8",
+  "function": "setupSceneCamera",
   "text": "[Released without compiling it once; notes not checked by a compile.] Move-on reached (7 compiles at best, score 5580; ~7445 trials by 12 agents). Key lead: get_function(section='brief') 'closer attempt' C scores 1813 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float vs 5580 under default 0001; exact as0004 result must be saved via suggest(function, compiler, flags, source, text). Third sdc1 spill needs a live f32 temp_fs2 but grows frame -0x90 to -0x98. Prototypes: matched osVirtualToPhysical s32(s32); caller func_8002DA88 declares this function s32().",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1796034061.614764,
@@ -36860,6 +37020,15 @@
   "created_at": 1796034567.5253,
   "score_before": 8975,
   "score_after": 8975
+ },
+ {
+  "function": "drawTiledTextureRegionAlt",
+  "text": "Move-on reached at score 70 (99.7%), 306 insns exactly. Remaining diffs are only register allocation in the final display-list store block (target lw $a1,($t0) and addu $a0,$a3,$t1; ours lw $a0,($t0) and addu $v1,$a3,$t1); branch offsets are off by one byte as a consequence. Tried and rejected: swapping the E400 OR-chain operands and changing arg2+var_t2 to var_t2+arg2 (both regressed to 170); declaring sum_a3 at function scope (no change); C89 parse error from removing an initialized declaration without splitting it. Saved best revision 7aaf1c54958dcf63eef6 is clean; do not inherit the later exploratory decl-only variant.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796034598.9530208,
+  "score_before": 2670,
+  "score_after": 70,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
  },
  {
   "function": "func_800DCB7C",
@@ -36950,7 +37119,7 @@
   "score_after": 20
  },
  {
-  "function": "func_800E4CA8",
+  "function": "setupSceneCamera",
   "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session. Profile-blocked like func_800E78E8: default sn-n64-272-0001 best 5580; try_compiler with sn-n64-272-0001-as0004 on brief's closer C reproduces score 1813 (94%). Exact as0004 result must be saved via suggest(function, compiler='sn-n64-272-0001-as0004', flags='-G0 -mips3 -O1 -mgas -meb -mhard-float', source=<closer C>, text=...). Prior leads: frame -0x98 vs target -0x90; two D_80125008 base loads where target has one; FPU register swap var_ft3; tail lw $a0,0x1c($s1); osVirtualToPhysical prototype should be s32(s32*) in draft's final calls. See existing handoff for details.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1796035070.099,
@@ -37237,7 +37406,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:ec42cea213d3cac05268b93fd849b0c48a7766a2330b7003a8c7acded24718d9"
  },
  {
-  "function": "func_8022F5CC_code_8022EED0",
+  "function": "updateCameraTracking",
   "text": "[Released without compiling it once; notes not checked by a compile.] Did not compile this claim: inherited candidate is ~300 insns with score 2230 under own profile (1635 under as0004), and the draft fails to compile due to undeclared D_80243F7A/D_80243F78/D_80244046. Prior handoffs report bc1f delay-slot diffs and a 3-word D_8022E210 copy. Pivoting to near-matched open functions (scores 5-80) with much higher expected yield.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1796037079.546997,
@@ -38129,7 +38298,7 @@
   "score_after": 250
  },
  {
-  "function": "func_8022F5CC_code_8022EED0",
+  "function": "updateCameraTracking",
   "text": "305 insns, best 2230 after ~274 attempts/9 agents. This session: void prototypes for func_800E4640/800E4950/800E4B6C (and 802345E8) produce byte-identical output (score 2230, 0 diff rows) \u2014 return types irrelevant, don't retry. Compact single-if rewrite of the D_802440B4 float-compare block scored 3165 (worse), don't retry. compiler_map: region uses default SN64 GCC 2.7.2 (0001); as0004's 1635 is an assembler artifact, not a profile override. Remaining 37 diff rows are bc1f/beqz delay-slot arg scheduling: target puts addiu a0,1 in first bc1f delay slot, addiu a1,0xA in second; candidate emits a1 first. First diff row 123 (beqz 0x248 vs 0x244).",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1796044166.665447,
@@ -39609,7 +39778,7 @@
   "score_after": 285
  },
  {
-  "function": "func_800E4CA8",
+  "function": "setupSceneCamera",
   "text": "Profile probe: this saved C scores 3922 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (598 functions of this project were built with it), 5580 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1796063528.627771,
@@ -41608,6 +41777,15 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:90c2bcc30bcc278fb2c773dfb165a0a11daa12a6dd02ff9703fce8af375653c3"
  },
  {
+  "function": "appendTextureStripCommands",
+  "text": "627\u2192577 by using separate postincrement command packets for final B4 and B3 commands and staging w1 multiply/mask/OR in the reused late_zero local. Remaining 10 diff rows largely stem from missing saved s2 and separate 0xD0000 OR in rectangle w0. Saved C truncates 0xD0000 to 0 (candidate issue recorded); don't treat as semantically correct. Correct u32 folds 0xE4000000|0xD0000 (727); XOR preserves value but scores 647 before w1 staging. Preheader locals and operand reordering did not improve.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796417422.9184918,
+  "score_before": 627,
+  "score_after": 577,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
+ },
+ {
   "function": "func_80222D60_code_80222D60",
   "text": "Low progress after 36 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 112; 3 differing rows (1 register, 2 reordered; advisory).\nTarget: \nCandidate: addiu $s5, $s5, -8\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = ori $s7, $v0, 0xffd0\n  = addiu $v0, $s5, -0xa\no T:  | C: addiu $s5, $s5, -8\n  = sll $v0, $v0, 0x10\n  = sw $v0, 0x2c($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "api-gpt-6.2-sol-2",
@@ -41662,7 +41840,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:92c4a6b21d04804cea21a3a2ea02cd469db9655a78e0149910458e34fc7492ec"
  },
  {
-  "function": "func_800E4CA8",
+  "function": "setupSceneCamera",
   "text": "Recovered this separate live claim after restart and measured its load/index objective before returning to the requested func_8003DA10. Saved best rechecked at 5327. Uniform typed inline pointer increments worsened to 7392 by sharing the effective address and eliminating separate large-displacement accesses; FP loads/saves still differ from target.\nUse the same inline s32** accessor for each read and +=16 update.\n7392 vs 5327: shared computed address and more large-displacement mismatches; FP word vs doubleword instructions persist.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796418212.583238,
@@ -42693,6 +42871,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:20af95fa663689a6d80fd55cb2c1707600113cb880b7c144f31cf2f7a65aa3bf"
  },
  {
+  "function": "appendTextureStripCommands",
+  "text": "577\u2192205 with u32 rectangle bits and XOR between disjoint fields; fixes the previously reported missing 0xD0000, the full stack frame, and loop hoisting. Only two rows differ: XOR vs OR for w0 (also reversed operands), and reversed OR inputs for w1. Plain OR/OR collapses constants under KMC -O1; addition inside OR scored 210. Preloop constant initializers and volatile register did not improve. Next step: test a static inline rectangle-word packer taking the high-coordinate bitfield as a parameter, so RTL integration changes when that field becomes constant.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796427407.252119,
+  "score_before": 577,
+  "score_after": 205,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
+ },
+ {
   "function": "func_80230EE4_code_8022EED0",
   "text": "Verified 380 again. Same C under -as0004 gives 80, with separate mask temp gives 75 (7c810d2cc3d92e2ae63f). Splitting the first 0x72 multiply into explicit shift/sub/add worsens to 480 under normal profile but improves a target region. Reordering adds in a3 had no net diagnostic gain. Next step: inspect that regional variant's exact rows and test typed row arrays to control operand ordering and the mask/product register split.",
   "by": "api-gpt-6.2-sol-2",
@@ -42729,7 +42916,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:92c4a6b21d04804cea21a3a2ea02cd469db9655a78e0149910458e34fc7492ec"
  },
  {
-  "function": "func_800E4CA8",
+  "function": "setupSceneCamera",
   "text": "Explicit x/y float conversions before trig calls get the third saved FPR and correct frame size, but 5327\u21925555 on active profile; improve 3537\u21923105 on KMC (trial a2b113589d525beb36fc). SN -mfp64 alone worsens. Changing 80029910 to f32 worsens; keep integer return. Remaining FPR width/scheduling differences strongly profile-sensitive.\nMeasured explicit early x/y conversions and KMC vs SN profiles.\nKMC diagnostic 3105 with early conversions; no active-profile improvement.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796427644.008178,
@@ -43299,6 +43486,15 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a53e1711f28af3d15b8116ad84deb0d8b7c41c85c3e8ef61750fcb242810a9fe"
  },
  {
+  "function": "appendTextureStripCommands",
+  "text": "Reverified 205: only rectangle w0 final XOR vs OR with reversed operands and w1 reversed OR operands. OR/OR folds under both KMC and SN272 O1 (1237); OR/add and OR/XOR yield 210, masking after inner OR yields 410. Separate w1 temps and direct assignment change allocation for the loop. XOR is semantically valid for these disjoint fields.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796431529.303222,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
+ },
+ {
   "function": "func_800E9160",
   "text": "Reverified 735. Swapping the two entry assignments scored 890; moving zero initialization across the first call scored 1065. Mirroring the scoped unsigned second-loop source in the first loop scored 1300 overall but improved a local region. Remaining: prologue, outgoing argument scheduling and first-loop allocation.",
   "by": "api-gpt-6.2-sol-2",
@@ -43574,7 +43770,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
-  "function": "func_800E4CA8",
+  "function": "setupSceneCamera",
   "text": "Typed pool struct, with and without volatile cursor, worsened to 5367. Explicit tail accumulator using cast struct produced 5197 and still loaded D_800AD200 absolutely. The largest advance is diagnostic: sn-n64-272-0001-as0004 with unchanged ABI flags reaches 1617 (ab7179c1a1e57a978caf), versus 5197 active for identical C. as0004 plus early x/y conversions and -mfp64 gives 1580 (c1997cf06e1a289962ea). Next use that exact source without -mfp64.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796432973.9605708,
@@ -43744,6 +43940,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:2f4825b7579f6bb5bdeb77d775b3602ad4dbd79ae53e77222d6025a81e1aa088"
  },
  {
+  "function": "appendTextureStripCommands",
+  "text": "Still 205 (two rows). Outer addition ties XOR, plain OR collapses the two constants (1237 on KMC and SN-as0004); SN0004 is much worse. A u16 conversion of the masked coordinate prevents some folding but moves allocation and scores 877 (or 360 with inner addition).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796434329.1267169,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
+ },
+ {
   "function": "func_80042568",
   "text": "19723\u21927138 by reconstructing all three string-loop entries, unifying the serialized cursor across calls and loops, merging outer counters, and ordering the three byte-pointer spills. Frame remains 0x88 vs 0xd0; unused volatile workspace alone barely helps (7168\u21927165). Hoisting the ID pointer into the object-loop preheader removed its 0x54 spill but scored 7888 and frame became 0x80. Next step: on saved best correct the remaining D_800B2D10 halfword offset (already scored 7167 vs 7168 on its parent), then investigate loop counters' types and allocation.",
   "by": "api-gpt-6.2-sol-2",
@@ -43753,7 +43958,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a80b44b3612c22c70346f2ba14fc1aa2d45f6f2457aa9e500f6a0d8af70115f7"
  },
  {
-  "function": "func_800E4CA8",
+  "function": "setupSceneCamera",
   "text": "Active profile remained 5167; volatile tail cursor and scratch struct tied. Diagnostic as0004 with explicit -O1 (no -mfp64) and early conversions reached 1175, then compound multiply/subtract and reused FPR temporary reached 795 (trial 3552c6b40aa6b97636bf). Other SN versions score >9200. The judge won't accept the nonexact toolchain suggestion; continue on as0004 diagnostic rather than optimizing for active paired-single transfers.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796434508.413857,
@@ -43914,7 +44119,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
  },
  {
-  "function": "func_800E4CA8",
+  "function": "setupSceneCamera",
   "text": "Split angle load from subtract/mask improved active 5167\u21925157. Active -mfp64 worsened to 5492. Combining the split with early conversions, compound float math, and an explicit eye pointer gave as0004 score 915 (4ef8a39acd6244699aad), worse than diagnostic 795. A first-tail-argument offset/compound rewrite alone against active C with as0004 yielded 1607. Most active divergence still comes from paired FPR accesses instead of ldc1/sdc1.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796435546.102964,
@@ -44118,7 +44323,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:04b4a96870fd55f8b6404154be03abc3e59b2125962f9de188c08bfba717abc9"
  },
  {
-  "function": "func_800E4CA8",
+  "function": "setupSceneCamera",
   "text": "[Released without compiling it once; notes not checked by a compile.] as0004 must be given explicit -O1; omitted flags use O2 (23257). Split angle plus compound XY diagnostic improves 795\u2192785; staging guPerspective against active C yields 2047 with as0004. Active still 5157 and differs in FP save width/frame.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796437124.8243892,
@@ -44259,7 +44464,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:cb2d8927bf55faf34fa592b0e7a50a58ea1a6a5b52009f95123e795d4701c144"
  },
  {
-  "function": "func_800E4CA8",
+  "function": "setupSceneCamera",
   "text": "Active score remains 5157. Staging angle/norm and deriving both tail arena reads from dl+0x1c (including a local global-state struct alias) produced byte-identical code. AS0004 diagnostic on active plus both offset reads 1577, not an improvement over prior 785 seed. Target keeps s1 across the tail calls and uses lw a0,0x1c(s1), while direct/constant-folded addressing in active uses absolute relocation.\nOffset reads from constant dl base, struct alias, and staging guPerspective arguments on active.\nNo active instruction change; diagnostic 785 is still the useful seed.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796438084.487228,
@@ -44880,6 +45085,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
  },
  {
+  "function": "appendTextureStripCommands",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 15 differing rows (1 opcode, 2 register, 2 stack, 4 operand, 3 inserted, 3 deleted; advisory).\nTarget: addiu $sp, $sp, -0x20\nCandidate: addiu $sp, $sp, -0x18\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x20 | C: addiu $sp, $sp, -0x18\n< T: sw $s2, 0x18($sp) | C: \n  = sw $s1, 0x14($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796478475.2947478,
+  "score_before": 205,
+  "score_after": 20,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
+ },
+ {
   "function": "func_80053270",
   "text": "805 verified, 502 rows. Case 2 s0/s1, case 3 a0/a1/v1 and case 5 counter/angle remain. Splitting address from counter and reusing case 2 counter in case 5 individually or combined did not improve. Reordering case 3 preheader 865; signed s16 angle 1270.",
   "by": "api-gpt-6.2-sol-2",
@@ -45275,6 +45489,15 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:07a8ebe3d3571b3e2b9dfefe5baec248a38997b26c6c14238bacf5409847a314"
  },
  {
+  "function": "appendTextureStripCommands",
+  "text": "Verified 20: four rows only, s1/s2 exchanged for rectangle constants and both OR operand orders reversed. Frame already exact with saved scratch. Reordering declarations/OR operands and moving coordinates before w0 did not improve; splitting w0 as (Y|X)|opcode gives 210. Default diagnostic O2 profiles differ substantially.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796481960.257483,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
+ },
+ {
   "function": "func_800EF188",
   "text": "Best 185; only missing entry move a2,a0 and 17 register differences in the entry copies and two argument reads. Three-word aggregate scored 947, 16-byte builtin memcpy 932; scalar register qualifiers unchanged. Next step: compare RTL/lreg/greg for grouped scalars vs regional memcpy to identify whether the argument copy is introduced by block-move hard clobbers or allocation.",
   "by": "api-gpt-6.2-sol-2",
@@ -45346,7 +45569,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4d47f4d06f0d1a9673fd31b7adfcd7af9fe0737fbf57cf6e5b7bd5bce5be3ee8"
  },
  {
-  "function": "func_800E4CA8",
+  "function": "setupSceneCamera",
   "text": "First pool read expressed as a typed field still scores 5157. Further splitting yaw costs 10. Main active-profile divergence is paired word FP loads/saves vs ldc1/sdc1; prioritize the already closer as0004 diagnostic rather than C tuning against active profile.\nTyped matrix-pool field read; split yaw subtraction and mask.\n5157 unchanged for field; 5167 for yaw.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796482341.247506,
@@ -45815,7 +46038,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a80b44b3612c22c70346f2ba14fc1aa2d45f6f2457aa9e500f6a0d8af70115f7"
  },
  {
-  "function": "func_800E4CA8",
+  "function": "setupSceneCamera",
   "text": "as0004 is still the better route (785 historical). Matched func_800E0AF8 establishes the float aspect prototype; changing it on the worse exploratory root scored 1957 under as0004.\nPool compound and explicit byte-pointer assignments; tail relative alias.\n7232, 5657, and 5157; saved best unchanged.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796485139.256052,
@@ -47890,7 +48113,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4d47f4d06f0d1a9673fd31b7adfcd7af9fe0737fbf57cf6e5b7bd5bce5be3ee8"
  },
  {
-  "function": "func_800E4CA8",
+  "function": "setupSceneCamera",
   "text": "Durable alternate trial d37a53dadd8ad29737ef verified 45/304 on sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float, active source and profile unchanged. Archived 785 replay: use actual f32 guPerspective aspect 1.3333333730697632f to recover delay-slot argument setup; declare display-list state as {cursor, 24-byte gap, arena pointer} and read D_800AD1E4.arena in both tail calls to recover 0x1c(s1). Assign to original D_80125008[0] with comma-sequenced existing x load, radius load, angle calculation and trig call, ending in in-place xy -= radius*trig to recover exact address setup and f24. Only nine linked register mismatches survive: bias s0 vs s3, and paired move/subu/addu/sw use s3/v0 vs s0. LREG assigns bias (constant 0x01000000) to s0 before global allocator, so raw status pseudo already conflicts with hard s0. Separate real result holders, destructive arithmetic scopes, and typed true arena pointer aliases did not improve. No inserted/missing/order/operand outstanding.",
   "by": "manual-e13d95c128d34c36",
   "created_at": 1796493576.66174,
@@ -52373,228 +52596,5 @@
   "created_at": 1796522760.506922,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "appendTextureStripCommands",
-  "text": "Display-list emitter, 1224 bytes. Best saved candidate scores 1035 (rechecked). My rewrite, with the gfx pointer as a local and every packet written through it, scored 2814: the target keeps a 0x20 frame with s0-s2 saved, and the candidate uses 0x10 with s0-s1 only. The target also loads D_802082DF and D_8020854F into t1/t3 while the candidate puts them in v1/t1. Next step: start from the saved best (1035), not from my rewrite, and first explain the extra saved s2 and the 0x20 frame. The likely cause is a third live variable across the loop, such as a second counter or a pointer kept over the loop body.",
-  "by": "claude-haiku-8",
-  "created_at": 1795916119.49464,
-  "score_before": 1035,
-  "score_after": 1035,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
- },
- {
-  "function": "appendTextureStripCommands",
-  "text": "Improved saved candidate to score 1035, revision 545043b8b8dcdb02629a: replaced final gRawWords/postincrement group with explicit Gfx* allocations (`D_800AD1E4.block = gfx + 1`, since sizeof(Gfx)==8) and named u32 constants 0xD0000/0x90000. This restored global updates and reduced 1735 -> 1035; claim then passed to another agent. Remaining: 67 register rows plus target lui s2,0xd / lui v1,0xe400 / or vs candidate folded lui a0,0xe40d; inline_fn constant 1 is still hoisted to s1 instead of target addiu v0,1 in loop.",
-  "by": "opencode-hungerg-free-1",
-  "created_at": 1795916124.3332858,
-  "score_before": 1757,
-  "score_after": 1035,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
- },
- {
-  "function": "appendTextureStripCommands",
-  "text": "Session haiku-6 (low effort): rewrite with per-packet gfx local scored 2044, worse than saved 1035. Target keeps a 0x20 frame with s0-s2 saved; the rewrite has a 0x10 frame with s0-s1 only, and the register assignment differs across ~184 rows, so the rewrite direction does not get closer. Releasing without further compiles. Next step: get_candidate(base=\"saved_best\") to restore the 1035 candidate, then find what forces the third callee-saved register (s2) live across the loop body; the target loads D_802082DF/D_8020854F before the first packet and keeps var_t3 live through the loop.",
-  "by": "claude-haiku-6",
-  "created_at": 1795942399.5681841,
-  "score_before": 1035,
-  "score_after": 1035,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
- },
- {
-  "function": "appendTextureStripCommands",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-1: restored saved_best (rev 545043b8b8dcdb02629a, 1035, rechecked 1035). try_local_repairs (branch_orientation, global_scalar_type, signedness) gave no improvement: the `D_8009328E == 0` inversion variant and the s8/int typing variants were not better, one was stopped by progress change. No new compile of the draft body. Remaining work is register allocation and frame layout (target 0x20 frame, s0-s2 saved), which the earlier handoffs also found. Next step: decide whether the var_t0/var_a3 loop nest should be a single for-loop with `var_t2 += 0xE` in the increment, which would change the loop block layout.",
-  "by": "claude-haiku-1",
-  "created_at": 1795944152.301323,
-  "score_before": 1035,
-  "score_after": 1035
- },
- {
-  "function": "appendTextureStripCommands",
-  "text": "Baseline 725 (97.6%), 41 diff rows mostly register allocation. Target hoists 14 loop-invariant constants into t2/a3/a2/s0/t1/t9/t8/t7/t6/t5/t4/t3/s2/s1 before the loop; ours hoists fewer and reuses t2. Target has var_t3 in t3, var_t2 in t2, 0xF5000100 in t8; ours var_t3 in t2, var_t2 in t8. Target materializes constant 1 in v0 at the loop condition; ours hoists 1 into s1. Tried & WORSE: inline_fn()->1 (757), u32 var_v0=0xD0000 (870 \u2014 GCC folds 0xE4000000|0xD0000 into `lui $a0,0xe40d`, target keeps separate `lui $v1,0xe400` + two ORs). NEUTRAL: inline_fn2(temp_v1_22)->temp_v1_22, var_t2/var_t3 declaration-order swap.\ninline_fn->1 (757), inline_fn2 identity (725), decl swap (725), u32 var_v0 (870)\nbest stayed 725; register allocation unchanged at first mismatch",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795997843.30917,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
- },
- {
-  "function": "appendTextureStripCommands",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Display-list emitter, 306 insns. Rechecked baseline 725 (97.6%), 41 diff rows, almost all register allocation. No new compile this session (prior agents already spent 7330 attempts; best unchanged). Confirmed from last_diff: target hoists BOTH loop-invariant constants `lui $s2,0xd` (0xD0000) and `lui $s1,9` (0x90000) before the loop and materializes `addiu $v0,$zero,1` at the loop condition (`andi $v1,$t0,0xff; bne $v1,$v0`), while ours folds 0xD0000 into the E4000000 constant and hoists 1 into $s1. Target keeps var_t3 in $t3, var_t2 in $t2, 0xF5000100 in $t8; ours has var_t3 in $t2, var_t2 in $t8. Prior tested and WORSE: inline_fn()->1 (757), u32 var_v0=0xD0000 (870, folds `lui $a0,0xe40d`); NEUTRAL: inline_fn2 identity, var_t2/var_t3 declaration-order swap.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796010450.740475,
-  "score_before": 725,
-  "score_after": 725
- },
- {
-  "function": "appendTextureStripCommands",
-  "text": "Display-list emitter, 306 insns, best 725 (97.6%) at rev 4ffa85f87a21028cd4af. Remaining diff: target hoists BOTH lui $s2,0xd (0xD0000) and lui $s1,9 (0x90000) before the loop and materializes addiu $v0,$zero,1 at the loop condition; ours has only lui $s2,9 and hoists 1 into $s1. Also a cyclic register swap: target var_t3=$t3, var_t2=$t2, 0xF5000100=$t8; ours var_t3=$t2, var_t2=$t8, 0xF5000100=$t2. Tried this session: u32 var_v0 gave 870 (GCC folds 0xE4000000|0xD0000 into lui $a0,0xe40d); a separate mask0 temp gave 3065 (extra saved $s3). Compiler experiments: no profile beats 725. Prior agents tested inline_fn->1 (757), inline_fn2 identity and decl-order swap (neutral).",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796011894.1861691,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
- },
- {
-  "function": "appendTextureStripCommands",
-  "text": "Score-725 display-list emitter (306 insns, 7330 historic attempts). One fresh compile of cleaned draft = 790; restoring saved_best (rev 4ffa85f87a21028cd4af) is required before continuing. Target hoists ALL loop-invariant constants before .L80064D60: s0=FD100000, t9=E8000000, t8=F5000100, t7=07000000, t6=E6000000, t5=F0000000, t4=0703C000, t3=E7000000, s2=D0000, s1=90000; comparison uses `addiu v0,zero,1` + `bne v1,v0`. Removing the nested do{}while(0) wrappers or typing var_v0 as u32 folds D0000 into `lui a0,0xe40d` and costs 65 points. Match donor func_80233A34_code_8022EED0 exists (63% similar). Next step: preserve the nested do-while skeleton and hoist the constants as loop-invariant locals, then fix `var_t0 == 1` comparison operand order.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796026033.811223,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
- },
- {
-  "function": "appendTextureStripCommands",
-  "text": "func_80064B50 (306 insns) best 725 (97.6%, 41 diff rows: 35 register, 2 operand, 1 extra, 3 missing). This session rechecked baseline 725 and tested 12 alternatives; none improved. Target register map: var_t3=t3, var_t2=t2, hoisted 0xF5000100=t8, 0xD0000=s2, 0x90000=s1; candidate has var_t3=t2, var_t2=t8, constant=t2, 0x90000=s2, plus an extra hoisted `addiu $s1,zero,1` from inline_fn(). Target compares `(var_t0&0xFF)` with in-loop `addiu $v0,zero,1` and uses `bne $v1,$v0`; candidate compares in $v0 against hoisted s1. Tested and rejected: literal 1 instead of inline_fn() (757), var_v0 u32/s32 and direct literals for 0xD0000/0x90000 (870-1142), declaration-order swaps (725 unchanged), branch_orientation/or_chain_order/narrow_widening local repairs (745-1480). Compiler experiments confirm sn-n64-272-0001 is correct (alternatives 14428-19495).\ninline_fn->literal 1; var_v0/v1 type and literal rewrites; declaration-order swaps; three local repair families; four compiler profiles\nAll alternatives scored 725 (unchanged) or worse (745-19495); baseline retained",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796031511.298225,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
- },
- {
-  "function": "appendTextureStripCommands",
-  "text": "Best 725 (rev 4ffa85f87a21028cd4af) restored. Tested the handoff lead: target has `lui $s2,0xd` (0xD0000) and `lui $s1,9` (0x90000) hoisted just BEFORE the loop (near row ~130 in the diff), not at function start. Moving u32 var_v0=0xD0000 / var_v1=0x90000 to function scope emitted them at rows 4-5 (way too early) and score dropped to 1385 (123 diff rows). Keeping them inside the loop body is better (725) even though target places them before the loop. Also tried var_v0 type u8->u32 alone: 870 (worse). 41 remaining diff rows are almost all register allocation (35 register, 2 operand, 1 inserted, 3 deleted), incl. var_t3 expected in $t3 but ours in $t2, var_t2 expected $t2 but ours $t8/$t7, and inline_fn()'s constant 1 expected in $v0 but ours hoisted to $s1.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796033483.0701509,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
- },
- {
-  "function": "appendTextureStripCommands",
-  "text": "627\u2192577 by using separate postincrement command packets for final B4 and B3 commands and staging w1 multiply/mask/OR in the reused late_zero local. Remaining 10 diff rows largely stem from missing saved s2 and separate 0xD0000 OR in rectangle w0. Saved C truncates 0xD0000 to 0 (candidate issue recorded); don't treat as semantically correct. Correct u32 folds 0xE4000000|0xD0000 (727); XOR preserves value but scores 647 before w1 staging. Preheader locals and operand reordering did not improve.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796417422.9184918,
-  "score_before": 627,
-  "score_after": 577,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
- },
- {
-  "function": "appendTextureStripCommands",
-  "text": "577\u2192205 with u32 rectangle bits and XOR between disjoint fields; fixes the previously reported missing 0xD0000, the full stack frame, and loop hoisting. Only two rows differ: XOR vs OR for w0 (also reversed operands), and reversed OR inputs for w1. Plain OR/OR collapses constants under KMC -O1; addition inside OR scored 210. Preloop constant initializers and volatile register did not improve. Next step: test a static inline rectangle-word packer taking the high-coordinate bitfield as a parameter, so RTL integration changes when that field becomes constant.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796427407.252119,
-  "score_before": 577,
-  "score_after": 205,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
- },
- {
-  "function": "appendTextureStripCommands",
-  "text": "Reverified 205: only rectangle w0 final XOR vs OR with reversed operands and w1 reversed OR operands. OR/OR folds under both KMC and SN272 O1 (1237); OR/add and OR/XOR yield 210, masking after inner OR yields 410. Separate w1 temps and direct assignment change allocation for the loop. XOR is semantically valid for these disjoint fields.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796431529.303222,
-  "score_before": 205,
-  "score_after": 205,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
- },
- {
-  "function": "appendTextureStripCommands",
-  "text": "Still 205 (two rows). Outer addition ties XOR, plain OR collapses the two constants (1237 on KMC and SN-as0004); SN0004 is much worse. A u16 conversion of the masked coordinate prevents some folding but moves allocation and scores 877 (or 360 with inner addition).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796434329.1267169,
-  "score_before": 205,
-  "score_after": 205,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
- },
- {
-  "function": "appendTextureStripCommands",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 15 differing rows (1 opcode, 2 register, 2 stack, 4 operand, 3 inserted, 3 deleted; advisory).\nTarget: addiu $sp, $sp, -0x20\nCandidate: addiu $sp, $sp, -0x18\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x20 | C: addiu $sp, $sp, -0x18\n< T: sw $s2, 0x18($sp) | C: \n  = sw $s1, 0x14($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796478475.2947478,
-  "score_before": 205,
-  "score_after": 20,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
- },
- {
-  "function": "appendTextureStripCommands",
-  "text": "Verified 20: four rows only, s1/s2 exchanged for rectangle constants and both OR operand orders reversed. Frame already exact with saved scratch. Reordering declarations/OR operands and moving coordinates before w0 did not improve; splitting w0 as (Y|X)|opcode gives 210. Default diagnostic O2 profiles differ substantially.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796481960.257483,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
- },
- {
-  "function": "drawTiledTextureRegionAlt",
-  "text": "Display-list builder, 1224 bytes, 306 target insns with a nested loop over 0x10 steps. Saved best is 3700. My clean rewrite (one gfx local, packets written in the same order, loop as do/while) scored 18345. Its frame is 0x18 with s0-s4 saved, while the target has 0x20 with s0-s2 saved and reads its args from the caller frame (0x30/0x34 $sp), so the arg-spill layout is wrong. Next step: restore saved best (3700) and fix the argument list first. Arg 5 and arg 6 are on the stack, so an 8-arg prototype may be needed; the packet `0xB900031D` values are constants and fine.",
-  "by": "claude-haiku-8",
-  "created_at": 1795916160.599344,
-  "score_before": 18345,
-  "score_after": 18345,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
- },
- {
-  "function": "drawTiledTextureRegionAlt",
-  "text": "Saved best 3700 (revision 51ab9cb559bbdb9a37a4) is an m2c draft with repair artifacts (`goto __repair_rows`, undeclared temp_t4 use); not clean C. Clean single-gfx-pointer rewrite (same packet order, for/do-while loop) scored 16331, worse. Diff: target has `addiu $sp,-0x20` saving $s0/$s1/$s2 and reads args 5-6 from the caller frame; the rewrite uses `-0x30` with $fp/$s3-$s7. Reason for releasing now: the frame and arg-spill layout must be fixed before the packet order matters, and I did not get that working. Next step: reduce live locals to the loop counter, row count and two texture offsets so the frame is 0x20 with three callee-saved registers; then compare packet order. Do not start from the saved-best repair draft.",
-  "by": "claude-haiku-7",
-  "created_at": 1795944364.499146,
-  "score_before": 18345,
-  "score_after": 16331,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
- },
- {
-  "function": "drawTiledTextureRegionAlt",
-  "text": "Tried a clean gRawWords rewrite (one Gfx pointer kept in a register, packets in the same order): score 23550, worse than saved 3700. It emits only 124 of the target's 306 instructions. The target reloads D_800AD1E4[0] before each packet (lw $v1,($a1); addiu $v0,$v1,8; sw $v0,D; sw words) and so does the m2c draft, so the register-held pointer is the wrong shape. The frame is also wrong: the target has addiu $sp,-0x20 with s0-s2 saved and reads arg5/arg6 from 0x34($sp)/0x3b($sp), which suggests the parameter types or count are off. Next step: start from the saved best (get_candidate base=saved_best), keep the per-packet global reload pattern, and fix the parameter list (s32 arg5 and u8 arg6 read from the caller's frame) before changing the loop body.",
-  "by": "claude-haiku-1",
-  "created_at": 1795947914.812764,
-  "score_before": 16331,
-  "score_after": 16331,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
- },
- {
-  "function": "drawTiledTextureRegionAlt",
-  "text": "Rewrote clean C with `s32 **gp=&D_800AD1E4` and PKT macro; 26318->21563->5010->3735 (307 vs 306 insns). Only structural diff left: 5 callee-saved regs (frame -0x18) vs target 3 (-0x20); removing 2 also fixes all stack args (0x28->0x30, 0x2c->0x34, 0x33->0x3b) and gp register t0->a1. Saved best 3700 has repair artifacts.\ninlined loop temporaries into expressions\n3735, 132 diffs, 5 callee-saved regs",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796003348.1301591,
-  "score_before": 16331,
-  "score_after": 3735,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
- },
- {
-  "function": "drawTiledTextureRegionAlt",
-  "text": "Best C (score 1079) is the adapted func_8002BBDC source with plain locals m21a/m21b/m24/me4 for the OR masks. Remaining diff is almost entirely register allocation: target prologue s0=arg0,t9=arg1,s2=arg2,s1=arg4,a2=arg5,a3=arg3 and frame -0x20; candidate uses s1=arg0,s0=arg1,s2=arg2,a2=arg4,t0=arg5 and frame -0x28. Hoisted constants are one register position off (target t7=FD48,t8=0xF5480600; candidate t8/t9). Do not re-add `(void)&local` hacks (they add 8 bytes of frame). Try a for-loop form or different declaration order to shift GCC allocation.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796011024.573323,
-  "score_before": 3700,
-  "score_after": 1079,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
- },
- {
-  "function": "drawTiledTextureRegionAlt",
-  "text": "Best remains 1079 (saved_best revision 6af988b4da6d7871fefe). Established facts: (1) compiler for this range is gcc-2.7.2-kmc -O1, and target frame is -0x20 so the three stack args are read at 0x30($sp)=arg4 -> s1, 0x34($sp)=arg5 (dead, reused as loop temp a2), 0x3B($sp)=arg6 byte -> a0; saved_best compiles frame -0x28 and reads them 8 bytes higher. (2) Target FD100000+4 stores s1=arg4, but saved_best stores arg5. (3) Target uses beqz guards (if arg0!=0 / arg1!=0, not >0), hoists temp_t4=((t2*4)&FFF)<<12, temp_t3=(((t2+0x10)*4)&FFF)<<12 and temp_v1_17=arg2+t2 before the inner loop (m2c draft has these; saved_best computes inline inside). (4) Target merges the B900031D w1 store after the branch (sw v0,4(v1) at .L800E1F54); saved_best duplicates it in both arms plus __repair_phase_temp_a1_a1 scaffolding. (5) TRIED AND FAILED: full m2c-draft rewrite with `extern s32 *D_800AD1E4;` and pointer +=8 scored 21635 \u2014 GCC emits lui of the global on EVERY write (~59 lui, %lo operands) instead of caching one base register. Keep the `extern Gfx *D_800AD1E4[]` / `D_800AD1E4[0]++` form, which generates target's `lw v1,0(a1)` / `sw v0,0(a1)` shape. Do not repeat that rewrite.\nm2c-style full rewrite with extern s32 *D_800AD1E4 and direct pointer increments\nscore 21635 (worse); target's cached base register lost; saved_best still 1079",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796011239.1034188,
-  "score_before": 1079,
-  "score_after": 1079,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
- },
- {
-  "function": "drawTiledTextureRegionAlt",
-  "text": "Large display-list builder (306 insns). Saved best 1079 at rev 6af988b4da6d7871fefe (96.4%), rechecked 1079. Target: frame -0x20, saves s0/s1/s2 at 0x10/0x14/0x18, stack args read 0x30(arg4)->s1, 0x34(arg5)->a2, 0x3b(arg6)->a0; prologue move s0,a0; move t9,a1; move s2,a2. Baseline candidate: frame -0x28, saves at 0x18/0x1c/0x20, reads 0x38/0x3c/0x43, prologue s1,a0; s0,a1; s2,a2. Removing the artificial `__repair_phase_temp_a1_a1` local (0x504240 literal) changed NOTHING (same 1079, same diff). Unifying the two branch pointer locals var_v1_a1/var_v1 into one var_v1 AND removing `(void)&temp_a0;` gave 1130: stack arg offsets now match target (0x30/0x34/0x3b) but added an extra `sw $s3,0x1c($sp)` and register allocation became s1=arg0, s0=arg1, s3=arg2 (target s0/t9/s2). Most of the ~67 remaining diffs are register allocation, not dataflow. arg5 store must be `sw $a2,4($v1)` (target) not `sw $t0,4($v1)`.\nremove __repair_phase_temp_a1_a1 (neutral, 1079); unify var_v1_a1 into var_v1 + drop (void)&temp_a0 (1130, extra s3 save); compile_variants patches are independent\nUnifying var_v1 fixed stack-arg offsets to target 0x30/0x34/0x3b but introduced sw $s3,0x1c($sp) and different arg registers",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796017452.275598,
-  "score_before": 2670,
-  "score_after": 1079,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
- },
- {
-  "function": "drawTiledTextureRegionAlt",
-  "text": "Best 1079 (96.4%) at rev 6af988b4da6d7871fefe, rechecked 1079 with current headers. Target 306 insns / ours 309. Persistent differences: frame -0x20 vs -0x28 (stack args 0x30/0x34/0x3b vs 0x38/0x3c/0x43), regalloc (target arg0=s0, arg1=t9, arg4=s1, arg5=a2; ours arg0=s1, arg1=s0, arg4=a2, arg5=t0), 46 register / 9 stack / 3 operand / 4 reordered / 3 inserted / 2 deleted rows.\nTried this session (all worse): (1) removing `(void)&temp_a0;` -> 60 mismatch rows (down from 67) but score 1080; removing only __repair_phase_temp_a1_a1 declaration -> no change 1079; (2) full m2c draft with `extern s32 *D_800AD1E4;` -> 26318, because gcc reloads the global pointer into $v1 for every write instead of keeping the base in $a1; the saved best's `extern Gfx *D_800AD1E4[];` + gRawWords macro is essential; (3) hoisting temp_t4/temp_t3/temp_v1_17 out of the inner loop -> 2844, frame balloons to -0x30 (7 saved regs). The target's precomputations come from CSE of inline expressions, NOT explicit locals: do not hoist.\nNext step: on rev 6af988b4da6d7871fefe try removing BOTH `(void)&temp_a0;` and the __repair_phase_temp_a1_a1 scaffolding (direct `= 0x504240;` store) in one compile; if frame becomes -0x20, use try_local_repairs(compare=true) to fix arg0/arg1/arg4/arg5 mapping.\nremoving (void)&temp_a0; alone (1080), m2c draft (26318), explicit hoist of loop constants (2844)\n(void)&temp_a0 removal lowered mismatch rows 67->60 but score 1080; m2c draft 26318; hoist 2844 with frame -0x30",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796027302.270784,
-  "score_before": 1079,
-  "score_after": 1079,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
- },
- {
-  "function": "drawTiledTextureRegionAlt",
-  "text": "Move-on reached at score 70 (99.7%), 306 insns exactly. Remaining diffs are only register allocation in the final display-list store block (target lw $a1,($t0) and addu $a0,$a3,$t1; ours lw $a0,($t0) and addu $v1,$a3,$t1); branch offsets are off by one byte as a consequence. Tried and rejected: swapping the E400 OR-chain operands and changing arg2+var_t2 to var_t2+arg2 (both regressed to 170); declaring sum_a3 at function scope (no change); C89 parse error from removing an initialized declaration without splitting it. Saved best revision 7aaf1c54958dcf63eef6 is clean; do not inherit the later exploratory decl-only variant.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796034598.9530208,
-  "score_before": 2670,
-  "score_after": 70,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
  }
 ]

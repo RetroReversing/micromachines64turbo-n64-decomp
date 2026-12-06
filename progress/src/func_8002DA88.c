@@ -36,7 +36,7 @@ s32 func_800E26A8();
 s32 func_800E26C0();
 s32 func_800E26F8();
 s32 func_800E4C68();
-s32 func_800E4CA8();
+s32 setupSceneCamera();
 s32 func_8012DFA0();
 s32 func_80130EA8();
 extern s32 D_80093278;
@@ -52,7 +52,7 @@ void func_8002DA88(void) {
     Work w;
 #define sp10 w.buf
 
-    func_800E4CA8(&D_80125280);
+    setupSceneCamera(&D_80125280);
     func_800E4C68();
     func_8004AAC0(&D_800AD1B8, sp10);
     func_8004AD28(sp10, &D_800AD1C0);

@@ -45,11 +45,11 @@ inline static s8 *inline_fn()
   return (s8 *) (&D_80244040);
 }
 
-void func_8022F5CC_code_8022EED0(s32 *arg0)
+/* Updates the camera's tracking mode and offset from the fly-camera target, then refreshes the active track segment when the tile changes. */ void updateCameraTracking(s32 *camera)
 {
-  f32 sp18[3];
-  s32 sp28[4];
-  s32 var_a1;
+  f32 targetPos[3];
+  s32 cameraOffset[4];
+  s32 tileX;
   f32 var_fv0;
   s32 temp_a0;
   s32 temp_a0_b1;
@@ -59,12 +59,12 @@ void func_8022F5CC_code_8022EED0(s32 *arg0)
   s32 var_v0;
   u16 var_v0_2;
   s32 var_v1;
-  s32 var_v1_2;
-  s32 var_v1_3;
-  void *temp_s0;
+  s32 tileXRaw;
+  s32 tileZ;
+  void *flyTarget;
   void *temp_v1;
-    *(Vec3_2E210 *) sp18 = D_8022E210;
-    var_v1 = (*((s32 *) (((char *) arg0) + 0x6C)));
+    *(Vec3_2E210 *) targetPos = D_8022E210;
+    var_v1 = (*((s32 *) (((char *) camera) + 0x6C)));
     var_v1 &= 0xFFF;
     if (var_v1 >= 0x800) {
         var_v1 -= 0xFFF;
@@ -72,89 +72,89 @@ void func_8022F5CC_code_8022EED0(s32 *arg0)
     if (var_v1 < (-0x7FF)) {
         var_v1 += 0xFFF;
     }
-    *((s32 *) (((char *) arg0) + 0x6C)) = var_v1;
-    temp_s0 = getFlyCameraTarget();
+    *((s32 *) (((char *) camera) + 0x6C)) = var_v1;
+    flyTarget = getFlyCameraTarget();
     if (D_802440A4 == 0) {
-        if ((*((f32 *) (((char *) temp_s0) + 4))) >= D_8022E21C) {
-            sp28[0] = 0x670;
-            sp28[1] = 0;
-            sp28[2] = 0x2F0;
+        if ((*((f32 *) (((char *) flyTarget) + 4))) >= D_8022E21C) {
+            cameraOffset[0] = 0x670;
+            cameraOffset[1] = 0;
+            cameraOffset[2] = 0x2F0;
         } else {
-            sp28[0] = (s32) (*((f32 *) (((char *) temp_s0) + 4)));
-            sp28[1] = (s32) (*((f32 *) (((char *) temp_s0) + 8)));
-            sp28[2] = (s32) (*((f32 *) (((char *) temp_s0) + 0xC)));
+            cameraOffset[0] = (s32) (*((f32 *) (((char *) flyTarget) + 4)));
+            cameraOffset[1] = (s32) (*((f32 *) (((char *) flyTarget) + 8)));
+            cameraOffset[2] = (s32) (*((f32 *) (((char *) flyTarget) + 0xC)));
         }
     } else if (D_802440A4 == 2) {
-        sp28[0] = 0x30;
-        sp28[1] = 0;
-        sp28[2] = 0x2F0;
+        cameraOffset[0] = 0x30;
+        cameraOffset[1] = 0;
+        cameraOffset[2] = 0x2F0;
     } else {
-        func_802345E8_code_8022EED0(sp18);
-        sp28[0] = (s32) sp18[0];
-        sp28[1] = (s32) sp18[1];
-        sp28[2] = (s32) sp18[2];
+        func_802345E8_code_8022EED0(targetPos);
+        cameraOffset[0] = (s32) targetPos[0];
+        cameraOffset[1] = (s32) targetPos[1];
+        cameraOffset[2] = (s32) targetPos[2];
     }
     if (D_802440A4 == 0) {
         D_80100668 = 0;
         D_80100669 = 1;
         D_8010066A = 0;
         D_8010066C = 0x14;
-        func_800E4640(arg0, sp28[0], sp28[1], sp28[2]);
+        func_800E4640(camera, cameraOffset[0], cameraOffset[1], cameraOffset[2]);
     } else if (D_802440A4 == 2) {
         func_800E4950(1, 1);
         D_80100668 = 0;
         D_80100669 = 1;
         D_8010066A = 1;
         D_8010066C = 0xA;
-        func_800E4640(arg0, sp28[0], sp28[1], sp28[2]);
+        func_800E4640(camera, cameraOffset[0], cameraOffset[1], cameraOffset[2]);
         func_800E4120(&D_80125280, *((s16 *) (((char *) (&D_80244042)) + 0)), *((s16 *) (((char *) (&D_80244042)) + 2)), *((s16 *) (((char *) (&D_80244042)) + (-2))), 1);
     } else {
         temp_a0 = 0x1E;
         if (D_802440B4 == 0) {
             func_800E4950(1, temp_a0);
-            func_800E4640(arg0, sp28[0], sp28[1], sp28[2]);
+            func_800E4640(camera, cameraOffset[0], cameraOffset[1], cameraOffset[2]);
         } else {
-            if (D_802440A8.f0 == sp18[0]) {
+            if (D_802440A8.f0 == targetPos[0]) {
                 temp_a0_b1 = 0xA;
-                if (D_802440A8.f1 == sp18[1]) {
-                    if (D_802440A8.f2 != sp18[2]) {
+                if (D_802440A8.f1 == targetPos[1]) {
+                    if (D_802440A8.f2 != targetPos[2]) {
                         goto block_21;
                     }
                 } else {
                     func_800E4950(1, temp_a0_b1);
-                    func_800E4640(arg0, sp28[0], sp28[1], sp28[2]);
+                    func_800E4640(camera, cameraOffset[0], cameraOffset[1], cameraOffset[2]);
                 }
             } else {
                 block_21:
                 temp_a0 = 0xA;
                 func_800E4950(1, temp_a0);
-                func_800E4640(arg0, sp28[0], sp28[1], sp28[2]);
+                func_800E4640(camera, cameraOffset[0], cameraOffset[1], cameraOffset[2]);
             }
         }
-        if ((*((u8 *) (((char *) arg0) + 0x66))) != 0) {
-            func_800E4B6C(arg0);
+        if ((*((u8 *) (((char *) camera) + 0x66))) != 0) {
+            func_800E4B6C(camera);
         } else {
-            *((Block4_s32 *) (((char *) arg0) + 0x18)) = *((Block4_s32 *) (&sp28[0]));
+            *((Block4_s32 *) (((char *) camera) + 0x18)) = *((Block4_s32 *) (&cameraOffset[0]));
         }
     }
     D_802440B4 = D_802440A7;
-    D_802440A8 = *(Vec3_f32 *) sp18;
-    var_v1_2 = (s32) (((f64) (*((f32 *) (((char *) temp_s0) + 4)))) + D_8022E220);
-    if (var_v1_2 < 0) {
-        var_v1_2 += 0x1F;
+    D_802440A8 = *(Vec3_f32 *) targetPos;
+    tileXRaw = (s32) (((f64) (*((f32 *) (((char *) flyTarget) + 4)))) + D_8022E220);
+    if (tileXRaw < 0) {
+        tileXRaw += 0x1F;
     }
-    var_a1 = (u32)var_v1_2 >> 5;
-    var_v1_3 = (s32) (((f64) (*((f32 *) (((char *) temp_s0) + 0xC)))) + D_8022E228);
-    if (var_v1_3 < 0) {
-        var_v1_3 += 0x1F;
+    tileX = (u32)tileXRaw >> 5;
+    tileZ = (s32) (((f64) (*((f32 *) (((char *) flyTarget) + 0xC)))) + D_8022E228);
+    if (tileZ < 0) {
+        tileZ += 0x1F;
     }
-    var_v1_3 = (u32)var_v1_3 >> 5;
+    tileZ = (u32)tileZ >> 5;
     if (D_8024611C != 0) {
-        if (((*((u16 *) (((char *) arg0) + 0x74))) != D_80243FA0) || (D_802440A4 != 0)) {
-            *((u16 *) (((char *) arg0) + 0x74)) = (u16) D_80243FA0;
-            temp_v1 = ((*((u16 *) (((char *) arg0) + 0x74))) * 8) + ((u8 *)&D_80244040);
+        if (((*((u16 *) (((char *) camera) + 0x74))) != D_80243FA0) || (D_802440A4 != 0)) {
+            *((u16 *) (((char *) camera) + 0x74)) = (u16) D_80243FA0;
+            temp_v1 = ((*((u16 *) (((char *) camera) + 0x74))) * 8) + ((u8 *)&D_80244040);
             D_802440A4 = 0;
-            func_800E4120(arg0, *((s16 *) (((char *) temp_v1) + 2)), *((s16 *) (((char *) temp_v1) + 4)), *((s16 *) (((char *) temp_v1) + 0)), 0x1E);
+            func_800E4120(camera, *((s16 *) (((char *) temp_v1) + 2)), *((s16 *) (((char *) temp_v1) + 4)), *((s16 *) (((char *) temp_v1) + 0)), 0x1E);
         }
     } else {
         var_s0 = 0;
@@ -162,7 +162,7 @@ void func_8022F5CC_code_8022EED0(s32 *arg0)
             do
       {
         temp_v1_2 = (var_s0 & 0xFFFF) * 8;
-        do { if (((u16)var_a1 == D_80243F74[var_s0 & 0xFFFF].f0) && ((u16)var_v1_3 == (*((u16 *) (((s8 *) (&D_80243F76)) + temp_v1_2)))))
+        do { if (((u16)tileX == D_80243F74[var_s0 & 0xFFFF].f0) && ((u16)tileZ == (*((u16 *) (((s8 *) (&D_80243F76)) + temp_v1_2)))))
         {
           if ((*((u16 *) (((s8 *) (&D_80243F7A)) + temp_v1_2))) == 0)
           {
@@ -176,13 +176,13 @@ void func_8022F5CC_code_8022EED0(s32 *arg0)
           if (var_v0 & 0xFF)
           {
             temp_a0 = (var_s0 & 0xFFFF) * 8;
-            if ((*((u16 *) (((char *) arg0) + 0x74))) != (*((u16 *) ((u8 *)&D_80243F78 + temp_a0))))
+            if ((*((u16 *) (((char *) camera) + 0x74))) != (*((u16 *) ((u8 *)&D_80243F78 + temp_a0))))
             {
-              *((u16 *) (((char *) arg0) + 0x74)) = *((u16 *) ((u8 *)&D_80243F78 + temp_a0));
-              temp_v0 = (*((u16 *) (((char *) arg0) + 0x74))) * 8;
+              *((u16 *) (((char *) camera) + 0x74)) = *((u16 *) ((u8 *)&D_80243F78 + temp_a0));
+              temp_v0 = (*((u16 *) (((char *) camera) + 0x74))) * 8;
               temp_v1 = temp_v0 + ((u8 *)inline_fn());
               D_802440A4 = (s32) (*((u8 *) (((s8 *) (&D_80244046)) + temp_v0)));
-              func_800E4120(arg0, ((s16 *)temp_v1)[1], ((s16 *)temp_v1)[2], ((s16 *)temp_v1)[0], (temp_v0 = 0x1E));
+              func_800E4120(camera, ((s16 *)temp_v1)[1], ((s16 *)temp_v1)[2], ((s16 *)temp_v1)[0], (temp_v0 = 0x1E));
             }
           }
         } } while (0);
