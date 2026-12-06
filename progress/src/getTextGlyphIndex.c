@@ -1,8 +1,8 @@
-extern u8 gTextEntries[];
-extern u8 D_800B8344[];
+extern u8 textEntries[];
+extern u8 fontTable[];
 
 int getTextGlyphIndex(s32 arg0, s32 arg1) {
-    u8 *entry = gTextEntries + (arg0 & 0xFFFF) * 0x34;
+    u8 *entry = textEntries + (arg0 & 0xFFFF) * 0x34;
     u8 index;
 
     do { if (entry[0x2F] == 1) {
@@ -15,5 +15,5 @@ int getTextGlyphIndex(s32 arg0, s32 arg1) {
         index = 0x20;
     }
     index = index - 0x20; } } while (0);
-    return ((u8 *)*(s32 *)(D_800B8344 + (entry[0x28] << 5)))[index];
+    return ((u8 *)*(s32 *)(fontTable + (entry[0x28] << 5)))[index];
 }

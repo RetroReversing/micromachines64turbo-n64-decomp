@@ -1,6 +1,6 @@
 s32 updateCheatCodeInput(s32);
 s32 playSfxAtPosition(s32, s32, s32, s32);
-s32 func_80040638();
+s32 respawnAllRaceObjects();
 s32 updatePadInput(s32);
 s32 getPadPressedBits();
 s16 func_8006862C(s32);
@@ -89,7 +89,7 @@ extern Slot_802083F0 D_802083F0[];
             if (padButtons & 4) {
                 if (padButtons & 2) {
                     if (padButtons & 1) {
-                        func_80040638();
+                        respawnAllRaceObjects();
                     }
                 }
             }

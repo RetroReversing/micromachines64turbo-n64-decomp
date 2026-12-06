@@ -1,10 +1,10 @@
 s32 formatIntDigits();
 s32 formatFloatDigits(f32, void *, s32, s32);
-#define FORMAT_FLOAT(f, ignored, dest, len, prec) ({ unsigned int room = 0x23; unsigned int off = gTextEntryCount * 0x34; char *base = gTextEntries + (pos & 255); off += (unsigned int)base; formatFloatDigits(f, (char *)off, (room - pos) & 255, prec); })
+#define FORMAT_FLOAT(f, ignored, dest, len, prec) ({ unsigned int room = 0x23; unsigned int off = gTextEntryCount * 0x34; char *base = textEntries + (pos & 255); off += (unsigned int)base; formatFloatDigits(f, (char *)off, (room - pos) & 255, prec); })
 #define formatFloatDigits(f, ignored, dest, len, prec) FORMAT_FLOAT(f, ignored, dest, len, prec)
-#define FORMAT_INT() ({ unsigned int room = 0x23; unsigned int off = gTextEntryCount * 0x34; char *base = gTextEntries + (pos & 255); off += (unsigned int)base; formatIntDigits(*intPtr, (char *)off, (room - pos) & 255, 0xA, 0, 0); })
+#define FORMAT_INT() ({ unsigned int room = 0x23; unsigned int off = gTextEntryCount * 0x34; char *base = textEntries + (pos & 255); off += (unsigned int)base; formatIntDigits(*intPtr, (char *)off, (room - pos) & 255, 0xA, 0, 0); })
 extern u16 gTextEntryCount;
-extern char gTextEntries[];
+extern char textEntries[];
 extern char gTextLength[];
 extern char D_800B3C34[];
 extern char D_800B3C36[];
@@ -112,7 +112,7 @@ s32 addFormattedTextEntry(u8 *fmt, s16 x, s16 y, f32 floatArg0, f32 floatArg1, f
           {
             if (((u32) (floatCount & 0xFF)) < 3U)
             {
-              pos += formatFloatDigits(*floatPtr, ignoredArg, ((gTextEntryCount * 0x34) + (pos & 0xFF)) + gTextEntries, (0x23 - pos) & 0xFF, precision & 0xFF);
+              pos += formatFloatDigits(*floatPtr, ignoredArg, ((gTextEntryCount * 0x34) + (pos & 0xFF)) + textEntries, (0x23 - pos) & 0xFF, precision & 0xFF);
               do { floatCount += 1; } while (0);
               if ((floatCount & 0xFF) == 1)
               {
@@ -134,7 +134,7 @@ s32 addFormattedTextEntry(u8 *fmt, s16 x, s16 y, f32 floatArg0, f32 floatArg1, f
           {
             if (((u32) (floatCount & 0xFF)) < 3U)
             {
-              pos += formatFloatDigits(*floatPtr, ignoredArg, ((gTextEntryCount * 0x34) + (pos & 0xFF)) + gTextEntries, (0x23 - pos) & 0xFF, precision & 0xFF);
+              pos += formatFloatDigits(*floatPtr, ignoredArg, ((gTextEntryCount * 0x34) + (pos & 0xFF)) + textEntries, (0x23 - pos) & 0xFF, precision & 0xFF);
               do { floatCount += 1; } while (0);
               floatSlot = floatCount & 0xFF;
               if (floatSlot == 1)
@@ -188,7 +188,7 @@ s32 addFormattedTextEntry(u8 *fmt, s16 x, s16 y, f32 floatArg0, f32 floatArg1, f
           }
           else if ((*((u8 *) fmt)) == 0x25)
           {
-            { s32 off = gTextEntryCount * 0x34; u32 pos2 = pos & 255; char *base = gTextEntries + off; base[pos2] = 0x25; }
+            { s32 off = gTextEntryCount * 0x34; u32 pos2 = pos & 255; char *base = textEntries + off; base[pos2] = 0x25; }
             goto block_43;
           }
           else if ((*((u8 *) fmt)) == 0x73)
@@ -197,7 +197,7 @@ s32 addFormattedTextEntry(u8 *fmt, s16 x, s16 y, f32 floatArg0, f32 floatArg1, f
             {
               while (((*((u8 *) strPtr)) != 0) & (((u32)(pos & 0xFF)) < 0x23U))
               {
-                { s32 off = gTextEntryCount * 0x34; char *base = gTextEntries + off; base[pos & 0xFF] = *strPtr; }
+                { s32 off = gTextEntryCount * 0x34; char *base = textEntries + off; base[pos & 0xFF] = *strPtr; }
                 do { strPtr += 1; } while (0);
                 do { do { do { pos += 1; } while (0); } while (0); } while (0);
               }
@@ -214,7 +214,7 @@ s32 addFormattedTextEntry(u8 *fmt, s16 x, s16 y, f32 floatArg0, f32 floatArg1, f
       }
       else
       {
-        { s32 off = gTextEntryCount * 0x34; u32 pos2 = pos & 255; char *base = gTextEntries + off; base[pos2] = *(u8 *)fmt; }
+        { s32 off = gTextEntryCount * 0x34; u32 pos2 = pos & 255; char *base = textEntries + off; base[pos2] = *(u8 *)fmt; }
         block_43:
         pos += 1;
 

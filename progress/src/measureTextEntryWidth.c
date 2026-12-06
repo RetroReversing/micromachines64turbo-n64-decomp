@@ -21,7 +21,7 @@ typedef struct
   u8 pad2[8];
 } Map_800B8330;
 
-extern Slot_800B3C10 gTextEntries[];
+extern Slot_800B3C10 textEntries[];
 extern SlotByte gTextLength[];
 extern SlotByte gTextFontIndex[];
 extern SlotByte gTextScaleMode[];
@@ -56,7 +56,7 @@ extern Map_800B8330 gFontMaps[];
 
   for (charIdx = 0; charIdx < gTextLength[entryIdx].f0; charIdx++)
   {
-    glyph = gTextEntries[entryIdx].f0[charIdx];
+    glyph = textEntries[entryIdx].f0[charIdx];
     if ((u32)(glyph - 0x20) >= 0x5F)
     {
       glyph = 0x20;
