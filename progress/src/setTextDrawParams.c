@@ -11,15 +11,15 @@ extern u8 D_800B83D8;
 extern s8 D_800B83D9;
 extern u8 D_800B83DA;
 
-void setTextDrawParams(s8 arg0, s8 arg1, s8 arg2, s8 arg3, u8 arg4, u8 arg5, u8 arg6) {
+/* Stores the text draw origin and style bytes; when resetColors is 0, also resets the colour bytes to 0xFF. */ void setTextDrawParams(s8 originX, s8 originY, s8 arg2, s8 arg3, u8 arg4, u8 resetColors, u8 arg6) {
 int __repair_constant = 0xFF;
 
-    D_800B83D0 = arg0;
-    D_800B83D1 = arg1;
+    D_800B83D0 = originX;
+    D_800B83D1 = originY;
     D_800B83D9 = arg2;
     D_800B83D3 = arg3;
     D_800B83D8 = arg4;
-    D_800B83D2 = arg5;
+    D_800B83D2 = resetColors;
     D_800B83DA = arg6;
     if (D_800B83D2 == 0) {
         *(unsigned char *)D_800B83D6 = 0xFF;
