@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern void *gameState;
 
-void resetRaceBestTime(void) {
+/* Resets the race best-time slot in gameState to "no time" (0x7FFFFFFF) and clears the two flag bytes beside it. */ void resetRaceBestTime(void) {
     M2C_FIELD(gameState, s32 *, 0x2970) = 0x7FFFFFFF;
     M2C_FIELD(gameState, s8 *, 0x296C) = 0;
     M2C_FIELD(gameState, s8 *, 0x296D) = 0;
