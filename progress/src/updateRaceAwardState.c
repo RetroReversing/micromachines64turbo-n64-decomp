@@ -1,4 +1,4 @@
-s32 func_800315EC(s32, s32);
+s32 setSegmentLoadDelayAndLoad(s32, s32);
 s32 checkPlayerRaceResult(s32 *);
 s32 tryTimeThresholdAward();
 s32 tryCourseAward();
@@ -90,7 +90,7 @@ body:
         break;
     }
     if (awarded & 0xFF) {
-        func_800315EC(D_800939EC, 0xB4);
+        setSegmentLoadDelayAndLoad(D_800939EC, 0xB4);
     }
     return awarded & 0xFF;
 store:

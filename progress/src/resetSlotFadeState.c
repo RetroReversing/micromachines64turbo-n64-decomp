@@ -1,7 +1,7 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 setPendingSegmentGroup();
 s32 updateSegmentGroup();
-s32 func_80031D70();
+s32 resetAssetSlots();
 s32 setMasterVolumes();
 extern s16 D_800936D8;
 extern s8 slotFadeActive;
@@ -13,7 +13,7 @@ extern s32 slotFadeFrame;
 /* Clears all slot fade entries (enabled flags and object ids), resets the fade frame and direction, and re-arms the fade system. */ void resetSlotFadeState(void) {
     s32 i;
 
-    func_80031D70();
+    resetAssetSlots();
     i = 0;
     do {
         *(slotFadeEnabled + i) = 0;

@@ -50,7 +50,7 @@ s32 loadSoundBank();
 s32 tickKeypadCharTimer();
 s32 func_80031970();
 s32 loadOverlaySegments();
-s32 func_80031D70();
+s32 resetAssetSlots();
 s32 func_80031DA8();
 s32 func_80032020();
 s32 resetPadState();
@@ -177,7 +177,7 @@ for (;;)
         loadAuxOverlay();
         initLevelAfterOverlay();
         func_8003174C();
-        func_80031D70();
+        resetAssetSlots();
         loadSoundBank();
         func_80031970();
         loadOverlaySegments();

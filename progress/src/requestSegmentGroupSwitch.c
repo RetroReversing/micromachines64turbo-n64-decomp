@@ -5,7 +5,7 @@ extern s8 D_8009399E;
 extern s8 D_8009399F;
 extern s16 D_800AD3F0;
 
-/* Sets the segment-switch flags, but only when a current group slot is already in use. */ void requestSegmentGroupSwitch(void) {
+void requestSegmentGroupSwitch(void) {
     if (currentGroupSlot != 0) {
         D_8009399D = 1;
         D_8009399E = 1;
