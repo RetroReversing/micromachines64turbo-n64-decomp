@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s32 D_80125340[3];
-s32 func_8002F9D0();
+s32 tryAllocVoiceSlot();
 s32 func_80030A10();
 s32 func_80030D1C();
 s16 lookupSoundTableValue();
@@ -137,7 +137,7 @@ block_14:
                 {
                     D_800936D8 = var_a0_2;
                     if (D_80093440 != 0) {
-                        var_s2_2 = func_8002F9D0(*(s32 *)(D_800933C8 + ((s16) var_s3 * 4)), (s16) var_s2);
+                        var_s2_2 = tryAllocVoiceSlot(*(s32 *)(D_800933C8 + ((s16) var_s3 * 4)), (s16) var_s2);
                           if ((s16) var_s3 == (s16) segmentBTableIndex) {
                               if (arg0 == 0x27) {
                                   var_a1 = (s32) ((f64) ((f32) var_s1 * D_80025DE4) * D_80025DE8);
@@ -161,13 +161,13 @@ block_14:
                         if (arg0 == 0x3E) {
                             temp_s3 = segmentBTableIndex;
                             func_80030D1C(1);
-                            temp_v0 = func_8002F9D0(*(s32 *)(D_800933C8 + ((s32) (temp_s3 << 0x10) >> 0xE)), D_80093756);
+                            temp_v0 = tryAllocVoiceSlot(*(s32 *)(D_800933C8 + ((s32) (temp_s3 << 0x10) >> 0xE)), D_80093756);
                             setSlotLevelByObjectId(temp_v0, (s32) ((f32) var_s1 * D_80025E00));
                             var_a1_2 = 5.0f;
                             var_a0_4 = temp_v0;
                           setOwnedSlotOffset(var_a0_4, var_a1_2);
                         } else {
-                            var_s2_2 = func_8002F9D0(overlayDataRam, (s16) mapSfxIdToSlot(arg0 & 0xFF));
+                            var_s2_2 = tryAllocVoiceSlot(overlayDataRam, (s16) mapSfxIdToSlot(arg0 & 0xFF));
 block_37:
                             var_a1 = (s32) ((f32) var_s1 * D_80025E04);
                             var_a0_3 = var_s2_2;

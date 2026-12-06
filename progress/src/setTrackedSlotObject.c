@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002F9D0(M2C_UNK *, s8);                   /* extern */
+s32 tryAllocVoiceSlot(M2C_UNK *, s8);                   /* extern */
 s32 countSlotsByFilter(M2C_UNK);                         /* extern */
 M2C_UNK setOwnedSlotState(s32, M2C_UNK);                /* extern */
 M2C_UNK setSlotLevelByObjectId(s32, M2C_UNK);                /* extern */
@@ -26,7 +26,7 @@ extern M2C_UNK slotObjectTemplate;
         if (trackedSlotObject != 0) {
             setOwnedSlotState(trackedSlotObject, 0);
         }
-        trackedSlotObject = func_8002F9D0(&slotObjectTemplate, objectType);
+        trackedSlotObject = tryAllocVoiceSlot(&slotObjectTemplate, objectType);
         setOwnedSlotOffset(trackedSlotObject, 5.0f);
         setSlotLevelByObjectId(trackedSlotObject, 0x100);
     }

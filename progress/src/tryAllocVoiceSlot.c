@@ -13,18 +13,18 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 allocateVoiceRecSlot(s32);                             /* extern */
-s32 func_80088610();                                /* extern */
-M2C_UNK func_80088674(s32);                         /* extern */
+s32 getVoiceRecLimit();                                /* extern */
+M2C_UNK setPendingVoiceRec(s32);                         /* extern */
 
-s32 func_8002F9D0(s32 arg0, s32 arg1) {
-    s32 var_v0;
+/* Allocates a voice slot for entryIndex only if it is below the record's limit; otherwise returns 0 */ s32 tryAllocVoiceSlot(s32 voiceRec, s32 entryIndex) {
+    s32 slot;
 
-    { var_v0 = 0; }
-    if (arg1 < func_80088610(arg0))
+    { slot = 0; }
+    if (entryIndex < getVoiceRecLimit(voiceRec))
     {
-    func_80088674(arg0);
-    var_v0 = allocateVoiceRecSlot(arg1);
-    return var_v0;
+    setPendingVoiceRec(voiceRec);
+    slot = allocateVoiceRecSlot(entryIndex);
+    return slot;
     }
-    return var_v0;
+    return slot;
 }

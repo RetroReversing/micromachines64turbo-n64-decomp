@@ -21,6 +21,6 @@ typedef struct {
     s32 m4;
 } Rec_func_80088610_arg0;
 
-s32 func_80088610(void *arg0) {
+s32 getVoiceRecLimit(void *arg0) {
     return (((Rec_func_80088610_arg0 *) arg0)->m4);
 }
