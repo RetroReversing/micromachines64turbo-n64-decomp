@@ -24,7 +24,7 @@ M2C_UNK func_80031970();                            /* extern */
 M2C_UNK func_80031DA8(M2C_UNK);                     /* extern */
 M2C_UNK func_80037FC4(s32);                         /* extern */
 M2C_UNK func_8003A25C();                            /* extern */
-M2C_UNK func_80041250(u8 *, u8 *);                  /* extern */
+M2C_UNK splitRaceHudPage(u8 *, u8 *);                  /* extern */
 M2C_UNK enterGameMode(u8, u8);                      /* extern */
 M2C_UNK loadRacerAssetBuffers();                            /* extern */
 M2C_UNK func_80044738();                            /* extern */
@@ -124,7 +124,7 @@ void resetGameSession(void) {
     func_80068C80();
     func_8012C910();
     func_80067090();
-    func_80041250(&nextMode, &nextSub);
+    splitRaceHudPage(&nextMode, &nextSub);
     func_800D1A14(raceHudPage);
     setSoundCue(0, 0, 0);
     enterGameMode(nextMode, nextSub);

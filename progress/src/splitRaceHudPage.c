@@ -1,7 +1,7 @@
 extern s32 raceHudPage;
-extern u8 D_8009327B;
+extern u8 gRaceHudPageIndex;
 
-void func_80041250(s8 *arg0, s8 *arg1) {
+void splitRaceHudPage(s8 *arg0, s8 *arg1) {
     s32 base;
     s8 value;
 
@@ -42,5 +42,5 @@ store:
         *arg0 = value;
     }
 done:
-    *arg1 = D_8009327B - base;
+    *arg1 = gRaceHudPageIndex - base;
 }
