@@ -18,7 +18,7 @@ void func_800E26F8(void) {
  u16 lastType=0xFFFF;
  s16 lastDepth=10000;
  void **dl;
- u8 *rgb;
+ static u8 *const rgb = D_80132850;
  s32 i;
  f32 adjust;
  DrawItem *item;
@@ -38,8 +38,7 @@ void func_800E26F8(void) {
    case 0:
     func_800617C0(lastDepth,(s16)(s32)(sortQueueDepths[i].depth+adjust));
     CMD(0xE7000000,0); CMD(0xB900031D,0x552008); CMD(0xFC40FE81,-0xC07); CMD(0xBA000E02,0x8000); CMD(0xB6000000,-1); CMD(0xB7000000,0x1204); CMD(0xBB000001,0x80008000);
-    { u8 *rgb = D_80132850;
-    DrawItem *mesh = item;
+    { DrawItem *mesh = item;
     if (D_80132898 && (d=func_8013095C(item->color)-400)>=0) { intensity=128-d/((D_80132834-400)/88); if (intensity<40) intensity=40; } else intensity=128;
     intensity=(intensity*gSessionOverlayDataStart)>>12;
     scale=intensity;
