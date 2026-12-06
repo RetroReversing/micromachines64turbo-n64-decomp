@@ -13,7 +13,7 @@
 /* identical to func_800900D0 in ROAD RASH 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000AC90 in ROCKETROBOTONWHEELS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000F910 in RIDGE RACER 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80052620 in RUGRATSSCAVENGERHUNT (local match library) (matched), with its names changed by decompdecomp */
+/* identical to resetScriptSequence in RUGRATSSCAVENGERHUNT (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800A73C0 in MarioParty2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80280B18 in SCARS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80078AE0 in SCOOBY-DOO (local match library) (matched), with its names changed by decompdecomp */

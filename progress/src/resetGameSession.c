@@ -36,7 +36,7 @@ M2C_UNK func_80047674(M2C_UNK *);                   /* extern */
 M2C_UNK scanObjectGrids();                            /* extern */
 M2C_UNK initResourceSlotTable();                            /* extern */
 M2C_UNK func_8004EA90();                            /* extern */
-M2C_UNK func_80052620();                            /* extern */
+M2C_UNK resetScriptSequence();                            /* extern */
 M2C_UNK func_8005E910();                            /* extern */
 M2C_UNK resetRaceCountdownState();                            /* extern */
 M2C_UNK func_80067090();                            /* extern */
@@ -136,7 +136,7 @@ void resetGameSession(void) {
     initResourceSlotTable();
     func_80044A90();
     initObjectPoolsAndMarkers();
-    func_80052620();
+    resetScriptSequence();
     func_80044E8C();
     func_80068B60();
     initCameraState(&cameraState);

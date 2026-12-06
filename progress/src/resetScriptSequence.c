@@ -9,7 +9,7 @@ typedef struct { u8 f0; u8 pad[7]; } Slot_800B8584;
 extern Slot_800B8584 scriptSlotActive[];
 extern s32 settleTarget;
 
-void func_80052620(void) {
+/* Clears the script slots and sequence state, then sets the settle target from the HUD page and how many racers have finished. */ void resetScriptSequence(void) {
     s32 var_a0;
     s32 var_v0;
     s32 var_v1;
