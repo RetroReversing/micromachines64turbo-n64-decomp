@@ -4,7 +4,7 @@ s32 loadTransformMatrix(s32 *);
 s32 setTransformOrigin(s32 *);
 s32 transformPointByMatrix(s16 *, u16 *);
 s32 func_8006EE64(void *);
-s32 func_800D5708(s32 *, u16 *, void *);
+s32 spawnObjectAtPosition(s32 *, u16 *, void *);
 
 void func_80071404(void *arg0) {
     s32 sp10[3];
@@ -37,7 +37,7 @@ void func_80071404(void *arg0) {
     sp10[2] = *((s32 *) (((char *) arg0) + 0xDC));
     field = (s16 *) (((char *) arg0) + 0x258);
     if (*field > 0) {
-        func_800D5708(sp10, sp30, arg0);
+        spawnObjectAtPosition(sp10, sp30, arg0);
         *field = (s16) ((u16) *field - 1);
         playSfxAtPosition(0x2C, 0, 0x80, arg0 + 0xD4);
     }
