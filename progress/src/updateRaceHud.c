@@ -1,10 +1,10 @@
 s32 isMenuAnimRunning(s32);
-void func_800578C4(void *, s16, s16);
-void *func_800588E4(s32);
-s32 func_800EA908(s16);
-s32 func_800F557C_code_800F4F08(void);
-s32 func_80057108(u8);
-s32 func_80057B60(s32, void *, s32);
+void setHudElementPos(void *, s16, s16);
+void *getRacerName(s32);
+s32 getHudString(s16);
+s32 updateBlinkPhase(void);
+s32 getHudSlotValue(u8);
+s32 drawHudText(s32, void *, s32);
 s32 func_800591A0(s32, void *);
 s32 func_800EFB58(s32 **, s32, s32);
 extern void *gameState;
@@ -39,7 +39,7 @@ void *__repair_phase_temp_v1_2;
     
     void **gfxCursorPtr;
 
-    swayAmount = func_80057108(*(u8 *)((u8 *)raceHudBase + 0x88C));
+    swayAmount = getHudSlotValue(*(u8 *)((u8 *)raceHudBase + 0x88C));
     dl.c8a = *(Copy8 *)&D_800CE0E0;
     suppressMessage = 1;
     if (*(s16 *)((u8 *)&D_80108158) < 0xA0) {
@@ -47,11 +47,11 @@ void *__repair_phase_temp_v1_2;
     }
     func_800591A0(*progress, (u8 *)raceHudBase + 0x6A);
     if (*progress == 0x7FFFFFFF) {
-        if ((func_800F557C_code_800F4F08() != 0) && !(suppressMessage & 0xFF)) {
+        if ((updateBlinkPhase() != 0) && !(suppressMessage & 0xFF)) {
             if (((D_80107EA8 == 3) | (D_80107EA8 == 1)) != 0) {
                 *((s8 *)raceHudBase + 0x2AF) = 0;
             }
-            func_80057B60(func_800EA908(0x6E), (u8 *)raceHudBase + 0x290, 0);
+            drawHudText(getHudString(0x6E), (u8 *)raceHudBase + 0x290, 0);
             if (((D_80107EA8 == 3) | (D_80107EA8 == 1)) != 0) {
                 *((s8 *)raceHudBase + 0x2AF) = 1;
             }
@@ -68,7 +68,7 @@ void *__repair_phase_temp_v1_2;
                 }
                 break;
             case 2:
-                messageSource = func_800EA908(0x41);
+                messageSource = getHudString(0x41);
                 break;
             default:
                 if (*((u8 *)gameState + 0x6F) == 1) {
@@ -82,34 +82,34 @@ void *__repair_phase_temp_v1_2;
             messageSource = D_80125F80;
         }
         if (!(suppressMessage & 0xFF)) {
-            func_80057B60(messageSource, (u8 *)raceHudBase + 0x290, 0);
+            drawHudText(messageSource, (u8 *)raceHudBase + 0x290, 0);
         }
-        if (((*((u8 *)gameState + 0x296D) == 0) || ((*progress < progressLimit) != 0) || (func_800F557C_code_800F4F08() != 0)) && ((suppressMessage & 0xFF) == 0)) {
-            func_80057B60((u8 *)raceHudBase + 0x6A, (u8 *)raceHudBase + 0x2B0, 0);
+        if (((*((u8 *)gameState + 0x296D) == 0) || ((*progress < progressLimit) != 0) || (updateBlinkPhase() != 0)) && ((suppressMessage & 0xFF) == 0)) {
+            drawHudText((u8 *)raceHudBase + 0x6A, (u8 *)raceHudBase + 0x2B0, 0);
         }
     }
-    func_800578C4((u8 *)raceHudBase + 0x2F0, (s16) (-swayAmount), 0);
-    func_800578C4((u8 *)raceHudBase + 0x2D0, 0, (s16) swayAmount);
+    setHudElementPos((u8 *)raceHudBase + 0x2F0, (s16) (-swayAmount), 0);
+    setHudElementPos((u8 *)raceHudBase + 0x2D0, 0, (s16) swayAmount);
     if ((*(s32 *)((u8 *)gameState + 0x296C) & 0xFFFF0000) && (*((u8 *)gameState + 0x296D) != 0)) {
         if ((*progress >= progressLimit) & (progressLimit <= 0x7FFFFFFE)) {
-            if (func_800F557C_code_800F4F08() != 0) {
+            if (updateBlinkPhase() != 0) {
                 *((s8 *)raceHudBase + 0x2EF) = 0;
-                func_80057B60(func_800EA908(6), (u8 *)raceHudBase + 0x2D0, 0);
+                drawHudText(getHudString(6), (u8 *)raceHudBase + 0x2D0, 0);
                 *((s8 *)raceHudBase + 0x2EF) = 1;
             }
-            D_80125F80 = func_800588E4(0);
+            D_80125F80 = getRacerName(0);
             *progress = progressLimit;
         } else {
-            func_80057B60(func_800EA908(7), (u8 *)raceHudBase + 0x2D0, 0);
-            if (func_800F557C_code_800F4F08() != 0) {
+            drawHudText(getHudString(7), (u8 *)raceHudBase + 0x2D0, 0);
+            if (updateBlinkPhase() != 0) {
                 func_800591A0(progressLimit, (u8 *)raceHudBase + 0x6A);
-                func_80057B60((u8 *)raceHudBase + 0x6A, (u8 *)raceHudBase + 0x2F0, 1);
+                drawHudText((u8 *)raceHudBase + 0x6A, (u8 *)raceHudBase + 0x2F0, 1);
             }
         }
     }
-    dl.c8a.f[1] += func_80057108(*((u8 *)raceHudBase + 0x28D));
+    dl.c8a.f[1] += getHudSlotValue(*((u8 *)raceHudBase + 0x28D));
 
-    messageSource = func_80057108(*((u8 *)raceHudBase + 0x28C));
+    messageSource = getHudSlotValue(*((u8 *)raceHudBase + 0x28C));
     *(s16 *)((u8 *)&D_80108158) = (s16) (messageSource + 0x39);
     dl.a = (s32)(s16) (messageSource + 0x39);
     dl.b = (s32) *(s16 *)((u8 *)&D_80108158 + 2);

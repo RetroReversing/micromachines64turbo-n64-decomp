@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80057B60();
-void *func_800EA908();
+s32 drawHudText();
+void *getHudString();
 s32 func_800F7AF8_code_800F784C();
 s32 func_800F844C_code_800F784C();
 s32 func_800F87FC_code_800F784C();
@@ -29,8 +29,8 @@ void func_800FCED0_code_800F784C(s32 arg0, s16 arg1) {
     s32 var_v1_2;
 
     func_800F87FC_code_800F784C(arg0, arg1);
-    func_80057B60(func_800EA908(0x44), raceHudBase + 0x1AC, 0);
-    func_80057B60((M2C_FIELD(gameState, u8 *, 0x297A) * 0x510) + gameState + 0xA9, raceHudBase + 0x1EC, 0);
+    drawHudText(getHudString(0x44), raceHudBase + 0x1AC, 0);
+    drawHudText((M2C_FIELD(gameState, u8 *, 0x297A) * 0x510) + gameState + 0xA9, raceHudBase + 0x1EC, 0);
     if (func_800F844C_code_800F784C(0) & 0xFF) {
         func_800F7AF8_code_800F784C();
         if ((u8) M2C_FIELD(gameState, u8 *, 0x6E) >= 5U) {

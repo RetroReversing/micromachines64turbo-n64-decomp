@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 func_8004C9D8(s32, s32, s32, s32, s32, s32, s32); /* extern */
 s32 addFormattedTextEntry(s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 s32 func_80057DF0(s32);                             /* extern */
-s32 func_800588E4(s16);                             /* extern */
+s32 getRacerName(s16);                             /* extern */
 s32 func_800667B8(s32);                             /* extern */
 s32 func_80066C7C(s32);                     /* extern */
 s32 func_80066CB0(s32, s32);                /* extern */
@@ -68,8 +68,8 @@ void func_800D0424(void *arg0) {
                     var_v0 = func_80057DF0((s32) ((*(u16 *)((s8 *)arg0 + 0x16)) << 0x10) >> 0x11);
                     var_a1 = temp_s1 << 0x10;
                 } else {
-                    temp_s1 = func_800667B8(func_800588E4((s16) (*(s16 *)((s8 *)arg0 + 0x16))));
-                    var_v0 = func_800588E4((s16) (*(s16 *)((s8 *)arg0 + 0x16)));
+                    temp_s1 = func_800667B8(getRacerName((s16) (*(s16 *)((s8 *)arg0 + 0x16))));
+                    var_v0 = getRacerName((s16) (*(s16 *)((s8 *)arg0 + 0x16)));
                     var_a1 = temp_s1 << 0x10;
                 }
                 addFormattedTextEntry(&D_800CD360, var_a1 >> 0x10, 0xB8, 0, 0, 0, 0, 0, 0, var_v0);

@@ -2,7 +2,7 @@ s32 func_80049A6C();
 s32 func_80049F40();
 s32 func_8004A158();
 extern void *D_800B3320;
-extern void *D_800B332C;
+extern void *pendingObjectList;
 
 void func_80049884(s32 arg0, s16 arg1, s32 arg2) {
     s16 var_s3;
@@ -63,8 +63,8 @@ void func_80049884(s32 arg0, s16 arg1, s32 arg2) {
                         var_v1_2 = *(s32 **)((s8 *)(var_v1_2) + 0x6C);
                     } while (*(s32 *)((s8 *)(var_v1_2) + 0x6C) != 0);
                 }
-                *(s32 **)((s8 *)(var_v1_2) + 0x6C) = D_800B332C;
-                D_800B332C = var_s2;
+                *(s32 **)((s8 *)(var_v1_2) + 0x6C) = pendingObjectList;
+                pendingObjectList = var_s2;
             }
             break;
         }

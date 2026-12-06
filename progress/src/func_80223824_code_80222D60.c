@@ -1,7 +1,7 @@
 void playSfx();
 void initHudPanel();
 void func_800E6A18();
-s32 func_800EA908();
+s32 getHudString();
 void func_802248D4_code_80222D60();
 s32 startMenuAnim();
 s32 func_800E6C9C();
@@ -36,23 +36,23 @@ void func_80223824_code_80222D60(void) {
     mode = *(u8 *)((s8 *)gameState + 0x70);
     switch (mode) {
     case 1:
-        v = func_800EA908(0x77);
+        v = getHudString(0x77);
         func_800E6A18(v, 0x12, 0);
         break;
     case 0:
-        v = func_800EA908(0x79);
+        v = getHudString(0x79);
         func_800E6A18(v, 0x11, 0);
         break;
     case 2:
-        v = func_800EA908(0x7A);
+        v = getHudString(0x7A);
         func_800E6A18(v, 0x17, 0);
         break;
     case 4:
-        v = func_800EA908(0x7C);
+        v = getHudString(0x7C);
         func_800E6A18(v, 0x19, 0);
         break;
     case 6:
-        v = func_800EA908(0x7E);
+        v = getHudString(0x7E);
         func_800E6A18(v, 0x16, 0);
         break;
     }

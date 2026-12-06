@@ -1,7 +1,7 @@
 s32 func_80044A90();
 s32 setHudPanelTint(void *, s32, s32, s32, s32, s32);
 s32 initHudPanel(void *, s32, s32, s32, s32, s32, s32, s32);
-s32 func_800588E4(s32);
+s32 getRacerName(s32);
 s32 func_800589B0(s32);
 s32 func_80058A58();
 s32 func_80058C94();
@@ -76,7 +76,7 @@ inline static void *inline_fn_r(s32 off, s32 base)
       {
         func_800EBABC();
         *((s16 *) (((s8 *) playerHud) + 0x1E)) = (s16) (func_800589B0(0) & 0xFF);
-        *((s32 *) (((s8 *) playerHud) + 0x48)) = func_800588E4(0);
+        *((s32 *) (((s8 *) playerHud) + 0x48)) = getRacerName(0);
         if ((*((u8 *) (((s8 *) gameState) + 0x296D))) != 0)
         {
           *((s8 *) (((s8 *) playerHud) + 0x1C)) = 3;
@@ -91,7 +91,7 @@ inline static void *inline_fn_r(s32 off, s32 base)
       else
       {
         *((s32 *) (((s8 *) playerHud) + 0x20)) = 0x400;
-        *((s32 *) (((s8 *) playerHud) + 0x48)) = func_800588E4(playerIndex);
+        *((s32 *) (((s8 *) playerHud) + 0x48)) = getRacerName(playerIndex);
         *((s8 *) (((s8 *) playerHud) + 0x1C)) = 0;
         if ((*((u8 *) (((s8 *) gameState) + 0x71))) == 2)
         {

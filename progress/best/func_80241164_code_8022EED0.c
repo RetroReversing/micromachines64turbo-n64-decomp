@@ -1,9 +1,9 @@
 s32 func_800366F0();
-s32 func_80057108();
+s32 getHudSlotValue();
 s32 func_800577C0();
-s32 func_800578C4();
-s32 func_80057B60();
-s32 *func_800EA908();
+s32 setHudElementPos();
+s32 drawHudText();
+s32 *getHudString();
 s32 drawFillRect();
 s32 func_802247E0();
 s32 func_8022489C_code_80222D60(void *, s16, s32);
@@ -90,7 +90,7 @@ void func_80241164_code_8022EED0(unsigned int arg0)
     u16 count = *menu;
     s32 *fmt;
     D_80247E18 = (D_80247E18 + 1) % 30;
-    fmt = func_800EA908(0xA5);
+    fmt = getHudString(0xA5);
     sprintf(menu + 0xE, fmt, count + 1);
   }
   if (D_80107EA8 == 1)
@@ -101,19 +101,19 @@ void func_80241164_code_8022EED0(unsigned int arg0)
   {
     var_a1 = arg0_s3 << 0x10;
   }
-  func_800578C4(&D_800BBE50, var_a1 >> 0x10, 0);
+  setHudElementPos(&D_800BBE50, var_a1 >> 0x10, 0);
   temp_a0 = ((char *) (&D_800BCFB4)) + 3;
-  func_80057B60(((char *) (&D_800BCFB4)) + 3, (((char *) (&D_800BCFB4)) + 3) - 0x1167, 0);
+  drawHudText(((char *) (&D_800BCFB4)) + 3, (((char *) (&D_800BCFB4)) + 3) - 0x1167, 0);
   if ((*((u8 *) (((s8 *) (&D_800BD09E)) + 0))) == 0x16)
   {
     func_800577C0((&D_800BD09E) - 0x126E, 0x80, 0x80, 0x80, 0, 0x1000);
-    func_80057B60(func_800EA908(0x9F), (&D_800BD09E) - 0x126E, 0);
+    drawHudText(getHudString(0x9F), (&D_800BD09E) - 0x126E, 0);
     return;
   }
   if ((*((u8 *) (&D_800BD09E))) == 0x17)
   {
     func_800577C0((&D_800BD09E) - 0x126E, 0x80, 0x80, 0x80, 0, 0x1000);
-    func_80057B60(func_800EA908(0x53), (&D_800BD09E) - 0x126E, 0);
+    drawHudText(getHudString(0x53), (&D_800BD09E) - 0x126E, 0);
     return;
   }
   {
@@ -121,11 +121,11 @@ void func_80241164_code_8022EED0(unsigned int arg0)
     if (((*((&D_800BC807) + temp_v1)) == 4) || ((*((&D_800BC806) + temp_v1)) == 4))
     {
       func_800577C0(&D_800BBE30, 0x80, 0x80, 0x80, 0, 0x1000);
-      func_800578C4(&D_800BBE30, (s16) arg0, 0);
-      func_80057B60(func_800EA908(0x9C), &D_800BBE30, 0xFFFF);
+      setHudElementPos(&D_800BBE30, (s16) arg0, 0);
+      drawHudText(getHudString(0x9C), &D_800BBE30, 0xFFFF);
       func_80225034_code_80222D60((&D_800BD09E) - 0xC3E, (*((u8 *) (((s8 *) (&D_800BD09E)) + 0))) == 0xE, 0x1000);
       func_8022489C_code_80222D60((&D_800BD09E) - 0xC3E, arg0, 0);
-      func_80224D84_code_80222D60(func_800EA908(0x9D), (&D_800BD09E) - 0xC3E, 0xFFFF);
+      func_80224D84_code_80222D60(getHudString(0x9D), (&D_800BD09E) - 0xC3E, 0xFFFF);
       func_80225034_code_80222D60((&D_800BD09E) - 0xC06, (*((u8 *) (((s8 *) (&D_800BD09E)) + 0))) == 0xB, 0x1000);
       func_8022489C_code_80222D60((&D_800BD09E) - 0xC06, arg0, 0);
       func_80224D84_code_80222D60(&D_8022EA14, (&D_800BD09E) - 0xC06, 0xFFFF);
@@ -191,7 +191,7 @@ void func_80241164_code_8022EED0(unsigned int arg0)
             {
               do
               {
-                var_s2 = func_80057108(((u8 *) (&D_800BD09E))[-0xF0]);
+                var_s2 = getHudSlotValue(((u8 *) (&D_800BD09E))[-0xF0]);
               }
               while (0);
             }
@@ -230,7 +230,7 @@ void func_80241164_code_8022EED0(unsigned int arg0)
           func_80225034_code_80222D60(temp_s0_6, var_a1_5, 0x1000);
           var_s0_2 = (var_s3 * 0x38) + (&D_800BBE70);
           func_8022489C_code_80222D60(var_s0_2, arg0, 0);
-          var_a0_3 = func_800EA908(0x50);
+          var_a0_3 = getHudString(0x50);
           func_80224D84_code_80222D60(var_a0_3, var_s0_2, 0xFFFF);
         }
         while (0);
@@ -251,20 +251,20 @@ void func_80241164_code_8022EED0(unsigned int arg0)
       {
         if (((u32) D_80247E18) < 0xFU)
         {
-          var_a0_4 = func_800EA908(0x51);
+          var_a0_4 = getHudString(0x51);
           {
             func_8023E0A0_code_8022EED0(var_a0_4, 0);
             return;
           }
         }
-        var_a0_5 = func_800EA908(0x51);
+        var_a0_5 = getHudString(0x51);
         {
           func_8023E0A0_code_8022EED0(var_a0_5, 1);
           return;
         }
       }
       func_80225034_code_80222D60((&D_800BD09E) - 0xC3E, (*((u8 *) (((s8 *) (&D_800BD09E)) + 0))) == 0xE, 0x1000);
-      var_a0_2 = func_800EA908(0xA2);
+      var_a0_2 = getHudString(0xA2);
       var_a1_3 = (&D_800BD09E) - 0xC3E;
       func_80224D84_code_80222D60(var_a0_2, var_a1_3, 0xFFFF);
       return;
@@ -281,18 +281,18 @@ void func_80241164_code_8022EED0(unsigned int arg0)
       func_8023E0A0_code_8022EED0(var_a0_4, 0);
       return;
     }
-    sprintf((s32 *) (((s8 *) (&D_800BCFA9)) + 0xE), func_800EA908(0x52), (void *) (*((u8 *) (((u8 *) (&slotCapacity)) + ((*((u8 *) (((s8 *) (&D_800BCFA9)) + 0))) * 0x134)))));
+    sprintf((s32 *) (((s8 *) (&D_800BCFA9)) + 0xE), getHudString(0x52), (void *) (*((u8 *) (((u8 *) (&slotCapacity)) + ((*((u8 *) (((s8 *) (&D_800BCFA9)) + 0))) * 0x134)))));
     var_a0 = (s32 *) (((s8 *) (&D_800BCFA9)) + 0xE);
     var_a1_2 = (&D_800BCFA9) - 0xB35;
     var_a2 = 0xFFFF;
     goto block_58;
   }
   func_800577C0((&D_800BD09E) - 0x126E, 0x80, 0x80, 0x80, 0, 0x1000);
-  var_a0 = func_800EA908(0x53);
+  var_a0 = getHudString(0x53);
   var_a2 = 0;
   var_a1_2 = (&D_800BD09E) - 0x126E;
   block_58:
-  func_80057B60(var_a0, var_a1_2, var_a2);
+  drawHudText(var_a0, var_a1_2, var_a2);
 
 }
 

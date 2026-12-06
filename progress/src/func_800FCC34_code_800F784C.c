@@ -1,7 +1,7 @@
-s32 func_80057B60(void *, void *, s32);
+s32 drawHudText(void *, void *, s32);
 s32 func_800591A0(s32, void *);
-void *func_800EA908(s32);
-s32 func_800F557C_code_800F4F08();
+void *getHudString(s32);
+s32 updateBlinkPhase();
 s32 func_800F5750_code_800F4F08(s32 *, s32 *);
 s32 func_800F5A64_code_800F4F08(s32 *);
 s32 func_800F784C_code_800F784C(s32, s32, s32);
@@ -33,21 +33,21 @@ void func_800FCC34_code_800F784C(s32 arg0, s16 arg1)
   func_800F5750_code_800F4F08(&sp10, &sp14);
   func_800F87FC_code_800F784C(arg0, arg1);
   func_800591A0(sp14, raceHudBase + 6);
-  func_80057B60(func_800EA908(0x41), raceHudBase + 0x30C, 0);
-  func_80057B60(raceHudBase + 6, raceHudBase + 0x40C, 0);
+  drawHudText(getHudString(0x41), raceHudBase + 0x30C, 0);
+  drawHudText(raceHudBase + 6, raceHudBase + 0x40C, 0);
   func_800591A0(sp10, raceHudBase + 6);
-  func_80057B60(func_800EA908(0x42), raceHudBase + 0x32C, 0);
-  if ((sp10 >= sp14) || (func_800F557C_code_800F4F08() != 0))
+  drawHudText(getHudString(0x42), raceHudBase + 0x32C, 0);
+  if ((sp10 >= sp14) || (updateBlinkPhase() != 0))
   {
-    func_80057B60(raceHudBase + 6, raceHudBase + 0x42C, 0);
+    drawHudText(raceHudBase + 6, raceHudBase + 0x42C, 0);
   }
   if (D_8010824C != 0)
   {
     var_a0 = 0x6C;
-    if (func_800F557C_code_800F4F08() != 0)
+    if (updateBlinkPhase() != 0)
     {
       *((s8 *) (((s8 *) raceHudBase) + 0x1AB)) = 0;
-      func_80057B60(func_800EA908(var_a0), raceHudBase + 0x18C, 0);
+      drawHudText(getHudString(var_a0), raceHudBase + 0x18C, 0);
       *((s8 *) (((s8 *) raceHudBase) + 0x1AB)) = 1;
     }
   }
@@ -55,16 +55,16 @@ void func_800FCC34_code_800F784C(s32 arg0, s16 arg1)
     if ((sp10 < sp14) && (sp10 <= 0x7FFFFFFE))
   {
     var_a0 = 6;
-    if (func_800F557C_code_800F4F08() != 0)
+    if (updateBlinkPhase() != 0)
     {
       *((s8 *) (((s8 *) raceHudBase) + 0x1AB)) = 0;
-      func_80057B60(func_800EA908(var_a0), raceHudBase + 0x18C, 0);
+      drawHudText(getHudString(var_a0), raceHudBase + 0x18C, 0);
       *((s8 *) (((s8 *) raceHudBase) + 0x1AB)) = 1;
     }
   }
   else
   {
-    func_80057B60(func_800EA908(7), raceHudBase + 0x18C, 0);
+    drawHudText(getHudString(7), raceHudBase + 0x18C, 0);
   }
   if (func_800F844C_code_800F784C(0) & 0xFF)
   {

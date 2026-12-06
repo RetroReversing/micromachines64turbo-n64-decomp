@@ -8,7 +8,7 @@ static inline int lookup(s32 x,s32 n,int k,char *p) { u8 b=*(volatile u8 *)(p+1)
 static inline int lk2(s32 x,s32 n,int k,s32 b) { return b * (s8)D_80096560[x-(n-k)]; }
 static inline int lk3(s32 x,s32 n,int k,s32 b) { return (s8)D_80096560[x-(n-k)] * b; }
 static inline int ix(s32 x,s32 n,int k) { return x-(n-k); }
-s16 func_80057108(s32 id)
+s16 getHudSlotValue(s32 id)
 {
  u32 val;
  s16 n;

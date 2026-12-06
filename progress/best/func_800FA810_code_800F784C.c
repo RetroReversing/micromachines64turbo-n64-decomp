@@ -17,14 +17,14 @@ s32 func_8004AD28(s32 *, s32 *);
 s32 func_8004B210(s32 *, s32 *);
 s32 buildObjectMatrix(s32 *, s32);
 s32 isMenuAnimRunning();
-s16 func_80057108(u8);
+s16 getHudSlotValue(u8);
 s32 startMenuAnim();
-s32 func_800578C4(void *, s16, s16);
-s32 func_80057B60(s32 *, void *, s32);
-s32 *func_800588E4(u8);
+s32 setHudElementPos(void *, s16, s16);
+s32 drawHudText(s32 *, void *, s32);
+s32 *getRacerName(u8);
 s32 func_80059058();
 s32 func_800E5948(void *, s32);
-s32 func_800EA908();
+s32 getHudString();
 s32 func_800F5A04_code_800F4F08(s32);
 s32 func_800F676C_code_800F4F08();
 s32 func_800F784C_code_800F784C(s32, s32, s32);
@@ -163,8 +163,8 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
   {
     case 0:
       D_80125FEC = 0;
-      temp_s0 = func_800EA908(0x6A);
-      sprintf(&D_80126000, temp_s0, func_800588E4(0U));
+      temp_s0 = getHudString(0x6A);
+      sprintf(&D_80126000, temp_s0, getRacerName(0U));
       if ((!(isMenuAnimRunning(*((u8 *) (((char *) raceHudBase) + 0x5C8))) & 0xFF)) && (!(isMenuAnimRunning(*((u8 *) (((char *) raceHudBase) + 0xFCD))) & 0xFF)))
     {
       *((u8 *) (((char *) raceHudBase) + 0x5D6)) = 1U;
@@ -330,10 +330,10 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
 
   }
 
-  temp_s0_2 = func_800EA908(0x6A);
-  sprintf(raceHudBase + 6, temp_s0_2, func_800588E4(0U));
-  func_800578C4(raceHudBase + 0x1AC, arg2, 0);
-  func_80057B60(&D_80126000, raceHudBase + 0x1AC, 0);
+  temp_s0_2 = getHudString(0x6A);
+  sprintf(raceHudBase + 6, temp_s0_2, getRacerName(0U));
+  setHudElementPos(raceHudBase + 0x1AC, arg2, 0);
+  drawHudText(&D_80126000, raceHudBase + 0x1AC, 0);
   temp_v1_8 = *((u8 *) (((char *) raceHudBase) + 0x5D6));
   if (((s32) temp_v1_8) < 8)
   {
@@ -342,31 +342,31 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
       switch ((s32) temp_v1_8)
       {
         case 2:
-          *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x570)) = func_80057108(*((u8 *) (((char *) raceHudBase) + 0x5CF)));
+          *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x570)) = getHudSlotValue(*((u8 *) (((char *) raceHudBase) + 0x5CF)));
           break;
 
         case 3:
 
         case 4:
-          *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x58E)) = func_80057108(*((u8 *) (((char *) raceHudBase) + 0x5D1)));
-          *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x590)) = func_80057108(*((u8 *) (((char *) raceHudBase) + 0x5D2)));
-          *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x592)) = func_80057108(*((u8 *) (((char *) raceHudBase) + 0x5D3)));
+          *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x58E)) = getHudSlotValue(*((u8 *) (((char *) raceHudBase) + 0x5D1)));
+          *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x590)) = getHudSlotValue(*((u8 *) (((char *) raceHudBase) + 0x5D2)));
+          *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x592)) = getHudSlotValue(*((u8 *) (((char *) raceHudBase) + 0x5D3)));
           var_a0_2 = *((u8 *) (((char *) raceHudBase) + 0x5CE));
           goto read_ce;
 
         case 7:
           var_a0_2 = *((u8 *) (((char *) raceHudBase) + 0x5CE));
           read_ce:
-        *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x56E)) = func_80057108(var_a0_2);
+        *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x56E)) = getHudSlotValue(var_a0_2);
 
-          *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x570)) = func_80057108(*((u8 *) (((char *) raceHudBase) + 0x5CF)));
-          *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x572)) = func_80057108(*((u8 *) (((char *) raceHudBase) + 0x5D0)));
+          *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x570)) = getHudSlotValue(*((u8 *) (((char *) raceHudBase) + 0x5CF)));
+          *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x572)) = getHudSlotValue(*((u8 *) (((char *) raceHudBase) + 0x5D0)));
           break;
 
       }
 
-      func_800578C4(raceHudBase + 0x54C, 0, func_80057108(*((u8 *) (((char *) raceHudBase) + 0x56C))));
-      func_80057B60(func_800588E4(*((u8 *) (((char *) raceHudBase) + 0x5D7))), raceHudBase + 0x54C, 0);
+      setHudElementPos(raceHudBase + 0x54C, 0, getHudSlotValue(*((u8 *) (((char *) raceHudBase) + 0x56C))));
+      drawHudText(getRacerName(*((u8 *) (((char *) raceHudBase) + 0x5D7))), raceHudBase + 0x54C, 0);
       var_fs1 = (f32) (*((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x56E)));
       if (var_fs1 < 0.0f)
       {
@@ -424,19 +424,19 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
   {
     if (((s32) temp_v1_11) >= 5)
     {
-      sp80[0] = func_80057108(*((u8 *) (((char *) raceHudBase) + 0x5CB)));
-      sp80[1] = func_80057108(*((u8 *) (((char *) raceHudBase) + 0x5CC)));
-      sp80[2] = func_80057108(*((u8 *) (((char *) raceHudBase) + 0x5CD)));
+      sp80[0] = getHudSlotValue(*((u8 *) (((char *) raceHudBase) + 0x5CB)));
+      sp80[1] = getHudSlotValue(*((u8 *) (((char *) raceHudBase) + 0x5CC)));
+      sp80[2] = getHudSlotValue(*((u8 *) (((char *) raceHudBase) + 0x5CD)));
       sp5C = 0x1F4;
       if ((*((u8 *) (((char *) raceHudBase) + 0x5D6))) == 7)
       {
-        sp58 = func_80057108(*((u8 *) (((char *) raceHudBase) + 0x5CA)));
+        sp58 = getHudSlotValue(*((u8 *) (((char *) raceHudBase) + 0x5CA)));
         sp5A = 0x3C;
       }
       else
       {
         sp58 = -0x5C;
-        var_v0 = func_80057108(*((u8 *) (((char *) raceHudBase) + 0x5CA)));
+        var_v0 = getHudSlotValue(*((u8 *) (((char *) raceHudBase) + 0x5CA)));
         sp5A = var_v0;
       }
       temp_s3_2 = *((volatile s32 *) (((char *) renderState) + 0x11308));
@@ -516,10 +516,10 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
     {
       goto move_x;
     }
-    sp5A = ((u16) sp5A) + func_80057108(*((u8 *) (((char *) raceHudBase) + 0x5C8)));
+    sp5A = ((u16) sp5A) + getHudSlotValue(*((u8 *) (((char *) raceHudBase) + 0x5C8)));
     goto done_move;
     move_x:
-    sp58 = ((u16) sp58) + func_80057108(*((u8 *) (((char *) raceHudBase) + 0x5C8)));
+    sp58 = ((u16) sp58) + getHudSlotValue(*((u8 *) (((char *) raceHudBase) + 0x5C8)));
 
     done_move:
     ;

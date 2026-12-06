@@ -5,7 +5,7 @@ typedef s32 M2C_UNK;
 
 void initHudPanel(void *, s8, s8, s8, s32, s32, u16, u16);
 void func_800E6A18(s32, s32, s32);
-s32 func_800EA908(s16);
+s32 getHudString(s16);
 void func_802248D4_code_80222D60(void *, s32, s8, s8, u8, u8, s32, s32, s32, s32);
 void func_80230080_code_8022EED0(void);
 M2C_UNK startMenuAnim(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
@@ -127,9 +127,9 @@ void func_802424D8(u8 arg0, s32 arg1) {
     *((u8 *)&D_800BCFA8 + 0xD) = sp2F;
     *((s8 *)&D_800BCFA8 + 0xF6) = 0;
     if (*((u8 *)&D_800BCFA8 + 0xD) != 0) {
-        unset_v0 = func_800EA908(0xA8);
+        unset_v0 = getHudString(0xA8);
     } else {
-        unset_v0 = func_800EA908(0xA9);
+        unset_v0 = getHudString(0xA9);
     }
     func_800E6A18(unset_v0, 0x26, 0);
     if (sp2F == 0) {

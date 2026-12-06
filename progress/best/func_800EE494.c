@@ -1,16 +1,16 @@
 s32 isMenuAnimRunning(u8);
-s16 func_80057108(u8);
-s32 func_800578C4(void *, s16, s16);
-s32 func_80057B60(s32 *, void *, s32);
+s16 getHudSlotValue(u8);
+s32 setHudElementPos(void *, s16, s16);
+s32 drawHudText(s32 *, void *, s32);
 s32 func_80059160(s32, void *);
 s32 func_800591A0(s32, void *);
 s32 func_80059264();
 s32 copyString(s32 *, s32 *);
-s32 func_80059EE0(s16, s16, s32, s32, s32, s32, s32);
+s32 drawHudSprite(s16, s16, s32, s32, s32, s32, s32);
 s32 func_800E6A94();
 s32 func_800E8B6C(u8);
 s32 *func_800E909C(u8);
-s32 *func_800EA908(s32);
+s32 *getHudString(s32);
 s32 func_800EB0A8(s32, s32);
 s32 func_800EC880(void *, s32);
 s32 func_800EC968(void *, s32);
@@ -80,20 +80,20 @@ s32 func_800EE494(void)
   u8 temp_v1_5;
   int temp;
   s16 temp2;
-  temp_v1_3 = func_80057108(*((u8 *) (((char *) raceHudBase) + 0x88C)));
-  temp_v0 = func_80057108(*((u8 *) (((char *) raceHudBase) + 0x88D)));
-  func_800578C4(raceHudBase + 0xA8, temp_v0, 0);
-  func_800578C4(raceHudBase + 0xC8, 0, temp_v0);
-  func_800578C4(raceHudBase + 0xE8, -temp_v0, (s16) ((D_80107ED2 + 0xA0) - D_801080C6));
-  func_800578C4(raceHudBase + 0x108, -temp_v0, (s16) ((D_80107ED2 + 0xA0) - D_801080C8));
-  func_800578C4(raceHudBase + 0x128, temp_v0, (s16) ((D_80107ED2 + 0xA0) - D_801080C6));
-  func_800578C4(raceHudBase + 0x148, temp_v0, (s16) ((D_80107ED2 + 0xA0) - D_801080C8));
+  temp_v1_3 = getHudSlotValue(*((u8 *) (((char *) raceHudBase) + 0x88C)));
+  temp_v0 = getHudSlotValue(*((u8 *) (((char *) raceHudBase) + 0x88D)));
+  setHudElementPos(raceHudBase + 0xA8, temp_v0, 0);
+  setHudElementPos(raceHudBase + 0xC8, 0, temp_v0);
+  setHudElementPos(raceHudBase + 0xE8, -temp_v0, (s16) ((D_80107ED2 + 0xA0) - D_801080C6));
+  setHudElementPos(raceHudBase + 0x108, -temp_v0, (s16) ((D_80107ED2 + 0xA0) - D_801080C8));
+  setHudElementPos(raceHudBase + 0x128, temp_v0, (s16) ((D_80107ED2 + 0xA0) - D_801080C6));
+  setHudElementPos(raceHudBase + 0x148, temp_v0, (s16) ((D_80107ED2 + 0xA0) - D_801080C8));
   temp2 = 0x3C - temp_v1_3;
   func_800EDE28(D_80107ED0, temp2, (s16) (0x28 - (temp_v1_3 / 2)));
   if (inline_fn(*((u8 *) (((char *) raceHudBase) + 0x893))))
   {
-    temp_s0 = func_80057108(*((u8 *) (((char *) raceHudBase) + 0x890)));
-    temp_t0 = func_80057108(*((u8 *) (((char *) raceHudBase) + 0x88F)));
+    temp_s0 = getHudSlotValue(*((u8 *) (((char *) raceHudBase) + 0x890)));
+    temp_t0 = getHudSlotValue(*((u8 *) (((char *) raceHudBase) + 0x88F)));
     temp_v1 = *((u16 *) (((char *) raceHudBase) + 0x898));
     if (temp_v1 < 0x16U)
     {
@@ -222,12 +222,12 @@ s32 func_800EE494(void)
       {
         do
         {
-          func_80059EE0((s16) (var_a3 + 0xA0), (s16) (var_a2 + 0x78), 0x40, 0x30, ((s32 *) (&D_80107FCC))[D_80107ED0], ((s32 *) (&D_80108048))[D_80107ED0], 0xFF);
+          drawHudSprite((s16) (var_a3 + 0xA0), (s16) (var_a2 + 0x78), 0x40, 0x30, ((s32 *) (&D_80107FCC))[D_80107ED0], ((s32 *) (&D_80108048))[D_80107ED0], 0xFF);
         }
         while (0);
         var_a0 = var_s1 + 0xA0;
       }
-      func_80059EE0(var_a0, (s16) (var_s0 + 0x78), 0x40, 0x30, ((s32 *) (&D_80107ED4))[D_80107ED0], ((s32 *) (&D_80107F50))[D_80107ED0], 0xFF);
+      drawHudSprite(var_a0, (s16) (var_s0 + 0x78), 0x40, 0x30, ((s32 *) (&D_80107ED4))[D_80107ED0], ((s32 *) (&D_80107F50))[D_80107ED0], 0xFF);
       goto block_9;
     }
   }
@@ -244,7 +244,7 @@ s32 func_800EE494(void)
         offset = offset * 5; offset <<= 2;
         func_80059160(*((s32 *) (((u8 *) (&D_801083DC)) + offset)), raceHudBase + 6);
       }
-      func_80057B60(raceHudBase + 6, raceHudBase + 0xC8, 1);
+      drawHudText(raceHudBase + 6, raceHudBase + 0xC8, 1);
       *((s8 *) (((char *) raceHudBase) + 0xD0)) = 1;
       if (func_800ECE78() & 0xFF)
       {
@@ -281,29 +281,29 @@ s32 func_800EE494(void)
 
         }
 
-        func_80057B60(sp20, raceHudBase + 0xC8, 1);
+        drawHudText(sp20, raceHudBase + 0xC8, 1);
         *((s8 *) (((char *) raceHudBase) + 0xE7)) = 1;
       }
       else
       {
-        func_80057B60(func_800EA908(var_a0_2), raceHudBase + 0xC8, 1);
+        drawHudText(getHudString(var_a0_2), raceHudBase + 0xC8, 1);
       }
       if (inline_fn(D_8009328D))
       {
-        func_80057B60(func_800EA908(0x22), raceHudBase + 0xA8, 1);
+        drawHudText(getHudString(0x22), raceHudBase + 0xA8, 1);
       }
       else
       {
         if ((*((u8 *) (((char *) gameState) + 0x70))) != 8)
         {
           func_800EC880(raceHudBase + 6, 0);
-          func_80057B60(raceHudBase + 6, raceHudBase + 0xE8, 1);
+          drawHudText(raceHudBase + 6, raceHudBase + 0xE8, 1);
           func_800EC968(raceHudBase + 6, 0);
-          func_80057B60(raceHudBase + 6, raceHudBase + 0x108, 1);
+          drawHudText(raceHudBase + 6, raceHudBase + 0x108, 1);
           func_800EC880(raceHudBase + 6, 1);
-          func_80057B60(raceHudBase + 6, raceHudBase + 0x128, 1);
+          drawHudText(raceHudBase + 6, raceHudBase + 0x128, 1);
           func_800EC968(raceHudBase + 6, 1);
-          func_80057B60(raceHudBase + 6, raceHudBase + 0x148, 1);
+          drawHudText(raceHudBase + 6, raceHudBase + 0x148, 1);
         }
         temp_v1_4 = *((u8 *) (((char *) gameState) + 0x70));
         switch (temp_v1_4)
@@ -312,14 +312,14 @@ s32 func_800EE494(void)
             switch_1_29:
           var_a0_4 = 0x2E;
 
-            sprintf(raceHudBase + 6, func_800EA908(var_a0_4), (s32 *) (*((u8 *) (((char *) gameState) + 0x6E))));
+            sprintf(raceHudBase + 6, getHudString(var_a0_4), (s32 *) (*((u8 *) (((char *) gameState) + 0x6E))));
             break;
 
           case 1:
             switch_1_23:
           var_a0_5 = 0x23;
 
-            temp_s0_2 = func_800EA908(var_a0_5);
+            temp_s0_2 = getHudString(var_a0_5);
             sprintf(raceHudBase + 6, &D_800CE044, temp_s0_2, func_800E8B6C(*((u8 *) (((char *) gameState) + 0x2950))));
             break;
 
@@ -327,7 +327,7 @@ s32 func_800EE494(void)
             switch_1_22:
           var_a0_5 = 0x24;
 
-            temp_s0_2 = func_800EA908(var_a0_5);
+            temp_s0_2 = getHudString(var_a0_5);
             sprintf(raceHudBase + 6, &D_800CE044, temp_s0_2, func_800E8B6C(*((u8 *) (((char *) gameState) + 0x2950))));
             break;
 
@@ -352,11 +352,11 @@ s32 func_800EE494(void)
             switch (temp_v1_5)
           {
             case 3:
-              sprintf(raceHudBase + 6, func_800EA908(0x26), (s32 *) (*((u8 *) (((char *) gameState) + 0x6E))), *((u8 *) (((char *) gameState) + 0x6F)), raceHudBase + 0x6A);
+              sprintf(raceHudBase + 6, getHudString(0x26), (s32 *) (*((u8 *) (((char *) gameState) + 0x6E))), *((u8 *) (((char *) gameState) + 0x6F)), raceHudBase + 0x6A);
               break;
 
             case 4:
-              temp_s0_3 = func_800EA908(0x27);
+              temp_s0_3 = getHudString(0x27);
               sprintf(raceHudBase + 6, temp_s0_3, (s32 *) (*((u8 *) (((char *) gameState) + 0x6E))), func_800E8B6C(*((u8 *) (((char *) gameState) + 0x2950))), (void *) (*((u8 *) (((char *) gameState) + 0x6F))), raceHudBase + 0x6A);
               break;
 
@@ -368,7 +368,7 @@ s32 func_800EE494(void)
             switch_1_24:
           func_800591A0(func_80059264(), raceHudBase + 0x6A);
 
-            temp_s0_4 = func_800EA908(0x6D);
+            temp_s0_4 = getHudString(0x6D);
             sprintf(raceHudBase + 6, temp_s0_4, func_800E8B6C(*((u8 *) (((char *) gameState) + 0x2950))), *((u8 *) (((char *) gameState) + 0x6F)), raceHudBase + 0x6A);
             break;
 
@@ -383,7 +383,7 @@ s32 func_800EE494(void)
             func_800591A0(*((s32 *) (((char *) (gameState + ((*((u8 *) (((char *) gameState) + 0x72))) << 6))) + 0x2A30)), raceHudBase + 0x6A);
           }
 
-            sprintf(raceHudBase + 6, func_800EA908(0x29), (s32 *) (*((u8 *) (((char *) gameState) + 0x6F))), raceHudBase + 0x6A);
+            sprintf(raceHudBase + 6, getHudString(0x29), (s32 *) (*((u8 *) (((char *) gameState) + 0x6F))), raceHudBase + 0x6A);
             break;
 
           case 5:
@@ -394,7 +394,7 @@ s32 func_800EE494(void)
           {
             var_a0_4 = 0x2A;
           }
-            sprintf(raceHudBase + 6, func_800EA908(var_a0_4), (s32 *) (*((u8 *) (((char *) gameState) + 0x6E))));
+            sprintf(raceHudBase + 6, getHudString(var_a0_4), (s32 *) (*((u8 *) (((char *) gameState) + 0x6E))));
             break;
 
           case 6:
@@ -405,8 +405,8 @@ s32 func_800EE494(void)
           {
             var_a0_8 = 0x2C;
           }
-            sprintf(sp40, func_800EA908(var_a0_8), (s32 *) (*((u8 *) (((char *) gameState) + 0x6E))));
-            temp_s0_5 = func_800EA908(0x71);
+            sprintf(sp40, getHudString(var_a0_8), (s32 *) (*((u8 *) (((char *) gameState) + 0x6E))));
+            temp_s0_5 = getHudString(0x71);
             sprintf(spA8, temp_s0_5, func_800E909C(*((u8 *) (((char *) gameState) + 0x2950))));
             sprintf(raceHudBase + 6, &D_800CE04C, sp40, spA8, func_800E8B6C(*((u8 *) (((char *) gameState) + 0x2950))));
             break;
@@ -415,7 +415,7 @@ s32 func_800EE494(void)
             switch_1_31:
           var_a0_4 = 0x2F;
 
-            sprintf(raceHudBase + 6, func_800EA908(var_a0_4), (s32 *) (*((u8 *) (((char *) gameState) + 0x6E))));
+            sprintf(raceHudBase + 6, getHudString(var_a0_4), (s32 *) (*((u8 *) (((char *) gameState) + 0x6E))));
             break;
 
           default:
@@ -428,7 +428,7 @@ s32 func_800EE494(void)
 
         }
 
-        func_80057B60(raceHudBase + 6, raceHudBase + 0xA8, 1);
+        drawHudText(raceHudBase + 6, raceHudBase + 0xA8, 1);
       }
     }
   }

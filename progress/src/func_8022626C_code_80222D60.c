@@ -44,5 +44,5 @@ void func_8022626C_code_80222D60(void) {
     p = &D_800BBE00;
     *p = 0;
     func_800685E4(p - 3, var_a1);
-    func_800E6A18(func_800EA908(0x76), -1, 0);
+    func_800E6A18(getHudString(0x76), -1, 0);
 }

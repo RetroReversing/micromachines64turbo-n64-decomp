@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_80057108();
-s32 func_800578C4();
-s32 func_80057B60();
+s16 getHudSlotValue();
+s32 setHudElementPos();
+s32 drawHudText();
 s32 func_800E6A94();
 s32 func_800E9750();
 s32 func_800E9840();
-s32 *func_800EA908();
+s32 *getHudString();
 s32 func_8022489C_code_80222D60();
 s32 func_80224D84_code_80222D60();
 s32 func_80225034_code_80222D60();
@@ -68,20 +68,20 @@ extern u8 D_80125591;
 
     widgetBase = &D_800BBF6A;
     slotIndex = 0;
-    animOffset = func_80057108(*widgetBase);
+    animOffset = getHudSlotValue(*widgetBase);
     func_8022489C_code_80222D60(widgetBase - 0x23A, 0, animOffset);
     func_8022489C_code_80222D60(widgetBase - 0x202, 0, animOffset);
     func_8022489C_code_80222D60(widgetBase - 0x1CA, 0, animOffset);
     yOffset = animOffset - 8;
-    func_800578C4(widgetBase - 0x41A, yOffset, 4);
-    func_800578C4(widgetBase - 0x3FA, yOffset, 4);
-    func_800578C4(widgetBase - 0x3DA, animOffset, 0);
+    setHudElementPos(widgetBase - 0x41A, yOffset, 4);
+    setHudElementPos(widgetBase - 0x3FA, yOffset, 4);
+    setHudElementPos(widgetBase - 0x3DA, animOffset, 0);
     do {
-        slotAnimOffset = func_80057108(*(D_800BBF6B + slotIndex));
+        slotAnimOffset = getHudSlotValue(*(D_800BBF6B + slotIndex));
         slotOffset = slotIndex * 0x60;
-        func_800578C4(slotOffset + D_800BBBB0, slotAnimOffset, 0xA);
-        func_800578C4(slotOffset + D_800BBBD0, (s16) (slotAnimOffset - 3), 4);
-        func_800578C4(slotOffset + D_800BBBF0, (s16) (slotAnimOffset - 8), 4);
+        setHudElementPos(slotOffset + D_800BBBB0, slotAnimOffset, 0xA);
+        setHudElementPos(slotOffset + D_800BBBD0, (s16) (slotAnimOffset - 3), 4);
+        setHudElementPos(slotOffset + D_800BBBF0, (s16) (slotAnimOffset - 8), 4);
         slotIndex += 1;
     } while (slotIndex < 4);
     menuStatePtr = &menuState;
@@ -89,17 +89,17 @@ extern u8 D_80125591;
     func_80225034_code_80222D60(&menuState - 0x200, *menuStatePtr == 3, 0x1800);
     func_80225034_code_80222D60(&menuState - 0x1C8, *menuStatePtr == 4, 0x1800);
     func_80224D84_code_80222D60(D_800CDEB8, menuStatePtr - 0x238, 1);
-    func_80224D84_code_80222D60(func_800EA908(0), menuStatePtr - 0x200, 1);
+    func_80224D84_code_80222D60(getHudString(0), menuStatePtr - 0x200, 1);
     func_80224D84_code_80222D60(D_800CDEBC, menuStatePtr - 0x1C8, 1);
     entryIndex = 0;
     menuResult = func_800E6A94();
-    func_80057B60(func_800EA908(0xC7), menuStatePtr - 0x418, 1);
-    func_80057B60(func_800EA908(0xC8), menuStatePtr - 0x3F8, 1);
+    drawHudText(getHudString(0xC7), menuStatePtr - 0x418, 1);
+    drawHudText(getHudString(0xC8), menuStatePtr - 0x3F8, 1);
     entryBase = D_800BBBB0;
     do {
         entryId = D_800BBF69 + entryIndex;
         if (entryId < 0x2B) {
-            func_80057B60(D_801083DC[entryId].text, entryIndex * 0x60 + (s32)entryBase, 1);
+            drawHudText(D_801083DC[entryId].text, entryIndex * 0x60 + (s32)entryBase, 1);
             switch (D_80125591) {
             case 0:
                 bannerOffsetA = (entryId << 6) + 0x2A00;
@@ -113,7 +113,7 @@ extern u8 D_80125591;
                 break;
             case 2:
                 gameStateCopy = gameState;
-                func_80057B60(RECORD_INDEX(gameStateCopy)*0x510 + gameStateCopy + 0xA9, &D_800BBB90, 1);
+                drawHudText(RECORD_INDEX(gameStateCopy)*0x510 + gameStateCopy + 0xA9, &D_800BBB90, 1);
                 recordAddr = gameState;
                 recordAddr += RECORD_INDEX(recordAddr)*0x510;
                 fieldOffset3 = entryId * 4;
@@ -127,7 +127,7 @@ extern u8 D_80125591;
                 break;
             case 3:
                 gameStateCopy = gameState;
-                func_80057B60(RECORD_INDEX(gameStateCopy)*0x510 + gameStateCopy + 0xA9, &D_800BBB90, 1);
+                drawHudText(RECORD_INDEX(gameStateCopy)*0x510 + gameStateCopy + 0xA9, &D_800BBB90, 1);
                 recordAddr = gameState;
                 recordAddr += RECORD_INDEX(recordAddr)*0x510;
                 fieldOffset2 = entryId * 4;
@@ -145,8 +145,8 @@ extern u8 D_80125591;
             }
             rowStep = entryIndex * 2;
             rowOffset = (rowStep + entryIndex) << 5;
-            func_80057B60(D_800BBBD0 + 0x208, rowOffset + D_800BBBD0, 1);
-            func_80057B60(D_800BBBD0 + 0x2D0, rowOffset + (D_800BBBD0 + 0x20), 1);
+            drawHudText(D_800BBBD0 + 0x208, rowOffset + D_800BBBD0, 1);
+            drawHudText(D_800BBBD0 + 0x2D0, rowOffset + (D_800BBBD0 + 0x20), 1);
         }
         entryIndex += 1;
     } while (entryIndex < 4);

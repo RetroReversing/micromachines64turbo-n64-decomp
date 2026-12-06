@@ -7,7 +7,7 @@ s32 func_80066838(s32, s16);
 void func_80066E04(void);
 s32 func_80068454(void);
 s32 func_800684A0(void);
-void *func_800EA908(s16);
+void *getHudString(s16);
 
 extern s32 D_80025D8C;
 extern s32 D_80025D9C;
@@ -85,32 +85,32 @@ void func_8002EAB0(void) {
         if (D_8009328B != 0) {
             func_80066838(&D_80025D8C, (s16)(D_800AD18A[0] + 0x10));
         } else {
-            func_80066838(func_800EA908(0x5E), (s16)(D_800AD18A[0] + 4));
+            func_80066838(getHudString(0x5E), (s16)(D_800AD18A[0] + 4));
             switch (D_80107EA8) {
             case 0:
-                var_a0 = func_800EA908(0x5F);
+                var_a0 = getHudString(0x5F);
                 var_a1 = 0x58;
                 addFormattedTextEntry(var_a0, var_a1, (s16)(D_800AD18A[0] + 0x1D), 0, 0, 0, 0, 0, 0, 0);
                 break;
             case 2:
-                var_a0 = func_800EA908(0x5F);
+                var_a0 = getHudString(0x5F);
                 var_a1 = 0x40;
                 addFormattedTextEntry(var_a0, var_a1, (s16)(D_800AD18A[0] + 0x1D), 0, 0, 0, 0, 0, 0, 0);
                 break;
             case 1:
-                var_a0 = func_800EA908(0x5F);
+                var_a0 = getHudString(0x5F);
                 var_a1 = 0x50;
                 addFormattedTextEntry(var_a0, var_a1, (s16)(D_800AD18A[0] + 0x1D), 0, 0, 0, 0, 0, 0, 0);
                 break;
             case 3:
             case 4:
-                var_a0 = func_800EA908(0x5F);
+                var_a0 = getHudString(0x5F);
                 var_a1 = 0x28;
                 addFormattedTextEntry(var_a0, var_a1, (s16)(D_800AD18A[0] + 0x1D), 0, 0, 0, 0, 0, 0, 0);
                 break;
             }
-            addFormattedTextEntry(func_800EA908(2), 0xB4, (s16)(D_800AD18A[0] + 0x1D), 0, 0, 0, 0, 0, 0, 0);
-            addFormattedTextEntry(func_800EA908(3), 0xB4, (s16)(D_800AD18A[0] + 0x31), 0, 0, 0, 0, 0, 0, 0);
+            addFormattedTextEntry(getHudString(2), 0xB4, (s16)(D_800AD18A[0] + 0x1D), 0, 0, 0, 0, 0, 0, 0);
+            addFormattedTextEntry(getHudString(3), 0xB4, (s16)(D_800AD18A[0] + 0x31), 0, 0, 0, 0, 0, 0, 0);
             temp_s0 = ((u8 *)gameState)[0x70];
             if (temp_s0 == 3) {
                 addFormattedTextEntry(&D_80025D9C, 0xB4, (s16)(D_800AD18A[0] + 0x45), 0, 0, 0, 0, 0, 0, 0);

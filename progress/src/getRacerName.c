@@ -16,7 +16,7 @@ void *func_80057DF0();
 extern void *gameState;
 extern char D_80096A14[];
 
-void *func_800588E4(s32 arg0) {
+void *getRacerName(s32 arg0) {
 void * __repair_operand;
 
     void *temp_a0;

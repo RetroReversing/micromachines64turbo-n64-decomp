@@ -1,4 +1,4 @@
-void *func_800588E4(s32);
+void *getRacerName(s32);
 void func_80059094(void);
 void copyString(u8 *, u8 *);
 s32 func_800F55B8_code_800F4F08(void);
@@ -18,14 +18,14 @@ extern u8 D_8010824C;
       u8 *slot = p + q[0x298A] * 0x510; (slot + p[0x72])[tag] = recordResult; } \
     { u8 *p = GAME_STATE; u8 *q = p + playerIndex * 16; recordDst = p + p[0x72] * 64; \
     lapTime = RACE_WORD(q,t); } if (lapTime >= RACE_WORD(recordDst,rec)) goto next; \
-    RACE_WORD(recordDst,rec) = lapTime; recordName = func_800588E4(playerIndex); \
+    RACE_WORD(recordDst,rec) = lapTime; recordName = getRacerName(playerIndex); \
     { u8 *p = GAME_STATE; {u32 off=p[0x72]*64U; recordDst=(u8 *)(({u32 r=off+(u32)p; r;}) + (rec+4));} }
 #define RECORD_SOLO(t,wr,tag,rec) \
     playerBase=GAME_STATE; {u32 off=(u32)playerBase[0x298A]*0x510U; u32 addr=({u32 v=(u32)playerBase+off;v;}); recordDst=(u8 *)(playerBase[0x72]*4U+addr);} \
     lapTime = RACE_WORD(playerBase,t); if (lapTime >= RACE_WORD(recordDst,wr)) goto done; \
     RACE_WORD(recordDst,wr) = lapTime; recordResult = func_800F55B8_code_800F4F08(); \
     { u8 *p = GAME_STATE; u8 *slot = p + p[0x298A] * 0x510; (slot + p[0x72])[tag] = recordResult; } \
-    {u8 *p=GAME_STATE; u8 *record=p+p[0x72]*64; s32 incoming=RACE_WORD(p,t); if(incoming>=RACE_WORD(record,rec)) goto done; RACE_WORD(record,rec)=incoming;} recordName=func_800588E4(0); \
+    {u8 *p=GAME_STATE; u8 *record=p+p[0x72]*64; s32 incoming=RACE_WORD(p,t); if(incoming>=RACE_WORD(record,rec)) goto done; RACE_WORD(record,rec)=incoming;} recordName=getRacerName(0); \
     { u8 *p = GAME_STATE; {u32 off=p[0x72]*64U; recordDst=(u8 *)(({u32 r=off+(u32)p; r;}) + (rec+4));} }
 
 void updateRaceRecords(void) {

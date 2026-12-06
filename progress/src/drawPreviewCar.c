@@ -28,7 +28,7 @@ extern f32 D_800CE114;
 extern f32 D_800CE118;
 extern u8 D_80107EC0[];
 
-void func_800EFF40(s32 arg0, s32 arg1, f32 arg2, s32 arg3, u8 arg4) {
+void drawPreviewCar(s32 arg0, s32 arg1, f32 arg2, s32 arg3, u8 arg4) {
     s16 __repair_narrow_0;
     s16 __repair_narrow_1;
     s16 __repair_narrow_2;

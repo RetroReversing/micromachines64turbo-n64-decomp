@@ -1,7 +1,7 @@
 s32 buildTransformMatrix(s32 *, s16 *, s16 *, s32);
-s16 func_80057108(u8);
-s32 func_800578C4(s32 *, s16, s32);
-s32 func_80057B60(s32 *, s32 *, s32);
+s16 getHudSlotValue(u8);
+s32 setHudElementPos(s32 *, s16, s32);
+s32 drawHudText(s32 *, s32 *, s32);
 s32 func_800E6A94();
 s32 func_800EA940(s32);
 s32 func_800EFB58(void *, s32, s32);
@@ -45,20 +45,20 @@ s32 func_80237CB0_code_8022EED0(void) {
     void *temp_s1_2;
     void *temp_v1_2;
 
-    temp_s1 = func_80057108((*(u8 *)((s8 *)&D_800BBC4D + 0)));
+    temp_s1 = getHudSlotValue((*(u8 *)((s8 *)&D_800BBC4D + 0)));
     func_800EA940(1);
     if ((*(u8 *)((s8 *)&D_800BBC4D + (-1))) == 2)
     {
-        D_80247A28 = -func_80057108((*(u8 *)((s8 *)&D_800BBC4D + 1)));
-        var_fp = func_80057108((*(u8 *)((s8 *)&D_800BBC4D + 2)));
+        D_80247A28 = -getHudSlotValue((*(u8 *)((s8 *)&D_800BBC4D + 1)));
+        var_fp = getHudSlotValue((*(u8 *)((s8 *)&D_800BBC4D + 2)));
     }
     else
     {
       var_fp = 0;
     }
-    { func_800578C4(&slotTable, temp_s1, 0);
+    { setHudElementPos(&slotTable, temp_s1, 0);
     sprintf(sp30, &D_8022E530, &D_8022E538, (*(s16 *)((s8 *)gameState + 0x34C0)) + 1);
-    func_80057B60(sp30, &slotTable, 1); }
+    drawHudText(sp30, &slotTable, 1); }
     var_s4 = 0;
     do
     {

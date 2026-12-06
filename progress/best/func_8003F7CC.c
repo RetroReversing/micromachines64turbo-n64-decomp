@@ -45,7 +45,7 @@ extern s32 D_800B2864;
 extern f32 D_800B28A8;
 extern s16 D_80100670;
 extern u16 D_80100672;
-extern s32 D_80125000;
+extern s32 viewportSize;
 extern s32 raceObjects;
 
 int abs(int);
@@ -249,7 +249,7 @@ loop_16:
 block_53:
         if (sp9C >= 8) {
 block_54:
-            func_8004BBC8((s16)((u16 *)&D_80125000)[0] / 2, (s16)((u16 *)&D_80125000)[1] / 2);
+            func_8004BBC8((s16)((u16 *)&viewportSize)[0] / 2, (s16)((u16 *)&viewportSize)[1] / 2);
             func_8004BBE0(0x100);
             if (sp9C < 8) {
                 D_80094028 = 0;

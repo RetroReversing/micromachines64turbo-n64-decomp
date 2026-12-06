@@ -5,11 +5,11 @@ typedef s32 M2C_UNK;
 #endif
 
 s32 isMenuAnimRunning(u8);
-s16 func_80057108(u8);
+s16 getHudSlotValue(u8);
 M2C_UNK startMenuAnim();
-M2C_UNK func_800578C4(void *, s16, s16);
-M2C_UNK func_80057B60(void *, void *, M2C_UNK);
-void *func_800EA908(M2C_UNK);
+M2C_UNK setHudElementPos(void *, s16, s16);
+M2C_UNK drawHudText(void *, void *, M2C_UNK);
+void *getHudString(M2C_UNK);
 M2C_UNK func_800F54FC_code_800F4F08(M2C_UNK, s16, M2C_UNK);
 M2C_UNK func_800F5A64_code_800F4F08(M2C_UNK *);
 M2C_UNK func_800F784C_code_800F784C(M2C_UNK, M2C_UNK, M2C_UNK);
@@ -35,7 +35,7 @@ void func_800FC784_code_800F784C(s32 arg0, s32 arg1, s16 arg2) {
     temp_s2 = -(M2C_FIELD(raceHudBase, u8 *, 0xFF5) != 8) & arg1;
     do
     {
-      temp_s0 = func_80057108(M2C_FIELD(raceHudBase, u8 *, 0x54C));
+      temp_s0 = getHudSlotValue(M2C_FIELD(raceHudBase, u8 *, 0x54C));
     }
     while (0);
     func_800F5A64_code_800F4F08(&sp20);
@@ -58,35 +58,35 @@ void func_800FC784_code_800F784C(s32 arg0, s32 arg1, s16 arg2) {
         var_a0 = raceHudBase + 0x16C;
         var_a1_2 = arg2;
         var_a2 = 0;
-        func_800578C4(var_a0, var_a1_2, var_a2);
+        setHudElementPos(var_a0, var_a1_2, var_a2);
     } else {
         var_a0 = raceHudBase + 0x16C;
         var_a1_2 = 0;
         var_a2 = temp_s0;
-        func_800578C4(var_a0, var_a1_2, var_a2);
+        setHudElementPos(var_a0, var_a1_2, var_a2);
     }
     if ((u32) (M2C_FIELD(raceHudBase, u16 *, 0xFF0) - 0x1E) < 0x10U) {
         var_a0_2 = raceHudBase + 0x14C;
         if (M2C_FIELD(gameState, u8 *, 0x2952) == 1) {
             var_a1_3 = 0;
-            func_800578C4(var_a0_2, var_a1_3, temp_s0);
+            setHudElementPos(var_a0_2, var_a1_3, temp_s0);
         } else {
             var_a1_3 = arg2;
-            func_800578C4(var_a0_2, var_a1_3, 0);
+            setHudElementPos(var_a0_2, var_a1_3, 0);
         }
     } else {
         var_a0_2 = raceHudBase + 0x14C;
         var_a1_3 = arg2;
-        func_800578C4(var_a0_2, var_a1_3, 0);
+        setHudElementPos(var_a0_2, var_a1_3, 0);
     }
     if ((((u16) M2C_FIELD(raceHudBase, u16 *, 0xFF0) >= 0x2DU) && (var_a1_4 = temp_s0 + 0x88, (M2C_FIELD(gameState, u8 *, 0x2952) == 0))) || (((u16) M2C_FIELD(raceHudBase, u16 *, 0xFF0) >= 0x3CU) && (var_a1_4 = arg2 + 0xA0, (M2C_FIELD(gameState, u8 *, 0x2952) == 0)))) {
         func_800F54FC_code_800F4F08(0x10, var_a1_4, 0x78);
     } else {
         sprintf(raceHudBase + 6, &D_800CE548, M2C_FIELD(gameState, u8 *, 0x2952));
-        func_80057B60(func_800EA908(0x3A), raceHudBase + 0x14C, 0);
-        func_80057B60(raceHudBase + 6, raceHudBase + 0x16C, 0);
+        drawHudText(getHudString(0x3A), raceHudBase + 0x14C, 0);
+        drawHudText(raceHudBase + 6, raceHudBase + 0x16C, 0);
     }
-    func_80057B60(func_800EA908(0x3B), raceHudBase + 0x1AC, 0);
+    drawHudText(getHudString(0x3B), raceHudBase + 0x1AC, 0);
     if (func_800F844C_code_800F784C(0) & 0xFF) {
         var_a0_3 = 0xC;
         if (M2C_FIELD(gameState, u8 *, 0x2952) == 0) {

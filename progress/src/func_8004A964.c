@@ -19,7 +19,7 @@ s32 setTransformOrigin(s32 *);                   /* extern */
 s32 transformPointByMatrix(u16 *, s32);                  /* extern */
 s32 func_8004B0A0(s32 *, void *, s32);      /* extern */
 extern s32 viewCamera;
-extern s32 D_800B37D8;
+extern s32 viewportOffset;
 
 void func_8004A964(void *arg0, s32 arg1, void *arg2) {
     s16 sp10[3];
@@ -29,9 +29,9 @@ void func_8004A964(void *arg0, s32 arg1, void *arg2) {
     s32 half;
     s32 temp_s3;
 
-    temp_s3 = ((*(s16 *)((s8 *)arg2 + 0)) + (*(s16 *)((s8 *)arg2 + 4))) - (*(s16 *)((s8 *)&D_800B37D8 + 0));
+    temp_s3 = ((*(s16 *)((s8 *)arg2 + 0)) + (*(s16 *)((s8 *)arg2 + 4))) - (*(s16 *)((s8 *)&viewportOffset + 0));
     half = temp_s3 / 2;
-    temp_s0 = (s32) (((*(s16 *)((s8 *)arg2 + 2)) + (*(s16 *)((s8 *)arg2 + 6))) - (*(s16 *)((s8 *)&D_800B37D8 + 2))) / 2;
+    temp_s0 = (s32) (((*(s16 *)((s8 *)arg2 + 2)) + (*(s16 *)((s8 *)arg2 + 6))) - (*(s16 *)((s8 *)&viewportOffset + 2))) / 2;
     temp_s3 = func_80049630(0x100, half);
     sp10[0] = func_80049630(0x100, temp_s0);
     sp10[1] = -temp_s3;

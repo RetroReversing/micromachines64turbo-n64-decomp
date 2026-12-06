@@ -4,7 +4,7 @@ s32 initHudPanel(void *, s8, s8, s8, s32, s32, u16, u16);
 s32 func_800E6A18(s32, s32, s32);
 s32 func_800E6C9C(u32, s8);
 s32 func_800E8F1C(void *);
-s32 func_800EA908(s16);
+s32 getHudString(s16);
 s32 func_802248D4_code_80222D60(void *, s32, s8, s8, u8, u8, s32, s32, s32, s32);
 extern void *gameState;
 extern s16 D_80096B10;
@@ -58,17 +58,17 @@ void func_802231C8_code_80222D60(void) {
     temp_v1 = *((u8 *) gameState + 0x70);
     switch (temp_v1) {
     case 1:
-        var_a0 = func_800EA908(0x77);
+        var_a0 = getHudString(0x77);
         var_a1 = 0x12;
         func_800E6A18(var_a0, var_a1, 0);
         return;
     case 0:
-        var_a0 = func_800EA908(0x79);
+        var_a0 = getHudString(0x79);
         var_a1 = 0x11;
         func_800E6A18(var_a0, var_a1, 0);
         return;
     case 2:
-        var_a0 = func_800EA908(0x7A);
+        var_a0 = getHudString(0x7A);
         var_a1 = 0x17;
         func_800E6A18(var_a0, var_a1, 0);
         return;

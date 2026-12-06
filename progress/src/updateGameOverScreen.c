@@ -1,14 +1,14 @@
 s32 func_8002C12C();
 s32 isMenuAnimRunning();
 s32 startMenuAnim();
-s32 func_800578C4();
-s32 func_80057B60();
-s32 func_800588E4();
+s32 setHudElementPos();
+s32 drawHudText();
+s32 getRacerName();
 s32 copyString();
 s32 func_800E6C9C();
-s32 func_800EA908();
+s32 getHudString();
 s32 func_800EABB0();
-s32 func_800F557C_code_800F4F08();
+s32 updateBlinkPhase();
 s32 func_800F5A04_code_800F4F08();
 s32 func_800F784C_code_800F784C();
 s32 func_800FEEAC_code_800F784C();
@@ -76,8 +76,8 @@ inline static s32 inline_fn(u8 arg0) { return (s32)arg0; }
     }
     break;
   }
-  func_800578C4(raceHudBase + 0x54C, 0, (s16)(frameOffset * (-1)));
-  func_800578C4(raceHudBase + 0x56C, 0, (s16)(frameOffset - 0xA));
+  setHudElementPos(raceHudBase + 0x54C, 0, (s16)(frameOffset * (-1)));
+  setHudElementPos(raceHudBase + 0x56C, 0, (s16)(frameOffset - 0xA));
   textPosX = screenY - 4;
   boxCenter = (f64)((s16)(screenY + 0x9C));
   func_800EABB0((s16)((s32)(boxCenter - D_800CE440)), 0x44, (s16)((s32)((boxCenter + D_800CE440) + D_800CE448)), 0xB6);
@@ -92,16 +92,16 @@ inline static s32 inline_fn(u8 arg0) { return (s32)arg0; }
   {
     switch (*((u8 *) (((char *) gameState) + 0x70)))
     {
-    case 0: copyString(raceHudBase + 6, func_800EA908(0x46)); break;
-    case 1: copyString(raceHudBase + 6, func_800EA908(0x47)); break;
-    case 2: copyString(raceHudBase + 6, func_800EA908(0x48)); break;
+    case 0: copyString(raceHudBase + 6, getHudString(0x46)); break;
+    case 1: copyString(raceHudBase + 6, getHudString(0x47)); break;
+    case 2: copyString(raceHudBase + 6, getHudString(0x48)); break;
     }
-    func_80057B60(raceHudBase + 6, raceHudBase + 0x54C, 0);
-    if (func_800F557C_code_800F4F08() != 0)
+    drawHudText(raceHudBase + 6, raceHudBase + 0x54C, 0);
+    if (updateBlinkPhase() != 0)
     {
-      continueMsg = func_800EA908(0x68);
-      sprintf(raceHudBase + 6, continueMsg, func_800588E4(0));
-      func_80057B60(raceHudBase + 6, raceHudBase + 0x56C, 0);
+      continueMsg = getHudString(0x68);
+      sprintf(raceHudBase + 6, continueMsg, getRacerName(0));
+      drawHudText(raceHudBase + 6, raceHudBase + 0x56C, 0);
     }
   }
   else

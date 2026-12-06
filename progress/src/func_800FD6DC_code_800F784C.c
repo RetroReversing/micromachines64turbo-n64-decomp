@@ -15,10 +15,10 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80057B60(s32, s32, s32);
+s32 drawHudText(s32, s32, s32);
 s32 func_800E89D0(u8);
 s32 func_800E909C(u8);
-s32 func_800EA908(s32);
+s32 getHudString(s32);
 s32 func_800F5A64_code_800F4F08(s32 *);
 s32 func_800F784C_code_800F784C(s32, s32, s32);
 s32 func_800F7AF8_code_800F784C();
@@ -47,14 +47,14 @@ void func_800FD6DC_code_800F784C(s32 arg0, s16 arg1, s16 arg2) {
   }
   temp_v0 = *(u8 *)((s8 *)gameState + 0x70);
   if (((temp_v0 == 6) | (temp_v0 == 4)) != 0) {
-    temp_s0 = func_800EA908(0x71);
+    temp_s0 = getHudString(0x71);
     sprintf(raceHudBase + 6, temp_s0, func_800E909C(*(u8 *)((s8 *)gameState + 0x2950)));
-    func_80057B60(raceHudBase + 6, raceHudBase + 0x1AC, 0);
+    drawHudText(raceHudBase + 6, raceHudBase + 0x1AC, 0);
   } else {
     var_a0 = 0x3C;
 block_6:
-    var_a0_2 = func_800EA908(var_a0);
-    func_80057B60(var_a0_2, raceHudBase + 0x1AC, 0);
+    var_a0_2 = getHudString(var_a0);
+    drawHudText(var_a0_2, raceHudBase + 0x1AC, 0);
   }
   func_800F87FC_code_800F784C(arg0, arg1);
   func_800FD614_code_800F784C(raceHudBase + 0x20C, arg0, arg2);

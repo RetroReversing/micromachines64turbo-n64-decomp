@@ -1,12 +1,12 @@
-void func_800578C4(void *, s16, s16);
-s32 *func_800EA908(s16);
-#define TEXT(id) func_800EA908(id)
+void setHudElementPos(void *, s16, s16);
+s32 *getHudString(s16);
+#define TEXT(id) getHudString(id)
 void func_802247E0(char *, int);
 void func_8022489C_code_80222D60(void *, s16, s16);
 s32 func_802252A8_code_80222D60(s32);
 void func_8023E0A0_code_8022EED0(s32, s32);
-s32 func_80057108(u8);
-s32 func_80057B60(s32 *, u8 *, s32);
+s32 getHudSlotValue(u8);
+s32 drawHudText(s32 *, u8 *, s32);
 s32 func_800EABB0(s16, s16, s16, s16);
 s32 drawFillRect(s32 *, s32, s16, s16);
 s32 func_80224D84_code_80222D60(s32 *, s8 *, s32);
@@ -107,7 +107,7 @@ void func_80241A88_code_8022EED0(void) {
         }
         switch (var_v1) {
         case 1:
-            var_s5 = -func_80057108(*(u8 *)&D_800BCFAC);
+            var_s5 = -getHudSlotValue(*(u8 *)&D_800BCFAC);
             var_s2 = var_s5;
             var_s6 = *(u8 *)((s8 *)&D_800BCFAC + 0xF1);
             var_s1 = var_s5;
@@ -117,25 +117,25 @@ block_14:
         case 0:
             var_s1 = -0xC8;
             var_s5 = -0xC8;
-            var_s2 = func_80057108(*(u8 *)&D_800BCFAC);
+            var_s2 = getHudSlotValue(*(u8 *)&D_800BCFAC);
             goto block_14;
         case 40:
-            var_s1 = func_80057108(*(u8 *)&D_800BCFAC);
+            var_s1 = getHudSlotValue(*(u8 *)&D_800BCFAC);
             if (*(u8 *)((s8 *)&D_800BCFAC + 8) != 0) var_s1 = -var_s1;
             goto block_14;
         case 2: case 4: case 6: case 8: case 10: case 12: case 14: case 16: case 18: case 20:
         case 22: case 24: case 26: case 28: case 30: case 32: case 34: case 36: case 38:
         default:
-            var_s5 = func_80057108(*(u8 *)&D_800BCFAC);
+            var_s5 = getHudSlotValue(*(u8 *)&D_800BCFAC);
             if (*(u8 *)((s8 *)&D_800BCFAC + 8) != 0) {
                 var_s5 = -var_s5;
             }
             goto block_14;
         }
-        func_800578C4(&D_800BBE10, 0, var_s2);
+        setHudElementPos(&D_800BBE10, 0, var_s2);
         temp_s0 = var_s2 * -1;
-        func_800578C4(&D_800BC3D0, temp_s0, 6);
-        func_800578C4(&D_800BC1F0, temp_s0, 0);
+        setHudElementPos(&D_800BC3D0, temp_s0, 6);
+        setHudElementPos(&D_800BC1F0, temp_s0, 0);
         func_8022489C_code_80222D60(&D_800BC3F0, temp_s0, 0);
         func_8022489C_code_80222D60(&D_800BC508, temp_s0, 0);
         var_s3 = 0;
@@ -143,7 +143,7 @@ block_14:
             func_8022489C_code_80222D60(var_s3 * 0x38 + (s8 *)&D_800BC210, (s16)-var_s2, 0);
             ++var_s3;
         } while (var_s3 < 8);
-        func_800578C4(&D_800BBE30, var_s1, 0);
+        setHudElementPos(&D_800BBE30, var_s1, 0);
         func_8022489C_code_80222D60(&D_800BC540, var_s1, 0);
         func_8022489C_code_80222D60(&D_800BC578, var_s1, 0);
         func_8022489C_code_80222D60(&D_800BC5B0, var_s1, 0);
@@ -162,7 +162,7 @@ block_14:
 block_22:
         func_80225034_code_80222D60((s8 *)&D_800BC508, var_s2_2 & 0xFF, 0x1000);
         if (D_800BCFB5 != 0) {
-            func_80057B60(TEXT(0x8C), (u8 *)&D_800BCFB5 - 0xDC5, 0);
+            drawHudText(TEXT(0x8C), (u8 *)&D_800BCFB5 - 0xDC5, 0);
             var_s3_2 = 0;
             do {
                 drawFillRect(&D_80247E24, 0xFFFF, (s16)(*(u16 *)&D_800BC1F0 + *(u16 *)((s8 *)&D_800BC1F0 + 0x12) + 0xA0), (s16)(D_800BC210[var_s3_2].y + 0x79));
@@ -184,7 +184,7 @@ block_22:
         } else {
             temp_s0_3 = (*(u8 *)((s8 *)&D_800BCFB6) * 0x510) + 0xA8 + (s8 *)gameState;
             drawFillRect(&D_80247E2C, 0, (s16)(*(u16 *)((s8 *)&D_800BCFB6 - 0xDC6) + *(u16 *)((s8 *)&D_800BCFB6 - 0xDB4) + 0xA0), (s16)(*(u16 *)((s8 *)&D_800BCFB6 - 0xD90) + 0x79));
-            func_80057B60(temp_s0_3 + 1, (u8 *)&D_800BCFB6 - 0xDC6, 0xFFFF);
+            drawHudText(temp_s0_3 + 1, (u8 *)&D_800BCFB6 - 0xDC6, 0xFFFF);
             temp_a2 = *(u16 *)((s8 *)&D_800BCFB6 - 0xDC6) + *(u16 *)((s8 *)&D_800BCFB6 - 0xDB4);
             temp_s3 = temp_a2 + 0x22;
             temp_s1 = *(u16 *)((s8 *)&D_800BCFB6 - 0xD90) + 0x33;
@@ -200,8 +200,8 @@ block_22:
                 s32 *textC1 = TEXT(0xC1);
                 sprintf((char *)((s8 *)&D_800BCFB6 + 1), (char *)&D_8022EA70, textBF, *(u16 *)((s8 *)temp_s0_3 + 0x36C), textC0, *(u16 *)((s8 *)temp_s0_3 + 0x368), textC1, *(u16 *)((s8 *)temp_s0_3 + 0x36A));
             }
-            func_80057B60((s32 *)((s8 *)&D_800BCFB6 + 1), (u8 *)&D_800BCFB6 - 0xBE6, 0xFFFF);
-            func_802247E0((char *)((s8 *)&D_800BCFB6 - 0xBC6), func_80057108(*(u8 *)((s8 *)&D_800BCFB6 - 8)) & 0xFF);
+            drawHudText((s32 *)((s8 *)&D_800BCFB6 + 1), (u8 *)&D_800BCFB6 - 0xBE6, 0xFFFF);
+            func_802247E0((char *)((s8 *)&D_800BCFB6 - 0xBC6), getHudSlotValue(*(u8 *)((s8 *)&D_800BCFB6 - 8)) & 0xFF);
             func_80225034_code_80222D60((s8 *)((s8 *)&D_800BCFB6 - 0xBC6), *(u8 *)((s8 *)&D_800BCFB6 + 0xE8) == 0xF, 0x1000);
             func_80224D84_code_80222D60(TEXT(0xA4), (s8 *)&D_800BCFB6 - 0xBC6, 0xFFFF);
             var_a0 = 0xDE;
@@ -213,7 +213,7 @@ block_22:
 block_76:
             var_a1 = (u8 *)&D_800BBE30;
 block_77:
-            func_80057B60(var_a0_2, var_a1, 0);
+            drawHudText(var_a0_2, var_a1, 0);
             return;
         case 30:
             var_a0_2 = &D_8022EAA0;
@@ -249,7 +249,7 @@ block_75:
         case 28:
             *(s8 *)&D_800BBE4F = 0;
             sprintf((char *)&sp20, (char *)&D_8022EB38, 1);
-            func_80057B60(&sp20, (u8 *)&D_800BBE4F - 0x1F, 0);
+            drawHudText(&sp20, (u8 *)&D_800BBE4F - 0x1F, 0);
             *(s8 *)&D_800BBE4F = 1;
             func_80225034_code_80222D60((s8 *)((s8 *)&D_800BBE4F + 0x79D), 0, 0x1800);
             func_80225034_code_80222D60((s8 *)((s8 *)&D_800BBE4F + 0x7D5), 0, 0x1800);
@@ -274,7 +274,7 @@ block_70:
             if (D_80247BC1 != 0) {
                 *(s8 *)&D_800BBE4F = 0;
                 sprintf((char *)&sp20, (char *)&D_8022EB8C, *(u8 *)((s8 *)&D_800BBE4F + 0x115A) + 1);
-                func_80057B60(&sp20, (u8 *)&D_800BBE4F - 0x1F, 0);
+                drawHudText(&sp20, (u8 *)&D_800BBE4F - 0x1F, 0);
                 *(s8 *)&D_800BBE4F = 1;
                 func_80225034_code_80222D60((s8 *)((s8 *)&D_800BBE4F + 0x6F1), 0, 0x1800);
                 func_80225034_code_80222D60((s8 *)((s8 *)&D_800BBE4F + 0x729), 0, 0x1800);
@@ -291,7 +291,7 @@ block_70:
             } else {
                 *(s8 *)&D_800BBE4F = 0;
                 sprintf((char *)&sp20, (char *)&D_8022EC1C);
-                func_80057B60(&sp20, (u8 *)&D_800BBE4F - 0x1F, 0);
+                drawHudText(&sp20, (u8 *)&D_800BBE4F - 0x1F, 0);
                 *(s8 *)&D_800BBE4F = 1;
                 func_80225034_code_80222D60((s8 *)((s8 *)&D_800BBE4F + 0x80D), 0, 0x1800);
                 func_80225034_code_80222D60((s8 *)((s8 *)&D_800BBE4F + 0x845), 0, 0x1800);

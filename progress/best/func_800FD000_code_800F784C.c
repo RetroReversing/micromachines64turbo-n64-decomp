@@ -1,10 +1,10 @@
 s32 setHudPanelTint();
-s32 func_80057B60(s32 *, s32, s32);
-s32 *func_800588E4(s32);
+s32 drawHudText(s32 *, s32, s32);
+s32 *getRacerName(s32);
 s32 func_800591A0(s32, s32);
 s32 func_800E89D0(u8);
-s32 func_800EA908(s32);
-s32 func_800F557C_code_800F4F08();
+s32 getHudString(s32);
+s32 updateBlinkPhase();
 s32 sprintf(void *, s32, s32);
 extern u8 D_8009328E;
 extern void *gameState[];
@@ -54,10 +54,9 @@ unsigned long long func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
   }
   if (arg1 > 0)
   {
-    var_s6 = 1;
-    goto copyflag;
+    goto setflag;
   }
-  if (func_800F557C_code_800F4F08() != 0)
+  if (updateBlinkPhase() != 0)
   {
     goto setflag;
   }
@@ -88,7 +87,7 @@ unsigned long long func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
         if ((*((u8 *) (((s8 *) gameState[0]) + 0x70))) != 6)
         {
           {
-            s32 fmt = func_800EA908(0x10);
+            s32 fmt = getHudString(0x10);
             void *buf = raceHudBase[0];
             sprintf(buf + 6, fmt, *((s32 *) (((s8 *) ((arg1 * 4) + buf)) + 0x52C)));
           }
@@ -111,7 +110,7 @@ unsigned long long func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
         {
           var_a0 = 0xF;
         }
-        sprintf(raceHudBase[0] + 6, func_800EA908(var_a0), (s32) (*((u16 *) (((s8 *) ((temp_s0 * 2) + gameState[0])) + 0x295A))));
+        sprintf(raceHudBase[0] + 6, getHudString(var_a0), (s32) (*((u16 *) (((s8 *) ((temp_s0 * 2) + gameState[0])) + 0x295A))));
       }
       var_s3 = *((u16 *) (((s8 *) ((temp_s0 * 2) + gameState[0])) + 0x295A));
       var_v0 = var_s1 & 0xFF;
@@ -133,7 +132,7 @@ unsigned long long func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
 
         case 5:
         {
-          s32 fmt = func_800EA908(0x10);
+          s32 fmt = getHudString(0x10);
           void *buf = raceHudBase[0];
           sprintf(buf + 6, fmt, *((s32 *) (((s8 *) ((arg1 * 4) + buf)) + 0x52C)));
         }
@@ -155,7 +154,7 @@ unsigned long long func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
 
       }
 
-      var_s3 = *((u8 *) (((s8 *) (gameState[0] + (arg1 * 0x10))) + 0x2988));
+      var_s3 = *((u8 *) (((s8 *) ((arg1 * 0x10) + gameState[0])) + 0x2988));
       temp_a0 = *((u8 *) (((s8 *) gameState[0]) + 0x70));
       if ((temp_a0 < 3) && (((s32) ((s16) temp_a0)) >= 0))
       {
@@ -187,7 +186,7 @@ unsigned long long func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
         u8 idx = (base + off)[0x298a];
         base += idx * 0x510; var_s3 = *((u16 *) (base + 0x416));
       }
-        sprintf(raceHudBase[0] + 6, func_800EA908(0xF), (s32) (*((u16 *) (((s8 *) (gameState[0] + (((*((u8 *) (((s8 *) (((u8 *) gameState[0]) + (arg1 << 4))) + 0x298A))) * 81) << 4))) + 0x416))));
+        sprintf(raceHudBase[0] + 6, getHudString(0xF), (s32) (*((u16 *) (((s8 *) (gameState[0] + (((*((u8 *) (((s8 *) (((u8 *) gameState[0]) + (arg1 << 4))) + 0x298A))) * 81) << 4))) + 0x416))));
         var_v0 = var_s6 & 0xFF;
         break;
 
@@ -202,7 +201,7 @@ unsigned long long func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
         u8 idx = (base + off)[0x298a];
         base += idx * 0x510; var_s3 = *((u16 *) (base + 0x418));
       }
-        sprintf(raceHudBase[0] + 6, func_800EA908(0x10), (s32) (*((u16 *) (((s8 *) (gameState[0] + (((*((((u8 *) gameState[0]) + (arg1 << 4)) + 0x298a)) * 81) << 4))) + 0x418))));
+        sprintf(raceHudBase[0] + 6, getHudString(0x10), (s32) (*((u16 *) (((s8 *) (gameState[0] + (((*((((u8 *) gameState[0]) + (arg1 << 4)) + 0x298a)) * 81) << 4))) + 0x418))));
         break;
 
       default:
@@ -232,12 +231,11 @@ unsigned long long func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
     term_ += 0x200;
     setHudPanelTint(arg0 + term_, 0xFF, 0xFF, 0xFF, 0, 0x1000);
   }
-  if ((arg2 != 3) || ((var_v0_2 = var_s6 & 0xFF, (*((u8 *) (((s8 *) raceHudBase[0]) + 0xFF5))) != 4)))
+  if ((arg2 != 3) || ((*((u8 *) (((s8 *) raceHudBase[0]) + 0xFF5))) != 4))
   {
     *((s32 *) (((s8 *) ((arg1 * 4) + raceHudBase[0])) + 0xFD0)) = (s32) var_s3;
-    var_v0_2 = var_s6 & 0xFF;
   }
-  if (var_v0_2 != 0)
+  if ((var_s6 & 0xFF) != 0)
   {
     if ((arg2 == 3) && (((u8 *) raceHudBase[0])[0xFF5] == 4))
     {
@@ -261,13 +259,13 @@ unsigned long long func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
     var_a1 = arg1 << 5;
     var_a0_4 = *((s32 **) (((u8 *) (&D_80108228)) + var_v0_3));
     draw:
-    func_80057B60(var_a0_4, var_a1 + arg0, 0);
+    drawHudText(var_a0_4, var_a1 + arg0, 0);
 
-    var_a0_4 = func_800588E4(var_s7);
+    var_a0_4 = getRacerName(var_s7);
     temp_s0_6 = arg1 << 5;
     var_a1 = temp_s0_6 + 0x100;
-    func_80057B60(var_a0_4, arg0 + var_a1, 0);
-    func_80057B60(raceHudBase[0] + 6, arg0 + (named_sum = temp_s0_6 + 0x200), 0);
+    drawHudText(var_a0_4, arg0 + var_a1, 0);
+    drawHudText(raceHudBase[0] + 6, arg0 + (named_sum = temp_s0_6 + 0x200), 0);
   }
 }
 

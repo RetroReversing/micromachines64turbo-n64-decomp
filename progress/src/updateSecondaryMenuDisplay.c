@@ -1,11 +1,11 @@
-s32 func_80057108(u8);
-void func_800578C4(void *, s16, s16);
-void func_80057B60(u8 *, void *, s32);
+s32 getHudSlotValue(u8);
+void setHudElementPos(void *, s16, s16);
+void drawHudText(u8 *, void *, s32);
 s32 func_80057DF0(s32);
 void copyString(u8 *, u8 *);
 s32 func_800E6A94(void);
-s32 func_800EA908(s32);
-s32 func_800EFF40(s32 *, s32 *, f32, s32, s32);
+s32 getHudString(s32);
+s32 drawPreviewCar(s32 *, s32 *, f32, s32, s32);
 void func_8022489C_code_80222D60(void *, s16, s16);
 s32 func_80224D84_code_80222D60(u8 *, u8 *, s32);
 s32 func_80225034_code_80222D60(void *, s32, s32);
@@ -54,12 +54,12 @@ inline static s32 inline_fn(u8 arg0)
   u32 unitIndex;
   u8 selectedRow;
   s32 gameMode;
-  speedValue = func_80057108(*((u8 *) (((char *) (&secondaryMenuState.unk5)) + 0)));
-  sliderValue = ((s32)((u32)func_80057108(*(&secondaryMenuState.unk5 + 1)) << 16)) >> 16;
+  speedValue = getHudSlotValue(*((u8 *) (((char *) (&secondaryMenuState.unk5)) + 0)));
+  sliderValue = ((s32)((u32)getHudSlotValue(*(&secondaryMenuState.unk5 + 1)) << 16)) >> 16;
   unitIndex = (*((volatile u8 *) (((char *) (&secondaryMenuState.unk5)) + (-4)))) >> 1;
   paramB = (*((u8 *) (((char *) (&secondaryMenuState.unk5)) + (-4)))) + 1;
-  func_800578C4((&secondaryMenuState.unk5) - 0x12D, func_80057108(*((u8 *) (((char *) (&secondaryMenuState.unk5)) + (-2)))), 0);
-  func_8022489C_code_80222D60((&secondaryMenuState.unk5) - 0x10D, 0, func_80057108(*((u8 *) (((char *) (&secondaryMenuState.unk5)) + (-1)))));
+  setHudElementPos((&secondaryMenuState.unk5) - 0x12D, getHudSlotValue(*((u8 *) (((char *) (&secondaryMenuState.unk5)) + (-2)))), 0);
+  func_8022489C_code_80222D60((&secondaryMenuState.unk5) - 0x10D, 0, getHudSlotValue(*((u8 *) (((char *) (&secondaryMenuState.unk5)) + (-1)))));
   if (((*((u8 *) (((char *) (&secondaryMenuState.unk5)) + (-5)))) != 4) & ((*((u8 *) (((char *) (&secondaryMenuState.unk5)) + (-5)))) != 0))
   {
     barFraction = ((f32) sliderValue) / D_80026E00;
@@ -78,7 +78,7 @@ inline static s32 inline_fn(u8 arg0)
     if (secondaryMenuState.unk0 == 3)
     {
       {
-        func_800EFF40(barArgs, &D_8009654C, barFraction / D_80026E28, 0, 2);
+        drawPreviewCar(barArgs, &D_8009654C, barFraction / D_80026E28, 0, 2);
       }
     }
     speedShifted = (u32)speedValue << 16;
@@ -86,24 +86,24 @@ inline static s32 inline_fn(u8 arg0)
     barArgs[1] = -0x3C;
     barArgs[2] = 0;
     selectedRow = secondaryMenuState.unk0;
-    if ((selectedRow != 3) || ((func_800EFF40(barArgs, &D_8009654C, barFraction / D_80026E2C, 1, 2), secondaryMenuState.unk0 != selectedRow)))
+    if ((selectedRow != 3) || ((drawPreviewCar(barArgs, &D_8009654C, barFraction / D_80026E2C, 1, 2), secondaryMenuState.unk0 != selectedRow)))
     {
       barArgs[0] = 0;
-      func_800EFF40(barArgs, &D_8009654C, barFraction / D_80026E30, 2, 2);
+      drawPreviewCar(barArgs, &D_8009654C, barFraction / D_80026E30, 2, 2);
     }
   }
   if ((*((u8 *) (((char *) gameState) + 0x71))) == 2)
   {
     if (((D_80107EA8 == 3) | (D_80107EA8 == 1)) != 0)
     {
-      stringBuf = func_800EA908(0x58);
+      stringBuf = getHudString(0x58);
       {
         { sprintf((&secondaryMenuState.unk1) - 0xD1, stringBuf, (secondaryMenuState.unk1 & 1) + 1, func_80057DF0(unitIndex & 0xFF)); }
       }
     }
     else
     {
-      stringBufB = func_800EA908(0x58);
+      stringBufB = getHudString(0x58);
       { sprintf((&secondaryMenuState.unk1) - 0xD1, stringBufB, func_80057DF0(unitIndex & 0xFF), (secondaryMenuState.unk1 & 1) + 1); }
     }
   }
@@ -112,19 +112,19 @@ inline static s32 inline_fn(u8 arg0)
     gameMode = *((u8 *) (((char *) gameState) + 0x70));
     switch (gameMode) {
     case 9:
-      stringBufC = func_800EA908(0x59);
+      stringBufC = getHudString(0x59);
       sprintf(&D_800BBBA8, stringBufC, func_80057DF0(unitIndex & 0xFF));
       break;
     case 3: case 4: case 10:
-      copyString(&D_800BBBA8, (u8 *)func_800EA908(0x5B));
+      copyString(&D_800BBBA8, (u8 *)getHudString(0x5B));
       break;
     default:
-      sprintf(&D_800BBBA8, func_800EA908(0xD7), (u8)paramB);
+      sprintf(&D_800BBBA8, getHudString(0xD7), (u8)paramB);
       break;
     }
   }
   func_80225034_code_80222D60((&secondaryMenuState.unk0) - 0x108, secondaryMenuState.unk0 == 2, 0x1800);
   func_80224D84_code_80222D60((&secondaryMenuState.unk0) - 0xD0, ((&secondaryMenuState.unk0) - 0xD0) - 0x38, 1);
-  func_80057B60((u8 *) func_800EA908(0x5A), (&secondaryMenuState.unk0) - 0x128, 1);
+  drawHudText((u8 *) getHudString(0x5A), (&secondaryMenuState.unk0) - 0x128, 1);
   return func_800E6A94() & 0xFF;
 }

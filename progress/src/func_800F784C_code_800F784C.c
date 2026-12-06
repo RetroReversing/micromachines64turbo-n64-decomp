@@ -1,7 +1,7 @@
 s32 func_8003155C(s32);
 s32 startMenuAnim(void *, s32, s32, s32, s32, s32, s32);
 s32 func_800E6C9C(s32, s32);
-s32 func_800EA908(s32);
+s32 getHudString(s32);
 s32 func_800F6594_code_800F4F08(void);
 s32 func_800FED24_code_800F784C(s32, s32);
 s32 func_800FEEAC_code_800F784C();
@@ -96,7 +96,7 @@ void func_800F784C_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
         if ((*((u8 *) (((s8 *) raceHudBase) + 0xFF4))) == 9)
         {
           *((s8 *) (((s8 *) raceHudBase) + 0x6D7)) = 1;
-          func_800FED24_code_800F784C(func_800EA908(0x61), 0);
+          func_800FED24_code_800F784C(getHudString(0x61), 0);
           return;
         }
 

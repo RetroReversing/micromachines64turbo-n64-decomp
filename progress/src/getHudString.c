@@ -15,6 +15,6 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_800EA8B8(s16, s16);                    /* extern */
 extern s16 D_80107EA8;
 
-void func_800EA908(s16 arg0) {
+void getHudString(s16 arg0) {
     func_800EA8B8(D_80107EA8, arg0);
 }

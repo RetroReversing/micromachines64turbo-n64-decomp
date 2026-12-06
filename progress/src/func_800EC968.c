@@ -1,6 +1,6 @@
 s32 func_80058C7C(u8);
 s32 func_800591A0(s32, s32);
-s32 func_800EA908(s32);
+s32 getHudString(s32);
 s32 sprintf();
 extern u8 D_8009328E;
 extern void *gameState;
@@ -50,7 +50,7 @@ void func_800EC968(s8 *arg0, s32 arg1)
         case 0:
         case 1:
         case 2:
-          var_s0 = &var_s0[sprintf(var_s0, &D_800CDF54, func_800EA908(9), *((u8 *) (((s8 *) gameState) + 0x2952)))];
+          var_s0 = &var_s0[sprintf(var_s0, &D_800CDF54, getHudString(9), *((u8 *) (((s8 *) gameState) + 0x2952)))];
           break;
         case 7:
           {
@@ -65,11 +65,11 @@ void func_800EC968(s8 *arg0, s32 arg1)
         case 6:
           if ((*((u8 *) (((s8 *) gameState) + 0x71))) == 2)
           {
-            var_s0 = &var_s0[sprintf(var_s0, &D_800CDF54, func_800EA908(0xA), *((u16 *) (((s8 *) ((var_s1 * 2) + gameState)) + 0x295A)))];
+            var_s0 = &var_s0[sprintf(var_s0, &D_800CDF54, getHudString(0xA), *((u16 *) (((s8 *) ((var_s1 * 2) + gameState)) + 0x295A)))];
           }
           else
           {
-            int name = func_800EA908(0xA);
+            int name = getHudString(0xA);
  u8 *base = gameState;
  u8 *slot = base + var_s1 * 16;
  int offset = slot[0x298a] * 0x510;
@@ -80,11 +80,11 @@ void func_800EC968(s8 *arg0, s32 arg1)
         case 9:
           if (D_8009328E != 0)
           {
-            var_s0 = &var_s0[sprintf(var_s0, &D_800CDF54, func_800EA908(0xB), *((u16 *) (((s8 *) ((var_s1 * 2) + gameState)) + 0x295A)))];
+            var_s0 = &var_s0[sprintf(var_s0, &D_800CDF54, getHudString(0xB), *((u16 *) (((s8 *) ((var_s1 * 2) + gameState)) + 0x295A)))];
           }
           else
           {
-            int name = func_800EA908(0xB);
+            int name = getHudString(0xB);
             u8 *base = gameState;
             u8 *slot = base + var_s1 * 16;
             int offset = slot[0x298a] * 0x510;

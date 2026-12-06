@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u16 func_80057108(u8);                              /* extern */
+u16 getHudSlotValue(u8);                              /* extern */
 M2C_UNK func_8005AE60(s16, M2C_UNK, s32, s32);      /* extern */
 extern M2C_UNK D_80100870;
 extern M2C_UNK D_80100874;
@@ -32,7 +32,7 @@ void func_800E68E0(s32 arg0) {
     if (arg0 != -1) {
         var_s0 = 0;
         if ((D_80125428 != 4) && (D_80125424 & 2)) {
-            D_80125420 = func_80057108(D_80125422);
+            D_80125420 = getHudSlotValue(D_80125422);
         }
         D_80100870_arg = &D_80100870;
 do {

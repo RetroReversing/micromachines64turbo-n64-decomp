@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 extern void *raceHudBase;
 
-s32 func_800F557C_code_800F4F08(void) {
+s32 updateBlinkPhase(void) {
     s32 var_v0;
 
     var_v0 = 1;

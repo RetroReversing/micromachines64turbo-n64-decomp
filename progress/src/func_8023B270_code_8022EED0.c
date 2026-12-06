@@ -1,8 +1,8 @@
-s32 func_80057108(u8);
-s32 func_800578C4(void *, s16, s32);
-s32 func_80057B60(s32 *, void *, s32);
+s32 getHudSlotValue(u8);
+s32 setHudElementPos(void *, s16, s32);
+s32 drawHudText(s32 *, void *, s32);
 s32 func_800E6A94();
-s32 *func_800EA908(s32);
+s32 *getHudString(s32);
 s32 func_800F5480_code_800F4F08(s32, s16, s16);
 s32 func_800F54FC_code_800F4F08(s32, s32, s32);
 s32 func_8022489C_code_80222D60(void *, s32, s16);
@@ -44,9 +44,9 @@ s32 func_8023B270_code_8022EED0(void)
   u8 *q;
   u32 temp;
   u32 temp2;
-  temp_s0 = func_80057108(*((u8 *) (((s8 *) (&D_800BBC1D)) + 0)));
-  temp_s2 = func_80057108(*((u8 *) (((s8 *) (&D_800BBC1D)) + 1)));
-  func_800578C4((u8 *)(&D_800BBC1D) - 0xCD, temp_s0, 0);
+  temp_s0 = getHudSlotValue(*((u8 *) (((s8 *) (&D_800BBC1D)) + 0)));
+  temp_s2 = getHudSlotValue(*((u8 *) (((s8 *) (&D_800BBC1D)) + 1)));
+  setHudElementPos((u8 *)(&D_800BBC1D) - 0xCD, temp_s0, 0);
   func_8022489C_code_80222D60((u8 *)(&D_800BBC1D) - 0xAD, 0, temp_s0);
   func_8022489C_code_80222D60((u8 *)(&D_800BBC1D) - 0x75, 0, temp_s0);
   func_8022489C_code_80222D60((u8 *)(&D_800BBC1D) - 0x3D, 0, temp_s0);
@@ -54,10 +54,10 @@ s32 func_8023B270_code_8022EED0(void)
   func_80225034_code_80222D60((u8 *)(&D_800BBC1D) - 0x5 - 0x70, (*((u8 *) (((s8 *) (&D_800BBC1D)) + (-5)))) == 5, 0x1800);
   func_80225034_code_80222D60((u8 *)(&D_800BBC1D) - 0x5 - 0x38, (*((u8 *) (((s8 *) (&D_800BBC1D)) + (-5)))) == 6, 0x1800);
   temp_s3 = func_800E6A94();
-  { u8 *p = (u8 *)&D_800BBC1D; s32 *s = func_800EA908(0xCE); func_80057B60(s, p - 0xCD, 0x3E8); }
+  { u8 *p = (u8 *)&D_800BBC1D; s32 *s = getHudString(0xCE); drawHudText(s, p - 0xCD, 0x3E8); }
   func_80224D84_code_80222D60(&D_8022E800, (u8 *)(&D_800BBC1D) - 0xAD, 0x3E8);
   func_80224D84_code_80222D60(&D_8022E804, (u8 *)(&D_800BBC1D) - 0x3D, 0x3E8);
-  func_80224D84_code_80222D60(func_800EA908(0), (u8 *)(&D_800BBC1D) - 0x75, 0x3E8);
+  func_80224D84_code_80222D60(getHudString(0), (u8 *)(&D_800BBC1D) - 0x75, 0x3E8);
   temp_a1 = temp_s2 + 0x30;
   temp_a2 = 0x44 - temp_s2 / 2;
   if (*((u8 *)&D_800BBC1D + 0xA) ||
@@ -71,7 +71,7 @@ s32 func_8023B270_code_8022EED0(void)
   p74 = (u8 *)D_80247B74;
   p54 = (u8 *)D_80247B54;
   loop_0: {
-temp_a0 = func_80057108(*((u8 *) (((s8 *) (&D_800BBC1F)) + var_s0)));
+temp_a0 = getHudSlotValue(*((u8 *) (((s8 *) (&D_800BBC1F)) + var_s0)));
     if (*((u8 *)&D_800BBC24 + 3) ||
         (((u8*)(var_a1_2=(s32)gameState))[0x71] == 1 && (u32)(((u8*)var_a1_2)[0x70] - 3) >= 2U) ||
         gameState[0x71] == 2) {

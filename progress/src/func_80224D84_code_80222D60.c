@@ -1,4 +1,4 @@
-s32 func_80057B60(u8 *, void *, s32);
+s32 drawHudText(u8 *, void *, s32);
 s32 func_8005AB68(u8 *, s16, s16, u8);
 s32 drawFillRect(s16 *, s32, s16, s16);
 s32 func_802249A0_code_80222D60(s16, s16, s16, s16);
@@ -119,5 +119,5 @@ mode2:
         *(u8 *)(arg1 + 0x1F) = 0xFF;
         *(u8 *)(arg1 + 0x20) = 0xFF;
     }
-    { { func_80057B60(arg0, arg1 + 0x14, arg2 & 0xFFFF); } }
+    { { drawHudText(arg0, arg1 + 0x14, arg2 & 0xFFFF); } }
 }

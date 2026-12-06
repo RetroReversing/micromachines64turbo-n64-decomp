@@ -2,17 +2,17 @@ typedef s32 M2C_UNK;
 typedef struct { u8 raw[8]; } Blk8;
 typedef union { Blk8 blk; s16 h[4]; } Pair8;
 s32 isMenuAnimRunning();
-s32 func_80057108();
+s32 getHudSlotValue();
 M2C_UNK startMenuAnim(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32);
-M2C_UNK func_800578C4(void *, M2C_UNK, s16);
-M2C_UNK func_80057B60(M2C_UNK *, void *, M2C_UNK);
+M2C_UNK setHudElementPos(void *, M2C_UNK, s16);
+M2C_UNK drawHudText(M2C_UNK *, void *, M2C_UNK);
 M2C_UNK copyString(void *, M2C_UNK *);
 s32 func_800684A0();
 M2C_UNK func_800E6C9C(M2C_UNK, M2C_UNK);
 s32 func_800E8B6C(s32);
-M2C_UNK *func_800EA908(M2C_UNK);
+M2C_UNK *getHudString(M2C_UNK);
 M2C_UNK func_800EFB58(s32 *, M2C_UNK, M2C_UNK);
-s32 func_800F557C_code_800F4F08();
+s32 updateBlinkPhase();
 M2C_UNK func_800F62B0_code_800F4F08();
 M2C_UNK func_800F784C_code_800F784C(M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK func_800F87FC_code_800F784C(s32, s32);
@@ -38,11 +38,11 @@ extern void *raceHudBase;
     s8 flagValue;
     s32 placeIndex;
     p.blk = D_800CE270;
-    func_80057108(*(u8 *)(raceHudBase + 0xFCC));
+    getHudSlotValue(*(u8 *)(raceHudBase + 0xFCC));
     if (*(u8 *)(raceHudBase + 0xFF3) != 0) {
         *(s16 *)(raceHudBase + 0xBE) = (s16) (s32) ((f64) *(s16 *)(raceHudBase + 0xBE) + D_800CE460);
         p.h[0] = 0x3C;
-        timeSeconds = func_80057108(*(u8 *)(raceHudBase + 0x97B)) - 0x11;
+        timeSeconds = getHudSlotValue(*(u8 *)(raceHudBase + 0x97B)) - 0x11;
         p.h[1] = timeSeconds;
         p.h[2] = 0;
         sp28[7] = (s32) p.h[0];
@@ -65,8 +65,8 @@ extern void *raceHudBase;
         }
     }
     func_800F87FC_code_800F784C(screenX, (s16) baseX);
-    func_800578C4(raceHudBase + 0x54C, 0, (s16) (baseX + 0x1E));
-    func_800578C4(raceHudBase + 0x56C, 0, (s16) (baseY - 0xA));
+    setHudElementPos(raceHudBase + 0x54C, 0, (s16) (baseX + 0x1E));
+    setHudElementPos(raceHudBase + 0x56C, 0, (s16) (baseY - 0xA));
     gameMode = *(u8 *)(gameState + 0x70);
     switch (gameMode) {
     case 4:
@@ -77,25 +77,25 @@ extern void *raceHudBase;
             placeIndex = *(u8 *)(gameState + 0x2950);
         }
         placeText = func_800E8B6C(placeIndex);
-        sprintf(raceHudBase + 6, &D_800CE454, placeText, func_800EA908(0x3F));
+        sprintf(raceHudBase + 6, &D_800CE454, placeText, getHudString(0x3F));
         break;
     case 0:
     case 1:
     case 2:
-        textFormat = func_800EA908(0x45);
+        textFormat = getHudString(0x45);
         sprintf(raceHudBase + 6, textFormat, func_800E8B6C(*(u8 *)(gameState + 0x2950)));
         break;
     case 8:
-        copyString(raceHudBase + 6, func_800EA908(0x44));
+        copyString(raceHudBase + 6, getHudString(0x44));
         break;
     case 3:
     case 5:
     case 7:
         break;
     }
-    func_80057B60(raceHudBase + 6, raceHudBase + 0x54C, 0);
-    if (func_800F557C_code_800F4F08() != 0) {
-        func_80057B60(func_800EA908(0x69), raceHudBase + 0x56C, 0);
+    drawHudText(raceHudBase + 6, raceHudBase + 0x54C, 0);
+    if (updateBlinkPhase() != 0) {
+        drawHudText(getHudString(0x69), raceHudBase + 0x56C, 0);
     }
     if ((*(u8 *)(raceHudBase + 0xFF5) == 9) && (func_800684A0() & 0x9000) && !(isMenuAnimRunning(*(u8 *)(raceHudBase + 0xFCC)) & 0xFF)) {
         switch ((s32)*(u8 *)(gameState + 0x70)) {

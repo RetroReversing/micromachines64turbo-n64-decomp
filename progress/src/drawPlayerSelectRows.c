@@ -1,7 +1,7 @@
-s16 func_80057108(u8);
+s16 getHudSlotValue(u8);
 s32 setHudPanelTint(s32 *, s32, s32, s32, s32, s32);
-s32 func_800578C4(s32 *, s16, s32);
-s32 func_80057B60(s32 *, s32 *, s32);
+s32 setHudElementPos(s32 *, s16, s32);
+s32 drawHudText(s32 *, s32 *, s32);
 u8 func_800E6A94();
 s32 func_800E89D0(s32);
 s32 *func_800E8B6C(s32);
@@ -48,8 +48,8 @@ extern s32 D_80222C30;
   void *base_top;
   int temp4;
   u8 *ptrBBE30;
-  temp_fp = func_80057108(*((u8 *) (((char *) (&D_800BBE31)) + 0)));
-  temp_s5 = ((s32 (*)(u8)) func_80057108)(*((u8 *) (((char *) (&D_800BBE31)) + 1)));
+  temp_fp = getHudSlotValue(*((u8 *) (((char *) (&D_800BBE31)) + 0)));
+  temp_s5 = ((s32 (*)(u8)) getHudSlotValue)(*((u8 *) (((char *) (&D_800BBE31)) + 1)));
   do { base_top = gameState;
   temp4 = D_80096B10 * 0x10;
   {
@@ -58,12 +58,12 @@ extern s32 D_80222C30;
   }
   racerStatePtr = temp3;
   func_8022489C_code_80222D60((&D_800BBE31) - 0x39, 0, temp_fp);
-  func_800578C4((&D_800BBE31) - 0x2C1, temp_fp, 0);
+  setHudElementPos((&D_800BBE31) - 0x2C1, temp_fp, 0);
   do { rowIndex = 0; } while (0);
   do
   {
     var_a0 = rowIndex << 5;
-    func_800578C4(var_a0 + ((u8 *)&D_800BBB90), temp_fp, 0);
+    setHudElementPos(var_a0 + ((u8 *)&D_800BBB90), temp_fp, 0);
     temp = rowIndex * 0x38;
     func_8022489C_code_80222D60(temp + ((u8 *)&menuPickedIds), temp_fp, 0);
     rowIndex += 1;
@@ -114,8 +114,8 @@ extern s32 D_80222C30;
       {
         rowRecord = (rowIndex << 5) + ((u8 *)&D_800BBB90);
         setHudPanelTint(rowRecord, 0x80, 0x80, 0x80, 0, 0x1000);
-        ((s32 (*)(s32 *, s32, s32)) func_800578C4)(rowRecord, labelX >> 0x10, 0);
-        func_80057B60(func_800E8B6C(rowIndex), rowRecord, 1);
+        ((s32 (*)(s32 *, s32, s32)) setHudElementPos)(rowRecord, labelX >> 0x10, 0);
+        drawHudText(func_800E8B6C(rowIndex), rowRecord, 1);
         entryIndex = 0;
       }
       rowY = (rowBaseY + (rowIndex * 0x14)) + 0x6F;
@@ -181,6 +181,6 @@ extern s32 D_80222C30;
   while (rowIndex < 6);
   temp3 = gameState;
   __repair_ptr1 = temp3 + (D_80096B10 * 0x10);
-  func_80057B60((void *)(((u32)(*((u8 *)__repair_ptr1 + 0x298A)) * 0x510 + (u32)temp3) + 0xA9), &D_800BBB70, 1);
+  drawHudText((void *)(((u32)(*((u8 *)__repair_ptr1 + 0x298A)) * 0x510 + (u32)temp3) + 0xA9), &D_800BBB70, 1);
   return menuResult;
 }

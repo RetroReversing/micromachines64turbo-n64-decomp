@@ -4,7 +4,7 @@ s32 initHudPanel();
 s32 func_800E6A18();
 s32 func_800E6C9C();
 s8 func_800E909C();
-s32 func_800EA908();
+s32 getHudString();
 s32 func_80223D10_code_80222D60();
 s32 func_802248D4_code_80222D60();
 extern char D_304E6E0[];
@@ -84,8 +84,8 @@ extern s32 D_80228370;
     playSfx(9);
     func_80223D10_code_80222D60();
     if (((u8 *)gameState)[0x70] == 4) {
-        func_800E6A18(func_800EA908(0x7C), 0x19, 0);
+        func_800E6A18(getHudString(0x7C), 0x19, 0);
     } else {
-        func_800E6A18(func_800EA908(0x7E), 0x16, 0);
+        func_800E6A18(getHudString(0x7E), 0x16, 0);
     }
 }

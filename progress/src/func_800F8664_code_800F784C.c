@@ -16,9 +16,9 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_80057108(u8);                              /* extern */
-M2C_UNK func_80057B60(M2C_UNK *, void *, M2C_UNK);  /* extern */
-M2C_UNK *func_800EA908(M2C_UNK);                    /* extern */
+s16 getHudSlotValue(u8);                              /* extern */
+M2C_UNK drawHudText(M2C_UNK *, void *, M2C_UNK);  /* extern */
+M2C_UNK *getHudString(M2C_UNK);                    /* extern */
 s32 func_800F8394_code_800F784C(M2C_UNK);           /* extern */
 M2C_UNK func_8022489C_code_80222D60(void *, M2C_UNK, s16); /* extern */
 M2C_UNK func_80224D84_code_80222D60(M2C_UNK *, void *, M2C_UNK); /* extern */
@@ -34,7 +34,7 @@ s32 func_800F8664_code_800F784C(void) {
     
     u8 temp_v1;
 
-    temp_s0 = func_80057108(M2C_FIELD(raceHudBase, u8 *, 0xFCC));
+    temp_s0 = getHudSlotValue(M2C_FIELD(raceHudBase, u8 *, 0xFCC));
     __repair_phase_storage.pointer = &D_800CE3A4;
     temp_v1 = M2C_FIELD(gameState, u8 *, 0x70);
     switch (temp_v1) {
@@ -43,47 +43,47 @@ s32 func_800F8664_code_800F784C(void) {
     case 9:
     case 11:
         var_a0_3 = 0x62;
-        __repair_phase_storage.pointer = func_800EA908(var_a0_3);
+        __repair_phase_storage.pointer = getHudString(var_a0_3);
         break;
 
     case 8:
         var_a0_3 = 0x63;
-        __repair_phase_storage.pointer = func_800EA908(var_a0_3);
+        __repair_phase_storage.pointer = getHudString(var_a0_3);
         break;
 
     case 6:
         var_a0_3 = 0x64;
-        __repair_phase_storage.pointer = func_800EA908(var_a0_3);
+        __repair_phase_storage.pointer = getHudString(var_a0_3);
         break;
 
     case 4:
         var_a0_3 = 0x65;
-        __repair_phase_storage.pointer = func_800EA908(var_a0_3);
+        __repair_phase_storage.pointer = getHudString(var_a0_3);
         break;
 
     case 0:
         var_a0_3 = 0x35;
-        __repair_phase_storage.pointer = func_800EA908(var_a0_3);
+        __repair_phase_storage.pointer = getHudString(var_a0_3);
         break;
 
     case 2:
         var_a0_3 = 0x66;
-        __repair_phase_storage.pointer = func_800EA908(var_a0_3);
+        __repair_phase_storage.pointer = getHudString(var_a0_3);
         break;
 
     case 1:
         var_a0_3 = 0x67;
-        __repair_phase_storage.pointer = func_800EA908(var_a0_3);
+        __repair_phase_storage.pointer = getHudString(var_a0_3);
         break;
 
 }
-    func_80057B60(__repair_phase_storage.pointer, raceHudBase + 0x1CC, 0);
+    drawHudText(__repair_phase_storage.pointer, raceHudBase + 0x1CC, 0);
     func_8022489C_code_80222D60(raceHudBase + 0xDC, 0, temp_s0);
     func_8022489C_code_80222D60(raceHudBase + 0x114, 0, temp_s0);
     func_80225034_code_80222D60(raceHudBase + 0xDC, M2C_FIELD(raceHudBase, u8 *, 0xFF2), 0x1800);
     func_80225034_code_80222D60(raceHudBase + 0x114, M2C_FIELD(raceHudBase, u8 *, 0xFF2) == 0, 0x1800);
-    func_80224D84_code_80222D60(func_800EA908(2), raceHudBase + 0xDC, 0);
-    func_80224D84_code_80222D60(func_800EA908(3), raceHudBase + 0x114, 0);
+    func_80224D84_code_80222D60(getHudString(2), raceHudBase + 0xDC, 0);
+    func_80224D84_code_80222D60(getHudString(3), raceHudBase + 0x114, 0);
     __repair_phase_storage.value = 0;
     if (M2C_FIELD(raceHudBase, u8 *, 0xFF5) == 0xB) {
         __repair_phase_storage.value = (func_800F8394_code_800F784C(0) & 0xFF) != 0;

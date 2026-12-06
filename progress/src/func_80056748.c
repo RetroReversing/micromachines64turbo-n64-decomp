@@ -4,7 +4,7 @@ s32 initHudPanel(s32 *, s32, s32, s32, s32, s32, s32, s32);
 s32 func_800685E4(s32 *);
 s32 func_800E6A18(s32 *, s32, s32);
 s32 func_800E6C9C(s32, s32);
-s32 *func_800EA908(s32);
+s32 *getHudString(s32);
 s32 func_802248D4_code_80222D60(s32 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_80237BBC_code_8022EED0(u8);
 extern s32 D_80096520;
@@ -49,14 +49,14 @@ void func_80056748(void)
     }
     func_800685E4(&menuPickedIds);
     if (*((u8 *)gameState + 0x71) == 2) {
-        var_a0 = func_800EA908(0x74);
+        var_a0 = getHudString(0x74);
         var_a1 = 0x20;
         func_800E6A18(var_a0, var_a1, 0);
     } else {
         temp_v1 = *((u8 *)gameState + 0x70);
         switch (temp_v1) {
         case 9:
-            sprintf(&D_800BBBA8, func_800EA908(0x86), *((u8 *)gameState + 0x6E));
+            sprintf(&D_800BBBA8, getHudString(0x86), *((u8 *)gameState + 0x6E));
             temp_v1_2 = *((u8 *)gameState + 0x6E) + (9 - 9);
             switch (temp_v1_2) {
             case 4:
@@ -72,17 +72,17 @@ void func_80056748(void)
             func_800E6A18(&D_800BBBA8, var_s3, 0);
             break;
         case 3:
-            var_a0 = func_800EA908(0x7B);
+            var_a0 = getHudString(0x7B);
             var_a1 = 0x18;
             func_800E6A18(var_a0, var_a1, 0);
             break;
         case 4:
-            var_a0 = func_800EA908(0x7C);
+            var_a0 = getHudString(0x7C);
             var_a1 = 0x19;
             func_800E6A18(var_a0, var_a1, 0);
             break;
         default:
-            var_a0 = func_800EA908(0x80);
+            var_a0 = getHudString(0x80);
             var_a1 = 0x14;
             func_800E6A18(var_a0, var_a1, 0);
             break;

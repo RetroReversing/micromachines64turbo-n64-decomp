@@ -17,15 +17,15 @@ extern f32 m2c_fbits;
 #endif
 
 s32 isMenuAnimRunning();
-s16 func_80057108();
+s16 getHudSlotValue();
 void startMenuAnim();
-void func_80057B60();
+void drawHudText();
 void func_800591A0();
 s32 func_80068454();
 s32 func_800684A0();
 void func_800E6C9C();
-s32 func_800EA908();
-#define func_800EA908(a) (msg = func_800EA908(a))
+s32 getHudString();
+#define getHudString(a) (msg = getHudString(a))
 #define unset_a2 0
 #define temp_s1_2 temp_s1
 s32 func_800EB0A8();
@@ -106,7 +106,7 @@ s32 func_800ECE78(void) {
     void *temp_s0;
 
     temp_s1 = func_800684A0();
-    temp_s3 = func_80057108((s32) M2C_FIELD(raceHudBase, u8 *, 0x281));
+    temp_s3 = getHudSlotValue((s32) M2C_FIELD(raceHudBase, u8 *, 0x281));
     temp_v0 = temp_s1 ^ D_80107EB0;
     temp_v1 = temp_s1 & 0xFFFF;
     D_80107EB0 = temp_v1;
@@ -313,7 +313,7 @@ s32 func_800ECE78(void) {
             M2C_FIELD(raceHudBase, u16 *, 0x898) = 0x10U;
             D_801080CA = func_800EB1F4((D_801080CA + 1) % 8);
 block_82:
-            func_800EA908(0x21);
+            getHudString(0x21);
             func_800EB0A8((s32) D_801080CA, (s32) *(D_801080CC + D_801080CA));
             func_800FED24_code_800F784C(msg, M2C_FIELD(D_801083E0 + unset_v0 * 20, s32 *, 0));
             goto block_87;
@@ -357,9 +357,9 @@ block_87:
                 temp_s0 += unset_v0 * 64;
                 func_800591A0(M2C_FIELD(temp_s0, s32 *, 0x2A10), raceHudBase + 0x6A);
             }
-            func_800EA908(0x25);
+            getHudString(0x25);
             sprintf(raceHudBase + 6, msg, M2C_FIELD(gameState, u8 *, 0x6F), raceHudBase + 0x6A);
-            func_80057B60(raceHudBase + 6, raceHudBase + 0xA8, 1);
+            drawHudText(raceHudBase + 6, raceHudBase + 0xA8, 1);
         }
         return 0;
     }

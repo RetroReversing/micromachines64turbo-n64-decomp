@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_80057108(u8);                              /* extern */
-M2C_UNK func_800578C4(u8 *, s16, M2C_UNK);          /* extern */
-M2C_UNK func_80057B60(s32, u8 *, M2C_UNK);          /* extern */
+s16 getHudSlotValue(u8);                              /* extern */
+M2C_UNK setHudElementPos(u8 *, s16, M2C_UNK);          /* extern */
+M2C_UNK drawHudText(s32, u8 *, M2C_UNK);          /* extern */
 s32 func_800E6A94();                                /* extern */
 s32 func_800E8B6C(s32);                             /* extern */
-s32 func_800EA908(M2C_UNK);                         /* extern */
+s32 getHudString(M2C_UNK);                         /* extern */
 M2C_UNK func_8022489C_code_80222D60(void *, s16, M2C_UNK); /* extern */
 M2C_UNK func_80224D84_code_80222D60(s32, void *, M2C_UNK); /* extern */
 M2C_UNK func_80225034_code_80222D60(void *, s32, M2C_UNK); /* extern */
@@ -37,9 +37,9 @@ s32 func_80223730_code_80222D60(void) {
 
     var_s2 = 0;
     __base_D_800BBD53 = &D_800BBD53;
-    temp_v0 = func_80057108((*__base_D_800BBD53));
-    { u8 *__fence___base_D_800BBD53; do { __fence___base_D_800BBD53 = __base_D_800BBD53; } while (0); func_800578C4(__fence___base_D_800BBD53 - 0x203, temp_v0, 0); }
-    func_80057B60(func_800EA908(0xC5), __base_D_800BBD53 - 0x203, 0);
+    temp_v0 = getHudSlotValue((*__base_D_800BBD53));
+    { u8 *__fence___base_D_800BBD53; do { __fence___base_D_800BBD53 = __base_D_800BBD53; } while (0); setHudElementPos(__fence___base_D_800BBD53 - 0x203, temp_v0, 0); }
+    drawHudText(getHudString(0xC5), __base_D_800BBD53 - 0x203, 0);
     do {
         temp = (var_s2 * 0x38) + D_800BBC00;
         temp_s0 = temp;

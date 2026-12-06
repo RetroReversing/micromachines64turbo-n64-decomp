@@ -4,7 +4,7 @@ s32 startMenuAnim();
 s32 initHudPanel();
 s32 func_800E6A18();
 s32 func_800E6C9C();
-s32 func_800EA908();
+s32 getHudString();
 s32 func_802248D4_code_80222D60();
 extern char slotTable[];
 extern char D_800BBB70[];
@@ -54,11 +54,11 @@ void func_800E9E58(void) {
     startMenuAnim(menuState + 2, 2, 0x1E, 0, 0x140, 0, 1);
     playSfx(9);
     if (((D_80125591 == 1) | (D_80125591 == 3)) != 0) {
-        var_a0 = func_800EA908(0x88);
+        var_a0 = getHudString(0x88);
         var_a1 = 0x23;
       func_800E6A18(var_a0, var_a1, 0);
     } else {
-        var_a0 = func_800EA908(0x89);
+        var_a0 = getHudString(0x89);
         var_a1 = 0x24;
       func_800E6A18(var_a0, var_a1, 0);
     }

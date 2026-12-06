@@ -1,8 +1,8 @@
-s16 func_80057108(u8);
-s32 func_800578C4(s32 *, s16, s32);
-s32 func_80057B60(s32 *, s32 *, s32);
+s16 getHudSlotValue(u8);
+s32 setHudElementPos(s32 *, s16, s32);
+s32 drawHudText(s32 *, s32 *, s32);
 s32 func_800596B8(void *, s32);
-s32 *func_800EA908(s32);
+s32 *getHudString(s32);
 s32 func_8022489C_code_80222D60(s32 *, s16, s32);
 s32 func_80224D84_code_80222D60(s32 *, u8 *, s32);
 s32 func_80225034_code_80222D60(u8 *, u8, s32);
@@ -59,7 +59,7 @@ void func_80238C30_code_8022EED0(void)
   s32 var_v1;
   void *temp_s0;
   temp_s3 = (s32) &(((func_80238C30_code_8022EED0_view1 *) gameState)->r[*((s8 *) (((s8 *) (&D_800BBF08)) + 0))]);
-  temp_a1 = func_80057108(*((u8 *) (((s8 *) (&D_800BBF08)) + 4)));
+  temp_a1 = getHudSlotValue(*((u8 *) (((s8 *) (&D_800BBF08)) + 4)));
   if ((*((u8 *) (((s8 *) (&D_800BBF08)) + (-3)))) == 6)
   {
     var_v1 = *((u8 *) (((s8 *) (&D_800BBF08)) + (-4)));
@@ -81,24 +81,24 @@ void func_80238C30_code_8022EED0(void)
       case 0:
 
       case 8:
-        func_800578C4(&slotTable, temp_a1, 0);
-        func_80057B60(func_800EA908(0xF6), &slotTable, 0x7FD);
+        setHudElementPos(&slotTable, temp_a1, 0);
+        drawHudText(getHudString(0xF6), &slotTable, 0x7FD);
         func_8022489C_code_80222D60(&D_800BBD58, temp_a1, 0);
         func_8022489C_code_80222D60(&D_800BBD90, temp_a1, 0);
         func_80225034_code_80222D60((&D_800BBF07.unk6) - 0x1B5, D_800BBF07.unk6, 0x1800);
         func_80225034_code_80222D60((&D_800BBF07.unk6) - 0x17D, D_800BBF07.unk6 == 0, 0x1800);
         func_80224D84_code_80222D60(&D_80247AC8, (&D_800BBF07.unk6) - 0x1B5, 0x7FF);
-        var_a0 = func_800EA908(0xF7);
+        var_a0 = getHudString(0xF7);
         var_a1 = (&D_800BBF07.unk6) - 0x17D;
       func_80224D84_code_80222D60(var_a0, var_a1, 0x7FF);
 
         return;
 
       case 9:
-        func_800578C4(&slotTable, temp_a1, 0);
+        setHudElementPos(&slotTable, temp_a1, 0);
         *((s8 *) (((s8 *) D_800BBB6F) + 0)) = 0;
         sprintf(sp10, &D_8022E5E0, D_8025A7B4 + 1);
-        func_80057B60(sp10, D_800BBB6F - 0x1F, 0x7FD);
+        drawHudText(sp10, D_800BBB6F - 0x1F, 0x7FD);
         *((s8 *) (((s8 *) D_800BBB6F) + 0)) = 1;
         func_8022489C_code_80222D60(D_800BBB6F + 0x141, temp_a1, 0);
         func_8022489C_code_80222D60(D_800BBB6F + 0x179, temp_a1, 0);
@@ -134,10 +134,10 @@ void func_80238C30_code_8022EED0(void)
         return;
 
       case 16:
-        func_800578C4(&slotTable, temp_a1, 0);
+        setHudElementPos(&slotTable, temp_a1, 0);
         *((s8 *) (((s8 *) D_800BBB6F) + 0)) = 0;
         sprintf(sp10, &D_8022E670);
-        func_80057B60(sp10, D_800BBB6F - 0x1F, 0x7FD);
+        drawHudText(sp10, D_800BBB6F - 0x1F, 0x7FD);
         *((s8 *) (((s8 *) D_800BBB6F) + 0)) = 1;
         func_8022489C_code_80222D60(D_800BBB6F + 0x259, temp_a1, 0);
         func_8022489C_code_80222D60(D_800BBB6F + 0x291, temp_a1, 0);
@@ -167,49 +167,49 @@ void func_80238C30_code_8022EED0(void)
         return;
 
       case 10:
-        func_800578C4(&slotTable, temp_a1, 0);
+        setHudElementPos(&slotTable, temp_a1, 0);
         var_a1_2 = &slotTable;
-        var_a0_4 = func_800EA908(0x9B);
-        func_80057B60(var_a0_4, var_a1_2, 0x7FD);
+        var_a0_4 = getHudString(0x9B);
+        drawHudText(var_a0_4, var_a1_2, 0x7FD);
         return;
 
       case 11:
-        func_800578C4(&slotTable, temp_a1, 0);
+        setHudElementPos(&slotTable, temp_a1, 0);
         var_a0_4 = &D_8022E6C0;
         var_a1_2 = &slotTable;
-        func_80057B60(var_a0_4, var_a1_2, 0x7FD);
+        drawHudText(var_a0_4, var_a1_2, 0x7FD);
         return;
 
       case 12:
-        func_800578C4(&slotTable, temp_a1, 0);
+        setHudElementPos(&slotTable, temp_a1, 0);
         var_a0_4 = &D_8022E6D0;
         var_a1_2 = &slotTable;
-        func_80057B60(var_a0_4, var_a1_2, 0x7FD);
+        drawHudText(var_a0_4, var_a1_2, 0x7FD);
         return;
 
       case 13:
-        func_800578C4(&slotTable, temp_a1, 0);
+        setHudElementPos(&slotTable, temp_a1, 0);
         var_a0_4 = &D_8022E6DC;
         var_a1_2 = &slotTable;
-        func_80057B60(var_a0_4, var_a1_2, 0x7FD);
+        drawHudText(var_a0_4, var_a1_2, 0x7FD);
         return;
 
       case 15:
-        func_800578C4(&slotTable, temp_a1, 0);
+        setHudElementPos(&slotTable, temp_a1, 0);
         var_a0_4 = &D_8022E6EC;
         var_a1_2 = &slotTable;
-        func_80057B60(var_a0_4, var_a1_2, 0x7FD);
+        drawHudText(var_a0_4, var_a1_2, 0x7FD);
         return;
 
       case 1:
-        func_800578C4(&slotTable, temp_a1, 0);
-        func_80057B60(func_800EA908(0xB5), &slotTable, 0x7FD);
+        setHudElementPos(&slotTable, temp_a1, 0);
+        drawHudText(getHudString(0xB5), &slotTable, 0x7FD);
         func_8022489C_code_80222D60(&D_800BBBD0, temp_a1, 0);
         func_8022489C_code_80222D60(&D_800BBC08, temp_a1, 0);
         func_80225034_code_80222D60((&D_800BBF07.unk6) - 0x33D, D_800BBF07.unk6, 0x1800);
         func_80225034_code_80222D60((&D_800BBF07.unk6) - 0x305, D_800BBF07.unk6 == 0, 0x1800);
-        func_80224D84_code_80222D60(func_800EA908(2), (&D_800BBF07.unk6) - 0x33D, 0x7FF);
-        var_a0 = func_800EA908(3);
+        func_80224D84_code_80222D60(getHudString(2), (&D_800BBF07.unk6) - 0x33D, 0x7FF);
+        var_a0 = getHudString(3);
         var_a1 = (&D_800BBF07.unk6) - 0x305;
         func_80224D84_code_80222D60(var_a0, var_a1, 0x7FF);
 
@@ -221,18 +221,18 @@ void func_80238C30_code_8022EED0(void)
         temp_s2 = var_v0 + gameState;
         func_8022489C_code_80222D60((&D_800BBF07.unk0) - 0x2C7, temp_a1, 0);
         func_8022489C_code_80222D60((&D_800BBF07.unk0) - 0x28F, temp_a1, 0);
-        func_800578C4((&D_800BBF07.unk0) - 0x3B7, temp_a1, 0);
-        func_800578C4((&D_800BBF07.unk0) - 0x397, temp_a1, 0);
-        func_800578C4((&D_800BBF07.unk0) - 0x377, temp_a1, 0);
+        setHudElementPos((&D_800BBF07.unk0) - 0x3B7, temp_a1, 0);
+        setHudElementPos((&D_800BBF07.unk0) - 0x397, temp_a1, 0);
+        setHudElementPos((&D_800BBF07.unk0) - 0x377, temp_a1, 0);
         temp_s0 = (&D_800BBF07.unk0) + 6;
         func_80225034_code_80222D60(((&D_800BBF07.unk0) + 6) - 0x2CD, *((u8 *) (((s8 *) (&D_800BBF07.unk0)) + 6)), 0x1800);
         func_80225034_code_80222D60(((&D_800BBF07.unk0) + 6) - 0x295, (*((u8 *) (((s8 *) (&D_800BBF07.unk0)) + 6))) == 0, 0x1800);
         func_800596B8(((&D_800BBF07.unk0) + 6) - 0x37D, 1);
-        func_80057B60(temp_s3 + 1, (&D_800BBF07.unk0) - 0x377, 0x7FD);
-        sprintf((&D_800BBF07.unk0) - 0xCB, func_800EA908(0x4D), (*temp_s2) + 1);
-        func_80057B60((&D_800BBF07.unk0) - 0xCB, ((&D_800BBF07.unk0) + 6) - 0x39D, 0x7FD);
-        func_80224D84_code_80222D60(func_800EA908(0xBA), (&D_800BBF07.unk0) - 0x2C7, 0x7FF);
-        var_a0 = func_800EA908(0xDE);
+        drawHudText(temp_s3 + 1, (&D_800BBF07.unk0) - 0x377, 0x7FD);
+        sprintf((&D_800BBF07.unk0) - 0xCB, getHudString(0x4D), (*temp_s2) + 1);
+        drawHudText((&D_800BBF07.unk0) - 0xCB, ((&D_800BBF07.unk0) + 6) - 0x39D, 0x7FD);
+        func_80224D84_code_80222D60(getHudString(0xBA), (&D_800BBF07.unk0) - 0x2C7, 0x7FF);
+        var_a0 = getHudString(0xDE);
         var_a1 = (&D_800BBF07.unk0) - 0x28F;
       {
         func_80224D84_code_80222D60(var_a0, var_a1, 0x7FF);
@@ -240,23 +240,23 @@ void func_80238C30_code_8022EED0(void)
       }
 
       case 3:
-        func_800578C4(&slotTable, temp_a1, 0);
+        setHudElementPos(&slotTable, temp_a1, 0);
         var_a1_2 = &slotTable;
-        var_a0_4 = func_800EA908(0x4E);
-        func_80057B60(var_a0_4, var_a1_2, 0x7FD);
+        var_a0_4 = getHudString(0x4E);
+        drawHudText(var_a0_4, var_a1_2, 0x7FD);
         return;
 
       case 14:
-        func_800578C4(&slotTable, temp_a1, 0);
+        setHudElementPos(&slotTable, temp_a1, 0);
         var_a1_2 = &slotTable;
-        var_a0_4 = func_800EA908(0xF8);
-        func_80057B60(var_a0_4, var_a1_2, 0x7FD);
+        var_a0_4 = getHudString(0xF8);
+        drawHudText(var_a0_4, var_a1_2, 0x7FD);
         return;
 
-    default: func_800578C4(&slotTable, temp_a1, 0);
-    func_800578C4(&D_800BBBB0, temp_a1, 0);
-    func_80057B60(func_800EA908(0xB6), &slotTable, 0x7FD);
+    default: setHudElementPos(&slotTable, temp_a1, 0);
+    setHudElementPos(&D_800BBBB0, temp_a1, 0);
+    drawHudText(getHudString(0xB6), &slotTable, 0x7FD);
     var_a0_4 = temp_s3 + 1;
     var_a1_2 = &D_800BBBB0;
-    func_80057B60(var_a0_4, var_a1_2, 0x7FD); break; }
+    drawHudText(var_a0_4, var_a1_2, 0x7FD); break; }
 }

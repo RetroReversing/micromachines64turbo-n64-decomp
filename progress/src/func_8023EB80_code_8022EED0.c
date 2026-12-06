@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 isMenuAnimRunning(u8);                              /* extern */
-s16 func_80057108(u8);                              /* extern */
+s16 getHudSlotValue(u8);                              /* extern */
 M2C_UNK func_8022489C_code_80222D60(void *, s16, M2C_UNK); /* extern */
 extern void *gameState;
 extern u8 D_800BCFAD;
@@ -29,7 +29,7 @@ s32 func_8023EB80_code_8022EED0(void) {
     if (!(isMenuAnimRunning(*__base_D_800BCFAD) & 0xFF)) {
         return 1;
     }
-    func_8022489C_code_80222D60((M2C_FIELD(gameState, u8 *, 0x84) * 0x38) + ((&D_800BCFAD) - 0xDD5), func_80057108(*__base_D_800BCFAD), 0);
+    func_8022489C_code_80222D60((M2C_FIELD(gameState, u8 *, 0x84) * 0x38) + ((&D_800BCFAD) - 0xDD5), getHudSlotValue(*__base_D_800BCFAD), 0);
     return 0;
 }
 

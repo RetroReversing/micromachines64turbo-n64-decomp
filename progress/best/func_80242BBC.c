@@ -27,7 +27,7 @@ s32 func_800684A0(void); /* matched callee */
 void func_8022489C_code_80222D60(void *, s16, s16); /* matched callee */
 s32 func_8023EB80_code_8022EED0(void); /* matched callee */
 void func_80240FB8_code_8022EED0(void); /* matched callee */
-s16 func_80057108(u8);                              /* extern */
+s16 getHudSlotValue(u8);                              /* extern */
 void startMenuAnim(u8 *, s32, s32, s16, s16, s16, u8);
 s32 func_800E6A94();                                /* extern */
 M2C_UNK func_800E6C9C(M2C_UNK, M2C_UNK);            /* extern */
@@ -476,7 +476,7 @@ block_finish:
         return 0;
     case 18:
         if (isMenuAnimRunning((s32) M2C_FIELD(&D_800BCFAD, u8 *, 0)) & 0xFF) {
-            func_8022489C_code_80222D60((M2C_FIELD(&D_800BCFAD, u8 *, -2) * 0x38) + (&D_800BCFAD - 0xD9D), func_80057108(M2C_FIELD(&D_800BCFAD, u8 *, 0)), 0);
+            func_8022489C_code_80222D60((M2C_FIELD(&D_800BCFAD, u8 *, -2) * 0x38) + (&D_800BCFAD - 0xD9D), getHudSlotValue(M2C_FIELD(&D_800BCFAD, u8 *, 0)), 0);
             return 0;
         }
         M2C_FIELD(&D_800BD09E, u8 *, 0) = 0x13U;
@@ -484,7 +484,7 @@ block_finish:
         return 0;
     case 19:
         if (((s32) M2C_FIELD(&D_800BCFAB, u8 *, 0) < (M2C_FIELD(gameState, u8 *, 0x84) - 1)) && (isMenuAnimRunning((s32) M2C_FIELD(&D_800BCFAB, u8 *, 2)) & 0xFF)) {
-            s16 angle = func_80057108(M2C_FIELD(&D_800BCFAB, u8 *, 2));
+            s16 angle = getHudSlotValue(M2C_FIELD(&D_800BCFAB, u8 *, 2));
             var_s0_2 = M2C_FIELD(&D_800BCFAB, u8 *, 0) + 1;
             if (var_s0_2 < (s32) M2C_FIELD(gameState, u8 *, 0x84)) {
                 do {

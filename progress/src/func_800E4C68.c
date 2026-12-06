@@ -14,11 +14,11 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_8004BBC8(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_8004BBE0(M2C_UNK);                     /* extern */
-extern M2C_UNK D_80125000;
+extern M2C_UNK viewportSize;
 
 void func_800E4C68(void) {
     func_8004BBC8(0xA0, 0x78);
     func_8004BBE0(0x100);
-    M2C_FIELD(&D_80125000, s16 *, 0) = 0x140;
-    M2C_FIELD(&D_80125000, s16 *, 2) = 0xF0;
+    M2C_FIELD(&viewportSize, s16 *, 0) = 0x140;
+    M2C_FIELD(&viewportSize, s16 *, 2) = 0xF0;
 }

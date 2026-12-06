@@ -3,14 +3,14 @@ s32 buildTransformMatrix();
 s32 emitObjectDisplayList();
 s32 func_80046020();
 s32 isMenuAnimRunning();
-s16 func_80057108();
+s16 getHudSlotValue();
 s32 startMenuAnim();
 s32 initHudPanel();
-s32 func_80057B60();
+s32 drawHudText();
 s32 func_800684A0();
-s32 func_800EA908();
+s32 getHudString();
 s32 func_800F54FC_code_800F4F08();
-s32 func_800F557C_code_800F4F08();
+s32 updateBlinkPhase();
 s32 func_800F63D8_code_800F4F08();
 s32 func_800F9044_code_800F784C();
 s32 osVirtualToPhysical();
@@ -59,7 +59,7 @@ void func_800F9708_code_800F784C(void)
     case 1:
       if (isMenuAnimRunning(*((u8 *) (((s8 *) raceHudBase) + 0x97A))) & 0xFF)
       {
-        *((s32 *) (((s8 *) raceHudBase) + 0x950)) = (s32) func_80057108(*((u8 *) (((s8 *) raceHudBase) + 0x97A)));
+        *((s32 *) (((s8 *) raceHudBase) + 0x950)) = (s32) getHudSlotValue(*((u8 *) (((s8 *) raceHudBase) + 0x97A)));
       }
       else
       {
@@ -71,7 +71,7 @@ void func_800F9708_code_800F784C(void)
     case 2:
       if (isMenuAnimRunning(*((u8 *) (((s8 *) raceHudBase) + 0x97B))) & 0xFF)
       {
-        *((s32 *) (((s8 *) raceHudBase) + 0xCC)) = (s32) func_80057108(*((u8 *) (((s8 *) raceHudBase) + 0x97B)));
+        *((s32 *) (((s8 *) raceHudBase) + 0xCC)) = (s32) getHudSlotValue(*((u8 *) (((s8 *) raceHudBase) + 0x97B)));
         temp_fv0_2 = (f32) (((f64) D_80125FE4) + D_800CE420);
         D_80125FE4 = temp_fv0_2;
         if (temp_fv0_2 > D_800CE428)
@@ -93,15 +93,15 @@ void func_800F9708_code_800F784C(void)
         startMenuAnim(raceHudBase + 0x97A, 0, 0xF, 0, 0x3E8, 0x4E20, 1);
         startMenuAnim(raceHudBase + 0x97B, 0, 0xF, 0, 0x1F4, 0x190, 1);
       }
-      sprintf(raceHudBase + 6, func_800EA908(0x36), *((u8 *) (((s8 *) raceHudBase) + 0x975)));
-      func_80057B60(raceHudBase + 6, raceHudBase + 0x954, 0);
+      sprintf(raceHudBase + 6, getHudString(0x36), *((u8 *) (((s8 *) raceHudBase) + 0x975)));
+      drawHudText(raceHudBase + 6, raceHudBase + 0x954, 0);
       D_80125FE4 = D_800CE42C;
       break;
     case 4:
       if ((isMenuAnimRunning(*((u8 *) (((s8 *) raceHudBase) + 0x97A))) & 0xFF) || (isMenuAnimRunning(*((u8 *) (((s8 *) raceHudBase) + 0x97B))) & 0xFF))
       {
-        *((s32 *) (((s8 *) raceHudBase) + 0xCC)) = (s32) func_80057108(*((u8 *) (((s8 *) raceHudBase) + 0x97B)));
-        *((s32 *) (((s8 *) raceHudBase) + 0x950)) = (s32) func_80057108(*((u8 *) (((s8 *) raceHudBase) + 0x97A)));
+        *((s32 *) (((s8 *) raceHudBase) + 0xCC)) = (s32) getHudSlotValue(*((u8 *) (((s8 *) raceHudBase) + 0x97B)));
+        *((s32 *) (((s8 *) raceHudBase) + 0x950)) = (s32) getHudSlotValue(*((u8 *) (((s8 *) raceHudBase) + 0x97A)));
         temp_fv0 = (f32) (((f64) D_80125FE4) - D_800CE430);
         D_80125FE4 = temp_fv0;
         if (temp_fv0 < 0.0f)
@@ -198,7 +198,7 @@ void func_800F9708_code_800F784C(void)
     *((s32 *) (((s8 *) temp_v1_12) + 0)) = 0xBD000000;
     *((s32 *) (((s8 *) temp_v1_12) + 4)) = 0;
   }
-  if ((func_800F557C_code_800F4F08() != 0) && ((*((u8 *) (((s8 *) raceHudBase) + 0x977))) == 3))
+  if ((updateBlinkPhase() != 0) && ((*((u8 *) (((s8 *) raceHudBase) + 0x977))) == 3))
   {
     func_800F54FC_code_800F4F08(0xF, 0x41, 0x2D);
   }

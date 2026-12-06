@@ -23,15 +23,15 @@ void func_8004C9D8(s8, s8, s8, s8, u8, u8, u8);
 void func_8004CA54(u8, u8, u8, u8);
 void func_8006E9BC(void *, void *);
 void func_8006E9E4(void *, void *);
-s32 func_800EA908(s16);
+s32 getHudString(s16);
 void func_800F06F0(s32, s32, s32, f32);
-s32 func_800F557C_code_800F4F08(void);
+s32 updateBlinkPhase(void);
 s32 osVirtualToPhysical(s32);
 M2C_UNK buildTransformMatrix(s32 *, s16 *, s16 *, s32);
 M2C_UNK emitObjectDisplayList(void *);
 M2C_UNK addFormattedTextEntry(M2C_UNK *, s16, s16, M2C_UNK, s32, s32, s32, s32, s32, s32);
 s16 func_800576E4(M2C_UNK, M2C_UNK, s32);
-M2C_UNK func_80057B60(M2C_UNK *, s32, M2C_UNK);
+M2C_UNK drawHudText(M2C_UNK *, s32, M2C_UNK);
 s32 func_800589B0(s32);
 M2C_UNK func_8006D9B4();
 M2C_UNK func_8006DD14(void *);
@@ -281,17 +281,17 @@ u8 func_800F0810(u32 arg0, s32 arg1) {
         func_800EABB0(0, 0, 0x140, 0xF0);
         if (M2C_FIELD(gameState, u8 *, 0x71) == 2) {
             u32 obj;
-            sprintf(raceHudBase + 6, func_800EA908(0x11), (((s32) ((obj = arg0 - 0x320) - (u32)raceHudBase) >> 7) & 1) + 1);
+            sprintf(raceHudBase + 6, getHudString(0x11), (((s32) ((obj = arg0 - 0x320) - (u32)raceHudBase) >> 7) & 1) + 1);
             addFormattedTextEntry(&D_800CE130, (s16) (sp9E + ((s32) (0x44 - func_800576E4(3, 0, raceHudBase + 6)) / 2)), (s16) (spA6 - 6), 0, 0, 0, 0, 0, 0, raceHudBase + 6);
         } else {
             addFormattedTextEntry(&D_800CE130, (s16) ((sp9E + ((s32) (0x44 - func_800576E4(3, 0, M2C_FIELD(arg0, s32 *, 0x48))) / 2)) - 1), (s16) (spA6 - 6), 0, 0, 0, 0, 0, 0, M2C_FIELD(arg0, s32 *, 0x48));
         }
         if (M2C_FIELD(arg0, u8 *, 0x78) != 0) {
-            func_80057B60(&D_800CE134, arg0 + 0x28, 0);
+            drawHudText(&D_800CE134, arg0 + 0x28, 0);
         }
         if (sp7F != 0) {
             temp_v0_5 = M2C_FIELD(arg0, u8 *, 0x1C);
-            if (((temp_v0_5 != 3) & (temp_v0_5 != 1)) && (M2C_FIELD(arg0, u8 *, 0x1C) != 2) && (func_800F557C_code_800F4F08() != 0) && (((temp_v0_6 = M2C_FIELD(gameState, u8 *, 0x70), (((temp_v0_6 != 0xB) & (temp_v0_6 != 3)) != 0)) && (M2C_FIELD(gameState, u8 *, 0x70) != 4)) || (M2C_FIELD(gameState, u8 *, 0x296D) == 0))) {
+            if (((temp_v0_5 != 3) & (temp_v0_5 != 1)) && (M2C_FIELD(arg0, u8 *, 0x1C) != 2) && (updateBlinkPhase() != 0) && (((temp_v0_6 = M2C_FIELD(gameState, u8 *, 0x70), (((temp_v0_6 != 0xB) & (temp_v0_6 != 3)) != 0)) && (M2C_FIELD(gameState, u8 *, 0x70) != 4)) || (M2C_FIELD(gameState, u8 *, 0x296D) == 0))) {
                 func_800F5480_code_800F4F08(0x11, (s16) sp9E, (s16) (spA6 + 0x52));
             }
         }

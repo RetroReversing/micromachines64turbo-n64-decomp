@@ -1,9 +1,9 @@
 s32 isMenuAnimRunning();
-s16 func_80057108(u8);
+s16 getHudSlotValue(u8);
 s32 startMenuAnim(void *, s32, s32, s32, s32, s32, s32);
 s32 setHudPanelTint();
-s32 func_800578C4(void *, s16, s16);
-s32 func_80057B60(s32 *, void *, s32);
+s32 setHudElementPos(void *, s16, s16);
+s32 drawHudText(s32 *, void *, s32);
 s32 func_80059160(s32, void *);
 s32 stringLength(void *);
 s32 func_80068454();
@@ -13,9 +13,9 @@ s32 func_800E8A18(u8, s32);
 s32 func_800E8A8C();
 s32 *func_800E8B6C(s32);
 s32 func_800E8BDC(void *, s32, s32);
-s32 *func_800EA908(s32);
+s32 *getHudString(s32);
 s32 func_800F5480_code_800F4F08(s32, s16, s16);
-s32 func_800F557C_code_800F4F08();
+s32 updateBlinkPhase();
 s32 func_800F784C_code_800F784C(s32, s32, s32);
 s32 func_800F7AF8_code_800F784C();
 s32 func_800F844C_code_800F784C(s32);
@@ -134,9 +134,9 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
 
   }
 
-  temp_v0_2 = func_80057108(*((u8 *) (((s8 *) raceHudBase) + 0x6D9)));
-  func_800578C4(raceHudBase + 0x18C, 0, temp_v0_2);
-  func_800578C4(raceHudBase + 0x18C, 0, (s16) (temp_v0_2 - 0x14));
+  temp_v0_2 = getHudSlotValue(*((u8 *) (((s8 *) raceHudBase) + 0x6D9)));
+  setHudElementPos(raceHudBase + 0x18C, 0, temp_v0_2);
+  setHudElementPos(raceHudBase + 0x18C, 0, (s16) (temp_v0_2 - 0x14));
   if ((*((u8 *) (((s8 *) raceHudBase) + 0x6D4))) == 2)
   {
     if (D_801083AA == 0)
@@ -156,11 +156,11 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
         func_800FEE28_code_800F784C();
         *((u8 *) (((s8 *) gameState) + 0x2950)) = (u8) ((*((u8 *) (((s8 *) gameState) + 0x2950))) + 1);
       }
-      func_800578C4(raceHudBase + 0x18C, 0, (s16) (temp_v0_2 - 0xA));
+      setHudElementPos(raceHudBase + 0x18C, 0, (s16) (temp_v0_2 - 0xA));
       if ((D_80108338 == 0) || (((u16) D_801083AA) < 2U))
       {
         *((s8 *) (((s8 *) raceHudBase) + 0x1AB)) = 0;
-        var_a0 = func_800EA908(0x37);
+        var_a0 = getHudString(0x37);
         var_a0_2 = raceHudBase;
         goto block_31;
       }
@@ -168,7 +168,7 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
     else
       if (((*((u8 *) (((s8 *) raceHudBase) + 0x6D4))) == 2) && (D_801083AA != 0))
     {
-      func_800578C4(raceHudBase + 0x18C, 0, (s16) (temp_v0_2 - 0xA));
+      setHudElementPos(raceHudBase + 0x18C, 0, (s16) (temp_v0_2 - 0xA));
     }
     else
     {
@@ -180,7 +180,7 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
     block_29:
     if ((*((u8 *) (((s8 *) raceHudBase) + 0x6D4))) == 3)
     {
-      sprintf(raceHudBase + 6, &D_800CE4F0, func_800EA908(0x38));
+      sprintf(raceHudBase + 6, &D_800CE4F0, getHudString(0x38));
       temp_s0_2 = func_800E8A8C() * 0x14;
       func_80059160(*((s32 *) (((s8 *) (&D_801083DC)) + temp_s0_2)), (stringLength(raceHudBase + 6) + 6) + raceHudBase);
       setHudPanelTint(raceHudBase + 0x18C, 0xFF, 0xFF, 0xFF, 0, 0x1000);
@@ -188,7 +188,7 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
       var_a0_2 = raceHudBase;
       var_a0 = var_a0_2 + 6;
       block_31:
-      func_80057B60(var_a0, var_a0_2 + 0x18C, 0);
+      drawHudText(var_a0, var_a0_2 + 0x18C, 0);
 
       *((s8 *) (((s8 *) raceHudBase) + 0x1AB)) = 1;
     }
@@ -218,8 +218,8 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
   }
   else
   {
-    sprintf(raceHudBase + 6, &D_800CE4F8, temp_fp + 1, func_800EA908(9), (s32) (*((u8 *) (((s8 *) gameState) + 0x2952))));
-    func_80057B60(raceHudBase + 6, raceHudBase + 0x1AC, 0);
+    sprintf(raceHudBase + 6, &D_800CE4F8, temp_fp + 1, getHudString(9), (s32) (*((u8 *) (((s8 *) gameState) + 0x2952))));
+    drawHudText(raceHudBase + 6, raceHudBase + 0x1AC, 0);
     temp_v1_4 = raceHudBase;
     var_s1_2 = 0;
     do
@@ -243,8 +243,8 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
           setHudPanelTint((temp_a0 + 0x30C) + raceHudBase, 0xB4, 0xB4, 0xFF, 0, 0x1000);
         }
         temp_s0_4 = inline_fn(var_s1_2) + 0x30C;
-        func_800578C4(temp_s0_4 + raceHudBase, (s16) saved.x, 0);
-        func_80057B60(func_800E8B6C(var_s1_2), temp_s0_4 + raceHudBase, 0);
+        setHudElementPos(temp_s0_4 + raceHudBase, (s16) saved.x, 0);
+        drawHudText(func_800E8B6C(var_s1_2), temp_s0_4 + raceHudBase, 0);
         var_s2 = 0;
         temp_s4 = var_s1_2 * 0x14;
         loop_43:
@@ -259,7 +259,7 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
               var_v0_3 = var_s0_2 + arg2;
             }
             while (0);
-            if ((var_s2 == (*((u8 *) (((s8 *) gameState) + 0x2951)))) && (((temp_v1_5 = *((u8 *) (((s8 *) raceHudBase) + 0x6D4)), temp_v1_5 == 0)) || (((var_v0_3 = arg2 + var_s0_2, temp_v1_5 == 1)) && ((var_v0_3 = arg2 + var_s0_2, func_800F557C_code_800F4F08() == 0)))))
+            if ((var_s2 == (*((u8 *) (((s8 *) gameState) + 0x2951)))) && (((temp_v1_5 = *((u8 *) (((s8 *) raceHudBase) + 0x6D4)), temp_v1_5 == 0)) || (((var_v0_3 = arg2 + var_s0_2, temp_v1_5 == 1)) && ((var_v0_3 = arg2 + var_s0_2, updateBlinkPhase() == 0)))))
             {
               var_s3 = 3;
               var_s0_2 = inline_fn(var_s2);
@@ -388,7 +388,7 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
       if (((u16) D_801083AA) >= 2U)
       {
         *((s8 *) (((s8 *) raceHudBase) + 0x1AB)) = 0;
-        func_80057B60(&D_800CE504, raceHudBase + 0x18C, 0);
+        drawHudText(&D_800CE504, raceHudBase + 0x18C, 0);
         *((s8 *) (((s8 *) raceHudBase) + 0x1AB)) = 1;
       }
     }

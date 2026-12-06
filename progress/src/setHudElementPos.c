@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800578C4(void *arg0, s16 arg1, s16 arg2) {
+void setHudElementPos(void *arg0, s16 arg1, s16 arg2) {
     s16 temp_a1;
     s16 temp_a2;
     u16 temp_v1_2;

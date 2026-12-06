@@ -17,9 +17,9 @@ extern f32 m2c_fbits;
 #endif
 
 s32 isMenuAnimRunning(u8);                              /* extern */
-s16 func_80057108(u8);                              /* extern */
+s16 getHudSlotValue(u8);                              /* extern */
 s32 func_800684A0();                                /* extern */
-s32 *func_800EA908(s32);                    /* extern */
+s32 *getHudString(s32);                    /* extern */
 s32 func_800F8178_code_800F784C();                  /* extern */
 s32 func_800F8394_code_800F784C();                  /* extern */
 s32 func_800FEE54_code_800F784C(void);        /* extern */
@@ -34,7 +34,7 @@ s32 func_800F844C_code_800F784C(s32 arg0) {
     s16 temp_s0;
     u8 temp_v0;
 
-    temp_s0 = func_80057108((*(u8 *)((s8 *)raceHudBase + 0xFCC)));
+    temp_s0 = getHudSlotValue((*(u8 *)((s8 *)raceHudBase + 0xFCC)));
     temp_s1 = func_800684A0();
     func_8022489C_code_80222D60(raceHudBase + 0x114, -9, temp_s0);
     func_80225034_code_80222D60(raceHudBase + 0x114, (*(u8 *)((s8 *)raceHudBase + 0xFF2)) == 0, 0x1800);
@@ -42,7 +42,7 @@ s32 func_800F844C_code_800F784C(s32 arg0) {
     if (arg0 & 0xFF) {
         func_8022489C_code_80222D60(raceHudBase + 0xDC, -5, temp_s0);
         func_80225034_code_80222D60(raceHudBase + 0xDC, (*(u8 *)((s8 *)raceHudBase + 0xFF2)), 0x1800);
-        func_80224D84_code_80222D60(func_800EA908(5), raceHudBase + 0xDC, 0);
+        func_80224D84_code_80222D60(getHudString(5), raceHudBase + 0xDC, 0);
     }
     if (isMenuAnimRunning((*(u8 *)((s8 *)raceHudBase + 0xFCC))) & 0xFF) {
         return 0;

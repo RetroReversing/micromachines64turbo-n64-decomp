@@ -1,6 +1,6 @@
 s32 func_8004DD60();
-s16 func_80057108(u8);
-s32 func_800578C4(void *, s16, s16);
+s16 getHudSlotValue(u8);
+s32 setHudElementPos(void *, s16, s16);
 s32 func_80058250();
 s32 func_800E6A94();
 s32 func_800F784C_code_800F784C(s32, s32, s32);
@@ -37,19 +37,19 @@ extern u16 D_8010824A;
   u8 playerTypeForExit;
   u32 menuState;
   playerIndex = 0;
-  inputFade = func_80057108(*((u8 *) (((s8 *) raceHudBase) + 0xFCD)));
+  inputFade = getHudSlotValue(*((u8 *) (((s8 *) raceHudBase) + 0xFCD)));
   shiftedInputFade = inputFade << 0x10;
   __repair_call_argument = *((u8 *) (((s8 *) raceHudBase) + 0xFCE));
   do
   {
-    otherInputFade = func_80057108(__repair_call_argument);
+    otherInputFade = getHudSlotValue(__repair_call_argument);
   }
   while (0);
-  func_800578C4(raceHudBase + 0x1CC, 0, otherInputFade);
-  func_800578C4(raceHudBase + 0x1AC, (s16) (-inputFade), 0);
+  setHudElementPos(raceHudBase + 0x1CC, 0, otherInputFade);
+  setHudElementPos(raceHudBase + 0x1AC, (s16) (-inputFade), 0);
   inputFadeValue = shiftedInputFade >> 0x10;
-  func_800578C4(raceHudBase + 0x18C, (s16) inputFadeValue, 0);
-  func_800578C4(raceHudBase + 0x1EC, (s16) inputFadeValue, 0);
+  setHudElementPos(raceHudBase + 0x18C, (s16) inputFadeValue, 0);
+  setHudElementPos(raceHudBase + 0x1EC, (s16) inputFadeValue, 0);
   do
   {
     do
@@ -73,9 +73,9 @@ extern u16 D_8010824A;
       while (0);
     }
     while (0);
-    func_800578C4((playerOffset + 0x20C) + raceHudBase, otherInputFade, 0);
-    func_800578C4((playerOffset + 0x30C) + raceHudBase, otherInputFade, 0);
-    func_800578C4((playerOffset + 0x40C) + raceHudBase, otherInputFade, 0);
+    setHudElementPos((playerOffset + 0x20C) + raceHudBase, otherInputFade, 0);
+    setHudElementPos((playerOffset + 0x30C) + raceHudBase, otherInputFade, 0);
+    setHudElementPos((playerOffset + 0x40C) + raceHudBase, otherInputFade, 0);
     playerIndex += 1;
   }
   while (playerIndex < 8);

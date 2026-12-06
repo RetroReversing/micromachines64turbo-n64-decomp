@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80049C74(void *, void *);              /* extern */
-extern M2C_UNK D_800B37D8;
+extern M2C_UNK viewportOffset;
 
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
@@ -43,10 +43,10 @@ void func_80049A6C(s32 arg0, s16 arg1, void *arg2) {
     u16 i;
 
     d = (s8 *)arg2 + 0xC;
-    a3 = (s16)*(u16 *)&D_800B37D8 / 2;
+    a3 = (s16)*(u16 *)&viewportOffset / 2;
     t0 = (s16)*(u16 *)((s8 *)arg2 + 8) / 2;
     xLo = (a3 - t0) + 3;
-    v1 = (s16)*(u16 *)((s8 *)&D_800B37D8 + 2) / 2;
+    v1 = (s16)*(u16 *)((s8 *)&viewportOffset + 2) / 2;
     a0 = (s16)*(u16 *)((s8 *)arg2 + 0xA) / 2;
     yA = (v1 - a0) + 3;
     xHi = (a3 + t0) - 3;

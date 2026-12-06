@@ -22,9 +22,9 @@ s32 func_80043E4C();
 s32 func_80043E70();
 s32 func_8004DD60();
 s32 isMenuAnimRunning();
-s16 func_80057108();
+s16 getHudSlotValue();
 s32 startMenuAnim();
-s32 func_800588E4();
+s32 getRacerName();
 s8 func_800589B0();
 s32 func_80058A58();
 s32 func_80058C94();
@@ -170,7 +170,7 @@ s32 func_800F3998(void) {
                         var_a0 = var_s0 << 7;
                         temp_s2 = var_a0 + 0x320 + raceHudBase;
                         if (M2C_FIELD(raceHudBase, u16 *, 0x898) != 0) {
-                            var_s4 = func_80057108(M2C_FIELD((raceHudBase + var_a0), u8 *, 0x38A));
+                            var_s4 = getHudSlotValue(M2C_FIELD((raceHudBase + var_a0), u8 *, 0x38A));
                         } else {
                             var_s4 = -0x140;
                         }
@@ -499,7 +499,7 @@ switch_1_19:
                     func_8006D748(M2C_FIELD(raceHudBase, s32 *, 0x390));
                     func_800EBABC();
                     func_800FEE80_code_800F784C();
-                    M2C_FIELD(raceHudBase, s32 *, 0x368) = func_800588E4(0);
+                    M2C_FIELD(raceHudBase, s32 *, 0x368) = getRacerName(0);
                     M2C_FIELD(raceHudBase, s16 *, 0x33E) = (s16) (func_800589B0(0U) & 0xFF);
                     M2C_FIELD(raceHudBase, s32 *, 0x340) = 0x400;
                 }

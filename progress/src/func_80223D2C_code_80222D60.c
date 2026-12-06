@@ -1,11 +1,11 @@
 typedef s32 M2C_UNK;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
-s16 func_80057108(u8);
-void func_800578C4(void *, s16, s16);
-void func_80057B60(u8 *, void *, s32);
+s16 getHudSlotValue(u8);
+void setHudElementPos(void *, s16, s16);
+void drawHudText(u8 *, void *, s32);
 s32 func_800E6A94();
 s32 func_800E8B6C(s32);
-void *func_800EA908(s16);
+void *getHudString(s16);
 M2C_UNK func_800EFB58(void *, M2C_UNK, M2C_UNK);
 void func_8022489C_code_80222D60(void *, s16, s16);
 void func_80224D84_code_80222D60(s32, void *, M2C_UNK);
@@ -45,9 +45,9 @@ s32 func_80223D2C_code_80222D60(void) {
     s32 byte;
     f64 c0, c1, c2, c3;
 
-    func_80057108(M2C_FIELD(&D_800BBE10, u8 *, 0));
-    temp_s3 = func_80057108(M2C_FIELD(&D_800BBE10, u8 *, 1));
-    temp_a0 = func_80057108(M2C_FIELD(&D_800BBE10, u8 *, 2));
+    getHudSlotValue(M2C_FIELD(&D_800BBE10, u8 *, 0));
+    temp_s3 = getHudSlotValue(M2C_FIELD(&D_800BBE10, u8 *, 1));
+    temp_a0 = getHudSlotValue(M2C_FIELD(&D_800BBE10, u8 *, 2));
     a0_val = temp_a0;
     var_a1 = temp_s3 << 0x10;
     byte = M2C_FIELD(&D_800BBE10, u8 *, -2);
@@ -83,8 +83,8 @@ s32 func_80223D2C_code_80222D60(void) {
             var_a1 = temp_s3 << 0x10;
         }
     }
-    func_800578C4(&slotTable, var_a1 >> 0x10, 0);
-    func_80057B60(func_800EA908(0xC5), &slotTable, 0x7FD);
+    setHudElementPos(&slotTable, var_a1 >> 0x10, 0);
+    drawHudText(getHudString(0xC5), &slotTable, 0x7FD);
     var_s1 = 0;
     for (; var_s1 < 7; var_s1++) {
         temp_s0 = (void *)((s8 *)&D_800BBC00 + (((var_s1 * 8) - var_s1) * 8));

@@ -23,7 +23,7 @@ s16 func_8005766C(s32, s32, u8 *);
 s16 func_800576E4(s32, s32, u8 *);
 s32 func_80057A4C(s32, s32, u8, void *, s32);
 
-void func_80057B60(u8 *arg0, void *arg1_in, s32 arg2_in)
+void drawHudText(u8 *arg0, void *arg1_in, s32 arg2_in)
 {
     u8 *p;
     Arg1 *arg1;

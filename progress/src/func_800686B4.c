@@ -1,8 +1,8 @@
 s32 initHudPanel(s32 *, s32, s32, s32, s32, s32, s32, s32);
-s32 func_80057B60(s32 *, s32 *, s32);
+s32 drawHudText(s32 *, s32 *, s32);
 s32 copyString(s32 *, s32 *);
 s32 func_8006862C(s32);
-s32 *func_800EA908(s32);
+s32 *getHudString(s32);
 s32 sprintf(s32 *, s32 *, s32);
 extern s32 D_800271D0;
 extern void *gameState;
@@ -96,13 +96,13 @@ s32 func_800686B4(s32 arg0_in)
     }
     else
     {
-      sprintf(&D_800BD970, func_800EA908(0x4A), var_s3 & 0xFF);
+      sprintf(&D_800BD970, getHudString(0x4A), var_s3 & 0xFF);
       if (arg0 & 0xFF)
       {
-        func_80057B60(func_800EA908(0x4B), &D_800BD950, 0);
+        drawHudText(getHudString(0x4B), &D_800BD950, 0);
       }
     }
-    func_80057B60(&D_800BD970, &D_800BD930, 0);
+    drawHudText(&D_800BD970, &D_800BD930, 0);
     {
       var_v0 = var_s4 & 0xFF;
     }

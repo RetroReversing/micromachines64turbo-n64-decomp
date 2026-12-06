@@ -1,7 +1,7 @@
 s32 isMenuAnimRunning();
-s16 func_80057108();
+s16 getHudSlotValue();
 s32 startMenuAnim();
-s32 func_800578C4();
+s32 setHudElementPos();
 s32 func_800F5CD0_code_800F4F08();
 s32 updateRaceHudStandings();
 s32 func_800F6230_code_800F4F08();
@@ -27,7 +27,7 @@ inline static u32 inline_fn(s8 *arg0)
   s32 highlightOffset;
   s32 selectionPhase;
   baseY = arg2;
-  func_80057108(*((u8 *) (((s8 *) raceHudBase) + 0x84C)));
+  getHudSlotValue(*((u8 *) (((s8 *) raceHudBase) + 0x84C)));
   selectionPhase = *((u8 *) (((s8 *) raceHudBase) + 0x850));
   switch (selectionPhase)
   {
@@ -119,19 +119,19 @@ inline static u32 inline_fn(s8 *arg0)
     if ((selectedPlayer >= objectIndex) && ((highlightAmount = 0, objectIndex == selectedPlayer)))
     {
       highlightOffset = objectIndex << 5;
-      highlightAmount = func_80057108(*((u8 *) (((s8 *) raceHudBase) + 0x84D)));
+      highlightAmount = getHudSlotValue(*((u8 *) (((s8 *) raceHudBase) + 0x84D)));
     }
     else
     {
       highlightOffset = objectIndex << 5;
     }
-    func_800578C4((highlightOffset + 0x54C) + raceHudBase, arg1, highlightAmount);
-    func_800578C4((highlightOffset + 0x64C) + raceHudBase, arg1, highlightAmount);
-    func_800578C4((highlightOffset + 0x74C) + raceHudBase, arg1, highlightAmount);
-    func_800578C4((highlightOffset + 0x20C) + raceHudBase, baseY, 0);
-    func_800578C4((highlightOffset + 0x30C) + raceHudBase, baseY, 0);
+    setHudElementPos((highlightOffset + 0x54C) + raceHudBase, arg1, highlightAmount);
+    setHudElementPos((highlightOffset + 0x64C) + raceHudBase, arg1, highlightAmount);
+    setHudElementPos((highlightOffset + 0x74C) + raceHudBase, arg1, highlightAmount);
+    setHudElementPos((highlightOffset + 0x20C) + raceHudBase, baseY, 0);
+    setHudElementPos((highlightOffset + 0x30C) + raceHudBase, baseY, 0);
     highlightOffset += 0x40C;
-    func_800578C4(highlightOffset + raceHudBase, baseY, 0);
+    setHudElementPos(highlightOffset + raceHudBase, baseY, 0);
   }
 
   func_800FD614_code_800F784C((s8 *) raceHudBase + 0x54C, 3, arg1);
