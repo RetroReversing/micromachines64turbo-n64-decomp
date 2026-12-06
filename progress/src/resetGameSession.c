@@ -30,7 +30,7 @@ M2C_UNK loadRacerAssetBuffers();                            /* extern */
 M2C_UNK loadSessionOverlay();                            /* extern */
 M2C_UNK initSlotFlagBytes();                            /* extern */
 M2C_UNK resetSlotsAndForward();                            /* extern */
-M2C_UNK func_80044E8C();                            /* extern */
+M2C_UNK updateLightDirections();                            /* extern */
 M2C_UNK initSlotDataPool();                            /* extern */
 M2C_UNK resetCameraView(M2C_UNK *);                   /* extern */
 M2C_UNK scanObjectGrids();                            /* extern */
@@ -51,7 +51,7 @@ M2C_UNK clearSideMarkerTable();                            /* extern */
 M2C_UNK initEffectSlotPool();                            /* extern */
 M2C_UNK initObjectNodePool();                            /* extern */
 M2C_UNK spawnRaceStartTimer();                            /* extern */
-M2C_UNK func_800D1A14(s32);                         /* extern */
+M2C_UNK setCourseEnvironment(s32);                         /* extern */
 M2C_UNK setSessionTimers(s32);                         /* extern */
 M2C_UNK startRaceHudPageSound(s32);                         /* extern */
 M2C_UNK initObjectPoolsAndMarkers();                            /* extern */
@@ -125,7 +125,7 @@ void resetGameSession(void) {
     func_8012C910();
     initTrackObjectSlots();
     splitRaceHudPage(&nextMode, &nextSub);
-    func_800D1A14(raceHudPage);
+    setCourseEnvironment(raceHudPage);
     setClearColor(0, 0, 0);
     enterGameMode(nextMode, nextSub);
     func_8012CA88();
@@ -137,7 +137,7 @@ void resetGameSession(void) {
     resetSlotsAndForward();
     initObjectPoolsAndMarkers();
     resetScriptSequence();
-    func_80044E8C();
+    updateLightDirections();
     initNodeFreeList();
     initCameraState(&cameraState);
     func_8005E910();

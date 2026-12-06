@@ -44,7 +44,7 @@ extern s32 D_80132834;
 extern s8 D_80132898;
 extern s32 D_8013289C;
 
-void func_800D1A14(u32 arg0) {
+/* Resets the per-session environment globals, then sets light, fog, audio mix and clear colour for the given course or screen id. */ void setCourseEnvironment(u32 arg0) {
     M2C_UNK var_a0;
     M2C_UNK var_a0_2;
     M2C_UNK var_a0_3;
