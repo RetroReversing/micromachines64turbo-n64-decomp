@@ -1,4 +1,4 @@
-void func_80059528(u8 *arg0, u8 *arg1) {
+void appendString(u8 *arg0, u8 *arg1) {
     u8 *a0;
     u8 *a1;
     s32 v0;

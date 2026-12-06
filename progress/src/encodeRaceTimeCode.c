@@ -9,7 +9,7 @@ typedef struct {
 } E9750Args;
 
 void formatRaceTime(s32, s32, s32);
-void func_80059528(s32, void *);
+void appendString(s32, void *);
 void func_800E52A0(s32, void *, s32, s32 *);
 void encodeSaveCode(s32 *, s32, s32 *);
 extern u8 D_800CDEB0;
@@ -30,8 +30,8 @@ extern u8 D_800CDEB4;
         record.f3 = extraByte;
         func_800E52A0(0, &record, 4, &record.f18);
         encodeSaveCode(&record.f18, 4, &record.f20);
-        func_80059528(outRow, &D_800CDEB0);
-        func_80059528(outRow, &record.f20);
-        func_80059528(outRow, &D_800CDEB4);
+        appendString(outRow, &D_800CDEB0);
+        appendString(outRow, &record.f20);
+        appendString(outRow, &D_800CDEB4);
     }
 }

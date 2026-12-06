@@ -17,7 +17,7 @@ s32 setHudElementPos();
 s32 drawHudText();
 s32 updateMenuTransition();
 s32 encodeRaceTimeCode();
-s32 func_800E9840();
+s32 appendRaceTimeText();
 s32 *getHudString();
 s32 func_8022489C_code_80222D60();
 s32 drawMenuCursor();
@@ -103,13 +103,13 @@ extern u8 D_80125591;
             switch (D_80125591) {
             case 0:
                 bannerOffsetA = (entryId << 6) + 0x2A00;
-                func_800E9840(bannerOffsetA + gameState, D_800BBDD8);
-                func_800E9840(bannerOffsetA + gameState + 0x10, D_800BBDD8 + 0xC8);
+                appendRaceTimeText(bannerOffsetA + gameState, D_800BBDD8);
+                appendRaceTimeText(bannerOffsetA + gameState + 0x10, D_800BBDD8 + 0xC8);
                 break;
             case 1:
                 bannerOffsetB = (entryId << 6) + 0x2A00;
-                func_800E9840(bannerOffsetB + gameState + 0x20, D_800BBDD8);
-                func_800E9840(bannerOffsetB + gameState + 0x30, D_800BBDD8 + 0xC8);
+                appendRaceTimeText(bannerOffsetB + gameState + 0x20, D_800BBDD8);
+                appendRaceTimeText(bannerOffsetB + gameState + 0x30, D_800BBDD8 + 0xC8);
                 break;
             case 2:
                 gameStateCopy = gameState;
