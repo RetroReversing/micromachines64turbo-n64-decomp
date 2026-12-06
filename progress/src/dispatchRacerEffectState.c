@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK startMatchingTriggerEffects(void *);                      /* extern */
-M2C_UNK func_8006F380(void *);                      /* extern */
+M2C_UNK releaseRacerEffectSlots(void *);                      /* extern */
 M2C_UNK func_8006FE80(void *);                      /* extern */
 M2C_UNK func_80070278(void *);                      /* extern */
 M2C_UNK func_80070508(void *);                      /* extern */
@@ -33,7 +33,7 @@ M2C_UNK resolvePendingEvent(void *);                      /* extern */
     effectState = M2C_FIELD(racer, u16 *, 0x24A);
     switch (effectState) {
     case 1:
-        func_8006F380(racer);
+        releaseRacerEffectSlots(racer);
         break;
     case 2:
         func_8006FE80(racer);

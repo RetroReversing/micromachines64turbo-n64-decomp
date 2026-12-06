@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK freeEffectSlot(s32);                         /* extern */
 
-void func_8006F380(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x24A) = 0;
-    freeEffectSlot(M2C_FIELD(arg0, s32 *, 0x25C));
-    freeEffectSlot(M2C_FIELD(arg0, s32 *, 0x260));
+/* Resets the racer's effect state to idle and frees the two effect slots it holds (at 0x25C and 0x260). */ void releaseRacerEffectSlots(void *racer) {
+    M2C_FIELD(racer, s16 *, 0x24A) = 0;
+    freeEffectSlot(M2C_FIELD(racer, s32 *, 0x25C));
+    freeEffectSlot(M2C_FIELD(racer, s32 *, 0x260));
 }
