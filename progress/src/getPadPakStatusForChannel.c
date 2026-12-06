@@ -24,14 +24,14 @@ extern s32 padRequestChannel;
 extern char padReplyQueue[];
 extern char padPakStatus[];
 
-s32 func_80034B90(s32 arg0) {
+/* Asks the pad manager for a controller pak status on one channel, waits for the reply, and returns that channel's stored pak status. */ s32 getPadPakStatusForChannel(s32 channel) {
     s32 sp10;
     s32 sp14;
 
     padRequestType = 9;
-    padRequestChannel = arg0;
+    padRequestChannel = channel;
     osSendMesg(padRequestQueue, &padRequestType, 1);
     osRecvMesg(padReplyQueue, &sp10, 1);
-    sp14 = *(s32 *)((arg0 * 4) + padPakStatus);
+    sp14 = *(s32 *)((channel * 4) + padPakStatus);
     return sp14;
 }

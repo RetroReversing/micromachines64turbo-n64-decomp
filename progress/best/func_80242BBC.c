@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void playSfx(s32); /* matched callee */
-s32 func_80034B90(s32); /* matched callee */
+s32 getPadPakStatusForChannel(s32); /* matched callee */
 void func_800366C8(void); /* matched callee */
 s32 func_800366F0(s32); /* matched callee */
 s32 isMenuAnimRunning(s32); /* matched callee */
@@ -364,7 +364,7 @@ block_151:
             default:
                 return 0;
             case 0:
-                if (func_80034B90((s32) M2C_FIELD(&slotMenuIndex, u8 *, 0)) == 0) {
+                if (getPadPakStatusForChannel((s32) M2C_FIELD(&slotMenuIndex, u8 *, 0)) == 0) {
                     D_80247BC0 = 1;
                     startMenuAnim(&D_800BCFAC, 3, 0x1E, 0, 0, 0x100, 1);
                 } else {

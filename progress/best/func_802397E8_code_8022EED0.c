@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void playSfx(s32); /* matched callee */
-s32 func_80034B90(s32); /* matched callee */
+s32 getPadPakStatusForChannel(s32); /* matched callee */
 void func_800366C8(void); /* matched callee */
 s32 isMenuAnimRunning(s32); /* matched callee */
 s32 getPadHeldButtons(void); /* matched callee */
@@ -227,7 +227,7 @@ block_24:
             playSfx(6);
             switch (D_800BBE38) {
             case 0:
-                if (!func_80034B90(D_8025A7B4)) goto block_91;
+                if (!getPadPakStatusForChannel(D_8025A7B4)) goto block_91;
                 goto block_92;
             case 2:
                 goto transition_10;
@@ -273,7 +273,7 @@ transition_10:
             playSfx(6);
             switch (D_800BBE38) {
             case 0:
-                if (func_80034B90(D_8025A7B4) == 0) {
+                if (getPadPakStatusForChannel(D_8025A7B4) == 0) {
 block_91:
                     D_80247A90 = 1;
                 } else {

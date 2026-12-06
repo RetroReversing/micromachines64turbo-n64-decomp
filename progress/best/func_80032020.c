@@ -10,7 +10,7 @@ typedef s32 M2C_UNK;
 
 void * getPadInput(void);
 void func_80033744(u8 *);
-s32 func_80034B90(s32);
+s32 getPadPakStatusForChannel(s32);
 void refreshPadPak(s32);
 s32 checkPadState(s32);
 void func_800366C8(void);
@@ -273,7 +273,7 @@ block_235:
             }
         } else if (D_80093B66 != 0) {
             D_80093B66 = 0;
-            D_80093B6C = func_80034B90(D_80093B74);
+            D_80093B6C = getPadPakStatusForChannel(D_80093B74);
         } else if (D_80093B67 == 2) {
             D_800AF8A4 = 0;
         } else {
@@ -359,7 +359,7 @@ block_62:
             }
         } else if (M2C_FIELD(&D_80093B68, u8 *, 1) != 0) {
             M2C_FIELD(&D_80093B68, u8 *, 1) = 0U;
-            D_80093B6C = func_80034B90(D_80093B74);
+            D_80093B6C = getPadPakStatusForChannel(D_80093B74);
         } else if (M2C_FIELD(sp2C, u16 *, 6) & 0x1000 & 0xFFFF) {
             if (D_80093B6A == 0) {
                 D_800AF8A4 = 7;
