@@ -13,7 +13,7 @@ s32 *func_800E909C(u8);
 s32 *getHudString(s32);
 s32 func_800EB0A8(s32, s32);
 s32 func_800EC880(void *, s32);
-s32 func_800EC968(void *, s32);
+s32 formatRacerStatusText(void *, s32);
 s32 func_800ECE78();
 s32 func_800EDE28(u8, s16, s16);
 s32 sprintf();
@@ -298,11 +298,11 @@ s32 func_800EE494(void)
         {
           func_800EC880(raceHudBase + 6, 0);
           drawHudText(raceHudBase + 6, raceHudBase + 0xE8, 1);
-          func_800EC968(raceHudBase + 6, 0);
+          formatRacerStatusText(raceHudBase + 6, 0);
           drawHudText(raceHudBase + 6, raceHudBase + 0x108, 1);
           func_800EC880(raceHudBase + 6, 1);
           drawHudText(raceHudBase + 6, raceHudBase + 0x128, 1);
-          func_800EC968(raceHudBase + 6, 1);
+          formatRacerStatusText(raceHudBase + 6, 1);
           drawHudText(raceHudBase + 6, raceHudBase + 0x148, 1);
         }
         temp_v1_4 = *((u8 *) (((char *) gameState) + 0x70));
