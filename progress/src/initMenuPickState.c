@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK clearMenuPickSlots(void *);                      /* extern */
 extern void *gameState;
 
-void func_800599AC(void) {
+/* Clears the menu pick slots and sets the menu state fields in gameState to their initial values. */ void initMenuPickState(void) {
     clearMenuPickSlots(gameState + 0x79);
     M2C_FIELD(gameState, s8 *, 0x71) = 1;
     M2C_FIELD(gameState, s8 *, 0x70) = 0xC;
