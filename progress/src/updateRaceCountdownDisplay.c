@@ -17,19 +17,19 @@ M2C_UNK func_80066838(s32, M2C_UNK);                /* extern */
 M2C_UNK freeObjectNode(void *);                      /* extern */
 s32 getHudString(M2C_UNK);                         /* extern */
 
-void func_800D17E4(void *arg0) {
-    u16 temp_v0;
+/* Ticks down a race countdown timer, flashes the countdown HUD text during its final window, and frees the node when the timer runs out. */ void updateRaceCountdownDisplay(void *countdown) {
+    u16 timer;
   s32 __repair_narrow_temp_v0;
 
-    temp_v0 = M2C_FIELD(arg0, u16 *, 0xC) - 1;
-    M2C_FIELD(arg0, u16 *, 0xC) = temp_v0;
-    __repair_narrow_temp_v0 = (s16) temp_v0;
+    timer = M2C_FIELD(countdown, u16 *, 0xC) - 1;
+    M2C_FIELD(countdown, u16 *, 0xC) = timer;
+    __repair_narrow_temp_v0 = (s16) timer;
     if ((u32) ((__repair_narrow_temp_v0 & 0xF) - 7) < 9U) {
         setTextDrawParams(2, 1, 0, 0, 0, 0, 0);
         func_80066838(getHudString(0x6F), 0x40);
         func_80066838(getHudString(0x70), 0x50);
     }
     if (__repair_narrow_temp_v0 <= 0) {
-        freeObjectNode(arg0);
+        freeObjectNode(countdown);
     }
 }
