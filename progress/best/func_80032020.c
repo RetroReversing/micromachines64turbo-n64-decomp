@@ -9,7 +9,7 @@ typedef s32 M2C_UNK;
 #endif
 
 void * getPadInput(void);
-void func_80033744(u8 *);
+void appendTextString(u8 *);
 s32 getPadPakStatusForChannel(s32);
 void refreshPadPak(s32);
 s32 checkPadState(s32);
@@ -57,7 +57,7 @@ extern u8 D_80093B73;
 extern s32 D_80093B74;
 extern u16 D_80093B78;
 extern M2C_UNK D_80093B7A;
-extern M2C_UNK *D_800AF6B0;
+extern M2C_UNK *textBufferCursor;
 extern s32 D_800AF898;
 extern s32 D_800AF89C;
 extern s32 D_800AF8A0;
@@ -88,7 +88,7 @@ loop_1:
         sp34 += 1;
         goto loop_1;
     }
-    D_800AF6B0 = &D_80093A94;
+    textBufferCursor = &D_80093A94;
     if (M2C_FIELD(sp2C, u16 *, 8) & 0x1000 & 0xFFFF) {
         D_80093A91 = 1;
     }
