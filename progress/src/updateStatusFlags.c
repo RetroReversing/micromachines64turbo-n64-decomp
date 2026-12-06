@@ -1,7 +1,7 @@
 s8 func_800EB0A8();
 s32 func_800EB104();
 u8 func_800EB1F4();
-s32 func_800EB23C();
+s32 fillHudGroupIds();
 extern void *gameState;
 extern u8 hudFoundGroup;
 extern char hudFoundEntry[];
@@ -187,7 +187,7 @@ __repair_literal = 0x10;
       stateByte2 = *((u8 *) (((s8 *) gameState) + 0x70));
       if (((((stateByte2 == 6) | (stateByte2 == 4)) != 0) && ((*((u8 *) (((s8 *) gameState) + 0x2950))) == 6)) && (D_80108225 != 0))
     {
-      func_800EB23C(pendingCount);
+      fillHudGroupIds(pendingCount);
       D_80108225 = 0;
     }
       break;

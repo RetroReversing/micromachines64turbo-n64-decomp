@@ -4006,6 +4006,15 @@
   "score_after": 100
  },
  {
+  "function": "updateOrbitingObject",
+  "text": "Small-model attempt at func_800D89B8: 2 tries.\n  best 7 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 7 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 167 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 647 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1855 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nScore 448 -> 232 -> 7 (own profile gcc-2.7.2-kmc -O1 -g). Removed the __repair_hoisted do-while fence (its s1 register made the frame and the store base wrong) and loaded the record pointer once (rec) before the final halfword store. Left: the frame is 0x30 where the target is 0x38; the target's sp28 sits at 0x28 with 8 bytes unused below it (an unused pad array is refused, so not added).",
+  "by": "manual-5ca8ce57f6004012",
+  "created_at": 1795791411.014792,
+  "score_before": 448,
+  "score_after": 7,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:8a6f8791fe3e2221f0d8e6d0320c023a980a424699b348c9a0b3e20e8e0cf9a7"
+ },
+ {
   "function": "osPfsInitPak",
   "text": "Small-model attempt at func_8007E920: 1 tries.\n  best 5830 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 6185 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 6185 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 6345 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 6345 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\nSaved 765 under own profile. One clean rewrite from the target's branches scores 5830 (the return and branch structure is wrong on the early exits, not just spelling); not pursued further in this run. Left: rewrite the libultra pack-check branches (sp10/sp30 buffers, the 0x1C/0x1E checksum compare) one exit at a time from the saved best.",
   "by": "manual-7e80fa9862bd4292",
@@ -6427,7 +6436,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:1ab07c48a8fc7a4d76988701c22ed41d2394590401e5ec796e59b920fa69a1b2"
  },
  {
-  "function": "func_800EB23C",
+  "function": "fillHudGroupIds",
   "text": "Best 820 (19 rows, all regalloc). Target: s3=arg0, s1=outer, s2=(u8)s1 via andi, s4=hoisted(s2!=0) via sltu, s0=dup flag, a1=(u8)s1 bound, a2=table base; draft tests s2, puts flag in s4 and phi in s0, base in v0. Compiler map favours sn-n64-272-0001 (draft 760 there vs 820 current). D_80096A0C is a pointer, field 0x2954; D_80125FA8 byte table; caller passes one arg only (draft's arg1 bogus). Tried pointer type, decl order, >0U, phi->var_s1, explicit var_s4, do/while backedge, clean typed rewrite (2040) - none improved. Restart from 1c3e337c2f00d99b831b.\npointer/type, decl order, >0U, phi->var_s1, explicit var_s4, do/while, clean rewrite\nnone improved; best stayed 820",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795911375.38817,
@@ -11637,7 +11646,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:00219ecda7ec0ebea728a1882c072766b2d509b9bf3d6c1d88c114e2c01fca47"
  },
  {
-  "function": "func_800EB23C",
+  "function": "fillHudGroupIds",
   "text": "haiku-3 session, final: a cleaned rewrite of the handed-off draft scores 1381 under the function's own profile and 1285 under sn-n64-272-0001. Both are worse than the saved 820 (own profile) and 760 (sn-n64-272-0001). The cleanup lost the hoisted `s2 != 0` structure: target keeps s1 as the outer counter, computes `andi $s2,$s1,0xff`, then `sltu $s4,$zero,$s2` for the hoist, and has a frame with sw $ra at 0x24 and s4 at 0x20. Our rewrite has sw $ra at 0x20 and no s4 hoist. Next step: start from the saved 820 candidate (get_candidate base saved_best), not this rewrite, and change only the hoisted test to a u32 local `nz = var_s2 != 0` before the inner loop.",
   "by": "claude-haiku-3",
   "created_at": 1795920578.1567612,
@@ -12344,7 +12353,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
  },
  {
-  "function": "func_800EB23C",
+  "function": "fillHudGroupIds",
   "text": "Stopping early: two clean rewrites scored 1565 and 1498, both far worse than the saved 820. Both allocate a 5th callee-saved register (arg0 copy plus the hoisted s2!=0 flag), giving a 0x30 frame where the target has 0x28. Next step: start from saved 820 and keep arg0 in s3 without a separate copy, then test the hoist as `s4 = (s2 != 0)` before the inner loop only.",
   "by": "claude-haiku-1",
   "created_at": 1795921633.7368,
@@ -13020,7 +13029,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7a7c71506d489ecb02dc4dd7a9b4c0ba8cfb3a1cb4e02d917f3a30ecadf2b908"
  },
  {
-  "function": "func_800EB23C",
+  "function": "fillHudGroupIds",
   "text": "Session haiku-5 (claude-haiku-5-5): 3 more compiles, none better than saved 820. Clean rewrites from the target asm (s1 counter, s2 = s1 byte index, s4 = (s2!=0) hoisted outside the retry do-while, inner for over k<s1 setting s0) score 1953 (u8 s1/s2/k), 2103 (u8 s1 with while loop), 1953 (s32 s0/s4/k). All add a 6th callee-saved register (copy of arg0 into s5, or s3 holding a copy), giving frame 0x30 instead of the target's 0x28, and the hoisted s4 gets moved to s5/s3. Next step: keep arg0 live in $s3 with no copy by making the modulo the only use of arg0 and dropping the separate r temp (e.g. store `D_80125FA8[func_80058C94() % arg0]` directly into the byte), then check whether s4 is still a 5th reg; or start from saved 820 under try_compiler sn-n64-272-0001 (760) as the brief suggests.",
   "by": "claude-haiku-2",
   "created_at": 1795922621.8347242,
@@ -16518,7 +16527,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7e2816f4ddd480847b6c516dcc022a9be1324b96c7bb51452dd89beafa30b972"
  },
  {
-  "function": "func_800EB23C",
+  "function": "fillHudGroupIds",
   "text": "Hit 6/6 move-on with best 820 (saved_best, rev 1c3e337c2f00d99b831b). Target needs s0=var_s0 (duplicate flag), s1=var_s1, s2=var_s2, s3=arg0, s4=(var_s2!=0) hoisted at outer-loop head; best has s3/s1/s2 correct but var_s0 in s4 and `beqz s2` instead of `sltu s4,zero,s2`+`beqz s4`, plus a missing `move a1,s2` and an extra `move a2,v0`. Clean rewrites (dropping __repair_entry_var_s1, adding explicit var_s4 and var_s3=arg0 copy, declaration order s0..s4) scored 885/865/860: they rotate allocation (arg0\u2192s2, var_s2\u2192s0, var_s0\u2192s3) and emit `move s2,s1` instead of target's `andi s2,s1,0xff`. Compiler experiments on best: current gcc-2.8.1-pm-sn-as -O1 = 820, sn-n64-272-0001 -O1 = 760, sn-n64-272-0004/0006 = 1883, KMC -O2 -g = 1945; current profile is the best of these, so source/allocation is the blocker, not flags.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795937002.40061,
@@ -25736,7 +25745,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4e2448071deaf12260864e5723713c687a67aed416e0336841e133eff2429c79"
  },
  {
-  "function": "func_800EB23C",
+  "function": "fillHudGroupIds",
   "text": "Target s-regs: s0=flag, s1=counter, s2=(u8)s1, s3=arg0, s4=(s2!=0) hoisted. Saved best has flag in s4 and no hoist. Any 6th live var grows frame to 0x30. sn-n64-272-0001 profile gave 915 on clean rewrite; compiler map says that profile may be correct.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795975698.3925471,
@@ -28214,7 +28223,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
  },
  {
-  "function": "func_800EB23C",
+  "function": "fillHudGroupIds",
   "text": "Best score 670 under the function's own profile (gcc-2.8.1-pm-sn-as), revision b26fb4df604cb535f4f0; same source scores 510 (92.3%) under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float via try_compiler. Remaining diff is almost entirely register allocation: target has found=$s0, i=$s1, var=$s2, divisor=$s3, cond=$s4; current build has i=$s0, var=$s1, divisor=$s2, found=$s3, cond=$s4. Also target's inner-loop backedge is `bnez $v0` (ours `bnel`), target has `move $a1,$s2` right after the lw of D_80096A0C (ours emits an extra `move $v1,$s1` after the sb). Tried: explicit `cond` u32 hoisted variable (790->670/510), removing __repair_entry_var_s1 (helped), moving var_s0 init to top (no change), declaration reorder (no change), converting inner do-while to for (much worse, 1095), try_local_repairs (all worse or equal). The 1100+ auto repair proposals and 3800 trials on old revisions are exhausted; start from this clean source, not the old m2c scaffold.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1795992693.76592,
@@ -28546,7 +28555,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:df55bf838a9c2996f7cf6a1626292f91753abaa4eed4a87adf49c0d23cd7dd77"
  },
  {
-  "function": "func_800EB23C",
+  "function": "fillHudGroupIds",
   "text": "Best C saved at revision 9145af819e6640472b95: score 5 under sn-n64-272-0001 (ONE register diff); gcc-2.8.1 profile gives 200. Target `move $a1,$s2; addu $a0,$a0,$s2; div $zero,$v0,$s3`; ours `move $a1,$s2; addu $a0,$a0,$a1`. All else identical. TRIED (no help): 6 declaration orders, u32/s32 var_s2/var_a1, register hints, block-scoped var_s2, goto loop (swaps s0/s1), flags (-g, -mgp32/-mfp32, -mel, -G8, -O2, many -fno-*), compilers 0004/0006/970404/281/kmc/as0004. KEY: adding `off = var_s2` at OUTER loop top and using `off` as store index gives correct `addu $a0,$a0,$s2` but creates `move $s5,$s2`, `move $a1,$s5`, frame 0x30 (score 373). u16 var_s2 also fixes addu but emits `andi $a1,$s2,0xffff` (score 205). Register-asm pinning rejected by harness.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1795994415.632436,
@@ -29290,7 +29299,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b55434c71874f9aa8ff3332a9d933c3802b9adcc218b80c0778cdb0f1b09ee40"
  },
  {
-  "function": "func_800EB23C",
+  "function": "fillHudGroupIds",
   "text": "Best C at revision 9145af819e6640472b95 scores 5 (99.9%) under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float but 200 under the function's current gcc-2.8.1-pm-sn-as profile. compiler_map: 8/12 nearest matched neighbours use sn-n64 0001. Only one diff under sn-n64: target `lw $a0,D_80096A0C; move $a1,$s2; addu $a0,$a0,$s2; div $zero,$v0,$s3` vs ours `move $a1,$s2; addu $a0,$a0,$a1`. GCC CSEs var_s2 into var_a1 for the store pointer. TRIED (no help): base removed; base as u8*/s32*/struct*; struct vals[] indexing; var_s2 as u8/u16/u32; var_a1 as u32; masked expressions `(var_s2&0xFF)` and `(s32)(u8)var_s2` (score 19/205 \u2014 addu uses $s2 but frame grows to 0x30 or an extra `andi $a1,$s2,0xff` appears); ptr staging before var_a1 assignment (score 60 \u2014 addu uses $s2 but `move` lands after `addu`); var_a1 assigned before the call (6 s-regs, frame 0x30); var_a1 from `(var_s1&0xFF)`; statement reorders; -g/-fno-cse-skip-blocks/-fno-schedule-insns/-fno-expensive-optimizations. suggest() refused to switch profile until exact under sn-n64. Target loop recomputes `andi $a1,$s1,0xff` each iteration and qualifies the first one to `move $a1,$s2`.\nexpression masks/casts, ptr staging, declaration order, type narrowing, struct indexing, flags\nAll variants stayed at score 5, 19, 60, 65, 205 or worse under sn-n64; the sole remaining good diff is `addu $a0,$a0,$a1` vs target `addu $a0,$a0,$s2` with move already correct.",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1795999018.71021,
@@ -36376,7 +36385,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:ae27ee5d8783ed8c158061d9ecd437d3d174a779e10b519ffc2566f86a54de50"
  },
  {
-  "function": "func_800EB23C",
+  "function": "fillHudGroupIds",
   "text": "Compiler-map note: this address range builds with sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (project profile wrongly says gcc-2.8.1-pm-sn-as). Under 0001 the saved C minus the do{}while(0) wrapper around the store scores 5; under the project profile the same C scores 165. The only remaining 0001 diff is `addu a0,a0,s2` (target) vs `addu a0,a0,a1` (ours): GCC CSEs `var_a1 = var_s2` with the store index. Variants measured: (a) `store = base + var_s2;` before `var_a1 = var_s2;` => score 60, both target insns present but order reversed; (b) `var_a1 = var_s2 & 0xFF;` => score 200, store reg correct but `andi a1,s2,0xff` instead of `move a1,s2`; (c) u8 var_s2, pointer-typed var_a1, declaration reorder, outer-loop copy, all flags variants, other compilers => worse or unchanged. Need a plain copy `move a1,s2` that is not CSE'd into the store address.\n\nBest verified: saved_best ba1eb44c (score 165 under project profile gcc-2.8.1-pm-sn-as). Under compiler-map profile sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, same C with the do{}while(0) store wrapper removed scores 5 (only `addu a0,a0,a1` vs target `addu a0,a0,s2`). Score-60 variant with `store = base + var_s2;` before `var_a1 = var_s2;` emits both target instructions but in reverse order. Score-200 variant `var_a1 = var_s2 & 0xFF;` fixes the store register but emits `andi a1,s2,0xff` instead of `move a1,s2`. Flags, other compilers, declaration order, outer-loop copy, pointer-typed/u8 locals all explored without improvement. See add_note for details.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1796039756.984224,
@@ -37197,7 +37206,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:23bc95e51bb967b9877c87df73a2b3fb874677b80ec9e44da1617cf8d24099fe"
  },
  {
-  "function": "func_800EB23C",
+  "function": "fillHudGroupIds",
   "text": "[Released without compiling it once; notes not checked by a compile.] Compiler map: this range is built by sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, while this function's own profile is gcc-2.8.1-pm-sn-as. Under 0001 the saved C minus the do{}while(0) wrapper around the store scores 5 (one register); under the function's profile the same C scores 165. Best source (score 5 under 0001): same as saved candidate but `base = D_80096A0C; var_a1 = var_s2; M2C_FIELD((base + var_s2), u8*, 0x2954) = (u8)*(D_80125FA8 + (temp_v0 % arg0));` with no do-while wrapper. Only remaining diff: target `addu a0,a0,s2` vs ours `addu a0,a0,a1` (immediately after `move a1,s2` and the D_80096A0C load). GCC CSE/coalescing replaces the store's var_s2 with the var_a1 copy. Tried and judged under 0001: no-base local (65, copy hoisted before base load), store index `(var_s1 & 0xFF)` (418, extra andi in s4), `var_a1 = var_s1 & 0xFF` (245, andi a1 + s0/s1 swap), m2c draft with cached var_v1 (1280), direct `if (var_s2 != 0)` (401), moving the copy before/after the store or inside if (435, bnel + missing move), second copy var_a2 (5), u32/u8 types and register keyword (5), (void)var_s2 and `var_s2 = var_a1` after store (60/290), do{}while(0) around the copy (45, s1/s2 swapped), u8* base array indexing (5, `addu a0,a1,a0`), declaration-order permutations (5), other SN64 compilers (0004/0006/970404/281 much worse), flags -fno-cse-follow-jumps/-fno-strength-reduce/-fno-gcse/-fno-schedule-insns/-fno-peephole/-mgp32 (5), -O2/-O3 (1505), -fno-cse/-fno-regmove/-fno-combine rejected. No source spelling found that keeps s2 as the store index while emitting `move a1,s2`.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1796045641.802301,
@@ -37517,7 +37526,7 @@
   "score_after": 8975
  },
  {
-  "function": "func_800EB23C",
+  "function": "fillHudGroupIds",
   "text": "Best under sn-n64-272-0001 (compiler map says this is the real compiler): score 5 with plain C (one reg diff: target store addr `addu a0,a0,s2`, ours `addu a0,a0,a1`). Wrapping `var_a1 = var_s2;` in `do { ... } while (0);` keeps a1 distinct and fixes the store but swaps s1/s2 (score 45). Adding a second wrapper on top `var_s2 = var_s1 & 0xFF;` gives score 40: s1=counter correct, but s0=var_s0 and s2=masked are swapped. Target allocation: s0=var_s0, s1=counter, s2=masked, s3=arg0, s4=cond. Wrapper effects are NOT additive (adding var_s0 wrappers reverted to 45). Under the function's own profile gcc-2.8.1 best is 165 (nothing found near). Do not repeat: pointer indirection on index (spills, 612), duplicate var_t copy (CSEs, 5), store_ptr local (CSEs, 5), u8/u16 var_a1 (adds andi, 425/1143), cond from var_s1&0xFF (extra move, 140).\n\n[Released without compiling it once; notes not checked by a compile.] Hard near-match. Best C under sn-n64-272-0001 (true compiler per map) is score 40: plain score-5 C plus `do { var_s2 = var_s1 & 0xFF; } while (0);` at outer-loop top and `do { var_a1 = var_s2; } while (0);` before the store. Target allocation s0=var_s0, s1=counter, s2=masked; score-40 has s1 right but s0/s2 swapped. Wrapper effects not additive. gcc-2.8.1 flags not the issue. If exact, use suggest(compiler=sn-n64-272-0001, flags=-G0 -mips3 -O1 -mgas -meb -mhard-float) with that source.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1796047896.345124,
@@ -38207,7 +38216,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:064eccadf4c503b56b04e037db6c23d03d7bebb1ab373c04da5c5556e303c537"
  },
  {
-  "function": "func_800EB23C",
+  "function": "fillHudGroupIds",
   "text": "Hard CSE/regalloc case. Real compiler is sn-n64-272-0001 (map + 8/12 neighbours), own profile gcc-2.8.1. Plain C scores 5 under 0001 (only addu a0,a0,a1 vs target addu a0,a0,s2). See next_experiment.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1796053170.6364238,
@@ -39756,7 +39765,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:7e2816f4ddd480847b6c516dcc022a9be1324b96c7bb51452dd89beafa30b972"
  },
  {
-  "function": "func_800EB23C",
+  "function": "fillHudGroupIds",
   "text": "Verified one-register SN 0001 -O1 diff using trial 5bbc28abe5e5b1cae69e. Same score 5 under 0001-as0004; CSE/peephole toggle tests had no effect. Address-before-copy forms and natural struct-loop rewrites were worse. Current judge scores 195 on that plain source (s3/s4 and return epilogue also differ), so the 165 saved source was restored.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796410752.7523992,
@@ -41121,7 +41130,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:7e2816f4ddd480847b6c516dcc022a9be1324b96c7bb51452dd89beafa30b972"
  },
  {
-  "function": "func_800EB23C",
+  "function": "fillHudGroupIds",
   "text": "Moving the index copy after the store worsened 165\u2192625, masking anew for the copy gave 405, and subtraction of negation was identical. Named repair families declined because the field macro obscures the body. Next step: expand the field macros verbatim and probe scratch-role repair on the expanded source.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796425000.111338,
@@ -41959,7 +41968,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4e2448071deaf12260864e5723713c687a67aed416e0336841e133eff2429c79"
  },
  {
-  "function": "func_800EB23C",
+  "function": "fillHudGroupIds",
   "text": "Expanding all fields preserved score 165, and scratch-role probes still declined. Explicit SN 0001 -O1 slot-before-copy variants scored 60 or 435; narrow index types and volatile store worsened; moving the copy inside the do block kept score 5. Remaining SN -O1 row is store address addu using a1 instead of s2; normal profile also differs at return. Next step: inspect cse/combine RTL for when a1 replaces s2.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796430825.989743,
@@ -55579,12 +55588,12 @@
   "score_after": 124181
  },
  {
-  "function": "updateOrbitingObject",
-  "text": "Small-model attempt at func_800D89B8: 2 tries.\n  best 7 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 7 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 167 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 647 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1855 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nScore 448 -> 232 -> 7 (own profile gcc-2.7.2-kmc -O1 -g). Removed the __repair_hoisted do-while fence (its s1 register made the frame and the store base wrong) and loaded the record pointer once (rec) before the final halfword store. Left: the frame is 0x30 where the target is 0x38; the target's sp28 sits at 0x28 with 8 bytes unused below it (an unused pad array is refused, so not added).",
-  "by": "manual-5ca8ce57f6004012",
-  "created_at": 1795791411.014792,
-  "score_before": 448,
-  "score_after": 7,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:8a6f8791fe3e2221f0d8e6d0320c023a980a424699b348c9a0b3e20e8e0cf9a7"
+  "function": "func_800302A4",
+  "text": "Defined arg2 fallback rechecked at 130, versus saved 120 with known uninitialized read. Prologue confirms s5 receives a2 while s6 is merely saved; do not infer the s6 store is arg2 without further evidence. Alternate signed slot and volume expressions score 130\u2013420.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796538855.310902,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  }
 ]
