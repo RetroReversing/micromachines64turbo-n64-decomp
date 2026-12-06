@@ -3394,6 +3394,22 @@
   "score_after": 140
  },
  {
+  "function": "loadRacerBoundaryRecord",
+  "text": "Small-model attempt at func_8004F9A0: 2 tries.\n  best 190 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 190 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 190 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 650 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3115 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nTried: the else branch's global pointer taken at the top of the branch (190 under the own profile, against 135 saved: the else block now matches but the target keeps arg0 in $a1 and the global pointer in $a0, the reverse of ours), and the same with a local source pointer (190, same register swap). Not matched; the saved 135 kept.",
+  "by": "manual-0efd718023444415",
+  "created_at": 1795775062.808177,
+  "score_before": 135,
+  "score_after": 135
+ },
+ {
+  "function": "loadRacerBoundaryRecord",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8004F9A0: 2 tries.\n  best 190 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 190 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 190 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 650 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3115 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nTried: the else branch's global pointer taken at the top of the branch (190 under the own profile, against 135 saved: the else block now matches but the target keeps arg0 in $a1 and the global pointer in $a0, the reverse of ours), and the same with a local source pointer (190, same register swap). Not matched; the saved 135 kept.",
+  "by": "manual-0efd718023444415",
+  "created_at": 1795775066.6370602,
+  "score_before": 135,
+  "score_after": 135
+ },
+ {
   "function": "applyPhysicsTuning",
   "text": "Small-model attempt at func_80039244: 5 tries.\n  best 120 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 495 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1540 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1720 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 2640 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved best 120 under own profile. Tried: folding else-arm offset into one expression (465); one shared s16 local for both arms (120, no change); target join shape with a middle arm of shifts (850, frame grew to 0x30); hoisted join locals (865, frame 0x30). Remaining diff: else arm lh into $v1 instead of $v0 and an extra sll after the join; the target's join is one addu/sll block entered by j from the D_802082C4 arm.",
   "by": "manual-b8ec5f8939f74771",
@@ -6116,7 +6132,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:d64df07e59e12ed972461024615ab428fe31476838ed33ff51cfdb93a6284d95"
  },
  {
-  "function": "func_80051A38",
+  "function": "findNearestSegmentInCell",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 24; 4 differing rows (4 register; advisory).\nTarget: addiu $v0, $a3, -1\nCandidate: addiu $v1, $a3, -1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = andi $v0, $v0, 0xc0\n  = beqz $v0, 0xec\nr T: addiu $v0, $a3, -1 | C: addiu $v1, $a3, -1\n  = lbu $v0, ($a2)\n  = lbu $v1, 2($a2)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match: revision a43ea256d87302dc997d scores 20 (65/65 insns, 4 register-only diffs). Source: m2c-shaped body with `s32 cen_x/cen_y/off_x/off_y` locals read in that order just inside `if (var_a3 != 0)` (this fixes the earlier 852C/851C hoist-order mismatch), dx/dy additions first, then `var_a0 -= off_x`, dx<0 test, `var_v1 -= off_y`, dy<0 test. Only remaining diff: GCC puts var_v0 in $v1 but target puts it in $v0 (`addiu $v0,$a3,-1` twice, `move $a3,$v0`, `sll $v0,$v0,0x10`). Tried and rejected: s16/u32/register-qualified var_v0, declaration reorder, removing the duplicate decrement (score 235), `(s16)var_v0` condition, self-shift `var_v0 <<= 16` (score 25), try_local_repairs allocation_schedule_bridge (no change), compiler_experiments with -O2/-fno-schedule-insns/as0004/0004/gcc-2.8.1-pm/970404 (none exact). Next step: find a source form that lets lreg/greg allocate var_v0 to hard reg 2, e.g. make the bottom `sll` a self-assignment of the same pseudo or restructure the final while test.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795907140.9754722,
@@ -10373,7 +10389,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1a228c90c69bb84f026009a021d2b9da16e6c100631ab16d3c79aab98da26e8b"
  },
  {
-  "function": "func_80051A38",
+  "function": "findNearestSegmentInCell",
   "text": "Release reason: 20 is the plateau for the register-only diff after 14+ local repair trials and the decl-order swap; handoff notes already recorded above (best revision 0017eecce5cb; try loop-temp lifetime change next).",
   "by": "claude-haiku-6",
   "created_at": 1795918844.9093068,
@@ -55588,21 +55604,5 @@
   "score_before": 8760,
   "score_after": 8760,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:66164dd9a98de967726f39920aab4d367e02326be86fce7966d3199cf9b558f6"
- },
- {
-  "function": "loadRacerBoundaryRecord",
-  "text": "Small-model attempt at func_8004F9A0: 2 tries.\n  best 190 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 190 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 190 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 650 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3115 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nTried: the else branch's global pointer taken at the top of the branch (190 under the own profile, against 135 saved: the else block now matches but the target keeps arg0 in $a1 and the global pointer in $a0, the reverse of ours), and the same with a local source pointer (190, same register swap). Not matched; the saved 135 kept.",
-  "by": "manual-0efd718023444415",
-  "created_at": 1795775062.808177,
-  "score_before": 135,
-  "score_after": 135
- },
- {
-  "function": "loadRacerBoundaryRecord",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8004F9A0: 2 tries.\n  best 190 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 190 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 190 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 650 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3115 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nTried: the else branch's global pointer taken at the top of the branch (190 under the own profile, against 135 saved: the else block now matches but the target keeps arg0 in $a1 and the global pointer in $a0, the reverse of ours), and the same with a local source pointer (190, same register swap). Not matched; the saved 135 kept.",
-  "by": "manual-0efd718023444415",
-  "created_at": 1795775066.6370602,
-  "score_before": 135,
-  "score_after": 135
  }
 ]

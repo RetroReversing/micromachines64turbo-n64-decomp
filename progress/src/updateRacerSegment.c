@@ -6,15 +6,15 @@ extern s32 gridPos;
 extern u16 racerHeading;
 extern s32 cellIndex;
 extern s16 bestDistance;
-extern s16 D_800B84D0;
+extern s16 bestSegmentDir;
 extern void *bestSegment;
 extern s32 racerX;
 extern s32 racerZ;
-extern s16 *D_800B8514;
-extern u16 D_800B851C;
-extern u16 D_800B851E;
-extern u16 D_800B852A;
-extern u16 D_800B852C;
+extern s16 *segmentGrid;
+extern u16 racerGridX;
+extern u16 racerGridZ;
+extern u16 cellOffsetX;
+extern u16 cellOffsetZ;
 extern s16 D_800B8530;
 extern s16 D_800B8532;
 extern u16 D_800B853E;
@@ -58,8 +58,8 @@ s32 updateRacerSegment(void)
   {
     xOffset += 0x7F;
   }
-  D_800B851C = (u16) (xOffset >> 7);
-  D_800B851E = (u16) (((s32) (racerZ & 0x1FFF)) / 128);
+  racerGridX = (u16) (xOffset >> 7);
+  racerGridZ = (u16) (((s32) (racerZ & 0x1FFF)) / 128);
   D_800B8530 = (s16) (*((u8 *) (((char *) currentSegment) + 2)));
   D_800B8540 = (s16) (*((u8 *) (((char *) currentSegment) + 1)));
   D_800B8532 = (s16) (*((u8 *) (((char *) currentSegment) + 3)));
@@ -82,7 +82,7 @@ s32 updateRacerSegment(void)
   }
   if (D_800B8540 == 0)
   {
-    cellIndex -= *D_800B8514;
+    cellIndex -= *segmentGrid;
     bumpZ = 0x40;
     cellsZ += 1;
   }
@@ -98,15 +98,15 @@ s32 updateRacerSegment(void)
   D_800B8530 = ((u16) D_800B8530) + bumpX;
   D_800B8540 = ((u16) D_800B8540) + bumpZ;
   D_800B8532 = ((u16) D_800B8532) + bumpZ;
-  D_800B851C += bumpX;
-  D_800B851E += bumpZ;
+  racerGridX += bumpX;
+  racerGridZ += bumpZ;
   bestDistance = 0xFF;
-  D_800B852C = 0;
+  cellOffsetZ = 0;
   if ((cellsZ << 0x10) != 0)
   {
     do
     {
-      D_800B852A = 0;
+      cellOffsetX = 0;
       colsLeft = cellsX;
       if (cellsX != 0)
       {
@@ -114,14 +114,14 @@ s32 updateRacerSegment(void)
         {
           scanSegmentCell();
           cellIndex += 1;
-          D_800B852A += 0x40;
+          cellOffsetX += 0x40;
           colsLeftNext = colsLeft - 1;
           colsLeft = colsLeftNext;
         }
         while ((colsLeftNext << 0x10) != 0);
       }
-      cellIndex += (*D_800B8514) - cellsX;
-      D_800B852C += 0x40;
+      cellIndex += (*segmentGrid) - cellsX;
+      cellOffsetZ += 0x40;
       cellsZ -= 1;
     }
     while (cellsZ != 0);
@@ -132,7 +132,7 @@ s32 updateRacerSegment(void)
   }
   if (((*((u8 *) (((char *) bestSegment) + 0))) == (*((u8 *) (((char *) bestSegment) + 2)))) || ((*((u8 *) (((char *) bestSegment) + 1))) == (*((u8 *) (((char *) bestSegment) + 3)))))
   {
-    headingValue = *((u16 *) (D_80095D38 + (D_800B84D0 * 2)));
+    headingValue = *((u16 *) (D_80095D38 + (bestSegmentDir * 2)));
     block_23:
     racerHeading = headingValue;
 

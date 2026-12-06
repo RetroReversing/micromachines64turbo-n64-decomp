@@ -16,8 +16,8 @@ extern u16 racerLineSlopeB;
 extern u16 D_800B84E4;
 extern s32 racerBoundaryX;
 extern s32 racerBoundaryZ;
-extern s16 D_800B852A;
-extern s16 D_800B852C;
+extern s16 cellOffsetX;
+extern s16 cellOffsetZ;
 extern s16 D_800B8534;
 extern s16 D_800B8538;
 extern s16 D_800B8542;
@@ -35,29 +35,29 @@ extern s16 D_800B8544;
     int scaledX;
 
     boundaryXPtr = (s32 *)((s8 *)&racerBoundaryX + 0);
-    scaledX = ((*(u8 *)((s8 *)arg0 + 0)) << 7) + D_800B852A;
+    scaledX = ((*(u8 *)((s8 *)arg0 + 0)) << 7) + cellOffsetX;
     temp_v0 = scaledX;
     (*boundaryXPtr) = temp_v0;
     D_800B8542 = (s16) temp_v0;
-    temp_v0_2 = ((*(u8 *)((s8 *)arg0 + 2)) << 7) + D_800B852A;
+    temp_v0_2 = ((*(u8 *)((s8 *)arg0 + 2)) << 7) + cellOffsetX;
     (*(s32 *)((s8 *)&racerBoundaryX + 8)) = temp_v0_2;
     D_800B8534 = (s16) temp_v0_2;
     temp_v0_3 = (*(u8 *)((s8 *)arg0 + 4));
     D_800B84E4 = (u16) temp_v0_3;
     if (temp_v0_3 & 0x20) {
-        temp_v0_4 = ((*(u8 *)((s8 *)arg0 + 3)) << 7) + D_800B852C;
+        temp_v0_4 = ((*(u8 *)((s8 *)arg0 + 3)) << 7) + cellOffsetZ;
         (*(s32 *)((s8 *)&racerBoundaryX + 4)) = temp_v0_4;
         D_800B8538 = (s16) temp_v0_4;
-        temp_v0_5 = ((*(u8 *)((s8 *)arg0 + 1)) << 7) + D_800B852C;
+        temp_v0_5 = ((*(u8 *)((s8 *)arg0 + 1)) << 7) + cellOffsetZ;
         { (*(s32 *)((s8 *)&racerBoundaryX + 0xC)) = temp_v0_5; }
         { { { D_800B8544 = (s16) temp_v0_5; } } }
     } else {
         s32 *boundaryZPtr;
         boundaryZPtr = (s32 *)((s8 *)&racerBoundaryZ + 0);
-        temp_v0_6 = ((*(u8 *)((s8 *)arg0 + 1)) << 7) + D_800B852C;
+        temp_v0_6 = ((*(u8 *)((s8 *)arg0 + 1)) << 7) + cellOffsetZ;
         (*boundaryZPtr) = temp_v0_6;
         D_800B8544 = (s16) temp_v0_6;
-        temp_v0_7 = ((*(u8 *)((s8 *)arg0 + 3)) << 7) + D_800B852C;
+        temp_v0_7 = ((*(u8 *)((s8 *)arg0 + 3)) << 7) + cellOffsetZ;
         (*(s32 *)((s8 *)boundaryZPtr + 8)) = temp_v0_7;
         D_800B8538 = (s16) temp_v0_7;
     }

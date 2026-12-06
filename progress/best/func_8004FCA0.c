@@ -14,10 +14,10 @@ extern u16 D_800B84F2;
 extern s32 D_800B84F4;
 extern u16 D_800B84F6;
 extern s32 tieCellEntry;
-extern void *D_800B8514;
+extern void *segmentGrid;
 extern u8 bestTargetInitDone;
-extern u16 D_800B852A;
-extern u16 D_800B852C;
+extern u16 cellOffsetX;
+extern u16 cellOffsetZ;
 extern u16 D_800B8530;
 extern u16 D_800B8532;
 extern u16 D_800B853E;
@@ -77,11 +77,11 @@ unsigned int __repair_phase_var_v0;
     D_800B8540 = var_v0_2;
     temp = D_800B842A & (((s32) (~inline_fn())) >> 0x1F);
     temp_v0 = temp;
-    if (temp_v0 < (*((s16 *) (((char *) D_800B8514) + 0))))
+    if (temp_v0 < (*((s16 *) (((char *) segmentGrid) + 0))))
     {
       temp_v0_2 = (((s16) D_800B8530) / 8192) + D_800B842A;
       var_s5 = temp_v0_2;
-      temp_v1 = *((s16 *) (((char *) D_800B8514) + 0));
+      temp_v1 = *((s16 *) (((char *) segmentGrid) + 0));
       if (temp_v0_2 >= temp_v1)
       {
         var_s5 = temp_v1 - 1;
@@ -90,11 +90,11 @@ unsigned int __repair_phase_var_v0;
       {
         temp = D_800B842C & (((s32) (~((s16) D_800B842C))) >> 0x1F);
         temp_v0_3 = temp;
-        if (temp_v0_3 < (*((s16 *) (((char *) D_800B8514) + 2))))
+        if (temp_v0_3 < (*((s16 *) (((char *) segmentGrid) + 2))))
         {
           temp_v0_4 = (((s16) D_800B8532) / 8192) + D_800B842C;
           var_a1 = temp_v0_4;
-          temp_v1_2 = *((s16 *) (((char *) D_800B8514) + 2));
+          temp_v1_2 = *((s16 *) (((char *) segmentGrid) + 2));
           if (temp_v0_4 >= temp_v1_2)
           {
             var_a1 = temp_v1_2 - 1;
@@ -106,7 +106,7 @@ unsigned int __repair_phase_var_v0;
             do
             {
               temp_v0_3_copy = temp_v0_3;
-              temp = (temp_v0_3_copy - ((s16) D_800B842C)); D_800B852C = temp << 0xD;
+              temp = (temp_v0_3_copy - ((s16) D_800B842C)); cellOffsetZ = temp << 0xD;
             }
             while (0);
             do
@@ -126,7 +126,7 @@ unsigned int __repair_phase_var_v0;
             {
               for (;;)
               {
-                D_800B852A = (temp_v0 - inline_fn()) << 0xD;
+                cellOffsetX = (temp_v0 - inline_fn()) << 0xD;
                 do
                 {
                   do
@@ -139,13 +139,13 @@ unsigned int __repair_phase_var_v0;
                   {
                     for (;;)
                     {
-                      cellIndex = ((*((s16 *) (((char *) D_800B8514) + 0))) * var_s2) + var_s0;
+                      cellIndex = ((*((s16 *) (((char *) segmentGrid) + 0))) * var_s2) + var_s0;
                       selectContainingCell();
                       if (stopOnFirstSelect != 0)
                       {
                         goto block_20;
                       }
-                      D_800B852A += 0x2000; temp_v0_5 = var_s0 + 1; var_s0 = temp_v0_5;
+                      cellOffsetX += 0x2000; temp_v0_5 = var_s0 + 1; var_s0 = temp_v0_5;
                       if (var_s5 < temp_v0_5)
                       {
                         goto block_22;
@@ -156,7 +156,7 @@ unsigned int __repair_phase_var_v0;
 
                   }
                   block_22:
-                  D_800B852C += 0x2000;
+                  cellOffsetZ += 0x2000;
 
                 }
                 while (0);

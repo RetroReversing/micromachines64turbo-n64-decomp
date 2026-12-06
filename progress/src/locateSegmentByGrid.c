@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 updateRacerSegment();
-s32 func_80051A38();
+s32 findNearestSegmentInCell();
 extern char D_80095D40[];
 extern char D_80095D44[];
 extern void *currentSegment;
@@ -21,15 +21,15 @@ extern s32 gridPos;
 extern u16 racerHeading;
 extern s32 cellIndex;
 extern s16 bestDistance;
-extern u16 D_800B84D0;
+extern u16 bestSegmentDir;
 extern void *bestSegment;
 extern s32 racerX;
 extern s32 racerZ;
-extern void *D_800B8514;
-extern u16 D_800B851C;
-extern s16 D_800B851E;
-extern u16 D_800B852A;
-extern u16 D_800B852C;
+extern void *segmentGrid;
+extern u16 racerGridX;
+extern s16 racerGridZ;
+extern u16 cellOffsetX;
+extern u16 cellOffsetZ;
 
 /* Finds the track segment nearest the racer by scanning the 3x3 grid cells around its position, stores the best one, and sets the racer heading. Returns 1 when a segment was found. */ s32 locateSegmentByGrid(void) {
     s16 prevRow;
@@ -53,11 +53,11 @@ extern u16 D_800B852C;
     s32 gridCol;
 
     racerXMasked = (s32) (racerX & 0x1FFF);
-    D_800B851C = (racerXMasked / 128) + 0x40;
+    racerGridX = (racerXMasked / 128) + 0x40;
     racerZMasked = (s32) (racerZ & 0x1FFF);
     temp_v0 = racerZMasked / 128;
-    D_800B851E = temp_v0 + 0x40;
-    gridWidth = (s16)(M2C_FIELD(D_800B8514, s16 *, 0));
+    racerGridZ = temp_v0 + 0x40;
+    gridWidth = (s16)(M2C_FIELD(segmentGrid, s16 *, 0));
     gridRow = (s32) gridPos / gridWidth;
     gridCol = (s32) gridPos % gridWidth;
     cellCol = (s16) gridCol;
@@ -67,12 +67,12 @@ extern u16 D_800B852C;
     rowsToScan = 3;
     if ((s16) prevRow < 0) {
         rowsToScan = 2;
-        D_800B851E = (s16) temp_v0;
+        racerGridZ = (s16) temp_v0;
         cellRow = 0;
     }
     {
         s32 a1s = cellRow;
-        if ((M2C_FIELD(D_800B8514, s16 *, 2) - 2) < a1s) {
+        if ((M2C_FIELD(segmentGrid, s16 *, 2) - 2) < a1s) {
             rowsToScan -= 1;
         }
     }
@@ -80,47 +80,47 @@ extern u16 D_800B852C;
     cellCol = prevCol;
     if ((s16) prevCol < 0) {
         colsToScan -= 1;
-        D_800B851C -= 0x40;
+        racerGridX -= 0x40;
         cellCol = 0;
     }
     var_v1 = cellCol << 0x10;
     cellColClamped = var_v1 >> 0x10;
-    if ((M2C_FIELD(D_800B8514, s16 *, 0) - 2) < cellColClamped) {
+    if ((M2C_FIELD(segmentGrid, s16 *, 0) - 2) < cellColClamped) {
         colsToScan -= 1;
     }
-    cellIndex = (cellRow * M2C_FIELD(D_800B8514, s16 *, 0)) + cellCol;
+    cellIndex = (cellRow * M2C_FIELD(segmentGrid, s16 *, 0)) + cellCol;
     bestDistance = 0xFF;
-    D_800B852C = 0;
+    cellOffsetZ = 0;
     if ((rowsToScan << 0x10) != 0) {
         s32 temp_v0_4_a1;
         do {
-            D_800B852A = 0;
+            cellOffsetX = 0;
             colsLeft = colsToScan;
             if (colsToScan != 0) {
                 do {
-                    func_80051A38();
+                    findNearestSegmentInCell();
                     cellIndex += 1;
-                    D_800B852A += 0x40;
+                    cellOffsetX += 0x40;
                     temp_v0_5 = colsLeft - 1;
                     colsLeft = temp_v0_5;
                 } while ((temp_v0_5 << 0x10) != 0);
             }
-            cellIndex += M2C_FIELD(D_800B8514, s16 *, 0) - colsToScan;
-            D_800B852C += 0x40;
+            cellIndex += M2C_FIELD(segmentGrid, s16 *, 0) - colsToScan;
+            cellOffsetZ += 0x40;
             rowsToScan = rowsToScan - 1;
         } while ((rowsToScan << 0x10) != 0);
     }
     found = 0;
     if (bestDistance != 0xFF) {
         if (M2C_FIELD(bestSegment, u8 *, 0) == M2C_FIELD(bestSegment, u8 *, 2)) {
-            headingValue = *(u16 *)(D_80095D44 + ((D_800B84D0 & 1) * 2));
+            headingValue = *(u16 *)(D_80095D44 + ((bestSegmentDir & 1) * 2));
             goto block_19;
         }
         if (M2C_FIELD(bestSegment, u8 *, 1) == M2C_FIELD(bestSegment, u8 *, 3)) {
             currentSegment = bestSegment;
             return updateRacerSegment(bestSegment) & 0xFF;
         }
-        headingValue = *(u16 *)(D_80095D40 + (((s32) (D_800B84D0 << 0x10) >> 0x11) * 2));
+        headingValue = *(u16 *)(D_80095D40 + (((s32) (bestSegmentDir << 0x10) >> 0x11) * 2));
 block_19:
         racerHeading = headingValue;
         found = 1;

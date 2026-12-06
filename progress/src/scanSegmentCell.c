@@ -1,21 +1,21 @@
-extern void *D_800B8514;
+extern void *segmentGrid;
 extern s32 cellIndex;
 extern s32 currentSegment[];
-extern u16 D_800B852A;
-extern u16 D_800B852C;
+extern u16 cellOffsetX;
+extern u16 cellOffsetZ;
 extern s16 D_800B853E;
 extern s16 D_800B8530;
 extern s16 D_800B8532;
 extern s16 D_800B8540;
-extern u16 D_800B851C;
-extern s16 D_800B851E;
+extern u16 racerGridX;
+extern s16 racerGridZ;
 extern s16 D_800B8534;
 extern s16 D_800B8542;
 extern s16 D_800B8538;
 extern s16 D_800B8544;
 extern s16 bestDistance;
 extern void *bestSegment;
-extern s16 D_800B84D0;
+extern s16 bestSegmentDir;
 
 int abs(int);
 
@@ -42,20 +42,20 @@ void scanSegmentCell(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     s16 segCount;
     s32 pad[10];
 
-    seg = ((s32 *) (*((s32 *) ((u8 *) D_800B8514 + 8))))[cellIndex];
-    segCount = *((u8 *) (*((s32 *) ((u8 *) D_800B8514 + 0x14))) + cellIndex);
+    seg = ((s32 *) (*((s32 *) ((u8 *) segmentGrid + 8))))[cellIndex];
+    segCount = *((u8 *) (*((s32 *) ((u8 *) segmentGrid + 0x14))) + cellIndex);
     do { do { if (segCount == 0) { return; } } while (0); } while (0);
-    subX = D_800B852A;
-    subZ = D_800B852C;
+    subX = cellOffsetX;
+    subZ = cellOffsetZ;
     minX = D_800B853E;
     maxX = D_800B8530;
     maxZ = D_800B8532;
     minZ = D_800B8540;
-    cellX = D_800B851C;
+    cellX = racerGridX;
     dir = arg3;
     dxToMin = cellX - minX;
     dxToMax = maxX - cellX;
-    cellZ = D_800B851E;
+    cellZ = racerGridZ;
     do { cellZ16 = (s16)cellZ; } while (0);
     do { dzToMin = cellZ16 - minZ; dzToMax = maxZ - cellZ16;
     cellX16 = (s16) cellX;
@@ -145,7 +145,7 @@ do {
             {
                 bestDistance = dist;
                 bestSegment = (void *) seg;
-                D_800B84D0 = dir;
+                bestSegmentDir = dir;
             }
         }
         segCount--;

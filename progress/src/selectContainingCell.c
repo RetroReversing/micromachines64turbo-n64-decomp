@@ -6,9 +6,9 @@ extern s32 cellIndex;
 extern s32 D_800B84B0;
 extern u8 stopOnFirstSelect;
 extern s16 D_800B84E4;
-extern void *D_800B8514;
-extern s16 D_800B852A;
-extern s16 D_800B852C;
+extern void *segmentGrid;
+extern s16 cellOffsetX;
+extern s16 cellOffsetZ;
 extern s16 D_800B8530;
 extern s16 D_800B8532;
 extern s16 D_800B853E;
@@ -22,12 +22,12 @@ extern s16 D_800B8540;
     s32 cellsLeft;
     void *cellEntry;
 
-    maxX = (D_800B853E - D_800B852A) >> 7;
-    minX = (D_800B8530 - D_800B852A) >> 7;
-    maxZ = (D_800B8540 - D_800B852C) >> 7;
-    minZ = (D_800B8532 - D_800B852C) >> 7;
-    cellEntry = (void *) ((s32 *) *(s32 *)((s8 *)D_800B8514 + 8))[cellIndex];
-    cellsLeft = *(u8 *)((s8 *)*(s32 *)((s8 *)D_800B8514 + 0x14) + cellIndex);
+    maxX = (D_800B853E - cellOffsetX) >> 7;
+    minX = (D_800B8530 - cellOffsetX) >> 7;
+    maxZ = (D_800B8540 - cellOffsetZ) >> 7;
+    minZ = (D_800B8532 - cellOffsetZ) >> 7;
+    cellEntry = (void *) ((s32 *) *(s32 *)((s8 *)segmentGrid + 8))[cellIndex];
+    cellsLeft = *(u8 *)((s8 *)*(s32 *)((s8 *)segmentGrid + 0x14) + cellIndex);
     if (cellsLeft > 0) {
         do {
             if ((minX >= (s32) *(u8 *)((s8 *)cellEntry + 0)) && ((s32) *(u8 *)((s8 *)cellEntry + 2) >= maxX) && (minZ >= (s32) *(u8 *)((s8 *)cellEntry + 1)) && ((s32) *(u8 *)((s8 *)cellEntry + 3) >= maxZ)) {

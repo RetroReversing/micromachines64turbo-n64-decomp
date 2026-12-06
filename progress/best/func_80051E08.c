@@ -20,7 +20,7 @@ extern s32 scratchPosX;
 extern s32 scratchPosZ;
 extern s16 trackInRangeFlag;
 extern s32 vehicleMoveDelta;
-extern void *D_800B8514;
+extern void *segmentGrid;
 extern s16 D_800B8536;
 extern s16 D_800B8550;
 extern void *trackObjectList;
@@ -76,7 +76,7 @@ void func_80051E08(void *arg0)
         if ((((__repair_phase_temp_a0 < temp_a2) && (temp_a2 < temp_v1)) && (__repair_phase_temp_a0 < temp_a1)) && (temp_a1 < temp_v1))
         {
           temp_v0 = ((*((s32 *) (((s8 *) var_s0) + 0x10))) * 0x18) + ((u8 *)&D_80209528);
-          D_800B8514 = temp_v0;
+          segmentGrid = temp_v0;
           if ((*((s32 *) (((s8 *) temp_v0) + 0x14))) != 0)
           {
             *((s16 *) (((s8 *) (&D_800B8400)) + 0)) = (s16) inline_fn(temp_a2);
@@ -84,8 +84,8 @@ void func_80051E08(void *arg0)
             setTransformOrigin(&viewCamera, temp_a1, temp_a2);
             loadTransformMatrix(var_s0 + 0x24);
             transformPointByMatrix(&D_800B8400, &D_800B8410);
-            scratchPosX = (((*((s16 *) (((s8 *) D_800B8514) + 4))) * 8) + (*((s32 *) (((s8 *) (&D_800B8410)) + 0)))) * 0x10;
-            scratchPosZ = (((*((s16 *) (((s8 *) D_800B8514) + 6))) * 8) + (*((s32 *) (((s8 *) (&D_800B8410)) + 4)))) * 0x10;
+            scratchPosX = (((*((s16 *) (((s8 *) segmentGrid) + 4))) * 8) + (*((s32 *) (((s8 *) (&D_800B8410)) + 0)))) * 0x10;
+            scratchPosZ = (((*((s16 *) (((s8 *) segmentGrid) + 6))) * 8) + (*((s32 *) (((s8 *) (&D_800B8410)) + 4)))) * 0x10;
             transformPointByMatrix(&vehicleMoveDelta, &D_800B8410);
             *((u16 *) (((s8 *) (&vehicleMoveDelta)) + 0)) = (u16) D_800B8412;
             *((u16 *) (((s8 *) (&vehicleMoveDelta)) + 2)) = (u16) (*((u16 *) (((s8 *) (&D_800B8410)) + 6)));
@@ -95,10 +95,10 @@ void func_80051E08(void *arg0)
               D_800B8536 = 1;
               trackInRangeFlag = 1;
             }
-            { s32 v = D_800B8428; v *= *(s32 *)((s8 *)D_800B8514 + 0xC); D_800B8428 = v >> 12; }
-            temp_a1_2 = inline_fn((s32) scratchPosX) - (((u16) (*((s16 *) (((s8 *) D_800B8514) + 4)))) * 8);
+            { s32 v = D_800B8428; v *= *(s32 *)((s8 *)segmentGrid + 0xC); D_800B8428 = v >> 12; }
+            temp_a1_2 = inline_fn((s32) scratchPosX) - (((u16) (*((s16 *) (((s8 *) segmentGrid) + 4)))) * 8);
             *((s16 *) (((s8 *) (&D_800B8400)) + 0)) = temp_a1_2;
-            *((s16 *) (((s8 *) (&D_800B8400)) + 2)) = (s16) (inline_fn((s32) scratchPosZ) - (((u16) (*((s16 *) (((s8 *) D_800B8514) + 6)))) * 8));
+            *((s16 *) (((s8 *) (&D_800B8400)) + 2)) = (s16) (inline_fn((s32) scratchPosZ) - (((u16) (*((s16 *) (((s8 *) segmentGrid) + 6)))) * 8));
             if (trackInRangeFlag != 0)
             {
               *((s16 *) (((s8 *) (&D_800B8400)) + 0)) = (s16) (((s32) ((s16)temp_a1_2 * 0x1064)) / 4096);
@@ -106,11 +106,11 @@ void func_80051E08(void *arg0)
             }
             loadTransformMatrix(var_s0 + 0x44, temp_a1_2);
             transformPointByMatrix(&D_800B8400, &D_800B8410);
-            { s32 p = *((s32 *) (((s8 *) (&D_800B8410)) + 0)) * 16; p *= *((s32 *) (((s8 *) D_800B8514) + 0x10)); p >>= 12; scratchPosX = p; }
-            { s32 p = *((s32 *) (((s8 *) (&D_800B8410)) + 4)) * 16; p *= *(s32 *)((u8 *)D_800B8514 + 0x10); p >>= 12; scratchPosZ = p; }
+            { s32 p = *((s32 *) (((s8 *) (&D_800B8410)) + 0)) * 16; p *= *((s32 *) (((s8 *) segmentGrid) + 0x10)); p >>= 12; scratchPosX = p; }
+            { s32 p = *((s32 *) (((s8 *) (&D_800B8410)) + 4)) * 16; p *= *(s32 *)((u8 *)segmentGrid + 0x10); p >>= 12; scratchPosZ = p; }
             transformPointByMatrix(&vehicleMoveDelta, &D_800B8410);
-            { u8 *info = D_800B8514; s32 p = *((s32 *) (((s8 *) (&D_800B8410)) + 0)); p *= *(s32 *)(info + 0x10); p >>= 12; *((u16 *) (((s8 *) (&vehicleMoveDelta)) + 0)) = p; }
-            { s32 p = *((s32 *) (((s8 *) (&D_800B8410)) + 4)); p *= *((s32 *) (((s8 *) D_800B8514) + 0x10)); p >>= 12; *((u16 *) (((s8 *) (&vehicleMoveDelta)) + 2)) = p; }
+            { u8 *info = segmentGrid; s32 p = *((s32 *) (((s8 *) (&D_800B8410)) + 0)); p *= *(s32 *)(info + 0x10); p >>= 12; *((u16 *) (((s8 *) (&vehicleMoveDelta)) + 0)) = p; }
+            { s32 p = *((s32 *) (((s8 *) (&D_800B8410)) + 4)); p *= *((s32 *) (((s8 *) segmentGrid) + 0x10)); p >>= 12; *((u16 *) (((s8 *) (&vehicleMoveDelta)) + 2)) = p; }
           }
           if (trackInRangeFlag != 0)
           {
