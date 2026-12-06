@@ -2,7 +2,7 @@ s32 playSfxAtPosition(s32, s32, s32, void *);
 s32 func_80038B58(void *);
 s32 vec3Length(s32, s32, s32, s32);
 s32 func_8003E7D8(void *, s32);
-s32 func_8003EE04(void *, s32 *, int, s16);
+s32 placeObjectNearTrackPoint(void *, s32 *, int, s16);
 s32 func_8004817C(void *);
 s32 func_8004B210(void *, s32 *);
 s32 func_80054EBC(void *);
@@ -143,7 +143,7 @@ void func_800CF388(void *arg0) {
             do {
                 temp_s0_4 = (((((i * 4) + i) * 8) - i) * 0x10) + (u8 *)&raceObjects;
                 if ((*(u8 *)((s8 *)temp_s0_4 + 0x12F)) == 0) {
-                    func_8003EE04(temp_s0_4, sp10, *(s16 *)(((((s32) (i + gridRotation) % var_s3) & 7) * 2) + (u8 *)&gridOffsetX), *((s16 *)((s8 *)&gridOffsetZ + ((((s32) (i + gridRotation) % var_s3) & 7) * 2))));
+                    placeObjectNearTrackPoint(temp_s0_4, sp10, *(s16 *)(((((s32) (i + gridRotation) % var_s3) & 7) * 2) + (u8 *)&gridOffsetX), *((s16 *)((s8 *)&gridOffsetZ + ((((s32) (i + gridRotation) % var_s3) & 7) * 2))));
                     func_8004817C(temp_s0_4);
                     func_8003E7D8(temp_s0_4, (*(s32 *)((s8 *)temp_s0_4 + 0x1CC)));
                     func_80038B58(temp_s0_4);

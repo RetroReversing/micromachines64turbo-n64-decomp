@@ -1,5 +1,5 @@
 s32 loadRacerPhysicsParams(s8 *);
-s32 func_8003EE04(void *, s32 *, s16, s16);
+s32 placeObjectNearTrackPoint(void *, s32 *, s16, s16);
 s32 func_80040F2C(s8 *, s32);
 s32 func_80044A68(s16, s32);
 s16 spawnSceneObject();
@@ -146,7 +146,7 @@ void func_8003A25C(void)
         var_a2_a1 = gridOffsetX;
         temp_v0_2 = gridOffsetZ;
         var_a0_2 = (var_s2 * 0x270) + ((u8 *) (&raceObjects));
-        func_8003EE04(var_a0_2, &firstGridHit, var_a2_a1, temp_v0_2);
+        placeObjectNearTrackPoint(var_a0_2, &firstGridHit, var_a2_a1, temp_v0_2);
       }
       else
       {
@@ -171,7 +171,7 @@ void func_8003A25C(void)
           var_a2_a2 = (&gridOffsetX)[var_v0_3];
         }
         __repair_phase_var_a0_2 = var_a0_3 + ((u8 *) (&raceObjects));
-        func_8003EE04(__repair_phase_var_a0_2, &firstGridHit, *var_a2_a2, *(s16 *)((char *)&gridOffsetZ + var_v0_3));
+        placeObjectNearTrackPoint(__repair_phase_var_a0_2, &firstGridHit, *var_a2_a2, *(s16 *)((char *)&gridOffsetZ + var_v0_3));
       }
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0x138)) = (s32) (*((s32 *) (((char *) ((s8 *) var_s1)) + 0x108)));
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0xD4)) = (s32) (((s32) (*((s32 *) (((char *) ((s8 *) var_s1)) + 0)))) / 256);

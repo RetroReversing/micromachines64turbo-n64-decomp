@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8003E7D8();
-s32 func_8003EE04();
+s32 placeObjectNearTrackPoint();
 s32 func_8004817C();
 s32 findLeaderAndLastPlace();
 extern s32 raceObjectCount;
@@ -60,7 +60,7 @@ void placeRacersOnGrid(void) {
         do {
             racer = ((((slot * 4 + slot) * 8) - slot) * 0x10) + raceObjects;
             if ((*(u8 *)((s8 *)racer + 0x12E)) == 0) {
-                func_8003EE04(racer, (order.leaderIdx * 0x270) + (raceObjects + 0x148), *(s16 *)(((((s32)(gridPos + gridRotation) % activeCount) & 7) * 2) + gridOffsetX), *(s16 *)(gridOffsetZ + ((((s32)(gridPos + gridRotation) % activeCount) & 7) * 2)));
+                placeObjectNearTrackPoint(racer, (order.leaderIdx * 0x270) + (raceObjects + 0x148), *(s16 *)(((((s32)(gridPos + gridRotation) % activeCount) & 7) * 2) + gridOffsetX), *(s16 *)(gridOffsetZ + ((((s32)(gridPos + gridRotation) % activeCount) & 7) * 2)));
                 func_8004817C(racer);
                 if (initialState == -1) {
                     initialState = (*(s32 *)((s8 *)racer + 0x1CC));

@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8003E7D8();
-s32 func_8003EE04();
+s32 placeObjectNearTrackPoint();
 s32 func_8004817C();
 s32 func_80066C60();
 
 void func_8003E854(void *arg0) {
     s16 temp_a0;
 
-    func_8003EE04(arg0, arg0 + 0x148, 0, 0);
+    placeObjectNearTrackPoint(arg0, arg0 + 0x148, 0, 0);
     temp_a0 = M2C_FIELD(arg0, s16 *, 0x140);
     if (M2C_FIELD(arg0, s16 *, 0x13E) != temp_a0) {
         M2C_FIELD(arg0, s16 *, 0x13E) = temp_a0;
