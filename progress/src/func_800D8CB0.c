@@ -8,7 +8,7 @@ s32 buildRotationMatrix();
 s32 loadTransformMatrix();
 s32 setTransformOrigin();
 s32 transformPointByMatrix();
-s32 func_800D950C();
+s32 spawnExhaustSmoke();
 s32 setRacerSlotData();
 s32 func_800E78E8();
 extern char D_20640A0[];
@@ -134,7 +134,7 @@ void func_800D8CB0(void *arg0)
         sp28[0] += *((s16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x4C)))) + 8));
         sp28[1] += *((s16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x4C)))) + 0xA));
         sp28[2] += *((s16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x4C)))) + 0xC));
-        func_800D950C(sp28, *((s32 **) (((char *) arg0) + 0x4C)));
+        spawnExhaustSmoke(sp28, *((s32 **) (((char *) arg0) + 0x4C)));
         D_8010FBA0 = func_800302A4(D_800936DA, 0x26, 0xC, 0x7F, 0);
         D_8010FB9A = 0;
       }
@@ -158,7 +158,7 @@ void func_800D8CB0(void *arg0)
         sp28[0] += *((s16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x50)))) + 8));
         sp28[1] += *((s16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x50)))) + 0xA));
         sp28[2] += *((s16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x50)))) + 0xC));
-        func_800D950C(sp28, *((s32 **) (((char *) arg0) + 0x50)));
+        spawnExhaustSmoke(sp28, *((s32 **) (((char *) arg0) + 0x50)));
         D_8010045B = 1;
       }
       if ((*((s16 *) (((char *) arg0) + 0x76))) == 0x69)
