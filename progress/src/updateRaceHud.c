@@ -6,7 +6,7 @@ s32 updateBlinkPhase(void);
 s32 getHudSlotValue(u8);
 s32 drawHudText(s32, void *, s32);
 s32 func_800591A0(s32, void *);
-s32 func_800EFB58(s32 **, s32, s32);
+s32 emitRacerDisplayList(s32 **, s32, s32);
 extern void *gameState;
 extern void *gfxCursor;
 extern s32 D_800CE0E0;
@@ -130,5 +130,5 @@ void *__repair_phase_temp_v1_2;
     dlCmdPtr = *gfxCursorPtr; *gfxCursorPtr = (u8 *)dlCmdPtr + 8; ((s32 *)dlCmdPtr)[0] = 0xBA000903; ((s32 *)dlCmdPtr)[1] = 0xC00;
     dlCmdPtr = *gfxCursorPtr; *gfxCursorPtr = (u8 *)dlCmdPtr + 8; ((s32 *)dlCmdPtr)[0] = 0xBA000801; ((s32 *)dlCmdPtr)[1] = 0;
     __repair_phase_temp_v1_2 = *gfxCursorPtr; *gfxCursorPtr = (u8 *)__repair_phase_temp_v1_2 + 8; ((s32 *)__repair_phase_temp_v1_2)[0] = 0xB9000002; ((s32 *)__repair_phase_temp_v1_2)[1] = 0;
-    func_800EFB58(&dl.p, 0x32, 0);
+    emitRacerDisplayList(&dl.p, 0x32, 0);
 }

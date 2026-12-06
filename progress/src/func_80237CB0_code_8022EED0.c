@@ -4,7 +4,7 @@ s32 setHudElementPos(s32 *, s16, s32);
 s32 drawHudText(s32 *, s32 *, s32);
 s32 func_800E6A94();
 s32 func_800EA940(s32);
-s32 func_800EFB58(void *, s32, s32);
+s32 emitRacerDisplayList(void *, s32, s32);
 s32 func_800F5480_code_800F4F08(s32, s16, s32);
 s32 osVirtualToPhysical(s32);
 s32 sprintf(s32 *, s32 *, s32 *, s32);
@@ -86,7 +86,7 @@ s32 func_80237CB0_code_8022EED0(void) {
         (*(s32 *)((s8 *)temp_s1_2 + 0)) = 0x01040040;
         temp_s0_2 = osVirtualToPhysical(temp_s0);
         (*(s32 *)((s8 *)temp_s1_2 + 4)) = (s32) ((temp_s0_2 - osVirtualToPhysical((*(s32 *)((s8 *)&gfxCursor + 0x1C)))) + 0x01000000);
-        { func_800EFB58((var_s4 * 0x2C) + (u8 *)&D_800BBB70, 3, 0); }
+        { emitRacerDisplayList((var_s4 * 0x2C) + (u8 *)&D_800BBB70, 3, 0); }
         temp_v1_2 = (*(s32 **)((s8 *)&gfxCursor + 0));
         (*(s32 **)((s8 *)&gfxCursor + 0)) = (void *) (temp_v1_2 + 8);
         { void *__fence_temp_v1_2; { __fence_temp_v1_2 = temp_v1_2; } (*(s32 *)((s8 *)__fence_temp_v1_2 + 0)) = 0xBD000000; }

@@ -326,7 +326,7 @@ void func_80067540(void *arg0) {
                     {
                         s32 base = (s32)(temp_fs2 / D_800271AC);
                         var_v0_2 = (s16)(var_a0 / 1000);
-                        if (var_v0_2 < 0) var_v0_2 = -var_v0_2;
+                        var_v0_2 = __builtin_abs(var_v0_2);
                         temp_v1_24 = base + var_v0_2 + D_8009745C;
                     }
                     temp_v1_25 = temp_v1_24 & ((s32) ~temp_v1_24 >> 0x1F);

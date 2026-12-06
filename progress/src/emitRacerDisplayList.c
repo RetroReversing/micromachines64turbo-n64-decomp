@@ -14,21 +14,21 @@ extern f32 D_800CE108;
 extern f32 D_800CE10C;
 extern f32 D_800CE110;
 extern u8 D_80107EC0[];
-void func_800EFB58(void *arg0, s32 arg1)
+/* Emits the display-list commands that draw one racer: a transform matrix from its object data and a fixed-point position matrix, followed by reset commands. */ void emitRacerDisplayList(void *racer, s32 flags)
 {
-  void *sp28_arg;
-  f32 sp10[3];
-  s16 sp20[3];
-  char sp28[0x20];
-  f32 temp_fv1;
-  f32 temp_fv1_2;
-  f32 temp_fv1_3;
-  s32 temp_a0;
-  s32 temp_s0;
-  s32 temp_s0_2;
-  s32 temp_s3;
-  void *temp_s2;
-  void *temp_s2_2;
+  void *matrixOut;
+  f32 scaledPos[3];
+  s16 posFixed[3];
+  char objectMatrix[0x20];
+  f32 scaledX;
+  f32 scaledY;
+  f32 scaledZ;
+  s32 flagByteCopy;
+  s32 matrixPhysAddr;
+  s32 matrixPhysAddrB;
+  s32 matrixAddr;
+  void *cmdA;
+  void *cmdB;
   void *temp_v0;
   void *temp_v1;
   void *temp_v1_10;
@@ -41,7 +41,7 @@ void func_800EFB58(void *arg0, s32 arg1)
   void *temp_v1_7;
   void *temp_v1_8;
   void *temp_v1_9;
-  s32 temp;
+  s32 flagByte;
   temp_v1 = *((s32 **) (((char *) (&gfxCursor)) + 0));
   *((s32 **) (((char *) (&gfxCursor)) + 0)) = (void *) (temp_v1 + 8);
   *((s32 *) (((char *) temp_v1) + 0)) = 0xE7000000;
@@ -70,54 +70,54 @@ void func_800EFB58(void *arg0, s32 arg1)
   *((s32 **) (((char *) (&gfxCursor)) + 0)) = (void *) (temp_v1_7 + 8);
   *((s32 *) (((char *) temp_v1_7) + 0)) = 0x03880010;
   *((s32 *) (((char *) temp_v1_7) + 4)) = (void *) (D_80107EC0 - 8);
-  temp = arg1 & 0xFF;
-  temp_a0 = temp;
-  if (temp_a0 != 0x32)
+  flagByte = flags & 0xFF;
+  flagByteCopy = flagByte;
+  if (flagByteCopy != 0x32)
   {
-    func_8002C12C(temp_a0);
+    func_8002C12C(flagByteCopy);
   }
-  temp_s3 = *((s32 *) (((char *) renderState) + 0x11308));
-  *((s32 *) (((char *) renderState) + 0x11308)) = (s32) (temp_s3 + 0x40);
-  sp28_arg = sp28;
+  matrixAddr = *((s32 *) (((char *) renderState) + 0x11308));
+  *((s32 *) (((char *) renderState) + 0x11308)) = (s32) (matrixAddr + 0x40);
+  matrixOut = objectMatrix;
   __repair_rows:
   {
-    func_8004AAC0(arg0 + 0x14, sp28_arg);
-    func_8004AD28(sp28_arg, arg0 + 0x1c);
+    func_8004AAC0(racer + 0x14, matrixOut);
+    func_8004AD28(matrixOut, racer + 0x1c);
   }
 
   if (0)
   {
     goto __repair_rows;
   }
-  buildObjectMatrix(sp28, temp_s3);
-  temp_s2 = *((s32 **) (((char *) (&gfxCursor)) + 0));
-  *((s32 **) (((char *) (&gfxCursor)) + 0)) = (void *) (temp_s2 + 8);
-  *((s32 *) (((char *) temp_s2) + 0)) = 0x01040040;
-  temp_s0 = osVirtualToPhysical(temp_s3);
-  *((s32 *) (((char *) temp_s2) + 4)) = (s32) ((temp_s0 - osVirtualToPhysical(*((s32 *) (((char *) (&gfxCursor)) + 0x1C)))) + 0x01000000);
-  sp10[0] = ((f32) (*((s32 *) (((char *) arg0) + 4)))) / D_800CE0F8;
-  sp10[1] = ((f32) (*((s32 *) (((char *) arg0) + 8)))) / D_800CE0F8;
-  sp10[2] = ((f32) (*((s32 *) (((char *) arg0) + 0xC)))) / D_800CE0F8;
-  temp_s3 = *((s32 *) (((char *) renderState) + 0x11308));
-  *((s32 *) (((char *) renderState) + 0x11308)) = (s32) (temp_s3 + 0x40);
-  temp_fv1 = sp10[0] * D_800CE0FC;
-  sp20[0] = (u16)temp_fv1;
-  temp_fv1_2 = sp10[1];
-  temp_fv1_2 *= D_800CE104;
-  sp20[1] = (u16)temp_fv1_2;
-  temp_fv1_3 = sp10[2];
-  temp_fv1_3 *= D_800CE10C;
-  sp20[2] = (u16)temp_fv1_3;
-  buildTransformMatrix(0, 0, sp20, temp_s3);
-  temp_s2_2 = *((s32 **) (((char *) (&gfxCursor)) + 0));
-  *((s32 **) (((char *) (&gfxCursor)) + 0)) = (void *) (temp_s2_2 + 8);
-  *((s32 *) (((char *) temp_s2_2) + 0)) = 0x01040040;
-  temp_s0_2 = osVirtualToPhysical(temp_s3);
-  *((s32 *) (((char *) temp_s2_2) + 4)) = (s32) ((temp_s0_2 - osVirtualToPhysical(*((s32 *) (((char *) (&gfxCursor)) + 0x1C)))) + 0x01000000);
+  buildObjectMatrix(objectMatrix, matrixAddr);
+  cmdA = *((s32 **) (((char *) (&gfxCursor)) + 0));
+  *((s32 **) (((char *) (&gfxCursor)) + 0)) = (void *) (cmdA + 8);
+  *((s32 *) (((char *) cmdA) + 0)) = 0x01040040;
+  matrixPhysAddr = osVirtualToPhysical(matrixAddr);
+  *((s32 *) (((char *) cmdA) + 4)) = (s32) ((matrixPhysAddr - osVirtualToPhysical(*((s32 *) (((char *) (&gfxCursor)) + 0x1C)))) + 0x01000000);
+  scaledPos[0] = ((f32) (*((s32 *) (((char *) racer) + 4)))) / D_800CE0F8;
+  scaledPos[1] = ((f32) (*((s32 *) (((char *) racer) + 8)))) / D_800CE0F8;
+  scaledPos[2] = ((f32) (*((s32 *) (((char *) racer) + 0xC)))) / D_800CE0F8;
+  matrixAddr = *((s32 *) (((char *) renderState) + 0x11308));
+  *((s32 *) (((char *) renderState) + 0x11308)) = (s32) (matrixAddr + 0x40);
+  scaledX = scaledPos[0] * D_800CE0FC;
+  posFixed[0] = (u16)scaledX;
+  scaledY = scaledPos[1];
+  scaledY *= D_800CE104;
+  posFixed[1] = (u16)scaledY;
+  scaledZ = scaledPos[2];
+  scaledZ *= D_800CE10C;
+  posFixed[2] = (u16)scaledZ;
+  buildTransformMatrix(0, 0, posFixed, matrixAddr);
+  cmdB = *((s32 **) (((char *) (&gfxCursor)) + 0));
+  *((s32 **) (((char *) (&gfxCursor)) + 0)) = (void *) (cmdB + 8);
+  *((s32 *) (((char *) cmdB) + 0)) = 0x01040040;
+  matrixPhysAddrB = osVirtualToPhysical(matrixAddr);
+  *((s32 *) (((char *) cmdB) + 4)) = (s32) ((matrixPhysAddrB - osVirtualToPhysical(*((s32 *) (((char *) (&gfxCursor)) + 0x1C)))) + 0x01000000);
   temp_v1_8 = *((s32 **) (((char *) (&gfxCursor)) + 0));
   *((s32 **) (((char *) (&gfxCursor)) + 0)) = (void *) (temp_v1_8 + 8);
   *((s32 *) (((char *) temp_v1_8) + 0)) = 0x06000000;
-  *((s32 *) (((char *) temp_v1_8) + 4)) = (s32) (*((s32 *) (((char *) arg0) + 0)));
+  *((s32 *) (((char *) temp_v1_8) + 4)) = (s32) (*((s32 *) (((char *) racer) + 0)));
   temp_v1_9 = *((s32 **) (((char *) (&gfxCursor)) + 0));
   *((s32 **) (((char *) (&gfxCursor)) + 0)) = (void *) (temp_v1_9 + 8);
   *((s32 *) (((char *) temp_v1_9) + 0)) = 0xBD000000;

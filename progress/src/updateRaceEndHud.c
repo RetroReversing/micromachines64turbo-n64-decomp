@@ -11,7 +11,7 @@ s32 func_800684A0();
 M2C_UNK func_800E6C9C(M2C_UNK, M2C_UNK);
 s32 func_800E8B6C(s32);
 M2C_UNK *getHudString(M2C_UNK);
-M2C_UNK func_800EFB58(s32 *, M2C_UNK, M2C_UNK);
+M2C_UNK emitRacerDisplayList(s32 *, M2C_UNK, M2C_UNK);
 s32 updateBlinkPhase();
 M2C_UNK func_800F62B0_code_800F4F08();
 M2C_UNK func_800F784C_code_800F784C(M2C_UNK, M2C_UNK, M2C_UNK);
@@ -55,7 +55,7 @@ extern void *raceHudBase;
             sp28[3] = sp28[2] = sp28[1] = 0x1333;
         }
         sp28[0] = D_801081EC[D_80108204];
-        func_800EFB58(sp28, 0, 0);
+        emitRacerDisplayList(sp28, 0, 0);
     } else {
         if (!(isMenuAnimRunning(*(u8 *)(raceHudBase + 0xFCD)) & 0xFF)) {
             if (!(isMenuAnimRunning(*(u8 *)(raceHudBase + 0xFCE)) & 0xFF)) {

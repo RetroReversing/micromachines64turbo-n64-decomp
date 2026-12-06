@@ -6,7 +6,7 @@ void drawHudText(u8 *, void *, s32);
 s32 func_800E6A94();
 s32 func_800E8B6C(s32);
 void *getHudString(s16);
-M2C_UNK func_800EFB58(void *, M2C_UNK, M2C_UNK);
+M2C_UNK emitRacerDisplayList(void *, M2C_UNK, M2C_UNK);
 void func_8022489C_code_80222D60(void *, s16, s16);
 void func_80224D84_code_80222D60(s32, void *, M2C_UNK);
 void func_80225034_code_80222D60(void *, s32, s32);
@@ -79,7 +79,7 @@ s32 func_80223D2C_code_80222D60(void) {
                 }
             }
             var_a0 = var_s1 * 2;
-            func_800EFB58(((((var_a0 + var_s1) * 4) - var_s1) * 4) + (void *)&D_800BBD88, 3, 0);
+            emitRacerDisplayList(((((var_a0 + var_s1) * 4) - var_s1) * 4) + (void *)&D_800BBD88, 3, 0);
             var_a1 = temp_s3 << 0x10;
         }
     }
