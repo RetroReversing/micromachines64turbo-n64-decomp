@@ -8,61 +8,62 @@ extern char D_80092170[];
 extern char D_80092174[];
 extern char D_8F09AC10[];
 
-void func_80028534(s32 arg0) {
-    u32 var_s3;
-    u32 var_s1;
-    u32 var_s2;
-    u32 var_s0;
-    u32 flags;
-    u32 one_less;
-    s32 count;
-    s32 off;
+/* Copies a block in pieces, one per memory region from the region table: each piece uses the copy routine chosen from that region's flags. mode selects the transfer kind. */
+void dmaCopyRegions(s32 mode) {
+    u32 remaining;
+    u32 srcAddr;
+    u32 dstAddr;
+    u32 chunkSize;
+    u32 regionFlags;
+    u32 lastAddr;
+    s32 regionOffset;
+    s32 scanOffset;
 
-    var_s2 = 0xB1FE0000;
-    var_s1 = func_80027FA0(0xB1FFFFF4);
-    var_s3 = func_80027FA0(0xB1FFFFF8);
-    if (var_s1 > 0xEFFFFFFFU) {
-        var_s1 = (u32)(var_s1 + (u32)D_8F09AC10);
+    dstAddr = 0xB1FE0000;
+    srcAddr = func_80027FA0(0xB1FFFFF4);
+    remaining = func_80027FA0(0xB1FFFFF8);
+    if (srcAddr > 0xEFFFFFFFU) {
+        srcAddr = (u32)(srcAddr + (u32)D_8F09AC10);
     }
-    if (var_s3 != 0) {
+    if (remaining != 0) {
         do {
-            count = 0;
-            if (*(u32 *)D_80092170 < var_s1) {
-                off = 0;
+            regionOffset = 0;
+            if (*(u32 *)D_80092170 < srcAddr) {
+                scanOffset = 0;
                 do {
-                    off += 8;
-                    count += 1;
-                } while (*(u32 *)(D_80092170 + off) < var_s1);
+                    scanOffset += 8;
+                    regionOffset += 1;
+                } while (*(u32 *)(D_80092170 + scanOffset) < srcAddr);
             }
-            count <<= 3;
-            one_less = var_s1 - 1;
-            var_s0 = *(u32 *)(D_80092170 + count) - one_less;
-            if (var_s3 < var_s0) {
-                var_s0 = var_s3;
+            regionOffset <<= 3;
+            lastAddr = srcAddr - 1;
+            chunkSize = *(u32 *)(D_80092170 + regionOffset) - lastAddr;
+            if (remaining < chunkSize) {
+                chunkSize = remaining;
             }
-            flags = *(u32 *)(D_80092174 + count);
-            if (!(flags & arg0)) {
-                if (arg0 == 1) {
-                    func_800283F4(var_s2, 0, var_s0);
+            regionFlags = *(u32 *)(D_80092174 + regionOffset);
+            if (!(regionFlags & mode)) {
+                if (mode == 1) {
+                    func_800283F4(dstAddr, 0, chunkSize);
                 }
             } else {
-                if (flags & 4) {
-                    if (arg0 == 1) {
-                        func_800284C0(var_s2, var_s1, var_s0);
+                if (regionFlags & 4) {
+                    if (mode == 1) {
+                        func_800284C0(dstAddr, srcAddr, chunkSize);
                     } else {
-                        func_800284C0(var_s1, var_s2, var_s0);
+                        func_800284C0(srcAddr, dstAddr, chunkSize);
                     }
-                } else if (arg0 == 1) {
-                    func_80028308(var_s2, var_s1, var_s0);
-                } else if (flags & 8) {
-                    func_8002817C(var_s2, var_s1, var_s0);
+                } else if (mode == 1) {
+                    func_80028308(dstAddr, srcAddr, chunkSize);
+                } else if (regionFlags & 8) {
+                    func_8002817C(dstAddr, srcAddr, chunkSize);
                 } else {
-                    func_80028064(var_s2, var_s1, var_s0);
+                    func_80028064(dstAddr, srcAddr, chunkSize);
                 }
             }
-            var_s2 += var_s0;
-            var_s3 -= var_s0;
-            var_s1 += var_s0;
-        } while (var_s3 != 0);
+            dstAddr += chunkSize;
+            remaining -= chunkSize;
+            srcAddr += chunkSize;
+        } while (remaining != 0);
     }
 }
