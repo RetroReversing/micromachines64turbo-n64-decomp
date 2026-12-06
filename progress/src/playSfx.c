@@ -11,30 +11,30 @@ extern u8 D_80093A3C[];
 extern char D_800AD408[];
 extern char D_801D20D0[];
 
-void playSfx(s32 arg0) {
-    s32 *temp_s0;
-    s32 temp_a0;
-    s32 temp_s1;
-    s32 temp_v0;
-    s32 temp;
-    s16 idx = arg0;
-    int temp2;
-    int temp3;
+/* Plays a sound effect in a free sound slot: stops the slot's previous sound, starts the new one from the sound table, and sets its level and offset. */ void playSfx(s32 sfxIndex) {
+    s32 *slotPtr;
+    s32 prevSlot;
+    s32 entryOffset;
+    s32 newSlot;
+    s32 slotByteOffset;
+    s16 slotIndex = sfxIndex;
+    int slotOffset4;
+    int entryOffset6;
 
-    if ((func_80087950(3) < 0x18) && ((u16) arg0 < 0xC)) {
-        do { temp = idx * 4; } while (0);
-        temp_a0 = *(s32 *)(D_800AD408 + temp);
-        if (temp_a0 != 0) {
-            setOwnedSlotState(temp_a0, 0);
+    if ((func_80087950(3) < 0x18) && ((u16) sfxIndex < 0xC)) {
+        do { slotByteOffset = slotIndex * 4; } while (0);
+        prevSlot = *(s32 *)(D_800AD408 + slotByteOffset);
+        if (prevSlot != 0) {
+            setOwnedSlotState(prevSlot, 0);
         }
-        temp3 = idx * 6;
-        temp2 = idx * 4;
-        temp_s1 = temp3;
-        temp_v0 = func_8002F9D0(D_801D20D0, func_80031C14(*(D_80093A39 + temp_s1)));
-        temp_s0 = temp2 + D_800AD408;
-        *temp_s0 = temp_v0;
-        setSlotLevelByObjectId(temp_v0, (s32) ((f32) *(u16 *)(D_80093A3C + temp_s1) * D_80025E9C));
-        setOwnedSlotOffset(*temp_s0, 5.0f);
+        entryOffset6 = slotIndex * 6;
+        slotOffset4 = slotIndex * 4;
+        entryOffset = entryOffset6;
+        newSlot = func_8002F9D0(D_801D20D0, func_80031C14(*(D_80093A39 + entryOffset)));
+        slotPtr = slotOffset4 + D_800AD408;
+        *slotPtr = newSlot;
+        setSlotLevelByObjectId(newSlot, (s32) ((f32) *(u16 *)(D_80093A3C + entryOffset) * D_80025E9C));
+        setOwnedSlotOffset(*slotPtr, 5.0f);
     }
 }
 
