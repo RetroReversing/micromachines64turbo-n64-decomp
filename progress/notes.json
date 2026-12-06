@@ -7491,7 +7491,7 @@
   "score_after": 1695
  },
  {
-  "function": "func_800EB6E0",
+  "function": "refreshRaceHudState",
   "text": "Releasing: two rewrites from the m2c draft (3070, 3669) both lost the $s0/$s1 save layout and the 0x20 frame; the saved best 835 permuter source remains the start. Handoff in the previous release note stands.",
   "by": "claude-haiku-3",
   "created_at": 1795914548.417203,
@@ -16250,7 +16250,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
  },
  {
-  "function": "func_800EB6E0",
+  "function": "refreshRaceHudState",
   "text": "Claude-haiku-7 attempts (score 3390 best this claim, saved best 831 untouched). Hand-written C from assembly: structure is correct (s1 flag computed only if D_8009328D==0 using p=D_80096A0C fields 0x70/0x6E/0x296C/0x297C; func_8004CA7C; arg0&0xFF -> func_800EB344; ret stored to p->0x72 as u8; D_80093278 = D_801083B0[p->0x72] when p->0x70!=0xA; return 1 if flag or D_80108224!=D_80093278 or p->0x70==0xA). Remaining diff is register allocation and order: target keeps arg0 in $s0 and flag in $s1, mine swaps them; target reloads D_80096A0C per branch. Tried: s32 vs u8 locals for t (s32 better: 3645->3390), declaration order of flag (no effect). Next step: try compile_patch on the 3390 revision changing the first if-block to reload D_80096A0C at each test instead of caching p, to match target's lui/lw x4 pattern.",
   "by": "claude-haiku-7",
   "created_at": 1795933619.9603782,
@@ -17333,7 +17333,7 @@
   "score_after": 2321
  },
  {
-  "function": "func_800EB6E0",
+  "function": "refreshRaceHudState",
   "text": "Stopping here: one measured compile of the rewrite (2950) is worse than the saved best 831, and the diff is the compiler's per-block reload pattern of D_80096A0C plus the flag-chain branch shape. The 831 permuter source remains the starting point; the untested next step is in the earlier release note (nested per-block reloads of D_80096A0C).",
   "by": "claude-haiku-6",
   "created_at": 1795938029.865199,
@@ -18092,7 +18092,7 @@
   "score_after": 545
  },
  {
-  "function": "func_800EB6E0",
+  "function": "refreshRaceHudState",
   "text": "claude-haiku-8: Two hand-written rewrites measured this session, both worse than the saved best 831. (a) Local `p = D_80096A0C` with a single load for the flag block: 4241. (b) Re-reading `*((u8*)D_80096A0C + off)` at every use: 2605, which matches the target's per-block reload of D_80096A0C better. Remaining diff in (b): the target's arg0 test and s0/s1 flag rotation, plus the second `lui $a1,%hi(D_80096A0C)` reload before the `lbu 0x70` in the flag chain. Next step: start from the saved 831 source (get_candidate base=saved_best), and only apply the per-use reload form to the flag block (the first `if (D_8009328D == 0)` chain), leaving the post-call block as in the draft.\nPer-use reload of D_80096A0C through `*((u8*)D_80096A0C + off)` in place of a local pointer; also a local pointer version\n2605 (per-use reload) and 4241 (local pointer); both worse than saved best 831",
   "by": "claude-haiku-8",
   "created_at": 1795939874.537299,
@@ -22846,7 +22846,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6d5984a18ea822e9a42b162ab2654094d786e05bc78d23faa587055e5d81c65f"
  },
  {
-  "function": "func_800EB6E0",
+  "function": "refreshRaceHudState",
   "text": "Typed struct with inline ((GameState*)D_80096A0C)->field beats M2C_FIELD. Offsets need 0x6E,0x6F,0x70,0x71,0x72 then pad to 0x296C/0x297C. Best current source revision 9a50d644a8d90307a241 scores 865; inherited best 831 not restored.\ntyped struct fixed offsets 2790>1295; removed both var_v0 assignments 1065>865\n17 rows: s2 still saved; sb $s2 vs $v0; return accumulator v0 vs a0",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795951480.041891,
@@ -27177,7 +27177,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
  },
  {
-  "function": "func_800EB6E0",
+  "function": "refreshRaceHudState",
   "text": "Saved best remains m2c draft 55f47ad6fb0fd52db784 (831). Target frame saves only ra/s1/s0 (0x18/0x14/0x10, sp -=0x20); the draft saves an extra $s2 (0x1c) because `unset_v0` (the value stored to offset 0x72 at the join) is never assigned and therefore spans calls. Remaining 18 rows: extra $s2 frame save/restore, `sb $s2` vs target `sb $v0` at 0x72, `andi $a1,$s1,0xFF` vs target `andi $v0,$s1,0xFF` in the beq delay slot (and missing second andi), `bne` vs `bnel`, and branch targets one instruction off. Tried: typed GameState struct {pad 0x6E; f6E,f6F,f70,f71,f72; pad to 0x296C; f296C; pad to 0x297C; f297C} with raw `D_80096A0C->field` references: same 831, still saves $s2 (b578ab32b32144a4247d). Typed struct + assigning the store value from each of the three late calls (func_800FFC30/func_800E8A8C/func_800EB0A8, with EB0A8 prototyped s32) fixed the frame but scored 1110: GCC emits `move $v1,$v0` in the `j` delay slots to copy each call result into a $v1 pseudo, and swaps the store operands. Removing the func_800EB344 assignment and using u8 v0res did not change 1110.\ntyped struct + unset_v0 (831, extra $s2) and typed struct + three separate call-result assignments (1110, copies into $v1)\nseparate assignments give a multi-birth pseudo that GCC copies into $v1 in jump delay slots; unassigned pseudo is live across calls and gets $s2",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795981405.71761,
@@ -28997,7 +28997,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6c3da25d9557811b8f6107941fe9078e071e21ccc7054b955e3d6a7da70e797c"
  },
  {
-  "function": "func_800EB6E0",
+  "function": "refreshRaceHudState",
   "text": "Best verified 766 (revision 0bb80a94e851723993d5, restored as saved_best). Diff is 18 rows: prologue has extra sw ra,0x1c + s2/0x18 instead of ra/0x18 (uninitialized `unset_v0` forces a third callee-saved reg); store is `sb $s2,0x72($v0)` vs target `sb $v0,0x72($v1)`; final flag check is `bnel $a1,$zero` / result temp a1 vs target `bnez $v0` with delay `move $a0,$zero` and temp a0. Tried: (1) reuse single var_v0 as both flag and result -> 766 (best); (2) separate result var_v0_3 with comma `=0` -> 831; (3) full struct-pointer rewrite assigning callee returns to a local -> 1110/1150 (adds `move $v1,$v0` after calls, base pointer lands in v0); (4) m2c redraft with s32 prototypes -> 1110. Target's final logic is `var_s1 || D_80108224!=D_80093278 || field70==0xA`; flag must land in v0, result temp in a0.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795992655.418218,
@@ -32054,7 +32054,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:963a523b944c2eba26fd0404920a79a0ba16cbdb2643cdf2fd512a317d1d016d"
  },
  {
-  "function": "func_800EB6E0",
+  "function": "refreshRaceHudState",
   "text": "Best 766. Target stores `sb v0,0x72(v1)` at join with v0 held from each branch's call; uninitialized unset_v0 forces extra s2. Assign-in-branch variants reached 970 but put value in s0; no cross-jumping of branch stores.",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1796011413.26075,
@@ -32674,7 +32674,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:ec42cea213d3cac05268b93fd849b0c48a7766a2330b7003a8c7acded24718d9"
  },
  {
-  "function": "func_800EB6E0",
+  "function": "refreshRaceHudState",
   "text": "Best 485 (165 insns) = 17 regalloc rows + 2 opcode rows; first row: target `move $s0,$a0` vs ours `move $s1,$a0` (arg0 and the 0/1 flag are in swapped s regs). Tried this session, all identical diff/score: (1) `s32 var_s0 = arg0;` and body using var_s0; (2) explicit `var_s0 = arg0;` statement before `var_s1 = 0;`; (3) `u8 var_s1;` instead of s32. None changed GCC's allocation. The two opcode rows at the tail (`bnez $v0` / `move $a0,zero` in target vs `bnel $a0,$zero` / `addiu $a0,zero,1` in ours) appear to follow from the swap plus the final return-condition shape. Also note target's `sb $v0,0x72($v1)` stores a leftover call result, not arg0; m2c's `(u8)arg0` is a synthetic stand-in.\nlocal copy of arg0 declared/assigned first, and u8 flag type: score 485, identical diff each time\nGCC still allocates arg0 to s1 and flag to s0; 17 regalloc + 2 opcode rows remain",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1796014420.0082629,
@@ -33423,7 +33423,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:181f74de7b20930b25490070fb558a5aab56600ed9b3bbcd21a83cbf5ffb911f"
  },
  {
-  "function": "func_800EB6E0",
+  "function": "refreshRaceHudState",
   "text": "Matched. Key shape: write the call return value straight into M2C_FIELD(D_80096A0C,u8*,0x72) in each branch of the D_8009328D/field-0x70 chain (do NOT use one shared temp at a join \u2014 that forces `move $v1,$v0` in delay slots); GCC cross-jump merges the three stores and keeps the value in $v0 for `sb $v0,0x72($v1)`. The final flag must be assigned unconditionally after the `if (field70 != 0xA)` block: a conditional assignment is live across the earlier calls and gets a 3rd callee-saved register ($s2) plus extra sw/lw $ra. Unconditional assignment lets GCC fill the `beq $v1,$v0` delay slot with `andi $v0,$s1,0xff` and use a plain `||` return chain.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1796018205.4531,
@@ -53396,14 +53396,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:181f74de7b20930b25490070fb558a5aab56600ed9b3bbcd21a83cbf5ffb911f"
  },
  {
-  "function": "func_8023BA68",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Existing split_gap is pending: jr/nop at 8023C154/158, stray jump at 8023C15C, next matched function starts 8023C160. Bounded scan cannot rule out unmapped references. No source trial on disputed extent. Next: regenerate after boundary approval.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796528039.465729,
-  "score_before": 9729,
-  "score_after": 9729
- },
- {
   "function": "buildPolyStripDisplayList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (try_compiler) the best is score 85 (99.5%, not exact). Gain came from declaring one u16 var_a3 = D_8011ACC2[arg0&0xFF].f0 before the `if (temp_s1 != 0)` and using it as the first-loop walker with (s16)var_a3 * 0x24 (replacing var_v0). Remaining diff: the target schedules temp_s0_2 = temp_s0 - osVirtualToPhysical(D_800AD200) + 0x01000000 (addu $s0,$s0,$v0) before the lui $at/lhu block; mine sinks it after the beqz, so the beqz offset is 0x28 vs 0x27. Also regalloc: target keeps the second-loop pointer in $a1 via `lw $v0,($t0)` and the write-back order differs. Next step: try moving the temp_s0_2 computation so it is consumed earlier (e.g. store the block pointer header first), or try_local_repairs on the 85 candidate for the register/order rows. Not exact, not saved.",
   "by": "claude-haiku-8",
@@ -53485,5 +53477,13 @@
   "created_at": 1795984641.6979132,
   "score_before": 130,
   "score_after": 20
+ },
+ {
+  "function": "func_8023BA68",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Existing split_gap is pending: jr/nop at 8023C154/158, stray jump at 8023C15C, next matched function starts 8023C160. Bounded scan cannot rule out unmapped references. No source trial on disputed extent. Next: regenerate after boundary approval.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796528039.465729,
+  "score_before": 9729,
+  "score_after": 9729
  }
 ]

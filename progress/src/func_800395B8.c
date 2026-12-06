@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern char D_80093EAC[];
 extern char D_80093F00[];
 
@@ -23,7 +23,7 @@ int __repair_literal;
     void *temp_a2;
     s32 temp;
 
-    temp_a2 = (*(D_80093EAC + D_80093278) * 6) + D_80093F00;
+    temp_a2 = (*(D_80093EAC + raceHudPage) * 6) + D_80093F00;
     temp_v0 = (*(u8 *)((s8 *)temp_a2 + 0));
     if (temp_v0 == 0) {
         return 0;

@@ -17,7 +17,7 @@ extern s32 D_80093264;
 extern s8 altSoundMode;
 extern s32 D_8009326C;
 extern s32 D_80093270;
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern s8 D_8009328D;
 extern s8 D_8009328E;
 extern void *gameState;
@@ -30,7 +30,7 @@ void func_8002DC54(void) {
     resetGameStateIfNeeded(0);
     D_80093270 = (s32) M2C_FIELD(gameState, u8 *, 0x6E);
     D_8009326C = (s32) M2C_FIELD(gameState, u8 *, 0x6F);
-    D_80093278 = (s32) *(D_801083B0 + M2C_FIELD(gameState, u8 *, 0x72));
+    raceHudPage = (s32) *(D_801083B0 + M2C_FIELD(gameState, u8 *, 0x72));
     D_8009328D = M2C_FIELD(gameState, s8 *, 0x68) > 0;
     temp_v1 = M2C_FIELD(gameState, u8 *, 0x70);
     switch (temp_v1) {

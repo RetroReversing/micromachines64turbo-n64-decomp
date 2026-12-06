@@ -1,4 +1,4 @@
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern s16 *D_801DDF6C;
 extern s16 *D_801DE368;
 inline static int inline_fn()
@@ -10,7 +10,7 @@ void func_80054128(void)
 {
   s16 *var_v1_0x20;
   s16 *var_v1_0x23;
-  switch (D_80093278)
+  switch (raceHudPage)
   {
     case 0x20:
       *D_801DE368 = 0x5A;

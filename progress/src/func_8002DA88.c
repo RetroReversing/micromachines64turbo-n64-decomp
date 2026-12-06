@@ -39,7 +39,7 @@ s32 func_800E4C68();
 s32 setupSceneCamera();
 s32 func_8012DFA0();
 s32 func_80130EA8();
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern u8 D_80093288;
 extern s32 D_800AD1B8;
 extern s32 D_800AD1C0;
@@ -76,10 +76,10 @@ void func_8002DA88(void) {
         func_8006134C();
     }
     if (D_80093288 == 0) {
-        if ((u32) (D_80093278 - 0x14) >= 0xAU) {
+        if ((u32) (raceHudPage - 0x14) >= 0xAU) {
             func_80065018();
         }
-        if ((D_80093288 != 0) || ((u32) (D_80093278 - 0x15) < 9U)) {
+        if ((D_80093288 != 0) || ((u32) (raceHudPage - 0x15) < 9U)) {
             goto block_7;
         }
         goto repair_exit;

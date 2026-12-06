@@ -14,7 +14,7 @@ s32 func_800E428C(s32 *, s16, s16, s16);
 s32 func_800E4974();
 extern s32 D_80093264[];
 extern u8 altSoundMode;
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern s32 D_80095ED0;
 extern s32 sequenceState;
 extern s32 sequenceCursor;
@@ -102,7 +102,7 @@ void runSequenceStep(void)
           if (activeScriptCount >= 5)
           {
             var_s1 = 0xC00;
-            if (D_80093278 != 0x22)
+            if (raceHudPage != 0x22)
             {
               var_s1 = (s16) (*((u16 *) (((char *) ((void *) var_s4_2)) + 0xCE)));
             }

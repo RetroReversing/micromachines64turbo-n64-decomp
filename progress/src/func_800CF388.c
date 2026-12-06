@@ -16,7 +16,7 @@ s32 func_800E428C(void *, s16, s16, s16);
 s32 func_800E4640(s32 *, s32, s32, s32);
 s32 func_800E4950(s32, s32);
 extern s32 raceObjectCount;
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern u8 D_8009328E;
 extern s32 D_8009416C;
 extern s32 D_8009417C;
@@ -127,7 +127,7 @@ void func_800CF388(void *arg0) {
                 i += 1;
             } while (i < raceObjectCount);
         }
-        if ((D_80093278 == 0xD) && (*((s16 *)((s8 *)&D_802028C2 + (D_80108758 * 0x54))) >= 0xABC) && (D_80108740 == 0)) {
+        if ((raceHudPage == 0xD) && (*((s16 *)((s8 *)&D_802028C2 + (D_80108758 * 0x54))) >= 0xABC) && (D_80108740 == 0)) {
             func_800CEE1C(sp10, 0x75);
             var_s5 = 0x75;
             var_s6 = (*(u16 *)((s8 *)(*(s32 **)((s8 *)var_s4 + 0x10)) + 0x13E));

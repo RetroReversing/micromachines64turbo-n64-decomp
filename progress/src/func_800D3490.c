@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern s32 D_80125290;
 typedef struct { u16 f0; u8 pad[202]; } Slot_801DD91C;
 extern Slot_801DD91C D_801DD91C[];
@@ -22,7 +22,7 @@ void func_800D3490(void) {
     s32 temp_a1;
 
     temp_a0 = ((u32) ~((*(s32 *)((s8 *)&D_80125290 + 0)) - (*(s32 *)((s8 *)&D_80125290 + 0x10))) >> 0x1F);
-    temp_a1 = (-(D_80093278 != 2) & 6) | 2;
+    temp_a1 = (-(raceHudPage != 2) & 6) | 2;
     D_801DD91C[temp_a1].f0 = temp_a0;
     D_801DD91C[temp_a1 + 1].f0 = temp_a0;
     D_801DD91C[temp_a1 + 2].f0 = temp_a0;

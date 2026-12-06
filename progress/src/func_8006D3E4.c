@@ -1,5 +1,5 @@
 extern s32 updateRacerPursuit();
-extern s32 D_80093278;
+extern s32 raceHudPage;
 
 typedef struct { s32 v[10]; } Data40;
 extern Data40 D_80027360;
@@ -14,13 +14,13 @@ void func_8006D3E4(s32 arg0) {
     Data40 b = D_80027388;
     s32 idx, end;
 
-    if ((u32)(D_80093278 - 0x1F) < 9U) {
+    if ((u32)(raceHudPage - 0x1F) < 9U) {
         s32 *base = a.v;
-        s32 *pa = &base[D_80093278 - 0x1F];
-        end = b.v[D_80093278 - 0x1F];
+        s32 *pa = &base[raceHudPage - 0x1F];
+        end = b.v[raceHudPage - 0x1F];
         idx = *pa;
         for (; idx <= end; idx++) {
-            if (D_80097506[idx].f0 == D_80093278) {
+            if (D_80097506[idx].f0 == raceHudPage) {
                 updateRacerPursuit(arg0, &D_800974F0[idx]);
             }
         }

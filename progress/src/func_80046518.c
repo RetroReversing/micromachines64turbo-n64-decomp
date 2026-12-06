@@ -1,5 +1,5 @@
 s32 func_80044B70(), func_80044D48(), func_80047388(), func_800473BC(), loadTransformMatrix(), setTransformOrigin(), transformPointByMatrix(), func_8004AEA4();
-extern s32 D_80093278, D_80094430, D_80094450, D_80094454, D_80094458, D_80132834;
+extern s32 raceHudPage, D_80094430, D_80094450, D_80094454, D_80094458, D_80132834;
 extern char viewCamera[];
 extern void *collisionNodeList;
 extern char D_802028C4[], D_802028CC[], D_802028D0[], D_802028D9[], D_802028DC[], D_802028E8[];
@@ -57,37 +57,37 @@ try_create:
               ENTRY(D_802028CC,s32,INDEX*0x54) = H(obj,0x6c);
               ENTRY(D_802028D9,u8,INDEX*0x54) = B(obj,0x6f);
               ENTRY(D_802028E8,u8,INDEX*0x54) = B(obj,0x74);
-              if (D_80093278 == 0x20) {
+              if (raceHudPage == 0x20) {
                 if (KIND == 0x28) { ADJUST(0x14); }
                 else if (KIND == 0x33) { ADJUST(0x14); }
-              } else if (D_80093278 == 0x3e) {
+              } else if (raceHudPage == 0x3e) {
                 if (KIND == 2) ADJUST(9);
-              } else if (D_80093278 == 0x36) {
+              } else if (raceHudPage == 0x36) {
                 if (KIND == 0x30) ADJUST(0xf);
-              } else if (D_80093278 == 0x23) {
+              } else if (raceHudPage == 0x23) {
                 if (KIND == 0x1b) ADJUST(0x14);
                 if (KIND == 0x28) ADJUST(0x14);
-              } else if (D_80093278 == 0x21) {
+              } else if (raceHudPage == 0x21) {
                 if (KIND == 0x28) ADJUST(0x14);
-              } else if (D_80093278 == 7) {
+              } else if (raceHudPage == 7) {
                 if ((u32)(KIND - 5) < 3U) ADJUST(0xf);
-              } else if (D_80093278 == 0x4b) {
+              } else if (raceHudPage == 0x4b) {
                 if (KIND == 0x3c) ADJUST(0x19);
-              } else if (D_80093278 == 0xe) {
+              } else if (raceHudPage == 0xe) {
                 if (KIND == 0x15) ADJUST(0x23);
                 if (KIND == 0x29) ADJUST(0x19);
-              } else if (D_80093278 == 0x22) {
+              } else if (raceHudPage == 0x22) {
                 s32 kind = KIND;
                 if (kind == 0x28) { ADJUST(0x19); }
                 else if ((u32)(kind - 0xe) < 2U) { ADJUST(0x19); }
-              } else if (D_80093278 == 0x34) {
+              } else if (raceHudPage == 0x34) {
                 if (KIND == 0xa) ADJUST(0x14);
-              } else if (D_80093278 == 0x49) {
+              } else if (raceHudPage == 0x49) {
                 if (KIND == 0x13) ADJUST(-0x14);
               }
-              if (D_80093278 == 0x1f && KIND == 0x28) ADJUST(0x19);
-              if (D_80093278 == 0x25 && KIND == 0x28 && H(obj,8) >= 0x1771) ADJUST(-3);
-              if (D_80093278 == 0x17 && KIND == 0x16 && (u32)((u16)H(obj,8)-1) < 0x3e7 && (u32)((u16)H(obj,10)-1) < 0x7cf) {
+              if (raceHudPage == 0x1f && KIND == 0x28) ADJUST(0x19);
+              if (raceHudPage == 0x25 && KIND == 0x28 && H(obj,8) >= 0x1771) ADJUST(-3);
+              if (raceHudPage == 0x17 && KIND == 0x16 && (u32)((u16)H(obj,8)-1) < 0x3e7 && (u32)((u16)H(obj,10)-1) < 0x7cf) {
                 ADJUST(-5);
                 goto finish;
               }

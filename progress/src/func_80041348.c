@@ -1,4 +1,4 @@
-extern s32 D_80093278;
+extern s32 raceHudPage;
 
 void func_80041348(s32 arg0, s32 arg1) {
     s32 var_v0;
@@ -13,7 +13,7 @@ void func_80041348(s32 arg0, s32 arg1) {
     case 5: var_v0 = 0x1F; break;
     case 6: var_v0 = 0xB;
     }
-    D_80093278 = var_v0;
+    raceHudPage = var_v0;
 skip:
-    D_80093278 += arg1 & 0xFF;
+    raceHudPage += arg1 & 0xFF;
 }

@@ -37,7 +37,7 @@ s32 clearMenuPickSlots();
 s32 func_8006D748();
 u8 func_800E6A94();
 s32 func_800EA940();
-s32 func_800EB6E0();
+s32 refreshRaceHudState();
 s32 func_800EBABC();
 s32 initializeRaceHudSprites();
 s32 initRaceHud();
@@ -291,7 +291,7 @@ switch_1_12:
                     if (func_800EE494() & 0xFF) {
                         goto block_144;
                     }
-                } else if (!(func_800EB6E0(0) & 0xFF) || (func_800EE494() & 0xFF)) {
+                } else if (!(refreshRaceHudState(0) & 0xFF) || (func_800EE494() & 0xFF)) {
                     temp_v0_2 = M2C_FIELD(gameState, u8 *, 0x70);
                     switch (temp_v0_2) {            /* switch 3 */
                     case 10:                        /* switch 3 */

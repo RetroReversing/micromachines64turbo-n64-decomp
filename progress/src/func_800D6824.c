@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 void *func_800462A4();
 void *func_800D55A4();
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern s32 D_8010FB08;
 extern s32 D_8010FB60;
 void *func_800D6824(void *arg0, s32 arg1, s32 arg2, s16 arg3)
@@ -31,7 +31,7 @@ void *func_800D6824(void *arg0, s32 arg1, s32 arg2, s16 arg3)
     sp10[1] = *((u16 *) (((char *) arg0) + 6));
     sp10[2] = *((u16 *) (((char *) arg0) + 0xA));
     if (arg1 >= 12) {
-    *((s32 **) (((char *) temp_v0) + 0x58)) = func_800462A4(*((u8 *) (((s8 *) (&D_8010FB60)) + (D_80093278 / 10))), &D_8010FB08, sp10, arg2);
+    *((s32 **) (((char *) temp_v0) + 0x58)) = func_800462A4(*((u8 *) (((s8 *) (&D_8010FB60)) + (raceHudPage / 10))), &D_8010FB08, sp10, arg2);
     } else {
     *((s32 **) (((char *) temp_v0) + 0x58)) = func_800462A4(1, &D_8010FB08, sp10, arg2);
     }

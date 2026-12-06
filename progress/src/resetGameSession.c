@@ -64,7 +64,7 @@ M2C_UNK func_8012CA88();                            /* extern */
 M2C_UNK func_8012D944();                            /* extern */
 extern u8 altSoundMode;
 extern s32 raceObjectCount;
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern s8 D_80093285;
 extern s8 D_80093286;
 extern s8 D_80093287;
@@ -125,7 +125,7 @@ void resetGameSession(void) {
     func_8012C910();
     func_80067090();
     func_80041250(&nextMode, &nextSub);
-    func_800D1A14(D_80093278);
+    func_800D1A14(raceHudPage);
     setSoundCue(0, 0, 0);
     enterGameMode(nextMode, nextSub);
     func_8012CA88();
@@ -156,12 +156,12 @@ void resetGameSession(void) {
     func_800665A8();
     func_80068CE0();
     func_8006D5FC();
-    func_800D3204(D_80093278);
+    func_800D3204(raceHudPage);
     func_800CEDE0();
-    func_800D405C(D_80093278);
+    func_800D405C(raceHudPage);
     func_800E4C68();
     func_80047674(&D_80125280);
-    func_8006C87C(D_80093278);
+    func_8006C87C(raceHudPage);
     if (altSoundMode != 0) {
         func_8006CC2C();
     }

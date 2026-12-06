@@ -25,7 +25,7 @@ M2C_UNK func_8006EE30(void *);                      /* extern */
 M2C_UNK func_8006F588(void *);                      /* extern */
 M2C_UNK func_800D6200(void *, s32);                 /* extern */
 extern u8 altSoundMode;
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern u8 racePhysicsActive;
 extern s32 engineSfxTable[];
 
@@ -61,7 +61,7 @@ int abs(int);
             func_80060BE8(posPtr, 0x1F4, 4);
             func_80060BE8(posPtr, 0x1F4, 8);
             func_800603A8(M2C_FIELD(car, s16 *, 0xD6), M2C_FIELD(car, s16 *, 0xDA), M2C_FIELD(car, s16 *, 0xDE), 1);
-            if ((D_80093278 / 10) == 3) {
+            if ((raceHudPage / 10) == 3) {
                 playSfxAtPosition(0x34, 0, 0x80, posPtr);
             } else {
                 absSpeed = abs((s16) M2C_FIELD(car, u16 *, 0x40));

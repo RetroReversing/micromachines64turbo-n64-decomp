@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern s32 D_801DD93C;
 extern s16 D_801DE204;
 
@@ -26,7 +26,7 @@ int func_800E325C(void *arg0, s32 arg1) {
     void *temp_a0;
     int temp;
 
-    switch (D_80093278 - 2) {
+    switch (raceHudPage - 2) {
     case 0:
         var_v0 = 0;
         if ((*(s32 *)((s8 *)arg0 + 0x30)) != 0x18) {

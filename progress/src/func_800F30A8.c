@@ -14,7 +14,7 @@ s32 func_80058CE4();
 s32 func_8006D630();
 s32 startMenuTransition();
 s32 func_800EB0A0();
-s32 func_800EB6E0();
+s32 refreshRaceHudState();
 s32 func_800EB974();
 s32 func_800EC308();
 s32 func_800F207C();
@@ -28,7 +28,7 @@ extern s32 D_80093264;
 extern u8 altSoundMode;
 extern s32 D_80093270;
 extern s32 raceObjectCount;
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern u8 D_8009328D;
 extern s32 D_800939B4;
 extern s32 D_800939BC;
@@ -39,7 +39,7 @@ extern s16 D_80108174;
 extern char D_80108178[];
 extern char D_80108198[];
 extern void *raceHudBase;
-extern u8 D_80108224;
+extern u8 lastRaceHudPage;
 inline static int inline_fn(int arg0)
 {
   return raceObjectCount > arg0;
@@ -85,7 +85,7 @@ char *__repair_phase___base_D_80108178;
     func_8003155C(D_800939BC);
     func_80031594();
   }
-  if (((*((u8 *) (((char *) gameState) + 0x70))) == 8) || (D_80108224 != D_80093278))
+  if (((*((u8 *) (((char *) gameState) + 0x70))) == 8) || (lastRaceHudPage != raceHudPage))
   {
     func_800F207C();
     initHudPanel(raceHudBase + 0xA8, 3, 2, 0, -0xA0, -0x46, 0x130, 0xC);
@@ -200,7 +200,7 @@ char *__repair_phase___base_D_80108178;
               break;
 
             case 1:
-              if (D_80108224 != D_80093278)
+              if (lastRaceHudPage != raceHudPage)
             {
               *((u8 *) (((char *) gameState) + 0x298A)) = (u8) (*((u8 *) (((char *) gameState) + 0x2953)));
               do
@@ -234,7 +234,7 @@ char *__repair_phase___base_D_80108178;
         temp_a0_2 = *((u8 *) (((char *) gameState) + 0x70));
         if (temp_a0_2 != 0xA)
         {
-          if (D_80108224 == D_80093278)
+          if (lastRaceHudPage == raceHudPage)
           {
             if (temp_a0_2 != 0)
             {
@@ -281,7 +281,7 @@ char *__repair_phase___base_D_80108178;
     if (var_s1 >= 4) goto finish_setup;
     goto loop_56;
   }
-  if ((((!(func_800EB974() & 0xFF)) || ((*((u8 *) (((char *) gameState) + 0x70))) == 0xA)) && (func_800EB6E0(0) & 0xFF)) && (D_80108224 != D_80093278))
+  if ((((!(func_800EB974() & 0xFF)) || ((*((u8 *) (((char *) gameState) + 0x70))) == 0xA)) && (refreshRaceHudState(0) & 0xFF)) && (lastRaceHudPage != raceHudPage))
   {
     startMenuTransition(6, 3);
   }

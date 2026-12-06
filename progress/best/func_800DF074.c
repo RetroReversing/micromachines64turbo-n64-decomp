@@ -24,7 +24,7 @@ s32 func_800DE9C4();
 s32 func_800DED54();
 s32 func_800DEF2C();
 extern char D_80000400[];
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern s32 D_80094254;
 extern char gfxCursor[];
 extern s32 nodeDataTable;
@@ -146,7 +146,7 @@ void func_800DF074(void)
       temp_a0_2 = *((s32 *) (((s8 *) D_801004E0) + temp_v1));
       D_8011AE9C = temp_a0_2;
       func_800DED54(temp_a0_2, D_8011CCCA);
-      if (D_80093278 == 0x25)
+      if (raceHudPage == 0x25)
       {
         if ((*((s32 *) (((s8 *) temp_s0) + 0x10))) == 0x28)
         {
@@ -170,13 +170,13 @@ void func_800DF074(void)
       else
       {
         block_18:
-        if ((D_80093278 == 0x22) && ((*((s32 *) (((s8 *) temp_s0) + 0x10))) == 0x27))
+        if ((raceHudPage == 0x22) && ((*((s32 *) (((s8 *) temp_s0) + 0x10))) == 0x27))
         {
           D_8011AEB4[D_8011CCCA].m4 = ((u16) (*((s16 *) (((s8 *) temp_s0) + 8)))) - 0x32;
           D_8011AEB4[D_8011CCCA].m6 = (*((u16 *) (((s8 *) temp_s0) + 0xA))) + 0x32;
         }
         else
-          if ((D_80093278 == 0x16) && (((*((s32 *) (((s8 *) temp_s0) + 0x10))) == D_80093278) || ((D_80093278 == 0x16) && ((*((s32 *) (((s8 *) temp_s0) + 0x10))) == 0x19))))
+          if ((raceHudPage == 0x16) && (((*((s32 *) (((s8 *) temp_s0) + 0x10))) == raceHudPage) || ((raceHudPage == 0x16) && ((*((s32 *) (((s8 *) temp_s0) + 0x10))) == 0x19))))
         {
           D_8011AEB4[D_8011CCCA].m4 = ((u16) (*((s16 *) (((s8 *) temp_s0) + 8)))) - 0xA;
           D_8011AEB4[D_8011CCCA].m6 = (*((u16 *) (((s8 *) temp_s0) + 0xA))) + 0x28;

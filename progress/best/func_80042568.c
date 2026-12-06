@@ -25,7 +25,7 @@ M2C_UNK func_800671E0(M2C_UNK, u16 *, s16 *);       /* extern */
 M2C_UNK func_80068C90(u16, s16 *, s16 *);           /* extern */
 s32 func_8012C9E0(s32, s32);                        /* extern */
 s16 *func_8012D90C();                               /* extern */
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern s32 D_800974B0;
 extern s32 D_800974B4;
 extern s8 D_800AD1D6;
@@ -426,13 +426,13 @@ room_byte:
                     func_800477C8(&unksp1E, temp_s2_21, 2);
                     unksp1E = func_80047780(&unksp1E, 2);
                     temp_s2_22 = temp_s2_21 + 2;
-                    if (D_80093278 == 0xD) {
+                    if (raceHudPage == 0xD) {
                         if ((u16) unksp1E == 0x24) {
                             D_800B2D08 = 0;
                             D_800B2D0A = 0;
                         }
                     }
-                    if (D_80093278 == 0x21) {
+                    if (raceHudPage == 0x21) {
                         unksp1E = func_80043950((u16) unksp1E);
                     }
                     if (unksp1E == 0x24) {
@@ -461,7 +461,7 @@ block_45:
                         M2C_FIELD(temp_v0_3, s16 *, 0x6C) = func_80047780(temp_s0_15, 2);
                         var_s2_7 = temp_s2_24 + 2;
                         if (((unksp1E == 0x34) | (unksp1E == 0x2C)) != 0) {
-                            if ((D_80093278 / 10) == 3) {
+                            if ((raceHudPage / 10) == 3) {
                                 M2C_FIELD(temp_v0_3, s8 *, 0x6F) = 0;
                             } else {
                                 goto block_49;
@@ -470,9 +470,9 @@ block_45:
 block_49:
                             M2C_FIELD(temp_v0_3, s8 *, 0x6F) = 1;
                         }
-                        if (((D_80093278 != 0x4B) || (var_v0 = 0x1F4, (unksp1E != 5))) && (((D_80093278 / 10) != 7) || (var_v0 = 0xFA, (unksp1E != 0x24))) && ((D_80093278 != 0x22) || (var_v0 = 0x154, (unksp1E != 0x25)))) {
+                        if (((raceHudPage != 0x4B) || (var_v0 = 0x1F4, (unksp1E != 5))) && (((raceHudPage / 10) != 7) || (var_v0 = 0xFA, (unksp1E != 0x24))) && ((raceHudPage != 0x22) || (var_v0 = 0x154, (unksp1E != 0x25)))) {
                             var_v0 = 0x64;
-                            if ((D_80093278 / 10) == 3) {
+                            if ((raceHudPage / 10) == 3) {
                                 if (unksp1E == 0x13) {
                                     M2C_FIELD(temp_v0_3, volatile s16 *, 0x70) = 0x1F4;
                                     goto next_object;

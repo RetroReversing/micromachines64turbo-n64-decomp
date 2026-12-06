@@ -7,7 +7,7 @@ void func_80044A90(void);
 s32 func_80044D48(s32, void *, void *, s16, u16, u8);
 
 extern Blk8 D_800CE270;
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern u8 D_80096A10[];
 extern u8 *raceHudBase;
 extern u8 D_802082DE[];
@@ -28,7 +28,7 @@ void func_800F55E8_code_800F4F08(s32 arg0) {
     *(s16 *)(D_802082DE + 0x270) = (s16)D_80096A10[arg0];
     *(s16 *)(D_802082DE - 0x18) = 0;
     *(s16 *)(D_802082DE + 0x258) = 1;
-    if (D_80093278 == 0xF) {
+    if (raceHudPage == 0xF) {
         *(s16 *)(D_802082DE - 0x1A) = 6;
         *(s16 *)(D_802082DE + 0x256) = 0x15;
     }

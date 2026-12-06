@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80039244(void *);                      /* extern */
 M2C_UNK func_8006EFB0();                            /* extern */
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern s8 D_80100669;
 
 void func_8007195C(void *arg0) {
@@ -23,7 +23,7 @@ void func_8007195C(void *arg0) {
     M2C_FIELD(arg0, s16 *, 0x24A) = 0xC;
     M2C_FIELD(arg0, s8 *, 0x254) = 1;
     M2C_FIELD(arg0, s16 *, 0x258) = 0x1E;
-    if (D_80093278 == 3) {
+    if (raceHudPage == 3) {
         M2C_FIELD(arg0, s16 *, 0x11C) = 0x25;
     } else {
         M2C_FIELD(arg0, s16 *, 0x11C) = 0x24;

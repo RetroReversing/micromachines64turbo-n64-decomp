@@ -20,7 +20,7 @@ s32 func_800E4120();
 s32 func_800E4540();
 s32 func_800E4624();
 extern s32 D_80093270;
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern u8 D_80093284;
 extern s8 racePhysicsActive;
 extern s8 D_8009418D;
@@ -67,7 +67,7 @@ static inline short __repair_store_halfword(int x){x=(unsigned int)x<<16;x=(int)
     }
     if ((frameTimerS16 < 3) != 0) {
         func_800E4624(D_80125300, 0x1F4);
-        if (D_80093278 == 2) {
+        if (raceHudPage == 2) {
             messageDuration = 0x1F4;
         
         func_800E4624(D_80125314, messageDuration);} else {
@@ -78,7 +78,7 @@ static inline short __repair_store_halfword(int x){x=(unsigned int)x<<16;x=(int)
         func_800E4540(D_80125280);
     }
     if (frameTimerS16 == 3) {
-        if ((D_80093278 / 10) == 2) {
+        if ((raceHudPage / 10) == 2) {
             unusedA2 = 0x12C;
           func_800E4120(D_80125280, 0x12C, unusedA2, 0x578, 0x46);
         } else {

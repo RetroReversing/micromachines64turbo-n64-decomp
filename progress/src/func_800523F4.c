@@ -1,5 +1,5 @@
 s32 playSfxAtPosition();
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern s16 D_80095D76;
 extern u8 D_80095D78[][0x15];
 extern u8 D_80095E20[][0x15];
@@ -30,10 +30,10 @@ void func_800523F4(s32 arg0, s32 arg1) {
     }
     var_s0 = var_v0_2 >> 0xC;
     if (var_s0 > 0) {
-        temp_s1 = D_80095E20[D_80093278 / 10][D_800B84C0];
+        temp_s1 = D_80095E20[raceHudPage / 10][D_800B84C0];
         if (temp_s1 >= 2) {
             playSfxAtPosition(temp_s1, 0, var_s0, arg0);
-            if ((temp_s1 == 0x54) && (D_80093278 == 0x4C)) {
+            if ((temp_s1 == 0x54) && (raceHudPage == 0x4C)) {
                 playSfxAtPosition(0x54, 0, var_s0, arg0);
                 playSfxAtPosition(0x54, 0, var_s0, arg0);
                 playSfxAtPosition(0x54, 0, var_s0, arg0);
@@ -45,7 +45,7 @@ void func_800523F4(s32 arg0, s32 arg1) {
             D_80095D76 = 0;
         }
         if (D_80095D76 == 0) {
-            playSfxAtPosition(D_80095D78[D_80093278 / 10][D_800B84C0], 0, var_s0, arg0);
+            playSfxAtPosition(D_80095D78[raceHudPage / 10][D_800B84C0], 0, var_s0, arg0);
         }
         if ((D_80095D76 == 0) && (temp_s1 == 1)) {
             D_80095D76 = 5;

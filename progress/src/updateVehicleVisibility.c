@@ -28,7 +28,7 @@ s32 func_8004B0A0(s32 *, s32, s32 *);   /* extern */
 s32 func_8004BF20(s16, s16, s32, s32);      /* extern */
 s32 func_8004C0B8(void *, void *, void *, void *, s32 *); /* extern */
 s32 func_800E2C38(void *, s32 *, s32);      /* extern */
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern s32 viewCamera;
 extern u8 D_800AD1D6;
 extern s32 vehicleScreenMatrix;
@@ -56,7 +56,7 @@ extern s32 D_8013289C;
     void **clipPointPtr;
     void *nearbyObject;
 
-    if (D_80093278 == 0x36)
+    if (raceHudPage == 0x36)
     {
         (*(u16 *)((s8 *)&viewportOffset + 0)) = (u16) (((*(s16 *)((s8 *)&viewportSize + 0)) * 0xB) / 10);
         (*(u16 *)((s8 *)&viewportOffset + 2)) = (u16) (((*(s16 *)((s8 *)&viewportSize + 2)) * 0xB) / 10);

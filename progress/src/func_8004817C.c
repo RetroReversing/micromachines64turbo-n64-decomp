@@ -33,7 +33,7 @@ s32 func_80070A5C(void *);                      /* extern */
 s32 func_80071BD0(void *, s32);                 /* extern */
 s32 func_800D0940(void *);                      /* extern */
 extern u8 altSoundMode;
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern s16 D_800936DA;
 extern u8 racePhysicsActive;
 
@@ -168,7 +168,7 @@ block_95:
     case 14:
         if (((*(u8 *)((s8 *)arg0 + 0x99)) != 0) && ((*(u8 *)((s8 *)arg0 + 0x12F)) == 0) && ((*(u16 *)((s8 *)arg0 + 0x160)) == 0)) {
             respawnCarOnTrack(arg0, 0x63);
-            if ((D_80093278 / 10) == 2) {
+            if ((raceHudPage / 10) == 2) {
                 playSfxAtPosition(0x32, 0, 0x80, arg0 + 0xD4);
             }
         }

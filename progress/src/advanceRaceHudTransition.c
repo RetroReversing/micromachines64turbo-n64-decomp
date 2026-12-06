@@ -23,7 +23,7 @@ extern void *gameState;
 extern u8 D_800AD1B0;
 extern s32 D_801081E8;
 extern void *raceHudBase;
-extern s8 D_80108224;
+extern s8 lastRaceHudPage;
 extern s8 cheatHudActive;
 extern s8 raceFlowReady;
 extern s8 D_801260F1;
@@ -65,7 +65,7 @@ s32 slotIndex;
     {
       *((s8 *) (((s8 *) gameState) + 0x68)) = -1; return;
     }
-    *((u8 *) (&D_80108224)) = 0xFF;
+    *((u8 *) (&lastRaceHudPage)) = 0xFF;
     *((u8 *) (((s8 *) gameState) + 0x68)) += 1;
     __repair_temp_v1_2_wide = ((s8) (*((u8 *) (((s8 *) gameState) + 0x68)))) < 5;
     if (__repair_temp_v1_2_wide == 0)

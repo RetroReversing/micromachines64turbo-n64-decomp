@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern u8 altSoundMode;
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern char D_800942EC[];
 extern void *gameState;
 
@@ -32,7 +32,7 @@ char *__repair_addr;
         return (*(u8 *)((s8 *)(gameState + arg0) + 0x75));
     }
     __base_D_8009438C = D_800942EC;
-__repair_addr = (char *)((((arg0 << 2) + arg0) << 4) + __base_D_8009438C + D_80093278);
+__repair_addr = (char *)((((arg0 << 2) + arg0) << 4) + __base_D_8009438C + raceHudPage);
 
     var_v0 = *(u8 *)(__repair_addr);
     /* Duplicate return node #8. Try simplifying control flow for better match */

@@ -42,7 +42,7 @@ s32 buildObjectMatrix();
 s32 osVirtualToPhysical();
 s32 drawObjectParts();
 s32 drawObjectPartsWide();
-extern s32 D_80093278;
+extern s32 raceHudPage;
 typedef struct 
 {
   char pad[44];
@@ -219,9 +219,9 @@ inline static u8 *inline_fn(u8 *arg0, int arg1)
             gRawWords(gfxCursor[0]++, 0xF0000000, 0x0703C000);
             gRawWords(gfxCursor[0]++, 0xE7000000, 0);
           }
-          if (D_80093278 >= 0x15)
+          if (raceHudPage >= 0x15)
           {
-            if (((D_80093278 == 0x17) | (D_80093278 == 0x19)) != 0)
+            if (((raceHudPage == 0x17) | (raceHudPage == 0x19)) != 0)
             {
               gDPSetPrimColor(gfxCursor[0]++, 0, 0, 0x18, 0xa8, 0xc0, 0xff);
             }

@@ -28,7 +28,7 @@ s32 func_80059094();                            /* extern */
 s32 getPadPressedBits();                                /* extern */
 s32 startMenuTransition(s32, s32);            /* extern */
 s32 func_800EA940(s32);                     /* extern */
-s32 func_800EB6E0(s32);                     /* extern */
+s32 refreshRaceHudState(s32);                     /* extern */
 s32 func_800EE494();                                /* extern */
 s32 func_800F207C();                            /* extern */
 s32 func_800F2D24();                            /* extern */
@@ -37,7 +37,7 @@ s32 buildScreenTextureDisplayList();              /* extern */
 s32 func_800FED24_code_800F784C(s32, s32);      /* extern */
 s32 func_800FEE54_code_800F784C();              /* extern */
 s32 func_800FEE80_code_800F784C();              /* extern */
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern u8 D_8009328D;
 extern s32 D_800939B4;
 extern s32 D_800939BC;
@@ -76,7 +76,7 @@ extern u16 transitionTimer;
     if (transitionNeedsInit != 0) {
         u8 *p, *q;
         D_80107EB0 = 0xFFFF;
-        func_800EB6E0(1);
+        refreshRaceHudState(1);
         func_80058CE4();
         func_800575DC();
         func_800F2F9C();
@@ -145,7 +145,7 @@ extern u16 transitionTimer;
         if ((*(u8 *)((s8 *)gameState + 0x70)) == 0xA) {
             goto __shared_return_1;
         }
-        D_80093278 = (s32) *(D_801083B0 + (*(u8 *)((s8 *)gameState + 0x72)));
+        raceHudPage = (s32) *(D_801083B0 + (*(u8 *)((s8 *)gameState + 0x72)));
         __shared_return_1:
     return 1;
     }

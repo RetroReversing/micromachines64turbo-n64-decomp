@@ -46,7 +46,7 @@ void func_8022489C_code_80222D60();
 s32 drawMenuCursor();
 s32 func_80225034_code_80222D60();
 s32 sprintf();
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern void *gameState;
 extern char D_800CDFA0[];
 extern char D_800CDFA4[];
@@ -57,7 +57,7 @@ extern s32 D_80107EB0;
 extern u8 D_801080CA;
 extern char D_801080CC[];
 extern void *raceHudBase;
-extern u8 D_80108224;
+extern u8 lastRaceHudPage;
 extern char D_801083DC[];
 extern char D_801083E0[];
 extern char D_80125FA0[];
@@ -200,12 +200,12 @@ s32 func_800ECE78(void) {
                 M2C_FIELD(gameState, u8 *, 0x72) = (u8) unset_v0;
                 startMenuAnim(raceHudBase + 0x88D, 3, 0xF, 0, 0U, 0x140U, 1U);
                 startMenuAnim(raceHudBase + 0x281, 3, 0xF, 0, 0U, 0x140U, 1U);
-                if ((func_800EB974() & 0xFF) || D_80108224 != D_80093278) {
+                if ((func_800EB974() & 0xFF) || lastRaceHudPage != raceHudPage) {
                     startMenuTransition(6U, 1);
                 } else {
                     startMenuTransition(6U, 3);
                 }
-                if (D_80108224 == D_80093278) {
+                if (lastRaceHudPage == raceHudPage) {
                     startMenuAnim(raceHudBase + 0x88C, 3, 0xF, 0, 0U, 0x140U, 1U);
                 }
             }
@@ -319,7 +319,7 @@ block_82:
             goto block_87;
         case 21:
             if (!(isMenuAnimRunning((s32) M2C_FIELD(raceHudBase, u8 *, 0x281)) & 0xFF)) {
-                if (D_80108224 != D_80093278) {
+                if (lastRaceHudPage != raceHudPage) {
                     startMenuAnim(raceHudBase + 0x88D, 2, 0xF, 0, 0x140U, 0U, 1U);
                     startMenuTransition(5U, 1);
                     func_800FEE80_code_800F784C();

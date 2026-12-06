@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern M2C_UNK D_801DE134;
 
 s32 func_800E346C(void *arg0, s32 arg1) {
@@ -21,7 +21,7 @@ s32 func_800E346C(void *arg0, s32 arg1) {
     void *temp_a0;
 
     var_v0_1 = arg1;
-    if (D_80093278 == 0xC) {
+    if (raceHudPage == 0xC) {
         temp_a0 = M2C_FIELD(arg0, M2C_UNK **, 0x44);
         if (temp_a0 != &D_801DE134) {
             return arg1;

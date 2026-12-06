@@ -17,7 +17,7 @@ M2C_UNK func_80030A40(s16);                         /* extern */
 M2C_UNK func_80030B88(s16, void *, M2C_UNK);        /* extern */
 s32 fixedSin12(s32);                             /* extern */
 M2C_UNK func_8006ED68(void *);                      /* extern */
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern u8 racePhysicsActive;
 extern u8 D_80108740;
 
@@ -50,7 +50,7 @@ extern u8 D_80108740;
         temp_lo = (u32) ((s8 *)((char *)racer + 0xF4));
         if (M2C_FIELD(racer, u16 *, 0x162) == 0x1A) {
             if (D_80108740 != 0) {
-                if (D_80093278 == 0xD) {
+                if (raceHudPage == 0xD) {
                     angleDelta = 8;
                 }
             } else {

@@ -1,6 +1,6 @@
 extern s32 D_80093264;
 extern s32 D_80093270;
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern s32 sequenceState;
 extern s32 sequenceCursor;
 extern s32 D_800B8570;
@@ -25,13 +25,13 @@ void func_80052620(void) {
     sequenceState = 0;
     sequenceCursor = -1;
     var_a0 = 0xC;
-    if (D_80093278 == 0x18) {
+    if (raceHudPage == 0x18) {
         goto half;
     }
-    if (D_80093278 < 0x19) {
+    if (raceHudPage < 0x19) {
         goto skip;
     }
-    if (D_80093278 != 0x23) {
+    if (raceHudPage != 0x23) {
         goto skip;
     }
 half:

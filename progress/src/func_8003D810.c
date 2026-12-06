@@ -17,7 +17,7 @@ s32 func_800D1954();
 extern s32 D_80093264;
 extern u8 altSoundMode;
 extern s32 raceObjectCount;
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern char raceObjects[];
 extern s32 func_8003D7D4;
 
@@ -50,10 +50,10 @@ void func_8003D810(void) {
         }
         if (((*(s32 *)((s8 *)temp_s1 + 0x84))) >= prod2A) {
           if (prod30 >= (*(s32 *)((s8 *)temp_s1 + 0x84))) {
-            if (D_80093278 == 7) goto double_it;
-            if (D_80093278 < 7) goto div_it;
-            if (D_80093278 >= 0x10) goto div_it;
-            if (D_80093278 < 0xE) goto div_it;
+            if (raceHudPage == 7) goto double_it;
+            if (raceHudPage < 7) goto div_it;
+            if (raceHudPage >= 0x10) goto div_it;
+            if (raceHudPage < 0xE) goto div_it;
           double_it:
             var_v0_2 = (*(s32 *)((s8 *)temp_s1 + 0x1DC)) * 2;
             goto store_it;

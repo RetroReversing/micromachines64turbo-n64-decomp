@@ -20,7 +20,7 @@ s32 func_8012FE58();
 extern char D_5076EE0[];
 extern char D_6043100[];
 extern char D_709B380[];
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern u8 D_80094280;
 extern s32 D_80094284;
 extern s32 D_80094288;
@@ -52,7 +52,7 @@ extern char D_D078780[];
 
 /* Switches to a new game mode and sub-mode: loads its asset table, resets mode counters, and clears per-mode state. */
 void enterGameMode(s32 modeId, s32 subModeId) {
-    __typeof__(D_80093278) screenMode;
+    __typeof__(raceHudPage) screenMode;
     s32 modeIdx;
     s32 modeOffset;
     u8 temp_v0_2;
@@ -126,10 +126,10 @@ void enterGameMode(s32 modeId, s32 subModeId) {
     {
         D_801DD940.value -= 1;
     }
-    screenMode = D_80093278;
+    screenMode = raceHudPage;
     D_80094288 = (screenMode == 0x21) ? 0xAC : -1;
     
-    if (D_80093278 == 0x37)
+    if (raceHudPage == 0x37)
     {
         D_801DDF7C = 0;
     }

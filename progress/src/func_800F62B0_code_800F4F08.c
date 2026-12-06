@@ -1,12 +1,12 @@
 s32 startMenuAnim();
 extern void *raceHudBase;
-extern s8 D_80108224;
+extern s8 lastRaceHudPage;
 void func_800F62B0_code_800F4F08(void)
 {
   s16 sp[3];
   char *p;
   startMenuAnim(raceHudBase + 0x97B, 1, 0xF, 0, -0x3E8, 0, 1);
-  *((u8 *) (&D_80108224)) = 0xFF;
+  *((u8 *) (&lastRaceHudPage)) = 0xFF;
   *((s8 *) (((char *) raceHudBase) + 0xFF3)) = 1;
   p = (char *) raceHudBase;
   sp[0] = 0;

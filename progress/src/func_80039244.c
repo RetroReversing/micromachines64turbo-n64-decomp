@@ -1,5 +1,5 @@
 s32 func_800395B8(void *, s32);
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern u8 D_80093284;
 extern u8 D_8009328E;
 extern s32 D_80093AD8;
@@ -17,7 +17,7 @@ void func_80039244(void *arg0) {
         var_v1_2 = (var_v0_a1 * 4 + var_v0_a1) * 4;
         temp_s1 = (void *)(var_v1_2 + (s32)D_80093BA0);
     } else if (D_80093284 != 0) {
-        temp_s1 = (void *)((D_80093278 * 0x14) + (s32)&D_80093AD8);
+        temp_s1 = (void *)((raceHudPage * 0x14) + (s32)&D_80093AD8);
     } else {
         s32 var_v0_a2 = *(s16 *)((s8 *)arg0 + 0x11C);
         var_v1_2 = (var_v0_a2 * 5) * 4;

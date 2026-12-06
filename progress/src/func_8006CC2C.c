@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void func_80038B7C(void *); /* matched callee */
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern void *gameState;
 extern s32 D_800974D0;
 extern s32 D_800974D4;
@@ -47,7 +47,7 @@ void func_8006CC2C(void) {
     s32 var_v0;
     s32 n;
 
-    if (((*(s32 *)((s8 *)&D_801E13F0 + 0)) == D_80093278) && (((*(u8 *)((s8 *)gameState + 0x296C)) != 0) || ((*(u8 *)((s8 *)gameState + 0x71)) != 1))) {
+    if (((*(s32 *)((s8 *)&D_801E13F0 + 0)) == raceHudPage) && (((*(u8 *)((s8 *)gameState + 0x296C)) != 0) || ((*(u8 *)((s8 *)gameState + 0x71)) != 1))) {
         if (((*(s32 *)((s8 *)&D_801E13E8 + 0)) != -1) && (((*(s32 *)((s8 *)&D_801E13E8 + 0x1F4C)) == -1) || ((*(s32 *)((s8 *)&D_801E13E8 + 0)) < (*(s32 *)((s8 *)&D_801E13E8 + 0x1F4C))))) {
             for (var_a0 = 0; var_a0 < D_801E13EC[0]; var_a0++) {
                 var_v0 = var_a0 * 8;
@@ -71,7 +71,7 @@ void func_8006CC2C(void) {
         func_80038B7C(&D_80208418);
         D_800974EA = 0;
     }
-    (*(s32 *)((s8 *)&D_801E13F0 + 0)) = (s32) D_80093278;
+    (*(s32 *)((s8 *)&D_801E13F0 + 0)) = (s32) raceHudPage;
     (*(s32 *)((s8 *)&D_801E13F0 + (-4))) = 0;
     (*(s32 *)((s8 *)&D_801E13F0 + (-8))) = 0;
     (*(s32 *)((s8 *)&D_801E13F0 + 0x1F48)) = 0;

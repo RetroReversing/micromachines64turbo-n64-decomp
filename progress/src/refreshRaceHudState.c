@@ -22,26 +22,26 @@ s32 func_800E8A8C();
 s32 func_800EB0A8();
 s32 func_800FFC30_code_800F784C();
 void updateStatusFlags();
-extern s32 D_80093278;
+extern s32 raceHudPage;
 extern u8 D_8009328D;
 extern void *gameState;
 extern u8 D_801080CA;
 extern char D_801080CC[];
 extern char D_80108118[];
-extern u8 D_80108224;
+extern u8 lastRaceHudPage;
 extern char D_801083B0[];
 
-s32 func_800EB6E0(s32 arg0) {
-    s32 var_s1;
-    s32 var_v0;
-    u8 temp_a0;
+/* Chooses the race HUD page for the current race mode, stores it, and returns whether the HUD needs a redraw. */ s32 refreshRaceHudState(s32 forceRefresh) {
+    s32 needRedraw;
+    s32 needRedrawFlag;
+    u8 raceMode;
 
-    var_s1 = 0;
-    if ((D_8009328D == 0) && ((((u32) (M2C_FIELD(gameState, u8 *, 0x70) - 3) < 2U) && !(M2C_FIELD(gameState, s32 *, 0x296C) & 0xFFFF0000)) || (temp_a0 = M2C_FIELD(gameState, u8 *, 0x70), (((temp_a0 == 0xB) | (temp_a0 == 5)) != 0)) || (((temp_a0 == 9) | (temp_a0 == 7)) != 0) || ((M2C_FIELD(gameState, u8 *, 0x70) == 8) && ((((u8) M2C_FIELD(gameState, u8 *, 0x6E) < 5U) && ((M2C_FIELD(gameState, s32 *, 0x297C) & 0xFFFF00) == 0x10000)) || ((M2C_FIELD(gameState, u8 *, 0x70) == 8) && ((u8) M2C_FIELD(gameState, u8 *, 0x6E) >= 5U) && !(M2C_FIELD(gameState, s32 *, 0x297C) & 0xFFFF00)))))) {
-        var_s1 = 1;
+    needRedraw = 0;
+    if ((D_8009328D == 0) && ((((u32) (M2C_FIELD(gameState, u8 *, 0x70) - 3) < 2U) && !(M2C_FIELD(gameState, s32 *, 0x296C) & 0xFFFF0000)) || (raceMode = M2C_FIELD(gameState, u8 *, 0x70), (((raceMode == 0xB) | (raceMode == 5)) != 0)) || (((raceMode == 9) | (raceMode == 7)) != 0) || ((M2C_FIELD(gameState, u8 *, 0x70) == 8) && ((((u8) M2C_FIELD(gameState, u8 *, 0x6E) < 5U) && ((M2C_FIELD(gameState, s32 *, 0x297C) & 0xFFFF00) == 0x10000)) || ((M2C_FIELD(gameState, u8 *, 0x70) == 8) && ((u8) M2C_FIELD(gameState, u8 *, 0x6E) >= 5U) && !(M2C_FIELD(gameState, s32 *, 0x297C) & 0xFFFF00)))))) {
+        needRedraw = 1;
     }
     initResourceSlotTable();
-    if (arg0 & 0xFF) {
+    if (forceRefresh & 0xFF) {
         updateStatusFlags();
     }
     if (D_8009328D != 0) {
@@ -52,8 +52,8 @@ s32 func_800EB6E0(s32 arg0) {
         M2C_FIELD(gameState, u8 *, 0x72) = (u8) func_800EB0A8((s32) D_801080CA, (s32) *(D_801080CC + D_801080CA));
     }
     if (M2C_FIELD(gameState, u8 *, 0x70) != 0xA) {
-        D_80093278 = (s32) *(D_801083B0 + M2C_FIELD(gameState, u8 *, 0x72));
+        raceHudPage = (s32) *(D_801083B0 + M2C_FIELD(gameState, u8 *, 0x72));
     }
-    var_v0 = var_s1 & 0xFF;
-    return (var_v0 != 0) || (D_80108224 != D_80093278) || (M2C_FIELD(gameState, u8 *, 0x70) == 0xA);
+    needRedrawFlag = needRedraw & 0xFF;
+    return (needRedrawFlag != 0) || (lastRaceHudPage != raceHudPage) || (M2C_FIELD(gameState, u8 *, 0x70) == 0xA);
 }
