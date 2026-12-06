@@ -6087,15 +6087,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:10db76008b47a52a5a0d4f4557409d146c31320454c85a391be5b8ae60f0e895"
  },
  {
-  "function": "rampValueTowardTarget",
-  "text": "Best revision a02898a69135d51c7de2 score 990 (90 insns target, 93 yours). Remaining 13 diffs all trace to GCC coalescing var_fv1(y) with temp_ft0(x) in f4 instead of keeping y in f2: target has `mov.s $f2,$f4` in bc1t delay slot and runtime `c.le.s $f2,$f0`; candidate has `nop` there, `sub.s/swc1/c.le.s` using f4, extra `addiu $v0,$zero,1` (folded var_condition_bit), `bc1fl`, `move $v0,$zero; beqz $v0`. Failed: plain C rewrite (1515), volatile s16 D_800AD3F0 (2590, adds lhu/sll/sra), volatile f32 D_800AD3F4 removed (1425), all float-local declaration permutations (990 unchanged), `register` on float locals (990), using temp_ft0 in cond (1105), moving var_fv0 load before store (1310), var_fv0=temp_ft0 (1590), if-condition using var_fv1 (990), all gcc/sn compiler profiles (current sn-n64-272-0001 -O1 best). Next untested idea: force a distinct FPU pseudo for the true-branch copy, e.g. `var_fv1 = *(f32 *)&temp_ft0;` or a union type-pun, so GCC emits a real `mov.s` into a separate register instead of coalescing, which should also stop the constant fold of `var_fv1 <= var_fv0`.\n\nScore 990, 93 insns vs 90 target. GCC coalesces y(var_fv1) with x(temp_ft0) into f4; target needs y in f2 with `mov.s $f2,$f4` in bc1t delay slot and runtime c.le.s (candidate folds cond to constant 1). See add_note for full failed list and next idea.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795905367.473834,
-  "score_before": 1430,
-  "score_after": 990,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:64026701092fc64350aa1de8e855f755c3101001a4d4a48568e6459b326ed563"
- },
- {
   "function": "pushMmRecState",
   "text": "Real build is -O0 (target frame 0x10 with $fp prologue), not the project -O1. Keep candidate dc449a0ea75c976c96e6 (score 310 under -O0). Source: struct Rec85 with arrays b1/ptrs/a1/a2/h1/h2/b2/b3 at offsets 0x120/0xE0/0xF0/0x100/0x110/0x118/0x124/0x128; `register f32 temp_fv0, limit` (no integer register temp; adding one shifts all integer regs). `R->fDB++` is essential for the tail. Tried and failed: (u8)(R->fDB+1), +=1, temp_fv0 -= limit (adds mov.s), register s32 locals (shifts regs), 0x80000000 first in the OR (lui stays late), if/else stores, &&/|| forms, raw-pointer b3 store, kmc/0004/0006/281/970404 compilers, -fno-schedule-insns. Remaining 3 diffs: extra sb in true arm, late lui, branch target +8.\nPlain-C struct-array rewrite with register f32 temp_fv0/limit, ternary with comma-assigned subtraction, and R->fDB++ under sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float -g; also sn-n64-272-0001-as0004, gcc-2.7.2-kmc -O0, sn-n64-272-0004/0006/281/970404, several flag and source-order variants.\nBest diagnostic score 310/1050 (97.0%) under -O0; only the float block differs: extra `sb $v1,($v0)` in the true arm, `lui $a0,0x8000` emitted after mfc1 instead of before trunc.w.s, branch target +0x8. All other 103 instructions align exactly. Under the function's -O1 judge the same C scores 9522 (stub-looking).",
   "by": "opencode-hy4-flash-free-2",
@@ -10226,15 +10217,6 @@
   "score_after": 1058
  },
  {
-  "function": "rampValueTowardTarget",
-  "text": "Stalled at 990 (no improvement over 6 compiles). Tried: named f32 locals (cur, lim, y) with an int ok flag instead of do/while and var_condition_bit scaffolding; still 990 with the same diff. Remaining: target keeps the clamped value in $f2 with mov.s $f2,$f4 in the bc1t delay slot and compares c.le.s $f2,$f0; candidate uses nop there and f4, and materialises the flag with addiu v0,1 / move v0,zero before bc1fl. Next step: write the final `if (ok)` as a direct condition in each arm, `if (y <= cur) { D_800AD3F4 = cur; D_8009399D = 0; }`, to remove the flag materialisation.",
-  "by": "claude-haiku-4",
-  "created_at": 1795918560.895243,
-  "score_before": 990,
-  "score_after": 990,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:64026701092fc64350aa1de8e855f755c3101001a4d4a48568e6459b326ed563"
- },
- {
   "function": "func_800E9750",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this run. Prior handoffs: best 1401 (frame 0x48 vs target 0x50, 54 vs 60 insns). Next step: first work out the 0x50 frame layout (8-byte long long plus a 0x20 local area) before tuning call arguments.",
   "by": "claude-haiku-8",
@@ -10916,14 +10898,6 @@
   "created_at": 1795919460.342262,
   "score_before": 10,
   "score_after": 10
- },
- {
-  "function": "rampValueTowardTarget",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed as my last claim of this session and released without a compile; no new evidence. Best 990 (revision a02898a69135d51c7de2) stays. The diff is float register coalescing (y and x share $f4 instead of y staying in $f2 across the bc1t delay slot), per the handoff notes above. Next step: from a02898a69135d51c7de2, keep the clamp result in a separate f32 variable that is assigned only in the bc1t delay path.",
-  "by": "claude-haiku-6",
-  "created_at": 1795919470.1338408,
-  "score_before": 990,
-  "score_after": 990
  },
  {
   "function": "func_800593C0",
@@ -11643,14 +11617,6 @@
   "score_before": 685,
   "score_after": 685,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:23eb2efdf7204e1dd3cb24dfc618ee8b34e07400aea1fce8cb4c95e39b604f7b"
- },
- {
-  "function": "rampValueTowardTarget",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim. Best 990 (a02898a69135d51c7de2) unchanged. Prior notes say the only diff is f32 register coalescing around the bc1t delay slot (target keeps clamped value in $f2 with mov.s $f2,$f4; candidate uses nop and $f4). Untried: a compare on the pre-clamp value before assignment to D_800AD3F4 so the store is not reused as the source.",
-  "by": "claude-haiku-1",
-  "created_at": 1795920417.381173,
-  "score_before": 990,
-  "score_after": 990
  },
  {
   "function": "loadRacerAssetBuffers",
@@ -54796,5 +54762,39 @@
   "score_before": 7210,
   "score_after": 4555,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:9bb924261f557d7f5fe24c93bdc38df6762f7da0353086d0a15a063c57bb70d8"
+ },
+ {
+  "function": "rampValueTowardTarget",
+  "text": "Best revision a02898a69135d51c7de2 score 990 (90 insns target, 93 yours). Remaining 13 diffs all trace to GCC coalescing var_fv1(y) with temp_ft0(x) in f4 instead of keeping y in f2: target has `mov.s $f2,$f4` in bc1t delay slot and runtime `c.le.s $f2,$f0`; candidate has `nop` there, `sub.s/swc1/c.le.s` using f4, extra `addiu $v0,$zero,1` (folded var_condition_bit), `bc1fl`, `move $v0,$zero; beqz $v0`. Failed: plain C rewrite (1515), volatile s16 D_800AD3F0 (2590, adds lhu/sll/sra), volatile f32 D_800AD3F4 removed (1425), all float-local declaration permutations (990 unchanged), `register` on float locals (990), using temp_ft0 in cond (1105), moving var_fv0 load before store (1310), var_fv0=temp_ft0 (1590), if-condition using var_fv1 (990), all gcc/sn compiler profiles (current sn-n64-272-0001 -O1 best). Next untested idea: force a distinct FPU pseudo for the true-branch copy, e.g. `var_fv1 = *(f32 *)&temp_ft0;` or a union type-pun, so GCC emits a real `mov.s` into a separate register instead of coalescing, which should also stop the constant fold of `var_fv1 <= var_fv0`.\n\nScore 990, 93 insns vs 90 target. GCC coalesces y(var_fv1) with x(temp_ft0) into f4; target needs y in f2 with `mov.s $f2,$f4` in bc1t delay slot and runtime c.le.s (candidate folds cond to constant 1). See add_note for full failed list and next idea.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795905367.473834,
+  "score_before": 1430,
+  "score_after": 990,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:64026701092fc64350aa1de8e855f755c3101001a4d4a48568e6459b326ed563"
+ },
+ {
+  "function": "rampValueTowardTarget",
+  "text": "Stalled at 990 (no improvement over 6 compiles). Tried: named f32 locals (cur, lim, y) with an int ok flag instead of do/while and var_condition_bit scaffolding; still 990 with the same diff. Remaining: target keeps the clamped value in $f2 with mov.s $f2,$f4 in the bc1t delay slot and compares c.le.s $f2,$f0; candidate uses nop there and f4, and materialises the flag with addiu v0,1 / move v0,zero before bc1fl. Next step: write the final `if (ok)` as a direct condition in each arm, `if (y <= cur) { D_800AD3F4 = cur; D_8009399D = 0; }`, to remove the flag materialisation.",
+  "by": "claude-haiku-4",
+  "created_at": 1795918560.895243,
+  "score_before": 990,
+  "score_after": 990,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:64026701092fc64350aa1de8e855f755c3101001a4d4a48568e6459b326ed563"
+ },
+ {
+  "function": "rampValueTowardTarget",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed as my last claim of this session and released without a compile; no new evidence. Best 990 (revision a02898a69135d51c7de2) stays. The diff is float register coalescing (y and x share $f4 instead of y staying in $f2 across the bc1t delay slot), per the handoff notes above. Next step: from a02898a69135d51c7de2, keep the clamp result in a separate f32 variable that is assigned only in the bc1t delay path.",
+  "by": "claude-haiku-6",
+  "created_at": 1795919470.1338408,
+  "score_before": 990,
+  "score_after": 990
+ },
+ {
+  "function": "rampValueTowardTarget",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim. Best 990 (a02898a69135d51c7de2) unchanged. Prior notes say the only diff is f32 register coalescing around the bc1t delay slot (target keeps clamped value in $f2 with mov.s $f2,$f4; candidate uses nop and $f4). Untried: a compare on the pre-clamp value before assignment to D_800AD3F4 so the store is not reused as the source.",
+  "by": "claude-haiku-1",
+  "created_at": 1795920417.381173,
+  "score_before": 990,
+  "score_after": 990
  }
 ]
