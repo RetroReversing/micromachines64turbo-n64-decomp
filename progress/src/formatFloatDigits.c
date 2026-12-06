@@ -5,53 +5,55 @@ extern f64 D_80026C50;
 extern f64 D_80026C58;
 extern char D_80095C3C[];
 extern char D_80095C68[];
-s32 formatFloatDigits(f32 arg0, s8 *arg1, s32 arg2, s32 arg3)
+/* Writes a float into buf as decimal digits, with an optional decimal point and decimalPlaces fraction digits; returns the number of characters written. */
+s32 formatFloatDigits(f32 value, s8 *buf, s32 padWidth, s32 decimalPlaces)
 {
-  char *__base_D_80095C3C;
-  f64 temp_ft0;
-  f64 var_fv1;
-  s32 *temp_v0_2;
-  s32 temp_v1;
-  s32 var_a0;
-  s32 var_a3;
-  s32 var_s0;
+  char *scaleTableBase;
+  f64 roundedFrac;
+  f64 fracValue;
+  s32 *scalePtr;
+  s32 remainingWidth;
+  s32 scaledFrac;
+  s32 decimalsShifted;
+  s32 written;
+  s32 fixed16;
   s32 var_s1;
   s32 var_s3;
   s32 var_v1;
-  var_s1 = arg2;
-  var_s3 = arg3;
-  if (arg0 < 0.0f) {
-    if (((s32) arg0) == 0) {
-      var_s0 = formatIntDigits(0, arg1, var_s1 & 0xff, 0xA, 0, 1);
+  var_s1 = padWidth;
+  var_s3 = decimalPlaces;
+  if (value < 0.0f) {
+    if (((s32) value) == 0) {
+      written = formatIntDigits(0, buf, var_s1 & 0xff, 0xA, 0, 1);
     } else {
-      var_s0 = formatIntDigits((s32) arg0, arg1, var_s1 & 0xff, 0xA, 0, 0);
+      written = formatIntDigits((s32) value, buf, var_s1 & 0xff, 0xA, 0, 0);
     }
   } else {
-    var_s0 = formatIntDigits((s32) arg0, arg1, var_s1 & 0xff, 0xA, 0, 0);
+    written = formatIntDigits((s32) value, buf, var_s1 & 0xff, 0xA, 0, 0);
   }
-  do { temp_v1 = var_s1 - var_s0; } while (0);
-  do { arg1 += var_s0 & 0xff; } while (0);
-  var_s1 = temp_v1;
+  do { remainingWidth = var_s1 - written; } while (0);
+  do { buf += written & 0xff; } while (0);
+  var_s1 = remainingWidth;
   if ((var_s3 & 0xff) && (var_s1 & 0xff)) {
-    *arg1 = 0x2E;
-    arg1 += 1;
-    do { var_s0 += 1; } while (0);
-    var_s1 = temp_v1 - 1;
+    *buf = 0x2E;
+    buf += 1;
+    do { written += 1; } while (0);
+    var_s1 = remainingWidth - 1;
   }
-  var_v1 = (s32) (arg0 * D_80026C40);
+  var_v1 = (s32) (value * D_80026C40);
   if (var_v1 < 0) {
     var_v1 = -var_v1;
   }
-  var_fv1 = (f64)(var_v1 & 0xffff) / D_80026C48;
-  temp_ft0 = var_fv1 + *(f64 *)(D_80095C68 + 8 * (var_s3 & 0xff));
-  __base_D_80095C3C = D_80095C3C;
-  temp_v0_2 = ((var_s3 & 0xff) * 4) + __base_D_80095C3C;
+  fracValue = (f64)(var_v1 & 0xffff) / D_80026C48;
+  roundedFrac = fracValue + *(f64 *)(D_80095C68 + 8 * (var_s3 & 0xff));
+  scaleTableBase = D_80095C3C;
+  scalePtr = ((var_s3 & 0xff) * 4) + scaleTableBase;
   {
     f64 product;
-    var_fv1 = temp_ft0 * (f64)(u32)*temp_v0_2;
+    fracValue = roundedFrac * (f64)(u32)*scalePtr;
   }
-  var_a0 = (u32)var_fv1;
-  var_a3 = var_s3 << 0x18;
-  do { var_s0 += formatIntDigits(var_a0, arg1, var_s1 & 0xff, var_a3 >> 0x18, 1, 0); } while (0);
-  return var_s0 & 0xff;
+  scaledFrac = (u32)fracValue;
+  decimalsShifted = var_s3 << 0x18;
+  do { written += formatIntDigits(scaledFrac, buf, var_s1 & 0xff, decimalsShifted >> 0x18, 1, 0); } while (0);
+  return written & 0xff;
 }
