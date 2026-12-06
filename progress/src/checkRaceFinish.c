@@ -17,7 +17,7 @@ s32 func_80040FD8();
 s32 buildRotationMatrix();
 s32 scaleThreeVec3ByAxis();
 s32 releaseScriptSlot();
-s32 func_80071AD8();
+s32 clearSecondaryFadeSlot();
 void *popFreeObjectNode();
 s32 findLeaderAndLastPlace();
 s32 assignStartGridSlot();
@@ -94,7 +94,7 @@ void checkRaceFinish(void) {
                         vec3[2] = M2C_FIELD(racer, s32 *, 0x1F4);
                         scaleThreeVec3ByAxis(subObj, vec3);
                         M2C_FIELD(racer, s16 *, 0x222) = 0;
-                        func_80071AD8(racer);
+                        clearSecondaryFadeSlot(racer);
                         func_80040FD8(racer);
                         M2C_FIELD(racer, s32 *, 0x84) = 0;
                         M2C_FIELD(racer, s32 *, 0x88) = 0;

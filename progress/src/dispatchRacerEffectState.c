@@ -24,7 +24,7 @@ M2C_UNK func_80071278(void *);                      /* extern */
 M2C_UNK func_800713FC(void *);                      /* extern */
 M2C_UNK func_800716F0(void *);                      /* extern */
 M2C_UNK initRacerSpeedState(void *);                      /* extern */
-M2C_UNK func_80071AD8(void *);                      /* extern */
+M2C_UNK clearSecondaryFadeSlot(void *);                      /* extern */
 M2C_UNK resolvePendingEvent(void *);                      /* extern */
 
 /* Runs the racer's current effect-state handler, clears the pending flag on state change, and resolves matching triggers and events. */ void dispatchRacerEffectState(void *racer) {
@@ -67,7 +67,7 @@ M2C_UNK resolvePendingEvent(void *);                      /* extern */
         break;
     case 4: break;
     default:
-        func_80071AD8(racer);
+        clearSecondaryFadeSlot(racer);
         break;
     }
     if ((M2C_FIELD(racer, s16 *, 0x11C) == 0xE) & (effectState != 0)) {

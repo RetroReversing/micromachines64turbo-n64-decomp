@@ -19,7 +19,7 @@ M2C_UNK func_80070590();                            /* extern */
 M2C_UNK func_80070A30();                            /* extern */
 M2C_UNK updateRacerSceneEvent();                            /* extern */
 M2C_UNK updateRacerTimerEffect();                            /* extern */
-M2C_UNK func_8007166C();                            /* extern */
+M2C_UNK tickRacerEffectCountdown();                            /* extern */
 M2C_UNK func_80071924();                            /* extern */
 M2C_UNK updateRacerSlotFade();                            /* extern */
 
@@ -44,7 +44,7 @@ M2C_UNK updateRacerSlotFade();                            /* extern */
         updateRacerSceneEvent();
         return;
     case 11:
-        func_8007166C();
+        tickRacerEffectCountdown();
         return;
     case 9:
         updateRacerTimerEffect();

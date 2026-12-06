@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80071AD8();                            /* extern */
+M2C_UNK clearSecondaryFadeSlot();                            /* extern */
 
 void func_8006EE30(void *arg0) {
     if ((u32) (M2C_FIELD(arg0, u16 *, 0x24A) - 1) >= 0xCU) {
-        func_80071AD8();
+        clearSecondaryFadeSlot();
     }
 }

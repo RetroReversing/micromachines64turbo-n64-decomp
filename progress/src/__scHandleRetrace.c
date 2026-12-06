@@ -19,7 +19,7 @@
 /* identical to __scHandleRetrace in TOM AND JERRY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scHandleRetrace in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001E99C in LEGORacers (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007166C in NBA COURTSIDE (local match library) (matched), with its names changed by decompdecomp */
+/* identical to tickRacerEffectCountdown in NBA COURTSIDE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scHandleRetrace in VIGILANTE 8 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scHandleRetrace in V8: SECOND OFFENSE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scHandleRetrace in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */

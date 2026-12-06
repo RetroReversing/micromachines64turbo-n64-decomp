@@ -4982,6 +4982,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:7bcfd20759f3a00732e1b7994466702f3669bc9cb377e628cb5dfe8781605182"
  },
  {
+  "function": "findRawPadSlotWithButtons",
+  "text": "Semantics: return the first index 0..7 whose D_800BD9C0 word overlaps the low 16 bits of arg0, otherwise -1. Target prologue order is i=0, materialize table address, mask arg0, then sll induction. Keep mask in a separate s32 initializer; putting the mask inline in the array expression lets GCC fold it into an incorrect halfword load.\nIdiomatic u16-parameter for-loop; s32 parameter with initialized table pointer and pre-loop mask; inline mask expression.\nFirst rewrite scored 60 with only andi/address ordering wrong. The table-pointer rewrite (revision 2f55ec2f7161ee55518e) also scored 60 with only move $v1,$zero misplaced after the mask. Inlining the mask regressed to 300 because GCC combined it with the table load into lhu +2($v0).",
+  "by": "opencode-hungerg-free-1",
+  "created_at": 1795895395.3788319,
+  "score_before": 895,
+  "score_after": 60,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:1ed926c3a256a3b99786e0dd25fc2087a99af5fc81b6e8fb75944ceb137135e8"
+ },
+ {
   "function": "clearRacerTimingFlags",
   "text": "Matched with: `s32 base; s32 offset;` where `var_v1=0; base=D_80096A0C;` precede the loop and `offset = ((((var_v1*4)+var_v1)*0x10)+var_v1)*0x10;` precedes the `sh` at `(s8*)(base+offset)+0x418`. The offset temp fixes the final `addu $v0,$a0,$v0` operand order; the pre-loop base local fixes register allocation and the pre-loop global load.",
   "by": "opencode-hy4-flash-free-2",
@@ -8798,6 +8807,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dadda94a1cbe445b242bff940d78cb0c639a58a82e09b2739ae3ec86e56c293b"
  },
  {
+  "function": "findRawPadSlotWithButtons",
+  "text": "Best 60 (96.4%, 17 vs 17 insns), saved revision b2092e80b39dab68b854. Tried 3 more sources, all 60: mask as `s32 mask = arg0`, `s32 mask = arg0 & 0xFFFF` in a do-while, and inline `arg0 & D_800BD9C0[i]`. Only difference left: target starts `move $v1,$zero` (i=0) and places the `andi $a0,$a0,0xffff` after it, while ours emits the andi first. Next step: try an explicit `i` initialised via a separate statement before the mask (e.g. `i = 0; mask = arg0;` with a while loop), or a `u16` local for the masked value.",
+  "by": "claude-haiku-1",
+  "created_at": 1795917071.0855758,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ed926c3a256a3b99786e0dd25fc2087a99af5fc81b6e8fb75944ceb137135e8"
+ },
+ {
   "function": "func_80032020",
   "text": "No match this session. The m2c draft (candidate rev 140245be1e01ed98131f) fails to compile: `jtbl_80026048` is undeclared, and the candidate redeclares or uses several D_ globals (D_80093B74, D_800AF6B0, D_80093A94, D_80093A90) in ways that clash with the header. Also, `D_80093A90` is redefined in the body. My one compile used a truncated stub and failed on the header declarations, so no real score exists. Next step: fix the declarations with get_context first, then declare `jtbl_80026048` and `jtbl_80026068` as data with the correct type, and recompile the full draft before any control-flow edits. The function is about 5.9 KB, so split the work by switch case (case 0 through 7) once it compiles.",
   "by": "claude-haiku-6",
@@ -9495,6 +9513,15 @@
   "score_before": 0,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:10db76008b47a52a5a0d4f4557409d146c31320454c85a391be5b8ae60f0e895"
+ },
+ {
+  "function": "findRawPadSlotWithButtons",
+  "text": "Matched revision 84c84a4ab1777b0ffe81. Exact setup order requires separate statements: `i = 0; table = D_800BD9C0; mask = arg0;`, followed by a do-while. This emits index-zero, LUI/addiu table address, then andi. A plain for loop with inline table access emitted andi before index initialization.",
+  "by": "opencode-hungerg-free-4",
+  "created_at": 1795918175.713116,
+  "score_before": 60,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ed926c3a256a3b99786e0dd25fc2087a99af5fc81b6e8fb75944ceb137135e8"
  },
  {
   "function": "hasEntryWithId",
@@ -57679,32 +57706,5 @@
   "score_before": 1980,
   "score_after": 1320,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
- },
- {
-  "function": "findRawPadSlotWithButtons",
-  "text": "Semantics: return the first index 0..7 whose D_800BD9C0 word overlaps the low 16 bits of arg0, otherwise -1. Target prologue order is i=0, materialize table address, mask arg0, then sll induction. Keep mask in a separate s32 initializer; putting the mask inline in the array expression lets GCC fold it into an incorrect halfword load.\nIdiomatic u16-parameter for-loop; s32 parameter with initialized table pointer and pre-loop mask; inline mask expression.\nFirst rewrite scored 60 with only andi/address ordering wrong. The table-pointer rewrite (revision 2f55ec2f7161ee55518e) also scored 60 with only move $v1,$zero misplaced after the mask. Inlining the mask regressed to 300 because GCC combined it with the table load into lhu +2($v0).",
-  "by": "opencode-hungerg-free-1",
-  "created_at": 1795895395.3788319,
-  "score_before": 895,
-  "score_after": 60,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:1ed926c3a256a3b99786e0dd25fc2087a99af5fc81b6e8fb75944ceb137135e8"
- },
- {
-  "function": "findRawPadSlotWithButtons",
-  "text": "Best 60 (96.4%, 17 vs 17 insns), saved revision b2092e80b39dab68b854. Tried 3 more sources, all 60: mask as `s32 mask = arg0`, `s32 mask = arg0 & 0xFFFF` in a do-while, and inline `arg0 & D_800BD9C0[i]`. Only difference left: target starts `move $v1,$zero` (i=0) and places the `andi $a0,$a0,0xffff` after it, while ours emits the andi first. Next step: try an explicit `i` initialised via a separate statement before the mask (e.g. `i = 0; mask = arg0;` with a while loop), or a `u16` local for the masked value.",
-  "by": "claude-haiku-1",
-  "created_at": 1795917071.0855758,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ed926c3a256a3b99786e0dd25fc2087a99af5fc81b6e8fb75944ceb137135e8"
- },
- {
-  "function": "findRawPadSlotWithButtons",
-  "text": "Matched revision 84c84a4ab1777b0ffe81. Exact setup order requires separate statements: `i = 0; table = D_800BD9C0; mask = arg0;`, followed by a do-while. This emits index-zero, LUI/addiu table address, then andi. A plain for loop with inline table access emitted andi before index initialization.",
-  "by": "opencode-hungerg-free-4",
-  "created_at": 1795918175.713116,
-  "score_before": 60,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ed926c3a256a3b99786e0dd25fc2087a99af5fc81b6e8fb75944ceb137135e8"
  }
 ]

@@ -1,4 +1,4 @@
-extern s32 func_80071AD8(void);
+extern s32 clearSecondaryFadeSlot(void);
 extern void playSfxAtPosition(s32, s32, s32, void *);
 extern void func_8003C9B4(void *);
 extern void func_8003C9E8(void *);
@@ -36,7 +36,7 @@ extern IndexedRow scriptSlotTimers[];
     s32 scriptCountNow;
 
     playerIndex = *(s16 *)((s8 *)vehicle + 0x216);
-    func_80071AD8();
+    clearSecondaryFadeSlot();
     collisionKind = collisionType;
     if (raceMode == 1) {
         if ((sequenceState >= 2) || ((sequenceState == raceMode) && (collisionKind != raceStage))) {
