@@ -1,6 +1,6 @@
 s32 func_800CF12C();
 extern u8 racePhysicsActive;
-extern s32 D_800AD208;
+extern s32 racerSlotCount;
 extern s8 D_80108740;
 extern u8 D_80108754;
 extern char D_80202898[];
@@ -26,7 +26,7 @@ void func_800CEF58(void *arg0, s16 arg1)
   var_s2 = 0;
   var_a2 = 0;
   var_a0 = 0;
-  if (D_800AD208 > 0)
+  if (racerSlotCount > 0)
   {
     do
     {
@@ -44,7 +44,7 @@ void func_800CEF58(void *arg0, s16 arg1)
       }
       var_a0 += 1;
     }
-    while (var_a0 < D_800AD208);
+    while (var_a0 < racerSlotCount);
   }
   if (((var_a2 > 0 & (*(const u8 *) ((s8 *) arg0 + 0x34) == 0)) && !(var_a3 & 0xFF)) ||
       D_80108754 != 0)

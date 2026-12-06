@@ -21,7 +21,7 @@ s32 func_800D07F8(s32, s32 *, s16);     /* extern */
 s32 func_800E4640(s32 *, s32, s32, s32);    /* extern */
 extern s32 D_80093264;
 extern s32 D_800AD1A8;
-extern s32 D_800AD208;
+extern s32 racerSlotCount;
 extern u8 D_800B8656;
 extern s8 D_80100669;
 extern s32 D_80125280;
@@ -79,7 +79,7 @@ block_15:
                         var_a2 = (*(s32 *)((s8 *)arg0 + 4)) / 0x100;
                         var_a3 = (*(s32 *)((s8 *)arg0 + 8)) / 0x100;
                         func_800E4640(&D_80125280, var_a1, var_a2, var_a3);
-                    } else if ((*(s16 *)((s8 *)arg0 + 0x216)) < D_800AD208) {
+                    } else if ((*(s16 *)((s8 *)arg0 + 0x216)) < racerSlotCount) {
                         D_80100669 = 1;
                     }
                 }

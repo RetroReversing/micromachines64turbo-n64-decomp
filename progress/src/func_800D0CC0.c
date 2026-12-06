@@ -1,7 +1,7 @@
 extern u8 D_8009328E;
 extern s32 gameState;
 extern s32 D_80097430;
-extern s32 D_800AD208;
+extern s32 racerSlotCount;
 extern s16 D_800BD3A0[];
 extern char D_802083F0[];
 #define get(p, off) (*((s16 *) ((p) + (off))))
@@ -67,7 +67,7 @@ void func_800D0CC0(void)
   else
   {
     lastKey = -1;
-    for (i = 0; i < D_800AD208; i++)
+    for (i = 0; i < racerSlotCount; i++)
     {
       char *rec;
       if (lastKey != keys[i])

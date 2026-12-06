@@ -27,7 +27,7 @@ extern s32 viewCamera;
 extern s32 D_800AD1A4;
 extern s32 D_800AD1A8;
 extern s32 D_800AD1AC;
-extern s32 D_800AD208;
+extern s32 racerSlotCount;
 extern s32 D_800B28B4;
 extern s16 D_800BD398;
 extern s8 D_80100669;
@@ -119,7 +119,7 @@ void func_800CF388(void *arg0) {
         D_800B28B4 += 1;
         i = 0;
         if (raceObjectCount > 0) {
-            s32 limit = D_800AD208;
+            s32 limit = racerSlotCount;
             do {
                 if (D_802082D7[i].flag == 0) {
                     var_s3 += i < limit;
@@ -200,7 +200,7 @@ void func_800CF388(void *arg0) {
         D_8009418D = 0;
         func_800CEA20(var_s4);
         i = 0;
-        if (D_800AD208 > 0) {
+        if (racerSlotCount > 0) {
             u8 *base = (u8 *)&raceObjects;
             s32 limit2 = *(s32 *)((u8 *)&D_800AD1AC + 0x5C);
             do {

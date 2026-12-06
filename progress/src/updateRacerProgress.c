@@ -38,7 +38,7 @@ extern u8 altSoundMode;
 extern s32 D_8009326C;
 extern s32 raceObjectCount;
 extern u8 racePhysicsActive;
-extern s32 D_800AD208;
+extern s32 racerSlotCount;
 extern u8 D_800B3020[];
 extern s32 D_800B31B0;
 extern s8 D_800BD39E;
@@ -83,7 +83,7 @@ extern M2C_UNK func_800D17AC;
                         M2C_FIELD(arg0, s16 *, 0x13C) = func_8003EF0C((s32) (s16) checkpointIndex);
                         lapCountNext = M2C_FIELD(arg0, u16 *, 0x13E) - 1;
                         M2C_FIELD(arg0, u16 *, 0x13E) = lapCountNext;
-                        if (M2C_FIELD(arg0, s16 *, 0x216) < D_800AD208) {
+                        if (M2C_FIELD(arg0, s16 *, 0x216) < racerSlotCount) {
                             func_80066C60((s32) (s16) lapCountNext);
                         }
                     }
@@ -100,7 +100,7 @@ extern M2C_UNK func_800D17AC;
                         M2C_FIELD(arg0, s16 *, 0x13C) = 0;
                         M2C_FIELD(arg0, u16 *, 0x13E) = (u16) (M2C_FIELD(arg0, u16 *, 0x13E) + 1);
                         playSfxAtPosition(3, 0, 0x80, arg0 + 0xD4);
-                        if (M2C_FIELD(arg0, s16 *, 0x216) < D_800AD208) {
+                        if (M2C_FIELD(arg0, s16 *, 0x216) < racerSlotCount) {
                             func_800405FC(arg0);
                             if ((s16) M2C_FIELD(arg0, u16 *, 0x13E) >= D_8009326C) {
                                 if (D_80093264 == 1) {

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 s32 func_8003E7D8();
 s32 func_8003EE04();
 s32 func_8004817C();
-s32 func_800CFA70();
+s32 findLeaderAndLastPlace();
 extern s32 raceObjectCount;
 extern char D_8009416C[];
 extern char D_8009417C[];
@@ -44,7 +44,7 @@ void func_80054440(void) {
     s32 __repair_store_1;
 
     var_s5 = 1;
-    func_800CFA70(&sp.f0, &sp.f2, 0);
+    findLeaderAndLastPlace(&sp.f0, &sp.f2, 0);
     D_800B28B4 += 1;
     var_s4 = -1;
     var_s2 = 0;

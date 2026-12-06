@@ -10,7 +10,7 @@ s32 func_800602A8(s16, s16, s16, s16);
 extern u8 altSoundMode;
 extern s32 D_80093278;
 extern s32 D_80095CC4;
-extern s32 D_800AD208;
+extern s32 racerSlotCount;
 extern void *collisionNodeList;
 extern s16 D_800B8420;
 extern s16 D_800B8428;
@@ -125,7 +125,7 @@ extern s32 engineSfxTable[];
       }
     }
     func_800602A8((*(s16 *)((s8 *)vehicle + 0xD6)), (*(s16 *)((s8 *)vehicle + 0xDA)), (*(s16 *)((s8 *)vehicle + 0xDE)), (*(s16 *)((s8 *)vehicle + 0x8A)));
-    if ((D_800B84C0 == 0x1F) && ((D_80093278 == 5) || ((D_800AD208 == 1) && (D_80093278 != 7))))
+    if ((D_800B84C0 == 0x1F) && ((D_80093278 == 5) || ((racerSlotCount == 1) && (D_80093278 != 7))))
     {
       D_800B8644 = lastCollidedNode;
       handleVehicleCollision(vehicle, 4);

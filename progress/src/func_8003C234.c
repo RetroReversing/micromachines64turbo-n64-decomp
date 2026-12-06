@@ -2,7 +2,7 @@ typedef struct { s32 w[4]; } Vec4;
 
 extern Vec4 D_8002674C;
 extern s32 D_800AD1A8;
-extern s32 D_800AD208;
+extern s32 racerSlotCount;
 extern s32 sequenceState;
 extern char raceObjects[];
 extern char D_8020827C[];
@@ -48,7 +48,7 @@ s32 __repair_phase_sel;
         flag = 0;
         if (sequenceState != 2) {
             i = 0;
-            if (D_800AD208 > 0) {
+            if (racerSlotCount > 0) {
                 do {
                     __repair_phase_sel = (u32) ((s8 *)raceObjects + i * 0x270);
                     if (*(u8 *)(((s8 *) __repair_phase_sel) + 0x12E) == 0) {
@@ -76,7 +76,7 @@ s32 __repair_phase_sel;
                         }
                     }
                     i++;
-                } while (i < D_800AD208);
+                } while (i < racerSlotCount);
             }
             if (flag & 0xFF) {
                 mid1 = (maxA + minA) / 2;

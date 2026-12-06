@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern u8 D_8009328E;
 extern s32 D_80097430;
-extern s32 D_800AD208;
+extern s32 racerSlotCount;
 extern char D_800BD378[];
 extern s16 D_800BD398;
 extern u16 D_800BD39C;
@@ -46,7 +46,7 @@ void func_80066350(void) {
     }
     if (D_8009328E != 0) {
       s32 var_v0_3_1;
-        var_v0_2 = -D_800AD208;
+        var_v0_2 = -racerSlotCount;
         if (var_v0_2 < 0) {
             var_v0_2 += 3;
         }
@@ -54,7 +54,7 @@ void func_80066350(void) {
       D_800BD398 = (s16) var_v0_3_1;
     } else {
       s32 var_v0_3_2;
-        var_v0_3_2 = (s32) -D_800AD208 / 2;
+        var_v0_3_2 = (s32) -racerSlotCount / 2;
       D_800BD398 = (s16) var_v0_3_2;
     }
 }

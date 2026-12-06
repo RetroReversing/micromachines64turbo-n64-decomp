@@ -332,11 +332,10 @@ block_151:
         return 0;
     case 26:
         previous = D_800BC5E8;
-        if ((var_s0 & 0x200) || (var_v0_4 = var_s0 & 0x100, ((var_s1 & 4) != 0))) {
+        if ((var_s0 & 0x200) || (var_s1 & 4)) {
             M2C_FIELD(&D_800BC5E8, s32 *, 0) -= 1;
-            var_v0_4 = var_s0 & 0x100;
         }
-        if ((var_v0_4 != 0) || (var_s1 & 8)) {
+        if ((var_s0 & 0x100) || (var_s1 & 8)) {
             M2C_FIELD(&D_800BC5E8, s32 *, 0) += 1;
         }
         if (D_80247BC1 != 0) {

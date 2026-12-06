@@ -19,7 +19,7 @@ s32 func_8004B210();
 s32 func_800531E8();
 s32 func_80071AD8();
 void *func_800CE9D0();
-s32 func_800CFA70();
+s32 findLeaderAndLastPlace();
 s32 func_800D01F0();
 s32 func_800D0308();
 s32 func_800D0374();
@@ -33,7 +33,7 @@ extern u8 D_8009418D;
 extern s32 D_80097430;
 extern s32 D_800AD1A8;
 extern s32 D_800AD1AC;
-extern s32 D_800AD208;
+extern s32 racerSlotCount;
 extern s16 D_800BD39C;
 extern char raceObjects[];
 extern s32 func_800CF388;
@@ -48,7 +48,7 @@ void func_800CFDEC(void) {
     void *temp_s1;
     void *temp_v0;
 
-    if ((racePhysicsActive != 0) && (func_800CFA70(sp20, &sp20[1], 1) & 0xFF)) {
+    if ((racePhysicsActive != 0) && (findLeaderAndLastPlace(sp20, &sp20[1], 1) & 0xFF)) {
         if (D_800AD1AC >= 3) {
             func_800D0308(sp20[1]);
         } else {
@@ -80,7 +80,7 @@ void func_800CFDEC(void) {
                 func_800D1240(1);
                 D_8009418D = 0;
             }
-            if (D_800AD208 > 0) {
+            if (racerSlotCount > 0) {
                 do {
                     temp_s1 = (var_s2 * 0x270) + raceObjects;
                     if (M2C_FIELD(temp_s1, u16 *, 0x12E) == 0) {
@@ -104,7 +104,7 @@ void func_800CFDEC(void) {
                         M2C_FIELD(temp_s1, s16 *, 0x96) = 0;
                     }
                     var_s2 = var_s2 + 1;
-                } while (var_s2 < D_800AD208);
+                } while (var_s2 < racerSlotCount);
             }
             playSfxAtPosition(2, 0, 0x80, 0);
         }
@@ -113,7 +113,7 @@ void func_800CFDEC(void) {
                 var_a1 = -1;
                 var_a2 = 0;
                 var_s2 = 0;
-                if (D_800AD208 > 0) {
+                if (racerSlotCount > 0) {
                     do {
                         temp_s1 = (var_s2 * 0x270) + raceObjects;
                         if (M2C_FIELD(temp_s1, u16 *, 0x12E) == 0) {
@@ -124,7 +124,7 @@ void func_800CFDEC(void) {
                             }
                         }
                         var_s2 = var_s2 + 1;
-                    } while (var_s2 < D_800AD208);
+                    } while (var_s2 < racerSlotCount);
                 }
                 if (var_a2 & 0xFF) {
                     func_800CFDEC();

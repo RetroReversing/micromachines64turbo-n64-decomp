@@ -9,7 +9,7 @@ extern u8 D_8009328E;
 extern u8 D_8009418D;
 extern s32 D_80097430;
 extern u32 D_800AD1A8;
-extern s32 D_800AD208;
+extern s32 racerSlotCount;
 extern s8 D_800BD39E;
 extern u8 D_800BD3A0[];
 extern s16 D_800BD3A2;
@@ -55,7 +55,7 @@ void func_80040848(void *arg0)
       if (D_802082D8 == 0)
       {
         var_s0 = 0;
-        if (D_800AD208 > 0)
+        if (racerSlotCount > 0)
         {
           do
           {
@@ -93,7 +93,7 @@ void func_80040848(void *arg0)
             *temp = 1;
             var_s0 += 1;
           }
-          while (((s32) var_s0) < D_800AD208);
+          while (((s32) var_s0) < racerSlotCount);
         }
         D_80100669 = 1;
         func_800D0F68(D_800AD1A8);

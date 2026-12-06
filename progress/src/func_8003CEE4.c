@@ -6,7 +6,7 @@ extern s32 D_80093264;
 extern u8 altSoundMode;
 extern s32 D_80093270;
 extern s32 raceObjectCount;
-extern s32 D_800AD208;
+extern s32 racerSlotCount;
 extern s8 D_800B2829;
 extern s32 D_800B282C;
 extern char raceObjects[];
@@ -59,7 +59,7 @@ block_12:
     } else {
         D_800B282C += 1;
     }
-    if ((D_80093264 != 1) || (D_80093270 == D_800AD208)) {
+    if ((D_80093264 != 1) || (D_80093270 == racerSlotCount)) {
         func_80038FC4();
     }
 }

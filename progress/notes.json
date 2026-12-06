@@ -7812,6 +7812,14 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ece793c1e09fa889140b167917f26a1f9e4c9fd3023c952edb8ea69f4e18e2cd"
  },
  {
+  "function": "relocateAssetPointers",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (claimed near the end of my claim budget). The supplied m2c draft does not compile (undeclared D_80027798 f64 constant; the field-struct casts are wrong). Structure from the draft to verify against asm: early return if (arg0->0x10 & 0x80000000); set that bit; two func_8008B450 calls (arg0+0x24 with count 3, and arg0->0x2C with count arg0->0x20); then loop over arg0->0x20 entries: each entry is a u32 slot at arg0->0x28 + key*4 holding a byte value converted to float, divided by a f64 constant, plus a second byte from arg0->0x24 table minus 0x30; then per-entry pointer fixups at arg0->0x2C table (adding arg0 to the pointer fields at +0xC and +0x10 when zero flags are set). Next step: read the full asm first, fix the constant name from the asm, then write the loop as a straight translation.",
+  "by": "claude-haiku-1",
+  "created_at": 1795915122.941617,
+  "score_before": 19242,
+  "score_after": 19242
+ },
+ {
   "function": "func_8023C744_code_8022EED0",
   "text": "Session 2: restored the saved draft (470) for baseline. Tried adding (s16) cast on -temp_s2 for func_800578C4 arg in the first branch: score 1495, no effect (same as before). Target still has sll/sra 0x10 narrowing pairs around the func_80057108 return and D_800BC122 index that the candidates do not reproduce. Next step: start from saved_best (470), not the 1495 draft; try narrowing the D_800BC122[1] index expression to a u8 read (lbu, zero-extend) rather than changing temp_s2's type.",
   "by": "claude-haiku-6",
@@ -8066,7 +8074,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
  },
  {
-  "function": "func_800CFA70",
+  "function": "findLeaderAndLastPlace",
   "text": "Best 4305 (80.6%) at revision 564fb6b7d4a6cd926d17, down from the draft's 9477 (the draft failed to compile). Rewritten as three plain for-loops over p = D_802081A8 + i*0x270 with s16 field reads. Remaining diffs: the target loads the 0x12E flag with lbu/`sltu`/`and` form (u8 read, not s16), and the target uses `lui $a0,%hi(D_802081A8)` per loop instead of a shared base; the first differing row is an extra `sw $a0,0x14($sp)` (target keeps the arg in $fp/$s7 with no spill). Next step: change the 0x12E reads to *(u8 *) and reorder the initial constant stores to match the target (s6,s5,s3,s4 set before t1/t0), then fix register assignment last.",
   "by": "claude-haiku-8",
   "created_at": 1795915529.8856661,
@@ -8193,6 +8201,15 @@
   "created_at": 1795915741.499663,
   "score_before": 2460,
   "score_after": 2460
+ },
+ {
+  "function": "drawObjectsInDepthRange",
+  "text": "Still unmatched. Best revision 5a1625b26d7ac068ce0a (score 6315). Last attempt, re-reading dl = &D_800AD1E4 after the func_800DA83C call, scored 7885 (worse) and was discarded. Across 4 variants the pattern holds: the target keeps &D_800AD1E4 in $a0 for the first block and reloads it after calls, saves s7..s0 with frame 0x38 and sw $ra at 0x30; ours saves only s0..s3 with frame 0x30. The first-block display-list writes match in shape with the local dl version but use $s0 for dl. Next step: find what makes the compiler allocate 8 callee-saved regs, e.g. keep arg0/arg1/var_a0/next live across more calls, or hoist the GPIPE sequence so dl is only needed as a $a0 base between calls.",
+  "by": "claude-haiku-6",
+  "created_at": 1795915741.7711449,
+  "score_before": 13033,
+  "score_after": 6315,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
  },
  {
   "function": "func_802378B0_code_8022EED0",
@@ -17646,6 +17663,14 @@
   "score_after": 1840
  },
  {
+  "function": "relocateAssetPointers",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (claimed at low effort; no compile run). The draft does not compile: D_80027798 is undeclared, and the field casts through __repair_record_sp14 are wrong. Next step: get_assembly for the full 900 bytes, then rebuild the struct from the offsets the draft uses (0x10 flags with bit 31 as an early-return/set flag, 0x20 count, 0x24 array, 0x28 table, 0x2C pointer table, and a per-entry record with flags at +8/+9 and pointers at +0xC/+0x10 that get rebased by arg0).",
+  "by": "claude-haiku-5",
+  "created_at": 1795938467.453577,
+  "score_before": 19242,
+  "score_after": 19242
+ },
+ {
   "function": "updateVoiceEnvelope",
   "text": "[Released without compiling it once; notes not checked by a compile.] Reproduced score 1020 (95.4%) with the clean SomeStruct source under sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O0 -g. Remaining diff is control flow only: target has two `j +0x35c` (ours +0x344), plus an extra `j +0x1c4` and `j +0x28c` each followed by a moved nop, and ours has one extra `j +0x34c`. Looks like the switch/case exits and the sp0 do/while structure need reshaping, not register work. Next step: replace `break` in case 2 and case 4 with explicit `return`, and restructure the case 3 / default exits so the epilogue jumps match the target's +0x35c targets.",
   "by": "claude-haiku-3",
@@ -17913,7 +17938,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9b64bdffa71673a45a40b58b4a0e7dce90da9cebaf4b718f5cd27760c1b9e887"
  },
  {
-  "function": "func_800CFA70",
+  "function": "findLeaderAndLastPlace",
   "text": "Saved best 4305 (80.6%) at revision 564fb6b7d4a6cd926d17; the compile I ran reproduced it. Diffs: the target reads the 0x12E flag as u8/lbu with sltu+and (not s16 lh), the target keeps the base in a shared $a0 lui of D_802081A8 per loop, and the register assignment for the three loops differs (target: fp=arg0, s7=arg1; the candidate has fp=arg1). Structural match is otherwise close (210 vs 223 insns). Next step: write the 0x12E test as `*(u16 *)(p + 0x12E) == 0` consistently in all three loops and re-declare arg0/arg1 in the order the target uses for $fp/$s7, then judge the register rows.",
   "by": "claude-haiku-1",
   "created_at": 1795938817.22865,
@@ -17947,6 +17972,15 @@
   "score_before": 545,
   "score_after": 545,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
+ },
+ {
+  "function": "drawObjectsInDepthRange",
+  "text": "Not solved. I compiled an empty stub to get a measured compile, so the live candidate is now a stub (score 22800); the saved best 4075 (per the claim) is the one to restore with get_candidate(base=\"saved_best\"). The inherited candidate (fbbb801d1407) does not compile: undeclared D_800AD1E4 (declared Gfx*, used as Gfx**), scope errors in var_a0/temp_s2/temp_v1_10, D_8010FB68 used as a pointer. Next step: rewrite from the assembly as a clean display-list emitter (Gfx* cursor local, one helper per gDP word pair). The target's prologue saves s7..s0 with frame 0x38 and sw $ra at 0x30; the earlier variant saved only s0..s3 (frame 0x30), which is wrong.",
+  "by": "claude-haiku-8",
+  "created_at": 1795938915.069897,
+  "score_before": 6315,
+  "score_after": 6315,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
  },
  {
   "function": "func_800E9E58",
@@ -18523,6 +18557,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f8ce979e17b1c282982751b7d3cc6087a98892b23f4140449efe4eb76ade7c43"
  },
  {
+  "function": "relocateAssetPointers",
+  "text": "Stub loop rewrite\nScore 22398, worse than best 19258",
+  "by": "claude-haiku-8",
+  "created_at": 1795940506.6464372,
+  "score_before": 22398,
+  "score_after": 22398,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d8061e38f1f8932b96c558b83f741b849a789fe6f3b880319dc8cd07b5567872"
+ },
+ {
   "function": "func_802388E0_code_8022EED0",
   "text": "Best 595 (rev 58b0ca145964dafdc123), improved from 790 by casting the D_80247A4C table access to `u16 *` (lbu -> lhu). Keep `block_14:` INSIDE the final `if ((u32)((arg0-0x7B)&0xFF) < 4U)` body and keep the `goto block_14;` classifier chain plus `arg0 = arg0_in; arg0_in = 0;` oddity \u2014 every attempt to move that label out (including inverting to `>= 4U` with an early return, and `if (1)` wrappers) regressed to 1540 with `bnel` branches. Also failed: swapping init order (605), a `c = arg0` copy rewrite using `c` in the lookups (860), local repairs (595 identical / 7245), and compiler profiles (gcc-2.7.2-kmc -g 605, plain 645, gcc-2.8.1-pm 1175, -O2 1840). Remaining 22 diff rows: 2 opcode (`bnez $v0,0xb8` target vs `beqz $v0,0xdc` at the final check; target keeps `andi $v0,$a0,0xffff` in the j delay slot, candidate has nop), 15 register, 1 operand, 4 reordered. Start of function: target emits `move a1,a0; move a2,zero; addiu a0,a0,-0x20; andi a0; sltiu a0; beqz a0`; candidate emits `move a2,zero; move a1,a0; addiu v0,a1,-0x20; ...`.",
   "by": "opencode-hy4-flash-free-2",
@@ -18918,7 +18961,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9b64bdffa71673a45a40b58b4a0e7dce90da9cebaf4b718f5cd27760c1b9e887"
  },
  {
-  "function": "func_800CFA70",
+  "function": "findLeaderAndLastPlace",
   "text": "Best 4100 at revision 3889b80d8c36d60437ae (swapped the two `*arg = -1` stores to `*arg1 = -1; *arg0 = -1;`; 4105 -> 4100). Remaining diffs: target keeps the shared D_802081A8 base via per-loop `lui $a0,%hi(D_802081A8)`; the 0x12E flag and the s16 field loads already match. Register assignment is still off (target fp=arg0, s7=arg1). Tried: rewriting parameter read order (no effect on fp/s7 yet). Next step: restructure the loop base so each loop computes `D_802081A8 + i*0x270` via a fresh pointer local, then recheck the fp/s7 assignment with try_local_repairs(compare=true).",
   "by": "claude-haiku-5",
   "created_at": 1795941306.469724,
@@ -18952,6 +18995,15 @@
   "score_before": 470,
   "score_after": 470,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:40586ba3004391756823c64234450d325826f541ae4a48b8c75deb9b39d3ff76"
+ },
+ {
+  "function": "drawObjectsInDepthRange",
+  "text": "Haiku-5.5 session, low effort. Tried a clean rewrite (one pointer local `gfx`, D_800AD1E4 read once, display-list packets inlined): score 13963, worse than saved best 4075. The target's frame is 0x38 with ra and s7 saved, and it reloads through `lui $a0,%hi(D_800AD1E4)` / `addiu $a0,$a0,%lo(D_800AD1E4)` before each `lw $v1,($a0)` / `sw $v0,($a0)` pair (21 times). So D_800AD1E4 is accessed through its address held in $a0 on every packet, not as a cached local. The inherited saved best (4075, `__base_D_800AD1E4` pointer form) already does this; keep it as the base. Next step: from saved_best, add the missing frame by using one more live pointer variable across the func_800607FC call so s7 is used, and reproduce the `addiu $a0,$a0,%lo(D_800AD1E4)` reload before each packet. Do not restart from a clean rewrite.",
+  "by": "claude-haiku-2",
+  "created_at": 1795941321.9695392,
+  "score_before": 6315,
+  "score_after": 6315,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
  },
  {
   "function": "updateStatusFlags",
@@ -19390,7 +19442,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8bc2df5065e63741fd3b305db8b7d45c63b57c9abe3babb92ccf7c3a95e70ce7"
  },
  {
-  "function": "func_800CFA70",
+  "function": "findLeaderAndLastPlace",
   "text": "Best 4100 is still far from a match. Main gaps: register allocation and the per-loop base reload; control flow is otherwise close.",
   "by": "claude-haiku-2",
   "created_at": 1795942271.095024,
@@ -19776,7 +19828,7 @@
   "score_after": 300
  },
  {
-  "function": "func_800CFA70",
+  "function": "findLeaderAndLastPlace",
   "text": "Released at the no-improvement limit. Best stays 4100 (81.6%, revision 45659a1aabd697ef71e1, identical to the saved best). Repeated compiles give the same diff. The gap is the parameter binding (target `move $fp,$a0`, `move $s7,$a1`; ours binds fp from a1 and spills arg0 to 0x14($sp)) plus a per-loop `lui $a0,%hi(D_802081A8)` reload. Next step: restructure the loop base so the address is recomputed inside each loop body, rather than retrying arg-order edits, which other agents have already tried.",
   "by": "claude-haiku-6",
   "created_at": 1795943654.184261,
@@ -25980,6 +26032,14 @@
   "score_after": 4036
  },
  {
+  "function": "relocateAssetPointers",
+  "text": "Profile probe: this saved C scores 13773 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (another optimisation level of its compiler), 18833 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795873315.311906,
+  "score_before": 18833,
+  "score_after": 13773
+ },
+ {
   "function": "loadSampleBankTable",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 22746 under sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float (another optimisation level of its compiler), 25514 under its own settings (the saved C: 20307); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -28572,7 +28632,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
  },
  {
-  "function": "func_800CFA70",
+  "function": "findLeaderAndLastPlace",
   "text": "Best 890 (96.0%) at revision e95cc4fb6aaa3ff66924. Key wins this session: (1) `extern u8 D_800B8584[]` + `*(D_800B8584 + k)` with `s32 k = *(s16*)(p+0x216)*0x18` produces the target's `lui $at; addu; lbu %lo(D_800B8584)($at)`; (2) the 2nd-loop store must be the four-way OR of equalities (`if (x==t1 || x==a3 || y==t0 || y==a1) sb 1; else sb 0;`) to get target's `bnel` with `sb $zero` delay slot; nested/De Morgan or goto forms all give `beql` (tested, 0 rows changed). (3) `volatile s32 sp14` assigned once before loop 3 forces the stack slot and removes the prologue `sw $a2,...`. Remaining 13 diff rows: target computes/stores sp14 at 0x14($sp) after `addu $s2,$zero,$zero` (ours at 0x10($sp) before `lui D_800AD208`), target's mask test is `sltu; lw 0x14($sp); and; beqz` (ours early `beqz` + `nop` + `lw 0x10($sp)`), and the final `bnez 0x1a8` branch byte differs by 4 (we are one instruction longer). Tried and REGRESSED: bitwise `&` instead of `&&` for the mask (1185), `volatile s32 *p14 = &sp14` (1203, frame grew to 0x60), plain `sp14` inside loop, Slot struct typedef (does not compile), KMC compiler flags (1115). Next step: find a source shape for the sp14 slot/order and the combined `sltu; and` mask, or accept that these are GCC scheduling artifacts.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795989634.693069,
@@ -29411,6 +29471,15 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5216683d6c8dec3a3ebb5b17d13a6aa16f6a8f22d190684f61b2d2b383439082"
  },
  {
+  "function": "drawObjectsInDepthRange",
+  "text": "Target first display-list block keeps a0 = &D_800AD1E4 and repeats `lw v1,(a0); addiu v0,v1,8; sw v0,(a0)` for all 11 commands; prologue saves ra,s7..s0 and moves args to s0,s1. Tried replacing that block with macros that do `D_800AD1E4++` directly (rev bce6ae73, score 9310, much worse): GCC CSEs the global address into s0, emits cumulative `addiu v1,v0,0x10/0x18/...`, reloads via `lui $v0,hi` each time, and the register set changes so an extra sw s0 appears after the nop. Do not repeat this macro approach. Saved best fbbb801d (4075) restored.\n\nSaved best 4075 (rev fbbb801d) restored. Macro rewrite of the first display-list block to `D_800AD1E4++` (rev bce6ae73) scored 9310: GCC CSEs the address into s0 and emits cumulative +0x10 offsets instead of target's repeated `lw v1,(a0); addiu v0,v1,8; sw v0,(a0)` with a0=&D_800AD1E4; prologue register set also changes (extra sw s0 after nop). Mismatch focus remains first two rows: target moves args to s0/s1, candidate to s2/s3, and candidate has an extra `lw $s0,($s1)` before the function call.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795993817.7085812,
+  "score_before": 6315,
+  "score_after": 6315,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
+ },
+ {
   "function": "drawTextureVariant",
   "text": "Best stays 300 (98.7%) at revision e4f3db5658f80a0af97e (volatile int arg0). Only 2 diff rows: target `move $a3,$a0` at entry, candidate spills `sw $a0,0x20($sp)` then reloads `lw $a3,0x20($sp)`. All other 234 instructions match. Tried this session: removing volatile (s32 arg0) -> 330 with 47 register diffs (a0copy in $a0, pp in $a3 instead of target a0copy $a3, pp $a0); try_local_repairs compared declaration split (300, same diff), Gfx2.w0 signedness (300, same diff), field order (780). Prior agents tried many a0copy spellings and declaration reorders at 400; do not repeat them. Target register allocation requires pp in $a0 and a0copy in $a3 without the volatile spill.",
   "by": "opencode-hy4-flash-free-3",
@@ -29438,7 +29507,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
  },
  {
-  "function": "func_800CFA70",
+  "function": "findLeaderAndLastPlace",
   "text": "Improved inherited 890 to 435 (98.0%) at revision e3dda848722e1d749c29; restored that as saved_best before release. Winning change: `if (((*(u32 *)(p + 0x9C) & 0xFFFF0000U) != 0) & (sp14 & 1))` \u2014 u32 mask plus combined bitwise-AND gives one branch, vs s32 mask/&& at 890. Target 223 insns, ours 224; 10 diff rows remain: target places `andi $v0,$a2,0xff; sltu $v0,$zero,$v0; sw $v0,0x14($sp)` AFTER the third loop's D_800AD208>0 guard, ours before it at slot 0x10; target `lw $t4,0x14($sp); and $v0,$v0,$t4`, ours `lw $v1,0x10($sp); andi $v1,$v1,1; and $v0,$v0,$v1`; final branch offset off by one byte. Tried this session (all worse): `& sp14`, `& (u32)sp14`, comma volatile read into local vv \u2014 all 1185 with two beqz branches. See knowledge #4294967784.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795993961.8534029,
@@ -30298,6 +30367,15 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
  },
  {
+  "function": "drawObjectsInDepthRange",
+  "text": "Best 380 (98.3% match, 230 insns). Target display-list writes reload a pointer-to-global each command. Two block-scoped `Gfx **gfxp`: one for the prologue block (lands in $a0) and one inside `if (byte54 == 0)` (lands in $s0, reusing arg0 after sign extension). Compare `*(u16*)((char*)cur+0x46)` inline in each else-if: a `u16 type` local adds lhu+andi where target has one lhu. Do NOT move the loop pointer to the top of loop body or if-block: args shift from $s0/$s1 to $s1/$s2 and score jumps to 780/1345. Function-scope pipe constant local shifts args too (595). Remaining differences are register allocation of the hoisted 0xE7000000 constant ($a1 wanted, got $v0), two pointer/inc temp swaps, and the loop `lui $s0` not hoisted to the preheader.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795999259.6262872,
+  "score_before": 6315,
+  "score_after": 380,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
+ },
+ {
   "function": "func_802257E4_code_80222D60",
   "text": "Best 335 (98 insns, 7 register diffs). Profile is sn-n64-272-0001 -O1 (correct). Residual: prologue saves target order s1=a0, s0=a1, s2=a2 with `andi $v0,$a0,0xff` (uses incoming $a0), ours emits s2=a2, s0=a1, s1=a0 and `andi $v0,$s1,0xff`; plus 4 `addu $at,$at,$v0` vs `addu $at,$v0,$at` at the 48-byte-stride / 2-byte-stride literal-address computations (D_8022874C, D_802286C0, D_802286A8, D_80228760). TRIED (all worse or equal): removing arg0 local (340); declaration reorders (335); explicit var_s0..s3 copies of all params (3985 \u2014 destroys sign-extension qualification); raw literal 0x80228734 (385/435); struct array T48 for D_8022874C/D_80228760 (925 \u2014 fixes addu operand order but changes address materialization); swapping addition operands; (char*) casts on literal addresses; local repair families allocation_schedule_bridge (335, no change). Relocation renderings of D_80228734 look like raw `lui $v0,0x8023; addiu -0x78cc` in the ROM but are equal bytes, so do NOT switch to raw literals.",
   "by": "opencode-hy4-flash-free-6",
@@ -30307,7 +30385,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b425df98952cbc9008bb63554d73e8c7e5c569947c09795fd03820e66314a850"
  },
  {
-  "function": "func_800CFA70",
+  "function": "findLeaderAndLastPlace",
   "text": "Score 110 (99.5%), 224 insns vs target 223. Only diff: extra `andi $v1,$v1,1` from `(sp14 & 1)` and $v1 vs $t4 for the sp14 load. Wins: restructure third loop as `i=0; if (D_800AD208>0) { sp14=...; do{...}while(i<D_800AD208); }` (435->138); add `volatile s32 pad; ... pad2;` around sp14 to give frame 0x58 and sp14 at 0x14 (116->110). Failed: all `& 1` removal spellings regress to 585-1035 (two-branch shape); non-volatile sp14 1005; KMC -O1 125; all 12 SN64 flag variants 110; u64 scratch puts sp14 at 0x18 (116); bitfields 132/138.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795999293.554083,
@@ -30934,7 +31012,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c38f0c9d79e713ea30d95cf5a6a8abcaf7a4507603ee0f9f5a50f40859615659"
  },
  {
-  "function": "func_800CFA70",
+  "function": "findLeaderAndLastPlace",
   "text": "Best 110 (223 target vs 224 candidate insns). Only 4 differing rows at instr ~122: target `lw $t4,0x14($sp); and $v0,$v0,$t4; beqz ...,0x10400004`; candidate `lw $v1,0x14($sp); andi $v1,$v1,1; and $v0,$v0,$v1` plus a 1-byte branch displacement. Target block is `lw $v0,0x9C($s0); and $v0,$v0,$v1(0xFFFF0000); sltu $v0,$zero,$v0; lw $t4,0x14($sp); and $v0,$v0,$t4; beqz ...` \u2014 a single bitwise AND with the 32-bit stack-resident boolean, no mask instruction. Do not simply remove `& 1`: GCC restructures to short-circuit `&&`. The 95+ cached local-repair proposals for this revision are not exhausted.",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1796003937.6954749,
@@ -31442,6 +31520,15 @@
   "score_before": 700,
   "score_after": 700,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
+ },
+ {
+  "function": "drawObjectsInDepthRange",
+  "text": "Best 380; remaining diffs are hoist position of 0xE7000000 ($a1 wanted) and v0/v1 pointer temporaries. Do not use function-scope constant or macro _g++. Note b169e883 reached 380 with 230 insns and may be the better start.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796007581.687479,
+  "score_before": 380,
+  "score_after": 380,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
  },
  {
   "function": "func_8003F46C",
@@ -32986,7 +33073,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:ae27ee5d8783ed8c158061d9ecd437d3d174a779e10b519ffc2566f86a54de50"
  },
  {
-  "function": "func_800CFA70",
+  "function": "findLeaderAndLastPlace",
   "text": "Best 110 (99.5%, rev 6c2cfacf2630d9b7532b), only 4 diff rows: target lw $t4,0x14($sp); and $v0,$v0,$t4 vs ours lw $v1,0x14($sp); andi $v1,$v1,1; and $v0,$v0,$v1. Tried and REJECTED (all worse): drop `(sp14 & 1)` \u2192 585 (GCC split into short-circuit with `andi $v0,$a0,1`); raw byte `sp14 = arg2 & 0xFF` \u2192 685; non-volatile sp14 \u2192 1375 (frame/regs collapse); named-temp `t1 = cond & sp14` \u2192 635; volatile u32 sp14 \u2192 identical 110; local-repair families counted_for_loop/zero_store_shared_constant/loop_bound_pointer \u2192 312/692/675. The `&1` is the only source of the extra andi but removing it changes GCC's boolean handling.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1796014928.900932,
@@ -34023,7 +34110,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:f3c8a7c51abbe1afb6ea24f2488fb85433ed7f7a179bb15f7cc74a682165f695"
  },
  {
-  "function": "func_800CFA70",
+  "function": "findLeaderAndLastPlace",
   "text": "Best 110 (rev 6c2cfacf2630d9b7532b, 99.5%) unchanged. Remaining diff is 4 rows at ~instr 122: target `lw $t4,0x14($sp); and $v0,$v0,$t4`, candidate `lw $v1,0x14($sp); andi $v1,$v1,1; and $v0,$v0,$v1`. New measured attempts this session (all worse or equal): `& (*(volatile s32*)&sp14)` 585; `& (s32)sp14` 585; `& (u32)sp14` 585; outer `!=0` 585; `sp14 = arg2 & 1` + `& sp14` combined 360; prove_chain on collapsed_guard_lifetime_merge/identical_arm_collapse/local_web_split/narrow_copy_web gave no child better than 110; local repairs counted_for_loop 312, loop starts at 1 692, loop-bound pointer 675. Keep the saved 110 draft.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1796020119.324106,
@@ -34115,6 +34202,15 @@
   "score_before": 14220,
   "score_after": 14220,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:23bc95e51bb967b9877c87df73a2b3fb874677b80ec9e44da1617cf8d24099fe"
+ },
+ {
+  "function": "drawObjectsInDepthRange",
+  "text": "Best 320, 230 insns. Remaining: v0/v1 pointer temporaries at 3rd/last prologue E700 commands; target hoists lui $s0,D_800AD1E4 after beqz $a0, candidate computes it inside if(byte54==0). Failed: hoisting gfxp + 4 initialized constant locals to outer scope gave 1020 (args moved to $s2/$s6); gfxp-only hoist neutral; inner gfxp removal tried earlier. Prologue `(cmdE700 = 0xE7000000)` at first use gave 380\u2192320. Avoid function-scope constants and macro-level _g.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796020435.4256482,
+  "score_before": 380,
+  "score_after": 320,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
  },
  {
   "function": "func_8022650C_code_80222D60",
@@ -34520,6 +34616,15 @@
   "score_before": 165,
   "score_after": 165,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:3681ec4bff8b7a6d4ecf8f78ae97b13e97f8eed8e7404fc5059124ba771032e3"
+ },
+ {
+  "function": "drawObjectsInDepthRange",
+  "text": "Best remains 320 (saved_best cc5e932d13d1524b1aeb). Target loop block materializes `lui $s0,%hi(D_800AD1E4)` + `lui $s1,0xe700` right after `beqz $a0,end` (args copied into $s7/$s6 first); saved_best instead loads the gfxp address inside the byte54 branch. Two cmdE700 GFX commands in the first block have swapped $v0/$v1 (target lw $v0/addiu $v1; candidate lw $v1/addiu $v0) and branch offsets differ by 2 instructions as a consequence. Tried: hoisting one gfxp + cmdE700 to function scope -> 915 (worse, gfxp stayed in $a0 only for first block, $s0 loaded too early); moving loop gfxp to top of `if (cur != NULL)` block -> 570 (recovered the $s0/$s1 materialization but args moved to $s1/$s2 and two GFX regalloc swaps remained). Both worse than saved_best; restored saved_best.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796022562.091583,
+  "score_before": 320,
+  "score_after": 320,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
  },
  {
   "function": "func_800FD000_code_800F784C",
@@ -36261,6 +36366,15 @@
   "score_before": 1530,
   "score_after": 1530,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
+ },
+ {
+  "function": "drawObjectsInDepthRange",
+  "text": "Rechecked saved_best at 320 (230 insns, 19 diff rows). Remaining: (a) the 3rd and last first-block `GFX(gfxp, cmdE700, 0)` calls use $v1/$v0 in target but $v0/$v1 in ours (5 rows each); (b) target hoists `lui $s0,%hi(D_800AD1E4); addiu $s0,...; lui $s1,0xe700` to the loop preheader right after the arg sign-extensions; ours computes &D_800AD1E4 inside the byte54==0 branch (4 branch-offset rows follow from that). Tried moving gfxp declaration before `do` or to function scope (with assignment inside if) \u2014 both scored 570 and shifted args from $s0/$s1 to $s1/$s2 (1 extra saved reg), so the target reuses $s0 for gfxp only AFTER arg0 dies. Do not repeat those hoists.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796031728.963688,
+  "score_before": 320,
+  "score_after": 320,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
  },
  {
   "function": "func_8006F8A4",
@@ -40674,7 +40788,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8551d4033f0f43d5bc6c7afffcda37bf0c6de7d400b1619c051f9dbba06dd41c"
  },
  {
-  "function": "func_800CFA70",
+  "function": "findLeaderAndLastPlace",
   "text": "Best improved from 10 to 2: making sp14 nonvolatile produces the target native spill and $t4 reload, but at 0x1c instead of 0x14. Removing both volatile pads fixes both spill offsets but shrinks the frame from 0x58 to 0x50 (score 22); one pad restores the frame but moves the spill back to 0x1c. Caller-saves toggle had no effect. Next step: test an alternative equivalent lifetime for a loop value that could create a late-eliminated secondary spill rather than adding explicit locals ahead of the boolean spill.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796409722.076319,
@@ -41341,6 +41455,15 @@
   "score_before": 255,
   "score_after": 10,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e2993f66762fcc641fd328a978c98fd92478fcf9a20fd01762ffb4cb702e2eb0"
+ },
+ {
+  "function": "drawObjectsInDepthRange",
+  "text": "Saved 245; target hoists gfxp address before sync in loop preheader. Removing the inner gfxp declaration together with using outer sync for first sync command added fp save and worsened to 1382. Reusing cmdE700 at last first-block GFX alone gives 295, leaves that command's register swap. Try using only outer gfxp in inner block, not changing literal sync usage.\nUse outer gfxp plus outer sync for the first command\n1382; extra live sync register displaced argument registers and added fp save",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796415157.85445,
+  "score_before": 245,
+  "score_after": 245,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
  },
  {
   "function": "updateRacerSpeed",
@@ -42111,7 +42234,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:55f27273db93fbd62460c81abfda1c26deca1dbeaf587ff9eda227f7ce9a276a"
  },
  {
-  "function": "func_800CFA70",
+  "function": "findLeaderAndLastPlace",
   "text": "Verified best 2: only native bool spill/reload at sp+0x1c vs sp+0x14 differs. Smaller, larger, and differently aligned unused pads all retained score 2. Explicit volatile slots[3] with index 1 matches offset/frame but loads into v1 instead of t4, score 10. KMC profile 17; later SN builds at O1 >4000 without pads. Next step: inspect greg/RTL on the unpadded form to identify what later spill slots contribute to frame and seek a real lifetime adjustment that reserves additional slots after sp14.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796424624.702792,
@@ -43037,7 +43160,7 @@
   "score_after": 75900
  },
  {
-  "function": "func_800CFA70",
+  "function": "findLeaderAndLastPlace",
   "text": "Only spill/load offset differs. register, aligned pad, short pad and direct boolean assignment unchanged (2), explicit struct slot gives 10 (reload register), dead address-taking of an extra array yields 24. Unpadded -fno-defer-pop scores 22. Further pad widths are unlikely to help; next step vary lifetime to induce a disposable native spill after the flag slot.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796430903.742882,
@@ -44443,7 +44566,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ccbe24a27a8f044dde26cba034f560060b629f083030db7ff63e6534a61a7e83"
  },
  {
-  "function": "func_800CFA70",
+  "function": "findLeaderAndLastPlace",
   "text": "Matched 2 -> 0: third loop written as for (i = 0; i < N; i++) with inline_fn(arg2 & 0xFF) in the condition (loop.c hoists it after the copied entry test; reload spills it at 0x14) and both volatile pads dropped (the copied test pseudos make the 0x58 frame). decomp-repair guarded_do_invariant_for reproduces it from the old best.",
   "by": "manual-5f775bba4a414c33",
   "created_at": 1796476607.840927,
@@ -46287,6 +46410,15 @@
   "score_after": 145
  },
  {
+  "function": "drawObjectsInDepthRange",
+  "text": "Verified best 245. Final pre-loop sync needs old pointer v0/new v1 and reused a1; address $s0 still emitted inside byte54==0 instead of preheader. Removing only inner gfxp gives 645 (prologue/register regression), reusing outer sync only 1186, final postfix with cmdE700 270. Next step: try an inline packet emitter shared between first/third/final pre-loop sync, inspect lreg/greg for the old pointer's allocation.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796487781.299149,
+  "score_before": 245,
+  "score_after": 245,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
+ },
+ {
   "function": "func_8023B270_code_8022EED0",
   "text": "Improved 120 -> 105 (rev 46579a6aab0e0d024673) via ptr_int_addu_cast_swap (var_a2 + (s32)p74 and var_a2 + (s32)p54), fixing the 3 addu operand-order diffs. 21 regalloc diffs remain (all one cluster: temp_a0 in a3 instead of a0). passes.py greg report shows pseudo 155 (D_80096A0C, 3 refs, 5 live, prio 0.600) takes $a0 ahead of pseudo 75 (temp_a0, 4 refs, 48 live, prio 0.167). Tried sharing (s16)temp_a0 into call: (935-2280), do-while(0) wrappers (105/115), and targeted regalloc families (105).",
   "by": "manual-6c6867d29dcb4aca",
@@ -46582,6 +46714,15 @@
   "score_after": 460
  },
  {
+  "function": "drawObjectsInDepthRange",
+  "text": "KMC 2.7.2 -G0 -mips3 -mgp32 -mfp32 -O1 -g, saved 245 to 225. At last pre-loop E700 packet explicitly declare local Gfx *packet and scope only packet = *gfxp in one do/while(0), then advance and write the unchanged literal fields. This recovers old/new pointers v0/v1. Complementary score 270 replaces only the final literal 0xE7000000 with the already-existing cmdE700 from the first packet, still retaining the one-shot load. That makes entire packet/pre-loop sequence exact and function 230/230 instructions. Only the gfxp address lui/addiu pair remains misplaced inside byte54==0 instead of after both bound sign extensions, which displaces internal branch immediates. Removing the shadow gfxp moves its address but makes the original arg0/s0 and arg1/s1 roles conflict; dump showed hoisted gfxp pseudo122 s0 has 212 live instructions and starts before the argument 72/74 deaths. Explicit bound copies, one-shot signed preheader fences, mathematically zero address dependencies, and reusing dead bound carriers for base and sync did not produce \u2264270 with the exact packet. No new accesses or profile changes.",
+  "by": "manual-9707fe34a7d04758",
+  "created_at": 1796488604.8897002,
+  "score_before": 245,
+  "score_after": 225,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
+ },
+ {
   "function": "func_800E6438",
   "text": "Current KMC baseline rechecked at 1010. Unsigned idx addition, separating signed len for the character access, and declaration regrouping did not improve; moving idx add before character load scored 1200; reversing glyph/vertical-half temp computation 1170. Historical SN 0001-as0004 trial 7533c84262aea07c8e87 remains the promising 120/24-register-only source. Next: on that SN source test a scoped full-width index copy before character access, with its subtraction after character access, to separate s0 from the signed length scratch.",
   "by": "api-gpt-6.2-sol-2",
@@ -46851,6 +46992,15 @@
   "score_before": 655,
   "score_after": 655,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ad5767a7a192c2f82a5cfabe1cc730037a57c1305489f507d0a7bf0e053ad1e4"
+ },
+ {
+  "function": "drawObjectsInDepthRange",
+  "text": "Verified exact 225\u21920, same gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g profile. Repair case 1236950581698 records signed preheader zero-trip bound assignments, original cursor address relocated after both bounds, nested bound short-circuit and existing shared opcode. All memory accesses and calls are unchanged. Inherited declarations differ from separately matched helpers (void returns, a variant byte vs s32, and a few address words declared void* vs s32); all affected results are ignored and call sites pass the original O32 arguments. This match does not validate those inherited C declarations.",
+  "by": "manual-15225c5154a64ed8",
+  "created_at": 1796489522.618607,
+  "score_before": 225,
+  "score_after": 0,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
  },
  {
   "function": "func_800E05AC",
@@ -52918,123 +53068,6 @@
  },
  {
   "function": "drawObjectsInDepthRange",
-  "text": "Still unmatched. Best revision 5a1625b26d7ac068ce0a (score 6315). Last attempt, re-reading dl = &D_800AD1E4 after the func_800DA83C call, scored 7885 (worse) and was discarded. Across 4 variants the pattern holds: the target keeps &D_800AD1E4 in $a0 for the first block and reloads it after calls, saves s7..s0 with frame 0x38 and sw $ra at 0x30; ours saves only s0..s3 with frame 0x30. The first-block display-list writes match in shape with the local dl version but use $s0 for dl. Next step: find what makes the compiler allocate 8 callee-saved regs, e.g. keep arg0/arg1/var_a0/next live across more calls, or hoist the GPIPE sequence so dl is only needed as a $a0 base between calls.",
-  "by": "claude-haiku-6",
-  "created_at": 1795915741.7711449,
-  "score_before": 13033,
-  "score_after": 6315,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
- },
- {
-  "function": "drawObjectsInDepthRange",
-  "text": "Not solved. I compiled an empty stub to get a measured compile, so the live candidate is now a stub (score 22800); the saved best 4075 (per the claim) is the one to restore with get_candidate(base=\"saved_best\"). The inherited candidate (fbbb801d1407) does not compile: undeclared D_800AD1E4 (declared Gfx*, used as Gfx**), scope errors in var_a0/temp_s2/temp_v1_10, D_8010FB68 used as a pointer. Next step: rewrite from the assembly as a clean display-list emitter (Gfx* cursor local, one helper per gDP word pair). The target's prologue saves s7..s0 with frame 0x38 and sw $ra at 0x30; the earlier variant saved only s0..s3 (frame 0x30), which is wrong.",
-  "by": "claude-haiku-8",
-  "created_at": 1795938915.069897,
-  "score_before": 6315,
-  "score_after": 6315,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
- },
- {
-  "function": "drawObjectsInDepthRange",
-  "text": "Haiku-5.5 session, low effort. Tried a clean rewrite (one pointer local `gfx`, D_800AD1E4 read once, display-list packets inlined): score 13963, worse than saved best 4075. The target's frame is 0x38 with ra and s7 saved, and it reloads through `lui $a0,%hi(D_800AD1E4)` / `addiu $a0,$a0,%lo(D_800AD1E4)` before each `lw $v1,($a0)` / `sw $v0,($a0)` pair (21 times). So D_800AD1E4 is accessed through its address held in $a0 on every packet, not as a cached local. The inherited saved best (4075, `__base_D_800AD1E4` pointer form) already does this; keep it as the base. Next step: from saved_best, add the missing frame by using one more live pointer variable across the func_800607FC call so s7 is used, and reproduce the `addiu $a0,$a0,%lo(D_800AD1E4)` reload before each packet. Do not restart from a clean rewrite.",
-  "by": "claude-haiku-2",
-  "created_at": 1795941321.9695392,
-  "score_before": 6315,
-  "score_after": 6315,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
- },
- {
-  "function": "drawObjectsInDepthRange",
-  "text": "Target first display-list block keeps a0 = &D_800AD1E4 and repeats `lw v1,(a0); addiu v0,v1,8; sw v0,(a0)` for all 11 commands; prologue saves ra,s7..s0 and moves args to s0,s1. Tried replacing that block with macros that do `D_800AD1E4++` directly (rev bce6ae73, score 9310, much worse): GCC CSEs the global address into s0, emits cumulative `addiu v1,v0,0x10/0x18/...`, reloads via `lui $v0,hi` each time, and the register set changes so an extra sw s0 appears after the nop. Do not repeat this macro approach. Saved best fbbb801d (4075) restored.\n\nSaved best 4075 (rev fbbb801d) restored. Macro rewrite of the first display-list block to `D_800AD1E4++` (rev bce6ae73) scored 9310: GCC CSEs the address into s0 and emits cumulative +0x10 offsets instead of target's repeated `lw v1,(a0); addiu v0,v1,8; sw v0,(a0)` with a0=&D_800AD1E4; prologue register set also changes (extra sw s0 after nop). Mismatch focus remains first two rows: target moves args to s0/s1, candidate to s2/s3, and candidate has an extra `lw $s0,($s1)` before the function call.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795993817.7085812,
-  "score_before": 6315,
-  "score_after": 6315,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
- },
- {
-  "function": "drawObjectsInDepthRange",
-  "text": "Best 380 (98.3% match, 230 insns). Target display-list writes reload a pointer-to-global each command. Two block-scoped `Gfx **gfxp`: one for the prologue block (lands in $a0) and one inside `if (byte54 == 0)` (lands in $s0, reusing arg0 after sign extension). Compare `*(u16*)((char*)cur+0x46)` inline in each else-if: a `u16 type` local adds lhu+andi where target has one lhu. Do NOT move the loop pointer to the top of loop body or if-block: args shift from $s0/$s1 to $s1/$s2 and score jumps to 780/1345. Function-scope pipe constant local shifts args too (595). Remaining differences are register allocation of the hoisted 0xE7000000 constant ($a1 wanted, got $v0), two pointer/inc temp swaps, and the loop `lui $s0` not hoisted to the preheader.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795999259.6262872,
-  "score_before": 6315,
-  "score_after": 380,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
- },
- {
-  "function": "drawObjectsInDepthRange",
-  "text": "Best 380; remaining diffs are hoist position of 0xE7000000 ($a1 wanted) and v0/v1 pointer temporaries. Do not use function-scope constant or macro _g++. Note b169e883 reached 380 with 230 insns and may be the better start.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796007581.687479,
-  "score_before": 380,
-  "score_after": 380,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
- },
- {
-  "function": "drawObjectsInDepthRange",
-  "text": "Best 320, 230 insns. Remaining: v0/v1 pointer temporaries at 3rd/last prologue E700 commands; target hoists lui $s0,D_800AD1E4 after beqz $a0, candidate computes it inside if(byte54==0). Failed: hoisting gfxp + 4 initialized constant locals to outer scope gave 1020 (args moved to $s2/$s6); gfxp-only hoist neutral; inner gfxp removal tried earlier. Prologue `(cmdE700 = 0xE7000000)` at first use gave 380\u2192320. Avoid function-scope constants and macro-level _g.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796020435.4256482,
-  "score_before": 380,
-  "score_after": 320,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
- },
- {
-  "function": "drawObjectsInDepthRange",
-  "text": "Best remains 320 (saved_best cc5e932d13d1524b1aeb). Target loop block materializes `lui $s0,%hi(D_800AD1E4)` + `lui $s1,0xe700` right after `beqz $a0,end` (args copied into $s7/$s6 first); saved_best instead loads the gfxp address inside the byte54 branch. Two cmdE700 GFX commands in the first block have swapped $v0/$v1 (target lw $v0/addiu $v1; candidate lw $v1/addiu $v0) and branch offsets differ by 2 instructions as a consequence. Tried: hoisting one gfxp + cmdE700 to function scope -> 915 (worse, gfxp stayed in $a0 only for first block, $s0 loaded too early); moving loop gfxp to top of `if (cur != NULL)` block -> 570 (recovered the $s0/$s1 materialization but args moved to $s1/$s2 and two GFX regalloc swaps remained). Both worse than saved_best; restored saved_best.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796022562.091583,
-  "score_before": 320,
-  "score_after": 320,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
- },
- {
-  "function": "drawObjectsInDepthRange",
-  "text": "Rechecked saved_best at 320 (230 insns, 19 diff rows). Remaining: (a) the 3rd and last first-block `GFX(gfxp, cmdE700, 0)` calls use $v1/$v0 in target but $v0/$v1 in ours (5 rows each); (b) target hoists `lui $s0,%hi(D_800AD1E4); addiu $s0,...; lui $s1,0xe700` to the loop preheader right after the arg sign-extensions; ours computes &D_800AD1E4 inside the byte54==0 branch (4 branch-offset rows follow from that). Tried moving gfxp declaration before `do` or to function scope (with assignment inside if) \u2014 both scored 570 and shifted args from $s0/$s1 to $s1/$s2 (1 extra saved reg), so the target reuses $s0 for gfxp only AFTER arg0 dies. Do not repeat those hoists.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796031728.963688,
-  "score_before": 320,
-  "score_after": 320,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
- },
- {
-  "function": "drawObjectsInDepthRange",
-  "text": "Saved 245; target hoists gfxp address before sync in loop preheader. Removing the inner gfxp declaration together with using outer sync for first sync command added fp save and worsened to 1382. Reusing cmdE700 at last first-block GFX alone gives 295, leaves that command's register swap. Try using only outer gfxp in inner block, not changing literal sync usage.\nUse outer gfxp plus outer sync for the first command\n1382; extra live sync register displaced argument registers and added fp save",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796415157.85445,
-  "score_before": 245,
-  "score_after": 245,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
- },
- {
-  "function": "drawObjectsInDepthRange",
-  "text": "Verified best 245. Final pre-loop sync needs old pointer v0/new v1 and reused a1; address $s0 still emitted inside byte54==0 instead of preheader. Removing only inner gfxp gives 645 (prologue/register regression), reusing outer sync only 1186, final postfix with cmdE700 270. Next step: try an inline packet emitter shared between first/third/final pre-loop sync, inspect lreg/greg for the old pointer's allocation.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796487781.299149,
-  "score_before": 245,
-  "score_after": 245,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
- },
- {
-  "function": "drawObjectsInDepthRange",
-  "text": "KMC 2.7.2 -G0 -mips3 -mgp32 -mfp32 -O1 -g, saved 245 to 225. At last pre-loop E700 packet explicitly declare local Gfx *packet and scope only packet = *gfxp in one do/while(0), then advance and write the unchanged literal fields. This recovers old/new pointers v0/v1. Complementary score 270 replaces only the final literal 0xE7000000 with the already-existing cmdE700 from the first packet, still retaining the one-shot load. That makes entire packet/pre-loop sequence exact and function 230/230 instructions. Only the gfxp address lui/addiu pair remains misplaced inside byte54==0 instead of after both bound sign extensions, which displaces internal branch immediates. Removing the shadow gfxp moves its address but makes the original arg0/s0 and arg1/s1 roles conflict; dump showed hoisted gfxp pseudo122 s0 has 212 live instructions and starts before the argument 72/74 deaths. Explicit bound copies, one-shot signed preheader fences, mathematically zero address dependencies, and reusing dead bound carriers for base and sync did not produce \u2264270 with the exact packet. No new accesses or profile changes.",
-  "by": "manual-9707fe34a7d04758",
-  "created_at": 1796488604.8897002,
-  "score_before": 245,
-  "score_after": 225,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
- },
- {
-  "function": "drawObjectsInDepthRange",
-  "text": "Verified exact 225\u21920, same gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g profile. Repair case 1236950581698 records signed preheader zero-trip bound assignments, original cursor address relocated after both bounds, nested bound short-circuit and existing shared opcode. All memory accesses and calls are unchanged. Inherited declarations differ from separately matched helpers (void returns, a variant byte vs s32, and a few address words declared void* vs s32); all affected results are ignored and call sites pass the original O32 arguments. This match does not validate those inherited C declarations.",
-  "by": "manual-15225c5154a64ed8",
-  "created_at": 1796489522.618607,
-  "score_before": 225,
-  "score_after": 0,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
- },
- {
-  "function": "drawObjectsInDepthRange",
   "text": "Renamed func_800DABD4 -> drawObjectsInDepthRange (the function is not yet readable). polish_function refuses any local rename here (\\\"Rename only simple parameters and locals\\\"). A make_readable rewrite that keeps the GFX macro and the dead for(...;0;) lines failed to compile: the GFX/Gfx typedefs are not in scope from a function-only source, so include the prelude/typedef block that the claim shows above the function. Locals to name: cur->objNode, next->nextNode, f18->depth, byte54->subType, gfxp->gfxPtr, packet, sync. Globals not yet verified: D_80117424 (looks like the object list head), D_8010FB68 (selects colour variant).",
   "by": "claude-haiku-5-5-25",
   "created_at": 1796525402.259826,
@@ -53042,36 +53075,55 @@
   "score_after": 0
  },
  {
-  "function": "relocateAssetPointers",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session (claimed near the end of my claim budget). The supplied m2c draft does not compile (undeclared D_80027798 f64 constant; the field-struct casts are wrong). Structure from the draft to verify against asm: early return if (arg0->0x10 & 0x80000000); set that bit; two func_8008B450 calls (arg0+0x24 with count 3, and arg0->0x2C with count arg0->0x20); then loop over arg0->0x20 entries: each entry is a u32 slot at arg0->0x28 + key*4 holding a byte value converted to float, divided by a f64 constant, plus a second byte from arg0->0x24 table minus 0x30; then per-entry pointer fixups at arg0->0x2C table (adding arg0 to the pointer fields at +0xC and +0x10 when zero flags are set). Next step: read the full asm first, fix the constant name from the asm, then write the loop as a straight translation.",
-  "by": "claude-haiku-1",
-  "created_at": 1795915122.941617,
-  "score_before": 19242,
-  "score_after": 19242
+  "function": "guLookAtF",
+  "text": "Claimed as readable, but the shown donor C does not match at this address: polish_function with only a new comment returned score 24907 (target uses a different stack frame, saved-register set and .rdata constants; the shown C uses lwc1 from .rdata literals). So the claim's \\\"matches today\\\" text is a donor lead, not a verified match at 0x80075BB0. Next agent: verify with compile_and_diff on the shown source before editing; the donor comments above are the cross-game matches, not this destination's proof.\n\n[Released without compiling it once; notes not checked by a compile.] Queue re-offered the same unverified donor C (see previous release). Not a match at 0x80075BB0; needs a real source from compile_and_diff before any polish. Leaving it for a helper with budget to verify.",
+  "by": "claude-haiku-5-5-25",
+  "created_at": 1796525437.420782,
+  "score_before": 24907,
+  "score_after": 24907,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:d6034dc298217531c4c69d0ea9d257acb5f4a1a88913be4071bac492549ed9db"
  },
  {
-  "function": "relocateAssetPointers",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (claimed at low effort; no compile run). The draft does not compile: D_80027798 is undeclared, and the field casts through __repair_record_sp14 are wrong. Next step: get_assembly for the full 900 bytes, then rebuild the struct from the offsets the draft uses (0x10 flags with bit 31 as an early-return/set flag, 0x20 count, 0x24 array, 0x28 table, 0x2C pointer table, and a per-entry record with flags at +8/+9 and pointers at +0xC/+0x10 that get rebased by arg0).",
-  "by": "claude-haiku-5",
-  "created_at": 1795938467.453577,
-  "score_before": 19242,
-  "score_after": 19242
+  "function": "func_80242BBC",
+  "text": "Low progress after 31 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 18; 10 differing rows (10 register; advisory).\nTarget: xor $v1, $s0, $v0\nCandidate: xor $v0, $s0, $v0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(D_80247DC4)\n  = lw $v0, %lo(D_80247DC4)($v0)\nr T: xor $v1, $s0, $v0 | C: xor $v0, $s0, $v0\nr T: andi $v0, $s0, 0xffff | C: andi $v1, $s0, 0xffff\n  = lui $at, %hi(D_80247DC4)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796525462.38483,
+  "score_before": 7300,
+  "score_after": 45,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:f204a27a6ce5e9f78a123715c8dec317b7c6c815d8850f6db91ae69a27c5aae8"
  },
  {
-  "function": "relocateAssetPointers",
-  "text": "Stub loop rewrite\nScore 22398, worse than best 19258",
-  "by": "claude-haiku-8",
-  "created_at": 1795940506.6464372,
-  "score_before": 22398,
-  "score_after": 22398,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d8061e38f1f8932b96c558b83f741b849a789fe6f3b880319dc8cd07b5567872"
+  "function": "func_8003F7CC",
+  "text": "Stack counter remains 0xbc vs 0x9c; swapping declaration/alignment was neutral at 2106; volatile or taking address worsened to 2205. No applicable spill/stack-padding repairs. Remaining mismatch includes folded symbol addends and first scan base hoist. Next step: force the two scan index lifetimes apart using a scoped local in just the first scan, then preserve the second entry shift via a shared loop test.\nCounter declaration order, alignment, volatile, address-taking and local stack repair families\nBest 2106 unchanged; 0xbc vs 0x9c persists",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796525483.312038,
+  "score_before": 2106,
+  "score_after": 2106,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:a6b5b7769faa0694cda50966121e6cb6a1c830cd883f9e032c174c007bb1d5ed"
  },
  {
-  "function": "relocateAssetPointers",
-  "text": "Profile probe: this saved C scores 13773 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (another optimisation level of its compiler), 18833 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795873315.311906,
-  "score_before": 18833,
-  "score_after": 13773
+  "function": "func_800EAF64",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Reconfirmed pending extent proposal: return 0x800EB098 and store delay slot 0x800EB09C, then orphan jr/nop at 0x800EB0A0, then called entry at 0x800EB0A8. Do not duplicate proposal. Rejudge saved C after boundary review.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796525489.29986,
+  "score_before": 200,
+  "score_after": 200
+ },
+ {
+  "function": "guLookAtF",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Matched-state audit needed: claimed donor C reportedly scores 24907 against this ROM (prior session). polish_function refused all renames, including locals-only, with 'Rename only simple parameters and locals here'. No edits made.\n\n[Released without compiling it once; notes not checked by a compile.] Same queue result as before: claim_readable returns guLookAtF again. Blocked on matched-state audit. No edits made.",
+  "by": "claude-haiku-5-5-25",
+  "created_at": 1796525502.347729,
+  "score_before": 0,
+  "score_after": 0
+ },
+ {
+  "function": "func_800E26F8",
+  "text": "Baseline 1715 reverified. AS0004 1115 unaffected by mips2, mfp32, no rerun CSE, or no GCSE; mfp64 1130. SN0004/0006/970404 at same O1 flags all worse. Target loop hoists RGB base in s4 and keeps literal 1 in a3; current does the reverse (hoists 1, emits absolute RGB relocs), shifting persistent registers. RGB volatile pointee and struct declaration unchanged; unsigned switch worsens dispatch.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796525539.190807,
+  "score_before": 1715,
+  "score_after": 1715,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  }
 ]

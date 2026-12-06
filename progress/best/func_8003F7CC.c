@@ -32,7 +32,7 @@ extern s32 D_80094028;
 extern u8 D_800941A4;
 extern s32 viewCamera;
 extern s32 D_800AD1A8;
-extern s32 D_800AD208;
+extern s32 racerSlotCount;
 extern u8 D_800B27D4;
 extern s32 D_800B27E0;
 extern s32 D_800B2800;
@@ -157,14 +157,14 @@ loop_16:
     spAC = -0xF4240;
     var_s2 = 0;
     var_s4 = 0;
-    for (var_s1 = 0; (var_s1 < D_800AD208) & (var_s4 == 0); ++var_s1) {
+    for (var_s1 = 0; (var_s1 < racerSlotCount) & (var_s4 == 0); ++var_s1) {
         temp_s0 = (u8 *)&raceObjects + var_s1 * 0x270;
         if (((u8 *)temp_s0)[0x12E] == 0) {
             temp_a1 = *(s32 *)((u8 *)temp_s0 + 0xDC);
             if (temp_a1 < var_s3) var_s3 = temp_a1;
         }
     }
-    if (D_800AD208 > 0) {
+    if (racerSlotCount > 0) {
         var_s1 = 0;
         var_v0_2 = 0 * 4;
         do {
@@ -207,7 +207,7 @@ loop_16:
             }
             var_s1 += 1;
             var_v0_2 = var_s1 * 4;
-        } while (var_s1 < D_800AD208);
+        } while (var_s1 < racerSlotCount);
     }
     if (var_s4 != 0) {
         var_s2 = (s32) (var_s2 * 2) / var_s4;

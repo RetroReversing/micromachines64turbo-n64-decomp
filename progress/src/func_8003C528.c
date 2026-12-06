@@ -1,4 +1,4 @@
-extern s32 D_800AD208;
+extern s32 racerSlotCount;
 extern s32 sequenceState;
 typedef struct { u8 f0; u8 pad[23]; } Slot_800B8584;
 extern Slot_800B8584 scriptSlotActive[];
@@ -17,7 +17,7 @@ void *func_8003C528(void)
     best_v = -0x2710;
     best_t = -0x2710;
     do { best_i = -1; } while (0);
-    for (i = 0; i < D_800AD208; i++) {
+    for (i = 0; i < racerSlotCount; i++) {
         p = raceObjects + i * 0x270;
         if (*(u16 *)(p + 0x12E) != 0) {
             continue;

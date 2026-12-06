@@ -29,7 +29,7 @@ extern u8 D_80093284;
 extern u8 D_8009328E;
 extern void *gameState;
 extern s32 D_80097430;
-extern s32 D_800AD208;
+extern s32 racerSlotCount;
 extern u16 D_800BD2A0;
 extern s8 D_800BD2A2;
 extern M2C_UNK D_800BD2D0;
@@ -68,9 +68,9 @@ void func_800665A8(s32 arg0, s32 arg1) {
     func_80065A08(&D_800BD2F0);
     D_800BD2A0 = D_8009326E;
     if (D_8009328E != 0) {
-        var_v0 = (s32) D_800AD208 >> 1;
+        var_v0 = (s32) racerSlotCount >> 1;
     } else {
-        var_v0 = D_800AD208;
+        var_v0 = racerSlotCount;
     }
     D_80097430 = var_v0;
     func_80066548();

@@ -4,7 +4,7 @@ extern s32 D_80093270;
 extern s32 raceObjectCount;
 extern s32 D_800AD1A4;
 extern s32 D_800AD1AC;
-extern s32 D_800AD208;
+extern s32 racerSlotCount;
 
 void func_8002F6E0(void) {
     s32 var_v0;
@@ -12,13 +12,13 @@ void func_8002F6E0(void) {
     if (D_80093264 == 1) {
       s32 var_v0_1;
         var_v0_1 = raceObjectCount;
-      D_800AD208 = var_v0_1;
+      racerSlotCount = var_v0_1;
     } else {
       s32 var_v0_2;
         var_v0_2 = D_80093270;
-      D_800AD208 = var_v0_2;
+      racerSlotCount = var_v0_2;
     }
     
-    D_800AD1AC = D_800AD208;
+    D_800AD1AC = racerSlotCount;
     D_800AD1A4 = D_80093270;
 }
