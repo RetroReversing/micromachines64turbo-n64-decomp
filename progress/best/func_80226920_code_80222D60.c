@@ -60,7 +60,7 @@ extern s32 menuTransitionIndex;
 extern u8 menuRefreshFlag;
 typedef struct { char pad[0x8460]; s32 countdown; char pad2[0x28c]; s32 previous; } OverlayState;
 #define D_80228460_code_80222D60 (((OverlayState *)0x80220000)->countdown)
-#define D_802286F0_code_80222D60 (((OverlayState *)0x80220000)->previous)
+#define menuSelectedItem (((OverlayState *)0x80220000)->previous)
 #define D_802288C0_code_80222D60 (*(u8 *)0x802288C0)
 
 s32 func_80226920_code_80222D60(void) {
@@ -91,13 +91,13 @@ s32 func_80226920_code_80222D60(void) {
     var_s2 = 1;
     if (menuReadAllPads != 0) {
         var_s0 = getPadPressedBits();
-        temp_v1 = var_s0 ^ D_802286F0_code_80222D60;
+        temp_v1 = var_s0 ^ menuSelectedItem;
     } else {
         var_s0 = getUnassignedPadButtons(&playerCarIndex);
-        temp_v1 = var_s0 ^ D_802286F0_code_80222D60;
+        temp_v1 = var_s0 ^ menuSelectedItem;
     }
     temp_v0 = (u16)var_s0;
-    D_802286F0_code_80222D60 = temp_v0;
+    menuSelectedItem = temp_v0;
     var_s0 = temp_v1 & temp_v0;
 #define temp_s0 var_s0
     if (menuReadAllPads != 0) {

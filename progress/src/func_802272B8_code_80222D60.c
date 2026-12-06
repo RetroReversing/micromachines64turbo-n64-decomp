@@ -1,4 +1,4 @@
-/* identical to func_80227264_code_80222D60 (matched), with its names changed by decompdecomp */
+/* identical to resetMenuPanelsScreen (matched), with its names changed by decompdecomp */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
@@ -15,10 +15,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK initMenuPanelsScreen();              /* extern */
 extern void *gameState;
-extern s32 D_802286F0_code_80222D60;
+extern s32 menuSelectedItem;
 
 void func_802272B8_code_80222D60(void) {
-    D_802286F0_code_80222D60 = 0xFFFF;
+    menuSelectedItem = 0xFFFF;
     M2C_FIELD(gameState, s8 *, 0x86) = 0;
     initMenuPanelsScreen();
 }

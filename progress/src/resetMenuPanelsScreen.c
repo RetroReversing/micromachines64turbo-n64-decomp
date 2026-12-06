@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK initMenuPanelsScreen();              /* extern */
 extern void *gameState;
-extern s32 D_802286F0_code_80222D60;
+extern s32 menuSelectedItem;
 
-void func_80227264_code_80222D60(void) {
-    D_802286F0_code_80222D60 = 0xFFFF;
+/* Clears the menu selection (0xFFFF = none), resets the game-state flag at +0x86, and reinitialises the menu panels screen. */ void resetMenuPanelsScreen(void) {
+    menuSelectedItem = 0xFFFF;
     M2C_FIELD(gameState, s8 *, 0x86) = 0;
     initMenuPanelsScreen();
 }
