@@ -35,8 +35,8 @@ M2C_UNK refreshSlotEntryFlags();              /* extern */
 M2C_UNK findFreeMenuSlot(M2C_UNK);       /* extern */
 M2C_UNK removeSlotEntry();              /* extern */
 void loadSlotEntries(s32);            /* extern */
-s32 func_8023F3A8_code_8022EED0(M2C_UNK, M2C_UNK *); /* extern */
-s32 func_8023F690_code_8022EED0(M2C_UNK, M2C_UNK *); /* extern */
+s32 stepSlotMenuSelection(M2C_UNK, M2C_UNK *); /* extern */
+s32 tryMenuSlotSelection(M2C_UNK, M2C_UNK *); /* extern */
 M2C_UNK addHighScoreEntry(s8, M2C_UNK *); /* extern */
 M2C_UNK writeSaveSlotEntry(s8);            /* extern */
 M2C_UNK func_80241A88_code_8022EED0();              /* extern */
@@ -123,7 +123,7 @@ skip_input:
         M2C_FIELD(&slotMenuIndex, u8 *, 0xF5) = 3U;
         startMenuAnim(&slotMenuIndex + 3, 2, 0x1E, 0, -0x100, 0, 1);
         playSfx(9);
-        temp_v0_2 = func_8023F3A8_code_8022EED0(1, &sp20);
+        temp_v0_2 = stepSlotMenuSelection(1, &sp20);
         if (temp_v0_2 & 0xFF) {
             if (*((u8 *)&D_800BC807 + (M2C_FIELD(&slotMenuIndex, u8 *, 0) * 0x134)) == 5) {
                 M2C_FIELD(&slotMenuIndex, s32 *, -0x9C1) = 1;
@@ -194,7 +194,7 @@ block_152:
         return 0;
     case 1:
         M2C_FIELD(&D_800BC5E8, s32 *, 0) = 1;
-        if (func_8023F690_code_8022EED0(1, &sp20) & 0xFF) {
+        if (tryMenuSlotSelection(1, &sp20) & 0xFF) {
             M2C_FIELD(&D_800BC5E8, u8 *, 0x9C1) = (u8) M2C_FIELD(&D_800BC5E8, u8 *, 0x9C0);
             M2C_FIELD(&D_800BC5E8, u8 *, 0xAB6) = 5U;
             if (*((u8 *)&D_800BC807 + (M2C_FIELD(&D_800BC5E8, u8 *, 0x9C1) * 0x134)) == 5) {
@@ -415,14 +415,14 @@ option_two:
     case 20:
     case 25:
         if (M2C_FIELD(&gSlotMenuState, u8 *, 0) == 0x14) {
-            if (func_8023F3A8_code_8022EED0(1, &sp20) & 0xFF) {
+            if (stepSlotMenuSelection(1, &sp20) & 0xFF) {
                 M2C_FIELD(&gSlotMenuState, u8 *, -0xF6) = (u8) M2C_FIELD(&gSlotMenuState, u8 *, -0xF5);
                 M2C_FIELD(&gSlotMenuState, u8 *, -1) = (u8) M2C_FIELD(&gSlotMenuState, u8 *, 0);
                 M2C_FIELD(&gSlotMenuState, s8 *, 1) = 5;
                 M2C_FIELD(&gSlotMenuState, u8 *, 0) = 4U;
                 goto block_118;
             }
-        } else if (func_8023F690_code_8022EED0(1, &sp20) & 0xFF) {
+        } else if (tryMenuSlotSelection(1, &sp20) & 0xFF) {
             if (M2C_FIELD(&slotMenuIndex, u8 *, 0) != M2C_FIELD(&slotMenuIndex, u8 *, -1)) {
                 M2C_FIELD(&slotMenuIndex, u8 *, 0xF4) = (u8) M2C_FIELD(&slotMenuIndex, u8 *, 0xF5);
                 { u8 *base = &slotMenuIndex;

@@ -21,7 +21,7 @@ M2C_UNK playSfx(M2C_UNK);                     /* extern */
 s32 func_800366F0(u8);                              /* extern */
 M2C_UNK startMenuAnim(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
 M2C_UNK func_80230080_code_8022EED0();              /* extern */
-s32 func_8023F690_code_8022EED0(M2C_UNK, M2C_UNK *); /* extern */
+s32 tryMenuSlotSelection(M2C_UNK, M2C_UNK *); /* extern */
 extern M2C_UNK slotCapacity;
 extern u8 D_800BCFB4[];
 extern u8 menuStates[];
@@ -31,7 +31,7 @@ extern u8 menuStates[];
 
     M2C_FIELD(D_800BCFB4, s8 *, 0) = 0;
     func_80230080_code_8022EED0();
-    if (func_8023F690_code_8022EED0(0, &pollResult) & 0xFF) {
+    if (tryMenuSlotSelection(0, &pollResult) & 0xFF) {
         if ((M2C_FIELD(D_800BCFB4, u8 *, 1) == 0) && (*((u8 *)((s8 *)&slotCapacity + (M2C_FIELD(D_800BCFB4, u8 *, -0xB) * 0x134))) != 0) && (func_800366F0(M2C_FIELD(D_800BCFB4, u8 *, -0xB)) >= 8)) {
             startMenuAnim(D_800BCFB4 - 6, 0, 0xF, 0, 0xFF, 0x7F, 1);
         }

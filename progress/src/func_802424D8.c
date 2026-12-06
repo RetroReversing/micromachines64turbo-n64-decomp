@@ -35,7 +35,7 @@ extern M2C_UNK D_800BC694;
 extern M2C_UNK slotCapacity;
 extern M2C_UNK slotEntryCount;
 extern M2C_UNK D_800BC807;
-extern M2C_UNK D_800BCFA8;
+extern M2C_UNK slotMenuHistory;
 extern M2C_UNK D_800BCFAE;
 extern M2C_UNK raceEndPanelImage;
 extern s32 lastPadPressed;
@@ -116,17 +116,17 @@ void func_802424D8(u8 arg0, s32 arg1) {
     } while (temp_v0_3 < 4);
     D_80096B18 = 1;
     func_80230080_code_8022EED0();
-    *((s8 *)&D_800BCFA8 + 0) = 0;
-    *((s8 *)&D_800BCFA8 + 1) = 0;
-    *((s8 *)&D_800BCFA8 + 2) = 0;
-    *((s8 *)&D_800BCFA8 + 3) = 0;
-    *((s16 *)((s8 *)&D_800BCFA8 + 8)) = 0;
-    *((s16 *)((s8 *)&D_800BCFA8 + 0xA)) = 0;
-    *((s8 *)&D_800BCFA8 + 0xC) = 0;
-    *((s8 *)&D_800BCFA8 + 0xE) = var_fp;
-    *((u8 *)&D_800BCFA8 + 0xD) = sp2F;
-    *((s8 *)&D_800BCFA8 + 0xF6) = 0;
-    if (*((u8 *)&D_800BCFA8 + 0xD) != 0) {
+    *((s8 *)&slotMenuHistory + 0) = 0;
+    *((s8 *)&slotMenuHistory + 1) = 0;
+    *((s8 *)&slotMenuHistory + 2) = 0;
+    *((s8 *)&slotMenuHistory + 3) = 0;
+    *((s16 *)((s8 *)&slotMenuHistory + 8)) = 0;
+    *((s16 *)((s8 *)&slotMenuHistory + 0xA)) = 0;
+    *((s8 *)&slotMenuHistory + 0xC) = 0;
+    *((s8 *)&slotMenuHistory + 0xE) = var_fp;
+    *((u8 *)&slotMenuHistory + 0xD) = sp2F;
+    *((s8 *)&slotMenuHistory + 0xF6) = 0;
+    if (*((u8 *)&slotMenuHistory + 0xD) != 0) {
         unset_v0 = getHudString(0xA8);
     } else {
         unset_v0 = getHudString(0xA9);

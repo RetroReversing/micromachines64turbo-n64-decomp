@@ -15,7 +15,7 @@ inline static s32 *inline_fn2()
   return &slotMenuIndex;
 }
 
-volatile unsigned short func_8023F3A8_code_8022EED0(s32 arg0, s8 *arg1)
+volatile unsigned short stepSlotMenuSelection(s32 arg0, s8 *arg1)
 {
     u8 * const __base_D_800BC804 = (u8 *)&slotCapacity;
   s32 __repair_temp_v1_2_wide_;
