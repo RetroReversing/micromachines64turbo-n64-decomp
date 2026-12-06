@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK initSlotPools();                            /* extern */
-M2C_UNK func_800475D8();                            /* extern */
+M2C_UNK updateForwardVector();                            /* extern */
 
 void func_80044A90(void) {
     initSlotPools();
-    func_800475D8();
+    updateForwardVector();
 }
