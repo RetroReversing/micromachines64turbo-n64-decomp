@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8007BA70();                                /* extern */
+s32 scReadViFrameCount();                                /* extern */
 s32 func_8007BAB0();                                /* extern */
 
 /* Chooses the next SP or DP task from the scheduler's queues, unlinks it, and returns the mask of work still pending; recurses while the mask changes. */ s32 __scSchedule(void *sched, M2C_UNK **spTask, M2C_UNK **dpTask, s32 taskMask) {
@@ -49,7 +49,7 @@ s32 func_8007BAB0();                                /* extern */
         }
     } else {
         if (headTask != NULL) {
-            viCurrentValue = func_8007BA70();
+            viCurrentValue = scReadViFrameCount();
             selectedTask = (s32) headTask & -(viCurrentValue == func_8007BAB0());
         } else {
             selectedTask = 0;

@@ -16,7 +16,7 @@ s32 __osDisableInt();
 M2C_UNK __osRestoreInt(s32);
 extern void *__osViCurr;
 
-s32 func_8007BA70(void) {
+s32 scReadViFrameCount(void) {
     s32 saved;
     s32 temp_s0;
 
