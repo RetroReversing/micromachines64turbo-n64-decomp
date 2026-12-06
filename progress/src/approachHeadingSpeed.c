@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 fixedSin12(s32);                             /* extern */
 s32 fixedCos12(s32);                             /* extern */
 
-void func_8003F6D0(void *arg0, void *arg1, s32 arg2, s32 arg3) {
+void approachHeadingSpeed(void *arg0, void *arg1, s32 arg2, s32 arg3) {
     s32 temp_s0;
     s32 temp_v1;
     s32 var_s2;

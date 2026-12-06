@@ -1,7 +1,7 @@
 void *getPadStatusTable(void);
 u8 getActivePadMask(void);
 s32 func_80034AC8(s32);
-s32 func_800380B0();
+s32 updateRumbleChannels();
 s32 func_800385DC(s32);
 extern u8 padBlockedMask;
 typedef struct { u16 flag; u8 b2; u8 b3; } Entry;
@@ -17,7 +17,7 @@ typedef struct { u16 flag; u8 b2; u8 b3; } Entry;
             if (!(((s32) padBlockedMask >> padIndex) & 1)) {
                 pakResult = func_80034AC8(padIndex);
                 if (pakResult == 0xA) {
-                    func_800380B0();
+                    updateRumbleChannels();
                     if (func_800385DC(padIndex) != 0) { return 1; } else { return 8; }
                 }
                 if (((s32) padBlockedMask >> padIndex) & 1) { return 2; } else { return 1; }

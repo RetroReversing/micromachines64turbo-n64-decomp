@@ -2701,7 +2701,7 @@
   "score_after": 201
  },
  {
-  "function": "func_800380B0",
+  "function": "updateRumbleChannels",
   "text": "[Released without compiling it once; notes not checked by a compile.] mm-h11 (Haiku): saved best 210. Remaining rows: the target computes 1 << s0 at the entry with the constant 1 in a loop register (addiu s1,,1 then sllv); ours folds 1 << 0 to a constant in a separate register. Tried: the initial mask from the counter (215), a do-while fence around the initial shift (215 with the same rows, 227 with a frame change), a fence on the in-loop shift as well (215). Open: which block gives the mask its loop register. Goto-based scaffolding throughout. Not a boundary or SDK problem.",
   "by": "manual-cbb2ea85f89b4b06",
   "created_at": 1795721673.095367,
@@ -3099,6 +3099,23 @@
   "score_before": 35,
   "score_after": 35,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:4b6c33ec014fa993bba699cebdc80c523e86acdb642610b10092953296b92c1e"
+ },
+ {
+  "function": "findPakEntry",
+  "text": "Hand-off of func_802304B0_code_8022EED0: best 845 (32 differing rows) in /tmp/dd-mm-h16/v/R2.c.\n\nRemaining rows (marker | target | candidate):\n  r | move $s2, $a0 | move $s1, $a0\n  r | move $s5, $a1 | move $s4, $a1\n  r | move $s3, $a2 | move $s2, $a2\n  r | lw $s0, 0x48($sp) | lw $s5, 0x48($sp)\n  < | lw $s1, 0x4c($sp) | \n  r | beqz $s2, 0xc0 | beqz $s1, 0xc8\n  r | move $s4, $a3 | move $s3, $a3\n  > |  | lw $s0, 0x4c($sp)\n  r | bnez $s1, 0x4c | bnez $s0, 0x4c\n  o | addiu $v0, $zero, 0x200 | sw $zero, 0x10($sp)\n  r | lui $s1, %hi(D_80247F10) | lui $s0, %hi(D_80247F10)\n  r | addiu $s1, $s1, %lo(D_80247F10) | addiu $s0, $s0, %lo(D_80247F10)\n  o | sw $zero, 0x10($sp) | addiu $v0, $zero, 0x200\n  r | move $a0, $s3 | move $a0, $s2\n  r | move $a1, $s2 | move $a1, $s1\n  r | move $a2, $s5 | move $a2, $s4\n  r | move $a3, $s1 | move $a3, $s0\n  r | beql $s4, $zero, 0xc4 | beql $s3, $zero, 0xcc\n  r | bnel $s0, $zero, 0x90 | bnel $s5, $zero, 0x90\n  r | addiu $s0, $s0, 0x7f | addiu $a3, $s5, 0x7f\n  r | lbu $s0, 3($s1) | lbu $a3, 3($s0)\n  r | sll $v0, $s0, 8 | sll $a3, $a3, 8\n  r | addiu $s0, $v0, -0x200 | addiu $a3, $a3, -0x200\n  r | and $s0, $s0, $v0 | and $a3, $a3, $v0\n  r | sw $s0, 0x14($sp) | sw $a3, 0x14($sp)\n  r | move $a0, $s3 | move $a0, $s2\n  r | move $a1, $s2 | move $a1, $s1\n  r | move $a2, $s5 | move $a2, $s4\n  r | move $a3, $s4 | move $a3, $s3\n  | | beqz $v0, 0xc4 | bnez $v0, 0xcc\n  > |  | move $v0, $zero\n  > |  | j func_802304B0_code_8022EED0+0xcc\n\nRegister pairs (explain_regs.py):\n  $a3 where the target has $s0 (6 rows):\n  why not $s0: its own copy preference for $a3 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  $s0 where the target has $s1 (5 rows):\n  why not $s1: $s1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s1 where the target has $s2 (4 rows):\n  why not $s2: $s2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s4 where the target has $s5 (3 rows):\n  why not $s5: $s5 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s2 where the target has $s3 (3 rows):\n  why not $s3: $s3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s5 where the target has $s0 (3 rows):\n  why not $s0: pseudo 78 conflicts with it and was allocated first (priority 0.62 > 0.08) into $s0: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n\nTried (approach: score):\n  - saved best (goto and do/while ladder, 260): kept, not beaten\n  - clean rewrite as a plain early-return function (arg0 == 0 first): 1445\n  - clean rewrite, nested if with the inline == 0 tests, no fences (R2): 845, control flow matches except the constant 0x200 hoisted before the D address\n\nFindings:\nControl flow of the clean rewrite matches the target; the remaining 25 rows are register allocation: arg4 and arg5 are loaded up front into s0/s1 and s0 is reused as var_s0, and the 0x200 constant is built before the D_80247F10 address. Needs a form that keeps the constant live across the two calls.",
+  "by": "manual-ea6e083508cd422e",
+  "created_at": 1795723431.222925,
+  "score_before": 260,
+  "score_after": 260
+ },
+ {
+  "function": "findPakEntry",
+  "text": "Stalled: clean control flow (845) but the register rows and constant placement decide the rest; saved best at 260 kept.",
+  "by": "manual-ea6e083508cd422e",
+  "created_at": 1795723828.331906,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:b8f4d92371d4b0aa8a8197f34b65971ea46f5faf8b43efd25f71402362a78ef7"
  },
  {
   "function": "func_800E8FD4",
@@ -4349,7 +4366,7 @@
   "score_after": 40
  },
  {
-  "function": "func_800380B0",
+  "function": "updateRumbleChannels",
   "text": "Small-model attempt at func_800380B0: 5 tries.\n  best 215 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 375 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2085 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nfunc_800380B0 (58 insns): tried 5 rewrites (c1 counter init order, declaration order, clean if-form, clear-mask local). Best stays 210 (own profile). Remaining rows: the preheader 1<<s0 (s0 = 0) is constant-folded to an addiu into $v1 and the test mask then takes $v1; the target keeps sllv $v0,$s1,$s0 before the loop. Blocker: cse folds the known s0 = 0 in the same block; no basic-block break was found that the target allows.",
   "by": "manual-1ea8138169dc46ad",
   "created_at": 1795809662.110931,
@@ -4357,7 +4374,7 @@
   "score_after": 210
  },
  {
-  "function": "func_800380B0",
+  "function": "updateRumbleChannels",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_800380B0: 5 tries.\n  best 215 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 375 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2085 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nfunc_800380B0 (58 insns): tried 5 rewrites (c1 counter init order, declaration order, clean if-form, clear-mask local). Best stays 210 (own profile). Remaining rows: the preheader 1<<s0 (s0 = 0) is constant-folded to an addiu into $v1 and the test mask then takes $v1; the target keeps sllv $v0,$s1,$s0 before the loop. Blocker: cse folds the known s0 = 0 in the same block; no basic-block break was found that the target allows.",
   "by": "manual-1ea8138169dc46ad",
   "created_at": 1795809663.6367922,
@@ -4592,12 +4609,28 @@
   "score_after": 795
  },
  {
+  "function": "findPakEntry",
+  "text": "Small-model attempt at func_802304B0_code_8022EED0: 1 tries.\n  best 1445 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1465 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 4000 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nfunc_802304B0_code_8022EED0: clean rewrite from the target (arg0 test first, the call with 0/0x200 for the first check, arg3 NULL, arg4 select, second call) scores 1445: register order of the parameter copies (target s2=arg0, s5=arg1, s3=arg2, s0=arg4, s1=arg5, s4=arg3 in the beqz delay slot). Saved C with inline_fn unwrapped: 380. Saved best (inline_fn, do/while fences) stays 260.",
+  "by": "manual-f55a8835501d4d52",
+  "created_at": 1795810303.4187598,
+  "score_before": 260,
+  "score_after": 260
+ },
+ {
   "function": "checkNearbyRacerHeading",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8007151C: 0 tries.\nSkipped: saved best 810 is above 500. Released without a try.",
   "by": "manual-2641617bcd3041f8",
   "created_at": 1795810303.4710531,
   "score_before": 795,
   "score_after": 795
+ },
+ {
+  "function": "findPakEntry",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_802304B0_code_8022EED0: 1 tries.\n  best 1445 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1465 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 4000 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nfunc_802304B0_code_8022EED0: clean rewrite from the target (arg0 test first, the call with 0/0x200 for the first check, arg3 NULL, arg4 select, second call) scores 1445: register order of the parameter copies (target s2=arg0, s5=arg1, s3=arg2, s0=arg4, s1=arg5, s4=arg3 in the beqz delay slot). Saved C with inline_fn unwrapped: 380. Saved best (inline_fn, do/while fences) stays 260.",
+  "by": "manual-f55a8835501d4d52",
+  "created_at": 1795810303.646185,
+  "score_before": 260,
+  "score_after": 260
  },
  {
   "function": "setRacerTrackProbes",
@@ -5905,6 +5938,15 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:430e962841a0c50df601d441585ef3f4aa7887c58d010bcb201fbe0fef099ec0"
+ },
+ {
+  "function": "pushMenuSelection",
+  "text": "Best 410. Only final arg0==3 block differs: target conditionally loads D_80096A0C, then calls func_800E6C9C(6,3) and func_80031B14(10). Tried declaration-only (410), duplicated-call if/else (700), empty-if/common-call (410), ternary comma argument (410). `volatile void *` qualifies the pointee, not the pointer.\nCommon-call if and ternary forms\nStill 410; beql and pointer load omitted",
+  "by": "opencode-hungerg-free-2",
+  "created_at": 1795903439.831807,
+  "score_before": 410,
+  "score_after": 410,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
  },
  {
   "function": "func_8023A524_code_8022EED0",
@@ -9724,6 +9766,15 @@
   "score_after": 610
  },
  {
+  "function": "pushMenuSelection",
+  "text": "Best 25 (99.5%), saved. Fixed the arg0==3 block: `if (D_80096B14 != 0) { (void) D_80096A0C; }` with D_80096A0C as `extern volatile s32` gives the dead lw into $a0 and the beql. Remaining 5 diffs are register allocation: target loads D_80096B14 into $a1 and D_80096A0C into $a0; ours uses $v0 for both. Tried: local `s32 t = D_80096B14` (25, no change), volatile s32 global type (25, no change). Next step: try ordering the arg0==3 block before the two func_800572EC calls is NOT allowed (order is fixed), so try making the D_80096B14 test read via a `u32` local declared in a scope with no other live temps, or a `volatile s32 *p = &D_80096B14` pointer read.",
+  "by": "claude-haiku-8",
+  "created_at": 1795918102.175158,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
+ },
+ {
   "function": "audioThreadLoop",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session (claimed at end of run to stop with a clean handoff). Target frame is 0x40 with fp/ra/s0 saves, which looks like an -O0 profile; the saved C scores 5355 under its own settings and 3826 under gcc-2.7.2-kmc -O0 -g per the existing note. Next step: verify the -O0 profile with try_compiler on the m2c draft, then fix the frame size (0x48 in draft vs 0x40 target) before touching statement order.",
   "by": "claude-haiku-8",
@@ -9819,6 +9870,15 @@
   "score_before": 951,
   "score_after": 630,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d5d1b915cb691c032e47103d42ce9d65f4f2e0590317e0f959f70c6cf8a28bf"
+ },
+ {
+  "function": "findPakEntry",
+  "text": "Matched revision 21ef5b3a12716d145622. Key source shaping: mutate arg4 rather than computing a separate result; write alignment as `arg4 += 0x7F; arg4 &= -0x80;`; for the byte path use `arg4 = byte; temp = arg4 << 8; arg4 = temp - 0x200;`. This produced the target branch-likely delay slot and lbu $s0 / sll $v0,$s0 / addiu $s0,$v0 register sequence. Reversing the if or combining the alignment expression was substantially worse.",
+  "by": "opencode-hungerg-free-2",
+  "created_at": 1795918250.314473,
+  "score_before": 130,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b8f4d92371d4b0aa8a8197f34b65971ea46f5faf8b43efd25f71402362a78ef7"
  },
  {
   "function": "recycleListNode",
@@ -10560,6 +10620,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:355e4efbff787640f20df6696968d69c3b1dd340f8773b8d7c598c703a71d6fe"
  },
  {
+  "function": "pushMenuSelection",
+  "text": "Best stays at 25 (revision c62846610109ab7298f8). Five remaining diffs are all register allocation in the arg0==3 block: target loads D_80096B14 into $a1 and D_80096A0C into $a0; ours uses $v0 for both. Tried this session: the candidate as-is (25), and the same source again (25, no change). Earlier attempts already covered a local s32 copy, a volatile s32 global type, and a bare-expression dead load.\nChanging only the dead-load expression form and re-running the candidate; both gave identical instructions.\nNo change: score 25 and the same five register diffs.",
+  "by": "claude-haiku-3",
+  "created_at": 1795919159.253566,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
+ },
+ {
   "function": "scanObjectGrids",
   "text": "Best 235 (revision e8029c935bba73bd61bb, the saved C). Control flow matches; the remaining diff is register allocation plus one structural point: the target recomputes idx (mult a3,cols; addu t0; sll 2; addu; sll 1; + entries) for the `info->value = &entries[i + j*cols]` store instead of reusing the loop idx. Keep the original expression `(s32)&node->entries[i + j * node->cols]`; replacing it with a reused `idx` gave 1180 (worse). Next step: try an explicit `s32 t = i + j * node->cols` declared inside the if-block (not shared with the loop idx) so the store path recomputes it with the target's register set.",
   "by": "claude-haiku-6",
@@ -11258,6 +11327,14 @@
   "score_before": 3476,
   "score_after": 3476,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7e2816f4ddd480847b6c516dcc022a9be1324b96c7bb51452dd89beafa30b972"
+ },
+ {
+  "function": "pushMenuSelection",
+  "text": "Best stays at 25 (99.5%), revision aab9fb7234220bbeb62b. Five register-only diffs in the arg0==3 block: the target loads D_80096B14 into $a1 and D_80096A0C into $a0, ours uses $v0 for both. Tried: the same source again (25), a local s32 copy of D_80096B14 (25), a volatile s32 global type (25), and `t = D_80096A0C; (void) t;` (25, no effect). The same source has already been judged 8 times.\nidentical source reproduced; local s32 copy; volatile s32 type; dead temp load of D_80096A0C\nall unchanged at 25, five register rows still differ",
+  "by": "claude-haiku-1",
+  "created_at": 1795920154.2642071,
+  "score_before": 25,
+  "score_after": 25
  },
  {
   "function": "func_800CE950",
@@ -13360,6 +13437,15 @@
   "created_at": 1795925464.862605,
   "score_before": 6877,
   "score_after": 6877
+ },
+ {
+  "function": "pushMenuSelection",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 42; 5 differing rows (5 register; advisory).\nTarget: lui $a1, %hi(D_80096B14)\nCandidate: lui $v0, %hi(D_80096B14)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = bne $s1, $v0, 0xd4\n  = nop\nr T: lui $a1, %hi(D_80096B14) | C: lui $v0, %hi(D_80096B14)\nr T: lw $a1, %lo(D_80096B14)($a1) | C: lw $v0, %lo(D_80096B14)($v0)\nr T: beql $a1, $zero, 0xc4 | C: beql $v0, $zero, 0xc4\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 25: only 5 register rows differ (target a1/a0 loads of D_80096B14/D_80096A0C, ours v0/v0; beql follows). Other 54 insns exact. Ruled out at same score: both globals non-volatile or s32/u32, local copies, dead temp, ternary/comma forms, goto/switch forms, 12 flag variants, 5 other compilers. Shared constant-3 local -> 680 (bne to a1, beql->beqz, duplicate load); static helper -> 1250; non-volatile D_80096A0C -> 410. Local repair pool exhausted.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795925623.160705,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
  },
  {
   "function": "func_800E524C",
@@ -25518,6 +25604,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:eb0ebf5e4f89212c419f0549c73a5498bc9e62f34b20f11f96d668f6ce730279"
  },
  {
+  "function": "pushMenuSelection",
+  "text": "Best 25/59 insns (54 rows match), revision c1e32c3a7c261517cfb6. Only 5 register-only diffs, all in the `arg0==3` block: target `lui/lw $a1,D_80096B14`, `beql $a1,$zero`, `lui/lw $a0,D_80096A0C`; candidate uses $v0 for both loads/branch. Functionally identical; GCC 2.7.2 (sn-n64-272-0001 -O1) allocates the two dead volatile global loads to $v0, target allocated them to the arg registers a1/a0 used by the following func_800E6C9C(6,3) call. Tried and all judged 25 or worse: duplicate-call if/else, early-return form, switch form, local a/b call args, volatile local temp, signed/unsigned/declaration-order changes, cast `(u32)`, non-volatile (removes loads, 700), static inline helper with (A0C,B14) args (240: loads both globals but no branch, wrong order), all 6 other compilers (1565-2100) and all flag variants. search_brief says thousands of local trials (local_weight_ladder 4814, run_weight_scope 2147, temporary_hoist 573) found no improvement; this exact diff has been judged 45 times by 5 agents. Likely needs a source construct that gives the dead loads argument-register preferences rather than a local pseudo.\ncontrol-flow shapes, call-arg locals, volatile/non-volatile and signedness variants, inline argument-forcing helper, other compilers/flags, thousands of local repairs\nbest stays 25; both dead global loads land in $v0, target wants $a1 (D_80096B14) and $a0 (D_80096A0C)\n\nSaved best score 25 at revision c1e32c3a7c261517cfb6 (plain `if (D_80096B14 != 0) { (void) D_80096A0C; }`). Residual: both dead volatile global loads land in $v0; target uses $a1 for D_80096B14 and $a0 for D_80096A0C. Needs a construct giving the dead loads argument-register preference. All common shapes/compilers/flags and thousands of local repairs failed.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795974518.3644931,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
+ },
+ {
   "function": "func_80053EE0",
   "text": "Gather/bubble-sort/scatter, 88-target-insn routine; saved best 1218 at rev 54445b7c94130d81342e. Target frame 0x40, no $ra save. Validated pieces (each in a worse full candidate): `u8 sp[0x30]` with sp12 removed gives frame 0x40; hoisted `s16 *swap=(s16*)(sp+0x12)` gives target `addiu $t4,$sp,0x12`; `extern s32 D_800B8580[]` + `D_800B8580[idx*6]=val` gives target `lui $at; addu; sw %lo(sym)($at)`. Target registers: count $t2, sorted $t1, val $t6, count-1 $t5/$t3, swap $t4, i/j/k $a2. Deleting `__base_D_800B8580 = &D_800B8580;` was the only score improvement this session (1278->1218).\nFrame shrinks, sp12 rebasing, hoisted D_800B8580 load, s16* swap local, direct D_800B8580[idx*6] store, declaration reorder; local repairs\nBest 1218 by deleting `__base_D_800B8580 = &D_800B8580;`. sp[0x20]->frame 0x30, sp[0x30]->frame 0x40. Clean rewrites 1545-1802 (worse); local repairs no gain",
   "by": "opencode-hy4-flash-free-2",
@@ -25757,6 +25852,14 @@
   "score_before": 110,
   "score_after": 110,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7fd511e64530280dba82a09802ad1a95a60f9beb7f035f018308b118487a0ef3"
+ },
+ {
+  "function": "pushMenuSelection",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stuck at score 25 (5 register-only diffs of 59 insns). Target: `lui/lw $a1,D_80096B14`, `beql $a1,$zero`, `lui/lw $a0,D_80096A0C`; candidate loads both dead volatile globals into $v0. All other 54 insns exact. Tried this session (all judged 25 or worse): branch inversion with empty arm; local copy of D_80096B14; two-call comma form; sn-n64-272-0001 with -O0/-O2/-g/-fno-schedule-insns; as0004, KMC -O1/-O2, 0004/0006, gcc-2.8.1-pm-sn-as, 970404, IDO-7.1; try_local_repairs(later_local_reuse/branch_orientation/split_integer_phase) had no untried proposals. Prior agents also tried thousands of local repairs and all common source shapes. Need a construct that gives the dead loads argument-register hard preferences.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795977089.349694,
+  "score_before": 25,
+  "score_after": 25
  },
  {
   "function": "func_800EB104",
@@ -26265,6 +26368,15 @@
   "score_before": 325,
   "score_after": 325,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:84c7b52a971f6629971daec827ad3ad81806aa6c7b55c89058fd2863bef45382"
+ },
+ {
+  "function": "pushMenuSelection",
+  "text": "Score 25, 54/59 insns exact; only 5 register rows differ: target uses $a1 for D_80096B14 lui/lw/beql and $a0 for D_80096A0C lui/lw, ours uses $v0 for both. The two volatile loads are dead; GCC allocates them to $v0. Tried and judged at 25 or worse: all type combinations of the two globals (volatile/non-volatile, s32/u32/u16), branch inversion with empty arm, local copies of D_80096B14, two-call if/else (GCC merges calls but keeps $v0), comma expressions, volatile pointer reads, result local for func_8005992C, inline deadread(s32) helper, try_local_repairs families (volatile_global_plain/flip, entry_scheduling_scope), and compiler_experiments across all installed compilers (0001/as0004/kmc give 25, others worse). KEY CLUE: writing `func_800E6C9C(D_80096B14 != 0 ? D_80096A0C : 6, 3)` DOES put both loads in $a1/$a0 (2 rows matched, 4 mismatches total) but changes the branch to `beqz $v0` and drops the `addiu $a0,$zero,6` delay slot (score 310). Need a source form that keeps the beql branch shape while making the dead loads part of a call-argument expression.\nif-statement dead reads, two-call merge, plain ternary call argument, comma expressions, type/volatile variants, all compilers, local repairs\nternary call argument moves both global loads to a1/a0 (2 rows fixed) but changes branch to beqz and loses delay-slot a0=6; all if-statement forms keep beql but use v0",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795981283.242717,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
  },
  {
   "function": "updateRaceEndMenuFrame",
@@ -27618,6 +27730,15 @@
   "created_at": 1795990702.780193,
   "score_before": 200,
   "score_after": 200
+ },
+ {
+  "function": "pushMenuSelection",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 42; 5 differing rows (5 register; advisory).\nTarget: lui $a1, %hi(D_80096B14)\nCandidate: lui $v0, %hi(D_80096B14)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = bne $s1, $v0, 0xd4\n  = nop\nr T: lui $a1, %hi(D_80096B14) | C: lui $v0, %hi(D_80096B14)\nr T: lw $a1, %lo(D_80096B14)($a1) | C: lw $v0, %lo(D_80096B14)($v0)\nr T: beql $a1, $zero, 0xc4 | C: beql $v0, $zero, 0xc4\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nStill 25 (5 register-only diffs; target a1 for D_80096B14, a0 for D_80096A0C; ours v0/v0). New trials this session, all no improvement over baseline: swap extern declaration order; cast u32; local copies with/without `register`; `(void)(x,0)`; pointer-cast `*&x`; const volatile cast; `> 0U`; goto/empty-else/switch forms; `s32 a=6` early local; ternary-as-arg forms `func_800E6C9C(B14 != 0 ? (A0C,6) : 6, 3)` and comma-void ternary (all 25, GCC canonicalizes to identical code); `func_800E6C9C(6, B14 != 0 ? (A0C,3) : 3)` = 390 (8 mismatch rows, 4 rows changed); `func_800E6C9C(6, (B14 != 0 ? (void)A0C : (void)0, 3))` = 25. compiler_experiments: 0001/as0004 = 25, 0004/0006 = 585, KMC = 1393, gcc-2.8.1-pm-sn-as = 190, 0001 -O2 = 2155. try_local_repairs: entry_scheduling_scope 783, volatile_global_plain/flip 25. Existing notes already rule out hundreds of other shapes; this looks like an allocator preference unreachable by ordinary source edits.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1795990740.167062,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
  },
  {
   "function": "allocSlotAssetBuffer",
@@ -30361,6 +30482,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:f3c8a7c51abbe1afb6ea24f2488fb85433ed7f7a179bb15f7cc74a682165f695"
  },
  {
+  "function": "pushMenuSelection",
+  "text": "Score 25, 5 register-only rows: target uses $a1 for D_80096B14, $a0 for D_80096A0C; ours uses $v0 for both. Tried and judged 25 or worse: true callee prototypes, signedness/volatile swaps, if/else/comma/inline-helper dead-read shapes, pointer-cast read (270), all relevant local repairs (no untried proposals), all installed compilers/flags historically. Ternary call-arg moves loads to a1/a0 but breaks beql (310).",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796008101.2579489,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
+ },
+ {
   "function": "encodeSaveCode",
   "text": "Profile probe: this saved C scores 120 under sn-n64-272-0001-as0004 -G0 -mips3 -mgp32 -mfp32 -O1 -g (its target loads from a symbol plus a register through `$at` with the destination free, which only an SN assembler writes), 165 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -31892,6 +32022,15 @@
   "score_after": 13975
  },
  {
+  "function": "pushMenuSelection",
+  "text": "Score 25, 5 register-only rows (dead volatile reads allocated to $v0 instead of target $a1/$a0). Tested this session, all judged 25 or worse: comma-in-call-arg and ternary shapes (identical 25), by-value inline dead_read helper (215 with an extra jal; non-inlinable helper can't match), `(void)(D_80096A0C+0)` (25). GCC greg shows only arg0 as a pseudo; volatile loads get hard $v0 early. Saved best restored.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796015406.599093,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
+ },
+ {
   "function": "func_800FD000_code_800F784C",
   "text": "Very large function; 100 attempts/7 agents, best score 3885, far from match. Divergences: top short-circuit if at line 47 branch order (move $s7,$s2 / beqz $v0), line 57 branch target 0x118 vs 0x128, extra D_80108220 lui/lw at line 59 sprintf, $v0 vs $v1 for D_80096A0C base at line 63. Broad rewrites regressed to 9455. saved_best==current 8f438306fcce6ee65399.",
   "by": "opencode-hy4-flash-free-3",
@@ -31968,6 +32107,15 @@
   "score_before": 6953,
   "score_after": 6953,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:7e39902e4a2c453801f6af858c9409911e7308bd8f2f0ef33994b665504c0d6f"
+ },
+ {
+  "function": "pushMenuSelection",
+  "text": "59-insn function, 99.5% match (score 25), only 5 register rows: target has `lui/lw $a1,D_80096B14`, `beql $a1,$zero`, `lui/lw $a0,D_80096A0C`; ours uses $v0 for both. Both loads are dead (overwritten by `addiu $a0,$zero,6` delay slot and `addiu $a1,$zero,3` before the jal). Hypothesis: target's $v0 was still occupied by the earlier func_8005992C() result pseudo, so the volatile loads got argument registers. Any extra use of that result adds instructions; need a shape that keeps it live without emitting code.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796015867.388254,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
  },
  {
   "function": "func_800911E0",
@@ -32908,6 +33056,15 @@
   "score_before": 380,
   "score_after": 320,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
+ },
+ {
+  "function": "pushMenuSelection",
+  "text": "99.5% match (score 25), 59/59 exact instructions except 5 register-only rows: target loads D_80096B14 into $a1 and D_80096A0C into $a0; candidate uses $v0 for both. Target: [42] lui/lw $a1,D_80096B14; [44] beql $a1,$zero; [46-47] lui/lw $a0,D_80096A0C (dead volatile). Tried with no effect (all scored 25): correct callee prototypes (u8 func_8005992C(void), void func_800E6C9C(u32,s8), void func_80031B14(s32)), non-volatile externs, s32 extern, declaration order swap, local temp for func_8005992C result, ternary comma form `D_80096B14 != 0 ? (D_80096A0C,6) : 6`, split if/else with two calls, switch(arg0), -g and -fno-schedule-insns. All-correct prototypes for func_800572EC scored 225 (worse; keep `void *` s32 args). func_8005992C's result pseudo in $v0 dies before the loads; hypothesis is a value kept live in $v0/$v1 across them (e.g. a named local `three=3` used in both func_800E6C9C calls) to force loads into $a1/$a0. Exact source reached 102 times by 9 agents; 5600+ automated trials, 0 exact.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796020451.1972978,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
  },
  {
   "function": "func_8003F7CC",
@@ -34252,6 +34409,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:8090a2b52640706ccba758627707b5abf808fb6581ff6fc9626e48cd56b9cd09"
  },
  {
+  "function": "pushMenuSelection",
+  "text": "113 judgements by 9 agents sit at score 25. Only rows 42-47 differ (register allocation). Flags and compilers do not change it. Start from c1e32c3a7c261517cfb6.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796027940.135892,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
+ },
+ {
   "function": "func_8004DD60",
   "text": "[Released without compiling it once; notes not checked by a compile.] 844 insns, 76 prior attempts, best 40927. Target frame 0x70 with three `sdc1` spills of fs0/fs1/fs2 at 0x58/0x60/0x68; candidate frame 0x88 with six `swc1` at 0x70..0x84. Target holds `&D_800AD1E4` in $a0 (lui/addiu) across the seven initial Gfx writes and reloads `lw $v1,($a0)` each time; candidate reloads the global value into $v0 then moves to $a0. Machine draft's texture-load constants (0xF5000100, 0xF0000000/0x0703C000) differ from the saved best's gDPSetTile/gDPLoadTLUTCmd macros; check target assembly for that region. Saved best is an m2c-style draft with many redundant locals; a typed struct rewrite (Rec/Obj/Vec3i style, region by region) is the plausible route, well beyond a single lease. Machine draft itself does not compile (undeclared var_v0_9, temp_v1_33, D_80026C90).",
   "by": "opencode-hy4-flash-free-2",
@@ -34922,6 +35088,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:ee4fad36a591b1e9fc7030fea05556b845cece414a8d9e82a29dc317a3d995bc"
  },
  {
+  "function": "pushMenuSelection",
+  "text": "Saved best c1e32c3a7c261517cfb6 = 25, 5 register-only diffs (target a1/a0 dead volatile loads, ours v0/v0). 31+ h / 9 agents / 5600+ trials, 0 exact. Ternary moves loads to a1/a0 but breaks beql; correct prototypes break -0x15E; numeric macro breaks addressing. Likely unreachable by ordinary C edits.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796031255.684473,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
+ },
+ {
   "function": "updateRaceSequence",
   "text": "func_8005271C (260 insns) remains at best 9995 (61.5% match) after many sessions. Target has a single common epilogue at .L80052B0C: all early exits are `j .L80052B0C`, not `return` statements; candidate emits duplicated epilogues and `bnez`-based branches. Target prologue loads D_80093264 into $a0 (candidate $v1), branches with `beql $v0,$zero,.L80052770` and `beq $v1,$a0` (candidate uses bne/bnez), and has a different block layout (D_800B8560==1 loop at .L80052780, big else-branch loop at .L80052980). Tried this session: recompile of saved best = 9995 (no-op, exact source reached before); prior agents tried flat early-return rewrite and `!= D_80093264` polarity change, both 10305 and reverted.",
   "by": "opencode-hy4-flash-free-5",
@@ -35273,6 +35448,15 @@
   "score_before": 2845,
   "score_after": 1236,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:bb90f5fd22fcd9d24a234108351ebc03ec9310a36925c9d3183bf3d3325a9be3"
+ },
+ {
+  "function": "pushMenuSelection",
+  "text": "Best 25/99.5% (59 insns both). Only 5 register diffs, all in the arg0==3 block: target loads D_80096B14 into $a1 (lui/lw), beql $a1,$zero, and loads D_80096A0C into $a0; candidate uses $v0 for both loads and the beql. Everything else is byte-exact, including the beql delay slot `addiu $a0,$zero,6`. This appears to be a compiler register-allocation-order difference that source edits cannot influence. Tried this session, all judged 25 (no diff-row change) unless noted: swapped global declaration order; B14 as volatile s32; A0C as volatile u32; local `s32 c6 = 6` for the call; `if (D_80096B14)` instead of `!= 0`; duplicated func_800E6C9C(6,3) in both if arms; switch over D_80096B14; local copy of A0C. `(void)*(volatile s32*)0x80096A0C` scored 710. try_local_repairs families volatile_global_plain / _flip / parameter_test_scope: 25 / 25 / 525. compiler_experiments: -O2/-O3 = 2155, -fno-schedule-insns = 25, -fno-delayed-branch = 1710; -fno-regmove and -Os don't compile. Other compilers: sn-n64-272-0004 and -0006 = 585, -970404 = 1895, gcc-2.7.2-kmc = 1393, gcc-2.8.1-pm-sn-as = 190. greg/lreg passes show all these volatile-load pseudos are short-lived and allocated to v0; v0 is free after `bne $s1,$v0`, so the allocator picks it, whereas the target picked a1/a0.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796033229.950678,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
  },
  {
   "function": "func_800E7858",
@@ -35766,6 +35950,15 @@
   "created_at": 1796035947.313725,
   "score_before": 22658,
   "score_after": 22658
+ },
+ {
+  "function": "pushMenuSelection",
+  "text": "Score 25: 5 register-only diffs; target loads D_80096B14 into $a1 and D_80096A0C into $a0, candidate uses $v0 for both. All other 54 insns exact. Source shapes and compilers tried; volatile removal scores 410.\nternary/comma call shapes, local copy, compiler sweep, local repairs\nall stayed at score 25",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796036087.896132,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
  },
  {
   "function": "updateRaceObjectMarker",
@@ -36710,6 +36903,15 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "pushMenuSelection",
+  "text": "Re-verified inherited score 25 (99.5%, 59 insns both). Only 5 register diffs in arg0==3 block: target loads D_80096B14 into $a1 and does beql $a1,$zero, then loads D_80096A0C into $a0; ours uses $v0 for both. My tested edits, all judged: matched callee prototypes (s32->void/u32/s8, u8*/s16/u16/u8) no change; volatile s32/u32 spelling and declaration swap no change; dropping volatile on D_80096B14 no change; non-volatile or inverted if/else no change; explicit pointer-cast accesses scored 515. compiler_experiments: sn-n64-272-0004/0006/as0004 and gcc-2.7.2-kmc all 1940-2315, so sn-n64-272-0001 is correct. greg pass shows the two global-load pseudos land in hard reg 2 (v0). Looks like a genuine local-alloc floor, not a source error.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796043775.396208,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
  },
  {
   "function": "func_80050B80",
@@ -37795,6 +37997,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:890cb3ddb31c743efbcf7f0e381a2d21a1e91811579fbecd90a1e1721f78f0a1"
  },
  {
+  "function": "pushMenuSelection",
+  "text": "Best c1e32c3a7c261517cfb6 (25, five register rows). Target loads D_80096B14 into $a1 and D_80096A0C into $a0; ours uses $v0 for both. Early return, shorthand condition, local copies, void callee prototypes, flags, four compilers and local repairs all unchanged or worse. Next: make the discarded read feed a used value early enough that its pseudo is allocated before the call-argument pseudos.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796051761.956015,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
+ },
+ {
   "function": "updateRaceEndMenuFrame",
   "text": "Hard address-CSE case. Target has `sb $zero, -0x3a($s1)` after the func_80224D84 call and `addiu $a1,$s1,-0x59` before func_80057B60. Saved best (rev 040366969a4a7f968af9, score 60) writes the first store as `*(volatile s8 *)(D_800BBBA9 - 0x3A) = 0;` which keeps the store but makes GCC CSE the address into `addiu $s0,$s1,-0x3a` and then compute `addiu $a1,$s0,-0x1f`. Trial rev 1f354dbc6e40e1f03f07 (score 100) changes that store to plain `M2C_FIELD(D_800BBBA9, s8 *, -0x3A) = 0;`: the CSE disappears and `addiu $a1,$s1,-0x59` matches, BUT GCC dead-store-eliminates the first store entirely (target-only `sb $zero,-0x3a($s1)` at row 31). Other trials: `s8 *base` local rewrite = 1845; casting the -0x59 argument three ways = same 60 diff; volatile on the second store = 220; all 3 local-repair statement-boundary variants = 60 neutral. Compiler profiles KMC -O1 and sn-n64-272-0001 -O1 both give 60; sn-n64-272-0004=515, gcc-2.8.1=220.\nPlain (non-volatile) first store removes CSE but GCC deletes store; volatile first store keeps store but reintroduces CSE\nscore 100: only remaining diff is target-only `sb $zero,-0x3a($s1)`; score 60: two diffs (extra `addiu s0,s1,-0x3a` and `addiu a1,s0,-0x1f`)",
   "by": "opencode-hy4-flash-free-3",
@@ -38165,6 +38376,15 @@
   "score_before": 320,
   "score_after": 320,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
+ },
+ {
+  "function": "pushMenuSelection",
+  "text": "Recompiled baseline: score 25, exact except five register allocations. Globals D_80096B14 and D_80096A0C both allocated to $v0 instead of target $a1 and $a0, including branch operand. Historical attempts show direct volatile reads, local copies, control-flow variants, prototypes and flag/compiler trials did not help. Next possible approach: change a real value lifetime so a useful early read occupies $a1, then stage D_80096A0C through a value used as an argument; avoid repeating neutral source variants.",
+  "by": "api-route-llm-1",
+  "created_at": 1796055051.5234509,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
  },
  {
   "function": "pushMmRecState",
@@ -39384,6 +39604,15 @@
   "score_before": 10,
   "score_after": 2,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bb9ad0f8cd01dfbc6b9ce45983908988615bb356f74140973ec33c90f1186bf8"
+ },
+ {
+  "function": "pushMenuSelection",
+  "text": "Reverified score 25. Comma argument, duplicate call branches and short circuit reproduced all five $v0 rows unchanged. Reusing arg0 changes those register rows without reducing the mismatch count. Next step: inspect register-class/preference decisions for the two load pseudos in lreg/greg before more source trials.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796409825.204981,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:7bd0680302ecabc135b0e3e8940083ef8a937d7d985e4f1f773079720fb4e5ac"
  },
  {
   "function": "audioThreadLoop",
@@ -40778,6 +41007,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:59f4cafd787ee9912288828d3909321725697900d1aff225555a57f3b0064fba"
  },
  {
+  "function": "pushMenuSelection",
+  "text": "Rechecked score 25. lreg shows both loads are block-local, with no preferences over $v0 (2 uses and 1 use respectively). Moving the comma into the second argument worsens to 390, and first argument is identical. Scratch/parameter-carrier/dead-copy repair families had no variants.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796424300.957864,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:7bd0680302ecabc135b0e3e8940083ef8a937d7d985e4f1f773079720fb4e5ac"
+ },
+ {
   "function": "scanObjectGrids",
   "text": "Score 5 remains. Explicit `if (k < count)` plus do/while using limit yields identical assembly despite the independent C guard. Copy in for initializer without later limit use scores 235; copy under single-pass do fence scores 90. -g and the CSE/expensive optimization flag variants tied 5.",
   "by": "api-gpt-6.2-sol-2",
@@ -40910,6 +41148,15 @@
   "score_before": 65,
   "score_after": 60,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:302b39f4059ac9a903250b413b680952eea7dd8cae1ac65af4cddd9734388959"
+ },
+ {
+  "function": "pushMenuSelection",
+  "text": "Score 25: only volatile load/branch scratches differ ($v0/$v0 vs $a1/$a0). Inlined discarded arguments are identical; explicit check carry into second call argument gives $a1 for first load but creates extra zeroing/arithmetic (115). The other SN compiler revisions at equivalent flags scored 585 or worse. Next step: inspect other users of D_80096B14/D_80096A0C for a shared macro idiom that could explain the dead loads.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796425648.405525,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:7bd0680302ecabc135b0e3e8940083ef8a937d7d985e4f1f773079720fb4e5ac"
  },
  {
   "function": "findTrackCellById",
@@ -43100,6 +43347,14 @@
   "score_before": 125,
   "score_after": 125,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
+ },
+ {
+  "function": "pushMenuSelection",
+  "text": "Rechecked 25 on sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. Only the two volatile loads and first load\u2019s zero branch differ: both locals use v0, target a1 then a0. In baseline lreg, pseudo 84 dies at the branch and 85 is unused; neither has an argument-register preference. A faithful conditional argument carrier can produce both preferences (zero-check arm gives the second call argument check+3; pointer-equals-6 arm gives the first argument the pointer), but -O1 jump2 retains the extra comparison and arithmetic (765). -fcse-follow-jumps deletes the carried block too early (700). Default and fp-flip repair paths, repeated guards, duplicate call tails, inlined returns, input-register reuse, word aggregates, scheduler flags and scope variants all stayed at 25 or worse. No profile or source change was submitted. Seek distinct compiler or original debug-helper evidence before repeating source variants.",
+  "by": "manual-d5cbfc75dfdc4674",
+  "created_at": 1796476353.269712,
+  "score_before": 25,
+  "score_after": 25
  },
  {
   "function": "func_80064668",
@@ -55573,260 +55828,5 @@
   "created_at": 1796539928.453537,
   "score_before": 295,
   "score_after": 295
- },
- {
-  "function": "pushMenuSelection",
-  "text": "Best 410. Only final arg0==3 block differs: target conditionally loads D_80096A0C, then calls func_800E6C9C(6,3) and func_80031B14(10). Tried declaration-only (410), duplicated-call if/else (700), empty-if/common-call (410), ternary comma argument (410). `volatile void *` qualifies the pointee, not the pointer.\nCommon-call if and ternary forms\nStill 410; beql and pointer load omitted",
-  "by": "opencode-hungerg-free-2",
-  "created_at": 1795903439.831807,
-  "score_before": 410,
-  "score_after": 410,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
- },
- {
-  "function": "pushMenuSelection",
-  "text": "Best 25 (99.5%), saved. Fixed the arg0==3 block: `if (D_80096B14 != 0) { (void) D_80096A0C; }` with D_80096A0C as `extern volatile s32` gives the dead lw into $a0 and the beql. Remaining 5 diffs are register allocation: target loads D_80096B14 into $a1 and D_80096A0C into $a0; ours uses $v0 for both. Tried: local `s32 t = D_80096B14` (25, no change), volatile s32 global type (25, no change). Next step: try ordering the arg0==3 block before the two func_800572EC calls is NOT allowed (order is fixed), so try making the D_80096B14 test read via a `u32` local declared in a scope with no other live temps, or a `volatile s32 *p = &D_80096B14` pointer read.",
-  "by": "claude-haiku-8",
-  "created_at": 1795918102.175158,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
- },
- {
-  "function": "pushMenuSelection",
-  "text": "Best stays at 25 (revision c62846610109ab7298f8). Five remaining diffs are all register allocation in the arg0==3 block: target loads D_80096B14 into $a1 and D_80096A0C into $a0; ours uses $v0 for both. Tried this session: the candidate as-is (25), and the same source again (25, no change). Earlier attempts already covered a local s32 copy, a volatile s32 global type, and a bare-expression dead load.\nChanging only the dead-load expression form and re-running the candidate; both gave identical instructions.\nNo change: score 25 and the same five register diffs.",
-  "by": "claude-haiku-3",
-  "created_at": 1795919159.253566,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
- },
- {
-  "function": "pushMenuSelection",
-  "text": "Best stays at 25 (99.5%), revision aab9fb7234220bbeb62b. Five register-only diffs in the arg0==3 block: the target loads D_80096B14 into $a1 and D_80096A0C into $a0, ours uses $v0 for both. Tried: the same source again (25), a local s32 copy of D_80096B14 (25), a volatile s32 global type (25), and `t = D_80096A0C; (void) t;` (25, no effect). The same source has already been judged 8 times.\nidentical source reproduced; local s32 copy; volatile s32 type; dead temp load of D_80096A0C\nall unchanged at 25, five register rows still differ",
-  "by": "claude-haiku-1",
-  "created_at": 1795920154.2642071,
-  "score_before": 25,
-  "score_after": 25
- },
- {
-  "function": "pushMenuSelection",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 42; 5 differing rows (5 register; advisory).\nTarget: lui $a1, %hi(D_80096B14)\nCandidate: lui $v0, %hi(D_80096B14)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = bne $s1, $v0, 0xd4\n  = nop\nr T: lui $a1, %hi(D_80096B14) | C: lui $v0, %hi(D_80096B14)\nr T: lw $a1, %lo(D_80096B14)($a1) | C: lw $v0, %lo(D_80096B14)($v0)\nr T: beql $a1, $zero, 0xc4 | C: beql $v0, $zero, 0xc4\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 25: only 5 register rows differ (target a1/a0 loads of D_80096B14/D_80096A0C, ours v0/v0; beql follows). Other 54 insns exact. Ruled out at same score: both globals non-volatile or s32/u32, local copies, dead temp, ternary/comma forms, goto/switch forms, 12 flag variants, 5 other compilers. Shared constant-3 local -> 680 (bne to a1, beql->beqz, duplicate load); static helper -> 1250; non-volatile D_80096A0C -> 410. Local repair pool exhausted.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795925623.160705,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
- },
- {
-  "function": "pushMenuSelection",
-  "text": "Best 25/59 insns (54 rows match), revision c1e32c3a7c261517cfb6. Only 5 register-only diffs, all in the `arg0==3` block: target `lui/lw $a1,D_80096B14`, `beql $a1,$zero`, `lui/lw $a0,D_80096A0C`; candidate uses $v0 for both loads/branch. Functionally identical; GCC 2.7.2 (sn-n64-272-0001 -O1) allocates the two dead volatile global loads to $v0, target allocated them to the arg registers a1/a0 used by the following func_800E6C9C(6,3) call. Tried and all judged 25 or worse: duplicate-call if/else, early-return form, switch form, local a/b call args, volatile local temp, signed/unsigned/declaration-order changes, cast `(u32)`, non-volatile (removes loads, 700), static inline helper with (A0C,B14) args (240: loads both globals but no branch, wrong order), all 6 other compilers (1565-2100) and all flag variants. search_brief says thousands of local trials (local_weight_ladder 4814, run_weight_scope 2147, temporary_hoist 573) found no improvement; this exact diff has been judged 45 times by 5 agents. Likely needs a source construct that gives the dead loads argument-register preferences rather than a local pseudo.\ncontrol-flow shapes, call-arg locals, volatile/non-volatile and signedness variants, inline argument-forcing helper, other compilers/flags, thousands of local repairs\nbest stays 25; both dead global loads land in $v0, target wants $a1 (D_80096B14) and $a0 (D_80096A0C)\n\nSaved best score 25 at revision c1e32c3a7c261517cfb6 (plain `if (D_80096B14 != 0) { (void) D_80096A0C; }`). Residual: both dead volatile global loads land in $v0; target uses $a1 for D_80096B14 and $a0 for D_80096A0C. Needs a construct giving the dead loads argument-register preference. All common shapes/compilers/flags and thousands of local repairs failed.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795974518.3644931,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
- },
- {
-  "function": "pushMenuSelection",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Stuck at score 25 (5 register-only diffs of 59 insns). Target: `lui/lw $a1,D_80096B14`, `beql $a1,$zero`, `lui/lw $a0,D_80096A0C`; candidate loads both dead volatile globals into $v0. All other 54 insns exact. Tried this session (all judged 25 or worse): branch inversion with empty arm; local copy of D_80096B14; two-call comma form; sn-n64-272-0001 with -O0/-O2/-g/-fno-schedule-insns; as0004, KMC -O1/-O2, 0004/0006, gcc-2.8.1-pm-sn-as, 970404, IDO-7.1; try_local_repairs(later_local_reuse/branch_orientation/split_integer_phase) had no untried proposals. Prior agents also tried thousands of local repairs and all common source shapes. Need a construct that gives the dead loads argument-register hard preferences.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795977089.349694,
-  "score_before": 25,
-  "score_after": 25
- },
- {
-  "function": "pushMenuSelection",
-  "text": "Score 25, 54/59 insns exact; only 5 register rows differ: target uses $a1 for D_80096B14 lui/lw/beql and $a0 for D_80096A0C lui/lw, ours uses $v0 for both. The two volatile loads are dead; GCC allocates them to $v0. Tried and judged at 25 or worse: all type combinations of the two globals (volatile/non-volatile, s32/u32/u16), branch inversion with empty arm, local copies of D_80096B14, two-call if/else (GCC merges calls but keeps $v0), comma expressions, volatile pointer reads, result local for func_8005992C, inline deadread(s32) helper, try_local_repairs families (volatile_global_plain/flip, entry_scheduling_scope), and compiler_experiments across all installed compilers (0001/as0004/kmc give 25, others worse). KEY CLUE: writing `func_800E6C9C(D_80096B14 != 0 ? D_80096A0C : 6, 3)` DOES put both loads in $a1/$a0 (2 rows matched, 4 mismatches total) but changes the branch to `beqz $v0` and drops the `addiu $a0,$zero,6` delay slot (score 310). Need a source form that keeps the beql branch shape while making the dead loads part of a call-argument expression.\nif-statement dead reads, two-call merge, plain ternary call argument, comma expressions, type/volatile variants, all compilers, local repairs\nternary call argument moves both global loads to a1/a0 (2 rows fixed) but changes branch to beqz and loses delay-slot a0=6; all if-statement forms keep beql but use v0",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795981283.242717,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
- },
- {
-  "function": "pushMenuSelection",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 42; 5 differing rows (5 register; advisory).\nTarget: lui $a1, %hi(D_80096B14)\nCandidate: lui $v0, %hi(D_80096B14)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = bne $s1, $v0, 0xd4\n  = nop\nr T: lui $a1, %hi(D_80096B14) | C: lui $v0, %hi(D_80096B14)\nr T: lw $a1, %lo(D_80096B14)($a1) | C: lw $v0, %lo(D_80096B14)($v0)\nr T: beql $a1, $zero, 0xc4 | C: beql $v0, $zero, 0xc4\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nStill 25 (5 register-only diffs; target a1 for D_80096B14, a0 for D_80096A0C; ours v0/v0). New trials this session, all no improvement over baseline: swap extern declaration order; cast u32; local copies with/without `register`; `(void)(x,0)`; pointer-cast `*&x`; const volatile cast; `> 0U`; goto/empty-else/switch forms; `s32 a=6` early local; ternary-as-arg forms `func_800E6C9C(B14 != 0 ? (A0C,6) : 6, 3)` and comma-void ternary (all 25, GCC canonicalizes to identical code); `func_800E6C9C(6, B14 != 0 ? (A0C,3) : 3)` = 390 (8 mismatch rows, 4 rows changed); `func_800E6C9C(6, (B14 != 0 ? (void)A0C : (void)0, 3))` = 25. compiler_experiments: 0001/as0004 = 25, 0004/0006 = 585, KMC = 1393, gcc-2.8.1-pm-sn-as = 190, 0001 -O2 = 2155. try_local_repairs: entry_scheduling_scope 783, volatile_global_plain/flip 25. Existing notes already rule out hundreds of other shapes; this looks like an allocator preference unreachable by ordinary source edits.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1795990740.167062,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
- },
- {
-  "function": "pushMenuSelection",
-  "text": "Score 25, 5 register-only rows: target uses $a1 for D_80096B14, $a0 for D_80096A0C; ours uses $v0 for both. Tried and judged 25 or worse: true callee prototypes, signedness/volatile swaps, if/else/comma/inline-helper dead-read shapes, pointer-cast read (270), all relevant local repairs (no untried proposals), all installed compilers/flags historically. Ternary call-arg moves loads to a1/a0 but breaks beql (310).",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796008101.2579489,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
- },
- {
-  "function": "pushMenuSelection",
-  "text": "Score 25, 5 register-only rows (dead volatile reads allocated to $v0 instead of target $a1/$a0). Tested this session, all judged 25 or worse: comma-in-call-arg and ternary shapes (identical 25), by-value inline dead_read helper (215 with an extra jal; non-inlinable helper can't match), `(void)(D_80096A0C+0)` (25). GCC greg shows only arg0 as a pseudo; volatile loads get hard $v0 early. Saved best restored.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796015406.599093,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
- },
- {
-  "function": "pushMenuSelection",
-  "text": "59-insn function, 99.5% match (score 25), only 5 register rows: target has `lui/lw $a1,D_80096B14`, `beql $a1,$zero`, `lui/lw $a0,D_80096A0C`; ours uses $v0 for both. Both loads are dead (overwritten by `addiu $a0,$zero,6` delay slot and `addiu $a1,$zero,3` before the jal). Hypothesis: target's $v0 was still occupied by the earlier func_8005992C() result pseudo, so the volatile loads got argument registers. Any extra use of that result adds instructions; need a shape that keeps it live without emitting code.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796015867.388254,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
- },
- {
-  "function": "pushMenuSelection",
-  "text": "99.5% match (score 25), 59/59 exact instructions except 5 register-only rows: target loads D_80096B14 into $a1 and D_80096A0C into $a0; candidate uses $v0 for both. Target: [42] lui/lw $a1,D_80096B14; [44] beql $a1,$zero; [46-47] lui/lw $a0,D_80096A0C (dead volatile). Tried with no effect (all scored 25): correct callee prototypes (u8 func_8005992C(void), void func_800E6C9C(u32,s8), void func_80031B14(s32)), non-volatile externs, s32 extern, declaration order swap, local temp for func_8005992C result, ternary comma form `D_80096B14 != 0 ? (D_80096A0C,6) : 6`, split if/else with two calls, switch(arg0), -g and -fno-schedule-insns. All-correct prototypes for func_800572EC scored 225 (worse; keep `void *` s32 args). func_8005992C's result pseudo in $v0 dies before the loads; hypothesis is a value kept live in $v0/$v1 across them (e.g. a named local `three=3` used in both func_800E6C9C calls) to force loads into $a1/$a0. Exact source reached 102 times by 9 agents; 5600+ automated trials, 0 exact.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796020451.1972978,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
- },
- {
-  "function": "pushMenuSelection",
-  "text": "113 judgements by 9 agents sit at score 25. Only rows 42-47 differ (register allocation). Flags and compilers do not change it. Start from c1e32c3a7c261517cfb6.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796027940.135892,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
- },
- {
-  "function": "pushMenuSelection",
-  "text": "Saved best c1e32c3a7c261517cfb6 = 25, 5 register-only diffs (target a1/a0 dead volatile loads, ours v0/v0). 31+ h / 9 agents / 5600+ trials, 0 exact. Ternary moves loads to a1/a0 but breaks beql; correct prototypes break -0x15E; numeric macro breaks addressing. Likely unreachable by ordinary C edits.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796031255.684473,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
- },
- {
-  "function": "pushMenuSelection",
-  "text": "Best 25/99.5% (59 insns both). Only 5 register diffs, all in the arg0==3 block: target loads D_80096B14 into $a1 (lui/lw), beql $a1,$zero, and loads D_80096A0C into $a0; candidate uses $v0 for both loads and the beql. Everything else is byte-exact, including the beql delay slot `addiu $a0,$zero,6`. This appears to be a compiler register-allocation-order difference that source edits cannot influence. Tried this session, all judged 25 (no diff-row change) unless noted: swapped global declaration order; B14 as volatile s32; A0C as volatile u32; local `s32 c6 = 6` for the call; `if (D_80096B14)` instead of `!= 0`; duplicated func_800E6C9C(6,3) in both if arms; switch over D_80096B14; local copy of A0C. `(void)*(volatile s32*)0x80096A0C` scored 710. try_local_repairs families volatile_global_plain / _flip / parameter_test_scope: 25 / 25 / 525. compiler_experiments: -O2/-O3 = 2155, -fno-schedule-insns = 25, -fno-delayed-branch = 1710; -fno-regmove and -Os don't compile. Other compilers: sn-n64-272-0004 and -0006 = 585, -970404 = 1895, gcc-2.7.2-kmc = 1393, gcc-2.8.1-pm-sn-as = 190. greg/lreg passes show all these volatile-load pseudos are short-lived and allocated to v0; v0 is free after `bne $s1,$v0`, so the allocator picks it, whereas the target picked a1/a0.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796033229.950678,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
- },
- {
-  "function": "pushMenuSelection",
-  "text": "Score 25: 5 register-only diffs; target loads D_80096B14 into $a1 and D_80096A0C into $a0, candidate uses $v0 for both. All other 54 insns exact. Source shapes and compilers tried; volatile removal scores 410.\nternary/comma call shapes, local copy, compiler sweep, local repairs\nall stayed at score 25",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796036087.896132,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
- },
- {
-  "function": "pushMenuSelection",
-  "text": "Re-verified inherited score 25 (99.5%, 59 insns both). Only 5 register diffs in arg0==3 block: target loads D_80096B14 into $a1 and does beql $a1,$zero, then loads D_80096A0C into $a0; ours uses $v0 for both. My tested edits, all judged: matched callee prototypes (s32->void/u32/s8, u8*/s16/u16/u8) no change; volatile s32/u32 spelling and declaration swap no change; dropping volatile on D_80096B14 no change; non-volatile or inverted if/else no change; explicit pointer-cast accesses scored 515. compiler_experiments: sn-n64-272-0004/0006/as0004 and gcc-2.7.2-kmc all 1940-2315, so sn-n64-272-0001 is correct. greg pass shows the two global-load pseudos land in hard reg 2 (v0). Looks like a genuine local-alloc floor, not a source error.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796043775.396208,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
- },
- {
-  "function": "pushMenuSelection",
-  "text": "Best c1e32c3a7c261517cfb6 (25, five register rows). Target loads D_80096B14 into $a1 and D_80096A0C into $a0; ours uses $v0 for both. Early return, shorthand condition, local copies, void callee prototypes, flags, four compilers and local repairs all unchanged or worse. Next: make the discarded read feed a used value early enough that its pseudo is allocated before the call-argument pseudos.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796051761.956015,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
- },
- {
-  "function": "pushMenuSelection",
-  "text": "Recompiled baseline: score 25, exact except five register allocations. Globals D_80096B14 and D_80096A0C both allocated to $v0 instead of target $a1 and $a0, including branch operand. Historical attempts show direct volatile reads, local copies, control-flow variants, prototypes and flag/compiler trials did not help. Next possible approach: change a real value lifetime so a useful early read occupies $a1, then stage D_80096A0C through a value used as an argument; avoid repeating neutral source variants.",
-  "by": "api-route-llm-1",
-  "created_at": 1796055051.5234509,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
- },
- {
-  "function": "pushMenuSelection",
-  "text": "Reverified score 25. Comma argument, duplicate call branches and short circuit reproduced all five $v0 rows unchanged. Reusing arg0 changes those register rows without reducing the mismatch count. Next step: inspect register-class/preference decisions for the two load pseudos in lreg/greg before more source trials.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796409825.204981,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:7bd0680302ecabc135b0e3e8940083ef8a937d7d985e4f1f773079720fb4e5ac"
- },
- {
-  "function": "pushMenuSelection",
-  "text": "Rechecked score 25. lreg shows both loads are block-local, with no preferences over $v0 (2 uses and 1 use respectively). Moving the comma into the second argument worsens to 390, and first argument is identical. Scratch/parameter-carrier/dead-copy repair families had no variants.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796424300.957864,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:7bd0680302ecabc135b0e3e8940083ef8a937d7d985e4f1f773079720fb4e5ac"
- },
- {
-  "function": "pushMenuSelection",
-  "text": "Score 25: only volatile load/branch scratches differ ($v0/$v0 vs $a1/$a0). Inlined discarded arguments are identical; explicit check carry into second call argument gives $a1 for first load but creates extra zeroing/arithmetic (115). The other SN compiler revisions at equivalent flags scored 585 or worse. Next step: inspect other users of D_80096B14/D_80096A0C for a shared macro idiom that could explain the dead loads.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796425648.405525,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:7bd0680302ecabc135b0e3e8940083ef8a937d7d985e4f1f773079720fb4e5ac"
- },
- {
-  "function": "pushMenuSelection",
-  "text": "Rechecked 25 on sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. Only the two volatile loads and first load\u2019s zero branch differ: both locals use v0, target a1 then a0. In baseline lreg, pseudo 84 dies at the branch and 85 is unused; neither has an argument-register preference. A faithful conditional argument carrier can produce both preferences (zero-check arm gives the second call argument check+3; pointer-equals-6 arm gives the first argument the pointer), but -O1 jump2 retains the extra comparison and arithmetic (765). -fcse-follow-jumps deletes the carried block too early (700). Default and fp-flip repair paths, repeated guards, duplicate call tails, inlined returns, input-register reuse, word aggregates, scheduler flags and scope variants all stayed at 25 or worse. No profile or source change was submitted. Seek distinct compiler or original debug-helper evidence before repeating source variants.",
-  "by": "manual-d5cbfc75dfdc4674",
-  "created_at": 1796476353.269712,
-  "score_before": 25,
-  "score_after": 25
- },
- {
-  "function": "findPakEntry",
-  "text": "Hand-off of func_802304B0_code_8022EED0: best 845 (32 differing rows) in /tmp/dd-mm-h16/v/R2.c.\n\nRemaining rows (marker | target | candidate):\n  r | move $s2, $a0 | move $s1, $a0\n  r | move $s5, $a1 | move $s4, $a1\n  r | move $s3, $a2 | move $s2, $a2\n  r | lw $s0, 0x48($sp) | lw $s5, 0x48($sp)\n  < | lw $s1, 0x4c($sp) | \n  r | beqz $s2, 0xc0 | beqz $s1, 0xc8\n  r | move $s4, $a3 | move $s3, $a3\n  > |  | lw $s0, 0x4c($sp)\n  r | bnez $s1, 0x4c | bnez $s0, 0x4c\n  o | addiu $v0, $zero, 0x200 | sw $zero, 0x10($sp)\n  r | lui $s1, %hi(D_80247F10) | lui $s0, %hi(D_80247F10)\n  r | addiu $s1, $s1, %lo(D_80247F10) | addiu $s0, $s0, %lo(D_80247F10)\n  o | sw $zero, 0x10($sp) | addiu $v0, $zero, 0x200\n  r | move $a0, $s3 | move $a0, $s2\n  r | move $a1, $s2 | move $a1, $s1\n  r | move $a2, $s5 | move $a2, $s4\n  r | move $a3, $s1 | move $a3, $s0\n  r | beql $s4, $zero, 0xc4 | beql $s3, $zero, 0xcc\n  r | bnel $s0, $zero, 0x90 | bnel $s5, $zero, 0x90\n  r | addiu $s0, $s0, 0x7f | addiu $a3, $s5, 0x7f\n  r | lbu $s0, 3($s1) | lbu $a3, 3($s0)\n  r | sll $v0, $s0, 8 | sll $a3, $a3, 8\n  r | addiu $s0, $v0, -0x200 | addiu $a3, $a3, -0x200\n  r | and $s0, $s0, $v0 | and $a3, $a3, $v0\n  r | sw $s0, 0x14($sp) | sw $a3, 0x14($sp)\n  r | move $a0, $s3 | move $a0, $s2\n  r | move $a1, $s2 | move $a1, $s1\n  r | move $a2, $s5 | move $a2, $s4\n  r | move $a3, $s4 | move $a3, $s3\n  | | beqz $v0, 0xc4 | bnez $v0, 0xcc\n  > |  | move $v0, $zero\n  > |  | j func_802304B0_code_8022EED0+0xcc\n\nRegister pairs (explain_regs.py):\n  $a3 where the target has $s0 (6 rows):\n  why not $s0: its own copy preference for $a3 won (a move to or from it): remove the copy, or give it the target's register through a copy instead.\n  $s0 where the target has $s1 (5 rows):\n  why not $s1: $s1 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s1 where the target has $s2 (4 rows):\n  why not $s2: $s2 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s4 where the target has $s5 (3 rows):\n  why not $s5: $s5 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s2 where the target has $s3 (3 rows):\n  why not $s3: $s3 was free in its conflicts; global.c picks the first free register of the class in allocation order: an earlier allocation (or a register nothing had used yet) decided it.\n  $s5 where the target has $s0 (3 rows):\n  why not $s0: pseudo 78 conflicts with it and was allocated first (priority 0.62 > 0.08) into $s0: raise this one's priority (more refs, shorter life) or lower that one's, or end the overlap.\n\nTried (approach: score):\n  - saved best (goto and do/while ladder, 260): kept, not beaten\n  - clean rewrite as a plain early-return function (arg0 == 0 first): 1445\n  - clean rewrite, nested if with the inline == 0 tests, no fences (R2): 845, control flow matches except the constant 0x200 hoisted before the D address\n\nFindings:\nControl flow of the clean rewrite matches the target; the remaining 25 rows are register allocation: arg4 and arg5 are loaded up front into s0/s1 and s0 is reused as var_s0, and the 0x200 constant is built before the D_80247F10 address. Needs a form that keeps the constant live across the two calls.",
-  "by": "manual-ea6e083508cd422e",
-  "created_at": 1795723431.222925,
-  "score_before": 260,
-  "score_after": 260
- },
- {
-  "function": "findPakEntry",
-  "text": "Stalled: clean control flow (845) but the register rows and constant placement decide the rest; saved best at 260 kept.",
-  "by": "manual-ea6e083508cd422e",
-  "created_at": 1795723828.331906,
-  "score_before": 260,
-  "score_after": 260,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:b8f4d92371d4b0aa8a8197f34b65971ea46f5faf8b43efd25f71402362a78ef7"
- },
- {
-  "function": "findPakEntry",
-  "text": "Small-model attempt at func_802304B0_code_8022EED0: 1 tries.\n  best 1445 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1465 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 4000 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nfunc_802304B0_code_8022EED0: clean rewrite from the target (arg0 test first, the call with 0/0x200 for the first check, arg3 NULL, arg4 select, second call) scores 1445: register order of the parameter copies (target s2=arg0, s5=arg1, s3=arg2, s0=arg4, s1=arg5, s4=arg3 in the beqz delay slot). Saved C with inline_fn unwrapped: 380. Saved best (inline_fn, do/while fences) stays 260.",
-  "by": "manual-f55a8835501d4d52",
-  "created_at": 1795810303.4187598,
-  "score_before": 260,
-  "score_after": 260
- },
- {
-  "function": "findPakEntry",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_802304B0_code_8022EED0: 1 tries.\n  best 1445 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1465 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 4000 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nfunc_802304B0_code_8022EED0: clean rewrite from the target (arg0 test first, the call with 0/0x200 for the first check, arg3 NULL, arg4 select, second call) scores 1445: register order of the parameter copies (target s2=arg0, s5=arg1, s3=arg2, s0=arg4, s1=arg5, s4=arg3 in the beqz delay slot). Saved C with inline_fn unwrapped: 380. Saved best (inline_fn, do/while fences) stays 260.",
-  "by": "manual-f55a8835501d4d52",
-  "created_at": 1795810303.646185,
-  "score_before": 260,
-  "score_after": 260
- },
- {
-  "function": "findPakEntry",
-  "text": "Matched revision 21ef5b3a12716d145622. Key source shaping: mutate arg4 rather than computing a separate result; write alignment as `arg4 += 0x7F; arg4 &= -0x80;`; for the byte path use `arg4 = byte; temp = arg4 << 8; arg4 = temp - 0x200;`. This produced the target branch-likely delay slot and lbu $s0 / sll $v0,$s0 / addiu $s0,$v0 register sequence. Reversing the if or combining the alignment expression was substantially worse.",
-  "by": "opencode-hungerg-free-2",
-  "created_at": 1795918250.314473,
-  "score_before": 130,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b8f4d92371d4b0aa8a8197f34b65971ea46f5faf8b43efd25f71402362a78ef7"
  }
 ]

@@ -1,5 +1,5 @@
 extern u8 racePhysicsActive;
-s32 func_8003F6D0();
+s32 approachHeadingSpeed();
 s32 buildRotationMatrix();
 s32 func_8004B210();
 int abs(int);
@@ -31,7 +31,7 @@ int abs(int);
         motionMode = *(s16 *)((s8 *)object + 0x11C);
         if (motionMode == 0x11) {
             if (*(s32 *)((s8 *)object + 0x1CC) == 6 && *(u8 *)((s8 *)object + 0x99) != 0) {
-                func_8003F6D0(object, (s8 *)object + 0x3C, *(s32 *)((s8 *)object + 0x1DC) / 2, 0x3E8);
+                approachHeadingSpeed(object, (s8 *)object + 0x3C, *(s32 *)((s8 *)object + 0x1DC) / 2, 0x3E8);
                 steeringDelta = *(s32 *)((s8 *)object + 0x88);
                 if (steeringDelta >= 0xDAD) {
                     targetSpeedOffset = ((steeringDelta - 0xDAC) / 20) + 0x64;

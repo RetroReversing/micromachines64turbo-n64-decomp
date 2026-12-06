@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 loadRacerPhysicsParams();
-s32 func_8003F6D0();
+s32 approachHeadingSpeed();
 extern char slotAssetIds[];
 
 void func_800719CC(void *arg0) {
@@ -21,5 +21,5 @@ void func_800719CC(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x84) = (s32) M2C_FIELD(arg0, s32 *, 0x1DC);
     M2C_FIELD(arg0, u16 *, 0x11C) = (u16) *(u16 *)(slotAssetIds + (M2C_FIELD(arg0, s16 *, 0x11E) * 2));
     loadRacerPhysicsParams();
-    func_8003F6D0(arg0, arg0 + 0x3C, M2C_FIELD(arg0, s32 *, 0x1DC), 0x3A98);
+    approachHeadingSpeed(arg0, arg0 + 0x3C, M2C_FIELD(arg0, s32 *, 0x1DC), 0x3A98);
 }

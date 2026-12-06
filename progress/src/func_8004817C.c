@@ -16,7 +16,7 @@ s32 playSfxAtPosition(s32, s32, s32, void *); /* extern */
 s16 func_800302A4(s16, s32, s32, s32, void *); /* extern */
 s32 updateSoundChannelVolume(s16, void *, s32);            /* extern */
 s32 func_8003D780(void *, s32);                 /* extern */
-s32 func_8003F6D0(void *, void *, s32, s32); /* extern */
+s32 approachHeadingSpeed(void *, void *, s32, s32); /* extern */
 s32 func_8003F7B8();                                /* extern */
 s32 func_80040FD8(void *);                      /* extern */
 s32 func_800480EC(void *, s32);             /* extern */
@@ -90,7 +90,7 @@ void func_8004817C(void *arg0) {
                 playSfxAtPosition(5, 0, 0x80, arg0 + 0xD4);
             }
             (*(s32 *)((s8 *)arg0 + 0x1CC)) = 2;
-            func_8003F6D0(arg0, arg0 + 0x3C, 0x258, 0x3E8);
+            approachHeadingSpeed(arg0, arg0 + 0x3C, 0x258, 0x3E8);
             if ((*(s32 *)((s8 *)arg0 + 0x84)) >= 0x259) {
                 (*(s32 *)((s8 *)arg0 + 0x84)) = 0x258;
             }
@@ -101,12 +101,12 @@ void func_8004817C(void *arg0) {
             (*(s32 *)((s8 *)arg0 + 0x1CC)) = 3;
             var_a2 = 0xBB8;
 block_95:
-            func_8003F6D0(arg0, arg0 + 0x3C, var_a2, 0x3E8);
+            approachHeadingSpeed(arg0, arg0 + 0x3C, var_a2, 0x3E8);
         }
         break;
     case 6:
         if ((*(u8 *)((s8 *)arg0 + 0x99)) != 0) {
-            func_8003F6D0(arg0, arg0 + 0x3C, 0x7D0, 0x5A);
+            approachHeadingSpeed(arg0, arg0 + 0x3C, 0x7D0, 0x5A);
             (*(s32 *)((s8 *)arg0 + 0x1CC)) = 8;
         }
         break;
@@ -125,7 +125,7 @@ block_95:
         if ((*(u8 *)((s8 *)arg0 + 0x99)) != 0) {
             (*(s32 *)((s8 *)arg0 + 0x1CC)) = 6;
         }
-        func_8003F6D0(arg0, arg0 + 0x3C, 0x3E8, 0x190);
+        approachHeadingSpeed(arg0, arg0 + 0x3C, 0x3E8, 0x190);
         var_a2_2 = (*(s32 *)((s8 *)arg0 + 0x88));
         if (var_a2_2 < 0) {
             var_a2_2 += 0xF;
@@ -273,7 +273,7 @@ block_95:
 block_94:
         var_a2 = 0x7D0;
         {
-        func_8003F6D0(arg0, arg0 + 0x3C, var_a2, 0x3E8);break;}
+        approachHeadingSpeed(arg0, arg0 + 0x3C, var_a2, 0x3E8);break;}
         break;
     case 30:
         if (((*(u8 *)((s8 *)arg0 + 0x99)) != 0) && ((*(u8 *)((s8 *)arg0 + 0x12F)) == 0) && (racePhysicsActive != 0)) {
