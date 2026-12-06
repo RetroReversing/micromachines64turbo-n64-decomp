@@ -21,7 +21,7 @@ s32 appendRdpInitCommands();
 s32 setSoundCue();
 s32 gfxEmitClearFrame();
 s32 updateTimedFadeLevel();
-s32 func_8002B698();
+s32 drawScreenFadeOverlay();
 s32 func_8002CF68();
 s32 resetGameSession();
 s32 updateRaceFrame();
@@ -468,7 +468,7 @@ else
             break;
         }
     }
-    func_8002B698(var_s1);
+    drawScreenFadeOverlay(var_s1);
     temp_v1_3 = *d1e4;
     cursor_next = temp_v1_3 + 8;
     *d1e4 = cursor_next;
