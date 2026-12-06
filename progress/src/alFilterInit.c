@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void alFilterInit(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
-    M2C_FIELD(arg0, s16 *, 0xC) = 0;
-    M2C_FIELD(arg0, s16 *, 0xE) = 0;
-    M2C_FIELD(arg0, s32 *, 0x10) = arg3;
+/* Initialises a sound filter struct: clears its state and stores the three setup values. */ void alFilterInit(void *filter, s32 param1, s32 param2, s32 param3) {
+    M2C_FIELD(filter, s32 *, 0) = 0;
+    M2C_FIELD(filter, s32 *, 4) = param1;
+    M2C_FIELD(filter, s32 *, 8) = param2;
+    M2C_FIELD(filter, s16 *, 0xC) = 0;
+    M2C_FIELD(filter, s16 *, 0xE) = 0;
+    M2C_FIELD(filter, s32 *, 0x10) = param3;
 }
