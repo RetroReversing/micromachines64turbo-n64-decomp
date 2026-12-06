@@ -5144,15 +5144,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:6512052a38b3979730d736dc43f1042b9d46c6877466f7edc23cea20d3a5ba23:fdc77c521d7a69175850a7734bdbc622b483cefa4dfe8c5c1afa5b2f40388a0c"
  },
  {
-  "function": "setRacerRecoveryTarget",
-  "text": "Score 400 (from 740): three volatile stack constants reproduce all target instructions except signed slot-4 reload. Target `lh`; candidate `lhu/sll/sra`. Unsigned pointer cast and union-member rewrites were unchanged.\nVolatile u16/u16/s16 locals; sp4 in s32 store; unsigned pointer read; signed/unsigned union.\n740 -> 400; last two edits unchanged.\n\nHandoff clarification: saved baseline may be a5d319237e5011bb6bc9 (plain `volatile s16 sp4`), while union variant a6f50f62bfd1384e05c1 has the same score/diff. In the saved baseline use `sp4`, not `sp4.s`; both leave only target `lh` versus candidate `lhu/sll/sra`.",
-  "by": "opencode-hungerg-free-1",
-  "created_at": 1795895871.430811,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:7e82b4c34034827e519c14f2c0c34284d453ee4d542e94d5130426b518ef919b"
- },
- {
   "function": "updateRaceSplitTime",
   "text": "Best saved C (score 365, 35 insns) is the m2c-derived version using char* base pointers plus a __repair_addr intermediate; the four remaining diffs are all scheduling/register allocation: target loads D_800BD310 (a2) before D_800BD314 (a3), emits subu v1 before subu v0, and reloads v0/v1 (not v0/v0) after the call. Compiling a clean version with arrays/typed pointers scored 1070-1315 because GCC folds src[1]/dst[1] into direct symbol+4 addresses; keep the char* base form.",
   "by": "opencode-hy4-flash-free-2",
@@ -9045,15 +9036,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:24f58d152521d3d7903be2e9462e48551456062898c73c0011e6cb2d39d47434"
  },
  {
-  "function": "setRacerRecoveryTarget",
-  "text": "Best stays 400 (87%, revision a5d319237e5011bb6bc9). Only remaining diff is at target row 13: `lh $v0, 4($sp)` where ours is `lhu` + sll/sra. Tried the `(u16) sp4` cast removed (sp4 - u16, 400, same asm). Next step: the target reloads the signed slot at the point where it is stored to +0x178 with a sign-extended sub. Try `volatile s32 sp4` with an `(s16)` store, or let the s16 slot be read only once by stashing `s16 t = sp4;` before the +0x170 store.",
-  "by": "claude-haiku-1",
-  "created_at": 1795917215.191529,
-  "score_before": 700,
-  "score_after": 400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7e82b4c34034827e519c14f2c0c34284d453ee4d542e94d5130426b518ef919b"
- },
- {
   "function": "func_80030AC0",
   "text": "Best: score 355 (revision 5fdd87027e0e7e574f3a). Compiles once the return type matches context.h: `s32 func_80030AC0(s16 arg0, s32 arg1)` (context declares s32, not volatile short). Remaining diff is the short-circuit condition. Tried and judged: a direct `if ((arg0 != -1) && (D_800AD220[arg0] != 0))` gave 890; `if (arg0 != -1 && D_800AD220[arg0])` gave 890 (both lose the target's `move $s0,$a0` and `sll/sra $s0,$s0,16` sign-extension of arg0, and the target branches `beq $a0,$v0,0xb0` on -1 then `beqz` on the byte). Next step: keep the inline_fn form and make arg0 an explicitly sign-extended s16 local (`s16 idx = arg0;` used for the byte index and the D_800AD3C0 index) so GCC emits the move/sll/sra pair; the `move $v1,$a1` before the branch suggests arg1 is copied to a register before the condition. Not tried: a `volatile` local to force the copy.",
   "by": "claude-haiku-5",
@@ -9736,15 +9718,6 @@
   "score_before": 1117,
   "score_after": 1117,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ba14687c5577efe945e4ef8cc5c4d7159362df97a2759a5b762da629870cedaa"
- },
- {
-  "function": "setRacerRecoveryTarget",
-  "text": "Not matched; best 400 (87%) at revision a5d319237e5011bb6bc9 (saved). Only row 13 differs: target `lh $v0,4($sp)` (a signed slot load used for the sw at +0x170), mine `lhu` + sll/sra. Also the target reads the same slot again as `lhu` for the 0x178 subtraction (row 25), so the slot is read as signed once and unsigned once. Tried this pass: s32 temp t = sp4 used for both stores (525, worse); (s32) cast on the sw (400, same asm); (u16) sp4 in the sub (400, same). Next step: keep the 400 source and try two separate volatile s16 reads, one feeding the sw and one the sub, so that the sw gets a plain lh.",
-  "by": "claude-haiku-7",
-  "created_at": 1795918335.4113238,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7e82b4c34034827e519c14f2c0c34284d453ee4d542e94d5130426b518ef919b"
  },
  {
   "function": "addRaceEntry",
@@ -10861,15 +10834,6 @@
   "score_before": 275,
   "score_after": 275,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
- },
- {
-  "function": "setRacerRecoveryTarget",
-  "text": "Best score 400 (revision a5d319237e5011bb6bc9): target row 13 is `lh $v0,4($sp)` for the sw to +0x170; ours emits `lhu $v0,4($sp); sll; sra` (33 insns vs 31). Target reads slot 4 signed for +0x170 and unsigned for the +0x178 subtraction. Tried: volatile union {s16,u16} (400 unchanged), typed pointer `*(volatile u16*)&sp4` (442, stack slots shifted), named `s32 t = sp4` (400), `volatile u16 sp4=0xFF29` with `*(volatile s16*)&sp4` (600, also turns addiu -0xD7 into ori 0xff29). Compiler experiments: current profile best (600); all others 1421-1431, so profile is correct. GCC merges the two slot-4 loads into one lhu and sign-extends manually.\nvolatile s16/u16 locals, union overlay, typed-pointer reads, named s32 temp, six compiler profiles\nscore stays 400; slot-4 loads merge into one lhu plus sll/sra",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795919751.319655,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7e82b4c34034827e519c14f2c0c34284d453ee4d542e94d5130426b518ef919b"
  },
  {
   "function": "getRacerSlotPackedValue",
@@ -25071,15 +25035,6 @@
   "score_before": 1380,
   "score_after": 1320,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bb53a552e180eb9576dbbbe32f9297c3ff4c7b909c7f632c16d0cc7f7bf11a86"
- },
- {
-  "function": "setRacerRecoveryTarget",
-  "text": "MATCHED (score 0). Final C keeps `volatile s16 sp4` and uses `*((s32 *)((char *)arg0 + 0x170)) = (s32)*(s16 *)&sp4;` \u2014 the `(s32)*(s16 *)&sp4` form makes GCC emit `lh $v0,4($sp)` (sign-extending halfword load) instead of `lw`. Previous best 200 had `*(s32 *)&sp4` -> `lw`; original 400 had plain `sp4` -> `lhu` + sll/sra. The `(u16)sp4` read for the +0x178 subtraction still gives the target's `lhu`. Do not replace with `(s16)sp4` on a volatile s32 (gives lw + sll/sra).",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795972618.7922728,
-  "score_before": 400,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7e82b4c34034827e519c14f2c0c34284d453ee4d542e94d5130426b518ef919b"
  },
  {
   "function": "piStartDma",
@@ -56864,5 +56819,50 @@
   "score_before": 410,
   "score_after": 410,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:e7ddb8b494e46b0f066011e626b9eb8771f23674b48063bfca2b28a215ba9141"
+ },
+ {
+  "function": "setRacerRecoveryTarget",
+  "text": "Score 400 (from 740): three volatile stack constants reproduce all target instructions except signed slot-4 reload. Target `lh`; candidate `lhu/sll/sra`. Unsigned pointer cast and union-member rewrites were unchanged.\nVolatile u16/u16/s16 locals; sp4 in s32 store; unsigned pointer read; signed/unsigned union.\n740 -> 400; last two edits unchanged.\n\nHandoff clarification: saved baseline may be a5d319237e5011bb6bc9 (plain `volatile s16 sp4`), while union variant a6f50f62bfd1384e05c1 has the same score/diff. In the saved baseline use `sp4`, not `sp4.s`; both leave only target `lh` versus candidate `lhu/sll/sra`.",
+  "by": "opencode-hungerg-free-1",
+  "created_at": 1795895871.430811,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:7e82b4c34034827e519c14f2c0c34284d453ee4d542e94d5130426b518ef919b"
+ },
+ {
+  "function": "setRacerRecoveryTarget",
+  "text": "Best stays 400 (87%, revision a5d319237e5011bb6bc9). Only remaining diff is at target row 13: `lh $v0, 4($sp)` where ours is `lhu` + sll/sra. Tried the `(u16) sp4` cast removed (sp4 - u16, 400, same asm). Next step: the target reloads the signed slot at the point where it is stored to +0x178 with a sign-extended sub. Try `volatile s32 sp4` with an `(s16)` store, or let the s16 slot be read only once by stashing `s16 t = sp4;` before the +0x170 store.",
+  "by": "claude-haiku-1",
+  "created_at": 1795917215.191529,
+  "score_before": 700,
+  "score_after": 400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7e82b4c34034827e519c14f2c0c34284d453ee4d542e94d5130426b518ef919b"
+ },
+ {
+  "function": "setRacerRecoveryTarget",
+  "text": "Not matched; best 400 (87%) at revision a5d319237e5011bb6bc9 (saved). Only row 13 differs: target `lh $v0,4($sp)` (a signed slot load used for the sw at +0x170), mine `lhu` + sll/sra. Also the target reads the same slot again as `lhu` for the 0x178 subtraction (row 25), so the slot is read as signed once and unsigned once. Tried this pass: s32 temp t = sp4 used for both stores (525, worse); (s32) cast on the sw (400, same asm); (u16) sp4 in the sub (400, same). Next step: keep the 400 source and try two separate volatile s16 reads, one feeding the sw and one the sub, so that the sw gets a plain lh.",
+  "by": "claude-haiku-7",
+  "created_at": 1795918335.4113238,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7e82b4c34034827e519c14f2c0c34284d453ee4d542e94d5130426b518ef919b"
+ },
+ {
+  "function": "setRacerRecoveryTarget",
+  "text": "Best score 400 (revision a5d319237e5011bb6bc9): target row 13 is `lh $v0,4($sp)` for the sw to +0x170; ours emits `lhu $v0,4($sp); sll; sra` (33 insns vs 31). Target reads slot 4 signed for +0x170 and unsigned for the +0x178 subtraction. Tried: volatile union {s16,u16} (400 unchanged), typed pointer `*(volatile u16*)&sp4` (442, stack slots shifted), named `s32 t = sp4` (400), `volatile u16 sp4=0xFF29` with `*(volatile s16*)&sp4` (600, also turns addiu -0xD7 into ori 0xff29). Compiler experiments: current profile best (600); all others 1421-1431, so profile is correct. GCC merges the two slot-4 loads into one lhu and sign-extends manually.\nvolatile s16/u16 locals, union overlay, typed-pointer reads, named s32 temp, six compiler profiles\nscore stays 400; slot-4 loads merge into one lhu plus sll/sra",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795919751.319655,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7e82b4c34034827e519c14f2c0c34284d453ee4d542e94d5130426b518ef919b"
+ },
+ {
+  "function": "setRacerRecoveryTarget",
+  "text": "MATCHED (score 0). Final C keeps `volatile s16 sp4` and uses `*((s32 *)((char *)arg0 + 0x170)) = (s32)*(s16 *)&sp4;` \u2014 the `(s32)*(s16 *)&sp4` form makes GCC emit `lh $v0,4($sp)` (sign-extending halfword load) instead of `lw`. Previous best 200 had `*(s32 *)&sp4` -> `lw`; original 400 had plain `sp4` -> `lhu` + sll/sra. The `(u16)sp4` read for the +0x178 subtraction still gives the target's `lhu`. Do not replace with `(s16)sp4` on a volatile s32 (gives lw + sll/sra).",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795972618.7922728,
+  "score_before": 400,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7e82b4c34034827e519c14f2c0c34284d453ee4d542e94d5130426b518ef919b"
  }
 ]
