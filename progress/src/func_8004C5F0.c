@@ -1,5 +1,5 @@
 s32 clipPolygonToPlane();
-extern char D_800B3818[];
+extern char mapProjection[];
 extern char D_800B3868[];
 s32 func_8004C5F0(void *arg0, void *arg1, void *arg2, void *arg3)
 {
@@ -24,7 +24,7 @@ s32 func_8004C5F0(void *arg0, void *arg1, void *arg2, void *arg3)
   temp_v0 = var_s0 * 0xC4;
   while (1)
   {
-    __base_D_800B3818 = D_800B3818;
+    __base_D_800B3818 = mapProjection;
     if (!(clipPolygonToPlane(var_a0, var_a1, (var_s1 * 0x10) + __base_D_800B3818, sp18 + (var_s0 * 0xC4), (char *)sp1A0 + (var_s0 * 0xC4)) & 0xFF))
     {
       ret = 0;

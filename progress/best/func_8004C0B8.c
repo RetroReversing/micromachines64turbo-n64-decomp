@@ -4,7 +4,7 @@ extern u8 D_800B3884[];
 s32 func_8004ADC0();
 s32 func_8004C5F0();
 extern f32 D_80026C38;
-extern s32 D_800B3810;
+extern s32 mapHeight;
 extern u8 D_800B3888[];
 extern char D_800B388A[];
 extern char D_800B388C[];
@@ -12,7 +12,7 @@ extern char D_800B388E[];
 extern char D_800B3890[];
 extern char D_800B3898[];
 extern char D_800B389A[];
-extern s32 D_800B3BF0;
+extern s32 mapWidth;
 s32 func_8004C0B8(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4)
 {
   char *__base_D_800B388A;
@@ -84,7 +84,7 @@ s32 func_8004C0B8(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4)
     var_a3 = 0;
     do
     {
-      temp_t3 = ((s32) D_800B3BF0) / 2; temp_t2 = ((s32) D_800B3810) / 2;
+      temp_t3 = ((s32) mapWidth) / 2; temp_t2 = ((s32) mapHeight) / 2;
       temp_a1 = ((((var_s3 * 2) + var_s3) * 4) - var_s3) * 4;
       temp_v1_2 = var_a3 * 0xC; temp_v1 = sp268 + temp_v1_2;
       __repair_narrow_0 = (s16) ((s32) (*((f32 *) (((char *) temp_v1) + 0))));
