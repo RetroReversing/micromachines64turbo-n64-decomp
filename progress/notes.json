@@ -7145,6 +7145,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
  },
  {
+  "function": "updateCheatCodeInput",
+  "text": "Best saved score 400 (97.6%) at revision 08e0debfe2f02bc76f21, the inherited C unchanged. Three measured variants, none better: (a) temp2 = D_800932AC<<5 with D_800932C0+temp2+D_800932A8*4 scored 1005; (b) D_800932C0+(D_800932AC<<5)+(D_800932A8<<2) scored 870; (c) full rewrite with a single temp scored 1005. Remaining diff: target computes the table address first (lui/addiu of D_800932C0 then addu with the <<5 term) and loads D_800932A8 late; the compiler keeps the array base in $at instead. Also the switch jump table jtbl_80025DC0 differs by one entry (ROM 0x80025DC4 vs ours), so case block sizes/order differ, which may be the real blocker. Untested next step: reorder the switch cases (e.g. case 1 body placed last, or case 2 before case 0) and check jtbl_80025DC0 before changing the address math.",
+  "by": "claude-haiku-6",
+  "created_at": 1795913806.794862,
+  "score_before": 585,
+  "score_after": 400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:02233c57bf4b5aefe7e9b30c848893d972e27c7ea46a4b26a70c21660738fa72"
+ },
+ {
   "function": "func_80038FC4",
   "text": "Not matched. Saved best 260 (m2c-based draft, revision 76f0c03369e2fdd8d82e) stays best. Clean rewrites reached 1035 at best (revision caaec0e69c483f454a7d / d631a51a59fe5a769ecc). Five variants of the (x+0xFFF)>>12 rounding (if/else, temp r, ternary) all compile to the same instructions: the compiler keeps the branch operand in $v0 as bltzl, while the target branches on $a1 with `move $v0,$a1` in the delay slot. Ruled out: temp-r form, if/else-with-assign form, a1-as-temp form. Next step: change the source hypothesis rather than the rounding (e.g. compute var from a single signed product shared by both rounding sites, or test a function-level signature variant) and verify with get_assembly(focus=\"mismatch\").",
   "by": "claude-haiku-1",
@@ -7838,7 +7847,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0025876df2953b23931cb46e7c5c0791120e89d72e8d20c0bdde43a28b0f81bd"
  },
  {
-  "function": "func_80224D84_code_80222D60",
+  "function": "drawMenuCursor",
   "text": "Best 825 (95.2%), revision a9a8b989cf2edacb9e23 (or cdaba9459f5c55975716 with an unused a2 copy, same score). Structure is right: mode1 (func_8005AB68 path for c in {0x5E,0x3C,0x3E,0x76}) and mode2 (8-word display list at D_800AD1E4 + func_802249A0/func_800EAD20/func_80057B60). Changing c to s32 gave the slti compare. Remaining diffs: register allocation of a1/a2 (target has move a2,a1 after addiu a1), the mode2 flag computation order, and the beq vs beql at the 0x3C/0x3E checks. Tried and no gain: frame.f17 via flag var; try_local_repairs families (narrowed_call_argument, callee_parameter_width, prelude_pointer_inline).\nNext step: try writing the mode1 branch as an explicit if chain with the same goto targets, and compute the flag (-(arg1[0x36]!=0)&0xFF) before the display-list stores so lbu 0x36 is first in mode2.",
   "by": "claude-haiku-3",
   "created_at": 1795915188.8631198,
@@ -15834,6 +15843,15 @@
   "score_after": 1845
  },
  {
+  "function": "updateCheatCodeInput",
+  "text": "Matched (score 0). Fix: the else-path table read must compute base+(AC<<5) into a pointer first, cache idx = D_800932A8 once, and read p[idx]; idx+1 reuses the cached value. Prior 400 best rewrote the address as temp2 = A8*4 first, which emitted lui for A8 before the table base.",
+  "by": "claude-haiku-3",
+  "created_at": 1795933097.5671418,
+  "score_before": 400,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:02233c57bf4b5aefe7e9b30c848893d972e27c7ea46a4b26a70c21660738fa72"
+ },
+ {
   "function": "func_800E6A94",
   "text": "Not matched. Keep saved_best (2880); do not use the 30-instruction stub (dae95c24, 15.1%). Next step: redraft from the assembly with explicit switch cases 0-6 so the jump table at D_800CDC30 is emitted; the case 5 and case 6 loops are most of the 130 instructions.",
   "by": "claude-haiku-8",
@@ -17577,7 +17595,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c843832d8ee257e69117cd96126d01089eafbed36ce8b980ad3fd18bbeb81ae5"
  },
  {
-  "function": "func_80224D84_code_80222D60",
+  "function": "drawMenuCursor",
   "text": "Plateau at 825 (95.2%). Three source variants (a2 = a1 copy, a2 = a + 1, s32 a2 declaration) all produce identical instructions; the remaining diff is the target's `move $a2,$a1` x3 that the C-level a2 copy does not reproduce. Next step: change the hypothesis, not the copy. Make a1 a separate variable for the s5 computation only, and pass a2 (not a1) to the func_800EAD20 path, then check whether the lhu $a0,0x14 ordering follows. Candidate revision 264f76c015ec75cf4439 (score 825, same as saved best).",
   "by": "claude-haiku-2",
   "created_at": 1795938410.694071,
@@ -18417,7 +18435,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c843832d8ee257e69117cd96126d01089eafbed36ce8b980ad3fd18bbeb81ae5"
  },
  {
-  "function": "func_80224D84_code_80222D60",
+  "function": "drawMenuCursor",
   "text": "Session 2026-11-29 (haiku-8): re-verified saved candidate d65b138f71dcd3137217 at 825 (170 vs 172 insns). Tried s5 = (a+1) + (lhu 0x1A + 0x78) as a separate expression: 975, worse. The target's s5 really is a1 + (lhu 0x1A + 0x78), so the a1 form is correct and the offset must stay 0x78 on that side. Remaining diff is still the three `move $a2,$a1` plus the lhu $a0,0x14 register choice. Next step: leave the s5 expression alone and test which call (func_802249A0 vs func_800EAD20) consumes the a2 copy, e.g. by reordering the two calls' argument evaluation, not by more a2 declarations.",
   "by": "claude-haiku-8",
   "created_at": 1795940316.368418,
@@ -20914,7 +20932,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8090a2b52640706ccba758627707b5abf808fb6581ff6fc9626e48cd56b9cd09"
  },
  {
-  "function": "func_80224D84_code_80222D60",
+  "function": "drawMenuCursor",
   "text": "Best stays 825 (revision a9a8b989cf2edacb9e23). Not progressed this session: one no-op probe compile (revision bb206398e5b0235ced93, 825, no change). Current diff: target keeps s1-derived temps in $a0/$a1 with three `move $a2,$a1` before the calls; candidate computes `addiu $a2,$v1,1` and shifts the lhu register. Next step: write the `a1 = a + 1` value as `a1` used directly in the mode2 call arguments (not a separate a2 copy), so the three moves come from a single reused local; then compile_and_diff.",
   "by": "claude-haiku-5",
   "created_at": 1795946394.721963,
@@ -21474,7 +21492,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f69026c78720e755d4cfef92b6924ae4d0dac7bb0f7c5a23662d783392cb4f61"
  },
  {
-  "function": "func_80224D84_code_80222D60",
+  "function": "drawMenuCursor",
   "text": "No improvement this session; best stays 825 (revision a9a8b989cf2edacb9e23). Re-compiled the candidate: 825, first mismatch row 15: target `addiu $a1,$v1,1` then `move $a2,$a1` (three times, before the calls), ours `addiu $a2,$v1,1` with shifted lhu/addu registers. try_local_repairs (3 variants: narrowing func_8005AB68's s16 param to s32 = 1095/1140; folding a+1 into a1 expression = 825 equal, no gain). Next step: rewrite the a1 use so a+1 is stored in a s32 local that is consumed as the 3rd arg of the mode1 call before the mode2 path, so GCC allocates it to $a1 and copies to $a2.",
   "by": "claude-haiku-7",
   "created_at": 1795947480.119713,
@@ -22147,7 +22165,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e5c7a0b50d29e75cb78dad39b6fe18ff7f50ba3f92123c76e9fbf89f4a65a3bf"
  },
  {
-  "function": "func_80224D84_code_80222D60",
+  "function": "drawMenuCursor",
   "text": "Session 2 (claude-haiku-1): no improvement; saved best 825 (revision a9a8b989cf2edacb9e23) remains the starting point. Tried: (1) re-judged best source, still 825 (already judged 11x by other agents); (2) computing a1 = u16(+0x16)+u16(+0x6)+1 directly with s2 = (a1-1)+0x79, scored 985 (worse). Target's s2 uses $v1 (un-incremented sum) while a+1 lives in $a1 and is copied with `move $a2,$a1` x3 before the calls. Mismatch is register allocation of a+1 vs a. Next step: keep `a` and `a1` as two independent expressions where a1 is consumed only by the call arguments, so GCC allocates a+1 into $a1 and copies to $a2; do not change s2.",
   "by": "claude-haiku-1",
   "created_at": 1795948570.074813,
@@ -22648,7 +22666,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9505a3f45d020d8cb019f14c8e98d13228d3cc12e2c3f39e304ad222380d114f"
  },
  {
-  "function": "func_80224D84_code_80222D60",
+  "function": "drawMenuCursor",
   "text": "Session (claude-haiku-5-5): saved best 825 (revision a9a8b989cf2edacb9e23) rechecked, still 825. Tried moving the s2 = a+0x79 statement after s5/s4 (revision acbb4564e56a82b499b5): 885, worse. Remaining diff is the target's `addiu $a1,$v1,1; move $a2,$a1` (three copies) before the calls, where ours emits `addiu $a2,$v1,1` directly. Next step: keep the 825 source, and instead of the reordering try making a1 a separate block-local computed only in the mode1/mode2 branches (so the compiler materialises it into $a1 before the copies).\nreorder s2 after s4/s5\nscore 885 (worse than 825)",
   "by": "claude-haiku-4",
   "created_at": 1795950286.032974,
@@ -23254,7 +23272,7 @@
   "score_after": 3360
  },
  {
-  "function": "func_80224D84_code_80222D60",
+  "function": "drawMenuCursor",
   "text": "Improved 825 -> 670 (96.1%), rev 60af5205458813d4c077 saved. Win: explicit s32 copies a1c=a1 and a0c=a0sum at the top, used in the mode1 func_8005AB68 call. Reverse-primary order regressed to 825. Remaining 46 rows: target's early addu $a2,$a1 / addu $a3,$a0 copies still coalesced away; regalloc rotation and s1 store placement (target row 31 vs ours 34).",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795952759.610281,
@@ -23817,7 +23835,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8bc2df5065e63741fd3b305db8b7d45c63b57c9abe3babb92ccf7c3a95e70ce7"
  },
  {
-  "function": "func_80224D84_code_80222D60",
+  "function": "drawMenuCursor",
   "text": "Best 355 at rev 9b0c502bcddbe58aebed (from 670). Wins: move `s1 = a0sum+0xA0` before `c=*arg0` (610); prove_chain later_local_reuse+local_web_split with `flag=a+1; a1c=flag;` and p_1..p_5 (395); further prove_chain families (355). Remaining 31 rows are register allocation; first diff target `move $s3,$a0` vs ours `move $s6,$a0`; plus branch byte diff at row 124. Failed: flag/a1 role swap (495), s5=a1c (395), removing do{}while(0) wrappers (370/385/480), prove_chain rerun (none). The 395 source (rev b95fe8bae4a7e7f631ff) kept correct saved regs and a0sum/a0c allocation, only a+1 copy rotated (`move $a3,$a2` vs `move $a2,$a1`) - maybe better base than 355.\nprove_chain all families; compile_variants wrapper removals; flag/a1 role swap; s5=a1c\n670 -> 610 -> 395 -> 360 -> 355; all wrapper removals and role swaps regressed",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795957603.300718,
@@ -27670,7 +27688,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
  },
  {
-  "function": "func_80224D84_code_80222D60",
+  "function": "drawMenuCursor",
   "text": "Saved best 355 (rev 9b0c502bcddbe58aebed) is the clean baseline. Target callee-saved: s0=arg1,s1=s1var,s2=s2var,s3=arg0,s4=s4var,s5=s5var,s6=arg2. Target caller-saved: a=$v1, flag=$a1, a1c=$a2, a0sum=$a0, a0c=$a3 (copy move $a3,$a0). Candidate c474b7d fixes arg regs but flag/a1c shifted +1 in $a and GCC merged away the a0c copy. Diff is pure register allocation (22 rows). Local repairs families 1/2/3 all worse or equal. Try forcing flag into $a1 by computing a0sum before flag, or making a0c a distinct pseudo that survives CSE.\nDecl order a,flag,a1c,a0sum,a0c + split a0c=a0sum into two statements (rev c474b7d) gave 395 (22 diff rows, down from 31).\nFixed arg0->$s3 and arg2->$s6. Remaining: flag in $a2 (want $a1), a1c in $a3 (want $a2), a0c copy missing (want move $a3,$a0), mode1 addiu $a1,$a0 vs $a3.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795983235.824001,
@@ -30102,7 +30120,7 @@
   "score_after": 21012
  },
  {
-  "function": "func_80224D84_code_80222D60",
+  "function": "drawMenuCursor",
   "text": "Best 355 (97.9%, 172 vs 172 insns). Diff is almost entirely register allocation: target s3=arg0,s6=arg2,s5=s5var and flag/a1c/a0c in a1/a2/a3; ours s6=arg0,s5=arg2,s3=s5var and flag/a1c/a0c in a2/a3/a1. One extra opcode diff in frame.f17 block (target move $v1,$zero, sb $v1; ours addiu $v0,$zero,1, sb $zero) and a branch target off by 4. Tried this session: init f17=0 then conditional set (750, worse); try_local_repairs families 1/2/3 (355, no change; widening func_8005AB68 arg2 to s32 = 755). Saved best restored (9b0c502bcddbe58aebed). try_local_repairs can be slow; repeat the identical call to wait.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1795997653.643841,
@@ -32606,7 +32624,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
  },
  {
-  "function": "func_80224D84_code_80222D60",
+  "function": "drawMenuCursor",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 9; 27 differing rows (27 register; advisory).\nTarget: move $s3, $a0\nCandidate: move $s0, $a1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x1c($sp)\n  = sw $s0, 0x18($sp)\nr T: move $s3, $a0 | C: move $s0, $a1\nr T: move $s0, $a1 | C: move $s5, $a2\nr T: move $s6, $a2 | C: move $s6, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 130 best (revision a2bd8b19b9e1f2f1170c). Winning edit: replace `if (cond) frame.f17=1; else frame.f17=0;` with `u8 var_v1 = 0; if (cond) var_v1 = 1; frame.f17 = var_v1;` (m2c spelling) \u2014 355->130. Remaining 26 rows are pure register allocation: target arg0->$s3, arg2->$s6, s5local->$s5; candidate arg0->$s6, arg2->$s5, s5local->$s3. Failed: wrapper count changes (385/480/160/175), void* signature (135), prove_chain families, compiler/flag variants. Next: try m2c branch-local `var_a1` assigned in each branch arm instead of a0c at shared mode1 label, to shift pseudos.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1796013040.131799,
@@ -33816,7 +33834,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
  },
  {
-  "function": "func_80224D84_code_80222D60",
+  "function": "drawMenuCursor",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nRegalloc-only mismatch (24 register rows, 172 equal forms), best score 120 at revision 9d683ecceb8674b1f95b. Target holds arg0 in $s3/arg2 in $s6 and a0sum in $a3, flag in $a2; candidate swaps these. Tested with no improvement: declaration swaps a1c/a0c, a/a0sum, s1/s2, flag/c (score 120, zero diff rows changed); void/s32 prototype corrections for func_8005AB68 and func_80057B60 (120); compile_family f10->f12 (122); try_local_repairs options (125/210/135); search_flags all variants (120); a1c=flag=a+1 (120, unchanged-output limit); splitting a0c=a0sum assignment (125); moving c=*arg0 earlier (not submitted, unchanged-output limit). Next step: restructure expression tree so pseudo creation order changes without changing instruction sequence (e.g. build a0sum/flag temporaries through a differently ordered chain, or change which local is materialized before the first call), then compile_variants.",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1796019245.831367,
@@ -38940,7 +38958,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
  },
  {
-  "function": "func_80224D84_code_80222D60",
+  "function": "drawMenuCursor",
   "text": "Best 85 at rev 939181c4e08f675142c2; 172/172 insns, only 17 pure register rows. Target: a1=flag(a+1), a2=a1c, a3=a0sum; candidate rotates to a2=flag, a3=a1c, a1=a0sum. arg0=s3, arg1=s0, arg2=s6 match. Failed this lease: declaration reorder (flag before a0sum) neutral; a1c=a+1 neutral; splitting `a0c = a0sum =` into two statements 320; removing do-while(0) 220; removing braces around s5 neutral. Prior agents tried 36 patches/29 local repairs.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1796050389.301728,
@@ -41109,7 +41127,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b043c9b907a0f314450751e7128bfb4b9446933527a45af7b9c119dcf760419f"
  },
  {
-  "function": "func_80224D84_code_80222D60",
+  "function": "drawMenuCursor",
   "text": "Reverified score 85. Allocation dump: flag pseudo 90 has 7 refs/55 live and wins $a2; a0c pseudo 85 prefers $a1 and a1c pseudo 84 prefers $a2 but gets $a3. Reusing a0c for color flag improved local register choices but scored 160 overall; a1c reuse scored 175. Splitting colorflag and varying copy form/types did not beat 85.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796412948.616835,
@@ -42321,7 +42339,7 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:07a8ebe3d3571b3e2b9dfefe5baec248a38997b26c6c14238bacf5409847a314"
  },
  {
-  "function": "func_80224D84_code_80222D60",
+  "function": "drawMenuCursor",
   "text": "Still 85/17 register rows. Split flag calculation ties and changes four rows; independent OR and a0 copy reshapes and their combinations do not improve. Next step: vary lifetime via reuse of another scratch in the fifth packet, targeting the p_5/flag $a1/$a2 conflict.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796426181.21513,
@@ -43149,7 +43167,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
  },
  {
-  "function": "func_80224D84_code_80222D60",
+  "function": "drawMenuCursor",
   "text": "Baseline 85, 17 register mismatches. Union of X-coordinate copy and fifth packet exactly ties; Y-copy union gets 11 differing rows but 150 due to structural changes. Reusing one pointer across packets scored 160. Separating alpha from coordinate flag, splitting its mask steps and changing OR operands in 31 combinations did not beat 85.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796431465.941736,
@@ -44999,7 +45017,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
-  "function": "func_80224D84_code_80222D60",
+  "function": "drawMenuCursor",
   "text": "85, all 17 differing rows are registers. Explicit alpha steps, next cursor temp and narrowed coordinate copies tied; reusing c for alpha scored 205; in-place flag |= 0xAA before the RGB loads scored 280. First bad region is the y+1/copy/x-copy allocation permutation; later alpha and p_5 swap a1/a2. Next step: compare combine/lreg/greg dumps to distinguish coalescing from global register priorities.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796480855.161237,
@@ -53363,23 +53381,5 @@
   "created_at": 1796527470.3370712,
   "score_before": 10114,
   "score_after": 10114
- },
- {
-  "function": "updateCheatCodeInput",
-  "text": "Best saved score 400 (97.6%) at revision 08e0debfe2f02bc76f21, the inherited C unchanged. Three measured variants, none better: (a) temp2 = D_800932AC<<5 with D_800932C0+temp2+D_800932A8*4 scored 1005; (b) D_800932C0+(D_800932AC<<5)+(D_800932A8<<2) scored 870; (c) full rewrite with a single temp scored 1005. Remaining diff: target computes the table address first (lui/addiu of D_800932C0 then addu with the <<5 term) and loads D_800932A8 late; the compiler keeps the array base in $at instead. Also the switch jump table jtbl_80025DC0 differs by one entry (ROM 0x80025DC4 vs ours), so case block sizes/order differ, which may be the real blocker. Untested next step: reorder the switch cases (e.g. case 1 body placed last, or case 2 before case 0) and check jtbl_80025DC0 before changing the address math.",
-  "by": "claude-haiku-6",
-  "created_at": 1795913806.794862,
-  "score_before": 585,
-  "score_after": 400,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:02233c57bf4b5aefe7e9b30c848893d972e27c7ea46a4b26a70c21660738fa72"
- },
- {
-  "function": "updateCheatCodeInput",
-  "text": "Matched (score 0). Fix: the else-path table read must compute base+(AC<<5) into a pointer first, cache idx = D_800932A8 once, and read p[idx]; idx+1 reuses the cached value. Prior 400 best rewrote the address as temp2 = A8*4 first, which emitted lui for A8 before the table base.",
-  "by": "claude-haiku-3",
-  "created_at": 1795933097.5671418,
-  "score_before": 400,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:02233c57bf4b5aefe7e9b30c848893d972e27c7ea46a4b26a70c21660738fa72"
  }
 ]
