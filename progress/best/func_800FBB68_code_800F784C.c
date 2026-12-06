@@ -19,7 +19,7 @@ s32 updateBlinkPhase();
 s32 setRaceHudScreen(s32, s32, s32);
 s32 beginRaceResultsScreen();
 s32 updateRaceMenuChoice(s32);
-s32 func_800FEE28_code_800F784C();
+s32 playMenuSfx();
 s32 setMenuHudPos(void *, s16, s32);
 s32 drawMenuCursor(s32 *, void *, s32);
 s32 func_80225034_code_80222D60(void *, s32, s32);
@@ -150,14 +150,14 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
         var_v0_2 = temp_s1_2 & 0x400;
         if ((*((u8 *) (((s8 *) gameState) + 0x2950))) != 0)
         {
-          func_800FEE28_code_800F784C();
+          playMenuSfx();
           *((u8 *) (((s8 *) gameState) + 0x2950)) = (u8) ((*((u8 *) (((s8 *) gameState) + 0x2950))) - 1);
           }
       }
       var_v0_2 = temp_s1_2 & 0x400;
       if (((var_v0_2 != 0) || (temp_s2 & 2)) && (((s32) (*((u8 *) (((s8 *) gameState) + 0x2950)))) < ((*((u8 *) (((s8 *) raceHudBase) + 0x6D6))) - 1)))
       {
-        func_800FEE28_code_800F784C();
+        playMenuSfx();
         *((u8 *) (((s8 *) gameState) + 0x2950)) = (u8) ((*((u8 *) (((s8 *) gameState) + 0x2950))) + 1);
       }
       setHudElementPos(raceHudBase + 0x18C, 0, (s16) (temp_v0_2 - 0xA));

@@ -38,7 +38,7 @@ void updateRaceHudGroup();
 void updateRaceHudPage();
 void func_800ECE64();
 void setRaceStatusText();
-void func_800FEE28_code_800F784C();
+void playMenuSfx();
 void func_800FEE54_code_800F784C();
 void func_800FEE80_code_800F784C();
 void func_800FEEAC_code_800F784C();
@@ -123,15 +123,15 @@ s32 func_800ECE78(void) {
         default: goto block_87;
         case 12:
             if ((temp_s1_2 & 0x200) || (temp_s2 & 4)) {
-                func_800FEE28_code_800F784C();
+                playMenuSfx();
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0xDU;
             }
             if ((temp_s1_2 & 0x400) || (temp_s2 & 2)) {
-                func_800FEE28_code_800F784C();
+                playMenuSfx();
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0xEU;
             }
             if ((temp_s1_2 & 0x100) || (temp_s2 & 8)) {
-                func_800FEE28_code_800F784C();
+                playMenuSfx();
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0xFU;
             }
             if (temp_s1_2 & 0x9000) {
@@ -148,15 +148,15 @@ s32 func_800ECE78(void) {
             goto block_87;
         case 13:
             if ((temp_s1_2 & 0x800) || (temp_s2 & 1)) {
-                func_800FEE28_code_800F784C();
+                playMenuSfx();
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0xCU;
             }
             if ((temp_s1_2 & 0x100) || (temp_s2 & 8)) {
-                func_800FEE28_code_800F784C();
+                playMenuSfx();
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0xEU;
             }
             if ((temp_s1_2 & 0x400) || (temp_s2 & 2)) {
-                func_800FEE28_code_800F784C();
+                playMenuSfx();
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0x10U;
             }
             if (temp_s1_2 & 0x9000) {
@@ -177,19 +177,19 @@ s32 func_800ECE78(void) {
             goto block_87;
         case 14:
             if ((temp_s1_2 & 0x200) || (temp_s2 & 4)) {
-                func_800FEE28_code_800F784C();
+                playMenuSfx();
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0xDU;
             }
             if ((temp_s1_2 & 0x100) || (temp_s2 & 8)) {
-                func_800FEE28_code_800F784C();
+                playMenuSfx();
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0xFU;
             }
             if ((temp_s1_2 & 0x800) || (temp_s2 & 1)) {
-                func_800FEE28_code_800F784C();
+                playMenuSfx();
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0xCU;
             }
             if ((temp_s1_2 & 0x400) || (temp_s2 & 2)) {
-                func_800FEE28_code_800F784C();
+                playMenuSfx();
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0x10U;
             }
             if (temp_s1_2 & 0x9000) {
@@ -212,15 +212,15 @@ s32 func_800ECE78(void) {
             goto block_87;
         case 15:
             if ((temp_s1_2 & 0x800) || (temp_s2 & 1)) {
-                func_800FEE28_code_800F784C();
+                playMenuSfx();
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0xCU;
             }
             if ((temp_s1_2 & 0x200) || (temp_s2 & 4)) {
-                func_800FEE28_code_800F784C();
+                playMenuSfx();
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0xEU;
             }
             if ((temp_s1_2 & 0x400) || (temp_s2 & 2)) {
-                func_800FEE28_code_800F784C();
+                playMenuSfx();
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0x10U;
             }
             if (temp_s1_2 & 0x9000) {
@@ -241,15 +241,15 @@ s32 func_800ECE78(void) {
             goto block_87;
         case 16:
             if ((temp_s1_2 & 0x200) || (temp_s2 & 4)) {
-                func_800FEE28_code_800F784C();
+                playMenuSfx();
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0xDU;
             }
             if ((temp_s1_2 & 0x800) || (temp_s2 & 1)) {
-                func_800FEE28_code_800F784C();
+                playMenuSfx();
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0xEU;
             }
             if ((temp_s1_2 & 0x100) || (temp_s2 & 8)) {
-                func_800FEE28_code_800F784C();
+                playMenuSfx();
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0xFU;
             }
             if (temp_s1_2 & 0x9000) {

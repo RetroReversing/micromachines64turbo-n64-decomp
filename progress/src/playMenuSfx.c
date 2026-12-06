@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
-void func_800FEE28_code_800F784C(void) {
+/* Plays menu sound effect 0x32 at centre pan and full volume, used by the race menu handlers. */ void playMenuSfx(void) {
     playSfxAtPosition(0x32, 0, 0x7F, 0);
 }
