@@ -7464,15 +7464,6 @@
   "score_after": 230
  },
  {
-  "function": "updateRaceObjectMarker",
-  "text": "Best 25: only tail rows 140\u2013144 differ. Target product is $v0 and rounded value $a2; candidate swaps them. Direct /16 scored 415; final result in var_a2 scored 325; >= guard scored 310; prototype corrections scored 115/140.",
-  "by": "opencode-hungerg-free-3",
-  "created_at": 1795914504.2905128,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
- },
- {
   "function": "func_800D9FB8",
   "text": "Not matched; best 680 (95.4%, saved; revision 4026fc3a5f0d36e59ae8 is the same score). Structure is right: 16-byte Vtx-like records (ob[3], flag, tc[2], cn[4]) filled from func_800D9F00/F34 output u16 out[3] at sp+0x10; sp18/sp20 are 8-byte arrays passed to F68/F34; vertex C is tc[0]=arg2<<6, tc[1]=arg3<<6; vertex D tc[0]=0, tc[1]=arg3<<6; DL words 0x0400103F/phys and 0xB1000206/0x00060204 are written through the pointer at D_800AD200-0x1C. Remaining diff is register/load shape only: the target loads base with `lui v1; lw v1,%lo(D_800AD200)` and keeps &D_800AD200 in s6 for the second osVirtualToPhysical arg and the -0x1C DL accesses; ours keeps the address in s4. Tried: `extern char *D_800AD200` (1196, worse); separate `u32 **pdl` pointer for the DL block (680, no change). Next step: try writing the second osVirtualToPhysical arg as a direct symbol load and moving the vt computation after the phys calls, to see if the target's s6 reuse appears.",
   "by": "claude-haiku-4",
@@ -15878,15 +15869,6 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:07a8ebe3d3571b3e2b9dfefe5baec248a38997b26c6c14238bacf5409847a314"
  },
  {
-  "function": "updateRaceObjectMarker",
-  "text": "Saved best stays at 25 (only tail rows 139-144 differ: target keeps product in $v0 and rounds into $a2 with move/addiu; candidates swap these). Tried: extern s32 types -> 40; temp_s2 decl move -> 25; var_a2 = temp_v1*0x4B with in-place += 0xFFF -> 310 (bltzl form); var_a2 = (var_a2*16)>>16 in call -> 335 (reg shifts). Next step: keep saved_best, and try a plain if/else assigning var_a2 in both arms (var_a2 = temp_v0 else var_a2 = temp_v0 + 0xFFF) so the delay-slot move is unconditional.",
-  "by": "claude-haiku-5",
-  "created_at": 1795933203.53791,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
- },
- {
   "function": "func_800D4978",
   "text": "Not matched; best 70 (saved, same source as rev 6de73e82). Remaining diff is register rotation only: target a0->$s5, a1->$s4, base->$s3. try_local_repairs (branch_local_reuse, loop_weight_scope) gave 145, 1256, or no change, so none helped. Next step: change the declaration order of the base pointer relative to temp_s0/temp_s1 so its priority exceeds a0/a1, or fold the loop counter into arg0.",
   "by": "claude-haiku-8",
@@ -16796,15 +16778,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
  },
  {
-  "function": "updateRaceObjectMarker",
-  "text": "Stuck at 25 (99.8%). Only rounding tail rows 139-143 differ: target keeps the *0x4B product in $v0 and the rounded value in $a2; candidate swaps them. Tried: plain if/else in both arms (25, same swap); earlier 20 local repairs and 5 patches (best 25). Next step: a separate s32 product local used only in the sign test, otherwise accept 25 as near-match.",
-  "by": "claude-haiku-6",
-  "created_at": 1795935720.91788,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
- },
- {
   "function": "func_8002C12C",
   "text": "Not matched. Best 145 (99.1%) under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float via try_compiler: tex = *(u32 *)(D_800931D0 + arg0*4) hoisted before the loop, extern char D_800931D0[]. Remaining: tex lands in $a2 not $a3; target reuses the 0xE7000000 constant for the second PipeSync, ours re-materialises lui $v0. Tried: second sync as gRawWords(0xE7000000) under own profile (2925, wrong profile); hoisted u32 sync used twice under sn-n64-272-0001 (235, worse). Next step: keep the 145 source and try a different spelling/order for the second sync constant.",
   "by": "claude-haiku-7",
@@ -17162,15 +17135,6 @@
   "created_at": 1795937818.721409,
   "score_before": 1165,
   "score_after": 1165
- },
- {
-  "function": "updateRaceObjectMarker",
-  "text": "Stuck at 25 (99.8%), revision adb8c63459f95510a1e2 (saved best = the m2c draft). Only five register rows differ, all in the rounding tail after `temp_v1 * 0x4B`: target keeps the product in $v0 and the rounded value in $a2, mine swaps them. This session tried the sign-test-on-var_a2 form (revision 94c1b2c1f17953b90433): still 25, and this exact diff was already reached 17 times. Next step: put the product into its own s32 local used only for the sign test, not as the var_a2 source, as the handoff suggests; otherwise accept 25 as near-match.",
-  "by": "claude-haiku-1",
-  "created_at": 1795937821.1759229,
-  "score_before": 25,
-  "score_after": 25,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
   "function": "func_8003D810",
@@ -20245,15 +20209,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e339f051c9a57556ec7f222e5b789235ff9d5695882a73836de7a3d49bdef180"
  },
  {
-  "function": "updateRaceObjectMarker",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 139; 4 differing rows (1 opcode, 2 register, 1 deleted; advisory).\nTarget: subu $v0, $v1, $v0\nCandidate: subu $a2, $v1, $v0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addu $v0, $v0, $v1\n  = sll $v1, $v0, 4\nr T: subu $v0, $v1, $v0 | C: subu $a2, $v1, $v0\n| T: bgez $v0, 0x23c | C: bltzl $a2, 0x238\n< T: move $a2, $v0 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest verified C (score 20, revision 98ffe7090e00fe7e4e9c) for the 0x1F4/0x1F8 rounding block:\n\n    var_a2 = temp_v1 * 0x4B;\n    if (var_a2 >= 0) { temp_v0 = var_a2; }\n    else { temp_v0 = var_a2 + 0xFFF; }\n    temp_v0 = temp_v0 * 0x10;\n    temp_v0 >>= 0x10;\n    func_8006EA48(M2C_FIELD(arg0, M2C_UNK **, 0xEC), temp_v0, temp_v0);\n\nOnly 4 register diffs remain: target has subu/bgez/addiu with intermediate in $v0; candidate uses $a1 for the intermediate. Target: `subu $v0,$v1,$v0; bgez $v0; move $a2,$v0; addiu $a2,$v0,0xfff`. Candidate: same with $a1.\n\nTried and WORSE (do not repeat): single-variable rounding (+=0xFFF, 310); ternary rounding (325); var_a2 for both intermediate and final (325); explicit if/else with intermediate=temp_v0 and final=var_a2 (310, and it also changes bgez to bltzl); nested do/while(0) (320); x*5*15 or inline expression in arms (425); x*0x4B0 with +0xFFF0 (550/735); new separate local for the intermediate (40); reordering declarations (no effect). greg dump for the 20 candidate: pseudo 77 (intermediate) has refs 4/live 4, priority 2.0, preferences 2 3 5 6 and gets hard reg 5 ($a1); target needs hard reg 2 ($v0). Compiler/flags confirmed correct: current sn-n64-272-0001 -O1 scores 20; gcc-2.7.2-kmc -O1/-O2, sn-n64-0004/0006/281/970404 all score >400 even though the compiler map has an applied KMC range over 0x8003B9DC-0x8003EF0C. prove_chain on local_weight_ladder/allocation_schedule_bridge/etc. found no improvement.\n\nNext step: find a C form where the intermediate pseudo's register preference is only v0 rather than v0/v1/a1/a2 \u2014 e.g. make the intermediate a parameter-like call-result temp (v0 preference) while the rounded value keeps the a2 argument preference without copying the intermediate into an arg-register pseudo. Try declaring the intermediate in an inner scope whose only use is the comparison and a copy, or a compound statement expression that yields the rounded value.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795944678.460452,
-  "score_before": 25,
-  "score_after": 20,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
- },
- {
   "function": "func_800665A8",
   "text": "Improved 595->360. Best revision e66dd8ed48334ef02cb2. Win: region-2 reload as `*(volatile s32 *)((u8 *)&D_800BD350 - 0x58)` (volatile + same base as stores) keeps reload and reuses base register. Remaining 13 rows all regalloc/reorder: (1) target hoists zeros into $a2/$a3 early before D_800BD310/314 stores and uses them for stores + func_80065A08 args; ours sw $zero and materializes at call. (2) region-2 base in $a0 target vs $v1 ours; cascades to sra/store register swap. TRIED worse: two zero locals (595, const-propagated), globals as call args (595), non-volatile same-base load (715, reload CSE'd), volatile direct-symbol load (550), local pointer (1140). try_local_repairs 3 variants worse. Budget exhausted.",
   "by": "opencode-hy4-flash-free-4",
@@ -20522,15 +20477,6 @@
   "created_at": 1795945762.0158389,
   "score_before": 1963,
   "score_after": 1963
- },
- {
-  "function": "updateRaceObjectMarker",
-  "text": "Saved best (score 20) is still the best; restore it with get_candidate(base=\"saved_best\") before continuing. This session tried two more tail forms, both worse: (a) if/else assigning var_a2 in both arms, using `(var_a2*16)>>16` in the call -> 315; (b) temp_v0 = temp_v1*0x4B; var_a2 = temp_v0; if (temp_v0<0) var_a2 = temp_v0+0xFFF; var_a2 = (var_a2*16)>>16 -> 335. Target tail: `subu $v0,$v1,$v0; bgez $v0,L; move $a2,$v0 (delay slot); addiu $a2,$v0,0xfff; L: sll $a2,$a2,4; sra $a2,$a2,16`. The bgez tests the product/sign in $v0 while the delay-slot move copies it to $a2. Compilers emit bltzl instead, so the sign test must stay on the v0 temp. Next step: keep the saved best and try a source form where the sign test is on the temp and the copy into var_a2 happens unconditionally before the if (`var_a2 = temp; if (temp < 0) var_a2 = temp + 0xFFF;` with temp kept in v0 by avoiding a separate call-result temp); do not repeat the two forms above.",
-  "by": "claude-haiku-7",
-  "created_at": 1795945805.415301,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
   "function": "enterResultsScreen",
@@ -21236,15 +21182,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d35c57006483160d14f8eafb7c8019a62ae233f3814d46304e1f322e568cf76d"
  },
  {
-  "function": "updateRaceObjectMarker",
-  "text": "Session haiku-5.5: restored saved_best (score 20, revision 98ffe7090e00fe7e4e9c; the draft-looking C is the source here). Two variants tried this session, both worse: (a) D_800B2700 as a plain s32 global accessed directly -> 1325, target loads/stores 0 and 4 off one `addiu $a0,D_800B2700` base, ours reloads %lo each time; (b) a single `u8 *p = (u8 *)&D_800B2700` base for all fields -> 1020, but the compiler still emits a separate lui for D_800B2704 and D_800B2706, so the base is not kept in a register across the block. Next step: the target's a0 base is set to &D_800B2700 right after func_8004ADC0 returns and is reused for offsets 0, 4, 6, 0xA; try a struct type for that global with s32 at 0 and 4 and u16 at 6 and 0xA, then access fields by name so the base is one pointer, and keep the saved-best tail (`subu $v0,$v1,$v0; bgez`) unchanged.",
-  "by": "claude-haiku-3",
-  "created_at": 1795946946.678965,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
- },
- {
   "function": "func_800E4350",
   "text": "Not matched. Under the assigned gcc-2.8.1-pm-sn-as profile the saved C scores 300; flag search finds nothing better there. Under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float the same C scores 20 (4 register rows: target sll $a0,$s3,1 / mflo $a1 / subu $v0,$a0,$a1; ours swaps a0/a1). Local repairs (6 variants: u16 temp, store staging, shift reuse, signedness, decl order, var reuse) all leave 300 or worse, 555 at best regression. Suggest was refused because C does not match under sn-n64-272-0001. Next step: verify whether the assigned compiler is correct for this unit; if it is sn-n64-272-0001, try swapping the declaration order of temp_a0 and temp_lo_2 once more, keeping the sll before the mult.",
   "by": "claude-haiku-6",
@@ -21720,15 +21657,6 @@
   "score_before": 470,
   "score_after": 470,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:40586ba3004391756823c64234450d325826f541ae4a48b8c75deb9b39d3ff76"
- },
- {
-  "function": "updateRaceObjectMarker",
-  "text": "Session haiku-5.5 (low effort): tried a rewrite using &D_800B2700 with raw byte offsets everywhere (score 1325, worse). Target keeps one `lui $a0,%hi(D_800B2700); addiu $a0,%lo` base and reuses it for offsets 0,4,6,0xa; the rewrite emits per-access lui/%lo instead. Saved best (20) is the starting point; restore it with get_candidate(base=\"saved_best\").\nRewrote all D_800B2700 accesses as &D_800B2700 + raw byte offsets (score 1325, worse).\nTarget starts with lui $a0,%hi(D_800B2700) + addiu $a0,%lo, then lw/sw at offsets 0 and 4 from $a0 and lhu at 6 and 0xa. Our version uses lui $v0 per access.",
-  "by": "claude-haiku-4",
-  "created_at": 1795947949.51165,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
   "function": "func_802341DC_code_8022EED0",
@@ -22568,15 +22496,6 @@
   "score_before": 2585,
   "score_after": 0,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2694791e35e8199bf0f8f362983b4bbf8a669831b4381d07f7f8df56c8e5b9cc"
- },
- {
-  "function": "updateRaceObjectMarker",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 139; 4 differing rows (4 register; advisory).\nTarget: subu $v0, $v1, $v0\nCandidate: subu $a1, $v1, $v0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addu $v0, $v0, $v1\n  = sll $v1, $v0, 4\nr T: subu $v0, $v1, $v0 | C: subu $a1, $v1, $v0\nr T: bgez $v0, 0x23c | C: bgez $a1, 0x23c\nr T: move $a2, $v0 | C: move $a2, $a1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795949732.263645,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
   "function": "func_80040848",
@@ -23800,15 +23719,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:eb0ebf5e4f89212c419f0549c73a5498bc9e62f34b20f11f96d668f6ce730279"
  },
  {
-  "function": "updateRaceObjectMarker",
-  "text": "165-insn function, best 20 \u2014 purely a register-allocation difference at row 139: target `subu $v0,$v1,$v0; bgez $v0; move $a2,$v0; addiu $a2,$v0,0xFFF` vs candidate `subu $a1,$v1,$v0; bgez $a1; move $a2,$a1; addiu $a2,$a1,0xFFF`. This is the `var_a2 = temp_v1*0x4B` strength-reduced value; GCC gives it $a1 (argument-register preference) instead of $v0. 6 new variants tried (ternary, in-place rounding, *75, *5*15, u32 multiply, <<4 form) \u2014 110/20 unchanged for neutral ones, 310-320 for structural ones. 23 prior explicit patches + 13 local repairs also stuck at 20. Move-on budget 20 (function size), handoff clock started. Likely an allocator tie-break that needs a source form where the intermediate has no argument-register preference.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795958205.088937,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
- },
- {
   "function": "updateBobbingAnimation",
   "text": "Best verified 1134 (95.7%). Target 267 insns / ours 264. Diff is almost entirely register allocation plus frame: target frame -0x58 (ra 0x54, s4 0x50, s0 0x40), ours -0x70 (ra 0x6c, s0 0x58) \u2014 24 extra bytes of GCC spill reservation, but NO extra spill/reload instructions in the diff. Target keeps temp_s1 (arg0+0x168 ptr) in s1 and var_s0 (u16) in s0; ours has them swapped (s0/s1), and var_a1 in a0 instead of a1, var_a0 in v1 instead of a0. Two branch-likely diffs: target `bnez v0,0x17c; nop; j func+0x1a8` vs ours `beql v0,zero,0x1a0`, and target `bgez v0,0x24c; move v1,v0` vs ours `bgezl v0,0x244`. Failed this session: inverting `temp_v0_3 >= -0x2F` (score 2079), swapping if/else for `*(temp_s1+6) < 7` (1609), inverting the inner `-1` check (2549), while->do loop rewrite (1394). The inherited handoff patch removing `s32 var_a1;` is INVALID: GCC 2.7.2 reports `var_a1` undeclared (compile error), not a frame win. Duplicating declarations to reorder also fails; a real reorder must remove the original line. greg pass: pseudo 86 (temp_s1) 28 refs/172 live, priority 0.651 -> s0; pseudo 83 (var_s0) 14 refs/69 live, priority 0.609 -> s1. Flipping those priorities is the path to matching.",
   "by": "opencode-hy4-flash-free-4",
@@ -23999,15 +23909,6 @@
   "score_before": 460,
   "score_after": 120,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d738681ba6b61556b880858c32c532322c7eda30fd72e798fbeb5c772d8e7160"
- },
- {
-  "function": "updateRaceObjectMarker",
-  "text": "Best 20, 165/169 instructions identical. Only diff: strength-reduced temp_v1*0x4B value lands in $a1 vs target $v0, propagating to bgez/move $a2/addiu $a2. greg: pseudo 75 (rounded call arg, prefs 2 3 6) -> $a2 allocated first (priority 2.5); pseudo 77 (this value, prefs 2 3 5 6) -> $a1 (priority 2.0); pseudo 98 (call result, prefs 2 only) -> $v0. Need var_a2 allocated as $v0. All web-split/division/merge/local-repair variants 20 or worse.\nsource web splits (fresh a2v, a2r, do-while, ternary), division-by-4096 forms, temp_v0-holds-product merge, dead_copy_source/local_web_split/allocation_lever local repairs, greg/lreg pass inspection\nscore stayed 20 (4 register-only rows: subu/bgez/move/addiu use $a1 instead of $v0) or worse (25/45/270/310/555)",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795960942.109293,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
   "function": "func_800CF388",
@@ -24267,15 +24168,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b11359bf0c410cf319d81fa8fc4a023cb1ce62a29e07d0242e673f9714176759"
  },
  {
-  "function": "updateRaceObjectMarker",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 38 differing rows (1 opcode, 7 register, 3 stack, 12 operand, 10 reordered, 3 inserted, 2 deleted; advisory).\nTarget: addiu $sp, $sp, -0x28\nCandidate: addiu $sp, $sp, -0x30\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x28 | C: addiu $sp, $sp, -0x30\n> T:  | C: sw $ra, 0x28($sp)\nr T: sw $ra, 0x24($sp) | C: sw $s5, 0x24($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 20 (99.8%), 165/165 insns. Only 4 register-only diffs: target subu $v0,$v1,$v0 / bgez $v0 / move $a2,$v0 / addiu $a2,$v0,0xFFF vs candidate $a1. greg on revision 98ffe7090e00fe7e4e9c: pseudo 75 (rounded call arg) 10 refs/12 live prio 2.5 -> $a2; pseudo 77 (var_a2 = 75*x) 4 refs/4 live prio 2.0 prefs 2 3 5 6 -> $a1; pseudo 98 (func_80049530 call result) 5 refs prio 2.0 prefs 2 -> $v0. The 5*x temp already gets $v0 and 80*x gets $v1 (both match); only the subu destination needs $v0, i.e. the 75*x value must reuse the dying 5*x register. Tried and failed to change: declaration-order swaps, do{}while wrappers on var_a2 and on the call, block-scope var_a2, inlining the 0x1F4 load, fresh temp_mul for x*5, x*5 then x*16-x*5, (x*5)*15, duplicated multiply in both branches, fresh temp_rot for rounded value, try_local_repairs (declaration_order/dead_copy_source/value_lifetime/split_integer_phase/address_taken_local). Regressions: score 30 (chain moved to $a1), 35 (block 1 broken), 310 (coalesced rounded value: bltzl + in-place addiu), 425 (duplicate multiply), 288 (frame 0x30). search_flags: all 12 flag variants score 20. NEXT: find a C formulation that makes greg give the 75*x pseudo $v0 while keeping block 1 (0x11C==6) chain in $v0; try a typed local or pseudo-creation-order change that is not a pure declaration swap.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795965969.707605,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
- },
- {
   "function": "func_80238C30_code_8022EED0",
   "text": "Score 10 near-match, only 2 register rows in case 4: target lbu $v0/sll $s2, ours lbu $s2/sll $v0. Best C at revision bf269d2c8112bb1cd110. No new reusable convention.",
   "by": "opencode-hy4-flash-free-3",
@@ -24387,15 +24279,6 @@
   "score_before": 1750,
   "score_after": 190,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b043c9b907a0f314450751e7128bfb4b9446933527a45af7b9c119dcf760419f"
- },
- {
-  "function": "updateRaceObjectMarker",
-  "text": "Cannot get closer with source edits: one global register-allocation tie in sn-n64-272-0001 greg. Best C saved at revision d2be8f7fa120aaa522e5, score 15; only rows 139-141 differ (product $a2 vs target $v0, join copy reversed). All other 162 instructions byte-identical. Do not redo temp-web splits, division forms, declaration order, KMC/as0004 trials or prove_chain: all measured, none better than 15.\nTemp-web splits, fresh locals, division forms, declaration order, KMC/as0004, prove_chain\nBest stays 15; new fresh-local pre-copy regressed to 20",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795967333.2013152,
-  "score_before": 20,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
   "function": "func_8004400C",
@@ -27068,15 +26951,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4b6c33ec014fa993bba699cebdc80c523e86acdb642610b10092953296b92c1e"
  },
  {
-  "function": "updateRaceObjectMarker",
-  "text": "Score 15 (169/169 insns), rev d2be8f7fa120aaa522e5; only 3 register rows remain in the tail: target `subu $v0,$v1,$v0; bgez $v0; move $a2,$v0` vs ours `subu $a2,$v1,$v0; bgez $a2; move $v0,$a2`. Product temp_v1*0x4B must land in $v0, rounded value in $a2; GCC coalesces the product into $a2 instead. Tried: branching on var_a2 instead of temp_v0 (20 or tie), ternary and inline helper (310/425), single-expression product temp_v1*0x4B (tie), declaration order (tie), precompute else arm (410), local repairs (dead_copy_source tie, signature types 30, decl order tie), and 6 compilers (KMC 415/4495, 0004/0006 1760, 281 1920, 0001-as0004 15). Explicit register binding is rejected as inline asm.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795980667.3150752,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
- },
- {
   "function": "func_800473BC",
   "text": "Best 230 = revision 6f40054e97f60ecf2fba: `if (first && range) { ret = 0; goto done; }` plus `do { do { mode = D_80093278; } while (0); } while (0);` forces the second global load, which plain if/else or volatile CSEs/changes. Early-return or non-goto shapes invert the range branch (`bnez` instead of `beqz`) and score 415+. Tried -O2 and -as0004: same 230. Remaining: all differences are register allocation between $a0 and $v0 for ret vs mode.\ngoto + ret + do/while second read reaches 230; declaration order, ret=1 init, u32 ret/mode, if inversion, volatile read, plain if/else and early-return forms all 230/415/610/860 with unchanged regalloc.\nControl flow now exact (beqz/j/nop, bne, sll/sra/xori/sltu). Only 7 regalloc rows: target ret=$v0, mode=$a0; ours ret=$a0, mode=$v0, plus a trailing `move $v0,$a0`.",
   "by": "opencode-hy4-flash-free-7",
@@ -28187,14 +28061,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:38163587a103c90943c305cb59b1b49d2b57c5d3603a807876f607cc1353ab61"
  },
  {
-  "function": "updateRaceObjectMarker",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Score 15 (169/169 insns); 3 register rows remain in tail. Product temp_v1*0x4B lands in $a2 instead of target $v0, propagating to bgez/move. Hundreds of prior automated trials (deep permuter 855+327+290 etc.) found no improvement.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1795986949.816376,
-  "score_before": 15,
-  "score_after": 15
- },
- {
   "function": "updateRacerSegment",
   "text": "Signature is `s32 func_8005107C(void)` \u2014 no arguments. Caller func_80050F68 (matched) calls `func_8005107C()` with none, and the target's recursive `jal` never sets up $a0. Declaring `unsigned short arg0` cost 200 points and added a bogus `lui $a0,%hi(D_800B84DA); lhu $a0,...` before the recursive call. Compiler is genuinely gcc-2.8.1-pm-sn-as despite the compiler map suggesting sn-n64-272-0001: that compiler scores 1162 here vs 165 for the current profile. Best rev b12c07157386f1ba0c4d = 165 (99.2%). Remaining: first diff `andi $a0,$v0,0xff` (target) vs `andi $a1` (ours) cascades through beq/xori/sh/ori; plus `bnez $v0,0x218` byte ffd9 vs ffd8; `lhu $v0` vs `$v1` at D_80095D38; and `jr $ra` / `addiu $sp,0x28` scheduling at the end. Moving `var_s0 = var_s3` before `if (var_s3 != 0)` fixes the delay slot and bnez offset but scores 205 due to end-of-function scheduling \u2014 likely needs combining with another edit. Removing the two do/while(0) fences around temp_v0_2 is neutral (still 165), so not the cause.\n\nBest 165 at rev b12c07157386f1ba0c4d. Void signature verified. Remaining diffs: temp_a0 $a1 vs $a0 cascade; bnez byte; lhu $v0 vs $v1; epilogue jr/addiu order. See function note.\nMoved var_s0 before if (score 205); removed do/while fences (165, unchanged); declaration-order and type variants (165 or worse); SN64 compiler profiles (all far worse)\nvar_s0 move fixes beqz delay slot and bnez byte ffd9 but leaves jr $ra / addiu $sp scheduling wrong, net 205 vs 165",
   "by": "opencode-hy4-flash-free-2",
@@ -28392,15 +28258,6 @@
   "score_before": 840,
   "score_after": 610,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a53e1711f28af3d15b8116ad84deb0d8b7c41c85c3e8ef61750fcb242810a9fe"
- },
- {
-  "function": "updateRaceObjectMarker",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 23; 7 differing rows (7 register; advisory).\nTarget: subu $a0, $v0, $v1\nCandidate: subu $v0, $v0, $v1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sra $v1, $v1, 8\n  = lw $v0, 0xdc($s1)\nr T: subu $a0, $v0, $v1 | C: subu $v0, $v0, $v1\nr T: lw $v0, ($s3) | C: lw $v1, ($s3)\nr T: subu $a0, $a0, $v0 | C: subu $a0, $v0, $v1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 15 (165/165 insns; only 3 register rows at 139-141). Ours: subu $a2,$v1,$v0 / bgez $a2 / move $v0,$a2; target: subu $v0,$v1,$v0 / bgez $v0 / move $a2,$v0. Product temp_v1*5*15 must land in v0 and rounded copy in a2. Tried (no improvement): direct *75 (identical 15), explicit shift-add (20; delay copy moves to v1), ternary and division forms, new rounded var aliased to var_a2_2 (430), -fno-gcse (15), KMC GCC -O1/-O2 (415/4495), sn-n64-272-0001 -O2 (4495). UNTESTED: declare a brand-new rounded local inside the tail block and replace all tail uses of temp_v0 with it \u2014 temp_v0 is shared with the earlier func_80049530 block and may give the tail pseudo a2 preferences from that block. Starting C revision d2be8f7fa120aaa522e5.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1795989049.807561,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
   "function": "func_800911E0",
@@ -28817,15 +28674,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bca043fe816732c582bd749145e0dea05c102a1687889f80eff09393cd16e157"
  },
  {
-  "function": "updateRaceObjectMarker",
-  "text": "Score 15 (99.9%), 165/165 insns, only 3 register-only diffs at target rows 139-141: target subu $v0,$v1,$v0 / bgez $v0 / delay-slot move $a2,$v0 vs candidate subu $a2 / bgez $a2 / move $v0,$a2 in the final temp_v1*75 rounding block. Body otherwise byte-identical. Tried this session: (1) rewrite rounding as /4096, ternary forms, single-branch if, temp_v1*75 \u2014 scores 555/310/310/30/555/320; (2) re-role temporaries temp_a0/var_a2/temp_v0 and swap var_a2/var_a2_2 names \u2014 50/25/320/20/15-identical-output/220; (3) try_local_repairs compare=true families combined_integer_lifetimes/branch_choice_ternary/arm_private_rename \u2014 40/25/30; (4) prove_chain branch_orientation+split_integer_phase \u2014 no improvement. Saved best d2be8f7fa120aaa522e5 retained; move-on clock 17/20 after this session.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795991601.155645,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
- },
- {
   "function": "func_800366F0",
   "text": "Prototype is `s32 func_800366F0(u8)`, not void or s32 (matched caller func_8023F75C declares it that way). Callers pass the same byte used as the `byte * 0x134` index into D_800BC804/807/805; that byte remains in $a0 at the jal. The header's `s32 func_800366F0(s32)` is a mismatch.",
   "by": "opencode-hy4-flash-free-4",
@@ -29007,15 +28855,6 @@
   "score_before": 370,
   "score_after": 370,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
- },
- {
-  "function": "updateRaceObjectMarker",
-  "text": "Best 15 (99.9%, 165/165 insns, rev d2be8f7fa120aaa522e5) restored as current. Only 3 register rows remain: target `subu $v0,$v1,$v0; bgez $v0; move $a2,$v0` vs candidate `subu $a2,$v1,$v0; bgez $a2; move $v0,$a2` in the `temp_v1*5*15` block. Tried this session, all worse or equal: swapping product/result temporaries (25), declaration reorder of temp_v0/var_a2 (15, no diff change), empty true branch (310), explicit `x*16-x` (15, same diff), self-assignment product (30), register/type changes on var_a2 (15/745), ternary form (25), local-repair families (40/225). 5 prior agents and hundreds of trials also stalled at 15.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795992338.5610611,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
   "function": "updateRaceStopwatch",
@@ -30518,15 +30357,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:20af95fa663689a6d80fd55cb2c1707600113cb880b7c144f31cf2f7a65aa3bf"
  },
  {
-  "function": "updateRaceObjectMarker",
-  "text": "Score 15 (99.9%), only 3 register rows (product $a2 vs target $v0). ~15 source-form trials all worse or equal; baseline restored.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796001165.8672261,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
- },
- {
   "function": "updateRaceHudScreenState",
   "text": "Best 205 (2 rows). D_801083AE must be a separate `extern unsigned char` global \u2014 rewriting it as D_801083AC[2] drops to 710 (GCC keeps its address in $s0). The only remaining diff is GCC if-converting `if (F0 != 0 && F1 == 0) s0 = 0;` into `sltu $v0,$zero,$v0; addu $s0,$zero,$v0` instead of target's `beql $v0,$zero,.L; addu $s0,$zero,$zero`. Tried with NO change (205): nested ifs, explicit else at both levels, goto merge form, volatile F1, s8/u16 variants made it worse. s32/u32 s0 -> 720. search_flags: all 12 flag variants 205.\n\nNear-match at 205 (98.7%, only 2 rows). Saved best C is aaaa3182c89c19b42622; equivalent nested-if revision 3241da36ac806eaae8b3. Remaining diff: after `lbu $v0,D_801260F1`, target has `beql $v0,$zero,.L800FF5F8` with `addu $s0,$zero,$zero` in the delay slot; ours if-converts to `sltu $v0,$zero,$v0; addu $s0,$zero,$v0`. Behavior is identical, only codegen differs. Many C shapes and declarations tried (see add_note). `extern volatile u8 D_801260F0;` and separate `extern unsigned char D_801083AE;` are both required. D_801083AC[2] instead of D_801083AE is a known trap (710). Next: try compiler_experiments across sn-n64-272-0004/0006/281 and gcc-2.8.1-pm on the saved best C, or try_local_repairs(compare=true) on revision 3241da36ac806eaae8b3; if none flips the branch, leave at 205.\nNested ifs, explicit else at inner/outer levels, goto-to-merge label, volatile F1 all stayed 205 with identical 2-row diff; s32/u32 s0 720; s8 F1 405; u16 F1 705; D_801083AC[2] alias 710; all 12 flag variants 205.\nTarget still expects `beql $v0,$zero,0xa8; addu $s0,$zero,$zero` after loading D_801260F1; candidate emits `sltu $v0,$zero,$v0; move $s0,$v0`. No source shape found that flips GCC's if-conversion choice.",
   "by": "opencode-hy4-flash-free-7",
@@ -31931,15 +31761,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:ad58d77747c0b50db0927d761f72ae522c63f5c63a3efc8c5df1955abcade71c"
  },
  {
-  "function": "updateRaceObjectMarker",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 139; 5 differing rows (5 register; advisory).\nTarget: subu $v0, $v1, $v0\nCandidate: subu $a2, $v1, $v0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addu $v0, $v0, $v1\n  = sll $v1, $v0, 4\nr T: subu $v0, $v1, $v0 | C: subu $a2, $v1, $v0\nr T: bgez $v0, 0x23c | C: bgez $a2, 0x23c\nr T: move $a2, $v0 | C: move $v0, $a2\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796010589.459768,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
- },
- {
   "function": "updateVehicleMotion",
   "text": "Improved best 1456 \u2192 1361 at revision 838fbc182ddee8d77b59 by changing only the second angle-wrap inner test to `if ((temp_a1_2 & 0x400) == 0) { var_a0_3 &= 0x3FF; } else { var_a0_3 = -temp_v1_2 & 0x3FF; }`. Remaining 31 diff rows: early `sll/sra $v0,0xc/0x10` order (temp_v0 computation), frame stores `sw $a2,0x10($sp)`/`sw $a1,0x14($sp)` vs ours one `sw $a1,0x10($sp)`; first angle block wants `lui/lhu $a1` + `andi $v1,$a1,0x7ff`, `beqz $v0,+`, `j join`/`andi $a0,$v0,0x3ff` in delay slot; ours uses $v1 load, $a0 mask and `bnel $v0,$zero`. Tried and worse: same `(bit)==0` rewrite on first block (1566), `if (v==0x400){} else if(bit){} else{}` chain on either block (2506/1851), prototype/call changes for func_800509BC (compile errors when not applied together). Saved best is the 1361 revision.",
   "by": "opencode-hy4-flash-free-7",
@@ -32164,15 +31985,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:8cdbe4735795b60df3d0abf348926dc0e0d73ca736df4cee3429a6234e40f727"
  },
  {
-  "function": "updateRaceObjectMarker",
-  "text": "Near-match: 15 points, 165/165 insns, only 3 register rows in tail. Target: `lw v1,0x1F4; ... subu v0,v1,v0; bgez v0; move a2,v0; addiu a2,v0,0xFFF`. Candidate has the same arithmetic but `subu a2,v1,v0; bgez a2; move v0,a2`. Tried this session (all worse, baseline retained): compute product directly in temp_v0 (303), multiply by 75 (278), product in temp_v0 but var_a2 assignment (278), role-swapped if/else forms (40, 335), role-swapped >=0 if/else (55), ternary form (335), and try_local_repairs families (130 / neutral). The inherited C's weird `if (temp_v0 >= 0) temp_v0 = var_a2; else temp_v0 = var_a2 + 0xFFF;` shape is essential; naive cleanup regresses heavily. Compiler insists on allocating the *15 product to $a2 because it feeds the call arguments.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796011519.6075351,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
- },
- {
   "function": "func_800D5364",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 78; 8 differing rows (8 register; advisory).\nTarget: lh $a0, 0xe($t3)\nCandidate: lh $v1, 0xe($t3)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lhu $t4, 2($v0)\n  = move $t2, $zero\nr T: lh $a0, 0xe($t3) | C: lh $v1, 0xe($t3)\nr T: sll $v1, $a0, 3 | C: sll $v1, $v1, 3\n  = lw $v0, 0x14($t3)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nLow progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 78; 12 differing rows (12 register; advisory).\nTarget: lh $a0, 0xe($t3)\nCandidate: lh $v1, 0xe($t3)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lhu $t4, 2($v0)\n  = move $t2, $zero\nr T: lh $a0, 0xe($t3) | C: lh $v1, 0xe($t3)\nr T: sll $v1, $a0, 3 | C: sll $v1, $v1, 3\n  = lw $v0, 0x14($t3)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nStruct A (arg0): +0x4 s16 f4, +0x6 s16 f6, +0xC s16 fC, +0xE s16 fE, +0x14 A** -> B*, +0x1C s32* (u16 read at +2). Struct B: +0x78 f78, +0x7C f7C(stride), +0x80 f80, +0x84 f84, +0x9C f9C(table). Global byte table D_801D22E0 indexed (t4<<6)+(coord1<<3)+coord2. Best C at rev 8c432e75dc574933725f (score 35, 7 register diffs, all in the var_t2>=8 branch). Only remaining mismatch: target does addu $v1,$a3,$v1 (sum overwrites product register v1) while ours does addu $a0,$a3,$v1 (sum pseudo in a0). Scoped locals for that branch fix the branch but move `sum` from a0 to v1 (score 60); staging product into __repair_phase_sum keeps product in v1 but sum stays in a0 (score 35). No source permutation, flag variant, or local repair found the combination.\n\nBest rev 8c432e75dc574933725f score 35 (7 reg diffs, all in var_t2>=8 branch): target addu $v1,$a3,$v1 and lw $a0,0x9c; ours addu $a0,$a3,$v1 and lw $v1,0x9c. Scoped branch temp fixes branch but moves sum to v1 (60); staging product in end-used __repair_phase_sum gives product v1 but sum stays a0 (35). Tried operand swaps, declaration orders, q/final_sum temps, embedded assignments, 6 flag/compiler profiles, local repairs: none better. Next: source form making branch-2 sum and final table address share one high-priority short-lived pseudo (v1) while block_8 sum keeps a0.",
   "by": "opencode-hy4-flash-free-5",
@@ -32296,15 +32108,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
  },
  {
-  "function": "updateRaceObjectMarker",
-  "text": "Near-match, score 15, 165/165 insns. Only 3 register rows in tail: target `subu $v0,$v1,$v0; bgez $v0; move $a2,$v0` vs ours `subu $a2,$v1,$v0; bgez $a2; move $v0,$a2` (the *75 product lives in $a2 instead of $v0). Tried this session: declaration reorder of temp_v0/var_a2 (neutral, same diff reached 42 times by 5 agents), restructure to compute product in temp_v0 and adjusted value in var_a2 via if/else or ternary (320-335, GCC copy-propagates the two pseudos and emits bltzl), `temp_v1*75` (335). Prior handoff: seven tail rewrites and three repair families also stayed at 15.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796012165.736714,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
- },
- {
   "function": "updateMenuNavigation",
   "text": "[Released without compiling it once; notes not checked by a compile.] Inherited score 3975 (85%). Did not compile this session: brief shows 85 attempts, ~9387 measured trials with zero improvements, two unresolved blocks documented by earlier agents (delay-slot prologue register chain and dispatch/global-base addressing). First mismatch: target `move $s2,$v0; xor $v0,$s2,$v0; andi $v1,$s2,0xffff` vs ours `$s1`, plus target-only `lui $v0,%hi(D_800BBE0D)`. Advisories suggest prior exact repair sequences began with exit_guard_assignment_sink and target_call_arity; avoid repeating local_weight_ladder/run_weight_scope/temporary_hoist.",
   "by": "opencode-hy4-flash-free-4",
@@ -32374,15 +32177,6 @@
   "score_before": 1015,
   "score_after": 35,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:665bbfca2b4c55740bf6b06f6d1840b3a73f1979970f2fc6fab4b23389d9b52d"
- },
- {
-  "function": "updateRaceObjectMarker",
-  "text": "Near-match 15 (165/165 insns): only tail registers differ. Target subu v0,v1,v0 / bgez v0 / move a2,v0; best subu a2,v1,v0 / bgez a2 / move v0,a2. Product coalesces with call-arg pseudo into $a2; splitting condition local moves it to $a1 (score 20), never $v0. Tried this session, all worse/equal: inverted sign-adjust + shift on var_a2 (25), inline shift in call args (330), >=0 form (25), reused_temp_split (20), branch_orientation (225), declaration-order and product-direct on split (20 each), compiler_experiments -O0 (29303), -O2 (4495), as0004 (15), sn-n64-281 (1920), kmc -O1 (435), 0006 (1760). Prior session's unoptimized-profile exact claim not reproducible with saved C. Next: make product genuinely $v0-resident, e.g. sign-adjust so product is not the copy source for outgoing arg, or try callee prototype with s16 args so truncating copy takes $a2.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796012459.6122649,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
   "function": "func_8023ED14_code_8022EED0",
@@ -32587,15 +32381,6 @@
   "score_before": 505,
   "score_after": 505,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:f8ce979e17b1c282982751b7d3cc6087a98892b23f4140449efe4eb76ade7c43"
- },
- {
-  "function": "updateRaceObjectMarker",
-  "text": "Low progress after 31 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 29 differing rows (13 register, 14 stack, 2 inserted; advisory).\nTarget: addiu $sp, $sp, -0x28\nCandidate: addiu $sp, $sp, -0x30\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x28 | C: addiu $sp, $sp, -0x30\ns T: sw $ra, 0x24($sp) | C: sw $ra, 0x2c($sp)\ns T: sw $s4, 0x20($sp) | C: sw $s4, 0x28($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore-15 near-match (165/165 insns). Remaining 3 rows are a pure register swap in the tail: target `subu v0,v1,v0 / bgez v0 / move a2,v0`; ours `subu a2,v1,v0 / bgez a2 / move v0,a2`. GCC coalesces the *75 product pseudo (var_a2) with the call-arg result pseudo, giving it $a2 (arg-register preference); the target keeps product in $v0 and the sign-adjusted result in $a2. Untested idea: remove the pre-guard copy `temp_v0 = var_a2;` and test `var_a2 >= 0` directly so product and result stay distinct pseudos (handoff reports a related \"split condition local\" variant scored 20 with product in $a1, not $v0). Also try search_flags / compiler_experiments for -fno-strength-reduce-style allocation changes. Saved best revision d2be8f7fa120aaa522e5.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796013530.613348,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
   "function": "func_8024093C_code_8022EED0",
@@ -33522,15 +33307,6 @@
   "score_before": 105,
   "score_after": 105,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:c5b0c158a2fcb63cf7d3ad60a8c1b91e83cf505dac384cac3a727699bff9e863"
- },
- {
-  "function": "updateRaceObjectMarker",
-  "text": "No improvement over saved best 15 (3 register rows in tail). m2c draft already matches 162/165 insns. Remaining: target keeps the `temp_v1*75` product in $v0 and copies to $a2 in the bgez delay slot (`subu $v0,$v1,$v0; bgez $v0; move $a2,$v0`); candidate puts the product in $a2 and copies to $v0. Tried: separate tail temp variable (score 30), swapping product/result variable roles (score 310, emitted bltzl), condition on var_a2 directly (20), ternary (310), declaration order (unchanged), local repair families (unchanged). None helped.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796018302.102963,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
   "function": "func_800E0300",
@@ -35014,15 +34790,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:e7ddb8b494e46b0f066011e626b9eb8771f23674b48063bfca2b28a215ba9141"
  },
  {
-  "function": "updateRaceObjectMarker",
-  "text": "Score 15 (165 insns), 3 register rows only: target `subu v0,v1,v0; bgez v0; move a2,v0` vs ours `subu a2,v1,v0; bgez a2; move v0,a2` in the `temp_v1*75` tail. Same diff reached 61 times by 5 agents. Tried 11 variants (compile_variants + try_local_repairs compare) with no improvement; flipping to single-variable or ternary collapses to 310. Next step: investigate GCC pseudo live-range/coalescing via compiler_passes (greg) rather than source rewrites.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796026312.044999,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
- },
- {
   "function": "func_8023CFC4",
   "text": "[Released without compiling it once; notes not checked by a compile.] Bound by invalid extent: 751-insn function whose last two words (0x8023DB78/7C) are `jal func_84283428` with a jal in the delay slot \u2014 data misidentified as code, so m2c generation fails on \"last instruction missing delay slot\". No candidate C exists (empty revision e3b0c44298fc1c149afb); nothing compiled this session. Boundary reported at end=0x8023DB78 (next func_8023DB80), consistent with 4 prior agents. Brief's compiler map suggests KMC gcc-2.7.2 -O1 -g rather than sn-n64-272-0001.\nNo C compiled; m2c draft fails on trailing bogus jal words. get_boundary_evidence confirms invalid final instruction requiring next as delay slot.\nBoundary re-reported at end=0x8023DB78; no source change, no score.",
   "by": "opencode-hy4-flash-free-3",
@@ -35037,14 +34804,6 @@
   "created_at": 1796026414.0884008,
   "score_before": 2845,
   "score_after": 2845
- },
- {
-  "function": "updateRaceObjectMarker",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Score 15 with 165/169 insns identical; only 3 register rows in the temp_v1*75 tail (target subu v0,v1,v0; bgez v0; move a2,v0 vs ours subu a2,...). Same diff reached 61 times by 5 agents. This session: search_flags \u2014 all 12 sn-n64-272-0001 flag variants score exactly 15; compiler_experiments: gcc-2.7.2-kmc 415, gcc-2.8.1-pm 175, sn-n64-272-0004/0006 1760, sn-n64-281 1920, IDO 7.1 does not compile. No compiler/flag fixes the 3-row $a2/$v0 coalescing quirk.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796026459.358604,
-  "score_before": 15,
-  "score_after": 15
  },
  {
   "function": "func_80047F7C",
@@ -35174,15 +34933,6 @@
   "score_before": 1390,
   "score_after": 1390,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:890cb3ddb31c743efbcf7f0e381a2d21a1e91811579fbecd90a1e1721f78f0a1"
- },
- {
-  "function": "updateRaceObjectMarker",
-  "text": "Score-15 wall, saved best rev d2be8f7fa120aaa522e5 (165 insns, 3 register rows only): target `subu $v0,$v1,$v0; bgez $v0,0x23c; move $a2,$v0` vs candidate `subu $a2,...; bgez $a2; move $v0,$a2` in the `temp_v1*75` tail. greg dump on saved best: pseudo 75 (12 refs, priority 2.571, preferences 2/3/6) is allocated $a2 first; the product pseudo coalesces into it. Tried this session, all worse or identical: role swap (product\u2192temp_v0, result\u2192var_a2) -> 310 with bltzl; same but with fresh temp_v0_2 (past repair #4294968119 pattern) -> 30 (6 diffs, also regressed earlier func_80049530*0x4B0 block); adding fresh var declaration alone, declaration-order swap, `var_a2 + 0`, M2C_UNK\u2192s32 signature repairs -> identical assembly score 15; explicit `var_a2 = temp_v0` before shifts -> 310; try_local_repairs staged families -> 30/15/105. Prior agents: 12 flag variants all score 15; 6 alternative compilers worse; 82+ reaches of the same best source. Compiler settings are definitively not the lever.\nproduct/result role swaps, fresh temp_v0_2 web split, declaration-order and signature variants, staged local repairs\nall 15 or worse (25/30/105/310); earlier block regresses whenever a new local is introduced",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796027012.458699,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
   "function": "updateRaceEndHud",
@@ -35458,15 +35208,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:a5c100b74afd0f41bea263bb40f794e115de43277165480ce006977d9f3e1322"
  },
  {
-  "function": "updateRaceObjectMarker",
-  "text": "Verified 15 (165/165 insns, 3 register rows): target `subu $v0,$v1,$v0; bgez $v0; move $a2,$v0`, ours `subu $a2,...; bgez $a2; move $v0,$a2` in the temp_v1*75 tail. greg: pseudo75 -> $a2 first, product pseudo coalesces into it; target needs the reverse. 87 prior reaches at this score by 6 agents; all flags score 15. Rewriting the product with one temp or literal 75 moved 9+ rows and scored 215-335.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796028208.4953861,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
- },
- {
   "function": "func_80234884_code_8022EED0",
   "text": "Best 17460 under sn-n64-272-0001 -O1; 892 insns, 927 raw/270 advisory diff rows. Compiler experiments on the current revision: as0004 15990, gcc-2.7.2-kmc -O1 -g 16350, kmc -O2 25515, sn-n64-272-0006 39581, sn-n64-281 39876; none match. First divergence is in the prologue: target saves func_800684A0() in $s3 (`addu $s3,$v0,$zero`) and func_80068454() in $s4 in the bnez delay slot; ours has neither. Target loads D_8022E3F0/D_8022E3F8 with `ldc1`, ours emits lwc1 pairs (+0 and +4). Tried all six operand-order swaps of `(f64)float + f64 global` via compile_variants: all identical score 17460, 0 diff rows changed. Earlier agents' 139 attempts / 543 repair trials also failed; a removed stray inner `case 1:` scored 18240 (worse). m2c draft has a legal but awkward `case 1:` inside the sp18 switch and dead `do {} while(0)` blocks.\ncompile_variants: swapped operand order in all six (f64)float + f64-global conversions (revision f225b364376ba3fc64e5)\nall six variants scored 17460, 0 diff rows changed vs baseline; operand order does not affect lwc1/ldc1 emission here",
   "by": "opencode-hy4-flash-free-4",
@@ -35500,15 +35241,6 @@
   "created_at": 1796028403.1018,
   "score_before": 46862,
   "score_after": 46862
- },
- {
-  "function": "updateRaceObjectMarker",
-  "text": "Why it can't get closer: 87+ prior reaches at score 15 by 6 agents; 3 register rows only (product pseudo allocated $a2 instead of $v0 in the `subu $v0,$v1,$v0; bgez; move $a2,$v0` tail). This session: tried direct `temp_v1*75/4096`, `var_a2=temp_v1*75; temp_v0=var_a2/4096`, product/split-phase temps, branch inversion, explicit result variable, greg-family prove_chain (200 judged), as0004/no-gcse profiles \u2014 all 15 or worse (20/225/270/555/1760). Baseline retained at rev d2be8f7fa120aaa522e5. Next: need a source form where the *75 product pseudo gets $v0 preference (e.g. make the *5 temporary the single live value across the sign test and copy to the call argument afterwards, without GCC coalescing).",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796028409.9888818,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
   "function": "advanceMenuStateMachine",
@@ -35987,15 +35719,6 @@
   "score_after": 305
  },
  {
-  "function": "updateRaceObjectMarker",
-  "text": "Checked baseline 15 (165/165 insns; only 3 register rows in the temp_v1*75/4096 tail). Tried compiler_experiments with sn-n64-272-0001, -as0004, -0004, -0006, gcc-2.8.1-pm-sn-as and gcc-2.7.2-kmc: only sn-0001/as0004 hold 15; others 175-1760. compile_variants tested declaration-order swap, 15*var, rounding-block rewrite, (void)&var_a2, 5*temp_v1 and explicit shift division: all 15 or worse (20/454). Register allocation in greg still puts product in $a2 instead of $v0.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796030987.601163,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
- },
- {
   "function": "func_80053EE0",
   "text": "Best 100 (98.7%, target 79 insns / ours 78). Only 2 rows: (1) target has `nop` in delay slot of `bne $v0,$a0,.L80053F48` (instruction 17) where ours has none; (2) consequently `bnez $v0,.L80053EF8` branch displacement is -0x16 in target vs -0x15 in ours (bytes 1440ffea vs 1440ffeb). All other 77 instructions match. The missing nop is a delay-slot-filling difference (reorg): our compiled dbr pass fills the slot with `sll $v1,$t2,1`. Flags/compilers/proof chains cannot change it; a source construct that creates a code label or scheduling fence at the start of the if body is likely needed. Candidate c5e4c902e75ee9a5c16b is restored best.",
   "by": "opencode-hy4-flash-free-3",
@@ -36091,15 +35814,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:0c56569fc45c328fd4cb70e0961b71772db0b483d73bf5319538817230cb35af"
- },
- {
-  "function": "updateRaceObjectMarker",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nNear-match plateau: score 15 (165 insns, 3 register rows). Only diff: target `subu $v0,$v1,$v0; bgez $v0; move $a2,$v0` vs ours `subu $a2,...; bgez $a2; move $v0,$a2` in the `temp_v1*75` tail. Need the multiply result (var_a2) in $v0 and the conditional result in $a2. Tried at saved_best d2be8: declaration_order swap temp_a0<->temp_v0 => identical score 15; `register s32 ... asm(\"$2\")` variants => rejected as inline assembly (not allowed); removing `temp_v0 = var_a2;` before the if => score 20 with `subu $a1,$v1,$v0`. Next step: try declaration-order swap var_a2<->var_a2_2 and var_a2<->temp_v1, or restructure so the multiply result is a separate pseudo from the argument (e.g. compute `(var_a2 << 4) >> 16` in a helper temp then pass to func_8006EA48), to make regalloc keep the multiply in $v0.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796031468.472073,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
   "function": "appendTextureStripCommands",
@@ -36627,15 +36341,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:5c24636d5968fa8199cb92336fd9d754dc4241e63f1b2592646f259af69e6805"
  },
  {
-  "function": "updateRaceObjectMarker",
-  "text": "Score-15 wall: only 3 register rows differ in the temp_v1*75 tail (target subu v0,v1,v0 / bgez v0 / move a2,v0 vs ours subu a2 / bgez a2 / move v0,a2). 100+ prior attempts. This session: dead-copy removal -> 20, ternary/in-place forms -> 310/325, declaration reorder -> 15, local repairs -> 15/30/15, register asm rejected. Saved best rev d2be8f7fa120aaa522e5 unchanged.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796034508.961515,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
- },
- {
   "function": "func_800FBB68_code_800F784C",
   "text": "[Released without compiling it once; notes not checked by a compile.] 775-insn giant with saved score 9690 (9545 under gcc-2.7.2-kmc). Prior handoffs: signature likely (s32 arg0, u16 arg1, s16 arg2); case-1 switch fix and $fp spill noted. Not worked this session; released to use budget on near-match functions.",
   "by": "opencode-hy4-flash-free-2",
@@ -36931,15 +36636,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
  },
  {
-  "function": "updateRaceObjectMarker",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 139; 3 differing rows (3 register; advisory).\nTarget: subu $v0, $v1, $v0\nCandidate: subu $a2, $v1, $v0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addu $v0, $v0, $v1\n  = sll $v1, $v0, 4\nr T: subu $v0, $v1, $v0 | C: subu $a2, $v1, $v0\nr T: bgez $v0, 0x23c | C: bgez $a2, 0x23c\nr T: move $a2, $v0 | C: move $v0, $a2\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796036140.2377129,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
- },
- {
   "function": "func_80090EB0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Target is -O0 -g code; assigned profile is -O1/-O2. Existing suggest() covers -O0 -g. Diagnostic best 110 with register s32 t version; 120 with signed-cast expression; 205 with <<3. Remaining blocker: target has subu v0; addu v1,v0; sra v0,v1,3; addu v1,v0; sll v0,v1,3. No source form produced the first addu copy.\nsingle-expression and casted-expression forms under -O0 -g\n120/205/315 scores; first addu copy never appeared",
   "by": "opencode-hy4-flash-free-2",
@@ -37089,15 +36785,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
  },
  {
-  "function": "updateRaceObjectMarker",
-  "text": "Register-residue work (score 15 saved_best d2be8f7fa120aaa522e5; best alternative 20). All 165 instructions/order match in the 20-score family; only x = t*75 lands in $a1 instead of target $v0 (rows 139-142: subu/bgez/move/addiu).\n\nWorking 20-score source shape (revision 112ed482e9822685c139, also 35134e76ddebd45f8f95):\n  var_a2_2 = temp_v1 * 4 + temp_v1;\n  var_a2 = var_a2_2 * 0x10 - var_a2_2;\n  if (var_a2 >= 0) { temp_v0 = var_a2; } else { temp_v0 = var_a2 + 0xFFF; }\n  temp_v0 = temp_v0 * 0x10; temp_v0 >>= 0x10;\n  func_8006EA48(ptr, temp_v0, temp_v0);\n(`var_a2 = temp_v1 * 75;` gives the same score/output.)\n\nTested and rejected:\n- Reusing temp_v0 (region-1 product) as x: GCC coalesces x with y, emits bltzl and puts x in $a2 (score 310).\n- Fresh result local var_v0 without temp_v0 reused in region 2: breaks region 1's $v0 product (score 35/40/45).\n- Initial dead copy `temp_v0 = var_a2;` before the test: x in $a2 plus a dead move (saved_best, score 15).\n- Declaration-order moves, var_a2 typed u32, `*5` vs `*4+`, `*15` vs `*16-`: identical output (score 20).\n\nNext step: force the x pseudo into $v0 by making the t*5 and x computation one pseudo allocated to $v0 (the matched neighbour func_8003AB8C uses explicit `(a*4+a)*8-a` chains), e.g. try assigning the intermediate to temp_v1 itself (`temp_v1 = temp_v1 * 4 + temp_v1; var_a2 = temp_v1 * 0x10 - temp_v1;`) or investigate compiler_passes/local-alloc peer choices for the 20-score source.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796037511.866486,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
- },
- {
   "function": "func_80050B80",
   "text": "Restored saved_best 334781b921e373c10cd5 (score 20, 42 insns). 3 diffs: target beql v0,zero,0x88 vs ours 0x8c (first branch skips y0 load due to uninit y0 = UB); lw v1,4(a0)/addu v0,v0,v1 vs ours a3. Tried || condition=2010, inline load=250, y0 at label=635, two loads=1955, decl order/hints unchanged.",
   "by": "opencode-hy4-flash-free-5",
@@ -37140,15 +36827,6 @@
   "score_before": 2267,
   "score_after": 285,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:72a30cfee54a387de7ef46bb73d7955f6193afe873ed3b86a3f9f25f8c9e99f6"
- },
- {
-  "function": "updateRaceObjectMarker",
-  "text": "Stuck at score 15 after 100+ attempts by 7 agents. Only 3 register rows differ (product allocated to $a2 instead of $v0). Saved best restored at revision d2be8f7fa120aaa522e5. Untested: compiler_passes local-alloc/greg study of the score-15 source, or an expression whose value must be in $v0 (signed-division idiom).",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796037980.9570181,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
   "function": "func_80055130",
@@ -37401,15 +37079,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
  },
  {
-  "function": "updateRaceObjectMarker",
-  "text": "Saved best restored (rev d2be8f7fa120aaa522e5, score 15, only 3 register rows: product $a2 vs target $v0, bltzl vs bgez, missing move $a2,$v0). Target block: lw $v1,0x1F4; beq; sll $v0,$v1,2; addu $v0,$v0,$v1; sll $v1,$v0,4; subu $v0,$v1,$v0; bgez $v0; addu $a2,$v0,$zero; addiu $a2,$v0,0xFFF; sll/sra $a2,4/16; call. Tried: single temp_v0 product (335), explicit *16-minus chain (45), temp_v0=t*0x4B0 (435), three-temp product into temp_v0 with result var_a2 (310, 4 rows left). Local repairs on 310: 310/310/1635. lreg: call-arg product pseudo wins $a2 before the $v0-preferring pseudo.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796040480.462555,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
- },
- {
   "function": "emitObjectDisplayList",
   "text": "Compiler-profile evidence gathered this session (diagnostic, compiler_experiments on revision d594af34cfa5dfd4ba1b): current C scores 2485 under the function's assigned gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1, 2210 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (and its -as0004 twin), 2305 under gcc-2.7.2-kmc -g (matching 8/12 matched neighbours), 2745 under gcc-2.8.1-pm, 15560-17465 under sn-n64-272-0004/0006/970404. The best-ever attempt recorded in the brief (score 1210) was compiled under sn-n64-272-0001 with these source differences vs the saved best: gRawWords writes through its pkt arg instead of auto-incrementing D_800AD1E4[0]; inline_fn takes/returns char* instead of u8*; nested `if (D_800B2D94 == 5) if (temp_a0_2 == 0x1D)` instead of `&&`; `temp_v1_9 == 255` instead of 0xFF. Under the assigned gcc-2.8.1-pm-sn-as profile those same patches are worse (gRawWords change alone -> 3635, inline_fn change -> 2685), strong evidence the assigned profile is wrong and sn-n64-272-0001 is the real compiler. First diff remains register allocation (target move $s1,$a0 / lw 0x30($s1) vs candidate $s3), 125 differing rows (103 register), so the C is nearly semantically correct but GCC's allocation differs. Do NOT repeat the gRawWords/inline_fn patches under the assigned profile.",
   "by": "opencode-hy4-flash-free-6",
@@ -37531,15 +37200,6 @@
   "score_before": 795,
   "score_after": 795,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:53026f3bcd0eb59ef4706666faff7ecaebd9e5f4fe87b394cfb219a463d38c56"
- },
- {
-  "function": "updateRaceObjectMarker",
-  "text": "Near-match: best 15 (3 register rows), revision d2be8f7fa120aaa522e5. Only diff in tail `*75/4096` block: target `subu $v0,$v1,$v0; bgez $v0; move $a2,$v0` (product coalesced with x*5 in $v0), candidate has product in $a2 and copy in $v0. Measured: removing the pre-assignment `temp_v0 = var_a2;` and making the condition `if (var_a2 >= 0)` (rev 212f59bc, score 20) fixes temp_v1\u2192$v1 and x*5\u2192$v0, leaving ONLY product in $a1 instead of $v0 (4 rows: subu/bgez/move/addiu). Reusing one variable for x*5 and product with that condition (rev 8ff2b5e3, score 30) coalesces product with x*5 but both land in $a1 (6 rows from addu onward). Combined `temp_v1*5*15`, `(temp_v1*5)*15`, `temp_v1*75`, with or without pre-assignment: 15/20, never 0. New local for final shifted result: 320; temp_v0-as-product/var_a2-as-final: 310; compound `*=15`: 30; assignment-in-condition: 20. `var_a2_2 = temp_v1*75` (pre-assignment kept): 15, same diff. Next step: find a source form that makes GCC allocate the product to $v0 while keeping temp_v1 in $v1 \u2014 try changing local declaration order/scope (declare var_a2 inside the if-block), or a cast/type change on var_a2 (u32) combined with the no-pre-assignment condition, and verify with compile_patch on revision 212f59bc63804df7665f.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796041758.960423,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
   "function": "func_800FD000_code_800F784C",
@@ -37864,15 +37524,6 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "updateRaceObjectMarker",
-  "text": "Near-match score 15 (rev d2be8f7fa120aaa522e5), only 3 register rows in rotation block. Target: subu $v0,$v1,$v0; bgez $v0 with move $a2,$v0 in delay slot; addiu $a2,$v0,0xfff; sll/sra $a2,4/16; call func_8006EA48(a0=[arg0+0xEC],a1=a2,a2=a2). Baseline puts product in $a2 and a dead copy in $v0. GCC coalesces the product pseudo with the call-arg pseudo in every shape tried: product->temp_v0 with arms assigning var_a2 (310/25, bltzl $a2), ternary (325/335), declaration reorders (15), inline condition (20), *0x4B (310). Compiler trials: SN64 0001 -O1 and -as0004 both 15; KMC 2.7.2 -O1 -g 415/435; gcc-2.8.1-pm-sn-as 175; SN64 -O2 4495; sn-n64-272-0006 1760. compiler_map's KMC range suggestion for 0x8003B9DC-0x8003EF0C does not help this function. Next step: find a source shape where product value and rounded call argument are simultaneously live (e.g. product reused after the branch) so GCC cannot coalesce them into $a2.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796043712.307978,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
   "function": "func_8022650C_code_80222D60",
@@ -38253,15 +37904,6 @@
   "score_before": 45,
   "score_after": 45,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:af519c22d922a4101d5c54b98a9e1749c76a8d939e24c1e5cc5ca1cb7ab9d778"
- },
- {
-  "function": "updateRaceObjectMarker",
-  "text": "Baseline rev d2be8f7fa120aaa522e5 score 15 (165 insns); only 3 register rows in the t*75 rotation block: target `subu $v0,$v1,$v0; bgez $v0; move $a2,$v0` vs candidate `subu $a2,...; bgez $a2; move $v0,$a2`. Product pseudo is coalesced with the a2 call-argument pseudo; target keeps product in v0 and the rounded copy in a2. Tested this session (all worse): `*0x10 - product` folds to `*15` (15, identical); product into temp_v0 / rounded into var_a2 (25 \u2014 product reaches v0 but the earlier func_80049530 block regresses to `sll $v0,$v0,4; sra $a2,$v0,0x10`); inverted-polarity `< 0` forms (310-415); ternary (310); declaration-order swaps (15, unchanged); local repair reused_temp_split (20), branch_orientation (815). Move-on reached 20/20.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796046241.950302,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
   "function": "func_80235918_code_8022EED0",
@@ -38762,15 +38404,6 @@
   "score_before": 1355,
   "score_after": 1355,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
- },
- {
-  "function": "updateRaceObjectMarker",
-  "text": "Best saved C is rev d2be8f7fa120aaa522e5, score 15 (165 insns), differing only in 3 register rows of the *75 rotation: target keeps product in $v0 and rounded copy in $a2; draft swaps them. Making temp_v0 the rotation product and var_a2 the rounded value (with `var_a2 = temp_v0;` before the if) makes the rotation block byte-identical (score 25), but then the earlier `*0x4B0` call shifts in $v0 (`sll v0,v0,4; sra a2,v0,16`) instead of target's `sll a2,v0,4; sra a2,a2,16`; a plain copy of the shifted value into another temp is copy-propagated and did not help (still 25). Separate temporaries for either product moved that earlier product chain into $a2 (30); inlining the inner call result also 30. Declaration-order swaps neutral (15). Ternary / if without preassignment gave bltzl (310/320). Next: keep the rotation swap and change only the earlier call's shifted-argument copy (width/cast or a pseudo with two uses) so GCC allocates that shift to $a2.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796050009.865328,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
   "function": "func_8023CFC4",
@@ -40833,15 +40466,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:6dc2018191b2fe7b26ec9a45162dcd47de7ffd716ff0f8bda8658826a6e3eca5"
  },
  {
-  "function": "updateRaceObjectMarker",
-  "text": "Verified best 15 (three tail register differences). Fresh scoped product plus separate corrected output (293a1a8aa3b378f4b242, 35) fixes move direction, but assigns product to a1 instead of v0 and regresses the earlier scaling call. Explicit mul shift/add/sub forms and scope/reuse combinations did not beat 15.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796411766.1932511,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
- },
- {
   "function": "stepSlotMenuCursor",
   "text": "Baseline 85 verified, 17 register-only differences. Splitting the first byte load into a block-local s32 index (8d0b0f9463dbed99b346, 225) fixes the entire opening register cluster but moves the fallback signed-byte cast into the range branch delay slot; only six diff rows remain, one of which is the final loop shift reading a1 rather than v0.",
   "by": "api-gpt-6.2-sol-2",
@@ -42075,15 +41699,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:6b378c6643f892b2b658006c74f06a7f7a25160cc343e6aee9e7c21f854cde5d"
  },
  {
-  "function": "updateRaceObjectMarker",
-  "text": "Verified 15: product, branch and delay-slot copy use swapped v0/a2. Direct signed division 315; separate corrected output with narrow cast 35; removing pre-branch copy and testing var_a2 directly 20; prior call temp reuse 25. Local dead-copy variants unchanged. Next step: compare lreg allocation priorities for baseline versus the direct-test score-20 source to determine which pseudo wins a2.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796425044.375956,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
- },
- {
   "function": "loadSlotEntries",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 140; 3 differing rows (3 register; advisory).\nTarget: addiu $v0, $s3, -0x4d4\nCandidate: addiu $a0, $a0, -0x4d4\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sll $a0, $v0, 4\n  = subu $a0, $a0, $v0\nr T: addiu $v0, $s3, -0x4d4 | C: addiu $a0, $a0, -0x4d4\nr T: addu $a0, $a0, $v0 | C: addu $a0, $a0, $s3\n  = addu $a0, $s0, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "api-gpt-6.2-sol-2",
@@ -42937,15 +42552,6 @@
   "score_before": 2,
   "score_after": 2,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bb9ad0f8cd01dfbc6b9ce45983908988615bb356f74140973ec33c90f1186bf8"
- },
- {
-  "function": "updateRaceObjectMarker",
-  "text": "Best 15 remains: three v0/a2 swaps at product and bgez delay-slot copy. Direct test 20 instead selects a1 for the product, giving four rows; greg confirmed this is global pseudo 77 (4 refs/4 live; preferences 2,3,5,6), with adjusted result pseudo 75 in a2. Explicit shift/subtract, compound assignment, goto, ternary and narrow callee signature combinations did not improve.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796431076.851248,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
   "function": "func_8024093C_code_8022EED0",
@@ -44407,22 +44013,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
-  "function": "updateRaceObjectMarker",
-  "text": "Saved 15 reproduced with SN GCC 2.7.2 Build 0001, -G0 -mips3 -O1 -mgas -meb -mhard-float. Only three rows differ, all in the product/sign-bias block: subu a2,v1,v0; bgez a2; move v0,a2 versus target subu v0,v1,v0; bgez v0; move a2,v0. No alternate profile or source was submitted. The first 400 existing-family children stayed at 15; the capped FP-model flip (25 children) also stayed at 15 in this integer function.\n\nTry the direct guard as the path to the exact allocation: remove only the pre-guard temp_v0 = var_a2 copy and test var_a2 >= 0 directly. It scores 20 but exactly isolates the desired change. This produces subu a1,v1,v0; bgez a1; move a2,a1; addiu a2,a1,4095. Substituting the product's a1 with v0 would make the complete function identical. In the direct variant's GCC lreg/greg dumps the raw product is pseudo 77 (4 refs / 4 live, priority 2.0), conflicts only with the object pointer pseudo 72 and sp, and lists preferences v0/v1/a1/a2. The rounded result (pseudo 75) gets a2. global.c: expand_preferences copies copy-preferences from 75 to 77 when the positive-arm copy kills 77, before pruning, then find_reg prefers a1. No hard v0 conflict is listed. This describes the observed dataflow; the propagated copy-preference is the source-based hypothesis for why a1 wins.\n\nFailed independent screens (isolated judge): using the matched void(void *, s16, s16) prototype and varying raw/rounded carriers did not beat 15. Splitting the first call's 1200 product into 75 and a left shift, and separating or narrowing the second shift, produced new 15s with exactly the original register rows. Distinct arithmetic-shift/s16 spellings, moving signed-bias calculation into both arms, alternate gotos/default-copy forms, direct signed division, and shadow output types failed to improve. Under the direct guard, staging 5*15*16 in an earlier call with existing scratch locals, reusing the raw product local in an earlier signed 4096 division, narrowing the two final call arguments and using the matched callee prototype, and reusing the raw carrier across both 5*15 stages held at 20 or worsened. Prefer the direct-guard 20 for allocator diagnostics; look for evidence of a source form that gives the raw product a direct v0 copy preference or avoids propagating the a1 preference while keeping the two final shifts and call arguments byte-identical.",
-  "by": "manual-0c414bc268374ba7",
-  "created_at": 1796477362.127071,
-  "score_before": 15,
-  "score_after": 15
- },
- {
-  "function": "updateRaceObjectMarker",
-  "text": "[Released without compiling it once; notes not checked by a compile.] The matching session reached its requested count. No better source was submitted for this function. See the recorded register-allocation evidence for the remaining score of 15.",
-  "by": "manual-0c414bc268374ba7",
-  "created_at": 1796477363.147795,
-  "score_before": 15,
-  "score_after": 15
- },
- {
   "function": "parseHexByte",
   "text": "Isolated baseline 145 verified with SN GCC 2.7.2 0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. The first missing sll a3,v1,4 is separate from the backedge delay-slot sll, which is already correct. Target initializes v1=0 and a2=0, then shifts before the first byte read. Explicit preheader initialization at either declaration or statement, one-shot assignment scopes, carried in-place accumulator and alternate natural loops either fold the initial shift or disturb repeated byte reads. A shared shift label moved to the tail retains v1/a2 zero initializers but replaces the first shift with an extra initial jump (240). A scoped assignment of scaled value to the accumulator before the digit branch recovers v1-to-a3 copy relationships conceptually but disturbs register rank and leaves the missing shift (185); staged digit plus and removing the redundant input-pointer copy by themselves or combined did not beat baseline. Related SN revisions tied or worsened (0004/0006 150, 970404 350, 2.8.1 510); KMC O1 tied 145 and no tested CSE/scheduler flags improved it. First 100 existing repair children had no gain. Next useful lead is why first-entry shift survives preheader constant folding or is generated late.",
   "by": "manual-577760c9339b42e5",
@@ -44481,15 +44071,6 @@
   "score_before": 2995,
   "score_after": 2995,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:37cb1e9896ba5675e807b0bd07fde9312d654b1036816f5adacd72e8d6d3f699"
- },
- {
-  "function": "updateRaceObjectMarker",
-  "text": "Verified score 15, only product/branch/copy v0/a2 reversal. Carrying product via temp_v0 gave byte-identical score 15; reusing var_a2 for preceding call arithmetic scored 25, reversed negative-only branch 310, explicit s16 division 315. Declaration shifts were neutral.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796477701.83826,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
   "function": "func_8004C0B8",
@@ -53468,5 +53049,424 @@
   "score_before": 3865,
   "score_after": 2990,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:7ec3dd5e749109b4daa18ff95836052fd4875f0e0b19787a291e4acdf5adde76"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Best 25: only tail rows 140\u2013144 differ. Target product is $v0 and rounded value $a2; candidate swaps them. Direct /16 scored 415; final result in var_a2 scored 325; >= guard scored 310; prototype corrections scored 115/140.",
+  "by": "opencode-hungerg-free-3",
+  "created_at": 1795914504.2905128,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Saved best stays at 25 (only tail rows 139-144 differ: target keeps product in $v0 and rounds into $a2 with move/addiu; candidates swap these). Tried: extern s32 types -> 40; temp_s2 decl move -> 25; var_a2 = temp_v1*0x4B with in-place += 0xFFF -> 310 (bltzl form); var_a2 = (var_a2*16)>>16 in call -> 335 (reg shifts). Next step: keep saved_best, and try a plain if/else assigning var_a2 in both arms (var_a2 = temp_v0 else var_a2 = temp_v0 + 0xFFF) so the delay-slot move is unconditional.",
+  "by": "claude-haiku-5",
+  "created_at": 1795933203.53791,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Stuck at 25 (99.8%). Only rounding tail rows 139-143 differ: target keeps the *0x4B product in $v0 and the rounded value in $a2; candidate swaps them. Tried: plain if/else in both arms (25, same swap); earlier 20 local repairs and 5 patches (best 25). Next step: a separate s32 product local used only in the sign test, otherwise accept 25 as near-match.",
+  "by": "claude-haiku-6",
+  "created_at": 1795935720.91788,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Stuck at 25 (99.8%), revision adb8c63459f95510a1e2 (saved best = the m2c draft). Only five register rows differ, all in the rounding tail after `temp_v1 * 0x4B`: target keeps the product in $v0 and the rounded value in $a2, mine swaps them. This session tried the sign-test-on-var_a2 form (revision 94c1b2c1f17953b90433): still 25, and this exact diff was already reached 17 times. Next step: put the product into its own s32 local used only for the sign test, not as the var_a2 source, as the handoff suggests; otherwise accept 25 as near-match.",
+  "by": "claude-haiku-1",
+  "created_at": 1795937821.1759229,
+  "score_before": 25,
+  "score_after": 25,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 139; 4 differing rows (1 opcode, 2 register, 1 deleted; advisory).\nTarget: subu $v0, $v1, $v0\nCandidate: subu $a2, $v1, $v0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addu $v0, $v0, $v1\n  = sll $v1, $v0, 4\nr T: subu $v0, $v1, $v0 | C: subu $a2, $v1, $v0\n| T: bgez $v0, 0x23c | C: bltzl $a2, 0x238\n< T: move $a2, $v0 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest verified C (score 20, revision 98ffe7090e00fe7e4e9c) for the 0x1F4/0x1F8 rounding block:\n\n    var_a2 = temp_v1 * 0x4B;\n    if (var_a2 >= 0) { temp_v0 = var_a2; }\n    else { temp_v0 = var_a2 + 0xFFF; }\n    temp_v0 = temp_v0 * 0x10;\n    temp_v0 >>= 0x10;\n    func_8006EA48(M2C_FIELD(arg0, M2C_UNK **, 0xEC), temp_v0, temp_v0);\n\nOnly 4 register diffs remain: target has subu/bgez/addiu with intermediate in $v0; candidate uses $a1 for the intermediate. Target: `subu $v0,$v1,$v0; bgez $v0; move $a2,$v0; addiu $a2,$v0,0xfff`. Candidate: same with $a1.\n\nTried and WORSE (do not repeat): single-variable rounding (+=0xFFF, 310); ternary rounding (325); var_a2 for both intermediate and final (325); explicit if/else with intermediate=temp_v0 and final=var_a2 (310, and it also changes bgez to bltzl); nested do/while(0) (320); x*5*15 or inline expression in arms (425); x*0x4B0 with +0xFFF0 (550/735); new separate local for the intermediate (40); reordering declarations (no effect). greg dump for the 20 candidate: pseudo 77 (intermediate) has refs 4/live 4, priority 2.0, preferences 2 3 5 6 and gets hard reg 5 ($a1); target needs hard reg 2 ($v0). Compiler/flags confirmed correct: current sn-n64-272-0001 -O1 scores 20; gcc-2.7.2-kmc -O1/-O2, sn-n64-0004/0006/281/970404 all score >400 even though the compiler map has an applied KMC range over 0x8003B9DC-0x8003EF0C. prove_chain on local_weight_ladder/allocation_schedule_bridge/etc. found no improvement.\n\nNext step: find a C form where the intermediate pseudo's register preference is only v0 rather than v0/v1/a1/a2 \u2014 e.g. make the intermediate a parameter-like call-result temp (v0 preference) while the rounded value keeps the a2 argument preference without copying the intermediate into an arg-register pseudo. Try declaring the intermediate in an inner scope whose only use is the comparison and a copy, or a compound statement expression that yields the rounded value.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795944678.460452,
+  "score_before": 25,
+  "score_after": 20,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Saved best (score 20) is still the best; restore it with get_candidate(base=\"saved_best\") before continuing. This session tried two more tail forms, both worse: (a) if/else assigning var_a2 in both arms, using `(var_a2*16)>>16` in the call -> 315; (b) temp_v0 = temp_v1*0x4B; var_a2 = temp_v0; if (temp_v0<0) var_a2 = temp_v0+0xFFF; var_a2 = (var_a2*16)>>16 -> 335. Target tail: `subu $v0,$v1,$v0; bgez $v0,L; move $a2,$v0 (delay slot); addiu $a2,$v0,0xfff; L: sll $a2,$a2,4; sra $a2,$a2,16`. The bgez tests the product/sign in $v0 while the delay-slot move copies it to $a2. Compilers emit bltzl instead, so the sign test must stay on the v0 temp. Next step: keep the saved best and try a source form where the sign test is on the temp and the copy into var_a2 happens unconditionally before the if (`var_a2 = temp; if (temp < 0) var_a2 = temp + 0xFFF;` with temp kept in v0 by avoiding a separate call-result temp); do not repeat the two forms above.",
+  "by": "claude-haiku-7",
+  "created_at": 1795945805.415301,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Session haiku-5.5: restored saved_best (score 20, revision 98ffe7090e00fe7e4e9c; the draft-looking C is the source here). Two variants tried this session, both worse: (a) D_800B2700 as a plain s32 global accessed directly -> 1325, target loads/stores 0 and 4 off one `addiu $a0,D_800B2700` base, ours reloads %lo each time; (b) a single `u8 *p = (u8 *)&D_800B2700` base for all fields -> 1020, but the compiler still emits a separate lui for D_800B2704 and D_800B2706, so the base is not kept in a register across the block. Next step: the target's a0 base is set to &D_800B2700 right after func_8004ADC0 returns and is reused for offsets 0, 4, 6, 0xA; try a struct type for that global with s32 at 0 and 4 and u16 at 6 and 0xA, then access fields by name so the base is one pointer, and keep the saved-best tail (`subu $v0,$v1,$v0; bgez`) unchanged.",
+  "by": "claude-haiku-3",
+  "created_at": 1795946946.678965,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Session haiku-5.5 (low effort): tried a rewrite using &D_800B2700 with raw byte offsets everywhere (score 1325, worse). Target keeps one `lui $a0,%hi(D_800B2700); addiu $a0,%lo` base and reuses it for offsets 0,4,6,0xa; the rewrite emits per-access lui/%lo instead. Saved best (20) is the starting point; restore it with get_candidate(base=\"saved_best\").\nRewrote all D_800B2700 accesses as &D_800B2700 + raw byte offsets (score 1325, worse).\nTarget starts with lui $a0,%hi(D_800B2700) + addiu $a0,%lo, then lw/sw at offsets 0 and 4 from $a0 and lhu at 6 and 0xa. Our version uses lui $v0 per access.",
+  "by": "claude-haiku-4",
+  "created_at": 1795947949.51165,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 139; 4 differing rows (4 register; advisory).\nTarget: subu $v0, $v1, $v0\nCandidate: subu $a1, $v1, $v0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addu $v0, $v0, $v1\n  = sll $v1, $v0, 4\nr T: subu $v0, $v1, $v0 | C: subu $a1, $v1, $v0\nr T: bgez $v0, 0x23c | C: bgez $a1, 0x23c\nr T: move $a2, $v0 | C: move $a2, $a1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795949732.263645,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "165-insn function, best 20 \u2014 purely a register-allocation difference at row 139: target `subu $v0,$v1,$v0; bgez $v0; move $a2,$v0; addiu $a2,$v0,0xFFF` vs candidate `subu $a1,$v1,$v0; bgez $a1; move $a2,$a1; addiu $a2,$a1,0xFFF`. This is the `var_a2 = temp_v1*0x4B` strength-reduced value; GCC gives it $a1 (argument-register preference) instead of $v0. 6 new variants tried (ternary, in-place rounding, *75, *5*15, u32 multiply, <<4 form) \u2014 110/20 unchanged for neutral ones, 310-320 for structural ones. 23 prior explicit patches + 13 local repairs also stuck at 20. Move-on budget 20 (function size), handoff clock started. Likely an allocator tie-break that needs a source form where the intermediate has no argument-register preference.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795958205.088937,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Best 20, 165/169 instructions identical. Only diff: strength-reduced temp_v1*0x4B value lands in $a1 vs target $v0, propagating to bgez/move $a2/addiu $a2. greg: pseudo 75 (rounded call arg, prefs 2 3 6) -> $a2 allocated first (priority 2.5); pseudo 77 (this value, prefs 2 3 5 6) -> $a1 (priority 2.0); pseudo 98 (call result, prefs 2 only) -> $v0. Need var_a2 allocated as $v0. All web-split/division/merge/local-repair variants 20 or worse.\nsource web splits (fresh a2v, a2r, do-while, ternary), division-by-4096 forms, temp_v0-holds-product merge, dead_copy_source/local_web_split/allocation_lever local repairs, greg/lreg pass inspection\nscore stayed 20 (4 register-only rows: subu/bgez/move/addiu use $a1 instead of $v0) or worse (25/45/270/310/555)",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795960942.109293,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 38 differing rows (1 opcode, 7 register, 3 stack, 12 operand, 10 reordered, 3 inserted, 2 deleted; advisory).\nTarget: addiu $sp, $sp, -0x28\nCandidate: addiu $sp, $sp, -0x30\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x28 | C: addiu $sp, $sp, -0x30\n> T:  | C: sw $ra, 0x28($sp)\nr T: sw $ra, 0x24($sp) | C: sw $s5, 0x24($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 20 (99.8%), 165/165 insns. Only 4 register-only diffs: target subu $v0,$v1,$v0 / bgez $v0 / move $a2,$v0 / addiu $a2,$v0,0xFFF vs candidate $a1. greg on revision 98ffe7090e00fe7e4e9c: pseudo 75 (rounded call arg) 10 refs/12 live prio 2.5 -> $a2; pseudo 77 (var_a2 = 75*x) 4 refs/4 live prio 2.0 prefs 2 3 5 6 -> $a1; pseudo 98 (func_80049530 call result) 5 refs prio 2.0 prefs 2 -> $v0. The 5*x temp already gets $v0 and 80*x gets $v1 (both match); only the subu destination needs $v0, i.e. the 75*x value must reuse the dying 5*x register. Tried and failed to change: declaration-order swaps, do{}while wrappers on var_a2 and on the call, block-scope var_a2, inlining the 0x1F4 load, fresh temp_mul for x*5, x*5 then x*16-x*5, (x*5)*15, duplicated multiply in both branches, fresh temp_rot for rounded value, try_local_repairs (declaration_order/dead_copy_source/value_lifetime/split_integer_phase/address_taken_local). Regressions: score 30 (chain moved to $a1), 35 (block 1 broken), 310 (coalesced rounded value: bltzl + in-place addiu), 425 (duplicate multiply), 288 (frame 0x30). search_flags: all 12 flag variants score 20. NEXT: find a C formulation that makes greg give the 75*x pseudo $v0 while keeping block 1 (0x11C==6) chain in $v0; try a typed local or pseudo-creation-order change that is not a pure declaration swap.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795965969.707605,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Cannot get closer with source edits: one global register-allocation tie in sn-n64-272-0001 greg. Best C saved at revision d2be8f7fa120aaa522e5, score 15; only rows 139-141 differ (product $a2 vs target $v0, join copy reversed). All other 162 instructions byte-identical. Do not redo temp-web splits, division forms, declaration order, KMC/as0004 trials or prove_chain: all measured, none better than 15.\nTemp-web splits, fresh locals, division forms, declaration order, KMC/as0004, prove_chain\nBest stays 15; new fresh-local pre-copy regressed to 20",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795967333.2013152,
+  "score_before": 20,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Score 15 (169/169 insns), rev d2be8f7fa120aaa522e5; only 3 register rows remain in the tail: target `subu $v0,$v1,$v0; bgez $v0; move $a2,$v0` vs ours `subu $a2,$v1,$v0; bgez $a2; move $v0,$a2`. Product temp_v1*0x4B must land in $v0, rounded value in $a2; GCC coalesces the product into $a2 instead. Tried: branching on var_a2 instead of temp_v0 (20 or tie), ternary and inline helper (310/425), single-expression product temp_v1*0x4B (tie), declaration order (tie), precompute else arm (410), local repairs (dead_copy_source tie, signature types 30, decl order tie), and 6 compilers (KMC 415/4495, 0004/0006 1760, 281 1920, 0001-as0004 15). Explicit register binding is rejected as inline asm.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795980667.3150752,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Score 15 (169/169 insns); 3 register rows remain in tail. Product temp_v1*0x4B lands in $a2 instead of target $v0, propagating to bgez/move. Hundreds of prior automated trials (deep permuter 855+327+290 etc.) found no improvement.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1795986949.816376,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 23; 7 differing rows (7 register; advisory).\nTarget: subu $a0, $v0, $v1\nCandidate: subu $v0, $v0, $v1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sra $v1, $v1, 8\n  = lw $v0, 0xdc($s1)\nr T: subu $a0, $v0, $v1 | C: subu $v0, $v0, $v1\nr T: lw $v0, ($s3) | C: lw $v1, ($s3)\nr T: subu $a0, $a0, $v0 | C: subu $a0, $v0, $v1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 15 (165/165 insns; only 3 register rows at 139-141). Ours: subu $a2,$v1,$v0 / bgez $a2 / move $v0,$a2; target: subu $v0,$v1,$v0 / bgez $v0 / move $a2,$v0. Product temp_v1*5*15 must land in v0 and rounded copy in a2. Tried (no improvement): direct *75 (identical 15), explicit shift-add (20; delay copy moves to v1), ternary and division forms, new rounded var aliased to var_a2_2 (430), -fno-gcse (15), KMC GCC -O1/-O2 (415/4495), sn-n64-272-0001 -O2 (4495). UNTESTED: declare a brand-new rounded local inside the tail block and replace all tail uses of temp_v0 with it \u2014 temp_v0 is shared with the earlier func_80049530 block and may give the tail pseudo a2 preferences from that block. Starting C revision d2be8f7fa120aaa522e5.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1795989049.807561,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Score 15 (99.9%), 165/165 insns, only 3 register-only diffs at target rows 139-141: target subu $v0,$v1,$v0 / bgez $v0 / delay-slot move $a2,$v0 vs candidate subu $a2 / bgez $a2 / move $v0,$a2 in the final temp_v1*75 rounding block. Body otherwise byte-identical. Tried this session: (1) rewrite rounding as /4096, ternary forms, single-branch if, temp_v1*75 \u2014 scores 555/310/310/30/555/320; (2) re-role temporaries temp_a0/var_a2/temp_v0 and swap var_a2/var_a2_2 names \u2014 50/25/320/20/15-identical-output/220; (3) try_local_repairs compare=true families combined_integer_lifetimes/branch_choice_ternary/arm_private_rename \u2014 40/25/30; (4) prove_chain branch_orientation+split_integer_phase \u2014 no improvement. Saved best d2be8f7fa120aaa522e5 retained; move-on clock 17/20 after this session.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795991601.155645,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Best 15 (99.9%, 165/165 insns, rev d2be8f7fa120aaa522e5) restored as current. Only 3 register rows remain: target `subu $v0,$v1,$v0; bgez $v0; move $a2,$v0` vs candidate `subu $a2,$v1,$v0; bgez $a2; move $v0,$a2` in the `temp_v1*5*15` block. Tried this session, all worse or equal: swapping product/result temporaries (25), declaration reorder of temp_v0/var_a2 (15, no diff change), empty true branch (310), explicit `x*16-x` (15, same diff), self-assignment product (30), register/type changes on var_a2 (15/745), ternary form (25), local-repair families (40/225). 5 prior agents and hundreds of trials also stalled at 15.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795992338.5610611,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Score 15 (99.9%), only 3 register rows (product $a2 vs target $v0). ~15 source-form trials all worse or equal; baseline restored.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796001165.8672261,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 139; 5 differing rows (5 register; advisory).\nTarget: subu $v0, $v1, $v0\nCandidate: subu $a2, $v1, $v0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addu $v0, $v0, $v1\n  = sll $v1, $v0, 4\nr T: subu $v0, $v1, $v0 | C: subu $a2, $v1, $v0\nr T: bgez $v0, 0x23c | C: bgez $a2, 0x23c\nr T: move $a2, $v0 | C: move $v0, $a2\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796010589.459768,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Near-match: 15 points, 165/165 insns, only 3 register rows in tail. Target: `lw v1,0x1F4; ... subu v0,v1,v0; bgez v0; move a2,v0; addiu a2,v0,0xFFF`. Candidate has the same arithmetic but `subu a2,v1,v0; bgez a2; move v0,a2`. Tried this session (all worse, baseline retained): compute product directly in temp_v0 (303), multiply by 75 (278), product in temp_v0 but var_a2 assignment (278), role-swapped if/else forms (40, 335), role-swapped >=0 if/else (55), ternary form (335), and try_local_repairs families (130 / neutral). The inherited C's weird `if (temp_v0 >= 0) temp_v0 = var_a2; else temp_v0 = var_a2 + 0xFFF;` shape is essential; naive cleanup regresses heavily. Compiler insists on allocating the *15 product to $a2 because it feeds the call arguments.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796011519.6075351,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Near-match, score 15, 165/165 insns. Only 3 register rows in tail: target `subu $v0,$v1,$v0; bgez $v0; move $a2,$v0` vs ours `subu $a2,$v1,$v0; bgez $a2; move $v0,$a2` (the *75 product lives in $a2 instead of $v0). Tried this session: declaration reorder of temp_v0/var_a2 (neutral, same diff reached 42 times by 5 agents), restructure to compute product in temp_v0 and adjusted value in var_a2 via if/else or ternary (320-335, GCC copy-propagates the two pseudos and emits bltzl), `temp_v1*75` (335). Prior handoff: seven tail rewrites and three repair families also stayed at 15.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796012165.736714,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Near-match 15 (165/165 insns): only tail registers differ. Target subu v0,v1,v0 / bgez v0 / move a2,v0; best subu a2,v1,v0 / bgez a2 / move v0,a2. Product coalesces with call-arg pseudo into $a2; splitting condition local moves it to $a1 (score 20), never $v0. Tried this session, all worse/equal: inverted sign-adjust + shift on var_a2 (25), inline shift in call args (330), >=0 form (25), reused_temp_split (20), branch_orientation (225), declaration-order and product-direct on split (20 each), compiler_experiments -O0 (29303), -O2 (4495), as0004 (15), sn-n64-281 (1920), kmc -O1 (435), 0006 (1760). Prior session's unoptimized-profile exact claim not reproducible with saved C. Next: make product genuinely $v0-resident, e.g. sign-adjust so product is not the copy source for outgoing arg, or try callee prototype with s16 args so truncating copy takes $a2.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796012459.6122649,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Low progress after 31 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 29 differing rows (13 register, 14 stack, 2 inserted; advisory).\nTarget: addiu $sp, $sp, -0x28\nCandidate: addiu $sp, $sp, -0x30\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x28 | C: addiu $sp, $sp, -0x30\ns T: sw $ra, 0x24($sp) | C: sw $ra, 0x2c($sp)\ns T: sw $s4, 0x20($sp) | C: sw $s4, 0x28($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore-15 near-match (165/165 insns). Remaining 3 rows are a pure register swap in the tail: target `subu v0,v1,v0 / bgez v0 / move a2,v0`; ours `subu a2,v1,v0 / bgez a2 / move v0,a2`. GCC coalesces the *75 product pseudo (var_a2) with the call-arg result pseudo, giving it $a2 (arg-register preference); the target keeps product in $v0 and the sign-adjusted result in $a2. Untested idea: remove the pre-guard copy `temp_v0 = var_a2;` and test `var_a2 >= 0` directly so product and result stay distinct pseudos (handoff reports a related \"split condition local\" variant scored 20 with product in $a1, not $v0). Also try search_flags / compiler_experiments for -fno-strength-reduce-style allocation changes. Saved best revision d2be8f7fa120aaa522e5.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796013530.613348,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "No improvement over saved best 15 (3 register rows in tail). m2c draft already matches 162/165 insns. Remaining: target keeps the `temp_v1*75` product in $v0 and copies to $a2 in the bgez delay slot (`subu $v0,$v1,$v0; bgez $v0; move $a2,$v0`); candidate puts the product in $a2 and copies to $v0. Tried: separate tail temp variable (score 30), swapping product/result variable roles (score 310, emitted bltzl), condition on var_a2 directly (20), ternary (310), declaration order (unchanged), local repair families (unchanged). None helped.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796018302.102963,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Score 15 (165 insns), 3 register rows only: target `subu v0,v1,v0; bgez v0; move a2,v0` vs ours `subu a2,v1,v0; bgez a2; move v0,a2` in the `temp_v1*75` tail. Same diff reached 61 times by 5 agents. Tried 11 variants (compile_variants + try_local_repairs compare) with no improvement; flipping to single-variable or ternary collapses to 310. Next step: investigate GCC pseudo live-range/coalescing via compiler_passes (greg) rather than source rewrites.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796026312.044999,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Score 15 with 165/169 insns identical; only 3 register rows in the temp_v1*75 tail (target subu v0,v1,v0; bgez v0; move a2,v0 vs ours subu a2,...). Same diff reached 61 times by 5 agents. This session: search_flags \u2014 all 12 sn-n64-272-0001 flag variants score exactly 15; compiler_experiments: gcc-2.7.2-kmc 415, gcc-2.8.1-pm 175, sn-n64-272-0004/0006 1760, sn-n64-281 1920, IDO 7.1 does not compile. No compiler/flag fixes the 3-row $a2/$v0 coalescing quirk.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796026459.358604,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Score-15 wall, saved best rev d2be8f7fa120aaa522e5 (165 insns, 3 register rows only): target `subu $v0,$v1,$v0; bgez $v0,0x23c; move $a2,$v0` vs candidate `subu $a2,...; bgez $a2; move $v0,$a2` in the `temp_v1*75` tail. greg dump on saved best: pseudo 75 (12 refs, priority 2.571, preferences 2/3/6) is allocated $a2 first; the product pseudo coalesces into it. Tried this session, all worse or identical: role swap (product\u2192temp_v0, result\u2192var_a2) -> 310 with bltzl; same but with fresh temp_v0_2 (past repair #4294968119 pattern) -> 30 (6 diffs, also regressed earlier func_80049530*0x4B0 block); adding fresh var declaration alone, declaration-order swap, `var_a2 + 0`, M2C_UNK\u2192s32 signature repairs -> identical assembly score 15; explicit `var_a2 = temp_v0` before shifts -> 310; try_local_repairs staged families -> 30/15/105. Prior agents: 12 flag variants all score 15; 6 alternative compilers worse; 82+ reaches of the same best source. Compiler settings are definitively not the lever.\nproduct/result role swaps, fresh temp_v0_2 web split, declaration-order and signature variants, staged local repairs\nall 15 or worse (25/30/105/310); earlier block regresses whenever a new local is introduced",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796027012.458699,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Verified 15 (165/165 insns, 3 register rows): target `subu $v0,$v1,$v0; bgez $v0; move $a2,$v0`, ours `subu $a2,...; bgez $a2; move $v0,$a2` in the temp_v1*75 tail. greg: pseudo75 -> $a2 first, product pseudo coalesces into it; target needs the reverse. 87 prior reaches at this score by 6 agents; all flags score 15. Rewriting the product with one temp or literal 75 moved 9+ rows and scored 215-335.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796028208.4953861,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Why it can't get closer: 87+ prior reaches at score 15 by 6 agents; 3 register rows only (product pseudo allocated $a2 instead of $v0 in the `subu $v0,$v1,$v0; bgez; move $a2,$v0` tail). This session: tried direct `temp_v1*75/4096`, `var_a2=temp_v1*75; temp_v0=var_a2/4096`, product/split-phase temps, branch inversion, explicit result variable, greg-family prove_chain (200 judged), as0004/no-gcse profiles \u2014 all 15 or worse (20/225/270/555/1760). Baseline retained at rev d2be8f7fa120aaa522e5. Next: need a source form where the *75 product pseudo gets $v0 preference (e.g. make the *5 temporary the single live value across the sign test and copy to the call argument afterwards, without GCC coalescing).",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796028409.9888818,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Checked baseline 15 (165/165 insns; only 3 register rows in the temp_v1*75/4096 tail). Tried compiler_experiments with sn-n64-272-0001, -as0004, -0004, -0006, gcc-2.8.1-pm-sn-as and gcc-2.7.2-kmc: only sn-0001/as0004 hold 15; others 175-1760. compile_variants tested declaration-order swap, 15*var, rounding-block rewrite, (void)&var_a2, 5*temp_v1 and explicit shift division: all 15 or worse (20/454). Register allocation in greg still puts product in $a2 instead of $v0.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796030987.601163,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nNear-match plateau: score 15 (165 insns, 3 register rows). Only diff: target `subu $v0,$v1,$v0; bgez $v0; move $a2,$v0` vs ours `subu $a2,...; bgez $a2; move $v0,$a2` in the `temp_v1*75` tail. Need the multiply result (var_a2) in $v0 and the conditional result in $a2. Tried at saved_best d2be8: declaration_order swap temp_a0<->temp_v0 => identical score 15; `register s32 ... asm(\"$2\")` variants => rejected as inline assembly (not allowed); removing `temp_v0 = var_a2;` before the if => score 20 with `subu $a1,$v1,$v0`. Next step: try declaration-order swap var_a2<->var_a2_2 and var_a2<->temp_v1, or restructure so the multiply result is a separate pseudo from the argument (e.g. compute `(var_a2 << 4) >> 16` in a helper temp then pass to func_8006EA48), to make regalloc keep the multiply in $v0.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796031468.472073,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Score-15 wall: only 3 register rows differ in the temp_v1*75 tail (target subu v0,v1,v0 / bgez v0 / move a2,v0 vs ours subu a2 / bgez a2 / move v0,a2). 100+ prior attempts. This session: dead-copy removal -> 20, ternary/in-place forms -> 310/325, declaration reorder -> 15, local repairs -> 15/30/15, register asm rejected. Saved best rev d2be8f7fa120aaa522e5 unchanged.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796034508.961515,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 139; 3 differing rows (3 register; advisory).\nTarget: subu $v0, $v1, $v0\nCandidate: subu $a2, $v1, $v0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addu $v0, $v0, $v1\n  = sll $v1, $v0, 4\nr T: subu $v0, $v1, $v0 | C: subu $a2, $v1, $v0\nr T: bgez $v0, 0x23c | C: bgez $a2, 0x23c\nr T: move $a2, $v0 | C: move $v0, $a2\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796036140.2377129,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Register-residue work (score 15 saved_best d2be8f7fa120aaa522e5; best alternative 20). All 165 instructions/order match in the 20-score family; only x = t*75 lands in $a1 instead of target $v0 (rows 139-142: subu/bgez/move/addiu).\n\nWorking 20-score source shape (revision 112ed482e9822685c139, also 35134e76ddebd45f8f95):\n  var_a2_2 = temp_v1 * 4 + temp_v1;\n  var_a2 = var_a2_2 * 0x10 - var_a2_2;\n  if (var_a2 >= 0) { temp_v0 = var_a2; } else { temp_v0 = var_a2 + 0xFFF; }\n  temp_v0 = temp_v0 * 0x10; temp_v0 >>= 0x10;\n  func_8006EA48(ptr, temp_v0, temp_v0);\n(`var_a2 = temp_v1 * 75;` gives the same score/output.)\n\nTested and rejected:\n- Reusing temp_v0 (region-1 product) as x: GCC coalesces x with y, emits bltzl and puts x in $a2 (score 310).\n- Fresh result local var_v0 without temp_v0 reused in region 2: breaks region 1's $v0 product (score 35/40/45).\n- Initial dead copy `temp_v0 = var_a2;` before the test: x in $a2 plus a dead move (saved_best, score 15).\n- Declaration-order moves, var_a2 typed u32, `*5` vs `*4+`, `*15` vs `*16-`: identical output (score 20).\n\nNext step: force the x pseudo into $v0 by making the t*5 and x computation one pseudo allocated to $v0 (the matched neighbour func_8003AB8C uses explicit `(a*4+a)*8-a` chains), e.g. try assigning the intermediate to temp_v1 itself (`temp_v1 = temp_v1 * 4 + temp_v1; var_a2 = temp_v1 * 0x10 - temp_v1;`) or investigate compiler_passes/local-alloc peer choices for the 20-score source.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796037511.866486,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Stuck at score 15 after 100+ attempts by 7 agents. Only 3 register rows differ (product allocated to $a2 instead of $v0). Saved best restored at revision d2be8f7fa120aaa522e5. Untested: compiler_passes local-alloc/greg study of the score-15 source, or an expression whose value must be in $v0 (signed-division idiom).",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796037980.9570181,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Saved best restored (rev d2be8f7fa120aaa522e5, score 15, only 3 register rows: product $a2 vs target $v0, bltzl vs bgez, missing move $a2,$v0). Target block: lw $v1,0x1F4; beq; sll $v0,$v1,2; addu $v0,$v0,$v1; sll $v1,$v0,4; subu $v0,$v1,$v0; bgez $v0; addu $a2,$v0,$zero; addiu $a2,$v0,0xFFF; sll/sra $a2,4/16; call. Tried: single temp_v0 product (335), explicit *16-minus chain (45), temp_v0=t*0x4B0 (435), three-temp product into temp_v0 with result var_a2 (310, 4 rows left). Local repairs on 310: 310/310/1635. lreg: call-arg product pseudo wins $a2 before the $v0-preferring pseudo.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796040480.462555,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Near-match: best 15 (3 register rows), revision d2be8f7fa120aaa522e5. Only diff in tail `*75/4096` block: target `subu $v0,$v1,$v0; bgez $v0; move $a2,$v0` (product coalesced with x*5 in $v0), candidate has product in $a2 and copy in $v0. Measured: removing the pre-assignment `temp_v0 = var_a2;` and making the condition `if (var_a2 >= 0)` (rev 212f59bc, score 20) fixes temp_v1\u2192$v1 and x*5\u2192$v0, leaving ONLY product in $a1 instead of $v0 (4 rows: subu/bgez/move/addiu). Reusing one variable for x*5 and product with that condition (rev 8ff2b5e3, score 30) coalesces product with x*5 but both land in $a1 (6 rows from addu onward). Combined `temp_v1*5*15`, `(temp_v1*5)*15`, `temp_v1*75`, with or without pre-assignment: 15/20, never 0. New local for final shifted result: 320; temp_v0-as-product/var_a2-as-final: 310; compound `*=15`: 30; assignment-in-condition: 20. `var_a2_2 = temp_v1*75` (pre-assignment kept): 15, same diff. Next step: find a source form that makes GCC allocate the product to $v0 while keeping temp_v1 in $v1 \u2014 try changing local declaration order/scope (declare var_a2 inside the if-block), or a cast/type change on var_a2 (u32) combined with the no-pre-assignment condition, and verify with compile_patch on revision 212f59bc63804df7665f.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796041758.960423,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Near-match score 15 (rev d2be8f7fa120aaa522e5), only 3 register rows in rotation block. Target: subu $v0,$v1,$v0; bgez $v0 with move $a2,$v0 in delay slot; addiu $a2,$v0,0xfff; sll/sra $a2,4/16; call func_8006EA48(a0=[arg0+0xEC],a1=a2,a2=a2). Baseline puts product in $a2 and a dead copy in $v0. GCC coalesces the product pseudo with the call-arg pseudo in every shape tried: product->temp_v0 with arms assigning var_a2 (310/25, bltzl $a2), ternary (325/335), declaration reorders (15), inline condition (20), *0x4B (310). Compiler trials: SN64 0001 -O1 and -as0004 both 15; KMC 2.7.2 -O1 -g 415/435; gcc-2.8.1-pm-sn-as 175; SN64 -O2 4495; sn-n64-272-0006 1760. compiler_map's KMC range suggestion for 0x8003B9DC-0x8003EF0C does not help this function. Next step: find a source shape where product value and rounded call argument are simultaneously live (e.g. product reused after the branch) so GCC cannot coalesce them into $a2.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796043712.307978,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Baseline rev d2be8f7fa120aaa522e5 score 15 (165 insns); only 3 register rows in the t*75 rotation block: target `subu $v0,$v1,$v0; bgez $v0; move $a2,$v0` vs candidate `subu $a2,...; bgez $a2; move $v0,$a2`. Product pseudo is coalesced with the a2 call-argument pseudo; target keeps product in v0 and the rounded copy in a2. Tested this session (all worse): `*0x10 - product` folds to `*15` (15, identical); product into temp_v0 / rounded into var_a2 (25 \u2014 product reaches v0 but the earlier func_80049530 block regresses to `sll $v0,$v0,4; sra $a2,$v0,0x10`); inverted-polarity `< 0` forms (310-415); ternary (310); declaration-order swaps (15, unchanged); local repair reused_temp_split (20), branch_orientation (815). Move-on reached 20/20.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796046241.950302,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Best saved C is rev d2be8f7fa120aaa522e5, score 15 (165 insns), differing only in 3 register rows of the *75 rotation: target keeps product in $v0 and rounded copy in $a2; draft swaps them. Making temp_v0 the rotation product and var_a2 the rounded value (with `var_a2 = temp_v0;` before the if) makes the rotation block byte-identical (score 25), but then the earlier `*0x4B0` call shifts in $v0 (`sll v0,v0,4; sra a2,v0,16`) instead of target's `sll a2,v0,4; sra a2,a2,16`; a plain copy of the shifted value into another temp is copy-propagated and did not help (still 25). Separate temporaries for either product moved that earlier product chain into $a2 (30); inlining the inner call result also 30. Declaration-order swaps neutral (15). Ternary / if without preassignment gave bltzl (310/320). Next: keep the rotation swap and change only the earlier call's shifted-argument copy (width/cast or a pseudo with two uses) so GCC allocates that shift to $a2.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796050009.865328,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Verified best 15 (three tail register differences). Fresh scoped product plus separate corrected output (293a1a8aa3b378f4b242, 35) fixes move direction, but assigns product to a1 instead of v0 and regresses the earlier scaling call. Explicit mul shift/add/sub forms and scope/reuse combinations did not beat 15.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796411766.1932511,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Verified 15: product, branch and delay-slot copy use swapped v0/a2. Direct signed division 315; separate corrected output with narrow cast 35; removing pre-branch copy and testing var_a2 directly 20; prior call temp reuse 25. Local dead-copy variants unchanged. Next step: compare lreg allocation priorities for baseline versus the direct-test score-20 source to determine which pseudo wins a2.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796425044.375956,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Best 15 remains: three v0/a2 swaps at product and bgez delay-slot copy. Direct test 20 instead selects a1 for the product, giving four rows; greg confirmed this is global pseudo 77 (4 refs/4 live; preferences 2,3,5,6), with adjusted result pseudo 75 in a2. Explicit shift/subtract, compound assignment, goto, ternary and narrow callee signature combinations did not improve.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796431076.851248,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Saved 15 reproduced with SN GCC 2.7.2 Build 0001, -G0 -mips3 -O1 -mgas -meb -mhard-float. Only three rows differ, all in the product/sign-bias block: subu a2,v1,v0; bgez a2; move v0,a2 versus target subu v0,v1,v0; bgez v0; move a2,v0. No alternate profile or source was submitted. The first 400 existing-family children stayed at 15; the capped FP-model flip (25 children) also stayed at 15 in this integer function.\n\nTry the direct guard as the path to the exact allocation: remove only the pre-guard temp_v0 = var_a2 copy and test var_a2 >= 0 directly. It scores 20 but exactly isolates the desired change. This produces subu a1,v1,v0; bgez a1; move a2,a1; addiu a2,a1,4095. Substituting the product's a1 with v0 would make the complete function identical. In the direct variant's GCC lreg/greg dumps the raw product is pseudo 77 (4 refs / 4 live, priority 2.0), conflicts only with the object pointer pseudo 72 and sp, and lists preferences v0/v1/a1/a2. The rounded result (pseudo 75) gets a2. global.c: expand_preferences copies copy-preferences from 75 to 77 when the positive-arm copy kills 77, before pruning, then find_reg prefers a1. No hard v0 conflict is listed. This describes the observed dataflow; the propagated copy-preference is the source-based hypothesis for why a1 wins.\n\nFailed independent screens (isolated judge): using the matched void(void *, s16, s16) prototype and varying raw/rounded carriers did not beat 15. Splitting the first call's 1200 product into 75 and a left shift, and separating or narrowing the second shift, produced new 15s with exactly the original register rows. Distinct arithmetic-shift/s16 spellings, moving signed-bias calculation into both arms, alternate gotos/default-copy forms, direct signed division, and shadow output types failed to improve. Under the direct guard, staging 5*15*16 in an earlier call with existing scratch locals, reusing the raw product local in an earlier signed 4096 division, narrowing the two final call arguments and using the matched callee prototype, and reusing the raw carrier across both 5*15 stages held at 20 or worsened. Prefer the direct-guard 20 for allocator diagnostics; look for evidence of a source form that gives the raw product a direct v0 copy preference or avoids propagating the a1 preference while keeping the two final shifts and call arguments byte-identical.",
+  "by": "manual-0c414bc268374ba7",
+  "created_at": 1796477362.127071,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "[Released without compiling it once; notes not checked by a compile.] The matching session reached its requested count. No better source was submitted for this function. See the recorded register-allocation evidence for the remaining score of 15.",
+  "by": "manual-0c414bc268374ba7",
+  "created_at": 1796477363.147795,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "updateRaceObjectMarker",
+  "text": "Verified score 15, only product/branch/copy v0/a2 reversal. Carrying product via temp_v0 gave byte-identical score 15; reusing var_a2 for preceding call arithmetic scored 25, reversed negative-only branch 310, explicit s16 division 315. Declaration shifts were neutral.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796477701.83826,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  }
 ]
