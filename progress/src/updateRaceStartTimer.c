@@ -24,7 +24,7 @@ extern s32 D_80093278;
 extern u8 D_80093284;
 extern s8 racePhysicsActive;
 extern s8 D_8009418D;
-extern s8 D_800941A4;
+extern s8 raceStartInProgress;
 extern s8 countdownBeepEnabled;
 extern s8 countdownBeepReady;
 extern char D_80125280[];
@@ -36,23 +36,23 @@ extern char raceObjects[];
 static inline short __repair_store_halfword(int x){x=(unsigned int)x<<16;x=(int)x>>16;return x;}
 
 
-void func_800CEB40(void *arg0) {
-    s32 temp_v0_s16;
-    s32 var_a0;
-    s32 var_a1;
-    s32 var_a2;
-    s32 temp_v1;
-    s32 var_v0_2;
-    s32 var_v0_3;
-    s32 var_v0_4;
-    s32 var_v1;
-    s32 temp_v0;
-    void *temp_v0_2;
+/* Advances the race start countdown timer, playing the start cues and enabling physics at the GO frame. */ void updateRaceStartTimer(void *raceState) {
+    s32 frameTimerS16;
+    s32 unusedA0;
+    s32 messageDuration;
+    s32 unusedA2;
+    s32 beepIndex;
+    s32 isPastStart;
+    s32 unusedV0_3;
+    s32 unusedV0_4;
+    s32 objectIndex;
+    s32 frameTimer;
+    void *objectPtr;
 
-    (*(u8 *)&D_800941A4) = 1;
-    temp_v0 = (*(u16 *)((s8 *)arg0 + 0xC)) + 1;
-    (*(u16 *)((s8 *)arg0 + 0xC)) = __repair_store_halfword(temp_v0);
-    if ((temp_v0_s16 = (s16) temp_v0) == 0xB8) {
+    (*(u8 *)&raceStartInProgress) = 1;
+    frameTimer = (*(u16 *)((s8 *)raceState + 0xC)) + 1;
+    (*(u16 *)((s8 *)raceState + 0xC)) = __repair_store_halfword(frameTimer);
+    if ((frameTimerS16 = (s16) frameTimer) == 0xB8) {
         if (D_80093284 == 0) {
             func_80066CE0();
             (*(u8 *)&countdownBeepReady) = 1;
@@ -62,54 +62,54 @@ void func_800CEB40(void *arg0) {
         func_8003D810();
         (*(u8 *)&D_8009418D) = 0;
         (*(u16 *)&D_801252F4) = 0x3E8;
-        do { func_800CEA20(arg0); } while (0);
-        (*(u8 *)&D_800941A4) = 0;
+        do { func_800CEA20(raceState); } while (0);
+        (*(u8 *)&raceStartInProgress) = 0;
     }
-    if ((temp_v0_s16 < 3) != 0) {
+    if ((frameTimerS16 < 3) != 0) {
         func_800E4624(D_80125300, 0x1F4);
         if (D_80093278 == 2) {
-            var_a1 = 0x1F4;
+            messageDuration = 0x1F4;
         
-        func_800E4624(D_80125314, var_a1);} else {
-            var_a1 = 0x12C;
+        func_800E4624(D_80125314, messageDuration);} else {
+            messageDuration = 0x12C;
         
-        func_800E4624(D_80125314, var_a1);}
+        func_800E4624(D_80125314, messageDuration);}
         func_800E4624(D_80125328, 0x800);
         func_800E4540(D_80125280);
     }
-    if (temp_v0_s16 == 3) {
+    if (frameTimerS16 == 3) {
         if ((D_80093278 / 10) == 2) {
-            var_a2 = 0x12C;
-          func_800E4120(D_80125280, 0x12C, var_a2, 0x578, 0x46);
+            unusedA2 = 0x12C;
+          func_800E4120(D_80125280, 0x12C, unusedA2, 0x578, 0x46);
         } else {
-            var_a2 = 0xFA;
-          func_800E4120(D_80125280, 0x12C, var_a2, 0x578, 0x46);
+            unusedA2 = 0xFA;
+          func_800E4120(D_80125280, 0x12C, unusedA2, 0x578, 0x46);
         }
     }
-    if (temp_v0_s16 == 0x50) {
+    if (frameTimerS16 == 0x50) {
         func_800E4120(D_80125280, 0, 0x320, 0, 0x46);
     }
-    var_v0_2 = temp_v0_s16 < 0x81;
-    if (var_v0_2 == 0) {
-        var_v1 = 0;
+    isPastStart = frameTimerS16 < 0x81;
+    if (isPastStart == 0) {
+        objectIndex = 0;
         if (D_80093270 > (0)) {
             do {
-                temp_v0_2 = (((((var_v1 * 4) + var_v1) * 8) - var_v1) * 0x10) + raceObjects;
-                if (temp_v0_s16 & 8) {
-                    (*(u8 *)((s8 *)temp_v0_2 + 0x24C)) = 0;
+                objectPtr = (((((objectIndex * 4) + objectIndex) * 8) - objectIndex) * 0x10) + raceObjects;
+                if (frameTimerS16 & 8) {
+                    (*(u8 *)((s8 *)objectPtr + 0x24C)) = 0;
                 } else {
-                    (*(u8 *)((s8 *)temp_v0_2 + 0x24C)) = 1;
+                    (*(u8 *)((s8 *)objectPtr + 0x24C)) = 1;
                 }
-                var_v1 += 1;
+                objectIndex += 1;
                 
-            } while (var_v1 < D_80093270);
+            } while (objectIndex < D_80093270);
         }
     }
-    if ((temp_v0_s16 >= 0x67) && (D_80093284 == 0)) {
-        s32 delta = temp_v0_s16 - 0x68;
-        temp_v1 = delta / 40;
-        if (delta == temp_v1 * 0x28) {
-            if (temp_v1 < 2)
+    if ((frameTimerS16 >= 0x67) && (D_80093284 == 0)) {
+        s32 delayFromStart = frameTimerS16 - 0x68;
+        beepIndex = delayFromStart / 40;
+        if (delayFromStart == beepIndex * 0x28) {
+            if (beepIndex < 2)
             {
               playSfxAtPosition(0, 0, 0x80, 0);
             }
