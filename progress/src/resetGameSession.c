@@ -17,7 +17,7 @@ M2C_UNK loadProjectionParams();                            /* extern */
 M2C_UNK updateRacerSlotCount();                            /* extern */
 M2C_UNK drainPendingSlots();                            /* extern */
 M2C_UNK resetSlotFadeState();                            /* extern */
-M2C_UNK func_80030D40();                            /* extern */
+M2C_UNK loadAllAssetSegments();                            /* extern */
 M2C_UNK releaseCurrentGroupSlot();                            /* extern */
 M2C_UNK initSegmentBuffers();                            /* extern */
 M2C_UNK func_80031970();                            /* extern */
@@ -118,7 +118,7 @@ void resetGameSession(void) {
     func_80031970();
     func_80031DA8(1);
     resetSlotFadeState();
-    func_80030D40();
+    loadAllAssetSegments();
     initSlotDataPool();
     func_80044A40();
     func_80068C80();

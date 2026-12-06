@@ -12,10 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK loadAssetSegments();                            /* extern */
-M2C_UNK loadSecondaryAssetSegments();                            /* extern */
-
-void func_80030D40(void) {
-    loadAssetSegments();
-    loadSecondaryAssetSegments();
+void shiftVec3LeftCopy(void *arg0, void *arg1, s32 arg2) {
+    M2C_FIELD(arg1, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) << arg2);
+    M2C_FIELD(arg1, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) << arg2);
+    M2C_FIELD(arg1, s32 *, 8) = (s32) (M2C_FIELD(arg0, s32 *, 8) << arg2);
 }
