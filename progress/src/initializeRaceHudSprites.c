@@ -6,12 +6,12 @@ extern s32 raceObjectCount;
 extern u8 *gameState;
 extern u8 *raceHudBase;
 
-/* Initializes layout-specific HUD sprites and checks for the next race transition. */ void initializeRaceHudSprites(void)
+/* Initializes layout-specific HUD sprites and checks for the next race transition. */ /* Initializes layout-specific HUD sprites and checks for the next race transition. */ void initializeRaceHudSprites(void)
 {
     s32 playerIndex;
-    s32 spriteOffset;
+    s32 unusedSpriteOffset;
     s32 screenLayout;
-    s32 zeroPlayers;
+    s32 firstPlayerIndex;
 
     screenLayout = gameState[0x70];
     switch (screenLayout)
@@ -46,8 +46,8 @@ extern u8 *raceHudBase;
     startMenuAnim(raceHudBase + 0x88C, 3, 0xF, 0, 0, 0x140, 1);
     func_800FEEAC_code_800F784C();
     playerIndex = 0;
-    zeroPlayers = 0;
-    if (raceObjectCount > zeroPlayers)
+    firstPlayerIndex = 0;
+    if (raceObjectCount > firstPlayerIndex)
     {
         do
         {

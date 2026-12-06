@@ -8431,15 +8431,6 @@
   "score_after": 2765
  },
  {
-  "function": "initializeRaceHudSprites",
-  "text": "No match yet. Best current candidate scores 4910 (revision 0fedf9da6f66a9d0c082); saved best is 4412, which is better, so restore saved_best before continuing. Key fix found: D_80096A0C and D_80108220 must be declared as pointers (extern u8 *D_80096A0C; extern u8 *D_80108220;), not arrays. That dropped the score from 21569 to 4910. Remaining diff: the target frame is addiu $sp,-0x40 and saves $ra,$s3,$s2,$s1,$s0 (five callee-saved values live across calls), mine uses -0x30 with fewer saved regs, so the loop state (i, a3, p) is held in too few locals. Next step: keep i, the byte-count t, and a3 in separate locals that live across the calls, and test one bounded change to the first if/else chain (target uses beqz $v0 0x29c, mine 0x54) before tuning registers.",
-  "by": "claude-haiku-8",
-  "created_at": 1795916065.898201,
-  "score_before": 21569,
-  "score_after": 4910,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5c867c5b83c6456ab770cd775cd27a84374add483814b8e187bba5236879e138"
- },
- {
   "function": "func_800FF7E8_code_800F784C",
   "text": "Compiled one clean rewrite (revision 8418e413bcb2, score 13391, worse than saved best 2276). Structure: outer `if (D_8010824C == 0)`, phase G[0x70] in [2,5) runs a loop over s1 < G[0x6E] with mode G[0x6F] 1 or 3 (record at G+s1*16, object k=rec[0x298A], obj = G + k*0x510 + G[0x72]*4); phase 0xB runs a switch-like mode-1/mode-3 block on G's own fields; func_80059094() at the end. Diff: the target reloads D_80096A0C per access (lui/lw pair x7), uses a different frame (sw $ra at 0x20, s0/s1 saved), and the branch layout (beq to 0x264, j to the tail) differs from mine. Next step: start from saved_best (2276) and fix the loop/branch layout there, not from this rewrite; then the per-access global reloads. Untested: whether the loop is a do-while with the mode check at the tail.",
   "by": "claude-haiku-6",
@@ -19689,15 +19680,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
  },
  {
-  "function": "initializeRaceHudSprites",
-  "text": "Not matched. Restored saved best (revision 5a845eb0563a516cf032, score 4412), which is the candidate I inherited. My one-shot rewrite (revision b09fc63b11c2cd2d098b, score 22425) was a stub missing about two-thirds of the 278 target instructions, so discard it. Target: frame 0x40 with ra/s3/s2/s1/s0 saved; the candidate uses 0x30. Its dispatch is `lbu` of D_80096A0C+0x70 into a switch-like compare chain (target uses `slti`/`beq`); the rest is a long run of identical func_800572EC calls with immediates 0x310..0x31D. Next step: keep the saved best, fix the frame to 0x40 first (add the saved s2/s3 locals), then match the compare chain against the target's slti/beq sequence before touching the call list.",
-  "by": "claude-haiku-7",
-  "created_at": 1795942533.383518,
-  "score_before": 4910,
-  "score_after": 4910,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5c867c5b83c6456ab770cd775cd27a84374add483814b8e187bba5236879e138"
- },
- {
   "function": "func_800DC9C8",
   "text": "Hoisting idx = var_s1 & 0xFF before the chain (5df1d503699e5d796167) scores 2245, worse than the saved 1510. Target uses andi $v0,$s1,0xff with the loop index in $s1, and the if (temp_v1 != 0) arm compiles to beqz plus addiu $s3 with a jump back to the loop tail. Ours uses bnel/beql and index in $s3, so the control-flow shape is wrong, not just registers. Next step: read get_assembly for the j func_800DC9C8+0x170 tail and rebuild the loop as a single do-while whose tail is the var_s1 increment, before touching the register names.",
   "by": "claude-haiku-1",
@@ -20091,14 +20073,6 @@
   "created_at": 1795944193.045563,
   "score_before": 598,
   "score_after": 598
- },
- {
-  "function": "initializeRaceHudSprites",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a compile. Inherited best is revision 5a845eb0563a516cf032 (score 4412); the previous agent's rewrite (score 22425) was a stub and should be discarded. Known fix from the prior handoff: D_80096A0C and D_80108220 must be declared as pointers (`extern void *D_80096A0C; extern void *D_80108220;`), not arrays. Target frame is 0x40 with ra/s3/s2/s1/s0 saved; the candidate uses 0x30. Next step: restore the 4412 candidate and fix the frame size and callee-saved register set before touching the dispatch chain.",
-  "by": "claude-haiku-3",
-  "created_at": 1795944198.562708,
-  "score_before": 4412,
-  "score_after": 4412
  },
  {
   "function": "func_800EF188",
@@ -21716,15 +21690,6 @@
   "score_before": 630,
   "score_after": 630,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
- },
- {
-  "function": "initializeRaceHudSprites",
-  "text": "Not matched. Saved best is 4412 (revision 5a845eb0563a516cf032). Tried caching D_80096A0C, D_80108220 and D_80093274 in locals (revision 21fc3d7943137aeee284): score 11749, worse. The locals get saved registers (s1-s4) and push the frame to 0x48, so the prologue no longer matches. Target frame is 0x40, saving ra,s3,s2,s1,s0. Next step: keep the saved-best C, change only the variable count across calls so the frame is 0x40 with exactly s0-s3 saved, then re-check the branch targets in the dispatch.",
-  "by": "claude-haiku-4",
-  "created_at": 1795947818.971168,
-  "score_before": 4587,
-  "score_after": 4587,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5c867c5b83c6456ab770cd775cd27a84374add483814b8e187bba5236879e138"
  },
  {
   "function": "updateGameOverFlow",
@@ -30654,14 +30619,6 @@
   "created_at": 1796000199.5625632,
   "score_before": 2276,
   "score_after": 2276
- },
- {
-  "function": "initializeRaceHudSprites",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not compiled. Inherited best 4412 at 5a845eb0563a516cf032. Known: D_80096A0C/D_80108220 must be pointers; caching globals in locals inflates frame; target frame 0x40 saves ra,s3,s2,s1,s0.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796000228.722677,
-  "score_before": 4412,
-  "score_after": 4412
  },
  {
   "function": "func_80040D04",
@@ -52716,5 +52673,48 @@
   "created_at": 1795916392.090815,
   "score_before": 220,
   "score_after": 0
+ },
+ {
+  "function": "initializeRaceHudSprites",
+  "text": "No match yet. Best current candidate scores 4910 (revision 0fedf9da6f66a9d0c082); saved best is 4412, which is better, so restore saved_best before continuing. Key fix found: D_80096A0C and D_80108220 must be declared as pointers (extern u8 *D_80096A0C; extern u8 *D_80108220;), not arrays. That dropped the score from 21569 to 4910. Remaining diff: the target frame is addiu $sp,-0x40 and saves $ra,$s3,$s2,$s1,$s0 (five callee-saved values live across calls), mine uses -0x30 with fewer saved regs, so the loop state (i, a3, p) is held in too few locals. Next step: keep i, the byte-count t, and a3 in separate locals that live across the calls, and test one bounded change to the first if/else chain (target uses beqz $v0 0x29c, mine 0x54) before tuning registers.",
+  "by": "claude-haiku-8",
+  "created_at": 1795916065.898201,
+  "score_before": 21569,
+  "score_after": 4910,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5c867c5b83c6456ab770cd775cd27a84374add483814b8e187bba5236879e138"
+ },
+ {
+  "function": "initializeRaceHudSprites",
+  "text": "Not matched. Restored saved best (revision 5a845eb0563a516cf032, score 4412), which is the candidate I inherited. My one-shot rewrite (revision b09fc63b11c2cd2d098b, score 22425) was a stub missing about two-thirds of the 278 target instructions, so discard it. Target: frame 0x40 with ra/s3/s2/s1/s0 saved; the candidate uses 0x30. Its dispatch is `lbu` of D_80096A0C+0x70 into a switch-like compare chain (target uses `slti`/`beq`); the rest is a long run of identical func_800572EC calls with immediates 0x310..0x31D. Next step: keep the saved best, fix the frame to 0x40 first (add the saved s2/s3 locals), then match the compare chain against the target's slti/beq sequence before touching the call list.",
+  "by": "claude-haiku-7",
+  "created_at": 1795942533.383518,
+  "score_before": 4910,
+  "score_after": 4910,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5c867c5b83c6456ab770cd775cd27a84374add483814b8e187bba5236879e138"
+ },
+ {
+  "function": "initializeRaceHudSprites",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a compile. Inherited best is revision 5a845eb0563a516cf032 (score 4412); the previous agent's rewrite (score 22425) was a stub and should be discarded. Known fix from the prior handoff: D_80096A0C and D_80108220 must be declared as pointers (`extern void *D_80096A0C; extern void *D_80108220;`), not arrays. Target frame is 0x40 with ra/s3/s2/s1/s0 saved; the candidate uses 0x30. Next step: restore the 4412 candidate and fix the frame size and callee-saved register set before touching the dispatch chain.",
+  "by": "claude-haiku-3",
+  "created_at": 1795944198.562708,
+  "score_before": 4412,
+  "score_after": 4412
+ },
+ {
+  "function": "initializeRaceHudSprites",
+  "text": "Not matched. Saved best is 4412 (revision 5a845eb0563a516cf032). Tried caching D_80096A0C, D_80108220 and D_80093274 in locals (revision 21fc3d7943137aeee284): score 11749, worse. The locals get saved registers (s1-s4) and push the frame to 0x48, so the prologue no longer matches. Target frame is 0x40, saving ra,s3,s2,s1,s0. Next step: keep the saved-best C, change only the variable count across calls so the frame is 0x40 with exactly s0-s3 saved, then re-check the branch targets in the dispatch.",
+  "by": "claude-haiku-4",
+  "created_at": 1795947818.971168,
+  "score_before": 4587,
+  "score_after": 4587,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5c867c5b83c6456ab770cd775cd27a84374add483814b8e187bba5236879e138"
+ },
+ {
+  "function": "initializeRaceHudSprites",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not compiled. Inherited best 4412 at 5a845eb0563a516cf032. Known: D_80096A0C/D_80108220 must be pointers; caching globals in locals inflates frame; target frame 0x40 saves ra,s3,s2,s1,s0.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796000228.722677,
+  "score_before": 4412,
+  "score_after": 4412
  }
 ]
