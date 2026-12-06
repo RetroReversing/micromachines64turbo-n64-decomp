@@ -3,7 +3,7 @@ s32 countGroupSlots(s32);                             /* extern */
 extern s8 keypadChar;
 extern s32 trackedSlotObject;
 
-s32 func_80031994(void) {
+/* Returns 1 when no keypad character is pending and the tracked slot group has no slots; otherwise returns 0. */ s32 isSlotGroupFree(void) {
     if (keypadChar == 0) {
     if (trackedSlotObject != 0)
     {
