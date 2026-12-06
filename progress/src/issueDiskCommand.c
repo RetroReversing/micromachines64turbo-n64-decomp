@@ -19,7 +19,7 @@ void piWriteWord(s32 *, s32); /* matched callee */
 s32 func_80027FA0(s32 *); /* matched callee */
 M2C_UNK func_80027FDC(M2C_UNK);                     /* extern */
 
-/* Loads the 64DD command block (parameters then command register), waits for the drive to report done, and clears the command register once it has finished. */ void issueDiskCommand(s32 command, s32 param1, s32 param2, s32 param3) {
+/* Writes the parameters and the command register, then polls until the drive clears the command; a nonzero status word triggers a debug break and a command retry. */ /* Loads the 64DD command block (parameters then command register), waits for the drive to report done, and clears the command register once it has finished. */ void issueDiskCommand(s32 command, s32 param1, s32 param2, s32 param3) {
     piWriteWord((s32 *)0xB1FFFFE4, param1);
     piWriteWord((s32 *)0xB1FFFFE8, param2);
     piWriteWord((s32 *)0xB1FFFFEC, param3);
