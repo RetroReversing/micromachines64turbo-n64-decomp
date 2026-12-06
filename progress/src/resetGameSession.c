@@ -42,7 +42,7 @@ M2C_UNK resetRaceCountdownState();                            /* extern */
 M2C_UNK initTrackObjectSlots();                            /* extern */
 M2C_UNK func_80067230();                            /* extern */
 M2C_UNK initEngineSfxTable();                            /* extern */
-M2C_UNK func_80068B60();                            /* extern */
+M2C_UNK initNodeFreeList();                            /* extern */
 M2C_UNK func_80068C80();                            /* extern */
 M2C_UNK resetSoundTriggers();                            /* extern */
 M2C_UNK initRaceStage(s32);                         /* extern */
@@ -138,7 +138,7 @@ void resetGameSession(void) {
     initObjectPoolsAndMarkers();
     resetScriptSequence();
     func_80044E8C();
-    func_80068B60();
+    initNodeFreeList();
     initCameraState(&cameraState);
     func_8005E910();
     func_8006D630();
