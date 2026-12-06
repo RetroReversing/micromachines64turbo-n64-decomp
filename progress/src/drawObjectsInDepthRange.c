@@ -26,11 +26,11 @@ inline static char *inline_fn(void *arg0)
 /* Sets up the render state, then draws each object in the linked list whose depth lies in the given range, dispatching on its type. */
 void drawObjectsInDepthRange(s16 arg0, s16 arg1)
 {
-  void *cur;
-  void *next;
-  s32 f18;
-  s32 high, low;
-  u8 byte54;
+  void *objNode;
+  void *nextNode;
+  s32 depth;
+  s32 depthMax, depthMin;
+  u8 subType;
   func_800607FC(&D_8010FBB0, &D_8010FBC0);
   {
     Gfx **gfxp = &gfxCursor;
@@ -55,30 +55,30 @@ void drawObjectsInDepthRange(s16 arg0, s16 arg1)
       packet->words.w1 = 0;
     }
   }
-  cur = D_80117424;
-  if (cur != NULL)
+  objNode = D_80117424;
+  if (objNode != NULL)
   {
     Gfx **gfxp;
     u32 sync = 0xE7000000;
-    for (high = arg0; 0;) {}
-    for (low = arg1; 0;) {}
+    for (depthMax = arg0; 0;) {}
+    for (depthMin = arg1; 0;) {}
     gfxp = &gfxCursor;
     do
     {
-      next = *((void **) (((char *) cur) + 0x48));
-      f18 = *((s32 *) (((char *) cur) + 0x18));
-      if (f18 < high)
-      if (f18 >= low)
+      nextNode = *((void **) (((char *) objNode) + 0x48));
+      depth = *((s32 *) (((char *) objNode) + 0x18));
+      if (depth < depthMax)
+      if (depth >= depthMin)
       {
-        if ((*((u16 *) (((char *) cur) + 0x46))) == 0x16)
+        if ((*((u16 *) (((char *) objNode) + 0x46))) == 0x16)
         {
-          drawEffectSprite(cur, D_8010FB68);
+          drawEffectSprite(objNode, D_8010FB68);
         }
         else
-          if ((*((u16 *) (((char *) cur) + 0x46))) == 2)
+          if ((*((u16 *) (((char *) objNode) + 0x46))) == 2)
         {
-          byte54 = *((u8 *) inline_fn(cur));
-          if (byte54 == 0)
+          subType = *((u8 *) inline_fn(objNode));
+          if (subType == 0)
           {
             GFX(gfxp, 0xE7000000, 0);
             GFX(gfxp, 0xBA000E02, 0);
@@ -92,7 +92,7 @@ void drawObjectsInDepthRange(s16 arg0, s16 arg1)
               GFX(gfxp, 0xFA000000, 0xFF9900FF);
             }
             GFX(gfxp, 0xE7000000, 0);
-            func_800DA83C(((char *) cur) + 0x10);
+            func_800DA83C(((char *) objNode) + 0x10);
             GFX(gfxp, 0xE7000000, 0);
             GFX(gfxp, 0xBA000E02, 0x8000);
             GFX(gfxp, 0xFCFFFFFF, 0xFFFCF279);
@@ -100,17 +100,17 @@ void drawObjectsInDepthRange(s16 arg0, s16 arg1)
           }
           else
           {
-            func_800DAA24(((char *) cur) + 0x10, (*((u8 *) (((char *) cur) + 0x55))) >> 1);
+            func_800DAA24(((char *) objNode) + 0x10, (*((u8 *) (((char *) objNode) + 0x55))) >> 1);
           }
         }
         else
-          if ((*((u16 *) (((char *) cur) + 0x46))) == 1)
+          if ((*((u16 *) (((char *) objNode) + 0x46))) == 1)
         {
-          func_800DA5A0(cur);
+          func_800DA5A0(objNode);
         }
       }
-      cur = next;
+      objNode = nextNode;
     }
-    while (cur != NULL);
+    while (objNode != NULL);
   }
 }
