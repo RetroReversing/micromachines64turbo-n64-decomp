@@ -15,6 +15,6 @@ typedef s32 M2C_UNK32;
 M2C_UNK lookupHudValue(s16, s16);                    /* extern */
 extern s16 racerNameBank;
 
-void getHudString(s16 arg0) {
-    lookupHudValue(racerNameBank, arg0);
+/* Calls lookupHudValue with the racer name bank and an index, passing the lookup through to the HUD text table; the result is discarded. */ void getHudString(s16 valueIndex) {
+    lookupHudValue(racerNameBank, valueIndex);
 }
