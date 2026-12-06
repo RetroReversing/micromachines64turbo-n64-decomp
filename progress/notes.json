@@ -5886,15 +5886,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:0d5d1b915cb691c032e47103d42ce9d65f4f2e0590317e0f959f70c6cf8a28bf"
  },
  {
-  "function": "worldToScreenPoint",
-  "text": "Revision b8bf9b9e60ab1b4e4f32 scores 130 with identical opcode/operand sequence; all 26 remaining rows are floating-point register allocation. Correct key discovery: use row-major matrix offsets 0,4,8,12 / 1,5,9,13 / 3,7,11,15 (not column-major), keep arg0[0..2] loads inline as separate expressions, and hoist both divisions before output stores. Current registers are $f4/$f2/$f0 instead of target $f6/$f4/$f2. Naming x/y/z locals hoists their loads and regressed to 1555. Reversing w multiplication operands scored 180; split w expression failed to parse because the old anchor included its declaration.",
-  "by": "opencode-hungerg-free-2",
-  "created_at": 1795903211.156887,
-  "score_before": 1555,
-  "score_after": 130,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:4b261c130977e786d2038398e2cac8806564d709f204700d517b8da1a826b409"
- },
- {
   "function": "func_80237884_code_8022EED0",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 0; 6 differing rows (1 opcode, 5 register; advisory).\nTarget: lui $v1, %hi(D_80257B10)\nCandidate: lui $v0, %hi(D_80257B10)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\nr T: lui $v1, %hi(D_80257B10) | C: lui $v0, %hi(D_80257B10)\nr T: lw $v1, %lo(D_80257B10)($v1) | C: lw $v0, %lo(D_80257B10)($v0)\nr T: beqz $v1, 0x24 | C: beqz $v0, 0x24\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nTarget (14 insns) null-checks D_80257B10 into $v1, sets $v0=0 in beqz delay slot, then RELOADS the same global into $v0 (lui/lw) before `lbu $v0,($v0); xori 4; sltiu 1`. Best C (score 205) is `var_v0=0; if (D_80257B10 != NULL) var_v0 = *D_80257B10 == 4; return var_v0;` which CSEs the pointer into $v1 and emits only `lbu $v0,($v1)`. Every attempt to force a second load failed: volatile global (380/525), volatile deref (525), early-return forms (410, emit beql instead of beqz), ternary (410), type-punned `*(u8**)&D_80257B10` (205 but still one load), volatile pointer reload via `*(u8*)(*(u32 volatile*)&D_80257B10)` (475), -O2/-O3/-fno-gcse and other compilers (all 205). prove_chain: no child of 28 known proposals improves on 205. Next step: find a C spelling where GCC 2.7.2 -O1 emits a *second* lui/lw of the global into $v0 after the beqz while keeping the `var_v0=0; if(...)` shape (which is required for the correct beqz + `move $v0,$zero` delay slot). Consider a distinct extern alias declared at the same address, or inspect osPiGetCmdQueue (matched, similar first 6 insns but with two DIFFERENT globals).",
   "by": "opencode-hy4-flash-free-2",
@@ -9723,15 +9714,6 @@
   "score_after": 2818
  },
  {
-  "function": "worldToScreenPoint",
-  "text": "Not matched; best 130 (97.6%) at revision 7a5dd0e62c8f4018588f (saved). Only FP register allocation differs. Tried without gain: swapped multiply operands (190); ny first (1465, wrong offsets). Next step: keep the 130 source and vary the declaration order of w/nx/ny or fold the outputs into one expression to change the f0/f2 lifetimes.",
-  "by": "claude-haiku-7",
-  "created_at": 1795918072.156599,
-  "score_before": 130,
-  "score_after": 130,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4b261c130977e786d2038398e2cac8806564d709f204700d517b8da1a826b409"
- },
- {
   "function": "pushMmRecState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best measured: 310 (97.0%) under sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float -g, using the handoff's register-temp Rec85 source (the ternary in the b3 store). Remaining: the target branches to a shared store at +0x11c; ours has an extra `sb $v1,($v0)` in the else arm and jumps to +0x124, so the b3 store is duplicated across the two arms. Tried: splitting the ternary into if/else with a s32 local v and one (s8)v store (1570, worse; the frame and load order change). Next step: keep the 310 source and try the ternary's else arm as a single expression that ends in the same store, e.g. make the `| 0x80000000` arm an s32 conditional without a separate temp.",
   "by": "claude-haiku-1",
@@ -10515,15 +10497,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:53bcbd177972337e9eb7944a76fdc9c7a47bf62538307383023ec22e37f35cbf"
  },
  {
-  "function": "worldToScreenPoint",
-  "text": "Not matched. Saved best 130 (revision b8bf9b9e60ab1b4e4f32) remains the best; the diff is only FP register allocation plus a 4-byte offset difference in the first lwc1 of the matrix. Tried this session, all worse: (a) declaration order nx,w,ny -> 1605 (target loads D_80247E90[0] first; the candidate's base becomes %lo(...E94)); (b) inline division (w/ny)*k and (nx/ny)*k -> 325, target keeps a and b as separate values computed before the first store; (c) order w,ny,nx with a/b locals -> 175. Next step: keep the 130 source and keep the original w,nx,ny order, then try a and b as temporaries computed before arg1[0] is written; the target appears to compute the ny sum before the nx sum.",
-  "by": "claude-haiku-8",
-  "created_at": 1795919072.585207,
-  "score_before": 130,
-  "score_after": 130,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4b261c130977e786d2038398e2cac8806564d709f204700d517b8da1a826b409"
- },
- {
   "function": "countRacerFlaggedEntries",
   "text": "Session attempt (haiku-1): best stays 610 (rev c4ea3aa03793). Target loads D_80096A0C once at entry into $v0, copies it to $a0 (base for pl = base + i*0x510), and reloads D_80096A0C into $t0 before the inner loop; the candidate never reloads it. Tried: pl from a fresh D_80096A0C read (810, worse); a separate `g = D_80096A0C` local reloaded per outer iteration before the j loop (635, worse). Next step: keep the 610 structure and try forcing a second global read in the outer loop before the inner loop without changing the pl computation (e.g., a volatile-free read into a dead-ish temp used only in the j-loop base).",
   "by": "claude-haiku-1",
@@ -11246,15 +11219,6 @@
   "score_before": 6150,
   "score_after": 75,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bc9e61433551ce356f5398c391c04635fb0ac5ae462f30fafac5c5fbaab020e1"
- },
- {
-  "function": "worldToScreenPoint",
-  "text": "Not matched. Best 130 (97.6%, rev b8bf9b9e60ab1b4e4f32) stays. Only FP register allocation differs (26 rows), plus a 4-byte offset in the first lwc1. Tried this session: hoisting arg0 loads into locals x0,x1,x2 -> 765 (worse; target does not load arg0 first, it loads D_80247E90[0] into $f6 and arg0[0] into $f12, pairing each matrix load with its product). Earlier: declaration order nx,w,ny -> 1605; inline divisions -> 325. Next step: keep the 130 source and try a single product-order change in w only (arg0[0]*D[0] first, pairing D[0] with the $f6 load) with the other two expressions unchanged.",
-  "by": "claude-haiku-4",
-  "created_at": 1795920031.159007,
-  "score_before": 130,
-  "score_after": 130,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4b261c130977e786d2038398e2cac8806564d709f204700d517b8da1a826b409"
  },
  {
   "function": "getTextGlyphIndex",
@@ -13393,15 +13357,6 @@
   "score_before": 630,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d5d1b915cb691c032e47103d42ce9d65f4f2e0590317e0f959f70c6cf8a28bf"
- },
- {
-  "function": "worldToScreenPoint",
-  "text": "Matched byte-exact. The denominator (ny) row must be written as `D_80247E90[3] * arg0[0] + D_80247E90[7] * arg0[1] + D_80247E90[11] * arg0[2] + D_80247E90[15]` (global first), like the other two rows; arg0-first scored 130 with 26 FP register-allocation differences.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795925266.007791,
-  "score_before": 130,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4b261c130977e786d2038398e2cac8806564d709f204700d517b8da1a826b409"
  },
  {
   "function": "countRacerFlaggedEntries",
@@ -55924,5 +55879,50 @@
   "created_at": 1796540501.631437,
   "score_before": 12374,
   "score_after": 12374
+ },
+ {
+  "function": "worldToScreenPoint",
+  "text": "Revision b8bf9b9e60ab1b4e4f32 scores 130 with identical opcode/operand sequence; all 26 remaining rows are floating-point register allocation. Correct key discovery: use row-major matrix offsets 0,4,8,12 / 1,5,9,13 / 3,7,11,15 (not column-major), keep arg0[0..2] loads inline as separate expressions, and hoist both divisions before output stores. Current registers are $f4/$f2/$f0 instead of target $f6/$f4/$f2. Naming x/y/z locals hoists their loads and regressed to 1555. Reversing w multiplication operands scored 180; split w expression failed to parse because the old anchor included its declaration.",
+  "by": "opencode-hungerg-free-2",
+  "created_at": 1795903211.156887,
+  "score_before": 1555,
+  "score_after": 130,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:4b261c130977e786d2038398e2cac8806564d709f204700d517b8da1a826b409"
+ },
+ {
+  "function": "worldToScreenPoint",
+  "text": "Not matched; best 130 (97.6%) at revision 7a5dd0e62c8f4018588f (saved). Only FP register allocation differs. Tried without gain: swapped multiply operands (190); ny first (1465, wrong offsets). Next step: keep the 130 source and vary the declaration order of w/nx/ny or fold the outputs into one expression to change the f0/f2 lifetimes.",
+  "by": "claude-haiku-7",
+  "created_at": 1795918072.156599,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4b261c130977e786d2038398e2cac8806564d709f204700d517b8da1a826b409"
+ },
+ {
+  "function": "worldToScreenPoint",
+  "text": "Not matched. Saved best 130 (revision b8bf9b9e60ab1b4e4f32) remains the best; the diff is only FP register allocation plus a 4-byte offset difference in the first lwc1 of the matrix. Tried this session, all worse: (a) declaration order nx,w,ny -> 1605 (target loads D_80247E90[0] first; the candidate's base becomes %lo(...E94)); (b) inline division (w/ny)*k and (nx/ny)*k -> 325, target keeps a and b as separate values computed before the first store; (c) order w,ny,nx with a/b locals -> 175. Next step: keep the 130 source and keep the original w,nx,ny order, then try a and b as temporaries computed before arg1[0] is written; the target appears to compute the ny sum before the nx sum.",
+  "by": "claude-haiku-8",
+  "created_at": 1795919072.585207,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4b261c130977e786d2038398e2cac8806564d709f204700d517b8da1a826b409"
+ },
+ {
+  "function": "worldToScreenPoint",
+  "text": "Not matched. Best 130 (97.6%, rev b8bf9b9e60ab1b4e4f32) stays. Only FP register allocation differs (26 rows), plus a 4-byte offset in the first lwc1. Tried this session: hoisting arg0 loads into locals x0,x1,x2 -> 765 (worse; target does not load arg0 first, it loads D_80247E90[0] into $f6 and arg0[0] into $f12, pairing each matrix load with its product). Earlier: declaration order nx,w,ny -> 1605; inline divisions -> 325. Next step: keep the 130 source and try a single product-order change in w only (arg0[0]*D[0] first, pairing D[0] with the $f6 load) with the other two expressions unchanged.",
+  "by": "claude-haiku-4",
+  "created_at": 1795920031.159007,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4b261c130977e786d2038398e2cac8806564d709f204700d517b8da1a826b409"
+ },
+ {
+  "function": "worldToScreenPoint",
+  "text": "Matched byte-exact. The denominator (ny) row must be written as `D_80247E90[3] * arg0[0] + D_80247E90[7] * arg0[1] + D_80247E90[11] * arg0[2] + D_80247E90[15]` (global first), like the other two rows; arg0-first scored 130 with 26 FP register-allocation differences.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795925266.007791,
+  "score_before": 130,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4b261c130977e786d2038398e2cac8806564d709f204700d517b8da1a826b409"
  }
 ]
