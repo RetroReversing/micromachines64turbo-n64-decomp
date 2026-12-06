@@ -3,7 +3,7 @@ inline static int __repair_inline(s32 a, s32 b)
   return a < b;
 }
 
-s32 func_80047724(u8 *, s32);
+s32 readBigEndianBytes(u8 *, s32);
 void func_800477C8(u8 *, u8 *, s32);
 extern s32 D_800B3000;
 extern s32 D_800B3008;
@@ -24,17 +24,17 @@ extern char D_80209D20[];
   s32 col;
   s32 row;
   gridBytes = (char *) grid;
-  cols = func_80047724(stream++, 1);
-  rows = func_80047724(stream++, 1);
+  cols = readBigEndianBytes(stream++, 1);
+  rows = readBigEndianBytes(stream++, 1);
   *((s16 *) (gridBytes + 0)) = (s16) cols;
   *((u16 *) (gridBytes + 2)) = (u16) rows;
   *((s32 **) (gridBytes + 0x14)) = (void *) (D_800B3000 + D_801D59E0);
   *((s32 **) (gridBytes + 8)) = (void *) ((D_800B3000 * 4) + D_801DFAE8);
   cellCount = cols * rows;
   D_800B3000 += cellCount;
-  *((s16 *) (gridBytes + 4)) = func_80047724(stream, 2);
-  *((s16 *) (gridBytes + 6)) = func_80047724(stream + 2, 2);
-  *((s32 *) (gridBytes + 0xC)) = (s32) (func_80047724(stream + 4, 2) * 4);
+  *((s16 *) (gridBytes + 4)) = readBigEndianBytes(stream, 2);
+  *((s16 *) (gridBytes + 6)) = readBigEndianBytes(stream + 2, 2);
+  *((s32 *) (gridBytes + 0xC)) = (s32) (readBigEndianBytes(stream + 4, 2) * 4);
   stream += 6;
   stream += cellCount * 2;
   row = 0;
@@ -48,7 +48,7 @@ extern char D_80209D20[];
         rowOffset = cols * row;
         do
         {
-          cellByte = func_80047724(stream++, 1);
+          cellByte = readBigEndianBytes(stream++, 1);
           *((u8 *) ((*((u8 **) (gridBytes + 0x14))) + (rowOffset + col))) = (u8) cellByte;
           entryCount = cellByte & 0xFF;
           ((s32 *) (*((s32 **) (gridBytes + 8))))[rowOffset + col] = (s32) ((D_800B3008 * 0xA) + D_80209D20);
@@ -60,8 +60,8 @@ extern char D_80209D20[];
               entry = (void *) ((D_800B3008 * 0xA) + D_80209D20);
               func_800477C8(entry, stream, 5);
               stream += 5;
-              *((s16 *) (((char *) entry) + 6)) = func_80047724(stream, 2);
-              *((s16 *) (((char *) entry) + 8)) = func_80047724(stream + 2, 2);
+              *((s16 *) (((char *) entry) + 6)) = readBigEndianBytes(stream, 2);
+              *((s16 *) (((char *) entry) + 8)) = readBigEndianBytes(stream + 2, 2);
               D_800B3008 += 1;
               e += 1;
               stream += 4;
