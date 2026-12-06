@@ -21,7 +21,7 @@ inline static char *inline_fn(char *arg0, int arg1)
   return arg0 + arg1;
 }
 
-void func_8002DDC4(void)
+void buildRdpSetupDisplayList(void)
 {
   char *base;
   void *temp_s0;

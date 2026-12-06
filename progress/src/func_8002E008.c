@@ -28,7 +28,7 @@ s32 func_8002D950();
 s32 drawSceneFrame();
 s32 func_8002DC54();
 s32 func_8002DD5C();
-s32 func_8002DDC4();
+s32 buildRdpSetupDisplayList();
 s32 func_8002DF80();
 s32 func_8002E9AC();
 s32 func_8002EAB0();
@@ -393,7 +393,7 @@ else
                 func_8002DD5C();
                 osViBlack(1);
                 func_800DF074();
-                func_8002DDC4();
+                buildRdpSetupDisplayList();
                 osViBlack(0);
                 func_8002D950();
             }
