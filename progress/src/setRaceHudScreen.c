@@ -2,7 +2,7 @@ s32 func_8003155C(s32);
 s32 startMenuAnim(void *, s32, s32, s32, s32, s32, s32);
 s32 startMenuTransition(s32, s32);
 s32 getHudString(s32);
-s32 func_800F6594_code_800F4F08(void);
+s32 handleRaceHudPageChange(void);
 s32 setRaceStatusText(s32, s32);
 s32 func_800FEEAC_code_800F784C();
 extern u8 D_8009328E;
@@ -46,7 +46,7 @@ extern s8 D_80108338;
       case 1:
         if ((D_8009328E == 0) && ((((u32) ((u8) ((*((u8 *) (((s8 *) gameState) + 0x70))) - 5))) < 2U) || ((*((u8 *) (((s8 *) gameState) + 0x70))) == 4)))
       {
-        func_800F6594_code_800F4F08();
+        handleRaceHudPageChange();
       }
         goto block_23;
 
@@ -55,7 +55,7 @@ extern s8 D_80108338;
         return;
 
       case 4:
-        func_800F6594_code_800F4F08();
+        handleRaceHudPageChange();
         if ((*((u8 *) (((s8 *) gameState) + 0x2952))) == 1)
       {
         func_8003155C(0);
@@ -67,7 +67,7 @@ extern s8 D_80108338;
       }
 
       case 5:
-        func_800F6594_code_800F4F08();
+        handleRaceHudPageChange();
         startMenuTransition(6, 3);
         func_8003155C(D_800939E4);
         return;
@@ -116,6 +116,6 @@ extern s8 D_80108338;
   }
   else
   {
-    func_800F6594_code_800F4F08();
+    handleRaceHudPageChange();
   }
 }

@@ -8,7 +8,7 @@ s32 startMenuTransition();
 s32 func_800F30A8();
 s32 func_800F5A04_code_800F4F08();
 s32 updateRaceHudStandings();
-s32 func_800F6594_code_800F4F08();
+s32 handleRaceHudPageChange();
 s32 setupRaceHudPanels();
 s32 updateRaceHudSlotQueue();
 s32 resetHudSlots();
@@ -187,7 +187,7 @@ s32 slotIndex;
       startMenuAnim(raceHudBase + 0xFCD, 2, 0xF, 0, -0x140, 0, 1);
       startMenuAnim(raceHudBase + 0xFCE, 2, 0xF, 0, 0x140, 0, 1);
       setupRaceHudPanels();
-      func_800F6594_code_800F4F08();
+      handleRaceHudPageChange();
       func_8022B2C4(raceHudBase + 0x97C);
       __repair_temp_v1_2_wide = 0;
     }

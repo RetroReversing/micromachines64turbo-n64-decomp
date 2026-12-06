@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK startMenuAnim(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-M2C_UNK func_800F6594_code_800F4F08(void);        /* extern */
+M2C_UNK handleRaceHudPageChange(void);        /* extern */
 extern s8 D_80093277;
 extern void *gameState;
 extern void *raceHudBase;
@@ -31,7 +31,7 @@ void func_800FA710_code_800F784C(void) {
         return;
     }
     M2C_FIELD(raceHudBase, s8 *, 0x5D6) = 8;
-    func_800F6594_code_800F4F08();
+    handleRaceHudPageChange();
     startMenuAnim(raceHudBase + 0xFCE, 3, 0xF, 0, 0, 0x140, 1);
     startMenuAnim(raceHudBase + 0x5C8, 3, 0xF, 0, 0, 0x2BC, 1);
 }

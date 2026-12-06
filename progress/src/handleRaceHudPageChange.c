@@ -5,7 +5,7 @@ typedef struct
   s32 f8;
   s32 fC;
 } Record_80126070;
-extern Record_80126070 D_80126070[];
+extern Record_80126070 gRaceHudSavedStates[];
 void func_80059058(void);
 void func_80059094(void);
 void func_800F6230_code_800F4F08(void);
@@ -21,19 +21,19 @@ inline static int inline_fn(s32 arg0, int arg1)
   return arg0 >= arg1;
 }
 
-void func_800F6594_code_800F4F08(void)
+/* Saves the current race-HUD slot's state, runs the action for the active HUD page, then restores the saved state and marks the HUD dirty. */ void handleRaceHudPageChange(void)
 {
-  u8 temp_v0_2;
-  u8 temp_v1_2;
+  u8 hudPage;
+  u8 playerRank;
   s32 i;
   s32 temp_a0;
   s32 temp_a1;
   s32 temp_a2;
   s32 temp_a3;
-  s32 sp14;
-  s32 sp10;
+  s32 timeB;
+  s32 timeA;
   s32 temp;
-  s8 *ptr;
+  s8 *slotPtr;
   i = 0;
   do
   {
@@ -41,20 +41,20 @@ void func_800F6594_code_800F4F08(void)
   }
   while (8 != i);
   i = i * 0x10;
-  ptr = gameState + i;
+  slotPtr = gameState + i;
   temp = (s32) (gameState + i);
-  temp_a0 = *((s32 *) (ptr + 0x2980));
-  temp_a1 = *((s32 *) (ptr + 0x2984));
-  temp_a2 = *((s32 *) (ptr + 0x2988));
-  temp_a3 = *((s32 *) (ptr + 0x298C));
-  *((s32 *) (((s8 *) D_80126070) + i)) = temp_a0;
-  *((s32 *) ((((s8 *) D_80126070) + i) + 4)) = temp_a1;
-  *((s32 *) ((((s8 *) D_80126070) + i) + 8)) = temp_a2;
-  *((s32 *) ((((s8 *) D_80126070) + i) + 0xC)) = temp_a3;
+  temp_a0 = *((s32 *) (slotPtr + 0x2980));
+  temp_a1 = *((s32 *) (slotPtr + 0x2984));
+  temp_a2 = *((s32 *) (slotPtr + 0x2988));
+  temp_a3 = *((s32 *) (slotPtr + 0x298C));
+  *((s32 *) (((s8 *) gRaceHudSavedStates) + i)) = temp_a0;
+  *((s32 *) ((((s8 *) gRaceHudSavedStates) + i) + 4)) = temp_a1;
+  *((s32 *) ((((s8 *) gRaceHudSavedStates) + i) + 8)) = temp_a2;
+  *((s32 *) ((((s8 *) gRaceHudSavedStates) + i) + 0xC)) = temp_a3;
   if (D_8009328E == 0)
   {
-    temp_v0_2 = *((u8 *) (raceHudBase + 0xFF6));
-    switch (temp_v0_2)
+    hudPage = *((u8 *) (raceHudBase + 0xFF6));
+    switch (hudPage)
     {
       case 3:
         updateRaceHudStandings(0, temp_a1, temp_a2, temp_a3);
@@ -65,7 +65,7 @@ void func_800F6594_code_800F4F08(void)
           func_800F5810_code_800F4F08(1);
         }
         else
-          if ((altSoundMode == 0) || ((loadRaceTimes(&sp10, &sp14) & 0xFF) != 0))
+          if ((altSoundMode == 0) || ((loadRaceTimes(&timeA, &timeB) & 0xFF) != 0))
         {
           func_800F5810_code_800F4F08(1);
         }
@@ -88,9 +88,9 @@ void func_800F6594_code_800F4F08(void)
         break;
 
       case 9:
-        temp_v1_2 = *((u8 *) (gameState + 0x70));
-        temp = (s32) temp_v1_2;
-        if ((temp < 3) && inline_fn((s32) temp_v1_2, 0))
+        playerRank = *((u8 *) (gameState + 0x70));
+        temp = (s32) playerRank;
+        if ((temp < 3) && inline_fn((s32) playerRank, 0))
       {
         func_80059094();
       }
@@ -111,16 +111,16 @@ void func_800F6594_code_800F4F08(void)
     i += 1;
   }
   while (8 != i);
-  ptr = gameState;
+  slotPtr = gameState;
   temp_a0 = (i * 0xF); i = i + temp_a0;
-  ptr = i + gameState;
-  temp_a0 = *((s32 *) (((s8 *) D_80126070) + i));
-  temp_a1 = *((s32 *) ((((s8 *) D_80126070) + i) + 4));
-  temp_a2 = *((s32 *) ((((s8 *) D_80126070) + i) + 8));
-  temp_a3 = *((s32 *) ((((s8 *) D_80126070) + i) + 0xC));
-  *((s32 *) (ptr + 0x2980)) = temp_a0;
-  *((s32 *) (ptr + 0x2984)) = temp_a1;
-  *((s32 *) (ptr + 0x2988)) = temp_a2;
-  *((s32 *) (ptr + 0x298C)) = temp_a3;
+  slotPtr = i + gameState;
+  temp_a0 = *((s32 *) (((s8 *) gRaceHudSavedStates) + i));
+  temp_a1 = *((s32 *) ((((s8 *) gRaceHudSavedStates) + i) + 4));
+  temp_a2 = *((s32 *) ((((s8 *) gRaceHudSavedStates) + i) + 8));
+  temp_a3 = *((s32 *) ((((s8 *) gRaceHudSavedStates) + i) + 0xC));
+  *((s32 *) (slotPtr + 0x2980)) = temp_a0;
+  *((s32 *) (slotPtr + 0x2984)) = temp_a1;
+  *((s32 *) (slotPtr + 0x2988)) = temp_a2;
+  *((s32 *) (slotPtr + 0x298C)) = temp_a3;
   *((u8 *) (raceHudBase + 0x50C)) = 1;
 }
