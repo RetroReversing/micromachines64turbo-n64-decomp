@@ -16,7 +16,7 @@ s32 func_8006FA40();                            /* extern */
 s32 func_80070104();                            /* extern */
 s32 updateRacerProximity(void *, s32);                     /* extern */
 s32 func_800710C8();                            /* extern */
-s32 func_8007151C();                            /* extern */
+s32 checkNearbyRacerHeading();                            /* extern */
 s32 checkRacerBlocking();                            /* extern */
 
 void func_8006ED68(void *arg0) {
@@ -40,7 +40,7 @@ void func_8006ED68(void *arg0) {
             updateRacerProximity(arg0, var_a1);
             break;
         case 10:
-            func_8007151C();
+            checkNearbyRacerHeading();
             return;
         case 11:
             checkRacerBlocking();
