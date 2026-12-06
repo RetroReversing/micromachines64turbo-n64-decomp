@@ -14,20 +14,20 @@ typedef s32 M2C_UNK32;
 
 extern void *activeTriggerList;
 
-void releaseActiveTrigger(void *arg0) {
-    s16 temp_v0;
-    s16 key;
-    void *var_v1;
+/* Clears the active flag on the trigger list entry whose id matches this object's trigger id, by moving that entry's id from the 0x64-offset range back. */ void releaseActiveTrigger(void *obj) {
+    s16 nodeId;
+    s16 triggerId;
+    void *node;
 
-    key = (s16) (M2C_FIELD(arg0, const u16 *, 0x216) + 0x64);
-    var_v1 = activeTriggerList;
-    if (var_v1 != NULL) {
+    triggerId = (s16) (M2C_FIELD(obj, const u16 *, 0x216) + 0x64);
+    node = activeTriggerList;
+    if (node != NULL) {
         do {
-            temp_v0 = M2C_FIELD(var_v1, const s16 *, 8);
-            if (temp_v0 == key) {
-                M2C_FIELD(var_v1, s16 *, 8) = (s16) (temp_v0 - 0x64);
+            nodeId = M2C_FIELD(node, const s16 *, 8);
+            if (nodeId == triggerId) {
+                M2C_FIELD(node, s16 *, 8) = (s16) (nodeId - 0x64);
             }
-            var_v1 = M2C_FIELD(var_v1, M2C_UNK **, 0xC);
-        } while (var_v1 != NULL);
+            node = M2C_FIELD(node, M2C_UNK **, 0xC);
+        } while (node != NULL);
     }
 }
