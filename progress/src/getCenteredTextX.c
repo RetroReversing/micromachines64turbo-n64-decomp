@@ -14,32 +14,32 @@ typedef s32 M2C_UNK32;
 
 s8 getGlyphWidth(u8, M2C_UNK);                      /* extern */
 
-s16 getCenteredTextX(u8 *arg0) {
-    s32 var_s1;
-    s32 temp_v0;
-    s32 var_v0;
-    u8 *var_s0;
-    u8 temp_a0;
+/* Returns the X position that centers the string on a 320-pixel screen, based on the summed glyph widths. */ s16 getCenteredTextX(u8 *text) {
+    s32 totalWidth;
+    s32 nextWidth;
+    s32 widthHalf;
+    u8 *cursor;
+    u8 ch;
 
-    var_s0 = arg0;
-    var_s1 = 0;
-    if (var_s0 != NULL) {
+    cursor = text;
+    totalWidth = 0;
+    if (cursor != NULL) {
 loop_1:
-        temp_a0 = *var_s0;
-        var_v0 = var_s1 << 0x10;
-        if (temp_a0 != 0) {
-            temp_v0 = getGlyphWidth(temp_a0, 2) + var_s1;
-            var_s1 = temp_v0;
-            var_s0 += 1;
-            if (var_s0 == NULL) {
+        ch = *cursor;
+        widthHalf = totalWidth << 0x10;
+        if (ch != 0) {
+            nextWidth = getGlyphWidth(ch, 2) + totalWidth;
+            totalWidth = nextWidth;
+            cursor += 1;
+            if (cursor == NULL) {
                 goto block_3;
             }
             goto loop_1;
         }
     } else {
 block_3:
-        var_v0 = var_s1 << 0x10;
+        widthHalf = totalWidth << 0x10;
     }
-    return (s16) (0xA0 - ((s32) ((var_v0 >> 0x10) + ((u32) var_v0 >> 0x1F)) >> 1));
+    return (s16) (0xA0 - ((s32) ((widthHalf >> 0x10) + ((u32) widthHalf >> 0x1F)) >> 1));
 }
 
