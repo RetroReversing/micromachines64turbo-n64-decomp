@@ -26,7 +26,7 @@ extern char padReplyQueue[];
 extern u8 padBlockedMask;
 extern char padPakStatus[];
 
-/* Asks the pad thread for the Controller Pak status of a channel and returns it, first refreshing the pak if the channel is blocked. */ s32 getPadPakStatus(s32 channel) {
+/* Asks the pad thread for the Controller Pak status of a channel and returns it; if the channel is blocked, it then refreshes the pak. */ /* Asks the pad thread for the Controller Pak status of a channel and returns it, first refreshing the pak if the channel is blocked. */ s32 getPadPakStatus(s32 channel) {
     s32 reply;
     s32 status;
 
