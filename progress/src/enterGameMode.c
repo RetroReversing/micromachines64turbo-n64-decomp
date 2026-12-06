@@ -23,7 +23,7 @@ extern char D_709B380[];
 extern s32 raceHudPage;
 extern u8 D_80094280;
 extern s32 D_80094284;
-extern s32 D_80094288;
+extern s32 fillStartRow;
 extern s32 D_8009428C;
 extern char D_80094290[];
 extern char D_80094294[];
@@ -127,7 +127,7 @@ void enterGameMode(s32 modeId, s32 subModeId) {
         D_801DD940.value -= 1;
     }
     screenMode = raceHudPage;
-    D_80094288 = (screenMode == 0x21) ? 0xAC : -1;
+    fillStartRow = (screenMode == 0x21) ? 0xAC : -1;
     
     if (raceHudPage == 0x37)
     {

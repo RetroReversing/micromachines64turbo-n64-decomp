@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *func_800CE9D0();                              /* extern */
-extern M2C_UNK func_800D3764;
+extern M2C_UNK updateTableFillPhase;
 
 void func_800D38EC(void) {
-    M2C_FIELD(func_800CE9D0(), M2C_UNK **, 4) = &func_800D3764;
+    M2C_FIELD(func_800CE9D0(), M2C_UNK **, 4) = &updateTableFillPhase;
 }

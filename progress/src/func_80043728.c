@@ -2,7 +2,7 @@ extern s32 D_800B2D80;
 extern s32 D_800B2D98;
 extern s32 D_800B2D9C;
 extern u8 D_8021FCB0[];
-extern u8 D_8021FCB4[];
+extern u8 fillTable[];
 extern u8 D_8021FCB8[];
 extern u8 D_8021FCB9[];
 extern u8 D_8021FCBA[];
@@ -21,7 +21,7 @@ void func_80043728(s32 arg0) {
     temp_a3 = D_800B2D9C;
     temp_a1 = arg0 * 0xC;{ s32 __repair_value; __repair_value = temp_a1 + temp_a3; temp_a3 = __repair_value; }
     *(s32 *)(D_8021FCB0 + temp_a2) = D_800B2D80 + *(s32 *)((u8 *)temp_a3 + 0);
-    *(s32 *)(D_8021FCB4 + temp_a2) = D_800B2D98 + *(s32 *)((u8 *)temp_a3 + 4);
+    *(s32 *)(fillTable + temp_a2) = D_800B2D98 + *(s32 *)((u8 *)temp_a3 + 4);
     D_8021FCB9[temp_a2] = 0;
     D_8021FCB8[temp_a2] = 0;
     D_8021FCBD[temp_a2] = *(u8 *)((u8 *)(temp_a1 + D_800B2D9C) + 9) - 1;
