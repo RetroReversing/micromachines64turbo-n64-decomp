@@ -3,7 +3,7 @@ extern s32 raceHudPage;
 extern s16 D_80095D76;
 extern u8 D_80095D78[][0x15];
 extern u8 D_80095E20[][0x15];
-extern s16 D_800B84C0;
+extern s16 lastSegmentIndex;
 extern s16 D_800B8550;
 
 /* Plays this frame's impact sound at pos, with volume scaled by the impact speed and a short cooldown between repeats. */ void playImpactSound(s32 pos, s32 scale) {
@@ -30,7 +30,7 @@ extern s16 D_800B8550;
     }
     volume = volumeRounded >> 0xC;
     if (volume > 0) {
-        sfxType = D_80095E20[raceHudPage / 10][D_800B84C0];
+        sfxType = D_80095E20[raceHudPage / 10][lastSegmentIndex];
         if (sfxType >= 2) {
             playSfxAtPosition(sfxType, 0, volume, pos);
             if ((sfxType == 0x54) && (raceHudPage == 0x4C)) {
@@ -45,7 +45,7 @@ extern s16 D_800B8550;
             D_80095D76 = 0;
         }
         if (D_80095D76 == 0) {
-            playSfxAtPosition(D_80095D78[raceHudPage / 10][D_800B84C0], 0, volume, pos);
+            playSfxAtPosition(D_80095D78[raceHudPage / 10][lastSegmentIndex], 0, volume, pos);
         }
         if ((D_80095D76 == 0) && (sfxType == 1)) {
             D_80095D76 = 5;

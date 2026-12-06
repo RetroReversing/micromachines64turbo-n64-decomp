@@ -2,9 +2,9 @@
 s32 fixedCos12();                                /* extern */
 extern s16 D_800B8448;
 extern s16 D_800B8520;
-extern s16 D_800B8522;
+extern s16 moveHeading;
 extern s16 D_800B8526;
-extern s16 D_800B8528;
+extern s16 segmentHeading;
 
 int abs(int);
 void func_80050AC4(void) {
@@ -14,7 +14,7 @@ void func_80050AC4(void) {
     do { var_v0 = abs(fixedCos12());
     temp = (s32) (D_800B8448 * var_v0) >> 0xC;
     D_800B8526 = (s16) temp; } while (0);
-    if (((D_800B8528 - D_800B8522) + 0x400) & 0x800) {
+    if (((segmentHeading - moveHeading) + 0x400) & 0x800) {
         D_800B8520 = 1;
         return;
     }

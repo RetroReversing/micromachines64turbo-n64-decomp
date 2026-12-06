@@ -2,13 +2,13 @@
 s32 fixedSin12();                                /* extern */
 extern s16 D_800B8420;
 extern s16 D_800B8448;
-extern s16 D_800B8522;
-extern s16 D_800B8528;
+extern s16 moveHeading;
+extern s16 segmentHeading;
 extern s16 D_800B8548;
 
 void func_80050A50(void) {
     D_800B8420 = (s16) ((s32) (D_800B8448 * fixedSin12()) >> 0xC);
-    if ((D_800B8528 - D_800B8522) & 0x800) {
+    if ((segmentHeading - moveHeading) & 0x800) {
         D_800B8548 = 1;
         return;
     }

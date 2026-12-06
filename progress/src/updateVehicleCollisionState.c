@@ -19,7 +19,7 @@ extern s32 scratchPosX;
 extern s32 scratchPosZ;
 extern s16 D_800B84A0;
 extern u8 D_800B84A8;
-extern s16 D_800B84C0;
+extern s16 lastSegmentIndex;
 extern s32 vehicleMoveDelta;
 extern s16 D_800B8536;
 extern u8 D_800B8537;
@@ -41,7 +41,7 @@ extern s32 engineSfxTable[];
   scratchPosZ = (*(s32 *)((s8 *)vehicle + 4));
   D_800B8428 = 0;
   D_800B8536 = 0;
-  D_800B84C0 = 0;
+  lastSegmentIndex = 0;
   D_800B84A8 = 0;
   if (((*(s16 *)((s8 *)vehicle + 0xA8))) != 0)
   {
@@ -125,12 +125,12 @@ extern s32 engineSfxTable[];
       }
     }
     func_800602A8((*(s16 *)((s8 *)vehicle + 0xD6)), (*(s16 *)((s8 *)vehicle + 0xDA)), (*(s16 *)((s8 *)vehicle + 0xDE)), (*(s16 *)((s8 *)vehicle + 0x8A)));
-    if ((D_800B84C0 == 0x1F) && ((raceHudPage == 5) || ((racerSlotCount == 1) && (raceHudPage != 7))))
+    if ((lastSegmentIndex == 0x1F) && ((raceHudPage == 5) || ((racerSlotCount == 1) && (raceHudPage != 7))))
     {
       D_800B8644 = lastCollidedNode;
       handleVehicleCollision(vehicle, 4);
     }
-    (*(u16 *)((s8 *)vehicle + 0xA4)) = (u16) D_800B84C0;
+    (*(u16 *)((s8 *)vehicle + 0xA4)) = (u16) lastSegmentIndex;
     if ((*(s16 *)((s8 *)vehicle + 0x120)) != 0)
     {
       updateRecoveryTimer(vehicle);

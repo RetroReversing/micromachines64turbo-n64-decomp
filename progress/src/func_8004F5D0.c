@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8004F558();                            /* extern */
-M2C_UNK func_8005059C();                            /* extern */
+M2C_UNK updateRacerTrackSegment();                            /* extern */
 extern u16 D_800B84AA;
 extern s32 D_800B84B0;
 extern u16 D_800B84B8;
@@ -22,7 +22,7 @@ extern s32 bestSegment;
 void func_8004F5D0(void) {
     u16 temp_v0;
 
-    func_8005059C();
+    updateRacerTrackSegment();
     D_800B84B0 = bestSegment;
     temp_v0 = D_800B84AA + 1;
     D_800B84AA = temp_v0;

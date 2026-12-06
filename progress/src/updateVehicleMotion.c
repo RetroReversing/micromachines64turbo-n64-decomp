@@ -24,7 +24,7 @@ extern s16 D_800B84E2;
 extern s32 D_800B84F0;
 extern s16 D_800B8520;
 extern s16 D_800B8526;
-extern u16 D_800B8528;
+extern u16 segmentHeading;
 extern s16 D_800B853A;
 extern s16 D_800B853C;
 extern s16 D_800B8548;
@@ -56,15 +56,15 @@ void updateVehicleMotion(void) {
     (*(s32 *)((s8 *)&D_800B84F0 + (-4))) = (s32) (*(s32 *)((s8 *)&D_800B8430 + 4));
     func_800509BC();
     if (D_800B8520 != 0) {
-        steerHeading = D_800B8528 ^ 0xF800;
+        steerHeading = segmentHeading ^ 0xF800;
     } else {
-        steerHeading = D_800B8528;
+        steerHeading = segmentHeading;
     }
     moveHeading16 = (s16)steerHeading;
     (*(u16 *)((s8 *)&vehicleMoveDelta + 0)) = (u16) ((s32) (D_800B8526 * fixedCos12(moveHeading16)) >> 0xC);
     (*(s16 *)((s8 *)&vehicleMoveDelta + 2)) = (s16) ((s32) (D_800B8526 * fixedSin12(moveHeading16)) >> 0xC);
     speedScaled = (s32) (D_800B8420 * *(s16 *)(D_80095D08 + (D_800B84E2 * 2))) >> 8;
-    { s32 first_input = D_800B8528;
+    { s32 first_input = segmentHeading;
     steerHeading = ({
       s32 phase = ({ first_input & 0x7FF; });
       s32 dest; do { dest = phase; } while(0);
@@ -87,7 +87,7 @@ first_done: dest;
       D_800B853A = sinNegative;
     }
     (*(u16 *)((s8 *)&vehicleMoveDelta + 0)) = (u16) ((*(u16 *)((s8 *)&vehicleMoveDelta + 0)) + ((s32) (D_800B853A * speedScaled) >> 0xC));
-    do { phaseInput = D_800B8528 - 0x400; } while (0);
+    do { phaseInput = segmentHeading - 0x400; } while (0);
     steerPhaseOut = ({
       s32 phase = ({ phaseInput & 0x7FF; });
       s32 dest; do { dest = phase; } while(0);
@@ -99,7 +99,7 @@ pos:    dest &= 0x3FF;
       }
 done: dest;
     });
-    if ((D_800B8528 & 0x400) != (D_800B8548 << 0xA)) {
+    if ((segmentHeading & 0x400) != (D_800B8548 << 0xA)) {
         s16 lateralNeg;
         lateralNeg = -fixedSin12((s16) steerPhaseOut);
         D_800B853C = lateralNeg;
