@@ -69,7 +69,7 @@ s32 osVirtualToPhysical();
 s32 func_800DF074();
 s32 setupRaceStart();
 u8 updateControllerPakStatus();
-s32 func_800E180C();
+s32 showControllerPakMessage();
 s32 updateRaceStartSequence();
 s32 drawRaceStartOverlay();
 s32 initLevelAfterOverlay();
@@ -276,7 +276,7 @@ for (;;)
                 D_800932BA = updateControllerPakStatus();
                 if (D_800932BA == 0)
                 {
-                    func_800E180C();
+                    showControllerPakMessage();
                 }
             }
             else if (D_800932B9 != 0)
