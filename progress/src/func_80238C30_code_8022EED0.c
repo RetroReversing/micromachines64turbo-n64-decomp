@@ -1,7 +1,7 @@
 s16 getHudSlotValue(u8);
 s32 setHudElementPos(s32 *, s16, s32);
 s32 drawHudText(s32 *, s32 *, s32);
-s32 func_800596B8(void *, s32);
+s32 pulseHudPanelTint(void *, s32);
 s32 *getHudString(s32);
 s32 func_8022489C_code_80222D60(s32 *, s16, s32);
 s32 drawMenuCursor(s32 *, u8 *, s32);
@@ -227,7 +227,7 @@ void func_80238C30_code_8022EED0(void)
         temp_s0 = (&D_800BBF07.unk0) + 6;
         drawPulsingHighlight(((&D_800BBF07.unk0) + 6) - 0x2CD, *((u8 *) (((s8 *) (&D_800BBF07.unk0)) + 6)), 0x1800);
         drawPulsingHighlight(((&D_800BBF07.unk0) + 6) - 0x295, (*((u8 *) (((s8 *) (&D_800BBF07.unk0)) + 6))) == 0, 0x1800);
-        func_800596B8(((&D_800BBF07.unk0) + 6) - 0x37D, 1);
+        pulseHudPanelTint(((&D_800BBF07.unk0) + 6) - 0x37D, 1);
         drawHudText(temp_s3 + 1, (&D_800BBF07.unk0) - 0x377, 0x7FD);
         sprintf((&D_800BBF07.unk0) - 0xCB, getHudString(0x4D), (*temp_s2) + 1);
         drawHudText((&D_800BBF07.unk0) - 0xCB, ((&D_800BBF07.unk0) + 6) - 0x39D, 0x7FD);
