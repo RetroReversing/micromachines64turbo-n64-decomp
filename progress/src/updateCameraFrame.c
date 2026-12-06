@@ -21,11 +21,11 @@ extern M2C_UNK cameraState;
 extern s32 projMatrixAddr;
 extern s32 viewMatrixAddr;
 
-void func_8022F48C_code_8022EED0(void) {
-    s32 *temp;
+/* Reserves a view and projection matrix slot in the render state, then updates the camera tracking, channels, angles and display list. */ void updateCameraFrame(void) {
+    s32 *matrixAllocPtr;
     viewMatrixAddr = (*(s32 *)((s8 *)(renderState) + (0x11308)));
-    temp = (s32 *)((s8 *)(renderState) + (0x11308));
-    (*temp) = (s32) ((*(s32 *)((s8 *)(renderState) + (0x11308))) + 0x40);
+    matrixAllocPtr = (s32 *)((s8 *)(renderState) + (0x11308));
+    (*matrixAllocPtr) = (s32) ((*(s32 *)((s8 *)(renderState) + (0x11308))) + 0x40);
     projMatrixAddr = (*(s32 *)((s8 *)(renderState) + (0x11308)));
     (*(s32 *)((s8 *)(renderState) + (0x11308))) = (s32) ((*(s32 *)((s8 *)(renderState) + (0x11308))) + 0x40);
     updateCameraTracking(&cameraState);
