@@ -3,7 +3,7 @@ extern s16 gHuffChild1[];
 extern s16 gHuffParent[];
 extern s16 gHuffWeight[];
 
-void func_800D4618(s32 arg0, s32 arg1);
+void updateHuffmanWeights(s32 arg0, s32 arg1);
 
 /* Adaptive Huffman update: bumps the weight of a symbol's leaf node (leaves start at node 0x275), then swaps it up the tree past any sibling of lower weight so the tree stays sorted by weight. */
 void updateHuffmanSymbol(s32 symbol)
@@ -19,9 +19,9 @@ void updateHuffmanSymbol(s32 symbol)
     if (gHuffParent[node] != 1) {
         parentNode = gHuffParent[node];
         if (gHuffChild0[parentNode] == node) {
-            func_800D4618(node, gHuffChild1[parentNode]);
+            updateHuffmanWeights(node, gHuffChild1[parentNode]);
         } else {
-            func_800D4618(node, gHuffChild0[parentNode]);
+            updateHuffmanWeights(node, gHuffChild0[parentNode]);
         }
         while (1) {
             grandParent = gHuffParent[parentNode];
@@ -45,7 +45,7 @@ void updateHuffmanSymbol(s32 symbol)
                 }
                 gHuffParent[sibling] = parentNode;
                 gHuffParent[node] = grandParent;
-                func_800D4618(sibling, otherChild);
+                updateHuffmanWeights(sibling, otherChild);
                 node = sibling;
             }
             node = gHuffParent[node];
