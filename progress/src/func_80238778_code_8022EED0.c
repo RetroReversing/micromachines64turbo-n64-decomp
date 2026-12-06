@@ -7,7 +7,7 @@ s32 startMenuTransition(s32, s32);
 s32 func_80238510_code_8022EED0(void);
 extern u8 raceEndPanelRight;
 extern u8 D_800BBBA9;
-extern s32 D_80247A30;
+extern s32 raceEndChoice;
 
 s32 func_80238778_code_8022EED0(void) {
     s32 y;
@@ -16,9 +16,9 @@ s32 func_80238778_code_8022EED0(void) {
     s32 s1;
 
     s0 = getPadPressedBits();
-    y = s0 ^ D_80247A30;
+    y = s0 ^ raceEndChoice;
     m = s0 & 0xFFFF;
-    D_80247A30 = m;
+    raceEndChoice = m;
     s0 = y & m;
     getPadHeldButtons();
     s1 = func_80238510_code_8022EED0();

@@ -9,7 +9,7 @@ extern s32 D_800BBC44[];
 extern s32 messageBuf[];
 extern s32 D_800BBE00;
 extern s32 D_800BBE04[];
-extern s32 D_800BD0A0[];
+extern s32 raceEndPanelImage[];
 
 /* Sets up the menu screen: places the HUD panels and menu animations, resets the message buffer, and clears the pick slots. */ void initMenuPanelsScreen(void) {
     s32 gameModeCode;
@@ -18,8 +18,8 @@ extern s32 D_800BD0A0[];
     s32 *pickSlotCursor;
 
     buildSelectableSlotList();
-    func_802248D4_code_80222D60(D_800BBB8C, D_800BD0A0, 3, 0, 0, 0, 0, 0x18, 0x50, 0x18);
-    func_802248D4_code_80222D60(D_800BBB54, D_800BD0A0, 3, 0, 0, 0, 0, 0x38, 0x50, 0x18);
+    func_802248D4_code_80222D60(D_800BBB8C, raceEndPanelImage, 3, 0, 0, 0, 0, 0x18, 0x50, 0x18);
+    func_802248D4_code_80222D60(D_800BBB54, raceEndPanelImage, 3, 0, 0, 0, 0, 0x38, 0x50, 0x18);
     initHudPanel(D_800BBBC4, 1, 1, 1, -0xA0, -0x14, 0x140, 0x18);
     initHudPanel(D_800BBBE4, 3, 1, 1, -0xA0, -0x28, 0x9C, 0x20);
     initHudPanel(D_800BBC04, 1, 1, 1, -0xA0, -0x18, 0x9C, 0x20);

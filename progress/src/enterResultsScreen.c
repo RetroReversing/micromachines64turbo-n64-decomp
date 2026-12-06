@@ -39,7 +39,7 @@ extern s32 D_800BBC1F;
 extern u8 D_800BBC28;
 extern s32 D_800BBC29;
 extern s8 D_800BBC2A;
-extern s32 D_800BD0A0;
+extern s32 raceEndPanelImage;
 extern s32 D_80247B50;
 
 typedef struct {
@@ -74,9 +74,9 @@ extern OffsetRowTable D_800BBC24;
     startMenuTransition(5, 3);
     playSfx(9);
     initHudPanel(&slotTable, 3, 2, 1, -0xA0, -0x46, 0x130U, 0xCU);
-    func_802248D4_code_80222D60(&raceEndPanelLeft, (s32) &D_800BD0A0, 3, 0, 0U, 0xAAU, 0x4A, 0x5D, 0x18, 0x18);
-    func_802248D4_code_80222D60(&raceEndPanelRight, (s32) &D_800BD0A0, 3, 0, 0U, 0xAAU, 0x6A, 0x58, 0x14, 0x14);
-    func_802248D4_code_80222D60(&menuFlowState, (s32) &D_800BD0A0, 3, 0, 0U, 0xAAU, 0x81, 0x5D, 0x18, 0x18);
+    func_802248D4_code_80222D60(&raceEndPanelLeft, (s32) &raceEndPanelImage, 3, 0, 0U, 0xAAU, 0x4A, 0x5D, 0x18, 0x18);
+    func_802248D4_code_80222D60(&raceEndPanelRight, (s32) &raceEndPanelImage, 3, 0, 0U, 0xAAU, 0x6A, 0x58, 0x14, 0x14);
+    func_802248D4_code_80222D60(&menuFlowState, (s32) &raceEndPanelImage, 3, 0, 0U, 0xAAU, 0x81, 0x5D, 0x18, 0x18);
     D_800BBC24.rows[0].m0 = (s8) (((*(s32 *)((s8 *)gameState + 0x70)) & 0xFFFF0000) == 0x07030000);
     D_800BBC24.rows[0].m4 = (u8) (((*(s32 *)((s8 *)gameState + 0x70)) & 0xFFFF0000) == 0x09030000);
     D_800BBC24.rows[0].m5 = (s8) (((*(s32 *)((s8 *)gameState + 0x70)) & 0xFFFF0000) == 0x08030000);

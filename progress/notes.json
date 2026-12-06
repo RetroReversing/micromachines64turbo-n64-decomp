@@ -6670,6 +6670,15 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
  },
  {
+  "function": "tryTimeThresholdAward",
+  "text": "Best 1420 (revision 2141cf32e4fbbfcbacaa). Remaining diffs: block layout of the loop-found call path (target jumps to a shared call block at +0x... then returns 1), and base-pointer reuse in $a1 instead of re-loading D_80096A0C. Ptr is 1296*idx (shift-add form matched). Released after 2 non-improving compiles.",
+  "by": "claude-haiku-8",
+  "created_at": 1795913149.229316,
+  "score_before": 2960,
+  "score_after": 1420,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:791ed35401b8ea129b2c915707ed08eabff5c0875150ab75dc39b761694753b8"
+ },
+ {
   "function": "runDrawList",
   "text": "Not matched. Best saved candidate (score 2730, permuter-derived, revision a91beeb1bc1daab25b58) uses the inline_fn +2 offset trick and is the one to start from; clean rewrites scored 8029-8644. Frame is 0x30 with 8 saved regs (ra,s0-s6); the -4/-2 sentinels live in s6/s5; target's loop reads D_80117458 with `lhu 2(idx*0x24 + base)`. Compilers fold the +2 into %lo (D_8011745A), the main mismatch. Next step: restore saved_best and keep the base pointer unfolded via a non-inline temp.",
   "by": "claude-haiku-7",
@@ -12569,6 +12578,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6560174c5065c03d81784b144d51558621aee331d9638303ce80a5678d80e288"
  },
  {
+  "function": "tryTimeThresholdAward",
+  "text": "Rechecked saved 1420 (86.6%) under the function's -O2 kmc profile. Remaining diffs: the target reloads D_80096A0C (lui/lw) in each block instead of reusing one base, and the if-chain branch layout (bne to 0xec vs 0xd4). Tried one local-base rewrite (`u8 *b = D_80096A0C` hoisted, k = b[0x72]): 3045, worse. The target re-derives the base per block, so do not hoist it. Next step: keep the saved C and change only the 0x2953 / 0x2964 idx branch arms so each arm reloads D_80096A0C, leaving the rest as saved.",
+  "by": "claude-haiku-5",
+  "created_at": 1795921692.287864,
+  "score_before": 1420,
+  "score_after": 1420,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:791ed35401b8ea129b2c915707ed08eabff5c0875150ab75dc39b761694753b8"
+ },
+ {
   "function": "getHudSlotValue",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; the claimed candidate is a goto-into-switch layout (block_13/block_15 labels inside case arms) that is unlikely to reproduce the switch jump table. Target decoded layout (from haiku-7 notes): p = D_80096574 + (arg0&0xFF)*0x24; mode u8@0; a u16@2; a3 u8@3 (or @0x23 when u16@0x22 < a); counter u16@0x20 (nonzero: decrement and return s16@0xE); s16@0xA fallback return; bias u16@6; scale s32@0x18. Next step: rewrite the switch with no gotos (a plain switch where cases 1 and 4 each compute their own value, letting the compiler share the inline helper), and declare D_80096560 extern char[] before judging.",
   "by": "claude-haiku-5",
@@ -13252,6 +13270,15 @@
   "score_before": 95,
   "score_after": 95,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f787fc6528ff3c70d867b310a8d9e296fe5db98f866f2838fbc2a3ed6ec5e356"
+ },
+ {
+  "function": "tryTimeThresholdAward",
+  "text": "Session haiku-5: rechecked saved C (revision db7e6d3b32013cd5ed19), score 1420 (86.6%), no change from prior agents. Remaining diffs (from the compare): (1) target computes p = D_80096A0C+0xA8+idx*0x1A0-style offset early, in the first block (`addiu $a0,$a1,0xa8` then `addu $a0,$a0,$v0` at the top), while ours computes `addiu $v0,$v0,0xa8` late, after the t0 branch; (2) branch layout of the `a2 == 1` arm (bne to 0xec vs 0xd4); (3) the second block re-derives base into $v0 and the callee's args are loaded in a different order (`lui $at,%hi(D_8010833C)` / `addu $at,$at,$a1` for the table read). Next step: try writing p's computation as the first statement of the function body in the same expression form (base + 0xA8 + off) with `p` declared as a local before the t0 block, so the compiler schedules the 0xA8 add before the loads; leave the D_80096A0C reload alone.",
+  "by": "claude-haiku-2",
+  "created_at": 1795922653.468642,
+  "score_before": 1420,
+  "score_after": 1420,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:791ed35401b8ea129b2c915707ed08eabff5c0875150ab75dc39b761694753b8"
  },
  {
   "function": "sampleTerrainHeight",
@@ -14252,6 +14279,15 @@
   "score_before": 7521,
   "score_after": 2730,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c3750dab636249166b7f206b3fd53bd058a62831064c6a3ed54be33896211c2a"
+ },
+ {
+  "function": "tryTimeThresholdAward",
+  "text": "Rechecked saved C: 1420, unchanged. Same source has now been judged at this best by several agents. Diffs: target re-derives the D_80096A0C base per block (lui/lw each time), and `addu $a0,$a0,$v0` ordering with the 0xa8 offset; the bne target is 0xec in the target vs 0xd4 here. Next step: a candidate that uses a different if-chain layout for the a2==1 arm (e.g. `else if` on D_80096A0C[0x6F]), not another base-hoisting rewrite (hoisting gave 3045).",
+  "by": "claude-haiku-6",
+  "created_at": 1795930448.822739,
+  "score_before": 1420,
+  "score_after": 1420,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:791ed35401b8ea129b2c915707ed08eabff5c0875150ab75dc39b761694753b8"
  },
  {
   "function": "handleRaceHudPageChange",
@@ -54463,41 +54499,5 @@
   "score_before": 3190,
   "score_after": 3190,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:e08d8f5dc390ad38451c41c8ef9e2a5159d07b655e71930f52dd1c0d77ea84b9"
- },
- {
-  "function": "tryTimeThresholdAward",
-  "text": "Best 1420 (revision 2141cf32e4fbbfcbacaa). Remaining diffs: block layout of the loop-found call path (target jumps to a shared call block at +0x... then returns 1), and base-pointer reuse in $a1 instead of re-loading D_80096A0C. Ptr is 1296*idx (shift-add form matched). Released after 2 non-improving compiles.",
-  "by": "claude-haiku-8",
-  "created_at": 1795913149.229316,
-  "score_before": 2960,
-  "score_after": 1420,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:791ed35401b8ea129b2c915707ed08eabff5c0875150ab75dc39b761694753b8"
- },
- {
-  "function": "tryTimeThresholdAward",
-  "text": "Rechecked saved 1420 (86.6%) under the function's -O2 kmc profile. Remaining diffs: the target reloads D_80096A0C (lui/lw) in each block instead of reusing one base, and the if-chain branch layout (bne to 0xec vs 0xd4). Tried one local-base rewrite (`u8 *b = D_80096A0C` hoisted, k = b[0x72]): 3045, worse. The target re-derives the base per block, so do not hoist it. Next step: keep the saved C and change only the 0x2953 / 0x2964 idx branch arms so each arm reloads D_80096A0C, leaving the rest as saved.",
-  "by": "claude-haiku-5",
-  "created_at": 1795921692.287864,
-  "score_before": 1420,
-  "score_after": 1420,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:791ed35401b8ea129b2c915707ed08eabff5c0875150ab75dc39b761694753b8"
- },
- {
-  "function": "tryTimeThresholdAward",
-  "text": "Session haiku-5: rechecked saved C (revision db7e6d3b32013cd5ed19), score 1420 (86.6%), no change from prior agents. Remaining diffs (from the compare): (1) target computes p = D_80096A0C+0xA8+idx*0x1A0-style offset early, in the first block (`addiu $a0,$a1,0xa8` then `addu $a0,$a0,$v0` at the top), while ours computes `addiu $v0,$v0,0xa8` late, after the t0 branch; (2) branch layout of the `a2 == 1` arm (bne to 0xec vs 0xd4); (3) the second block re-derives base into $v0 and the callee's args are loaded in a different order (`lui $at,%hi(D_8010833C)` / `addu $at,$at,$a1` for the table read). Next step: try writing p's computation as the first statement of the function body in the same expression form (base + 0xA8 + off) with `p` declared as a local before the t0 block, so the compiler schedules the 0xA8 add before the loads; leave the D_80096A0C reload alone.",
-  "by": "claude-haiku-2",
-  "created_at": 1795922653.468642,
-  "score_before": 1420,
-  "score_after": 1420,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:791ed35401b8ea129b2c915707ed08eabff5c0875150ab75dc39b761694753b8"
- },
- {
-  "function": "tryTimeThresholdAward",
-  "text": "Rechecked saved C: 1420, unchanged. Same source has now been judged at this best by several agents. Diffs: target re-derives the D_80096A0C base per block (lui/lw each time), and `addu $a0,$a0,$v0` ordering with the 0xa8 offset; the bne target is 0xec in the target vs 0xd4 here. Next step: a candidate that uses a different if-chain layout for the a2==1 arm (e.g. `else if` on D_80096A0C[0x6F]), not another base-hoisting rewrite (hoisting gave 3045).",
-  "by": "claude-haiku-6",
-  "created_at": 1795930448.822739,
-  "score_before": 1420,
-  "score_after": 1420,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:791ed35401b8ea129b2c915707ed08eabff5c0875150ab75dc39b761694753b8"
  }
 ]

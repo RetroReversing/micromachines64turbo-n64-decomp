@@ -28,7 +28,7 @@ extern char slotTable[];
 extern char raceEndPanelLeft[];
 extern char raceEndPanelRight[];
 extern s8 menuFlowState;
-extern char D_800BD0A0[];
+extern char raceEndPanelImage[];
 
 /* Shows the race-end panels and menu slide, then the placement text for the player's race result code. */
 void showRaceEndMessage(void) {
@@ -39,8 +39,8 @@ void showRaceEndMessage(void) {
 
     startMenuTransition(5, 3);
     initHudPanel(slotTable, 1, 1, 1, -0xA0, -0x30, 0x140, 0x40);
-    func_802248D4_code_80222D60(raceEndPanelLeft, D_800BD0A0, 3, 0, 0, 0xAA, -0x24, 0x30, 0x3C, 0x18);
-    func_802248D4_code_80222D60(raceEndPanelRight, D_800BD0A0, 3, 0, 0, 0xAA, 0x24, 0x30, 0x3C, 0x18);
+    func_802248D4_code_80222D60(raceEndPanelLeft, raceEndPanelImage, 3, 0, 0, 0xAA, -0x24, 0x30, 0x3C, 0x18);
+    func_802248D4_code_80222D60(raceEndPanelRight, raceEndPanelImage, 3, 0, 0, 0xAA, 0x24, 0x30, 0x3C, 0x18);
     flowState = &menuFlowState;
     *flowState = 0;
     startMenuAnim(flowState + 1, 2, 0xF, 0, 0x140, 0, 1);

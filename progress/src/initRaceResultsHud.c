@@ -32,7 +32,7 @@ extern M2C_UNK D_800BBBF4;
 extern M2C_UNK D_800BBC2C;
 extern M2C_UNK messageBuf;
 extern M2C_UNK D_800BBC9C;
-extern M2C_UNK D_800BD0A0;
+extern M2C_UNK raceEndPanelImage;
 extern u8 D_80125590;
 
 /* Builds the race results HUD: resets the HUD, creates the panels and text sprites, and shows a status line chosen from the race state. */ void initRaceResultsHud(void) {
@@ -45,10 +45,10 @@ extern u8 D_80125590;
     initHudPanel(&D_800BBB94, 3, 0, 2, 0xE, -0x4E, 0x70, 0x50);
     initHudPanel(&D_800BBBB4, 3, 2, 2, 0x1A, -0x4E, 0x70, 0x50);
     initHudPanel(&D_800BBBD4, 1, 1, 0, -0xA0, -0x28, 0x140, 0xF0);
-    func_802248D4_code_80222D60(&D_800BBBF4, &D_800BD0A0, 3, 0, 0, 0xAA, 0x3D, 0x5D, 0x18, 0x18);
-    func_802248D4_code_80222D60(&D_800BBC2C, &D_800BD0A0, 3, 0, 0, 0xAA, 0x60, 0x58, 0x14, 0x10);
-    func_802248D4_code_80222D60(&messageBuf, &D_800BD0A0, 3, 0, 0, 0xAA, 0x7B, 0x5D, 0x18, 0x18);
-    func_802248D4_code_80222D60(&D_800BBC9C, &D_800BD0A0, 3, 0, 0, 0xAA, 0, 0x58, 0x38, 0x18);
+    func_802248D4_code_80222D60(&D_800BBBF4, &raceEndPanelImage, 3, 0, 0, 0xAA, 0x3D, 0x5D, 0x18, 0x18);
+    func_802248D4_code_80222D60(&D_800BBC2C, &raceEndPanelImage, 3, 0, 0, 0xAA, 0x60, 0x58, 0x14, 0x10);
+    func_802248D4_code_80222D60(&messageBuf, &raceEndPanelImage, 3, 0, 0, 0xAA, 0x7B, 0x5D, 0x18, 0x18);
+    func_802248D4_code_80222D60(&D_800BBC9C, &raceEndPanelImage, 3, 0, 0, 0xAA, 0, 0x58, 0x38, 0x18);
     if (D_80125590 != 0) {
         statusStringId = getHudString(0x8D);
         statusTextY = 0x22;

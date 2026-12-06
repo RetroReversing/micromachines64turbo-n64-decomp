@@ -55,7 +55,7 @@ extern u8 D_800BBE09;
 extern u8 D_800BBE0B;
 extern u8 D_800BBE0D;
 extern M2C_UNK D_800BBE0F;
-extern M2C_UNK D_800BD0A0;
+extern M2C_UNK raceEndPanelImage;
 extern s32 menuTransitionIndex;
 extern u8 D_80125590;
 typedef struct { char pad[0x8460]; s32 countdown; char pad2[0x28c]; s32 previous; } OverlayState;
@@ -182,8 +182,8 @@ block_52:
         if (!(updateTwoDigitEntry(p[0]) & 0xFF) /****/ && (var_v0_3 = -0xA0)) goto block_76;
         var_v0_3 = -0xA0;
         initHudPanel(p - 0x247, 3, 1, 1, var_v0_3, 8, 0x9CU, 0x20U);
-        func_802248D4_code_80222D60(p - 0x27F, (s32) &D_800BD0A0, 3, 0, 0U, 0xAAU, -0x52, 0x3C, 0x40, 0x14);
-        func_802248D4_code_80222D60(p - 0x2B7, (s32) &D_800BD0A0, 3, 0, 0U, 0xAAU, -0x52, 0x5C, 0x40, 0x14);
+        func_802248D4_code_80222D60(p - 0x27F, (s32) &raceEndPanelImage, 3, 0, 0U, 0xAAU, -0x52, 0x3C, 0x40, 0x14);
+        func_802248D4_code_80222D60(p - 0x2B7, (s32) &raceEndPanelImage, 3, 0, 0U, 0xAAU, -0x52, 0x5C, 0x40, 0x14);
         p[4] = 0;
         p[-2] = 0;
         p[-1] = 5;
@@ -192,8 +192,8 @@ block_52:
     case 8:
         var_v0_3 = -0xA0;
         initHudPanel(&D_800BBBC4, 3, 1, 1, var_v0_3, 8, 0x9CU, 0x20U);
-        func_802248D4_code_80222D60(&D_800BBB8C, (s32) &D_800BD0A0, 3, 0, 0U, 0xAAU, -0x52, 0x3C, 0x40, 0x14);
-        func_802248D4_code_80222D60(&D_800BBB54, (s32) &D_800BD0A0, 3, 0, 0U, 0xAAU, -0x52, 0x5C, 0x40, 0x14);
+        func_802248D4_code_80222D60(&D_800BBB8C, (s32) &raceEndPanelImage, 3, 0, 0U, 0xAAU, -0x52, 0x3C, 0x40, 0x14);
+        func_802248D4_code_80222D60(&D_800BBB54, (s32) &raceEndPanelImage, 3, 0, 0U, 0xAAU, -0x52, 0x5C, 0x40, 0x14);
         M2C_FIELD(&D_800BBE0F, u8 *, 0) = 0U;
         M2C_FIELD(&D_800BBE0F, s8 *, -5) = 5;
         M2C_FIELD(&D_800BBE0F, s8 *, -6) = 0;
