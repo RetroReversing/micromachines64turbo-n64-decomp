@@ -1,6 +1,6 @@
 s32 dmaRomToRam();
 s32 func_8002FC9C();
-s32 func_80088164();
+s32 relocateAssetSegment();
 s32 relocateVoiceRecord();
 s32 func_800886D4();
 extern s16 segmentDTableIndex;
@@ -16,7 +16,7 @@ void loadSecondaryAssetSegments(void) {
     dmaRomToRam(segmentBRomEnd, segmentCRamBase, segmentCRomEnd - (s32) &segmentBRomEnd);
     dmaRomToRam(segmentDRomStart, segmentDRamBase, segmentDRomEnd - (s32) &segmentDRomStart);
     do { } while (0);
-    func_80088164(segmentCRamBase, segmentCRomEnd);
+    relocateAssetSegment(segmentCRamBase, segmentCRomEnd);
     relocateVoiceRecord(segmentDRamBase);
     func_800886D4(segmentDRamBase, segmentCRamBase);
     segmentDTableIndex = func_8002FC9C(segmentDRamBase);

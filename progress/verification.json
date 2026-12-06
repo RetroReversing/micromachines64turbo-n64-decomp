@@ -66856,6 +66856,78 @@
    "unit": "room_verified_1236950582426",
    "mode": "rom"
   },
+  "relocateAssetSegment": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "9672fa010a06adf01074c9720ee46031f5d9e101"
+   },
+   "symbols_sha256": "d8a29da7e4a30bf2e38fde60d73b67da7672dd64b8ac7ef668e037a8f4a94a7d",
+   "recorded_at": 1796547999.778172,
+   "attempt_id": 1236950658262,
+   "source_sha256": "286df0f63ebf078cbddbbd29665a23cdc1c90cb48b0b67eb31ec2285f2a16daf",
+   "header_sha256": "c97b9f1cdb1aaf6fb6cd789b9c5646387365ae17d55d9f8183d4025624774f2d",
+   "context_version": 658,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O0",
+     "-g"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O0",
+      "-g"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "9672fa010a06adf01074c9720ee46031f5d9e101",
+     "game_code": "NV3E",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "room_verified_1236950582427",
+    "scoring_revision": "fa40ffae2e724e6ce8d22706624dee1f28e99880f0398aedf57b50ebe1d4711f",
+    "context_sha256": "c97b9f1cdb1aaf6fb6cd789b9c5646387365ae17d55d9f8183d4025624774f2d"
+   },
+   "target_sha256": "72ead48ee0543f7fa9c7c8975027d12efa6a8fdc62490c2296765deeb1dfc78d",
+   "relocations_sha256": "77f29dd693eb5e6e92ea3b56dcf8110cc8bd669aed12179cfe6cc8ce8a7f21ac",
+   "vram": 2148041060,
+   "unit": "room_verified_1236950582427",
+   "mode": "rom"
+  },
   "setPrimaryRecord": {
    "format": 1,
    "verdict": "exact",
@@ -112362,6 +112434,7 @@
   "f36e7a646da92e54ee00c0813cec67157401b38f0043efa372eb039ca5b84695": "extern s32 gObjectSlotCount;\nextern void *gObjectSlotPool;\n\ntypedef struct {\n    char pad_0[0x30];\n    f32 field_30;\n    char pad_34[0x10];\n    s32 field_44;\n    char pad_48[0x48];\n    f32 field_90;\n    char pad_94[0x9C];\n} Rec;\n\n/* For every object slot owned by ownerId, sets its field at 0x30 to offset plus the slot's base value at 0x90, returning how many slots matched; ownerId 0 does nothing. */ s32 setOwnedSlotOffset(s32 ownerId, f32 offset)\n{\n    Rec *slot;\n    s32 index;\n    s32 matchCount;\n    if (ownerId == 0) return 0;\nstart:\n    index = 0;\n    slot = (Rec *)gObjectSlotPool;\n    matchCount = 0;\n    while (index < gObjectSlotCount) {\n        if (slot->field_44 == ownerId) {\n            slot->field_30 = offset + slot->field_90;\n            matchCount++;\n        }\n        index++;\n        slot++;\n    }\n    return matchCount;\n}\n",
   "08035a586ab3f02b98ae8e31d391a898d10c5d2664eec7ac77d32e121a58a3da": "extern s32 objectSlotCount;\nextern void *fixedSlotPool;\ntypedef struct {\n    char pad_0[0x44]; s32 field_44; char pad_48[0x50];\n    u16 field_98; char pad_9A[2]; s16 field_9C; char pad_9E[0xA];\n    u16 field_A8; char pad_AA[0x86];\n} Rec;\n/* Sets the scale of every pool slot owned by owner (clamped to 1..256) and returns how many slots were updated. */ s32 setPoolSlotsScaleByOwner(s32 owner, s32 scale) {\n    Rec *slot; s32 index; s32 matchCount;\n    if (owner == 0) return 0;\n    if (scale <= 0) scale = 1;\n    else if (scale >= 0x101) scale = 0x100;\nstart: ;\n    index = 0; slot = (Rec *)fixedSlotPool; matchCount = 0;\n    while (index < objectSlotCount) {\n        if (slot->field_44 == owner) {\n            slot->field_98 = (u16)scale;\n            slot->field_9C = (slot->field_A8 * scale) >> 7;\n            matchCount++;\n        }\n        index++; slot++;\n    }\n    return matchCount;\n}",
   "245889a88cb771c323b081bca89247f82ea3857d6d1904d8e44dbd117a41b6eb": "extern s32 objectSlotCount;\nextern void *fixedSlotPool;\n\ntypedef struct {\n    char pad_0[0x44];\n    s32 field_44;\n    char pad_48[0x83];\n    u8 field_CB;\n    u8 field_CC;\n    char pad_CD[0x63];\n} Rec;\n\n/* Sets the level byte on every object slot that belongs to objectId, clamping level to 0..127, marks those slots, and returns how many matched. */ s32 setObjectSlotLevel(s32 objectId, s32 level)\n{\n    Rec *slot;\n    s32 index;\n    s32 matchCount;\n\n    if (objectId == 0) return 0;\n    if (level < 0) {\n        level = 0;\n    } else if (level >= 0x80) {\n        level = 0x7F;\n    }\nstart:\n    index = 0;\n    slot = (Rec *)fixedSlotPool;\n    matchCount = 0;\n    while (index < objectSlotCount) {\n        if (slot->field_44 == objectId) {\n            slot->field_CB = (u8)level;\n            slot->field_CC = 0xFF;\n            matchCount++;\n        }\n        index++;\n        slot++;\n    }\n    return matchCount;\n}\n",
+  "286df0f63ebf078cbddbbd29665a23cdc1c90cb48b0b67eb31ec2285f2a16daf": "/* machine-generated by m2c: a starting point, not a match */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_BITS_F32(expr) (m2c_bits = (u32)(expr), *(f32 *)&m2c_bits)\nextern u32 m2c_bits;\n#define M2C_PTR_FROM_F32(type, expr) ((type)(m2c_fbits = (expr), *(u32 *)&m2c_fbits))\nextern f32 m2c_fbits;\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK relocateAssetPointers(s32, s32);                    /* extern */\nextern s32 D_800CCF5C;\n\n/* Relocates the pointers in an asset segment and records its start as the asset base if none has been set yet. */ void relocateAssetSegment(s32 segmentStart, s32 segmentEnd) {\n    relocateAssetPointers(segmentStart, segmentEnd);\n    if (D_800CCF5C == 0) {\n        D_800CCF5C = segmentStart;\n    }\n}",
   "e553e67b49d64744033fe350c03640e1c1e7d1cfc6674deae9ad8a5e58044aac": "typedef struct {\n    char pad0[0x10];\n    s32 flags;\n} Rec_func_800881C0_arg0;\n\nextern void *gPrimaryRecord;\n\n/* Makes rec the primary record when its top flag bit is set, then returns the primary record. */\nvoid *setPrimaryRecord(void *rec) {\n    void *record;\n    if (rec != NULL) {\n        record = rec;\n        if (((Rec_func_800881C0_arg0 *)record)->flags & 0x80000000) {\n            gPrimaryRecord = record;\n        }\n    }\n    return gPrimaryRecord;\n}",
   "fef1362e1e7f27704af0b419f722f9d61f60131cfaeaec7f06e738e0873d3d85": "extern s32 gObjectSlotCount;\nextern void *gObjectSlotPool;\n\ntypedef struct {\n    s32 m0;\n    u8 pad0[0x40];\n    s32 groupId;\n    u8 pad1[0x34];\n    s32 payload;\n    u8 pad2[0xB0];\n} Rec;\n\n// Returns the payload of the first object slot in the given group, or 0 when group 0 or no slot matches.\ns32 findObjectSlotPayload(s32 groupId) {\n    Rec *slot;\n    s32 index;\n    s32 unused;\n\n    if (groupId == 0) {\n        return 0;\n    }\nstart: ;\n    index = 0;\n    slot = gObjectSlotPool;\n    unused = 0;\n    while (index < gObjectSlotCount) {\n        if (slot->groupId == groupId) {\n            return slot->payload;\n        }\n        index++;\n        slot++;\n    }\n    return 0;\n}",
   "6c0716a34e8d07ac54ca59d5982a1691689e7910e0e23887938db5c487db251d": "#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\ns32 enqueueEventRecord();\nextern s32 gLastEventValue;\n/* Remembers value as the last event value and queues an event record carrying it; returns nonzero if the queue had room. */ s32 queueEventValue(volatile unsigned long value)\n{\n  struct \n  {\n    s8 f10;\n    s32 f14;\n  } __repair_frame;\n  __repair_frame.f10 = 2;\n  __repair_frame.f14 = value;\n  gLastEventValue = value;\n  return enqueueEventRecord(&__repair_frame);\n}\n\n",

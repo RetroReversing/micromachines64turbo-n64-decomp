@@ -5,7 +5,7 @@ extern f32 D_800277B4;
 extern f32 D_800277B8;
 extern s32 D_800CCF44;
 extern s32 gPrimaryRecord;
-extern s32 D_800CCF5C;
+extern s32 assetSegmentBase;
 
 typedef struct {
     u8 p0[4];
@@ -94,6 +94,6 @@ void initSynVoice(s8 *voice) {
     R->fC2 = 0x7F;
     R->fC8 = 0xF;
     R->f60 = D_800277B8;
-    R->f7C = gPrimaryRecord ? gPrimaryRecord : D_800CCF5C;
+    R->f7C = gPrimaryRecord ? gPrimaryRecord : assetSegmentBase;
     R->fC9 = savedFlagC9;
 }

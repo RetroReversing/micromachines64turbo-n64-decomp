@@ -4,7 +4,7 @@ s32 func_80031594();
 s32 setMasterVolumes();
 s32 completePendingSlots();
 s32 countSlotsByFilter();
-s32 func_80088164();
+s32 relocateAssetSegment();
 extern s32 currentGroupSlot;
 extern s8 groupRespawnEnabled;
 extern s8 D_8009399D;
@@ -40,7 +40,7 @@ extern char D_B02D57A0[];
     do {
     } while (countSlotsByFilter(2) != 0);
     dmaRomToRam((s32)D_B02D2AA0, segmentLoadBase, (s32)D_B02D57A0 - (s32)D_B02D2AA0);
-    func_80088164(segmentLoadBase, (s32)segmentDRomEnd);
+    relocateAssetSegment(segmentLoadBase, (s32)segmentDRomEnd);
     currentGroupSlot = 0;
     groupRespawnEnabled = 0;
     D_8009399D = 0;

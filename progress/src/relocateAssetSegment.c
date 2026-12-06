@@ -17,11 +17,11 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK relocateAssetPointers(s32, s32);                    /* extern */
-extern s32 D_800CCF5C;
+extern s32 assetSegmentBase;
 
-void func_80088164(s32 arg0, s32 arg1) {
-    relocateAssetPointers(arg0, arg1);
-    if (D_800CCF5C == 0) {
-        D_800CCF5C = arg0;
+/* Relocates the pointers in an asset segment and records its start as the asset base if none has been set yet. */ void relocateAssetSegment(s32 segmentStart, s32 segmentEnd) {
+    relocateAssetPointers(segmentStart, segmentEnd);
+    if (assetSegmentBase == 0) {
+        assetSegmentBase = segmentStart;
     }
 }
