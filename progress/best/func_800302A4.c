@@ -29,7 +29,7 @@ extern u16 D_800936D8;
 extern s16 D_800936DA;
 extern u16 D_800936DC;
 extern u16 D_800936DE;
-extern char D_800936E8[];
+extern char slotAssetIdCopies[];
 extern char D_800936F0[];
 extern char D_80093710[];
 extern char D_80093958[];
@@ -87,7 +87,7 @@ s16 func_800302A4(s16 arg0, s16 arg1, s32 arg2, s16 arg3, void *arg4_in) {
         }
         switch (D_800AD448) {
             case 0:
-                var_s1 = *(u8 *)(D_800936F0 + *(s16 *)(D_800936E8 + (D_800AD404 * 2)));
+                var_s1 = *(u8 *)(D_800936F0 + *(s16 *)(slotAssetIdCopies + (D_800AD404 * 2)));
                 var_s1 += arg1;
                 break;
             case 1:

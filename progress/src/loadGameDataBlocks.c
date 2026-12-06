@@ -5,7 +5,7 @@ s32 func_8004383C();
 s32 func_80043928();
 s32 loadRaceHudPage();
 s32 loadRaceHudPageAlt();
-s32 func_80044120();
+s32 loadSlotAssetTable();
 s32 func_800447C8();
 s32 func_800449BC();
 u32 *func_800E61EC();
@@ -34,7 +34,7 @@ extern s32 gTrackDataBase;
 
     func_800449BC(func_800E61EC(0x380, 0));
     func_800447C8();
-    func_80044120(1);
+    loadSlotAssetTable(1);
     heapCursor = (gTrackDataEnd + 0xF) & ~0xF;
     blockSize = func_800E61EC(4, 0);
     func_8004360C(heapCursor, blockSize, 4);

@@ -1,6 +1,6 @@
 s32 func_8004360C();
 extern s32 dmaHeapTop;
-extern char D_800B2CD8[];
+extern char slotAssetIds[];
 extern s32 assetInfoTable;
 extern s32 assetRomAddrs;
 extern s32 D_800B2D70;
@@ -95,5 +95,5 @@ extern char D_B060D1D0[];
     *((s32 *)((s8 *)D_800B2E14 + pairSlotOffset2)) = D_800B2D8C & 0xFFFFFF;
     *((s32 *)((s8 *)D_800B2E18 + pairSlotOffset2)) = dmaHeapTop;
     dmaHeapTop = (size + dmaHeapTop + 0xF) & ~0xF;
-    *((s16 *)((s8 *)D_800B2CD8 + pairIndex)) = assetIndex;
+    *((s16 *)((s8 *)slotAssetIds + pairIndex)) = assetIndex;
 }

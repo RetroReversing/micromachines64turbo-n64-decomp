@@ -38,7 +38,7 @@ extern s32 D_800B2850;
 extern s32 D_800B2854;
 extern s32 D_800B285C;
 extern s32 gridRotation;
-extern s32 D_800B2CD8;
+extern s32 slotAssetIds;
 extern s32 rankedRacerCount;
 extern s32 firstGridHit;
 extern s8 gridPlacementPending;
@@ -108,7 +108,7 @@ void func_8003A25C(void)
         var_v0_2 = base + slot;
       }
       temp_s3 = *((u8 *) (((char *) var_v0_2) + 0x298C));
-      *((u16 *) (((char *) ((s8 *) var_s1)) + 0x11C)) = (u16) (*((u16 *) ((temp_s3 * 2) + ((u8 *) (&D_800B2CD8)))));
+      *((u16 *) (((char *) ((s8 *) var_s1)) + 0x11C)) = (u16) (*((u16 *) ((temp_s3 * 2) + ((u8 *) (&slotAssetIds)))));
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0x11E)) = (s16) temp_s3;
       if (D_80093284 != 0)
       {
@@ -219,7 +219,7 @@ void func_8003A25C(void)
       *((s8 *) (((char *) ((s8 *) var_s1)) + 0xF0)) = 0;
       *((s8 *) (((char *) ((s8 *) var_s1)) + 0x99)) = 1;
       *((s8 *) (((char *) ((s8 *) var_s1)) + 0x98)) = 1;
-      *((s32 *) (((char *) ((s8 *) var_s1)) + 0xEC)) = func_8006D8A8(*((u16 *) ((temp_s3 * 2) + ((u8 *) (&D_800B2CD8)))), 0x4B, 0x4B);
+      *((s32 *) (((char *) ((s8 *) var_s1)) + 0xEC)) = func_8006D8A8(*((u16 *) ((temp_s3 * 2) + ((u8 *) (&slotAssetIds)))), 0x4B, 0x4B);
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0x13C)) = 0;
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0x13E)) = 0;
       var_s0 = 1;

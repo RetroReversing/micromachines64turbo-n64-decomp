@@ -9,7 +9,7 @@ s32 func_8004AD28();
 s32 func_8004BA10();
 s32 func_800EBB40();
 s32 func_800FEE54_code_800F784C();
-extern char D_800936E0[];
+extern char slotAltIds[];
 extern void *gameState;
 extern s16 D_80108124;
 extern s16 D_8010812A;
@@ -83,7 +83,7 @@ __repair_literal = 0x10;
                 trackSlot = (*(u8 *)((s8 *)(gameStatePtr + (((__repair_phase_temp_a0 - (s32)raceHudBase) >> 7) * __repair_literal)) + 0x298C));
                 do { func_80030D2C(trackSlot & 0xFF); } while (0);
                 func_80030D1C(0);
-                (*(s16 *)((s8 *)kart + 0x5C)) = func_800302A4(*(s16 *)(D_800936E0 + (trackSlot * 2)), 1, 0, 0x7F, 0);
+                (*(s16 *)((s8 *)kart + 0x5C)) = func_800302A4(*(s16 *)(slotAltIds + (trackSlot * 2)), 1, 0, 0x7F, 0);
                 goto block_21;
             }
         }

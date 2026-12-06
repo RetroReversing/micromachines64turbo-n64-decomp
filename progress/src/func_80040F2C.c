@@ -17,7 +17,7 @@ s32 func_80030A40();
 s32 func_80030D1C();
 s32 func_80030D2C();
 extern u8 D_80093284;
-extern char D_800936E0[];
+extern char slotAltIds[];
 
 void func_80040F2C(void *arg0, s32 arg1) {
 
@@ -27,7 +27,7 @@ void func_80040F2C(void *arg0, s32 arg1) {
     if (arg1 >= 0) {
         func_80030D1C(0);
         func_80030D2C(M2C_FIELD(arg0, u8 *, 0x11F));
-        M2C_FIELD(arg0, s16 *, 0x21E) = func_800302A4(*(s16 *)(D_800936E0 + (M2C_FIELD(arg0, s16 *, 0x11E) * 2)), 0, 0, 0, arg0 + 0xD4);
+        M2C_FIELD(arg0, s16 *, 0x21E) = func_800302A4(*(s16 *)(slotAltIds + (M2C_FIELD(arg0, s16 *, 0x11E) * 2)), 0, 0, 0, arg0 + 0xD4);
         if (D_80093284 == 0) {
             M2C_FIELD(arg0, s16 *, 0x222) = 0x9C4;
         } else {

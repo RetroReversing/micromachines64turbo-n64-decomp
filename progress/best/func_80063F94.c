@@ -11,7 +11,7 @@
 #define gDPPipeSync(pkt) gDPNoParam(pkt, 0xE7)
 #endif
 s32 drawSpriteRect(s32 *, s32, s32, s32, s32);
-s32 func_800637B0(s32, s32, s32);
+s32 drawIndexedSprite(s32, s32, s32);
 extern s32 D_2059390;
 extern s32 D_20594B0;
 extern s32 D_2059D10;
@@ -110,7 +110,7 @@ void func_80063F94(s32 arg0, u8 arg1, s32 arg2, u8 arg3)
   *((s32 *) (((s8 *) temp_v1_6) + 0)) = 0xE7000000;
   *((s32 *) (((s8 *) temp_v1_6) + 4)) = 0;
   drawSpriteRect(&D_2059390, 0x20, __repair_phase_temp_s0 + 0x24, 0x20, 0x12);
-  func_800637B0(0x26, __repair_phase_temp_s0 + 0x29, arg0 & 0xFF);
+  drawIndexedSprite(0x26, __repair_phase_temp_s0 + 0x29, arg0 & 0xFF);
   temp_v1_7 = gfxCursor[0];
   gfxCursor[0] = temp_v1_7 + 8;
   *((s32 *) (((s8 *) temp_v1_7) + 0)) = 0xFD100000;

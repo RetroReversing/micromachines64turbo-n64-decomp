@@ -23,8 +23,8 @@ M2C_UNK initPlayerSlotEntries(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* exte
 M2C_UNK setPlayerSlotData(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK D_2049DC0;
 extern M2C_UNK D_20557B0;
-extern M2C_UNK D_800936E0;
-extern M2C_UNK D_800936E8;
+extern M2C_UNK slotAltIds;
+extern M2C_UNK slotAssetIdCopies;
 extern s32 D_800AD44C;
 extern s8 D_800B2D94;
 extern s32 D_8011EB60;
@@ -88,10 +88,10 @@ block_10:
         D_800B2D94 = 5;
         func_80031DA8(1);
         D_8011EB60 = 0;
-        M2C_FIELD(&D_800936E0, s16 *, 0) = func_8002FC9C(D_800AD44C);
-        M2C_FIELD(&D_800936E8, s16 *, 0) = 0x1B;
-        M2C_FIELD(&D_800936E0, s16 *, 2) = func_8002FC9C(D_800AD44C);
-        M2C_FIELD(&D_800936E8, s16 *, 2) = 0xC;
+        M2C_FIELD(&slotAltIds, s16 *, 0) = func_8002FC9C(D_800AD44C);
+        M2C_FIELD(&slotAssetIdCopies, s16 *, 0) = 0x1B;
+        M2C_FIELD(&slotAltIds, s16 *, 2) = func_8002FC9C(D_800AD44C);
+        M2C_FIELD(&slotAssetIdCopies, s16 *, 2) = 0xC;
         goto block_11;
     case 2:
         raceStartPhase = 4;

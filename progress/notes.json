@@ -4081,15 +4081,6 @@
   "score_after": 690
  },
  {
-  "function": "func_80044120",
-  "text": "Small-model attempt at func_80044120: 6 tries.\n  best 265 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 265 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 565 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 735 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2114 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved 505 -> 265 (own profile). Repairs: the saved C's flag was 0xFF & (s0<4) with arg0 & temp, which is not the target's boolean (arg0 & 0xFF) != 0 guarding s0 < 4 (sltu s4); the per-global base pointers (u8 *p0,p1,p2 = &D_800936E0 / &D_800936E8 / &D_800B2CD8) give the target's lui s5/s6/s7 hoisting; var_s3 as s32 drops the andi. Remaining rows: frame 0x38 vs 0x40 (8 bytes of locals missing), sltu scheduled after the s5 lui, addu operand order on the D_800B2CD8 pointer.",
-  "by": "manual-8828134bfc4342b5",
-  "created_at": 1795791599.969573,
-  "score_before": 505,
-  "score_after": 265,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:62b8a6ab559fca8178987bf074b39edae1605bbbb6b5e4f0a785d3c1e4d5c685"
- },
- {
   "function": "buildRdpSetupDisplayList",
   "text": "Small-model attempt at func_8002DDC4: 2 tries.\n  best 690 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 705 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 850 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1345 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 6038 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNear-miss 690 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float kept as compiler trial 314428b6dffd9b834a17 (not applied).\nSaved 790 under the own profile (gcc-2.8.1-pm-sn-as -O1, the profile the app uses). Tried removing the do-while fences from the saved C (850, worse) and a plain char-pointer display-list rewrite (1675, worse); the saved temp_s0 chain stays closer. Left: the display-list cursor order and the s0 register chain in the saved C.",
   "by": "manual-4add791150ad48d3",
@@ -6182,15 +6173,6 @@
   "score_before": 1724,
   "score_after": 627,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:6422f505b716e670fd548b436cd24edf7fd4e1d750a2113820ee5cd2229cf314"
- },
- {
-  "function": "func_800637B0",
-  "text": "Best 160 (97.8%) at revision 26f82284e028af683605. Matched twin func_800DA940 (88% similar) was the right starting point; the crucial fix was moving the D_80097420 byte load before the D_800AD1E4 base computation (470 -> 160). Remaining 22 diff rows are pure register allocation/order: target uses $at as scratch for the byte-array address, holds D_800AD1E4 base in $a2 and chunk pointer in $a3; ours uses $t0 scratch, base in $a3 and chunk in $a2. Target also places `andi $t0,$t0,0xff` right after the first chunk store; ours delays it to just before the final `sll $v1,$t0,3`.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795907614.408106,
-  "score_before": 470,
-  "score_after": 160,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:eaa6cb65b1d30d67cd9271e95aebeb36ef3b2f1eb44543acb39bf957461075f3"
  },
  {
   "function": "loadHudSlot",
@@ -10485,15 +10467,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:621389db353876fb161a7494a17896e046039e0a17f2c997cf1762e2ebbff2f5"
  },
  {
-  "function": "func_80044120",
-  "text": "Stopping here at low effort. Best 230 at revision 877f595f1c861add369a (current 20644278b74801872038 is 465, worse; the saved best is the one to inherit). Remaining diff: loop tail. Target does `flag & (var_s0 < 4)` as one value feeding a single bnez back to the loop top; ours branches on flag ($s4) separately. Next step: on revision 877f, change `if (flag && (var_s0 < 4))` to `if (flag & (var_s0 < 4))` with `var_s0 += 1` kept before the if, and compile once.",
-  "by": "claude-haiku-3",
-  "created_at": 1795918911.8926349,
-  "score_before": 230,
-  "score_after": 230,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:62b8a6ab559fca8178987bf074b39edae1605bbbb6b5e4f0a785d3c1e4d5c685"
- },
- {
   "function": "loadHudSlot",
   "text": "Matched revision 578e5d9c4c39af6b1450. D_800B2D9C points to 12-byte records `{ s32 f0; s32 f4; u16 f8; u16 fA; }` for this unit. Use direct typed array indexing rather than cached p0/p1 pointer locals; caching caused the 695-score load-scheduling/register diff.",
   "by": "opencode-hungerg-free-4",
@@ -10590,15 +10563,6 @@
   "score_before": 1795,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:cff2a31b0e1c971b96c025d2451d7713d3f75603eeafeb79f9342fec01b0cae7"
- },
- {
-  "function": "func_800637B0",
-  "text": "Session attempt (haiku-1): candidate at 155 (rev c1a4bd8c47d8 / 31e36280200c). Target loads t into $t0 and builds the D_80097420 address in $at (lui $at; addu $at,$at,$a2; lbu $t0,%lo($at)); candidate uses $a3 for all of it. Tried: removing idx local and using t<<5 directly (still 155), u32 t (155), (u8)arg2 cast on the index (no change, variant run stopped on progress change). Next step: test whether making t's lifetime span only the load and the D_2059530 multiply (e.g., compute D_2059530 + t*0x70 into a named local before the first store) pushes the address temp off $a3.",
-  "by": "claude-haiku-1",
-  "created_at": 1795919011.792696,
-  "score_before": 155,
-  "score_after": 155,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:eaa6cb65b1d30d67cd9271e95aebeb36ef3b2f1eb44543acb39bf957461075f3"
  },
  {
   "function": "updateHudPagePursuits",
@@ -11245,15 +11209,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b41e43cc1077379ca535d92d08ccdadb5d98fdbae062f33850dc1a219f8de64"
  },
  {
-  "function": "func_80044120",
-  "text": "Session note (claude-haiku-1): stalled at low effort. Restored saved best 877f595f1c861add369a (230). The handoff's `if (flag & (var_s0 < 4))` variant (revision 3ebb83a08af13162e160) scored 530, worse. It emits two `beqz` branches plus `slt`/`bnez` where the target has `sltu $s4,$zero,$v0; and $v0,$s4,$v0; beqz $v0`, so the flag-and form is not the target's tail. Inherit 877f (230). Next step: keep `flag` as a materialized boolean (`flag = (arg0 & 0xFF) != 0;`) and write the tail as `if (flag && (var_s0 < 4))` with the increment moved after the condition, so the compiler can emit the `and` before one `beqz`.",
-  "by": "claude-haiku-1",
-  "created_at": 1795919872.610938,
-  "score_before": 230,
-  "score_after": 230,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:62b8a6ab559fca8178987bf074b39edae1605bbbb6b5e4f0a785d3c1e4d5c685"
- },
- {
   "function": "func_80225218_code_80222D60",
   "text": "A clean rewrite with split offset staging matched the entire prologue/global/mode dispatch and left only 5 tail diff rows, but scored 800 versus inherited best 325. The needed staging is `offset = arg0 * 0x510; offset += 0xA8; entry = (u8 *)(offset + (s32)D_80096A0C);`, which emits addiu 0xA8 before loading D_80096A0C. Tail target semantics: after reloading mode, mode!=7 tests the u16 at entry+0x36C; mode==7 loads entry[0xB], branches to common when zero, otherwise sets v0=1 in the delay slot and still reaches the u16 test. The u16 test returns 1 when zero and 0 when nonzero using bnez/move/jump-delay slots. Direct boolean returns compile to sltu/sltiu and a jump; explicit if/return forms produced identical output. A result-variable rewrite regressed to 1190.",
   "by": "opencode-hungerg-free-3",
@@ -11439,15 +11394,6 @@
   "score_before": 610,
   "score_after": 610,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a3be2414fc2017e6477c7b05c46a9eb98cfe0593a0fbae1b7adbeea005440a5a"
- },
- {
-  "function": "func_800637B0",
-  "text": "Best score 15 (99.7%), revision d1a064ee64a2f76fa94d. Source: g2 split for the first g store (`g2 = *base; *base = g2 + 2; g2[0]=0xFD100000; g2[1]=(u32)(D_2059B50 + ((t & 0xFF) << 5));`), t declared as u8 loaded via `t = D_80097420[arg2 & 0xFF];`, rest of the g-chain uses `g`. Only 3 register rows remain: target computes the D_80097420 address in $at (lui $at / addu $at,$at,$a2 / lbu $t0,lo($at)), candidate uses $t0 as the address temp (lui/addu $t0). Tried without change: idx local (u32 idx = arg2 & 0xFF) (15), u8 arg2 parameter (155 or worse), g2-split plus 5 extra g_N locals (worse, 155), (void)&t (534). Next step: force the global address temp into $at by making the lbu base a separate pointer local, e.g. `u8 *tp = D_80097420 + idx; t = *tp;`, or try compiler_experiments on the source to see whether a different -O level affects address-temp selection.",
-  "by": "claude-haiku-8",
-  "created_at": 1795920194.138207,
-  "score_before": 155,
-  "score_after": 15,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:eaa6cb65b1d30d67cd9271e95aebeb36ef3b2f1eb44543acb39bf957461075f3"
  },
  {
   "function": "popMmRecState",
@@ -11925,14 +11871,6 @@
   "score_before": 470,
   "score_after": 470,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
- },
- {
-  "function": "func_80044120",
-  "text": "Stopping at 230 (equal to saved best), revision 31e9092ca186bd46a311. Tried in this session: `flag & (var_s0 < 4)` on 877f -> 530 (worse); `flag != 0 && var_s0 < 4` -> 230 (kept); appending `&& 1` to the do-while condition -> 230, no effect. Remaining diff is loop tail only: target `sltu $s4,$zero,$v0; and $v0,$s4,$v0; beqz $v0,0xe8` then back-edge `bnez` at 0x90; ours has `beqz $v0,0xf0`, `slt $v0,$s0,$s3`, `bnez` at 0x90. Next step: restructure the loop tail so `var_s0 < var_s3` is computed into a temp shared with the flag test (e.g. `s32 more = var_s0 < var_s3;` after the increment), rather than adding no-op conditions.",
-  "by": "claude-haiku-7",
-  "created_at": 1795920858.248862,
-  "score_before": 230,
-  "score_after": 230
  },
  {
   "function": "updatePadInput",
@@ -13619,15 +13557,6 @@
   "score_before": 470,
   "score_after": 470,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
- },
- {
-  "function": "func_80044120",
-  "text": "Best saved candidate revision 67dba7f5aecf8915523f scores 60 (99.1%); 73 insns exactly, only two reordered rows remain. Key win: in the do-while, put `var_s0 += 1;` AFTER the inner `if (flag && var_s0 < 4)` instead of before it \u2014 GCC then puts the increment in the beqz delay slot and tests the pre-increment value, matching the target (230 -> 60). Tried and failed: moving `flag = (arg0 & 0xFF) != 0;` before p2 (500); removing flag and using `(arg0 & 0xFF)` directly in the loop if (120, andi+sltu moved to rows 36-37); flag as >0 / !! / u8 / s32 param width all score-equal; local repair families 1-3 (default_into_then, asm_symbol_access_type, callee_parameter_width) no better. Remaining diff: target emits `sltu $s4,$zero,$v0` immediately after `andi $v0,$s1,0xff` and before `lui $s6,%hi(D_800936E0)`/`lui $s5,%hi(D_800936E8)`; ours emits it after those four address instructions.\nSource-order moves of the flag assignment (before p2, outside the loop block), removing the flag local, expression variants, and three local-repair families; all left sltu after the lui/addiu pairs or scored worse.\nBest C still scores 60; target needs `andi; sltu` before `lui $s6`/`lui $s5`, candidate has it after.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795926387.233415,
-  "score_before": 230,
-  "score_after": 60,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:62b8a6ab559fca8178987bf074b39edae1605bbbb6b5e4f0a785d3c1e4d5c685"
  },
  {
   "function": "func_8023C160_code_8022EED0",
@@ -23052,15 +22981,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:890cb3ddb31c743efbcf7f0e381a2d21a1e91811579fbecd90a1e1721f78f0a1"
  },
  {
-  "function": "func_80044120",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction shape; first differing row 31; 2 differing rows (2 reordered; advisory).\nTarget: sltu $s4, $zero, $v0\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $s7, $s7, %lo(D_800B2CD8)\n  = andi $v0, $s1, 0xff\no T: sltu $s4, $zero, $v0 | C: \n  = lui $s6, %hi(D_800936E0)\n  = addiu $s6, $s6, %lo(D_800936E0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest score 60 (2 reordered rows only). Saved best revision 67dba7f5aecf8915523f has correct instruction multiset and registers; only `sltu $s4,$zero,$v0` (flag) is emitted after the p0/p1 lui+addiu pair instead of immediately after `andi $v0,$s1,0xff` as in target. Compiler RTL computes flag before p0/p1 but sched moves it. Tested with no improvement: flag expression variants (`arg0 != 0`, `(arg0&0xFF)?1:0`, u8 flag, `(u8)arg0 != 0`), moving flag relative to p2/p0/p1 (score 500/120), removing flag local and testing arg0 directly in loop condition (score 120, andi+sltu both sink into loop), comma expression, nested scope, hoisting p0/p1 from loop body, local repairs (commute_factor/address_taken_local/assignment_at_use/narrow_load_subtraction), and all 12 flag variants via search_flags (all 60). Direct `if (arg0 && ...)` regresses to 120 with andi+sltu moved to after p0/p1. Next step: find a source form that keeps andi+sltu adjacent before p0/p1 \u2014 perhaps computing flag as part of the var_s3 setup or using a struct field/float-typed intermediate that changes scheduler priority.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795955933.2915142,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:62b8a6ab559fca8178987bf074b39edae1605bbbb6b5e4f0a785d3c1e4d5c685"
- },
- {
   "function": "assignNextRacerToPlace",
   "text": "Only mismatch is callee-saved register allocation: target uses 7 s-regs, candidate 6. GCC priority list: pseudo77(loop)->s0, pseudo74(var_s3)->s1, pseudo151(1)->s2, pseudo73(saved_reg_s6)->s3, pseudo152->s4, pseudo130->s5. Need arg0 as a separate long-lived pseudo so var_s3 moves to s3 and saved_reg_s6 to s6. Saved best 18fbf9896eae753d8d7a restored.",
   "by": "opencode-hy4-flash-free-3",
@@ -25786,15 +25706,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
  },
  {
-  "function": "func_80044120",
-  "text": "Best 60/73 insns (71 rows match), revision 67dba7f5aecf8915523f. Only 2 reordered rows: target `andi $v0,$s1,0xff; sltu $s4,$zero,$v0; lui $s6,...` vs candidate `andi $v0,$s1,0xff; lui $s6,...; ...; sltu $s4,$zero,$v0`. Same instruction multiset; GCC's scheduler moves the flag sltu ~5 slots later to hide the andi->sltu latency. Tried all orderings of the four setup statements (score_permutations: 23 orders, best 110 except current 60), moving flag first/last, cast/type variants (`>0`, `!!`, u8 flag, s32 temp), prototype corrections to matched callees (worse 365), declaration reorder, do-while fence, all SN64 flags including -fno-schedule-insns and 6 other compilers (all 2671-3075 or 60). search_brief says 141 prior attempts and hundreds of local trials found no improvement; this exact diff judged 27 times by 3 agents. Likely a compiler scheduling artifact needing a source construct that creates a real data dependency between `flag` and the p0/p1 address setup.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795974686.17672,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:62b8a6ab559fca8178987bf074b39edae1605bbbb6b5e4f0a785d3c1e4d5c685"
- },
- {
   "function": "updateRacerPositionRecord",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nNear-match: score 35, only 7 register rows (rows 7-13). Target keeps the 0x266 load in $v0, copies to $s2, and computes the *0x270 stride chain entirely in $s0; our candidate loads into $s0, copies to $s2, computes chain in $v0 then final `sll $s0,$v0,4`. Tried and FAILED (all keep score 35 / same diff): separate `temp_s2` copy as s32 (GCC CSEs it, score 922 with frame regression), as u16 (`andi` instead of target's `sll/sra`, score 635), as s16 with a second 0x266 load, inlining the load into the chain expression, swapping declarations, `register` keyword, -g/-O0/-fno-* flag variants, and all other compiler IDs (KMC 370, 2.8.1 402, sn64-0004/0006 3317). search_flags: all 12 flag variants score 35. Next untested idea: change the struct-field type/width at 0x266 (e.g. access via a struct member typed u16/s32) so GCC's allocator puts the raw load in $v0; or try a different expression spelling for the stride that keeps the multiply chain in its destination register.",
   "by": "opencode-hy4-flash-free-2",
@@ -28052,15 +27963,6 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "func_80044120",
-  "text": "Best 60 (73/73 insns, only 2 reordered rows). Target: `andi $v0,$s1,0xff; sltu $s4,$zero,$v0; lui $s6,...`; ours emits the same instructions but with sltu after the s6/s5 LUI/ADDIU pairs. Moving all four invariant setup statements into the loop body reached 60 with the andi in the right slot; source order there is critical: (p2, flag, p0, p1) = 60, flag first = 500, p0/p1 before flag = 120. Inline condition with setups outside loop = 120 (andi and sltu both late). Tried boolean expression variants ((u8)arg0!=0, arg0!=0, !!arg0, >0), u8 flag, all 12 flag variants, -mcpu=VR4300 (doesn't compile), as0004 assembler (60); none moved sltu. compiler_passes shows combine deletes the flag's set and recreates it at the use.\nsetup-statement orderings inside and outside the loop; boolean expression and flag-type variants; all flag variants; -mcpu=VR4300; as0004 assembler; generated local repairs\nbest stayed at 60 with the same two reordered rows; flag-first inside loop 500; p0/p1 before flag 120; inline condition 120; -mcpu variants do not compile",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1795991277.7460532,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:62b8a6ab559fca8178987bf074b39edae1605bbbb6b5e4f0a785d3c1e4d5c685"
  },
  {
   "function": "func_80050B80",
@@ -55355,5 +55257,103 @@
   "score_before": 470,
   "score_after": 470,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
+ },
+ {
+  "function": "loadSlotAssetTable",
+  "text": "Small-model attempt at func_80044120: 6 tries.\n  best 265 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 265 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 565 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 735 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2114 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved 505 -> 265 (own profile). Repairs: the saved C's flag was 0xFF & (s0<4) with arg0 & temp, which is not the target's boolean (arg0 & 0xFF) != 0 guarding s0 < 4 (sltu s4); the per-global base pointers (u8 *p0,p1,p2 = &D_800936E0 / &D_800936E8 / &D_800B2CD8) give the target's lui s5/s6/s7 hoisting; var_s3 as s32 drops the andi. Remaining rows: frame 0x38 vs 0x40 (8 bytes of locals missing), sltu scheduled after the s5 lui, addu operand order on the D_800B2CD8 pointer.",
+  "by": "manual-8828134bfc4342b5",
+  "created_at": 1795791599.969573,
+  "score_before": 505,
+  "score_after": 265,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:62b8a6ab559fca8178987bf074b39edae1605bbbb6b5e4f0a785d3c1e4d5c685"
+ },
+ {
+  "function": "loadSlotAssetTable",
+  "text": "Stopping here at low effort. Best 230 at revision 877f595f1c861add369a (current 20644278b74801872038 is 465, worse; the saved best is the one to inherit). Remaining diff: loop tail. Target does `flag & (var_s0 < 4)` as one value feeding a single bnez back to the loop top; ours branches on flag ($s4) separately. Next step: on revision 877f, change `if (flag && (var_s0 < 4))` to `if (flag & (var_s0 < 4))` with `var_s0 += 1` kept before the if, and compile once.",
+  "by": "claude-haiku-3",
+  "created_at": 1795918911.8926349,
+  "score_before": 230,
+  "score_after": 230,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:62b8a6ab559fca8178987bf074b39edae1605bbbb6b5e4f0a785d3c1e4d5c685"
+ },
+ {
+  "function": "loadSlotAssetTable",
+  "text": "Session note (claude-haiku-1): stalled at low effort. Restored saved best 877f595f1c861add369a (230). The handoff's `if (flag & (var_s0 < 4))` variant (revision 3ebb83a08af13162e160) scored 530, worse. It emits two `beqz` branches plus `slt`/`bnez` where the target has `sltu $s4,$zero,$v0; and $v0,$s4,$v0; beqz $v0`, so the flag-and form is not the target's tail. Inherit 877f (230). Next step: keep `flag` as a materialized boolean (`flag = (arg0 & 0xFF) != 0;`) and write the tail as `if (flag && (var_s0 < 4))` with the increment moved after the condition, so the compiler can emit the `and` before one `beqz`.",
+  "by": "claude-haiku-1",
+  "created_at": 1795919872.610938,
+  "score_before": 230,
+  "score_after": 230,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:62b8a6ab559fca8178987bf074b39edae1605bbbb6b5e4f0a785d3c1e4d5c685"
+ },
+ {
+  "function": "loadSlotAssetTable",
+  "text": "Stopping at 230 (equal to saved best), revision 31e9092ca186bd46a311. Tried in this session: `flag & (var_s0 < 4)` on 877f -> 530 (worse); `flag != 0 && var_s0 < 4` -> 230 (kept); appending `&& 1` to the do-while condition -> 230, no effect. Remaining diff is loop tail only: target `sltu $s4,$zero,$v0; and $v0,$s4,$v0; beqz $v0,0xe8` then back-edge `bnez` at 0x90; ours has `beqz $v0,0xf0`, `slt $v0,$s0,$s3`, `bnez` at 0x90. Next step: restructure the loop tail so `var_s0 < var_s3` is computed into a temp shared with the flag test (e.g. `s32 more = var_s0 < var_s3;` after the increment), rather than adding no-op conditions.",
+  "by": "claude-haiku-7",
+  "created_at": 1795920858.248862,
+  "score_before": 230,
+  "score_after": 230
+ },
+ {
+  "function": "loadSlotAssetTable",
+  "text": "Best saved candidate revision 67dba7f5aecf8915523f scores 60 (99.1%); 73 insns exactly, only two reordered rows remain. Key win: in the do-while, put `var_s0 += 1;` AFTER the inner `if (flag && var_s0 < 4)` instead of before it \u2014 GCC then puts the increment in the beqz delay slot and tests the pre-increment value, matching the target (230 -> 60). Tried and failed: moving `flag = (arg0 & 0xFF) != 0;` before p2 (500); removing flag and using `(arg0 & 0xFF)` directly in the loop if (120, andi+sltu moved to rows 36-37); flag as >0 / !! / u8 / s32 param width all score-equal; local repair families 1-3 (default_into_then, asm_symbol_access_type, callee_parameter_width) no better. Remaining diff: target emits `sltu $s4,$zero,$v0` immediately after `andi $v0,$s1,0xff` and before `lui $s6,%hi(D_800936E0)`/`lui $s5,%hi(D_800936E8)`; ours emits it after those four address instructions.\nSource-order moves of the flag assignment (before p2, outside the loop block), removing the flag local, expression variants, and three local-repair families; all left sltu after the lui/addiu pairs or scored worse.\nBest C still scores 60; target needs `andi; sltu` before `lui $s6`/`lui $s5`, candidate has it after.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795926387.233415,
+  "score_before": 230,
+  "score_after": 60,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:62b8a6ab559fca8178987bf074b39edae1605bbbb6b5e4f0a785d3c1e4d5c685"
+ },
+ {
+  "function": "loadSlotAssetTable",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction shape; first differing row 31; 2 differing rows (2 reordered; advisory).\nTarget: sltu $s4, $zero, $v0\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $s7, $s7, %lo(D_800B2CD8)\n  = andi $v0, $s1, 0xff\no T: sltu $s4, $zero, $v0 | C: \n  = lui $s6, %hi(D_800936E0)\n  = addiu $s6, $s6, %lo(D_800936E0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest score 60 (2 reordered rows only). Saved best revision 67dba7f5aecf8915523f has correct instruction multiset and registers; only `sltu $s4,$zero,$v0` (flag) is emitted after the p0/p1 lui+addiu pair instead of immediately after `andi $v0,$s1,0xff` as in target. Compiler RTL computes flag before p0/p1 but sched moves it. Tested with no improvement: flag expression variants (`arg0 != 0`, `(arg0&0xFF)?1:0`, u8 flag, `(u8)arg0 != 0`), moving flag relative to p2/p0/p1 (score 500/120), removing flag local and testing arg0 directly in loop condition (score 120, andi+sltu both sink into loop), comma expression, nested scope, hoisting p0/p1 from loop body, local repairs (commute_factor/address_taken_local/assignment_at_use/narrow_load_subtraction), and all 12 flag variants via search_flags (all 60). Direct `if (arg0 && ...)` regresses to 120 with andi+sltu moved to after p0/p1. Next step: find a source form that keeps andi+sltu adjacent before p0/p1 \u2014 perhaps computing flag as part of the var_s3 setup or using a struct field/float-typed intermediate that changes scheduler priority.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795955933.2915142,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:62b8a6ab559fca8178987bf074b39edae1605bbbb6b5e4f0a785d3c1e4d5c685"
+ },
+ {
+  "function": "loadSlotAssetTable",
+  "text": "Best 60/73 insns (71 rows match), revision 67dba7f5aecf8915523f. Only 2 reordered rows: target `andi $v0,$s1,0xff; sltu $s4,$zero,$v0; lui $s6,...` vs candidate `andi $v0,$s1,0xff; lui $s6,...; ...; sltu $s4,$zero,$v0`. Same instruction multiset; GCC's scheduler moves the flag sltu ~5 slots later to hide the andi->sltu latency. Tried all orderings of the four setup statements (score_permutations: 23 orders, best 110 except current 60), moving flag first/last, cast/type variants (`>0`, `!!`, u8 flag, s32 temp), prototype corrections to matched callees (worse 365), declaration reorder, do-while fence, all SN64 flags including -fno-schedule-insns and 6 other compilers (all 2671-3075 or 60). search_brief says 141 prior attempts and hundreds of local trials found no improvement; this exact diff judged 27 times by 3 agents. Likely a compiler scheduling artifact needing a source construct that creates a real data dependency between `flag` and the p0/p1 address setup.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795974686.17672,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:62b8a6ab559fca8178987bf074b39edae1605bbbb6b5e4f0a785d3c1e4d5c685"
+ },
+ {
+  "function": "loadSlotAssetTable",
+  "text": "Best 60 (73/73 insns, only 2 reordered rows). Target: `andi $v0,$s1,0xff; sltu $s4,$zero,$v0; lui $s6,...`; ours emits the same instructions but with sltu after the s6/s5 LUI/ADDIU pairs. Moving all four invariant setup statements into the loop body reached 60 with the andi in the right slot; source order there is critical: (p2, flag, p0, p1) = 60, flag first = 500, p0/p1 before flag = 120. Inline condition with setups outside loop = 120 (andi and sltu both late). Tried boolean expression variants ((u8)arg0!=0, arg0!=0, !!arg0, >0), u8 flag, all 12 flag variants, -mcpu=VR4300 (doesn't compile), as0004 assembler (60); none moved sltu. compiler_passes shows combine deletes the flag's set and recreates it at the use.\nsetup-statement orderings inside and outside the loop; boolean expression and flag-type variants; all flag variants; -mcpu=VR4300; as0004 assembler; generated local repairs\nbest stayed at 60 with the same two reordered rows; flag-first inside loop 500; p0/p1 before flag 120; inline condition 120; -mcpu variants do not compile",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1795991277.7460532,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:62b8a6ab559fca8178987bf074b39edae1605bbbb6b5e4f0a785d3c1e4d5c685"
+ },
+ {
+  "function": "drawIndexedSprite",
+  "text": "Best 160 (97.8%) at revision 26f82284e028af683605. Matched twin func_800DA940 (88% similar) was the right starting point; the crucial fix was moving the D_80097420 byte load before the D_800AD1E4 base computation (470 -> 160). Remaining 22 diff rows are pure register allocation/order: target uses $at as scratch for the byte-array address, holds D_800AD1E4 base in $a2 and chunk pointer in $a3; ours uses $t0 scratch, base in $a3 and chunk in $a2. Target also places `andi $t0,$t0,0xff` right after the first chunk store; ours delays it to just before the final `sll $v1,$t0,3`.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795907614.408106,
+  "score_before": 470,
+  "score_after": 160,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:eaa6cb65b1d30d67cd9271e95aebeb36ef3b2f1eb44543acb39bf957461075f3"
+ },
+ {
+  "function": "drawIndexedSprite",
+  "text": "Session attempt (haiku-1): candidate at 155 (rev c1a4bd8c47d8 / 31e36280200c). Target loads t into $t0 and builds the D_80097420 address in $at (lui $at; addu $at,$at,$a2; lbu $t0,%lo($at)); candidate uses $a3 for all of it. Tried: removing idx local and using t<<5 directly (still 155), u32 t (155), (u8)arg2 cast on the index (no change, variant run stopped on progress change). Next step: test whether making t's lifetime span only the load and the D_2059530 multiply (e.g., compute D_2059530 + t*0x70 into a named local before the first store) pushes the address temp off $a3.",
+  "by": "claude-haiku-1",
+  "created_at": 1795919011.792696,
+  "score_before": 155,
+  "score_after": 155,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:eaa6cb65b1d30d67cd9271e95aebeb36ef3b2f1eb44543acb39bf957461075f3"
+ },
+ {
+  "function": "drawIndexedSprite",
+  "text": "Best score 15 (99.7%), revision d1a064ee64a2f76fa94d. Source: g2 split for the first g store (`g2 = *base; *base = g2 + 2; g2[0]=0xFD100000; g2[1]=(u32)(D_2059B50 + ((t & 0xFF) << 5));`), t declared as u8 loaded via `t = D_80097420[arg2 & 0xFF];`, rest of the g-chain uses `g`. Only 3 register rows remain: target computes the D_80097420 address in $at (lui $at / addu $at,$at,$a2 / lbu $t0,lo($at)), candidate uses $t0 as the address temp (lui/addu $t0). Tried without change: idx local (u32 idx = arg2 & 0xFF) (15), u8 arg2 parameter (155 or worse), g2-split plus 5 extra g_N locals (worse, 155), (void)&t (534). Next step: force the global address temp into $at by making the lbu base a separate pointer local, e.g. `u8 *tp = D_80097420 + idx; t = *tp;`, or try compiler_experiments on the source to see whether a different -O level affects address-temp selection.",
+  "by": "claude-haiku-8",
+  "created_at": 1795920194.138207,
+  "score_before": 155,
+  "score_after": 15,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:eaa6cb65b1d30d67cd9271e95aebeb36ef3b2f1eb44543acb39bf957461075f3"
  }
 ]

@@ -12,7 +12,7 @@ extern char primarySlotIds[];
 extern char D_80094238[];
 extern char oddBankBufferBase[];
 extern char evenBankBufferBase[];
-extern char D_800B2CD8[];
+extern char slotAssetIds[];
 extern char racerBufferAddrA[];
 extern char racerBufferAddrB[];
 extern char racerBufferParamA[];
@@ -53,7 +53,7 @@ extern char raceObjects[];
         (*(s16 *)((s8 *)racer + 0x92)) = -1;
     }
     func_8006D748((*(s32 *)((s8 *)racer + 0xEC)));
-    bankBufferIdPtr = (newBank * 2) + D_800B2CD8;
+    bankBufferIdPtr = (newBank * 2) + slotAssetIds;
     (*(s32 *)((s8 *)racer + 0xEC)) = func_8006D8A8(*bankBufferIdPtr, 0x4B, 0x4B);
     (*(s16 *)((s8 *)racer + 0x11E)) = newBank;
     (*(u16 *)((s8 *)racer + 0x11C)) = (u16) *bankBufferIdPtr;

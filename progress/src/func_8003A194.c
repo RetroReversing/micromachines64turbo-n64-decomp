@@ -1,7 +1,7 @@
 extern u8 altSoundMode;
 extern s32 raceObjectCount;
 extern void *gameState;
-extern char D_800B2CD8[];
+extern char slotAssetIds[];
 extern char raceObjects[];
 typedef struct {
     u8 pad_0[0x11C];
@@ -27,7 +27,7 @@ void func_8003A194(void) {
         recbase = raceObjects;
         flag = altSoundMode;
         base96 = gameState;
-        tab = D_800B2CD8;
+        tab = slotAssetIds;
         do {
             var_v0 = var_a0 * 4;
             temp_a1 = (void *)((((var_v0 + var_a0) * 8 - var_a0) * 16) + (s32)recbase);

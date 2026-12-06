@@ -39,7 +39,7 @@ extern void *gameState;
 extern s8 D_800AD1B0;
 extern s32 gfxCursor;
 extern void *renderState;
-extern s16 D_800B2CD8[];
+extern s16 slotAssetIds[];
 extern f64 D_800CE4B8;
 extern f64 D_800CE4C0;
 extern f64 D_800CE4C8;
@@ -136,7 +136,7 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
     last = base + ((raceObjectCount - 1) * 0x10);
     temp_s4 = (((*((u8 *) (((char *) last) + 0x298A))) * 0x510) + 0xA8) + base;
     mode = last[0x2989];
-    temp_s2 = D_800B2CD8[mode];
+    temp_s2 = slotAssetIds[mode];
   }
   temp_v1_2 = *((s32 **) inline_fn(0));
   *((s32 **) inline_fn(0)) = (void *) (((char *) temp_v1_2) + 8);

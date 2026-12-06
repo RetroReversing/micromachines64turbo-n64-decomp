@@ -2,14 +2,14 @@ s32 func_8002FAD4(s32, s32);
 s16 func_8002FC9C(s32);
 s16 func_800411B0(s32);
 s32 loadAssetPairToSlot(s16, s32);
-extern s32 D_800936E0;
+extern s32 slotAltIds;
 extern s32 D_800936E8;
 extern void *gameState;
 extern s32 D_800AD44C;
 extern s32 D_800AD450;
-extern s32 D_800B2CD8;
+extern s32 slotAssetIds;
 
-void func_80044120(u8 arg0) {
+void loadSlotAssetTable(u8 arg0) {
     s16 *temp_s2;
     s16 temp_v0;
     s32 temp_s1;
@@ -29,7 +29,7 @@ void func_80044120(u8 arg0) {
     }
     { var_s0 = 0; if (var_s3 > var_s0) {
         do {
-            p2 = (u8 *)&D_800B2CD8;
+            p2 = (u8 *)&slotAssetIds;
             flag = (arg0 & 0xFF) != 0;
             temp_v0 = func_800411B0(var_s0);
             temp_s1 = var_s0 * 2;
@@ -37,7 +37,7 @@ void func_80044120(u8 arg0) {
             *temp_s2 = temp_v0;
             loadAssetPairToSlot(temp_v0, var_s0);
             if (flag && (var_s0 < 4)) {
-                p0 = (u8 *)&D_800936E0;
+                p0 = (u8 *)&slotAltIds;
                 p1 = (u8 *)&D_800936E8;
                 *(s16 *)((u8 *)(temp_s1 + (int) p0)) = func_8002FC9C(D_800AD44C);
                 *(s16 *)((u8 *)(temp_s1 + (int) p1)) = *temp_s2;

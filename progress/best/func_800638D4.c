@@ -4,7 +4,7 @@
 #ifndef gRawWords
 #define gRawWords(pkt, a, b) { Gfx *_g = (Gfx *)(pkt); _g->words.w0 = (a); _g->words.w1 = (b); }
 #endif
-s32 func_800637B0(s32, s32, s32);
+s32 drawIndexedSprite(s32, s32, s32);
 extern s32 D_2059390;
 extern s32 D_20594B0;
 extern s32 D_2059D10;
@@ -156,7 +156,7 @@ void func_800638D4(s32 arg0, u8 arg1, u8 arg2, u8 arg3)
   gfxCursor[0] = temp_v1_14 + 8;
   *((s32 *) (((char *) temp_v1_14) + 0)) = 0xB3000000;
   *((s32 *) (((char *) temp_v1_14) + 4)) = 0xFC00FC00;
-  func_800637B0(0x20, 0x19, var_a1 & 0xFF);
+  drawIndexedSprite(0x20, 0x19, var_a1 & 0xFF);
   temp_v0_3 = gfxCursor[0];
   gfxCursor[0] = temp_v0_3 + 8;
   *((s32 *) (((char *) temp_v0_3) + 0)) = 0xE7000000;
