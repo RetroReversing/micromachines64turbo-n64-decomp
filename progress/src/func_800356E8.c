@@ -1,5 +1,5 @@
 void func_80036250(u8 *, s8 *);
-void func_8004C9D8(s8, s8, s8, s8, u8, u8, u8);
+void setTextDrawParams(s8, s8, s8, s8, u8, u8, u8);
 void func_8004CA54(u8, u8, u8, s32);
 s32 addFormattedTextEntry(s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s8 *);
 typedef struct { s32 w; } Word4;
@@ -16,7 +16,7 @@ extern u8 D_800AF8A5; extern Word4 D_800AF8B0[][128]; extern s32 D_800B00C8[][16
 s32 func_800356E8(void) {
     s32 sp28; s32 sp2C; u32 sp30; s32 sp34; s8 sp38[24]; s8 sp50[32];
     sp34 = -1;
-    func_8004C9D8(3, 1, 0, 0, 0, 1, 0);
+    setTextDrawParams(3, 1, 0, 0, 0, 1, 0);
     D_80093B7C += D_80093B7E;
     D_80093B7C = ((u32) (D_80093B7C & 0xFFFF) < 0x100U) ? D_80093B7C : 0xFF;
     D_80093B7C = ((u32) (D_80093B7C & 0xFFFF) >= 0x80U) ? D_80093B7C : 0x80;

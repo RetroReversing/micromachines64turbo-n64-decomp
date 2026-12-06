@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_8004C9D8();
+s32 setTextDrawParams();
 s32 func_8004CA54();
 s32 addFormattedTextEntry();
 extern char D_80025FF8[];
@@ -39,7 +39,7 @@ extern s8 D_80093B8A;
 
 /* Draw the repair/save status text and animate the current choice highlight. */ void drawRepairStatusScreen(void) {
 
-    func_8004C9D8(1, 0, 0, 0, 0, 1, 0);
+    setTextDrawParams(1, 0, 0, 0, 0, 1, 0);
     D_80093B88 += D_80093B8A;
     D_80093B88 = ((u32) (D_80093B88 & 0xFFFF) < 0x100U) ? D_80093B88 : 0xFF;
     D_80093B88 = ((u32) (D_80093B88 & 0xFFFF) >= 0x80U) ? D_80093B88 : 0x80;

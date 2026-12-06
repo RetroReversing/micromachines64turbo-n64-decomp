@@ -1,6 +1,6 @@
-s32 func_8004C9D8();
+s32 setTextDrawParams();
 s32 addFormattedTextEntry(s32 *, s16, s16, f32, f32, f32, s32, s32, s32, u8 *);
-s32 func_8004DB9C();
+s32 getGlyphWidth();
 s32 func_800E6280();
 extern s32 D_800CDC28;
 extern u16 menuWobbleTable[];
@@ -71,7 +71,7 @@ void drawTextLine(u8 *str, s16 len, u32 width, s32 offset, u8 draw)
       ch = str[((s16) len) - ((unsigned long long) 1)];
       idx = (len + off) - 1;
       {
-        s32 next = rem - ((s8) func_8004DB9C(ch, 0));
+        s32 next = rem - ((s8) getGlyphWidth(ch, 0));
         s32 base_x;
         rem = next;
         base_x = xb + next;
@@ -93,7 +93,7 @@ void drawTextLine(u8 *str, s16 len, u32 width, s32 offset, u8 draw)
           {
             text.chr[1] = 0;
           }
-          func_8004C9D8(0, 0, 0, 0, 0, 0, 0);
+          setTextDrawParams(0, 0, 0, 0, 0, 0, 0);
           addFormattedTextEntry(&D_800CDC28, x + 160, y + 120, zero, zero, zero, 0, 0, 0, text.chr);
         }
       }

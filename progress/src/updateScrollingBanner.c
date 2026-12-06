@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8004C9D8(s32, s32, s32, s32, s32, s32, s32); /* extern */
+s32 setTextDrawParams(s32, s32, s32, s32, s32, s32, s32); /* extern */
 s32 addFormattedTextEntry(s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 s32 func_80057DF0(s32);                             /* extern */
 s32 getRacerName(s16);                             /* extern */
@@ -62,7 +62,7 @@ extern s32 gBannerPhase;
             }
             (*(s16 *)((s8 *)banner + 0xC)) = (s16) ((u16) (*(s16 *)((s8 *)banner + 0xC)) + (nameValue >> 8));
             if (frame >= 0x32) {
-                func_8004C9D8(2, 1, 0, 0, 0, 0, 0);
+                setTextDrawParams(2, 1, 0, 0, 0, 0, 0);
                 if (D_8009328E != 0) {
                     nameStr = func_800667B8(func_80057DF0((s32) ((*(u16 *)((s8 *)banner + 0x16)) << 0x10) >> 0x11));
                     nameValue = func_80057DF0((s32) ((*(u16 *)((s8 *)banner + 0x16)) << 0x10) >> 0x11);

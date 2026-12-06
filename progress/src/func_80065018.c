@@ -1,4 +1,4 @@
-void func_8004C9D8();
+void setTextDrawParams();
 void drawLapCounterHud();
 void drawRacerHudBadge();
 void func_80063270();
@@ -322,7 +322,7 @@ void func_80065018(void)
   }
   if (D_8009328D != 0)
   {
-    func_8004C9D8(2, 1, 0, 0, 0U, 0U, 0U);
+    setTextDrawParams(2, 1, 0, 0, 0U, 0U, 0U);
     addFormattedTextEntry(D_80027154, 0x6E, 0xA0, 0, 0, 0, 0, 0, 0, 0);
     addFormattedTextEntry(D_80027160, 0x69, 0xB9, 0, 0, 0, 0, 0, 0, 0);
   }

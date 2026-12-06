@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s8 func_8004DB9C(u8, M2C_UNK);                      /* extern */
+s8 getGlyphWidth(u8, M2C_UNK);                      /* extern */
 
 s32 func_800E6280(u8 *arg0, s32 arg1) {
     s32 var_s0;
@@ -28,7 +28,7 @@ s32 func_800E6280(u8 *arg0, s32 arg1) {
         do {
             temp_a0 = *var_s1;
             if ((temp_a0 != 0) & (temp_a0 != 0xA)) {
-                temp_v0 = func_8004DB9C(temp_a0, 0) + var_s2;
+                temp_v0 = getGlyphWidth(temp_a0, 0) + var_s2;
                 var_s2 = temp_v0;
             }
             var_s0 -= 1;

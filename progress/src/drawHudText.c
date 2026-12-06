@@ -16,7 +16,7 @@ typedef struct {
     u8  f1F;
 } Arg1;
 
-s32 func_8004C9D8(s32, s32, s32, s32, s32, s32, s32);
+s32 setTextDrawParams(s32, s32, s32, s32, s32, s32, s32);
 s32 func_8004CA54(u8, u8, u8, s32);
 s32 func_80057620(s32, s32);
 s16 func_8005766C(s32, s32, u8 *);
@@ -44,7 +44,7 @@ void drawHudText(u8 *arg0, void *arg1_in, s32 arg2_in)
     originY = layout->f1F;
     originXs = originX & 0xFF;
     originYs = originY & 0xFF;
-    func_8004C9D8(originXs, originYs, 0, 0, 0, 1, 0);
+    setTextDrawParams(originXs, originYs, 0, 0, 0, 1, 0);
     func_8004CA54(layout->f0A, layout->f0B, layout->f0C, 0xFF);
     blockWidth = func_8005766C(originXs, originYs, cursor);
     alignY = layout->f09;

@@ -1,4 +1,4 @@
-s32 func_8004C9D8(s32, s32, s32, s32, s32, s32, s32);
+s32 setTextDrawParams(s32, s32, s32, s32, s32, s32, s32);
 s32 func_8004CA54(u8, u8, u8, s32);
 s32 addFormattedTextEntry(s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 D_80025FAC;
@@ -20,7 +20,7 @@ extern s8 D_80093B82;
 
 /* Draws controller pak prompts and highlights the active menu choice. */ void drawControllerPakPrompt(void)
 {
-    func_8004C9D8(3, 1, 0, 0, 0, 1, 0);
+    setTextDrawParams(3, 1, 0, 0, 0, 1, 0);
     D_80093B80 += D_80093B82;
     D_80093B80 = ((u32) (D_80093B80 & 0xFFFF) < 0x100U) ? D_80093B80 : 0xFF;
     D_80093B80 = ((u32) (D_80093B80 & 0xFFFF) >= 0x80U) ? D_80093B80 : 0x80;
@@ -29,7 +29,7 @@ extern s8 D_80093B82;
     } else if (D_80093B80 == 0x80) {
         D_80093B82 = 0xA;
     }
-    func_8004C9D8(1, 0, 0, 0, 0, 1, 0);
+    setTextDrawParams(1, 0, 0, 0, 0, 1, 0);
     func_8004CA54(0xFF, 0xFF, 0x5A, 0xFF);
     addFormattedTextEntry(&D_800264D4, 0x50, 0x23, 0, 0, 0, 0, 0, 0, 0);
     addFormattedTextEntry(&D_80025FAC, 0x5E, 0x32, 0, 0, 0, D_80093B74 + 1, 0, 0, 0);

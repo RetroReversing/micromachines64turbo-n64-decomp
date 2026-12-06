@@ -1,5 +1,5 @@
 s32 addFormattedTextEntry(s32 *, s32, s16, s32, s32, s32, s32, s32, s32, s8 *);
-s8 func_8004DB9C(s32, s32);
+s8 getGlyphWidth(s32, s32);
 extern s32 D_80026E88;
 extern f64 D_80026E90;
 s16 func_80057A4C(s32 arg0_in, s32 arg1, s8 arg2_in, void *arg3) {
@@ -28,7 +28,7 @@ s16 func_80057A4C(s32 arg0_in, s32 arg1, s8 arg2_in, void *arg3) {
         }
         addFormattedTextEntry(&D_80026E88, var_a1 >> 0x10, var_a2, 0, 0, 0, 0, 0, 0, sp28);
         {
-          s16 delta = func_8004DB9C(arg2 & 0xFF, temp_s2 & 0xFF);
+          s16 delta = getGlyphWidth(arg2 & 0xFF, temp_s2 & 0xFF);
           if (temp_s3 == 0) {
               s16 x = (s16)delta;
               delta = (s32) ((2.0 * (f64) x) / D_80026E90);

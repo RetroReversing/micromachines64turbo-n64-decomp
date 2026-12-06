@@ -14,7 +14,7 @@ extern u8 D_80122521;
 extern u8 D_80122524;
 s32 func_8002B4CC(s32, s32, s32, s32, s32, s32);
 s32 checkPadState(s32);
-s32 func_8004C9D8(s32, s32, s32, s32, s32, s32, s32);
+s32 setTextDrawParams(s32, s32, s32, s32, s32, s32, s32);
 s32 func_8004CA54(s32, s32, s32, s32);
 s32 addFormattedTextEntry(char *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 getPadPressedBits(void);
@@ -34,7 +34,7 @@ s32 func_8006862C(s32);
             func_8002B4CC(1, 0x3F800000, 0, 0, 0, 8);
             D_80122524 = 1;
         } else {
-            func_8004C9D8(1, 1, 0, 0, 0, 1, 0);
+            setTextDrawParams(1, 1, 0, 0, 0, 1, 0);
             func_8004CA54(0xFF, 0xFF, 0x5A, 0xFF);
             addFormattedTextEntry(D_800CD920, 0x5D, 0x46, 0, 0, 0, 0, 0, 0, 0);
         }
@@ -63,7 +63,7 @@ s32 func_8006862C(s32);
     if (D_80122524 == 0xD0) {
         func_8002B4CC(0, 0x3F800000, 0, 0, 0, 8);
     }
-    func_8004C9D8(1, 0, 0, 0, 0, 1, 0);
+    setTextDrawParams(1, 0, 0, 0, 0, 1, 0);
     if (D_801005AC != 0) {
         func_8004CA54(0x40, 0xAA, 0x19, 0xFF);
         addFormattedTextEntry(D_800CD9A0, 0x62, 0x46, 0, 0, 0, 0, 0, 0, 0);

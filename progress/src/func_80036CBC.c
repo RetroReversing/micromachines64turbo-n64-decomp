@@ -1,4 +1,4 @@
-s32 func_8004C9D8(s32, s32, s32, s32, s32, s32, s32);
+s32 setTextDrawParams(s32, s32, s32, s32, s32, s32, s32);
 s32 func_8004CA54(u8, u8, u8, s32);
 s32 addFormattedTextEntry(s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 D_80025FAC;
@@ -31,7 +31,7 @@ void func_80036CBC(void)
 {
     u8 sp70[0x70];
 
-    func_8004C9D8(1, 0, 0, 0, 0, 1, 0);
+    setTextDrawParams(1, 0, 0, 0, 0, 1, 0);
     D_80093B84 += D_80093B86;
     D_80093B84 = ((u32) (D_80093B84 & 0xFFFF) < 0x100U) ? D_80093B84 : 0xFF;
     D_80093B84 = ((u32) (D_80093B84 & 0xFFFF) >= 0x80U) ? D_80093B84 : 0x80;

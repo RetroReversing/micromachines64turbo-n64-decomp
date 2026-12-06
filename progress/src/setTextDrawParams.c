@@ -11,7 +11,7 @@ extern u8 D_800B83D8;
 extern s8 D_800B83D9;
 extern u8 D_800B83DA;
 
-void func_8004C9D8(s8 arg0, s8 arg1, s8 arg2, s8 arg3, u8 arg4, u8 arg5, u8 arg6) {
+void setTextDrawParams(s8 arg0, s8 arg1, s8 arg2, s8 arg3, u8 arg4, u8 arg5, u8 arg6) {
 int __repair_constant = 0xFF;
 
     D_800B83D0 = arg0;

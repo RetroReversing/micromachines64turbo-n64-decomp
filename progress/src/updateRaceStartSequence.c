@@ -4,7 +4,7 @@ s32 func_8002B4BC();
 s32 func_8002B4CC();
 s32 func_8002FB70();
 s32 func_800307D8();
-s32 func_8004C9D8();
+s32 setTextDrawParams();
 s32 func_8004CA54(u8, u8, s32, s32);
 s32 func_800604C4();
 s32 getPadPressedBits();
@@ -48,7 +48,7 @@ extern char D_E0B6058[];
     (void)&pad;
 
     result = 0;
-    func_8004C9D8(1, 1, 0, 0, 0, 1, 0);
+    setTextDrawParams(1, 1, 0, 0, 0, 1, 0);
     fadeDoubled = D_801005C8 * 2;
     fadeValue = fadeDoubled;
     if (fadeValue >= 0x100U) {
@@ -84,7 +84,7 @@ extern char D_E0B6058[];
         if ((updateRaceCountdownStep() & 0xFF) == 1) {
             result = 1;
         } else {
-            func_8004C9D8(1, 1, 0, 0, 0, 1, 0);
+            setTextDrawParams(1, 1, 0, 0, 0, 1, 0);
             func_8004CA54(0xFFU, 0xFFU, 0xFF, 0xFF);
         }
     default:

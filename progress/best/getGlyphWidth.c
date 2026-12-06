@@ -9,7 +9,7 @@ extern char D_80095ABC[];
 extern char D_80095B1C[];
 extern char D_80095B7C[];
 extern char gFontMaps[];
-s32 func_8004DB9C(s32 arg0, s32 arg1)
+s32 getGlyphWidth(s32 arg0, s32 arg1)
 {
   s32 temp_v1;
   s32 var_v0_2;

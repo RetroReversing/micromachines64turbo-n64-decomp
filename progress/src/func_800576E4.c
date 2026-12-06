@@ -1,4 +1,4 @@
-s8 func_8004DB9C(u8, s32);
+s8 getGlyphWidth(u8, s32);
 extern f64 D_80026E80;
 s16 func_800576E4(u8 arg0, s32 arg1, u8 *arg2) {
     f64 temp_fs0; s16 var_s1; s32 temp_v0_2; s32 temp_v1; short var_v1;
@@ -11,7 +11,7 @@ s16 func_800576E4(u8 arg0, s32 arg1, u8 *arg2) {
         s32 flag = arg1 & 0xFF;
         temp_fs0 = D_80026E80;
         do { do {
-            var_v1 = func_8004DB9C(var_a0, a);
+            var_v1 = getGlyphWidth(var_a0, a);
             if (!flag) {
                 var_v1 = (s32) ((2.0 * (f64) (s16) var_v1) / temp_fs0);
             }

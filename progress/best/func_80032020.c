@@ -17,7 +17,7 @@ void func_800366C8(void);
 s32 func_800366F0(s32);
 void func_80036738(void);
 void drawRepairStatusScreen(void);
-void func_8004C9D8(s8, s8, s8, s8, u8, u8, u8);
+void setTextDrawParams(s8, s8, s8, s8, u8, u8, u8);
 void func_8004CA54(u8, u8, u8, u8);
 void initResourceSlotTable(void);
 M2C_UNK func_80034CAC(s32, s32);
@@ -211,7 +211,7 @@ block_208:
         if (D_80093B71 != 0) {
             if (D_80093B70 == 1) {
                 func_8004CA54(-1, -1, 0x5A, -1);
-                func_8004C9D8(1, 0, 0, 0, 0U, 1U, 0U);
+                setTextDrawParams(1, 0, 0, 0, 0U, 1U, 0U);
                 addFormattedTextEntry(&D_80025F90, 0x34, 0x1E, 0, 0, 0, 0, 0, 0, 0);
                 addFormattedTextEntry(&D_80025FAC, 0x5E, 0x2D, 0, 0, 0, D_80093B74 + 1, 0, 0, 0);
                 func_8004CA54(0x40, 0xAA, 0x19, -1);
@@ -221,7 +221,7 @@ block_208:
                 addFormattedTextEntry(&D_80025FF8, 0x39, 0xA5, 0, 0, 0, 0, 0, 0, 0);
             } else if (D_80093B70 == 2) {
                 func_8004CA54(-1, -1, 0x5A, -1);
-                func_8004C9D8(1, 0, 0, 0, 0U, 1U, 0U);
+                setTextDrawParams(1, 0, 0, 0, 0U, 1U, 0U);
                 addFormattedTextEntry(&D_80026010, 0x36, 0x37, 0, 0, 0, 0, 0, 0, 0);
                 addFormattedTextEntry(&D_80025FAC, 0x5E, 0x46, 0, 0, 0, D_80093B74 + 1, 0, 0, 0);
                 func_8004CA54(0x40, 0xAA, 0x19, -1);

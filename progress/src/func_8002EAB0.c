@@ -1,7 +1,7 @@
 s32 playSfxAtPosition(s32, s32, s32, s32);
 void func_800307D8(void);
 void func_8003084C(void);
-void func_8004C9D8(s8, s8, s8, s8, u8, u8, u8);
+void setTextDrawParams(s8, s8, s8, s8, u8, u8, u8);
 s32 addFormattedTextEntry(void *, s16, s16, s32, s32, s32, s32, s32, s32, s32);
 s32 func_80066838(s32, s16);
 void accumulateElapsedTime(void);
@@ -81,7 +81,7 @@ void func_8002EAB0(void) {
         if (!(held & 0x1000)) {
             D_800932B0 = 1;
         }
-        func_8004C9D8(2, 1, 0, 0, 0, 0, 0);
+        setTextDrawParams(2, 1, 0, 0, 0, 0, 0);
         if (D_8009328B != 0) {
             func_80066838(&D_80025D8C, (s16)(D_800AD18A[0] + 0x10));
         } else {

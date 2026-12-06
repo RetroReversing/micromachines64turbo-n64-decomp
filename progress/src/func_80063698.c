@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004C9D8(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
+M2C_UNK setTextDrawParams(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
 M2C_UNK addFormattedTextEntry(M2C_UNK *, s16, s16, M2C_UNK, s32, s32, s32, s32, s32, M2C_UNK *); /* extern */
 M2C_UNK drawTextureVariant(M2C_UNK, s16, M2C_UNK);       /* extern */
 extern M2C_UNK D_80027120;
@@ -35,7 +35,7 @@ void func_80063698(s16 arg0, s16 arg1) {
     }
     drawTextureVariant(0x64, var_s1, 2);
     if (var_s1 == 0x8C) {
-        func_8004C9D8(2, 1, 0, 0, 0, 0, 0);
+        setTextDrawParams(2, 1, 0, 0, 0, 0, 0);
         addFormattedTextEntry(&D_80027120, arg0, (s16) (var_s1 + 0x2D), 0, 0, 0, 0, 0, 0, &D_800BD320);
     }
     {

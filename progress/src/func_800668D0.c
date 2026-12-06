@@ -1,5 +1,5 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s8 func_8004DB9C();
+s8 getGlyphWidth();
 extern s8 fadeActive;
 extern s8 fadeRising;
 extern s16 fadeLevel;
@@ -23,7 +23,7 @@ loop_1:
         temp_a0 = *(u8 *)var_s0;
         do { var_v0 = var_s1 & 0xFF; } while (0);
         if (temp_a0 != 0) {
-            D_800BD33E += func_8004DB9C(temp_a0, 2);
+            D_800BD33E += getGlyphWidth(temp_a0, 2);
             *(D_800BD320 + (var_s1 & 0xFF)) = *(u8 *)var_s0;
             var_s0 += 1;
             var_s1 += 1;
