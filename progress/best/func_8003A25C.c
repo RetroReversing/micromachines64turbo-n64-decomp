@@ -1,4 +1,4 @@
-s32 func_80038DA4(s8 *);
+s32 loadRacerPhysicsParams(s8 *);
 s32 func_8003EE04(void *, s32 *, s16, s16);
 s32 func_80040F2C(s8 *, s32);
 s32 func_80044A68(s16, s32);
@@ -234,7 +234,7 @@ void func_8003A25C(void)
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0x126)) = 0;
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0x128)) = 0;
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0x124)) = 0x1000;
-      func_80038DA4((s8 *) var_s1);
+      loadRacerPhysicsParams((s8 *) var_s1);
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0xAC)) = 0x1ADB0;
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0x8C)) = 0;
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0x1FC)) = 0;

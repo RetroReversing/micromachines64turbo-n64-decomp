@@ -20,7 +20,7 @@ extern void *gameState;
 extern s8 D_800B2820;
 extern s32 D_800B285C;
 
-void func_80038DA4(void *arg0) {
+/* Loads one racer's handling values from its per-character or race-table row, or runs the normal racer update when the race is not in a playable state. */ void loadRacerPhysicsParams(void *arg0) {
     void *p80096A0C;
     s32 var_v1;
     s32 temp_v0_2;
