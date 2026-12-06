@@ -4,7 +4,7 @@ s32 beginAwardPresentation();
 extern void *gameState;
 extern u8 cupAwardTypeMode2[];
 
-/* Same check as tryFinalStageAward, but awards from cupAwardTypeMode2. Used by the game mode 2 award path. */ s32 tryFinalStageAwardMode2(void) {
+/* Same check as tryFinalStageAward, but awards from cupAwardTypeMode2. Used by the game mode 2 award path. */ /* Same check as tryFinalStageAward, but awards from cupAwardTypeMode2. Used by the game mode 2 award path. */ s32 tryFinalStageAwardMode2(void) {
     u8 raceIndex;
     void *playerRecord;
 
