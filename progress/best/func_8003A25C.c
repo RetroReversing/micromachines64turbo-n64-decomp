@@ -17,7 +17,7 @@ extern u8 D_80093284;
 extern s32 D_80094010;
 extern s32 D_80094024;
 extern s32 D_80094028;
-extern s32 D_8009402C;
+extern s32 raceObjectFrameIndex;
 extern s32 secondarySlotIds;
 extern s32 primarySlotIds;
 extern s16 gridOffsetX;
@@ -78,7 +78,7 @@ void func_8003A25C(void)
   D_800B285C = *((s32 *) (((s8 *) (&D_80094010)) + ((*((s16 *) (((char *) gameState) + 0x34C0))) * 4)));
   D_80094024 = 0;
   D_80094028 = 0;
-  D_8009402C = 2;
+  raceObjectFrameIndex = 2;
   var_s2 = 0;
   if (var_s2 < raceObjectCount)
   {

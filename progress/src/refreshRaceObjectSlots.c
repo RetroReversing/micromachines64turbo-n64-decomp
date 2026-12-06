@@ -18,7 +18,7 @@ s16 spawnSceneObject(M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK, s32, s32); /* exter
 M2C_UNK freeEffectSlot(s32);                         /* extern */
 extern M2C_UNK D_80094240;
 
-void func_800406D0(void *arg0, M2C_UNK arg1) {
+void refreshRaceObjectSlots(void *arg0, M2C_UNK arg1) {
     s16 temp_a0;
     s16 temp_a0_2;
     s16 temp_v0;
