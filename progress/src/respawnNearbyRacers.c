@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 playSfxAtPosition();
 s32 respawnCarOnTrack();
 s32 vec2Length();
-s32 func_80070E78();
+s32 updateRacerAnchorPoint();
 extern s32 raceObjectCount;
 extern char raceObjects[];
 extern char racerPosX[];
@@ -33,7 +33,7 @@ extern char D_80208308[];
     s32 dy;
     void *other;
 
-    func_80070E78();
+    updateRacerAnchorPoint();
     carX = M2C_FIELD(car, s16 *, 0x260);
     carZ = M2C_FIELD(car, s16 *, 0x262);
     carY = M2C_FIELD(car, s16 *, 0x264);
