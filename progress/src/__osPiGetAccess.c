@@ -15,17 +15,17 @@ typedef s32 M2C_UNK32;
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
-extern s32 piAccessQueueEnabled;
-extern M2C_UNK piMesgBuf;
-extern M2C_UNK piAccessQueue;
+extern s32 D_8009A2F0;
+extern M2C_UNK D_800C6800;
+extern M2C_UNK D_800C6810;
 
-/* Takes the PI access lock: on first use creates the access queue and posts one message so the first receive below succeeds. */ void __osPiGetAccess(void) {
-    M2C_UNK dummy;
+void func_80077D94(void) {
+    M2C_UNK sp10;
 
-    if (piAccessQueueEnabled == 0) {
-        piAccessQueueEnabled = 1;
-        osCreateMesgQueue(&piAccessQueue, &piMesgBuf, 1);
-        osSendMesg(&piAccessQueue, 0, 0);
+    if (D_8009A2F0 == 0) {
+        D_8009A2F0 = 1;
+        osCreateMesgQueue(&D_800C6810, &D_800C6800, 1);
+        osSendMesg(&D_800C6810, 0, 0);
     }
-    osRecvMesg(&piAccessQueue, &dummy, 1);
+    osRecvMesg(&D_800C6810, &sp10, 1);
 }
