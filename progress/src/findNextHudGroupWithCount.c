@@ -1,8 +1,8 @@
 extern char hudGroupCounts[];
 
-s32 findNextHudGroupWithCount(s32 arg0) {
-    while (hudGroupCounts[arg0] == 0) {
-        arg0 = (arg0 + 1) % 8;
+/* Walks forward through the eight HUD groups, wrapping around, until it finds one with a nonzero count, and returns its index. */ s32 findNextHudGroupWithCount(s32 group) {
+    while (hudGroupCounts[group] == 0) {
+        group = (group + 1) % 8;
     }
-    return arg0;
+    return group;
 }
