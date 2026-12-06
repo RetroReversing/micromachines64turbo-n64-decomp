@@ -6,7 +6,7 @@ u8 func_800E6A94();
 s32 func_800E89D0(s32);
 s32 *func_800E8B6C(s32);
 s32 func_800E8BDC(void *, s32, s32);
-s32 func_800F5480_code_800F4F08(s32, s16, s16);
+s32 drawHudSpriteById(s32, s16, s16);
 s32 func_8022489C_code_80222D60(u8 *, s16, s16);
 s32 func_80224D84_code_80222D60(s32 *, u8 *, s32);
 s32 func_80225034_code_80222D60(u8 *, s32, s32);
@@ -124,7 +124,7 @@ extern s32 D_80222C30;
         if (entryIndex < func_800E89D0(rowIndex))
         {
           entryState = func_800E8BDC(racerStatePtr, rowIndex, entryIndex);
-          func_800F5480_code_800F4F08(0, (s16) (((entryIndex << 5) + entryBaseX) + 0x98), rowY);
+          drawHudSpriteById(0, (s16) (((entryIndex << 5) + entryBaseX) + 0x98), rowY);
           var_v1 = 0;
           if (entryState != 3)
           {
@@ -150,12 +150,12 @@ extern s32 D_80222C30;
               if ((*((u8 *) (((char *) gameState) + 0x70))) == 2)
               {
                 var_a0_2 = entryStatus & 0xFF;
-                func_800F5480_code_800F4F08(var_a0_2, (temp_a1 + entryBaseX) + 0x98, rowY);
+                drawHudSpriteById(var_a0_2, (temp_a1 + entryBaseX) + 0x98, rowY);
               }
               else
               {
                 var_a0_2 = entryStatus & 0xFF;
-                func_800F5480_code_800F4F08(var_a0_2, (temp_a1 + entryBaseX) + 0x98, (rowBaseY + (rowIndex * 0x14)) + 0x6F);
+                drawHudSpriteById(var_a0_2, (temp_a1 + entryBaseX) + 0x98, (rowBaseY + (rowIndex * 0x14)) + 0x6F);
               }
               goto block_36;
             }

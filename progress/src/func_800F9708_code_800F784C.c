@@ -9,7 +9,7 @@ s32 initHudPanel();
 s32 drawHudText();
 s32 getPadPressedBits();
 s32 getHudString();
-s32 func_800F54FC_code_800F4F08();
+s32 drawHudTiledSpriteById();
 s32 updateBlinkPhase();
 s32 func_800F63D8_code_800F4F08();
 s32 func_800F9044_code_800F784C();
@@ -200,6 +200,6 @@ void func_800F9708_code_800F784C(void)
   }
   if ((updateBlinkPhase() != 0) && ((*((u8 *) (((s8 *) raceHudBase) + 0x977))) == 3))
   {
-    func_800F54FC_code_800F4F08(0xF, 0x41, 0x2D);
+    drawHudTiledSpriteById(0xF, 0x41, 0x2D);
   }
 }

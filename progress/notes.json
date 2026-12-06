@@ -7634,6 +7634,15 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:5216683d6c8dec3a3ebb5b17d13a6aa16f6a8f22d190684f61b2d2b383439082"
  },
  {
+  "function": "updateTrackMarkerMotion",
+  "text": "Matched revision d4737bd3fd2b98227a9b. Key fixes: D_800BE270 is an array of 8-byte rows containing four s16 values (target bases +0/+2/+4), and the timer dispatch must use `if (temp_a1 >= 0x11) { ... } else { ... }` with direct stores, not an m2c goto/join temporary.",
+  "by": "opencode-hungerg-free-2",
+  "created_at": 1795914791.401779,
+  "score_before": 0,
+  "score_after": 0,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6a06b424ef5c331a1f2a35041e1af7bd4a348eba956eb604bf2ab5ee9d42ca15"
+ },
+ {
   "function": "func_800D7800",
   "text": "Best: revision 4c364cc665dc34261a8a, score 3750 (compiles; the earlier 4110 draft was from a different source). Clean rewrite from asm: sp10[0..2] = 18*(E270[A]-p+8), 18*(E272[A]-p+0xA), -0x578 with output halves stored to +0x30/+0x32/+0x34; both lh table reads use separate externs D_800BE270/D_800BE272 indexed by byte offset idx (8-byte records); ptr at +0x4C is reloaded from arg0 every time (target does lw 0x4C($s1) repeatedly, do NOT cache it in a local, that cost a register). Current first diff: the counter-update block. Target does `lhu v1,0x56; addiu; sh; andi v1,0xffff; lhu v0,0x58; sltu; beqz; lhu v0,0x54; sh 0x56` then reloads 0x56 for the a1 path. Tried var_a1 as s32 with (s16) compare (4015, worse) and a c-temp version (3750 kept). Next step: keep the 3750 source, change only the first if-block to reload *(u16*)(arg0+0x56) after the store (so it uses andi on the reloaded value) and check whether `move $a1,$v0` / sign-ext placement of idxB follows; the mod-4095 and /7 blocks already match in shape.",
   "by": "claude-haiku-1",
@@ -7820,7 +7829,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:40586ba3004391756823c64234450d325826f541ae4a48b8c75deb9b39d3ff76"
  },
  {
-  "function": "func_8023B270_code_8022EED0",
+  "function": "updateHudSlots",
   "text": "Stopped: the clean rewrite (bed61fae) stays at 13063 across 3 compiles. Frame is still 0x38 vs target 0x28, so the next step is the register-pressure change in the handoff above, not more edits to the loop body.",
   "by": "claude-haiku-8",
   "created_at": 1795915174.548453,
@@ -17604,7 +17613,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0f6f753a64ff525ae4670e876ac26dd47dee41db047236226d4727b1f9e609af"
  },
  {
-  "function": "func_8023B270_code_8022EED0",
+  "function": "updateHudSlots",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; inherited draft (saved score 13063) is messy: gotos/do-while from m2c, undeclared D_80247B54/64/7C and an inline_fn helper. Frame is 0x38 vs target 0x28, so the register-pressure change in the prior handoff is the next step. Next step: rewrite the 8-iteration loop as a clean for loop with s16 table reads, then compare frame size.",
   "by": "claude-haiku-6",
   "created_at": 1795938412.944001,
@@ -18471,7 +18480,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c5683197c618092a7afeb7db5f7a236ceeef13578bfed4c84c4ffcd72da8262"
  },
  {
-  "function": "func_8023B270_code_8022EED0",
+  "function": "updateHudSlots",
   "text": "Not matched after 3 compiles this session; the best is still the saved 3735. The u8-extern rewrite reached 8254 (rev 59c03d9668d678fc8896) but frame 0x38 vs target 0x28 persists, and the candidate recomputes the -0xAD/-0x75/-0x3D addresses instead of using one $s1 base. Next step: keep a single `u8 *base = &D_800BBC1D;` and index base[-0xCD], base[-0xAD], base[-0x75], base[-0x3D], base[0xA] so those become addiu offsets from one saved register; then cut live loop temps to fit the 0x28 frame.",
   "by": "claude-haiku-2",
   "created_at": 1795940408.475178,
@@ -19066,7 +19075,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ad5c6a351e435360bcc72737896ed18ed71ccf4d917c008345a61ab579dcea7"
  },
  {
-  "function": "func_8023B270_code_8022EED0",
+  "function": "updateHudSlots",
   "text": "Not matched. Saved best stays 3735 (inherited C). Rewrote the whole body cleanly (rev a7814941a75a9a0641fe, score 5427): the 8-iteration loop, the table reads from D_80247B54/64/74/7C, and the 0x44-based a2 computation. Remaining issue: target frame is 0x28 (saves ra,s0..s3), my candidate is 0x38 (saves s0..s4 plus ra) \u2014 one extra callee-saved register, from the live locals for the top section (temp_a2/temp_a1/var_a2 and the loop state). A base-pointer variant (`u8 *base = D_800BBC1D;`, rev b23f4e09d60298c92ad5) regressed to 9562 with frame 0x40, because the base-relative calls and the D_800BBC1E load changed the allocation; rejected. Declarations: D_80096A0C is a `u8 *` (not s32). Next step: reduce the number of values live across the calls in the top section (compute temp_a2 and temp_a1 after the func_80224D84 calls, not before), and recover the target's $s1 = &D_800BBC1D base only in the first section, then compile for the frame size before register rows.",
   "by": "claude-haiku-4",
   "created_at": 1795941573.526634,
@@ -20976,7 +20985,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:cf7df2cdef935ec5758e28305d75f25cf64bbbf7e209405b7b46bc61b92fbce8"
  },
  {
-  "function": "func_8023B270_code_8022EED0",
+  "function": "updateHudSlots",
   "text": "Low-effort session; no match. My rewrite (revision e26b871971bd5c183b53) scored 8302, worse than saved best 3735. Its main error: `(&D_800BBC1D) - 0xCD` on an s32 extern scales by 4 (-0x334), so the byte offsets must be applied through a u8 pointer. Frame is also 0x38 vs target 0x28 (prior agents hit the same).\nWhole-body rewrite with the byte-offset addresses computed from s32 externs; the pointer arithmetic scaled offsets by 4.\nScore 8302 vs saved best 3735; frame 0x38 vs target 0x28.",
   "by": "claude-haiku-1",
   "created_at": 1795946461.215785,
@@ -21527,7 +21536,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:42681ba4dc4090ce32b1bb1749c93795ea2d18ccd21bc0581150226fefa1ac7f"
  },
  {
-  "function": "func_8023B270_code_8022EED0",
+  "function": "updateHudSlots",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released after reading the inherited handoff. The inherited C has undeclared D_80247B54/64/7C (fix the declarations first), uses `(&D_800BBC1D) - 0xCD` on s32 externs which scales by 4 (use a u8 pointer for byte offsets), and its frame is 0x38 vs target 0x28 (the target saves ra,s0..s3 only). Saved best 3735 is far from a match. Next step: declare the missing externs, rebuild the byte-offset addresses through `u8 *base = (u8 *)&D_800BBC1D;`, then compile and check whether the frame size matches before touching register choices.",
   "by": "claude-haiku-7",
   "created_at": 1795947537.309936,
@@ -22156,7 +22165,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dadda94a1cbe445b242bff940d78cb0c639a58a82e09b2739ae3ec86e56c293b"
  },
  {
-  "function": "func_8023B270_code_8022EED0",
+  "function": "updateHudSlots",
   "text": "Releasing now, not matched. The rewrite (revision 0221f0ccb6b81d1542bf) scored 10387 (45%, 125 vs 189 insns), worse than saved best 3735. It omits the 8-iteration loop over D_800BBC1F and the table-select block, so the remaining gap is a full-body rewrite, not a local fix. Frame in the target is 0x28 (saves ra, s0..s3), not 0x30. Byte offsets from &D_800BBC1D must go through a u8 pointer, because s32 externs scale by 4. Next step: restore saved_best (3735), fix the frame and register set first, then re-add the loop at var_s0 with the D_80247B54/64/74/7C table reads.",
   "by": "claude-haiku-5",
   "created_at": 1795948512.5777621,
@@ -24723,7 +24732,7 @@
   "score_after": 5455
  },
  {
-  "function": "func_8023B270_code_8022EED0",
+  "function": "updateHudSlots",
   "text": "Saved best 3735 rechecked this session (80.2%, 191 vs 189 insns, frame 0x28 correct). Target base = &D_800BBC1D in s1; all call offsets are byte offsets (-0xCD,-0xAD,-0x75,-0x3D,-5, and q-0xA8/0x70/0x38). Saved best declares D_800BBC1D as s32 extern, so (&D_800BBC1D)-0xCD scales by 4 (emits -0x334) \u2014 this is the first 11 diff rows. Tried two fixes: (a) `extern u8 D_800BBC1D[]` with `&D_800BBC1D[0]`, (b) cast `(u8 *)(&D_800BBC1D)` keeping s32 extern. Both corrected the offsets but inflated the frame from 0x28 to 0x30 (extra s4/s5/fp saved) and added `move $a0,$s0` chains; score degraded 3735 -> 4493 in both. Root cause: byte-offset form keeps an extra base pointer live across calls, so GCC changes register allocation (target reuses s0 for q=base-5; candidate caches base-0xAD in s0 and recomputes less). Remaining diff after offsets: branch structure (target bne/bnel vs candidate beq), register allocation, and table-pointer hoisting (target hoists &D_80247B74 in s2 and &D_80247B54 in s1 before loop). Callee prototypes verified: func_80225034_code_80222D60 is void(void*,s32) but caller passes a third 0x1800 arg (declare 3 params); func_800EA908 is void(s16) in its matched source but caller uses return v0 (declare s32/s32*). Release; saved best restored as current.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795971783.693204,
@@ -27740,7 +27749,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ee4fad36a591b1e9fc7030fea05556b845cece414a8d9e82a29dc317a3d995bc"
  },
  {
-  "function": "func_8023B270_code_8022EED0",
+  "function": "updateHudSlots",
   "text": "Improved best to rev 1a8a34f933235f8b0239, score 3620 (frame 0x28 restored). Winning shape: inline `(u8 *)(&D_800BBC1D) - N` casts, no base pointer local, no q/temp_s0_2 pointer cached across calls, clean loop with p74/p54 pointers. Remaining: target hoists &D_80247B74 into s2 and &D_80247B54 into s1 before loop; target `addiu $a1,$s1,-0xcd` vs ours `$s0,-0xc8`; temp_a2 target uses signbit+arithmetic shift; branch polarity around D_80096A0C[0x71]==2. Tried and worse: direct temp_a2 expression 3810, inverting q test to !=2 3710, `u8 *base` local 8013 (frame 0x30). Do not re-add a base local or pointer cached across calls.\ntemp_a2 rewrite, q test inversion, base local\nall worse; 3620 retained",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795983506.954178,
@@ -27925,7 +27934,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97cf65ed8668b049435664f7210ab5eff14ee0b43e4adafdaae5decd704187d6"
  },
  {
-  "function": "func_8023B270_code_8022EED0",
+  "function": "updateHudSlots",
   "text": "Best remains 3620 at revision 1a8a34f933235f8b0239 (inherited). All four trials regressed: try_local_repairs option 1 (narrow func_800F5480 3rd arg) -> 4010; option 2 (q if/else) -> 4206; option 3 (D_80096A0C byte->s32 reads) -> 4810; full rewrite with hoisted `u8 *base = (u8 *)&D_800BBC1D` for every reference -> 8013 (frame 0x28->0x30, added $s5/$s6, canonicalized to lui D_800BBC1E and cached $s5=&D-0xCD). So keep the inherited 'no base pointer local, inline casts' shape.\n\nTarget's two-base scheme: `lui/addiu $s1,%hi/lo(D_800BBC1D)` at function start; $s1 used for `lbu 0($s1)`, `lbu 1($s1)`, `addiu $a0,$s1,-0xCD/-0xAD/-0x75/-0x3D`, and `lbu $a1,-0x5($s1)` x3. Then `addiu $s0,$s1,-0x5` (reusing $s0 after temp_s0 dies) bases `addiu $a0,$s0,-0xA8/-0x70/-0x38`. Inherited candidate wrongly uses $s0/-0xC8 for the -0xCD call (first diff row 58).\n\nSecond divergent block (rows 77-102), temp_a2/temp_a1: target does `sll $s2,$s2,16` in func_800E6A94 delay slot, then `sra $a1,$s2,16` (temp_s2, kept for `addiu $a1,$a1,0x30`), `sra $v0,$s2,16`, `srl $s2,$s2,31` (LOGICAL signbit 0/1), `addu $v0,$v0,$s2`, `sra $v0,$v0,1`, `addiu $v1,$zero,0x44`, `subu $a2,$v1,$v0`. Inherited candidate emits `sra $v1,$s2,0x10` (ARITHMETIC signbit -1), `addu $s2,$v1,$s2`, clobbering $s2 and losing temp_s2.\n\nNext step: rewrite the temp_a2/temp_a1 lines to use explicit s32 locals so RTL keeps the shifted temp and uses a LOGICAL sign bit (srl 31), e.g. `u32 t = (u32)((u32)temp_s2 << 16); s32 q = (s32)(temp_s2 + (t >> 31)) >> 1;` with temp_a1 assigned before temp_a2. Address the -0xCD call by changing only that one expression's cast form, never by adding a base pointer local.\nlocal repairs (4010/4206/4810), hoisted u8* base rewrite (8013)\nAll regressed; inherited inline-cast shape remains best at 3620. Target uses srl 31 signbit; candidate uses sra 16 and clobbers $s2.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795984578.239845,
@@ -30181,7 +30190,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
  },
  {
-  "function": "func_8023B270_code_8022EED0",
+  "function": "updateHudSlots",
   "text": "Improved inherited 3620 -> 3260, best revision 62db29e72fb134853479. Winning edits: `unsigned int temp_a1;` -> `s32 temp_a1;` (3620->3530; target uses `sra $a1,$a1,0x10`, candidate had `andi $a1,$a1,0xffff`), then `s16 var_a1_2;` -> `s32 var_a1_2;` (3530->3260). Remaining 66 diff rows, mostly register allocation in the loop. First mismatch: target `addiu $a1,$s1,-0xcd` (s1 = &D_800BBC1D), candidate `addiu $a1,$s0,-0xc8` (s0 = &D_800BBC1D-5); GCC factored the -5 base into too many calls. Also target `lh` vs candidate `lhu` loads, `bnel` vs `beq` branch polarity, 0xD/0xE block order, and temp_a2 sign-bit chain register choices. Tried and worse: handoff's temp_a2/temp_a1 restructure (4170), branch reorder removing goto/do-while (3885), `s16 var_v1` (3830), `s32 temp_a0` (3680), p54/p74 assignment swap (3660), `s32 temp` (3410). `(u8*)((s8*)&D_800BBC1D - 0xCD)` cast form and -5 cast change had no effect on the -0xCD row.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1795998067.625545,
@@ -32597,7 +32606,7 @@
   "score_after": 200
  },
  {
-  "function": "func_8023B270_code_8022EED0",
+  "function": "updateHudSlots",
   "text": "Baseline rechecked 3260 (rev 62db29e7), 189 target insns vs 190, 66 diff rows. First concrete operand diff [58]: target `addiu $a1,$s1,-0xcd` (canonical base = &D_800BBC1D in $s1) vs ours `addiu $a1,$s0,-0xc8` (base = &D_800BBC1D-5 in $s0). The three `-0x5` byte-offset calls make GCC canonicalize the base to -5. Also target computes temp_a2 with two `sra` from $s2 (sign extension reused) while ours CSEs into one; target `bnel $v1,$v0` vs ours `beq`. No trial improved the baseline this session.",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1796012932.806277,
@@ -33798,7 +33807,7 @@
   "score_after": 2940
  },
  {
-  "function": "func_8023B270_code_8022EED0",
+  "function": "updateHudSlots",
   "text": "Best 3260 (rev 62db29e72fb134853479, rechecked 3260). 189 target insns vs 190; 66 diff rows (28 regalloc, 12 reordered, 8 inserted, 6 deleted, 6 branch targets, 4 operand, 2 opcode). This session's 5 independent patches neutral or worse: combine `-0x5-0xA8` -> `-0xB3` 3560; expand inline_fn in temp_a2 3260; temp_a1=temp_s2+0x30 3260; hoist temp_a0+0x14 before `*(s16*)-...` subtraction (both occurrences) 3310/3400. So the prior handoff's \"canonicalize base to &D_800BBC1D\" idea is actively worse: target `addiu $a1,$s1,-0xcd` vs ours `addiu $a1,$s0,-0xc8` is a consequence of the -5 byte read, not the three -0x5-N offsets. First real differences: target `sra $v0,$s2,0x10` twice then `addu $v0,$v0,$s2; sra $v0,$v0,1; subu $a2,$v1,$v0` for temp_a2, ours reuses $s2; target `bnel $v1,$v0,0x1b0` (branch-likely loop-back) vs ours `beq $v1,$v0,0x1a8`. The do/while(0) + goto block_6 structure likely causes the beq/bnel and the 8 inserted/6 deleted rows.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1796018979.258135,
@@ -41244,7 +41253,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
  },
  {
-  "function": "func_8023B270_code_8022EED0",
+  "function": "updateHudSlots",
   "text": "1385\u2192985, 189 instructions on both sides. Fixed reversed final-loop table selection using explicit main/alt labels; collapsed first ladder into OR guard and adjusted arithmetic order. 80057B60 still uses s0,-0xc8 instead of s1,-0xcd; final loop uses a3 instead of a0 for returned glyph width and recomputes its sign extension at join.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796414224.325662,
@@ -42482,7 +42491,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:5582429f27978da8f577294a56f9aca84087eaa3aae62801f38ec4d271fbe2d6"
  },
  {
-  "function": "func_8023B270_code_8022EED0",
+  "function": "updateHudSlots",
   "text": "985\u2192390: prebind D_800BBC1D before nested call, and use OR guard with index scaling in both arms to match loop delays. Remaining: glyph width a3 vs a0, duplicate sign extension at join, final call argument order. Full signed division scored 820, explicit split temp extensions earlier 1380, staged final call 975. Next step: inspect combine/greg to find whether both branch-local sign extensions can share a pseudo with the join arithmetic.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796426845.1969762,
@@ -45313,7 +45322,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:66164dd9a98de967726f39920aab4d367e02326be86fce7966d3199cf9b558f6"
  },
  {
-  "function": "func_8023B270_code_8022EED0",
+  "function": "updateHudSlots",
   "text": "Verified 390 baseline. Explicit logical/arithmetic shifts with branch-local 32-bit merge scored 1255; assigning sign-extended width in both subtraction expressions reached 189 instructions but scored 945 due to allocation and delay slots. Staging final argument scored 975. Changing width prototype alone was identical, widening width local alone 2335. Three suggested scratch families found no applicable forms.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796482838.733813,
@@ -45692,7 +45701,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ccbe24a27a8f044dde26cba034f560060b629f083030db7ff63e6534a61a7e83"
  },
  {
-  "function": "func_8023B270_code_8022EED0",
+  "function": "updateHudSlots",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 123; 24 differing rows (24 register; advisory).\nTarget: move $a0, $v0\nCandidate: move $a3, $v0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_80057108\n  = nop\nr T: move $a0, $v0 | C: move $a3, $v0\n  = lui $v0, %hi(D_800BBC27)\n  = lbu $v0, %lo(D_800BBC27)($v0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796485002.663734,
@@ -46321,7 +46330,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
  },
  {
-  "function": "func_8023B270_code_8022EED0",
+  "function": "updateHudSlots",
   "text": "Improved 120 -> 105 (rev 46579a6aab0e0d024673) via ptr_int_addu_cast_swap (var_a2 + (s32)p74 and var_a2 + (s32)p54), fixing the 3 addu operand-order diffs. 21 regalloc diffs remain (all one cluster: temp_a0 in a3 instead of a0). passes.py greg report shows pseudo 155 (D_80096A0C, 3 refs, 5 live, prio 0.600) takes $a0 ahead of pseudo 75 (temp_a0, 4 refs, 48 live, prio 0.167). Tried sharing (s16)temp_a0 into call: (935-2280), do-while(0) wrappers (105/115), and targeted regalloc families (105).",
   "by": "manual-6c6867d29dcb4aca",
   "created_at": 1796487783.167038,
@@ -47436,7 +47445,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:3844eabd6141b6f084f43313548d976ce96fd93e08acfb1b99e565933c32c206"
  },
  {
-  "function": "func_8023B270_code_8022EED0",
+  "function": "updateHudSlots",
   "text": "Saved 105\u219280 on unchanged sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, revision d804c6cfb27396ab53e3. The loop predicate uses the disjoint second-call-argument local as a 32-bit address carrier for the paired D_80096A0C[0x71]/[0x70] reads, while the subsequent fallback still independently accesses the global. The old generated instructions already reused the first loaded address for those two reads, and the short circuit is preserved. This puts the guard base in a1 and glyph return in a0, fixing five rows. The signed high-bit extraction shifts unsigned bits without signed-shift UB. Remaining 16 pure register rows start with output of the width left shift, then both branches and merge arithmetic. The matched callee really is s16 func_80057108(s32), so the existing sign-extended return ABI explains the stored s32 holding the correct value. Initial straightforward true-prototype, direct width and loop-expression controls did not improve 105 before the carrier fix.",
   "by": "manual-6b6353e6674e40a5",
   "created_at": 1796492148.792702,
@@ -47471,7 +47480,7 @@
   "score_after": 170
  },
  {
-  "function": "func_8023B270_code_8022EED0",
+  "function": "updateHudSlots",
   "text": "At saved 80, SN -da .lreg shows temp_a0 pseudo 75 still live at the shared tail to add the sign adjustment, despite its low half having been widened in each table arm. This forces branch-local left-shift pseudo 171/its peer to a different register, and the physical tail roles are pseudo 79 v0 (table displacement), 85 v1 (sign bit), 75 a0 (glyph width). Target keeps the shifted and sign-bit word in a0, true signed width v0 and the second table displacement v1. Explicit destructive shift, per-arm signed extension plus shared width, actual signed /2, loop-scope weighting and separately staged load/subtract did not beat 80. Best honest separate-stage control was 95. Useful next route is independent lifetime shaping for width/shift roles while retaining the 80 guard fix.",
   "by": "manual-6b6353e6674e40a5",
   "created_at": 1796492300.273494,
@@ -47515,7 +47524,7 @@
   "score_after": null
  },
  {
-  "function": "func_8023B270_code_8022EED0",
+  "function": "updateHudSlots",
   "text": "Final 95 causal control (temporary source, not saved): stage the first table load separately; place unsigned left16 and signed right16 in var_a0_2/width in each arm; reuse var_v1 for width+20 and then second table load; overwrite shifted var_a0_2 with logical right31; add the staged width at join. This fixes both width+20 destination, subtract operand, and second table load in v1 per arm. It changes all existing index a2 rows to a3 and chooses v0/a2 for shifted/width roles, leaving 19 register mismatches instead of the saved 16. Score 80 remains the best faithful saved version.",
   "by": "manual-6b6353e6674e40a5",
   "created_at": 1796492432.830944,
@@ -47844,7 +47853,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:66164dd9a98de967726f39920aab4d367e02326be86fce7966d3199cf9b558f6"
  },
  {
-  "function": "func_8023B270_code_8022EED0",
+  "function": "updateHudSlots",
   "text": "Live 80\u21920, case 1236950581710, same sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. Symmetric real table path now loads first table, left-shifts original s16-returned glyph word by16 in place, arithmetic-right recovers separate width, reuses var_v1 for width+20 then second table displacement, and right-shifts original stored word to sign correction. Compound width/sign/add-34 shared tail preserves signed division and final narrow ABI. This alone was 275: greg assigned P76 v0, P75 a0, but displacement P81 preferred final a2 (7 refs/13 live), forcing table index P85 to v1 and changing the guard delay fill. Equivalent arms after final sum on var_v1 > width, each one identical original draw call, extend actual displacement liveness long enough to remove that copy preference, then fold. 0 whole function. Baseline/width scopes and smaller narrow result controls did not lower 80. No profile change or added memory access; equivalent arms are compiler steering.",
   "by": "manual-82eb86a86a32453f",
   "created_at": 1796493855.673749,
@@ -53243,12 +53252,21 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:7ec3dd5e749109b4daa18ff95836052fd4875f0e0b19787a291e4acdf5adde76"
  },
  {
-  "function": "updateTrackMarkerMotion",
-  "text": "Matched revision d4737bd3fd2b98227a9b. Key fixes: D_800BE270 is an array of 8-byte rows containing four s16 values (target bases +0/+2/+4), and the timer dispatch must use `if (temp_a1 >= 0x11) { ... } else { ... }` with direct stores, not an m2c goto/join temporary.",
-  "by": "opencode-hungerg-free-2",
-  "created_at": 1795914791.401779,
-  "score_before": 0,
-  "score_after": 0,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6a06b424ef5c331a1f2a35041e1af7bd4a348eba956eb604bf2ab5ee9d42ca15"
+  "function": "func_800DFB34",
+  "text": "363 baseline verified; target 0x80 frame recovered via struct variant 82aab3c7fbdc17d87c29 (675, two X reloads lost). Volatile X restores both (550; best combination 545); fully volatile 1145. Initial index and load scratch decoupling plus multiply commutation did not close the gap. Saved 363 left intact.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796526620.886451,
+  "score_before": 363,
+  "score_after": 363,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
+ },
+ {
+  "function": "func_8003F7CC",
+  "text": "2106 reverified. Distinct first-loop iterator 2296, additionally dropping redundant guard 2306; guarded do/while 2518; one-element counter array neutral and counter union 2227. Explicit KMC flag probes selected the wrong default flags for this function (8436), so use exact effective profile.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796526650.644462,
+  "score_before": 2106,
+  "score_after": 2106,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:a6b5b7769faa0694cda50966121e6cb6a1c830cd883f9e032c174c007bb1d5ed"
  }
 ]

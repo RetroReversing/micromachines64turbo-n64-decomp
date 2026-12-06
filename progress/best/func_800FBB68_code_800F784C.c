@@ -14,7 +14,7 @@ s32 func_800E8A8C();
 s32 *func_800E8B6C(s32);
 s32 func_800E8BDC(void *, s32, s32);
 s32 *getHudString(s32);
-s32 func_800F5480_code_800F4F08(s32, s16, s16);
+s32 drawHudSpriteById(s32, s16, s16);
 s32 updateBlinkPhase();
 s32 func_800F784C_code_800F784C(s32, s32, s32);
 s32 func_800F7AF8_code_800F784C();
@@ -275,7 +275,7 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
           {
             s32 y = var_v0_3 + 0x8F;
             s32 x = temp_s4 + 0x38;
-            func_800F5480_code_800F4F08(0, (s16) y, (s16) x);
+            drawHudSpriteById(0, (s16) y, (s16) x);
           }
           if (var_s3 != 3)
           {
@@ -294,7 +294,7 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
               var_a2_2 = temp_a2 << 16;
               var_a0_3 &= 0xFF;
             }
-            func_800F5480_code_800F4F08(var_a0_3, var_a1_2 >> 16, (s16) (var_a2_2 >> 0x10));
+            drawHudSpriteById(var_a0_3, var_a1_2 >> 16, (s16) (var_a2_2 >> 0x10));
           }
           var_s2 += 1;
           goto loop_43;

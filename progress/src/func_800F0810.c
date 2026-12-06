@@ -38,7 +38,7 @@ M2C_UNK func_8006DD14(void *);
 s32 func_800EABB0(s16, s16, s16, s16);
 M2C_UNK drawFillRect(M2C_UNK *, M2C_UNK, s16, s16);
 M2C_UNK drawCenteredGrid(u32);
-M2C_UNK func_800F5480_code_800F4F08(M2C_UNK, s16, s16);
+M2C_UNK drawHudSpriteById(M2C_UNK, s16, s16);
 M2C_UNK func_80227A24_code_80222D60(s16, s16, M2C_UNK, f32, f32, f32, s32, s32);
 M2C_UNK sprintf(s32, M2C_UNK, s32);
 extern s32 D_80093270;
@@ -292,7 +292,7 @@ u8 func_800F0810(u32 arg0, s32 arg1) {
         if (sp7F != 0) {
             temp_v0_5 = M2C_FIELD(arg0, u8 *, 0x1C);
             if (((temp_v0_5 != 3) & (temp_v0_5 != 1)) && (M2C_FIELD(arg0, u8 *, 0x1C) != 2) && (updateBlinkPhase() != 0) && (((temp_v0_6 = M2C_FIELD(gameState, u8 *, 0x70), (((temp_v0_6 != 0xB) & (temp_v0_6 != 3)) != 0)) && (M2C_FIELD(gameState, u8 *, 0x70) != 4)) || (M2C_FIELD(gameState, u8 *, 0x296D) == 0))) {
-                func_800F5480_code_800F4F08(0x11, (s16) sp9E, (s16) (spA6 + 0x52));
+                drawHudSpriteById(0x11, (s16) sp9E, (s16) (spA6 + 0x52));
             }
         }
     }

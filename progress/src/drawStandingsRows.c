@@ -5,7 +5,7 @@ s32 drawHudText(s32 *, s32 *, s32);
 s32 func_800E6A94();
 s32 func_800EA940(s32);
 s32 emitRacerDisplayList(void *, s32, s32);
-s32 func_800F5480_code_800F4F08(s32, s16, s32);
+s32 drawHudSpriteById(s32, s16, s32);
 s32 osVirtualToPhysical(s32);
 s32 sprintf(s32 *, s32 *, s32 *, s32);
 extern void *gameState;
@@ -94,7 +94,7 @@ s32 drawStandingsRows(void) {
         (*(s32 *)((s8 *)temp_v1_2 + 4)) = 0;
         if ((D_80247A20 != 0) && ((u16) (rowIndex + 0x10000) < 2U))
         {
-            func_800F5480_code_800F4F08(0x12, (s16) (temp_s5 + 0x94), 0x90);
+            drawHudSpriteById(0x12, (s16) (temp_s5 + 0x94), 0x90);
         }
         temp_s5 = rowIndex + 1;
         rowIndex = temp_s5;

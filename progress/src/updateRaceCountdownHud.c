@@ -10,7 +10,7 @@ M2C_UNK startMenuAnim();
 M2C_UNK setHudElementPos(void *, s16, s16);
 M2C_UNK drawHudText(void *, void *, M2C_UNK);
 void *getHudString(M2C_UNK);
-M2C_UNK func_800F54FC_code_800F4F08(M2C_UNK, s16, M2C_UNK);
+M2C_UNK drawHudTiledSpriteById(M2C_UNK, s16, M2C_UNK);
 M2C_UNK func_800F5A64_code_800F4F08(M2C_UNK *);
 M2C_UNK func_800F784C_code_800F784C(M2C_UNK, M2C_UNK, M2C_UNK);
 s32 func_800F844C_code_800F784C(M2C_UNK);
@@ -81,7 +81,7 @@ void updateRaceCountdownHud(s32 arg0, s32 arg1, s16 arg2) {
         setHudElementPos(elemBase2, posX2, 0);
     }
     if ((((u16) M2C_FIELD(raceHudBase, u16 *, 0xFF0) >= 0x2DU) && (posXAlt = slotValue + 0x88, (M2C_FIELD(gameState, u8 *, 0x2952) == 0))) || (((u16) M2C_FIELD(raceHudBase, u16 *, 0xFF0) >= 0x3CU) && (posXAlt = arg2 + 0xA0, (M2C_FIELD(gameState, u8 *, 0x2952) == 0)))) {
-        func_800F54FC_code_800F4F08(0x10, posXAlt, 0x78);
+        drawHudTiledSpriteById(0x10, posXAlt, 0x78);
     } else {
         sprintf(raceHudBase + 6, &D_800CE548, M2C_FIELD(gameState, u8 *, 0x2952));
         drawHudText(getHudString(0x3A), raceHudBase + 0x14C, 0);

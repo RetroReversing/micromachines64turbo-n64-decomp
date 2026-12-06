@@ -13,7 +13,7 @@ inline static s32 inline_fn2(s32 arg0)
   return *((s32 *) (D_80108254 + arg0));
 }
 
-void func_800F54FC_code_800F4F08(s32 arg0, s16 arg1, s16 arg2)
+void drawHudTiledSpriteById(s32 arg0, s16 arg1, s16 arg2)
 {
   s32 temp_v0;
   temp_v0 = (arg0 & 0xFF) * 0xC;
