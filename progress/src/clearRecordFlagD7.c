@@ -22,7 +22,7 @@ typedef struct {
     s8 mD7;
 } Rec_func_80085E4C_arg0;
 
-s32 func_8008543C(void *arg0, s32 arg1) {
-    (((Rec_func_80085E4C_arg0 *) arg0)->mD7) = 0;
-    return arg1;
+/* Clears the record's 0xD7 flag and returns value unchanged. */ s32 clearRecordFlagD7(void *record, s32 value) {
+    (((Rec_func_80085E4C_arg0 *) record)->mD7) = 0;
+    return value;
 }
