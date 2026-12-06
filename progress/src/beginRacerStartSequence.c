@@ -20,7 +20,7 @@ extern s32 cameraState;
 static inline short __repair_store_halfword(int x){x=(unsigned int)x<<16;x=(int)x>>16;return x;}
 
 
-void func_80055D54(void *arg0) {
+void beginRacerStartSequence(void *arg0) {
     s16 temp_v1;
     u16 temp_v0;
     u16 var_v0;

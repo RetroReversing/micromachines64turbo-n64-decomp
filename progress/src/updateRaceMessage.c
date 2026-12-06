@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80038B58();
-s32 func_80055D54();
+s32 beginRacerStartSequence();
 s32 func_800589B0();
 s32 func_80059264();
 s32 func_8006EFB0();
@@ -58,7 +58,7 @@ extern char D_802083F0[];
         if (*(u16 *)(D_80208308 + (currentRacerIndex * 0x270)) != 0) {
             (*(u16 *)((s8 *)message + 0xC)) = 0xBFU;
         } else if ((((*(s16 *)(D_802083F0 + (currentRacerIndex * 0x270)) == 1) || (raceMode == 1)) && (altSoundMode == 0)) || ((altSoundMode != 0) && (D_802083EC < func_80059264()))) {
-            func_80055D54((currentRacerIndex * 0x270) + raceObjects);
+            beginRacerStartSequence((currentRacerIndex * 0x270) + raceObjects);
             func_800E5900((func_800589B0(currentRacerIndex) & 0xFF) + 8);
         }
     }
