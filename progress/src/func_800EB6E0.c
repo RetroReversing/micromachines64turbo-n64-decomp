@@ -21,7 +21,7 @@ s32 func_80058C94();
 s32 func_800E8A8C();
 s32 func_800EB0A8();
 s32 func_800FFC30_code_800F784C();
-void func_800EB344();
+void updateStatusFlags();
 extern s32 D_80093278;
 extern u8 D_8009328D;
 extern void *gameState;
@@ -42,7 +42,7 @@ s32 func_800EB6E0(s32 arg0) {
     }
     func_8004CA7C();
     if (arg0 & 0xFF) {
-        func_800EB344();
+        updateStatusFlags();
     }
     if (D_8009328D != 0) {
         M2C_FIELD(gameState, u8 *, 0x72) = (u8) func_800FFC30_code_800F784C((s32) *(D_80108118 + (func_80058C94() % 7)));

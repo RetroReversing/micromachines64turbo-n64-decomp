@@ -386,8 +386,9 @@ block_151:
                 M2C_FIELD(&menuStates, u8 *, 0) = (u8) M2C_FIELD(&menuStates, u8 *, 1);
                 M2C_FIELD(&menuStates, s8 *, 2) = 0x1C;
                 M2C_FIELD(&menuStates, u8 *, 1) = 4U;
-                var_a0_3 = &menuStates - 0xF1;
-                goto block_151;
+                startMenuAnim(&menuStates - 0xF1, 3, 0x1E, 0, 0, 0x100, 1);
+                playSfx(0xA);
+                return 0;
 block_107:
                 startMenuAnim(&D_800BCFAC, 3, 0x1E, 0, 0, 0x100, 1);
                 playSfx(0xA);
@@ -554,8 +555,10 @@ block_finish:
         M2C_FIELD(&D_800BCFB6, s8 *, 0xE9) = 0x24;
         M2C_FIELD(&D_800BCFB6, u8 *, 0xE7) = (u8) M2C_FIELD(&D_800BCFB6, u8 *, 0xE8);
         M2C_FIELD(&D_800BCFB6, u8 *, 0xE8) = 4U;
-        goto block_150;
+        startMenuAnim(&D_800BCFAC, 3, 0x1E, 0, 0, 0x100, 1);
+        playSfx(0xA);
+        /* fallthrough */
     default:
-        goto block_153;
+        return 0;
     }
 }
