@@ -5,7 +5,7 @@ extern u8 *gameState;
 extern u8 D_800BC1D8;
 extern Slot_800BC218 D_800BC218[];
 extern u8 D_800BCFAB;
-extern s8 D_800BD09E;
+extern s8 slotMenuState;
 extern u16 D_80247DC8;
 
 void func_80058338(void *);
@@ -89,7 +89,7 @@ s32 __repair_phase_s1;
     } else {
         __repair_phase_v = 0xA;
     }
-    D_800BD09E = __repair_phase_v;
+    slotMenuState = __repair_phase_v;
 skip:
     D_80247DC8 = D_80247DC8 - 1;
     refreshSlotEntryFlags();

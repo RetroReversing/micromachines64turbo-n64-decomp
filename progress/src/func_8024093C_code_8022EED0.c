@@ -1,15 +1,15 @@
 s32 playSfx(s32);
 s32 func_800366F0(s32);
 s32 func_8023E3D4_code_8022EED0();
-s32 func_8023E564_code_8022EED0(void *);
+s32 stepSlotMenuCursor(void *);
 extern void *gameState;
 extern u8 slotCapacity;
 extern u8 slotEntryCount;
 extern u8 D_800BC807;
-extern u8 D_800BCFA9;
+extern u8 slotMenuIndex;
 extern u8 D_800BCFAB[];
 extern s32 D_800BCFB4;
-extern u8 D_800BD09E[];
+extern u8 slotMenuState[];
 void func_8024093C_code_8022EED0(void *arg0)
 {
   u8 temp_s1;
@@ -20,9 +20,9 @@ void func_8024093C_code_8022EED0(void *arg0)
   u8 temp;
   char temp2;
   var_a0 = arg0;
-  temp = D_800BD09E[0];
+  temp = slotMenuState[0];
   var_v1 = temp;
-  switch (D_800BD09E[0])
+  switch (slotMenuState[0])
   {
     case 10:
       temp2 = var_v1 & 0xFF;
@@ -58,7 +58,7 @@ void func_8024093C_code_8022EED0(void *arg0)
     }
     else
     {
-      s32 idx = (*((u8 *) (((char *) (&D_800BCFA9)) + 0)));
+      s32 idx = (*((u8 *) (((char *) (&slotMenuIndex)) + 0)));
       s32 offs = idx * 0x134;
       var_v1 = var_v1 & 0xFF;
       if (((*((u8 *) (((s8 *) (&D_800BC807)) + offs))) != 4) && ((*((u8 *) (((s8 *) (&slotCapacity)) + offs))) != 0))
@@ -66,7 +66,7 @@ void func_8024093C_code_8022EED0(void *arg0)
         var_v1 = var_v1 & 0xFF;
         if (func_800366F0(idx) >= 8)
         {
-          *((s8 *) (((char *) (&D_800BCFA9)) + 0xF5)) = 0xF;
+          *((s8 *) (((char *) (&slotMenuIndex)) + 0xF5)) = 0xF;
         }
       }
     }
@@ -102,7 +102,7 @@ void func_8024093C_code_8022EED0(void *arg0)
           *((s8 *) (((char *) __fence_var_a0) + (-0xB))) = (s8) ((*((u8 *) (((s8 *) (&slotEntryCount)) + temp_v1))) + 1);
         }
         case 9:
-          func_8023E564_code_8022EED0(var_a0);
+          stepSlotMenuCursor(var_a0);
 
       }
       goto block_15;
@@ -111,7 +111,7 @@ void func_8024093C_code_8022EED0(void *arg0)
 
   }
 
-  if (var_v1 != D_800BD09E[0])
+  if (var_v1 != slotMenuState[0])
   {
     playSfx(0);
   }

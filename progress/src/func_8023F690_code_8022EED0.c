@@ -1,6 +1,6 @@
 s32 func_8023F3A8_code_8022EED0(s32, s32);
 extern u8 D_800BCFA8[2];
-extern u8 D_800BCFA9;
+extern u8 slotMenuIndex;
 
 s32 func_8023F690_code_8022EED0(u8 arg0, s32 arg1)
 {
@@ -14,7 +14,7 @@ s32 func_8023F690_code_8022EED0(u8 arg0, s32 arg1)
     if (arg0) {
         attempts = 4;
     }
-    value = D_800BCFA9;
+    value = slotMenuIndex;
     i = 0;
     if (attempts != 0) {
         pair = D_800BCFA8;
@@ -28,6 +28,6 @@ s32 func_8023F690_code_8022EED0(u8 arg0, s32 arg1)
             i++;
         } while (i < bound);
     }
-    D_800BCFA9 = value;
+    slotMenuIndex = value;
     return 0;
 }

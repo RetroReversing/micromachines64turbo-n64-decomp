@@ -4,7 +4,7 @@ extern s32 D_800BC806;
 extern u8 D_800BB807[];
 extern u8 D_800BC007[];
 extern u8 D_800BC807[];
-extern s32 D_800BCFA9;
+extern s32 slotMenuIndex;
 inline static s32 inline_fn(u8 arg0)
 {
   return (s32) arg0;
@@ -12,7 +12,7 @@ inline static s32 inline_fn(u8 arg0)
 
 inline static s32 *inline_fn2()
 {
-  return &D_800BCFA9;
+  return &slotMenuIndex;
 }
 
 volatile unsigned short func_8023F3A8_code_8022EED0(s32 arg0, s8 *arg1)
@@ -64,14 +64,14 @@ volatile unsigned short func_8023F3A8_code_8022EED0(s32 arg0, s8 *arg1)
   }
   block_9:
   {
-    u8 *p = (u8 *)&D_800BCFA9;
+    u8 *p = (u8 *)&slotMenuIndex;
     s32 idx;
-    if (((u8 *)&D_800BCFA9)[0xB] != 0) {
+    if (((u8 *)&slotMenuIndex)[0xB] != 0) {
       idx = p[0];
       var_v1 = idx + 5;
       var_v0_3 = var_v1 >= 0 ? var_v1 : idx + 8;
     } else {
-      idx = *(u8 *)&D_800BCFA9;
+      idx = *(u8 *)&slotMenuIndex;
       var_v1 = idx + 3;
       var_v0_3 = var_v1 >= 0 ? var_v1 : idx + 6;
     }
@@ -106,7 +106,7 @@ volatile unsigned short func_8023F3A8_code_8022EED0(s32 arg0, s8 *arg1)
       }
       goto block_27;
     }
-    (D_800BC007 + 0x7FD)[(*(u8 *)&D_800BCFA9) * 0x134] = 0;
+    (D_800BC007 + 0x7FD)[(*(u8 *)&slotMenuIndex) * 0x134] = 0;
     var_v0_2 = 4;
     goto block_27;
   }

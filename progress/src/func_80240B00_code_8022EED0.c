@@ -2,7 +2,7 @@ s32 playSfx(s32);
 s32 func_8023E448_code_8022EED0();
 s32 func_8023E6F0_code_8022EED0(s32);
 extern u8 D_800BCFAB;
-extern struct { u8 value; } D_800BD09E;
+extern struct { u8 value; } slotMenuState;
 
 void func_80240B00_code_8022EED0(void)
 {
@@ -11,8 +11,8 @@ void func_80240B00_code_8022EED0(void)
   u8 var_v1;
   u8 temp_s2;
 
-  temp_s2 = D_800BD09E.value;
-  switch (D_800BD09E.value)
+  temp_s2 = slotMenuState.value;
+  switch (slotMenuState.value)
   {
   case 9:
     func_8023E6F0_code_8022EED0(0);
@@ -30,14 +30,14 @@ void func_80240B00_code_8022EED0(void)
     }
     break;
   case 15:
-    D_800BD09E.value = 0xD;
+    slotMenuState.value = 0xD;
     var_v1 = temp_s2;
     break;
   default:
     var_v1 = temp_s2;
     break;
   }
-  if (var_v1 != D_800BD09E.value)
+  if (var_v1 != slotMenuState.value)
   {
     playSfx(0);
   }

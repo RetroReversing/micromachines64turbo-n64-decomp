@@ -1,7 +1,7 @@
 s32 func_802252A8_code_80222D60(s32);
 extern void *gameState;
 extern u8 D_800BCFAB;
-extern s8 D_800BD09E;
+extern s8 slotMenuState;
 
 void func_8023E448_code_8022EED0(void) {
     s32 var_s0;
@@ -21,7 +21,7 @@ void func_8023E448_code_8022EED0(void) {
             return;
         }
         if (var_s0 == (*(u8 *)((s8 *)gameState + 0x84) - 1)) {
-            D_800BD09E = 0xD;
+            slotMenuState = 0xD;
             return;
         }
         var_s0++;

@@ -10,7 +10,7 @@ extern BC807Ent D_800BC807[];
 extern s16 D_80247DC8;
 extern u8 D_800BCFB5[];
 extern u8 menuStates[];
-extern u8 D_800BCFA9[];
+extern u8 slotMenuIndex[];
 extern u8 D_800BCFAA[];
 extern u8 slotEntryId3[];
 extern u8 slotEntryId0[];
@@ -37,13 +37,13 @@ void advanceMenuStateMachine(void)
   }
   playSfx(10); return;
  case 14:
-  if (D_800BC807[D_800BCFA9[0]].p == 4) {
-   D_800BCFA9[0xF4] = D_800BCFA9[0xF5]; D_800BCFA9[0xF5] = 4; D_800BCFA9[0xF6] = 7;
-   startMenuAnim(D_800BCFA9 + 3, 3, 0x1E, 0, 0, 0x100, 1); playSfx(10); return;
+  if (D_800BC807[slotMenuIndex[0]].p == 4) {
+   slotMenuIndex[0xF4] = slotMenuIndex[0xF5]; slotMenuIndex[0xF5] = 4; slotMenuIndex[0xF6] = 7;
+   startMenuAnim(slotMenuIndex + 3, 3, 0x1E, 0, 0, 0x100, 1); playSfx(10); return;
   }
-  if (gameState[0x84] < 8 && slotEntryCount[D_800BCFA9[0]].p != 0) {
-   D_800BCFA9[1] = 0; stillMatching = 1;
-   if (slotEntryCount[D_800BCFA9[0]].p != 0) {
+  if (gameState[0x84] < 8 && slotEntryCount[slotMenuIndex[0]].p != 0) {
+   slotMenuIndex[1] = 0; stillMatching = 1;
+   if (slotEntryCount[slotMenuIndex[0]].p != 0) {
     u8 *menuCursor; u8 *gameStatePtr; s32 cursorRow;
     do { gameStatePtr = gameState; } while (0);
     do { menuCursor = D_800BCFAA; } while (0);

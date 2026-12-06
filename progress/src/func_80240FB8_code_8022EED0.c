@@ -9,7 +9,7 @@ s32 func_8023F870_code_8022EED0();
 s32 advanceMenuStateMachine();
 s32 func_8024093C_code_8022EED0();
 s32 func_80240B00_code_8022EED0();
-s32 func_80240BDC_code_8022EED0();
+s32 updateSlotMenuState();
 s32 func_80240E80_code_8022EED0();
 extern u8 menuStates[];
 extern s32 D_80247DC4;
@@ -66,7 +66,7 @@ void func_80240FB8_code_8022EED0(void)
   }
   if ((temp_s0 & 0x200) || (temp_v1 & 4))
   {
-    func_80240BDC_code_8022EED0();
+    updateSlotMenuState();
     return;
   }
   if ((temp_s0 & 0x100) || (temp_v1 & 8))

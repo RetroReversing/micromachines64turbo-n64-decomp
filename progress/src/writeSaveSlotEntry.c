@@ -10,7 +10,7 @@ s32 sprintf();
 extern s32 gameState;
 extern u8 pakEntryNames[];
 extern u8 pakEntryIds[];
-extern u8 D_800BCFA9;
+extern u8 slotMenuIndex;
 extern u8 D_800BD07F;
 extern u8 D_800BD099;
 extern s32 pakEntryTag;
@@ -23,7 +23,7 @@ extern u8 D_80247C08;
 extern s32 D_8025A7F0;
 inline static u8 *inline_fn(int arg0)
 {
-  return arg0 + ((&D_800BCFA9) - 0x7E5);
+  return arg0 + ((&slotMenuIndex) - 0x7E5);
 }
 
 /* Chooses a unique name for a save slot entry by retrying random tags until the name is free, then writes the entry data and marks the slot as used. */ void writeSaveSlotEntry(s8 arg0)
@@ -50,10 +50,10 @@ inline static u8 *inline_fn(int arg0)
   { u8 *__repair_byte_address = &D_800BD099; *__repair_byte_address -= 1; }
   do
   {
-    (*(u8 *)((s8 *)&D_800BCFA9 + 0xF0)) += 1;
+    (*(u8 *)((s8 *)&slotMenuIndex + 0xF0)) += 1;
     sprintf(&D_800BD07F, &D_8022E958, &pakEntryTag, slotBase + 1);
   }
-  while (!(func_802400F0_code_8022EED0(&D_800BD07F, ((u8 *) ((u8 *) &D_800BCFA9 + 0xF0))) & 0xFF));
+  while (!(func_802400F0_code_8022EED0(&D_800BD07F, ((u8 *) ((u8 *) &slotMenuIndex + 0xF0))) & 0xFF));
   do
   {
     entryBuf = entryBufData;
@@ -96,10 +96,10 @@ inline static u8 *inline_fn(int arg0)
     while (0);
   }
   while (nameTaken & 0xFF);
-  { u8 *p = &D_800BCFA9; s32 product = *p * 0x134; u8 *offset = p - 0x7E5; copyString(offset + product + arg0 * 4, (&D_800BCFA9) + 0xF0);
+  { u8 *p = &slotMenuIndex; s32 product = *p * 0x134; u8 *offset = p - 0x7E5; copyString(offset + product + arg0 * 4, (&slotMenuIndex) + 0xF0);
   func_800E52A0(0, slotBase, w & 0xFFFF, &D_8025A7F0);
-  sprintf((&D_800BCFA9) + 0xE, &D_8022E978, (s32 *) 3, *((u8 *) (((char *) slotBase) + 0xA)), slotBase + 1);
-  if (func_8023037C_code_8022EED0((&D_800BCFA9) + 0xD6, ((&D_800BCFA9) + 0xE) + 0xE2, (unsigned int) *p, &D_8025A7F0, (w + 0x7F) & 0xF80, (&D_800BCFA9) + 0xE, &D_80247BC4) & 0xFF)
+  sprintf((&slotMenuIndex) + 0xE, &D_8022E978, (s32 *) 3, *((u8 *) (((char *) slotBase) + 0xA)), slotBase + 1);
+  if (func_8023037C_code_8022EED0((&slotMenuIndex) + 0xD6, ((&slotMenuIndex) + 0xE) + 0xE2, (unsigned int) *p, &D_8025A7F0, (w + 0x7F) & 0xF80, (&slotMenuIndex) + 0xE, &D_80247BC4) & 0xFF)
   {
     { char *__repair_store_address = (char *)gameState; __repair_store_address += (arg0 * 0x510); *(s8 *)(__repair_store_address + 0xB3) = 1; }
   }

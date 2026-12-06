@@ -14,7 +14,7 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-extern signed char D_800BD09E;
+extern signed char slotMenuState;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 
 s32 func_802252A8_code_80222D60();
@@ -28,7 +28,7 @@ void func_8023E3D4_code_8022EED0(void) {
 
     if ((var_s0 = D_800BCFAB) != 0) {
         s8 val = 0xA;
-        __base_D_800BD09E = &D_800BD09E;
+        __base_D_800BD09E = &slotMenuState;
         var_s0 -= 1;
 for (;;)
 {

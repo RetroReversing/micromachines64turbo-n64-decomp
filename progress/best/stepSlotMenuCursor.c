@@ -1,15 +1,15 @@
 extern u8 slotEntryCount[];
 extern u8 slotEntryPresent[];
-extern u8 D_800BD09E;
-extern u8 D_800BCFA9;
+extern u8 slotMenuState;
+extern u8 slotMenuIndex;
 extern u8 D_800BCFAA;
 void playSfx(s32 arg0);
 inline static int inline_fn()
 {
-  return D_800BCFA9 * 308;
+  return slotMenuIndex * 308;
 }
 
-void func_8023E564_code_8022EED0(void)
+void stepSlotMenuCursor(void)
 {
   s32 a1;
   
@@ -24,7 +24,7 @@ s32 __repair_phase_off;
   s32 nine;
   u8 *pb;
   a1 = 0;
-  pb = &D_800BCFA9;
+  pb = &slotMenuIndex;
   nine = 9;
   L58C:
   if (((s8) a1) == 1)

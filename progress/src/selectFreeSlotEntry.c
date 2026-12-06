@@ -1,10 +1,10 @@
 s32 playSfx(s32);
 extern u8 slotEntryPresent[];
 extern u8 slotEntryCount[];
-extern s8 D_800BCFA9;
+extern s8 slotMenuIndex;
 extern u8 D_800BCFAA;
 
-void func_8023E81C_code_8022EED0(void) {
+void selectFreeSlotEntry(void) {
     s32 temp_v1_2;
     s32 var_v0;
     s32 var_v0_web;
@@ -26,14 +26,14 @@ void func_8023E81C_code_8022EED0(void) {
             }
             temp_v0 = var_v0_web - ((var_v0 >>= 4) * 0x10);
             narrow = (s8)temp_v0;
-            var_v0_web = (*(u8 *)((s8 *)&D_800BCFA9 + 0)); temp_v1_2 = var_v0_web * 0x134;
+            var_v0_web = (*(u8 *)((s8 *)&slotMenuIndex + 0)); temp_v1_2 = var_v0_web * 0x134;
             if (narrow < (s32) *(slotEntryCount + temp_v1_2)) {
                 s32 var_v0_web_a1;
                 var_v0_web_a1 = (narrow * 0xF); temp2 = var_v0_web_a1 + temp_v1_2;
                 if (*(slotEntryPresent + temp2) == 0) {
                     playSfx(0);
-                    (*(s8 *)((s8 *)&D_800BCFA9 + 0xF5)) = 9;
-                    do { do { (*(s8 *)((s8 *)&D_800BCFA9 + 1)) = temp_v0; } while (0); } while (0);
+                    (*(s8 *)((s8 *)&slotMenuIndex + 0xF5)) = 9;
+                    do { do { (*(s8 *)((s8 *)&slotMenuIndex + 1)) = temp_v0; } while (0); } while (0);
                     return;
                 }
                 var_v0_2 = var_a1 + 2;

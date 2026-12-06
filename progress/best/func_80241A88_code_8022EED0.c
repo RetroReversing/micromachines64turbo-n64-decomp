@@ -35,7 +35,7 @@ extern s32 D_800BCFAC;
 extern u8 D_800BCFB5;
 extern s32 D_800BCFB6;
 extern u8 menuStates;
-extern s32 D_800BD09E;
+extern s32 slotMenuState;
 extern s16 D_80107EA8;
 extern s32 D_8022EA20;
 extern s32 D_8022EA70;
@@ -94,12 +94,12 @@ void func_80241A88_code_8022EED0(void) {
 
     var_s2 = 0;
     var_s1 = 0;
-    var_s6 = *(u8 *)&D_800BD09E;
+    var_s6 = *(u8 *)&slotMenuState;
     D_80247DCA = 0;
     var_s5 = 0;
-    if ((u32)(*(u8 *)&D_800BD09E - 3) < 2U) {
-        if (*(volatile u8 *)&D_800BD09E == 3) {
-            var_s6 = *(u8 *)((s8 *)&D_800BD09E + 1);
+    if ((u32)(*(u8 *)&slotMenuState - 3) < 2U) {
+        if (*(volatile u8 *)&slotMenuState == 3) {
+            var_s6 = *(u8 *)((s8 *)&slotMenuState + 1);
             var_v1 = var_s6 - 1;
         } else {
             var_s6 = menuStates;
@@ -152,7 +152,7 @@ block_14:
         func_8022489C_code_80222D60(&D_800BC65C, var_s1, 0);
         func_8022489C_code_80222D60(&D_800BC694, var_s1, 0);
     }
-    switch (*(u8 *)&D_800BD09E) {
+    switch (*(u8 *)&slotMenuState) {
     case 2:
         goto switch_2_2;
     case 13:

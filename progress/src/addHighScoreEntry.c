@@ -13,7 +13,7 @@ extern char slotEntryId3[];
 extern char slotEntryId0[];
 extern char slotEntryId1[];
 extern char slotEntryId2[];
-extern char D_800BCFA9[];
+extern char slotMenuIndex[];
 extern char D_800BD07F[];
 extern char pakEntryTag[];
 extern char D_8022E958[];
@@ -61,12 +61,12 @@ s32 addHighScoreEntry(s8 courseIndex)
     return 0;
   }
   temp_a0 = courseIndex * 0xF;
-  *((u8 *) fieldAt(nameEntryPtr, 1)) = (u8) (*(slotEntryId0 + (((*((u8 *) (((char *) D_800BCFA9) + 0))) * 0x134) + (courseIndex * 0xF))));
-  *((u8 *) fieldAt(nameEntryPtr, 2)) = (u8) (*(slotEntryId1 - (-((courseIndex * 0xF) + ((*((u8 *) (((char *) D_800BCFA9) + 0))) * 0x134)))));
-  *((u8 *) fieldAt(nameEntryPtr, 3)) = (u8) (*(slotEntryId2 - (-((courseIndex * 0xF) + ((*((u8 *) fieldAt(D_800BCFA9, 0))) * 0x134)))));
-  *((u8 *) fieldAt(nameEntryPtr, 4)) = (u8) (*(slotEntryId3 + (((*((u8 *) (((char *) D_800BCFA9) + 0))) * 0x134) + (courseIndex * 0xF))));
-  sprintf(D_800BCFA9 + 0xD6, D_8022E958, pakEntryTag, ((((*((u8 *) fieldAt(D_800BCFA9, 0))) * 0x134) + (D_800BCFA9 - 0x8D5)) + (courseIndex * 0xF)) + 6);
-{s32 z=*((u8 *) fieldAt(D_800BCFA9,0))*0x134; char *p=D_800BCFA9-0x7E5; copyString(D_800BCFA9+0xF0,(z+p)+(2*(courseIndex*2)));}
+  *((u8 *) fieldAt(nameEntryPtr, 1)) = (u8) (*(slotEntryId0 + (((*((u8 *) (((char *) slotMenuIndex) + 0))) * 0x134) + (courseIndex * 0xF))));
+  *((u8 *) fieldAt(nameEntryPtr, 2)) = (u8) (*(slotEntryId1 - (-((courseIndex * 0xF) + ((*((u8 *) (((char *) slotMenuIndex) + 0))) * 0x134)))));
+  *((u8 *) fieldAt(nameEntryPtr, 3)) = (u8) (*(slotEntryId2 - (-((courseIndex * 0xF) + ((*((u8 *) fieldAt(slotMenuIndex, 0))) * 0x134)))));
+  *((u8 *) fieldAt(nameEntryPtr, 4)) = (u8) (*(slotEntryId3 + (((*((u8 *) (((char *) slotMenuIndex) + 0))) * 0x134) + (courseIndex * 0xF))));
+  sprintf(slotMenuIndex + 0xD6, D_8022E958, pakEntryTag, ((((*((u8 *) fieldAt(slotMenuIndex, 0))) * 0x134) + (slotMenuIndex - 0x8D5)) + (courseIndex * 0xF)) + 6);
+{s32 z=*((u8 *) fieldAt(slotMenuIndex,0))*0x134; char *p=slotMenuIndex-0x7E5; copyString(slotMenuIndex+0xF0,(z+p)+(2*(courseIndex*2)));}
   {
     do
     {
@@ -74,7 +74,7 @@ s32 addHighScoreEntry(s8 courseIndex)
     while (!(findPakEntry(D_800BD07F, D_800BD07F + 0x1A, *((u8 *) (((char *) D_800BD07F) + (-0xD6))), D_8025A7F0, (recordSize + 0x7F) & 0xF80, 0) & 0xFF));
     func_800E5300(0, D_8025A7F0, recordSize & 0xFFFF, recordPtr);
   }
-  *((u8 *) (((char *) nameEntryPtr) + 0)) = (u8) (*((u8 *) (((char *) D_800BCFA9) + 0)));
- do { func_8023EC00_code_8022EED0(*((u8 *) fieldAt(D_800BCFA9, 0)), courseIndex & 0xFFFF); *((s8 *) (((char *) D_800BCFA9) + 0xF5)) = 0x10; *((s8 *) (((char *) recordPtr) + 0xB)) = 1; D_80247DC8 += 1; courseSlot = 0; do { do { UPDATE_BEST_TIME(0xC, 0x2A00); } while (0); UPDATE_BEST_TIME(0xB8, 0x2A10); UPDATE_BEST_TIME(0x164, 0x2A20); UPDATE_BEST_TIME(0x210, 0x2A30); } while ((++courseSlot) < 0x2B); } while (0);
+  *((u8 *) (((char *) nameEntryPtr) + 0)) = (u8) (*((u8 *) (((char *) slotMenuIndex) + 0)));
+ do { func_8023EC00_code_8022EED0(*((u8 *) fieldAt(slotMenuIndex, 0)), courseIndex & 0xFFFF); *((s8 *) (((char *) slotMenuIndex) + 0xF5)) = 0x10; *((s8 *) (((char *) recordPtr) + 0xB)) = 1; D_80247DC8 += 1; courseSlot = 0; do { do { UPDATE_BEST_TIME(0xC, 0x2A00); } while (0); UPDATE_BEST_TIME(0xB8, 0x2A10); UPDATE_BEST_TIME(0x164, 0x2A20); UPDATE_BEST_TIME(0x210, 0x2A30); } while ((++courseSlot) < 0x2B); } while (0);
   return 1;
 }

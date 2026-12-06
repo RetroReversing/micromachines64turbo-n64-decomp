@@ -1,7 +1,7 @@
 extern u8 slotEntryCount[];
 extern u8 slotEntryPresent[];
-extern u8 D_800BD09E;
-extern u8 D_800BCFA9;
+extern u8 slotMenuState;
+extern u8 slotMenuIndex;
 extern u8 D_800BCFAA;
 void playSfx(s32 arg0);
 
@@ -29,7 +29,7 @@ s32 __repair_phase_a0;
     }
     a3 = 0;
     pa = __base_D_800BCFAA;
-    pb = &D_800BCFA9;
+    pb = &slotMenuIndex;
     nine = 9;
  L720:
     unsigned old = *pa; v0_1 = old ^ a3;
@@ -56,6 +56,6 @@ s32 __repair_phase_a0;
     if (__repair_phase_a0 < slotEntryCount[__repair_phase_off]) goto L72B;
  L6BC:
     v0 = a3 + 1; a3 = v0; if ((s8)a3 < 2) goto L720;
-    v0=14; D_800BD09E=v0;
+    v0=14; slotMenuState=v0;
 }
 
