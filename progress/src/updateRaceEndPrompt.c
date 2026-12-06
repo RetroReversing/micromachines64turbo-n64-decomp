@@ -20,7 +20,7 @@ s32 func_800E89D0(u8);
 s32 func_800E909C(u8);
 s32 getHudString(s32);
 s32 func_800F5A64_code_800F4F08(s32 *);
-s32 func_800F784C_code_800F784C(s32, s32, s32);
+s32 setRaceHudScreen(s32, s32, s32);
 s32 func_800F7AF8_code_800F784C();
 s32 func_800F7B2C_code_800F784C();
 s32 func_800F7BAC_code_800F784C();
@@ -32,7 +32,7 @@ extern u8 D_8009328E;
 extern void *gameState;
 extern s32 raceHudBase;
 
-void func_800FD6DC_code_800F784C(s32 arg0, s16 arg1, s16 arg2) {
+void updateRaceEndPrompt(s32 arg0, s16 arg1, s16 arg2) {
   s32 sp10;
   s32 var_a0;
   u16 var_a0_3;
@@ -72,10 +72,10 @@ block_zero:
       func_800F7BAC_code_800F784C();
       return;
 block_seven:
-      func_800F784C_code_800F784C(7, 0, 1);
+      setRaceHudScreen(7, 0, 1);
       return;
 block_other:
-      func_800F784C_code_800F784C(4, 1, 0);
+      setRaceHudScreen(4, 1, 0);
       return;
     }
     if (((*(u8 *)((s8 *)gameState + 0x70)) == 6) | ((*(u8 *)((s8 *)gameState + 0x70)) == 4)) {
@@ -104,9 +104,9 @@ block_26:
       if ((s32)temp_s0_4 >= func_800E89D0(*(u8 *)((s8 *)gameState + 0x2950))) {
         *(u8 *)((s8 *)gameState + 0x2951) = 0;
       }
-      func_800F784C_code_800F784C(0xC, 1, 1);
+      setRaceHudScreen(0xC, 1, 1);
       return;
     }
-    func_800F784C_code_800F784C(0xB, 1, 1);
+    setRaceHudScreen(0xB, 1, 1);
   }
 }

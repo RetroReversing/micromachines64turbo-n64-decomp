@@ -6,7 +6,7 @@ s32 func_800F5CD0_code_800F4F08();
 s32 updateRaceHudStandings();
 s32 func_800F6230_code_800F4F08();
 s32 func_800F6910();
-s32 func_800F784C_code_800F784C();
+s32 setRaceHudScreen();
 s32 func_800FD614_code_800F784C();
 extern s32 raceObjectCount;
 extern void *gameState;
@@ -95,7 +95,7 @@ inline static u32 inline_fn(s8 *arg0)
         *((s8 *) (((s8 *) raceHudBase) + 0x84E)) = *((s8 *) (((s8 *) raceHudBase) + 0x84E)) - 1;
         if (*((s8 *) (((s8 *) raceHudBase) + 0x84E)) < 0)
         {
-          func_800F784C_code_800F784C(5, 0, 0);
+          setRaceHudScreen(5, 0, 0);
           func_800F6910();
           startMenuAnim((s8 *) raceHudBase + 0xFCE, 0, 1, 0, 0, 0, 1);
           func_800FD614_code_800F784C((s8 *) raceHudBase + 0x20C, 5, baseY);

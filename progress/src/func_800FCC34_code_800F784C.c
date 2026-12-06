@@ -4,7 +4,7 @@ void *getHudString(s32);
 s32 updateBlinkPhase();
 s32 func_800F5750_code_800F4F08(s32 *, s32 *);
 s32 func_800F5A64_code_800F4F08(s32 *);
-s32 func_800F784C_code_800F784C(s32, s32, s32);
+s32 setRaceHudScreen(s32, s32, s32);
 s32 func_800F7B2C_code_800F784C();
 s32 func_800F7BAC_code_800F784C();
 s32 func_800F844C_code_800F784C(s32);
@@ -72,7 +72,7 @@ void func_800FCC34_code_800F784C(s32 arg0, s16 arg1)
     switch (temp_v1) {
     case 3:
     case 0xB:
-      func_800F784C_code_800F784C(0xB, 1, 1);
+      setRaceHudScreen(0xB, 1, 1);
       break;
     case 2:
       if (func_800F5A64_code_800F4F08(&sp18) & 0xFF) {

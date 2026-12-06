@@ -12,7 +12,7 @@ M2C_UNK drawHudText(void *, void *, M2C_UNK);
 void *getHudString(M2C_UNK);
 M2C_UNK drawHudTiledSpriteById(M2C_UNK, s16, M2C_UNK);
 M2C_UNK func_800F5A64_code_800F4F08(M2C_UNK *);
-M2C_UNK func_800F784C_code_800F784C(M2C_UNK, M2C_UNK, M2C_UNK);
+M2C_UNK setRaceHudScreen(M2C_UNK, M2C_UNK, M2C_UNK);
 s32 func_800F844C_code_800F784C(M2C_UNK);
 M2C_UNK func_800F87FC_code_800F784C(s32, s32);
 M2C_UNK sprintf(void *, M2C_UNK *, u8);
@@ -93,7 +93,7 @@ void updateRaceCountdownHud(s32 arg0, s32 arg1, s16 arg2) {
         if (M2C_FIELD(gameState, u8 *, 0x2952) == 0) {
             soundId = 0xB;
         }
-        func_800F784C_code_800F784C(soundId, 1, 1);
+        setRaceHudScreen(soundId, 1, 1);
         startMenuAnim(raceHudBase + 0x54C, 3, 0xF, 0, 0, 0x140, 1);
     }
 }

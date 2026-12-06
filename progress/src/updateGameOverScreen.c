@@ -10,7 +10,7 @@ s32 getHudString();
 s32 func_800EABB0();
 s32 updateBlinkPhase();
 s32 func_800F5A04_code_800F4F08();
-s32 func_800F784C_code_800F784C();
+s32 setRaceHudScreen();
 s32 func_800FEEAC_code_800F784C();
 s32 func_8022596C_code_80222D60();
 s32 func_80227A24_code_80222D60(s16, s32, s32, f32, f32, f32, s32, s32);
@@ -112,7 +112,7 @@ inline static s32 inline_fn(u8 arg0) { return (s32)arg0; }
   {
     D_800AD1B0 = 1;
     *((u8 *) (((char *) raceHudBase) + 0xFC4)) = 0;
-    func_800F784C_code_800F784C(0xC, 1, 1);
+    setRaceHudScreen(0xC, 1, 1);
     startMenuTransition(2, 3);
     startMenuAnim(raceHudBase + 0x58D, 0, 0xA, 0, 0x3FFF, 0, 1);
   }

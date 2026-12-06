@@ -27,7 +27,7 @@ s32 func_800E5948(void *, s32);
 s32 getHudString();
 s32 func_800F5A04_code_800F4F08(s32);
 s32 func_800F676C_code_800F4F08();
-s32 func_800F784C_code_800F784C(s32, s32, s32);
+s32 setRaceHudScreen(s32, s32, s32);
 s32 func_800F844C_code_800F784C(s32);
 s32 func_800F87FC_code_800F784C(s32, s16);
 s32 func_800FA710_code_800F784C();
@@ -568,7 +568,7 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
   if (func_800F844C_code_800F784C(0) & 0xFF)
   {
     D_800AD1B0 = 1;
-    func_800F784C_code_800F784C(0xC, 1, 0);
+    setRaceHudScreen(0xC, 1, 0);
     startMenuAnim(raceHudBase + 0xFCD, 3, 0xF, 0, 0x40, -0xDC, 1);
     startMenuAnim(raceHudBase + 0x5C8, 3, 0xF, 0, 0, 0x2BC, 1);
     startMenuAnim(raceHudBase + 0x5C9, 3, 0xF, 0, 0, 0x1000, 1);

@@ -12,29 +12,29 @@ extern void *gameState;
 extern void *raceHudBase;
 extern s16 D_8010824A;
 extern s8 D_80108338;
-void func_800F784C_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
+/* Switches the race HUD to a new screen state, slides the side panels in when requested, and runs the screen's transition or text update. */ void setRaceHudScreen(s32 hudScreen, s32 slideLeftPanel, s32 slideRightPanel)
 {
-  u32 temp_a0;
-  s32 temp_v1;
+  u32 screenIndex;
+  s32 gameMode;
   D_80108338 = 0;
   *((u8 *) (((s8 *) raceHudBase) + 0xFF4)) = (u8) (*((u8 *) (((s8 *) raceHudBase) + 0xFF5)));
   *((u8 *) (((s8 *) raceHudBase) + 0xFF5)) = 2U;
-  *((s8 *) (((s8 *) raceHudBase) + 0xFF6)) = arg0;
+  *((s8 *) (((s8 *) raceHudBase) + 0xFF6)) = hudScreen;
   *((s8 *) (((s8 *) raceHudBase) + 0x50C)) = 0;
-  if (arg1 & 0xFF)
+  if (slideLeftPanel & 0xFF)
   {
     startMenuAnim(raceHudBase + 0xFCD, 3, 0xF, 0, 0, -0x140, 1);
   }
-  if (arg2 & 0xFF)
+  if (slideRightPanel & 0xFF)
   {
     startMenuAnim(raceHudBase + 0xFCE, 3, 0xF, 0, 0, 0x140, 1);
   }
   startMenuAnim(raceHudBase + 0xFCC, 3, 0xF, 0, 0, 0x140, 1);
   func_800FEEAC_code_800F784C();
-  temp_a0 = arg0 - 4;
-  if (temp_a0 < 0xAU)
+  screenIndex = hudScreen - 4;
+  if (screenIndex < 0xAU)
   {
-    switch (temp_a0)
+    switch (screenIndex)
     {
       case 0:
         break;
@@ -74,18 +74,18 @@ void func_800F784C_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
 
       case 2:
         *((s8 *) (((s8 *) raceHudBase) + 0x6D7)) = 0;
-        temp_v1 = *((u8 *) (((s8 *) gameState) + 0x70));
-        if (temp_v1 != 4)
+        gameMode = *((u8 *) (((s8 *) gameState) + 0x70));
+        if (gameMode != 4)
       {
-        if (temp_v1 < 5)
+        if (gameMode < 5)
         {
-          if (temp_v1 < 3)
+          if (gameMode < 3)
           {
-            if (temp_v1 >= 0) goto block_21;
+            if (gameMode >= 0) goto block_21;
           }
         }
         else
-          if (temp_v1 == 6)
+          if (gameMode == 6)
         {
           goto block_21;
         }

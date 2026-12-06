@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800F784C_code_800F784C(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK setRaceHudScreen(M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 extern void *gameState;
 
 void func_800F7BAC_code_800F784C(void) {
@@ -24,10 +24,10 @@ void func_800F7BAC_code_800F784C(void) {
 
     if ((u8) M2C_FIELD(gameState, u8 *, 0x70) < 2U)
     {
-      func_800F784C_code_800F784C(0xD, 1, 1);
+      setRaceHudScreen(0xD, 1, 1);
     }
     else
     {
-      func_800F784C_code_800F784C(8, 1, 1);
+      setRaceHudScreen(8, 1, 1);
     }
 }

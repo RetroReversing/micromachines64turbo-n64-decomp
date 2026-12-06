@@ -3,7 +3,7 @@ s16 getHudSlotValue(u8);
 s32 setHudElementPos(void *, s16, s16);
 s32 func_80058250();
 s32 func_800E6A94();
-s32 func_800F784C_code_800F784C(s32, s32, s32);
+s32 setRaceHudScreen(s32, s32, s32);
 s32 func_800F8664_code_800F784C();
 s32 func_800F9708_code_800F784C(void *);
 s32 updateGameOverScreen(s32, s16, s16);
@@ -14,7 +14,7 @@ s32 updateRaceCountdownHud(s32, s16, s16);
 s32 func_800FCAD4_code_800F784C(s32, s16, s16);
 s32 func_800FCC34_code_800F784C(s32, s16, s16);
 s32 func_800FCED0_code_800F784C(s32, s16, s16);
-s32 func_800FD6DC_code_800F784C(s32, s32, s16);
+s32 updateRaceEndPrompt(s32, s32, s16);
 s32 updatePlayerSelectionDisplay(s32, s16, s16);
 extern void *gameState;
 extern u8 D_800AD1B0;
@@ -157,7 +157,7 @@ extern u16 D_8010824A;
 
 
 
-              func_800F784C_code_800F784C(6, 1, 1);
+              setRaceHudScreen(6, 1, 1);
               *((s8 *) (((s8 *) raceHudBase) + 0x6D7)) = 1;
               break;
               switch_2_22:
@@ -180,7 +180,7 @@ extern u16 D_8010824A;
         {
           switch_3_default:
           block_23:
-          func_800F784C_code_800F784C(0xC, 1, 1);
+          setRaceHudScreen(0xC, 1, 1);
 
 
         }
@@ -192,7 +192,7 @@ extern u16 D_8010824A;
       D_8010824A = menuTimer;
       if (((s16) menuTimer) >= 0x15)
       {
-        func_800F784C_code_800F784C(8, 0, 0);
+        setRaceHudScreen(8, 0, 0);
       }
         break;
 
@@ -223,7 +223,7 @@ extern u16 D_8010824A;
         else
         {
           block_33:
-          func_800FD6DC_code_800F784C(menuState, (inputFade << 0x10) >> 0x10, otherInputFade);
+          updateRaceEndPrompt(menuState, (inputFade << 0x10) >> 0x10, otherInputFade);
 
         }
           break;

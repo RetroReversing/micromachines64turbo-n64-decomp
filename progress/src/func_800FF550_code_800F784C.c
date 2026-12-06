@@ -6,7 +6,7 @@ s32 func_800681C8();
 s32 func_800EA940();
 s32 func_800F58E0_code_800F4F08();
 s32 func_800F6910();
-s32 func_800F784C_code_800F784C();
+s32 setRaceHudScreen();
 s32 func_800F7AF8_code_800F784C();
 u8 updateGameOverFlow();
 s32 buildScreenTextureDisplayList();
@@ -60,7 +60,7 @@ block_5:
                 if (D_800AD1B0 == 0 && (a0 = 3, *((u8 *)gameState + 0x70) == 8)) {
                     func_800F7AF8_code_800F784C(3);
                 } else {
-                    func_800F784C_code_800F784C(a0, 1, 1);
+                    setRaceHudScreen(a0, 1, 1);
                 }
                 func_800F6910();
             }

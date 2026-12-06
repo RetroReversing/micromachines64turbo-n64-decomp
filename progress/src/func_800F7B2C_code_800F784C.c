@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 func_800E89D0(u8);                              /* extern */
-s32 func_800F784C_code_800F784C(s32, s32, s32); /* extern */
+s32 setRaceHudScreen(s32, s32, s32); /* extern */
 extern void *gameState;
 
 void func_800F7B2C_code_800F784C(void) {
@@ -30,15 +30,15 @@ void func_800F7B2C_code_800F784C(void) {
         temp_v0 = (*(u8 *)((s8 *)gameState + 0x70));
         if (((temp_v0 == 6) | (temp_v0 == 4)) != 0)
         {
-          func_800F784C_code_800F784C(5, 1, 1);
+          setRaceHudScreen(5, 1, 1);
         }
         else
         {
-            func_800F784C_code_800F784C(6, 1, 1);
+            setRaceHudScreen(6, 1, 1);
         }
     }
     else
     {
-      func_800F784C_code_800F784C(6, 1, 1);
+      setRaceHudScreen(6, 1, 1);
     }
 }

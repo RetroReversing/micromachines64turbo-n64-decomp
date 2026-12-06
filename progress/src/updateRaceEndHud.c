@@ -14,7 +14,7 @@ M2C_UNK *getHudString(M2C_UNK);
 M2C_UNK emitRacerDisplayList(s32 *, M2C_UNK, M2C_UNK);
 s32 updateBlinkPhase();
 M2C_UNK func_800F62B0_code_800F4F08();
-M2C_UNK func_800F784C_code_800F784C(M2C_UNK, M2C_UNK, M2C_UNK);
+M2C_UNK setRaceHudScreen(M2C_UNK, M2C_UNK, M2C_UNK);
 M2C_UNK func_800F87FC_code_800F784C(s32, s32);
 M2C_UNK sprintf();
 extern void *gameState;
@@ -115,7 +115,7 @@ extern void *raceHudBase;
             startMenuTransition(5, 3);
             menuId = 0xB;
         }
-        func_800F784C_code_800F784C(menuId, 1, 1);
+        setRaceHudScreen(menuId, 1, 1);
         startMenuAnim(raceHudBase + 0x97B, 3, 0xF, 0, 0, 0x3E8, 1);
     }
 }
