@@ -13,10 +13,10 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8004F7D4();                                /* extern */
-extern M2C_UNK D_800B8450;
+extern M2C_UNK racerTargetX;
 
 s32 func_80050F04(void) {
-    M2C_FIELD(&D_800B8450, s32 *, 0) = 0x7FFF;
-    M2C_FIELD(&D_800B8450, s32 *, 4) = 0x7FFF;
+    M2C_FIELD(&racerTargetX, s32 *, 0) = 0x7FFF;
+    M2C_FIELD(&racerTargetX, s32 *, 4) = 0x7FFF;
     return func_8004F7D4() & 0xFF;
 }

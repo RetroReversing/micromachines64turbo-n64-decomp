@@ -15,7 +15,7 @@ extern s32 D_80025DA4;
 extern s8 D_80093285;
 extern u8 D_80093286;
 extern u8 D_80093287;
-extern u8 D_80093288;
+extern u8 cameraAssistSuppressed;
 extern u8 D_80093289;
 extern u8 D_8009328A;
 extern u8 D_8009328B;
@@ -148,14 +148,14 @@ void func_8002EAB0(void) {
         D_800AD1D4 = 1;
         one = 1;
         if (D_800AD20C == one) {
-            D_80093288 = 0;
+            cameraAssistSuppressed = 0;
             D_80093286 = 0;
             goto check_exit;
         }
     }
 check_exit:
-    if ((((pressed & 0x9000) != 0) && (D_800932B0 != 0) && (D_80093289 != 0) && (D_8009328B == 0)) || (D_80093288 == 0)) {
-        if (D_80093288 != 0) {
+    if ((((pressed & 0x9000) != 0) && (D_800932B0 != 0) && (D_80093289 != 0) && (D_8009328B == 0)) || (cameraAssistSuppressed == 0)) {
+        if (cameraAssistSuppressed != 0) {
             switch (D_800AD144) {
             case 0:
                 D_80093286 = 1;
@@ -170,7 +170,7 @@ check_exit:
             }
         }
         D_800932B0 = 0;
-        D_80093288 = 0;
+        cameraAssistSuppressed = 0;
         func_80066E04();
         D_80093289 = 0;
         D_8009328A = 0;

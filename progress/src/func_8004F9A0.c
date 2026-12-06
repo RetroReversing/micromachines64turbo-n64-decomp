@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u16 D_800B84B6;
+extern u16 racerLineSlopeB;
 extern u16 D_800B84E4;
-extern s32 D_800B84F8;
-extern s32 D_800B84FC;
+extern s32 racerBoundaryX;
+extern s32 racerBoundaryZ;
 extern s16 D_800B852A;
 extern s16 D_800B852C;
 extern s16 D_800B8534;
@@ -34,26 +34,26 @@ void func_8004F9A0(void *arg0) {
     s32 *temp;
     int temp2;
 
-    temp = (s32 *)((s8 *)&D_800B84F8 + 0);
+    temp = (s32 *)((s8 *)&racerBoundaryX + 0);
     temp2 = ((*(u8 *)((s8 *)arg0 + 0)) << 7) + D_800B852A;
     temp_v0 = temp2;
     (*temp) = temp_v0;
     D_800B8542 = (s16) temp_v0;
     temp_v0_2 = ((*(u8 *)((s8 *)arg0 + 2)) << 7) + D_800B852A;
-    (*(s32 *)((s8 *)&D_800B84F8 + 8)) = temp_v0_2;
+    (*(s32 *)((s8 *)&racerBoundaryX + 8)) = temp_v0_2;
     D_800B8534 = (s16) temp_v0_2;
     temp_v0_3 = (*(u8 *)((s8 *)arg0 + 4));
     D_800B84E4 = (u16) temp_v0_3;
     if (temp_v0_3 & 0x20) {
         temp_v0_4 = ((*(u8 *)((s8 *)arg0 + 3)) << 7) + D_800B852C;
-        (*(s32 *)((s8 *)&D_800B84F8 + 4)) = temp_v0_4;
+        (*(s32 *)((s8 *)&racerBoundaryX + 4)) = temp_v0_4;
         D_800B8538 = (s16) temp_v0_4;
         temp_v0_5 = ((*(u8 *)((s8 *)arg0 + 1)) << 7) + D_800B852C;
-        { (*(s32 *)((s8 *)&D_800B84F8 + 0xC)) = temp_v0_5; }
+        { (*(s32 *)((s8 *)&racerBoundaryX + 0xC)) = temp_v0_5; }
         { { { D_800B8544 = (s16) temp_v0_5; } } }
     } else {
         s32 *temp_a1;
-        temp_a1 = (s32 *)((s8 *)&D_800B84FC + 0);
+        temp_a1 = (s32 *)((s8 *)&racerBoundaryZ + 0);
         temp_v0_6 = ((*(u8 *)((s8 *)arg0 + 1)) << 7) + D_800B852C;
         (*temp_a1) = temp_v0_6;
         D_800B8544 = (s16) temp_v0_6;
@@ -61,6 +61,6 @@ void func_8004F9A0(void *arg0) {
         (*(s32 *)((s8 *)temp_a1 + 8)) = temp_v0_7;
         D_800B8538 = (s16) temp_v0_7;
     }
-    D_800B84B6 = (*(u16 *)((s8 *)arg0 + 6));
+    racerLineSlopeB = (*(u16 *)((s8 *)arg0 + 6));
     D_800B84E4 &= 0xC0;
 }

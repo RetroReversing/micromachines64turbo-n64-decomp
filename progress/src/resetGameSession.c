@@ -68,7 +68,7 @@ extern s32 raceHudPage;
 extern s8 D_80093285;
 extern s8 D_80093286;
 extern s8 D_80093287;
-extern s8 D_80093288;
+extern s8 cameraAssistSuppressed;
 extern s8 D_80093289;
 extern s8 D_8009328A;
 extern s8 D_8009328B;
@@ -165,7 +165,7 @@ void resetGameSession(void) {
     if (altSoundMode != 0) {
         func_8006CC2C();
     }
-    D_80093288 = 0;
+    cameraAssistSuppressed = 0;
     D_80093289 = 0;
     D_8009328B = 0;
     D_8009328A = 0;

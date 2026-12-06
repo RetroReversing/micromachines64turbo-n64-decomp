@@ -1,5 +1,5 @@
 void func_8006EE64(void *arg0);
-extern u8 D_80093288;
+extern u8 cameraAssistSuppressed;
 inline static int inline_fn(s16 arg0, int arg1)
 {
   return arg0 & arg1;
@@ -10,7 +10,7 @@ void func_800709A0(void *arg0)
   s16 *timer = (s16 *) (((s8 *) arg0) + 0x258);
   s16 temp_v1;
   u16 temp_v0;
-  if (D_80093288 == 0)
+  if (cameraAssistSuppressed == 0)
   {
     temp_v1 = *((s16 *) (((s8 *) arg0) + 0x25A));
     if (temp_v1 != 0)

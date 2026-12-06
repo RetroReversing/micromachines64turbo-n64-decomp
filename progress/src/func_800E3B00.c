@@ -20,8 +20,8 @@ extern s8 D_8010066A;
 extern s8 D_8010066B;
 extern M2C_UNK D_80100670;
 extern s8 D_80125014;
-extern s32 D_80125018;
-extern s8 D_8012535C;
+extern s32 cameraDistanceOffset;
+extern s8 cameraSmoothingEnabled;
 
 void func_800E3B00(void *arg0) {
     M2C_FIELD(arg0, s32 *, 8) = 0;
@@ -50,8 +50,8 @@ void func_800E3B00(void *arg0) {
     } else {
         D_80125014 = 0;
     }
-    D_8012535C = 0;
-    D_80125018 = 0;
+    cameraSmoothingEnabled = 0;
+    cameraDistanceOffset = 0;
     D_8010066B = 0;
     M2C_FIELD(arg0, s32 *, 0xC0) = (s32) (M2C_FIELD(arg0, s32 *, 8) - M2C_FIELD(arg0, s32 *, 0x18));
     M2C_FIELD(arg0, s32 *, 0xC4) = (s32) (M2C_FIELD(arg0, s32 *, 0xC) - M2C_FIELD(arg0, s32 *, 0x1C));

@@ -1,8 +1,8 @@
 typedef struct { s32 v0; s32 v1; } Pair;
 extern Pair racerX;
 extern s32 racerZ;
-extern s32 D_800B8450;
-extern s32 D_800B8454;
+extern s32 racerTargetX;
+extern s32 racerTargetZ;
 extern s16 D_800B84B4;
 extern s16 D_800B84B6;
 extern s16 D_800B84E4;
@@ -50,23 +50,23 @@ cont0:
         return func_80050F34() & 0xFF;
     }
     if (D_800B84B4 == D_800B84B6) return func_80050F04() & 0xFF;
-    D_800B8450 = racerX.v0 + (((scaledDelta - racerX.v1) << 8) / (D_800B84B4 - D_800B84B6));
+    racerTargetX = racerX.v0 + (((scaledDelta - racerX.v1) << 8) / (D_800B84B4 - D_800B84B6));
     if (D_800B84B6 < D_800B84B4) {
-        scaledDelta = D_800B84B6 * (D_800B8450 - D_800B84F8);
+        scaledDelta = D_800B84B6 * (racerTargetX - D_800B84F8);
         overflowBits = scaledDelta & 0xFF800000u;
         if (overflowBits == 0) goto cont1;
         if (overflowBits == 0xFF800000u) goto cont1;
         return func_80050F04() & 0xFF;
 cont1:
-        D_800B8454 = (scaledDelta >> 8) + D_800B84FC;
+        racerTargetZ = (scaledDelta >> 8) + D_800B84FC;
     } else {
-        scaledDelta = D_800B84B4 * (D_800B8450 - racerX.v0);
+        scaledDelta = D_800B84B4 * (racerTargetX - racerX.v0);
         overflowBits = scaledDelta & 0xFF800000u;
         if (overflowBits == 0) goto cont2;
         if (overflowBits == 0xFF800000u) goto cont2;
         return func_80050F04() & 0xFF;
 cont2:
-        D_800B8454 = (scaledDelta >> 8) + racerZ;
+        racerTargetZ = (scaledDelta >> 8) + racerZ;
     }
     return func_8004F7D4() & 0xFF;
 }

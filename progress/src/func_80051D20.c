@@ -3,8 +3,8 @@ extern s32 D_800B843C;
 extern s32 currentSegment;
 extern s32 gridPos;
 extern s32 cellIndex;
-extern s32 D_800B8450;
-extern s32 D_800B8454;
+extern s32 racerTargetX;
+extern s32 racerTargetZ;
 extern s8 D_800B84E0;
 extern s16 D_800B84E4;
 extern s32 racerZ;
@@ -16,15 +16,15 @@ s32 func_80051D20(void)
 {
   s32 var_v0;
   short var_v0_2;
-  *((s32 *) (((char *) (&D_800B8450)) + 0)) = (s32) D_800B853E;
+  *((s32 *) (((char *) (&racerTargetX)) + 0)) = (s32) D_800B853E;
   func_80050B80(&D_800B84F8);
   if (D_800B84E4 == 0x40)
   {
-    var_v0_2 = racerZ < (*((s32 *) (((char *) (&D_800B8450)) + 4)));
+    var_v0_2 = racerZ < (*((s32 *) (((char *) (&racerTargetX)) + 4)));
   }
   else
   {
-    var_v0_2 = racerZ > D_800B8454;
+    var_v0_2 = racerZ > racerTargetZ;
   }
   if (((short) var_v0_2) != 0)
   {
@@ -34,9 +34,9 @@ s32 func_80051D20(void)
     return 0;
   }
   var_v0 = 0;
-  if (D_800B8454 >= D_800B8540) {
+  if (racerTargetZ >= D_800B8540) {
         var_v0 = 0;
-        if (D_800B8532 < D_800B8454) {
+        if (D_800B8532 < racerTargetZ) {
             return var_v0;
         }
       var_v0 = 1;

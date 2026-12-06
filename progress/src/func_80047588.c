@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_80094434;
 extern M2C_UNK D_80094444;
-extern s8 D_8009444C;
+extern s8 cameraAssistEnabled;
 extern s32 D_800B2FD8;
-extern s32 D_800B2FE4;
+extern s32 cameraAssistLevel;
 
 void func_80047588(s32 arg0) {
     M2C_FIELD(&D_80094434, s16 *, 0) = 0;
     M2C_FIELD(&D_80094434, s16 *, 2) = 0;
     M2C_FIELD(&D_80094434, s16 *, 4) = 0;
-    D_8009444C = 1;
+    cameraAssistEnabled = 1;
     M2C_FIELD(&D_80094444, s32 *, 0) = 0;
     M2C_FIELD(&D_80094444, s32 *, -8) = 0;
     M2C_FIELD(&D_80094444, s32 *, -4) = 0;
     D_800B2FD8 = -arg0;
-    D_800B2FE4 = 0;
+    cameraAssistLevel = 0;
 }

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80050B80(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_800B8450;
+extern M2C_UNK racerTargetX;
 extern M2C_UNK D_800B84F8;
 extern s16 D_800B8532;
 extern s16 D_800B853E;
@@ -22,12 +22,12 @@ extern s16 D_800B8540;
 s32 func_8004F8C0(void) {
     s32 var_v0;
 
-    M2C_FIELD(&D_800B8450, s32 *, 0) = (s32) D_800B853E;
+    M2C_FIELD(&racerTargetX, s32 *, 0) = (s32) D_800B853E;
     func_80050B80(&D_800B84F8);
     var_v0 = 0;
-    if (M2C_FIELD(&D_800B8450, s32 *, 4) >= D_800B8540) {
+    if (M2C_FIELD(&racerTargetX, s32 *, 4) >= D_800B8540) {
         var_v0 = 0;
-        if (D_800B8532 < M2C_FIELD(&D_800B8450, s32 *, 4)) {
+        if (D_800B8532 < M2C_FIELD(&racerTargetX, s32 *, 4)) {
             return var_v0;
         }
         var_v0 = 1;

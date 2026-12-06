@@ -18,7 +18,7 @@ s32 func_800E3E90();
 s32 func_800E4540();
 s32 func_8012DF4C();
 extern s32 D_800932A0;
-extern u8 D_8009444C;
+extern u8 cameraAssistEnabled;
 extern s8 D_800AD1A0;
 extern char D_800AD1B8[];
 extern u16 D_800AD1D0;
@@ -40,7 +40,7 @@ char __repair_stack_padding[8];
             func_800CEAB0();
             func_800D4DD4();
             func_8005EA88();
-            if (D_8009444C != 0) {
+            if (cameraAssistEnabled != 0) {
                 func_80047418();
             }
             updateCameraFocus(D_80125280);

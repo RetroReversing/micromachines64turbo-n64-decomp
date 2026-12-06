@@ -9,13 +9,13 @@ extern u16 D_80125026;
 extern s32 D_8012509A;
 extern s32 D_8012509C;
 extern s32 D_8012509E;
-extern s8 D_8012535C;
-extern s32 D_80125360;
+extern s8 cameraSmoothingEnabled;
+extern s32 cameraAngleDelta;
 extern s32 D_801DDED0;
 /* Sets the per-event timer and flag words for the given session event id; ids 0, 1 and default leave timers unchanged. */ void setSessionTimers(s32 eventId)
 {
   s16 var_v0;
-  D_8012535C = 0;
+  cameraSmoothingEnabled = 0;
   *((s16 *) (((s8 *) (&D_8012509A)) + 0)) = (u16) D_80125026;
   switch (eventId)
   {
@@ -25,8 +25,8 @@ extern s32 D_801DDED0;
       *((s16 *) (((s8 *) (&D_8012509E)) + (-4))) = 0x12C;
       if (D_80093264 == 1)
     {
-      D_8012535C = 1;
-      D_80125360 = 0x12C;
+      cameraSmoothingEnabled = 1;
+      cameraAngleDelta = 0x12C;
       return;
     }
 
@@ -78,8 +78,8 @@ extern s32 D_801DDED0;
     case 0x23:
       if (D_80093264 == 1)
     {
-      D_8012535C = 1;
-      D_80125360 = (s32) ((s16) (*((s16 *) (((s8 *) (&D_8012509A)) + 0))));
+      cameraSmoothingEnabled = 1;
+      cameraAngleDelta = (s32) ((s16) (*((s16 *) (((s8 *) (&D_8012509A)) + 0))));
     }
       func_80054128();
 
@@ -135,8 +135,8 @@ extern s32 D_801DDED0;
 common:
       if (D_80093264 == 1)
     {
-      D_8012535C = 1;
-      D_80125360 = (s32) ((s16) (*((s16 *) (((s8 *) (&D_8012509A)) + 0))));
+      cameraSmoothingEnabled = 1;
+      cameraAngleDelta = (s32) ((s16) (*((s16 *) (((s8 *) (&D_8012509A)) + 0))));
       return;
     }
       break;

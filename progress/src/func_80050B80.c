@@ -5,8 +5,8 @@ typedef struct {
     s32 y1;
 } LineS;
 
-extern s32 D_800B8450;
-extern s32 D_800B8454;
+extern s32 racerTargetX;
+extern s32 racerTargetZ;
 
 void func_80050B80(LineS *arg0) {
     s32 dx;
@@ -17,13 +17,13 @@ void func_80050B80(LineS *arg0) {
     dy = (arg0->y1 - arg0->y0) << 8;
     dx = arg0->x1 - arg0->x0;
     if (dx != 0) {
-        product = (dy / dx) * (*(s32 *)((s8 *)&D_800B8450 + 0) - arg0->x0);
+        product = (dy / dx) * (*(s32 *)((s8 *)&racerTargetX + 0) - arg0->x0);
         result = product & 0xFF800000;
         if (result == 0) {
             goto block_6;
         }
         if (result != 0xFF800000) {
-            *(s32 *)((s8 *)&D_800B8450 + 4) = 0x7FFF;
+            *(s32 *)((s8 *)&racerTargetX + 4) = 0x7FFF;
             return;
         }
 block_6:
@@ -34,5 +34,5 @@ block_6:
     }
     result = 0x7FFF;
 block_8:
-    D_800B8454 = result;
+    racerTargetZ = result;
 }

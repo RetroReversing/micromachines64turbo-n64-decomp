@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800B8450;
+extern M2C_UNK racerTargetX;
 
-void func_8005046C(void) {
-    M2C_FIELD(&D_800B8450, s32 *, 0) = 0x7FFF;
-    M2C_FIELD(&D_800B8450, s32 *, 4) = 0x7FFF;
+void resetRacerTargetPoint(void) {
+    M2C_FIELD(&racerTargetX, s32 *, 0) = 0x7FFF;
+    M2C_FIELD(&racerTargetX, s32 *, 4) = 0x7FFF;
 }

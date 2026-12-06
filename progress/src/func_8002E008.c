@@ -90,7 +90,7 @@ extern u8 altSoundMode;
 extern u8 D_80093285;
 extern u8 D_80093286;
 extern u8 D_80093287;
-extern u8 D_80093288;
+extern u8 cameraAssistSuppressed;
 extern u8 D_8009328D;
 extern u8 cheatToggle6;
 extern s32 D_800932A4;
@@ -426,7 +426,7 @@ else
             if ((updateMenuCursorInput() == 0) && (D_80093285 == 0))
             {
                 func_8002DF80();
-                if (D_80093288 == 0)
+                if (cameraAssistSuppressed == 0)
                 {
                     func_8002D950();
                     if (cheatToggle6 != 0)
@@ -437,7 +437,7 @@ else
                 updateRumbleEffects();
                 func_800308C0();
                 func_8002DA88();
-                if (D_80093288 != 0)
+                if (cameraAssistSuppressed != 0)
                 {
                     func_8002E9AC();
                     func_8002EAB0();

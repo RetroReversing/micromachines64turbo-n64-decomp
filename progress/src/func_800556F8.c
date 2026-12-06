@@ -6,7 +6,7 @@ extern s16 D_800B8652;
 extern u16 bobBaseOffset;
 extern s32 D_80125280;
 extern s32 D_80125340;
-extern u8 D_8012535C;
+extern u8 cameraSmoothingEnabled;
 extern s32 D_8013283C;
 
 void func_800556F8(u8 *arg0) {
@@ -37,7 +37,7 @@ void func_800556F8(u8 *arg0) {
     if (*(s16 *)(arg0 + 0x216) < racerSlotCount) {
         s32 *base;
 
-        if (D_8012535C != 0 && (*(base = &D_80125340)) > -(D_8013283C + 0x1F4)) {
+        if (cameraSmoothingEnabled != 0 && (*(base = &D_80125340)) > -(D_8013283C + 0x1F4)) {
             func_800E4120((s32 *)((s8 *)base - 0xC0), 0x1C2, 0x190, 0x190, 0x46);
         } else {
             func_800E4120(&D_80125280, 0xFA, 0xC8, 0xC8, 0x46);

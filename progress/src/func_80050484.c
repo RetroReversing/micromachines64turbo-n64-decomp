@@ -16,8 +16,8 @@ extern M2C_UNK D_800B8430;
 extern s32 D_800B8434;
 extern s32 D_800B843C;
 extern s32 cellIndex;
-extern M2C_UNK D_800B8450;
-extern s32 D_800B8454;
+extern M2C_UNK racerTargetX;
+extern s32 racerTargetZ;
 extern s32 bestSegment;
 extern s32 D_800B84DC;
 extern s32 racerX;
@@ -37,10 +37,10 @@ void func_80050484(void) {
         goto block_14;
     }
     if (D_800B854C < 0x100) {
-        var_a0 = abs(M2C_FIELD(&D_800B8450, s32 *, 0) - racerX);
+        var_a0 = abs(M2C_FIELD(&racerTargetX, s32 *, 0) - racerX);
         var_v0 = M2C_FIELD(&D_800B8430, s32 *, 0) - racerX;
     } else {
-        var_a0 = abs(D_800B8454 - racerZ);
+        var_a0 = abs(racerTargetZ - racerZ);
         var_v0 = D_800B8434 - racerZ;
     }
     var_v0 = abs(var_v0);
@@ -51,8 +51,8 @@ void func_80050484(void) {
     }
     if (var_v0 >= var_a0) {
 block_14:
-        M2C_FIELD(&D_800B8430, s32 *, 0) = (s32) M2C_FIELD(&D_800B8450, s32 *, 0);
-        M2C_FIELD(&D_800B8430, s32 *, 4) = (s32) M2C_FIELD(&D_800B8450, s32 *, 4);
+        M2C_FIELD(&D_800B8430, s32 *, 0) = (s32) M2C_FIELD(&racerTargetX, s32 *, 0);
+        M2C_FIELD(&D_800B8430, s32 *, 4) = (s32) M2C_FIELD(&racerTargetX, s32 *, 4);
         bestSegment = D_800B843C;
         D_800B84DC = cellIndex;
         D_800B8508 = 0;

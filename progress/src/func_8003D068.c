@@ -12,7 +12,7 @@ void func_8006EE30(void *);
 void func_8006EE64(void *);
 void func_8006EFB0(void *);
 extern u8 altSoundMode;
-extern s8 D_80093288;
+extern s8 cameraAssistSuppressed;
 extern u8 D_8009400E;
 extern u8 racePhysicsActive;
 extern void *gameState;
@@ -114,7 +114,7 @@ void func_8003D068(void *arg0)
   *((s32 *) (((char *) arg0) + 0x218)) = var_s3;
   if ((temp_s4 & 0x1000) && (D_800AD1A0 == 0))
   {
-    D_80093288 = 1;
+    cameraAssistSuppressed = 1;
     func_80066D30();
     D_800B28B0 = (s32) (*((s16 *) (((char *) arg0) + 0x216)));
   }

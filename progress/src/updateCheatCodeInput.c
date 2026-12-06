@@ -18,7 +18,7 @@ extern s8 cheatPending7;
 extern s32 cheatProgress;
 extern u32 cheatIndex;
 extern char cheatSequences[];
-extern s8 D_8009444C;
+extern s8 cameraAssistEnabled;
 extern s32 prevPadButtons;
 extern s32 D_800B2FD8;
 
@@ -68,7 +68,7 @@ void updateCheatCodeInput(s32 buttons)
           case 2:
             cheatToggle2 = cheatToggle2 == 0;
             cheatPending2 = 1;
-            D_8009444C = 1;
+            cameraAssistEnabled = 1;
             D_800B2FD8 = -0x1F40;
             break;
           case 3:

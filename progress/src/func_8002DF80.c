@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80066D30();                            /* extern */
-extern s8 D_80093288;
+extern s8 cameraAssistSuppressed;
 extern s8 D_8009328B;
 extern s32 D_800AD19C;
 extern s16 D_800AD1D4;
@@ -28,7 +28,7 @@ void func_8002DF80(void) {
         D_800AD19C = temp_v0;
         if (temp_v0 == 2) {
             D_800AD19C = 0;
-            D_80093288 = 1;
+            cameraAssistSuppressed = 1;
             func_80066D30();
             D_8009328B = 1;
         }

@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 s32 func_8004F7D4();                                /* extern */
 s32 func_8004F8C0(void);                       /* extern */
 s32 func_8004F930(M2C_UNK *);                       /* extern */
-M2C_UNK func_8005021C(M2C_UNK *);                   /* extern */
+M2C_UNK updateRacerTargetFromBoundary(M2C_UNK *);                   /* extern */
 s32 computeRacerTargetPoint(M2C_UNK *);                       /* extern */
-extern s16 D_800B84B6;
+extern s16 racerLineSlopeB;
 extern M2C_UNK racerX;
 extern s16 D_800B8530;
 extern s16 D_800B8534;
@@ -25,7 +25,7 @@ extern s16 D_800B8538;
 extern s16 D_800B853E;
 extern s16 D_800B8542;
 extern s16 D_800B8544;
-extern s16 D_800B854E;
+extern s16 racerAbsLineSlopeB;
 
 int abs(int);
 s32 func_8004F6D4(void) {
@@ -39,9 +39,9 @@ s32 func_8004F6D4(void) {
     } else if (D_800B853E == D_800B8530) {
         var_v0 = func_8004F8C0();
     } else if (D_800B8542 != D_800B8534) {
-        var_v0_2 = abs(D_800B84B6);
-        D_800B854E = var_v0_2;
-        func_8005021C(__base_D_800B84E8);
+        var_v0_2 = abs(racerLineSlopeB);
+        racerAbsLineSlopeB = var_v0_2;
+        updateRacerTargetFromBoundary(__base_D_800B84E8);
         var_v0 = func_8004F7D4();
     } else {
         var_v0 = func_8004F930(__base_D_800B84E8);

@@ -40,7 +40,7 @@ s32 setupSceneCamera();
 s32 func_8012DFA0();
 s32 func_80130EA8();
 extern s32 raceHudPage;
-extern u8 D_80093288;
+extern u8 cameraAssistSuppressed;
 extern s32 D_800AD1B8;
 extern s32 D_800AD1C0;
 extern u8 D_800B8640;
@@ -75,11 +75,11 @@ void func_8002DA88(void) {
     if (D_800B8640 != 0) {
         func_8006134C();
     }
-    if (D_80093288 == 0) {
+    if (cameraAssistSuppressed == 0) {
         if ((u32) (raceHudPage - 0x14) >= 0xAU) {
             func_80065018();
         }
-        if ((D_80093288 != 0) || ((u32) (raceHudPage - 0x15) < 9U)) {
+        if ((cameraAssistSuppressed != 0) || ((u32) (raceHudPage - 0x15) < 9U)) {
             goto block_7;
         }
         goto repair_exit;

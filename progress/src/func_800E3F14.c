@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 
 s32 fixedSin12(s32);                             /* extern */
 s32 fixedCos12(s32);                             /* extern */
-extern s32 D_80125018;
-extern u8 D_8012535C;
+extern s32 cameraDistanceOffset;
+extern u8 cameraSmoothingEnabled;
 
 void func_800E3F14(void *arg0) {
     s32 temp_s0;
     s32 var_s0;
 
     var_s0 = M2C_FIELD(arg0, s32 *, 0x6C);
-    if (D_8012535C != 0) {
-        var_s0 = D_80125018 - var_s0;
+    if (cameraSmoothingEnabled != 0) {
+        var_s0 = cameraDistanceOffset - var_s0;
     }
     var_s0 = (0x1800 - var_s0) & 0xFFF;
     M2C_FIELD(arg0, s32 *, 8) = (s32) ((s32) (fixedSin12(var_s0) * M2C_FIELD(arg0, s32 *, 0x70)) / 4096);
