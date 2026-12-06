@@ -80,26 +80,26 @@ typedef struct {
 extern u8 osPifRam[];
 extern u8 __osMaxControllers;
 
-void func_8007E650(u8 *pattern, OSContStatus *data)
+/* Reads each controller channel's reply from osPifRam: sets its errno in contStatus, fills type and status when there is no error, and writes the mask of connected channels to connectedMask. */ void __osContGetPlugMask(u8 *connectedMask, OSContStatus *contStatus)
 {
-    u8 *ptr;
-    __OSContRequesFormat requestformat;
-    int i;
-    u8 bits = 0;
+    u8 *reqPtr;
+    __OSContRequesFormat reqFormat;
+    int channel;
+    u8 connectedBits = 0;
 
-    ptr = osPifRam;
+    reqPtr = osPifRam;
 
-    for (i = 0; i < __osMaxControllers; i++, ptr += sizeof(requestformat), data++) {
-        requestformat = *((__OSContRequesFormat *)ptr);
-        data->errno = ((requestformat.rxsize & 0xC0) >> 4);
+    for (channel = 0; channel < __osMaxControllers; channel++, reqPtr += sizeof(reqFormat), contStatus++) {
+        reqFormat = *((__OSContRequesFormat *)reqPtr);
+        contStatus->errno = ((reqFormat.rxsize & 0xC0) >> 4);
 
-        if (data->errno != 0) {
+        if (contStatus->errno != 0) {
             continue;
         }
 
-        data->type = (requestformat.typel << 8) | requestformat.typeh;
-        data->status = requestformat.status;
-        bits |= (1 << i);
+        contStatus->type = (reqFormat.typel << 8) | reqFormat.typeh;
+        contStatus->status = reqFormat.status;
+        connectedBits |= (1 << channel);
     }
-    *pattern = bits;
+    *connectedMask = connectedBits;
 }
