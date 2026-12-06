@@ -2,13 +2,13 @@ extern void *gameState;
 extern u8 groupSlotCounts[];
 extern u8 groupSlotCountsAlt[];
 
-s32 getCupRaceCount(s32 arg0) {
-    u8 v = *((u8 *)((char *)gameState + 0x70));
-    switch (v) {
+/* Returns the race count for a cup from the alternate table when the game mode is 4 or 6, and from the default table otherwise. */ s32 getCupRaceCount(s32 cupIndex) {
+    u8 gameMode = *((u8 *)((char *)gameState + 0x70));
+    switch (gameMode) {
     case 4:
     case 6:
-        return groupSlotCountsAlt[arg0];
+        return groupSlotCountsAlt[cupIndex];
     default:
-        return groupSlotCounts[arg0];
+        return groupSlotCounts[cupIndex];
     }
 }
