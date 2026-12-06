@@ -6,7 +6,7 @@ extern char D_80026718[];
 extern s16 D_80094030;
 extern s16 D_80094120;
 extern s32 romReadPos;
-extern u8 D_800B2828;
+extern u8 gTurboParamEndFlag;
 
 void func_8003A098(void) {
 u8 held_59 = 59;
@@ -23,7 +23,7 @@ u8 held_59 = 59;
         *(s16 *)var_s1 = var_v1;
         var_v1 = func_80039D4C(held_59);
         var_s1 += 2;
-    } while (D_800B2828 == 0); } while (0);
+    } while (gTurboParamEndFlag == 0); } while (0);
     func_80039D4C(held_59);
     var_s1 = &D_80094120;
     var_v1_2 = func_80039D4C(held_59);
@@ -31,6 +31,6 @@ u8 held_59 = 59;
         *(s16 *)var_s1 = var_v1_2;
         var_v1_2 = func_80039D4C(held_59);
         var_s1 += 2;
-    } while (D_800B2828 == 0);
+    } while (gTurboParamEndFlag == 0);
     func_80028BDC(romReadPos);
 }

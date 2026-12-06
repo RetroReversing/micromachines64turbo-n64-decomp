@@ -15,7 +15,7 @@ s16 getRacerRankValue();
 s32 applyPhysicsTuning();
 s32 scaleRacerPhysicsValues();
 extern u8 altSoundMode;
-extern char D_80093BA0[];
+extern char gTurboParamTable[];
 extern void *gameState;
 extern s8 D_800B2820;
 extern s32 D_800B285C;
@@ -45,7 +45,7 @@ extern s32 D_800B285C;
             var_v1 = (*(s16 *)((s8 *)arg0 + 0x11C));
         }
         var_a1 += ((var_v1 * 0xC) + 0x39A);
-        if (((u32)var_v1 & 1U)) { base93BA0 = ((s8 *)D_80093BA0 + var_v1 * 20); } else { base93BA0 = ((s8 *)D_80093BA0 + var_v1 * 20); }
+        if (((u32)var_v1 & 1U)) { base93BA0 = ((s8 *)gTurboParamTable + var_v1 * 20); } else { base93BA0 = ((s8 *)gTurboParamTable + var_v1 * 20); }
         (*(s32 *)((s8 *)arg0 + 0x1EC)) = (s32) (*(u8 *)((s8 *)var_a1 + 1));
         (*(s32 *)((s8 *)arg0 + 0x1DC)) = (s32) ((*(u8 *)((s8 *)var_a1 + 2)) * 0x64);
         (*(s32 *)((s8 *)arg0 + 0x1D0)) = (s32) ((*(u8 *)((s8 *)var_a1 + 3)) * 0xA);

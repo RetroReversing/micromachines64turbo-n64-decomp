@@ -21,7 +21,7 @@ s32 func_80039B90();
 s32 parseRomDecimal();
 s32 isNumberChar();
 extern s32 romReadPos;
-extern s8 D_800B2828;
+extern s8 gTurboParamEndFlag;
 
 s32 func_80039D4C(s32 arg0) {
   u8 __repair_entry_sp10;
@@ -29,12 +29,12 @@ s32 func_80039D4C(s32 arg0) {
   s32 __repair_entry_sp10_copy;
     s32 ret = 0;
 
-    D_800B2828 = 0;
+    gTurboParamEndFlag = 0;
 for (;;)
 {
     func_80028C44(romReadPos, &sp10, 1);
     if (sp10 == (arg0 & 0xFF)) {
-        D_800B2828 = 1;
+        gTurboParamEndFlag = 1;
         goto done;
     }
     if (sp10 == 0x2F) {
