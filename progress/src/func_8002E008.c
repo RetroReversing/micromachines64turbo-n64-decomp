@@ -47,7 +47,7 @@ s32 func_8003155C();
 s32 updateSegmentGroup();
 s32 func_8003174C();
 s32 loadSoundBank();
-s32 func_8003187C();
+s32 tickKeypadCharTimer();
 s32 func_80031970();
 s32 loadOverlaySegments();
 s32 func_80031D70();
@@ -251,7 +251,7 @@ for (;;)
     updateTimedFadeLevel();
     if ((u32) (var_s1 - 0x10) >= 2U)
     {
-        func_8003187C();
+        tickKeypadCharTimer();
         respawnEmptyGroupSlot();
         rampValueTowardTarget();
     }

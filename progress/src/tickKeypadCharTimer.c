@@ -16,13 +16,13 @@ M2C_UNK setTrackedSlotObject(s8);                          /* extern */
 extern s8 keypadCharIndex;
 extern s8 keypadChar;
 
-void func_8003187C(void) {
-    s8 temp_v0;
+/* Counts down keypadChar; when it reaches zero, re-creates the tracked slot object for keypadCharIndex */ void tickKeypadCharTimer(void) {
+    s8 remaining;
 
     if (keypadChar > 0) {
-        temp_v0 = keypadChar - 1;
-        keypadChar = temp_v0;
-        if ((temp_v0 << 0x18) == 0) {
+        remaining = keypadChar - 1;
+        keypadChar = remaining;
+        if ((remaining << 0x18) == 0) {
             setTrackedSlotObject(keypadCharIndex);
         }
     }
