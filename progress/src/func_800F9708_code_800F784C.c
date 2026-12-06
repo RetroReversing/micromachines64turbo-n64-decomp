@@ -11,7 +11,7 @@ s32 getPadPressedBits();
 s32 getHudString();
 s32 drawHudTiledSpriteById();
 s32 updateBlinkPhase();
-s32 func_800F63D8_code_800F4F08();
+s32 resetRaceHudState();
 s32 func_800F9044_code_800F784C();
 s32 osVirtualToPhysical();
 s32 sprintf();
@@ -63,7 +63,7 @@ void func_800F9708_code_800F784C(void)
       }
       else
       {
-        func_800F63D8_code_800F4F08();
+        resetRaceHudState();
         startMenuAnim(raceHudBase + 0x97B, 0, 0xF, 0, 0x190, 0x1F4, 1);
         *((u8 *) (((s8 *) raceHudBase) + 0x977)) = 2U;
       }
