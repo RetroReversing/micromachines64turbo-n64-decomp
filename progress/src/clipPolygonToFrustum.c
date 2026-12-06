@@ -1,7 +1,7 @@
 s32 clipPolygonToPlane();
 extern char mapProjection[];
 extern char D_800B3868[];
-s32 func_8004C5F0(void *arg0, void *arg1, void *arg2, void *arg3)
+s32 clipPolygonToFrustum(void *arg0, void *arg1, void *arg2, void *arg3)
 {
   s16 dead_count_0 = 0;
   s16 dead_count_1 = 0;

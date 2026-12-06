@@ -2,7 +2,7 @@ extern u8 D_800B3880[];
 extern u8 D_800B3882[];
 extern u8 D_800B3884[];
 s32 func_8004ADC0();
-s32 func_8004C5F0();
+s32 clipPolygonToFrustum();
 extern f32 D_80026C38;
 extern s32 D_800B3810;
 extern u8 D_800B3888[];
@@ -75,7 +75,7 @@ s32 func_8004C0B8(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4)
   sp10[9] = (f32) sp350[0];
   sp10[10] = (f32) sp350[1];
   sp10[11] = (f32) sp350[2];
-  if (!(func_8004C5F0(sp10, spD8, sp1A0, sp268) & 0xFF))
+  if (!(clipPolygonToFrustum(sp10, spD8, sp1A0, sp268) & 0xFF))
   {
     return 0;
   }

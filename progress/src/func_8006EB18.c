@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8006F5A0();                            /* extern */
-M2C_UNK func_8006FBF0();                            /* extern */
+M2C_UNK updateRacerSoundState();                            /* extern */
 M2C_UNK func_80070380();                            /* extern */
 M2C_UNK func_80070590();                            /* extern */
 M2C_UNK func_80070A30();                            /* extern */
@@ -32,7 +32,7 @@ void func_8006EB18(void *arg0) {
         func_8006F5A0();
         return;
     case 2:
-        func_8006FBF0();
+        updateRacerSoundState();
         return;
     case 5:
         func_80070380();
