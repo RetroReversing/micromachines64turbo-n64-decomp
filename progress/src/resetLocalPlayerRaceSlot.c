@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK updateRaceSlotsForState();                            /* extern */
 extern s16 localPlayerSlot;
-extern s8 D_80125592;
+extern s8 menuPlayMode;
 
-/* Resets the local player's slot to 0, sets the flag at D_80125592, and refreshes the race slot tables. */ void resetLocalPlayerRaceSlot(void) {
+/* Resets the local player's slot to 0, sets the flag at menuPlayMode, and refreshes the race slot tables. */ void resetLocalPlayerRaceSlot(void) {
     localPlayerSlot = 0;
-    D_80125592 = 1;
+    menuPlayMode = 1;
     updateRaceSlotsForState();
 }

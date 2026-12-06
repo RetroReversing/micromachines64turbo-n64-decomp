@@ -18,7 +18,7 @@ extern s32 menuPickedIds;
 extern u8 D_800BBE30;
 extern u8 D_800BBE31;
 extern u8 D_800BBE34;
-extern u8 D_80125592;
+extern u8 menuPlayMode;
 extern s32 overlayHeapBase;
 /* Draws the six player-select rows for the current menu screen, including each row's entries and their status. */ u8 drawPlayerSelectRows(void)
 {
@@ -73,7 +73,7 @@ extern s32 overlayHeapBase;
   ptrBBE30 = &D_800BBE30;
   temp2 = *ptrBBE30 == 2;
   drawPulsingHighlight(ptrBBE30 - 0x38, temp2, 0x1800);
-  if (D_80125592 == 0)
+  if (menuPlayMode == 0)
   {
     drawMenuCursor(&overlayHeapBase, (u8 *)((u32)ptrBBE30 * 2 - ((u32)ptrBBE30 + 0x38)), 1);
   } } while (0);
@@ -91,7 +91,7 @@ extern s32 overlayHeapBase;
   }
   rowIndex = 0;
   menuResult = updateMenuTransition();
-  rowBaseY = ((-(D_80125592 != 0)) & (~0x27)) | 0xFFD0;
+  rowBaseY = ((-(menuPlayMode != 0)) & (~0x27)) | 0xFFD0;
   {
     s32 t = temp_s5 - 0xA;
     labelX = t << 0x10;
@@ -101,7 +101,7 @@ extern s32 overlayHeapBase;
   {
     if (rowIndex < ((s32) D_800BBE34))
     {
-      if (D_80125592 != 0)
+      if (menuPlayMode != 0)
       {
         u8 *rowBase = (u8 *)&menuPickedIds;
         rowPtr = (void *)((u32)rowBase + (u32)(rowIndex * 0x38));

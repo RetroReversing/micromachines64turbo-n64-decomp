@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 M2C_UNK updateRaceSlotsForState();                            /* extern */
 extern void *gameState;
 extern s16 localPlayerSlot;
-extern s8 D_80125592;
+extern s8 menuPlayMode;
 
 /* Resets the race setup fields in gameState and the local player slot, then refreshes the race slot tables. */ void resetRaceSetupState(void) {
     M2C_FIELD(gameState, s16 *, 0x34C0) = 2;
     localPlayerSlot = 0;
-    D_80125592 = 1;
+    menuPlayMode = 1;
     M2C_FIELD(gameState, u8 *, 0x2953) = (u8) M2C_FIELD(gameState, u8 *, 0x298A);
     M2C_FIELD(gameState, s8 *, 0x70) = 2;
     M2C_FIELD(gameState, s8 *, 0x6F) = 3;

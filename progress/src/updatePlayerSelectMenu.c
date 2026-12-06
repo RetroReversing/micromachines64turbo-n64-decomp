@@ -14,7 +14,7 @@ extern void *gameState;
 extern ModeStruct D_800BBE30;
 extern s32 menuTransitionIndex;
 extern u8 menuRefreshFlag;
-extern u8 D_80125592;
+extern u8 menuPlayMode;
 extern s32 lastPadPressedBits;
 
 /* Runs one frame of the player-select menu: moves the cursor with the pad, starts the exit animation on confirm, and returns 1 when a player choice is confirmed. */ s32 updatePlayerSelectMenu(void)
@@ -43,7 +43,7 @@ extern s32 lastPadPressedBits;
     }
     return 0;
   case 2:
-    if (D_80125592 != 0)
+    if (menuPlayMode != 0)
     {
       if ((pressed & 0x800) || (held & 1))
       {
