@@ -220,8 +220,8 @@ s32 func_800EE494(void)
 
       if (temp_t0 == 0x1000)
       {
-        do
         {
+          u8 spriteId = D_80107ED0;
           drawHudSprite((s16) (var_a3 + 0xA0), (s16) (var_a2 + 0x78), 0x40, 0x30, ((s32 *) (&D_80107FCC))[D_80107ED0], ((s32 *) (&D_80108048))[D_80107ED0], 0xFF);
         }
         while (0);
