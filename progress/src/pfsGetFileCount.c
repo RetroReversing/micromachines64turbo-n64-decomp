@@ -32,11 +32,11 @@ s32 __osCheckId(PfsView *pfs);
 s32 __osPfsSelectBank(PfsView *pfs, s32 bank);
 s32 __osContRamRead(void *mq, s32 channel, u16 address, u8 *buffer);
 
-/* Checks the controller pak is usable, then counts directory entries with a game or company code and reports the file count and directory size. */ s32 pfsGetFileCount(PfsView *pfs, s32 *max_files, s32 *files_used) {
-    int j;
+/* Checks that the controller pak is usable, then counts directory entries that have a game or company code, returning the used count and the directory size. */ /* Checks the controller pak is usable, then counts directory entries with a game or company code and reports the file count and directory size. */ s32 pfsGetFileCount(PfsView *pfs, s32 *maxFiles, s32 *filesUsed) {
+    int entryIndex;
     s32 err;
-    PfsDirView entry;
-    int fileCount = 0;
+    PfsDirView dirEntry;
+    int usedCount = 0;
 
     if (!(pfs->status & 1)) {
         return 5;
@@ -51,16 +51,16 @@ s32 __osContRamRead(void *mq, s32 channel, u16 address, u8 *buffer);
             return err;
         }
     }
-    for (j = 0; j < pfs->dir_size; j++) {
-        err = __osContRamRead(pfs->queue, pfs->channel, pfs->dir_table + j, (u8 *) &entry);
+    for (entryIndex = 0; entryIndex < pfs->dir_size; entryIndex++) {
+        err = __osContRamRead(pfs->queue, pfs->channel, pfs->dir_table + entryIndex, (u8 *) &dirEntry);
         if (err != 0) {
             return err;
         }
-        if (entry.company_code != 0 && entry.game_code != 0) {
-            fileCount++;
+        if (dirEntry.company_code != 0 && dirEntry.game_code != 0) {
+            usedCount++;
         }
     }
-    *files_used = fileCount;
-    *max_files = pfs->dir_size;
+    *filesUsed = usedCount;
+    *maxFiles = pfs->dir_size;
     return 0;
 }
