@@ -7,82 +7,84 @@ extern char D_802083F0[];
 #define get(p, off) (*((s16 *) ((p) + (off))))
 #define odd(p) ((get((p), 0) * 2) + 1)
 #define ptr(v) ((char *)(v))
+
+/* Sorts racers by their progress keys (highest first), then writes each racer's rank into the game state and the per-racer record table. */
 void updateRaceRankings(void)
 {
-  u16 ids[8];
-  s16 keys[8];
-  s16 i;
-  s16 lastKey;
-  s16 rank;
-  u8 changed;
-  char *out;
-  u32 off;
-  out = 0;
-  for (i = 0; i < D_80097430; i++)
+  u16 racerIds[8];
+  s16 racerKeys[8];
+  s16 index;
+  s16 previousKey;
+  s16 racerRank;
+  u8 swapped;
+  char *recordBase;
+  u32 recordOffset;
+  recordBase = 0;
+  for (index = 0; index < D_80097430; index++)
   {
-    keys[i] = D_800BD3A0[i];
-    ids[i] = i;
+    racerKeys[index] = D_800BD3A0[index];
+    racerIds[index] = index;
   }
 
   do
   {
-    changed = 0;
-    for (i = 0; i < (D_80097430 - 1); i++)
+    swapped = 0;
+    for (index = 0; index < (D_80097430 - 1); index++)
     {
-      s16 left = keys[i];
-      s16 right = (keys + 1)[i];
- do { if (left < right) { u16 tmp; keys[i] = right; (keys + 1)[i] = left; tmp = ids[i]; ids[i] = (ids + 1)[i]; (ids + 1)[i] = tmp; changed = 1; } } while (0);
+      s16 leftKey = racerKeys[index];
+      s16 rightKey = (racerKeys + 1)[index];
+ do { if (leftKey < rightKey) { u16 tmpId; racerKeys[index] = rightKey; (racerKeys + 1)[index] = leftKey; tmpId = racerIds[index]; racerIds[index] = (racerIds + 1)[index]; (racerIds + 1)[index] = tmpId; swapped = 1; } } while (0);
     }
 
   }
-  while (changed == 1);
-  rank = 0;
+  while (swapped == 1);
+  racerRank = 0;
   if (D_8009328E)
   {
-    lastKey = -1;
-    for (i = 0; i < D_80097430; i++)
+    previousKey = -1;
+    for (index = 0; index < D_80097430; index++)
     {
-      char *rec;
-      if (lastKey != keys[i])
+      char *rankEntry;
+      if (previousKey != racerKeys[index])
       {
-        rank++;
+        racerRank++;
       }
       {
-        s32 base = gameState;
-        rec = (char *)(((u32)(s16)i * 2) + (u32)ids);
-        *((s8 *) (ptr(base + (get(rec, 0) << 5)) + 0x2988)) = rank;
+        s32 gameStateBase = gameState;
+        rankEntry = (char *)(((u32)(s16)index * 2) + (u32)racerIds);
+        *((s8 *) (ptr(gameStateBase + (get(rankEntry, 0) << 5)) + 0x2988)) = racerRank;
       }
       {
-        s32 base = gameState;
-        *((s8 *) (ptr(base + ((get(rec, 0) << 5) | 16)) + 0x2988)) = rank;
+        s32 gameStateBase = gameState;
+        *((s8 *) (ptr(gameStateBase + ((get(rankEntry, 0) << 5) | 16)) + 0x2988)) = racerRank;
       }
-      off = get(rec, 0) * 0x4E0;
-      out = D_802083F0;
-      *((s16 *) (out + off)) = rank;
-      { u32 x=(u32)odd(rec); *((s16 *)(D_802083F0 + (((((x<<2)+x)<<3)-x)<<4))) = rank; }
-      lastKey = keys[i];
+      recordOffset = get(rankEntry, 0) * 0x4E0;
+      recordBase = D_802083F0;
+      *((s16 *) (recordBase + recordOffset)) = racerRank;
+      { u32 oddId=(u32)odd(rankEntry); *((s16 *)(D_802083F0 + (((((oddId<<2)+oddId)<<3)-oddId)<<4))) = racerRank; }
+      previousKey = racerKeys[index];
     }
 
   }
   else
   {
-    lastKey = -1;
-    for (i = 0; i < racerSlotCount; i++)
+    previousKey = -1;
+    for (index = 0; index < racerSlotCount; index++)
     {
-      char *rec;
-      if (lastKey != keys[i])
+      char *rankEntry;
+      if (previousKey != racerKeys[index])
       {
-        rank++;
+        racerRank++;
       }
       {
-        s32 base = gameState;
-        rec = (char *)(((u32)(s16)i * 2) + (u32)ids);
-        *((s8 *) (ptr(base + (get(rec, 0) << 4)) + 0x2988)) = rank;
+        s32 gameStateBase = gameState;
+        rankEntry = (char *)(((u32)(s16)index * 2) + (u32)racerIds);
+        *((s8 *) (ptr(gameStateBase + (get(rankEntry, 0) << 4)) + 0x2988)) = racerRank;
       }
-      off = get(rec, 0) * 0x270;
-      out = D_802083F0;
-      *((s16 *) (out + off)) = rank;
-      lastKey = keys[i];
+      recordOffset = get(rankEntry, 0) * 0x270;
+      recordBase = D_802083F0;
+      *((s16 *) (recordBase + recordOffset)) = racerRank;
+      previousKey = racerKeys[index];
     }
 
   }
