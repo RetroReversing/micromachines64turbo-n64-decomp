@@ -21,7 +21,7 @@ s32 func_80058C94(void); /* matched callee */
 void * func_800E5170(void *); /* matched callee */
 void func_8022ADB4_code_8022ADB4(void); /* matched callee */
 M2C_UNK func_800E5200(void *, M2C_UNK *);           /* extern */
-M2C_UNK func_8022AA00_code_8022AA00();              /* extern */
+M2C_UNK buildPaletteDisplayList();              /* extern */
 extern void *D_8022E1A0;
 extern M2C_UNK func_8022B078_code_8022B078;
 
@@ -54,7 +54,7 @@ s32 func_8022B190_code_8022B190(s32 arg0) {
             M2C_FIELD(temp_v0, s8 *, 0xD) = func_800296B0(4U);
         }
     }
-    func_8022AA00_code_8022AA00();
+    buildPaletteDisplayList();
     if (D_8022E1A0 != NULL) {
         func_800E5200(D_8022E1A0, &func_8022B078_code_8022B078);
     }

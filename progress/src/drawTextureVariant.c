@@ -8,89 +8,89 @@ extern s32 D_205BBA0;
 extern s32 D_205B3A0;
 extern s32 D_205B380;
 extern s32 D_205AC10;
-s32 func_800617F0(s32 *, s32, s32, s32, s32);
+s32 drawSpriteRect(s32 *, s32, s32, s32, s32);
 typedef struct 
 {
   u32 w0;
   u32 w1;
 } Gfx2;
-void drawTextureVariant(s32 x, s16 y, s32 textureVariant)
+/* Draws one of four HUD sprite variants at (x, y): each case loads its texture and palette into the display list, then calls drawSpriteRect with that sprite's size. */ void drawTextureVariant(s32 x, s16 y, s32 textureVariant)
 {
-  Gfx2 **displayList;
-  Gfx2 **displayListForLastVariant;
-  s32 *textureData;
-  s32 drawX;
-  s32 drawY;
-  u32 xCopy = x;
-  s16 yCopy = y;
-  int variant = textureVariant & 0xFF;
-  if (variant == 1)
+  Gfx2 **dlCursor;
+  Gfx2 **dlCursorAlt;
+  s32 *spriteData;
+  s32 drawXFixed;
+  s32 drawYFixed;
+  u32 xPos = x;
+  s16 yPos = y;
+  int variantIndex = textureVariant & 0xFF;
+  if (variantIndex == 1)
   {
     goto c1;
   }
-  if (variant < 2)
+  if (variantIndex < 2)
   {
-    if (variant == 0)
+    if (variantIndex == 0)
     {
       goto c0;
     }
     return;
   }
-  if (variant == 2)
+  if (variantIndex == 2)
   {
     goto c2;
   }
-  if (variant == 3)
+  if (variantIndex == 3)
   {
     goto c3;
   }
   return;
   c0:
-  drawX = xCopy << 16;
+  drawXFixed = xPos << 16;
 
-  displayList = (Gfx2 **) (&gfxCursor);
-  PUSH(displayList, 0xFD100000, (u32) (&D_205A6C0));
-  PUSH(displayList, 0xE8000000, 0);
-  PUSH(displayList, 0xF5000100, 0x07000000);
-  PUSH(displayList, 0xE6000000, 0);
-  PUSH(displayList, 0xF0000000, 0x0703C000);
-  PUSH(displayList, 0xE7000000, 0);
-  drawY = yCopy << 16;
-  textureData = &D_2059F50;
-  func_800617F0(textureData, drawX >> 16, drawY >> 16, 0x70, 0x22);
+  dlCursor = (Gfx2 **) (&gfxCursor);
+  PUSH(dlCursor, 0xFD100000, (u32) (&D_205A6C0));
+  PUSH(dlCursor, 0xE8000000, 0);
+  PUSH(dlCursor, 0xF5000100, 0x07000000);
+  PUSH(dlCursor, 0xE6000000, 0);
+  PUSH(dlCursor, 0xF0000000, 0x0703C000);
+  PUSH(dlCursor, 0xE7000000, 0);
+  drawYFixed = yPos << 16;
+  spriteData = &D_2059F50;
+  drawSpriteRect(spriteData, drawXFixed >> 16, drawYFixed >> 16, 0x70, 0x22);
   return;
   c1:
-  displayList = (Gfx2 **) (&gfxCursor);
-  PUSH(displayList, 0xFD100000, (u32) (&D_205ABF0));
-  PUSH(displayList, 0xE8000000, 0);
-  PUSH(displayList, 0xF5000100, 0x07000000);
-  PUSH(displayList, 0xE6000000, 0);
-  PUSH(displayList, 0xF0000000, 0x0703C000);
-  PUSH(displayList, 0xE7000000, 0);
-  func_800617F0(&D_205A6E0, (s16) xCopy, yCopy, 0x60, 0x1B);
+  dlCursor = (Gfx2 **) (&gfxCursor);
+  PUSH(dlCursor, 0xFD100000, (u32) (&D_205ABF0));
+  PUSH(dlCursor, 0xE8000000, 0);
+  PUSH(dlCursor, 0xF5000100, 0x07000000);
+  PUSH(dlCursor, 0xE6000000, 0);
+  PUSH(dlCursor, 0xF0000000, 0x0703C000);
+  PUSH(dlCursor, 0xE7000000, 0);
+  drawSpriteRect(&D_205A6E0, (s16) xPos, yPos, 0x60, 0x1B);
   return;
   c2:
-  displayList = (Gfx2 **) (&gfxCursor);
-  PUSH(displayList, 0xFD100000, (u32) (&D_205BBA0));
-  PUSH(displayList, 0xE8000000, 0);
-  PUSH(displayList, 0xF5000100, 0x07000000);
-  PUSH(displayList, 0xE6000000, 0);
-  PUSH(displayList, 0xF0000000, 0x0703C000);
-  PUSH(displayList, 0xE7000000, 0);
-  func_800617F0(&D_205B3A0, (s16) xCopy, yCopy, 0x80, 0x20);
+  dlCursor = (Gfx2 **) (&gfxCursor);
+  PUSH(dlCursor, 0xFD100000, (u32) (&D_205BBA0));
+  PUSH(dlCursor, 0xE8000000, 0);
+  PUSH(dlCursor, 0xF5000100, 0x07000000);
+  PUSH(dlCursor, 0xE6000000, 0);
+  PUSH(dlCursor, 0xF0000000, 0x0703C000);
+  PUSH(dlCursor, 0xE7000000, 0);
+  drawSpriteRect(&D_205B3A0, (s16) xPos, yPos, 0x80, 0x20);
   return;
   c3:
-  drawX = (x + xCopy - x) << 16;
+  drawXFixed = (x + xPos - x) << 16;
 
-  displayListForLastVariant = (Gfx2 **) (&gfxCursor);
-  PUSH(displayListForLastVariant, 0xFD100000, (u32) (&D_205B380));
-  PUSH(displayListForLastVariant, 0xE8000000, 0);
-  PUSH(displayListForLastVariant, 0xF5000100, 0x07000000);
-  PUSH(displayListForLastVariant, 0xE6000000, 0);
-  PUSH(displayListForLastVariant, 0xF0000000, 0x0703C000);
-  PUSH(displayListForLastVariant, 0xE7000000, 0);
-  drawY = yCopy << 16;
-  textureData = &D_205AC10;
-  func_800617F0(textureData, drawX >> 16, drawY >> 16, 0x70, 0x22);
+  dlCursorAlt = (Gfx2 **) (&gfxCursor);
+  PUSH(dlCursorAlt, 0xFD100000, (u32) (&D_205B380));
+  PUSH(dlCursorAlt, 0xE8000000, 0);
+  PUSH(dlCursorAlt, 0xF5000100, 0x07000000);
+  PUSH(dlCursorAlt, 0xE6000000, 0);
+  PUSH(dlCursorAlt, 0xF0000000, 0x0703C000);
+  PUSH(dlCursorAlt, 0xE7000000, 0);
+  drawYFixed = yPos << 16;
+  spriteData = &D_205AC10;
+  drawSpriteRect(spriteData, drawXFixed >> 16, drawYFixed >> 16, 0x70, 0x22);
   return;
 }

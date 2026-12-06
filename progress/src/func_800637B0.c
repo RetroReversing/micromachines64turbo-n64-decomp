@@ -1,4 +1,4 @@
-void func_800617F0(void *, s16, s16, s32, s32);
+void drawSpriteRect(void *, s16, s16, s32, s32);
 extern u8 D_2059530[];
 extern u8 D_2059B50[];
 extern u8 D_80097420[];
@@ -36,5 +36,5 @@ void func_800637B0(s32 arg0, s32 arg1, s32 arg2) {
     *base = g + 2;
     g[0] = 0xE7000000;
     g[1] = 0;
-    func_800617F0(D_2059530 + t * 0x70, (s16)(arg0 - 1), (s16)(arg1 - 1), 0x10, 0xE);
+    drawSpriteRect(D_2059530 + t * 0x70, (s16)(arg0 - 1), (s16)(arg1 - 1), 0x10, 0xE);
 }

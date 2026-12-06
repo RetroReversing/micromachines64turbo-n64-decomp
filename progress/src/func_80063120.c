@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800617F0(M2C_UNK *, s16, M2C_UNK, M2C_UNK, s32); /* extern */
+M2C_UNK drawSpriteRect(M2C_UNK *, s16, M2C_UNK, M2C_UNK, s32); /* extern */
 M2C_UNK func_80062B8C(void *, M2C_UNK, M2C_UNK);    /* extern */
 extern M2C_UNK D_205C730;
 extern M2C_UNK D_205C808;
@@ -71,6 +71,6 @@ void func_80063120(void *arg0) {
     if (var_a2 > 0 & (M2C_FIELD(arg0, u8 *, 0x1A) == 0)) {
         var_a1 += 0xE;
     }
-    func_800617F0(&D_205C730, var_a1, 0x57, 0x30, 9);
+    drawSpriteRect(&D_205C730, var_a1, 0x57, 0x30, 9);
     func_80062B8C(arg0, 0xAF, 0x55);
 }

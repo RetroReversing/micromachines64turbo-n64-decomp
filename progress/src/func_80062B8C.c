@@ -1,4 +1,4 @@
-s32 func_800617F0();
+s32 drawSpriteRect();
 extern char D_205BBC0[];
 extern char D_205C0C0[];
 extern char D_205C0E0[];
@@ -75,33 +75,33 @@ void func_80062B8C(void *arg0, s16 arg1, s16 arg2)
     {
       __repair_phase_storage_value = 1;
     }
-    func_800617F0((temp_v1_9 << 7) + D_205C0E0, arg1, arg2, 0x10, 0x10);
+    drawSpriteRect((temp_v1_9 << 7) + D_205C0E0, arg1, arg2, 0x10, 0x10);
   }
   arg1 += 0xE;
   temp_v1_10 = *((u8 *) (((s8 *) arg0) + 0x19));
   if ((__repair_phase_storage_value | (truth = (temp_v1_10 != 0))) != 0)
   {
     __repair_phase_storage_value = 1;
-    func_800617F0((temp_v1_10 << 7) + D_205C0E0, arg1, arg2, 0x10, 0x10);
-    func_800617F0(D_205C600, (s16) (arg1 + 0xB), arg2, 0x10, 0x10);
+    drawSpriteRect((temp_v1_10 << 7) + D_205C0E0, arg1, arg2, 0x10, 0x10);
+    drawSpriteRect(D_205C600, (s16) (arg1 + 0xB), arg2, 0x10, 0x10);
   }
   temp_v1_10 = *((u8 *) (((s8 *) arg0) + 0x1A));
   arg1 = arg1 + 0x15;
   if ((__repair_phase_storage_value | inline_fn(temp_v1_10)) != 0)
   {
-    func_800617F0((temp_v1_10 << 7) + D_205C0E0, arg1, arg2, 0x10, 0x10);
+    drawSpriteRect((temp_v1_10 << 7) + D_205C0E0, arg1, arg2, 0x10, 0x10);
   }
   arg1 = arg1 + 0xE;
   temp_s0 = arg1;
-  func_800617F0(((*((u8 *) (((s8 *) arg0) + 0x1B))) << 7) + D_205C0E0, temp_s0, arg2, 0x10, 0x10);
-  func_800617F0(D_205C600, (s16) (temp_s0 + 0xB), arg2, 0x10, 0x10);
+  drawSpriteRect(((*((u8 *) (((s8 *) arg0) + 0x1B))) << 7) + D_205C0E0, temp_s0, arg2, 0x10, 0x10);
+  drawSpriteRect(D_205C600, (s16) (temp_s0 + 0xB), arg2, 0x10, 0x10);
   temp_a1 = (s16) (temp_s0 + 0x15);
-  func_800617F0(((*((u8 *) (((s8 *) arg0) + 0x1C))) << 7) + D_205C0E0, temp_a1, arg2, 0x10, 0x10);
+  drawSpriteRect(((*((u8 *) (((s8 *) arg0) + 0x1C))) << 7) + D_205C0E0, temp_a1, arg2, 0x10, 0x10);
   temp_a1 = (s16) (temp_s0 + 0x23);
-  func_800617F0(((*((u8 *) (((s8 *) arg0) + 0x1D))) << 7) + D_205C0E0, temp_a1, arg2, 0x10, 0x10);
+  drawSpriteRect(((*((u8 *) (((s8 *) arg0) + 0x1D))) << 7) + D_205C0E0, temp_a1, arg2, 0x10, 0x10);
   temp_a1 = (s16) (temp_s0 + 0x33);
-  func_800617F0(((*((u8 *) (((s8 *) arg0) + 0x1E))) << 7) + D_205BBC0, temp_a1, arg2, 0x10, 0x10);
+  drawSpriteRect(((*((u8 *) (((s8 *) arg0) + 0x1E))) << 7) + D_205BBC0, temp_a1, arg2, 0x10, 0x10);
   __base_D_205BBC0 = D_205BBC0;
   temp_s0 = (s16) (temp_s0 + 0x3C);
-  func_800617F0(((*((u8 *) (((s8 *) arg0) + 0x1F))) << 7) + __base_D_205BBC0, temp_s0, arg2, 0x10, 0x10);
+  drawSpriteRect(((*((u8 *) (((s8 *) arg0) + 0x1F))) << 7) + __base_D_205BBC0, temp_s0, arg2, 0x10, 0x10);
 }

@@ -4,7 +4,7 @@ void func_80063120();
 void func_80063270();
 void func_80063698();
 s32 addFormattedTextEntry();
-s32 func_800617F0();
+s32 drawSpriteRect();
 s32 func_80061AD4();
 s32 func_80062B8C();
 s32 drawTextureVariant();
@@ -187,7 +187,7 @@ void func_80065018(void)
     temp_v1_15 = (*((M2CCommandPair **) (&gfxCursor)))++;
     *((s32 *) (((s8 *) temp_v1_15) + 0)) = 0xE7000000;
     *((s32 *) (((s8 *) temp_v1_15) + 4)) = 0;
-    func_800617F0(D_205C828, 0x28, 0xBE, 0x30, 9);
+    drawSpriteRect(D_205C828, 0x28, 0xBE, 0x30, 9);
     func_80063270(D_800BD2F0, 0x19, 0xCD);
   }
   temp_v1_16 = (*((M2CCommandPair **) (&gfxCursor)))++;

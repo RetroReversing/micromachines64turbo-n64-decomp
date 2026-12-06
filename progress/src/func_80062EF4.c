@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800617F0();
+s32 drawSpriteRect();
 extern char D_205C680[];
 extern char D_205C710[];
 extern char D_205C920[];
@@ -69,7 +69,7 @@ void func_80062EF4(u16 arg0) {
   (*__base_D_800AD1E4) = temp_v1_6 + 8;
   M2C_FIELD(temp_v1_6, s32 *, 0) = 0xE7000000;
   M2C_FIELD(temp_v1_6, s32 *, 4) = 0;
-  func_800617F0(D_205C680, 0xE6, (s16) (sp1E + 5), 0x20, 9);
+  drawSpriteRect(D_205C680, 0xE6, (s16) (sp1E + 5), 0x20, 9);
   temp_v1_7 = (*__base_D_800AD1E4);
   (*__base_D_800AD1E4) = temp_v1_7 + 8;
   M2C_FIELD(temp_v1_7, s32 *, 0) = 0xFD100000;
@@ -94,6 +94,6 @@ void func_80062EF4(u16 arg0) {
   (*__base_D_800AD1E4) = temp_v0_5 + 8;
   M2C_FIELD(temp_v0_5, s32 *, 0) = 0xE7000000;
   M2C_FIELD(temp_v0_5, s32 *, 4) = 0;
-  func_800617F0((D_800BD2A0 << 9) + D_205C920, 0x109, (s16) sp1E, 0x20, 0x20);
+  drawSpriteRect((D_800BD2A0 << 9) + D_205C920, 0x109, (s16) sp1E, 0x20, 0x20);
 }
 
