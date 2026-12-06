@@ -1,7 +1,7 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 func_80038FC4();
 s32 func_8003D068();
-s32 func_80047AF4();
+s32 updateRacerSpeed();
 extern s32 D_80093264;
 extern u8 D_80093268;
 extern s32 D_80093270;
@@ -35,7 +35,7 @@ void func_8003CEE4(void) {
 { __repair_temp_a0_arm = __repair_temp_a0_q; }
                 if (*(s16 *)(D_802082C8 + __repair_temp_a0_arm) != 0) {
                     if (D_80093268 == 0) {
-                    func_80047AF4(__repair_temp_a0_q + raceObjects);
+                    updateRacerSpeed(__repair_temp_a0_q + raceObjects);
                     var_s0 += 1;
                 } else {
                     goto block_12;
