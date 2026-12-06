@@ -42,23 +42,23 @@ extern s32 D_801E3344;
 extern s32 D_801E3346;
 extern s32 D_80208418;
 
-void func_8006CC2C(void) {
-    s32 var_a0;
-    s32 var_v0;
-    s32 n;
+/* Copies live race HUD entries into the snapshot table and flags the end. */ void snapshotRaceHudEntries(void) {
+    s32 entryIndex;
+    s32 entryOffset;
+    s32 entryCount;
 
     if (((*(s32 *)((s8 *)&D_801E13F0 + 0)) == raceHudPage) && (((*(u8 *)((s8 *)gameState + 0x296C)) != 0) || ((*(u8 *)((s8 *)gameState + 0x71)) != 1))) {
         if (((*(s32 *)((s8 *)&D_801E13E8 + 0)) != -1) && (((*(s32 *)((s8 *)&D_801E13E8 + 0x1F4C)) == -1) || ((*(s32 *)((s8 *)&D_801E13E8 + 0)) < (*(s32 *)((s8 *)&D_801E13E8 + 0x1F4C))))) {
-            for (var_a0 = 0; var_a0 < D_801E13EC[0]; var_a0++) {
-                var_v0 = var_a0 * 8;
-                *((s16 *)((s8 *)&D_801E3340 + var_v0)) = *((u16 *)((s8 *)&D_801E13F4 + var_v0));
-                *((s16 *)((s8 *)&D_801E3342 + var_v0)) = *((u16 *)((s8 *)&D_801E13F6 + var_v0));
-                *((s16 *)((s8 *)&D_801E3344 + var_v0)) = *((u16 *)((s8 *)&D_801E13F8 + var_v0));
-                *((s8 *)((s8 *)&D_801E3346 + var_v0)) = *((u8 *)((s8 *)&D_801E13FA + var_v0));
+            for (entryIndex = 0; entryIndex < D_801E13EC[0]; entryIndex++) {
+                entryOffset = entryIndex * 8;
+                *((s16 *)((s8 *)&D_801E3340 + entryOffset)) = *((u16 *)((s8 *)&D_801E13F4 + entryOffset));
+                *((s16 *)((s8 *)&D_801E3342 + entryOffset)) = *((u16 *)((s8 *)&D_801E13F6 + entryOffset));
+                *((s16 *)((s8 *)&D_801E3344 + entryOffset)) = *((u16 *)((s8 *)&D_801E13F8 + entryOffset));
+                *((s8 *)((s8 *)&D_801E3346 + entryOffset)) = *((u8 *)((s8 *)&D_801E13FA + entryOffset));
             }
-            n = D_801E13EC[0];
-            if (n < 0x3E7) {
-                *((u8 *)((s8 *)&D_801E3346 + (n * 8))) = 0xFF;
+            entryCount = D_801E13EC[0];
+            if (entryCount < 0x3E7) {
+                *((u8 *)((s8 *)&D_801E3346 + (entryCount * 8))) = 0xFF;
             }
             (*(s32 *)((s8 *)&D_801E3334 + 0)) = (s32) (*(s32 *)((s8 *)&D_801E3334 + (-0x1F4C)));
             (*(s32 *)((s8 *)&D_801E3334 + 8)) = (s32) (*(s32 *)((s8 *)&D_801E3334 + (-0x1F44)));

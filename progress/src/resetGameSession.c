@@ -46,7 +46,7 @@ M2C_UNK func_80068B60();                            /* extern */
 M2C_UNK func_80068C80();                            /* extern */
 M2C_UNK func_80068CE0();                            /* extern */
 M2C_UNK func_8006C87C(s32);                         /* extern */
-M2C_UNK func_8006CC2C();                            /* extern */
+M2C_UNK snapshotRaceHudEntries();                            /* extern */
 M2C_UNK func_8006D5FC();                            /* extern */
 M2C_UNK func_8006D630();                            /* extern */
 M2C_UNK func_800CE950();                            /* extern */
@@ -163,7 +163,7 @@ void resetGameSession(void) {
     func_80047674(&D_80125280);
     func_8006C87C(raceHudPage);
     if (altSoundMode != 0) {
-        func_8006CC2C();
+        snapshotRaceHudEntries();
     }
     cameraAssistSuppressed = 0;
     D_80093289 = 0;
