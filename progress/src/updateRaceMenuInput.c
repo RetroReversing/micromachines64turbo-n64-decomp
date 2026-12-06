@@ -8,33 +8,33 @@ inline static s32 inline_fn()
   return getPadPressedBits();
 }
 
-s32 updateRaceMenuInput(void)
+/* Handles pad input on the race menu: Start/0x9000 confirms and returns 1, while the pad's up/down bits toggle the HUD selection flag at +0xFF2 and redraw the choice. */ s32 updateRaceMenuInput(void)
 {
-  s32 temp_s0;
-  s32 temp_s1;
-  s32 temp_v1;
-  temp_s0 = inline_fn();
-  temp_s1 = temp_s0;
+  s32 pressed;
+  s32 pressedCopy;
+  s32 held;
+  pressed = inline_fn();
+  pressedCopy = pressed;
   do
   {
-    temp_v1 = getPadHeldButtons();
+    held = getPadHeldButtons();
   }
   while (0);
-  if (temp_s0 & 0x9000)
+  if (pressed & 0x9000)
   {
     func_800FEE54_code_800F784C();
     return 1;
   }
   if ((*((u8 *) (((char *) raceHudBase) + 0xFF2))) != 0)
   {
-    if ((temp_s1 & 0x100) || (temp_v1 & 8))
+    if ((pressedCopy & 0x100) || (held & 8))
     {
       *((u8 *) (((char *) raceHudBase) + 0xFF2)) = 0U;
       goto block_9;
     }
   }
   else
-    if ((temp_s1 & 0x200) || (temp_v1 & 4))
+    if ((pressedCopy & 0x200) || (held & 4))
   {
     *((u8 *) (((char *) raceHudBase) + 0xFF2)) = 1U;
     block_9:
