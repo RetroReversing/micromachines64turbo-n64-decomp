@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80029DBC(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = arg1;
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = arg1;
+/* Writes value to all three 32-bit components (x, y, z) of the vector at vec. */ void fillVec3Word(void *vec, s32 value) {
+    M2C_FIELD(vec, s32 *, 0) = value;
+    M2C_FIELD(vec, s32 *, 4) = value;
+    M2C_FIELD(vec, s32 *, 8) = value;
 }

@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 extern void *gameState;
 
-void func_800F546C_code_800F4F08(void) {
+/* Sets the byte at gameState+0x73 to 1. Only reached through a function table, so its meaning is not yet known. */ void setGameStateFlag73(void) {
     M2C_FIELD(gameState, s8 *, 0x73) = 1;
 }
