@@ -7375,15 +7375,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
  },
  {
-  "function": "initResultsMenu",
-  "text": "Best saved 300 (98.3%) at revision e4571a201118c5c98ed8: `char unused[8];` (fixes the 0x48 frame) and `var_v1 = 0;`. Remaining diff: `var_a1 = var_s3;` with s8 var_s3 emits sll/sra; target has a plain `move $a1,$s3` (x3 sites). Tried: s32 var_s3 scored 720 (the switch shape changed, $a0/$v0 swapped for the &D_800BBBA8 arm); u8 var_s3 scored 920 (andi instead of move). Next step: the target's three `move $a1,$s3` look like the switch assigns the case constant into one s32 that is later passed on; try writing the three cases as `var_a1 = 0x1A/0x1C/0x1B` directly (dropping var_s3), and check the sprintf arm's `lui $a0,%hi(D_800BBBA8)` register.",
-  "by": "claude-haiku-6",
-  "created_at": 1795914347.324202,
-  "score_before": 720,
-  "score_after": 720,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:28b635f39c6593bd593af7a9318139a69b54920768252268ce7f8413e43acf5c"
- },
- {
   "function": "func_800E6A94",
   "text": "Not matched. Best this claim: 3125 (revision daf60c4515ddf3638bf9; saved best 2880 is better, restore with get_candidate(base=\"saved_best\")). Findings: (1) the switch on D_80125428 needs explicit cases 0-6 (0-3 as one empty group) to emit a jump table; fewer cases gives an if-chain. (2) The jump-table base D_800CDC30 cannot be named from C, so the linker reports `.rdata+0x0` and the table load differs; this probably cannot be fixed from source. (3) Reordering case 5/6 bodies made it worse (7480), and flattening && conditions had no effect. Tried 4 variants; no improvement since 3125. Next step: resolve whether the jump-table symbol can be referenced (e.g. via a global array of the table's address) before changing the case bodies.",
   "by": "claude-haiku-4",
@@ -15068,15 +15059,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:42681ba4dc4090ce32b1bb1749c93795ea2d18ccd21bc0581150226fefa1ac7f"
  },
  {
-  "function": "initResultsMenu",
-  "text": "Best 300 (98.3%) at revision e4571a201118c5c98ed8 (s8 var_s3). Re-measured: only residual is the sign-extension `sll $v0,$s3,0x18; sra $a1,$v0,0x18` where target has `move $a1,$s3` (case 9 arm). Tried this session: s32 var_s3 -> 720 (switch layout changes, $a0/$v0 swapped, extra jumps). Not yet tried: shape where each case assigns var_a1 directly with no var_s3 temp, and u8 var_s3 with the other stores reordered. Next step: a candidate where the case-9 arm stores the constant into var_a1 directly, then compare the 'move $a0,$v0' tail.",
-  "by": "claude-haiku-5",
-  "created_at": 1795931289.688129,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:28b635f39c6593bd593af7a9318139a69b54920768252268ce7f8413e43acf5c"
- },
- {
   "function": "startMenuAnim",
   "text": "Not matched; releasing at low effort. Candidate revision fa5e5ac5c7f33981d03d scores 590 (96.8%), worse than saved best 190 (revision a2a92cb9e3147626958f, m2c-style, which fails to compile here with 'undeclared' D_80096590/D_80096574). Two compiles of the rewrite did not improve. Target dispatch is `sltiu $v0,$s6,5; jr` through jtbl_80026E68. The linker reports the last jump-table entry 4 bytes off (ROM ...f8, mine ...fc), so one case arm is laid out differently. Target has an extra `sll $v1,$s4,16; sra $v1,$v1,16; j func_800572EC+0x1c8` tail (arg4 re-extended into a shared store block) that the candidate lacks. Register drift follows: target keeps the i*0x24 index in $s0, candidate in $v0.\nNext step: rebuild the switch so the last case re-extends arg4 and jumps to the shared store block at +0x1c8, check the jump-table entries first (linker diagnostic), then registers.",
   "by": "claude-haiku-1",
@@ -15693,15 +15675,6 @@
   "score_before": 738,
   "score_after": 738,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dcbd2fbcfaf42c418d2d419ee05595809274a346f9186a53e49d0ba938dfb435"
- },
- {
-  "function": "initResultsMenu",
-  "text": "Not matched. Saved best 300 (98.3%, revision e4571a201118c5c98ed8) still stands. Tried this pass: writing the case-9 arms as `var_a1 = 0x1A/0x1C/0x1B` directly with no var_s3 (revision 3ac562fc7bb43e90f479) scores 975 and moves the `move $a1,$s3` out of place (the target's three `move $a1,$s3` sites are the case 9 arm and its join). Next step: keep the var_s3 temp (score 300) and change only the join: the target's case-9 arm ends with `move $a1,$s3` then `j` to the common `func_800E6A18` call, so try declaring var_s3 as `u8` and reading it through a `(s32)` cast at the call (the sll/sra pair comes from the s8 type on the call argument, not from the switch).",
-  "by": "claude-haiku-8",
-  "created_at": 1795932830.852215,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:28b635f39c6593bd593af7a9318139a69b54920768252268ce7f8413e43acf5c"
  },
  {
   "function": "func_800669B4",
@@ -16651,15 +16624,6 @@
   "score_before": 385,
   "score_after": 385,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e6b7d1cd15a408619ed7d16ecf48bd1e3f217bda766a0ad4d5f9da707b56d000"
- },
- {
-  "function": "initResultsMenu",
-  "text": "Not matched. Saved best 300 (98.3%), revision e4571a201118c5c98ed8. Remaining diff: target `move $a1,$s3` in the case 9 arm and its join; ours emits `sll $v0,$s3,0x18; sra $a1,$v0,0x18` because var_s3 is s8. This session: try_local_repairs (6 families) best stayed 300, the others 380\u20131735. Changing `s8 var_s3` to `s32 var_s3` gives 720 (the case-9 branch targets and the a0/v0 register for the sprintf arg move, so it is not a drop-in fix). Next step: keep the s8 var_s3 and test a variant where the sign-extension is hidden by a u8 var_s3 plus a signed cast only at the call (`var_a1 = (s8)var_s3;`), or add a join assignment `var_a1 = var_s3` after the inner switch so the s8 narrowing lands in the same register.",
-  "by": "claude-haiku-2",
-  "created_at": 1795934801.5800698,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:28b635f39c6593bd593af7a9318139a69b54920768252268ce7f8413e43acf5c"
  },
  {
   "function": "func_800477F8",
@@ -21753,15 +21717,6 @@
   "score_before": 16946,
   "score_after": 5126,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bb90f5fd22fcd9d24a234108351ebc03ec9310a36925c9d3183bf3d3325a9be3"
- },
- {
-  "function": "initResultsMenu",
-  "text": "Saved best 300 (revision e4571a201118c5c98ed8, 98.3%) retained; restore with get_candidate(base='saved_best'). Its only diff is the case-9 join: target `addu $a1,$s3,$zero` vs ours `sll $v0,$s3,0x18; sra $a1,$v0,0x18` because var_s3 is s8. Changing var_s3 to s32 (revision b625bbbbf17d842f6b83) fixes that row but scores 720: it perturbs var_a0 allocation so the `lui/addiu D_800BBBA8` goes to $v0 not $a0, the two target `move $a0,$v0` in cases 3/4 disappear, and all three arm jumps land at +0x2b4 instead of +0x2c0. Declaration order swaps (var_a0/var_a1/var_s3) had no effect (720); removing `char unused[8]` made it 732. Need a way to keep s3 full-width without moving var_a0 out of $a0.\ns8\u2192s32 var_s3 (720); declaration-order permutations (720, unchanged); removing unused[8] (732).\ns32 var_s3 removes the sll/sra pair but moves the D_800BBBA8 base from $a0 to $v0 and drops the target's two `move $a0,$v0` calls.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795947926.855344,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:28b635f39c6593bd593af7a9318139a69b54920768252268ce7f8413e43acf5c"
  },
  {
   "function": "func_800665A8",
@@ -27029,15 +26984,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
  },
  {
-  "function": "initResultsMenu",
-  "text": "Best score 300/98.3%: 186 target insns vs 187 ours; only divergence is the sign extension of s8 var_s3 when assigned to s32 var_a1 (`sll $v0,$s3,0x18; sra $a1,$v0,0x18` vs target `addu $a1,$s3,$zero` after `lui/addiu $a0,D_800BBBA8; j +0x2c4`). Keep var_s3 as s8/s16: s32 var_s3 changes the switch shape and jumps to +0x2b4 (720). All cast/type-pun variants tried were worse. Move-on limit reached.\ns8 var_s3 + `var_a1 = var_s3` (score 300, only 2 differing rows: target `addu $a1,$s3,$zero` vs ours `sll $v0,$s3,0x18; sra $a1,$v0,0x18`); six variants: s32 var_s3=720, u8 var_s3=920, (u8)var_s3=920, *(s32*)&var_s3=1416, s16 var_s3=300, (s32)(u8)var_s3=920\nNo variant improved on 300; s8/s16 var_s3 keep the target's inner-switch shape and $s3 assignment, s32/u8 change the switch and jump targets",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795980107.053629,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:28b635f39c6593bd593af7a9318139a69b54920768252268ce7f8413e43acf5c"
- },
- {
   "function": "func_8008B51C",
   "text": "Target is unmistakably unoptimised-style (frame pointer, all four args spilled, redundant reloads). Best under gcc-2.7.2-kmc/sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O0 -g is score 115; the project's -O1 profile scores 4557 and cannot match this extent. Remaining diff after 115 is exactly one extra `move $a1,$a0` plus the load/store value register ($a0 instead of $a1); everything else matches. Winning C (use with -O0 -g): Rec { char p0[4]; s32 f4; char p8[0x3C]; s32 f44; s32 f48; char p4C[0x2C]; s32 *f78; s32 f7C; s32 f80; char p84[0x1A]; u16 f9E; char pA0[6]; u16 fA6; char pA8[8]; u16 fB0; char pB2[2]; }, Rec1 { char p0[0x10]; s32 f10; char p14[4]; s32 f18; }, final assignment `((Rec *)arg0)->f4 = ((Rec *)arg0)->f80 = ((Rec1 *)({ register char *p = (char *)arg1; p += arg2 * 8; p; }))->f18;`. Tried/rejected: plain casts/array subscripts (211), `arg2 << 3` (220/125), non-register statement-expression local (frame 0x20), function-scope register var ($s0, frame growth), block-scoped register pointer ($v0/$v1), reversed chain (stores swapped), other compilers (wrong global access), -O1/-O2, -fno-strength-reduce/-fno-peephole/-fno-inline/-mips2 (no change).",
   "by": "opencode-hy4-flash-free-6",
@@ -27365,15 +27311,6 @@
   "score_before": 1185,
   "score_after": 405,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:899af04d5274e644320f171ea1ff9f82a3b59176e8dbac8903db3c11eb2f5eb6"
- },
- {
-  "function": "initResultsMenu",
-  "text": "Best 300: target addu $a1,$s3,$zero in delay slot vs baseline s8 var_s3 sll/sra. Target inner switch uses addiu $s3,$zero,imm (s32). Blocker is register allocation with s32 var_s3. Donor func_8023AE5C matched: s32 var_a0/var_a1.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795981658.916296,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:28b635f39c6593bd593af7a9318139a69b54920768252268ce7f8413e43acf5c"
  },
  {
   "function": "func_8002F73C",
@@ -29882,15 +29819,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ad5c6a351e435360bcc72737896ed18ed71ccf4d917c008345a61ab579dcea7"
  },
  {
-  "function": "initResultsMenu",
-  "text": "Best 300: target move $a1,$s3 vs ours sll/sra sign extension of s8 var_s3. s32 var_s3 regresses to 720. Exhausted casts, prototypes, compiler profiles.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795996395.848406,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:28b635f39c6593bd593af7a9318139a69b54920768252268ce7f8413e43acf5c"
- },
- {
   "function": "func_800F8178_code_800F784C",
   "text": "Best 1045. All 13 diffs are in the m=p[0x977] block: target `bnel v1,zero,end (v0=1); beqz v1,body (v0=0); beq v1,v0,store (v0=6)` with one load; candidate has `bnez`, extra `lbu v0,0x977`, `bne`, and different jump targets. Verified: removing the m2 reload regresses to 1290 (changes branch layout); inverting the store condition is score-neutral; branch_orientation/polarity families give 1790/1045. Next step: rebuild the block with a single m load and a common return that assigns v0 in each delay slot.\nremoved m2 reload; inverted m==5 store condition; branch_orientation/polarity repair families\nremove reload 1290; inversion 1045 equal; branch variants 1790/1045; best stays 1045",
   "by": "opencode-hy4-flash-free-6",
@@ -32134,15 +32062,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:6c3da25d9557811b8f6107941fe9078e071e21ccc7054b955e3d6a7da70e797c"
  },
  {
-  "function": "initResultsMenu",
-  "text": "Best 300 at revision 91d96ec224c53e49dcba: target 186 insns, candidate 187, only 2 differing rows \u2014 candidate emits `sll $v0,$s3,0x18; sra $a1,$v0,0x18` for `var_a1 = var_s3` (s8\u2192s32 sign extension) where target has plain `addu $a1,$s3,$zero`. Everything else matches, including `addiu $s3,$zero,imm` in the inner switch and `move $a0,$v0` in the other cases. This session: `s8`\u2192`s32` gives 720 (address of D_800BBBA8 moves to $v0, two `move $a0,$v0` disappear, 3 branch targets shift); `s8`\u2192`u8` gives 920 (`andi $a1,$s3,0xff`). Both confirmed worse. Prior agents exhausted casts, prototypes and compiler profiles; local repair families neutral at 300.\ns8 var_s3 baseline (300, only 2 sign-extension rows); s32 var_s3 (720); u8 var_s3 (920)\nType changes fix the two rows but break the D_800BBBA8 address register allocation and branch targets; no net gain",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796010946.551056,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:28b635f39c6593bd593af7a9318139a69b54920768252268ce7f8413e43acf5c"
- },
- {
   "function": "setupRaceObject",
   "text": "Restored saved_best rev a159a2181a82a935dad0 (score 205, gcc-2.8.1-pm-sn-as -O1, 175 insns). All 21 remaining diff rows are pure register allocation/reorder, concentrated in case 7 rows 74-108 (+case 8). Target: d*0x4B product in $a2 with adjusted quotient in $v0 (`subu $a2,$v0,$v1; bgez $a2; move $v0,$a2; addiu $v0,$a2,0xfff; sra $a2,$v0,0xc`); ours uses product in $a0 and adjusted in $a2. Second block target: hpu&3 in $a0, v>>2 in $a1, product chain in $v1; ours reversed. TESTED THIS SESSION (all no gain): joint s32->void retyping of all callees (205, zero effect); compiling m2c draft verbatim = 2665 (its gotos/breaks change branch layout and lose the shared epilogue, so do NOT start from m2c); splitting reused `v` into a second local `w` = 205, identical instructions; try_local_repairs variants (param width, signedness, declaration order) = 205; compiler_experiments: sn-n64-272-0001 (both flag sets) = 380, current -O2 = 2215, -fno-delayed-branch = 6215, -fno-schedule-insns = 205, -fno-regmove doesn't compile. Compiler map recommends 0001 but 2.8.1 is clearly right for this function.",
   "by": "opencode-hy4-flash-free-7",
@@ -33681,15 +33600,6 @@
   "score_before": 4725,
   "score_after": 4725,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:8cdbe4735795b60df3d0abf348926dc0e0d73ca736df4cee3429a6234e40f727"
- },
- {
-  "function": "initResultsMenu",
-  "text": "Matched (186 insns) by repeating `func_800E6A18(var_a0, var_a1, 0);` inside each switch arm (s32 locals) instead of one shared call after the switch; GCC cross-jumps them into the target's single tail call. An s8 var_s3 with one shared call stalls at score 300; s32 var_s3 alone regresses to 720. Prototype width for arg2 (s32 vs s8) had no effect.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796018485.9099479,
-  "score_before": 300,
-  "score_after": 0,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:28b635f39c6593bd593af7a9318139a69b54920768252268ce7f8413e43acf5c"
  },
  {
   "function": "func_800D7800",
@@ -53312,5 +53222,95 @@
   "score_before": 250,
   "score_after": 250,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:59f4cafd787ee9912288828d3909321725697900d1aff225555a57f3b0064fba"
+ },
+ {
+  "function": "initResultsMenu",
+  "text": "Best saved 300 (98.3%) at revision e4571a201118c5c98ed8: `char unused[8];` (fixes the 0x48 frame) and `var_v1 = 0;`. Remaining diff: `var_a1 = var_s3;` with s8 var_s3 emits sll/sra; target has a plain `move $a1,$s3` (x3 sites). Tried: s32 var_s3 scored 720 (the switch shape changed, $a0/$v0 swapped for the &D_800BBBA8 arm); u8 var_s3 scored 920 (andi instead of move). Next step: the target's three `move $a1,$s3` look like the switch assigns the case constant into one s32 that is later passed on; try writing the three cases as `var_a1 = 0x1A/0x1C/0x1B` directly (dropping var_s3), and check the sprintf arm's `lui $a0,%hi(D_800BBBA8)` register.",
+  "by": "claude-haiku-6",
+  "created_at": 1795914347.324202,
+  "score_before": 720,
+  "score_after": 720,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:28b635f39c6593bd593af7a9318139a69b54920768252268ce7f8413e43acf5c"
+ },
+ {
+  "function": "initResultsMenu",
+  "text": "Best 300 (98.3%) at revision e4571a201118c5c98ed8 (s8 var_s3). Re-measured: only residual is the sign-extension `sll $v0,$s3,0x18; sra $a1,$v0,0x18` where target has `move $a1,$s3` (case 9 arm). Tried this session: s32 var_s3 -> 720 (switch layout changes, $a0/$v0 swapped, extra jumps). Not yet tried: shape where each case assigns var_a1 directly with no var_s3 temp, and u8 var_s3 with the other stores reordered. Next step: a candidate where the case-9 arm stores the constant into var_a1 directly, then compare the 'move $a0,$v0' tail.",
+  "by": "claude-haiku-5",
+  "created_at": 1795931289.688129,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:28b635f39c6593bd593af7a9318139a69b54920768252268ce7f8413e43acf5c"
+ },
+ {
+  "function": "initResultsMenu",
+  "text": "Not matched. Saved best 300 (98.3%, revision e4571a201118c5c98ed8) still stands. Tried this pass: writing the case-9 arms as `var_a1 = 0x1A/0x1C/0x1B` directly with no var_s3 (revision 3ac562fc7bb43e90f479) scores 975 and moves the `move $a1,$s3` out of place (the target's three `move $a1,$s3` sites are the case 9 arm and its join). Next step: keep the var_s3 temp (score 300) and change only the join: the target's case-9 arm ends with `move $a1,$s3` then `j` to the common `func_800E6A18` call, so try declaring var_s3 as `u8` and reading it through a `(s32)` cast at the call (the sll/sra pair comes from the s8 type on the call argument, not from the switch).",
+  "by": "claude-haiku-8",
+  "created_at": 1795932830.852215,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:28b635f39c6593bd593af7a9318139a69b54920768252268ce7f8413e43acf5c"
+ },
+ {
+  "function": "initResultsMenu",
+  "text": "Not matched. Saved best 300 (98.3%), revision e4571a201118c5c98ed8. Remaining diff: target `move $a1,$s3` in the case 9 arm and its join; ours emits `sll $v0,$s3,0x18; sra $a1,$v0,0x18` because var_s3 is s8. This session: try_local_repairs (6 families) best stayed 300, the others 380\u20131735. Changing `s8 var_s3` to `s32 var_s3` gives 720 (the case-9 branch targets and the a0/v0 register for the sprintf arg move, so it is not a drop-in fix). Next step: keep the s8 var_s3 and test a variant where the sign-extension is hidden by a u8 var_s3 plus a signed cast only at the call (`var_a1 = (s8)var_s3;`), or add a join assignment `var_a1 = var_s3` after the inner switch so the s8 narrowing lands in the same register.",
+  "by": "claude-haiku-2",
+  "created_at": 1795934801.5800698,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:28b635f39c6593bd593af7a9318139a69b54920768252268ce7f8413e43acf5c"
+ },
+ {
+  "function": "initResultsMenu",
+  "text": "Saved best 300 (revision e4571a201118c5c98ed8, 98.3%) retained; restore with get_candidate(base='saved_best'). Its only diff is the case-9 join: target `addu $a1,$s3,$zero` vs ours `sll $v0,$s3,0x18; sra $a1,$v0,0x18` because var_s3 is s8. Changing var_s3 to s32 (revision b625bbbbf17d842f6b83) fixes that row but scores 720: it perturbs var_a0 allocation so the `lui/addiu D_800BBBA8` goes to $v0 not $a0, the two target `move $a0,$v0` in cases 3/4 disappear, and all three arm jumps land at +0x2b4 instead of +0x2c0. Declaration order swaps (var_a0/var_a1/var_s3) had no effect (720); removing `char unused[8]` made it 732. Need a way to keep s3 full-width without moving var_a0 out of $a0.\ns8\u2192s32 var_s3 (720); declaration-order permutations (720, unchanged); removing unused[8] (732).\ns32 var_s3 removes the sll/sra pair but moves the D_800BBBA8 base from $a0 to $v0 and drops the target's two `move $a0,$v0` calls.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795947926.855344,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:28b635f39c6593bd593af7a9318139a69b54920768252268ce7f8413e43acf5c"
+ },
+ {
+  "function": "initResultsMenu",
+  "text": "Best score 300/98.3%: 186 target insns vs 187 ours; only divergence is the sign extension of s8 var_s3 when assigned to s32 var_a1 (`sll $v0,$s3,0x18; sra $a1,$v0,0x18` vs target `addu $a1,$s3,$zero` after `lui/addiu $a0,D_800BBBA8; j +0x2c4`). Keep var_s3 as s8/s16: s32 var_s3 changes the switch shape and jumps to +0x2b4 (720). All cast/type-pun variants tried were worse. Move-on limit reached.\ns8 var_s3 + `var_a1 = var_s3` (score 300, only 2 differing rows: target `addu $a1,$s3,$zero` vs ours `sll $v0,$s3,0x18; sra $a1,$v0,0x18`); six variants: s32 var_s3=720, u8 var_s3=920, (u8)var_s3=920, *(s32*)&var_s3=1416, s16 var_s3=300, (s32)(u8)var_s3=920\nNo variant improved on 300; s8/s16 var_s3 keep the target's inner-switch shape and $s3 assignment, s32/u8 change the switch and jump targets",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795980107.053629,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:28b635f39c6593bd593af7a9318139a69b54920768252268ce7f8413e43acf5c"
+ },
+ {
+  "function": "initResultsMenu",
+  "text": "Best 300: target addu $a1,$s3,$zero in delay slot vs baseline s8 var_s3 sll/sra. Target inner switch uses addiu $s3,$zero,imm (s32). Blocker is register allocation with s32 var_s3. Donor func_8023AE5C matched: s32 var_a0/var_a1.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795981658.916296,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:28b635f39c6593bd593af7a9318139a69b54920768252268ce7f8413e43acf5c"
+ },
+ {
+  "function": "initResultsMenu",
+  "text": "Best 300: target move $a1,$s3 vs ours sll/sra sign extension of s8 var_s3. s32 var_s3 regresses to 720. Exhausted casts, prototypes, compiler profiles.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795996395.848406,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:28b635f39c6593bd593af7a9318139a69b54920768252268ce7f8413e43acf5c"
+ },
+ {
+  "function": "initResultsMenu",
+  "text": "Best 300 at revision 91d96ec224c53e49dcba: target 186 insns, candidate 187, only 2 differing rows \u2014 candidate emits `sll $v0,$s3,0x18; sra $a1,$v0,0x18` for `var_a1 = var_s3` (s8\u2192s32 sign extension) where target has plain `addu $a1,$s3,$zero`. Everything else matches, including `addiu $s3,$zero,imm` in the inner switch and `move $a0,$v0` in the other cases. This session: `s8`\u2192`s32` gives 720 (address of D_800BBBA8 moves to $v0, two `move $a0,$v0` disappear, 3 branch targets shift); `s8`\u2192`u8` gives 920 (`andi $a1,$s3,0xff`). Both confirmed worse. Prior agents exhausted casts, prototypes and compiler profiles; local repair families neutral at 300.\ns8 var_s3 baseline (300, only 2 sign-extension rows); s32 var_s3 (720); u8 var_s3 (920)\nType changes fix the two rows but break the D_800BBBA8 address register allocation and branch targets; no net gain",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796010946.551056,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:28b635f39c6593bd593af7a9318139a69b54920768252268ce7f8413e43acf5c"
+ },
+ {
+  "function": "initResultsMenu",
+  "text": "Matched (186 insns) by repeating `func_800E6A18(var_a0, var_a1, 0);` inside each switch arm (s32 locals) instead of one shared call after the switch; GCC cross-jumps them into the target's single tail call. An s8 var_s3 with one shared call stalls at score 300; s32 var_s3 alone regresses to 720. Prototype width for arg2 (s32 vs s8) had no effect.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796018485.9099479,
+  "score_before": 300,
+  "score_after": 0,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:28b635f39c6593bd593af7a9318139a69b54920768252268ce7f8413e43acf5c"
  }
 ]
