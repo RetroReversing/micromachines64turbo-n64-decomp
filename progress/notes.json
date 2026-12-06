@@ -5006,6 +5006,22 @@
   "score_after": 130
  },
  {
+  "function": "queueObjectForSort",
+  "text": "Small-model attempt at func_800E2DD0: 2 tries.\n  best 320 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 485 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 530 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1665 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 9733 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g\nTried: saved best with an int pointer local (320, same); the double constant written first (320). Gap: the target loads D_800CDA00 with one ldc1 and keeps the pointer result in s0; ours splits the double into two lwc1 and moves the result through a1. Not matched.",
+  "by": "manual-e236b739da0c410d",
+  "created_at": 1795864481.8685691,
+  "score_before": 320,
+  "score_after": 320
+ },
+ {
+  "function": "queueObjectForSort",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_800E2DD0: 2 tries.\n  best 320 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 485 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 530 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1665 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 9733 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g\nTried: saved best with an int pointer local (320, same); the double constant written first (320). Gap: the target loads D_800CDA00 with one ldc1 and keeps the pointer result in s0; ours splits the double into two lwc1 and moves the result through a1. Not matched.",
+  "by": "manual-e236b739da0c410d",
+  "created_at": 1795864483.6442869,
+  "score_before": 320,
+  "score_after": 320
+ },
+ {
   "function": "func_8004F45C",
   "text": "Small-model attempt at func_8004F45C: 2 tries.\n  best 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 340 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 340 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3495 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 6755 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g\nSaved best 130 (gcc-2.7.2-kmc -O1 -g). Target re-reads D_800B842C right after its store (lhu from memory, then sll 5 and sll 21 both from that load); ours reuses the register for sll 5 and reloads only before sll 21. Reordering the temp/temp_v1 lines (340) and moving the 851A store (775) both made it worse. No candidate beat 130.",
   "by": "manual-12a9b450285343fc",
@@ -6139,7 +6155,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:ee4fad36a591b1e9fc7030fea05556b845cece414a8d9e82a29dc317a3d995bc"
  },
  {
-  "function": "func_8002C71C",
+  "function": "pollControllerInput",
   "text": "Matched with revision 4284ad6b511c1abc604f. Two \u00b110 clamps on s8 fields at offsets 2/3 of the 6-byte controller record and s32 fields at offsets 0/4 of the 8-byte record: write as `if (v>=0xB){t=field-0xA; field=t+v;} else if (v<-0xA){t=field+0xA; field=t+v;}` with explicit `var_v0`/`var_v0_2` temporaries. Inline `field \u00b1 0xA + v` lets GCC commute the add; m2c's goto-into-else shape inverts the first branch and adds a reload.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795905581.677432,
@@ -6625,6 +6641,15 @@
   "created_at": 1795912611.9536052,
   "score_before": 2349,
   "score_after": 2349
+ },
+ {
+  "function": "advanceMarkerWaypoint",
+  "text": "Not matched. Best candidate scores 1106 (saved best 654 from an earlier attempt). Target is a 95-insn function with a 0x40 frame: ra at 0x38, s0-s3 saved at 0x28-0x34, the frame struct (3 s16 at sp+0x20..0x24) and three s32 words at sp+0x10/0x14/0x18. Target stores sp+0x10/0x14/0x18 as words and then reads halfwords at +0x12/+0x16/+0x1A to write arg0+0x30/0x32/0x34 (low half of the word). Our draft has the wrong stack layout (ra at 0x3c), so the layout is the first thing to fix. Source notes: idx = u16(0x88)+1 stored back; if u16(0x8A) < idx then 0x88 = u16(0x86); off = idx*8; src = *(s16**)(arg0+0x4C) reloaded three times in the target; the three table reads are lh from D_800BE272/270/274 + off, minus src[1]/src[0]/src[2]. Then func_80049630(-s2, s0) into frame.f24, func_8004AAC0(&frame, arg0+0x60). Finally arg0+0x0/4/8 = src[i]<<8 and arg0+0x10/14/18 = arg0[0/4/8] / 256 (signed, s32), arg0+0x3C = 0 (s16), arg0+0x82 = 0x80. Next step: try declaring the frame struct and the sp words in the same order as the target, or try compiler_experiments for the frame layout; check the candidate with last_diff for the ra and stack-slot rows first.",
+  "by": "claude-haiku-1",
+  "created_at": 1795912930.7612789,
+  "score_before": 654,
+  "score_after": 654,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:bea2ca72b7ac7753f425182354d71e4ce7f274ecdb5f6371ea0197aecdc511c2"
  },
  {
   "function": "func_800DBE68",
@@ -12306,6 +12331,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ab23ac2fc3507b68a2f10e16a13379f33739af7c3c363f8bd5a23560da679a41"
  },
  {
+  "function": "advanceMarkerWaypoint",
+  "text": "Compiles now (header fix). Best stays 654 (93%, revision 884471d06544d50072f7 ; the original candidate). Tried: sp10[3] with sp18 folded in -> 679; sp10[4] on that -> 679 (no effect). Target struct __repair_frame sits at sp+0x20 (addiu $a0,$sp,0x20) while ours lands at sp+0x10; target reads lhu 0x12($sp) x3. Next step: force the frame struct above a 16-byte s32 block (e.g. one larger local or sp10 of 4 words plus a dummy struct field) and check whether the lhu reads come from the struct itself.\nsp10[3] with sp18 folded into sp10[2]; sp10[4] variant\n679, worse than saved 654; no change for sp10[4]",
+  "by": "claude-haiku-7",
+  "created_at": 1795921346.635479,
+  "score_before": 654,
+  "score_after": 654,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bea2ca72b7ac7753f425182354d71e4ce7f274ecdb5f6371ea0197aecdc511c2"
+ },
+ {
   "function": "func_800E4120",
   "text": "Clean rewrite from the asm (signature: u8 *arg0, s16 arg1, s16 arg2, s16 arg3 (modified in place as the loop var), u16 arg4; D_8012502A read as s16 D_8012502A[-1..1]). Best clean candidate: rev d8fb9e22b30b76dc051b, score 890 (saved best 770 is the older messy candidate, still the one to beat). Findings: (1) target keeps arg3 in $s1 and reuses it directly, so modifying the parameter is correct (a separate local adds a `move`). (2) Target loads *(arg0+0xA8) once into a temp for the first compare (lw; move; sra) and reloads it for the second block (lw in the second if) \u2014 the local `t` gets this roughly right but the loop/second-block loads still differ in register and order. (3) Remaining diffs: register allocation (target arg0 in $s2, arg2 in $s3, arg3 in $s1), and the `beql` vs `beqz` form on the second if. Tried: a `v` temp copy of arg3 (1250), modifying arg3 directly (910), temp t for the first load (890). Next step: keep the `t` version, move arg3 to be the loop var of a single `s16` param and try ordering the second if's load before the first loop body, or try the `(int)` casts on the loop conditions as `(s16)` to match the sign-extend sequence; also check the trailing `sh $zero,0xBC` is in the shared tail (target jumps into a shared tail at the final call).",
   "by": "claude-haiku-5",
@@ -12393,6 +12427,15 @@
   "score_before": 5075,
   "score_after": 4560,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
+ },
+ {
+  "function": "queueObjectForSort",
+  "text": "Best 320 (96.6%) at revision 5a7cf76e105b06822a33. Fixed: branch compare reads the field first (`*((u32 *)(arg0+0x30)) > D_800B2D78`; the swapped form scored 400). Left: (1) D_800CDA00 is emitted as two lwc1 where the target has one ldc1 $f2,%lo(D_800CDA00)($at); the extern f64 and the pointer read both give the same output. (2) var_s0 sits in $a1 where the target uses $s0 (move $s0,$v0 after the call), a register-only difference. Tried and worse: (f64)var_s0 without the f32 cast (620, cvt.d.w vs cvt.s.w+cvt.d.s). Next step: try a float local for the (f32) var_s0 step, or read the field through a local s32 so the value is live across the call in $s0; leave the ldc1 for last.",
+  "by": "claude-haiku-1",
+  "created_at": 1795921490.944692,
+  "score_before": 320,
+  "score_after": 320,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a99cc5b180160f86e41c56d62cbacd6502be0db03c92f309301dd09293802f93"
  },
  {
   "function": "initRaceStage",
@@ -12930,6 +12973,15 @@
   "score_after": 1365
  },
  {
+  "function": "advanceMarkerWaypoint",
+  "text": "Releasing without a further compile: this session is at low effort and the frame-layout change needs a larger rewrite of the stack struct than the local repairs allow. Saved best 654 (rev 884471d06544d50072f7) is still the starting point. Local repairs gave no gain: (void)&temp_s0 scored 2388, the u16 f20 and reordered-struct variants stayed at 654. Next step for the next agent: rebuild the frame to the target's 0x40 layout (ra at 0x38, s0..s3 at 0x28..0x34, struct at sp+0x20, words at sp+0x10/0x14/0x18), then recheck the lhu $v1 register on 0x88($s3).",
+  "by": "claude-haiku-5",
+  "created_at": 1795922309.5143318,
+  "score_before": 654,
+  "score_after": 654,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bea2ca72b7ac7753f425182354d71e4ce7f274ecdb5f6371ea0197aecdc511c2"
+ },
+ {
   "function": "emitCirclePoly",
   "text": "Best 1020 (92%) at revision 096aac54bff27a8d8905: clean rewrite of the m2c draft (s16 x with the 0x1000 wrap loops, /57 index into f32 tables, 0x24-byte record writes). The key fix was `if (arg7 == 0) x = arg0-0x200; else x = arg0+0x200;` (1240 -> 1020). Remaining diffs: target has no `sll/sra 16` after the first wrap loop that ours adds (on the x/57 path), and the lwc1 of D_80096F30 / lui of D_800CD8B8 order differs. Tried with no gain: (s16)(x/57) cast, early `u8 *src = arg4;`. Next step: try `D_800CD8B8 * *(f32*)(...)` operand order, or drop the (s16) cast on x and use s32 x with a single (s16) cast at the store.",
   "by": "claude-haiku-3",
@@ -13052,6 +13104,15 @@
   "score_before": 3885,
   "score_after": 2885,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9d048196b989bec2e8a3f1004ed39b8603e51f9aea9705a0cce60d2caf73ae22"
+ },
+ {
+  "function": "queueObjectForSort",
+  "text": "Stalled at 320 (96.6%). Tried: explicit -g via try_compiler (no change); casting D_800CDA00 to (f64) in the add (no change, revision fe2d04f425adc57cbd2e). The f64 global still loads as two lwc1 where the target has one ldc1, and the var_s0 register ($s0 vs $a1) follows from that. Not closer after 3 compiles in this claim. Next step: force an 8-byte-aligned double load (e.g. read D_800CDA00 through a `*(f64 *)` pointer to a u64 extern) and recheck; if still two lwc1, treat the f64 access as a compiler-profile question.",
+  "by": "claude-haiku-2",
+  "created_at": 1795922486.355992,
+  "score_before": 320,
+  "score_after": 320,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a99cc5b180160f86e41c56d62cbacd6502be0db03c92f309301dd09293802f93"
  },
  {
   "function": "updateTableFillPhase",
@@ -14952,6 +15013,15 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:083fcaf84f8d55a046356b6cb8969abb69170f8f11b092d4b1addbab84ec64b6"
+ },
+ {
+  "function": "queueObjectForSort",
+  "text": "Best C (rev 7a49f9d02790eb9f5343) is semantically complete: target's single `ldc1 $f2,D_800CDA00` requires compiler sn-n64-272-0001-as0004 (default 0001 emits two lwc1 and caps at 320; as0004 scores 20). Remaining 4 rows under as0004: var_s0 in $a1 instead of $s0 (move after func_800E3130, mtc1, mfc1 x2). suggest() cannot be filed because the trial isn't an exact 0. Many sibling functions already use as0004.\nas0004 profile + aligned(8)/(16) extern, do{}while fence, temp/result locals, u32/register var_s0, -fno-schedule-insns2/-fno-gcse\ndefault profile 320; as0004 20 (only 4 $a1-vs-$s0 rows); all source tweaks left 20 unchanged",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795932000.719861,
+  "score_before": 320,
+  "score_after": 320,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a99cc5b180160f86e41c56d62cbacd6502be0db03c92f309301dd09293802f93"
  },
  {
   "function": "accumulateElapsedTime",
@@ -54715,75 +54785,5 @@
   "score_before": 1460,
   "score_after": 1400,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
- },
- {
-  "function": "advanceMarkerWaypoint",
-  "text": "Not matched. Best candidate scores 1106 (saved best 654 from an earlier attempt). Target is a 95-insn function with a 0x40 frame: ra at 0x38, s0-s3 saved at 0x28-0x34, the frame struct (3 s16 at sp+0x20..0x24) and three s32 words at sp+0x10/0x14/0x18. Target stores sp+0x10/0x14/0x18 as words and then reads halfwords at +0x12/+0x16/+0x1A to write arg0+0x30/0x32/0x34 (low half of the word). Our draft has the wrong stack layout (ra at 0x3c), so the layout is the first thing to fix. Source notes: idx = u16(0x88)+1 stored back; if u16(0x8A) < idx then 0x88 = u16(0x86); off = idx*8; src = *(s16**)(arg0+0x4C) reloaded three times in the target; the three table reads are lh from D_800BE272/270/274 + off, minus src[1]/src[0]/src[2]. Then func_80049630(-s2, s0) into frame.f24, func_8004AAC0(&frame, arg0+0x60). Finally arg0+0x0/4/8 = src[i]<<8 and arg0+0x10/14/18 = arg0[0/4/8] / 256 (signed, s32), arg0+0x3C = 0 (s16), arg0+0x82 = 0x80. Next step: try declaring the frame struct and the sp words in the same order as the target, or try compiler_experiments for the frame layout; check the candidate with last_diff for the ra and stack-slot rows first.",
-  "by": "claude-haiku-1",
-  "created_at": 1795912930.7612789,
-  "score_before": 654,
-  "score_after": 654,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:bea2ca72b7ac7753f425182354d71e4ce7f274ecdb5f6371ea0197aecdc511c2"
- },
- {
-  "function": "advanceMarkerWaypoint",
-  "text": "Compiles now (header fix). Best stays 654 (93%, revision 884471d06544d50072f7 ; the original candidate). Tried: sp10[3] with sp18 folded in -> 679; sp10[4] on that -> 679 (no effect). Target struct __repair_frame sits at sp+0x20 (addiu $a0,$sp,0x20) while ours lands at sp+0x10; target reads lhu 0x12($sp) x3. Next step: force the frame struct above a 16-byte s32 block (e.g. one larger local or sp10 of 4 words plus a dummy struct field) and check whether the lhu reads come from the struct itself.\nsp10[3] with sp18 folded into sp10[2]; sp10[4] variant\n679, worse than saved 654; no change for sp10[4]",
-  "by": "claude-haiku-7",
-  "created_at": 1795921346.635479,
-  "score_before": 654,
-  "score_after": 654,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bea2ca72b7ac7753f425182354d71e4ce7f274ecdb5f6371ea0197aecdc511c2"
- },
- {
-  "function": "advanceMarkerWaypoint",
-  "text": "Releasing without a further compile: this session is at low effort and the frame-layout change needs a larger rewrite of the stack struct than the local repairs allow. Saved best 654 (rev 884471d06544d50072f7) is still the starting point. Local repairs gave no gain: (void)&temp_s0 scored 2388, the u16 f20 and reordered-struct variants stayed at 654. Next step for the next agent: rebuild the frame to the target's 0x40 layout (ra at 0x38, s0..s3 at 0x28..0x34, struct at sp+0x20, words at sp+0x10/0x14/0x18), then recheck the lhu $v1 register on 0x88($s3).",
-  "by": "claude-haiku-5",
-  "created_at": 1795922309.5143318,
-  "score_before": 654,
-  "score_after": 654,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bea2ca72b7ac7753f425182354d71e4ce7f274ecdb5f6371ea0197aecdc511c2"
- },
- {
-  "function": "queueObjectForSort",
-  "text": "Small-model attempt at func_800E2DD0: 2 tries.\n  best 320 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 485 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 530 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1665 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 9733 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g\nTried: saved best with an int pointer local (320, same); the double constant written first (320). Gap: the target loads D_800CDA00 with one ldc1 and keeps the pointer result in s0; ours splits the double into two lwc1 and moves the result through a1. Not matched.",
-  "by": "manual-e236b739da0c410d",
-  "created_at": 1795864481.8685691,
-  "score_before": 320,
-  "score_after": 320
- },
- {
-  "function": "queueObjectForSort",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_800E2DD0: 2 tries.\n  best 320 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 485 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 530 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1665 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 9733 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g\nTried: saved best with an int pointer local (320, same); the double constant written first (320). Gap: the target loads D_800CDA00 with one ldc1 and keeps the pointer result in s0; ours splits the double into two lwc1 and moves the result through a1. Not matched.",
-  "by": "manual-e236b739da0c410d",
-  "created_at": 1795864483.6442869,
-  "score_before": 320,
-  "score_after": 320
- },
- {
-  "function": "queueObjectForSort",
-  "text": "Best 320 (96.6%) at revision 5a7cf76e105b06822a33. Fixed: branch compare reads the field first (`*((u32 *)(arg0+0x30)) > D_800B2D78`; the swapped form scored 400). Left: (1) D_800CDA00 is emitted as two lwc1 where the target has one ldc1 $f2,%lo(D_800CDA00)($at); the extern f64 and the pointer read both give the same output. (2) var_s0 sits in $a1 where the target uses $s0 (move $s0,$v0 after the call), a register-only difference. Tried and worse: (f64)var_s0 without the f32 cast (620, cvt.d.w vs cvt.s.w+cvt.d.s). Next step: try a float local for the (f32) var_s0 step, or read the field through a local s32 so the value is live across the call in $s0; leave the ldc1 for last.",
-  "by": "claude-haiku-1",
-  "created_at": 1795921490.944692,
-  "score_before": 320,
-  "score_after": 320,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a99cc5b180160f86e41c56d62cbacd6502be0db03c92f309301dd09293802f93"
- },
- {
-  "function": "queueObjectForSort",
-  "text": "Stalled at 320 (96.6%). Tried: explicit -g via try_compiler (no change); casting D_800CDA00 to (f64) in the add (no change, revision fe2d04f425adc57cbd2e). The f64 global still loads as two lwc1 where the target has one ldc1, and the var_s0 register ($s0 vs $a1) follows from that. Not closer after 3 compiles in this claim. Next step: force an 8-byte-aligned double load (e.g. read D_800CDA00 through a `*(f64 *)` pointer to a u64 extern) and recheck; if still two lwc1, treat the f64 access as a compiler-profile question.",
-  "by": "claude-haiku-2",
-  "created_at": 1795922486.355992,
-  "score_before": 320,
-  "score_after": 320,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a99cc5b180160f86e41c56d62cbacd6502be0db03c92f309301dd09293802f93"
- },
- {
-  "function": "queueObjectForSort",
-  "text": "Best C (rev 7a49f9d02790eb9f5343) is semantically complete: target's single `ldc1 $f2,D_800CDA00` requires compiler sn-n64-272-0001-as0004 (default 0001 emits two lwc1 and caps at 320; as0004 scores 20). Remaining 4 rows under as0004: var_s0 in $a1 instead of $s0 (move after func_800E3130, mtc1, mfc1 x2). suggest() cannot be filed because the trial isn't an exact 0. Many sibling functions already use as0004.\nas0004 profile + aligned(8)/(16) extern, do{}while fence, temp/result locals, u32/register var_s0, -fno-schedule-insns2/-fno-gcse\ndefault profile 320; as0004 20 (only 4 $a1-vs-$s0 rows); all source tweaks left 20 unchanged",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795932000.719861,
-  "score_before": 320,
-  "score_after": 320,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a99cc5b180160f86e41c56d62cbacd6502be0db03c92f309301dd09293802f93"
  }
 ]

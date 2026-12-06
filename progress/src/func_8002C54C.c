@@ -1,5 +1,5 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
-extern int D_8009B740;
+extern int contPollCount;
 extern int D_8009B744;
 s32 func_8002C4BC();
 s32 osContInit();
@@ -14,7 +14,7 @@ extern char D_8009B682[];
 extern char D_8009B684[];
 extern char D_8009B686[];
 extern char D_8009B688[];
-extern char D_8009B750[];
+extern char contConnectedMask[];
 extern char pfsHandle[];
 
 void func_8002C54C(void) {
@@ -23,8 +23,8 @@ void func_8002C54C(void) {
     s32 var_a0;
     s32 var_v0;
 
-    osContInit(pfsHandle, D_8009B750, D_8009B750 - 0x118);
-    { u8 *p; do { p = (u8 *) &D_8009B740; } while (0); *(s32 *) p = 0; *(s32 *) (p + 0x4) = 0; }
+    osContInit(pfsHandle, contConnectedMask, contConnectedMask - 0x118);
+    { u8 *p; do { p = (u8 *) &contPollCount; } while (0); *(s32 *) p = 0; *(s32 *) (p + 0x4) = 0; }
     var_a0 = 0;
     do {
         temp_v0 = ((var_a0 * 2) + var_a0) * 8;

@@ -1,6 +1,6 @@
 extern u8 D_8009A668[];
-extern char D_8009B668[];
-extern u8 D_8009B750;
+extern char contPadData[];
+extern u8 contConnectedMask;
 
 void func_8002C698(void) {
     s32 var_v0;
@@ -10,7 +10,7 @@ void func_8002C698(void) {
 
     var_a1 = 0;
     do {
-        if (((s32) (*(u8 *)((s8 *)D_8009B668 + 0xE8)) >> var_a1) & 1) {
+        if (((s32) (*(u8 *)((s8 *)contPadData + 0xE8)) >> var_a1) & 1) {
             temp_a0 = (u16 *)(D_8009A668 + 0x1000) + var_a1 * 3;
             temp_v1 = *temp_a0;
             if ((temp_v1 & 0xC00) == 0xC00) {

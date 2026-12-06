@@ -18,8 +18,8 @@ typedef struct {
     s32 pad;
     u8 flag;
 } State740;
-extern State740 D_8009B740;
-extern struct { signed char value; } D_8009B750;
+extern State740 contPollCount;
+extern struct { signed char value; } contConnectedMask;
 s32 updateRacerSlotFlags();
 extern char D_8009B648[];
 extern char D_8009B64A[];
@@ -36,9 +36,9 @@ s32 *func_8002CBA0(void) {
     s32 current;
     s32 previous;
 
-    D_8009B740.delta = D_8009B740.cur - D_8009B740.prev;
-    D_8009B740.prev = D_8009B740.cur;
-    D_8009B740.flag = 0;
+    contPollCount.delta = contPollCount.cur - contPollCount.prev;
+    contPollCount.prev = contPollCount.cur;
+    contPollCount.flag = 0;
     var_s0 = 0;
     do {
         updateRacerSlotFlags(var_s0);
@@ -48,7 +48,7 @@ s32 *func_8002CBA0(void) {
         *(s16 *)(D_8009B658 + temp_v0) = *(u16 *)(D_8009B648 + temp_v0);
         *(D_8009B65A + temp_v0) = *(D_8009B64A + temp_v0);
         if (*(D_8009B64B + temp_v0) == 0) {
-            D_8009B750.value |= 1 << var_s0;
+            contConnectedMask.value |= 1 << var_s0;
         }
         var_s0 += 1;
     } while (var_s0 < 4U);
