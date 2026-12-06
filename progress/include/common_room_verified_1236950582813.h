@@ -44,3 +44,12 @@ typedef struct {
     u8 unk1C;
     s8 pad1B[3];
 } InitEntry32;
+
+typedef struct {
+    s32 posX;
+    s32 posZ;
+    s32 curvature;
+    s16 apexDist;
+    s16 range;
+    s8 valid;
+} TrackProbe;

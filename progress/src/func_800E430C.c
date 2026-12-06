@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_800E4350();
+s32 updateTrackProbe();
 
 void func_800E430C(s32 arg0, s32 *arg1, s16 arg2) {
     s32 temp_v1;
@@ -23,5 +23,5 @@ void func_800E430C(s32 arg0, s32 *arg1, s16 arg2) {
     if (var_a0 >= 0x800) {
         var_a0 -= 0xFFF;
     }
-    func_800E4350(temp_v1 + var_a0, arg1, arg2);
+    updateTrackProbe(temp_v1 + var_a0, arg1, arg2);
 }

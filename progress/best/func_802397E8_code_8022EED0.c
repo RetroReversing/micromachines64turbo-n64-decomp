@@ -315,7 +315,7 @@ block_92:
                 menu->curr = 6;
                 {
 
-                    if (*(volatile u8 *)(D_8025A7B4 + (u32)D_8025A7B0) != 0) {
+                    if (D_8025A7B0[temp_s0_2] != 0) {
                         menu->next = 9;
                     } else {
                         *next = 0x10;

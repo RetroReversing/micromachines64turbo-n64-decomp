@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_800E430C(s16, void *, s32);        /* extern */
-s32 func_800E4350(s16, void *, s32);        /* extern */
+s32 updateTrackProbe(s16, void *, s32);        /* extern */
 extern s32 D_80093264;
 extern u8 D_8010066B;
 extern s16 D_80125028;
@@ -37,8 +37,8 @@ s32 __repair_phase_temp_s0;
     (*(u16 *)((s8 *)arg0 + 0x74)) = var_a0;
     if (D_8010066B != 0)
     {
-      func_800E4350((*(s16 *)((s8 *)&D_8012502A + 0)), arg0 + 0x80, 0x46);
-      func_800E4350((*(s16 *)((s8 *)&D_8012502A + 2)), arg0 + 0x94, 0x46);
+      updateTrackProbe((*(s16 *)((s8 *)&D_8012502A + 0)), arg0 + 0x80, 0x46);
+      updateTrackProbe((*(s16 *)((s8 *)&D_8012502A + 2)), arg0 + 0x94, 0x46);
       var_a0_2 = (*(s16 *)((s8 *)&D_8012502A + (-2)));
       var_a1 = arg0 + 0xA8;
       goto block_10;
@@ -46,16 +46,16 @@ s32 __repair_phase_temp_s0;
     if ((*(u8 *)((s8 *)arg0 + 0x68)) != 0)
     {
       do { temp_s0 = (var_a0 & 0xFFFF) * 3; } while (0);
-      func_800E4350(*(&D_8012502A + temp_s0), arg0 + 0x80, 0x46);
-      func_800E4350(*(&D_8012502C + temp_s0), arg0 + 0x94, 0x46);
+      updateTrackProbe(*(&D_8012502A + temp_s0), arg0 + 0x80, 0x46);
+      updateTrackProbe(*(&D_8012502C + temp_s0), arg0 + 0x94, 0x46);
       func_800E430C(*(&D_80125028 + temp_s0), arg0 + 0xA8, 0x46);
       (*(u8 *)((s8 *)arg0 + 0x68)) = 0U;
     }
     else
     {
       do { __repair_phase_temp_s0 = (var_a0 & 0xFFFF) * 3; } while (0);
-      func_800E4350(*(&D_8012502A + __repair_phase_temp_s0), arg0 + 0x80, 0x46);
-      func_800E4350(*(&D_8012502C + __repair_phase_temp_s0), arg0 + 0x94, 0x46);
+      updateTrackProbe(*(&D_8012502A + __repair_phase_temp_s0), arg0 + 0x80, 0x46);
+      updateTrackProbe(*(&D_8012502C + __repair_phase_temp_s0), arg0 + 0x94, 0x46);
       var_a0_2 = *(&D_80125028 + __repair_phase_temp_s0);
       var_a1 = arg0 + 0xA8;
       block_10:
