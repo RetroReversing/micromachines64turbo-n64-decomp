@@ -16,15 +16,15 @@ M2C_UNK updateHeadingVector();                            /* extern */
 M2C_UNK advanceTrackObjectPhase(void *);                      /* extern */
 extern void *trackObjectList;
 
-void func_80067230(void) {
-    void *var_s0;
+/* Updates the heading vector, then advances the phase of every record in the trackObjectList linked list (next pointer at +8). */ void updateTrackObjects(void) {
+    void *record;
 
     updateHeadingVector();
-    var_s0 = trackObjectList;
-    if (var_s0 != NULL) {
+    record = trackObjectList;
+    if (record != NULL) {
         do {
-            advanceTrackObjectPhase(var_s0);
-            var_s0 = M2C_FIELD(var_s0, M2C_UNK **, 8);
-        } while (var_s0 != NULL);
+            advanceTrackObjectPhase(record);
+            record = M2C_FIELD(record, M2C_UNK **, 8);
+        } while (record != NULL);
     }
 }
