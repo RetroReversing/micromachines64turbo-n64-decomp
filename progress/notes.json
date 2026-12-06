@@ -3118,6 +3118,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:b8f4d92371d4b0aa8a8197f34b65971ea46f5faf8b43efd25f71402362a78ef7"
  },
  {
+  "function": "fillGroupSlotFlags",
+  "text": "Frame needs an 8-byte local the source lacks; the saved best uses a volatile phantom. Clean rewrite at 1080, not pursued.",
+  "by": "manual-ea6e083508cd422e",
+  "created_at": 1795723889.1547039,
+  "score_before": 265,
+  "score_after": 265,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:628be21f2a028ba6854dfa3d834492b7facf3b43f9209e39a4f0481d37200b9e"
+ },
+ {
   "function": "func_80243F00_code_80243F00",
   "text": "mm-h15 (Haiku): the body matches at 2 (saved best, gcc-2.7.2-kmc -O1 profile as listed). Only the stack rows differ: the target keeps the two address-taken scalars (sp18 at 0x18, sp5C at 0x5C) low and a 0x200-byte frame; every clean declaration order (and scoped blocks) puts them at 0x210/0x214. Reaching the frame needs a padding array (char frame_pad[504]) that Haiku rules forbid. Stall at 2, a frame-layout problem.",
   "by": "manual-4254ab6099b04ce7",
@@ -9538,6 +9547,15 @@
   "score_before": 1990,
   "score_after": 1760,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
+ },
+ {
+  "function": "fillGroupSlotFlags",
+  "text": "Not matched. Best measured: 485 (90.3%) at revision ccefd1908e9a69c4fdd4 under sn-n64-272-0001. Key findings: the target keeps 4 saved regs (ra, s0-s2) with frame 0x28, so the function needs a `volatile u64 pad;` phantom local; D_80096A0C is read once into a register for s2 and p[0x2950] is loaded once into a register before the branch, passed as arg, and used as the table index; the loop reloads D_80096A0C per call. Using s32 for n and k was the step that worked (850 -> 485). Remaining difference: the target puts `move $s0,$zero` (loop counter init) in the beqz delay slot after the branch; ours hoists it before the branch and leaves a nop.\nvolatile u64 pad phantom, p/s2 pointer locals, k and n as s32, for loop over i\n485 (90.3%); only the loop counter init placement differs (target: move $s0,$zero in beqz delay slot)",
+  "by": "claude-haiku-1",
+  "created_at": 1795917646.762218,
+  "score_before": 1879,
+  "score_after": 485,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:628be21f2a028ba6854dfa3d834492b7facf3b43f9209e39a4f0481d37200b9e"
  },
  {
   "function": "updateRaceEndMenuFrame",
@@ -19896,7 +19914,7 @@
   "score_after": 8094
  },
  {
-  "function": "getSlotAssetIndex",
+  "function": "getRacerAssetIndex",
   "text": "Compiled one structured guess (score 3105, 40 vs 40 insns, control-flow order differs). Target: lbu 0x6A / beqz; lw D_80093268 / bnez; lbu 0x71 / beqz; lbu 0x70 then compare with 7 and 0xB; table path uses sll by 2 then (idx*5)<<4 indexing into D_800942EC plus D_80093278 offset, final lbu. The first branch order in my C is wrong (the target's first beqz goes to the 0xE-return block, not the table block). Next step: restructure the early-return condition as nested ifs matching beqz/bnez order before tuning the table index expression.",
   "by": "claude-haiku-1",
   "created_at": 1795945926.651825,
@@ -20483,7 +20501,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3844eabd6141b6f084f43313548d976ce96fd93e08acfb1b99e565933c32c206"
  },
  {
-  "function": "getSlotAssetIndex",
+  "function": "getRacerAssetIndex",
   "text": "Best candidate is revision de247666205c938c025f, score 730 (39 vs 40 insns). Declared D_80096A0C as void* and used u8 field loads at 0x6A/0x70/0x71/0x75. The 0x70==7 / 0xB chain now compiles correctly with goto blocks. Remaining differences: (1) row 13 target is `bne $v1,$v0,0x98` after the 0xB compare, while my code emits `beq`; the 70==0xB test should jump to the table with bne. (2) The table path: the target computes idx=(arg0*5)<<4, adds D_800942EC, then adds D_80093278 and loads lbu from (v1). My version loads D_80093278 into $at first. (3) The variant with `(s32)D_800942EC` in the index expression changed nothing (same 730). Tried: a version with switch-like ifs scored 1530, and the first version scored 2125.\ngoto-block version with 70==7 beq to block_75, `if (temp_v1 != 0xB) goto table;` fallthrough to block_75\nscored 730 (39 vs 40 insns); the 0xB compare still emits beq not bne, and the table base is loaded into $at before the index add",
   "by": "claude-haiku-5",
   "created_at": 1795946926.144346,
@@ -24447,7 +24465,7 @@
   "score_after": 2643
  },
  {
-  "function": "getSlotAssetIndex",
+  "function": "getRacerAssetIndex",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1900 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (another optimisation level of its compiler), 2365 under its own settings (the saved C: 1785); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795831920.859199,
@@ -25231,7 +25249,7 @@
   "score_after": 1272
  },
  {
-  "function": "getSlotAssetIndex",
+  "function": "getRacerAssetIndex",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2435 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (another optimisation level of its compiler), 2900 under its own settings (the saved C: 1655); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795887260.368704,
@@ -56086,21 +56104,12 @@
   "score_after": 941
  },
  {
-  "function": "fillGroupSlotFlags",
-  "text": "Frame needs an 8-byte local the source lacks; the saved best uses a volatile phantom. Clean rewrite at 1080, not pursued.",
-  "by": "manual-ea6e083508cd422e",
-  "created_at": 1795723889.1547039,
-  "score_before": 265,
-  "score_after": 265,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:628be21f2a028ba6854dfa3d834492b7facf3b43f9209e39a4f0481d37200b9e"
- },
- {
-  "function": "fillGroupSlotFlags",
-  "text": "Not matched. Best measured: 485 (90.3%) at revision ccefd1908e9a69c4fdd4 under sn-n64-272-0001. Key findings: the target keeps 4 saved regs (ra, s0-s2) with frame 0x28, so the function needs a `volatile u64 pad;` phantom local; D_80096A0C is read once into a register for s2 and p[0x2950] is loaded once into a register before the branch, passed as arg, and used as the table index; the loop reloads D_80096A0C per call. Using s32 for n and k was the step that worked (850 -> 485). Remaining difference: the target puts `move $s0,$zero` (loop counter init) in the beqz delay slot after the branch; ours hoists it before the branch and leaves a nop.\nvolatile u64 pad phantom, p/s2 pointer locals, k and n as s32, for loop over i\n485 (90.3%); only the loop counter init placement differs (target: move $s0,$zero in beqz delay slot)",
-  "by": "claude-haiku-1",
-  "created_at": 1795917646.762218,
-  "score_before": 1879,
-  "score_after": 485,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:628be21f2a028ba6854dfa3d834492b7facf3b43f9209e39a4f0481d37200b9e"
+  "function": "func_80064668",
+  "text": "27 final-loop register differences remain at 135. First-command cursor alias ties unchanged; separate typed rectangle packet regresses to 615. A 63-combination scope/carrier probe did not improve. Next step: stage rectangle invariant packed X words in explicit temporaries in separate scopes after the TLUT command constants, checking t1\u2013t4 allocation.\nCursor alias, typed rectangle packet, loop carrier widths, and combined scope edits.\nBest remains 135 and register-only.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796541540.743586,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:ccbe24a27a8f044dde26cba034f560060b629f083030db7ff63e6534a61a7e83"
  }
 ]

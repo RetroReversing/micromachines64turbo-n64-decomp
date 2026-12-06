@@ -1,4 +1,4 @@
-s16 getSlotAssetIndex();
+s16 getRacerAssetIndex();
 s32 heapAlloc();
 extern s32 dmaHeapTop;
 extern void *gameState;
@@ -16,7 +16,7 @@ void allocSlotAssetBuffer(s32 arg0, s32 arg1, s32 arg2) {
     if (slotCount != 0) {
         do {
             s32 tmp;
-            assetIndex = (s16)getSlotAssetIndex(slot);
+            assetIndex = (s16)getRacerAssetIndex(slot);
             { s32 base; do { base = assetRomAddrs; } while (0); byteOffset = assetIndex * 4; arg2 = *(s32 *)(byteOffset + base); }
             halfIndex = (assetIndex *= 2);
             if (arg2 != 0) {

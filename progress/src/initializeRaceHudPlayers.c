@@ -7,7 +7,7 @@ s32 assignRacerSlots();
 s32 randomRoll32000();
 s32 func_80059094();
 s32 func_8006D630();
-s32 func_800EB9F4(void *, u8, u8);
+s32 initRacerHudEntry(void *, u8, u8);
 s32 func_800EBABC(void);
 s32 layoutRaceHudPlayer(s32);
 extern s32 raceObjectCount;
@@ -102,7 +102,7 @@ inline static void *inline_fn_r(s32 off, s32 base)
           hudRank = getRacerPlace(playerIndex) & 0xFF;
         }
         *((s16 *) (((s8 *) playerHud) + 0x1E)) = hudRank;
-        func_800EB9F4(playerHud, ((struct __rows_D_80096A0C_10 *) gameState)->e[playerIndex].mc, ((struct __rows_D_80096A0C_10 *) gameState)->e[playerIndex].mb);
+        initRacerHudEntry(playerHud, ((struct __rows_D_80096A0C_10 *) gameState)->e[playerIndex].mc, ((struct __rows_D_80096A0C_10 *) gameState)->e[playerIndex].mb);
       }
       *((s8 *) (((s8 *) playerHud) + 0x7E)) = 0;
       lapCount = randomRoll32000();

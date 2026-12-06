@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s8 getSlotAssetIndex();
+s8 getRacerAssetIndex();
 extern s32 raceHudPage;
 extern void *gameState;
 extern s8 D_80107ED0;
@@ -21,6 +21,6 @@ extern char D_801083B0[];
 
 void func_800ECE14(void) {
     raceHudPage = (s32) *(D_801083B0 + M2C_FIELD(gameState, u8 *, 0x72));
-    D_80107ED0 = getSlotAssetIndex(0);
+    D_80107ED0 = getRacerAssetIndex(0);
     M2C_FIELD(raceHudBase, s8 *, 0x893) = 0;
 }
