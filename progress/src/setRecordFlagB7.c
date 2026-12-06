@@ -22,7 +22,7 @@ typedef struct {
     s8 mD2;
 } Rec_func_800862C4_arg0;
 
-/* Sets the flag byte at offset 0xD2 of a record to 1 and returns the second argument unchanged. */ s32 setRecordFlagD2(void *record, s32 result) {
+/* Sets the flag byte at offset 0xB7 of a record to 1 and returns the second argument unchanged. */ /* Sets the flag byte at offset 0xD2 of a record to 1 and returns the second argument unchanged. */ s32 setRecordFlagB7(void *record, s32 result) {
     (((Rec_func_800862C4_arg0 *) record)->mD2) = 1;
     return result;
 }
