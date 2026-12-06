@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 s32 resolveSlotSelection(s32, M2C_UNK, M2C_UNK); /* extern */
 
-s32 func_802301F0_code_8022EED0(s32 arg0) {
-    return (u32) (resolveSlotSelection(arg0 & 0xFFFF, 0, 0) - 1) < 2U;
+/* Returns 1 when the pak slot's selection resolves to a confirmed or pending state (1 or 2), 0 otherwise. */ s32 isPakSlotSelected(s32 slot) {
+    return (u32) (resolveSlotSelection(slot & 0xFFFF, 0, 0) - 1) < 2U;
 }
