@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 initCameraChannel(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0) = (s32) (arg1 << 8);
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
-    M2C_FIELD(arg0, s8 *, 0x10) = 0;
-    return arg1;
+/* Initialises a camera channel: stores value as 24.8 fixed point and clears the two accumulators and the flag byte at 0x10. */ s32 initCameraChannel(void *channel, s32 value) {
+    M2C_FIELD(channel, s32 *, 0) = (s32) (value << 8);
+    M2C_FIELD(channel, s32 *, 4) = 0;
+    M2C_FIELD(channel, s32 *, 8) = 0;
+    M2C_FIELD(channel, s8 *, 0x10) = 0;
+    return value;
 }
