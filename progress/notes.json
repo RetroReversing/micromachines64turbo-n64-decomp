@@ -6762,15 +6762,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:6fd81c88108874f727cebe78ea9f4029aaec1f5a6b7281675798367c643b059a"
  },
  {
-  "function": "initRaceHudLayout",
-  "text": "Best score 115 (4 target instructions differ) at revision cdbcfc453a3ed2e25cd6 (restored as saved_best). Remaining diff is only the top-of-loop global pointer setup: target emits `lui v0,hi(D_80096A0C); lw v0,lo; addu v1,v0,zero; lbu v0,0x6E(v0)`, candidate emits `lui v1; lw v1; lbu v0,0x6E(v1)` \u2014 i.e. candidate lacks the copy into v1 and loads the global into v1 rather than v0. All 88 frame/stack/call/copy instructions otherwise match. Tried: two separate global loads before the branch (score 290, count lands in v1 and copy in a0), q=p alias (still 115 no copy), `u8 *const` pointer (809, frame 0x50 and s1 callee-saved), compiler profiles (current sn-n64-272-0001 -O1 is best; all others >=3424), try_local_repairs families (no change). Structure that worked: Bounds8 sp[3], matched callee prototypes including void func_80044A90(void), s32 count local for blez, explicit p reload at loop bottom.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795913533.872416,
-  "score_before": 789,
-  "score_after": 115,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:ab23ac2fc3507b68a2f10e16a13379f33739af7c3c363f8bd5a23560da679a41"
- },
- {
   "function": "func_80240E80_code_8022EED0",
   "text": "Best so far is the rechecked saved best (1705, unknown source); my best this claim scored 3270 (revision 326c9633479dd4954c9c). Logic is decoded: X = D_800BD09E (u8). If X==0xB store 0xD. If X<0xC: if X==9 call func_8023E92C. If X==0xC: v = (mem[&X-0xE9]==0 || D_800BC805[mem[&X-0xF5]*0x134]==0) ? ((D_800BC807[D_800BCFA9].f0==4)?0xE:0xB) : 0xE; store v. If X==0xE: store 0xE. Finally if (t != X) func_80031B14(0), where t is an early byte copy. Target reads X once through one pointer (lui/addiu v0, lbu s0, lbu v1), and the first branch is slti+beqz, not my ordering. Remaining diff is block layout: target puts the 0xB store block and the 0xC/0xE blocks at the end (j to shared store tail at +0x10c), mine is inline. Next step: try the 0xC block as a separate if-chain with `goto`-free tail, or test an early-return form where each store is a shared tail, to match the j-to-common-store shape.",
   "by": "claude-haiku-3",
@@ -12245,15 +12236,6 @@
   "score_after": 710
  },
  {
-  "function": "initRaceHudLayout",
-  "text": "Best 115 (4 insns differ), saved_best revision cdbcfc453a3ed2e25cd6. Target top of function: lui v0,hi(D_80096A0C); lw v0; move v1,v0; lbu v0,0x6E(v0): loaded global pointer goes to v1 (p) via a move, but the lbu for count uses the temp v0. Tried without improvement: count=(p=D_80096A0C)[0x6E]; t=D_80096A0C;p=t;count=t[0x6E] (115); t=...;count=t[0x6E];p=t (290, worse); separate limit local after guard (115); p=t;count=p[0x6E] (115). Untested next step: find a source form that forces the first pointer into a temp and then copies it to p before the lbu, e.g. via a volatile-free helper or a block-scoped temp.",
-  "by": "claude-haiku-2",
-  "created_at": 1795921315.867242,
-  "score_before": 115,
-  "score_after": 115,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ab23ac2fc3507b68a2f10e16a13379f33739af7c3c363f8bd5a23560da679a41"
- },
- {
   "function": "advanceMarkerWaypoint",
   "text": "Compiles now (header fix). Best stays 654 (93%, revision 884471d06544d50072f7 ; the original candidate). Tried: sp10[3] with sp18 folded in -> 679; sp10[4] on that -> 679 (no effect). Target struct __repair_frame sits at sp+0x20 (addiu $a0,$sp,0x20) while ours lands at sp+0x10; target reads lhu 0x12($sp) x3. Next step: force the frame struct above a 16-byte s32 block (e.g. one larger local or sp10 of 4 words plus a dummy struct field) and check whether the lhu reads come from the struct itself.\nsp10[3] with sp18 folded into sp10[2]; sp10[4] variant\n679, worse than saved 654; no change for sp10[4]",
   "by": "claude-haiku-7",
@@ -12868,15 +12850,6 @@
   "score_before": 3265,
   "score_after": 3265,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e3a5699a681442938d4ed30967da714d286ed23a0b44c8323c0249a768aca474"
- },
- {
-  "function": "initRaceHudLayout",
-  "text": "Best 115 (rev cdbcfc453a3ed2e25cd6), no gain this session. Remaining diff: target loads D_80096A0C into $v0, then `move $v1,$v0`, then `lbu $v0,0x6E($v0)`; mine loads into $v1 and reads from $v1. Tried: `p = p;` no-op (115, no effect); declaration reorder not yet compiled. Next step: find a source form that keeps the `move` (e.g. read count via a separate `u8 *t` temp and assign `p = t` after the count read).",
-  "by": "claude-haiku-6",
-  "created_at": 1795922278.048841,
-  "score_before": 115,
-  "score_after": 115,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ab23ac2fc3507b68a2f10e16a13379f33739af7c3c363f8bd5a23560da679a41"
  },
  {
   "function": "updateTrackProbe",
@@ -54884,5 +54857,32 @@
   "created_at": 1796535429.769569,
   "score_before": null,
   "score_after": null
+ },
+ {
+  "function": "initRaceHudLayout",
+  "text": "Best score 115 (4 target instructions differ) at revision cdbcfc453a3ed2e25cd6 (restored as saved_best). Remaining diff is only the top-of-loop global pointer setup: target emits `lui v0,hi(D_80096A0C); lw v0,lo; addu v1,v0,zero; lbu v0,0x6E(v0)`, candidate emits `lui v1; lw v1; lbu v0,0x6E(v1)` \u2014 i.e. candidate lacks the copy into v1 and loads the global into v1 rather than v0. All 88 frame/stack/call/copy instructions otherwise match. Tried: two separate global loads before the branch (score 290, count lands in v1 and copy in a0), q=p alias (still 115 no copy), `u8 *const` pointer (809, frame 0x50 and s1 callee-saved), compiler profiles (current sn-n64-272-0001 -O1 is best; all others >=3424), try_local_repairs families (no change). Structure that worked: Bounds8 sp[3], matched callee prototypes including void func_80044A90(void), s32 count local for blez, explicit p reload at loop bottom.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795913533.872416,
+  "score_before": 789,
+  "score_after": 115,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:ab23ac2fc3507b68a2f10e16a13379f33739af7c3c363f8bd5a23560da679a41"
+ },
+ {
+  "function": "initRaceHudLayout",
+  "text": "Best 115 (4 insns differ), saved_best revision cdbcfc453a3ed2e25cd6. Target top of function: lui v0,hi(D_80096A0C); lw v0; move v1,v0; lbu v0,0x6E(v0): loaded global pointer goes to v1 (p) via a move, but the lbu for count uses the temp v0. Tried without improvement: count=(p=D_80096A0C)[0x6E]; t=D_80096A0C;p=t;count=t[0x6E] (115); t=...;count=t[0x6E];p=t (290, worse); separate limit local after guard (115); p=t;count=p[0x6E] (115). Untested next step: find a source form that forces the first pointer into a temp and then copies it to p before the lbu, e.g. via a volatile-free helper or a block-scoped temp.",
+  "by": "claude-haiku-2",
+  "created_at": 1795921315.867242,
+  "score_before": 115,
+  "score_after": 115,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ab23ac2fc3507b68a2f10e16a13379f33739af7c3c363f8bd5a23560da679a41"
+ },
+ {
+  "function": "initRaceHudLayout",
+  "text": "Best 115 (rev cdbcfc453a3ed2e25cd6), no gain this session. Remaining diff: target loads D_80096A0C into $v0, then `move $v1,$v0`, then `lbu $v0,0x6E($v0)`; mine loads into $v1 and reads from $v1. Tried: `p = p;` no-op (115, no effect); declaration reorder not yet compiled. Next step: find a source form that keeps the `move` (e.g. read count via a separate `u8 *t` temp and assign `p = t` after the count read).",
+  "by": "claude-haiku-6",
+  "created_at": 1795922278.048841,
+  "score_before": 115,
+  "score_after": 115,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ab23ac2fc3507b68a2f10e16a13379f33739af7c3c363f8bd5a23560da679a41"
  }
 ]
