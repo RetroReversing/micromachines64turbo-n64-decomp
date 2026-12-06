@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_A0000000;
 
-s32 osEPiRawWriteIo(void *arg0, s32 arg1, s32 arg2) {
+/* Waits until the PI is idle, then writes value to the cartridge address built from the handle's base at +0xC and devOffset. */ s32 osEPiRawWriteIo(void *piHandle, s32 devOffset, s32 value) {
     if (*(volatile s32 *)0xA4600010 & 3) {
         do {
 
         } while (*(volatile s32 *)0xA4600010 & 3);
     }
-    *(s32 *)(M2C_FIELD(arg0, s32 *, 0xC) | arg1 | 0xA0000000) = arg2;
+    *(s32 *)(M2C_FIELD(piHandle, s32 *, 0xC) | devOffset | 0xA0000000) = value;
     return 0;
 }
