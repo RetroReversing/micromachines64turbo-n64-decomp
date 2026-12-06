@@ -1,0 +1,55 @@
+s32 atan2Angle();
+s32 updateRaceObjectSpacing();
+extern s32 raceObjectCount;
+extern char racerPairDistance[];
+extern char racerPosX[];
+extern char racerPosZ[];
+inline static int inline_fn(void *arg0)
+{
+  return (*((s16 *) (((char *) arg0) + 0xCE))) - 0x400;
+}
+
+/* Calls updateRaceObjectSpacing for each close, unspaced racer whose bearing falls in the side window. */ void checkNearbyRacerSpacing(void *arg0)
+{
+  char *base;
+  s32 __index_D_801E5280;
+  s32 selfIndex;
+  s32 *pairDistPtr;
+  s32 temp_s5;
+  s32 otherRacerOffset;
+  s32 otherIndex;
+  void *temp_s4;
+  selfIndex = *((s16 *) (((char *) arg0) + 0x216));
+  otherIndex = 0;
+  if (otherIndex < raceObjectCount)
+  {
+    base = racerPairDistance;
+    temp_s5 = selfIndex * 4;
+    temp_s4 = (selfIndex << 5) + base;
+    do
+    {
+      if (otherIndex != selfIndex)
+      {
+        if (otherIndex < selfIndex)
+        {
+          __index_D_801E5280 = otherIndex << 5;
+          pairDistPtr = (void *) (temp_s5 + (__index_D_801E5280 + ((s32) base)));
+        }
+        else
+        {
+          pairDistPtr = (void *) ((otherIndex * 4) + ((s32) temp_s4));
+        }
+        if (((*pairDistPtr) < 0x64) && ((*((s16 *) (((char *) arg0) + 0x260))) == 0))
+        {
+          otherRacerOffset = otherIndex * 0x270;
+          if (((u32) (((atan2Angle((*((s32 *) (racerPosX + otherRacerOffset))) - (*((s32 *) (((char *) arg0) + 0xD4))), (*((s32 *) (racerPosZ + otherRacerOffset))) - (*((s32 *) (((char *) arg0) + 0xD8)))) - inline_fn(arg0)) & 0xFFF) - 0x31D)) < 0x9C6U)
+          {
+            updateRaceObjectSpacing(arg0);
+          }
+        }
+      }
+      otherIndex += 1;
+    }
+    while (otherIndex < raceObjectCount);
+  }
+}
