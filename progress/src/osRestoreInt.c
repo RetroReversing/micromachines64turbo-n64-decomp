@@ -16,6 +16,6 @@ typedef s32 M2C_UNK32;
 s32 cpuReadStatus();                                /* extern */
 M2C_UNK cpuWriteStatus(s32);                         /* extern */
 
-void osRestoreInt(s32 arg0) {
-    cpuWriteStatus(cpuReadStatus() | arg0);
+/* Restores interrupt-enable bits by OR-ing mask back into the CPU status register. */ void osRestoreInt(s32 mask) {
+    cpuWriteStatus(cpuReadStatus() | mask);
 }

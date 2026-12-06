@@ -17,7 +17,7 @@ M2C_UNK initMenuPanelsScreen();              /* extern */
 extern void *gameState;
 extern s32 menuSelectedItem;
 
-void func_802272B8_code_80222D60(void) {
+/* Clears the menu selection (0xFFFF = none), resets the game-state flag at +0x86, and reinitialises the menu panels screen. */ void resetMenuPanelsScreenAlt(void) {
     menuSelectedItem = 0xFFFF;
     M2C_FIELD(gameState, s8 *, 0x86) = 0;
     initMenuPanelsScreen();
