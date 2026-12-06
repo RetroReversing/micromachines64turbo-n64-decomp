@@ -4,7 +4,7 @@ extern char D_800C2F50[];
 typedef struct { s16 status; u8 pad[28]; } Slot30;
 extern Slot30 D_800C2F6A[];
 
-void *func_8006D688(void) {
+void *allocEffectSlot(void) {
     s16 current;
     s16 index;
 

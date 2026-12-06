@@ -1,4 +1,4 @@
-s32 func_8006D79C(s32 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 spawnEffect(s32 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 func_8006EFB0(void *, s32 *);
 extern s32 D_80027518;
 extern s32 D_800975C0;
@@ -21,10 +21,10 @@ typedef struct { s32 f[3]; } Copy12;
     (*(s16 *)((s8 *)arg0 + 0x258)) = 5;
     {
         s32 last = 0x22;
-        (*(s32 *)((s8 *)arg0 + 0x25C)) = func_8006D79C(p, &D_800975C0, 0x14, 0x14, 0, 1, 0xFF, 0xFF, 0xFF, 0xFF, last);
+        (*(s32 *)((s8 *)arg0 + 0x25C)) = spawnEffect(p, &D_800975C0, 0x14, 0x14, 0, 1, 0xFF, 0xFF, 0xFF, 0xFF, last);
     }
     {
         s32 last = 0x23;
-        (*(s32 *)((s8 *)arg0 + 0x260)) = func_8006D79C(p, &D_800975C0, 0x3C, 0x3C, 0, 1, 0xFF, 0xFF, 0xFF, 0xFF, last);
+        (*(s32 *)((s8 *)arg0 + 0x260)) = spawnEffect(p, &D_800975C0, 0x3C, 0x3C, 0, 1, 0xFF, 0xFF, 0xFF, 0xFF, last);
     }
 }

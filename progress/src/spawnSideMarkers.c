@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 fixedSin12(s32);                             /* extern */
 s32 fixedCos12(s32);                             /* extern */
-s32 func_8006D79C(s32 *, M2C_UNK *, s32, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
+s32 spawnEffect(s32 *, M2C_UNK *, s32, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 void *func_800CE9D0();                              /* extern */
 extern M2C_UNK sideMarkerTemplate;
 extern s16 D_800FFC88;
@@ -35,11 +35,11 @@ extern M2C_UNK func_800D2F40;
     markerPos[0] = ((s32) (fixedCos12(M2C_FIELD(racer, s32 *, 0x10) + 0xF0) * 0xBE) / 4096) + M2C_FIELD(racer, s32 *, 0);
     markerPos[1] = ((s32) (fixedSin12(M2C_FIELD(racer, s32 *, 0x10) + 0xF0) * 0xBE) / 4096) + M2C_FIELD(racer, s32 *, 4);
     markerPos[2] = -0x32;
-    M2C_FIELD(marker, s32 *, 0x14) = func_8006D79C(markerPos, &sideMarkerTemplate, 0x64, 0x64, 0, 1, 0xFF, 0xFF, 0xFF, 0xFF, markerFlags & 0xFF);
+    M2C_FIELD(marker, s32 *, 0x14) = spawnEffect(markerPos, &sideMarkerTemplate, 0x64, 0x64, 0, 1, 0xFF, 0xFF, 0xFF, 0xFF, markerFlags & 0xFF);
     markerPos[0] = ((s32) (fixedCos12(M2C_FIELD(racer, s32 *, 0x10) - 0xF0) * 0xBE) / 4096) + M2C_FIELD(racer, s32 *, 0);
     markerPos[1] = ((s32) (fixedSin12(M2C_FIELD(racer, s32 *, 0x10) - 0xF0) * 0xBE) / 4096) + M2C_FIELD(racer, s32 *, 4);
     markerPos[2] = -0x32;
-    M2C_FIELD(marker, s32 *, 0x18) = func_8006D79C(markerPos, &sideMarkerTemplate, 0x78, 0x78, 0, 1, 0xFF, 0xFF, 0xFF, 0xFF, markerFlags & 0xFF);
+    M2C_FIELD(marker, s32 *, 0x18) = spawnEffect(markerPos, &sideMarkerTemplate, 0x78, 0x78, 0, 1, 0xFF, 0xFF, 0xFF, 0xFF, markerFlags & 0xFF);
     M2C_FIELD(marker, u16 *, 0x10) = (u16) M2C_FIELD(racer, u16 *, 0x14);
     return marker;
 }

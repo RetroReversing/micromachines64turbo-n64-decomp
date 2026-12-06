@@ -24,7 +24,7 @@ typedef struct { char pad[0x10]; s32 value; } ObjectSubNode;
 extern s16 spawnScratchPos[3];
 s16 atan2Angle12(f32, f32);
 void *allocPoolNode(void);
-s32 func_8006D79C(void *, s16 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
+s32 spawnEffect(void *, s16 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 void *allocObjectNode(void);
 
 /* Allocates an object node at a fixed-point position and initialises its shape, turn angle and racer id; returns NULL if no node is free. */
@@ -53,7 +53,7 @@ ObjectNode *spawnObjectAtPosition(s32 *pos, s16 *dirVec, void *racer) {
         node->extent[2] = dirVec[2];
         node->field3C = 0;
         node->flag45 = 1;
-        node->shape = func_8006D79C(pos, spawnScratchPos, 0x28, 0x28, 0, 1, 0x19, 0x19, 0x19, 0xA0, 0x20);
+        node->shape = spawnEffect(pos, spawnScratchPos, 0x28, 0x28, 0, 1, 0x19, 0x19, 0x19, 0xA0, 0x20);
         sub = allocPoolNode();
         node->subNode = sub;
         sub->value = 0x64;

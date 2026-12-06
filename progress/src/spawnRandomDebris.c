@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 u32 lcgRandomMod(M2C_UNK);                         /* extern */
-s32 func_8006D79C(void *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
+s32 spawnEffect(void *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
 void *allocObjectNode();                              /* extern */
 extern s32 effectSpawnLimit;
 extern M2C_UNK D_8010FB18;
@@ -41,7 +41,7 @@ extern M2C_UNK D_8010FB18;
             M2C_FIELD(effect, u16 *, 0x34) = (u16) (M2C_FIELD(effect, u16 *, 0x34) + M2C_FIELD(arg1, u16 *, 0x40));
             M2C_FIELD(effect, s16 *, 0x3C) = 0;
             M2C_FIELD(effect, s16 *, 0x46) = 0x10;
-            M2C_FIELD(effect, s32 *, 0x4C) = func_8006D79C(arg0, &D_8010FB18, 0x14, 0x14, 1, 1, 0xFF, 0xE3, 0x4F, 0xFF, 0x46);
+            M2C_FIELD(effect, s32 *, 0x4C) = spawnEffect(arg0, &D_8010FB18, 0x14, 0x14, 1, 1, 0xFF, 0xE3, 0x4F, 0xFF, 0x46);
             M2C_FIELD(effect, s16 *, 0x50) = 5;
             M2C_FIELD(effect, s16 *, 0x52) = 0;
             M2C_FIELD(effect, s16 *, 0x54) = 0x32;

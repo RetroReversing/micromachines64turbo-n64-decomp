@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s16 func_800302A4(s16, M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
 void *allocPoolNode();                              /* extern */
-s32 func_8006D79C(void *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
+s32 spawnEffect(void *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
 extern s16 D_800936DA;
 extern u16 D_80094192;
 extern M2C_UNK D_80096510;
@@ -29,7 +29,7 @@ void func_8005502C(void *arg0) {
     M2C_FIELD(arg0, s16 *, 0x17A) = func_800302A4(D_800936DA, 0x3C, 0, 0x80, (temp_s1 = arg0 + 0xD4));
     flag = 0x47;
     M2C_FIELD(arg0, s16 *, 0x172) = 0x64;
-    M2C_FIELD(arg0, s32 *, 0x16C) = func_8006D79C(temp_s1, &D_80096510, 0x64, 0x64, 1, 1, 0xC8, 0xC8, 0xC8, 0xE6, flag);
+    M2C_FIELD(arg0, s32 *, 0x16C) = spawnEffect(temp_s1, &D_80096510, 0x64, 0x64, 1, 1, 0xC8, 0xC8, 0xC8, 0xE6, flag);
     M2C_FIELD(arg0, s16 *, 0x170) = 0;
     temp_v0 = allocPoolNode();
     M2C_FIELD(arg0, M2C_UNK **, 0x168) = temp_v0;

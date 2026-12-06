@@ -1,6 +1,6 @@
 s32 fixedSin12(s32);
 s32 fixedCos12(s32);
-s32 func_8006D79C(void *, void *, s16, s16, s32, s32, s32, s32, s32, s32, s32);
+s32 spawnEffect(void *, void *, s16, s16, s32, s32, s32, s32, s32, s32, s32);
 void *allocObjectNode(void);
 extern s32 effectSpawnLimit;
 extern s16 dustEffectVector[];
@@ -56,7 +56,7 @@ extern s16 dustEffectHeading;
                 signedOffset = -signedOffset;
             }
             *(s16 *)((s8 *)effect + 0x50) = 0x96;
-            *(s32 *)((s8 *)effect + 0x4C) = func_8006D79C(racer, dustEffectVector, (s16)(offsetY + 0x1E), signedOffset, 0, 1, 0xFF, 0xFF, 0xFF, *(u8 *)((s8 *)effect + 0x51), 0x2E);
+            *(s32 *)((s8 *)effect + 0x4C) = spawnEffect(racer, dustEffectVector, (s16)(offsetY + 0x1E), signedOffset, 0, 1, 0xFF, 0xFF, 0xFF, *(u8 *)((s8 *)effect + 0x51), 0x2E);
             *(s8 *)((s8 *)effect + 0x52) = sideFlag;
         }
     }

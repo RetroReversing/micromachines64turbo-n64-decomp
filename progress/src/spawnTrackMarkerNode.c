@@ -1,4 +1,4 @@
-void *func_8006D79C(void *, void *, s16, s16, u8, u8, u8, u8, u8, u8, u8);
+void *spawnEffect(void *, void *, s16, s16, u8, u8, u8, u8, u8, u8, u8);
 void *allocObjectNode(void);
 s32 advanceMarkerWaypoint(void *);
 extern s32 trackMarkers;
@@ -40,7 +40,7 @@ void *spawnTrackMarkerNode(s16 markerIndex, s16 arg1, s16 arg2)
     *((s16 *) inline_fn((char *) temp_v0, 0x88)) = a0;
     *((s16 *) (((char *) temp_v0) + 0x8A)) = a1;
     *((s16 *) (((char *) temp_v0) + 0x58)) = a2;
-    *((s32 **) (((char *) temp_v0) + 0x4C)) = func_8006D79C(sp38, sp30, 0x64, 0x64, 1U, 1U, 0xFFU, 0xFFU, 0xFFU, 0xDCU, 0x30U);
+    *((s32 **) (((char *) temp_v0) + 0x4C)) = spawnEffect(sp38, sp30, 0x64, 0x64, 1U, 1U, 0xFFU, 0xFFU, 0xFFU, 0xDCU, 0x30U);
     *((s16 *) (((char *) temp_v0) + 0x46)) = 0x15;
     advanceMarkerWaypoint(temp_v0);
   }

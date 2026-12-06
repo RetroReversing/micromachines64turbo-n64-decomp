@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 lcgRandomMod(M2C_UNK);                         /* extern */
-s32 func_8006D79C(s32, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
+s32 spawnEffect(s32, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
 void *func_800CE9D0();                              /* extern */
 extern M2C_UNK D_800FFC7C;
 extern M2C_UNK func_800D0A08;
@@ -28,6 +28,6 @@ void func_800D0AF0(s32 arg0) {
     M2C_FIELD(temp_v0, s16 *, 0xC) = 0;
     M2C_FIELD(temp_v0, s32 *, 0x10) = arg0;
     t = lcgRandomMod(8) + 0x26;
-    M2C_FIELD(temp_v0, s32 *, 0x14) = func_8006D79C(arg0 + 0xD4, &D_800FFC7C, 0x78, 0x78, 0, 1, 0xFF, 0xBD, 0, 0xFA, t & 0xFF);
+    M2C_FIELD(temp_v0, s32 *, 0x14) = spawnEffect(arg0 + 0xD4, &D_800FFC7C, 0x78, 0x78, 0, 1, 0xFF, 0xBD, 0, 0xFA, t & 0xFF);
 }
 

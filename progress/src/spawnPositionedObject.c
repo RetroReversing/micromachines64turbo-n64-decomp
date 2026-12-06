@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006D79C(void *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
+s32 spawnEffect(void *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
 void *allocObjectNode();                              /* extern */
 extern M2C_UNK sSpawnOffset;
 
@@ -40,7 +40,7 @@ extern M2C_UNK sSpawnOffset;
         M2C_FIELD(node, u16 *, 0x34) = (u16) M2C_FIELD(rot, u16 *, 4);
         M2C_FIELD(node, s16 *, 0x3C) = 0;
         M2C_FIELD(node, s8 *, 0x45) = 1;
-        M2C_FIELD(node, s32 *, 0x38) = func_8006D79C(pos, &sSpawnOffset, 0x14, 0x14, 0, 1, 0x19, 0x19, 0x19, 0xA0, 0x21);
+        M2C_FIELD(node, s32 *, 0x38) = spawnEffect(pos, &sSpawnOffset, 0x14, 0x14, 0, 1, 0x19, 0x19, 0x19, 0xA0, 0x21);
         M2C_FIELD(node, s8 *, 0x54) = 0;
         M2C_FIELD(node, s8 *, 0x55) = 0;
         M2C_FIELD(node, s16 *, 0x50) = 0;

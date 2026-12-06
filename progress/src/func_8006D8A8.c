@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_8006D688();                              /* extern */
+void *allocEffectSlot();                              /* extern */
 extern u8 D_80097590[];
 extern M2C_UNK D_800C2F00;
 extern M2C_UNK D_800C2F10;
@@ -27,7 +27,7 @@ void *func_8006D8A8(s32 arg0, s16 arg1, s16 arg2) {
     M2C_FIELD(&D_800C2F10, s32 *, 0) = 0;
     M2C_FIELD(&D_800C2F10, s32 *, 4) = 0;
     M2C_FIELD(&D_800C2F10, s32 *, 8) = -5;
-    temp_v0 = func_8006D688();
+    temp_v0 = allocEffectSlot();
     if (temp_v0 != NULL) {
         M2C_FIELD(temp_v0, s16 *, 0x10) = arg1;
         M2C_FIELD(temp_v0, s16 *, 0x12) = arg2;

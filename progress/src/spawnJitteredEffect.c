@@ -1,5 +1,5 @@
 s32 lcgRandomMod();
-s32 func_8006D79C();
+s32 spawnEffect();
 void *allocObjectNode();
 extern s32 effectSpawnLimit;
 extern s16 effectVelocity[];
@@ -41,7 +41,7 @@ extern s16 effectVelocity[];
             *(s16 *)((s8 *)node + 0x3C) = 0;
             *(s16 *)((s8 *)node + 0x46) = 0x1C;
             effectType = lcgRandomMod(8) + 0x26;
-            *(s32 *)((s8 *)node + 0x4C) = func_8006D79C(origin, effectVelocity, 0x50, 0x50, 1, 1, 0xFF, 0xD2, 0x96, 0xFA, effectType);
+            *(s32 *)((s8 *)node + 0x4C) = spawnEffect(origin, effectVelocity, 0x50, 0x50, 1, 1, 0xFF, 0xD2, 0x96, 0xFA, effectType);
             *(s16 *)((s8 *)node + 0x50) = 0x14;
         }
     }

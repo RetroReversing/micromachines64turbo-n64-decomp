@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006D79C(void *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
+s32 spawnEffect(void *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
 void *allocObjectNode();                              /* extern */
 extern M2C_UNK D_8010FAE8;
 
@@ -58,7 +58,7 @@ void *spawnSkidMarkObject(s32 *racerPos, u16 *skidVector) {
         node->vec30[2] = skidVector[2];
         node->unk3C = 0;
         node->unk45 = 1;
-        node->unk38 = func_8006D79C(racerPos, &D_8010FAE8, 0x1E, 0x1E, 0, 1, 0x19, 0x19, 0x19, 0xA0, 0x21);
+        node->unk38 = spawnEffect(racerPos, &D_8010FAE8, 0x1E, 0x1E, 0, 1, 0x19, 0x19, 0x19, 0xA0, 0x21);
         node->unk54 = 1;
         node->unk55 = 0;
         node->unk50 = 1;

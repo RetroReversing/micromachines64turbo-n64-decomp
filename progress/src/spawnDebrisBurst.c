@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 lcgRandomMod(s32);                         /* extern */
-s32 func_8006D79C(void *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
+s32 spawnEffect(void *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 void *allocObjectNode();                              /* extern */
 extern s32 effectSpawnLimit;
 extern s32 D_8010FAF8;
@@ -45,7 +45,7 @@ extern s32 D_8010FAF8;
                     (*(s16 *)((s8 *)debris + 0x3C)) = 0;
                     (*(s16 *)((s8 *)debris + 0x46)) = 0x11;
                     (*(s8 *)((s8 *)debris + 0x44)) = 1;
-                    (*(s32 *)((s8 *)debris + 0x4C)) = func_8006D79C(pos, &D_8010FAF8, 0x14, 0x14, 1, 1, 0xFF, 0xFF, 0xFF, 0xC8, 0x2F);
+                    (*(s32 *)((s8 *)debris + 0x4C)) = spawnEffect(pos, &D_8010FAF8, 0x14, 0x14, 1, 1, 0xFF, 0xFF, 0xFF, 0xC8, 0x2F);
                 }
             }
             burstIndex += 1;
