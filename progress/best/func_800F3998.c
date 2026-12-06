@@ -50,7 +50,7 @@ s32 func_800F0810();
 s32 func_800F143C();
 s32 layoutRaceEndMenu();
 s32 initializeRaceHudPlayers();
-s32 func_800F30A8();
+s32 setupRaceHudPage();
 s32 buildScreenTextureDisplayList();
 s32 playMenuAltSfx();
 s32 playMenuSfxAlt2();
@@ -131,7 +131,7 @@ s32 func_800F3998(void) {
     func_800EA940(0);
     emitRdpInitCommands(gfxCursor);
     if (D_801081AA != 0) {
-        func_800F30A8();
+        setupRaceHudPage();
         initEngineSfxTable();
         D_801081AA = 0;
     }

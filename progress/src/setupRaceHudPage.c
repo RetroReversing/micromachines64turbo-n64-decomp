@@ -20,7 +20,7 @@ s32 startRaceHudMenuAnims();
 s32 refreshRaceDisplayIfVisible();
 s32 layoutRaceEndMenu();
 s32 initializeRaceHudPlayers();
-s32 func_800F2F94();
+s32 startRaceHudPlayerAnims();
 s32 updateRaceObjectCounts();
 s32 playHudTransitionSfx();
 s32 resetHudSlots();
@@ -45,7 +45,7 @@ inline static int inline_fn(int arg0)
   return raceObjectCount > arg0;
 }
 
-void func_800F30A8(void)
+/* Sets up the race HUD for the current page and game state: resets HUD slots, rebuilds the panels, starts menu animations and transitions, then reloads the racer asset buffers. */ void setupRaceHudPage(void)
 {
   u32 guard_value;
   s32 __index_D_80108178;
@@ -157,7 +157,7 @@ char *__repair_phase___base_D_80108178;
         startMenuAnim(raceHudBase + 0x88C, 2, 0xF, 0, 0x140, 0, 1);
         startMenuTransition(5, 3);
         initializeRaceHudPlayers();
-        func_800F2F94();
+        startRaceHudPlayerAnims();
         startRaceHudMenuAnims();
       }
       else

@@ -5,7 +5,7 @@ s32 resetRaceTransitionState();
 s32 sortRaceEntriesByOrder();
 s32 sortRaceEntriesByByte9();
 s32 startMenuTransition();
-s32 func_800F30A8();
+s32 setupRaceHudPage();
 s32 setRaceHudPage();
 s32 updateRaceHudStandings();
 s32 handleRaceHudPageChange();
@@ -125,7 +125,7 @@ s32 slotIndex;
         {
           if ((*((u8 *) (((s8 *) gameState) + 0x296C))) == ((*((u8 *) (((s8 *) gameState) + 0x6E))) - 1))
           {
-            func_800F30A8();
+            setupRaceHudPage();
             *((s8 *) (((s8 *) gameState) + 0x296D)) = 0;
             *((s32 *) (((s8 *) gameState) + 0x2970)) = 0x7FFFFFFF;
             *((u8 *) (((s8 *) gameState) + 0x296C)) = 0U;
@@ -162,7 +162,7 @@ s32 slotIndex;
     {
       return 1;
     }
-    func_800F30A8();
+    setupRaceHudPage();
     sortRaceEntriesByOrder();
     goto block_35;
     block_34:
