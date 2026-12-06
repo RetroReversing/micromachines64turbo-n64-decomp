@@ -15,11 +15,11 @@ s32 func_800E80A8(void *, s32, u8);
 void *func_800E82C4(void *, s16, s32, s32);
 extern f64 D_800CDCB8;
 
-/* Advances HUD animation tracks by interpolating toward their next keyframes. */ s32 updateHudAnimation(void *hud) {
+/* Advances each HUD animation track toward its next keyframe; returns 1 once all tracks have finished and the HUD is idle. */ s32 updateHudAnimation(void *hud) {
     f32 interpolationStep;
-    f64 temp_fs0;
+    f64 stepNumerator;
     s16 animationIndex;
-    s16 var_v0;
+    s16 nextAnimationIndex;
     s32 allAnimationsFinished;
     s32 trackStart;
     s32 trackPosition;
@@ -35,7 +35,7 @@ extern f64 D_800CDCB8;
     allAnimationsFinished = 1;
     animationIndex = 0;
     if ((*(s32 *)((s8 *)hud + 0x87C)) != 0) {
-        temp_fs0 = D_800CDCB8;
+        stepNumerator = D_800CDCB8;
         do {
             animation = (hud + (((s32)animationIndex * 0x30) + 0x880));
             verticalTrackIndex = (*(u8 *)((s8 *)animation + 0xA));
@@ -44,12 +44,12 @@ extern f64 D_800CDCB8;
             horizontalTrackEnd = (*(u8 *)((s8 *)animation + 4));
             trackPosition = (*(u8 *)((s8 *)animation + 2));
             trackStart = (*(u8 *)((s8 *)animation + 0));
-            if ((((s32) verticalTrackIndex >= (s32) verticalTrackEnd) & ((s32) horizontalTrackIndex >= (s32) horizontalTrackEnd)) == 0 || (var_v0 = animationIndex + 1, (((s32) trackPosition < (s32) trackStart) != 0))) {
+            if ((((s32) verticalTrackIndex >= (s32) verticalTrackEnd) & ((s32) horizontalTrackIndex >= (s32) horizontalTrackEnd)) == 0 || (nextAnimationIndex = animationIndex + 1, (((s32) trackPosition < (s32) trackStart) != 0))) {
                 (*(s8 *)((s8 *)hud + 0x87B)) = 1;
                 allAnimationsFinished = 0;
                 if (((s32) trackPosition) < (s32) trackStart) {
                     verticalKeyframe = func_800E82C4(hud, animationIndex, trackPosition, 1);
-                    interpolationStep = (f32) (temp_fs0 / (f64) ((*(u8 *)((s8 *)verticalKeyframe + 6)) - (*(u8 *)((s8 *)animation + 1))));
+                    interpolationStep = (f32) (stepNumerator / (f64) ((*(u8 *)((s8 *)verticalKeyframe + 6)) - (*(u8 *)((s8 *)animation + 1))));
                     (*(f32 *)((s8 *)animation + 0x1C)) = (f32) ((((f32) (*(s16 *)((s8 *)verticalKeyframe + 0)) - ((*(f32 *)((s8 *)animation + 0x1C)))) * interpolationStep) + ((*(f32 *)((s8 *)animation + 0x1C))));
                     (*(f32 *)((s8 *)animation + 0x20)) = (f32) ((((f32) (*(s16 *)((s8 *)verticalKeyframe + 2)) - ((f32)((*(f32 *)((s8 *)animation + 0x20))))) * interpolationStep) + ((f32)((*(f32 *)((s8 *)animation + 0x20)))));
                     (*(f32 *)((s8 *)animation + 0x24)) = (f32) ((((f32) (*(s16 *)((s8 *)verticalKeyframe + 4)) - ((*(f32 *)((s8 *)animation + 0x24)))) * interpolationStep) + ((*(f32 *)((s8 *)animation + 0x24))));
@@ -65,7 +65,7 @@ extern f64 D_800CDCB8;
                 trackPosition = horizontalTrackIndex;
                 if (((s32) trackPosition) < (s32) horizontalTrackEnd) {
                     horizontalKeyframe = func_800E82C4(hud, animationIndex, (s32) trackPosition, 0);
-                    interpolationStep = (f32) (temp_fs0 / (f64) ((*(u8 *)((s8 *)horizontalKeyframe + 6)) - (*(u8 *)((s8 *)animation + 5))));
+                    interpolationStep = (f32) (stepNumerator / (f64) ((*(u8 *)((s8 *)horizontalKeyframe + 6)) - (*(u8 *)((s8 *)animation + 5))));
                     (*(f32 *)((s8 *)animation + 0x10)) = (f32) ((((f32) -(*(s16 *)((s8 *)horizontalKeyframe + 0)) - ((*(f32 *)((s8 *)animation + 0x10)))) * interpolationStep) + ((*(f32 *)((s8 *)animation + 0x10))));
                     (*(f32 *)((s8 *)animation + 0x14)) = (f32) ((((f32) -(*(s16 *)((s8 *)horizontalKeyframe + 2)) - ((*(f32 *)((s8 *)animation + 0x14)))) * interpolationStep) + ((*(f32 *)((s8 *)animation + 0x14))));
                     (*(f32 *)((s8 *)animation + 0x18)) = (f32) ((((f32) -(*(s16 *)((s8 *)horizontalKeyframe + 4)) - ((*(f32 *)((s8 *)animation + 0x18)))) * interpolationStep) + ((*(f32 *)((s8 *)animation + 0x18))));
@@ -81,10 +81,10 @@ extern f64 D_800CDCB8;
                 trackPosition = verticalTrackIndex;
                 if ((s32) trackPosition < (s32) verticalTrackEnd) {
                     depthKeyframe = func_800E82C4(hud, animationIndex, trackPosition, 2);
-                    interpolationStep = (f32) (temp_fs0 / (f64) ((*(u8 *)((s8 *)depthKeyframe + 6)) - (*(u8 *)((s8 *)animation + 9))));
+                    interpolationStep = (f32) (stepNumerator / (f64) ((*(u8 *)((s8 *)depthKeyframe + 6)) - (*(u8 *)((s8 *)animation + 9))));
                     (*(s16 *)((s8 *)animation + 0x28)) = (s16) (s32) ((f32) ((*(s16 *)((s8 *)animation + 0x28))) + ((f32) ((*(s16 *)((s8 *)depthKeyframe + 0)) - ((*(s16 *)((s8 *)animation + 0x28)))) * interpolationStep));
                     (*(s16 *)((s8 *)animation + 0x2A)) = (s16) (s32) ((f32) ((*(s16 *)((s8 *)animation + 0x2A))) + ((f32) ((*(s16 *)((s8 *)depthKeyframe + 2)) - ((*(s16 *)((s8 *)animation + 0x2A)))) * interpolationStep));
-                    var_v0 = animationIndex + 1;
+                    nextAnimationIndex = animationIndex + 1;
                     (*(s16 *)((s8 *)animation + 0x2C)) = (s16) (s32) ((f32) ((*(s16 *)((s8 *)animation + 0x2C))) + ((f32) ((*(s16 *)((s8 *)depthKeyframe + 4)) - ((*(s16 *)((s8 *)animation + 0x2C)))) * interpolationStep));
                     (*(u8 *)((s8 *)animation + 9)) = (u8) ((*(u8 *)((s8 *)animation + 9)) + 1);
                     if ((u8) (*(u8 *)((s8 *)animation + 9)) >= (u8) (*(u8 *)((s8 *)depthKeyframe + 6))) {
@@ -97,10 +97,10 @@ extern f64 D_800CDCB8;
                     }
                 } else {
 block_15:
-                    var_v0 = animationIndex + 1;
+                    nextAnimationIndex = animationIndex + 1;
                 }
             }
-            animationIndex = (var_v0 = animationIndex + 1);
+            animationIndex = (nextAnimationIndex = animationIndex + 1);
         } while (animationIndex != (*(s32 *)((s8 *)hud + 0x87C)));
     }
     if (allAnimationsFinished & 0xFF) {

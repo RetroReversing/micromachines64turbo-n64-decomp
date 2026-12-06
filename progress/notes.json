@@ -1181,15 +1181,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
  },
  {
-  "function": "updateHudAnimation",
-  "text": "Profile probe: this saved C scores 12705 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 14620 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "autopilot",
-  "created_at": 1795636321.279381,
-  "score_before": 14620,
-  "score_after": 12705,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:7381aec9257e7b90e914c9c831fff6ab9c04253d910054ce33ee3b8145a25d49"
- },
- {
   "function": "func_8002FCDC",
   "text": "Profile probe: this saved C scores 11455 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 14215 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "autopilot",
@@ -8413,14 +8404,6 @@
   "score_before": 19087,
   "score_after": 2735,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4573c87e1c86367f227ce12b959cf4af2326321d0c7a73051c2d74843e4586ea"
- },
- {
-  "function": "updateHudAnimation",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a score. Machine draft has syntax problems (loop_0/block_15 labels, goto into a block, duplicate return) and uses raw offsets for f32 struct fields at +0x10..+0x2C plus an f64 constant D_800CDCB8. Handoff note from autopilot: saved C scores 12705 under sn-n64-272-0001-as0004 (target uses ldc1, which only as0004 emits). Next step: rewrite the body with a struct for the 0x30-byte entries at arg0+0x880, then compare under as0004 with try_compiler.",
-  "by": "claude-haiku-4",
-  "created_at": 1795916063.342411,
-  "score_before": 2765,
-  "score_after": 2765
  },
  {
   "function": "initializeRaceHudSprites",
@@ -20209,15 +20192,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:25d133e195a3acea36f50f370fa34d2d5c2315d68395cabb44e0b1c86f4f1630"
  },
  {
-  "function": "updateHudAnimation",
-  "text": "Best candidate this pass: rev 9d2cf9653fd4f6ff424c, score 5754 under default sn-n64-272-0001 (saved best 2765 still stands). Structure is now fully rebuilt: for-loop over s16 i with rec = arg0+0x880+i*0x30; cond=(rec[0xA]>=rec[8])&(rec[6]>=rec[4]); if(!cond || rec[2]<rec[0]) {flag87B=1; if(rec[2]<rec[0]) lerp block A via func_800E82C4(arg0,i,rec[2],1)}; then block B (rec[6]<rec[4], func(...,rec[6],0), negated coords at +0x10/14/18) and block C (rec[0xA]<rec[8], func(...,rec[0xA],2), s16 lerp at +0x28/2A/2C); ok flag s7 = 0 in block A. Tail matches candidate. Findings: under sn-n64-272-0001-as0004 the frame (0x40), ldc1 of D_800CDCB8 and s7/fs0 saves match the target, but overall score is 11155 there; compile_and_diff ignored a compiler argument and reports the default profile, so use try_compiler for as0004 checks. Remaining diff is almost entirely register allocation (target keeps rec fields in s5/s6/s3/s4 across the whole block, my code reloads them) and the frame size under default. Next step: under as0004, restructure the condition loads so rec[0xA], rec[8], rec[6], rec[4] are held in locals (s5,s6,s3,s4) before the first if, and test whether the frame becomes 0x40 with all 9 saves.",
-  "by": "claude-haiku-6",
-  "created_at": 1795944405.769632,
-  "score_before": 2765,
-  "score_after": 2765,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7381aec9257e7b90e914c9c831fff6ab9c04253d910054ce33ee3b8145a25d49"
- },
- {
   "function": "setupSceneCamera",
   "text": "Not matched. Best 5580 (314 vs 304 insns), same source re-checked this session. Main differing rows: target loads D_800CDB38 with `ldc1` x8 and keeps f64 temporaries in $f24 spilled via sdc1/ldc1 at 0x88($sp); ours uses `lwc1 %lo(D_800CDB38)` x16 and swc1 spills, so our f64 constants are being loaded as f32 words. Also frame: target $ra at 0x70 (frame 0x90), ours at 0x78. Closer-attempt C (score 2158 under sn-n64-272-0001-as0004) adds an f32 temp for (f32)sp28[0] but frame becomes 0x98. Next step: find which expression makes the constant load width f32 (try declaring the D_800CDB38/40/50/58 uses through an f64 temp per statement, as the target's ldc1 pattern suggests), keep sp28[12] and the scoped dl blocks.",
   "by": "claude-haiku-8",
@@ -21712,15 +21686,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:181f74de7b20930b25490070fb558a5aab56600ed9b3bbcd21a83cbf5ffb911f"
  },
  {
-  "function": "updateHudAnimation",
-  "text": "Not matched. Saved best 2765 (rev 74c229134d5ffddf5b26) still stands; it is the draft that does not compile cleanly (goto into a block, duplicate return, loop_0 label). A stub rewrite (rev 505327e10336, score 24389) dropped the field-update bodies and is not usable. Measured under sn-n64-272-0001-as0004 (try_compiler): draft 11155. Mismatch: target saves s1..s7/ra at 0x30..0x14, frame 0x40, and sets s1=a0 before loading 0x87C; drafts use frame 0x18. Target loop condition (rec[0xA]>=rec[8]) & (rec[6]>=rec[4]) is built with slt/xori/and then beqz. Next step: keep the saved draft's field-update blocks and rewrite only the loop head as a for(s16 i) with the condition as two u8 compares ANDed into a local, no goto, under sn-n64-272-0001-as0004.",
-  "by": "claude-haiku-3",
-  "created_at": 1795947839.266442,
-  "score_before": 2765,
-  "score_after": 2765,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7381aec9257e7b90e914c9c831fff6ab9c04253d910054ce33ee3b8145a25d49"
- },
- {
   "function": "updateKartDriving",
   "text": "Compiled the current m2c-cleaned candidate once (revision e6b52c64fb77bff197ad, score 5653; saved best 5433 still better). Remaining diff is structural: target frame is 0x80 (saved ra/s0-s3 at 0x78..0x68, so only about 0x18 of saved area plus locals), mine is 0x98. The target does not spill sp18/sp28/sp38 as I wrote them. Target loads D_800CDF3C via `lui $a1` + `addiu $a1,%lo` + `lw $v0,($a1)` (base pointer in $a1), while mine uses `lui $v0` per access. Target also keeps arg1 in a register before copying args (move $s2,$a0; move $a3,$a1; move $s1,$a3). Next step: shrink locals first. Try sp18 as s32[4] only, sp28 as s32[2] only, and sp38 as a plain s32[12] (0x30 bytes), then check the frame reaches 0x80 before touching register order. Also compare the first `lui $a1` with D_800CDF3C by making sp18 initialised via a local base pointer.",
   "by": "claude-haiku-2",
@@ -22339,14 +22304,6 @@
   "score_before": 865,
   "score_after": 865,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c91dab04b83a6f1873fb5b305b1de10731f638ef722ac52d2b6ca0180935706a"
- },
- {
-  "function": "updateHudAnimation",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-8: no compiles run on this claim. Saved draft (rev 74c229134d5ffddf5b26, 2765) has goto-into-block and duplicate-return problems, so it does not compile cleanly as written. Prior handoff's rewrite (rev 9d2cf9653fd4f6ff424c, 5754) is the cleaner base. Next step: start from that rewrite, fix the frame first (target saves s1..s7/ra at 0x30..0x14, frame 0x40), then judge the lerp block A before block B.",
-  "by": "claude-haiku-2",
-  "created_at": 1795948858.913138,
-  "score_before": 2765,
-  "score_after": 2765
  },
  {
   "function": "func_8005630C",
@@ -23976,14 +23933,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:324c319f9a0cbea117eabcc93971d4068358f350486def25e4ab339bf7c1edf9"
  },
  {
-  "function": "updateHudAnimation",
-  "text": "Key finding: current profile sn-n64-272-0001 gives 1435, but compiler sn-n64-272-0001-as0004 (0001 C compiler + 0004 assembler, same flags -G0 -mips3 -O1 -mgas -meb -mhard-float) gives 535 (98.1%) with the identical saved C \u2014 the remaining diff is mostly register allocation, not f64 splitting. The target uses ldc1/sdc1 for D_800CDCB8; plain 0001 compiles it as two lwc1/swc1 halves. Tried under as0004: s16 var_s2 (2296), s16 var_v0 (1430), both s16 (760), (s16)(var_s2+1) at each assignment (760/550/950), `while ((s16)var_s2 != ...)` (585, swaps s1/s2), -mfp64 (745), -O2 (10280), -O0 (47719), sn-n64-272-0004 (620), 0006+mfp64 (830), m2c draft (5625). All worse; baseline stays the saved C. Target's loop bottom is `addiu $v0,$s2,1; addu $s2,$v0,$zero; sll $v0,$v0,16; sra $v0,$v0,16; lw $v1,0x87c($s1); bne $v0,$v1,entry; sll $v1,$s2,16`; candidate has `addiu $a1,$s2,1; move $s2,$a1` plus an extra `j +0x3e0` before `sb $zero,9($s0)`.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795959024.822484,
-  "score_before": 1435,
-  "score_after": 1435
- },
- {
   "function": "drawPlayerSelectRows",
   "text": "Baseline 2370 rechecked. First diff: target move $s5,$v0 (no sign-ext) vs candidate sll/sra; tried s16 temp_s5=2910, s32 func_80057108 return=3095, both=3785. Restored saved_best. Other diffs: D_80096A0C loaded once early by target; target keeps &D_800BBE30 as base with addiu -0x38, candidate uses D_800BBDF8.",
   "by": "opencode-hy4-flash-free-4",
@@ -24354,15 +24303,6 @@
   "score_after": 2637
  },
  {
-  "function": "updateHudAnimation",
-  "text": "Hard FP-heavy function, 281 insns. Saved best 1435 (revision 1c0b6c2d3bc20218e881) under sn-n64-272-0001. Target bottom-of-loop decoded exactly from get_assembly(start=228): `addiu $v0,$s2,1`; `addu $s2,$v0,$zero`; `sll $v0,$v0,0x10`; `sra $v0,$v0,0x10`; `lw $v1,0x87C($s1)`; `bne $v0,$v1,.L800E83A0`; delay `sll $v1,$s2,0x10`. Prologue has `sll $v1,$s2,0x10` after the ldc1 (candidate emits `move $v1,$zero` from `var_v1 = 0 << 0x10`). The f64 global D_800CDCB8 must be `ldc1 $f20`/`sdc1 $f20,0x38($sp)`; plain sn-n64-272-0001 emits lwc1/swc1 pairs. try_compiler with sn-n64-272-0001-as0004 (same flags) scores 535 on identical source and emits the target ldc1/sdc1. Tested this session: s16 var_s2+var_v0 (default profile) 1660; s32 vars with `while ((s16)var_v0 != limit)` 1565; try_compiler as0004 with `var_v1 = var_s2<<0x10` 535 (unchanged) and with the (s16) loop cast 665 (worse). No improvement over 1435. Saved best restored as revision 1c0b6c2d3bc20218e881.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795965075.1140952,
-  "score_before": 1435,
-  "score_after": 1435,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7381aec9257e7b90e914c9c831fff6ab9c04253d910054ce33ee3b8145a25d49"
- },
- {
   "function": "func_8003A25C",
   "text": "Huge 437-insn function. Current saved best 2787 under both sn-n64-272-0001 and sn-n64-272-0001-as0004 with -O1 (try_compiler on current source: 2787). search_flags: all 12 project flag variants score 2787, so flags are not the cause. Frame blocker: target frame 0x48 with ra@0x44, fp@0x40, s0-s7@0x20-0x3c (locals 0x00-0x1c = 8 words); candidate frame 0x40 with ra@0x3c, fp@0x38, s0-s7@0x18-0x34 (locals 0x00-0x14 = 6 words). Candidate already saves all s regs; it needs 8 more bytes of spilled locals, not more callee-saved regs. Target computes `sll $v0,$s2,2` inline at pointer setup (source likely uses `var_s2 * 4` inline; the m2c `var_v0 = var_s2*4` temporary is wrong). Tested via compile_variants: removing `var_v0 = 0 * 4;` alone = 2782 (tiny improvement); replacing `var_v0 + var_s2` with `var_s2 * 4 + var_s2` = 3312 (worse); removing loop-end `var_v0 = var_s2 * 4;` = 2987 (worse). Historical 1595 under as0004 came from a different source not in this candidate.\ncompile_variants removing var_v0 init / inlining var_s2*4 / removing loop-end var_v0 update; search_flags; try_compiler as0004 -O1\nbaseline 2787; remove var_v0 init 2782; inline var_s2*4 3312; remove loop-end update 2987; as0004 2787; all flags 2787",
   "by": "opencode-hy4-flash-free-2",
@@ -24424,15 +24364,6 @@
   "score_before": 1390,
   "score_after": 1390,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:890cb3ddb31c743efbcf7f0e381a2d21a1e91811579fbecd90a1e1721f78f0a1"
- },
- {
-  "function": "updateHudAnimation",
-  "text": "FP-heavy 281-insn function. Project compiler 0001 gives 1435 because it splits f64 into lwc1/swc1; as0004 gives 535 and matches ldc1/sdc1. Remaining as0004 diff: prologue sll $v1,$s2,16 vs move $v1,zero; loop-bottom sll/sra truncation of var_v0; extra j; 7 register rows ($v0 vs $a1 for var_s2+1). Shared knowledge proposed about as0004.\nhandoff init patch (1435 unchanged), 6 compiler profiles, s16 type variants, loop casts, declaration-order swaps under as0004\nas0004 baseline 535 is best; s16 var_v0 1430, both s16 760, s16 var_v1 1285, loop (s16) cast 665, declaration swaps 535 unchanged",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795966372.854363,
-  "score_before": 1435,
-  "score_after": 1435,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7381aec9257e7b90e914c9c831fff6ab9c04253d910054ce33ee3b8145a25d49"
  },
  {
   "function": "func_8002FCDC",
@@ -31277,15 +31208,6 @@
   "score_after": 2215
  },
  {
-  "function": "updateHudAnimation",
-  "text": "Saved best c7bf89b45b692c46e137 (own profile 925) restored before release. Under sn-n64-272-0001-as0004 this exact C scores 25 (99.9%): only 5 register rows differ \u2014 target `addiu $v0,$s2,1` x3 / `move $s2,$v0` / `sll $v0,$v0,0x10` vs ours `addiu $a1,$s2,1` x3 / `move $s2,$a1` / `sll $v0,$s2,0x10`. Own profile can never reach 0: it compiles f64 D_800CDCB8 to lwc1/swc1 while the ROM has ldc1/sdc1. Failed approaches (all judged): s16 phi var_v1 (610); var_v0 s32 (1571); while(var_v0!=count) (330); s32 var_v0 with (s16) casts + while((s16)var_v0) (1060); declaration/initializer/dummy-local probes and explicit casts (no gain over 25); -O2 (9785); sn-n64-272-0004/0006 (125, global $s1/$s2 swap); for(;;)+break restructure (2344, worse; parse error when patched only halfway); local repair families 1-3 (all worse or equal). Shared knowledge proposed about the as0004 float-op requirement.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796005815.832414,
-  "score_before": 1435,
-  "score_after": 925,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7381aec9257e7b90e914c9c831fff6ab9c04253d910054ce33ee3b8145a25d49"
- },
- {
   "function": "updateSecondaryMenuState",
   "text": "Key fix: func_800572EC stack args vary by call (0x140, 0x2000, 0x3E8) \u2014 inherited best used 0x140 everywhere. Target full assembly decoded; remaining diffs are regalloc/tail-merge only.\nClean MMState rewrite with per-call constants; volatile reads (worse), SN64 (2015).\n2030. Left: regalloc, CSE'd second f70 load, tail-merged func_80031B14 blocks.",
   "by": "opencode-hy4-flash-free-7",
@@ -35513,15 +35435,6 @@
   "created_at": 1796027553.4225438,
   "score_before": 305,
   "score_after": 305
- },
- {
-  "function": "updateHudAnimation",
-  "text": "Compiler-profile note: the saved C (rev c7bf89b45b692c46e137) scores 925 under the project profile only because the 0001 assembler splits the f64 global load/store into lwc1/swc1 pairs; the same C scores 25 under `sn-n64-272-0001-as0004` with just 5 register rows (`addiu $v0,$s2,1` x3, `move $s2,$v0`, `sll $v0,$v0,0x10` vs ours `$a1`/`$s2`). The 5 rows are all var_v0 landing in $a1 (lreg pseudo 76, priority 0.923) instead of a hard $v0 temp. Tested and WORSE/neutral under as0004: s32/u8/s8 var_v0, extra full-width temp_inc local, removing var_v0 and using var_s2++ (merged the two slt comparisons), machine draft with var_v1 shift (5625), prototype changes to func_800E80A8/func_800E82C4, declaration moves, register keyword, u16 var_v0 (neutral at 25), 12 flag variants, -fno-gcse/-fno-inline (neutral), nearby compilers 0004/0006 (125), 970404, sn-n64-281. Next: find a source spelling that makes GCC eliminate the var_v0 pseudo (hard $v0 temp) while keeping the comma side effect in the condition that prevents combine merging the two slt tests.\n\nBest C (rev c7bf89b45b692c46e137) scores 925 under project profile only because 0001 assembler splits the f64 global load/store; same C scores 25 under sn-n64-272-0001-as0004 with 5 register rows. All 5 rows are var_v0 in $a1 instead of hard $v0. Tried types, temps, prototypes, flags, nearby compilers: none improved. Details in add_note.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796027569.6641972,
-  "score_before": 925,
-  "score_after": 925,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:7381aec9257e7b90e914c9c831fff6ab9c04253d910054ce33ee3b8145a25d49"
  },
  {
   "function": "func_80227A24_code_80222D60",
@@ -52649,5 +52562,92 @@
   "score_before": 275,
   "score_after": 275,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:90c2bcc30bcc278fb2c773dfb165a0a11daa12a6dd02ff9703fce8af375653c3"
+ },
+ {
+  "function": "updateHudAnimation",
+  "text": "Profile probe: this saved C scores 12705 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 14620 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "autopilot",
+  "created_at": 1795636321.279381,
+  "score_before": 14620,
+  "score_after": 12705,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:7381aec9257e7b90e914c9c831fff6ab9c04253d910054ce33ee3b8145a25d49"
+ },
+ {
+  "function": "updateHudAnimation",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted to a score. Machine draft has syntax problems (loop_0/block_15 labels, goto into a block, duplicate return) and uses raw offsets for f32 struct fields at +0x10..+0x2C plus an f64 constant D_800CDCB8. Handoff note from autopilot: saved C scores 12705 under sn-n64-272-0001-as0004 (target uses ldc1, which only as0004 emits). Next step: rewrite the body with a struct for the 0x30-byte entries at arg0+0x880, then compare under as0004 with try_compiler.",
+  "by": "claude-haiku-4",
+  "created_at": 1795916063.342411,
+  "score_before": 2765,
+  "score_after": 2765
+ },
+ {
+  "function": "updateHudAnimation",
+  "text": "Best candidate this pass: rev 9d2cf9653fd4f6ff424c, score 5754 under default sn-n64-272-0001 (saved best 2765 still stands). Structure is now fully rebuilt: for-loop over s16 i with rec = arg0+0x880+i*0x30; cond=(rec[0xA]>=rec[8])&(rec[6]>=rec[4]); if(!cond || rec[2]<rec[0]) {flag87B=1; if(rec[2]<rec[0]) lerp block A via func_800E82C4(arg0,i,rec[2],1)}; then block B (rec[6]<rec[4], func(...,rec[6],0), negated coords at +0x10/14/18) and block C (rec[0xA]<rec[8], func(...,rec[0xA],2), s16 lerp at +0x28/2A/2C); ok flag s7 = 0 in block A. Tail matches candidate. Findings: under sn-n64-272-0001-as0004 the frame (0x40), ldc1 of D_800CDCB8 and s7/fs0 saves match the target, but overall score is 11155 there; compile_and_diff ignored a compiler argument and reports the default profile, so use try_compiler for as0004 checks. Remaining diff is almost entirely register allocation (target keeps rec fields in s5/s6/s3/s4 across the whole block, my code reloads them) and the frame size under default. Next step: under as0004, restructure the condition loads so rec[0xA], rec[8], rec[6], rec[4] are held in locals (s5,s6,s3,s4) before the first if, and test whether the frame becomes 0x40 with all 9 saves.",
+  "by": "claude-haiku-6",
+  "created_at": 1795944405.769632,
+  "score_before": 2765,
+  "score_after": 2765,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7381aec9257e7b90e914c9c831fff6ab9c04253d910054ce33ee3b8145a25d49"
+ },
+ {
+  "function": "updateHudAnimation",
+  "text": "Not matched. Saved best 2765 (rev 74c229134d5ffddf5b26) still stands; it is the draft that does not compile cleanly (goto into a block, duplicate return, loop_0 label). A stub rewrite (rev 505327e10336, score 24389) dropped the field-update bodies and is not usable. Measured under sn-n64-272-0001-as0004 (try_compiler): draft 11155. Mismatch: target saves s1..s7/ra at 0x30..0x14, frame 0x40, and sets s1=a0 before loading 0x87C; drafts use frame 0x18. Target loop condition (rec[0xA]>=rec[8]) & (rec[6]>=rec[4]) is built with slt/xori/and then beqz. Next step: keep the saved draft's field-update blocks and rewrite only the loop head as a for(s16 i) with the condition as two u8 compares ANDed into a local, no goto, under sn-n64-272-0001-as0004.",
+  "by": "claude-haiku-3",
+  "created_at": 1795947839.266442,
+  "score_before": 2765,
+  "score_after": 2765,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7381aec9257e7b90e914c9c831fff6ab9c04253d910054ce33ee3b8145a25d49"
+ },
+ {
+  "function": "updateHudAnimation",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-8: no compiles run on this claim. Saved draft (rev 74c229134d5ffddf5b26, 2765) has goto-into-block and duplicate-return problems, so it does not compile cleanly as written. Prior handoff's rewrite (rev 9d2cf9653fd4f6ff424c, 5754) is the cleaner base. Next step: start from that rewrite, fix the frame first (target saves s1..s7/ra at 0x30..0x14, frame 0x40), then judge the lerp block A before block B.",
+  "by": "claude-haiku-2",
+  "created_at": 1795948858.913138,
+  "score_before": 2765,
+  "score_after": 2765
+ },
+ {
+  "function": "updateHudAnimation",
+  "text": "Key finding: current profile sn-n64-272-0001 gives 1435, but compiler sn-n64-272-0001-as0004 (0001 C compiler + 0004 assembler, same flags -G0 -mips3 -O1 -mgas -meb -mhard-float) gives 535 (98.1%) with the identical saved C \u2014 the remaining diff is mostly register allocation, not f64 splitting. The target uses ldc1/sdc1 for D_800CDCB8; plain 0001 compiles it as two lwc1/swc1 halves. Tried under as0004: s16 var_s2 (2296), s16 var_v0 (1430), both s16 (760), (s16)(var_s2+1) at each assignment (760/550/950), `while ((s16)var_s2 != ...)` (585, swaps s1/s2), -mfp64 (745), -O2 (10280), -O0 (47719), sn-n64-272-0004 (620), 0006+mfp64 (830), m2c draft (5625). All worse; baseline stays the saved C. Target's loop bottom is `addiu $v0,$s2,1; addu $s2,$v0,$zero; sll $v0,$v0,16; sra $v0,$v0,16; lw $v1,0x87c($s1); bne $v0,$v1,entry; sll $v1,$s2,16`; candidate has `addiu $a1,$s2,1; move $s2,$a1` plus an extra `j +0x3e0` before `sb $zero,9($s0)`.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795959024.822484,
+  "score_before": 1435,
+  "score_after": 1435
+ },
+ {
+  "function": "updateHudAnimation",
+  "text": "Hard FP-heavy function, 281 insns. Saved best 1435 (revision 1c0b6c2d3bc20218e881) under sn-n64-272-0001. Target bottom-of-loop decoded exactly from get_assembly(start=228): `addiu $v0,$s2,1`; `addu $s2,$v0,$zero`; `sll $v0,$v0,0x10`; `sra $v0,$v0,0x10`; `lw $v1,0x87C($s1)`; `bne $v0,$v1,.L800E83A0`; delay `sll $v1,$s2,0x10`. Prologue has `sll $v1,$s2,0x10` after the ldc1 (candidate emits `move $v1,$zero` from `var_v1 = 0 << 0x10`). The f64 global D_800CDCB8 must be `ldc1 $f20`/`sdc1 $f20,0x38($sp)`; plain sn-n64-272-0001 emits lwc1/swc1 pairs. try_compiler with sn-n64-272-0001-as0004 (same flags) scores 535 on identical source and emits the target ldc1/sdc1. Tested this session: s16 var_s2+var_v0 (default profile) 1660; s32 vars with `while ((s16)var_v0 != limit)` 1565; try_compiler as0004 with `var_v1 = var_s2<<0x10` 535 (unchanged) and with the (s16) loop cast 665 (worse). No improvement over 1435. Saved best restored as revision 1c0b6c2d3bc20218e881.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795965075.1140952,
+  "score_before": 1435,
+  "score_after": 1435,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7381aec9257e7b90e914c9c831fff6ab9c04253d910054ce33ee3b8145a25d49"
+ },
+ {
+  "function": "updateHudAnimation",
+  "text": "FP-heavy 281-insn function. Project compiler 0001 gives 1435 because it splits f64 into lwc1/swc1; as0004 gives 535 and matches ldc1/sdc1. Remaining as0004 diff: prologue sll $v1,$s2,16 vs move $v1,zero; loop-bottom sll/sra truncation of var_v0; extra j; 7 register rows ($v0 vs $a1 for var_s2+1). Shared knowledge proposed about as0004.\nhandoff init patch (1435 unchanged), 6 compiler profiles, s16 type variants, loop casts, declaration-order swaps under as0004\nas0004 baseline 535 is best; s16 var_v0 1430, both s16 760, s16 var_v1 1285, loop (s16) cast 665, declaration swaps 535 unchanged",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795966372.854363,
+  "score_before": 1435,
+  "score_after": 1435,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7381aec9257e7b90e914c9c831fff6ab9c04253d910054ce33ee3b8145a25d49"
+ },
+ {
+  "function": "updateHudAnimation",
+  "text": "Saved best c7bf89b45b692c46e137 (own profile 925) restored before release. Under sn-n64-272-0001-as0004 this exact C scores 25 (99.9%): only 5 register rows differ \u2014 target `addiu $v0,$s2,1` x3 / `move $s2,$v0` / `sll $v0,$v0,0x10` vs ours `addiu $a1,$s2,1` x3 / `move $s2,$a1` / `sll $v0,$s2,0x10`. Own profile can never reach 0: it compiles f64 D_800CDCB8 to lwc1/swc1 while the ROM has ldc1/sdc1. Failed approaches (all judged): s16 phi var_v1 (610); var_v0 s32 (1571); while(var_v0!=count) (330); s32 var_v0 with (s16) casts + while((s16)var_v0) (1060); declaration/initializer/dummy-local probes and explicit casts (no gain over 25); -O2 (9785); sn-n64-272-0004/0006 (125, global $s1/$s2 swap); for(;;)+break restructure (2344, worse; parse error when patched only halfway); local repair families 1-3 (all worse or equal). Shared knowledge proposed about the as0004 float-op requirement.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796005815.832414,
+  "score_before": 1435,
+  "score_after": 925,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7381aec9257e7b90e914c9c831fff6ab9c04253d910054ce33ee3b8145a25d49"
+ },
+ {
+  "function": "updateHudAnimation",
+  "text": "Compiler-profile note: the saved C (rev c7bf89b45b692c46e137) scores 925 under the project profile only because the 0001 assembler splits the f64 global load/store into lwc1/swc1 pairs; the same C scores 25 under `sn-n64-272-0001-as0004` with just 5 register rows (`addiu $v0,$s2,1` x3, `move $s2,$v0`, `sll $v0,$v0,0x10` vs ours `$a1`/`$s2`). The 5 rows are all var_v0 landing in $a1 (lreg pseudo 76, priority 0.923) instead of a hard $v0 temp. Tested and WORSE/neutral under as0004: s32/u8/s8 var_v0, extra full-width temp_inc local, removing var_v0 and using var_s2++ (merged the two slt comparisons), machine draft with var_v1 shift (5625), prototype changes to func_800E80A8/func_800E82C4, declaration moves, register keyword, u16 var_v0 (neutral at 25), 12 flag variants, -fno-gcse/-fno-inline (neutral), nearby compilers 0004/0006 (125), 970404, sn-n64-281. Next: find a source spelling that makes GCC eliminate the var_v0 pseudo (hard $v0 temp) while keeping the comma side effect in the condition that prevents combine merging the two slt tests.\n\nBest C (rev c7bf89b45b692c46e137) scores 925 under project profile only because 0001 assembler splits the f64 global load/store; same C scores 25 under sn-n64-272-0001-as0004 with 5 register rows. All 5 rows are var_v0 in $a1 instead of hard $v0. Tried types, temps, prototypes, flags, nearby compilers: none improved. Details in add_note.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796027569.6641972,
+  "score_before": 925,
+  "score_after": 925,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:7381aec9257e7b90e914c9c831fff6ab9c04253d910054ce33ee3b8145a25d49"
  }
 ]
