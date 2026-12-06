@@ -1,7 +1,7 @@
 extern volatile unsigned char D_801005C8;
 extern unsigned char D_801005C9;
 s32 func_8002B4BC();
-s32 func_8002B4CC();
+s32 setScreenFade();
 s32 drainPendingSlots();
 s32 updateSlotFades();
 s32 setTextDrawParams();
@@ -110,7 +110,7 @@ extern char D_E0B6058[];
         } else if (pressedButtons & 0x9000) {
             updateSlotFades();
             drainPendingSlots();
-            func_8002B4CC(0, 0x3F800000, 0, 0, 0, 8);
+            setScreenFade(0, 0x3F800000, 0, 0, 0, 8);
             D_8011EB6D = 1;
             raceStartPhase = 4;
             setupRaceStartSlots();
@@ -138,7 +138,7 @@ extern char D_E0B6058[];
                     raceStartPhase = 5;
                 }
                 D_8011EB6E = 1;
-                func_8002B4CC(1, 0x3F800000, 0, 0, 0, 8);
+                setScreenFade(1, 0x3F800000, 0, 0, 0, 8);
                 D_8011EB6D = 0;
             }
         } else {
@@ -162,7 +162,7 @@ extern char D_E0B6058[];
             if ((pressedButtons & 0x9000) || ((s16) countdownFrames >= 0x119)) {
                 updateSlotFades();
                 drainPendingSlots();
-                func_8002B4CC(0, 0x3F800000, 0, 0, 0, 8);
+                setScreenFade(0, 0x3F800000, 0, 0, 0, 8);
                 D_8011EB6D = 1;
                 D_8011EB72 = 4;
             }
@@ -175,7 +175,7 @@ extern char D_E0B6058[];
         break;
     }
     if (raceStartPhase == 6) {
-        func_8002B4CC(1, 0x3F800000, 0, 0, 0, 8);
+        setScreenFade(1, 0x3F800000, 0, 0, 0, 8);
         return 2;
     } else {
         return result & 0xFF;

@@ -14,7 +14,7 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-s32 func_8002B4CC();
+s32 setScreenFade();
 s32 emitTiledRectGrid(s32, s32, s32, s32, s32 *, s32);
 s32 func_8002C0E4();
 s32 playSfx();
@@ -314,7 +314,7 @@ void func_80234884_code_8022EED0(s32 arg0)
         break;
 
       case 3:
-        func_8002B4CC(0, 0x3F4CCCCD, 0, 0, 0, 8);
+        setScreenFade(0, 0x3F4CCCCD, 0, 0, 0, 8);
         (*(s32 *)&D_80100AC4) = 4;
         func_80031F0C(0x20);
         break;

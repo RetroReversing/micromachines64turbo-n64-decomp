@@ -6,14 +6,14 @@ extern s16 countdownFinalStep;
 
 void setSoundCue(s8 arg0, s8 arg1, s8 arg2);
 s32 func_8002B4BC(void);
-void func_8002B4CC(s8 arg0, s32 arg1, s8 arg2, s8 arg3, u8 arg4, u8 arg5);
+void setScreenFade(s8 arg0, s32 arg1, s8 arg2, s8 arg3, u8 arg4, u8 arg5);
 
 /* Runs one step of the race start countdown: plays each step's cue and waits for it to finish, returning 1 when a countdown step completes and raceStartPhase advances. */ u8 updateRaceCountdownStep(void) {
     u8 finished = 0;
 
     if (countdownStep == 0) {
         if (countdownStepStarted == 0) {
-            func_8002B4CC(1, 0x3F800000, 0, 0, 0, 8);
+            setScreenFade(1, 0x3F800000, 0, 0, 0, 8);
             countdownStepStarted = 1;
             D_8011EB6E = 1;
         } else if ((u8) func_8002B4BC() == 1) {
@@ -24,7 +24,7 @@ void func_8002B4CC(s8 arg0, s32 arg1, s8 arg2, s8 arg3, u8 arg4, u8 arg5);
     }
     if (countdownStep == countdownFinalStep) {
         if (countdownStepStarted == 0) {
-            func_8002B4CC(0, 0x3F800000, 0, 0, 0, 8);
+            setScreenFade(0, 0x3F800000, 0, 0, 0, 8);
             countdownStepStarted = 1;
         } else if ((u8) func_8002B4BC() == 1) {
             countdownStep = 0;

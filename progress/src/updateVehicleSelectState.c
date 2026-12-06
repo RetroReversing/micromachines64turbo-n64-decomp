@@ -1,6 +1,6 @@
 /* machine draft (m2c) for sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, tried by autopilot */
 s32 func_8002B4BC();
-void func_8002B4CC();
+void setScreenFade();
 void playSfx();
 s32 getPadHeldButtons(void);
 s32 getPadPressedBits(void);
@@ -29,7 +29,7 @@ extern u8 D_80122525;
 
     switch (D_8011EB7C) {
     case 0:
-        func_8002B4CC(1, 0x3F800000, 0, 0, 0U, 8U);
+        setScreenFade(1, 0x3F800000, 0, 0, 0U, 8U);
         D_8011EB6E = 1;
         D_8011EB7C = 1;
         return;
@@ -103,7 +103,7 @@ block_26:
     case 6:
         if (D_8011EB82 >= 0xF1) {
             D_8011EB7C = 7;
-            func_8002B4CC(0, 0x3F800000, 0, 0, 0U, 8U);
+            setScreenFade(0, 0x3F800000, 0, 0, 0U, 8U);
             D_80122525 = *(D_80100598 + D_80122525);
             func_800EA7A0((s16) D_80122525);
             return;

@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8002B4CC(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+M2C_UNK setScreenFade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 
 void func_800D17AC(void) {
-    func_8002B4CC(0, 0x3F800000, 0, 0, 0, 5);
+    setScreenFade(0, 0x3F800000, 0, 0, 0, 5);
 }

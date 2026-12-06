@@ -7,7 +7,7 @@ extern u8 D_80100ACA;
 extern volatile u8 D_80100ACB;
 
 s32 func_8002B4BC(void);
-void func_8002B4CC(s8 arg0, s32 arg1, s8 arg2, s8 arg3, u8 arg4, u8 arg5);
+void setScreenFade(s8 arg0, s32 arg1, s8 arg2, s8 arg3, u8 arg4, u8 arg5);
 void *getPadInput(void);
 void updateRaceSlotsForState(void);
 void func_8022F444_code_8022EED0(u8 arg0);
@@ -48,10 +48,10 @@ void func_80234884_code_8022EED0(s32 arg0);
         *((s8 *)gameState + 0x74) = 1;
     }
     if (D_80100AC9 == 0) {
-        func_8002B4CC(0, 0x3F800000, 0, 0, 0, 10);
+        setScreenFade(0, 0x3F800000, 0, 0, 0, 10);
         return s1 & 0xFF;
     }
-    func_8002B4CC(0, 0x3F800000, 0, 0, 0, 1);
+    setScreenFade(0, 0x3F800000, 0, 0, 0, 1);
     s1 = 1;
     D_80100AC8 = 0;
     {
