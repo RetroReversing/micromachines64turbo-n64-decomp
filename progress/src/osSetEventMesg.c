@@ -16,13 +16,13 @@ s32 __osDisableInt();
 s32 __osRestoreInt();
 extern char D_800CCE00[];
 
-void osSetEventMesg(s32 arg0, s32 arg1, s32 arg2) {
-    s32 temp_a0;
-    void *temp_s0;
+/* Stores the message queue and message for an event in its slot of the event table, with interrupts masked. */ void osSetEventMesg(s32 event, s32 mq, s32 msg) {
+    s32 savedInt;
+    void *entry;
 
-    temp_a0 = __osDisableInt();
-    temp_s0 = (arg0 * 8) + D_800CCE00;
-    M2C_FIELD(temp_s0, s32 *, 0) = arg1;
-    M2C_FIELD(temp_s0, s32 *, 4) = arg2;
-    __osRestoreInt(temp_a0);
+    savedInt = __osDisableInt();
+    entry = (event * 8) + D_800CCE00;
+    M2C_FIELD(entry, s32 *, 0) = mq;
+    M2C_FIELD(entry, s32 *, 4) = msg;
+    __osRestoreInt(savedInt);
 }

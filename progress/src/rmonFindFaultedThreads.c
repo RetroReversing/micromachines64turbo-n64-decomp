@@ -50,7 +50,7 @@ typedef struct OSThread_s {
 OSThread *func_800841C0(void);
 int __rmonGetThreadStatus(int method, int id, KKStatusEvent *reply);
 void __rmonSendReply(KKHeader *const block, u32 blockSize, u32 replyType);
-void __rmonSendFault(OSThread *thread);
+void rmonSendThreadState(OSThread *thread);
 
 static inline void __rmonGetExceptionStatus_(KKStatusEvent *reply) {
     reply->status.flags = 1;
@@ -99,7 +99,7 @@ void rmonFindFaultedThreads(void) {
                 }
             }
             if (tptr->flags & 2) {
-                __rmonSendFault(tptr);
+                rmonSendThreadState(tptr);
                 rmonSendBreakMessage(tptr->id, 15);
             }
         }

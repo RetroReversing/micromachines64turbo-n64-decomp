@@ -16,15 +16,15 @@
         while (wordCount--) {
             if ((unsigned int)wordPtr >= 0x04000000U && (unsigned int)wordPtr < 0x05000000U) {
                 func_800834E0(wordPtr++, &rspWord);
-                __rmonIOputw(rspWord);
+                rmonSendWord(rspWord);
             } else {
-                __rmonIOputw(*wordPtr++);
+                rmonSendWord(*wordPtr++);
             }
         }
     } else {
         while (wordCount--) {
             __rmonMemcpy(&tmpWord, wordPtr, 4);
-            __rmonIOputw(tmpWord);
+            rmonSendWord(tmpWord);
             wordPtr++;
         }
     }
