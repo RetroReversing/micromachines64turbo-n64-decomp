@@ -16,7 +16,8 @@ extern M2C_UNK trackMarkers;
 extern s16 trackMarkerY;
 extern s16 trackMarkerZ;
 
-/* Fills the track marker table with constant position and heading entries, one 6-halfword record per marker, and sets the two header words. */ /* Fills the track marker table with twelve x/y/z entries (8-byte stride), using the trackMarkerY and trackMarkerZ globals for the first entry. */ /* Fills the track marker table with constant entries: each marker is an 8-byte record holding three halfwords (x, y, z), and the table header is set first. */ /* Fills the track marker table with its constant position and heading entries, one 6-halfword record per marker, and sets the two header words. */ void initTrackMarkerTable(void) {
+/* Fills the track marker table with constant position and heading entries, one 6-halfword record per marker, and sets the two header words. */
+void initTrackMarkerTable(void) {
     M2C_FIELD(&trackMarkers, s16 *, 0) = 0xEFC;
     trackMarkerY = 0x383;
     trackMarkerZ = 0;
