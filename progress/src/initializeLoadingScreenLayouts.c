@@ -44,7 +44,7 @@ extern M2C_UNK D_800BD0A0;
 extern s32 D_80247A94;
 extern M2C_UNK D_8025A7B0;
 
-/* Initialize loading-screen layout records and launch the loading display. */ void initializeLoadingScreenLayouts(void) {
+/* Initialize loading-screen layout records and launch the loading display. */ /* Initialize loading-screen layout records and launch the loading display. */ void initializeLoadingScreenLayouts(void) {
     M2C_FIELD(&D_8025A7B0, s8 *, 0) = 1;
     M2C_FIELD(&D_8025A7B0, s8 *, 1) = 1;
     M2C_FIELD(&D_8025A7B0, s8 *, 2) = 1;
