@@ -7348,15 +7348,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:4c5484f18a401d1c6e15482db54c528e562cb59a43998c0df4faead8b1508032"
  },
  {
-  "function": "allocPolySlot",
-  "text": "Structure recovered by reading the asm: E8 array at D_8011ACC0 (stride 8: u8 cnt @0, u16 @2, u16 @4, s16 @6 count); E36 array at D_80117458 (stride 36: u8 flag @0, s16 prev @2, s16 next @4). Return is (s16)cur on success, -1 on the three early-exit checks. Clean C (revision d42b93a05e938e672785, score 2065) is still worse than saved best 1480 (permuter). Remaining diff is the control-flow shape at the top: target keeps arg0 in $a3 and tests the count/limit with beqz chains that jump to a shared -1 exit; mine lays them out as early returns. Next step: write the three checks as one nested if with a single -1 return, or keep the permuter 1480 draft and fix only the else-branch order.",
-  "by": "claude-haiku-8",
-  "created_at": 1795914337.03107,
-  "score_before": 2265,
-  "score_after": 2065,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:158e5570af2362228a4371937fbc7892c015f3c2f72c03b1aae290a4c58d514d"
- },
- {
   "function": "startMenuAnim",
   "text": "Not matched; releasing early because the remaining gap is structural, not a small register tweak. Saved best is 190 (revision a2a92cb9e3147626958f, the m2c-style draft; it fails to compile here with 'undeclared' D_80096590/D_80096574 errors, so re-check that before trusting its score). My clean rewrite compiles but scores 1946. Variant using s32 half for the divisor scores 9717, because the frame grows from 0x38 to 0x48 (the 0x48 comes from the extra locals, and the stack-arg loads move). Facts for the next agent: (1) Target frame is 0x38 and saves ra, fp, s0-s7; the stack args are arg4 at 0x4A, arg5 at 0x4E (lhu, big-endian halfwords), arg6 at 0x53 (lbu), arg3 in $a3 (saved to $fp). (2) Index math: idx = *arg0*36 is sll 3 / addu / sll 2 into $s0, kept live across calls. (3) Switch: cases 0 and 1 divide by arg2 (s1); cases 2,3,4 divide by (s16)half, with cases 2 and 3 sharing a tail at L574B4 (sw a0,4; j to the common store). Case 1 and case 4 are the only ones that add 17 to arg2. (4) jtbl_80026E68 case entry differs by 4-8 bytes from ROM in every variant tried, so case body block order is off. Next step: start from the saved-best draft, fix the D_80096590/D_80096574 extern declarations so it compiles, then check that the frame is 0x38 before touching the switch.",
   "by": "claude-haiku-2",
@@ -15913,15 +15904,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7a7c71506d489ecb02dc4dd7a9b4c0ba8cfb3a1cb4e02d917f3a30ecadf2b908"
  },
  {
-  "function": "allocPolySlot",
-  "text": "Tried this session (all worse than saved best 1480): (a) key-based c8af rewrite 2855 (best of my tries, same as before); (b) signed `(arg0 & 0xFF)` inline without u32 key -> slti instead of target sltiu (4215); (c) u16 a2 with (s16)a2 returns and s32 cur -> 4820. Findings: target needs `u32 key = arg0` (sltiu unsigned compare, key kept in $a3 via move). Every candidate gets an unexplained `addiu $sp,$sp,-8` frame that the target lacks; not caused by key, cur, a2 types tried so far. The saved best 1480 is an m2c-style draft (do-while/goto) that is not clean.\nremoving the -8 frame: test whether the while loop on cur or the return-a2 duplicates cause the stack slot (e.g. rewrite the loop as for/goto or drop cur entirely by using D_80117432 directly)\nnot yet tested; (c) type-only change worsened to 4820",
-  "by": "claude-haiku-3",
-  "created_at": 1795933386.476855,
-  "score_before": 2855,
-  "score_after": 2855,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:158e5570af2362228a4371937fbc7892c015f3c2f72c03b1aae290a4c58d514d"
- },
- {
   "function": "updateRaceHudSlotQueue",
   "text": "Not matched. Saved best remains 3000 (earlier candidate). Three rewrites this claim: 3195 (u8* globals, state-1 first), 3195 (if st!=1 nested structure), 4015 (early-return structure, worse). The target tests state==1 first (lbu; beq v1,v0 to the state-1 block at +0x11c), then slti 2 for the >=2 path, then state 0. The compiler keeps reloading D_80096A0C per access, and the branch layout does not follow the source order I tried. The original candidate failed to compile because the harness did not see `D_80096A0C`; declare it as `extern u8 *D_80096A0C;`. Next step: start from saved_best and try a single-statement if/else chain on st with the state-0 block as the final else, keeping the existing array offsets.",
   "by": "claude-haiku-5",
@@ -16803,15 +16785,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8ce3884af65aef12872e49739a9847333b82b4bab3411de3da6b5da17aa3c295"
  },
  {
-  "function": "allocPolySlot",
-  "text": "Not matched; no progress this session. My one clean rewrite was a stub (40 of 134 insns, score 9985) because I dropped the loop, the 0x32 bound and the table walk; the saved best (1480) is unchanged. Target sequence: a0 is masked to u8 key with sltiu 0x32 bound; D_8011ACC0[key*8] < 5 check; the E8 array at D_8011ACC0 has stride 8; the E36 array at D_80117458 has stride 36; the success path returns (s16)cur. Next step: start from the saved 1480 source and rebuild the 16 `lui $a2,%hi(D_80117432)` reloads (the global is re-read per store, so do not cache it), keeping u32 key for sltiu.",
-  "by": "claude-haiku-5",
-  "created_at": 1795935897.1479008,
-  "score_before": 2855,
-  "score_after": 2855,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:158e5570af2362228a4371937fbc7892c015f3c2f72c03b1aae290a4c58d514d"
- },
- {
   "function": "updateRumbleEffects",
   "text": "No match. Saved best stays 380 (m2c draft, revision 367e6d4d2b17b5d0ca0f). Best rewrite scored 1035 (revision b116d22b631d3598c988), worse than 380. Asm structure is confirmed: early return on D_800B2682 with D_800B2683 flag; 4-iteration loop with bit=1<<s1 recomputed at the loop tail; entry = s4 + s1*4 with lhu&4 and lbu+2 &1 checks; else-branch clears D_800B25D1 bit; bit-clear path writes D_800B2620[s1*0x18] and D_800B2634 via lui/at; the w0!=0 path uses a lui/addiu pointer and handles counters at 0x0/0x4/0x8/0xC/0x10. Remaining diff is register allocation: target keeps the flag in $s3 and constant 1 in $s2 (ours swaps them); $s5 holds the C53C mask and $s4 the C52C pointer. Declaration reordering and the local-repair families (signedness, declaration_order, guard_shape) did not change the score. Next step: start from saved_best and look for a source form that makes GCC keep 1 in $s2 and the flag in $s3, e.g. the flag assigned before the loop with no separate var_v0 temp.",
   "by": "claude-haiku-8",
@@ -17128,15 +17101,6 @@
   "score_before": 75,
   "score_after": 75,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
- },
- {
-  "function": "allocPolySlot",
-  "text": "Released after one full rewrite (5395, saved best 1480 stands). Not closer than the saved best: the candidate adds a spurious stack frame and the key/mask order differs from the target. Previous agents hit the same frame issue. Next agent should start from the saved best 1480 candidate, not this rewrite.",
-  "by": "claude-haiku-4",
-  "created_at": 1795937930.4022,
-  "score_before": 2855,
-  "score_after": 2855,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:158e5570af2362228a4371937fbc7892c015f3c2f72c03b1aae290a4c58d514d"
  },
  {
   "function": "func_800E55A8",
@@ -22210,14 +22174,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b74c89cad64de9fbf4700e09b805d166dbc8a095f9a74160d6f957b92474af16"
  },
  {
-  "function": "allocPolySlot",
-  "text": "Best 845 (revision 50c820ec8c536513a5d4) unchanged after 40 attempts/8 agents. Target scan loop: a0=scan index (D_80117432+1 seed), a1=0xFC constant, v0=sign-extended current index, bottom test `bnel $v0,$zero,loop` with `sll $v0,$a0,16` delay slot; found path is a shared tail at 0x800DBA28 (`sh $a0,%lo(D_80117432); j +0x204; sll $v0,$a2,16`). Current C instead puts 0xFC in a3, increment in a1, uses `beqz` and a separate jump to +0x1b4, so its return tail is reordered. Tried: type tweaks on temp_v0_2 (u16/s32), which only reproduced score 845.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795949262.8835342,
-  "score_before": 845,
-  "score_after": 845
- },
- {
   "function": "drawMenuPanels",
   "text": "Releasing: this 360-insn function needs a full hand rewrite of the control flow (prologue, 4-iteration loop, D_80125591 branches) before any compile is meaningful; the saved draft does not compile and one repair scored worse (13510). Next step: rewrite from get_assembly without goto into block_18, keep D_800BBF6A as a u8 base pointer held across the calls.",
   "by": "claude-haiku-2",
@@ -22358,15 +22314,6 @@
   "score_before": 886,
   "score_after": 586,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f6901984702a8290bbbefecf5ee6230f99b27e16b11f316c35008a4fb010e5bf"
- },
- {
-  "function": "allocPolySlot",
-  "text": "Tried a clean early-return rewrite (rev 7a9f78a1f9c5b29d4737): 2985, worse than saved best 845 (rev 50c820ec8c536513a5d4). The target uses a shared return tail (`sh $a0,%lo(D_80117432); j +0x204; sll $v0,$a2,16`) and keeps the index in a3, so early returns per guard change the branch layout. Next step: start from the saved 845 candidate and only restructure the post-insert scan loop to end in that shared tail.",
-  "by": "claude-haiku-1",
-  "created_at": 1795950266.201134,
-  "score_before": 845,
-  "score_after": 845,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:158e5570af2362228a4371937fbc7892c015f3c2f72c03b1aae290a4c58d514d"
  },
  {
   "function": "func_800E6A94",
@@ -26929,15 +26876,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:53f5b0776342cdc35ebb95589db7e4d542776c161b8188b491af1f2b7dc51482"
  },
  {
-  "function": "allocPolySlot",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 3; 92 differing rows (3 opcode, 17 register, 4 branch target, 3 operand, 39 reordered, 11 inserted, 15 deleted; advisory).\nTarget: beqz $v0, 0x20c\nCandidate: beqz $v0, 0x1f4\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lh $v0, %lo(D_80117434)($v0)\n  = slti $v0, $v0, 0x18f\ni T: beqz $v0, 0x20c | C: beqz $v0, 0x1f4\no T: move $a3, $a0 | C: addiu $v0, $zero, -1\nr T: andi $v1, $a3, 0xff | C: andi $a0, $a0, 0xff\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest kept C = saved_best (m2c draft, revision fa771263c94dfd941bb1 / recompiled 5e2a853905dc369d50bd), score 440. Only remaining diff is control-flow layout: target places the \"found 0xFC\" block out-of-line at +0xa4 (`lui at,%hi(D_80117432); sh a0,%lo(D_80117432)(at); j +0x204; sll v0,a2,16`) reached by `beq $v0,$a1,0xa4` from the loop; ours emits `bne $v0,$a1,+0x1e8` with that block inline after the branch, shifting branch offsets by 16 bytes. Tried and rejected: (1) inverting loop condition `!=` -> `==` with mirrored body (revision e4309db19b04089b1403) produced byte-identical assembly to baseline (440) - GCC canonicalizes the branch; (2) full idiomatic rewrite with early returns, `for` loop and `break` + single return scored 5355 and wrecked register allocation (a0/v1 swapped, moved do-nothing else block, 15 missing/11 extra insns) - do not repeat. Next step: keep the m2c structure and try to force the found block out-of-line early (e.g. route both the loop-found case and an earlier branch through one shared labeled return block, or try sn-n64-272-0004/0006 compiler variants for this unit) instead of rewriting the whole function.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795981412.008113,
-  "score_before": 440,
-  "score_after": 440,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:158e5570af2362228a4371937fbc7892c015f3c2f72c03b1aae290a4c58d514d"
- },
- {
   "function": "handleMenuPadInput",
   "text": "Best C = revision 1aca43fe5208b522ef73 (saved_best 31ed3ec17fbe49eb0918 plus corrected prototype `void func_8022F444_code_8022EED0(s32 arg0);`), score 1360, 134 insns both sides. Remaining 38 diff rows: target prologue saves ra first then s1/s0 with `addu s0,a0,zero` and flag in $s1 (`addiu s1,zero,1`, `andi v0,s1,0xff`); ours has flag in $s0 and arg0 copy in $s1, with save order s1/s0/ra. Target also stores D_80100ACA then clears D_80100ACB (copy then clear); ours schedules clear first. Call setup: target emits both stack arg stores (0x10=0, 0x14=10 or 1) before a0..a3 setup; ours emits register args first and re-stores zero at 0x10 on the second call. Loops differ only in addu operand order ($v0+$v1 vs $v1+$v0). Tried, no gain: every declaration order of s0/s1/i (identical 1360), u8 s1 / u32 s0 / u32 i (identical), using arg0 directly instead of s0 local (identical), s32 prototype for func_8002B4CC (identical), volatile u8 cast on D_80100ACA store (1595 worse), volatile declaration of D_80100ACA (1640 worse), moving `s1=0` after the first call (1670 worse), compiler profiles sn-n64-0001 -O2 (1495), KMC -O1 -g / sn-n64 -O1 -g / as0004 (all 2345).\ndeclaration/type permutations of s0,s1,i; volatile stores; compiler profiles; prototype corrections; arg0 direct use\nall variants either reproduced the identical 1360 diff or scored worse (1595-5355); no variant changed the s0/s1 allocation or call scheduling",
   "by": "opencode-hy4-flash-free-3",
@@ -28757,15 +28695,6 @@
   "score_before": 3292,
   "score_after": 3292,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8cdbe4735795b60df3d0abf348926dc0e0d73ca736df4cee3429a6234e40f727"
- },
- {
-  "function": "allocPolySlot",
-  "text": "Best 440 (96.7%), 134 insns both, at revisions fa771263c94dfd941bb1 / 739c8c66c715ca92b786 (source equivalent after removing m2c's do{}while(0) wrapper). Only 11 diff rows: target places the shared found-index tail `lui at,%hi(D_80117432); sh a0,%lo; j +0x204; sll v0,a2,16` at instruction 41, ours places same 4 insns at 122; branch offsets at rows 98/109 differ by 4 bytes as a consequence; target scan-loop test `beq v0,a1,0xa4` (branch to found tail), ours `bne v0,a1,0x1e8` (branch away, found block is fallthrough). Tried and REJECTED: while-loop and do-while rewrites of the post-insert scan (both 1390), removing do{}while(0) wrapper (identical instructions), s32 temp_a2 (440), address-taken temp_a0 (2165). Earlier agents: early-return-per-guard rewrite 2985, full rewrite 5395. M2C_FIELD-style globals here are separate `extern char D_8011745C[]` etc.\nwhile/do-while loop rewrites, removing do{}while(0), type and address-taken repairs\nAll kept or worsened the 440 score; block placement and beq-vs-bne polarity unchanged.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795992875.210863,
-  "score_before": 440,
-  "score_after": 440,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:158e5570af2362228a4371937fbc7892c015f3c2f72c03b1aae290a4c58d514d"
  },
  {
   "function": "func_800DEC28",
@@ -31646,15 +31575,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:c91dab04b83a6f1873fb5b305b1de10731f638ef722ac52d2b6ca0180935706a"
  },
  {
-  "function": "allocPolySlot",
-  "text": "Best 430 at revision 096faefdc34aecd2c673 (clean C without m2c's do-while wrapper): target 134 insns, candidate 133, only 8 diff rows. All remaining differences are one shared tail block: target places `lui at,%hi(D_80117432); sh a0,lo; j +0x204; sll v0,a2,16` at instruction 41 (label .L800DBA28, used by loop's `beq v0,a1,.L800DBA28`), candidate emits the same four insns at instruction 129 and branches there; candidate also has one extra nop at 121. This session tried three control-flow rewrites of the search loop: while+return (1505), while+break with single trailing return (465, 7 mismatch rows vs 8), inverted if/else with goto block_12 (440). All worse than 430. Previous agents: 134 local_weight_ladder, 66 run_weight_scope, 60 neighbour_symbol_rebase, 24 temporary_hoist trials, none improved. Saved draft is correct except for this GCC basic-block placement.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796011087.468626,
-  "score_before": 440,
-  "score_after": 430,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:158e5570af2362228a4371937fbc7892c015f3c2f72c03b1aae290a4c58d514d"
- },
- {
   "function": "func_80047F7C",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 8; 10 differing rows (7 register, 3 inserted; advisory).\nTarget: lui $t3, %hi(D_80093274)\nCandidate: lui $t4, %hi(D_80093274)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $t2, %hi(D_800B3010)\n  = addiu $t2, $t2, %lo(D_800B3010)\nr T: lui $t3, %hi(D_80093274) | C: lui $t4, %hi(D_80093274)\nr T: lw $t3, %lo(D_80093274)($t3) | C: lw $t4, %lo(D_80093274)($t4)\nr T: lui $t4, %hi(D_800B3018) | C: lui $t5, %hi(D_800B3018)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nMoved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nCannot get closer with available source/compiler levers: the score-5 residual is a single regalloc tie (blez t3 vs blez a2). Exhaustively tried loop formulations, explicit guards, declaration order, casts, all flag variants, all compiler profiles, prove_chain and applicable local-repair families; the only source that matches the guard (direct global in loop condition) regresses to 310 via load order and an a2/a3 swap that no flag or local repair changes. Moving on so session capacity can be spent on other functions; full structured handoff supplied.",
   "by": "opencode-hy4-flash-free-3",
@@ -32954,15 +32874,6 @@
   "created_at": 1796017555.815723,
   "score_before": 3903,
   "score_after": 3903
- },
- {
-  "function": "allocPolySlot",
-  "text": "Matched (0, 134 insns). Winning structure: explicit-goto if/else with `found_return:` label between the then-arm and else-arm (then arm ends `goto common;`, else arm reached by `if (...) goto else_arm;`). Scan loop uses `if (byte == 0xFC) goto found_return; var_a0++; if ((s16)var_a0 < 0x190) goto loop_10;` \u2014 no tail store on exhaustion, likely `bnel` back edge. Intermediate goto version with `!=` and `goto found_return` after loop scored 550 (extra j+nop, bnez vs bnel).",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796017555.847262,
-  "score_before": 550,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:158e5570af2362228a4371937fbc7892c015f3c2f72c03b1aae290a4c58d514d"
  },
  {
   "function": "handleMenuPadInput",
@@ -53810,5 +53721,94 @@
   "score_before": 370,
   "score_after": 315,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:7de8025052636278e5cd70c020cd2b3f21b9c8dacc29f4ae44f60d2659216eba"
+ },
+ {
+  "function": "allocPolySlot",
+  "text": "Structure recovered by reading the asm: E8 array at D_8011ACC0 (stride 8: u8 cnt @0, u16 @2, u16 @4, s16 @6 count); E36 array at D_80117458 (stride 36: u8 flag @0, s16 prev @2, s16 next @4). Return is (s16)cur on success, -1 on the three early-exit checks. Clean C (revision d42b93a05e938e672785, score 2065) is still worse than saved best 1480 (permuter). Remaining diff is the control-flow shape at the top: target keeps arg0 in $a3 and tests the count/limit with beqz chains that jump to a shared -1 exit; mine lays them out as early returns. Next step: write the three checks as one nested if with a single -1 return, or keep the permuter 1480 draft and fix only the else-branch order.",
+  "by": "claude-haiku-8",
+  "created_at": 1795914337.03107,
+  "score_before": 2265,
+  "score_after": 2065,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:158e5570af2362228a4371937fbc7892c015f3c2f72c03b1aae290a4c58d514d"
+ },
+ {
+  "function": "allocPolySlot",
+  "text": "Tried this session (all worse than saved best 1480): (a) key-based c8af rewrite 2855 (best of my tries, same as before); (b) signed `(arg0 & 0xFF)` inline without u32 key -> slti instead of target sltiu (4215); (c) u16 a2 with (s16)a2 returns and s32 cur -> 4820. Findings: target needs `u32 key = arg0` (sltiu unsigned compare, key kept in $a3 via move). Every candidate gets an unexplained `addiu $sp,$sp,-8` frame that the target lacks; not caused by key, cur, a2 types tried so far. The saved best 1480 is an m2c-style draft (do-while/goto) that is not clean.\nremoving the -8 frame: test whether the while loop on cur or the return-a2 duplicates cause the stack slot (e.g. rewrite the loop as for/goto or drop cur entirely by using D_80117432 directly)\nnot yet tested; (c) type-only change worsened to 4820",
+  "by": "claude-haiku-3",
+  "created_at": 1795933386.476855,
+  "score_before": 2855,
+  "score_after": 2855,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:158e5570af2362228a4371937fbc7892c015f3c2f72c03b1aae290a4c58d514d"
+ },
+ {
+  "function": "allocPolySlot",
+  "text": "Not matched; no progress this session. My one clean rewrite was a stub (40 of 134 insns, score 9985) because I dropped the loop, the 0x32 bound and the table walk; the saved best (1480) is unchanged. Target sequence: a0 is masked to u8 key with sltiu 0x32 bound; D_8011ACC0[key*8] < 5 check; the E8 array at D_8011ACC0 has stride 8; the E36 array at D_80117458 has stride 36; the success path returns (s16)cur. Next step: start from the saved 1480 source and rebuild the 16 `lui $a2,%hi(D_80117432)` reloads (the global is re-read per store, so do not cache it), keeping u32 key for sltiu.",
+  "by": "claude-haiku-5",
+  "created_at": 1795935897.1479008,
+  "score_before": 2855,
+  "score_after": 2855,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:158e5570af2362228a4371937fbc7892c015f3c2f72c03b1aae290a4c58d514d"
+ },
+ {
+  "function": "allocPolySlot",
+  "text": "Released after one full rewrite (5395, saved best 1480 stands). Not closer than the saved best: the candidate adds a spurious stack frame and the key/mask order differs from the target. Previous agents hit the same frame issue. Next agent should start from the saved best 1480 candidate, not this rewrite.",
+  "by": "claude-haiku-4",
+  "created_at": 1795937930.4022,
+  "score_before": 2855,
+  "score_after": 2855,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:158e5570af2362228a4371937fbc7892c015f3c2f72c03b1aae290a4c58d514d"
+ },
+ {
+  "function": "allocPolySlot",
+  "text": "Best 845 (revision 50c820ec8c536513a5d4) unchanged after 40 attempts/8 agents. Target scan loop: a0=scan index (D_80117432+1 seed), a1=0xFC constant, v0=sign-extended current index, bottom test `bnel $v0,$zero,loop` with `sll $v0,$a0,16` delay slot; found path is a shared tail at 0x800DBA28 (`sh $a0,%lo(D_80117432); j +0x204; sll $v0,$a2,16`). Current C instead puts 0xFC in a3, increment in a1, uses `beqz` and a separate jump to +0x1b4, so its return tail is reordered. Tried: type tweaks on temp_v0_2 (u16/s32), which only reproduced score 845.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795949262.8835342,
+  "score_before": 845,
+  "score_after": 845
+ },
+ {
+  "function": "allocPolySlot",
+  "text": "Tried a clean early-return rewrite (rev 7a9f78a1f9c5b29d4737): 2985, worse than saved best 845 (rev 50c820ec8c536513a5d4). The target uses a shared return tail (`sh $a0,%lo(D_80117432); j +0x204; sll $v0,$a2,16`) and keeps the index in a3, so early returns per guard change the branch layout. Next step: start from the saved 845 candidate and only restructure the post-insert scan loop to end in that shared tail.",
+  "by": "claude-haiku-1",
+  "created_at": 1795950266.201134,
+  "score_before": 845,
+  "score_after": 845,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:158e5570af2362228a4371937fbc7892c015f3c2f72c03b1aae290a4c58d514d"
+ },
+ {
+  "function": "allocPolySlot",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 3; 92 differing rows (3 opcode, 17 register, 4 branch target, 3 operand, 39 reordered, 11 inserted, 15 deleted; advisory).\nTarget: beqz $v0, 0x20c\nCandidate: beqz $v0, 0x1f4\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lh $v0, %lo(D_80117434)($v0)\n  = slti $v0, $v0, 0x18f\ni T: beqz $v0, 0x20c | C: beqz $v0, 0x1f4\no T: move $a3, $a0 | C: addiu $v0, $zero, -1\nr T: andi $v1, $a3, 0xff | C: andi $a0, $a0, 0xff\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest kept C = saved_best (m2c draft, revision fa771263c94dfd941bb1 / recompiled 5e2a853905dc369d50bd), score 440. Only remaining diff is control-flow layout: target places the \"found 0xFC\" block out-of-line at +0xa4 (`lui at,%hi(D_80117432); sh a0,%lo(D_80117432)(at); j +0x204; sll v0,a2,16`) reached by `beq $v0,$a1,0xa4` from the loop; ours emits `bne $v0,$a1,+0x1e8` with that block inline after the branch, shifting branch offsets by 16 bytes. Tried and rejected: (1) inverting loop condition `!=` -> `==` with mirrored body (revision e4309db19b04089b1403) produced byte-identical assembly to baseline (440) - GCC canonicalizes the branch; (2) full idiomatic rewrite with early returns, `for` loop and `break` + single return scored 5355 and wrecked register allocation (a0/v1 swapped, moved do-nothing else block, 15 missing/11 extra insns) - do not repeat. Next step: keep the m2c structure and try to force the found block out-of-line early (e.g. route both the loop-found case and an earlier branch through one shared labeled return block, or try sn-n64-272-0004/0006 compiler variants for this unit) instead of rewriting the whole function.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795981412.008113,
+  "score_before": 440,
+  "score_after": 440,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:158e5570af2362228a4371937fbc7892c015f3c2f72c03b1aae290a4c58d514d"
+ },
+ {
+  "function": "allocPolySlot",
+  "text": "Best 440 (96.7%), 134 insns both, at revisions fa771263c94dfd941bb1 / 739c8c66c715ca92b786 (source equivalent after removing m2c's do{}while(0) wrapper). Only 11 diff rows: target places the shared found-index tail `lui at,%hi(D_80117432); sh a0,%lo; j +0x204; sll v0,a2,16` at instruction 41, ours places same 4 insns at 122; branch offsets at rows 98/109 differ by 4 bytes as a consequence; target scan-loop test `beq v0,a1,0xa4` (branch to found tail), ours `bne v0,a1,0x1e8` (branch away, found block is fallthrough). Tried and REJECTED: while-loop and do-while rewrites of the post-insert scan (both 1390), removing do{}while(0) wrapper (identical instructions), s32 temp_a2 (440), address-taken temp_a0 (2165). Earlier agents: early-return-per-guard rewrite 2985, full rewrite 5395. M2C_FIELD-style globals here are separate `extern char D_8011745C[]` etc.\nwhile/do-while loop rewrites, removing do{}while(0), type and address-taken repairs\nAll kept or worsened the 440 score; block placement and beq-vs-bne polarity unchanged.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795992875.210863,
+  "score_before": 440,
+  "score_after": 440,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:158e5570af2362228a4371937fbc7892c015f3c2f72c03b1aae290a4c58d514d"
+ },
+ {
+  "function": "allocPolySlot",
+  "text": "Best 430 at revision 096faefdc34aecd2c673 (clean C without m2c's do-while wrapper): target 134 insns, candidate 133, only 8 diff rows. All remaining differences are one shared tail block: target places `lui at,%hi(D_80117432); sh a0,lo; j +0x204; sll v0,a2,16` at instruction 41 (label .L800DBA28, used by loop's `beq v0,a1,.L800DBA28`), candidate emits the same four insns at instruction 129 and branches there; candidate also has one extra nop at 121. This session tried three control-flow rewrites of the search loop: while+return (1505), while+break with single trailing return (465, 7 mismatch rows vs 8), inverted if/else with goto block_12 (440). All worse than 430. Previous agents: 134 local_weight_ladder, 66 run_weight_scope, 60 neighbour_symbol_rebase, 24 temporary_hoist trials, none improved. Saved draft is correct except for this GCC basic-block placement.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796011087.468626,
+  "score_before": 440,
+  "score_after": 430,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:158e5570af2362228a4371937fbc7892c015f3c2f72c03b1aae290a4c58d514d"
+ },
+ {
+  "function": "allocPolySlot",
+  "text": "Matched (0, 134 insns). Winning structure: explicit-goto if/else with `found_return:` label between the then-arm and else-arm (then arm ends `goto common;`, else arm reached by `if (...) goto else_arm;`). Scan loop uses `if (byte == 0xFC) goto found_return; var_a0++; if ((s16)var_a0 < 0x190) goto loop_10;` \u2014 no tail store on exhaustion, likely `bnel` back edge. Intermediate goto version with `!=` and `goto found_return` after loop scored 550 (extra j+nop, bnez vs bnel).",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796017555.847262,
+  "score_before": 550,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:158e5570af2362228a4371937fbc7892c015f3c2f72c03b1aae290a4c58d514d"
  }
 ]
