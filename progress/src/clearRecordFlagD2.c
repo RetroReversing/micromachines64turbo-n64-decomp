@@ -22,7 +22,7 @@ typedef struct {
     s8 mD7;
 } Rec_func_80085E4C_arg0;
 
-s32 func_80086304(void *arg0, s32 arg1) {
+s32 clearRecordFlagD2(void *arg0, s32 arg1) {
     (((Rec_func_80085E4C_arg0 *) arg0)->mD7) = 0;
     return arg1;
 }
