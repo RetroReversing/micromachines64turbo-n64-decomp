@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK startMenuAnim(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-M2C_UNK func_800FEE80_code_800F784C();              /* extern */
+M2C_UNK playMenuSfxAlt2();              /* extern */
 extern void *raceHudBase;
 
 /* Starts the three race HUD menu animations (one at +0x28D, one at +0x28C, one at +0x38A),
@@ -23,5 +23,5 @@ void startRaceHudMenuAnims(void) {
     startMenuAnim(raceHudBase + 0x28C, 2, 0xF, 0, 0xC8, 0, 1);
     startMenuAnim(raceHudBase + 0x38A, 2, 0xF, 0, -0x140, 0, 1);
     M2C_FIELD(raceHudBase, s16 *, 0x898) = 1;
-    func_800FEE80_code_800F784C();
+    playMenuSfxAlt2();
 }

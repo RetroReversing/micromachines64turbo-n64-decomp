@@ -53,7 +53,7 @@ s32 initializeRaceHudPlayers();
 s32 func_800F30A8();
 s32 buildScreenTextureDisplayList();
 s32 playMenuAltSfx();
-s32 func_800FEE80_code_800F784C();
+s32 playMenuSfxAlt2();
 s32 func_800FEEAC_code_800F784C();
 s32 setHudSlotEntry();
 s32 getHudSlotReady();
@@ -339,7 +339,7 @@ switch_1_12:
                     if (M2C_FIELD(gameState, u8 *, 0x70) != 0xA) {
                         startMenuAnim(raceHudBase + 0x88C, 2, 0xF, 0, 0x140, 0, 1);
                         if (altSoundMode == 0) {
-                            func_800FEE80_code_800F784C();
+                            playMenuSfxAlt2();
                         }
                         M2C_FIELD(raceHudBase, s32 *, 0) = 0;
                     }
@@ -436,7 +436,7 @@ switch_1_17:
                     M2C_FIELD(raceHudBase, u16 *, 0x898) = 1U;
                     startMenuAnim(raceHudBase + 0x88C, 2, 0xF, 0, 0x140, 0, 1);
                     var_s0_5 = 0;
-                    func_800FEE80_code_800F784C();
+                    playMenuSfxAlt2();
                     temp_a3_3 = raceObjectCount;
                     if (raceObjectCount > 0) {
                         var_a0_6 = 0 << 7;
@@ -500,7 +500,7 @@ switch_1_19:
                     }
                     freeEffectSlot(M2C_FIELD(raceHudBase, s32 *, 0x390));
                     initRaceLocalPlayer();
-                    func_800FEE80_code_800F784C();
+                    playMenuSfxAlt2();
                     M2C_FIELD(raceHudBase, s32 *, 0x368) = getRacerName(0);
                     M2C_FIELD(raceHudBase, s16 *, 0x33E) = (s16) (getRacerPlace(0U) & 0xFF);
                     M2C_FIELD(raceHudBase, s32 *, 0x340) = 0x400;

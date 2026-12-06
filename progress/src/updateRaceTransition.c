@@ -36,7 +36,7 @@ s32 updateRaceObjectCounts();                            /* extern */
 s32 buildScreenTextureDisplayList();              /* extern */
 s32 setRaceStatusText(s32, s32);      /* extern */
 s32 playMenuAltSfx();              /* extern */
-s32 func_800FEE80_code_800F784C();              /* extern */
+s32 playMenuSfxAlt2();              /* extern */
 extern s32 raceHudPage;
 extern u8 D_8009328D;
 extern s32 D_800939B4;
@@ -121,7 +121,7 @@ extern u16 transitionTimer;
         if (D_8009328D != 0) {
             transitionTimer = 0x3C;
         }
-        func_800FEE80_code_800F784C();
+        playMenuSfxAlt2();
         transitionNeedsInit = 0;
     }
     buildScreenTextureDisplayList();

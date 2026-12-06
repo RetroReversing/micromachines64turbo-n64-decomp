@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 
-void func_800FEE80_code_800F784C(void) {
+/* Plays menu sound effect 0x34 at centre pan and full volume, the third menu sound in the playMenuSfx family. */ void playMenuSfxAlt2(void) {
     playSfxAtPosition(0x34, 0, 0x7F, 0);
 }

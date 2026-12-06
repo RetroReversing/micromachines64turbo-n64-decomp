@@ -40,7 +40,7 @@ void func_800ECE64();
 void setRaceStatusText();
 void playMenuSfx();
 void playMenuAltSfx();
-void func_800FEE80_code_800F784C();
+void playMenuSfxAlt2();
 void func_800FEEAC_code_800F784C();
 void setMenuHudPos();
 s32 drawMenuCursor();
@@ -270,7 +270,7 @@ s32 func_800ECE78(void) {
                 updateRaceHudPage();
                 startMenuAnim(raceHudBase + 0x88D, 2, 0xF, 0, 0x140U, 0U, 1U);
                 startMenuAnim(raceHudBase + 0x88C, 2, 0xF, 0, 0x140U, 0U, 1U);
-                func_800FEE80_code_800F784C();
+                playMenuSfxAlt2();
                 hudFoundGroup = findPrevHudGroupWithCount((hudFoundGroup + 7) % 8);
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0xCU;
                 goto block_82;
@@ -282,7 +282,7 @@ s32 func_800ECE78(void) {
                 updateRaceHudPage();
                 startMenuAnim(raceHudBase + 0x88D, 2, 0xF, 0, 0x140U, 0U, 1U);
                 startMenuAnim(raceHudBase + 0x88C, 2, 0xF, 0, 0x140U, 0U, 1U);
-                func_800FEE80_code_800F784C();
+                playMenuSfxAlt2();
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0xDU;
                 { s32 index = hudFoundGroup;
                   s32 previous = (u8)hudFoundEntry[index] - 1;
@@ -298,7 +298,7 @@ s32 func_800ECE78(void) {
                 updateRaceHudPage();
                 startMenuAnim(raceHudBase + 0x88D, 2, 0xF, 0, 0x140U, 0U, 1U);
                 startMenuAnim(raceHudBase + 0x88C, 2, 0xF, 0, -0x140U, 0U, 1U);
-                func_800FEE80_code_800F784C();
+                playMenuSfxAlt2();
                 M2C_FIELD(raceHudBase, u16 *, 0x898) = 0xFU;
                 *(hudFoundEntry + hudFoundGroup) = (s8) ((s32) (*(hudFoundEntry + hudFoundGroup) + 1) % (s32) *(hudGroupCounts + hudFoundGroup));
                 goto block_82;
@@ -309,7 +309,7 @@ s32 func_800ECE78(void) {
             updateRaceHudPage();
             startMenuAnim(raceHudBase + 0x88D, 2, 0xF, 0, 0x140U, 0U, 1U);
             startMenuAnim(raceHudBase + 0x88C, 2, 0xF, 0, -0x140U, 0U, 1U);
-            func_800FEE80_code_800F784C();
+            playMenuSfxAlt2();
             M2C_FIELD(raceHudBase, u16 *, 0x898) = 0x10U;
             hudFoundGroup = findNextHudGroupWithCount((hudFoundGroup + 1) % 8);
 block_82:
@@ -322,7 +322,7 @@ block_82:
                 if (lastRaceHudPage != raceHudPage) {
                     startMenuAnim(raceHudBase + 0x88D, 2, 0xF, 0, 0x140U, 0U, 1U);
                     startMenuTransition(5U, 1);
-                    func_800FEE80_code_800F784C();
+                    playMenuSfxAlt2();
                 }
                 temp_v0_9 = M2C_FIELD(gameState, u8 *, 0x72) * 0x14;
                 setRaceStatusText(M2C_FIELD(D_801083DC + temp_v0_9, s32 *, 0), M2C_FIELD(D_801083E0 + temp_v0_9, s32 *, 0));
