@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 s32 updateSoundLevelByDistance();
 
-void func_800D42D4(void *arg0) {
+void updateSoundNodeLevel(void *arg0) {
     void *arg0_plus_10;
     s32 temp_a1;
     s32 var_a2;

@@ -14,16 +14,16 @@ typedef s32 M2C_UNK32;
 
 s32 __osContRamWrite(s32, s32, M2C_UNK, M2C_UNK *, s32); /* extern */
 
-void __osPfsSelectBank(void *arg0, s8 arg1) {
+/* Selects a controller pak bank by filling a 32-byte buffer with the bank number and writing it to the pak; records the bank in the pfs state on success. */ void __osPfsSelectBank(void *pfs, s8 bank) {
     s32 __repair_fill_buffer[8];
-    s32 var_v1;
+    s32 i;
 
-    var_v1 = 31;
+    i = 31;
     do {
-        ((s8 *)__repair_fill_buffer)[var_v1] = arg1;
-        var_v1 -= 1;
-    } while (var_v1 >= 0);
-    if (__osContRamWrite(M2C_FIELD(arg0, s32 *, 4), M2C_FIELD(arg0, s32 *, 8), 1024, (M2C_UNK *)__repair_fill_buffer, 0) == 0) {
-        M2C_FIELD(arg0, s8 *, 101) = arg1;
+        ((s8 *)__repair_fill_buffer)[i] = bank;
+        i -= 1;
+    } while (i >= 0);
+    if (__osContRamWrite(M2C_FIELD(pfs, s32 *, 4), M2C_FIELD(pfs, s32 *, 8), 1024, (M2C_UNK *)__repair_fill_buffer, 0) == 0) {
+        M2C_FIELD(pfs, s8 *, 101) = bank;
     }
 }

@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *popFreeObjectNode();                              /* extern */
-extern M2C_UNK func_800D42D4;
+extern M2C_UNK updateSoundNodeLevel;
 
-void func_800D430C(s16 arg0, void *arg1) {
+void queueSoundLevelUpdate(s16 arg0, void *arg1) {
     void *temp_v0;
 
     temp_v0 = popFreeObjectNode();
     M2C_FIELD(temp_v0, s16 *, 0) = 0x16;
-    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &func_800D42D4;
+    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &updateSoundNodeLevel;
     M2C_FIELD(temp_v0, s16 *, 0xC) = arg0;
     M2C_FIELD(temp_v0, s32 *, 0x10) = (s32) M2C_FIELD(arg1, s32 *, 0);
     M2C_FIELD(temp_v0, s32 *, 0x14) = (s32) M2C_FIELD(arg1, s32 *, 4);

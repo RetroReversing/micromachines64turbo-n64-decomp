@@ -17,12 +17,12 @@ extern f32 m2c_fbits;
 #endif
 
 typedef struct { unsigned char pad_0[8]; int field_8; unsigned char pad_C[40]; int field_34; int field_38; unsigned char pad_3C[8]; int field_44; unsigned char pad_48[44]; int field_74; int field_78; } __repair_record_arg0;
-s32 func_800852D0(void *arg0, M2C_UNK arg1) {
-    ((__repair_record_arg0*)arg0)->field_38 = 0;
-    ((__repair_record_arg0*)arg0)->field_34 = 0;
-    ((__repair_record_arg0*)arg0)->field_74 = 0;
-    ((__repair_record_arg0*)arg0)->field_78 = 0;
-    ((__repair_record_arg0*)arg0)->field_44 = 0;
-    ((__repair_record_arg0*)arg0)->field_8 = 0;
+/* Clears the playback state fields of an active voice record and returns 0. */ s32 clearActiveVoice(void *voice, M2C_UNK arg1) {
+    ((__repair_record_arg0*)voice)->field_38 = 0;
+    ((__repair_record_arg0*)voice)->field_34 = 0;
+    ((__repair_record_arg0*)voice)->field_74 = 0;
+    ((__repair_record_arg0*)voice)->field_78 = 0;
+    ((__repair_record_arg0*)voice)->field_44 = 0;
+    ((__repair_record_arg0*)voice)->field_8 = 0;
     return 0;
 }
