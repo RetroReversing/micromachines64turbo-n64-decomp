@@ -14,13 +14,14 @@ typedef s32 M2C_UNK32;
 
 s32 findNearestGridCellId();
 
-s32 func_8003EDC4(s32 arg0, s32 arg1) {
-    s32 temp_s0;
+/* Returns 1 when the nearest grid cell id for the second argument is lower than the one for the first. */
+s32 isOtherRacerNearerGridCell(s32 arg0, s32 arg1) {
+    s32 firstCellId;
 
     do
     {
-      temp_s0 = findNearestGridCellId();
+      firstCellId = findNearestGridCellId();
     }
     while (0);
-    return findNearestGridCellId(arg1) < temp_s0;
+    return findNearestGridCellId(arg1) < firstCellId;
 }
