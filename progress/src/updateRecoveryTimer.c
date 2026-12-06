@@ -15,18 +15,18 @@ typedef s32 M2C_UNK32;
 M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
 M2C_UNK respawnCarOnTrack(void *, M2C_UNK);             /* extern */
 
-void updateRecoveryTimer(void *arg0) {
-    u16 temp_v0;
+/* Advances the car's recovery counter while its active flag is set; at 16 it plays a sound and respawns the car on track. */ void updateRecoveryTimer(void *car) {
+    u16 recoveryCount;
 
-    if (M2C_FIELD(arg0, s16 *, 0x126) != 0) {
-        temp_v0 = M2C_FIELD(arg0, u16 *, 0x128) + 1;
-        M2C_FIELD(arg0, u16 *, 0x128) = temp_v0;
-        if ((s16) temp_v0 == 0x10) {
-            playSfxAtPosition(0x28, 0, 0x80, arg0 + 0xD4);
-            respawnCarOnTrack(arg0, 1);
+    if (M2C_FIELD(car, s16 *, 0x126) != 0) {
+        recoveryCount = M2C_FIELD(car, u16 *, 0x128) + 1;
+        M2C_FIELD(car, u16 *, 0x128) = recoveryCount;
+        if ((s16) recoveryCount == 0x10) {
+            playSfxAtPosition(0x28, 0, 0x80, car + 0xD4);
+            respawnCarOnTrack(car, 1);
         }
     } else {
-        M2C_FIELD(arg0, u16 *, 0x128) = 0U;
+        M2C_FIELD(car, u16 *, 0x128) = 0U;
     }
-    M2C_FIELD(arg0, s16 *, 0x126) = 0x14;
+    M2C_FIELD(car, s16 *, 0x126) = 0x14;
 }
