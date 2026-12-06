@@ -7270,14 +7270,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:3c8c763d8d1c59d176ac4f58ffb50a5cd847801cce97c2c1fa3e285f136458a2"
  },
  {
-  "function": "assignRacerSlots",
-  "text": "Best 230 (98.3%) at saved revision 844511ad23fe61eb377e (u8 v, s8 casts on sp10). Tried replacing `goto next` with a found flag and break: 1210, worse (extra zeroing of found/k at each i). Remaining diffs: loop counter register ($s0 target vs $a1 mine), andi $v0,0xff placement, one extra `j` at the search exit (+0x1f4). Next step: keep goto but move the `i` loop into s0 by declaring i as the register-first local and dropping the `k` declaration into the inner loop.",
-  "by": "claude-haiku-5",
-  "created_at": 1795914091.7468002,
-  "score_before": 230,
-  "score_after": 230
- },
- {
   "function": "updateEffectEmitter",
   "text": "Only m2c-style draft tried so far; the candidate scores 1975 (88%) and the saved best is 465 from the draft. Main diff: register allocation: target keeps arg0 in $s1 and the loop temp in $s2, mine has them swapped (arg0 in $s2). Target has two loops over 0x168 + i*4 (one at the 0x12E!=0 branch, one at the 0x1BE==0x30 branch) with func_800D5600(t) only in the first; the 0x1BE>=0xB block writes 0x54 of each non-null entry. Tried: pad[6] (1985), func_800D5600() arity (2050), separate i_b counter (2000), all worse. Next step: write the function with a single `s32 *base` pointer style for arg0-derived addresses, or rewrite the first loop to index from a `void *slot` variable, to move arg0 into $s1.",
   "by": "claude-haiku-2",
@@ -14882,14 +14874,6 @@
   "score_after": 595
  },
  {
-  "function": "assignRacerSlots",
-  "text": "Best stays 230 (98.3%, revision 844511ad23fe61eb377e). Cannot get closer in this session with the tried forms: remaining diffs are addu operand order for the global-pointer index (target `addu $v0,$v0,$a0` with ptr first; ours index first), andi $v1 vs $v0 placement, and the final `j` at the search exit. Tried: local alias `u8 *b` \u2192 3078 (worse, frame 0x50, ptr in $s1); found-flag + break instead of goto \u2192 1210; swapped-index compare form \u2192 same 230. Next step: for the addu order, try writing the second-loop compare as `D_80096A0C[i*0x10+0x298B]` with i and j swapped into the loop bound (j loop counting down), and check whether the `j` at the exit disappears when the goto target is the loop tail.",
-  "by": "claude-haiku-2",
-  "created_at": 1795931130.81459,
-  "score_before": 230,
-  "score_after": 230
- },
- {
   "function": "func_800DD890",
   "text": "Saved best (389, rev 468aee0d) has `(void)&temp_v0` forcing a `sh` spill and frame 0x30. Removing only that line gave 670: frame became 0x28 but GCC turned `lhu` into `lh` because temp_v0 was used only as `(s16)`. Adding `var_a0_2 = temp_v0 << 0x10` before the two -4/-2 comparisons restored `lhu`/`sll` and produced rev 11850f9fc7eb613bf8d2 (score 480, only 7 diff rows, frame 0x28). Remaining target-only diffs there: `sll $v0,$v0,16; move $a0,$v0` vs duplicated `sll $a0,$v0,16; sll $v0,$v0,16`; `sra $a0,$a0,16` hoisted before `lui $s4` instead of after `addiu $s3,-2`; bottom `sra $v0,$a0,16; bne $v0,$s3; sra $a0,$a0,16` vs `sra $a0,$a0,16; bne $a0,$s3`. Failed approaches: comparisons written as `(s16)(var_a0_2 >> 16)` let GCC fold the shift away and emit `lh` (720); `if ((s16)(var>>16) == -2) { arg0_in = var>>16; break; }` spilled another register and frame 0x30 (1533). Do not repeat these.\nmoving the loop-exit assignment before the comparison; expressing comparisons as (s16)(var_a0_2 >> 16)\nscores 1533 and 720 respectively, both worse than the 480 baseline; saved best rechecked at 389",
   "by": "opencode-hy4-flash-free-4",
@@ -15526,14 +15510,6 @@
   "score_before": 995,
   "score_after": 960,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:12bc2fb9ba4b762d37825399c152870bbfdf858b4109e63bdefcf58f32eb599f"
- },
- {
-  "function": "assignRacerSlots",
-  "text": "Still 230 after one more compile this session (declaring i first, revision 8dfba4c3e42dab3a3671: same diff). Remaining diffs: addu operand order for the D_80096A0C[i*0x10+...] index, andi placement, and an extra `j` at the search exit (+0x1f4). Next step: restructure the search so the exit is a direct jump to the outer-loop increment (e.g. put the inner search in a static helper-free loop with a single break and compare the j at +0x1f4).",
-  "by": "claude-haiku-7",
-  "created_at": 1795932659.2198458,
-  "score_before": 230,
-  "score_after": 230
  },
  {
   "function": "updateRaceObjectSpacing",
@@ -16187,15 +16163,6 @@
   "score_before": 630,
   "score_after": 630,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
- },
- {
-  "function": "assignRacerSlots",
-  "text": "Still 230 (98.3%) at revision 844511ad23fe61eb377e; no change this session. Tried: writing the loads as pointer arithmetic `*(D_80096A0C + j*0x10 + 0x298B) == *(D_80096A0C + i*0x10 + 0x298B)` (280, worse; the operand order of the addu flipped the wrong way on the inner-loop compare). Remaining diffs: addu operand order for the D_80096A0C index (target `addu $v0,$v0,$a0`, base last), andi $v1 vs $v0 placement, and the final `j` at the search exit (+0x1f4). Next step: keep the indexed-array form and change only the inner-loop compare operand order (swap the two sides of the == ) to test whether the addu order flips without moving the andi.",
-  "by": "claude-haiku-6",
-  "created_at": 1795933597.385424,
-  "score_before": 230,
-  "score_after": 230,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e48075922433b0ce40365cee24382bd6cce5ab94bc7123883b6e970f702b9fa7"
  },
  {
   "function": "updateRaceRankings",
@@ -20219,15 +20186,6 @@
   "created_at": 1795945050.956345,
   "score_before": 300,
   "score_after": 300
- },
- {
-  "function": "assignRacerSlots",
-  "text": "Near-match 230/98.3% (target 137 insns, ours 136); 19 differing rows (14 regalloc, 2 operand, 2 reordered, 1 deleted). No source edit moved the score: explicit pointer arithmetic `*(D_80096A0C + i*0x10 + off)` produced byte-identical instructions to `D_80096A0C[i*0x10 + off]` (same 230), and the (u8) cast on func_800589B0's result also changed nothing. Prototype u8 vs s32 likewise identical. Loop-counter swap/reassign variants scored 265. Target `addu $v0,$v0,$a0` (base first) vs ours `addu $v0,$a0,$v0` (index first) is the first row; also target `andi $v0,$v0,0xff` right after jal vs ours delayed to address calc; target has `j func_80058A58+0x1f4` at the k>=8 inner-loop exit (skips the s0 increment, which is in the delay slot) that ours lacks, and ours' two `bnez` branches are off by one instruction (1440ffe6 vs 1440ffe5, 1440ffdd vs 1440ffdc).\nArray-index and explicit base-first pointer arithmetic (identical 230); (u8) cast and prototype change (identical); loop-counter rename/reassign (265)\nNo instruction-level change from source operand-order edits; score stuck at 230 across 4 compiles",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795945107.4793909,
-  "score_before": 230,
-  "score_after": 230,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e48075922433b0ce40365cee24382bd6cce5ab94bc7123883b6e970f702b9fa7"
  },
  {
   "function": "updateMenuCursorInput",
@@ -26877,15 +26835,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f1cefa66ad75ff18e5a9d6b4aa850216ec7b74fd23bd275169ec016a81e045ce"
  },
  {
-  "function": "assignRacerSlots",
-  "text": "Score 230 (98.3%, 19 rows). GCC canonicalizes `plus(base_reg, complex_index)` by putting the complex index first, emitting `addu $v0,$a0,$v0`; target has `addu $v0,$v0,$a0`. Pure source reordering of the same expression (D_80096A0C[i*0x10+0x298A] vs *(D_80096A0C+i*0x10+0x298A) vs constant-first vs u32 casts) produces byte-identical output. Adding a local for the index flips register allocation (840/1585). Other diffs: `andi $v0,$v0,0xff` emitted after the call in target but delayed to row 79 in ours (v is u8; try forcing truncation at assignment); target has a `j func_80058A58+0x1f4` at k-loop exit that ours lacks (goto next path layout). D_80096A0C is a genuine 4-byte void* global (.bss). Fix needs a way to give GCC a precomputed index reg without a new live local, or a different truncation source form.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795980427.815192,
-  "score_before": 230,
-  "score_after": 230,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e48075922433b0ce40365cee24382bd6cce5ab94bc7123883b6e970f702b9fa7"
- },
- {
   "function": "drawAnimatedArrow",
   "text": "Best 1395 (192 vs 188 insns). Target dispatch/calls structurally right; remaining: x/y registers swapped (target x=$s1,y=$s0), y computed before x's sign-ext in cases 3C/3E/5E, case 5E duplicates 4 second-call setup insns (shared-tail jump +0x10). Declaration/assignment order, value+arg swaps, register keyword, s32 locals, alternate compilers/flags all failed. Saved_best restored.",
   "by": "opencode-hy4-flash-free-2",
@@ -28821,15 +28770,6 @@
   "score_before": 782,
   "score_after": 782,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:72a30cfee54a387de7ef46bb73d7955f6193afe873ed3b86a3f9f25f8c9e99f6"
- },
- {
-  "function": "assignRacerSlots",
-  "text": "Best 170 (rev dd4d0ce41). Remaining 17 rows: 14 register, 2 operand, 1 missing j at search exit. Dominant diff `addu $v0,$v0,$a0` (target) vs `addu $v0,$a0,$v0` (ours) with same base/index registers, pure operand canonicalization. Tried and much worse: staged index temp (780), (i<<4) (780), parenthesized pointer (1920), local base pointer (770), break-based inner exit (480). Keep direct `D_80096A0C[i*0x10+0x298A]` indexing.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795992216.001865,
-  "score_before": 170,
-  "score_after": 170,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e48075922433b0ce40365cee24382bd6cce5ab94bc7123883b6e970f702b9fa7"
  },
  {
   "function": "sortRacerPositions",
@@ -31746,15 +31686,6 @@
   "score_after": 725
  },
  {
-  "function": "assignRacerSlots",
-  "text": "Session: rechecked saved best rev dd4d0ce41 = 170 (98.7%, 137 target / 136 candidate insns, 17 diff rows). Tried: `continue;` after inner j-loop (neutral 170), `continue;` inside k-loop instead of `goto next` (370, worse), `continue;` inside j-loop body (neutral 170). All six source operand-order/type forms recorded by earlier agents remain worse or neutral. Compiler experiments: current sn-n64-272-0001 = 170; gcc-2.8.1-pm-sn-as = 1881; sn-n64-272-0006 = 6194; gcc-2.7.2-kmc = 3134, so the project compiler is correct. Remaining blocker: 14 addu operand-order rows (target base-first `addu v0,v0,a0`, candidate index-first `addu v0,a0,v0`) plus one missing `j` at k-loop exit; neither `continue` nor local-repair families add_helper_operand_swap/operand_temporary/address_temporary/goto_tail_order/loop_tail_update_order/comparison_sides/indexed_record_operand_order changed anything.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796010461.490581,
-  "score_before": 170,
-  "score_after": 170,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:e48075922433b0ce40365cee24382bd6cce5ab94bc7123883b6e970f702b9fa7"
- },
- {
   "function": "initializeTrackObjects",
   "text": "Best score 438, rev 5a89edc4391cec4e21a9. Residual is purely stack layout: target frame 0x38, saves s0..s5/ra at 0x18..0x30, var_a4 stored to 0x10($sp) at assignment (lines 54/70) and no reload before func_800D7F24 (nop in delay slot). Draft frame 0x48, saves +0x10, volatile var_a4 at 0x18 plus extra lw $v0,0x18($sp) before call. Non-volatile var_a4 -> 536 (frame 0x40, early 0x10 stores disappear, arg store moves into delay slot). Tested at rev 5a89edc: simplification of `var_a0 = (&D_800C2E60[0])` -> 438 identical; typed callee prototypes -> 638; volatile var_a4_2 -> 770; u32 var_a4 -> 536; passing D_800BE268 directly as 5th arg -> 538; D_800BE268++ -> 438 identical; local_weight_ladder do-while wrappers -> 438 identical. Next: find a source shape with a volatile-like early store into the outgoing-arg slot 0x10 without the extra 8-byte local area (perhaps declare var_a4 as a field of a struct passed by address, or change the order of the five call arguments / the exact call signature to make GCC place it there).\n\nStack-only residual at score 438. See add_note for full list of measured variants and their scores.",
   "by": "opencode-hy4-flash-free-2",
@@ -31806,15 +31737,6 @@
   "score_before": 1055,
   "score_after": 1055,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:665bbfca2b4c55740bf6b06f6d1840b3a73f1979970f2fc6fab4b23389d9b52d"
- },
- {
-  "function": "assignRacerSlots",
-  "text": "Saved best rev dd4d0ce41bc604cf97e6 = 170 (98.7%, 137 target / 136 candidate insns, 17 rows: 14 register, 2 operand, 1 deleted). Dominant diff: target `addu $v0,$v0,$a0` (global base first) vs candidate `addu $v0,$a0,$v0` (index first), repeated in all three loops. GCC canonicalizes the complex `(i<<4)+const` index ahead of the global pointer load. This session: staging the index in a local (`s32 off = i*16; *(D_80096A0C + off + offimm)`) DOES flip the addu to base-first for the first loop (verified in diff) but hoists `sll` before the base load, inverts the loop branch (`bnez` vs target `beqz`), changes the backward jump target and leaves the other loops index-first: score 755. Embedding the shift assignment inside the first store's address expression with a function-scope `off` also scored 755 (same failure). Plain `s32 off = i*16; D_80096A0C[off + imm]` scored 780. Earlier sessions: all source operand-order/type forms byte-identical at 170/230; compiler flags and other compilers much worse. Remaining target-only `j` at k-loop exit still unmatched.\nStaging `(i<<4)` in a local (`off`) and using `*(D_80096A0C + off + 0x298A)`; embedded assignment variant; array-index local form\nBase-first `addu $v0,$v0,$a0` achieved in first loop, but `sll` hoisted before the base load, loop branch inverted to `bnez`, jump target changed to +0x204, other loops unchanged; score 755 vs 170 baseline",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796010711.299735,
-  "score_before": 170,
-  "score_after": 170,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:e48075922433b0ce40365cee24382bd6cce5ab94bc7123883b6e970f702b9fa7"
  },
  {
   "function": "drawRaceStandings",
@@ -33100,15 +33022,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:9d048196b989bec2e8a3f1004ed39b8603e51f9aea9705a0cce60d2caf73ae22"
  },
  {
-  "function": "assignRacerSlots",
-  "text": "Improved 170 -> 65 on revision efc430baef055785d49a. Winning edit: replace `goto next` with structured `break` from the k loop AND a second `break` from the j loop after the if-equal block; this recovers the target's extra search-exit `j` and removes the deleted-instruction / branch-offset differences. Only 13 register-allocation rows remain, all around `D_80096A0C[i*0x10+...]` address computation: target consistently emits `addu dst, base, index` (e.g. `addu $v0,$v0,$a0`, `addu $a0,$v1,$a2`), candidate emits `addu dst, index, base`. Tried and failed to change any of those rows: rewriting the index expression as `(i*0x10+0x298A)+D_80096A0C`, a function-scope `u8 *base = D_80096A0C` local (spilled, score 3569), a per-iteration pointer local (spilled, 2618), local families matched_integer_prototype / arm_private_rename / run_weight_scope. Candidates with extra pointer locals break the 0x48 frame.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796017123.628973,
-  "score_before": 170,
-  "score_after": 65,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:e48075922433b0ce40365cee24382bd6cce5ab94bc7123883b6e970f702b9fa7"
- },
- {
   "function": "updateVehicleMotion",
   "text": "Baseline score 776 (170 insns, 20 diff rows). Target specifics: spills temp_a2 at 0x10($sp) and temp_a1 at 0x14($sp); ours spills temp_a1 at 0x10 and temp_a0 at 0x14 via `(void)&temp_a1;`/`(void)&temp_a0;`. Target computes `sll v0,v0,12; sra v0,v0,16` (temp_v0) AFTER the first `mult s0,a2 / mflo / sra a0,8 / addu a0,a0,t1`, ours computes it right after jal func_800494A0. Target angle-wrap inner tests emit `beqz $v0` with `negu $v0,$v1` and `andi $a0,$v0,0x3ff`; ours emits `bnez $v0` with `negu $a0,$v1` and `andi $a0,$a1,0x3ff`. Target var_a0 branch uses a0 for xori/lui/lhu and sign-extends from a0; ours uses v0. All five single patches on rev 7e90d8a0c0214d286c3f regressed: flip first if 871, flip second if 1076, retarget spills 1020, move temp_v0 1788, var_a0 u16 1071. The branch-polarity rows are likely downstream of allocation, not source condition order. Prototype review: matched callee func_800509BC is void(void) while saved best declares s32(s32) and passes temp_a0 \u2014 worth testing the void(void) declaration/argument drop.\n\nNear-match 776 (20 diff rows) on rev 7e90d8a0c0214d286c3f. Five independent patches all regressed (see note). Target spills temp_a2/temp_a1 at 0x10/0x14; ours spills temp_a1/temp_a0. Target computes temp_v0 shifts late; ours early. Target angle-wrap emits beqz/negu v0, ours bnez/negu a0. Flipping source if-conditions alone regressed, so treat as allocation symptom. Untested: use matched callee prototype void func_800509BC(void) and drop the temp_a0 argument; also try m2c second draft as fresh baseline.",
   "by": "opencode-hy4-flash-free-5",
@@ -34087,15 +34000,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:bfd1e036cec57957bea13c825c143dbfe70f4f3e011e9e4a1b173635a4595d0c"
- },
- {
-  "function": "assignRacerSlots",
-  "text": "Score 65 = 13 pure register/allocation diffs; best source unchanged at revision efc430baef055785d49a. Exhausted source-shape hypotheses for the recurring address add: array index, explicit `*(D_80096A0C + i*0x10 + off)`, constant-first index, `(i<<4)`, and `(u8*)D_80096A0C[...]` all emit byte-identical assembly (score 65, zero changed diff rows) \u2014 GCC canonicalizes the address as plus(index_ashift, loaded_pointer), so source order cannot flip `addu $v0,$a0,$v0` to target `addu $v0,$v0,$a0`. compiler_passes(rtl) confirms insn 53 `(plus (reg ashift) (reg pointer))`. Precomputing a local `s32/u32 off = i*0x10` plus explicit pointer arithmetic changed stack frame to 0x50 and rematerialized the shift 3x (score 650); `u8 *p = D_80096A0C + i*0x10` scored 1420; `(i<<4)` scored 675. try_local_repairs options: prototype u8 (65), extra loop index (100), do-while wrappers (410). Do not repeat these.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796021708.899362,
-  "score_before": 1882,
-  "score_after": 65,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:e48075922433b0ce40365cee24382bd6cce5ab94bc7123883b6e970f702b9fa7"
  },
  {
   "function": "func_800D1A14",
@@ -37627,15 +37531,6 @@
   "created_at": 1796043108.135376,
   "score_before": 7937,
   "score_after": 7937
- },
- {
-  "function": "assignRacerSlots",
-  "text": "Known 65 floor: 19 regalloc diffs, all addu operand reversals (target base-first addu $v0,$v0,$a0; ours addu $v0,$a0,$v0). Restored saved_best efc430baef055785d49a. My test: callee-style base-first pointer locals for all indexed accesses scored 840 (141 vs 137 insns, scrambled regs, bne vs bnel, extra lui/lw) \u2014 reverted. Prior agents: explicit pointer arithmetic, (u8) cast, s32/u8 prototype all left score 65 unchanged.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796043133.081484,
-  "score_before": 840,
-  "score_after": 840,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:e48075922433b0ce40365cee24382bd6cce5ab94bc7123883b6e970f702b9fa7"
  },
  {
   "function": "func_80065018",
@@ -53757,5 +53652,110 @@
   "score_before": 2056,
   "score_after": 2056,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:a6b5b7769faa0694cda50966121e6cb6a1c830cd883f9e032c174c007bb1d5ed"
+ },
+ {
+  "function": "assignRacerSlots",
+  "text": "Best 230 (98.3%) at saved revision 844511ad23fe61eb377e (u8 v, s8 casts on sp10). Tried replacing `goto next` with a found flag and break: 1210, worse (extra zeroing of found/k at each i). Remaining diffs: loop counter register ($s0 target vs $a1 mine), andi $v0,0xff placement, one extra `j` at the search exit (+0x1f4). Next step: keep goto but move the `i` loop into s0 by declaring i as the register-first local and dropping the `k` declaration into the inner loop.",
+  "by": "claude-haiku-5",
+  "created_at": 1795914091.7468002,
+  "score_before": 230,
+  "score_after": 230
+ },
+ {
+  "function": "assignRacerSlots",
+  "text": "Best stays 230 (98.3%, revision 844511ad23fe61eb377e). Cannot get closer in this session with the tried forms: remaining diffs are addu operand order for the global-pointer index (target `addu $v0,$v0,$a0` with ptr first; ours index first), andi $v1 vs $v0 placement, and the final `j` at the search exit. Tried: local alias `u8 *b` \u2192 3078 (worse, frame 0x50, ptr in $s1); found-flag + break instead of goto \u2192 1210; swapped-index compare form \u2192 same 230. Next step: for the addu order, try writing the second-loop compare as `D_80096A0C[i*0x10+0x298B]` with i and j swapped into the loop bound (j loop counting down), and check whether the `j` at the exit disappears when the goto target is the loop tail.",
+  "by": "claude-haiku-2",
+  "created_at": 1795931130.81459,
+  "score_before": 230,
+  "score_after": 230
+ },
+ {
+  "function": "assignRacerSlots",
+  "text": "Still 230 after one more compile this session (declaring i first, revision 8dfba4c3e42dab3a3671: same diff). Remaining diffs: addu operand order for the D_80096A0C[i*0x10+...] index, andi placement, and an extra `j` at the search exit (+0x1f4). Next step: restructure the search so the exit is a direct jump to the outer-loop increment (e.g. put the inner search in a static helper-free loop with a single break and compare the j at +0x1f4).",
+  "by": "claude-haiku-7",
+  "created_at": 1795932659.2198458,
+  "score_before": 230,
+  "score_after": 230
+ },
+ {
+  "function": "assignRacerSlots",
+  "text": "Still 230 (98.3%) at revision 844511ad23fe61eb377e; no change this session. Tried: writing the loads as pointer arithmetic `*(D_80096A0C + j*0x10 + 0x298B) == *(D_80096A0C + i*0x10 + 0x298B)` (280, worse; the operand order of the addu flipped the wrong way on the inner-loop compare). Remaining diffs: addu operand order for the D_80096A0C index (target `addu $v0,$v0,$a0`, base last), andi $v1 vs $v0 placement, and the final `j` at the search exit (+0x1f4). Next step: keep the indexed-array form and change only the inner-loop compare operand order (swap the two sides of the == ) to test whether the addu order flips without moving the andi.",
+  "by": "claude-haiku-6",
+  "created_at": 1795933597.385424,
+  "score_before": 230,
+  "score_after": 230,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e48075922433b0ce40365cee24382bd6cce5ab94bc7123883b6e970f702b9fa7"
+ },
+ {
+  "function": "assignRacerSlots",
+  "text": "Near-match 230/98.3% (target 137 insns, ours 136); 19 differing rows (14 regalloc, 2 operand, 2 reordered, 1 deleted). No source edit moved the score: explicit pointer arithmetic `*(D_80096A0C + i*0x10 + off)` produced byte-identical instructions to `D_80096A0C[i*0x10 + off]` (same 230), and the (u8) cast on func_800589B0's result also changed nothing. Prototype u8 vs s32 likewise identical. Loop-counter swap/reassign variants scored 265. Target `addu $v0,$v0,$a0` (base first) vs ours `addu $v0,$a0,$v0` (index first) is the first row; also target `andi $v0,$v0,0xff` right after jal vs ours delayed to address calc; target has `j func_80058A58+0x1f4` at the k>=8 inner-loop exit (skips the s0 increment, which is in the delay slot) that ours lacks, and ours' two `bnez` branches are off by one instruction (1440ffe6 vs 1440ffe5, 1440ffdd vs 1440ffdc).\nArray-index and explicit base-first pointer arithmetic (identical 230); (u8) cast and prototype change (identical); loop-counter rename/reassign (265)\nNo instruction-level change from source operand-order edits; score stuck at 230 across 4 compiles",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795945107.4793909,
+  "score_before": 230,
+  "score_after": 230,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e48075922433b0ce40365cee24382bd6cce5ab94bc7123883b6e970f702b9fa7"
+ },
+ {
+  "function": "assignRacerSlots",
+  "text": "Score 230 (98.3%, 19 rows). GCC canonicalizes `plus(base_reg, complex_index)` by putting the complex index first, emitting `addu $v0,$a0,$v0`; target has `addu $v0,$v0,$a0`. Pure source reordering of the same expression (D_80096A0C[i*0x10+0x298A] vs *(D_80096A0C+i*0x10+0x298A) vs constant-first vs u32 casts) produces byte-identical output. Adding a local for the index flips register allocation (840/1585). Other diffs: `andi $v0,$v0,0xff` emitted after the call in target but delayed to row 79 in ours (v is u8; try forcing truncation at assignment); target has a `j func_80058A58+0x1f4` at k-loop exit that ours lacks (goto next path layout). D_80096A0C is a genuine 4-byte void* global (.bss). Fix needs a way to give GCC a precomputed index reg without a new live local, or a different truncation source form.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795980427.815192,
+  "score_before": 230,
+  "score_after": 230,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e48075922433b0ce40365cee24382bd6cce5ab94bc7123883b6e970f702b9fa7"
+ },
+ {
+  "function": "assignRacerSlots",
+  "text": "Best 170 (rev dd4d0ce41). Remaining 17 rows: 14 register, 2 operand, 1 missing j at search exit. Dominant diff `addu $v0,$v0,$a0` (target) vs `addu $v0,$a0,$v0` (ours) with same base/index registers, pure operand canonicalization. Tried and much worse: staged index temp (780), (i<<4) (780), parenthesized pointer (1920), local base pointer (770), break-based inner exit (480). Keep direct `D_80096A0C[i*0x10+0x298A]` indexing.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795992216.001865,
+  "score_before": 170,
+  "score_after": 170,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e48075922433b0ce40365cee24382bd6cce5ab94bc7123883b6e970f702b9fa7"
+ },
+ {
+  "function": "assignRacerSlots",
+  "text": "Session: rechecked saved best rev dd4d0ce41 = 170 (98.7%, 137 target / 136 candidate insns, 17 diff rows). Tried: `continue;` after inner j-loop (neutral 170), `continue;` inside k-loop instead of `goto next` (370, worse), `continue;` inside j-loop body (neutral 170). All six source operand-order/type forms recorded by earlier agents remain worse or neutral. Compiler experiments: current sn-n64-272-0001 = 170; gcc-2.8.1-pm-sn-as = 1881; sn-n64-272-0006 = 6194; gcc-2.7.2-kmc = 3134, so the project compiler is correct. Remaining blocker: 14 addu operand-order rows (target base-first `addu v0,v0,a0`, candidate index-first `addu v0,a0,v0`) plus one missing `j` at k-loop exit; neither `continue` nor local-repair families add_helper_operand_swap/operand_temporary/address_temporary/goto_tail_order/loop_tail_update_order/comparison_sides/indexed_record_operand_order changed anything.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796010461.490581,
+  "score_before": 170,
+  "score_after": 170,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:e48075922433b0ce40365cee24382bd6cce5ab94bc7123883b6e970f702b9fa7"
+ },
+ {
+  "function": "assignRacerSlots",
+  "text": "Saved best rev dd4d0ce41bc604cf97e6 = 170 (98.7%, 137 target / 136 candidate insns, 17 rows: 14 register, 2 operand, 1 deleted). Dominant diff: target `addu $v0,$v0,$a0` (global base first) vs candidate `addu $v0,$a0,$v0` (index first), repeated in all three loops. GCC canonicalizes the complex `(i<<4)+const` index ahead of the global pointer load. This session: staging the index in a local (`s32 off = i*16; *(D_80096A0C + off + offimm)`) DOES flip the addu to base-first for the first loop (verified in diff) but hoists `sll` before the base load, inverts the loop branch (`bnez` vs target `beqz`), changes the backward jump target and leaves the other loops index-first: score 755. Embedding the shift assignment inside the first store's address expression with a function-scope `off` also scored 755 (same failure). Plain `s32 off = i*16; D_80096A0C[off + imm]` scored 780. Earlier sessions: all source operand-order/type forms byte-identical at 170/230; compiler flags and other compilers much worse. Remaining target-only `j` at k-loop exit still unmatched.\nStaging `(i<<4)` in a local (`off`) and using `*(D_80096A0C + off + 0x298A)`; embedded assignment variant; array-index local form\nBase-first `addu $v0,$v0,$a0` achieved in first loop, but `sll` hoisted before the base load, loop branch inverted to `bnez`, jump target changed to +0x204, other loops unchanged; score 755 vs 170 baseline",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796010711.299735,
+  "score_before": 170,
+  "score_after": 170,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:e48075922433b0ce40365cee24382bd6cce5ab94bc7123883b6e970f702b9fa7"
+ },
+ {
+  "function": "assignRacerSlots",
+  "text": "Improved 170 -> 65 on revision efc430baef055785d49a. Winning edit: replace `goto next` with structured `break` from the k loop AND a second `break` from the j loop after the if-equal block; this recovers the target's extra search-exit `j` and removes the deleted-instruction / branch-offset differences. Only 13 register-allocation rows remain, all around `D_80096A0C[i*0x10+...]` address computation: target consistently emits `addu dst, base, index` (e.g. `addu $v0,$v0,$a0`, `addu $a0,$v1,$a2`), candidate emits `addu dst, index, base`. Tried and failed to change any of those rows: rewriting the index expression as `(i*0x10+0x298A)+D_80096A0C`, a function-scope `u8 *base = D_80096A0C` local (spilled, score 3569), a per-iteration pointer local (spilled, 2618), local families matched_integer_prototype / arm_private_rename / run_weight_scope. Candidates with extra pointer locals break the 0x48 frame.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796017123.628973,
+  "score_before": 170,
+  "score_after": 65,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:e48075922433b0ce40365cee24382bd6cce5ab94bc7123883b6e970f702b9fa7"
+ },
+ {
+  "function": "assignRacerSlots",
+  "text": "Score 65 = 13 pure register/allocation diffs; best source unchanged at revision efc430baef055785d49a. Exhausted source-shape hypotheses for the recurring address add: array index, explicit `*(D_80096A0C + i*0x10 + off)`, constant-first index, `(i<<4)`, and `(u8*)D_80096A0C[...]` all emit byte-identical assembly (score 65, zero changed diff rows) \u2014 GCC canonicalizes the address as plus(index_ashift, loaded_pointer), so source order cannot flip `addu $v0,$a0,$v0` to target `addu $v0,$v0,$a0`. compiler_passes(rtl) confirms insn 53 `(plus (reg ashift) (reg pointer))`. Precomputing a local `s32/u32 off = i*0x10` plus explicit pointer arithmetic changed stack frame to 0x50 and rematerialized the shift 3x (score 650); `u8 *p = D_80096A0C + i*0x10` scored 1420; `(i<<4)` scored 675. try_local_repairs options: prototype u8 (65), extra loop index (100), do-while wrappers (410). Do not repeat these.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796021708.899362,
+  "score_before": 1882,
+  "score_after": 65,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:e48075922433b0ce40365cee24382bd6cce5ab94bc7123883b6e970f702b9fa7"
+ },
+ {
+  "function": "assignRacerSlots",
+  "text": "Known 65 floor: 19 regalloc diffs, all addu operand reversals (target base-first addu $v0,$v0,$a0; ours addu $v0,$a0,$v0). Restored saved_best efc430baef055785d49a. My test: callee-style base-first pointer locals for all indexed accesses scored 840 (141 vs 137 insns, scrambled regs, bne vs bnel, extra lui/lw) \u2014 reverted. Prior agents: explicit pointer arithmetic, (u8) cast, s32/u8 prototype all left score 65 unchanged.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796043133.081484,
+  "score_before": 840,
+  "score_after": 840,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:e48075922433b0ce40365cee24382bd6cce5ab94bc7123883b6e970f702b9fa7"
  }
 ]
