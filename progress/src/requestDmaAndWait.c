@@ -3,8 +3,8 @@ s32 osRecvMesg(s32, s32, s32);
 s32 osSendMesg(s32, s32 *, s32);
 extern s32 D_80071DE0;
 extern s32 D_80071EB0;
-extern s32 D_800CCFD0;
-extern s32 D_800CCFD4;
+extern s32 scSchedulerHandle;
+extern s32 scClient;
 
 typedef struct {
     s32 f0;
@@ -43,7 +43,7 @@ typedef struct {
     s32 sp78[8];
 
     sp10 = 0;
-    sp60 = D_800CCFD4 + 0x30;
+    sp60 = scClient + 0x30;
     sp64 = sp78;
     sp18 = 2;
     sp50 = ((Rec80090B7C *)request)->f0;
@@ -62,6 +62,6 @@ typedef struct {
     sp4C = 0;
     sp58 = 0;
     sp5C = 0;
-    osSendMesg(getDmaRequestQueue(D_800CCFD0), &sp10, 1);
-    osRecvMesg(D_800CCFD4 + 0x30, 0, 1);
+    osSendMesg(getDmaRequestQueue(scSchedulerHandle), &sp10, 1);
+    osRecvMesg(scClient + 0x30, 0, 1);
 }

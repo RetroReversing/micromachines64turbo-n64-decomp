@@ -15,12 +15,14 @@ typedef s32 M2C_UNK32;
 M2C_UNK osCreateMesgQueue(s32, s32, M2C_UNK);           /* extern */
 s32 func_80091ECC(M2C_UNK);                         /* extern */
 M2C_UNK osScAddClient(s32, s32, s32);               /* extern */
-extern s32 D_800CCFD0;
-extern s32 D_800CCFD4;
+extern s32 scSchedulerHandle;
+extern s32 scClient;
 
-void func_80090A30(void) {
-    D_800CCFD4 = func_80091ECC(0x58);
-    osCreateMesgQueue(D_800CCFD4 + 8, D_800CCFD4 + 0x20, 4);
-    osCreateMesgQueue(D_800CCFD4 + 0x30, D_800CCFD4 + 0x48, 4);
-    osScAddClient(D_800CCFD0, D_800CCFD4, D_800CCFD4 + 8);
+/* Allocates the 0x58-byte scheduler client block, creates its two message queues (with their
+ * message buffers at +0x20 and +0x48), and registers the client with the scheduler. */
+void initScClient(void) {
+    scClient = func_80091ECC(0x58);
+    osCreateMesgQueue(scClient + 8, scClient + 0x20, 4);
+    osCreateMesgQueue(scClient + 0x30, scClient + 0x48, 4);
+    osScAddClient(scSchedulerHandle, scClient, scClient + 8);
 }

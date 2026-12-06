@@ -17,13 +17,13 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK osRecvMesg(s32, s16 **, M2C_UNK);           /* extern */
-extern s32 D_800CCFD4;
+extern s32 scClient;
 
 void func_80090AEC(void) {
     s16 *sp10;
 
     do {
-        osRecvMesg(D_800CCFD4 + 8, &sp10, 1);
-        osRecvMesg(D_800CCFD4 + 8, NULL, 0);
+        osRecvMesg(scClient + 8, &sp10, 1);
+        osRecvMesg(scClient + 8, NULL, 0);
     } while (*sp10 != 1);
 }
