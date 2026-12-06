@@ -4,7 +4,7 @@ s32 setHudElementPos(void *, s16, s16);
 s32 func_80058250();
 s32 updateMenuTransition();
 s32 setRaceHudScreen(s32, s32, s32);
-s32 func_800F8664_code_800F784C();
+s32 updateGameOverHud();
 s32 func_800F9708_code_800F784C(void *);
 s32 updateGameOverScreen(s32, s16, s16);
 s32 updateRaceEndHud(s32, s16, s16);
@@ -131,7 +131,7 @@ extern u16 D_8010824A;
       break;
 
     case 11:
-      if (func_800F8664_code_800F784C() & 0xFF)
+      if (updateGameOverHud() & 0xFF)
       {
         D_800AD1B0 = (*((u8 *) (((s8 *) raceHudBase) + 0xFF2))) == 0;
         *((s8 *) (((s8 *) raceHudBase) + 0xFC4)) = 0;

@@ -27,59 +27,59 @@ extern void *gameState;
 extern M2C_UNK D_800CE3A4;
 extern void *raceHudBase;
 
-s32 func_800F8664_code_800F784C(void) {
+/* Draws the end-of-race HUD: the caption for the current game phase, the two menu entries with their cursors, and a result from the sub-state when the phase is 0xB. */ s32 updateGameOverHud(void) {
     union { M2C_UNK * pointer; s32 value; } __repair_phase_storage;
-    M2C_UNK var_a0_3;
-    s16 temp_s0;
+    M2C_UNK textId;
+    s16 slotValue;
     
-    u8 temp_v1;
+    u8 gamePhase;
 
-    temp_s0 = getHudSlotValue(M2C_FIELD(raceHudBase, u8 *, 0xFCC));
+    slotValue = getHudSlotValue(M2C_FIELD(raceHudBase, u8 *, 0xFCC));
     __repair_phase_storage.pointer = &D_800CE3A4;
-    temp_v1 = M2C_FIELD(gameState, u8 *, 0x70);
-    switch (temp_v1) {
+    gamePhase = M2C_FIELD(gameState, u8 *, 0x70);
+    switch (gamePhase) {
     case 3:
     case 5:
     case 9:
     case 11:
-        var_a0_3 = 0x62;
-        __repair_phase_storage.pointer = getHudString(var_a0_3);
+        textId = 0x62;
+        __repair_phase_storage.pointer = getHudString(textId);
         break;
 
     case 8:
-        var_a0_3 = 0x63;
-        __repair_phase_storage.pointer = getHudString(var_a0_3);
+        textId = 0x63;
+        __repair_phase_storage.pointer = getHudString(textId);
         break;
 
     case 6:
-        var_a0_3 = 0x64;
-        __repair_phase_storage.pointer = getHudString(var_a0_3);
+        textId = 0x64;
+        __repair_phase_storage.pointer = getHudString(textId);
         break;
 
     case 4:
-        var_a0_3 = 0x65;
-        __repair_phase_storage.pointer = getHudString(var_a0_3);
+        textId = 0x65;
+        __repair_phase_storage.pointer = getHudString(textId);
         break;
 
     case 0:
-        var_a0_3 = 0x35;
-        __repair_phase_storage.pointer = getHudString(var_a0_3);
+        textId = 0x35;
+        __repair_phase_storage.pointer = getHudString(textId);
         break;
 
     case 2:
-        var_a0_3 = 0x66;
-        __repair_phase_storage.pointer = getHudString(var_a0_3);
+        textId = 0x66;
+        __repair_phase_storage.pointer = getHudString(textId);
         break;
 
     case 1:
-        var_a0_3 = 0x67;
-        __repair_phase_storage.pointer = getHudString(var_a0_3);
+        textId = 0x67;
+        __repair_phase_storage.pointer = getHudString(textId);
         break;
 
 }
     drawHudText(__repair_phase_storage.pointer, raceHudBase + 0x1CC, 0);
-    func_8022489C_code_80222D60(raceHudBase + 0xDC, 0, temp_s0);
-    func_8022489C_code_80222D60(raceHudBase + 0x114, 0, temp_s0);
+    func_8022489C_code_80222D60(raceHudBase + 0xDC, 0, slotValue);
+    func_8022489C_code_80222D60(raceHudBase + 0x114, 0, slotValue);
     func_80225034_code_80222D60(raceHudBase + 0xDC, M2C_FIELD(raceHudBase, u8 *, 0xFF2), 0x1800);
     func_80225034_code_80222D60(raceHudBase + 0x114, M2C_FIELD(raceHudBase, u8 *, 0xFF2) == 0, 0x1800);
     drawMenuCursor(getHudString(2), raceHudBase + 0xDC, 0);
