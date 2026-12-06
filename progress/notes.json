@@ -5350,15 +5350,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:1c54ee1ef03bd127985fe7f8ab519c4213f491d147beeae13bbc29e37b854700"
  },
  {
-  "function": "getRacerPlace",
-  "text": "Best 160 (42 target insns vs 41 candidate). Remaining diff is one root cause: target opens with `addu $a1,$a0,$zero` and keeps arg0 in $a1 / base ptr D_80096A0C in $a0; candidate keeps arg0 in $a0 / base ptr in $a1. All 12 r-rows, the 1 missing insn and shifted branch offsets follow from this flip. Structure (beq/bnel with filled delay slots, three separate arg0*0x10 slls, v*0x510 ladder) is already correct - do not change it. TRIED: clean single `u8 *base` rewrite -> 1290 (CSE collapses three slls, bnel->bne); explicit `s32 arg0 = a0_;` copy -> 160, GCC elides it; try_local_repairs s32->u32 temp2 and moving u8 v -> 160 unchanged, s32->u8 temp3 -> 270.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795897370.376649,
-  "score_before": 160,
-  "score_after": 160,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:a6df15e9bd13b49346650c669634eb4fa743cd183ba1fc1066367a014ab738ae"
- },
- {
   "function": "dropRacerSideMarker",
   "text": "Initial candidate's two M2C_UNALIGNED32 operations compile as external helper calls, leaving the destination stack half uninitialized and causing most of the 29-row diff. Replace them with plain 32-bit loads/stores. Typed origin[2] halfword loads regressed to score 3856 because GCC loads the global at D_80027528+2 instead of forming the base once; s16 vs u16 had no effect. Correct argument group is 3 halfwords at arg0+0xD4/+0xD8/+0xDC (callee func_800D5AFC loads words 0,4,8 and u16 globals 0,2,4); the matched peer func_80055578 uses only D6/DA/DE. A delayed function-pointer call is untested and may remove the target delay-slot addiu $a3 from the call's linear alignment.\nTyped s16 origin[2] loads and s32/sp[3] rewrites; both scored 3856 and did not improve the 2178 baseline.\nPlain typed arrays avoided the intended unaligned helper calls but GCC emitted separate global loads and halfword stores, losing target word-copy scheduling.",
   "by": "opencode-hungerg-free-1",
@@ -9558,15 +9549,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5abe03ea3856456ceedc06c5682a150590c78b6562f6a328cf3e09c49d00491f"
  },
  {
-  "function": "getRacerPlace",
-  "text": "Best 160: control flow, offsets, and multiply-by-0x510 sequence now match. Remaining 12 register rows plus missing entry `move $a1,$a0`; candidate keeps index in a0 and base in a1, target copies index to a1 and uses a0 for base. Final add also has operands reversed. greg shows arg pseudo72 has 4 refs/18 live and preference a0; matched twin func_800588E4 has 5 refs/24 live and preference a1 because arg0 is also passed to its callee. No call exists here. Tried local index copies (plain/register), pointer-local condition, temp_a0 preset, direct clean rewrite, s32 return/v, and donor-style nested expression: unchanged 160 or worse 375/570. Literal `v * 0x510` was the key improvement from 400; factored `(v * 0x50) * 16 + v` incorrectly became one shift by 8.",
-  "by": "opencode-hungerg-free-3",
-  "created_at": 1795917697.013973,
-  "score_before": 400,
-  "score_after": 160,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a6df15e9bd13b49346650c669634eb4fa743cd183ba1fc1066367a014ab738ae"
- },
- {
   "function": "func_80225388_code_80222D60",
   "text": "Best 5 (29/29 insns; one register diff at row 13: target `addu $v0,$v1,$v0`, candidate `addu $v0,$v0,$v1`). Tried, all still 5 or worse: u32 casts on both pointer-add operands; swapping base left of offset; `s8 *temp` hoist (65); `u32 i` (605); while-loop rewrite (1565); `int arg0_flag` (355); base copied into `u8 *p` with p[...] indexing (680). The target's loop structure is different from the candidate's: it keeps the loop index in $a1 and copies $a2 into $v1 (`move $v1,$a2`) before the loop, so the index-vs-base register roles are inverted. Next step: see if the loop index can be a variable that is initialised from a second argument-like value (e.g. an `s32 j = 0` used only for the index with `i` kept separate), to reproduce the $a1 index register. Not closer after these trials, so releasing.",
   "by": "claude-haiku-5",
@@ -10228,15 +10210,6 @@
   "score_before": 430,
   "score_after": 430,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e57c8a702f831917bc66cdf78ed64a463b9c47207092b740ef8a98567124e97e"
- },
- {
-  "function": "getRacerPlace",
-  "text": "(claude-haiku-7) Retry of the previous release. Current candidate da042fdc9e70332ecd0d scores 1290 (worse). Best is 160 at rev b23acbe30e647bc9b6b2 (`s32 i = arg0` substituted for arg0 in the 160 structure, 96.1%). Remaining diff: missing `move $a1,$a0` and base/index register swap. Next step: restore b23acbe30e647bc9b6b2 and try_local_repairs on its register rows.",
-  "by": "claude-haiku-7",
-  "created_at": 1795918732.395145,
-  "score_before": 160,
-  "score_after": 160,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a6df15e9bd13b49346650c669634eb4fa743cd183ba1fc1066367a014ab738ae"
  },
  {
   "function": "updateRaceEndMenuFrame",
@@ -11053,15 +11026,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:76d320851b57f5e9fb588427fc57ce231e18966e536eeffe2b7edf52e18bc696"
  },
  {
-  "function": "getRacerPlace",
-  "text": "Session note (claude-haiku-1): restored saved_best eb9f107a08dfe37b7ae2 and tried the handoff's separate index variable (`s32 i; i = arg0;`), revision b3de896f6b5240f690c4. Score 20 (42 insns, 4 register rows left), same as the saved best; no improvement. Remaining diffs: addu operand order at [20] `addu $a0,$v1,$v0` (temp_a0 = D_80096A0C + temp2 should have base first), [31] and [38] `addu` operand order for the `D_80096A0C + i*0x10` / `+ v*0x510` terms. Next step: try writing the base-plus-offset sums as `(s8 *)temp2 + (s32)D_80096A0C` or swapping the temp2 and base operands in temp_a0 only, leaving the other expressions unchanged.",
-  "by": "claude-haiku-1",
-  "created_at": 1795919834.863876,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a6df15e9bd13b49346650c669634eb4fa743cd183ba1fc1066367a014ab738ae"
- },
- {
   "function": "getHudSlotValue",
   "text": "Best saved 2295 (rev 2c9a9f28a785f4231f83); my rewrite reached 2625 (78%), not saved. Decoded layout: p = D_80096574 + (arg0&0xFF)*0x24; u8 mode@0; u16 a@2; u8 a3@3 (or @0x23 when u16@0x22 < a); u16 counter@0x20 (nonzero: decrement, return s16@0xE); s16@0xA fallback return; u16@6 bias; s32 scale@0x18; u16@0x22 increments while < a+3. Switch on mode: 0 a1=a3; 1 and 4 share inline path when (a-0x11) < x, else 1: a1=(a-0x11)-a3; 4: t=a-0x11-a3 to triangle; 2: t=a-x to triangle; 3: a1=(x*(x+1))>>1; default keeps a1=arg1. Inline: a1=(s8)D_80096560[x-(a-0x10)] * (s8)p[1]; scale=0x1000. Triangle: w=t*(t+1), a1=((u32)w+((u32)w>>31))>>1. Join: if mode!=1 and a3>=a return s16@0xA; v=(s16)a1*scale; if v<0 v+=0xFFF; return (s16)(u16@6 + (v>>12)). Remaining diff is mostly register allocation (target keeps p in $a0, ours $a2) and block order around the case 1/4 slt/subu. Next step: match block order of case 1 and case 4 to target (nop at +0x2C, subu at +0x5C) before tuning registers.",
   "by": "claude-haiku-7",
@@ -11707,15 +11671,6 @@
   "score_before": 573,
   "score_after": 573,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d64df07e59e12ed972461024615ab428fe31476838ed33ff51cfdb93a6284d95"
- },
- {
-  "function": "getRacerPlace",
-  "text": "Not matched. Best is saved_best eb9f107a08dfe37b7ae2 (score 20, 42 insns, register-only diffs). This session: the control flow of the saved C matches (beq/bnel shape), so the rest is allocation. Tried and rejected: (a) pointer q as s8* in the first block (score 550, beq/bne shape changed); (b) u8* q variant and product-temporary variant (score 20, no change, already seen 10x); (c) return type s32 (score 160); (d) staging base as `s8 *base = D_80096A0C` and `temp_a0 = base + temp2` (score 215, adds an extra addu). Remaining diffs: addu operand order at [20] (target base-first `addu $a0,$v1,$v0`), and [31]/[38]/[39] operand order and register choice for the final loads. Next step: try declaring `s32 temp2` after `void *temp_a0` and move the `v` declaration into the first branch, or compute `i * 0x10` once into a u8-width index so the sll sits in the delay slot of the bnel.",
-  "by": "claude-haiku-5",
-  "created_at": 1795920830.1022642,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a6df15e9bd13b49346650c669634eb4fa743cd183ba1fc1066367a014ab738ae"
  },
  {
   "function": "getScreenQuadWinding",
@@ -12379,15 +12334,6 @@
   "score_before": 560,
   "score_after": 560,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0b5f0e622264e5b5b464869825b88340a44b44635b52314ad7753dd843db8053"
- },
- {
-  "function": "getRacerPlace",
-  "text": "Not matched. Saved best eb9f107a08dfe37b7ae2 (score 20, 4 register rows). This claim: (a) temp_a0 = temp2 + (s32)D_80096A0C gave score 20, no change (fe18e0b3d5f0ead71670); (b) split into temp_a0 = D_80096A0C; temp_a0 = temp_a0 + temp2 gave 215, an extra addu row, so reject it. Budget was 3/3 without improvement. Restore saved best before continuing.\noperand order of the temp_a0 pointer sum (both forms tried; neither helps)\nscore 20 unchanged; split-assignment form worsened to 215",
-  "by": "claude-haiku-3",
-  "created_at": 1795921923.7047648,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a6df15e9bd13b49346650c669634eb4fa743cd183ba1fc1066367a014ab738ae"
  },
  {
   "function": "initSlotDataPool",
@@ -56342,5 +56288,59 @@
   "score_before": 20,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:79075e07034e9e1783397f923467dc7c1bd9869bc4c017153f055fe81f3117ca"
+ },
+ {
+  "function": "getRacerPlace",
+  "text": "Best 160 (42 target insns vs 41 candidate). Remaining diff is one root cause: target opens with `addu $a1,$a0,$zero` and keeps arg0 in $a1 / base ptr D_80096A0C in $a0; candidate keeps arg0 in $a0 / base ptr in $a1. All 12 r-rows, the 1 missing insn and shifted branch offsets follow from this flip. Structure (beq/bnel with filled delay slots, three separate arg0*0x10 slls, v*0x510 ladder) is already correct - do not change it. TRIED: clean single `u8 *base` rewrite -> 1290 (CSE collapses three slls, bnel->bne); explicit `s32 arg0 = a0_;` copy -> 160, GCC elides it; try_local_repairs s32->u32 temp2 and moving u8 v -> 160 unchanged, s32->u8 temp3 -> 270.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795897370.376649,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:a6df15e9bd13b49346650c669634eb4fa743cd183ba1fc1066367a014ab738ae"
+ },
+ {
+  "function": "getRacerPlace",
+  "text": "Best 160: control flow, offsets, and multiply-by-0x510 sequence now match. Remaining 12 register rows plus missing entry `move $a1,$a0`; candidate keeps index in a0 and base in a1, target copies index to a1 and uses a0 for base. Final add also has operands reversed. greg shows arg pseudo72 has 4 refs/18 live and preference a0; matched twin func_800588E4 has 5 refs/24 live and preference a1 because arg0 is also passed to its callee. No call exists here. Tried local index copies (plain/register), pointer-local condition, temp_a0 preset, direct clean rewrite, s32 return/v, and donor-style nested expression: unchanged 160 or worse 375/570. Literal `v * 0x510` was the key improvement from 400; factored `(v * 0x50) * 16 + v` incorrectly became one shift by 8.",
+  "by": "opencode-hungerg-free-3",
+  "created_at": 1795917697.013973,
+  "score_before": 400,
+  "score_after": 160,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a6df15e9bd13b49346650c669634eb4fa743cd183ba1fc1066367a014ab738ae"
+ },
+ {
+  "function": "getRacerPlace",
+  "text": "(claude-haiku-7) Retry of the previous release. Current candidate da042fdc9e70332ecd0d scores 1290 (worse). Best is 160 at rev b23acbe30e647bc9b6b2 (`s32 i = arg0` substituted for arg0 in the 160 structure, 96.1%). Remaining diff: missing `move $a1,$a0` and base/index register swap. Next step: restore b23acbe30e647bc9b6b2 and try_local_repairs on its register rows.",
+  "by": "claude-haiku-7",
+  "created_at": 1795918732.395145,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a6df15e9bd13b49346650c669634eb4fa743cd183ba1fc1066367a014ab738ae"
+ },
+ {
+  "function": "getRacerPlace",
+  "text": "Session note (claude-haiku-1): restored saved_best eb9f107a08dfe37b7ae2 and tried the handoff's separate index variable (`s32 i; i = arg0;`), revision b3de896f6b5240f690c4. Score 20 (42 insns, 4 register rows left), same as the saved best; no improvement. Remaining diffs: addu operand order at [20] `addu $a0,$v1,$v0` (temp_a0 = D_80096A0C + temp2 should have base first), [31] and [38] `addu` operand order for the `D_80096A0C + i*0x10` / `+ v*0x510` terms. Next step: try writing the base-plus-offset sums as `(s8 *)temp2 + (s32)D_80096A0C` or swapping the temp2 and base operands in temp_a0 only, leaving the other expressions unchanged.",
+  "by": "claude-haiku-1",
+  "created_at": 1795919834.863876,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a6df15e9bd13b49346650c669634eb4fa743cd183ba1fc1066367a014ab738ae"
+ },
+ {
+  "function": "getRacerPlace",
+  "text": "Not matched. Best is saved_best eb9f107a08dfe37b7ae2 (score 20, 42 insns, register-only diffs). This session: the control flow of the saved C matches (beq/bnel shape), so the rest is allocation. Tried and rejected: (a) pointer q as s8* in the first block (score 550, beq/bne shape changed); (b) u8* q variant and product-temporary variant (score 20, no change, already seen 10x); (c) return type s32 (score 160); (d) staging base as `s8 *base = D_80096A0C` and `temp_a0 = base + temp2` (score 215, adds an extra addu). Remaining diffs: addu operand order at [20] (target base-first `addu $a0,$v1,$v0`), and [31]/[38]/[39] operand order and register choice for the final loads. Next step: try declaring `s32 temp2` after `void *temp_a0` and move the `v` declaration into the first branch, or compute `i * 0x10` once into a u8-width index so the sll sits in the delay slot of the bnel.",
+  "by": "claude-haiku-5",
+  "created_at": 1795920830.1022642,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a6df15e9bd13b49346650c669634eb4fa743cd183ba1fc1066367a014ab738ae"
+ },
+ {
+  "function": "getRacerPlace",
+  "text": "Not matched. Saved best eb9f107a08dfe37b7ae2 (score 20, 4 register rows). This claim: (a) temp_a0 = temp2 + (s32)D_80096A0C gave score 20, no change (fe18e0b3d5f0ead71670); (b) split into temp_a0 = D_80096A0C; temp_a0 = temp_a0 + temp2 gave 215, an extra addu row, so reject it. Budget was 3/3 without improvement. Restore saved best before continuing.\noperand order of the temp_a0 pointer sum (both forms tried; neither helps)\nscore 20 unchanged; split-assignment form worsened to 215",
+  "by": "claude-haiku-3",
+  "created_at": 1795921923.7047648,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a6df15e9bd13b49346650c669634eb4fa743cd183ba1fc1066367a014ab738ae"
  }
 ]
