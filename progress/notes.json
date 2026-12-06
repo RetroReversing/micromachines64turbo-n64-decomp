@@ -5044,15 +5044,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:c9391f43e6b078d8db84690b589fca88419e829aaf2798481eaa29941754a071"
  },
  {
-  "function": "isRaceHudEntryVisible",
-  "text": "Target logic: `ret = 0` when mode(0x80093278)==0x47 && (u16)(arg0-0x26)<2; else `ret = arg0 != 0x1F` when mode==0x3F; else 1. Target has TWO loads of D_80093278: first into $v1 for the 0x47 test, second into $a0 for the 0x3F test, with `move $a1,$a0` in the first branch's delay slot and a common return block (`j .L80047410; addu $v0,$zero,$zero`), `beqz $v0,.L800473EC`, `bne $a0,$v1,.L80047410` with `addiu $v0,$zero,1` in its delay slot. Baseline draft (weird nested do-while, score 380) already gets 0x47/0x3F compares and two loads. Tried: clean if/return with plain extern (620, only one load); `extern volatile s32 D_80093278` with same clean C (480, forces the second load but `move $a1,$a0` hoisted to function start, `bnez` instead of `beqz`, second load in $v1 not $a0, no common-return j/nop); if/else chain with single `ret` variable (1335, much worse: `bnel` and reordered loads); try_compiler -O2 on the volatile clean C (420, same residual categories). None beat 380.\nClean early-return C (score 620), volatile clean C (480), if/else single-ret chain (1335), -O2 try_compiler on volatile clean C (420); best remains the inherited nested do-while draft at 380.\nVolatile forces the required second load, but `move $a1,$a0` moves to function entry instead of the first branch delay slot, range test uses `bnez` not `beqz`, second load lands in $v1 not $a0, and the common-return `j`/`nop` pair is absent.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795895643.010923,
-  "score_before": 1335,
-  "score_after": 1335,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:6512052a38b3979730d736dc43f1042b9d46c6877466f7edc23cea20d3a5ba23:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
- },
- {
   "function": "copyHalfwordBuffer",
   "text": "Matched: `u16 *src=arg0, *dst=arg1; u32 half=arg2>>1; u32 i;` first loop `for(i=0;i<half;i++){ *dst=*src; dst++; src++; }`, then `u32 rem=arg2-half*2;` (after the loop) and a byte loop with `u8 *src8=(u8*)src, *dst8=(u8*)dst; for(i=0;i<rem;i++){ *dst8=*src8; dst8++; src8++; }`. Writing `rem` before the first loop moved `sll/subu` to function entry (score 150); `*dst++ = *src++` scheduled the source increment first instead of the destination.",
   "by": "opencode-hy4-flash-free-2",
@@ -8910,15 +8901,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b41e43cc1077379ca535d92d08ccdadb5d98fdbae062f33850dc1a219f8de64"
  },
  {
-  "function": "isRaceHudEntryVisible",
-  "text": "Tried two C shapes; neither beat the saved best (380). (a) if-chain with a single load of D_80093278 reused for the 0x3F test: score 735. (b) `if (D_80093278 == 0x47 && (u16)(arg0-0x26)<2) return 0; if (D_80093278 != 0x3F) return 1; return arg0 != 0x1F;`: score 815. Target reloads D_80093278 after the 0x47 test (two `lui/lw` pairs), and ends with `sll/sra 16` of a1 then `xori 0x1F; sltu` for the return value. Neither C shape reproduced the second load. Next step: try the saved best (-O2 profile scores 240) and look for a way to force a second load of the global without a volatile (e.g. read it through a separate pointer-to-s32 expression in the second test). Not tried: volatile.",
-  "by": "claude-haiku-2",
-  "created_at": 1795917159.025664,
-  "score_before": 735,
-  "score_after": 735,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
- },
- {
   "function": "setupSceneCamera",
   "text": "Diagnostic under sn-n64-272-0001-as0004 -G0 -mips3 -mfp64 -O1 -mgas -meb -mhard-float improved 8285(current profile) -> 5397. Key source evidence: target sp58 at 0x58 requires `s32 sp28[12]` (not [3]); explicit `temp_fs2 = (f32)sp28[0/1]` before each sin/cos call produces saved f24; scoped `GfxCmd **dl = &D_800AD1E4` around each display-list sequence matches address-register reuse. Combined diagnostic reached 2889 (90.5%), frame 0x98 vs target 0x90; remaining structural issue was CSE of `(char *)dl + 0x1C` into an addiu held across osVirtualToPhysical instead of two `lw a0,0x1c(s1)`, costing an extra saved GPR. Current saved candidate 80791d9b4d26fad2c6f5 only has bottom scoped dl and scores 6810 under project profile.",
   "by": "opencode-hungerg-free-1",
@@ -9519,15 +9501,6 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:79075e07034e9e1783397f923467dc7c1bd9869bc4c017153f055fe81f3117ca"
- },
- {
-  "function": "isRaceHudEntryVisible",
-  "text": "Not matched. Saved best 380 remains (under own profile). Shape findings: the target reads D_80093278 twice (once for the 0x47 test, again after it for the 0x3F test), keeps the first test as `bne ...; andi 0xFFFF; sltiu 2; beqz`, and returns 0 through a `j` to the common epilogue. Tried: single load reused (735); two separate loads with early returns `if (D==0x47){if((u16)(arg0-0x26)<2) return 0;} if (D!=0x3F) return 1; return arg0!=0x1F;` (815); `if (D==0x3F) return arg0!=0x1F; return 1;` (620). Remaining diff: the target's 0x3F test is `bne $a0,$v1` with the constant in $v1 loaded before the lw, and the return-1 path is a delay-slot `addiu v0,1`. Next step: try an explicit `ret` local set to 1 in the delay position before the 0x3F test, with the second D_80093278 read placed as `mode = D_80093278` after the first if.",
-  "by": "claude-haiku-7",
-  "created_at": 1795918148.144007,
-  "score_before": 735,
-  "score_after": 620,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
  },
  {
   "function": "keypadToCharIndex",
@@ -10348,15 +10321,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d5d1b915cb691c032e47103d42ce9d65f4f2e0590317e0f959f70c6cf8a28bf"
  },
  {
-  "function": "isRaceHudEntryVisible",
-  "text": "Best saved revision a04f90ca9eaeb7ff55a6 scores 380. Its first test and range check match, but early return plus nested do/while scaffolding emits two extra move/j pairs before the second mode load; registers for the second load/result also differ. A plain uninitialized-ret + goto shape (revision a49c5b60eb0bb831d4f3) removed the extra jumps but scored 620 because GCC reused the first mode load and inverted the range branch. A ret=1 if/else rewrite was worse (1790).\nEarly return vs ret=0/goto; nested do/while vs plain mode/ret branches; ret initialized to 1 before the first test.\nBest remains 380. Plain goto shape scored 620 and eliminated extra jumps but reused the first global load; initialized if/else scored 1790.",
-  "by": "opencode-hungerg-free-2",
-  "created_at": 1795919281.950953,
-  "score_before": 620,
-  "score_after": 380,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
- },
- {
   "function": "updateRacerProximity",
   "text": "Best 545 (94.3%), revision b92bc9de38d97f3a2ea7. Plain C rewrite, not the m2c draft: for-loop over i, `continue` when i == s2, `s5 = (char*)D_801E5280 + (s2 << 5)` hoisted before the loop, `val` from s5 + i*4 when i > s2 and from D_801E5280 + (i<<5) + s2*4 when i < s2, `off = i*0x270`, and `t = lh(arg0+0xCE) - 0x400` computed separately before `(x - t) & 0xFFF`. Dropping the separate `t` gave 660; hoisting the `t` form took it to 545. Tried a `char *base` local holding D_801E5280 and using base in both branches: 966, because the frame grows (extra saved reg, sw $ra moves to 0x3c). Remaining diff: the target keeps the D_801E5280 base in $s4 (lui/addiu done before the sll s2,5, then addu s5 = s4 + (s2<<5)), and the i<s2 branch reuses $s4. Ours re-materialises the address with lui/addiu in that branch and uses $v0 for s2*4. Next step: keep the 545 source, but declare the base as a loop-invariant `s32` and compute the address of D_801E5280 with the same expression in both branches, so the compiler keeps one base register; or try compiler_experiments with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, which the compiler map suggests for this neighbourhood (not tested yet).",
   "by": "claude-haiku-3",
@@ -11081,15 +11045,6 @@
   "created_at": 1795920324.688719,
   "score_before": 570,
   "score_after": 570
- },
- {
-  "function": "isRaceHudEntryVisible",
-  "text": "Saved best 380 (revision a04f90ca9eaeb7ff55a6, m2c scaffolding source): target has one epilogue; ours emits two extra `move $v0,$zero; j` pairs before the second mode load, and uses $v0 (not $a0) for the second `lw` of D_80093278 / `bne $a0,$v1` compare. Tried and much worse: clean if/else-if single-return (815, CSE merges the two global loads into one, bnel/bnez appear); goto + volatile second read (990); volatile global declaration + if/else-if (1335). Note from earlier agent: the exact same m2c C scores 240 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 vs 380 under this function's own profile \u2014 worth investigating whether this function was built with that profile. Target shape: first load to $v1, test 0x47, range check via `andi/sltiu/beqz`, `j epilogue` with `addu $v0,$zero,$zero` in delay slot; second load to $a0, test 0x3F with `bne` and `addiu $v0,$zero,1` in delay slot, then `(s16)arg0 != 0x1F`.\nm2c scaffolding, clean if/else-if, goto, volatile global/read\n380 remains best; extra move/j pairs and wrong register for second mode load",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795920327.181599,
-  "score_before": 380,
-  "score_after": 380,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
  },
  {
   "function": "audioThreadLoop",
@@ -24761,14 +24716,6 @@
   "score_after": 566
  },
  {
-  "function": "isRaceHudEntryVisible",
-  "text": "Profile probe: this saved C scores 240 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (another optimisation level of its compiler), 380 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795882806.786232,
-  "score_before": 380,
-  "score_after": 240
- },
- {
   "function": "updateRacerAnchorPoint",
   "text": "Profile probe: this saved C scores 534 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (10 of its 12 nearest matched neighbours were built with it), 700 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -24998,15 +24945,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6b55f14bf5f24d57209813c991ceac035e4661f1d66bf51a4bf6e59728fe186a"
- },
- {
-  "function": "isRaceHudEntryVisible",
-  "text": "Best source shape (score 230 diagnostic under BOTH sn-n64-272-0001 -O2 and gcc-2.7.2-kmc -O2; compile_and_diff uses -O1 and records 380 for the older scaffolding):\nextern s32 D_80093278;\ns32 func_800473BC(s16 arg0) {\n    s32 ret; __typeof__(D_80093278) mode;\n    if ((D_80093278 == 0x47) && ((u32)((unsigned short)(arg0 - 0x26)) < 2U)) { ret = 0; }\n    else { do { do { mode = D_80093278; } while (0); } while (0); ret = 1; if (mode == 0x3F) ret = arg0 != 0x1F; }\n    return ret;\n}\nControl flow matches target exactly at -O2; 7 register-only diffs remain: target ret in $v0 / second global in $a0, ours ret in $a0 / second global in $v0, plus a final `move $v0,$a0` instead of `nop`. Declaration order, register/type hints, volatile, goto shapes and early returns were all tried without flipping it. search_flags: -O2/-O3 give 240 with the old 380 source, -O1 gives 380.\n\nSaved best 380 (revision a04f90ca, O1 scaffolding). Discovered a much better shape/flag combination: the source in my note scores 230 (90%) under sn-n64-272-0001 -O2 -mgas -meb -mhard-float AND under gcc-2.7.2-kmc -O2; search_flags confirms -O2/-O3 = 240 vs -O1 = 380 for the older source. At -O2 control flow matches the target exactly (including the shared epilogue and the `move $a1,$a0` delay-slot copy); only 7 register diffs remain: target keeps ret in $v0 and the second D_80093278 load in $a0, ours swaps them and ends with `move $v0,$a0` instead of `nop`. Tried without effect: declaration order, register/const hints, s32/u32/s16 arg and ret types, volatile global, goto/early-return forms, ternary returns, single/multi do-while scaffolding. Could not save the 230 because compile_and_diff uses the profile's -O1 and suggest() requires an exact match.\ncompile_and_diff on saved best (380) and a goto variant (525); compiler_experiments with ~25 source shapes under sn-n64-272-0001 at -O1 and -O2 (best 230); search_flags\n-O2 plus the two-do-while single-return source gives 230 with exact control flow; the $v0/$a0 swap survived every source variant",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795973382.976233,
-  "score_before": 380,
-  "score_after": 380,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
  },
  {
   "function": "computeVertexLightColor",
@@ -25801,15 +25739,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
- },
- {
-  "function": "isRaceHudEntryVisible",
-  "text": "Best 230 = revision 6f40054e97f60ecf2fba: `if (first && range) { ret = 0; goto done; }` plus `do { do { mode = D_80093278; } while (0); } while (0);` forces the second global load, which plain if/else or volatile CSEs/changes. Early-return or non-goto shapes invert the range branch (`bnez` instead of `beqz`) and score 415+. Tried -O2 and -as0004: same 230. Remaining: all differences are register allocation between $a0 and $v0 for ret vs mode.\ngoto + ret + do/while second read reaches 230; declaration order, ret=1 init, u32 ret/mode, if inversion, volatile read, plain if/else and early-return forms all 230/415/610/860 with unchanged regalloc.\nControl flow now exact (beqz/j/nop, bne, sll/sra/xori/sltu). Only 7 regalloc rows: target ret=$v0, mode=$a0; ours ret=$a0, mode=$v0, plus a trailing `move $v0,$a0`.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795980670.755852,
-  "score_before": 380,
-  "score_after": 230,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
  },
  {
   "function": "isNeighbourTrackCellOpenAt",
@@ -27130,15 +27059,6 @@
   "created_at": 1795989505.9778,
   "score_before": 360,
   "score_after": 2475
- },
- {
-  "function": "isRaceHudEntryVisible",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 8; 6 differing rows (1 opcode, 3 register, 2 deleted; advisory).\nTarget: beqz $v0, 0x30\nCandidate: bnez $v0, 0x4c\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = andi $v0, $v0, 0xffff\n  = sltiu $v0, $v0, 2\n| T: beqz $v0, 0x30 | C: bnez $v0, 0x4c\n< T: nop | C: \n< T: j func_800473BC+0x54 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 230 (rev 6f40054e97f60ecf2fba): 23/23 insns, only 7 register rows. Target: ret values in $v0, second D_80093278 load in $a0; ours: ret in $a0, second load in $v0 (plus trailing `move $v0,$a0` vs target `nop`). greg dump: pseudo 74 (ret) is allocated FIRST (priority 1.143, no preferences) -> a0; pseudo 73 (arg0 int copy) prefers a0; mode is a block-local pseudo assigned $v0 by local alloc. Flip needs ret allocated to v0 or mode to a0. Tried this session (all >=230): ret/mode type changes, declaration reorder, ternary, volatile or u32 first read to avoid CSE, single do-while, reusing arg0 var as mode, early-return shapes, mode assigned before if, explicit register asm (rejected as inline asm), compilers KMC -O1/-O2/as0004/sn-n64-281/-fno-gcse. UNTESTED: restructure so `ret` is the function's return pseudo with a v0 preference (e.g. have the return expression itself be the assigned value in all branches without an extra named ret local), or make mode a cross-block global pseudo so greg allocates it before ret.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1795989575.007423,
-  "score_before": 230,
-  "score_after": 230,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
  },
  {
   "function": "findLeaderAndLastPlace",
@@ -29924,15 +29844,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:79075e07034e9e1783397f923467dc7c1bd9869bc4c017153f055fe81f3117ca"
  },
  {
-  "function": "isRaceHudEntryVisible",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 0; 30 differing rows (6 register, 1 branch target, 1 operand, 6 reordered, 8 inserted, 8 deleted; advisory).\nTarget: lui $v1, %hi(D_80093278)\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n< T: lui $v1, %hi(D_80093278) | C: \n< T: lw $v1, %lo(D_80093278)($v1) | C: \n< T: addiu $v0, $zero, 0x47 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest known C (score 230, revision 6f40054e97f60ecf2fba): extern s32 D_80093278; s32 func_800473BC(s16 arg0) { s32 ret; __typeof__(D_80093278) mode; if ((D_80093278 == 0x47) && ((u32)((unsigned short)(arg0-0x26)) < 2U)) { ret = 0; goto done; } do { do { mode = D_80093278; } while (0); } while (0); ret = 1; if (mode == 0x3F) ret = arg0 != 0x1F; done: return ret; }\nRemaining diff is register allocation only (7 rows): target keeps ret in $v0 (`move $v0,$zero` delay slot, `bne $a0,$v1`, `addiu $v0,$zero,1`, `sltu $v0,$zero,$v0`, final `nop`) while ours keeps ret in $a0 and reloads global into $v0, ending with `move $v0,$a0`.\nTried and scored WORSE: every direct-return restructuring (with/without do-while reload, with (s16) cast, volatile second load, ternary) scored 610-1830 \u2014 GCC then CSEs the two global loads or changes branch shape. u32 ret and initialized/uninitialized unused var_v0 are score-neutral (230). Do not repeat those.\nUntested next step: influence GCC's allocator so ret lands in $v0 while keeping the goto/do-while shape \u2014 e.g. make the early branch assign through a second s32 local that is the function's return expression, try `register s32 ret`, or run try_local_repairs register-swap families on revision 6f40054e97f60ecf2fba.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796007400.9975538,
-  "score_before": 230,
-  "score_after": 230,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
- },
- {
   "function": "getRacerSetupIndex",
   "text": "Best 320 (91.7%): 38/39 instructions match; only remaining diff is target `beql $v1,$v0,end; addiu $v0,8; j end; nop` vs ours `bne $v1,$v0,end; nop; j end; addiu $v0,8` for the `v==2 -> 8` case. The switch with case order 2,0,1 and `s32 callee();` prototype is essential: it gets result into $v1 (not $a0) and gets the 1/0 check order right. Tried this session: m2c if-chain with u32 callee -> 580 ($a0 regalloc); single-return if-chain with u8 local -> 1760 (extra andi 0xff); cases reordered 1,0,2 -> 1010; no-arg callee if-chain -> 1230; common-ret variable -> 1605. None improved. The branch-likely form likely needs a specific source shape or flag; local repairs already tried 6.",
   "by": "opencode-hy4-flash-free-7",
@@ -31667,15 +31578,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:4b6be75359b7ea13895a7f764e0386246a9fb588459ad0f37462d6d3a947b78f"
  },
  {
-  "function": "isRaceHudEntryVisible",
-  "text": "Target is 23 insns: first load in $v1 compared to 0x47 in $v0, early exit `j epilogue; addu $v0,$zero,$zero`, second load in $a0 compared to 0x3F in $v1, return value in $v0. Saved source has identical instruction sequence but allocates return pseudo to $a0 and second load to $v0. Need a source spelling that keeps the `ret/goto done` control flow while reversing those two pseudo hard-register assignments.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796015994.6701062,
-  "score_before": 230,
-  "score_after": 230,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
- },
- {
   "function": "updateBobbingAnimation",
   "text": "Best 874, revision f5ad3c33785de3155c37. Frame 0x70 vs target 0x58 = six spill words; table copies and most instructions already match. Remaining: clamp branch beql vs bnez+nop+j, loop bgezl vs bgez+move, index loads $a0/$v1 vs $a1/$a0. Reordering clamp to m2c form and rewriting loop sign test are both much worse; KMC compiler gives 1334. Fix spills (fewer/shorter-lived locals) before branch shapes.",
   "by": "opencode-hy4-flash-free-6",
@@ -32807,15 +32709,6 @@
   "score_before": 2030,
   "score_after": 2030,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
- },
- {
-  "function": "isRaceHudEntryVisible",
-  "text": "Not matched; 23 insns, score 230. Only diff: target early-exit `addu $v0,$zero,$zero` and second D_80093278 load in $a0; ours puts zero in $a0 and second load in $v0. Tried 12 source reformulations (direct returns, reversed operand order, goto, mode local, u16 cast, nested-return) \u2014 all 530-1180, worse than baseline. Baseline fragile: nested do-while around `mode = D_80093278` appears required to prevent GCC CSE-ing the two global loads.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796021650.7366242,
-  "score_before": 620,
-  "score_after": 230,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
  },
  {
   "function": "drawFillRect",
@@ -34857,15 +34750,6 @@
   "created_at": 1796032323.38518,
   "score_before": 16989,
   "score_after": 16989
- },
- {
-  "function": "isRaceHudEntryVisible",
-  "text": "Best 230 (rev 6f40054e97f60ecf2fba). Only 7 diffs: target early-return zero in $v0, second D_80093278 load/compare in $a0; ours has zero in $a0 and mode load in $v0 plus extra final `move $v0,$a0`. This session: declaration swap ret/mode (unchanged 230), u32 ret (unchanged 230), direct returns (415, worse). Historical profile probe: gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g scores 240 (not exact). Need a source spelling that allocates `mode` to $a0 and the return value to $v0.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796032343.513067,
-  "score_before": 230,
-  "score_after": 230,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
  },
  {
   "function": "formatRacerStatusText",
@@ -37483,15 +37367,6 @@
   "score_after": 250
  },
  {
-  "function": "isRaceHudEntryVisible",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796051297.7537558,
-  "score_before": 230,
-  "score_after": 230,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
- },
- {
   "function": "func_80237884_code_8022EED0",
   "text": "Best 15 (98.6%, 11/11 insns): only the guard load's register differs \u2014 target `lui/lw $v1` + `beqz $v1`, ours uses $v0. Everything else identical, including second load into $v0 and `addu $v0,$zero,$zero` in the delay slot. Tried 10 source variants (local pointer, void*, casts, inverted guard, ternary, `if(p)`, `(u32)` cast, NULL forms) \u2014 all score 15 or worse (210/260). All compiler/flag variants (current -O1/-O2/-g/-fno-expensive-optimizations, KMC -O1/-O2-g) also score 15, so not a flags issue.",
   "by": "opencode-hy4-flash-free-3",
@@ -37862,15 +37737,6 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
- },
- {
-  "function": "isRaceHudEntryVisible",
-  "text": "Saved best revision 6f40054e97f60ecf2fba scores 230 (rechecked); source has combined guard for mode 0x47/range 0x26\u20130x27 then mode 0x3F check. Local repairs and explicit guard variants were neutral/worse. A rewritten nested guard scored 815; target retained control structure differs: target bne/beqz branches, jump to common mode-test block, and loads D_80093278 into $a0; best C currently loads into $v0 and places the initial ret zero in $a0. Next step: try restructuring early return as a separate nested conditional with explicit `if (mode == 0x47) return ...;` before the 0x3F test, preserving target branch convergence.",
-  "by": "api-route-llm-1",
-  "created_at": 1796054467.142012,
-  "score_before": 230,
-  "score_after": 230,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
  },
  {
   "function": "appendLightSetupCommands",
@@ -39022,15 +38888,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:59f4cafd787ee9912288828d3909321725697900d1aff225555a57f3b0064fba"
  },
  {
-  "function": "isRaceHudEntryVisible",
-  "text": "I didn't match it. Three new variants scored 620, 1985 and 620, all worse than the saved best of 230. The 620 variants were a nested guard with a separate 0x3F test, and a pre-loaded `m` local plus a second read of the global. The 1985 variant used an `s32 y = arg0` copy with a result local `r`. The target copies `arg0` to $a1 in the first bne's delay slot. After the range test it does `j` to a common block that reloads the global into $a0. Our code puts the 0x3F test at a different branch target and compares in $v1.",
-  "by": "@claude-sonnet-5-5-1",
-  "created_at": 1796253930.973706,
-  "score_before": 230,
-  "score_after": 230,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
- },
- {
   "function": "signedDiv64",
   "text": "I didn't match it. A `long long` rewrite scored 1443 under the function's own profile, against a saved best of 881. It scored 1443 under gcc-2.7.2-kmc -O2 as well. The shape is right: sign-fix, call, then negate if needed, with a 32-bit `int neg` flag. The target differs in three ways. It uses a 0x28 frame with s0/s1/s2 saved. It negates into the temporaries $t0-$t3 and then moves them to $a0-$a3. It keeps the call result in s0/s1. Next step: use separate `long long` temporaries for the negated operands, and keep the result in a named `long long`. Also test the callee as `unsigned long long`.",
   "by": "@claude-sonnet-5-5-1",
@@ -39090,15 +38947,6 @@
   "score_before": 250,
   "score_after": 250,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:59f4cafd787ee9912288828d3909321725697900d1aff225555a57f3b0064fba"
- },
- {
-  "function": "isRaceHudEntryVisible",
-  "text": "Saved C reproduces all branches and slots (including the initial a1 copy) but the result pseudo is allocated to a0, second mode load to v0, and return needs an extra move in jr slot. Two source grids (72 return/ternary/guard and 108 result-width/scope variants), explicit labels and register hints found nothing better than 230; KMC O2 and as0004 tie at 230, 0004/0006 score 640.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796409453.950401,
-  "score_before": 230,
-  "score_after": 230,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
  },
  {
   "function": "appendLightSetupCommands",
@@ -43132,15 +42980,6 @@
   "score_before": 250,
   "score_after": 250,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:59f4cafd787ee9912288828d3909321725697900d1aff225555a57f3b0064fba"
- },
- {
-  "function": "isRaceHudEntryVisible",
-  "text": "I didn't match it. Three new variants scored 620, 1985 and 620, all worse than the saved best of 230. The 620 variants were a nested guard with a separate 0x3F test, and a pre-loaded `m` local plus a second read of the global. The 1985 variant used an `s32 y = arg0` copy with a result local `r`. The target copies `arg0` to $a1 in the first bne's delay slot. After the range test it does `j` to a common block that reloads the global into $a0. Our code puts the 0x3F test at a different branch target and compares in $v1.",
-  "by": "claude-sonnet-5-5-1",
-  "created_at": 1796253930.973706,
-  "score_before": 230,
-  "score_after": 230,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
  },
  {
   "function": "appendLightSetupCommands",
@@ -57199,5 +57038,166 @@
   "score_before": 160,
   "score_after": 160,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:88021c7d48b453cb09d7758d7cbb274998eac9289aec97d2f44c281b3bc14088"
+ },
+ {
+  "function": "isRaceHudEntryVisible",
+  "text": "Target logic: `ret = 0` when mode(0x80093278)==0x47 && (u16)(arg0-0x26)<2; else `ret = arg0 != 0x1F` when mode==0x3F; else 1. Target has TWO loads of D_80093278: first into $v1 for the 0x47 test, second into $a0 for the 0x3F test, with `move $a1,$a0` in the first branch's delay slot and a common return block (`j .L80047410; addu $v0,$zero,$zero`), `beqz $v0,.L800473EC`, `bne $a0,$v1,.L80047410` with `addiu $v0,$zero,1` in its delay slot. Baseline draft (weird nested do-while, score 380) already gets 0x47/0x3F compares and two loads. Tried: clean if/return with plain extern (620, only one load); `extern volatile s32 D_80093278` with same clean C (480, forces the second load but `move $a1,$a0` hoisted to function start, `bnez` instead of `beqz`, second load in $v1 not $a0, no common-return j/nop); if/else chain with single `ret` variable (1335, much worse: `bnel` and reordered loads); try_compiler -O2 on the volatile clean C (420, same residual categories). None beat 380.\nClean early-return C (score 620), volatile clean C (480), if/else single-ret chain (1335), -O2 try_compiler on volatile clean C (420); best remains the inherited nested do-while draft at 380.\nVolatile forces the required second load, but `move $a1,$a0` moves to function entry instead of the first branch delay slot, range test uses `bnez` not `beqz`, second load lands in $v1 not $a0, and the common-return `j`/`nop` pair is absent.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795895643.010923,
+  "score_before": 1335,
+  "score_after": 1335,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:6512052a38b3979730d736dc43f1042b9d46c6877466f7edc23cea20d3a5ba23:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
+ },
+ {
+  "function": "isRaceHudEntryVisible",
+  "text": "Tried two C shapes; neither beat the saved best (380). (a) if-chain with a single load of D_80093278 reused for the 0x3F test: score 735. (b) `if (D_80093278 == 0x47 && (u16)(arg0-0x26)<2) return 0; if (D_80093278 != 0x3F) return 1; return arg0 != 0x1F;`: score 815. Target reloads D_80093278 after the 0x47 test (two `lui/lw` pairs), and ends with `sll/sra 16` of a1 then `xori 0x1F; sltu` for the return value. Neither C shape reproduced the second load. Next step: try the saved best (-O2 profile scores 240) and look for a way to force a second load of the global without a volatile (e.g. read it through a separate pointer-to-s32 expression in the second test). Not tried: volatile.",
+  "by": "claude-haiku-2",
+  "created_at": 1795917159.025664,
+  "score_before": 735,
+  "score_after": 735,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
+ },
+ {
+  "function": "isRaceHudEntryVisible",
+  "text": "Not matched. Saved best 380 remains (under own profile). Shape findings: the target reads D_80093278 twice (once for the 0x47 test, again after it for the 0x3F test), keeps the first test as `bne ...; andi 0xFFFF; sltiu 2; beqz`, and returns 0 through a `j` to the common epilogue. Tried: single load reused (735); two separate loads with early returns `if (D==0x47){if((u16)(arg0-0x26)<2) return 0;} if (D!=0x3F) return 1; return arg0!=0x1F;` (815); `if (D==0x3F) return arg0!=0x1F; return 1;` (620). Remaining diff: the target's 0x3F test is `bne $a0,$v1` with the constant in $v1 loaded before the lw, and the return-1 path is a delay-slot `addiu v0,1`. Next step: try an explicit `ret` local set to 1 in the delay position before the 0x3F test, with the second D_80093278 read placed as `mode = D_80093278` after the first if.",
+  "by": "claude-haiku-7",
+  "created_at": 1795918148.144007,
+  "score_before": 735,
+  "score_after": 620,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
+ },
+ {
+  "function": "isRaceHudEntryVisible",
+  "text": "Best saved revision a04f90ca9eaeb7ff55a6 scores 380. Its first test and range check match, but early return plus nested do/while scaffolding emits two extra move/j pairs before the second mode load; registers for the second load/result also differ. A plain uninitialized-ret + goto shape (revision a49c5b60eb0bb831d4f3) removed the extra jumps but scored 620 because GCC reused the first mode load and inverted the range branch. A ret=1 if/else rewrite was worse (1790).\nEarly return vs ret=0/goto; nested do/while vs plain mode/ret branches; ret initialized to 1 before the first test.\nBest remains 380. Plain goto shape scored 620 and eliminated extra jumps but reused the first global load; initialized if/else scored 1790.",
+  "by": "opencode-hungerg-free-2",
+  "created_at": 1795919281.950953,
+  "score_before": 620,
+  "score_after": 380,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
+ },
+ {
+  "function": "isRaceHudEntryVisible",
+  "text": "Saved best 380 (revision a04f90ca9eaeb7ff55a6, m2c scaffolding source): target has one epilogue; ours emits two extra `move $v0,$zero; j` pairs before the second mode load, and uses $v0 (not $a0) for the second `lw` of D_80093278 / `bne $a0,$v1` compare. Tried and much worse: clean if/else-if single-return (815, CSE merges the two global loads into one, bnel/bnez appear); goto + volatile second read (990); volatile global declaration + if/else-if (1335). Note from earlier agent: the exact same m2c C scores 240 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 vs 380 under this function's own profile \u2014 worth investigating whether this function was built with that profile. Target shape: first load to $v1, test 0x47, range check via `andi/sltiu/beqz`, `j epilogue` with `addu $v0,$zero,$zero` in delay slot; second load to $a0, test 0x3F with `bne` and `addiu $v0,$zero,1` in delay slot, then `(s16)arg0 != 0x1F`.\nm2c scaffolding, clean if/else-if, goto, volatile global/read\n380 remains best; extra move/j pairs and wrong register for second mode load",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795920327.181599,
+  "score_before": 380,
+  "score_after": 380,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
+ },
+ {
+  "function": "isRaceHudEntryVisible",
+  "text": "Profile probe: this saved C scores 240 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (another optimisation level of its compiler), 380 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795882806.786232,
+  "score_before": 380,
+  "score_after": 240
+ },
+ {
+  "function": "isRaceHudEntryVisible",
+  "text": "Best source shape (score 230 diagnostic under BOTH sn-n64-272-0001 -O2 and gcc-2.7.2-kmc -O2; compile_and_diff uses -O1 and records 380 for the older scaffolding):\nextern s32 D_80093278;\ns32 func_800473BC(s16 arg0) {\n    s32 ret; __typeof__(D_80093278) mode;\n    if ((D_80093278 == 0x47) && ((u32)((unsigned short)(arg0 - 0x26)) < 2U)) { ret = 0; }\n    else { do { do { mode = D_80093278; } while (0); } while (0); ret = 1; if (mode == 0x3F) ret = arg0 != 0x1F; }\n    return ret;\n}\nControl flow matches target exactly at -O2; 7 register-only diffs remain: target ret in $v0 / second global in $a0, ours ret in $a0 / second global in $v0, plus a final `move $v0,$a0` instead of `nop`. Declaration order, register/type hints, volatile, goto shapes and early returns were all tried without flipping it. search_flags: -O2/-O3 give 240 with the old 380 source, -O1 gives 380.\n\nSaved best 380 (revision a04f90ca, O1 scaffolding). Discovered a much better shape/flag combination: the source in my note scores 230 (90%) under sn-n64-272-0001 -O2 -mgas -meb -mhard-float AND under gcc-2.7.2-kmc -O2; search_flags confirms -O2/-O3 = 240 vs -O1 = 380 for the older source. At -O2 control flow matches the target exactly (including the shared epilogue and the `move $a1,$a0` delay-slot copy); only 7 register diffs remain: target keeps ret in $v0 and the second D_80093278 load in $a0, ours swaps them and ends with `move $v0,$a0` instead of `nop`. Tried without effect: declaration order, register/const hints, s32/u32/s16 arg and ret types, volatile global, goto/early-return forms, ternary returns, single/multi do-while scaffolding. Could not save the 230 because compile_and_diff uses the profile's -O1 and suggest() requires an exact match.\ncompile_and_diff on saved best (380) and a goto variant (525); compiler_experiments with ~25 source shapes under sn-n64-272-0001 at -O1 and -O2 (best 230); search_flags\n-O2 plus the two-do-while single-return source gives 230 with exact control flow; the $v0/$a0 swap survived every source variant",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795973382.976233,
+  "score_before": 380,
+  "score_after": 380,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
+ },
+ {
+  "function": "isRaceHudEntryVisible",
+  "text": "Best 230 = revision 6f40054e97f60ecf2fba: `if (first && range) { ret = 0; goto done; }` plus `do { do { mode = D_80093278; } while (0); } while (0);` forces the second global load, which plain if/else or volatile CSEs/changes. Early-return or non-goto shapes invert the range branch (`bnez` instead of `beqz`) and score 415+. Tried -O2 and -as0004: same 230. Remaining: all differences are register allocation between $a0 and $v0 for ret vs mode.\ngoto + ret + do/while second read reaches 230; declaration order, ret=1 init, u32 ret/mode, if inversion, volatile read, plain if/else and early-return forms all 230/415/610/860 with unchanged regalloc.\nControl flow now exact (beqz/j/nop, bne, sll/sra/xori/sltu). Only 7 regalloc rows: target ret=$v0, mode=$a0; ours ret=$a0, mode=$v0, plus a trailing `move $v0,$a0`.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795980670.755852,
+  "score_before": 380,
+  "score_after": 230,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
+ },
+ {
+  "function": "isRaceHudEntryVisible",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 8; 6 differing rows (1 opcode, 3 register, 2 deleted; advisory).\nTarget: beqz $v0, 0x30\nCandidate: bnez $v0, 0x4c\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = andi $v0, $v0, 0xffff\n  = sltiu $v0, $v0, 2\n| T: beqz $v0, 0x30 | C: bnez $v0, 0x4c\n< T: nop | C: \n< T: j func_800473BC+0x54 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 230 (rev 6f40054e97f60ecf2fba): 23/23 insns, only 7 register rows. Target: ret values in $v0, second D_80093278 load in $a0; ours: ret in $a0, second load in $v0 (plus trailing `move $v0,$a0` vs target `nop`). greg dump: pseudo 74 (ret) is allocated FIRST (priority 1.143, no preferences) -> a0; pseudo 73 (arg0 int copy) prefers a0; mode is a block-local pseudo assigned $v0 by local alloc. Flip needs ret allocated to v0 or mode to a0. Tried this session (all >=230): ret/mode type changes, declaration reorder, ternary, volatile or u32 first read to avoid CSE, single do-while, reusing arg0 var as mode, early-return shapes, mode assigned before if, explicit register asm (rejected as inline asm), compilers KMC -O1/-O2/as0004/sn-n64-281/-fno-gcse. UNTESTED: restructure so `ret` is the function's return pseudo with a v0 preference (e.g. have the return expression itself be the assigned value in all branches without an extra named ret local), or make mode a cross-block global pseudo so greg allocates it before ret.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1795989575.007423,
+  "score_before": 230,
+  "score_after": 230,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
+ },
+ {
+  "function": "isRaceHudEntryVisible",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 0; 30 differing rows (6 register, 1 branch target, 1 operand, 6 reordered, 8 inserted, 8 deleted; advisory).\nTarget: lui $v1, %hi(D_80093278)\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n< T: lui $v1, %hi(D_80093278) | C: \n< T: lw $v1, %lo(D_80093278)($v1) | C: \n< T: addiu $v0, $zero, 0x47 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest known C (score 230, revision 6f40054e97f60ecf2fba): extern s32 D_80093278; s32 func_800473BC(s16 arg0) { s32 ret; __typeof__(D_80093278) mode; if ((D_80093278 == 0x47) && ((u32)((unsigned short)(arg0-0x26)) < 2U)) { ret = 0; goto done; } do { do { mode = D_80093278; } while (0); } while (0); ret = 1; if (mode == 0x3F) ret = arg0 != 0x1F; done: return ret; }\nRemaining diff is register allocation only (7 rows): target keeps ret in $v0 (`move $v0,$zero` delay slot, `bne $a0,$v1`, `addiu $v0,$zero,1`, `sltu $v0,$zero,$v0`, final `nop`) while ours keeps ret in $a0 and reloads global into $v0, ending with `move $v0,$a0`.\nTried and scored WORSE: every direct-return restructuring (with/without do-while reload, with (s16) cast, volatile second load, ternary) scored 610-1830 \u2014 GCC then CSEs the two global loads or changes branch shape. u32 ret and initialized/uninitialized unused var_v0 are score-neutral (230). Do not repeat those.\nUntested next step: influence GCC's allocator so ret lands in $v0 while keeping the goto/do-while shape \u2014 e.g. make the early branch assign through a second s32 local that is the function's return expression, try `register s32 ret`, or run try_local_repairs register-swap families on revision 6f40054e97f60ecf2fba.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796007400.9975538,
+  "score_before": 230,
+  "score_after": 230,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
+ },
+ {
+  "function": "isRaceHudEntryVisible",
+  "text": "Target is 23 insns: first load in $v1 compared to 0x47 in $v0, early exit `j epilogue; addu $v0,$zero,$zero`, second load in $a0 compared to 0x3F in $v1, return value in $v0. Saved source has identical instruction sequence but allocates return pseudo to $a0 and second load to $v0. Need a source spelling that keeps the `ret/goto done` control flow while reversing those two pseudo hard-register assignments.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796015994.6701062,
+  "score_before": 230,
+  "score_after": 230,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
+ },
+ {
+  "function": "isRaceHudEntryVisible",
+  "text": "Not matched; 23 insns, score 230. Only diff: target early-exit `addu $v0,$zero,$zero` and second D_80093278 load in $a0; ours puts zero in $a0 and second load in $v0. Tried 12 source reformulations (direct returns, reversed operand order, goto, mode local, u16 cast, nested-return) \u2014 all 530-1180, worse than baseline. Baseline fragile: nested do-while around `mode = D_80093278` appears required to prevent GCC CSE-ing the two global loads.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796021650.7366242,
+  "score_before": 620,
+  "score_after": 230,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
+ },
+ {
+  "function": "isRaceHudEntryVisible",
+  "text": "Best 230 (rev 6f40054e97f60ecf2fba). Only 7 diffs: target early-return zero in $v0, second D_80093278 load/compare in $a0; ours has zero in $a0 and mode load in $v0 plus extra final `move $v0,$a0`. This session: declaration swap ret/mode (unchanged 230), u32 ret (unchanged 230), direct returns (415, worse). Historical profile probe: gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g scores 240 (not exact). Need a source spelling that allocates `mode` to $a0 and the return value to $v0.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796032343.513067,
+  "score_before": 230,
+  "score_after": 230,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
+ },
+ {
+  "function": "isRaceHudEntryVisible",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796051297.7537558,
+  "score_before": 230,
+  "score_after": 230,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
+ },
+ {
+  "function": "isRaceHudEntryVisible",
+  "text": "Saved best revision 6f40054e97f60ecf2fba scores 230 (rechecked); source has combined guard for mode 0x47/range 0x26\u20130x27 then mode 0x3F check. Local repairs and explicit guard variants were neutral/worse. A rewritten nested guard scored 815; target retained control structure differs: target bne/beqz branches, jump to common mode-test block, and loads D_80093278 into $a0; best C currently loads into $v0 and places the initial ret zero in $a0. Next step: try restructuring early return as a separate nested conditional with explicit `if (mode == 0x47) return ...;` before the 0x3F test, preserving target branch convergence.",
+  "by": "api-route-llm-1",
+  "created_at": 1796054467.142012,
+  "score_before": 230,
+  "score_after": 230,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
+ },
+ {
+  "function": "isRaceHudEntryVisible",
+  "text": "I didn't match it. Three new variants scored 620, 1985 and 620, all worse than the saved best of 230. The 620 variants were a nested guard with a separate 0x3F test, and a pre-loaded `m` local plus a second read of the global. The 1985 variant used an `s32 y = arg0` copy with a result local `r`. The target copies `arg0` to $a1 in the first bne's delay slot. After the range test it does `j` to a common block that reloads the global into $a0. Our code puts the 0x3F test at a different branch target and compares in $v1.",
+  "by": "@claude-sonnet-5-5-1",
+  "created_at": 1796253930.973706,
+  "score_before": 230,
+  "score_after": 230,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
+ },
+ {
+  "function": "isRaceHudEntryVisible",
+  "text": "Saved C reproduces all branches and slots (including the initial a1 copy) but the result pseudo is allocated to a0, second mode load to v0, and return needs an extra move in jr slot. Two source grids (72 return/ternary/guard and 108 result-width/scope variants), explicit labels and register hints found nothing better than 230; KMC O2 and as0004 tie at 230, 0004/0006 score 640.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796409453.950401,
+  "score_before": 230,
+  "score_after": 230,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
+ },
+ {
+  "function": "isRaceHudEntryVisible",
+  "text": "I didn't match it. Three new variants scored 620, 1985 and 620, all worse than the saved best of 230. The 620 variants were a nested guard with a separate 0x3F test, and a pre-loaded `m` local plus a second read of the global. The 1985 variant used an `s32 y = arg0` copy with a result local `r`. The target copies `arg0` to $a1 in the first bne's delay slot. After the range test it does `j` to a common block that reloads the global into $a0. Our code puts the 0x3F test at a different branch target and compares in $v1.",
+  "by": "claude-sonnet-5-5-1",
+  "created_at": 1796253930.973706,
+  "score_before": 230,
+  "score_after": 230,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
  }
 ]
