@@ -18,20 +18,20 @@ extern f32 m2c_fbits;
 
 s32 osRecvMesg();
 s32 osSendMesg();
-extern char D_800AD460[];
-extern s32 D_800AF660;
-extern s32 D_800AF664;
-extern char D_800AF670[];
+extern char padRequestQueue[];
+extern s32 padRequestType;
+extern s32 padRequestChannel;
+extern char padReplyQueue[];
 extern char padPakStatus[];
 
 s32 func_80034B90(s32 arg0) {
     s32 sp10;
     s32 sp14;
 
-    D_800AF660 = 9;
-    D_800AF664 = arg0;
-    osSendMesg(D_800AD460, &D_800AF660, 1);
-    osRecvMesg(D_800AF670, &sp10, 1);
+    padRequestType = 9;
+    padRequestChannel = arg0;
+    osSendMesg(padRequestQueue, &padRequestType, 1);
+    osRecvMesg(padReplyQueue, &sp10, 1);
     sp14 = *(s32 *)((arg0 * 4) + padPakStatus);
     return sp14;
 }

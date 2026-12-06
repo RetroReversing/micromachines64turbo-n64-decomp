@@ -11,7 +11,7 @@ typedef s32 M2C_UNK;
 void * getPadInput(void);
 void func_80033744(u8 *);
 s32 func_80034B90(s32);
-void func_80034C34(s32);
+void refreshPadPak(s32);
 s32 checkPadState(s32);
 void func_800366C8(void);
 s32 func_800366F0(s32);
@@ -118,7 +118,7 @@ loop_1:
             D_80093A90 = 0;
             return D_80093A90 == 0;
         }
-        func_80034C34(D_80093B74);
+        refreshPadPak(D_80093B74);
         if (*(s32 *)((D_80093B74 * 4) + &padPakStatus) == 0) {
             D_800AF8A4 = 4;
             goto block_17;
@@ -416,7 +416,7 @@ block_62:
         goto block_208;
     case 1:
         D_80093B72 = 1;
-        func_80034C34(D_80093B74);
+        refreshPadPak(D_80093B74);
         if (*(s32 *)((D_80093B74 * 4) + &padPakStatus) == 0) {
             D_80093B62 = 0;
             D_800AF8A4 = 4;
@@ -522,7 +522,7 @@ block_175:
         D_800AF8A8 = func_800353E4();
         func_80034CAC(D_80093B74, D_800AF8A8);
         if (*(s32 *)((D_80093B74 * 4) + &padPakStatus) == 0) {
-            func_80034C34(D_80093B74);
+            refreshPadPak(D_80093B74);
             D_800AF8A5 = 0;
             D_800AF8A4 = 2;
         }

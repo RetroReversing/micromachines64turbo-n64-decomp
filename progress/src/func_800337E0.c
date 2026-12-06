@@ -16,18 +16,18 @@ M2C_UNK func_8003388C();                            /* extern */
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK *, s32); /* extern */
 M2C_UNK osStartThread(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_800AD460;
+extern M2C_UNK padRequestQueue;
 extern M2C_UNK D_800AD478;
 extern M2C_UNK D_800AD480;
 extern M2C_UNK D_800AF630;
-extern M2C_UNK D_800AF670;
+extern M2C_UNK padReplyQueue;
 extern M2C_UNK D_800AF688;
 extern M2C_UNK controllerPakWorkerThread;
 
 void func_800337E0(void) {
     func_8003388C();
-    osCreateMesgQueue(&D_800AD460, &D_800AD478, 1);
-    osCreateMesgQueue(&D_800AF670, &D_800AF688, 1);
+    osCreateMesgQueue(&padRequestQueue, &D_800AD478, 1);
+    osCreateMesgQueue(&padReplyQueue, &D_800AF688, 1);
     osCreateThread(&D_800AD480, 8, &controllerPakWorkerThread, 0, &D_800AF630, 0xB);
     osStartThread(&D_800AD480);
 }

@@ -1,7 +1,7 @@
 void func_800338E8();
 s32 func_80034A4C(),func_80033928(),readWriteControllerPakFile(),pfsGetFileState(),osPfsFindFile(),pfsGetFileCount(),osPfsAllocateFile(),osPfsDeleteFile(),osPfsFreeBlocks(),osPfsIsPlug(),osPfsRepairId(),osRecvMesg(),osSendMesg();
 extern s32 D_80093B5C;
-extern char siEventMesgQueue[],D_800AD460[],D_800AF670[],D_800AF690[],D_800AF6C0[],D_800AF880[],D_800AF890[];
+extern char siEventMesgQueue[],padRequestQueue[],padReplyQueue[],D_800AF690[],D_800AF6C0[],D_800AF880[],D_800AF890[];
 extern s32 D_800AF860,D_800AF864,D_800AF868,D_800AF870,D_800AF894;
 extern u16 D_800AF86C;
 extern char D_800AF8B0[][16][32];
@@ -20,7 +20,7 @@ void controllerPakWorkerThread(void) {
     s32 sp2C,sp30,i;
     u8 sp38,err;
     while (1) {
-        osRecvMesg(D_800AD460,&msg,1);
+        osRecvMesg(padRequestQueue,&msg,1);
         func_800338E8();
         port=msg->port;
         cmd=msg->cmd;
@@ -83,6 +83,6 @@ void controllerPakWorkerThread(void) {
             break;
         }
         func_80033928();
-        osSendMesg(D_800AF670,D_800AF690,1);
+        osSendMesg(padReplyQueue,D_800AF690,1);
     }
 }

@@ -18,16 +18,16 @@ extern f32 m2c_fbits;
 
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, s32 *, M2C_UNK);      /* extern */
-extern M2C_UNK D_800AD460;
-extern s32 D_800AF660;
-extern s32 D_800AF664;
-extern M2C_UNK D_800AF670;
+extern M2C_UNK padRequestQueue;
+extern s32 padRequestType;
+extern s32 padRequestChannel;
+extern M2C_UNK padReplyQueue;
 
-void func_80034C34(s32 arg0) {
+void refreshPadPak(s32 arg0) {
     M2C_UNK sp10;
 
-    D_800AF660 = 1;
-    D_800AF664 = arg0;
-    osSendMesg(&D_800AD460, &D_800AF660, 1);
-    osRecvMesg(&D_800AF670, &sp10, 1);
+    padRequestType = 1;
+    padRequestChannel = arg0;
+    osSendMesg(&padRequestQueue, &padRequestType, 1);
+    osRecvMesg(&padReplyQueue, &sp10, 1);
 }
