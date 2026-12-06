@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK freeObject();                            /* extern */
 
-/* Fades an object's brightness up to full, holds it, then fades it down and frees the object once it is dark. */ void updateFadeObject(void *obj) {
+/* Fades an object's brightness up, then back down, and frees the object once it is dark. */ /* Fades an object's brightness up to full, holds it, then fades it down and frees the object once it is dark. */ void updateFadeObject(void *obj) {
     s32 brightness;
     s32 fadingBrightness;
     void *fadeData;
