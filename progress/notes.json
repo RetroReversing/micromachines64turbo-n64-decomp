@@ -6733,7 +6733,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:9912dd752b208d5190a66acff719ed4ee1b84bbfd421c9c32186c4d54ead4a63"
  },
  {
-  "function": "func_800DC2D4",
+  "function": "buildRotatedQuadVerts",
   "text": "Best candidate scores 440 (96.3%), revision e8ba210e7c1ecc1d08bd. The volatile u16 sp0/sp2 locals were the key fix (they give the 8-byte frame and the stack reloads). Still differs: the target has `move $t1,$a0` at the start and branches with `beql $v0,$zero` (branch-likely, arg3-0x1B in the delay slot). Our candidate emits `bnez`. Tried: the if form `if (t >= 0x48) v = arg3-0x1B;` with v=t pre-set gives 440 with no change. Flipping to `if (t < 0x48) v=t; else v=arg3-0x1B;` regresses to 655 (adds a j and a move). Next step: try expressing the range select as a single conditional using a temporary for arg0 (for example, `s8 *src = arg0;` used for all loads) to get the move $t1,$a0 ordering, or try compiler_experiments for the branch-likely form.",
   "by": "claude-haiku-1",
   "created_at": 1795913387.028383,
@@ -6801,6 +6801,15 @@
   "score_before": 3770,
   "score_after": 3770,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:72d683c848d2fd37e4cb2237c678d8bebafc80abf7653547503d25c49a5bcb37"
+ },
+ {
+  "function": "updateHuffmanSymbol",
+  "text": "Matched revision dc83fb1d4415704e83d5. item=arg0+0x275; increment signed s16 weight; D_80109140 is parent/group, D_80108760/D_80108C50 are next/previous siblings. Key matching details: weights must be s16 (lh/slt), compare as weight[item] > weight[sibling], and assign group inside `if (D_80109140[item] != 1)` so GCC emits the target move in the beq delay slot.",
+  "by": "opencode-hungerg-free-3",
+  "created_at": 1795913478.6931899,
+  "score_before": 2760,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:c97708f6c12d5ea530d260852723f7aac29140f6b415881ca669dca0c16daf01"
  },
  {
   "function": "func_80225034_code_80222D60",
@@ -12807,7 +12816,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:38163587a103c90943c305cb59b1b49d2b57c5d3603a807876f607cc1353ab61"
  },
  {
-  "function": "func_800DC2D4",
+  "function": "buildRotatedQuadVerts",
   "text": "Releasing now: the saved best 440 (revision e8ba210e7c1ecc1d08bd) stays. The two condition variants (`(s16)t == 0`, and s16 `t >= 0x48`) both score 775 and do not fix the branch shape. Remaining issue is beql vs bnez and the `move $t1,$a0` placement. Next step: try a separate s16 temp for the else arm so GCC fills the delay slot, starting from the 440 revision.",
   "by": "claude-haiku-7",
   "created_at": 1795922048.1441689,
@@ -14371,7 +14380,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
  },
  {
-  "function": "func_800DC2D4",
+  "function": "buildRotatedQuadVerts",
   "text": "Not matched; saved best 440 (e8ba210e7c1ecc1d08bd) rechecked, same source judged 4 times. Tried this session: else-arm moved to `v = t; if (...) v = arg3-0x1B;` form (440, no effect). Remaining diff: target has `move $t1,$a0` in the branch delay slot and `beql $v0,$zero` where ours has `bnez` plus a separate move; the 2 lhu loads at 0x1a/0x20 are register-swapped. Next step: write the else arm as a separate s16 temp (u16 tt = (s16)v) so GCC can fill the delay slot, starting from the 440 revision.",
   "by": "claude-haiku-6",
   "created_at": 1795930571.4031239,
@@ -15879,7 +15888,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ff044f8b73e609d2f365885b767dec963d46bea9699d9f8b8ab68a7646d49c05"
  },
  {
-  "function": "func_800DC2D4",
+  "function": "buildRotatedQuadVerts",
   "text": "Low progress after 39 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 5; 3 differing rows (2 register, 1 deleted; advisory).\nTarget: addiu $v0, $a3, 0x2d\nCandidate: addiu $a0, $a3, 0x2d\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lhu $t2, 0x1a($sp)\n  = lhu $t3, 0x1e($sp)\nr T: addiu $v0, $a3, 0x2d | C: addiu $a0, $a3, 0x2d\n< T: move $a0, $v0 | C: \nr T: sll $v0, $v0, 0x10 | C: sll $v0, $a0, 0x10\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nSaved 110 (from 440). Wins: rewrite volatile subtractions as -spN + field (4 sites) to get volatile lhu first; use one variable for init/condition/shift of table index to fix beql and delay slot. Remaining: target copies raw t from v0 into a0 before sign-extending v0 for compare; ours coalesces or sign-extends into a0. See share_knowledge #4294967557.\nt/off coalescing; s16 t; casts (s32)(s16)t and (u32); register hints; goto/do-while; all compilers/flags\n110/120. Only 3 rows: target has addu a0,v0,zero then sra v0,v0,16 / slti v0,v0,0x48; ours has sra a0,v0,16 / slti v0,a0,0x48",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795933499.056215,
@@ -25136,7 +25145,7 @@
   "score_after": 1235
  },
  {
-  "function": "func_800DC2D4",
+  "function": "buildRotatedQuadVerts",
   "text": "Profile probe: this saved C scores 1625 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (258 functions of this project were built with it), 1925 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795847642.975554,
@@ -26193,7 +26202,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
  },
  {
-  "function": "func_800DC2D4",
+  "function": "buildRotatedQuadVerts",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795976744.3373299,
@@ -26229,7 +26238,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:19e60cff712115c4e2c4a83ac9d785283ee423cbfb5b7700f4eb68aa435e608b"
  },
  {
-  "function": "func_800DC2D4",
+  "function": "buildRotatedQuadVerts",
   "text": "Near-match 110: only one structural diff, target `move $a0,$v0` after `addiu $v0,$a3,0x2d`; candidate coalesces t/off into $a0. Body otherwise matches donor func_800DC0D8. Tried s16 t (addiu to $v0 but sign-ext in $a0, still 110), s16 off (680, copy into $v1, bnez), ternary/if-else/recomputed-condition/extra temporaries (unchanged or worse), compiler/flag sweeps (sn-n64-272-0006, KMC -O1/-O2, SN64 flags) all worse.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795977045.816149,
@@ -54120,12 +54129,12 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
  },
  {
-  "function": "updateHuffmanSymbol",
-  "text": "Matched revision dc83fb1d4415704e83d5. item=arg0+0x275; increment signed s16 weight; D_80109140 is parent/group, D_80108760/D_80108C50 are next/previous siblings. Key matching details: weights must be s16 (lh/slt), compare as weight[item] > weight[sibling], and assign group inside `if (D_80109140[item] != 1)` so GCC emits the target move in the beq delay slot.",
-  "by": "opencode-hungerg-free-3",
-  "created_at": 1795913478.6931899,
-  "score_before": 2760,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:c97708f6c12d5ea530d260852723f7aac29140f6b415881ca669dca0c16daf01"
+  "function": "func_8003A25C",
+  "text": "Use get_candidate(base=reported_corrected), NOT the invalid saved 130. Rechecked correct 320 has 8 mismatches around shared grid-offset indexing: early X lh and duplicate sll. Explicit shared byte offset with goto scores 1190 (removes gridOffsetX from fp and changes loop counter allocation); branch-specific typed X pointers and an indexed Z scored 1135; rewriting only one X read as a byte address scored 990.\nShared byte index and branch-local pointer variants.\nCorrected baseline 320 remains best usable; common X use loses the hoisted X base.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796531484.93822,
+  "score_before": 1190,
+  "score_after": 990,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
  }
 ]
