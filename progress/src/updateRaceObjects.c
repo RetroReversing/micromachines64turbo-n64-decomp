@@ -27,7 +27,7 @@ s32 findNearestObjectHit();
 s32 checkRacerCollision();
 s32 updateRacerProgress();
 s32 updateCarEngineSound();
-s32 func_8004100C();
+s32 updateRacerSkidSound();
 s32 updateCarTrackCollision();
 s32 updateRacerStartPhase();
 s32 updateEffectEmitter();
@@ -125,7 +125,7 @@ extern u32 racerPairDistance[][8];
                 func_8003C9E8(raceObject);
             }
             updateCarEngineSound(raceObject);
-            func_8004100C(raceObject);
+            updateRacerSkidSound(raceObject);
             objectIndex += 1;
         }
         if (objectIndex < raceObjectCount)
