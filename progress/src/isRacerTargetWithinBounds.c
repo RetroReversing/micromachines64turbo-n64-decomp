@@ -12,30 +12,30 @@ extern s16 D_800B8544;
 extern s16 targetAxisSelect;
 extern s16 racerAbsLineSlopeB;
 
-s32 func_8004F7D4(void) {
-    s32 var_v0_2;
-    s32 var_v0_3;
+/* Returns 1 when the racer's target point lies inside both boundary tests for the active steering axis, 0 otherwise. */ s32 isRacerTargetWithinBounds(void) {
+    s32 exceedsFirstBound;
+    s32 exceedsSecondBound;
 
     if (targetAxisSelect >= 0x100) {
         if (racerTargetZ >= D_800B8540) {
-            var_v0_2 = D_800B8532 < racerTargetZ;
+            exceedsFirstBound = D_800B8532 < racerTargetZ;
             goto block_5;
         }
     } else {
         if (racerTargetX >= D_800B853E) {
-            var_v0_2 = D_800B8530 < racerTargetX;
+            exceedsFirstBound = D_800B8530 < racerTargetX;
 block_5:
-            if (var_v0_2 == 0) {
+            if (exceedsFirstBound == 0) {
                 if (racerAbsLineSlopeB >= 0x100) {
                     if (racerTargetZ >= D_800B8544) {
-                        var_v0_3 = D_800B8538 < racerTargetZ;
+                        exceedsSecondBound = D_800B8538 < racerTargetZ;
                         goto block_11;
                     }
                 } else {
                     if (racerTargetX >= D_800B8542) {
-                        var_v0_3 = D_800B8534 < racerTargetX;
+                        exceedsSecondBound = D_800B8534 < racerTargetX;
 block_11:
-                        if (var_v0_3 == 0) {
+                        if (exceedsSecondBound == 0) {
                             return 1;
                         }
                     }

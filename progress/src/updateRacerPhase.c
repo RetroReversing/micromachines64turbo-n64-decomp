@@ -18,7 +18,7 @@ M2C_UNK func_8006F68C(void *);                      /* extern */
 M2C_UNK findNearbyRaceObject(void *);                      /* extern */
 M2C_UNK updateRacerPositionRecord(void *);                      /* extern */
 
-void func_8006F5A0(void *arg0) {
+void updateRacerPhase(void *arg0) {
     u16 temp_v0;
     void *temp_s1;
 

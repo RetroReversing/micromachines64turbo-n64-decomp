@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8004F7D4();                                /* extern */
+s32 isRacerTargetWithinBounds();                                /* extern */
 s32 func_8004F8C0(void);                       /* extern */
 s32 func_8004F930(M2C_UNK *);                       /* extern */
 M2C_UNK updateRacerTargetFromBoundary(M2C_UNK *);                   /* extern */
@@ -42,7 +42,7 @@ int abs(int);
         absSlope = abs(racerLineSlopeB);
         racerAbsLineSlopeB = absSlope;
         updateRacerTargetFromBoundary(racerPos);
-        targetState = func_8004F7D4();
+        targetState = isRacerTargetWithinBounds();
     } else {
         targetState = func_8004F930(racerPos);
     }

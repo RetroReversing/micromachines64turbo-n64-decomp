@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006F5A0();                            /* extern */
+M2C_UNK updateRacerPhase();                            /* extern */
 M2C_UNK updateRacerSoundState();                            /* extern */
 M2C_UNK func_80070380();                            /* extern */
 M2C_UNK func_80070590();                            /* extern */
@@ -29,7 +29,7 @@ void func_8006EB18(void *arg0) {
     temp_v0 = M2C_FIELD(arg0, u16 *, 0x24A);
     switch (temp_v0) {
     case 1:
-        func_8006F5A0();
+        updateRacerPhase();
         return;
     case 2:
         updateRacerSoundState();

@@ -15,7 +15,7 @@ extern s16 D_800B853E;
 extern s16 D_800B8542;
 extern s16 D_800B8544;
 extern s16 racerAbsLineSlopeB;
-s32 func_8004F7D4(void);
+s32 isRacerTargetWithinBounds(void);
 s32 func_8004F930(void);
 s32 updateRacerTargetFromBoundary(void);
 s32 func_80050F04(void);
@@ -34,7 +34,7 @@ int abs(int);
     if (D_800B8544 == D_800B8538) {
         racerAbsLineSlopeB = abs(racerLineSlopeB);
         updateRacerTargetFromBoundary();
-        return func_8004F7D4() & 0xFF;
+        return isRacerTargetWithinBounds() & 0xFF;
     }
     racerAbsLineSlopeB = abs(racerLineSlopeB);
     scaledDelta = racerLineSlopeB * (racerX.v0 - racerBoundaryX);
@@ -68,5 +68,5 @@ cont1:
 cont2:
         racerTargetZ = (scaledDelta >> 8) + racerZ;
     }
-    return func_8004F7D4() & 0xFF;
+    return isRacerTargetWithinBounds() & 0xFF;
 }

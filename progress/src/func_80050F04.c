@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8004F7D4();                                /* extern */
+s32 isRacerTargetWithinBounds();                                /* extern */
 extern M2C_UNK racerTargetX;
 
 s32 func_80050F04(void) {
     M2C_FIELD(&racerTargetX, s32 *, 0) = 0x7FFF;
     M2C_FIELD(&racerTargetX, s32 *, 4) = 0x7FFF;
-    return func_8004F7D4() & 0xFF;
+    return isRacerTargetWithinBounds() & 0xFF;
 }
