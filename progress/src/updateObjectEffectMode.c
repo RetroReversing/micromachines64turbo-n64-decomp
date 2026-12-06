@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK updateSpeedGauge();                            /* extern */
-M2C_UNK func_8006FB74();                            /* extern */
+M2C_UNK updateObjectPulseEffect();                            /* extern */
 M2C_UNK advanceObjectEffectCounter();                            /* extern */
 M2C_UNK updateRacerEffectTimers();                            /* extern */
 M2C_UNK updateObjectTransform();                            /* extern */
@@ -27,7 +27,7 @@ M2C_UNK updateObjectTransform();                            /* extern */
         updateSpeedGauge();
         return;
     case 2:
-        func_8006FB74();
+        updateObjectPulseEffect();
         return;
     case 5:
         advanceObjectEffectCounter(object);
