@@ -6697,15 +6697,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:cf38c1583750a19bd6dde3aa71fe40a21e93d4dd6a3eb8a61fb6be12cafc0f15"
  },
  {
-  "function": "updateTableFillPhase",
-  "text": "Stalled at best 5075 after 6 variants (switch, if-chain, inverted ==7 polarity, s32 local t). Behaviour is fully read from asm (see previous handoff). Remaining gap: branch polarity on the ==7 test, lbu/slti shape, and the fill-loop value/index register order. Next step: test a fill helper written as a single shared loop with compiler_experiments on the -O1 profile.",
-  "by": "claude-haiku-4",
-  "created_at": 1795913300.398548,
-  "score_before": 5075,
-  "score_after": 5075,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
- },
- {
   "function": "func_800F55E8_code_800F4F08",
   "text": "Best score 15 (99.8%), revision 60d0d9f05eb69c15fc0a. Structure is right: idx[2]={0x54,0x52} local, two Blk8 (8-byte struct, lwl/lwr copies) from D_800CE270, D_802082DE accessed via u8* with offsets, loop for i<2 storing s32 at D_80108220+i*8+0x510, then sh 0 at +0x520. Only residual: register choice for the base-pointer load after the call. Target: lui/lw D_80108220 into $v1, sll $a0,s0,3, addu. Ours: base into $a0, offset into $v1. Tried: (i<<3) index (60), separate off=i*8 local (961, bad), u8* cast on base (still 15), u32 i (265 via local repair batch, worse). Next step: try hoisting the base into a local assigned after the call, or swap operand order of the addu (base + off vs off + base) in the store.",
   "by": "claude-haiku-3",
@@ -12420,15 +12411,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:55f27273db93fbd62460c81abfda1c26deca1dbeaf587ff9eda227f7ce9a276a"
  },
  {
-  "function": "updateTableFillPhase",
-  "text": "Behaviour: switch on D_800FFC8C (u8). mode==7 fills D_8021FCB4[i].m0 for i in [D_80094288, +0x16) with D_80220914; mode<8 and mode==0 fills same range with D_80220904 (modes 1..6 no-op); mode>=8: 0xE fills with D_80220924, 0x15 fills with D_80220914; then D_800FFC8C++ with reset to 0 when (u8)>=0x1D. Best this session: 4560 with s32 mode and four separate do-while loops in the asm order (==7, <8, ==0, ==0xE, ==0x15); saved best 3230 stands. Tried and worse: u8 mode (5840, sltiu instead of slti), shared loop with goto (6975), first u8 try with bogus repair temps (5075). Remaining diff: target emits `beq v,7` then `slti`/`beql` and four `move $a1,$v1` / `addiu $v0,$zero,1` / `beqz $v0` constant-guard shapes that look like a loop-with-constant-true guard; our versions lose these. Next step: try a for-loop form `for (i = D_80094288; i < D_80094288 + 0x16; i++)` per case, or write the fill via a static inline helper taking (val,start) to see if the constant-guard shape appears.",
-  "by": "claude-haiku-7",
-  "created_at": 1795921458.218482,
-  "score_before": 5075,
-  "score_after": 4560,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
- },
- {
   "function": "func_800E2DD0",
   "text": "Best 320 (96.6%) at revision 5a7cf76e105b06822a33. Fixed: branch compare reads the field first (`*((u32 *)(arg0+0x30)) > D_800B2D78`; the swapped form scored 400). Left: (1) D_800CDA00 is emitted as two lwc1 where the target has one ldc1 $f2,%lo(D_800CDA00)($at); the extern f64 and the pointer read both give the same output. (2) var_s0 sits in $a1 where the target uses $s0 (move $s0,$v0 after the call), a register-only difference. Tried and worse: (f64)var_s0 without the f32 cast (620, cvt.d.w vs cvt.s.w+cvt.d.s). Next step: try a float local for the (f32) var_s0 step, or read the field through a local s32 so the value is live across the call in $s0; leave the ldc1 for last.",
   "by": "claude-haiku-1",
@@ -13113,15 +13095,6 @@
   "score_before": 320,
   "score_after": 320,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a99cc5b180160f86e41c56d62cbacd6502be0db03c92f309301dd09293802f93"
- },
- {
-  "function": "updateTableFillPhase",
-  "text": "Not matched. Best is 2760 (revision 07f0a1fdaabc625eb6d3): s32 m = D_800FFC8C; if (m==7) fill(D_80220914) / else if (m<8) {if m==0 fill(D_80220904)} / else if m==0xE fill(D_80220924) / else if m==0x15 fill(D_80220914); then u8 next = D_800FFC8C+1, reset to 0 when next>=0x1D. Each fill is a do-while over i in [D_80094288, +0x16) storing m0 of 16-byte D_8021FCB4 rows. Tried: u8 m with andi (3570); the inverted outer if (m!=7) with else-fill (5940, worse); the earlier 4-loop variant with if(1) wrappers (5075). Remaining diff: first branch polarity and the block layout (target tests beq m,7 first, then slti m<8, and the fill blocks are placed 0 / 7 / 0xE / 0x15 in asm order). Next step: start from 07f0a1 (not the 5940 candidate); try writing the m==7 fill as the last else arm of the m<8 branch, or try s32-compare variants via compiler_experiments.\ns32 m local with separate if/else-if chain (best 2760); inverted outer if(m!=7) variant\n2760 best; inverted variant 5940 (worse)",
-  "by": "claude-haiku-5",
-  "created_at": 1795922491.862895,
-  "score_before": 4560,
-  "score_after": 2760,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
  },
  {
   "function": "func_80238510_code_8022EED0",
@@ -14246,14 +14219,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:52a940431890c7f8a8cad39bead1b00ccd6ec2014a3d2ad57fa0b875f7085aa4"
  },
  {
-  "function": "updateTableFillPhase",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best 2760 (revision 07f0a1fdaabc625eb6d3) with s32 m and four do-while fill loops over D_8021FCB4[i].m0, i in [D_80094288, +0x16). Target branch structure differs: after the first compare it loads D_80220904 then tests `beqz $v0` against an `addiu $v0,$zero,1` result, so the compiler folded a constant condition in the m==0 path. The draft's if-chain does not reproduce that. Next step: write the mode==0 and mode==7 cases as sibling `if` statements that each reload D_800FFC8C, instead of nested else-if, and check whether the `addiu $v0,$zero,1` / `beqz` pair then appears.",
-  "by": "claude-haiku-1",
-  "created_at": 1795930432.61711,
-  "score_before": 2760,
-  "score_after": 2760
- },
- {
   "function": "func_800F12FC",
   "text": "Under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float the saved candidate scores 120 (98.5%), not a match. Its only diff: target places each `lui $v0,0x8000` before `trunc.w.s`, candidate after `mfc1`. Tried this session: `(s32)((u32)(x - D) | 0x80000000u)` in the else arms under that profile: 2730, much worse (changes the branch structure). Under the function's own profile the candidate scores 1010 (target uses bc1t and ldc1 for the double). Next step: keep the `| 0x80000000` form but move the OR onto the trunc result in each else arm, or test sn-n64-272-0004 for the lui placement.",
   "by": "claude-haiku-3",
@@ -14968,15 +14933,6 @@
   "score_before": 135,
   "score_after": 115,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a9c9a92885fd85f5efdbae681b60f676ae29da180a5ff634fd7c4949ab6556b"
- },
- {
-  "function": "updateTableFillPhase",
-  "text": "Stopping: the switch form (5920) was worse than saved best 2760, and the target's per-case reload of D_80094288 and `end = i + 0x16` is not reachable by a shared fill. Saved best 2760 (rev 07f0a1fdaabc625eb6d3, if/else-if chain with four do-while fills) is the starting point. Next step: write each case as its own do-while with its own `i = D_80094288` load and check branch order against the case values 0/7/0xE/0x15 before touching registers.",
-  "by": "claude-haiku-3",
-  "created_at": 1795931631.8416471,
-  "score_before": 2760,
-  "score_after": 2760,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
  },
  {
   "function": "doubleToFixed64",
@@ -16823,15 +16779,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b47a89d13dcff78ad2da95ef672f71bb8859eb2c5ea2c3fa0feea6d28276aaf4"
  },
  {
-  "function": "updateTableFillPhase",
-  "text": "Improved inherited best 2760 \u2192 2180. Saved best (rev bcb97fd6b09f3cd2abf7) uses a `switch (m)` (m = s32 copy of D_800FFC8C) with cases 0/7/0xE/0x15, each: `v = D_8022xxxx; i = D_80094288; if (i < i + 0x16) { end = i + 0x16; do { D_8021FCB4[i].m0 = v; i++; } while (i < end); }`. The switch reproduces the target's dispatch tree (beq m,7 / slti m,8 / beql / beqz m,0 / beq m,0xE / beq m,0x15); the guard recovers 18 target instructions the if/else-chain best lacked.\n\nRemaining blockers:\n1. Target guard is `addiu $v0,$zero,1; beqz $v0,end` at the top of every case (a constant-true branch, also appears in dispatch delay slots). Our `if (i < i + 0x16)` emits `slt $v0,$v1,$a0; beqz $v0` instead. Need a source guard GCC materializes as literal 1 while still emitting the branch.\n2. Target computes end with `move $a1,$v1; addiu $a1,$a1,0x16`; ours `addiu $a0,$v1,0x16`. Target keeps `v` in $a0 and `end` in $a1; ours swapped ($a1/$a0).\n\nFailed approaches (judged scores): plain switch 3335; nested if(m==case) 3335; if(m!=0x16) 3435; global re-test if(D_800FFC8C==case) 5025 (reloads); if(i==i) 3335; guard if(m<0x100) 2265; guard if((u32)m<0x100) 2265; guard if(m>=0) 2465; guard with if/else-chain 3440; `end=i; end=end+0x16` combined away; declaration order / register s32 v / extra flag local all unchanged 2180; local repairs narrow_widening 2480, explicit_loop_backedge 2180, address_taken_local 2680.\n\nTarget instruction ordering for case 0 is at .L800D37A8; the four case bodies are structurally identical apart from the source global (D_80220904 / D_80220914 / D_80220924 / D_80220914).",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795937238.9258409,
-  "score_before": 2760,
-  "score_after": 2180,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
- },
- {
   "function": "func_800E3518",
   "text": "Best 1310 (rev 3713cdc8). Target case blocks: 11/13/15 each `lh $v0,0x2c($a0); lui/lh $v1,D_x; j common; slt $v0,$v0,$v1`; common block `beqz $v0,ret; mov.s $fv0,$fv1; mtc1 $v1,$fv0; cvt.s.w; c.lt.s; bc1t ret; nop; mov.s $fv0,$fv1`. Candidate duplicates each global load (extra `lui $a0; lhu $a0` then sll/sra) because var_v1 is loaded twice. Moving the label after the switch (goto or break) reorders case blocks and scores 1875/5380 \u2014 do not repeat. Assigned gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1 is the best profile (all others 1900-5960). Next idea: make the common float conversion use the same in-register s16 value as the comparison, e.g. drop var_v1 and CSE the global into a single expression, or use a union/typed struct so GCC keeps one load.",
   "by": "opencode-hy4-flash-free-4",
@@ -17181,15 +17128,6 @@
   "score_before": 3697,
   "score_after": 3697,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:853417b5052b07e741703b878e02a00243f73c8103c5a515b714b2d7253d58a3"
- },
- {
-  "function": "updateTableFillPhase",
-  "text": "Saved best still 2180 (77.7%). Tried the proposed step: moving `end = i + 0x16` out of the `if` in case 7 scored 2180 with the same diff (the `addiu $v0,$zero,1` guards are still missing). Diff is unchanged across all guard forms tried. Next step: look at the target's first guard block with get_assembly(focus=\"mismatch\") and write the case-0 branch so the constant 1 is the value tested by `beqz` (e.g. a flag `s32 ok = (i < i + 0x16)` set before the if), rather than a comparison in the condition.",
-  "by": "claude-haiku-2",
-  "created_at": 1795938241.3444421,
-  "score_before": 2180,
-  "score_after": 2180,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
  },
  {
   "function": "drawHudEntryList",
@@ -17754,15 +17692,6 @@
   "score_before": 1740,
   "score_after": 1540,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
- },
- {
-  "function": "updateTableFillPhase",
-  "text": "Saved best (2180) is still the best. Tried two variants: (1) per-case flag `s32 ok = 1; if (ok) {...}` to mimic the target's `addiu $v0,$zero,1; beqz $v0` guards: 3335, worse; (2) plain loop without the guard: also 3335, identical diff. The compiler drops the constant guard either way, and the lui/lw pairs for D_80220904 and D_80220914 are reordered. Target dispatch: beq m,7 / slti m,8 / beql / beqz m,0 / beq m,0xE / beq m,0x15, with each case computing the loop end (addu a1,v1,0; addiu a1,a1,0x16) before the store loop. Next step: start from saved best C and only try to reproduce the constant-1 guard by sourcing the flag from a volatile or a global, not a plain local.",
-  "by": "claude-haiku-8",
-  "created_at": 1795939752.255726,
-  "score_before": 2180,
-  "score_after": 2180,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
  },
  {
   "function": "func_802257E4_code_80222D60",
@@ -26103,15 +26032,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6582270227324a14ce8ba05cb3dfefe450918e01b4404a3e7f81c279d4f5fc33"
  },
  {
-  "function": "updateTableFillPhase",
-  "text": "Restored saved_best revision bcb97fd6b09f3cd2abf7 at 2180 (77.7%; 98 target insns, 96 ours, 34 differing rows). Core blocker: in each case, target emits `lui/lw v` then `lui/lw i` then `addiu $v0,$zero,1; beqz $v0,end; addu $a1,$v1,$zero; addiu $a1,$a1,0x16` before the store loop; ours emits only `addiu $a0,$v1,0x16` and no constant guard. Also target loads v into $a0 and m into $v1; ours uses $a1/$a0 respectively. Tried this session (all 2180 or worse): m2c draft with nested ifs = 7385; hybrid nested-if + Row array = 4965; `end` computed before guard = 2180; plain `while (i < end)` = 2180; `s32 guard = (i < i+0x16); if (guard)` = 2180; `if (m >= 0)` = 2465; `if (m != 7/0)` = 5475. search_flags: all 12 flag variants give 2180; alternate compilers 0004/0006/970404 = 5940/5940/6140, gcc-2.8.1-pm-sn-as = 2380. The constant-1 guard is a GCC artifact that literal `if (1 != 0)`/`if (guard)` forms in our compiler always remove.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795976379.701443,
-  "score_before": 2180,
-  "score_after": 2180,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
- },
- {
   "function": "runDrawList",
   "text": "Best e7b421af5e95c186c28a (1370). Target: index $s1, inner -2 $s2, counter $s3, base s4, -2 s5, -4 s6, field s0. Case-0 dispatch is beqz $v1,case0 / nop / j loopcond / addiu s3,1; cases 2,3 use beq with constants in delay slots. Type 0xFE does not increment the counter; all other types do. Per-arm increment rewrites were semantically right but scored worse due to register allocation; do not repeat them as-is. m2c draft has correct FE/per-arm semantics.",
   "by": "opencode-hy4-flash-free-2",
@@ -28168,15 +28088,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:24ab5a3b3f6b8886f5fe554744d44aef1f9c162a1852deb484ff83494d25872d"
  },
  {
-  "function": "updateTableFillPhase",
-  "text": "Best 1985 = revision 429c192ca95124e7944e (case 0 uses `if (TRUE)`). Target has a constant-true guard `addiu v0,zero,1; beqz v0,end` plus `addu a1,v1,zero; addiu a1,a1,0x16` in each case; candidate has `slt v0,v1,a0` and `addiu a0,v1,0x16`. `if (TRUE)`, `if (1)`, `if (&D_8021FCB4)` all remove the guard entirely; `if (i != i+0x16)` worse (2285); `if (i + 0x16 > i)` unchanged. Try `end = i; end += 0x16;` to get the move+addiu, and test guard forms `if (m == 0)`, `if (i == i)`, `if (0 < 0x16)` on one case at a time.\nReplaced the per-case `if (i < i + 0x16)` guard with `if (TRUE)`; one case gave 1985, all four gave 3335.\nOne-case version removed one slt guard (2180 -> 1985) but still lacks target's `addiu v0,1; beqz v0; move a1,v1; addiu a1,a1,0x16`; four-case version wrecked switch dispatch.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795990981.805918,
-  "score_before": 2180,
-  "score_after": 1985,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
- },
- {
   "function": "buildTrackCellTable",
   "text": "[Released without compiling it once; notes not checked by a compile.] No new work this session; inherited handoff stands (best 900, rev 0479c12c19dc46ab340a; register allocation blocker). Pivoted to a near-matched function with a much higher expected yield.",
   "by": "opencode-hy4-flash-free-3",
@@ -29365,15 +29276,6 @@
   "created_at": 1795997087.0643442,
   "score_before": 1955,
   "score_after": 1955
- },
- {
-  "function": "updateTableFillPhase",
-  "text": "Best 980, saved_best revision 97b1f4e8537c8e505eb3 (restored). Target: value in $a0, bound in $a1 via `move $a1,$v1; addiu $a1,$a1,0x16`, plus folded guard `addiu v0,zero,1; beqz v0` in each case. Candidate: value in $a1, bound in $a0 via single `addiu $a0,$v1,0x16`; case0 has no guard. Tried worse: case0 `if(i<i+0x16)` 1175; `while(i<end)` / `end=i; end+=0x16;` 2180 (real `slt` guard); assignment order swap 1100; declaration order no change (980). Other agents: `if(TRUE)`, `if(1)`, `if(&D_8021FCB4)` drop the guard; `if(i!=i+0x16)` 2285; `if(i+0x16>i)` unchanged.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1795997163.213523,
-  "score_before": 1985,
-  "score_after": 980,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
  },
  {
   "function": "updateSecondaryMenuDisplay",
@@ -31140,15 +31042,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:4c5484f18a401d1c6e15482db54c528e562cb59a43998c0df4faead8b1508032"
  },
  {
-  "function": "updateTableFillPhase",
-  "text": "Low progress after 28 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 17; 24 differing rows (24 register; advisory).\nTarget: lui $a0, 0x8022\nCandidate: lui $a1, 0x8022\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = j .Ld38b8\n  = nop\nr T: lui $a0, 0x8022 | C: lui $a1, 0x8022\nr T: lw $a0, 0x904($a0) | C: lw $a1, 0x904($a1)\n  = lui $v1, 0x8009\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 120 (revision 376eaf73b14d26b9c5eb): full instruction shape matches (98 insns); only a0/a1 swap remains. Target: value global -> a0, end=i copy -> a1 (move $a1,$v1; addiu $a1,$a1,0x16); ours: value -> a1, end -> a0. Key source shape that recovers the move and the constant-1 guard: load v first, `i = D_80094288; end = i;` then `if (i < i + 0x16) { do { } while (0); end += 0x16; do {...} while (i < end); }`. greg priorities on that source: pseudo72 i=5.000->v1, pseudo74 end=1.818->a0, pseudo75 m=1.200->v1, pseudo73 v=0.750->a1; need v allocated before end. Tried and failed to swap: declaration orders, u32 types, register keyword, moving v load into the if block (score 1510, wrong order), helper with (value,start) params (guard became slt, score 2180), guard on end (slt), `end=i; end+=0x16` inside if (score 740, no move). Next step: find a source edit that raises v's priority (more refs / shorter live range) or lowers end's, e.g. restructure the guard so v is born later but still loaded before i, or use a different foldable tautology that keeps the constant-1 guard while shortening v's live range.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796009673.794915,
-  "score_before": 980,
-  "score_after": 120,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
- },
- {
   "function": "func_802388E0_code_8022EED0",
   "text": "Best rev 58b0ca145964dafdc123, score 595, 70/70 insns. Residual 22 rows: setup order `move $a1,$a0` before `move $a2,$zero` and first test on $a0 (target) vs reversed and test on $v0 from $a1 (draft); final test `bnez $v0,joint; addiu $v1,0x3F; j return0; move $v0,0` vs `beqz $v0,return0`; joint/alt blocks compute in $a0 then `andi $v0,$a0,0xffff` vs draft computing in $v0 with nop. The arg0_in/arg0 copy-plus-zero artifact is load-bearing for allocation. Deep Permuter and 4 agents have hit this same 595 diff ~10 times.",
   "by": "opencode-hy4-flash-free-5",
@@ -32527,15 +32420,6 @@
   "score_before": 3727,
   "score_after": 3727,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:d71cd89caa0272cbab5da8bfd7e996662e9c4478cc6637ce42d673b208993d7f"
- },
- {
-  "function": "updateTableFillPhase",
-  "text": "Score 120, 98 vs 98 insns; 24 pure register diffs. Target: v (D_802209xx load) in $a0, end (i+0x16) in $a1; candidate has them swapped. All else matches. compiler_passes(lreg) shows prio floor_log2(refs)*refs/live: pseudo72 i=5.0->$v1, pseudo73=1.818->$a0, pseudo75=1.2->$v1, pseudo74=0.75->$a1; need v pseudo to take $a0. Keep two-step `end=i; end+=0x16` (target `addu $a1,$v1,$zero; addiu $a1,$a1,0x16`).\ndeclaration reorders, u32 for v/end, case-0 statement reorder, local repairs\nAll neutral or worse (120 kept; u32 end 900, case-0 reorder 150). Separate s32 decls and u32 v changed 37 diff rows at same score 120 - different wrong reg config.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796016287.1810591,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
  },
  {
   "function": "func_80050B80",
@@ -36832,15 +36716,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:af519c22d922a4101d5c54b98a9e1749c76a8d939e24c1e5cc5ca1cb7ab9d778"
  },
  {
-  "function": "updateTableFillPhase",
-  "text": "Score 120 (98 insns), only 24 pure register diffs: target has v (D_802209xx load) in $a0 and end in $a1; ours swaps them. lreg: pseudo74=end prio 1.818 gets $a0, pseudo73=v prio 0.75 gets $a1. Tried and failed: removing do-while wrappers (2180), wrapper around v load, unused vv local, local repairs, all flag variants, s32/u32 types. The wrappers are required for the `if (i < i+0x16)` constant fold into the branch delay slots.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796041082.588903,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
- },
- {
   "function": "func_80047F7C",
   "text": "Restored saved_best revision e9692b5628ead01fb69a (verified score 5, 92/92 insns). The ONLY remaining difference is one register: target `blez $t3, 0x114` (pretest on count) vs candidate `blez $a2, 0x114` (pretest on the limit copy). Target copy loop: `addu $a2,$t3,$zero; blez $t3; addu $a0,$zero,$zero; sll $v0,$a0,2` then `slt $v0,$a0,$a2; bnez $v0,loop`. All other instructions and register roles match. This session tried and REJECTED (do not repeat under sn-n64-272-0001 -O1): `if (count>0) for(...)` and `if(count>0) do{...}while(k<limit)` (385/152 \u2014 global register shift: node moves a1->a2, frame -0x18->-0x10); `for(k=0;(count>0)&&(k<limit);k++)` (1007 \u2014 6 extra insns); `if(count<=0) goto skip_copy` (385); `count=0` after loop (180 \u2014 global shift); declaration order swap, comma-init `for(limit=count,k=0;...)`, `(s32)limit`, `count+0`, `limit=0` initializer (all unchanged 5); u32 limit / u32 count (400). try_local_repairs families narrow_widening/signedness/global_value_address gave 5/285/230. Compiler experiments: sn-n64-272-0001 (-g and as0004 -g) = 5, gcc-2.7.2-kmc = 405, gcc-2.8.1-pm-sn-as = 790, sn-n64-272-0004 = 1865, -O2 = 3770. This one-instruction register tie-break appears to be a GCC-internal choice not reachable by the usual source permutations; it may require the exact original loop spelling (e.g. count used directly with a compiler-generated bound copy) or a flag not yet tested.",
   "by": "opencode-hy4-flash-free-6",
@@ -40140,15 +40015,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
  },
  {
-  "function": "updateTableFillPhase",
-  "text": "120 reverified: only v/end a0/a1 swapped in all four loops. 540 marked trials over prep order, scope, temp declarations, store/increment syntax, guard, bound setup, and indexing yielded no better than 120; register keyword ties.\nTwo marked permutation grids, register hint.\nNo improvement; 24 pure register rows.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796411043.390871,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
- },
- {
   "function": "spawnTrackMarker",
   "text": "Saved 45 reverified. Target uses s2 for initial three halfword stores yet rematerializes a1 at the second call. Saved uses v0 initially and s2 for duplicate result, also shifting null edge by one instruction. Removing that duplicate store base scored 318; plain/volatile pointer initial-store spellings worsened that branch; four allocation-lever changes tied 45.",
   "by": "api-gpt-6.2-sol-2",
@@ -41539,15 +41405,6 @@
   "score_before": 45,
   "score_after": 45,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:af519c22d922a4101d5c54b98a9e1749c76a8d939e24c1e5cc5ca1cb7ab9d778"
- },
- {
-  "function": "updateTableFillPhase",
-  "text": "Only the fill word and bound are swapped in a0/a1 across the four loops (120). Per-case scope for the fill word and the bound still ties; volatile local worsens to 1570, for-loop to 920, and -g ties. greg shows the shared bound priority 1.818 vs fill 0.750.\nSeparate fill and bound locals by switch arm; register storage hints.\nNo output improvement; 24 register-only differences.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796425803.289244,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
  },
  {
   "function": "bounceOffSurfaceHit",
@@ -44575,15 +44432,6 @@
   "score_before": 390,
   "score_after": 390,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:532e68a99ca9c360c8f34b441ce6d802e894fe9a19eaacfc0c2055714c69c653"
- },
- {
-  "function": "updateTableFillPhase",
-  "text": "Low progress after 28 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 85; 5 differing rows (5 register; advisory).\nTarget: lui $v0, %hi(D_800FFC8C)\nCandidate: lui $a0, %hi(D_800FFC8C)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = bnez $v0, 0x138\n  = sll $v0, $v1, 4\nr T: lui $v0, %hi(D_800FFC8C) | C: lui $a0, %hi(D_800FFC8C)\nr T: lbu $v0, %lo(D_800FFC8C)($v0) | C: lbu $a0, %lo(D_800FFC8C)($a0)\nr T: addiu $v0, $v0, 1 | C: addiu $a0, $a0, 1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796482993.8002539,
-  "score_before": 120,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
  },
  {
   "function": "func_8002E008",
@@ -54740,5 +54588,157 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
+ },
+ {
+  "function": "updateTableFillPhase",
+  "text": "Stalled at best 5075 after 6 variants (switch, if-chain, inverted ==7 polarity, s32 local t). Behaviour is fully read from asm (see previous handoff). Remaining gap: branch polarity on the ==7 test, lbu/slti shape, and the fill-loop value/index register order. Next step: test a fill helper written as a single shared loop with compiler_experiments on the -O1 profile.",
+  "by": "claude-haiku-4",
+  "created_at": 1795913300.398548,
+  "score_before": 5075,
+  "score_after": 5075,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
+ },
+ {
+  "function": "updateTableFillPhase",
+  "text": "Behaviour: switch on D_800FFC8C (u8). mode==7 fills D_8021FCB4[i].m0 for i in [D_80094288, +0x16) with D_80220914; mode<8 and mode==0 fills same range with D_80220904 (modes 1..6 no-op); mode>=8: 0xE fills with D_80220924, 0x15 fills with D_80220914; then D_800FFC8C++ with reset to 0 when (u8)>=0x1D. Best this session: 4560 with s32 mode and four separate do-while loops in the asm order (==7, <8, ==0, ==0xE, ==0x15); saved best 3230 stands. Tried and worse: u8 mode (5840, sltiu instead of slti), shared loop with goto (6975), first u8 try with bogus repair temps (5075). Remaining diff: target emits `beq v,7` then `slti`/`beql` and four `move $a1,$v1` / `addiu $v0,$zero,1` / `beqz $v0` constant-guard shapes that look like a loop-with-constant-true guard; our versions lose these. Next step: try a for-loop form `for (i = D_80094288; i < D_80094288 + 0x16; i++)` per case, or write the fill via a static inline helper taking (val,start) to see if the constant-guard shape appears.",
+  "by": "claude-haiku-7",
+  "created_at": 1795921458.218482,
+  "score_before": 5075,
+  "score_after": 4560,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
+ },
+ {
+  "function": "updateTableFillPhase",
+  "text": "Not matched. Best is 2760 (revision 07f0a1fdaabc625eb6d3): s32 m = D_800FFC8C; if (m==7) fill(D_80220914) / else if (m<8) {if m==0 fill(D_80220904)} / else if m==0xE fill(D_80220924) / else if m==0x15 fill(D_80220914); then u8 next = D_800FFC8C+1, reset to 0 when next>=0x1D. Each fill is a do-while over i in [D_80094288, +0x16) storing m0 of 16-byte D_8021FCB4 rows. Tried: u8 m with andi (3570); the inverted outer if (m!=7) with else-fill (5940, worse); the earlier 4-loop variant with if(1) wrappers (5075). Remaining diff: first branch polarity and the block layout (target tests beq m,7 first, then slti m<8, and the fill blocks are placed 0 / 7 / 0xE / 0x15 in asm order). Next step: start from 07f0a1 (not the 5940 candidate); try writing the m==7 fill as the last else arm of the m<8 branch, or try s32-compare variants via compiler_experiments.\ns32 m local with separate if/else-if chain (best 2760); inverted outer if(m!=7) variant\n2760 best; inverted variant 5940 (worse)",
+  "by": "claude-haiku-5",
+  "created_at": 1795922491.862895,
+  "score_before": 4560,
+  "score_after": 2760,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
+ },
+ {
+  "function": "updateTableFillPhase",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best 2760 (revision 07f0a1fdaabc625eb6d3) with s32 m and four do-while fill loops over D_8021FCB4[i].m0, i in [D_80094288, +0x16). Target branch structure differs: after the first compare it loads D_80220904 then tests `beqz $v0` against an `addiu $v0,$zero,1` result, so the compiler folded a constant condition in the m==0 path. The draft's if-chain does not reproduce that. Next step: write the mode==0 and mode==7 cases as sibling `if` statements that each reload D_800FFC8C, instead of nested else-if, and check whether the `addiu $v0,$zero,1` / `beqz` pair then appears.",
+  "by": "claude-haiku-1",
+  "created_at": 1795930432.61711,
+  "score_before": 2760,
+  "score_after": 2760
+ },
+ {
+  "function": "updateTableFillPhase",
+  "text": "Stopping: the switch form (5920) was worse than saved best 2760, and the target's per-case reload of D_80094288 and `end = i + 0x16` is not reachable by a shared fill. Saved best 2760 (rev 07f0a1fdaabc625eb6d3, if/else-if chain with four do-while fills) is the starting point. Next step: write each case as its own do-while with its own `i = D_80094288` load and check branch order against the case values 0/7/0xE/0x15 before touching registers.",
+  "by": "claude-haiku-3",
+  "created_at": 1795931631.8416471,
+  "score_before": 2760,
+  "score_after": 2760,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
+ },
+ {
+  "function": "updateTableFillPhase",
+  "text": "Improved inherited best 2760 \u2192 2180. Saved best (rev bcb97fd6b09f3cd2abf7) uses a `switch (m)` (m = s32 copy of D_800FFC8C) with cases 0/7/0xE/0x15, each: `v = D_8022xxxx; i = D_80094288; if (i < i + 0x16) { end = i + 0x16; do { D_8021FCB4[i].m0 = v; i++; } while (i < end); }`. The switch reproduces the target's dispatch tree (beq m,7 / slti m,8 / beql / beqz m,0 / beq m,0xE / beq m,0x15); the guard recovers 18 target instructions the if/else-chain best lacked.\n\nRemaining blockers:\n1. Target guard is `addiu $v0,$zero,1; beqz $v0,end` at the top of every case (a constant-true branch, also appears in dispatch delay slots). Our `if (i < i + 0x16)` emits `slt $v0,$v1,$a0; beqz $v0` instead. Need a source guard GCC materializes as literal 1 while still emitting the branch.\n2. Target computes end with `move $a1,$v1; addiu $a1,$a1,0x16`; ours `addiu $a0,$v1,0x16`. Target keeps `v` in $a0 and `end` in $a1; ours swapped ($a1/$a0).\n\nFailed approaches (judged scores): plain switch 3335; nested if(m==case) 3335; if(m!=0x16) 3435; global re-test if(D_800FFC8C==case) 5025 (reloads); if(i==i) 3335; guard if(m<0x100) 2265; guard if((u32)m<0x100) 2265; guard if(m>=0) 2465; guard with if/else-chain 3440; `end=i; end=end+0x16` combined away; declaration order / register s32 v / extra flag local all unchanged 2180; local repairs narrow_widening 2480, explicit_loop_backedge 2180, address_taken_local 2680.\n\nTarget instruction ordering for case 0 is at .L800D37A8; the four case bodies are structurally identical apart from the source global (D_80220904 / D_80220914 / D_80220924 / D_80220914).",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795937238.9258409,
+  "score_before": 2760,
+  "score_after": 2180,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
+ },
+ {
+  "function": "updateTableFillPhase",
+  "text": "Saved best still 2180 (77.7%). Tried the proposed step: moving `end = i + 0x16` out of the `if` in case 7 scored 2180 with the same diff (the `addiu $v0,$zero,1` guards are still missing). Diff is unchanged across all guard forms tried. Next step: look at the target's first guard block with get_assembly(focus=\"mismatch\") and write the case-0 branch so the constant 1 is the value tested by `beqz` (e.g. a flag `s32 ok = (i < i + 0x16)` set before the if), rather than a comparison in the condition.",
+  "by": "claude-haiku-2",
+  "created_at": 1795938241.3444421,
+  "score_before": 2180,
+  "score_after": 2180,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
+ },
+ {
+  "function": "updateTableFillPhase",
+  "text": "Saved best (2180) is still the best. Tried two variants: (1) per-case flag `s32 ok = 1; if (ok) {...}` to mimic the target's `addiu $v0,$zero,1; beqz $v0` guards: 3335, worse; (2) plain loop without the guard: also 3335, identical diff. The compiler drops the constant guard either way, and the lui/lw pairs for D_80220904 and D_80220914 are reordered. Target dispatch: beq m,7 / slti m,8 / beql / beqz m,0 / beq m,0xE / beq m,0x15, with each case computing the loop end (addu a1,v1,0; addiu a1,a1,0x16) before the store loop. Next step: start from saved best C and only try to reproduce the constant-1 guard by sourcing the flag from a volatile or a global, not a plain local.",
+  "by": "claude-haiku-8",
+  "created_at": 1795939752.255726,
+  "score_before": 2180,
+  "score_after": 2180,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
+ },
+ {
+  "function": "updateTableFillPhase",
+  "text": "Restored saved_best revision bcb97fd6b09f3cd2abf7 at 2180 (77.7%; 98 target insns, 96 ours, 34 differing rows). Core blocker: in each case, target emits `lui/lw v` then `lui/lw i` then `addiu $v0,$zero,1; beqz $v0,end; addu $a1,$v1,$zero; addiu $a1,$a1,0x16` before the store loop; ours emits only `addiu $a0,$v1,0x16` and no constant guard. Also target loads v into $a0 and m into $v1; ours uses $a1/$a0 respectively. Tried this session (all 2180 or worse): m2c draft with nested ifs = 7385; hybrid nested-if + Row array = 4965; `end` computed before guard = 2180; plain `while (i < end)` = 2180; `s32 guard = (i < i+0x16); if (guard)` = 2180; `if (m >= 0)` = 2465; `if (m != 7/0)` = 5475. search_flags: all 12 flag variants give 2180; alternate compilers 0004/0006/970404 = 5940/5940/6140, gcc-2.8.1-pm-sn-as = 2380. The constant-1 guard is a GCC artifact that literal `if (1 != 0)`/`if (guard)` forms in our compiler always remove.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795976379.701443,
+  "score_before": 2180,
+  "score_after": 2180,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
+ },
+ {
+  "function": "updateTableFillPhase",
+  "text": "Best 1985 = revision 429c192ca95124e7944e (case 0 uses `if (TRUE)`). Target has a constant-true guard `addiu v0,zero,1; beqz v0,end` plus `addu a1,v1,zero; addiu a1,a1,0x16` in each case; candidate has `slt v0,v1,a0` and `addiu a0,v1,0x16`. `if (TRUE)`, `if (1)`, `if (&D_8021FCB4)` all remove the guard entirely; `if (i != i+0x16)` worse (2285); `if (i + 0x16 > i)` unchanged. Try `end = i; end += 0x16;` to get the move+addiu, and test guard forms `if (m == 0)`, `if (i == i)`, `if (0 < 0x16)` on one case at a time.\nReplaced the per-case `if (i < i + 0x16)` guard with `if (TRUE)`; one case gave 1985, all four gave 3335.\nOne-case version removed one slt guard (2180 -> 1985) but still lacks target's `addiu v0,1; beqz v0; move a1,v1; addiu a1,a1,0x16`; four-case version wrecked switch dispatch.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795990981.805918,
+  "score_before": 2180,
+  "score_after": 1985,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
+ },
+ {
+  "function": "updateTableFillPhase",
+  "text": "Best 980, saved_best revision 97b1f4e8537c8e505eb3 (restored). Target: value in $a0, bound in $a1 via `move $a1,$v1; addiu $a1,$a1,0x16`, plus folded guard `addiu v0,zero,1; beqz v0` in each case. Candidate: value in $a1, bound in $a0 via single `addiu $a0,$v1,0x16`; case0 has no guard. Tried worse: case0 `if(i<i+0x16)` 1175; `while(i<end)` / `end=i; end+=0x16;` 2180 (real `slt` guard); assignment order swap 1100; declaration order no change (980). Other agents: `if(TRUE)`, `if(1)`, `if(&D_8021FCB4)` drop the guard; `if(i!=i+0x16)` 2285; `if(i+0x16>i)` unchanged.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1795997163.213523,
+  "score_before": 1985,
+  "score_after": 980,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
+ },
+ {
+  "function": "updateTableFillPhase",
+  "text": "Low progress after 28 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 17; 24 differing rows (24 register; advisory).\nTarget: lui $a0, 0x8022\nCandidate: lui $a1, 0x8022\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = j .Ld38b8\n  = nop\nr T: lui $a0, 0x8022 | C: lui $a1, 0x8022\nr T: lw $a0, 0x904($a0) | C: lw $a1, 0x904($a1)\n  = lui $v1, 0x8009\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 120 (revision 376eaf73b14d26b9c5eb): full instruction shape matches (98 insns); only a0/a1 swap remains. Target: value global -> a0, end=i copy -> a1 (move $a1,$v1; addiu $a1,$a1,0x16); ours: value -> a1, end -> a0. Key source shape that recovers the move and the constant-1 guard: load v first, `i = D_80094288; end = i;` then `if (i < i + 0x16) { do { } while (0); end += 0x16; do {...} while (i < end); }`. greg priorities on that source: pseudo72 i=5.000->v1, pseudo74 end=1.818->a0, pseudo75 m=1.200->v1, pseudo73 v=0.750->a1; need v allocated before end. Tried and failed to swap: declaration orders, u32 types, register keyword, moving v load into the if block (score 1510, wrong order), helper with (value,start) params (guard became slt, score 2180), guard on end (slt), `end=i; end+=0x16` inside if (score 740, no move). Next step: find a source edit that raises v's priority (more refs / shorter live range) or lowers end's, e.g. restructure the guard so v is born later but still loaded before i, or use a different foldable tautology that keeps the constant-1 guard while shortening v's live range.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796009673.794915,
+  "score_before": 980,
+  "score_after": 120,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
+ },
+ {
+  "function": "updateTableFillPhase",
+  "text": "Score 120, 98 vs 98 insns; 24 pure register diffs. Target: v (D_802209xx load) in $a0, end (i+0x16) in $a1; candidate has them swapped. All else matches. compiler_passes(lreg) shows prio floor_log2(refs)*refs/live: pseudo72 i=5.0->$v1, pseudo73=1.818->$a0, pseudo75=1.2->$v1, pseudo74=0.75->$a1; need v pseudo to take $a0. Keep two-step `end=i; end+=0x16` (target `addu $a1,$v1,$zero; addiu $a1,$a1,0x16`).\ndeclaration reorders, u32 for v/end, case-0 statement reorder, local repairs\nAll neutral or worse (120 kept; u32 end 900, case-0 reorder 150). Separate s32 decls and u32 v changed 37 diff rows at same score 120 - different wrong reg config.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796016287.1810591,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
+ },
+ {
+  "function": "updateTableFillPhase",
+  "text": "Score 120 (98 insns), only 24 pure register diffs: target has v (D_802209xx load) in $a0 and end in $a1; ours swaps them. lreg: pseudo74=end prio 1.818 gets $a0, pseudo73=v prio 0.75 gets $a1. Tried and failed: removing do-while wrappers (2180), wrapper around v load, unused vv local, local repairs, all flag variants, s32/u32 types. The wrappers are required for the `if (i < i+0x16)` constant fold into the branch delay slots.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796041082.588903,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
+ },
+ {
+  "function": "updateTableFillPhase",
+  "text": "120 reverified: only v/end a0/a1 swapped in all four loops. 540 marked trials over prep order, scope, temp declarations, store/increment syntax, guard, bound setup, and indexing yielded no better than 120; register keyword ties.\nTwo marked permutation grids, register hint.\nNo improvement; 24 pure register rows.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796411043.390871,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
+ },
+ {
+  "function": "updateTableFillPhase",
+  "text": "Only the fill word and bound are swapped in a0/a1 across the four loops (120). Per-case scope for the fill word and the bound still ties; volatile local worsens to 1570, for-loop to 920, and -g ties. greg shows the shared bound priority 1.818 vs fill 0.750.\nSeparate fill and bound locals by switch arm; register storage hints.\nNo output improvement; 24 register-only differences.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796425803.289244,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
+ },
+ {
+  "function": "updateTableFillPhase",
+  "text": "Low progress after 28 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 85; 5 differing rows (5 register; advisory).\nTarget: lui $v0, %hi(D_800FFC8C)\nCandidate: lui $a0, %hi(D_800FFC8C)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = bnez $v0, 0x138\n  = sll $v0, $v1, 4\nr T: lui $v0, %hi(D_800FFC8C) | C: lui $a0, %hi(D_800FFC8C)\nr T: lbu $v0, %lo(D_800FFC8C)($v0) | C: lbu $a0, %lo(D_800FFC8C)($a0)\nr T: addiu $v0, $v0, 1 | C: addiu $a0, $a0, 1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796482993.8002539,
+  "score_before": 120,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
  }
 ]
