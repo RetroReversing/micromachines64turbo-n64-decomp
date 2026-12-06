@@ -4,7 +4,7 @@ s64 doubleToFixed64(f64);
 f64 int64ToDouble(u64);
 u64 osGetTime(void);
 extern f64 D_80027178;
-extern u8 D_800BD389;
+extern u8 placementSettled;
 
 /* Updates a race stopwatch's elapsed time: the current time scaled from osGetTime, minus its start and offset values, stored as a fixed-point s64 in +8. */
 void updateRaceStopwatch(void *stopwatch) {
@@ -21,7 +21,7 @@ void updateRaceStopwatch(void *stopwatch) {
 
   elapsedFixed = doubleToFixed64(elapsed);
   *(s64 *)((char *)stopwatch + 8) = elapsedFixed;
-  if (D_800BD389 == 0) {
+  if (placementSettled == 0) {
     splitTimeDigits(stopwatch);
   }
 }

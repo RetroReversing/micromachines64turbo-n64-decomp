@@ -43,7 +43,7 @@ extern s8 blinkLevel;
 extern s8 blinkRising;
 extern s16 D_800BD342;
 extern M2C_UNK slideBannerFlags;
-extern s8 D_800BD389;
+extern s8 placementSettled;
 extern s8 raceStopwatchRunning;
 extern s64 D_800BD2F8_S64;
 
@@ -62,7 +62,7 @@ extern s64 D_800BD2F8_S64;
     *(s64 *) &raceSplitStartHi = 0;
     raceSplitRecorded = 0;
     countdownSfxDone = 0;
-    D_800BD389 = 0;
+    placementSettled = 0;
     D_800BD342 = 0;
     captureTimerValue(&D_800BD2D0);
     captureTimerValue(&countdownTimeDigits);

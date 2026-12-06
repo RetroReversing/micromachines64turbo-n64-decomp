@@ -1,6 +1,6 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-extern s8 D_800BD389;
+extern s8 placementSettled;
 
-void func_80066D1C(void) {
-    D_800BD389 = 1;
+void setPlacementSettled(void) {
+    placementSettled = 1;
 }

@@ -22,7 +22,7 @@ void assignRacerPlaces(void); /* matched callee */
 void recordCheckpointSplit(void *); /* matched callee */
 void func_80040628(void *); /* matched callee */
 void updateLapDigit(s32); /* matched callee */
-void func_80066D1C(void); /* matched callee */
+void setPlacementSettled(void); /* matched callee */
 void releaseSecondaryFadeIfInactive(void *); /* matched callee */
 void startRaceSplitDisplay(void); /* matched callee */
 void scheduleObjectCallback(s32, s32, s32); /* matched callee */
@@ -109,7 +109,7 @@ extern M2C_UNK startRaceEndFade;
                                     updateLapDigit((s32) (s16) M2C_FIELD(arg0, u16 *, 0x13E));
                                     startRaceSplitDisplay();
                                     countdownBeepReady = 0;
-                                    func_80066D1C();
+                                    setPlacementSettled();
                                     M2C_FIELD(arg0, u8 *, 0x130) = 1U;
                                     releaseSecondaryFadeIfInactive(arg0);
                                     positionRank = insertRacerRank(arg0);

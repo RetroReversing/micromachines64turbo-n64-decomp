@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 extern void *gameState;
 
-void func_80059948(void) {
+/* Sets the game state word at offset 0x34C0 of gameState to 2. */ void setGameStateTwo(void) {
     M2C_FIELD(gameState, s16 *, 0x34C0) = 2;
 }

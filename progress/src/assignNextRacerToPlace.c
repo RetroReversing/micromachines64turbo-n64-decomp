@@ -13,7 +13,7 @@ extern u8 racerSlotEntries[];
 extern u8 D_802082D7[];
 extern u8 D_802082D8;
 s32 updateLapDigit(s32);
-s32 func_80066D1C();
+s32 setPlacementSettled();
 s32 resetRacerRespawn(u32);
 s32 showRacerNameBanner(u32);
 s32 spawnRaceMessage(s32);
@@ -48,7 +48,7 @@ void assignNextRacerToPlace(void *playerObj)
         else
         {
             countdownBeepReady = 0;
-            func_80066D1C();
+            setPlacementSettled();
             {
                 s32 startPosA = *((s16 *) (((s8 *) startGridPositions) + 0));
                 s32 startPosB = *((s16 *) (((s8 *) startGridPositions) + 2));
