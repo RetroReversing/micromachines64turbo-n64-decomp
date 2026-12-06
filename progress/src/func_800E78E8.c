@@ -15,7 +15,7 @@ s32 func_800E78E8(void *arg0) {
   one=D_800CDCA0;
   do {
    p=arg0+(((i<<16)>>11)+0x3D0);
-   s5=UB(p,10); s6=UB(p,8); s1=UB(p,6); s2=UB(p,4); a=UB(p,2); b=UB(p,0);
+   s5=UB(p,10); s6=UB(p,8); s1=UB(p,6); do { do { do { s2=UB(p,4); } while (0); } while (0); } while (0); a=UB(p,2); b=UB(p,0);
    flags=(s5>=s6)&(s1>=s2);
    if (!flags || (n=i+1,a<b)) {
     if (a<b) {
@@ -58,8 +58,10 @@ s32 func_800E78E8(void *arg0) {
   }
  }
  if(cond&255) {
+  do { do { do {
   if (!UB(arg0,0x3BE)) { UB(arg0,0x3BF)=1; return 1; }
   setRacerSlotData(arg0,*(s32 *)((s8 *)arg0+0x3B0),UB(arg0,0x3BE));
+  } while (0); } while (0); } while (0);
  }
  return 0;
 }
