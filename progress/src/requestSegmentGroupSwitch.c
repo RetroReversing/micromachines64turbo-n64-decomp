@@ -5,7 +5,7 @@ extern s8 D_8009399E;
 extern s8 D_8009399F;
 extern s16 D_800AD3F0;
 
-void func_800313BC(void) {
+void requestSegmentGroupSwitch(void) {
     if (currentGroupSlot != 0) {
         D_8009399D = 1;
         D_8009399E = 1;

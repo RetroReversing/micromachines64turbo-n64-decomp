@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800313BC();                            /* extern */
+M2C_UNK requestSegmentGroupSwitch();                            /* extern */
 extern s32 activeSegmentGroup;
 extern s32 pendingSegmentGroup;
 
 void setPendingSegmentGroup(s32 arg0) {
     pendingSegmentGroup = arg0;
     if (arg0 != activeSegmentGroup) {
-        func_800313BC();
+        requestSegmentGroupSwitch();
     }
 }
