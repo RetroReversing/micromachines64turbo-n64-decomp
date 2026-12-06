@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 
 extern s32 D_80125340[3];
 s32 tryAllocVoiceSlot();
-s32 func_80030A10();
+s32 squaredLengthS32Vec3();
 s32 func_80030D1C();
 s16 lookupSoundTableValue();
 s8 mapSfxIdToSlot();
@@ -120,7 +120,7 @@ block_14:
             if (arg3 == NULL) {
                 do { var_v1 = 0; } while (0);
             } else {
-                do { var_v1 = func_80030A10((s32) (M2C_FIELD(arg3, s32 *, 0) + D_80125340[0]) >> 6, (s32) (M2C_FIELD(arg3, s32 *, 4) + D_80125340[1]) >> 6, (s32) (M2C_FIELD(arg3, s32 *, 8) + D_80125340[2]) >> 6); } while (0);
+                do { var_v1 = squaredLengthS32Vec3((s32) (M2C_FIELD(arg3, s32 *, 0) + D_80125340[0]) >> 6, (s32) (M2C_FIELD(arg3, s32 *, 4) + D_80125340[1]) >> 6, (s32) (M2C_FIELD(arg3, s32 *, 8) + D_80125340[2]) >> 6); } while (0);
             }
             var_s1 = (s32) ((s16) temp_s5 * 0x15E) / (s32) (var_v1 + 1);
             if ((s16) temp_s5 < var_s1) {

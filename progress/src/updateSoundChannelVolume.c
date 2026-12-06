@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80030A10(s32, s32, s32, void *);           /* extern */
+s32 squaredLengthS32Vec3(s32, s32, s32, void *);           /* extern */
 M2C_UNK setSlotLevelByObjectId(s32, s32);                    /* extern */
 extern f32 D_80025E24;
 extern M2C_UNK slotFadeEnabled;
@@ -31,7 +31,7 @@ extern M2C_UNK D_80125340;
     if ((channel != -1) && (*((u8 *)((s8 *)&slotFadeEnabled + channel)) != 0)) {
         dist = 0;
         if (srcPos != NULL) {
-            dist = func_80030A10((s32) (M2C_FIELD(srcPos, s32 *, 0) + M2C_FIELD(&D_80125340, s32 *, 0)) >> 6, (s32) (M2C_FIELD(srcPos, s32 *, 4) + M2C_FIELD(&D_80125340, s32 *, 4)) >> 6, (s32) (M2C_FIELD(srcPos, s32 *, 8) + M2C_FIELD(&D_80125340, s32 *, 8)) >> 6, srcPos);
+            dist = squaredLengthS32Vec3((s32) (M2C_FIELD(srcPos, s32 *, 0) + M2C_FIELD(&D_80125340, s32 *, 0)) >> 6, (s32) (M2C_FIELD(srcPos, s32 *, 4) + M2C_FIELD(&D_80125340, s32 *, 4)) >> 6, (s32) (M2C_FIELD(srcPos, s32 *, 8) + M2C_FIELD(&D_80125340, s32 *, 8)) >> 6, srcPos);
         }
         targetVolume = (s32) (baseVolume * 0x15E) / (s32) (dist + 1);
         maxVolume = (s32) baseVolume;

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_80125340;
 s32 tryAllocVoiceSlot();
-s32 func_80030A10();
+s32 squaredLengthS32Vec3();
 s32 func_80030AC0();
 s32 func_80030D1C();
 s16 lookupSoundTableValue();
@@ -146,7 +146,7 @@ s16 startPositionalSound(s16 arg0, s16 arg1, s32 arg2, s16 arg3, void *arg4_in) 
 no_slot:
                 return -1;
 have_pos:
-                var_v1_2 = func_80030A10((s32) (M2C_FIELD(arg4, s32 *, 0) + M2C_FIELD(&D_80125340, s32 *, 0)) >> 6, (s32) (M2C_FIELD(arg4, s32 *, 4) + M2C_FIELD(&D_80125340, s32 *, 4)) >> 6, (s32) (M2C_FIELD(arg4, s32 *, 8) + M2C_FIELD(&D_80125340, s32 *, 8)) >> 6);
+                var_v1_2 = squaredLengthS32Vec3((s32) (M2C_FIELD(arg4, s32 *, 0) + M2C_FIELD(&D_80125340, s32 *, 0)) >> 6, (s32) (M2C_FIELD(arg4, s32 *, 4) + M2C_FIELD(&D_80125340, s32 *, 4)) >> 6, (s32) (M2C_FIELD(arg4, s32 *, 8) + M2C_FIELD(&D_80125340, s32 *, 8)) >> 6);
             }
             var_s0_2 = (s32) ((s16) temp_s0 * 0x15E) / (s32) (var_v1_2 + 1);
             if ((s16) temp_s0 < var_s0_2) {

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80030A10(s32, s32, s32, void *);           /* extern */
+s32 squaredLengthS32Vec3(s32, s32, s32, void *);           /* extern */
 M2C_UNK setCurrentSlotLevelByDistance(s32);               /* extern */
 extern M2C_UNK D_80125340;
 
@@ -23,7 +23,7 @@ extern M2C_UNK D_80125340;
     if (source == NULL) {
         distance = 0;
     } else {
-        distance = func_80030A10((s32) (M2C_FIELD(source, s32 *, 0) + M2C_FIELD(&D_80125340, s32 *, 0)) >> 6, (s32) (M2C_FIELD(source, s32 *, 4) + M2C_FIELD(&D_80125340, s32 *, 4)) >> 6, (s32) (M2C_FIELD(source, s32 *, 8) + M2C_FIELD(&D_80125340, s32 *, 8)) >> 6, source);
+        distance = squaredLengthS32Vec3((s32) (M2C_FIELD(source, s32 *, 0) + M2C_FIELD(&D_80125340, s32 *, 0)) >> 6, (s32) (M2C_FIELD(source, s32 *, 4) + M2C_FIELD(&D_80125340, s32 *, 4)) >> 6, (s32) (M2C_FIELD(source, s32 *, 8) + M2C_FIELD(&D_80125340, s32 *, 8)) >> 6, source);
     }
     level = (s32) (maxLevel * 0x6D6) / (s32) (distance + 1);
     if (maxLevel < level) {
