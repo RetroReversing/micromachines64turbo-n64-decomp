@@ -1,5 +1,5 @@
 s32 loadRacerPhysicsParams();
-s32 func_80040F2C();
+s32 setRacerEngineSound();
 s32 loadAssetRecordBlock();
 s32 func_80044A68();
 s32 releaseSlot();
@@ -58,7 +58,7 @@ extern char raceObjects[];
     (*(s16 *)((s8 *)racer + 0x11E)) = newBank;
     (*(u16 *)((s8 *)racer + 0x11C)) = (u16) *bankBufferIdPtr;
     loadRacerPhysicsParams(racer);
-    func_80040F2C(racer, 0);
+    setRacerEngineSound(racer, 0);
     (*(s16 *)((s8 *)racer + 0xA6)) = 0;
     racerIndex = (s32)(racer - (s32) &raceObjects);
     indexScaled = racerIndex * (s32)0x96F96F97;

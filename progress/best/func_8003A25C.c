@@ -1,6 +1,6 @@
 s32 loadRacerPhysicsParams(s8 *);
 s32 placeObjectNearTrackPoint(void *, s32 *, s16, s16);
-s32 func_80040F2C(s8 *, s32);
+s32 setRacerEngineSound(s8 *, s32);
 s32 func_80044A68(s16, s32);
 s16 spawnSceneObject();
 s32 fixedSin12(s32);
@@ -271,11 +271,11 @@ void func_8003A25C(void)
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0x218)) = 0;
       if (!((altSoundMode != 0) && ((*((s16 *) (((char *) ((s8 *) var_s1)) + 0x216))) > 0)))
       {
-        func_80040F2C((s8 *) var_s1, 0);
+        setRacerEngineSound((s8 *) var_s1, 0);
       }
       else
       {
-        func_80040F2C((s8 *) var_s1, -1);
+        setRacerEngineSound((s8 *) var_s1, -1);
       }
       var_s2 += 1;
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0x23C)) = 0;

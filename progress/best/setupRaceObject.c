@@ -1,5 +1,5 @@
 s32 playSfxAtPosition(s32, s32, s32, void *);
-s32 func_80040F2C(void *, s32);
+s32 setRacerEngineSound(void *, s32);
 s32 func_80047588(s32);
 s32 setObjectSize(void *, s16, s16);
 s32 dispatchRacerEffectState(void *);
@@ -83,7 +83,7 @@ unsigned long setupRaceObject(void *arg0, u32 arg1)
     }
       *((s8 *) (((u8 *) arg0) + 0x22A)) = 1;
       *((s8 *) (((u8 *) arg0) + 0x254)) = 1;
-      func_80040F2C(arg0, -1);
+      setRacerEngineSound(arg0, -1);
       if (altSoundMode == 0)
     {
       hpu = *((u16 *) (((u8 *) arg0) + 0x216));
@@ -111,7 +111,7 @@ unsigned long setupRaceObject(void *arg0, u32 arg1)
       do { t = 9; } while (0); setObjectSize(p, t, t);
     }
       *((s8 *) (((u8 *) arg0) + 0x22A)) = 0;
-      func_80040F2C(arg0, 0);
+      setRacerEngineSound(arg0, 0);
       func_800D3724(arg0);
       if ((raceMode == 1) || ((*((s16 *) (((u8 *) arg0) + 0x216))) == 0))
     {
