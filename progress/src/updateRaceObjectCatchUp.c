@@ -25,7 +25,6 @@ void updateRaceObjectCatchUp(void *targetPos, s32 distanceScale)
   s32 zDestOffset;
   s32 xRecordOffset;
   s32 zRecordOffset;
-  s32 zRecordOffsetB;
   s32 deltaZ;
   s32 deltaX;
   s32 heading;
@@ -33,7 +32,6 @@ void updateRaceObjectCatchUp(void *targetPos, s32 distanceScale)
   s32 trigValue;
   s32 xOffset;
   s32 scaledSin;
-  s32 dummy;
   objIndex = 0;
   if (objIndex < raceObjectCount)
   {
