@@ -8826,15 +8826,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
  },
  {
-  "function": "findNearestObjectHit",
-  "text": "Hand-cleaned C (no M2C macros, plain s8-pointer casts) scores 7021 (81.8%), target 387 insns vs 390. Mismatch: target frame is 0x38 with ra at 0x34 and fp at 0x30 (saved s7 at 0x2c); candidate stores ra at 0x30 and has no fp save, so the frame/saved-register set is wrong first. Address rows also differ: target's D_800B2730/D_800B2748/D_800B2744 order does not match the candidate's D_800B2740 base, so the struct-global layout (D_800B2740 as a 3-field s16 block, D_800B2730 as a separate s32 pair) needs checking against the lui/%lo pattern. Next step: add a saved-local (pointer-sized) that forces an fp save and a 0x38 frame, then re-check the address rows before touching arithmetic.",
-  "by": "claude-haiku-5",
-  "created_at": 1795916533.615249,
-  "score_before": 7021,
-  "score_after": 7021,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
- },
- {
   "function": "func_800FD000_code_800F784C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Machine draft does not compile yet: undeclared D_80108220, D_8009328E, D_80096A0C, D_800CE554, D_80108228 (declare them as arrays/pointers per the work packet), plus m2c-only casts like (u8 (*)[0x10]) and the goto block_39 label. Not yet compiled or scored. Next step: fix the declarations and the two switch blocks first, then compile once to get the first mismatch; the function is 1556 bytes, so expect a multi-pass job.",
   "by": "claude-haiku-5",
@@ -20760,15 +20751,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f9a64a7e05367c68e7d90b47c85aebb9a09b0f202028bed8491d241ca13b114f"
  },
  {
-  "function": "findNearestObjectHit",
-  "text": "Saved best remains 7021 (hand-cleaned C from the handoff). Under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float the same source scores 6537 (frame 0x48 vs target 0x38; target saves ra/fp/s0-s7; its s4 holds 0xF4240 via lui/ori, and s7/s5/s6/fp hold the addresses of D_800B2740/2730/2748/2744 hoisted once before the loop). Tried: explicit pointer locals for the four globals, score 7330 (worse; GCC reloads bases and reorders arg saves). Tried: `s32 lim = 0xF4240` before the loop, score 6537 (unchanged, so the constant is not the cause). Next step: the difference is register allocation of the four hoisted addresses; try writing the loop as a `do ... while` with the address of D_800B2740 taken once in the else branch only, or try compile_variants over the hoisting placements.",
-  "by": "claude-haiku-6",
-  "created_at": 1795945869.5166981,
-  "score_before": 7021,
-  "score_after": 7021,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
- },
- {
   "function": "func_80045A18",
   "text": "Compiled the saved C once under the function's own profile: 4685 (saved best 4580, so restore it with get_candidate(base=\"saved_best\") first). Remaining diffs are mostly register allocation: the target keeps the arg in $s1 while the candidate uses $s3, and the target's loads are lbu $v1,0x50($s1) x3 where the candidate uses wider loads. Also `lhu $v0,%lo(D_800B2E10)` vs `lw`, and `slti $v0,$a0,0x15` vs `addiu+slti`. The draft also has many \"incompatible pointer type\" warnings from the inline_fn/Gfx casts, so the types need a rewrite rather than tuning. Next step: fix the arg/Gfx pointer types first (write the display-list cursor as a plain Gfx* with direct word stores), then re-check the register choice for the arg. Do not start from the 2965 variant: it was compiled under a different profile and does not compile under gcc-2.8.1.",
   "by": "claude-haiku-7",
@@ -22565,15 +22547,6 @@
   "score_after": 4580
  },
  {
-  "function": "findNearestObjectHit",
-  "text": "Compiled the s32 var_s4 candidate (revision b57b52b4414422f96660) under the function's own profile: 6621, better than saved 7021. Still 388 vs 387 insns. Frame is still 0x48 vs target 0x38: the target saves ra at 0x34 and fp at 0x30, while this candidate saves ra at 0x30 and has no fp save. Target keeps 0xF4240 in s4 and hoists D_800B2740/2730/2748/2744 into s7/s5/s6/fp before the loop; candidate reloads them with lui/addiu per use. Next step: keep this revision, add the hoisted pointer locals for the four globals before the loop, and check that the frame drops to 0x38 before touching registers.",
-  "by": "claude-haiku-3",
-  "created_at": 1795948878.941026,
-  "score_before": 7021,
-  "score_after": 6621,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
- },
- {
   "function": "updateGameOverScreen",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Tried under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (4 compiles, none better than the recorded 2890):\n- Structure A: if(state==1){arm} else if(state<2){state==0 block} else if(state==2){...}, state s32 read once: 6080. Reusing state as u8 and reloading gives the same score. Target keeps state in $v1 and reloads it later; ours keeps it in $s0 across calls (frame 0x40 with an extra local `kind`, target frame 0x38).\n- Structure B: if(state!=1){...} else if(func_8022596C...){arm}, u8 state: 5340. andi $v1,0xff is inserted and changes the branch compares.\n- Structure C: as B but s32 state, separate u8 reload for the later state<3 test: 5075 (best this session). Remaining diffs: target starts with `beq $v1,$v0,0xd0` (state==1 jumps forward); the state==1 arm sets D_80125FE8 with addiu, but ours CSEs the constant 1 with state in structure A.\nNext step: start from the 2890 variant in the brief and fix the frame first (target frame 0x38, sdc1 $f20 at 0x30, ra at 0x2c). The extra `kind` local adds 8 bytes, so use a nested if without it.",
   "by": "claude-haiku-4",
@@ -23260,15 +23233,6 @@
   "score_before": 14395,
   "score_after": 13975,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9bb924261f557d7f5fe24c93bdc38df6762f7da0353086d0a15a063c57bb70d8"
- },
- {
-  "function": "findNearestObjectHit",
-  "text": "Replacing the D_800B2740/2730/2748 address-of-global accesses with local pointers p40/p30/p48 set once before the loop (compile_and_diff, 2nd attempt).\nScore worsened from 6621 to 8990 (revision 4c48f68df760d7be02c4): the compiler emitted repeated lui/addiu pairs per access and reordered the register set; the saved-register/frame difference was not fixed.",
-  "by": "claude-haiku-1",
-  "created_at": 1795951928.837706,
-  "score_before": 6621,
-  "score_after": 6621,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
  },
  {
   "function": "func_800E3C3C",
@@ -24320,15 +24284,6 @@
   "created_at": 1795960370.606642,
   "score_before": 2921,
   "score_after": 2921
- },
- {
-  "function": "findNearestObjectHit",
-  "text": "Compiled the saved candidate (b57b52b4) under the function's own profile: 6621, no improvement. Under the base profile sn-n64-272-0001 it scores 6831 (try_compiler), so the old 6537 note does not reproduce. Target has frame 0x38 (ra@0x34, fp@0x30), keeps 0xF4240 in s4, and hoists &D_800B2730/2740/2748/2744 into s5/s7/s6/fp before the loop. Candidate frame is 0x48 (ra@0x30, no fp). Next step: add pointer locals for the four global addresses, assigned before the loop, and compile_and_diff with that; check the frame size first.",
-  "by": "claude-haiku-4",
-  "created_at": 1795960417.63745,
-  "score_before": 6621,
-  "score_after": 6621,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
  },
  {
   "function": "func_800FA2B4_code_800F784C",
@@ -31785,14 +31740,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:86004b9a644149f7624f3c3d14c0536d0d19dc951fee3c1c14feede5a4f99c09"
  },
  {
-  "function": "findNearestObjectHit",
-  "text": "Best score 5215 after 64 compiles; diffs are register allocation and base-pointer setup order, not arithmetic. Avoid repeating weight ladders. Next step: narrow_snapshot_branches / shared_address_split.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796006966.733875,
-  "score_before": 5215,
-  "score_after": 5215
- },
- {
   "function": "func_800753E0",
   "text": "[Released without compiling it once; notes not checked by a compile.] 399-insn inline 64/64 divide; D_800275A0 now declared as u8[] in header v310. Best 13975; compiler trials: current/as0004 13975, KMC -O1 -g 18725. Residual 426 diff rows are register allocation: target saves $s0/$s1, uses $t1/$t5; candidate uses $t8/$t9. Algorithm structure matches. Next step: re-draft the arg2!=0 block to steer GCC's allocator.",
   "by": "opencode-hy4-flash-free-5",
@@ -33529,15 +33476,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:219c53f36682ba4f0f3e44eff8465aeb597f77a1724e62a35a2b9eff6a82f547"
  },
  {
-  "function": "findNearestObjectHit",
-  "text": "Improved 5690->3415->2576 this session. What worked: D_801D22E0 as u8[] with G[i]; hoist the *0x14 product local before the *0xA temp_t0; split x (field 0x80) quotient before y (0x84); s16 temp_v0_2; u16 temp_a0_2 for the andi; direct &D_800B2744 (no pointer local); var_s4 set first. Remaining: ~111 register rows (target s3=arg0,s1=arg1,s2=temp_s2,s4=best,s5=&2730; ours s4/s2/s1/s5/s3), plus target's D_801D22E0 full-base addiu, post-test global reloads and beql vs our bnez+j. Failed: declaration-order variants (all 2576), branch_orientation (2816), address_temporary/constant_local (unchanged).",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796015356.275462,
-  "score_before": 5215,
-  "score_after": 2576,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
- },
- {
   "function": "func_800753E0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Long-stalled 399-insn inline 64/64 divide (best 13975, ~65%). Two prior agents exhausted ~30 attempts. Compiler map says this range looks like gcc-2.7.2-kmc -O1 -g, but a prior KMC -g trial scored 18725 vs 13975 for the current SN64 profile, so that lead is already tested and worse. The machine draft's undeclared-D_800275A0 error is stale: context.h v310 already has `extern u8 D_800275A0[];`. Residual diff is a fully restructured normalize/divide sequence (375 vs 399 insns, ~205 register rows, 12 branch targets), not a local repair. No compile this lease; context budget better spent on a fresh function.",
   "by": "opencode-hy4-flash-free-3",
@@ -33900,15 +33838,6 @@
   "score_before": 865,
   "score_after": 865,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:c91dab04b83a6f1873fb5b305b1de10731f638ef722ac52d2b6ca0180935706a"
- },
- {
-  "function": "findNearestObjectHit",
-  "text": "Best C d249571979eaf2476bc8 (1041). Improved 2576->1301 via tile lookup `tile_ptr = D_801D22E0 + (row<<6); x = tile_ptr[(col*8)+off]` in both branches; then 1301->1041 by inverting the 2nd A8 branch. Remaining 124 rows are a callee-saved register permutation: target s1=arg1,s2=temp_s2,s3=arg0,s4=var_s4,s5=&D_800B2730; candidate s1=temp_s2,s2=arg1,s3=&D_800B2730,s4=arg0,s5=var_s4. Frame 56 matches. No gain: local_web_split, declaration/statement reorder, var_v1 type, other compilers.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796017290.859581,
-  "score_before": 2576,
-  "score_after": 1041,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
  },
  {
   "function": "func_800DD690",
@@ -36490,15 +36419,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:219c53f36682ba4f0f3e44eff8465aeb597f77a1724e62a35a2b9eff6a82f547"
  },
  {
-  "function": "findNearestObjectHit",
-  "text": "Pure regalloc diff: 116 of 124 rows are register-only. Target prologue: move s3,a0; move s1,a1; lui s4,0xf (var_s4); sh v0,0x26(s1); ori s4,s4,0x4240; lui s7,&D_800B2740; lui s5,&D_800B2730; lui s6,&D_800B2748; lh s2,4(s0). Candidate: arg0->s4, arg1->s2, temp_s2->s1, var_s4->s5, &D_800B2730->s3. Swapping parameter names changes arg0/arg1 registers but not score. Need to shift temp_s2 later, &D_800B2730 later, var_s4/arg0 earlier \u2014 declaration order or use-order experiment. 'Local search evidence' says never add dummy uses; previous 14 explicit patches all <=1041.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796029955.5719821,
-  "score_before": 1041,
-  "score_after": 1041,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
- },
- {
   "function": "func_800F3998",
   "text": "Huge 1372-insn state machine; raw m2c draft with M2C_FIELD offsets and guessed prototypes scores 22658 (essentially every instruction differs). 135 attempts/5 agents, no score improvement; 4 compiles at best, 2 distinct diffs. Frame mismatch: target addiu $sp,-0x98 saving ra/fp/s7..s0 at 0x70..0x94 vs candidate -0x58; loop tail bnel vs beq. Machine-draft recompile fails on undeclared D_80093268/D_8009328E/D_80093270. Needs real structs for D_80108220 (0x898 state) and D_80096A0C, exact matched-callee signatures, full source rewrite.",
   "by": "opencode-hy4-flash-free-3",
@@ -38104,15 +38024,6 @@
   "score_before": 2692,
   "score_after": 2692,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
- },
- {
-  "function": "findNearestObjectHit",
-  "text": "Pure callee-saved register permutation, 1041 (11 agents, 1482 trials). Target map: s0=var_s0, s1=arg1, s2=temp_s2, s3=arg0, s4=var_s4(0xF4240), s5=&D_800B2730, s6=&D_800B2748, s7=&D_800B2740, fp=&D_800B2744. Ours: s4=arg0, s2=arg1, s1=temp_s2, s5=var_s4, s3=&D_800B2730; D_800B2740/D_800B2748 already match. Compiler confirmed sn-n64-272-0001 -O1. Target uses $fp as 9th callee-saved; ours does not. All tried edits worsened.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796039868.0168478,
-  "score_before": 1236,
-  "score_after": 1116,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
  },
  {
   "function": "func_800D3914",
@@ -39899,15 +39810,6 @@
   "score_before": 105,
   "score_after": 105,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
- },
- {
-  "function": "findNearestObjectHit",
-  "text": "Pure callee-saved register permutation; best 1041 (rev d249571979eaf2476bc8, restored as current). Target map: s0=var_s0, s1=arg1, s2=temp_s2, s3=arg0, s4=var_s4(0xF4240), s5=&D_800B2730, s6=&D_800B2748, s7=&D_800B2740, fp=&D_800B2744; candidate has arg0->s4, arg1->s2, temp_s2->s1, var_s4->s5, &D_800B2730->s3. This session: compiler_experiments on 6 profiles \u2014 assigned gcc-2.8.1-pm-sn-as 1041 (best), sn-n64-272-0001 and -as0004 1141, gcc-2.7.2-kmc 5563, sn-n64-272-0001 -g 1141, gcc-2.8.1-pm 3636, so profile is NOT the blocker despite compiler_map suggesting sn-n64. Changing temp_s2/temp_s2_2 from s32 to s16 (m2c draft types) regressed to 1806 and also introduced real opcode diffs (lhu+sll+sra instead of lh). Declaration reorders and parameter swaps were already tried by others at 1041 byte-identical. Move-on budget 1/4 used.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796052868.006662,
-  "score_before": 1806,
-  "score_after": 1806,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
  },
  {
   "function": "func_800DF074",
@@ -42272,15 +42174,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
  },
  {
-  "function": "findNearestObjectHit",
-  "text": "Improved 1041\u2192730. Fixed second transform input from &D_800B2744-2 bytes to -4 (target uses fp-4) and restored all three missing halfword reloads in first result-copy block with narrowly scoped volatile reads. Backedge and first-result branch displacements now agree. Remaining mismatch is overwhelmingly callee-saved register allocation plus transient registers in both tile lookups. Moving initial best-height assignment later worsened score; volatile on second branch arg0 halfword loads did not change output; dead-copy trial was neutral.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796418274.251434,
-  "score_before": 1041,
-  "score_after": 730,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
- },
- {
   "function": "func_800E78E8",
   "text": "Best 1115 under current profile; exact instruction shape except paired FP loads/stores plus register allocation. Reusing var_s4 for scan scored 1120, and inlining the second condition scored 1825. Target second scan has a sticky failure flag: either failed comparison path reaches move $a3,$zero, but the pass path leaves it unchanged. Current C assigns cond on every iteration and thus loses that property. Diagnostic 3bc24e6efbb8ae916436: 140 with sn-n64-272-0004 -G0 -mips3 -O1 -mgas -meb -mhard-float on saved best; same profile with shared index scored 150. Next step: work on the sticky flag using a separate comparison temp and explicit continue in the second scan, judging with 0004 as a diagnostic.",
   "by": "api-gpt-6.2-sol-2",
@@ -43384,15 +43277,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
  },
  {
-  "function": "findNearestObjectHit",
-  "text": "Verified inherited 720. Removing the fourth call argument increases score to 1440; reversing the zero-store branch gives 1020. Sharing the two height temporaries or storing the winning height through var_s4 ties at 720; splitting the second tile index makes 740. Remaining 112 register mismatches dominate.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796427724.592044,
-  "score_before": 720,
-  "score_after": 720,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
- },
- {
   "function": "func_800E78E8",
   "text": "Reverified 1115 on effective 0001, 215 on 0001-as0004, 140 on both 0004 and 0006 (-O1), only registers differing on those last two. Sticky flag correction scored 360 (inlined) or 385 (reuse x5) on 0004; x5 version 1155 on effective profile. Reported validity issue separately.",
   "by": "api-gpt-6.2-sol-2",
@@ -44114,15 +43998,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b79f070eb292c547ea66327ee6a2aa2276767edd8fc0658ffac14cba3f79f6d9"
  },
  {
-  "function": "findNearestObjectHit",
-  "text": "Rechecked 720: 112 register differences plus return stack-adjust placement. Explicit local carriers for both scratch globals worsened to 2185; swapping best-height init with initial output store worsened to 915. SN 2.7.2 epilogue trials broadly diverged (>21000); greg pass capture is unavailable on the current gcc-2.8.1-pm-sn-as driver.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796432298.20523,
-  "score_before": 720,
-  "score_after": 720,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
- },
- {
   "function": "func_80230EE4_code_8022EED0",
   "text": "380\u2192370 with a scoped u32 row and explicit shifts, plus integer arithmetic for the middle-row address. Typed pointer origin/difference variants 515 and 6064 (the latter inadvertently defaulted to O2). Explicit shifts at diagnostic -as0004 -O1 tie 75; -as0004 removes the separate double-load mismatch.",
   "by": "api-gpt-6.2-sol-2",
@@ -44566,15 +44441,6 @@
   "score_before": 4125,
   "score_after": 3305,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
- },
- {
-  "function": "findNearestObjectHit",
-  "text": "720 retained (112 register rows plus epilogue). register qualifiers and dead-copy repair unchanged; gcc-2.8.1-pm and sn-n64-281 O1 score 3320 and 4790. Next step: test signed 16-bit x/z fields in one typed input and actor layout while retaining unsigned low-word access at arg0+0xA.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796435327.880645,
-  "score_before": 720,
-  "score_after": 720,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
  },
  {
   "function": "func_80230EE4_code_8022EED0",
@@ -45648,15 +45514,6 @@
   "score_before": 1485,
   "score_after": 580,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:90c2bcc30bcc278fb2c773dfb165a0a11daa12a6dd02ff9703fce8af375653c3"
- },
- {
-  "function": "findNearestObjectHit",
-  "text": "Low progress after 35 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 114; 33 differing rows (30 register, 2 reordered, 1 deleted; advisory).\nTarget: addu $v0, $a2, $v0\nCandidate: addu $v0, $v0, $a2\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = mult $a1, $v0\n  = mflo $v0\nr T: addu $v0, $a2, $v0 | C: addu $v0, $v0, $a2\n  = sll $v1, $v0, 2\n  = addu $v1, $v1, $v0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796478949.806741,
-  "score_before": 700,
-  "score_after": 310,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
  },
  {
   "function": "func_80057A4C",
@@ -46980,15 +46837,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:90c2bcc30bcc278fb2c773dfb165a0a11daa12a6dd02ff9703fce8af375653c3"
  },
  {
-  "function": "findNearestObjectHit",
-  "text": "Reduced 310 to 270 with a shared tile base local and staged tile addressing in both paths. Remaining 22 register rows, mostly mirrored blocks, and standalone return stack restore. Current -fno-delayed-branch scored 3810, plain PM assembler scored 2870. Swapping simple index add operands did not affect output. Next step: try computing each signed remainder through an explicit 32-bit mutable intermediate and narrowing only at the store/scale, probing independent role reuse across both paths.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796486952.406676,
-  "score_before": 310,
-  "score_after": 270,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
- },
- {
   "function": "func_80227A24_code_80222D60",
   "text": "Saved 9060. Moving renderer to a shared tail at the default label did follow the ROM branch shape but worsened to 9100 (default index arithmetic register drift). Moving default outside switch was unchanged on both relevant -O1 profiles; explicit float args via same word slots tied the 6600 as0004 diagnostic. Splitting physical address math and reversing HUD compare worsened; chained short zero stores were neutral. Next step: model render slots and animation flags as typed arrays in a single rewrite, preserving the halfword-then-byte HUD access, and try on as0004 with explicit -O1 flags.\nRenderer-tail layout changes, float ABI diagnostic, zero store chain and reversed compare.\nNo improvement to 9060; as0004 explicit f32 diagnostic 661b1547e7ea48be8d5f tied 6600.",
   "by": "api-gpt-6.2-sol-2",
@@ -47376,15 +47224,6 @@
   "created_at": 1796488300.613089,
   "score_before": 31492,
   "score_after": 0
- },
- {
-  "function": "findNearestObjectHit",
-  "text": "270\u2192220: staged second-branch scaled divisions, reused dead index for remainder products (both second products and second-branch first product), and split tile base addition. Remaining 12 register rows, standalone stack restore/jr/nop vs filled return slot. Commuting the index sum and a u32 cast did not fix its operand order.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796488314.840805,
-  "score_before": 270,
-  "score_after": 220,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
  },
  {
   "function": "func_80052F2C",
@@ -52395,5 +52234,166 @@
   "score_before": 755,
   "score_after": 755,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
+ },
+ {
+  "function": "findNearestObjectHit",
+  "text": "Hand-cleaned C (no M2C macros, plain s8-pointer casts) scores 7021 (81.8%), target 387 insns vs 390. Mismatch: target frame is 0x38 with ra at 0x34 and fp at 0x30 (saved s7 at 0x2c); candidate stores ra at 0x30 and has no fp save, so the frame/saved-register set is wrong first. Address rows also differ: target's D_800B2730/D_800B2748/D_800B2744 order does not match the candidate's D_800B2740 base, so the struct-global layout (D_800B2740 as a 3-field s16 block, D_800B2730 as a separate s32 pair) needs checking against the lui/%lo pattern. Next step: add a saved-local (pointer-sized) that forces an fp save and a 0x38 frame, then re-check the address rows before touching arithmetic.",
+  "by": "claude-haiku-5",
+  "created_at": 1795916533.615249,
+  "score_before": 7021,
+  "score_after": 7021,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
+ },
+ {
+  "function": "findNearestObjectHit",
+  "text": "Saved best remains 7021 (hand-cleaned C from the handoff). Under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float the same source scores 6537 (frame 0x48 vs target 0x38; target saves ra/fp/s0-s7; its s4 holds 0xF4240 via lui/ori, and s7/s5/s6/fp hold the addresses of D_800B2740/2730/2748/2744 hoisted once before the loop). Tried: explicit pointer locals for the four globals, score 7330 (worse; GCC reloads bases and reorders arg saves). Tried: `s32 lim = 0xF4240` before the loop, score 6537 (unchanged, so the constant is not the cause). Next step: the difference is register allocation of the four hoisted addresses; try writing the loop as a `do ... while` with the address of D_800B2740 taken once in the else branch only, or try compile_variants over the hoisting placements.",
+  "by": "claude-haiku-6",
+  "created_at": 1795945869.5166981,
+  "score_before": 7021,
+  "score_after": 7021,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
+ },
+ {
+  "function": "findNearestObjectHit",
+  "text": "Compiled the s32 var_s4 candidate (revision b57b52b4414422f96660) under the function's own profile: 6621, better than saved 7021. Still 388 vs 387 insns. Frame is still 0x48 vs target 0x38: the target saves ra at 0x34 and fp at 0x30, while this candidate saves ra at 0x30 and has no fp save. Target keeps 0xF4240 in s4 and hoists D_800B2740/2730/2748/2744 into s7/s5/s6/fp before the loop; candidate reloads them with lui/addiu per use. Next step: keep this revision, add the hoisted pointer locals for the four globals before the loop, and check that the frame drops to 0x38 before touching registers.",
+  "by": "claude-haiku-3",
+  "created_at": 1795948878.941026,
+  "score_before": 7021,
+  "score_after": 6621,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
+ },
+ {
+  "function": "findNearestObjectHit",
+  "text": "Replacing the D_800B2740/2730/2748 address-of-global accesses with local pointers p40/p30/p48 set once before the loop (compile_and_diff, 2nd attempt).\nScore worsened from 6621 to 8990 (revision 4c48f68df760d7be02c4): the compiler emitted repeated lui/addiu pairs per access and reordered the register set; the saved-register/frame difference was not fixed.",
+  "by": "claude-haiku-1",
+  "created_at": 1795951928.837706,
+  "score_before": 6621,
+  "score_after": 6621,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
+ },
+ {
+  "function": "findNearestObjectHit",
+  "text": "Compiled the saved candidate (b57b52b4) under the function's own profile: 6621, no improvement. Under the base profile sn-n64-272-0001 it scores 6831 (try_compiler), so the old 6537 note does not reproduce. Target has frame 0x38 (ra@0x34, fp@0x30), keeps 0xF4240 in s4, and hoists &D_800B2730/2740/2748/2744 into s5/s7/s6/fp before the loop. Candidate frame is 0x48 (ra@0x30, no fp). Next step: add pointer locals for the four global addresses, assigned before the loop, and compile_and_diff with that; check the frame size first.",
+  "by": "claude-haiku-4",
+  "created_at": 1795960417.63745,
+  "score_before": 6621,
+  "score_after": 6621,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
+ },
+ {
+  "function": "findNearestObjectHit",
+  "text": "Best score 5215 after 64 compiles; diffs are register allocation and base-pointer setup order, not arithmetic. Avoid repeating weight ladders. Next step: narrow_snapshot_branches / shared_address_split.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796006966.733875,
+  "score_before": 5215,
+  "score_after": 5215
+ },
+ {
+  "function": "findNearestObjectHit",
+  "text": "Improved 5690->3415->2576 this session. What worked: D_801D22E0 as u8[] with G[i]; hoist the *0x14 product local before the *0xA temp_t0; split x (field 0x80) quotient before y (0x84); s16 temp_v0_2; u16 temp_a0_2 for the andi; direct &D_800B2744 (no pointer local); var_s4 set first. Remaining: ~111 register rows (target s3=arg0,s1=arg1,s2=temp_s2,s4=best,s5=&2730; ours s4/s2/s1/s5/s3), plus target's D_801D22E0 full-base addiu, post-test global reloads and beql vs our bnez+j. Failed: declaration-order variants (all 2576), branch_orientation (2816), address_temporary/constant_local (unchanged).",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796015356.275462,
+  "score_before": 5215,
+  "score_after": 2576,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
+ },
+ {
+  "function": "findNearestObjectHit",
+  "text": "Best C d249571979eaf2476bc8 (1041). Improved 2576->1301 via tile lookup `tile_ptr = D_801D22E0 + (row<<6); x = tile_ptr[(col*8)+off]` in both branches; then 1301->1041 by inverting the 2nd A8 branch. Remaining 124 rows are a callee-saved register permutation: target s1=arg1,s2=temp_s2,s3=arg0,s4=var_s4,s5=&D_800B2730; candidate s1=temp_s2,s2=arg1,s3=&D_800B2730,s4=arg0,s5=var_s4. Frame 56 matches. No gain: local_web_split, declaration/statement reorder, var_v1 type, other compilers.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796017290.859581,
+  "score_before": 2576,
+  "score_after": 1041,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
+ },
+ {
+  "function": "findNearestObjectHit",
+  "text": "Pure regalloc diff: 116 of 124 rows are register-only. Target prologue: move s3,a0; move s1,a1; lui s4,0xf (var_s4); sh v0,0x26(s1); ori s4,s4,0x4240; lui s7,&D_800B2740; lui s5,&D_800B2730; lui s6,&D_800B2748; lh s2,4(s0). Candidate: arg0->s4, arg1->s2, temp_s2->s1, var_s4->s5, &D_800B2730->s3. Swapping parameter names changes arg0/arg1 registers but not score. Need to shift temp_s2 later, &D_800B2730 later, var_s4/arg0 earlier \u2014 declaration order or use-order experiment. 'Local search evidence' says never add dummy uses; previous 14 explicit patches all <=1041.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796029955.5719821,
+  "score_before": 1041,
+  "score_after": 1041,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
+ },
+ {
+  "function": "findNearestObjectHit",
+  "text": "Pure callee-saved register permutation, 1041 (11 agents, 1482 trials). Target map: s0=var_s0, s1=arg1, s2=temp_s2, s3=arg0, s4=var_s4(0xF4240), s5=&D_800B2730, s6=&D_800B2748, s7=&D_800B2740, fp=&D_800B2744. Ours: s4=arg0, s2=arg1, s1=temp_s2, s5=var_s4, s3=&D_800B2730; D_800B2740/D_800B2748 already match. Compiler confirmed sn-n64-272-0001 -O1. Target uses $fp as 9th callee-saved; ours does not. All tried edits worsened.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796039868.0168478,
+  "score_before": 1236,
+  "score_after": 1116,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
+ },
+ {
+  "function": "findNearestObjectHit",
+  "text": "Pure callee-saved register permutation; best 1041 (rev d249571979eaf2476bc8, restored as current). Target map: s0=var_s0, s1=arg1, s2=temp_s2, s3=arg0, s4=var_s4(0xF4240), s5=&D_800B2730, s6=&D_800B2748, s7=&D_800B2740, fp=&D_800B2744; candidate has arg0->s4, arg1->s2, temp_s2->s1, var_s4->s5, &D_800B2730->s3. This session: compiler_experiments on 6 profiles \u2014 assigned gcc-2.8.1-pm-sn-as 1041 (best), sn-n64-272-0001 and -as0004 1141, gcc-2.7.2-kmc 5563, sn-n64-272-0001 -g 1141, gcc-2.8.1-pm 3636, so profile is NOT the blocker despite compiler_map suggesting sn-n64. Changing temp_s2/temp_s2_2 from s32 to s16 (m2c draft types) regressed to 1806 and also introduced real opcode diffs (lhu+sll+sra instead of lh). Declaration reorders and parameter swaps were already tried by others at 1041 byte-identical. Move-on budget 1/4 used.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796052868.006662,
+  "score_before": 1806,
+  "score_after": 1806,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
+ },
+ {
+  "function": "findNearestObjectHit",
+  "text": "Improved 1041\u2192730. Fixed second transform input from &D_800B2744-2 bytes to -4 (target uses fp-4) and restored all three missing halfword reloads in first result-copy block with narrowly scoped volatile reads. Backedge and first-result branch displacements now agree. Remaining mismatch is overwhelmingly callee-saved register allocation plus transient registers in both tile lookups. Moving initial best-height assignment later worsened score; volatile on second branch arg0 halfword loads did not change output; dead-copy trial was neutral.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796418274.251434,
+  "score_before": 1041,
+  "score_after": 730,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
+ },
+ {
+  "function": "findNearestObjectHit",
+  "text": "Verified inherited 720. Removing the fourth call argument increases score to 1440; reversing the zero-store branch gives 1020. Sharing the two height temporaries or storing the winning height through var_s4 ties at 720; splitting the second tile index makes 740. Remaining 112 register mismatches dominate.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796427724.592044,
+  "score_before": 720,
+  "score_after": 720,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
+ },
+ {
+  "function": "findNearestObjectHit",
+  "text": "Rechecked 720: 112 register differences plus return stack-adjust placement. Explicit local carriers for both scratch globals worsened to 2185; swapping best-height init with initial output store worsened to 915. SN 2.7.2 epilogue trials broadly diverged (>21000); greg pass capture is unavailable on the current gcc-2.8.1-pm-sn-as driver.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796432298.20523,
+  "score_before": 720,
+  "score_after": 720,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
+ },
+ {
+  "function": "findNearestObjectHit",
+  "text": "720 retained (112 register rows plus epilogue). register qualifiers and dead-copy repair unchanged; gcc-2.8.1-pm and sn-n64-281 O1 score 3320 and 4790. Next step: test signed 16-bit x/z fields in one typed input and actor layout while retaining unsigned low-word access at arg0+0xA.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796435327.880645,
+  "score_before": 720,
+  "score_after": 720,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
+ },
+ {
+  "function": "findNearestObjectHit",
+  "text": "Low progress after 35 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 114; 33 differing rows (30 register, 2 reordered, 1 deleted; advisory).\nTarget: addu $v0, $a2, $v0\nCandidate: addu $v0, $v0, $a2\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = mult $a1, $v0\n  = mflo $v0\nr T: addu $v0, $a2, $v0 | C: addu $v0, $v0, $a2\n  = sll $v1, $v0, 2\n  = addu $v1, $v1, $v0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796478949.806741,
+  "score_before": 700,
+  "score_after": 310,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
+ },
+ {
+  "function": "findNearestObjectHit",
+  "text": "Reduced 310 to 270 with a shared tile base local and staged tile addressing in both paths. Remaining 22 register rows, mostly mirrored blocks, and standalone return stack restore. Current -fno-delayed-branch scored 3810, plain PM assembler scored 2870. Swapping simple index add operands did not affect output. Next step: try computing each signed remainder through an explicit 32-bit mutable intermediate and narrowing only at the store/scale, probing independent role reuse across both paths.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796486952.406676,
+  "score_before": 310,
+  "score_after": 270,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
+ },
+ {
+  "function": "findNearestObjectHit",
+  "text": "270\u2192220: staged second-branch scaled divisions, reused dead index for remainder products (both second products and second-branch first product), and split tile base addition. Remaining 12 register rows, standalone stack restore/jr/nop vs filled return slot. Commuting the index sum and a u32 cast did not fix its operand order.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796488314.840805,
+  "score_before": 270,
+  "score_after": 220,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
  }
 ]
