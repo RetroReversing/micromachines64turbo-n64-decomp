@@ -15,15 +15,15 @@ typedef s32 M2C_UNK32;
 s32 buildRotationMatrix();
 extern char transformSlots[];
 
-/* Stores the angles and position for a transform slot and rebuilds its rotation matrix from the angles. */ void setTransformSlotPose(s32 slotIndex, void *position, void *angles) {
-    void *slot;
+void setTransformSlotPose(s32 arg0, void *arg1, void *arg2) {
+    void *temp_s0;
 
-    slot = (slotIndex * 0x54) + transformSlots;
-    M2C_FIELD(slot, u16 *, 0x20) = (u16) M2C_FIELD(angles, u16 *, 0);
-    M2C_FIELD(slot, u16 *, 0x22) = (u16) M2C_FIELD(angles, u16 *, 2);
-    M2C_FIELD(slot, u16 *, 0x24) = (u16) M2C_FIELD(angles, u16 *, 4);
-    buildRotationMatrix(slot + 0x20, slot);
-    M2C_FIELD(slot, u16 *, 0x28) = (u16) M2C_FIELD(position, u16 *, 0);
-    M2C_FIELD(slot, u16 *, 0x2A) = (u16) M2C_FIELD(position, u16 *, 2);
-    M2C_FIELD(slot, u16 *, 0x2C) = (u16) M2C_FIELD(position, u16 *, 4);
+    temp_s0 = (arg0 * 0x54) + transformSlots;
+    M2C_FIELD(temp_s0, u16 *, 0x20) = (u16) M2C_FIELD(arg2, u16 *, 0);
+    M2C_FIELD(temp_s0, u16 *, 0x22) = (u16) M2C_FIELD(arg2, u16 *, 2);
+    M2C_FIELD(temp_s0, u16 *, 0x24) = (u16) M2C_FIELD(arg2, u16 *, 4);
+    buildRotationMatrix(temp_s0 + 0x20, temp_s0);
+    M2C_FIELD(temp_s0, u16 *, 0x28) = (u16) M2C_FIELD(arg1, u16 *, 0);
+    M2C_FIELD(temp_s0, u16 *, 0x2A) = (u16) M2C_FIELD(arg1, u16 *, 2);
+    M2C_FIELD(temp_s0, u16 *, 0x2C) = (u16) M2C_FIELD(arg1, u16 *, 4);
 }

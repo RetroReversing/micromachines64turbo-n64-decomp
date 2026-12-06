@@ -22,7 +22,7 @@ void setHudText(s32, s32, s32); /* matched callee */
 s32 getHudString(s16); /* matched callee */
 void initCenteredHudPanel(void *, s32, s8, s8, u8, u8, s32, s32, s32, s32); /* matched callee */
 s32 startMenuAnim(s32 *, s32, s32, s32, s32, s32, s32); /* extern */
-s32 func_8006862C(s32);                         /* extern */
+s32 countReadyPads(s32);                         /* extern */
 s32 startMenuTransition(s32, s32);            /* extern */
 extern void *gameState;
 extern s32 slotTable;
@@ -69,7 +69,7 @@ extern OffsetRowTable D_800BBC24;
     s8 unusedS8V1;
     u8 unusedU8V1;
 
-    do { do { do { clampValue = func_8006862C(0); } while (0); } while (0); } while (0);
+    do { do { do { clampValue = countReadyPads(0); } while (0); } while (0); } while (0);
     D_80247B50 = 0xFFFF;
     startMenuTransition(5, 3);
     playSfx(9);

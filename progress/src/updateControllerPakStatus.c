@@ -18,7 +18,7 @@ s32 setTextDrawParams(s32, s32, s32, s32, s32, s32, s32);
 s32 func_8004CA54(s32, s32, s32, s32);
 s32 addFormattedTextEntry(char *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 getPadPressedBits(void);
-s32 func_8006862C(s32);
+s32 countReadyPads(s32);
 
 /* Checks each controller pak, shows the pak-status or ready screen, and returns 1 once the pak check should be dismissed. */ /* Checks controller pak readiness and updates the status screen and timeout. */ s32 updateControllerPakStatus(void) {
     s32 pakStatuses[4];
@@ -29,7 +29,7 @@ s32 func_8006862C(s32);
     s32 controllerButtons;
 
     D_800AD20F = 0;
-    if ((func_8006862C(0) == 0) || (D_80122521 == 1)) {
+    if ((countReadyPads(0) == 0) || (D_80122521 == 1)) {
         if (D_80122524 == 0) {
             func_8002B4CC(1, 0x3F800000, 0, 0, 0, 8);
             D_80122524 = 1;

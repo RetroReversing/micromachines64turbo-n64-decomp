@@ -1,7 +1,7 @@
 s32 initHudPanel(s32 *, s32, s32, s32, s32, s32, s32, s32);
 s32 drawHudText(s32 *, s32 *, s32);
 s32 copyString(s32 *, s32 *);
-s32 func_8006862C(s32);
+s32 countReadyPads(s32);
 s32 *getHudString(s32);
 s32 sprintf(s32 *, s32 *, s32);
 extern s32 D_800271D0;
@@ -34,7 +34,7 @@ extern s32 D_800BD970;
   {
     visible = 1;
   }
-  countA = func_8006862C(0);
+  countA = countReadyPads(0);
   modeByte = *((u8 *) (((s8 *) gameState) + 0x70));
   switch (modeByte)
   {

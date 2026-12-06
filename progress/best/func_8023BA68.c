@@ -1,6 +1,6 @@
 u32 getPadPressedBits(void);
 s32 getPadHeldButtons(void);
-s32 func_8006862C(s32);
+s32 countReadyPads(s32);
 s32 func_8023B270(void);
 void raiseMenuConfirmFlag(void);
 void playSfx(s32);
@@ -39,7 +39,7 @@ s32 func_8023BA68(void) {
     D_80247B50 = v0;
     s1 = s0;
     s2 = getPadHeldButtons();
-    func_8006862C(0);
+    countReadyPads(0);
     s3 = func_8023B270();
     s0 &= 0x4000;
     if (s0 != 0) {
@@ -171,10 +171,10 @@ s32 func_8023BA68(void) {
         cur = *(u8 *)((s8 *)gameState + 0x6E);
         cur += D_800BBC1C;
         if ((D_800BBC2B != 0) && (D_800BBC1B >= cur)) {
-            if ((func_8006862C(0) << 1) >= cur) goto c4_L;
+            if ((countReadyPads(0) << 1) >= cur) goto c4_L;
         }
         if ((D_800BBC29 != 0) && (D_800BBC1B >= cur)) {
-            if (func_8006862C(0) >= cur) goto c4_L;
+            if (countReadyPads(0) >= cur) goto c4_L;
         }
         if ((D_800BBC2A == 0) || (D_800BBC1B < cur)) return 0;
     c4_L:
