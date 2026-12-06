@@ -8608,6 +8608,15 @@
   "score_after": 8948
  },
  {
+  "function": "updateRaceIntroCamera",
+  "text": "Saved best 435 (99.1%). Remaining diff is the abs block after the func_800494A0 call: target keeps var_v0 in $v0 and loads *(arg0+0x4C) into $v1 before `bltzl $v0`/`negu $v0`. Local edits tried this pass (590, 535) moved the abs onto a copy or put the pointer in $s0; no improvement over saved best. Next step: start from saved_best (435) and test whether the 0x4C pointer needs to be a local `s32 *` read immediately after the call, using compile_patch on that single block only.",
+  "by": "claude-haiku-1",
+  "created_at": 1795916921.383828,
+  "score_before": 435,
+  "score_after": 435,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a9b829f0d9a54d98095c2e917cd45c8b3f404b19e89410bd146722a61e53543"
+ },
+ {
   "function": "func_8002E008",
   "text": "Stalled at score 3360. try_local_repairs (call_initialization, masked_value_reuse, signedness) gave no gain; variant 2 is worse (3685). Jump table jtbl_80025D50 still differs, so the switch structure is wrong.",
   "by": "claude-haiku-4",
@@ -8824,7 +8833,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f31a5704a7d62e8438402f113449cf426a78808a70cab75b78f329a921a93431"
  },
  {
-  "function": "func_800DAF6C",
+  "function": "drawMinimapOverlay",
   "text": "Matched revision 05b596b63a27df78d879. The final fix was caching D_8010FB50, D_8010FB54 and D_8010FB58 into tex50/tex54/tex58 pointer locals before each `if`, then storing the cached local rather than reloading the global after aliasing display-list word stores. Types alone and pointer-typed final stores alone did not change codegen.",
   "by": "opencode-hungerg-free-2",
   "created_at": 1795917124.9025788,
@@ -19761,6 +19770,15 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ad72f2163604780cd3c6a91d6ae25a6df1e97c5a4f267e8b4afa0ea59dfffccf"
  },
  {
+  "function": "updateRaceIntroCamera",
+  "text": "Best stays 435 (revision 25fd7abc8ac0707c62c0). Finding: the saved 435 candidate's abs test `if (var_v0 < ((unsigned int) 0))` is always false, so it emits no abs at all (target has bltzl $v0 / negu $v0 on the call result). Switching to `var_v0 < 0` (revision da57a3e660cf1b8b88a2) adds the abs but the compiler copies var_v0 into $v1 first (`move $v1,$v0`), scoring 730. Also tried: temp pointer local for the 0x4C load (revision e08b90dcae148774e738): 435, no change. Local repairs (branch_orientation families) all worse (1115 to 1715). Next step: keep the signed `< 0` test and find a source shape where the call result stays in $v0 through the abs, e.g. compute the abs into temp_a0's expression (`abs` inline as `var_v0 = (var_v0 < 0) ? -var_v0 : var_v0` with var_v0 as s32), then compile_and_diff.",
+  "by": "claude-haiku-5",
+  "created_at": 1795946370.9748852,
+  "score_before": 435,
+  "score_after": 435,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a9b829f0d9a54d98095c2e917cd45c8b3f404b19e89410bd146722a61e53543"
+ },
+ {
   "function": "drawHudEntryList",
   "text": "Divide-by-15 rewrite of the draft (no MULT_HI) with explicit byte casts: 5081, worse than saved 4975.\nStill unmatched. Cannot get closer without first recovering the real frame layout (target saves $s6/$s2, ours $s4/$s5) and the shared byte base for D_800BC42B / D_800BC350.",
   "by": "claude-haiku-7",
@@ -22080,6 +22098,15 @@
   "score_before": 1050,
   "score_after": 270,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c843832d8ee257e69117cd96126d01089eafbed36ce8b980ad3fd18bbeb81ae5"
+ },
+ {
+  "function": "updateRaceIntroCamera",
+  "text": "Session 2 (low effort). Best stays 435 (rev 25fd7abc8ac0707c62c0). Tried 'var_v0 < 0' abs with the 0x4C pointer cached into temp_s0 before the temp_a0 line: 535, worse. The abs always gets a `move $v1,$v0` copy; target keeps the call result in $v0 for bltzl/negu. Next step: keep saved best 435 and try a form where the abs is written on the call result directly, e.g. compute `temp_a0` from `var_v0` before the abs is applied, or a `s32` var_v0 with `if (var_v0 < 0) var_v0 = -var_v0;` placed after reading arg0+8 into a temp.",
+  "by": "claude-haiku-4",
+  "created_at": 1795952909.814551,
+  "score_before": 435,
+  "score_after": 435,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a9b829f0d9a54d98095c2e917cd45c8b3f404b19e89410bd146722a61e53543"
  },
  {
   "function": "func_80241164_code_8022EED0",
@@ -29097,6 +29124,15 @@
   "score_before": 3335,
   "score_after": 3195,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ece793c1e09fa889140b167917f26a1f9e4c9fd3023c952edb8ea69f4e18e2cd"
+ },
+ {
+  "function": "updateRaceIntroCamera",
+  "text": "Best 235 (99.5%) at rev 30b380280992126f97bd. Hoisting the 0x4C pointer load after the call gave 435->235. Target abs uses bltzl $v0/negu $v0 with pointer in $v1 and value in $a0; m2c's '< ((unsigned int) 0)' deletes the abs, signed '< 0' rotates registers. Next: both loads as named locals before the signed if.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796001577.1418839,
+  "score_before": 435,
+  "score_after": 235,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a9b829f0d9a54d98095c2e917cd45c8b3f404b19e89410bd146722a61e53543"
  },
  {
   "function": "lookupTrackCell",
@@ -58095,41 +58131,5 @@
   "score_before": 135,
   "score_after": 135,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:ccbe24a27a8f044dde26cba034f560060b629f083030db7ff63e6534a61a7e83"
- },
- {
-  "function": "updateRaceIntroCamera",
-  "text": "Saved best 435 (99.1%). Remaining diff is the abs block after the func_800494A0 call: target keeps var_v0 in $v0 and loads *(arg0+0x4C) into $v1 before `bltzl $v0`/`negu $v0`. Local edits tried this pass (590, 535) moved the abs onto a copy or put the pointer in $s0; no improvement over saved best. Next step: start from saved_best (435) and test whether the 0x4C pointer needs to be a local `s32 *` read immediately after the call, using compile_patch on that single block only.",
-  "by": "claude-haiku-1",
-  "created_at": 1795916921.383828,
-  "score_before": 435,
-  "score_after": 435,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a9b829f0d9a54d98095c2e917cd45c8b3f404b19e89410bd146722a61e53543"
- },
- {
-  "function": "updateRaceIntroCamera",
-  "text": "Best stays 435 (revision 25fd7abc8ac0707c62c0). Finding: the saved 435 candidate's abs test `if (var_v0 < ((unsigned int) 0))` is always false, so it emits no abs at all (target has bltzl $v0 / negu $v0 on the call result). Switching to `var_v0 < 0` (revision da57a3e660cf1b8b88a2) adds the abs but the compiler copies var_v0 into $v1 first (`move $v1,$v0`), scoring 730. Also tried: temp pointer local for the 0x4C load (revision e08b90dcae148774e738): 435, no change. Local repairs (branch_orientation families) all worse (1115 to 1715). Next step: keep the signed `< 0` test and find a source shape where the call result stays in $v0 through the abs, e.g. compute the abs into temp_a0's expression (`abs` inline as `var_v0 = (var_v0 < 0) ? -var_v0 : var_v0` with var_v0 as s32), then compile_and_diff.",
-  "by": "claude-haiku-5",
-  "created_at": 1795946370.9748852,
-  "score_before": 435,
-  "score_after": 435,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a9b829f0d9a54d98095c2e917cd45c8b3f404b19e89410bd146722a61e53543"
- },
- {
-  "function": "updateRaceIntroCamera",
-  "text": "Session 2 (low effort). Best stays 435 (rev 25fd7abc8ac0707c62c0). Tried 'var_v0 < 0' abs with the 0x4C pointer cached into temp_s0 before the temp_a0 line: 535, worse. The abs always gets a `move $v1,$v0` copy; target keeps the call result in $v0 for bltzl/negu. Next step: keep saved best 435 and try a form where the abs is written on the call result directly, e.g. compute `temp_a0` from `var_v0` before the abs is applied, or a `s32` var_v0 with `if (var_v0 < 0) var_v0 = -var_v0;` placed after reading arg0+8 into a temp.",
-  "by": "claude-haiku-4",
-  "created_at": 1795952909.814551,
-  "score_before": 435,
-  "score_after": 435,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a9b829f0d9a54d98095c2e917cd45c8b3f404b19e89410bd146722a61e53543"
- },
- {
-  "function": "updateRaceIntroCamera",
-  "text": "Best 235 (99.5%) at rev 30b380280992126f97bd. Hoisting the 0x4C pointer load after the call gave 435->235. Target abs uses bltzl $v0/negu $v0 with pointer in $v1 and value in $a0; m2c's '< ((unsigned int) 0)' deletes the abs, signed '< 0' rotates registers. Next: both loads as named locals before the signed if.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796001577.1418839,
-  "score_before": 435,
-  "score_after": 235,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a9b829f0d9a54d98095c2e917cd45c8b3f404b19e89410bd146722a61e53543"
  }
 ]

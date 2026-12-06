@@ -46,15 +46,15 @@ extern u16 D_8010FB8E;
 extern u16 D_8010FB92;
 extern void *gObjectListHead;
 
-void func_800DAF6C(void) {
-    s32 sp10[3];
-    s16 sp20[3];
-    s16 sp28[3];
-    s32 temp_s0_2;
-    s32 temp_s0_3;
-    s32 var_v0;
-    void *temp_s0;
-    void *temp_s1;
+/* Draws the minimap overlay: sprite nodes of type 0xA first, then the textured icons and the transform matrix (best guess from usage, not verified in-game). */ void drawMinimapOverlay(void) {
+    s32 matrixPos[3];
+    s16 matrixScale[3];
+    s16 matrixSize[3];
+    s32 matrixSlotAddr;
+    s32 matrixPhysAddr;
+    s32 matrixPosZ;
+    void *nextSpriteNode;
+    void *gfxMatrixCmd;
     void *temp_v0;
     void *temp_v0_2;
     void *temp_v0_3;
@@ -110,7 +110,7 @@ void func_800DAF6C(void) {
     void *temp_v1_7;
     void *temp_v1_8;
     void *temp_v1_9;
-    void *var_a2;
+    void *spriteNode;
 
     temp_v1 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
     M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1 + 8);
@@ -128,7 +128,7 @@ void func_800DAF6C(void) {
     M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v0 + 8);
     M2C_FIELD(temp_v0, s32 *, 0) = 0xE7000000;
     M2C_FIELD(temp_v0, s32 *, 4) = 0;
-    var_a2 = gObjectListHead;
+    spriteNode = gObjectListHead;
     temp_v1_4 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
     M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1_4 + 8);
     M2C_FIELD(temp_v1_4, s32 *, 0) = 0xFD500000;
@@ -157,14 +157,14 @@ void func_800DAF6C(void) {
     M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1_9 + 8);
     M2C_FIELD(temp_v1_9, s32 *, 0) = 0xF2000000;
     M2C_FIELD(temp_v1_9, s32 *, 4) = 0x3C03C;
-    if (var_a2 != NULL) {
+    if (spriteNode != NULL) {
         do {
-            temp_s0 = M2C_FIELD(var_a2, M2C_UNK **, 0x48);
-            if (M2C_FIELD(var_a2, u16 *, 0x46) == 0xA) {
-                drawPaletteSprite(var_a2 + 0x10, M2C_FIELD(var_a2, u8 *, 0x58), var_a2);
+            nextSpriteNode = M2C_FIELD(spriteNode, M2C_UNK **, 0x48);
+            if (M2C_FIELD(spriteNode, u16 *, 0x46) == 0xA) {
+                drawPaletteSprite(spriteNode + 0x10, M2C_FIELD(spriteNode, u8 *, 0x58), spriteNode);
             }
-            var_a2 = temp_s0;
-        } while (var_a2 != NULL);
+            spriteNode = nextSpriteNode;
+        } while (spriteNode != NULL);
     }
     if ((D_800FFCD0 != 0) && (D_8010FB6A > 0)) {
         temp_v1_10 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
@@ -223,39 +223,39 @@ void func_800DAF6C(void) {
         M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v0_4 + 8);
         M2C_FIELD(temp_v0_4, s32 *, 0) = 0xE7000000;
         M2C_FIELD(temp_v0_4, s32 *, 4) = 0;
-        temp_s0_2 = M2C_FIELD(renderState, s32 *, 0x11308);
-        M2C_FIELD(renderState, s32 *, 0x11308) = (s32) (temp_s0_2 + 0x40);
+        matrixSlotAddr = M2C_FIELD(renderState, s32 *, 0x11308);
+        M2C_FIELD(renderState, s32 *, 0x11308) = (s32) (matrixSlotAddr + 0x40);
         if (D_8010045B == 0) {
-            sp20[0] = D_8010FB76 * 0x10;
-            sp20[1] = D_8010FB7A * 0x10;
-            sp20[2] = D_8010FB7E * 0x10;
-            sp10[0] = D_8010FB6C << 0x10;
-            sp10[1] = D_8010FB6E << 0x10;
-            var_v0 = D_8010FB70 << 0x10;
+            matrixScale[0] = D_8010FB76 * 0x10;
+            matrixScale[1] = D_8010FB7A * 0x10;
+            matrixScale[2] = D_8010FB7E * 0x10;
+            matrixPos[0] = D_8010FB6C << 0x10;
+            matrixPos[1] = D_8010FB6E << 0x10;
+            matrixPosZ = D_8010FB70 << 0x10;
         } else {
-            sp20[0] = D_8010FB8A * 0x10;
-            sp20[1] = D_8010FB8E * 0x10;
-            sp20[2] = D_8010FB92 * 0x10;
-            sp10[0] = D_8010FB80 << 0x10;
-            sp10[1] = D_8010FB82 << 0x10;
-            var_v0 = D_8010FB84 << 0x10;
+            matrixScale[0] = D_8010FB8A * 0x10;
+            matrixScale[1] = D_8010FB8E * 0x10;
+            matrixScale[2] = D_8010FB92 * 0x10;
+            matrixPos[0] = D_8010FB80 << 0x10;
+            matrixPos[1] = D_8010FB82 << 0x10;
+            matrixPosZ = D_8010FB84 << 0x10;
         }
-        sp10[2] = var_v0;
-        sp28[2] = 0x118;
-        sp28[1] = 0x118;
-        sp28[0] = 0x118;
-        buildTransformMatrix(sp10, sp20, sp28, temp_s0_2);
-        temp_s1 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
-        M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_s1 + 8);
-        M2C_FIELD(temp_s1, s32 *, 0) = 0x01040040;
-        temp_s0_3 = osVirtualToPhysical(temp_s0_2);
-        M2C_FIELD(temp_s1, s32 *, 4) = (s32) ((temp_s0_3 - osVirtualToPhysical(M2C_FIELD(&gfxCursor, s32 *, 0x1C))) + 0x01000000);
-        void *tex50 = D_8010FB50;
-        if (tex50 != NULL) {
+        matrixPos[2] = matrixPosZ;
+        matrixSize[2] = 0x118;
+        matrixSize[1] = 0x118;
+        matrixSize[0] = 0x118;
+        buildTransformMatrix(matrixPos, matrixScale, matrixSize, matrixSlotAddr);
+        gfxMatrixCmd = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
+        M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (gfxMatrixCmd + 8);
+        M2C_FIELD(gfxMatrixCmd, s32 *, 0) = 0x01040040;
+        matrixPhysAddr = osVirtualToPhysical(matrixSlotAddr);
+        M2C_FIELD(gfxMatrixCmd, s32 *, 4) = (s32) ((matrixPhysAddr - osVirtualToPhysical(M2C_FIELD(&gfxCursor, s32 *, 0x1C))) + 0x01000000);
+        void *texA = D_8010FB50;
+        if (texA != NULL) {
             temp_v1_22 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
             M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1_22 + 8);
             M2C_FIELD(temp_v1_22, s32 *, 0) = 0xFD500000;
-            M2C_FIELD(temp_v1_22, s32 *, 4) = (s32) tex50;
+            M2C_FIELD(temp_v1_22, s32 *, 4) = (s32) texA;
             temp_v1_23 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
             M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1_23 + 8);
             M2C_FIELD(temp_v1_23, s32 *, 0) = 0xF5500000;
@@ -285,12 +285,12 @@ void func_800DAF6C(void) {
             M2C_FIELD(temp_v1_29, s32 *, 0) = 0x06000000;
             M2C_FIELD(temp_v1_29, M2C_UNK **, 4) = &D_801002B8;
         }
-        void *tex54 = D_8010FB54;
-        if (tex54 != NULL) {
+        void *texB = D_8010FB54;
+        if (texB != NULL) {
             temp_v1_30 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
             M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1_30 + 8);
             M2C_FIELD(temp_v1_30, s32 *, 0) = 0xFD500000;
-            M2C_FIELD(temp_v1_30, s32 *, 4) = (s32) tex54;
+            M2C_FIELD(temp_v1_30, s32 *, 4) = (s32) texB;
             temp_v1_31 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
             M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1_31 + 8);
             M2C_FIELD(temp_v1_31, s32 *, 0) = 0xF5500000;
@@ -320,12 +320,12 @@ void func_800DAF6C(void) {
             M2C_FIELD(temp_v1_37, s32 *, 0) = 0x06000000;
             M2C_FIELD(temp_v1_37, M2C_UNK **, 4) = &D_80100310;
         }
-        void *tex58 = D_8010FB58;
-        if (tex58 != NULL) {
+        void *texC = D_8010FB58;
+        if (texC != NULL) {
             temp_v1_38 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
             M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1_38 + 8);
             M2C_FIELD(temp_v1_38, s32 *, 0) = 0xFD500000;
-            M2C_FIELD(temp_v1_38, s32 *, 4) = (s32) tex58;
+            M2C_FIELD(temp_v1_38, s32 *, 4) = (s32) texC;
             temp_v1_39 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
             M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1_39 + 8);
             M2C_FIELD(temp_v1_39, s32 *, 0) = 0xF5500000;

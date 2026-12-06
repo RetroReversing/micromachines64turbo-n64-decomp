@@ -29,7 +29,7 @@ s32 func_8006134C();
 s32 func_80065018();
 s32 func_80067540();
 s32 updateAllObjectPoses();
-s32 func_800DAF6C();
+s32 drawMinimapOverlay();
 s32 updateEnvVectors();
 s32 queueMarkedSlotsForSort();
 s32 func_800E26A8();
@@ -73,7 +73,7 @@ void drawSceneFrame(void) {
     sortDrawQueueByDepth();
     func_800E26F8();
     func_80130EA8();
-    func_800DAF6C();
+    drawMinimapOverlay();
     if (D_800B8640 != 0) {
         func_8006134C();
     }
