@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 
 s32 fixedSin12();
 void func_8004B210();
-void func_80054190();
+void updateRacerModeHandler();
 void func_8006EA0C();
 void setObjectSize();
 extern u16 viewCamera[];
@@ -79,6 +79,6 @@ void updateRaceObjectAnim(void *arg0) {
     (*(s16 *)((s8 *)arg0 + 0x176 + ((shifted << 30) >> 30))) = remaining;
     }
     if ((remaining << 0x10) == 0) {
-        func_80054190(arg0);
+        updateRacerModeHandler(arg0);
     }
 }

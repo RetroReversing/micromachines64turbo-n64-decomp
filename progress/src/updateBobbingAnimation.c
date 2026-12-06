@@ -7,7 +7,7 @@ extern s32 D_801252A0;
 extern s8 D_801252E6;
 void playSfxAtPosition(s32, s32, s32, void *);
 s32 fixedSin12(s32);
-void func_80054190(void *);
+void updateRacerModeHandler(void *);
 
 /* Advances a bobbing object's animation phase and motion table, and updates its height, tilt and offset from fixed-point sine. */ void updateBobbingAnimation(void *object) {
     struct { MotionTable10 a; s32 pad; MotionTable10 b; } sp;
@@ -108,6 +108,6 @@ void func_80054190(void *);
     phase = (u16)*(s16 *)((s8 *)object + 0x16E) + 1;
     *(s16 *)((s8 *)object + 0x16E) = phase;
     if (phase == 0x5A) {
-        func_80054190(object);
+        updateRacerModeHandler(object);
     }
 }

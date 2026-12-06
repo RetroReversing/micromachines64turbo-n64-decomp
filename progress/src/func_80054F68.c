@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80054190(void *);         /* extern */
+M2C_UNK updateRacerModeHandler(void *);         /* extern */
 
 void func_80054F68(void *arg0) {
     s16 temp_a0;
@@ -35,6 +35,6 @@ void func_80054F68(void *arg0) {
     temp_v0_2 = M2C_FIELD(arg0, u16 *, 0x16E) - 1;
     M2C_FIELD(arg0, u16 *, 0x16E) = temp_v0_2;
     if ((temp_v0_2 << 0x10) == 0) {
-        func_80054190(arg0);
+        updateRacerModeHandler(arg0);
     }
 }

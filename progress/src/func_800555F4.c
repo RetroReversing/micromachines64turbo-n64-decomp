@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 fixedSin12();
-s32 func_80054190();
-s32 func_800554E4();
+s32 updateRacerModeHandler();
+s32 integrateRacerPosition();
 
 void func_800555F4(void *arg0) {
     s32 temp_v0_2;
     u16 temp_v0;
 
-    func_800554E4(arg0, M2C_FIELD(arg0, s16 *, 0x16C));
+    integrateRacerPosition(arg0, M2C_FIELD(arg0, s16 *, 0x16C));
     if (M2C_FIELD(arg0, s16 *, 0x168) == 0) {
         M2C_FIELD(arg0, s32 *, 0x28) = (s32) ((fixedSin12(M2C_FIELD(arg0, s16 *, 0x16A)) / 512) + M2C_FIELD(arg0, s32 *, 0x28));
         M2C_FIELD(arg0, s16 *, 0x16A) = (s16) ((u16) M2C_FIELD(arg0, s16 *, 0x16A) + 0x320);
@@ -34,7 +34,7 @@ void func_800555F4(void *arg0) {
         temp_v0_2 = M2C_FIELD(arg0, s32 *, 0x28) - 0x64;
         M2C_FIELD(arg0, s32 *, 0x28) = temp_v0_2;
         if (temp_v0_2 < M2C_FIELD(arg0, s32 *, 0x170)) {
-            func_80054190(arg0);
+            updateRacerModeHandler(arg0);
         }
     }
 }

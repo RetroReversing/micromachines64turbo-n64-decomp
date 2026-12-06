@@ -33,7 +33,7 @@ s32 updateRacerStartPhase();
 s32 updateEffectEmitter();
 s32 func_80054F68();
 s32 updateRaceObjectAnim();
-s32 func_800553BC();
+s32 updateRacerBobEffect();
 s32 func_800555F4();
 s32 updateBobbingAnimation();
 s32 updateRacerDynamics();
@@ -111,7 +111,7 @@ extern u32 racerPairDistance[][8];
                     updateRaceObjectAnim(raceObject);
                     break;
                 case 7:
-                    func_800553BC(raceObject);
+                    updateRacerBobEffect(raceObject);
                     break;
                 case 8:
                     func_800555F4(raceObject);

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800554E4(void *arg0, s32 arg1) {
+void integrateRacerPosition(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s32 *, 0) = (s32) (((s32) (arg1 * M2C_FIELD(arg0, s16 *, 0x174)) / 16) + M2C_FIELD(arg0, s32 *, 0));
     M2C_FIELD(arg0, s32 *, 4) = (s32) (((s32) (arg1 * M2C_FIELD(arg0, s16 *, 0x176)) / 16) + M2C_FIELD(arg0, s32 *, 4));
     M2C_FIELD(arg0, s32 *, 8) = (s32) (((s32) (arg1 * M2C_FIELD(arg0, s16 *, 0x178)) / 16) + M2C_FIELD(arg0, s32 *, 8));

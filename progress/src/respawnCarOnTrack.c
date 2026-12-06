@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
 M2C_UNK queueSfxSlot(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_80038B7C(void *);                      /* extern */
-M2C_UNK func_80054190();                            /* extern */
+M2C_UNK updateRacerModeHandler();                            /* extern */
 M2C_UNK func_8005FE90(s32, s32, s32, M2C_UNK, s32); /* extern */
 M2C_UNK func_800603A8(s16, s16, s16, M2C_UNK);      /* extern */
 M2C_UNK func_80060BE8(void *, M2C_UNK, M2C_UNK);    /* extern */
@@ -40,7 +40,7 @@ int abs(int);
 
     if ((M2C_FIELD(car, u8 *, 0x9D) == 0) && (M2C_FIELD(car, u8 *, 0x12C) == 0) && (racePhysicsActive != 0)) {
         if (M2C_FIELD(car, u16 *, 0x160) != 0) {
-            func_80054190();
+            updateRacerModeHandler();
         }
         func_8006EE30(car);
         if (M2C_FIELD(car, u16 *, 0x24A) == 1) {

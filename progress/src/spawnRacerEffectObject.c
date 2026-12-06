@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 void *func_800CE9D0();                              /* extern */
 extern M2C_UNK func_800D3CAC;
 
-void func_800D3D00(void *arg0) {
+void spawnRacerEffectObject(void *arg0) {
     void *temp_v0;
 
     temp_v0 = func_800CE9D0();

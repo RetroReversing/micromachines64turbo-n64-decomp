@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK playSfxAtPosition(M2C_UNK, s16, M2C_UNK, void *); /* extern */
 M2C_UNK updateRaceObjectMarker(void *, void *);              /* extern */
 M2C_UNK func_8004817C(void *);                      /* extern */
-M2C_UNK func_80054190(void *);                      /* extern */
+M2C_UNK updateRacerModeHandler(void *);                      /* extern */
 M2C_UNK func_80060BE8(void *, M2C_UNK, M2C_UNK);    /* extern */
 M2C_UNK func_800D0AF0(void *);                      /* extern */
 extern u8 altSoundMode;
@@ -91,6 +91,6 @@ void updateRacerDynamics(void *racer) {
     frameCounter = M2C_FIELD(racer, u16 *, 0x168) + 1;
     M2C_FIELD(racer, u16 *, 0x168) = frameCounter;
     if ((s16) frameCounter == 0x2328) {
-        func_80054190(racer);
+        updateRacerModeHandler(racer);
     }
 }
