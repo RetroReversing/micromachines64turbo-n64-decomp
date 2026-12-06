@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,24 +11,41 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+/* Track marker object: steps along the track table and aims at the next track point.
+ * The track indices live at 0x7C-0x80. */
+typedef struct TrackMarker {
+    u8 pad00[0x46];
+    s16 unk46;
+    u8 pad48[4];
+    s32 racer;
+    u8 pad50[0x2C];
+    u16 firstIndex;
+    u16 curIndex;
+    u16 lastIndex;
+    u16 heading;
+    s16 unk84;
+    u8 unk86;
+} TrackMarker;
+
 void *allocObjectNode();                              /* extern */
 M2C_UNK advanceTrackMarker(void *);                      /* extern */
 
-void *createRacerObject(s32 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4) {
-    void *var_s0;
+/* Allocates a track marker for racer and sets its track range, flags and first step. Returns the marker, or NULL when allocation fails. */
+void *createRacerObject(s32 racer, s16 firstIndex, s16 lastIndex, s16 value84, u8 value86) {
+    TrackMarker *marker;
 
-    if (arg0 != 0) {
-        var_s0 = allocObjectNode();
-        if (var_s0 != NULL) {
-            M2C_FIELD(var_s0, s16 *, 0x7C) = arg1;
-            M2C_FIELD(var_s0, s16 *, 0x7E) = arg1;
-            M2C_FIELD(var_s0, s16 *, 0x80) = arg2;
-            M2C_FIELD(var_s0, s32 *, 0x4C) = arg0;
-            M2C_FIELD(var_s0, s16 *, 0x84) = arg3;
-            M2C_FIELD(var_s0, u8 *, 0x86) = arg4;
-            M2C_FIELD(var_s0, s16 *, 0x46) = 0xF;
-            advanceTrackMarker(var_s0);
+    if (racer != 0) {
+        marker = allocObjectNode();
+        if (marker != NULL) {
+            marker->firstIndex = firstIndex;
+            marker->curIndex = firstIndex;
+            marker->lastIndex = lastIndex;
+            marker->racer = racer;
+            marker->unk84 = value84;
+            marker->unk86 = value86;
+            marker->unk46 = 0xF;
+            advanceTrackMarker(marker);
         }
     }
-    return var_s0;
+    return marker;
 }
