@@ -83,7 +83,7 @@ void func_802321FC_code_8022EED0(void) {
         scale[0] = scale[1] = scale[2] = 128;
         buildTransformMatrix(pos, rotation, scale, matrix);
         MATRIX_CMD(matrix);
-        drawObjectParts((SceneryModel *)((u8 *)D_8024C2E0 + (((off - i) << 2) + i) * 16));
+        drawObjectParts((SceneryModel *)((u8 *)D_8024C2E0 + (((off - index) << 2) + index) * 16));
         if ((u16)(i - 7) < 4) {
             CMD(0x06000000, &D_30002C0);
         }
@@ -164,9 +164,9 @@ void func_802321FC_code_8022EED0(void) {
             }
             break;
         four_models: {
-            u32 k;
-            s32 caseOff = (u16)i * 20;
-            for (k = 0; (u16)k != 4; ++k) {
+            u32 k = 0;
+            for (; (u16)k != 4; ++k) {
+                s32 caseOff = (u16)i * 20;
                 m = D_8024C2E0 + MODEL(caseOff) + (u16)k;
                 if (SPECIAL(m)) {
                     emitTextureLoadDl(0);

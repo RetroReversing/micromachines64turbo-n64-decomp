@@ -19,11 +19,13 @@ extern f32 m2c_fbits;
 M2C_UNK osRecvMesg(s32, s16 **, M2C_UNK);           /* extern */
 extern s32 scClient;
 
-void func_80090AEC(void) {
-    s16 *sp10;
+/* Blocks on the sc client's message queue until a message whose first word is 1 arrives,
+ * draining each extra message with a non-blocking receive. */
+void scWaitForReadyMsg(void) {
+    s16 *msg;
 
     do {
-        osRecvMesg(scClient + 8, &sp10, 1);
+        osRecvMesg(scClient + 8, &msg, 1);
         osRecvMesg(scClient + 8, NULL, 0);
-    } while (*sp10 != 1);
+    } while (*msg != 1);
 }
