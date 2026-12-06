@@ -25,7 +25,7 @@ void updateLapDigit(s32); /* matched callee */
 void func_80066D1C(void); /* matched callee */
 void func_8006EE30(void *); /* matched callee */
 void startRaceSplitDisplay(void); /* matched callee */
-void func_800D07F8(s32, s32, s32); /* matched callee */
+void scheduleObjectCallback(s32, s32, s32); /* matched callee */
 void spawnRacerJitterEffect(s32); /* matched callee */
 void showRacerNameBanner(s32); /* matched callee */
 void spawnRaceMessage(s16); /* matched callee */
@@ -124,8 +124,8 @@ extern M2C_UNK func_800D17AC;
                                         }
                                     }
                                     spawnRaceMessage(0);
-                                    func_800D07F8(0x19A, (s32) &func_800D17AC, 0);
-                                    func_800D07F8(0x1A4, (s32) &func_8003EF4C, 0);
+                                    scheduleObjectCallback(0x19A, (s32) &func_800D17AC, 0);
+                                    scheduleObjectCallback(0x1A4, (s32) &func_8003EF4C, 0);
                                     setRacerTrackProbes(&cameraState, 0x190, 0x190, 0x200, 0x78);
                                     func_80040628(arg0);
                                 }
@@ -147,8 +147,8 @@ extern M2C_UNK func_800D17AC;
                                 M2C_FIELD(arg0, s16 *, 0x248) = finishPos;
                                 if (finishPos == placeNum) {
                                     assignRacerPlaces();
-                                    func_800D07F8(0x136, (s32) &func_800D17AC, 0);
-                                    func_800D07F8(0x140, (s32) &func_8003EF4C, 0);
+                                    scheduleObjectCallback(0x136, (s32) &func_800D17AC, 0);
+                                    scheduleObjectCallback(0x140, (s32) &func_8003EF4C, 0);
                                 }
                             }
                         }

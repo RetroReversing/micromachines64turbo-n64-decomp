@@ -12,16 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *popFreeObjectNode();                              /* extern */
-extern M2C_UNK func_800D07AC;
+M2C_UNK freeObjectNode();                            /* extern */
 
-void func_800D07F8(s32 arg0, s32 arg1, s32 arg2) {
-    void *temp_v0;
+void runScheduledCallback(void *arg0) {
+    s32 temp_v0;
 
-    temp_v0 = popFreeObjectNode();
-    M2C_FIELD(temp_v0, s16 *, 0) = 8;
-    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &func_800D07AC;
-    M2C_FIELD(temp_v0, s32 *, 0x10) = arg0;
-    M2C_FIELD(temp_v0, s32 *, 0xC) = arg1;
-    M2C_FIELD(temp_v0, s32 *, 0x14) = arg2;
+    temp_v0 = M2C_FIELD(arg0, s32 *, 0x10) - 1;
+    M2C_FIELD(arg0, s32 *, 0x10) = temp_v0;
+    if (temp_v0 == 0) {
+        freeObjectNode();
+        M2C_FIELD(arg0, M2C_UNK (**)(s32), 0xC)(M2C_FIELD(arg0, s32 *, 0x14));
+    }
 }

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 playSfxAtPosition();
-s32 func_800D07F8();
+s32 scheduleObjectCallback();
 s32 func_800D1954();
 extern s32 raceMode;
 extern u8 altSoundMode;
@@ -80,7 +80,7 @@ void updateRacerStartSpeeds(void) {
           block_16:
           (*(s32 *)((s8 *)racer + 0x1D0)) = 0;
           (*(s32 *)((s8 *)racer + 0x1D4)) = 0xF;
-          func_800D07F8(0x32, &func_8003D7D4, (*(s16 *)((s8 *)racer + 0x216)));
+          scheduleObjectCallback(0x32, &func_8003D7D4, (*(s16 *)((s8 *)racer + 0x216)));
           index += 1;
         } else {
           goto block_20;

@@ -17,7 +17,7 @@ s32 updateRacerTrackState(void *);                      /* extern */
 s32 placeRacersOnGrid();                            /* extern */
 s32 pollRaceStartGate(void *);                          /* extern */
 s32 recycleListNode(void *);                      /* extern */
-s32 func_800D07F8(s32, s32 *, s16);     /* extern */
+s32 scheduleObjectCallback(s32, s32 *, s16);     /* extern */
 s32 setCameraTarget(s32 *, s32, s32, s32);    /* extern */
 extern s32 raceMode;
 extern s32 currentRacerIndex;
@@ -88,7 +88,7 @@ block_15:
     }
     if ((s16) (*(u16 *)((s8 *)racer + 0x16E)) <= 0) {
         if ((*(u8 *)((s8 *)racer + 0x12E)) == 0) {
-            func_800D07F8(2, &func_80054B20, (*(s16 *)((s8 *)racer + 0x216)));
+            scheduleObjectCallback(2, &func_80054B20, (*(s16 *)((s8 *)racer + 0x216)));
             (*(s16 *)((s8 *)racer + 0x160)) = 0;
             return;
         }
