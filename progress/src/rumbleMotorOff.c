@@ -18,12 +18,12 @@ extern M2C_UNK gRumbleRequestQueue;
 extern M2C_UNK gRumbleReplyQueue;
 extern u8 rumbleRequestBuffer[];
 
-void rumbleMotorOff(s32 arg0) {
-    M2C_UNK sp10;
+/* Sends a motor-off request for the given rumble channel to the rumble thread and waits for its reply. */ void rumbleMotorOff(s32 channel) {
+    M2C_UNK reply;
 
     M2C_FIELD(rumbleRequestBuffer, s8 *, 0) = 0;
     M2C_FIELD(rumbleRequestBuffer, s32 *, -0xC) = 0;
-    M2C_FIELD(rumbleRequestBuffer, s32 *, -8) = arg0;
+    M2C_FIELD(rumbleRequestBuffer, s32 *, -8) = channel;
     osSendMesg(&gRumbleRequestQueue, rumbleRequestBuffer - 0xC, 1);
-    osRecvMesg(&gRumbleReplyQueue, &sp10, 1);
+    osRecvMesg(&gRumbleReplyQueue, &reply, 1);
 }
