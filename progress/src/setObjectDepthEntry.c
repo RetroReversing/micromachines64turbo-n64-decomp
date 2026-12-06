@@ -15,6 +15,6 @@ typedef s32 M2C_UNK32;
 s32 getSortEntryIndex();                                /* extern */
 extern f32 objectDepthTable[];
 
-void func_800E2F88(s32 arg0, s32 arg1) {
-    objectDepthTable[getSortEntryIndex(arg0, arg1)] = (f32) arg1;
+/* Stores a depth value in objectDepthTable at the sort index derived from the object's address. */ void setObjectDepthEntry(s32 object, s32 depth) {
+    objectDepthTable[getSortEntryIndex(object, depth)] = (f32) depth;
 }
