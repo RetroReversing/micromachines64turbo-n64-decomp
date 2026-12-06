@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 playSfxAtPosition(s32, s32, s32, void *); /* extern */
 s16 startPositionalSound(s16, s32, s32, s32, void *); /* extern */
 s32 updateSoundChannelVolume(s16, void *, s32);            /* extern */
-s32 func_8003D780(void *, s32);                 /* extern */
+s32 decrementRacerCounter(void *, s32);                 /* extern */
 s32 approachHeadingSpeed(void *, void *, s32, s32); /* extern */
 s32 func_8003F7B8();                                /* extern */
 s32 func_80040FD8(void *);                      /* extern */
@@ -344,7 +344,7 @@ block_116:
         break;
     case 46:
         if (((*(s16 *)((s8 *)arg0 + 0x120)) != 0) && ((*(u8 *)((s8 *)arg0 + 0x99)) != 0)) {
-            func_8003D780(arg0, temp_a1);
+            decrementRacerCounter(arg0, temp_a1);
             (*(s8 *)((s8 *)arg0 + 0xA0)) = 1;
         }
         break;

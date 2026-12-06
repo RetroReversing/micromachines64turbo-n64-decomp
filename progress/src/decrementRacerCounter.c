@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
 extern u8 cheatToggle5;
 
-void func_8003D780(void *arg0) {
-    u16 var_v0;
+/* Decrements the racer's counter at +0x40 (a larger step when cheatToggle5 is set) and plays a sound at its position. */ void decrementRacerCounter(void *racer) {
+    u16 newCounter;
 
     if (cheatToggle5 != 0) {
-        var_v0 = M2C_FIELD(arg0, u16 *, 0x40) - 0x1450;
+        newCounter = M2C_FIELD(racer, u16 *, 0x40) - 0x1450;
     } else {
-        var_v0 = M2C_FIELD(arg0, u16 *, 0x40) - 0xA28;
+        newCounter = M2C_FIELD(racer, u16 *, 0x40) - 0xA28;
     }
-    M2C_FIELD(arg0, u16 *, 0x40) = var_v0;
-    playSfxAtPosition(6, 0, 0x5A, arg0 + 0xD4);
+    M2C_FIELD(racer, u16 *, 0x40) = newCounter;
+    playSfxAtPosition(6, 0, 0x5A, racer + 0xD4);
 }

@@ -1,7 +1,7 @@
 void *getPadInput(void);
 void releaseSlotFade(s16);
 void updateSoundChannelVolume(s16, void *, s16);
-void func_8003D780(void *);
+void decrementRacerCounter(void *);
 s32 atan2Angle(s32, s32);
 void captureTimeBase(void);
 s32 func_800685BC(s32);
@@ -321,7 +321,7 @@ void updatePlayerRacerInput(void *arg0)
       {
         do
         {
-          func_8003D780(arg0);
+          decrementRacerCounter(arg0);
         }
         while (0);
       }
