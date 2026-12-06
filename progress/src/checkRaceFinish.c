@@ -22,7 +22,7 @@ void *func_800CE9D0();
 s32 findLeaderAndLastPlace();
 s32 assignStartGridSlot();
 s32 func_800D0308();
-s32 func_800D0374();
+s32 resetRacerRespawn();
 s32 func_800D065C();
 s32 showRacerNameBanner();
 s32 spawnRaceMessage();
@@ -56,7 +56,7 @@ void checkRaceFinish(void) {
             func_800531E8(placings[1]);
             func_800531E8(placings[0]);
             if (placings[1] != placings[0]) {
-                func_800D0374(placings[1]);
+                resetRacerRespawn(placings[1]);
                 if (gRacerCount >= 3) {
                     assignStartGridSlot(placings[1]);
                 }

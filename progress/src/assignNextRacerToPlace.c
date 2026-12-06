@@ -14,7 +14,7 @@ extern u8 D_802082D7[];
 extern u8 D_802082D8;
 s32 func_80066C60(s32);
 s32 func_80066D1C();
-s32 func_800D0374(u32);
+s32 resetRacerRespawn(u32);
 s32 showRacerNameBanner(u32);
 s32 spawnRaceMessage(s32);
 s32 func_800D14CC();
@@ -86,7 +86,7 @@ void assignNextRacerToPlace(void *playerObj)
                         candidateObj = (u8 *) (raceObjects + racerIdx * 0x270);
                         if ((*((u16 *) inline_fn((s8 *) candidateObj, 0x12E))) == 0)
                         {
-                            func_800D0374(racerIdx);
+                            resetRacerRespawn(racerIdx);
                             block_20:
 
                         }
