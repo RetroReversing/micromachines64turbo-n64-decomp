@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern M2C_UNK trackMarkerTable;
-extern s16 D_800BE272;
+extern s16 trackMarkerParam0;
 extern s16 D_800BE274;
 
-void initTrackMarkerData(void) {
+/* Fills the track marker table with this track's checkpoint values: each marker stores three s16 fields, with the third set to 0 for its first entry. */ void initTrackMarkerData(void) {
     M2C_FIELD(&trackMarkerTable, s16 *, 0) = 0x21C;
-    D_800BE272 = 0xEE7;
+    trackMarkerParam0 = 0xEE7;
     D_800BE274 = -0xE1;
     M2C_FIELD(&trackMarkerTable, s16 *, 8) = 0xE8;
     M2C_FIELD(&trackMarkerTable, s16 *, 0xA) = 0x8CC;
