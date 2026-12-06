@@ -4,7 +4,7 @@ s32 startMenuAnim(void *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 s32 func_80225218_code_80222D60();
 s32 func_80225388_code_80222D60();
 s32 resetHudSlots();
-s32 func_8023E110();
+s32 countRacerFlaggedEntries();
 extern void *gameState;
 extern s32 D_80096B14;
 extern char selectCursor[];
@@ -25,7 +25,7 @@ extern char D_802288C0[];
   startMenuAnim(selectCursor + 6, 1, 0xF, 0, -0x15E, 0, 1);
   startMenuAnim(selectCursor + 7, 0, 1, 0, 0, 0, 0);
   entry = 0;
-  func_8023E110();
+  countRacerFlaggedEntries();
   entryCount = *((u8 *) (((s8 *) gameState) + 0x84));
   if (entryCount > 0)
   {

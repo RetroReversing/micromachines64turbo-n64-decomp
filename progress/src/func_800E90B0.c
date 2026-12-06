@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK resetGameStateIfNeeded(M2C_UNK);                     /* extern */
-M2C_UNK func_8023E110();                            /* extern */
+M2C_UNK countRacerFlaggedEntries();                            /* extern */
 
 void func_800E90B0(void) {
     resetGameStateIfNeeded(0);
-    func_8023E110();
+    countRacerFlaggedEntries();
 }
