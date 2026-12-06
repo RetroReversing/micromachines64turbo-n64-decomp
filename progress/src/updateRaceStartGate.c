@@ -1,7 +1,7 @@
 s32 resetRaceStartGate();
 extern u8 racePhysicsActive;
 extern s32 racerSlotCount;
-extern s8 D_80108740;
+extern s8 gRaceOverlayBssStart;
 extern u8 gRaceResetPending;
 extern char transformSlots[];
 extern char raceObjects[];
@@ -86,5 +86,5 @@ block_25:
     *(s16 *) ((s8 *) racerInput + 0x12) = 0;
     *(s16 *) ((s8 *) racerInput + 0x14) = 0;
   }
-  D_80108740 = (*(const s32 *) ((s8 *) racerState + 0x34) & 0xFFFF0000) == 0;
+  gRaceOverlayBssStart = (*(const s32 *) ((s8 *) racerState + 0x34) & 0xFFFF0000) == 0;
 }

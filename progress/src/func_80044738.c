@@ -3,11 +3,11 @@ s32 bzero();
 s32 dmaRomToRam();
 s32 osInvalDCache();
 s32 osInvalICache();
-extern char D_8012C880[];
+extern char gRaceOverlayBssEnd[];
 extern char D_80130FA0[];
 extern char D_80130FE6[];
 extern char D_801328D0[];
-extern char D_B00B13F0[];
+extern char gRaceOverlayRomEnd[];
 extern char D_B00B7440[];
 extern s32 func_8012C910;
 
@@ -21,7 +21,7 @@ void func_80044738(void) {
         do { goto loop_goto_1; } while (0);
     }
     osInvalDCache(D_80130FA0, D_80130FE6 - (s32) &D_80130FA0);
-    dmaRomToRam(D_B00B13F0, D_8012C880, D_B00B7440 - (s32) &D_B00B13F0);
+    dmaRomToRam(gRaceOverlayRomEnd, gRaceOverlayBssEnd, D_B00B7440 - (s32) &gRaceOverlayRomEnd);
     {
         extern char D_801328d0[];
         bzero(D_801328D0, (s32) D_801328d0 - (s32) &D_801328D0);

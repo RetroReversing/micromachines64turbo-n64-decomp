@@ -19,7 +19,7 @@ s32 fixedSin12(s32);                             /* extern */
 M2C_UNK updateRacerProximityCheck(void *);                      /* extern */
 extern s32 raceHudPage;
 extern u8 racePhysicsActive;
-extern u8 D_80108740;
+extern u8 gRaceOverlayBssStart;
 
 /* Per-frame update of a racer's forward speed, steering angle and spin/recovery timer; calls the surface effect update at the end. */ void updateRacerSpeed(void *racer) {
     s32 angleDelta;
@@ -49,7 +49,7 @@ extern u8 D_80108740;
         angleDelta = M2C_FIELD(racer, u16 *, 0x166);
         temp_lo = (u32) ((s8 *)((char *)racer + 0xF4));
         if (M2C_FIELD(racer, u16 *, 0x162) == 0x1A) {
-            if (D_80108740 != 0) {
+            if (gRaceOverlayBssStart != 0) {
                 if (raceHudPage == 0xD) {
                     angleDelta = 8;
                 }

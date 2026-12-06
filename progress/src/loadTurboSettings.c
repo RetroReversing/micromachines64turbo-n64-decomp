@@ -19,7 +19,7 @@ extern M2C_UNK D_80026708;
 extern M2C_UNK gTurboSettings;
 extern s32 romReadPos;
 
-/* Opens TurboSettings.c from the 64DD disk, then reads five numeric parameters from it into gTurboSettings. */ void loadTurboSettings(void) {
+void loadTurboSettings(void) {
     romReadPos = func_80028B4C(&D_80026708, 0, 0);
     M2C_FIELD(&gTurboSettings, s32 *, 0) = readRomTextParam(0x3B);
     M2C_FIELD(&gTurboSettings, s32 *, 4) = readRomTextParam(0x3B);

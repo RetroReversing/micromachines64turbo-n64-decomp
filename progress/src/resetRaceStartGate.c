@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s8 D_80108740;
+extern s8 gRaceOverlayBssStart;
 extern s8 gRaceResetPending;
 extern s32 D_802028C0;
 extern s32 D_802028C2;
@@ -35,6 +35,6 @@ extern s32 D_802028C4;
     (*(s16 *)((s8 *)ownerPos + 0x10)) = 0;
     (*(s16 *)((s8 *)ownerPos + 0x12)) = 0;
     (*(s16 *)((s8 *)ownerPos + 0x14)) = 0;
-    D_80108740 = 0;
+    gRaceOverlayBssStart = 0;
     gRaceResetPending = 0;
 }

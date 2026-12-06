@@ -32,7 +32,7 @@ typedef struct Obj
 s32 spawnSceneObject(s32, void *, void *, s16, u16, u8);
 Obj *func_800CE9D0(void);
 void resetRaceStartGate(void *);
-extern Quad D_800CD350;
+extern Quad gRaceOverlayRam;
 extern Quad D_800CD358;
 extern s32 raceStartGateSlot;
 extern void updateRaceStartGate(void);
@@ -43,7 +43,7 @@ extern void updateRaceStartGate(void);
   Quad gateOrigin;
   Obj *gate;
   s32 slotId;
-  gateAngles = D_800CD350;
+  gateAngles = gRaceOverlayRam;
   gateOrigin = D_800CD358;
   gate = func_800CE9D0();
   gate->kind = 0xA;

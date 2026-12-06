@@ -31,7 +31,7 @@ extern s32 racerSlotCount;
 extern s32 gridRotation;
 extern s16 D_800BD398;
 extern s8 cameraLeashEnabled;
-extern u8 D_80108740;
+extern u8 gRaceOverlayBssStart;
 extern s32 raceStartGateSlot;
 extern s32 D_8012509C;
 extern s32 cameraState;
@@ -127,7 +127,7 @@ void func_800CF388(void *arg0) {
                 i += 1;
             } while (i < raceObjectCount);
         }
-        if ((raceHudPage == 0xD) && (*((s16 *)((s8 *)&D_802028C2 + (raceStartGateSlot * 0x54))) >= 0xABC) && (D_80108740 == 0)) {
+        if ((raceHudPage == 0xD) && (*((s16 *)((s8 *)&D_802028C2 + (raceStartGateSlot * 0x54))) >= 0xABC) && (gRaceOverlayBssStart == 0)) {
             findTrackCellById(sp10, 0x75);
             var_s5 = 0x75;
             var_s6 = (*(u16 *)((s8 *)(*(s32 **)((s8 *)var_s4 + 0x10)) + 0x13E));
