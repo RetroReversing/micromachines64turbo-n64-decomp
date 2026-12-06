@@ -20,7 +20,7 @@ typedef struct { u8 b[0xC]; } Item;
 typedef struct { u8 pad[0x39A]; Item items[(0x510 - 0x39A) / 0xC]; u8 tail[0x510 - 0x39A - ((0x510 - 0x39A) / 0xC) * 0xC]; } Player;
 typedef struct { u8 pad[0xA8]; Player players[8]; u8 pad2[0x2980 - 0xA8 - 0x510 * 8]; struct { u8 pad[0xA]; u8 idx; u8 rest[5]; } slots[4]; } Game;
 M2C_UNK drawHudText(void *, M2C_UNK *, M2C_UNK);  /* extern */
-void *func_80058C7C(s32, s32);                      /* extern */
+void *getRacerValue(s32, s32);                      /* extern */
 void *getHudString();                  /* extern */
 M2C_UNK sprintf(void *, M2C_UNK *, void *, void *, void *, void *, void *); /* extern */
 extern Game *gameState;
@@ -43,7 +43,7 @@ extern M2C_UNK itemDetailFormat;
     item = &gameState->players[gameState->slots[localPlayerSlot].idx].items[itemIndex];
     if (M2C_FIELD(itemHudState, u8 *, 0) != 0) {
         M2C_FIELD(itemHudState, s8 *, -0x592) = 0;
-        drawHudText(func_80058C7C(itemIndex, itemIndex), itemHudState - 0x5B1, 0);
+        drawHudText(getRacerValue(itemIndex, itemIndex), itemHudState - 0x5B1, 0);
         titleStr = getHudString(0x56);
         line1Str = getHudString(0xC9);
         line2Str = getHudString(0xCA);

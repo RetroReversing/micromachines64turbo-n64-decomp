@@ -1,4 +1,4 @@
-s32 func_80058C7C(u8);
+s32 getRacerValue(u8);
 s32 formatRaceTime(s32, s32);
 s32 getHudString(s32);
 s32 sprintf();
@@ -44,7 +44,7 @@ void formatRacerStatusText(s8 *textOut, s32 firstSlot)
           break;
         case 7:
           {
- int name = func_80058C7C(*((u8 *)(gameState + slot) + 0x75));
+ int name = getRacerValue(*((u8 *)(gameState + slot) + 0x75));
  u8 *base = gameState;
  int col = *((base + slot) + 0x75) * 12;
  int row = ((u8 *)((u32)base + (slot << 4)))[0x298a] * 0x510;
