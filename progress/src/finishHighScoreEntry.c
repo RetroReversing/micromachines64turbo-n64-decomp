@@ -19,7 +19,7 @@ s32 func_8023EB80_code_8022EED0();
 extern void *gameState;
 extern char slotMenuIndex[];
 
-void func_8023EC00_code_8022EED0(s32 arg0, s32 arg1) {
+void finishHighScoreEntry(s32 arg0, s32 arg1) {
     copyString(((*(u8 *)((s8 *)(gameState) + (0x84))) * 0x510) + gameState + 0xA9, ((((*(u8 *)((s8 *)(slotMenuIndex) + (0))) * 0x134) + (slotMenuIndex - 0x8D5)) + ((arg1 & 0xFFFF) * 0xF)) + 6);
     (*(u8 *)((s8 *)(slotMenuIndex) + (2))) = (u8) (*(u8 *)((s8 *)(gameState) + (0x84)));
     (*(u8 *)((s8 *)(gameState) + (0x84))) = (u8) ((*(u8 *)((s8 *)(gameState) + (0x84))) + 1);
