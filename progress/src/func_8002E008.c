@@ -67,7 +67,7 @@ s32 func_8006CBF0();
 s32 func_8006D0BC();
 s32 osVirtualToPhysical();
 s32 func_800DF074();
-s32 func_800E0E94();
+s32 setupRaceStart();
 u8 updateControllerPakStatus();
 s32 func_800E180C();
 s32 updateRaceStartSequence();
@@ -266,7 +266,7 @@ for (;;)
                 func_800448E0();
                 func_800353A0(0x3544, 0x4E563345);
                 func_8002CF68();
-                func_800E0E94(0U);
+                setupRaceStart(0U);
                 D_800932B9 = one;
                 D_800AD1D2 = 0;
                 D_800932BA = 0U;
@@ -349,7 +349,7 @@ else
             func_8002FC0C();
             func_80031970();
             func_800448E0();
-            func_800E0E94(D_800932B7);
+            setupRaceStart(D_800932B7);
             break;
         case 0:                                     /* switch 2 */
             if (renderEnvironmentOverlay() & 0xFF)

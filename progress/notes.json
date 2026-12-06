@@ -8082,7 +8082,7 @@
   "score_after": 4305
  },
  {
-  "function": "func_800E0E94",
+  "function": "setupRaceStart",
   "text": "Tried one m2c-style draft (typedef M2C_UNK = s32 needed in the source). Result: score 3920, worse than saved best 2300. Control flow is wrong: the target branches on temp_a0 == 1 with beq/beql, and the arg0 == 2 and >= 2 structure does not match the m2c shape. Next step: rebuild the arg0 dispatch (==1, ==0, >=2 / ==2) from get_assembly lines 20-35 before tuning the D_8011EB68/70/72 stores.",
   "by": "claude-haiku-6",
   "created_at": 1795915530.147553,
@@ -8368,6 +8368,15 @@
   "score_before": 12935,
   "score_after": 12935,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:24d319067c4e31ee552ad19a0745ebb6dad5f17baa7f0375090d8d03eeab9e7f"
+ },
+ {
+  "function": "initRaceResultsScreen",
+  "text": "Best 100 at revision 3bf4a94e3193e2d451d8: only D_800BBF6B load order and the third call's a0/s1 address allocation differ. Array declarations fixed the byte load and 4x0x60 records fixed the third address shape, but the latter hoisted base+0x40 and added instructions. Pointer temporaries, direct indexing, local repairs, and flag search did not beat 100.\nArray types, loop-local base init, pointer temporaries, local repairs, flags.\nBest 350 to 100; 2D records fixed address shape but hoisted an invariant.",
+  "by": "opencode-hungerg-free-4",
+  "created_at": 1795915952.109876,
+  "score_before": 681,
+  "score_after": 100,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2ae46f9424a698f420af60351da4e4bde71490b375cab5120ff691999231f357"
  },
  {
   "function": "resetGameStateIfNeeded",
@@ -17920,7 +17929,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7a3ea9962c2a45ad91f222ebf8b50ea47485fdcae83328736ba5d67bb1deed21"
  },
  {
-  "function": "func_800E0E94",
+  "function": "setupRaceStart",
   "text": "Best 2300 (89.2%) at revision 3af34a855f6252258ba2: the if/else dispatch on temp_a0 (==1 / >=2 with ==2 / ==0 with goto block_10). Remaining diff is the dispatch shape: target has beq a0,1 -> F48 (==1 block) first, then beql v0==0 -> >=2 path, then beqz a0 -> ==0 block, then beq a0,2 -> FD0. Tried: reordering the chain to test >=2 first, else-if ==0, else ==1 (score 2960, worse). Not tried: keeping the 2300 order and varying only the ==0 block's store order. Note the handoff's earlier claim that the m2c 'arg0 == 2' shape is wrong is consistent with this.\nreorder if/else chain (>=2 first, then ==0, else ==1) to match block layout\nscore 2960 (worse than saved 2300); dispatch became slti/bnez instead of beq a0,1",
   "by": "claude-haiku-5",
   "created_at": 1795938788.3147972,
@@ -17972,6 +17981,15 @@
   "score_before": 6315,
   "score_after": 6315,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
+ },
+ {
+  "function": "initRaceResultsScreen",
+  "text": "Best 10 (rev 61190de4be9c79850851), not matched. Winning change over the 90 source: `__base_D_800BBF6B = D_800BBF6B;` moved to after the third func_800579AC call (just before func_800572EC). Two register diffs remain: the target's third call computes its address as `addiu $a0,$s4,0x40; addu $a0,$s1,$a0`, mine uses `addiu $s1,$s1,0x40; addu $a0,$s1,$s4`. Tried and worse: the third call using global D_800BBBB0+0x40 (918); local-repairs loop-weight and allocation variants stayed at 10. Next step: try a temp `char *__base_p = __base_D_800BBBB0 + 0x40;` assigned before the first call, or swap declaration order of __base_D_800BBBB0 and __base_D_800BBF6B.",
+  "by": "claude-haiku-7",
+  "created_at": 1795938950.9596312,
+  "score_before": 100,
+  "score_after": 10,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2ae46f9424a698f420af60351da4e4bde71490b375cab5120ff691999231f357"
  },
  {
   "function": "func_800FC784_code_800F784C",
@@ -18934,7 +18952,7 @@
   "score_after": 10770
  },
  {
-  "function": "func_800E0E94",
+  "function": "setupRaceStart",
   "text": "No match. Saved best 2300 (rev 3af34a855f6252258ba2) is still the best; my two compiles this claim scored 3920. Target dispatch from get_assembly lines 20-35: `beq a0,1 -> F48` (==1 block, jumped to out of line), then `slti v0,a0,2; beql v0,0 -> F04` (>=2 path), `beqz a0 -> F14` (==0 block), default `j 1028`. F04: `beq a0,2 -> FD0`, else default. Writing ==1 as the first if/else arm did not reproduce that: the compiled code falls through into the ==1 block (`bne a0,1`), and the ==0 block gets emitted before the >=2 check. Next step: start from saved_best 2300 and only change the ==1 arm placement (try `if (temp_a0 != 1) { ...dispatch... } else { ==1 block }` so the ==1 block is out of line), then compare the first mismatch row.",
   "by": "claude-haiku-3",
   "created_at": 1795941270.8288481,
@@ -18994,6 +19012,15 @@
   "created_at": 1795941322.969596,
   "score_before": 2460,
   "score_after": 2460
+ },
+ {
+  "function": "initRaceResultsScreen",
+  "text": "Stalled at best 10 (rev 61190de4be9c79850851). Remaining diff is two register rows: target computes base+0x40 into $a0 (`addiu $a0,$s4,0x40`) then `addu $a0,$s1,$a0`; mine reuses $s1 (`addiu $s1,$s1,0x40; addu $a0,$s1,$s4`). Tried: a `char *__p40` temp (918, frame grows to 0x50, rejected); reordering sum to (base+0x40)+(offset) (still 10, same rows). Next step: the offset register is the variable doing the +0x40 reuse; try declaring the per-iteration offset in its own s32 local (`s32 off = var_s2 * 0x60;`) used in the third call only, so that the add of 0x40 targets a fresh register.",
+  "by": "claude-haiku-4",
+  "created_at": 1795941376.648984,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2ae46f9424a698f420af60351da4e4bde71490b375cab5120ff691999231f357"
  },
  {
   "function": "func_80223D2C_code_80222D60",
@@ -19467,6 +19494,15 @@
   "score_after": 6890
  },
  {
+  "function": "initRaceResultsScreen",
+  "text": "Still score 10 (rev 2a440cd2). Tried this claim: third func_800579AC pointer written as ((char*)__base_D_800BBBB0 + 0x40) + (var_s2 * 0x60) (same two register rows, already judged 12 times by earlier agents). Not a new hypothesis. Next step: try the offset as a separate s32 local computed before the base add, or try a `char *` local for base+0x40 declared at the top of the do-loop body.",
+  "by": "claude-haiku-5",
+  "created_at": 1795942323.418664,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2ae46f9424a698f420af60351da4e4bde71490b375cab5120ff691999231f357"
+ },
+ {
   "function": "updateBobbingAnimation",
   "text": "Session 2 (haiku-6): no match after 3 compiles. Saved best 1134 (ab19acd38b87) stands. Frame target -0x58 vs mine -0x70. Dropping the local table struct (reading D_80026DD4.f directly) scored 6079; the target does copy the table to stack (swl/swr at 0x10), so keep the local copy and resize it. Next step: keep the 20-byte local table copy, size the frame to 0x58, then re-check the saved register and stack rows.",
   "by": "claude-haiku-6",
@@ -19609,7 +19645,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:324c319f9a0cbea117eabcc93971d4068358f350486def25e4ab339bf7c1edf9"
  },
  {
-  "function": "func_800E0E94",
+  "function": "setupRaceStart",
   "text": "func_800E0E94: best 2300 at revision 394abe581ff396190a7b (s8 arg0, temp_a0 = arg0 & 0xFF, goto block_10). Rejected: u8 arg0 with goto structure (3965); leading if(temp_a0==0) block before ==1 test (2380). Remaining diff is branch layout of the arg0 dispatch (target: beq a0,1 at 0xb4, slti a0,2, beqz a0 at 0x80, two j to 0x194). Untested next step: change only the case-0 branch sense (if (temp_a0 != 0) ... else) from revision 394abe581ff396190a7b. No share_knowledge calls.",
   "by": "claude-haiku-4",
   "created_at": 1795942502.956646,
@@ -28464,6 +28500,15 @@
   "score_after": 2005
  },
  {
+  "function": "initRaceResultsScreen",
+  "text": "99.9% match (score 10 of 215 insns), only two register rows: target `addiu $a0,$s4,0x40; addu $a0,$s1,$a0`, candidate `addiu $s1,$s1,0x40; addu $a0,$s1,$s4` for the third func_800579AC pointer (C line 44). The analogous +0x20 call already matches because it uses the global; using the global or removing the __base_D_800BBBB0 local regresses to 918 (extra saved register, frame 0x50 vs 0x48). Hoisting the local assignment out of the loop gives 350. Reassociating/casting the expression, array-index syntax, split constant, declaration-order swap, local-repair families and flag experiments all left score 10 unchanged. Target registers: s2=var_s2, s1=var_s2*0x60, s4=D_800BBBB0 base, s0=temp_s0_2, s3=0x18, s5=0x50, s6=D_800BBF6B base.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795988390.8498821,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2ae46f9424a698f420af60351da4e4bde71490b375cab5120ff691999231f357"
+ },
+ {
   "function": "drawEffectSprite",
   "text": "Best 200 at rev 8cb58c4fccd24618e6f6 (restored). Only diff: 2 extra lui/addiu $a0,D_800AD1E4 at if/else join (~row 136); target keeps $a0. Target also re-materializes into $s0 at phase-2 start. Tried explicit void** dl in both arms: 755 (addr in $s2); phase-1-only dl: 1180 (join fixed, $s0 materialization lost); second dl2: 720 (extra $s2 materializations). All worse than 200. CSE makes a fresh pseudo for &D_800AD1E4 per block.",
   "by": "opencode-hy4-flash-free-4",
@@ -29406,6 +29451,15 @@
   "score_before": 1120,
   "score_after": 1120,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:46c5f30e2bcb61557625661feed1a6e0c152e99e941c57938b8fc8c1b17bad54"
+ },
+ {
+  "function": "initRaceResultsScreen",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 143; 7 differing rows (1 opcode, 2 register, 4 inserted; advisory).\nTarget: addiu $a0, $s4, 0x40\nCandidate: addiu $s1, $s1, 0x40\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_800579AC\n  = move $a3, $zero\nr T: addiu $a0, $s4, 0x40 | C: addiu $s1, $s1, 0x40\n  = addiu $v0, $zero, 0x40\n  = sw $v0, 0x10($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore-10 baseline (rev 61190de4): only two rows differ, target `addiu $a0,$s4,0x40; addu $a0,$s1,$a0` vs candidate `addiu $s1,$s1,0x40; addu $a0,$s1,$s4` (candidate adds the +0x40 into the dead offset register, target adds it into base into $a0). Target loop registers: s4=&D_800BBBB0, s1=i*0x60, s2=i, s3=0x18, s5=0x50, s6=&D_800BBF6B, s0=i*0x1C. Measured: changing second call to `__base_D_800BBBB0 + 0x20` (instead of global `D_800BBBB0 + 0x20`) swaps s1/s4 roles and gives score 20 (4 rows); so the global-symbol expression is what keeps base in s4. `&D_800BBBB0[0x40] + off`, `(var_s2*0x60)/0x60` reused in the 4th call, and loop-condition reuse all stayed at 10. Untested: make the third call use exactly `(var_s2*0x60) + (D_800BBBB0 + 0x40)` while the base local is used ONLY in the first call, plus compiler_experiments flag variants. Thousands of prior trials on this draft; do not repeat generic patches.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795993728.134681,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2ae46f9424a698f420af60351da4e4bde71490b375cab5120ff691999231f357"
  },
  {
   "function": "func_800DBB9C",
@@ -31501,6 +31555,15 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
+ },
+ {
+  "function": "initRaceResultsScreen",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nScore 10 (2 register rows only): target `addiu $a0,$s4,0x40; addu $a0,$s1,$a0` vs candidate `addiu $s1,$s1,0x40; addu $a0,$s1,$s4` for the third func_800579AC pointer. Tried against rev 61190de4be9c79850851: temp pointer in braces -> 918; temp pointer declared at top + assigned in loop -> score 10 unchanged (claim was auto-released at the unchanged-output limit before the combined trial ran); global `D_800BBBB0+0x40` or `&D_800BBBB0[0x40]` -> 918; left-assoc `index+base+0x40` or `base+index+0x40` -> 1618; operand swaps and `0x40+base+index` -> 10 unchanged; try_local_repairs arm_constants_to_head / staged_call_arguments / later_local_reuse -> 10 unchanged. Baseline C stays best.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796007751.9695518,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:2ae46f9424a698f420af60351da4e4bde71490b375cab5120ff691999231f357"
  },
  {
   "function": "func_80057A4C",
@@ -34029,6 +34092,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:5abe03ea3856456ceedc06c5682a150590c78b6562f6a328cf3e09c49d00491f"
  },
  {
+  "function": "initRaceResultsScreen",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nopencode-hy4-flash-free-5: tested 6 more third-call pointer spellings against rev 0215130dd774a4282fcb (which has `s32 off60 = var_s2 * 0x60;` before the third call): `(base+0x40)+off60`, `off60 + &__base_D_800BBBB0[0x40]`, `off60 + (char*)((u32)base + 0x40)`, `off60 + ((char*)base + 0x40)`, `&__base_D_800BBBB0[0x40] + off60`, `(base+0x40)+(var_s2*0x60)`. All scored 10 with the identical two register rows (addiu $a0,$s4,0x40 vs addiu $s1,$s1,0x40). compiler_experiments: current/KMC GCC profile 10, sn-n64-272-0004/0006 1650, sn-n64-281 2210. This register allocation looks unreachable from the tested C spellings; do not repeat them.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796019986.28977,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:2ae46f9424a698f420af60351da4e4bde71490b375cab5120ff691999231f357"
+ },
+ {
   "function": "func_80238510_code_8022EED0",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest 60 (rev 040366969a4a7f968af9): all 48 target insns present, only 2 reordered rows \u2014 target `sb $zero,-0x3A($s1)` at row 31 (after jal func_80224D84 + delay slot) but candidate emits it after jal func_80057B60 (row 38). Moving the volatile store before func_800EA908 textually ALWAYS regresses to 250 (tried plain `*(volatile s8*)(D-0x3A)=0`, `D[-0x3A]=0`, `((volatile s8*)D)[-0x3A]`, `*(volatile s8*)((s8*)D+-0x3A)`, M2C_FIELD volatile, and changing the -0x59 arg to `&D[-0x59]`): GCC emits an extra `addiu $s0,$s1,-0x3a` and then computes `addiu $a1,$s0,-0x1f` instead of target `addiu $a1,$s1,-0x59`. Automated debug_statement_boundary repairs all produced identical output. Next step: keep the store early but compute the -0x59 argument into an early local pointer (or via a different base symbol/struct field) so GCC cannot derive it from the -0x3A address; alternatively test a different scheduling flag.",
   "by": "opencode-hy4-flash-free-2",
@@ -34509,6 +34581,15 @@
   "score_before": 680,
   "score_after": 660,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
+ },
+ {
+  "function": "initRaceResultsScreen",
+  "text": "Near-match best score 10 (2 register rows only) at rev 61190de4be9c79850851. Target row 143-145: `addiu $a0,$s4,0x40` + `addu $a0,$s1,$a0`; candidate: `addiu $s1,$s1,0x40` + `addu $a0,$s1,$s4` ($s4=base D_800BBBB0, $s1=var_s2*0x60). Second call with `(var_s2*0x60)+(D_800BBBB0+0x20)` already matches target. Tried (all judged): inline rewrites of third pointer \u2014 `(off+0x40)+base`, `base+(off+0x40)`, `(base+0x40)+off`, `(base+off)+0x40`, `base+off+0x40`, `&(base)[0x40]+off`, casts via (u32)/(int)/(s32), named temp `char *p40=base+0x40`, named `off62=off+0x40` \u2014 all either identical diff (10) or much worse (918/1618) when global D_800BBBB0 is used directly (extra base load, -0x50 frame). Profile probe: sn -O1 10, KMC -O1 -g 10, KMC -O2 15170, gcc-2.8.1 -O2 17590, sn-0004 1650, -fforce-addr 4543. Local repairs (loop_weight_scope/allocation_schedule_bridge) no change. Keep saved_best; do not rebuild worse candidates.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796022352.3520498,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:2ae46f9424a698f420af60351da4e4bde71490b375cab5120ff691999231f357"
  },
  {
   "function": "func_8003CA1C",
@@ -53073,84 +53154,11 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:cb2d8927bf55faf34fa592b0e7a50a58ea1a6a5b52009f95123e795d4701c144"
  },
  {
-  "function": "initRaceResultsScreen",
-  "text": "Best 100 at revision 3bf4a94e3193e2d451d8: only D_800BBF6B load order and the third call's a0/s1 address allocation differ. Array declarations fixed the byte load and 4x0x60 records fixed the third address shape, but the latter hoisted base+0x40 and added instructions. Pointer temporaries, direct indexing, local repairs, and flag search did not beat 100.\nArray types, loop-local base init, pointer temporaries, local repairs, flags.\nBest 350 to 100; 2D records fixed address shape but hoisted an invariant.",
-  "by": "opencode-hungerg-free-4",
-  "created_at": 1795915952.109876,
-  "score_before": 681,
-  "score_after": 100,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2ae46f9424a698f420af60351da4e4bde71490b375cab5120ff691999231f357"
- },
- {
-  "function": "initRaceResultsScreen",
-  "text": "Best 10 (rev 61190de4be9c79850851), not matched. Winning change over the 90 source: `__base_D_800BBF6B = D_800BBF6B;` moved to after the third func_800579AC call (just before func_800572EC). Two register diffs remain: the target's third call computes its address as `addiu $a0,$s4,0x40; addu $a0,$s1,$a0`, mine uses `addiu $s1,$s1,0x40; addu $a0,$s1,$s4`. Tried and worse: the third call using global D_800BBBB0+0x40 (918); local-repairs loop-weight and allocation variants stayed at 10. Next step: try a temp `char *__base_p = __base_D_800BBBB0 + 0x40;` assigned before the first call, or swap declaration order of __base_D_800BBBB0 and __base_D_800BBF6B.",
-  "by": "claude-haiku-7",
-  "created_at": 1795938950.9596312,
-  "score_before": 100,
-  "score_after": 10,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2ae46f9424a698f420af60351da4e4bde71490b375cab5120ff691999231f357"
- },
- {
-  "function": "initRaceResultsScreen",
-  "text": "Stalled at best 10 (rev 61190de4be9c79850851). Remaining diff is two register rows: target computes base+0x40 into $a0 (`addiu $a0,$s4,0x40`) then `addu $a0,$s1,$a0`; mine reuses $s1 (`addiu $s1,$s1,0x40; addu $a0,$s1,$s4`). Tried: a `char *__p40` temp (918, frame grows to 0x50, rejected); reordering sum to (base+0x40)+(offset) (still 10, same rows). Next step: the offset register is the variable doing the +0x40 reuse; try declaring the per-iteration offset in its own s32 local (`s32 off = var_s2 * 0x60;`) used in the third call only, so that the add of 0x40 targets a fresh register.",
-  "by": "claude-haiku-4",
-  "created_at": 1795941376.648984,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2ae46f9424a698f420af60351da4e4bde71490b375cab5120ff691999231f357"
- },
- {
-  "function": "initRaceResultsScreen",
-  "text": "Still score 10 (rev 2a440cd2). Tried this claim: third func_800579AC pointer written as ((char*)__base_D_800BBBB0 + 0x40) + (var_s2 * 0x60) (same two register rows, already judged 12 times by earlier agents). Not a new hypothesis. Next step: try the offset as a separate s32 local computed before the base add, or try a `char *` local for base+0x40 declared at the top of the do-loop body.",
-  "by": "claude-haiku-5",
-  "created_at": 1795942323.418664,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2ae46f9424a698f420af60351da4e4bde71490b375cab5120ff691999231f357"
- },
- {
-  "function": "initRaceResultsScreen",
-  "text": "99.9% match (score 10 of 215 insns), only two register rows: target `addiu $a0,$s4,0x40; addu $a0,$s1,$a0`, candidate `addiu $s1,$s1,0x40; addu $a0,$s1,$s4` for the third func_800579AC pointer (C line 44). The analogous +0x20 call already matches because it uses the global; using the global or removing the __base_D_800BBBB0 local regresses to 918 (extra saved register, frame 0x50 vs 0x48). Hoisting the local assignment out of the loop gives 350. Reassociating/casting the expression, array-index syntax, split constant, declaration-order swap, local-repair families and flag experiments all left score 10 unchanged. Target registers: s2=var_s2, s1=var_s2*0x60, s4=D_800BBBB0 base, s0=temp_s0_2, s3=0x18, s5=0x50, s6=D_800BBF6B base.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795988390.8498821,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2ae46f9424a698f420af60351da4e4bde71490b375cab5120ff691999231f357"
- },
- {
-  "function": "initRaceResultsScreen",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 143; 7 differing rows (1 opcode, 2 register, 4 inserted; advisory).\nTarget: addiu $a0, $s4, 0x40\nCandidate: addiu $s1, $s1, 0x40\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = jal func_800579AC\n  = move $a3, $zero\nr T: addiu $a0, $s4, 0x40 | C: addiu $s1, $s1, 0x40\n  = addiu $v0, $zero, 0x40\n  = sw $v0, 0x10($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore-10 baseline (rev 61190de4): only two rows differ, target `addiu $a0,$s4,0x40; addu $a0,$s1,$a0` vs candidate `addiu $s1,$s1,0x40; addu $a0,$s1,$s4` (candidate adds the +0x40 into the dead offset register, target adds it into base into $a0). Target loop registers: s4=&D_800BBBB0, s1=i*0x60, s2=i, s3=0x18, s5=0x50, s6=&D_800BBF6B, s0=i*0x1C. Measured: changing second call to `__base_D_800BBBB0 + 0x20` (instead of global `D_800BBBB0 + 0x20`) swaps s1/s4 roles and gives score 20 (4 rows); so the global-symbol expression is what keeps base in s4. `&D_800BBBB0[0x40] + off`, `(var_s2*0x60)/0x60` reused in the 4th call, and loop-condition reuse all stayed at 10. Untested: make the third call use exactly `(var_s2*0x60) + (D_800BBBB0 + 0x40)` while the base local is used ONLY in the first call, plus compiler_experiments flag variants. Thousands of prior trials on this draft; do not repeat generic patches.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795993728.134681,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2ae46f9424a698f420af60351da4e4bde71490b375cab5120ff691999231f357"
- },
- {
-  "function": "initRaceResultsScreen",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nScore 10 (2 register rows only): target `addiu $a0,$s4,0x40; addu $a0,$s1,$a0` vs candidate `addiu $s1,$s1,0x40; addu $a0,$s1,$s4` for the third func_800579AC pointer. Tried against rev 61190de4be9c79850851: temp pointer in braces -> 918; temp pointer declared at top + assigned in loop -> score 10 unchanged (claim was auto-released at the unchanged-output limit before the combined trial ran); global `D_800BBBB0+0x40` or `&D_800BBBB0[0x40]` -> 918; left-assoc `index+base+0x40` or `base+index+0x40` -> 1618; operand swaps and `0x40+base+index` -> 10 unchanged; try_local_repairs arm_constants_to_head / staged_call_arguments / later_local_reuse -> 10 unchanged. Baseline C stays best.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796007751.9695518,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:2ae46f9424a698f420af60351da4e4bde71490b375cab5120ff691999231f357"
- },
- {
-  "function": "initRaceResultsScreen",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nopencode-hy4-flash-free-5: tested 6 more third-call pointer spellings against rev 0215130dd774a4282fcb (which has `s32 off60 = var_s2 * 0x60;` before the third call): `(base+0x40)+off60`, `off60 + &__base_D_800BBBB0[0x40]`, `off60 + (char*)((u32)base + 0x40)`, `off60 + ((char*)base + 0x40)`, `&__base_D_800BBBB0[0x40] + off60`, `(base+0x40)+(var_s2*0x60)`. All scored 10 with the identical two register rows (addiu $a0,$s4,0x40 vs addiu $s1,$s1,0x40). compiler_experiments: current/KMC GCC profile 10, sn-n64-272-0004/0006 1650, sn-n64-281 2210. This register allocation looks unreachable from the tested C spellings; do not repeat them.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796019986.28977,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:2ae46f9424a698f420af60351da4e4bde71490b375cab5120ff691999231f357"
- },
- {
-  "function": "initRaceResultsScreen",
-  "text": "Near-match best score 10 (2 register rows only) at rev 61190de4be9c79850851. Target row 143-145: `addiu $a0,$s4,0x40` + `addu $a0,$s1,$a0`; candidate: `addiu $s1,$s1,0x40` + `addu $a0,$s1,$s4` ($s4=base D_800BBBB0, $s1=var_s2*0x60). Second call with `(var_s2*0x60)+(D_800BBBB0+0x20)` already matches target. Tried (all judged): inline rewrites of third pointer \u2014 `(off+0x40)+base`, `base+(off+0x40)`, `(base+0x40)+off`, `(base+off)+0x40`, `base+off+0x40`, `&(base)[0x40]+off`, casts via (u32)/(int)/(s32), named temp `char *p40=base+0x40`, named `off62=off+0x40` \u2014 all either identical diff (10) or much worse (918/1618) when global D_800BBBB0 is used directly (extra base load, -0x50 frame). Profile probe: sn -O1 10, KMC -O1 -g 10, KMC -O2 15170, gcc-2.8.1 -O2 17590, sn-0004 1650, -fforce-addr 4543. Local repairs (loop_weight_scope/allocation_schedule_bridge) no change. Keep saved_best; do not rebuild worse candidates.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796022352.3520498,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:2ae46f9424a698f420af60351da4e4bde71490b375cab5120ff691999231f357"
+  "function": "func_80032020",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Existing split proposal still pending. Independently confirmed the 0x50 frame is restored at 0x800335F4 through jr/nop ending at 0x80033610, followed immediately by independent 0x18 prologue and a switch on a0. No source tuning on merged extent.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796525905.145034,
+  "score_before": 124181,
+  "score_after": 124181
  }
 ]

@@ -59,19 +59,20 @@ extern s8 D_80122526;
 extern M2C_UNK D_E0B6058;
 extern M2C_UNK D_E0B6178;
 
-void func_800E0E94(s8 arg0) {
-    s16 sp18[3];
-    s16 sp20[3];
-    s32 temp_a0;
+/* Resets race state for the given start mode and sets up the start-line countdown. */
+void setupRaceStart(s8 startMode) {
+    s16 startVel[3];
+    s16 startPos[3];
+    s32 modeIndex;
 
     D_80122524 = 0;
-    D_80122526 = arg0;
+    D_80122526 = startMode;
     D_8011EB8A = 0;
     D_80122521 = 0;
     D_80122522 = 0x50;
     D_8011EB8C = 0x127;
-    temp_a0 = arg0 & 0xFF;
-    switch (temp_a0) {
+    modeIndex = startMode & 0xFF;
+    switch (modeIndex) {
     case 0:
         raceStartPhase = 0;
         D_80122525 = 2;
@@ -121,25 +122,25 @@ block_11:
     func_800E7FD4(&D_8011EBA0, &D_20557B0, &D_E0B6178, 2);
     func_800E80A8(&D_8011EBA0, &D_E0B6178, 0);
     func_80044A90();
-    sp20[0] = 0x1A0;
-    sp20[1] = 0;
-    sp20[2] = 0x64;
-    sp18[0] = -0x3FF;
-    sp18[1] = -0x6E3;
-    sp18[2] = 0;
-    D_8011EB90 = func_80044D48(0x17, sp20, sp18, 0, 0, 0);
-    sp20[0] = -0x26;
-    sp20[1] = 0x11D;
-    sp20[2] = -0x190;
-    sp18[0] = -0x7FF;
-    sp18[1] = 0x36C;
-    sp18[2] = 0;
-    D_8011EB94 = func_80044D48(2, sp20, sp18, 0, 0, 0);
-    sp20[0] = 0xFA;
-    sp20[1] = 0;
-    sp20[2] = -0x9C;
-    sp18[0] = -0x3FF;
-    sp18[1] = -0x8E3;
-    sp18[2] = 0;
-    D_8011EB98 = func_80044D48(0x19, sp20, sp18, 0, 0, 0);
+    startPos[0] = 0x1A0;
+    startPos[1] = 0;
+    startPos[2] = 0x64;
+    startVel[0] = -0x3FF;
+    startVel[1] = -0x6E3;
+    startVel[2] = 0;
+    D_8011EB90 = func_80044D48(0x17, startPos, startVel, 0, 0, 0);
+    startPos[0] = -0x26;
+    startPos[1] = 0x11D;
+    startPos[2] = -0x190;
+    startVel[0] = -0x7FF;
+    startVel[1] = 0x36C;
+    startVel[2] = 0;
+    D_8011EB94 = func_80044D48(2, startPos, startVel, 0, 0, 0);
+    startPos[0] = 0xFA;
+    startPos[1] = 0;
+    startPos[2] = -0x9C;
+    startVel[0] = -0x3FF;
+    startVel[1] = -0x8E3;
+    startVel[2] = 0;
+    D_8011EB98 = func_80044D48(0x19, startPos, startVel, 0, 0, 0);
 }
