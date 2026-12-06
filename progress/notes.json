@@ -8280,15 +8280,6 @@
   "score_after": 1100
  },
  {
-  "function": "drawRaceScene",
-  "text": "Stopping at low effort. Best this session: revision 73c4adc9fe92ed476455, score 7155 (saved best 6370 from an earlier source, so the saved one is still the baseline). Structure that works: `Gfx * volatile *base = &D_800AD1E4` and per command `g = *base; g->words.w0=..; g->words.w1=..; *base = g + 1;` gives the target's lw/addiu/sw per command. Index/counter as m2c: fp = loop index (passed to func_8005D6A0), s7 = count, loop `if ((u8)s7 < D_80117439) do {...} while ((u8)s7 < D_80117439)`. Remaining diff: the compiler hoists the `lui $a3,0xba00` constants and the (*base) reloads across commands (about 59 reordered rows), and the loop-body compare is `beq $v0,$s5` against a register holding 0xFE-like value rather than `beql`; the branch after `t == 1` checks `!arg2` in a different order. Next step: keep the volatile base form, rewrite the loop body with the m2c nesting (`if (t != 0xFE) { if (t == 1) {...} else if (t == 2) {...} else if (t == 0) {...} }` with `if (!arg2)` guards exactly as the draft), then inspect the first reordered command block.",
-  "by": "claude-haiku-2",
-  "created_at": 1795915803.652011,
-  "score_before": 9470,
-  "score_after": 7155,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d46b7c4b3ec0541a0a587d43c8d56c3fc5f4fd730b3a66ef6ac1e7835e30393f"
- },
- {
   "function": "drawTextureVariant",
   "text": "Best candidate: revision cb6338d71e62db33b1d2, score 410 (5 differing rows, not matched). It is the 425 source with `var_a1` declared `u32`. Structure matches: sel tests in order ==1, <2 (==0 -> c0), ==2, ==3 via goto labels; each case does 6 PUSH word pairs via pp=(Gfx2**)&D_800AD1E4; calls func_800617F0 with (&D_205A6E0,(s16)arg0,arg1,0x60,0x1B), (&D_205B3A0,...,0x80,0x20), tail (ptr,var_a1>>16,var_a2>>16,0x70,0x22) for c0 (&D_2059F50) and c3 (&D_205AC10). Remaining diff: register allocation (target keeps pp in $a0 and copies arg0 to $a3, arg1 to $t0 at entry; ours uses $a2/$a0) and the arg0<<16 sll placement in the case-0 branch delay slot. Tried and worse: copying args into locals (1090), hoisting var_a1 = arg0<<16 above the sel tests (1210), inline do/while wrappers (11625 for macro unwrap, 1 variant at 440). Next step: try a variant where c0 and c3 compute var_a1 before the first sel branch only for c0 and keep the c3 assignment, or try try_local_repairs(compare=true) on revision cb6338d71e62db33b1d2 for the register-only rows.",
   "by": "claude-haiku-7",
@@ -19118,15 +19109,6 @@
   "score_after": 815
  },
  {
-  "function": "drawRaceScene",
-  "text": "Stalled at effort-low. Best remains saved_best (6370 / revision 4d4808723f00ac3423fa). Current candidate 22fe2f31da0953542b06 scores 15962 (worse): frame 0x38 vs target 0x48, saved ra/fp at 0x34/0x30 vs 0x44/0x40. Target has `sh $a0,0x16($sp)` x2 and `lhu $a3,0x16($sp)` x6, which suggests a local s16 (or 2-byte) array/struct on the stack at ~0x16 that holds arg0/arg1 copies; the current C has no such local. Next step: add a local `s16 pos[N]` (or small struct) holding arg0/arg1 and passed to the callees, then fix frame size before touching the command-word sequence.",
-  "by": "claude-haiku-8",
-  "created_at": 1795941581.327797,
-  "score_before": 7155,
-  "score_after": 7155,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d46b7c4b3ec0541a0a587d43c8d56c3fc5f4fd730b3a66ef6ac1e7835e30393f"
- },
- {
   "function": "func_8005172C",
   "text": "Session haiku-1: rechecked saved best (2505) is still the starting point. Clean rewrite using direct *(s16*) field reads and inline (s32)(x&0x1FFF)/128 scored 2965 (not better). First diff is the divide-by-128 prologue: target does andi 0x1FFF; bltzl $v0 with addiu $v0,0x7f in the delay slot (signed-division fixup) then sra 7, then lh $v1 and div $zero,$v0,$v1. Mine emits bgez and moves to $v1 first, so the divisor lives in $a0 instead of $v1. Untested next step: make the masked value s16 (or cast through s16) so GCC emits the bltzl fixup, then fix the divisor register by keeping the s16 temp for lh as the divisor.",
   "by": "claude-haiku-1",
@@ -19681,15 +19663,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c3750dab636249166b7f206b3fd53bd058a62831064c6a3ed54be33896211c2a"
  },
  {
-  "function": "drawRaceScene",
-  "text": "func_800DCB7C: best stays saved_best 6370 (rev 09fe01358376fd582114, the m2c-style draft with goto block_20). My compile of a cleaned-up version (no __repair locals, temp_s2 local) scored 6575 at revision 07cabb5fae1c3bc13c4d. Diff: target reloads the display pointer from memory per command (lw v1,(s0); addiu v0,v1,8; sw v0,(s0); then sw words at v1), while my code keeps gfx in a register and bumps it in a chain. Frame is also 0x48 in the target vs 0x38 in the draft. Next step: write each gRawWords as its own `g = *base; ...; *base = g + 1;` block with base as Gfx * volatile *, as handoff from claude-haiku-2 suggests, but keep the goto block_20 structure from the 6370 draft. No share_knowledge calls.",
-  "by": "claude-haiku-4",
-  "created_at": 1795942548.336909,
-  "score_before": 7155,
-  "score_after": 6575,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d46b7c4b3ec0541a0a587d43c8d56c3fc5f4fd730b3a66ef6ac1e7835e30393f"
- },
- {
   "function": "initializeAudioVoices",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g the recorded SynArg source scores 405 (98.2%). Remaining diffs: two extra nops after the mflo of 0xF4240 / D_800CCF44 (target has none), and the (sp18*0x1C)-0x70 term loaded after lui/lw of D_800CCF38 in ours. Tried: separate s32 t = (sp18*0x1C)-0x70 temporary, scores 415 (adds an $fp spill). Next step: try the divisor as a volatile load or a cast ((s32)D_800CCF44) to remove the division-check nops, then revisit the (sp18*0x1C)-0x70 operand order.",
   "by": "claude-haiku-1",
@@ -19871,15 +19844,6 @@
   "score_before": 3785,
   "score_after": 3200,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6df5be2e5b5e55c85e78244048312c5f1a98247f0bc05ebf5ebabf8997e177e4"
- },
- {
-  "function": "drawRaceScene",
-  "text": "Session note (haiku-1, low effort): The target is a display-list writer (928 bytes). Each command does lw ptr from D_800AD1E4, addiu +8, sw back to the global, then writes two words to the old pointer; so each command reloads the global (no cached gfx). A clean DL(w0,w1) macro reproduces that pattern: `Gfx *g_ = D_800AD1E4; D_800AD1E4 = g_+1; g_->words.w0=...; g_->words.w1=...;`. Two attempts I tried: (a) plain locals, no spill: 14522 (frame 0x38 vs target 0x48, target saves s0-s7+fp); (b) u16 slot[8] with slot[3]=arg0, slot[7]=arg1 to reproduce the sh 0x16/0x1E: 17633 (worse, frame 0x40). Target frame 0x48 has 0x20 locals, with 0x16/0x1E as the two s16 slots. Loop block: t=table[(u8)fp*8]; 0xFE skip; t==1 -> D6A0 if !arg2; t==2 -> DD230 if !arg2; t==0 -> C894; every non-0xFE entry does s7++; loop while (u8)s7 < D_80117439. The DD230 call takes 2 args (a1 is set in the delay slot), not 1 as the old draft has. Next step: try the DL macro with the loop above on the saved best structure, and find how the target keeps 8 callee-saved regs live through the loop (the compiler may need the calls to use the slot reloads). Saved best is still 6370 (rev 09fe01358376fd582114); I did not restore it, so the next agent should use get_candidate(base=\"saved_best\").",
-  "by": "claude-haiku-1",
-  "created_at": 1795943772.289742,
-  "score_before": 6575,
-  "score_after": 6575,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d46b7c4b3ec0541a0a587d43c8d56c3fc5f4fd730b3a66ef6ac1e7835e30393f"
  },
  {
   "function": "func_802378B0_code_8022EED0",
@@ -29624,15 +29588,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4c5484f18a401d1c6e15482db54c528e562cb59a43998c0df4faead8b1508032"
  },
  {
-  "function": "drawRaceScene",
-  "text": "Best 1700 (rev 485b5f84f56c5ba5c8ff). Target: `andi $v0,$s7,0xff` for var_s7&0xFF; candidate emits `$fp`, i.e. var_s7/var_fp swapped in regalloc. Target loop dispatch: beq v0,$s5(=0xFE); move v1,v0; beq v1,$s3(=1); slti v0,v1,2; beql v0,zero; beqz v1; constants and D_8011ACC0 base hoisted into $s5/$s3/$s6 before loop. Candidate keeps slti/beql+bnel shape and materializes the table base inside the loop. Switch rewrite made it much worse (2245), so the target shape is likely a hand-written if-chain with the constants precomputed as locals, not a switch.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795994762.911958,
-  "score_before": 1700,
-  "score_after": 1700,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d46b7c4b3ec0541a0a587d43c8d56c3fc5f4fd730b3a66ef6ac1e7835e30393f"
- },
- {
   "function": "func_800EB344",
   "text": "Best 670 at revision 0975c5a50547220cc6d8. Structure now right (231-insn target vs 229 candidate); remaining 38 diff rows are 30 regalloc + 4 reorder + 3 branch offsets. Main issue: target base `lui/addiu $s3,D_80125FA0` with tables in $s4/$s5; candidate base in $s4, tables in $s5/$s3. Tried and failed: declaration reorder of the three pointers (no change), moving base assignment after var_s2=0 (935), hoisting var_v0_2 before `if (s0==3)` + simplifying block_27 (1110 but only 21 mismatch rows \u2014 promising structure, worse score), if/else instead of switch (2175), s32* table pointers (2460), separate sp13, volatile arg2, try_local_repairs branch_orientation 1935 / switch_case_order 1290 / var_a1_arm 1160 (equal). Built the 670 source by: u8* tables, u8 sp10[8], dedicated `var_s1=&sp10[0]` used for all &sp10[i], temp_v0_2 separate from bit-loop counter, switch cases 3/4/11,5/6/8/9,7, no var_v1_2 temp.",
   "by": "opencode-hy4-flash-free-2",
@@ -31718,15 +31673,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
  },
  {
-  "function": "drawRaceScene",
-  "text": "Best 1700 (rev 956c72c302e035c8d233). Diff is register allocation: target var_fp=$fp,var_s7=$s7,arg0=$s1,arg1=$s0; candidate has them swapped. Target `beq $v0,$s5`/`j +0x31c` x2 vs candidate `bnel $v1,$v0`; extra `andi $s2,$s4,0xff`. Rejected: init-order swap (1710), declaration_order (1700), local_widening (1700), u8* table (2735/3290).\nswap init order var_s7/var_fp\n1700->1710, reg alloc unchanged",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796008985.1948328,
-  "score_before": 1700,
-  "score_after": 1700,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:d46b7c4b3ec0541a0a587d43c8d56c3fc5f4fd730b3a66ef6ac1e7835e30393f"
- },
- {
   "function": "advanceVehicleAnimationScript",
   "text": "[Released without compiling it once; notes not checked by a compile.] Near-match 150/99.4% with SN64 0001 -O0 (plain C in get_function brief; saved -O1 candidate is useless at 21012). Only diff: after handler store our loop jumps to shared back-edge j at func+0x2bc; target jumps direct to inner-loop condition func+0x90. -O1 profiles hopeless.",
   "by": "opencode-hy4-flash-free-3",
@@ -33363,15 +33309,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:0c56569fc45c328fd4cb70e0961b71772db0b483d73bf5319538817230cb35af"
  },
  {
-  "function": "drawRaceScene",
-  "text": "Score 1700 (232 target / 229 candidate insns), 39 diffs. Target s-reg map: s0=D_800AD1E4 base, s4=arg2, s5=arg0 sign-ext then constant 0xFE, s6=arg1 sign-ext then D_8011ACC0 base, s3=const 0xBA000E02 then const 1, s2=const 0xBB000001 then arg2&0xFF, s1=arg0 s32 for calls, fp=var_fp, s7=var_s7. Ours swaps var_fp/var_s7 and reorders the temp==1 / temp==2 call blocks. Tried this session: removing the __repair_temp_v0_6_wide/temp artifacts (score 3107 \u2014 those artifacts are ESSENTIAL, do not remove), u8 types for var_fp/var_s7 (1905), declaration reorder (1700 unchanged), init order swap (1710), loop cast (1700 unchanged). Historically 10 patches/3 agents, best 1700. Target hoists 0xFE/1/D_8011ACC0 into s5/s3/s6 before the loop and uses `beq $v0,$s5` + `j .L800DCE98` branches; ours uses beql/bnel variants. Next: change how var_fp and var_s7 are declared/used so GCC allocates them to $fp/$s7 respectively (e.g. make var_fp live across all calls with fewer refs, or introduce an extra s32 pseudo to shift priority), and align the temp==1/temp==2 call-block order.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796016556.659229,
-  "score_before": 1700,
-  "score_after": 1700,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:d46b7c4b3ec0541a0a587d43c8d56c3fc5f4fd730b3a66ef6ac1e7835e30393f"
- },
- {
   "function": "func_8003F46C",
   "text": "Under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float the candidate scores 110 (one missing `move $a2,$v0` after `lhu $v0,0x216($a0)`; epilogue matches). Under the assigned gcc-2.8.1-pm-sn-as the saved best scores 160 with only the epilogue differing (stack freed in jr delay slot) \u2014 profile likely wrong for this function. Need source that yields the plain move under sn 0001, then suggest(sn profile, that source) to save.\nsn 0001: 110 (only move missing); u16/s32 rawcopy 200/205 (andi or lhu); double load 200; address-taken raw 504 (spill); 3-arg call 270; pointer local 414; other compilers/flags worse\nno exact; under current profile saved best 160 has only epilogue diff (stack freed in jr delay slot), under sn 0001 the same family has only the missing move",
   "by": "opencode-hy4-flash-free-5",
@@ -34737,15 +34674,6 @@
   "created_at": 1796023334.390044,
   "score_before": 11605,
   "score_after": 11605
- },
- {
-  "function": "drawRaceScene",
-  "text": "Best remains 1700 (rev 485b5f84f56c5ba5c8ff). Remaining diff is register allocation: candidate has var_s7 in $fp and var_fp in $s7 (target: var_s7=$s7, var_fp=$fp), arg0/arg1 swapped ($s0/$s1) inside the loop, plus likely/unlikely branch-form differences (beql vs beq, missing `j .L800DCE98` with count++ in delay slots).\n\nTried this session (all judged): (1) switch(temp) cases 0xFE,1,0,2,default -> 2725, worse; constants land in wrong registers ($s6=1,$s5=2,$s3=0xFE vs target $s5=0xFE,$s3=1,$s6=&D_8011ACC0). (2) init-order swap `var_fp=0; var_s7=0;` -> 1710, only reorders two prologue moves. (3) also swapping declaration order -> 1710 with literally unchanged instruction diff. (4) inner chain in target comparison order (==0xFE goto, ==1, <2, ==2, default) -> 3175, much worse: emits sltiu instead of slti, bnel $v0,$s3 instead of beq $v1,$s3, loses shared j INC tails.\n\nDiagnostic from compiler_passes(lreg): GCC allocates pseudo 80 = var_s7 first (24 refs, 168 live, priority 0.571) into $fp (hard 30), then pseudo 81 = var_fp (9 refs, 165 live, priority 0.164) into $s7 (hard 23). Register identity follows lreg priority, NOT declaration or init order. To land var_fp in $fp and var_s7 in $s7, var_fp must have higher priority than var_s7.\nswitch rewrite; init-order swap; declaration-order swap; target-order if/else chain\nswitch 2725; init swap 1710 (prologue order only); decl swap no assembly change; target-order chain 3175; best 1700 unchanged",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796023357.152315,
-  "score_before": 1700,
-  "score_after": 1700,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:d46b7c4b3ec0541a0a587d43c8d56c3fc5f4fd730b3a66ef6ac1e7835e30393f"
  },
  {
   "function": "func_8023BA68",
@@ -36439,15 +36367,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:c359e56782450c025d90171d5264f5c949d7baf5e22367c57651593cd1f1cf25"
  },
  {
-  "function": "drawRaceScene",
-  "text": "Best stays 1700 (rev 485b5f84f56c5ba5c8ff, saved_best). Target register map: s0=&D_800AD1E4, s4=arg2, s5=0xFE, s6=&D_8011ACC0, s3=1, s2=arg2&0xFF, s1=arg0<<16, s0=arg1<<16, fp=var_fp(index), s7=var_s7(count); ours swaps var_fp<->var_s7 and s0<->s1 and uses bnel/beql instead of target's beq+j tails. lreg diagnostics: var_s7 has far more refs/longer life (priority .571) so it takes $fp; var_fp must be made higher priority to land in $fp. This session: (1) full rewrite without goto but with original declarations -> 3245; (2) rewrite with explicit hoisted locals tbl/skip_val/one_val/arg2mask -> 3155. Removing __repair_temp_v0_6_wide/temp is known catastrophic (3107), keep them. Explicit locals got wrong registers (s6=0xFE, s5=1, s3=2, table in a3), so do not simply add locals; need to change lref priority.\ntwo full loop rewrites from saved_best: no-goto if-chain with original declarations (3245), and if-chain with explicit hoisted table/0xFE/1/arg2 locals (3155); both worse than 1700\nscore 1700 -> 3245 -> 3155; explicit locals landed in wrong s-regs and reintroduced bnel tails",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796032094.75165,
-  "score_before": 1700,
-  "score_after": 1700,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:d46b7c4b3ec0541a0a587d43c8d56c3fc5f4fd730b3a66ef6ac1e7835e30393f"
- },
- {
   "function": "func_80238C30_code_8022EED0",
   "text": "Matched by staging the D_800BBF07 byte into an s32 local `addend` before `var_v0 = addend * 5 + 0x2928`; this flips `lbu $s2/$v0` and `sll` register roles to the target. Same trick as repair example #4294968180 in func_8023A400_code_8022EED0. The m2c draft's inline load expression kept the byte in $s2; a separate local makes the byte short-lived in $v0 and the long-lived product in $s2.",
   "by": "opencode-hy4-flash-free-2",
@@ -36871,15 +36790,6 @@
   "score_before": 2670,
   "score_after": 70,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
- },
- {
-  "function": "drawRaceScene",
-  "text": "Best 1700 (saved rev 485b5f84f56c5ba5c8ff, gcc-2.7.2-kmc -g). Compiler experiments: current gcc-2.7.2-kmc -g 1700, sn-n64-272-0001 1700, gcc-2.8.1-pm-sn-as 1975, gcc-2.7.2-kmc without -g 1860, IDO 7.1 won't compile \u2014 no compiler fix. Target loop at .L800DCE08..L800DCE98 uses $fp as the u8 index (var_fp), $s7 as the count (var_s7); all non-0xFE paths jump to .L800DCE98 with `addiu $s7,$s7,1` in the jump delay slot, and `addiu $fp,$fp,1` sits in the bnez delay slot of the loop condition. Saved best instead increments var_s7 inline in each branch and uses beql/bnel forms differently. TRIED AND FAILED: rewrote the body to a single var_s7++ point with `continue` for 0xFE and explicit else-if chain \u2014 score 2435, 735 worse. It only swapped the emission order of the two `move $reg,$zero` init instructions; the register allocation (var_s7 vs var_fp) did not improve, and it introduced extra `andi $v0,$v1,0xff` masks. Restored saved_best before handoff. Prior agents ran 4717+2235+1635 local-weight trials with no match.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796034633.738528,
-  "score_before": 1700,
-  "score_after": 1700,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:d46b7c4b3ec0541a0a587d43c8d56c3fc5f4fd730b3a66ef6ac1e7835e30393f"
  },
  {
   "function": "func_8006DD14",
@@ -41482,15 +41392,6 @@
   "score_before": 360,
   "score_after": 360,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fc9499f954544a60a84be40eb06f75c3c63299ae55b7a5846bda4876c273daa0"
- },
- {
-  "function": "drawRaceScene",
-  "text": "1200\u2192410 by preserving the dispatch block order (default paths separately increment count then go to common index increment; arms 0, 1, 2 laid out in that order) and passing both signed shorts to func_800DD230. Remaining: fp/s7 swap and constant 1 stays in v0 instead of being hoisted in s3, with the target's lbu-to-move split missing. Declaration-order, volatile read, narrowing and copy placement probes did not improve.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796415317.920827,
-  "score_before": 1200,
-  "score_after": 410,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d46b7c4b3ec0541a0a587d43c8d56c3fc5f4fd730b3a66ef6ac1e7835e30393f"
  },
  {
   "function": "func_800EA940",
@@ -53012,5 +52913,104 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8f2b77da000f20d8d02259b4a4bee72747c9f9b70e81caff25330d7984955b66"
+ },
+ {
+  "function": "drawRaceScene",
+  "text": "Stopping at low effort. Best this session: revision 73c4adc9fe92ed476455, score 7155 (saved best 6370 from an earlier source, so the saved one is still the baseline). Structure that works: `Gfx * volatile *base = &D_800AD1E4` and per command `g = *base; g->words.w0=..; g->words.w1=..; *base = g + 1;` gives the target's lw/addiu/sw per command. Index/counter as m2c: fp = loop index (passed to func_8005D6A0), s7 = count, loop `if ((u8)s7 < D_80117439) do {...} while ((u8)s7 < D_80117439)`. Remaining diff: the compiler hoists the `lui $a3,0xba00` constants and the (*base) reloads across commands (about 59 reordered rows), and the loop-body compare is `beq $v0,$s5` against a register holding 0xFE-like value rather than `beql`; the branch after `t == 1` checks `!arg2` in a different order. Next step: keep the volatile base form, rewrite the loop body with the m2c nesting (`if (t != 0xFE) { if (t == 1) {...} else if (t == 2) {...} else if (t == 0) {...} }` with `if (!arg2)` guards exactly as the draft), then inspect the first reordered command block.",
+  "by": "claude-haiku-2",
+  "created_at": 1795915803.652011,
+  "score_before": 9470,
+  "score_after": 7155,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d46b7c4b3ec0541a0a587d43c8d56c3fc5f4fd730b3a66ef6ac1e7835e30393f"
+ },
+ {
+  "function": "drawRaceScene",
+  "text": "Stalled at effort-low. Best remains saved_best (6370 / revision 4d4808723f00ac3423fa). Current candidate 22fe2f31da0953542b06 scores 15962 (worse): frame 0x38 vs target 0x48, saved ra/fp at 0x34/0x30 vs 0x44/0x40. Target has `sh $a0,0x16($sp)` x2 and `lhu $a3,0x16($sp)` x6, which suggests a local s16 (or 2-byte) array/struct on the stack at ~0x16 that holds arg0/arg1 copies; the current C has no such local. Next step: add a local `s16 pos[N]` (or small struct) holding arg0/arg1 and passed to the callees, then fix frame size before touching the command-word sequence.",
+  "by": "claude-haiku-8",
+  "created_at": 1795941581.327797,
+  "score_before": 7155,
+  "score_after": 7155,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d46b7c4b3ec0541a0a587d43c8d56c3fc5f4fd730b3a66ef6ac1e7835e30393f"
+ },
+ {
+  "function": "drawRaceScene",
+  "text": "func_800DCB7C: best stays saved_best 6370 (rev 09fe01358376fd582114, the m2c-style draft with goto block_20). My compile of a cleaned-up version (no __repair locals, temp_s2 local) scored 6575 at revision 07cabb5fae1c3bc13c4d. Diff: target reloads the display pointer from memory per command (lw v1,(s0); addiu v0,v1,8; sw v0,(s0); then sw words at v1), while my code keeps gfx in a register and bumps it in a chain. Frame is also 0x48 in the target vs 0x38 in the draft. Next step: write each gRawWords as its own `g = *base; ...; *base = g + 1;` block with base as Gfx * volatile *, as handoff from claude-haiku-2 suggests, but keep the goto block_20 structure from the 6370 draft. No share_knowledge calls.",
+  "by": "claude-haiku-4",
+  "created_at": 1795942548.336909,
+  "score_before": 7155,
+  "score_after": 6575,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d46b7c4b3ec0541a0a587d43c8d56c3fc5f4fd730b3a66ef6ac1e7835e30393f"
+ },
+ {
+  "function": "drawRaceScene",
+  "text": "Session note (haiku-1, low effort): The target is a display-list writer (928 bytes). Each command does lw ptr from D_800AD1E4, addiu +8, sw back to the global, then writes two words to the old pointer; so each command reloads the global (no cached gfx). A clean DL(w0,w1) macro reproduces that pattern: `Gfx *g_ = D_800AD1E4; D_800AD1E4 = g_+1; g_->words.w0=...; g_->words.w1=...;`. Two attempts I tried: (a) plain locals, no spill: 14522 (frame 0x38 vs target 0x48, target saves s0-s7+fp); (b) u16 slot[8] with slot[3]=arg0, slot[7]=arg1 to reproduce the sh 0x16/0x1E: 17633 (worse, frame 0x40). Target frame 0x48 has 0x20 locals, with 0x16/0x1E as the two s16 slots. Loop block: t=table[(u8)fp*8]; 0xFE skip; t==1 -> D6A0 if !arg2; t==2 -> DD230 if !arg2; t==0 -> C894; every non-0xFE entry does s7++; loop while (u8)s7 < D_80117439. The DD230 call takes 2 args (a1 is set in the delay slot), not 1 as the old draft has. Next step: try the DL macro with the loop above on the saved best structure, and find how the target keeps 8 callee-saved regs live through the loop (the compiler may need the calls to use the slot reloads). Saved best is still 6370 (rev 09fe01358376fd582114); I did not restore it, so the next agent should use get_candidate(base=\"saved_best\").",
+  "by": "claude-haiku-1",
+  "created_at": 1795943772.289742,
+  "score_before": 6575,
+  "score_after": 6575,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d46b7c4b3ec0541a0a587d43c8d56c3fc5f4fd730b3a66ef6ac1e7835e30393f"
+ },
+ {
+  "function": "drawRaceScene",
+  "text": "Best 1700 (rev 485b5f84f56c5ba5c8ff). Target: `andi $v0,$s7,0xff` for var_s7&0xFF; candidate emits `$fp`, i.e. var_s7/var_fp swapped in regalloc. Target loop dispatch: beq v0,$s5(=0xFE); move v1,v0; beq v1,$s3(=1); slti v0,v1,2; beql v0,zero; beqz v1; constants and D_8011ACC0 base hoisted into $s5/$s3/$s6 before loop. Candidate keeps slti/beql+bnel shape and materializes the table base inside the loop. Switch rewrite made it much worse (2245), so the target shape is likely a hand-written if-chain with the constants precomputed as locals, not a switch.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795994762.911958,
+  "score_before": 1700,
+  "score_after": 1700,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d46b7c4b3ec0541a0a587d43c8d56c3fc5f4fd730b3a66ef6ac1e7835e30393f"
+ },
+ {
+  "function": "drawRaceScene",
+  "text": "Best 1700 (rev 956c72c302e035c8d233). Diff is register allocation: target var_fp=$fp,var_s7=$s7,arg0=$s1,arg1=$s0; candidate has them swapped. Target `beq $v0,$s5`/`j +0x31c` x2 vs candidate `bnel $v1,$v0`; extra `andi $s2,$s4,0xff`. Rejected: init-order swap (1710), declaration_order (1700), local_widening (1700), u8* table (2735/3290).\nswap init order var_s7/var_fp\n1700->1710, reg alloc unchanged",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796008985.1948328,
+  "score_before": 1700,
+  "score_after": 1700,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:d46b7c4b3ec0541a0a587d43c8d56c3fc5f4fd730b3a66ef6ac1e7835e30393f"
+ },
+ {
+  "function": "drawRaceScene",
+  "text": "Score 1700 (232 target / 229 candidate insns), 39 diffs. Target s-reg map: s0=D_800AD1E4 base, s4=arg2, s5=arg0 sign-ext then constant 0xFE, s6=arg1 sign-ext then D_8011ACC0 base, s3=const 0xBA000E02 then const 1, s2=const 0xBB000001 then arg2&0xFF, s1=arg0 s32 for calls, fp=var_fp, s7=var_s7. Ours swaps var_fp/var_s7 and reorders the temp==1 / temp==2 call blocks. Tried this session: removing the __repair_temp_v0_6_wide/temp artifacts (score 3107 \u2014 those artifacts are ESSENTIAL, do not remove), u8 types for var_fp/var_s7 (1905), declaration reorder (1700 unchanged), init order swap (1710), loop cast (1700 unchanged). Historically 10 patches/3 agents, best 1700. Target hoists 0xFE/1/D_8011ACC0 into s5/s3/s6 before the loop and uses `beq $v0,$s5` + `j .L800DCE98` branches; ours uses beql/bnel variants. Next: change how var_fp and var_s7 are declared/used so GCC allocates them to $fp/$s7 respectively (e.g. make var_fp live across all calls with fewer refs, or introduce an extra s32 pseudo to shift priority), and align the temp==1/temp==2 call-block order.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796016556.659229,
+  "score_before": 1700,
+  "score_after": 1700,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:d46b7c4b3ec0541a0a587d43c8d56c3fc5f4fd730b3a66ef6ac1e7835e30393f"
+ },
+ {
+  "function": "drawRaceScene",
+  "text": "Best remains 1700 (rev 485b5f84f56c5ba5c8ff). Remaining diff is register allocation: candidate has var_s7 in $fp and var_fp in $s7 (target: var_s7=$s7, var_fp=$fp), arg0/arg1 swapped ($s0/$s1) inside the loop, plus likely/unlikely branch-form differences (beql vs beq, missing `j .L800DCE98` with count++ in delay slots).\n\nTried this session (all judged): (1) switch(temp) cases 0xFE,1,0,2,default -> 2725, worse; constants land in wrong registers ($s6=1,$s5=2,$s3=0xFE vs target $s5=0xFE,$s3=1,$s6=&D_8011ACC0). (2) init-order swap `var_fp=0; var_s7=0;` -> 1710, only reorders two prologue moves. (3) also swapping declaration order -> 1710 with literally unchanged instruction diff. (4) inner chain in target comparison order (==0xFE goto, ==1, <2, ==2, default) -> 3175, much worse: emits sltiu instead of slti, bnel $v0,$s3 instead of beq $v1,$s3, loses shared j INC tails.\n\nDiagnostic from compiler_passes(lreg): GCC allocates pseudo 80 = var_s7 first (24 refs, 168 live, priority 0.571) into $fp (hard 30), then pseudo 81 = var_fp (9 refs, 165 live, priority 0.164) into $s7 (hard 23). Register identity follows lreg priority, NOT declaration or init order. To land var_fp in $fp and var_s7 in $s7, var_fp must have higher priority than var_s7.\nswitch rewrite; init-order swap; declaration-order swap; target-order if/else chain\nswitch 2725; init swap 1710 (prologue order only); decl swap no assembly change; target-order chain 3175; best 1700 unchanged",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796023357.152315,
+  "score_before": 1700,
+  "score_after": 1700,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:d46b7c4b3ec0541a0a587d43c8d56c3fc5f4fd730b3a66ef6ac1e7835e30393f"
+ },
+ {
+  "function": "drawRaceScene",
+  "text": "Best stays 1700 (rev 485b5f84f56c5ba5c8ff, saved_best). Target register map: s0=&D_800AD1E4, s4=arg2, s5=0xFE, s6=&D_8011ACC0, s3=1, s2=arg2&0xFF, s1=arg0<<16, s0=arg1<<16, fp=var_fp(index), s7=var_s7(count); ours swaps var_fp<->var_s7 and s0<->s1 and uses bnel/beql instead of target's beq+j tails. lreg diagnostics: var_s7 has far more refs/longer life (priority .571) so it takes $fp; var_fp must be made higher priority to land in $fp. This session: (1) full rewrite without goto but with original declarations -> 3245; (2) rewrite with explicit hoisted locals tbl/skip_val/one_val/arg2mask -> 3155. Removing __repair_temp_v0_6_wide/temp is known catastrophic (3107), keep them. Explicit locals got wrong registers (s6=0xFE, s5=1, s3=2, table in a3), so do not simply add locals; need to change lref priority.\ntwo full loop rewrites from saved_best: no-goto if-chain with original declarations (3245), and if-chain with explicit hoisted table/0xFE/1/arg2 locals (3155); both worse than 1700\nscore 1700 -> 3245 -> 3155; explicit locals landed in wrong s-regs and reintroduced bnel tails",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796032094.75165,
+  "score_before": 1700,
+  "score_after": 1700,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:d46b7c4b3ec0541a0a587d43c8d56c3fc5f4fd730b3a66ef6ac1e7835e30393f"
+ },
+ {
+  "function": "drawRaceScene",
+  "text": "Best 1700 (saved rev 485b5f84f56c5ba5c8ff, gcc-2.7.2-kmc -g). Compiler experiments: current gcc-2.7.2-kmc -g 1700, sn-n64-272-0001 1700, gcc-2.8.1-pm-sn-as 1975, gcc-2.7.2-kmc without -g 1860, IDO 7.1 won't compile \u2014 no compiler fix. Target loop at .L800DCE08..L800DCE98 uses $fp as the u8 index (var_fp), $s7 as the count (var_s7); all non-0xFE paths jump to .L800DCE98 with `addiu $s7,$s7,1` in the jump delay slot, and `addiu $fp,$fp,1` sits in the bnez delay slot of the loop condition. Saved best instead increments var_s7 inline in each branch and uses beql/bnel forms differently. TRIED AND FAILED: rewrote the body to a single var_s7++ point with `continue` for 0xFE and explicit else-if chain \u2014 score 2435, 735 worse. It only swapped the emission order of the two `move $reg,$zero` init instructions; the register allocation (var_s7 vs var_fp) did not improve, and it introduced extra `andi $v0,$v1,0xff` masks. Restored saved_best before handoff. Prior agents ran 4717+2235+1635 local-weight trials with no match.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796034633.738528,
+  "score_before": 1700,
+  "score_after": 1700,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:d46b7c4b3ec0541a0a587d43c8d56c3fc5f4fd730b3a66ef6ac1e7835e30393f"
+ },
+ {
+  "function": "drawRaceScene",
+  "text": "1200\u2192410 by preserving the dispatch block order (default paths separately increment count then go to common index increment; arms 0, 1, 2 laid out in that order) and passing both signed shorts to func_800DD230. Remaining: fp/s7 swap and constant 1 stays in v0 instead of being hoisted in s3, with the target's lbu-to-move split missing. Declaration-order, volatile read, narrowing and copy placement probes did not improve.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796415317.920827,
+  "score_before": 1200,
+  "score_after": 410,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d46b7c4b3ec0541a0a587d43c8d56c3fc5f4fd730b3a66ef6ac1e7835e30393f"
  }
 ]
