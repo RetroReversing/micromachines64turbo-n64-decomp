@@ -16,7 +16,7 @@ M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 s32 spawnEffect(s32, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
 void *func_800CE9D0();                              /* extern */
 extern M2C_UNK D_800FFC74;
-extern M2C_UNK func_800D0858;
+extern M2C_UNK updateRacerTrailEffect;
 
 void func_800D0940(void *arg0) {
     s32 temp_s2;
@@ -25,7 +25,7 @@ void func_800D0940(void *arg0) {
 
     temp_v0 = func_800CE9D0();
     M2C_FIELD(temp_v0, s16 *, 0) = 0xB;
-    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &func_800D0858;
+    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &updateRacerTrailEffect;
     M2C_FIELD(temp_v0, s16 *, 0xC) = 0;
     M2C_FIELD(temp_v0, M2C_UNK **, 0x10) = arg0;
     M2C_FIELD(temp_v0, s16 *, 0xE) = 0;
