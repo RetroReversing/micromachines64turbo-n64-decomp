@@ -29,23 +29,23 @@ extern void *D_80108220;
 extern s32 D_80125FE8;
 inline static s32 inline_fn(u8 arg0) { return (s32)arg0; }
 
-void updateGameOverScreen(s32 screenX, s32 screenY, s32 frameOffset)
+/* Updates the game-over state machine and draws its text and menu. */ void updateGameOverScreen(s32 screenX, s32 screenY, s32 frameOffset)
 {
   s32 __repair_temp_v1_wide;
   s32 var_a0;
-  f32 temp_fs0;
-  f64 temp_fv1;
-  s16 textX;
-  s32 continueText;
-  s32 countdown;
-  s32 selectionChanged;
-  unsigned long var_v0;
-  u8 screenState;
-  s32 temp2;
+  f32 textScale;
+  f64 boxCenter;
+  s16 textPosX;
+  s32 continueMsgId;
+  s32 resetTimer;
+  s32 menuChanged;
+  unsigned long nextState;
+  u8 gameOverState;
+  s32 tempScratch;
 
   /* Updates the game-over state machine and draws its text and menu. */
   __repair_temp_v1_wide = *((u8 *) (((char *) D_80108220) + 0x58E));
-  do { selectionChanged = 0; } while (0);
+  do { menuChanged = 0; } while (0);
   switch (__repair_temp_v1_wide)
   {
   case 0:
@@ -63,32 +63,32 @@ void updateGameOverScreen(s32 screenX, s32 screenY, s32 frameOffset)
       *((s32 **) (((char *) D_80108220) + 0xFC8)) = D_801081D0;
       startMenuAnim(D_80108220 + 0xFCE, 3, 0xF, 0, 0, 0x140, 1);
       func_800FEEAC_code_800F784C();
-      *((u8 *) (((char *) D_80108220) + 0x58E)) = (var_v0 = 2);
+      *((u8 *) (((char *) D_80108220) + 0x58E)) = (nextState = 2);
     }
     break;
   case 2:
-    countdown = D_80125FE8 - 1;
-    D_80125FE8 = countdown;
-    if (countdown < 0)
+    resetTimer = D_80125FE8 - 1;
+    D_80125FE8 = resetTimer;
+    if (resetTimer < 0)
     {
       func_8022916C(D_80108220 + 0x594);
-      *((u8 *) (((char *) D_80108220) + 0x58E)) = (var_v0 = 3);
+      *((u8 *) (((char *) D_80108220) + 0x58E)) = (nextState = 3);
     }
     break;
   }
   func_800578C4(D_80108220 + 0x54C, 0, (s16)(frameOffset * (-1)));
   func_800578C4(D_80108220 + 0x56C, 0, (s16)(frameOffset - 0xA));
-  textX = screenY - 4;
-  temp_fv1 = (f64)((s16)(screenY + 0x9C));
-  func_800EABB0((s16)((s32)(temp_fv1 - D_800CE440)), 0x44, (s16)((s32)((temp_fv1 + D_800CE440) + D_800CE448)), 0xB6);
-  func_80227A24_code_80222D60(textX, -0x3E, 0, temp_fs0 = D_800CE450, temp_fs0, temp_fs0, D_801081E4, 0);
+  textPosX = screenY - 4;
+  boxCenter = (f64)((s16)(screenY + 0x9C));
+  func_800EABB0((s16)((s32)(boxCenter - D_800CE440)), 0x44, (s16)((s32)((boxCenter + D_800CE440) + D_800CE448)), 0xB6);
+  func_80227A24_code_80222D60(textPosX, -0x3E, 0, textScale = D_800CE450, textScale, textScale, D_801081E4, 0);
   func_8002C12C(0);
-  func_80227A24_code_80222D60(textX, -0x3E, 0, temp_fs0, temp_fs0, temp_fs0, 0x10, D_801081E4);
-  func_80227A24_code_80222D60(textX, -0x3E, 0, 1.2f, temp_fs0, temp_fs0, 0xB, D_801081E4);
+  func_80227A24_code_80222D60(textPosX, -0x3E, 0, textScale, textScale, textScale, 0x10, D_801081E4);
+  func_80227A24_code_80222D60(textPosX, -0x3E, 0, 1.2f, textScale, textScale, 0xB, D_801081E4);
   func_800EABB0(0, 0, 0x140, 0xF0);
-  func_80227A24_code_80222D60(textX, -0x3E, 0, 1.2f, temp_fs0, temp_fs0, 0xA, 0);
-  screenState = *((u8 *) (((char *) D_80108220) + 0x58E));
-  if ((inline_fn(screenState) < 3) && (inline_fn(screenState) >= 0))
+  func_80227A24_code_80222D60(textPosX, -0x3E, 0, 1.2f, textScale, textScale, 0xA, 0);
+  gameOverState = *((u8 *) (((char *) D_80108220) + 0x58E));
+  if ((inline_fn(gameOverState) < 3) && (inline_fn(gameOverState) >= 0))
   {
     switch (*((u8 *) (((char *) gameState) + 0x70)))
     {
@@ -99,16 +99,16 @@ void updateGameOverScreen(s32 screenX, s32 screenY, s32 frameOffset)
     func_80057B60(D_80108220 + 6, D_80108220 + 0x54C, 0);
     if (func_800F557C_code_800F4F08() != 0)
     {
-      continueText = func_800EA908(0x68);
-      sprintf(D_80108220 + 6, continueText, func_800588E4(0));
+      continueMsgId = func_800EA908(0x68);
+      sprintf(D_80108220 + 6, continueMsgId, func_800588E4(0));
       func_80057B60(D_80108220 + 6, D_80108220 + 0x56C, 0);
     }
   }
   else
   {
-    selectionChanged = func_802290D8(D_80108220 + 0x594, (s16)(screenY * (-1)));
+    menuChanged = func_802290D8(D_80108220 + 0x594, (s16)(screenY * (-1)));
   }
-  if (((*((u8 *) (((char *) D_80108220) + 0x58E))) == 3) & ((selectionChanged & 0xFF) != 0) && (D_800AD1B0 == 0))
+  if (((*((u8 *) (((char *) D_80108220) + 0x58E))) == 3) & ((menuChanged & 0xFF) != 0) && (D_800AD1B0 == 0))
   {
     D_800AD1B0 = 1;
     *((u8 *) (((char *) D_80108220) + 0xFC4)) = 0;
