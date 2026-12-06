@@ -11,7 +11,7 @@ char __repair_stack_padding[8];
     var_s2 = 0;
     if (arg1 > 0) {
         do {
-            if (func_800D4408(arg0) != 0) {
+            if (readInputBit(arg0) != 0) {
                 var_s2 |= var_s1;
             }
             var_s0 += 1;

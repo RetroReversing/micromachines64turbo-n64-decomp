@@ -1,5 +1,5 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
-s32 func_800D4408();
+s32 readInputBit();
 s32 updateHuffmanSymbol();
 extern char gHuffChild0[];
 extern char gHuffChild1[];
@@ -11,7 +11,7 @@ s32 func_800D48EC(s32 arg0) {
 
     var_s0 = 1;
     do {
-        if (func_800D4408(arg0) != 0) {
+        if (readInputBit(arg0) != 0) {
             var_v0 = (var_s0 * 2) + gHuffChild1;
         } else {
             var_v0 = (var_s0 * 2) + gHuffChild0;
