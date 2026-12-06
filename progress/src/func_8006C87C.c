@@ -8,14 +8,14 @@ s32 spawnRacerNodes();
 s32 initRacerSlots();
 s32 func_8006BE2C();
 s32 setupRacerSlotsFromNodes();
-s32 func_8006C15C();
+s32 initRacerSlotsFromNodes();
 s32 collectRacerNodes();
 s32 func_8006C668();
 s32 func_8006C774();
 extern s8 playerNodeFound;
 extern char markerActive[];
 extern char racerSlotUsed[];
-extern s8 D_800BE256;
+extern s8 playerRacerFound;
 extern s8 D_800BE258;
 extern char leftRacerNode[];
 
@@ -40,7 +40,7 @@ void func_8006C87C(s32 arg0) {
         *(s32 *) (base + (u8) i * 4) = 0;
         i++;
     } while ((u8) i < 0xA);
-    D_800BE256 = 0;
+    playerRacerFound = 0;
     D_800BE258 = 0;
     switch (arg0 & 0xFFFF) {
     case 0xB:
@@ -74,7 +74,7 @@ void func_8006C87C(s32 arg0) {
         setupRacerSlotsFromNodes();
         return;
     case 0x22:
-        func_8006C15C();
+        initRacerSlotsFromNodes();
         return;
     case 0x23:
         collectRacerNodes();

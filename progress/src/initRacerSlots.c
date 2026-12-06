@@ -21,7 +21,7 @@ extern char racerSlotUsed[];
 extern char racerSlotNodes[];
 extern s32 D_800BE264;
 extern u8 racerSlotNext;
-extern char D_800BEFD0[];
+extern char aiRacerSlotArray[];
 extern char racerSlots[];
 extern char leftRacerNode[];
 extern void *rightRacerNode;
@@ -50,7 +50,7 @@ typedef struct { void * value; } __repair_field_0;
                 }
             }
             if (M2C_FIELD(node, s32 *, 0x10) == 0x18) {
-                slot = (slotIndex * 0x4D0) + D_800BEFD0;
+                slot = (slotIndex * 0x4D0) + aiRacerSlotArray;
                 initRacerSlotEntries(slot, M2C_FIELD(nodeDataTable, s32 *, 0x60), 0, 2);
                 setRacerSlotData(slot, D_E0B4530, 0);
                 M2C_FIELD(node, s8 *, 0x74) = (s8) (slotIndex - 0x1A);

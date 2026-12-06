@@ -16,14 +16,14 @@ extern char markerNodes[];
 extern char racerSlotUsed[];
 extern char racerSlotNodes[];
 extern char D_800BE250[];
-extern u8 D_800BE256;
-extern u8 D_800BE257;
+extern u8 playerRacerFound;
+extern u8 playerSlotIndex;
 extern u8 D_800BE258;
 extern u8 D_800BE259;
 extern s32 D_800BE25C;
 extern s16 D_800BE260;
 extern char playerRacerSlot[];
-extern char D_800BEFD0[];
+extern char aiRacerSlotArray[];
 extern char racerSlots[];
 extern char markerSlots[];
 extern char D_E0B4118[];
@@ -52,9 +52,9 @@ void updateHudMessages(void) {
   s32 var_s1_2;
   s32 var_v0_2;
   void *var_a0;
-  if (D_800BE256 == 1)
+  if (playerRacerFound == 1)
   {
-    func_800E78E8((D_800BE257 * 0x4D0) + racerSlots);
+    func_800E78E8((playerSlotIndex * 0x4D0) + racerSlots);
   }
   if (D_800BE258 == 1)
   {
@@ -97,15 +97,15 @@ void updateHudMessages(void) {
           temp_v0 = lcgRandomMod(0x78);
           if ((u32) (temp_v0 & 0xFF) < 0x28U)
           {
-              setRacerSlotData(D_800BEFD0 + __repair_i * 0x4D0, D_E0B4530, 0);
+              setRacerSlotData(aiRacerSlotArray + __repair_i * 0x4D0, D_E0B4530, 0);
           }
           else if ((u32) (temp_v0 & 0xFF) < 0x50U)
           {
-              setRacerSlotData(D_800BEFD0 + __repair_i * 0x4D0, D_E0B45F0, 0);
+              setRacerSlotData(aiRacerSlotArray + __repair_i * 0x4D0, D_E0B45F0, 0);
           }
           else
           {
-              setRacerSlotData(D_800BEFD0 + __repair_i * 0x4D0, D_E0B46C0, 0);
+              setRacerSlotData(aiRacerSlotArray + __repair_i * 0x4D0, D_E0B46C0, 0);
           }
           *(s16 *)((__repair_i * 2) + D_800BE250) = lcgRandomMod(0xA) + 0x19;
           }
@@ -116,7 +116,7 @@ void updateHudMessages(void) {
           {
           *temp_a0 = temp_v0_3 - 1;
           }
-          func_800E78E8((__repair_i * 0x4D0) + D_800BEFD0);
+          func_800E78E8((__repair_i * 0x4D0) + aiRacerSlotArray);
           }
       }
   }

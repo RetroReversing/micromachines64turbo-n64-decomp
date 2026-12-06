@@ -21,10 +21,10 @@ extern void *nodeDataTable;
 extern void *collisionNodeList;
 extern char racerSlotUsed[];
 extern char racerSlotNodes[];
-extern s8 D_800BE256;
-extern u8 D_800BE257;
+extern s8 playerRacerFound;
+extern u8 playerSlotIndex;
 extern u8 racerSlotNext;
-extern char D_800BEFD0[];
+extern char aiRacerSlotArray[];
 extern char racerSlots[];
 extern void *leftRacerNode;
 extern s32 rightRacerNode;
@@ -48,13 +48,13 @@ extern char D_E0B4880[];
             if (M2C_FIELD(node, s32 *, 0x10) == 0x2C) {
                 initRacerSlotEntries((racerSlotNext * 0x4D0) + racerSlots, M2C_FIELD(nodeDataTable, s32 *, 0xB0), 0, 2);
                 setRacerSlotData((racerSlotNext * 0x4D0) + racerSlots, D_E0B4880, 1);
-                D_800BE257 = racerSlotNext;
-                D_800BE256 = 1;
+                playerSlotIndex = racerSlotNext;
+                playerRacerFound = 1;
                 M2C_FIELD(node, u8 *, 0x74) = (u8) racerSlotNext;
                 racerSlotNext += 1;
             }
             if (M2C_FIELD(node, s32 *, 0x10) == 0x18) {
-                slot = (aiCount * 0x4D0) + D_800BEFD0;
+                slot = (aiCount * 0x4D0) + aiRacerSlotArray;
                 initRacerSlotEntries(slot, M2C_FIELD(nodeDataTable, s32 *, 0x60), 0, 2);
                 setRacerSlotData(slot, D_E0B4530, 0);
                 M2C_FIELD(node, u8 *, 0x74) = (u8) (aiCount - 0x1A);

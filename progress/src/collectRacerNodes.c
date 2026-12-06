@@ -22,7 +22,7 @@ extern char racerSlotUsed[];
 extern char racerSlotNodes[];
 extern s32 D_800BE264;
 extern u8 racerSlotNext;
-extern char D_800BEFD0[];
+extern char aiRacerSlotArray[];
 extern char racerSlots[];
 extern void *leftRacerNode;
 extern char rightRacerNode[];
@@ -54,7 +54,7 @@ extern char D_E0B4530[];
             if ((*(s32 *)((s8 *)node + 0x10)) == 0x18) {
                 void *slotData;
 
-                slotData = D_800BEFD0 + (slotIndex * 0x4D0);
+                slotData = aiRacerSlotArray + (slotIndex * 0x4D0);
                 initRacerSlotEntries(slotData, (*(s32 *)((s8 *)nodeDataTable + 0x60)), 0, 2);
                 setRacerSlotData(slotData, D_E0B4530, 0);
                 (*(s8 *)((s8 *)node + 0x74)) = (s8) (slotIndex - 0x1A);
