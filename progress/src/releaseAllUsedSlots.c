@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80044CC8(s32);                         /* extern */
-extern s32 freeSlotHead;
+M2C_UNK releaseUsedSlot(s32);                         /* extern */
+extern s32 usedSlotHead;
 
-void func_80044C74(void) {
-    if (freeSlotHead != -1) {
+void releaseAllUsedSlots(void) {
+    if (usedSlotHead != -1) {
         do {
-            func_80044CC8(freeSlotHead);
-        } while (freeSlotHead != -1);
+            releaseUsedSlot(usedSlotHead);
+        } while (usedSlotHead != -1);
     }
 }

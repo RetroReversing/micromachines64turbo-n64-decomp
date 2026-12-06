@@ -27282,7 +27282,7 @@
    "unit": "code_8004351C_01FF70",
    "mode": "rom"
   },
-  "func_80044C74": {
+  "releaseAllUsedSlots": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -27370,7 +27370,7 @@
    "unit": "code_8004351C_020074",
    "mode": "rom"
   },
-  "func_80044CC8": {
+  "releaseUsedSlot": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -27380,12 +27380,12 @@
     "platform": "n64",
     "rom_sha1": "9672fa010a06adf01074c9720ee46031f5d9e101"
    },
-   "symbols_sha256": "620fc2c778225c88c9cc1803f5dcb4784da858c53439e8dd7d9e94191d77d113",
-   "recorded_at": 1796437773.527858,
-   "attempt_id": 1236950621498,
-   "source_sha256": "c1d2d455c4974eff800af918289b85838f6b903346b0230cc99b4e1e18d1c247",
-   "header_sha256": "79a72b853d8838a137aee7b3d5d12d86bcc9242b6cd200528ebfd7925a1dfdfa",
-   "context_version": 270,
+   "symbols_sha256": "a052025ff59e07a21d367aee68b5ffec75eead7a8eb87642f0886f6de67126cb",
+   "recorded_at": 1796545521.050279,
+   "attempt_id": 1236950656890,
+   "source_sha256": "6e5b642861b3746335241d1719bf63bf8b35221a3d345820e930fafdbf8c0c72",
+   "header_sha256": "423031d3de04171fcf7dc92bb0de245a53ea6323a629f1bea79c29591fc8530d",
+   "context_version": 1190,
    "compiler": {
     "toolchain": "gcc-2.8.1-pm-sn-as",
     "flags": [
@@ -27420,7 +27420,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -27429,30 +27429,9 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/python",
-     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
-     "--gcc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/gcc-2.8.1-pm-sn-as/gcc",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0001/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-mgp32",
-     "-mfp32",
-     "-O1"
-    ],
-    "language": "c",
     "context_unit": "",
     "scoring_revision": "fa40ffae2e724e6ce8d22706624dee1f28e99880f0398aedf57b50ebe1d4711f",
-    "context_sha256": "79a72b853d8838a137aee7b3d5d12d86bcc9242b6cd200528ebfd7925a1dfdfa"
+    "context_sha256": "423031d3de04171fcf7dc92bb0de245a53ea6323a629f1bea79c29591fc8530d"
    },
    "target_sha256": "30df427391497cfdc575c5d493e91467b36f98b481f891740c6de264a2a7af39",
    "relocations_sha256": "a1effb2849ebce7caeb3c995201382d7b342bec3f0ee890c8257b0265ff014a0",
@@ -104538,7 +104517,7 @@
   "32677b867aa0a5e7962b9d29877c57b08302f02b6a05d59cd481da5ac5f09790": "extern s32 freeSlotListHead;\nextern s32 activeSlotHead;\nextern s32 freeSlotHead;\nextern s32 D_80206A2C;\ntypedef struct { u32 f0; u8 pad[80]; } Slot54;\nextern Slot54 gSlotPool[], slotLinksB[], slotLinksA[], slotCounts[];\ntypedef struct { u32 f0; u8 pad[116]; } Slot78;\nextern Slot78 slotDataPool[];\n\n/* Resets the slot pools: chains gSlotPool into a free list, clears the link and count tables, and empties the data pool. */\nvoid initSlotPools(void) {\n    s32 i, j;\n\n    for (i = 0; i < 0xC8; i++) {\n        gSlotPool[i].f0 = i + 1;\n        slotLinksB[i].f0 = -1;\n        slotLinksA[i].f0 = -1;\n        slotCounts[i].f0 = 0;\n    }\n    D_80206A2C = -1;\n    freeSlotListHead = 0;\n    activeSlotHead = -1;\n    freeSlotHead = -1;\n    for (j = 0; j < 0x96; j++) {\n        slotDataPool[j].f0 = -1;\n    }\n}\n",
   "7f9cb697d103767e72c7d548dc510353b2bb226158b654285518d8fbba2ced99": "extern s32 activeSlotHead;\nextern s32 freeSlotHead;\ntypedef struct { u32 f0; u8 pad[80]; } Slot54;\nextern Slot54 gSlotPool[];\n\n/* Returns a slot to the free pool: unlinks it from the active list and pushes it onto\n * the free list. The first word of each pool entry is the link to the next slot. */\nvoid releaseSlot(s32 slot) {\n    s32 prev;\n\n    prev = activeSlotHead;\n    if (prev == slot) {\n        activeSlotHead = gSlotPool[slot].f0;\n    } else {\n        while (gSlotPool[prev].f0 != slot) {\n            prev = gSlotPool[prev].f0;\n        }\n        gSlotPool[prev].f0 = gSlotPool[slot].f0;\n    }\n    gSlotPool[slot].f0 = freeSlotHead;\n    freeSlotHead = slot;\n}",
   "7cd8c8a7decfd68e9decde9b7d23c42fbfb3d7b928275c89e00b67ea19d41542": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_80044CC8(s32);                         /* extern */\nextern s32 D_800B2FE8;\n\nvoid func_80044C74(void) {\n    if (D_800B2FE8 != -1) {\n        do {\n            func_80044CC8(D_800B2FE8);\n        } while (D_800B2FE8 != -1);\n    }\n}\n",
-  "c1d2d455c4974eff800af918289b85838f6b903346b0230cc99b4e1e18d1c247": "extern s32 D_800B2FDC;\nextern s32 D_800B2FE8;\nextern char D_802028C8[];\ntypedef struct { u32 f0; u8 pad[80]; } Slot_802028E0;\nextern Slot_802028E0 D_802028E0[];\n\nvoid func_80044CC8(s32 arg0) {\n    s32 temp_v1;\n    temp_v1 = arg0 * 0x54;\n    if (*(s32 *)(D_802028C8 + temp_v1) != -1) {\n        *(s32 *)(D_802028C8 + temp_v1) = -1;\n    }\n    D_800B2FE8 = D_802028E0[arg0].f0;\n    D_802028E0[arg0].f0 = D_800B2FDC;\n    D_800B2FDC = arg0;\n}\n",
+  "6e5b642861b3746335241d1719bf63bf8b35221a3d345820e930fafdbf8c0c72": "extern s32 freeSlotListHead;\nextern s32 usedSlotHead;\nextern char slotLinksA[];\ntypedef struct { u32 f0; u8 pad[80]; } Slot_802028E0;\nextern Slot_802028E0 gSlotPool[];\n\n/* Unlinks a slot from the in-use list and pushes it onto the free list. */ void releaseUsedSlot(s32 slotIndex) {\n    s32 slotOffset;\n    slotOffset = slotIndex * 0x54;\n    if (*(s32 *)(slotLinksA + slotOffset) != -1) {\n        *(s32 *)(slotLinksA + slotOffset) = -1;\n    }\n    usedSlotHead = gSlotPool[slotIndex].f0;\n    gSlotPool[slotIndex].f0 = freeSlotListHead;\n    freeSlotListHead = slotIndex;\n}\n",
   "117be97f848f7499bcb9e846149e9706d830903d00fa89fd2fde76bbe2d255b0": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\ns32 buildRotationMatrix();\nextern s32 D_800B2FDC;\nextern s32 activeSlotHead;\nextern char transformSlots[];\nextern char D_802028E0[];\n\n/* Takes a slot from the free list, fills in its position, rotation and object id, and returns its index (-1 if none are free). */ s32 spawnSceneObject(s32 objectId, void *pos, void *rot, s16 scale, u16 flags, u8 layer) {\n    s32 slotOffset;\n    s32 slotIndex;\n    void *slot;\n\n    slotIndex = D_800B2FDC;\n    if (slotIndex == -1) {\n        return -1;\n    }\n    slotOffset = slotIndex * 0x54;\n    D_800B2FDC = *(s32 *)(D_802028E0 + slotOffset);\n    *(s32 *)(D_802028E0 + slotOffset) = activeSlotHead;\n    activeSlotHead = slotIndex;\n    slot = slotOffset + transformSlots;\n    M2C_FIELD(slot, s32 *, 0x4C) = -1;\n    M2C_FIELD(slot, u16 *, 0x20) = (u16) M2C_FIELD(rot, u16 *, 0);\n    M2C_FIELD(slot, u16 *, 0x22) = (u16) M2C_FIELD(rot, u16 *, 2);\n    M2C_FIELD(slot, u16 *, 0x24) = (u16) M2C_FIELD(rot, u16 *, 4);\n    buildRotationMatrix(slot + 0x20, slot);\n    M2C_FIELD(slot, u16 *, 0x28) = (u16) M2C_FIELD(pos, u16 *, 0);\n    M2C_FIELD(slot, u16 *, 0x2A) = (u16) M2C_FIELD(pos, u16 *, 2);\n    M2C_FIELD(slot, u16 *, 0x2C) = (u16) M2C_FIELD(pos, u16 *, 4);\n    M2C_FIELD(slot, s32 *, 0x30) = objectId;\n    M2C_FIELD(slot, s16 *, 0x3A) = 1;\n    M2C_FIELD(slot, s16 *, 0x38) = 1;\n    M2C_FIELD(slot, s16 *, 0x3C) = scale;\n    M2C_FIELD(slot, u16 *, 0x3E) = flags;\n    M2C_FIELD(slot, u8 *, 0x40) = layer;\n    M2C_FIELD(slot, s32 *, 0x44) = 0;\n    M2C_FIELD(slot, s32 *, 0x34) = 0;\n    M2C_FIELD(slot, s8 *, 0x41) = 1;\n    M2C_FIELD(slot, u8 *, 0x50) = 0xFF;\n    return slotIndex;\n}\n",
   "361043ae60fa56ca35d0853f9f9d7d26e0376a99540187135ea16f94d31c50d6": "void func_80046F6C(s32, s32, s8 *);\nextern s32 D_800974B0, D_800974B4, D_800974B8, D_800974BC, D_800974C0, D_800974C4;\nextern s8 D_800B2F60, D_800B2F61, D_800B2F62, D_800B2F64, D_800B2F65, D_800B2F66;\nextern s8 D_800B2F68, D_800B2F69, D_800B2F6A, D_800B2F6C, D_800B2F6D, D_800B2F6E;\nextern s8 D_800B2F78, D_800B2F79, D_800B2F7A, D_800B2F7C, D_800B2F7D, D_800B2F7E;\nextern s8 D_800B2F88, D_800B2F89, D_800B2F8A, D_800B2F8C, D_800B2F8D, D_800B2F8E;\nextern s16 D_800C2EC0, D_800C2EC2, D_800C2EC4, D_800C2EC8, D_800C2ECA, D_800C2ECC;\nextern s16 D_800C2ECE, D_800C2ED0, D_800C2ED2, D_800C2ED4, D_800C2ED6, D_800C2ED8;\n#define STORE(out,in,den,mul) do { extern f64 D_##den, D_##mul; q = (f64)(f32)D_##in; p = (0x##den >= 0x80026A40 ? 256.0 : 4096.0); q /= p; p = 255.0; p = p * q; D_##out = (u32)p; } while (0)\nvoid func_80044E8C(void) {\n    f64 q, p;\n    func_80046F6C(-D_800974B4, D_800974B0, &D_800B2F68);\n    func_80046F6C(-D_800974BC, D_800974B8, &D_800B2F78);\n    func_80046F6C(-D_800974C4, D_800974C0, &D_800B2F88);\n    STORE(800B2F68,800C2EC8,80026890,80026898);\n    STORE(800B2F6C,800C2EC8,800268A8,800268B0);\n    STORE(800B2F69,800C2ECA,800268C0,800268C8);\n    STORE(800B2F6D,800C2ECA,800268D8,800268E0);\n    STORE(800B2F6A,800C2ECC,800268F0,800268F8);\n    STORE(800B2F6E,800C2ECC,80026908,80026910);\n    STORE(800B2F78,800C2ECE,80026920,80026928);\n    STORE(800B2F7C,800C2ECE,80026938,80026940);\n    STORE(800B2F79,800C2ED0,80026950,80026958);\n    STORE(800B2F7D,800C2ED0,80026968,80026970);\n    STORE(800B2F7A,800C2ED2,80026980,80026988);\n    STORE(800B2F7E,800C2ED2,80026998,800269A0);\n    STORE(800B2F88,800C2ED4,800269B0,800269B8);\n    STORE(800B2F8C,800C2ED4,800269C8,800269D0);\n    STORE(800B2F89,800C2ED6,800269E0,800269E8);\n    STORE(800B2F8D,800C2ED6,800269F8,80026A00);\n    STORE(800B2F8A,800C2ED8,80026A10,80026A18);\n    STORE(800B2F8E,800C2ED8,80026A28,80026A30);\n    STORE(800B2F60,800C2EC0,80026A40,80026A48);\n    STORE(800B2F64,800C2EC0,80026A58,80026A60);\n    STORE(800B2F61,800C2EC2,80026A70,80026A78);\n    STORE(800B2F65,800C2EC2,80026A88,80026A90);\n    STORE(800B2F62,800C2EC4,80026AA0,80026AA8);\n    STORE(800B2F66,800C2EC4,80026AB8,80026AC0);\n}\n#undef STORE",
   "52c1fc8118e2ed4c39e50b7cae300b8ab0e3e8b1ce71e1a81efb8c41a1d71fdd": "s32 func_80044C74();\ns32 queueObjectForSort();\nextern u8 D_800AD1D6;\nextern s32 activeSlotHead;\nextern char transformSlots[];\nextern char D_802028D0[];\nextern char D_802028D2[];\nextern char D_802028DC[];\nextern char gSlotPool[];\n\n/* Walks the active slot list and queues each slot that has both 16-bit fields set and either no linked object, a flagged object, or the global disable flag clear, for sorting; then calls func_80044C74. */ void queueActiveSlotsForSort(void) {\n    s32 slotIndex;\n    s32 slotOffset;\n    s32 nextSlotOffset;\n    void *linkedPtr;\n\n    slotIndex = activeSlotHead;\n    if (slotIndex >= 0) {\n        do {\n            slotOffset = (((slotIndex * 4) + slotIndex) * 4 + slotIndex) * 4;\n            if (*(u16 *)(D_802028D0 + slotOffset) != 0 &&\n                *(u16 *)(D_802028D2 + slotOffset) != 0) {\n                linkedPtr = *(void **)(D_802028DC + slotOffset);\n                if (linkedPtr == NULL || *((u8 *)linkedPtr + 0xAE) != 0 || D_800AD1D6 == 0) {\n                    queueObjectForSort(transformSlots + ((((slotIndex * 4) + slotIndex) * 4 + slotIndex) * 4));\n                }\n            }\n            nextSlotOffset = (((slotIndex * 4) + slotIndex) * 4 + slotIndex) * 4;\n            slotIndex = *(s32 *)(gSlotPool + nextSlotOffset);\n        } while (slotIndex >= 0);\n    }\n    func_80044C74();\n}\n",

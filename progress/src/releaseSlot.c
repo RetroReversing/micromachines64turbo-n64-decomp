@@ -1,5 +1,5 @@
 extern s32 activeSlotHead;
-extern s32 freeSlotHead;
+extern s32 usedSlotHead;
 typedef struct { u32 f0; u8 pad[80]; } Slot54;
 extern Slot54 gSlotPool[];
 
@@ -17,6 +17,6 @@ void releaseSlot(s32 slot) {
         }
         gSlotPool[prev].f0 = gSlotPool[slot].f0;
     }
-    gSlotPool[slot].f0 = freeSlotHead;
-    freeSlotHead = slot;
+    gSlotPool[slot].f0 = usedSlotHead;
+    usedSlotHead = slot;
 }
