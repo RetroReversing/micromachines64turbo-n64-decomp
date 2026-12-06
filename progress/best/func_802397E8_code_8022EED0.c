@@ -27,7 +27,7 @@ s32 checkPadState(u8);                              /* extern */
 M2C_UNK startMenuAnim(); /* extern */
 s32 updateMenuTransition();                                /* extern */
 M2C_UNK startMenuTransition(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_80238C30_code_8022EED0();              /* extern */
+M2C_UNK drawHudMenuPage();              /* extern */
 s32 loadPakSaveSlot(u8);                /* extern */
 extern void *gameState;
 extern s8 D_80096B18;
@@ -404,6 +404,6 @@ block_127:
 block_128:
     playSfx(0xA);
 block_129:
-    func_80238C30_code_8022EED0();
+    drawHudMenuPage();
     return 0;
 }

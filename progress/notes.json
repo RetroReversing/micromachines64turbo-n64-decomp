@@ -8493,7 +8493,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b5bf2ccf4e406c000dc882fc54a71c5ca9af4a1ea8a8ba18d1c13b90e780a71b"
  },
  {
-  "function": "func_80238C30_code_8022EED0",
+  "function": "drawHudMenuPage",
   "text": "Cannot get closer in this session without a structural rebuild: the draft's data bases are wrong (case 4 addresses come out as -0xb1c/-0xa3c instead of -0x2c7/-0x28f, so the D_800BBF07/D_80096A0C base model is off), and the entry condition needs D_8022E710 modelled as an extern that the draft lacks. Best 2910 (93.9%, 480 vs 483 insns) on b9ebab99d1d792181112. Next step: model the entry from the assembly first (get_assembly lines 0-40), retype D_8022E710 and the D_80096A0C view, then recompile before touching the case bodies.",
   "by": "claude-haiku-7",
   "created_at": 1795916761.4035351,
@@ -8581,6 +8581,14 @@
   "score_before": 35401,
   "score_after": 35401,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ad72f2163604780cd3c6a91d6ae25a6df1e97c5a4f267e8b4afa0ea59dfffccf"
+ },
+ {
+  "function": "drawControllerPakMenu",
+  "text": "Tried the candidate under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g: score 21946 (63.8%), no match. Remaining diff: target frame is 0xa0 (ra at 0x9c, fp at 0x98) and mine is 0x38, so the target keeps many more stack temporaries. The target loads the -1 arguments as addiu $a0,$zero,0xff, which suggests the func_8004CA54 and func_8004C9D8 parameters are u8 or u16 and not s32 with -1. Mine also spills the u16 temp to 0x28($fp) and a second slot at 0x2a($fp), which the target does not do in that form. Next step: change the func_8004CA54 prototype to u8 args (use 0xFFU), recompile under -O0, and check the frame size before touching control flow.",
+  "by": "claude-haiku-7",
+  "created_at": 1795916863.327161,
+  "score_before": 36389,
+  "score_after": 36389
  },
  {
   "function": "func_8003A25C",
@@ -19632,7 +19640,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d71cd89caa0272cbab5da8bfd7e996662e9c4478cc6637ce42d673b208993d7f"
  },
  {
-  "function": "func_80238C30_code_8022EED0",
+  "function": "drawHudMenuPage",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; the inherited draft is structurally off (case 4 base offsets come out as -0xb1c/-0xa3c instead of -0x2c7/-0x28f, so the D_800BBF07/D_80096A0C base model is wrong). Best stays 2910 under the function's profile. Next step: derive the entry-condition layout from the assembly (D_8022E710 needs an extern), then rebuild the bases from D_800BBF07 offsets before tuning the switch. gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g gave 2810 for an earlier candidate; check that via try_compiler.",
   "by": "claude-haiku-5",
   "created_at": 1795946190.611745,
@@ -19683,6 +19691,14 @@
   "score_before": 620,
   "score_after": 620,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9c227571dc9e7522e8fa7ee88e31e9e8550b7fa6a3be2bba7fa2a8de62e736ac"
+ },
+ {
+  "function": "drawControllerPakMenu",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched in this session; I did not compile this candidate, so the handoff above stands. Current candidate (ab8400e1582d4b6709c1) has the extra `sentinel_const0`, `do{}while(0)` and `inline_fn` artifacts from the machine draft; the -1 arguments are written as 0xFF. Next step: strip the artifacts and rewrite the 0x80/0xFF clamp as plain `if` statements, then compile under gcc-2.7.2-kmc -O0 (the profile that scored 21946) with try_compiler before judging under the function's own profile.",
+  "by": "claude-haiku-4",
+  "created_at": 1795946247.073632,
+  "score_before": 36389,
+  "score_after": 36389
  },
  {
   "function": "func_80231A00_code_8022EED0",
@@ -21928,7 +21944,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:23bc95e51bb967b9877c87df73a2b3fb874677b80ec9e44da1617cf8d24099fe"
  },
  {
-  "function": "func_80238C30_code_8022EED0",
+  "function": "drawHudMenuPage",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted beyond reading the handoff. The inherited draft does not compile (D_800BBBB0 is declared as s32 but used as a pointer in the default arm, and the `block_26:` label is stray). It is a 1920-byte function; the saved best is 2910 (93.9%). Before any compile, fix the D_800BBBB0 declaration and remove the stray label. Next step: derive the entry-condition layout from the assembly (D_8022E710 needs an extern), then rebuild the 17-case switch on the D_800BBF08 dispatch, and check the case-4 base offsets (-0x2C7 / -0x28F) against D_800BBF07 before tuning registers.",
   "by": "claude-haiku-1",
   "created_at": 1795952400.204826,
@@ -22023,6 +22039,14 @@
   "created_at": 1795952588.530047,
   "score_before": 31391,
   "score_after": 31391
+ },
+ {
+  "function": "drawControllerPakMenu",
+  "text": "Not matched. Best is saved 36389 (historical). My clean rewrite (revision d37ee97e5f34e4ba8d82, score 40173) is structurally wrong: target frame is -0xa0 with ra at 0x9c and fp at 0x98 (mine -0x30), and the target has 606 insns vs my 389, so top-level branch arms are missing. Measured first diffs: (1) target saves fp and uses `move $fp,$sp`, which means a large outgoing argument area (several func_8004D03C stack args); (2) the -1 arguments to func_8004CA54 are `addiu $a0,$zero,0xff`, so its first three params are u8 and the 4th is also 0xff, not -1; (3) D_80093B84 is loaded with `lhu` and the clamp uses `lb` on D_80093B86 followed by sll/sra 0x18, i.e. D_80093B86 is s8. Next step: fix the prototype of func_8004CA54 to (u8,u8,u8,u8) and func_8004D03C to take 10 s32 args, then re-derive the top-level if-tree from the assembly (the `D_80093B67` switch arms) before tuning registers. Do not use the sentinel_const0 / do-while(0) artifacts from the machine draft.",
+  "by": "claude-haiku-5",
+  "created_at": 1795952658.927395,
+  "score_before": 36389,
+  "score_after": 36389
  },
  {
   "function": "func_80235918_code_8022EED0",
@@ -23061,7 +23085,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c8c763d8d1c59d176ac4f58ffb50a5cd847801cce97c2c1fa3e285f136458a2"
  },
  {
-  "function": "func_80238C30_code_8022EED0",
+  "function": "drawHudMenuPage",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nNear-match score 10 at revision bf269d2c8112bb1cd110 (480 insns, only 2 register rows left). Winning changes from the 2910 baseline: (1) `char var_v0` -> `s32 var_v0` removes an extra andi/beqz; (2) Record_D_800BBF07's `s32 unk0; u8 pad4[2]` -> `u8 unk0; u8 pad4[5]` makes case-4 &unk0 offsets byte-scaled (was 4x too large); (3) remove the `if (var_v0 == 0) {default} else {switch}` wrapper so the switch alone emits one range check and the jump table resolves to D_8022E710; (4) in case 4, split `temp_s2 = byte*5 + 0x2928 + D_80096A0C` into `var_v0 = byte*5 + 0x2928; temp_s2 = var_v0 + D_80096A0C;` so addiu 0x2928 precedes the D load. Remaining: target `lbu $v0,($s1); sll $s2,$v0,2`, candidate `lbu $s2,($s1); sll $v0,$s2,2` (byte/shift temp registers swapped). Failed to change it: u32 var_v0, declaration reorder, case-local byte temp, direct field access, removing dead var_v0 assignments, try_local_repairs (3 families, all equal or worse).",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795965770.559653,
@@ -23079,7 +23103,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
-  "function": "func_80238C30_code_8022EED0",
+  "function": "drawHudMenuPage",
   "text": "Score 10 near-match, only 2 register rows in case 4: target lbu $v0/sll $s2, ours lbu $s2/sll $v0. Best C at revision bf269d2c8112bb1cd110. No new reusable convention.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795966164.436243,
@@ -28644,7 +28668,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f8ce979e17b1c282982751b7d3cc6087a98892b23f4140449efe4eb76ade7c43"
  },
  {
-  "function": "func_80238C30_code_8022EED0",
+  "function": "drawHudMenuPage",
   "text": "Best = revision bf269d2c8112bb1cd110, score 10: 480/480 insns, only rows 353-354 differ. Target `lbu $v0,($s1)` / `sll $s2,$v0,2`; candidate `lbu $s2,($s1)` / `sll $v0,$s2,2` (case-4 `var_v0 = D_800BBF07.unk0*5 + 0x2928`; byte pseudo and shift pseudo swap hard regs; product stays $s2, D_80096A0C base stays $v0). Tried this session, all judged: expression spellings (`D_800BBF07.unk0 * 5`, shift-first `(b<<2)+b`, commuting final add, collapsing var_v0) stayed 10 with same 2 diffs or regressed (110/210); fresh `u8 temp_byte` gave 35 (byte\u2192$v1, product\u2192$v0, base\u2192$s2); reusing `var_v1` gave 65 (global allocation shifted, 13 diffs); try_local_repairs options (paired_integer_lifetimes, allocation_schedule_bridge, var_a0_4 move) stayed 10 or 85; prove_chain timed out with 0 children judged. No look-alike matched function.",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1795998273.671925,
@@ -33139,7 +33163,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:6df5be2e5b5e55c85e78244048312c5f1a98247f0bc05ebf5ebabf8997e177e4"
  },
  {
-  "function": "func_80238C30_code_8022EED0",
+  "function": "drawHudMenuPage",
   "text": "Near-match: clean score-10 candidate is revision bf269d2c8112bb1cd110 (only two instructions differ: target lbu $v0,($s1) / sll $s2,$v0,2; candidate lbu $s2 / sll $v0). I accidentally hand-resent a mangled source in compile_and_diff; current revision a0e9d4b9db5ad7673a7e is broken (unterminated character constant). Recover bf269... before any further work; never resend this 300-line source by hand.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1796024262.856673,
@@ -33147,7 +33171,7 @@
   "score_after": 10
  },
  {
-  "function": "func_80238C30_code_8022EED0",
+  "function": "drawHudMenuPage",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nNear-match score 10 (clean revision bf269d2c8112bb1cd110). Only target rows 353-354 differ: target lbu $v0,($s1) / sll $s2,$v0,2; candidate lbu $s2 / sll $v0,$s2,2; subsequent addu $s2,$s2,$v0 and addiu $s2,$s2,0x2928 already match. Tried with score still 10: (s32) cast on D_800BBF07.unk0; swapped operands in temp_s2 = D_80096A0C + var_v0; constant-first 0x2928 + byte*5; 5 * byte; two-statement splits of var_v0 computation; var_v0 u32; extra u8 b0 declaration; temp_s2[0] in sprintf; try_local_repairs declaration-order options 2/3. Explicit `(byte << 2) + byte + 0x2928` is worse (110). Avoid repeating these: the byte-load register choice looks like a GCC local-alloc tie that source rewrites at this expression have not broken. NEVER hand-resend this ~300-line C (several agents mangled it); use compile_patch on the current revision. If resending is unavoidable, copy verbatim from get_candidate.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1796024374.194208,
@@ -34724,7 +34748,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:d46b7c4b3ec0541a0a587d43c8d56c3fc5f4fd730b3a66ef6ac1e7835e30393f"
  },
  {
-  "function": "func_80238C30_code_8022EED0",
+  "function": "drawHudMenuPage",
   "text": "Matched by staging the D_800BBF07 byte into an s32 local `addend` before `var_v0 = addend * 5 + 0x2928`; this flips `lbu $s2/$v0` and `sll` register roles to the target. Same trick as repair example #4294968180 in func_8023A400_code_8022EED0. The m2c draft's inline load expression kept the byte in $s2; a separate local makes the byte short-lived in $v0 and the long-lived product in $s2.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1796032158.149494,
@@ -58098,29 +58122,5 @@
   "score_before": 220,
   "score_after": 15,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
- },
- {
-  "function": "drawControllerPakMenu",
-  "text": "Tried the candidate under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g: score 21946 (63.8%), no match. Remaining diff: target frame is 0xa0 (ra at 0x9c, fp at 0x98) and mine is 0x38, so the target keeps many more stack temporaries. The target loads the -1 arguments as addiu $a0,$zero,0xff, which suggests the func_8004CA54 and func_8004C9D8 parameters are u8 or u16 and not s32 with -1. Mine also spills the u16 temp to 0x28($fp) and a second slot at 0x2a($fp), which the target does not do in that form. Next step: change the func_8004CA54 prototype to u8 args (use 0xFFU), recompile under -O0, and check the frame size before touching control flow.",
-  "by": "claude-haiku-7",
-  "created_at": 1795916863.327161,
-  "score_before": 36389,
-  "score_after": 36389
- },
- {
-  "function": "drawControllerPakMenu",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched in this session; I did not compile this candidate, so the handoff above stands. Current candidate (ab8400e1582d4b6709c1) has the extra `sentinel_const0`, `do{}while(0)` and `inline_fn` artifacts from the machine draft; the -1 arguments are written as 0xFF. Next step: strip the artifacts and rewrite the 0x80/0xFF clamp as plain `if` statements, then compile under gcc-2.7.2-kmc -O0 (the profile that scored 21946) with try_compiler before judging under the function's own profile.",
-  "by": "claude-haiku-4",
-  "created_at": 1795946247.073632,
-  "score_before": 36389,
-  "score_after": 36389
- },
- {
-  "function": "drawControllerPakMenu",
-  "text": "Not matched. Best is saved 36389 (historical). My clean rewrite (revision d37ee97e5f34e4ba8d82, score 40173) is structurally wrong: target frame is -0xa0 with ra at 0x9c and fp at 0x98 (mine -0x30), and the target has 606 insns vs my 389, so top-level branch arms are missing. Measured first diffs: (1) target saves fp and uses `move $fp,$sp`, which means a large outgoing argument area (several func_8004D03C stack args); (2) the -1 arguments to func_8004CA54 are `addiu $a0,$zero,0xff`, so its first three params are u8 and the 4th is also 0xff, not -1; (3) D_80093B84 is loaded with `lhu` and the clamp uses `lb` on D_80093B86 followed by sll/sra 0x18, i.e. D_80093B86 is s8. Next step: fix the prototype of func_8004CA54 to (u8,u8,u8,u8) and func_8004D03C to take 10 s32 args, then re-derive the top-level if-tree from the assembly (the `D_80093B67` switch arms) before tuning registers. Do not use the sentinel_const0 / do-while(0) artifacts from the machine draft.",
-  "by": "claude-haiku-5",
-  "created_at": 1795952658.927395,
-  "score_before": 36389,
-  "score_after": 36389
  }
 ]
