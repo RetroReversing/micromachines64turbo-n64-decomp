@@ -7785,15 +7785,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:abb4155c63f947acb0a32d27836f2a42d909a9964077d5e879cc2587d34f7250"
  },
  {
-  "function": "updateRaceHudSlots",
-  "text": "Best this session: revision cd868f94f85054ee3311, score 8138 (saved best elsewhere 7890, different source). Clean C written from asm: three func_80057108 calls on D_800BBE10[0..2] (s3 = third result, s16); if ((u8)D_800BBE10[-2] in 1..2): s1 = (D_800BBE0C != 7) ? (D_800BBE0C == 5) : 2; v1 = s1*44; stores a0 to D_800BBB50+v1+0x244, +0x240 and D_800BBD8C+v1; D_800BBD9C/D_800BBD9E (s16) = trunc((f32)D_80228378[idx] * C60 / C68 * C70 / C78) with idx D_8022841C / D_80228420; D_80228418 counter, reset at 2 with the two wrap-at-0x28 updates; func_800EFB58(44*s1 + D_800BBD88, 3, 0). Then func_800578C4(D_800BBB50, s1-of-s3<<16 >>16, 0), func_800EA908(0xC5), func_80057B60, 7-iteration loop over D_800BBC00 with stride 8 records, final `return func_800E6A94() & 0xFF`. Remaining diffs: frame is 0x38 vs target 0x30 (target has 6 saved regs and keeps the constant 1 in $s4 across the loop, so write the (==1) compare against a local `one` set before the loop); the a1 for func_800578C4 comes from the saved s3<<16 in the target, ours recomputes from a1; and the D_800BBE0C reload happens before the xori in the target, so use a u8 local for it. Next step: fix the frame first (add a `s32 one = 1;` local used in the D_800BBC00[0x20E] compare, and keep s3 as s16 with the shift done once), then the double-chain order.",
-  "by": "claude-haiku-1",
-  "created_at": 1795915092.1441522,
-  "score_before": 8233,
-  "score_after": 8138,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c5683197c618092a7afeb7db5f7a236ceeef13578bfed4c84c4ffcd72da8262"
- },
- {
   "function": "func_800D648C",
   "text": "Best is 395 with 10 differing rows, all cascading from placement/lifetime of the 0x7D0 multiplier. Target loads it once into s7 in the bgtz delay slot before the D_800C40E4 test; candidate loads it after the null test, uses a0 for the first mult and s7 for the second. Tried: s16 local initialized at declaration (same 395/output), direct 0x7D0 literals (2489, lost s7 frame and changed division lowering), s32 local historically (2489). Keep the saved-best s16 local and m2c arithmetic.",
   "by": "opencode-hungerg-free-3",
@@ -17739,15 +17730,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
  },
  {
-  "function": "updateRaceHudSlots",
-  "text": "Tried: (1) kmc profile draft, 6890 (no gain); (2) absolute-address macros for the unresolved D_80228378/80228418/8022841C/80228420 symbols, own profile 7890 -> 7550; (3) same source under sn-n64-272-0001-as0004, 6350 (65.9%), not a match. Remaining diffs are structural: the compound if lowers to sltiu+sltu+and instead of slti+beqz (the first mismatch); the ROM accesses D_8022841C via lui $a2,0x8023 / lw -0x7be4, which needs a real symbol relocation, so rename_symbol or a defined symbol is needed; f64 constant loads (ldc1 in ROM) and the final division chain differ. Next step: retry with a signed local for the if condition, then fix the symbol access; registers last.",
-  "by": "claude-haiku-8",
-  "created_at": 1795938548.419358,
-  "score_before": 7990,
-  "score_after": 7550,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c5683197c618092a7afeb7db5f7a236ceeef13578bfed4c84c4ffcd72da8262"
- },
- {
   "function": "locateSegmentByGrid",
   "text": "Not matched. My clean rewrite (no m2c scaffolding, s16 vars, while loops) scores 4087 (79%), worse than the saved best 2505, so the saved best is still the starting point. Target frame is 0x28 with ra, s3, s2, s1, s0 saved; mine is 0x30 with an extra slot, so one live value too many across the func_80051A38 loop. Also the target loads `*(s16*)D_800B8514` through `lui/lw` and starts with `andi 0x1fff` of D_800B84E8 before the first `bltzl`; mine computes the divide first. Next step: restore saved_best, reorder so the D_800B84E8 masking and `bltzl` come first, and check that the loop counter var_s2 is not kept live across the inner call.",
   "by": "claude-haiku-3",
@@ -18471,15 +18453,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c3750dab636249166b7f206b3fd53bd058a62831064c6a3ed54be33896211c2a"
  },
  {
-  "function": "updateRaceHudSlots",
-  "text": "nested ifs; byte as s32; temp_s3 declared first\n7550 -> 6980 best; decl order no effect",
-  "by": "claude-haiku-7",
-  "created_at": 1795940385.715807,
-  "score_before": 7550,
-  "score_after": 6980,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c5683197c618092a7afeb7db5f7a236ceeef13578bfed4c84c4ffcd72da8262"
- },
- {
   "function": "updateHudSlots",
   "text": "Not matched after 3 compiles this session; the best is still the saved 3735. The u8-extern rewrite reached 8254 (rev 59c03d9668d678fc8896) but frame 0x38 vs target 0x28 persists, and the candidate recomputes the -0xAD/-0x75/-0x3D addresses instead of using one $s1 base. Next step: keep a single `u8 *base = &D_800BBC1D;` and index base[-0xCD], base[-0xAD], base[-0x75], base[-0x3D], base[0xA] so those become addiu offsets from one saved register; then cut live loop temps to fit the 0x28 frame.",
   "by": "claude-haiku-2",
@@ -18997,15 +18970,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2ae46f9424a698f420af60351da4e4bde71490b375cab5120ff691999231f357"
  },
  {
-  "function": "updateRaceHudSlots",
-  "text": "Stopping this session: the `byte > 0 && byte < 3` variant (7445) is worse than the saved best 6980, and the remaining first mismatch is the byte-condition lowering (slti+beqz in target vs lbu/addiu/sltiu here), which needs a different source shape not found in two compiles. Next step: restore saved_best (6980), then try the gcc-2.7.2-kmc profile (closest recorded, 5830) via try_compiler.",
-  "by": "claude-haiku-3",
-  "created_at": 1795941396.826002,
-  "score_before": 6980,
-  "score_after": 6980,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c5683197c618092a7afeb7db5f7a236ceeef13578bfed4c84c4ffcd72da8262"
- },
- {
   "function": "func_8008B51C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g is score 25 (re-verified): the `register char *p = (char *)arg1; p + arg2 * 8` statement-expression source. Only 5 regalloc diffs remain: target does `sll $a1,$a2,3; addu $a0,$a0,$a1; lw $a1,0x18($a0)`, ours shifts into $a3. Tried: `register s32 q = arg2*8` in the expression: score 135 (adds a move). Earlier notes: separate local `t` gives 1207 (extra stack slot), `arg2 << 3` inside gives 125. Next step: declare the register pointer before the earlier stores, or move the f4/f80 store into a separate statement, to change which temp lives in $a1/$a0.",
   "by": "claude-haiku-2",
@@ -19458,14 +19422,6 @@
   "score_before": 605,
   "score_after": 605,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5a76604bae334493069bf07c168c37fe3b41af0ed9b6e8d6a0abae4854a4607e"
- },
- {
-  "function": "updateRaceHudSlots",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Tried gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g on the current byte-condition candidate: score 5830 (68.7%), not a match, same as the recorded value. Diffs: target keeps temp_s3 in $s3 across the whole function (candidate uses var_s1 in the first block), the 0x8022841C address is built as lui $a2,0x8023 + lw -0x7be4 (candidate builds it with lui 0x8022 + ori 0x841c), and the sltiu/sll/addu chain for var_s1 * 0x2C is allocated to different registers. Next step: write the D_8022841C read as a direct (s32) global at 0x8023xxxx (declare it with its real address, not the 0x8022 hex macro) so the compiler emits lui 0x8023 + lw, then recheck the register order of the var_s1 * 0x2C chain.",
-  "by": "claude-haiku-2",
-  "created_at": 1795942322.532777,
-  "score_before": 6890,
-  "score_after": 6890
  },
  {
   "function": "initRaceResultsScreen",
@@ -20968,14 +20924,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6ac85e5ab8ab4e6e0869cd56d52da887880ef06cda8c2fb7c024a872097fcf68"
  },
  {
-  "function": "updateRaceHudSlots",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Best stays 6980 under the function's profile (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g gives 5830 on the inherited draft). The draft's float-scaling expressions and the byte-condition lowering both differ from the target. Next step: restore the saved best, then rebuild the byte-condition as `if (byte > 0 && byte < 3)` only after checking the slti/beqz shape, and check the f64 scaling expression against the target's cvt/div sequence.",
-  "by": "claude-haiku-5",
-  "created_at": 1795946442.147139,
-  "score_before": 6890,
-  "score_after": 6890
- },
- {
   "function": "func_800FD6DC_code_800F784C",
   "text": "Session result: no improvement over saved best 1450 (revision 2cfee663d54475c32d3b). Tried: (a) `if (temp_v1 != 0)` in the arg0==3 block, scored 1515; (b) arg0==3 block with the 7 arm calling func_800F784C directly and returning, scored 1680 (adds andi/extra call). Both worse. The target's arg0==3 path loads the byte once into $v1 and branches on it (`beqz $v1,0x130`, `beq $v1,$v0,0x164`) with no reload and no andi; my source forces a second byte load and a u8 mask, and the 7/4 arms keep an extra `j`/`move $a1,$zero`. Next step: start from saved best, not the 1515/1680 candidates. Make the arms' `var_a1` assignment match `move $a1,$zero` before the 7/4 branch (e.g. set `var_a1 = 0` before the `temp_v1 != 7` test) and keep the goto block_29 structure. Only then try the temp_v1 register/andi change.",
   "by": "claude-haiku-2",
@@ -21542,14 +21490,6 @@
   "created_at": 1795947537.309936,
   "score_before": 3760,
   "score_after": 3760
- },
- {
-  "function": "updateRaceHudSlots",
-  "text": "Not matched; saved best 6980 stays (own profile). I did not get a valid score this session: my one compile (rev 15a71e74558c014877fc) was a hand-cut source that failed on a typo (temp_a0_placeholder), so it says nothing about the target. Still open: the m2c draft has unbalanced nesting around the byte<3 block, and the target keeps temp_s3 in $s3 across the whole function. Next step: start from the saved best, not the cut version; rewrite the byte condition as a single if (byte > 0 && byte < 3) block containing all the statements that the draft nests under it, then compile under gcc-2.7.2-kmc -O1 -g to compare against 5830.",
-  "by": "claude-haiku-6",
-  "created_at": 1795947549.193391,
-  "score_before": 6890,
-  "score_after": 6890
  },
  {
   "function": "updateBobbingAnimation",
@@ -22258,15 +22198,6 @@
   "created_at": 1795948726.895072,
   "score_before": 1595,
   "score_after": 1595
- },
- {
-  "function": "updateRaceHudSlots",
-  "text": "Rechecked saved best (rev 554f78b990f8f26c9780, the draft as stored): score 6980, 62.4%, 186 target vs 191 insns. Main gaps: the byte<3 block is ordered differently (target does `move $s3,$v0` right after the first func_80057108 and keeps temp_s3 in $s3 across the function; ours uses $s1 and recomputes the shifts), and the float scaling chain loads D_80222C60 with lwc1 where the target uses ldc1 (f64 constant reads). The 5830 variant under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g is the better lead; check it with try_compiler first. Next step: fix the temp_s3 lifetime (declare it s16 and assign it immediately after the first func_80057108 call), then retest the float expression as f64 operands to get ldc1.",
-  "by": "claude-haiku-4",
-  "created_at": 1795948775.132763,
-  "score_before": 6980,
-  "score_after": 6980,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c5683197c618092a7afeb7db5f7a236ceeef13578bfed4c84c4ffcd72da8262"
  },
  {
   "function": "updateControllerPakStatus",
@@ -24722,14 +24653,6 @@
   "created_at": 1795971260.400943,
   "score_before": 3335,
   "score_after": 3335
- },
- {
-  "function": "updateRaceHudSlots",
-  "text": "Best 5455 under own profile. Float constants need KMC GCC 2.7.2 -O1 -g (or as0004) to emit target's ldc1; remaining gap is register allocation/lifetimes, not arithmetic. Thousands of local-repair trials already recorded zero improvements.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795971479.186681,
-  "score_before": 5455,
-  "score_after": 5455
  },
  {
   "function": "updateHudSlots",
@@ -27706,14 +27629,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0f6f753a64ff525ae4670e876ac26dd47dee41db047236226d4727b1f9e609af"
  },
  {
-  "function": "updateRaceHudSlots",
-  "text": "Hard, long-stalled claim (91 attempts/9 agents). Saved best score 5455 under project profile sn-n64-272-0001 -O1; an otherwise identical C scores 4255 under sn-n64-272-0001-as0004 (see get_function section=brief). First differing instruction 18: target `move $s3,$v0` (second func_80057108 result kept in $s3 across the loop) vs candidate `move $s1,$v0`; 47 diff rows overall (control flow + register allocation). Tried: saved-best rebuild, machine draft, local repair families (branch_scalar_lifetime, structured_backedge, embedded_call_assignment, temporary_hoist) and thousands of recorded weight-ladder trials \u2014 none improved. Remaining local repair discovery is paused at its generation budget, not exhausted. Diagnosis: raw M2C_FIELD offsets on untyped globals are forcing wrong address-load grouping and register lifetimes; a fresh reconstruction with typed global records (like the Arg1 struct in func_80057B60) is likely needed.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795983255.426003,
-  "score_before": 5455,
-  "score_after": 5455
- },
- {
   "function": "func_8023AA74",
   "text": "Best rev ea9800d7de659637faab scores 1115 (if/else chain, `BC` struct at D_800BC428). Remaining diffs: target keeps D_800BD9C0[arg0] in $s1, materializes &D_800BC428 into $a1 for b0 load+store; ours uses $v1 and direct %lo addressing; final sum base $s0 vs $v1. Tried and worse: function-scope pointer locals 1146; byte-offset casts 1541; m2c goto drafts 9300/9260; local repairs s32 temp_v1 1180, (void)&temp_s1_2 3602, sum\u2192temp_v0 1125. Keep the if/else chain.",
   "by": "opencode-hy4-flash-free-2",
@@ -27973,15 +27888,6 @@
   "created_at": 1795984804.585967,
   "score_before": 2818,
   "score_after": 2818
- },
- {
-  "function": "updateRaceHudSlots",
-  "text": "Extremely hard function: 92 earlier attempts, best 5455. Current best rev 65d37cd5f2f973850ef3. Root diff is a cascade from register allocation: target keeps temp_s3 in $s3 and var_s1 in $s1, candidate uses $s1/$a1; also target keeps D_8022841C value in $a2 and D_80228420 in $a1 across FP ops while candidate uses $a3/$a2. try_compiler with sn-n64-272-0001-as0004 scores 4255 (better) on the identical C, so assembler variant matters. Thousands of automatic local_weight_ladder/run_weight_scope/temporary_hoist trials gave 0 improvements. Advisory: func_800EA908 caller prototype says void*(s16) but matched definition is void(s16); m2c draft splits the call.\nMoved var_s1 declaration before temp_s3 on rev 65d37cd5f2f973850ef3 to try to swap callee-saved register assignment\nScore unchanged at 5455; instruction diff identical (still `move $s1,$v0` vs target `move $s3,$v0`); as0004 try_compiler gives 4255",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795984904.890646,
-  "score_before": 5455,
-  "score_after": 5455,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c5683197c618092a7afeb7db5f7a236ceeef13578bfed4c84c4ffcd72da8262"
  },
  {
   "function": "func_8023F3A8_code_8022EED0",
@@ -30138,14 +30044,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0f6f753a64ff525ae4670e876ac26dd47dee41db047236226d4727b1f9e609af"
  },
  {
-  "function": "updateRaceHudSlots",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Extremely hard, long-stalled (92+ prior attempts). Baseline C (rev a6ab2cf26b7d824b8bad) is 5455 under the project profile and 4255 under sn-n64-272-0001-as0004; all other compiler profiles checked were much worse (0004/0006 7504, gcc-2.8.1-pm-sn-as 6089, 970404 8564). Main remaining diff (as0004): target keeps temp_s3 in $s3, var_s1 in $s1, D_8022841C in $a2 and D_80228420 in $a1; candidate uses $s1/$a1 and $a3/$a2. Experiment this session: rewriting D_80228418/1C/20/D_80228378 as numeric literal pointer dereferences (`#define G1C (*(s32*)0x8022841C)` etc.) under as0004 scored 4715, worse than 4255 \u2014 GCC emitted `lui 0x8022; ori 0x841c; lw` instead of the target's `lui 0x8023; lw -0x7be4`, so keep the extern symbol declarations. Note: `(f32)*(s32 *)&arr[idx]` must keep the original paren shape; simplifying it caused parse errors.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1795997655.126613,
-  "score_before": 5455,
-  "score_after": 5455
- },
- {
   "function": "func_8023F3A8_code_8022EED0",
   "text": "Best 3335 (82%, 186 target vs 175 ours). Known 92-attempt/7-agent hard case. Target: s2=arg0,s1=arg1,s0=&D_800BCFA9; two near-duplicate halves; 16+ repeated lbu+shift idx*0x134 with no CSE; shared success tail at 0x2c4 (sb $v0,0($s1); addiu $v0,1) and failure epilogue at 0x2cc reached by beql $v0,$zero x2 with addu $v0,$zero,$zero delay slots. Candidate swaps arg0/arg1 into s1/s2, uses early returns, and has different branch targets. Best C is a fragile repair artifact: inline_fn/inline_fn2/do-while are load-bearing (removing gives 9683). Tried this session: s8*->u8* param (3335, no instruction change). Saved best restored (59c633fa922d6f796b54).",
   "by": "opencode-hy4-flash-free-7",
@@ -30605,15 +30503,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:90c2bcc30bcc278fb2c773dfb165a0a11daa12a6dd02ff9703fce8af375653c3"
  },
  {
-  "function": "updateRaceHudSlots",
-  "text": "Extremely long-stalled (92+ prior attempts). Baseline 5455 under project profile, 4255 under sn-n64-272-0001-as0004. Tested the historical validated pad patch (`s32 pad0, pad1; s16 temp_s3;`) via compile_patch: still 5455, same diff (already reached by 3 other agents). Re-tested as0004 on that source: still 4255. Main residual diffs under as0004: (a) target keeps temp_s3 in $s3 and var_s1 in $s1, ours $s1/$a1; (b) target canonicalizes D_80228418/1C/20 and D_80228378 to one literal base `lui $a2,0x8023` with negative offsets (-0x7be8/-0x7be4/-0x7be0/-0x7c88), ours emits per-symbol `%hi/%lo`; (c) FP constants loaded with `ldc1` in target but two `lwc1` in ours. Numeric literal address macros under as0004 were tried by a prior agent (4715, worse).\npad-locals allocation patch (5455 unchanged), as0004 profile (4255 unchanged), prior numeric-literal address macros (4715) and compiler-profile survey\nNo improvement: 5455 project / 4255 as0004; canonical base and register roles still differ",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796001021.733202,
-  "score_before": 5455,
-  "score_after": 5455,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c5683197c618092a7afeb7db5f7a236ceeef13578bfed4c84c4ffcd72da8262"
- },
- {
   "function": "func_800E82C4",
   "text": "Best 45 (rev 272088d4, 9 register rows). This session: `idx=(s32)(u8)b+arg2` (rev b0f667b8) makes ALL target registers right (lbu v0, arg2ext v1, result t0) but emits 3 redundant `andi $v0,$v0,0xff` (two in delay slots, one extra) => 500. greg: byte pseudo 4 refs/6 live prio 1.333 -> v0; result -> t0. All b declarations/cast spellings, local pointer forms, -O2/-O3, 6 other compilers, try_local_repairs unchanged or worse. Need a byte-ranged source value whose zero-extend folds to a copy. Twin func_800E7858 has the same blocker at 45.\ncast/declaration spellings, locals, -O2, 6 compilers, local repairs\n(u8)b fixes all register rows but adds 3 andi (score 500); plain b reverts to 45",
   "by": "opencode-hy4-flash-free-5",
@@ -30850,15 +30739,6 @@
   "score_before": 1422,
   "score_after": 1422,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:963a523b944c2eba26fd0404920a79a0ba16cbdb2643cdf2fd512a317d1d016d"
- },
- {
-  "function": "updateRaceHudSlots",
-  "text": "Current C (rev 53de8c15a5c9e01cbab6) is structurally correct; best verified 5355 under project compiler, 4155 under sn-n64-272-0001-as0004. BLOCKER 1 (compiler): target uses ldc1 for the four f64 scale constants; project compiler emits lwc1 pairs, only the as0004 assembler variant emits ldc1. A final match needs suggest(compiler=\"sn-n64-272-0001-as0004\", flags=\"-G0 -mips3 -O1 -mgas -meb -mhard-float\") once exact there. BLOCKER 2 (regalloc): target s0=&D_800BBE10, s1=index(var_s1/loop counter), s2=&D_800BBC00, s3=temp_s3, s4=const 1; every candidate puts temp_s3 in s1 (or swaps s0/s1 when var_s1 and var_s1_2 are merged). lreg: temp_s3 priority 0.075, loop counter ~0.044. FIXED: func_80225034 needs third arg 0x1000 (prototype void*,s32,s32). FAILED/NEUTRAL this session: declaration reorder of temp_s3 (no change); temp_s3 as s32 (4550, worse); byte-array globals (4160 as0004); var_a1>>16 in loop call (4255); explicit sign-ext spellings (4160); (i*8-i)*8 for i*0x38 (neutral); hoisting &D_800BBE10 into pointer local (6710); merging temp_v0_2/temp_v0_3 and var_a1/var_a1_2 together (4280 as0004). Relocation-rendering rows (lui 0x8023 vs %hi) are not byte differences.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796003120.63116,
-  "score_before": 5455,
-  "score_after": 5355,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c5683197c618092a7afeb7db5f7a236ceeef13578bfed4c84c4ffcd72da8262"
  },
  {
   "function": "drawTiledTextureRegionAlt",
@@ -34254,14 +34134,6 @@
   "score_before": 1963,
   "score_after": 1963,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:7854267bc8ec14e23e0a0b18a271f95d7494946a79bac09d28919127df7432ff"
- },
- {
-  "function": "updateRaceHudSlots",
-  "text": "Profile probe: this saved C scores 4355 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (602 functions of this project were built with it), 5355 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796021140.50663,
-  "score_before": 5355,
-  "score_after": 4355
  },
  {
   "function": "func_800302A4",
@@ -53320,5 +53192,133 @@
   "created_at": 1796526916.293628,
   "score_before": 460,
   "score_after": 460
+ },
+ {
+  "function": "updateRaceHudSlots",
+  "text": "Best this session: revision cd868f94f85054ee3311, score 8138 (saved best elsewhere 7890, different source). Clean C written from asm: three func_80057108 calls on D_800BBE10[0..2] (s3 = third result, s16); if ((u8)D_800BBE10[-2] in 1..2): s1 = (D_800BBE0C != 7) ? (D_800BBE0C == 5) : 2; v1 = s1*44; stores a0 to D_800BBB50+v1+0x244, +0x240 and D_800BBD8C+v1; D_800BBD9C/D_800BBD9E (s16) = trunc((f32)D_80228378[idx] * C60 / C68 * C70 / C78) with idx D_8022841C / D_80228420; D_80228418 counter, reset at 2 with the two wrap-at-0x28 updates; func_800EFB58(44*s1 + D_800BBD88, 3, 0). Then func_800578C4(D_800BBB50, s1-of-s3<<16 >>16, 0), func_800EA908(0xC5), func_80057B60, 7-iteration loop over D_800BBC00 with stride 8 records, final `return func_800E6A94() & 0xFF`. Remaining diffs: frame is 0x38 vs target 0x30 (target has 6 saved regs and keeps the constant 1 in $s4 across the loop, so write the (==1) compare against a local `one` set before the loop); the a1 for func_800578C4 comes from the saved s3<<16 in the target, ours recomputes from a1; and the D_800BBE0C reload happens before the xori in the target, so use a u8 local for it. Next step: fix the frame first (add a `s32 one = 1;` local used in the D_800BBC00[0x20E] compare, and keep s3 as s16 with the shift done once), then the double-chain order.",
+  "by": "claude-haiku-1",
+  "created_at": 1795915092.1441522,
+  "score_before": 8233,
+  "score_after": 8138,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c5683197c618092a7afeb7db5f7a236ceeef13578bfed4c84c4ffcd72da8262"
+ },
+ {
+  "function": "updateRaceHudSlots",
+  "text": "Tried: (1) kmc profile draft, 6890 (no gain); (2) absolute-address macros for the unresolved D_80228378/80228418/8022841C/80228420 symbols, own profile 7890 -> 7550; (3) same source under sn-n64-272-0001-as0004, 6350 (65.9%), not a match. Remaining diffs are structural: the compound if lowers to sltiu+sltu+and instead of slti+beqz (the first mismatch); the ROM accesses D_8022841C via lui $a2,0x8023 / lw -0x7be4, which needs a real symbol relocation, so rename_symbol or a defined symbol is needed; f64 constant loads (ldc1 in ROM) and the final division chain differ. Next step: retry with a signed local for the if condition, then fix the symbol access; registers last.",
+  "by": "claude-haiku-8",
+  "created_at": 1795938548.419358,
+  "score_before": 7990,
+  "score_after": 7550,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c5683197c618092a7afeb7db5f7a236ceeef13578bfed4c84c4ffcd72da8262"
+ },
+ {
+  "function": "updateRaceHudSlots",
+  "text": "nested ifs; byte as s32; temp_s3 declared first\n7550 -> 6980 best; decl order no effect",
+  "by": "claude-haiku-7",
+  "created_at": 1795940385.715807,
+  "score_before": 7550,
+  "score_after": 6980,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c5683197c618092a7afeb7db5f7a236ceeef13578bfed4c84c4ffcd72da8262"
+ },
+ {
+  "function": "updateRaceHudSlots",
+  "text": "Stopping this session: the `byte > 0 && byte < 3` variant (7445) is worse than the saved best 6980, and the remaining first mismatch is the byte-condition lowering (slti+beqz in target vs lbu/addiu/sltiu here), which needs a different source shape not found in two compiles. Next step: restore saved_best (6980), then try the gcc-2.7.2-kmc profile (closest recorded, 5830) via try_compiler.",
+  "by": "claude-haiku-3",
+  "created_at": 1795941396.826002,
+  "score_before": 6980,
+  "score_after": 6980,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c5683197c618092a7afeb7db5f7a236ceeef13578bfed4c84c4ffcd72da8262"
+ },
+ {
+  "function": "updateRaceHudSlots",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Tried gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g on the current byte-condition candidate: score 5830 (68.7%), not a match, same as the recorded value. Diffs: target keeps temp_s3 in $s3 across the whole function (candidate uses var_s1 in the first block), the 0x8022841C address is built as lui $a2,0x8023 + lw -0x7be4 (candidate builds it with lui 0x8022 + ori 0x841c), and the sltiu/sll/addu chain for var_s1 * 0x2C is allocated to different registers. Next step: write the D_8022841C read as a direct (s32) global at 0x8023xxxx (declare it with its real address, not the 0x8022 hex macro) so the compiler emits lui 0x8023 + lw, then recheck the register order of the var_s1 * 0x2C chain.",
+  "by": "claude-haiku-2",
+  "created_at": 1795942322.532777,
+  "score_before": 6890,
+  "score_after": 6890
+ },
+ {
+  "function": "updateRaceHudSlots",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Best stays 6980 under the function's profile (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g gives 5830 on the inherited draft). The draft's float-scaling expressions and the byte-condition lowering both differ from the target. Next step: restore the saved best, then rebuild the byte-condition as `if (byte > 0 && byte < 3)` only after checking the slti/beqz shape, and check the f64 scaling expression against the target's cvt/div sequence.",
+  "by": "claude-haiku-5",
+  "created_at": 1795946442.147139,
+  "score_before": 6890,
+  "score_after": 6890
+ },
+ {
+  "function": "updateRaceHudSlots",
+  "text": "Not matched; saved best 6980 stays (own profile). I did not get a valid score this session: my one compile (rev 15a71e74558c014877fc) was a hand-cut source that failed on a typo (temp_a0_placeholder), so it says nothing about the target. Still open: the m2c draft has unbalanced nesting around the byte<3 block, and the target keeps temp_s3 in $s3 across the whole function. Next step: start from the saved best, not the cut version; rewrite the byte condition as a single if (byte > 0 && byte < 3) block containing all the statements that the draft nests under it, then compile under gcc-2.7.2-kmc -O1 -g to compare against 5830.",
+  "by": "claude-haiku-6",
+  "created_at": 1795947549.193391,
+  "score_before": 6890,
+  "score_after": 6890
+ },
+ {
+  "function": "updateRaceHudSlots",
+  "text": "Rechecked saved best (rev 554f78b990f8f26c9780, the draft as stored): score 6980, 62.4%, 186 target vs 191 insns. Main gaps: the byte<3 block is ordered differently (target does `move $s3,$v0` right after the first func_80057108 and keeps temp_s3 in $s3 across the function; ours uses $s1 and recomputes the shifts), and the float scaling chain loads D_80222C60 with lwc1 where the target uses ldc1 (f64 constant reads). The 5830 variant under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g is the better lead; check it with try_compiler first. Next step: fix the temp_s3 lifetime (declare it s16 and assign it immediately after the first func_80057108 call), then retest the float expression as f64 operands to get ldc1.",
+  "by": "claude-haiku-4",
+  "created_at": 1795948775.132763,
+  "score_before": 6980,
+  "score_after": 6980,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c5683197c618092a7afeb7db5f7a236ceeef13578bfed4c84c4ffcd72da8262"
+ },
+ {
+  "function": "updateRaceHudSlots",
+  "text": "Best 5455 under own profile. Float constants need KMC GCC 2.7.2 -O1 -g (or as0004) to emit target's ldc1; remaining gap is register allocation/lifetimes, not arithmetic. Thousands of local-repair trials already recorded zero improvements.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795971479.186681,
+  "score_before": 5455,
+  "score_after": 5455
+ },
+ {
+  "function": "updateRaceHudSlots",
+  "text": "Hard, long-stalled claim (91 attempts/9 agents). Saved best score 5455 under project profile sn-n64-272-0001 -O1; an otherwise identical C scores 4255 under sn-n64-272-0001-as0004 (see get_function section=brief). First differing instruction 18: target `move $s3,$v0` (second func_80057108 result kept in $s3 across the loop) vs candidate `move $s1,$v0`; 47 diff rows overall (control flow + register allocation). Tried: saved-best rebuild, machine draft, local repair families (branch_scalar_lifetime, structured_backedge, embedded_call_assignment, temporary_hoist) and thousands of recorded weight-ladder trials \u2014 none improved. Remaining local repair discovery is paused at its generation budget, not exhausted. Diagnosis: raw M2C_FIELD offsets on untyped globals are forcing wrong address-load grouping and register lifetimes; a fresh reconstruction with typed global records (like the Arg1 struct in func_80057B60) is likely needed.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795983255.426003,
+  "score_before": 5455,
+  "score_after": 5455
+ },
+ {
+  "function": "updateRaceHudSlots",
+  "text": "Extremely hard function: 92 earlier attempts, best 5455. Current best rev 65d37cd5f2f973850ef3. Root diff is a cascade from register allocation: target keeps temp_s3 in $s3 and var_s1 in $s1, candidate uses $s1/$a1; also target keeps D_8022841C value in $a2 and D_80228420 in $a1 across FP ops while candidate uses $a3/$a2. try_compiler with sn-n64-272-0001-as0004 scores 4255 (better) on the identical C, so assembler variant matters. Thousands of automatic local_weight_ladder/run_weight_scope/temporary_hoist trials gave 0 improvements. Advisory: func_800EA908 caller prototype says void*(s16) but matched definition is void(s16); m2c draft splits the call.\nMoved var_s1 declaration before temp_s3 on rev 65d37cd5f2f973850ef3 to try to swap callee-saved register assignment\nScore unchanged at 5455; instruction diff identical (still `move $s1,$v0` vs target `move $s3,$v0`); as0004 try_compiler gives 4255",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795984904.890646,
+  "score_before": 5455,
+  "score_after": 5455,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c5683197c618092a7afeb7db5f7a236ceeef13578bfed4c84c4ffcd72da8262"
+ },
+ {
+  "function": "updateRaceHudSlots",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Extremely hard, long-stalled (92+ prior attempts). Baseline C (rev a6ab2cf26b7d824b8bad) is 5455 under the project profile and 4255 under sn-n64-272-0001-as0004; all other compiler profiles checked were much worse (0004/0006 7504, gcc-2.8.1-pm-sn-as 6089, 970404 8564). Main remaining diff (as0004): target keeps temp_s3 in $s3, var_s1 in $s1, D_8022841C in $a2 and D_80228420 in $a1; candidate uses $s1/$a1 and $a3/$a2. Experiment this session: rewriting D_80228418/1C/20/D_80228378 as numeric literal pointer dereferences (`#define G1C (*(s32*)0x8022841C)` etc.) under as0004 scored 4715, worse than 4255 \u2014 GCC emitted `lui 0x8022; ori 0x841c; lw` instead of the target's `lui 0x8023; lw -0x7be4`, so keep the extern symbol declarations. Note: `(f32)*(s32 *)&arr[idx]` must keep the original paren shape; simplifying it caused parse errors.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1795997655.126613,
+  "score_before": 5455,
+  "score_after": 5455
+ },
+ {
+  "function": "updateRaceHudSlots",
+  "text": "Extremely long-stalled (92+ prior attempts). Baseline 5455 under project profile, 4255 under sn-n64-272-0001-as0004. Tested the historical validated pad patch (`s32 pad0, pad1; s16 temp_s3;`) via compile_patch: still 5455, same diff (already reached by 3 other agents). Re-tested as0004 on that source: still 4255. Main residual diffs under as0004: (a) target keeps temp_s3 in $s3 and var_s1 in $s1, ours $s1/$a1; (b) target canonicalizes D_80228418/1C/20 and D_80228378 to one literal base `lui $a2,0x8023` with negative offsets (-0x7be8/-0x7be4/-0x7be0/-0x7c88), ours emits per-symbol `%hi/%lo`; (c) FP constants loaded with `ldc1` in target but two `lwc1` in ours. Numeric literal address macros under as0004 were tried by a prior agent (4715, worse).\npad-locals allocation patch (5455 unchanged), as0004 profile (4255 unchanged), prior numeric-literal address macros (4715) and compiler-profile survey\nNo improvement: 5455 project / 4255 as0004; canonical base and register roles still differ",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796001021.733202,
+  "score_before": 5455,
+  "score_after": 5455,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c5683197c618092a7afeb7db5f7a236ceeef13578bfed4c84c4ffcd72da8262"
+ },
+ {
+  "function": "updateRaceHudSlots",
+  "text": "Current C (rev 53de8c15a5c9e01cbab6) is structurally correct; best verified 5355 under project compiler, 4155 under sn-n64-272-0001-as0004. BLOCKER 1 (compiler): target uses ldc1 for the four f64 scale constants; project compiler emits lwc1 pairs, only the as0004 assembler variant emits ldc1. A final match needs suggest(compiler=\"sn-n64-272-0001-as0004\", flags=\"-G0 -mips3 -O1 -mgas -meb -mhard-float\") once exact there. BLOCKER 2 (regalloc): target s0=&D_800BBE10, s1=index(var_s1/loop counter), s2=&D_800BBC00, s3=temp_s3, s4=const 1; every candidate puts temp_s3 in s1 (or swaps s0/s1 when var_s1 and var_s1_2 are merged). lreg: temp_s3 priority 0.075, loop counter ~0.044. FIXED: func_80225034 needs third arg 0x1000 (prototype void*,s32,s32). FAILED/NEUTRAL this session: declaration reorder of temp_s3 (no change); temp_s3 as s32 (4550, worse); byte-array globals (4160 as0004); var_a1>>16 in loop call (4255); explicit sign-ext spellings (4160); (i*8-i)*8 for i*0x38 (neutral); hoisting &D_800BBE10 into pointer local (6710); merging temp_v0_2/temp_v0_3 and var_a1/var_a1_2 together (4280 as0004). Relocation-rendering rows (lui 0x8023 vs %hi) are not byte differences.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796003120.63116,
+  "score_before": 5455,
+  "score_after": 5355,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c5683197c618092a7afeb7db5f7a236ceeef13578bfed4c84c4ffcd72da8262"
+ },
+ {
+  "function": "updateRaceHudSlots",
+  "text": "Profile probe: this saved C scores 4355 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (602 functions of this project were built with it), 5355 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796021140.50663,
+  "score_before": 5355,
+  "score_after": 4355
  }
 ]
