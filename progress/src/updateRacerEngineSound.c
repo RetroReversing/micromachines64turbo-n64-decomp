@@ -1,4 +1,4 @@
-s16 func_800302A4(s16, s32, s32, s32, s32);
+s16 startPositionalSound(s16, s32, s32, s32, s32);
 s32 updateSoundChannelVolume(s16, void *, s32);
 s32 func_80040FD8();
 s32 func_800603A8(s16, s16, s16, s32);
@@ -32,7 +32,7 @@ void updateRacerEngineSound(void *racer) {
                 sfxPitch = speedLevel;
                 sfxId = 0x34;
 
-                (*(s16 *)((s8 *)racer + 0x230)) = func_800302A4(D_800936DA, sfxId, 0, sfxPitch, (s32)((s8 *)racer + 0xD4));
+                (*(s16 *)((s8 *)racer + 0x230)) = startPositionalSound(D_800936DA, sfxId, 0, sfxPitch, (s32)((s8 *)racer + 0xD4));
                 return;
             }
             if (speedLevel >= 0x41) {
@@ -65,7 +65,7 @@ void updateRacerEngineSound(void *racer) {
             sfxPitch = speedUnits;
             sfxId = 0x32;
             {
-(*(s16 *)((s8 *)racer + 0x230)) = func_800302A4(D_800936DA, sfxId, 0, sfxPitch, (s32)((s8 *)racer + 0xD4));
+(*(s16 *)((s8 *)racer + 0x230)) = startPositionalSound(D_800936DA, sfxId, 0, sfxPitch, (s32)((s8 *)racer + 0xD4));
 return;
 }
         }
@@ -89,7 +89,7 @@ return;
             sfxPitch = revLevel;
             sfxId = 0x36;
             {
-(*(s16 *)((s8 *)racer + 0x230)) = func_800302A4(D_800936DA, sfxId, 0, sfxPitch, (s32)((s8 *)racer + 0xD4));
+(*(s16 *)((s8 *)racer + 0x230)) = startPositionalSound(D_800936DA, sfxId, 0, sfxPitch, (s32)((s8 *)racer + 0xD4));
 return;
 }
         }

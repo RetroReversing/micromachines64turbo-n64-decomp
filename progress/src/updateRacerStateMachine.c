@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 playSfxAtPosition(s32, s32, s32, void *); /* extern */
-s16 func_800302A4(s16, s32, s32, s32, void *); /* extern */
+s16 startPositionalSound(s16, s32, s32, s32, void *); /* extern */
 s32 updateSoundChannelVolume(s16, void *, s32);            /* extern */
 s32 func_8003D780(void *, s32);                 /* extern */
 s32 approachHeadingSpeed(void *, void *, s32, s32); /* extern */
@@ -29,7 +29,7 @@ s32 handleVehicleCollision(void *, s32);                 /* extern */
 s32 respawnCarOnTrack(void *, s32);             /* extern */
 s32 dispatchRacerEffectState(void *);                      /* extern */
 s32 startActorEventSequence(void *);                      /* extern */
-s32 func_80070A5C(void *);                      /* extern */
+s32 startRacerEffect(void *);                      /* extern */
 s32 func_80071BD0(void *, s32);                 /* extern */
 s32 spawnRacerTrailEffect(void *);                      /* extern */
 extern u8 altSoundMode;
@@ -134,7 +134,7 @@ block_95:
         if ((*(s16 *)((s8 *)arg0 + 0x22E)) != 4) {
             func_80040FD8(arg0);
             (*(s16 *)((s8 *)arg0 + 0x22E)) = 4;
-            (*(s16 *)((s8 *)arg0 + 0x230)) = func_800302A4(D_800936DA, 0x4E, 0, temp_s1, arg0 + 0xD4);
+            (*(s16 *)((s8 *)arg0 + 0x230)) = startPositionalSound(D_800936DA, 0x4E, 0, temp_s1, arg0 + 0xD4);
         } else {
             updateSoundChannelVolume((*(s16 *)((s8 *)arg0 + 0x230)), arg0 + 0xD4, temp_s1 << 7);
         }
@@ -227,7 +227,7 @@ block_95:
             if ((*(u16 *)((s8 *)arg0 + 0x24A)) != 6) {
                 func_80071BD0(arg0, temp_a1);
                 dispatchRacerEffectState(arg0);
-                func_80070A5C(arg0);
+                startRacerEffect(arg0);
                 (*(s16 *)((s8 *)arg0 + 0x258)) = 0xF0;
             }
             (*(s32 *)((s8 *)arg0 + 0x1CC)) = 1;

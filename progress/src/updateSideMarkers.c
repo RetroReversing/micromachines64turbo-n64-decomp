@@ -1,7 +1,7 @@
 extern s16 D_800936DA;
 extern void *sideMarkerTable[];
 
-s16 func_800302A4(s16, s32, s32, s32, void *);
+s16 startPositionalSound(s16, s32, s32, s32, void *);
 s32 updateSoundChannelVolume(s16, void *, s32);
 s32 spawnSideMarkers(void *);
 
@@ -16,5 +16,5 @@ void updateSideMarkers(void *racer) {
         return;
     }
     sideMarkerTable[*(s16 *)((u8 *)racer + 0x14)] = (void *)spawnSideMarkers(racer);
-    *(s16 *)((u8 *)sideMarkerTable[*(s16 *)((u8 *)racer + 0x14)] + 0x1C) = func_800302A4(D_800936DA, 0x37, 0, 0, racer);
+    *(s16 *)((u8 *)sideMarkerTable[*(s16 *)((u8 *)racer + 0x14)] + 0x1C) = startPositionalSound(D_800936DA, 0x37, 0, 0, racer);
 }

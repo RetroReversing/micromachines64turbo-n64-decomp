@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006EFB0();                            /* extern */
+M2C_UNK drainRacerEffectState();                            /* extern */
 
 void func_800713BC(void *arg0) {
-    func_8006EFB0();
+    drainRacerEffectState();
     M2C_FIELD(arg0, s16 *, 0x24A) = 0xA;
     M2C_FIELD(arg0, s8 *, 0x254) = 1;
     M2C_FIELD(arg0, s16 *, 0x258) = 3;

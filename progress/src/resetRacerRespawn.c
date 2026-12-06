@@ -2,7 +2,7 @@
 s32 playSfxAtPosition();
 s32 func_80040FD8();
 s32 respawnCarOnTrack();
-s32 func_8006EFB0();
+s32 drainRacerEffectState();
 s32 func_80071AD8();
 extern char raceObjects[];
 extern char D_802082D5[];
@@ -22,5 +22,5 @@ extern char D_802083CA[];
     playSfxAtPosition(0x2F, 6, 0x64, 0);
     func_80071AD8(racer);
     func_80040FD8(racer);
-    func_8006EFB0(racer);
+    drainRacerEffectState(racer);
 }

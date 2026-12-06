@@ -7,7 +7,7 @@ s32 advanceEventTimer(void *);
 s32 func_80070238(void *);
 s32 startActorEventSequence(void *);
 s32 func_80070548(void *);
-s32 func_80070A5C(void *);
+s32 startRacerEffect(void *);
 s32 startRacerSceneEvent(void *);
 s32 startTimedObjectSound(void *);
 s32 func_800713BC(void *);
@@ -38,7 +38,7 @@ void resolvePendingEvent(void *actor) {
     case 2: advanceEventTimer(actor); break;
     case 3: func_80070238(actor); break;
     case 5: startActorEventSequence(actor); break;
-    case 6: func_80070A5C(actor); break;
+    case 6: startRacerEffect(actor); break;
     case 7: startRacerSceneEvent(actor); break;
     case 8: func_80070548(actor); break;
     case 9: startTimedObjectSound(actor); break;

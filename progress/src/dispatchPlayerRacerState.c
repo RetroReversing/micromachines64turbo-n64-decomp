@@ -1,6 +1,6 @@
 extern u8 altSoundMode;
 extern s16 slotAltIds[];
-s16 func_800302A4();
+s16 startPositionalSound();
 void func_80030D1C();
 void func_80030D2C();
 void playRacerNearMissCue();
@@ -51,7 +51,7 @@ void dropRacerSideMarker();
             }
             func_80030D2C(racer[0x11F]);
             func_80030D1C(0);
-            *(s16 *)(racer + 0x232) = func_800302A4(slotAltIds[*(s16 *)(racer + 0x11E)], (*(u16 *)(racer + 0x216) & 3) + 1, 0, 0x80, racer + 0xD4);
+            *(s16 *)(racer + 0x232) = startPositionalSound(slotAltIds[*(s16 *)(racer + 0x11E)], (*(u16 *)(racer + 0x216) & 3) + 1, 0, 0x80, racer + 0xD4);
             break;
         }
     }

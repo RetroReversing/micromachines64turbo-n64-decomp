@@ -1,6 +1,6 @@
 typedef struct { s32 w[4]; } G4;
 extern G4 D_800CDF3C;
-s16 func_800302A4();
+s16 startPositionalSound();
 s32 releaseSlotFade();
 s32 func_80030D1C();
 s32 func_80030D2C();
@@ -83,7 +83,7 @@ __repair_literal = 0x10;
                 trackSlot = (*(u8 *)((s8 *)(gameStatePtr + (((__repair_phase_temp_a0 - (s32)raceHudBase) >> 7) * __repair_literal)) + 0x298C));
                 do { func_80030D2C(trackSlot & 0xFF); } while (0);
                 func_80030D1C(0);
-                (*(s16 *)((s8 *)kart + 0x5C)) = func_800302A4(*(s16 *)(slotAltIds + (trackSlot * 2)), 1, 0, 0x7F, 0);
+                (*(s16 *)((s8 *)kart + 0x5C)) = startPositionalSound(*(s16 *)(slotAltIds + (trackSlot * 2)), 1, 0, 0x7F, 0);
                 goto block_21;
             }
         }

@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_800302A4(s16, M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
+s16 startPositionalSound(s16, M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
 M2C_UNK func_80060540(u8);                          /* extern */
-M2C_UNK func_8006EFB0();                            /* extern */
+M2C_UNK drainRacerEffectState();                            /* extern */
 extern s16 D_800936DA;
 
 /* Starts the event on its first call (state 2 at actor+0x24A), otherwise advances its timer by 0x28 up to 0xB4 and refreshes the derived value. */ void advanceEventTimer(void *actor) {
@@ -23,7 +23,7 @@ extern s16 D_800936DA;
 
     timer = actor + 0x258;
     if (M2C_FIELD(actor, u16 *, 0x24A) != 2) {
-        func_8006EFB0();
+        drainRacerEffectState();
         M2C_FIELD(actor, u16 *, 0x24A) = 2U;
         M2C_FIELD(actor, s8 *, 0x254) = 1;
         M2C_FIELD(actor, s16 *, 0x25C) = 0;
@@ -32,7 +32,7 @@ extern s16 D_800936DA;
         M2C_FIELD(actor, s16 *, 0x262) = 0;
         func_80060540(M2C_FIELD(actor, u8 *, 0x217));
         M2C_FIELD(actor, s16 *, 0x266) = 0;
-        M2C_FIELD(actor, s16 *, 0x236) = func_800302A4(D_800936DA, 0x26, 0, 0x80, actor + 0xD4);
+        M2C_FIELD(actor, s16 *, 0x236) = startPositionalSound(D_800936DA, 0x26, 0, 0x80, actor + 0xD4);
         M2C_FIELD(actor, s32 *, 0x250) = 0x1E00;
     } else {
         newTime = M2C_FIELD(timer, u16 *, 0) + 0x28;

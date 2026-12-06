@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_800302A4();
+s16 startPositionalSound();
 s32 releaseSlotFade();
 s32 func_80030D1C();
 s32 func_80030D2C();
@@ -27,7 +27,7 @@ extern char slotAltIds[];
     if (active >= 0) {
         func_80030D1C(0);
         func_80030D2C(M2C_FIELD(racer, u8 *, 0x11F));
-        M2C_FIELD(racer, s16 *, 0x21E) = func_800302A4(*(s16 *)(slotAltIds + (M2C_FIELD(racer, s16 *, 0x11E) * 2)), 0, 0, 0, racer + 0xD4);
+        M2C_FIELD(racer, s16 *, 0x21E) = startPositionalSound(*(s16 *)(slotAltIds + (M2C_FIELD(racer, s16 *, 0x11E) * 2)), 0, 0, 0, racer + 0xD4);
         if (D_80093284 == 0) {
             M2C_FIELD(racer, s16 *, 0x222) = 0x9C4;
         } else {

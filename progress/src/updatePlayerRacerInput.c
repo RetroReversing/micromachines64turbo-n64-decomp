@@ -10,7 +10,7 @@ s32 readRecordedInputFrame(u16 *, u16 *);
 void dispatchPlayerRacerState(void *);
 void func_8006EE30(void *);
 void dispatchRacerEffectState(void *);
-void func_8006EFB0(void *);
+void drainRacerEffectState(void *);
 extern u8 altSoundMode;
 extern s8 cameraAssistSuppressed;
 extern u8 D_8009400E;
@@ -282,7 +282,7 @@ void updatePlayerRacerInput(void *arg0)
           {
             do
             {
-              func_8006EFB0(arg0);
+              drainRacerEffectState(arg0);
             }
             while (0);
           }

@@ -1,6 +1,6 @@
 s32 lcgRandomMod();
 s32 playSfxAtPosition();
-s16 func_800302A4();
+s16 startPositionalSound();
 s32 releaseSlotFade();
 s32 fixedSin12();
 s16 fixedCos12();
@@ -74,14 +74,14 @@ void func_800D8CB0(void *arg0)
       {
         setRacerSlotData(((*((u8 *) (((char *) arg0) + 0x80))) * 0x4D0) + racerSlots, D_E0B3AA0, 0);
         setRacerSlotData(((*((u8 *) (((char *) arg0) + 0x81))) * 0x4D0) + racerSlots, D_E0B3C90, 0);
-        D_8010FB9C = func_800302A4(D_800936DA, 0x3D, -5, 0x80, 0);
+        D_8010FB9C = startPositionalSound(D_800936DA, 0x3D, -5, 0x80, 0);
         D_8010FBA0 = -1;
         D_8010FBA2 = -1;
       }
       if ((*((s16 *) (((char *) arg0) + 0x76))) == 0xC3)
       {
         releaseSlotFade(D_8010FB9C);
-        D_8010FB9E = func_800302A4(D_800936DA, 0x3E, 0, 0x80, 0);
+        D_8010FB9E = startPositionalSound(D_800936DA, 0x3E, 0, 0x80, 0);
       }
       if ((*((s16 *) (((char *) arg0) + 0x76))) == 0xA0)
       {
@@ -135,13 +135,13 @@ void func_800D8CB0(void *arg0)
         sp28[1] += *((s16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x4C)))) + 0xA));
         sp28[2] += *((s16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x4C)))) + 0xC));
         spawnExhaustSmoke(sp28, *((s32 **) (((char *) arg0) + 0x4C)));
-        D_8010FBA0 = func_800302A4(D_800936DA, 0x26, 0xC, 0x7F, 0);
+        D_8010FBA0 = startPositionalSound(D_800936DA, 0x26, 0xC, 0x7F, 0);
         D_8010FB9A = 0;
       }
       else
         if ((D_8010FB98 < (-0x1F40)) && (D_8010FBA2 == (-1)))
       {
-        D_8010FBA2 = func_800302A4(D_800936DA, 0x26, 0xC, 0x7F, 0);
+        D_8010FBA2 = startPositionalSound(D_800936DA, 0x26, 0xC, 0x7F, 0);
       }
       if ((*((s16 *) (((char *) arg0) + 0x76))) == 0x95)
       {
@@ -164,7 +164,7 @@ void func_800D8CB0(void *arg0)
       if ((*((s16 *) (((char *) arg0) + 0x76))) == 0x69)
       {
         D_8010045C = 0;
-        D_8010FB9E = func_800302A4(D_800936DA, 0x3E, 0, 0x80, 0);
+        D_8010FB9E = startPositionalSound(D_800936DA, 0x3E, 0, 0x80, 0);
         releaseSlotFade(D_8010FBA0);
         releaseSlotFade(D_8010FBA2);
       }
@@ -175,7 +175,7 @@ void func_800D8CB0(void *arg0)
         sp20[1] = *((u16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x4C)))) + 2));
         sp20[2] = *((u16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x4C)))) + 4));
         buildRotationMatrix(sp20, arg0 + 0x54);
-        D_8010FB9C = func_800302A4(D_800936DA, 0x3D, -5, 0x80, 0);
+        D_8010FB9C = startPositionalSound(D_800936DA, 0x3D, -5, 0x80, 0);
         setRacerSlotData(((*((u8 *) (((char *) arg0) + 0x81))) * 0x4D0) + racerSlots, D_E0B3B50, 0);
         setRacerSlotData(((*((u8 *) (((char *) arg0) + 0x80))) * 0x4D0) + racerSlots, D_E0B3BF0, 0);
       }

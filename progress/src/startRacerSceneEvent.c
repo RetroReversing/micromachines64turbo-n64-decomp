@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 s16 spawnSceneObject(s32, u16 *, s32 *, s32, s32, s32); /* extern */
-s32 func_8006EFB0();                            /* extern */
+s32 drainRacerEffectState();                            /* extern */
 extern s32 D_800975C8;
 
 /* Starts a scene event for the racer: sets its event state fields, then spawns a scene object at the racer's position. */ void startRacerSceneEvent(void *racer) {
     u16 racerPos[3];
 
-    func_8006EFB0();
+    drainRacerEffectState();
     (*(s16 *)((s8 *)racer + 0x24A)) = 7;
     (*(s8 *)((s8 *)racer + 0x254)) = 1;
     (*(s16 *)((s8 *)racer + 0x25C)) = 0x258;

@@ -1,4 +1,4 @@
-s16 func_800302A4(s16, s32, s32, s32, s32 *);
+s16 startPositionalSound(s16, s32, s32, s32, s32 *);
 s32 func_800D3FE8(s16, s32, s32 *);
 extern s16 D_800936DA;
 /* Starts the sound cues for the current race HUD page (arg0 is the page id); most pages have none. */ void startRaceHudPageSound(u32 arg0)
@@ -29,7 +29,7 @@ extern s16 D_800936DA;
       cueParams[1] = 0xFD2;
       cueParams[2] = 0;
       block_9:
-    voiceIndex = func_800302A4(D_800936DA, 0x38, 0, 0, cueParams);
+    voiceIndex = startPositionalSound(D_800936DA, 0x38, 0, 0, cueParams);
 
       cueDuration = 0x1E00;
       voice = voiceIndex; 
@@ -139,7 +139,7 @@ extern s16 D_800936DA;
       {
  cueParams[1] = 0xFD2;
       cueParams[2] = 0;
-      func_800D3FE8(func_800302A4(D_800936DA, 0x38, 0, 0, cueParams), 0x1E00, cueParams);
+      func_800D3FE8(startPositionalSound(D_800936DA, 0x38, 0, 0, cueParams), 0x1E00, cueParams);
       cueParams[0] = 0xD2C;
       cueParams[1] = 0x1EBA;
       cueParams[2] = -0x118;
@@ -150,7 +150,7 @@ extern s16 D_800936DA;
       }
       loop_goto_1:
       {
-      func_800D3FE8(func_800302A4(D_800936DA, 0x3B, 0, 0, cueParams), 0x2300, cueParams);
+      func_800D3FE8(startPositionalSound(D_800936DA, 0x3B, 0, 0, cueParams), 0x2300, cueParams);
       }
       if (0)
       {
@@ -159,7 +159,7 @@ extern s16 D_800936DA;
       cueParams[0] = 0x372;
       cueParams[1] = 0x2A6D;
       cueParams[2] = -0x18F;
-      voiceIndex = func_800302A4(D_800936DA, 0x20, 0, 0, cueParams);
+      voiceIndex = startPositionalSound(D_800936DA, 0x20, 0, 0, cueParams);
       voice = voiceIndex; cueDuration = 0x2300;
       func_800D3FE8(voice, cueDuration, cueParams); return;
 
@@ -167,11 +167,11 @@ extern s16 D_800936DA;
       cueParams[0] = 0xD23;
       cueParams[1] = 0x223;
       cueParams[2] = 0;
-      func_800D3FE8(func_800302A4(D_800936DA, 0x38, 0, 0, cueParams), 0x1E00, cueParams);
+      func_800D3FE8(startPositionalSound(D_800936DA, 0x38, 0, 0, cueParams), 0x1E00, cueParams);
       cueParams[0] = 0x62F;
       cueParams[1] = 0x232E;
       cueParams[2] = 0x74;
-      voiceIndex = func_800302A4(D_800936DA, 0x20, 0, 0, cueParams);
+      voiceIndex = startPositionalSound(D_800936DA, 0x20, 0, 0, cueParams);
       cueDuration = 0x2300;
       voice = voiceIndex;
       func_800D3FE8(voice, cueDuration, cueParams); return;
@@ -180,11 +180,11 @@ extern s16 D_800936DA;
       cueParams[0] = 0xAB4;
       cueParams[1] = 0x114C;
       cueParams[2] = 0;
-      func_800D3FE8(func_800302A4(D_800936DA, 0x38, 0, 0, cueParams), 0x1E00, cueParams);
+      func_800D3FE8(startPositionalSound(D_800936DA, 0x38, 0, 0, cueParams), 0x1E00, cueParams);
       cueParams[0] = 0x1606;
       cueParams[1] = 0x1169;
       cueParams[2] = 0;
-      voiceIndex = func_800302A4(D_800936DA, 0x38, 0, 0, cueParams);
+      voiceIndex = startPositionalSound(D_800936DA, 0x38, 0, 0, cueParams);
       cueDuration = 0x1E00;
       voice = voiceIndex;
       func_800D3FE8(voice, cueDuration, cueParams); return;

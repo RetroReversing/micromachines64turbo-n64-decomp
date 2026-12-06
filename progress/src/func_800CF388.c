@@ -8,7 +8,7 @@ s32 scaleThreeVec3ByAxis(void *, s32 *);
 s32 startRacerDustEffect(void *);
 s32 initRacerRaceState(void *);
 s32 updateLapDigit(s16);
-s32 func_8006EFB0(void *);
+s32 drainRacerEffectState(void *);
 s32 freeObjectNode(void *);
 void *func_800CEB10(s32);
 s32 findTrackCellById(s32 *, s32);
@@ -72,7 +72,7 @@ void func_800CF388(void *arg0) {
         var_a2 = (*(s32 *)((s8 *)temp_s0 + 4)) / 0x100;
         var_a3 = (*(s32 *)((s8 *)temp_s0 + 8));
         setCameraTarget(&cameraState, var_a1, var_a2, var_a3 / 0x100);
-        func_8006EFB0(temp_s0);
+        drainRacerEffectState(temp_s0);
         (*(s32 *)((s8 *)temp_s0 + 0x1F4)) = (s32) D_80094190;
         (*(u8 *)((s8 *)var_s4 + 0x14)) = 1U;
         func_80038B58(temp_s0);

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK dispatchRacerEffectState(void *);                      /* extern */
 
-void func_8006EFB0(void *arg0) {
+void drainRacerEffectState(void *arg0) {
     do {
         dispatchRacerEffectState(arg0);
     } while (M2C_FIELD(arg0, u16 *, 0x24A) != 0);

@@ -45,7 +45,7 @@ extern s16 D_800AD404;
 extern s16 D_800AD448;
 extern u8 gSoundTableMode;
 
-s16 func_800302A4(s16 arg0, s16 arg1, s32 arg2, s16 arg3, void *arg4_in) {
+s16 startPositionalSound(s16 arg0, s16 arg1, s32 arg2, s16 arg3, void *arg4_in) {
     void * arg4;
     s16 saved_reg_s6;
     s16 temp_s5;

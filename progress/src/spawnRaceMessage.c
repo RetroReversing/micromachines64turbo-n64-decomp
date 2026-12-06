@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80038B58();
-s32 func_8006EFB0();
+s32 drainRacerEffectState();
 void *popFreeObjectNode();
 s32 setRacerTrackProbes();
 extern s8 D_8009328C;
@@ -39,7 +39,7 @@ extern s32 updateRaceMessage;
     D_80094458 = -0x100;
     racer = (currentRacerIndex * 0x270) + raceObjects;
     M2C_FIELD(racer, s32 *, 0x28) = 0;
-    func_8006EFB0(racer);
+    drainRacerEffectState(racer);
     func_80038B58(racer);
     D_8009328C = 1;
 }
