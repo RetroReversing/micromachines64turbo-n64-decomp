@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void placeRadarBlip(void *arg0, void *arg1) {
-    u16 temp_v0;
-    void *temp_a1;
+/* Appends one blip (x, y as u16 pairs from blipPos) to the radar's blip list and bumps the count. */ void placeRadarBlip(void *blipPos, void *radar) {
+    u16 count;
+    void *entry;
 
-    temp_v0 = M2C_FIELD(arg1, u16 *, 0x16);
-    M2C_FIELD(arg1, u16 *, 0x16) = (u16) (temp_v0 + 1);
-    temp_a1 = arg1 + ((temp_v0 * 4) + 2);
-    M2C_FIELD(temp_a1, u16 *, 0) = (u16) M2C_FIELD(arg0, u16 *, 0);
-    M2C_FIELD(temp_a1, u16 *, 2) = (u16) M2C_FIELD(arg0, u16 *, 2);
+    count = M2C_FIELD(radar, u16 *, 0x16);
+    M2C_FIELD(radar, u16 *, 0x16) = (u16) (count + 1);
+    entry = radar + ((count * 4) + 2);
+    M2C_FIELD(entry, u16 *, 0) = (u16) M2C_FIELD(blipPos, u16 *, 0);
+    M2C_FIELD(entry, u16 *, 2) = (u16) M2C_FIELD(blipPos, u16 *, 2);
 }
