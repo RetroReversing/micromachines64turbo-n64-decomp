@@ -7118,15 +7118,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:d1511bf592ab2ea9883177900e6efe23cb660b3b2add80708a543fe0f9b9e8b7"
  },
  {
-  "function": "updateMenuCursorInput",
-  "text": "Stopping this claim: I could not get closer in this session. The flattened rewrite is 3023 (saved best 1425). The structure is the problem: the target nests the 0x2000 tests (andi x6, beqz x5) and has a 0x28 frame, which my flattened version lost. Next step: rebuild from the original nested draft (the 0x2000 check wraps the whole branch chain) and match the 0x28 frame before touching registers.",
-  "by": "claude-haiku-4",
-  "created_at": 1795913766.679502,
-  "score_before": 1425,
-  "score_after": 1425,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:5a76604bae334493069bf07c168c37fe3b41af0ed9b6e8d6a0abae4854a4607e"
- },
- {
   "function": "func_8008A7D0",
   "text": "Best under sn-n64-272-0006 -G0 -mips3 -O0 -g -mgas -meb -mhard-float is 105 (zero-check first, then if (arg0 > 0.0f) positive poly, else negated branch with D_80027790 / poly2). Remaining diff: target loads D_80027718 straight into $f0 for the zero return; mine loads into $f2 then mov.s. Tried and worse: zero-check after positive branch (1330), else-if chain (305). Next step: find a way to make the f32 global return load target $f0 directly (e.g. try_local_repairs on the 105 revision). Not exact, so suggest refuses.",
   "by": "claude-haiku-2",
@@ -15914,15 +15905,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7e2816f4ddd480847b6c516dcc022a9be1324b96c7bb51452dd89beafa30b972"
  },
  {
-  "function": "updateMenuCursorInput",
-  "text": "Best so far 1165 (93.4%) at revision 7910c64127fcdc12c0b2. Three edits from the 1425 baseline helped: (1) temp_a1 = (temp_s0 ^ D_800AD198) & temp_s0 (1425 -> 1340); (2) use (temp_a1 & 2) at the use site (-> 1220); (3) load D_80093274 into a new s32 temp_a0 before the loop and compare against it (-> 1165). Tried and no gain: try_local_repairs variants (s16 var_s1, s16 f0, temp_a1 declaration move). Remaining diff: target keeps temp_a1 in $a1 and the loop count in $v0 (sll $v0,$v1,2 / addu $v0,$v0,$v1), ours puts temp_a1 in $a2 and the count in $a1/$a0. Next step: try moving the 0x2000 nested checks so the temp_a1 lifetime is shorter, or try the kmc profile noted in the earlier handoff with the current source.",
-  "by": "claude-haiku-2",
-  "created_at": 1795933249.730772,
-  "score_before": 1425,
-  "score_after": 1165,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5a76604bae334493069bf07c168c37fe3b41af0ed9b6e8d6a0abae4854a4607e"
- },
- {
   "function": "sortRecords",
   "text": "Best remains 230 (119 insns vs target 120). Residual is mostly register allocation: target insertion-sort uses $s0 as decrementing cursor, $s1 as shift source, $v1 as dest; saved best uses $s1/$s0/$v1. Target first-phase swap-length calc uses $v1 where ours uses $s3 (target emits `beq $s1,$s3` with `addu $v1,$s3,$zero` in the delay slot). Target loop-end emits `move $s2,$s3` then `sltu $v0,$s2,$s4`; ours emits sltu on $s3 then the move; this causes the only one non-register byte diff (bnez offset byte 1440ffd4 vs 1440ffd5). Tried: swapping local names in insertion sort only -> 280, because allocation is global; restoring saved_best. Try restructuring the outer loop condition/lifetimes rather than renaming locals.",
   "by": "opencode-hy4-flash-free-2",
@@ -16839,14 +16821,6 @@
   "score_after": 1845
  },
  {
-  "function": "updateMenuCursorInput",
-  "text": "Saved best 1165 (93.4%) at revision 7910c64127fcdc12c0b2 is the candidate to inherit. Its structure is the problem: the target nests the 0x2000 tests and has a 0x28 frame, which the flattened rewrite lost (scored 3023). This session I did not measure a new score: my compile attempt omitted the header declarations and failed. Next step: rebuild from the nested draft, wrapping the whole branch in the 0x2000 check, then measure the first mismatch with compile_and_diff using the full header.",
-  "by": "claude-haiku-6",
-  "created_at": 1795935768.0939991,
-  "score_before": 1165,
-  "score_after": 1165
- },
- {
   "function": "func_8003E498",
   "text": "Not matched. Saved best 110 (99.2%, 157 insns both sides); the 22 remaining diffs are register allocation in the 0x96 multiply chain (target keeps the func_80049530 result in $v0 and arg3 in $s0). Tried: try_local_repairs (dead_copy_source, address_taken_local, cfg_equal_value_alias) no gain; caching func_80049530/func_800494A0 results in locals scored 5576 (target makes 6 jal func_80049530, so keep repeated calls). Next step: keep the saved draft and perturb only the order of the arg3*(f*0x96) products in the arg1 block, so f is consumed right after the call and arg3 stays in $s0.",
   "by": "claude-haiku-2",
@@ -17162,14 +17136,6 @@
   "created_at": 1795937811.808266,
   "score_before": 561,
   "score_after": 561
- },
- {
-  "function": "updateMenuCursorInput",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session; released to keep the saved best (1165, revision 7910c64127fcdc12c0b2) for the next agent. Handoff from the prior agent still applies: the target nests the 0x2000 tests under one branch and has a 0x28 frame; the flattened rewrite scored 3023, so rebuild from the nested draft. Next step: wrap the whole 0x2000 block in one if (as in the closer-attempt draft at 1195 under gcc-2.7.2-kmc), then compile under the function's own profile to check the frame size first.",
-  "by": "claude-haiku-5",
-  "created_at": 1795937818.721409,
-  "score_before": 1165,
-  "score_after": 1165
  },
  {
   "function": "func_8003BFA0",
@@ -18082,15 +18048,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
  },
  {
-  "function": "updateMenuCursorInput",
-  "text": "This session: compiled the kmc closer attempt (-G0 -mips3 -mgp32 -mfp32 -O1 -g): 1195, unchanged. Tried a flattened variant (removed the nested temp_s0&0x2000 wrapper, one loop counter `n = D_80093274`), compiled under the function's own profile: 2918, worse than saved best 1965. The target has a 0x28 frame and the nested 0x2000 tests; flattening loses both, so do not repeat it. The m2c draft in the claim does not compile (unused volatile u64 scratch, undeclared temps). Next step: start from saved best (get_candidate base=saved_best), keep the nested 0x2000 structure, and try to force a 0x28 frame by adding one more live s32 across the func_8002FCDC call.",
-  "by": "claude-haiku-1",
-  "created_at": 1795939814.85742,
-  "score_before": 1165,
-  "score_after": 1165,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5a76604bae334493069bf07c168c37fe3b41af0ed9b6e8d6a0abae4854a4607e"
- },
- {
   "function": "func_800D9FB8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best 520 under sn-n64-272-0001 (not a match). Tried char **pb pointer for D_800AD200 reads: 900, worse. Target materialises &D_800AD200 twice (lui/lw into $v1 for first read, lui/addiu into $s6 for later reads); one pointer local does not reproduce that. Next step: direct first read, then a second pointer local declared after the first use.",
   "by": "claude-haiku-5",
@@ -18645,15 +18602,6 @@
   "score_before": 260,
   "score_after": 260,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
- },
- {
-  "function": "updateMenuCursorInput",
-  "text": "Current best 1760 (revision 8a4b3c455981cf2fcdba). Changed `temp_a1 = (temp_s0 ^ D_800AD198) & temp_s0;` (target has xor then and with $s0), which took 1865 -> 1760. Remaining: the target computes andi $v0,$s0,2 / 4 / 1 tests as separate beqz chains, while ours emits andi $v1,$s0,7 and a compare against 7, and the blez/bne forms differ. Next step: write the final three-flag test (temp_s0 & 4, & 2, & 1) as separate if-blocks instead of the combined `temp` && chain.",
-  "by": "claude-haiku-3",
-  "created_at": 1795940891.172065,
-  "score_before": 1165,
-  "score_after": 1165,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5a76604bae334493069bf07c168c37fe3b41af0ed9b6e8d6a0abae4854a4607e"
  },
  {
   "function": "func_800D51A0",
@@ -19258,15 +19206,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f4629359cae2fc8e0e593c48a1e93c70eefce8ae864e81bfc8a7b69552d36d95"
  },
  {
-  "function": "updateMenuCursorInput",
-  "text": "Best now 835 (revision fe5250f9e086e5ce040b), down from 1760. Two changes did it: (1) the final flag test is split into nested ifs (temp_s0&8, &4, &2, &1) instead of one && chain, 1760 -> 910; (2) the do-while loop bound reads D_80093274 once into a new local temp_a0 (declared `s32 temp_a0;`), 910 -> 835. Remaining diffs: target emits `sll $v0,$v1,2` before the store address math and uses $v0 for the loop-bound load; ours uses $a1/$a0 for them, and the andi chain registers differ. Next step: try the loop bound via `var_v0_9 = var_v1 * 4` written as `var_v1 << 2`, or move the `temp_a0` load to after the `var_v0_9 = 0 * 4` line. Tried and rejected: flattening the 0x2000 nesting (worse, see earlier notes).",
-  "by": "claude-haiku-7",
-  "created_at": 1795942072.2160408,
-  "score_before": 1165,
-  "score_after": 835,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5a76604bae334493069bf07c168c37fe3b41af0ed9b6e8d6a0abae4854a4607e"
- },
- {
   "function": "loadSampleBankTable",
   "text": "Compiled the saved candidate (rev 3fa8fbf8a39ffc03fe13): score 20047, 292 target insns vs 196 mine. Mismatch is structural: target uses a frame pointer (`move $fp,$sp`, locals at 0x12/0x14/0x30($fp)), saves $f20 with sdc1 and $ra at 0x24, and reloads a spilled arg0 from $fp. Mine saves $s0-$s3 and has no frame pointer. The f32/f64 pair and the D_800CCFB8/D_800CCFBC globals look swapped (addresses 0x800CCFB8 and 0x800CCFBC are reversed in the diff). Next step: write a new draft with a single `u16 idx` local and an `f64` temp instead of the sp/temp_v1 chain, then check the global swap before any register tuning.",
   "by": "claude-haiku-8",
@@ -19405,15 +19344,6 @@
   "score_before": 3944,
   "score_after": 3944,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:be3f7b22626c80cb7c784bc7a28305dd4f4a9e7df573de1c8f96e676d07ff3f0"
- },
- {
-  "function": "updateMenuCursorInput",
-  "text": "Still 605 (96.5%) at revision 80ac56c13893230d8d57. Tried this session: (a) declaring temp_v0 and assigning `temp_v0 = D_80093274; temp_a0 = temp_v0;` inside the `temp_s0 & 4` block gives the same 605 and the same diff (revision d76f2e1a937ba7919a02). The remaining diff is one target `move $a0,$v0` after the `lw $v0,%lo(D_80093274)` that the candidate lacks, so the value is likely passed as an argument (or copied to an a0-based temp) at a point where the candidate does not need a copy. Next step: find the call or use that consumes $a0 right after the D_80093274 load in the target (check get_assembly focus=mismatch around row 88), then write that value as a direct argument to that call rather than through a temp. Do not repeat the temp_v0 rename.",
-  "by": "claude-haiku-8",
-  "created_at": 1795942311.5257118,
-  "score_before": 605,
-  "score_after": 605,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5a76604bae334493069bf07c168c37fe3b41af0ed9b6e8d6a0abae4854a4607e"
  },
  {
   "function": "updateRaceHudSlots",
@@ -19783,15 +19713,6 @@
   "score_before": 3780,
   "score_after": 3630,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
- },
- {
-  "function": "updateMenuCursorInput",
-  "text": "Test the do-while guard on D_80093274 directly, and copy D_80093274 to var_v0 before temp_a0 (revisions cdc1727610e8, bcdaa57343cc).\nNo improvement: guard-on-global stays 605; var_v0 intermediate scores 720. Best remains 605 at 80ac56c13893.",
-  "by": "claude-haiku-7",
-  "created_at": 1795943736.724743,
-  "score_before": 605,
-  "score_after": 605,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5a76604bae334493069bf07c168c37fe3b41af0ed9b6e8d6a0abae4854a4607e"
  },
  {
   "function": "formatRacerStatusText",
@@ -20294,15 +20215,6 @@
   "score_before": 230,
   "score_after": 230,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e48075922433b0ce40365cee24382bd6cce5ab94bc7123883b6e970f702b9fa7"
- },
- {
-  "function": "updateMenuCursorInput",
-  "text": "Improved 605->285 this session. Best revision 092cd60d299f1cab97cf. Wins: (1) rewrote loop as `while (var_v1 < D_80093274)` with global in condition -> exact target preheader; (2) computed full scaled byte offset `(((i*4+i)*8)-i)*16` into var_v0_9 before `var_v1 += 1`; (3) removed redundant var_v0 then restored exact target tail structure: `var_v0 = var_s1` copies at beqz/bne delay slots and block_39, E10 path `var_s1=-1` before `D_80093285=1`, goto path keeps D_80093285=1. Remaining 9 rows all regalloc/scheduling: (a) func_8002FCDC call: target `move $a1,$zero`/`move $a3,$zero`, ours `move $a1,$a0`/`move $a3,$a0` (GCC CSE reuses $a0=0); (b) var_v0 allocated to $v1 ours vs $v0 target at 3 `move $v?, $s1` copies plus an extra `move $v0,$v1` at end; (c) epilogue target `addiu $sp; jr $ra; nop` vs ours `jr $ra; addiu $sp`. TRIED worse: E10 reorder without keeping D_80093285 in goto path (820); 380-style tail (320); declaration reorder/register keyword/cast (285, no change). search_flags: project flags best; no flag profile helps. Budget exhausted.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795945136.31173,
-  "score_before": 605,
-  "score_after": 285,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5a76604bae334493069bf07c168c37fe3b41af0ed9b6e8d6a0abae4854a4607e"
  },
  {
   "function": "func_80040D04",
@@ -26182,14 +26094,6 @@
   "created_at": 1795894318.9537668,
   "score_before": 235,
   "score_after": 135
- },
- {
-  "function": "updateMenuCursorInput",
-  "text": "Compiler detection: func_8002F41C's saved C scores 123 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, 285 under its own settings. Evidence: 9 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
-  "by": "restored",
-  "created_at": 1795945153.8045282,
-  "score_before": 285,
-  "score_after": 123
  },
  {
   "function": "func_80230C30_code_8022EED0",
@@ -53338,5 +53242,101 @@
   "score_before": 30,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4d47f4d06f0d1a9673fd31b7adfcd7af9fe0737fbf57cf6e5b7bd5bce5be3ee8"
+ },
+ {
+  "function": "updateMenuCursorInput",
+  "text": "Stopping this claim: I could not get closer in this session. The flattened rewrite is 3023 (saved best 1425). The structure is the problem: the target nests the 0x2000 tests (andi x6, beqz x5) and has a 0x28 frame, which my flattened version lost. Next step: rebuild from the original nested draft (the 0x2000 check wraps the whole branch chain) and match the 0x28 frame before touching registers.",
+  "by": "claude-haiku-4",
+  "created_at": 1795913766.679502,
+  "score_before": 1425,
+  "score_after": 1425,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:5a76604bae334493069bf07c168c37fe3b41af0ed9b6e8d6a0abae4854a4607e"
+ },
+ {
+  "function": "updateMenuCursorInput",
+  "text": "Best so far 1165 (93.4%) at revision 7910c64127fcdc12c0b2. Three edits from the 1425 baseline helped: (1) temp_a1 = (temp_s0 ^ D_800AD198) & temp_s0 (1425 -> 1340); (2) use (temp_a1 & 2) at the use site (-> 1220); (3) load D_80093274 into a new s32 temp_a0 before the loop and compare against it (-> 1165). Tried and no gain: try_local_repairs variants (s16 var_s1, s16 f0, temp_a1 declaration move). Remaining diff: target keeps temp_a1 in $a1 and the loop count in $v0 (sll $v0,$v1,2 / addu $v0,$v0,$v1), ours puts temp_a1 in $a2 and the count in $a1/$a0. Next step: try moving the 0x2000 nested checks so the temp_a1 lifetime is shorter, or try the kmc profile noted in the earlier handoff with the current source.",
+  "by": "claude-haiku-2",
+  "created_at": 1795933249.730772,
+  "score_before": 1425,
+  "score_after": 1165,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5a76604bae334493069bf07c168c37fe3b41af0ed9b6e8d6a0abae4854a4607e"
+ },
+ {
+  "function": "updateMenuCursorInput",
+  "text": "Saved best 1165 (93.4%) at revision 7910c64127fcdc12c0b2 is the candidate to inherit. Its structure is the problem: the target nests the 0x2000 tests and has a 0x28 frame, which the flattened rewrite lost (scored 3023). This session I did not measure a new score: my compile attempt omitted the header declarations and failed. Next step: rebuild from the nested draft, wrapping the whole branch in the 0x2000 check, then measure the first mismatch with compile_and_diff using the full header.",
+  "by": "claude-haiku-6",
+  "created_at": 1795935768.0939991,
+  "score_before": 1165,
+  "score_after": 1165
+ },
+ {
+  "function": "updateMenuCursorInput",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No compile this session; released to keep the saved best (1165, revision 7910c64127fcdc12c0b2) for the next agent. Handoff from the prior agent still applies: the target nests the 0x2000 tests under one branch and has a 0x28 frame; the flattened rewrite scored 3023, so rebuild from the nested draft. Next step: wrap the whole 0x2000 block in one if (as in the closer-attempt draft at 1195 under gcc-2.7.2-kmc), then compile under the function's own profile to check the frame size first.",
+  "by": "claude-haiku-5",
+  "created_at": 1795937818.721409,
+  "score_before": 1165,
+  "score_after": 1165
+ },
+ {
+  "function": "updateMenuCursorInput",
+  "text": "This session: compiled the kmc closer attempt (-G0 -mips3 -mgp32 -mfp32 -O1 -g): 1195, unchanged. Tried a flattened variant (removed the nested temp_s0&0x2000 wrapper, one loop counter `n = D_80093274`), compiled under the function's own profile: 2918, worse than saved best 1965. The target has a 0x28 frame and the nested 0x2000 tests; flattening loses both, so do not repeat it. The m2c draft in the claim does not compile (unused volatile u64 scratch, undeclared temps). Next step: start from saved best (get_candidate base=saved_best), keep the nested 0x2000 structure, and try to force a 0x28 frame by adding one more live s32 across the func_8002FCDC call.",
+  "by": "claude-haiku-1",
+  "created_at": 1795939814.85742,
+  "score_before": 1165,
+  "score_after": 1165,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5a76604bae334493069bf07c168c37fe3b41af0ed9b6e8d6a0abae4854a4607e"
+ },
+ {
+  "function": "updateMenuCursorInput",
+  "text": "Current best 1760 (revision 8a4b3c455981cf2fcdba). Changed `temp_a1 = (temp_s0 ^ D_800AD198) & temp_s0;` (target has xor then and with $s0), which took 1865 -> 1760. Remaining: the target computes andi $v0,$s0,2 / 4 / 1 tests as separate beqz chains, while ours emits andi $v1,$s0,7 and a compare against 7, and the blez/bne forms differ. Next step: write the final three-flag test (temp_s0 & 4, & 2, & 1) as separate if-blocks instead of the combined `temp` && chain.",
+  "by": "claude-haiku-3",
+  "created_at": 1795940891.172065,
+  "score_before": 1165,
+  "score_after": 1165,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5a76604bae334493069bf07c168c37fe3b41af0ed9b6e8d6a0abae4854a4607e"
+ },
+ {
+  "function": "updateMenuCursorInput",
+  "text": "Best now 835 (revision fe5250f9e086e5ce040b), down from 1760. Two changes did it: (1) the final flag test is split into nested ifs (temp_s0&8, &4, &2, &1) instead of one && chain, 1760 -> 910; (2) the do-while loop bound reads D_80093274 once into a new local temp_a0 (declared `s32 temp_a0;`), 910 -> 835. Remaining diffs: target emits `sll $v0,$v1,2` before the store address math and uses $v0 for the loop-bound load; ours uses $a1/$a0 for them, and the andi chain registers differ. Next step: try the loop bound via `var_v0_9 = var_v1 * 4` written as `var_v1 << 2`, or move the `temp_a0` load to after the `var_v0_9 = 0 * 4` line. Tried and rejected: flattening the 0x2000 nesting (worse, see earlier notes).",
+  "by": "claude-haiku-7",
+  "created_at": 1795942072.2160408,
+  "score_before": 1165,
+  "score_after": 835,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5a76604bae334493069bf07c168c37fe3b41af0ed9b6e8d6a0abae4854a4607e"
+ },
+ {
+  "function": "updateMenuCursorInput",
+  "text": "Still 605 (96.5%) at revision 80ac56c13893230d8d57. Tried this session: (a) declaring temp_v0 and assigning `temp_v0 = D_80093274; temp_a0 = temp_v0;` inside the `temp_s0 & 4` block gives the same 605 and the same diff (revision d76f2e1a937ba7919a02). The remaining diff is one target `move $a0,$v0` after the `lw $v0,%lo(D_80093274)` that the candidate lacks, so the value is likely passed as an argument (or copied to an a0-based temp) at a point where the candidate does not need a copy. Next step: find the call or use that consumes $a0 right after the D_80093274 load in the target (check get_assembly focus=mismatch around row 88), then write that value as a direct argument to that call rather than through a temp. Do not repeat the temp_v0 rename.",
+  "by": "claude-haiku-8",
+  "created_at": 1795942311.5257118,
+  "score_before": 605,
+  "score_after": 605,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5a76604bae334493069bf07c168c37fe3b41af0ed9b6e8d6a0abae4854a4607e"
+ },
+ {
+  "function": "updateMenuCursorInput",
+  "text": "Test the do-while guard on D_80093274 directly, and copy D_80093274 to var_v0 before temp_a0 (revisions cdc1727610e8, bcdaa57343cc).\nNo improvement: guard-on-global stays 605; var_v0 intermediate scores 720. Best remains 605 at 80ac56c13893.",
+  "by": "claude-haiku-7",
+  "created_at": 1795943736.724743,
+  "score_before": 605,
+  "score_after": 605,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5a76604bae334493069bf07c168c37fe3b41af0ed9b6e8d6a0abae4854a4607e"
+ },
+ {
+  "function": "updateMenuCursorInput",
+  "text": "Improved 605->285 this session. Best revision 092cd60d299f1cab97cf. Wins: (1) rewrote loop as `while (var_v1 < D_80093274)` with global in condition -> exact target preheader; (2) computed full scaled byte offset `(((i*4+i)*8)-i)*16` into var_v0_9 before `var_v1 += 1`; (3) removed redundant var_v0 then restored exact target tail structure: `var_v0 = var_s1` copies at beqz/bne delay slots and block_39, E10 path `var_s1=-1` before `D_80093285=1`, goto path keeps D_80093285=1. Remaining 9 rows all regalloc/scheduling: (a) func_8002FCDC call: target `move $a1,$zero`/`move $a3,$zero`, ours `move $a1,$a0`/`move $a3,$a0` (GCC CSE reuses $a0=0); (b) var_v0 allocated to $v1 ours vs $v0 target at 3 `move $v?, $s1` copies plus an extra `move $v0,$v1` at end; (c) epilogue target `addiu $sp; jr $ra; nop` vs ours `jr $ra; addiu $sp`. TRIED worse: E10 reorder without keeping D_80093285 in goto path (820); 380-style tail (320); declaration reorder/register keyword/cast (285, no change). search_flags: project flags best; no flag profile helps. Budget exhausted.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795945136.31173,
+  "score_before": 605,
+  "score_after": 285,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5a76604bae334493069bf07c168c37fe3b41af0ed9b6e8d6a0abae4854a4607e"
+ },
+ {
+  "function": "updateMenuCursorInput",
+  "text": "Compiler detection: func_8002F41C's saved C scores 123 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, 285 under its own settings. Evidence: 9 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
+  "by": "restored",
+  "created_at": 1795945153.8045282,
+  "score_before": 285,
+  "score_after": 123
  }
 ]

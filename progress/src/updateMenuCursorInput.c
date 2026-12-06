@@ -22,7 +22,7 @@ extern struct { s16 value; } D_802082C8;
 typedef struct { u16 f0; u8 pad[14]; } Slot_802083F0;
 extern Slot_802083F0 D_802083F0[];
 
-/* Handles one frame of menu input: moves the cursor with the D-pad, toggles options on A/B, and ends the screen on Start or after the idle timeout. */ s32 updateMenuCursorInput(void) {
+/* Handles one frame of menu input: moves the cursor with the D-pad and triggers, toggles an option, and ends the screen on Start or after the idle timeout. */ /* Handles one frame of menu input: moves the cursor with the D-pad, toggles options on A/B, and ends the screen on Start or after the idle timeout. */ s32 updateMenuCursorInput(void) {
     s32 slotIndex;
     s32 tempA0;
     s32 newPresses;
