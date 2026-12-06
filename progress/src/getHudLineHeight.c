@@ -1,12 +1,12 @@
-s32 getHudLineHeight(s32 arg0, long arg1)
+/* Returns the HUD text line height in pixels for a font style; style 1 is taller when hasExtraSpacing is set. */ s32 getHudLineHeight(s32 fontStyle, long hasExtraSpacing)
 {
-  switch (arg0)
+  switch (fontStyle)
   {
     case 0x3:
       return 0xC;
 
     case 0x1:
-      return (double) ((!(arg1 != 0)) ? (0xF) : (0x18));
+      return (double) ((!(hasExtraSpacing != 0)) ? (0xF) : (0x18));
 
     case 0x0:
       return 0x20;
