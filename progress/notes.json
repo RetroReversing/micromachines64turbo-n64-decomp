@@ -4040,22 +4040,6 @@
   "score_after": 765
  },
  {
-  "function": "updateRacerProximity",
-  "text": "Small-model attempt at func_8007081C: 3 tries.\n  best 1346 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 1361 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1521 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1769 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3984 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n97-insn function, saved 660. Clean rewrite from the target's branches (loop over D_80093274, index s0*0x270, unsigned 0xE3B test, cool-down decrement) judged 1346-1622: the frame is 0x40 with s0-s6 saves, the lh/lhu and s16 temporaries and the loop shape differ. Saved best stays the closest. Not solved.",
-  "by": "manual-66d80ff754e64a7a",
-  "created_at": 1795791436.62186,
-  "score_before": 660,
-  "score_after": 660
- },
- {
-  "function": "updateRacerProximity",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8007081C: 3 tries.\n  best 1346 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 1361 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1521 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1769 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3984 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n97-insn function, saved 660. Clean rewrite from the target's branches (loop over D_80093274, index s0*0x270, unsigned 0xE3B test, cool-down decrement) judged 1346-1622: the frame is 0x40 with s0-s6 saves, the lh/lhu and s16 temporaries and the loop shape differ. Saved best stays the closest. Not solved.",
-  "by": "manual-66d80ff754e64a7a",
-  "created_at": 1795791437.558094,
-  "score_before": 660,
-  "score_after": 660
- },
- {
   "function": "drawItemDetailHud",
   "text": "Small-model attempt at func_8023C20C_code_8022EED0: 5 tries.\n  best 130 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 130 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 290 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 290 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3507 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nBest 130 (own profile). Changes from the saved 655: the global was typed extern s8 (lb) but the target loads a word (lw), now extern s32; the address calc is split into a block-scoped base (s32 base = D_80096A0C), a record term (field*0x510 + 0xA8 + base) and a separate arg term (arg0*0xC + 0x39A) kept in its own local. Remaining rows: base and field swapped between $a0/$v1 (regalloc).",
   "by": "manual-7f46fa2a800e4793",
@@ -10842,15 +10826,6 @@
   "score_before": 620,
   "score_after": 380,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
- },
- {
-  "function": "updateRacerProximity",
-  "text": "Best 545 (94.3%), revision b92bc9de38d97f3a2ea7. Plain C rewrite, not the m2c draft: for-loop over i, `continue` when i == s2, `s5 = (char*)D_801E5280 + (s2 << 5)` hoisted before the loop, `val` from s5 + i*4 when i > s2 and from D_801E5280 + (i<<5) + s2*4 when i < s2, `off = i*0x270`, and `t = lh(arg0+0xCE) - 0x400` computed separately before `(x - t) & 0xFFF`. Dropping the separate `t` gave 660; hoisting the `t` form took it to 545. Tried a `char *base` local holding D_801E5280 and using base in both branches: 966, because the frame grows (extra saved reg, sw $ra moves to 0x3c). Remaining diff: the target keeps the D_801E5280 base in $s4 (lui/addiu done before the sll s2,5, then addu s5 = s4 + (s2<<5)), and the i<s2 branch reuses $s4. Ours re-materialises the address with lui/addiu in that branch and uses $v0 for s2*4. Next step: keep the 545 source, but declare the base as a loop-invariant `s32` and compute the address of D_801E5280 with the same expression in both branches, so the compiler keeps one base register; or try compiler_experiments with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, which the compiler map suggests for this neighbourhood (not tested yet).",
-  "by": "claude-haiku-3",
-  "created_at": 1795919292.834334,
-  "score_before": 615,
-  "score_after": 545,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f3d365fa9faa4fa87b962d770dc2697f861660edb2f6ad018837c35c0ebb9880"
  },
  {
   "function": "func_80240B00_code_8022EED0",
@@ -54758,5 +54733,30 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
+ },
+ {
+  "function": "updateRacerProximity",
+  "text": "Small-model attempt at func_8007081C: 3 tries.\n  best 1346 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 1361 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1521 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1769 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3984 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n97-insn function, saved 660. Clean rewrite from the target's branches (loop over D_80093274, index s0*0x270, unsigned 0xE3B test, cool-down decrement) judged 1346-1622: the frame is 0x40 with s0-s6 saves, the lh/lhu and s16 temporaries and the loop shape differ. Saved best stays the closest. Not solved.",
+  "by": "manual-66d80ff754e64a7a",
+  "created_at": 1795791436.62186,
+  "score_before": 660,
+  "score_after": 660
+ },
+ {
+  "function": "updateRacerProximity",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8007081C: 3 tries.\n  best 1346 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 1361 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1521 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1769 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3984 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n97-insn function, saved 660. Clean rewrite from the target's branches (loop over D_80093274, index s0*0x270, unsigned 0xE3B test, cool-down decrement) judged 1346-1622: the frame is 0x40 with s0-s6 saves, the lh/lhu and s16 temporaries and the loop shape differ. Saved best stays the closest. Not solved.",
+  "by": "manual-66d80ff754e64a7a",
+  "created_at": 1795791437.558094,
+  "score_before": 660,
+  "score_after": 660
+ },
+ {
+  "function": "updateRacerProximity",
+  "text": "Best 545 (94.3%), revision b92bc9de38d97f3a2ea7. Plain C rewrite, not the m2c draft: for-loop over i, `continue` when i == s2, `s5 = (char*)D_801E5280 + (s2 << 5)` hoisted before the loop, `val` from s5 + i*4 when i > s2 and from D_801E5280 + (i<<5) + s2*4 when i < s2, `off = i*0x270`, and `t = lh(arg0+0xCE) - 0x400` computed separately before `(x - t) & 0xFFF`. Dropping the separate `t` gave 660; hoisting the `t` form took it to 545. Tried a `char *base` local holding D_801E5280 and using base in both branches: 966, because the frame grows (extra saved reg, sw $ra moves to 0x3c). Remaining diff: the target keeps the D_801E5280 base in $s4 (lui/addiu done before the sll s2,5, then addu s5 = s4 + (s2<<5)), and the i<s2 branch reuses $s4. Ours re-materialises the address with lui/addiu in that branch and uses $v0 for s2*4. Next step: keep the 545 source, but declare the base as a loop-invariant `s32` and compute the address of D_801E5280 with the same expression in both branches, so the compiler keeps one base register; or try compiler_experiments with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, which the compiler map suggests for this neighbourhood (not tested yet).",
+  "by": "claude-haiku-3",
+  "created_at": 1795919292.834334,
+  "score_before": 615,
+  "score_after": 545,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f3d365fa9faa4fa87b962d770dc2697f861660edb2f6ad018837c35c0ebb9880"
  }
 ]
