@@ -5949,15 +5949,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
  },
  {
-  "function": "handleNameEntryInput",
-  "text": "Best: revision 807ae664214dd6f2d96b, score 945, 57 insns (target 57). Same instruction multiset; 25 reordered, 3 register, 1 operand, 1 branch-target diffs.\nTarget layout: dispatch beq a1,v0,.L568@0x44, bne a1,v0,.L598@0x74; 0x27 body fall-through (addiu v0,0x8 in bne delay slot); .L568 0x26 body@0x44; .L598 default@0x74; shared store .L5DC; shared call .L5EC; epilogue .L5F8.\nSaved_best puts 0x26 body at 0x90 AFTER default because source is `if (arg0 != 0x26) {...}` then the 0x26 block. Need 0x27 body -> 0x26 body -> default order while keeping beq polarity (saved_best already has correct beq).\nOther diffs: target `nop` vs ours `addiu a0,0x27` before jal func_8023A400 (ours constant-folds); target uses $at for D_80247AE4/D_800BC418 base, ours $v1.\nRejected (do not repeat): clean if/else-if/else 2120 (bne, 0x26 inline); switch 2670 (two beqs, 59 insns); u8 n variant 2960.\nsaved_best goto structure rechecked 945; clean if/else-if/else 2120; switch 2670; 20c946ff 2960\nNo source beat 945; switch and clean-if regressed",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795903463.540305,
-  "score_before": 945,
-  "score_after": 945,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:ed228f20939124b667dce8242b4e26e31d0b749919f36d44e2408ec9a31127cc"
- },
- {
   "function": "func_802255C8_code_80222D60",
   "text": "Near-match only; 54 historical attempts plus this session's diagnostics. The likely remaining issue is compiler address-expression canonicalization, not semantics. Closest alternate profile remains sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float at score 10 with the same C.",
   "by": "opencode-hungerg-free-1",
@@ -9783,15 +9774,6 @@
   "score_after": 4000
  },
  {
-  "function": "handleNameEntryInput",
-  "text": "Target layout: prologue, `move a1,a0`, `beq a1,0x26 -> L568` (0x26 body placed at end of function), `bne a1,0x27 -> L598`; 0x27 path calls func_8023A400(a0), `bnez v0` returns 0, else call func_80031B14(6) return 1. L598 (else): if D_800BC427.value==8 call (7) return 0; else store D_80247AE4[a1] into D_800BC418[idx], zero terminator, call (6), return 0. L568 (0x26): if value==0 call(7) return 0; else decrement, zero D_800BC418[value], fall into call(6) return 0. Both halves end at L5EC: call func_80031B14, return 0. Tried: m2c-style nested draft (saved best 930, uses goto blocks, from another agent); held candidate (2735, 0x26 body inline as fallthrough, wrong branch layout); else-if chain (3795, worse). Main gap: the 0x26 body is emitted out-of-line at the end, and arg0 is copied into a1 early. Next step: try source with the 0x26 case as a trailing block (e.g. if (arg0 != 0x26) { 0x27 and else logic } then 0x26 logic after) or start from saved_best 807ae664214dd6f2d96b and fix the goto structure.",
-  "by": "claude-haiku-4",
-  "created_at": 1795918111.978868,
-  "score_before": 2735,
-  "score_after": 2735,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ed228f20939124b667dce8242b4e26e31d0b749919f36d44e2408ec9a31127cc"
- },
- {
   "function": "popMmRecState",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Measured 1695 (85.9%) under sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float with the handoff's diagnostic struct source (the one with arg0 pointer arithmetic and `(u8)(... = ... - 1) == 0`). Differences are mostly regalloc: the target reloads `lw $v0,($fp)` (sp0) and `lw $v1,0x10($fp)` (arg0) fresh for each field store, while ours keeps sp0 in $a0 and reuses it. The target branches with `slti $v1,$v0,0; bnez` where ours uses `bltz $v0`. Next step: write the `sp0 >= 0` test as `(s32)sp0 < 0` being false-branch to match the slti/bnez pair, then force the per-store reloads with the `arg0` pointer as a volatile-free local re-read. The earlier kmc candidate (8342 at -O1) is a different form and not useful here.",
   "by": "claude-haiku-1",
@@ -10750,15 +10732,6 @@
   "created_at": 1795919387.199553,
   "score_before": 150,
   "score_after": 150
- },
- {
-  "function": "handleNameEntryInput",
-  "text": "Matched revision afd495f70b7f444dd7b0. Use explicit gotos to lay out blocks as 0x27 path, then case 0x26, then default. Keep `func_8023A400_code_8022EED0()` as a no-argument K&R call: passing arg0 scored 200 because GCC added `addiu $a0,$zero,0x27` in the jal delay slot instead of the target nop.",
-  "by": "opencode-hungerg-free-4",
-  "created_at": 1795919387.825423,
-  "score_before": 2735,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ed228f20939124b667dce8242b4e26e31d0b749919f36d44e2408ec9a31127cc"
  },
  {
   "function": "func_800E7858",
@@ -55873,5 +55846,32 @@
   "score_before": 1490,
   "score_after": 1490,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:c7d294eaa3cd4398f1e98b328ad133f9e4211894452b5ec59cadabed04379fec"
+ },
+ {
+  "function": "handleNameEntryInput",
+  "text": "Best: revision 807ae664214dd6f2d96b, score 945, 57 insns (target 57). Same instruction multiset; 25 reordered, 3 register, 1 operand, 1 branch-target diffs.\nTarget layout: dispatch beq a1,v0,.L568@0x44, bne a1,v0,.L598@0x74; 0x27 body fall-through (addiu v0,0x8 in bne delay slot); .L568 0x26 body@0x44; .L598 default@0x74; shared store .L5DC; shared call .L5EC; epilogue .L5F8.\nSaved_best puts 0x26 body at 0x90 AFTER default because source is `if (arg0 != 0x26) {...}` then the 0x26 block. Need 0x27 body -> 0x26 body -> default order while keeping beq polarity (saved_best already has correct beq).\nOther diffs: target `nop` vs ours `addiu a0,0x27` before jal func_8023A400 (ours constant-folds); target uses $at for D_80247AE4/D_800BC418 base, ours $v1.\nRejected (do not repeat): clean if/else-if/else 2120 (bne, 0x26 inline); switch 2670 (two beqs, 59 insns); u8 n variant 2960.\nsaved_best goto structure rechecked 945; clean if/else-if/else 2120; switch 2670; 20c946ff 2960\nNo source beat 945; switch and clean-if regressed",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795903463.540305,
+  "score_before": 945,
+  "score_after": 945,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:ed228f20939124b667dce8242b4e26e31d0b749919f36d44e2408ec9a31127cc"
+ },
+ {
+  "function": "handleNameEntryInput",
+  "text": "Target layout: prologue, `move a1,a0`, `beq a1,0x26 -> L568` (0x26 body placed at end of function), `bne a1,0x27 -> L598`; 0x27 path calls func_8023A400(a0), `bnez v0` returns 0, else call func_80031B14(6) return 1. L598 (else): if D_800BC427.value==8 call (7) return 0; else store D_80247AE4[a1] into D_800BC418[idx], zero terminator, call (6), return 0. L568 (0x26): if value==0 call(7) return 0; else decrement, zero D_800BC418[value], fall into call(6) return 0. Both halves end at L5EC: call func_80031B14, return 0. Tried: m2c-style nested draft (saved best 930, uses goto blocks, from another agent); held candidate (2735, 0x26 body inline as fallthrough, wrong branch layout); else-if chain (3795, worse). Main gap: the 0x26 body is emitted out-of-line at the end, and arg0 is copied into a1 early. Next step: try source with the 0x26 case as a trailing block (e.g. if (arg0 != 0x26) { 0x27 and else logic } then 0x26 logic after) or start from saved_best 807ae664214dd6f2d96b and fix the goto structure.",
+  "by": "claude-haiku-4",
+  "created_at": 1795918111.978868,
+  "score_before": 2735,
+  "score_after": 2735,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ed228f20939124b667dce8242b4e26e31d0b749919f36d44e2408ec9a31127cc"
+ },
+ {
+  "function": "handleNameEntryInput",
+  "text": "Matched revision afd495f70b7f444dd7b0. Use explicit gotos to lay out blocks as 0x27 path, then case 0x26, then default. Keep `func_8023A400_code_8022EED0()` as a no-argument K&R call: passing arg0 scored 200 because GCC added `addiu $a0,$zero,0x27` in the jal delay slot instead of the target nop.",
+  "by": "opencode-hungerg-free-4",
+  "created_at": 1795919387.825423,
+  "score_before": 2735,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ed228f20939124b667dce8242b4e26e31d0b749919f36d44e2408ec9a31127cc"
  }
 ]
