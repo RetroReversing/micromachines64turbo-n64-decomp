@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 lcgRandomMod();
 s32 playHudSfxAtObjectPosition();
 s32 setRacerSlotData();
@@ -33,8 +32,8 @@ extern char D_E0B4530[];
 extern char D_E0B45F0[];
 extern char D_E0B46C0[];
 extern char D_E0B47B0[];
-
-void updateHudMessages(void) {
+void updateHudMessages(void)
+{
   s32 var_a0_2_b1;
   char *var_a1;
   s16 *temp_a0;
@@ -45,7 +44,6 @@ void updateHudMessages(void) {
   s32 temp_s0;
   s32 temp_v0;
   s32 temp_v1;
-  
   s32 var_a0_2;
   s32 var_s0;
   s32 var_s0_2;
@@ -82,57 +80,68 @@ void updateHudMessages(void) {
       playHudSfxAtObjectPosition(playerNode);
     }
     updateHudAnimation(playerRacerSlot);
-    playerNodeType = (u16) playerNodeType - 1;
+    playerNodeType = ((u16) playerNodeType) - 1;
   }
   {
-      u8 __repair_i;
-      for (__repair_i = 0; __repair_i < 3; __repair_i++) {
-          if (*(aiRacerSlotUsed + __repair_i) == 1)
-          {
-          if (*(s32 *)((__repair_i * 4) + aiRacerSlotNodes) == lastCollidedNode)
-          {
+    u8 __repair_i;
+    for (__repair_i = 0; __repair_i < 3; __repair_i++)
+    {
+      if ((*(aiRacerSlotUsed + __repair_i)) == 1)
+      {
+        if ((*((s32 *) ((__repair_i * 4) + aiRacerSlotNodes))) == lastCollidedNode)
+        {
           lastCollidedNode = 0;
-          if (*(s16 *)((__repair_i * 2) + D_800BE250) == 0)
+          if ((*((s16 *) ((__repair_i * 2) + D_800BE250))) == 0)
           {
-          temp_v0 = lcgRandomMod(0x78);
-          if ((u32) (temp_v0 & 0xFF) < 0x28U)
-          {
-              setRacerSlotData(aiRacerSlotArray + __repair_i * 0x4D0, D_E0B4530, 0);
+            temp_v0 = lcgRandomMod(0x78);
+            if (((u32) (temp_v0 & 0xFF)) < 0x28U)
+            {
+              setRacerSlotData(aiRacerSlotArray + (__repair_i * 0x4D0), D_E0B4530, 0);
+            }
+            else
+              if (((u32) (temp_v0 & 0xFF)) < 0x50U)
+            {
+              setRacerSlotData(aiRacerSlotArray + (__repair_i * 0x4D0), D_E0B45F0, 0);
+            }
+            else
+            {
+              setRacerSlotData(aiRacerSlotArray + (__repair_i * 0x4D0), D_E0B46C0, 0);
+            }
+            *((s16 *) ((__repair_i * 2) + D_800BE250)) = lcgRandomMod(0xA) + 0x19;
           }
-          else if ((u32) (temp_v0 & 0xFF) < 0x50U)
-          {
-              setRacerSlotData(aiRacerSlotArray + __repair_i * 0x4D0, D_E0B45F0, 0);
-          }
-          else
-          {
-              setRacerSlotData(aiRacerSlotArray + __repair_i * 0x4D0, D_E0B46C0, 0);
-          }
-          *(s16 *)((__repair_i * 2) + D_800BE250) = lcgRandomMod(0xA) + 0x19;
-          }
-          }
-          temp_a0 = (__repair_i * 2) + D_800BE250;
-          temp_v0_3 = *temp_a0;
-          if (temp_v0_3 > 0)
-          {
+        }
+        temp_a0 = (__repair_i * 2) + D_800BE250;
+        temp_v0_3 = *temp_a0;
+        if (temp_v0_3 > 0)
+        {
           *temp_a0 = temp_v0_3 - 1;
-          }
-          func_800E78E8((__repair_i * 0x4D0) + aiRacerSlotArray);
-          }
+        }
+        func_800E78E8((__repair_i * 0x4D0) + aiRacerSlotArray);
       }
+    }
+
   }
-  do { var_s1_2 = 0; } while (0);
   do
   {
-    do { var_s0_2 = var_s1_2 & 0xFF; } while(0);
-    if (*(markerActive + var_s0_2) == 1)
+    var_s1_2 = 0;
+  }
+  while (0);
+  do
+  {
+    do
+    {
+      var_s0_2 = var_s1_2 & 0xFF;
+    }
+    while (0);
+    if ((*(markerActive + var_s0_2)) == 1)
     {
       var_a0_2 = var_s0_2 * 4;
-      if (*(s32 *)(markerNodes + var_a0_2) == lastCollidedNode)
+      if ((*((s32 *) (markerNodes + var_a0_2))) == lastCollidedNode)
       {
         lastCollidedNode = 0;
         temp_s2 = (var_s0_2 * 2) + markerTimer;
         temp_v1 = var_s1_2 & 0xFF;
-        if ((*temp_s2 == 0) && (*(markerState + var_s0_2) == 2))
+        if (((*temp_s2) == 0) && ((*(markerState + var_s0_2)) == 2))
         {
           do
           {
@@ -145,17 +154,18 @@ void updateHudMessages(void) {
         }
         else
         {
-          var_s0_2 = var_s1_2 & 0xFF;
-          do { if (*(markerState + temp_v1) == 3)
+          temp_v1 = var_s1_2 & 0xFF;
+          if ((*(markerState + temp_v1)) == 3)
           {
-            *(s16 *)((temp_v1 * 2) + markerTimer) = 0xA;
-          } } while (0);
+            ((s16 *) markerTimer)[temp_v1] = 0xA;
+          }
+          var_s0_2 = var_s1_2 & 0xFF;
         }
         var_a0_2 = var_s0_2 * 4;
       }
       if ((func_800E78E8(((((((var_a0_2 + var_s0_2) * 4) - var_s0_2) * 4) + var_s0_2) * 0x10) + markerSlots) & 0xFF) == 1)
       {
-        if (*(markerState + var_s0_2) == 0)
+        if ((*(markerState + var_s0_2)) == 0)
         {
           *(markerState + var_s0_2) = 2;
           var_s0_2 = var_s1_2 & 0xFF;
@@ -164,12 +174,12 @@ void updateHudMessages(void) {
         {
           var_a0_2_b1 = var_s1_2 & 0xFF;
           var_v0_2 = var_s1_2 & 0xFF;
-          if (*(markerState + var_a0_2_b1) == 1)
+          if ((*(markerState + var_a0_2_b1)) == 1)
           {
-            *(markerState + var_a0_2_b1) = 3;
+ do { *(markerState + var_a0_2_b1) = 3; } while (0);
           }
         }
-        temp_a0_2 = (s16 *)markerTimer + (var_s1_2 & 0xff);
+        temp_a0_2 = ((s16 *) markerTimer) + (var_s1_2 & 0xff);
         temp_v0_4 = *temp_a0_2;
         if (temp_v0_4 > 0)
         {
@@ -178,16 +188,16 @@ void updateHudMessages(void) {
         else
         {
           temp_s0 = var_s1_2 & 0xFF;
-          if (*(markerState + temp_s0) == 3)
+          if ((*(markerState + temp_s0)) == 3)
           {
             setRacerSlotData((temp_s0 * 0x4D0) + markerSlots, D_E0B4460, 0);
-            *(s16 *)((temp_s0 * 2) + markerTimer) = 0xF;
+            *((s16 *) ((temp_s0 * 2) + markerTimer)) = 0xF;
             *(markerState + temp_s0) = 0;
           }
         }
       }
     }
     var_s1_2 += 1;
-  } while ((u8)var_s1_2 < 4U);
+  }
+  while (((u8) var_s1_2) < 4U);
 }
-
