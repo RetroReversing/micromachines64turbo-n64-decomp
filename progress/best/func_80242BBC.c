@@ -38,7 +38,7 @@ void loadSlotEntries(s32);            /* extern */
 s32 func_8023F3A8_code_8022EED0(M2C_UNK, M2C_UNK *); /* extern */
 s32 func_8023F690_code_8022EED0(M2C_UNK, M2C_UNK *); /* extern */
 M2C_UNK addHighScoreEntry(s8, M2C_UNK *); /* extern */
-M2C_UNK func_802401D4_code_8022EED0(s8);            /* extern */
+M2C_UNK writeSaveSlotEntry(s8);            /* extern */
 M2C_UNK func_80241A88_code_8022EED0();              /* extern */
 extern void *gameState;
 extern s8 D_80096B18;
@@ -539,7 +539,7 @@ block_finish:
         var_a0_2 = 9;
         goto block_152;
     case 37:
-        func_802401D4_code_8022EED0(M2C_FIELD(&D_800BCFB6, s8 *, 0));
+        writeSaveSlotEntry(M2C_FIELD(&D_800BCFB6, s8 *, 0));
         M2C_FIELD(&D_800BCFB6, u8 *, 0xE7) = (u8) M2C_FIELD(&D_800BCFB6, u8 *, 0xE8);
         M2C_FIELD(&D_800BCFB6, s8 *, 0xE9) = 2;
         M2C_FIELD(&D_800BCFB6, u8 *, 0xE8) = 3U;
@@ -548,7 +548,7 @@ block_finish:
         var_a0_2 = 0xA;
         goto block_152;
     case 23:
-        func_802401D4_code_8022EED0(M2C_FIELD(&D_800BCFB6, s8 *, 0));
+        writeSaveSlotEntry(M2C_FIELD(&D_800BCFB6, s8 *, 0));
         M2C_FIELD(&D_800BCFB6, s8 *, 0xE9) = 0x24;
         M2C_FIELD(&D_800BCFB6, u8 *, 0xE7) = (u8) M2C_FIELD(&D_800BCFB6, u8 *, 0xE8);
         M2C_FIELD(&D_800BCFB6, u8 *, 0xE8) = 4U;
