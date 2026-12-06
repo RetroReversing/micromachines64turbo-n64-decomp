@@ -5009,15 +5009,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:de99b9a9467b25126ff6564afa0b926dba9e0949ded80c3612c745a02ca8a5d8"
  },
  {
-  "function": "readLittleEndianBytes",
-  "text": "Best current shape reaches score 100: target and candidate differ only by missing `move $t0,$a1` before `blez $a1`; the loop `slt` already uses `$a1`, so this register copy is the sole remaining mismatch. Assigning `arg1 &= 0xFFFF` directly was better than a named bound temporary. Separate bound/check, while/for conversions, unsigned arg1, and recomputing the mask were tested and did not match.",
-  "by": "opencode-hungerg-free-1",
-  "created_at": 1795895486.5819242,
-  "score_before": 105,
-  "score_after": 100,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:7b41e43cc1077379ca535d92d08ccdadb5d98fdbae062f33850dc1a219f8de64"
- },
- {
   "function": "getViewTransform",
   "text": "Matched with `typedef struct { s32 f[8]; } CopyStruct; extern CopyStruct D_800B37E0; void func_8004BED0(CopyStruct *arg0) { *arg0 = D_800B37E0; }`. Note the 100%-similar twins func_8004BC40 / func_8004BBF0 use the opposite direction (`global = *arg0`); check which side is loaded before adapting a twin.",
   "by": "opencode-hy4-flash-free-2",
@@ -8877,15 +8868,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6f21d8698ca5cec0ddace35d9f34544bf3706998051d877319c61758fd1a5698"
  },
  {
-  "function": "readLittleEndianBytes",
-  "text": "Saved best remains 100 (prior agent). Target has an 8-byte frame (`addiu $sp,-8` ... `addiu $sp,8`) plus `move $t0,$a1` before `blez $a1`. Adding `u8 sp[8];` to the locals gives 105 (only diff: missing move $t0,$a1), and this clears the 8-byte frame. Tried 3 more with the frame: `s32 bound = arg1 & 0xFFFF` (105), `arg1 &= 0xFFFF; temp_t0 = arg1;` used in the while (105), and the no-frame `arg1 &= 0xFFFF` loop (475). Next step: keep `u8 sp[8]` and find a source that copies arg1 to a fresh register before the blez, e.g. use `arg1` as the loop bound after an explicit `(s32)(u16)arg1` cast, or move the mask into the if condition.",
-  "by": "claude-haiku-1",
-  "created_at": 1795917158.933259,
-  "score_before": 475,
-  "score_after": 105,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b41e43cc1077379ca535d92d08ccdadb5d98fdbae062f33850dc1a219f8de64"
- },
- {
   "function": "isRaceHudEntryVisible",
   "text": "Tried two C shapes; neither beat the saved best (380). (a) if-chain with a single load of D_80093278 reused for the 0x3F test: score 735. (b) `if (D_80093278 == 0x47 && (u16)(arg0-0x26)<2) return 0; if (D_80093278 != 0x3F) return 1; return arg0 != 0x1F;`: score 815. Target reloads D_80093278 after the 0x47 test (two `lui/lw` pairs), and ends with `sll/sra 16` of a1 then `xori 0x1F; sltu` for the return value. Neither C shape reproduced the second load. Next step: try the saved best (-O2 profile scores 240) and look for a way to force a second load of the global without a volatile (e.g. read it through a separate pointer-to-s32 expression in the second test). Not tried: volatile.",
   "by": "claude-haiku-2",
@@ -9630,15 +9612,6 @@
   "score_before": 170,
   "score_after": 170,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97cdc99325bff90fa08e1059e50848f7e55862ac8ccb2b84121d8d905b8940b7"
- },
- {
-  "function": "readLittleEndianBytes",
-  "text": "Saved best 88ce56700fa6b04be2ce differs only by the missing `addu $t0,$a1,$zero` (and resulting branch displacement); it reads uninitialized temp_a1, so it is not a usable semantic reconstruction. Clean rewrite with `bound = arg1 & 0xFFFF; arg1 &= 0xFFFF; ... while (var_a2 < bound)` scored 105: GCC coalesced bound back into a1. Callers establish a byte-little-endian accumulator with s32 return.\nDeclared bound = arg1 & 0xFFFF, retained arg1 &= 0xFFFF for the guard, and compared the loop against bound.\nScore 105; GCC proved the masks equal and used a1 for both, omitting move $t0,$a1.",
-  "by": "opencode-hungerg-free-3",
-  "created_at": 1795918362.044344,
-  "score_before": 105,
-  "score_after": 105,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b41e43cc1077379ca535d92d08ccdadb5d98fdbae062f33850dc1a219f8de64"
  },
  {
   "function": "func_80227A24_code_80222D60",
@@ -10793,15 +10766,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d64df07e59e12ed972461024615ab428fe31476838ed33ff51cfdb93a6284d95"
  },
  {
-  "function": "readLittleEndianBytes",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 3; 2 differing rows (1 register, 1 deleted; advisory).\nTarget: move $t0, $a1\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $a2, $zero\n  = andi $a1, $a1, 0xffff\n< T: move $t0, $a1 | C: \n  = blez $a1, 0x34\n  = move $a3, $zero\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "opencode-hungerg-free-4",
-  "created_at": 1795919872.300658,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b41e43cc1077379ca535d92d08ccdadb5d98fdbae062f33850dc1a219f8de64"
- },
- {
   "function": "isEntryExcludedFromSelect",
   "text": "A clean rewrite with split offset staging matched the entire prologue/global/mode dispatch and left only 5 tail diff rows, but scored 800 versus inherited best 325. The needed staging is `offset = arg0 * 0x510; offset += 0xA8; entry = (u8 *)(offset + (s32)D_80096A0C);`, which emits addiu 0xA8 before loading D_80096A0C. Tail target semantics: after reloading mode, mode!=7 tests the u16 at entry+0x36C; mode==7 loads entry[0xB], branches to common when zero, otherwise sets v0=1 in the delay slot and still reaches the u16 test. The u16 test returns 1 when zero and 0 when nonzero using bnez/move/jump-delay slots. Direct boolean returns compile to sltu/sltiu and a jump; explicit if/return forms produced identical output. A result-variable rewrite regressed to 1190.",
   "by": "opencode-hungerg-free-3",
@@ -11493,15 +11457,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0b5f0e622264e5b5b464869825b88340a44b44635b52314ad7753dd843db8053"
  },
  {
-  "function": "readLittleEndianBytes",
-  "text": "Still best = saved C (score 10); only diff is the missing `move $t0,$a1` before `blez $a1`. This session's extra trials were all worse: `n = (u16)arg1` after `arg1 &= 0xFFFF` gives `andi $t0,$a1,0xffff` (200); `u16 arg1` param gives beqz (305); other orderings 105-420. Next step: find a source where the andi result lives in a1 for blez while a separate copy goes to t0 for the loop bound, e.g. the loop bound computed from a different expression than the test.",
-  "by": "claude-haiku-4",
-  "created_at": 1795920947.153541,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b41e43cc1077379ca535d92d08ccdadb5d98fdbae062f33850dc1a219f8de64"
- },
- {
   "function": "func_80053EE0",
   "text": "Session haiku-9: merging sp12 into one sp[0x40] buffer (sp+0x12 offset for the swap target) scored 1617, worse than saved 1278; frame became 0x50 (target 0x40). Target keeps D_800B8580 in $t6 via lui/lw before the first loop and computes the sort base as addiu $t4,$sp,0x12; the candidate rebuilds the address with lui/addiu into $t5 after the loop. Untested next step: keep the saved 1278 revision and make the first table loop's D_800B8580 load a hoisted local (s32 base = D_800B8580) before the scan, so the lui/lw lands at the start of the function.\nsingle merged sp[0x40] buffer with sp+0x12 offset\nscore 1617 (worse than saved 1278); frame 0x50 vs target 0x40",
   "by": "claude-haiku-6",
@@ -12146,14 +12101,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c8c763d8d1c59d176ac4f58ffb50a5cd847801cce97c2c1fa3e285f136458a2"
  },
  {
-  "function": "readLittleEndianBytes",
-  "text": "Released by haiku-8 after 4 more no-gain compiles (105 best for this source, saved best 10 still stands). Only missing diff: `move $t0,$a1` before `blez $a1`. Next step: keep the u8 buf[8] frame and find a loop-bound copy that stays in $t0.",
-  "by": "claude-haiku-8",
-  "created_at": 1795922029.982016,
-  "score_before": 10,
-  "score_after": 10
- },
- {
   "function": "findTrackCellById",
   "text": "Not matched. This session tried: (a) the current candidate with D_80093274 hoisted into a local `n` before the outer loop: default -O1 profile scored 3685 (worse than saved 1915); (b) the same source under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1: 3260. Target differences that stay: 0x18 prologue frame (no spills visible), arg0 copied to $t1 before the arg1 sll/sra, D_80132838 loaded before the arg1 handling, the `!= 8` test is a separate beq that skips the body, and the index is ((t0 + a1*m)*5)*2 + base (sll 2 + addu, then sll 1). Store loop uses a $a3 counter and an odd stride (k*4+k)*8-k then <<4 on D_802082B8. Next step: compile the 1055 candidate (from the earlier note) under the kmc -O1 profile and add an explicit `u8 pad` local array to reproduce the 0x18 frame; not yet tried.",
   "by": "claude-haiku-4",
@@ -12780,15 +12727,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
  },
  {
-  "function": "readLittleEndianBytes",
-  "text": "Saved best 10 still stands. This claim: the `u8 buf[8]` frame plus `arg1 = arg1 & 0xFFFF; bound = arg1;` do/while gives 105 (frame and blez now match; only the missing `move $t0,$a1` remains). Without the frame, the same loop scores 475. The handoff already records 20 earlier trials on this, so the extra copy is the only open item. Next step: the saved 10 source with its temp_a0/temp_a1_2 copies is closest; a source where `bound` is assigned from arg1 after the blez test, not before, may place the copy as the target does.",
-  "by": "claude-haiku-2",
-  "created_at": 1795922977.1569479,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b41e43cc1077379ca535d92d08ccdadb5d98fdbae062f33850dc1a219f8de64"
- },
- {
   "function": "checkPlayerRaceResult",
   "text": "Releasing early: this claim's rewrites (608, then 600 with pad[2]) stay 400 points behind the saved best 200, and the remaining gap is a single loop-bound load that the saved best's structure handles differently. Further compiles of rewrites cannot close it. Saved best 200 stands. Next step: start from saved_best (200), add `s32 pad[2]` for the 0x28 frame, and test a loop bound that is reloaded from D_80093274 after the blez test (target: `lui $a1,%hi(D_80093274); lw $a1,%lo(D_80093274)($a1)`).",
   "by": "claude-haiku-2",
@@ -12883,15 +12821,6 @@
   "score_before": 65,
   "score_after": 65,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c38f0c9d79e713ea30d95cf5a6a8abcaf7a4507603ee0f9f5a50f40859615659"
- },
- {
-  "function": "readLittleEndianBytes",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 3; 2 differing rows (2 register; advisory).\nTarget: move $t0, $a1\nCandidate: move $v0, $a1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $a2, $zero\n  = andi $a1, $a1, 0xffff\nr T: move $t0, $a1 | C: move $v0, $a1\n  = blez $a1, 0x38\n  = move $a3, $zero\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest C is revision 8e7049d884e98bbd6414 (score 10): masked arg1 in $a1, copy pseudo in $v0; target wants that copy in $t0 (`move $t0,$a1`, `slt $v0,$a2,$t0`). Only those 2 rows differ. Tried and judged: all 23 permutations of the 4 prologue statements and 64 permutations of 5 loop-body statements (best still 10); declaration reorder and s32/u16 type swaps on temp_a0/temp_a1; wrapping assignments in do{}while(0) at six sites (all neutral except double-wrapping sum init \u2192 40); plain sum init (10); removing copy entirely (105/305); u16 temp_a1 (405); u16 temp_a0 limit (110, emitted an extra `andi $a1,$v0`). search_flags: all 6 variants score 10; alternate compilers with default flags are much worse. Machine draft (no copy pseudo) scores 105. Matched twin func_80047724 uses comma-expression temps and gets `addu $v0,$a1,$zero` (same $v0 allocation). Next step: find a source shape that makes GCC give the masked-copy pseudo hard reg $t0, e.g. introduce a different live-range/type for the copy (not yet tried: u8/s16 copies, copy via a field or array element, or an extra pseudo occupying $v0 before the copy).",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795924202.992264,
-  "score_before": 10,
-  "score_after": 10,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b41e43cc1077379ca535d92d08ccdadb5d98fdbae062f33850dc1a219f8de64"
  },
  {
   "function": "initDynamicSlot",
@@ -23583,14 +23512,6 @@
   "created_at": 1795704113.6740632,
   "score_before": 220,
   "score_after": 60
- },
- {
-  "function": "readLittleEndianBytes",
-  "text": "Profile probe: this saved C scores 265 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (another optimisation level of its compiler), 305 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795825648.062995,
-  "score_before": 305,
-  "score_after": 265
  },
  {
   "function": "func_800353A0",
@@ -41364,14 +41285,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:7ec3dd5e749109b4daa18ff95836052fd4875f0e0b19787a291e4acdf5adde76"
  },
  {
-  "function": "readLittleEndianBytes",
-  "text": "Matched definition s32 func_80047780(u8 *, s32) returns a full word. M2C may misinfer s16 in callers; correcting that prototype removed 22 excess sign-extension instructions in func_80042568.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796430544.053945,
-  "score_before": 0,
-  "score_after": 0
- },
- {
   "function": "func_80042568",
   "text": "28341\u219221298: restored real halfword bubble-swap with reloads, fixed D_80047780's actual s32 return, corrected several width/scale accesses and initial cursor steps. Frame still 0x88 vs 0xd0; a trailing 0x48 unused workspace shifts saves but scores worse by 136 on the tested ancestor; volatile cursor 21941 vs 21753. Next step: use a single advancing cursor through the room's fields at 0x78\u20130x84; target advances $s2 after every second helper, whereas draft folds offsets into $a1.",
   "by": "api-gpt-6.2-sol-2",
@@ -57661,5 +57574,92 @@
   "score_before": 1436,
   "score_after": 1436,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
+ },
+ {
+  "function": "readLittleEndianBytes",
+  "text": "Best current shape reaches score 100: target and candidate differ only by missing `move $t0,$a1` before `blez $a1`; the loop `slt` already uses `$a1`, so this register copy is the sole remaining mismatch. Assigning `arg1 &= 0xFFFF` directly was better than a named bound temporary. Separate bound/check, while/for conversions, unsigned arg1, and recomputing the mask were tested and did not match.",
+  "by": "opencode-hungerg-free-1",
+  "created_at": 1795895486.5819242,
+  "score_before": 105,
+  "score_after": 100,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:7b41e43cc1077379ca535d92d08ccdadb5d98fdbae062f33850dc1a219f8de64"
+ },
+ {
+  "function": "readLittleEndianBytes",
+  "text": "Saved best remains 100 (prior agent). Target has an 8-byte frame (`addiu $sp,-8` ... `addiu $sp,8`) plus `move $t0,$a1` before `blez $a1`. Adding `u8 sp[8];` to the locals gives 105 (only diff: missing move $t0,$a1), and this clears the 8-byte frame. Tried 3 more with the frame: `s32 bound = arg1 & 0xFFFF` (105), `arg1 &= 0xFFFF; temp_t0 = arg1;` used in the while (105), and the no-frame `arg1 &= 0xFFFF` loop (475). Next step: keep `u8 sp[8]` and find a source that copies arg1 to a fresh register before the blez, e.g. use `arg1` as the loop bound after an explicit `(s32)(u16)arg1` cast, or move the mask into the if condition.",
+  "by": "claude-haiku-1",
+  "created_at": 1795917158.933259,
+  "score_before": 475,
+  "score_after": 105,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b41e43cc1077379ca535d92d08ccdadb5d98fdbae062f33850dc1a219f8de64"
+ },
+ {
+  "function": "readLittleEndianBytes",
+  "text": "Saved best 88ce56700fa6b04be2ce differs only by the missing `addu $t0,$a1,$zero` (and resulting branch displacement); it reads uninitialized temp_a1, so it is not a usable semantic reconstruction. Clean rewrite with `bound = arg1 & 0xFFFF; arg1 &= 0xFFFF; ... while (var_a2 < bound)` scored 105: GCC coalesced bound back into a1. Callers establish a byte-little-endian accumulator with s32 return.\nDeclared bound = arg1 & 0xFFFF, retained arg1 &= 0xFFFF for the guard, and compared the loop against bound.\nScore 105; GCC proved the masks equal and used a1 for both, omitting move $t0,$a1.",
+  "by": "opencode-hungerg-free-3",
+  "created_at": 1795918362.044344,
+  "score_before": 105,
+  "score_after": 105,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b41e43cc1077379ca535d92d08ccdadb5d98fdbae062f33850dc1a219f8de64"
+ },
+ {
+  "function": "readLittleEndianBytes",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 3; 2 differing rows (1 register, 1 deleted; advisory).\nTarget: move $t0, $a1\nCandidate: \nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $a2, $zero\n  = andi $a1, $a1, 0xffff\n< T: move $t0, $a1 | C: \n  = blez $a1, 0x34\n  = move $a3, $zero\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-hungerg-free-4",
+  "created_at": 1795919872.300658,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b41e43cc1077379ca535d92d08ccdadb5d98fdbae062f33850dc1a219f8de64"
+ },
+ {
+  "function": "readLittleEndianBytes",
+  "text": "Still best = saved C (score 10); only diff is the missing `move $t0,$a1` before `blez $a1`. This session's extra trials were all worse: `n = (u16)arg1` after `arg1 &= 0xFFFF` gives `andi $t0,$a1,0xffff` (200); `u16 arg1` param gives beqz (305); other orderings 105-420. Next step: find a source where the andi result lives in a1 for blez while a separate copy goes to t0 for the loop bound, e.g. the loop bound computed from a different expression than the test.",
+  "by": "claude-haiku-4",
+  "created_at": 1795920947.153541,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b41e43cc1077379ca535d92d08ccdadb5d98fdbae062f33850dc1a219f8de64"
+ },
+ {
+  "function": "readLittleEndianBytes",
+  "text": "Released by haiku-8 after 4 more no-gain compiles (105 best for this source, saved best 10 still stands). Only missing diff: `move $t0,$a1` before `blez $a1`. Next step: keep the u8 buf[8] frame and find a loop-bound copy that stays in $t0.",
+  "by": "claude-haiku-8",
+  "created_at": 1795922029.982016,
+  "score_before": 10,
+  "score_after": 10
+ },
+ {
+  "function": "readLittleEndianBytes",
+  "text": "Saved best 10 still stands. This claim: the `u8 buf[8]` frame plus `arg1 = arg1 & 0xFFFF; bound = arg1;` do/while gives 105 (frame and blez now match; only the missing `move $t0,$a1` remains). Without the frame, the same loop scores 475. The handoff already records 20 earlier trials on this, so the extra copy is the only open item. Next step: the saved 10 source with its temp_a0/temp_a1_2 copies is closest; a source where `bound` is assigned from arg1 after the blez test, not before, may place the copy as the target does.",
+  "by": "claude-haiku-2",
+  "created_at": 1795922977.1569479,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b41e43cc1077379ca535d92d08ccdadb5d98fdbae062f33850dc1a219f8de64"
+ },
+ {
+  "function": "readLittleEndianBytes",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 3; 2 differing rows (2 register; advisory).\nTarget: move $t0, $a1\nCandidate: move $v0, $a1\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $a2, $zero\n  = andi $a1, $a1, 0xffff\nr T: move $t0, $a1 | C: move $v0, $a1\n  = blez $a1, 0x38\n  = move $a3, $zero\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest C is revision 8e7049d884e98bbd6414 (score 10): masked arg1 in $a1, copy pseudo in $v0; target wants that copy in $t0 (`move $t0,$a1`, `slt $v0,$a2,$t0`). Only those 2 rows differ. Tried and judged: all 23 permutations of the 4 prologue statements and 64 permutations of 5 loop-body statements (best still 10); declaration reorder and s32/u16 type swaps on temp_a0/temp_a1; wrapping assignments in do{}while(0) at six sites (all neutral except double-wrapping sum init \u2192 40); plain sum init (10); removing copy entirely (105/305); u16 temp_a1 (405); u16 temp_a0 limit (110, emitted an extra `andi $a1,$v0`). search_flags: all 6 variants score 10; alternate compilers with default flags are much worse. Machine draft (no copy pseudo) scores 105. Matched twin func_80047724 uses comma-expression temps and gets `addu $v0,$a1,$zero` (same $v0 allocation). Next step: find a source shape that makes GCC give the masked-copy pseudo hard reg $t0, e.g. introduce a different live-range/type for the copy (not yet tried: u8/s16 copies, copy via a field or array element, or an extra pseudo occupying $v0 before the copy).",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795924202.992264,
+  "score_before": 10,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b41e43cc1077379ca535d92d08ccdadb5d98fdbae062f33850dc1a219f8de64"
+ },
+ {
+  "function": "readLittleEndianBytes",
+  "text": "Profile probe: this saved C scores 265 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (another optimisation level of its compiler), 305 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795825648.062995,
+  "score_before": 305,
+  "score_after": 265
+ },
+ {
+  "function": "readLittleEndianBytes",
+  "text": "Matched definition s32 func_80047780(u8 *, s32) returns a full word. M2C may misinfer s16 in callers; correcting that prototype removed 22 excess sign-extension instructions in func_80042568.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796430544.053945,
+  "score_before": 0,
+  "score_after": 0
  }
 ]
