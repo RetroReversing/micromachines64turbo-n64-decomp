@@ -27,7 +27,7 @@ extern u8 D_80096A10[];
 extern void *raceHudBase;
 extern M2C_UNK D_802082DE;
 
-void func_800EBF98(void) {
+void initRaceHud(void) {
     s32 temp_s2;
 
     temp_s2 = M2C_FIELD(raceHudBase, u8 *, 0x31E);

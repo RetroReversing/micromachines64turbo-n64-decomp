@@ -313,12 +313,14 @@ block_92:
                 playSfx(0xA);
                 menu->prev = menu->curr;
                 menu->curr = 6;
-                if (((volatile u8 *)&D_8025A7B0)[D_8025A7B4] != 0) {
-                    menu->next = 9;
-                } else {
+                {
                     u8 *next = (u8 *)&D_800BBF06;
-                    *next = 0x10;
-                    M2C_FIELD(next, s32 *, -0xCE) = 1;
+                    if (((volatile u8 *)&D_8025A7B0)[D_8025A7B4] != 0) {
+                        *next = 9;
+                    } else {
+                        *next = 0x10;
+                        M2C_FIELD(next, s32 *, -0xCE) = 1;
+                    }
                 }
                 break;
             }

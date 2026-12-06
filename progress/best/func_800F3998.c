@@ -40,7 +40,7 @@ s32 func_800EA940();
 s32 func_800EB6E0();
 s32 func_800EBABC();
 s32 initializeRaceHudSprites();
-s32 func_800EBF98();
+s32 initRaceHud();
 s32 func_800EC308();
 s32 updateKartDriving();
 s32 func_800EE494();
@@ -302,7 +302,7 @@ switch_1_12:
                         M2C_FIELD(raceHudBase, u16 *, 0x898) = 4U;
                         break;
                     case 9:                         /* switch 3 */
-                        func_800EBF98();
+                        initRaceHud();
                         break;
                     case 2:                         /* switch 3 */
                     case 3:                         /* switch 3 */
@@ -347,7 +347,7 @@ block_145:
                 if ((D_8009328D == 0) && (M2C_FIELD(raceHudBase, u16 *, 0x898) == 0xB) && (M2C_FIELD(gameState, u8 *, 0x70) == 9)) {
                     if ((M2C_FIELD(raceHudBase, u8 *, 0x31E) + 1) < (s32) ((u8) M2C_FIELD(raceHudBase, u8 *, 0x891) >> 1)) {
                         M2C_FIELD(raceHudBase, u8 *, 0x31E) += 1;
-                        func_800EBF98();
+                        initRaceHud();
                     } else {
                         M2C_FIELD(gameState, u8 *, 0x6E) = (u8) M2C_FIELD(raceHudBase, u8 *, 0x891);
                         func_800685E4(gameState + 0x79);

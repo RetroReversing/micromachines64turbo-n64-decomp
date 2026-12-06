@@ -2,7 +2,7 @@
 #define sp36 (*(u16 *)(sp + 0x1E))
 extern s16 D_80094434[2];
 s32 func_8005E520();
-void func_800DF728(s32, s32);
+void emitQuadBatch(s32, s32);
 extern char D_20899F0[];
 extern s32 D_800C2E98;
 extern s32 D_800C2EA4;
@@ -145,7 +145,7 @@ void func_800DFB34(s32 arg0)
           var_s0 += 3;
           if ((var_s2 & 0xFFFF) == 8)
           {
-            func_800DF728(D_8011AEA4, var_s2 & 0xFF);
+            emitQuadBatch(D_8011AEA4, var_s2 & 0xFF);
             do
             {
               var_s2 = 0;
@@ -187,7 +187,7 @@ void func_800DFB34(s32 arg0)
     }
     if (var_s2 & 0xFFFF)
     {
-      func_800DF728(D_8011AEA4, var_s2 & 0xFF);
+      emitQuadBatch(D_8011AEA4, var_s2 & 0xFF);
     }
   }
 }
