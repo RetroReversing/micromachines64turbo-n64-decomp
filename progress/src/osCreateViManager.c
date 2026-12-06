@@ -82,7 +82,7 @@ typedef struct OSThread_s {
 extern void     osCreateThread(OSThread *, OSId, void (*)(void *), void *, void *, OSPri);
 extern void     osStartThread(OSThread *);
 extern void     osSetThreadPri(OSThread *, OSPri);
-extern OSPri    func_800841D0(OSThread *);
+extern OSPri    osGetThreadPri(OSThread *);
 
 typedef void *OSMesg;
 
@@ -170,7 +170,7 @@ void osCreateViManager(OSPri pri) {
     osSetEventMesg(7 , &viEventQueue, &viRetraceMsg);
     osSetEventMesg(3 , &viEventQueue, &viCounterMsg);
     old_pri = -1;
-    my_pri = func_800841D0(0 );
+    my_pri = osGetThreadPri(0 );
 
     if (my_pri < pri) {
         old_pri = my_pri;

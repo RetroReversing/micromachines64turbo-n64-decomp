@@ -85,7 +85,7 @@ typedef struct OSMesgQueue_s {
     OSMesg *msg;
 } OSMesgQueue;
 
-extern OSThread *D_8009A390;
+extern OSThread *__osRunningThread;
 extern u32 __osDisableInt(void);
 extern void __osRestoreInt(u32);
 extern void func_80080210(OSThread **);
@@ -103,7 +103,7 @@ extern void osStartThread(OSThread *);
             __osRestoreInt(savedInt);
             return -1;
         } else {
-            D_8009A390->state = (1 << 3);
+            __osRunningThread->state = (1 << 3);
             func_80080210(&mq->mtqueue);
         }
     }

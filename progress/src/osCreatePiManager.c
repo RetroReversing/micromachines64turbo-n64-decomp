@@ -18,7 +18,7 @@ M2C_UNK piCaptureBusTiming();                            /* extern */
 M2C_UNK func_80077D40();                            /* extern */
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, s32 *, M2C_UNK *, s32); /* extern */
-s32 func_800841D0(M2C_UNK);                         /* extern */
+s32 osGetThreadPri(M2C_UNK);                         /* extern */
 M2C_UNK osSetEventMesg(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSetThreadPri(M2C_UNK, s32);                /* extern */
 M2C_UNK osStartThread(M2C_UNK *);                   /* extern */
@@ -56,7 +56,7 @@ void func_80077650(s32 arg0, M2C_UNK *arg1, M2C_UNK *arg2, M2C_UNK arg3) {
         }
         osSetEventMesg(8, __base_D_800C66F0, 0x22222222);
         var_s2 = -1;
-        temp_v0 = func_800841D0(0);
+        temp_v0 = osGetThreadPri(0);
         if (temp_v0 < arg0) {
             var_s2 = temp_v0;
             osSetThreadPri(0, arg0);

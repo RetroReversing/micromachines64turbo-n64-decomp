@@ -39,7 +39,7 @@ s32 __osDisableInt();
 s32 __osRestoreInt();
 s32 __osDequeueThread();
 extern void *D_8009A38C;
-extern void *D_8009A390;
+extern void *__osRunningThread;
 
 typedef struct OSThread
 {
@@ -64,7 +64,7 @@ void osDestroyThread(void *thread)
   savedIntLevel = __osDisableInt();
   if (thread == NULL)
   {
-    cur = D_8009A390;
+    cur = __osRunningThread;
   }
   else if (((OSThread *)cur)->state != 1)
   {
@@ -97,7 +97,7 @@ walk:
     while (walk != NULL);
   }
 done:
-  if (cur == D_8009A390)
+  if (cur == __osRunningThread)
   {
     func_80080370();
   }
