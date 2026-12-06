@@ -4795,15 +4795,6 @@
   "score_after": 205
  },
  {
-  "function": "vec3LengthSquared",
-  "text": "Target = v[0]^2+v[1]^2+v[2]^2 with depth-first interleaved lwc1/mul.s. Saved best (120) is buggy: loads offset 8 into temp_fv0 overwriting offset 4 and uses it twice. Correct-semantics attempts scored worse: clean expression 430, sequential+volatile 300, reused temp 440. -O0/-O1/-O2/-O3, IDO 7.1, SN64 0001 all hoist loads to top; none reproduce the interleaved schedule.\nclean expression; sequential volatile statements; single reused temp; -O0..-O3; ido-7.1; sn-n64-272-0001\nEvery variant hoists all three lwc1 to function top; no score beat 120.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795885162.665479,
-  "score_before": 430,
-  "score_after": 300,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:278cdc05c0e3c87828c70065c773e0714392df5ab52d766152de94fcadfc2131"
- },
- {
   "function": "loadSessionOverlay",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest revision 5d1bb7494dcd3626f61f scores 350: all 36 instructions align except target `lui v0,%hi(D_801328D0); addiu v0,v0,%lo(D_801328D0)` versus candidate `lui v0,0x8013; ori v0,v0,0x28d0`. Achieved by restoring saved_best 2847abbc1fc892fd48a1 (keep its label/if(0) scaffold) and replacing only `bzero(D_801328D0, (s32) &D_801328D0 * 0);` with `bzero(D_801328D0, (s32) (char *) 0x801328D0 - (s32) &D_801328D0);`. This prevents GCC folding the zero-sized range and recovers the exact register/order sequence. Tried and rejected: whole-function pointer temporaries and retargeted twin (score 1110, s0 spill and wrong second-call operands); s32/s64/u64 casts, pointer->integer->pointer casts, void* casts, array-element/address variants (375 or folded); direct pointer subtraction failed to compile because D_801328D0 is an array and `&D_801328D0` has pointer-to-array type. Next step: find an expression that materializes the *symbol relocation* for the end address (so `%lo` uses addiu), while remaining opaque enough not to fold against `&D_801328D0`; e.g. an element/aggregate lvalue of the same symbol, or establish a true distinct end-label alias at 0x801328D0. Do not repeat plain local pointer temporaries or numeric-address casts.",
   "by": "opencode-hungerg-free-1",
@@ -58061,5 +58052,14 @@
   "score_before": 2786,
   "score_after": 910,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:a80b44b3612c22c70346f2ba14fc1aa2d45f6f2457aa9e500f6a0d8af70115f7"
+ },
+ {
+  "function": "vec3LengthSquared",
+  "text": "Target = v[0]^2+v[1]^2+v[2]^2 with depth-first interleaved lwc1/mul.s. Saved best (120) is buggy: loads offset 8 into temp_fv0 overwriting offset 4 and uses it twice. Correct-semantics attempts scored worse: clean expression 430, sequential+volatile 300, reused temp 440. -O0/-O1/-O2/-O3, IDO 7.1, SN64 0001 all hoist loads to top; none reproduce the interleaved schedule.\nclean expression; sequential volatile statements; single reused temp; -O0..-O3; ido-7.1; sn-n64-272-0001\nEvery variant hoists all three lwc1 to function top; no score beat 120.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795885162.665479,
+  "score_before": 430,
+  "score_after": 300,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:278cdc05c0e3c87828c70065c773e0714392df5ab52d766152de94fcadfc2131"
  }
 ]
