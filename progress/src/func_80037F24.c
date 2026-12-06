@@ -16,21 +16,21 @@ M2C_UNK func_80037B80();                            /* extern */
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, M2C_UNK, M2C_UNK *, s32); /* extern */
 M2C_UNK osStartThread(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_800B0240;
+extern M2C_UNK gRumbleRequestQueue;
 extern M2C_UNK D_800B0258;
-extern M2C_UNK D_800B0260;
+extern M2C_UNK gRumbleReplyQueue;
 extern M2C_UNK D_800B0278;
 extern M2C_UNK D_800B0280;
-extern M2C_UNK D_800B2430;
+extern M2C_UNK gRumblePaks;
 extern s8 rumbleDisabled;
 extern s8 rumbleStopped;
-extern M2C_UNK func_80037C1C;
+extern M2C_UNK rumbleThreadMain;
 
 void func_80037F24(void) {
     func_80037B80();
-    osCreateMesgQueue(&D_800B0240, &D_800B0258, 1);
-    osCreateMesgQueue(&D_800B0260, &D_800B0278, 1);
-    osCreateThread(&D_800B0280, 8, &func_80037C1C, 0, &D_800B2430, 0xB);
+    osCreateMesgQueue(&gRumbleRequestQueue, &D_800B0258, 1);
+    osCreateMesgQueue(&gRumbleReplyQueue, &D_800B0278, 1);
+    osCreateThread(&D_800B0280, 8, &rumbleThreadMain, 0, &gRumblePaks, 0xB);
     osStartThread(&D_800B0280);
     rumbleDisabled = 0;
     rumbleStopped = 0;

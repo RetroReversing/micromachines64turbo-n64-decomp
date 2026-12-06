@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
 M2C_UNK osSendMesg(M2C_UNK *, void *, M2C_UNK);     /* extern */
-extern M2C_UNK D_800B0240;
-extern M2C_UNK D_800B0260;
+extern M2C_UNK gRumbleRequestQueue;
+extern M2C_UNK gRumbleReplyQueue;
 extern u8 D_800B25EC[];
 
 void rumbleMotorOff(s32 arg0) {
@@ -24,6 +24,6 @@ void rumbleMotorOff(s32 arg0) {
     M2C_FIELD(D_800B25EC, s8 *, 0) = 0;
     M2C_FIELD(D_800B25EC, s32 *, -0xC) = 0;
     M2C_FIELD(D_800B25EC, s32 *, -8) = arg0;
-    osSendMesg(&D_800B0240, D_800B25EC - 0xC, 1);
-    osRecvMesg(&D_800B0260, &sp10, 1);
+    osSendMesg(&gRumbleRequestQueue, D_800B25EC - 0xC, 1);
+    osRecvMesg(&gRumbleReplyQueue, &sp10, 1);
 }

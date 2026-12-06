@@ -6207,7 +6207,7 @@
   "score_after": 0
  },
  {
-  "function": "func_80037C1C",
+  "function": "rumbleThreadMain",
   "text": "Best under the assigned profile (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations -g): score 1150 at revision 104aef95fcb421729010. Key C shape: switch(temp_s1) with cases 1,2,0; shared motor-base expression `D_800B2430 + temp_s0*0x68` (hoisted to $fp by GCC); distinct mask locals var_s5_1/var_s5_2; do-while(0) fences on `var_s2 = D_800B25D1;` and `D_800B25D1 = var_s2;` \u2014 these were needed to get exact callee-saved allocation ($s2=var_s2, $s3=var_s3, $s5=mask). prove_chain families local_web_split then local_weight_ladder took 1230\u21921150. IMPORTANT: identical C scores 350 under the same flags plus `-fno-schedule-insns2` (trial 325b7720db311d439320 / search_flags), with only 2 differing instructions: target `bne $s1,$v0,D74; sllv $s5,$s6,$s0; j common` vs candidate `beq $s1,$v0,common; sllv $s5,$s6,$s0; j end`. suggest() needs an exact trial, so flag change cannot be proposed yet. Failed: if/else cascade (2380 fixed / 1580 with flag), fallthrough case 0\u21922 (615 with flag), default case, redundant `if (temp_s1 != 2) break`, case-order swaps, declaration-order swaps, -O1 (710 with flag), -fno-schedule-insns. Next: find a C form that flips the case-2 stub branch polarity to `bne ...,end` + `j common` (likely a switch/CSE block-layout trick) under -fno-schedule-insns2, then an exact result would allow suggesting the flag.\n\nScore 1150 assigned profile / 350 with -fno-schedule-insns2. Best source and full findings in add_note. Only 2 instructions differ under the better flag (case-2 branch polarity); flag change cannot be suggested without an exact trial.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795906578.850819,
@@ -10500,7 +10500,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:36ba9b592ce0baec09b5c19346d96d3a8df7c437ee5b175c9ecda988f29faa4c"
  },
  {
-  "function": "func_80037C1C",
+  "function": "rumbleThreadMain",
   "text": "Compiled the held candidate (revision 104aef95fcb421729010): score 1150 under the function's own profile, no improvement. The 350 profile (-fno-schedule-insns2) is still the best closer result. Tried this session: swapping var_s2/var_s3 declaration order under the 350 profile (still 350), and an if/else-if chain instead of the switch (1380, worse). Remaining diff: case-2 branch sense (target bne $s1,$v0,0x158; ours beq $s1,$v0,0x108), plus the prologue register and spill order. Next step: under the 350 profile, try the switch with case 2 written before case 1, or flip the branch sense of `osMotorInit(...) == 0` in case 2 with `!= 0` and an empty then-branch.",
   "by": "claude-haiku-3",
   "created_at": 1795918827.012488,
@@ -40301,6 +40301,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:486395d211a9e39a9a55d451752268cfd45ce224b191e6d706cce1311c276da9"
  },
  {
+  "function": "emitSpriteDisplayList",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 1; 17 differing rows (17 register; advisory).\nTarget: sll $t1, $a3, 4\nCandidate: sll $t3, $a3, 4\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lw $t2, 0x10($sp)\nr T: sll $t1, $a3, 4 | C: sll $t3, $a3, 4\n  = lui $t0, 0x800b\n  = addiu $t0, $t0, -0x2e1c\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796411983.454624,
+  "score_before": 6065,
+  "score_after": 85,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:369afc632a22135d13fc986389031fc02aeb04e88b0f156adb9da6ff9511bf87"
+ },
+ {
   "function": "func_80240E80_code_8022EED0",
   "text": "Target case E writes B (delay slot of matching BEQ); corrected. Score 430 has uninitialized base. Initializing at case entry scores 1415; volatile first load does not change that result. Remaining issue is retaining both entry loads while rematerializing base only in case C.",
   "by": "api-gpt-6.2-sol-2",
@@ -44804,6 +44813,14 @@
   "created_at": 1796483743.745771,
   "score_before": 755,
   "score_after": 755
+ },
+ {
+  "function": "emitSpriteDisplayList",
+  "text": "Isolated EXACT 85\u21920 with the current SN GCC 2.7.2 sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. Exact source ready; it was deliberately not submitted because the coordinated batch is near its count. Reproduce from score-85 best with only these three edits: replace WORD(p->w0,PACK(row<<5)<<12,(tl = PACK(s<<6)),0xF4000000); by { u32 hi = PACK(row<<5)<<12; u32 lo = (tl = PACK(s<<6)) | 0xF4000000; p->w0 = hi | lo; }; replace end += 16; by do { end += 16; } while (0); replace WORD(p->w0,PACK(row<<6)<<12,tl,0xF2000000); by { u32 hi=PACK(row<<6)<<12; u32 lo=tl|0xF2000000; p->w0=hi|lo; }. The final form removes only two macro one-shot scopes while shifting one real arithmetic operation into one; same statements, inputs and stores in same order. Initial pointer scope alone got 65. End increment and first bare WORD got 45 with t3/t4 roles swapped. Removing second WORD scope yields 0.",
+  "by": "manual-ef386be33c4044f7",
+  "created_at": 1796483880.765634,
+  "score_before": 85,
+  "score_after": 85
  },
  {
   "function": "func_8023E6F0_code_8022EED0",
@@ -54153,22 +54170,5 @@
   "created_at": 1796531597.410717,
   "score_before": 725,
   "score_after": 725
- },
- {
-  "function": "emitSpriteDisplayList",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 1; 17 differing rows (17 register; advisory).\nTarget: sll $t1, $a3, 4\nCandidate: sll $t3, $a3, 4\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lw $t2, 0x10($sp)\nr T: sll $t1, $a3, 4 | C: sll $t3, $a3, 4\n  = lui $t0, 0x800b\n  = addiu $t0, $t0, -0x2e1c\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796411983.454624,
-  "score_before": 6065,
-  "score_after": 85,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:369afc632a22135d13fc986389031fc02aeb04e88b0f156adb9da6ff9511bf87"
- },
- {
-  "function": "emitSpriteDisplayList",
-  "text": "Isolated EXACT 85\u21920 with the current SN GCC 2.7.2 sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. Exact source ready; it was deliberately not submitted because the coordinated batch is near its count. Reproduce from score-85 best with only these three edits: replace WORD(p->w0,PACK(row<<5)<<12,(tl = PACK(s<<6)),0xF4000000); by { u32 hi = PACK(row<<5)<<12; u32 lo = (tl = PACK(s<<6)) | 0xF4000000; p->w0 = hi | lo; }; replace end += 16; by do { end += 16; } while (0); replace WORD(p->w0,PACK(row<<6)<<12,tl,0xF2000000); by { u32 hi=PACK(row<<6)<<12; u32 lo=tl|0xF2000000; p->w0=hi|lo; }. The final form removes only two macro one-shot scopes while shifting one real arithmetic operation into one; same statements, inputs and stores in same order. Initial pointer scope alone got 65. End increment and first bare WORD got 45 with t3/t4 roles swapped. Removing second WORD scope yields 0.",
-  "by": "manual-ef386be33c4044f7",
-  "created_at": 1796483880.765634,
-  "score_before": 85,
-  "score_after": 85
  }
 ]
