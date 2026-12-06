@@ -4215,22 +4215,6 @@
   "score_after": 105
  },
  {
-  "function": "drawObjectPartsWide",
-  "text": "Small-model attempt at func_800E87B8: 3 tries.\n  best 725 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 745 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2525 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 3285 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 8249 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nTried removing the fences from the saved C (base pointer and trailing gRawWords fence kept): all variants worse than the saved 690 under own. Target keeps &D_800AD1E4 in a register and reads through it, which the fence forces.",
-  "by": "manual-c91a3e9efd254403",
-  "created_at": 1795792490.149653,
-  "score_before": 690,
-  "score_after": 690
- },
- {
-  "function": "drawObjectPartsWide",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_800E87B8: 3 tries.\n  best 725 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 745 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2525 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 3285 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 8249 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nTried removing the fences from the saved C (base pointer and trailing gRawWords fence kept): all variants worse than the saved 690 under own. Target keeps &D_800AD1E4 in a register and reads through it, which the fence forces.",
-  "by": "manual-c91a3e9efd254403",
-  "created_at": 1795792490.348968,
-  "score_before": 690,
-  "score_after": 690
- },
- {
   "function": "func_8003B9DC",
   "text": "Small-model attempt at func_8003B9DC: 7 tries.\n  best 10 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 10 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 170 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1236 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3305 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNot matched, best 10 (own profile): one clamp block for each axis from the target's branches; the only rows left are the two abs values: target negu $v0,$v0 after move $v0,$v1 with bgez on $v1; the C forms tried (d = t then if (t<0) d=-d, if/else on t>=0, goto skip) give bltzl on the copy or negu from $v1. Next: the abs value's operand (a compiler choice for the copy), not the clamp.",
   "by": "manual-35a394f78b82420c",
@@ -12750,14 +12734,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0c56569fc45c328fd4cb70e0961b71772db0b483d73bf5319538817230cb35af"
  },
  {
-  "function": "drawObjectPartsWide",
-  "text": "Stopping with reason: my plain rewrite (169aafc447b8788327be) scores 6339, far worse than the saved 690, because it drops the fence macros and the 0x60 frame (target saves s0-s4, ra, and f20/f22/f24). Next step: start from the saved 690 (it keeps the __base/__fence structure) and add the callee-saved double spills (f20-f24) the target needs before touching the offsets.",
-  "by": "claude-haiku-1",
-  "created_at": 1795921988.5078201,
-  "score_before": 690,
-  "score_after": 690
- },
- {
   "function": "func_800F12FC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-272-0001-as0004 the saved candidate scores 120. Only diff: two lui $v0,0x8000 are placed before trunc.w.s in target, after mfc1 in candidate. Tried hoisting 0x80000000 to a top local (310, worse) and an unsigned temp in else branch (130). Earlier OR/add/xor variants stayed at 120.",
   "by": "claude-haiku-5",
@@ -14356,15 +14332,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7fd511e64530280dba82a09802ad1a95a60f9beb7f035f018308b118487a0ef3"
  },
  {
-  "function": "drawObjectPartsWide",
-  "text": "Not matched. Best stays the saved 690 (revision 9c91223ed89e). Under the default compiler, a hand rewrite with direct global access scored 3845, a Gfx **base = &D_800AD1E4 rewrite scored 2860, and the same with a const u8 *a alias for arg0 also scored 2860 (no effect). The target keeps &D_800AD1E4 in $s2 and reads it once, and keeps arg0 in $s4 (lw $s0,0x87C($s4)). Its frame is 0x60 (ra at 0x44, s4 at 0x40, s3 at 0x3c, f20/f22/f24 spilled). The 690 draft uses 0x68 and has an extra sw $s3 spill. sn-n64-272-0001-as0004 scores the 690 draft at 7080, so the default compiler stays the better profile. Next step: start from saved 690 and remove the extra $s3 spill, which is the frame size difference, before changing offsets.",
-  "by": "claude-haiku-8",
-  "created_at": 1795930605.812924,
-  "score_before": 690,
-  "score_after": 690,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3810e5090ede3828e9f98293d88fe17a185dce041fa5c873af5430382ec4c99"
- },
- {
   "function": "func_800D51A0",
   "text": "Best now 1150 (was 1265): revision 4775b2e903ac355e3689. Change vs the saved best: in the 0x30 else-arm add `s0 = s5;` before its calls, and add `s0 = s5;` after the first func_800D5364 call, before the 0x32 test. Target has `move $s0,$s5` in both spots. Still differs: register assignment (target keeps arg1 in $s4, we put it in $s5; target a0=1 is a constant in the NULL arm, we emit move $a0,$s4) and the s3/a0 value-test `sltu/sltiu/and` sequence instead of a bnez branch. try_local_repairs (6 families) found nothing better than 1150. Tried and rejected: declaring a temp v in each arm (1635/1560), splitting the repair store into temporaries (1560), reordering locals.",
   "by": "claude-haiku-7",
@@ -14990,15 +14957,6 @@
   "score_before": 1925,
   "score_after": 1925,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dacf2a60635fd5a88caa4e01f624d91e1c48a0ca94adfc05f717cd7ffd895f4b"
- },
- {
-  "function": "drawObjectPartsWide",
-  "text": "No match. Measured saved best 690 (rev 9c91223ed89e9e0f1896) under its own profile: it is now a register-only diff (94.1%). Target keeps arg0 in $s4 and the Gfx base address (lui/addiu D_800AD1E4) in $s2; ours swaps them ($s2=arg0, $s4=&D_800AD1E4), which shifts every lw/sw through the base. Local repairs (signedness, declaration order, preheader order, term staging, halfword term, loop index) gave 690, 690, 990, 2140, none better. Next step: swap which pointer is declared first (declare the base pointer local before any use of arg0, or write `Gfx **base = &D_800AD1E4;` as the first statement), and keep the f20-f24 double spills unchanged.",
-  "by": "claude-haiku-3",
-  "created_at": 1795931697.111906,
-  "score_before": 690,
-  "score_after": 690,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3810e5090ede3828e9f98293d88fe17a185dce041fa5c873af5430382ec4c99"
  },
  {
   "function": "expandSiblingBounds",
@@ -16516,15 +16474,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7a7c71506d489ecb02dc4dd7a9b4c0ba8cfb3a1cb4e02d917f3a30ecadf2b908"
- },
- {
-  "function": "drawObjectPartsWide",
-  "text": "Very hard: 79 attempts / 6 agents / ~6412 automatic trials, best still 690 (24 diff rows). Target allocates $s4 = arg0, $s2 = &D_800AD1E4; candidate reverses these ($s2 = arg0, $s4 = base) \u2014 all 18 regalloc rows follow from that. Other real diffs: target `mul.s $f0,$f0,$f24/$f22` vs candidate `mul.s $f0,$f24/$f22,$f0` (6 sites), 3 extra nops after the sp28 f64-divide conversions, and target ends with `lui $a0,%hi(D_800AD1E4)` + `addiu $a0` where candidate has `move $a0,$s4`. Tried and judged: const void* vs void* = 690; do-while wrapper on temp_s0 = 690; moving `__base_D_800AD1E4 = &D_800AD1E4;` earlier = 1080; local repair families signedness = 690, declaration_order = 690, preheader_run_order = 990. search_brief says acyclic chains $s4\u2192$s2/$s2\u2192$s4, frame 96 matches, \"try structured_backedge\"; no matched twin (only func_800E7DD4, best 960).",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795935418.413454,
-  "score_before": 690,
-  "score_after": 690,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3810e5090ede3828e9f98293d88fe17a185dce041fa5c873af5430382ec4c99"
  },
  {
   "function": "packTrackTileBlock",
@@ -54197,5 +54146,56 @@
   "created_at": 1796048239.581919,
   "score_before": 795,
   "score_after": 795
+ },
+ {
+  "function": "drawObjectPartsWide",
+  "text": "Small-model attempt at func_800E87B8: 3 tries.\n  best 725 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 745 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2525 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 3285 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 8249 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nTried removing the fences from the saved C (base pointer and trailing gRawWords fence kept): all variants worse than the saved 690 under own. Target keeps &D_800AD1E4 in a register and reads through it, which the fence forces.",
+  "by": "manual-c91a3e9efd254403",
+  "created_at": 1795792490.149653,
+  "score_before": 690,
+  "score_after": 690
+ },
+ {
+  "function": "drawObjectPartsWide",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_800E87B8: 3 tries.\n  best 725 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 745 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2525 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 3285 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 8249 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nTried removing the fences from the saved C (base pointer and trailing gRawWords fence kept): all variants worse than the saved 690 under own. Target keeps &D_800AD1E4 in a register and reads through it, which the fence forces.",
+  "by": "manual-c91a3e9efd254403",
+  "created_at": 1795792490.348968,
+  "score_before": 690,
+  "score_after": 690
+ },
+ {
+  "function": "drawObjectPartsWide",
+  "text": "Stopping with reason: my plain rewrite (169aafc447b8788327be) scores 6339, far worse than the saved 690, because it drops the fence macros and the 0x60 frame (target saves s0-s4, ra, and f20/f22/f24). Next step: start from the saved 690 (it keeps the __base/__fence structure) and add the callee-saved double spills (f20-f24) the target needs before touching the offsets.",
+  "by": "claude-haiku-1",
+  "created_at": 1795921988.5078201,
+  "score_before": 690,
+  "score_after": 690
+ },
+ {
+  "function": "drawObjectPartsWide",
+  "text": "Not matched. Best stays the saved 690 (revision 9c91223ed89e). Under the default compiler, a hand rewrite with direct global access scored 3845, a Gfx **base = &D_800AD1E4 rewrite scored 2860, and the same with a const u8 *a alias for arg0 also scored 2860 (no effect). The target keeps &D_800AD1E4 in $s2 and reads it once, and keeps arg0 in $s4 (lw $s0,0x87C($s4)). Its frame is 0x60 (ra at 0x44, s4 at 0x40, s3 at 0x3c, f20/f22/f24 spilled). The 690 draft uses 0x68 and has an extra sw $s3 spill. sn-n64-272-0001-as0004 scores the 690 draft at 7080, so the default compiler stays the better profile. Next step: start from saved 690 and remove the extra $s3 spill, which is the frame size difference, before changing offsets.",
+  "by": "claude-haiku-8",
+  "created_at": 1795930605.812924,
+  "score_before": 690,
+  "score_after": 690,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3810e5090ede3828e9f98293d88fe17a185dce041fa5c873af5430382ec4c99"
+ },
+ {
+  "function": "drawObjectPartsWide",
+  "text": "No match. Measured saved best 690 (rev 9c91223ed89e9e0f1896) under its own profile: it is now a register-only diff (94.1%). Target keeps arg0 in $s4 and the Gfx base address (lui/addiu D_800AD1E4) in $s2; ours swaps them ($s2=arg0, $s4=&D_800AD1E4), which shifts every lw/sw through the base. Local repairs (signedness, declaration order, preheader order, term staging, halfword term, loop index) gave 690, 690, 990, 2140, none better. Next step: swap which pointer is declared first (declare the base pointer local before any use of arg0, or write `Gfx **base = &D_800AD1E4;` as the first statement), and keep the f20-f24 double spills unchanged.",
+  "by": "claude-haiku-3",
+  "created_at": 1795931697.111906,
+  "score_before": 690,
+  "score_after": 690,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3810e5090ede3828e9f98293d88fe17a185dce041fa5c873af5430382ec4c99"
+ },
+ {
+  "function": "drawObjectPartsWide",
+  "text": "Very hard: 79 attempts / 6 agents / ~6412 automatic trials, best still 690 (24 diff rows). Target allocates $s4 = arg0, $s2 = &D_800AD1E4; candidate reverses these ($s2 = arg0, $s4 = base) \u2014 all 18 regalloc rows follow from that. Other real diffs: target `mul.s $f0,$f0,$f24/$f22` vs candidate `mul.s $f0,$f24/$f22,$f0` (6 sites), 3 extra nops after the sp28 f64-divide conversions, and target ends with `lui $a0,%hi(D_800AD1E4)` + `addiu $a0` where candidate has `move $a0,$s4`. Tried and judged: const void* vs void* = 690; do-while wrapper on temp_s0 = 690; moving `__base_D_800AD1E4 = &D_800AD1E4;` earlier = 1080; local repair families signedness = 690, declaration_order = 690, preheader_run_order = 990. search_brief says acyclic chains $s4\u2192$s2/$s2\u2192$s4, frame 96 matches, \"try structured_backedge\"; no matched twin (only func_800E7DD4, best 960).",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795935418.413454,
+  "score_before": 690,
+  "score_after": 690,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3810e5090ede3828e9f98293d88fe17a185dce041fa5c873af5430382ec4c99"
  }
 ]
