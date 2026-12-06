@@ -5,7 +5,7 @@ extern u8 padBuffers[][0x10];
 extern s32 padPakStatus[];
 extern s32 siEventMesgQueue;
 
-void func_800337E0(void);
+void startControllerPakThread(void);
 void *getPadStatusTable(void);
 u8 getActivePadMask(void);
 s32 func_80034A4C(s32);
@@ -19,7 +19,7 @@ s32 osPfsIsPlug(void *, u8 *);
     u16 *padStatus;
     u8 plugMask;
 
-    func_800337E0();
+    startControllerPakThread();
     for (i = 0; i < 4; i++) {
         padPrimaryIndex[i] = -1;
         padSecondaryIndex[i] = -1;
