@@ -21,7 +21,7 @@ s32 func_800F207C();
 s32 func_800F211C();
 s32 initializeRaceHudPlayers();
 s32 func_800F2F94();
-s32 func_800F2F9C();
+s32 updateRaceObjectCounts();
 s32 func_800FEEAC_code_800F784C();
 s32 resetHudSlots();
 extern s32 raceMode;
@@ -144,7 +144,7 @@ char *__repair_phase___base_D_80108178;
   }
   else
   {
-    func_800F2F9C();
+    updateRaceObjectCounts();
     if ((*((u8 *) (((char *) gameState) + 0x70))) == 8)
     {
       func_800F211C();

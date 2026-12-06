@@ -32,7 +32,7 @@ s32 refreshRaceHudState(s32);                     /* extern */
 s32 func_800EE494();                                /* extern */
 s32 func_800F207C();                            /* extern */
 s32 initRaceHudPanels();                            /* extern */
-s32 func_800F2F9C();                            /* extern */
+s32 updateRaceObjectCounts();                            /* extern */
 s32 buildScreenTextureDisplayList();              /* extern */
 s32 setRaceStatusText(s32, s32);      /* extern */
 s32 func_800FEE54_code_800F784C();              /* extern */
@@ -79,7 +79,7 @@ extern u16 transitionTimer;
         refreshRaceHudState(1);
         func_80058CE4();
         func_800575DC();
-        func_800F2F9C();
+        updateRaceObjectCounts();
         p = raceHudBase;
         *(s32 *)p = 0;
         p[0x893] = 0;
