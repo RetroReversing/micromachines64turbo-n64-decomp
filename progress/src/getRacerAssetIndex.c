@@ -1,4 +1,4 @@
-/* Draft from identical target func_800424C8, retargeted and judged independently. */
+/* Draft from identical target getRacerHudAssetIndex, retargeted and judged independently. */
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES

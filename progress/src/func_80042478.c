@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800424C8(M2C_UNK);                         /* extern */
+s32 getRacerHudAssetIndex(M2C_UNK);                         /* extern */
 extern s32 D_8009327C;
 extern s32 D_80093280;
 extern void *gameState;
@@ -20,7 +20,7 @@ extern void *gameState;
 void func_80042478(void) {
     s32 var_v0;
 
-    D_8009327C = func_800424C8(0);
-    if (M2C_FIELD(gameState, u8 *, 0x70) != 9) { var_v0 = 6; } else { var_v0 = func_800424C8(1); }
+    D_8009327C = getRacerHudAssetIndex(0);
+    if (M2C_FIELD(gameState, u8 *, 0x70) != 9) { var_v0 = 6; } else { var_v0 = getRacerHudAssetIndex(1); }
     D_80093280 = var_v0;
 }
