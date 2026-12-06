@@ -12,28 +12,28 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void __scAppendList(void *arg0, M2C_UNK *arg1) {
-    M2C_UNK *temp_v0;
-    M2C_UNK *temp_v0_2;
+/* Appends a task to the audio list (task type 2, which also sets the scheduler's audio flag) or to the graphics list, then clears its next link and sets its state from the low two flag bits. */ void __scAppendList(void *scheduler, M2C_UNK *task) {
+    M2C_UNK *audioTail;
+    M2C_UNK *gfxTail;
 
-    if (M2C_FIELD(arg1, s32 *, 0x10) == 2) {
-        temp_v0 = M2C_FIELD(arg0, M2C_UNK **, 0x26C);
-        if (temp_v0 != NULL) {
-            *temp_v0 = arg1;
+    if (M2C_FIELD(task, s32 *, 0x10) == 2) {
+        audioTail = M2C_FIELD(scheduler, M2C_UNK **, 0x26C);
+        if (audioTail != NULL) {
+            *audioTail = task;
         } else {
-            M2C_FIELD(arg0, M2C_UNK **, 0x264) = arg1;
+            M2C_FIELD(scheduler, M2C_UNK **, 0x264) = task;
         }
-        M2C_FIELD(arg0, M2C_UNK **, 0x26C) = arg1;
-        M2C_FIELD(arg0, s32 *, 0x280) = 1;
+        M2C_FIELD(scheduler, M2C_UNK **, 0x26C) = task;
+        M2C_FIELD(scheduler, s32 *, 0x280) = 1;
     } else {
-        temp_v0_2 = M2C_FIELD(arg0, M2C_UNK **, 0x270);
-        if (temp_v0_2 != NULL) {
-            *temp_v0_2 = arg1;
+        gfxTail = M2C_FIELD(scheduler, M2C_UNK **, 0x270);
+        if (gfxTail != NULL) {
+            *gfxTail = task;
         } else {
-            M2C_FIELD(arg0, M2C_UNK **, 0x268) = arg1;
+            M2C_FIELD(scheduler, M2C_UNK **, 0x268) = task;
         }
-        M2C_FIELD(arg0, M2C_UNK **, 0x270) = arg1;
+        M2C_FIELD(scheduler, M2C_UNK **, 0x270) = task;
     }
-    M2C_FIELD(arg1, M2C_UNK **, 0) = NULL;
-    M2C_FIELD(arg1, s32 *, 4) = (s32) (M2C_FIELD(arg1, s32 *, 8) & 3);
+    M2C_FIELD(task, M2C_UNK **, 0) = NULL;
+    M2C_FIELD(task, s32 *, 4) = (s32) (M2C_FIELD(task, s32 *, 8) & 3);
 }
