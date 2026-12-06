@@ -32,18 +32,18 @@ extern char trackNormalBytes[];
 extern char D_80248161[];
 extern char D_80248162[];
 
-/* Builds six edge vectors around a track segment, averages their cross products into a normal, and stores it as signed bytes in trackNormalBytes. */ void computeTrackSegmentNormal(s32 segmentIndex, s32 rowIndex) {
+/* Builds six edge vectors around a track segment, averages their cross products into a normal, and stores it as signed bytes in trackNormalBytes. */ /* Builds six edge vectors around a track segment, averages their cross products into a normal, and stores it as signed bytes in trackNormalBytes. */ void computeTrackSegmentNormal(s32 segmentIndex, s32 rowIndex) {
     struct { f32 sp10[3]; unsigned char gap_1C[4]; f32 sp20[3]; unsigned char gap_2C[4]; f32 sp30[3]; f32 sp3C[3]; f32 sp48[3]; f32 sp54[3]; f32 sp60[3]; f32 sp6C[3]; } repair_stack_record;
     struct { u8 sp78[0xC]; u8 sp84[0xC]; u8 sp90[0xC]; u8 sp9C[0xC]; u8 spA8[0xC]; u8 spB4[0xC]; } repair_stack_record_;
     s32 rowOffset;
-    s32 normalIndexUnused;
-    s32 normalIndex;
-    s32 segmentOffset2;
-    s32 sampleOffset2;
+    s32 neighborBase;
+    s32 normalOffset;
+    s32 segmentOffset;
+    s32 sampleOffset;
     s32 sampleIndex;
     s32 temp_v0;
     void *neighborPtr;
-    void *rowTable;
+    void *rowData;
     void *centerPtr;
     void *segmentPtr;
     void *sampleVec;
@@ -53,17 +53,17 @@ extern char D_80248162[];
     __repair_rows: { *(Record_D_8022E2A0 *)repair_stack_record.sp10 = D_8022E2A0;
     repair_stack_record.sp30[0] = 0;
     { u32 row = (u16)rowIndex;
-    rowTable = D_80244056;
+    rowData = D_80244056;
     rowOffset = ((((row << 3) - row) << 3) + row) << 1;
-    rowBase = rowOffset + rowTable; }
-    segmentOffset2 = (segmentIndex & 0xFFFF) * 2;
-    segmentPtr = segmentOffset2 + rowBase;
+    rowBase = rowOffset + rowData; }
+    segmentOffset = (segmentIndex & 0xFFFF) * 2;
+    segmentPtr = segmentOffset + rowBase;
     }
 if (0) goto __repair_rows;
     {
     s32 firstDelta = *(s16 *)segmentPtr;
-    rowTable += 0x72;
-    centerPtr = (void *)(segmentOffset2 + (rowOffset + (s32)rowTable));
+    rowData += 0x72;
+    centerPtr = (void *)(segmentOffset + (rowOffset + (s32)rowData));
     firstDelta -= *(s16 *)centerPtr;
     repair_stack_record.sp30[1] = (f32)firstDelta;
     }
@@ -72,9 +72,9 @@ if (0) goto __repair_rows;
     repair_stack_record.sp3C[1] = (f32) ((*(s16 *)((s8 *)centerPtr + 2)) - (*(s16 *)((s8 *)centerPtr + 0)));
     repair_stack_record.sp3C[2] = 0;
     repair_stack_record.sp48[0] = D_8022E2B0;
-    rowTable += 0x72;
-    normalIndex = rowOffset + (s8 *)rowTable;
-    neighborPtr = segmentOffset2 + normalIndex;
+    rowData += 0x72;
+    normalOffset = rowOffset + (s8 *)rowData;
+    neighborPtr = segmentOffset + normalOffset;
     repair_stack_record.sp48[1] = (f32) ((*(s16 *)((s8 *)neighborPtr + 2)) - (*(s16 *)((s8 *)centerPtr + 0)));
     repair_stack_record.sp48[2] = D_8022E2B0;
     repair_stack_record.sp54[0] = 0;
@@ -106,8 +106,8 @@ if (0) goto __repair_rows;
     }
     sampleIndex = 0;
     do {
-        sampleOffset2 = ((sampleIndex & 0xFF) * 0xC);
-        sampleVec = repair_stack_record_.sp78 + sampleOffset2;
+        sampleOffset = ((sampleIndex & 0xFF) * 0xC);
+        sampleVec = repair_stack_record_.sp78 + sampleOffset;
         repair_stack_record.sp10[0] += (*(f32 *)((s8 *)sampleVec + 0));
         repair_stack_record.sp10[1] += (*(f32 *)((s8 *)sampleVec + 4));
         repair_stack_record.sp10[2] += (*(f32 *)((s8 *)sampleVec + 8));
@@ -119,11 +119,11 @@ if (0) goto __repair_rows;
     func_80029B4C(repair_stack_record.sp10, repair_stack_record.sp20);
     do {
         f64 normalX;
-        normalIndex = ((segmentIndex & 0xFFFF) * 3) + ((rowIndex & 0xFFFF) * 0xAB);
+        normalOffset = ((segmentIndex & 0xFFFF) * 3) + ((rowIndex & 0xFFFF) * 0xAB);
         normalX = repair_stack_record.sp20[0];
         normalScale = D_8022E2B8;
-        *(trackNormalBytes + normalIndex) = (s8) (s32) (normalX * normalScale);
-        *(D_80248161 + normalIndex) = (s8) (s32) ((f64) repair_stack_record.sp20[1] * normalScale);
-        *(D_80248162 + normalIndex) = (s8) (s32) ((f64) repair_stack_record.sp20[2] * normalScale);
+        *(trackNormalBytes + normalOffset) = (s8) (s32) (normalX * normalScale);
+        *(D_80248161 + normalOffset) = (s8) (s32) ((f64) repair_stack_record.sp20[1] * normalScale);
+        *(D_80248162 + normalOffset) = (s8) (s32) ((f64) repair_stack_record.sp20[2] * normalScale);
     } while (0);
 }
