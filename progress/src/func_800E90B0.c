@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80058480(M2C_UNK);                     /* extern */
+M2C_UNK resetGameStateIfNeeded(M2C_UNK);                     /* extern */
 M2C_UNK func_8023E110();                            /* extern */
 
 void func_800E90B0(void) {
-    func_80058480(0);
+    resetGameStateIfNeeded(0);
     func_8023E110();
 }

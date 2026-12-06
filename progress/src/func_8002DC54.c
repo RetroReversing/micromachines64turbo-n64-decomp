@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80058480();
+s32 resetGameStateIfNeeded();
 extern s32 D_80093264;
 extern s8 D_80093268;
 extern s32 D_8009326C;
@@ -27,7 +27,7 @@ void func_8002DC54(void) {
     s8 var_a1;
     u8 temp_v1;
 
-    func_80058480(0);
+    resetGameStateIfNeeded(0);
     D_80093270 = (s32) M2C_FIELD(gameState, u8 *, 0x6E);
     D_8009326C = (s32) M2C_FIELD(gameState, u8 *, 0x6F);
     D_80093278 = (s32) *(D_801083B0 + M2C_FIELD(gameState, u8 *, 0x72));

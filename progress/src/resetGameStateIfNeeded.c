@@ -2,7 +2,7 @@ s32 func_80058250();
 s32 func_80058338(void *);
 s32 func_80059360(void *, s32 *);
 s32 func_800593C0(void *, s32 *);
-extern s32 D_80096A00;
+extern s32 gameStateSignature;
 extern void *gameState;
 extern s32 D_80096A14[];
 inline static s8 *inline_fn(s32 arg0)
@@ -15,7 +15,7 @@ inline static s8 *inline_fn2(s8 *arg0, int arg1)
   return arg0 + arg1;
 }
 
-s32 func_80058480(s32 arg0)
+s32 resetGameStateIfNeeded(s32 arg0)
 {
   void *D_80096A0C_base;
   s32 temp_a0;
@@ -30,10 +30,10 @@ s32 func_80058480(s32 arg0)
   void *temp_v0_2;
   void *temp_v0_3;
   void *var_v0_2;
-  if ((arg0 != 0) || ((func_800593C0(gameState, &D_80096A00) & 0xFF) == 0))
+  if ((arg0 != 0) || ((func_800593C0(gameState, &gameStateSignature) & 0xFF) == 0))
   {
     var_s2 = 0;
-    func_80059360(gameState, &D_80096A00);
+    func_80059360(gameState, &gameStateSignature);
     *((s32 *) inline_fn2((s8 *) gameState, 0x64)) = 0;
     *((s8 *) inline_fn2((s8 *) gameState, 0x68)) = 0;
     for (; var_s2 < 5; var_s2++)

@@ -24,7 +24,7 @@ M2C_UNK func_80230080_code_8022EED0();              /* extern */
 s32 func_8023F690_code_8022EED0(M2C_UNK, M2C_UNK *); /* extern */
 extern M2C_UNK D_800BC804;
 extern u8 D_800BCFB4[];
-extern u8 D_800BD09D[];
+extern u8 menuStates[];
 
 void func_8023F75C_code_8022EED0(void) {
     M2C_UNK sp20;
@@ -35,10 +35,10 @@ void func_8023F75C_code_8022EED0(void) {
         if ((M2C_FIELD(D_800BCFB4, u8 *, 1) == 0) && (*((u8 *)((s8 *)&D_800BC804 + (M2C_FIELD(D_800BCFB4, u8 *, -0xB) * 0x134))) != 0) && (func_800366F0(M2C_FIELD(D_800BCFB4, u8 *, -0xB)) >= 8)) {
             startMenuAnim(D_800BCFB4 - 6, 0, 0xF, 0, 0xFF, 0x7F, 1);
         }
-        M2C_FIELD(D_800BD09D, u8 *, 0) = (u8) M2C_FIELD(D_800BD09D, u8 *, 1);
-        M2C_FIELD(D_800BD09D, s8 *, 2) = 5;
-        M2C_FIELD(D_800BD09D, u8 *, 1) = 4U;
-        startMenuAnim(D_800BD09D - 0xF1, 3, 0x1E, 0, 0, 0x100, 1);
+        M2C_FIELD(menuStates, u8 *, 0) = (u8) M2C_FIELD(menuStates, u8 *, 1);
+        M2C_FIELD(menuStates, s8 *, 2) = 5;
+        M2C_FIELD(menuStates, u8 *, 1) = 4U;
+        startMenuAnim(menuStates - 0xF1, 3, 0x1E, 0, 0, 0x100, 1);
         playSfx(0xA);
     }
 }

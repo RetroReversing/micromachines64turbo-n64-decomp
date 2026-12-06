@@ -1,0 +1,90 @@
+s32 startMenuAnim();
+s32 func_800E6C9C(s32, s32);
+s32 playSfx(s32);
+void func_8023F870_code_8022EED0(void);
+void func_8023F75C_code_8022EED0(void);
+void addHighScoreEntry(s8);
+typedef struct { u8 p; u8 pad[0x133]; } BC807Ent;
+extern BC807Ent D_800BC805[];
+extern BC807Ent D_800BC807[];
+extern s16 D_80247DC8;
+extern u8 D_800BCFB5[];
+extern u8 menuStates[];
+extern u8 D_800BCFA9[];
+extern u8 D_800BCFAA[];
+extern u8 D_800BC6D6[];
+extern u8 D_800BC6D7[];
+extern u8 D_800BC6D8[];
+extern u8 D_800BC6D9[];
+extern u8 *volatile gameState;
+
+/* Advances the menu state machine for the current menu state: menu transitions, cursor animations and high-score entry input. */
+void advanceMenuStateMachine(void)
+{
+ s32 unused[2];
+ s32 scanIndex;
+ s32 stillMatching;
+ s32 recordOffset;
+ s32 scanOffset;
+ switch (menuStates[1]) {
+ case 13: case 20: case 25:
+  if (D_800BCFB5[0] != 0 && D_80247DC8 > 0 && D_800BCFB5[0xE9] == 0xD) {
+   D_800BCFB5[0xE8] = D_800BCFB5[0xE9]; D_800BCFB5[0xE9] = 4; D_800BCFB5[0xEA] = 0x26;
+   startMenuAnim(menuStates - 0xF1, 3, 0x1E, 0, 0, 0x100, 1);
+  } else {
+   menuStates[0] = menuStates[1]; menuStates[2] = 2; menuStates[1] = 3;
+   startMenuAnim(menuStates - 0xF1, 3, 0x1E, 0, 0, 0x100, 1); func_800E6C9C(6, 3);
+  }
+  playSfx(10); return;
+ case 14:
+  if (D_800BC807[D_800BCFA9[0]].p == 4) {
+   D_800BCFA9[0xF4] = D_800BCFA9[0xF5]; D_800BCFA9[0xF5] = 4; D_800BCFA9[0xF6] = 7;
+   startMenuAnim(D_800BCFA9 + 3, 3, 0x1E, 0, 0, 0x100, 1); playSfx(10); return;
+  }
+  if (gameState[0x84] < 8 && D_800BC805[D_800BCFA9[0]].p != 0) {
+   D_800BCFA9[1] = 0; stillMatching = 1;
+   if (D_800BC805[D_800BCFA9[0]].p != 0) {
+    u8 *menuCursor; u8 *gameStatePtr; s32 cursorRow;
+    do { gameStatePtr = gameState; } while (0);
+    do { menuCursor = D_800BCFAA; } while (0);
+    for (cursorRow = menuCursor[-1]; 0;) {}
+    do {
+     u8 *scanBase; s32 entryCount;
+     do { scanBase = gameStatePtr; } while (0);
+     entryCount = gameStatePtr[0x84]; scanIndex = 0;
+     if (entryCount > 0) {
+      u8 *scanPtr; s32 expectedTag;
+      recordOffset = menuCursor[0] * 15 + menuCursor[-1] * 308;
+      expectedTag = D_800BC6D7[recordOffset]; for (scanPtr = scanBase; 0;) {}
+      do {
+       u8 *tagPtr;
+       scanOffset = scanIndex * 5; tagPtr = scanPtr + scanOffset;
+       if (expectedTag == tagPtr[0x2929] && D_800BC6D8[recordOffset] == tagPtr[0x292A] && D_800BC6D9[recordOffset] == tagPtr[0x292B] && D_800BC6D6[recordOffset] == tagPtr[0x292C]) {
+        u8 *entryPtr = scanPtr + scanIndex * 0x510; s32 matchMask; for (matchMask = -(entryPtr[0xB3] == 0); 0;) {} stillMatching = stillMatching & matchMask;
+       }
+       scanIndex++; scanBase = gameState; scanPtr = scanBase;
+      } while ((scanIndex < (s32)scanBase[0x84]) & ((stillMatching & 0xFF) != 0));
+     }
+     if ((stillMatching & 0xFF) != 0) goto case14_success;
+     menuCursor[0]++; stillMatching = 1;
+    } while (menuCursor[0] < D_800BC805[cursorRow].p);
+    return;
+   }
+  }
+  break;
+ case 11: func_8023F870_code_8022EED0(); return;
+ case 12: func_8023F75C_code_8022EED0(); return;
+ case 10: {
+  u8 *currentState = &menuStates[1]; currentState[0] = 0x12;
+  startMenuAnim(currentState - 0xF1, 3, 0xF, 0, 0, 0x80, 1);
+  startMenuAnim(currentState - 0xF0, 0, 0xF, 0, 0x7F, 0xFF, 1);
+  playSfx(10); return;
+ }
+ case 9: addHighScoreEntry((s8)D_800BCFAA[0]); return;
+ case14_success: addHighScoreEntry((s8)D_800BCFAA[0]); D_800BCFAA[0xF4] = 0x11; return;
+ case 15:
+  menuStates[0] = menuStates[1]; menuStates[1] = 4; menuStates[2] = 8;
+  startMenuAnim(menuStates - 0xF1, 3, 0x1E, 0, 0, 0x100, 1); playSfx(10); return;
+ default: return;
+ }
+}

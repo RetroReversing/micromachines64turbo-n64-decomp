@@ -6,12 +6,12 @@ s32 func_800684A0();
 s32 func_800E6C9C(s32, s32);
 s32 func_8023F75C_code_8022EED0();
 s32 func_8023F870_code_8022EED0();
-s32 func_802404D4_code_8022EED0();
+s32 advanceMenuStateMachine();
 s32 func_8024093C_code_8022EED0();
 s32 func_80240B00_code_8022EED0();
 s32 func_80240BDC_code_8022EED0();
 s32 func_80240E80_code_8022EED0();
-extern u8 D_800BD09D[];
+extern u8 menuStates[];
 extern s32 D_80247DC4;
 inline static int inline_fn(s32 arg0)
 {
@@ -39,17 +39,17 @@ void func_80240FB8_code_8022EED0(void)
   {
     raiseMenuConfirmFlag();
     playSfx(0xA);
-    *((u8 *) (((s8 *) D_800BD09D) + 0)) = (u8) (*((u8 *) (((s8 *) D_800BD09D) + 1)));
-    *((s8 *) (((s8 *) D_800BD09D) + 2)) = 2;
-    *((u8 *) (((s8 *) D_800BD09D) + 1)) = 3U;
-    startMenuAnim(D_800BD09D - 0xF1, 3, 0x1E, 0, 0, 0x100, 1);
+    *((u8 *) (((s8 *) menuStates) + 0)) = (u8) (*((u8 *) (((s8 *) menuStates) + 1)));
+    *((s8 *) (((s8 *) menuStates) + 2)) = 2;
+    *((u8 *) (((s8 *) menuStates) + 1)) = 3U;
+    startMenuAnim(menuStates - 0xF1, 3, 0x1E, 0, 0, 0x100, 1);
     func_800E6C9C(6, 3);
     return;
   }
   if (temp_s0 & 0x9000)
   {
     playSfx(6);
-    func_802404D4_code_8022EED0();
+    advanceMenuStateMachine();
     return;
   }
   if (inline_fn(temp_s0))

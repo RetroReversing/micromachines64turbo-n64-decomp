@@ -34,7 +34,7 @@ extern s8 D_800BC694;
 extern s32 D_800BCFAC;
 extern u8 D_800BCFB5;
 extern s32 D_800BCFB6;
-extern u8 D_800BD09D;
+extern u8 menuStates;
 extern s32 D_800BD09E;
 extern s16 D_80107EA8;
 extern s32 D_8022EA20;
@@ -102,7 +102,7 @@ void func_80241A88_code_8022EED0(void) {
             var_s6 = *(u8 *)((s8 *)&D_800BD09E + 1);
             var_v1 = var_s6 - 1;
         } else {
-            var_s6 = D_800BD09D;
+            var_s6 = menuStates;
             var_v1 = var_s6 - 1;
         }
         switch (var_v1) {
