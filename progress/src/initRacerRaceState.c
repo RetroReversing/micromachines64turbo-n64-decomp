@@ -4,7 +4,7 @@ s32 setRacerTrackProbes(s32 *, s32, s32, s32, s32);
 extern s32 racerSlotCount;
 extern s16 D_800B8652;
 extern u16 bobBaseOffset;
-extern s32 D_80125280;
+extern s32 cameraState;
 extern s32 D_80125340;
 extern u8 cameraSmoothingEnabled;
 extern s32 D_8013283C;
@@ -40,7 +40,7 @@ extern s32 D_8013283C;
         if (cameraSmoothingEnabled != 0 && (*(cameraBase = &D_80125340)) > -(D_8013283C + 0x1F4)) {
             setRacerTrackProbes((s32 *)((s8 *)cameraBase - 0xC0), 0x1C2, 0x190, 0x190, 0x46);
         } else {
-            setRacerTrackProbes(&D_80125280, 0xFA, 0xC8, 0xC8, 0x46);
+            setRacerTrackProbes(&cameraState, 0xFA, 0xC8, 0xC8, 0x46);
         }
     }
 }

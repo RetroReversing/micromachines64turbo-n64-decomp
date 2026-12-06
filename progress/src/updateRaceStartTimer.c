@@ -17,8 +17,8 @@ s32 updateRacerStartSpeeds();
 s32 func_80066CE0();
 s32 freeObjectNode();
 s32 setRacerTrackProbes();
-s32 func_800E4540();
-s32 func_800E4624();
+s32 updateCameraChannels();
+s32 initCameraChannel();
 extern s32 racersFinished;
 extern s32 raceHudPage;
 extern u8 D_80093284;
@@ -27,7 +27,7 @@ extern s8 D_8009418D;
 extern s8 raceStartInProgress;
 extern s8 countdownBeepEnabled;
 extern s8 countdownBeepReady;
-extern char D_80125280[];
+extern char cameraState[];
 extern s16 D_801252F4;
 extern char D_80125300[];
 extern char D_80125314[];
@@ -66,28 +66,28 @@ static inline short __repair_store_halfword(int x){x=(unsigned int)x<<16;x=(int)
         (*(u8 *)&raceStartInProgress) = 0;
     }
     if ((frameTimerS16 < 3) != 0) {
-        func_800E4624(D_80125300, 0x1F4);
+        initCameraChannel(D_80125300, 0x1F4);
         if (raceHudPage == 2) {
             messageDuration = 0x1F4;
         
-        func_800E4624(D_80125314, messageDuration);} else {
+        initCameraChannel(D_80125314, messageDuration);} else {
             messageDuration = 0x12C;
         
-        func_800E4624(D_80125314, messageDuration);}
-        func_800E4624(D_80125328, 0x800);
-        func_800E4540(D_80125280);
+        initCameraChannel(D_80125314, messageDuration);}
+        initCameraChannel(D_80125328, 0x800);
+        updateCameraChannels(cameraState);
     }
     if (frameTimerS16 == 3) {
         if ((raceHudPage / 10) == 2) {
             unusedA2 = 0x12C;
-          setRacerTrackProbes(D_80125280, 0x12C, unusedA2, 0x578, 0x46);
+          setRacerTrackProbes(cameraState, 0x12C, unusedA2, 0x578, 0x46);
         } else {
             unusedA2 = 0xFA;
-          setRacerTrackProbes(D_80125280, 0x12C, unusedA2, 0x578, 0x46);
+          setRacerTrackProbes(cameraState, 0x12C, unusedA2, 0x578, 0x46);
         }
     }
     if (frameTimerS16 == 0x50) {
-        setRacerTrackProbes(D_80125280, 0, 0x320, 0, 0x46);
+        setRacerTrackProbes(cameraState, 0, 0x320, 0, 0x46);
     }
     isPastStart = frameTimerS16 < 0x81;
     if (isPastStart == 0) {

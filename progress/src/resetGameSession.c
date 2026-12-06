@@ -100,7 +100,7 @@ extern s8 D_800AD1A0;
 extern s8 D_800AD1B0;
 extern s16 D_800AD1D0;
 extern s8 D_800AD20E;
-extern M2C_UNK D_80125280;
+extern M2C_UNK cameraState;
 extern s32 D_80132840;
 extern s32 D_801328C0;
 
@@ -139,7 +139,7 @@ void resetGameSession(void) {
     func_80052620();
     func_80044E8C();
     func_80068B60();
-    func_800E3B00(&D_80125280);
+    func_800E3B00(&cameraState);
     func_8005E910();
     func_8006D630();
     resetDrawLists();
@@ -160,7 +160,7 @@ void resetGameSession(void) {
     func_800CEDE0();
     startRaceHudPageSound(raceHudPage);
     func_800E4C68();
-    func_80047674(&D_80125280);
+    func_80047674(&cameraState);
     initRaceStage(raceHudPage);
     if (altSoundMode != 0) {
         snapshotRaceHudEntries();

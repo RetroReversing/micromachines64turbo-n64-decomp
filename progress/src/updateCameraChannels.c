@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_800E45B8(void *, void *);                  /* extern */
 
-void func_800E4540(void *arg0) {
+void updateCameraChannels(void *arg0) {
     M2C_FIELD(arg0, u16 *, 0xBC) = (u16) (M2C_FIELD(arg0, u16 *, 0xBC) + 1);
     if (M2C_FIELD(arg0, u8 *, 0x90) != 0) {
         M2C_FIELD(arg0, s32 *, 0x70) = func_800E45B8(arg0 + 0x80, arg0);

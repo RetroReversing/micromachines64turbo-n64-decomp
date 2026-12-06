@@ -29,7 +29,7 @@ extern Slot_800B8584 scriptSlotActive[];
 extern s32 D_800B8594;
 extern u8 D_800B8640;
 extern s8 D_80100669;
-extern s32 D_80125280;
+extern s32 cameraState;
 extern s32 D_80125298;
 extern u8 D_801252E6;
 extern s32 raceObjects;
@@ -247,7 +247,7 @@ void runSequenceStep(void)
       }
 
       case 8:
-        setRacerTrackProbes(&D_80125280, *((s16 *) (((char *) temp_s3) + 2)), *((s16 *) (((char *) temp_s3) + 4)), *((s16 *) (((char *) temp_s3) + 6)), (s32) (*((s16 *) (((char *) temp_s3) + 8))));
+        setRacerTrackProbes(&cameraState, *((s16 *) (((char *) temp_s3) + 2)), *((s16 *) (((char *) temp_s3) + 4)), *((s16 *) (((char *) temp_s3) + 6)), (s32) (*((s16 *) (((char *) temp_s3) + 8))));
         return;
 
       case 9:
@@ -259,7 +259,7 @@ void runSequenceStep(void)
         return;
 
       case 11:
-        func_800E428C(&D_80125280, *((s16 *) (((char *) temp_s3) + 2)), *((s16 *) (((char *) temp_s3) + 4)), *((s16 *) (((char *) temp_s3) + 6)));
+        func_800E428C(&cameraState, *((s16 *) (((char *) temp_s3) + 2)), *((s16 *) (((char *) temp_s3) + 4)), *((s16 *) (((char *) temp_s3) + 6)));
         return;
 
       case 13:

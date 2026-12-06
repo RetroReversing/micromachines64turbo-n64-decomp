@@ -34,7 +34,7 @@ extern s8 D_80100669;
 extern u8 D_80108740;
 extern s32 raceStartGateSlot;
 extern s32 D_8012509C;
-extern s32 D_80125280;
+extern s32 cameraState;
 extern s32 D_80125298;
 extern s32 D_801252F4;
 extern s32 D_802028C2;
@@ -71,7 +71,7 @@ void func_800CF388(void *arg0) {
         var_a1 = (*(s32 *)((s8 *)temp_s0 + 0)) / 0x100;
         var_a2 = (*(s32 *)((s8 *)temp_s0 + 4)) / 0x100;
         var_a3 = (*(s32 *)((s8 *)temp_s0 + 8));
-        func_800E4640(&D_80125280, var_a1, var_a2, var_a3 / 0x100);
+        func_800E4640(&cameraState, var_a1, var_a2, var_a3 / 0x100);
         func_8006EFB0(temp_s0);
         (*(s32 *)((s8 *)temp_s0 + 0x1F4)) = (s32) D_80094190;
         (*(u8 *)((s8 *)var_s4 + 0x14)) = 1U;

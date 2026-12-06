@@ -9,7 +9,7 @@ extern s8 sequenceTweenBusy;
 extern s8 D_80100669;
 extern s8 D_8010066A;
 extern s32 leashRadius;
-extern s32 D_80125280;
+extern s32 cameraState;
 typedef struct { s32 v[3]; } Vec3_2E210;
 extern Vec3_2E210 D_8022E210;
 extern f32 D_8022E21C;
@@ -107,7 +107,7 @@ inline static s8 *inline_fn()
         D_8010066A = 1;
         leashRadius = 0xA;
         func_800E4640(camera, cameraOffset[0], cameraOffset[1], cameraOffset[2]);
-        setRacerTrackProbes(&D_80125280, *((s16 *) (((char *) (&D_80244042)) + 0)), *((s16 *) (((char *) (&D_80244042)) + 2)), *((s16 *) (((char *) (&D_80244042)) + (-2))), 1);
+        setRacerTrackProbes(&cameraState, *((s16 *) (((char *) (&D_80244042)) + 0)), *((s16 *) (((char *) (&D_80244042)) + 2)), *((s16 *) (((char *) (&D_80244042)) + (-2))), 1);
     } else {
         temp_a0 = 0x1E;
         if (D_802440B4 == 0) {

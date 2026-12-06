@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800E4540(void *);                      /* extern */
-s32 func_800E4624(void *, s16);                     /* extern */
+M2C_UNK updateCameraChannels(void *);                      /* extern */
+s32 initCameraChannel(void *, s16);                     /* extern */
 
 void func_800E428C(void *arg0, s16 arg1, s16 arg2, s16 arg3) {
-    M2C_FIELD(arg0, s32 *, 0x70) = func_800E4624(arg0 + 0x80, arg1);
-    M2C_FIELD(arg0, s32 *, 0x10) = func_800E4624(arg0 + 0x94, arg2);
-    M2C_FIELD(arg0, s32 *, 0x6C) = func_800E4624(arg0 + 0xA8, arg3);
-    func_800E4540(arg0);
+    M2C_FIELD(arg0, s32 *, 0x70) = initCameraChannel(arg0 + 0x80, arg1);
+    M2C_FIELD(arg0, s32 *, 0x10) = initCameraChannel(arg0 + 0x94, arg2);
+    M2C_FIELD(arg0, s32 *, 0x6C) = initCameraChannel(arg0 + 0xA8, arg3);
+    updateCameraChannels(arg0);
 }

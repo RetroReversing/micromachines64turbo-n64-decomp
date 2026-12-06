@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800E4540(void *);                      /* extern */
-M2C_UNK func_800E4624(void *, M2C_UNK);             /* extern */
+M2C_UNK updateCameraChannels(void *);                      /* extern */
+M2C_UNK initCameraChannel(void *, M2C_UNK);             /* extern */
 extern s32 raceMode;
 extern s8 D_80100669;
 extern s8 D_8010066A;
@@ -40,9 +40,9 @@ void func_800E3B00(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x67) = 1;
     M2C_FIELD(arg0, s8 *, 0x68) = 1;
     M2C_FIELD(arg0, s8 *, 0x69) = 0;
-    func_800E4624(arg0 + 0x80, 0);
-    func_800E4624(arg0 + 0x94, 0x3E8);
-    func_800E4624(arg0 + 0xA8, 0);
+    initCameraChannel(arg0 + 0x80, 0);
+    initCameraChannel(arg0 + 0x94, 0x3E8);
+    initCameraChannel(arg0 + 0xA8, 0);
     D_80100669 = 0;
     D_8010066A = 0;
     if (raceMode == 1) {
@@ -56,7 +56,7 @@ void func_800E3B00(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0xC0) = (s32) (M2C_FIELD(arg0, s32 *, 8) - M2C_FIELD(arg0, s32 *, 0x18));
     M2C_FIELD(arg0, s32 *, 0xC4) = (s32) (M2C_FIELD(arg0, s32 *, 0xC) - M2C_FIELD(arg0, s32 *, 0x1C));
     M2C_FIELD(arg0, s32 *, 0xC8) = (s32) (M2C_FIELD(arg0, s32 *, 0x10) - M2C_FIELD(arg0, s32 *, 0x20));
-    func_800E4540(arg0);
+    updateCameraChannels(arg0);
     M2C_FIELD(&D_80100670, s16 *, 0) = 0;
     M2C_FIELD(&D_80100670, s16 *, 2) = 0;
 }

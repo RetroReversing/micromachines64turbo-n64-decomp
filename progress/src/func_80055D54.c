@@ -16,7 +16,7 @@ s32 playSfxAtPosition(s32, s16, s32, void *); /* extern */
 s32 func_80038B58(void *);                      /* extern */
 s32 func_800D0AF0(void *);                      /* extern */
 s32 setRacerTrackProbes(s32 *, s32, s32, s32, s32); /* extern */
-extern s32 D_80125280;
+extern s32 cameraState;
 static inline short __repair_store_halfword(int x){x=(unsigned int)x<<16;x=(int)x>>16;return x;}
 
 
@@ -43,7 +43,7 @@ void func_80055D54(void *arg0) {
     temp_v0 = (*(u16 *)((s8 *)arg0 + 0x16C));
     (*(u16 *)((s8 *)arg0 + 0x16A)) = temp_v0;
     if ((s16) temp_v0 < -0x1770) {
-        setRacerTrackProbes(&D_80125280, 0x320, 0x320, 0x200, 0x46);
+        setRacerTrackProbes(&cameraState, 0x320, 0x320, 0x200, 0x46);
         func_800D0AF0(arg0);
         playSfxAtPosition(4, 0, 0x80, arg0 + 0xD4);
     }

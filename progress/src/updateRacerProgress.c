@@ -42,7 +42,7 @@ extern s32 racerSlotCount;
 extern u8 D_800B3020[];
 extern s32 maxGridCellValue;
 extern s8 countdownBeepReady;
-extern M2C_UNK D_80125280;
+extern M2C_UNK cameraState;
 extern M2C_UNK func_8003EF4C;
 extern M2C_UNK func_800D17AC;
 
@@ -126,7 +126,7 @@ extern M2C_UNK func_800D17AC;
                                     spawnRaceMessage(0);
                                     func_800D07F8(0x19A, (s32) &func_800D17AC, 0);
                                     func_800D07F8(0x1A4, (s32) &func_8003EF4C, 0);
-                                    setRacerTrackProbes(&D_80125280, 0x190, 0x190, 0x200, 0x78);
+                                    setRacerTrackProbes(&cameraState, 0x190, 0x190, 0x200, 0x78);
                                     func_80040628(arg0);
                                 }
                             } else {

@@ -25,7 +25,7 @@ extern s32 raceMode;
 extern u8 altSoundMode;
 extern s32 D_80094190;
 extern s32 currentRacerIndex;
-extern char D_80125280[];
+extern char cameraState[];
 extern struct { s32 value; } D_801252EC;
 extern char raceObjects[];
 extern char D_80208308[];
@@ -46,7 +46,7 @@ extern char D_802083F0[];
             posX += 0xFF;
         }
         posY = (*(s32 *)((s8 *)racer + 4));
-        func_800E4640(D_80125280, posX >> 8, posY / 0x100, ((*(s32 *)((s8 *)racer + 8))) / 0x100);
+        func_800E4640(cameraState, posX >> 8, posY / 0x100, ((*(s32 *)((s8 *)racer + 8))) / 0x100);
         func_8006EFB0(racer);
         (*(s32 *)((s8 *)racer + 0x1F4)) = (s32) D_80094190;
         (*(u8 *)((s8 *)message + 0xE)) = 1U;

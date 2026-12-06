@@ -24,7 +24,7 @@ extern s32 currentRacerIndex;
 extern s32 racerSlotCount;
 extern u8 gridPlacementPending;
 extern s8 D_80100669;
-extern s32 D_80125280;
+extern s32 cameraState;
 extern s32 D_801252F4;
 extern s32 func_80054B20;
 
@@ -78,7 +78,7 @@ block_15:
                         posX = (*(s32 *)((s8 *)racer + 0)) / 0x100;
                         posY = (*(s32 *)((s8 *)racer + 4)) / 0x100;
                         posZ = (*(s32 *)((s8 *)racer + 8)) / 0x100;
-                        func_800E4640(&D_80125280, posX, posY, posZ);
+                        func_800E4640(&cameraState, posX, posY, posZ);
                     } else if ((*(s16 *)((s8 *)racer + 0x216)) < racerSlotCount) {
                         D_80100669 = 1;
                     }

@@ -15,7 +15,7 @@ s32 updateObjectList();
 s32 runDrawList();
 s32 updateCameraAngles();
 s32 func_800E3E90();
-s32 func_800E4540();
+s32 updateCameraChannels();
 s32 func_8012DF4C();
 extern s32 D_800932A0;
 extern u8 cameraAssistEnabled;
@@ -23,7 +23,7 @@ extern s8 D_800AD1A0;
 extern char D_800AD1B8[];
 extern u16 D_800AD1D0;
 extern u8 D_800C2EB4;
-extern char D_80125280[];
+extern char cameraState[];
 
 void func_8002D950(void) {
     s32 var_s0;
@@ -43,15 +43,15 @@ char __repair_stack_padding[8];
             if (cameraAssistEnabled != 0) {
                 updateCameraAssistSway();
             }
-            updateCameraFocus(D_80125280);
-            func_800E4540(D_80125280);
+            updateCameraFocus(cameraState);
+            updateCameraChannels(cameraState);
             var_s0 += 1;
             func_80040C44();
             D_800AD1D0 += 1;
         } while (var_s0 < D_800932A0);
     }
-    updateCameraAngles(D_80125280);
-    func_800E3E90(D_80125280, D_800AD1B8);
+    updateCameraAngles(cameraState);
+    func_800E3E90(cameraState, D_800AD1B8);
     updateRaceCountdownSfx();
     if (D_800C2EB4 != 0) {
         updateWobble();
