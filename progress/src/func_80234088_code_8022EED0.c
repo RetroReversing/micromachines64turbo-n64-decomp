@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_8002AFA0(void);                     /* extern */
 M2C_UNK func_8002B31C(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
-M2C_UNK func_8002B7C4(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
+M2C_UNK emitTiledRectGrid(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK *, s32); /* extern */
 M2C_UNK func_8004DD60();                            /* extern */
 M2C_UNK func_8022F48C_code_8022EED0();              /* extern */
 M2C_UNK func_8022FE80_code_8022EED0();              /* extern */
@@ -77,5 +77,5 @@ block_4:
     if ((M2C_FIELD(gameState, u8 *, 0x73) == 0) || (D_80246150 != 0)) {
         func_80233F64_code_8022EED0();
     }
-    func_8002B7C4(0x60, 0x20, 0xD0, 0xF, &D_30750D0, 1);
+    emitTiledRectGrid(0x60, 0x20, 0xD0, 0xF, &D_30750D0, 1);
 }

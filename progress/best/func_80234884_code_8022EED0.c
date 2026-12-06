@@ -1,5 +1,5 @@
 s32 func_8002B4CC(s32, s32, s32, s32, s32, s32);
-s32 func_8002B7C4(s32, s32, s32, s32, s32 *, s32);
+s32 emitTiledRectGrid(s32, s32, s32, s32, s32 *, s32);
 s32 func_8002C0E4(s32 *);
 s32 playSfx();
 s32 func_80031F0C(s32);
@@ -324,7 +324,7 @@ void func_80234884_code_8022EED0(s32 arg0)
         D_8024C2DC = 0;
       }
         func_800EA940(0);
-        func_8002B7C4(0x140, 0xF0, 0, 0, &D_803DA800, 0);
+        emitTiledRectGrid(0x140, 0xF0, 0, 0, &D_803DA800, 0);
         if (D_80257AE8() & 0xFF)
       {
         func_80031F38(0x40);
