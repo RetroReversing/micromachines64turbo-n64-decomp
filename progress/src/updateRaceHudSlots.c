@@ -8,7 +8,7 @@ s32 func_800E8B6C(s32);
 void *getHudString(s16);
 M2C_UNK emitRacerDisplayList(void *, M2C_UNK, M2C_UNK);
 void func_8022489C_code_80222D60(void *, s16, s16);
-void func_80224D84_code_80222D60(s32, void *, M2C_UNK);
+void drawMenuCursor(s32, void *, M2C_UNK);
 void func_80225034_code_80222D60(void *, s32, s32);
 extern M2C_UNK slotTable;
 extern M2C_UNK D_800BBC00;
@@ -99,7 +99,7 @@ static inline int repair_nonzero(int value) { return value != 0; }
           }
           func_80225034_code_80222D60(dst, highlight, 0x1000);
         }
-        func_80224D84_code_80222D60(func_800E8B6C(entryIndex), (void *)((s8 *)&D_800BBC00 + (entryIndex * 0x38)), 0x7FF);
+        drawMenuCursor(func_800E8B6C(entryIndex), (void *)((s8 *)&D_800BBC00 + (entryIndex * 0x38)), 0x7FF);
     }
     return func_800E6A94() & 0xFF;
 }

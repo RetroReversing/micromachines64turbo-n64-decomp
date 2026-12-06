@@ -34,17 +34,17 @@ extern u16 D_800BD2A0;
 extern s8 D_800BD2A2;
 extern M2C_UNK D_800BD2D0;
 extern M2C_UNK D_800BD2F0;
-extern M2C_UNK D_800BD2F8;
-extern s32 D_800BD2FC;
+extern M2C_UNK countdownSfxArmed;
+extern s32 countdownTargetTime;
 extern s32 D_800BD310;
 extern s32 D_800BD314;
-extern s8 D_800BD318;
-extern s8 D_800BD340;
-extern s8 D_800BD341;
+extern s8 countdownSfxDone;
+extern s8 blinkLevel;
+extern s8 blinkRising;
 extern s16 D_800BD342;
 extern M2C_UNK D_800BD350;
 extern s8 D_800BD389;
-extern s8 D_800BD38A;
+extern s8 raceStopwatchRunning;
 extern s64 D_800BD2F8_S64;
 
 void func_800665A8(s32 arg0, s32 arg1) {
@@ -52,16 +52,16 @@ void func_800665A8(s32 arg0, s32 arg1) {
     s32 var_v0;
     u8 temp_s0;
 
-    D_800BD38A = 0;
+    raceStopwatchRunning = 0;
     M2C_FIELD(&D_800BD350, s8 *, 0) = 0;
     M2C_FIELD(&D_800BD350, s8 *, 1) = 0;
     M2C_FIELD(&D_800BD350, s8 *, 2) = 0;
     M2C_FIELD(&D_800BD350, s8 *, 3) = 0;
-    D_800BD340 = 0x32;
-    D_800BD341 = 1;
+    blinkLevel = 0x32;
+    blinkRising = 1;
     *(s64 *) &D_800BD310 = 0;
     D_800BD2A2 = 0;
-    D_800BD318 = 0;
+    countdownSfxDone = 0;
     D_800BD389 = 0;
     D_800BD342 = 0;
     func_80065A08(&D_800BD2D0);
@@ -77,8 +77,8 @@ void func_800665A8(s32 arg0, s32 arg1) {
     func_800668D0(0, 0);
     if (altSoundMode != 0) {
         temp_v0 = func_80059264();
-        *(s64 *)&D_800BD2F8 = (s64)temp_v0;
-        if ((*(s32 *)&D_800BD2F8 != 0) || (D_800BD2FC != 0x7FFFFFFF)) {
+        *(s64 *)&countdownSfxArmed = (s64)temp_v0;
+        if ((*(s32 *)&countdownSfxArmed != 0) || (countdownTargetTime != 0x7FFFFFFF)) {
             func_80065AD8(&D_800BD2F0);
         }
     }

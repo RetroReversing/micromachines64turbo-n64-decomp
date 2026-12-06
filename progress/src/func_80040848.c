@@ -10,7 +10,7 @@ extern u8 D_8009418D;
 extern s32 D_80097430;
 extern u32 D_800AD1A8;
 extern s32 racerSlotCount;
-extern s8 D_800BD39E;
+extern s8 countdownBeepReady;
 extern u8 D_800BD3A0[];
 extern s16 D_800BD3A2;
 extern s8 D_80100669;
@@ -45,7 +45,7 @@ void func_80040848(void *arg0)
     }
     else
     {
-      D_800BD39E = 0;
+      countdownBeepReady = 0;
       func_80066D1C();
       {
         s32 a = *((s16 *) (((s8 *) D_800BD3A0) + 0));

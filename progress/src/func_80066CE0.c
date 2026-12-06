@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80065A08(M2C_UNK *);                   /* extern */
-extern M2C_UNK D_800BD2B0;
+extern M2C_UNK raceStopwatch;
 extern s8 D_800BD388;
-extern s8 D_800BD38A;
+extern s8 raceStopwatchRunning;
 
 void func_80066CE0(void) {
-    func_80065A08(&D_800BD2B0);
-    D_800BD38A = 1;
+    func_80065A08(&raceStopwatch);
+    raceStopwatchRunning = 1;
     D_800BD388 = 0;
 }

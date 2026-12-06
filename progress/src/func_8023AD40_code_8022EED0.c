@@ -18,7 +18,7 @@ M2C_UNK drawHudText(s32, u8 *, M2C_UNK);          /* extern */
 s32 func_800E6A94();                                /* extern */
 s32 getHudString(M2C_UNK);                         /* extern */
 M2C_UNK func_8022489C_code_80222D60(u8 *, M2C_UNK, s16); /* extern */
-M2C_UNK func_80224D84_code_80222D60(s32, u8 *, M2C_UNK); /* extern */
+M2C_UNK drawMenuCursor(s32, u8 *, M2C_UNK); /* extern */
 M2C_UNK func_80225034_code_80222D60(u8 *, s32, M2C_UNK); /* extern */
 extern void *gameState;
 extern u8 D_800BBBE1;
@@ -38,7 +38,7 @@ s32 func_8023AD40_code_8022EED0(void) {
     drawHudText(getHudString(0xC6), __base_D_800BBBE1 - 0x91, 1);
     { u8 *__fence___base_D_800BBBE1; do { __fence___base_D_800BBBE1 = __base_D_800BBBE1; } while (0); func_80225034_code_80222D60(__fence___base_D_800BBBE1 - 0x71, M2C_FIELD(gameState, u8 *, 0x6F) == 1, 0x1800); }
     { u8 *__fence___base_D_800BBBE1; do { __fence___base_D_800BBBE1 = __base_D_800BBBE1; } while (0); func_80225034_code_80222D60(__fence___base_D_800BBBE1 - 0x39, M2C_FIELD(gameState, u8 *, 0x6F) == 3, 0x1800); }
-    func_80224D84_code_80222D60(getHudString(0xC7), __base_D_800BBBE1 - 0x71, 1);
-    func_80224D84_code_80222D60(getHudString(0xC8), __base_D_800BBBE1 - 0x39, 1);
+    drawMenuCursor(getHudString(0xC7), __base_D_800BBBE1 - 0x71, 1);
+    drawMenuCursor(getHudString(0xC8), __base_D_800BBBE1 - 0x39, 1);
     return func_800E6A94() & 0xFF;
 }

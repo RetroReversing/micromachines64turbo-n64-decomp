@@ -6,7 +6,7 @@ u64 osGetTime(void);
 extern f64 D_80027178;
 extern u8 D_800BD389;
 
-void func_80065D74(void *arg0) {
+void updateRaceStopwatch(void *arg0) {
   u64 t;
   f64 v1, v0, base;
   s64 ret;

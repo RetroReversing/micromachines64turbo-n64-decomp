@@ -7,7 +7,7 @@ s32 func_80040C44();
 s32 func_80047418();
 s32 updateRaceSequence();
 s32 func_8005EA88();
-s32 func_800669B4();
+s32 updateRaceCountdownSfx();
 s32 updateHudMessages();
 s32 func_8006CA40();
 s32 func_800CEAB0();
@@ -52,7 +52,7 @@ char __repair_stack_padding[8];
     }
     func_800E3C3C(D_80125280);
     func_800E3E90(D_80125280, D_800AD1B8);
-    func_800669B4();
+    updateRaceCountdownSfx();
     if (D_800C2EB4 != 0) {
         func_8006CA40();
     }

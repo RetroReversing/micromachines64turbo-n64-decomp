@@ -3,7 +3,7 @@ void drawHudText(s8 *, s8 *, s32);
 s32 func_800E6A94();
 s8 *getHudString(s32);
 s32 func_800EABB0(s32, s32, s32, s32);
-s32 func_80224D84_code_80222D60(s8 *, void *, s32);
+s32 drawMenuCursor(s8 *, void *, s32);
 s32 func_80225034_code_80222D60(void *, u8, s32);
 s32 func_80225150_code_80222D60(u16);
 s32 func_8022517C_code_80222D60(s32);
@@ -107,8 +107,8 @@ s32 drawRaceStandings(void) {
         func_80225034_code_80222D60((s8 *)&selectCursor - 0x272, *((u8 *)((s8 *)&selectCursor + 0x11)) == 0, 0x1800);
         func_80225034_code_80222D60((s8 *)&selectCursor - 0x2AA, *((u8 *)((s8 *)&selectCursor + 0x11)), 0x1800);
         drawHudText(getHudString(0x55), (s8 *)&selectCursor - 0x23A, 0);
-        func_80224D84_code_80222D60(getHudString(3), (s8 *)&selectCursor - 0x272, 0);
-        func_80224D84_code_80222D60(getHudString(2), (s8 *)&selectCursor - 0x2AA, 0);
+        drawMenuCursor(getHudString(3), (s8 *)&selectCursor - 0x272, 0);
+        drawMenuCursor(getHudString(2), (s8 *)&selectCursor - 0x2AA, 0);
         {
             u8 *base = gameState;
             if ((base + *(u16 *)&selectCursor)[0x8F] & 0x80)

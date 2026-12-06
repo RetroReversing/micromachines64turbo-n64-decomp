@@ -19,7 +19,7 @@ s32 func_800E6A94();                                /* extern */
 s32 getHudString(M2C_UNK);                         /* extern */
 M2C_UNK func_800EA940(M2C_UNK);                     /* extern */
 M2C_UNK func_8022489C_code_80222D60(void *, M2C_UNK, s16); /* extern */
-M2C_UNK func_80224D84_code_80222D60(M2C_UNK *, void *, M2C_UNK); /* extern */
+M2C_UNK drawMenuCursor(M2C_UNK *, void *, M2C_UNK); /* extern */
 M2C_UNK func_80225034_code_80222D60(void *, M2C_UNK, M2C_UNK); /* extern */
 extern u8 D_800BBBA9[];
 extern M2C_UNK D_8022E5B0;
@@ -33,7 +33,7 @@ s32 func_80238510_code_8022EED0(void) {
     func_8022489C_code_80222D60(D_800BBBA9 - 0x39, 0, temp_s0);
     setHudElementPos(D_800BBBA9 - 0x59, temp_s0, 0);
     func_80225034_code_80222D60(D_800BBBA9 - 0x39, 1, 0x1800);
-    func_80224D84_code_80222D60(&D_8022E5B0, D_800BBBA9 - 0x39, 1);
+    drawMenuCursor(&D_8022E5B0, D_800BBBA9 - 0x39, 1);
     do { base = D_800BBBA9; } while (0);
     *(volatile s8 *)(base - 0x3A) = 0;
     drawHudText(getHudString(0xF4), base - 0x59, 1);

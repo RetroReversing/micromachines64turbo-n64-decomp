@@ -43,7 +43,7 @@ void func_800FEE54_code_800F784C();
 void func_800FEE80_code_800F784C();
 void func_800FEEAC_code_800F784C();
 void func_8022489C_code_80222D60();
-s32 func_80224D84_code_80222D60();
+s32 drawMenuCursor();
 s32 func_80225034_code_80222D60();
 s32 sprintf();
 extern s32 D_80093278;
@@ -342,11 +342,11 @@ block_87:
         func_80225034_code_80222D60(raceHudBase + 0x1D8, M2C_FIELD(raceHudBase, u16 *, 0x898) == 0xE, 0x1800);
         func_80225034_code_80222D60(raceHudBase + 0x210, M2C_FIELD(raceHudBase, u16 *, 0x898) == 0xF, 0x1800);
         func_80225034_code_80222D60(raceHudBase + 0x248, M2C_FIELD(raceHudBase, u16 *, 0x898) == 0x10, 0x1800);
-        func_80224D84_code_80222D60(D_800CDFA0, raceHudBase + 0x168, 0);
-        func_80224D84_code_80222D60(D_800CDFA4, raceHudBase + 0x1A0, 0);
-        func_80224D84_code_80222D60(D_800CDFA8, raceHudBase + 0x1D8, 0);
-        func_80224D84_code_80222D60(D_800CDFAC, raceHudBase + 0x210, 0);
-        func_80224D84_code_80222D60(D_800CDFB0, raceHudBase + 0x248, 0);
+        drawMenuCursor(D_800CDFA0, raceHudBase + 0x168, 0);
+        drawMenuCursor(D_800CDFA4, raceHudBase + 0x1A0, 0);
+        drawMenuCursor(D_800CDFA8, raceHudBase + 0x1D8, 0);
+        drawMenuCursor(D_800CDFAC, raceHudBase + 0x210, 0);
+        drawMenuCursor(D_800CDFB0, raceHudBase + 0x248, 0);
         temp_s0 = gameState;
         if (M2C_FIELD(temp_s0, u8 *, 0x70) == 3) {
             if (M2C_FIELD(temp_s0, u8 *, 0x6F) == 1) {

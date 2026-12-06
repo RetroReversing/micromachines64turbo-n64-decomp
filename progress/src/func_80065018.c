@@ -27,14 +27,14 @@ extern s32 D_80097430;
 extern char D_80097448[];
 extern void *gfxCursor;
 extern u8 D_800BD2A2;
-extern char D_800BD2B0[];
+extern char raceStopwatch[];
 extern char D_800BD2D0[];
 extern char D_800BD2F0[];
-extern s32 D_800BD2F8;
-extern s32 D_800BD2FC;
+extern s32 countdownSfxArmed;
+extern s32 countdownTargetTime;
 extern u8 D_800BD319;
-extern u8 D_800BD31A;
-extern s16 D_800BD31C;
+extern u8 fadeActive;
+extern s16 fadeLevel;
 extern s16 D_800BD33E;
 extern u8 D_800BD350;
 extern u8 D_800BD351;
@@ -141,13 +141,13 @@ void func_80065018(void)
   *((s32 *) (((s8 *) temp_v0_2) + 0)) = 0xE7000000;
   *((s32 *) (((s8 *) temp_v0_2) + 4)) = 0;
   var_s1 = 0x14;
-  if (D_800BD31A == 1)
+  if (fadeActive == 1)
   {
-    func_80063698(D_800BD33E, (s16) (D_800BD31C * 0xE));
+    func_80063698(D_800BD33E, (s16) (fadeLevel * 0xE));
   }
   if (D_80093264 != 1)
   {
-    drawRaceTimeHud(D_800BD2B0, 0xAF, 0x14);
+    drawRaceTimeHud(raceStopwatch, 0xAF, 0x14);
     var_s1 = 0x2D;
     if (D_800BD2A2 == 1)
     {
@@ -167,7 +167,7 @@ void func_80065018(void)
 
   }
 
-  if ((altSoundMode != 0) && ((D_800BD2F8 != 0) || (D_800BD2FC != 0x7FFFFFFF)))
+  if ((altSoundMode != 0) && ((countdownSfxArmed != 0) || (countdownTargetTime != 0x7FFFFFFF)))
   {
     temp_v1_10 = (*((M2CCommandPair **) (&gfxCursor)))++;
     *((s32 *) (((s8 *) temp_v1_10) + 0)) = 0xFD100000;

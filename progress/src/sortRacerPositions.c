@@ -5,7 +5,7 @@ extern char D_802082D8[];
 extern char D_802082E6[];
 extern char D_802082EA[];
 
-void func_80065FCC(void) {
+void sortRacerPositions(void) {
 
     s32 temp_a0;
     s32 temp_a3;

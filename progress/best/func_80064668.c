@@ -5,7 +5,7 @@ extern struct
 {
   void *block;
 } gfxCursor;
-extern u8 D_800BD340;
+extern u8 blinkLevel;
 extern char D_800BD390[];
 typedef struct 
 {
@@ -75,7 +75,7 @@ void func_80064668(s32 arg0, s32 arg1)
   temp_v1_10 = (u32) gfxCursor.block;
   gfxCursor.block = ((void *) temp_v1_10) + 8;
   *((s32 *) (((s8 *) ((void *) temp_v1_10)) + 0)) = 0xFA000000;
-  *((s32 *) (((s8 *) ((void *) temp_v1_10)) + 4)) = (s32) (D_800BD340 | 0x96FF9600);
+  *((s32 *) (((s8 *) ((void *) temp_v1_10)) + 4)) = (s32) (blinkLevel | 0x96FF9600);
   temp_v1_4 = gfxCursor.block;
   gfxCursor.block = temp_v1_4 + 8;
   *((s32 *) (((s8 *) temp_v1_4) + 0)) = 0xFD900000;

@@ -4,7 +4,7 @@ s32 drawHudText(s32 *, s32 *, s32);
 s32 func_800596B8(void *, s32);
 s32 *getHudString(s32);
 s32 func_8022489C_code_80222D60(s32 *, s16, s32);
-s32 func_80224D84_code_80222D60(s32 *, u8 *, s32);
+s32 drawMenuCursor(s32 *, u8 *, s32);
 s32 func_80225034_code_80222D60(u8 *, u8, s32);
 s32 sprintf();
 extern s32 gameState;
@@ -87,10 +87,10 @@ void func_80238C30_code_8022EED0(void)
         func_8022489C_code_80222D60(&D_800BBD90, temp_a1, 0);
         func_80225034_code_80222D60((&D_800BBF07.unk6) - 0x1B5, D_800BBF07.unk6, 0x1800);
         func_80225034_code_80222D60((&D_800BBF07.unk6) - 0x17D, D_800BBF07.unk6 == 0, 0x1800);
-        func_80224D84_code_80222D60(&D_80247AC8, (&D_800BBF07.unk6) - 0x1B5, 0x7FF);
+        drawMenuCursor(&D_80247AC8, (&D_800BBF07.unk6) - 0x1B5, 0x7FF);
         var_a0 = getHudString(0xF7);
         var_a1 = (&D_800BBF07.unk6) - 0x17D;
-      func_80224D84_code_80222D60(var_a0, var_a1, 0x7FF);
+      drawMenuCursor(var_a0, var_a1, 0x7FF);
 
         return;
 
@@ -125,11 +125,11 @@ void func_80238C30_code_8022EED0(void)
 
 }
 
-        func_80224D84_code_80222D60(&D_8022E660, &D_800BBCB0, 0x7FF);
-        func_80224D84_code_80222D60(&D_8022E664, &D_800BBCE8, 0x7FF);
+        drawMenuCursor(&D_8022E660, &D_800BBCB0, 0x7FF);
+        drawMenuCursor(&D_8022E664, &D_800BBCE8, 0x7FF);
         var_a0 = &D_8022E668;
         var_a1 = &D_800BBD20;
-        func_80224D84_code_80222D60(var_a0, var_a1, 0x7FF);
+        drawMenuCursor(var_a0, var_a1, 0x7FF);
 
         return;
 
@@ -159,10 +159,10 @@ void func_80238C30_code_8022EED0(void)
 
       }
 
-        func_80224D84_code_80222D60(&D_8022E668, &D_800BBDC8, 0x7FF);
+        drawMenuCursor(&D_8022E668, &D_800BBDC8, 0x7FF);
         var_a0 = &D_8022E6B4;
         var_a1 = &D_800BBE00;
-        func_80224D84_code_80222D60(var_a0, var_a1, 0x7FF);
+        drawMenuCursor(var_a0, var_a1, 0x7FF);
 
         return;
 
@@ -208,10 +208,10 @@ void func_80238C30_code_8022EED0(void)
         func_8022489C_code_80222D60(&D_800BBC08, temp_a1, 0);
         func_80225034_code_80222D60((&D_800BBF07.unk6) - 0x33D, D_800BBF07.unk6, 0x1800);
         func_80225034_code_80222D60((&D_800BBF07.unk6) - 0x305, D_800BBF07.unk6 == 0, 0x1800);
-        func_80224D84_code_80222D60(getHudString(2), (&D_800BBF07.unk6) - 0x33D, 0x7FF);
+        drawMenuCursor(getHudString(2), (&D_800BBF07.unk6) - 0x33D, 0x7FF);
         var_a0 = getHudString(3);
         var_a1 = (&D_800BBF07.unk6) - 0x305;
-        func_80224D84_code_80222D60(var_a0, var_a1, 0x7FF);
+        drawMenuCursor(var_a0, var_a1, 0x7FF);
 
         return;
 
@@ -231,11 +231,11 @@ void func_80238C30_code_8022EED0(void)
         drawHudText(temp_s3 + 1, (&D_800BBF07.unk0) - 0x377, 0x7FD);
         sprintf((&D_800BBF07.unk0) - 0xCB, getHudString(0x4D), (*temp_s2) + 1);
         drawHudText((&D_800BBF07.unk0) - 0xCB, ((&D_800BBF07.unk0) + 6) - 0x39D, 0x7FD);
-        func_80224D84_code_80222D60(getHudString(0xBA), (&D_800BBF07.unk0) - 0x2C7, 0x7FF);
+        drawMenuCursor(getHudString(0xBA), (&D_800BBF07.unk0) - 0x2C7, 0x7FF);
         var_a0 = getHudString(0xDE);
         var_a1 = (&D_800BBF07.unk0) - 0x28F;
       {
-        func_80224D84_code_80222D60(var_a0, var_a1, 0x7FF);
+        drawMenuCursor(var_a0, var_a1, 0x7FF);
         return;
       }
 

@@ -14,7 +14,7 @@ s32 drawHudText(void *, void *, s32);
 s32 func_800E6A94(void);
 void *getHudString(s32);
 s32 func_8022489C_code_80222D60(void *, s16, s32);
-s32 func_80224D84_code_80222D60(void *, void *, s32);
+s32 drawMenuCursor(void *, void *, s32);
 s32 func_80225034_code_80222D60(void *, s32, s32);
 s32 sprintf(void *, void *, void *, s32);
 
@@ -51,13 +51,13 @@ body:
     do {
         func_8022489C_code_80222D60(D_800BBB90 + i * 56, temp_s3, 0);
         func_80225034_code_80222D60(D_800BBB90 + i * 56, *(s32 *)(D_800BBB90 + 0x254) == i, 0x1800);
-        func_80224D84_code_80222D60(D_801254A0 + i * 40, D_800BBB90 + i * 56, 0);
+        drawMenuCursor(D_801254A0 + i * 40, D_800BBB90 + i * 56, 0);
         i++;
     } while (i < 6);
     func_8022489C_code_80222D60(D_800BBCE0, temp_s3, 0);
     q = D_800BBB90 + 0x254;
     func_80225034_code_80222D60(D_800BBB90 + 0x254 - 0x104, *(s32 *)q == 6, 0x1800);
-    func_80224D84_code_80222D60(getHudString(0), D_800BBB90 + 0x254 - 0x104, 0);
+    drawMenuCursor(getHudString(0), D_800BBB90 + 0x254 - 0x104, 0);
 end:
     return temp_s6 & 0xFF;
 }

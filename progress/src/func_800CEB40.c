@@ -25,8 +25,8 @@ extern u8 D_80093284;
 extern s8 racePhysicsActive;
 extern s8 D_8009418D;
 extern s8 D_800941A4;
-extern s8 D_800BD39A;
-extern s8 D_800BD39E;
+extern s8 countdownBeepEnabled;
+extern s8 countdownBeepReady;
 extern char D_80125280[];
 extern s16 D_801252F4;
 extern char D_80125300[];
@@ -55,8 +55,8 @@ void func_800CEB40(void *arg0) {
     if ((temp_v0_s16 = (s16) temp_v0) == 0xB8) {
         if (D_80093284 == 0) {
             func_80066CE0();
-            (*(u8 *)&D_800BD39E) = 1;
-            (*(u8 *)&D_800BD39A) = 1;
+            (*(u8 *)&countdownBeepReady) = 1;
+            (*(u8 *)&countdownBeepEnabled) = 1;
         }
         (*(u8 *)&racePhysicsActive) = 1;
         func_8003D810();

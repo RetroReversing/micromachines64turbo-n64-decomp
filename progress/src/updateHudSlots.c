@@ -6,7 +6,7 @@ s32 *getHudString(s32);
 s32 drawHudSpriteById(s32, s16, s16);
 s32 drawHudTiledSpriteById(s32, s32, s32);
 s32 func_8022489C_code_80222D60(void *, s32, s16);
-s32 func_80224D84_code_80222D60(s32 *, void *, s32);
+s32 drawMenuCursor(s32 *, void *, s32);
 s32 func_80225034_code_80222D60(void *, s32, s32);
 extern u8 *gameState;
 extern s32 D_800BBC1D;
@@ -48,9 +48,9 @@ s32 updateHudSlots(void)
     func_80225034_code_80222D60((u8 *)(&D_800BBC1D) - 0x5 - 0x38, (*((u8 *) (((s8 *) (&D_800BBC1D)) + (-5)))) == 6, 0x1800);
     statusCode = func_800E6A94();
     { u8 *hudBase = (u8 *)&D_800BBC1D; s32 *label = getHudString(0xCE); drawHudText(label, hudBase - 0xCD, 0x3E8); }
-    func_80224D84_code_80222D60(&D_8022E800, (u8 *)(&D_800BBC1D) - 0xAD, 0x3E8);
-    func_80224D84_code_80222D60(&D_8022E804, (u8 *)(&D_800BBC1D) - 0x3D, 0x3E8);
-    func_80224D84_code_80222D60(getHudString(0), (u8 *)(&D_800BBC1D) - 0x75, 0x3E8);
+    drawMenuCursor(&D_8022E800, (u8 *)(&D_800BBC1D) - 0xAD, 0x3E8);
+    drawMenuCursor(&D_8022E804, (u8 *)(&D_800BBC1D) - 0x3D, 0x3E8);
+    drawMenuCursor(getHudString(0), (u8 *)(&D_800BBC1D) - 0x75, 0x3E8);
     iconX = secondaryValue + 0x30;
     iconY = 0x44 - secondaryValue / 2;
     if (*((u8 *)&D_800BBC1D + 0xA) ||

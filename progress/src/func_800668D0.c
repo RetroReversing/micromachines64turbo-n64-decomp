@@ -1,8 +1,8 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s8 func_8004DB9C();
-extern s8 D_800BD31A;
-extern s8 D_800BD31B;
-extern s16 D_800BD31C;
+extern s8 fadeActive;
+extern s8 fadeRising;
+extern s16 fadeLevel;
 extern char D_800BD320[];
 extern u16 D_800BD33E;
 
@@ -14,9 +14,9 @@ void func_800668D0(s8 arg0, u8 *arg1) {
 
     var_s1 = 0;
     var_s0 = arg1;
-    D_800BD31A = arg0;
-    D_800BD31B = 1;
-    D_800BD31C = 0;
+    fadeActive = arg0;
+    fadeRising = 1;
+    fadeLevel = 0;
     D_800BD33E = 0;
     if (var_s0 != NULL) {
 loop_1:

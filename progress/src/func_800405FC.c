@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800BD3B0;
+extern s32 raceStopwatchSnapshot;
 
 void func_800405FC(void *arg0) {
     s32 temp_a1;
 
-    temp_a1 = D_800BD3B0 - M2C_FIELD(arg0, s32 *, 0x23C);
-    M2C_FIELD(arg0, s32 *, 0x23C) = (s32) D_800BD3B0;
+    temp_a1 = raceStopwatchSnapshot - M2C_FIELD(arg0, s32 *, 0x23C);
+    M2C_FIELD(arg0, s32 *, 0x23C) = (s32) raceStopwatchSnapshot;
     if (temp_a1 < M2C_FIELD(arg0, s32 *, 0x240)) {
         M2C_FIELD(arg0, s32 *, 0x240) = temp_a1;
     }

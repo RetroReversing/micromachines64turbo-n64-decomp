@@ -41,7 +41,7 @@ extern u8 racePhysicsActive;
 extern s32 racerSlotCount;
 extern u8 D_800B3020[];
 extern s32 D_800B31B0;
-extern s8 D_800BD39E;
+extern s8 countdownBeepReady;
 extern M2C_UNK D_80125280;
 extern M2C_UNK func_8003EF4C;
 extern M2C_UNK func_800D17AC;
@@ -108,7 +108,7 @@ extern M2C_UNK func_800D17AC;
                                 } else if (M2C_FIELD(arg0, u8 *, 0x130) == 0) {
                                     func_80066C60((s32) (s16) M2C_FIELD(arg0, u16 *, 0x13E));
                                     func_800D0740();
-                                    D_800BD39E = 0;
+                                    countdownBeepReady = 0;
                                     func_80066D1C();
                                     M2C_FIELD(arg0, u8 *, 0x130) = 1U;
                                     func_8006EE30(arg0);
