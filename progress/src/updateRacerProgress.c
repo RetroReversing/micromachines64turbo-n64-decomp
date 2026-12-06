@@ -43,7 +43,7 @@ extern u8 racerSegmentRanges[];
 extern s32 maxGridCellValue;
 extern s8 countdownBeepReady;
 extern M2C_UNK cameraState;
-extern M2C_UNK func_8003EF4C;
+extern M2C_UNK finishRacerPlacing;
 extern M2C_UNK startRaceEndFade;
 
 /* Updates one racer's checkpoint and lap progress each frame, then runs the lap-finish and race-end handling when the racer completes a lap. */ void updateRacerProgress(void *arg0) {
@@ -125,7 +125,7 @@ extern M2C_UNK startRaceEndFade;
                                     }
                                     spawnRaceMessage(0);
                                     scheduleObjectCallback(0x19A, (s32) &startRaceEndFade, 0);
-                                    scheduleObjectCallback(0x1A4, (s32) &func_8003EF4C, 0);
+                                    scheduleObjectCallback(0x1A4, (s32) &finishRacerPlacing, 0);
                                     setRacerTrackProbes(&cameraState, 0x190, 0x190, 0x200, 0x78);
                                     func_80040628(arg0);
                                 }
@@ -148,7 +148,7 @@ extern M2C_UNK startRaceEndFade;
                                 if (finishPos == placeNum) {
                                     assignRacerPlaces();
                                     scheduleObjectCallback(0x136, (s32) &startRaceEndFade, 0);
-                                    scheduleObjectCallback(0x140, (s32) &func_8003EF4C, 0);
+                                    scheduleObjectCallback(0x140, (s32) &finishRacerPlacing, 0);
                                 }
                             }
                         }

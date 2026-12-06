@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK assignRacerPlaces();                            /* extern */
 extern s8 raceBannerDone;
 
-void func_8003EF4C(void) {
+/* Assigns the racer places, then marks the race banner as done. */ void finishRacerPlacing(void) {
     assignRacerPlaces();
     raceBannerDone = 1;
 }
