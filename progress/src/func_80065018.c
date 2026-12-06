@@ -48,7 +48,7 @@ extern s16 D_800BD366;
 extern char D_800BD368[];
 extern char D_800BD370[];
 extern char D_800BD378[];
-extern char D_800BD390[];
+extern char racerRankOrder[];
 extern u8 D_800BD39D;
 extern char startGridPositions[];
 extern char D_802082DF[];
@@ -310,7 +310,7 @@ void func_80065018(void)
         var_a0_3 = var_v0_2;
         temp_v1_18 = D_800BD319; ++temp_v1_18; D_800BD319 = temp_v1_18;
       check_count:
-        temp_v1_18 = (u8)D_800BD390[(s8)var_v0_2] != 0;
+        temp_v1_18 = (u8)racerRankOrder[(s8)var_v0_2] != 0;
         temp_v1_18 &= (unsigned)~(s8)var_v0_2 >> 31;
         var_v0_2 = var_a0_3 - 1;
       } while (temp_v1_18);

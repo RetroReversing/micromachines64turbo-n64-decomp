@@ -39,7 +39,7 @@ extern s32 D_800B2854;
 extern s32 D_800B285C;
 extern s32 gridRotation;
 extern s32 D_800B2CD8;
-extern s32 D_800B2CE8;
+extern s32 rankedRacerCount;
 extern s32 firstGridHit;
 extern s8 D_800B8656;
 extern s32 raceObjects;
@@ -308,7 +308,7 @@ void func_8003A25C(void)
   D_800B2850 = ((s32) (var_s0 * 0xC)) / func_800495C0(var_s1);
   temp_s0_2 = fixedCos12(D_800974B0);
   D_800B2854 = ((s32) ((-temp_s0_2) * 0xC)) / func_800495C0(var_s1);
-  D_800B2CE8 = 0;
+  rankedRacerCount = 0;
   gridRotation = 0;
   inputLocked = 1;
   inputLockTimer = 0;

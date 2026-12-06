@@ -1,5 +1,5 @@
 extern s32 raceObjectCount;
-extern char D_800BD390[];
+extern char racerRankOrder[];
 extern char D_800BD391[];
 extern char D_802082D8[];
 extern char D_802082E6[];
@@ -25,7 +25,7 @@ void sortRacerPositions(void) {
         if (pass < (raceObjectCount - 1)) {
             do {
                 slot = i & 0xFF;
-                idA = *(D_800BD390 + slot);
+                idA = *(racerRankOrder + slot);
                 idB = *(D_800BD391 + slot);
                 { s16 copy_0; copy_0=idA; offA = copy_0 * 0x270; }
                 if (*(D_802082D8 + offA) == 0) {
@@ -35,7 +35,7 @@ void sortRacerPositions(void) {
                         if (*(s16 *)(D_802082E6 + offA) > *(s16 *)(D_802082E6 + offB)) {
                             {
                                 do { swapped = 1;
-                                *(D_800BD390 + slot) = *(D_800BD391 + slot);
+                                *(racerRankOrder + slot) = *(D_800BD391 + slot);
                                 *(D_800BD391 + slot) = idA; } while (0);
                             }
                         } else {
@@ -44,8 +44,8 @@ void sortRacerPositions(void) {
                             if (*(s16 *)(D_802082E6 + offTmp) == *(s16 *)(D_802082E6 + offB)) {
                                 if (*(s16 *)(D_802082EA + offB) > *(s16 *)(D_802082EA + offTmp)) {
                                     offTmp = i & 0xFF;
-                                    offB = *(D_800BD390 + offTmp);
-                                    *(D_800BD390 + offTmp) = *(D_800BD391 + offTmp);
+                                    offB = *(racerRankOrder + offTmp);
+                                    *(racerRankOrder + offTmp) = *(D_800BD391 + offTmp);
                                     *(D_800BD391 + offTmp) = offB;
                                     swapped = 1;
                                 }

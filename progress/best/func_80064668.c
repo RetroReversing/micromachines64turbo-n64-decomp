@@ -6,7 +6,7 @@ extern struct
   void *block;
 } gfxCursor;
 extern u8 blinkLevel;
-extern char D_800BD390[];
+extern char racerRankOrder[];
 typedef struct 
 {
   s16 f0;
@@ -201,7 +201,7 @@ void func_80064668(s32 arg0, s32 arg1)
           arg0 = var_a1; offset = (__repair_var_t0_1 & 0xFF) + 1;
         }
         while (0);
-        *((s32 **) (((s8 *) temp_a0_2) + 4)) = (void *) ((D_802082DE[*(D_800BD390 + (arg0 - offset))].f0 << 5) + D_2059E50);
+        *((s32 **) (((s8 *) temp_a0_2) + 4)) = (void *) ((D_802082DE[*(racerRankOrder + (arg0 - offset))].f0 << 5) + D_2059E50);
       }
       temp_v1_20 = gfxCursor.block;
       gfxCursor.block = temp_v1_20 + 8;

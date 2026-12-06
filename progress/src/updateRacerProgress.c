@@ -30,7 +30,7 @@ void func_800D0AF0(s32); /* matched callee */
 void func_800D0F68(s32); /* matched callee */
 void spawnRaceMessage(s16); /* matched callee */
 M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
-s16 func_8003F46C(void *);                          /* extern */
+s16 insertRacerRank(void *);                          /* extern */
 M2C_UNK assignNextRacerToPlace(void *);                      /* extern */
 M2C_UNK setRacerTrackProbes(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 extern s32 raceMode;
@@ -112,7 +112,7 @@ extern M2C_UNK func_800D17AC;
                                     func_80066D1C();
                                     M2C_FIELD(arg0, u8 *, 0x130) = 1U;
                                     func_8006EE30(arg0);
-                                    positionRank = func_8003F46C(arg0);
+                                    positionRank = insertRacerRank(arg0);
                                     M2C_FIELD(arg0, s16 *, 0x248) = positionRank;
                                     if (positionRank == 1) {
                                         if (altSoundMode == 0) {
@@ -143,7 +143,7 @@ extern M2C_UNK func_800D17AC;
                                 if (raceObjectCount < 2) {
                                     placeNum = raceObjectCount;
                                 }
-                                finishPos = func_8003F46C(arg0);
+                                finishPos = insertRacerRank(arg0);
                                 M2C_FIELD(arg0, s16 *, 0x248) = finishPos;
                                 if (finishPos == placeNum) {
                                     func_8003F5CC();
