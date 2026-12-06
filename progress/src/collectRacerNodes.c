@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 
 extern char D_800C2E6C[];
 s32 func_800D88E8();
-s32 func_800D8AC0();
+s32 allocRacerSlot();
 s32 initRacerSlotEntries();
 s32 setRacerSlotData();
 extern void *nodeDataTable;
@@ -71,7 +71,7 @@ extern char D_E0B4530[];
         func_800D88E8((*(s32 *)(D_800C2E6C - 0xC)), 0xA, -0x64);
     }
     if ((*(s32 * volatile *)((s8 *)rightRacerNode + 0)) != NULL) {
-        D_800BE264 = func_800D8AC0((*(s32 **)((s8 *)rightRacerNode + 0)), (*(s32 **)((s8 *)rightRacerNode + 4)), 0x12C, 0, (s32) racerSlotNext, (unsigned char)(racerSlotNext + 1));
+        D_800BE264 = allocRacerSlot((*(s32 **)((s8 *)rightRacerNode + 0)), (*(s32 **)((s8 *)rightRacerNode + 4)), 0x12C, 0, (s32) racerSlotNext, (unsigned char)(racerSlotNext + 1));
         node = (*(s32 **)((s8 *)rightRacerNode + 0));
         initRacerSlotEntries((racerSlotNext * 0x4D0) + racerSlots, *(s32 *)(((*(s32 *)((s8 *)node + 0x10)) * 4) + nodeDataTable), 0, 2);
         setRacerSlotData((racerSlotNext * 0x4D0) + racerSlots, D_E0B3BF0, 0);

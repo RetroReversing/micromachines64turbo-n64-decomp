@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800D8AC0();
+s32 allocRacerSlot();
 s32 initRacerSlotEntries();
 s32 setRacerSlotData();
 extern void *nodeDataTable;
@@ -63,7 +63,7 @@ if (0) goto __repair_rows;
         } while (node != NULL);
     }
     if ((((__repair_field_0 *)leftRacerNode)->value != NULL) && (M2C_FIELD(leftRacerNode, s32 **, 4) != NULL)) {
-        D_800BE264 = func_800D8AC0(M2C_FIELD(leftRacerNode, s32 **, 4), ((__repair_field_0 *)leftRacerNode)->value, 0x12C, 0, (s32) racerSlotNext, (unsigned char)(racerSlotNext + 1));
+        D_800BE264 = allocRacerSlot(M2C_FIELD(leftRacerNode, s32 **, 4), ((__repair_field_0 *)leftRacerNode)->value, 0x12C, 0, (s32) racerSlotNext, (unsigned char)(racerSlotNext + 1));
         node = M2C_FIELD(leftRacerNode, s32 **, 4);
         initRacerSlotEntries((racerSlotNext * 0x4D0) + racerSlots, *(s32 *)((M2C_FIELD(node, s32 *, 0x10) * 4) + nodeDataTable), 0, 2);
         setRacerSlotData((racerSlotNext * 0x4D0) + racerSlots, D_E0B3BF0, 0);
