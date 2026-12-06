@@ -1,4 +1,4 @@
-extern s32 func_8006A6F4();
+extern s32 initTrackMarkers();
 extern void createRacerObject(void *, s32, s32, s32, s32);
 extern void initRacerSlotEntries(void *, s32, s32, s32);
 extern void setRacerSlotData(void *, void *, s32);
@@ -21,7 +21,7 @@ extern char D_E0B42F8[];
     s32 forwardOffset;
 
     racerSlotNext = 0;
-    func_8006A6F4();
+    initTrackMarkers();
     node = collisionNodeList;
     if (node != NULL) {
         leftNodeSlot = &leftRacerNode;

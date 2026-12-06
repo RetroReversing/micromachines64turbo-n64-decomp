@@ -6,7 +6,7 @@ s32 transformPointByMatrix(s16 *, s32 *, s32 *);
 s32 advanceTrackMarker(void *);
 s32 func_800E78E8(void *);
 extern s32 viewCamera;
-extern s16 trackMarkerX[][4];
+extern s16 trackMarkers[][4];
 extern s32 racerSlots;
 extern u16 D_80100454;
 
@@ -25,9 +25,9 @@ extern u16 D_80100454;
     if (phase == 0) {
         *(s16 *)((s8 *)obj + 0x30) = 0;
         *(s16 *)((s8 *)obj + 0x32) = 0;
-        *(s32 *)((s8 *)obj + 0) = trackMarkerX[*(u16 *)((s8 *)obj + 0x7E)][0] << 8;
-        *(s32 *)((s8 *)obj + 4) = trackMarkerX[*(u16 *)((s8 *)obj + 0x7E)][1] << 8;
-        *(s32 *)((s8 *)obj + 8) = trackMarkerX[*(u16 *)((s8 *)obj + 0x7E)][2] << 8;
+        *(s32 *)((s8 *)obj + 0) = trackMarkers[*(u16 *)((s8 *)obj + 0x7E)][0] << 8;
+        *(s32 *)((s8 *)obj + 4) = trackMarkers[*(u16 *)((s8 *)obj + 0x7E)][1] << 8;
+        *(s32 *)((s8 *)obj + 8) = trackMarkers[*(u16 *)((s8 *)obj + 0x7E)][2] << 8;
     }
     phaseWord = phase << 0x10;
     phaseS = phaseWord >> 0x10;

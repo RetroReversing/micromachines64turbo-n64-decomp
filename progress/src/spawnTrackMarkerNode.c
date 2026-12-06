@@ -1,7 +1,7 @@
 void *func_8006D79C(void *, void *, s16, s16, u8, u8, u8, u8, u8, u8, u8);
 void *allocObjectNode(void);
 s32 advanceMarkerWaypoint(void *);
-extern s32 trackMarkerX;
+extern s32 trackMarkers;
 extern u8 D_800CD894[];
 extern s32 D_800CD89C;
 typedef struct 
@@ -29,7 +29,7 @@ void *spawnTrackMarkerNode(s16 markerIndex, s16 arg1, s16 arg2)
   s16 *tbl;
   *((Copy8 *) sp30) = *((Copy8 *) (&D_800CD894));
   *((Copy16 *) sp38) = *((Copy16 *) (&D_800CD89C));
-  tbl = (s16 *) inline_fn((u8 *) (&trackMarkerX), ((u16) a0) * 8);
+  tbl = (s16 *) inline_fn((u8 *) (&trackMarkers), ((u16) a0) * 8);
   sp38[0] = tbl[0];
   sp38[1] = tbl[1];
   sp38[2] = tbl[2];

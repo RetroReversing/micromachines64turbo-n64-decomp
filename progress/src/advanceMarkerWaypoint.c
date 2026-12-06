@@ -12,7 +12,7 @@ typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
 s16 atan2Angle();
 s32 buildRotationMatrix();
-extern char trackMarkerX[];
+extern char trackMarkers[];
 extern char trackMarkerY[];
 extern char trackMarkerZ[];
 /* Moves a marker to its next track waypoint (wrapping its range), aims it at the waypoint, and resets its velocity and angle. */ void advanceMarkerWaypoint(void *marker)
@@ -38,7 +38,7 @@ extern char trackMarkerZ[];
   }
   tableOffset = (*((u16 *) (((s8 *) marker) + 0x88))) * 8;
   deltaY = (*(s16 *)(trackMarkerY + tableOffset)) - (*(s16 *)((s8 *)*(s32 **)((s8 *)marker + 0x4C) + 2));
-  deltaX = (*(s16 *)(trackMarkerX + tableOffset)) - (*(s16 *)((s8 *)*(s32 **)((s8 *)marker + 0x4C) + 0));
+  deltaX = (*(s16 *)(trackMarkers + tableOffset)) - (*(s16 *)((s8 *)*(s32 **)((s8 *)marker + 0x4C) + 0));
   deltaZ = (*(s16 *)(trackMarkerZ + tableOffset)) - (*(s16 *)((s8 *)*(s32 **)((s8 *)marker + 0x4C) + 4));
   __repair_frame.f20 = 0;
   __repair_frame.f22 = 0;
