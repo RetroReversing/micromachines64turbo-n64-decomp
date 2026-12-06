@@ -20,7 +20,7 @@ s32 func_8003F6D0(void *, void *, s32, s32); /* extern */
 s32 func_8003F7B8();                                /* extern */
 s32 func_80040FD8(void *);                      /* extern */
 s32 func_800480EC(void *, s32);             /* extern */
-s32 func_80048A18(void *, s32);             /* extern */
+s32 stepObjectByHeading(void *, s32);             /* extern */
 s32 updateCarTrackCollision(void *, s32);                 /* extern */
 s32 updateCarPhysics(void *, s32);                 /* extern */
 s32 fixedSin12(s16);                             /* extern */
@@ -266,7 +266,7 @@ block_95:
         break;
     case 28:
     case 29:
-        func_80048A18(arg0, 0x64);
+        stepObjectByHeading(arg0, 0x64);
         (*(s32 *)((s8 *)arg0 + 0x200)) = (s32) ((s32) (*(s32 *)((s8 *)arg0 + 0x200)) / 8);
         (*(s32 *)((s8 *)arg0 + 0x204)) = (s32) ((s32) (*(s32 *)((s8 *)arg0 + 0x204)) / 4);
         goto block_94;
