@@ -57,8 +57,10 @@ void func_80235918_code_8022EED0(u8 id,s32 pos) {
  case 4:
   n=0;
   if((u8)pos) {
-   p=SEQ(MODE((u8)pos)); FIND_END(); left=(u8)pos*2;
-   WALK_BACK(); ADD(9,1); REVERSE();
+   p=SEQ(MODE((u8)pos)); FIND_END(); n=0; left=(u8)pos*2;
+   if(left) WALK_BACK();
+   if((u8)pos) ADD(9,1);
+   REVERSE();
   }
   p=SEQ(id);
   if(id==0x36) { ADD(0,13); ADD(255,0); break; }

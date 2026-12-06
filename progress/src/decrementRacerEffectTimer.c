@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK dispatchRacerEffectState();                            /* extern */
 
-void func_80071924(void *arg0) {
-    u16 temp_v0;
+/* Counts down the racer's effect timer at 0x258 and dispatches the effect state when it expires. */ void decrementRacerEffectTimer(void *racer) {
+    u16 timer;
 
-    temp_v0 = M2C_FIELD(arg0, u16 *, 0x258) - 1;
-    M2C_FIELD(arg0, u16 *, 0x258) = temp_v0;
-    if ((temp_v0 << 0x10) == 0) {
+    timer = M2C_FIELD(racer, u16 *, 0x258) - 1;
+    M2C_FIELD(racer, u16 *, 0x258) = timer;
+    if ((timer << 0x10) == 0) {
         dispatchRacerEffectState();
     }
 }

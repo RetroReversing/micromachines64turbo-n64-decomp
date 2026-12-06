@@ -20,7 +20,7 @@ M2C_UNK func_80070A30();                            /* extern */
 M2C_UNK updateRacerSceneEvent();                            /* extern */
 M2C_UNK updateRacerTimerEffect();                            /* extern */
 M2C_UNK tickRacerEffectCountdown();                            /* extern */
-M2C_UNK func_80071924();                            /* extern */
+M2C_UNK decrementRacerEffectTimer();                            /* extern */
 M2C_UNK updateRacerSlotFade();                            /* extern */
 
 /* Runs the update routine for the racer's current state (field 0x24A); state 8, or any other state when field 0x11C equals 0xE, falls through to the shared handlers. */ void dispatchRacerState(void *arg0) {
@@ -50,7 +50,7 @@ M2C_UNK updateRacerSlotFade();                            /* extern */
         updateRacerTimerEffect();
         return;
     case 12:
-        func_80071924();
+        decrementRacerEffectTimer();
         return;
     case 3: case 4: case 10: break;
     default:
