@@ -20,14 +20,14 @@ s32 func_80028EB0();
 extern s8 mailboxFlagLo;
 extern s8 mailboxFlagHi;
 
-void resetCartInterface(void) {
-    s32 temp_s0;
+/* Resets the cart interface with interrupts disabled: clears two PI-mapped words, sets the mailbox flags, then restores the saved interrupt state. */ void resetCartInterface(void) {
+    s32 savedInterrupts;
 
-    temp_s0 = osDisableInt();
+    savedInterrupts = osDisableInt();
     func_80028EB0();
     piWriteWord(0xB1FFFFF0, 0);
     piWriteWord(0xB1FFFFFC, 0);
     mailboxFlagLo = 1;
     *(u8 *)&mailboxFlagHi = 0xFF;
-    osRestoreInt(temp_s0);
+    osRestoreInt(savedInterrupts);
 }
