@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 M2C_UNK func_80043E4C();                            /* extern */
 M2C_UNK func_80043E70();                            /* extern */
 M2C_UNK startMenuAnim(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-M2C_UNK func_800685E4(void *);                      /* extern */
+M2C_UNK clearMenuPickSlots(void *);                      /* extern */
 M2C_UNK func_8006D748(s32);                         /* extern */
 M2C_UNK func_800EB9F4(void *, M2C_UNK, u8);         /* extern */
 extern void *gameState;
@@ -58,6 +58,6 @@ void initRaceHud(void) {
     func_800EB9F4(raceHudBase + 0x3A0, 1, *(D_80096A10 + hudIndex));
     func_80043E4C();
     func_80043E70();
-    func_800685E4(gameState + 0x79);
+    clearMenuPickSlots(gameState + 0x79);
     M2C_FIELD((gameState + M2C_FIELD((gameState + hudIndex), u8 *, 0x2964)), u8 *, 0x79) = hudIndex;
 }

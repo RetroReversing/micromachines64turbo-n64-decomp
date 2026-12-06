@@ -475,13 +475,14 @@ block_49:
                             if ((D_80093278 / 10) == 3) {
                                 if (unksp1E == 0x13) {
                                     M2C_FIELD(temp_v0_3, volatile s16 *, 0x70) = 0x1F4;
-                                    continue;
+                                    goto next_object;
                                 }
                             }
                         }
 object_value:
                         M2C_FIELD(temp_v0_3, s16 *, 0x70) = var_v0;
                     }
+next_object:
                     var_s3_3 += 1;
                 } while (var_s3_3 < (s32) (u16) M2C_FIELD(var_s4, s16 *, 0xB6));
             }

@@ -1,7 +1,7 @@
 s32 playSfx();
 s32 getPadPressedBits();
 s32 func_80068578();
-s32 func_800685E4();
+s32 clearMenuPickSlots();
 extern s32 D_80096520;
 extern void *gameState;
 extern s8 menuPickedIds[];
@@ -95,7 +95,7 @@ s32 func_80056100(void)
     ((MMState *)gameState)->f2964[D_800BBC79 / 2] = temp_s0;
     return 1;
     clear:
-    func_800685E4(menuPickedIds);
+    clearMenuPickSlots(menuPickedIds);
 
     menuPickedIds[temp_s0] = 0;
     return 1;

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void playSfx(s32); /* matched callee */
 void initHudPanel(void *, s8, s8, s8, s32, s32, u16, u16); /* matched callee */
-void func_800E6A18(s32, s32, s32); /* matched callee */
+void setHudText(s32, s32, s32); /* matched callee */
 s32 getHudString(s16); /* matched callee */
 void func_802248D4_code_80222D60(void *, s32, s8, s8, u8, u8, s32, s32, s32, s32); /* matched callee */
 s32 startMenuAnim(s32 *, s32, s32, s32, s32, s32, s32); /* extern */
@@ -116,18 +116,18 @@ extern OffsetRowTable D_800BBC24;
         }
     }
     if ((*(u8 *)((s8 *)gameState + 0x70)) == 3) {
-        func_800E6A18(getHudString(0x7B), 0x18, 0);
+        setHudText(getHudString(0x7B), 0x18, 0);
     } else if ((*(u8 *)((s8 *)gameState + 0x70)) == 4) {
-        func_800E6A18(getHudString(0x7C), 0x19, 0);
+        setHudText(getHudString(0x7C), 0x19, 0);
     } else if ((*(u8 *)((s8 *)gameState + 0x71)) == 2) {
-        func_800E6A18(getHudString(0x74), 0x20, 0);
+        setHudText(getHudString(0x74), 0x20, 0);
     } else if ((*(u8 *)((s8 *)gameState + 0x71)) == 1) {
-        func_800E6A18(getHudString(0x73), 0x21, 0);
+        setHudText(getHudString(0x73), 0x21, 0);
     } else if ((*(u8 *)((s8 *)gameState + 0x70)) == 7) {
-        func_800E6A18(getHudString(0x7F), 0x13, 0);
+        setHudText(getHudString(0x7F), 0x13, 0);
     } else if ((*(u8 *)((s8 *)gameState + 0x70)) == 9) {
-        func_800E6A18(getHudString(0x81), 0x1A, 0);
+        setHudText(getHudString(0x81), 0x1A, 0);
     } else {
-        func_800E6A18(getHudString(0x80), 0x14, 0);
+        setHudText(getHudString(0x80), 0x14, 0);
     }
 }

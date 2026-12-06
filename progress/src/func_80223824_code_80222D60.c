@@ -1,6 +1,6 @@
 void playSfx();
 void initHudPanel();
-void func_800E6A18();
+void setHudText();
 s32 getHudString();
 void func_802248D4_code_80222D60();
 s32 startMenuAnim();
@@ -37,23 +37,23 @@ void func_80223824_code_80222D60(void) {
     switch (mode) {
     case 1:
         v = getHudString(0x77);
-        func_800E6A18(v, 0x12, 0);
+        setHudText(v, 0x12, 0);
         break;
     case 0:
         v = getHudString(0x79);
-        func_800E6A18(v, 0x11, 0);
+        setHudText(v, 0x11, 0);
         break;
     case 2:
         v = getHudString(0x7A);
-        func_800E6A18(v, 0x17, 0);
+        setHudText(v, 0x17, 0);
         break;
     case 4:
         v = getHudString(0x7C);
-        func_800E6A18(v, 0x19, 0);
+        setHudText(v, 0x19, 0);
         break;
     case 6:
         v = getHudString(0x7E);
-        func_800E6A18(v, 0x16, 0);
+        setHudText(v, 0x16, 0);
         break;
     }
 }

@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK initHudPanel(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
 M2C_UNK func_80068150();                            /* extern */
-M2C_UNK func_800E6A18(s32, M2C_UNK, M2C_UNK);       /* extern */
+M2C_UNK setHudText(s32, M2C_UNK, M2C_UNK);       /* extern */
 s32 getHudString(M2C_UNK);                         /* extern */
 M2C_UNK func_802248D4_code_80222D60(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
 M2C_UNK func_8023CB6C_code_8022EED0();              /* extern */
@@ -52,15 +52,15 @@ void func_8023CD20(void) {
     if (D_80125590 != 0) {
         var_a0 = getHudString(0x8D);
         var_a1 = 0x22;
-      func_800E6A18(var_a0, var_a1, 0);
+      setHudText(var_a0, var_a1, 0);
     } else if (M2C_FIELD(gameState, u8 *, 0x70) == 7) {
         var_a0 = getHudString(0x8E);
         var_a1 = 0x13;
-      func_800E6A18(var_a0, var_a1, 0);
+      setHudText(var_a0, var_a1, 0);
     } else {
         var_a0 = getHudString(0x8E);
         var_a1 = 0x1E;
-      func_800E6A18(var_a0, var_a1, 0);
+      setHudText(var_a0, var_a1, 0);
     }
     func_8023CB6C_code_8022EED0();
 }

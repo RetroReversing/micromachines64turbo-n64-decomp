@@ -16,7 +16,7 @@ M2C_UNK startMenuAnim(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* exte
 M2C_UNK initHudPanel(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
 M2C_UNK copyString(M2C_UNK *, s32);              /* extern */
 M2C_UNK func_8005991C();                            /* extern */
-M2C_UNK func_800E6A18(s32, M2C_UNK, M2C_UNK);       /* extern */
+M2C_UNK setHudText(s32, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK startMenuTransition(M2C_UNK, M2C_UNK);            /* extern */
 s32 getHudString(M2C_UNK);                         /* extern */
 M2C_UNK func_802248D4_code_80222D60(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
@@ -60,5 +60,5 @@ void func_800E706C(void) {
     M2C_FIELD(mainMenuState, s32 *, 4) = 0;
     startMenuAnim(mainMenuState + 8, 2, 0xF, 0, -0x140, 0, 1);
     startMenuAnim(mainMenuState + 9, 2, 0xF, 0, 0x140, 0, 1);
-    func_800E6A18(getHudString(0x87), 0x22, 0);
+    setHudText(getHudString(0x87), 0x22, 0);
 }

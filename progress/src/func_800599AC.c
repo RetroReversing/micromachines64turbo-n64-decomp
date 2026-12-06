@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800685E4(void *);                      /* extern */
+M2C_UNK clearMenuPickSlots(void *);                      /* extern */
 extern void *gameState;
 
 void func_800599AC(void) {
-    func_800685E4(gameState + 0x79);
+    clearMenuPickSlots(gameState + 0x79);
     M2C_FIELD(gameState, s8 *, 0x71) = 1;
     M2C_FIELD(gameState, s8 *, 0x70) = 0xC;
 }

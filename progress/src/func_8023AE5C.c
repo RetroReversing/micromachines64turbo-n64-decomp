@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 playSfx();
 s32 startMenuAnim();
 s32 initHudPanel();
-s32 func_800E6A18();
+s32 setHudText();
 s32 startMenuTransition();
 s32 getHudString();
 s32 func_802248D4_code_80222D60();
@@ -49,22 +49,22 @@ void func_8023AE5C(void) {
     case 3:
         var_a0 = getHudString(0x7B);
         var_a1 = 0x18;
-        func_800E6A18(var_a0, var_a1, 0);
+        setHudText(var_a0, var_a1, 0);
         return;
     case 4:
         var_a0 = getHudString(0x7C);
         var_a1 = 0x19;
-        func_800E6A18(var_a0, var_a1, 0);
+        setHudText(var_a0, var_a1, 0);
         return;
     case 2:
         var_a0 = getHudString(0x7A);
         var_a1 = 0x17;
-        func_800E6A18(var_a0, var_a1, 0);
+        setHudText(var_a0, var_a1, 0);
         return;
     case 0xB:
         var_a0 = getHudString(0x8B);
         var_a1 = 0x1E;
-        func_800E6A18(var_a0, var_a1, 0);
+        setHudText(var_a0, var_a1, 0);
         return;
     default:
         return;

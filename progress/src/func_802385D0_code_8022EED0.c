@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 playSfx();
 s32 startMenuAnim();
 s32 initHudPanel();
-s32 func_800E6A18();
+s32 setHudText();
 s32 startMenuTransition();
 s32 func_802248D4_code_80222D60();
 extern void *gameState;
@@ -76,5 +76,5 @@ void func_802385D0_code_8022EED0(void) {
         var_s1 = 0x11;
         break;
     }
-    func_800E6A18(D_8022E5B4, var_s1, 0);
+    setHudText(D_8022E5B4, var_s1, 0);
 }

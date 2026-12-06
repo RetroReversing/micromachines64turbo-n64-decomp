@@ -1,7 +1,7 @@
 s32 playSfx(s32);
 s32 startMenuAnim(s8 *, s32, s32, s32, s32, s32, s32);
 s32 initHudPanel(s32 *, s32, s32, s32, s32, s32, s32, s32);
-s32 func_800E6A18(s32 *, s32, s32);
+s32 setHudText(s32 *, s32, s32);
 s32 startMenuTransition(s32, s32, s32 *);
 extern s32 D_305A3A0;
 extern void *gameState;
@@ -86,7 +86,7 @@ void func_80238020_code_8022EED0(void) {
         var_s1 = 0x11;
         break;
     }
-    func_800E6A18(&D_8022E57C, var_s1, 0);
+    setHudText(&D_8022E57C, var_s1, 0);
     D_80247A20 = 0;
     if (*(u8 *)((s8 *)gameState + 0x2950) >= 3U &&
         (u32)(*(u8 *)((s8 *)gameState + 0x71) - 1) >= 2U &&

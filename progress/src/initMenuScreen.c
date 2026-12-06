@@ -1,7 +1,7 @@
 s32 playSfx();
 s32 startMenuAnim();
 s32 initHudPanel();
-s32 func_800E6A18();
+s32 setHudText();
 s32 startMenuTransition();
 s8 func_800E909C();
 s32 getHudString();
@@ -83,8 +83,8 @@ void initMenuScreen(void) {
     playSfx(9);
     func_80223D10_code_80222D60();
     if (((u8 *)gameState)[0x70] == 4) {
-        func_800E6A18(getHudString(0x7C), 0x19, 0);
+        setHudText(getHudString(0x7C), 0x19, 0);
     } else {
-        func_800E6A18(getHudString(0x7E), 0x16, 0);
+        setHudText(getHudString(0x7E), 0x16, 0);
     }
 }

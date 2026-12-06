@@ -25,7 +25,7 @@ u8 getMenuConfirmFlag(void); /* matched callee */
 s32 getPadHeldButtons(void); /* matched callee */
 s32 getPadPressedBits(void); /* matched callee */
 s32 func_800684FC(s8 *); /* matched callee */
-void func_800E6A18(s32, s32, s32); /* matched callee */
+void setHudText(s32, s32, s32); /* matched callee */
 s32 getHudString(s16); /* matched callee */
 void func_802248D4_code_80222D60(void *, s32, s8, s8, u8, u8, s32, s32, s32, s32); /* matched callee */
 M2C_UNK startMenuAnim(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
@@ -37,7 +37,7 @@ M2C_UNK func_80225A14_code_80222D60();              /* extern */
 s32 drawRaceStandings();                  /* extern */
 M2C_UNK func_8022650C_code_80222D60(M2C_UNK);       /* extern */
 M2C_UNK confirmPlayerSelect();              /* extern */
-M2C_UNK func_80237BBC_code_8022EED0(u8);            /* extern */
+M2C_UNK cloneHudTemplate(u8);            /* extern */
 s32 func_8023AA74(u8);                              /* extern */
 M2C_UNK func_802424D8(M2C_UNK, u8);                 /* extern */
 s32 func_80242BBC();                                /* extern */
@@ -131,7 +131,7 @@ s32 func_80226920_code_80222D60(void) {
         if (func_80242BBC() & 0xFF) {
             if (!(getMenuConfirmFlag() & 0xFF)) {
                 func_802253FC_code_80222D60();
-                func_800E6A18(getHudString(0x76), -1, 0);
+                setHudText(getHudString(0x76), -1, 0);
                 startMenuTransition(5, 3);
                 goto block_53;
             }
@@ -239,7 +239,7 @@ block_56:
             }
             M2C_FIELD(gameState, u8 *, 0x86) = (u8) (M2C_FIELD(gameState, u8 *, 0x86) + 1);
             func_802253FC_code_80222D60();
-            func_800E6A18(getHudString(0x76), -1, 0);
+            setHudText(getHudString(0x76), -1, 0);
             if (!(getMenuConfirmFlag() & 0xFF) && ((u8) M2C_FIELD(gameState, u8 *, 0x86) < (u8) M2C_FIELD(gameState, u8 *, 0x6E))) {
                 startMenuTransition(5, 3);
                 playSfx(9);
@@ -255,7 +255,7 @@ block_56:
                         var_a0_2 = temp_v0_2;
                     } while (temp_v0_2 < 8);
                 }
-                func_80237BBC_code_8022EED0(M2C_FIELD(gameState, u8 *, 0x6E));
+                cloneHudTemplate(M2C_FIELD(gameState, u8 *, 0x6E));
                 D_800BBE09 = 3;
                 if (D_80096B14 == 0) {
                     menuTransitionIndex = 6;

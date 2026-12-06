@@ -6,7 +6,7 @@ extern s32 D_80125490;
 extern s32 D_80125494;
 extern s32 D_80125498;
 
-void func_800E6A18(s32 arg0, s32 arg1, s32 arg2) {
+void setHudText(s32 arg0, s32 arg1, s32 arg2) {
     D_80125490 = stringLength();
     D_80125498 = arg1;
     D_80125494 = arg2;

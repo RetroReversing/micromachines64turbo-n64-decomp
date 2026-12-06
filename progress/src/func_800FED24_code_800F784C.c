@@ -1,4 +1,4 @@
-void func_800E6A18(s32, s32, s32);
+void setHudText(s32, s32, s32);
 extern u8 D_8009328D;
 extern u8 *gameState;
 void func_800FED24_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
@@ -83,5 +83,5 @@ void func_800FED24_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
     }
 
   }
-  func_800E6A18(arg0, v1, arg2);
+  setHudText(arg0, v1, arg2);
 }

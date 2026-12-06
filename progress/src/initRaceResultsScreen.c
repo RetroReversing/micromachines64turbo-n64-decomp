@@ -2,7 +2,7 @@ extern s8 menuState[];
 s32 playSfx();
 s32 startMenuAnim();
 s32 initHudPanel();
-s32 func_800E6A18();
+s32 setHudText();
 s32 startMenuTransition();
 s32 getHudString();
 s32 func_802248D4_code_80222D60();
@@ -57,10 +57,10 @@ void initRaceResultsScreen(void) {
     if (((D_80125591 == 1) | (D_80125591 == 3)) != 0) {
         message = getHudString(0x88);
         messageY = 0x23;
-      func_800E6A18(message, messageY, 0);
+      setHudText(message, messageY, 0);
     } else {
         message = getHudString(0x89);
         messageY = 0x24;
-      func_800E6A18(message, messageY, 0);
+      setHudText(message, messageY, 0);
     }
 }

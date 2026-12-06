@@ -33,7 +33,7 @@ s32 func_80068150();
 s32 func_800681C8();
 s32 getPadPressedBits();
 s32 func_800685BC();
-s32 func_800685E4();
+s32 clearMenuPickSlots();
 s32 func_8006D748();
 u8 func_800E6A94();
 s32 func_800EA940();
@@ -350,7 +350,7 @@ block_145:
                         initRaceHud();
                     } else {
                         M2C_FIELD(gameState, u8 *, 0x6E) = (u8) M2C_FIELD(raceHudBase, u8 *, 0x891);
-                        func_800685E4(gameState + 0x79);
+                        clearMenuPickSlots(gameState + 0x79);
                         var_s0_3 = 0;
                         if ((s32) ((u8) M2C_FIELD(gameState, u8 *, 0x6E) >> 1) > 0) {
                             var_v0_3 = gameState;
@@ -428,7 +428,7 @@ switch_1_17:
                         M2C_FIELD(gameState, u8 *, 0x299A) = (u8) M2C_FIELD(gameState, u8 *, 0x2979);
                         break;
                     }
-                    func_800685E4(gameState + 0x79);
+                    clearMenuPickSlots(gameState + 0x79);
                     M2C_FIELD((gameState + M2C_FIELD(gameState, u8 *, 0x297B)), s8 *, 0x79) = 0;
                     M2C_FIELD((gameState + M2C_FIELD(gameState, u8 *, 0x297C)), s8 *, 0x79) = 1;
                     M2C_FIELD(raceHudBase, u16 *, 0x898) = 1U;

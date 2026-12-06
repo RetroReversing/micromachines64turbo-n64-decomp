@@ -8,7 +8,7 @@ typedef struct
 {
   s32 f[2];
 } Rec8;
-void func_80237BBC_code_8022EED0(s32 arg0)
+void cloneHudTemplate(s32 arg0)
 {
   unsigned int one;
   char flag;

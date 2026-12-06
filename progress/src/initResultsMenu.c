@@ -1,12 +1,12 @@
 s32 playSfx(s32);
 s32 startMenuAnim(void *, s32, s32, s32, s32, s32, s32);
 s32 initHudPanel(s32 *, s32, s32, s32, s32, s32, s32, s32);
-s32 func_800685E4(s32 *);
-s32 func_800E6A18(s32 *, s32, s32);
+s32 clearMenuPickSlots(s32 *);
+s32 setHudText(s32 *, s32, s32);
 s32 startMenuTransition(s32, s32);
 s32 *getHudString(s32);
 s32 func_802248D4_code_80222D60(s32 *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32);
-s32 func_80237BBC_code_8022EED0(u8);
+s32 cloneHudTemplate(u8);
 extern s32 D_80096520;
 extern void *gameState;
 extern s32 slotTable;
@@ -16,15 +16,15 @@ extern u8 secondaryMenuState;
 extern s32 menuPickedIds;
 extern s32 D_800BD0A0;
 
-void func_80056748(void)
+/* Sets up the results menu HUD: panel layout, menu slots and animations, then the status text chosen from the game state. */ void initResultsMenu(void)
 {
-    s32 *var_a0;
-    s32 var_a1;
-    s32 var_s3;
-    s32 var_v1;
-    u8 temp_v1;
-    u8 temp_v1_2;
-    s32 temp;
+    s32 *text;
+    s32 textStyle;
+    s32 numberStyle;
+    s32 i;
+    u8 statusId;
+    u8 countIndex;
+    s32 count;
     char unused[8];
 
     D_80096520 = 0xFFFF;
@@ -39,52 +39,52 @@ void func_80056748(void)
     startMenuAnim((&secondaryMenuState) + 5, 0, 1, 0, 0, 0, 1);
     startMenuTransition(5, 3);
     playSfx(9);
-    func_80237BBC_code_8022EED0(*((u8 *)gameState + 0x6E));
-    temp = *((u8 *)gameState + 0x6E);
-    if (temp > 0) {
-        var_v1 = 0;
+    cloneHudTemplate(*((u8 *)gameState + 0x6E));
+    count = *((u8 *)gameState + 0x6E);
+    if (count > 0) {
+        i = 0;
         do {
-            var_v1 += 1;
-        } while (var_v1 < *((u8 *)gameState + 0x6E));
+            i += 1;
+        } while (i < *((u8 *)gameState + 0x6E));
     }
-    func_800685E4(&menuPickedIds);
+    clearMenuPickSlots(&menuPickedIds);
     if (*((u8 *)gameState + 0x71) == 2) {
-        var_a0 = getHudString(0x74);
-        var_a1 = 0x20;
-        func_800E6A18(var_a0, var_a1, 0);
+        text = getHudString(0x74);
+        textStyle = 0x20;
+        setHudText(text, textStyle, 0);
     } else {
-        temp_v1 = *((u8 *)gameState + 0x70);
-        switch (temp_v1) {
+        statusId = *((u8 *)gameState + 0x70);
+        switch (statusId) {
         case 9:
             sprintf(&D_800BBBA8, getHudString(0x86), *((u8 *)gameState + 0x6E));
-            temp_v1_2 = *((u8 *)gameState + 0x6E) + (9 - 9);
-            switch (temp_v1_2) {
+            countIndex = *((u8 *)gameState + 0x6E) + (9 - 9);
+            switch (countIndex) {
             case 4:
-                var_s3 = 0x1A;
+                numberStyle = 0x1A;
                 break;
             case 8:
-                var_s3 = 0x1C;
+                numberStyle = 0x1C;
                 break;
             case 6:
-                var_s3 = 0x1B;
+                numberStyle = 0x1B;
                 break;
             }
-            func_800E6A18(&D_800BBBA8, var_s3, 0);
+            setHudText(&D_800BBBA8, numberStyle, 0);
             break;
         case 3:
-            var_a0 = getHudString(0x7B);
-            var_a1 = 0x18;
-            func_800E6A18(var_a0, var_a1, 0);
+            text = getHudString(0x7B);
+            textStyle = 0x18;
+            setHudText(text, textStyle, 0);
             break;
         case 4:
-            var_a0 = getHudString(0x7C);
-            var_a1 = 0x19;
-            func_800E6A18(var_a0, var_a1, 0);
+            text = getHudString(0x7C);
+            textStyle = 0x19;
+            setHudText(text, textStyle, 0);
             break;
         default:
-            var_a0 = getHudString(0x80);
-            var_a1 = 0x14;
-            func_800E6A18(var_a0, var_a1, 0);
+            text = getHudString(0x80);
+            textStyle = 0x14;
+            setHudText(text, textStyle, 0);
             break;
         }
     }

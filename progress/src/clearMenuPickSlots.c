@@ -1,7 +1,7 @@
 extern s32 D_800BD9A0;
 extern u8 D_800BD9C0[];
 
-void func_800685E4(s32 arg0) {
+void clearMenuPickSlots(s32 arg0) {
     s32 temp_v1;
     s32 neg_1;
     s32 var_a1;
