@@ -3,7 +3,7 @@ inline static int inline_fn(u32 arg0)
   return arg0 >= 0x160U;
 }
 
-s32 func_800DEACC(u32 arg0, u32 arg1)
+s32 getTrackTileIndex(u32 arg0, u32 arg1)
 {
   u32 temp;
   temp = inline_fn(arg0) | (arg1 >> 0x1F);

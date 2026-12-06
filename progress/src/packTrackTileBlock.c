@@ -1,6 +1,6 @@
 static __inline__ u8 __repair_inline(u8 a) { return a; }
-/* Packs one 32x32 block of track tiles into dest, two tiles per byte; each tile is classified by its neighbour score via func_800DEB14. */
-u8 func_800DEB14(s32, s32, s32);                    /* extern */
+/* Packs one 32x32 block of track tiles into dest, two tiles per byte; each tile is classified by its neighbour score via scoreTileNeighbours. */
+u8 scoreTileNeighbours(s32, s32, s32);                    /* extern */
 
 /* Packs one 32x32 block of track tiles into dest, one byte per tile pair: high nibble from the tile flag, low nibble from the neighbour-scored cell value. */ void packTrackTileBlock(s32 trackBuffer, s32 dest, s32 cellX, s32 cellY) {
     s32 baseX;
@@ -28,7 +28,7 @@ do {
         if (cellPtr == 0 ? (cellPtr = (u8 *)(trackBuffer + bufferOffset), 1) : (cellPtr = (u8 *)(trackBuffer + bufferOffset), 0)) {
             do { tileFlag = __repair_inline(*cellPtr); } while (0);
             if (tileFlag == 0) {
-                do { tileFlag = func_800DEB14(trackBuffer, baseX + subCol, baseY + subRow); } while (0);
+                do { tileFlag = scoreTileNeighbours(trackBuffer, baseX + subCol, baseY + subRow); } while (0);
                 pending = 1;
             } else {
                 pending = 1;
@@ -37,7 +37,7 @@ do {
             cellValue = *cellPtr;
             pending = 0;
             if (cellValue == 0) {
-                do { cellValue = func_800DEB14(trackBuffer, baseX + subCol, baseY + subRow); } while (0);
+                do { cellValue = scoreTileNeighbours(trackBuffer, baseX + subCol, baseY + subRow); } while (0);
                 pending = 0;
             }
             *(u8 *)(dest + outIndex) = (tileFlag & 0xF0) | ((u32) (cellValue & 0xFF) >> 4);
