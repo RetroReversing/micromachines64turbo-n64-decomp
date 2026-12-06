@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-/* Stores an r, g, b colour triple at offsets 0x14-0x16 of obj, if obj is non-null. */ void setObjectColor(void *obj, s8 r, s8 g, s8 b) {
-    if (obj != NULL) {
-        M2C_FIELD(obj, s8 *, 0x14) = r;
-        M2C_FIELD(obj, s8 *, 0x15) = g;
-        M2C_FIELD(obj, s8 *, 0x16) = b;
+void setObjectColor(void *arg0, s8 arg1, s8 arg2, s8 arg3) {
+    if (arg0 != NULL) {
+        M2C_FIELD(arg0, s8 *, 0x14) = arg1;
+        M2C_FIELD(arg0, s8 *, 0x15) = arg2;
+        M2C_FIELD(arg0, s8 *, 0x16) = arg3;
     }
 }

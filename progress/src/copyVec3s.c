@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800DC0BC(void *arg0, void *arg1) {
-    M2C_FIELD(arg1, u16 *, 0) = (u16) M2C_FIELD(arg0, u16 *, 0);
-    M2C_FIELD(arg1, u16 *, 2) = (u16) M2C_FIELD(arg0, u16 *, 2);
-    M2C_FIELD(arg1, u16 *, 4) = (u16) M2C_FIELD(arg0, u16 *, 4);
+/* Copies three 16-bit components from src to dst (a short 3-vector). */ void copyVec3s(void *src, void *dst) {
+    M2C_FIELD(dst, u16 *, 0) = (u16) M2C_FIELD(src, u16 *, 0);
+    M2C_FIELD(dst, u16 *, 2) = (u16) M2C_FIELD(src, u16 *, 2);
+    M2C_FIELD(dst, u16 *, 4) = (u16) M2C_FIELD(src, u16 *, 4);
 }
