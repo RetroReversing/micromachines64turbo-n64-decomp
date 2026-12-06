@@ -13,9 +13,10 @@ inline static s32 inline_fn2(s32 arg0)
   return *((s32 *) (D_80108254 + arg0));
 }
 
-void drawHudSpriteById(s32 arg0, s16 arg1, s16 arg2)
+/* Draws HUD sprite spriteId at (x, y) at full alpha, using its 12-byte entry in the sprite table. */
+void drawHudSpriteById(s32 spriteId, s16 x, s16 y)
 {
-  s32 temp_v0;
-  temp_v0 = (arg0 & 0xFF) * 0xC;
-  drawHudSprite(arg1, arg2, *((s16 *) (D_80108258 + temp_v0)), *((s16 *) (D_8010825A + temp_v0)), inline_fn(temp_v0), inline_fn2(temp_v0), 0xFF);
+  s32 entryOffset;
+  entryOffset = (spriteId & 0xFF) * 0xC;
+  drawHudSprite(x, y, *((s16 *) (D_80108258 + entryOffset)), *((s16 *) (D_8010825A + entryOffset)), inline_fn(entryOffset), inline_fn2(entryOffset), 0xFF);
 }
