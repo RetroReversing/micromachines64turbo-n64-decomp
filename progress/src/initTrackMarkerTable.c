@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern M2C_UNK trackMarkerTable;
-extern s16 trackMarkerParam0;
-extern s16 D_800BE274;
+extern s16 trackMarkerY;
+extern s16 trackMarkerZ;
 
 /* Fills the track marker table with constant entries: each marker is an 8-byte record holding three halfwords (x, y, z), and the table header is set first. */ /* Fills the track marker table with its constant position and heading entries, one 6-halfword record per marker, and sets the two header words. */ void initTrackMarkerTable(void) {
     M2C_FIELD(&trackMarkerTable, s16 *, 0) = 0xEFC;
-    trackMarkerParam0 = 0x383;
-    D_800BE274 = 0;
+    trackMarkerY = 0x383;
+    trackMarkerZ = 0;
     M2C_FIELD(&trackMarkerTable, s16 *, 8) = 0x12CD;
     M2C_FIELD(&trackMarkerTable, s16 *, 0xA) = 0xA6;
     M2C_FIELD(&trackMarkerTable, s16 *, 0xC) = 0;

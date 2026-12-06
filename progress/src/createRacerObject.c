@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *func_800D55A4();                              /* extern */
-M2C_UNK func_800D7D10(void *);                      /* extern */
+M2C_UNK advanceTrackMarker(void *);                      /* extern */
 
 void *createRacerObject(s32 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4) {
     void *var_s0;
@@ -28,7 +28,7 @@ void *createRacerObject(s32 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4) {
             M2C_FIELD(var_s0, s16 *, 0x84) = arg3;
             M2C_FIELD(var_s0, u8 *, 0x86) = arg4;
             M2C_FIELD(var_s0, s16 *, 0x46) = 0xF;
-            func_800D7D10(var_s0);
+            advanceTrackMarker(var_s0);
         }
     }
     return var_s0;

@@ -109,7 +109,7 @@ void func_80051E08(void *arg0)
             { s32 p = *((s32 *) (((s8 *) (&D_800B8410)) + 0)) * 16; p *= *((s32 *) (((s8 *) D_800B8514) + 0x10)); p >>= 12; scratchPosX = p; }
             { s32 p = *((s32 *) (((s8 *) (&D_800B8410)) + 4)) * 16; p *= *(s32 *)((u8 *)D_800B8514 + 0x10); p >>= 12; scratchPosZ = p; }
             transformPointByMatrix(&vehicleMoveDelta, &D_800B8410);
-            { s32 p = *(s32 *)((s8 *)D_800B8514 + 0x10); p *= *((s32 *) (((s8 *) (&D_800B8410)) + 0)); p >>= 12; *((u16 *) (((s8 *) (&vehicleMoveDelta)) + 0)) = p; }
+            { u8 *info = D_800B8514; s32 p = *((s32 *) (((s8 *) (&D_800B8410)) + 0)); p *= *(s32 *)(info + 0x10); p >>= 12; *((u16 *) (((s8 *) (&vehicleMoveDelta)) + 0)) = p; }
             { s32 p = *((s32 *) (((s8 *) (&D_800B8410)) + 4)); p *= *((s32 *) (((s8 *) D_800B8514) + 0x10)); p >>= 12; *((u16 *) (((s8 *) (&vehicleMoveDelta)) + 2)) = p; }
           }
           if (D_800B84A0 != 0)

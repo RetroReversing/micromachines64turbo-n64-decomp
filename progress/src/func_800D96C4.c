@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 s16 atan2Angle();
 s32 func_8004AAC0();
 extern char trackMarkerTable[];
-extern char trackMarkerParam0[];
-extern char D_800BE274[];
+extern char trackMarkerY[];
+extern char trackMarkerZ[];
 void func_800D96C4(void *arg0)
 {
   s32 sp10[3];
@@ -37,9 +37,9 @@ void func_800D96C4(void *arg0)
     *((u16 *) (((s8 *) arg0) + 0x88)) = (u16) (*((u16 *) (((s8 *) arg0) + 0x86)));
   }
   temp_v1_2 = (*((u16 *) (((s8 *) arg0) + 0x88))) * 8;
-  temp_s2 = (*(s16 *)(trackMarkerParam0 + temp_v1_2)) - (*(s16 *)((s8 *)*(s32 **)((s8 *)arg0 + 0x4C) + 2));
+  temp_s2 = (*(s16 *)(trackMarkerY + temp_v1_2)) - (*(s16 *)((s8 *)*(s32 **)((s8 *)arg0 + 0x4C) + 2));
   temp_s0 = (*(s16 *)(trackMarkerTable + temp_v1_2)) - (*(s16 *)((s8 *)*(s32 **)((s8 *)arg0 + 0x4C) + 0));
-  temp_s1 = (*(s16 *)(D_800BE274 + temp_v1_2)) - (*(s16 *)((s8 *)*(s32 **)((s8 *)arg0 + 0x4C) + 4));
+  temp_s1 = (*(s16 *)(trackMarkerZ + temp_v1_2)) - (*(s16 *)((s8 *)*(s32 **)((s8 *)arg0 + 0x4C) + 4));
   __repair_frame.f20 = 0;
   __repair_frame.f22 = 0;
   __repair_frame.f24 = atan2Angle(-temp_s2, temp_s0);

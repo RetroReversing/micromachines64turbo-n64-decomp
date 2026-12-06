@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern M2C_UNK trackMarkerTable;
-extern s16 trackMarkerParam0;
-extern s16 D_800BE274;
+extern s16 trackMarkerY;
+extern s16 trackMarkerZ;
 
 /* Fills trackMarkerTable with the track's marker entries (x, z, radius per 8-byte record) and the first record's fields. */ /* Initializes packed track marker coordinates and dimensions. */ void initializeTrackMarkerTable(void) {
     M2C_FIELD(&trackMarkerTable, s16 *, 0) = 0x19CC;
-    trackMarkerParam0 = 0x18A2;
-    D_800BE274 = 0x108;
+    trackMarkerY = 0x18A2;
+    trackMarkerZ = 0x108;
     M2C_FIELD(&trackMarkerTable, s16 *, 8) = 0x16F6;
     M2C_FIELD(&trackMarkerTable, s16 *, 0xA) = 0x191A;
     M2C_FIELD(&trackMarkerTable, s16 *, 0xC) = 0x108;

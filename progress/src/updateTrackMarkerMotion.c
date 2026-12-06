@@ -3,7 +3,7 @@ s32 fixedCos12(s16);
 s32 loadTransformMatrix(void *);
 s32 setTransformOrigin(s32 *);
 s32 transformPointByMatrix(s16 *, s32 *, s32 *);
-s32 func_800D7D10(void *);
+s32 advanceTrackMarker(void *);
 s32 func_800E78E8(void *);
 extern s32 viewCamera;
 extern s16 trackMarkerTable[][4];
@@ -74,7 +74,7 @@ extern u16 D_80100454;
         *(s32 *)((s8 *)obj + 0x18) = (*(s32 *)((s8 *)obj + 8) + sp18[1]) >> 8;
     }
     if (phase == 0) {
-        func_800D7D10(obj);
+        advanceTrackMarker(obj);
     }
     phaseWord2 = phase << 0x10;
     if (phaseWord2 > 0) {

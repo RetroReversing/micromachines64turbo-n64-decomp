@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern M2C_UNK trackMarkerTable;
-extern s16 trackMarkerParam0;
-extern s16 D_800BE274;
+extern s16 trackMarkerY;
+extern s16 trackMarkerZ;
 
 void func_8006A6F4(void) {
     M2C_FIELD(&trackMarkerTable, s16 *, 0) = 0xA2E;
-    trackMarkerParam0 = 0x12FB;
-    D_800BE274 = -0x1D;
+    trackMarkerY = 0x12FB;
+    trackMarkerZ = -0x1D;
     M2C_FIELD(&trackMarkerTable, s16 *, 8) = 0x683;
     M2C_FIELD(&trackMarkerTable, s16 *, 0xA) = 0x13BB;
     M2C_FIELD(&trackMarkerTable, s16 *, 0xC) = 0x1E;
