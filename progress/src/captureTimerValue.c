@@ -1,6 +1,6 @@
 s32 func_800750F0(u64, u64);
 s64 doubleToFixed64(f64);
-f64 func_80075320(s64);
+f64 int64ToDouble(s64);
 u64 osGetTime(void);
 extern f64 gTimerScale;
 
@@ -13,9 +13,9 @@ typedef struct {
     u64 now = osGetTime();
     f64 seconds;
     if (func_800750F0(now, 0) > 0) {
-        seconds = func_80075320(now);
+        seconds = int64ToDouble(now);
     } else {
-        seconds = func_80075320((now & 1) | (now >> 1));
+        seconds = int64ToDouble((now & 1) | (now >> 1));
         seconds = seconds * 2.0;
     }
     timer->value = doubleToFixed64(seconds * gTimerScale);

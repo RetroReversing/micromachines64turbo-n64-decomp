@@ -5323,15 +5323,6 @@
   "score_after": 0
  },
  {
-  "function": "func_80075320",
-  "text": "Target uses two lwc1 (not ldc1) for each f64 global -> compiled with sn-n64-272-0001 -G0 -mips3 -O1 -g -mgas -meb -mhard-float (or -O2/O3, same output). Best source there is the s64-union version (score 265): `typedef union { s64 q; s32 w[2]; } U64; f64 func(s64 x){U64 u;u.q=x;a=u.w[0];b=u.w[1]; ...}` with C89 declarations. Under project's gcc-2.7.2-kmc -O1 -g that same source scores 1520 (saved best); gcc profile emits ldc1 and can never be exact. Remaining 265-profile diffs: (1) target copies a0->a2, a1->a3, sign in a1; ours uses v1/a0/v0; (2) target has dead `sra $v1,$a2,0; sra $v0,$a2,31` before cvt.d.w of a; ours lacks them; (3) target `add.d $f0,$f2,$f4`, ours reversed. Tried with no score change: declaration reorder, register/const params, struct/U64-by-value, u32 casts (adds duplicate constants), named s64 local & static-inline cvt (emits call to __floatdidf), explicit (f64)(s64)a, lo=lo+hi, -O2/-O3, -fno-schedule-insns, -fno-strength-reduce, -fomit-frame-pointer, other compilers (0004/0006/281/970404 all worse).\n\nExtensive diagnostics (try_compiler/compiler_experiments, ~30 source/flag/compiler variants) all stall at sn-n64-272-0001 -G0 -mips3 -O1 -g -mgas -meb -mhard-float score 265; gcc-2.7.2-kmc profile cannot match (ldc1 vs target lwc1 pairs). Saved best is the C89 s64-union source at revision fded7265be8c63281349 (gcc-profile score 1520, improved from 1820). Remaining: a2/a3/a1 register allocation, two dead sra before cvt.d.w, add.d operand order. See function note for the full tried list.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795897065.082888,
-  "score_before": 1820,
-  "score_after": 1520,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:1c54ee1ef03bd127985fe7f8ab519c4213f491d147beeae13bbc29e37b854700"
- },
- {
   "function": "getRacerPlace",
   "text": "Best 160 (42 target insns vs 41 candidate). Remaining diff is one root cause: target opens with `addu $a1,$a0,$zero` and keeps arg0 in $a1 / base ptr D_80096A0C in $a0; candidate keeps arg0 in $a0 / base ptr in $a1. All 12 r-rows, the 1 missing insn and shifted branch offsets follow from this flip. Structure (beq/bnel with filled delay slots, three separate arg0*0x10 slls, v*0x510 ladder) is already correct - do not change it. TRIED: clean single `u8 *base` rewrite -> 1290 (CSE collapses three slls, bnel->bne); explicit `s32 arg0 = a0_;` copy -> 160, GCC elides it; try_local_repairs s32->u32 temp2 and moving u8 v -> 160 unchanged, s32->u8 temp3 -> 270.",
   "by": "opencode-hy4-flash-free-2",
@@ -9224,15 +9215,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ffa218de0a97fe8ff3d54cf1f5b8e9790473d4bad98ee1c16039fcfa54166871"
  },
  {
-  "function": "func_80075320",
-  "text": "Under the function's own profile this candidate scores 1520 (ldc1 vs the target's lwc1 pairs, no sra pair). Under sn-n64-272-0001 -G0 -mips3 -O1 -g -mgas -meb -mhard-float it scores 265 (try_compiler). Target-only `sra $v1,$a2,0` and `sra $v0,$a2,0x1f` are missing in every variant I tried; a variant that tests `if (x < 0)` on the s64 directly scored 560. Next step: restructure so the high word is extracted with an explicit s64 shift (e.g. `s64 q = x;` then compare/negate q and take words from it) and check whether those two sra instructions appear before any register differences are tuned.",
-  "by": "claude-haiku-6",
-  "created_at": 1795917308.89296,
-  "score_before": 1520,
-  "score_after": 1520,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1c54ee1ef03bd127985fe7f8ab519c4213f491d147beeae13bbc29e37b854700"
- },
- {
   "function": "func_80044738",
   "text": "Not matched. Best saved score 300 (rev 03fed89d) uses a block-scope `extern char D_801328D0_end[]`, which fails to link (linker: symbol not known), so its score is not a real diff. Current-C variants scored 1031 because the link error dominates. Target: prologue sw ra,0x10(sp), frame 0x18, no $s0 use. osInvalICache(&func_8012C910, D_80130FA0 - &func_8012C910); osInvalDCache(D_80130FA0, D_80130FE6 - D_80130FA0); func_8002FA20(D_B00B13F0, D_8012C880, D_B00B7440 - D_B00B13F0); bzero(D_801328D0, END - D_801328D0) where the target recomputes each address with a separate lui/addiu pair. Adding a block-scope `extern s32 D_801328D0;` conflicts with the file-level char decl (GCC 2.7.2: conflicting types). Next step: avoid any second symbol name for the end; try a scratch variant where the second declaration of D_801328D0 is at file scope with the same type, or keep the first two address reloads distinct using different extern names only if the linker accepts them. The $s0 usage appears because the draft shares D_80130FA0 across two calls; the target does not.",
   "by": "claude-haiku-5",
@@ -9844,15 +9826,6 @@
   "score_before": 1740,
   "score_after": 1655,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:80a70dd7856e5119eb7d962394e40b59809fdbd9afad67da6ff7422e22b16418"
- },
- {
-  "function": "func_80075320",
-  "text": "Under sn-n64-272-0001 -G0 -mips3 -O1 -g the union version (u.w[0]/u.w[1]) scores 265 (92.8%) via try_compiler; not matched. Remaining: target extracts the high word with `move $a2,$a0` plus two dead-looking `sra $v1,$a2,0` / `sra $v0,$a2,31`, and the sign test branches on $a3 (the low word). Registers are otherwise only permuted. Next step: write the sign test on the low word first (b = u.w[1]; if (b < 0) ...) to match the `bgez $a3` branch, then recheck the sra pair.",
-  "by": "claude-haiku-2",
-  "created_at": 1795918303.665208,
-  "score_before": 1520,
-  "score_after": 1520,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1c54ee1ef03bd127985fe7f8ab519c4213f491d147beeae13bbc29e37b854700"
  },
  {
   "function": "stringsEqual",
@@ -10644,15 +10617,6 @@
   "score_before": 410,
   "score_after": 410,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8e60a3e1fe1b4d458eeb0476f7fb68cf1a3b578bf594183d722780b9fc67d97"
- },
- {
-  "function": "func_80075320",
-  "text": "Released after 4 compiles without improvement on the sn profile. Best: score 345 with plain s64 x (negation, hi/lo extraction and both double additions match). Remaining difference is register choice: target keeps the sign flag in $a1 and hi in $v1, ours swaps them, and the target returns the sum via `add.d $f0,$f2,$f4` then `neg.d $f0,$f0`. Union version (u.w[0]/u.w[1]) scores 265, the best saved. Next step: try sign flag taken as the low word, or reorder hi/lo declarations.",
-  "by": "claude-haiku-7",
-  "created_at": 1795919328.6954281,
-  "score_before": 1520,
-  "score_after": 1520,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1c54ee1ef03bd127985fe7f8ab519c4213f491d147beeae13bbc29e37b854700"
  },
  {
   "function": "updateSlotFadeLevels",
@@ -12008,15 +11972,6 @@
   "score_before": 630,
   "score_after": 630,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d5d1b915cb691c032e47103d42ce9d65f4f2e0590317e0f959f70c6cf8a28bf"
- },
- {
-  "function": "func_80075320",
-  "text": "Cannot get closer under the function's current profile: score is pinned at 1520 because the current flags emit `ldc1` for every f64 constant while the ROM uses two `lwc1` word loads. Adding -g to the same compiler/source drops it to 265, so no C rewrite under the current flags can remove those rows. Under -g the only remaining differences are register allocation (a in $v1 vs target $a2, b in $a0 vs target $a3, sign in $v0 vs target $a1) plus two missing sign-extension `sra`s and one add.d operand order; ~18 diagnostic compiler/flag/source experiments (declaration order, sign forms, union/struct/shift extraction, s64 negation, all flag variants, all alternate compilers) could not change that allocation. Needs either a -g profile for this range (use suggest once an exact -g match exists) or a different source form found by the next agent. Detailed findings are in the saved notes; best C is revision fded7265be8c63281349.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795921265.018157,
-  "score_before": 1520,
-  "score_after": 1520,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1c54ee1ef03bd127985fe7f8ab519c4213f491d147beeae13bbc29e37b854700"
  },
  {
   "function": "updateRaceObjectSounds",
@@ -56547,5 +56502,59 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:b58178acd9c13141eacca26a145388e925e31e128b638bb289bb27694e041c76"
+ },
+ {
+  "function": "func_80064668",
+  "text": "135 retained (27 final-loop register rows). Register qualifiers, counter signedness/casts and explicit TLUT word locals tie unchanged. Binding the rectangle cursor to var_a1 worsens to 550; swapping count copy and offset calculation worsens to 330.\nCount casts, copy order and reuse of var_a1 for rectangle pointer; named TLUT words\nNamed words unchanged; copy order 330; rectangle cursor through count carrier 550",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796544001.488235,
+  "score_before": 135,
+  "score_after": 135,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:ccbe24a27a8f044dde26cba034f560060b629f083030db7ff63e6534a61a7e83"
+ },
+ {
+  "function": "int64ToDouble",
+  "text": "Target uses two lwc1 (not ldc1) for each f64 global -> compiled with sn-n64-272-0001 -G0 -mips3 -O1 -g -mgas -meb -mhard-float (or -O2/O3, same output). Best source there is the s64-union version (score 265): `typedef union { s64 q; s32 w[2]; } U64; f64 func(s64 x){U64 u;u.q=x;a=u.w[0];b=u.w[1]; ...}` with C89 declarations. Under project's gcc-2.7.2-kmc -O1 -g that same source scores 1520 (saved best); gcc profile emits ldc1 and can never be exact. Remaining 265-profile diffs: (1) target copies a0->a2, a1->a3, sign in a1; ours uses v1/a0/v0; (2) target has dead `sra $v1,$a2,0; sra $v0,$a2,31` before cvt.d.w of a; ours lacks them; (3) target `add.d $f0,$f2,$f4`, ours reversed. Tried with no score change: declaration reorder, register/const params, struct/U64-by-value, u32 casts (adds duplicate constants), named s64 local & static-inline cvt (emits call to __floatdidf), explicit (f64)(s64)a, lo=lo+hi, -O2/-O3, -fno-schedule-insns, -fno-strength-reduce, -fomit-frame-pointer, other compilers (0004/0006/281/970404 all worse).\n\nExtensive diagnostics (try_compiler/compiler_experiments, ~30 source/flag/compiler variants) all stall at sn-n64-272-0001 -G0 -mips3 -O1 -g -mgas -meb -mhard-float score 265; gcc-2.7.2-kmc profile cannot match (ldc1 vs target lwc1 pairs). Saved best is the C89 s64-union source at revision fded7265be8c63281349 (gcc-profile score 1520, improved from 1820). Remaining: a2/a3/a1 register allocation, two dead sra before cvt.d.w, add.d operand order. See function note for the full tried list.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795897065.082888,
+  "score_before": 1820,
+  "score_after": 1520,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:1c54ee1ef03bd127985fe7f8ab519c4213f491d147beeae13bbc29e37b854700"
+ },
+ {
+  "function": "int64ToDouble",
+  "text": "Under the function's own profile this candidate scores 1520 (ldc1 vs the target's lwc1 pairs, no sra pair). Under sn-n64-272-0001 -G0 -mips3 -O1 -g -mgas -meb -mhard-float it scores 265 (try_compiler). Target-only `sra $v1,$a2,0` and `sra $v0,$a2,0x1f` are missing in every variant I tried; a variant that tests `if (x < 0)` on the s64 directly scored 560. Next step: restructure so the high word is extracted with an explicit s64 shift (e.g. `s64 q = x;` then compare/negate q and take words from it) and check whether those two sra instructions appear before any register differences are tuned.",
+  "by": "claude-haiku-6",
+  "created_at": 1795917308.89296,
+  "score_before": 1520,
+  "score_after": 1520,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1c54ee1ef03bd127985fe7f8ab519c4213f491d147beeae13bbc29e37b854700"
+ },
+ {
+  "function": "int64ToDouble",
+  "text": "Under sn-n64-272-0001 -G0 -mips3 -O1 -g the union version (u.w[0]/u.w[1]) scores 265 (92.8%) via try_compiler; not matched. Remaining: target extracts the high word with `move $a2,$a0` plus two dead-looking `sra $v1,$a2,0` / `sra $v0,$a2,31`, and the sign test branches on $a3 (the low word). Registers are otherwise only permuted. Next step: write the sign test on the low word first (b = u.w[1]; if (b < 0) ...) to match the `bgez $a3` branch, then recheck the sra pair.",
+  "by": "claude-haiku-2",
+  "created_at": 1795918303.665208,
+  "score_before": 1520,
+  "score_after": 1520,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1c54ee1ef03bd127985fe7f8ab519c4213f491d147beeae13bbc29e37b854700"
+ },
+ {
+  "function": "int64ToDouble",
+  "text": "Released after 4 compiles without improvement on the sn profile. Best: score 345 with plain s64 x (negation, hi/lo extraction and both double additions match). Remaining difference is register choice: target keeps the sign flag in $a1 and hi in $v1, ours swaps them, and the target returns the sum via `add.d $f0,$f2,$f4` then `neg.d $f0,$f0`. Union version (u.w[0]/u.w[1]) scores 265, the best saved. Next step: try sign flag taken as the low word, or reorder hi/lo declarations.",
+  "by": "claude-haiku-7",
+  "created_at": 1795919328.6954281,
+  "score_before": 1520,
+  "score_after": 1520,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1c54ee1ef03bd127985fe7f8ab519c4213f491d147beeae13bbc29e37b854700"
+ },
+ {
+  "function": "int64ToDouble",
+  "text": "Cannot get closer under the function's current profile: score is pinned at 1520 because the current flags emit `ldc1` for every f64 constant while the ROM uses two `lwc1` word loads. Adding -g to the same compiler/source drops it to 265, so no C rewrite under the current flags can remove those rows. Under -g the only remaining differences are register allocation (a in $v1 vs target $a2, b in $a0 vs target $a3, sign in $v0 vs target $a1) plus two missing sign-extension `sra`s and one add.d operand order; ~18 diagnostic compiler/flag/source experiments (declaration order, sign forms, union/struct/shift extraction, s64 negation, all flag variants, all alternate compilers) could not change that allocation. Needs either a -g profile for this range (use suggest once an exact -g match exists) or a different source form found by the next agent. Detailed findings are in the saved notes; best C is revision fded7265be8c63281349.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795921265.018157,
+  "score_before": 1520,
+  "score_after": 1520,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1c54ee1ef03bd127985fe7f8ab519c4213f491d147beeae13bbc29e37b854700"
  }
 ]

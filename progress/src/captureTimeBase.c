@@ -1,6 +1,6 @@
 extern s32 func_800750F0(u64, u64);
 extern s64 doubleToFixed64(f64);
-extern f64 func_80075320(u64);
+extern f64 int64ToDouble(u64);
 extern u64 osGetTime(void);
 extern f64 D_80027180;
 extern s32 gTimeBaseHi;
@@ -17,9 +17,9 @@ typedef union { s64 q; struct { s32 hi, lo; } w; } SplitTime;
     if (gTimeBaseCaptured == 0) {
         now.q = osGetTime();
         if (func_800750F0(now.q, 0) > 0) {
-            seconds = func_80075320(now.q);
+            seconds = int64ToDouble(now.q);
         } else {
-            seconds = 2.0 * func_80075320((now.q & 1) | (now.q >> 1));
+            seconds = 2.0 * int64ToDouble((now.q & 1) | (now.q >> 1));
         }
         scaled = seconds * D_80027180;
         fixedTime.q = doubleToFixed64(scaled);

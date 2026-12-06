@@ -3,7 +3,7 @@ extern f64 D_80027568;
 extern f64 D_80027570;
 extern f64 D_80027578;
 s32 func_800750F0(u64, u64);
-f64 func_80075320(s64);
+f64 int64ToDouble(s64);
 
 /* Converts a double to a 64-bit fixed-point value: whole part in the high word, fraction in the low word, with the period folded out first. */ s64 doubleToFixed64(f64 arg0) {
     u64 fixedValue;
@@ -22,9 +22,9 @@ hi_done:
     fixedValue = (u64)(u32)wholePart;
     fixedValue <<= 32;
     if (func_800750F0(fixedValue, 0) > 0) {
-        arg0 = arg0 - func_80075320(fixedValue);
+        arg0 = arg0 - int64ToDouble(fixedValue);
     } else {
-        arg0 = arg0 - 2.0 * func_80075320((fixedValue & 1) | (fixedValue >> 1));
+        arg0 = arg0 - 2.0 * int64ToDouble((fixedValue & 1) | (fixedValue >> 1));
     }
     if (arg0 < 0.0) {
         f64 absValue = -arg0;
