@@ -11,11 +11,11 @@ extern u8 D_800C2EB4;
 extern s16 D_8011AEA0;
 extern s16 D_8011AEA2;
 extern s16 D_8011AEA4;
-extern char D_8011AEB0[];
+extern char gTrackSlotRecords[];
 extern char D_8011AEB8[];
 extern char D_8011AEBA[];
 extern char D_8011AEBC[];
-extern char D_8011AEC0[];
+extern char gTrackCellTables[];
 extern s16 D_8011EAD0[];
 extern s16 D_8011EB10[];
 extern u16 D_8011EB50;
@@ -55,7 +55,7 @@ void func_800DFB34(s32 arg0)
   u8 temp_v1;
   int temp;
   var_s0 = arg0 & 0xFF; temp_v0 = var_s0 * 0x8C;
-  sp2C = *((s32 **) (D_8011AEB0 + temp_v0));
+  sp2C = *((s32 **) (gTrackSlotRecords + temp_v0));
   sp36 = 0;
   var_s0 = 0;
   temp_s5 = *((u16 *) (D_8011AEBC + temp_v0)); temp_v0_2 = temp_s5 - 5;
@@ -106,7 +106,7 @@ void func_800DFB34(s32 arg0)
     {
       var_s1 = 0;
       temp_s5 = sp3C * 4;
-      sp44 = temp_s5 + D_8011AEC0;
+      sp44 = temp_s5 + gTrackCellTables;
       sp4C = var_s3 * 0xB;
       sp54 = (var_s6 ^ 0) * (var_s3 - 5);
       for (;;)

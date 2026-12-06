@@ -2,7 +2,7 @@ static __inline__ u8 __repair_inline(u8 a) { return a; }
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 u8 func_800DEB14(s32, s32, s32);                    /* extern */
 
-void func_800DEC28(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+void packTrackTileBlock(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_s6;
     s32 temp_s7;
     s32 var_a1;

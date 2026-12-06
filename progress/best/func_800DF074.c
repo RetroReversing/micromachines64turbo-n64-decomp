@@ -21,7 +21,7 @@ s32 func_800DE0D0();
 s32 func_800DE314();
 s32 buildCameraDisplayList();
 s32 func_800DE9C4();
-s32 func_800DED54();
+s32 buildTrackCellTable();
 s32 func_800DEF2C();
 extern char D_80000400[];
 extern s32 raceHudPage;
@@ -38,8 +38,8 @@ extern s32 D_8011AE8C;
 extern s32 D_8011AE90;
 extern s32 D_8011AE94;
 extern s32 D_8011AE9C;
-extern s32 *D_8011CCC4;
-extern s16 D_8011CCC8;
+extern s32 *gTrackDataCursor;
+extern s16 gTrackTileCount;
 extern u8 D_8011CCCA;
 extern char D_8011CCD0[];
 extern char D_8011D6D0[];
@@ -102,8 +102,8 @@ void func_800DF074(void)
   *((u8 *) (((s8 *) D_8011AE60) + 2)) = 0U;
   D_8011AE98 = 0;
   D_8011AE99 = 1;
-  D_8011CCC4 = D_803DA800;
-  D_8011CCC8 = 0;
+  gTrackDataCursor = D_803DA800;
+  gTrackTileCount = 0;
   var_s3 = 0;
   func_800DE314(&D_8011AE80.unk0);
   D_8011AE70.unk0 = (f32) ((0.0f - ((f64) D_8011AE80.unk0)) * D_800CD8D8);
@@ -145,7 +145,7 @@ void func_800DF074(void)
       temp_s0 = inline_fn((s32 **) (((s8 *) inline_fn2(sp, temp_v1)) + 0x10));
       temp_a0_2 = *((s32 *) (((s8 *) D_801004E0) + temp_v1));
       D_8011AE9C = temp_a0_2;
-      func_800DED54(temp_a0_2, D_8011CCCA);
+      buildTrackCellTable(temp_a0_2, D_8011CCCA);
       if (raceHudPage == 0x25)
       {
         if ((*((s32 *) (((s8 *) temp_s0) + 0x10))) == 0x28)
