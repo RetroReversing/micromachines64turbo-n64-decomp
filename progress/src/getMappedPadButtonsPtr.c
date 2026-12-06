@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK gMappedPadButtons;
 
-M2C_UNK *func_800685D4(void) {
+/* Returns the address of the mapped pad button state, for callers that read or write it through a pointer. */ M2C_UNK *getMappedPadButtonsPtr(void) {
     return &gMappedPadButtons;
 }

@@ -43,7 +43,7 @@ M2C_UNK initTrackObjectSlots();                            /* extern */
 M2C_UNK updateTrackObjects();                            /* extern */
 M2C_UNK initEngineSfxTable();                            /* extern */
 M2C_UNK initNodeFreeList();                            /* extern */
-M2C_UNK func_80068C80();                            /* extern */
+M2C_UNK resetMissileTrackCount();                            /* extern */
 M2C_UNK resetSoundTriggers();                            /* extern */
 M2C_UNK initRaceStage(s32);                         /* extern */
 M2C_UNK snapshotRaceHudEntries();                            /* extern */
@@ -121,7 +121,7 @@ void resetGameSession(void) {
     loadAllAssetSegments();
     initSlotDataPool();
     initSlotFlagBytes();
-    func_80068C80();
+    resetMissileTrackCount();
     func_8012C910();
     initTrackObjectSlots();
     splitRaceHudPage(&nextMode, &nextSub);
