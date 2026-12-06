@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8004360C(M2C_UNK, s32);                /* extern */
+M2C_UNK dmaRomToRamShim(M2C_UNK, s32);                /* extern */
 
 /* Reads ROM data by calling the DMA helper with its two arguments in reverse order. */
 void readRom(s32 arg0, M2C_UNK arg1) {
-    func_8004360C(arg1, arg0);
+    dmaRomToRamShim(arg1, arg0);
 }

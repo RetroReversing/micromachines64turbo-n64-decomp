@@ -1,4 +1,4 @@
-void func_8004360C(s32, s32 *, s32);
+void dmaRomToRamShim(s32, s32 *, s32);
 void popDmaHeapBlock(s32);
 s32 func_800E6270(s32);
 void func_80042568(s32 *);
@@ -18,12 +18,12 @@ extern s32 D_800B2DA0;
     s32 paddedBytes;
 
     headerBuf = heapAlloc(4, 0);
-    func_8004360C(D_800B2DA0, headerBuf, 4);
+    dmaRomToRamShim(D_800B2DA0, headerBuf, 4);
     bankCount = *headerBuf;
     popDmaHeapBlock(4);
     tableBytes = bankCount * 4;
     sizeTable = heapAlloc(tableBytes, 0);
-    func_8004360C(D_800B2DA0 + 4, sizeTable, tableBytes);
+    dmaRomToRamShim(D_800B2DA0 + 4, sizeTable, tableBytes);
     i = 0;
     paddedBytes = 0;
     if (entryCount > 0) {

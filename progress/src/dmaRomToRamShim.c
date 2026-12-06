@@ -14,6 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK dmaRomToRam();                            /* extern */
 
-void func_8004360C(void) {
-    dmaRomToRam();
+/* Forwards its arguments to dmaRomToRam unchanged. */
+void dmaRomToRamShim(s32 romAddr, s32 ramAddr, s32 size) {
+    dmaRomToRam(romAddr, ramAddr, size);
 }

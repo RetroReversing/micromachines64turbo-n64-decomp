@@ -1,4 +1,4 @@
-s32 func_8004360C();
+s32 dmaRomToRamShim();
 s32 readRom();
 extern s32 assetInfoTable;
 extern s32 assetRomAddrs;
@@ -14,7 +14,7 @@ s32 loadAssetTableFromRom(s32 romAddr)
   void *tableBuf;
   do
   {
-    func_8004360C(assetHeaderBuf, romAddr, 4);
+    dmaRomToRamShim(assetHeaderBuf, romAddr, 4);
     tableBuf = assetHeaderBuf + 4;
     assetInfoTable = romAddr;
     do { do { readRom(romAddr, tableBuf, 0x300); } while (0); } while (0);

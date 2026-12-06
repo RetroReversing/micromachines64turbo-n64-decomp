@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 loadTrackGrids();                            /* extern */
-s32 func_8004360C(s32, s32 *, s32);         /* extern */
+s32 dmaRomToRamShim(s32, s32 *, s32);         /* extern */
 s32 loadRomBlockToHeap(s32 *, s32 *);                /* extern */
 s32 func_80043928(s32 *, s32, s32);             /* extern */
 s32 *heapAlloc(s32, s32);                   /* extern */
@@ -36,7 +36,7 @@ extern s32 *D_800B2F50;
 
     dataCursor = (gTrackDataBase + 0xF) & ~0xF;
     headerPtr = heapAlloc(4, 0);
-    func_8004360C(dataCursor, headerPtr, 4);
+    dmaRomToRamShim(dataCursor, headerPtr, 4);
     gNodeTableCount = *headerPtr;
     popDmaHeapBlock(4);
     dataCursor += 4;
@@ -49,7 +49,7 @@ extern s32 *D_800B2F50;
     func_80043928(D_800B2F50, dataCursor, byteCount);
     dataCursor = (dataCursor + byteCount + 0xF) & ~0xF;
     headerPtr = heapAlloc(4, 0);
-    func_8004360C(dataCursor, headerPtr, 4);
+    dmaRomToRamShim(dataCursor, headerPtr, 4);
     gTrackGridCount = *headerPtr;
     popDmaHeapBlock(4);
     dataCursor += 4;

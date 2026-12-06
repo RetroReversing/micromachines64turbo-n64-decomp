@@ -1,4 +1,4 @@
-s32 func_8004360C();
+s32 dmaRomToRamShim();
 s32 func_80043928();
 s32 lzDecompressBlock();
 s32 heapAlloc();
@@ -15,7 +15,7 @@ extern s32 D_8038F7F0;
     s32 heapBlock;
 
     sizeWord = (u32)&D_8038F7F0;
-    func_8004360C(*romCursor, sizeWord, 4);
+    dmaRomToRamShim(*romCursor, sizeWord, 4);
     blockSize = *(s32 *)sizeWord;
     blockRomAddr = *romCursor + 4;
     *romCursor = blockRomAddr;
