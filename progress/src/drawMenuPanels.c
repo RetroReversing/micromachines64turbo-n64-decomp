@@ -16,7 +16,7 @@ s16 getHudSlotValue();
 s32 setHudElementPos();
 s32 drawHudText();
 s32 updateMenuTransition();
-s32 func_800E9750();
+s32 encodeRaceTimeCode();
 s32 func_800E9840();
 s32 *getHudString();
 s32 func_8022489C_code_80222D60();
@@ -119,11 +119,11 @@ extern u8 D_80125591;
                 fieldOffset3 = entryId * 4;
                 recordAddr = ({ s32 addr = fieldOffset3; addr += recordAddr; addr; });
                 entryNumberA = entryId & 0xFF;
-                func_800E9750(M2C_FIELD(recordAddr, s32 *, 0xB4), entryNumberA, 1, 0, M2C_FIELD(recordAddr, u8 *, 0xB7), D_800BBDD8);
+                encodeRaceTimeCode(M2C_FIELD(recordAddr, s32 *, 0xB4), entryNumberA, 1, 0, M2C_FIELD(recordAddr, u8 *, 0xB7), D_800BBDD8);
                 recordAddr = gameState;
                 recordAddr += RECORD_INDEX(recordAddr)*0x510;
                 fieldOffset3 += recordAddr;
-                func_800E9750(M2C_FIELD(fieldOffset3, s32 *, 0x160), entryNumberA, 3, 0, M2C_FIELD(fieldOffset3, u8 *, 0x163), D_800BBDD8 + 0xC8);
+                encodeRaceTimeCode(M2C_FIELD(fieldOffset3, s32 *, 0x160), entryNumberA, 3, 0, M2C_FIELD(fieldOffset3, u8 *, 0x163), D_800BBDD8 + 0xC8);
                 break;
             case 3:
                 gameStateCopy = gameState;
@@ -134,13 +134,13 @@ extern u8 D_80125591;
                 { s32 record = fieldOffset2 + recordAddr;
                   entryNumberB = entryId & 0xFF;
                   recordAddr += entryId;
-                  func_800E9750(M2C_FIELD(record, s32 *, 0x20C), entryNumberB, 1, 1, M2C_FIELD(recordAddr, u8 *, 0x3BA), D_800BBDD8);
+                  encodeRaceTimeCode(M2C_FIELD(record, s32 *, 0x20C), entryNumberB, 1, 1, M2C_FIELD(recordAddr, u8 *, 0x3BA), D_800BBDD8);
                 }
                 recordAddr = gameState;
                 recordAddr += RECORD_INDEX(recordAddr)*0x510;
                 fieldOffset2 += recordAddr;
                 recordAddr += entryId;
-                func_800E9750(M2C_FIELD(fieldOffset2, s32 *, 0x2B8), entryNumberB, 3, 1, M2C_FIELD(recordAddr, u8 *, 0x3E5), D_800BBDD8 + 0xC8);
+                encodeRaceTimeCode(M2C_FIELD(fieldOffset2, s32 *, 0x2B8), entryNumberB, 3, 1, M2C_FIELD(recordAddr, u8 *, 0x3E5), D_800BBDD8 + 0xC8);
                 break;
             }
             rowStep = entryIndex * 2;
