@@ -16,7 +16,7 @@ M2C_UNK checkRacerProximity(void *);                      /* extern */
 M2C_UNK updateProjectileHits(void *);                      /* extern */
 M2C_UNK updateProjectileObject(void *);                      /* extern */
 M2C_UNK func_800D6194(void *);                      /* extern */
-M2C_UNK func_800D6380(void *);                      /* extern */
+M2C_UNK resolveProjectileHit(void *);                      /* extern */
 M2C_UNK updateParticle(void *);                      /* extern */
 M2C_UNK updateMissile(void *);                      /* extern */
 M2C_UNK updateBlastObject(void *);                      /* extern */
@@ -118,7 +118,7 @@ void updateObjectList(void) {
                 obj = nextObj;
                 break;
             case 17:
-                func_800D6380(obj);
+                resolveProjectileHit(obj);
                 obj = nextObj;
                 break;
             case 20:
