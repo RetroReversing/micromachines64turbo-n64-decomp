@@ -1,35 +1,35 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 atanTableAngle(f32);                             /* extern */
 
-s32 atan2Angle12(f32 arg0, f32 arg1) {
-    s32 temp_v1;
-    s32 var_v0;
-    s32 var_v0_2;
+/* Returns the angle of the vector (x, y) in 16-bit angle units, from the atan table for x / y plus a quadrant offset. */ s32 atan2Angle12(f32 x, f32 y) {
+    s32 angle;
+    s32 result;
+    s32 base;
 
-    if (arg1 == 0.0f) {
-        var_v0 = 0x4000;
-        if (arg0 < 0.0f) {
+    if (y == 0.0f) {
+        result = 0x4000;
+        if (x < 0.0f) {
             return 0xC000;
         }
         /* Duplicate return node #9. Try simplifying control flow for better match */
-        return var_v0;
+        return result;
     }
-    temp_v1 = atanTableAngle(arg0 / arg1);
-    if (arg0 < 0.0f) {
-        var_v0_2 = 0x8000;
-        do { if (!(arg1 < 0.0f)) {
-            var_v0_2 = 0x10000;
+    angle = atanTableAngle(x / y);
+    if (x < 0.0f) {
+        base = 0x8000;
+        do { if (!(y < 0.0f)) {
+            base = 0x10000;
         } } while (0);
         {
-var_v0 = (var_v0_2) + (temp_v1);
-return var_v0;
+result = (base) + (angle);
+return result;
 }
     }
-    var_v0_2 = 0x8000;
-    if (!(!(arg1 <= 0.0f))) {
+    base = 0x8000;
+    if (!(!(y <= 0.0f))) {
 
-        var_v0 = temp_v1 + var_v0_2;
-        return var_v0;
+        result = angle + base;
+        return result;
     }
-    return temp_v1;
+    return angle;
 }
