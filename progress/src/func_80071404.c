@@ -3,7 +3,7 @@ s32 buildRotationMatrix(u16 *, s32 *);
 s32 loadTransformMatrix(s32 *);
 s32 setTransformOrigin(s32 *);
 s32 transformPointByMatrix(s16 *, u16 *);
-s32 func_8006EE64(void *);
+s32 dispatchRacerEffectState(void *);
 s32 spawnObjectAtPosition(s32 *, u16 *, void *);
 
 void func_80071404(void *arg0) {
@@ -42,6 +42,6 @@ void func_80071404(void *arg0) {
         playSfxAtPosition(0x2C, 0, 0x80, arg0 + 0xD4);
     }
     if (*field == 0) {
-        func_8006EE64(arg0);
+        dispatchRacerEffectState(arg0);
     }
 }

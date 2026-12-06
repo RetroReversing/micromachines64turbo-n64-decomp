@@ -6,7 +6,7 @@ void func_80030D2C();
 void func_8006F740();
 void updateRaceObjectSpacing();
 void func_80070280();
-void func_800705B4();
+void updateRacerSkidEffect();
 void func_80070718();
 void func_80070F20();
 void func_80071404();
@@ -36,7 +36,7 @@ void func_800716F8();
             func_80070F20(racer);
             return;
         case 8:
-            func_800705B4(racer);
+            updateRacerSkidEffect(racer);
             return;
         case 10:
             func_80071404(racer);

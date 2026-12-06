@@ -9,7 +9,7 @@ void func_8006CE1C(s32, s16, s16);
 s32 func_8006CFBC(u16 *, u16 *);
 void dispatchPlayerRacerState(void *);
 void func_8006EE30(void *);
-void func_8006EE64(void *);
+void dispatchRacerEffectState(void *);
 void func_8006EFB0(void *);
 extern u8 altSoundMode;
 extern s8 cameraAssistSuppressed;
@@ -296,7 +296,7 @@ void updatePlayerRacerInput(void *arg0)
         {
           do
           {
-            func_8006EE64(arg0);
+            dispatchRacerEffectState(arg0);
           }
           while (0);
         }

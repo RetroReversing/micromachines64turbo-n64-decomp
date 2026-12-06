@@ -1,4 +1,4 @@
-void func_8006EE64(void *arg0);
+void dispatchRacerEffectState(void *arg0);
 extern u8 cameraAssistSuppressed;
 inline static int inline_fn(s16 arg0, int arg1)
 {
@@ -31,7 +31,7 @@ void func_800709A0(void *arg0)
     *timer = temp_v0;
     if ((temp_v0 << 16) == 0)
     {
-      func_8006EE64(arg0);
+      dispatchRacerEffectState(arg0);
     }
     if ((*timer) == 0x1E)
     {

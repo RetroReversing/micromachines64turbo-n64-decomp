@@ -1,5 +1,5 @@
-void func_8006EE64(void *);
-void *func_800D5DDC(void *, void *);
+void dispatchRacerEffectState(void *);
+void *spawnSkidMarkObject(void *, void *);
 
 void func_80070280(void *arg0)
 {
@@ -15,11 +15,11 @@ void func_80070280(void *arg0)
   p = (s16 *) (((char *) arg0) + 0x258);
   if (*p > 0)
   {
-    func_800D5DDC(sp10, sp20);
+    spawnSkidMarkObject(sp10, sp20);
     *p = (s16) (((u16) *((u16 *) (((char *) arg0) + 0x258))) - 1);
   }
   if (*p == 0)
   {
-    func_8006EE64(arg0);
+    dispatchRacerEffectState(arg0);
   }
 }

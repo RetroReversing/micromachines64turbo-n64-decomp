@@ -5,7 +5,7 @@ void func_800712B4(void *arg0) {
         u16 *p = (u16 *)((s8 *)arg0 + 0x258);
         s32 a2;
         if ((v << 16) == 0) {
-            func_8006EE64(arg0);
+            dispatchRacerEffectState(arg0);
         } else if ((s16)*p >= 0x1F) {
             u16 sum = *(u16 *)((s8 *)p + 2) + *(u16 *)((s8 *)arg0 + 0x8A);
             *(u16 *)((s8 *)p + 2) = sum;

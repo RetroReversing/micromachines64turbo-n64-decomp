@@ -1,5 +1,5 @@
 s32 updateSoundChannelVolume(s16, void *, s16);
-s32 func_8006EE64(void *);
+s32 dispatchRacerEffectState(void *);
 void func_8006FBF0(void *arg0)
 {
   s16 temp_v0_2;
@@ -23,7 +23,7 @@ void func_8006FBF0(void *arg0)
     *((s16 *) (((char *) arg0) + 0x258)) = temp_v0_2;
     if (temp_v0_2 < 0x47)
     {
-      func_8006EE64(arg0);
+      dispatchRacerEffectState(arg0);
     }
   }
   temp_v0_3 = *((s16 *) temp_s1);

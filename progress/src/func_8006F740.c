@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
-M2C_UNK func_8006EE64(void *);              /* extern */
+M2C_UNK dispatchRacerEffectState(void *);              /* extern */
 
 void func_8006F740(void *arg0) {
     s16 temp_v0;
@@ -26,6 +26,6 @@ void func_8006F740(void *arg0) {
             playSfxAtPosition(0x24, 0, 0x80, arg0 + 0xD4);
             return;
         }
-        func_8006EE64(arg0);
+        dispatchRacerEffectState(arg0);
     }
 }

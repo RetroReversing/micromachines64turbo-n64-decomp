@@ -16,7 +16,7 @@ s32 func_8006D79C(void *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, 
 void *allocObjectNode();                              /* extern */
 extern M2C_UNK D_8010FAE8;
 
-void *func_800D5DDC(void *arg0, void *arg1) {
+void *spawnSkidMarkObject(void *arg0, void *arg1) {
     void *temp_v0;
 
     do {

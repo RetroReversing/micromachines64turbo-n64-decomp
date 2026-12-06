@@ -6,7 +6,7 @@ typedef s32 M2C_UNK;
 
 s32 lcgRandomMod(M2C_UNK);
 M2C_UNK updateSoundChannelVolume(s16, void *, s16);
-M2C_UNK func_8006EE64(void *);
+M2C_UNK dispatchRacerEffectState(void *);
 
 typedef struct {
     char pad0[0xB0];
@@ -54,6 +54,6 @@ skip_reset:
     ((s32 **)timer)[1][4] = temp_ret / 800U + 0x50;
     updateSoundChannelVolume(R->m236, arg0 + 0xD4, R->m252);
     if (*timer == 0) {
-        func_8006EE64(arg0);
+        dispatchRacerEffectState(arg0);
     }
 }

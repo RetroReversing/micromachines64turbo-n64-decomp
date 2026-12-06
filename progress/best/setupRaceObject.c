@@ -2,7 +2,7 @@ s32 playSfxAtPosition(s32, s32, s32, void *);
 s32 func_80040F2C(void *, s32);
 s32 func_80047588(s32);
 s32 func_8006EA48(void *, s16, s16);
-s32 func_8006EE64(void *);
+s32 dispatchRacerEffectState(void *);
 s32 func_8007046C(void *);
 s32 func_80071BD0(void *);
 s32 func_800D3724(void *);
@@ -45,7 +45,7 @@ unsigned long setupRaceObject(void *arg0, u32 arg1)
       if ((altSoundMode == 0) || ((*((s16 *) (((u8 *) arg0) + 0x216))) <= 0))
     {
       func_80071BD0(arg0);
-      func_8006EE64(arg0);
+      dispatchRacerEffectState(arg0);
       func_8007046C(arg0);
       *((s8 *) (((u8 *) arg0) + 0x260)) = 0;
       *((s16 *) (((u8 *) arg0) + 0x258)) = 0x41;
@@ -61,7 +61,7 @@ unsigned long setupRaceObject(void *arg0, u32 arg1)
       if ((altSoundMode == 0) || ((*((s16 *) (((u8 *) arg0) + 0x216))) <= 0))
     {
       func_80071BD0(arg0);
-      func_8006EE64(arg0);
+      dispatchRacerEffectState(arg0);
       func_8007046C(arg0);
       *((s8 *) (((u8 *) arg0) + 0x260)) = 0;
       *((s16 *) (((u8 *) arg0) + 0x258)) = 0x32;

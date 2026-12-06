@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006EE64();                            /* extern */
+M2C_UNK dispatchRacerEffectState();                            /* extern */
 
 void func_8007166C(void *arg0) {
     u16 temp_v0;
@@ -21,7 +21,7 @@ void func_8007166C(void *arg0) {
         temp_v0 = M2C_FIELD(arg0, u16 *, 0x25A) - 1;
         M2C_FIELD(arg0, u16 *, 0x25A) = temp_v0;
         if ((temp_v0 << 0x10) == 0) {
-            func_8006EE64();
+            dispatchRacerEffectState();
         }
     }
 }

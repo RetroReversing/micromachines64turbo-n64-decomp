@@ -1,5 +1,5 @@
 s32 atan2Angle(s32, s32);
-void func_800705B4(void *);
+void updateRacerSkidEffect(void *);
 void func_80070718(void *);
 extern s32 raceObjectCount;
 extern s32 racerPairDistance[][8];
@@ -34,7 +34,7 @@ extern s32 D_80208280[];
                 angleDelta = ((angleDelta - headingRef) & 0xFFF) - 0xE3;
                 if ((u32)angleDelta >= 0xE3B) {
                     if (*(u16 *)((u8 *)racer + 0x24A) == 8) {
-                        func_800705B4(racer);
+                        updateRacerSkidEffect(racer);
                         reactionTimer = 0xA;
                     } else {
                         func_80070718(racer);

@@ -27,7 +27,7 @@ M2C_UNK func_800719CC(void *);                      /* extern */
 M2C_UNK func_80071AD8(void *);                      /* extern */
 M2C_UNK resolvePendingEvent(void *);                      /* extern */
 
-void func_8006EE64(void *arg0) {
+void dispatchRacerEffectState(void *arg0) {
     s32 temp_s1;
 
     temp_s1 = M2C_FIELD(arg0, u16 *, 0x24A);

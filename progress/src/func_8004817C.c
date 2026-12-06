@@ -27,7 +27,7 @@ s32 fixedSin12(s16);                             /* extern */
 s32 fixedCos12();                        /* extern */
 s32 handleVehicleCollision(void *, s32);                 /* extern */
 s32 respawnCarOnTrack(void *, s32);             /* extern */
-s32 func_8006EE64(void *);                      /* extern */
+s32 dispatchRacerEffectState(void *);                      /* extern */
 s32 func_8007046C(void *);                      /* extern */
 s32 func_80070A5C(void *);                      /* extern */
 s32 func_80071BD0(void *, s32);                 /* extern */
@@ -214,7 +214,7 @@ block_95:
         if (((*(u8 *)((s8 *)arg0 + 0x99)) != 0) && ((altSoundMode == 0) || ((*(s16 *)((s8 *)arg0 + 0x216)) <= 0))) {
             if ((*(u16 *)((s8 *)arg0 + 0x24A)) != 5) {
                 func_80071BD0(arg0, temp_a1);
-                func_8006EE64(arg0);
+                dispatchRacerEffectState(arg0);
                 func_8007046C(arg0);
                 (*(s16 *)((s8 *)arg0 + 0x258)) = 0x5A;
                 (*(s8 *)((s8 *)arg0 + 0x260)) = 0;
@@ -226,7 +226,7 @@ block_95:
         if (((*(u8 *)((s8 *)arg0 + 0x99)) != 0) && ((altSoundMode == 0) || ((*(s16 *)((s8 *)arg0 + 0x216)) <= 0))) {
             if ((*(u16 *)((s8 *)arg0 + 0x24A)) != 6) {
                 func_80071BD0(arg0, temp_a1);
-                func_8006EE64(arg0);
+                dispatchRacerEffectState(arg0);
                 func_80070A5C(arg0);
                 (*(s16 *)((s8 *)arg0 + 0x258)) = 0xF0;
             }
