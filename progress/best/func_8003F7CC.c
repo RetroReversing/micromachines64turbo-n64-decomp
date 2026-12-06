@@ -20,7 +20,7 @@ s32 transformPointByMatrix(u16 *, s32 *);                /* extern */
 s32 func_8004AEA4(u16 *, void *);                   /* extern */
 s32 func_8004BBC8(s32, s32);                    /* extern */
 s32 func_8004BBE0(s32);                     /* extern */
-s32 func_800CFDEC();                            /* extern */
+s32 checkRaceFinish();                            /* extern */
 s32 func_800D041C();                            /* extern */
 s32 func_800E3E90(void *, u16 *);                       /* extern */
 extern f64 D_800267C8;
@@ -259,7 +259,7 @@ block_54:
             if (((((var_s6 < 0x3C) | (var_s5 >= 0x1A5)) != 0) || (((var_fp < 0x3C) | (var_s7 >= 0x245)) != 0) || (D_800B2864 < (spAC - spA4))) && ((sp9C < 8) || (D_80094028 >= 3))) {
                 temp_v1_6 = D_80093264;
                 if (temp_v1_6 == 1) {
-                    func_800CFDEC();
+                    checkRaceFinish();
                 }
                 if (D_80093264 == 2) {
                     func_800D041C();

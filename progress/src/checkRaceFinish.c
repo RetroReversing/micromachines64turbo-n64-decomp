@@ -1,0 +1,136 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+#ifndef M2C_DEFINES
+#define M2C_DEFINES
+typedef s32 M2C_UNK;
+typedef s8 M2C_UNK8;
+typedef s16 M2C_UNK16;
+typedef s32 M2C_UNK32;
+#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
+#define M2C_BITWISE(type, expr) ((type)(expr))
+#define M2C_ERROR(desc) (0)
+#define M2C_CARRY 0
+#define M2C_OVERFLOW(a) (0)
+#endif
+
+s32 playSfxAtPosition();
+s32 func_80040FD8();
+s32 func_8004AAC0();
+s32 func_8004B210();
+s32 func_800531E8();
+s32 func_80071AD8();
+void *func_800CE9D0();
+s32 findLeaderAndLastPlace();
+s32 func_800D01F0();
+s32 func_800D0308();
+s32 func_800D0374();
+s32 func_800D065C();
+s32 func_800D0F68();
+s32 func_800D1240();
+extern u8 D_8009328E;
+extern u8 D_80093295;
+extern u8 racePhysicsActive;
+extern u8 D_8009418D;
+extern s32 D_80097430;
+extern s32 D_800AD1A8;
+extern s32 D_800AD1AC;
+extern s32 racerSlotCount;
+extern s16 D_800BD39C;
+extern char raceObjects[];
+extern s32 func_800CF388;
+
+/* Once the race is decided, sends the finish event and resets racer state; repeats for the next racer slot. */
+void checkRaceFinish(void) {
+    s32 vec3[3];
+    s16 placings[2];
+    s16 racerIndex;
+    s16 halfIndex;
+    s32 tieFlag;
+    void *subObj;
+    void *racer;
+    void *event;
+
+    if ((racePhysicsActive != 0) && (findLeaderAndLastPlace(placings, &placings[1], 1) & 0xFF)) {
+        if (D_800AD1AC >= 3) {
+            func_800D0308(placings[1]);
+        } else {
+            func_800531E8(placings[1]);
+            func_800531E8(placings[0]);
+            if (placings[1] != placings[0]) {
+                func_800D0374(placings[1]);
+                if (D_80097430 >= 3) {
+                    func_800D01F0(placings[1]);
+                }
+            }
+            racePhysicsActive = 0;
+            D_800AD1A8 = (s32) placings[0];
+            if ((func_800D01F0(placings[0]) < D_800BD39C) && (D_8009418D == 0)) {
+                event = func_800CE9D0();
+                M2C_FIELD(event, s16 *, 0) = 2;
+                M2C_FIELD(event, s32 **, 4) = &func_800CF388;
+                M2C_FIELD(event, s32 **, 0x10) = (void *) ((placings[0] * 0x270) + raceObjects);
+                M2C_FIELD(event, s16 *, 0xC) = 0xFA;
+                if (D_80093295 != 0) {
+                    M2C_FIELD(event, s16 *, 0xC) = 0x65;
+                }
+                M2C_FIELD(event, s8 *, 0x14) = 0;
+                racerIndex = 0;
+                func_800D065C(placings[0]);
+            } else {
+                racerIndex = 0;
+                func_800D0F68(placings[0]);
+                func_800D1240(1);
+                D_8009418D = 0;
+            }
+            if (racerSlotCount > 0) {
+                do {
+                    racer = (racerIndex * 0x270) + raceObjects;
+                    if (M2C_FIELD(racer, u16 *, 0x12E) == 0) {
+                        M2C_FIELD(racer, s16 *, 0x7C) = 0;
+                        M2C_FIELD(racer, s16 *, 0x7E) = 0;
+                        subObj = racer + 0x5C;
+                        { void *__fence_temp_s0; do { __fence_temp_s0 = subObj; } while (0); func_8004AAC0(racer + 0x7C, __fence_temp_s0); }
+                        vec3[0] = M2C_FIELD(racer, s32 *, 0x1F4);
+                        vec3[1] = M2C_FIELD(racer, s32 *, 0x1F4);
+                        vec3[2] = M2C_FIELD(racer, s32 *, 0x1F4);
+                        func_8004B210(subObj, vec3);
+                        M2C_FIELD(racer, s16 *, 0x222) = 0;
+                        func_80071AD8(racer);
+                        func_80040FD8(racer);
+                        M2C_FIELD(racer, s32 *, 0x84) = 0;
+                        M2C_FIELD(racer, s32 *, 0x88) = 0;
+                        M2C_FIELD(racer, s16 *, 0x3C) = 0;
+                        M2C_FIELD(racer, s16 *, 0x3E) = 0;
+                        M2C_FIELD(racer, s16 *, 0x40) = 0;
+                        M2C_FIELD(racer, s8 *, 0x9C) = 0;
+                        M2C_FIELD(racer, s16 *, 0x96) = 0;
+                    }
+                    racerIndex = racerIndex + 1;
+                } while (racerIndex < racerSlotCount);
+            }
+            playSfxAtPosition(2, 0, 0x80, 0);
+        }
+        if (D_800AD1AC == 2) {
+            if (D_8009328E != 0) {
+                halfIndex = -1;
+                tieFlag = 0;
+                racerIndex = 0;
+                if (racerSlotCount > 0) {
+                    do {
+                        racer = (racerIndex * 0x270) + raceObjects;
+                        if (M2C_FIELD(racer, u16 *, 0x12E) == 0) {
+                            if (halfIndex < 0) {
+                                halfIndex = racerIndex >> 1;
+                            } else if ((racerIndex >> 1) == halfIndex) {
+                                tieFlag = 1;
+                            }
+                        }
+                        racerIndex = racerIndex + 1;
+                    } while (racerIndex < racerSlotCount);
+                }
+                if (tieFlag & 0xFF) {
+                    checkRaceFinish();
+                }
+            }
+        }
+    }
+}

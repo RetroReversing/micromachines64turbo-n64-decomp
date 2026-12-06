@@ -3,7 +3,7 @@ void startSequence(s32);
 void runSequenceStep(void);
 void runObjectScript(s32,s32);
 void func_8005401C(void);
-void func_800CFDEC(void);
+void checkRaceFinish(void);
 void func_800D1730(void);
 extern s32 D_80093264, raceObjectCount, D_80093278, D_800AD1A8;
 extern s32 sequenceState, sequenceCursor, sequenceTick, raceStage, activeScriptCount, settleTarget, settleTimer;
@@ -33,7 +33,7 @@ void updateRaceSequence(void) {
             }
             if (settleTarget == settledCount) {
                 if (settleTarget == 1) {
-                    func_800CFDEC();
+                    checkRaceFinish();
                     sequenceState = 0;
                     settleTarget = 0;
                     break;
