@@ -1,6 +1,6 @@
 extern u8 D_8009328E;
 extern s32 gameState;
-extern s32 D_80097430;
+extern s32 gRacerCount;
 extern s32 racerSlotCount;
 extern s16 startGridPositions[];
 extern char D_802083F0[];
@@ -20,7 +20,7 @@ void updateRaceRankings(void)
   char *recordBase;
   u32 recordOffset;
   recordBase = 0;
-  for (index = 0; index < D_80097430; index++)
+  for (index = 0; index < gRacerCount; index++)
   {
     racerKeys[index] = startGridPositions[index];
     racerIds[index] = index;
@@ -29,7 +29,7 @@ void updateRaceRankings(void)
   do
   {
     swapped = 0;
-    for (index = 0; index < (D_80097430 - 1); index++)
+    for (index = 0; index < (gRacerCount - 1); index++)
     {
       s16 leftKey = racerKeys[index];
       s16 rightKey = (racerKeys + 1)[index];
@@ -42,7 +42,7 @@ void updateRaceRankings(void)
   if (D_8009328E)
   {
     previousKey = -1;
-    for (index = 0; index < D_80097430; index++)
+    for (index = 0; index < gRacerCount; index++)
     {
       char *rankEntry;
       if (previousKey != racerKeys[index])

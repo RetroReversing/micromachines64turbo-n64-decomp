@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_800531E8(s32);                         /* extern */
 M2C_UNK assignStartGridSlot(s32);                         /* extern */
 M2C_UNK func_800D0374();                            /* extern */
-extern s32 D_80097430;
+extern s32 gRacerCount;
 extern s32 D_800AD1AC;
 extern s8 D_80100669;
 
 void func_800D0308(s32 arg0) {
     func_800D0374();
-    if (D_80097430 != 2) {
+    if (gRacerCount != 2) {
         assignStartGridSlot(arg0);
     }
     func_800531E8(arg0);

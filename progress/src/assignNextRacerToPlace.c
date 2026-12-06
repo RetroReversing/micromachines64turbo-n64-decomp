@@ -1,7 +1,7 @@
 extern s32 D_8009326C;
 extern u8 D_8009328E;
 extern u8 D_8009418D;
-extern s32 D_80097430;
+extern s32 gRacerCount;
 extern u32 currentRacerIndex;
 extern s32 racerSlotCount;
 extern s8 countdownBeepReady;
@@ -35,7 +35,7 @@ void assignNextRacerToPlace(void *playerObj)
     u8 *candidateObj = (u8 *) playerObj;
     u8 *flagPtr;
     func_80066C60(D_8009326C);
-    if (D_80097430 == 2)
+    if (gRacerCount == 2)
     {
         if ((*((s16 *) inline_fn((s8 *) startGridPositions, 0))) == (*((s16 *) inline_fn((s8 *) startGridPositions, 2))))
         {

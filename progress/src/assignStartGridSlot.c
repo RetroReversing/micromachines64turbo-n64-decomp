@@ -3,7 +3,7 @@ s16 updateStartGridPosition(s32, s16);                        /* extern */
 s32 func_800D0150();                                /* extern */
 s32 func_800D017C(s32);                             /* extern */
 extern u8 D_8009328E;
-extern s32 D_80097430;
+extern s32 gRacerCount;
 extern s32 D_800AD1A4;
 extern s16 D_800BD398;
 
@@ -20,7 +20,7 @@ extern s16 D_800BD398;
         if (!(func_800D0150() & 0xFF)) {
             if (func_800D017C(racerIndex) & 0xFF) {
                 var_v0 = 0;
-                if (D_80097430 == 2) {
+                if (gRacerCount == 2) {
                     goto block_4;
                 }
             } else {
@@ -34,7 +34,7 @@ block_4:
             D_800BD398 = nextCounter;
             var_v0 = gridResult;
             if ((nextCounter << 0x10) == 0) {
-                gridFlag = D_80097430 & 1;
+                gridFlag = gRacerCount & 1;
                 goto block_8;
             }
         }

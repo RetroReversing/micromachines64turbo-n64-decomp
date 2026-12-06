@@ -23,7 +23,7 @@ extern u8 D_80093277[];
 extern u8 D_80093284;
 extern u8 D_8009328D;
 extern u8 D_8009328E;
-extern s32 D_80097430;
+extern s32 gRacerCount;
 extern char D_80097448[];
 extern void *gfxCursor;
 extern u8 D_800BD2A2;
@@ -160,7 +160,7 @@ void func_80065018(void)
     goto block_7;
   }
   block_6:
-  if (D_80097430 < 3)
+  if (gRacerCount < 3)
   {
     block_7:
     drawLapCounterHud(var_s1);
@@ -201,7 +201,7 @@ void func_80065018(void)
   *((s32 *) (((s8 *) temp_v0_3) + 4)) = 0;
   if (raceMode == 1)
   {
-    if (D_80097430 == 2)
+    if (gRacerCount == 2)
     {
       appendTextureStripCommands();
       var_t0_3 = 0x100;
@@ -232,7 +232,7 @@ void func_80065018(void)
       char *bd3a0;
       s32 var_s5;
       var_s1_2 = 0;
-      if (D_80097430 <= 0) goto reload_mode;
+      if (gRacerCount <= 0) goto reload_mode;
       bd3a0 = startGridPositions;
       var_s5 = 1;
       loop_0:
@@ -266,7 +266,7 @@ void func_80065018(void)
           var_t1_3 = 0xC;
         }
         if (D_8009328E == 0) {
-          if (D_80097430 == 3) {
+          if (gRacerCount == 3) {
             func_80061AD4(var_s1_2 & 0xFF, (u8)D_802082DF[(var_s1_2 & 0xFF) * 0x270], (u8)bd3a0[(var_s1_2 & 0xFF) * 2 + 1], D_800BD39D, (var_t0_3 >> 8) & 1, var_t0_3 & 0xFF, var_t1_3 & 0xFF, var_s5, var_s2 & 0xFF, var_s3 & 0xFF);
           } else if (var_s1_2 & 1) {
             func_80061AD4((var_s1_2 & 0xFF) >> 1, (u8)D_802082DF[(var_s1_2 & 0xFF) * 0x270], (u8)bd3a0[(var_s1_2 & 0xFF) * 2 + 1], D_800BD39D, (var_t0_3 >> 8) & 1, var_t0_3 & 0xFF, var_t1_3 & 0xFF, -1, var_s2 & 0xFF, var_s3 & 0xFF);
@@ -274,7 +274,7 @@ void func_80065018(void)
             func_80061AD4((var_s1_2 & 0xFF) >> 1, (u8)D_802082DF[(var_s1_2 & 0xFF) * 0x270], (u8)bd3a0[(var_s1_2 & 0xFF) * 2 + 1], D_800BD39D, (var_t0_3 >> 8) & 1, var_t0_3 & 0xFF, var_t1_3 & 0xFF, var_s5, var_s2 & 0xFF, var_s3 & 0xFF);
           }
         } else {
-          if (D_80097430 == 3) {
+          if (gRacerCount == 3) {
             func_80061AD4(var_s1_2 & 0xFF, (u8)D_80097448[var_s1_2 & 0xFF], (u8)bd3a0[(var_s1_2 & 0xFF) * 2 + 1], D_800BD39D, (var_t0_3 >> 8) & 1, var_t0_3 & 0xFF, var_t1_3 & 0xFF, var_s5, var_s2 & 0xFF, var_s3 & 0xFF);
           } else if (var_s1_2 & 1) {
             func_80061AD4((var_s1_2 & 0xFF) >> 1, (u8)D_80097448[var_s1_2 & 0xFF], (u8)bd3a0[(var_s1_2 & 0xFF) * 2 + 1], D_800BD39D, (var_t0_3 >> 8) & 1, var_t0_3 & 0xFF, var_t1_3 & 0xFF, -1, var_s2 & 0xFF, var_s3 & 0xFF);
@@ -285,7 +285,7 @@ void func_80065018(void)
         ++var_s1_2;
       }
 
-      if ((var_s1_2 & 0xFF) < D_80097430)
+      if ((var_s1_2 & 0xFF) < gRacerCount)
       {
         goto loop_0;
       }

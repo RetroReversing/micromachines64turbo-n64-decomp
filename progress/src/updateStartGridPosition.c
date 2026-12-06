@@ -13,20 +13,20 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern u8 D_8009328E;
-extern s32 D_80097430;
+extern s32 gRacerCount;
 extern s16 D_800BD342;
 extern char D_800BD348[];
 extern char D_800BD368[];
 extern char D_800BD370[];
 extern char D_800BD378[];
-extern s16 D_800BD39C;
+extern s16 gGridSpacing;
 extern char startGridPositions[];
 extern char D_800BD3A1[];
 
 int abs(int);
 /* Moves the start-grid entries for a slot pair by a signed offset and returns the slot's updated s16 entry. */
 s16 updateStartGridPosition(u32 rawSlot, s32 offset) {
-    __typeof__(D_80097430) mode;
+    __typeof__(gRacerCount) mode;
   u8 __repair_frame[8];
   s32 __repair_index;
   s32 signedOffset;
@@ -49,7 +49,7 @@ s16 updateStartGridPosition(u32 rawSlot, s32 offset) {
     halfSlot = (u32) (slot & 0xFF) >> 1;
     slot = halfSlot;
   } } while (0);
-  do { { mode = D_80097430; } } while (0);
+  do { { mode = gRacerCount; } } while (0);
   if (mode == 2)
   {
     slotByte = slot & 0xFF;
@@ -66,13 +66,13 @@ s16 updateStartGridPosition(u32 rawSlot, s32 offset) {
     *(D_800BD378 + (slot & 0xFF)) = *(D_800BD3A1 + ((slot & 0xFF) * 2));
     *(D_800BD368 + (slot & 0xFF)) = 0xA;
     *(D_800BD370 + (slot & 0xFF)) = 6;
-    if ((s16)offset == ((s32) D_80097430 / 2))
+    if ((s16)offset == ((s32) gRacerCount / 2))
     {
-      laneLimit = D_800BD39C;
+      laneLimit = gGridSpacing;
     }
     else
     {
-      laneLimit = D_800BD39C - 1;
+      laneLimit = gGridSpacing - 1;
     }
     shifted=(s32)((u32)offset << 16); signedOffset=shifted; offsetValue = shifted >> 16; stepCount=abs(offsetValue);
     stepsDone = 0;

@@ -30,11 +30,11 @@ extern u8 D_8009328E;
 extern u8 cheatToggle7;
 extern u8 racePhysicsActive;
 extern u8 D_8009418D;
-extern s32 D_80097430;
+extern s32 gRacerCount;
 extern s32 currentRacerIndex;
 extern s32 D_800AD1AC;
 extern s32 racerSlotCount;
-extern s16 D_800BD39C;
+extern s16 gGridSpacing;
 extern char raceObjects[];
 extern s32 func_800CF388;
 
@@ -57,13 +57,13 @@ void checkRaceFinish(void) {
             func_800531E8(placings[0]);
             if (placings[1] != placings[0]) {
                 func_800D0374(placings[1]);
-                if (D_80097430 >= 3) {
+                if (gRacerCount >= 3) {
                     assignStartGridSlot(placings[1]);
                 }
             }
             racePhysicsActive = 0;
             currentRacerIndex = (s32) placings[0];
-            if ((assignStartGridSlot(placings[0]) < D_800BD39C) && (D_8009418D == 0)) {
+            if ((assignStartGridSlot(placings[0]) < gGridSpacing) && (D_8009418D == 0)) {
                 event = func_800CE9D0();
                 M2C_FIELD(event, s16 *, 0) = 2;
                 M2C_FIELD(event, s32 **, 4) = &func_800CF388;

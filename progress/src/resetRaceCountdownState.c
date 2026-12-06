@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 getRaceResultValue();                                /* extern */
 M2C_UNK func_80065A08(); /* extern */
 M2C_UNK func_80065AD8(M2C_UNK *);                   /* extern */
-M2C_UNK func_80066350();                            /* extern */
+M2C_UNK initRaceStartGrid();                            /* extern */
 M2C_UNK func_80066444();                            /* extern */
 M2C_UNK func_80066518();                            /* extern */
 M2C_UNK func_80066548();                            /* extern */
@@ -28,7 +28,7 @@ extern u16 D_8009326E;
 extern u8 D_80093284;
 extern u8 D_8009328E;
 extern void *gameState;
-extern s32 D_80097430;
+extern s32 gRacerCount;
 extern s32 racerSlotCount;
 extern u16 lapDigit;
 extern s8 D_800BD2A2;
@@ -72,7 +72,7 @@ extern s64 D_800BD2F8_S64;
     } else {
         racerCount = racerSlotCount;
     }
-    D_80097430 = racerCount;
+    gRacerCount = racerCount;
     func_80066548();
     func_800668D0(0, 0);
     if (altSoundMode != 0) {
@@ -83,8 +83,8 @@ extern s64 D_800BD2F8_S64;
         }
     }
     if (raceMode == 1) {
-        func_80066350();
-        if (D_80097430 != 2) {
+        initRaceStartGrid();
+        if (gRacerCount != 2) {
             func_80066444();
         }
         if (raceMode != 1) {
