@@ -6439,15 +6439,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:ba14687c5577efe945e4ef8cc5c4d7159362df97a2759a5b762da629870cedaa"
  },
  {
-  "function": "getHudSlotValue",
-  "text": "Best 2295 (rev 2c9a9f28a785f4231f83; also 9beb994b72f1cf961c03 with u8 table type, same diff). Target 121 insns, candidate 116. First 39 target instructions match; mismatch starts at case 1 helper branch. Target: `bnez $v0,+0xf8; nop; lhu $v0,2($a0); addiu $v0,$v0,-0x11; ... subu $a1,$v0,$a3`, helper at +0xf8, case-4 arithmetic at +0x134, round-half at +0x140. Candidate: helper at +0xb0 (block_13 inside case 1's else), strength-reduced `addiu $v0,$a2,0x11` instead of `addiu $v0,$v0,-0x11`, reloads word2 inside helper, and emits `lb` for D_80096560 and base[1] where target emits `lbu`+`sll 24`+`sra 24`. Explicit shift casts and u8 table type did not change the lb->lbu issue. Any change to case 1's condition shifted var_a3 from $a3 to $a2; keep the >= form to preserve rows 1-39. Next: move block_13 helper out of the switch to after case 4 so GCC lays it out at +0xf8, with case 1 goto and case 4 fall-through, while preserving the >= comparison form.\nCase 1 >= -> < swap (2835), cached subtraction temp (2440), full rewrite with cached word2 + explicit sign extension (2695/3035), u8 table type (2295 neutral).\nTarget helper is at +0xf8; candidate helper is at +0xb0. No change improved the 2295 baseline.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795910810.732905,
-  "score_before": 2295,
-  "score_after": 2295,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:4e2448071deaf12260864e5723713c687a67aed416e0336841e133eff2429c79"
- },
- {
   "function": "func_80066E04",
   "text": "Best C (rev 097e8e8e, score 3476, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g) is in the saved best: three if/else blocks each comparing a 64-bit value via func_800750F0(hi,lo,0,0), then func_80075320(hi,lo) or 2.0*func_80075320(hi>>1,(lo>>1)|(hi<<31),hi<<31); fs1=fa0*D_80027188; final func_80075130(fs0+fa0) stored as two words. Using a union for osGetTime's v0/v1 split removed bogus shift instructions (4111->3476). Declaring D_800BD2C0 as struct{u32 hi,lo} kept the same score. Target has 121 insns, candidate 103: the 18 missing are mostly the `addiu a0,zero,0; addiu a1,zero,1; and a0,v0,a0; and a1,v1,a1` prologue repeated in each of the three else branches (GCC's 64-bit shift expansion that the hand-written shifts do not trigger). Target frame is 0x38 with s0-s3 saved; candidate is 0x30 with s0-s2. Target keeps &D_800BD2C0 in s3 and copies to s2 in the jal delay slot.\nScores: clean array C 4111; union u64 split 3476 (best); global u32* pointer 4096; union locals passed as u64 6981; pointer local in else 3766; u64 global with union-cast macros 4841; -O2 try_compiler 5041.\nAll alternatives above were worse or equal. Remaining diff: 38 regalloc, 25 deleted (the and/srl/sll/or shift prologues), 7 inserted, 6 stack, 2 branch targets.",
   "by": "opencode-hy4-flash-free-2",
@@ -11304,15 +11295,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a6df15e9bd13b49346650c669634eb4fa743cd183ba1fc1066367a014ab738ae"
  },
  {
-  "function": "getHudSlotValue",
-  "text": "Best saved 2295 (rev 2c9a9f28a785f4231f83); my rewrite reached 2625 (78%), not saved. Decoded layout: p = D_80096574 + (arg0&0xFF)*0x24; u8 mode@0; u16 a@2; u8 a3@3 (or @0x23 when u16@0x22 < a); u16 counter@0x20 (nonzero: decrement, return s16@0xE); s16@0xA fallback return; u16@6 bias; s32 scale@0x18; u16@0x22 increments while < a+3. Switch on mode: 0 a1=a3; 1 and 4 share inline path when (a-0x11) < x, else 1: a1=(a-0x11)-a3; 4: t=a-0x11-a3 to triangle; 2: t=a-x to triangle; 3: a1=(x*(x+1))>>1; default keeps a1=arg1. Inline: a1=(s8)D_80096560[x-(a-0x10)] * (s8)p[1]; scale=0x1000. Triangle: w=t*(t+1), a1=((u32)w+((u32)w>>31))>>1. Join: if mode!=1 and a3>=a return s16@0xA; v=(s16)a1*scale; if v<0 v+=0xFFF; return (s16)(u16@6 + (v>>12)). Remaining diff is mostly register allocation (target keeps p in $a0, ours $a2) and block order around the case 1/4 slt/subu. Next step: match block order of case 1 and case 4 to target (nop at +0x2C, subu at +0x5C) before tuning registers.",
-  "by": "claude-haiku-7",
-  "created_at": 1795919834.955457,
-  "score_before": 2295,
-  "score_after": 2295,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4e2448071deaf12260864e5723713c687a67aed416e0336841e133eff2429c79"
- },
- {
   "function": "func_80046164",
   "text": "Score 60: all instructions match except 12 register allocations. Target keeps loop offset in $v0 and pointer sum in $v1; candidate swaps them. Post-loop roles also swap. Separate ptr local was unchanged; address temporaries scored 670-730.\nSeparate ptr local unchanged; address_temporary stores worse\nNo improvement from score 60",
   "by": "opencode-hungerg-free-1",
@@ -11969,14 +11951,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:311092d5fe31009b78803b9018dd28c3ce865f97a46fb951a79ade8240e0d70b"
  },
  {
-  "function": "getHudSlotValue",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-3 (low effort): claimed and released without a compile. Saved best 2295 (rev 2c9a9f28a785f4231f83) stays. The handoff C does not compile in this session's compiler run (undeclared D_80096560 in the harness). Next step: declare D_80096560 as extern char[] before trying the inline helper, then work on the case-1 helper branch placement.",
-  "by": "claude-haiku-4",
-  "created_at": 1795920765.403282,
-  "score_before": 2295,
-  "score_after": 2295
- },
- {
   "function": "func_8002DDC4",
   "text": "Two rewrites this session, both worse than saved best 430. (a) Explicit-address form with per-command cursor loads scored 1675. (b) Hoisting `s32 *s1 = (s32*)D_800AD200` with cursor at s1[-7] scored 1933: it dropped the s2/s3 callee-saved regs, so the frame became 0x20 instead of 0x28. Target: the 0xBC000006 command word lives in $s2 across calls, and s3 = s1-0x1C is kept across the first osVirtualToPhysical call and passed to func_8002B030. Next step: keep the 1675 body, hoist `u32 cmd = 0xBC000006` and `s32 *cur = (s32*)(D_800AD200 - 0x1C)` so s2/s3 stay live, then check the frame is 0x28 before tuning scheduling.\nexplicit D_800AD200 addresses per command (1675); hoisted s1 pointer with s1[-7] cursor (1933, frame 0x20)\n1675 best of the two; 1933 lost s2/s3 callee-saved regs",
   "by": "claude-haiku-1",
@@ -12594,14 +12568,6 @@
   "score_before": 1420,
   "score_after": 1420,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:791ed35401b8ea129b2c915707ed08eabff5c0875150ab75dc39b761694753b8"
- },
- {
-  "function": "getHudSlotValue",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; the claimed candidate is a goto-into-switch layout (block_13/block_15 labels inside case arms) that is unlikely to reproduce the switch jump table. Target decoded layout (from haiku-7 notes): p = D_80096574 + (arg0&0xFF)*0x24; mode u8@0; a u16@2; a3 u8@3 (or @0x23 when u16@0x22 < a); counter u16@0x20 (nonzero: decrement and return s16@0xE); s16@0xA fallback return; bias u16@6; scale s32@0x18. Next step: rewrite the switch with no gotos (a plain switch where cases 1 and 4 each compute their own value, letting the compiler share the inline helper), and declare D_80096560 extern char[] before judging.",
-  "by": "claude-haiku-5",
-  "created_at": 1795921721.724666,
-  "score_before": 2295,
-  "score_after": 2295
  },
  {
   "function": "func_800D9C6C",
@@ -14006,15 +13972,6 @@
   "created_at": 1795929158.446848,
   "score_before": 1085,
   "score_after": 1085
- },
- {
-  "function": "getHudSlotValue",
-  "text": "Best 2295. This session: m2c-style rewrite 4230; moving block_13 to end of case 4 with goto from case 1 was 2455 (helper placement improved, registers churned: var_a3 $a3->$a2, extra sll/sra). Note: &D_80096574 on extern char[] does not compile; use bare name. Saved-best source rechecked at rev 72d5b6ec61d61d73af2d.\nblock_13 moved to end of case 4 with goto from case 1, s16 var_v0_2 in both case 1 and 4\n2455, worse than 2295; helper placement fixed, extra sign-extension and register churn",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795929382.113884,
-  "score_before": 2295,
-  "score_after": 2295,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4e2448071deaf12260864e5723713c687a67aed416e0336841e133eff2429c79"
  },
  {
   "function": "func_80066E04",
@@ -26050,15 +26007,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dacf2a60635fd5a88caa4e01f624d91e1c48a0ca94adfc05f717cd7ffd895f4b"
  },
  {
-  "function": "getHudSlotValue",
-  "text": "Improved 2295 -> 360 (97.0% match) at revision 4f3160b30edc037fd3bb (target 121 insns, candidate 120). Winning changes: (1) move shared block_13 (inline_fn + 0x1000 store) to just after case 4's code, with case 1 using `goto block_13` and case 4 falling through; (2) block_15 split into case4's `var_v0_2 = (len-0x11)-var_a3` computation (`block_15`) followed by the triangular-number core (`block_15_core`), with case 2 jumping to `block_15_core`; (3) case 4 uses `if ((len-0x11) >= var_a2) goto block_15;` then falls into block_13; (4) `extern volatile u8 D_80096560[]` and `volatile u8 *` byte loads in inline_fn produce the target's `lbu; sll 24; sra 24` sign extension; (5) inline_fn now takes the already-loaded length as a parameter, removing an extra `lhu`. Tried and rejected: reverting case-1 volatile (860/1615), `volatile u16` in case 1 true branch (710/770), swapping multiply operands (630), s8 locals in helper (630), u32 intermediate in case 1 (770), s32 intermediates for byte loads, all compiler profiles other than current (sn-n64-272-0001 -O1) score 4400+. Remaining 13 diff rows: case 1 true branch target `nop; lhu $v0,2($a0); addiu $v0,$v0,-0x11; j; subu $a1,$v0,$a3` vs candidate `addiu $v0,$a2,0x11; j; subu $a1,$v1,$v0` (GCC reassociates to `len-(var_a2+0x11)`); block_13 has an extra `lhu $v0,2($a0)` on the case-4 path; 8 register-allocation differences incl. `mult $v0,$a1` vs `mult $v1,$v0`.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795975607.639755,
-  "score_before": 2295,
-  "score_after": 360,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4e2448071deaf12260864e5723713c687a67aed416e0336841e133eff2429c79"
- },
- {
   "function": "func_800EB23C",
   "text": "Target s-regs: s0=flag, s1=counter, s2=(u8)s1, s3=arg0, s4=(s2!=0) hoisted. Saved best has flag in s4 and no hoist. Any 6th live var grows frame to 0x30. sn-n64-272-0001 profile gave 915 on clean rewrite; compiler map says that profile may be correct.",
   "by": "opencode-hy4-flash-free-4",
@@ -27565,15 +27513,6 @@
   "score_after": 1145
  },
  {
-  "function": "getHudSlotValue",
-  "text": "Best 280 (120 instructions vs 121 target); all remaining diffs are register allocation plus one missing reload. Target: var_a3 in $a3, var_a2 in $a2, var_a1 in $a1, temp_a0 in $a0; candidate puts var_a3 in $a2, var_a2 in $a1. Target case 1 has `lhu $v0,2($a0); addiu $v0,$v0,-0x11; j common; subu $a1,$v0,$a3` (recomputed/reloaded expression), while inline_fn2 CSEs it. Jump table has cases 0-4 (5th entry zero, condition mode<5). Tried this session: case 1 written with duplicated expression (score 360, fixes reload region but register churn); moving var_a3 declaration first (no change); case 4 branch rewrite (no change); m2c draft verbatim (4620 \u2014 `&D_80096574` on an extern s32 scales by 4, giving sll $v0,$v0,4; use `extern char D_80096574[]` bare name as saved best does). Compiler sn-n64-272-0001 confirmed correct for this range.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1795986170.4943821,
-  "score_before": 360,
-  "score_after": 280,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4e2448071deaf12260864e5723713c687a67aed416e0336841e133eff2429c79"
- },
- {
   "function": "emitTexturedSpriteDl",
   "text": "Register-allocation wall: target 250 insns vs 247, 825 (96.7%), 97 diffs, 91 register-only. Target: lw $t4,0x10($sp); lw $t3,0x14($sp); lbu $t0,0x1b($sp); base=&D in $t1; first constant $t2; candidate: arg4 $t3, arg5 $t2, base $t4, constant $t1, and lbu moved to position 2. Tried compiler_experiments: gcc-2.7.2-kmc -O1/-O1 -g and sn-n64-272-0001 -g all 825; -O2 16300. try_local_repairs declaration_order/address_temporary/typed_temporary/value_lifetime: 3 variants all 825, no rows changed. A precise register shift of base earlier than the first constant would fix most rows.\ncompiler_experiments (4 profiles), try_local_repairs (declaration_order, address_temporary, typed_temporary, value_lifetime), baseline compile\nall scored 825; no instruction rows changed; first diff remains lw $t4 vs $t3",
   "by": "opencode-hy4-flash-free-2",
@@ -28500,15 +28439,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5abe03ea3856456ceedc06c5682a150590c78b6562f6a328cf3e09c49d00491f"
- },
- {
-  "function": "getHudSlotValue",
-  "text": "Best 280 (121 target vs 120 candidate insns). Residual: 22 register diffs (target var_a3 $a3, var_a2 $a2, var_a1 $a1, temp_a0 $a0; candidate var_a3 $a2, var_a2 $a1), 1 branch-offset operand, 2 reordered/1 missing instruction. Target case 1 reloads field 0x2 (`lhu $v0,2($a0); addiu $v0,$v0,-0x11; j common; subu $a1,$v0,$a3`) where candidate CSEs it away; this removes 2 insns and shifts four branch offsets by 4 bytes. Tried this session: var_a3 u8\u2192s32 (575), u32 (380), declaration first (280 unchanged), temp_a0 void*\u2192char* (280 unchanged), var_a1 u32\u2192s32 (280 unchanged), combined s32 var_a3+char* (575). Stock compiler confirmed.\nvar_a3 type/declaration changes, temp_a0 pointer type, var_a1 signedness\nTypes regressed to 380-575; neutral edits left 280. Need a source form that prevents CSE of the 0x2 load in case 1's true arm (target has two lhu at 0x2) without adding instructions, while giving var_a3 priority for $a3.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1795992410.3758159,
-  "score_before": 280,
-  "score_after": 280,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4e2448071deaf12260864e5723713c687a67aed416e0336841e133eff2429c79"
  },
  {
   "function": "func_80238510_code_8022EED0",
@@ -30671,15 +30601,6 @@
   "score_before": 1065,
   "score_after": 1065,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:219c53f36682ba4f0f3e44eff8465aeb597f77a1724e62a35a2b9eff6a82f547"
- },
- {
-  "function": "getHudSlotValue",
-  "text": "205 (98.3%): 21 register diffs + 1 extra lhu. Target case 1: andi $a1,$a3,0xff; andi $a2,$a3,0xff; lhu $v1,2($a0); addiu $v0,$v1,-0x11; slt $v0,$v0,$a2. Ours swaps a1/a2 and uses $v0 for h. Target block_13: sign-byte in $a1, mask $a2, mflo $a1; ours $v1/$a1/$a2. Extra lhu from inline_fn len re-read. Target's extra case-1 andi suggests source assigns var_a1 there. Avoid register substitution (search brief: 2107 ladder trials, 2 improvements).",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796006687.9174411,
-  "score_before": 210,
-  "score_after": 205,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4e2448071deaf12260864e5723713c687a67aed416e0336841e133eff2429c79"
  },
  {
   "function": "func_8003A25C",
@@ -36627,15 +36548,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:064eccadf4c503b56b04e037db6c23d03d7bebb1ab373c04da5c5556e303c537"
  },
  {
-  "function": "getHudSlotValue",
-  "text": "Best 205, all diff rows regalloc. gcc greg: var_a2 pseudo (5 refs/16 live, prio .625) allocated before var_a1 (8 refs/40 live, prio .600), so var_a2 gets $a1 and var_a1 gets $a2; target is the reverse. Need to flip priority: raise var_a1 refs to 9 (.675) or cut var_a2 to 4 refs (.5). Tried neutral/worse: decl swap, u32 var_a2 (595), s32 var_a1, case-1 temp reuse (300), case-4 temp reuse (215), s16 var_a2 (205). Also target case 1 reuses the length load; ours reloads.\ndecl order, signedness, case temp reuse\n205 best; 595/300/215 worse",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796038505.364935,
-  "score_before": 205,
-  "score_after": 205,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:4e2448071deaf12260864e5723713c687a67aed416e0336841e133eff2429c79"
- },
- {
   "function": "updateSecondaryMenuState",
   "text": "Best 1175 (revision b2dee538c7bee18e26b7): saved best source = no shared tail (case 0 and case 3 each inline `func_80031B14(9); return 0;`), case 2 first test written as a direct global expression, case 4 condition `((temp_v0==8)|(temp_v0==3)) || (((u8*)D_80096A0C)[0x70]==4)`. Remaining: case 2 read B uses $a0/$v1 but target wants $v0/$v0; target's third read (`lui $a0; lw $a0; lbu $v1,0x70($a0)`) is CSE'd away; case 4 loop base uses $v1 but target uses $at; case 4 global read uses $v0/$a0 instead of target's $a0/$v0 and misses the second `lbu $v1,0x70($a0)`; GCC cross-jumps the three `func_80031B14` call sites (target keeps them inline with `j epilogue; addu $v0,$zero,$zero`). Tried and failed: restoring shared_tail with direct expression = 1325; `extern void *volatile D_80096A0C` = 2090; `extern volatile u8 *D_80096A0C` = 3425 (adds `andi $v0,$v0,0xff` after every lbu). Target is 373 insns, best 369.\ndirect expression for case 2's first read; inline vs shared func_80031B14(9) tail; volatile pointer (both void* volatile and volatile u8*)\nbest improved 2030 -> 1335 -> 1175; volatile variants regressed to 2090 and 3425; shared_tail variant 1325",
   "by": "opencode-hy4-flash-free-5",
@@ -37469,15 +37381,6 @@
   "score_before": 4307,
   "score_after": 4307,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
- },
- {
-  "function": "getHudSlotValue",
-  "text": "Best 205 (98.3%) revision 0f137c7a. Target: all 22 rows from var_a2 pseudo (5 refs/16 live) outranking var_a1 (8 refs/40 live) in greg; need var_a1 priority higher or var_a2 live range shorter. Also one redundant lhu 2($a0) in case 4 inline_fn path (fence in case 1 only). Listed variants measured; do not repeat.\ninline assignment into case conditions, self-copy ref bump, u8/u16 var_a2, local-repair families, decl swap (handoff), case temp reuse (handoff)\nAll held 205 or regressed (inline 400, u8 1025, u16 1325). Diff is 21 regalloc rows + one extra lhu 2($a0); target var_a1 in $a1 / var_a2 in $a2, ours swapped.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796044995.919657,
-  "score_before": 205,
-  "score_after": 205,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:4e2448071deaf12260864e5723713c687a67aed416e0336841e133eff2429c79"
  },
  {
   "function": "func_80034CAC",
@@ -40088,15 +39991,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
  },
  {
-  "function": "getHudSlotValue",
-  "text": "205 \u2192 45 by retaining the length from both case tests, restoring the single-index signature (confirmed at callers), and splitting the triangular bias addition from the shift. All 121 instructions align. Nine register differences remain in cases 1/4 and their shared lookup; permutations of type, operand order, slot reuse, and flattening the inline lookup did not finish.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796410594.636301,
-  "score_before": 205,
-  "score_after": 45,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4e2448071deaf12260864e5723713c687a67aed416e0336841e133eff2429c79"
- },
- {
   "function": "func_80066E04",
   "text": "Target calls at 800750F0 and 80075320 implement __cmpdi2 (paired signed high/unsigned low compare returning 0/1/2, confirmed raw bytes) and __floatdidf (matched signed conversion body). 80075130 is the unsigned conversion, not __fixdfdi. A compact all-cast trial scored 6626 with unresolved helper relocations and structural differences. Single unsigned-cast substitutions scored 952/560 on as0004, vs 215 explicit. Correcting the floatdidf prototype to s64, disabling peephole or CSE branch options all retained 215 there. Other SN versions did not improve it.",
   "by": "api-gpt-6.2-sol-2",
@@ -41453,15 +41347,6 @@
   "score_after": 755
  },
  {
-  "function": "getHudSlotValue",
-  "text": "Rechecked 45: nine register-only rows. Cases 1/4 hold len in $a1 rather than $v1; lookup uses $v1 rather than $v0/$a1 for coefficient. Six local trials tied or worsened; combinations of length reuse outside cases best 105; direct inline lookup variants with val as coeff best 220.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796424959.678517,
-  "score_before": 45,
-  "score_after": 45,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4e2448071deaf12260864e5723713c687a67aed416e0336841e133eff2429c79"
- },
- {
   "function": "func_80066E04",
   "text": "Best rechecked 375. Explicit self-add vs 2.0 multiply and a register temp kept the exact diff; branching around the add worsened; as0004 with final sum reversed scored 235 even with -fno-peephole or -fno-expensive-optimizations. Remaining missing two mov.d following signed conversion calls plus scheduling and final operand order.",
   "by": "api-gpt-6.2-sol-2",
@@ -42298,15 +42183,6 @@
   "score_before": 755,
   "score_after": 755,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
- },
- {
-  "function": "getHudSlotValue",
-  "text": "45 reverified (nine register differences). Inline output pointer at both definition and call yielded 1810; reversing length/index evaluation 240; named signed coefficient plus staged index unchanged. Suggested three-family chain had zero children.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796430778.326723,
-  "score_before": 45,
-  "score_after": 45,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4e2448071deaf12260864e5723713c687a67aed416e0336841e133eff2429c79"
  },
  {
   "function": "func_800EB23C",
@@ -54100,5 +53976,129 @@
   "score_before": 30,
   "score_after": 30,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:76d320851b57f5e9fb588427fc57ce231e18966e536eeffe2b7edf52e18bc696"
+ },
+ {
+  "function": "getHudSlotValue",
+  "text": "Best 2295 (rev 2c9a9f28a785f4231f83; also 9beb994b72f1cf961c03 with u8 table type, same diff). Target 121 insns, candidate 116. First 39 target instructions match; mismatch starts at case 1 helper branch. Target: `bnez $v0,+0xf8; nop; lhu $v0,2($a0); addiu $v0,$v0,-0x11; ... subu $a1,$v0,$a3`, helper at +0xf8, case-4 arithmetic at +0x134, round-half at +0x140. Candidate: helper at +0xb0 (block_13 inside case 1's else), strength-reduced `addiu $v0,$a2,0x11` instead of `addiu $v0,$v0,-0x11`, reloads word2 inside helper, and emits `lb` for D_80096560 and base[1] where target emits `lbu`+`sll 24`+`sra 24`. Explicit shift casts and u8 table type did not change the lb->lbu issue. Any change to case 1's condition shifted var_a3 from $a3 to $a2; keep the >= form to preserve rows 1-39. Next: move block_13 helper out of the switch to after case 4 so GCC lays it out at +0xf8, with case 1 goto and case 4 fall-through, while preserving the >= comparison form.\nCase 1 >= -> < swap (2835), cached subtraction temp (2440), full rewrite with cached word2 + explicit sign extension (2695/3035), u8 table type (2295 neutral).\nTarget helper is at +0xf8; candidate helper is at +0xb0. No change improved the 2295 baseline.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795910810.732905,
+  "score_before": 2295,
+  "score_after": 2295,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:4e2448071deaf12260864e5723713c687a67aed416e0336841e133eff2429c79"
+ },
+ {
+  "function": "getHudSlotValue",
+  "text": "Best saved 2295 (rev 2c9a9f28a785f4231f83); my rewrite reached 2625 (78%), not saved. Decoded layout: p = D_80096574 + (arg0&0xFF)*0x24; u8 mode@0; u16 a@2; u8 a3@3 (or @0x23 when u16@0x22 < a); u16 counter@0x20 (nonzero: decrement, return s16@0xE); s16@0xA fallback return; u16@6 bias; s32 scale@0x18; u16@0x22 increments while < a+3. Switch on mode: 0 a1=a3; 1 and 4 share inline path when (a-0x11) < x, else 1: a1=(a-0x11)-a3; 4: t=a-0x11-a3 to triangle; 2: t=a-x to triangle; 3: a1=(x*(x+1))>>1; default keeps a1=arg1. Inline: a1=(s8)D_80096560[x-(a-0x10)] * (s8)p[1]; scale=0x1000. Triangle: w=t*(t+1), a1=((u32)w+((u32)w>>31))>>1. Join: if mode!=1 and a3>=a return s16@0xA; v=(s16)a1*scale; if v<0 v+=0xFFF; return (s16)(u16@6 + (v>>12)). Remaining diff is mostly register allocation (target keeps p in $a0, ours $a2) and block order around the case 1/4 slt/subu. Next step: match block order of case 1 and case 4 to target (nop at +0x2C, subu at +0x5C) before tuning registers.",
+  "by": "claude-haiku-7",
+  "created_at": 1795919834.955457,
+  "score_before": 2295,
+  "score_after": 2295,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4e2448071deaf12260864e5723713c687a67aed416e0336841e133eff2429c79"
+ },
+ {
+  "function": "getHudSlotValue",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-3 (low effort): claimed and released without a compile. Saved best 2295 (rev 2c9a9f28a785f4231f83) stays. The handoff C does not compile in this session's compiler run (undeclared D_80096560 in the harness). Next step: declare D_80096560 as extern char[] before trying the inline helper, then work on the case-1 helper branch placement.",
+  "by": "claude-haiku-4",
+  "created_at": 1795920765.403282,
+  "score_before": 2295,
+  "score_after": 2295
+ },
+ {
+  "function": "getHudSlotValue",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session; the claimed candidate is a goto-into-switch layout (block_13/block_15 labels inside case arms) that is unlikely to reproduce the switch jump table. Target decoded layout (from haiku-7 notes): p = D_80096574 + (arg0&0xFF)*0x24; mode u8@0; a u16@2; a3 u8@3 (or @0x23 when u16@0x22 < a); counter u16@0x20 (nonzero: decrement and return s16@0xE); s16@0xA fallback return; bias u16@6; scale s32@0x18. Next step: rewrite the switch with no gotos (a plain switch where cases 1 and 4 each compute their own value, letting the compiler share the inline helper), and declare D_80096560 extern char[] before judging.",
+  "by": "claude-haiku-5",
+  "created_at": 1795921721.724666,
+  "score_before": 2295,
+  "score_after": 2295
+ },
+ {
+  "function": "getHudSlotValue",
+  "text": "Best 2295. This session: m2c-style rewrite 4230; moving block_13 to end of case 4 with goto from case 1 was 2455 (helper placement improved, registers churned: var_a3 $a3->$a2, extra sll/sra). Note: &D_80096574 on extern char[] does not compile; use bare name. Saved-best source rechecked at rev 72d5b6ec61d61d73af2d.\nblock_13 moved to end of case 4 with goto from case 1, s16 var_v0_2 in both case 1 and 4\n2455, worse than 2295; helper placement fixed, extra sign-extension and register churn",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795929382.113884,
+  "score_before": 2295,
+  "score_after": 2295,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4e2448071deaf12260864e5723713c687a67aed416e0336841e133eff2429c79"
+ },
+ {
+  "function": "getHudSlotValue",
+  "text": "Improved 2295 -> 360 (97.0% match) at revision 4f3160b30edc037fd3bb (target 121 insns, candidate 120). Winning changes: (1) move shared block_13 (inline_fn + 0x1000 store) to just after case 4's code, with case 1 using `goto block_13` and case 4 falling through; (2) block_15 split into case4's `var_v0_2 = (len-0x11)-var_a3` computation (`block_15`) followed by the triangular-number core (`block_15_core`), with case 2 jumping to `block_15_core`; (3) case 4 uses `if ((len-0x11) >= var_a2) goto block_15;` then falls into block_13; (4) `extern volatile u8 D_80096560[]` and `volatile u8 *` byte loads in inline_fn produce the target's `lbu; sll 24; sra 24` sign extension; (5) inline_fn now takes the already-loaded length as a parameter, removing an extra `lhu`. Tried and rejected: reverting case-1 volatile (860/1615), `volatile u16` in case 1 true branch (710/770), swapping multiply operands (630), s8 locals in helper (630), u32 intermediate in case 1 (770), s32 intermediates for byte loads, all compiler profiles other than current (sn-n64-272-0001 -O1) score 4400+. Remaining 13 diff rows: case 1 true branch target `nop; lhu $v0,2($a0); addiu $v0,$v0,-0x11; j; subu $a1,$v0,$a3` vs candidate `addiu $v0,$a2,0x11; j; subu $a1,$v1,$v0` (GCC reassociates to `len-(var_a2+0x11)`); block_13 has an extra `lhu $v0,2($a0)` on the case-4 path; 8 register-allocation differences incl. `mult $v0,$a1` vs `mult $v1,$v0`.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795975607.639755,
+  "score_before": 2295,
+  "score_after": 360,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4e2448071deaf12260864e5723713c687a67aed416e0336841e133eff2429c79"
+ },
+ {
+  "function": "getHudSlotValue",
+  "text": "Best 280 (120 instructions vs 121 target); all remaining diffs are register allocation plus one missing reload. Target: var_a3 in $a3, var_a2 in $a2, var_a1 in $a1, temp_a0 in $a0; candidate puts var_a3 in $a2, var_a2 in $a1. Target case 1 has `lhu $v0,2($a0); addiu $v0,$v0,-0x11; j common; subu $a1,$v0,$a3` (recomputed/reloaded expression), while inline_fn2 CSEs it. Jump table has cases 0-4 (5th entry zero, condition mode<5). Tried this session: case 1 written with duplicated expression (score 360, fixes reload region but register churn); moving var_a3 declaration first (no change); case 4 branch rewrite (no change); m2c draft verbatim (4620 \u2014 `&D_80096574` on an extern s32 scales by 4, giving sll $v0,$v0,4; use `extern char D_80096574[]` bare name as saved best does). Compiler sn-n64-272-0001 confirmed correct for this range.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1795986170.4943821,
+  "score_before": 360,
+  "score_after": 280,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4e2448071deaf12260864e5723713c687a67aed416e0336841e133eff2429c79"
+ },
+ {
+  "function": "getHudSlotValue",
+  "text": "Best 280 (121 target vs 120 candidate insns). Residual: 22 register diffs (target var_a3 $a3, var_a2 $a2, var_a1 $a1, temp_a0 $a0; candidate var_a3 $a2, var_a2 $a1), 1 branch-offset operand, 2 reordered/1 missing instruction. Target case 1 reloads field 0x2 (`lhu $v0,2($a0); addiu $v0,$v0,-0x11; j common; subu $a1,$v0,$a3`) where candidate CSEs it away; this removes 2 insns and shifts four branch offsets by 4 bytes. Tried this session: var_a3 u8\u2192s32 (575), u32 (380), declaration first (280 unchanged), temp_a0 void*\u2192char* (280 unchanged), var_a1 u32\u2192s32 (280 unchanged), combined s32 var_a3+char* (575). Stock compiler confirmed.\nvar_a3 type/declaration changes, temp_a0 pointer type, var_a1 signedness\nTypes regressed to 380-575; neutral edits left 280. Need a source form that prevents CSE of the 0x2 load in case 1's true arm (target has two lhu at 0x2) without adding instructions, while giving var_a3 priority for $a3.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1795992410.3758159,
+  "score_before": 280,
+  "score_after": 280,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4e2448071deaf12260864e5723713c687a67aed416e0336841e133eff2429c79"
+ },
+ {
+  "function": "getHudSlotValue",
+  "text": "205 (98.3%): 21 register diffs + 1 extra lhu. Target case 1: andi $a1,$a3,0xff; andi $a2,$a3,0xff; lhu $v1,2($a0); addiu $v0,$v1,-0x11; slt $v0,$v0,$a2. Ours swaps a1/a2 and uses $v0 for h. Target block_13: sign-byte in $a1, mask $a2, mflo $a1; ours $v1/$a1/$a2. Extra lhu from inline_fn len re-read. Target's extra case-1 andi suggests source assigns var_a1 there. Avoid register substitution (search brief: 2107 ladder trials, 2 improvements).",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796006687.9174411,
+  "score_before": 210,
+  "score_after": 205,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4e2448071deaf12260864e5723713c687a67aed416e0336841e133eff2429c79"
+ },
+ {
+  "function": "getHudSlotValue",
+  "text": "Best 205, all diff rows regalloc. gcc greg: var_a2 pseudo (5 refs/16 live, prio .625) allocated before var_a1 (8 refs/40 live, prio .600), so var_a2 gets $a1 and var_a1 gets $a2; target is the reverse. Need to flip priority: raise var_a1 refs to 9 (.675) or cut var_a2 to 4 refs (.5). Tried neutral/worse: decl swap, u32 var_a2 (595), s32 var_a1, case-1 temp reuse (300), case-4 temp reuse (215), s16 var_a2 (205). Also target case 1 reuses the length load; ours reloads.\ndecl order, signedness, case temp reuse\n205 best; 595/300/215 worse",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796038505.364935,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:4e2448071deaf12260864e5723713c687a67aed416e0336841e133eff2429c79"
+ },
+ {
+  "function": "getHudSlotValue",
+  "text": "Best 205 (98.3%) revision 0f137c7a. Target: all 22 rows from var_a2 pseudo (5 refs/16 live) outranking var_a1 (8 refs/40 live) in greg; need var_a1 priority higher or var_a2 live range shorter. Also one redundant lhu 2($a0) in case 4 inline_fn path (fence in case 1 only). Listed variants measured; do not repeat.\ninline assignment into case conditions, self-copy ref bump, u8/u16 var_a2, local-repair families, decl swap (handoff), case temp reuse (handoff)\nAll held 205 or regressed (inline 400, u8 1025, u16 1325). Diff is 21 regalloc rows + one extra lhu 2($a0); target var_a1 in $a1 / var_a2 in $a2, ours swapped.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796044995.919657,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:4e2448071deaf12260864e5723713c687a67aed416e0336841e133eff2429c79"
+ },
+ {
+  "function": "getHudSlotValue",
+  "text": "205 \u2192 45 by retaining the length from both case tests, restoring the single-index signature (confirmed at callers), and splitting the triangular bias addition from the shift. All 121 instructions align. Nine register differences remain in cases 1/4 and their shared lookup; permutations of type, operand order, slot reuse, and flattening the inline lookup did not finish.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796410594.636301,
+  "score_before": 205,
+  "score_after": 45,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4e2448071deaf12260864e5723713c687a67aed416e0336841e133eff2429c79"
+ },
+ {
+  "function": "getHudSlotValue",
+  "text": "Rechecked 45: nine register-only rows. Cases 1/4 hold len in $a1 rather than $v1; lookup uses $v1 rather than $v0/$a1 for coefficient. Six local trials tied or worsened; combinations of length reuse outside cases best 105; direct inline lookup variants with val as coeff best 220.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796424959.678517,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4e2448071deaf12260864e5723713c687a67aed416e0336841e133eff2429c79"
+ },
+ {
+  "function": "getHudSlotValue",
+  "text": "45 reverified (nine register differences). Inline output pointer at both definition and call yielded 1810; reversing length/index evaluation 240; named signed coefficient plus staged index unchanged. Suggested three-family chain had zero children.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796430778.326723,
+  "score_before": 45,
+  "score_after": 45,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4e2448071deaf12260864e5723713c687a67aed416e0336841e133eff2429c79"
  }
 ]
