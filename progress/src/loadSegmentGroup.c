@@ -10,9 +10,9 @@ s32 setOwnedSlotOffset(s32, f32);
 s32 setPrimaryRecord();
 extern f32 D_80025E44;
 extern s32 currentGroupSlot;
-extern s8 D_8009399C;
+extern s8 groupRespawnEnabled;
 extern s8 D_8009399D;
-extern f32 D_800AD3F4;
+extern f32 groupLevelScale;
 extern s32 groupOwnerId;
 extern s32 segmentLoadBase;
 
@@ -22,9 +22,9 @@ extern s32 segmentLoadBase;
     releaseCurrentGroupSlot();
     D_8009399D = 0;
     if (flags & 0xFF) {
-        D_8009399C = 1;
+        groupRespawnEnabled = 1;
     } else {
-        D_8009399C = 0;
+        groupRespawnEnabled = 0;
     }
     if (segmentId != 0) {
         dmaRomToRam(segmentId, groupOwnerId, getSegmentSize(segmentId));
@@ -37,7 +37,7 @@ extern s32 segmentLoadBase;
         }
         newGroupSlot = func_800870A4(groupOwnerId);
         currentGroupSlot = newGroupSlot;
-        D_800AD3F4 = D_80025E44;
+        groupLevelScale = D_80025E44;
         setSlotLevelByObjectId(newGroupSlot, 0x66);
         setOwnedSlotOffset(currentGroupSlot, -6.45f);
     }

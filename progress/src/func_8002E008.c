@@ -41,7 +41,7 @@ s32 func_800307D8();
 s32 updateSlotFadeLevels();
 s32 loadAssetSegments();
 s32 initSegmentTable();
-s32 func_8003130C();
+s32 respawnEmptyGroupSlot();
 s32 rampValueTowardTarget();
 s32 func_8003155C();
 s32 func_80031594();
@@ -252,7 +252,7 @@ for (;;)
     if ((u32) (var_s1 - 0x10) >= 2U)
     {
         func_8003187C();
-        func_8003130C();
+        respawnEmptyGroupSlot();
         rampValueTowardTarget();
     }
     var_v0 = (u32) var_s1 < 0xFU;

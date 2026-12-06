@@ -9,7 +9,7 @@ extern u8 D_8009399D;
 extern u8 D_8009399E;
 extern u8 D_8009399F;
 extern s16 D_800AD3F0;
-extern volatile f32 D_800AD3F4;
+extern volatile f32 groupLevelScale;
 
 /* While the ramp is active, moves the current value toward the target by a bounded step, then pushes it to the output setter. */ void rampValueTowardTarget(void) {
     f32 targetValue;
@@ -22,31 +22,31 @@ extern volatile f32 D_800AD3F4;
         }
         if (D_8009399F != 0) {
             targetValue = (f32) D_800AD3F0;
-            if ((D_800AD3F4 - D_80025E4C) < targetValue) {
+            if ((groupLevelScale - D_80025E4C) < targetValue) {
                 nextValue = targetValue;
             } else {
-                nextValue = D_800AD3F4 - D_80025E50;
+                nextValue = groupLevelScale - D_80025E50;
             }
-            D_800AD3F4 = nextValue;
+            groupLevelScale = nextValue;
             clampedTarget = (f32) D_800AD3F0;
             if (nextValue <= clampedTarget) {
-                D_800AD3F4 = clampedTarget;
+                groupLevelScale = clampedTarget;
                 D_8009399D = 0;
             }
         } else {
             targetValue = (f32) D_800AD3F0;
-            if (targetValue < (D_800AD3F4 + D_80025E54)) {
+            if (targetValue < (groupLevelScale + D_80025E54)) {
                 nextValue = targetValue;
             } else {
-                nextValue = D_800AD3F4 + D_80025E58;
+                nextValue = groupLevelScale + D_80025E58;
             }
-            D_800AD3F4 = nextValue;
+            groupLevelScale = nextValue;
             clampedTarget = (f32) D_800AD3F0;
             if (clampedTarget <= nextValue) {
-                D_800AD3F4 = clampedTarget;
+                groupLevelScale = clampedTarget;
                 D_8009399D = 0;
             }
         }
-        setSlotLevelByObjectId(currentGroupSlot, (s32) (D_800AD3F4 * D_80025E5C));
+        setSlotLevelByObjectId(currentGroupSlot, (s32) (groupLevelScale * D_80025E5C));
     }
 }

@@ -17,21 +17,21 @@ s32 countOwnedSlots(s32);                             /* extern */
 M2C_UNK setSlotLevelByObjectId(s32, s32);                    /* extern */
 M2C_UNK setOwnedSlotOffset(s32, f32);                /* extern */
 M2C_UNK setPrimaryRecord(s32);                         /* extern */
-extern f32 D_80025E48;
+extern f32 groupLevelFactor;
 extern s32 currentGroupSlot;
-extern u8 D_8009399C;
-extern f32 D_800AD3F4;
+extern u8 groupRespawnEnabled;
+extern f32 groupLevelScale;
 extern s32 groupOwnerId;
 extern s32 segmentLoadBase;
 
-void func_8003130C(void) {
-    s32 temp_v0;
+/* When group respawn is enabled and the current group slot has no live objects, spawns a replacement slot for the group owner and sets its level and offset. */ void respawnEmptyGroupSlot(void) {
+    s32 newSlotId;
 
-    if ((D_8009399C != 0) && (currentGroupSlot != 0) && (countOwnedSlots(currentGroupSlot) == 0)) {
+    if ((groupRespawnEnabled != 0) && (currentGroupSlot != 0) && (countOwnedSlots(currentGroupSlot) == 0)) {
         setPrimaryRecord(segmentLoadBase);
-        temp_v0 = func_800870A4(groupOwnerId);
-        currentGroupSlot = temp_v0;
-        setSlotLevelByObjectId(temp_v0, (s32) (D_800AD3F4 * D_80025E48));
+        newSlotId = func_800870A4(groupOwnerId);
+        currentGroupSlot = newSlotId;
+        setSlotLevelByObjectId(newSlotId, (s32) (groupLevelScale * groupLevelFactor));
         setOwnedSlotOffset(currentGroupSlot, -6.45f);
     }
 }
