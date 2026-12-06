@@ -3,7 +3,7 @@ s16 getHudSlotValue(u8);
 s32 setHudElementPos(void *, s16, s16);
 s32 drawHudText(s32 *, void *, s32);
 s32 func_80059160(s32, void *);
-s32 func_800591A0(s32, void *);
+s32 formatRaceTime(s32, void *);
 s32 func_80059264();
 s32 copyString(s32 *, s32 *);
 s32 drawHudSprite(s16, s16, s32, s32, s32, s32, s32);
@@ -339,12 +339,12 @@ s32 func_800EE494(void)
           if ((*((u8 *) (((char *) gameState) + 0x6F))) == 1)
           {
             var_a0_6 = *((s32 *) (((char *) (gameState + ((*((u8 *) (((char *) gameState) + 0x72))) << 6))) + 0x2A00));
-            func_800591A0(var_a0_6, raceHudBase + 0x6A);
+            formatRaceTime(var_a0_6, raceHudBase + 0x6A);
           }
           else
           {
             var_a0_6 = *((s32 *) (((char *) (gameState + ((*((u8 *) (((char *) gameState) + 0x72))) << 6))) + 0x2A10));
-            func_800591A0(var_a0_6, raceHudBase + 0x6A);
+            formatRaceTime(var_a0_6, raceHudBase + 0x6A);
           }
 
 
@@ -366,7 +366,7 @@ s32 func_800EE494(void)
 
           case 2:
             switch_1_24:
-          func_800591A0(func_80059264(), raceHudBase + 0x6A);
+          formatRaceTime(func_80059264(), raceHudBase + 0x6A);
 
             temp_s0_4 = getHudString(0x6D);
             sprintf(raceHudBase + 6, temp_s0_4, func_800E8B6C(*((u8 *) (((char *) gameState) + 0x2950))), *((u8 *) (((char *) gameState) + 0x6F)), raceHudBase + 0x6A);
@@ -376,11 +376,11 @@ s32 func_800EE494(void)
             switch_1_33:
           if ((*((u8 *) (((char *) gameState) + 0x6F))) == 1)
           {
-            func_800591A0(*((s32 *) (((char *) (gameState + ((*((u8 *) (((char *) gameState) + 0x72))) << 6))) + 0x2A20)), raceHudBase + 0x6A);
+            formatRaceTime(*((s32 *) (((char *) (gameState + ((*((u8 *) (((char *) gameState) + 0x72))) << 6))) + 0x2A20)), raceHudBase + 0x6A);
           }
           else
           {
-            func_800591A0(*((s32 *) (((char *) (gameState + ((*((u8 *) (((char *) gameState) + 0x72))) << 6))) + 0x2A30)), raceHudBase + 0x6A);
+            formatRaceTime(*((s32 *) (((char *) (gameState + ((*((u8 *) (((char *) gameState) + 0x72))) << 6))) + 0x2A30)), raceHudBase + 0x6A);
           }
 
             sprintf(raceHudBase + 6, getHudString(0x29), (s32 *) (*((u8 *) (((char *) gameState) + 0x6F))), raceHudBase + 0x6A);

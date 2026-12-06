@@ -12,7 +12,7 @@ s32 func_800FA810_code_800F784C(s32, s16, s16);
 s32 func_800FBB68_code_800F784C(s32, s16, s16);
 s32 updateRaceCountdownHud(s32, s16, s16);
 s32 func_800FCAD4_code_800F784C(s32, s16, s16);
-s32 func_800FCC34_code_800F784C(s32, s16, s16);
+s32 updateRaceTimeDisplay(s32, s16, s16);
 s32 func_800FCED0_code_800F784C(s32, s16, s16);
 s32 updateRaceEndPrompt(s32, s32, s16);
 s32 updatePlayerSelectionDisplay(s32, s16, s16);
@@ -218,7 +218,7 @@ extern u16 D_8010824A;
         case 11:
           if ((*((u8 *) (((s8 *) gameState) + 0x71))) == 0)
         {
-          func_800FCC34_code_800F784C(menuState, inputFade, otherInputFade);
+          updateRaceTimeDisplay(menuState, inputFade, otherInputFade);
         }
         else
         {

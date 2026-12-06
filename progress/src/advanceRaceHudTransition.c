@@ -24,7 +24,7 @@ extern u8 D_800AD1B0;
 extern s32 D_801081E8;
 extern void *raceHudBase;
 extern s8 D_80108224;
-extern s8 D_8010824C;
+extern s8 cheatHudActive;
 extern s8 D_801260F0;
 extern s8 D_801260F1;
 inline static int inline_fn()
@@ -53,7 +53,7 @@ s32 slotIndex;
   {
     anyRaceFlagSet = 1;
   }
-  D_8010824C = anyRaceFlagSet;
+  cheatHudActive = anyRaceFlagSet;
   D_801260F0 = 1;
   D_801260F1 = 1;
   func_802273C8_code_80222D60(0);

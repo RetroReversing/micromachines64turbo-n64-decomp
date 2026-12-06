@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 func_80059264();                                /* extern */
 extern void *gameState;
 
-s32 func_800F5750_code_800F4F08(s32 *arg0, s32 *arg1) {
+s32 loadRaceTimes(s32 *arg0, s32 *arg1) {
     u8 temp_v1;
 
     *arg1 = func_80059264();

@@ -20,7 +20,7 @@ s32 isMenuAnimRunning();
 s16 getHudSlotValue();
 void startMenuAnim();
 void drawHudText();
-void func_800591A0();
+void formatRaceTime();
 s32 getPadHeldButtons();
 s32 getPadPressedBits();
 void startMenuTransition();
@@ -351,11 +351,11 @@ block_87:
         if (M2C_FIELD(temp_s0, u8 *, 0x70) == 3) {
             if (M2C_FIELD(temp_s0, u8 *, 0x6F) == 1) {
                 func_800EB0A8((s32) D_801080CA, (s32) *(D_801080CC + D_801080CA));
-                func_800591A0(M2C_FIELD((void *)((u32)temp_s0 - (0U-(u32)unset_v0 * 64U)), s32 *, 0x2A00), raceHudBase + 0x6A);
+                formatRaceTime(M2C_FIELD((void *)((u32)temp_s0 - (0U-(u32)unset_v0 * 64U)), s32 *, 0x2A00), raceHudBase + 0x6A);
             } else {
                 func_800EB0A8((s32) D_801080CA, (s32) *(D_801080CC + D_801080CA));
                 temp_s0 += unset_v0 * 64;
-                func_800591A0(M2C_FIELD(temp_s0, s32 *, 0x2A10), raceHudBase + 0x6A);
+                formatRaceTime(M2C_FIELD(temp_s0, s32 *, 0x2A10), raceHudBase + 0x6A);
             }
             getHudString(0x25);
             sprintf(raceHudBase + 6, msg, M2C_FIELD(gameState, u8 *, 0x6F), raceHudBase + 0x6A);

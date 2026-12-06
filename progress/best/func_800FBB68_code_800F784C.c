@@ -18,7 +18,7 @@ s32 drawHudSpriteById(s32, s16, s16);
 s32 updateBlinkPhase();
 s32 setRaceHudScreen(s32, s32, s32);
 s32 func_800F7AF8_code_800F784C();
-s32 func_800F844C_code_800F784C(s32);
+s32 updateRaceMenuChoice(s32);
 s32 func_800FEE28_code_800F784C();
 s32 func_8022489C_code_80222D60(void *, s16, s32);
 s32 drawMenuCursor(s32 *, void *, s32);
@@ -306,7 +306,7 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
       while (var_s1_2 < (*((u8 *) (((s8 *) temp_v1_4) + 0x6D6))));
     }
   }
-  if ((func_800F844C_code_800F784C((*((u8 *) (((s8 *) raceHudBase) + 0x6D4))) == 2) & 0xFF) || (D_801083AA != 0))
+  if ((updateRaceMenuChoice((*((u8 *) (((s8 *) raceHudBase) + 0x6D4))) == 2) & 0xFF) || (D_801083AA != 0))
   {
     if ((*((u8 *) (((s8 *) raceHudBase) + 0xFF2))) != 0)
     {

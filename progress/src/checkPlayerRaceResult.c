@@ -21,7 +21,7 @@ s32 func_800E89D0(u8, s32, void *);                 /* extern */
 extern s32 raceObjectCount;
 extern void *gameState;
 
-s32 func_800F5A64_code_800F4F08(s32 *arg0, s32 arg1, void *arg2) {
+s32 checkPlayerRaceResult(s32 *arg0, s32 arg1, void *arg2) {
     s32 pad[2];
     s32 var_a0;
     s32 var_a1;

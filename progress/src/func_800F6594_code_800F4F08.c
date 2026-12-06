@@ -9,7 +9,7 @@ extern Record_80126070 D_80126070[];
 void func_80059058(void);
 void func_80059094(void);
 void func_800F6230_code_800F4F08(void);
-s32 func_800F5750_code_800F4F08(s32 *, s32 *);
+s32 loadRaceTimes(s32 *, s32 *);
 void updateRaceHudStandings(s32, s32, s32, s32);
 void func_800F5810_code_800F4F08(s32);
 extern u8 altSoundMode;
@@ -65,7 +65,7 @@ void func_800F6594_code_800F4F08(void)
           func_800F5810_code_800F4F08(1);
         }
         else
-          if ((altSoundMode == 0) || ((func_800F5750_code_800F4F08(&sp10, &sp14) & 0xFF) != 0))
+          if ((altSoundMode == 0) || ((loadRaceTimes(&sp10, &sp14) & 0xFF) != 0))
         {
           func_800F5810_code_800F4F08(1);
         }

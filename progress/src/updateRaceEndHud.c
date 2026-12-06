@@ -15,7 +15,7 @@ M2C_UNK emitRacerDisplayList(s32 *, M2C_UNK, M2C_UNK);
 s32 updateBlinkPhase();
 M2C_UNK func_800F62B0_code_800F4F08();
 M2C_UNK setRaceHudScreen(M2C_UNK, M2C_UNK, M2C_UNK);
-M2C_UNK func_800F87FC_code_800F784C(s32, s32);
+M2C_UNK drawRaceRankPanel(s32, s32);
 M2C_UNK sprintf();
 extern void *gameState;
 extern Blk8 D_800CE270;
@@ -64,7 +64,7 @@ extern void *raceHudBase;
             }
         }
     }
-    func_800F87FC_code_800F784C(screenX, (s16) baseX);
+    drawRaceRankPanel(screenX, (s16) baseX);
     setHudElementPos(raceHudBase + 0x54C, 0, (s16) (baseX + 0x1E));
     setHudElementPos(raceHudBase + 0x56C, 0, (s16) (baseY - 0xA));
     gameMode = *(u8 *)(gameState + 0x70);

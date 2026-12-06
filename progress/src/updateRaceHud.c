@@ -5,7 +5,7 @@ s32 getHudString(s16);
 s32 updateBlinkPhase(void);
 s32 getHudSlotValue(u8);
 s32 drawHudText(s32, void *, s32);
-s32 func_800591A0(s32, void *);
+s32 formatRaceTime(s32, void *);
 s32 emitRacerDisplayList(s32 **, s32, s32);
 extern void *gameState;
 extern void *gfxCursor;
@@ -45,7 +45,7 @@ void *__repair_phase_temp_v1_2;
     if (*(s16 *)((u8 *)&D_80108158) < 0xA0) {
         suppressMessage = (isMenuAnimRunning((s32) *((u8 *)raceHudBase + 0x28C)) & 0xFF) != 0;
     }
-    func_800591A0(*progress, (u8 *)raceHudBase + 0x6A);
+    formatRaceTime(*progress, (u8 *)raceHudBase + 0x6A);
     if (*progress == 0x7FFFFFFF) {
         if ((updateBlinkPhase() != 0) && !(suppressMessage & 0xFF)) {
             if (((D_80107EA8 == 3) | (D_80107EA8 == 1)) != 0) {
@@ -102,7 +102,7 @@ void *__repair_phase_temp_v1_2;
         } else {
             drawHudText(getHudString(7), (u8 *)raceHudBase + 0x2D0, 0);
             if (updateBlinkPhase() != 0) {
-                func_800591A0(progressLimit, (u8 *)raceHudBase + 0x6A);
+                formatRaceTime(progressLimit, (u8 *)raceHudBase + 0x6A);
                 drawHudText((u8 *)raceHudBase + 0x6A, (u8 *)raceHudBase + 0x2F0, 1);
             }
         }

@@ -1,5 +1,5 @@
 s32 func_80058C7C(u8);
-s32 func_800591A0(s32, s32);
+s32 formatRaceTime(s32, s32);
 s32 getHudString(s32);
 s32 sprintf();
 extern u8 D_8009328E;
@@ -86,11 +86,11 @@ void formatRacerStatusText(s8 *textOut, s32 firstSlot)
           if (base[0x6f] == 1) {
             u8 *racer = base + slot * 16;
             u8 *row = base + racer[0x298a] * 0x510;
-            func_800591A0(*(s32 *)(base[0x72] * 4 + row + 0x20c), raceHudBase + 0x6a);
+            formatRaceTime(*(s32 *)(base[0x72] * 4 + row + 0x20c), raceHudBase + 0x6a);
           } else {
             u8 *racer = base + slot * 16;
             u8 *row = base + racer[0x298a] * 0x510;
-            func_800591A0(*(s32 *)(base[0x72] * 4 + row + 0x2b8), raceHudBase + 0x6a);
+            formatRaceTime(*(s32 *)(base[0x72] * 4 + row + 0x2b8), raceHudBase + 0x6a);
           }
           goto formatted;
         }
@@ -99,11 +99,11 @@ void formatRacerStatusText(s8 *textOut, s32 firstSlot)
           if (base[0x6f] == 1) {
             u8 *racer = base + slot * 16;
             u8 *row = base + racer[0x298a] * 0x510;
-            func_800591A0(*(s32 *)(base[0x72] * 4 + row + 0xb4), raceHudBase + 0x6a);
+            formatRaceTime(*(s32 *)(base[0x72] * 4 + row + 0xb4), raceHudBase + 0x6a);
           } else {
             u8 *racer = base + slot * 16;
             u8 *row = base + racer[0x298a] * 0x510;
-            func_800591A0(*(s32 *)(base[0x72] * 4 + row + 0x160), raceHudBase + 0x6a);
+            formatRaceTime(*(s32 *)(base[0x72] * 4 + row + 0x160), raceHudBase + 0x6a);
           }
         }
           formatted:

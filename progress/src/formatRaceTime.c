@@ -3,7 +3,7 @@ extern u8 D_800270EC[20];
 extern void copyString(u8 *arg0, u8 *arg1);
 extern s32 sprintf(u8 *s, u8 *fmt, ...);
 
-void func_800591A0(s32 arg0, u8 *arg1) {
+void formatRaceTime(s32 arg0, u8 *arg1) {
     s32 s, q, r, m;
     if (arg0 == 0x7FFFFFFF) {
         copyString(arg1, D_800270E0);

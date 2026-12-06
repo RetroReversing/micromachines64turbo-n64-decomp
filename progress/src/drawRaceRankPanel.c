@@ -13,7 +13,7 @@ void func_80227A24_code_80222D60(s16, s16, s16, f32, f32, f32, u32, s32);
 #define CMD(w0,w1) { u32 *p = DL; DL = p+2; p[0] = (w0); p[1] = (u32)(w1); }
 #define HUDVAL(base,type,off) (*(type *)((base)+(off)))
 #define DRAW3(x,y,z,idx,sel) func_80227A24_code_80222D60(x, -78, 0, y, z, z, idx, sel)
-void func_800F87FC_code_800F784C(s32 arg0, s16 arg1) {
+void drawRaceRankPanel(s32 arg0, s16 arg1) {
     HudVec16 rot[2];
     HudVec16 pos[2];
     HudVec32 trans;

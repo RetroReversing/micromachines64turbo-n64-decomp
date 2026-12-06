@@ -3,7 +3,7 @@ void func_80059094(void);
 void copyString(u8 *, u8 *);
 s32 func_800F55B8_code_800F4F08(void);
 extern void *gameState;
-extern u8 D_8010824C;
+extern u8 cheatHudActive;
 #define GAME_STATE_BYTES ((u8 *)gameState)
 #define GAME_STATE GAME_STATE_BYTES
 #define RACE_WORD(p,off) (*(s32 *)((p)+(off)))
@@ -32,7 +32,7 @@ void updateRaceRecords(void) {
     volatile u64 scratch;
     s32 racePhase, playerIndex, lapTime, recordResult;
     u8 *playerBase, *playerRow, *recordDst, *recordName;
-    if (D_8010824C) goto done;
+    if (cheatHudActive) goto done;
     racePhase = GAME_STATE_BYTES[0x70];
     if (racePhase < 2) goto done;
     if (racePhase < 5) goto group;

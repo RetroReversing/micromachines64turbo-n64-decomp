@@ -6625,7 +6625,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:38163587a103c90943c305cb59b1b49d2b57c5d3603a807876f607cc1353ab61"
  },
  {
-  "function": "func_800F5A64_code_800F4F08",
+  "function": "checkPlayerRaceResult",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 16; 13 differing rows (1 opcode, 1 branch target, 8 reordered, 1 inserted, 2 deleted; advisory).\nTarget: beqz $v0, 0x7c\nCandidate: beqz $v0, 0x5c\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addu $v1, $a2, $v0\n  = lbu $v0, 0x2989($v1)\ni T: beqz $v0, 0x7c | C: beqz $v0, 0x5c\n  = addiu $a0, $a0, 1\n  = slt $v0, $a0, $a1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest verified score 200 at revision 6632f418f516aaa06d44 (only 1 extra instruction remains: a `blez $a1, 0x5c` loop pre-test). Everything else is byte-identical.\n\nWinning source shape: m2c draft with `var_v0 = var_a0 * 0x10` (inline offset), a plain `for (var_a0 = 0; var_a0 < var_a1; var_a0++)` loop with `break`, `do { var_a2 = D_80096A0C; } while (0);` wrapper (forces the second D_80093274 load into a1), a `switch` on byte 0x70, and crucially the default case written as `if (temp_s0 == (func_800E89D0(...) - 1)) { return *arg0 == 0; } return *arg0 < 2;` (equality form). NO `volatile scratch` local is needed; frame is naturally 0x28.\n\nTried and worse: do-while with break (1848, emits bnel), m2c goto loop (758), for(;;) with two breaks (1848), goto block_13 shared label (1000), m2c goto loop + volatile u64 scratch (750), if/else-if dispatch instead of switch (780 with old loop). All loop rewrites that remove the pre-test change register allocation or break-block placement.\n\nNext step: find a loop form with no pre-test that keeps the for-loop's register allocation and break-block placement \u2014 e.g. try `__builtin_expect(var_a1 > 0, 1)` in the enclosing condition, or a do-while whose bottom condition uses a separate already-positive variable, then check the single `blez` row with last_diff.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795911993.111497,
@@ -7571,7 +7571,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:89971307e7b67662ae861f486e5c060bbd25b2aa3eb830ad6c424a3f0797dca8"
  },
  {
-  "function": "func_800FCC34_code_800F784C",
+  "function": "updateRaceTimeDisplay",
   "text": "Best current candidate: revision 4a0d9bba312d22e07604, score 660 (96.0%); saved best 630. The `u8 m` -> `s32 m` change for the byte at D_80096A0C+0x70 helped (965 -> 660) by giving the signed slti. The remaining diff is the m-dispatch branch shape: the target does `slti m,4; beqz` to the m>=4 path, then `beq m,v0` (v0=2 or 3) and a `j` to the common tail. Tried reversing the order (`if (m>=4) ... else if (m==3)`): 1290, worse. Left the flag-setting prefix alone (D_80093297/96/9A -> D_8010824C matches). Not yet tried: an `if (m == 2)` nested form, which I didn't get to because the candidate reverted. Next step: from 4a0d9bba312d22e07604, try the m==2 nesting, then restore saved_best (630) if that does not improve.",
   "by": "claude-haiku-6",
   "created_at": 1795914613.5576708,
@@ -8833,7 +8833,7 @@
   "score_after": 1430
  },
  {
-  "function": "func_800F87FC_code_800F784C",
+  "function": "drawRaceRankPanel",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in depth. Machine draft fails to compile in the scoring pass (undeclared D_8010838C, D_800CE3E0, D_80093268 reported at privatefunc.sn.i:194-201 even though the candidate has extern lines for them; check the header/extern block when rebuilding). The function is a 1688-byte display-list builder: many osVirtualToPhysical/DMA-style word pairs written through a pointer at D_800AD1E4, a two-iteration loop calling func_80046020/func_80045A18, and a float tail using f32 constants D_800CE3DC/D_800CE3E0. Next step: fix the extern declarations so the draft compiles, then compile the arg0 != 9 branch alone.",
   "by": "claude-haiku-1",
   "created_at": 1795916621.201531,
@@ -12215,7 +12215,7 @@
   "score_after": 510
  },
  {
-  "function": "func_800F5A64_code_800F4F08",
+  "function": "checkPlayerRaceResult",
   "text": "Not closer: clean rewrite stalls at 560-605 vs saved best 200. Frame matches (0x28 with unused `s32 pad[2]`). Remaining diff is the entry load of D_80093274: target loads it twice (blez test, then lui/lw into $a1 as the loop bound), GCC reuses the test value, and the volatile form adds an addiu of the address. Next step: keep the saved best 200 as base, and test the pad[2] frame on it, since it might recover the frame without the rewrite's structure.",
   "by": "claude-haiku-3",
   "created_at": 1795920942.2913952,
@@ -12852,7 +12852,7 @@
   "score_after": 900
  },
  {
-  "function": "func_800F5A64_code_800F4F08",
+  "function": "checkPlayerRaceResult",
   "text": "Compiled the saved-best source with the M2C macros expanded to plain casts: 608 (f44c6438901ead18ac78), worse than the saved 200 (6632f418f516aaa06d44). Diff: target frame is 0x28 with ra/s1/s0 saved; mine is 0x20 with the same saves, and the target reloads D_80093274 into $a1 (lui/lw) for the loop bound where mine copies $v0. The stack difference is the first mismatch. Next step: keep the saved 200 as base, add a `s32 pad[2]` local (per the earlier note) to reach the 0x28 frame, then make the loop bound a fresh read of D_80093274.",
   "by": "claude-haiku-1",
   "created_at": 1795921920.1684191,
@@ -13591,7 +13591,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b41e43cc1077379ca535d92d08ccdadb5d98fdbae062f33850dc1a219f8de64"
  },
  {
-  "function": "func_800F5A64_code_800F4F08",
+  "function": "checkPlayerRaceResult",
   "text": "Releasing early: this claim's rewrites (608, then 600 with pad[2]) stay 400 points behind the saved best 200, and the remaining gap is a single loop-bound load that the saved best's structure handles differently. Further compiles of rewrites cannot close it. Saved best 200 stands. Next step: start from saved_best (200), add `s32 pad[2]` for the 0x28 frame, and test a loop bound that is reloaded from D_80093274 after the blez test (target: `lui $a1,%hi(D_80093274); lw $a1,%lo(D_80093274)($a1)`).",
   "by": "claude-haiku-2",
   "created_at": 1795923026.093514,
@@ -15122,7 +15122,7 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6422f505b716e670fd548b436cd24edf7fd4e1d750a2113820ee5cd2229cf314"
  },
  {
-  "function": "func_800F5A64_code_800F4F08",
+  "function": "checkPlayerRaceResult",
   "text": "Saved best 200 (rev 6632f418) matches everything except an extra loop-entry `blez $a1` + `nop` (its `for (var_a0=0; var_a0<var_a1; var_a0++)` emits an entry test; target's loop is tested only at the bottom). Best of my attempts: rev 5de9f3a3a53d81c8ee21, score 750. It keeps saved best's switch/calls, replaces the loop with a goto form using an inline `var_a2 + var_a0*0x10` offset (so `sll $v0,$a0,4` matches), and adds `s32 pad[2]; if (pad == (s32*)0) return 0;` which supplies the target's 8 unused frame bytes (frame 0x28, saves at 0x20/0x1c/0x18) with no emitted code. Plain unused pad[2] does nothing; the impossible address test is what forces allocation. Remaining 13 diff rows in rev 5de9f3 are all block placement: target puts the `*arg0 = byte[0x2988]-1` found block AFTER the switch dispatch (beqz jumps forward to 0x7c, block ends with `j` back to switch start) while rev 5de9f3 puts it right after the loop (beqz to 0x5c plus a `j` to the switch); this also flips case-2's `beq` to `bne`. Failed: label `found:` after the whole switch (1040 \u2014 found block landed at 0xfc), `for(;;)`/`do...while` (1308 \u2014 GCC rotated the loop and re-added an entry test), verbatim m2c draft with one argument (2683).\ngoto-found label after the switch; do-while and for(;;) loop forms; verbatim m2c draft\nscores 1040, 1308, 2683 versus 750 for the goto loop with an inline offset and pad[2]",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795931430.7604742,
@@ -16213,7 +16213,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6ba42194c631b77cbf4bea2e036856183bb0390ba4f80516d6a7c494e2f45411"
  },
  {
-  "function": "func_800FCC34_code_800F784C",
+  "function": "updateRaceTimeDisplay",
   "text": "claude-haiku-2: Not matched. Rechecked the inherited candidate at 660 (revision 87db539e12c0); saved best is 630. Tried one restructure of the m dispatch, `if (temp_v1 == 3) ... if (temp < 4) { if (temp_v1 == 2) ... } else if (temp_v1 == 0xB) ...`. It scored 1040, worse, with extra j/nop and the beq target moved. Discarded. Remaining mismatch is the branch shape after the temp_v1==3 test. The target uses beqz on slti(temp,4) to a >=4 path, then beq against 2 or 3 with a shared j to the epilogue. Next step: restore saved_best 630 and try a single early `return` after the 0xB call, so the >=4 path falls through to the same epilogue as the 2-path.",
   "by": "claude-haiku-2",
   "created_at": 1795933590.290426,
@@ -17411,7 +17411,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
  },
  {
-  "function": "func_800FCC34_code_800F784C",
+  "function": "updateRaceTimeDisplay",
   "text": "Not matched. Tried a shared-tail layout for the m dispatch: `if (m==3) goto call_b;` then `temp<4` block with `if (m==2)` and `return`, then `if (m!=0xB) return; call_b: func_800F784C(0xB,1,1);`. Scored 1040 (worse than saved 630). The target's `beq m,v0` jumps forward to the shared 0xB call block placed after the `m!=0xB` test, but GCC placed the join differently (beq 0x26c vs 0x240). Also tested earlier: `if (m==3)` as outer test scored 1040. Saved best 630 (revision 4a0d9bba312d is 660 with s32 m). Next step: start from saved best, keep `s32 m` (not u8) for the slti, and try making the m==3 and m==0xB calls a single if (m==3 || m==0xB) with the m<4 block as the else arm, to see whether GCC emits the shared call block before the return.",
   "by": "claude-haiku-7",
   "created_at": 1795938145.625195,
@@ -18169,7 +18169,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
  },
  {
-  "function": "func_800FCC34_code_800F784C",
+  "function": "updateRaceTimeDisplay",
   "text": "Claude-haiku-8: re-checked the saved candidate (revision 87db539e12c0, score 660; saved best 630 still stands). No new variant tried beyond the inherited one. The remaining diff is the branch shape at `if (temp >= 4)` (target `beqz $v0` to the else block, ours `bnez`) and the `temp_v1 != 2` branch (target `beq $v1,$v0` forward to a shared tail, ours `bne` with a nop). Previous attempts (shared-tail goto, if(temp<4) swap) scored 1040. Next step: start from the saved best 630 source, not 660, and try only the `temp_v1 != 2` test as `if (temp_v1 == 2) { ... } return;` with the 0xB call kept in the >=4 arm, one compile.",
   "by": "claude-haiku-8",
   "created_at": 1795939967.680943,
@@ -20605,7 +20605,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9bb924261f557d7f5fe24c93bdc38df6762f7da0353086d0a15a063c57bb70d8"
  },
  {
-  "function": "func_800F87FC_code_800F784C",
+  "function": "drawRaceRankPanel",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The saved candidate fails in cc1 (exit 33) and reports undeclared D_8010838C, D_800CE3E0 and D_80093268 even though externs exist; likely a parse error in the candidate (e.g. the `(void) (&temp_fs0)` line, the `0.8f` literal passed to func_80227A24_code_80222D60, or the sp20/sp30 s16 array arithmetic). Next step: fix the syntax errors first and compile once to get a real diff; the candidate is a long display-list builder with a DMA-style 2-iteration loop and several func_800E909C threshold checks.",
   "by": "claude-haiku-3",
   "created_at": 1795945918.777376,
@@ -20968,7 +20968,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0132072761b37a5eaa63c7d4740c2b8711b10d19b11d5bdc4a4b091f21e5ba6d"
  },
  {
-  "function": "func_800FCC34_code_800F784C",
+  "function": "updateRaceTimeDisplay",
   "text": "Claude-haiku-5-5: restored saved_best (rev 74b81d2cde56, score 630). Tried the handoff's shared-tail idea: `if (temp_v1==3) goto call_b;` with the `temp<4` block ending in returns and `if (temp_v1 != 0xB) return; call_b: func_800F784C(0xB,1,1);`. Scored 1040 (rev b79ad5e9c080). The target keeps `beq $v1,$v0,0x240` forward to a shared tail; ours is `bne` to 0x27c, so the join is still laid out wrongly. Same result as the earlier shared-tail attempts, so this pattern is exhausted.\nNext step: stay with saved_best 630 and only try register or temporary-lifetime changes (try_local_repairs), not further branch restructuring.\nshared-tail layout for temp_v1==3 / temp_v1==0xB call\n1040 (worse than saved 630); branch target still mismatched",
   "by": "claude-haiku-4",
   "created_at": 1795946523.98249,
@@ -21562,7 +21562,7 @@
   "score_after": 575
  },
  {
-  "function": "func_800FCC34_code_800F784C",
+  "function": "updateRaceTimeDisplay",
   "text": "Claude-haiku-5-5: restored saved_best (rev 74b81d2cde56, 630). Tried a nested else-if rewrite (`if ==3 / else if (temp<4) {if ==2 ...} else if ==0xB`) at rev 9b6221ba75c5: scored 1040, no change. Target lays out the `==3` call-B block out of line (`beq v1,3 -> E74`, shared with the 0xB case via fallthrough from the `temp>=4` arm), and the `==2` case behind `beq v1,2 -> E8C` followed by `j end`. Our compiles always emit `bne` for the ==3 test with the body inline. Next step: try a source where the ==3 and 0xB cases share one `callB:` label reached by goto, and the temp<4 arm ends with `if (temp_v1 != 2) return;` (this variant was already tried by an earlier agent at 1040, so change the shape of the 2-case block, e.g. wrap it in `if (temp_v1 == 2) { ... } else return;`).",
   "by": "claude-haiku-5",
   "created_at": 1795947782.891071,
@@ -22287,7 +22287,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
  },
  {
-  "function": "func_800FCC34_code_800F784C",
+  "function": "updateRaceTimeDisplay",
   "text": "Session haiku-1: restored saved best (630, rev 74b81d2cde56). Tried swapping the temp>=4 test to `if (temp < 4)` with arms exchanged (no inline_fn), rev cfe49e11e3ca: scored 1040, worse. Target branches `beq v1,3 -> call_B` at row 133 and `beqz` on slti(temp<4) at row 135, then shares the call_B tail with the 0xB case via `j`. Ours emits `bne v1,0xB` with its own copy of the call. Unresolved: the 630 layout vs the target's shared-tail layout; the goto-based shared tail also scored 1040. Next step: try_local_repairs on the 630 candidate for register/temp lifetime of temp_v1 (the target keeps the `0xB` constant in v0 for both calls), not further branch restructuring.",
   "by": "claude-haiku-1",
   "created_at": 1795949019.8392031,
@@ -22500,7 +22500,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
  },
  {
-  "function": "func_800F87FC_code_800F784C",
+  "function": "drawRaceRankPanel",
   "text": "Inherited candidate now compiles (fixed by the previous agent's draft). Best measured: revision dcca90f4196583ccdf4f, score 7660 (81.8%), 422 target insns vs 396 mine. Moving the s32 sp40[3] declaration to the top of locals (rev 3d84347e8537e3b3931a) scored 7669, worse. Remaining differences: frame layout. Target saves $f20 (sdc1 at 0x80), sw $ra at 0x78; mine sw $ra at 0x80 with no $f20 save. Target s16 array sp20 sits at 0x20 and s32 sp40 at 0x40, so the locals are packed lower than in mine. Next step: make the f32 local (temp_fs0) live across the calls so GCC keeps it in $f20 and grows the frame, then re-check the array offsets.\nReordered s32 sp40[3] declaration to the top (rev 3d84347e8537e3b3931a): 7669, worse.\nBest 7660 unchanged; no match.",
   "by": "claude-haiku-5",
   "created_at": 1795949353.1916502,
@@ -22712,7 +22712,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:963a523b944c2eba26fd0404920a79a0ba16cbdb2643cdf2fd512a317d1d016d"
  },
  {
-  "function": "func_800FCC34_code_800F784C",
+  "function": "updateRaceTimeDisplay",
   "text": "Session haiku-5-5 (2nd agent this session): restored saved best (rev 74b81d2cde56, score 630). try_local_repairs families=[\"branch_orientation\"] returned one variant (moving the `temp_v1==3` arm to the end via `if (temp_v1 != 3)` ... `else { call_B }`): score 1320, worse. Target's first mismatch is row 135 (`beqz` on slti(temp<4)), target shares the call_B tail via a `j`; the 0xB call is not duplicated in target. Earlier agents' shared-tail (goto) attempt scored 1040. Next step: the branch structure seems exhausted at this layout; try a compile_variants batch of the `temp>=4` test as `if (temp < 4)` with the 0xB call hoisted into a shared tail written with `goto`-free duplicated-return form, or stop and leave as 630.",
   "by": "claude-haiku-3",
   "created_at": 1795950467.5358222,
@@ -23002,7 +23002,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:981ece5bf46009208808419e725779037fc1747982c223e1708235e63a0cb819"
  },
  {
-  "function": "func_800F87FC_code_800F784C",
+  "function": "drawRaceRankPanel",
   "text": "Re-verified rev 698858e3529c9ffe7dcc at 7660 (81.8%); the earlier dcca90f4196583ccdf4f best is 7660 too. try_local_repairs (branch_orientation, cfg_integer_lifetimes, call_weight_ladder; 3 trials) all stayed at 7660. Remaining mismatch is frame layout: target sw $ra at 0x78($sp), saves $f20 (sdc1 at 0x80), and s5/s4 at 0x74/0x70; candidate puts sw $ra at 0x80 with no $f20 save. Next step: add a f32 local held live across the func_80227A24_code_80222D60 calls (or temp_fs0 at function scope) so the frame gains an $f20 save and the GPR slots move down 8 bytes; then re-check rows.",
   "by": "claude-haiku-7",
   "created_at": 1795952112.416589,
@@ -24477,7 +24477,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6d5984a18ea822e9a42b162ab2654094d786e05bc78d23faa587055e5d81c65f"
  },
  {
-  "function": "func_800FCC34_code_800F784C",
+  "function": "updateRaceTimeDisplay",
   "text": "Matched with a plain switch on the u8 temp: `switch (temp_v1) { case 3: case 0xB: func_800F784C_code_800F784C(0xB,1,1); break; case 2: ...; break; }`. Do not revert to the old if/else + goto shared-tail variants (630/1040/1320); they never produce the target's beq/slti/bne decision tree with one shared call site.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795968744.468632,
@@ -24718,7 +24718,7 @@
   "score_after": 937
  },
  {
-  "function": "func_800F5750_code_800F4F08",
+  "function": "loadRaceTimes",
   "text": "Compiler detection: func_800F5750_code_800F4F08's saved C scores 80 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, 240 under its own settings. Evidence: 6 of 12 matched neighbours were judged with it. Suggested on the project page for review; nothing was applied. Try its C with that compiler (try_compiler) before more source spellings.",
   "by": "restored",
   "created_at": 1795688158.0352352,
@@ -25174,7 +25174,7 @@
   "score_after": 2159
  },
  {
-  "function": "func_800591A0",
+  "function": "formatRaceTime",
   "text": "Profile probe: this saved C scores 780 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (257 functions of this project were built with it), 1620 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795831413.26439,
@@ -33044,7 +33044,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:bca8148f0d226d2116eee4fdd344bdf83f48e691cb31aee693eaabbd99ca9a5d"
  },
  {
-  "function": "func_800F87FC_code_800F784C",
+  "function": "drawRaceRankPanel",
   "text": "Baseline 7660 -> 6853 by passing f32 bit patterns as integers to no-prototype func_80227A24 (0.8f = 0x3F4CCCCD; call2 needs 8 args: bits, temp_fs0 bits x2, 0xB, D_801081E4). Remaining: target frame saves s0-s5 at 0x60-0x78, ra@0x78, sdc1 f20@0x80; candidate has ra@0x80, no f20 save, float spill at 0x60. Target keeps fs0=f20 live across calls (lwc1 D_800CE3DC, mfc1 $a3,$fs0, swc1 $fs0,0x10/0x14($sp)). Union FloatBits local regressed to 6953; removing (void)&temp_fs0 alone was neutral. Diff row 281: target reads 0x800CE3D8 vs ours 0x800CE3DC. Saved_best==b9de360b96a3cff8ccb0.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1796015841.600941,
@@ -34432,7 +34432,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
-  "function": "func_800F87FC_code_800F784C",
+  "function": "drawRaceRankPanel",
   "text": "[Released without compiling it once; notes not checked by a compile.] Very large function (~2KB of C). Score 6853 after 100 compiles/6 agents; far from near-match. Candidate builds and is plausible C, but the mismatch is structural: the long GFX display-list write sequences (0x01040040, 0xE7000000, ...) and the two large conditional blocks dominate. Suspect a wrong base pointer/layout for D_80108220 (offsets 0x510/0x520) or D_800AD1E4, or that the function boundary includes data. Next agent should verify with guess_struct/get_boundary_evidence before further tuning.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1796022683.001587,
@@ -34579,7 +34579,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:2285d51cf8d48a3dbae66e817465ff099b64148655af7755eda4d2ebdd09c513"
  },
  {
-  "function": "func_800F87FC_code_800F784C",
+  "function": "drawRaceRankPanel",
   "text": "Compiled saved best this session: 6853 (83.7%), target 422 insns vs 397 candidate. NEW concrete finding: diff row 281 shows target uses raw MIPS address 0x800CE3D8 while candidate uses D_800CE3DC (0x800CE3DC) \u2014 the float constant global in the func_80227A24 call is likely the wrong symbol/off-by-4. Also prologue saves 7 regs at 0x60-0x78 target vs 0x68-0x80 candidate (frame 8 bytes larger), target has `sdc1 $f20,0x80($sp)` and `sh $a3,0x20($sp)` x6 that candidate lacks. Prior 100 attempts/6 agents never reached near-match; structural. Next step: verify D_800CE3DC vs 0x800CE3D8 with read_data/get_data_unit and fix the call argument before any scheduling work.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1796024082.527355,
@@ -37507,7 +37507,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
  },
  {
-  "function": "func_800F87FC_code_800F784C",
+  "function": "drawRaceRankPanel",
   "text": "[Released without compiling it once; notes not checked by a compile.] Large HUD/text display-list builder (1688 bytes, 422 insns). Score stalled 6853 after 107 attempts/6 agents. Two big if-branches plus ~30 repeated display-list appends dominate; raw-offset globals D_80108220 (+0x510/+0x520) and D_800AD200+0x11308 likely need a real record layout. m2c draft and saved best agree on data flow; mismatch is structural register allocation / block layout, not expression-level.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1796041563.1245298,
@@ -38091,7 +38091,7 @@
   "score_after": 3107
  },
  {
-  "function": "func_800F87FC_code_800F784C",
+  "function": "drawRaceRankPanel",
   "text": "Large HUD/text display-list builder (422 insns). Baseline 6853 after 107 attempts/6 agents; I rechecked 6853. Found a real semantic bug and fixed it, but score did not improve (6898) because register allocation dominates: target saves s0-s5 plus callee-saved FP fs0 (sdc1 $fs0,0x80($sp) / ldc1 at exit) and uses `swc1 $fv0,0x10/0x14($sp)` for float args; candidate saves only s0-s5 with no FP save and emits `sw` after a spill through a temp. Frame slots differ by 8 (target ra@0x78, candidate @0x80). Target register map: s5=arg0, s0=arg1, s2=arg2, s3=arg2+0xA0, s4=player index (from byte D_80096A0C+0x298A). Concrete discovered bug (PATCH IS CORRECT SEMANTICALLY, kept under revision 5e6039bfc6509b5b93d4 but score 6898; saved_best b9de360b96a3cff8ccb0 restored): in the else arm after func_800EABB0, target tests D_8009328E with `beqz` -> D_8009328E==0 takes .L800F8C74 and makes TWO func_80227A24 calls using D_800CE3DC into fs0 (first call a3=mfc1(fs0), stack 0x10/0x14=fs0 bits, 0x18=D_801081E4, 0x1C=0; second call a3=0x3F4CCCCD, 0x18=0xB, 0x1C=D_801081E4); D_8009328E!=0 falls through and makes ONE call: a3=0x3F4CCCCD, stack 0x10/0x14=D_800CE3D8 bits, 0x18=byte(D_80096A0C+0x2962)+0xC, 0x1C=0. Saved best has this inverted (empty if arm, D_800CE3DC in else, unconditional second call). Also D_800CE3E0 is correct for the later call. My two small patches: add `extern f32 D_800CE3D8;` alone = no score change; full branch rewrite = 6898 (3 target mismatch sites fixed, 0 introduced, but 19 extra insns). Move-on budget exhausted.",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1796045092.953561,
@@ -38470,7 +38470,7 @@
   "score_after": 165
  },
  {
-  "function": "func_800F87FC_code_800F784C",
+  "function": "drawRaceRankPanel",
   "text": "422-insn function; best 6802 (was 6853 inherited). Removing `(void)(&temp_fs0);` from the saved best improved 6853\u21926802, but the same patch also removed the `temp_fs0 = D_800CE3DC;` assignment (candidate is now semantically uninitialized \u2014 restore it in any rewrite). Remaining dominant diffs: target saves $f20 with `sdc1 $f20,0x80($sp)` and places saved ints at 0x60-0x78, locals at 0x20-0x5C; candidate has no fs0 and all saved regs/locals shifted +8 (`sw $ra,0x80($sp)`, locals 0x30...). Target calls the second func_80227A24 with `mfc1 $a3,$f20` and `swc1 $f20,0x10/0x14($sp)`; candidate uses `lw $a3,0x60($sp)`. Target also has a D_8009328E!=0 path using D_800CE3D8 (`lwc1 $f0`) and byte D_80096A0C+0x2962 + 0xC, jumping into a shared call at .L800F8CD8; candidate has an empty branch. Separately introducing s16 temp_s2_2 = arg1-0x43 scored 6993 (worse); a combined branch rewrite with extern D_800CE3D8 compiled only when declarations were applied sequentially.\nRemoved (void)(&temp_fs0) from saved best (6802, improvement); added extern D_800CE3D8 (no change); separate s16 temp_s2_2 local (6993, worse); compile_variants combined branch rewrite (compile error because declarations were not applied in same revision).\nBest is 6802; no fs0 allocation yet; candidate's saved-reg offsets are +8 and temp_fs0 is unassigned. Target's D_800CE3D8/D_80096A0C+0x2962 branch is still missing.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1796047913.9148889,
@@ -41677,7 +41677,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:9359e047090f71c347b2cada6c1ced8f6923914b7289d571c91ca2f72c72fa45"
  },
  {
-  "function": "func_800F87FC_code_800F784C",
+  "function": "drawRaceRankPanel",
   "text": "Recovered frame, typed float calls and missing D_8009328E!=0 path; 6802 to 1835. Main remaining gaps are split FPR save/restore vs sdc1/ldc1 and -78 rematerialized vs s4 live through alternate HUD branch. Default flag survey tied, -mfp64 unchanged, KMC/0004/0006 regressed. Next step: inspect GCC MIPS prologue save-mode selection (save_restore_insns) for the FP pair to identify a specific profile or C-mode difference.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796421706.423899,
@@ -42591,7 +42591,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  },
  {
-  "function": "func_800F87FC_code_800F784C",
+  "function": "drawRaceRankPanel",
   "text": "Explicit O1 as0004 profile diagnostic improved 1835\u21921235 (993c59919ed717646019); default O2 as0004 scored 17524. Factoring shared 0.8f draw into common C call worsened to 3430; block-local register s16 height in the pair of calls alone generated identical code. Main C difference remains the long-lived -78 and the branch tail merge.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796428397.7586298,
@@ -43284,7 +43284,7 @@
   "score_after": 1115
  },
  {
-  "function": "func_800F87FC_code_800F784C",
+  "function": "drawRaceRankPanel",
   "text": "[Released without compiling it once; notes not checked by a compile.] as0004 O1: caching the zero-path height for the first two calls gives 1235 again; making the floating temporary explicitly f32 worsens to 1365. Next step: test the zero-path height live through the post-scissor call, keeping the nonzero path literal.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796432611.325131,
@@ -53459,5 +53459,14 @@
   "score_before": 10250,
   "score_after": 10250,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:80c9c7f2105de6a849f6b432692058621b13e4edabee8b77ff7f85b2661e9732"
+ },
+ {
+  "function": "func_8004DD60",
+  "text": "Saved 2990 (3865 at claim), diagnostic as0004/O1 880 (trial 620e109eb230a1c5fa9d), no profile applied. Both DA3C conversion delays improved via character temps, plus split rectangle coordinate fields. Remaining order/register issues include outer index vs shifted direction and signed division by four in tile case 0.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796527930.056949,
+  "score_before": 3865,
+  "score_after": 2990,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:7ec3dd5e749109b4daa18ff95836052fd4875f0e0b19787a291e4acdf5adde76"
  }
 ]

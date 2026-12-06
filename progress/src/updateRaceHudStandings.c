@@ -5,7 +5,7 @@ s32 func_8005901C();                      /* extern */
 s32 func_80059118();                            /* extern */
 s32 func_80059264(void);                          /* extern */
 s32 func_800E8C88(void *, u8, u8, s32);         /* extern */
-s32 func_800F5A64_code_800F4F08(s32 *);             /* extern */
+s32 checkPlayerRaceResult(s32 *);             /* extern */
 s32 func_800F5B88_code_800F4F08(s32);               /* extern */
 s32 func_800F5C2C_code_800F4F08(s32);               /* extern */
 extern u8 altSoundMode;
@@ -58,7 +58,7 @@ void *__repair_phase_temp_a0;
         }
         if ((*(u8 *)((char *)(gameState) + 0x70)) == 2) {
             var_s0_2 = ((*(u8 *)((char *)(gameState) + 0x2953)) * 0x510) + 0xA8 + gameState;
-            if (func_800F5A64_code_800F4F08(sp10) & 0xFF) {
+            if (checkPlayerRaceResult(sp10) & 0xFF) {
                 func_800E8C88(var_s0_2, (*(u8 *)((char *)(gameState) + 0x2950)), (*(u8 *)((char *)(gameState) + 0x2951)), sp10[0]);
             }
             break;
@@ -76,7 +76,7 @@ void *__repair_phase_temp_a0;
         func_8005901C(gameState);
         goto block_11;
     block_11:
-        if (func_800F5A64_code_800F4F08(sp10) & 0xFF) {
+        if (checkPlayerRaceResult(sp10) & 0xFF) {
             func_800E8C88(var_s0_2, (*(u8 *)((char *)(gameState) + 0x2950)), (*(u8 *)((char *)(gameState) + 0x2951)), sp10[0]);
         }
         break;

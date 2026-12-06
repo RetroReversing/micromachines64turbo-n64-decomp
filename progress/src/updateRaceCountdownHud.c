@@ -11,10 +11,10 @@ M2C_UNK setHudElementPos(void *, s16, s16);
 M2C_UNK drawHudText(void *, void *, M2C_UNK);
 void *getHudString(M2C_UNK);
 M2C_UNK drawHudTiledSpriteById(M2C_UNK, s16, M2C_UNK);
-M2C_UNK func_800F5A64_code_800F4F08(M2C_UNK *);
+M2C_UNK checkPlayerRaceResult(M2C_UNK *);
 M2C_UNK setRaceHudScreen(M2C_UNK, M2C_UNK, M2C_UNK);
-s32 func_800F844C_code_800F784C(M2C_UNK);
-M2C_UNK func_800F87FC_code_800F784C(s32, s32);
+s32 updateRaceMenuChoice(M2C_UNK);
+M2C_UNK drawRaceRankPanel(s32, s32);
 M2C_UNK sprintf(void *, M2C_UNK *, u8);
 extern void *gameState;
 extern M2C_UNK D_800CE548;
@@ -39,7 +39,7 @@ void updateRaceCountdownHud(s32 arg0, s32 arg1, s16 arg2) {
       slotValue = getHudSlotValue(M2C_FIELD(raceHudBase, u8 *, 0x54C));
     }
     while (0);
-    func_800F5A64_code_800F4F08(&hudInfo);
+    checkPlayerRaceResult(&hudInfo);
     if ((u16) M2C_FIELD(raceHudBase, u16 *, 0xFF0) < 0x2DU) {
         M2C_FIELD(raceHudBase, u16 *, 0xFF0) = (u16) (M2C_FIELD(raceHudBase, u16 *, 0xFF0) + 1);
         if (M2C_FIELD(raceHudBase, u16 *, 0xFF0) == 0x1E) {
@@ -54,7 +54,7 @@ void updateRaceCountdownHud(s32 arg0, s32 arg1, s16 arg2) {
             M2C_FIELD(raceHudBase, u16 *, 0xFF0) = (u16) (M2C_FIELD(raceHudBase, u16 *, 0xFF0) + 1);
         }
     }
-    func_800F87FC_code_800F784C(arg0, (activeArg << 0x10) >> 0x10);
+    drawRaceRankPanel(arg0, (activeArg << 0x10) >> 0x10);
     if (isMenuAnimRunning(M2C_FIELD(raceHudBase, u8 *, 0xFCE)) & 0xFF) {
         elemBase = raceHudBase + 0x16C;
         posX = arg2;
@@ -88,7 +88,7 @@ void updateRaceCountdownHud(s32 arg0, s32 arg1, s16 arg2) {
         drawHudText(raceHudBase + 6, raceHudBase + 0x16C, 0);
     }
     drawHudText(getHudString(0x3B), raceHudBase + 0x1AC, 0);
-    if (func_800F844C_code_800F784C(0) & 0xFF) {
+    if (updateRaceMenuChoice(0) & 0xFF) {
         soundId = 0xC;
         if (M2C_FIELD(gameState, u8 *, 0x2952) == 0) {
             soundId = 0xB;

@@ -394,9 +394,9 @@ block_88:
                     gDPPipeSync(gfxCursor++);
                     { Gfx *rect = gfxCursor++;
                     temp_fv1_3 = (s32) ((f64) var_fs0 + D_80026C88);
-                    rect->words.w0 = ((((temp_fv1_3 + sp17) * 4) & 0xFFF) << 0xC);
-                    { u32 y = (((s16)var_s5 + sp1F) * 4) & 0xFFF;
-                    rect->words.w0 |= y | 0xE4000000; }
+                    { u32 x = ((((temp_fv1_3 + sp17) * 4) & 0xFFF) << 0xC);
+                    u32 y = ((((s16)var_s5 + sp1F) * 4) & 0xFFF) | 0xE4000000;
+                    rect->words.w0 = x | y; }
                     gRawWords(rect, rect->words.w0, (((temp_fv1_3 * 4) & 0xFFF) << 0xC) | (((s16) var_s5 * 4) & 0xFFF)); }
                     gRawWords(gfxCursor++, 0xB4000000, 0);
                     gRawWords(gfxCursor++, 0xB3000000, (sp26 << 0x10) | sp26);

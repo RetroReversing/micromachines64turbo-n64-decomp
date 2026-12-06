@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800591A0(s32);                         /* extern */
+M2C_UNK formatRaceTime(s32);                         /* extern */
 M2C_UNK func_80059528(M2C_UNK, M2C_UNK *);          /* extern */
 extern M2C_UNK D_800CDEB0;
 extern M2C_UNK D_800CDEB4;
 
 void func_800E9840(s32 *arg0, M2C_UNK arg1) {
-    func_800591A0(*arg0);
+    formatRaceTime(*arg0);
     if (*arg0 != 0x7FFFFFFF) {
         func_80059528(arg1, &D_800CDEB0);
         func_80059528(arg1, (M2C_UNK *)((s8 *)arg0 + 4));

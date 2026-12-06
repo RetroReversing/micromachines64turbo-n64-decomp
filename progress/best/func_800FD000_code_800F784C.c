@@ -1,7 +1,7 @@
 s32 setHudPanelTint();
 s32 drawHudText(s32 *, s32, s32);
 s32 *getRacerName(s32);
-s32 func_800591A0(s32, s32);
+s32 formatRaceTime(s32, s32);
 s32 func_800E89D0(u8);
 s32 getHudString(s32);
 s32 updateBlinkPhase();
@@ -147,14 +147,14 @@ unsigned long long func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
         default:
           if ((*((u8 *) (((s8 *) gameState[0]) + 0x6F))) == 1)
         {
-          func_800591A0(*((s32 *) (((s8 *) (((u8 *) gameState[0]) + (arg1 << 4))) + 0x2980)), raceHudBase[0] + 6);
+          formatRaceTime(*((s32 *) (((s8 *) (((u8 *) gameState[0]) + (arg1 << 4))) + 0x2980)), raceHudBase[0] + 6);
         }
         else
         {
           u8 *base = gameState[0];
           int off = arg1 * 16;
           base += off;
-          func_800591A0(*((s32 *) (base + 0x2984)), raceHudBase[0] + 6);
+          formatRaceTime(*((s32 *) (base + 0x2984)), raceHudBase[0] + 6);
         }
           break;
 

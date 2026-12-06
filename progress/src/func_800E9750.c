@@ -8,7 +8,7 @@ typedef struct {
     u8 pad24[12];
 } E9750Args;
 
-void func_800591A0(s32, s32, s32);
+void formatRaceTime(s32, s32, s32);
 void func_80059528(s32, void *);
 void func_800E52A0(s32, void *, s32, s32 *);
 void func_800E55A8(s32 *, s32, s32 *);
@@ -23,7 +23,7 @@ void func_800E9750(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5) {
     s32 eq3 = (x == 0);
     s32 a3bit = arg3 & 1;
 
-    func_800591A0(arg0, arg5, x);
+    formatRaceTime(arg0, arg5, x);
     if (arg0 != 0x7FFFFFFF) {
         sp10.f0 = arg0;
         sp10.f2 = (s8)(a3bit | ((a1bits * 4) | (eq3 * 2)));
