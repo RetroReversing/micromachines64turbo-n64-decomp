@@ -260,15 +260,9 @@ loop_33:
                 if (temp_a3 == -1) {
                     var_fs0 += var_ft0;
                 }
-                var_v0_2 = 1;
-                if (!(D_80026C80 <= var_fs0)) {
-                    var_v0_2 = 0;
-                }
-                var_v1_2 = 1;
-                if (!(var_fs0 < 0.0f)) {
-                    var_v1_2 = 0;
-                }
-                if (((var_v0_2 | var_v1_2) == 0) && ((u32) (var_s5 & 0xFFFF) < 0xF0U)) {
+                var_condition_bit = D_80026C80 <= var_fs0;
+                var_v1_2 = var_fs0 < 0.0f;
+                if (((var_condition_bit | var_v1_2) == 0) && ((u32) (var_s5 & 0xFFFF) < 0xF0U)) {
                     temp_v1_17 = M2C_FIELD(__repair_entry_temp_s0, u8 *, 4);
                     switch (temp_v1_17) {           /* switch 2; irregular */
                     case 0:                         /* switch 2 */
@@ -395,9 +389,10 @@ block_88:
                     { Gfx *rect = gfxCursor++;
                     temp_fv1_3 = (s32) ((f64) var_fs0 + D_80026C88);
                     { u32 x = ((((temp_fv1_3 + sp17) * 4) & 0xFFF) << 0xC);
-                    u32 y = ((((s16)var_s5 + sp1F) * 4) & 0xFFF) | 0xE4000000;
-                    rect->words.w0 = x | y; }
-                    gRawWords(rect, rect->words.w0, (((temp_fv1_3 * 4) & 0xFFF) << 0xC) | (((s16) var_s5 * 4) & 0xFFF)); }
+                    s32 y0 = (s16)var_s5;
+                    u32 y = (((y0 + sp1F) * 4) & 0xFFF) | 0xE4000000;
+                    rect->words.w0 = x | y;
+                    rect->words.w1 = (((temp_fv1_3 * 4) & 0xFFF) << 0xC) | ((y0 * 4) & 0xFFF); } }
                     gRawWords(gfxCursor++, 0xB4000000, 0);
                     gRawWords(gfxCursor++, 0xB3000000, (sp26 << 0x10) | sp26);
                     if (temp_a3 == 1) {

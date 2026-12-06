@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_A0000000;
 
-s32 osEPiRawReadIo(void *arg0, s32 arg1, s32 *arg2) {
+/* Reads one 32-bit word from the cartridge at the handle's base address plus devAddr, waiting until the PI is idle first. */ s32 osEPiRawReadIo(void *handle, s32 devAddr, s32 *outWord) {
     if (*(volatile s32 *)0xA4600010 & 3) {
         do {
 
         } while (*(volatile s32 *)0xA4600010 & 3);
     }
-    *arg2 = *(s32 *)(M2C_FIELD(arg0, s32 *, 0xC) | arg1 | 0xA0000000);
+    *outWord = *(s32 *)(M2C_FIELD(handle, s32 *, 0xC) | devAddr | 0xA0000000);
     return 0;
 }
