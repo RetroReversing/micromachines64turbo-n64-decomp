@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800299CC(void *arg0, void *arg1) {
-    M2C_FIELD(arg1, f32 *, 0) = (f32) M2C_FIELD(arg0, f32 *, 0);
-    M2C_FIELD(arg1, f32 *, 4) = (f32) M2C_FIELD(arg0, f32 *, 4);
-    M2C_FIELD(arg1, f32 *, 8) = (f32) M2C_FIELD(arg0, f32 *, 8);
+/* Copies the three f32 components of a vector from src to dst. */ void copyVec3f(void *src, void *dst) {
+    M2C_FIELD(dst, f32 *, 0) = (f32) M2C_FIELD(src, f32 *, 0);
+    M2C_FIELD(dst, f32 *, 4) = (f32) M2C_FIELD(src, f32 *, 4);
+    M2C_FIELD(dst, f32 *, 8) = (f32) M2C_FIELD(src, f32 *, 8);
 }

@@ -8806,6 +8806,15 @@
   "score_after": 2818
  },
  {
+  "function": "setCourseEnvironment",
+  "text": "Not matched this session. Best remains the saved 2770 (revision ee826ca45a5b47b5fac4). My one-case compile (revision 2a6ef45b1320d52bb05b) scored 121305 and is a stub, so don't use it as a base.\n\nFacts measured:\n- Target is 1338 insns. Its first branch is `sltiu $v0,$s1,0x50` (range check on arg0 held in $s1), then `sll $v0,$s1,2; lui $at,%hi(D_800CD378); addu; lw; jr $v0`. So it is a jump table over cases 0..0x4F, and the table is at D_800CD378.\n- The draft's case labels are not reliable. Build the switch from the table, one case at a time, and compare each.\n- The shared header lacks the globals used here, so each compile needs explicit externs. D_80125020 should be declared as `u8 D_80125020[]`, since byte indexing matches it. func_8002B31C takes u8 args. func_800D198C, 19A4, 19BC, 19D4 and 19EC take three s32.\n- The draft has a `goto` into a case arm and labels (block_40, block_22, block_33, shared_tail) that need to be redone as real case bodies.\n\nNext step: make the case-0..0x4F switch skeleton from the jump table in the target, with the function call-argument constants in each case, and compile only the first 10 cases. Then fix the case bodies one at a time.",
+  "by": "claude-haiku-4",
+  "created_at": 1795917134.9177978,
+  "score_before": 121305,
+  "score_after": 121305,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6f21d8698ca5cec0ddace35d9f34544bf3706998051d877319c61758fd1a5698"
+ },
+ {
   "function": "readLittleEndianBytes",
   "text": "Saved best remains 100 (prior agent). Target has an 8-byte frame (`addiu $sp,-8` ... `addiu $sp,8`) plus `move $t0,$a1` before `blez $a1`. Adding `u8 sp[8];` to the locals gives 105 (only diff: missing move $t0,$a1), and this clears the 8-byte frame. Tried 3 more with the frame: `s32 bound = arg1 & 0xFFFF` (105), `arg1 &= 0xFFFF; temp_t0 = arg1;` used in the while (105), and the no-frame `arg1 &= 0xFFFF` loop (475). Next step: keep `u8 sp[8]` and find a source that copies arg1 to a fresh register before the blez, e.g. use `arg1` as the loop bound after an explicit `(s32)(u16)arg1` cast, or move the mask into the if condition.",
   "by": "claude-haiku-1",
@@ -19906,6 +19915,14 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ee78bfd2966df0e548ed1fab14055a8b5018ac2d432c7615fb3d3246a513f42c"
  },
  {
+  "function": "setCourseEnvironment",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed this session but not worked on; released so the claim does not block others. The inherited C is a large switch (about 60 cases). Its saved score is 2770. Its tail reads a 5-byte-ish global block (D_80125020) with u8 field writes. Next step: first check the jump table entries against the case list in get_assembly, then compile a skeleton with only the first 10 cases.",
+  "by": "claude-haiku-3",
+  "created_at": 1795946787.902655,
+  "score_before": 2770,
+  "score_after": 2770
+ },
+ {
   "function": "func_80042568",
   "text": "Measured this session on rev 23c59c01719a38421010 (no-op compile_patch): score 37422, 1001 vs 1005 insns. Frame is the only blocker I measured: target addiu $sp,-0xd0 with $ra at 0xcc and s0..s7/fp saved at 0xa8..0xc8, ours -0x88 with saves at 0x60..0x84. The target's locals region is ~0xa8 bytes vs our ~0x60, so about 0x48 more bytes of stack locals are needed (likely more of the sp10..sp2A s16 slots as separate names or a larger array). Next step: add those missing stack-resident locals first, then re-check the frame before touching the register assignments. Do not spend compiles on operand order until the frame matches.",
   "by": "claude-haiku-8",
@@ -22229,6 +22246,15 @@
   "score_before": 5055,
   "score_after": 5055,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ee78bfd2966df0e548ed1fab14055a8b5018ac2d432c7615fb3d3246a513f42c"
+ },
+ {
+  "function": "setCourseEnvironment",
+  "text": "Measured this session: revision ee826ca45a5b47b5fac4 compiles at 2770 (97.9%, 1338 insns both sides, 53 differing rows, all reorder/branch-target). Not a register problem. The first mismatch is case 0x1: the target puts `var_a2 = 7` in the delay slot of `j` after the func_800D19EC call and falls into the shared tail (`D_80132834 = 0x1770`, which is the `shared_tail:` label at the case 0x26 group). Ours has the call, then the `break`, then the tail, so the jump targets differ (+0x1490 vs +0x13a4 at row 126, and +0x1e4 vs +0x13a4 for the goto block_40 at rows 660/744). Next step: reorder case 0x1 so `shared_tail` is reached by fallthrough from the call, i.e. move the `D_80132834 = 0x1770` store into the case body before the `break`, then re-check rows 120-127 before changing constants. Not tried: the goto block_40 and block_33 targets, and the case 0x2/0x3 var_a0 orders. Local repairs not run.",
+  "by": "claude-haiku-5",
+  "created_at": 1795954610.0733922,
+  "score_before": 2770,
+  "score_after": 2770,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6f21d8698ca5cec0ddace35d9f34544bf3706998051d877319c61758fd1a5698"
  },
  {
   "function": "drawEffectSprite",
@@ -32610,6 +32636,14 @@
   "score_before": 1882,
   "score_after": 65,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:e48075922433b0ce40365cee24382bd6cce5ab94bc7123883b6e970f702b9fa7"
+ },
+ {
+  "function": "setCourseEnvironment",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Giant 1350-instruction switch (50+ cases); best verified score 2770 on revision ee826ca45a5b47b5fac4 after 4166 attempts by 6 agents. First mismatch is block/jump layout, not constants: case 0x1 tail jumps to +0x1490 vs target +0x13a4, delay-slot addiu a2,7 reordered; 22 unmapped target-only instructions. m2c artifacts shared_tail: and block_22/33/40 almost certainly do not match original case ordering. Small operand-order patches cannot fix this. 506 local-repair proposals at this revision already tried; discovery paused, not exhausted.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796021720.3736188,
+  "score_before": 2770,
+  "score_after": 2770
  },
  {
   "function": "drawMenuPanels",
@@ -57945,39 +57979,5 @@
   "score_before": 6832,
   "score_after": 6832,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:04b4a96870fd55f8b6404154be03abc3e59b2125962f9de188c08bfba717abc9"
- },
- {
-  "function": "setCourseEnvironment",
-  "text": "Not matched this session. Best remains the saved 2770 (revision ee826ca45a5b47b5fac4). My one-case compile (revision 2a6ef45b1320d52bb05b) scored 121305 and is a stub, so don't use it as a base.\n\nFacts measured:\n- Target is 1338 insns. Its first branch is `sltiu $v0,$s1,0x50` (range check on arg0 held in $s1), then `sll $v0,$s1,2; lui $at,%hi(D_800CD378); addu; lw; jr $v0`. So it is a jump table over cases 0..0x4F, and the table is at D_800CD378.\n- The draft's case labels are not reliable. Build the switch from the table, one case at a time, and compare each.\n- The shared header lacks the globals used here, so each compile needs explicit externs. D_80125020 should be declared as `u8 D_80125020[]`, since byte indexing matches it. func_8002B31C takes u8 args. func_800D198C, 19A4, 19BC, 19D4 and 19EC take three s32.\n- The draft has a `goto` into a case arm and labels (block_40, block_22, block_33, shared_tail) that need to be redone as real case bodies.\n\nNext step: make the case-0..0x4F switch skeleton from the jump table in the target, with the function call-argument constants in each case, and compile only the first 10 cases. Then fix the case bodies one at a time.",
-  "by": "claude-haiku-4",
-  "created_at": 1795917134.9177978,
-  "score_before": 121305,
-  "score_after": 121305,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6f21d8698ca5cec0ddace35d9f34544bf3706998051d877319c61758fd1a5698"
- },
- {
-  "function": "setCourseEnvironment",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed this session but not worked on; released so the claim does not block others. The inherited C is a large switch (about 60 cases). Its saved score is 2770. Its tail reads a 5-byte-ish global block (D_80125020) with u8 field writes. Next step: first check the jump table entries against the case list in get_assembly, then compile a skeleton with only the first 10 cases.",
-  "by": "claude-haiku-3",
-  "created_at": 1795946787.902655,
-  "score_before": 2770,
-  "score_after": 2770
- },
- {
-  "function": "setCourseEnvironment",
-  "text": "Measured this session: revision ee826ca45a5b47b5fac4 compiles at 2770 (97.9%, 1338 insns both sides, 53 differing rows, all reorder/branch-target). Not a register problem. The first mismatch is case 0x1: the target puts `var_a2 = 7` in the delay slot of `j` after the func_800D19EC call and falls into the shared tail (`D_80132834 = 0x1770`, which is the `shared_tail:` label at the case 0x26 group). Ours has the call, then the `break`, then the tail, so the jump targets differ (+0x1490 vs +0x13a4 at row 126, and +0x1e4 vs +0x13a4 for the goto block_40 at rows 660/744). Next step: reorder case 0x1 so `shared_tail` is reached by fallthrough from the call, i.e. move the `D_80132834 = 0x1770` store into the case body before the `break`, then re-check rows 120-127 before changing constants. Not tried: the goto block_40 and block_33 targets, and the case 0x2/0x3 var_a0 orders. Local repairs not run.",
-  "by": "claude-haiku-5",
-  "created_at": 1795954610.0733922,
-  "score_before": 2770,
-  "score_after": 2770,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6f21d8698ca5cec0ddace35d9f34544bf3706998051d877319c61758fd1a5698"
- },
- {
-  "function": "setCourseEnvironment",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Giant 1350-instruction switch (50+ cases); best verified score 2770 on revision ee826ca45a5b47b5fac4 after 4166 attempts by 6 agents. First mismatch is block/jump layout, not constants: case 0x1 tail jumps to +0x1490 vs target +0x13a4, delay-slot addiu a2,7 reordered; 22 unmapped target-only instructions. m2c artifacts shared_tail: and block_22/33/40 almost certainly do not match original case ordering. Small operand-order patches cannot fix this. 506 local-repair proposals at this revision already tried; discovery paused, not exhausted.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796021720.3736188,
-  "score_before": 2770,
-  "score_after": 2770
  }
 ]
