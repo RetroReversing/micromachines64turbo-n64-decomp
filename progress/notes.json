@@ -5922,15 +5922,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:5abe03ea3856456ceedc06c5682a150590c78b6562f6a328cf3e09c49d00491f"
  },
  {
-  "function": "countRacerFlaggedEntries",
-  "text": "Saved best rechecked at 800 (58 target / 59 candidate instructions). Main remaining issues: missing entry `move $a0,$v0`, missing preloop `sll $v1,$a3,24`, extra `move $a1,$zero`, redundant inner-loop reload of D_80096A0C, and register/order differences (`$a2` vs `$t0`, `$v0` vs `$a2`). Local repairs: fence_open 800 unchanged; clean rewrite scaffold 1740; inline-helper removal 810. A natural-source rewrite with cached base/inner_base and variable shifts regressed to 1155.\nRebased and rechecked saved_best; tested explicit_loop_backedge/fence_open and clean_rewrite_scaffold; also tested a rewritten source using a retained base, cached inner_base, and `var_a3 << 24` / `var_a1 << 24`.\nSaved best scored 800. Fence repair stayed 800, helper-removal cleanup scored 810, broad cleanup 1740, natural rewrite 1155. No improvement.",
-  "by": "opencode-hungerg-free-2",
-  "created_at": 1795903347.9494028,
-  "score_before": 955,
-  "score_after": 800,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:a3be2414fc2017e6477c7b05c46a9eb98cfe0593a0fbae1b7adbeea005440a5a"
- },
- {
   "function": "cloneHudTemplate",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 5; 7 differing rows (3 register, 4 operand; advisory).\nTarget: lui $t1, %hi(D_8025A5F0)\nCandidate: lui $t2, %hi(D_8025A620)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = beqz $v0, 0x90\n  = addiu $t0, $zero, 1\ni T: lui $t1, %hi(D_8025A5F0) | C: lui $t2, %hi(D_8025A620)\ni T: addiu $t1, $t1, %lo(D_8025A5F0) | C: addiu $t2, $t2, %lo(D_8025A620)\ni T: lui $t3, %hi(D_8025A620) | C: lui $t1, %hi(D_8025A5F0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore 25: only 5 register rows differ \u2014 a clean t2/t3 swap. Target: D_8025A620 end base in $t3, `(u32)(arg0&0xFFFF)` loop bound in $t2. Candidate has them reversed. `n` is a dead variable whose assignment helps hold the score; the loop condition uses `(u32)(arg0&0xFFFF)` directly. Tried without effect (all still 25): moving `n=` before the if, using n in flag, swapping declaration order of end/n, reordering src/dst/end statements inside loop, (u16) cast on n, replacing `end` with direct D_8025A620 in the inner while. Worse: `do{one=1U;}while(0)` (25 but different rows), moving i init (340), local_weight_ladder variants (340/45), statement_slide of end (55). Next step: influence GCC local-alloc reference counts/live ranges \u2014 e.g. make the loop-bound value referenced more often or the end pointer less, or try `try_local_repairs` families `local_web_split`, `call_weight_ladder`, `loop_weight_set`, `shared_operand_stage`, `stale_load_reread`, `statement_scope_weight` (untried).",
   "by": "opencode-hy4-flash-free-2",
@@ -9758,14 +9749,6 @@
   "score_after": 6877
  },
  {
-  "function": "countRacerFlaggedEntries",
-  "text": "Best under own profile: 610 (revision c4ea3aa03793291986c3; saved best 800 was a messy do-while draft). Clean structure that works: `s8 i, j; s8 *base = (s8*)D_80096A0C; if (*((u8*)base+0x84)) do { pl = base + i*0x510; *(u16*)(pl+0x414)=0; j=0; do { if (*((u8*)D_80096A0C + j*12 + i*0x510 + 0x443)) *(u16*)(pl+0x414) += 1; j=(s8)(j+1);} while (j<0x1F); i=(s8)(i+1);} while (i < *((u8*)base+0x84));`. Remaining diff: target loads D_80096A0C once into $v0 and copies it to $a0 (base) at entry; the inner-loop address base comes from a fresh lui/lw into $t0 and the increment uses addiu $v0,$a1,1 plus lhu/sh on $a0. Tried: reading the global via D_80096A0C inside the increment (775, worse). Next step: keep base local for the count and pl, and try a do-while(0)/separate temp for the j+1 in the nonzero branch so the addiu lands before the lhu/sh.",
-  "by": "claude-haiku-3",
-  "created_at": 1795918101.3726878,
-  "score_before": 610,
-  "score_after": 610
- },
- {
   "function": "pushMenuSelection",
   "text": "Best 25 (99.5%), saved. Fixed the arg0==3 block: `if (D_80096B14 != 0) { (void) D_80096A0C; }` with D_80096A0C as `extern volatile s32` gives the dead lw into $a0 and the beql. Remaining 5 diffs are register allocation: target loads D_80096B14 into $a1 and D_80096A0C into $a0; ours uses $v0 for both. Tried: local `s32 t = D_80096B14` (25, no change), volatile s32 global type (25, no change). Next step: try ordering the arg0==3 block before the two func_800572EC calls is NOT allowed (order is fixed), so try making the D_80096B14 test read via a `u32` local declared in a scope with no other live temps, or a `volatile s32 *p = &D_80096B14` pointer read.",
   "by": "claude-haiku-8",
@@ -10540,15 +10523,6 @@
   "score_before": 130,
   "score_after": 130,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4b261c130977e786d2038398e2cac8806564d709f204700d517b8da1a826b409"
- },
- {
-  "function": "countRacerFlaggedEntries",
-  "text": "Session attempt (haiku-1): best stays 610 (rev c4ea3aa03793). Target loads D_80096A0C once at entry into $v0, copies it to $a0 (base for pl = base + i*0x510), and reloads D_80096A0C into $t0 before the inner loop; the candidate never reloads it. Tried: pl from a fresh D_80096A0C read (810, worse); a separate `g = D_80096A0C` local reloaded per outer iteration before the j loop (635, worse). Next step: keep the 610 structure and try forcing a second global read in the outer loop before the inner loop without changing the pl computation (e.g., a volatile-free read into a dead-ish temp used only in the j-loop base).",
-  "by": "claude-haiku-1",
-  "created_at": 1795919081.775606,
-  "score_before": 610,
-  "score_after": 610,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a3be2414fc2017e6477c7b05c46a9eb98cfe0593a0fbae1b7adbeea005440a5a"
  },
  {
   "function": "getTextCharOffset",
@@ -11344,15 +11318,6 @@
   "score_before": 30,
   "score_after": 30,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:355e4efbff787640f20df6696968d69c3b1dd340f8773b8d7c598c703a71d6fe"
- },
- {
-  "function": "countRacerFlaggedEntries",
-  "text": "No match; best stays 610 (rev c4ea3aa03793). Last tries: `inner` pointer for the inner-loop access (1805, the j loop restructures and the inner-loop reload is not kept as a distinct value), and the if-condition via D_80096A0C (610, same). The target's second `lw $t0,D_80096A0C` reload only survives in the original draft, which does not reproduce it when a second pointer local is introduced. Next step: keep the saved 610 source and test whether a `volatile`-free way exists to force the second global read, e.g. reading the global into `inner` before the `pl` assignment rather than after the `sh`.",
-  "by": "claude-haiku-2",
-  "created_at": 1795920172.644793,
-  "score_before": 610,
-  "score_after": 610,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a3be2414fc2017e6477c7b05c46a9eb98cfe0593a0fbae1b7adbeea005440a5a"
  },
  {
   "function": "popMmRecState",
@@ -13420,15 +13385,6 @@
   "score_before": 130,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4b261c130977e786d2038398e2cac8806564d709f204700d517b8da1a826b409"
- },
- {
-  "function": "countRacerFlaggedEntries",
-  "text": "Improved from inherited 610 to 145. Key steps (each measured): declare `extern void * volatile D_80096A0C;` and use two distinct base pointers (`base` from the entry load, `work` from a second read) => 340; read `D_80096A0C` directly in the outer loop condition instead of `base` => 150; group the inner address as `work + (j*12 + i*0x510)` => 145. Best revision 2736b41315224fbe9068. Remaining 10 diffs are all register allocation: target entry `lui/lw $v0` then `move $a0,$v0`, `addu $v0,$a0,$v0`, `addu $a0,$t0,$a2`, `addu $v1,$v1,$a2; addu $v1,$t0,$v1`, and the end-of-loop reload into $a0. Candidate uses $t1 for the entry load and $v1 for the end reload. Tried without effect: entry `void *tmp` temp, struct-typed Ent* declaration, declaration reorder, pl locals, single_use_inline/temporary_hoist_pair/scratch_role_reuse local repairs.\n\nImproved inherited 610 -> 145. Best rev 2736b41315224fbe9068. Remaining 10 diffs are register allocation only; see note for the three measured source changes that got to 145.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795925364.98564,
-  "score_before": 610,
-  "score_after": 145,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a3be2414fc2017e6477c7b05c46a9eb98cfe0593a0fbae1b7adbeea005440a5a"
  },
  {
   "function": "pushMmRecState",
@@ -23354,15 +23310,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c38f0c9d79e713ea30d95cf5a6a8abcaf7a4507603ee0f9f5a50f40859615659"
  },
  {
-  "function": "countRacerFlaggedEntries",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 0; 4 differing rows (3 register, 1 deleted; advisory).\nTarget: lui $v0, %hi(D_80096A0C)\nCandidate: lui $a0, %hi(D_80096A0C)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\nr T: lui $v0, %hi(D_80096A0C) | C: lui $a0, %hi(D_80096A0C)\nr T: lw $v0, %lo(D_80096A0C)($v0) | C: lw $a0, %lo(D_80096A0C)($a0)\n< T: move $a0, $v0 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest now 115 (revision ec3bca67c0bf84d0e4a9), improved from inherited 140 by two measured patches: (1) outer loop condition `while (i < *((u8*)(base = (s8*)D_80096A0C) + 0x84))` -> 120 (reuses base pseudo for the volatile reload; before, direct D_80096A0C read used $v1); (2) inner byte address written `work + ((i*0x510) + (j*12))` -> 115 (fixes `addu $v1,$v1,$a2` operand order). Remaining 4 diffs: target `lui $v0; lw $v0; addu $a0,$v0,$zero; lbu $v0,0x84($v0)` vs ours load into $a0 and no copy, and the matching `lbu $v0,0x84($a0)`. Tried without improvement: hdr locals of u8*/void*/u32 declared before or after base, base as void*, struct-typed global, declaration order, inline_fn types, non-volatile global (415), swapping work/base reads, hoisting inner temp (145), work-based bottom reload (195). Need a source construct that creates two pseudos for the top volatile load (byte-test ptr in $v0, base copy in $a0).",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795963704.0072262,
-  "score_before": 145,
-  "score_after": 115,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a3be2414fc2017e6477c7b05c46a9eb98cfe0593a0fbae1b7adbeea005440a5a"
- },
- {
   "function": "steerRaceObjectsToward",
   "text": "Best 180 (36 register rows). This session improved 655 -> 180 by splitting the two call results into temp_b/temp_b2 and placing the store-offset statement between each call and the *8. Remaining: target counter in $s1, scale in $s0; ours counter $s0, scale $s1; plus dependent mult operand and address-register rows. greg: counter 26 refs/82 live prio 1.268 -> $s0; scale 12 refs/38 live prio 0.947 -> $s1. Tried with no change: declaration swap, u32 types, mult operand order, clamp rewrites (63-combo permuter), do-while weight wrappers, flag/compiler trials. Worse: temp_a0 reuse for both stores 1598; var_v1=temp_a0_2 800. Saved best rev fdefa3cb82891f8e8723.",
   "by": "opencode-hy4-flash-free-2",
@@ -25539,15 +25486,6 @@
   "score_before": 260,
   "score_after": 260,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8790ba5f379b587effeb4d86c6d2ff99a8246032f154a95e4cec42a465c9af67"
- },
- {
-  "function": "countRacerFlaggedEntries",
-  "text": "Matched at rev d479bf0ca0a7075476a0 (58 insns). Key: read `D_80096A0C` (declared `void * volatile`) into `s8 *tmp`, load the 0x84 byte into `u8 count`, THEN `base = tmp;`. With `void *tmp` + `s32 count` this coalesced to 115 (no `move a0,v0`); with `s8 *tmp` + `u8 count` GCC emits the target's `lui/lw v0; move a0,v0; lbu v0,0x84(v0)`. `work` needs a second volatile read of the global.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795974003.84062,
-  "score_before": 115,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a3be2414fc2017e6477c7b05c46a9eb98cfe0593a0fbae1b7adbeea005440a5a"
  },
  {
   "function": "func_8023C160_code_8022EED0",
@@ -55864,5 +55802,67 @@
   "score_before": 6105,
   "score_after": 6090,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:fad7f2488c16a744e4692cc01712d18533ba901104af462b19e85afd392b98a4"
+ },
+ {
+  "function": "countRacerFlaggedEntries",
+  "text": "Saved best rechecked at 800 (58 target / 59 candidate instructions). Main remaining issues: missing entry `move $a0,$v0`, missing preloop `sll $v1,$a3,24`, extra `move $a1,$zero`, redundant inner-loop reload of D_80096A0C, and register/order differences (`$a2` vs `$t0`, `$v0` vs `$a2`). Local repairs: fence_open 800 unchanged; clean rewrite scaffold 1740; inline-helper removal 810. A natural-source rewrite with cached base/inner_base and variable shifts regressed to 1155.\nRebased and rechecked saved_best; tested explicit_loop_backedge/fence_open and clean_rewrite_scaffold; also tested a rewritten source using a retained base, cached inner_base, and `var_a3 << 24` / `var_a1 << 24`.\nSaved best scored 800. Fence repair stayed 800, helper-removal cleanup scored 810, broad cleanup 1740, natural rewrite 1155. No improvement.",
+  "by": "opencode-hungerg-free-2",
+  "created_at": 1795903347.9494028,
+  "score_before": 955,
+  "score_after": 800,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:a3be2414fc2017e6477c7b05c46a9eb98cfe0593a0fbae1b7adbeea005440a5a"
+ },
+ {
+  "function": "countRacerFlaggedEntries",
+  "text": "Best under own profile: 610 (revision c4ea3aa03793291986c3; saved best 800 was a messy do-while draft). Clean structure that works: `s8 i, j; s8 *base = (s8*)D_80096A0C; if (*((u8*)base+0x84)) do { pl = base + i*0x510; *(u16*)(pl+0x414)=0; j=0; do { if (*((u8*)D_80096A0C + j*12 + i*0x510 + 0x443)) *(u16*)(pl+0x414) += 1; j=(s8)(j+1);} while (j<0x1F); i=(s8)(i+1);} while (i < *((u8*)base+0x84));`. Remaining diff: target loads D_80096A0C once into $v0 and copies it to $a0 (base) at entry; the inner-loop address base comes from a fresh lui/lw into $t0 and the increment uses addiu $v0,$a1,1 plus lhu/sh on $a0. Tried: reading the global via D_80096A0C inside the increment (775, worse). Next step: keep base local for the count and pl, and try a do-while(0)/separate temp for the j+1 in the nonzero branch so the addiu lands before the lhu/sh.",
+  "by": "claude-haiku-3",
+  "created_at": 1795918101.3726878,
+  "score_before": 610,
+  "score_after": 610
+ },
+ {
+  "function": "countRacerFlaggedEntries",
+  "text": "Session attempt (haiku-1): best stays 610 (rev c4ea3aa03793). Target loads D_80096A0C once at entry into $v0, copies it to $a0 (base for pl = base + i*0x510), and reloads D_80096A0C into $t0 before the inner loop; the candidate never reloads it. Tried: pl from a fresh D_80096A0C read (810, worse); a separate `g = D_80096A0C` local reloaded per outer iteration before the j loop (635, worse). Next step: keep the 610 structure and try forcing a second global read in the outer loop before the inner loop without changing the pl computation (e.g., a volatile-free read into a dead-ish temp used only in the j-loop base).",
+  "by": "claude-haiku-1",
+  "created_at": 1795919081.775606,
+  "score_before": 610,
+  "score_after": 610,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a3be2414fc2017e6477c7b05c46a9eb98cfe0593a0fbae1b7adbeea005440a5a"
+ },
+ {
+  "function": "countRacerFlaggedEntries",
+  "text": "No match; best stays 610 (rev c4ea3aa03793). Last tries: `inner` pointer for the inner-loop access (1805, the j loop restructures and the inner-loop reload is not kept as a distinct value), and the if-condition via D_80096A0C (610, same). The target's second `lw $t0,D_80096A0C` reload only survives in the original draft, which does not reproduce it when a second pointer local is introduced. Next step: keep the saved 610 source and test whether a `volatile`-free way exists to force the second global read, e.g. reading the global into `inner` before the `pl` assignment rather than after the `sh`.",
+  "by": "claude-haiku-2",
+  "created_at": 1795920172.644793,
+  "score_before": 610,
+  "score_after": 610,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a3be2414fc2017e6477c7b05c46a9eb98cfe0593a0fbae1b7adbeea005440a5a"
+ },
+ {
+  "function": "countRacerFlaggedEntries",
+  "text": "Improved from inherited 610 to 145. Key steps (each measured): declare `extern void * volatile D_80096A0C;` and use two distinct base pointers (`base` from the entry load, `work` from a second read) => 340; read `D_80096A0C` directly in the outer loop condition instead of `base` => 150; group the inner address as `work + (j*12 + i*0x510)` => 145. Best revision 2736b41315224fbe9068. Remaining 10 diffs are all register allocation: target entry `lui/lw $v0` then `move $a0,$v0`, `addu $v0,$a0,$v0`, `addu $a0,$t0,$a2`, `addu $v1,$v1,$a2; addu $v1,$t0,$v1`, and the end-of-loop reload into $a0. Candidate uses $t1 for the entry load and $v1 for the end reload. Tried without effect: entry `void *tmp` temp, struct-typed Ent* declaration, declaration reorder, pl locals, single_use_inline/temporary_hoist_pair/scratch_role_reuse local repairs.\n\nImproved inherited 610 -> 145. Best rev 2736b41315224fbe9068. Remaining 10 diffs are register allocation only; see note for the three measured source changes that got to 145.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795925364.98564,
+  "score_before": 610,
+  "score_after": 145,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a3be2414fc2017e6477c7b05c46a9eb98cfe0593a0fbae1b7adbeea005440a5a"
+ },
+ {
+  "function": "countRacerFlaggedEntries",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 0; 4 differing rows (3 register, 1 deleted; advisory).\nTarget: lui $v0, %hi(D_80096A0C)\nCandidate: lui $a0, %hi(D_80096A0C)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\nr T: lui $v0, %hi(D_80096A0C) | C: lui $a0, %hi(D_80096A0C)\nr T: lw $v0, %lo(D_80096A0C)($v0) | C: lw $a0, %lo(D_80096A0C)($a0)\n< T: move $a0, $v0 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest now 115 (revision ec3bca67c0bf84d0e4a9), improved from inherited 140 by two measured patches: (1) outer loop condition `while (i < *((u8*)(base = (s8*)D_80096A0C) + 0x84))` -> 120 (reuses base pseudo for the volatile reload; before, direct D_80096A0C read used $v1); (2) inner byte address written `work + ((i*0x510) + (j*12))` -> 115 (fixes `addu $v1,$v1,$a2` operand order). Remaining 4 diffs: target `lui $v0; lw $v0; addu $a0,$v0,$zero; lbu $v0,0x84($v0)` vs ours load into $a0 and no copy, and the matching `lbu $v0,0x84($a0)`. Tried without improvement: hdr locals of u8*/void*/u32 declared before or after base, base as void*, struct-typed global, declaration order, inline_fn types, non-volatile global (415), swapping work/base reads, hoisting inner temp (145), work-based bottom reload (195). Need a source construct that creates two pseudos for the top volatile load (byte-test ptr in $v0, base copy in $a0).",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795963704.0072262,
+  "score_before": 145,
+  "score_after": 115,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a3be2414fc2017e6477c7b05c46a9eb98cfe0593a0fbae1b7adbeea005440a5a"
+ },
+ {
+  "function": "countRacerFlaggedEntries",
+  "text": "Matched at rev d479bf0ca0a7075476a0 (58 insns). Key: read `D_80096A0C` (declared `void * volatile`) into `s8 *tmp`, load the 0x84 byte into `u8 count`, THEN `base = tmp;`. With `void *tmp` + `s32 count` this coalesced to 115 (no `move a0,v0`); with `s8 *tmp` + `u8 count` GCC emits the target's `lui/lw v0; move a0,v0; lbu v0,0x84(v0)`. `work` needs a second volatile read of the global.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795974003.84062,
+  "score_before": 115,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a3be2414fc2017e6477c7b05c46a9eb98cfe0593a0fbae1b7adbeea005440a5a"
  }
 ]
