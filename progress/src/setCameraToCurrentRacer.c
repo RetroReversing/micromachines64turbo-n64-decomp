@@ -16,11 +16,11 @@ M2C_UNK setCameraTarget(s32, s32, s32, s32);               /* extern */
 extern s32 currentRacerIndex;
 extern M2C_UNK racerPosX;
 extern M2C_UNK racerPosZ;
-extern M2C_UNK D_80208284;
+extern M2C_UNK racerPosY;
 
-void func_80041144(s32 arg0) {
-    s32 temp_v0;
+/* Points the camera target at the current racer's position (racerPosX/Y/Z, indexed by currentRacerIndex with a 0x9C stride). */ void setCameraToCurrentRacer(s32 cam) {
+    s32 racerOffset;
 
-    temp_v0 = currentRacerIndex * 0x9c;
-    setCameraTarget(arg0, *(&racerPosX + temp_v0), *(&racerPosZ + temp_v0), *(&D_80208284 + temp_v0));
+    racerOffset = currentRacerIndex * 0x9c;
+    setCameraTarget(cam, *(&racerPosX + racerOffset), *(&racerPosZ + racerOffset), *(&racerPosY + racerOffset));
 }

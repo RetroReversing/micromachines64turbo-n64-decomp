@@ -20,7 +20,7 @@ extern s32 raceObjectCount;
 extern char raceObjects[];
 extern char racerPosX[];
 extern char racerPosZ[];
-extern char D_80208284[];
+extern char racerPosY[];
 extern char D_80208308[];
 
 /* For each other race object close to the car in height and distance (and not already flagged), plays a sound at the car and respawns that object on the track. */ void respawnNearbyRacers(void *car) {
@@ -43,7 +43,7 @@ extern char D_80208308[];
             do { objOffset = ((((i * 4) + i) * 8) - i) * 0x10; } while (0);
             other = objOffset + raceObjects;
             if (other != car) {
-                do { do { do { dy = carY - *(s32 *)(D_80208284 + objOffset); } while (0); } while (0); } while (0);
+                do { do { do { dy = carY - *(s32 *)(racerPosY + objOffset); } while (0); } while (0); } while (0);
                 if (dy < 0) {
                     dy = -dy;
                 }

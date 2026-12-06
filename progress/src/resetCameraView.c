@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80041144();
+s32 setCameraToCurrentRacer();
 s32 func_80046518();
 s32 buildRotationMatrix();
 s32 func_8004AD28();
@@ -23,7 +23,7 @@ s32 copyStateWithDeltas();
     u8 viewPoint[0x10];
     u8 rotMatrix[0x20];
 
-    func_80041144();
+    setCameraToCurrentRacer();
     M2C_FIELD(camera, s32 *, 0x6C) = 0;
     M2C_FIELD(camera, s32 *, 0x70) = 0;
     M2C_FIELD(camera, s32 *, 8) = 0;

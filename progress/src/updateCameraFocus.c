@@ -7,7 +7,7 @@ extern s32 sequenceState;
 extern char raceObjects[];
 extern char racerPosX[];
 extern char racerPosZ[];
-extern char D_80208284[];
+extern char racerPosY[];
 extern char D_802082B8[];
 extern char D_802082D4[];
 extern char D_80208308[];
@@ -111,12 +111,12 @@ s32 __repair_phase_sel;
         s32 c0 = *(s32 *)(racerPosX + focusOffset);
         s32 c1 = *(s32 *)(racerPosZ + focusOffset);
         if (*(u8 *)((s8 *)camera + 0x67) != 0) {
-            s32 dval = *(s32 *)(D_80208284 + focusOffset);
+            s32 dval = *(s32 *)(racerPosY + focusOffset);
             s32 base = *(s32 *)((s8 *)camera + 0x20);
             s32 q = (dval - base) / 10;
             focusHeight = q + base;
         } else {
-            focusHeight = *(s32 *)(D_80208284 + currentRacerIndex * 0x270);
+            focusHeight = *(s32 *)(racerPosY + currentRacerIndex * 0x270);
             *(u8 *)((s8 *)camera + 0x67) = 1;
         }
         setCameraTarget(camera, c0, c1, focusHeight);

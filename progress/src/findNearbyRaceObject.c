@@ -17,7 +17,7 @@ extern s32 raceObjectCount;
 extern char raceObjects[];
 extern char racerPosX[];
 extern char racerPosZ[];
-extern char D_80208284[];
+extern char racerPosY[];
 
 /* Finds a race object close to this one (within 30 units in height and 1500 units in plane distance) and stores its index at offset 0x266. */ void findNearbyRaceObject(void *arg0) {
     s32 heightY;
@@ -36,7 +36,7 @@ extern char D_80208284[];
         do {
             objOffset = ((((objIndex * 4) + objIndex) * 8) - objIndex) * 0x10;
             if ((objOffset + raceObjects) != arg0) {
-                heightDelta = heightY - *(s32 *)(D_80208284 + objOffset);
+                heightDelta = heightY - *(s32 *)(racerPosY + objOffset);
                 if (heightDelta < 0) {
                     heightDelta = -heightDelta;
                 }
