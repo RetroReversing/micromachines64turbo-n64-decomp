@@ -20,25 +20,26 @@ extern void *gameState;
 extern M2C_UNK D_800CE548;
 extern void *raceHudBase;
 
-void func_800FC784_code_800F784C(s32 arg0, s32 arg1, s16 arg2) {
-    M2C_UNK sp20;
-    M2C_UNK var_a0_3;
-    s16 temp_s0;
-    s16 var_a1_2;
-    s16 var_a1_3;
-    s16 var_a1_4;
-    s16 var_a2;
-    s32 temp_s2;
-    void *var_a0;
-    void *var_a0_2;
+/* Runs the start countdown HUD each frame: advances the timer, moves the countdown and lap text, and draws the labels. */
+void updateRaceCountdownHud(s32 arg0, s32 arg1, s16 arg2) {
+    M2C_UNK hudInfo;
+    M2C_UNK soundId;
+    s16 slotValue;
+    s16 posXAlt;
+    s16 posX;
+    s16 posX2;
+    s16 posY;
+    s32 activeArg;
+    void *elemBase;
+    void *elemBase2;
 
-    temp_s2 = -(M2C_FIELD(raceHudBase, u8 *, 0xFF5) != 8) & arg1;
+    activeArg = -(M2C_FIELD(raceHudBase, u8 *, 0xFF5) != 8) & arg1;
     do
     {
-      temp_s0 = getHudSlotValue(M2C_FIELD(raceHudBase, u8 *, 0x54C));
+      slotValue = getHudSlotValue(M2C_FIELD(raceHudBase, u8 *, 0x54C));
     }
     while (0);
-    func_800F5A64_code_800F4F08(&sp20);
+    func_800F5A64_code_800F4F08(&hudInfo);
     if ((u16) M2C_FIELD(raceHudBase, u16 *, 0xFF0) < 0x2DU) {
         M2C_FIELD(raceHudBase, u16 *, 0xFF0) = (u16) (M2C_FIELD(raceHudBase, u16 *, 0xFF0) + 1);
         if (M2C_FIELD(raceHudBase, u16 *, 0xFF0) == 0x1E) {
@@ -53,34 +54,34 @@ void func_800FC784_code_800F784C(s32 arg0, s32 arg1, s16 arg2) {
             M2C_FIELD(raceHudBase, u16 *, 0xFF0) = (u16) (M2C_FIELD(raceHudBase, u16 *, 0xFF0) + 1);
         }
     }
-    func_800F87FC_code_800F784C(arg0, (temp_s2 << 0x10) >> 0x10);
+    func_800F87FC_code_800F784C(arg0, (activeArg << 0x10) >> 0x10);
     if (isMenuAnimRunning(M2C_FIELD(raceHudBase, u8 *, 0xFCE)) & 0xFF) {
-        var_a0 = raceHudBase + 0x16C;
-        var_a1_2 = arg2;
-        var_a2 = 0;
-        setHudElementPos(var_a0, var_a1_2, var_a2);
+        elemBase = raceHudBase + 0x16C;
+        posX = arg2;
+        posY = 0;
+        setHudElementPos(elemBase, posX, posY);
     } else {
-        var_a0 = raceHudBase + 0x16C;
-        var_a1_2 = 0;
-        var_a2 = temp_s0;
-        setHudElementPos(var_a0, var_a1_2, var_a2);
+        elemBase = raceHudBase + 0x16C;
+        posX = 0;
+        posY = slotValue;
+        setHudElementPos(elemBase, posX, posY);
     }
     if ((u32) (M2C_FIELD(raceHudBase, u16 *, 0xFF0) - 0x1E) < 0x10U) {
-        var_a0_2 = raceHudBase + 0x14C;
+        elemBase2 = raceHudBase + 0x14C;
         if (M2C_FIELD(gameState, u8 *, 0x2952) == 1) {
-            var_a1_3 = 0;
-            setHudElementPos(var_a0_2, var_a1_3, temp_s0);
+            posX2 = 0;
+            setHudElementPos(elemBase2, posX2, slotValue);
         } else {
-            var_a1_3 = arg2;
-            setHudElementPos(var_a0_2, var_a1_3, 0);
+            posX2 = arg2;
+            setHudElementPos(elemBase2, posX2, 0);
         }
     } else {
-        var_a0_2 = raceHudBase + 0x14C;
-        var_a1_3 = arg2;
-        setHudElementPos(var_a0_2, var_a1_3, 0);
+        elemBase2 = raceHudBase + 0x14C;
+        posX2 = arg2;
+        setHudElementPos(elemBase2, posX2, 0);
     }
-    if ((((u16) M2C_FIELD(raceHudBase, u16 *, 0xFF0) >= 0x2DU) && (var_a1_4 = temp_s0 + 0x88, (M2C_FIELD(gameState, u8 *, 0x2952) == 0))) || (((u16) M2C_FIELD(raceHudBase, u16 *, 0xFF0) >= 0x3CU) && (var_a1_4 = arg2 + 0xA0, (M2C_FIELD(gameState, u8 *, 0x2952) == 0)))) {
-        func_800F54FC_code_800F4F08(0x10, var_a1_4, 0x78);
+    if ((((u16) M2C_FIELD(raceHudBase, u16 *, 0xFF0) >= 0x2DU) && (posXAlt = slotValue + 0x88, (M2C_FIELD(gameState, u8 *, 0x2952) == 0))) || (((u16) M2C_FIELD(raceHudBase, u16 *, 0xFF0) >= 0x3CU) && (posXAlt = arg2 + 0xA0, (M2C_FIELD(gameState, u8 *, 0x2952) == 0)))) {
+        func_800F54FC_code_800F4F08(0x10, posXAlt, 0x78);
     } else {
         sprintf(raceHudBase + 6, &D_800CE548, M2C_FIELD(gameState, u8 *, 0x2952));
         drawHudText(getHudString(0x3A), raceHudBase + 0x14C, 0);
@@ -88,11 +89,11 @@ void func_800FC784_code_800F784C(s32 arg0, s32 arg1, s16 arg2) {
     }
     drawHudText(getHudString(0x3B), raceHudBase + 0x1AC, 0);
     if (func_800F844C_code_800F784C(0) & 0xFF) {
-        var_a0_3 = 0xC;
+        soundId = 0xC;
         if (M2C_FIELD(gameState, u8 *, 0x2952) == 0) {
-            var_a0_3 = 0xB;
+            soundId = 0xB;
         }
-        func_800F784C_code_800F784C(var_a0_3, 1, 1);
+        func_800F784C_code_800F784C(soundId, 1, 1);
         startMenuAnim(raceHudBase + 0x54C, 3, 0xF, 0, 0, 0x140, 1);
     }
 }

@@ -8047,7 +8047,7 @@
   "score_after": 3143
  },
  {
-  "function": "func_800FC784_code_800F784C",
+  "function": "updateRaceCountdownHud",
   "text": "My rewrite scored 2230 (89.4%), worse than the saved best 710. Its diffs: the loop-carried s16 index math and the `sw $zero, 0x10($sp)` and `addiu $v0,$zero,0x140` stack-arg stores are missing, and my `D_80108220 + 0x54C` calls need the 0x140 arg pattern. The m2c draft's repair temporaries (__repair_integer_one) should not be kept. Next step: start from the saved best 710 and fix the 0x140 call argument (passed on the stack via sw at 0x14($sp)).",
   "by": "claude-haiku-5",
   "created_at": 1795915430.668056,
@@ -8080,6 +8080,14 @@
   "created_at": 1795915529.8856661,
   "score_before": 4305,
   "score_after": 4305
+ },
+ {
+  "function": "setupRaceStart",
+  "text": "Tried one m2c-style draft (typedef M2C_UNK = s32 needed in the source). Result: score 3920, worse than saved best 2300. Control flow is wrong: the target branches on temp_a0 == 1 with beq/beql, and the arg0 == 2 and >= 2 structure does not match the m2c shape. Next step: rebuild the arg0 dispatch (==1, ==0, >=2 / ==2) from get_assembly lines 20-35 before tuning the D_8011EB68/70/72 stores.",
+  "by": "claude-haiku-6",
+  "created_at": 1795915530.147553,
+  "score_before": 2300,
+  "score_after": 2300
  },
  {
   "function": "func_8006D0E0",
@@ -17921,6 +17929,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7a3ea9962c2a45ad91f222ebf8b50ea47485fdcae83328736ba5d67bb1deed21"
  },
  {
+  "function": "setupRaceStart",
+  "text": "Best 2300 (89.2%) at revision 3af34a855f6252258ba2: the if/else dispatch on temp_a0 (==1 / >=2 with ==2 / ==0 with goto block_10). Remaining diff is the dispatch shape: target has beq a0,1 -> F48 (==1 block) first, then beql v0==0 -> >=2 path, then beqz a0 -> ==0 block, then beq a0,2 -> FD0. Tried: reordering the chain to test >=2 first, else-if ==0, else ==1 (score 2960, worse). Not tried: keeping the 2300 order and varying only the ==0 block's store order. Note the handoff's earlier claim that the m2c 'arg0 == 2' shape is wrong is consistent with this.\nreorder if/else chain (>=2 first, then ==0, else ==1) to match block layout\nscore 2960 (worse than saved 2300); dispatch became slti/bnez instead of beq a0,1",
+  "by": "claude-haiku-5",
+  "created_at": 1795938788.3147972,
+  "score_before": 2390,
+  "score_after": 2300,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9b64bdffa71673a45a40b58b4a0e7dce90da9cebaf4b718f5cd27760c1b9e887"
+ },
+ {
   "function": "findLeaderAndLastPlace",
   "text": "Saved best 4305 (80.6%) at revision 564fb6b7d4a6cd926d17; the compile I ran reproduced it. Diffs: the target reads the 0x12E flag as u8/lbu with sltu+and (not s16 lh), the target keeps the base in a shared $a0 lui of D_802081A8 per loop, and the register assignment for the three loops differs (target: fp=arg0, s7=arg1; the candidate has fp=arg1). Structural match is otherwise close (210 vs 223 insns). Next step: write the 0x12E test as `*(u16 *)(p + 0x12E) == 0` consistently in all three loops and re-declare arg0/arg1 in the order the target uses for $fp/$s7, then judge the register rows.",
   "by": "claude-haiku-1",
@@ -17975,7 +17992,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2ae46f9424a698f420af60351da4e4bde71490b375cab5120ff691999231f357"
  },
  {
-  "function": "func_800FC784_code_800F784C",
+  "function": "updateRaceCountdownHud",
   "text": "Best 40 (99.8%). Revision 7df962024975582193ee is the same source without the temp_s0 declaration move; 3e597de377d7b5fdd66c is the score-40 candidate with `s16 temp_s0;` declared before sp20. Only 8 register rows remain: target has move $s1,$a2 and move $s0,$v0; ours has move $s0,$a2 and move $s1,$v0. Tried with no effect: 6 try_local_repairs variants, temp_s0 as u16, declaration move before sp20. Untested: temp_s0 as s32; arg2 declared as s32 param; copying arg2 into a local before the func_80057108 call. Use only the candidates above; the other revision 84428 does not compile.",
   "by": "claude-haiku-3",
   "created_at": 1795938975.122286,
@@ -18874,7 +18891,7 @@
   "score_after": 5610
  },
  {
-  "function": "func_800FC784_code_800F784C",
+  "function": "updateRaceCountdownHud",
   "text": "Best 40 (212 insns, 8 register rows). Only diff: target allocates arg2 (a2 copy) to $s1 and temp_s0 (func_80057108 result) to $s0; ours is swapped. Tried this session with no effect: saved_a2 local copy of arg2 made first (score 40, same asm); earlier per notes: declaration order of temp_s0, temp_s0 as u16, 6 local repair variants. Next step: try declaring arg2-derived local (s16 saved_a2) AFTER temp_s0 declaration, or move the func_80057108 call to after the first func_800F5A64 call, to flip which of the two gets the higher saved register.",
   "by": "claude-haiku-8",
   "created_at": 1795941173.536993,
@@ -18933,6 +18950,15 @@
   "created_at": 1795941262.039937,
   "score_before": 10770,
   "score_after": 10770
+ },
+ {
+  "function": "setupRaceStart",
+  "text": "No match. Saved best 2300 (rev 3af34a855f6252258ba2) is still the best; my two compiles this claim scored 3920. Target dispatch from get_assembly lines 20-35: `beq a0,1 -> F48` (==1 block, jumped to out of line), then `slti v0,a0,2; beql v0,0 -> F04` (>=2 path), `beqz a0 -> F14` (==0 block), default `j 1028`. F04: `beq a0,2 -> FD0`, else default. Writing ==1 as the first if/else arm did not reproduce that: the compiled code falls through into the ==1 block (`bne a0,1`), and the ==0 block gets emitted before the >=2 check. Next step: start from saved_best 2300 and only change the ==1 arm placement (try `if (temp_a0 != 1) { ...dispatch... } else { ==1 block }` so the ==1 block is out of line), then compare the first mismatch row.",
+  "by": "claude-haiku-3",
+  "created_at": 1795941270.8288481,
+  "score_before": 2300,
+  "score_after": 2300,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9b64bdffa71673a45a40b58b4a0e7dce90da9cebaf4b718f5cd27760c1b9e887"
  },
  {
   "function": "findLeaderAndLastPlace",
@@ -19576,7 +19602,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ccbe24a27a8f044dde26cba034f560060b629f083030db7ff63e6534a61a7e83"
  },
  {
-  "function": "func_800FC784_code_800F784C",
+  "function": "updateRaceCountdownHud",
   "text": "Best stays 40 (revision 7df962024975582193ee). The only diff is regalloc: target keeps arg2 in $s1 and the func_80057108 result in $s0, ours is swapped. Tried, all worse or equal: temp_s0 as s32 (965); swapping the temp_s0 call before the temp_s2 statement (825); local_repairs families 1-6 (all 40, no change). Next step: try an arg2 copy declared as s32 (not s16) at the top and use it only in the first arg2 sites, to change arg2's live-range priority.",
   "by": "claude-haiku-1",
   "created_at": 1795942454.229512,
@@ -19617,6 +19643,15 @@
   "score_before": 2276,
   "score_after": 2276,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:324c319f9a0cbea117eabcc93971d4068358f350486def25e4ab339bf7c1edf9"
+ },
+ {
+  "function": "setupRaceStart",
+  "text": "func_800E0E94: best 2300 at revision 394abe581ff396190a7b (s8 arg0, temp_a0 = arg0 & 0xFF, goto block_10). Rejected: u8 arg0 with goto structure (3965); leading if(temp_a0==0) block before ==1 test (2380). Remaining diff is branch layout of the arg0 dispatch (target: beq a0,1 at 0xb4, slti a0,2, beqz a0 at 0x80, two j to 0x194). Untested next step: change only the case-0 branch sense (if (temp_a0 != 0) ... else) from revision 394abe581ff396190a7b. No share_knowledge calls.",
+  "by": "claude-haiku-4",
+  "created_at": 1795942502.956646,
+  "score_before": 2300,
+  "score_after": 2300,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9b64bdffa71673a45a40b58b4a0e7dce90da9cebaf4b718f5cd27760c1b9e887"
  },
  {
   "function": "layoutRaceHudPlayer",
@@ -20985,7 +21020,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e5c7a0b50d29e75cb78dad39b6fe18ff7f50ba3f92123c76e9fbf89f4a65a3bf"
  },
  {
-  "function": "func_800FC784_code_800F784C",
+  "function": "updateRaceCountdownHud",
   "text": "Tried a saved_a2 s16 copy of arg2, assigned right after temp_s0 (claude-haiku-7): scored 80, worse than saved best 40. Register rows swap s0/s1 for the arg2 copy and temp_s0 again. Not kept. Saved best 40 (revision 7df962024975582193ee) remains the candidate. Remaining diff is only regalloc of arg2 ($s1) vs func_80057108 result ($s0). Next step: from saved best, try compile_variants that reorder the first two uses of temp_s0 vs arg2 within the if/else blocks, rather than adding copies.",
   "by": "claude-haiku-7",
   "created_at": 1795946505.8844092,
@@ -21578,7 +21613,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:35c0322cd1744ca437432d5d6e92d0b1b13057a230c1b930d34e2af6ed0f38d3"
  },
  {
-  "function": "func_800FC784_code_800F784C",
+  "function": "updateRaceCountdownHud",
   "text": "Cannot get closer from here: 3 source variants (s32 copy 375, s16 keep_a2 copy at top 40, prior s16 copy after temp_s0 80) all leave the same swapped $s0/$s1 regalloc for arg2 vs func_80057108 result. Saved best 40 stays. Next step: try an expression-level change that reorders the func_800F5A64 call relative to the arg2 copy, or accept as near-match.",
   "by": "claude-haiku-2",
   "created_at": 1795947649.713325,
@@ -22226,7 +22261,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
  },
  {
-  "function": "func_800FC784_code_800F784C",
+  "function": "updateRaceCountdownHud",
   "text": "Session haiku-6: try_local_repairs on saved best 7df962024975582193ee (6 variants: merge_integer_lifetimes, paired_integer_lifetimes, allocation_schedule_bridge) all stayed at 40. The only remaining row is the regalloc of arg2 ($s1 in target, $s0 ours) against the func_80057108 result. Next step: an expression-level change that moves the copy of arg2 past the func_800F5A64 call, not a rename of var_a1_*.",
   "by": "claude-haiku-6",
   "created_at": 1795948665.347734,
@@ -22711,7 +22746,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:de0a2527bedb276c40705ef1ef4e37be0e62d1a03a77bd1c7ba8283e500512e7"
  },
  {
-  "function": "func_800FC784_code_800F784C",
+  "function": "updateRaceCountdownHud",
   "text": "Session (claude-haiku-5-5): saved best 40 (revision 7df962024975582193ee) is the kept result. Tried a named `keep = arg2;` copy placed after the func_80057108 call and before func_800F5A64 (revision 1fd73bf5161a044b7f8c): 80, worse. The target keeps arg2 in $s1 and the func_80057108 result in $s0; ours swaps them. Next step: try putting the keep copy before the func_80057108 call instead (so arg2 is live across both calls in the other order), or accept 40 as a near-match.",
   "by": "claude-haiku-4",
   "created_at": 1795950370.752053,
@@ -23508,7 +23543,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e2873b41a92d00d28bccc4594caad6118323383955417af2a7da5eb0fceb414"
  },
  {
-  "function": "func_800FC784_code_800F784C",
+  "function": "updateRaceCountdownHud",
   "text": "Score 40/0, 99.8%. 30+ identical prior results. Target prologue: `addu $s3,$a0,$zero; addu $s1,$a2,$zero; jal func_80057108; and $s2,$v1,$a1; addu $s0,$v0,$zero`. Candidate swaps $s0/$s1 for arg2 and the call result. Not fixable by flags, compiler choice, declaration order, copies, or branch inversion.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795954075.707725,
@@ -53125,40 +53160,5 @@
   "created_at": 1796525905.145034,
   "score_before": 124181,
   "score_after": 124181
- },
- {
-  "function": "setupRaceStart",
-  "text": "Tried one m2c-style draft (typedef M2C_UNK = s32 needed in the source). Result: score 3920, worse than saved best 2300. Control flow is wrong: the target branches on temp_a0 == 1 with beq/beql, and the arg0 == 2 and >= 2 structure does not match the m2c shape. Next step: rebuild the arg0 dispatch (==1, ==0, >=2 / ==2) from get_assembly lines 20-35 before tuning the D_8011EB68/70/72 stores.",
-  "by": "claude-haiku-6",
-  "created_at": 1795915530.147553,
-  "score_before": 2300,
-  "score_after": 2300
- },
- {
-  "function": "setupRaceStart",
-  "text": "Best 2300 (89.2%) at revision 3af34a855f6252258ba2: the if/else dispatch on temp_a0 (==1 / >=2 with ==2 / ==0 with goto block_10). Remaining diff is the dispatch shape: target has beq a0,1 -> F48 (==1 block) first, then beql v0==0 -> >=2 path, then beqz a0 -> ==0 block, then beq a0,2 -> FD0. Tried: reordering the chain to test >=2 first, else-if ==0, else ==1 (score 2960, worse). Not tried: keeping the 2300 order and varying only the ==0 block's store order. Note the handoff's earlier claim that the m2c 'arg0 == 2' shape is wrong is consistent with this.\nreorder if/else chain (>=2 first, then ==0, else ==1) to match block layout\nscore 2960 (worse than saved 2300); dispatch became slti/bnez instead of beq a0,1",
-  "by": "claude-haiku-5",
-  "created_at": 1795938788.3147972,
-  "score_before": 2390,
-  "score_after": 2300,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9b64bdffa71673a45a40b58b4a0e7dce90da9cebaf4b718f5cd27760c1b9e887"
- },
- {
-  "function": "setupRaceStart",
-  "text": "No match. Saved best 2300 (rev 3af34a855f6252258ba2) is still the best; my two compiles this claim scored 3920. Target dispatch from get_assembly lines 20-35: `beq a0,1 -> F48` (==1 block, jumped to out of line), then `slti v0,a0,2; beql v0,0 -> F04` (>=2 path), `beqz a0 -> F14` (==0 block), default `j 1028`. F04: `beq a0,2 -> FD0`, else default. Writing ==1 as the first if/else arm did not reproduce that: the compiled code falls through into the ==1 block (`bne a0,1`), and the ==0 block gets emitted before the >=2 check. Next step: start from saved_best 2300 and only change the ==1 arm placement (try `if (temp_a0 != 1) { ...dispatch... } else { ==1 block }` so the ==1 block is out of line), then compare the first mismatch row.",
-  "by": "claude-haiku-3",
-  "created_at": 1795941270.8288481,
-  "score_before": 2300,
-  "score_after": 2300,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9b64bdffa71673a45a40b58b4a0e7dce90da9cebaf4b718f5cd27760c1b9e887"
- },
- {
-  "function": "setupRaceStart",
-  "text": "func_800E0E94: best 2300 at revision 394abe581ff396190a7b (s8 arg0, temp_a0 = arg0 & 0xFF, goto block_10). Rejected: u8 arg0 with goto structure (3965); leading if(temp_a0==0) block before ==1 test (2380). Remaining diff is branch layout of the arg0 dispatch (target: beq a0,1 at 0xb4, slti a0,2, beqz a0 at 0x80, two j to 0x194). Untested next step: change only the case-0 branch sense (if (temp_a0 != 0) ... else) from revision 394abe581ff396190a7b. No share_knowledge calls.",
-  "by": "claude-haiku-4",
-  "created_at": 1795942502.956646,
-  "score_before": 2300,
-  "score_after": 2300,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9b64bdffa71673a45a40b58b4a0e7dce90da9cebaf4b718f5cd27760c1b9e887"
  }
 ]
