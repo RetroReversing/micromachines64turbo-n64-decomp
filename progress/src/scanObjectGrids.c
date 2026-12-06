@@ -3,9 +3,9 @@ extern s32 D_800B3018;
 extern s32 maxGridCellValue;
 extern void *objectListHead;
 
-typedef struct { u8 pad[4]; u16 half; u8 flag; u8 rest[3]; } Entry10;
-typedef struct { s32 *node; s16 a; s16 b; s32 value; } Info;
-extern Info D_800B3010;
+typedef struct { u8 pad[4]; u16 half; u8 flag; u8 rest[3]; } GridEntry;
+typedef struct { s32 *node; s16 a; s16 b; s32 value; } GridHit;
+extern GridHit firstGridHit;
 
 typedef struct { s32 value; u8 pad[620]; } Big624;
 extern Big624 D_802082B8[];
@@ -15,53 +15,54 @@ typedef struct {
     s32 rows;
     s32 cols;
     u8 pad1[0x1C];
-    Entry10 *entries;
+    GridEntry *entries;
     u8 pad2[4];
     u16 enabled;
     u8 pad3[0x1A];
     void *next;
-} Node;
+} ObjectGrid;
 
+/* Walks the object grid list: records the first enabled cell whose half is 1 and tracks the largest cell half in maxGridCellValue. */
 void scanObjectGrids(void) {
-    Node *node;
-    Info *info;
-    s32 *src;
-    s32 count, limit;
-    s32 i, j, k, idx;
-    u16 h;
+    ObjectGrid *grid;
+    GridHit *found;
+    s32 *srcValue;
+    s32 objCount, loopLimit;
+    s32 col, row, slot, cellIdx;
+    u16 cellHalf;
 
     maxGridCellValue = 0;
-    node = objectListHead;
-    if (node != NULL) {
-        info = &D_800B3010;
-        count = raceObjectCount;
-        src = &D_800B3018;
+    grid = objectListHead;
+    if (grid != NULL) {
+        found = &firstGridHit;
+        objCount = raceObjectCount;
+        srcValue = &D_800B3018;
         do {
-            if (node->enabled != 0) {
-                for (i = 0; i < node->cols; i++) {
-                    for (j = 0; j < node->rows; j++) {
-                        idx = i + j * node->cols;
-                        h = node->entries[idx].half;
-                        if ((node->entries[idx].flag != 8) & (h == 1)) {
-                            info->node = node;
-                            info->a = j;
-                            info->b = i;
-                            info->value = (s32)&node->entries[i + j * node->cols];
+            if (grid->enabled != 0) {
+                for (col = 0; col < grid->cols; col++) {
+                    for (row = 0; row < grid->rows; row++) {
+                        cellIdx = col + row * grid->cols;
+                        cellHalf = grid->entries[cellIdx].half;
+                        if ((grid->entries[cellIdx].flag != 8) & (cellHalf == 1)) {
+                            found->node = grid;
+                            found->a = row;
+                            found->b = col;
+                            found->value = (s32)&grid->entries[col + row * grid->cols];
 do {
-                            limit = count;
-                            for (k = 0; k < limit; k++) {
-                                D_802082B8[k].value = *src;
+                            loopLimit = objCount;
+                            for (slot = 0; slot < loopLimit; slot++) {
+                                D_802082B8[slot].value = *srcValue;
                             }
 } while (0);
-idx = count;
+cellIdx = objCount;
                         }
-                        if (maxGridCellValue < h) {
-                            maxGridCellValue = h;
+                        if (maxGridCellValue < cellHalf) {
+                            maxGridCellValue = cellHalf;
                         }
                     }
                 }
             }
-            node = node->next;
-        } while (node != NULL);
+            grid = grid->next;
+        } while (grid != NULL);
     }
 }
