@@ -7536,7 +7536,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:1e8119892481dfe5b1f8f56cc846edf2b35e3f56436b6554c943a010f1bd7a1d"
  },
  {
-  "function": "func_800E0AF8",
+  "function": "emitPerspectiveMatrixDl",
   "text": "Near-match revision 85def38650f8300fc80c scores 555: target 155 instructions, candidate 150. Corrected all address arithmetic by treating D_800AD200 as byte storage containing a pointer, then reading its +0x11308 field through an s32** cast. Also corrected func_8007B520's first three arguments to s32 and merged nonoverlapping scalar lifetimes. Candidate uses $v0 for the three field addresses where target uses $at, and CSEs the D_800AD200 base load that target reloads between the first and second allocation pairs. Pointer-array spelling gives byte loads/stores (worse 1250); named and unnamed base-pointer forms both score 555. Next: declare a real struct with a u8 padding[0x11308] member and s32 *cursor at that offset to encourage GCC's load-base/$at-address form, or test a volatile base-pointer read only between the two pairs.\nu8 base + explicit pointer dereference; corrected callee parameter types; merged physical-address temporaries; removed named base local; alternate pointer-array expression.\nBest 555 with 16 differing rows, mainly 11 register substitutions and five missing instructions. Pointer-array expression regressed to 1250.",
   "by": "opencode-hungerg-free-2",
   "created_at": 1795914572.3786938,
@@ -16136,7 +16136,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4e0beb46a47913e9538bbb3931af6f1bd83916fe97850163841bed6c48ec019c"
  },
  {
-  "function": "func_800E0AF8",
+  "function": "emitPerspectiveMatrixDl",
   "text": "Best 115 (23 register-only diffs, no instruction-count gap). Structure is correct: D_800AD200[0] read via (u8*) + 0x11308 pointer arithmetic, DLP = *(u8**)D_800AD1E4 display-list bump, D_800AD1E4[3]/[7] for offsets 0xC/0x1C. Remaining diffs: (1) the 4 accesses to D_800AD200[0]+0x11308 use $v0 for the address (target: lui $at; addu $at,$v1,$at; lw $v0,0x1308($at)). (2) constant 0x01000000 lives in $s3 in target (lui $s3 before first jal) and the osVirtualToPhysical result in $s0; ours swaps them. Tried, no gain or worse: local base pointer `u8 *base = D_800AD200[0]` (600), local-decl reordering via try_local_repairs allocation_schedule_bridge (all 115), constant hoisted into a local `k` declared first (still 115, same s0/s3 swap).\ndeclaration order and a hoisted constant local; base-pointer local\nunchanged 115 for declaration reorder; base local 600",
   "by": "claude-haiku-3",
   "created_at": 1795933539.1952581,
@@ -24471,7 +24471,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8cdbe4735795b60df3d0abf348926dc0e0d73ca736df4cee3429a6234e40f727"
  },
  {
-  "function": "func_800E0AF8",
+  "function": "emitPerspectiveMatrixDl",
   "text": "Target has sdc1 $f20 save and GAS-split large offsets (lui $at,1; addu $at,$v1,$at; lw $v0,0x1308($at)). Own KMC -O1 -g cannot emit either (115); SN64 0001 assembler gives two swc1 (645); sn-n64-272-0001-as0004 -O1 -mgas agrees on both and scores 45 (trial 600deba1b32609e9381e). Only remaining diffs: constant 0x01000000 in $s0 vs target $s3, phys delta in $s3/$v0 vs target $s0. Keep `s0 = osVirtualToPhysical(...)` first to retain the target's jal-delay-slot move. suggest() refuses non-exact trials; reusable rule proposed as #4294967654.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795969368.39103,

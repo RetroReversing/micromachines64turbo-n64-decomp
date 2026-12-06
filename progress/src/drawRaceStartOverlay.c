@@ -18,7 +18,7 @@ void emitTextureLoadDl(s32 arg0);
 void func_8004DD60(void);
 void func_800DC72C(void);
 void func_800E05AC(void);
-void func_800E0AF8(void);
+void emitPerspectiveMatrixDl(void);
 s32 drawTiledTextureRegionAlt(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 void drawObjectPartsWide(void *arg0);
 extern char D_2000000[];
@@ -57,7 +57,7 @@ extern u8 D_80122520;
     void *dlCmd8;
     void *dlCmd9;
 
-    func_800E0AF8();
+    emitPerspectiveMatrixDl();
     if (D_8011EB6E == 1) {
         D_8011EB6E = 0;
         return;
