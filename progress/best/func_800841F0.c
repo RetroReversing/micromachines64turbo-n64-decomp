@@ -15,7 +15,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-typedef struct { s32 w0, w1, w2, w3; } Words16;
+typedef struct { s32 w[4]; } Words16;
 
 s32 __osSetFpcCsr();
 s32 __osSetSR();
@@ -114,10 +114,9 @@ void func_800841F0(void) {
         reg = (volatile s32 *)0xBFF08004;
         cart = &D_BFF00000;
         p = (s32 *)&func_8007F720 + 4;
-        D_80000180 = *p++;
-        D_80000184 = *p++;
-        D_80000188 = *p;
-        p += 3;
+        t_gk = *p; p++; D_80000180 = t_gk;
+        t_gk = *p; p++; D_80000184 = t_gk;
+        t_gk = *p; p += 3; D_80000188 = t_gk;
         D_80000194 = *p++;
         D_80000198 = *p++;
         t_gk = *p;

@@ -1,0 +1,51 @@
+typedef struct Elem {
+    s32 f0;
+    s32 f4;
+    s32 f8;
+    s32 fC;
+    s32 f10;
+} Elem;
+
+s32 osCreateMesgQueue(s32 *, s32, s32);
+s32 osCartRomInit();
+s32 osDriveRomInit();
+s32 func_80091ECC(s32);
+s32 func_80091F9C(s32, s32, s32);
+extern s32 D_800CD1F0;
+extern s32 D_800CD1F4;
+extern s32 D_800CD1F8;
+extern s32 D_800CD1FC;
+extern s32 D_800CD200;
+extern s32 D_800CD204;
+extern s32 D_800CD208;
+extern s32 D_800CD210;
+extern s32 D_800CD228;
+extern s32 D_800CD22C;
+extern s32 func_800916E8;
+
+/* Sets up the ROM transfer queue: a pool of nodeCount list entries, each with a nodeBufSize buffer, plus a message queue; returns the queue handle. */ s32 *initRomTransferQueue(s32 nodeCount, s32 nodeBufSize) {
+    s32 nodeIndex;
+
+    D_800CD228 = osCartRomInit();
+    D_800CD22C = osDriveRomInit();
+    D_800CD1FC = func_80091ECC(nodeCount * 0x30);
+    D_800CD200 = func_80091ECC(nodeCount * 8);
+    D_800CD1F8 = func_80091ECC(nodeCount * 0x14);
+    func_80091F9C(D_800CD1F8, 0, nodeCount * 0x14);
+    nodeIndex = 0;
+    while (nodeIndex < nodeCount - 1) {
+        ((Elem *)(D_800CD1F8 + nodeIndex * 0x14))->f4 = D_800CD1F8 + nodeIndex * 0x14 + 0x14;
+        ((Elem *)(D_800CD1F8 + nodeIndex * 0x14 + 0x14))->f0 = D_800CD1F8 + nodeIndex * 0x14;
+        ((Elem *)(D_800CD1F8 + nodeIndex * 0x14))->f10 = func_80091ECC(nodeBufSize);
+        ((Elem *)(D_800CD1F8 + nodeIndex * 0x14))->fC = -1;
+        nodeIndex++;
+    }
+    ((Elem *)(D_800CD1F8 + nodeIndex * 0x14))->f10 = func_80091ECC(nodeBufSize);
+    ((Elem *)(D_800CD1F8 + nodeIndex * 0x14))->fC = -1;
+    D_800CD204 = nodeBufSize;
+    D_800CD208 = 0;
+    D_800CD1F0 = 0;
+    D_800CD1F4 = D_800CD1F8;
+    osCreateMesgQueue(&D_800CD210, D_800CD200, nodeCount * 2);
+    return &func_800916E8;
+}

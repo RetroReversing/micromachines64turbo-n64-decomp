@@ -1,5 +1,5 @@
 void func_8008FB10(s32, s32);
-s32 *func_800912A0(s32, s32);
+s32 *initRomTransferQueue(s32, s32);
 s32 func_80091D20(f32, f32, f32, s32);
 s32 func_80091ECC(s32);
 void *func_80091F6C(void);
@@ -46,7 +46,7 @@ void func_80090CA0(void *arg0, s32 arg1, s32 arg2) {
     (void)&pad40; (void)&pad44;
     sp20[0] = sp20[1] = R->f4;
     sp20[2] = R->f28;
-    sp30 = (s32)func_800912A0(R->f38, R->f3C);
+    sp30 = (s32)initRomTransferQueue(R->f38, R->f3C);
     sp3C = (u8)arg2;
     sp38 = osAiSetFrequency(R->f2C);
     sp34 = (s32)func_80091F6C();
