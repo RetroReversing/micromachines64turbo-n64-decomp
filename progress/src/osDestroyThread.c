@@ -1,39 +1,3 @@
-/* identical to osDestroyThread in Premier Manager 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osDestroyThread in QUAKE II (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8008FA00 in RALLY CHALLENGE (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osDestroyThread in RAMPAGE2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osDestroyThread in Mia Hamm Soccer 64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osDestroyThread in Rayman 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osDestroyThread in Re-Volt (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8009AB30 in Ready to Rumble (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80006E30 in Resident Evil II (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800106A0 in ROCKETROBOTONWHEELS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80048940 in RUGRATSSCAVENGERHUNT (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80275838 in SCARS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007F530 in SNOWBOARD KIDS2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osDestroyThread in MAGICAL TETRIS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osDestroyThread in Starshot (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osDestroyThread in Supercross (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osDestroyThread in RAINBOW SIX (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osDestroyThread in Toy Story 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800716C0 in Top Gear Hyper Bike (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8004A180 in Top Gear Overdrive (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8001B880 in TOP GEAR RALLY 2 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80068910 in TRIPLE PLAY 2000 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osDestroyThread in V-RALLY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osDestroyThread in VIGILANTE 8 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osDestroyThread in Waialae Country Club (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8007C860 in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osDestroyThread in Iggy's Reckin' Balls (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80078CA0 in I.S.S.98 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osDestroyThread in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8005DF20 in GEX: ENTER THE GECKO (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osDestroyThread in Gex 3 Deep Cover Gec (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osDestroyThread in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_800A2630 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osDestroyThread in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osDestroyThread in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to osDestroyThread in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
 s32 __osDispatchThread();
 s32 __osDisableInt();
 s32 __osRestoreInt();
@@ -56,48 +20,48 @@ typedef struct OSThread
 void osDestroyThread(void *thread)
 {
   s32 savedIntLevel;
-  OSThread *cur;
-  OSThread *prev;
-  OSThread *walk;
+  OSThread *target;
+  OSThread *prevThread;
+  OSThread *walkThread;
 
-  cur = thread;
+  target = thread;
   savedIntLevel = __osDisableInt();
   if (thread == NULL)
   {
-    cur = __osRunningThread;
+    target = __osRunningThread;
   }
-  else if (((OSThread *)cur)->state != 1)
+  else if (((OSThread *)target)->state != 1)
   {
-    __osDequeueThread(((OSThread *)cur)->queue, cur);
+    __osDequeueThread(((OSThread *)target)->queue, target);
   }
 
-  if (__osActiveQueue == cur)
+  if (__osActiveQueue == target)
   {
-    __osActiveQueue = ((OSThread *)cur)->next;
+    __osActiveQueue = ((OSThread *)target)->next;
     goto done;
   }
-  goto walk;
-unlink:
-  prev->next = ((OSThread *)cur)->next;
+  goto searchQueue;
+unlinkTarget:
+  prevThread->next = ((OSThread *)target)->next;
   goto done;
-walk:
-  prev = __osActiveQueue;
-  walk = prev->next;
-  if (walk != NULL)
+searchQueue:
+  prevThread = __osActiveQueue;
+  walkThread = prevThread->next;
+  if (walkThread != NULL)
   {
     do
     {
-      if (walk == cur)
+      if (walkThread == target)
       {
-        goto unlink;
+        goto unlinkTarget;
       }
-      prev = walk;
-      walk = walk->next;
+      prevThread = walkThread;
+      walkThread = walkThread->next;
     }
-    while (walk != NULL);
+    while (walkThread != NULL);
   }
 done:
-  if (cur == __osRunningThread)
+  if (target == __osRunningThread)
   {
     __osDispatchThread();
   }
