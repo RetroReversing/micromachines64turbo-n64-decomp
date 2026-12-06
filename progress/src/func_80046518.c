@@ -1,4 +1,4 @@
-s32 releaseSlot(), func_80044D48(), func_80047388(), func_800473BC(), loadTransformMatrix(), setTransformOrigin(), transformPointByMatrix(), func_8004AEA4();
+s32 releaseSlot(), func_80044D48(), func_80047388(), func_800473BC(), loadTransformMatrix(), setTransformOrigin(), transformPointByMatrix(), projectPointToScreen();
 extern s32 raceHudPage, D_80094430, D_80094450, D_80094454, D_80094458, D_80132834;
 extern char viewCamera[];
 extern void *collisionNodeList;
@@ -30,7 +30,7 @@ void func_80046518(void *arg0) {
     tag = func_80047388(obj);
     min = 1;
     if (W(obj,0x18) < 0x191) min = D_80094458;
-    do { do { distance = func_8004AEA4(obj + 8, sp38); } while (0); } while (0);
+    do { do { distance = projectPointToScreen(obj + 8, sp38); } while (0); } while (0);
     if (distance < min || D_80132834 / 4 < distance) {
       s32 i = INDEX;
       if (i >= 0) { releaseSlot(i); INDEX = -1; B(obj,0x64) = 0; }

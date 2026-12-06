@@ -2,7 +2,7 @@ typedef struct { s16 x; s16 y; s16 z; s16 w; } P4;
 
 void loadTransformMatrix(void *);
 void setTransformOrigin(void *);
-s16 func_8004AEA4(s32, P4 *);
+s16 projectPointToScreen(s32, P4 *);
 extern P4 D_80026C00;
 extern P4 D_80026C08;
 extern s32 D_80132834;
@@ -17,10 +17,10 @@ extern s32 D_80132834;
     screenMax = D_80026C08;
     setTransformOrigin(object);
     loadTransformMatrix(object);
-    cornerScreenPts[0].z = func_8004AEA4(objectBounds + 0x18, &cornerScreenPts[0]);
-    cornerScreenPts[1].z = func_8004AEA4(objectBounds + 0x20, &cornerScreenPts[1]);
-    cornerScreenPts[2].z = func_8004AEA4(objectBounds + 0x28, &cornerScreenPts[2]);
-    cornerScreenPts[3].z = func_8004AEA4(objectBounds + 0x30, &cornerScreenPts[3]);
+    cornerScreenPts[0].z = projectPointToScreen(objectBounds + 0x18, &cornerScreenPts[0]);
+    cornerScreenPts[1].z = projectPointToScreen(objectBounds + 0x20, &cornerScreenPts[1]);
+    cornerScreenPts[2].z = projectPointToScreen(objectBounds + 0x28, &cornerScreenPts[2]);
+    cornerScreenPts[3].z = projectPointToScreen(objectBounds + 0x30, &cornerScreenPts[3]);
     for (corner = 0; corner < 4; corner++) {
         if (cornerScreenPts[corner].x < screenMin.x) screenMin.x = cornerScreenPts[corner].x;
         if (cornerScreenPts[corner].y < screenMin.y) screenMin.y = cornerScreenPts[corner].y;

@@ -3,7 +3,7 @@ void func_80038B10(void *);
 void loadTransformMatrix(void *);
 void setTransformOrigin(void *);
 void transformPointByMatrix(void *, void *);
-s32 func_8004AEA4(u16 *, u16 *);
+s32 projectPointToScreen(u16 *, u16 *);
 extern char viewCamera[];
 extern s32 D_80132834;
 extern char raceObjects[];
@@ -19,7 +19,7 @@ void updateRacerLabel(s32 racerIndex, void *transform) {
     setTransformOrigin(viewCamera); loadTransformMatrix(transform); transformPointByMatrix(s.transformPoint,s.transformOut); setTransformOrigin(s.origin);
     s.racerPoint[0]=F(racer,u16*,0xD6); s.racerPoint[1]=F(racer,u16*,0xDA);
     s.racerPoint[2]=F(racer,u16*,0xDE) - F(racer,s32*,0x28)/256;
-    dist = func_8004AEA4(s.racerPoint, s.transformPoint);
+    dist = projectPointToScreen(s.racerPoint, s.transformPoint);
     if (dist == 0) dist = 1;
     limitX = (boundX * 64) / dist;
     limitY = (boundY * 64) / dist;

@@ -12,16 +12,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK transformState;
+extern M2C_UNK viewTransform;
 
 void loadTransformMatrix(void *arg0) {
-    M2C_FIELD(&transformState, u16 *, 0) = (u16) M2C_FIELD(arg0, u16 *, 0);
-    M2C_FIELD(&transformState, u16 *, 2) = (u16) M2C_FIELD(arg0, u16 *, 2);
-    M2C_FIELD(&transformState, u16 *, 4) = (u16) M2C_FIELD(arg0, u16 *, 4);
-    M2C_FIELD(&transformState, u16 *, 6) = (u16) M2C_FIELD(arg0, u16 *, 6);
-    M2C_FIELD(&transformState, u16 *, 8) = (u16) M2C_FIELD(arg0, u16 *, 8);
-    M2C_FIELD(&transformState, u16 *, 0xA) = (u16) M2C_FIELD(arg0, u16 *, 0xA);
-    M2C_FIELD(&transformState, u16 *, 0xC) = (u16) M2C_FIELD(arg0, u16 *, 0xC);
-    M2C_FIELD(&transformState, u16 *, 0xE) = (u16) M2C_FIELD(arg0, u16 *, 0xE);
-    M2C_FIELD(&transformState, u16 *, 0x10) = (u16) M2C_FIELD(arg0, u16 *, 0x10);
+    M2C_FIELD(&viewTransform, u16 *, 0) = (u16) M2C_FIELD(arg0, u16 *, 0);
+    M2C_FIELD(&viewTransform, u16 *, 2) = (u16) M2C_FIELD(arg0, u16 *, 2);
+    M2C_FIELD(&viewTransform, u16 *, 4) = (u16) M2C_FIELD(arg0, u16 *, 4);
+    M2C_FIELD(&viewTransform, u16 *, 6) = (u16) M2C_FIELD(arg0, u16 *, 6);
+    M2C_FIELD(&viewTransform, u16 *, 8) = (u16) M2C_FIELD(arg0, u16 *, 8);
+    M2C_FIELD(&viewTransform, u16 *, 0xA) = (u16) M2C_FIELD(arg0, u16 *, 0xA);
+    M2C_FIELD(&viewTransform, u16 *, 0xC) = (u16) M2C_FIELD(arg0, u16 *, 0xC);
+    M2C_FIELD(&viewTransform, u16 *, 0xE) = (u16) M2C_FIELD(arg0, u16 *, 0xE);
+    M2C_FIELD(&viewTransform, u16 *, 0x10) = (u16) M2C_FIELD(arg0, u16 *, 0x10);
 }

@@ -17,7 +17,7 @@ s32 func_8004AD28(s32 *, s32 *);        /* extern */
 s32 loadTransformMatrix(s32 *);                   /* extern */
 s32 setTransformOrigin(s32 *);                       /* extern */
 s32 transformPointByMatrix(u16 *, s32 *);                /* extern */
-s32 func_8004AEA4(u16 *, void *);                   /* extern */
+s32 projectPointToScreen(u16 *, void *);                   /* extern */
 s32 func_8004BBC8(s32, s32);                    /* extern */
 s32 func_8004BBE0(s32);                     /* extern */
 s32 checkRaceFinish();                            /* extern */
@@ -173,7 +173,7 @@ loop_16:
                 sp38[0] = (*(u16 *)((s8 *)temp_s0 + 0xD6));
                 sp38[1] = (*(u16 *)((s8 *)temp_s0 + 0xDA));
                 sp38[2] = (s16) var_s3;
-                temp_a0 = func_8004AEA4(sp38, temp_s0 + 0xE4);
+                temp_a0 = projectPointToScreen(sp38, temp_s0 + 0xE4);
                 temp_v1 = (*(s16 *)((s8 *)temp_s0 + 0xE4));
                 if (temp_v1 < var_fp) {
                     var_fp = temp_v1;

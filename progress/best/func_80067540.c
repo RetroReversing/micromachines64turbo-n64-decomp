@@ -24,7 +24,7 @@ void drawObjectIcon(void *, s32); /* matched callee */
 void func_800DC4B4(void *, void *, s32, s32, void *); /* matched callee */
 s32 osVirtualToPhysical(s32); /* matched callee */
 f32 sqrtf(f32); /* matched callee */
-s32 func_8004AEA4(void *, M2C_UNK *);               /* extern */
+s32 projectPointToScreen(void *, M2C_UNK *);               /* extern */
 M2C_UNK buildSpriteVertexBlock(u16 *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 extern M2C_UNK D_2070B60;
 extern M2C_UNK D_2070BE0;
@@ -247,7 +247,7 @@ void func_80067540(void *arg0) {
         M2C_FIELD(temp_v0_4, s32 *, 0) = 0xE7000000;
         M2C_FIELD(temp_v0_4, s32 *, 4) = 0;
         do {
-            temp_v0_5 = func_8004AEA4(var_s1, (s32 *)((char *)&D_800BD3F4 + 12));
+            temp_v0_5 = projectPointToScreen(var_s1, (s32 *)((char *)&D_800BD3F4 + 12));
             projected = (s16 *)&D_800BD400;
             if (temp_v0_5 < 0x40) {
                 M2C_FIELD(var_s1, s8 *, 0x18) = 0;

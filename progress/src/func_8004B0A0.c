@@ -1,11 +1,11 @@
-extern CopyStruct32x8 transformState;
+extern CopyStruct32x8 viewTransform;
 
 void *func_8004B0A0(s16 (*arg0)[3], s16 (*arg1)[3], CopyStruct32x8 *arg2) {
     s32 i, j, k;
     u16 (*result)[3];
 
     for (i = 0; i < 3; i++) {
-        result = (u16 (*)[3])&transformState;
+        result = (u16 (*)[3])&viewTransform;
         for (j = 0; j < 3; j++) {
             result[i][j] = 0;
             for (k = 0; k < 3; k++) {
@@ -13,6 +13,6 @@ void *func_8004B0A0(s16 (*arg0)[3], s16 (*arg1)[3], CopyStruct32x8 *arg2) {
             }
         }
     }
-    *arg2 = transformState;
+    *arg2 = viewTransform;
     return arg2;
 }

@@ -16,14 +16,14 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK transformState;
+extern M2C_UNK viewTransform;
 
 s32 func_8004B924(void *arg0, void *arg1) {
     s32 sp0[3];
 
-    sp0[0] = (s32) ((M2C_FIELD(&transformState, s16 *, 0) * M2C_FIELD(arg0, s16 *, 0)) + (M2C_FIELD(&transformState, s16 *, 2) * M2C_FIELD(arg0, s16 *, 2)) + (M2C_FIELD(&transformState, s16 *, 4) * M2C_FIELD(arg0, s16 *, 4))) >> 0xC;
-    sp0[1] = (s32) ((M2C_FIELD(&transformState, s16 *, 6) * M2C_FIELD(arg0, s16 *, 0)) + (M2C_FIELD(&transformState, s16 *, 8) * M2C_FIELD(arg0, s16 *, 2)) + (M2C_FIELD(&transformState, s16 *, 0xA) * M2C_FIELD(arg0, s16 *, 4))) >> 0xC;
-    sp0[2] = (s32) ((M2C_FIELD(&transformState, s16 *, 0xC) * M2C_FIELD(arg0, s16 *, 0)) + (M2C_FIELD(&transformState, s16 *, 0xE) * M2C_FIELD(arg0, s16 *, 2)) + (M2C_FIELD(&transformState, s16 *, 0x10) * M2C_FIELD(arg0, s16 *, 4))) >> 0xC;
+    sp0[0] = (s32) ((M2C_FIELD(&viewTransform, s16 *, 0) * M2C_FIELD(arg0, s16 *, 0)) + (M2C_FIELD(&viewTransform, s16 *, 2) * M2C_FIELD(arg0, s16 *, 2)) + (M2C_FIELD(&viewTransform, s16 *, 4) * M2C_FIELD(arg0, s16 *, 4))) >> 0xC;
+    sp0[1] = (s32) ((M2C_FIELD(&viewTransform, s16 *, 6) * M2C_FIELD(arg0, s16 *, 0)) + (M2C_FIELD(&viewTransform, s16 *, 8) * M2C_FIELD(arg0, s16 *, 2)) + (M2C_FIELD(&viewTransform, s16 *, 0xA) * M2C_FIELD(arg0, s16 *, 4))) >> 0xC;
+    sp0[2] = (s32) ((M2C_FIELD(&viewTransform, s16 *, 0xC) * M2C_FIELD(arg0, s16 *, 0)) + (M2C_FIELD(&viewTransform, s16 *, 0xE) * M2C_FIELD(arg0, s16 *, 2)) + (M2C_FIELD(&viewTransform, s16 *, 0x10) * M2C_FIELD(arg0, s16 *, 4))) >> 0xC;
     M2C_FIELD(arg1, u16 *, 0) = (u16) sp0[0];
     M2C_FIELD(arg1, u16 *, 2) = (u16) sp0[1];
     return sp0[2];

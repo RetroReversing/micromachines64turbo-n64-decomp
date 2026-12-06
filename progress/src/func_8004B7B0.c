@@ -1,4 +1,4 @@
-s32 func_8004AEA4();
+s32 projectPointToScreen();
 
 typedef struct { u16 x; u16 y; } Pt;
 
@@ -11,10 +11,10 @@ s32 func_8004B7B0(s32 arg0, void *arg1, void *arg2, void *arg3, void *arg4, void
     s32 cross1;
     s32 cross2;
 
-    func_8004AEA4(arg0, arg4);
-    func_8004AEA4(arg1, arg5);
-    func_8004AEA4(arg2, arg6);
-    func_8004AEA4(arg3, arg7);
+    projectPointToScreen(arg0, arg4);
+    projectPointToScreen(arg1, arg5);
+    projectPointToScreen(arg2, arg6);
+    projectPointToScreen(arg3, arg7);
 
     p0.x = ((u16 *) arg4)[0];
     p0.y = ((u16 *) arg4)[1];

@@ -3588,7 +3588,7 @@
   "score_after": 325
  },
  {
-  "function": "func_8004AEA4",
+  "function": "projectPointToScreen",
   "text": "Small-model attempt at func_8004AEA4: 4 tries.\n  best 90 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 510 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 720 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3040 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 11675 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nPlateau at 90 under own profile after 4 tries: the 0x8 and 0x6 halfword reads of the else branch now come from sp0 as u16 views (320 -> 90). Left: the output pointer arg1 sits in t0 instead of a3 (target copies it first), and the 3 sums' register order. Tried a copy of arg1 into a local and a typed s16 parameter; no change.",
   "by": "manual-f6264f4739fb401a",
   "created_at": 1795775921.933526,
@@ -6188,6 +6188,15 @@
   "score_before": 407,
   "score_after": 0,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:60e19dff4484ed85912e5fd4e0c4472c4de701664a4369ec79a409098440017b"
+ },
+ {
+  "function": "initSegmentTable",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 93; 5 differing rows (5 register; advisory).\nTarget: lui $at, %hi(D_800939A4)\nCandidate: lui $v1, %hi(D_800939A4)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $v0, $a1, -1\n  = sll $v0, $v0, 3\nr T: lui $at, %hi(D_800939A4) | C: lui $v1, %hi(D_800939A4)\nr T: addu $at, $at, $v0 | C: addu $v1, $v1, $v0\nr T: lw $v1, %lo(D_800939A4)($at) | C: lw $v1, %lo(D_800939A4)($v1)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 15/115 at revision adb8855c5709aae0bf95; only 3 register rows differ: loop p-load address uses $v1 in candidate, target uses $at (`lui $at,%hi(D_800939A4); addu $at,$at,$v0; lw $v1,%lo(D_800939A4)($at)`). The D_800939A8 load and store already use $at. Tried and rejected (judged): inline expression without p/sz temps = 15 same diff; all 4 declaration-order swaps = 15 identical output; `(void)&off` = 1034; pointer temp `pp=(s32*)(D_800939A4+off); p=*pp;` = 310; `sz+p` = 25; search_flags all 15; other SN64 compilers worse. Next: try a typed array/struct view of D_800939A4 (e.g. `((s32 *)D_800939A4)[off/4]` or a struct-of-8-byte-entries access) to change GCC's address-expression RTL and push the address into $at.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795906171.749562,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:72b7b30cee4db546cd0072fd5724686d45eaaf7dde4c35744712bded2504e1af"
  },
  {
   "function": "checkPadState",
@@ -11197,7 +11206,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
  },
  {
-  "function": "func_8004AEA4",
+  "function": "projectPointToScreen",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without compiling; stopping this session at the claim budget. The inherited draft has undeclared globals (D_800958F6, D_800958FA, D_80026C10) and fails to compile under sn-n64-272-0001. Next step: declare the globals as in the saved 90-score attempt, then compile the float divide tail first.",
   "by": "claude-haiku-3",
   "created_at": 1795919686.366656,
@@ -54224,14 +54233,5 @@
   "score_before": 14475,
   "score_after": 14475,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:b283c9ee02d3d2289c691c02baa752738adc86da56150e40b1b911e41bccdd9a"
- },
- {
-  "function": "initSegmentTable",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 93; 5 differing rows (5 register; advisory).\nTarget: lui $at, %hi(D_800939A4)\nCandidate: lui $v1, %hi(D_800939A4)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $v0, $a1, -1\n  = sll $v0, $v0, 3\nr T: lui $at, %hi(D_800939A4) | C: lui $v1, %hi(D_800939A4)\nr T: addu $at, $at, $v0 | C: addu $v1, $v1, $v0\nr T: lw $v1, %lo(D_800939A4)($at) | C: lw $v1, %lo(D_800939A4)($v1)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 15/115 at revision adb8855c5709aae0bf95; only 3 register rows differ: loop p-load address uses $v1 in candidate, target uses $at (`lui $at,%hi(D_800939A4); addu $at,$at,$v0; lw $v1,%lo(D_800939A4)($at)`). The D_800939A8 load and store already use $at. Tried and rejected (judged): inline expression without p/sz temps = 15 same diff; all 4 declaration-order swaps = 15 identical output; `(void)&off` = 1034; pointer temp `pp=(s32*)(D_800939A4+off); p=*pp;` = 310; `sz+p` = 25; search_flags all 15; other SN64 compilers worse. Next: try a typed array/struct view of D_800939A4 (e.g. `((s32 *)D_800939A4)[off/4]` or a struct-of-8-byte-entries access) to change GCC's address-expression RTL and push the address into $at.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795906171.749562,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:72b7b30cee4db546cd0072fd5724686d45eaaf7dde4c35744712bded2504e1af"
  }
 ]
