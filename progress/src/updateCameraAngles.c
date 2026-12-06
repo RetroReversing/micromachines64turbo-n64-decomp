@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 atan2Angle(s32, s32);                        /* extern */
 s32 randomRoll32000();                              /* extern */
-s32 func_800E3F14(void *);                      /* extern */
+s32 updateCameraOrbitOffset(void *);                      /* extern */
 extern u8 cameraAssistSuppressed;
 extern u8 cameraAssistEnabled;
 extern u8 cameraAssistLevel;
@@ -43,7 +43,7 @@ int abs(int);
             cameraDistanceOffset = ((s32) ((0x800 - clampedAngle) * ((cameraFarDistance - (*(s32 *)((s8 *)camera + 0x18))) + ((cameraFarDistance - (*(s32 *)((s8 *)camera + 0x18))) * 1))) / (s32) (cameraFarDistance - cameraNearDistance));
         }
     }
-    func_800E3F14(camera);
+    updateCameraOrbitOffset(camera);
     headingX = (*(s32 *)((s8 *)camera + 0x70));
     pitchBase = (*(s32 *)((s8 *)camera + 0x6C));
     if (cameraSmoothingEnabled != 0)

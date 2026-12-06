@@ -17,15 +17,15 @@ s32 fixedCos12(s32);                             /* extern */
 extern s32 cameraDistanceOffset;
 extern u8 cameraSmoothingEnabled;
 
-void func_800E3F14(void *arg0) {
-    s32 temp_s0;
-    s32 var_s0;
+/* Recomputes the camera's x and z orbit offsets from its yaw (+0x6C) and radius (+0x70), with the smoothing correction applied when enabled. */ void updateCameraOrbitOffset(void *camera) {
+    s32 unusedS0;
+    s32 orbitAngle;
 
-    var_s0 = M2C_FIELD(arg0, s32 *, 0x6C);
+    orbitAngle = M2C_FIELD(camera, s32 *, 0x6C);
     if (cameraSmoothingEnabled != 0) {
-        var_s0 = cameraDistanceOffset - var_s0;
+        orbitAngle = cameraDistanceOffset - orbitAngle;
     }
-    var_s0 = (0x1800 - var_s0) & 0xFFF;
-    M2C_FIELD(arg0, s32 *, 8) = (s32) ((s32) (fixedSin12(var_s0) * M2C_FIELD(arg0, s32 *, 0x70)) / 4096);
-    M2C_FIELD(arg0, s32 *, 0xC) = (s32) ((s32) (fixedCos12(var_s0) * M2C_FIELD(arg0, s32 *, 0x70)) / 4096);
+    orbitAngle = (0x1800 - orbitAngle) & 0xFFF;
+    M2C_FIELD(camera, s32 *, 8) = (s32) ((s32) (fixedSin12(orbitAngle) * M2C_FIELD(camera, s32 *, 0x70)) / 4096);
+    M2C_FIELD(camera, s32 *, 0xC) = (s32) ((s32) (fixedCos12(orbitAngle) * M2C_FIELD(camera, s32 *, 0x70)) / 4096);
 }
