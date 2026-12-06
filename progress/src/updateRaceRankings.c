@@ -2,7 +2,7 @@ extern u8 D_8009328E;
 extern s32 gameState;
 extern s32 D_80097430;
 extern s32 racerSlotCount;
-extern s16 D_800BD3A0[];
+extern s16 startGridPositions[];
 extern char D_802083F0[];
 #define get(p, off) (*((s16 *) ((p) + (off))))
 #define odd(p) ((get((p), 0) * 2) + 1)
@@ -22,7 +22,7 @@ void updateRaceRankings(void)
   recordBase = 0;
   for (index = 0; index < D_80097430; index++)
   {
-    racerKeys[index] = D_800BD3A0[index];
+    racerKeys[index] = startGridPositions[index];
     racerIds[index] = index;
   }
 

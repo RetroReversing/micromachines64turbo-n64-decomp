@@ -20,7 +20,7 @@ extern char D_800BD368[];
 extern char D_800BD370[];
 extern char D_800BD378[];
 extern s16 D_800BD39C;
-extern char D_800BD3A0[];
+extern char startGridPositions[];
 extern char D_800BD3A1[];
 
 int abs(int);
@@ -52,10 +52,10 @@ s16 func_80066188(u32 arg0, s32 arg1) {
   if (mode == 2)
   {
     temp_a3 = var_t1 & 0xFF;
-    { u8 *bp = D_800BD3A0; temp_a0 = bp + temp_a3 * 2; }
+    { u8 *bp = startGridPositions; temp_a0 = bp + temp_a3 * 2; }
     (*(u16 *)((s8 *)temp_a0 + 0)) += 1;
     temp_a1 = (var_t1 ^ 1) & 0xFF;
-    { u8 *bp = D_800BD3A0; temp_v1_2 = bp + temp_a1 * 2; }
+    { u8 *bp = startGridPositions; temp_v1_2 = bp + temp_a1 * 2; }
     *temp_v1_2 -= 1;
     *(D_800BD348 + temp_a3) = (*(u8 *)((s8 *)temp_a0 + 1));
     *(D_800BD348 + temp_a1) = 9 - (*(u8 *)((s8 *)temp_a0 + 1));
@@ -82,16 +82,16 @@ s16 func_80066188(u32 arg0, s32 arg1) {
       {
         if (var_a2 > 0)
         {
-          do { if ((((s16 *) D_800BD3A0)[__repair_index]) < var_t0)
+          do { if ((((s16 *) startGridPositions)[__repair_index]) < var_t0)
           {
-            ((s16 *) D_800BD3A0)[__repair_index] = (((s16 *) D_800BD3A0)[__repair_index]) + 1;
+            ((s16 *) startGridPositions)[__repair_index] = (((s16 *) startGridPositions)[__repair_index]) + 1;
           } } while (0);
         }
         else
         {
-          if ((((s16 *) D_800BD3A0)[__repair_index]) > 0)
+          if ((((s16 *) startGridPositions)[__repair_index]) > 0)
           {
-            ((s16 *) D_800BD3A0)[__repair_index] = (((s16 *) D_800BD3A0)[__repair_index]) - 1;
+            ((s16 *) startGridPositions)[__repair_index] = (((s16 *) startGridPositions)[__repair_index]) - 1;
           }
         }
         ++var_a3;
@@ -102,6 +102,6 @@ s16 func_80066188(u32 arg0, s32 arg1) {
     }
   }
   R = (var_t1 & 0xFF) * 2;
-  return *(s16 *)(D_800BD3A0 + R);
+  return *(s16 *)(startGridPositions + R);
 }
 

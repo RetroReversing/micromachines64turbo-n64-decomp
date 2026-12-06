@@ -31,7 +31,7 @@ void func_800D0F68(s32); /* matched callee */
 void func_800D1240(s16); /* matched callee */
 M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
 s16 func_8003F46C(void *);                          /* extern */
-M2C_UNK func_80040848(void *);                      /* extern */
+M2C_UNK assignNextRacerToPlace(void *);                      /* extern */
 M2C_UNK func_800E4120(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 extern s32 D_80093264;
 extern u8 altSoundMode;
@@ -104,7 +104,7 @@ extern M2C_UNK func_800D17AC;
                             func_800405FC(arg0);
                             if ((s16) M2C_FIELD(arg0, u16 *, 0x13E) >= D_8009326C) {
                                 if (D_80093264 == 1) {
-                                    func_80040848(arg0);
+                                    assignNextRacerToPlace(arg0);
                                 } else if (M2C_FIELD(arg0, u8 *, 0x130) == 0) {
                                     func_80066C60((s32) (s16) M2C_FIELD(arg0, u16 *, 0x13E));
                                     func_800D0740();

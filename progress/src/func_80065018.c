@@ -50,7 +50,7 @@ extern char D_800BD370[];
 extern char D_800BD378[];
 extern char D_800BD390[];
 extern u8 D_800BD39D;
-extern char D_800BD3A0[];
+extern char startGridPositions[];
 extern char D_802082DF[];
 extern u8 D_802083F3;
 extern u8 D_80208663;
@@ -233,7 +233,7 @@ void func_80065018(void)
       s32 var_s5;
       var_s1_2 = 0;
       if (D_80097430 <= 0) goto reload_mode;
-      bd3a0 = D_800BD3A0;
+      bd3a0 = startGridPositions;
       var_s5 = 1;
       loop_0:
       {

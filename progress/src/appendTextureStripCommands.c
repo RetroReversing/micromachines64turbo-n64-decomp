@@ -23,7 +23,7 @@ extern struct
 } gfxCursor;
 extern s16 D_800BD342;
 extern u8 D_800BD348;
-extern s16 D_800BD3A0;
+extern s16 startGridPositions;
 extern u8 D_802082DF;
 extern u8 D_8020854F;
 
@@ -221,7 +221,7 @@ extern u8 D_8020854F;
           }
         }
         else
-          if ((stripIndex & 0xFF) == D_800BD3A0)
+          if ((stripIndex & 0xFF) == startGridPositions)
         {
           temp_v1_23 = gfxCursor.block; gfxCursor.block = temp_v1_23 + 8;
           *((s32 *) (((s8 *) temp_v1_23) + 0)) = 0xFD100000;

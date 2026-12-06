@@ -18,7 +18,7 @@ extern s32 racerSlotCount;
 extern char D_800BD378[];
 extern s16 D_800BD398;
 extern u16 D_800BD39C;
-extern char D_800BD3A0[];
+extern char startGridPositions[];
 
 void func_80066350(void) {
     s32 var_a0;
@@ -37,7 +37,7 @@ void func_80066350(void) {
     var_a1 = 0;
     if (var_a1 < D_80097430) {
         do {
-            temp_a0 = (var_a1 * 2) + D_800BD3A0;
+            temp_a0 = (var_a1 * 2) + startGridPositions;
             M2C_FIELD(temp_a0, s16 *, 0) = (s16) ((s16) D_800BD39C / 2);
             *(D_800BD378 + var_a1) = M2C_FIELD(temp_a0, u8 *, 1);
             var_a1 += 1;

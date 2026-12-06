@@ -1,0 +1,106 @@
+extern s32 D_8009326C;
+extern u8 D_8009328E;
+extern u8 D_8009418D;
+extern s32 D_80097430;
+extern u32 D_800AD1A8;
+extern s32 racerSlotCount;
+extern s8 countdownBeepReady;
+extern u8 startGridPositions[];
+extern s16 startGridFallbackPos;
+extern s8 D_80100669;
+extern u8 raceObjects[];
+extern u8 D_802082D6[];
+extern u8 D_802082D7[];
+extern u8 D_802082D8;
+s32 func_80066C60(s32);
+s32 func_80066D1C();
+s32 func_800D0374(u32);
+s32 func_800D0F68(u32);
+s32 func_800D1240(s32);
+s32 func_800D14CC();
+
+inline static u8 *inline_fn(u8 *arg0, int arg1)
+{
+  return arg0 + arg1;
+}
+
+/* Gives the next unplaced racer the current place on the start grid; when two grid positions tie, the player's place is settled first. */
+void assignNextRacerToPlace(void *playerObj)
+{
+    volatile u64 scratch;
+    s32 saved_reg_s6;
+    s32 leadKey;
+    s32 placeIdx;
+    u32 racerIdx;
+    u8 *candidateObj = (u8 *) playerObj;
+    u8 *flagPtr;
+    func_80066C60(D_8009326C);
+    if (D_80097430 == 2)
+    {
+        if ((*((s16 *) inline_fn((s8 *) startGridPositions, 0))) == (*((s16 *) inline_fn((s8 *) startGridPositions, 2))))
+        {
+            if (((*((s16 *) inline_fn(candidateObj, 0x13E))) == D_8009326C) && (D_8009418D == 0))
+            {
+                func_800D14CC();
+                D_8009418D = 1;
+            }
+        }
+        else
+        {
+            countdownBeepReady = 0;
+            func_80066D1C();
+            {
+                s32 startPosA = *((s16 *) (((s8 *) startGridPositions) + 0));
+                s32 startPosB = *((s16 *) (((s8 *) startGridPositions) + 2));
+                leadKey = (startPosB >= startPosA) ? startGridFallbackPos : startPosA;
+            }
+            if (D_802082D8 == 0)
+            {
+                racerIdx = 0;
+                if (racerSlotCount > 0)
+                {
+                    do
+                    {
+                        u32 racerByteOffset;
+                        u32 racerOffset;
+                        if (D_8009328E != 0)
+                        {
+                            placeIdx = ((s32) (racerIdx + (racerIdx >> 0x1F))) >> 1;
+                        }
+                        else
+                        {
+                            placeIdx = (s32) racerIdx;
+                        }
+                        do { if (((*((s16 *) ((placeIdx * 2) + startGridPositions))) == leadKey) && ((((racerOffset = racerIdx * 0x270, (*inline_fn(D_802082D6, racerOffset)) == 0)) && ((*(D_802082D7 + racerOffset)) == 0)) || ((saved_reg_s6 == 1))))
+                        {
+                            D_800AD1A8 = racerIdx;
+                            {
+                                u8 *racerBase = raceObjects;
+                                candidateObj = inline_fn(racerBase, racerIdx * 0x270);
+                            }
+                            *((s8 *) inline_fn((s8 *) candidateObj, 0x98)) = 1;
+                            *((s8 *) inline_fn((s8 *) candidateObj, 0x12E)) = 0;
+                            *((s8 *) inline_fn((s8 *) candidateObj, 0x12C)) = 0;
+                            goto block_20;
+                        } } while (0);
+                        candidateObj = (u8 *) (raceObjects + racerIdx * 0x270);
+                        if ((*((u16 *) inline_fn((s8 *) candidateObj, 0x12E))) == 0)
+                        {
+                            func_800D0374(racerIdx);
+                            block_20:
+
+                        }
+                        racerByteOffset = racerIdx * 0x270;
+                        flagPtr = inline_fn(&D_802082D8, racerByteOffset);
+                        *flagPtr = 1;
+                        racerIdx += 1;
+                    }
+                    while (((s32) racerIdx) < racerSlotCount);
+                }
+                D_80100669 = 1;
+                func_800D0F68(D_800AD1A8);
+                func_800D1240(0);
+            }
+        }
+    }
+}

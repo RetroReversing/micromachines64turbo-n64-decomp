@@ -269,14 +269,14 @@ block_56:
                         var_v0_5 = 4;
                     } else if (M2C_FIELD((gameState), u8 *, 0x70) == 3) {
                         var_v0_5 = 0xC;
-                    } else if (M2C_FIELD(*(void * volatile *)&gameState, u8 *, 0x70) == 4) {
+                    } else if (M2C_FIELD(gameState, u8 *, 0x70) == 4) {
                         var_v0_5 = 8;
                     } else {
                         return 1;
                     }
 block_74:
                     menuTransitionIndex = var_v0_5;
-                    var_a0_3 = *(volatile s32 *)&menuTransitionIndex;
+                    var_a0_3 = ((volatile struct {char pad[4]; s32 index;} *)(&menuTransitionIndex - 1))->index;
 block_75:
                     runMenuTransition(var_a0_3);
                     return 0;
