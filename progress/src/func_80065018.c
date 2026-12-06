@@ -1,5 +1,5 @@
 void func_8004C9D8();
-void func_80062EF4();
+void drawLapCounterHud();
 void func_80063120();
 void func_80063270();
 void func_80063698();
@@ -163,7 +163,7 @@ void func_80065018(void)
   if (D_80097430 < 3)
   {
     block_7:
-    func_80062EF4(var_s1);
+    drawLapCounterHud(var_s1);
 
   }
 

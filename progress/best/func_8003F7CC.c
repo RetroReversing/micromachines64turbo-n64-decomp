@@ -145,7 +145,7 @@ loop_16:
     sp30[1] = D_800B281A + ((u16 *) sp48)[3];
     sp30[2] = D_800B281E;
     setTransformOrigin(&viewCamera);
-    loadTransformMatrix(&D_800B2814 - 0x14);
+    loadTransformMatrix((s32 *)(~(~(unsigned long)&D_800B2814 + 0x14)));
     transformPointByMatrix(sp30, &D_800B27D4);
     setTransformOrigin(&D_800B27D4 - 0x14);
     var_fp = 0xF4240;

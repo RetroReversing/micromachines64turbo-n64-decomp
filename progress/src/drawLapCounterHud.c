@@ -13,16 +13,16 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 drawSpriteRect();
-extern char D_205C680[];
-extern char D_205C710[];
-extern char D_205C920[];
-extern char D_205DD20[];
+extern char lapLabelTexture[];
+extern char lapLabelPalette[];
+extern char lapDigitTextures[];
+extern char lapDigitPalette[];
 extern void *gfxCursor;
-extern s16 D_800BD2A0;
+extern s16 lapDigit;
 
-void func_80062EF4(u16 arg0) {
+/* Draws one lap-counter row at hudRowY: the LAP label, then the current lap digit icon. */ void drawLapCounterHud(u16 hudRowY) {
     void **__base_D_800AD1E4;
-  u16 sp1E;
+  u16 rowY;
   void *temp_v0;
   void *temp_v0_2;
   void *temp_v0_3;
@@ -35,20 +35,20 @@ void func_80062EF4(u16 arg0) {
   void *temp_v1_5;
   void *temp_v1_6;
   void *temp_v1_7;
-  sp1E = arg0;
-  if (D_800BD2A0 < 0)
+  rowY = hudRowY;
+  if (lapDigit < 0)
   {
-    D_800BD2A0 = 0;
+    lapDigit = 0;
   }
-  if ((D_800BD2A0 < 0xA) == 0)
+  if ((lapDigit < 0xA) == 0)
   {
-    D_800BD2A0 = 9;
+    lapDigit = 9;
   }
   __base_D_800AD1E4 = &gfxCursor;
   temp_v1 = (*__base_D_800AD1E4);
   (*__base_D_800AD1E4) = temp_v1 + 8;
   M2C_FIELD(temp_v1, s32 *, 0) = 0xFD100000;
-  M2C_FIELD(temp_v1, s32 **, 4) = D_205C710;
+  M2C_FIELD(temp_v1, s32 **, 4) = lapLabelPalette;
   temp_v1_2 = (*__base_D_800AD1E4);
   (*__base_D_800AD1E4) = temp_v1_2 + 8;
   M2C_FIELD(temp_v1_2, s32 *, 0) = 0xE8000000;
@@ -69,11 +69,11 @@ void func_80062EF4(u16 arg0) {
   (*__base_D_800AD1E4) = temp_v1_6 + 8;
   M2C_FIELD(temp_v1_6, s32 *, 0) = 0xE7000000;
   M2C_FIELD(temp_v1_6, s32 *, 4) = 0;
-  drawSpriteRect(D_205C680, 0xE6, (s16) (sp1E + 5), 0x20, 9);
+  drawSpriteRect(lapLabelTexture, 0xE6, (s16) (rowY + 5), 0x20, 9);
   temp_v1_7 = (*__base_D_800AD1E4);
   (*__base_D_800AD1E4) = temp_v1_7 + 8;
   M2C_FIELD(temp_v1_7, s32 *, 0) = 0xFD100000;
-  M2C_FIELD(temp_v1_7, s32 **, 4) = D_205DD20;
+  M2C_FIELD(temp_v1_7, s32 **, 4) = lapDigitPalette;
   temp_v0 = (*__base_D_800AD1E4);
   (*__base_D_800AD1E4) = temp_v0 + 8;
   M2C_FIELD(temp_v0, s32 *, 0) = 0xE8000000;
@@ -94,6 +94,6 @@ void func_80062EF4(u16 arg0) {
   (*__base_D_800AD1E4) = temp_v0_5 + 8;
   M2C_FIELD(temp_v0_5, s32 *, 0) = 0xE7000000;
   M2C_FIELD(temp_v0_5, s32 *, 4) = 0;
-  drawSpriteRect((D_800BD2A0 << 9) + D_205C920, 0x109, (s16) sp1E, 0x20, 0x20);
+  drawSpriteRect((lapDigit << 9) + lapDigitTextures, 0x109, (s16) rowY, 0x20, 0x20);
 }
 
