@@ -16,7 +16,7 @@ M2C_UNK clearMenuPickSlots(s32);                         /* extern */
 extern s32 gameState;
 extern s8 D_80125591;
 
-void func_80059E08(void) {
+/* Sets the menu-pick flag at D_80125591 and empties the eight pick slots in the game state's pick table at offset 0x79. */ void clearGameMenuPickSlots(void) {
     D_80125591 = 1;
     clearMenuPickSlots(gameState + 0x79);
 }
