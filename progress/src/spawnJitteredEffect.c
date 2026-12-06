@@ -4,7 +4,7 @@ void *allocObjectNode();
 extern s32 effectSpawnLimit;
 extern s16 effectVelocity[];
 
-/* Spawns one effect object at origin, offset by a random jitter, using the emitter's colour and lifetime values, while effectSpawnLimit allows it. */ void spawnJitteredEffect(void *origin, void *emitter) {
+/* Spawns one effect object at origin, offset by a random jitter, copying three values from the emitter, while effectSpawnLimit allows it. */ /* Spawns one effect object at origin, offset by a random jitter, using the emitter's colour and lifetime values, while effectSpawnLimit allows it. */ void spawnJitteredEffect(void *origin, void *emitter) {
     void *node;
     s32 jitterX;
     s32 jitterY;
