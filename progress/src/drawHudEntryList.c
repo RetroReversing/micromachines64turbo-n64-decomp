@@ -24,7 +24,7 @@ inline static int inline_fn()
   return 0x20;
 }
 
-void func_8023A608_code_8022EED0(s32 arg0)
+/* Draws the 40-row HUD entry list (highlighting the row whose index is arg0), then the rotating header line and the footer text. Called from updateTwoDigitEntry. */ void drawHudEntryList(s32 arg0)
 {
   s32 i;
   s16 temp_s4;

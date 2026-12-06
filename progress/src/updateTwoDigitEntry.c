@@ -5,7 +5,7 @@ s32 startMenuAnim(u8 *, s32, s32, s32, s32, s32, s32);
 s32 copyString(void *, u8 *);
 s32 func_800681C8(s32);
 s32 func_8023A524_code_8022EED0(s32);
-void func_8023A608_code_8022EED0(s32);
+void drawHudEntryList(s32);
 typedef struct { u8 b0; u8 b1; u8 b2; u8 b3; } BC;
 extern void *gameState;
 extern BC D_800BC428;
@@ -104,7 +104,7 @@ inline static u16 inline_fn(s32 arg0, s32 arg1)
     break;
   }
   enteredValue = D_800BC428.b0;
-  func_8023A608_code_8022EED0(({
+  drawHudEntryList(({
     s32 five = (enteredValue << 2) + enteredValue;
     s32 ten = five << 1;
     s32 ones = D_800BC428.b1;
