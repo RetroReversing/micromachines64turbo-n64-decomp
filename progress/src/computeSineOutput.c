@@ -13,7 +13,7 @@ typedef struct {
     f32 fDC;
 } Obj_8008A3CC;
 
-f32 func_8008A3CC(Obj_8008A3CC *arg0) {
+f32 computeSineOutput(Obj_8008A3CC *arg0) {
     s32 delta;
     f32 value;
 
