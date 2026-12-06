@@ -32,22 +32,22 @@ extern char D_E0B4530[];
 extern char D_E0B45F0[];
 extern char D_E0B46C0[];
 extern char D_E0B47B0[];
-void updateHudMessages(void)
+/* Advances the HUD message timers for the player, the AI racers and the race markers, retriggering a slot's message when the last collided node belongs to it. */ void updateHudMessages(void)
 {
   s32 var_a0_2_b1;
   char *var_a1;
-  s16 *temp_a0;
-  s16 *temp_a0_2;
-  s16 *temp_s2;
-  s16 temp_v0_3;
-  s16 temp_v0_4;
-  s32 temp_s0;
-  s32 temp_v0;
-  s32 temp_v1;
-  s32 var_a0_2;
+  s16 *aiTimerPtr;
+  s16 *markerTimerPtr2;
+  s16 *markerTimerPtr;
+  s16 aiTimerValue;
+  s16 markerTimerValue;
+  s32 markerSlotSaved;
+  s32 randomValue;
+  s32 markerIdx;
+  s32 markerOffset;
   s32 var_s0;
-  s32 var_s0_2;
-  s32 var_s1_2;
+  s32 markerSlot;
+  s32 markerIndex;
   s32 var_v0_2;
   void *var_a0;
   if (playerRacerFound == 1)
@@ -93,13 +93,13 @@ void updateHudMessages(void)
           lastCollidedNode = 0;
           if ((*((s16 *) ((__repair_i * 2) + D_800BE250))) == 0)
           {
-            temp_v0 = lcgRandomMod(0x78);
-            if (((u32) (temp_v0 & 0xFF)) < 0x28U)
+            randomValue = lcgRandomMod(0x78);
+            if (((u32) (randomValue & 0xFF)) < 0x28U)
             {
               setRacerSlotData(aiRacerSlotArray + (__repair_i * 0x4D0), D_E0B4530, 0);
             }
             else
-              if (((u32) (temp_v0 & 0xFF)) < 0x50U)
+              if (((u32) (randomValue & 0xFF)) < 0x50U)
             {
               setRacerSlotData(aiRacerSlotArray + (__repair_i * 0x4D0), D_E0B45F0, 0);
             }
@@ -110,11 +110,11 @@ void updateHudMessages(void)
             *((s16 *) ((__repair_i * 2) + D_800BE250)) = lcgRandomMod(0xA) + 0x19;
           }
         }
-        temp_a0 = (__repair_i * 2) + D_800BE250;
-        temp_v0_3 = *temp_a0;
-        if (temp_v0_3 > 0)
+        aiTimerPtr = (__repair_i * 2) + D_800BE250;
+        aiTimerValue = *aiTimerPtr;
+        if (aiTimerValue > 0)
         {
-          *temp_a0 = temp_v0_3 - 1;
+          *aiTimerPtr = aiTimerValue - 1;
         }
         func_800E78E8((__repair_i * 0x4D0) + aiRacerSlotArray);
       }
@@ -123,81 +123,81 @@ void updateHudMessages(void)
   }
   do
   {
-    var_s1_2 = 0;
+    markerIndex = 0;
   }
   while (0);
   do
   {
     do
     {
-      var_s0_2 = var_s1_2 & 0xFF;
+      markerSlot = markerIndex & 0xFF;
     }
     while (0);
-    if ((*(markerActive + var_s0_2)) == 1)
+    if ((*(markerActive + markerSlot)) == 1)
     {
-      var_a0_2 = var_s0_2 * 4;
-      if ((*((s32 *) (markerNodes + var_a0_2))) == lastCollidedNode)
+      markerOffset = markerSlot * 4;
+      if ((*((s32 *) (markerNodes + markerOffset))) == lastCollidedNode)
       {
         lastCollidedNode = 0;
-        temp_s2 = (var_s0_2 * 2) + markerTimer;
-        temp_v1 = var_s1_2 & 0xFF;
-        if (((*temp_s2) == 0) && ((*(markerState + var_s0_2)) == 2))
+        markerTimerPtr = (markerSlot * 2) + markerTimer;
+        markerIdx = markerIndex & 0xFF;
+        if (((*markerTimerPtr) == 0) && ((*(markerState + markerSlot)) == 2))
         {
           do
           {
-            setRacerSlotData((var_s0_2 * 0x4D0) + markerSlots, D_E0B43B0, 0);
+            setRacerSlotData((markerSlot * 0x4D0) + markerSlots, D_E0B43B0, 0);
           }
           while (0);
-          *temp_s2 = 0xF;
-          *(markerState + var_s0_2) = 1;
-          var_s0_2 = var_s1_2 & 0xFF;
+          *markerTimerPtr = 0xF;
+          *(markerState + markerSlot) = 1;
+          markerSlot = markerIndex & 0xFF;
         }
         else
         {
-          temp_v1 = var_s1_2 & 0xFF;
-          if ((*(markerState + temp_v1)) == 3)
+          markerIdx = markerIndex & 0xFF;
+          if ((*(markerState + markerIdx)) == 3)
           {
-            ((s16 *) markerTimer)[temp_v1] = 0xA;
+            ((s16 *) markerTimer)[markerIdx] = 0xA;
           }
-          var_s0_2 = var_s1_2 & 0xFF;
+          markerSlot = markerIndex & 0xFF;
         }
-        var_a0_2 = var_s0_2 * 4;
+        markerOffset = markerSlot * 4;
       }
-      if ((func_800E78E8(((((((var_a0_2 + var_s0_2) * 4) - var_s0_2) * 4) + var_s0_2) * 0x10) + markerSlots) & 0xFF) == 1)
+      if ((func_800E78E8(((((((markerOffset + markerSlot) * 4) - markerSlot) * 4) + markerSlot) * 0x10) + markerSlots) & 0xFF) == 1)
       {
-        if ((*(markerState + var_s0_2)) == 0)
+        if ((*(markerState + markerSlot)) == 0)
         {
-          *(markerState + var_s0_2) = 2;
-          var_s0_2 = var_s1_2 & 0xFF;
+          *(markerState + markerSlot) = 2;
+          markerSlot = markerIndex & 0xFF;
         }
         else
         {
-          var_a0_2_b1 = var_s1_2 & 0xFF;
-          var_v0_2 = var_s1_2 & 0xFF;
+          var_a0_2_b1 = markerIndex & 0xFF;
+          var_v0_2 = markerIndex & 0xFF;
           if ((*(markerState + var_a0_2_b1)) == 1)
           {
  do { *(markerState + var_a0_2_b1) = 3; } while (0);
           }
         }
-        temp_a0_2 = ((s16 *) markerTimer) + (var_s1_2 & 0xff);
-        temp_v0_4 = *temp_a0_2;
-        if (temp_v0_4 > 0)
+        markerTimerPtr2 = ((s16 *) markerTimer) + (markerIndex & 0xff);
+        markerTimerValue = *markerTimerPtr2;
+        if (markerTimerValue > 0)
         {
-          *temp_a0_2 = temp_v0_4 - 1;
+          *markerTimerPtr2 = markerTimerValue - 1;
         }
         else
         {
-          temp_s0 = var_s1_2 & 0xFF;
-          if ((*(markerState + temp_s0)) == 3)
+          markerSlotSaved = markerIndex & 0xFF;
+          if ((*(markerState + markerSlotSaved)) == 3)
           {
-            setRacerSlotData((temp_s0 * 0x4D0) + markerSlots, D_E0B4460, 0);
-            *((s16 *) ((temp_s0 * 2) + markerTimer)) = 0xF;
-            *(markerState + temp_s0) = 0;
+            setRacerSlotData((markerSlotSaved * 0x4D0) + markerSlots, D_E0B4460, 0);
+            *((s16 *) ((markerSlotSaved * 2) + markerTimer)) = 0xF;
+            *(markerState + markerSlotSaved) = 0;
           }
         }
       }
     }
-    var_s1_2 += 1;
+    markerIndex += 1;
   }
-  while (((u8) var_s1_2) < 4U);
+  while (((u8) markerIndex) < 4U);
 }
