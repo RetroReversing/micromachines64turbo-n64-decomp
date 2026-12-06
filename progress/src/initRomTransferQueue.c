@@ -10,7 +10,7 @@ s32 osCreateMesgQueue(s32 *, s32, s32);
 s32 osCartRomInit();
 s32 osDriveRomInit();
 s32 audioHeapAlloc(s32);
-s32 func_80091F9C(s32, s32, s32);
+s32 memsetBytes(s32, s32, s32);
 extern s32 audioTimerList;
 extern s32 audioTimerFreeList;
 extern s32 D_800CD1F8;
@@ -31,7 +31,7 @@ extern s32 func_800916E8;
     D_800CD1FC = audioHeapAlloc(nodeCount * 0x30);
     D_800CD200 = audioHeapAlloc(nodeCount * 8);
     D_800CD1F8 = audioHeapAlloc(nodeCount * 0x14);
-    func_80091F9C(D_800CD1F8, 0, nodeCount * 0x14);
+    memsetBytes(D_800CD1F8, 0, nodeCount * 0x14);
     nodeIndex = 0;
     while (nodeIndex < nodeCount - 1) {
         ((Elem *)(D_800CD1F8 + nodeIndex * 0x14))->f4 = D_800CD1F8 + nodeIndex * 0x14 + 0x14;
