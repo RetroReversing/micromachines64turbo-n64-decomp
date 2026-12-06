@@ -27,7 +27,7 @@ extern void *renderState;
 extern f64 D_8022E2E8;
 extern f64 D_8022E2F0;
 extern M2C_UNK D_80246140;
-extern s8 D_80246F25;
+extern s8 gCurrentGridMaterial;
 
 void func_80231A00_code_8022EED0(void) {
     struct {
@@ -119,7 +119,7 @@ void func_80231A00_code_8022EED0(void) {
     void *temp_v1_9;
     s32 temp;
 
-    *(u8 *)&D_80246F25 = 0xFF;
+    *(u8 *)&gCurrentGridMaterial = 0xFF;
     temp_a0 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
     M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_a0 + 8);
     M2C_FIELD(temp_a0, s32 *, 0) = 0xE7000000;
