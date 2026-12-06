@@ -3,7 +3,7 @@ extern u8 *gameState;
 extern s32 raceHudBase;
 extern u16 D_8010816C[];
 extern u16 D_80108170[];
-s32 func_800F1D48(s32 a, s32 b, s32 c, s32 d);
+s32 hudSlotOffset(s32 a, s32 b, s32 c, s32 d);
 
 /* Positions one player's HUD record for the race layout: x/y offsets depend on the player count, slot index and game state. */ void layoutRaceHudPlayer(s32 playerIndex) {
     s32 repair_dividend;
@@ -55,23 +55,23 @@ L1E3C:
 
 L1E58:
     if (raceObjectCount < 5) {
-        xPos = func_800F1D48(playerIndex, raceObjectCount, 0x40, 0xA);
-        yPos = func_800F1D48(0, 1, 0x58, 0x10) + 0x10;
+        xPos = hudSlotOffset(playerIndex, raceObjectCount, 0x40, 0xA);
+        yPos = hudSlotOffset(0, 1, 0x58, 0x10) + 0x10;
         goto L2024;
     }
     yPos = raceObjectCount / 2;
     if (playerIndex < yPos) {
-        xPos = func_800F1D48(playerIndex, yPos, 0x40, 0xA);
+        xPos = hudSlotOffset(playerIndex, yPos, 0x40, 0xA);
         playerIndex = 0;
     } else {
         yPos = raceObjectCount;
         x = yPos / 2;
         playerIndex -= x;
         yPos -= x;
-        xPos = func_800F1D48(playerIndex, yPos, 0x40, 0xA);
+        xPos = hudSlotOffset(playerIndex, yPos, 0x40, 0xA);
         playerIndex = 1;
     }
-    yPos = func_800F1D48(playerIndex, 2, 0x58, 0x10);
+    yPos = hudSlotOffset(playerIndex, 2, 0x58, 0x10);
     goto L2024;
 
 L1F0C:
