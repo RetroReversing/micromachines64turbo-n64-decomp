@@ -68,7 +68,6 @@ void func_80067540(void *arg0) {
     f32 temp_fs1_2;
     f32 temp_fs2;
     s16 var_a0;
-    s16 var_v0;
     s32 var_v0_2;
     s32 temp_a1;
     s32 temp_fv0;
@@ -140,6 +139,15 @@ void func_80067540(void *arg0) {
     void *var_s1_2;
     void *var_s1_3;
     void *var_s1_4;
+#define var_s1_2 var_s1
+#define var_s1_3 var_s1
+#define var_s1_4 var_s1
+#define temp_s2_2 temp_s2
+#define temp_s2_3 temp_s2
+#define temp_s0_3 temp_s0
+#define temp_s0_5 temp_s0
+#define temp_s0_4 temp_s0
+#define temp_s0_6 temp_s0
 
     {
         const Copy4 *initial = &D_800271A8;
@@ -263,10 +271,10 @@ void func_80067540(void *arg0) {
                 s16 x = projected[0];
                 s16 *xy = projected;
                 s16 y;
-                if (x < temp_a1) goto skip_sprite;
+                if (x < -temp_lo) goto skip_sprite;
                 if (temp_lo + 0x140 < x) goto skip_sprite;
                 y = xy[1];
-                if (y < temp_a1) goto skip_sprite;
+                if (y < -temp_lo) goto skip_sprite;
                 if (temp_lo + 0xF0 < y) {
                 skip_sprite:
                     M2C_FIELD(var_s1, s8 *, 0x18) = 0;
@@ -322,11 +330,7 @@ void func_80067540(void *arg0) {
                         var_a0 = D_800974B2 - var_a0;
                     }
                     if (var_a0 >= 0x800) {
-                        var_v0 = 0xFFF - var_a0;
-                        if ((0xFFF - var_a0) <= 0) {
-                            var_v0 = var_a0 - 0xFFF;
-                        }
-                        var_a0 = var_v0;
+                        var_a0 = ((0xFFF - var_a0) > 0) ? 0xFFF - var_a0 : var_a0 - 0xFFF;
                     }
                     {
                         s32 base = (s32)(temp_fs2 / D_800271AC);
@@ -392,7 +396,7 @@ void func_80067540(void *arg0) {
         gfxCursor = temp_v0_8 + 8;
         M2C_FIELD(temp_v0_8, s32 *, 0) = 0xE7000000;
         M2C_FIELD(temp_v0_8, s32 *, 4) = 0;
-        temp_fs0_2 = D_800271B0;
+        #define temp_fs0_2 15.0f
         var_s1_3 = trackObjectList;
         if (var_s1_3 != NULL) {
             do {
@@ -408,7 +412,8 @@ void func_80067540(void *arg0) {
                         M2C_FIELD(state, s32 *, 0x1130C) = temp_s2_2 + 0x40;
                     }
                     temp_s0_3 = osVirtualToPhysical(temp_s2_2);
-                    temp_s0_4 = (temp_s0_3 - osVirtualToPhysical((s32) M2C_FIELD(&renderState, M2C_UNK **, 0))) + 0x01000000;
+                    temp_s0_4 = temp_s0_3 - osVirtualToPhysical((s32) M2C_FIELD(&renderState, M2C_UNK **, 0));
+                    temp_s0_4 += 0x01000000;
                     temp_fv0 = (s32) ((f32) (s16) sp20[0] + (M2C_FIELD(var_s1_3, f32 *, 0x10) * temp_fs0_2));
                     sp20[0] = (u16) temp_fv0;
                     temp_fv0_2 = (s32) ((f32) (s16) sp20[1] + (M2C_FIELD(var_s1_3, f32 *, 0x14) * temp_fs0_2));
@@ -441,8 +446,8 @@ void func_80067540(void *arg0) {
         M2C_FIELD(temp_v0_9, s32 *, 0) = 0xE7000000;
         M2C_FIELD(temp_v0_9, s32 *, 4) = 0;
         var_s1_4 = trackObjectList;
-        temp_fs1_2 = D_800271B4;
-        temp_fs0_3 = D_800271B8;
+        #define temp_fs1_2 15.0f
+        #define temp_fs0_3 10.0f
         if (var_s1_4 != NULL) {
             do {
                 if (M2C_FIELD(var_s1_4, u8 *, 0x18) == 1) {
@@ -457,7 +462,8 @@ void func_80067540(void *arg0) {
                         M2C_FIELD(state, s32 *, 0x1130C) = temp_s2_3 + 0x40;
                     }
                     temp_s0_5 = osVirtualToPhysical(temp_s2_3);
-                    temp_s0_6 = (temp_s0_5 - osVirtualToPhysical((s32) M2C_FIELD(&renderState, M2C_UNK **, 0))) + 0x01000000;
+                    temp_s0_6 = temp_s0_5 - osVirtualToPhysical((s32) M2C_FIELD(&renderState, M2C_UNK **, 0));
+                    temp_s0_6 += 0x01000000;
                     temp_fv0_3 = (s32) ((f32) (s16) sp20[0] + ((M2C_FIELD(var_s1_4, f32 *, 0x10) * temp_fs1_2) + D_800271BC));
                     sp20[0] = (u16) temp_fv0_3;
                     temp_fv0_4 = (s32) ((f32) (s16) sp20[1] + ((M2C_FIELD(var_s1_4, f32 *, 0x14) * temp_fs1_2) - D_800271C0));
