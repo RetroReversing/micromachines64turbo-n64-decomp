@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 s32 func_800E61EC(s32, M2C_UNK);                    /* extern */
 extern s32 raceObjectCount;
-extern s32 D_80094274;
+extern s32 racerAssetHeapCursor;
 
 void func_80043E18(void) {
-    D_80094274 = func_800E61EC(raceObjectCount << 5, 0);
+    racerAssetHeapCursor = func_800E61EC(raceObjectCount << 5, 0);
 }

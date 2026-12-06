@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_80041E00(s8, s32);                 /* extern */
 s32 func_80043E4C();                            /* extern */
-s32 func_80043E70();                            /* extern */
+s32 loadRacerAssetBuffers();                            /* extern */
 s32 func_80044A90();                            /* extern */
 s32 func_80044D48(s32, s16 *, void *, s32, s32, s32); /* extern */
 s32 func_800589B0(s32);                         /* extern */
@@ -38,7 +38,7 @@ void *__repair_phase_p80108220;
     p80108220 = raceHudBase;
     (*(s16 *)((s8 *)&D_802082C6 + (-2))) = (s16) (s8) (u8) (*(s8 *)((s8 *)p80108220 + 0x974));
     func_80043E4C();
-    func_80043E70();
+    loadRacerAssetBuffers();
     __repair_phase_p80108220 = raceHudBase;
     sp18[0] = 0; (*(s32 *)((s8 *)__repair_phase_p80108220 + 0xC4)) = 0;
     sp18[1] = 0xF;

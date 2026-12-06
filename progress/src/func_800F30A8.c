@@ -3,7 +3,7 @@ s32 func_80031594();
 s32 func_8003A194();
 s32 func_80041D78();
 s32 func_80043E4C();
-s32 func_80043E70();
+s32 loadRacerAssetBuffers();
 s32 func_80044A90();
 s32 startMenuAnim();
 s32 func_800575DC();
@@ -289,6 +289,6 @@ char *__repair_phase___base_D_80108178;
   func_80041D78();
   func_8003A194();
   func_80043E4C();
-  func_80043E70();
+  loadRacerAssetBuffers();
 }
 

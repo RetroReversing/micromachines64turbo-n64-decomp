@@ -2,7 +2,7 @@ typedef struct { u8 b[8]; } Blk8;
 
 void func_80041D78(void);
 void func_80043E4C(void);
-void func_80043E70(void);
+void loadRacerAssetBuffers(void);
 void func_80044A90(void);
 s32 func_80044D48(s32, void *, void *, s16, u16, u8);
 
@@ -34,7 +34,7 @@ void func_800F55E8_code_800F4F08(s32 arg0) {
     }
     func_80041D78();
     func_80043E4C();
-    func_80043E70();
+    loadRacerAssetBuffers();
     for (i = 0; i < 2; i++) {
         (((struct __rows_D_80108220_8 *)raceHudBase)->e[i].m0) = func_80044D48(idx[i], &b, &a, (s16)D_80096A10[arg0], 0, 1);
     }

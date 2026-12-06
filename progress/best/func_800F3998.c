@@ -19,7 +19,7 @@ s32 func_8003A194();
 s32 func_80040AD0();
 s32 func_80041D78();
 s32 func_80043E4C();
-s32 func_80043E70();
+s32 loadRacerAssetBuffers();
 s32 func_8004DD60();
 s32 isMenuAnimRunning();
 s16 getHudSlotValue();
@@ -448,7 +448,7 @@ switch_1_17:
                     func_80041D78();
                     func_8003A194();
                     func_80043E4C();
-                    func_80043E70();
+                    loadRacerAssetBuffers();
                     goto block_145;
                 }
                 goto block_145;

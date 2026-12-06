@@ -26,7 +26,7 @@ M2C_UNK func_80037FC4(s32);                         /* extern */
 M2C_UNK func_8003A25C();                            /* extern */
 M2C_UNK func_80041250(u8 *, u8 *);                  /* extern */
 M2C_UNK enterGameMode(u8, u8);                      /* extern */
-M2C_UNK func_80043E70();                            /* extern */
+M2C_UNK loadRacerAssetBuffers();                            /* extern */
 M2C_UNK func_80044738();                            /* extern */
 M2C_UNK func_80044A40();                            /* extern */
 M2C_UNK func_80044A90();                            /* extern */
@@ -152,7 +152,7 @@ void resetGameSession(void) {
         raceObjectCount = 2;
     }
     func_8003A25C();
-    func_80043E70();
+    loadRacerAssetBuffers();
     resetRaceCountdownState();
     resetSoundTriggers();
     func_8006D5FC();

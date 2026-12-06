@@ -8,7 +8,7 @@ void func_8005901C(void);
 void func_80041D78(void);
 void func_8003A194(void);
 void func_80043E4C(void);
-void func_80043E70(void);
+void loadRacerAssetBuffers(void);
 s32 func_80044D48(s32, void *, void *, s16, u16, u8);
 void initHudPanel(void *, s8, s8, s8, s32, s32, u16, u16);
 
@@ -36,6 +36,6 @@ void func_800F67B0_code_800F4F08(void) {
     func_80041D78();
     func_8003A194();
     func_80043E4C();
-    func_80043E70();
+    loadRacerAssetBuffers();
     initHudPanel((u8 *)raceHudBase + 0x54C, 1, 1, 1, -0xA0, 0x50, 0xA0, 0x10);
 }

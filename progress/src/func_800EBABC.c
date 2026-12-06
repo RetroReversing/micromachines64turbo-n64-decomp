@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_8003A194();                            /* extern */
 M2C_UNK func_80041D78();                            /* extern */
 M2C_UNK func_80043E4C();                            /* extern */
-M2C_UNK func_80043E70();                            /* extern */
+M2C_UNK loadRacerAssetBuffers();                            /* extern */
 u8 func_800589B0(M2C_UNK);                          /* extern */
 M2C_UNK func_800EB9F4(s32, u8, u8);                 /* extern */
 extern void *gameState;
@@ -28,5 +28,5 @@ void func_800EBABC(void) {
     func_80041D78();
     func_8003A194();
     func_80043E4C();
-    func_80043E70();
+    loadRacerAssetBuffers();
 }
