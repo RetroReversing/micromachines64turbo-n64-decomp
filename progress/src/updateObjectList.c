@@ -17,7 +17,7 @@ M2C_UNK updateProjectileHits(void *);                      /* extern */
 M2C_UNK func_800D6040(void *);                      /* extern */
 M2C_UNK func_800D6194(void *);                      /* extern */
 M2C_UNK func_800D6380(void *);                      /* extern */
-M2C_UNK func_800D672C(void *);                      /* extern */
+M2C_UNK updateParticle(void *);                      /* extern */
 M2C_UNK updateMissile(void *);                      /* extern */
 M2C_UNK updateBlastObject(void *);                      /* extern */
 M2C_UNK updateObjectMotion(void *);                      /* extern */
@@ -78,7 +78,7 @@ void updateObjectList(void) {
                 obj = nextObj;
                 break;
             case 6:
-                func_800D672C(obj);
+                updateParticle(obj);
                 obj = nextObj;
                 break;
             case 9:
