@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8007B9E0(void *);                      /* extern */
+M2C_UNK requestRspYield(void *);                      /* extern */
 
-void __scYield(void *arg0) {
-    void *temp_a0;
+/* Asks the RSP to yield the current task if it is running and not already flagged. */ void __scYield(void *sched) {
+    void *task;
 
-    temp_a0 = M2C_FIELD(arg0, M2C_UNK **, 0x274);
-    if (M2C_FIELD(temp_a0, s32 *, 0x10) == 1) {
-        M2C_FIELD(temp_a0, s32 *, 4) = (s32) (M2C_FIELD(temp_a0, s32 *, 4) | 0x10);
-        func_8007B9E0(temp_a0);
+    task = M2C_FIELD(sched, M2C_UNK **, 0x274);
+    if (M2C_FIELD(task, s32 *, 0x10) == 1) {
+        M2C_FIELD(task, s32 *, 4) = (s32) (M2C_FIELD(task, s32 *, 4) | 0x10);
+        requestRspYield(task);
     }
 }

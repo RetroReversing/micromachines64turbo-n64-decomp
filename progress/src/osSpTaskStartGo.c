@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 __osSpDeviceBusy();                                /* extern */
-M2C_UNK func_8007B9D0(M2C_UNK);                     /* extern */
+M2C_UNK writeSpStatus(M2C_UNK);                     /* extern */
 
 void osSpTaskStartGo(void) {
     do {
 
     } while (__osSpDeviceBusy() != 0);
-    func_8007B9D0(0x125);
+    writeSpStatus(0x125);
 }
