@@ -5,45 +5,45 @@ inline static u8 __repair_inline(u8 a)
 
 s32 stringLength(u8 *);
 s32 charToGlyphIndex(u8);
-void *encodeTextGlyphs(u8 *arg0, void *arg1)
+/* Converts each character of text to its font glyph index, writes the 16-bit glyphs to out, terminates with zero, and returns out. */ void *encodeTextGlyphs(u8 *text, void *out)
 {
     u32 temp;
   u8 __repair_call_argument;
-  s16 var_s2;
-  u8 *var_s3;
-  u32 temp_a0;
-  void *var_s1;
-  var_s3 = arg0;
-  var_s1 = arg1;
-  var_s2 = 0;
+  s16 i;
+  u8 *src;
+  u32 glyph;
+  void *dst;
+  src = text;
+  dst = out;
+  i = 0;
   loop_1:
-  if (var_s2 < stringLength(arg0))
+  if (i < stringLength(text))
   {
-    temp = *var_s3;
+    temp = *src;
     temp = __repair_inline(temp);
-    temp_a0 = temp;
-    var_s3 += 1;
-    __repair_call_argument = temp_a0;
+    glyph = temp;
+    src += 1;
+    __repair_call_argument = glyph;
     {
-      temp_a0 = charToGlyphIndex(__repair_call_argument);
+      glyph = charToGlyphIndex(__repair_call_argument);
     }
-    if ((u16)temp_a0)
+    if ((u16)glyph)
     {
       {
         void *__fence_var_s1;
         {
-          __fence_var_s1 = var_s1;
+          __fence_var_s1 = dst;
         }
-        *((s8 *) (((s8 *) __fence_var_s1) + 0)) = (s8) (temp_a0 >> 8);
+        *((s8 *) (((s8 *) __fence_var_s1) + 0)) = (s8) (glyph >> 8);
       }
-      var_s1 = var_s1 + 1;
-      *((u8 *) (((s8 *) var_s1) + 0)) = temp_a0;
-      var_s1 = var_s1 + 1;
+      dst = dst + 1;
+      *((u8 *) (((s8 *) dst) + 0)) = glyph;
+      dst = dst + 1;
     }
-    var_s2 += 1;
+    i += 1;
     goto loop_1;
   }
 
-  *((s8 *) (((s8 *) var_s1) + 0)) = 0;
-  return arg1;
+  *((s8 *) (((s8 *) dst) + 0)) = 0;
+  return out;
 }
