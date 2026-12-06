@@ -24,7 +24,7 @@ s32 updateRaceObjectMarker();
 s32 func_8003C9B4();
 s32 func_8003C9E8();
 s32 findNearestObjectHit();
-s32 func_8003E29C();
+s32 checkRacerCollision();
 s32 updateRacerProgress();
 s32 updateCarEngineSound();
 s32 func_8004100C();
@@ -157,7 +157,7 @@ extern u32 D_801E5280[][8];
                 if (objectIndex < raceObjectCount) {
                     do {
                         if (objectIndex != otherIndex) {
-                            D_801E5280[objectIndex][otherIndex] = func_8003E29C((objectIndex * 0x270) + raceObjects, (otherIndex * 0x270) + raceObjects);
+                            D_801E5280[objectIndex][otherIndex] = checkRacerCollision((objectIndex * 0x270) + raceObjects, (otherIndex * 0x270) + raceObjects);
                         }
                         otherIndex += 1;
                     } while (otherIndex < raceObjectCount);

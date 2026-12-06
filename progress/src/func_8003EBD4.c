@@ -2,7 +2,7 @@ typedef unsigned short u16;
 typedef short s16;
 typedef int s32;
 
-extern s32 func_800399C4(s32, s32, s32, s32);
+extern s32 vec3Length(s32, s32, s32, s32);
 extern void loadTransformMatrix(void *);
 extern void setTransformOrigin(void *);
 extern void transformPointByMatrix(void *, void *);
@@ -44,7 +44,7 @@ s32 func_8003EBD4(char *arg0) {
                         *(s16 *)((char *)D_800B27A0 + 2) = (s16)(var_s3 * temp_v0_2 + temp_v0_2 / 2);
                         *(s16 *)((char *)D_800B27A0 + 4) = 0;
                         transformPointByMatrix(D_800B27A0, D_800B27B0);
-                        temp_v0_3 = func_800399C4(*(s32 *)(arg0 + 0xD4) - D_800B27B0[0],
+                        temp_v0_3 = vec3Length(*(s32 *)(arg0 + 0xD4) - D_800B27B0[0],
                                                   *(s32 *)(arg0 + 0xD8) - D_800B27B0[1],
                                                   *(s32 *)(arg0 + 0xDC) - D_800B27B0[2],
                                                   *(s32 *)(arg0 + 0xD4));
