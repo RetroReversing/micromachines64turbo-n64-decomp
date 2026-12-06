@@ -5,11 +5,11 @@ extern u16 D_8010816C[];
 extern u16 D_80108170[];
 s32 func_800F1D48(s32 a, s32 b, s32 c, s32 d);
 
-void layoutRaceHudPlayer(s32 arg0) {
+/* Positions one player's HUD record for the race layout: x/y offsets depend on the player count, slot index and game state. */ void layoutRaceHudPlayer(s32 playerIndex) {
     s32 repair_dividend;
-    u8 *rec;
-    s32 s0;
-    s32 a1;
+    u8 *hudRec;
+    s32 xPos;
+    s32 yPos;
     s32 c;
     
     s32 x;
@@ -18,9 +18,9 @@ s32 __repair_phase_x;
 s32 __repair_phase_v1;
     s32 temp;
 
-    temp = (arg0 << 7) + 0x320;
+    temp = (playerIndex << 7) + 0x320;
     __repair_phase_x = temp;
-    rec = (u8 *)(__repair_phase_x + raceHudBase);
+    hudRec = (u8 *)(__repair_phase_x + raceHudBase);
     c = gameState[0x71];
     if (c == 2) goto L1F0C;
     if (c < 3) {
@@ -34,8 +34,8 @@ L1DF0:
     c = gameState[0x70];
     switch (c) {
     case 2: case 3: case 4: case 11:
-        s0 = -0x60;
-        a1 = -0x18;
+        xPos = -0x60;
+        yPos = -0x18;
         goto L2024;
     case 9:
         goto L1E3C;
@@ -44,34 +44,34 @@ L1DF0:
     }
 
 L1E3C:
-    if (arg0 == 0) {
-        s0 = -0x60;
-        a1 = -0x30;
+    if (playerIndex == 0) {
+        xPos = -0x60;
+        yPos = -0x30;
     } else {
-        s0 = 0x20;
-        a1 = -0x30;
+        xPos = 0x20;
+        yPos = -0x30;
     }
     goto L2024;
 
 L1E58:
     if (raceObjectCount < 5) {
-        s0 = func_800F1D48(arg0, raceObjectCount, 0x40, 0xA);
-        a1 = func_800F1D48(0, 1, 0x58, 0x10) + 0x10;
+        xPos = func_800F1D48(playerIndex, raceObjectCount, 0x40, 0xA);
+        yPos = func_800F1D48(0, 1, 0x58, 0x10) + 0x10;
         goto L2024;
     }
-    a1 = raceObjectCount / 2;
-    if (arg0 < a1) {
-        s0 = func_800F1D48(arg0, a1, 0x40, 0xA);
-        arg0 = 0;
+    yPos = raceObjectCount / 2;
+    if (playerIndex < yPos) {
+        xPos = func_800F1D48(playerIndex, yPos, 0x40, 0xA);
+        playerIndex = 0;
     } else {
-        a1 = raceObjectCount;
-        x = a1 / 2;
-        arg0 -= x;
-        a1 -= x;
-        s0 = func_800F1D48(arg0, a1, 0x40, 0xA);
-        arg0 = 1;
+        yPos = raceObjectCount;
+        x = yPos / 2;
+        playerIndex -= x;
+        yPos -= x;
+        xPos = func_800F1D48(playerIndex, yPos, 0x40, 0xA);
+        playerIndex = 1;
     }
-    a1 = func_800F1D48(arg0, 2, 0x58, 0x10);
+    yPos = func_800F1D48(playerIndex, 2, 0x58, 0x10);
     goto L2024;
 
 L1F0C:
@@ -84,53 +84,53 @@ L1F0C:
     goto L2024;
 
 L1F4C:
-    x = (arg0 / 2) * 2;
-    repair_dividend = (arg0 & 1) << 6;
+    x = (playerIndex / 2) * 2;
+    repair_dividend = (playerIndex & 1) << 6;
     x = *(u16 *)((u8 *)D_8010816C + x);
-    s0 = x + repair_dividend;
-    a1 = -0x18;
+    xPos = x + repair_dividend;
+    yPos = -0x18;
     goto L2024;
 
 L1F78:
-    if (arg0 < 2) {
+    if (playerIndex < 2) {
         do { repair_dividend = (s16)D_8010816C[0] + (s16)D_8010816C[1]; } while (0);
         repair_dividend += (u32)repair_dividend >> 31;
         repair_dividend >>= 1;
-        s0 = repair_dividend + ((arg0 & 1) << 6);
+        xPos = repair_dividend + ((playerIndex & 1) << 6);
     } else {
         s32 x_arm;
-        x_arm = arg0 + 2;
+        x_arm = playerIndex + 2;
         x_arm = (x_arm + ((u32)x_arm >> 31)) & 2;
-        do { s32 low = (arg0 & 1) << 6; s32 pos = *(u16 *)((u8 *)D_8010816C + x_arm); s0 = pos + low; } while (0);
+        do { s32 low = (playerIndex & 1) << 6; s32 pos = *(u16 *)((u8 *)D_8010816C + x_arm); xPos = pos + low; } while (0);
     }
-    x = arg0 + 2;
+    x = playerIndex + 2;
     if (x < 0) {
-        x = arg0 + 5;
+        x = playerIndex + 5;
     }
-    a1 = D_80108170[x >> 2];
+    yPos = D_80108170[x >> 2];
     goto L2024;
 
 L1FE8:
-    x = arg0 + ((u32)arg0 >> 31);
+    x = playerIndex + ((u32)playerIndex >> 31);
     x = x & 2;
-    repair_dividend = (arg0 & 1) << 6;
+    repair_dividend = (playerIndex & 1) << 6;
     x = *(u16 *)((u8 *)D_8010816C + x);
-    s0 = x + repair_dividend;
-    if (arg0 < 0) {
-        arg0 += 3;
+    xPos = x + repair_dividend;
+    if (playerIndex < 0) {
+        playerIndex += 3;
     }
-    a1 = D_80108170[arg0 >> 2];
+    yPos = D_80108170[playerIndex >> 2];
     goto L2024;
 
 L2024:
-    __repair_phase_v1 = s0 + 0xA0;
-    *(s16 *)(rec + 0x5E) = __repair_phase_v1;
-    *(s16 *)(rec + 0x60) = a1 + 0x78;
+    __repair_phase_v1 = xPos + 0xA0;
+    *(s16 *)(hudRec + 0x5E) = __repair_phase_v1;
+    *(s16 *)(hudRec + 0x60) = yPos + 0x78;
     if (gameState[0x70] == 9) {
-        *(s16 *)(rec + 0x66) = 0x40;
-        *(s16 *)(rec + 0x68) = 0x38;
+        *(s16 *)(hudRec + 0x66) = 0x40;
+        *(s16 *)(hudRec + 0x68) = 0x38;
     } else {
-        *(s16 *)(rec + 0x66) = 0x40;
-        *(s16 *)(rec + 0x68) = 0x58;
+        *(s16 *)(hudRec + 0x66) = 0x40;
+        *(s16 *)(hudRec + 0x68) = 0x58;
     }
 }

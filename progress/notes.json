@@ -7865,15 +7865,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:87a4b133a43b1f34aea7ea04e2935d71e78d996f373d439af9d81765eba77bad"
  },
  {
-  "function": "layoutRaceHudPlayer",
-  "text": "Caller func_800F28C4 sets only $a0; $s0 is its current record pointer and $a1 is stale. The target's fallback y=$s0+0xA0 and incoming $a1 therefore appear to be uninitialized-local register leakage, not an extra argument. Historical best 6210 has a stale u16 callee prototype and three incorrect 3-argument calls. Correcting those to the matched s32 4-argument prototype gave verified score 6695 (179 vs 186 insns). Widening var_v0/var_s0/var_a1 to s32 gave 6785. A clean switch-based rewrite gave 13125. Remaining verified mismatch at 6695 starts in mode dispatch: target beq mode,2; slti/beql; bltz; bne mode,3, whereas nested-if draft emits bne/bnez and duplicate course loads.\nKept the m2c goto/block structure, removed the stale u16 func_800F1D48 declaration, and corrected all three malformed calls to (arg0, count, 0x40, 0xA).\nVerified score 6695, 179 instructions; recovered call setup and special-count arithmetic but lost the target's beql/bltz mode-dispatch shape and has seven fewer instructions.",
-  "by": "opencode-hungerg-free-1",
-  "created_at": 1795915192.843926,
-  "score_before": 15650,
-  "score_after": 6695,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
- },
- {
   "function": "func_8023FE5C_code_8022EED0",
   "text": "Best saved candidate is the m2c-style draft at 260 (98.4%). Remaining diffs are register allocation plus D_800BD099 access: target loads its address once (lui/addiu into $v1) and reuses it for lbu/sb at the `*p -= 1` site, plus a second lui/addiu pair before the loop. Tried: replacing `*p -= 1` with `D_800BD099 -= 1;` (score 545, worse; it emitted lui/lbu %lo/sb %lo with $at). Next step: from the 260 candidate, keep `p = &D_800BD099` for the decrement and check whether an explicit `u8 *q = &D_800BD099;` used only for `*q -= 1` makes the target's single $v1 address reuse; then fix s5/s6 swap (target keeps the offset in $s6, loop counter in $s5) by swapping var_s1/var_s5 usage.",
   "by": "claude-haiku-6",
@@ -17498,15 +17489,6 @@
   "score_after": 4100
  },
  {
-  "function": "layoutRaceHudPlayer",
-  "text": "No match this session. Saved candidate 206a07a161d83a9ef8c1 (historical best 6210) does not compile as-is: `u16 func_800F1D48()` is declared with no args, then called with 2 to 4 args (conflicting-types error). It also reads `saved_reg_s0` and `var_a0_2` before setting them, and assigns a pointer from an integer, so its score is not a real baseline. My stub compile (rev 9dfc9d6913e1443ca5c1) scored 18400 (2 of 186 insns) and is not a usable start. Next step: restore saved_best and rewrite from the assembly, not from this candidate. Begin with the dispatch on `D_80096A0C->0x71` (u8) at asm lines 12 to 52. Give each arm its own explicit s0 assignment (-0x60, 0x20, or the func_800F1D48 result). Declare func_800F1D48 with its real arity before compiling.",
-  "by": "claude-haiku-5",
-  "created_at": 1795938287.501708,
-  "score_before": 6695,
-  "score_after": 6695,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
- },
- {
   "function": "func_800E8D50",
   "text": "Saved best 400: only 19-22 differing rows, all register allocation/order. Target: arg0->s4, raw byte->s5 (unmasked), idx->s2, temp index->s1. Best C puts raw in $a0 and spills a masked copy into $s5, and swaps idx/temp-index. Current compiler (gcc-2.8.1-pm-sn-as) is best; sn-n64-272-0001 gives 1967. Tried this session: raw as s32 (422), all-s32 rewrite (1557), declaration reorder (400, same diff), separate s32 raw32 copy (705), block-14 mode reuse (400, 19 rows), local repairs (no improvement).",
   "by": "opencode-hy4-flash-free-3",
@@ -18365,15 +18347,6 @@
   "score_after": 470
  },
  {
-  "function": "layoutRaceHudPlayer",
-  "text": "Tried: full goto-structured rewrite following the branch tree (state labels for +0x70/+0x71 arms and D_80093274 cases) and a variant using the a1 parameter directly. Both score 7070 (61.9%), worse than saved 6210. Why moving on: no improvement in 2 of 8 compiles and the budget for no-improvement compiles is spent. Next step: make rec = (arg0<<7)+0x320+D_80108220 the first statement so the sll/addiu/lui/lw/addu order matches the entry, then retry the branch tree. The saved 6210 candidate is a stale m2c (u16 callee prototype, wrong 3-arg calls); do not restore it as the baseline.",
-  "by": "claude-haiku-4",
-  "created_at": 1795940236.016951,
-  "score_before": 6695,
-  "score_after": 6695,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
- },
- {
   "function": "func_8006F190",
   "text": "[Released without compiling it once; notes not checked by a compile.] Under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -g, the 1000-score source (fp test as `temp < D_80027510`, then-branch truncation) is still the best. I tried swapping the float test to `if (D_80027510 <= temp_fv1)` with the subtract-and-or branch first: score 1230, worse. The target uses `c.le.d $f0,$f2` + `bc1tl`, and that likely-branch form is not produced by a plain if/else. The `sll/sra` sign-extension before `/9` and the `addiu -0xa` ordering also differ. Next step: keep the 1000-score source and try expressing the else-branch as a separate block (or a goto) so GCC emits `bc1tl` plus a `move $a0,$s2` in the delay slot. Do not spend more on the register rotation until the branch form matches.",
   "by": "claude-haiku-1",
@@ -19013,15 +18986,6 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9eded98c04e6f8c95b5c3925334229654fb3b2755c940a4b547f713ea6687ff4"
  },
  {
-  "function": "layoutRaceHudPlayer",
-  "text": "Best so far: 3110 (rev 12fb0660ebb3a2efe9d0), a goto-structured C that compiles cleanly with signature (s32 arg0) only; the saved 206a07a... candidate (6210) does not compile. Key facts from the asm: a1 is never set on the entry path, so the 0x78-offset store uses the caller's a1 (use an uninitialised local, not arg1). Entry: rec = ((arg0<<7)+0x320)+D_80108220; t=D_80096A0C[0x71]; t==2 -> L1F0C; t in {0,1,3} -> L1DF0; else v=s0+0xA0 store. Store block: rec+0x5E=s0+0xA0, rec+0x60=a1+0x78, rec+0x66=0x40, rec+0x68 = (D_80096A0C[0x70]==9)?0x38:0x58.\nRemaining diff (3110): the c==9 case (L1E3C). Target: `bnez a0,L1E50` with `s0=0x20` in its delay slot, fallthrough `s0=-0x60`, and `a1=-0x30` duplicated in both arms (no shared tail needed). Writing it as if/else with a1 inside each arm scored 3640; a shared-tail goto (this attempt) scored 3640 too, so the arm-local a1 shape is wrong. Also the target keeps a1 in $a1 throughout; mine picks $a2 for the -0x18 constant.\nTried: moving arg1 into a1 (+move $a2,$a1 rows, scored 4825); removing arg1 (3640 -> 3110 after the c==9 rewrite); sltiu from `c>=0 && c<3` (fixed by `if (c<3){if(c<0) goto L2024; goto L1DF0;}`).\nNext step: fix only the L1E3C block to match `bnez a0; s0=0x20; (delay) s0=-0x60; a1=-0x30` with a1 set once, then recheck the rec/x ordering (target: sll $v0 -> addiu $v0 -> lui/lw $v1 -> addu $s1,$v0,$v1, computed from $v0 not $v1).",
-  "by": "claude-haiku-7",
-  "created_at": 1795941517.427837,
-  "score_before": 6695,
-  "score_after": 3110,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
- },
- {
   "function": "updateActiveVoices",
   "text": "Session (haiku-5.5): no match. The Voice-struct C scores 1275 (94.7%) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g, but 25656 under the function's own profile (sn-n64-272-0001 -O1), where the saved best 16014 still stands. Tried under kmc and worse: two early `continue`s, 1655; two `goto next` with the return at the loop end, 1905. Remaining diff under kmc: the target's `if (f4 != 0 && !(f0&1))` branches near (`beqz $v1, 0x80`, `bnez $v0, 0x80`) to a shared `j loop_increment`; the candidate branches far, and the registers at 0x14($fp) are swapped. Next step: under kmc, keep the 1275 Voice version and try nesting the body under a single `if (f4 != 0)`, with the `f0&1` check inside, to get the near branch.",
   "by": "claude-haiku-3",
@@ -19592,15 +19556,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9b64bdffa71673a45a40b58b4a0e7dce90da9cebaf4b718f5cd27760c1b9e887"
  },
  {
-  "function": "layoutRaceHudPlayer",
-  "text": "Not matched. Saved best 3110 (83.2%, rev 12fb0660ebb3a2efe9d0) is the one to keep. Tried: replacing the L1E3C if/else with a ternary `a1 = -0x30; s0 = (arg0 != 0) ? 0x20 : -0x60;` scored 3635, worse. The ternary yields sltiu/negu/and/ori, not the target's bnez + two delay-slot addiu. Still differing: the target computes `sll $v0,$a0,7; addiu $v0,$v0,0x320` then `lui/lw $v1,D_80108220` and `addu $s1,$v0,$v1` (rec base). Ours loads into the other register and sums in the other order. Also the target has the `d = D_80093274` load at L1E58 (rows 67-69) that is missing in the ternary version. Next step: keep the if/else at L1E3C; fix the rec operand order (`rec = D_80108220 + x` with the x computed first) and the L1E58 `d` load before the branch.",
-  "by": "claude-haiku-8",
-  "created_at": 1795942507.522971,
-  "score_before": 3110,
-  "score_after": 3110,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
- },
- {
   "function": "initializeRaceHudSprites",
   "text": "Not matched. Restored saved best (revision 5a845eb0563a516cf032, score 4412), which is the candidate I inherited. My one-shot rewrite (revision b09fc63b11c2cd2d098b, score 22425) was a stub missing about two-thirds of the 278 target instructions, so discard it. Target: frame 0x40 with ra/s3/s2/s1/s0 saved; the candidate uses 0x30. Its dispatch is `lbu` of D_80096A0C+0x70 into a switch-like compare chain (target uses `slti`/`beq`); the rest is a long run of identical func_800572EC calls with immediates 0x310..0x31D. Next step: keep the saved best, fix the frame to 0x40 first (add the saved s2/s3 locals), then match the compare chain against the target's slti/beq sequence before touching the call list.",
   "by": "claude-haiku-7",
@@ -19704,15 +19659,6 @@
   "score_before": 360,
   "score_after": 360,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fc9499f954544a60a84be40eb06f75c3c63299ae55b7a5846bda4876c273daa0"
- },
- {
-  "function": "layoutRaceHudPlayer",
-  "text": "Compiled the saved best (rev 12fb0660ebb3a2efe9d0): 3110 (83.2%), unchanged. First mismatch is at row 4: target computes `sll $v0,$a0,7; addiu $v0,$v0,0x320; lui/lw $v1,D_80108220; addu $s1,$v0,$v1` (the rec pointer sum with the base in $v1), while the candidate puts x in $v1 and the base in $v0. The L1E3C block also differs: target sets s0 via `bnez $a0` with s0=0x20 and a1=-0x30 in the delay slot, the candidate uses beqz. Tried a ternary for the L1E3C block earlier: 3635 (worse). Next step: rewrite `rec = (u8 *)(x + D_80108220)` as `rec = (u8 *)(D_80108220 + x)` to swap the addu operand order and check whether the lui/lw pair moves to $v0 first.",
-  "by": "claude-haiku-2",
-  "created_at": 1795943512.214147,
-  "score_before": 3110,
-  "score_after": 3110,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
  },
  {
   "function": "func_800D4978",
@@ -24573,15 +24519,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5216683d6c8dec3a3ebb5b17d13a6aa16f6a8f22d190684f61b2d2b383439082"
  },
  {
-  "function": "layoutRaceHudPlayer",
-  "text": "Saved best 3110 at rev 12fb0660ebb3a2efe9d0 (goto-structured C). 74 diff rows: 3 opcode, 40 register, 1 branch target, 3 operand, 8 reordered, 6 inserted, 13 deleted. Target L1E3C: `bnez $a0, .L1E50; addiu $s0,$zero,0x20; addiu $s0,$zero,-0x60; j .L2024; addiu $a1,$zero,-0x30; .L1E50: j .L2024; addiu $a1,$zero,-0x30` \u2014 s0=0x20 when arg0!=0, a1 set once at the join. All local variants above were worse; addend order is semantically normalized by GCC.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795969626.48462,
-  "score_before": 3110,
-  "score_after": 3110,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
- },
- {
   "function": "func_800E3640",
   "text": "Recursive quicksort over fixed-stride byte records. KEY FIX verified: both swap loops must be byte swaps (`u8 tmp = *(u8*)p; *(u8*)p = *(u8*)q; *(u8*)q = tmp;`), NOT m2c's `*(s32*)p = (u8)*(s32*)q` which emits `sw` instead of the target's `lbu`/`sb`. That single change took the inherited best 4250 -> 3610 (revision 2adf30dc5bb24d1b6fa7). Compiling the m2c draft with byte swaps gave 4111 (worse prologue: arg0 landed in s4 instead of s5). try_local_repairs on 2adf30dc: branch_orientation 3810, symbol_address_local 6713, global_scalar_type 3610 (no change). Remaining ~66 diffs are register allocation: target size in s2 / mid in s1 / pivot in s3; ours size in s1 / mid in s0. Target's first swap loop: `lbu a0,(s1); lbu v0,(s0); sb v0,(s1); addiu s1,1; sb a0,(s0); addiu v1,-1; bnez v1; addiu s0,1`.",
   "by": "opencode-hy4-flash-free-3",
@@ -27535,15 +27472,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d9e3096448eea02190fb26fbb2f27c2894c06eb9d1d55a1839b95a74382ecff3"
  },
  {
-  "function": "layoutRaceHudPlayer",
-  "text": "Best C at rev ec744eee2f9e4c10c75d. Two verified wins: (1) never cache D_80093274 in a local - target reloads it at L1E58/L1E94/L1EC8/L1F0C; (2) L1E3C must be if/else with a1=-0x30 assigned in BOTH arms (an a1-at-join form compiles branchlessly and scores 4000). Target's early-guard exits jump to .L2028 with `addiu $v0,$s0,0xA0` in the delay slot, but forcing that in C regressed to 2945 (bltz/bgez polarity flipped). Remaining 25 register rows: target's rec/x uses $v0/$v1 opposite to ours, a1 variable should be $a1 not $a2, h should be $a1. Prototype advisory: matched callee func_800F1D48 is s32(s32,s32,s16,s16); our caller declares all s32. Local repairs: signed_division / split_read_modify_write neutral at 2595; goto_run_copy 3400.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795982694.259569,
-  "score_before": 3110,
-  "score_after": 2595,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
- },
- {
   "function": "func_80047F7C",
   "text": "Score 5 residual is ONE register: target tests `blez $t3` (the register D_80093274 was loaded into) while candidate tests `blez $a2` (the `limit = count` copy). Both hold the same value; `move $a2,$t3` is present in both. Need the loop guard to reference `count` (t3) while the terminating `slt $v0,$a0,$a2` keeps using `limit` (a2). Compiler is confirmed correct: sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float scores 5; all other available compilers score 165-1905. Structural guard changes (an added `if`) cascade into global register changes (node moves a1->a2) and are much worse. The automated Deep Permuter tried 100+ attempts across 7 agents without improvement.",
   "by": "opencode-hy4-flash-free-7",
@@ -29380,15 +29308,6 @@
   "score_before": 1145,
   "score_after": 1145,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b4d91f5f7e2a8b57f0a687641f13f9ab3630d3ede36ede9325241d0c3e4e32db"
- },
- {
-  "function": "layoutRaceHudPlayer",
-  "text": "Best verified 2175 at revision 6d781a18ffd85ef07d9b (get_candidate(base=\"saved_best\")). Verified win: L1E3C must be `if (arg0 == 0) { s0=-0x60; a1=-0x30; } else { s0=0x20; a1=-0x30; }` (2595 -> 2175); this makes the bnez/delay-slot block match exactly. Failed: `extern volatile s32 D_80093274` (3895), `*(volatile s32*)&D_80093274` reads for h and else-branch d (2305: emits lui/addiu/lw pairs where target uses plain lui/lw), explicit sign-correction `(D + ((u32)D>>31))/2` (2795), rec expression reorder/type changes (neutral 2175), caller prototype s16 args (neutral). Remaining ~47 diff rows: function-start register swap (target sll v0,a0,7 + D_80108220 in v1; mine reversed), early exit j to func+0xa0 vs +0x294 with stray a1=-0x18, missing `srl/addu/sra` sign-corrected division at L1E94, and L1F78/L1FE8 `bltzl` vs `bgez` ordering. Target reloads D_80093274 at each use with plain lui/lw, not volatile-qualified addressing.\nVolatile-qualified reads fixed the division shape but changed addressing to lui/addiu/lw pairs (score 2305); explicit arithmetic sign correction scored 2795; plain h = D/2 scores 2175 with a bare sra.\n2175 -> 2305 (volatile), 2175 -> 2795 (explicit correction); saved best remains 2175.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795993942.23208,
-  "score_before": 2595,
-  "score_after": 2175,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
  },
  {
   "function": "findLeaderAndLastPlace",
@@ -32391,15 +32310,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:c38f0c9d79e713ea30d95cf5a6a8abcaf7a4507603ee0f9f5a50f40859615659"
  },
  {
-  "function": "layoutRaceHudPlayer",
-  "text": "Best 2175 at revision 6d781a18ffd85ef07d9b. Target has 186 insns, ours 182. Remaining: prologue computes (arg0<<7)+0x320 in $v0 and loads D_80108220 into $v1 (ours reversed); target's L1F0C invalid paths branch to a separate tail entry .L800F2028 with `addiu $v0,$s0,0xA0` in the delay slot, ours jumps to shared L2024 with `addiu $a1,zero,-0x18`; L1F4C/L1FE8 blocks differ in a1 setup (`sra $a1,$v0,1` vs `sra $v1,...`). Two-tail source rewrite scored 7865 (GCC duplicated stores with branch-likely forms), so do not repeat that shape. Next: keep saved_best and target only L1F78/L1FE8 expression order or declaration types; verify whether D_80093274 must be reloaded (prior agent found caching it costs ~1000 points).\noperand order D_80108220+x; inlined rec expression; two-tail L2028 rewrite; local repairs signed_division/split_RMW/reloaded_global\nAll 2175 or worse (two-tail 7865); prologue v0/v1 swap and j-to-shared-tail persist",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796012359.508806,
-  "score_before": 2175,
-  "score_after": 2175,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
- },
- {
   "function": "func_80223ABC_code_80222D60",
   "text": "Near-match: saved_best rev d4d187e1c1fadf5a32fe = 1005, 147 insns, only 3 differing rows at tail [135-137]: target `andi $v0,$s3,0xff; bnez $v0,exit; addiu $v0,zero,1` + fallthrough `addu $v0,zero,zero`; ours `andi $s3,$s3,0xff; j exit; sltu $v0,zero,$s3`. Six explicit if-return/ternary tail forms all scored worse (1200-1520). Target keeps two distinct return-0 blocks; GCC here collapses them into a boolean. Next: compiler/profile hypothesis (try_compiler sn-n64-272-0004/-0006 or search_flags), or a source form preventing return merging.",
   "by": "opencode-hy4-flash-free-6",
@@ -33629,15 +33539,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:79075e07034e9e1783397f923467dc7c1bd9869bc4c017153f055fe81f3117ca"
  },
  {
-  "function": "layoutRaceHudPlayer",
-  "text": "Best 2175 (186 target vs 182 candidate). Target has two tail entries: .L800F2024 computes addiu $v0,$s0,0xA0 then falls into .L800F2028 stores; four invalid paths branch to .L800F2028 with that addiu in their delay slots. A goto label placed after the addiu does NOT work: GCC instead puts sh stores in the delay slots (4090). Prologue wants (arg0<<7)+0x320 in $v0 and D_80108220 load in $v1; the four expression-order variants moved registers the wrong way (2230/2370). First diff is prologue swap; then four missing delay-slot addiu copies and broad register drift in L1F78/L1FE8. No look-alike donor. Next: nested-switch rewrite (outer cases 0/1/2/3; inner D_80093274 4/6/8 and D_80096A0C[0x70] 9, 2/3/4/11, default) with a single tail.\nfour prologue expression-order variants; goto label after v=s0+0xA0 for invalid paths; baseline recheck\nprologue variants scored 2370/2230/2370/2370; goto-L2028 scored 4090; baseline best 2175 unchanged",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796018627.992046,
-  "score_before": 2175,
-  "score_after": 2175,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
- },
- {
   "function": "func_800DBB9C",
   "text": "Hard 716-byte doubly-linked free-list removal; best verified score 1915 (rev d95e9cf03e12f91dcca1), rechecked 1915 this session. This session: compiler_experiments on 5 profiles \u2014 current gcc-2.8.1-pm-sn-as 1915 (best), sn-n64-272-0001 (-G0 -mips3 -O1 [-mgas -meb -mhard-float]) 1965, gcc-2.8.1-pm 2120, gcc-2.7.2-kmc 2310. Compiler profile is NOT the blocker; do not re-suggest a compiler switch (prior 6-profile sweep agrees). Compiler-map hint is wrong for this address range. Rechecked last_diff: 188 rows, ~60 pure regalloc + 9 extra + 7 missing + 1 operand + 3 reorder. Target-specific structure still unmatched: (a) masked arg1&0xFF lives in $v1 from entry and is reused for the 8-byte stride, (b) arg0 is sign-extended into $a3 in the first beq delay slot via sll/sra, (c) hoist 0xFC/-4/-2 constants and &D_8011ACC0[off] into the 11-insn pre-loop block, (d) loop-back is `bnel $v0,$t0,loop` with sra in the delay slot (ours emits bne + extra addiu), (e) success path ends in shared `j func+0x2c4; sh $v0,6($t2)` not an inline jr $ra. Symbol/layout and global signedness already correct (target uses lh on D_80117432, lhu on D_80117434). Prior rejected: temp_a1=temp_v1*8 (2270), u32 temp_v1 (2120), clean rewrites (9755/11310).",
   "by": "opencode-hy4-flash-free-7",
@@ -34305,15 +34206,6 @@
   "score_before": 10610,
   "score_after": 10610,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:b0b0d474f5a24e484c49eb11a8ba09971aabbdde2204725697c63435680cd6c5"
- },
- {
-  "function": "layoutRaceHudPlayer",
-  "text": "Rechecked baseline 2175 (target 186 insns, ours 182; 49 differing rows: 25 register, 10 reordered, 4 inserted, 8 deleted). Three independent structural causes found, all resistant to simple fixes:\n1) Prologue: target computes (arg0<<7)+0x320 in $v0 and loads D_80108220 into $v1; ours reversed. Swapping `x + D` to `D + x` changes nothing.\n2) L1E58 division: target emits full signed /2 correction `srl $v1,$v0,31; addu $v0,$v0,$v1; sra $a1,$v0,1` inside the D>=5 else branch; ours emits plain `sra` because GCC propagates D>=5. Hoisting `h = D/2` before the test scored 2700; explicit `(D + ((u32)D>>31)) >> 1` scored 2375 \u2014 both worse. The original formulation must keep the full division without GCC's range propagation.\n3) Tail: target has two entries \u2014 .L800F2024 (addiu $v0,$s0,0xA0 then sh) and .L800F2028 (sh directly); four conditional invalid paths branch to .L2028 with that addiu in their delay slots. Explicitly computing `v = s0+0xA0` in those four paths and adding a post-addiu `Lstore` label scored 2525 (worse; flipped branch polarity, e.g. target bltz vs ours bgez).\nCompiler is sn-n64-272-0001 -O1 (correct). Prior agents tried 22 patches; best remains 2175.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796021783.875803,
-  "score_before": 2175,
-  "score_after": 2175,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
  },
  {
   "function": "func_80047F7C",
@@ -38804,15 +38696,6 @@
   "created_at": 1796049948.605789,
   "score_before": 27067,
   "score_after": 27067
- },
- {
-  "function": "layoutRaceHudPlayer",
-  "text": "Rechecked baseline 1355 (target 186, ours 182; 20 diff rows). Saved best da6971222ccfb9a84591 (also 1355 after removing the duplicate local prototype, rev 9ff367f89ec9376fc25b). This session: merging the a1=-0x18 paths into one join label scored 1405 (branch polarity inverted, bnez vs beqz); explicit signed-division correction scored 1555 (srl instead of sra). Both worse. Prior notes: 24 patches, all >=2175 under old headers; current header recheck is much better at 1355. Remaining causes: early-guard j targets +0xa0 vs +0x284, missing full sign-corrected /2 at L1E94, register drift in L1F4C/L1F78/L1FE8, and the two-entry tail.\nReplace the if/else chain at L1DF0 with a switch(c) on D_80096A0C[0x70] (cases 9, 4, 6, 8, 11, default) keeping the same goto tails; this may give the target's bnez + two delay-slot addiu shape and the shared tail entry.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796050007.7829409,
-  "score_before": 1355,
-  "score_after": 1355,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
  },
  {
   "function": "func_8003BFA0",
@@ -53312,5 +53195,122 @@
   "score_before": 300,
   "score_after": 0,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:28b635f39c6593bd593af7a9318139a69b54920768252268ce7f8413e43acf5c"
+ },
+ {
+  "function": "layoutRaceHudPlayer",
+  "text": "Caller func_800F28C4 sets only $a0; $s0 is its current record pointer and $a1 is stale. The target's fallback y=$s0+0xA0 and incoming $a1 therefore appear to be uninitialized-local register leakage, not an extra argument. Historical best 6210 has a stale u16 callee prototype and three incorrect 3-argument calls. Correcting those to the matched s32 4-argument prototype gave verified score 6695 (179 vs 186 insns). Widening var_v0/var_s0/var_a1 to s32 gave 6785. A clean switch-based rewrite gave 13125. Remaining verified mismatch at 6695 starts in mode dispatch: target beq mode,2; slti/beql; bltz; bne mode,3, whereas nested-if draft emits bne/bnez and duplicate course loads.\nKept the m2c goto/block structure, removed the stale u16 func_800F1D48 declaration, and corrected all three malformed calls to (arg0, count, 0x40, 0xA).\nVerified score 6695, 179 instructions; recovered call setup and special-count arithmetic but lost the target's beql/bltz mode-dispatch shape and has seven fewer instructions.",
+  "by": "opencode-hungerg-free-1",
+  "created_at": 1795915192.843926,
+  "score_before": 15650,
+  "score_after": 6695,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
+ },
+ {
+  "function": "layoutRaceHudPlayer",
+  "text": "No match this session. Saved candidate 206a07a161d83a9ef8c1 (historical best 6210) does not compile as-is: `u16 func_800F1D48()` is declared with no args, then called with 2 to 4 args (conflicting-types error). It also reads `saved_reg_s0` and `var_a0_2` before setting them, and assigns a pointer from an integer, so its score is not a real baseline. My stub compile (rev 9dfc9d6913e1443ca5c1) scored 18400 (2 of 186 insns) and is not a usable start. Next step: restore saved_best and rewrite from the assembly, not from this candidate. Begin with the dispatch on `D_80096A0C->0x71` (u8) at asm lines 12 to 52. Give each arm its own explicit s0 assignment (-0x60, 0x20, or the func_800F1D48 result). Declare func_800F1D48 with its real arity before compiling.",
+  "by": "claude-haiku-5",
+  "created_at": 1795938287.501708,
+  "score_before": 6695,
+  "score_after": 6695,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
+ },
+ {
+  "function": "layoutRaceHudPlayer",
+  "text": "Tried: full goto-structured rewrite following the branch tree (state labels for +0x70/+0x71 arms and D_80093274 cases) and a variant using the a1 parameter directly. Both score 7070 (61.9%), worse than saved 6210. Why moving on: no improvement in 2 of 8 compiles and the budget for no-improvement compiles is spent. Next step: make rec = (arg0<<7)+0x320+D_80108220 the first statement so the sll/addiu/lui/lw/addu order matches the entry, then retry the branch tree. The saved 6210 candidate is a stale m2c (u16 callee prototype, wrong 3-arg calls); do not restore it as the baseline.",
+  "by": "claude-haiku-4",
+  "created_at": 1795940236.016951,
+  "score_before": 6695,
+  "score_after": 6695,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
+ },
+ {
+  "function": "layoutRaceHudPlayer",
+  "text": "Best so far: 3110 (rev 12fb0660ebb3a2efe9d0), a goto-structured C that compiles cleanly with signature (s32 arg0) only; the saved 206a07a... candidate (6210) does not compile. Key facts from the asm: a1 is never set on the entry path, so the 0x78-offset store uses the caller's a1 (use an uninitialised local, not arg1). Entry: rec = ((arg0<<7)+0x320)+D_80108220; t=D_80096A0C[0x71]; t==2 -> L1F0C; t in {0,1,3} -> L1DF0; else v=s0+0xA0 store. Store block: rec+0x5E=s0+0xA0, rec+0x60=a1+0x78, rec+0x66=0x40, rec+0x68 = (D_80096A0C[0x70]==9)?0x38:0x58.\nRemaining diff (3110): the c==9 case (L1E3C). Target: `bnez a0,L1E50` with `s0=0x20` in its delay slot, fallthrough `s0=-0x60`, and `a1=-0x30` duplicated in both arms (no shared tail needed). Writing it as if/else with a1 inside each arm scored 3640; a shared-tail goto (this attempt) scored 3640 too, so the arm-local a1 shape is wrong. Also the target keeps a1 in $a1 throughout; mine picks $a2 for the -0x18 constant.\nTried: moving arg1 into a1 (+move $a2,$a1 rows, scored 4825); removing arg1 (3640 -> 3110 after the c==9 rewrite); sltiu from `c>=0 && c<3` (fixed by `if (c<3){if(c<0) goto L2024; goto L1DF0;}`).\nNext step: fix only the L1E3C block to match `bnez a0; s0=0x20; (delay) s0=-0x60; a1=-0x30` with a1 set once, then recheck the rec/x ordering (target: sll $v0 -> addiu $v0 -> lui/lw $v1 -> addu $s1,$v0,$v1, computed from $v0 not $v1).",
+  "by": "claude-haiku-7",
+  "created_at": 1795941517.427837,
+  "score_before": 6695,
+  "score_after": 3110,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
+ },
+ {
+  "function": "layoutRaceHudPlayer",
+  "text": "Not matched. Saved best 3110 (83.2%, rev 12fb0660ebb3a2efe9d0) is the one to keep. Tried: replacing the L1E3C if/else with a ternary `a1 = -0x30; s0 = (arg0 != 0) ? 0x20 : -0x60;` scored 3635, worse. The ternary yields sltiu/negu/and/ori, not the target's bnez + two delay-slot addiu. Still differing: the target computes `sll $v0,$a0,7; addiu $v0,$v0,0x320` then `lui/lw $v1,D_80108220` and `addu $s1,$v0,$v1` (rec base). Ours loads into the other register and sums in the other order. Also the target has the `d = D_80093274` load at L1E58 (rows 67-69) that is missing in the ternary version. Next step: keep the if/else at L1E3C; fix the rec operand order (`rec = D_80108220 + x` with the x computed first) and the L1E58 `d` load before the branch.",
+  "by": "claude-haiku-8",
+  "created_at": 1795942507.522971,
+  "score_before": 3110,
+  "score_after": 3110,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
+ },
+ {
+  "function": "layoutRaceHudPlayer",
+  "text": "Compiled the saved best (rev 12fb0660ebb3a2efe9d0): 3110 (83.2%), unchanged. First mismatch is at row 4: target computes `sll $v0,$a0,7; addiu $v0,$v0,0x320; lui/lw $v1,D_80108220; addu $s1,$v0,$v1` (the rec pointer sum with the base in $v1), while the candidate puts x in $v1 and the base in $v0. The L1E3C block also differs: target sets s0 via `bnez $a0` with s0=0x20 and a1=-0x30 in the delay slot, the candidate uses beqz. Tried a ternary for the L1E3C block earlier: 3635 (worse). Next step: rewrite `rec = (u8 *)(x + D_80108220)` as `rec = (u8 *)(D_80108220 + x)` to swap the addu operand order and check whether the lui/lw pair moves to $v0 first.",
+  "by": "claude-haiku-2",
+  "created_at": 1795943512.214147,
+  "score_before": 3110,
+  "score_after": 3110,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
+ },
+ {
+  "function": "layoutRaceHudPlayer",
+  "text": "Saved best 3110 at rev 12fb0660ebb3a2efe9d0 (goto-structured C). 74 diff rows: 3 opcode, 40 register, 1 branch target, 3 operand, 8 reordered, 6 inserted, 13 deleted. Target L1E3C: `bnez $a0, .L1E50; addiu $s0,$zero,0x20; addiu $s0,$zero,-0x60; j .L2024; addiu $a1,$zero,-0x30; .L1E50: j .L2024; addiu $a1,$zero,-0x30` \u2014 s0=0x20 when arg0!=0, a1 set once at the join. All local variants above were worse; addend order is semantically normalized by GCC.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795969626.48462,
+  "score_before": 3110,
+  "score_after": 3110,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
+ },
+ {
+  "function": "layoutRaceHudPlayer",
+  "text": "Best C at rev ec744eee2f9e4c10c75d. Two verified wins: (1) never cache D_80093274 in a local - target reloads it at L1E58/L1E94/L1EC8/L1F0C; (2) L1E3C must be if/else with a1=-0x30 assigned in BOTH arms (an a1-at-join form compiles branchlessly and scores 4000). Target's early-guard exits jump to .L2028 with `addiu $v0,$s0,0xA0` in the delay slot, but forcing that in C regressed to 2945 (bltz/bgez polarity flipped). Remaining 25 register rows: target's rec/x uses $v0/$v1 opposite to ours, a1 variable should be $a1 not $a2, h should be $a1. Prototype advisory: matched callee func_800F1D48 is s32(s32,s32,s16,s16); our caller declares all s32. Local repairs: signed_division / split_read_modify_write neutral at 2595; goto_run_copy 3400.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795982694.259569,
+  "score_before": 3110,
+  "score_after": 2595,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
+ },
+ {
+  "function": "layoutRaceHudPlayer",
+  "text": "Best verified 2175 at revision 6d781a18ffd85ef07d9b (get_candidate(base=\"saved_best\")). Verified win: L1E3C must be `if (arg0 == 0) { s0=-0x60; a1=-0x30; } else { s0=0x20; a1=-0x30; }` (2595 -> 2175); this makes the bnez/delay-slot block match exactly. Failed: `extern volatile s32 D_80093274` (3895), `*(volatile s32*)&D_80093274` reads for h and else-branch d (2305: emits lui/addiu/lw pairs where target uses plain lui/lw), explicit sign-correction `(D + ((u32)D>>31))/2` (2795), rec expression reorder/type changes (neutral 2175), caller prototype s16 args (neutral). Remaining ~47 diff rows: function-start register swap (target sll v0,a0,7 + D_80108220 in v1; mine reversed), early exit j to func+0xa0 vs +0x294 with stray a1=-0x18, missing `srl/addu/sra` sign-corrected division at L1E94, and L1F78/L1FE8 `bltzl` vs `bgez` ordering. Target reloads D_80093274 at each use with plain lui/lw, not volatile-qualified addressing.\nVolatile-qualified reads fixed the division shape but changed addressing to lui/addiu/lw pairs (score 2305); explicit arithmetic sign correction scored 2795; plain h = D/2 scores 2175 with a bare sra.\n2175 -> 2305 (volatile), 2175 -> 2795 (explicit correction); saved best remains 2175.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795993942.23208,
+  "score_before": 2595,
+  "score_after": 2175,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
+ },
+ {
+  "function": "layoutRaceHudPlayer",
+  "text": "Best 2175 at revision 6d781a18ffd85ef07d9b. Target has 186 insns, ours 182. Remaining: prologue computes (arg0<<7)+0x320 in $v0 and loads D_80108220 into $v1 (ours reversed); target's L1F0C invalid paths branch to a separate tail entry .L800F2028 with `addiu $v0,$s0,0xA0` in the delay slot, ours jumps to shared L2024 with `addiu $a1,zero,-0x18`; L1F4C/L1FE8 blocks differ in a1 setup (`sra $a1,$v0,1` vs `sra $v1,...`). Two-tail source rewrite scored 7865 (GCC duplicated stores with branch-likely forms), so do not repeat that shape. Next: keep saved_best and target only L1F78/L1FE8 expression order or declaration types; verify whether D_80093274 must be reloaded (prior agent found caching it costs ~1000 points).\noperand order D_80108220+x; inlined rec expression; two-tail L2028 rewrite; local repairs signed_division/split_RMW/reloaded_global\nAll 2175 or worse (two-tail 7865); prologue v0/v1 swap and j-to-shared-tail persist",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796012359.508806,
+  "score_before": 2175,
+  "score_after": 2175,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
+ },
+ {
+  "function": "layoutRaceHudPlayer",
+  "text": "Best 2175 (186 target vs 182 candidate). Target has two tail entries: .L800F2024 computes addiu $v0,$s0,0xA0 then falls into .L800F2028 stores; four invalid paths branch to .L800F2028 with that addiu in their delay slots. A goto label placed after the addiu does NOT work: GCC instead puts sh stores in the delay slots (4090). Prologue wants (arg0<<7)+0x320 in $v0 and D_80108220 load in $v1; the four expression-order variants moved registers the wrong way (2230/2370). First diff is prologue swap; then four missing delay-slot addiu copies and broad register drift in L1F78/L1FE8. No look-alike donor. Next: nested-switch rewrite (outer cases 0/1/2/3; inner D_80093274 4/6/8 and D_80096A0C[0x70] 9, 2/3/4/11, default) with a single tail.\nfour prologue expression-order variants; goto label after v=s0+0xA0 for invalid paths; baseline recheck\nprologue variants scored 2370/2230/2370/2370; goto-L2028 scored 4090; baseline best 2175 unchanged",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796018627.992046,
+  "score_before": 2175,
+  "score_after": 2175,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
+ },
+ {
+  "function": "layoutRaceHudPlayer",
+  "text": "Rechecked baseline 2175 (target 186 insns, ours 182; 49 differing rows: 25 register, 10 reordered, 4 inserted, 8 deleted). Three independent structural causes found, all resistant to simple fixes:\n1) Prologue: target computes (arg0<<7)+0x320 in $v0 and loads D_80108220 into $v1; ours reversed. Swapping `x + D` to `D + x` changes nothing.\n2) L1E58 division: target emits full signed /2 correction `srl $v1,$v0,31; addu $v0,$v0,$v1; sra $a1,$v0,1` inside the D>=5 else branch; ours emits plain `sra` because GCC propagates D>=5. Hoisting `h = D/2` before the test scored 2700; explicit `(D + ((u32)D>>31)) >> 1` scored 2375 \u2014 both worse. The original formulation must keep the full division without GCC's range propagation.\n3) Tail: target has two entries \u2014 .L800F2024 (addiu $v0,$s0,0xA0 then sh) and .L800F2028 (sh directly); four conditional invalid paths branch to .L2028 with that addiu in their delay slots. Explicitly computing `v = s0+0xA0` in those four paths and adding a post-addiu `Lstore` label scored 2525 (worse; flipped branch polarity, e.g. target bltz vs ours bgez).\nCompiler is sn-n64-272-0001 -O1 (correct). Prior agents tried 22 patches; best remains 2175.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796021783.875803,
+  "score_before": 2175,
+  "score_after": 2175,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
+ },
+ {
+  "function": "layoutRaceHudPlayer",
+  "text": "Rechecked baseline 1355 (target 186, ours 182; 20 diff rows). Saved best da6971222ccfb9a84591 (also 1355 after removing the duplicate local prototype, rev 9ff367f89ec9376fc25b). This session: merging the a1=-0x18 paths into one join label scored 1405 (branch polarity inverted, bnez vs beqz); explicit signed-division correction scored 1555 (srl instead of sra). Both worse. Prior notes: 24 patches, all >=2175 under old headers; current header recheck is much better at 1355. Remaining causes: early-guard j targets +0xa0 vs +0x284, missing full sign-corrected /2 at L1E94, register drift in L1F4C/L1F78/L1FE8, and the two-entry tail.\nReplace the if/else chain at L1DF0 with a switch(c) on D_80096A0C[0x70] (cases 9, 4, 6, 8, 11, default) keeping the same goto tails; this may give the target's bnez + two delay-slot addiu shape and the shared tail entry.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796050007.7829409,
+  "score_before": 1355,
+  "score_after": 1355,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
  }
 ]
