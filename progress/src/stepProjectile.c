@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 s32 projectObjectToScreen(void *, M2C_UNK *, void *, void *, void *);
 s32 findNearestObjectHit(void *, void *);
 M2C_UNK func_80051E08(void *);
-M2C_UNK func_800D5158(void *);
+M2C_UNK resolveMoverSurfaceHit(void *);
 
 /* Advances one projectile: moves it by its velocity (unless skipMotion), updates its screen position, and checks for a hit against owner's nearest object within range; returns the hit flag. */
 s32 stepProjectile(void *projectile, void *owner, s32 skipMotion, s32 deactivateOnMiss) {
@@ -42,7 +42,7 @@ s32 stepProjectile(void *projectile, void *owner, s32 skipMotion, s32 deactivate
     do { do { M2C_FIELD(projectile, s32 *, 0x14) = (s32) ((s32) M2C_FIELD(projectile, s32 *, 4) >> 8); } while (0); } while (0);
     posBlock = projectile + 0x10;
     if (M2C_FIELD(projectile, u8 *, 0x45) == 1) {
-        do { do { func_800D5158(projectile); } while (0); } while (0);
+        do { do { resolveMoverSurfaceHit(projectile); } while (0); } while (0);
         posBlock = projectile + 0x10;
     }
     hitDist = findNearestObjectHit(posBlock, owner) << 8;
