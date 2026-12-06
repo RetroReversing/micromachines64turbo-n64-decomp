@@ -1,18 +1,19 @@
-extern u8 D_800270E0[12];
-extern u8 D_800270EC[20];
+extern u8 raceTimeBlankString[12];
+extern u8 raceTimeFormat[20];
 extern void copyString(u8 *arg0, u8 *arg1);
 extern s32 sprintf(u8 *s, u8 *fmt, ...);
 
-void formatRaceTime(s32 arg0, u8 *arg1) {
-    s32 s, q, r, m;
-    if (arg0 == 0x7FFFFFFF) {
-        copyString(arg1, D_800270E0);
+/* Formats a race time given in hundredths of a second as minutes.seconds.hundredths into buf, or copies a blank placeholder when the time is unset (0x7FFFFFFF). */
+void formatRaceTime(s32 timeHundredths, u8 *buf) {
+    s32 hundredths, minutes, seconds, totalSeconds;
+    if (timeHundredths == 0x7FFFFFFF) {
+        copyString(buf, raceTimeBlankString);
         return;
     }
-    m = arg0 / 100;
-    s = arg0 % 100;
-    arg0 = m;
-    q = arg0 / 60;
-    r = arg0 % 60;
-    sprintf(arg1, D_800270EC, q, (u8)r, (u8)s);
+    totalSeconds = timeHundredths / 100;
+    hundredths = timeHundredths % 100;
+    timeHundredths = totalSeconds;
+    minutes = timeHundredths / 60;
+    seconds = timeHundredths % 60;
+    sprintf(buf, raceTimeFormat, minutes, (u8)seconds, (u8)hundredths);
 }
