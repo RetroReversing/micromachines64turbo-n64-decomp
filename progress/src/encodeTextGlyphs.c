@@ -4,8 +4,8 @@ inline static u8 __repair_inline(u8 a)
 }
 
 s32 stringLength(u8 *);
-s32 func_802388E0_code_8022EED0(u8);
-void *func_802389F8_code_8022EED0(u8 *arg0, void *arg1)
+s32 charToGlyphIndex(u8);
+void *encodeTextGlyphs(u8 *arg0, void *arg1)
 {
     u32 temp;
   u8 __repair_call_argument;
@@ -25,7 +25,7 @@ void *func_802389F8_code_8022EED0(u8 *arg0, void *arg1)
     var_s3 += 1;
     __repair_call_argument = temp_a0;
     {
-      temp_a0 = func_802388E0_code_8022EED0(__repair_call_argument);
+      temp_a0 = charToGlyphIndex(__repair_call_argument);
     }
     if ((u16)temp_a0)
     {

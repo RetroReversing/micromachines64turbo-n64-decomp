@@ -19,7 +19,7 @@ s32 func_80034F2C(M2C_UNK, s32, M2C_UNK, void *, s32, s32); /* extern */
 s32 func_80035234(M2C_UNK, s32, M2C_UNK, s32);      /* extern */
 M2C_UNK func_8005957C(void *, M2C_UNK *, M2C_UNK);  /* extern */
 M2C_UNK func_802305E4_code_8022EED0(s32, M2C_UNK, M2C_UNK); /* extern */
-M2C_UNK func_802389F8_code_8022EED0(s32, M2C_UNK *); /* extern */
+M2C_UNK encodeTextGlyphs(s32, M2C_UNK *); /* extern */
 extern M2C_UNK D_80247ED0;
 
 /* Writes one save slot record: checks the inputs, stores the record's block count (size in 256-byte units) in its header, copies the 64-byte header buffer, then writes the data in 0x200-byte blocks. Returns 0 on success. */
@@ -31,7 +31,7 @@ s32 writeSaveSlotRecord(s32 arg0, M2C_UNK arg1, M2C_UNK arg2, void *dataBuffer, 
         return 0;
     }
     M2C_FIELD(slotRecord, u8 *, 3) = (u8) ((u32) (dataSize + 0x2FF) >> 8);
-    func_802389F8_code_8022EED0(headerId, &D_80247ED0);
+    encodeTextGlyphs(headerId, &D_80247ED0);
     func_8005957C(slotRecord + 4, &D_80247ED0, 0x40);
     func_802305E4_code_8022EED0(arg0, arg1, arg2);
     if (func_80035234(arg2, arg0, arg1, M2C_FIELD(slotRecord, u8 *, 3) << 8) != 0) {

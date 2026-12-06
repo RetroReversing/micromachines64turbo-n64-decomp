@@ -1,6 +1,6 @@
 extern char D_80247A40[], D_80247A42[];
 extern u16 D_80247A4C[];
-u16 func_802388E0_code_8022EED0(s32 c) {
+u16 charToGlyphIndex(s32 c) {
     s32 key = c;
     int group = 0;
     int bias = 0;

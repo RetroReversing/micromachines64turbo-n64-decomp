@@ -5857,7 +5857,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
  },
  {
-  "function": "func_802389F8_code_8022EED0",
+  "function": "encodeTextGlyphs",
   "text": "Matched (score 0). Key repairs: (1) declare the callee-result local temp_a0 as u32 (not s32/u16) so `>>8` is srl and the low 16-bit test is andi; (2) write the two output bytes as separate offset-0 stores with `var_s1 = var_s1 + 1` between them, not two offsets then +=2; (3) the final repair was changing `unsigned short temp` (loaded from *src) to `u32 temp` \u2014 this alone moved the call result from $a0 to $v1 and produced a byte-exact match. Keep the `__repair_inline`, `__fence_var_s1` and nested braces: they preserve the needed register allocation.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795902892.5181491,
@@ -6683,7 +6683,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:86c1a28ad9d6ab4a20be5b189bb8dc0d67f25f3c21b9a29cdda20abf77922f8b"
  },
  {
-  "function": "func_802388E0_code_8022EED0",
+  "function": "charToGlyphIndex",
   "text": "Char-class lookup (ctype-like: ranges 0x20-0x2F, 0x30-0x39, 0x3A-0x40, 0x41-0x5A, 0x5B-0x60, 0x61-0x7A, 0x7B-0x7E, else 0x3F) returning u16 via table D_80247A4C/D_80247A40/D_80247A42. Target copies arg to $a1 as the char and uses $a0 as temp for the first range; every range test is 'addiu t,c,-K; andi 0xff; sltiu; beqz' chained with a 'j' to a shared tail. Best under sn profile 3770; under gcc-2.7.2-kmc -O1 -g best 4050 (u8 c) and 4085 (s32 c with (u8)(arg0-0x20)). Both failed to reproduce the a1=c / v1=class / a2=group register roles. Next step: keep the char in a1 by writing the test as `s32 c = arg0` with all range tests written against c (no u8 cast on the first test), and let the group index a2 be set in the same branches.",
   "by": "claude-haiku-5",
   "created_at": 1795913476.5798771,
@@ -12880,7 +12880,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:64fc391a4ca48c655d0901492f71e4e89ca23ce60d55735c8b42949c878f99c7"
  },
  {
-  "function": "func_802388E0_code_8022EED0",
+  "function": "charToGlyphIndex",
   "text": "No match this claim. Saved best stays 790 (permuter draft). Two clean rewrites scored worse: a direct if/else-chain with u8 range tests scored 2735 (default profile) and 1685 under gcc-2.7.2-kmc -mgp32 -mfp32 -O1 -g; a variant with a `t = cls & 0xFF` temp scored 2695. Remaining differences in the best rewrites: target keeps the char in $a1 and uses $a0 as scratch for range tests, and the table branch is `beqz` on the masked class (`andi $v1,$v1,0xff; beqz $v1`), while the rewrites emit `bnel` on the unmasked class. Next step: start from saved_best (get_candidate base=saved_best) and only change the class-mask/branch shape (`s32 cls8 = cls & 0xFF; if (cls8 == 0)` before the table call), or run permuter-style register shuffles on the 790 draft under the -g profile.",
   "by": "claude-haiku-8",
   "created_at": 1795922455.148382,
@@ -14164,7 +14164,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4c5484f18a401d1c6e15482db54c528e562cb59a43998c0df4faead8b1508032"
  },
  {
-  "function": "func_802388E0_code_8022EED0",
+  "function": "charToGlyphIndex",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this claim; released unworked to free it. The draft at revision 2cb711cb2b31e1751479 has undeclared-array compile errors (D_80247A40/D_80247A42 appear without a declaration at the point of use, and the candidate has a leftover `named_sum` variable). Next step: under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g the saved 605 was reached earlier; start from that source via try_compiler rather than the default profile, then fix the range-test order (target uses $a0 as scratch for the first range test).",
   "by": "claude-haiku-7",
   "created_at": 1795930667.303456,
@@ -14836,7 +14836,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e78251bf819a8fe772be0a4be67ac92f857fa5205cdf33e8758dd8aa26c0fcbc"
  },
  {
-  "function": "func_802388E0_code_8022EED0",
+  "function": "charToGlyphIndex",
   "text": "Clean if/else-if rewrite (classifier chain on (u8)(c-K) < N, returns 0 for out-of-range, table lookup via D_80247A4C when v1!=0, else D_80247A40/D_80247A42 with a2*4 offset) scores 1675 under the default profile, worse than saved best 790. Both s32 arg copy and plain arg0 give 1675 with identical diff. Remaining diff: target copies arg0 into $a1 and uses $a0 as scratch for the range tests; the compiler puts the range value in $v0 and v1 is the class. Next step: try_local_repairs on the 790 permuter draft (saved best), or try the clean version under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g as the earlier note suggests.",
   "by": "claude-haiku-1",
   "created_at": 1795932340.2957492,
@@ -17381,7 +17381,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b9d8cb3084299bafd9b9ca8c26709184b3b932d5ef9ce6b3f41e8d84556d6546"
  },
  {
-  "function": "func_802388E0_code_8022EED0",
+  "function": "charToGlyphIndex",
   "text": "Saved_best (score 790 under the function's assigned profile, revision 2cb711cb2b31e1751479) is the goto-chain draft; keep its odd structure (`block_14:` label inside the final if body, `arg0 = arg0_in; arg0_in = 0;`) \u2014 moving the label out or using a plain if/else chain changes every branch to `bnel` and scores 2075\u20133055. Verified improvements under sn-n64-272-0001 / gcc-2.7.2-kmc: change the first table load to `*(u16 *)(D_80247A4C + ...)` (char-pointer deref emitted lbu/lb instead of target's lhu): 790\u2192595 (SN64), 605\u2192605 (KMC with cast). Restoring the `var_a2 = 0;` in the second if (an automatic repair deleted it during compile_and_diff) is required for that 595. Tried and rejected: using arg0_in in the first range test (800), swapping initial assignment order (800), inverting the final condition / moving return 0 (1220+), adding an explicit else (595, no change), u32 temporary for the mask (no change), ido/gcc-2.8.1/sn-n64-281 profiles (worse), try_local_repairs variants (equal or much worse). Remaining diff at 595: target `move $a1,$a0; move $a2,$zero; addiu $a0,$a0,-0x20` (first test in $a0) vs ours `move $a2,$zero; move $a1,$a0; addiu $v0,$a1,-0x20`; target tail `bnez $v0, block_14; addiu $v1,$zero,0x3F; j exit; move $v0,$zero` vs ours `beqz $v0, exit-path`; target `lhu $a0` + `andi $v0,$a0,0xffff` vs ours `lhu $v0` + nop; table-2 accumulator in $a0 vs ours $v0. Advise next agent to attack the first-test register/bneZ tail structurally, not by rewriting the whole chain.\ngoto-chain source with u16 cast (595 under SN64), assignment-order swaps, arg0_in in first test, tail inversion, compiler sweep, local repairs.\n595 \u2192 unchanged for equivalent variants; 800/1220/2075+ for structural rewrites. No exact match.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795939003.4760451,
@@ -17903,7 +17903,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d8061e38f1f8932b96c558b83f741b849a789fe6f3b880319dc8cd07b5567872"
  },
  {
-  "function": "func_802388E0_code_8022EED0",
+  "function": "charToGlyphIndex",
   "text": "Best 595 (rev 58b0ca145964dafdc123), improved from 790 by casting the D_80247A4C table access to `u16 *` (lbu -> lhu). Keep `block_14:` INSIDE the final `if ((u32)((arg0-0x7B)&0xFF) < 4U)` body and keep the `goto block_14;` classifier chain plus `arg0 = arg0_in; arg0_in = 0;` oddity \u2014 every attempt to move that label out (including inverting to `>= 4U` with an early return, and `if (1)` wrappers) regressed to 1540 with `bnel` branches. Also failed: swapping init order (605), a `c = arg0` copy rewrite using `c` in the lookups (860), local repairs (595 identical / 7245), and compiler profiles (gcc-2.7.2-kmc -g 605, plain 645, gcc-2.8.1-pm 1175, -O2 1840). Remaining 22 diff rows: 2 opcode (`bnez $v0,0xb8` target vs `beqz $v0,0xdc` at the final check; target keeps `andi $v0,$a0,0xffff` in the j delay slot, candidate has nop), 15 register, 1 operand, 4 reordered. Start of function: target emits `move a1,a0; move a2,zero; addiu a0,a0,-0x20; andi a0; sltiu a0; beqz a0`; candidate emits `move a2,zero; move a1,a0; addiu v0,a1,-0x20; ...`.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795940511.915947,
@@ -25948,7 +25948,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ac0a7d72dd739da38a42e3875b32d31b7e98ec8010510e59d0910e2512076d45"
  },
  {
-  "function": "func_802388E0_code_8022EED0",
+  "function": "charToGlyphIndex",
   "text": "Best stays 595 at rev 58b0ca14. Target: first range test in $a0 (addiu $a0,$a0,-0x20), var_a2 in $a2, arg0 copy in $a1, final classifier uses bnez into block_14 with j return0 before it. Candidate 595 has var_a2 in $a2 and arg0 in $a1 correct, but first test in $v0 from $a1, and final uses beqz. Tried and worse: reordering setup moves (605); using arg0_in in first test with/without `arg0_in=0` (605/2170); single parameter throughout (605, var_a2 lands in $a0); moving block_14 out with goto+early return (1540, bnel explosion); local repair families and narrowing/mask variants (no gain). Need a source form that gives the first test $a0 and keeps var_a2 in $a2.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795977731.034473,
@@ -28652,7 +28652,7 @@
   "score_after": 1630
  },
  {
-  "function": "func_802388E0_code_8022EED0",
+  "function": "charToGlyphIndex",
   "text": "Best 595 at rev 58b0ca145964dafdc123. Residual (22 diff rows): target emits `move $a1,$a0` then `move $a2,$zero`, first range test computed in $a0; ours emits setup moves reversed and first test in $v0 from $a1. Target final classifier is `bnez $v0, block_14; addiu $v1,0x3F; j return0; move $v0,0`; ours uses `beqz $v0, return0`. Target tail accumulates in $a0 with $v0 as index and keeps `andi $v0,$a0,0xFFFF` in the j delay slot; ours uses $v0 as accumulator and $a0 as index, with a nop. Block_14 label MUST stay inside the final `if ((u32)((arg0-0x7B)&0xFF)<4U)` body: replacing it with `if(cond) goto block_14; return 0; block_14: ...` regressed to 1540 (branch-likely bnel + shifted delay slots). A clean single-parameter source regressed to 1040 (var_v1\u2192$v1, var_a2\u2192$a0, arg0 copy\u2192$v1). Keeping `arg0_in`/`arg0` split plus `arg0_in=0` is what preserves the good $a1/$a2/$v1 allocation. Compiler variants: gcc-2.7.2-kmc 645, gcc-2.8.1-pm-sn-as 1165, sn-n64-272-0004 1840, sn-n64-272-0001-as0004 595. try_local_repairs families local_weight_ladder/address_taken_local/array_address_rebase gave no improvement.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1795995129.0145879,
@@ -30826,7 +30826,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
  },
  {
-  "function": "func_802388E0_code_8022EED0",
+  "function": "charToGlyphIndex",
   "text": "Best rev 58b0ca145964dafdc123, score 595, 70/70 insns. Residual 22 rows: setup order `move $a1,$a0` before `move $a2,$zero` and first test on $a0 (target) vs reversed and test on $v0 from $a1 (draft); final test `bnez $v0,joint; addiu $v1,0x3F; j return0; move $v0,0` vs `beqz $v0,return0`; joint/alt blocks compute in $a0 then `andi $v0,$a0,0xffff` vs draft computing in $v0 with nop. The arg0_in/arg0 copy-plus-zero artifact is load-bearing for allocation. Deep Permuter and 4 agents have hit this same 595 diff ~10 times.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1796009770.459848,
@@ -32439,7 +32439,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
  },
  {
-  "function": "func_802388E0_code_8022EED0",
+  "function": "charToGlyphIndex",
   "text": "Score 595 (70/70 insns) is inherited and rechecked best; no improvement found. Target RA: arg0 spill in $a1, var_a2 in $a2, var_v1 in $v1; first range test from parameter in $a0, later tests from $a1 spill. Target last test bnez->joint with v1=0x3F in delay slot, inline j-return0/move-v0,zero; joint lhu result in $a0 with andi v0,a0,0xffff in j delay slot; else path offset in $v0, result in $a0. Current candidate has beqz->return0, j/nop joint delay slot, lhu into $v0, sll a0,a2,2. Tried: setup-statement swap (605, moved var_a2 to $a0); first test on arg0_in with dead store removed (605, coalesced into $a1); same with var_a2=0 first (595, setup order still reversed); moving block_14 outside final if (1220, bnel instead of beqz). Do not repeat unchanged.",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1796017491.942656,
@@ -36656,7 +36656,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
  },
  {
-  "function": "func_802388E0_code_8022EED0",
+  "function": "charToGlyphIndex",
   "text": "Saved best 595 (rev 58b0ca14) uses the odd `named_sum = temp_v1 + 0x1F` comma-expression assignment in the lhu index \u2014 removing it scores 840. Target reg map: a1=arg0 spill, a2=class index (0/1/2), v1=offset code (1/0xB/0x25/0x3F), a0 used for range-test scratch. Target: first test computes arg0-0x20 in $a0; later tests in $v0; last test `bnez $v0,joint` with `j return0; move v0,zero` fall-through; joint `beqz $v1`, lhu into $a0, `andi v0,a0,0xffff` in the j delay slot.\nMoving var_v1=0x3F inside the last if (still 595); clean if/else chain (1580); removing named_sum (840); local repair families (595/595/7245)\nNo source improved on 595; all structural rewrites regressed to 840-1580",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1796041984.673454,
@@ -55444,5 +55444,14 @@
   "score_before": 260,
   "score_after": 260,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf6163a090520fd75659158d2a3528eb395c3b752cba781f86e67aea254c30c0"
+ },
+ {
+  "function": "func_800FBB68_code_800F784C",
+  "text": "Rechecked 1400. First mismatch is getPadPressedBits result in s0 rather than s1; most differences are registers. Three adjacent declaration moves emitted identical output, moving stack struct end worsened to 1406, and using temp_s4 in place for +0x37 scored 1405 (regional improvement).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796538343.3914502,
+  "score_before": 1400,
+  "score_after": 1400,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
  }
 ]
