@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 
 s32 func_8002B4BC();
 s32 func_80038600();
-s32 func_80045924();
+s32 queueActiveSlotsForSort();
 s32 func_80046518();
 s32 func_80047250();
 s32 buildRotationMatrix();
@@ -69,7 +69,7 @@ void drawSceneFrame(void) {
     func_8012DFA0(origin.rotMatrix);
     func_800DFA98();
     func_80046518(origin.rotMatrix);
-    func_80045924();
+    queueActiveSlotsForSort();
     func_800E26C0();
     func_800E26F8();
     func_80130EA8();
