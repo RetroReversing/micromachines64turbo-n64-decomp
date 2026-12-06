@@ -1,23 +1,23 @@
 extern char gHudSlots[];
-/* ORs the flag bytes of the 20 entries of HUD slot slotIndex into the low byte, returning the combined byte. */ s32 orHudSlotFlags(s32 slotIndex)
+/* Returns the byte slotIndex ORed with the 20 bytes of HUD slot slotIndex. */ /* ORs the flag bytes of the 20 entries of HUD slot slotIndex into the low byte, returning the combined byte. */ s32 orHudSlotFlags(s32 slotIndex)
 {
-  unsigned char flags;
+  unsigned char combined;
   s32 remaining;
   char *slotByte;
-  flags = slotIndex;
+  combined = slotIndex;
   if (1)
   {
   }
-  remaining = flags & 0xFF;
+  remaining = combined & 0xFF;
   slotByte = (remaining * 0x24) + gHudSlots;
   remaining = 0x14;
   do
   {
-    flags |= *((u8 *) slotByte);
+    combined |= *((u8 *) slotByte);
     remaining -= 1;
     slotByte += 1;
   }
   while (remaining != 0);
-  return flags & 0xFF;
+  return combined & 0xFF;
 }
 
