@@ -16,13 +16,13 @@ extern s32 D_800BBE34;
 extern s32 D_800BD0A0;
 extern s32 D_80228350_code_80222D60;
 
-void func_802231C8_code_80222D60(void) {
-    s32 temp_s0;
+/* Sets up the player-select menu: row panels, the row count from the menu result, the screen animations, then the header text for the current screen mode. */ void initPlayerSelectScreen(void) {
+    s32 rowCount;
     s32 var_s1;
-    s32 var_a0;
-    s32 var_a1;
-    u8 temp_v1;
-    s8 *p;
+    s32 textArg;
+    s32 textY;
+    u8 screenMode;
+    s8 *rowCountPtr;
     s32 baseAddr;
 
     *(s32 *) 0x80228350 = 0xFFFF;
@@ -37,40 +37,40 @@ void func_802231C8_code_80222D60(void) {
     } while (var_s1 < 7);
     initHudPanel(&D_800BBB70, 3, 2, 0, -0xA0, -0x46, 0x130U, 0xCU);
     func_802248D4_code_80222D60(&D_800BBDF8, (s32) &D_800BD0A0, 3, 0, 0U, 0xAAU, 0x74, 0x58, 0x38, 0x18);
-    var_a0 = (s32) gameState;
+    textArg = (s32) gameState;
     {
         s32 idx = (s32)D_80096B10 * 0x10;
-        s32 addr = var_a0 + idx;
+        s32 addr = textArg + idx;
         s32 prod = (*(u8 *)(addr + 0x298A) * 0x510);
         s32 withA8 = prod + 0xA8;
-        temp_s0 = func_800E8F1C(withA8 + var_a0);
+        rowCount = func_800E8F1C(withA8 + textArg);
     }
-    p = (s8 *) &D_800BBE34;
-    *p = temp_s0;
+    rowCountPtr = (s8 *) &D_800BBE34;
+    *rowCountPtr = rowCount;
     *((u8 *) gameState + 0x2950) = 0;
     {
-        s8 *q = p - 4;
-        *q = 0;
+        s8 *clearedPtr = rowCountPtr - 4;
+        *clearedPtr = 0;
     }
-    startMenuAnim(p - 2, 2, 0xF, 0, 0x140, 0, 1);
-    startMenuAnim(p - 3, 2, 0xF, 0, 0x140, 0, 1);
+    startMenuAnim(rowCountPtr - 2, 2, 0xF, 0, 0x140, 0, 1);
+    startMenuAnim(rowCountPtr - 3, 2, 0xF, 0, 0x140, 0, 1);
     playSfx(9);
-    temp_v1 = *((u8 *) gameState + 0x70);
-    switch (temp_v1) {
+    screenMode = *((u8 *) gameState + 0x70);
+    switch (screenMode) {
     case 1:
-        var_a0 = getHudString(0x77);
-        var_a1 = 0x12;
-        setHudText(var_a0, var_a1, 0);
+        textArg = getHudString(0x77);
+        textY = 0x12;
+        setHudText(textArg, textY, 0);
         return;
     case 0:
-        var_a0 = getHudString(0x79);
-        var_a1 = 0x11;
-        setHudText(var_a0, var_a1, 0);
+        textArg = getHudString(0x79);
+        textY = 0x11;
+        setHudText(textArg, textY, 0);
         return;
     case 2:
-        var_a0 = getHudString(0x7A);
-        var_a1 = 0x17;
-        setHudText(var_a0, var_a1, 0);
+        textArg = getHudString(0x7A);
+        textY = 0x17;
+        setHudText(textArg, textY, 0);
         return;
     default:
         return;
