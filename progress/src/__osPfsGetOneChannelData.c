@@ -63,7 +63,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_800C6A00;
+extern M2C_UNK osPifRam;
 
 void __osPfsGetOneChannelData(s32 arg0, void *arg1) {
     struct { u8 bytes[6]; } __repair_channel;
@@ -71,7 +71,7 @@ void __osPfsGetOneChannelData(s32 arg0, void *arg1) {
     s32 var_v1;
     u32 temp_v0;
 
-    var_a2 = (u8 *)&D_800C6A00;
+    var_a2 = (u8 *)&osPifRam;
     for (var_v1 = 0; var_v1 < arg0; var_v1++) {
         var_a2++;
     }

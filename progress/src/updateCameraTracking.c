@@ -5,7 +5,7 @@ s32 func_800E4B6C(s32 *);
 s32 func_802345E8_code_8022EED0(f32 *);
 void *getFlyCameraTarget(void);
 s32 func_80236DE4_code_8022EED0();
-extern s8 D_80100668;
+extern s8 sequenceTweenBusy;
 extern s8 D_80100669;
 extern s8 D_8010066A;
 extern s32 leashRadius;
@@ -95,14 +95,14 @@ inline static s8 *inline_fn()
         cameraOffset[2] = (s32) targetPos[2];
     }
     if (D_802440A4 == 0) {
-        D_80100668 = 0;
+        sequenceTweenBusy = 0;
         D_80100669 = 1;
         D_8010066A = 0;
         leashRadius = 0x14;
         func_800E4640(camera, cameraOffset[0], cameraOffset[1], cameraOffset[2]);
     } else if (D_802440A4 == 2) {
         func_800E4950(1, 1);
-        D_80100668 = 0;
+        sequenceTweenBusy = 0;
         D_80100669 = 1;
         D_8010066A = 1;
         leashRadius = 0xA;

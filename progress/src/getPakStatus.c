@@ -4,7 +4,7 @@
 /* identical to __osPfsSelectBank in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
 /* adapted from similar verified C in getPakStatus in V-RALLY-PAL (matched), with its names changed by decompdecomp */
 extern s8 D_8009A3D4;
-extern u8 D_800C6A00;
+extern u8 osPifRam;
 extern s32 __osSiRawStartDma(s32, void *);
 extern s32 __osPfsRequestOneChannel(s32);
 extern s32 __osPfsGetOneChannelData(s32, void *);
@@ -24,7 +24,7 @@ s32 getPakStatus(s32 mq, s32 channel)
   timeout = 250;
   D_8009A3D4 = timeout;
   __osPfsRequestOneChannel(channel);
-  buf = &D_800C6A00;
+  buf = &osPifRam;
   __osSiRawStartDma(1, buf);
   osRecvMesg(mq, msg, 1);
   result = __osSiRawStartDma(0, buf);

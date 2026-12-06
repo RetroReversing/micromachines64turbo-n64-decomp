@@ -13,16 +13,16 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK followLeashTarget();                            /* extern */
-M2C_UNK func_800E4974(s32, s32, s32, s32, s32);     /* extern */
-extern u8 D_80100668;
+M2C_UNK startSequenceTween(s32, s32, s32, s32, s32);     /* extern */
+extern u8 sequenceTweenBusy;
 extern u8 D_80100669;
 extern u8 D_8010066B;
 extern s32 D_80125350;
 extern s32 D_80125358;
 
 void func_800E4640(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
-    if (D_80100668 != 0) {
-        func_800E4974(arg1, arg2, arg3, D_80125358, D_80125350);
+    if (sequenceTweenBusy != 0) {
+        startSequenceTween(arg1, arg2, arg3, D_80125358, D_80125350);
         return;
     }
     do { if (D_80100669 == 0) {

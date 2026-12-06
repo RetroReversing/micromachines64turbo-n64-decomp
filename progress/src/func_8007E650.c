@@ -77,7 +77,7 @@ typedef struct {
     u8  errno;
 } OSContStatus;
 
-extern u8 D_800C6A00[];
+extern u8 osPifRam[];
 extern u8 D_800C68AC;
 
 void func_8007E650(u8 *pattern, OSContStatus *data)
@@ -87,7 +87,7 @@ void func_8007E650(u8 *pattern, OSContStatus *data)
     int i;
     u8 bits = 0;
 
-    ptr = D_800C6A00;
+    ptr = osPifRam;
 
     for (i = 0; i < D_800C68AC; i++, ptr += sizeof(requestformat), data++) {
         requestformat = *((__OSContRequesFormat *)ptr);

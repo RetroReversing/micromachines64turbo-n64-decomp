@@ -11,7 +11,7 @@ s32 func_800D3EE8();
 s32 func_800D3F68();
 s32 func_800E4120(s32 *, s16, s16, s16, s32);
 s32 func_800E428C(s32 *, s16, s16, s16);
-s32 func_800E4974();
+s32 startSequenceTween();
 extern s32 D_80093264[];
 extern u8 altSoundMode;
 extern s32 raceHudPage;
@@ -79,12 +79,12 @@ void runSequenceStep(void)
         *((s16 *) (((char *) (&D_80125298)) + 0x5C)) = 0x2710;
         return;
       }
-        func_800E4974(*((s16 *) (((char *) temp_s3) + 2)), *((s16 *) (((char *) temp_s3) + 4)), *((s16 *) (((char *) temp_s3) + 6)), 0, (s32) (*((s16 *) (((char *) temp_s3) + 8))));
+        startSequenceTween(*((s16 *) (((char *) temp_s3) + 2)), *((s16 *) (((char *) temp_s3) + 4)), *((s16 *) (((char *) temp_s3) + 6)), 0, (s32) (*((s16 *) (((char *) temp_s3) + 8))));
         D_80100669 = 0;
         return;
 
       case 1:
-        func_800E4974((*((s16 *) (((char *) temp_s3) + 2))) + (*((s32 *) (((char *) (&D_80125298)) + 0))), (*((s16 *) (((char *) temp_s3) + 4))) + (*((s32 *) (((char *) (&D_80125298)) + 8))), (*((s16 *) (((char *) temp_s3) + 6))) + (*((s32 *) (((char *) (&D_80125298)) + 8))), 0, (s32) (*((s16 *) (((char *) temp_s3) + 8))));
+        startSequenceTween((*((s16 *) (((char *) temp_s3) + 2))) + (*((s32 *) (((char *) (&D_80125298)) + 0))), (*((s16 *) (((char *) temp_s3) + 4))) + (*((s32 *) (((char *) (&D_80125298)) + 8))), (*((s16 *) (((char *) temp_s3) + 6))) + (*((s32 *) (((char *) (&D_80125298)) + 8))), 0, (s32) (*((s16 *) (((char *) temp_s3) + 8))));
         return;
 
       case 2:
@@ -206,7 +206,7 @@ void runSequenceStep(void)
         D_80100669 = 0;
         {
           s32 param = *((s16 *) (((char *) temp_s3) + 8));
-          func_800E4974(sp20[0], sp20[1], sp20[2], 1, param);
+          startSequenceTween(sp20[0], sp20[1], sp20[2], 1, param);
         }
         return;
       }
@@ -242,7 +242,7 @@ void runSequenceStep(void)
         var_a1 = (s32) (*((s16 *) (((char *) temp_s3) + 4)));
         var_a2 = (s32) (*((s16 *) (((char *) temp_s3) + 6)));
       {
-        func_800E4974(var_a0, var_a1, var_a2, 1, *((s16 *) (((char *) temp_s3) + 8)));
+        startSequenceTween(var_a0, var_a1, var_a2, 1, *((s16 *) (((char *) temp_s3) + 8)));
         return;
       }
 

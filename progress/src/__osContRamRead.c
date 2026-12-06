@@ -17,9 +17,9 @@ typedef struct {
     u8 data[32];
     u8 datacrc;
 } __OSContRamReadFormat;
-extern u8 D_800C68F0;
-extern s32 D_8009A3C0;
-extern OSPifRam D_800C6A00;
+extern u8 contLastCmd;
+extern s32 contLastChannel;
+extern OSPifRam osPifRam;
 s32 __osContAddressCrc(u32);
 u8 __osContDataCrc(void *);
 s32 func_800774C4();
@@ -30,7 +30,7 @@ u32 getPakStatus();
 s32 osRecvMesg(s32, s32, s32);
 
 /* Reads one 32-byte block from controller-pak RAM at 'address' into 'buffer',
- * building the PIF command block in D_800C6A00 (reused when the same channel
+ * building the PIF command block in osPifRam (reused when the same channel
  * was used last). Retries up to 3 times on a bad data CRC, then returns the
  * result (0 ok, 1 error, 4 retry exhausted, or the error from getPakStatus). */
 u32 __osContRamRead(s32 mq, s32 channel, u16 address, s32 buffer)
@@ -41,16 +41,16 @@ u32 __osContRamRead(s32 mq, s32 channel, u16 address, s32 buffer)
     s32 tries;
 
     res = 0;
-    cmd = (u8 *)&D_800C6A00;
+    cmd = (u8 *)&osPifRam;
     tries = 2;
     func_800774C4();
-    if (D_800C68F0 != 2 || D_8009A3C0 != channel) {
-        D_800C68F0 = 2;
-        D_8009A3C0 = channel;
+    if (contLastCmd != 2 || contLastChannel != channel) {
+        contLastCmd = 2;
+        contLastChannel = channel;
         for (i = 0; i < channel; i++) {
             *cmd++ = 0;
         }
-        D_800C6A00.pifstatus = 1;
+        osPifRam.pifstatus = 1;
         ((__OSContRamReadFormat *)cmd)->dummy = 0xFF;
         ((__OSContRamReadFormat *)cmd)->txsize = 3;
         ((__OSContRamReadFormat *)cmd)->rxsize = 0x21;
@@ -62,10 +62,10 @@ u32 __osContRamRead(s32 mq, s32 channel, u16 address, s32 buffer)
     }
     ((__OSContRamReadFormat *)cmd)->addrh = address >> 3;
     ((__OSContRamReadFormat *)cmd)->addrl = __osContAddressCrc(address) | (address << 5);
-    __osSiRawStartDma(1, &D_800C6A00);
+    __osSiRawStartDma(1, &osPifRam);
     osRecvMesg(mq, 0, 1);
     do {
-        __osSiRawStartDma(0, &D_800C6A00);
+        __osSiRawStartDma(0, &osPifRam);
         osRecvMesg(mq, 0, 1);
         res = (((__OSContRamReadFormat *)cmd)->rxsize & 0xC0) >> 4;
         if (res == 0) {
