@@ -23,7 +23,7 @@ s32 findLeaderAndLastPlace();
 s32 assignStartGridSlot();
 s32 retireRacer();
 s32 resetRacerRespawn();
-s32 func_800D065C();
+s32 startScrollingBanner();
 s32 showRacerNameBanner();
 s32 spawnRaceMessage();
 extern u8 D_8009328E;
@@ -74,7 +74,7 @@ void checkRaceFinish(void) {
                 }
                 M2C_FIELD(event, s8 *, 0x14) = 0;
                 racerIndex = 0;
-                func_800D065C(placings[0]);
+                startScrollingBanner(placings[0]);
             } else {
                 racerIndex = 0;
                 showRacerNameBanner(placings[0]);
