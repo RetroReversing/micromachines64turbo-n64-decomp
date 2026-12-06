@@ -3,7 +3,7 @@ extern void playSfxAtPosition(s32, s32, s32, void *);
 extern void func_8003C9B4(void *);
 extern void func_8003C9E8(void *);
 extern void respawnCarOnTrack(void *, s32);
-extern void func_8005502C(void *);
+extern void startVehicleSmokeEffect(void *);
 extern void func_80055340(void *);
 extern void func_80055578(void *);
 extern void func_8006EFE8(void *);
@@ -108,7 +108,7 @@ extern IndexedRow scriptSlotTimers[];
             scriptSlotTimers[playerIndex].m5 = 0;
             func_8006EFE8(vehicle);
             *(s8 *)((s8 *)vehicle + 0x254) = 0;
-            func_8005502C(vehicle);
+            startVehicleSmokeEffect(vehicle);
             break;
         case 8:
             *(s8 *)((s8 *)vehicle + 0x12C) = 1;
