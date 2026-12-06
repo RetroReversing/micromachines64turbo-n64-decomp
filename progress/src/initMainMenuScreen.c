@@ -35,11 +35,11 @@ extern M2C_UNK D_80125518;
 extern M2C_UNK D_80125540;
 extern M2C_UNK D_80125568;
 
-void func_800E706C(void) {
-    s32 var_s0;
+/* Sets up the main menu: resets input state, loads localized labels, initializes HUD panels and six menu entries, and starts the slide-in animations. */ void initMainMenuScreen(void) {
+    s32 entryIndex;
 
     prevPadPressed = 0xFFFF;
-    var_s0 = 0;
+    entryIndex = 0;
     func_8005991C();
     D_80096B10 = 0;
     copyString(&D_801254A0, getHudString(0x23));
@@ -52,9 +52,9 @@ void func_800E706C(void) {
     initHudPanel(&slotTable, 3, 2, 0, -0xA0, -0x46, 0x130, 0xC);
     initHudPanel(&D_800BBB70, 1, 1, 1, 0, -0x20, 0x80, 0x30);
     do {
-        func_802248D4_code_80222D60((var_s0 * 0x38) + D_800BBB90, &D_800BD0A0, 3, 0, 0, 0xAA, -8, (s32) (s16) ((var_s0 * 0x14) - 0x23), 0xCE, 0x10);
-        var_s0 += 1;
-    } while (var_s0 < 6);
+        func_802248D4_code_80222D60((entryIndex * 0x38) + D_800BBB90, &D_800BD0A0, 3, 0, 0, 0xAA, -8, (s32) (s16) ((entryIndex * 0x14) - 0x23), 0xCE, 0x10);
+        entryIndex += 1;
+    } while (entryIndex < 6);
     func_802248D4_code_80222D60(&D_800BBCE0, &D_800BD0A0, 3, 0, 0, 0xAA, -8, 0x5D, 0x38, 0x18);
     M2C_FIELD(mainMenuState, s8 *, 0) = 0;
     M2C_FIELD(mainMenuState, s32 *, 4) = 0;
