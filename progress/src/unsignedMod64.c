@@ -1,8 +1,9 @@
-extern u64 unsignedDivMod64(u32 arg0, u32 arg1, u32 arg2, u32 arg3, void *arg4);
+extern u64 unsignedDivMod64(u32 dividendLo, u32 dividendHi, u32 divisorLo, u32 divisorHi, void *remainderOut);
 
-u64 func_80078D40(u32 arg0, u32 arg1, u32 arg2, u32 arg3) {
-    u64 result;
+/* Returns the 64-bit unsigned remainder of dividend / divisor; the quotient is discarded. */
+u64 unsignedMod64(u32 dividendLo, u32 dividendHi, u32 divisorLo, u32 divisorHi) {
+    u64 remainder;
 
-    unsignedDivMod64(arg0, arg1, arg2, arg3, &result);
-    return result;
+    unsignedDivMod64(dividendLo, dividendHi, divisorLo, divisorHi, &remainder);
+    return remainder;
 }
