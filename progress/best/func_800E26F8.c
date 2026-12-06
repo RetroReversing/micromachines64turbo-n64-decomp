@@ -17,7 +17,8 @@ void func_800DFB34(s32);
 void func_800E26F8(void) {
  u16 lastType=0xFFFF;
  s16 lastDepth=10000;
- void **dl=&gfxCursor;
+ void **dl;
+ u8 *rgb;
  s32 i;
  f32 adjust;
  DrawItem *item;
@@ -30,6 +31,7 @@ void func_800E26F8(void) {
  i=0;
  if (i<sortQueueCount) {
   adjust=D_800CD9F0;
+  dl=&gfxCursor;
   do {
    item=&sortQueueObjects[sortQueueDepths[i].index];
    switch (item->type) {

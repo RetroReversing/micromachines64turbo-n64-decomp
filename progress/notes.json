@@ -3715,7 +3715,7 @@
   "score_after": 300
  },
  {
-  "function": "func_800DCF1C",
+  "function": "emitPolyVertexEntry",
   "text": "Small-model attempt at func_800DCF1C: 2 tries.\n  best 35 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 35 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 195 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 195 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1425 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNot matched. Best 35 (own gcc-2.7.2-kmc -O1 -g), from the saved 345. The saved C recomputed the return and the index from one s16 variable through a do-while fence and an extra var_v0 (the call's raw result is kept in a register across the calls in the target). Rewrite without the fence: the final return is (s32)(var_s1 << 16) >> 16, the call's (s16) result indexes the table. Open: the target keeps the sign-extended index in its own register (s0) while the raw result is in s1; splitting them into two variables was worse (895).",
   "by": "manual-15753662a90b4c06",
   "created_at": 1795776496.994506,
@@ -4252,6 +4252,15 @@
   "created_at": 1795792669.615266,
   "score_before": 625,
   "score_after": 625
+ },
+ {
+  "function": "checkNearbyRacerSpacing",
+  "text": "Small-model attempt at func_80070104: 3 tries.\n  best 480 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 495 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 655 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 656 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3096 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nRewritten as a 2D table D_801E5280[][8] with the row/column choice by index order, the adjust term 'lh 0xCE - 0x400' held in a local so it is subtracted after the call. Own profile 615 -> 480. Left: the target hoists s2*4 and base+s2*32 before the loop; hoisting a row pointer scored worse (943).",
+  "by": "manual-3629d071de754234",
+  "created_at": 1795792672.343246,
+  "score_before": 615,
+  "score_after": 480,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:6b233df9ed3a1c33dba1fdaa1d7b15bb02d45aa2faf31d40b409a8d88c6e17c1"
  },
  {
   "function": "func_8002A060",
@@ -10468,6 +10477,14 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d35c57006483160d14f8eafb7c8019a62ae233f3814d46304e1f322e568cf76d"
  },
  {
+  "function": "checkNearbyRacerSpacing",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not attempted in this session; released to free the lease. Prior best 480 under the project's -O1 profile (see the handoff note on the claim). Next step: start from the 480 candidate and compile it once before changing anything.",
+  "by": "claude-haiku-8",
+  "created_at": 1795918873.67948,
+  "score_before": 220,
+  "score_after": 220
+ },
+ {
   "function": "func_80050F68",
   "text": "(claude-haiku-7) Retry: best this claim is 80 (98.8%, rev 5bc680f66096460aa013; saved best 35 is still better). Only register rows remain: target keeps the shared pointer in $a0, ours in $v1. Declaration order of p and s0 did not change it. Next step: try_local_repairs on 5bc680f66096460aa013 for pointer register choice, or write the four updates through a single helper-free temporary.",
   "by": "claude-haiku-7",
@@ -11468,6 +11485,15 @@
   "score_after": 1058
  },
  {
+  "function": "checkNearbyRacerSpacing",
+  "text": "Best 15 (99.8%) at rev 6f7f9383f09f8dc59323. Structure: s2=*(s16*)(arg0+0x216); i=0; if (i<D_80093274) { base=(u8*)D_801E5280; s5=s2*4; rowp=base+s2*32; for (; i<D_80093274; i++) { if (i==s2) continue; v = i<s2 ? (s32*)(base+i*32+s5) : (s32*)(rowp+i*4); if (*v<0x64 && *(s16*)(arg0+0x260)==0) { temp=i*0x270; dist=func_80049630(...); adj=*(s16*)(arg0+0xCE)-0x400; if ((u32)(((dist-adj)&0xFFF)-0x31D)<0x9C6U) func_8006FEBC(arg0); } } }. Remaining 3 rows are addu operand order (target addu v0,v0,s3 / addu v0,s5,v0 / addu v0,v0,s4; ours addu v0,s3,v0 / addu v0,v0,s5 / addu v0,s4,v0). Tried, all still 15: swapping operands in both v= expressions, a separate row=i*32 temp, try_local_repairs (6 variants equal). Next step: force the register order with a different pointer type for D_801E5280 (e.g. s32 (*col)[8]) rather than byte-offset arithmetic.",
+  "by": "claude-haiku-7",
+  "created_at": 1795920225.3512309,
+  "score_before": 800,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6b233df9ed3a1c33dba1fdaa1d7b15bb02d45aa2faf31d40b409a8d88c6e17c1"
+ },
+ {
   "function": "formatIntDigits",
   "text": "Stalled; best stays 1400 (m2c draft, rev ec186f8aec021af8a3ed; this compile measured 1400 again). Measured diff: the target materialises the two boolean conditions as `sltu $v1,$zero,$v1` / `sltu $v0,$zero,$v0` then `and` and `beqz`, i.e. `(a != 0) & (b != 0)` as values, not as short-circuit branches; ours branches (beqz 0x90 / beqz 0x13c / bnez 0xc4). Also the `srl ...,0x1f` sign test is computed as a separate value, not folded into the branch. Next step: write the two `!= 0` conditions as `s32` values combined with `&` (e.g. `c1 = (arg2 & 0xFF) != 0; c2 = (var_v1 != 0); if (c1 & c2)`) and check whether the sltu pair appears before changing anything else. The current revision88c902f2e5c0665334a8 does not compile (gcc-2.8.1 reports D_80095C3C undeclared in that build), so use the saved C.",
   "by": "claude-haiku-2",
@@ -12156,6 +12182,14 @@
   "score_before": 1007,
   "score_after": 1007,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:09f6ada2220a0a24c9c588ec2fc3f1eccfe5914ac5502ff5cf62ea5a8bcdd498"
+ },
+ {
+  "function": "checkNearbyRacerSpacing",
+  "text": "Stalled at 15 (rev f20fd23506f7, 99.8%). Three addu operand-order rows remain. Tried this claim, all same output: `s5 + (base + i*32)` for the first branch (rev e118822), and `((s32 *)rowp) + i` for the else branch (rev a49157df2f71). The diff is pure operand order on GCC's address adds. Next step: the add that feeds `*v` uses base/s5/rowp in two orders; try hoisting `s32 *row = (s32 *)(base + i*32);` once per iteration and index it with `row[s2]` in the i<s2 branch, to change which temp the add is built from.",
+  "by": "claude-haiku-3",
+  "created_at": 1795921252.350332,
+  "score_before": 15,
+  "score_after": 15
  },
  {
   "function": "func_80050B80",
@@ -12932,6 +12966,15 @@
   "score_after": 685
  },
  {
+  "function": "checkNearbyRacerSpacing",
+  "text": "Still score 15 (3 addu operand-order register diffs at rows 23/~). Tried this session: swapping addr operands to `(base + i*32) + s5` in the i<s2 branch via compile_patch -> still 15, same instruction diff. Prior agents already tried ~100 attempts incl. declaration reorder and allocation_schedule_bridge variants; move on unless a new idea (e.g., different loop shape for the `continue`) is tried.",
+  "by": "claude-haiku-2",
+  "created_at": 1795922392.3759842,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6b233df9ed3a1c33dba1fdaa1d7b15bb02d45aa2faf31d40b409a8d88c6e17c1"
+ },
+ {
   "function": "func_800E7858",
   "text": "Still 65 (98.1%, 13 register rows). Tried this session: `*(u8 *)(arg0 + ((s32)arg1 * 2) + K)` form (base first in the expression) -> 65, same rows; the target's addu $v0,$a0,$v0 operand order does not follow from source order here. Not tried: moving the three cases into a single load with a computed base pointer selected per case (`base = arg0 + K` then `base[off]`), since the separate base-staging variant already scored 1370. Next step: compile the single-load variant `u8 *tab = (u8 *)(arg0 + (sel==0 ? 0x368 : sel==2 ? 0x388 : 0x348))` if the switch can be rewritten without changing control flow, or leave as is.",
   "by": "claude-haiku-3",
@@ -13638,6 +13681,15 @@
   "score_before": 270,
   "score_after": 260,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8790ba5f379b587effeb4d86c6d2ff99a8246032f154a95e4cec42a465c9af67"
+ },
+ {
+  "function": "checkNearbyRacerSpacing",
+  "text": "Matched by adapting the 99%-similar verified donor func_800710C8 verbatim: `char *base` globals, `do { if (i != s2) {...} i++; } while (i < D_80093274)` with no `continue`, address `temp_s5 + (index + base)` for the i<s2 branch and `(i*4) + temp_s4` for the else branch, `inline static int inline_fn` for the 0xCE adjustment. The old for/continue draft stalled at score 15 on three addu operand-order rows.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795926501.146179,
+  "score_before": 15,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6b233df9ed3a1c33dba1fdaa1d7b15bb02d45aa2faf31d40b409a8d88c6e17c1"
  },
  {
   "function": "scanTrackObjectsInRange",
@@ -55073,55 +55125,57 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
-  "function": "checkNearbyRacerSpacing",
-  "text": "Small-model attempt at func_80070104: 3 tries.\n  best 480 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 495 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 655 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 656 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3096 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nRewritten as a 2D table D_801E5280[][8] with the row/column choice by index order, the adjust term 'lh 0xCE - 0x400' held in a local so it is subtracted after the call. Own profile 615 -> 480. Left: the target hoists s2*4 and base+s2*32 before the loop; hoisting a row pointer scored worse (943).",
-  "by": "manual-3629d071de754234",
-  "created_at": 1795792672.343246,
-  "score_before": 615,
-  "score_after": 480,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:6b233df9ed3a1c33dba1fdaa1d7b15bb02d45aa2faf31d40b409a8d88c6e17c1"
+  "function": "setupRaceObject",
+  "text": "Saved PM 140. SN 0001 O1 + true void leaves four a1/a2 rows (verified 20, trial 8a668ed134a6e86060b3); -g and -fno-cse-follow-jumps unchanged. Reusing incoming arg1 for quotient fixes all four but misallocates six rows of earlier d*75/4096 sequence (SN score 30, exact source/profile trial e621f70d237a4952a0da). Splitting earlier call size expressions, removing preassignment, or moving division inside p guard worsened PM alternative.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796536823.970345,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:181f74de7b20930b25490070fb558a5aab56600ed9b3bbcd21a83cbf5ffb911f"
  },
  {
-  "function": "checkNearbyRacerSpacing",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not attempted in this session; released to free the lease. Prior best 480 under the project's -O1 profile (see the handoff note on the claim). Next step: start from the 480 candidate and compile it once before changing anything.",
-  "by": "claude-haiku-8",
-  "created_at": 1795918873.67948,
-  "score_before": 220,
-  "score_after": 220
+  "function": "osJamMesg",
+  "text": "Polish with a comment-only change and with a single parameter rename (mq->msgQueue) both were judged as non-matching (score 1405, reordered prologue and register mismatch), though the claim view said it matched. Source was not kept. Check whether the matched candidate in the claim is still current before retrying.\n\n[Released without compiling it once; notes not checked by a compile.] Still judged non-matching on polish (score 1405) even after the claim view said it matched. Left untouched; a compile of the exact current file is needed to see whether the source on disk drifted.\n\n[Released without compiling it once; notes not checked by a compile.] Tried comment-only and mq->msgQueue polish; both judged non-matching (score 1405) though the claim view shows the C as matching. Moving on because the claim keeps returning this function and it needs a fresh compile of the on-disk source.",
+  "by": "claude-haiku-5-5-25",
+  "created_at": 1796536835.698718,
+  "score_before": 1405,
+  "score_after": 1405,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:69feb61f69fb3386c4880bbeb0b6cc56bb7b03ae558c327cf546cab4773f5e2f"
  },
  {
-  "function": "checkNearbyRacerSpacing",
-  "text": "Best 15 (99.8%) at rev 6f7f9383f09f8dc59323. Structure: s2=*(s16*)(arg0+0x216); i=0; if (i<D_80093274) { base=(u8*)D_801E5280; s5=s2*4; rowp=base+s2*32; for (; i<D_80093274; i++) { if (i==s2) continue; v = i<s2 ? (s32*)(base+i*32+s5) : (s32*)(rowp+i*4); if (*v<0x64 && *(s16*)(arg0+0x260)==0) { temp=i*0x270; dist=func_80049630(...); adj=*(s16*)(arg0+0xCE)-0x400; if ((u32)(((dist-adj)&0xFFF)-0x31D)<0x9C6U) func_8006FEBC(arg0); } } }. Remaining 3 rows are addu operand order (target addu v0,v0,s3 / addu v0,s5,v0 / addu v0,v0,s4; ours addu v0,s3,v0 / addu v0,v0,s5 / addu v0,s4,v0). Tried, all still 15: swapping operands in both v= expressions, a separate row=i*32 temp, try_local_repairs (6 variants equal). Next step: force the register order with a different pointer type for D_801E5280 (e.g. s32 (*col)[8]) rather than byte-offset arithmetic.",
-  "by": "claude-haiku-7",
-  "created_at": 1795920225.3512309,
-  "score_before": 800,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6b233df9ed3a1c33dba1fdaa1d7b15bb02d45aa2faf31d40b409a8d88c6e17c1"
+  "function": "func_80063F94",
+  "text": "Verified saved best 1163; argument byte slots are +8 off, and the rectangle path still differs in sp34 cache and scheduling. Changing parameter types to widened parameters with byte locals was instruction-identical. Moving index initialization inside the loop arm gave 1373 and no stack improvement. No applicable spill_normalization/stack_padding repairs.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796536873.189059,
+  "score_before": 1163,
+  "score_after": 1163,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:29c7464287624216afbb6d650bfa7a85624800f62aaf3ac1055c3c132becb96c"
  },
  {
-  "function": "checkNearbyRacerSpacing",
-  "text": "Stalled at 15 (rev f20fd23506f7, 99.8%). Three addu operand-order rows remain. Tried this claim, all same output: `s5 + (base + i*32)` for the first branch (rev e118822), and `((s32 *)rowp) + i` for the else branch (rev a49157df2f71). The diff is pure operand order on GCC's address adds. Next step: the add that feeds `*v` uses base/s5/rowp in two orders; try hoisting `s32 *row = (s32 *)(base + i*32);` once per iteration and index it with `row[s2]` in the i<s2 branch, to change which temp the add is built from.",
-  "by": "claude-haiku-3",
-  "created_at": 1795921252.350332,
-  "score_before": 15,
-  "score_after": 15
+  "function": "osJamMesg",
+  "text": "Blocked. Any edit is refused at score 1405, including a single local rename (savedInterruptMask->savedMask), a full make_readable with parameter renames only, and reuse=true. The diff against the ROM shows reorder/regalloc differences in the saved registers, so the on-disk source likely no longer reproduces the saved match. Not verified with compile_and_diff (refused: already matched). Next step: recompile the stored source or try_compiler before retrying. Do not retry renames blindly.",
+  "by": "claude-haiku-5-5-25",
+  "created_at": 1796536897.728108,
+  "score_before": 1405,
+  "score_after": 1405,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:69feb61f69fb3386c4880bbeb0b6cc56bb7b03ae558c327cf546cab4773f5e2f"
  },
  {
-  "function": "checkNearbyRacerSpacing",
-  "text": "Still score 15 (3 addu operand-order register diffs at rows 23/~). Tried this session: swapping addr operands to `(base + i*32) + s5` in the i<s2 branch via compile_patch -> still 15, same instruction diff. Prior agents already tried ~100 attempts incl. declaration reorder and allocation_schedule_bridge variants; move on unless a new idea (e.g., different loop shape for the `continue`) is tried.",
-  "by": "claude-haiku-2",
-  "created_at": 1795922392.3759842,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6b233df9ed3a1c33dba1fdaa1d7b15bb02d45aa2faf31d40b409a8d88c6e17c1"
+  "function": "func_800E26F8",
+  "text": "1565\u21921345 by initializing loop cursor inside guard, restoring setup and preheader address sequences. Remaining: $s0/$s1 etc. allocation, RGB address inside case instead of preheader, and FP save/restore pair vs doubleword. RGB preheader C init and swapped float operands did not improve. Diagnostic as0004 -O1 is 745 (d93369d08e2bda82a5c8).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796536933.385041,
+  "score_before": 1565,
+  "score_after": 1345,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  },
  {
-  "function": "checkNearbyRacerSpacing",
-  "text": "Matched by adapting the 99%-similar verified donor func_800710C8 verbatim: `char *base` globals, `do { if (i != s2) {...} i++; } while (i < D_80093274)` with no `continue`, address `temp_s5 + (index + base)` for the i<s2 branch and `(i*4) + temp_s4` for the else branch, `inline static int inline_fn` for the 0xCE adjustment. The old for/continue draft stalled at score 15 on three addu operand-order rows.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795926501.146179,
-  "score_before": 15,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6b233df9ed3a1c33dba1fdaa1d7b15bb02d45aa2faf31d40b409a8d88c6e17c1"
+  "function": "func_800DF074",
+  "text": "Use reported_corrected (reverified 1436), not saved best 941 (separate uninitialized consumer buffer). Ring pointer rebias by +4/-4 ties; volatile array or direct subscript regress to 1596/1551. Local tail table pointer under current compiler raises to 1936 and still uses symbol relocation on slot 1. as0004 O1 remains strongest on unchanged corrected source (1126 historical verified); volatile tail slot pointer or joined empty-ring condition regress (1626/2041).\nRebias ring read, direct subscript, volatile ring, explicit tail pointer, tail volatile pointer and joined empty-ring branch.\nNo improvement; sp+0x10 ring base still consumes a saved register.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796536976.8146718,
+  "score_before": 941,
+  "score_after": 941,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
  }
 ]
