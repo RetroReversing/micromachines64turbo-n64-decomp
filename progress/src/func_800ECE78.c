@@ -34,7 +34,7 @@ s32 func_800EB1AC();
 s32 func_800EB1F4();
 s32 isRaceEndState();
 void func_800ECD54();
-void func_800ECDAC();
+void updateRaceHudGroup();
 void func_800ECE14();
 void func_800ECE64();
 void setRaceStatusText();
@@ -266,7 +266,7 @@ s32 func_800ECE78(void) {
             goto block_87;
         case 17:
             if (!(isMenuAnimRunning((s32) M2C_FIELD(raceHudBase, u8 *, 0x88C)) & 0xFF)) {
-                func_800ECDAC();
+                updateRaceHudGroup();
                 func_800ECE14();
                 startMenuAnim(raceHudBase + 0x88D, 2, 0xF, 0, 0x140U, 0U, 1U);
                 startMenuAnim(raceHudBase + 0x88C, 2, 0xF, 0, 0x140U, 0U, 1U);
@@ -278,7 +278,7 @@ s32 func_800ECE78(void) {
             goto block_87;
         case 18:
             if (!(isMenuAnimRunning((s32) M2C_FIELD(raceHudBase, u8 *, 0x88C)) & 0xFF)) {
-                func_800ECDAC();
+                updateRaceHudGroup();
                 func_800ECE14();
                 startMenuAnim(raceHudBase + 0x88D, 2, 0xF, 0, 0x140U, 0U, 1U);
                 startMenuAnim(raceHudBase + 0x88C, 2, 0xF, 0, 0x140U, 0U, 1U);
@@ -294,7 +294,7 @@ s32 func_800ECE78(void) {
             goto block_87;
         case 19:
             if (!(isMenuAnimRunning((s32) M2C_FIELD(raceHudBase, u8 *, 0x88C)) & 0xFF)) {
-                func_800ECDAC();
+                updateRaceHudGroup();
                 func_800ECE14();
                 startMenuAnim(raceHudBase + 0x88D, 2, 0xF, 0, 0x140U, 0U, 1U);
                 startMenuAnim(raceHudBase + 0x88C, 2, 0xF, 0, -0x140U, 0U, 1U);
@@ -305,7 +305,7 @@ s32 func_800ECE78(void) {
             }
             goto block_87;
         case 20:
-            func_800ECDAC();
+            updateRaceHudGroup();
             func_800ECE14();
             startMenuAnim(raceHudBase + 0x88D, 2, 0xF, 0, 0x140U, 0U, 1U);
             startMenuAnim(raceHudBase + 0x88C, 2, 0xF, 0, -0x140U, 0U, 1U);

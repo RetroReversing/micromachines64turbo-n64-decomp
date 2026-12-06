@@ -1,7 +1,7 @@
 typedef union { s64 q; struct { s32 hi; s32 lo; } w; } Mul;
 
 extern void *gameState;
-extern s8 D_801080D4;
+extern s8 hudGroupIndex;
 extern char D_801083B0[];
 
 void func_800ECD54(void) {
@@ -16,5 +16,5 @@ void func_800ECD54(void) {
         m.q = (s64)v * 0x66666667LL;
         r = m.w.hi >> 2;
     }
-    D_801080D4 = r;
+    hudGroupIndex = r;
 }

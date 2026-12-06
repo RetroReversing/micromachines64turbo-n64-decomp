@@ -19,29 +19,29 @@ extern M2C_UNK gfxMsgQueue;
 extern void *gfxCursor;
 
 typedef struct { s32 f0; s32 f4; } PtrRec_temp_v1;
-/* Appends an RDP full-sync and an end-display-list command to the gfx buffer at gfxCursor, then posts gfxDoneMsg to gfxMsgQueue. */ void endGfxDisplayList(void) {
-    void **cursor;
-    void *gfxCmd;
+void endGfxDisplayList(void) {
+    void **__base_D_800AD1E4;
+    void *temp_v1;
 
     do {
-    cursor = &gfxCursor;
-    gfxCmd = (*cursor);
-    (*cursor) = gfxCmd + 8;
+    __base_D_800AD1E4 = &gfxCursor;
+    temp_v1 = (*__base_D_800AD1E4);
+    (*__base_D_800AD1E4) = temp_v1 + 8;
     } while (0);
-    ((PtrRec_temp_v1 *) gfxCmd)->f0 = 0xE9000000;
-    ((PtrRec_temp_v1 *) gfxCmd)->f4 = 0;
-    gfxCmd = (*cursor);
-    (*cursor) = gfxCmd + 8;
-    M2C_FIELD(gfxCmd, s32 *, 0) = 0xB8000000;
-    M2C_FIELD(gfxCmd, s32 *, 4) = 0;
-    /*__repair_pointer_balance*/if ((unsigned long)cursor & 0x10000) {
-if ((unsigned long)cursor & 0x100) {
+    ((PtrRec_temp_v1 *) temp_v1)->f0 = 0xE9000000;
+    ((PtrRec_temp_v1 *) temp_v1)->f4 = 0;
+    temp_v1 = (*__base_D_800AD1E4);
+    (*__base_D_800AD1E4) = temp_v1 + 8;
+    M2C_FIELD(temp_v1, s32 *, 0) = 0xB8000000;
+    M2C_FIELD(temp_v1, s32 *, 4) = 0;
+    /*__repair_pointer_balance*/if ((unsigned long)__base_D_800AD1E4 & 0x10000) {
+if ((unsigned long)__base_D_800AD1E4 & 0x100) {
 osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);
 } else {
 osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);
 }
 } else {
-if ((unsigned long)cursor & 0x100) {
+if ((unsigned long)__base_D_800AD1E4 & 0x100) {
 osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);
 } else {
 osSendMesg(&gfxMsgQueue, &gfxDoneMsg, 1);

@@ -37,8 +37,8 @@ extern u16 D_801080C6;
 extern u16 D_801080C8;
 extern u8 hudFoundGroup;
 extern s32 hudFoundEntry;
-extern s8 D_801080D5;
-extern u8 D_801080D6;
+extern s8 hudGroupFrameA;
+extern u8 hudGroupFrameB;
 extern u8 D_801080D7;
 extern void *raceHudBase;
 extern s32 D_801083DC;
@@ -148,15 +148,15 @@ s32 func_800EE494(void)
         case 19:
 
         case 21:
-          var_a3 = D_801080D5 + ((~(temp_v1_3 + 0x20)) + 1);
+          var_a3 = hudGroupFrameA + ((~(temp_v1_3 + 0x20)) + 1);
           var_s1 = var_a3;
-          var_a2 = (s8) D_801080D6;
+          var_a2 = (s8) hudGroupFrameB;
           temp_v1_2 = temp_v1_3 / 2;
         {
           s32 adjustment = temp_v1_2 - 0x10;
           var_a2 += adjustment;
         }
-          var_s0 = ((s8) D_801080D6) - (0x10 - temp_s0) + temp_v1_2;
+          var_s0 = ((s8) hudGroupFrameB) - (0x10 - temp_s0) + temp_v1_2;
           goto block_6;
 
         case 12:
@@ -166,15 +166,15 @@ s32 func_800EE494(void)
         case 17:
 
         case 20:
-          var_a3 = D_801080D5 + ((~(temp_v1_3 + 0x20)) + 1);
+          var_a3 = hudGroupFrameA + ((~(temp_v1_3 + 0x20)) + 1);
           var_s1 = var_a3;
-          var_a2 = (s8) D_801080D6;
+          var_a2 = (s8) hudGroupFrameB;
           temp_v1_2 = temp_v1_3 / 2;
         {
           s32 adjustment = temp_v1_2 + 0x10;
           var_a2 -= adjustment;
         }
-          var_s0 = (s8) D_801080D6;
+          var_s0 = (s8) hudGroupFrameB;
           var_s0 = (var_s0 - (0x10 - temp_s0)) - temp_v1_2;
           goto block_6;
 
@@ -197,7 +197,7 @@ s32 func_800EE494(void)
       switch_1_13:
       switch_1_14:
       switch_1_15:
-      var_a3 = D_801080D5 - 0x20;
+      var_a3 = hudGroupFrameA - 0x20;
 
 
 
@@ -213,8 +213,8 @@ s32 func_800EE494(void)
 
 
       var_s1 = var_a3;
-      var_a2 = ((s8) D_801080D6) - 0x10;
-      var_s0 = ((s8) D_801080D6) - ((~(temp_s0 - 0x10)) + 1);
+      var_a2 = ((s8) hudGroupFrameB) - 0x10;
+      var_s0 = ((s8) hudGroupFrameB) - ((~(temp_s0 - 0x10)) + 1);
       block_6:
       var_a0 = var_s1 + 0xA0;
 
