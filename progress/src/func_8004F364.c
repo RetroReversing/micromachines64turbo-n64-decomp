@@ -27,7 +27,7 @@ extern M2C_UNK D_800B84F0;
 extern s16 D_800B8510;
 extern s16 D_800B8518;
 extern s16 D_800B851A;
-extern u8 D_800B8524;
+extern u8 bestTargetInitDone;
 
 s32 func_8004F364(void) {
     s32 var_s0;
@@ -45,7 +45,7 @@ loop_1:
         }
     }
     D_800B8510 = 0;
-    if (D_800B8524 == 0) {
+    if (bestTargetInitDone == 0) {
         D_800B84B0 = 0;
     } else {
         var_s0 = 1;

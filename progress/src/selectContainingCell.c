@@ -1,5 +1,5 @@
 s32 func_8004F6D4(void);
-void func_80050484(void);
+void updateBestCellTarget(void);
 s32 func_8004F9A0(void *);
 extern void *selectedCellEntry;
 extern s32 cellIndex;
@@ -35,7 +35,7 @@ extern s16 D_800B8540;
                 if (cellEntry != (void *) D_800B84B0) {
                     func_8004F9A0(cellEntry);
                     if ((func_8004F6D4() & 0xFF) && (D_800B84E4 != 0)) {
-                        func_80050484();
+                        updateBestCellTarget();
                     }
                 }
                 if (stopOnFirstSelect != 0) {

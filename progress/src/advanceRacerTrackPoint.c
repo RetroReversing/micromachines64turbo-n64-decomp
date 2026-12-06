@@ -19,7 +19,7 @@ s16 func_80050B44(s16, s16);                        /* extern */
 s32 func_80050F68(void);        /* extern */
 void func_80051B60(s32 *);                       /* extern */
 s32 func_80051BC4(s32 *);                   /* extern */
-extern s32 D_800B8430;
+extern s32 bestTargetX;
 extern s32 currentSegment;
 extern s32 gridPos;
 extern s32 D_800B84B8;
@@ -28,8 +28,8 @@ extern s32 racerX;
 extern s32 D_800B84F0;
 extern s32 D_800B84F4;
 extern u16 D_800B84F6;
-extern s32 D_800B8508;
-extern s32 D_800B850C;
+extern s32 tieCellEntry;
+extern s32 tieCellIndex;
 
 /* Per-frame update of the racer's track point: resets it when the racer reaches the goal, otherwise advances it along the racer's heading and wraps it when it leaves the course. */ void advanceRacerTrackPoint(void) {
     s16 deltaX;
@@ -41,10 +41,10 @@ extern s32 D_800B850C;
     s8 *pointBase;
     u16 *pointStep;
 
-    if ((((*(s32 *)((s8 *)&D_800B8430 + 0)) == (*(s32 *)((s8 *)&racerX + 0))) && ((*(s32 *)((s8 *)&D_800B8430 + 4)) = (s32) (*(s32 *)((s8 *)&racerX + 4)), ((*(s32 *)((s8 *)&racerX + 4)) != 0))) || ((*(s16 *)((s8 *)&D_800B84B8 + 2)) != 0)) {
+    if ((((*(s32 *)((s8 *)&bestTargetX + 0)) == (*(s32 *)((s8 *)&racerX + 0))) && ((*(s32 *)((s8 *)&bestTargetX + 4)) = (s32) (*(s32 *)((s8 *)&racerX + 4)), ((*(s32 *)((s8 *)&racerX + 4)) != 0))) || ((*(s16 *)((s8 *)&D_800B84B8 + 2)) != 0)) {
         (*(s16 *)((s8 *)&D_800B84B8 + 2)) = 0;
-        gridPos = D_800B850C;
-        currentSegment = D_800B8508;
+        gridPos = tieCellIndex;
+        currentSegment = tieCellEntry;
         func_80050F68();
         return;
     }

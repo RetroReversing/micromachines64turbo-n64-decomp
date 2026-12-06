@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern s16 racerLineSlopeA;
 extern M2C_UNK racerX;
 extern M2C_UNK D_800B84F4;
-extern s16 D_800B854C;
+extern s16 targetAxisSelect;
 
 int abs(int);
 void func_8004FC10(void) {
@@ -31,5 +31,5 @@ void func_8004FC10(void) {
     }
     
     var_v0_2 = abs(racerLineSlopeA);
-    D_800B854C = var_v0_2;
+    targetAxisSelect = var_v0_2;
 }

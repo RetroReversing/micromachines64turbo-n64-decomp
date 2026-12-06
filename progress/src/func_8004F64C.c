@@ -19,7 +19,7 @@ s32 func_80051BC4();
 extern u8 stopOnFirstSelect;
 extern s32 D_800B84F0;
 extern s32 D_800B84F4;
-extern u8 D_800B8524;
+extern u8 bestTargetInitDone;
 
 u8 func_8004F64C(void) {
     s32 *__base_D_800B84F4;
@@ -40,5 +40,5 @@ loop_4:
             goto loop_4;
         }
     }
-    return D_800B8524;
+    return bestTargetInitDone;
 }

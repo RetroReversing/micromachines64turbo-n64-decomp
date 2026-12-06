@@ -13,9 +13,9 @@ extern s32 D_800B84F0;
 extern u16 D_800B84F2;
 extern s32 D_800B84F4;
 extern u16 D_800B84F6;
-extern s32 D_800B8508;
+extern s32 tieCellEntry;
 extern void *D_800B8514;
-extern u8 D_800B8524;
+extern u8 bestTargetInitDone;
 extern u16 D_800B852A;
 extern u16 D_800B852C;
 extern u16 D_800B8530;
@@ -101,7 +101,7 @@ unsigned int __repair_phase_var_v0;
           }
           if ((s16) var_a1 >= 0)
           {
-            D_800B8524 = 0;
+            bestTargetInitDone = 0;
             stopOnFirstSelect = 0;
             do
             {
@@ -172,10 +172,10 @@ unsigned int __repair_phase_var_v0;
 
             }
             block_23:
-            if (!D_800B8524) return var_v0;
-            if (D_800B8508) advanceRacerTrackPoint();
-            if (!D_800B8524) return var_v0;
-            if (!D_800B8508) return var_v0;
+            if (!bestTargetInitDone) return var_v0;
+            if (tieCellEntry) advanceRacerTrackPoint();
+            if (!bestTargetInitDone) return var_v0;
+            if (!tieCellEntry) return var_v0;
             continue;
           }
           block_20:

@@ -8,7 +8,7 @@ extern s32 racerX;
 extern s32 racerZ;
 extern s32 racerBoundaryX;
 extern s32 racerBoundaryZ;
-extern s16 D_800B854C;
+extern s16 targetAxisSelect;
 extern s16 racerAbsLineSlopeB;
 
 void updateRacerTargetFromBoundary(void) {
@@ -17,7 +17,7 @@ void updateRacerTargetFromBoundary(void) {
     s32 t;
     s32 t2;
 
-    if (D_800B854C > racerAbsLineSlopeB) {
+    if (targetAxisSelect > racerAbsLineSlopeB) {
         a1 = racerLineSlopeB * (racerX - racerBoundaryX);
         a0 = a1 & 0xFF800000;
         if ((a0 != 0) && (a0 != 0xFF800000)) {
