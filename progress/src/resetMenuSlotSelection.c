@@ -19,30 +19,30 @@ extern f32 m2c_fbits;
 extern M2C_UNK slotSelectFlags;
 extern M2C_UNK slotSelectAux;
 
-/* Resets the selection state for the four menu slots: sets each slot's flag to 1 and clears its aux byte. */ void resetMenuSlotSelection(void) {
-    s32 index;
-    s32 i;
-    s32 slot;
-    s32 flagsBase;
-    s32 auxBase;
-    s8 flagValue;
-    s8 *auxPtr;
+void resetMenuSlotSelection(void) {
+    s32 temp_v1;
+    s32 var_a0;
+    s32 var_a1;
+    s32 base1;
+    s32 base2;
+    s8 val;
+    s8 *temp2;
 
-    slot = 0;
-    flagsBase = (s32)&slotSelectFlags;
-    flagValue = 1;
-    auxBase = (s32)&slotSelectAux;
+    var_a1 = 0;
+    base1 = (s32)&slotSelectFlags;
+    val = 1;
+    base2 = (s32)&slotSelectAux;
     do {
-        i = 0;
+        var_a0 = 0;
 loop_2:
-        index = slot + i;
-        *(s8 *)(index + flagsBase) = flagValue;
-        auxPtr = (s8 *)(index + auxBase);
-        i += 1;
-        *auxPtr = 0;
-        if (i <= 0) {
+        temp_v1 = var_a1 + var_a0;
+        *(s8 *)(temp_v1 + base1) = val;
+        temp2 = (s8 *)(temp_v1 + base2);
+        var_a0 += 1;
+        *temp2 = 0;
+        if (var_a0 <= 0) {
             goto loop_2;
         }
-        slot += 1;
-    } while (slot < 4);
+        var_a1 += 1;
+    } while (var_a1 < 4);
 }
