@@ -22,7 +22,7 @@ s32 func_800DE314();
 s32 buildCameraDisplayList();
 s32 func_800DE9C4();
 s32 buildTrackCellTable();
-s32 func_800DEF2C();
+s32 emitObjectMatrixCmd();
 extern char D_80000400[];
 extern s32 raceHudPage;
 extern s32 D_80094254;
@@ -129,7 +129,7 @@ void func_800DF074(void)
       D_8011AE8C = *((s32 *) (((s8 *) D_801004E0) + temp_v0));
       if ((func_800DE0D0(temp_a0, temp_a1) & 0xFF) == 1)
       {
-        func_800DEF2C(var_s1, D_8011AE90, D_8011AE8C);
+        emitObjectMatrixCmd(var_s1, D_8011AE90, D_8011AE8C);
         *((u8 *) (((s8 *) D_8011AE60) + D_8011AE98)) = 1;
         (&sp10[0])[D_8011AE98] = var_s1;
       }
