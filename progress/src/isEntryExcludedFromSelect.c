@@ -6,7 +6,7 @@
 extern void *gameState;
 extern s32 selectMode;
 
-/* Returns 1 when a racer entry must be left out of the selectable list in selection mode 1: game modes 7 and 11 exclude entries whose record at 0x36C is zero. */ s32 isEntryExcludedFromSelect(s32 entryIndex) {
+/* Returns 1 when a racer entry must be left out of the selectable list in selection mode 1. Game mode 7 also excludes entries with a nonzero flag byte at 0xB. */ /* Returns 1 when a racer entry must be left out of the selectable list in selection mode 1: game modes 7 and 11 exclude entries whose record at 0x36C is zero. */ s32 isEntryExcludedFromSelect(s32 entryIndex) {
     s32 var_v0_entry;
     u8 gameMode;
     void *entryOffset;
