@@ -1,5 +1,5 @@
-extern char D_80096F2C[];
-extern char D_80096F30[];
+extern char circleCosTable[];
+extern char circleSinTable[];
 
 void func_800DC2D4(void *arg0, void *arg1, s16 arg2, s32 arg3, u16 arg4, u16 arg5, void *arg6)
 {
@@ -19,9 +19,9 @@ void func_800DC2D4(void *arg0, void *arg1, s16 arg2, s32 arg3, u16 arg4, u16 arg
     if ((s16)t >= 0x48) off = arg3 - 0x1B;
     off = ((s32)((s16)off << 16)) >> 13;
     scale = (f32)arg2;
-    tf = (s32)(scale * *(f32 *)(D_80096F2C + off));
+    tf = (s32)(scale * *(f32 *)(circleCosTable + off));
     sp0 = (u16)tf;
-    ty = (s32)(scale * *(f32 *)(D_80096F30 + off));
+    ty = (s32)(scale * *(f32 *)(circleSinTable + off));
     sp2 = (u16)ty;
 
     *(s16 *)((s8 *)arg6 + 0x0) = (s16)(tf + *(u16 *)((s8 *)arg0 + 0));

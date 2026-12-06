@@ -3842,6 +3842,15 @@
   "score_after": 888
  },
  {
+  "function": "drawSpriteBand",
+  "text": "Small-model attempt at func_8006DB14: 7 tries.\n  best 670 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 700 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 860 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1030 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 6405 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNear-miss 670 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float kept as compiler trial f89f720e5e5a787ceb2a (not applied).\nDisplay-list head kept from the saved C; index loop rewritten (byte offsets with (char *) casts so the struct stride is not multiplied, nested ifs, counter through a join variable): 810 -> 700 (own), 670 under sn-n64-272-0001 -O1. Left: frame is 8 bytes larger (extra saved registers s5/s6 for the table bases, the -1 held in s6), and branch-likely forms.",
+  "by": "manual-e7e9a79336784acb",
+  "created_at": 1795777084.4102778,
+  "score_before": 810,
+  "score_after": 700,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:5e310c955b24c802d5300c7a3a8be5c903af22bddbacfc85440baea9c08604b4"
+ },
+ {
   "function": "readTrackGrid",
   "text": "Small-model attempt at func_800477F8: 3 tries.\n  best 617 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 747 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1009 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1127 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 9780 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNot matched: 3 tries. Best 617 under sn-n64-272-0001 (own profile), submitted (saved was 827). Remaining: the target keeps one running pointer (s2) through the whole loop nest and has a 0x60 frame (ours 0x48); the single-pointer form scored 667 and was not kept. Output row count: 83 more rows, mostly stack and register.",
   "by": "manual-53409abb896e4af1",
@@ -4457,7 +4466,7 @@
   "score_after": 400
  },
  {
-  "function": "func_800DD690",
+  "function": "emitCirclePoly",
   "text": "Small-model attempt at func_800DD690: 0 tries.\nSkipped: saved best is above 500 (lowest 1575 under the 2.7.2 -O1 profile). Released without a try.",
   "by": "manual-d8551456edff4f90",
   "created_at": 1795809836.013907,
@@ -4465,7 +4474,7 @@
   "score_after": 1110
  },
  {
-  "function": "func_800DD690",
+  "function": "emitCirclePoly",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_800DD690: 0 tries.\nSkipped: saved best is above 500 (lowest 1575 under the 2.7.2 -O1 profile). Released without a try.",
   "by": "manual-d8551456edff4f90",
   "created_at": 1795809838.115946,
@@ -13009,7 +13018,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bea2ca72b7ac7753f425182354d71e4ce7f274ecdb5f6371ea0197aecdc511c2"
  },
  {
-  "function": "func_800DD690",
+  "function": "emitCirclePoly",
   "text": "Best 1020 (92%) at revision 096aac54bff27a8d8905: clean rewrite of the m2c draft (s16 x with the 0x1000 wrap loops, /57 index into f32 tables, 0x24-byte record writes). The key fix was `if (arg7 == 0) x = arg0-0x200; else x = arg0+0x200;` (1240 -> 1020). Remaining diffs: target has no `sll/sra 16` after the first wrap loop that ours adds (on the x/57 path), and the lwc1 of D_80096F30 / lui of D_800CD8B8 order differs. Tried with no gain: (s16)(x/57) cast, early `u8 *src = arg4;`. Next step: try `D_800CD8B8 * *(f32*)(...)` operand order, or drop the (s16) cast on x and use s32 x with a single (s16) cast at the store.",
   "by": "claude-haiku-3",
   "created_at": 1795922310.9480162,
@@ -14547,7 +14556,7 @@
   "score_after": 1387
  },
  {
-  "function": "func_800DD690",
+  "function": "emitCirclePoly",
   "text": "Best 355 (97.2%) saved at revision 3f0fa4622c21205e4614 (the current candidate is 555, worse; use get_candidate(base=\"saved_best\") first). Instruction multiset now matches; only register allocation differs. Progress: y temp for the D_80096F2C term before the rec[1] store (485); off = (((s16)(0x47 - x / 57)) << 16) >> 13 (fixed the stray sll/sra and the scale, 735 -> 355). Tried and worse: x as s32 (2810), off as `(0x47 - x/57)*8` (735), a separate `q = x/57` temp then the same shift (555, target loads the 0x47 constant after the mult, ours before), try_local_repairs families (390, 678, 355 equal). Why it stops here: the remaining mismatch is the order of `lui/ori 0x8fb8,0x23ef` mult and which of $v0/$v1 holds x/57 - statement reordering has not moved it. Next step: try writing the mult as `(x * 0x8fb8_23ef)`-style reciprocal expression only if the source uses x/57 via multiply, or accept 355 as the stopping point.",
   "by": "claude-haiku-6",
   "created_at": 1795930873.689735,
@@ -15182,7 +15191,7 @@
   "score_after": 2020
  },
  {
-  "function": "func_800DD690",
+  "function": "emitCirclePoly",
   "text": "Best 355 at revision 3f0fa4622c21205e4614 (not matched). Remaining diff is register allocation around the x/57 magic multiply: target has x in $v0 and magic 0x8FB823EF in $v1 (mult $v0,$v1), mine has them swapped. Also the target loads arg4 (lw $s3,0x48($sp)) before the arg moves; mine loads it later. Tried this session: local repairs (run_weight_scope, address_taken_local, array_address_rebase): 355 kept or worse (618, 973). Tried `-(x / 57) + 0x47` instead of `0x47 - x / 57`: 515, worse (target uses subu from 0x47 - q, so keep the original form). Next step: try rewriting the offset as an explicit s32 temporary `q = x / 57;` before `off = ((s16)(0x47 - q) << 16) >> 13;` to change the allocation of the quotient.\nlocal repairs and negated quotient form\n355 retained; worse variants 515, 618, 973",
   "by": "claude-haiku-7",
   "created_at": 1795932382.280457,
@@ -17424,7 +17433,7 @@
   "score_after": 2031
  },
  {
-  "function": "func_800DD690",
+  "function": "emitCirclePoly",
   "text": "Best 355 (128/128 insns) at rev 3f0fa4622c21205e4614. Only regalloc differs: target dividend $v0/magic $v1, off in $v1, early lw $s3, mfc1 $a0, rec[0] store first. Tried this session: off decl first/355, q temp/555, float inline+store swap/885, src=arg4/355, store swap/885. Historical x as s32/2810, 7 local repairs/355. Next: compiler_passes greg/dbr on rev 3f0fa4622c21205e4614.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795938522.991067,
@@ -25704,6 +25713,14 @@
   "score_after": 390
  },
  {
+  "function": "drawSpriteBand",
+  "text": "Profile probe: this saved C scores 130 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (268 functions of this project were built with it), 175 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795892913.2629828,
+  "score_before": 175,
+  "score_after": 130
+ },
+ {
   "function": "func_8002DDC4",
   "text": "Profile probe: this saved C scores 270 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (269 functions of this project were built with it), 430 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -26263,7 +26280,7 @@
   "score_after": 325
  },
  {
-  "function": "func_800DD690",
+  "function": "emitCirclePoly",
   "text": "Best 355 -> 140: compute y,z as s32 temporaries before storing rec[0]=arg1+y, rec[1]=arg2+z. Direct inline stores reload D_800CD8B8 twice (885). Remaining 140 diff: 16 regalloc rows + 2 reorder. Target keeps off in $v1 and y_raw in $a0 (mfc1 $a0,$f4; addu $at,$at,$v1); candidate has off in $a0, y_raw in $v1. Target's lw $s3,0x48($sp) (arg4) precedes the addu moves; candidate emits it after. Tried and failed: explicit q=x/57 temp (340), u8 *src=arg4 early (325), declaration reorder (all 140), local repair families (no gain), all 12 flag variants (140).",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795977423.15252,
@@ -26657,7 +26674,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
  },
  {
-  "function": "func_800DD690",
+  "function": "emitCirclePoly",
   "text": "Score 60 (99.5%), 128/128 insns, rev a98e255d60c4184ad77f. Only 2 reordered rows remain: target emits `lw $s3,0x48($sp)` (arg4 load) at index 10, ours at index 14 after arg5/arg6/arg7 loads; registers otherwise perfect (arg4 ptr $s3, arg7 $s2). Tried: early `src = arg4` local copy -> load moves to index 10 but $s2/$s3 swap (230); adding an a7 local as well -> same 230; flags (-fno-schedule-insns/-insns2, -fno-strength-reduce, -g, 0001-as0004) all 60; -O2 4020. Earlier agents: best 355 then 140 via s32 y/z temporaries before stores.\nearly src=arg4 copy, a7+src locals, 5 flags/compilers\nEarly copy moves the load but swaps $s2/$s3; no flag moves it alone",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795980768.130374,
@@ -28969,7 +28986,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:be3f7b22626c80cb7c784bc7a28305dd4f4a9e7df573de1c8f96e676d07ff3f0"
  },
  {
-  "function": "func_800DD690",
+  "function": "emitCirclePoly",
   "text": "Best C saves at score 60 (revision a98e255d60c4184ad77f): only remaining diff is that the target emits `lw $s3, 0x48($sp)` (arg4 pointer) before `s1=a0`, `s4=a1`, `s5=a2`, while ours emits it after; all 128 other instructions match exactly. This is a parameter-copy emission-order issue, not scheduling: `-fno-schedule-insns2` gives the same 60, `-fschedule-insns`/`-fschedule-insns2` give 1405/1465; compiler variants 0004/0006 give 1940+, 281 gives 2360, gcc-2.8.1-pm-sn-as 620, 0001-as0004 also 60. All 64 permutations of the local declarations give 60. Removing the `do {} while (0)` wrapper regresses to 140 (division v0/v1 swap cascade in the x/57 block); adding `u8 *src = arg4` alias regresses to 230 (arg4\u2192$s2, arg7\u2192$s3 and load moved after the lbu). The do-while(0) wrapper is essential for the division register allocation \u2014 keep it.\nKept do-while(0) wrapper; (a) removed wrapper entirely, (b) inserted `u8 *src = arg4` alias and used src[0..3]; also declaration permutations and flag/compiler variants\n(a) 140 with division v0/v1 swapped; (b) 230 with arg4 in $s2 instead of $s3; permutations and flags all 60 \u2014 none beat saved best",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1795994909.438288,
@@ -31150,7 +31167,7 @@
   "score_after": 5580
  },
  {
-  "function": "func_800DD690",
+  "function": "emitCirclePoly",
   "text": "Best revision a98e255d60c4184ad77f, score 60, 128/128 insns. Sole residual: lw $s3,0x48(sp) at index 14 vs target index 10 (before the three argument copies). $s3=arg4 pointer, $s7=arg5, $s0=arg6, $s2=arg7. Do not repeat the two-set src refactor; it regressed to 440. Deep Permuter ran >1000 ordering variants without improvement.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1796009620.57165,
@@ -32754,7 +32771,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:a022cc9f2069c786d58d14bf67a210766a816baf41d6e0d3ec4f9e96cb3bf62e"
  },
  {
-  "function": "func_800DD690",
+  "function": "emitCirclePoly",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 10; 7 differing rows (7 register; advisory).\nTarget: lw $s3, 0x48($sp)\nCandidate: lw $s2, 0x48($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x14($sp)\n  = sw $s0, 0x10($sp)\nr T: lw $s3, 0x48($sp) | C: lw $s2, 0x48($sp)\n  = move $s1, $a0\n  = move $s4, $a1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest score 35 (99.7%): full param-copy rewrite saved at revision bca451431a5264e032c2 (C: all 8 params renamed *_in, locals arg0..arg7 assigned in order arg4,arg0,arg1,arg2,arg3,arg5,arg6,arg7). This fixed the earlier instruction-order mismatch: stack args are now loaded in target order (arg4 first, then a0-a2 moves, then arg5/6/7). ONLY remaining mismatch is register allocation: target arg4 pointer in $s3 / arg7 flag in $s2; candidate has arg4 in $s2 / arg7 in $s3 (7 regalloc diff rows). Declaration-order swaps of arg4/arg7, void* vs u8* arg4, s32 arg7, casts on copies were all tried with NO score change. Next step: find a source form that flips those two pseudos' hard-register assignment (e.g. change lifetime/use order of arg4 vs arg7, or local-alloc family probes on revision bca451431a5264e032c2).",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1796017293.661315,
@@ -37025,7 +37042,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:72d683c848d2fd37e4cb2237c678d8bebafc80abf7653547503d25c49a5bcb37"
  },
  {
-  "function": "func_800DD690",
+  "function": "emitCirclePoly",
   "text": "Score 35 (99.7%), 7 register diffs only: target arg4 ptr in s3 / arg7 byte in s2, candidate reversed. All instructions otherwise identical. Moving all four byte stores inside the do-block rotated allocation (arg4->s1, arg0->s2, score 50), so the tie is sensitive to scope but not yet solved. declaration order, assignment order, store splits, const, arg7_in direct, search_flags, other compilers all failed.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1796042101.498399,
@@ -37724,7 +37741,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:db5ce6a4e0a2fe491e22b3e5cddc6b64a967f8290a86965e1fef35a3f36231b1"
  },
  {
-  "function": "func_800DD690",
+  "function": "emitCirclePoly",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nScore 35 (128/128 insns) is a pure 7-row s2/s3 allocation swap: target has arg4 pointer in $s3 and arg7 byte in $s2, ours reversed; everything else is byte-identical. This session tried and failed to flip it: declaration reorder (arg7 before arg4), assignment order (arg7 first), declaration initializers, const arg7, (u8) cast on arg7 copy, arg7 assignment moved into the if, and try_local_repairs loop_weight_scope (best 35, two other options 115). search_flags: all 12 flag variants score 35, so flags are not the lever. The tie is sensitive to scope (past agent: moving all four arg4 byte stores into the do-block rotated allocation to arg4->s1, score 50). A match needs a source change that makes arg7's pseudo allocated before arg4's without changing any instruction.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1796046673.204463,
@@ -53900,22 +53917,5 @@
   "created_at": 1796530473.047282,
   "score_before": 725,
   "score_after": 725
- },
- {
-  "function": "drawSpriteBand",
-  "text": "Small-model attempt at func_8006DB14: 7 tries.\n  best 670 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 700 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 860 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1030 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 6405 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNear-miss 670 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float kept as compiler trial f89f720e5e5a787ceb2a (not applied).\nDisplay-list head kept from the saved C; index loop rewritten (byte offsets with (char *) casts so the struct stride is not multiplied, nested ifs, counter through a join variable): 810 -> 700 (own), 670 under sn-n64-272-0001 -O1. Left: frame is 8 bytes larger (extra saved registers s5/s6 for the table bases, the -1 held in s6), and branch-likely forms.",
-  "by": "manual-e7e9a79336784acb",
-  "created_at": 1795777084.4102778,
-  "score_before": 810,
-  "score_after": 700,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:5e310c955b24c802d5300c7a3a8be5c903af22bddbacfc85440baea9c08604b4"
- },
- {
-  "function": "drawSpriteBand",
-  "text": "Profile probe: this saved C scores 130 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (268 functions of this project were built with it), 175 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795892913.2629828,
-  "score_before": 175,
-  "score_after": 130
  }
 ]
