@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_8008F6D0();                            /* extern */
 extern s32 sndSynthPtr;
 
-void alClose(void) {
+/* Closes the audio library: if a synth is open, calls its teardown helper and clears sndSynthPtr. */ void alClose(void) {
     if (sndSynthPtr != 0) {
         func_8008F6D0();
         sndSynthPtr = 0;
