@@ -1,27 +1,27 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
-typedef struct { u8 f0; u8 pad[35]; } Slot_80096574;
-extern Slot_80096574 gHudSlots[];
+typedef struct { u8 state; u8 pad[35]; } MenuAnimSlot;
+extern MenuAnimSlot gHudSlots[];
 extern u8 gMenuAnimCursor;
 
+/* Moves the menu animation cursor past busy slots (state 5 is free), trying at most 32 slots, and returns the cursor. */
 u8 allocMenuAnimSlot(void) {
-    s32 temp_v1;
-    s32 var_a1;
-    s32 var_v0;
+    s32 nextCursor;
+    s32 probes;
+    s32 wrappedCursor;
     s32 temp;
 
-    var_a1 = 0;
+    probes = 0;
 for (;;)
 {
-    if (gHudSlots[gMenuAnimCursor].f0 != 5) {
-        temp_v1 = gMenuAnimCursor + 1;
-        var_v0 = temp_v1;
-        if (temp_v1 < 0) {
-            do { var_v0 = gMenuAnimCursor + 0x20; } while (0);
+    if (gHudSlots[gMenuAnimCursor].state != 5) {
+        nextCursor = gMenuAnimCursor + 1;
+        wrappedCursor = nextCursor;
+        if (nextCursor < 0) {
+            do { wrappedCursor = gMenuAnimCursor + 0x20; } while (0);
         }
-        temp = temp_v1 - (var_v0 & 0x1E0);
+        temp = nextCursor - (wrappedCursor & 0x1E0);
         gMenuAnimCursor = temp;
-        var_a1 += 1;
-        if (var_a1 < 0x20) {
+        probes += 1;
+        if (probes < 0x20) {
             continue;
         }
     }
