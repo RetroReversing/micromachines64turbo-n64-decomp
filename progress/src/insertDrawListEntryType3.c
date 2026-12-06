@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 s32 insertDrawListEntry(M2C_UNK);                         /* extern */
 
-s32 func_800DD670(void) {
+s32 insertDrawListEntryType3(void) {
     return insertDrawListEntry(3) & 0xFF;
 }
