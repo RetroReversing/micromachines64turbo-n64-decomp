@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 M2C_UNK alSynNew();                            /* extern */
 extern s32 sndSynthPtr;
 
-void alInit(s32 arg0) {
+/* Stores the synth pointer once and creates the synth if audio has not been initialized yet. */ void alInit(s32 synth) {
     if (sndSynthPtr == 0) {
-        sndSynthPtr = arg0;
+        sndSynthPtr = synth;
         alSynNew();
     }
 }
