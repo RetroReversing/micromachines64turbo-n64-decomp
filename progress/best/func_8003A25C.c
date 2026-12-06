@@ -150,7 +150,7 @@ void func_8003A25C(void)
       }
       else
       {
-        s32 var_a2_a2;
+        s16 *var_a2_a2;
         if (D_80093264 == 1)
         {
           var_a0_3 = (var_s2 << 2) + var_s2;
@@ -159,7 +159,7 @@ void func_8003A25C(void)
           var_a0_3 <<= 4;
           temp = var_s2 & 7;
           var_v0_3 = temp;
-          var_a2_a2 = (&gridOffsetX)[var_v0_3];
+          var_a2_a2 = (s32)(&gridOffsetX)[var_v0_3];
         }
         else
         {
@@ -171,8 +171,7 @@ void func_8003A25C(void)
           var_a2_a2 = (&gridOffsetX)[var_v0_3];
         }
         __repair_phase_var_a0_2 = var_a0_3 + ((u8 *) (&raceObjects));
-        temp_v0_2 = (&gridOffsetZ)[var_v0_3];
-        func_8003EE04(__repair_phase_var_a0_2, &D_800B3010, var_a2_a2, temp_v0_2);
+        func_8003EE04(__repair_phase_var_a0_2, &D_800B3010, *var_a2_a2, *(s16 *)((char *)&gridOffsetZ + var_v0_3));
       }
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0x138)) = (s32) (*((s32 *) (((char *) ((s8 *) var_s1)) + 0x108)));
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0xD4)) = (s32) (((s32) (*((s32 *) (((char *) ((s8 *) var_s1)) + 0)))) / 256);

@@ -15,19 +15,19 @@ typedef s32 M2C_UNK32;
 
 s32 osDisableInt();
 s32 osRestoreInt();
-s32 func_80027F68();
+s32 piWriteWord();
 s32 func_80028EB0();
-extern s8 D_8009AF30;
-extern s8 D_8009AF32;
+extern s8 mailboxFlagLo;
+extern s8 mailboxFlagHi;
 
 void resetCartInterface(void) {
     s32 temp_s0;
 
     temp_s0 = osDisableInt();
     func_80028EB0();
-    func_80027F68(0xB1FFFFF0, 0);
-    func_80027F68(0xB1FFFFFC, 0);
-    D_8009AF30 = 1;
-    *(u8 *)&D_8009AF32 = 0xFF;
+    piWriteWord(0xB1FFFFF0, 0);
+    piWriteWord(0xB1FFFFFC, 0);
+    mailboxFlagLo = 1;
+    *(u8 *)&mailboxFlagHi = 0xFF;
     osRestoreInt(temp_s0);
 }

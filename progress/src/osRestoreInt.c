@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80028F94();                                /* extern */
-M2C_UNK func_80028FA0(s32);                         /* extern */
+s32 cpuReadStatus();                                /* extern */
+M2C_UNK cpuWriteStatus(s32);                         /* extern */
 
 void osRestoreInt(s32 arg0) {
-    func_80028FA0(func_80028F94() | arg0);
+    cpuWriteStatus(cpuReadStatus() | arg0);
 }

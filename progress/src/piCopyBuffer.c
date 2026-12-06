@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80027F68(s32, s32, u8);                /* extern */
+M2C_UNK piWriteWord(s32, s32, u8);                /* extern */
 M2C_UNK piWriteByte(s32, u8);                     /* extern */
 
 /* Copies size bytes from src to PI address piAddr. The head and tail that are not
@@ -65,7 +65,7 @@ loop_2:
             temp_a1_2 = *srcCursor;
             do { srcCursor += 4; } while (0);
             do { do { do { left -= 4; } while (0); } while (0); } while (0);
-            func_80027F68(var_a0, (temp_a1_2 << 0x18) | (temp_v0 << 0x10) | (temp_v1 << 8) | temp_a2, temp_a2);
+            piWriteWord(var_a0, (temp_a1_2 << 0x18) | (temp_v0 << 0x10) | (temp_v1 << 8) | temp_a2, temp_a2);
             var_a0 = addr;
         }
 if (left >= 4U) goto __repair_rows;

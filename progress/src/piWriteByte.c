@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80027F68(s32, s32);                    /* extern */
+M2C_UNK piWriteWord(s32, s32);                    /* extern */
 s32 piReadWord(s32);                             /* extern */
 
 void piWriteByte(s32 arg0, u8 arg1) {
@@ -23,5 +23,5 @@ void piWriteByte(s32 arg0, u8 arg1) {
 
     sh = (~arg0 & 3) * 8;
     arg0 &= ~3;
-    func_80027F68(arg0, (piReadWord(arg0) & ~(0xFF << sh)) | (arg1 << sh));
+    piWriteWord(arg0, (piReadWord(arg0) & ~(0xFF << sh)) | (arg1 << sh));
 }

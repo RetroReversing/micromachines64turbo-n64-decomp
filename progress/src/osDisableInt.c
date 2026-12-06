@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80028F94();                                /* extern */
-M2C_UNK func_80028FA0(s32);                         /* extern */
+s32 cpuReadStatus();                                /* extern */
+M2C_UNK cpuWriteStatus(s32);                         /* extern */
 
 s32 osDisableInt(void) {
     s32 temp_v0;
 
-    temp_v0 = func_80028F94();
-    func_80028FA0(temp_v0 & ~1);
+    temp_v0 = cpuReadStatus();
+    cpuWriteStatus(temp_v0 & ~1);
     return temp_v0 & 1;
 }
