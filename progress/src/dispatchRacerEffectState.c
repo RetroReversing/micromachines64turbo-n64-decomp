@@ -16,7 +16,7 @@ M2C_UNK startMatchingTriggerEffects(void *);                      /* extern */
 M2C_UNK releaseRacerEffectSlots(void *);                      /* extern */
 M2C_UNK func_8006FE80(void *);                      /* extern */
 M2C_UNK func_80070278(void *);                      /* extern */
-M2C_UNK func_80070508(void *);                      /* extern */
+M2C_UNK stopRacerEffect(void *);                      /* extern */
 M2C_UNK func_80070588(void *);                      /* extern */
 M2C_UNK func_80070AD4(void *);                      /* extern */
 M2C_UNK func_80070C6C(void *);                      /* extern */
@@ -42,7 +42,7 @@ M2C_UNK resolvePendingEvent(void *);                      /* extern */
         func_80070278(racer);
         break;
     case 5:
-        func_80070508(racer);
+        stopRacerEffect(racer);
         break;
     case 6:
         func_80070AD4(racer);

@@ -15,9 +15,9 @@ typedef s32 M2C_UNK32;
 M2C_UNK recycleListNode(s32);                         /* extern */
 M2C_UNK clearObjectFadeSlot(void *);                      /* extern */
 
-void func_80070508(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x24C) = 0;
-    M2C_FIELD(arg0, s16 *, 0x24A) = 0;
-    recycleListNode(M2C_FIELD(arg0, s32 *, 0x25C));
-    clearObjectFadeSlot(arg0);
+/* Clears the racer's effect flag and state, returns its effect list node at 0x25C to the pool, and releases its fade slot. */ void stopRacerEffect(void *racer) {
+    M2C_FIELD(racer, s8 *, 0x24C) = 0;
+    M2C_FIELD(racer, s16 *, 0x24A) = 0;
+    recycleListNode(M2C_FIELD(racer, s32 *, 0x25C));
+    clearObjectFadeSlot(racer);
 }

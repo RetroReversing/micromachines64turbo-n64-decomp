@@ -18,7 +18,7 @@ s32 initRacerEventObjects(void);                    /* extern */
 s32 advanceEventTimer(void *);                 /* extern */
 s32 advanceRacerEventObjects(void);                    /* extern */
 s32 startActorEventSequence(void *);                 /* extern */
-s32 func_80070548(void *);                 /* extern */
+s32 resetRacerEffectToState8(void *);                 /* extern */
 s32 startRacerEffect(void *);                 /* extern */
 s32 startRacerSceneEvent(void *);                 /* extern */
 s32 startRacerSceneEvents(void);                    /* extern */
@@ -70,7 +70,7 @@ void dispatchTriggerEvent(void *actor, s32 triggerRec) {
             break;
         case 3:
         case 8:
-            func_80070548(actor);
+            resetRacerEffectToState8(actor);
             break;
         case 9:
             startTimedObjectSound(actor);
