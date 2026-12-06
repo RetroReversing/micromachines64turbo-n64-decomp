@@ -8519,15 +8519,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:890cb3ddb31c743efbcf7f0e381a2d21a1e91811579fbecd90a1e1721f78f0a1"
  },
  {
-  "function": "drawTiledTextureRegionAlt",
-  "text": "Display-list builder, 1224 bytes, 306 target insns with a nested loop over 0x10 steps. Saved best is 3700. My clean rewrite (one gfx local, packets written in the same order, loop as do/while) scored 18345. Its frame is 0x18 with s0-s4 saved, while the target has 0x20 with s0-s2 saved and reads its args from the caller frame (0x30/0x34 $sp), so the arg-spill layout is wrong. Next step: restore saved best (3700) and fix the argument list first. Arg 5 and arg 6 are on the stack, so an 8-arg prototype may be needed; the packet `0xB900031D` values are constants and fine.",
-  "by": "claude-haiku-8",
-  "created_at": 1795916160.599344,
-  "score_before": 18345,
-  "score_after": 18345,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
- },
- {
   "function": "func_80225DB4_code_80222D60",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: 1208-byte function with a messy machine draft (goto-tangled, undeclared temps). Notes for the next agent: the draft calls several helpers with f32 args. The gcc-2.7.2-kmc -O1 -g profile scored 9065, against 9419 under the function's own profile. Start by fixing the draft's control flow and temp declarations, then compare the two profiles with try_compiler. Next step: rewrite the do/while over var_s1 and the block_25/block_26 tail as plain if/else before any register tuning.",
   "by": "claude-haiku-8",
@@ -20146,15 +20137,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:963a523b944c2eba26fd0404920a79a0ba16cbdb2643cdf2fd512a317d1d016d"
  },
  {
-  "function": "drawTiledTextureRegionAlt",
-  "text": "Saved best 3700 (revision 51ab9cb559bbdb9a37a4) is an m2c draft with repair artifacts (`goto __repair_rows`, undeclared temp_t4 use); not clean C. Clean single-gfx-pointer rewrite (same packet order, for/do-while loop) scored 16331, worse. Diff: target has `addiu $sp,-0x20` saving $s0/$s1/$s2 and reads args 5-6 from the caller frame; the rewrite uses `-0x30` with $fp/$s3-$s7. Reason for releasing now: the frame and arg-spill layout must be fixed before the packet order matters, and I did not get that working. Next step: reduce live locals to the loop counter, row count and two texture offsets so the frame is 0x20 with three callee-saved registers; then compare packet order. Do not start from the saved-best repair draft.",
-  "by": "claude-haiku-7",
-  "created_at": 1795944364.499146,
-  "score_before": 18345,
-  "score_after": 16331,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
- },
- {
   "function": "func_800E78E8",
   "text": "Cleaned the draft (removed goto/duplicate label, declared temp_a2, rewrote both loop conditions as (s5>=s6)&&(s1>=s2)); 1 compile under the project profile\nScore 18459, far worse than saved best 4325. Frame is 0x40 vs target 0x38 and the saved-register layout is shifted (the draft uses s7 and f20/f21 double spills; target spills f20 as sdc1 at 0x30).",
   "by": "claude-haiku-5",
@@ -21778,15 +21760,6 @@
   "created_at": 1795947909.432251,
   "score_before": 4325,
   "score_after": 4325
- },
- {
-  "function": "drawTiledTextureRegionAlt",
-  "text": "Tried a clean gRawWords rewrite (one Gfx pointer kept in a register, packets in the same order): score 23550, worse than saved 3700. It emits only 124 of the target's 306 instructions. The target reloads D_800AD1E4[0] before each packet (lw $v1,($a1); addiu $v0,$v1,8; sw $v0,D; sw words) and so does the m2c draft, so the register-held pointer is the wrong shape. The frame is also wrong: the target has addiu $sp,-0x20 with s0-s2 saved and reads arg5/arg6 from 0x34($sp)/0x3b($sp), which suggests the parameter types or count are off. Next step: start from the saved best (get_candidate base=saved_best), keep the per-packet global reload pattern, and fix the parameter list (s32 arg5 and u8 arg6 read from the caller's frame) before changing the loop body.",
-  "by": "claude-haiku-1",
-  "created_at": 1795947914.812764,
-  "score_before": 16331,
-  "score_after": 16331,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
  },
  {
   "function": "func_80065AD8",
@@ -30984,15 +30957,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c5683197c618092a7afeb7db5f7a236ceeef13578bfed4c84c4ffcd72da8262"
  },
  {
-  "function": "drawTiledTextureRegionAlt",
-  "text": "Rewrote clean C with `s32 **gp=&D_800AD1E4` and PKT macro; 26318->21563->5010->3735 (307 vs 306 insns). Only structural diff left: 5 callee-saved regs (frame -0x18) vs target 3 (-0x20); removing 2 also fixes all stack args (0x28->0x30, 0x2c->0x34, 0x33->0x3b) and gp register t0->a1. Saved best 3700 has repair artifacts.\ninlined loop temporaries into expressions\n3735, 132 diffs, 5 callee-saved regs",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796003348.1301591,
-  "score_before": 16331,
-  "score_after": 3735,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
- },
- {
   "function": "func_800FF550_code_800F784C",
   "text": "Best 205 (2 diff rows only): target beql $v0,$zero,.L / addu $s0,$zero,$zero; candidate sltu $v0,$zero,$v0 / move $s0,$v0. GCC if-converts `if(F0!=0 && F1==0) s0=0;`. Nested if, else, goto, ternary, u8 tmp all 205 or worse; 12k+ repair trials no gain.\nbranch-else, nested-if, goto, ternary, global-copy variants\nall 205 or worse; sltu/move persists",
   "by": "opencode-hy4-flash-free-5",
@@ -32276,15 +32240,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:181f74de7b20930b25490070fb558a5aab56600ed9b3bbcd21a83cbf5ffb911f"
  },
  {
-  "function": "drawTiledTextureRegionAlt",
-  "text": "Best C (score 1079) is the adapted func_8002BBDC source with plain locals m21a/m21b/m24/me4 for the OR masks. Remaining diff is almost entirely register allocation: target prologue s0=arg0,t9=arg1,s2=arg2,s1=arg4,a2=arg5,a3=arg3 and frame -0x20; candidate uses s1=arg0,s0=arg1,s2=arg2,a2=arg4,t0=arg5 and frame -0x28. Hoisted constants are one register position off (target t7=FD48,t8=0xF5480600; candidate t8/t9). Do not re-add `(void)&local` hacks (they add 8 bytes of frame). Try a for-loop form or different declaration order to shift GCC allocation.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796011024.573323,
-  "score_before": 3700,
-  "score_after": 1079,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
- },
- {
   "function": "func_800EF188",
   "text": "Firm plateau at 2845 (89.1%) after 92+ prior attempts and 4 compiles this session. First divergent row: missing `move $a2,$a0` - target copies arg0 into $a2 and computes D_800CE0E0/D_800CE0E8 bases in $a1, reusing $a0 as Copy4 temp; ours keeps arg0 in $a0 and uses $a2/$a1. Later diffs same register-allocation family: display-list `p` in $v1 (target) vs $a0 (ours), scalar spill to 0x6c($sp), lui 0xe700 in $t0 vs $s1. Tried this session: explicit u16* a2copy of arg0 (copy-propagated away, identical instructions); func_800EEF9C prototype void(...,u8) per matched callee (neutral); local repairs callee_parameter_width/constant_index_temporary/load_sum_split (all neutral). Untried: branch_scalar_lifetime advisory. Saved best 113dbc64bbd5c553398b.\narg0 local copy, callee prototype void/u8, 3 local-repair families\nall byte-identical to the 2845 baseline",
   "by": "opencode-hy4-flash-free-4",
@@ -32346,15 +32301,6 @@
   "score_before": 1045,
   "score_after": 1045,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
- },
- {
-  "function": "drawTiledTextureRegionAlt",
-  "text": "Best remains 1079 (saved_best revision 6af988b4da6d7871fefe). Established facts: (1) compiler for this range is gcc-2.7.2-kmc -O1, and target frame is -0x20 so the three stack args are read at 0x30($sp)=arg4 -> s1, 0x34($sp)=arg5 (dead, reused as loop temp a2), 0x3B($sp)=arg6 byte -> a0; saved_best compiles frame -0x28 and reads them 8 bytes higher. (2) Target FD100000+4 stores s1=arg4, but saved_best stores arg5. (3) Target uses beqz guards (if arg0!=0 / arg1!=0, not >0), hoists temp_t4=((t2*4)&FFF)<<12, temp_t3=(((t2+0x10)*4)&FFF)<<12 and temp_v1_17=arg2+t2 before the inner loop (m2c draft has these; saved_best computes inline inside). (4) Target merges the B900031D w1 store after the branch (sw v0,4(v1) at .L800E1F54); saved_best duplicates it in both arms plus __repair_phase_temp_a1_a1 scaffolding. (5) TRIED AND FAILED: full m2c-draft rewrite with `extern s32 *D_800AD1E4;` and pointer +=8 scored 21635 \u2014 GCC emits lui of the global on EVERY write (~59 lui, %lo operands) instead of caching one base register. Keep the `extern Gfx *D_800AD1E4[]` / `D_800AD1E4[0]++` form, which generates target's `lw v1,0(a1)` / `sw v0,0(a1)` shape. Do not repeat that rewrite.\nm2c-style full rewrite with extern s32 *D_800AD1E4 and direct pointer increments\nscore 21635 (worse); target's cached base register lost; saved_best still 1079",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796011239.1034188,
-  "score_before": 1079,
-  "score_after": 1079,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
  },
  {
   "function": "func_800E3C3C",
@@ -33594,15 +33540,6 @@
   "score_before": 610,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:6c3da25d9557811b8f6107941fe9078e071e21ccc7054b955e3d6a7da70e797c"
- },
- {
-  "function": "drawTiledTextureRegionAlt",
-  "text": "Large display-list builder (306 insns). Saved best 1079 at rev 6af988b4da6d7871fefe (96.4%), rechecked 1079. Target: frame -0x20, saves s0/s1/s2 at 0x10/0x14/0x18, stack args read 0x30(arg4)->s1, 0x34(arg5)->a2, 0x3b(arg6)->a0; prologue move s0,a0; move t9,a1; move s2,a2. Baseline candidate: frame -0x28, saves at 0x18/0x1c/0x20, reads 0x38/0x3c/0x43, prologue s1,a0; s0,a1; s2,a2. Removing the artificial `__repair_phase_temp_a1_a1` local (0x504240 literal) changed NOTHING (same 1079, same diff). Unifying the two branch pointer locals var_v1_a1/var_v1 into one var_v1 AND removing `(void)&temp_a0;` gave 1130: stack arg offsets now match target (0x30/0x34/0x3b) but added an extra `sw $s3,0x1c($sp)` and register allocation became s1=arg0, s0=arg1, s3=arg2 (target s0/t9/s2). Most of the ~67 remaining diffs are register allocation, not dataflow. arg5 store must be `sw $a2,4($v1)` (target) not `sw $t0,4($v1)`.\nremove __repair_phase_temp_a1_a1 (neutral, 1079); unify var_v1_a1 into var_v1 + drop (void)&temp_a0 (1130, extra s3 save); compile_variants patches are independent\nUnifying var_v1 fixed stack-arg offsets to target 0x30/0x34/0x3b but introduced sw $s3,0x1c($sp) and different arg registers",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796017452.275598,
-  "score_before": 2670,
-  "score_after": 1079,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
  },
  {
   "function": "func_802388E0_code_8022EED0",
@@ -35521,15 +35458,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
  },
  {
-  "function": "drawTiledTextureRegionAlt",
-  "text": "Best 1079 (96.4%) at rev 6af988b4da6d7871fefe, rechecked 1079 with current headers. Target 306 insns / ours 309. Persistent differences: frame -0x20 vs -0x28 (stack args 0x30/0x34/0x3b vs 0x38/0x3c/0x43), regalloc (target arg0=s0, arg1=t9, arg4=s1, arg5=a2; ours arg0=s1, arg1=s0, arg4=a2, arg5=t0), 46 register / 9 stack / 3 operand / 4 reordered / 3 inserted / 2 deleted rows.\nTried this session (all worse): (1) removing `(void)&temp_a0;` -> 60 mismatch rows (down from 67) but score 1080; removing only __repair_phase_temp_a1_a1 declaration -> no change 1079; (2) full m2c draft with `extern s32 *D_800AD1E4;` -> 26318, because gcc reloads the global pointer into $v1 for every write instead of keeping the base in $a1; the saved best's `extern Gfx *D_800AD1E4[];` + gRawWords macro is essential; (3) hoisting temp_t4/temp_t3/temp_v1_17 out of the inner loop -> 2844, frame balloons to -0x30 (7 saved regs). The target's precomputations come from CSE of inline expressions, NOT explicit locals: do not hoist.\nNext step: on rev 6af988b4da6d7871fefe try removing BOTH `(void)&temp_a0;` and the __repair_phase_temp_a1_a1 scaffolding (direct `= 0x504240;` store) in one compile; if frame becomes -0x20, use try_local_repairs(compare=true) to fix arg0/arg1/arg4/arg5 mapping.\nremoving (void)&temp_a0; alone (1080), m2c draft (26318), explicit hoist of loop constants (2844)\n(void)&temp_a0 removal lowered mismatch rows 67->60 but score 1080; m2c draft 26318; hoist 2844 with frame -0x30",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796027302.270784,
-  "score_before": 1079,
-  "score_after": 1079,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
- },
- {
   "function": "func_800E78E8",
   "text": "315-insn function. Saved best 2455 (inherited draft, which does NOT compile: goto into else + duplicate return + stale `temp` in loop 2). I built a clean compiling draft from redraft with the exact struct layout: 0x00-0x0B u8s, 0x0C..0x1C s16, 0x1E u8[0x32A], 0x348/0x368/0x388 bytes, s32 0x3B0, u8 0x3BE, s8 0x3BF, s32 0x3C8 \u2014\u2014 my first padding guess put unk3C8 at 0x3CC (target reads 0x3C8); the corrected layout fixed that. Clean draft score 11475 under default profile; move-on at 4/4. Key profile signal: target emits `ldc1 $f20,%lo(D_800CDCA0)($at)` and `sdc1 $f20,0x30($sp)`, but default 0001 emits `lwc1` from D_800CDCA0/D_800CDCA4 and two `swc1` at 0x30/0x34 \u2014 the closer attempt under sn-n64-272-0001-as0004 scored 1555 vs 2455 default, so this function is very likely built with the 0004 assembler. Other structural notes: target compares with `slt $v1,$s5,$s6` + `xori $v1,$v1,1` (not sltu/andi), target uses `lbu $a2,0x3be($s3)` (my `(s8)` cast gave `lb`; removing it had no score effect). Loop 2 clears var_a3 only when !(s5>=s6 && s1>=s2), NOT with `|| (unk2<unk0)`. Saved_best restored before release.",
   "by": "opencode-hy4-flash-free-5",
@@ -36932,15 +36860,6 @@
   "created_at": 1796034567.5253,
   "score_before": 8975,
   "score_after": 8975
- },
- {
-  "function": "drawTiledTextureRegionAlt",
-  "text": "Move-on reached at score 70 (99.7%), 306 insns exactly. Remaining diffs are only register allocation in the final display-list store block (target lw $a1,($t0) and addu $a0,$a3,$t1; ours lw $a0,($t0) and addu $v1,$a3,$t1); branch offsets are off by one byte as a consequence. Tried and rejected: swapping the E400 OR-chain operands and changing arg2+var_t2 to var_t2+arg2 (both regressed to 170); declaring sum_a3 at function scope (no change); C89 parse error from removing an initialized declaration without splitting it. Saved best revision 7aaf1c54958dcf63eef6 is clean; do not inherit the later exploratory decl-only variant.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796034598.9530208,
-  "score_before": 2670,
-  "score_after": 70,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
  },
  {
   "function": "func_800DCB7C",
@@ -52596,5 +52515,86 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
+ },
+ {
+  "function": "drawTiledTextureRegionAlt",
+  "text": "Display-list builder, 1224 bytes, 306 target insns with a nested loop over 0x10 steps. Saved best is 3700. My clean rewrite (one gfx local, packets written in the same order, loop as do/while) scored 18345. Its frame is 0x18 with s0-s4 saved, while the target has 0x20 with s0-s2 saved and reads its args from the caller frame (0x30/0x34 $sp), so the arg-spill layout is wrong. Next step: restore saved best (3700) and fix the argument list first. Arg 5 and arg 6 are on the stack, so an 8-arg prototype may be needed; the packet `0xB900031D` values are constants and fine.",
+  "by": "claude-haiku-8",
+  "created_at": 1795916160.599344,
+  "score_before": 18345,
+  "score_after": 18345,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
+ },
+ {
+  "function": "drawTiledTextureRegionAlt",
+  "text": "Saved best 3700 (revision 51ab9cb559bbdb9a37a4) is an m2c draft with repair artifacts (`goto __repair_rows`, undeclared temp_t4 use); not clean C. Clean single-gfx-pointer rewrite (same packet order, for/do-while loop) scored 16331, worse. Diff: target has `addiu $sp,-0x20` saving $s0/$s1/$s2 and reads args 5-6 from the caller frame; the rewrite uses `-0x30` with $fp/$s3-$s7. Reason for releasing now: the frame and arg-spill layout must be fixed before the packet order matters, and I did not get that working. Next step: reduce live locals to the loop counter, row count and two texture offsets so the frame is 0x20 with three callee-saved registers; then compare packet order. Do not start from the saved-best repair draft.",
+  "by": "claude-haiku-7",
+  "created_at": 1795944364.499146,
+  "score_before": 18345,
+  "score_after": 16331,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
+ },
+ {
+  "function": "drawTiledTextureRegionAlt",
+  "text": "Tried a clean gRawWords rewrite (one Gfx pointer kept in a register, packets in the same order): score 23550, worse than saved 3700. It emits only 124 of the target's 306 instructions. The target reloads D_800AD1E4[0] before each packet (lw $v1,($a1); addiu $v0,$v1,8; sw $v0,D; sw words) and so does the m2c draft, so the register-held pointer is the wrong shape. The frame is also wrong: the target has addiu $sp,-0x20 with s0-s2 saved and reads arg5/arg6 from 0x34($sp)/0x3b($sp), which suggests the parameter types or count are off. Next step: start from the saved best (get_candidate base=saved_best), keep the per-packet global reload pattern, and fix the parameter list (s32 arg5 and u8 arg6 read from the caller's frame) before changing the loop body.",
+  "by": "claude-haiku-1",
+  "created_at": 1795947914.812764,
+  "score_before": 16331,
+  "score_after": 16331,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
+ },
+ {
+  "function": "drawTiledTextureRegionAlt",
+  "text": "Rewrote clean C with `s32 **gp=&D_800AD1E4` and PKT macro; 26318->21563->5010->3735 (307 vs 306 insns). Only structural diff left: 5 callee-saved regs (frame -0x18) vs target 3 (-0x20); removing 2 also fixes all stack args (0x28->0x30, 0x2c->0x34, 0x33->0x3b) and gp register t0->a1. Saved best 3700 has repair artifacts.\ninlined loop temporaries into expressions\n3735, 132 diffs, 5 callee-saved regs",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796003348.1301591,
+  "score_before": 16331,
+  "score_after": 3735,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
+ },
+ {
+  "function": "drawTiledTextureRegionAlt",
+  "text": "Best C (score 1079) is the adapted func_8002BBDC source with plain locals m21a/m21b/m24/me4 for the OR masks. Remaining diff is almost entirely register allocation: target prologue s0=arg0,t9=arg1,s2=arg2,s1=arg4,a2=arg5,a3=arg3 and frame -0x20; candidate uses s1=arg0,s0=arg1,s2=arg2,a2=arg4,t0=arg5 and frame -0x28. Hoisted constants are one register position off (target t7=FD48,t8=0xF5480600; candidate t8/t9). Do not re-add `(void)&local` hacks (they add 8 bytes of frame). Try a for-loop form or different declaration order to shift GCC allocation.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796011024.573323,
+  "score_before": 3700,
+  "score_after": 1079,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
+ },
+ {
+  "function": "drawTiledTextureRegionAlt",
+  "text": "Best remains 1079 (saved_best revision 6af988b4da6d7871fefe). Established facts: (1) compiler for this range is gcc-2.7.2-kmc -O1, and target frame is -0x20 so the three stack args are read at 0x30($sp)=arg4 -> s1, 0x34($sp)=arg5 (dead, reused as loop temp a2), 0x3B($sp)=arg6 byte -> a0; saved_best compiles frame -0x28 and reads them 8 bytes higher. (2) Target FD100000+4 stores s1=arg4, but saved_best stores arg5. (3) Target uses beqz guards (if arg0!=0 / arg1!=0, not >0), hoists temp_t4=((t2*4)&FFF)<<12, temp_t3=(((t2+0x10)*4)&FFF)<<12 and temp_v1_17=arg2+t2 before the inner loop (m2c draft has these; saved_best computes inline inside). (4) Target merges the B900031D w1 store after the branch (sw v0,4(v1) at .L800E1F54); saved_best duplicates it in both arms plus __repair_phase_temp_a1_a1 scaffolding. (5) TRIED AND FAILED: full m2c-draft rewrite with `extern s32 *D_800AD1E4;` and pointer +=8 scored 21635 \u2014 GCC emits lui of the global on EVERY write (~59 lui, %lo operands) instead of caching one base register. Keep the `extern Gfx *D_800AD1E4[]` / `D_800AD1E4[0]++` form, which generates target's `lw v1,0(a1)` / `sw v0,0(a1)` shape. Do not repeat that rewrite.\nm2c-style full rewrite with extern s32 *D_800AD1E4 and direct pointer increments\nscore 21635 (worse); target's cached base register lost; saved_best still 1079",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796011239.1034188,
+  "score_before": 1079,
+  "score_after": 1079,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
+ },
+ {
+  "function": "drawTiledTextureRegionAlt",
+  "text": "Large display-list builder (306 insns). Saved best 1079 at rev 6af988b4da6d7871fefe (96.4%), rechecked 1079. Target: frame -0x20, saves s0/s1/s2 at 0x10/0x14/0x18, stack args read 0x30(arg4)->s1, 0x34(arg5)->a2, 0x3b(arg6)->a0; prologue move s0,a0; move t9,a1; move s2,a2. Baseline candidate: frame -0x28, saves at 0x18/0x1c/0x20, reads 0x38/0x3c/0x43, prologue s1,a0; s0,a1; s2,a2. Removing the artificial `__repair_phase_temp_a1_a1` local (0x504240 literal) changed NOTHING (same 1079, same diff). Unifying the two branch pointer locals var_v1_a1/var_v1 into one var_v1 AND removing `(void)&temp_a0;` gave 1130: stack arg offsets now match target (0x30/0x34/0x3b) but added an extra `sw $s3,0x1c($sp)` and register allocation became s1=arg0, s0=arg1, s3=arg2 (target s0/t9/s2). Most of the ~67 remaining diffs are register allocation, not dataflow. arg5 store must be `sw $a2,4($v1)` (target) not `sw $t0,4($v1)`.\nremove __repair_phase_temp_a1_a1 (neutral, 1079); unify var_v1_a1 into var_v1 + drop (void)&temp_a0 (1130, extra s3 save); compile_variants patches are independent\nUnifying var_v1 fixed stack-arg offsets to target 0x30/0x34/0x3b but introduced sw $s3,0x1c($sp) and different arg registers",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796017452.275598,
+  "score_before": 2670,
+  "score_after": 1079,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
+ },
+ {
+  "function": "drawTiledTextureRegionAlt",
+  "text": "Best 1079 (96.4%) at rev 6af988b4da6d7871fefe, rechecked 1079 with current headers. Target 306 insns / ours 309. Persistent differences: frame -0x20 vs -0x28 (stack args 0x30/0x34/0x3b vs 0x38/0x3c/0x43), regalloc (target arg0=s0, arg1=t9, arg4=s1, arg5=a2; ours arg0=s1, arg1=s0, arg4=a2, arg5=t0), 46 register / 9 stack / 3 operand / 4 reordered / 3 inserted / 2 deleted rows.\nTried this session (all worse): (1) removing `(void)&temp_a0;` -> 60 mismatch rows (down from 67) but score 1080; removing only __repair_phase_temp_a1_a1 declaration -> no change 1079; (2) full m2c draft with `extern s32 *D_800AD1E4;` -> 26318, because gcc reloads the global pointer into $v1 for every write instead of keeping the base in $a1; the saved best's `extern Gfx *D_800AD1E4[];` + gRawWords macro is essential; (3) hoisting temp_t4/temp_t3/temp_v1_17 out of the inner loop -> 2844, frame balloons to -0x30 (7 saved regs). The target's precomputations come from CSE of inline expressions, NOT explicit locals: do not hoist.\nNext step: on rev 6af988b4da6d7871fefe try removing BOTH `(void)&temp_a0;` and the __repair_phase_temp_a1_a1 scaffolding (direct `= 0x504240;` store) in one compile; if frame becomes -0x20, use try_local_repairs(compare=true) to fix arg0/arg1/arg4/arg5 mapping.\nremoving (void)&temp_a0; alone (1080), m2c draft (26318), explicit hoist of loop constants (2844)\n(void)&temp_a0 removal lowered mismatch rows 67->60 but score 1080; m2c draft 26318; hoist 2844 with frame -0x30",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796027302.270784,
+  "score_before": 1079,
+  "score_after": 1079,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
+ },
+ {
+  "function": "drawTiledTextureRegionAlt",
+  "text": "Move-on reached at score 70 (99.7%), 306 insns exactly. Remaining diffs are only register allocation in the final display-list store block (target lw $a1,($t0) and addu $a0,$a3,$t1; ours lw $a0,($t0) and addu $v1,$a3,$t1); branch offsets are off by one byte as a consequence. Tried and rejected: swapping the E400 OR-chain operands and changing arg2+var_t2 to var_t2+arg2 (both regressed to 170); declaring sum_a3 at function scope (no change); C89 parse error from removing an initialized declaration without splitting it. Saved best revision 7aaf1c54958dcf63eef6 is clean; do not inherit the later exploratory decl-only variant.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796034598.9530208,
+  "score_before": 2670,
+  "score_after": 70,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:e19e379c74b849b60c295e42fefffd76c2cd40ac7a84f6f5a6288f9f7d11cff6"
  }
 ]

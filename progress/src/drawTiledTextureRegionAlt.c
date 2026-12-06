@@ -20,7 +20,7 @@ typedef union
   long long force_structure_alignment;
 } Gfx;
 extern Gfx *gfxCursor[];
-/* Emits the display-list commands that load and draw a tiled texture region. */ void drawTiledTextureRegionAlt(u32 width, u32 height, s32 tileX, s32 tileY, s32 textureAddress, s32 textureImage, u8 useAlternateRenderMode)
+/* Emits the display-list commands that load and draw a tiled texture region, choosing one of two render-mode setups. */ /* Emits the display-list commands that load and draw a tiled texture region. */ void drawTiledTextureRegionAlt(u32 width, u32 height, s32 tileX, s32 tileY, s32 textureAddress, s32 textureImage, u8 useAlternateRenderMode)
 {
   s32 *temp_a1_2;
   s32 *temp_v1_8;
@@ -60,13 +60,13 @@ extern Gfx *gfxCursor[];
   gRawWords(gfxCursor[0]++, 0xB7000000, 4);
   if (useAlternateRenderMode != 0)
   {
-    s32 *var_v1_a1;
-    s32 __repair_phase_temp_a1_a1;
-    var_v1_a1 = gfxCursor[0];
-    gfxCursor[0] = (s32 *) (((s8 *) var_v1_a1) + 8);
-    *((s32 *) (((s8 *) var_v1_a1) + 0)) = 0xB900031D;
-    __repair_phase_temp_a1_a1 = 0x504240;
-    *((s32 *) (((s8 *) var_v1_a1) + 4)) = __repair_phase_temp_a1_a1;
+    s32 *renderModeCmd;
+    s32 renderModeWord;
+    renderModeCmd = gfxCursor[0];
+    gfxCursor[0] = (s32 *) (((s8 *) renderModeCmd) + 8);
+    *((s32 *) (((s8 *) renderModeCmd) + 0)) = 0xB900031D;
+    renderModeWord = 0x504240;
+    *((s32 *) (((s8 *) renderModeCmd) + 4)) = renderModeWord;
   }
   else
   {
@@ -155,12 +155,12 @@ extern Gfx *gfxCursor[];
           temp_a1_2 = gfxCursor[0];
           gfxCursor[0] = (s32 *) ((s8 *) temp_a1_2 + 8);
           {
-            s32 sum_a3;
-            s32 me4;
-            do { do { do { do { do { sum_a3 = tileY + tileRow; } while (0); } while (0); } while (0); } while (0); } while (0);
-            do { do { me4 = (((sum_a3 + 0x10) * 4) & 0xFFF) | 0xE4000000; } while (0); } while (0);
-            *((s32 *) (((s8 *) temp_a1_2) + 0)) = (((((tileX + tileColumn) + 0x10) * 4) & 0xFFF) << 0xC) | me4;
-            *((s32 *) (((s8 *) temp_a1_2) + 4)) = (s32) (((((tileX + tileColumn) * 4) & 0xFFF) << 0xC) | ((sum_a3 * 4) & 0xFFF));
+            s32 sourceRow;
+            s32 coordWordT;
+            do { do { do { do { do { sourceRow = tileY + tileRow; } while (0); } while (0); } while (0); } while (0); } while (0);
+            do { do { coordWordT = (((sourceRow + 0x10) * 4) & 0xFFF) | 0xE4000000; } while (0); } while (0);
+            *((s32 *) (((s8 *) temp_a1_2) + 0)) = (((((tileX + tileColumn) + 0x10) * 4) & 0xFFF) << 0xC) | coordWordT;
+            *((s32 *) (((s8 *) temp_a1_2) + 4)) = (s32) (((((tileX + tileColumn) * 4) & 0xFFF) << 0xC) | ((sourceRow * 4) & 0xFFF));
           }
           temp_v1_25 = gfxCursor[0];
           gfxCursor[0] = (s32 *) ((s8 *) temp_v1_25 + 8);
