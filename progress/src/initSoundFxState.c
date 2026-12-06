@@ -25,7 +25,7 @@ extern s32 alFxPull;
 extern s32 func_8008ED44;
 extern s32 alFxParamHdl;
 
-void func_8009017C(FxRec *arg0, ParamRec *arg1, s32 arg2)
+void initSoundFxState(FxRec *arg0, ParamRec *arg1, s32 arg2)
 {
     FxRec *sp18;
 

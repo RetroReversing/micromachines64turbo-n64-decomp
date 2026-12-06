@@ -30,34 +30,34 @@ extern u8 itemHudState[];
 extern M2C_UNK itemTitleFormat;
 extern M2C_UNK itemDetailFormat;
 
-void drawItemDetailHud(s32 arg0) {
+/* Draws the item detail panel for the local player's item at itemIndex, or a placeholder line when the detail view is off. */ void drawItemDetailHud(s32 itemIndex) {
 
-    M2C_UNK *var_a1;
-    void *temp_s0;
-    void *temp_s1;
-    void *temp_s2;
-    void *temp_s3;
-    Item *temp_s4;
-    void *var_a0;
+    M2C_UNK *textPos;
+    void *line3Str;
+    void *line2Str;
+    void *line1Str;
+    void *titleStr;
+    Item *item;
+    void *textBuf;
 
-    temp_s4 = &gameState->players[gameState->slots[localPlayerSlot].idx].items[arg0];
+    item = &gameState->players[gameState->slots[localPlayerSlot].idx].items[itemIndex];
     if (M2C_FIELD(itemHudState, u8 *, 0) != 0) {
         M2C_FIELD(itemHudState, s8 *, -0x592) = 0;
-        drawHudText(func_80058C7C(arg0, arg0), itemHudState - 0x5B1, 0);
-        temp_s3 = getHudString(0x56);
-        temp_s2 = getHudString(0xC9);
-        temp_s1 = getHudString(0xCA);
-        temp_s0 = getHudString(0xCB);
-        sprintf(itemHudState - 0x451, &itemTitleFormat, temp_s3, temp_s2, temp_s1, temp_s0, getHudString(0xCC));
+        drawHudText(func_80058C7C(itemIndex, itemIndex), itemHudState - 0x5B1, 0);
+        titleStr = getHudString(0x56);
+        line1Str = getHudString(0xC9);
+        line2Str = getHudString(0xCA);
+        line3Str = getHudString(0xCB);
+        sprintf(itemHudState - 0x451, &itemTitleFormat, titleStr, line1Str, line2Str, line3Str, getHudString(0xCC));
         drawHudText(itemHudState - 0x451, itemHudState - 0x591, 0);
-        sprintf(itemHudState - 0x451, &itemDetailFormat, (void *) M2C_FIELD(temp_s4, u8 *, 0), (void *) M2C_FIELD(temp_s4, u8 *, 2), (void *) M2C_FIELD(temp_s4, u8 *, 1), (void *) M2C_FIELD(temp_s4, u8 *, 3), (void *) M2C_FIELD(temp_s4, u8 *, 5));
-        var_a0 = itemHudState - 0x451;
-        var_a1 = itemHudState - 0x571;
-      drawHudText(var_a0, var_a1, 0);
+        sprintf(itemHudState - 0x451, &itemDetailFormat, (void *) M2C_FIELD(item, u8 *, 0), (void *) M2C_FIELD(item, u8 *, 2), (void *) M2C_FIELD(item, u8 *, 1), (void *) M2C_FIELD(item, u8 *, 3), (void *) M2C_FIELD(item, u8 *, 5));
+        textBuf = itemHudState - 0x451;
+        textPos = itemHudState - 0x571;
+      drawHudText(textBuf, textPos, 0);
     } else {
-        var_a0 = getHudString(0xCD, arg0);
-        var_a1 = &D_800BBB74;
-      drawHudText(var_a0, var_a1, 0);
+        textBuf = getHudString(0xCD, itemIndex);
+        textPos = &D_800BBB74;
+      drawHudText(textBuf, textPos, 0);
     }
 }
 

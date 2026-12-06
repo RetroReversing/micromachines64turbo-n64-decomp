@@ -16,7 +16,7 @@ M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
 M2C_UNK func_8003B834(void *);                      /* extern */
 M2C_UNK respawnCarOnTrack(void *, M2C_UNK);             /* extern */
 
-void func_8003B854(void *arg0) {
+void updateCarRespawnState(void *arg0) {
     s16 temp_v0;
     s32 var_v0;
     u16 temp_v0_2;

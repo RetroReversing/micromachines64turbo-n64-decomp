@@ -17,7 +17,7 @@ M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, s16, void *); /* extern */
 M2C_UNK queueSfxSlot(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 s32 projectObjectToScreen(void *, void *, void *, void *, void *); /* extern */
 M2C_UNK func_8003B7E8(void *);                      /* extern */
-M2C_UNK func_8003B854(void *, s32);                 /* extern */
+M2C_UNK updateCarRespawnState(void *, s32);                 /* extern */
 M2C_UNK updateRacerCamera(void *);                      /* extern */
 M2C_UNK func_8003C9B4(void *);                      /* extern */
 s32 findNearestObjectHit(void *, void *);                  /* extern */
@@ -154,7 +154,7 @@ block_34:
         }
         M2C_FIELD(arg0, u8 *, 0x99) = 1U;
         func_8004817C(arg0);
-        func_8003B854(arg0, temp_s1);
+        updateCarRespawnState(arg0, temp_s1);
         M2C_FIELD(arg0, s32 *, 0x154) = (s32) M2C_FIELD(temp_s2, s16 *, 4);
         M2C_FIELD(arg0, s32 *, 0x158) = (s32) M2C_FIELD(temp_s2, s16 *, 6);
         M2C_FIELD(arg0, M2C_UNK **, 0x15C) = (void *) M2C_FIELD(temp_s2, M2C_UNK **, 0x14);
