@@ -6,7 +6,7 @@ typedef struct
   u8 out[8];
 } S;
 s64 func_800753C0(s64, s64);
-void func_80065A08(S *);
+void captureTimerValue(S *);
 void func_80065AD8(S *s)
 {
   volatile s64 n;
@@ -41,7 +41,7 @@ void func_80065AD8(S *s)
   q4 = a0 - (fp * 10);
   if (fp >= 100)
   {
-    func_80065A08(s);
+    captureTimerValue(s);
   }
   s->out[0] = fp;
   s->out[1] = q4;

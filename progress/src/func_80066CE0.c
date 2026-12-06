@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80065A08(M2C_UNK *);                   /* extern */
+M2C_UNK captureTimerValue(M2C_UNK *);                   /* extern */
 extern M2C_UNK raceStopwatch;
 extern s8 gTimeBaseCaptured;
 extern s8 raceStopwatchRunning;
 
 void func_80066CE0(void) {
-    func_80065A08(&raceStopwatch);
+    captureTimerValue(&raceStopwatch);
     raceStopwatchRunning = 1;
     gTimeBaseCaptured = 0;
 }

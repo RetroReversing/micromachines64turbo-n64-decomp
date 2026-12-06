@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 getRaceResultValue();                                /* extern */
-M2C_UNK func_80065A08(); /* extern */
+M2C_UNK captureTimerValue(); /* extern */
 M2C_UNK func_80065AD8(M2C_UNK *);                   /* extern */
 M2C_UNK initRaceStartGrid();                            /* extern */
 M2C_UNK func_80066444();                            /* extern */
@@ -64,8 +64,8 @@ extern s64 D_800BD2F8_S64;
     countdownSfxDone = 0;
     D_800BD389 = 0;
     D_800BD342 = 0;
-    func_80065A08(&D_800BD2D0);
-    func_80065A08(&D_800BD2F0);
+    captureTimerValue(&D_800BD2D0);
+    captureTimerValue(&D_800BD2F0);
     lapDigit = D_8009326E;
     if (D_8009328E != 0) {
         racerCount = (s32) racerSlotCount >> 1;

@@ -1,0 +1,24 @@
+s32 func_800750F0(u64, u64);
+s64 doubleToFixed64(f64);
+f64 func_80075320(s64);
+u64 osGetTime(void);
+extern f64 gTimerScale;
+
+typedef struct {
+    s64 value;
+    s32 pad[4];
+} Timer;
+
+/* Captures the current time as a fixed-point timer value and clears the timer's two spare words. */ void captureTimerValue(Timer *timer) {
+    u64 now = osGetTime();
+    f64 seconds;
+    if (func_800750F0(now, 0) > 0) {
+        seconds = func_80075320(now);
+    } else {
+        seconds = func_80075320((now & 1) | (now >> 1));
+        seconds = seconds * 2.0;
+    }
+    timer->value = doubleToFixed64(seconds * gTimerScale);
+    *(u64 *)&timer->pad[0] = 0;
+    *(u64 *)&timer->pad[2] = 0;
+}
