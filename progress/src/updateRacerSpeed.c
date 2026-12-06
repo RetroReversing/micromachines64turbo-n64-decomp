@@ -16,7 +16,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_80030A40(s16);                         /* extern */
 M2C_UNK updateSoundChannelVolume(s16, void *, M2C_UNK);        /* extern */
 s32 fixedSin12(s32);                             /* extern */
-M2C_UNK func_8006ED68(void *);                      /* extern */
+M2C_UNK updateRacerProximityCheck(void *);                      /* extern */
 extern s32 raceHudPage;
 extern u8 racePhysicsActive;
 extern u8 D_80108740;
@@ -153,6 +153,6 @@ block_43:
                 break;
             }
         }
-        func_8006ED68(racer);
+        updateRacerProximityCheck(racer);
     }
 }

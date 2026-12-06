@@ -19,13 +19,13 @@ s32 checkNearbyRacerProximity();                            /* extern */
 s32 checkNearbyRacerHeading();                            /* extern */
 s32 checkRacerBlocking();                            /* extern */
 
-void func_8006ED68(void *arg0) {
-    s32 var_a1;
-    u16 temp_v0;
+/* Runs the proximity check for the racer's current mode, unless the racer is inactive or flagged at 0x130. */ void updateRacerProximityCheck(void *racer) {
+    s32 proximityRange;
+    u16 checkMode;
 
-    if (((*(u8 *)((s8 *)arg0 + 0x98)) != 0) && ((*(u8 *)((s8 *)arg0 + 0x130)) == 0)) {
-        temp_v0 = (*(u16 *)((s8 *)arg0 + 0x24A));
-        switch (temp_v0) {
+    if (((*(u8 *)((s8 *)racer + 0x98)) != 0) && ((*(u8 *)((s8 *)racer + 0x130)) == 0)) {
+        checkMode = (*(u16 *)((s8 *)racer + 0x24A));
+        switch (checkMode) {
         case 1:
             checkNearbyRacerBearing();
             return;
@@ -36,8 +36,8 @@ void func_8006ED68(void *arg0) {
             checkNearbyRacerProximity();
             return;
         case 8:
-            var_a1 = 0x12C; 
-            updateRacerProximity(arg0, var_a1);
+            proximityRange = 0x12C; 
+            updateRacerProximity(racer, proximityRange);
             break;
         case 10:
             checkNearbyRacerHeading();
@@ -53,9 +53,9 @@ void func_8006ED68(void *arg0) {
         case 12:
             break;
         default:
-            var_a1 = 0x1B8;
-            if ((*(s16 *)((s8 *)arg0 + 0x11C)) == 0xE) {
-                updateRacerProximity(arg0, var_a1);
+            proximityRange = 0x1B8;
+            if ((*(s16 *)((s8 *)racer + 0x11C)) == 0xE) {
+                updateRacerProximity(racer, proximityRange);
             break;
             }
             break;
