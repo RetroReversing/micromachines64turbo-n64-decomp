@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80234088_code_8022EED0();              /* extern */
+M2C_UNK drawRaceEndFrame();              /* extern */
 extern u8 D_80100ACA;
 
 void func_800E9378(void) {
     if (D_80100ACA == 2) {
-        func_80234088_code_8022EED0();
+        drawRaceEndFrame();
     }
 }

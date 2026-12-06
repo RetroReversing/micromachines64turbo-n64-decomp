@@ -36,11 +36,11 @@ extern s32 D_80100AC4;
 extern u8 D_80246150;
 extern s16 D_8024C2DC;
 
-void func_80234088_code_8022EED0(void) {
+/* Draws the race-end screen frame: optionally plays the end cue, emits the frame's display-list commands into gfxCursor, and draws the scene and HUD layers. */ void drawRaceEndFrame(void) {
     void **__base_D_800AD1E4;
-    void *temp_v1;
-    void *temp_v1_2;
-    void *temp_v1_3;
+    void *syncCmd;
+    void *clearCmd;
+    void *setCmd;
 
     if (D_80100AC4 == 5) {
         if (D_8024C2DC == 0) {
@@ -55,18 +55,18 @@ block_4:
     func_8022F48C_code_8022EED0();
     func_8022FE80_code_8022EED0();
     __base_D_800AD1E4 = &gfxCursor;
-    temp_v1 = (*__base_D_800AD1E4);
-    (*__base_D_800AD1E4) = temp_v1 + 8;
-    M2C_FIELD(temp_v1, s32 *, 0) = 0xE7000000;
-    M2C_FIELD(temp_v1, s32 *, 4) = 0;
-    temp_v1_2 = (*__base_D_800AD1E4);
-    (*__base_D_800AD1E4) = temp_v1_2 + 8;
-    M2C_FIELD(temp_v1_2, s32 *, 0) = 0xB6000000;
-    M2C_FIELD(temp_v1_2, s32 *, 4) = -1;
-    temp_v1_3 = (*__base_D_800AD1E4);
-    (*__base_D_800AD1E4) = temp_v1_3 + 8;
-    M2C_FIELD(temp_v1_3, s32 *, 0) = 0xB7000000;
-    M2C_FIELD(temp_v1_3, s32 *, 4) = 0x2204;
+    syncCmd = (*__base_D_800AD1E4);
+    (*__base_D_800AD1E4) = syncCmd + 8;
+    M2C_FIELD(syncCmd, s32 *, 0) = 0xE7000000;
+    M2C_FIELD(syncCmd, s32 *, 4) = 0;
+    clearCmd = (*__base_D_800AD1E4);
+    (*__base_D_800AD1E4) = clearCmd + 8;
+    M2C_FIELD(clearCmd, s32 *, 0) = 0xB6000000;
+    M2C_FIELD(clearCmd, s32 *, 4) = -1;
+    setCmd = (*__base_D_800AD1E4);
+    (*__base_D_800AD1E4) = setCmd + 8;
+    M2C_FIELD(setCmd, s32 *, 0) = 0xB7000000;
+    M2C_FIELD(setCmd, s32 *, 4) = 0x2204;
     func_8002AFA0();
     getFlyCameraTarget();
     func_80231A00_code_8022EED0();
