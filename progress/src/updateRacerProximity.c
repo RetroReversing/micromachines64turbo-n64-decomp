@@ -1,6 +1,6 @@
 s32 atan2Angle(s32, s32);
 void updateRacerSkidEffect(void *);
-void func_80070718(void *);
+void spawnExhaustEffect(void *);
 extern s32 raceObjectCount;
 extern s32 racerPairDistance[][8];
 extern s32 racerPosX[];
@@ -37,7 +37,7 @@ extern s32 racerPosZ[];
                         updateRacerSkidEffect(racer);
                         reactionTimer = 0xA;
                     } else {
-                        func_80070718(racer);
+                        spawnExhaustEffect(racer);
                         reactionTimer = 0x1E;
                     }
                     *(s16 *)((u8 *)racer + 0x25C) = reactionTimer;

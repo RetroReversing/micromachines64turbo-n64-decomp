@@ -7,7 +7,7 @@ void playRacerNearMissCue();
 void updateRaceObjectSpacing();
 void func_80070280();
 void updateRacerSkidEffect();
-void func_80070718();
+void spawnExhaustEffect();
 void playRacerProximityWarning();
 void updateRacerSparkEffect();
 void func_800716F8();
@@ -46,7 +46,7 @@ void func_800716F8();
             return;
         default:
             if (*(s16 *)(racer + 0x11C) == 0xE && altSoundMode == 0) {
-                func_80070718(racer);
+                spawnExhaustEffect(racer);
                 return;
             }
             func_80030D2C(racer[0x11F]);
