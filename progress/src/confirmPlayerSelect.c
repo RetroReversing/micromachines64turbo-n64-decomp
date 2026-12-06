@@ -4,7 +4,7 @@ u8 func_80068578(s32);
 s32 getHudString(s32);
 s32 func_80225150_code_80222D60(u16);
 s32 getRacerSetupIndex(u16);
-void func_802255C8_code_80222D60(s32);
+void addRaceEntry(s32);
 void pushMenuSelection();
 void initSelectGridPanels();
 void playSfx(s32);
@@ -17,7 +17,7 @@ extern u8 selectCursor[];
 extern u8 D_800BBE00[];
 extern u8 menuPadIndex[];
 extern u8 menuReadAllPads;
-extern u8 D_802288C0[];
+extern u8 raceEntryOrder[];
 
 /* Handles a confirmed or moved player-select cursor: stores the chosen car in
  * the player's gameState entry and sets up the next menu step. */
@@ -52,14 +52,14 @@ void confirmPlayerSelect(void) {
             } else {
                 playerCarIndex[menuPadIndex[0]] = ((u8 *)gameState)[0x86];
             }
-            func_802255C8_code_80222D60(value);
+            addRaceEntry(value);
             *(s32 *)D_800BBE00 = (1 << D_800BBE00[0xB]) | *(s32 *)D_800BBE00;
             initSelectGridPanels();
             D_800BBE00[9] = 4;
             return;
         }
-        { u8 *base = gameState; u32 pos = base[0x86] * 16; *(base + pos + 0x298a) = D_802288C0[*(u16 *)&selectCursor[0]]; }
-        *((u8 *)((u32)gameState + ((u8 *)gameState)[0x86] + 0x2964)) = D_802288C0[*(u16 *)&selectCursor[0]];
+        { u8 *base = gameState; u32 pos = base[0x86] * 16; *(base + pos + 0x298a) = raceEntryOrder[*(u16 *)&selectCursor[0]]; }
+        *((u8 *)((u32)gameState + ((u8 *)gameState)[0x86] + 0x2964)) = raceEntryOrder[*(u16 *)&selectCursor[0]];
         if (selectCursor[0xF] != 0) {
             if (((u8 *)gameState)[0x70] == 8) {
                 carIndex2 = ((u8 *)gameState)[0x86];
@@ -69,7 +69,7 @@ void confirmPlayerSelect(void) {
             playerCarIndex[menuPadIndex[0]] = ((u8 *)gameState)[0x86];
         }
         *(s32 *)D_800BBE00 = (1 << D_800BBE00[0xB]) | *(s32 *)D_800BBE00;
-        { u8 *base = gameState; u32 pos = D_802288C0[*(u16 *)&D_800BBE00[-2]] * 0x510;
+        { u8 *base = gameState; u32 pos = raceEntryOrder[*(u16 *)&D_800BBE00[-2]] * 0x510;
         if (*(base + pos + 0xB3) == 0 && D_80096B14 == 2) {
             D_800BBE00[8] = D_800BBE00[9];
             D_800BBE00[9] = 1;

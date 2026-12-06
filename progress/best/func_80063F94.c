@@ -203,7 +203,12 @@ void func_80063F94(s32 arg0, u8 arg1, s32 arg2, u8 arg3)
     gDPPipeSync(gfxCursor[0]++);
     if (arg3 == 0)
     {
-      gRawWords(gfxCursor[0]++, packRect(0xE4000000, 0xDC000, temp_s0 + 0xB), (((temp_s0 - (s16)(arg1 - 0xB)) * 4) & 0xFFF) | 0xD4000);
+      Gfx *pkt = gfxCursor[0]++;
+      u32 xhi = 0xDC000;
+      u32 xlo;
+      pkt->words.w0 = packRect(0xE4000000, xhi, temp_s0 + 0xB);
+      xlo = 0xD4000;
+      pkt->words.w1 = (((temp_s0 - (s16)(arg1 - 0xB)) * 4) & 0xFFF) | xlo;
       gRawWords(gfxCursor[0]++, 0xB4000000, 0);
       gRawWords(gfxCursor[0]++, 0xB3000000, 0x04000400);
     }

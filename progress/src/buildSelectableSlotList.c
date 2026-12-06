@@ -8,7 +8,7 @@ s32 countRacerFlaggedEntries();
 extern void *gameState;
 extern s32 D_80096B14;
 extern char selectCursor[];
-extern char D_802288C0[];
+extern char raceEntryOrder[];
 /* Resets the cursor and menu animations, then fills the gameState slot list with the IDs that are free to select (the second pass runs only in mode 2). Finishes by resetting both HUD slot sets. */ void buildSelectableSlotList(void)
 {
   s32 entry;
@@ -36,7 +36,7 @@ extern char D_802288C0[];
         *((s8 *) ((((s8 *) gameState) + (*((u8 *) (((s8 *) gameState) + 0x85)))) + 0x8F)) = (s8) entry;
         listLen = *((u8 *) (((s8 *) gameState) + 0x85));
         *((u8 *) (((s8 *) gameState) + 0x85)) = (u8) (listLen + 1);
-        D_802288C0[listLen & 0xFF] = (s8) entry;
+        raceEntryOrder[listLen & 0xFF] = (s8) entry;
       }
       entry += 1;
     }
@@ -53,7 +53,7 @@ extern char D_802288C0[];
         *((s8 *) ((((s8 *) gameState) + (*((u8 *) (((s8 *) gameState) + 0x85)))) + 0x8F)) = slot | (~0x7F);
         listLenB = *((u8 *) (((s8 *) gameState) + 0x85));
         *((u8 *) (((s8 *) gameState) + 0x85)) = (u8) (listLenB + 1);
-        D_802288C0[listLenB & 0xFF] = slot | (~0x7F);
+        raceEntryOrder[listLenB & 0xFF] = slot | (~0x7F);
       }
       slot += 1;
     }

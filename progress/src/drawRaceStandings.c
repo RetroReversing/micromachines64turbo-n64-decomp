@@ -21,7 +21,7 @@ extern s16 D_800BBDFC;
 extern s32 selectCursor;
 extern s8 D_80222CC0;
 extern f32 D_80222CD0;
-extern s32 D_80228440;
+extern s32 racerNameTable;
 
 /* Draws the race standings: scrolls the racer rows into view, shows the current
    racer's label and lap text at the bottom, and returns the frame's HUD result. */
@@ -142,7 +142,7 @@ s32 drawRaceStandings(void) {
                 break;
       default: break;
       table_case:
-                drawHudText(((s8 **)&D_80228440)[(u8)tableIdx], &D_800BBC04, 0);
+                drawHudText(((s8 **)&racerNameTable)[(u8)tableIdx], &D_800BBC04, 0);
                 break;
     }
     }

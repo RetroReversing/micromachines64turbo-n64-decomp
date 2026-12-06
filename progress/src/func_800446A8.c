@@ -6,7 +6,7 @@ s32 osInvalICache();
 extern char gHeapBase[];
 extern char lastPadPressedBits[];
 extern char D_80228888[];
-extern char D_802288C0[];
+extern char raceEntryOrder[];
 extern char D_802288D0[];
 extern char D_B00B7440[];
 extern char D_B00BD0D0[];
@@ -23,6 +23,6 @@ void func_800446A8(void) {
     __base_D_80228888 = D_80228888;
     osInvalDCache(lastPadPressedBits, (s32) __base_D_80228888 - (s32) &lastPadPressedBits);
     dmaRomToRam(D_B00B7440, gHeapBase, (s32) D_B00BD0D0 - (s32) &D_B00B7440);
-    bzero(D_802288C0, (s32) D_802288D0 - (s32) &D_802288C0);
+    bzero(raceEntryOrder, (s32) D_802288D0 - (s32) &raceEntryOrder);
 }
 
