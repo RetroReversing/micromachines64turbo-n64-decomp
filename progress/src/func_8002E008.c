@@ -42,7 +42,7 @@ s32 func_800308C0();
 s32 func_80030D68();
 s32 initSegmentTable();
 s32 func_8003130C();
-s32 func_800313F4();
+s32 rampValueTowardTarget();
 s32 func_8003155C();
 s32 func_80031594();
 s32 func_8003174C();
@@ -253,7 +253,7 @@ for (;;)
     {
         func_8003187C();
         func_8003130C();
-        func_800313F4();
+        rampValueTowardTarget();
     }
     var_v0 = (u32) var_s1 < 0xFU;
     if (var_v0 != 0)
