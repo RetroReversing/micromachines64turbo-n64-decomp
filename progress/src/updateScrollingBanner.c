@@ -17,7 +17,7 @@ s32 addFormattedTextEntry(s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32); /
 s32 getRacerNameBankEntry(s32);                             /* extern */
 s32 getRacerName(s16);                             /* extern */
 s32 getCenteredTextX(s32);                             /* extern */
-s32 func_80066C7C(s32);                     /* extern */
+s32 clearSlideBannerFlag(s32);                     /* extern */
 s32 setBannerSlotPos(s32, s32);                /* extern */
 s32 freeObjectNode(void *);                      /* extern */
 extern u8 D_8009328E;
@@ -88,7 +88,7 @@ block_18:
         }
     }
     if ((*(s16 *)((s8 *)banner + 0xC)) < -0xC8) {
-        func_80066C7C(1);
+        clearSlideBannerFlag(1);
         freeObjectNode(banner);
     }
 }

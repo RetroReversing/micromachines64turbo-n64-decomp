@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80066C7C(s32);                     /* extern */
+s32 clearSlideBannerFlag(s32);                     /* extern */
 s32 setSlideBannerFlag(s32);                     /* extern */
 s32 setBannerSlotPos(s32, s32);                /* extern */
 s32 freeObjectNode(void *);                      /* extern */
@@ -54,7 +54,7 @@ extern s32 gBannerPhase;
             if (frame & 8) {
                 setSlideBannerFlag(3);
             } else {
-                func_80066C7C(3);
+                clearSlideBannerFlag(3);
             }
         } else {
             if (frame == 0xA0) {
@@ -74,7 +74,7 @@ block_19:
         (*(s16 *)((s8 *)banner + 0xE)) = -0xC8;
     }
     if (frame == 0xC8) {
-        func_80066C7C(3);
+        clearSlideBannerFlag(3);
         freeObjectNode(banner);
     }
 }

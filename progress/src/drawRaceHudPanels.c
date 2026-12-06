@@ -36,7 +36,7 @@ extern u8 D_800BD319;
 extern u8 fadeActive;
 extern s16 fadeLevel;
 extern s16 fadeMessageX;
-extern u8 D_800BD350;
+extern u8 slideBannerFlags;
 extern u8 D_800BD351;
 extern u8 D_800BD353;
 extern s16 bannerSlotPosA;
@@ -345,7 +345,7 @@ typedef struct
   {
     drawTextureVariant(D_800BD35A, D_800BD362, 1);
   }
-  if (D_800BD350 == 1)
+  if (slideBannerFlags == 1)
   {
     drawTextureVariant(bannerSlotPosA, bannerSlotPosB, 0);
   }
