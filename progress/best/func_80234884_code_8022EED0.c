@@ -114,14 +114,15 @@ void func_80234884_code_8022EED0(s32 arg0)
   s32 temp;
   var_s1 = 0;
   func_800681C8(0);
-  var_a1 = func_800684A0();
-  temp_v0_2 = var_a1 ^ D_802440C4;
-  temp_v1 = var_a1 & 0xFFFF;
+  temp_s3 = func_800684A0();
+  temp_v0_2 = temp_s3 ^ D_802440C4;
+  temp_v1 = temp_s3 & 0xFFFF;
   D_802440C4 = temp_v1;
   temp_s3 = temp_v0_2 & temp_v1;
   temp_v0_3 = func_80068454();
   (*(u8 *)&D_80100AC9) = 0;
-  if (!(arg0 & 0xFF))
+  if (arg0 & 0xFF) goto block_15;
+  if (1)
   {
     temp_v0_4 = getFlyCameraTarget();
     func_80234648_code_8022EED0(*((f32 *) (((char *) temp_v0_4) + 4)), *((f32 *) (((char *) temp_v0_4) + 0xC)), &sp18, &D_80248124, &D_80248125, &D_80248126);
@@ -401,8 +402,9 @@ void func_80234884_code_8022EED0(s32 arg0)
         (*(u8 *)&D_8024611C) = 1;
       }
         var_a0 = D_80248125;
-        var_a1 = 1;
-        goto block_102;
+        func_80236380_code_8022EED0(var_a0, 1);
+        D_80100AC4 = 1;
+        break;
 
       case 7:
         func_800EA940(0);
@@ -418,21 +420,15 @@ void func_80234884_code_8022EED0(s32 arg0)
         break;
 
       case 8:
-        var_a1_2 = 0;
-        if ((*((u8 *) (((char *) gameState) + 0x84))) != 0)
-      {
-        var_v0_5 = 0 & 0xFF;
-        do
         {
-          if ((*((u8 *) (((char *) (gameState + (var_v0_5 * 0x510))) + 0xB3))) != 0)
-          {
-            var_s1 += 1;
-          }
-          var_a1_2 += 1;
-          var_v0_5 = var_a1_2 & 0xFF;
+          u8 i = 0;
+          u8 *p = *(u8 *volatile *)&gameState;
+          if (p[0x84]) do {
+            if (p[0xB3 + i * 0x510]) ++var_s1;
+            ++i;
+            p = *(u8 *volatile *)&gameState;
+          } while (i < p[0x84]);
         }
-        while (((u32) (var_a1_2 & 0xFF)) < ((u8) (*((u8 *) (((char *) gameState) + 0x84)))));
-      }
         if ((var_s1 & 0xFF) && ((*((u8 *) (((char *) gameState) + 0x70))) != 0xA))
       {
         D_80248124 = 0x13;

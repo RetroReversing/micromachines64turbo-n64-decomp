@@ -36,8 +36,8 @@ s32 func_800589B0(s32);
 M2C_UNK func_8006D9B4();
 M2C_UNK func_8006DD14(void *);
 s32 func_800EABB0(s16, s16, s16, s16);
-M2C_UNK func_800EAD20(M2C_UNK *, M2C_UNK, s16, s16);
-M2C_UNK func_800EF188(u32);
+M2C_UNK drawFillRect(M2C_UNK *, M2C_UNK, s16, s16);
+M2C_UNK drawCenteredGrid(u32);
 M2C_UNK func_800F5480_code_800F4F08(M2C_UNK, s16, s16);
 M2C_UNK func_80227A24_code_80222D60(s16, s16, M2C_UNK, f32, f32, f32, s32, s32);
 M2C_UNK sprintf(s32, M2C_UNK, s32);
@@ -130,7 +130,7 @@ u8 func_800F0810(u32 arg0, s32 arg1) {
         temp_s0 = func_800EABB0((s16) sp9E, (s16) (s32) ((temp_ft0 = (f64) (s16) spA6) - D_800CE148), (s16) (s32) ((f64) (s16) sp9E + D_800CE150), (s16) (s32) (temp_ft0 + D_800CE158));
         func_800F06F0((s16) sp8E - 0xA, (s16) sp96 - 0xF, 0, 1.0f);
         if (!(temp_s0 & 0xFF)) {
-            func_800EF188(arg0);
+            drawCenteredGrid(arg0);
         }
         temp_s0_2 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
         M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_s0_2 + 8);
@@ -276,7 +276,7 @@ u8 func_800F0810(u32 arg0, s32 arg1) {
             M2C_FIELD(&D_80108160, s8 *, 5) = 0;
             M2C_FIELD(&D_80108160, s8 *, 4) = 0;
             M2C_FIELD(&D_80108160, s8 *, 7) = 1;
-            func_800EAD20(&D_80108160, 0, (s16) sp9E, (s16) (spA6 - 0xA));
+            drawFillRect(&D_80108160, 0, (s16) sp9E, (s16) (spA6 - 0xA));
         }
         func_800EABB0(0, 0, 0x140, 0xF0);
         if (M2C_FIELD(gameState, u8 *, 0x71) == 2) {

@@ -2,7 +2,7 @@ typedef struct { s16 x, y, z, flag; s16 s, t; u8 r, g, b, a; } Vtx;
 s32 osVirtualToPhysical(s32 arg0);
 extern char renderState[];
 
-void func_800EEF9C(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4) {
+void drawGridLine(s16 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4) {
     Vtx *v;
     char *pool;
     s32 temp_s0;

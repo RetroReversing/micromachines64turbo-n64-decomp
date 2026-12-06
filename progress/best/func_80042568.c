@@ -473,8 +473,10 @@ block_49:
                         if (((D_80093278 != 0x4B) || (var_v0 = 0x1F4, (unksp1E != 5))) && (((D_80093278 / 10) != 7) || (var_v0 = 0xFA, (unksp1E != 0x24))) && ((D_80093278 != 0x22) || (var_v0 = 0x154, (unksp1E != 0x25)))) {
                             var_v0 = 0x64;
                             if ((D_80093278 / 10) == 3) {
-                                if (unksp1E != 0x13) goto object_value;
-                                var_v0 = 0x1F4;
+                                if (unksp1E == 0x13) {
+                                    M2C_FIELD(temp_v0_3, volatile s16 *, 0x70) = 0x1F4;
+                                    continue;
+                                }
                             }
                         }
 object_value:

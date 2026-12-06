@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK func_8004DD60();                            /* extern */
 M2C_UNK func_80057B60(s32, M2C_UNK *, M2C_UNK);     /* extern */
-M2C_UNK func_800EAD20(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
+M2C_UNK drawFillRect(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 extern u8 D_80247DCA;
 extern M2C_UNK D_80247DCC;
 extern M2C_UNK D_8025C140;
@@ -27,7 +27,7 @@ void func_8023E0A0_code_8022EED0(s32 arg0) {
     if (D_80247DCA == 0) {
         D_80247DCA = 1;
         func_8004DD60();
-        func_800EAD20(&D_80247DCC, 0, 0x3C, 0x50);
+        drawFillRect(&D_80247DCC, 0, 0x3C, 0x50);
         func_80057B60(arg0, &D_8025C140, 0);
     }
 }

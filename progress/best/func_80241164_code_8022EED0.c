@@ -4,7 +4,7 @@ s32 func_800577C0();
 s32 func_800578C4();
 s32 func_80057B60();
 s32 *func_800EA908();
-s32 func_800EAD20();
+s32 drawFillRect();
 s32 func_802247E0();
 s32 func_8022489C_code_80222D60(void *, s16, s32);
 s32 func_80224D84_code_80222D60();
@@ -163,7 +163,7 @@ void func_80241164_code_8022EED0(unsigned int arg0)
     {
       __repair_phase_temp_s0_2 = var_s3;
       temp_v0_2 = __repair_phase_temp_s0_2 * 0x38;
-      func_800EAD20(&D_80247E1C, 0, (s16) ((*((u16 *) (((u8 *) (&D_800BBE84)) + temp_v0_2))) + (arg0 + 0xA0)), (s16) ((*((u16 *) (((u8 *) (&D_800BBE86)) + temp_v0_2))) + 0x79));
+      drawFillRect(&D_80247E1C, 0, (s16) ((*((u16 *) (((u8 *) (&D_800BBE84)) + temp_v0_2))) + (arg0 + 0xA0)), (s16) ((*((u16 *) (((u8 *) (&D_800BBE86)) + temp_v0_2))) + 0x79));
       temp_v1_3 = (*((u8 *) (((s8 *) (&D_800BCFA9)) + 0))) * 0x134;
       if (__repair_phase_temp_s0_2 < ((s32) (*((&D_800BC805) + temp_v1_3))))
       {

@@ -8,7 +8,7 @@ extern u8 D_80093268, D_8009328E;
 extern u8 D_80108210[], D_8010838C[], D_80202898[];
 extern f32 D_800CE3D8, D_800CE3DC, D_800CE3E0;
 extern s32 D_801081E4, D_80125FF0;
-s32 buildTransformMatrix(), emitObjectDisplayList(), func_80046020(), func_800578C4(), func_80057B60(), func_800588E4(), func_800E909C(), func_800EA908(), func_800EABB0(), func_800EAD20(), func_800F557C_code_800F4F08(), osVirtualToPhysical();
+s32 buildTransformMatrix(), emitObjectDisplayList(), func_80046020(), func_800578C4(), func_80057B60(), func_800588E4(), func_800E909C(), func_800EA908(), func_800EABB0(), drawFillRect(), func_800F557C_code_800F4F08(), osVirtualToPhysical();
 void func_80227A24_code_80222D60(s16, s16, s16, f32, f32, f32, u32, s32);
 #define CMD(w0,w1) { u32 *p = DL; DL = p+2; p[0] = (w0); p[1] = (u32)(w1); }
 #define HUDVAL(base,type,off) (*(type *)((base)+(off)))
@@ -85,7 +85,7 @@ void func_800F87FC_code_800F784C(s32 arg0, s16 arg1) {
             func_80227A24_code_80222D60(x16,h16,0,0.8f,y,y,11,D_801081E4);
         }
         func_80057B60(D_80125FF0,raceHudBase+0x1ec,0);
-        func_800EAD20(D_8010838C,0,(s16)(span-40),183);
+        drawFillRect(D_8010838C,0,(s16)(span-40),183);
         func_800EABB0(0,0,320,240);
         func_80227A24_code_80222D60((s16)x,height,0,D_800CE3E0,D_800CE3E0,D_800CE3E0,10,0);
         if (arg0 == 8) { msg = 57; goto show; }

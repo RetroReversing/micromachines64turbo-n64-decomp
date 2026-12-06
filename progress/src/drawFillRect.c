@@ -1,7 +1,7 @@
 extern void *gfxCursor;
 s32 osViSetSpecialFeatures(s32);
 
-void func_800EAD20(void *arg0, s32 arg1, s32 arg2, s32 arg3)
+void drawFillRect(void *arg0, s32 arg1, s32 arg2, s32 arg3)
 {
   s16 temp_a1;
   s16 temp_v1;
