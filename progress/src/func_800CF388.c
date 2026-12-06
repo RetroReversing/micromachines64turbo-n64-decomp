@@ -5,7 +5,7 @@ s32 func_8003E7D8(void *, s32);
 s32 placeObjectNearTrackPoint(void *, s32 *, int, s16);
 s32 func_8004817C(void *);
 s32 scaleThreeVec3ByAxis(void *, s32 *);
-s32 func_80054EBC(void *);
+s32 startRacerDustEffect(void *);
 s32 initRacerRaceState(void *);
 s32 func_80066C60(s16);
 s32 func_8006EFB0(void *);
@@ -106,7 +106,7 @@ void func_800CF388(void *arg0) {
                 do {
                     temp_s0_5 = (((((i * 4) + i) * 8) - i) * 0x10) + (u8 *)&raceObjects;
                     if ((*(u8 *)((s8 *)temp_s0_5 + 0x12F)) == 0) {
-                        func_80054EBC(temp_s0_5);
+                        startRacerDustEffect(temp_s0_5);
                         playSfxAtPosition(0x28, 0, 0x80, temp_s0_5 + 0xD4);
                     }
                     i += 1;

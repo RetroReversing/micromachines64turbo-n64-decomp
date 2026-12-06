@@ -16,7 +16,7 @@ s16 spawnSceneObject(s32, u16 *, s32 *, s32, s32, s32); /* extern */
 s32 func_8006EFB0();                            /* extern */
 extern s32 D_800975C8;
 
-void func_80070C94(void *arg0) {
+void startRacerSceneEvent(void *arg0) {
     u16 sp18[3];
 
     func_8006EFB0();

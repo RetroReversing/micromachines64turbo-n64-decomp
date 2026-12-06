@@ -14,18 +14,18 @@ typedef s32 M2C_UNK32;
 
 s32 playSfxAtPosition(s32, s32, s32, void *); /* extern */
 s32 initEventObject(void *);                 /* extern */
-s32 func_8006F4DC(void);                    /* extern */
+s32 initRacerEventObjects(void);                    /* extern */
 s32 advanceEventTimer(void *);                 /* extern */
-s32 func_8006FDD4(void);                    /* extern */
+s32 advanceRacerEventObjects(void);                    /* extern */
 s32 func_8007046C(void *);                 /* extern */
 s32 func_80070548(void *);                 /* extern */
 s32 func_80070A5C(void *);                 /* extern */
-s32 func_80070C94(void *);                 /* extern */
-s32 func_80070D20(void);                    /* extern */
+s32 startRacerSceneEvent(void *);                 /* extern */
+s32 startRacerSceneEvents(void);                    /* extern */
 s32 func_800711FC(void *);                 /* extern */
 s32 func_800713BC(void *);                 /* extern */
 s32 func_800716B0(void *);                 /* extern */
-s32 func_80071A2C(void);                    /* extern */
+s32 startRacerHudScenes(void);                    /* extern */
 s32 func_800D0B98();                            /* extern */
 extern void *activeTriggerList;
 
@@ -66,7 +66,7 @@ void dispatchTriggerEvent(void *actor, s32 triggerRec) {
             func_80070A5C(actor);
             break;
         case 7:
-            func_80070C94(actor);
+            startRacerSceneEvent(actor);
             break;
         case 3:
         case 8:
@@ -82,18 +82,18 @@ void dispatchTriggerEvent(void *actor, s32 triggerRec) {
             func_800716B0(actor);
             break;
         case 12:
-            func_8006F4DC();
+            initRacerEventObjects();
 block_21:
             func_800D0B98();
             break;
         case 13:
-            func_8006FDD4();
+            advanceRacerEventObjects();
             goto block_21;
         case 14:
-            func_80070D20();
+            startRacerSceneEvents();
             goto block_21;
         case 15:
-            func_80071A2C();
+            startRacerHudScenes();
             {
             func_800D0B98();break;}
         }

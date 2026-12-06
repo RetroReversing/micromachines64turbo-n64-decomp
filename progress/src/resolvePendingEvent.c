@@ -8,7 +8,7 @@ s32 func_80070238(void *);
 s32 func_8007046C(void *);
 s32 func_80070548(void *);
 s32 func_80070A5C(void *);
-s32 func_80070C94(void *);
+s32 startRacerSceneEvent(void *);
 s32 func_800711FC(void *);
 s32 func_800713BC(void *);
 s32 func_800716B0(void *);
@@ -39,7 +39,7 @@ void resolvePendingEvent(void *actor) {
     case 3: func_80070238(actor); break;
     case 5: func_8007046C(actor); break;
     case 6: func_80070A5C(actor); break;
-    case 7: func_80070C94(actor); break;
+    case 7: startRacerSceneEvent(actor); break;
     case 8: func_80070548(actor); break;
     case 9: func_800711FC(actor); break;
     case 10: func_800713BC(actor); break;

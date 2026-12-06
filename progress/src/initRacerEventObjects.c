@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 playSfxAtPosition();
-s32 func_8006F3C0();
+s32 initEventObject();
 extern s32 raceObjectCount;
 extern char raceObjects[];
 
-void func_8006F4DC(void) {
+void initRacerEventObjects(void) {
     s32 var_s1;
     s32 var_v0;
     void *temp_s0;
@@ -30,7 +30,7 @@ char __repair_stack_padding[8];
             temp_s0 = (((((var_s1 * 4) + var_s1) * 8) - var_s1) * 0x10) + raceObjects;
             if ((M2C_FIELD(temp_s0, u8 *, 0x12E) == 0) && (M2C_FIELD(temp_s0, u8 *, 0x130) == 0)) {
                 playSfxAtPosition(0x31, 0, 0x80, temp_s0 + 0xD4);
-                func_8006F3C0(temp_s0);
+                initEventObject(temp_s0);
             }
             var_s1 += 1;
             
