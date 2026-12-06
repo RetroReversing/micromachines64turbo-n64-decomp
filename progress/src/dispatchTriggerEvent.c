@@ -27,59 +27,59 @@ s32 func_800713BC(void *);                 /* extern */
 s32 func_800716B0(void *);                 /* extern */
 s32 func_80071A2C(void);                    /* extern */
 s32 func_800D0B98();                            /* extern */
-extern void *D_800BE1EC;
+extern void *activeTriggerList;
 
-void func_800690CC(void *arg0, s32 arg1) {
-    s32 temp_s1;
-    s32 var_a1;
-    s32 var_a0;
-    u16 temp_v0;
-    void *var_v1;
+/* Runs the action of a trigger record for an actor, unless the actor is already in activeTriggerList; then sets the trigger's owner and timer and plays a sound at the actor. */
+void dispatchTriggerEvent(void *actor, s32 triggerRec) {
+    s32 trigger;
+    s32 actorId;
+    s32 actorRegistered;
+    u16 triggerType;
+    void *node;
 
-    
-    temp_s1 = (arg1);
-    var_v1 = D_800BE1EC;
-    var_a0 = 0;
-    if (var_v1 != NULL) {
-        var_a1 = (*(s16 *)((s8 *)arg0 + 0x216));
+    trigger = triggerRec;
+    node = activeTriggerList;
+    actorRegistered = 0;
+    if (node != NULL) {
+        actorId = (*(s16 *)((s8 *)actor + 0x216));
         do {
-            if ((*(s16 *)((s8 *)var_v1 + 8)) == var_a1) {
-                var_a0 = 1;
+            if ((*(s16 *)((s8 *)node + 8)) == actorId) {
+                actorRegistered = 1;
             }
-            var_v1 = (*(s32 **)((s8 *)var_v1 + 0xC));
-        } while (var_v1 != NULL);
+            node = (*(s32 **)((s8 *)node + 0xC));
+        } while (node != NULL);
     }
-    if (!(var_a0 & 0xFF)) {
-        temp_v0 = (*(u16 *)((s8 *)temp_s1 + 0));
-        switch (temp_v0) {
+    if (!(actorRegistered & 0xFF)) {
+        triggerType = (*(u16 *)((s8 *)trigger + 0));
+        switch (triggerType) {
         case 1:
-            func_8006F3C0(arg0);
+            func_8006F3C0(actor);
             break;
         case 2:
-            func_8006FCE0(arg0);
+            func_8006FCE0(actor);
             break;
         case 5:
-            func_8007046C(arg0);
-            (*(u8 *)((s8 *)arg0 + 0x260)) = 1;
+            func_8007046C(actor);
+            (*(u8 *)((s8 *)actor + 0x260)) = 1;
             break;
         case 6:
-            func_80070A5C(arg0);
+            func_80070A5C(actor);
             break;
         case 7:
-            func_80070C94(arg0);
+            func_80070C94(actor);
             break;
         case 3:
         case 8:
-            func_80070548(arg0);
+            func_80070548(actor);
             break;
         case 9:
-            func_800711FC(arg0);
+            func_800711FC(actor);
             break;
         case 10:
-            func_800713BC(arg0);
+            func_800713BC(actor);
             break;
         case 11:
-            func_800716B0(arg0);
+            func_800716B0(actor);
             break;
         case 12:
             func_8006F4DC();
@@ -97,16 +97,16 @@ block_21:
             {
             func_800D0B98();break;}
         }
-        if ((*(s32 **)((s8 *)temp_s1 + 4)) != NULL) {
-            (*(s16 *)((s8 *)temp_s1 + 8)) = (u16) (*(s16 *)((s8 *)arg0 + 0x216));
-            (*(u8 *)((s8 *)(*(s32 **)((s8 *)(*(s32 **)((s8 *)temp_s1 + 4)) + 0x58)) + 0x6E)) = 0;
-            (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_s1 + 4)) + 0x46)) = 0xFFFF;
-            if ((u16) (*(u16 *)((s8 *)temp_s1 + 0)) >= 0xCU) {
-                (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_s1 + 4)) + 0x5E)) = 0x258;
+        if ((*(s32 **)((s8 *)trigger + 4)) != NULL) {
+            (*(s16 *)((s8 *)trigger + 8)) = (u16) (*(s16 *)((s8 *)actor + 0x216));
+            (*(u8 *)((s8 *)(*(s32 **)((s8 *)(*(s32 **)((s8 *)trigger + 4)) + 0x58)) + 0x6E)) = 0;
+            (*(u16 *)((s8 *)(*(s32 **)((s8 *)trigger + 4)) + 0x46)) = 0xFFFF;
+            if ((u16) (*(u16 *)((s8 *)trigger + 0)) >= 0xCU) {
+                (*(u16 *)((s8 *)(*(s32 **)((s8 *)trigger + 4)) + 0x5E)) = 0x258;
             } else {
-                (*(u16 *)((s8 *)(*(s32 **)((s8 *)temp_s1 + 4)) + 0x5E)) = 0x12C;
+                (*(u16 *)((s8 *)(*(s32 **)((s8 *)trigger + 4)) + 0x5E)) = 0x12C;
             }
         }
-        playSfxAtPosition(0x1E, 0, 0x80, arg0 + 0xD4);
+        playSfxAtPosition(0x1E, 0, 0x80, actor + 0xD4);
     }
 }

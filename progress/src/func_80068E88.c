@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern void *D_800BE1E8;
-extern void *D_800BE1EC;
+extern void *activeTriggerList;
 
 void *func_80068E88(void) {
     void *temp_v1;
@@ -21,8 +21,8 @@ void *func_80068E88(void) {
     temp_v1 = D_800BE1E8;
     if (temp_v1 != NULL) {
         D_800BE1E8 = M2C_FIELD(temp_v1, M2C_UNK **, 0xC);
-        M2C_FIELD(temp_v1, M2C_UNK **, 0xC) = (void *) D_800BE1EC;
-        D_800BE1EC = temp_v1;
+        M2C_FIELD(temp_v1, M2C_UNK **, 0xC) = (void *) activeTriggerList;
+        activeTriggerList = temp_v1;
         M2C_FIELD(temp_v1, s32 *, 4) = 0;
     }
     return temp_v1;

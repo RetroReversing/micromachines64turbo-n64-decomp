@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800BE1EC;
+extern void *activeTriggerList;
 
 void func_80069428(void *arg0) {
     s16 temp_v1;
     void *var_a1;
 
-    var_a1 = D_800BE1EC;
+    var_a1 = activeTriggerList;
     if (var_a1 != NULL) {
         __repair_rows: {
             temp_v1 = M2C_FIELD(var_a1, s16 *, 8);

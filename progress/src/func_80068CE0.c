@@ -12,7 +12,7 @@ typedef struct { s32 f0; u8 pad[12]; } Slot_800BDED4;
 extern Slot_800BDED4 D_800BDED4[];
 extern char D_800BDED8[];
 extern s32 *D_800BE1E8;
-extern s32 D_800BE1EC;
+extern s32 activeTriggerList;
 extern s32 projectileCount;
 
 typedef struct { s32 f0, f1, f2, f3, f4, f5; } Args80068E;
@@ -31,7 +31,7 @@ void func_80068CE0(void) {
     } while (i < 0x31);
     D_800BDED4[i].f0 = 0;
     D_800BE1E8 = D_800BDEC8;
-    D_800BE1EC = 0;
+    activeTriggerList = 0;
     if ((altSoundMode == 0) && (*((u8 *) ((s8 *) gameState + 0x74)) != 0)) {
         i = 0;
         if (D_800BDEC0 > 0) {

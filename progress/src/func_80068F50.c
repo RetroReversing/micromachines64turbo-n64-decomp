@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800690CC(void *, void *);              /* extern */
-extern void *D_800BE1EC;
+M2C_UNK dispatchTriggerEvent(void *, void *);              /* extern */
+extern void *activeTriggerList;
 
 int abs(int);
 void func_80068F50(void *arg0) {
@@ -26,7 +26,7 @@ void func_80068F50(void *arg0) {
     void *var_a1;
 
     if ((M2C_FIELD(arg0, u8 *, 0x130) == 0) && (M2C_FIELD(arg0, u16 *, 0x160) == 0) && (M2C_FIELD(arg0, u8 *, 0x12E) == 0)) {
-        var_a1 = D_800BE1EC;
+        var_a1 = activeTriggerList;
         temp_s2 = (-(M2C_FIELD(arg0, s32 *, 0x1C) >= 0x3A99) & 0xFA00) | 0x3200;
         if (var_a1 != NULL) {
             do {
@@ -39,7 +39,7 @@ void func_80068F50(void *arg0) {
                         if (var_v0_2 < 0x3200) {
                             var_v0_3 = abs(M2C_FIELD(arg0, s32 *, 8) - M2C_FIELD(temp_a0, s32 *, 8));
                             if ((var_v0_3 < temp_s2) && (((M2C_FIELD(var_a1, s16 *, 0xA) != M2C_FIELD(arg0, s16 *, 0x216)) && ((u16) M2C_FIELD(var_a1, u16 *, 0) < 0xCU)) || (M2C_FIELD(M2C_FIELD(var_a1, M2C_UNK **, 4), u16 *, 0x5E) == 0))) {
-                                func_800690CC(arg0, var_a1);
+                                dispatchTriggerEvent(arg0, var_a1);
                             }
                         }
                     }

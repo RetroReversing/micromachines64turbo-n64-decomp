@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800BE1EC;
+extern void *activeTriggerList;
 
 void func_80069468(void *arg0) {
     s16 temp_v0;
@@ -20,7 +20,7 @@ void func_80069468(void *arg0) {
     void *var_v1;
 
     key = (s16) (M2C_FIELD(arg0, const u16 *, 0x216) + 0x64);
-    var_v1 = D_800BE1EC;
+    var_v1 = activeTriggerList;
     if (var_v1 != NULL) {
         do {
             temp_v0 = M2C_FIELD(var_v1, const s16 *, 8);

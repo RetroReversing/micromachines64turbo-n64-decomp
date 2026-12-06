@@ -3631,6 +3631,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:608e12059dcd16fd17275f1b00afbfb9ea85ca9145e426e5062c07f186de0332"
  },
  {
+  "function": "updateStartGridPosition",
+  "text": "Small-model attempt at func_80066188: 3 tries.\n  best 395 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 395 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 855 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1395 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1890 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNot matched. Best 395 (own gcc-2.7.2-kmc -O1 -g). Tried: dropping the 24-byte padding array (frame 0x10 vs target 0x18, 397 -> 397), removing the mode fence (worse 492), an 8-byte unused array (395). Open: 18 register rows (temp_v1 in v1 vs a0, var_t0 in t0 vs t2, copy in a2) and the 8-byte frame difference.",
+  "by": "manual-a0039276e81444e4",
+  "created_at": 1795776164.386751,
+  "score_before": 397,
+  "score_after": 395,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
+ },
+ {
   "function": "func_800E3FB4",
   "text": "Small-model attempt at func_800E3FB4: 5 tries.\n  best 260 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 350 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 420 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 510 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved draft 300 -> 260 under own profile: the m2c draft scaled the 6-byte table index by 2 again (s16 pointer), so the index was x*6 elements; x*3 gives the target's sll/addu/sll. Left: the arg0 move into s1 comes first in the target and the arg1 copy into a0; the 0x2 and 0x4 test order.",
   "by": "manual-677921e52700417b",
@@ -6881,6 +6890,15 @@
   "score_before": 5030,
   "score_after": 5030,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:dafcfc62d62b470a0b43e25dfe62de0f8be5b949f4297945def49d234f703333"
+ },
+ {
+  "function": "buildSelectableSlotList",
+  "text": "Best 908 (rev 506e70e4815d36eb7125; saved best 893 from another source). Shape matches: clear 0x85/0x84/0x8F fields of D_80096A0C (declared as u8 *), 0x802288C0 raw table, two loops (i<count, and i<8 when D_80096B14==2 with val=i|-0x80). Remaining: frame is 0x38 in target (saves ra,s1,s0 at 0x30/0x2c/0x28) vs our 0x30; target loop guard is blez on the count (we emit beqz after slt). Tried: a separate constant k=-0x80 (no change). Next step: make the first loop's guard a `while`-style test `if (count > 0)` written as `count <= 0` skip, and find a construct that keeps a second callee-saved register live across the calls.",
+  "by": "claude-haiku-5",
+  "created_at": 1795913627.1837802,
+  "score_before": 893,
+  "score_after": 893,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:b8f98d8f01066dd5f7986a337f9432f391195aa069630697a02b069b13f6492d"
  },
  {
   "function": "initAiRacerSlot",
@@ -11196,6 +11214,15 @@
   "score_after": 5
  },
  {
+  "function": "updateStartGridPosition",
+  "text": "Session 3 (low effort): restored saved_best (370) and tried a clean rewrite (1820, no gain). Structure matches the target, but the mode==2 path differs in the base register: the target keeps the D_800BD3A0 pointer in $a0/$a1 (`lbu $v0,1($a0)` twice, `move $t1,$a0` early), while the rewrite reloads `D_800BD3A0[j*2+1]` through a new index each time. Next step: start from saved_best 4ed3143e68fe and make only the mode==2 block share one `u8 *p = D_800BD3A0 + j*2` pointer, reading p[1] for both stores; then compare the loop's `bltzl`/`negu` abs (target recomputes `(s16)arg1` each iteration).",
+  "by": "claude-haiku-6",
+  "created_at": 1795919693.702739,
+  "score_before": 1820,
+  "score_after": 1820,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
+ },
+ {
   "function": "func_8002F73C",
   "text": "Blocked by extent: symbol holds two functions (0x8002F73C-0x8002F7F4, then a builder at 0x8002F7F8-0x8002F900). Split (end 0x8002F7F4, entry 0x8002F7F8) already proposed for user review. Do not port C until approved. Draft references undeclared symbols and does not compile; stub scores 11100.",
   "by": "claude-haiku-7",
@@ -11986,6 +12013,15 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e57c8a702f831917bc66cdf78ed64a463b9c47207092b740ef8a98567124e97e"
  },
  {
+  "function": "updateStartGridPosition",
+  "text": "Clean rewrite (own C, not the m2c draft) stalls at 1730 vs saved best 370; the abs-as-if-form and pad[2] changes did not alter the diff. Findings: target frame is 0x18 with no ra save; an unused `s32 pad[2]` local gives 0x18 (no pad: 0x10; pad[4]: 0x20). Target copies arg0 into $t1 before the D_8009328E test (`move $t1,$a0` in the beqz delay slot); the candidate uses $t0, and that shifts every register after it. abs(arg1) is inline with `bltzl ... negu`; an if-form or ternary emits bgez instead. Next step: start from saved_best 4ed3143e68fe (370). Keep its m2c structure, and try only one change: replace its abs() calls with an inline `if (x < 0) x = -x`, and check whether the bltzl shape appears.",
+  "by": "claude-haiku-3",
+  "created_at": 1795920781.66198,
+  "score_before": 1820,
+  "score_after": 1652,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
+ },
+ {
   "function": "checkRacerCollision",
   "text": "Recompiled saved 573 candidate this session: still 573, same diff. Frame 0x38 with extra `sw $ra,0x30` and s7 save vs target 0x30 with ra at 0x2c. Target keeps arg0/arg1 in s0/s3/s1 and the common_fail arg in a separate reg, while ours routes var_a0 through s5 (4 extra `move $s5`). Untested next step: remove var_a0 by calling func_80054824 with arg0 in one branch and arg1 in the other via separate tails sharing only the return of temp_v0, which forces the join to use a0 directly.",
   "by": "claude-haiku-6",
@@ -12656,6 +12692,15 @@
   "score_before": 400,
   "score_after": 400,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
+ },
+ {
+  "function": "updateStartGridPosition",
+  "text": "Session (haiku-8): stack frame solved. Target frame is 0x18 with no ra save; a plain `s32 pad;` local (not pad[2], which gives 0x20) matches it. Remaining diff is register allocation only: target keeps the arg0 copy in $t1 (`move $t1,$a0` in the beqz delay slot), while every rewrite puts it in $t3, shifting all later temps. Moving `u32 t1;` to the top of the locals did not change the register choice. Tried: compile_patch pad[2]->pad (1225), declaration reorder (1225, no change). Saved best 370 (saved_best) is still the best. Note the abs in the target is an inline bltzl/negu, not a ternary, and the loop bound check is blez on arg1<<16.\nclean rewrite with `u32 t1` plus `s32 pad;` local, abs as if-statement, idx/other/lim/i/cnt locals\nscore 1225; stack frame now matches (0x18), only register allocation differs (arg0 copy in $t3 instead of $t1)",
+  "by": "claude-haiku-8",
+  "created_at": 1795921882.042815,
+  "score_before": 1225,
+  "score_after": 1225,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
  },
  {
   "function": "func_800D51A0",
@@ -13396,6 +13441,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
  },
  {
+  "function": "updateStartGridPosition",
+  "text": "Releasing early: the two rewrites this claim (2102, then 1800) are both well behind saved_best 1107 and the historical 370 under sn-n64-272-0001, and the remaining gap is the t1 register choice (target copies arg0 into $t1 before the D_8009328E test, we use $a1) plus the else-branch andi recomputation, which needs the saved 370 source as a base rather than these rewrites. Next step: start from saved_best (370 under sn-n64-272-0001), keep the `s32 pad[2]` frame and the `*((u8 *)p + 1)` byte read, then work on the t1 register choice.",
+  "by": "claude-haiku-2",
+  "created_at": 1795922953.179282,
+  "score_before": 1225,
+  "score_after": 1225,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
+ },
+ {
   "function": "func_80047780",
   "text": "Saved best 10 still stands. This claim: the `u8 buf[8]` frame plus `arg1 = arg1 & 0xFFFF; bound = arg1;` do/while gives 105 (frame and blez now match; only the missing `move $t0,$a1` remains). Without the frame, the same loop scores 475. The handoff already records 20 earlier trials on this, so the extra copy is the only open item. Next step: the saved 10 source with its temp_a0/temp_a1_2 copies is closest; a source where `bound` is assigned from arg1 after the blez test, not before, may place the copy as the target does.",
   "by": "claude-haiku-2",
@@ -13964,6 +14018,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf5b64e460a3c4212ec2bc734bb69e215feb90bf0bb09c7952cf17ec514f9909"
  },
  {
+  "function": "updateStartGridPosition",
+  "text": "Best verified score 370 (96.7%, 114 target insns vs 115 ours), revision 0a50c18bb55dc6fac679 restored as current. 17 diff rows remain, all in/around the loop: var_t0 is in $t2 (target $t0), var_a2 in $t0 (target $a2), the element pointer in $a2 (target $a0), one extra `sll $a0,$a1,0x10` at loop entry and one extra `sra $v0,$v0,0x10` where target has `sra $v0,$a2,0x10`. Raw m2c draft scored 3352; the score-370 source uses an unused `u8 __repair_frame[8]` to obtain the target's -0x18 frame. Tried and rejected: swapping loop statements (`var_a2 = arg1 << 0x10;` before `var_v0_3 = arg1;` gave 1200) and deriving abs from var_a2 (`var_v0_3 = var_a2 >> 0x10;` gave 1010); both swap all long-lived pseudos (var_t1 falls to $t0, var_t0 to $t1) and replace `bltzl` with `bgez`. try_local_repairs branch_orientation/signedness/declaration_order gave 2475/370/370.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795929069.721956,
+  "score_before": 1107,
+  "score_after": 370,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
+ },
+ {
   "function": "sortRacerPositions",
   "text": "Bubble-sort-like function (stride 0x270 = 624 = 39*16 on byte indices D_800BD390/D_800BD391; comparison data at D_802082D8/E6/EA; count D_80093274). Best C is saved_best revision 2e23f841c5302e5e98f5, score 1060, first divergence at instruction 11: target `lbu $a3,BD390` then `move $v0,$a3` and multiply 624 into `$a2`; candidate loads into `$a2`, multiplies in place, and uses `$a3` for the offset \u2014 the two webs are swapped. Other real differences: target `move $v0/$v1,$t0` where candidate emits `andi ...,0xff`; target reloads BD391[a1] after the BD390[a1] store in swap1 and reloads BD390[i] in swap2, candidate reuses cached values. Do NOT retype temp_t0 to s32 (regresses to 1315); do NOT strip the do/while(0) wrappers (identical or worse). Next: try_local_repairs with families store_value_lifetime, paired_load_order, address_taken_local, structured_backedge, or an explicit re-read to force the target's reload shape.",
   "by": "opencode-hy4-flash-free-3",
@@ -14158,12 +14221,30 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7a7c71506d489ecb02dc4dd7a9b4c0ba8cfb3a1cb4e02d917f3a30ecadf2b908"
  },
  {
+  "function": "buildSelectableSlotList",
+  "text": "Best 95 (rev 976eaf2385b581423196; e0548cfd7e159e29a758 same score). Fixed so far: raw address 0x802288C0 via (s8*)0x802288C0 instead of extern D_802288C0; func_800572EC declared with 7 args (gives the 3 stack args); `count` s32 local for blez; unused `s32 pad[2]` gives the 0x38 frame. Remaining: (a) register allocation in the first loop (target lui $v1/lw $v1/lbu $v0, ours $v0/$v1); (b) target computes `or $a1,$s0,$s1` (s1 = var_s0_2|~0x7F) before the D_80096A0C loads in the second loop. Moving temp_a1 before the if-call pair gives 971 (frame grows, sw $ra moves to 0x34); putting it inside the if drops the or (540). Next step: try temp_a1 computed after the two calls but before the if test, keeping frame 0x38, then try_local_repairs on the register rows.",
+  "by": "claude-haiku-8",
+  "created_at": 1795930407.216961,
+  "score_before": 103,
+  "score_after": 95,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b8f98d8f01066dd5f7986a337f9432f391195aa069630697a02b069b13f6492d"
+ },
+ {
   "function": "func_800CEE1C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session beyond reading the handoff. The current candidate (rev c35e95631688f80692a9) is a messy m2c-style rewrite that does not compile cleanly: D_80132838, D_80093274 and D_802082B8 are undeclared in the candidate context, so the first step is to fix the declarations. Saved best is 1915 under the function's own profile (gcc-2.7.2-kmc -O1 family); the closer attempt scored 1055 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1. Target differences that remain: the 0x18 prologue frame, `move $t1,$a0` before the arg1 sll/sra, and a single early `lw $a0,0x9c($a2)` added to the index. Next step: write the loop nest with one hoisted struct pointer and a `s32` index from the 0x9C base, then compile under the closer profile before tuning registers.",
   "by": "claude-haiku-5",
   "created_at": 1795930407.738091,
   "score_before": 1285,
   "score_after": 1285
+ },
+ {
+  "function": "updateStartGridPosition",
+  "text": "Stopping here: the saved 370 source (revision 0a50c18bb55dc6fac679) is not reachable from saved_best, and my rewrite at 2230 (revision 3716f3c347df9a48a3bb) is far behind. The loop shape (negu/bltzl for abs) does not match, and I could not restore the 370 base this session. Next step: restore revision 0a50c18bb55dc6fac679 with get_candidate(revision=...), then fix the loop shape before registers.",
+  "by": "claude-haiku-7",
+  "created_at": 1795930411.600986,
+  "score_before": 370,
+  "score_after": 370,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
  },
  {
   "function": "func_80237884_code_8022EED0",
@@ -14889,6 +14970,14 @@
   "score_before": 200,
   "score_after": 200,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0b5f0e622264e5b5b464869825b88340a44b44635b52314ad7753dd843db8053"
+ },
+ {
+  "function": "updateStartGridPosition",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Re-measured this session: saved C (revision dbc835609716d7fc02b2 / 0a50c18bb55dc6fac679 source) scores 1107 under the default profile AND under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (the 370 quoted in earlier notes did not reproduce here). Residuals under -O1: frame is 0x18 in target vs 0x10 here (needs a 24-byte local block such as `u8 __repair_frame[24]`, or equivalent, to keep the stack slot layout); register assignment for var_t1 ($t1 in target, $a1 here) and the andi/sll address order in the D_800BD3A0 increment; `move $t2,$a1` extra. Next step: first add a 24-byte local to get the 0x18 frame, then fix var_t1's register (try declaring it s32 or moving the `temp` assignment) before the address ordering.",
+  "by": "claude-haiku-5",
+  "created_at": 1795931464.275074,
+  "score_before": 370,
+  "score_after": 370
  },
  {
   "function": "buildTrackCellTable",
@@ -16144,6 +16233,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f787fc6528ff3c70d867b310a8d9e296fe5db98f866f2838fbc2a3ed6ec5e356"
  },
  {
+  "function": "buildSelectableSlotList",
+  "text": "Best remains score 95 (saved revision 976eaf2385b581423196; fresh recheck d77ac4dfb86ca79ab1cf is the same source/diff). 9 diff rows: (1) both table stores emit `addu $at,$v1,$at` where target has `addu $at,$at,$v1` (rows 60,100); (2) in the second loop target computes `lui/lw D_80096A0C; lbu $v0,0x85($v1); addu $v1,$v1,$v0; or $a1,$s0,$s1; sb $a1,0x8F($v1)`, ours computes `or $a1,$s0,$s1` BEFORE the base load and uses $v0 for base / $v1 for index (rows 86-92). This session's measured results, do not repeat: (a) `extern s8 D_802288C0[]` with `D_802288C0[idx]` fixes both addu operand orders but changes relocations to `%hi(D_802288C0)` instead of the target's plain `lui $at,0x8023 / sb -0x7740($at)` \u2014 score 685; (b) commuting the raw-address addition to `(idx + (s8*)0x802288C0)` is a no-op (still 95, same diff); (c) a local `s8 *tab = (s8*)0x802288C0; tab[idx]=...` produces `lui $v0,0x8022; ori $v0,$v0,0x88c0; addu...; sb ($v1)` \u2014 score 1020. Keep the raw address `(s8*)0x802288C0`; the assembler maps it to the target's unit-suffixed symbol with the right relocations.\ntyped extern table array (685), commuted raw-address addition (95), local tab pointer for both tables (1020)\ntyped array broke relocations; commuting was neutral; local pointer broke both table stores, though it did reduce one second-loop diff row",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795934285.5822878,
+  "score_before": 95,
+  "score_after": 95,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b8f98d8f01066dd5f7986a337f9432f391195aa069630697a02b069b13f6492d"
+ },
+ {
   "function": "func_8002CDEC",
   "text": "Best 205 (saved revision 47e2f046fbd9c7bf09e4, rechecked identical). Only diff: target has `lui $v0,%hi(D_800AC5F8); addiu $v0,$v0,%lo(D_800AC5F8); sw $v0,0x10($sp)` for the third osCreateThread's 5th arg; ours CSEs it to `sw $s0,0x10($sp)` (93 insns vs target 95). Everything else is byte-identical. Exhausted this session (all score 205, identical instruction diff): 5th arg as `(M2C_UNK *)((u32)&D_800AC5F8)`, `(M2C_UNK *)((u8 *)&D_800AC5F8 + 0)`, a plain local `var_a0 = &D_800AC5F8;`, a typed struct `ThreadLike` with `&D_800AC5F8.unk0` and struct-field zeroing, and volatile `vu32` zeroing stores. Diagnostic compiler/flag trials also all 205 or worse: KMC GCC 2.7.2 -O1 (with/without -g, -fno-gcse, -fno-strength-reduce, -fno-schedule-insns), sn-n64-272-0001 -O1, sn-n64-272-0001-as0004; -O2/-O1-without-g, sn-n64-281, 0004, 0006 and gcc-2.8.1-pm-sn-as were much worse (665\u20133720); -fno-cse/-fno-cse2 do not compile. Earlier agents report aliased/literal/array forms also stay at 205. This looks like a CSE artifact of the original build rather than a source-level expression that can be recovered under this compiler; do not spend more compiles on equivalent address spellings.",
   "by": "opencode-hy4-flash-free-2",
@@ -16353,6 +16451,15 @@
   "score_before": 245,
   "score_after": 245,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0439d358848ad1e21692a5b0f67627ad3478ffd56603a01c4d31a0883e90066f"
+ },
+ {
+  "function": "updateStartGridPosition",
+  "text": "Only remaining diff is regalloc in the abs(arg1) loop: target keeps var_a2 in $a2, pointer in $a0, var_t0 in $t0; candidate uses $t0/$a2/$t2 and emits an extra `sll $a0,$a1,0x10` at loop bottom. First ~66 instructions match exactly. 96 prior attempts by 12 agents, best 370, 874 cached repair proposals; families not exhausted but discovery paused.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795934831.820926,
+  "score_before": 370,
+  "score_after": 370,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
  },
  {
   "function": "loadRacerPhysicsParams",
@@ -23551,6 +23658,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:163654a08879dcbc68b1154d72baf4d1596ead0545ea10a7021bde1cffda39fa"
  },
  {
+  "function": "buildSelectableSlotList",
+  "text": "Near-match at score 10 (99.9%), 2 register rows only: both table stores emit `addu $at,$v1,$at` where target has `addu $at,$at,$v1` (`andi $v1,$v1,0xff; lui $at,0x8023; addu; sb $s0,-0x7740($at)`). Kept raw `(s8*)0x802288C0` because it produces the target's literal `lui $at,0x8023` / `sb -0x7740($at)` bytes. Tried and REJECTED: `extern s8 D_802288C0[]` + `D_802288C0[idx]` flips the addu to the target order but introduces a symbol relocation the linker cannot resolve to 0x802288C0 (score 305/600); the suffixed name `D_802288C0_code_80222D60` is explicitly unknown to the linker. A hoisted `s8 *table` local materializes `lui $s1,0x8022; ori $s1,$s1,0x88c0` (score 480). Expression spellings `(idx+const)`, `(s8*)const[idx]`, `(u32)` cast all compile identically to score 10. loop_weight_scope repairs neutral (10) or worse (110). restored best revision bc59cd625ae9a5d1c6e4.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795961849.2850099,
+  "score_before": 95,
+  "score_after": 10,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b8f98d8f01066dd5f7986a337f9432f391195aa069630697a02b069b13f6492d"
+ },
+ {
   "function": "drawTiledTextureRegion",
   "text": "Range check #149: is this part of the game built by GCC 2.8.1 + SN ASN64 2.56 -G0 -mips3 -mgp32 -mfp32 -O1? An agent's C for a function next to func_8002BBDC matches with it. Match func_8002BBDC as usual; then try_compiler(\"func_8002BBDC\", \"gcc-2.8.1-pm-sn-as\", \"-G0 -mips3 -mgp32 -mfp32 -O1\"). Matching with GCC 2.8.1 + SN ASN64 2.56 -G0 -mips3 -mgp32 -mfp32 -O1 and not with the project's compiler confirms the range; matching with the project's compiler only shows it was a quirk. Either answer helps.",
   "by": "autopilot",
@@ -25941,6 +26057,15 @@
   "created_at": 1795975254.1642802,
   "score_before": 160,
   "score_after": 160
+ },
+ {
+  "function": "updateStartGridPosition",
+  "text": "Best 370 (114 target vs 115 candidate insns). First 66 insns exact. Residual: register rotation var_t0 $t2 vs $t0, var_a2 $t0 vs $a2, array pointer $a2 vs $a0; plus extra `sll $a0,$a1,0x10` at loop bottom. Tried this session: replacing explicit var_a2/abs scaffolding with `abs(arg1)`/`arg1>0` gave 980; `abs((s16)arg1)` with var_a2 kept 895; condition directly on var_a2 gave 1725. Search brief: chains t0->t2, a2->t0->t2, a0->a2; previously exact sequences start with pointer_byte_offset / folded_entry_fence; 14k+ local trials, no exact. Best restored at b57c5c1a52549324931a.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795975264.233386,
+  "score_before": 370,
+  "score_after": 370,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
  },
  {
   "function": "expandSiblingBounds",
@@ -28377,6 +28502,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:665bbfca2b4c55740bf6b06f6d1840b3a73f1979970f2fc6fab4b23389d9b52d"
  },
  {
+  "function": "updateStartGridPosition",
+  "text": "Best 370 (114 target vs 115 candidate insns). First 66 insns exact. Residual: register rotation var_t0 $t2 vs target $t0, var_a2 $t0 vs target $a2, array pointer $a2 vs target $a0; plus candidate emits extra `sll $a0,$a1,0x10` and `sra $v0,$a0,0x10` (round-trip through cached arg1<<16) at loop bottom where target has only `sll $a2,$a1,0x10; sra $v0,$a2,0x10`. Tried this session: rewriting loop bottom via `var_v0_3 = var_a2 >> 0x10` / `(s32)(s16)var_a2` / `abs(var_a2 >> 0x10)` / reordering abs before shift all regressed to 1010-1200 because they reshuffle allocation; declaration reorder var_a2 before var_t0 stayed at 370. Compiler stock confirmed correct.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1795992337.825997,
+  "score_before": 370,
+  "score_after": 370,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
+ },
+ {
   "function": "updateRaceObjectMarker",
   "text": "Best 15 (99.9%, 165/165 insns, rev d2be8f7fa120aaa522e5) restored as current. Only 3 register rows remain: target `subu $v0,$v1,$v0; bgez $v0; move $a2,$v0` vs candidate `subu $a2,$v1,$v0; bgez $a2; move $v0,$a2` in the `temp_v1*5*15` block. Tried this session, all worse or equal: swapping product/result temporaries (25), declaration reorder of temp_v0/var_a2 (15, no diff change), empty true branch (310), explicit `x*16-x` (15, same diff), self-assignment product (30), register/type changes on var_a2 (15/745), ternary form (25), local-repair families (40/225). 5 prior agents and hundreds of trials also stalled at 15.",
   "by": "opencode-hy4-flash-free-2",
@@ -30116,6 +30250,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97cf65ed8668b049435664f7210ab5eff14ee0b43e4adafdaae5decd704187d6"
  },
  {
+  "function": "updateStartGridPosition",
+  "text": "Score stuck at 370 (96.7%; 114 target vs 115 candidate insns, 14 regalloc + 2 extra + 1 missing). Only structural difference: candidate has extra `sll $a0,$a1,0x10` before loop; candidate regalloc = pointer in $a2, `var_a2` in $t0, `var_t0` in $t2; target = pointer in $a0, `var_a2` in $a2, `var_t0` in $t0. Target recomputes abs in loop as `sll $a2,$a1,16; sra $v0,$a2,16; bltzl/negu`; candidate keeps a sign-extended arg1 in $a0 and does `sra $v0,$a0,16; sll $t0,$v0,16`. Tried: search_flags (13 flag variants all 370), try_local_repairs branch_orientation (1255), shift_assign_split (370), declaration_order (370), compile_variants: `var_v0_3=(s16)var_a2; abs(...)` (1015), `s16 var_t0` (1060), swapping declarations of var_a2/var_t0 (370). Saved-best C retained.\ncompile_variants on revision 2895c2a4ff761c757aa9: (1) loop tail `var_a2 = arg1<<16; var_v0_3 = (s16)var_a2; abs(var_v0_3)` => 1015; (2) `s16 var_t0` => 1060; (3) declaration order var_t0/var_a2 swapped => 370; try_local_repairs declaration_order/shift_assign_split => 370; all 13 search_flags variants => 370\nNo improvement over 370; variant 1 and 2 changed the code shape substantially (32/20 mismatch rows), so a targeted reorder is needed rather than replacing the loop-tail expression",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796003431.038867,
+  "score_before": 370,
+  "score_after": 370,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
+ },
+ {
   "function": "setupSceneCamera",
   "text": "Best under the project's default profile is 5580 (revision 69484a0fef569e9ab077, 119+ attempts by 7 agents). Blocker: the target loads every f64 constant with `ldc1` and spills 3 f64 callee-saved regs with `sdc1` at 0x78/0x80/0x88; the default sn-n64-272-0001 profile emits two `lwc1` words per f64 and `swc1` spills, which no source edit has fixed. The identical C built with sn-n64-272-0001-as0004 emits the target's ldc1/sdc1 shape and scores 2158-1813 (94%). Correction found this session: the target calls `osVirtualToPhysical` with the *loaded pointer value* at D_800AD1E4+0x1C (`lw $a0,0x1c($s1)`), not with `&D_800AD1E4+0x1C`; declare `s32 osVirtualToPhysical(s32);` and pass `*(s32*)((char*)dl + 0x1C)` in both display-list commands. That change improved as0004 from 2158 to 1813 but made the default profile slightly worse (5580 -> 5607). Remaining under as0004: frame -0x98 vs target -0x90 (8 bytes), f32 temp swap (target f24 = sp28[0] at 0x28, f22 = arg0+0x70; ours the reverse), `lui $s2,%hi(D_80125008)` scheduling, ~41 regalloc rows. `suggest()` refuses a profile change until the C matches exactly under that profile.\nDiagnostic try_compiler under sn-n64-272-0001-as0004 with the osVirtualToPhysical argument corrected to the loaded value at D_800AD1E4+0x1C and with temp_fs2 present\nas0004 score 2158 -> 1813 (ldc1/sdc1 shape now matches); default profile 5580 -> 5607 (worse, still lwc1 pairs)",
   "by": "opencode-hy4-flash-free-2",
@@ -30907,6 +31050,15 @@
   "score_before": 3910,
   "score_after": 130,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:6560174c5065c03d81784b144d51558621aee331d9638303ce80a5678d80e288"
+ },
+ {
+  "function": "updateStartGridPosition",
+  "text": "Score 360 (96.8%) at be81fc8d1439fc4a63be, gcc-2.7.2-kmc -O1 -g. Tile/HUD update: sets D_800BD342=6, halves index when D_8009328E, mode=D_80097430, adjusts two adjacent u16 counts and byte arrays in mode 2, else clamps a u16 count abs(arg1) times. Restored saved best after worse experiments. Frame needs u8 __repair_frame[8] (0x18). Do not retry plain abs rewrites or reusing temp_a0 as loop pointer: all scored much worse. Handoff from search_notes: best 395 under -O1 -g and sn-n64-272 -O1 with 18 register rows; frame 0x18 vs 0x10. 134 prior attempts.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796009090.6979682,
+  "score_before": 470,
+  "score_after": 360,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
  },
  {
   "function": "formatRacerStatusText",
@@ -36484,6 +36636,15 @@
   "score_after": 275
  },
  {
+  "function": "updateStartGridPosition",
+  "text": "Cannot get closer with source edits: 134+ attempts by 12 agents and 3 this session all stall at 360/370. Residual is a pure register rotation (var_t0 $t2/$t0, var_a2 $t0/$a2, pointer $a2/$a0) plus one scheduling artifact; register hints were neutral and moving var_a2 regressed to 730. Best rev be81fc8d1439fc4a63be.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796038303.275976,
+  "score_before": 360,
+  "score_after": 360,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
+ },
+ {
   "function": "func_80063F94",
   "text": "Rechecked baseline rev 038ac6e61e91c4798fc4 = 3749 (best known, 65 prior attempts). Compiler map shows no alternate compiler range at 0x80063F94; project SN64 GCC 2.7.2 -O1 applies.\n\nFirst measured mismatch is stack layout at row 12: target `sb $a1, 0x1f($sp)` / `sb $a3, 0x27($sp)` / `sw sp34, 0x34($sp)` / `lhu sp34+2, 0x36($sp)` / `sh sp2E, 0x2e($sp)`; candidate has arg spills at 0x27/0x2f (+8), sp34 at 0x18, sp2E at 0x36. So target allocates pseudo slots in order arg1, arg3, sp2E, sp34; candidate allocates sp34 first. Target frame 0x60 (ra, fp, s0-s7 saved). The remaining 92 diff rows are mostly register allocation cascading from that layout.\n\nTried this session on rev 038ac6e61e91c4798fc4, all judged byte-identical at 3749 (no diff rows changed): removing the `do { __repair_phase_temp_s0 = ... } while (0)` fence; reordering the `u16 sp2E; s32 sp34;` declarations after temp_s0/__repair_phase_temp_s0; replacing the two `Field_s32` casts with plain `s32*`/`s32**` stores. So those scaffolding cleanups do not affect codegen.\n\nNext step: change the ORDER OF FIRST USE so GCC delays the sp34/sp2E stack pseudos until after arg1/arg3 are spilled \u2014 e.g., compute `__repair_phase_temp_s0`/`sp34` at their point of first real use (the E4000000 expression) instead of at the top of the function. Do not add dummy uses. A clean redraft from the m2c draft with D_800AD1E4 declared `Gfx **` may also reset pseudo numbering.",
   "by": "opencode-hy4-flash-free-6",
@@ -37326,6 +37487,15 @@
   "score_before": 3802,
   "score_after": 3802,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:b74c89cad64de9fbf4700e09b805d166dbc8a095f9a74160d6f957b92474af16"
+ },
+ {
+  "function": "updateStartGridPosition",
+  "text": "Best remains saved rev be81fc8d1439fc4a63be (360). New structural finding (rev fd6369e4fdfd7a9415a2, score 470): deriving pre-loop abs from `var_a2 = arg1 << 0x10; var_v0_2 = var_a2 >> 0x10; if (var_v0_2 < 0) var_v0_2 = -var_v0_2;` produces exactly 114 instructions like the target and removes all structural/branch-count differences; residual is pure register allocation (var_t0 $t2 vs $t0, pointer $t0 vs $a0 plus an extra `sll $a0,$a1,0x10` at loop top, target `move $a2,$v0` replaced by direct `sll $a2,$a1,0x10`). Failed experiments this session: same derivation inside the loop tail -> 1005 (var_t1 rotates to $t0, abs becomes bgez); swapping pre-loop statement order to `(arg1<<16)>>16` first -> 770 (bgez $v1, extra sra); `abs(arg1)` direct -> 1225 (GCC proves `var_a2 > 0` equivalent and emits `bgez $a1`); full rewrite with `arg1 > 0` and `u16 *p` -> 3167 (frame -8, lhu). Compiler experiments: default profile best (360); -g 360, -O2 3770, -O0 25342, gcc-2.7.2-kmc and sn-n64-272-0001 with -g 360. No flag/profile improvement.\nReplaced pre-loop `var_v0_2 = arg1; var_v0_2 = abs(var_v0_2);` with `var_a2 = arg1 << 0x10; var_v0_2 = var_a2 >> 0x10; if (var_v0_2 < 0) var_v0_2 = -var_v0_2;` (score 470, 114 insns = target count, all structural/control-flow rows match).\nOnly register allocation remains: var_t0 in $t2 instead of $t0, loop pointer in $t0 instead of $a0 plus an extra `sll $a0,$a1,0x10` at loop top, and target's `move $a2,$v0` missing (ours sll directly into $a2).",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796044920.376396,
+  "score_before": 360,
+  "score_after": 360,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
  },
  {
   "function": "func_800E26F8",
@@ -39943,6 +40113,15 @@
   "score_before": 755,
   "score_after": 755,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
+ },
+ {
+  "function": "updateStartGridPosition",
+  "text": "360\u2192225 using full-width argument carrier with explicit narrowing and feeding abs from shifted value. Saved 614ef1d0108524f8ba73 is semantically wrong (missing positive-arm increment); use corrected continuation da7f3c6592fc5c84a85e instead (same score, no branch operand mismatch). Local repairs did not improve. Corrected source lacks move a2,v0 after threshold join and has allocation cascade.\nShifted-carrier abs at loop entry and tail + join increment; local branch/address/index alternatives\nCorrected continuation da7f3c6592fc5c84a85e has 25 register differences and one missing move, no other structural differences",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796410416.288023,
+  "score_before": 360,
+  "score_after": 225,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
  },
  {
   "function": "getHudSlotValue",
@@ -54074,182 +54253,12 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
  },
  {
-  "function": "buildSelectableSlotList",
-  "text": "Best 908 (rev 506e70e4815d36eb7125; saved best 893 from another source). Shape matches: clear 0x85/0x84/0x8F fields of D_80096A0C (declared as u8 *), 0x802288C0 raw table, two loops (i<count, and i<8 when D_80096B14==2 with val=i|-0x80). Remaining: frame is 0x38 in target (saves ra,s1,s0 at 0x30/0x2c/0x28) vs our 0x30; target loop guard is blez on the count (we emit beqz after slt). Tried: a separate constant k=-0x80 (no change). Next step: make the first loop's guard a `while`-style test `if (count > 0)` written as `count <= 0` skip, and find a construct that keeps a second callee-saved register live across the calls.",
-  "by": "claude-haiku-5",
-  "created_at": 1795913627.1837802,
-  "score_before": 893,
-  "score_after": 893,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:b8f98d8f01066dd5f7986a337f9432f391195aa069630697a02b069b13f6492d"
- },
- {
-  "function": "buildSelectableSlotList",
-  "text": "Best 95 (rev 976eaf2385b581423196; e0548cfd7e159e29a758 same score). Fixed so far: raw address 0x802288C0 via (s8*)0x802288C0 instead of extern D_802288C0; func_800572EC declared with 7 args (gives the 3 stack args); `count` s32 local for blez; unused `s32 pad[2]` gives the 0x38 frame. Remaining: (a) register allocation in the first loop (target lui $v1/lw $v1/lbu $v0, ours $v0/$v1); (b) target computes `or $a1,$s0,$s1` (s1 = var_s0_2|~0x7F) before the D_80096A0C loads in the second loop. Moving temp_a1 before the if-call pair gives 971 (frame grows, sw $ra moves to 0x34); putting it inside the if drops the or (540). Next step: try temp_a1 computed after the two calls but before the if test, keeping frame 0x38, then try_local_repairs on the register rows.",
-  "by": "claude-haiku-8",
-  "created_at": 1795930407.216961,
-  "score_before": 103,
-  "score_after": 95,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b8f98d8f01066dd5f7986a337f9432f391195aa069630697a02b069b13f6492d"
- },
- {
-  "function": "buildSelectableSlotList",
-  "text": "Best remains score 95 (saved revision 976eaf2385b581423196; fresh recheck d77ac4dfb86ca79ab1cf is the same source/diff). 9 diff rows: (1) both table stores emit `addu $at,$v1,$at` where target has `addu $at,$at,$v1` (rows 60,100); (2) in the second loop target computes `lui/lw D_80096A0C; lbu $v0,0x85($v1); addu $v1,$v1,$v0; or $a1,$s0,$s1; sb $a1,0x8F($v1)`, ours computes `or $a1,$s0,$s1` BEFORE the base load and uses $v0 for base / $v1 for index (rows 86-92). This session's measured results, do not repeat: (a) `extern s8 D_802288C0[]` with `D_802288C0[idx]` fixes both addu operand orders but changes relocations to `%hi(D_802288C0)` instead of the target's plain `lui $at,0x8023 / sb -0x7740($at)` \u2014 score 685; (b) commuting the raw-address addition to `(idx + (s8*)0x802288C0)` is a no-op (still 95, same diff); (c) a local `s8 *tab = (s8*)0x802288C0; tab[idx]=...` produces `lui $v0,0x8022; ori $v0,$v0,0x88c0; addu...; sb ($v1)` \u2014 score 1020. Keep the raw address `(s8*)0x802288C0`; the assembler maps it to the target's unit-suffixed symbol with the right relocations.\ntyped extern table array (685), commuted raw-address addition (95), local tab pointer for both tables (1020)\ntyped array broke relocations; commuting was neutral; local pointer broke both table stores, though it did reduce one second-loop diff row",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795934285.5822878,
-  "score_before": 95,
-  "score_after": 95,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b8f98d8f01066dd5f7986a337f9432f391195aa069630697a02b069b13f6492d"
- },
- {
-  "function": "buildSelectableSlotList",
-  "text": "Near-match at score 10 (99.9%), 2 register rows only: both table stores emit `addu $at,$v1,$at` where target has `addu $at,$at,$v1` (`andi $v1,$v1,0xff; lui $at,0x8023; addu; sb $s0,-0x7740($at)`). Kept raw `(s8*)0x802288C0` because it produces the target's literal `lui $at,0x8023` / `sb -0x7740($at)` bytes. Tried and REJECTED: `extern s8 D_802288C0[]` + `D_802288C0[idx]` flips the addu to the target order but introduces a symbol relocation the linker cannot resolve to 0x802288C0 (score 305/600); the suffixed name `D_802288C0_code_80222D60` is explicitly unknown to the linker. A hoisted `s8 *table` local materializes `lui $s1,0x8022; ori $s1,$s1,0x88c0` (score 480). Expression spellings `(idx+const)`, `(s8*)const[idx]`, `(u32)` cast all compile identically to score 10. loop_weight_scope repairs neutral (10) or worse (110). restored best revision bc59cd625ae9a5d1c6e4.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795961849.2850099,
-  "score_before": 95,
-  "score_after": 10,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b8f98d8f01066dd5f7986a337f9432f391195aa069630697a02b069b13f6492d"
- },
- {
-  "function": "updateStartGridPosition",
-  "text": "Small-model attempt at func_80066188: 3 tries.\n  best 395 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 395 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 855 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1395 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 1890 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNot matched. Best 395 (own gcc-2.7.2-kmc -O1 -g). Tried: dropping the 24-byte padding array (frame 0x10 vs target 0x18, 397 -> 397), removing the mode fence (worse 492), an 8-byte unused array (395). Open: 18 register rows (temp_v1 in v1 vs a0, var_t0 in t0 vs t2, copy in a2) and the 8-byte frame difference.",
-  "by": "manual-a0039276e81444e4",
-  "created_at": 1795776164.386751,
-  "score_before": 397,
-  "score_after": 395,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
- },
- {
-  "function": "updateStartGridPosition",
-  "text": "Session 3 (low effort): restored saved_best (370) and tried a clean rewrite (1820, no gain). Structure matches the target, but the mode==2 path differs in the base register: the target keeps the D_800BD3A0 pointer in $a0/$a1 (`lbu $v0,1($a0)` twice, `move $t1,$a0` early), while the rewrite reloads `D_800BD3A0[j*2+1]` through a new index each time. Next step: start from saved_best 4ed3143e68fe and make only the mode==2 block share one `u8 *p = D_800BD3A0 + j*2` pointer, reading p[1] for both stores; then compare the loop's `bltzl`/`negu` abs (target recomputes `(s16)arg1` each iteration).",
-  "by": "claude-haiku-6",
-  "created_at": 1795919693.702739,
-  "score_before": 1820,
-  "score_after": 1820,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
- },
- {
-  "function": "updateStartGridPosition",
-  "text": "Clean rewrite (own C, not the m2c draft) stalls at 1730 vs saved best 370; the abs-as-if-form and pad[2] changes did not alter the diff. Findings: target frame is 0x18 with no ra save; an unused `s32 pad[2]` local gives 0x18 (no pad: 0x10; pad[4]: 0x20). Target copies arg0 into $t1 before the D_8009328E test (`move $t1,$a0` in the beqz delay slot); the candidate uses $t0, and that shifts every register after it. abs(arg1) is inline with `bltzl ... negu`; an if-form or ternary emits bgez instead. Next step: start from saved_best 4ed3143e68fe (370). Keep its m2c structure, and try only one change: replace its abs() calls with an inline `if (x < 0) x = -x`, and check whether the bltzl shape appears.",
-  "by": "claude-haiku-3",
-  "created_at": 1795920781.66198,
-  "score_before": 1820,
-  "score_after": 1652,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
- },
- {
-  "function": "updateStartGridPosition",
-  "text": "Session (haiku-8): stack frame solved. Target frame is 0x18 with no ra save; a plain `s32 pad;` local (not pad[2], which gives 0x20) matches it. Remaining diff is register allocation only: target keeps the arg0 copy in $t1 (`move $t1,$a0` in the beqz delay slot), while every rewrite puts it in $t3, shifting all later temps. Moving `u32 t1;` to the top of the locals did not change the register choice. Tried: compile_patch pad[2]->pad (1225), declaration reorder (1225, no change). Saved best 370 (saved_best) is still the best. Note the abs in the target is an inline bltzl/negu, not a ternary, and the loop bound check is blez on arg1<<16.\nclean rewrite with `u32 t1` plus `s32 pad;` local, abs as if-statement, idx/other/lim/i/cnt locals\nscore 1225; stack frame now matches (0x18), only register allocation differs (arg0 copy in $t3 instead of $t1)",
-  "by": "claude-haiku-8",
-  "created_at": 1795921882.042815,
-  "score_before": 1225,
-  "score_after": 1225,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
- },
- {
-  "function": "updateStartGridPosition",
-  "text": "Releasing early: the two rewrites this claim (2102, then 1800) are both well behind saved_best 1107 and the historical 370 under sn-n64-272-0001, and the remaining gap is the t1 register choice (target copies arg0 into $t1 before the D_8009328E test, we use $a1) plus the else-branch andi recomputation, which needs the saved 370 source as a base rather than these rewrites. Next step: start from saved_best (370 under sn-n64-272-0001), keep the `s32 pad[2]` frame and the `*((u8 *)p + 1)` byte read, then work on the t1 register choice.",
-  "by": "claude-haiku-2",
-  "created_at": 1795922953.179282,
-  "score_before": 1225,
-  "score_after": 1225,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
- },
- {
-  "function": "updateStartGridPosition",
-  "text": "Best verified score 370 (96.7%, 114 target insns vs 115 ours), revision 0a50c18bb55dc6fac679 restored as current. 17 diff rows remain, all in/around the loop: var_t0 is in $t2 (target $t0), var_a2 in $t0 (target $a2), the element pointer in $a2 (target $a0), one extra `sll $a0,$a1,0x10` at loop entry and one extra `sra $v0,$v0,0x10` where target has `sra $v0,$a2,0x10`. Raw m2c draft scored 3352; the score-370 source uses an unused `u8 __repair_frame[8]` to obtain the target's -0x18 frame. Tried and rejected: swapping loop statements (`var_a2 = arg1 << 0x10;` before `var_v0_3 = arg1;` gave 1200) and deriving abs from var_a2 (`var_v0_3 = var_a2 >> 0x10;` gave 1010); both swap all long-lived pseudos (var_t1 falls to $t0, var_t0 to $t1) and replace `bltzl` with `bgez`. try_local_repairs branch_orientation/signedness/declaration_order gave 2475/370/370.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795929069.721956,
-  "score_before": 1107,
-  "score_after": 370,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
- },
- {
-  "function": "updateStartGridPosition",
-  "text": "Stopping here: the saved 370 source (revision 0a50c18bb55dc6fac679) is not reachable from saved_best, and my rewrite at 2230 (revision 3716f3c347df9a48a3bb) is far behind. The loop shape (negu/bltzl for abs) does not match, and I could not restore the 370 base this session. Next step: restore revision 0a50c18bb55dc6fac679 with get_candidate(revision=...), then fix the loop shape before registers.",
-  "by": "claude-haiku-7",
-  "created_at": 1795930411.600986,
-  "score_before": 370,
-  "score_after": 370,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
- },
- {
-  "function": "updateStartGridPosition",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Re-measured this session: saved C (revision dbc835609716d7fc02b2 / 0a50c18bb55dc6fac679 source) scores 1107 under the default profile AND under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (the 370 quoted in earlier notes did not reproduce here). Residuals under -O1: frame is 0x18 in target vs 0x10 here (needs a 24-byte local block such as `u8 __repair_frame[24]`, or equivalent, to keep the stack slot layout); register assignment for var_t1 ($t1 in target, $a1 here) and the andi/sll address order in the D_800BD3A0 increment; `move $t2,$a1` extra. Next step: first add a 24-byte local to get the 0x18 frame, then fix var_t1's register (try declaring it s32 or moving the `temp` assignment) before the address ordering.",
-  "by": "claude-haiku-5",
-  "created_at": 1795931464.275074,
-  "score_before": 370,
-  "score_after": 370
- },
- {
-  "function": "updateStartGridPosition",
-  "text": "Only remaining diff is regalloc in the abs(arg1) loop: target keeps var_a2 in $a2, pointer in $a0, var_t0 in $t0; candidate uses $t0/$a2/$t2 and emits an extra `sll $a0,$a1,0x10` at loop bottom. First ~66 instructions match exactly. 96 prior attempts by 12 agents, best 370, 874 cached repair proposals; families not exhausted but discovery paused.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795934831.820926,
-  "score_before": 370,
-  "score_after": 370,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
- },
- {
-  "function": "updateStartGridPosition",
-  "text": "Best 370 (114 target vs 115 candidate insns). First 66 insns exact. Residual: register rotation var_t0 $t2 vs $t0, var_a2 $t0 vs $a2, array pointer $a2 vs $a0; plus extra `sll $a0,$a1,0x10` at loop bottom. Tried this session: replacing explicit var_a2/abs scaffolding with `abs(arg1)`/`arg1>0` gave 980; `abs((s16)arg1)` with var_a2 kept 895; condition directly on var_a2 gave 1725. Search brief: chains t0->t2, a2->t0->t2, a0->a2; previously exact sequences start with pointer_byte_offset / folded_entry_fence; 14k+ local trials, no exact. Best restored at b57c5c1a52549324931a.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795975264.233386,
-  "score_before": 370,
-  "score_after": 370,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
- },
- {
-  "function": "updateStartGridPosition",
-  "text": "Best 370 (114 target vs 115 candidate insns). First 66 insns exact. Residual: register rotation var_t0 $t2 vs target $t0, var_a2 $t0 vs target $a2, array pointer $a2 vs target $a0; plus candidate emits extra `sll $a0,$a1,0x10` and `sra $v0,$a0,0x10` (round-trip through cached arg1<<16) at loop bottom where target has only `sll $a2,$a1,0x10; sra $v0,$a2,0x10`. Tried this session: rewriting loop bottom via `var_v0_3 = var_a2 >> 0x10` / `(s32)(s16)var_a2` / `abs(var_a2 >> 0x10)` / reordering abs before shift all regressed to 1010-1200 because they reshuffle allocation; declaration reorder var_a2 before var_t0 stayed at 370. Compiler stock confirmed correct.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1795992337.825997,
-  "score_before": 370,
-  "score_after": 370,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
- },
- {
-  "function": "updateStartGridPosition",
-  "text": "Score stuck at 370 (96.7%; 114 target vs 115 candidate insns, 14 regalloc + 2 extra + 1 missing). Only structural difference: candidate has extra `sll $a0,$a1,0x10` before loop; candidate regalloc = pointer in $a2, `var_a2` in $t0, `var_t0` in $t2; target = pointer in $a0, `var_a2` in $a2, `var_t0` in $t0. Target recomputes abs in loop as `sll $a2,$a1,16; sra $v0,$a2,16; bltzl/negu`; candidate keeps a sign-extended arg1 in $a0 and does `sra $v0,$a0,16; sll $t0,$v0,16`. Tried: search_flags (13 flag variants all 370), try_local_repairs branch_orientation (1255), shift_assign_split (370), declaration_order (370), compile_variants: `var_v0_3=(s16)var_a2; abs(...)` (1015), `s16 var_t0` (1060), swapping declarations of var_a2/var_t0 (370). Saved-best C retained.\ncompile_variants on revision 2895c2a4ff761c757aa9: (1) loop tail `var_a2 = arg1<<16; var_v0_3 = (s16)var_a2; abs(var_v0_3)` => 1015; (2) `s16 var_t0` => 1060; (3) declaration order var_t0/var_a2 swapped => 370; try_local_repairs declaration_order/shift_assign_split => 370; all 13 search_flags variants => 370\nNo improvement over 370; variant 1 and 2 changed the code shape substantially (32/20 mismatch rows), so a targeted reorder is needed rather than replacing the loop-tail expression",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796003431.038867,
-  "score_before": 370,
-  "score_after": 370,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
- },
- {
-  "function": "updateStartGridPosition",
-  "text": "Score 360 (96.8%) at be81fc8d1439fc4a63be, gcc-2.7.2-kmc -O1 -g. Tile/HUD update: sets D_800BD342=6, halves index when D_8009328E, mode=D_80097430, adjusts two adjacent u16 counts and byte arrays in mode 2, else clamps a u16 count abs(arg1) times. Restored saved best after worse experiments. Frame needs u8 __repair_frame[8] (0x18). Do not retry plain abs rewrites or reusing temp_a0 as loop pointer: all scored much worse. Handoff from search_notes: best 395 under -O1 -g and sn-n64-272 -O1 with 18 register rows; frame 0x18 vs 0x10. 134 prior attempts.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796009090.6979682,
-  "score_before": 470,
-  "score_after": 360,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
- },
- {
-  "function": "updateStartGridPosition",
-  "text": "Cannot get closer with source edits: 134+ attempts by 12 agents and 3 this session all stall at 360/370. Residual is a pure register rotation (var_t0 $t2/$t0, var_a2 $t0/$a2, pointer $a2/$a0) plus one scheduling artifact; register hints were neutral and moving var_a2 regressed to 730. Best rev be81fc8d1439fc4a63be.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796038303.275976,
-  "score_before": 360,
-  "score_after": 360,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
- },
- {
-  "function": "updateStartGridPosition",
-  "text": "Best remains saved rev be81fc8d1439fc4a63be (360). New structural finding (rev fd6369e4fdfd7a9415a2, score 470): deriving pre-loop abs from `var_a2 = arg1 << 0x10; var_v0_2 = var_a2 >> 0x10; if (var_v0_2 < 0) var_v0_2 = -var_v0_2;` produces exactly 114 instructions like the target and removes all structural/branch-count differences; residual is pure register allocation (var_t0 $t2 vs $t0, pointer $t0 vs $a0 plus an extra `sll $a0,$a1,0x10` at loop top, target `move $a2,$v0` replaced by direct `sll $a2,$a1,0x10`). Failed experiments this session: same derivation inside the loop tail -> 1005 (var_t1 rotates to $t0, abs becomes bgez); swapping pre-loop statement order to `(arg1<<16)>>16` first -> 770 (bgez $v1, extra sra); `abs(arg1)` direct -> 1225 (GCC proves `var_a2 > 0` equivalent and emits `bgez $a1`); full rewrite with `arg1 > 0` and `u16 *p` -> 3167 (frame -8, lhu). Compiler experiments: default profile best (360); -g 360, -O2 3770, -O0 25342, gcc-2.7.2-kmc and sn-n64-272-0001 with -g 360. No flag/profile improvement.\nReplaced pre-loop `var_v0_2 = arg1; var_v0_2 = abs(var_v0_2);` with `var_a2 = arg1 << 0x10; var_v0_2 = var_a2 >> 0x10; if (var_v0_2 < 0) var_v0_2 = -var_v0_2;` (score 470, 114 insns = target count, all structural/control-flow rows match).\nOnly register allocation remains: var_t0 in $t2 instead of $t0, loop pointer in $t0 instead of $a0 plus an extra `sll $a0,$a1,0x10` at loop top, and target's `move $a2,$v0` missing (ours sll directly into $a2).",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796044920.376396,
-  "score_before": 360,
-  "score_after": 360,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
- },
- {
-  "function": "updateStartGridPosition",
-  "text": "360\u2192225 using full-width argument carrier with explicit narrowing and feeding abs from shifted value. Saved 614ef1d0108524f8ba73 is semantically wrong (missing positive-arm increment); use corrected continuation da7f3c6592fc5c84a85e instead (same score, no branch operand mismatch). Local repairs did not improve. Corrected source lacks move a2,v0 after threshold join and has allocation cascade.\nShifted-carrier abs at loop entry and tail + join increment; local branch/address/index alternatives\nCorrected continuation da7f3c6592fc5c84a85e has 25 register differences and one missing move, no other structural differences",
+  "function": "func_80241A88_code_8022EED0",
+  "text": "6810\u21921130. Re-homed shared call tails, closed the slotMenuState switch before rendering, restored final jump table bounds, and separated the branch-local base and inner byte flag. All jump-table relocations now resolve. Remaining: early s1/s2 and row-index/base allocation, one missing slotMenuState reload, final text producer v0 vs a0, and split FPR saves. AS0004 scored 1440 before the final 10-point improvement; current search_flags tied at best 1130.",
   "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796410416.288023,
-  "score_before": 360,
-  "score_after": 225,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f7820eb402ac7846c573d2cf308460be6c8ad5da04cb3c2c234c634a1db1153e"
+  "created_at": 1796532283.93346,
+  "score_before": 6820,
+  "score_after": 1130,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:cb2d8927bf55faf34fa592b0e7a50a58ea1a6a5b52009f95123e795d4701c144"
  }
 ]

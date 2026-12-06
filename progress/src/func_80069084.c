@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_800D6C0C(s32);                         /* extern */
-extern void *D_800BE1EC;
+extern void *activeTriggerList;
 
 void func_80069084(void) {
     void *var_s0;
 
-    var_s0 = D_800BE1EC;
+    var_s0 = activeTriggerList;
     if (var_s0 != NULL) {
         do {
             func_800D6C0C(M2C_FIELD(var_s0, s32 *, 4));

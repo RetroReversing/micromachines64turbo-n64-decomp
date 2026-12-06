@@ -1,6 +1,6 @@
 extern s32 D_80097460[];
 extern s32 D_80097484[];
-extern void *D_800BE1EC;
+extern void *activeTriggerList;
 s32 playSfxAtPosition(s32, s32, s32, void *);
 void releaseSlot(s32);
 
@@ -15,7 +15,7 @@ void func_80069294(void *arg0)
 
     idx = 0;
     if (F(arg0, u8, 0x130) == 0) {
-        node = D_800BE1EC;
+        node = activeTriggerList;
         if (node != NULL) {
             do {
                 if (F(node, s16, 8) == F(arg0, s16, 0x216)) {
