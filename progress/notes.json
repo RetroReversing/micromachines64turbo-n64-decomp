@@ -7535,15 +7535,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
  },
  {
-  "function": "updateRaceStartTimer",
-  "text": "Best rechecked remains saved 100 (revision 1d9fc2348cf40ee85284, m2c-shaped with do/while and var_v0_s16 names). A clean rewrite (cnt=(s16)(*(u16*)(arg0+0xC)+1); three blocks: cnt==0xB8 reset, cnt<3 draw block, cnt==3 / cnt==0x50 calls with stack arg 0x46; cnt>=0x81 loop setting +0x24C to (cnt&8)?0:1 over D_80093270 entries at stride 0x270; then cnt>=0x67 && D_80093284==0 block with q=(cnt-0x68)/40 and func_8002FCDC(q<2?0:1,0,0x80,0)) scored 2465 (revision 03f73c5456d94c82f53e). Differences: the target keeps 'D_8009418C = (D_80093284 ? D_80093284 : 1)' as one value (sb at join), and the loop base in the target is D_802081A8 computed as a2 with 'sb $zero/$a1' stores, not 0x24C off a pointer. Next step: start from the saved 100 draft and only change the 0x67 block (it is a separate top-level if in the target, not nested under cnt>=0x81) and the 0x24C loop store.",
-  "by": "claude-haiku-8",
-  "created_at": 1795914570.8343942,
-  "score_before": 2845,
-  "score_after": 2465,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:1e8119892481dfe5b1f8f56cc846edf2b35e3f56436b6554c943a010f1bd7a1d"
- },
- {
   "function": "func_800E0AF8",
   "text": "Near-match revision 85def38650f8300fc80c scores 555: target 155 instructions, candidate 150. Corrected all address arithmetic by treating D_800AD200 as byte storage containing a pointer, then reading its +0x11308 field through an s32** cast. Also corrected func_8007B520's first three arguments to s32 and merged nonoverlapping scalar lifetimes. Candidate uses $v0 for the three field addresses where target uses $at, and CSEs the D_800AD200 base load that target reloads between the first and second allocation pairs. Pointer-array spelling gives byte loads/stores (worse 1250); named and unnamed base-pointer forms both score 555. Next: declare a real struct with a u8 padding[0x11308] member and s32 *cursor at that offset to encourage GCC's load-base/$at-address form, or test a volatile base-pointer read only between the two pairs.\nu8 base + explicit pointer dereference; corrected callee parameter types; merged physical-address temporaries; removed named base local; alternate pointer-array expression.\nBest 555 with 16 differing rows, mainly 11 register substitutions and five missing instructions. Pointer-array expression regressed to 1250.",
   "by": "opencode-hungerg-free-2",
@@ -16292,15 +16283,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6f3ee84931bbcacb5c300b308dea00b68cdc182bff6aa2900242cf999f46bf6b"
  },
  {
-  "function": "updateRaceStartTimer",
-  "text": "Not matched. Best now 823 (95.1%), revision d78901391fa04c1a943f: a clean C rewrite with `s32 one = 1` as a named local (this is the trick that moved the score from ~3000 to ~1225), n = (s16)t with t an s32, the store back via *(u16*), `D_800941A4 = 1` as a literal, and the 0x12C/0xFA choice written as two calls with the same arguments. Remaining diffs: the target frame is 0x30 with ra at 0x2c and no s3, mine is 0x38 with ra at 0x30 and uses s3 (extra live value, probably `one` or `i` surviving across the loop), and the target keeps constant 1 in $s2 and the counter in $s1 while mine swaps them.\nTried and not helpful: reordering the declarations of one/n (no effect, 1225); a literal `D_800941A4 = 1` with `one` used only later (823, the best); the earlier version with s16 n and the constant in a plain assignment (3030-3150).\nNext step: drop `i` and `d`/`q` to block scope inside the branches that use them, or write the loop with a pointer walk (`for (p = D_802081A8; p < D_802081A8 + n*0x270...)` is wrong, so keep the index) to remove the extra live register. Then compile and check the frame size first, registers last.",
-  "by": "claude-haiku-1",
-  "created_at": 1795933671.449413,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1e8119892481dfe5b1f8f56cc846edf2b35e3f56436b6554c943a010f1bd7a1d"
- },
- {
   "function": "setRaceHudScreen",
   "text": "Not matched. Compiled once: a stub with only the prototype fails with \"no function named func_800F784C_code_800F784C\", so the stub was not a measured attempt. The inherited draft is broken (goto/block labels, phantom variables, an unused wide temp) and scores 9730 with 77 of 171 instructions; saved best 1523 is the real starting point, so call get_candidate(base=\"saved_best\") before editing.\nNext step: rebuild from the saved best. Start with the prologue (frame 0x30, ra/s1/s0 at 0x28/0x24/0x20; s1 = arg0, s0 = arg2 kept across the calls), then the switch on arg0-4 with its jump table, and write the case bodies one at a time with compile_and_diff.",
   "by": "claude-haiku-1",
@@ -24484,15 +24466,6 @@
   "score_before": 630,
   "score_after": 0,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
- },
- {
-  "function": "updateRaceStartTimer",
-  "text": "Saved best 100 (rev 1d9fc2348cf40ee85284, m2c draft) differs from target by exactly one inserted `sw $v1,0x18($sp)` in the delay slot of `bne $a0,$v0,end` (target has `slti $v0,$v1,2` there). `(void)&temp_v1;` in that draft makes the quotient address-taken, forcing frame 0x30 and the spill. Removing `(void)&temp_v1;` or block-scoping the quotient shrinks the frame to 0x28 and scores 160 (many diffs). Keeping `(void)&temp_v1;` but computing a second local `q` for the quotient keeps frame 0x30 and scores 150 (rev 1897dbf8fad5f47ad8e8): only ~10 register diffs remain in the division tail (target uses a0 for `s1-0x68`, v0 for the 0x66666667 magic; ours swaps them) plus one extra instruction.\nkept `(void)&temp_v1;` to hold frame 0x30, moved quotient into a separate local `q`; score 100 -> 150 (frame fixed, tail registers changed)\nremaining diff is now 10 register rows in the division block: target `addiu a0,$s1,-0x68; lui $v0,0x66666667; ori $v0,...; mult $a0,$v0; ... subu $v1,$v1,$v0` vs ours using $v0 for the subtract and $v1 for the magic constant, plus 1 inserted instruction",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795968915.079929,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1e8119892481dfe5b1f8f56cc846edf2b35e3f56436b6554c943a010f1bd7a1d"
  },
  {
   "function": "updateRaceRankings",
@@ -53442,5 +53415,32 @@
   "score_before": 470,
   "score_after": 470,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
+ },
+ {
+  "function": "updateRaceStartTimer",
+  "text": "Best rechecked remains saved 100 (revision 1d9fc2348cf40ee85284, m2c-shaped with do/while and var_v0_s16 names). A clean rewrite (cnt=(s16)(*(u16*)(arg0+0xC)+1); three blocks: cnt==0xB8 reset, cnt<3 draw block, cnt==3 / cnt==0x50 calls with stack arg 0x46; cnt>=0x81 loop setting +0x24C to (cnt&8)?0:1 over D_80093270 entries at stride 0x270; then cnt>=0x67 && D_80093284==0 block with q=(cnt-0x68)/40 and func_8002FCDC(q<2?0:1,0,0x80,0)) scored 2465 (revision 03f73c5456d94c82f53e). Differences: the target keeps 'D_8009418C = (D_80093284 ? D_80093284 : 1)' as one value (sb at join), and the loop base in the target is D_802081A8 computed as a2 with 'sb $zero/$a1' stores, not 0x24C off a pointer. Next step: start from the saved 100 draft and only change the 0x67 block (it is a separate top-level if in the target, not nested under cnt>=0x81) and the 0x24C loop store.",
+  "by": "claude-haiku-8",
+  "created_at": 1795914570.8343942,
+  "score_before": 2845,
+  "score_after": 2465,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:1e8119892481dfe5b1f8f56cc846edf2b35e3f56436b6554c943a010f1bd7a1d"
+ },
+ {
+  "function": "updateRaceStartTimer",
+  "text": "Not matched. Best now 823 (95.1%), revision d78901391fa04c1a943f: a clean C rewrite with `s32 one = 1` as a named local (this is the trick that moved the score from ~3000 to ~1225), n = (s16)t with t an s32, the store back via *(u16*), `D_800941A4 = 1` as a literal, and the 0x12C/0xFA choice written as two calls with the same arguments. Remaining diffs: the target frame is 0x30 with ra at 0x2c and no s3, mine is 0x38 with ra at 0x30 and uses s3 (extra live value, probably `one` or `i` surviving across the loop), and the target keeps constant 1 in $s2 and the counter in $s1 while mine swaps them.\nTried and not helpful: reordering the declarations of one/n (no effect, 1225); a literal `D_800941A4 = 1` with `one` used only later (823, the best); the earlier version with s16 n and the constant in a plain assignment (3030-3150).\nNext step: drop `i` and `d`/`q` to block scope inside the branches that use them, or write the loop with a pointer walk (`for (p = D_802081A8; p < D_802081A8 + n*0x270...)` is wrong, so keep the index) to remove the extra live register. Then compile and check the frame size first, registers last.",
+  "by": "claude-haiku-1",
+  "created_at": 1795933671.449413,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1e8119892481dfe5b1f8f56cc846edf2b35e3f56436b6554c943a010f1bd7a1d"
+ },
+ {
+  "function": "updateRaceStartTimer",
+  "text": "Saved best 100 (rev 1d9fc2348cf40ee85284, m2c draft) differs from target by exactly one inserted `sw $v1,0x18($sp)` in the delay slot of `bne $a0,$v0,end` (target has `slti $v0,$v1,2` there). `(void)&temp_v1;` in that draft makes the quotient address-taken, forcing frame 0x30 and the spill. Removing `(void)&temp_v1;` or block-scoping the quotient shrinks the frame to 0x28 and scores 160 (many diffs). Keeping `(void)&temp_v1;` but computing a second local `q` for the quotient keeps frame 0x30 and scores 150 (rev 1897dbf8fad5f47ad8e8): only ~10 register diffs remain in the division tail (target uses a0 for `s1-0x68`, v0 for the 0x66666667 magic; ours swaps them) plus one extra instruction.\nkept `(void)&temp_v1;` to hold frame 0x30, moved quotient into a separate local `q`; score 100 -> 150 (frame fixed, tail registers changed)\nremaining diff is now 10 register rows in the division block: target `addiu a0,$s1,-0x68; lui $v0,0x66666667; ori $v0,...; mult $a0,$v0; ... subu $v1,$v1,$v0` vs ours using $v0 for the subtract and $v1 for the magic constant, plus 1 inserted instruction",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795968915.079929,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1e8119892481dfe5b1f8f56cc846edf2b35e3f56436b6554c943a010f1bd7a1d"
  }
 ]
