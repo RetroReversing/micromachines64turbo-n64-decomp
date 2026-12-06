@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80030AC0(s16, s16);                    /* extern */
-M2C_UNK func_80030B88(s16, M2C_UNK, s16);           /* extern */
+M2C_UNK updateSoundChannelVolume(s16, M2C_UNK, s16);           /* extern */
 s32 randomRoll32000();                                /* extern */
 M2C_UNK func_800D3F68();                            /* extern */
 extern s32 D_80125298;
@@ -51,7 +51,7 @@ void updateSoundVariation(void *soundObj) {
         M2C_FIELD(temp_s1, u16 *, 6) = (u16) ((s32) (var_v0_2 >> 4) / temp_s0);
         M2C_FIELD(temp_s1, s16 *, 8) = 0;
     } } while (0);
-    func_80030B88(M2C_FIELD(temp_s1, s16 *, 2), 0, M2C_FIELD(temp_s1, s16 *, 8));
+    updateSoundChannelVolume(M2C_FIELD(temp_s1, s16 *, 2), 0, M2C_FIELD(temp_s1, s16 *, 8));
     func_80030AC0(M2C_FIELD(temp_s1, s16 *, 2), M2C_FIELD(temp_s1, s16 *, 4));
     temp_v0_4 = (u16) M2C_FIELD(temp_s1, s16 *, 8) + (u16) M2C_FIELD(temp_s1, s16 *, 0xA);
     M2C_FIELD(temp_s1, s16 *, 8) = temp_v0_4;

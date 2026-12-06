@@ -1,4 +1,4 @@
-s32 func_80030B88(s16, void *, s16);
+s32 updateSoundChannelVolume(s16, void *, s16);
 s32 func_8006EE64(void *);
 void func_8006FBF0(void *arg0)
 {
@@ -33,6 +33,6 @@ void func_8006FBF0(void *arg0)
     *((s16 *) (((char *) temp_s1) + 8)) = 0;
     *((u8 *) (((char *) temp_s1) + 0xC)) = 0U;
   }
-  func_80030B88(*((s16 *) (((char *) arg0) + 0x236)), arg0 + 0xD4, *((s16 *) (((char *) arg0) + 0x252)));
+  updateSoundChannelVolume(*((s16 *) (((char *) arg0) + 0x236)), arg0 + 0xD4, *((s16 *) (((char *) arg0) + 0x252)));
 }
 

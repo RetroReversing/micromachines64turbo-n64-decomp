@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s16 func_800302A4(s16, M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
-M2C_UNK func_80030B88(s16, void *, M2C_UNK);        /* extern */
+M2C_UNK updateSoundChannelVolume(s16, void *, M2C_UNK);        /* extern */
 s32 spawnSideMarkers(void *);                  /* extern */
 extern s16 D_800936DA;
 extern M2C_UNK D_800C2EE0;
@@ -23,7 +23,7 @@ void func_8006D534(void *arg0) {
 
     temp_v0 = *((M2C_UNK *)((s8 *)&D_800C2EE0 + (M2C_FIELD(arg0, s16 *, 0x14) * 4)));
     if (temp_v0 != NULL) {
-        func_80030B88(M2C_FIELD(temp_v0, s16 *, 0x1C), arg0, 0x2D00);
+        updateSoundChannelVolume(M2C_FIELD(temp_v0, s16 *, 0x1C), arg0, 0x2D00);
         M2C_FIELD(*((M2C_UNK *)((s8 *)&D_800C2EE0 + (M2C_FIELD(arg0, s16 *, 0x14) * 4))), s16 *, 0xC) = 0xA;
         return;
     }

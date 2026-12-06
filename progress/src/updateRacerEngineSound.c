@@ -1,5 +1,5 @@
 s16 func_800302A4(s16, s32, s32, s32, s32);
-s32 func_80030B88(s16, void *, s32);
+s32 updateSoundChannelVolume(s16, void *, s32);
 s32 func_80040FD8();
 s32 func_800603A8(s16, s16, s16, s32);
 s32 func_800D63F4(void *);
@@ -40,7 +40,7 @@ void updateRacerEngineSound(void *racer) {
             }
             sfxVolume = speedLevel << 0x18;
 
-            func_80030B88((*(s16 *)((s8 *)racer + 0x230)), racer + 0xD4, sfxVolume >> 0x10);
+            updateSoundChannelVolume((*(s16 *)((s8 *)racer + 0x230)), racer + 0xD4, sfxVolume >> 0x10);
             return;
         }
         return;
@@ -70,7 +70,7 @@ return;
 }
         }
         {
-func_80030B88((*(s16 *)((s8 *)racer + 0x230)), racer + 0xD4, sfxVolume >> 0x10);
+updateSoundChannelVolume((*(s16 *)((s8 *)racer + 0x230)), racer + 0xD4, sfxVolume >> 0x10);
 return;
 }
     case 8:
@@ -94,7 +94,7 @@ return;
 }
         }
         {
-do { do { func_80030B88((*(s16 *)((s8 *)racer + 0x230)), racer + 0xD4, sfxVolume >> 0x10); } while (0); } while (0);
+do { do { updateSoundChannelVolume((*(s16 *)((s8 *)racer + 0x230)), racer + 0xD4, sfxVolume >> 0x10); } while (0); } while (0);
 return;
 }
     case 10:

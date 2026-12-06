@@ -5,7 +5,7 @@ typedef s32 M2C_UNK;
 #endif
 
 s32 lcgRandomMod(M2C_UNK);
-M2C_UNK func_80030B88(s16, void *, s16);
+M2C_UNK updateSoundChannelVolume(s16, void *, s16);
 M2C_UNK func_8006EE64(void *);
 
 typedef struct {
@@ -52,7 +52,7 @@ skip_reset:
     *(u16 *)timer -= 1;
     temp_ret = lcgRandomMod(0x8000);
     ((s32 **)timer)[1][4] = temp_ret / 800U + 0x50;
-    func_80030B88(R->m236, arg0 + 0xD4, R->m252);
+    updateSoundChannelVolume(R->m236, arg0 + 0xD4, R->m252);
     if (*timer == 0) {
         func_8006EE64(arg0);
     }

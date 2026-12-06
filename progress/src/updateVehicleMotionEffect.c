@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80030B88();
+s32 updateSoundChannelVolume();
 s16 fixedSin12();
 u32 fixedCos12();
 s32 loadTransformMatrix();
@@ -105,5 +105,5 @@ block_14:
     if (var_v0_3 > 0) {
         (*(u16 *)((s8 *)object + 0x7C)) -= 1;
     }
-    do { do { func_80030B88((*(s16 *)((s8 *)object + 0x7A)), object + 0x10, 0xF00); } while (0); } while (0);
+    do { do { updateSoundChannelVolume((*(s16 *)((s8 *)object + 0x7A)), object + 0x10, 0xF00); } while (0); } while (0);
 }

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80030A40(s16);                         /* extern */
-M2C_UNK func_80030B88(s16, void *, M2C_UNK);        /* extern */
+M2C_UNK updateSoundChannelVolume(s16, void *, M2C_UNK);        /* extern */
 s32 fixedSin12(s32);                             /* extern */
 M2C_UNK func_8006ED68(void *);                      /* extern */
 extern s32 raceHudPage;
@@ -85,7 +85,7 @@ extern u8 D_80108740;
         } else {
             M2C_FIELD(racer, u16 *, 0xCE) = (u16) (M2C_FIELD(racer, u16 *, 0xCE) + 0x100);
             M2C_FIELD(racer, s16 *, 0xBA) = 0x100;
-            func_80030B88(M2C_FIELD(racer, s16 *, 0x238), racer + 0xD4, 0x2300);
+            updateSoundChannelVolume(M2C_FIELD(racer, s16 *, 0x238), racer + 0xD4, 0x2300);
             spinTimer = (u16) M2C_FIELD(racer, s16 *, 0xB8) - 1;
             M2C_FIELD(racer, s16 *, 0xB8) = spinTimer;
             if ((spinTimer << 0x10) == 0) {

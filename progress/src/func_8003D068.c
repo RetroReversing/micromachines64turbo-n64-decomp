@@ -1,6 +1,6 @@
 void *getPadInput(void);
 void func_80030A40(s16);
-void func_80030B88(s16, void *, s16);
+void updateSoundChannelVolume(s16, void *, s16);
 void func_8003D780(void *);
 s32 atan2Angle(s32, s32);
 void func_80066D30(void);
@@ -507,7 +507,7 @@ void func_8003D068(void *arg0)
       {
         do
         {
-          func_80030B88(*((s16 *) (((char *) arg0) + 0x238)), arg0 + 0xD4, 0x2300);
+          updateSoundChannelVolume(*((s16 *) (((char *) arg0) + 0x238)), arg0 + 0xD4, 0x2300);
         }
         while (0);
       }

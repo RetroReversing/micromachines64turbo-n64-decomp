@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80030B88(s16, void *, s16); /* matched callee */
+void updateSoundChannelVolume(s16, void *, s16); /* matched callee */
 void func_80040FD8(void *); /* matched callee */
 s16 func_800302A4(s16, M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
 extern s16 D_800936DA;
@@ -37,7 +37,7 @@ void func_8004100C(void *arg0) {
             M2C_FIELD(arg0, s16 *, 0x230) = func_800302A4(D_800936DA, 9, 0, 0, arg0 + 0xD4);
         } else {
             var_a2 = abs((s16) (u16) M2C_FIELD(arg0, s16 *, 0x40) / 2);
-            func_80030B88(M2C_FIELD(arg0, s16 *, 0x230), arg0 + 0xD4, (s16) var_a2);
+            updateSoundChannelVolume(M2C_FIELD(arg0, s16 *, 0x230), arg0 + 0xD4, (s16) var_a2);
         }
     } else if (M2C_FIELD(arg0, s16 *, 0x22E) == 3) {
         func_80040FD8(arg0);

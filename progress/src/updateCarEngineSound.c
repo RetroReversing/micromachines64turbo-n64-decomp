@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80030B88(s16, void *, s16); /* matched callee */
+void updateSoundChannelVolume(s16, void *, s16); /* matched callee */
 int abs(int);
 /* Updates one car's engine sound: steps its engine load within -40..40, then sets the pitch and volume of its engine and secondary sound channels from speed and load. */ void updateCarEngineSound(void *car) {
     s16 temp_a0_3;
@@ -78,11 +78,11 @@ block_4:
     }
     if ((*(s16 *)((s8 *)car + 0x21C)) >= 0) {
         func_80030AC0((*(s16 *)((s8 *)car + 0x21E)), (s32) (s16) temp_lo);
-        func_80030B88((*(s16 *)((s8 *)car + 0x21E)), car + 0xD4, (s16) var_s1);
+        updateSoundChannelVolume((*(s16 *)((s8 *)car + 0x21E)), car + 0xD4, (s16) var_s1);
     }
     temp_a0_3 = (*(s16 *)((s8 *)car + 0x234));
     if (temp_a0_3 >= 0) {
         func_80030AC0(temp_a0_3, (s32) (s16) temp_lo);
-        do { do { func_80030B88((*(s16 *)((s8 *)car + 0x234)), car + 0xD4, (s16) var_s1); } while (0); } while (0);
+        do { do { updateSoundChannelVolume((*(s16 *)((s8 *)car + 0x234)), car + 0xD4, (s16) var_s1); } while (0); } while (0);
     }
 }

@@ -27,5 +27,5 @@ void func_800712B4(void *arg0) {
             }
         }
     }
-    func_80030B88(*(s16 *)((s8 *)arg0 + 0x236), (s8 *)arg0 + 0xD4, *(s16 *)((s8 *)arg0 + 0x252));
+    updateSoundChannelVolume(*(s16 *)((s8 *)arg0 + 0x236), (s8 *)arg0 + 0xD4, *(s16 *)((s8 *)arg0 + 0x252));
 }

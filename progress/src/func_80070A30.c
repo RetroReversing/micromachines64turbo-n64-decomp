@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80030B88(s16, void *, s16);            /* extern */
+M2C_UNK updateSoundChannelVolume(s16, void *, s16);            /* extern */
 
 void func_80070A30(void *arg0) {
-    func_80030B88(M2C_FIELD(arg0, s16 *, 0x236), arg0 + 0xD4, M2C_FIELD(arg0, s16 *, 0x252));
+    updateSoundChannelVolume(M2C_FIELD(arg0, s16 *, 0x236), arg0 + 0xD4, M2C_FIELD(arg0, s16 *, 0x252));
 }

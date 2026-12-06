@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 playSfxAtPosition(s32, s32, s32, void *); /* extern */
 s16 func_800302A4(s16, s32, s32, s32, void *); /* extern */
-s32 func_80030B88(s16, void *, s32);            /* extern */
+s32 updateSoundChannelVolume(s16, void *, s32);            /* extern */
 s32 func_8003D780(void *, s32);                 /* extern */
 s32 func_8003F6D0(void *, void *, s32, s32); /* extern */
 s32 func_8003F7B8();                                /* extern */
@@ -136,7 +136,7 @@ block_95:
             (*(s16 *)((s8 *)arg0 + 0x22E)) = 4;
             (*(s16 *)((s8 *)arg0 + 0x230)) = func_800302A4(D_800936DA, 0x4E, 0, temp_s1, arg0 + 0xD4);
         } else {
-            func_80030B88((*(s16 *)((s8 *)arg0 + 0x230)), arg0 + 0xD4, temp_s1 << 7);
+            updateSoundChannelVolume((*(s16 *)((s8 *)arg0 + 0x230)), arg0 + 0xD4, temp_s1 << 7);
         }
         break;
     case 11:
