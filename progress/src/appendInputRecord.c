@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, tried by autopilot */
 
-extern s32 D_800974D0;
-extern s32 D_800974D4;
-extern s32 D_800974D8;
-extern s8 D_800974E9;
+extern s32 gLastInputButtons;
+extern s32 gLastInputStickX;
+extern s32 gLastInputStickY;
+extern s8 gInputRunLength;
 extern s32 D_801E13EC;
 extern char D_801E13F4[];
 extern char D_801E13F6[];
@@ -23,7 +23,7 @@ extern char D_801E13F8[];
 extern char D_801E13FA[];
 extern s8 D_801E3332;
 
-void func_8006CEF8(s32 arg0, s8 arg1, s16 arg2, s16 arg3) {
+void appendInputRecord(s32 arg0, s8 arg1, s16 arg2, s16 arg3) {
     s32 *__base_D_801E13EC;
 
     arg0 &= 0xEF3F;
@@ -36,8 +36,8 @@ void func_8006CEF8(s32 arg0, s8 arg1, s16 arg2, s16 arg3) {
         *(D_801E13FA + ((*__base_D_801E13EC) * 8)) = arg1;
         (*__base_D_801E13EC) += 1;
     }
-    D_800974D0 = (s32) arg0;
-    D_800974D4 = (s32) arg2;
-    D_800974D8 = (s32) arg3;
-    D_800974E9 = 0;
+    gLastInputButtons = (s32) arg0;
+    gLastInputStickX = (s32) arg2;
+    gLastInputStickY = (s32) arg3;
+    gInputRunLength = 0;
 }

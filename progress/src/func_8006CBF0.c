@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s8 D_800974E8;
-extern s8 D_800974E9;
+extern s8 gInputRunLength;
 extern M2C_UNK D_801E13E8;
 
 void func_8006CBF0(void) {
@@ -24,5 +24,5 @@ void func_8006CBF0(void) {
     M2C_FIELD(&D_801E13E8, s32 *, 0x1F50) = 0;
     M2C_FIELD(&D_801E13E8, s32 *, 0x1F54) = -1;
     D_800974E8 = 0;
-    D_800974E9 = 0;
+    gInputRunLength = 0;
 }

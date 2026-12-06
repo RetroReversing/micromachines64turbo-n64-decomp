@@ -5,7 +5,7 @@ void func_8003D780(void *);
 s32 atan2Angle(s32, s32);
 void func_80066D30(void);
 s32 func_800685BC(s32);
-void func_8006CE1C(s32, s16, s16);
+void recordInputSample(s32, s16, s16);
 s32 readRecordedInputFrame(u16 *, u16 *);
 void dispatchPlayerRacerState(void *);
 void func_8006EE30(void *);
@@ -102,7 +102,7 @@ void updatePlayerRacerInput(void *arg0)
   {
     if ((*((s16 *) (((char *) arg0) + 0x216))) == 0)
     {
-      func_8006CE1C(var_s3 & 0xFFFF, (s16) sp10[0], (s16) sp10[1]);
+      recordInputSample(var_s3 & 0xFFFF, (s16) sp10[0], (s16) sp10[1]);
     }
     else
     {
