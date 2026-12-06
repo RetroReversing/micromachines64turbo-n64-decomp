@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 
 s32 fixedSin12(s32);
 s32 fixedCos12(s32);
-void func_800509BC(void);
+void stepDampedSpring(void);
 extern u8 D_80095D08[];
 extern s16 D_800B8420;
 extern s32 bestTargetX;
@@ -54,7 +54,7 @@ void updateVehicleMotion(void) {
     (*(s32 *)((s8 *)&gRacerShadowX + 4)) = (s32) (((s32) ((((s32) (headingSin << 0xC) >> 0x10)) * deltaX) >> 8) + (*(s32 *)((s8 *)&bestTargetX + 4)) + ((s32) (headingCos * deltaZ) >> 8));
     (*(s32 *)((s8 *)&gRacerShadowX + (-8))) = (s32) (*(s32 *)((s8 *)&bestTargetX + 0));
     (*(s32 *)((s8 *)&gRacerShadowX + (-4))) = (s32) (*(s32 *)((s8 *)&bestTargetX + 4));
-    func_800509BC();
+    stepDampedSpring();
     if (D_800B8520 != 0) {
         steerHeading = segmentHeading ^ 0xF800;
     } else {

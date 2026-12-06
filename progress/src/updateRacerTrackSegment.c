@@ -28,7 +28,7 @@ extern u16 D_800B8520;
 extern s16 moveHeading;
 extern u16 gDampVelocity;
 extern s16 segmentHeading;
-extern s16 D_800B852E;
+extern s16 gDampTarget;
 extern s16 segmentIndex;
 extern u16 D_800B8548;
 extern s16 gDampDirection;
@@ -62,6 +62,6 @@ extern s16 gDampDirection;
     } else {
         signedSpeed = (u16) -(s32) gDampVelocity;
     }
-    D_800B852E = (s16) signedSpeed;
+    gDampTarget = (s16) signedSpeed;
     updateVehicleMotion();
 }
