@@ -62,54 +62,54 @@ s32 __osContRamWrite(s32, s32, u16, u16 *, s32);
    banks[]; the first copy whose checksum matches the stored words at buf[14]/buf[15] is
    the good one, and it is then written back over the other copies. Returns 0 on success,
    10 if no copy is valid, or the error from a failed read or write. */
-/* Checks the controller pak ID block copies and rewrites the good copy over the bad ones. */ s32 __osCheckPackId(void *pfs, u16 *buf)
+/* Checks the controller pak ID block copies and rewrites the good copy over the bad ones. */ /* Checks the controller pak ID block copies and rewrites the good copy over the bad ones. */ s32 __osCheckPackId(void *pfsHandle, u16 *pakBuf)
 {
   u16 banks[4];
   u16 sum;
   u16 inv;
-  s32 ret;
-  s32 badCopy;
+  s32 result;
+  s32 badCopyIndex;
   s32 i;
-  u16 *page;
-  u16 *writePage;
-  s32 err;
-  u16 sumCopy;
-  u16 invCopy;
+  u16 *pageCursor;
+  u16 *writeBank;
+  s32 writeErr;
+  u16 computedSum;
+  u16 computedInv;
   int writeFlag;
-  int lastPage;
-  int noValidCopy;
+  int lastBank;
+  int noValidCopyErr;
 
-  if (((*((u8 *) (((s8 *) pfs) + 0x65))) == 0) || ((ret = __osPfsSelectBank(pfs, 0)) == 0))
+  if (((*((u8 *) (((s8 *) pfsHandle) + 0x65))) == 0) || ((result = __osPfsSelectBank(pfsHandle, 0)) == 0))
   {
-    badCopy = 1;
-    page = &banks[1];
+    badCopyIndex = 1;
+    pageCursor = &banks[1];
     banks[0] = 1;
     banks[1] = 3;
-    lastPage = 6;
+    lastBank = 6;
     banks[2] = 4;
-    banks[3] = lastPage;
+    banks[3] = lastBank;
     loop_3:
-    ret = __osContRamRead(*((s32 *) (((s8 *) pfs) + 4)), *((s32 *) (((s8 *) pfs) + 8)), *page, buf);
+    result = __osContRamRead(*((s32 *) (((s8 *) pfsHandle) + 4)), *((s32 *) (((s8 *) pfsHandle) + 8)), *pageCursor, pakBuf);
 
-    if (ret == 0)
+    if (result == 0)
     {
       do
       {
-        checksum(buf, &sum, &inv);
-        sumCopy = sum;
+        checksum(pakBuf, &sum, &inv);
+        computedSum = sum;
       }
       while (0);
-      invCopy = inv;
-      noValidCopy = 10;
-      if (((*((u16 *) (((s8 *) buf) + 0x1c))) != (sumCopy & 0xffff)) || ((*((u16 *) (((s8 *) buf) + 0x1e))) != (invCopy & 0xffff)))
+      computedInv = inv;
+      noValidCopyErr = 10;
+      if (((*((u16 *) (((s8 *) pakBuf) + 0x1c))) != (computedSum & 0xffff)) || ((*((u16 *) (((s8 *) pakBuf) + 0x1e))) != (computedInv & 0xffff)))
       {
         do
         {
-          badCopy++;
+          badCopyIndex++;
         }
         while (0);
-        page++;
-        if (badCopy >= 4)
+        pageCursor++;
+        if (badCopyIndex >= 4)
         {
           goto block_10;
         }
@@ -117,28 +117,28 @@ s32 __osContRamWrite(s32, s32, u16, u16 *, s32);
       }
       block_10:
       i = 0;
-      if (badCopy == 4)
+      if (badCopyIndex == 4)
       {
-        return noValidCopy;
+        return noValidCopyErr;
       }
 
       writeFlag = 1;
-      writePage = &banks[0];
-      for (i = 0; i < 4; i++, writePage++)
+      writeBank = &banks[0];
+      for (i = 0; i < 4; i++, writeBank++)
       {
-        if (i != badCopy)
+        if (i != badCopyIndex)
         {
-          err = __osContRamWrite(*((s32 *) (((s8 *) pfs) + 4)), *((s32 *) (((s8 *) pfs) + 8)), *writePage, buf, writeFlag);
-          if (err != 0)
+          writeErr = __osContRamWrite(*((s32 *) (((s8 *) pfsHandle) + 4)), *((s32 *) (((s8 *) pfsHandle) + 8)), *writeBank, pakBuf, writeFlag);
+          if (writeErr != 0)
           {
-            return err;
+            return writeErr;
           }
         }
       }
 
       return 0;
     }
-    return ret;
+    return result;
   }
-  return ret;
+  return result;
 }
