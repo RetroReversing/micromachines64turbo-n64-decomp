@@ -1,6 +1,6 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 dmaRomToRam();
-s32 func_80030D68();
+s32 loadAssetSegments();
 s32 func_80031DA8();
 s32 func_80088164();
 s32 relocateVoiceRecord();
@@ -25,6 +25,6 @@ void func_80031CC0(void) {
     func_80088164(D_801D1790, D_B03D1330);
     relocateVoiceRecord(D_801D20D0);
     func_800886D4(D_801D20D0, D_801D1790);
-    func_80030D68();
+    loadAssetSegments();
     func_80031DA8(0);
 }

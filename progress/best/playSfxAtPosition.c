@@ -32,7 +32,7 @@ extern u8 D_80093440;
 extern char D_80093446[];
 extern char D_80093448[];
 extern s16 D_800936D8;
-extern u16 D_800936DC;
+extern u16 segmentBTableIndex;
 extern u16 D_800936DE;
 extern char D_80093710[];
 extern s16 D_80093756;
@@ -81,18 +81,18 @@ void playSfxAtPosition(s16 arg0, s16 arg1, s16 arg2, void *arg3) {
                     var_s2 = *(u16 *)(D_80093958 + (arg0 * 2));
                     var_v0 = var_s2 << 0x10;
                 } else {
-                    var_s3 = D_800936DC;
+                    var_s3 = segmentBTableIndex;
                     func_80030D1C(1);
                     var_s2 = *(u16 *)(D_80093710 + ((s32) (arg0 << 0x10) >> 0xF));
                     var_v0 = var_s2 << 0x10;
                 }
             } else {
                 if (arg0 == 0x64) {
-                    var_s3 = D_800936DC;
+                    var_s3 = segmentBTableIndex;
                     func_80030D1C(1);
                     var_s2 = 3;
                 } else if (arg0 == 0x65) {
-                    var_s3 = D_800936DC;
+                    var_s3 = segmentBTableIndex;
                     func_80030D1C(1);
                     var_s2 = 4;
                 } else {
@@ -138,7 +138,7 @@ block_14:
                     D_800936D8 = var_a0_2;
                     if (D_80093440 != 0) {
                         var_s2_2 = func_8002F9D0(*(s32 *)(D_800933C8 + ((s16) var_s3 * 4)), (s16) var_s2);
-                          if ((s16) var_s3 == (s16) D_800936DC) {
+                          if ((s16) var_s3 == (s16) segmentBTableIndex) {
                               if (arg0 == 0x27) {
                                   var_a1 = (s32) ((f64) ((f32) var_s1 * D_80025DE4) * D_80025DE8);
                                   var_a0_3 = var_s2_2;
@@ -159,7 +159,7 @@ block_14:
                         setOwnedSlotOffset(var_a0_4, var_a1_2);
                     } else {
                         if (arg0 == 0x3E) {
-                            temp_s3 = D_800936DC;
+                            temp_s3 = segmentBTableIndex;
                             func_80030D1C(1);
                             temp_v0 = func_8002F9D0(*(s32 *)(D_800933C8 + ((s32) (temp_s3 << 0x10) >> 0xE)), D_80093756);
                             setSlotLevelByObjectId(temp_v0, (s32) ((f32) var_s1 * D_80025E00));

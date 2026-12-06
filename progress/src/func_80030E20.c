@@ -7,13 +7,13 @@ s32 func_800886D4();
 extern s16 D_800936DE;
 extern s32 D_800AD440;
 extern s32 D_800AD444;
-extern char D_B016B1F0[];
+extern char segmentBRomEnd[];
 extern char D_B016F970[];
 extern char D_B01F47A0[];
 extern char D_B01F5720[];
 
 void func_80030E20(void) {
-    dmaRomToRam(D_B016B1F0, D_800AD444, D_B016F970 - (s32) &D_B016B1F0);
+    dmaRomToRam(segmentBRomEnd, D_800AD444, D_B016F970 - (s32) &segmentBRomEnd);
     dmaRomToRam(D_B01F47A0, D_800AD440, D_B01F5720 - (s32) &D_B01F47A0);
     do { } while (0);
     func_80088164(D_800AD444, D_B016F970);

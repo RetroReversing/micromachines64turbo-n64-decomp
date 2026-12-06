@@ -6,11 +6,11 @@ s32 func_800886D4();
 extern char D_B00D97B0[];
 extern char D_B00DB4D0[];
 extern char D_B011DDD0[];
-extern char D_B011EDF0[];
+extern char segmentARomStart[];
 
 void func_8002FAD4(s32 arg0, s32 arg1) {
     dmaRomToRam(D_B00D97B0, arg0, D_B00DB4D0 - (s32) &D_B00D97B0);
-    dmaRomToRam(D_B011DDD0, arg1, D_B011EDF0 - (s32) &D_B011DDD0);
+    dmaRomToRam(D_B011DDD0, arg1, segmentARomStart - (s32) &D_B011DDD0);
     do { } while (0);
     func_80088164(arg0, D_B00DB4D0);
     relocateVoiceRecord(arg1);

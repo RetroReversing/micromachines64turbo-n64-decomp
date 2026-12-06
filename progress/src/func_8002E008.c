@@ -39,7 +39,7 @@ s32 func_8002FBA4();
 s32 func_8002FC0C();
 s32 func_800307D8();
 s32 updateSlotFadeLevels();
-s32 func_80030D68();
+s32 loadAssetSegments();
 s32 initSegmentTable();
 s32 func_8003130C();
 s32 rampValueTowardTarget();
@@ -199,7 +199,7 @@ for (;;)
             func_8002FC0C();
             initSegmentTable();
             func_80031970();
-            func_80030D68();
+            loadAssetSegments();
             var_s1 = (s32) D_800932B6;
             D_800932B5 = five;
             resetPadState();

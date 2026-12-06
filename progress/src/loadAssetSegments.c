@@ -1,0 +1,23 @@
+s32 dmaRomToRam();
+s32 func_8002FC9C();
+s32 func_80088164();
+s32 relocateVoiceRecord();
+s32 func_800886D4();
+extern s16 segmentBTableIndex;
+extern char segmentARamBase[];
+extern char segmentBRamBase[];
+extern char segmentARomStart[];
+extern char segmentARomEnd[];
+extern char segmentBRomStart[];
+extern char segmentBRomEnd[];
+
+/* Copies asset segments A and B from ROM into RAM, relocates them, and records segment B's table index. */
+void loadAssetSegments(void) {
+    dmaRomToRam(segmentARomStart, segmentARamBase, segmentARomEnd - (s32) &segmentARomStart);
+    dmaRomToRam(segmentBRomStart, segmentBRamBase, segmentBRomEnd - (s32) &segmentBRomStart);
+    do { } while (0);
+    func_80088164(segmentARamBase, segmentARomEnd);
+    relocateVoiceRecord(segmentBRamBase);
+    func_800886D4(segmentBRamBase, segmentARamBase);
+    segmentBTableIndex = func_8002FC9C(segmentBRamBase);
+}

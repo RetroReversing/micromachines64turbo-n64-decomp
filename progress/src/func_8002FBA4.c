@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_8002FB70(s32);                         /* extern */
 M2C_UNK func_80030A40(s32);                         /* extern */
 extern s16 D_800936DA;
-extern s16 D_800936DC;
+extern s16 segmentBTableIndex;
 extern s16 D_800936DE;
 
 void func_8002FBA4(void) {
@@ -31,6 +31,6 @@ void func_8002FBA4(void) {
     } while (var_s0 < 0x18);
     func_8002FB70(var_a0);
     D_800936DA = -0x63;
-    D_800936DC = -1;
+    segmentBTableIndex = -1;
     D_800936DE = -1;
 }

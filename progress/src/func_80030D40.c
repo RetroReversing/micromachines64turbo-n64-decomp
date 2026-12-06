@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80030D68();                            /* extern */
+M2C_UNK loadAssetSegments();                            /* extern */
 M2C_UNK func_80030E20();                            /* extern */
 
 void func_80030D40(void) {
-    func_80030D68();
+    loadAssetSegments();
     func_80030E20();
 }

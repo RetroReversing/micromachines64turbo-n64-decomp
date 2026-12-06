@@ -27,7 +27,7 @@ extern char D_80093446[];
 extern char D_80093448[];
 extern u16 D_800936D8;
 extern s16 D_800936DA;
-extern u16 D_800936DC;
+extern u16 segmentBTableIndex;
 extern u16 D_800936DE;
 extern char slotAssetIdCopies[];
 extern char D_800936F0[];
@@ -79,7 +79,7 @@ s16 func_800302A4(s16 arg0, s16 arg1, s32 arg2, s16 arg3, void *arg4_in) {
         if (arg0 == D_800936DA) {
             if (arg1 < 0x32) {
                 func_80030D1C(1);
-                arg0 = (s16) D_800936DC;
+                arg0 = (s16) segmentBTableIndex;
             } else {
                 func_80030D1C(2);
                 arg0 = (s16) D_800936DE;
@@ -101,11 +101,11 @@ s16 func_800302A4(s16 arg0, s16 arg1, s32 arg2, s16 arg3, void *arg4_in) {
                 break;
             case 2:
                 if (arg1 == 0x64) {
-                    arg0 = (s16) D_800936DC;
+                    arg0 = (s16) segmentBTableIndex;
                     func_80030D1C(1);
                     var_s1 = 3;
                 } else if (arg1 == 0x65) {
-                    arg0 = (s16) D_800936DC;
+                    arg0 = (s16) segmentBTableIndex;
                     func_80030D1C(1);
                     var_s1 = 4;
                 } else {
