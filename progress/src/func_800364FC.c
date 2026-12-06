@@ -1,5 +1,5 @@
-void *func_8002C52C(void);
-u8 func_8002C53C(void);
+void *getPadStatusTable(void);
+u8 getActivePadMask(void);
 s32 func_80034AC8(s32);
 s32 func_800380B0();
 s32 func_800385DC(s32);
@@ -10,8 +10,8 @@ s32 func_800364FC(s32 arg0) {
     s32 sp14;
     Entry *sp18;
     s32 sp1C;
-    sp1C = func_8002C53C() & 0xFF;
-    sp18 = func_8002C52C();
+    sp1C = getActivePadMask() & 0xFF;
+    sp18 = getPadStatusTable();
     if ((1 << arg0) & sp1C) {
         if ((sp18[arg0].flag & 4 & 0xFFFF) && (sp18[arg0].b2 & 1 & 0xFF)) {
             if (!(((s32) D_800B00C0 >> arg0) & 1)) {

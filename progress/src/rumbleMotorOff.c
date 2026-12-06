@@ -18,7 +18,7 @@ extern M2C_UNK D_800B0240;
 extern M2C_UNK D_800B0260;
 extern u8 D_800B25EC[];
 
-void func_80037ED0(s32 arg0) {
+void rumbleMotorOff(s32 arg0) {
     M2C_UNK sp10;
 
     M2C_FIELD(D_800B25EC, s8 *, 0) = 0;

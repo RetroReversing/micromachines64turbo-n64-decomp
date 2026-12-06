@@ -9,8 +9,8 @@ extern char D_800AD128[];
 extern char D_800B0240[];
 extern char D_800B0260[];
 extern char D_800B2430[];
-extern u8 D_800B25D0;
-extern u8 D_800B25D1;
+extern u8 rumbleMotorMask;
+extern u8 rumbleEffectMask;
 extern s8 D_800B2684;
 void func_80037C1C(void)
 {
@@ -41,8 +41,8 @@ void func_80037C1C(void)
     }
     while (0);
     temp_s7 = *((u8 *) (((char *) sp10) + 0xC));
-    var_s3 = D_800B25D0;
-    do { var_s2 = D_800B25D1; } while (0);
+    var_s3 = rumbleMotorMask;
+    do { var_s2 = rumbleEffectMask; } while (0);
     osSendMesg(D_800B0260, 0, 1);
     func_80037BC4();
     switch (temp_s1)
@@ -87,8 +87,8 @@ void func_80037C1C(void)
     }
     func_80037BF0();
     temp_v0_2 = func_80083EA0(1);
-    D_800B25D0 = var_s3;
-    do { D_800B25D1 = var_s2; } while (0);
+    rumbleMotorMask = var_s3;
+    do { rumbleEffectMask = var_s2; } while (0);
     D_800B2684 = 1;
     func_80083EA0(temp_v0_2);
     if (temp_s7 == 0)

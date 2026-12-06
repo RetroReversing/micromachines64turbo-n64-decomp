@@ -399,18 +399,27 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
       *((s32 *) (((char *) temp_s2_2) + 0)) = 0x01040040;
       temp_s0_3 = osVirtualToPhysical(temp_s5);
       *((s32 *) (((char *) temp_s2_2) + 4)) = (s32) ((temp_s0_3 - osVirtualToPhysical(*((s32 *) inline_fn(0x1C)))) + 0x01000000);
-      temp_v0_5 = raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8);
-      *((s16 *) (((char *) temp_v0_5) + 0x56E)) = (s16) ((s32) (((f32) (*((s16 *) (((char *) temp_v0_5) + 0x56E)))) * ((f32) (D_800CE4E0 / ((f64) var_fs0)))));
+      {
+        f32 ratio = (f32)(D_800CE4E0 / (f64)var_fs0);
+        temp_v0_5 = raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8);
+        *((s16 *) (((char *) temp_v0_5) + 0x56E)) = (s16)(s32)((f32)*(s16 *)((char *)temp_v0_5 + 0x56E) * ratio);
+      }
       *((s16 *) (((char *) (raceHudBase + ((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 8))) + 0x572)) = 0;
       if ((var_fs1 < D_800CE4E8) && (D_80125FEC == 0))
       {
         temp_a2 = *((u8 *) (((char *) raceHudBase) + 0x5D7));
         ;
         func_80046020(*((s32 *) (((char *) ((temp_a2 * 4) + raceHudBase)) + 0x5B0)), ((temp_a2 * 8) + 0x56E) + raceHudBase, ((temp_a2 * 8) + 0x58E) + raceHudBase, raceHudBase);
-        sp70[0] = 0xCCC;
-        sp70[1] = 0xCCC;
-        sp70[2] = 0xCCC;
-        func_8004B210(((*((s32 *) (((char *) (((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 4) + raceHudBase)) + 0x5B0))) * 0x54) + ((char *) (&D_80202898)), sp70);
+        {
+          char *hud = raceHudBase;
+          u8 index = hud[0x5D7];
+          s32 object = *(s32 *)(hud + index * 4 + 0x5B0);
+          char *entry = (char *)&D_80202898 + object * 0x54;
+          sp70[0] = 0xCCC;
+          sp70[1] = 0xCCC;
+          sp70[2] = 0xCCC;
+          func_8004B210((s32 *)entry, sp70);
+        }
         emitObjectDisplayList(((*((s32 *) (((char *) (((*((u8 *) (((char *) raceHudBase) + 0x5D7))) * 4) + raceHudBase)) + 0x5B0))) * 0x54) + ((char *) (&D_80202898)));
       }
       temp_v1_10 = *((s32 **) inline_fn(0));
@@ -441,8 +450,11 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
       }
       temp_s3_2 = *((volatile s32 *) (((char *) renderState) + 0x11308));
       *((volatile s32 *) (((char *) renderState) + 0x11308)) = temp_s3_2 + 0x40;
-      temp_s5 = *((volatile s32 *) (((char *) renderState) + 0x11308));
-      *((volatile s32 *) (((char *) renderState) + 0x11308)) = temp_s5 + 0x40;
+      {
+        char *state = renderState;
+        temp_s5 = *(volatile s32 *)(state + 0x11308);
+        *(volatile s32 *)(state + 0x11308) = temp_s5 + 0x40;
+      }
       sp38[0] = -0x320000;
       sp38[1] = 0;
       sp38[2] = 0x012C0000;

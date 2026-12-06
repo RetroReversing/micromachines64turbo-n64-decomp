@@ -1,4 +1,4 @@
-s32 *func_8002C52C(void);
+s32 *getPadStatusTable(void);
 extern s32 gameState;
 extern s8 D_800BD998;
 
@@ -11,7 +11,7 @@ s32 func_8006862C(void) {
 
     count = 0;
     zeros = 0;
-    entries = (u8 *) func_8002C52C();
+    entries = (u8 *) getPadStatusTable();
     i = 0;
     states = (s8 *) gameState;
     do {

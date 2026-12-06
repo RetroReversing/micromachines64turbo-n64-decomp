@@ -22,8 +22,8 @@ extern M2C_UNK D_800B0260;
 extern M2C_UNK D_800B0278;
 extern M2C_UNK D_800B0280;
 extern M2C_UNK D_800B2430;
-extern s8 D_800B2682;
-extern s8 D_800B2683;
+extern s8 rumbleDisabled;
+extern s8 rumbleStopped;
 extern M2C_UNK func_80037C1C;
 
 void func_80037F24(void) {
@@ -32,6 +32,6 @@ void func_80037F24(void) {
     osCreateMesgQueue(&D_800B0260, &D_800B0278, 1);
     osCreateThread(&D_800B0280, 8, &func_80037C1C, 0, &D_800B2430, 0xB);
     osStartThread(&D_800B0280);
-    D_800B2682 = 0;
-    D_800B2683 = 0;
+    rumbleDisabled = 0;
+    rumbleStopped = 0;
 }

@@ -6,8 +6,8 @@ extern s32 D_800B0218[];
 extern s32 D_800AD128;
 
 void func_800337E0(void);
-void *func_8002C52C(void);
-u8 func_8002C53C(void);
+void *getPadStatusTable(void);
+u8 getActivePadMask(void);
 s32 func_80034A4C(s32);
 s32 osPfsIsPlug(void *, u8 *);
 
@@ -28,8 +28,8 @@ void func_800346D4(void) {
             D_800B01D8[i][j] = 0;
         }
     }
-    k = func_8002C53C() & 0xFF;
-    p = func_8002C52C();
+    k = getActivePadMask() & 0xFF;
+    p = getPadStatusTable();
     osPfsIsPlug(&D_800AD128, &plug);
     for (i = 0; i < 4; i++) {
         if (((s32) plug >> i) & 1) {

@@ -55,8 +55,8 @@ s32 func_80031DA8();
 s32 func_80032020();
 s32 func_80034938();
 s32 func_800353A0();
-s32 func_8003824C();
-s32 func_80038314();
+s32 rumbleStopAllChannels();
+s32 updateRumbleEffects();
 s32 func_80042044();
 s32 func_80044588();
 s32 func_80044618();
@@ -434,7 +434,7 @@ else
                         func_8002D950();
                     }
                 }
-                func_80038314();
+                updateRumbleEffects();
                 func_800308C0();
                 func_8002DA88();
                 if (D_80093288 != 0)
@@ -463,7 +463,7 @@ else
                 func_8002F73C();
                 D_800932B6 = 8U;
                 var_s1 = (-(D_80093287 == 0) & 0xF) | 6;
-                func_8003824C();
+                rumbleStopAllChannels();
             }
             break;
         }

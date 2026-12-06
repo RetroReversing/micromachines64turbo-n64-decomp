@@ -16,16 +16,16 @@ s32 addFormattedTextEntry(); /* extern */
 extern s32 D_800266C0;
 extern s32 D_800266CC;
 extern s32 D_800266E0;
-extern u8 D_800B25D1;
-extern u8 D_800B2680;
+extern u8 rumbleEffectMask;
+extern u8 rumbleUpdated;
 
 void func_80038198(void) {
 
-    if (D_800B2680 != 0) {
+    if (rumbleUpdated != 0) {
         addFormattedTextEntry(&D_800266C0, 0x14, 0x6E, 0, 0, 0, 0, 0, 0, 0);
     }
     {
-        if (D_800B25D1 & 1) {
+        if (rumbleEffectMask & 1) {
             addFormattedTextEntry(&D_800266CC, 0x14, 0x5A, 0, 0, 0, 0, 0, 0, 0);
         } else {
             addFormattedTextEntry(&D_800266E0, 0x14, 0x5A, 0, 0, 0, 0, 0, 0, 0);

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 func_8002C53C(void);                                /* extern */
+u8 getActivePadMask(void);                                /* extern */
 void *getPadInput();                              /* extern */
 extern void *gameState;
 extern s32 D_800AD1B4;
@@ -33,7 +33,7 @@ void func_800681C8(s32 arg0) {
     void *var_v0;
     void *base;
 
-    temp_v0 = func_8002C53C();
+    temp_v0 = getActivePadMask();
     D_800BD998 = 0;
     var_a1 = getPadInput();
     var_a2 = 0;
