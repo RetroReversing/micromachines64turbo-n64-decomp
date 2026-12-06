@@ -23,7 +23,7 @@ s32 func_80031F38();
 s32 func_800575DC();
 s32 assignRacerSlots();
 s32 func_80058CE4();
-s32 func_800595E0(u8, s32 (**)(), s32 *);
+s32 beginMenuTransition(u8, s32 (**)(), s32 *);
 s32 getMenuConfirmFlag();
 s32 updatePadInput();
 s32 getPadHeldButtons();
@@ -328,7 +328,7 @@ void func_80234884_code_8022EED0(s32 arg0)
           D_80248150[var_s2_2] = ((u8 *)gameState)[0x298B + var_s2_2 * 16];
           ++var_s2_2;
         } while (var_s2_2 < 8);
-        func_800595E0(D_80248124, &D_80257AE8, &D_80248148);
+        beginMenuTransition(D_80248124, &D_80257AE8, &D_80248148);
         (*(s32 *)&D_80100AC4) = 5;
         D_8024C2DC = 1;
         break;
@@ -383,19 +383,19 @@ void func_80234884_code_8022EED0(s32 arg0)
             if ((temp_v1_3 == 2) || (temp_v1_3 == 4))
             {
               D_80248124 = 0x17;
-              func_800595E0(0x17U, &D_80257AE8, &D_80248148);
+              beginMenuTransition(0x17U, &D_80257AE8, &D_80248148);
             }
             else
             {
               D_80248124 = 0x16;
-              func_800595E0(0x16U, &D_80257AE8, &D_80248148);
+              beginMenuTransition(0x16U, &D_80257AE8, &D_80248148);
             }
             goto block_96;
           }
           if (D_80248124 == 0x16)
           {
             D_80248124 = 0x17;
-            func_800595E0(0x17U, &D_80257AE8, &D_80248148);
+            beginMenuTransition(0x17U, &D_80257AE8, &D_80248148);
             goto block_96;
           }
           if (D_80248124 == 0x17)
