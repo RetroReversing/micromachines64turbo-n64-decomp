@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006F098();                            /* extern */
+M2C_UNK applyAudioObjectMode();                            /* extern */
 
 void func_80038B58(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x98) = 1;
-    func_8006F098();
+    applyAudioObjectMode();
 }

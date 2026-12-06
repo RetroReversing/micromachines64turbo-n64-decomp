@@ -18,7 +18,7 @@ s16 spawnSceneObject();
 s32 setTransformSlotPose();
 s32 multiplyMatrix3x3Fixed();
 s32 func_8006EA90();
-s32 func_8006F098();
+s32 applyAudioObjectMode();
 extern u8 altSoundMode;
 extern s32 raceObjectCount;
 extern char secondarySlotIds[];
@@ -90,7 +90,7 @@ extern char D_802028DC[];
         }
     }
     if (M2C_FIELD(audioObj, u8 *, 0x254) != 0) {
-        func_8006F098(audioObj);
+        applyAudioObjectMode(audioObj);
     }
     if (M2C_FIELD(audioObj, u16 *, 0x24A) != 0) {
         func_8006EA90(audioObj);
