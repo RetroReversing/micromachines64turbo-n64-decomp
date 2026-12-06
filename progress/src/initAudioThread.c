@@ -8,10 +8,10 @@ s32 osAiSetFrequency(s32);
 s32 osCreateThread(void *, s32, void *, s32, s32, s32);
 extern s32 D_800CCFE0;
 extern s32 D_800CD190;
-extern s32 D_800CD194;
-extern s32 D_800CD198;
+extern s32 audioFrameBufs;
+extern s32 audioCmdBase;
 extern s32 D_800CD1A0;
-extern s32 func_80090EB0;
+extern s32 audioThreadLoop;
 
 typedef struct {
     u8 p0[4];
@@ -57,12 +57,12 @@ typedef struct {
         bufferSize = 0xF0;
     }
     frameCount = func_80091D20((f32)R->f34, (f32)actualFreq, (f32)outputFreq, bufferSize);
-    D_800CD198 = func_80091ECC(R->f30 * 8);
-    D_800CD194 = func_80091ECC(0x18);
+    audioCmdBase = func_80091ECC(R->f30 * 8);
+    audioFrameBufs = func_80091ECC(0x18);
     for (i = 0; i < 3; i++) {
-        *(s32 *)((i * 8) + D_800CD194) = func_80091ECC(frameCount * 4);
+        *(s32 *)((i * 8) + audioFrameBufs) = func_80091ECC(frameCount * 4);
     }
     D_800CD190 = func_80091ECC(0x2000);
-    osCreateThread(&D_800CCFE0, 3, &func_80090EB0, 0, D_800CD190 + 0x2000, R->fC);
+    osCreateThread(&D_800CCFE0, 3, &audioThreadLoop, 0, D_800CD190 + 0x2000, R->fC);
     osStartThread(&D_800CCFE0);
 }
