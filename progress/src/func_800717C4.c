@@ -9,7 +9,7 @@ typedef struct {
     char pad10[0x260];
 } IndexedRow;
 extern IndexedRow D_80208274[];
-s32 func_80049630(s32, s32);
+s32 atan2Angle(s32, s32);
 void func_800716F8(void *);
 
 void func_800717C4(void *arg0) {
@@ -32,7 +32,7 @@ void func_800717C4(void *arg0) {
                 v = D_801E5280[s2][i];
             }
             if (v < 0x2BC && *(s16 *)((u8 *)arg0 + 0x25C) == 0) {
-                dist = func_80049630(*(s32 *)((u8 *)arg0 + 0xD4) - D_80208274[i].m8,
+                dist = atan2Angle(*(s32 *)((u8 *)arg0 + 0xD4) - D_80208274[i].m8,
                                      *(s32 *)((u8 *)arg0 + 0xD8) - D_80208274[i].mC);
                 dist = ((D_80208274[i].m2 - dist - 0x400) & 0xFFF) - 0xE3;
                 if ((u32)dist >= 0xE3B) {

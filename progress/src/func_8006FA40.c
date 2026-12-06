@@ -1,4 +1,4 @@
-s32 func_80049630();
+s32 atan2Angle();
 s32 func_8006F740();
 extern s32 raceObjectCount;
 extern char D_801E5280[];
@@ -42,7 +42,7 @@ void func_8006FA40(void *arg0)
         if (((*var_v0) < 0xC8) && ((*((s16 *) (((char *) arg0) + 0x264))) == 0))
         {
           temp_v0 = var_s0 * 0x270;
-          if (((u32) (((func_80049630((*((s32 *) (D_8020827C + temp_v0))) - (*((s32 *) (((char *) arg0) + 0xD4))), (*((s32 *) (D_80208280 + temp_v0))) - (*((s32 *) (((char *) arg0) + 0xD8)))) - inline_fn(arg0)) & 0xFFF) - 0xE3)) >= 0xE3BU)
+          if (((u32) (((atan2Angle((*((s32 *) (D_8020827C + temp_v0))) - (*((s32 *) (((char *) arg0) + 0xD4))), (*((s32 *) (D_80208280 + temp_v0))) - (*((s32 *) (((char *) arg0) + 0xD8)))) - inline_fn(arg0)) & 0xFFF) - 0xE3)) >= 0xE3BU)
           {
             func_8006F740(arg0);
           }

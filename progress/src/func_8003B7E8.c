@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_80048B08(s16, s16);                        /* extern */
-s16 func_80049630(s16, s16);                        /* extern */
+s16 atan2Angle(s16, s16);                        /* extern */
 
 void func_8003B7E8(void *arg0) {
     M2C_FIELD(arg0, s32 *, 0x88) = func_80048B08(M2C_FIELD(arg0, s16 *, 0x3C), M2C_FIELD(arg0, s16 *, 0x3E));
-    M2C_FIELD(arg0, s16 *, 0x90) = func_80049630(M2C_FIELD(arg0, s16 *, 0x3C), M2C_FIELD(arg0, s16 *, 0x3E));
+    M2C_FIELD(arg0, s16 *, 0x90) = atan2Angle(M2C_FIELD(arg0, s16 *, 0x3C), M2C_FIELD(arg0, s16 *, 0x3E));
 }

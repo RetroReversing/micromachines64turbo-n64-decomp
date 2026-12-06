@@ -7,7 +7,7 @@ extern char D_80208280[];
 
 s32 fixedSin12(s32);
 s32 fixedCos12(s32);
-s32 func_80049630(s32, s32);
+s32 atan2Angle(s32, s32);
 s32 func_800689B0(s32, s32);
 void playSfxAtPosition(s32, s32, s32, void *);
 
@@ -37,7 +37,7 @@ void func_8006FEBC(void *arg0) {
                 if (spd >= 0x3E9) {
                     spd = 0x3E8;
                 }
-                dz = func_80049630(dx, dz);
+                dz = atan2Angle(dx, dz);
                 t = fixedCos12(dz);
                 off = ((i * 5) * 8 - i) * 16;
                 off2 = off;

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80049630(s32, s32);                        /* extern */
+s32 atan2Angle(s32, s32);                        /* extern */
 s32 func_80058C94();                              /* extern */
 s32 func_800E3F14(void *);                      /* extern */
 extern u8 D_80093288;
@@ -52,7 +52,7 @@ void func_800E3C3C(void *arg0) {
     }
     var_v0_2 = -temp_v1;
     (*(u16 *)((s8 *)arg0 + 4)) = (u16) var_v0_2;
-    (*(u16 *)((s8 *)arg0 + 0)) = (u16) (func_80049630(var_v1_2, (*(s32 *)((s8 *)arg0 + 0x10))) - 0x400);
+    (*(u16 *)((s8 *)arg0 + 0)) = (u16) (atan2Angle(var_v1_2, (*(s32 *)((s8 *)arg0 + 0x10))) - 0x400);
     if ((D_8009444C != 0) && (D_80093288 == 0))
     {
         (*(u16 *)((s8 *)arg0 + 4)) = (u16) ((*(u16 *)((s8 *)arg0 + 4)) + ((s32) (func_80058C94() - 0x8000) / (s32) ((D_800B2FE4 * 0xC8) + 0x7D0)));

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *func_800D55A4();                              /* extern */
-M2C_UNK func_800D7800(void *);                      /* extern */
+M2C_UNK updateRacerTrackTarget(void *);                      /* extern */
 
 void *func_800D7AB8(s32 arg0, s16 arg1, s16 arg2) {
     void *var_s0;
@@ -26,7 +26,7 @@ void *func_800D7AB8(s32 arg0, s16 arg1, s16 arg2) {
             M2C_FIELD(var_s0, s16 *, 0x58) = arg2;
             M2C_FIELD(var_s0, s32 *, 0x4C) = arg0;
             M2C_FIELD(var_s0, s16 *, 0x46) = 0xD;
-            func_800D7800(var_s0);
+            updateRacerTrackTarget(var_s0);
         }
     }
     return var_s0;

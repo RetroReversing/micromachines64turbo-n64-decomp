@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80049630(s32, s32);                    /* extern */
+s32 atan2Angle(s32, s32);                    /* extern */
 s32 func_8004AAC0(s16 *, s32 *);            /* extern */
 s32 loadTransformMatrix(s32 *);                   /* extern */
 s32 setTransformOrigin(s32 *);                   /* extern */
@@ -32,8 +32,8 @@ void func_8004A964(void *arg0, s32 arg1, void *arg2) {
     temp_s3 = ((*(s16 *)((s8 *)arg2 + 0)) + (*(s16 *)((s8 *)arg2 + 4))) - (*(s16 *)((s8 *)&viewportOffset + 0));
     half = temp_s3 / 2;
     temp_s0 = (s32) (((*(s16 *)((s8 *)arg2 + 2)) + (*(s16 *)((s8 *)arg2 + 6))) - (*(s16 *)((s8 *)&viewportOffset + 2))) / 2;
-    temp_s3 = func_80049630(0x100, half);
-    sp10[0] = func_80049630(0x100, temp_s0);
+    temp_s3 = atan2Angle(0x100, half);
+    sp10[0] = atan2Angle(0x100, temp_s0);
     sp10[1] = -temp_s3;
     sp10[2] = 0;
     func_8004AAC0(sp10, sp20);

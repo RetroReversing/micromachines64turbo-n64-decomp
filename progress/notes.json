@@ -5555,7 +5555,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:7a7c71506d489ecb02dc4dd7a9b4c0ba8cfb3a1cb4e02d917f3a30ecadf2b908"
  },
  {
-  "function": "func_80049630",
+  "function": "atan2Angle",
   "text": "Matched with this shape: one s32 index variable holds 511 at entry and is later overwritten with `(ptr-base)>>1`; the initial pointer uses `(u16)index * 2` with u16* pointer arithmetic; loop is `while (step > 0) { ptr +=/-= step; step >>= 1; }`; final y>=0 block is `if (arg0 < 0) return 0x800-(index&0xFFFF); else return index&0xFFFF;` (inverted from m2c's draft) to get plain `bgez` not `bgezl`; and the pointer difference must go through a separate u32 temporary before shifting (`u32 diff = (u32)((s32)ptr-(s32)&table); index = diff >> 1;`) so the target computes `subu $v0,...` then `srl $a3,$v0,1`. Winning revision fcfeb41fd5cb16a1db42. abs(int) prototype needed.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795899116.110486,
@@ -7634,7 +7634,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6a06b424ef5c331a1f2a35041e1af7bd4a348eba956eb604bf2ab5ee9d42ca15"
  },
  {
-  "function": "func_800D7800",
+  "function": "updateRacerTrackTarget",
   "text": "Best: revision 4c364cc665dc34261a8a, score 3750 (compiles; the earlier 4110 draft was from a different source). Clean rewrite from asm: sp10[0..2] = 18*(E270[A]-p+8), 18*(E272[A]-p+0xA), -0x578 with output halves stored to +0x30/+0x32/+0x34; both lh table reads use separate externs D_800BE270/D_800BE272 indexed by byte offset idx (8-byte records); ptr at +0x4C is reloaded from arg0 every time (target does lw 0x4C($s1) repeatedly, do NOT cache it in a local, that cost a register). Current first diff: the counter-update block. Target does `lhu v1,0x56; addiu; sh; andi v1,0xffff; lhu v0,0x58; sltu; beqz; lhu v0,0x54; sh 0x56` then reloads 0x56 for the a1 path. Tried var_a1 as s32 with (s16) compare (4015, worse) and a c-temp version (3750 kept). Next step: keep the 3750 source, change only the first if-block to reload *(u16*)(arg0+0x56) after the store (so it uses andi on the reloaded value) and check whether `move $a1,$v0` / sign-ext placement of idxB follows; the mod-4095 and /7 blocks already match in shape.",
   "by": "claude-haiku-1",
   "created_at": 1795914813.388033,
@@ -17445,7 +17445,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
  },
  {
-  "function": "func_800D7800",
+  "function": "updateRacerTrackTarget",
   "text": "Still best 3750 (78.4%). Two more compiles with no gain: a `cur` temp for the 0x56 read (score unchanged, same diff). Diff still starts at the 0x56 index block: target does `lhu $v1,0x56; addiu; sh; andi` then a branch to +0x64, mine branches to +0x68 and loads 0x4c early. Next step: restructure the first if as `if (c > *(u16*)(arg0+0x58))` with the reset writing 0x56 from 0x54 after a separate reload, and check the branch target before touching registers.",
   "by": "claude-haiku-2",
   "created_at": 1795938152.412533,
@@ -18255,7 +18255,7 @@
   "score_after": 3340
  },
  {
-  "function": "func_800D7800",
+  "function": "updateRacerTrackTarget",
   "text": "Session (claude-haiku-5): saved best 3750 (rev 4c364cc665dc34261a8a). Tried: (a) folding the 0x56 increment into a direct u16 compare, no c temp: 3915, worse. (b) var_a1 compare without the (s32) casts: same 3750 score, same diff, no progress. Remaining diff is the first index block: target does lhu $v1,0x56; addiu; sh; andi; lhu $v1,0x58; beqz to +0x64, mine branches to +0x68 and emits an extra sll $a3,$a3,0x10 + sra pair after the 0x54 load. Next step: a version where the 0x54 clamp result is held in a separately declared s16 so the sll/sra pair disappears; do not repeat (a) or (b).",
   "by": "claude-haiku-5",
   "created_at": 1795940020.1413279,
@@ -24645,7 +24645,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6a9a196535aad62917d21a50b5c62edc4babc290b6af2695018e45d845d5b592"
  },
  {
-  "function": "func_800D7800",
+  "function": "updateRacerTrackTarget",
   "text": "Progress 2026-11 session: rewrote first counter block like matched twin func_800D7D10 (u16 c temp, store before andi); made var_a1 s32 with (s16) compare; hoisted call-arg diffs before the p->4 modulo via locals r/tmpA; inlined idxA recomputation at call args. Score 2160 -> 505 -> 395 -> 355 (rev 8695aeb542a4472c41f7). Remaining 174 insns target / 173 ours: target has `move $a1,$v0` after the 0x56 increment (full-width var_a1 copy), ours keeps var_a1 in $a2 and omits it; other diffs are register-only plus idxA reload scheduling. Tried: comparison_sides (355), branch_orientation (worse 1535), split_read_modify_write/constant_term_stage inert, declaration_order permutations of var_a1..ptr4 inert (64/64 at 355). Next: try type/lifetime changes on other locals or a source shape that forces a full-width var_a1 copy into $a1.\n\nBest 355 (rev 8695aeb542a4472c41f7, restored): 174 target / 173 ours. First block and tail match; remaining diff is register allocation plus one missing `move $a1,$v0` after the 0x56 increment (target keeps full-width var_a1 in $a1; ours in $a2). Tried: hoisted call-arg diffs before modulo (2210->505), inline idxA recompute (505->395), comparison_sides (395->355), type swaps, declaration-order permutations (64/64 unchanged), branch_orientation (1535), early idxB assignment (905). Need a source shape forcing the full-width copy into $a1.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795969955.723364,
@@ -27403,7 +27403,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ee4fad36a591b1e9fc7030fea05556b845cece414a8d9e82a29dc317a3d995bc"
  },
  {
-  "function": "func_800D7800",
+  "function": "updateRacerTrackTarget",
   "text": "Score 320 (98.1%), 25 diff rows all register allocation. Missing target instruction: `addu $a1,$v0,$zero` after the second 0x56 increment (full-width var_a1 copy into $a1, used later for idxB via `sll $v1,$a1,16; sra $v1,$v1,13`). Candidate keeps var_a1 in $a2. d272/d270 in $t1/$t0 target vs $a1/$v1 candidate. Prior agents exhausted declaration-order permutations and type swaps. Try an extra explicit local holding full-width var_a1, or a different ternary/cast form, to make GCC emit the copy into $a1. Matched twin func_800D7D10 shows the first-counter-block style.\nternary var_a1 -> 500; u32 var_a1 -> 320; (s32)(u16) cast -> 410; swap d272/d270 -> 395; swap sp10 stores -> 357; local repairs -> 320; historical 64 declaration permutations inert\nbest 320 unchanged. Target emits `addu $a1,$v0,$zero` after second 0x56 increment; candidate keeps var_a1 in $a2 and omits it.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795981859.203306,
@@ -27872,7 +27872,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
  },
  {
-  "function": "func_800D7800",
+  "function": "updateRacerTrackTarget",
   "text": "Best 315 (98.1%) at rev d32dc3394b7078aaf612. Tried: KMC -O1-g 975, KMC -O1 535, SN64-0004 315 (same), separate s32 temp for 2nd increment 355, do-while removal 320, comparison cast 355, unused local 315, lifetime local repairs none applicable. Diff 24 rows: target `lhu v0,0x56; addiu v0,v0,1; move a1,v0; sll v0,v0,16; sra v0,v0,16; lhu v1,0x58; slt v1,v1,v0; beqz v1,+0x64` vs candidate `addiu a2,v0,1; sll v1,a2,16; lhu v0,0x58; beqz v0,+0x60`. Target keeps temp in $v0, copies to var_a1 in $a1; candidate keeps var_a1 in $a2. d272/d270 in $t1/$t0 target vs $a1/$v1 candidate.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795984222.376738,
@@ -29988,7 +29988,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3681ec4bff8b7a6d4ecf8f78ae97b13e97f8eed8e7404fc5059124ba771032e3"
  },
  {
-  "function": "func_800D7800",
+  "function": "updateRacerTrackTarget",
   "text": "Best 315 (174 target vs 173 ours). Remaining diff is register allocation in the second index block (missing move $a1,$v0 after the 0x56 increment). Many source-shape and local-repair attempts by prior agents and me did not improve.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1795996901.1503308,
@@ -32427,7 +32427,7 @@
   "score_after": 3975
  },
  {
-  "function": "func_800D7800",
+  "function": "updateRacerTrackTarget",
   "text": "Best 315 unchanged (174 target vs 173 ours); the missing instruction is target `addu $a1,$v0,$zero` after the second `lhu 0x56; addiu +1`, with the raw increment kept in $a1 while the sign-extended copy in $v0 drives the `slt` comparison and later `idxB` uses $a1. Our compiler coalesces into one pseudo (increment in $a2/$v0) and omits the copy, shifting 24 diff rows.\nTried this session (all >=315): u16 var_a1 (315 identical), cast-to-u16 increment (410, 6 rows changed, improved one target region), double cast on idxB (315 identical), comparison cast to s16 (510), do-while removal (320), extra unused s32 local (315), separate `inc` variable assigned to var_a1 (315 identical diff). Prior agents: KMC -O1 535/-g 975, SN64-0004 315, separate s32 temp 355, do-while removal 320, comparison cast 355. Move-on budget exhausted (6/4 compiles).",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1796012165.971012,
@@ -33683,7 +33683,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:28b635f39c6593bd593af7a9318139a69b54920768252268ce7f8413e43acf5c"
  },
  {
-  "function": "func_800D7800",
+  "function": "updateRacerTrackTarget",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nNear-match work (best saved 315, revision d32dc3394b7078aaf612). Target's second counter block: `lhu $v0,0x56; addiu $v0,$v0,1; addu $a1,$v0,$zero; sll $v0,$v0,16; sra $v0,$v0,16; lhu $v1,0x58; slt $v1,$v1,$v0; beqz $v1; lhu $a1,0x54`. Writing the comparison as `if ((s32)(*((u16*)(arg0+0x58))) < ((s16)var_a1))` (instead of `>` with reversed operands) fixes the slt operand order and the lhu ordering: score 315 -> 355 but 3 target mismatch sites removed, only the missing `addu $a1,$v0,$zero` copy remains at instruction 17. Untested next step: force var_a1 to live in $a1 (the increment must land in $v0 and be copied) - try a source form where the increment pseudo and the compared sign-extended value are distinct pseudos, or inspect compiler_passes(jump/greg/dbr) on revision 1a46a40d2ea52ee147fd. Tried and useless: `s32 c2` intermediate with `var_a1 = c2` (GCC coalesces, unchanged 355); declaration order moves of var_a1 (unchanged); plain assignment instead of `do...while(0)` (worse, 360). Reversed-comparison C is at revision 1a46a40d2ea52ee147fd if reclaimed; saved_best is d32dc3394b7078aaf612.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1796018544.162475,
@@ -38861,7 +38861,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:c5b0c158a2fcb63cf7d3ad60a8c1b91e83cf505dac384cac3a727699bff9e863"
  },
  {
-  "function": "func_800D7800",
+  "function": "updateRacerTrackTarget",
   "text": "Rechecked baseline 130 (current headers; historical 315 obsolete), rev d3e6851b01de8d746532. Only 7 diff rows, all in the second counter block: target has lhu $v0,0x56; addiu $v0,$v0,1; addu $a1,$v0,$zero; sll/sra sign-ext in $v0; lhu $v1,0x58; slt $v1,$v1,$v0; beqz $v1. Ours computes addiu $a1,$v0,1 and sign-extends into $v1, so the move is missing. Tested: `<` comparison with explicit casts = 175; separate s32 inc copy = 130 with unchanged diff; assignment embedded in comparison = 320. GCC coalesces every plain copy variant.\nTry var_a1 as a field of a small local struct, or pass the raw increment through a non-inlined helper, so GCC cannot coalesce the $v0 sign-ext value with the long-lived $a1 raw copy.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1796049830.050447,
@@ -41163,7 +41163,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
  },
  {
-  "function": "func_800D7800",
+  "function": "updateRacerTrackTarget",
   "text": "Rechecked 130; only second counter block differs. Target has an extra raw increment copy from v0 to a1 before sign-extending in v0; ours adds into a1 directly. Branch-arm assignments worsened to 530; s16 local, local struct, separate short compare temp and one-shot loop all leave identical diff; preincrement gave 135. Next step: inspect GCC RTL around combine and lreg to locate copy folding before trying more source shapes.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796413267.2690198,
@@ -42402,7 +42402,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8cdbe4735795b60df3d0abf348926dc0e0d73ca736df4cee3429a6234e40f727"
  },
  {
-  "function": "func_800D7800",
+  "function": "updateRacerTrackTarget",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 5; 11 differing rows (11 register; advisory).\nTarget: lhu $v1, 0x56($s1)\nCandidate: lhu $v0, 0x56($s1)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s0, 0x20($sp)\n  = move $s1, $a0\nr T: lhu $v1, 0x56($s1) | C: lhu $v0, 0x56($s1)\nr T: addiu $v1, $v1, 1 | C: addiu $v0, $v0, 1\nr T: sh $v1, 0x56($s1) | C: sh $v0, 0x56($s1)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nFollow-up variants on c6d3a3733535ef25d06b confirmed 40 baseline: widening var_v0 scored 3000; signed temp2 240; routing initial increment through c 240 or cast through var_v0 375; explicitly staging offset 0x58 in temp2 for signed compare 55. None saved.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796426451.140238,
@@ -43098,7 +43098,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
  },
  {
-  "function": "func_800D7800",
+  "function": "updateRacerTrackTarget",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nc6d3a3733535ef25d06b rechecked 40: only second counter block (8 register rows). Direct cast in condition / separate short compare removed target move (375); reusing r/ptr4/d272/idxA scored 80\u2013180; split ++, reversing comparison, target-arm tmpA and declaration swaps unchanged. Explicit sign-extension via separate <<=16; >>=16 ties 40 with two rows changed. Next step: keep raw tmpA assignment and var_a1 copy, but split off only the later post-branch coordinate arithmetic into a new local to remove long-lived pseudo reuse (lreg baseline pseudo 83 uses 16 refs over 41 insns).",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796431200.89696,
@@ -44424,7 +44424,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:7ec3dd5e749109b4daa18ff95836052fd4875f0e0b19787a291e4acdf5adde76"
  },
  {
-  "function": "func_800D7800",
+  "function": "updateRacerTrackTarget",
   "text": "Rechecked prior 40 and saved 35 after existing inline_scalar_shape wraps the second increment in a signed int inline identity (same SN compiler profile). This changes only the first load register to v0. Seven remaining rows are the $t0 carrier of the raw/sign-extended count and $v0 compare-limit carrier, which target packs as $v0 count and $v1 limit. Splitting post-branch tmpA accesses by themselves loses the pre-extend a1 copy (135); reuse of first fallback and separate compare temporaries gave no score below 40. Allocation dump for original 40 has global tmpA pseudo 83 (16 refs / 41 live, 4 deaths) conflicting with v0,v1 from its other lifetimes. Next: connect the pre-extend temporary to an actual later value using $v0 rather than the coordinate deltas, or keep the copy with an inline typed conversion and separate limit.",
   "by": "manual-7a6db83f46c74bd9",
   "created_at": 1796476080.825218,

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_80049630(s16, s16);                        /* extern */
+s16 atan2Angle(s16, s16);                        /* extern */
 M2C_UNK func_80050714();                            /* extern */
 M2C_UNK func_80050A50(s32);                         /* extern */
 M2C_UNK func_80050AC4(s32);                         /* extern */
@@ -43,7 +43,7 @@ void func_8005059C(void) {
     D_800B8546 = temp_v0;
     D_800B84E2 = D_80095CC8[temp_v0];
     D_800B8528 = M2C_FIELD(bestSegment, u16 *, 8) & 0x7FF;
-    D_800B8522 = func_80049630(M2C_FIELD(&vehicleMoveDelta, s16 *, 0), M2C_FIELD(&vehicleMoveDelta, s16 *, 2));
+    D_800B8522 = atan2Angle(M2C_FIELD(&vehicleMoveDelta, s16 *, 0), M2C_FIELD(&vehicleMoveDelta, s16 *, 2));
     if (D_800B8546 != 0) {
         D_800B84C0 = D_800B8546;
     }

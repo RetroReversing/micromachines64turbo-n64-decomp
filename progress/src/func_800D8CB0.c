@@ -1,4 +1,4 @@
-s32 func_800296B0();
+s32 lcgRandomMod();
 s32 playSfxAtPosition();
 s16 func_800302A4();
 s32 func_80030A40();
@@ -214,12 +214,12 @@ void func_800D8CB0(void *arg0)
       {
         if (D_8010045A == 1)
         {
-          D_80100458 = func_800296B0(6) + 2;
+          D_80100458 = lcgRandomMod(6) + 2;
           D_8010045A = 0;
           return;
         }
         D_8010045A = 1;
-        var_v0_2 = func_800296B0(5) + 5;
+        var_v0_2 = lcgRandomMod(5) + 5;
         goto block_46;
       }
       var_v0_2 = ((u16) D_80100458) - 1;

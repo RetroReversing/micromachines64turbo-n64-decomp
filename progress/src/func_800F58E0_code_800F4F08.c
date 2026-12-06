@@ -1,4 +1,4 @@
-s32 func_800296B0(s32);
+s32 lcgRandomMod(s32);
 s8 func_800589B0();
 s32 func_80058C94();
 s32 func_802257E4_code_80222D60(s8, s32, s32, s32);
@@ -27,7 +27,7 @@ void func_800F58E0_code_800F4F08(void)
                     D_80108334 = r;
                     *((u8 *) raceHudBase + 0x528) = 2;
                     s = (s8) func_800589B0(0);
-                    func_802257E4_code_80222D60(s, (func_800296B0(2) + 1) & 0xFF, 0, 0);
+                    func_802257E4_code_80222D60(s, (lcgRandomMod(2) + 1) & 0xFF, 0, 0);
                     return;
                 }
             }

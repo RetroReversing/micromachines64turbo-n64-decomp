@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 fixedSin12(s16);                             /* extern */
 s32 fixedCos12(s16);                             /* extern */
-s32 func_80049630(s16, s16);                        /* extern */
+s32 atan2Angle(s16, s16);                        /* extern */
 s16 func_80050B44(s16, s16);                        /* extern */
 s32 func_80050F68(void);        /* extern */
 void func_80051B60(s32 *);                       /* extern */
@@ -54,7 +54,7 @@ void func_80050064(void) {
     temp_s1 = D_800B84F6 - (*temp2);
     temp_s0 = (*(u16 *)((s8 *)&D_800B84F4 + (-2))) - (*(u16 *)((s8 *)&D_800B84F4 + (-0xA)));
     temp_s3 = func_80050B44(temp_s0, temp_s1);
-    temp_v0 = func_80049630(temp_s0, temp_s1);
+    temp_v0 = atan2Angle(temp_s0, temp_s1);
     temp_v0_2 = temp_v0 + 0x40;
     var_s1 = temp_v0_2;
     if (temp_v0_2 >= 0x800) {

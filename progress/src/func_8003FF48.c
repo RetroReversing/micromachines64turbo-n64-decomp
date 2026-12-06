@@ -1,6 +1,6 @@
 s32 fixedSin12();
 s32 fixedCos12();
-s32 func_80049630();
+s32 atan2Angle();
 s32 respawnCarOnTrack();
 s32 func_800689B0();
 extern s32 raceObjectCount;
@@ -63,7 +63,7 @@ void func_8003FF48(void *arg0, s32 arg1)
           }
           do
           {
-            temp_v0 = func_80049630(temp_s3, temp_s2);
+            temp_v0 = atan2Angle(temp_s3, temp_s2);
           }
           while (0);
           var_v0 = fixedCos12(temp_v0);

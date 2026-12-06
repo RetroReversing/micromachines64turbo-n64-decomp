@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s32 fixedSin12(s32); /* matched callee */
 s32 fixedCos12(s32); /* matched callee */
 f32 sqrtf(f32); /* matched callee */
-s32 func_80049630(s32, s32);                        /* extern */
+s32 atan2Angle(s32, s32);                        /* extern */
 extern s8 D_80100669;
 extern u8 D_8010066A;
 extern s32 D_8010066C;
@@ -81,7 +81,7 @@ void func_800E46DC(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     }
     temp = (var_v1 >> 4) + D_8010066C;
     temp_s1 = temp;
-    temp_v0 = func_80049630(temp_s5, temp_s4);
+    temp_v0 = atan2Angle(temp_s5, temp_s4);
     M2C_FIELD(arg0, s32 *, 0x18) = (s32) (M2C_FIELD(arg0, s32 *, 0x18) - ((s32) (temp_s1 * fixedCos12(temp_v0)) / 4096));
     var_v0 = temp_s1 * fixedSin12(temp_v0);
     if (var_v0 < 0)

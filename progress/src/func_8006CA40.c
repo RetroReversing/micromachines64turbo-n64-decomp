@@ -1,5 +1,5 @@
 /* machine draft (m2c) for gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
-u32 func_800296B0(u32); /* matched callee */
+u32 lcgRandomMod(u32); /* matched callee */
 s32 fixedSin12(s32); /* matched callee */
 s32 fixedCos12(s32); /* matched callee */
 extern s32 D_800C2E90;
@@ -17,8 +17,8 @@ void func_8006CA40(void) {
   {
     do
     {
-      D_800C2EB8 = ((func_800296B0(0x7FFFU) * 0x3C) / 32000) + 1;
-      D_800C2EA0 = (u32) (((func_800296B0(0x7FFFU) * 0x96) / 32000) + 0x32) >> 1;
+      D_800C2EB8 = ((lcgRandomMod(0x7FFFU) * 0x3C) / 32000) + 1;
+      D_800C2EA0 = (u32) (((lcgRandomMod(0x7FFFU) * 0x96) / 32000) + 0x32) >> 1;
       D_800C2EAC = 0x9C40 / (s32) D_800C2EA0;
     }
     while (0);

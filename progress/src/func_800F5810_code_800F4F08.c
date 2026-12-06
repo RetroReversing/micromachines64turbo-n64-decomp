@@ -1,5 +1,5 @@
 extern s32 *raceHudBase;
-s32 func_800296B0(s32 arg0);
+s32 lcgRandomMod(s32 arg0);
 s32 func_800589B0(s32 arg0);
 s32 func_802257E4_code_80222D60(s8 arg0, s32 arg1, s32 arg2, s32 arg3);
 
@@ -18,7 +18,7 @@ case0:
 case1:
     {
         s32 temp_s0 = (s8)func_800589B0(0);
-        s32 temp_a1 = (func_800296B0(2) + 7) & 0xFF;
+        s32 temp_a1 = (lcgRandomMod(2) + 7) & 0xFF;
         func_802257E4_code_80222D60(temp_s0, temp_a1, 0, 0);
     }
     return;

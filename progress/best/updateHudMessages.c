@@ -1,5 +1,5 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-s32 func_800296B0();
+s32 lcgRandomMod();
 s32 func_800D2EFC();
 s32 func_800E775C();
 s32 func_800E78E8();
@@ -78,7 +78,7 @@ void updateHudMessages(void) {
     if (D_800BE202 == 0)
     {
       func_800E80A8(D_800BE450, D_E0B4118, 0);
-      D_800BE202 = func_800296B0(0x41) + 0xF;
+      D_800BE202 = lcgRandomMod(0x41) + 0xF;
       func_800D2EFC(D_800BE204);
     }
     updateHudAnimation(D_800BE450);
@@ -94,7 +94,7 @@ void updateHudMessages(void) {
           lastCollidedNode = 0;
           if (*(s16 *)((__repair_i * 2) + D_800BE250) == 0)
           {
-          temp_v0 = func_800296B0(0x78);
+          temp_v0 = lcgRandomMod(0x78);
           if ((u32) (temp_v0 & 0xFF) < 0x28U)
           {
               func_800E775C(D_800BEFD0 + __repair_i * 0x4D0, D_E0B4530, 0);
@@ -107,7 +107,7 @@ void updateHudMessages(void) {
           {
               func_800E775C(D_800BEFD0 + __repair_i * 0x4D0, D_E0B46C0, 0);
           }
-          *(s16 *)((__repair_i * 2) + D_800BE250) = func_800296B0(0xA) + 0x19;
+          *(s16 *)((__repair_i * 2) + D_800BE250) = lcgRandomMod(0xA) + 0x19;
           }
           }
           temp_a0 = (__repair_i * 2) + D_800BE250;

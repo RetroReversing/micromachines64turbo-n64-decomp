@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u8 func_800296B0();
+u8 lcgRandomMod();
 s32 func_8002AFA0();
 s32 getPadInput();
 s32 func_8003A194();
@@ -519,10 +519,10 @@ switch_1_20:
                                     M2C_FIELD(raceHudBase, u8 *, 0x892) = var_s1;
                                     var_s1 += 1;
                                     temp_s0 = func_800589B0(M2C_FIELD(raceHudBase, u8 *, 0x892)) & 0xFF;
-                                    func_802257E4_code_80222D60(temp_s0, (func_800296B0(2) + 1) & 0xFF, 0, 0);
+                                    func_802257E4_code_80222D60(temp_s0, (lcgRandomMod(2) + 1) & 0xFF, 0, 0);
                                 } while (var_s1 != raceObjectCount);
                             }
-                            M2C_FIELD(raceHudBase, u8 *, 0x892) = func_800296B0(raceObjectCount - 1);
+                            M2C_FIELD(raceHudBase, u8 *, 0x892) = lcgRandomMod(raceObjectCount - 1);
                         } else {
                             M2C_FIELD(raceHudBase, u8 *, 0x892) = 0U;
                         }

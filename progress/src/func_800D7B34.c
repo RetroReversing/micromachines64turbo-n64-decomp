@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800D7800();
+s32 updateRacerTrackTarget();
 s32 func_800E80A8();
 s32 updateHudAnimation();
 extern char trackMarkerTable[];
@@ -55,7 +55,7 @@ void func_800D7B34(void *arg0) {
         M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x4C), u16 *, 0xA) = (u16) M2C_FIELD(arg0, u16 *, 0x16);
         M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x4C), u16 *, 0xC) = (u16) M2C_FIELD(arg0, u16 *, 0x1A);
     }
-    if (((((u16) M2C_FIELD(arg0, u16 *, 0x50) >= 0xC7U) || (M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x4C), s32 *, 0x14) == -1)) && (M2C_FIELD(arg0, u16 *, 0x50) != 0)) || (func_800D7800(arg0), (M2C_FIELD(arg0, u16 *, 0x50) != 0))) {
+    if (((((u16) M2C_FIELD(arg0, u16 *, 0x50) >= 0xC7U) || (M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x4C), s32 *, 0x14) == -1)) && (M2C_FIELD(arg0, u16 *, 0x50) != 0)) || (updateRacerTrackTarget(arg0), (M2C_FIELD(arg0, u16 *, 0x50) != 0))) {
         M2C_FIELD(arg0, u16 *, 0x50) -= 1;
     }
 }

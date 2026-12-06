@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800296B0(s32);                         /* extern */
+s32 lcgRandomMod(s32);                         /* extern */
 s32 func_8006D79C(void *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 void *func_800D55A4();                              /* extern */
 extern s32 D_800C40E4;
@@ -26,7 +26,7 @@ void func_800D6200(void *arg0) {
     (*(s16 *)((s8 *)&D_8010FAF8 + 0)) = 0;
     (*(s16 *)((s8 *)&D_8010FAF8 + 2)) = 0;
     (*(s16 *)((s8 *)&D_8010FAF8 + 4)) = 0;
-    temp_s3 = func_800296B0(4) + 4;
+    temp_s3 = lcgRandomMod(4) + 4;
     var_s2 = 0;
     if (var_s2 < temp_s3) {
         do {
@@ -39,9 +39,9 @@ void func_800D6200(void *arg0) {
                     (*(s32 *)((s8 *)temp_v0 + 0x10)) = (s32) ((s32) (*(s32 *)((s8 *)temp_v0 + 0)) >> 8);
                     (*(s32 *)((s8 *)temp_v0 + 0x14)) = (s32) ((s32) (*(s32 *)((s8 *)temp_v0 + 4)) >> 8);
                     (*(s32 *)((s8 *)temp_v0 + 0x18)) = (s32) ((s32) (*(s32 *)((s8 *)temp_v0 + 8)) >> 8);
-                    (*(s16 *)((s8 *)temp_v0 + 0x30)) = (s16) (func_800296B0(0x320) - 0x190);
-                    (*(s16 *)((s8 *)temp_v0 + 0x32)) = (s16) (func_800296B0(0x320) - 0x190);
-                    (*(s16 *)((s8 *)temp_v0 + 0x34)) = (s16) (0xF448U - func_800296B0(0x3E8));
+                    (*(s16 *)((s8 *)temp_v0 + 0x30)) = (s16) (lcgRandomMod(0x320) - 0x190);
+                    (*(s16 *)((s8 *)temp_v0 + 0x32)) = (s16) (lcgRandomMod(0x320) - 0x190);
+                    (*(s16 *)((s8 *)temp_v0 + 0x34)) = (s16) (0xF448U - lcgRandomMod(0x3E8));
                     (*(s16 *)((s8 *)temp_v0 + 0x3C)) = 0;
                     (*(s16 *)((s8 *)temp_v0 + 0x46)) = 0x11;
                     (*(s8 *)((s8 *)temp_v0 + 0x44)) = 1;

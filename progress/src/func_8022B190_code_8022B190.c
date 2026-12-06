@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u32 func_800296B0(u32); /* matched callee */
+u32 lcgRandomMod(u32); /* matched callee */
 s32 func_80058C94(void); /* matched callee */
 void * func_800E5170(void *); /* matched callee */
 void func_8022ADB4_code_8022ADB4(void); /* matched callee */
@@ -49,9 +49,9 @@ s32 func_8022B190_code_8022B190(s32 arg0) {
                 var_v0_2 = temp_v1_2 + 0x7F;
             }
             M2C_FIELD(temp_v0, s16 *, 0xA) = (s16) ((temp_v1_2 - ((var_v0_2 >> 7) << 7)) + 0x80);
-            M2C_FIELD(temp_v0, s8 *, 0xE) = func_800296B0(5U);
-            M2C_FIELD(temp_v0, s8 *, 0xC) = func_800296B0(0x10U);
-            M2C_FIELD(temp_v0, s8 *, 0xD) = func_800296B0(4U);
+            M2C_FIELD(temp_v0, s8 *, 0xE) = lcgRandomMod(5U);
+            M2C_FIELD(temp_v0, s8 *, 0xC) = lcgRandomMod(0x10U);
+            M2C_FIELD(temp_v0, s8 *, 0xD) = lcgRandomMod(4U);
         }
     }
     buildPaletteDisplayList();

@@ -2,7 +2,7 @@ void *getPadInput(void);
 void func_80030A40(s16);
 void func_80030B88(s16, void *, s16);
 void func_8003D780(void *);
-s32 func_80049630(s32, s32);
+s32 atan2Angle(s32, s32);
 void func_80066D30(void);
 s32 func_800685BC(s32);
 void func_8006CE1C(s32, s16, s16);
@@ -361,7 +361,7 @@ void func_8003D068(void *arg0)
         if ((((s16) sp10[0]) != 0) || (((s16) sp10[1]) != 0))
         {
           var_s5 = 1;
-          temp_a1 = (func_80049630((s16) sp10[1], (s16) sp10[0]) - D_80125284) & 0xFFF;
+          temp_a1 = (atan2Angle((s16) sp10[1], (s16) sp10[0]) - D_80125284) & 0xFFF;
           temp_a0_3 = temp_a1 - (*((s16 *) (((char *) arg0) + 0xCE)));
           if (temp_a0_3 == 0)
           {

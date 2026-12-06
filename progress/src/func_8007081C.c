@@ -1,4 +1,4 @@
-s32 func_80049630(s32, s32);
+s32 atan2Angle(s32, s32);
 void func_800705B4(void *);
 void func_80070718(void *);
 extern s32 raceObjectCount;
@@ -28,7 +28,7 @@ void func_8007081C(void *arg0, s32 arg1) {
             }
             if (arg1 - 0x64 < v && v < arg1 + 0x64 && *(s16 *)((u8 *)arg0 + 0x25C) == 0) {
                 off = i * 0x270;
-                dist = func_80049630(*(s32 *)((u8 *)D_8020827C + off) - *(s32 *)((u8 *)arg0 + 0xD4),
+                dist = atan2Angle(*(s32 *)((u8 *)D_8020827C + off) - *(s32 *)((u8 *)arg0 + 0xD4),
                                      *(s32 *)((u8 *)D_80208280 + off) - *(s32 *)((u8 *)arg0 + 0xD8));
                 t = *(s16 *)((u8 *)arg0 + 0xCE) - 0x400;
                 dist = ((dist - t) & 0xFFF) - 0xE3;

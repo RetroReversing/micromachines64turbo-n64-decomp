@@ -10,7 +10,7 @@ typedef s32 M2C_UNK;
 typedef s8 M2C_UNK8;
 typedef s16 M2C_UNK16;
 typedef s32 M2C_UNK32;
-s16 func_80049630();
+s16 atan2Angle();
 s32 func_8004AAC0();
 extern char trackMarkerTable[];
 extern char D_800BE272[];
@@ -42,7 +42,7 @@ void func_800D96C4(void *arg0)
   temp_s1 = (*(s16 *)(D_800BE274 + temp_v1_2)) - (*(s16 *)((s8 *)*(s32 **)((s8 *)arg0 + 0x4C) + 4));
   __repair_frame.f20 = 0;
   __repair_frame.f22 = 0;
-  __repair_frame.f24 = func_80049630(-temp_s2, temp_s0);
+  __repair_frame.f24 = atan2Angle(-temp_s2, temp_s0);
   func_8004AAC0(&__repair_frame, arg0 + 0x60);
   *((s16 *) (((s8 *) arg0) + 0x80)) = 0;
   sp10[0] = temp_s0 * 2;

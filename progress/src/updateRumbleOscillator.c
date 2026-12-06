@@ -1,4 +1,4 @@
-u32 func_800296B0(u32);
+u32 lcgRandomMod(u32);
 void queueSfxSlot(s32, s32, s32, s32, u8);
 void func_8003F6D0(void *, void *, s32, s32);
 extern u8 altSoundMode;
@@ -25,11 +25,11 @@ s32 __repair_phase_v0;
                 magnitude = 0x1770;
             }
             { 
- randomA = (s32)(func_800296B0(0x7FFF) % 32767u); targetPhase = randomA * magnitude; targetPhase = targetPhase / 30000; }
+ randomA = (s32)(lcgRandomMod(0x7FFF) % 32767u); targetPhase = randomA * magnitude; targetPhase = targetPhase / 30000; }
             { s32 randomB;
- randomB = (s32)(func_800296B0(0x7FFF) % 32767u); *(s32 *)((char *)racer + 0x34) = (randomB - 0x4000) * magnitude / 30000; }
+ randomB = (s32)(lcgRandomMod(0x7FFF) % 32767u); *(s32 *)((char *)racer + 0x34) = (randomB - 0x4000) * magnitude / 30000; }
             { 
- randomA = (s32)(func_800296B0(0x7FFF) % 32767u); *(s32 *)((char *)racer + 0x38) = (randomA - 0x4000) * magnitude / 30000; }
+ randomA = (s32)(lcgRandomMod(0x7FFF) % 32767u); *(s32 *)((char *)racer + 0x38) = (randomA - 0x4000) * magnitude / 30000; }
             magnitude = *(s32 *)((char *)racer + 0x1DC) * 0xDAC;
             func_8003F6D0(racer, (char *)racer + 0x3C, magnitude / 0x1000, 0x258);
             value = abs(*(s32 *)((char *)racer + 0x34)); } while (0);

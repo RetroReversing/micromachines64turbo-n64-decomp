@@ -4,7 +4,7 @@ s32 func_800689B0(s32, s32);
 void func_8006D534(void *);
 f32 sqrtf(f32);
 s32 playSfxAtPosition(s32, s32, s32, void *);
-s32 func_80049630(s32, s32);
+s32 atan2Angle(s32, s32);
 s32 respawnCarOnTrack(void *, s32);
 /* Moves a racer toward its target position while in pursuit range, or runs the stuck-recovery countdown and respawn when it has been wedged. */ void updateRacerPursuit(void *arg0, void *arg1)
 {
@@ -20,7 +20,7 @@ s32 respawnCarOnTrack(void *, s32);
   s32 offsetX;
   s32 offsetZ;
   void *posPtr;
-  targetAngle = func_80049630((*((s32 *) (((char *) arg0) + 0xD4))) - (*((s32 *) (((char *) arg1) + 0))), (*((s32 *) (((char *) arg0) + 0xD8))) - (*((s32 *) (((char *) arg1) + 4))));
+  targetAngle = atan2Angle((*((s32 *) (((char *) arg0) + 0xD4))) - (*((s32 *) (((char *) arg1) + 0))), (*((s32 *) (((char *) arg0) + 0xD8))) - (*((s32 *) (((char *) arg1) + 4))));
   if ((((((u32) ((((*((s32 *) (((char *) arg1) + 0x10))) - targetAngle) & 0xFFF) - 0x201)) >= 0xBFFU) || ((*((s16 *) (((char *) arg0) + 0x1FC))) != 0)) && ((distF = sqrtf((f32) func_800689B0((*((s32 *) (((char *) arg0) + 0xD4))) - (*((s32 *) (((char *) arg1) + 0))), (*((s32 *) (((char *) arg0) + 0xD8))) - (*((s32 *) (((char *) arg1) + 4))))), targetDist = (s32) distF, (targetDist < 0x321) != 0))) && (((u32) ((*((s32 *) (((char *) arg0) + 0xDC))) + 0x320)) < 0x641U))
   {
     if ((*((s16 *) (((char *) arg0) + 0x120))) != 0)

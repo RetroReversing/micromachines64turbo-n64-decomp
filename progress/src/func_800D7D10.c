@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u32 func_800296B0();
-s32 func_80049630();
+u32 lcgRandomMod();
+s32 atan2Angle();
 s32 func_8004AAC0();
 extern char trackMarkerTable[];
 extern char D_800BE272[];
@@ -53,8 +53,8 @@ u16 __repair_phase_temp2;
     sp20[2] = (*(u16 *)((s8 *)arg0 + 0x82));
     func_8004AAC0(sp20, arg0 + 0x58);
     do { do { do { temp_s0 = -temp_s3; } while (0); } while (0); } while (0);
-    (*(u16 *)((s8 *)arg0 + 0x82)) = func_80049630(temp_s0, temp_s2);
-    do { do { do { __repair_phase_temp2 = (func_80049630(temp_s0, temp_s2) + 0xFFF) % 4095; } while (0); } while (0); } while (0);
+    (*(u16 *)((s8 *)arg0 + 0x82)) = atan2Angle(temp_s0, temp_s2);
+    do { do { do { __repair_phase_temp2 = (atan2Angle(temp_s0, temp_s2) + 0xFFF) % 4095; } while (0); } while (0); } while (0);
     temp_v0 = __repair_phase_temp2 - (*(u16 *)((s8 *)(*(s32 **)((s8 *)arg0 + 0x4C)) + 4));
     (*(s16 *)((s8 *)arg0 + 0x54)) = temp_v0;
     var_v0 = temp_v0;
@@ -81,5 +81,5 @@ u16 __repair_phase_temp2;
     (*(s32 *)((s8 *)arg0 + 0x14)) = (s32) ((s32) (*(s32 *)((s8 *)arg0 + 4)) >> 8);
     (*(s32 *)((s8 *)arg0 + 0x18)) = (s32) ((s32) (*(s32 *)((s8 *)arg0 + 8)) >> 8);
     (*(s16 *)((s8 *)arg0 + 0x3C)) = 0;
-    (*(s16 *)((s8 *)arg0 + 0x78)) = (s16) ((func_800296B0(0x7FFF) >> 8) + 0x78);
+    (*(s16 *)((s8 *)arg0 + 0x78)) = (s16) ((lcgRandomMod(0x7FFF) >> 8) + 0x78);
 }

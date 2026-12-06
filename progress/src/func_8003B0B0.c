@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800296B0(M2C_UNK);                         /* extern */
+s32 lcgRandomMod(M2C_UNK);                         /* extern */
 M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, s16, void *); /* extern */
 M2C_UNK queueSfxSlot(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 s32 func_8003A930(void *, void *, void *, void *, void *); /* extern */
@@ -69,7 +69,7 @@ void func_8003B0B0(void *arg0) {
     void *temp_v1;
 
     if ((M2C_FIELD(arg0, s16 *, 0x11C) == 3) && (M2C_FIELD(arg0, s32 *, 0x84) >= 0x1F5)) {
-        temp_ret = func_800296B0(0x7FFF);
+        temp_ret = lcgRandomMod(0x7FFF);
         temp_v0 = temp_ret;
         temp_hi = temp_ret / 32767;
         if ((u32) (temp_v0 - (temp_hi * 0x7FFF)) < 0x6DU) {

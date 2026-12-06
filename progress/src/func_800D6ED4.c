@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u32 func_800296B0(M2C_UNK);                         /* extern */
+u32 lcgRandomMod(M2C_UNK);                         /* extern */
 s32 func_8006D79C(void *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
 void *func_800D55A4();                              /* extern */
 extern s32 D_800C40E4;
@@ -33,9 +33,9 @@ void func_800D6ED4(void *arg0, void *arg1) {
             M2C_FIELD(temp_v0, s32 *, 0x10) = (s32) ((s32) M2C_FIELD(temp_v0, s32 *, 0) >> 8);
             M2C_FIELD(temp_v0, s32 *, 0x14) = (s32) ((s32) M2C_FIELD(temp_v0, s32 *, 4) >> 8);
             M2C_FIELD(temp_v0, s32 *, 0x18) = (s32) ((s32) M2C_FIELD(temp_v0, s32 *, 8) >> 8);
-            M2C_FIELD(temp_v0, u16 *, 0x30) = (u16) ((func_800296B0(0x7FFF) >> 3) - 0x800);
-            M2C_FIELD(temp_v0, u16 *, 0x32) = (u16) ((func_800296B0(0x7FFF) >> 3) - 0x800);
-            M2C_FIELD(temp_v0, u16 *, 0x34) = (u16) ((func_800296B0(0x7FFF) >> 3) - 0x800);
+            M2C_FIELD(temp_v0, u16 *, 0x30) = (u16) ((lcgRandomMod(0x7FFF) >> 3) - 0x800);
+            M2C_FIELD(temp_v0, u16 *, 0x32) = (u16) ((lcgRandomMod(0x7FFF) >> 3) - 0x800);
+            M2C_FIELD(temp_v0, u16 *, 0x34) = (u16) ((lcgRandomMod(0x7FFF) >> 3) - 0x800);
             M2C_FIELD(temp_v0, u16 *, 0x30) = (u16) (M2C_FIELD(temp_v0, u16 *, 0x30) + M2C_FIELD(arg1, u16 *, 0x3C));
             M2C_FIELD(temp_v0, u16 *, 0x32) = (u16) (M2C_FIELD(temp_v0, u16 *, 0x32) + M2C_FIELD(arg1, u16 *, 0x3E));
             M2C_FIELD(temp_v0, u16 *, 0x34) = (u16) (M2C_FIELD(temp_v0, u16 *, 0x34) + M2C_FIELD(arg1, u16 *, 0x40));
