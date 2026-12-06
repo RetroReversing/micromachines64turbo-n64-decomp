@@ -12,19 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *freeBoundsNodes;
+M2C_UNK func_80038B7C();                            /* extern */
+M2C_UNK settleScriptSlot(void *);                      /* extern */
 
-void func_80049A2C(void *arg0) {
-    void *var_v1;
-
-    if (arg0 != NULL) {
-        var_v1 = arg0;
-        if (M2C_FIELD(arg0, s32 *, 0x6C) != 0) {
-            do {
-                var_v1 = M2C_FIELD(var_v1, M2C_UNK **, 0x6C);
-            } while (M2C_FIELD(var_v1, s32 *, 0x6C) != 0);
-        }
-        M2C_FIELD(var_v1, M2C_UNK **, 0x6C) = (void *) freeBoundsNodes;
-        freeBoundsNodes = arg0;
-    }
+void resetRacerScriptState(void *arg0) {
+    M2C_FIELD(arg0, s16 *, 0x160) = 0;
+    func_80038B7C();
+    M2C_FIELD(arg0, s16 *, 0x3C) = 0;
+    M2C_FIELD(arg0, s16 *, 0x3E) = 0;
+    M2C_FIELD(arg0, s16 *, 0x40) = 0;
+    settleScriptSlot(arg0);
 }

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80054FF8();                            /* extern */
 M2C_UNK releaseObjectResources();                            /* extern */
-M2C_UNK func_800554A4();                            /* extern */
+M2C_UNK resetRacerScriptState();                            /* extern */
 M2C_UNK func_800556B8();                            /* extern */
 M2C_UNK func_80055C74();                            /* extern */
 M2C_UNK func_800560E0();                            /* extern */
@@ -34,7 +34,7 @@ M2C_UNK func_800560E0();                            /* extern */
         releaseObjectResources();
         return;
     case 7:
-        func_800554A4();
+        resetRacerScriptState();
         return;
     case 8:
         func_800556B8();

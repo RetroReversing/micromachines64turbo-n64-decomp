@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 buildTrackVisibilityBounds(s32 *, s16, void *);      /* extern */
-s32 func_80049A2C(void *);                      /* extern */
+s32 freeBoundsNodeChain(void *);                      /* extern */
 s32 isObjectOffScreen(s32 *, void *);               /* extern */
 s32 applyViewportTransform(s32 *, s32 *, void *); /* extern */
 s32 resetObjectListFlags(void *);                      /* extern */
@@ -131,13 +131,13 @@ extern s32 D_8013289C;
             }
             if (D_800B37D0 != 0)
             {
-                func_80049A2C(pendingObjectList);
+                freeBoundsNodeChain(pendingObjectList);
                 pendingObjectList = NULL;
                 resetObjectListFlags(visibleObjectList);
             }
             else
             {
-                func_80049A2C(visibleObjectList);
+                freeBoundsNodeChain(visibleObjectList);
                 visibleObjectList = pendingObjectList;
                 pendingObjectList = NULL;
             }

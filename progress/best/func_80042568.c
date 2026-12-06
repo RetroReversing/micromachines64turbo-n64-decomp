@@ -38,7 +38,7 @@ extern u16 D_800B2D14;
 extern u8 D_800B2D20;
 extern u8 D_800B2D40;
 extern M2C_UNK racerSegmentRanges;
-extern M2C_UNK D_800B3022;
+extern M2C_UNK gRacerSegmentEnds;
 extern s16 D_800B31B4;
 extern u8 D_800BD914;
 extern s32 D_80125024;
@@ -518,13 +518,13 @@ next_object:
             temp_s0_16 = var_s3_5 * 4;
             *((u16 *)((s8 *)&racerSegmentRanges + temp_s0_16)) = (s16) (u8) sp1B;
             func_800477C8(&sp1B, temp_s2_27, 1);
-            *((u16 *)((s8 *)&D_800B3022 + temp_s0_16)) = (s16) (u8) sp1B;
+            *((u16 *)((s8 *)&gRacerSegmentEnds + temp_s0_16)) = (s16) (u8) sp1B;
             var_s3_5 += 1;
             var_s2_8 = temp_s2_27 + 1;
         } while (var_s3_5 < (s32) (u16) D_800B31B4);
     }
 #define SORT_KEY(off) M2C_FIELD(&racerSegmentRanges, volatile u16 *, (off))
-#define SORT_VALUE(off) M2C_FIELD(&D_800B3022, volatile u16 *, (off))
+#define SORT_VALUE(off) M2C_FIELD(&gRacerSegmentEnds, volatile u16 *, (off))
     {
         s32 count = (u16)D_800B31B4;
         s32 guard = count - 1;
@@ -555,7 +555,7 @@ next_object:
     }
     temp_v0_5 = (u16) D_800B31B4 * 4;
     *((u16 *)((s8 *)&racerSegmentRanges + temp_v0_5)) = 0xFFFF;
-    *((u16 *)((s8 *)&D_800B3022 + temp_v0_5)) = 0xFFFF;
+    *((u16 *)((s8 *)&gRacerSegmentEnds + temp_v0_5)) = 0xFFFF;
     D_800B31B4 = (u16) D_800B31B4 + 1;
     func_800477C8(&sp26, var_s2_8, 2);
     sp26 = readLittleEndianBytes(&sp26, 2);
