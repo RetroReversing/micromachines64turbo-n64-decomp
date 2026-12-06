@@ -12,17 +12,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800E45B8(void *, void *);                  /* extern */
+s32 stepCameraChannel(void *, void *);                  /* extern */
 
-void updateCameraChannels(void *arg0) {
-    M2C_FIELD(arg0, u16 *, 0xBC) = (u16) (M2C_FIELD(arg0, u16 *, 0xBC) + 1);
-    if (M2C_FIELD(arg0, u8 *, 0x90) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x70) = func_800E45B8(arg0 + 0x80, arg0);
+/* Advances the camera's frame counter, then steps each of the three camera channels that is enabled, storing each channel's result in the camera. */ void updateCameraChannels(void *camera) {
+    M2C_FIELD(camera, u16 *, 0xBC) = (u16) (M2C_FIELD(camera, u16 *, 0xBC) + 1);
+    if (M2C_FIELD(camera, u8 *, 0x90) != 0) {
+        M2C_FIELD(camera, s32 *, 0x70) = stepCameraChannel(camera + 0x80, camera);
     }
-    if (M2C_FIELD(arg0, u8 *, 0xA4) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x10) = func_800E45B8(arg0 + 0x94, arg0);
+    if (M2C_FIELD(camera, u8 *, 0xA4) != 0) {
+        M2C_FIELD(camera, s32 *, 0x10) = stepCameraChannel(camera + 0x94, camera);
     }
-    if (M2C_FIELD(arg0, u8 *, 0xB8) != 0) {
-        M2C_FIELD(arg0, s32 *, 0x6C) = func_800E45B8(arg0 + 0xA8, arg0);
+    if (M2C_FIELD(camera, u8 *, 0xB8) != 0) {
+        M2C_FIELD(camera, s32 *, 0x6C) = stepCameraChannel(camera + 0xA8, camera);
     }
 }
