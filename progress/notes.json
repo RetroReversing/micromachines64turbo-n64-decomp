@@ -1923,6 +1923,22 @@
   "score_after": 8
  },
  {
+  "function": "initRaceSlotLayout",
+  "text": "mm-h2 (Haiku): saved best 5 stays at 5. Single differing row: first store of the loop, `addu $v1,$v1,$a0` (global load first) in the target, ours `addu $v1,$a0,$v1` (shifted index first). Tried, all 5 or worse: operand swap in source (5), (u32)/(u8) casts of either operand (5), (s8 *) cast of the sum (5), local pointer for the global (5), const/u32 locals for the stride (25/755), shift `<< 4` in stmt 1 (285, sll hoisted above the lui), offset locals (635-640). Profiles: gcc-2.7.2-kmc -mips2 -O1 (5), sn-n64-272-0001 -mips2 -O1 (5), sn-n64-272-0001 -mips3 -O2 (1345), gcc-2.8.1-pm (205-2825), sn-n64-272-0004/0006, sn-n64-281 (660+). Function profile is -O1 (not -O2). Finding: the expression `GLOBAL + (i * 16)` is expanded with the shifted index as the first operand; the library families (prove_chain all, 161 children) find no child under 5. Gap for the permuter: a sum whose first operand is a global load and second a shift by a power-of-two, emitted in the other operand order without a stride local.",
+  "by": "manual-f67c7d6d6802481a",
+  "created_at": 1795700184.88516,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
+  "function": "initRaceSlotLayout",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Plateau at 5: one operand-order row in the first store (see the note).",
+  "by": "manual-f67c7d6d6802481a",
+  "created_at": 1795700188.331629,
+  "score_before": 5,
+  "score_after": 5
+ },
+ {
   "function": "transformPointByPose",
   "text": "[Released without compiling it once; notes not checked by a compile.] Stopped at score 8 (frame rows only). See the earlier hand-off note.",
   "by": "manual-1992539e111f4fb5",
@@ -2091,6 +2107,22 @@
   "created_at": 1795700611.181438,
   "score_before": 20,
   "score_after": 20
+ },
+ {
+  "function": "recycleListNode",
+  "text": "mm-h4 (Haiku): saved best 80: a free-list unlink with do-while fences. Clean while rewrite gives 400 (the target enters the loop test with a0-xor computed in the first iteration, and its loop body loads before the pointer step). Keeping the fence is required: removing it gives 400, with the loop variable 445, the temp removed 105. Fence placements (inside the load, around the xor) all 80 or 445. Remaining rows: lw into v0 vs a2 at the loop head (register rows, the loop shape). Profiles: see trials.",
+  "by": "manual-e42a5383357d4359",
+  "created_at": 1795700735.0907362,
+  "score_before": 80,
+  "score_after": 80
+ },
+ {
+  "function": "recycleListNode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stuck at 80: loop-head register rows, see note.",
+  "by": "manual-e42a5383357d4359",
+  "created_at": 1795700735.2679691,
+  "score_before": 80,
+  "score_after": 80
  },
  {
   "function": "func_800EB1F4",
@@ -3816,6 +3848,22 @@
   "score_after": 30
  },
  {
+  "function": "recycleListNode",
+  "text": "Small-model attempt at func_80068BF8: 2 tries.\n  best 400 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 400 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 400 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 400 under sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O1\n  best 710 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 840 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nTried: clean while loop without the fence (400, first block lw lands in a2, not v0); reordered first block with the fence (515). Saved best stays at 80: the target's first block loads into v0 and copies to a2 before a j into the loop test; ours coalesces the load into a2. Fence-free forms all lose. Not solved.",
+  "by": "manual-0789a1b44ed84f83",
+  "created_at": 1795791351.849965,
+  "score_before": 80,
+  "score_after": 80
+ },
+ {
+  "function": "recycleListNode",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80068BF8: 2 tries.\n  best 400 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 400 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 400 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 400 under sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O1\n  best 710 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 840 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nTried: clean while loop without the fence (400, first block lw lands in a2, not v0); reordered first block with the fence (515). Saved best stays at 80: the target's first block loads into v0 and copies to a2 before a j into the loop test; ours coalesces the load into a2. Fence-free forms all lose. Not solved.",
+  "by": "manual-0789a1b44ed84f83",
+  "created_at": 1795791352.655961,
+  "score_before": 80,
+  "score_after": 80
+ },
+ {
   "function": "assignRacerPlaces",
   "text": "Small-model attempt at func_8003F5CC: 2 tries.\n  best 628 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 643 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 798 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 803 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3500 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved 435 under own profile. Clean nested-loop rewrite from the target's branches scores 628: rows are the body (store widths, record pointer) and an extra saved register $s5 (the array base kept in a second register; the target keeps it in $s4 with the constant 1 in $s3). Tried a u8 record base cast: no change.",
   "by": "manual-23802257ae6740b1",
@@ -4916,6 +4964,15 @@
   "score_before": 5,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:cc04962742db24abaeaf0664c9897bab511b609853fe6e7fdea86350a0b28c14"
+ },
+ {
+  "function": "clearPadErrorBits",
+  "text": "Improved inherited best 180 -> 70 (33 instructions, only 14 register-allocation rows differ). Key fix: keep the reloaded `temp_v1 = *temp_a0;` in a variable after `var_v0 = temp_v1 & 0x300`, and write the final store as `*temp_a0 = temp_v1 & 0xFDFF;` instead of `*temp_a0 &= 0xFDFF;`; this removes the extra lhu and makes all instruction opcodes/order match. Remaining register mapping target=>ours: counter a1=>a2, D_8009B750 base t1=>t2, const 0x300 a2=>t1, var_v0 v0=>a1. Tried with no change: declaration reorder (var_a1 first), try_local_repairs allocation_schedule_bridge/loop_weight_scope, direct `D_8009B750` expression (much worse, 515), clean for-loop rewrite (1455). Saved best revision d3c11f276f6f3ef7a2de.\ndeclaration reorder, loop_weight fences, direct D_8009B750 (all unchanged at 70 or worse)\nall 33 opcodes and operands match; only register assignment differs in 14 rows",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795892036.770587,
+  "score_before": 180,
+  "score_after": 70,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:8f69b55d120addd327fdd879a24676ab291e48cd19a13302ae105ccfeae2b264"
  },
  {
   "function": "multiplyMatrix3x3",
@@ -9032,6 +9089,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:da4e419210abdf636821154c8ed1bfc37c96681300f6fe1af8c30d9e4edf72b6"
  },
  {
+  "function": "recycleListNode",
+  "text": "Linked-list removal from a singly linked list (next at offset 0) then push onto a global list. Target structure: if arg0 != 0, if head D_800BDB94 == arg0 then head = arg0->next; else a1=head, a2=a1->next, loop while ((a2 ^ arg0) != 0) & (a1 != 0) { a1 = a2; a2 = a1->next }, then if a1 != 0: a1->next = arg0->next. Finally arg0->next = D_800BDB90; D_800BDB90 = arg0. Two C shapes tried: `while (cur != arg0 && prev != NULL)` scored 400 (87.8%), and `while ((diff != 0) & (prev != NULL))` with diff = (s32)cur ^ (s32)arg0 also scored 400; the difference is the missing pre-loop block `lw $v0,0($a1); move $a2,$v0; j cond; xor $v0,$v0,$a0`, so the loop is entered through a jump to the condition rather than tested first. Next step: write the loop as a do-while whose body reads `cur = prev->next` before the test so GCC emits the jump-to-condition layout, then check the 3 missing instructions again. Saved best 75 is from an earlier attempt and was not reverified here.",
+  "by": "claude-haiku-2",
+  "created_at": 1795917264.345511,
+  "score_before": 400,
+  "score_after": 400,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aa1ec88e473613439f01eb35c3096ef7dd74926418e9912600d5c24f098755c8"
+ },
+ {
   "function": "stringsEqual",
   "text": "Restarted from a clean version of the draft (no do-while wrappers). It scores 40 (98.8%): the instructions match, only register choice differs. Target keeps arg0 in $s1 and arg1 in $s2. Both the arg0-named-s1 and arg0-named-s2 spellings give 40, so renaming alone doesn't fix it. Saved best 15 came from the do-while-wrapped draft, which the prior agent noted is load-bearing for register choice. Next step: restore the saved 15 candidate and add a single `s32 temp_s0` before the first call, or try to assign the loop pointers in the do/while order from the saved best.",
   "by": "claude-haiku-1",
@@ -9616,6 +9682,15 @@
   "score_before": 130,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b8f4d92371d4b0aa8a8197f34b65971ea46f5faf8b43efd25f71402362a78ef7"
+ },
+ {
+  "function": "recycleListNode",
+  "text": "Matched revision 3a20fad64f274c4dbc0d using a one-pointer Node struct (next at offset 0) and the func_800CEA20 donor's direct loop condition: while ((cur->next != arg0) & (cur != NULL)). Bitwise &, not logical &&, is required for the target sltu/sltu/and/bnel sequence.",
+  "by": "opencode-hungerg-free-1",
+  "created_at": 1795918250.745316,
+  "score_before": 400,
+  "score_after": 0,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aa1ec88e473613439f01eb35c3096ef7dd74926418e9912600d5c24f098755c8"
  },
  {
   "function": "stepSlotMenuState",
@@ -24013,7 +24088,7 @@
   "score_after": 430
  },
  {
-  "function": "func_800866CC",
+  "function": "readRandomOffsetByte",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1757 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (12 of its 12 nearest matched neighbours were built with it), 2423 under its own settings (the saved C: 1738); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795831144.54186,
@@ -56695,78 +56770,12 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
  },
  {
-  "function": "clearPadErrorBits",
-  "text": "Improved inherited best 180 -> 70 (33 instructions, only 14 register-allocation rows differ). Key fix: keep the reloaded `temp_v1 = *temp_a0;` in a variable after `var_v0 = temp_v1 & 0x300`, and write the final store as `*temp_a0 = temp_v1 & 0xFDFF;` instead of `*temp_a0 &= 0xFDFF;`; this removes the extra lhu and makes all instruction opcodes/order match. Remaining register mapping target=>ours: counter a1=>a2, D_8009B750 base t1=>t2, const 0x300 a2=>t1, var_v0 v0=>a1. Tried with no change: declaration reorder (var_a1 first), try_local_repairs allocation_schedule_bridge/loop_weight_scope, direct `D_8009B750` expression (much worse, 515), clean for-loop rewrite (1455). Saved best revision d3c11f276f6f3ef7a2de.\ndeclaration reorder, loop_weight fences, direct D_8009B750 (all unchanged at 70 or worse)\nall 33 opcodes and operands match; only register assignment differs in 14 rows",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795892036.770587,
-  "score_before": 180,
-  "score_after": 70,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:8f69b55d120addd327fdd879a24676ab291e48cd19a13302ae105ccfeae2b264"
- },
- {
-  "function": "initRaceSlotLayout",
-  "text": "mm-h2 (Haiku): saved best 5 stays at 5. Single differing row: first store of the loop, `addu $v1,$v1,$a0` (global load first) in the target, ours `addu $v1,$a0,$v1` (shifted index first). Tried, all 5 or worse: operand swap in source (5), (u32)/(u8) casts of either operand (5), (s8 *) cast of the sum (5), local pointer for the global (5), const/u32 locals for the stride (25/755), shift `<< 4` in stmt 1 (285, sll hoisted above the lui), offset locals (635-640). Profiles: gcc-2.7.2-kmc -mips2 -O1 (5), sn-n64-272-0001 -mips2 -O1 (5), sn-n64-272-0001 -mips3 -O2 (1345), gcc-2.8.1-pm (205-2825), sn-n64-272-0004/0006, sn-n64-281 (660+). Function profile is -O1 (not -O2). Finding: the expression `GLOBAL + (i * 16)` is expanded with the shifted index as the first operand; the library families (prove_chain all, 161 children) find no child under 5. Gap for the permuter: a sum whose first operand is a global load and second a shift by a power-of-two, emitted in the other operand order without a stride local.",
-  "by": "manual-f67c7d6d6802481a",
-  "created_at": 1795700184.88516,
-  "score_before": 5,
-  "score_after": 5
- },
- {
-  "function": "initRaceSlotLayout",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Plateau at 5: one operand-order row in the first store (see the note).",
-  "by": "manual-f67c7d6d6802481a",
-  "created_at": 1795700188.331629,
-  "score_before": 5,
-  "score_after": 5
- },
- {
-  "function": "recycleListNode",
-  "text": "mm-h4 (Haiku): saved best 80: a free-list unlink with do-while fences. Clean while rewrite gives 400 (the target enters the loop test with a0-xor computed in the first iteration, and its loop body loads before the pointer step). Keeping the fence is required: removing it gives 400, with the loop variable 445, the temp removed 105. Fence placements (inside the load, around the xor) all 80 or 445. Remaining rows: lw into v0 vs a2 at the loop head (register rows, the loop shape). Profiles: see trials.",
-  "by": "manual-e42a5383357d4359",
-  "created_at": 1795700735.0907362,
-  "score_before": 80,
-  "score_after": 80
- },
- {
-  "function": "recycleListNode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Stuck at 80: loop-head register rows, see note.",
-  "by": "manual-e42a5383357d4359",
-  "created_at": 1795700735.2679691,
-  "score_before": 80,
-  "score_after": 80
- },
- {
-  "function": "recycleListNode",
-  "text": "Small-model attempt at func_80068BF8: 2 tries.\n  best 400 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 400 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 400 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 400 under sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O1\n  best 710 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 840 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nTried: clean while loop without the fence (400, first block lw lands in a2, not v0); reordered first block with the fence (515). Saved best stays at 80: the target's first block loads into v0 and copies to a2 before a j into the loop test; ours coalesces the load into a2. Fence-free forms all lose. Not solved.",
-  "by": "manual-0789a1b44ed84f83",
-  "created_at": 1795791351.849965,
-  "score_before": 80,
-  "score_after": 80
- },
- {
-  "function": "recycleListNode",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80068BF8: 2 tries.\n  best 400 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 400 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 400 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 400 under sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O1\n  best 710 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 840 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nTried: clean while loop without the fence (400, first block lw lands in a2, not v0); reordered first block with the fence (515). Saved best stays at 80: the target's first block loads into v0 and copies to a2 before a j into the loop test; ours coalesces the load into a2. Fence-free forms all lose. Not solved.",
-  "by": "manual-0789a1b44ed84f83",
-  "created_at": 1795791352.655961,
-  "score_before": 80,
-  "score_after": 80
- },
- {
-  "function": "recycleListNode",
-  "text": "Linked-list removal from a singly linked list (next at offset 0) then push onto a global list. Target structure: if arg0 != 0, if head D_800BDB94 == arg0 then head = arg0->next; else a1=head, a2=a1->next, loop while ((a2 ^ arg0) != 0) & (a1 != 0) { a1 = a2; a2 = a1->next }, then if a1 != 0: a1->next = arg0->next. Finally arg0->next = D_800BDB90; D_800BDB90 = arg0. Two C shapes tried: `while (cur != arg0 && prev != NULL)` scored 400 (87.8%), and `while ((diff != 0) & (prev != NULL))` with diff = (s32)cur ^ (s32)arg0 also scored 400; the difference is the missing pre-loop block `lw $v0,0($a1); move $a2,$v0; j cond; xor $v0,$v0,$a0`, so the loop is entered through a jump to the condition rather than tested first. Next step: write the loop as a do-while whose body reads `cur = prev->next` before the test so GCC emits the jump-to-condition layout, then check the 3 missing instructions again. Saved best 75 is from an earlier attempt and was not reverified here.",
-  "by": "claude-haiku-2",
-  "created_at": 1795917264.345511,
-  "score_before": 400,
-  "score_after": 400,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aa1ec88e473613439f01eb35c3096ef7dd74926418e9912600d5c24f098755c8"
- },
- {
-  "function": "recycleListNode",
-  "text": "Matched revision 3a20fad64f274c4dbc0d using a one-pointer Node struct (next at offset 0) and the func_800CEA20 donor's direct loop condition: while ((cur->next != arg0) & (cur != NULL)). Bitwise &, not logical &&, is required for the target sltu/sltu/and/bnel sequence.",
-  "by": "opencode-hungerg-free-1",
-  "created_at": 1795918250.745316,
-  "score_before": 400,
-  "score_after": 0,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aa1ec88e473613439f01eb35c3096ef7dd74926418e9912600d5c24f098755c8"
+  "function": "func_80051E08",
+  "text": "Rechecked 160. Exhaustive single-step library search judged 149 without improvement; 15 combined bounds/temp patches best 190. Nearby KMC -g gave 2165, SN0001 -g 765, disabling PM delay slots 3970. Remaining diffs: entry X load register, second loop bounds/registers and first delay slot, and PM epilogue. No reason to change the applied profile on this evidence.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796545392.164767,
+  "score_before": 160,
+  "score_after": 160,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:88021c7d48b453cb09d7758d7cbb274998eac9289aec97d2f44c281b3bc14088"
  }
 ]

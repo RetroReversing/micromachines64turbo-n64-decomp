@@ -12,17 +12,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK *D_800BDB90;
-extern M2C_UNK *D_800BDB94;
+extern M2C_UNK *freeNodeList;
+extern M2C_UNK *activeNodeList;
 
 M2C_UNK *allocPoolNode(void) {
     M2C_UNK *temp_v1;
 
-    temp_v1 = D_800BDB90;
+    temp_v1 = freeNodeList;
     if (temp_v1 != NULL) {
-        D_800BDB90 = *temp_v1;
-        *temp_v1 = D_800BDB94;
-        D_800BDB94 = temp_v1;
+        freeNodeList = *temp_v1;
+        *temp_v1 = activeNodeList;
+        activeNodeList = temp_v1;
     }
     return temp_v1;
 }

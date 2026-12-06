@@ -23,9 +23,10 @@ typedef struct {
     u8 mB9;
 } Rec_func_800866CC_arg0;
 
-u8 *func_800866CC(void *arg0, u8 *arg1) {
+/* Stores a random value below the first command byte plus the second command byte into obj+0xB9, and returns the advanced command pointer. */
+u8 *readRandomOffsetByte(void *obj, u8 *cmd) {
 
-    (((Rec_func_800866CC_arg0 *) arg0)->mB9) = randomIntBelow(*arg1++);
-    (((Rec_func_800866CC_arg0 *) arg0)->mB9) = (u8) ((((Rec_func_800866CC_arg0 *) arg0)->mB9) + *arg1++);
-    return arg1;
+    (((Rec_func_800866CC_arg0 *) obj)->mB9) = randomIntBelow(*cmd++);
+    (((Rec_func_800866CC_arg0 *) obj)->mB9) = (u8) ((((Rec_func_800866CC_arg0 *) obj)->mB9) + *cmd++);
+    return cmd;
 }

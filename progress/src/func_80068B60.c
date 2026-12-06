@@ -2,8 +2,8 @@
 extern char D_800BDA00[];
 extern char D_800BDA14[];
 extern u8 D_800BDB7C[];
-extern s32 *D_800BDB90;
-extern s32 D_800BDB94;
+extern s32 *freeNodeList;
+extern s32 activeNodeList;
 
 void func_80068B60(void) {
     s32 *__base_D_800BDB7C;
@@ -20,6 +20,6 @@ do {
     } while (var_a0 < 0x13);
     __base_D_800BDB7C = D_800BDB7C;
     (*__base_D_800BDB7C) = 0;
-    D_800BDB90 = D_800BDB7C - 0x17C;
-    D_800BDB94 = 0;
+    freeNodeList = D_800BDB7C - 0x17C;
+    activeNodeList = 0;
 }

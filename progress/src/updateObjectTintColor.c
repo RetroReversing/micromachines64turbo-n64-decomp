@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 vec2Length();
-extern void *D_800BDB94;
+extern void *activeNodeList;
 
 /* Sums a distance-weighted tint from the object list around the origin, then adds it to the object's three base colour bytes, clamped to 0xFF. */ void updateObjectTintColor(void *arg0, void *arg1, void *arg2) {
     s16 colorR;
@@ -30,7 +30,7 @@ extern void *D_800BDB94;
 
     baseScale = 0x1000;
     tintSum = 0;
-    obj = D_800BDB94;
+    obj = activeNodeList;
     originX = M2C_FIELD(arg0, s16 *, 0) + M2C_FIELD(arg2, s16 *, 0);
     originY = M2C_FIELD(arg0, s16 *, 2) + M2C_FIELD(arg2, s16 *, 2);
     while (obj != NULL) {
