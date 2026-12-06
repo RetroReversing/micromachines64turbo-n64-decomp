@@ -2,7 +2,7 @@ s32 isMenuAnimRunning();
 s16 getHudSlotValue();
 s32 startMenuAnim();
 s32 setHudElementPos();
-s32 func_800F5CD0_code_800F4F08();
+s32 addPlayerCounter();
 s32 updateRaceHudStandings();
 s32 func_800F6230_code_800F4F08();
 s32 func_800F6910();
@@ -64,11 +64,11 @@ inline static u32 inline_fn(s8 *arg0)
             {
               if (shownCount == 0)
               {
-                func_800F5CD0_code_800F4F08(*((s8 *) (((s8 *) raceHudBase) + 0x84E)), 1, 1);
+                addPlayerCounter(*((s8 *) (((s8 *) raceHudBase) + 0x84E)), 1, 1);
               }
               else
               {
-                func_800F5CD0_code_800F4F08(*((s8 *) (((s8 *) raceHudBase) + 0x84E)), 1, 0);
+                addPlayerCounter(*((s8 *) (((s8 *) raceHudBase) + 0x84E)), 1, 0);
               }
               shownCount += 1;
               *((s8 *) (((s8 *) raceHudBase) + 0x84F)) = 3;

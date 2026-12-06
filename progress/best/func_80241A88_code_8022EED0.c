@@ -75,7 +75,7 @@ void func_80241A88_code_8022EED0(void) {
     s32 var_s5;
     s32 temp_a2;
     s32 var_a2;
-#define var_s2_2 var_s2
+#define var_s2_2 var_s1
     u8 var_s2_3;
     s32 var_v0;
     s8 *temp_s0_2;
