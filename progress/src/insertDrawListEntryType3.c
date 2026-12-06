@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 s32 insertDrawListEntry(M2C_UNK);                         /* extern */
 
-/* Adds a type-3 entry to the draw list and returns its index as a byte, or 0xFD when the list is full. */ s32 insertDrawListEntryType3(void) {
+s32 insertDrawListEntryType3(void) {
     return insertDrawListEntry(3) & 0xFF;
 }
