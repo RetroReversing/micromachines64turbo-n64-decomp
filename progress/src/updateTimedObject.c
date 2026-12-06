@@ -17,23 +17,23 @@ M2C_UNK func_8006EA1C(s32, M2C_UNK);                /* extern */
 M2C_UNK freeObject(void *);                      /* extern */
 extern u8 D_8010045E;
 
-void func_800D960C(void *arg0) {
-    u16 temp_v1;
+/* Per-frame update for a timed object: steps its phase counter, drives its effect while the counter runs, and frees the object when the counter reaches zero. */ void updateTimedObject(void *obj) {
+    u16 prevTimer;
 
     if ((u8) D_8010045E < 0xD2U) {
         D_8010045E += 6;
-        func_8006EA0C(M2C_FIELD(arg0, s32 *, 0x4C), D_8010045E);
+        func_8006EA0C(M2C_FIELD(obj, s32 *, 0x4C), D_8010045E);
     } else {
         D_8010045E = 0x96;
-        M2C_FIELD(arg0, u16 *, 0x50) = 0xAU;
+        M2C_FIELD(obj, u16 *, 0x50) = 0xAU;
     }
-    if (M2C_FIELD(arg0, u16 *, 0x50) == 0xA) {
-        func_8006EA1C(M2C_FIELD(arg0, s32 *, 0x4C), 0x45);
+    if (M2C_FIELD(obj, u16 *, 0x50) == 0xA) {
+        func_8006EA1C(M2C_FIELD(obj, s32 *, 0x4C), 0x45);
     }
-    temp_v1 = M2C_FIELD(arg0, u16 *, 0x50);
-    M2C_FIELD(arg0, u16 *, 0x50) = (u16) (temp_v1 - 1);
-    if (temp_v1 == 0) {
+    prevTimer = M2C_FIELD(obj, u16 *, 0x50);
+    M2C_FIELD(obj, u16 *, 0x50) = (u16) (prevTimer - 1);
+    if (prevTimer == 0) {
         D_8010045E = 0xA;
-        freeObject(arg0);
+        freeObject(obj);
     }
 }

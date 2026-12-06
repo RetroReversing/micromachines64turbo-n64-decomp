@@ -29,7 +29,7 @@ M2C_UNK updateTrackMarkerMotion(void *);                      /* extern */
 M2C_UNK updateVehicleMotionEffect(void *);                      /* extern */
 M2C_UNK updateOrbitingObject(void *);                      /* extern */
 M2C_UNK func_800D8CB0(void *);                      /* extern */
-M2C_UNK func_800D960C(void *);                      /* extern */
+M2C_UNK updateTimedObject(void *);                      /* extern */
 M2C_UNK updateRotatingMarker(void *);                      /* extern */
 extern u8 gBlinkPhase;
 extern u8 gBlinkCounter;
@@ -130,7 +130,7 @@ void updateObjectList(void) {
                 obj = nextObj;
                 break;
             case 25:
-                func_800D960C(obj);
+                updateTimedObject(obj);
                 obj = nextObj;
                 break;
             case 28:
