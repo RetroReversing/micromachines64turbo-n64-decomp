@@ -19,45 +19,45 @@ extern u8 D_800BBE12;
 extern s32 menuTransitionIndex;
 extern s32 D_80228370;
 
-s32 func_8022438C_code_80222D60(void)
+/* Runs one frame of the menu state machine: moves the cursor, confirms or backs out, and starts the matching menu animation. */ s32 updateMenuNavigation(void)
 {
-    s32 s1;
-    s32 s2;
-    s32 s3;
-    s32 t;
-    s32 xv;
-    s32 mv;
-    s32 vz;
-    s32 vy;
-    s32 vw;
-    s32 v;
-    s32 pv;
+    s32 pressedButtons;
+    s32 canAct;
+    s32 stickDir;
+    s32 buttonState;
+    s32 changedButtons;
+    s32 currentButtons;
+    s32 leftPressed;
+    s32 rightPressed;
+    s32 confirmPressed;
+    s32 menuState;
+    s32 raceState;
     u8 *p;
     u8 *q;
 
-    t = func_800684A0();
-    s1 = t;
-    xv = s1 ^ D_80228370;
-    mv = s1 & 0xFFFF;
-    D_80228370 = mv;
-    s1 = xv & mv;
-    s3 = func_80068454();
-    s2 = func_80223D2C_code_80222D60();
+    buttonState = func_800684A0();
+    pressedButtons = buttonState;
+    changedButtons = pressedButtons ^ D_80228370;
+    currentButtons = pressedButtons & 0xFFFF;
+    D_80228370 = currentButtons;
+    pressedButtons = changedButtons & currentButtons;
+    stickDir = func_80068454();
+    canAct = func_80223D2C_code_80222D60();
 
-    v = D_800BBE0E;
-    if (v == 1) {
+    menuState = D_800BBE0E;
+    if (menuState == 1) {
         goto case1;
     }
-    if (v < 2) {
-        if (v == 0) {
+    if (menuState < 2) {
+        if (menuState == 0) {
             goto case0;
         }
         return 0;
     }
-    if (v == 2) {
+    if (menuState == 2) {
         goto case2;
     }
-    if (v == 3) {
+    if (menuState == 3) {
         goto case3;
     }
     return 0;
@@ -70,7 +70,7 @@ case0:
     if (isMenuAnimRunning(p[1]) & 0xFF) {
         return 0;
     }
-    if (!(s2 & 0xFF)) {
+    if (!(canAct & 0xFF)) {
         return 0;
     }
     p[-2] = 1;
@@ -96,41 +96,41 @@ case1:
             }
         }
     }
-    vz = s1 & 0x800;
-    if ((vz | (s3 & 1)) != 0) {
-        u8 *p_a1;
-        p_a1 = &D_800BBE0F;
-        if (p_a1[0] != 0) {
+    leftPressed = pressedButtons & 0x800;
+    if ((leftPressed | (stickDir & 1)) != 0) {
+        u8 *cursorPtr;
+        cursorPtr = &D_800BBE0F;
+        if (cursorPtr[0] != 0) {
             playSfx(0);
-            p_a1[0] = p_a1[0] - 1;
+            cursorPtr[0] = cursorPtr[0] - 1;
         }
     }
-    vy = s1 & 0x400;
-    if ((vy | (s3 & 2)) != 0) {
-        u8 *p_a2;
-        p_a2 = &D_800BBE0F;
-        if (p_a2[0] < 6) {
+    rightPressed = pressedButtons & 0x400;
+    if ((rightPressed | (stickDir & 2)) != 0) {
+        u8 *cursorPtr2;
+        cursorPtr2 = &D_800BBE0F;
+        if (cursorPtr2[0] < 6) {
             playSfx(0);
-            p_a2[0] = p_a2[0] + 1;
+            cursorPtr2[0] = cursorPtr2[0] + 1;
         }
     }
-    vw = s1 & 0x9000;
-    if (vw != 0) {
-        u8 *p_a3;
+    confirmPressed = pressedButtons & 0x9000;
+    if (confirmPressed != 0) {
+        u8 *confirmPtr;
         u8 *state = gameState;
-        p_a3 = &D_800BBE0F;
-        state[0x2950] = p_a3[0];
-        { u8 *__fence_p_a3; do { __fence_p_a3 = p_a3; } while (0); __fence_p_a3[-1] = 2; }
-        startMenuAnim(p_a3 + 3, 3, 0xF, 0, 0x1666, 0, 1);
+        confirmPtr = &D_800BBE0F;
+        state[0x2950] = confirmPtr[0];
+        { u8 *__fence_p_a3; do { __fence_p_a3 = confirmPtr; } while (0); __fence_p_a3[-1] = 2; }
+        startMenuAnim(confirmPtr + 3, 3, 0xF, 0, 0x1666, 0, 1);
         playSfx(0xA);
         playSfx(6);
     }
-    if (s1 & 0x4000) {
-        u8 *p_a4;
-        p_a4 = &D_800BBE0E;
-        p_a4[0] = 2;
+    if (pressedButtons & 0x4000) {
+        u8 *backPtr;
+        backPtr = &D_800BBE0E;
+        backPtr[0] = 2;
         raiseMenuConfirmFlag();
-        startMenuAnim(p_a4 + 4, 3, 0xF, 0, 0x1666, 0, 1);
+        startMenuAnim(backPtr + 4, 3, 0xF, 0, 0x1666, 0, 1);
         playSfx(0xA);
         return 0;
     }
@@ -156,14 +156,14 @@ case3:
     if (isMenuAnimRunning(p[1]) & 0xFF) {
         return 0;
     }
-    if (!(s2 & 0xFF)) {
+    if (!(canAct & 0xFF)) {
         return 0;
     }
     if (getMenuConfirmFlag() & 0xFF) {
         return 1;
     }
-    pv = ((u8 *)gameState)[0x70];
-    switch (pv) {
+    raceState = ((u8 *)gameState)[0x70];
+    switch (raceState) {
         case 4:
             menuTransitionIndex = 0xC;
             break;
