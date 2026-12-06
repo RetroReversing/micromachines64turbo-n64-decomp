@@ -50749,129 +50749,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
  },
  {
-  "function": "runSequenceStep",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. Claimed and released in this session with no compile. The saved draft fails to compile as shipped (D_80125280, D_80093268 and D_800B8640 are reported undeclared). It is a 2008-byte function with a 17-case switch over the byte at D_80095ED0 indexed by D_800B8564 (stride 0xA), plus loops over 8 slots of D_802081A8 (stride 0x270). Next step: fix the declarations so the draft compiles, then match the jump-table cases one at a time, starting with the simplest (case 14, a single call with 0x80).",
-  "by": "claude-haiku-3",
-  "created_at": 1795916696.976106,
-  "score_before": 2380,
-  "score_after": 2380
- },
- {
-  "function": "runSequenceStep",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me. 2008-byte function, so it needs a full rewrite. The inherited candidate fails to compile on undeclared D_80125280, D_80093268 and D_800B8640. Its declarations are partly wrong: D_80093264 is an array, D_800B8584 is a struct array with stride 8, and D_802081A8 is indexed with stride 0x270. Structure: a 17-case switch on the s16 at D_80095ED0 + idx*0xA, where idx = D_800B8564++ (case 0 returns early; cases 2/3/5/6 loop over 8 slots of D_802081A8). Next step: fix the externs, then write the switch with explicit gotos per case before tuning registers.",
-  "by": "claude-haiku-7",
-  "created_at": 1795946185.019923,
-  "score_before": 2380,
-  "score_after": 2380
- },
- {
-  "function": "runSequenceStep",
-  "text": "Not matched. Left saved best 2380 as is; my one compile of a stub with the declarations fixed scored 48480, so I did not keep it (saved_best is the starting point). The inherited draft's undeclared symbols (D_80125280, D_80093268, D_800B8640) are fixed by declaring them extern as in its header, and the declarations for D_80093264 (s32 array), D_800B8584 (8-byte-stride struct array) and D_802081A8 (0x270 stride) are the ones to check. Target is 502 instructions, so this needs a full rewrite from the assembly, not tuning. Next step: start from saved_best, rebuild the 17-case switch on the byte at D_80095ED0 (stride 0xA, D_800B8564 index) with the case bodies taken from the target, and keep the struct stride/offsets fixed before any register work.",
-  "by": "claude-haiku-1",
-  "created_at": 1795952380.735816,
-  "score_before": 2380,
-  "score_after": 2380,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:877d13cf7acbf5b1ff0679b8094f7d977ba482a6abd062bf3864d0c2f4d1f950"
- },
- {
-  "function": "runSequenceStep",
-  "text": "Rechecked current candidate (revision d7378206f26618de0121; saved best f1bdf73d125bc11ec3ec) at score 2380 (95.2%, 500 vs 502 insns); no improvement. Remaining diff is dominated by regalloc/statement order, not logic. Concrete non-regalloc differences: (1) target loads the D_80093264 flag as `lui $v1,%hi; lw $v1,%lo($v1); bnel $v1,$a1` while ours emits `lui $a2; addiu $a2,%lo; lw $v0,($a2); bnel $v0,...`; (2) case 5 tail target reloads sp20 as `lw $a0,0x20($sp); lw $a1,0x24($sp); lw $a2,0x28($sp)` (plus `lh $v0,8($s3); sw $v0,0x10($sp)`) while ours emits `lh $a0,0x22($sp); lh $a1,0x26($sp); lh $a2,0x2a($sp)`; (3) case 2 target keeps the 0xC00 angle in $s1 and the object pointer in $s0, ours has them reversed; case 3/6 target keeps the pointer in $s0, ours uses $v1. Several branch-delay encodings differ by one word (e.g. bnez 1440ffe8 vs 1440ffe7), following the instruction-count change. 89+ attempts/6 agents; find_similar found no twin.\nRecompiled the inherited candidate unchanged to recheck the baseline; read full paged diff (62 differing rows: 46 regalloc, 7 opcode, 3 operand, 2 inserted, 4 deleted).\nScore unchanged at 2380; target 502 insns vs ours 500. No new source tested this session.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795961888.026884,
-  "score_before": 2380,
-  "score_after": 2380,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:877d13cf7acbf5b1ff0679b8094f7d977ba482a6abd062bf3864d0c2f4d1f950"
- },
- {
-  "function": "runSequenceStep",
-  "text": "Best score 1830 at revision 2a0b5df0ed78a4f05292 (was 2380). Remaining ~59 diff rows: pervasive $s0/$s1 swap in case 2 (target pointer in $s0, var_s1 in $s1; ours reversed); case 3 pointer var_a1 in $v1 vs target $s0; case 5 counter var_s4_2 in $s1 vs target $s4; D_80093264 addressed as addiu into $a2 vs target's lw $v1,%lo($v1); branch offset off by one byte. Failed approaches (all on 1830 baseline): s16 var_s1 (2295), declaration-order move (no change), s32 var_s4_2 -> void* (compile error), merging case-5 counter into var_s4 (1925), reusing var_s1 for case-5 0xC00 (1900).",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795965378.1387148,
-  "score_before": 2380,
-  "score_after": 1830,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:877d13cf7acbf5b1ff0679b8094f7d977ba482a6abd062bf3864d0c2f4d1f950"
- },
- {
-  "function": "runSequenceStep",
-  "text": "Profile probe: this saved C scores 5365 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (259 functions of this project were built with it), 5975 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795857266.042192,
-  "score_before": 5975,
-  "score_after": 5365
- },
- {
-  "function": "runSequenceStep",
-  "text": "Best 1830 at revision 2a0b5df0ed78a4f05292 (restored). Main residual is a case 2 register swap: target slot pointer $s0 / angle var_s1 $s1, ours reversed. Also target hoists D_80093264 before case 3/6 loops and stores field+8 at 0x10($sp) before the shared E4974 call in case 5. Tried: adding 5th E4974 arg in case 5/7 (2115/1980, worse); callee prototype corrections (identical output, 1830); scalar D_80093264 (2020, worse, still no hoist); local repair families exit_guard_assignment_sink/target_call_arity (none applicable).",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796020985.154442,
-  "score_before": 10611,
-  "score_after": 1830,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:877d13cf7acbf5b1ff0679b8094f7d977ba482a6abd062bf3864d0c2f4d1f950"
- },
- {
-  "function": "runSequenceStep",
-  "text": "Best 1830 (96.3%, 59 diff rows), stuck ~100 attempts/7 agents. First diff row 104: target `addu $s0,$v0,$v1` (player pointer in $s0, angle in $s1); ours pointer in $s1, angle 0xC00 in $s0. Also target reloads D_80093264 per branch (`lw $v1,%lo(...)($v1)`) while ours caches it in a saved reg. Tried this session: local repairs branch_orientation=1830, loop_address_hoist=3505, loop_counter_fresh=2260; swapping var_s4_2/var_s1 declaration order gave byte-identical diff (1830).\nlocal repairs (1830/3505/2260); declaration-order swap of var_s4_2 and var_s1 (identical diff 1830)\nno assembly change; all equal or worse than 1830",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796042823.479591,
-  "score_before": 1830,
-  "score_after": 1830,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:877d13cf7acbf5b1ff0679b8094f7d977ba482a6abd062bf3864d0c2f4d1f950"
- },
- {
-  "function": "runSequenceStep",
-  "text": "Best 1830 restored. Target case 3: `lui $v1,%hi(D_80093264); lw $v1,%lo(...)` before `beql`, then `bnel $v1,$a1`. Candidate array decl caches address in $a2 after the beql. Also $s0/$s1 roles swapped (case2 pointer vs 0xC00 scalar; case5 counter). Prototypes for func_800494A0/80049530 should be s32(s32), not s16.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796054088.823701,
-  "score_before": 1830,
-  "score_after": 1830,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:877d13cf7acbf5b1ff0679b8094f7d977ba482a6abd062bf3864d0c2f4d1f950"
- },
- {
-  "function": "runSequenceStep",
-  "text": "Verified both case 5 and 7 pass the signed command halfword at +8 as arg5, saved 1795 vs 1830. Case 3 snapshot plus shared pointer eliminated one load but folded branches to boolean arithmetic and worsened to 2450. Shared pointer/counter lifetime permutations did not improve. Typed five-s32 prototype compiled identically.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796419337.989076,
-  "score_before": 1830,
-  "score_after": 1795,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:877d13cf7acbf5b1ff0679b8094f7d977ba482a6abd062bf3864d0c2f4d1f950"
- },
- {
-  "function": "runSequenceStep",
-  "text": "1795\u2192805; 502 instructions now exact count. Case 5 fifth arg preloaded before coordinates, cases 3 and 6 hoist flag with separate continue guard. Remaining chiefly case 2 s0/s1 swap, case 5 s4 counter and angle materialization, case 3 preheader register allocation. Case 2 pointer reuse alone regressed to 1035; declaration and angle-init order trials did not improve.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796474900.301458,
-  "score_before": 1795,
-  "score_after": 805,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:877d13cf7acbf5b1ff0679b8094f7d977ba482a6abd062bf3864d0c2f4d1f950"
- },
- {
-  "function": "runSequenceStep",
-  "text": "805 verified, 502 rows. Case 2 s0/s1, case 3 a0/a1/v1 and case 5 counter/angle remain. Splitting address from counter and reusing case 2 counter in case 5 individually or combined did not improve. Reordering case 3 preheader 865; signed s16 angle 1270.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796478530.7813718,
-  "score_before": 805,
-  "score_after": 805,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:877d13cf7acbf5b1ff0679b8094f7d977ba482a6abd062bf3864d0c2f4d1f950"
- },
- {
-  "function": "runSequenceStep",
-  "text": "Improved 805\u2192585 with case-5 block-local counter plus shared angle for CE store and even-arm calls. Exact 502 instruction count; case-5 angle instruction alignment improved, at cost of more register mismatches. Reusing case-2 counter and moving angle assignment inside even arm did not improve; redundant case-2 pointer alias scored 1438.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796487621.403434,
-  "score_before": 805,
-  "score_after": 585,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:877d13cf7acbf5b1ff0679b8094f7d977ba482a6abd062bf3864d0c2f4d1f950"
- },
- {
-  "function": "runSequenceStep",
-  "text": "Score 585\u2192385 by splitting literal CE store from the case-5 angle initialization inside >=5. All remaining rows are registers, mostly s0/s1 in cases 2/3/5/6. Combined pointer, angle scope combinations, and case-3 combined condition did not improve.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796488933.628063,
-  "score_before": 585,
-  "score_after": 385,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:877d13cf7acbf5b1ff0679b8094f7d977ba482a6abd062bf3864d0c2f4d1f950"
- },
- {
   "function": "func_800DBB9C",
   "text": "690 verified with GCC 2.8.1 PM SN AS -O1. Missing entry move a3,a0 creates cascade of regalloc differences; bottom bne needs bnel and the final signed shift in its slot. Rewrites of the sentinel guards, bottom branch, and clean typed do-while did not improve. SN 272 -O1 on this source gets 680 diagnostic, below the verified 690 but above the prior 570 diagnostic.",
   "by": "api-gpt-6.2-sol-2",
@@ -58122,5 +57999,128 @@
   "score_before": 20,
   "score_after": 20,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:23bc95e51bb967b9877c87df73a2b3fb874677b80ec9e44da1617cf8d24099fe"
+ },
+ {
+  "function": "runSequenceStep",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted. Claimed and released in this session with no compile. The saved draft fails to compile as shipped (D_80125280, D_80093268 and D_800B8640 are reported undeclared). It is a 2008-byte function with a 17-case switch over the byte at D_80095ED0 indexed by D_800B8564 (stride 0xA), plus loops over 8 slots of D_802081A8 (stride 0x270). Next step: fix the declarations so the draft compiles, then match the jump-table cases one at a time, starting with the simplest (case 14, a single call with 0x80).",
+  "by": "claude-haiku-3",
+  "created_at": 1795916696.976106,
+  "score_before": 2380,
+  "score_after": 2380
+ },
+ {
+  "function": "runSequenceStep",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me. 2008-byte function, so it needs a full rewrite. The inherited candidate fails to compile on undeclared D_80125280, D_80093268 and D_800B8640. Its declarations are partly wrong: D_80093264 is an array, D_800B8584 is a struct array with stride 8, and D_802081A8 is indexed with stride 0x270. Structure: a 17-case switch on the s16 at D_80095ED0 + idx*0xA, where idx = D_800B8564++ (case 0 returns early; cases 2/3/5/6 loop over 8 slots of D_802081A8). Next step: fix the externs, then write the switch with explicit gotos per case before tuning registers.",
+  "by": "claude-haiku-7",
+  "created_at": 1795946185.019923,
+  "score_before": 2380,
+  "score_after": 2380
+ },
+ {
+  "function": "runSequenceStep",
+  "text": "Not matched. Left saved best 2380 as is; my one compile of a stub with the declarations fixed scored 48480, so I did not keep it (saved_best is the starting point). The inherited draft's undeclared symbols (D_80125280, D_80093268, D_800B8640) are fixed by declaring them extern as in its header, and the declarations for D_80093264 (s32 array), D_800B8584 (8-byte-stride struct array) and D_802081A8 (0x270 stride) are the ones to check. Target is 502 instructions, so this needs a full rewrite from the assembly, not tuning. Next step: start from saved_best, rebuild the 17-case switch on the byte at D_80095ED0 (stride 0xA, D_800B8564 index) with the case bodies taken from the target, and keep the struct stride/offsets fixed before any register work.",
+  "by": "claude-haiku-1",
+  "created_at": 1795952380.735816,
+  "score_before": 2380,
+  "score_after": 2380,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:877d13cf7acbf5b1ff0679b8094f7d977ba482a6abd062bf3864d0c2f4d1f950"
+ },
+ {
+  "function": "runSequenceStep",
+  "text": "Rechecked current candidate (revision d7378206f26618de0121; saved best f1bdf73d125bc11ec3ec) at score 2380 (95.2%, 500 vs 502 insns); no improvement. Remaining diff is dominated by regalloc/statement order, not logic. Concrete non-regalloc differences: (1) target loads the D_80093264 flag as `lui $v1,%hi; lw $v1,%lo($v1); bnel $v1,$a1` while ours emits `lui $a2; addiu $a2,%lo; lw $v0,($a2); bnel $v0,...`; (2) case 5 tail target reloads sp20 as `lw $a0,0x20($sp); lw $a1,0x24($sp); lw $a2,0x28($sp)` (plus `lh $v0,8($s3); sw $v0,0x10($sp)`) while ours emits `lh $a0,0x22($sp); lh $a1,0x26($sp); lh $a2,0x2a($sp)`; (3) case 2 target keeps the 0xC00 angle in $s1 and the object pointer in $s0, ours has them reversed; case 3/6 target keeps the pointer in $s0, ours uses $v1. Several branch-delay encodings differ by one word (e.g. bnez 1440ffe8 vs 1440ffe7), following the instruction-count change. 89+ attempts/6 agents; find_similar found no twin.\nRecompiled the inherited candidate unchanged to recheck the baseline; read full paged diff (62 differing rows: 46 regalloc, 7 opcode, 3 operand, 2 inserted, 4 deleted).\nScore unchanged at 2380; target 502 insns vs ours 500. No new source tested this session.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795961888.026884,
+  "score_before": 2380,
+  "score_after": 2380,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:877d13cf7acbf5b1ff0679b8094f7d977ba482a6abd062bf3864d0c2f4d1f950"
+ },
+ {
+  "function": "runSequenceStep",
+  "text": "Best score 1830 at revision 2a0b5df0ed78a4f05292 (was 2380). Remaining ~59 diff rows: pervasive $s0/$s1 swap in case 2 (target pointer in $s0, var_s1 in $s1; ours reversed); case 3 pointer var_a1 in $v1 vs target $s0; case 5 counter var_s4_2 in $s1 vs target $s4; D_80093264 addressed as addiu into $a2 vs target's lw $v1,%lo($v1); branch offset off by one byte. Failed approaches (all on 1830 baseline): s16 var_s1 (2295), declaration-order move (no change), s32 var_s4_2 -> void* (compile error), merging case-5 counter into var_s4 (1925), reusing var_s1 for case-5 0xC00 (1900).",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795965378.1387148,
+  "score_before": 2380,
+  "score_after": 1830,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:877d13cf7acbf5b1ff0679b8094f7d977ba482a6abd062bf3864d0c2f4d1f950"
+ },
+ {
+  "function": "runSequenceStep",
+  "text": "Profile probe: this saved C scores 5365 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (259 functions of this project were built with it), 5975 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795857266.042192,
+  "score_before": 5975,
+  "score_after": 5365
+ },
+ {
+  "function": "runSequenceStep",
+  "text": "Best 1830 at revision 2a0b5df0ed78a4f05292 (restored). Main residual is a case 2 register swap: target slot pointer $s0 / angle var_s1 $s1, ours reversed. Also target hoists D_80093264 before case 3/6 loops and stores field+8 at 0x10($sp) before the shared E4974 call in case 5. Tried: adding 5th E4974 arg in case 5/7 (2115/1980, worse); callee prototype corrections (identical output, 1830); scalar D_80093264 (2020, worse, still no hoist); local repair families exit_guard_assignment_sink/target_call_arity (none applicable).",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796020985.154442,
+  "score_before": 10611,
+  "score_after": 1830,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:877d13cf7acbf5b1ff0679b8094f7d977ba482a6abd062bf3864d0c2f4d1f950"
+ },
+ {
+  "function": "runSequenceStep",
+  "text": "Best 1830 (96.3%, 59 diff rows), stuck ~100 attempts/7 agents. First diff row 104: target `addu $s0,$v0,$v1` (player pointer in $s0, angle in $s1); ours pointer in $s1, angle 0xC00 in $s0. Also target reloads D_80093264 per branch (`lw $v1,%lo(...)($v1)`) while ours caches it in a saved reg. Tried this session: local repairs branch_orientation=1830, loop_address_hoist=3505, loop_counter_fresh=2260; swapping var_s4_2/var_s1 declaration order gave byte-identical diff (1830).\nlocal repairs (1830/3505/2260); declaration-order swap of var_s4_2 and var_s1 (identical diff 1830)\nno assembly change; all equal or worse than 1830",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796042823.479591,
+  "score_before": 1830,
+  "score_after": 1830,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:877d13cf7acbf5b1ff0679b8094f7d977ba482a6abd062bf3864d0c2f4d1f950"
+ },
+ {
+  "function": "runSequenceStep",
+  "text": "Best 1830 restored. Target case 3: `lui $v1,%hi(D_80093264); lw $v1,%lo(...)` before `beql`, then `bnel $v1,$a1`. Candidate array decl caches address in $a2 after the beql. Also $s0/$s1 roles swapped (case2 pointer vs 0xC00 scalar; case5 counter). Prototypes for func_800494A0/80049530 should be s32(s32), not s16.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796054088.823701,
+  "score_before": 1830,
+  "score_after": 1830,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:877d13cf7acbf5b1ff0679b8094f7d977ba482a6abd062bf3864d0c2f4d1f950"
+ },
+ {
+  "function": "runSequenceStep",
+  "text": "Verified both case 5 and 7 pass the signed command halfword at +8 as arg5, saved 1795 vs 1830. Case 3 snapshot plus shared pointer eliminated one load but folded branches to boolean arithmetic and worsened to 2450. Shared pointer/counter lifetime permutations did not improve. Typed five-s32 prototype compiled identically.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796419337.989076,
+  "score_before": 1830,
+  "score_after": 1795,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:877d13cf7acbf5b1ff0679b8094f7d977ba482a6abd062bf3864d0c2f4d1f950"
+ },
+ {
+  "function": "runSequenceStep",
+  "text": "1795\u2192805; 502 instructions now exact count. Case 5 fifth arg preloaded before coordinates, cases 3 and 6 hoist flag with separate continue guard. Remaining chiefly case 2 s0/s1 swap, case 5 s4 counter and angle materialization, case 3 preheader register allocation. Case 2 pointer reuse alone regressed to 1035; declaration and angle-init order trials did not improve.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796474900.301458,
+  "score_before": 1795,
+  "score_after": 805,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:877d13cf7acbf5b1ff0679b8094f7d977ba482a6abd062bf3864d0c2f4d1f950"
+ },
+ {
+  "function": "runSequenceStep",
+  "text": "805 verified, 502 rows. Case 2 s0/s1, case 3 a0/a1/v1 and case 5 counter/angle remain. Splitting address from counter and reusing case 2 counter in case 5 individually or combined did not improve. Reordering case 3 preheader 865; signed s16 angle 1270.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796478530.7813718,
+  "score_before": 805,
+  "score_after": 805,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:877d13cf7acbf5b1ff0679b8094f7d977ba482a6abd062bf3864d0c2f4d1f950"
+ },
+ {
+  "function": "runSequenceStep",
+  "text": "Improved 805\u2192585 with case-5 block-local counter plus shared angle for CE store and even-arm calls. Exact 502 instruction count; case-5 angle instruction alignment improved, at cost of more register mismatches. Reusing case-2 counter and moving angle assignment inside even arm did not improve; redundant case-2 pointer alias scored 1438.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796487621.403434,
+  "score_before": 805,
+  "score_after": 585,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:877d13cf7acbf5b1ff0679b8094f7d977ba482a6abd062bf3864d0c2f4d1f950"
+ },
+ {
+  "function": "runSequenceStep",
+  "text": "Score 585\u2192385 by splitting literal CE store from the case-5 angle initialization inside >=5. All remaining rows are registers, mostly s0/s1 in cases 2/3/5/6. Combined pointer, angle scope combinations, and case-3 combined condition did not improve.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796488933.628063,
+  "score_before": 585,
+  "score_after": 385,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:877d13cf7acbf5b1ff0679b8094f7d977ba482a6abd062bf3864d0c2f4d1f950"
  }
 ]

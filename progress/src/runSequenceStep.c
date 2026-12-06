@@ -33,7 +33,7 @@ extern s32 cameraState;
 extern s32 D_80125298;
 extern u8 D_801252E6;
 extern s32 raceObjects;
-void runSequenceStep(void)
+/* Runs the next step of the race intro/outro camera script: camera moves, racer placement and tweens, sound and HUD cues, then waits for the step's delay. */ void runSequenceStep(void)
 {
   u16 sp18[3];
   s32 sp20[3];
