@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8006A83C();
+s32 initTrackMarkerTableAlt();
 s32 func_800D88E8();
 s32 spawnTrackMarkerNode();
 s32 initRacerSlotEntries();
@@ -38,7 +38,7 @@ extern char D_E0B4880[];
 
     racerSlotNext = 0;
     aiCount = 0;
-    func_8006A83C();
+    initTrackMarkerTableAlt();
     node = collisionNodeList;
     if (node != NULL) {
         do {

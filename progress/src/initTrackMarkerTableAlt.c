@@ -16,7 +16,7 @@ extern M2C_UNK trackMarkers;
 extern s16 trackMarkerY;
 extern s16 trackMarkerZ;
 
-void func_8006A83C(void) {
+/* Fills the track marker table with twelve constant x/y/z entries (8-byte stride); the first entry uses the trackMarkerY and trackMarkerZ globals. */ void initTrackMarkerTableAlt(void) {
     M2C_FIELD(&trackMarkers, s16 *, 0) = 0x4FAB;
     trackMarkerY = 0xEF4;
     trackMarkerZ = -0x5A;
