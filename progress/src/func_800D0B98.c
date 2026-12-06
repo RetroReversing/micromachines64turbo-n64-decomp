@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800D0AF0();
+s32 spawnRacerJitterEffect();
 extern s32 raceObjectCount;
 extern s32 D_80108750;
 extern char raceObjects[];
@@ -31,7 +31,7 @@ char __repair_stack_padding[8];
                 temp_a0 = (((((var_s0 * 4) + var_s0) * 8) - var_s0) * 0x10) + raceObjects;
                 var_s0 += 1;
                 if ((M2C_FIELD(temp_a0, u8 *, 0x12E) == 0) && (M2C_FIELD(temp_a0, u8 *, 0x130) == 0)) {
-                    func_800D0AF0(temp_a0);
+                    spawnRacerJitterEffect(temp_a0);
                 }
                 
             } while (var_s0 < raceObjectCount);

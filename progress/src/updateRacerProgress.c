@@ -26,7 +26,7 @@ void func_80066D1C(void); /* matched callee */
 void func_8006EE30(void *); /* matched callee */
 void func_800D0740(void); /* matched callee */
 void func_800D07F8(s32, s32, s32); /* matched callee */
-void func_800D0AF0(s32); /* matched callee */
+void spawnRacerJitterEffect(s32); /* matched callee */
 void showRacerNameBanner(s32); /* matched callee */
 void spawnRaceMessage(s16); /* matched callee */
 M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
@@ -119,7 +119,7 @@ extern M2C_UNK func_800D17AC;
                                             showRacerNameBanner((s32) M2C_FIELD(arg0, s16 *, 0x216));
                                         }
                                         if (M2C_FIELD(arg0, u8 *, 0x99) == 0) {
-                                            func_800D0AF0((s32) arg0);
+                                            spawnRacerJitterEffect((s32) arg0);
                                             playSfxAtPosition(4, 0, 0x80, arg0 + 0xD4);
                                         }
                                     }

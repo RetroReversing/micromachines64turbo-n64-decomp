@@ -17,7 +17,7 @@ M2C_UNK updateRaceObjectMarker(void *, void *);              /* extern */
 M2C_UNK func_8004817C(void *);                      /* extern */
 M2C_UNK updateRacerModeHandler(void *);                      /* extern */
 M2C_UNK func_80060BE8(void *, M2C_UNK, M2C_UNK);    /* extern */
-M2C_UNK func_800D0AF0(void *);                      /* extern */
+M2C_UNK spawnRacerJitterEffect(void *);                      /* extern */
 extern u8 altSoundMode;
 extern s32 D_801252A0;
 extern s8 D_801252E6;
@@ -45,7 +45,7 @@ void updateRacerDynamics(void *racer) {
         M2C_FIELD(racer, s16 *, 0x16C) = (s16) M2C_FIELD(racer, u16 *, 0x16A);
         playSfxAtPosition(8, (s16) (((s16) M2C_FIELD(racer, u16 *, 0x16A) + 0x1388) / 800), 0x80, (sfxPos = racer + 0xD4));
         if ((s16) M2C_FIELD(racer, u16 *, 0x16A) < -0x1770) {
-            func_800D0AF0(racer);
+            spawnRacerJitterEffect(racer);
             do { playSfxAtPosition(4, 0, 0x80, sfxPos); } while (0);
         }
         M2C_FIELD(racer, u8 *, 0x99) = (u8) M2C_FIELD(racer, u8 *, 0x178);

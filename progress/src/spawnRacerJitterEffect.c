@@ -18,16 +18,16 @@ void *func_800CE9D0();                              /* extern */
 extern M2C_UNK D_800FFC7C;
 extern M2C_UNK updateRacerJitterEffect;
 
-void func_800D0AF0(s32 arg0) {
-    void *temp_v0;
-    s32 t;
+/* Spawns a jitter effect on a racer: allocates an effect node with the jitter update callback and a random duration, and places the effect at the racer's position. */ void spawnRacerJitterEffect(s32 racer) {
+    void *effectNode;
+    s32 duration;
 
-    temp_v0 = func_800CE9D0();
-    M2C_FIELD(temp_v0, s16 *, 0) = 0x1A;
-    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &updateRacerJitterEffect;
-    M2C_FIELD(temp_v0, s16 *, 0xC) = 0;
-    M2C_FIELD(temp_v0, s32 *, 0x10) = arg0;
-    t = lcgRandomMod(8) + 0x26;
-    M2C_FIELD(temp_v0, s32 *, 0x14) = spawnEffect(arg0 + 0xD4, &D_800FFC7C, 0x78, 0x78, 0, 1, 0xFF, 0xBD, 0, 0xFA, t & 0xFF);
+    effectNode = func_800CE9D0();
+    M2C_FIELD(effectNode, s16 *, 0) = 0x1A;
+    M2C_FIELD(effectNode, M2C_UNK **, 4) = &updateRacerJitterEffect;
+    M2C_FIELD(effectNode, s16 *, 0xC) = 0;
+    M2C_FIELD(effectNode, s32 *, 0x10) = racer;
+    duration = lcgRandomMod(8) + 0x26;
+    M2C_FIELD(effectNode, s32 *, 0x14) = spawnEffect(racer + 0xD4, &D_800FFC7C, 0x78, 0x78, 0, 1, 0xFF, 0xBD, 0, 0xFA, duration & 0xFF);
 }
 
