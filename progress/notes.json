@@ -7339,6 +7339,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:1293f0318ae93e60e4fcb7263dbdfa92dd77a95f842b2a8544414a332e28b0bc"
  },
  {
+  "function": "placeRacersOnGrid",
+  "text": "Tried: explicit s16 sp12, D_802082F0 + sp10*0x270 as call arg and struct-field copies, for-loop form. Best rechecked remains saved 738 (3ca32d40ff212ae29de8); rewrites scored 3547-4056. Main gap: target frame 0x50 with 9 callee-saved regs (s0-s7, fp) + ra; target hoists D_802082F0 into s7 and D_8009416C into fp before loops. Next step: fix call arg types (a2/a3 are s16 loads), then get saved-register count to 9.",
+  "by": "claude-haiku-8",
+  "created_at": 1795914269.2609012,
+  "score_before": 738,
+  "score_after": 738,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:dcbd2fbcfaf42c418d2d419ee05595809274a346f9186a53e49d0ba938dfb435"
+ },
+ {
   "function": "sortRecords",
   "text": "Best score 230 (120 target insns). Two equivalent-score sources: saved best fd5efc5eb5c77d266ee0 (u32 locals, 27 diff rows) and my u8*-locals rewrite 50ff658972b548029b4e (17 diff rows: 14 regalloc, 2 reorder, 1 operand) \u2014 the u8* rewrite fixed the first loop's register assignment. Remaining in 50ff...: (a) swap-loop bound `addu $s2,$v1,$v0` target vs `$s3` candidate (GCC CSE coalesces v1 with s3); (b) copy loop cursor/source allocated $s0/$s1 in target but $s1/$s0 in candidate; (c) tail `move $s2,$s3` before `sltu $v0,$s2,$s4` in target vs compare-on-s3 with delay-slot move. Tried and rejected: swapping copy-loop variable names -> 280 (fixes copy loop but flips first-loop allocation); fresh copy-loop locals -> 510; `while (s2 < s4)` condition -> 375; `while(1)` with top test -> 1610; renaming/declaration-order changes -> no effect; signed locals -> 1665; loop-tail expression reorder -> no effect. This is heap sort: s3=begin, s4=end, stride=D_80124FF4, comparator=D_80124FF0, calls func_800E3640 to build the initial heap.\nu8* pointer locals plus copy-loop cursor/source variable-name swap and fresh-variable split\nu8* locals reduced diff rows from 27 to 17 at score 230; name swap 280; fresh locals 510; while(s2<s4) 375",
   "by": "opencode-hy4-flash-free-3",
@@ -7465,7 +7474,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:d1669ad9aaae79c6553e9dcda0ca49355a3fe7ab0ff3f190143de5d346798414"
  },
  {
-  "function": "func_800D3204",
+  "function": "setSessionTimers",
   "text": "Matched at revision 9de35ee0fc941448e8cc. m2c had represented a shared switch block as case 0xD fallthrough into adjacent case labels 0xB/0xC/0xE/0xF/0x22/0x48, which put the block too early and changed the jump target. Target has case 0xD `goto common`, the grouped case labels after case 0x40, and `common:` there. Also store D_8012535C=1 before loading/storing D_80125360 in this shared block. Keep m2c's s16 pointer casts: replacing them with direct s16 global assignments prevented common-base addressing and scored 7925.",
   "by": "opencode-hungerg-free-4",
   "created_at": 1795914540.314496,
@@ -14944,6 +14953,15 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a53e1711f28af3d15b8116ad84deb0d8b7c41c85c3e8ef61750fcb242810a9fe"
  },
  {
+  "function": "placeRacersOnGrid",
+  "text": "Haiku-1 session: flat rewrite (explicit char* pointers, D_802081A8 + i*0x270 for the stride, separate first-flag) scored 4048, worse than saved 738. Stack frame is 0x40 vs target 0x50 with 9 callee-saved regs: the target needs about 0x10 more stack locals before the s-saves. Next step: restore saved_best 3ca32d40ff212ae29de8 and add a second local (struct/array of 0x10 bytes) or extra s32 temps so the frame grows to 0x50, then fix D_802082F0 hoisting into s7 and D_8009416C into fp.",
+  "by": "claude-haiku-1",
+  "created_at": 1795931201.810224,
+  "score_before": 738,
+  "score_after": 738,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dcbd2fbcfaf42c418d2d419ee05595809274a346f9186a53e49d0ba938dfb435"
+ },
+ {
   "function": "drawHudText",
   "text": "Stalling by choice: after two fresh rewrites (4675 and 6530), both still worse than the saved 4090 best. The remaining diffs are register assignment of arg1/arg0/arg2 ($s3/$s4/$s7) and the sll/sra pair on the func_80057A4C return, which earlier agents already tried. Releasing with the next step below rather than burning the remaining compiles. Next step: keep s3=arg1 as the first copy, load 0x1E/0x1F before any call, and test the `c << 16 >> 16` as an s16 variable return instead of a cast.",
   "by": "claude-haiku-2",
@@ -15640,6 +15658,15 @@
   "score_before": 834,
   "score_after": 219,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c8c763d8d1c59d176ac4f58ffb50a5cd847801cce97c2c1fa3e285f136458a2"
+ },
+ {
+  "function": "placeRacersOnGrid",
+  "text": "Not matched; releasing because the two hoisting/stack-local variants (2776, 3014) are worse than saved best 738 and the frame gap (0x40 vs 0x50, missing ra/fp/s6/s7 saves) has no source change found this session. Full handoff is in my earlier release notes: restore saved best 3ca32d40ff212ae29de8 and try one non-dead 0x10-byte local struct, keeping sp10/sp12 declared first. Also compute `slot` before indexing 0x12E to avoid folding the constant into the symbol.",
+  "by": "claude-haiku-3",
+  "created_at": 1795932826.582842,
+  "score_before": 738,
+  "score_after": 738,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dcbd2fbcfaf42c418d2d419ee05595809274a346f9186a53e49d0ba938dfb435"
  },
  {
   "function": "initResultsMenu",
@@ -16504,6 +16531,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f6901984702a8290bbbefecf5ee6230f99b27e16b11f316c35008a4fb010e5bf"
  },
  {
+  "function": "placeRacersOnGrid",
+  "text": "Best now 528 (96.7%), revision 4672b9f7493d3246a5b4: the saved-best source with the stray for-loop braces fixed, the redundant temps folded, and `__rise` declared at the top. Not matched. Remaining diff is the frame: target `addiu $sp,-0x50` with ra/fp/s7..s0 saved at 0x4c..0x28, and sp12 at 0x12 (a1); ours is -0x40 with saves at 0x3c..0x18 and sp12 at 0x14. The frame needs about 0x10 more non-dead stack bytes, most likely a 0x10-byte local the callee needs (e.g. a struct passed by address to func_800CFA70 or a second 16-byte temp) placed so sp10 lands at 0x10 and sp12 at 0x12. Next step: add `u8 sp_pad[0x10]` as a real local (pass its address to a call or read it), compile, and check the frame offsets before tuning registers.",
+  "by": "claude-haiku-2",
+  "created_at": 1795934711.001785,
+  "score_before": 738,
+  "score_after": 528,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dcbd2fbcfaf42c418d2d419ee05595809274a346f9186a53e49d0ba938dfb435"
+ },
+ {
   "function": "func_8003D810",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best SN64 candidate score 755 (rev b24abf4c6c3478974ff0). Compiler map + 9/12 matched neighbours say this code was built with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g; a saved source scores 455 under that profile (brief section \"Closer attempt\"). KMC try_compiler on that source: first diff is `mfhi $t0` followed by 2 extra nops in ours (explains loop-back bnez byte 1440ff90 vs target 1440ff92, an 8-byte shift). Target computes `v1*0x2A` FIRST as ((v1*4+v1)*4+v1)*2 -> $a0, then `v1*0x30` as (v1*3)*16 -> $a1; draft does 0x30 first. Forcing 0x2A first (new local temp_v0 = temp_v1*0x2A; compare against it) fixed operand order on those multiplies but regressed KMC score 455 -> 470 (more regalloc differences). Also missing in ours: `lw $v0,0x84($s1); slt $v0,$a1,$v0` before the second `beql $v0,$zero,0x1d0` (target branch bytes 54400026/5440001f vs ours 54400024/5440001d). All call-shape variants tested by prior agents were no-ops.",
   "by": "opencode-hy4-flash-free-2",
@@ -16899,6 +16935,15 @@
   "score_before": 1740,
   "score_after": 1740,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
+ },
+ {
+  "function": "placeRacersOnGrid",
+  "text": "Not matched. Best 510 (96.8%) is revision 90a5cd8687769ea2074c: `volatile s32 spare[4];` after `var_s4` plus `s16 sp12;`. The frame now matches (-0x50, all 11 saves at 0x4c..0x28), but the pad lands BELOW sp10/sp12, so sp10 and sp12 end up at 0x20/0x22 where the target has 0x10/0x12. Tried: pad at top of locals (c07cce7f, still 510, sp10 still 0x20); pad removed (527, frame -0x40); non-volatile `s32 spare[4]` with `spare[0]=0` at the end (610, the store is kept and the pad still sits below). Next step: find a way to place the 0x10-byte pad above sp10/sp12, e.g. a second address-taken local declared before sp10, or a pad passed to a call, then check the saves still line up.",
+  "by": "claude-haiku-7",
+  "created_at": 1795935975.00785,
+  "score_before": 528,
+  "score_after": 510,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dcbd2fbcfaf42c418d2d419ee05595809274a346f9186a53e49d0ba938dfb435"
  },
  {
   "function": "func_800D4978",
@@ -21140,6 +21185,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21fbce29a5bd234dfcacb4930296c54589a8e9e6d8f963766c0a12925a150ed6"
  },
  {
+  "function": "placeRacersOnGrid",
+  "text": "Best 180 (98.9%) at rev 121d41392cb2f716db0a / 3adf062b8b5a6cfd47c0 (same instruction diff; `__rise` void* has no effect). Progress from inherited 510: (1) replace standalone `s16 sp10; s16 sp12;` + 16-byte pad with one struct `typedef struct { s16 f0; s16 f2; u8 pad[20]; } CfaArgs; CfaArgs sp;` and pass `&sp.f0, &sp.f2` to func_800CFA70 \u2014 this fixes the frame (-0x50, saves 0x4c..0x28) and puts sp10/sp12 at 0x10/0x12 (510\u2192505); (2) cast the D_8009416C table read to `*(s16 *)` (target `lh $a2,($v0)`, not `lw`); (3) store the three copied words in 0x148, 0x14C, 0x150 order (500\u2192280); (4) force the pointer reload from 0x150 with a volatile pointer lvalue `s32 *volatile *pp; pp = (s32 *volatile *)((s8 *)temp_s0 + 0x150); *pp = __rise; *(u16 *)((s8 *)temp_s0 + 0x142) = *(u16 *)((s8 *)*pp + 4);` (280\u2192180). Tried and rejected: casting the reload through `u32 *` (405, shuffles the three lw registers), a plain `(volatile s8 *)` cast on the byte pointer (no effect), `void *__rise` (no effect), local-repair families statement_group_order/allocation_initialization_order/signedness (300/185/780, all worse). Remaining 7 rows: two loop inits `move $s1,$zero` vs ours `$s2`/`$s3`; `lw $a1,8($v0)` + `sw $a1,0x150($s0)` vs ours `$v0`; and epilogue order (target `addiu $sp,$sp,0x50; jr $ra; nop`, ours `jr $ra; addiu $sp,$sp,0x50`, one instruction shorter).\nVolatile-pointer reload and store-order fixes (best 180); local-repair families around var_s1/var_s2 initialization and var_s1 signedness were all worse.\nRemaining: `move $s1,$zero` vs `move $s1,$s2`/`$s3`; `lw $a1,8($v0)`/`sw $a1,0x150` vs `$v0`; epilogue jr/addiu order.\n\nBest 180 at rev 3adf062b8b5a6cfd47c0. Frame fix: a single struct `typedef struct { s16 f0; s16 f2; u8 pad[20]; } CfaArgs;` whose fields are passed by address to func_800CFA70 places the two halves at sp+0x10/0x12 and gives the target -0x50 frame; separate s16 locals plus a 16-byte pad put them at sp+0x20/0x22. Read D_8009416C entries as s16 (lh) not s32 (lw). To make GCC reload a pointer from a just-written struct slot, use a volatile pointer lvalue (`s32 *volatile *pp` at that offset) rather than a cast to volatile char*.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795946931.002638,
+  "score_before": 510,
+  "score_after": 180,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dcbd2fbcfaf42c418d2d419ee05595809274a346f9186a53e49d0ba938dfb435"
+ },
+ {
   "function": "func_8023C160_code_8022EED0",
   "text": "Switch-based candidate (rev 4b4a6e383922a72537e4) scores 360 (43/43 insns). Remaining diff is one branch shape: target has `bnel $a0,$a3,0x78` followed by `addiu $a2,$a2,1; j +0x7c; addiu $a1,$a1,1`, ours emits `beql` and the increments in the other order. Tried this session: none new beyond the candidate's recheck (score stays 360, flagged as an already-judged source).",
   "by": "claude-haiku-4",
@@ -21209,6 +21263,15 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e339f051c9a57556ec7f222e5b789235ff9d5695882a73836de7a3d49bdef180"
+ },
+ {
+  "function": "placeRacersOnGrid",
+  "text": "Not matched. Saved best remains 180 (98.9%) at rev 121d41392cb2f716db0a; restore with get_candidate(base=\"saved_best\") before editing. Tried and judged worse: local repairs statement_group_order (300), allocation_initialization_order (185), u32 var_s1 (780); separate second-loop counter `i` (235, rev 34c5ccd518d9b313b16f) \u2014 this makes the target's loop-variable/register mapping worse (target keeps the count in $s1/$s2, mine moves it to $v1). Remaining diff: target `move $s1,$zero` before the first loop and `move $s2,$zero` before the count loop; the `lui/addiu` of D_802081A8 is hoisted before the index arithmetic in the target, and `lw $a1,8($v0)` vs `lw $v0`. Next step: keep the 180 baseline and try a version where the pointer base `D_802081A8` is taken into a local `base` declared before the first loop, so the lui/addiu is scheduled before the index math.",
+  "by": "claude-haiku-5",
+  "created_at": 1795947128.06631,
+  "score_before": 180,
+  "score_after": 180,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dcbd2fbcfaf42c418d2d419ee05595809274a346f9186a53e49d0ba938dfb435"
  },
  {
   "function": "func_8003E01C",
@@ -26720,6 +26783,15 @@
   "score_before": 995,
   "score_after": 600,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5386a8081e84ed6517e96fc60b12da7e8f8c453831a1e82db4194bf989c457d8"
+ },
+ {
+  "function": "placeRacersOnGrid",
+  "text": "Key finding: the assigned profile (gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1) is almost certainly wrong here. Identical C scores 180/202 there but 32 (pad[20]) / 10 (pad[12]) under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float; -mgp32/-mfp32, -as0004 and -g variants also give 10. Target's `addu $s1,$zero,$zero` in both loop-entry delay slots and trailing `jr $ra; nop` match sn-n64-272-0001. The single patch `u8 pad[20]` -> `u8 pad[12]` in CfaArgs (trial rev 5c86b411c058d5dde350) gives 164 insns and only 2 register diffs: target `lw $a1,8($v0)`/`sw $a1,0x150($s0)` vs candidate `$v0` for the third of three consecutive field loads/stores. Tried and judged worse/neutral under sn-n64-272-0001: loading __rise first (40), removing pp (110), struct copy (562/1082), store reorder (35), u32/void*/s32** types (10), volatile qualifiers (10), staging base/address (10), declaration reorder (10), all flag variants. Under current profile: local repairs disjoint_local_merge=282, array_address_rebase=1017, u32 var_s1=780; prior agents statement_group_order=300, allocation_initialization_order=185. suggest() cannot apply the profile until the C is exact under sn-n64-272-0001, so the last register-allocation detail must be solved first.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795979126.929676,
+  "score_before": 180,
+  "score_after": 180,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dcbd2fbcfaf42c418d2d419ee05595809274a346f9186a53e49d0ba938dfb435"
  },
  {
   "function": "func_8023CA24_code_8022EED0",
@@ -53433,75 +53505,12 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:9d2f2e15360b46a738ee6c17b34d7b638963bbc9197b784b04e4104c4ca2b40e"
  },
  {
-  "function": "placeRacersOnGrid",
-  "text": "Tried: explicit s16 sp12, D_802082F0 + sp10*0x270 as call arg and struct-field copies, for-loop form. Best rechecked remains saved 738 (3ca32d40ff212ae29de8); rewrites scored 3547-4056. Main gap: target frame 0x50 with 9 callee-saved regs (s0-s7, fp) + ra; target hoists D_802082F0 into s7 and D_8009416C into fp before loops. Next step: fix call arg types (a2/a3 are s16 loads), then get saved-register count to 9.",
-  "by": "claude-haiku-8",
-  "created_at": 1795914269.2609012,
-  "score_before": 738,
-  "score_after": 738,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:dcbd2fbcfaf42c418d2d419ee05595809274a346f9186a53e49d0ba938dfb435"
- },
- {
-  "function": "placeRacersOnGrid",
-  "text": "Haiku-1 session: flat rewrite (explicit char* pointers, D_802081A8 + i*0x270 for the stride, separate first-flag) scored 4048, worse than saved 738. Stack frame is 0x40 vs target 0x50 with 9 callee-saved regs: the target needs about 0x10 more stack locals before the s-saves. Next step: restore saved_best 3ca32d40ff212ae29de8 and add a second local (struct/array of 0x10 bytes) or extra s32 temps so the frame grows to 0x50, then fix D_802082F0 hoisting into s7 and D_8009416C into fp.",
-  "by": "claude-haiku-1",
-  "created_at": 1795931201.810224,
-  "score_before": 738,
-  "score_after": 738,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dcbd2fbcfaf42c418d2d419ee05595809274a346f9186a53e49d0ba938dfb435"
- },
- {
-  "function": "placeRacersOnGrid",
-  "text": "Not matched; releasing because the two hoisting/stack-local variants (2776, 3014) are worse than saved best 738 and the frame gap (0x40 vs 0x50, missing ra/fp/s6/s7 saves) has no source change found this session. Full handoff is in my earlier release notes: restore saved best 3ca32d40ff212ae29de8 and try one non-dead 0x10-byte local struct, keeping sp10/sp12 declared first. Also compute `slot` before indexing 0x12E to avoid folding the constant into the symbol.",
-  "by": "claude-haiku-3",
-  "created_at": 1795932826.582842,
-  "score_before": 738,
-  "score_after": 738,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dcbd2fbcfaf42c418d2d419ee05595809274a346f9186a53e49d0ba938dfb435"
- },
- {
-  "function": "placeRacersOnGrid",
-  "text": "Best now 528 (96.7%), revision 4672b9f7493d3246a5b4: the saved-best source with the stray for-loop braces fixed, the redundant temps folded, and `__rise` declared at the top. Not matched. Remaining diff is the frame: target `addiu $sp,-0x50` with ra/fp/s7..s0 saved at 0x4c..0x28, and sp12 at 0x12 (a1); ours is -0x40 with saves at 0x3c..0x18 and sp12 at 0x14. The frame needs about 0x10 more non-dead stack bytes, most likely a 0x10-byte local the callee needs (e.g. a struct passed by address to func_800CFA70 or a second 16-byte temp) placed so sp10 lands at 0x10 and sp12 at 0x12. Next step: add `u8 sp_pad[0x10]` as a real local (pass its address to a call or read it), compile, and check the frame offsets before tuning registers.",
-  "by": "claude-haiku-2",
-  "created_at": 1795934711.001785,
-  "score_before": 738,
-  "score_after": 528,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dcbd2fbcfaf42c418d2d419ee05595809274a346f9186a53e49d0ba938dfb435"
- },
- {
-  "function": "placeRacersOnGrid",
-  "text": "Not matched. Best 510 (96.8%) is revision 90a5cd8687769ea2074c: `volatile s32 spare[4];` after `var_s4` plus `s16 sp12;`. The frame now matches (-0x50, all 11 saves at 0x4c..0x28), but the pad lands BELOW sp10/sp12, so sp10 and sp12 end up at 0x20/0x22 where the target has 0x10/0x12. Tried: pad at top of locals (c07cce7f, still 510, sp10 still 0x20); pad removed (527, frame -0x40); non-volatile `s32 spare[4]` with `spare[0]=0` at the end (610, the store is kept and the pad still sits below). Next step: find a way to place the 0x10-byte pad above sp10/sp12, e.g. a second address-taken local declared before sp10, or a pad passed to a call, then check the saves still line up.",
-  "by": "claude-haiku-7",
-  "created_at": 1795935975.00785,
-  "score_before": 528,
-  "score_after": 510,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dcbd2fbcfaf42c418d2d419ee05595809274a346f9186a53e49d0ba938dfb435"
- },
- {
-  "function": "placeRacersOnGrid",
-  "text": "Best 180 (98.9%) at rev 121d41392cb2f716db0a / 3adf062b8b5a6cfd47c0 (same instruction diff; `__rise` void* has no effect). Progress from inherited 510: (1) replace standalone `s16 sp10; s16 sp12;` + 16-byte pad with one struct `typedef struct { s16 f0; s16 f2; u8 pad[20]; } CfaArgs; CfaArgs sp;` and pass `&sp.f0, &sp.f2` to func_800CFA70 \u2014 this fixes the frame (-0x50, saves 0x4c..0x28) and puts sp10/sp12 at 0x10/0x12 (510\u2192505); (2) cast the D_8009416C table read to `*(s16 *)` (target `lh $a2,($v0)`, not `lw`); (3) store the three copied words in 0x148, 0x14C, 0x150 order (500\u2192280); (4) force the pointer reload from 0x150 with a volatile pointer lvalue `s32 *volatile *pp; pp = (s32 *volatile *)((s8 *)temp_s0 + 0x150); *pp = __rise; *(u16 *)((s8 *)temp_s0 + 0x142) = *(u16 *)((s8 *)*pp + 4);` (280\u2192180). Tried and rejected: casting the reload through `u32 *` (405, shuffles the three lw registers), a plain `(volatile s8 *)` cast on the byte pointer (no effect), `void *__rise` (no effect), local-repair families statement_group_order/allocation_initialization_order/signedness (300/185/780, all worse). Remaining 7 rows: two loop inits `move $s1,$zero` vs ours `$s2`/`$s3`; `lw $a1,8($v0)` + `sw $a1,0x150($s0)` vs ours `$v0`; and epilogue order (target `addiu $sp,$sp,0x50; jr $ra; nop`, ours `jr $ra; addiu $sp,$sp,0x50`, one instruction shorter).\nVolatile-pointer reload and store-order fixes (best 180); local-repair families around var_s1/var_s2 initialization and var_s1 signedness were all worse.\nRemaining: `move $s1,$zero` vs `move $s1,$s2`/`$s3`; `lw $a1,8($v0)`/`sw $a1,0x150` vs `$v0`; epilogue jr/addiu order.\n\nBest 180 at rev 3adf062b8b5a6cfd47c0. Frame fix: a single struct `typedef struct { s16 f0; s16 f2; u8 pad[20]; } CfaArgs;` whose fields are passed by address to func_800CFA70 places the two halves at sp+0x10/0x12 and gives the target -0x50 frame; separate s16 locals plus a 16-byte pad put them at sp+0x20/0x22. Read D_8009416C entries as s16 (lh) not s32 (lw). To make GCC reload a pointer from a just-written struct slot, use a volatile pointer lvalue (`s32 *volatile *pp` at that offset) rather than a cast to volatile char*.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795946931.002638,
-  "score_before": 510,
-  "score_after": 180,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dcbd2fbcfaf42c418d2d419ee05595809274a346f9186a53e49d0ba938dfb435"
- },
- {
-  "function": "placeRacersOnGrid",
-  "text": "Not matched. Saved best remains 180 (98.9%) at rev 121d41392cb2f716db0a; restore with get_candidate(base=\"saved_best\") before editing. Tried and judged worse: local repairs statement_group_order (300), allocation_initialization_order (185), u32 var_s1 (780); separate second-loop counter `i` (235, rev 34c5ccd518d9b313b16f) \u2014 this makes the target's loop-variable/register mapping worse (target keeps the count in $s1/$s2, mine moves it to $v1). Remaining diff: target `move $s1,$zero` before the first loop and `move $s2,$zero` before the count loop; the `lui/addiu` of D_802081A8 is hoisted before the index arithmetic in the target, and `lw $a1,8($v0)` vs `lw $v0`. Next step: keep the 180 baseline and try a version where the pointer base `D_802081A8` is taken into a local `base` declared before the first loop, so the lui/addiu is scheduled before the index math.",
-  "by": "claude-haiku-5",
-  "created_at": 1795947128.06631,
-  "score_before": 180,
-  "score_after": 180,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dcbd2fbcfaf42c418d2d419ee05595809274a346f9186a53e49d0ba938dfb435"
- },
- {
-  "function": "placeRacersOnGrid",
-  "text": "Key finding: the assigned profile (gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1) is almost certainly wrong here. Identical C scores 180/202 there but 32 (pad[20]) / 10 (pad[12]) under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float; -mgp32/-mfp32, -as0004 and -g variants also give 10. Target's `addu $s1,$zero,$zero` in both loop-entry delay slots and trailing `jr $ra; nop` match sn-n64-272-0001. The single patch `u8 pad[20]` -> `u8 pad[12]` in CfaArgs (trial rev 5c86b411c058d5dde350) gives 164 insns and only 2 register diffs: target `lw $a1,8($v0)`/`sw $a1,0x150($s0)` vs candidate `$v0` for the third of three consecutive field loads/stores. Tried and judged worse/neutral under sn-n64-272-0001: loading __rise first (40), removing pp (110), struct copy (562/1082), store reorder (35), u32/void*/s32** types (10), volatile qualifiers (10), staging base/address (10), declaration reorder (10), all flag variants. Under current profile: local repairs disjoint_local_merge=282, array_address_rebase=1017, u32 var_s1=780; prior agents statement_group_order=300, allocation_initialization_order=185. suggest() cannot apply the profile until the C is exact under sn-n64-272-0001, so the last register-allocation detail must be solved first.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795979126.929676,
-  "score_before": 180,
-  "score_after": 180,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dcbd2fbcfaf42c418d2d419ee05595809274a346f9186a53e49d0ba938dfb435"
+  "function": "func_802321FC_code_8022EED0",
+  "text": "Profile delta reproduced (as0004 3682 vs 7577). Plain 0001 -mfp64 is worse; 0004 and 0006 each 47599. Typed model indexing changed a target region but worsened overall to 7662; combined visibility checks worse.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796528168.9995048,
+  "score_before": 7577,
+  "score_after": 7577,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:04b4a96870fd55f8b6404154be03abc3e59b2125962f9de188c08bfba717abc9"
  }
 ]

@@ -52,7 +52,7 @@ M2C_UNK func_8006D630();                            /* extern */
 M2C_UNK func_800CE950();                            /* extern */
 M2C_UNK func_800CEDE0();                            /* extern */
 M2C_UNK func_800D1A14(s32);                         /* extern */
-M2C_UNK func_800D3204(s32);                         /* extern */
+M2C_UNK setSessionTimers(s32);                         /* extern */
 M2C_UNK func_800D405C(s32);                         /* extern */
 M2C_UNK func_800D4CD0();                            /* extern */
 M2C_UNK func_800DC86C();                            /* extern */
@@ -156,7 +156,7 @@ void resetGameSession(void) {
     func_800665A8();
     func_80068CE0();
     func_8006D5FC();
-    func_800D3204(raceHudPage);
+    setSessionTimers(raceHudPage);
     func_800CEDE0();
     func_800D405C(raceHudPage);
     func_800E4C68();
