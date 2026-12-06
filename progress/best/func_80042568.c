@@ -42,7 +42,7 @@ extern M2C_UNK D_800B3022;
 extern s16 D_800B31B4;
 extern u8 D_800BD914;
 extern s32 D_80125024;
-extern M2C_UNK D_80125028;
+extern M2C_UNK recordDestTable;
 extern M2C_UNK D_8012502A;
 extern M2C_UNK D_8012502C;
 extern M2C_UNK D_8012509A;
@@ -586,9 +586,9 @@ loop_79:
     if (var_s3_8 < (s32)(u16)sp28) {
         do {
             temp_s0_18 = var_s3_8 * 6;
-            temp_s1 = (s16 *)(temp_s0_18 + (u8 *)&D_80125028);
+            temp_s1 = (s16 *)(temp_s0_18 + (u8 *)&recordDestTable);
             func_800477C8(temp_s1, var_s2_10, 2);
-            *((s16 *)((s8 *)&D_80125028 + temp_s0_18)) = func_80047780(temp_s1, 2);
+            *((s16 *)((s8 *)&recordDestTable + temp_s0_18)) = func_80047780(temp_s1, 2);
             temp_s2_28 = var_s2_10 + 2;
             temp_s1_2 = (s16 *)(temp_s0_18 + (u8 *)&D_8012502A);
             func_800477C8(temp_s1_2, temp_s2_28, 2);

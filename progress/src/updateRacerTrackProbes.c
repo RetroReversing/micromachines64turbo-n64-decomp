@@ -16,7 +16,7 @@ s32 func_800E430C(s16, void *, s32);        /* extern */
 s32 updateTrackProbe(s16, void *, s32);        /* extern */
 extern s32 raceMode;
 extern u8 cameraHoldFlag;
-extern s16 D_80125028;
+extern s16 recordDestTable;
 extern s16 D_8012502A;
 extern s16 D_8012502C;
 
@@ -48,7 +48,7 @@ s32 __repair_phase_temp_s0;
       do { tableOffset = (wrappedIndex & 0xFFFF) * 3; } while (0);
       updateTrackProbe(*(&D_8012502A + tableOffset), racer + 0x80, 0x46);
       updateTrackProbe(*(&D_8012502C + tableOffset), racer + 0x94, 0x46);
-      func_800E430C(*(&D_80125028 + tableOffset), racer + 0xA8, 0x46);
+      func_800E430C(*(&recordDestTable + tableOffset), racer + 0xA8, 0x46);
       (*(u8 *)((s8 *)racer + 0x68)) = 0U;
     }
     else
@@ -56,7 +56,7 @@ s32 __repair_phase_temp_s0;
       do { __repair_phase_temp_s0 = (wrappedIndex & 0xFFFF) * 3; } while (0);
       updateTrackProbe(*(&D_8012502A + __repair_phase_temp_s0), racer + 0x80, 0x46);
       updateTrackProbe(*(&D_8012502C + __repair_phase_temp_s0), racer + 0x94, 0x46);
-      probeTableValue = *(&D_80125028 + __repair_phase_temp_s0);
+      probeTableValue = *(&recordDestTable + __repair_phase_temp_s0);
       probeTarget = racer + 0xA8;
       block_10:
       func_800E430C(probeTableValue, probeTarget, 0x46);

@@ -22,11 +22,11 @@ typedef struct
 } Slot_80243F74;
 extern Slot_80243F74 D_80243F74[];
 extern s32 D_80243F76;
-extern s32 D_80244040;
+extern s32 recordSourceTable;
 extern s32 D_80243F7A;
 extern u16 D_80243FA0;
 extern u16 D_8024403C;
-extern s32 D_80244040;
+extern s32 recordSourceTable;
 extern s32 D_80244042;
 extern s32 D_80244046;
 extern s32 D_802440A4;
@@ -42,7 +42,7 @@ typedef struct
 extern u16 D_80243F78;
 inline static s8 *inline_fn()
 {
-  return (s8 *) (&D_80244040);
+  return (s8 *) (&recordSourceTable);
 }
 
 /* Updates the camera's tracking mode and offset from the fly-camera target, then refreshes the active track segment when the tile changes. */ void updateCameraTracking(s32 *camera)
@@ -152,7 +152,7 @@ inline static s8 *inline_fn()
     if (D_8024611C != 0) {
         if (((*((u16 *) (((char *) camera) + 0x74))) != D_80243FA0) || (D_802440A4 != 0)) {
             *((u16 *) (((char *) camera) + 0x74)) = (u16) D_80243FA0;
-            temp_v1 = ((*((u16 *) (((char *) camera) + 0x74))) * 8) + ((u8 *)&D_80244040);
+            temp_v1 = ((*((u16 *) (((char *) camera) + 0x74))) * 8) + ((u8 *)&recordSourceTable);
             D_802440A4 = 0;
             setRacerTrackProbes(camera, *((s16 *) (((char *) temp_v1) + 2)), *((s16 *) (((char *) temp_v1) + 4)), *((s16 *) (((char *) temp_v1) + 0)), 0x1E);
         }
