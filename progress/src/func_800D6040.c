@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 playSfxAtPosition();
-s32 func_8003FF48();
+s32 updateRaceObjectCatchUp();
 s32 func_8005FE90();
 s32 func_800D4FB0();
 s32 func_800D5600();
@@ -29,7 +29,7 @@ void func_800D6040(void *arg0) {
         playSfxAtPosition(0x13, 0, 0x80, (arg0 + 0x10));
         func_8005FE90(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 0x18), 0xC8, 1);
         do { do { do { func_800D610C((arg0 + 0x10));
-        func_8003FF48((arg0 + 0x10), 0x258); } while (0); } while (0); } while (0);
+        updateRaceObjectCatchUp((arg0 + 0x10), 0x258); } while (0); } while (0); } while (0);
         do { func_800D5600(arg0); } while (0);
         return;
     }

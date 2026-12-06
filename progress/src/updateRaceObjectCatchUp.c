@@ -1,0 +1,96 @@
+s32 fixedSin12();
+s32 fixedCos12();
+s32 atan2Angle();
+s32 respawnCarOnTrack();
+s32 func_800689B0();
+extern s32 raceObjectCount;
+extern char raceObjects[];
+extern char D_802081E4[];
+extern char D_802081E6[];
+extern char D_8020827C[];
+extern char D_80208280[];
+extern char D_802082D6[];
+extern char D_802082D7[];
+inline static int inline_fn(s32 arg0, int arg1)
+{
+  return arg0 * arg1;
+}
+
+/* Pulls each race object that trails the target toward it by a distance-scaled step, and respawns any that have fallen too far behind. */
+void updateRaceObjectCatchUp(void *targetPos, s32 distanceScale)
+{
+  s32 recordOffset;
+  s32 catchUpFactor;
+  s32 xDestOffset;
+  s32 zDestOffset;
+  s32 xRecordOffset;
+  s32 zRecordOffset;
+  s32 zRecordOffsetB;
+  s32 deltaZ;
+  s32 deltaX;
+  s32 heading;
+  s32 objIndex;
+  s32 trigValue;
+  s32 xOffset;
+  s32 scaledSin;
+  s32 dummy;
+  objIndex = 0;
+  if (objIndex < raceObjectCount)
+  {
+    do
+    {
+      recordOffset = ((((objIndex * 4) + objIndex) * 8) - objIndex) * 0x10;
+      if (((*(D_802082D6 + recordOffset)) == 0) && ((*(D_802082D7 + recordOffset)) == 0))
+      {
+        deltaX = (*((s32 *) (((char *) targetPos) + 0))) - (*((s32 *) (D_8020827C + recordOffset)));
+        deltaZ = (*((s32 *) (((char *) targetPos) + 4))) - (*((s32 *) (D_80208280 + recordOffset)));
+        catchUpFactor = func_800689B0(deltaX, deltaZ) / distanceScale;
+        if (catchUpFactor == 0)
+        {
+          catchUpFactor = 0x3E8;
+        }
+        else
+        {
+          catchUpFactor = 0x2710 / catchUpFactor;
+        }
+        if (catchUpFactor >= 0x3E8)
+        {
+          respawnCarOnTrack((objIndex * 0x270) + raceObjects, 1);
+          objIndex += 1;
+        }
+        else
+        {
+          if (catchUpFactor >= 0x259)
+          {
+            catchUpFactor = 0x258;
+          }
+          do
+          {
+            heading = atan2Angle(deltaX, deltaZ);
+          }
+          while (0);
+          trigValue = fixedCos12(heading);
+          xDestOffset = objIndex * 0x270;
+          xRecordOffset = objIndex * 0x270;
+          xOffset = catchUpFactor * inline_fn(trigValue, 8);
+          if (xOffset < 0) { xOffset += 0xFFF; }
+          *((u16 *) (D_802081E4 + xDestOffset)) = (*((u16 *) (D_802081E4 + xRecordOffset))) - (xOffset >> 0xC);
+          trigValue = fixedSin12(heading);
+          zDestOffset = objIndex * 0x270;
+          zRecordOffset = objIndex * 0x270;
+          scaledSin = catchUpFactor * inline_fn(trigValue, 8);
+          if (scaledSin < 0) { scaledSin += 0xFFF; }
+          *((u16 *) (D_802081E6 + zDestOffset)) = (*((u16 *) (D_802081E6 + zRecordOffset))) - ((scaledSin >> 2) >> 10);
+          goto block_16;
+        }
+      }
+      else
+      {
+        block_16:
+        objIndex += 1;
+
+      }
+    }
+    while (objIndex < raceObjectCount);
+  }
+}
