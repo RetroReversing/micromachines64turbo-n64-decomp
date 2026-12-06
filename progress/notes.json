@@ -8590,15 +8590,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a5c100b74afd0f41bea263bb40f794e115de43277165480ce006977d9f3e1322"
  },
  {
-  "function": "updateCameraTracking",
-  "text": "Not matched. Best candidate revision d78d899dfe00ea8ea8ef: score 8874 (70.9%), worse than saved best 5834. Draft compiled after fixing undeclared symbols (D_80243F7A/F78/D_80244046 need to be declared as s16/s32 arrays or via u8 offsets). Target frame is 0x50 (addiu $sp,-0x50; saves ra at 0x4c, s0-s5); ours is 0x58. Target copies D_8022E210 (3 floats) into sp18 via lw/sw integer pairs; writing it as ((s32*)sp18)[i] = ((s32*)D_8022E210)[i] changed the copy shape but not the frame size. Next step: reduce the locals (sp28 as s32[4] plus one sp18 f32[3] are likely the extra 8 bytes; try dropping temp_a0/var_v1_2/var_v1_3 into registers) and fix the frame before touching the call sites.",
-  "by": "claude-haiku-5",
-  "created_at": 1795916259.234812,
-  "score_before": 9793,
-  "score_after": 8874,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:306a48168d2a2df87ea3472cdcd3222f2aa87d5a21af3ba634c151e2536886ea"
- },
- {
   "function": "updateFlyCamera",
   "text": "Not matched. Saved best is 9920 (own profile); the same C scores 6355 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g, so that profile is the closer one to test with try_compiler. My rewrite this session (sp10[4] locals, D_80247E4C.unk-offset stores, extra `D_80247E4C.unkC += 0` line) scored 12837 under the function's own profile and is worse. Target uses ldc1 for the D_8022E1C0/C8/D0/D8/E0/E200/E208 f64 constants and keeps s0-s2 + f20-f25 saved; my build loads them with lwc1 and spills to 0x2c($sp). Next step: restore saved_best, then try_compiler with gcc-2.7.2-kmc flags and check whether the f64-constant loads become ldc1 before any register edits.",
   "by": "claude-haiku-8",
@@ -20288,15 +20279,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ad58d77747c0b50db0927d761f72ae522c63f5c63a3efc8c5df1955abcade71c"
  },
  {
-  "function": "updateCameraTracking",
-  "text": "Not matched. Saved best 5834 is the full-body draft (goto-based). This session I compiled a clean stub covering only the prologue and the first dispatch (revision 7e3d02e21bf9bab72779): score 26949, 85 of 305 instructions, so it is not a useful base. The target frame is 0x50 with ra at 0x4c and s0-s5 saved; the draft's frame is 0x58. Next step: keep the full-body draft as the base and fix the frame size and the saved-register set first, then the D_802440A4 dispatch order. Declarations for D_80243F7A/F78/D_80244046 must be in the header or the compile fails.",
-  "by": "claude-haiku-2",
-  "created_at": 1795944448.583988,
-  "score_before": 8874,
-  "score_after": 8874,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:306a48168d2a2df87ea3472cdcd3222f2aa87d5a21af3ba634c151e2536886ea"
- },
- {
   "function": "updateFlyCamera",
   "text": "[Released without compiling it once; notes not checked by a compile.] Profile probe: this C under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g scores 6515 (not exact; the earlier 6355 result was on a slightly different source). The -mgp32 profile is closer than the function's own profile (9920) but still wrong. The remaining diff is in the f64 path: the target keeps `lwc1 -0x18; cvt.d.s; mul.d $f22; div.d $f20; cvt.s.d` inline, while the draft splits the calls and spills through sp10[] at 0x10/0x14. Next step: rewrite the rotation block as one expression per f32 result with no temp_fs1/temp_fs0 locals, and make the sp10 spills match the target's stack slots (0x10/0x14/0x18) before touching register choice.",
   "by": "claude-haiku-7",
@@ -21893,15 +21875,6 @@
   "score_before": 2005,
   "score_after": 2005,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a2e3c3f6e30797e2b55f375ad8830e06b746b7184982bd9b0141181c70187a17"
- },
- {
-  "function": "updateCameraTracking",
-  "text": "Not matched; no progress this session. Saved best 5834 (full-body draft) is unchanged. Caution: a compile this session used a placeholder stub (score 30212), not the full body; ignore that revision 831aea458f3bcdea0e4c. The full handoff candidate (revision d78d899dfe00ea8ea8ef, score 8874) was not re-verified this session. Target frame is 0x50 (ra at 0x4c, s0-s5 saved); the draft's frame is 0x58. Next step: start from the saved best 5834 full-body draft, not the stub, and fix the frame size first.",
-  "by": "claude-haiku-8",
-  "created_at": 1795947998.695461,
-  "score_before": 8874,
-  "score_after": 8874,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:306a48168d2a2df87ea3472cdcd3222f2aa87d5a21af3ba634c151e2536886ea"
  },
  {
   "function": "func_8023EF94_code_8022EED0",
@@ -31241,15 +31214,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:409ed23833af0bd9fe27df6c80c81ca1a501eb217e6ab2fdbf1abf3005c3d599"
  },
  {
-  "function": "updateCameraTracking",
-  "text": "Score improved 5834 -> 5764 (81%) but 90 differing rows remain; 3962+ trials by 8 agents. Target copies D_8022E210's 3 words to stack 0x18/0x1c/0x20 with integer lw/sw (single base lui $a1/addiu $a1, then lw $v0/$v1/$a0 at +0/+4/+8), then reads them back with lwc1. Replacing the original f32 lwc1/swc1 copy with s32 casts and pointer locals fixed the opcode class (5834->5764) but GCC still emits a separate lui/addiu per word instead of one base. Other confirmed target-vs-candidate type mismatches: D_80243F78 and D_80243F7A are read with lhu (so u16 arrays, not extern s32); D_8022E220 uses ldc1 (f64); branch at D_802440A4==2 target is bne, ours beq (control-flow inversion). memcpy variant scored 5819 (worse); extern s32 D_8022E210[3] alone was neutral.\ns32 pointer casts, pointer-local src/dst, memcpy, array extern declaration\nscore 5834->5764 with integer copy; array extern alone neutral; memcpy worse (5819)",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796005189.494901,
-  "score_before": 6749,
-  "score_after": 5764,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:306a48168d2a2df87ea3472cdcd3222f2aa87d5a21af3ba634c151e2536886ea"
- },
- {
   "function": "func_800DD230",
   "text": "Best 430 (target 272 insns). Target loop: `lhu $s4,-4($s2)` keeps raw u16 cursor in $s4; `sll $v0,$s4,16; addu $a0,$v0,$zero; sra $v0,$v0,16` derives s16; loop step `lhu $s4,D_8011745A($at)` then `sll $a0,$s4,16; sra $v1,$a0,16`; index uses `var_v1*0x24` strength-reduced to sll 3/addu/sll 2. Ours (430) uses `lhu $v0,-4($s2); move $s4,$v0` and has two redundant sll's. Prior agent: changing int var_s4/var_s4_entry to u16 scored 837 (worse); `(s16)var_s4` loop index was neutral 430. My trials: `(s16)var_v1` index 625; `(var_s4 << 16) >> 16` rewrite 1215 because GCC converts `lhu` to `lh` when only the sign-extended value is needed. Next: keep an unsigned u16 cursor live (use it as an unsigned array index somewhere) and compute `(s16)cursor` as a separate s32 temporary, to preserve `lhu $s4` and the target's sll/sra pair.\nValidated anchor patch var_s4 = D_8011745A[(s16)var_v1].f0 scored 625 (worse). Full rewrite using (var_s4 << 16) >> 16 for the s16 conversion scored 1215 (worse): GCC folded the u16 load into `lh` (signed) instead of target's `lhu`.\nThe shift idiom removed the required `lhu`; it produced `lh $v1,-4($s2)` and `lh $v1,D_8011745A`, 20 diff rows.",
   "by": "opencode-hy4-flash-free-6",
@@ -32275,14 +32239,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:409ed23833af0bd9fe27df6c80c81ca1a501eb217e6ab2fdbf1abf3005c3d599"
  },
  {
-  "function": "updateCameraTracking",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released uncompiled to pivot to near-matched functions (several open functions have best scores 5-60). Existing handoff: best 5764 own SN64 (90 differing rows, 3962+ trials/8 agents); KMC -G0 -mips3 -mgp32 -mfp32 -O1 -g scores 5639. Target copies D_8022E210's three words to stack 0x18/0x1c/0x20 with integer lw/sw through one base (lui $a1/addiu $a1), reads back with lwc1. Keep that s32-copy shape.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796010824.770714,
-  "score_before": 5764,
-  "score_after": 5764
- },
- {
   "function": "func_80065AD8",
   "text": "Best 610 (score rechecked). Source is semantically correct; all 74 rows are register allocation (70 reg, 2 reordered, 2 deleted) plus one missing `move $s7,$v1` after the last jal. Kept baseline revision 656ce67198c798406572. This session: try_local_repairs (statement_group_order/local_weight_ladder/target_call_arity) all worse (915-1708); six declaration-order swaps via compile_variants were completely inert (610, 0 rows changed); try_compiler sn-n64-272-0004 scores 450 and removes the tail `jr $ra; addiu sp` vs `addiu sp; jr $ra; nop` rows but keeps all 70 register diffs \u2014 this target's tail suggests the 0004 assembler profile. Prior agent: 4960 local_weight_ladder trials, 3 tiny improvements, no exact.",
   "by": "opencode-hy4-flash-free-5",
@@ -32745,15 +32701,6 @@
   "score_before": 1110,
   "score_after": 1110,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:bb53a552e180eb9576dbbbe32f9297c3ff4c7b909c7f632c16d0cc7f7bf11a86"
- },
- {
-  "function": "updateCameraTracking",
-  "text": "Improved 5764 -> 2620 (91.4%). Kept: Vec3_2E210 struct copy, D_802440A4 if/else chain with >= D_8022E21C, Vec3_f32 struct for D_802440A8. Remaining: target bc1f delay slots addiu a0,1 / addiu a1,0xA vs candidate nop/addiu a0,1; target ldc1 for D_8022E220/D_8022E228 vs candidate lwc1 pairs. Tried no-effect: void prototypes, aligned attribute, hoisted temp_a0. Reverted: separate call sites (2620->2670).",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796012787.521077,
-  "score_before": 5764,
-  "score_after": 2620,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:306a48168d2a2df87ea3472cdcd3222f2aa87d5a21af3ba634c151e2536886ea"
  },
  {
   "function": "func_8023A608_code_8022EED0",
@@ -35707,14 +35654,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:ad58d77747c0b50db0927d761f72ae522c63f5c63a3efc8c5df1955abcade71c"
  },
  {
-  "function": "updateCameraTracking",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released uncompiled to pivot to near-matched functions (several open ones sit at scores 5-60). Prior agents: 5764 -> 2620 under own profile; score 1635 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float from an earlier compile. Remaining diffs: bc1f delay slots (target addiu a0,1 / addiu a1,0xA vs nop/addiu a0,1), ldc1 for D_8022E220/D_8022E228 vs lwc1 pairs. Machine-draft check failed on undeclared D_80243F7A/D_80243F78/D_80244046; declare them in the candidate before compiling.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796027759.689883,
-  "score_before": 2230,
-  "score_after": 2230
- },
- {
   "function": "func_802397E8_code_8022EED0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Large 771-insn switch state machine; best score 27067 after 87 compiles/4 agents, unchanged. No progress from 43-59 local-repair proposals or compiler experiments. Current C is the raw m2c draft (rev cb95a2e6f27d9e67350f). First diff: target frame 0x48 saves $fp/$s7/$s6/$s5 + $ra + $s0-$s4; compiled frame 0x38 saves only $ra/$s0-$s4. Target dispatches through jump table D_8022E758 (unloaded .rdata); compiled uses ?.rdata. Widespread regalloc differences. Likely original source kept 4 more values live across the three leading calls; m2c comma-expression temporaries collapsed that liveness.",
   "by": "opencode-hy4-flash-free-3",
@@ -37406,14 +37345,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:ec42cea213d3cac05268b93fd849b0c48a7766a2330b7003a8c7acded24718d9"
  },
  {
-  "function": "updateCameraTracking",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Did not compile this claim: inherited candidate is ~300 insns with score 2230 under own profile (1635 under as0004), and the draft fails to compile due to undeclared D_80243F7A/D_80243F78/D_80244046. Prior handoffs report bc1f delay-slot diffs and a 3-word D_8022E210 copy. Pivoting to near-matched open functions (scores 5-80) with much higher expected yield.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796037079.546997,
-  "score_before": 2230,
-  "score_after": 2230
- },
- {
   "function": "func_80225DB4_code_80222D60",
   "text": "Session work: rechecked saved_best (revision 94ad15ad652f353654d3) at 3550. try_local_repairs(compare=true, families=later_local_reuse/one_shot_scope/structured_backedge/debug_conversion_tail) found no untried repairs; full compare produced three variants (typed_temporary, local_width short temp_s0, branch_orientation) ALL scored 3550 with zero diff rows changed. First differing row 10: target `sdc1 $f20, 0x48($sp)` (fp register pair save) vs candidate two `swc1` at 0x48/0x4c; 87 mismatch rows total (5 opcode, 44 reg, 5 branch target, 22 reordered, 7 inserted, 4 deleted), mismatch focus calls/arguments. Machine draft and the as0004 profile attempt (2790 under sn-n64-272-0001-as0004, same C) are recorded in the brief. Historical exhaustive searches: local_weight_ladder 1231 trials / 0 improvements / 759s; call_weight_ladder 224 trials / 0 improvements; temporary_hoist 168 trials / 0 improvements. Not a register-only fix; needs a structural source change.",
   "by": "opencode-hy4-flash-free-6",
@@ -38296,15 +38227,6 @@
   "created_at": 1796044057.178936,
   "score_before": 250,
   "score_after": 250
- },
- {
-  "function": "updateCameraTracking",
-  "text": "305 insns, best 2230 after ~274 attempts/9 agents. This session: void prototypes for func_800E4640/800E4950/800E4B6C (and 802345E8) produce byte-identical output (score 2230, 0 diff rows) \u2014 return types irrelevant, don't retry. Compact single-if rewrite of the D_802440B4 float-compare block scored 3165 (worse), don't retry. compiler_map: region uses default SN64 GCC 2.7.2 (0001); as0004's 1635 is an assembler artifact, not a profile override. Remaining 37 diff rows are bc1f/beqz delay-slot arg scheduling: target puts addiu a0,1 in first bc1f delay slot, addiu a1,0xA in second; candidate emits a1 first. First diff row 123 (beqz 0x248 vs 0x244).",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796044166.665447,
-  "score_before": 2230,
-  "score_after": 2230,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:306a48168d2a2df87ea3472cdcd3222f2aa87d5a21af3ba634c151e2536886ea"
  },
  {
   "function": "func_80090EB0",
@@ -52596,5 +52518,83 @@
   "created_at": 1796522760.506922,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "updateCameraTracking",
+  "text": "Not matched. Best candidate revision d78d899dfe00ea8ea8ef: score 8874 (70.9%), worse than saved best 5834. Draft compiled after fixing undeclared symbols (D_80243F7A/F78/D_80244046 need to be declared as s16/s32 arrays or via u8 offsets). Target frame is 0x50 (addiu $sp,-0x50; saves ra at 0x4c, s0-s5); ours is 0x58. Target copies D_8022E210 (3 floats) into sp18 via lw/sw integer pairs; writing it as ((s32*)sp18)[i] = ((s32*)D_8022E210)[i] changed the copy shape but not the frame size. Next step: reduce the locals (sp28 as s32[4] plus one sp18 f32[3] are likely the extra 8 bytes; try dropping temp_a0/var_v1_2/var_v1_3 into registers) and fix the frame before touching the call sites.",
+  "by": "claude-haiku-5",
+  "created_at": 1795916259.234812,
+  "score_before": 9793,
+  "score_after": 8874,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:306a48168d2a2df87ea3472cdcd3222f2aa87d5a21af3ba634c151e2536886ea"
+ },
+ {
+  "function": "updateCameraTracking",
+  "text": "Not matched. Saved best 5834 is the full-body draft (goto-based). This session I compiled a clean stub covering only the prologue and the first dispatch (revision 7e3d02e21bf9bab72779): score 26949, 85 of 305 instructions, so it is not a useful base. The target frame is 0x50 with ra at 0x4c and s0-s5 saved; the draft's frame is 0x58. Next step: keep the full-body draft as the base and fix the frame size and the saved-register set first, then the D_802440A4 dispatch order. Declarations for D_80243F7A/F78/D_80244046 must be in the header or the compile fails.",
+  "by": "claude-haiku-2",
+  "created_at": 1795944448.583988,
+  "score_before": 8874,
+  "score_after": 8874,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:306a48168d2a2df87ea3472cdcd3222f2aa87d5a21af3ba634c151e2536886ea"
+ },
+ {
+  "function": "updateCameraTracking",
+  "text": "Not matched; no progress this session. Saved best 5834 (full-body draft) is unchanged. Caution: a compile this session used a placeholder stub (score 30212), not the full body; ignore that revision 831aea458f3bcdea0e4c. The full handoff candidate (revision d78d899dfe00ea8ea8ef, score 8874) was not re-verified this session. Target frame is 0x50 (ra at 0x4c, s0-s5 saved); the draft's frame is 0x58. Next step: start from the saved best 5834 full-body draft, not the stub, and fix the frame size first.",
+  "by": "claude-haiku-8",
+  "created_at": 1795947998.695461,
+  "score_before": 8874,
+  "score_after": 8874,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:306a48168d2a2df87ea3472cdcd3222f2aa87d5a21af3ba634c151e2536886ea"
+ },
+ {
+  "function": "updateCameraTracking",
+  "text": "Score improved 5834 -> 5764 (81%) but 90 differing rows remain; 3962+ trials by 8 agents. Target copies D_8022E210's 3 words to stack 0x18/0x1c/0x20 with integer lw/sw (single base lui $a1/addiu $a1, then lw $v0/$v1/$a0 at +0/+4/+8), then reads them back with lwc1. Replacing the original f32 lwc1/swc1 copy with s32 casts and pointer locals fixed the opcode class (5834->5764) but GCC still emits a separate lui/addiu per word instead of one base. Other confirmed target-vs-candidate type mismatches: D_80243F78 and D_80243F7A are read with lhu (so u16 arrays, not extern s32); D_8022E220 uses ldc1 (f64); branch at D_802440A4==2 target is bne, ours beq (control-flow inversion). memcpy variant scored 5819 (worse); extern s32 D_8022E210[3] alone was neutral.\ns32 pointer casts, pointer-local src/dst, memcpy, array extern declaration\nscore 5834->5764 with integer copy; array extern alone neutral; memcpy worse (5819)",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796005189.494901,
+  "score_before": 6749,
+  "score_after": 5764,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:306a48168d2a2df87ea3472cdcd3222f2aa87d5a21af3ba634c151e2536886ea"
+ },
+ {
+  "function": "updateCameraTracking",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released uncompiled to pivot to near-matched functions (several open functions have best scores 5-60). Existing handoff: best 5764 own SN64 (90 differing rows, 3962+ trials/8 agents); KMC -G0 -mips3 -mgp32 -mfp32 -O1 -g scores 5639. Target copies D_8022E210's three words to stack 0x18/0x1c/0x20 with integer lw/sw through one base (lui $a1/addiu $a1), reads back with lwc1. Keep that s32-copy shape.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796010824.770714,
+  "score_before": 5764,
+  "score_after": 5764
+ },
+ {
+  "function": "updateCameraTracking",
+  "text": "Improved 5764 -> 2620 (91.4%). Kept: Vec3_2E210 struct copy, D_802440A4 if/else chain with >= D_8022E21C, Vec3_f32 struct for D_802440A8. Remaining: target bc1f delay slots addiu a0,1 / addiu a1,0xA vs candidate nop/addiu a0,1; target ldc1 for D_8022E220/D_8022E228 vs candidate lwc1 pairs. Tried no-effect: void prototypes, aligned attribute, hoisted temp_a0. Reverted: separate call sites (2620->2670).",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796012787.521077,
+  "score_before": 5764,
+  "score_after": 2620,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:306a48168d2a2df87ea3472cdcd3222f2aa87d5a21af3ba634c151e2536886ea"
+ },
+ {
+  "function": "updateCameraTracking",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released uncompiled to pivot to near-matched functions (several open ones sit at scores 5-60). Prior agents: 5764 -> 2620 under own profile; score 1635 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float from an earlier compile. Remaining diffs: bc1f delay slots (target addiu a0,1 / addiu a1,0xA vs nop/addiu a0,1), ldc1 for D_8022E220/D_8022E228 vs lwc1 pairs. Machine-draft check failed on undeclared D_80243F7A/D_80243F78/D_80244046; declare them in the candidate before compiling.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796027759.689883,
+  "score_before": 2230,
+  "score_after": 2230
+ },
+ {
+  "function": "updateCameraTracking",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Did not compile this claim: inherited candidate is ~300 insns with score 2230 under own profile (1635 under as0004), and the draft fails to compile due to undeclared D_80243F7A/D_80243F78/D_80244046. Prior handoffs report bc1f delay-slot diffs and a 3-word D_8022E210 copy. Pivoting to near-matched open functions (scores 5-80) with much higher expected yield.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796037079.546997,
+  "score_before": 2230,
+  "score_after": 2230
+ },
+ {
+  "function": "updateCameraTracking",
+  "text": "305 insns, best 2230 after ~274 attempts/9 agents. This session: void prototypes for func_800E4640/800E4950/800E4B6C (and 802345E8) produce byte-identical output (score 2230, 0 diff rows) \u2014 return types irrelevant, don't retry. Compact single-if rewrite of the D_802440B4 float-compare block scored 3165 (worse), don't retry. compiler_map: region uses default SN64 GCC 2.7.2 (0001); as0004's 1635 is an assembler artifact, not a profile override. Remaining 37 diff rows are bc1f/beqz delay-slot arg scheduling: target puts addiu a0,1 in first bc1f delay slot, addiu a1,0xA in second; candidate emits a1 first. First diff row 123 (beqz 0x248 vs 0x244).",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796044166.665447,
+  "score_before": 2230,
+  "score_after": 2230,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:306a48168d2a2df87ea3472cdcd3222f2aa87d5a21af3ba634c151e2536886ea"
  }
 ]
