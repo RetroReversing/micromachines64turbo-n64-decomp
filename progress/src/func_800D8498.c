@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s16 func_800302A4(s16, M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
 void *func_800D55A4();                              /* extern */
-M2C_UNK func_800D82B4(void *);                      /* extern */
+M2C_UNK steerToTrackMarker(void *);                      /* extern */
 extern s16 D_800936DA;
 
 void *func_800D8498(s32 arg0, s16 arg1, s16 arg2, s8 arg3) {
@@ -30,7 +30,7 @@ void *func_800D8498(s32 arg0, s16 arg1, s16 arg2, s8 arg3) {
             M2C_FIELD(var_s0, s8 *, 0x86) = arg3;
             M2C_FIELD(var_s0, s16 *, 0x7A) = func_800302A4(D_800936DA, 0x32, 0, 0, var_s0 + 0x10);
             M2C_FIELD(var_s0, s16 *, 0x46) = 0xE;
-            func_800D82B4(var_s0);
+            steerToTrackMarker(var_s0);
         }
     }
     return var_s0;

@@ -18,7 +18,7 @@ u32 fixedCos12();
 s32 loadTransformMatrix();
 s32 setTransformOrigin();
 s32 transformPointByMatrix();
-s32 func_800D82B4();
+s32 steerToTrackMarker();
 s32 func_800E78E8();
 extern char viewCamera[];
 extern char racerSlots[];
@@ -99,7 +99,7 @@ block_14:
     }
     var_v0_3 = phaseTimer << 0x10;
     if (phaseTimer == 0) {
-        do { do { func_800D82B4(object); } while (0); } while (0);
+        do { do { steerToTrackMarker(object); } while (0); } while (0);
         var_v0_3 = phaseTimer << 0x10;
     }
     if (var_v0_3 > 0) {
