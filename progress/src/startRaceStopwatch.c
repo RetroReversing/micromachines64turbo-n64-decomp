@@ -17,7 +17,7 @@ extern M2C_UNK raceStopwatch;
 extern s8 gTimeBaseCaptured;
 extern s8 raceStopwatchRunning;
 
-void func_80066CE0(void) {
+void startRaceStopwatch(void) {
     captureTimerValue(&raceStopwatch);
     raceStopwatchRunning = 1;
     gTimeBaseCaptured = 0;

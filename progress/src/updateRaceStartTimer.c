@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 playSfxAtPosition();
 s32 updateRacerStartSpeeds();
-s32 func_80066CE0();
+s32 startRaceStopwatch();
 s32 freeObjectNode();
 s32 setRacerTrackProbes();
 s32 updateCameraChannels();
@@ -54,7 +54,7 @@ static inline short __repair_store_halfword(int x){x=(unsigned int)x<<16;x=(int)
     (*(u16 *)((s8 *)raceState + 0xC)) = __repair_store_halfword(frameTimer);
     if ((frameTimerS16 = (s16) frameTimer) == 0xB8) {
         if (D_80093284 == 0) {
-            func_80066CE0();
+            startRaceStopwatch();
             (*(u8 *)&countdownBeepReady) = 1;
             (*(u8 *)&countdownBeepEnabled) = 1;
         }

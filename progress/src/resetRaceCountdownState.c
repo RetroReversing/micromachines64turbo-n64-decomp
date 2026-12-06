@@ -16,7 +16,7 @@ s32 getRaceResultValue();                                /* extern */
 M2C_UNK captureTimerValue(); /* extern */
 M2C_UNK splitTimeDigits(M2C_UNK *);                   /* extern */
 M2C_UNK initRaceStartGrid();                            /* extern */
-M2C_UNK func_80066444();                            /* extern */
+M2C_UNK clearSfxChannelState();                            /* extern */
 M2C_UNK func_80066518();                            /* extern */
 M2C_UNK resetRaceStopwatch();                            /* extern */
 M2C_UNK startFadeMessage(M2C_UNK, M2C_UNK);            /* extern */
@@ -85,7 +85,7 @@ extern s64 D_800BD2F8_S64;
     if (raceMode == 1) {
         initRaceStartGrid();
         if (gRacerCount != 2) {
-            func_80066444();
+            clearSfxChannelState();
         }
         if (raceMode != 1) {
             goto block_11;
