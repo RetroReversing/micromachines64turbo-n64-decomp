@@ -1,7 +1,7 @@
 void setTextDrawParams();
 void drawLapCounterHud();
 void drawRacerHudBadge();
-void func_80063270();
+void drawTrimmedRaceTime();
 void drawHudBannerLabel();
 s32 addFormattedTextEntry();
 s32 drawSpriteRect();
@@ -29,7 +29,7 @@ extern void *gfxCursor;
 extern u8 raceSplitRecorded;
 extern char raceStopwatch[];
 extern char D_800BD2D0[];
-extern char D_800BD2F0[];
+extern char countdownTimeDigits[];
 extern s32 countdownSfxArmed;
 extern s32 countdownTargetTime;
 extern u8 D_800BD319;
@@ -188,7 +188,7 @@ void func_80065018(void)
     *((s32 *) (((s8 *) temp_v1_15) + 0)) = 0xE7000000;
     *((s32 *) (((s8 *) temp_v1_15) + 4)) = 0;
     drawSpriteRect(D_205C828, 0x28, 0xBE, 0x30, 9);
-    func_80063270(D_800BD2F0, 0x19, 0xCD);
+    drawTrimmedRaceTime(countdownTimeDigits, 0x19, 0xCD);
   }
   temp_v1_16 = (*((M2CCommandPair **) (&gfxCursor)))++;
   *((s32 *) (((s8 *) temp_v1_16) + 0)) = 0xE7000000;

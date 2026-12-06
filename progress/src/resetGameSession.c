@@ -41,7 +41,7 @@ M2C_UNK func_8005E910();                            /* extern */
 M2C_UNK resetRaceCountdownState();                            /* extern */
 M2C_UNK initTrackObjectSlots();                            /* extern */
 M2C_UNK func_80067230();                            /* extern */
-M2C_UNK func_80068150();                            /* extern */
+M2C_UNK initEngineSfxTable();                            /* extern */
 M2C_UNK func_80068B60();                            /* extern */
 M2C_UNK func_80068C80();                            /* extern */
 M2C_UNK resetSoundTriggers();                            /* extern */
@@ -195,7 +195,7 @@ void resetGameSession(void) {
     D_800AD1B0 = 0;
     cheatProgress = 0;
     cheatIndex = -1;
-    func_80068150();
+    initEngineSfxTable();
     func_80037FC4(M2C_FIELD(gameState, u8 *, 0x70) != 9);
     D_80132840 = 0;
     D_801328C0 = 0;

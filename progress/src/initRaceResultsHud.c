@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK initHudPanel(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
-M2C_UNK func_80068150();                            /* extern */
+M2C_UNK initEngineSfxTable();                            /* extern */
 M2C_UNK setHudText(s32, M2C_UNK, M2C_UNK);       /* extern */
 s32 getHudString(M2C_UNK);                         /* extern */
 M2C_UNK initCenteredHudPanel(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
@@ -39,7 +39,7 @@ extern u8 D_80125590;
     M2C_UNK statusTextY;
     s32 statusStringId;
 
-    func_80068150();
+    initEngineSfxTable();
     initHudPanel(&D_800BBB54, 3, 1, 1, -0x20, -0x58, 0x80, 0xC);
     initHudPanel(&D_800BBB74, 1, 1, 0, 0x12, 0, 0x70, 0x50);
     initHudPanel(&D_800BBB94, 3, 0, 2, 0xE, -0x4E, 0x70, 0x50);

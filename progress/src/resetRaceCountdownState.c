@@ -33,7 +33,7 @@ extern s32 racerSlotCount;
 extern u16 lapDigit;
 extern s8 raceSplitRecorded;
 extern M2C_UNK D_800BD2D0;
-extern M2C_UNK D_800BD2F0;
+extern M2C_UNK countdownTimeDigits;
 extern M2C_UNK countdownSfxArmed;
 extern s32 countdownTargetTime;
 extern s32 raceSplitStartHi;
@@ -65,7 +65,7 @@ extern s64 D_800BD2F8_S64;
     D_800BD389 = 0;
     D_800BD342 = 0;
     captureTimerValue(&D_800BD2D0);
-    captureTimerValue(&D_800BD2F0);
+    captureTimerValue(&countdownTimeDigits);
     lapDigit = D_8009326E;
     if (D_8009328E != 0) {
         racerCount = (s32) racerSlotCount >> 1;
@@ -79,7 +79,7 @@ extern s64 D_800BD2F8_S64;
         sfxArmedFlag = getRaceResultValue();
         *(s64 *)&countdownSfxArmed = (s64)sfxArmedFlag;
         if ((*(s32 *)&countdownSfxArmed != 0) || (countdownTargetTime != 0x7FFFFFFF)) {
-            func_80065AD8(&D_800BD2F0);
+            func_80065AD8(&countdownTimeDigits);
         }
     }
     if (raceMode == 1) {

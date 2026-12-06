@@ -29,7 +29,7 @@ s8 getRacerPlace();
 s32 assignRacerSlots();
 s32 randomRoll32000();
 s32 getRaceResultValue();
-s32 func_80068150();
+s32 initEngineSfxTable();
 s32 updatePadInput();
 s32 getPadPressedBits();
 s32 func_800685BC();
@@ -132,7 +132,7 @@ s32 func_800F3998(void) {
     emitRdpInitCommands(gfxCursor);
     if (D_801081AA != 0) {
         func_800F30A8();
-        func_80068150();
+        initEngineSfxTable();
         D_801081AA = 0;
     }
     if (M2C_FIELD(raceHudBase, u16 *, 0x898) != 0xB) {

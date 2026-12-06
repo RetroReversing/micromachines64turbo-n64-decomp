@@ -1,7 +1,7 @@
 extern s32 engineSfxTable[];
 extern s32 gameState;
 
-void func_80068150(void) {
+void initEngineSfxTable(void) {
     s32 i;
     u8 *p;
 
