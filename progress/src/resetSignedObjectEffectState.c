@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_8006074C(s8);                          /* extern */
 M2C_UNK clearObjectFadeSlot(void *);                      /* extern */
 
-void func_80071278(void *arg0) {
-    func_8006074C(M2C_FIELD(arg0, s8 *, 0x217));
-    M2C_FIELD(arg0, s16 *, 0x24A) = 0;
-    clearObjectFadeSlot(arg0);
+/* Same as resetObjectEffectState, but passes the byte at 0x217 as a signed effect index. */ void resetSignedObjectEffectState(void *object) {
+    func_8006074C(M2C_FIELD(object, s8 *, 0x217));
+    M2C_FIELD(object, s16 *, 0x24A) = 0;
+    clearObjectFadeSlot(object);
 }

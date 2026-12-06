@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 s32 __osRdbSend(M2C_UNK *, M2C_UNK, M2C_UNK);       /* extern */
 
-void __rmonIOflush(void) {
-    M2C_UNK sp10;
-    s32 var_s0;
+/* Flushes the debug-monitor I/O channel by retrying a one-byte send of dummyByte until it reports at least one byte sent. */ void __rmonIOflush(void) {
+    M2C_UNK dummyByte;
+    s32 sentCount;
 
-    var_s0 = 0;
+    sentCount = 0;
     do {
-        var_s0 += __osRdbSend(&sp10, 1, 0xA);
-    } while (var_s0 <= 0);
+        sentCount += __osRdbSend(&dummyByte, 1, 0xA);
+    } while (sentCount <= 0);
 }
