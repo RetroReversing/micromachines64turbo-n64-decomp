@@ -8727,15 +8727,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9f89bc5be736716df315489d9f6a18794a076df59e6c631bc9bcf2255bf4bee0"
  },
  {
-  "function": "func_8006DD14",
-  "text": "Compile fix verified: the candidate failed because `extern void *D_800C2F20;` was missing from the declaration list. Adding it (revision b22b8fc3fcff41037b3c) compiles and scores 18933 (76.6%), same as the saved best. Remaining diff is the frame: target `addiu $sp,$sp,-0x50` with saved regs at 0x4C..0x30; ours is -0x48 with saved regs at 0x44..0x28, so the locals region is 8 bytes short. Target GP/ra save slots sit 8 bytes higher. Next step: grow the local block by 8 bytes (for example one extra s32 that is live across the osVirtualToPhysical calls, or a 2-word local) and then shift the `addiu $v0,$v1,8` vs `0x20` operands, which come from the `var_s5` and `temp_v1_*` ordering. Untested idea: the target uses `addiu $v0,$v1,8` for the display-list pointer bump, so the `+ 0x20` in our draft is a wrong constant in the m2c `0x40` branch.",
-  "by": "claude-haiku-5",
-  "created_at": 1795917031.434096,
-  "score_before": 18933,
-  "score_after": 18933,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
- },
- {
   "function": "func_800ECE78",
   "text": "Stopping for this session. The candidate is a stub I wrote only to get a compile, not a real attempt. The next agent should restore saved_best (5055) with get_candidate(base=\"saved_best\"). This 4016-byte function needs its control flow rebuilt case by case from the assembly, which is more than a one-shot pass in this session. Next step: restore saved_best, add the missing extern data declarations (D_800CDFA8, D_800CDFAC, D_800CDFB0), try_compiler with sn-n64-272-0001 -G0 -mips3 -O1 (the project profile, where the saved best scores 6630), then rebuild the switch on the field at D_80108220+0x898.",
   "by": "claude-haiku-7",
@@ -19897,15 +19888,6 @@
   "score_after": 16350
  },
  {
-  "function": "func_8006DD14",
-  "text": "Compiled 2 candidates this session, both score 18933 (76.6%), no improvement. (1) Candidate 3f59031b096331befcb4 as stored: compile-clean per current text. (2) 6a12a2fb32ab19c86474 = 3f59 plus an unused `s32 sp_pad;` local: still -0x48 frame, no change. Diff: target frame -0x50 (sw $ra at 0x4c, s6..s0 at 0x48..0x30); ours -0x48 (0x44..0x28), so the locals block is 8 bytes short. Target display-list bumps use `addiu $v0,$v1,8` (x65); ours emit `addiu $v0,$v1,0x20`, which means the write-pointer stride/offset expressions in the draft are wrong, not the register choice. Next step: restructure the repeated `D_800AD1E4` 8-byte bump into one helper-like local pattern (e.g. a `gfx` pointer temp) and check whether the frame grows by 8 with one extra saved-or-spill local before touching the switch structure. Do not spend more on sp_pad-style dummy locals; the compiler drops them.",
-  "by": "claude-haiku-4",
-  "created_at": 1795946770.541457,
-  "score_before": 18933,
-  "score_after": 18933,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
- },
- {
   "function": "func_802321FC_code_8022EED0",
   "text": "Only a stub was compiled (score 87500, 2 of 877 instructions). The saved m2c draft was not scored because it uses M2C_FIELD/M2C_UNK macros. The target is a 0x108-byte frame with a 6-word table copy from D_8022E2F8/E310/E328, a 0x30-byte copy of D_8022E340 into the stack, and a 22-iteration outer loop over 0x14-byte records at D_802468BC. Next step: rewrite the draft with real types (u8/s16/f32 record fields, typed sp arrays) and compile the outer loop alone.",
   "by": "claude-haiku-5",
@@ -22237,15 +22219,6 @@
   "score_before": 22050,
   "score_after": 18240,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:67c6c1efeba13d405960613a3d38257a8ad695a64e52570b0875cc87f85c0a3b"
- },
- {
-  "function": "func_8006DD14",
-  "text": "Released at saved best 18933 (revision 3f59031b096331befcb4, 76.6%). Found a likely bug in the draft: display-list temps are declared `s32 *`, so `D_800AD1E4 = temp + 8` advances 32 bytes (scaled by 4), giving `addiu $v0,$v1,0x20` where the target has `addiu $v0,$v1,8`. Next step: declare the display-list temps (temp_v0*, temp_v1*, temp_a1*, var_a1, temp_s1) as `void *` (or u8 *), keep `extern s32 *D_800AD1E4;` and `M2C_FIELD(temp, s32 *, n)` for the stores, then recompile the saved best once. A quick compile_patch on the extern alone made the score worse (19565) because the arithmetic stayed scaled. The sp30[2] frame probe was not a fix; the frame (-0x50 target vs -0x48) should be rechecked after the pointer fix.",
-  "by": "claude-haiku-7",
-  "created_at": 1795954499.375031,
-  "score_before": 18933,
-  "score_after": 18933,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
  },
  {
   "function": "func_80242BBC",
@@ -33587,15 +33560,6 @@
   "score_after": 5580
  },
  {
-  "function": "func_8006DD14",
-  "text": "BIG IMPROVEMENT this session: 18933 -> 8735. Saved best/current revision 0176b4a54df4effb6de0 (score 8735). Three verified fixes, shared as knowledge #4294967943: (1) All ~62 display-list cursor temps declared `s32 *` -> `void *` (target bumps D_800AD1E4 with `addiu $v0,$v1,8`; s32* scaled to 0x20): 18933 -> 9378. (2) `var_v1` `M2C_UNK *` -> `void *` (table base for `(s16)field<<9`); removed spurious `sll $v0,$v0,2`: -> 8903. (3) D_800AD200 0x11308 cursor bump cast to `(u8 *)` before `+ 0x40` to avoid scaling to 0x100: -> 8753. (4) `sp10` sizing: `s16 sp10[6]` (12B) gives target frame -0x50 and removes all stack-offset diffs: -> 8735. Failed/no-effect: `(s16) M2C_FIELD(arg0,u16*,0x1A)` -> `s16*` field read (5 occurrences) changed 0 diff rows (GCC already emits `lh`); `sp_pad` dummy locals dropped. Remaining 163 diff rows: 51 register, 56 reordered, 24 inserted, 17 deleted, 9 opcode; dominant issue: target hoists `lui $a2,0xe700` into branch delay slots and reuses $a2 across switch cases, ours reloads `lui $v0,0xe700` in each case. First diff: target `addiu $v0,$zero,0x45` in delay slot of `bne $v1,$v0`, ours `move $a0,$v1`.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796027226.8515909,
-  "score_before": 9378,
-  "score_after": 8735,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
- },
- {
   "function": "drawTiledTextureRegionAlt",
   "text": "Best 1079 (96.4%) at rev 6af988b4da6d7871fefe, rechecked 1079 with current headers. Target 306 insns / ours 309. Persistent differences: frame -0x20 vs -0x28 (stack args 0x30/0x34/0x3b vs 0x38/0x3c/0x43), regalloc (target arg0=s0, arg1=t9, arg4=s1, arg5=a2; ours arg0=s1, arg1=s0, arg4=a2, arg5=t0), 46 register / 9 stack / 3 operand / 4 reordered / 3 inserted / 2 deleted rows.\nTried this session (all worse): (1) removing `(void)&temp_a0;` -> 60 mismatch rows (down from 67) but score 1080; removing only __repair_phase_temp_a1_a1 declaration -> no change 1079; (2) full m2c draft with `extern s32 *D_800AD1E4;` -> 26318, because gcc reloads the global pointer into $v1 for every write instead of keeping the base in $a1; the saved best's `extern Gfx *D_800AD1E4[];` + gRawWords macro is essential; (3) hoisting temp_t4/temp_t3/temp_v1_17 out of the inner loop -> 2844, frame balloons to -0x30 (7 saved regs). The target's precomputations come from CSE of inline expressions, NOT explicit locals: do not hoist.\nNext step: on rev 6af988b4da6d7871fefe try removing BOTH `(void)&temp_a0;` and the __repair_phase_temp_a1_a1 scaffolding (direct `= 0x504240;` store) in one compile; if frame becomes -0x20, use try_local_repairs(compare=true) to fix arg0/arg1/arg4/arg5 mapping.\nremoving (void)&temp_a0; alone (1080), m2c draft (26318), explicit hoist of loop constants (2844)\n(void)&temp_a0 removal lowered mismatch rows 67->60 but score 1080; m2c draft 26318; hoist 2844 with frame -0x30",
   "by": "opencode-hy4-flash-free-7",
@@ -34820,14 +34784,6 @@
   "score_after": 3760
  },
  {
-  "function": "func_8006DD14",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 0176b4a54df4effb6de0 (8735, down from 18933). Three verified fixes in knowledge #4294967943: (1) ~62 display-list cursor temps s32* -> void* so D_800AD1E4 bump is addiu $v0,$v1,8 not 0x20; (2),(3) see that knowledge entry. Remaining 29 local-repair proposals are cached, not exhausted. Rechecked baseline 8735 after header change. Do not repeat signedness/declaration_order on sp24 without new info.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796033665.7671528,
-  "score_before": 8735,
-  "score_after": 8735
- },
- {
   "function": "func_800EE494",
   "text": "706 instructions, best verified score 5485 (111 differing rows). Saved candidate 5e16461a793b93cf6b84 is an m2c draft with switch case labels collapsed into the else arm and many goto labels; structural rewrite needed, not operand tweaks. 100 attempts/9 agents and 82+ known local-repair proposals already tried without improvement; local repair discovery is paused at its generation budget. Callees: func_80057108, func_800578C4, func_800EDE28, func_80059EE0, func_800E6A94, func_80059160/591A0, func_80057B60, func_80059360, func_800EA908, func_800EB0A8, func_800ECE78, func_800EC880/EC968, func_800E8B6C, func_800E909C, sprintf.",
   "by": "opencode-hy4-flash-free-4",
@@ -34974,15 +34930,6 @@
   "score_before": 1700,
   "score_after": 1700,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:d46b7c4b3ec0541a0a587d43c8d56c3fc5f4fd730b3a66ef6ac1e7835e30393f"
- },
- {
-  "function": "func_8006DD14",
-  "text": "772-instruction monster, best score 8630 (162 divergent rows: 50 register, 56 reordered, 25 inserted, 17 deleted). First mismatch at instr 145: target `addiu $v0,$zero,0x45` vs candidate `move $a0,$v1` \u2014 the target rebuilds each case constant into $v0 and compares with bne; our if/else chain uses a different register/shape. Previous sessions ran ~1732 trials across 7 agents with no breakthrough; compiler/flags ruled out (all variants ~8975, KMC/as0004 worse). Not tractable within normal session capacity.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796034699.360579,
-  "score_before": 9235,
-  "score_after": 8630,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
  },
  {
   "function": "scanObjectGrids",
@@ -36912,14 +36859,6 @@
   "score_before": 2684,
   "score_after": 2684,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:2285d51cf8d48a3dbae66e817465ff099b64148655af7755eda4d2ebdd09c513"
- },
- {
-  "function": "func_8006DD14",
-  "text": "[Released without compiling it once; notes not checked by a compile.] 810-insn monster, best 8630. No new experiments run this session; the inherited handoff (rewrite 0x1A comparison chain as a switch; local_width temp_a0_2 s32->short gave 8735->8630) remains the best untested lead.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796049228.222238,
-  "score_before": 8630,
-  "score_after": 8630
  },
  {
   "function": "func_80241A88_code_8022EED0",
@@ -39950,15 +39889,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a6b5b7769faa0694cda50966121e6cb6a1c830cd883f9e032c174c007bb1d5ed"
  },
  {
-  "function": "func_8006DD14",
-  "text": "Best 8630\u21926595. Grouping nine rotation halfwords with aligned word translations restored the 0x50 frame and all three stores. Widened both selector temps without changing the halfword reads; narrowed vertex half-width and cached its base for first two stores. Texture paths still differ in shared pipe-sync constant and CSE of the texture index shift.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796422030.5568798,
-  "score_before": 8630,
-  "score_after": 6595,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
- },
- {
   "function": "layoutRaceEndMenu",
   "text": "11160\u21925322. Reconstructed each six-arg color call as branch-local C, letting GCC merge jal; reordered final masked dispatch to target fall-through. Frame 0x68 vs 0x60 with extra sh $t0,0x3e($sp) for var_fp. Widening var_fp alone scored 5402 on 5327 baseline; frame families found no applicable repairs. First loop still has duplicated global-base moves and branch layout mismatch.",
   "by": "api-gpt-6.2-sol-2",
@@ -40875,15 +40805,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a6b5b7769faa0694cda50966121e6cb6a1c830cd883f9e032c174c007bb1d5ed"
  },
  {
-  "function": "func_8006DD14",
-  "text": "6595\u21925415: shifted-selector assignments now precede the symbol bases in all four texture address branches, and negated half-height is s16. O1 CSE follow-jumps (6215) and O2 (33985) are worse; skip-blocks unchanged. First remaining mismatch is shared pipe-sync value $a2, and the 0x26 dispatch branch order still diverges.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796429207.344918,
-  "score_before": 6595,
-  "score_after": 5415,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
- },
- {
   "function": "layoutRaceEndMenu",
   "text": "5322\u2192395. Restored frame, tail layout, and all but one instruction count. Remaining extra addiu %lo is caused by the localized volatile global pointer reload; plain reload gets CSE'd. Remaining registers mostly first loop v1/a0 swap and later 0x1000 saved-register, halfword reload scratch. No-cse-follow-jumps/no-cse-skip-blocks and SN build with plain reload all scored >23000; globally volatile pointer 4345.",
   "by": "api-gpt-6.2-sol-2",
@@ -41495,15 +41416,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:9359e047090f71c347b2cada6c1ced8f6923914b7289d571c91ca2f72c72fa45"
  },
  {
-  "function": "func_8006DD14",
-  "text": "5415\u21925355 with s16 negated width, then 5355\u21922550 by moving the 0x26 range into fall-through and retaining the shared address store. Remaining: beql vs beqz, duplicated D_800AD1E4 base loads, and repeated pipe-sync constant materialization rather than shared $a2. A named constant in one block emitted identical code; globally routing the symbol through dl worsened to 6565.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796432821.20254,
-  "score_before": 5415,
-  "score_after": 2550,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
- },
- {
   "function": "func_8003F7CC",
   "text": "3383\u21923373 by reusing temp_a0 for subtraction by 0x140. Volatile spills, padded declarations, and direct SN profile were worse; counter remains ac vs 9c. The first loop tail still has two branches instead of slt/and/bnez.",
   "by": "api-gpt-6.2-sol-2",
@@ -41853,15 +41765,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
-  "function": "func_8006DD14",
-  "text": "2280\u21921920 by carrying the vertex pointer through first vertex color byte, typing all color bytes u8, and storing the shared texture address through the shifted-offset temporary. Correct 0x44 goto is restored in the new saved best; older 2095 result skipped its tile setup. Remaining: E700 needs a2 across both texture joins, extra dl base at each join, plus branch/slot residual. Routing the entire large else region through dl scored 6140; inlining default texture-address addition scored 2670.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796435511.445958,
-  "score_before": 2280,
-  "score_after": 1920,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
- },
- {
   "function": "setupSceneCamera",
   "text": "Split angle load from subtract/mask improved active 5167\u21925157. Active -mfp64 worsened to 5492. Combining the split with early conversions, compound float math, and an explicit eye pointer gave as0004 score 915 (4ef8a39acd6244699aad), worse than diagnostic 795. A first-tail-argument offset/compound rewrite alone against active C with as0004 yielded 1607. Most active divergence still comes from paired FPR accesses instead of ldc1/sdc1.",
   "by": "api-gpt-6.2-sol-2",
@@ -42117,15 +42020,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:3844eabd6141b6f084f43313548d976ce96fd93e08acfb1b99e565933c32c206"
  },
  {
-  "function": "func_8006DD14",
-  "text": "1920\u21921745 by assigning shared cursor-address and pipe-sync locals in both 0x44/0x45 arms and consuming them throughout block_6. Using the cursor local only partway regressed to 2035; complete tail removed all three redundant instructions there, but the cursor lives in a1 vs target a0. Remaining 9 extra instructions largely lie in the second texture join.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796437526.828235,
-  "score_before": 1920,
-  "score_after": 1745,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
- },
- {
   "function": "func_8004DD60",
   "text": "Current 6675; hybrid 4635 reverified, with two exact same-game repair examples corroborating hybrid for the paired FP spill/load symptom. Explicit -mgp32 unchanged; hybrid -mgp64 8662, 970404 24216. Case 0 native signed /4 in first threshold regresses to 7385; explicit quotient else 7020. Target case 0 has bgez with move in delay slot for the second width load; candidate folds the copy into the load and emits bltzl.",
   "by": "api-gpt-6.2-sol-2",
@@ -42243,15 +42137,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:3844eabd6141b6f084f43313548d976ce96fd93e08acfb1b99e565933c32c206"
  },
  {
-  "function": "func_8006DD14",
-  "text": "1745\u21921125, 817/816\u2192812 instructions vs target 810: the 0x47 conditional now has E700 in its delay slot (a3 vs a2), and the 0x47 and range arms carry it. Remaining structural differences: two extra global-cursor address instructions at block_small_texture, and a nop rather than E700 in the 0x46 branch delay slot. Permuting initial sync assignment before cursor in 0x44/0x45 with cursor/signedness edits did not beat 1125. Next step: give g a reaching definition in all remaining incoming arms, then use it through the entire small-texture tail.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796438569.6961432,
-  "score_before": 1745,
-  "score_after": 1125,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
- },
- {
   "function": "func_8004DD60",
   "text": "Saved 6675\u21924930 via case-0 correction scheduling, direct conditional exits after drawing (eliminates materialized final FP predicates), outer index mask at loop head. Hybrid sn-n64-272-0001-as0004 now 2680 on diagnostic 3932415762d4a20f0b38 when second case-0 width correction uses native /4; this change is worse in normal profile. Next step: work on that hybrid diagnostic; target joins final facing-direction coprocessor comparisons at a single bc1t while C still emits separate branches.",
   "by": "api-gpt-6.2-sol-2",
@@ -42277,15 +42162,6 @@
   "score_before": 125581,
   "score_after": 125581,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:3844eabd6141b6f084f43313548d976ce96fd93e08acfb1b99e565933c32c206"
- },
- {
-  "function": "func_8006DD14",
-  "text": "1125\u2192735 by explicitly redefining small_sync immediately before the 0x40 and 0x46 conditions, filling their ROM delay slots. Saved best has 2 extra cursor address instructions at block_small_texture and 107 register mismatches. Experimental 56529194512bf7e58df0 carries g through every predecessor and consumes it in the tail; this fixes both extra instructions (810/810) but increases allocation differences (925). Hoisting g to its declaration scored 995; shadowing it in the small path had no effect. Next step: on the 810-instruction variant, try sharing one per-arm command pointer across all three pre-tail commands rather than distinct temporaries and a cross-branch var_a1; inspect a0/a1 allocation first.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796439606.094443,
-  "score_before": 1125,
-  "score_after": 735,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
  },
  {
   "function": "func_8004DD60",
@@ -43186,15 +43062,6 @@
   "score_after": 4792
  },
  {
-  "function": "func_8006DD14",
-  "text": "Verified 735: two extra cursor setup instructions at small-texture join; earliest remaining register swap is a0/a1 (cursor address/color command) in both 0x44 and 0x45. Signedness, shared color pointer, typed cursor increments and a block-local next cursor gave identical output; hoisting g=dl gave 1200. Macro-heavy draft blocks scratch local repairs. Next step: on the 810-instruction seed from earlier handoff, stage the next cursor in a shared function-scope scratch across complete texture command runs (not just one increment).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796482131.233539,
-  "score_before": 735,
-  "score_after": 735,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
- },
- {
   "function": "setHudSlotEntry",
   "text": "Rechecked 335: three prologue operand rows and four indexed absolute macro operand reversals. All 15 nonempty symbolic-array substitutions for the four macro sites made it worse (best 630). Removing -mgas unchanged; SN-970404 and SN-281 worse. Moving arg0 copy inside the range branch scored 440; commuted absolute sum unchanged.",
   "by": "api-gpt-6.2-sol-2",
@@ -43626,15 +43493,6 @@
   "score_before": 3267,
   "score_after": 2732,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:29c7464287624216afbb6d650bfa7a85624800f62aaf3ac1055c3c132becb96c"
- },
- {
-  "function": "func_8006DD14",
-  "text": "735 retained. Using dl solely at the first small-texture tail cursor load hoists address before the first conditional and gives 1210. First 0x44 color literal temp gives 935, storing command before increment gives 1540, typed increment and one local next scratch leave output unchanged. Seven branches still need coordinated cursor lifetimes.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796484689.219594,
-  "score_before": 735,
-  "score_after": 735,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
  },
  {
   "function": "drawRaceStandingsEntry",
@@ -44241,15 +44099,6 @@
   "created_at": 1796487484.632184,
   "score_before": 100,
   "score_after": 100
- },
- {
-  "function": "func_8006DD14",
-  "text": "Verified 735 retained. Rebinding g only at small texture join yields 795; using plain global there yields 985 (extra address materialization). A 31-candidate combination of g rebinding, 0x2e/0x2f sync-carrier substitutions, and 0x44 packed color staging did not beat 735.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796487516.921568,
-  "score_before": 735,
-  "score_after": 735,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
  },
  {
   "function": "updateTwoDigitEntry",
@@ -46025,15 +45874,6 @@
   "score_after": 445
  },
  {
-  "function": "func_8006DD14",
-  "text": "735 verified and retained. Diff rows 480\u2013580 show the only extra instructions are the cursor address reload at block_small_texture; most other rows are register swaps. Declaration reorder/shadowing, reusing the color pointer, and equivalent pointer increment forms left output unchanged. Next step: carry one branch-local cursor through every predecessor of the small-texture join.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796494818.507452,
-  "score_before": 735,
-  "score_after": 735,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
- },
- {
   "function": "func_8004C0B8",
   "text": "460 verified. Target backedge lands at the stride add after an sll in the delay slot; candidate jumps to a preexisting loop-entry block and lacks both stride shifts, with an extra move at the guard. Alternate D_800B3888 addressing and integer guard forms tied; explicit twice recurrence scored 825 or worse; float branch inversion scored 4595. Next step: inspect jump/loop/dbr RTL and identify the preheader/backedge transformation before another C rewrite.\nTried carrying twice = var_s3 * 2 across the backedge, including in the continuation expression, with the midpoint divisions explicitly in the preheader.\n825 or worse. Saved baseline 460 has s3 shift absent at both the post-division entry and delay slot, and retains a redundant guard move.",
   "by": "api-gpt-6.2-sol-2",
@@ -46400,15 +46240,6 @@
   "score_before": 8430,
   "score_after": 6555,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
- },
- {
-  "function": "func_8006DD14",
-  "text": "735 verified: 107 register-only rows and two inserted cursor address instructions. Hoisting g to the start of small dispatch scored 845, hoisting at the 0x44/0x45 dispatch scored 995, and using direct global for the first or last packet of 0x44 scored 1430/1375. Equivalent single-advance forms were byte-neutral. Scratch-role family declined due to macros. Next step: carry a single g explicitly initialized on each incoming path into block_small_texture, converting all cursor reads and stores on those paths and the common block, not just rebinding at the join.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796497263.2784371,
-  "score_before": 735,
-  "score_after": 735,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
  },
  {
   "function": "getGlyphWidth",
@@ -48000,15 +47831,6 @@
   "score_after": 10114
  },
  {
-  "function": "func_8006DD14",
-  "text": "Verified 430: 46 register rows and two extra cursor-address instructions at block_small_texture. Splitting the 0x45 sync advance into a separate next temporary was byte-neutral; reusing its sync-packet local for its color packet scored 445; initializing the 0x47 cursor from the outer alias scored 1195. Next step: carry one explicitly assigned cursor in every small-dispatch predecessor into the shared texture tail.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796509878.917624,
-  "score_before": 430,
-  "score_after": 430,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
- },
- {
   "function": "func_800EA940",
   "text": "[Released without compiling it once; notes not checked by a compile.] Restart recovery requested resuming func_80065AD8; this unrelated lease was recovered but no investigation was performed on it in this recovery.",
   "by": "api-gpt-6.2-sol-2",
@@ -48868,15 +48690,6 @@
   "score_before": 460,
   "score_after": 460,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a53e1711f28af3d15b8116ad84deb0d8b7c41c85c3e8ef61750fcb242810a9fe"
- },
- {
-  "function": "func_8006DD14",
-  "text": "430\u2192390 by reusing the prior packet-pointer temporary for the +8 advance of the sync packet at both shared tails. Remaining 38 register rows and 2 extra cursor address instructions. Hoisting a single small-dispatch alias via macro and combining small_sync assignments did not improve (best nonbaseline 480).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796514890.301277,
-  "score_before": 430,
-  "score_after": 390,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
  },
  {
   "function": "func_802397E8_code_8022EED0",
@@ -57961,5 +57774,201 @@
   "score_before": 835,
   "score_after": 835,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
+ },
+ {
+  "function": "drawIconSprite",
+  "text": "Compile fix verified: the candidate failed because `extern void *D_800C2F20;` was missing from the declaration list. Adding it (revision b22b8fc3fcff41037b3c) compiles and scores 18933 (76.6%), same as the saved best. Remaining diff is the frame: target `addiu $sp,$sp,-0x50` with saved regs at 0x4C..0x30; ours is -0x48 with saved regs at 0x44..0x28, so the locals region is 8 bytes short. Target GP/ra save slots sit 8 bytes higher. Next step: grow the local block by 8 bytes (for example one extra s32 that is live across the osVirtualToPhysical calls, or a 2-word local) and then shift the `addiu $v0,$v1,8` vs `0x20` operands, which come from the `var_s5` and `temp_v1_*` ordering. Untested idea: the target uses `addiu $v0,$v1,8` for the display-list pointer bump, so the `+ 0x20` in our draft is a wrong constant in the m2c `0x40` branch.",
+  "by": "claude-haiku-5",
+  "created_at": 1795917031.434096,
+  "score_before": 18933,
+  "score_after": 18933,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
+ },
+ {
+  "function": "drawIconSprite",
+  "text": "Compiled 2 candidates this session, both score 18933 (76.6%), no improvement. (1) Candidate 3f59031b096331befcb4 as stored: compile-clean per current text. (2) 6a12a2fb32ab19c86474 = 3f59 plus an unused `s32 sp_pad;` local: still -0x48 frame, no change. Diff: target frame -0x50 (sw $ra at 0x4c, s6..s0 at 0x48..0x30); ours -0x48 (0x44..0x28), so the locals block is 8 bytes short. Target display-list bumps use `addiu $v0,$v1,8` (x65); ours emit `addiu $v0,$v1,0x20`, which means the write-pointer stride/offset expressions in the draft are wrong, not the register choice. Next step: restructure the repeated `D_800AD1E4` 8-byte bump into one helper-like local pattern (e.g. a `gfx` pointer temp) and check whether the frame grows by 8 with one extra saved-or-spill local before touching the switch structure. Do not spend more on sp_pad-style dummy locals; the compiler drops them.",
+  "by": "claude-haiku-4",
+  "created_at": 1795946770.541457,
+  "score_before": 18933,
+  "score_after": 18933,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
+ },
+ {
+  "function": "drawIconSprite",
+  "text": "Released at saved best 18933 (revision 3f59031b096331befcb4, 76.6%). Found a likely bug in the draft: display-list temps are declared `s32 *`, so `D_800AD1E4 = temp + 8` advances 32 bytes (scaled by 4), giving `addiu $v0,$v1,0x20` where the target has `addiu $v0,$v1,8`. Next step: declare the display-list temps (temp_v0*, temp_v1*, temp_a1*, var_a1, temp_s1) as `void *` (or u8 *), keep `extern s32 *D_800AD1E4;` and `M2C_FIELD(temp, s32 *, n)` for the stores, then recompile the saved best once. A quick compile_patch on the extern alone made the score worse (19565) because the arithmetic stayed scaled. The sp30[2] frame probe was not a fix; the frame (-0x50 target vs -0x48) should be rechecked after the pointer fix.",
+  "by": "claude-haiku-7",
+  "created_at": 1795954499.375031,
+  "score_before": 18933,
+  "score_after": 18933,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
+ },
+ {
+  "function": "drawIconSprite",
+  "text": "BIG IMPROVEMENT this session: 18933 -> 8735. Saved best/current revision 0176b4a54df4effb6de0 (score 8735). Three verified fixes, shared as knowledge #4294967943: (1) All ~62 display-list cursor temps declared `s32 *` -> `void *` (target bumps D_800AD1E4 with `addiu $v0,$v1,8`; s32* scaled to 0x20): 18933 -> 9378. (2) `var_v1` `M2C_UNK *` -> `void *` (table base for `(s16)field<<9`); removed spurious `sll $v0,$v0,2`: -> 8903. (3) D_800AD200 0x11308 cursor bump cast to `(u8 *)` before `+ 0x40` to avoid scaling to 0x100: -> 8753. (4) `sp10` sizing: `s16 sp10[6]` (12B) gives target frame -0x50 and removes all stack-offset diffs: -> 8735. Failed/no-effect: `(s16) M2C_FIELD(arg0,u16*,0x1A)` -> `s16*` field read (5 occurrences) changed 0 diff rows (GCC already emits `lh`); `sp_pad` dummy locals dropped. Remaining 163 diff rows: 51 register, 56 reordered, 24 inserted, 17 deleted, 9 opcode; dominant issue: target hoists `lui $a2,0xe700` into branch delay slots and reuses $a2 across switch cases, ours reloads `lui $v0,0xe700` in each case. First diff: target `addiu $v0,$zero,0x45` in delay slot of `bne $v1,$v0`, ours `move $a0,$v1`.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796027226.8515909,
+  "score_before": 9378,
+  "score_after": 8735,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
+ },
+ {
+  "function": "drawIconSprite",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Saved best 0176b4a54df4effb6de0 (8735, down from 18933). Three verified fixes in knowledge #4294967943: (1) ~62 display-list cursor temps s32* -> void* so D_800AD1E4 bump is addiu $v0,$v1,8 not 0x20; (2),(3) see that knowledge entry. Remaining 29 local-repair proposals are cached, not exhausted. Rechecked baseline 8735 after header change. Do not repeat signedness/declaration_order on sp24 without new info.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796033665.7671528,
+  "score_before": 8735,
+  "score_after": 8735
+ },
+ {
+  "function": "drawIconSprite",
+  "text": "772-instruction monster, best score 8630 (162 divergent rows: 50 register, 56 reordered, 25 inserted, 17 deleted). First mismatch at instr 145: target `addiu $v0,$zero,0x45` vs candidate `move $a0,$v1` \u2014 the target rebuilds each case constant into $v0 and compares with bne; our if/else chain uses a different register/shape. Previous sessions ran ~1732 trials across 7 agents with no breakthrough; compiler/flags ruled out (all variants ~8975, KMC/as0004 worse). Not tractable within normal session capacity.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796034699.360579,
+  "score_before": 9235,
+  "score_after": 8630,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
+ },
+ {
+  "function": "drawIconSprite",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 810-insn monster, best 8630. No new experiments run this session; the inherited handoff (rewrite 0x1A comparison chain as a switch; local_width temp_a0_2 s32->short gave 8735->8630) remains the best untested lead.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796049228.222238,
+  "score_before": 8630,
+  "score_after": 8630
+ },
+ {
+  "function": "drawIconSprite",
+  "text": "Best 8630\u21926595. Grouping nine rotation halfwords with aligned word translations restored the 0x50 frame and all three stores. Widened both selector temps without changing the halfword reads; narrowed vertex half-width and cached its base for first two stores. Texture paths still differ in shared pipe-sync constant and CSE of the texture index shift.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796422030.5568798,
+  "score_before": 8630,
+  "score_after": 6595,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
+ },
+ {
+  "function": "drawIconSprite",
+  "text": "6595\u21925415: shifted-selector assignments now precede the symbol bases in all four texture address branches, and negated half-height is s16. O1 CSE follow-jumps (6215) and O2 (33985) are worse; skip-blocks unchanged. First remaining mismatch is shared pipe-sync value $a2, and the 0x26 dispatch branch order still diverges.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796429207.344918,
+  "score_before": 6595,
+  "score_after": 5415,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
+ },
+ {
+  "function": "drawIconSprite",
+  "text": "5415\u21925355 with s16 negated width, then 5355\u21922550 by moving the 0x26 range into fall-through and retaining the shared address store. Remaining: beql vs beqz, duplicated D_800AD1E4 base loads, and repeated pipe-sync constant materialization rather than shared $a2. A named constant in one block emitted identical code; globally routing the symbol through dl worsened to 6565.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796432821.20254,
+  "score_before": 5415,
+  "score_after": 2550,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
+ },
+ {
+  "function": "drawIconSprite",
+  "text": "2280\u21921920 by carrying the vertex pointer through first vertex color byte, typing all color bytes u8, and storing the shared texture address through the shifted-offset temporary. Correct 0x44 goto is restored in the new saved best; older 2095 result skipped its tile setup. Remaining: E700 needs a2 across both texture joins, extra dl base at each join, plus branch/slot residual. Routing the entire large else region through dl scored 6140; inlining default texture-address addition scored 2670.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796435511.445958,
+  "score_before": 2280,
+  "score_after": 1920,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
+ },
+ {
+  "function": "drawIconSprite",
+  "text": "1920\u21921745 by assigning shared cursor-address and pipe-sync locals in both 0x44/0x45 arms and consuming them throughout block_6. Using the cursor local only partway regressed to 2035; complete tail removed all three redundant instructions there, but the cursor lives in a1 vs target a0. Remaining 9 extra instructions largely lie in the second texture join.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796437526.828235,
+  "score_before": 1920,
+  "score_after": 1745,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
+ },
+ {
+  "function": "drawIconSprite",
+  "text": "1745\u21921125, 817/816\u2192812 instructions vs target 810: the 0x47 conditional now has E700 in its delay slot (a3 vs a2), and the 0x47 and range arms carry it. Remaining structural differences: two extra global-cursor address instructions at block_small_texture, and a nop rather than E700 in the 0x46 branch delay slot. Permuting initial sync assignment before cursor in 0x44/0x45 with cursor/signedness edits did not beat 1125. Next step: give g a reaching definition in all remaining incoming arms, then use it through the entire small-texture tail.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796438569.6961432,
+  "score_before": 1745,
+  "score_after": 1125,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
+ },
+ {
+  "function": "drawIconSprite",
+  "text": "1125\u2192735 by explicitly redefining small_sync immediately before the 0x40 and 0x46 conditions, filling their ROM delay slots. Saved best has 2 extra cursor address instructions at block_small_texture and 107 register mismatches. Experimental 56529194512bf7e58df0 carries g through every predecessor and consumes it in the tail; this fixes both extra instructions (810/810) but increases allocation differences (925). Hoisting g to its declaration scored 995; shadowing it in the small path had no effect. Next step: on the 810-instruction variant, try sharing one per-arm command pointer across all three pre-tail commands rather than distinct temporaries and a cross-branch var_a1; inspect a0/a1 allocation first.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796439606.094443,
+  "score_before": 1125,
+  "score_after": 735,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
+ },
+ {
+  "function": "drawIconSprite",
+  "text": "Verified 735: two extra cursor setup instructions at small-texture join; earliest remaining register swap is a0/a1 (cursor address/color command) in both 0x44 and 0x45. Signedness, shared color pointer, typed cursor increments and a block-local next cursor gave identical output; hoisting g=dl gave 1200. Macro-heavy draft blocks scratch local repairs. Next step: on the 810-instruction seed from earlier handoff, stage the next cursor in a shared function-scope scratch across complete texture command runs (not just one increment).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796482131.233539,
+  "score_before": 735,
+  "score_after": 735,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
+ },
+ {
+  "function": "drawIconSprite",
+  "text": "735 retained. Using dl solely at the first small-texture tail cursor load hoists address before the first conditional and gives 1210. First 0x44 color literal temp gives 935, storing command before increment gives 1540, typed increment and one local next scratch leave output unchanged. Seven branches still need coordinated cursor lifetimes.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796484689.219594,
+  "score_before": 735,
+  "score_after": 735,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
+ },
+ {
+  "function": "drawIconSprite",
+  "text": "Verified 735 retained. Rebinding g only at small texture join yields 795; using plain global there yields 985 (extra address materialization). A 31-candidate combination of g rebinding, 0x2e/0x2f sync-carrier substitutions, and 0x44 packed color staging did not beat 735.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796487516.921568,
+  "score_before": 735,
+  "score_after": 735,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
+ },
+ {
+  "function": "drawIconSprite",
+  "text": "735 verified and retained. Diff rows 480\u2013580 show the only extra instructions are the cursor address reload at block_small_texture; most other rows are register swaps. Declaration reorder/shadowing, reusing the color pointer, and equivalent pointer increment forms left output unchanged. Next step: carry one branch-local cursor through every predecessor of the small-texture join.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796494818.507452,
+  "score_before": 735,
+  "score_after": 735,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
+ },
+ {
+  "function": "drawIconSprite",
+  "text": "735 verified: 107 register-only rows and two inserted cursor address instructions. Hoisting g to the start of small dispatch scored 845, hoisting at the 0x44/0x45 dispatch scored 995, and using direct global for the first or last packet of 0x44 scored 1430/1375. Equivalent single-advance forms were byte-neutral. Scratch-role family declined due to macros. Next step: carry a single g explicitly initialized on each incoming path into block_small_texture, converting all cursor reads and stores on those paths and the common block, not just rebinding at the join.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796497263.2784371,
+  "score_before": 735,
+  "score_after": 735,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
+ },
+ {
+  "function": "drawIconSprite",
+  "text": "Verified 430: 46 register rows and two extra cursor-address instructions at block_small_texture. Splitting the 0x45 sync advance into a separate next temporary was byte-neutral; reusing its sync-packet local for its color packet scored 445; initializing the 0x47 cursor from the outer alias scored 1195. Next step: carry one explicitly assigned cursor in every small-dispatch predecessor into the shared texture tail.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796509878.917624,
+  "score_before": 430,
+  "score_after": 430,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
+ },
+ {
+  "function": "drawIconSprite",
+  "text": "430\u2192390 by reusing the prior packet-pointer temporary for the +8 advance of the sync packet at both shared tails. Remaining 38 register rows and 2 extra cursor address instructions. Hoisting a single small-dispatch alias via macro and combining small_sync assignments did not improve (best nonbaseline 480).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796514890.301277,
+  "score_before": 430,
+  "score_after": 390,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
+ },
+ {
+  "function": "drawTextLine",
+  "text": "AS0004 still scores 35, vs assigned profile 235. K&R definition, register s16 len and explicit (s16) argument cast did not change AS0004 output. Removing mode volatility scored 155, making len s32 685. Entry parameter copies and two mode-byte scratch registers remain.\nK&R, len storage class and casts, mode volatility and branch expression on AS0004.\nBest AS0004 stays 35; removing volatility worsens to 155.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796552890.922991,
+  "score_before": 235,
+  "score_after": 235,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:05d0497e1914e77af82a6c1c05e0488f509f7e3748cfa519ab87be57310b5b5a"
  }
 ]

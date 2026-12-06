@@ -1,4 +1,4 @@
-s32 func_8006DD14();
+s32 drawIconSprite();
 extern void *gfxCursor;
 extern char effectPool[];
 typedef struct { u16 f0; u8 pad[28]; } Slot_800C2F54;
@@ -70,7 +70,7 @@ void drawSpriteBand(s16 bandEnd, s16 bandStart) {
                 spritePos = *(s16 *)((char *)D_800C2F54 + offset);
                 if (spritePos < bandEnd) {
                     if (spritePos >= bandStart) {
-                        func_8006DD14(offset + effectPool, spritePos);
+                        drawIconSprite(offset + effectPool, spritePos);
                     }
                 }
             }
