@@ -1,5 +1,5 @@
 extern s32 raceObjectCount;
-extern s32 D_801E5280[][8];
+extern s32 racerPairDistance[][8];
 extern s32 D_8020827C[];
 extern s32 D_80208280[];
 s32 atan2Angle(s32, s32);
@@ -22,9 +22,9 @@ void func_8007151C(void *arg0) {
         if (i != s2) {
             s32 v;
             if (i < s2) {
-                v = D_801E5280[i][s2];
+                v = racerPairDistance[i][s2];
             } else {
-                v = D_801E5280[s2][i];
+                v = racerPairDistance[s2][i];
             }
             if (v < 0x2BC && *(s16 *)((u8 *)arg0 + 0x25A) == 0) {
                 idx = i * 0x270;

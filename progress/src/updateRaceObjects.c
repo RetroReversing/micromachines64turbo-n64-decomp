@@ -55,7 +55,7 @@ extern char D_802081F8[];
 extern char D_802081FC[];
 extern char D_8020824A[];
 
-extern u32 D_801E5280[][8];
+extern u32 racerPairDistance[][8];
 
 /* Runs per-frame logic for each race object, saves and restores each object's snapshot around the pairwise distance pass, and advances its timers. */ void updateRaceObjects(void) {
     volatile u64 scratch[3];
@@ -157,7 +157,7 @@ extern u32 D_801E5280[][8];
                 if (objectIndex < raceObjectCount) {
                     do {
                         if (objectIndex != otherIndex) {
-                            D_801E5280[objectIndex][otherIndex] = checkRacerCollision((objectIndex * 0x270) + raceObjects, (otherIndex * 0x270) + raceObjects);
+                            racerPairDistance[objectIndex][otherIndex] = checkRacerCollision((objectIndex * 0x270) + raceObjects, (otherIndex * 0x270) + raceObjects);
                         }
                         otherIndex += 1;
                     } while (otherIndex < raceObjectCount);

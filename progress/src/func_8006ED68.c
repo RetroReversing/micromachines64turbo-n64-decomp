@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_8006FA40();                            /* extern */
 s32 func_80070104();                            /* extern */
-s32 func_8007081C(void *, s32);                     /* extern */
+s32 updateRacerProximity(void *, s32);                     /* extern */
 s32 func_800710C8();                            /* extern */
 s32 func_8007151C();                            /* extern */
 s32 func_800717C4();                            /* extern */
@@ -37,7 +37,7 @@ void func_8006ED68(void *arg0) {
             return;
         case 8:
             var_a1 = 0x12C; 
-            func_8007081C(arg0, var_a1);
+            updateRacerProximity(arg0, var_a1);
             break;
         case 10:
             func_8007151C();
@@ -55,7 +55,7 @@ void func_8006ED68(void *arg0) {
         default:
             var_a1 = 0x1B8;
             if ((*(s16 *)((s8 *)arg0 + 0x11C)) == 0xE) {
-                func_8007081C(arg0, var_a1);
+                updateRacerProximity(arg0, var_a1);
             break;
             }
             break;

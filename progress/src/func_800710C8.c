@@ -2,7 +2,7 @@
 s32 atan2Angle();
 s32 func_80070F20();
 extern s32 raceObjectCount;
-extern char D_801E5280[];
+extern char racerPairDistance[];
 extern char D_8020827C[];
 extern char D_80208280[];
 inline static int inline_fn(void *arg0)
@@ -24,7 +24,7 @@ void func_800710C8(void *arg0)
   var_s0 = 0;
   if (var_s0 < raceObjectCount)
   {
-    base = D_801E5280;
+    base = racerPairDistance;
     temp_s5 = temp_s2 * 4;
     temp_s4 = (temp_s2 << 5) + base;
     do

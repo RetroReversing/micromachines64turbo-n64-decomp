@@ -1,5 +1,5 @@
 extern s32 raceObjectCount;
-extern s32 D_801E5280[][8];
+extern s32 racerPairDistance[][8];
 typedef struct {
     char pad0[0x2];
     s16 m2;
@@ -27,9 +27,9 @@ void func_800717C4(void *arg0) {
     for (i = 0; i < raceObjectCount; i++) {
         if (i != s2) {
             if (i < s2) {
-                v = D_801E5280[i][s2];
+                v = racerPairDistance[i][s2];
             } else {
-                v = D_801E5280[s2][i];
+                v = racerPairDistance[s2][i];
             }
             if (v < 0x2BC && *(s16 *)((u8 *)arg0 + 0x25C) == 0) {
                 dist = atan2Angle(*(s32 *)((u8 *)arg0 + 0xD4) - D_80208274[i].m8,
