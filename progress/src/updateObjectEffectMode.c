@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK updateSpeedGauge();                            /* extern */
 M2C_UNK func_8006FB74();                            /* extern */
-M2C_UNK func_80070350();                            /* extern */
+M2C_UNK advanceObjectEffectCounter();                            /* extern */
 M2C_UNK updateRacerEffectTimers();                            /* extern */
 M2C_UNK updateObjectTransform();                            /* extern */
 
-void func_8006EA90(void *arg0) {
-    u16 temp_v0;
+/* Runs the update for the object's current effect mode (stored at 0x24A); unknown modes do nothing. */ void updateObjectEffectMode(void *object) {
+    u16 mode;
 
-    temp_v0 = M2C_FIELD(arg0, u16 *, 0x24A);
-    switch (temp_v0) {
+    mode = M2C_FIELD(object, u16 *, 0x24A);
+    switch (mode) {
     case 1:
         updateSpeedGauge();
         return;
@@ -30,7 +30,7 @@ void func_8006EA90(void *arg0) {
         func_8006FB74();
         return;
     case 5:
-        func_80070350(arg0);
+        advanceObjectEffectCounter(object);
         return;
     case 6:
         updateRacerEffectTimers();

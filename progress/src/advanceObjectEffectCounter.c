@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80070350(void *arg0) {
+void advanceObjectEffectCounter(void *arg0) {
     u16 temp_v0;
 
     if (M2C_FIELD(arg0, u8 *, 0x12C) != 0) {

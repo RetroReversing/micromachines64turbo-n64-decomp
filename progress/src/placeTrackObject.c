@@ -17,7 +17,7 @@ s32 buildRotationMatrix(s16 *, s32 *);       /* extern */
 s32 loadTransformMatrix(s32 *);                   /* extern */
 s32 setTransformOrigin(s32 *);                   /* extern */
 s32 transformPointByMatrix(s16 *, s32 *);            /* extern */
-s32 func_8006EA90(void *);                      /* extern */
+s32 updateObjectEffectMode(void *);                      /* extern */
 extern s32 D_80094190;
 extern s32 D_800941E8;
 extern s32 viewCamera;
@@ -123,7 +123,7 @@ extern s32 surfaceCellMap;
     (*(s8 *)((s8 *)obj + 0x12C)) = 0;
     (*(s32 *)((s8 *)obj + 0x1F4)) = (s32) D_80094190;
     do { do { (*(s32 *)((s8 *)obj + 0x18)) = (s32) (*(s32 *)((s8 *)obj + 8)); } while (0); } while (0);
-    do { do { func_8006EA90(obj); } while (0); } while (0);
+    do { do { updateObjectEffectMode(obj); } while (0); } while (0);
     hitResult = findNearestObjectHit(obj + 0xD4, obj + 0xF4);
     if ((*(u16 *)((s8 *)obj + 0x11A)) == 7) {
         objType = (*(u16 *)((s8 *)obj + 0x11C));

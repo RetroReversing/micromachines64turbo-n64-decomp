@@ -17,7 +17,7 @@ s32 releaseSlot();
 s16 spawnSceneObject();
 s32 setTransformSlotPose();
 s32 multiplyMatrix3x3Fixed();
-s32 func_8006EA90();
+s32 updateObjectEffectMode();
 s32 applyAudioObjectMode();
 extern u8 altSoundMode;
 extern s32 raceObjectCount;
@@ -93,6 +93,6 @@ extern char D_802028DC[];
         applyAudioObjectMode(audioObj);
     }
     if (M2C_FIELD(audioObj, u16 *, 0x24A) != 0) {
-        func_8006EA90(audioObj);
+        updateObjectEffectMode(audioObj);
     }
 }
