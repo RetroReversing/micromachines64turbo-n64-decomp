@@ -7957,15 +7957,15 @@ alLoadParam(void *filter, s32 paramID, void *param);
 
 Acmd *_decodeChunk(Acmd *cmd, ALLoadFilter *filter, s32 sampleCount, s32 nbytes, s16 outPos, s16 inPos, u32 flags)
 {
-    s32 dramPad, dramAddr;
+    s32 dramPad, dmaAddr;
 
     /* DMA the chunk in (8-byte aligned), then decode it; with no bytes there is no pad. */
     if (nbytes > 0){
-        dramAddr = (filter->dma)(filter->memin, nbytes, filter->dmaState);
-        dramPad = dramAddr & 0x7;
+        dmaAddr = (filter->dma)(filter->memin, nbytes, filter->dmaState);
+        dramPad = dmaAddr & 0x7;
         nbytes += dramPad;
         {	Acmd *_a = (Acmd *) cmd++ ;	_a->words.w0 = (((unsigned int) (((unsigned int)( 8  ) & ((0x01 << (  8 )) - 1)) << (  24 )))  | ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  8 )) - 1)) << (  16 )))  |	((unsigned int) (((unsigned int)(   inPos  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ); _a->words.w1 = ((unsigned int) (((unsigned int)(   0  ) & ((0x01 << (  16 )) - 1)) << (  16 )))  | ((unsigned int) (((unsigned int)(   nbytes + 8 - (nbytes & 0x7)  ) & ((0x01 << (  16 )) - 1)) << (  0 ))) ;	} ;
-        {	Acmd *_a = (Acmd *) cmd++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 4  ) & ((0x01 << (  8 )) - 1)) << (  24 ))) ;	_a->words.w1 = (unsigned int)(  dramAddr - dramPad );	} ;
+        {	Acmd *_a = (Acmd *) cmd++ ;	_a->words.w0 = ((unsigned int) (((unsigned int)( 4  ) & ((0x01 << (  8 )) - 1)) << (  24 ))) ;	_a->words.w1 = (unsigned int)(  dmaAddr - dramPad );	} ;
     } else
         dramPad = 0;
 
