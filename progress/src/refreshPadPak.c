@@ -23,11 +23,11 @@ extern s32 padRequestType;
 extern s32 padRequestChannel;
 extern M2C_UNK padReplyQueue;
 
-void refreshPadPak(s32 arg0) {
-    M2C_UNK sp10;
+/* Asks the pad manager thread to refresh the Controller Pak state for a channel and waits for its reply. */ void refreshPadPak(s32 channel) {
+    M2C_UNK reply;
 
     padRequestType = 1;
-    padRequestChannel = arg0;
+    padRequestChannel = channel;
     osSendMesg(&padRequestQueue, &padRequestType, 1);
-    osRecvMesg(&padReplyQueue, &sp10, 1);
+    osRecvMesg(&padReplyQueue, &reply, 1);
 }
