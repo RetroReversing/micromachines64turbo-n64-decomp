@@ -12,7 +12,7 @@ s32 updateHudMessages();
 s32 func_8006CA40();
 s32 func_800CEAB0();
 s32 updateObjectList();
-s32 func_800DC9C8();
+s32 runDrawList();
 s32 updateCameraAngles();
 s32 func_800E3E90();
 s32 func_800E4540();
@@ -56,7 +56,7 @@ char __repair_stack_padding[8];
     if (D_800C2EB4 != 0) {
         func_8006CA40();
     }
-    func_800DC9C8();
+    runDrawList();
     updateHudMessages();
     func_80040AD0();
     D_800AD1A0 = 0;
