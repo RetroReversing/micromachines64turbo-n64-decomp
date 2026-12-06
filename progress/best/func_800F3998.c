@@ -46,7 +46,7 @@ s32 updateKartDriving();
 s32 func_800EE494();
 void updateRaceHud();
 s32 initializeVehicleSelectionScreen();
-s32 func_800F0810();
+s32 drawRacerHudEntry();
 s32 drawRaceHudPlayerRows();
 s32 layoutRaceEndMenu();
 s32 initializeRaceHudPlayers();
@@ -230,7 +230,7 @@ block_45:
                         M2C_FIELD(temp_s2, s16 *, 0x62) = (s16) (bounds->x + M2C_FIELD(temp_s2, u16 *, 0x5E) + var_s4);
                         M2C_FIELD(temp_s2, s16 *, 0x64) = (s16) (bounds->y + M2C_FIELD(temp_s2, u16 *, 0x60));
                         M2C_FIELD(M2C_FIELD(temp_s2, s32 **, 0x74), s16 *, 0x18) = (s16) (((M2C_FIELD(temp_s2, s16 *, 0x4C) << 0xC) / 360) - 0x155);
-                        var_s6 &= (u8)func_800F0810(temp_s2, var_s0);
+                        var_s6 &= (u8)drawRacerHudEntry(temp_s2, var_s0);
                         var_s0 += 1;
                         var_a0 = var_s0 << 7;
                     } while (var_s0 < raceObjectCount);

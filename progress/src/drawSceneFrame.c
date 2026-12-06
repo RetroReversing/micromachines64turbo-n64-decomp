@@ -26,7 +26,7 @@ s32 func_8004DD60();
 s32 func_8005E3C8();
 s32 func_80060FEC();
 s32 func_8006134C();
-s32 func_80065018();
+s32 drawRaceHudPanels();
 s32 func_80067540();
 s32 updateAllObjectPoses();
 s32 drawMinimapOverlay();
@@ -79,7 +79,7 @@ void drawSceneFrame(void) {
     }
     if (cameraAssistSuppressed == 0) {
         if ((u32) (raceHudPage - 0x14) >= 0xAU) {
-            func_80065018();
+            drawRaceHudPanels();
         }
         if ((cameraAssistSuppressed != 0) || ((u32) (raceHudPage - 0x15) < 9U)) {
             goto block_7;
@@ -92,7 +92,7 @@ block_7:
     }
     func_80060FEC();
     func_80067540(origin.rotMatrix, &cameraState);
-    func_80065018();
+    drawRaceHudPanels();
     func_8004DD60();
     return;
 repair_exit:

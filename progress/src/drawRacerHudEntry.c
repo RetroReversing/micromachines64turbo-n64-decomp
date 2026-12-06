@@ -65,7 +65,7 @@ extern M2C_UNK D_80108160;
 extern s32 raceHudBase;
 extern M2C_UNK transformSlots;
 
-u8 func_800F0810(u32 arg0, s32 arg1) {
+/* Draws one racer's race HUD entry (slide-in, place badge and name plate) and returns 1 once the entry is fully shown. */ u8 drawRacerHudEntry(u32 arg0, s32 arg1) {
     s32 sp28[4];
     Copy8 sp38;
     s32 sp40[3];
@@ -83,24 +83,24 @@ u8 func_800F0810(u32 arg0, s32 arg1) {
     f32 temp_fs0_2;
     f64 temp_ft0;
     f64 temp_ft0_3;
-    s16 temp_v0_4;
+    s16 labelRow;
     s32 temp_ft0_2;
     s32 temp_fv1;
-    s32 temp_s0_3;
-    s32 temp_s0_4;
-    s32 temp_s0_5;
-    s32 temp_s0_6;
+    s32 matrixSlot1;
+    s32 physAddr1;
+    s32 matrixSlot2;
+    s32 physAddr2;
     s32 temp_v0;
     s32 temp_s0;
     u16 temp_a0;
     u16 temp_v1;
-    u16 temp_v1_12;
+    u16 placeType;
     u8 temp_v0_5;
     u8 temp_v0_6;
     s32 temp_v1_2;
     void *temp_s0_2;
-    void *temp_s2;
-    void *temp_s2_2;
+    void *cmdPtr1;
+    void *cmdPtr2;
     void *temp_v0_2;
     void *temp_v0_3;
     void *temp_v1_10;
@@ -165,8 +165,8 @@ u8 func_800F0810(u32 arg0, s32 arg1) {
             sp28[0] = (s32) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x74), s16 *, 0x14);
             sp28[1] = (s32) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x74), s16 *, 0x16);
             sp28[2] = (s32) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x74), s16 *, 0x18);
-            temp_s0_3 = M2C_FIELD(renderState, s32 *, 0x11308);
-            M2C_FIELD(renderState, s32 *, 0x11308) = (s32) (temp_s0_3 + 0x40);
+            matrixSlot1 = M2C_FIELD(renderState, s32 *, 0x11308);
+            M2C_FIELD(renderState, s32 *, 0x11308) = (s32) (matrixSlot1 + 0x40);
             sp60[0] = 0;
             ((u16 *)sp60)[1] = 0x8000;
             sp60[2] = 0;
@@ -178,12 +178,12 @@ u8 func_800F0810(u32 arg0, s32 arg1) {
             sp68[0] = -0x80;
             sp68[1] = -0x80;
             sp68[2] = 0x80;
-            buildTransformMatrix(sp50, sp60, sp68, temp_s0_3);
-            temp_s2 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
-            M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_s2 + 8);
-            M2C_FIELD(temp_s2, s32 *, 0) = 0x01040040;
-            temp_s0_4 = osVirtualToPhysical(temp_s0_3);
-            M2C_FIELD(temp_s2, s32 *, 4) = (s32) ((temp_s0_4 - osVirtualToPhysical(M2C_FIELD(&gfxCursor, s32 *, 0x1C))) + 0x01000000);
+            buildTransformMatrix(sp50, sp60, sp68, matrixSlot1);
+            cmdPtr1 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
+            M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (cmdPtr1 + 8);
+            M2C_FIELD(cmdPtr1, s32 *, 0) = 0x01040040;
+            physAddr1 = osVirtualToPhysical(matrixSlot1);
+            M2C_FIELD(cmdPtr1, s32 *, 4) = (s32) ((physAddr1 - osVirtualToPhysical(M2C_FIELD(&gfxCursor, s32 *, 0x1C))) + 0x01000000);
             sp40[0] = 0;
             sp40[1] = 0;
             sp40[2] = 0;
@@ -195,8 +195,8 @@ u8 func_800F0810(u32 arg0, s32 arg1) {
             M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1_3 + 8);
             M2C_FIELD(temp_v1_3, s32 *, 0) = 0xBD000000;
             M2C_FIELD(temp_v1_3, s32 *, 4) = 0;
-            temp_s0_5 = M2C_FIELD(renderState, s32 *, 0x11308);
-            M2C_FIELD(renderState, s32 *, 0x11308) = (s32) (temp_s0_5 + 0x40);
+            matrixSlot2 = M2C_FIELD(renderState, s32 *, 0x11308);
+            M2C_FIELD(renderState, s32 *, 0x11308) = (s32) (matrixSlot2 + 0x40);
             sp60[0] = 0;
             ((u16 *)sp60)[1] = 0x8000;
             sp60[2] = 0;
@@ -206,12 +206,12 @@ u8 func_800F0810(u32 arg0, s32 arg1) {
             sp68[0] = -0x80;
             sp68[1] = -0x80;
             sp68[2] = 0x80;
-            buildTransformMatrix(sp50, sp60, sp68, temp_s0_5);
-            temp_s2_2 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
-            M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_s2_2 + 8);
-            M2C_FIELD(temp_s2_2, s32 *, 0) = 0x01040040;
-            temp_s0_6 = osVirtualToPhysical(temp_s0_5);
-            M2C_FIELD(temp_s2_2, s32 *, 4) = (s32) ((temp_s0_6 - osVirtualToPhysical(M2C_FIELD(&gfxCursor, s32 *, 0x1C))) + 0x01000000);
+            buildTransformMatrix(sp50, sp60, sp68, matrixSlot2);
+            cmdPtr2 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
+            M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (cmdPtr2 + 8);
+            M2C_FIELD(cmdPtr2, s32 *, 0) = 0x01040040;
+            physAddr2 = osVirtualToPhysical(matrixSlot2);
+            M2C_FIELD(cmdPtr2, s32 *, 4) = (s32) ((physAddr2 - osVirtualToPhysical(M2C_FIELD(&gfxCursor, s32 *, 0x1C))) + 0x01000000);
             temp_v1_4 = M2C_FIELD(&gfxCursor, M2C_UNK **, 0);
             M2C_FIELD(&gfxCursor, M2C_UNK **, 0) = (void *) (temp_v1_4 + 8);
             M2C_FIELD(temp_v1_4, s32 *, 0) = 0xE7000000;
@@ -262,13 +262,13 @@ u8 func_800F0810(u32 arg0, s32 arg1) {
         setPrimColor(-1, -1, -1, -1);
         if (!(temp_s0 & 0xFF)) {
             s32 x = (s16)sp8E;
-            temp_v0_4 = (s16)(sp96 - 0x19);
-            if (temp_v0_4) {}
+            labelRow = (s16)(sp96 - 0x19);
+            if (labelRow) {}
             temp_fs0_2 = (f32) ((f64) temp_fs0 * D_800CE180);
-            func_80227A24_code_80222D60(x, temp_v0_4, 0, temp_fs0_2, temp_fs0_2, temp_fs0_2, (s32) M2C_FIELD(arg0, s16 *, 0x1E), 0);
-            temp_v1_12 = (u16) M2C_FIELD(arg0, s16 *, 0x1E);
-            if (((u32) (temp_v1_12 - 0xC) >= 2U) && ((u32) (temp_v1_12 - 0xE) >= 2U)) {
-                func_80227A24_code_80222D60((s16) sp8E, temp_v0_4, 0, temp_fs0_2, temp_fs0_2, temp_fs0_2, 0xB, getRacerPlace(sp74) & 0xFF);
+            func_80227A24_code_80222D60(x, labelRow, 0, temp_fs0_2, temp_fs0_2, temp_fs0_2, (s32) M2C_FIELD(arg0, s16 *, 0x1E), 0);
+            placeType = (u16) M2C_FIELD(arg0, s16 *, 0x1E);
+            if (((u32) (placeType - 0xC) >= 2U) && ((u32) (placeType - 0xE) >= 2U)) {
+                func_80227A24_code_80222D60((s16) sp8E, labelRow, 0, temp_fs0_2, temp_fs0_2, temp_fs0_2, 0xB, getRacerPlace(sp74) & 0xFF);
             }
             M2C_FIELD(&D_80108160, s16 *, 0) = 0x50;
             M2C_FIELD(&D_80108160, s16 *, 2) = 0x10;
