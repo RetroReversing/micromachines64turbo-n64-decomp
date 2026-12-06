@@ -22,7 +22,7 @@ s32 __osSetSR();
 s32 bzero();
 s64 func_800753C0();
 s32 func_80084530();
-s32 func_80084550();
+s32 osSiRawReadIo();
 s32 func_800845C0();
 s32 cartReadWord();
 s32 osInvalICache();
@@ -61,7 +61,7 @@ void initBootHardware(void) {
     sp14 = 0;
     __osSetSR(func_80084530() | 0x20000000);
     __osSetFpcCsr(0x01000800);
-    while (func_80084550(0x1FC007FC, &sp10) != 0) { }
+    while (osSiRawReadIo(0x1FC007FC, &sp10) != 0) { }
     while (func_800845C0(0x1FC007FC, sp10 | 8) != 0) { }
 
     {

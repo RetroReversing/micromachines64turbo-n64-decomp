@@ -12,15 +12,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800845A0();                                /* extern */
+s32 __osSiDeviceBusy();                                /* extern */
 extern M2C_UNK D_A0000000;
 
-s32 func_80084550(s32 arg0, s32 *arg1) {
+/* Reads one 32-bit word from the SI-side address devAddr into outWord; returns -1 without reading if the SI bus is busy. */ s32 osSiRawReadIo(s32 devAddr, s32 *outWord) {
     
 
-    if (func_800845A0() != 0) {
+    if (__osSiDeviceBusy() != 0) {
         return -1;
     }
-    *arg1 = *(s32 *)(arg0 | 0xA0000000);
+    *outWord = *(s32 *)(devAddr | 0xA0000000);
     return 0;
 }
