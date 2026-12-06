@@ -6,7 +6,7 @@ s32 atan2Angle(s32, s32);
 void func_80066D30(void);
 s32 func_800685BC(s32);
 void func_8006CE1C(s32, s16, s16);
-s32 func_8006CFBC(u16 *, u16 *);
+s32 readRecordedInputFrame(u16 *, u16 *);
 void dispatchPlayerRacerState(void *);
 void func_8006EE30(void *);
 void dispatchRacerEffectState(void *);
@@ -106,7 +106,7 @@ void updatePlayerRacerInput(void *arg0)
     }
     else
     {
-      var_s3 = func_8006CFBC(sp10, &sp10[1]);
+      var_s3 = readRecordedInputFrame(sp10, &sp10[1]);
     }
   }
   temp_s2 = *((s32 *) (((char *) arg0) + 0x218));

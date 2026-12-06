@@ -25,25 +25,25 @@ extern char D_801E3342[];
 extern char D_801E3344[];
 extern u8 D_801E3346[];
 
-s32 func_8006CFBC(u16 *arg0, u16 *arg1) {
-    s32 temp_a2;
+/* Plays back one frame of recorded controller input: stores the frame's stick values in outX/outY and returns its button word; records are 8 bytes each and are advanced once their frame count runs out. */ s32 readRecordedInputFrame(u16 *outX, u16 *outY) {
+    s32 recordOffset;
 
     if ((D_801E3334 == -1) || (*(D_801E3346 + (D_801E3338.value * 8)) == 0xFF)) {
-        *arg0 = 0;
-        *arg1 = 0;
+        *outX = 0;
+        *outY = 0;
         return 0;
     }
-    temp_a2 = D_801E3338.value * 8;
-    if (D_800974E8 == *(D_801E3346 + temp_a2)) {
-        D_800974DC = (s32) *(u16 *)(D_801E3344 + temp_a2);
-        D_800974E0 = (s32) *(s16 *)(D_801E3340 + temp_a2);
-        D_800974E4 = (s32) *(s16 *)(D_801E3342 + temp_a2);
+    recordOffset = D_801E3338.value * 8;
+    if (D_800974E8 == *(D_801E3346 + recordOffset)) {
+        D_800974DC = (s32) *(u16 *)(D_801E3344 + recordOffset);
+        D_800974E0 = (s32) *(s16 *)(D_801E3340 + recordOffset);
+        D_800974E4 = (s32) *(s16 *)(D_801E3342 + recordOffset);
         D_800974E8 = 0;
         D_801E3338.value += 1;
     } else {
         D_800974E8 += 1;
     }
-    *arg0 = D_800974E2;
-    *arg1 = D_800974E6;
+    *outX = D_800974E2;
+    *outY = D_800974E6;
     return D_800974DC;
 }
