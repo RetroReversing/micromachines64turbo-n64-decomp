@@ -16,11 +16,11 @@ s32 __osDisableInt();                               /* extern */
 M2C_UNK __osRestoreInt(s32);                        /* extern */
 extern void *__osViNext;
 
-void osViSwapBuffer(s32 arg0) {
-    s32 temp_v0;
+/* Queues a new frame buffer for the next VI retrace by writing it to the pending VI context, with interrupts disabled. */ void osViSwapBuffer(s32 frameBuffer) {
+    s32 savedInt;
 
-    temp_v0 = __osDisableInt();
-    M2C_FIELD(__osViNext, s32 *, 4) = arg0;
+    savedInt = __osDisableInt();
+    M2C_FIELD(__osViNext, s32 *, 4) = frameBuffer;
     M2C_FIELD(__osViNext, u16 *, 0) = (u16) (M2C_FIELD(__osViNext, u16 *, 0) | 0x10);
-    __osRestoreInt(temp_v0);
+    __osRestoreInt(savedInt);
 }
