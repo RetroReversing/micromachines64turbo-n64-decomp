@@ -13,10 +13,12 @@ extern s32 menuTransitionSpan;
 extern s32 D_80125494;
 extern s32 D_80125498;
 
+/* Advances the menu transition one frame: fills the wobble table with triangular
+ * offsets while the menu moves, and returns 1 once the transition has finished. */
 s32 updateMenuTransition(void)
 {
-    s32 i;
-    s32 v;
+    s32 index;
+    s32 value;
 
     func_800E6688(D_80125440);
     func_800E68E0(D_80125498);
@@ -31,32 +33,32 @@ s32 updateMenuTransition(void)
     case 4:
         return (isMenuAnimRunning(D_80125423) & 0xFF) == 0;
     case 5:
-        v = menuTransitionOffset + menuTransitionSpan;
-        if (v == 0) {
+        value = menuTransitionOffset + menuTransitionSpan;
+        if (value == 0) {
             menuTransitionState = 4;
             break;
         }
         if (D_80125424 & 1) {
-            for (i = 0; i < menuTransitionSpan; i++) {
-                v = menuTransitionOffset + i;
-                if (v >= 0) {
-                    s32 k = menuTransitionSpan - 1;
-                    ((s16 *)menuWobbleTable)[k - i] = (v * (v + 1)) / 2;
+            for (index = 0; index < menuTransitionSpan; index++) {
+                value = menuTransitionOffset + index;
+                if (value >= 0) {
+                    s32 mirrorIndex = menuTransitionSpan - 1;
+                    ((s16 *)menuWobbleTable)[mirrorIndex - index] = (value * (value + 1)) / 2;
                 }
             }
         }
         break;
     case 6:
-        v = menuTransitionOffset + menuTransitionSpan + 15;
-        if (v == 0) {
+        value = menuTransitionOffset + menuTransitionSpan + 15;
+        if (value == 0) {
             menuTransitionState = 4;
             break;
         }
         if (D_80125424 & 1) {
-            for (i = 0; i < menuTransitionSpan; i++) {
-                v = menuTransitionOffset + i;
-                if (v <= 0) {
-                    ((s16 *)menuWobbleTable)[i] = (v * (v - 1)) / 2;
+            for (index = 0; index < menuTransitionSpan; index++) {
+                value = menuTransitionOffset + index;
+                if (value <= 0) {
+                    ((s16 *)menuWobbleTable)[index] = (value * (value - 1)) / 2;
                 }
             }
         }

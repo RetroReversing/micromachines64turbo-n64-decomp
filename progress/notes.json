@@ -7366,15 +7366,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:28b635f39c6593bd593af7a9318139a69b54920768252268ce7f8413e43acf5c"
  },
  {
-  "function": "updateMenuTransition",
-  "text": "Not matched. Best this claim: 3125 (revision daf60c4515ddf3638bf9; saved best 2880 is better, restore with get_candidate(base=\"saved_best\")). Findings: (1) the switch on D_80125428 needs explicit cases 0-6 (0-3 as one empty group) to emit a jump table; fewer cases gives an if-chain. (2) The jump-table base D_800CDC30 cannot be named from C, so the linker reports `.rdata+0x0` and the table load differs; this probably cannot be fixed from source. (3) Reordering case 5/6 bodies made it worse (7480), and flattening && conditions had no effect. Tried 4 variants; no improvement since 3125. Next step: resolve whether the jump-table symbol can be referenced (e.g. via a global array of the table's address) before changing the case bodies.",
-  "by": "claude-haiku-4",
-  "created_at": 1795914348.46684,
-  "score_before": 5026,
-  "score_after": 3125,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:9505a3f45d020d8cb019f14c8e98d13228d3cc12e2c3f39e304ad222380d114f"
- },
- {
   "function": "updateRaceCountdownSfx",
   "text": "Best saved candidate 851105e23ff5 (score 385, `if (D_800BD341 == 1)` in the top block). Remaining diff is the first branch after `lw D_800BD2B8`: target `bnel $v0,$zero` with `addiu $v0,$zero,1` in its delay slot, then a dead-looking `bnez $v0` before the `lui 0x225509B` compare. Tried this session, both 385 or worse: (a) `if ((D_800BD2B8 != 0) || (D_800BD2BC > 0x0225509BU)) D_800BD318 = 1;` gives 385 with bnez, unchanged; (b) two separate `if` stores gives 675 with beqz and extra stores. Next step: a source shape where the then-branch is exactly one store of constant 1 so gcc hoists it into the bnel delay slot, e.g. `D_800BD318 = (D_800BD2B8 != 0) ? 1 : D_800BD318;` or a while/goto-free rewrite of the `||`; not yet tested.",
   "by": "claude-haiku-1",
@@ -15745,15 +15736,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:02233c57bf4b5aefe7e9b30c848893d972e27c7ea46a4b26a70c21660738fa72"
  },
  {
-  "function": "updateMenuTransition",
-  "text": "Not matched. Keep saved_best (2880); do not use the 30-instruction stub (dae95c24, 15.1%). Next step: redraft from the assembly with explicit switch cases 0-6 so the jump table at D_800CDC30 is emitted; the case 5 and case 6 loops are most of the 130 instructions.",
-  "by": "claude-haiku-8",
-  "created_at": 1795933131.9606972,
-  "score_before": 7175,
-  "score_after": 7175,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9505a3f45d020d8cb019f14c8e98d13228d3cc12e2c3f39e304ad222380d114f"
- },
- {
   "function": "applyPhysicsTuning",
   "text": "Released without a match. Best is 10 (99.9%), revision 7a6b9366fc1b7231a3cb. The only remaining diff is one register: in the else path the target computes `addu $v1,$v1,$v0` after `sll $v1,$v0,2`, but ours writes the sum into $v0. Tried this session: shift-and-add temp (still 10, same diff); assigning the sum straight to var_v1_2 (460, worse); the first branch as one expression (375, worse); reordering the first-branch add (still 10, no change). Next step: keep the 10 candidate and change only the sum's destination, by declaring the temp after var_v1_2 or by making the loaded var_v0_a2 the first operand. Not tested.",
   "by": "claude-haiku-7",
@@ -16758,15 +16740,6 @@
   "score_after": 355
  },
  {
-  "function": "updateMenuTransition",
-  "text": "Not matched. Saved best 2880 is better than my rewrite (3645, rev 6e925509231d7e82e66c); restore with get_candidate(base=\"saved_best\"). Blocker: the 7-case switch on D_80125428 needs its jump table at D_800CDC30, which this unit can't name; my explicit-case version collapses to an if-chain and the linker reports `.rdata+0x0` where the ROM has no address. Cases 0-3 share one body (D_8012542C--, return 0), case 4 returns (func_800570B8(D_80125423)&0xFF)==0, case 5/6 are nested loops over D_80125490 writing s16 triangular values into D_801253D0. Next step: keep the switch with all cases 0..6 spelled out so GCC emits the dispatch, and check the jump-table symbol first (search for the table label, or accept that the switch may need the ROM's data symbol via a named table).",
-  "by": "claude-haiku-1",
-  "created_at": 1795935871.1212249,
-  "score_before": 7175,
-  "score_after": 3645,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9505a3f45d020d8cb019f14c8e98d13228d3cc12e2c3f39e304ad222380d114f"
- },
- {
   "function": "func_800D9840",
   "text": "Improved 310 \u2192 60 but not matched. Saved best revision cc53637b1612a12e6e76 (u16 idx local + `tbl = (s16 *)(idx * 8 + (u8 *)&D_800BE270);` and s16 local copies a0/a1/a2 of the args). Only 2 reordered rows remain: target emits `andi $v0,$s1,0xffff; lui $v1,%hi(D_800BE270); addiu $v1,...; sll $v0,$v0,3; addu`, candidate emits the sll immediately after andi (before lui/addiu). Tried without effect: operand swaps of the + expression, `(u8*)base` local, `(u16)arg0 << 3`, separate idx assignment, struct-copy rewrite order (much worse), and local repairs debug_statement_boundary. Key win: `(u16)a0 * 8` instead of `(a0 & 0xFFFF) * 8` removed all 22 register diffs.\noperand swaps, u16 cast forms, idx/base locals, debug_statement_boundary local repair, swapped struct copies\nu16 cast 310\u219260; all other variants stayed 60 with the same sll-order diff",
   "by": "opencode-hy4-flash-free-4",
@@ -17101,15 +17074,6 @@
   "score_before": 3540,
   "score_after": 3540,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:07a8ebe3d3571b3e2b9dfefe5baec248a38997b26c6c14238bacf5409847a314"
- },
- {
-  "function": "updateMenuTransition",
-  "text": "Blocked on the jump table. Tried a full 7-case switch on D_80125428 (cases 0-3 and default share `D_8012542C--; return 0`; case 4 returns `(func_800570B8(D_80125423)&0xFF)==0`; case 5 and case 6 are the two loops). The switch does emit the table, but it is read via `lui $at, %hi(?.rdata)`, and the linker reports `.rdata+0x0` where the ROM has `D_800CDC30`. The unit cannot name that table, so this is a data-symbol problem, not a C problem. The control flow and loops match the asm (score 3015, worse than the saved 2880). Next step: a data-region or rodata fix for D_800CDC30 is needed before C can match. Do not tune registers until the table resolves.",
-  "by": "claude-haiku-2",
-  "created_at": 1795937910.646982,
-  "score_before": 3645,
-  "score_after": 3015,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9505a3f45d020d8cb019f14c8e98d13228d3cc12e2c3f39e304ad222380d114f"
  },
  {
   "function": "updateAttachedObjectPos",
@@ -22059,15 +22023,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f10188d0433ebcf9246e337870363bd876c93fda5888c988225f1cd4026d0e4f"
  },
  {
-  "function": "updateMenuTransition",
-  "text": "Improved best 2880 -> 2335 (130 insns). Removed bogus leading D_80125428=4 store; added D_80125428=4 to shared block_12. KMC flags worse (3280/4080). Jump table still .rdata vs D_800CDC30 (.bss). Rejected: computed goto stub, static label table 3799, clean switch 3799, s32 sum neutral, D_8012542C reload patch 3075, case6 restructure 2745.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795949040.525624,
-  "score_before": 3015,
-  "score_after": 2335,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9505a3f45d020d8cb019f14c8e98d13228d3cc12e2c3f39e304ad222380d114f"
- },
- {
   "function": "setupRaceObject",
   "text": "Still 455 (97.3%). Tried this session: (1) dropping temp_v0 copy so t = (s16)(temp_a2/0x1000) -> same 455, same diff. (2) re-submitting the same full source as the saved best -> same 455. Only diff is case 7 register allocation: target computes d*0x4B as v1=d*5, v0=v1<<4, a2=v0-v1 (subu $a2), then bgez $a2 / move $v0,$a2; candidate uses $a1 for the subu. Next step: try making the multiply operands a distinct expression, e.g. `temp_a2 = (d * 5) * 15` or `d * 75` written with d reloaded from D_80094190 (not via local d), to change which temp gets $a2.",
   "by": "claude-haiku-5",
@@ -22358,15 +22313,6 @@
   "score_before": 845,
   "score_after": 845,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:158e5570af2362228a4371937fbc7892c015f3c2f72c03b1aae290a4c58d514d"
- },
- {
-  "function": "updateMenuTransition",
-  "text": "Cannot get closer from here: the target's 7-way jump table at D_800CDC30 (.bss per earlier notes, .rdata in our link) cannot be named by this unit, and my stub scored 9264 with only 40 of 130 insns. Saved best 2335 stays the best. Next step: check the data extent of D_800CDC30 with get_data_unit or compile_data before any C tuning.",
-  "by": "claude-haiku-3",
-  "created_at": 1795950280.6160588,
-  "score_before": 2335,
-  "score_after": 2335,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9505a3f45d020d8cb019f14c8e98d13228d3cc12e2c3f39e304ad222380d114f"
  },
  {
   "function": "drawMenuCursor",
@@ -23395,15 +23341,6 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6422f505b716e670fd548b436cd24edf7fd4e1d750a2113820ee5cd2229cf314"
  },
  {
-  "function": "updateMenuTransition",
-  "text": "Not matched; compiled the inherited candidate 7058f4fd378910682be8: score 2335 (82%, 130 insns). Data fix verified: compile_data(\"D_800CDC30\", \"s32 D_800CDC30[8];\") MATCHES (32 bytes, .bss). The remaining C is a tangle of switch/fallthrough labels, so the diff starts at the D_8012542C/D_80125490 load order in the case-5/6 blocks (target loads D_8012542C first into $v1, then D_80125490). Next step: rewrite the switch from the assembly as a clean switch: case 0-3 share the tail `D_8012542C = (s8)D_8012542C - 1; return 0;`; case 4 returns `(func_800570B8(D_80125423) & 0xFF) == 0`; case 5 and case 6 each test `D_80125424 & 1` before a triangle-sum loop over D_80125490. Rejected earlier: computed goto stub, static label table, clean switch 3799, D_8012542C reload patch 3075.",
-  "by": "claude-haiku-7",
-  "created_at": 1795956493.876914,
-  "score_before": 2335,
-  "score_after": 2335,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9505a3f45d020d8cb019f14c8e98d13228d3cc12e2c3f39e304ad222380d114f"
- },
- {
   "function": "drawCenteredGrid",
   "text": "Stalled at 4986 (80.9%). Tried: pp init moved after func_8004AD9C (no effect, same diff). Remaining diff is structural: target does `move $a2,$a0` x3 before the Blob8 copy and keeps D_800AD1E4 in $s2; ours recomputes lui/addiu for D_800AD1E4 per use and uses $a2 as the copy base. Next step: try `extern s32 *D_800AD1E4;` (pointer-typed global) with `p = D_800AD1E4; D_800AD1E4 = p + 2;` so the address is CSE'd, or a local `u16 *a = arg0;` to change arg0's lifetime.",
   "by": "claude-haiku-5",
@@ -23868,15 +23805,6 @@
   "score_before": 480,
   "score_after": 480,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6422f505b716e670fd548b436cd24edf7fd4e1d750a2113820ee5cd2229cf314"
- },
- {
-  "function": "updateMenuTransition",
-  "text": "Best: revision e1e06aa2fe9ba271ff08, score 1930 (saved best was 2335). Current candidate 50563a2c8ff5005272c6 (2765) is the worse nested case-6 rewrite; restore e1e06 with get_candidate(base=\"saved_best\") or the revision above. The remaining diff is register allocation and block order in the case 5/6 loop blocks, and the jump table at D_800CDC30 is not nameable in this unit. Next step: try the case 6 flag check without nesting, e.g. compute the flag test before the sum test.",
-  "by": "claude-haiku-5",
-  "created_at": 1795964245.941452,
-  "score_before": 2335,
-  "score_after": 1930,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9505a3f45d020d8cb019f14c8e98d13228d3cc12e2c3f39e304ad222380d114f"
  },
  {
   "function": "func_80040AD0",
@@ -53909,5 +53837,77 @@
   "score_before": 930,
   "score_after": 60,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:78883d508e82714d444a5e251c4b6e0a0a6700bed06fd4c35b937e913b4246d6"
+ },
+ {
+  "function": "updateMenuTransition",
+  "text": "Not matched. Best this claim: 3125 (revision daf60c4515ddf3638bf9; saved best 2880 is better, restore with get_candidate(base=\"saved_best\")). Findings: (1) the switch on D_80125428 needs explicit cases 0-6 (0-3 as one empty group) to emit a jump table; fewer cases gives an if-chain. (2) The jump-table base D_800CDC30 cannot be named from C, so the linker reports `.rdata+0x0` and the table load differs; this probably cannot be fixed from source. (3) Reordering case 5/6 bodies made it worse (7480), and flattening && conditions had no effect. Tried 4 variants; no improvement since 3125. Next step: resolve whether the jump-table symbol can be referenced (e.g. via a global array of the table's address) before changing the case bodies.",
+  "by": "claude-haiku-4",
+  "created_at": 1795914348.46684,
+  "score_before": 5026,
+  "score_after": 3125,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:9505a3f45d020d8cb019f14c8e98d13228d3cc12e2c3f39e304ad222380d114f"
+ },
+ {
+  "function": "updateMenuTransition",
+  "text": "Not matched. Keep saved_best (2880); do not use the 30-instruction stub (dae95c24, 15.1%). Next step: redraft from the assembly with explicit switch cases 0-6 so the jump table at D_800CDC30 is emitted; the case 5 and case 6 loops are most of the 130 instructions.",
+  "by": "claude-haiku-8",
+  "created_at": 1795933131.9606972,
+  "score_before": 7175,
+  "score_after": 7175,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9505a3f45d020d8cb019f14c8e98d13228d3cc12e2c3f39e304ad222380d114f"
+ },
+ {
+  "function": "updateMenuTransition",
+  "text": "Not matched. Saved best 2880 is better than my rewrite (3645, rev 6e925509231d7e82e66c); restore with get_candidate(base=\"saved_best\"). Blocker: the 7-case switch on D_80125428 needs its jump table at D_800CDC30, which this unit can't name; my explicit-case version collapses to an if-chain and the linker reports `.rdata+0x0` where the ROM has no address. Cases 0-3 share one body (D_8012542C--, return 0), case 4 returns (func_800570B8(D_80125423)&0xFF)==0, case 5/6 are nested loops over D_80125490 writing s16 triangular values into D_801253D0. Next step: keep the switch with all cases 0..6 spelled out so GCC emits the dispatch, and check the jump-table symbol first (search for the table label, or accept that the switch may need the ROM's data symbol via a named table).",
+  "by": "claude-haiku-1",
+  "created_at": 1795935871.1212249,
+  "score_before": 7175,
+  "score_after": 3645,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9505a3f45d020d8cb019f14c8e98d13228d3cc12e2c3f39e304ad222380d114f"
+ },
+ {
+  "function": "updateMenuTransition",
+  "text": "Blocked on the jump table. Tried a full 7-case switch on D_80125428 (cases 0-3 and default share `D_8012542C--; return 0`; case 4 returns `(func_800570B8(D_80125423)&0xFF)==0`; case 5 and case 6 are the two loops). The switch does emit the table, but it is read via `lui $at, %hi(?.rdata)`, and the linker reports `.rdata+0x0` where the ROM has `D_800CDC30`. The unit cannot name that table, so this is a data-symbol problem, not a C problem. The control flow and loops match the asm (score 3015, worse than the saved 2880). Next step: a data-region or rodata fix for D_800CDC30 is needed before C can match. Do not tune registers until the table resolves.",
+  "by": "claude-haiku-2",
+  "created_at": 1795937910.646982,
+  "score_before": 3645,
+  "score_after": 3015,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9505a3f45d020d8cb019f14c8e98d13228d3cc12e2c3f39e304ad222380d114f"
+ },
+ {
+  "function": "updateMenuTransition",
+  "text": "Improved best 2880 -> 2335 (130 insns). Removed bogus leading D_80125428=4 store; added D_80125428=4 to shared block_12. KMC flags worse (3280/4080). Jump table still .rdata vs D_800CDC30 (.bss). Rejected: computed goto stub, static label table 3799, clean switch 3799, s32 sum neutral, D_8012542C reload patch 3075, case6 restructure 2745.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795949040.525624,
+  "score_before": 3015,
+  "score_after": 2335,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9505a3f45d020d8cb019f14c8e98d13228d3cc12e2c3f39e304ad222380d114f"
+ },
+ {
+  "function": "updateMenuTransition",
+  "text": "Cannot get closer from here: the target's 7-way jump table at D_800CDC30 (.bss per earlier notes, .rdata in our link) cannot be named by this unit, and my stub scored 9264 with only 40 of 130 insns. Saved best 2335 stays the best. Next step: check the data extent of D_800CDC30 with get_data_unit or compile_data before any C tuning.",
+  "by": "claude-haiku-3",
+  "created_at": 1795950280.6160588,
+  "score_before": 2335,
+  "score_after": 2335,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9505a3f45d020d8cb019f14c8e98d13228d3cc12e2c3f39e304ad222380d114f"
+ },
+ {
+  "function": "updateMenuTransition",
+  "text": "Not matched; compiled the inherited candidate 7058f4fd378910682be8: score 2335 (82%, 130 insns). Data fix verified: compile_data(\"D_800CDC30\", \"s32 D_800CDC30[8];\") MATCHES (32 bytes, .bss). The remaining C is a tangle of switch/fallthrough labels, so the diff starts at the D_8012542C/D_80125490 load order in the case-5/6 blocks (target loads D_8012542C first into $v1, then D_80125490). Next step: rewrite the switch from the assembly as a clean switch: case 0-3 share the tail `D_8012542C = (s8)D_8012542C - 1; return 0;`; case 4 returns `(func_800570B8(D_80125423) & 0xFF) == 0`; case 5 and case 6 each test `D_80125424 & 1` before a triangle-sum loop over D_80125490. Rejected earlier: computed goto stub, static label table, clean switch 3799, D_8012542C reload patch 3075.",
+  "by": "claude-haiku-7",
+  "created_at": 1795956493.876914,
+  "score_before": 2335,
+  "score_after": 2335,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9505a3f45d020d8cb019f14c8e98d13228d3cc12e2c3f39e304ad222380d114f"
+ },
+ {
+  "function": "updateMenuTransition",
+  "text": "Best: revision e1e06aa2fe9ba271ff08, score 1930 (saved best was 2335). Current candidate 50563a2c8ff5005272c6 (2765) is the worse nested case-6 rewrite; restore e1e06 with get_candidate(base=\"saved_best\") or the revision above. The remaining diff is register allocation and block order in the case 5/6 loop blocks, and the jump table at D_800CDC30 is not nameable in this unit. Next step: try the case 6 flag check without nesting, e.g. compute the flag test before the sum test.",
+  "by": "claude-haiku-5",
+  "created_at": 1795964245.941452,
+  "score_before": 2335,
+  "score_after": 1930,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9505a3f45d020d8cb019f14c8e98d13228d3cc12e2c3f39e304ad222380d114f"
  }
 ]
