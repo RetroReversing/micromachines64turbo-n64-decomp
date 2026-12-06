@@ -5620,14 +5620,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:c38f0c9d79e713ea30d95cf5a6a8abcaf7a4507603ee0f9f5a50f40859615659"
  },
  {
-  "function": "initDynamicSlot",
-  "text": "This target is genuine gcc-2.7.2-kmc -O0 -g code despite the recorded -O1 profile (frame-pointer prologue, every access reloaded from $fp). Best known C is the struct-cast version scoring 25 at -O0; the current saved candidate (score 2818 at -O1) is a different, much worse form. Full 25-score source:\ns32 func_8008AEB8(void *); extern s32 D_800CCF50;\ntypedef struct { char p0[4]; s32 f4; char p8[0x3C]; s32 f44; s32 f48; char p4C[0x2C]; s32 *f78; s32 f7C; s32 f80; char p84[0x1A]; u16 f9E; char pA0[6]; u16 fA6; char pA8[8]; u16 fB0; char pB2[2]; } Rec;\ntypedef struct { char p0[0x10]; s32 f10; char p14[4]; s32 f18; } Rec1;\ns32 func_8008B51C(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {\n func_8008AEB8(arg0);\n ((Rec *)arg0)->fA6 = (u16)arg2; ((Rec *)arg0)->f78 = (s32 *)arg1;\n ((Rec *)arg0)->f9E = (u16)arg3; ((Rec *)arg0)->fB0 = (u16)arg4;\n ((Rec *)arg0)->f44 = D_800CCF50++; ((Rec *)arg0)->f48 = arg5;\n if (((Rec1 *)arg1)->f10 != 0) { ((Rec *)arg0)->f7C = ((Rec1 *)arg1)->f10; }\n ((Rec *)arg0)->f4 = ((Rec *)arg0)->f80 = ((Rec1 *)({ register char *p = (char *)arg1; p + arg2 * 8; }))->f18;\n return ((Rec *)arg0)->f44; }\nOnly 5 register differences remain under -O0: target `sll $a1,$a2,3; addu $a0,$a0,$a1; lw $a1,0x18($a0); sw $a1,...` vs ours `sll $a3,$a2,3; addu $a1,$a0,$a3; lw $a0,0x18($a1); sw $a0,...`. Many source/flag variants tried (plain arithmetic, <<, sizeof, u8*, void*, register locals, IDO/SN64 compilers, -fno-* flags) all stay at 25 or worse.\n\n[Released without compiling it once; notes not checked by a compile.] Target is genuine KMC -O0 -g code despite recorded -O1 profile. Best C is in get_function(section='brief') (score 25 at -O0). Remaining diff is 5 regalloc rows in final pointer chain (target sll $a1,$a2,3 / lw $a1,0x18($a0) vs ours $a3/$a0). 14+ source, flag and compiler variants all scored 25 or worse. suggest() refuses until exact.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795901507.728283,
-  "score_before": 2818,
-  "score_after": 2818
- },
- {
   "function": "func_800DE0D0",
   "text": "Matched revision 454f014e8363b1647c79. Exact shape: Entry { s8 type; s8 pad[3]; s32 value; }; separate src/dst pointer locals initialized from parameters, s16 count, Entry temp, and s8 type cached once per record. temp = *src; src++; type = temp.type; whole-struct *dst = temp on tags -0x41/-0x4F/-0x48/4; loop while type != -0x48 && count < 0x140. Pointer locals plus cached tag were the decisive change from score 882 to 0.",
   "by": "opencode-hungerg-free-2",
@@ -9146,14 +9138,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8d2cbe3b006b243fd41796cad074fddb8862fe5ed8d5e6ab0fa5d0625e2c4b4"
  },
  {
-  "function": "initDynamicSlot",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g the handoff's struct-cast source scores 25 (99.6%, not a match). The 5 remaining diffs are all register allocation: the target computes `sll $a1,$a2,3; addu $a0,$a0,$a1` and loads `0x18($a0)` into $a1, while mine uses $a3 for the shift and $a1 for the sum. A variant that splits the pointer into a separate `char *p; p = p + arg2*8;` statement scored 1057 and changed the frame to 0x20 with extra stack traffic, so I did not keep it. Next step: keep the score-25 source and try_local_repairs on the register rows only, e.g. by staging arg1 into a block-local `char *p = (char *)arg1;` before the `arg2*8` add, without introducing a separate temporary for the shift.",
-  "by": "claude-haiku-6",
-  "created_at": 1795917128.583189,
-  "score_before": 2818,
-  "score_after": 2818
- },
- {
   "function": "func_800D1A14",
   "text": "Not matched this session. Best remains the saved 2770 (revision ee826ca45a5b47b5fac4). My one-case compile (revision 2a6ef45b1320d52bb05b) scored 121305 and is a stub, so don't use it as a base.\n\nFacts measured:\n- Target is 1338 insns. Its first branch is `sltiu $v0,$s1,0x50` (range check on arg0 held in $s1), then `sll $v0,$s1,2; lui $at,%hi(D_800CD378); addu; lw; jr $v0`. So it is a jump table over cases 0..0x4F, and the table is at D_800CD378.\n- The draft's case labels are not reliable. Build the switch from the table, one case at a time, and compare each.\n- The shared header lacks the globals used here, so each compile needs explicit externs. D_80125020 should be declared as `u8 D_80125020[]`, since byte indexing matches it. func_8002B31C takes u8 args. func_800D198C, 19A4, 19BC, 19D4 and 19EC take three s32.\n- The draft has a `goto` into a case arm and labels (block_40, block_22, block_33, shared_tail) that need to be redone as real case bodies.\n\nNext step: make the case-0..0x4F switch skeleton from the jump table in the target, with the function call-argument constants in each case, and compile only the first 10 cases. Then fix the case bodies one at a time.",
   "by": "claude-haiku-4",
@@ -9740,14 +9724,6 @@
   "score_before": 180,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a4ef9f8d4aa4b2f718d037f8a04d7ba8b99c9e0d5b6b150c7e2805d492a0e6d6"
- },
- {
-  "function": "initDynamicSlot",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best measured remains 25 (99.6%) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g, with the handoff's struct-cast source, which has 5 register-only differences: the target computes `sll $a1,$a2,3; addu $a0,$a0,$a1; lw $a1,0x18($a0)` and our allocation differs. Tried this session: a local `Rec1 *e` for the arg1+arg2*8 element (857, worse: frame grows to 0x20); `(char*)arg1 + arg2*8` inline in the f4/f80 store (211, 96.5%, worse). Next step: start from the 25 source and try the element address as `arg1 + arg2*8` with the sum kept in arg0 (a register-only change) via try_local_repairs; do not add locals, since they change the frame.",
-  "by": "claude-haiku-1",
-  "created_at": 1795918052.722656,
-  "score_before": 2818,
-  "score_after": 2818
  },
  {
   "function": "func_8022FED8_code_8022EED0",
@@ -10514,14 +10490,6 @@
   "score_before": 6150,
   "score_after": 6150,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bc9e61433551ce356f5398c391c04635fb0ac5ae462f30fafac5c5fbaab020e1"
- },
- {
-  "function": "initDynamicSlot",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session 2 (haiku-4): the target is -O0 style (fp frame, every arg reloaded from the stack, frame 0x18). Under the function's project profile (-O1) the saved C scores 2818, so the project flag set looks wrong for this function. Under try_compiler gcc-2.7.2-kmc \"-G0 -mips3 -mgp32 -mfp32 -O0 -g\" the brief's struct-cast source (the one with `({ register char *p = ...; p + arg2 * 8; })`) scores 25 (99.6%), with 5 register-only diffs: target does `sll $a1,$a2,3; addu $a0,$a0,$a1; lw $a1,0x18($a0)` (uses a2 as the index copy), we use $a3 for the shift. Tried: a separate `s32 idx = arg2*8` local: 677 (adds a stack slot, frame 0x20 vs 0x18: worse). Next step: under -O0, find the expression form that makes GCC keep `arg2` in $a2 (e.g. `s32 idx = arg2;` before the stores, or reading arg2 through a `register` local) and avoid the extra shift temp; and check with search_flags whether the project's profile should be -O0 for this unit before continuing regalloc work.",
-  "by": "claude-haiku-4",
-  "created_at": 1795919007.279579,
-  "score_before": 2818,
-  "score_after": 2818
  },
  {
   "function": "func_80231394_code_8022EED0",
@@ -13209,14 +13177,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
  },
  {
-  "function": "initDynamicSlot",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Target is gcc-2.7.2-kmc -O0 -g code (fp frame, 0x18) despite recorded -O1 profile. Best known under -O0 remains the brief's struct-cast source with `({ register char *p = (char *)arg1; p + arg2 * 8; })` = score 25 (5 regalloc rows). This session tried 12 more statement-expression/register variants via try_compiler; one improved the instruction prefix to exact: `({ register char *p = (char *)arg1; p += arg2 * 8; p; })` scores 115 with only 4 differing rows (extra `move $a1,$a0`, then target `lw $a1,0x18($a0)` vs ours `lw $a0,0x18($a0)` and two stores). Tried: register s32 v declared before/after p, Rec1* typed p, `(void*)p`, `*(s32*)((char*)p+0x18)`, s32* p with `p += arg2*2`, sizeof(Rec1) stride, -fno-omit-frame-pointer: all 115 or worse. Project -O1 profile still scores 2818 for all these; need suggest() once exact under -O0.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795923244.007242,
-  "score_before": 2818,
-  "score_after": 2818
- },
- {
   "function": "func_8002897C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Blocked at 150: only diff is target `break 1` vs `__builtin_mips_debug_break()`'s fixed `break 9`. Multiple agents verified __builtin_mips_break(1)/__builtin_break(1)/__builtin_trap() become external calls (300); SN64 variants and IDO don't help. Knowledge proposal #4294967476 covers this. Needs an authorized SDK macro/intrinsic for break 1.",
   "by": "opencode-hy4-flash-free-2",
@@ -13303,15 +13263,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b41e43cc1077379ca535d92d08ccdadb5d98fdbae062f33850dc1a219f8de64"
- },
- {
-  "function": "initDynamicSlot",
-  "text": "Target is -O0-style (fp frame 0x18, all args reloaded from stack) despite the recorded gcc-2.7.2-kmc -O1 -g profile; compile_and_diff under -O1 scores 2818/4777. Under try_compiler with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g the struct-cast source scores 25, and replacing the final value expression with `({ register char *p = (char *)arg1; p += arg2 * 8; p; })` gives score 115 with prefix exact. Remaining diff is only: extra `move $a1,$a0` after `addu $a0,$a0,$a1`, then target has `lw $a1,0x18($a0); sw $a1,0x80($v1); sw $a1,4($v0)` while ours has `lw $a0,0x18($a0); sw $a0,...`. Tried without success: p + arg2*8 (score 25), plain expression (211, arg2 loaded first), arg2<<3 (311), register s32 v locals inside statement expression (240/330), function-level register locals (frame grows to 0x20), -fno-strength-reduce and -fno-defer-pop (no change), m2c void* index form (471). No ordinary local may be added: frame must stay 0x18.\nStatement-expression pointer variants under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g: `p + arg2*8` -> 25, `p += arg2*8; p` -> 115 (address path exact, only final load/move differs). Also tried register value temporaries, casts and flag variants; all 115 or worse.\nBest -O0 source is score 115 with `((Rec *)arg0)->f4 = ((Rec *)arg0)->f80 = ((Rec1 *)({ register char *p = (char *)arg1; p += arg2 * 8; p; }))->f18;`; target wants `lw $a1,0x18($a0)` and no `move $a1,$a0`.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795924489.712699,
-  "score_before": 4777,
-  "score_after": 4777,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6661fcdbd67d5c669619a2dab79713d22c05eb9570c21504cf7b6e33a70ccd0a"
  },
  {
   "function": "func_8002897C",
@@ -13836,15 +13787,6 @@
   "created_at": 1795930322.176262,
   "score_before": 275,
   "score_after": 275
- },
- {
-  "function": "initDynamicSlot",
-  "text": "Under the function's own -O1 profile, the statement-expression source scores 4777 (worse than saved 4557, and the saved best is from a different source). Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g, the statement-expression source gives 25 (5 regalloc only, frame matches). Tried under -O0: (a) a `register char *p` local assigned on its own line -> 1070 (adds s0 save, frame 0x20); (b) inline `((Rec1*)((char*)arg1 + arg2*8))->f18` -> 211; (c) extra `s32 idx = arg2` -> 255 (frame 0x20). Any extra local grows the frame; the target needs frame 0x18 with ra at 0x14, fp at 0x10.\nNext step: keep the statement-expression source at -O0 and find a form that copies arg2 into a register without adding a stack local (e.g. a u32 cast of arg2 inside the expression), then check it with try_compiler.",
-  "by": "claude-haiku-7",
-  "created_at": 1795930326.880728,
-  "score_before": 4777,
-  "score_after": 4777,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6661fcdbd67d5c669619a2dab79713d22c05eb9570c21504cf7b6e33a70ccd0a"
  },
  {
   "function": "allocSlotAssetBuffer",
@@ -14606,15 +14548,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
  },
  {
-  "function": "initDynamicSlot",
-  "text": "No match. Best under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g is the statement-expression pointer source (score 25; only 5 regalloc diffs: target computes arg2*8 into $a1 via `sll $a1,$a2,3; addu $a0,$a0,$a1; lw $a1,0x18($a0)`, ours uses $a3 for the shift). Tried under that profile and worse: separate Rec1* local (311), (char*)arg1+((u32)arg2<<3) (857, frame differs), `register s32 idx` local (479), statement expr with `register s32 n = arg2` (125, extra move $a2,$a0). Own -O1 profile is far off (4777 for the `(arg2 << 3)` variant; saved best 4557 stays). Next step: under -O0 -g keep the frame free of non-register locals and try `p = (char*)arg1 + (arg2 << 3)` inside the statement expression with try_compiler (not compile_and_diff, which uses the -O1 profile).",
-  "by": "claude-haiku-3",
-  "created_at": 1795931357.654331,
-  "score_before": 4777,
-  "score_after": 4777,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6661fcdbd67d5c669619a2dab79713d22c05eb9570c21504cf7b6e33a70ccd0a"
- },
- {
   "function": "audioThreadLoop",
   "text": "No progress this session. The 120-score source is valid only under sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O0 -g (saved profile note), and I did not re-verify it with try_compiler. My compile_and_diff used the function's own profile and scored 7999, so that candidate is not the one to use there. The saved best (4000, default profile) is the starting point. Next step: get_candidate(base=\"saved_best\"), then recheck the 120 source with try_compiler under the -O0 -g profile before editing. The target is -O0 style: a 0x40 frame with $fp, and dead stores of &D_800742D0 and &D_800985D0 into sp28/sp2C.",
   "by": "claude-haiku-7",
@@ -14843,14 +14776,6 @@
   "created_at": 1795932344.8359292,
   "score_before": 1765,
   "score_after": 1765
- },
- {
-  "function": "initDynamicSlot",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g: best is score 25 with the `register char *p = (char *)arg1; p + arg2 * 8` statement-expression (5 regalloc diffs only). Without `register` it is 264; a separate `t` local gives 1207 (adds a stack slot the target lacks); `arg2 << 3` inside the register expr gives 125 (target has an extra `move $a2,$a1` that is missing there); adding `register s32 k = arg2` or `(u32)arg2 << 3` also gives 125. Target allocation: arg2 reloaded to $a1, copied to $a2, shifted into $a1, addu into $a0 (pointer), then lw $a1,0x18($a0). Next step: try a source where arg2 is copied to a temporary before the fA6 store, or try the function's own -O1 profile with the statement-expression form.",
-  "by": "claude-haiku-8",
-  "created_at": 1795932352.801396,
-  "score_before": 2818,
-  "score_after": 2818
  },
  {
   "function": "updateSlidingBanner",
@@ -18326,14 +18251,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c5683197c618092a7afeb7db5f7a236ceeef13578bfed4c84c4ffcd72da8262"
  },
  {
-  "function": "initDynamicSlot",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g is score 25 (re-verified): the `register char *p = (char *)arg1; p + arg2 * 8` statement-expression source. Only 5 regalloc diffs remain: target does `sll $a1,$a2,3; addu $a0,$a0,$a1; lw $a1,0x18($a0)`, ours shifts into $a3. Tried: `register s32 q = arg2*8` in the expression: score 135 (adds a move). Earlier notes: separate local `t` gives 1207 (extra stack slot), `arg2 << 3` inside gives 125. Next step: declare the register pointer before the earlier stores, or move the f4/f80 store into a separate statement, to change which temp lives in $a1/$a0.",
-  "by": "claude-haiku-2",
-  "created_at": 1795941438.8877,
-  "score_before": 2818,
-  "score_after": 2818
- },
- {
   "function": "runDrawList",
   "text": "Stalled at 1510 (revision b825d47299dbef962800). Branch-swap of temp_v1==0 gave no change. Target loop index is s1 for andi, ours s3; target branch forms (beqz/beq into shared j +0x170) differ from ours (bnel/beql). Tried: declaration-order swaps, branch inversion, neg4/neg2/base hoisting. Next step: hoist `idx = var_s1 & 0xFF` into a local before the if chain and use it in all three call sites, then recheck with try_local_repairs(compare=true).",
   "by": "claude-haiku-5",
@@ -18841,15 +18758,6 @@
   "score_before": 1540,
   "score_after": 1540,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
- },
- {
-  "function": "initDynamicSlot",
-  "text": "Not matched. Target has a $fp frame with args spilled (addiu $sp,-0x18; sw $a0..$a3 at 0x18..0x24($fp)), which looks like -O0 rather than the function's sn -O1 profile (best there 4557). Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g the best is 25: `register char *p = (char *)arg1; p + arg2 * 8` statement-expression (5 regalloc rows). Other kmc variants this session: block-local `register char *p = (char*)arg1 + arg2*8` 826; `p + (arg2 << 3)` 125; `register s32 q = arg2; p + (q << 3)` 125; `register s32 q = arg2; register char *p = ...; p + q*8` 32. Target wants arg2 copied to $a2 (move $a2,$a1) before sll into $a1, addu into $a0, then lw $a1,0x18($a0).\nkmc -O0 -g statement-expression variants (p+arg2*8; p+(arg2<<3); register q=arg2; register-ordering swap)\nbest 25 (original statement-expression); others 32-826; no 0-score",
-  "by": "claude-haiku-5",
-  "created_at": 1795942416.443925,
-  "score_before": 4777,
-  "score_after": 4777,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6661fcdbd67d5c669619a2dab79713d22c05eb9570c21504cf7b6e33a70ccd0a"
  },
  {
   "function": "drawCenteredGrid",
@@ -26137,15 +26045,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:28b635f39c6593bd593af7a9318139a69b54920768252268ce7f8413e43acf5c"
  },
  {
-  "function": "initDynamicSlot",
-  "text": "Target is unmistakably unoptimised-style (frame pointer, all four args spilled, redundant reloads). Best under gcc-2.7.2-kmc/sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O0 -g is score 115; the project's -O1 profile scores 4557 and cannot match this extent. Remaining diff after 115 is exactly one extra `move $a1,$a0` plus the load/store value register ($a0 instead of $a1); everything else matches. Winning C (use with -O0 -g): Rec { char p0[4]; s32 f4; char p8[0x3C]; s32 f44; s32 f48; char p4C[0x2C]; s32 *f78; s32 f7C; s32 f80; char p84[0x1A]; u16 f9E; char pA0[6]; u16 fA6; char pA8[8]; u16 fB0; char pB2[2]; }, Rec1 { char p0[0x10]; s32 f10; char p14[4]; s32 f18; }, final assignment `((Rec *)arg0)->f4 = ((Rec *)arg0)->f80 = ((Rec1 *)({ register char *p = (char *)arg1; p += arg2 * 8; p; }))->f18;`. Tried/rejected: plain casts/array subscripts (211), `arg2 << 3` (220/125), non-register statement-expression local (frame 0x20), function-scope register var ($s0, frame growth), block-scoped register pointer ($v0/$v1), reversed chain (stores swapped), other compilers (wrong global access), -O1/-O2, -fno-strength-reduce/-fno-peephole/-fno-inline/-mips2 (no change).",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1795980215.0957708,
-  "score_before": 4777,
-  "score_after": 4557,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6661fcdbd67d5c669619a2dab79713d22c05eb9570c21504cf7b6e33a70ccd0a"
- },
- {
   "function": "updateAttachedObjectPos",
   "text": "Best score 60 (99.6%; 2 reordered rows of 160). Only remaining diff: target orders `lw $a1,0x98($s0)` after `mflo $a0` and before `addu $a0,$a0,$s5`; current C emits `addu` first. Adding ANY new live local or splitting the 0x98 load into its own statement lengthens temp_a1's live range, pushes register pressure over the threshold, and changes every assigned register (scores 281-1010, frame -0x38, extra $s6). 12 flag variants and 6 other compilers gave no improvement. The diff has been reached by 2 agents / 7 times; likely a source-shape quirk. Keep the load embedded in the address expression; a solution must keep the live range short yet let sched2 place the load in the mflo slot.",
   "by": "opencode-hy4-flash-free-3",
@@ -26510,14 +26409,6 @@
   "score_before": 3610,
   "score_after": 3610,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:11ea39be90bf93ccdba2549251182933a7ccd5252357346da76fc6780fad77eb"
- },
- {
-  "function": "initDynamicSlot",
-  "text": "Target is genuine gcc-2.7.2-kmc -O0 -g code (frame-pointer prologue, every access reloaded from $fp) despite the -O1 profile in the brief. Judge variants with try_compiler(compiler='gcc-2.7.2-kmc', flags='-G0 -mips3 -mgp32 -mfp32 -O0 -g', source=...). Best -O0 score found: 115 with a statement expression using `p += arg2 * 8` for the final pointer; the `p + arg2 * 8` form scores 25 (5 pure regalloc diffs). Full 115 source (only last line differs from the 25 form):\n  s32 func_8008AEB8(void *); extern s32 D_800CCF50;\n  typedef struct { char p0[4]; s32 f4; char p8[0x3C]; s32 f44; s32 f48; char p4C[0x2C]; s32 *f78; s32 f7C; s32 f80; char p84[0x1A]; u16 f9E; char pA0[6]; u16 fA6; char pA8[8]; u16 fB0; char pB2[2]; } Rec;\n  typedef struct { char p0[0x10]; s32 f10; char p14[4]; s32 f18; } Rec1;\n  s32 func_8008B51C(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) { func_8008AEB8(arg0); ((Rec*)arg0)->fA6=(u16)arg2; ((Rec*)arg0)->f78=(s32*)arg1; ((Rec*)arg0)->f9E=(u16)arg3; ((Rec*)arg0)->fB0=(u16)arg4; ((Rec*)arg0)->f44=D_800CCF50++; ((Rec*)arg0)->f48=arg5; if(((Rec1*)arg1)->f10!=0){((Rec*)arg0)->f7C=((Rec1*)arg1)->f10;} ((Rec*)arg0)->f4=((Rec*)arg0)->f80=((Rec1*)({ register char *p=(char*)arg1; p+=arg2*8; p; }))->f18; return ((Rec*)arg0)->f44; }\nRemaining 115 diff: target has `addu $a0,$a0,$a1; lw $a1,0x18($a0); sw $a1,0x80($v1); sw $a1,4($v0)` while ours has an extra `move $a1,$a0` then `lw/sw $a0,...`. The dead copy occupies $a1 so the load lands in $a0. Everything before (including `move $a2,$a1; sll $a1,$a2,3`) matches. Tried and failed: plain arithmetic, <<, sizeof, u8*/s64*/Rec1* pointer types, register/non-register locals, void/comma/cast statement expressions, register index locals, moving the assignment inside the statement expression (changes allocation to v0/v1), -fno-peephole, gcc-2.8.1-pm and sn-n64-281 at -O0.\n\n[Released without compiling it once; notes not checked by a compile.] Target is gcc-2.7.2-kmc -O0 -g code; judge with try_compiler flags '-G0 -mips3 -mgp32 -mfp32 -O0 -g'. Best -O0 source (score 115) and remaining diff are in the function note. Saved candidate is the worse -O1 draft; start from the note's source.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1795982012.814271,
-  "score_before": 2818,
-  "score_after": 2818
  },
  {
   "function": "drawTextLine",
@@ -26987,14 +26878,6 @@
   "created_at": 1795984784.803731,
   "score_before": 16014,
   "score_after": 16014
- },
- {
-  "function": "initDynamicSlot",
-  "text": "Target is genuine gcc-2.7.2-kmc -O0 -g code (frame pointer, all accesses via $fp), NOT -O1 as its profile says. Judge with try_compiler(compiler='gcc-2.7.2-kmc', flags='-G0 -mips3 -mgp32 -mfp32 -O0 -g'); saved candidate c0078c58cadb is the -O1 draft (4557) and cannot match. Best -O0 source (score 15, 3 regalloc rows) is in get_function(section='brief'), 'Closer attempt under another compiler profile'. Remaining diff: target `lw $a1,0x18($a0); sw $a1,0x80($v1); sw $a1,4($v0)` vs ours same with $a0. Everything before (including `move $a2,$a1; sll $a1,$a2,3; addu $a0,$a0,$a1`) matches. Avoid locals: any local (even register) grows frame 0x18->0x20. Tried without effect (all stay 15 or worse): comma vs separate statement-expr result; s32*/u8*/char* p types; arg1 as char*/s8*; direct arg1+arg2*8 (211); <<3 (311); E8[arg2] (211); register value locals in stmt-expr (340); reversed chained assignment (25, store offsets swapped); volatile f18/f80; double cast; -fno-peephole/-fno-strength-reduce/-fno-expensive-optimizations; sn-n64-272-0001 -O0 -g; gcc-2.8.1-pm -O0 -g (840).\n\n[Released without compiling it once; notes not checked by a compile.] Hard -O0 regalloc wall: 3 rows left at score 15 after ~25 variants. Full detail in function note and search_notes. Need an exact -O0 result before suggest(compiler='gcc-2.7.2-kmc', flags='-G0 -mips3 -mgp32 -mfp32 -O0 -g') can save it. Inherited candidate is the -O1 draft; the score-15 source is in get_function(section='brief').",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795984804.585967,
-  "score_before": 2818,
-  "score_after": 2818
  },
  {
   "function": "updateRaceHudSlots",
@@ -27642,14 +27525,6 @@
   "score_before": 255,
   "score_after": 255,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:59f4cafd787ee9912288828d3909321725697900d1aff225555a57f3b0064fba"
- },
- {
-  "function": "initDynamicSlot",
-  "text": "Profile probe: this saved C scores 15 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (another optimisation level of its compiler), 4557 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1795990025.600536,
-  "score_before": 4557,
-  "score_after": 15
  },
  {
   "function": "stringsEqualUpTo",
@@ -55775,5 +55650,130 @@
   "score_before": 135,
   "score_after": 135,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:ccbe24a27a8f044dde26cba034f560060b629f083030db7ff63e6534a61a7e83"
+ },
+ {
+  "function": "initDynamicSlot",
+  "text": "This target is genuine gcc-2.7.2-kmc -O0 -g code despite the recorded -O1 profile (frame-pointer prologue, every access reloaded from $fp). Best known C is the struct-cast version scoring 25 at -O0; the current saved candidate (score 2818 at -O1) is a different, much worse form. Full 25-score source:\ns32 func_8008AEB8(void *); extern s32 D_800CCF50;\ntypedef struct { char p0[4]; s32 f4; char p8[0x3C]; s32 f44; s32 f48; char p4C[0x2C]; s32 *f78; s32 f7C; s32 f80; char p84[0x1A]; u16 f9E; char pA0[6]; u16 fA6; char pA8[8]; u16 fB0; char pB2[2]; } Rec;\ntypedef struct { char p0[0x10]; s32 f10; char p14[4]; s32 f18; } Rec1;\ns32 func_8008B51C(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {\n func_8008AEB8(arg0);\n ((Rec *)arg0)->fA6 = (u16)arg2; ((Rec *)arg0)->f78 = (s32 *)arg1;\n ((Rec *)arg0)->f9E = (u16)arg3; ((Rec *)arg0)->fB0 = (u16)arg4;\n ((Rec *)arg0)->f44 = D_800CCF50++; ((Rec *)arg0)->f48 = arg5;\n if (((Rec1 *)arg1)->f10 != 0) { ((Rec *)arg0)->f7C = ((Rec1 *)arg1)->f10; }\n ((Rec *)arg0)->f4 = ((Rec *)arg0)->f80 = ((Rec1 *)({ register char *p = (char *)arg1; p + arg2 * 8; }))->f18;\n return ((Rec *)arg0)->f44; }\nOnly 5 register differences remain under -O0: target `sll $a1,$a2,3; addu $a0,$a0,$a1; lw $a1,0x18($a0); sw $a1,...` vs ours `sll $a3,$a2,3; addu $a1,$a0,$a3; lw $a0,0x18($a1); sw $a0,...`. Many source/flag variants tried (plain arithmetic, <<, sizeof, u8*, void*, register locals, IDO/SN64 compilers, -fno-* flags) all stay at 25 or worse.\n\n[Released without compiling it once; notes not checked by a compile.] Target is genuine KMC -O0 -g code despite recorded -O1 profile. Best C is in get_function(section='brief') (score 25 at -O0). Remaining diff is 5 regalloc rows in final pointer chain (target sll $a1,$a2,3 / lw $a1,0x18($a0) vs ours $a3/$a0). 14+ source, flag and compiler variants all scored 25 or worse. suggest() refuses until exact.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795901507.728283,
+  "score_before": 2818,
+  "score_after": 2818
+ },
+ {
+  "function": "initDynamicSlot",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g the handoff's struct-cast source scores 25 (99.6%, not a match). The 5 remaining diffs are all register allocation: the target computes `sll $a1,$a2,3; addu $a0,$a0,$a1` and loads `0x18($a0)` into $a1, while mine uses $a3 for the shift and $a1 for the sum. A variant that splits the pointer into a separate `char *p; p = p + arg2*8;` statement scored 1057 and changed the frame to 0x20 with extra stack traffic, so I did not keep it. Next step: keep the score-25 source and try_local_repairs on the register rows only, e.g. by staging arg1 into a block-local `char *p = (char *)arg1;` before the `arg2*8` add, without introducing a separate temporary for the shift.",
+  "by": "claude-haiku-6",
+  "created_at": 1795917128.583189,
+  "score_before": 2818,
+  "score_after": 2818
+ },
+ {
+  "function": "initDynamicSlot",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best measured remains 25 (99.6%) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g, with the handoff's struct-cast source, which has 5 register-only differences: the target computes `sll $a1,$a2,3; addu $a0,$a0,$a1; lw $a1,0x18($a0)` and our allocation differs. Tried this session: a local `Rec1 *e` for the arg1+arg2*8 element (857, worse: frame grows to 0x20); `(char*)arg1 + arg2*8` inline in the f4/f80 store (211, 96.5%, worse). Next step: start from the 25 source and try the element address as `arg1 + arg2*8` with the sum kept in arg0 (a register-only change) via try_local_repairs; do not add locals, since they change the frame.",
+  "by": "claude-haiku-1",
+  "created_at": 1795918052.722656,
+  "score_before": 2818,
+  "score_after": 2818
+ },
+ {
+  "function": "initDynamicSlot",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session 2 (haiku-4): the target is -O0 style (fp frame, every arg reloaded from the stack, frame 0x18). Under the function's project profile (-O1) the saved C scores 2818, so the project flag set looks wrong for this function. Under try_compiler gcc-2.7.2-kmc \"-G0 -mips3 -mgp32 -mfp32 -O0 -g\" the brief's struct-cast source (the one with `({ register char *p = ...; p + arg2 * 8; })`) scores 25 (99.6%), with 5 register-only diffs: target does `sll $a1,$a2,3; addu $a0,$a0,$a1; lw $a1,0x18($a0)` (uses a2 as the index copy), we use $a3 for the shift. Tried: a separate `s32 idx = arg2*8` local: 677 (adds a stack slot, frame 0x20 vs 0x18: worse). Next step: under -O0, find the expression form that makes GCC keep `arg2` in $a2 (e.g. `s32 idx = arg2;` before the stores, or reading arg2 through a `register` local) and avoid the extra shift temp; and check with search_flags whether the project's profile should be -O0 for this unit before continuing regalloc work.",
+  "by": "claude-haiku-4",
+  "created_at": 1795919007.279579,
+  "score_before": 2818,
+  "score_after": 2818
+ },
+ {
+  "function": "initDynamicSlot",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Target is gcc-2.7.2-kmc -O0 -g code (fp frame, 0x18) despite recorded -O1 profile. Best known under -O0 remains the brief's struct-cast source with `({ register char *p = (char *)arg1; p + arg2 * 8; })` = score 25 (5 regalloc rows). This session tried 12 more statement-expression/register variants via try_compiler; one improved the instruction prefix to exact: `({ register char *p = (char *)arg1; p += arg2 * 8; p; })` scores 115 with only 4 differing rows (extra `move $a1,$a0`, then target `lw $a1,0x18($a0)` vs ours `lw $a0,0x18($a0)` and two stores). Tried: register s32 v declared before/after p, Rec1* typed p, `(void*)p`, `*(s32*)((char*)p+0x18)`, s32* p with `p += arg2*2`, sizeof(Rec1) stride, -fno-omit-frame-pointer: all 115 or worse. Project -O1 profile still scores 2818 for all these; need suggest() once exact under -O0.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795923244.007242,
+  "score_before": 2818,
+  "score_after": 2818
+ },
+ {
+  "function": "initDynamicSlot",
+  "text": "Target is -O0-style (fp frame 0x18, all args reloaded from stack) despite the recorded gcc-2.7.2-kmc -O1 -g profile; compile_and_diff under -O1 scores 2818/4777. Under try_compiler with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g the struct-cast source scores 25, and replacing the final value expression with `({ register char *p = (char *)arg1; p += arg2 * 8; p; })` gives score 115 with prefix exact. Remaining diff is only: extra `move $a1,$a0` after `addu $a0,$a0,$a1`, then target has `lw $a1,0x18($a0); sw $a1,0x80($v1); sw $a1,4($v0)` while ours has `lw $a0,0x18($a0); sw $a0,...`. Tried without success: p + arg2*8 (score 25), plain expression (211, arg2 loaded first), arg2<<3 (311), register s32 v locals inside statement expression (240/330), function-level register locals (frame grows to 0x20), -fno-strength-reduce and -fno-defer-pop (no change), m2c void* index form (471). No ordinary local may be added: frame must stay 0x18.\nStatement-expression pointer variants under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g: `p + arg2*8` -> 25, `p += arg2*8; p` -> 115 (address path exact, only final load/move differs). Also tried register value temporaries, casts and flag variants; all 115 or worse.\nBest -O0 source is score 115 with `((Rec *)arg0)->f4 = ((Rec *)arg0)->f80 = ((Rec1 *)({ register char *p = (char *)arg1; p += arg2 * 8; p; }))->f18;`; target wants `lw $a1,0x18($a0)` and no `move $a1,$a0`.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795924489.712699,
+  "score_before": 4777,
+  "score_after": 4777,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6661fcdbd67d5c669619a2dab79713d22c05eb9570c21504cf7b6e33a70ccd0a"
+ },
+ {
+  "function": "initDynamicSlot",
+  "text": "Under the function's own -O1 profile, the statement-expression source scores 4777 (worse than saved 4557, and the saved best is from a different source). Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g, the statement-expression source gives 25 (5 regalloc only, frame matches). Tried under -O0: (a) a `register char *p` local assigned on its own line -> 1070 (adds s0 save, frame 0x20); (b) inline `((Rec1*)((char*)arg1 + arg2*8))->f18` -> 211; (c) extra `s32 idx = arg2` -> 255 (frame 0x20). Any extra local grows the frame; the target needs frame 0x18 with ra at 0x14, fp at 0x10.\nNext step: keep the statement-expression source at -O0 and find a form that copies arg2 into a register without adding a stack local (e.g. a u32 cast of arg2 inside the expression), then check it with try_compiler.",
+  "by": "claude-haiku-7",
+  "created_at": 1795930326.880728,
+  "score_before": 4777,
+  "score_after": 4777,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6661fcdbd67d5c669619a2dab79713d22c05eb9570c21504cf7b6e33a70ccd0a"
+ },
+ {
+  "function": "initDynamicSlot",
+  "text": "No match. Best under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g is the statement-expression pointer source (score 25; only 5 regalloc diffs: target computes arg2*8 into $a1 via `sll $a1,$a2,3; addu $a0,$a0,$a1; lw $a1,0x18($a0)`, ours uses $a3 for the shift). Tried under that profile and worse: separate Rec1* local (311), (char*)arg1+((u32)arg2<<3) (857, frame differs), `register s32 idx` local (479), statement expr with `register s32 n = arg2` (125, extra move $a2,$a0). Own -O1 profile is far off (4777 for the `(arg2 << 3)` variant; saved best 4557 stays). Next step: under -O0 -g keep the frame free of non-register locals and try `p = (char*)arg1 + (arg2 << 3)` inside the statement expression with try_compiler (not compile_and_diff, which uses the -O1 profile).",
+  "by": "claude-haiku-3",
+  "created_at": 1795931357.654331,
+  "score_before": 4777,
+  "score_after": 4777,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6661fcdbd67d5c669619a2dab79713d22c05eb9570c21504cf7b6e33a70ccd0a"
+ },
+ {
+  "function": "initDynamicSlot",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g: best is score 25 with the `register char *p = (char *)arg1; p + arg2 * 8` statement-expression (5 regalloc diffs only). Without `register` it is 264; a separate `t` local gives 1207 (adds a stack slot the target lacks); `arg2 << 3` inside the register expr gives 125 (target has an extra `move $a2,$a1` that is missing there); adding `register s32 k = arg2` or `(u32)arg2 << 3` also gives 125. Target allocation: arg2 reloaded to $a1, copied to $a2, shifted into $a1, addu into $a0 (pointer), then lw $a1,0x18($a0). Next step: try a source where arg2 is copied to a temporary before the fA6 store, or try the function's own -O1 profile with the statement-expression form.",
+  "by": "claude-haiku-8",
+  "created_at": 1795932352.801396,
+  "score_before": 2818,
+  "score_after": 2818
+ },
+ {
+  "function": "initDynamicSlot",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g is score 25 (re-verified): the `register char *p = (char *)arg1; p + arg2 * 8` statement-expression source. Only 5 regalloc diffs remain: target does `sll $a1,$a2,3; addu $a0,$a0,$a1; lw $a1,0x18($a0)`, ours shifts into $a3. Tried: `register s32 q = arg2*8` in the expression: score 135 (adds a move). Earlier notes: separate local `t` gives 1207 (extra stack slot), `arg2 << 3` inside gives 125. Next step: declare the register pointer before the earlier stores, or move the f4/f80 store into a separate statement, to change which temp lives in $a1/$a0.",
+  "by": "claude-haiku-2",
+  "created_at": 1795941438.8877,
+  "score_before": 2818,
+  "score_after": 2818
+ },
+ {
+  "function": "initDynamicSlot",
+  "text": "Not matched. Target has a $fp frame with args spilled (addiu $sp,-0x18; sw $a0..$a3 at 0x18..0x24($fp)), which looks like -O0 rather than the function's sn -O1 profile (best there 4557). Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g the best is 25: `register char *p = (char *)arg1; p + arg2 * 8` statement-expression (5 regalloc rows). Other kmc variants this session: block-local `register char *p = (char*)arg1 + arg2*8` 826; `p + (arg2 << 3)` 125; `register s32 q = arg2; p + (q << 3)` 125; `register s32 q = arg2; register char *p = ...; p + q*8` 32. Target wants arg2 copied to $a2 (move $a2,$a1) before sll into $a1, addu into $a0, then lw $a1,0x18($a0).\nkmc -O0 -g statement-expression variants (p+arg2*8; p+(arg2<<3); register q=arg2; register-ordering swap)\nbest 25 (original statement-expression); others 32-826; no 0-score",
+  "by": "claude-haiku-5",
+  "created_at": 1795942416.443925,
+  "score_before": 4777,
+  "score_after": 4777,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6661fcdbd67d5c669619a2dab79713d22c05eb9570c21504cf7b6e33a70ccd0a"
+ },
+ {
+  "function": "initDynamicSlot",
+  "text": "Target is unmistakably unoptimised-style (frame pointer, all four args spilled, redundant reloads). Best under gcc-2.7.2-kmc/sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O0 -g is score 115; the project's -O1 profile scores 4557 and cannot match this extent. Remaining diff after 115 is exactly one extra `move $a1,$a0` plus the load/store value register ($a0 instead of $a1); everything else matches. Winning C (use with -O0 -g): Rec { char p0[4]; s32 f4; char p8[0x3C]; s32 f44; s32 f48; char p4C[0x2C]; s32 *f78; s32 f7C; s32 f80; char p84[0x1A]; u16 f9E; char pA0[6]; u16 fA6; char pA8[8]; u16 fB0; char pB2[2]; }, Rec1 { char p0[0x10]; s32 f10; char p14[4]; s32 f18; }, final assignment `((Rec *)arg0)->f4 = ((Rec *)arg0)->f80 = ((Rec1 *)({ register char *p = (char *)arg1; p += arg2 * 8; p; }))->f18;`. Tried/rejected: plain casts/array subscripts (211), `arg2 << 3` (220/125), non-register statement-expression local (frame 0x20), function-scope register var ($s0, frame growth), block-scoped register pointer ($v0/$v1), reversed chain (stores swapped), other compilers (wrong global access), -O1/-O2, -fno-strength-reduce/-fno-peephole/-fno-inline/-mips2 (no change).",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1795980215.0957708,
+  "score_before": 4777,
+  "score_after": 4557,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6661fcdbd67d5c669619a2dab79713d22c05eb9570c21504cf7b6e33a70ccd0a"
+ },
+ {
+  "function": "initDynamicSlot",
+  "text": "Target is genuine gcc-2.7.2-kmc -O0 -g code (frame-pointer prologue, every access reloaded from $fp) despite the -O1 profile in the brief. Judge variants with try_compiler(compiler='gcc-2.7.2-kmc', flags='-G0 -mips3 -mgp32 -mfp32 -O0 -g', source=...). Best -O0 score found: 115 with a statement expression using `p += arg2 * 8` for the final pointer; the `p + arg2 * 8` form scores 25 (5 pure regalloc diffs). Full 115 source (only last line differs from the 25 form):\n  s32 func_8008AEB8(void *); extern s32 D_800CCF50;\n  typedef struct { char p0[4]; s32 f4; char p8[0x3C]; s32 f44; s32 f48; char p4C[0x2C]; s32 *f78; s32 f7C; s32 f80; char p84[0x1A]; u16 f9E; char pA0[6]; u16 fA6; char pA8[8]; u16 fB0; char pB2[2]; } Rec;\n  typedef struct { char p0[0x10]; s32 f10; char p14[4]; s32 f18; } Rec1;\n  s32 func_8008B51C(void *arg0, void *arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) { func_8008AEB8(arg0); ((Rec*)arg0)->fA6=(u16)arg2; ((Rec*)arg0)->f78=(s32*)arg1; ((Rec*)arg0)->f9E=(u16)arg3; ((Rec*)arg0)->fB0=(u16)arg4; ((Rec*)arg0)->f44=D_800CCF50++; ((Rec*)arg0)->f48=arg5; if(((Rec1*)arg1)->f10!=0){((Rec*)arg0)->f7C=((Rec1*)arg1)->f10;} ((Rec*)arg0)->f4=((Rec*)arg0)->f80=((Rec1*)({ register char *p=(char*)arg1; p+=arg2*8; p; }))->f18; return ((Rec*)arg0)->f44; }\nRemaining 115 diff: target has `addu $a0,$a0,$a1; lw $a1,0x18($a0); sw $a1,0x80($v1); sw $a1,4($v0)` while ours has an extra `move $a1,$a0` then `lw/sw $a0,...`. The dead copy occupies $a1 so the load lands in $a0. Everything before (including `move $a2,$a1; sll $a1,$a2,3`) matches. Tried and failed: plain arithmetic, <<, sizeof, u8*/s64*/Rec1* pointer types, register/non-register locals, void/comma/cast statement expressions, register index locals, moving the assignment inside the statement expression (changes allocation to v0/v1), -fno-peephole, gcc-2.8.1-pm and sn-n64-281 at -O0.\n\n[Released without compiling it once; notes not checked by a compile.] Target is gcc-2.7.2-kmc -O0 -g code; judge with try_compiler flags '-G0 -mips3 -mgp32 -mfp32 -O0 -g'. Best -O0 source (score 115) and remaining diff are in the function note. Saved candidate is the worse -O1 draft; start from the note's source.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1795982012.814271,
+  "score_before": 2818,
+  "score_after": 2818
+ },
+ {
+  "function": "initDynamicSlot",
+  "text": "Target is genuine gcc-2.7.2-kmc -O0 -g code (frame pointer, all accesses via $fp), NOT -O1 as its profile says. Judge with try_compiler(compiler='gcc-2.7.2-kmc', flags='-G0 -mips3 -mgp32 -mfp32 -O0 -g'); saved candidate c0078c58cadb is the -O1 draft (4557) and cannot match. Best -O0 source (score 15, 3 regalloc rows) is in get_function(section='brief'), 'Closer attempt under another compiler profile'. Remaining diff: target `lw $a1,0x18($a0); sw $a1,0x80($v1); sw $a1,4($v0)` vs ours same with $a0. Everything before (including `move $a2,$a1; sll $a1,$a2,3; addu $a0,$a0,$a1`) matches. Avoid locals: any local (even register) grows frame 0x18->0x20. Tried without effect (all stay 15 or worse): comma vs separate statement-expr result; s32*/u8*/char* p types; arg1 as char*/s8*; direct arg1+arg2*8 (211); <<3 (311); E8[arg2] (211); register value locals in stmt-expr (340); reversed chained assignment (25, store offsets swapped); volatile f18/f80; double cast; -fno-peephole/-fno-strength-reduce/-fno-expensive-optimizations; sn-n64-272-0001 -O0 -g; gcc-2.8.1-pm -O0 -g (840).\n\n[Released without compiling it once; notes not checked by a compile.] Hard -O0 regalloc wall: 3 rows left at score 15 after ~25 variants. Full detail in function note and search_notes. Need an exact -O0 result before suggest(compiler='gcc-2.7.2-kmc', flags='-G0 -mips3 -mgp32 -mfp32 -O0 -g') can save it. Inherited candidate is the -O1 draft; the score-15 source is in get_function(section='brief').",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795984804.585967,
+  "score_before": 2818,
+  "score_after": 2818
+ },
+ {
+  "function": "initDynamicSlot",
+  "text": "Profile probe: this saved C scores 15 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (another optimisation level of its compiler), 4557 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1795990025.600536,
+  "score_before": 4557,
+  "score_after": 15
  }
 ]
