@@ -30,12 +30,12 @@ extern M2C_UNK D_800CE54C;
 extern s32 raceHudBase;
 extern s32 D_80108228;
 
-void func_800FCAD4_code_800F784C(s32 arg0, s16 arg1) {
-    M2C_UNK sp10;
+/* Draws the race result screen when it is in state 3 (rank panel, labels, blinking prompt) and acts on the player's menu choice. */ void updateRaceResultMenu(s32 screenState, s16 rankPanelOffset) {
+    M2C_UNK raceResult;
 
-    if (arg0 == 3) {
+    if (screenState == 3) {
         drawHudText(getHudString(0x3D), raceHudBase + 0x1AC, 0);
-        drawRaceRankPanel(3, arg1);
+        drawRaceRankPanel(3, rankPanelOffset);
         if (updateBlinkPhase() != 0) {
             sprintf(raceHudBase + 6, &D_800CE54C, D_80108228, getRacerName(0));
             drawHudText(raceHudBase + 6, raceHudBase + 0x30C, 0);
@@ -46,7 +46,7 @@ void func_800FCAD4_code_800F784C(s32 arg0, s16 arg1) {
             drawHudText(getHudString(0x3E), raceHudBase + 0x18C, 0);
         }
         if (updateRaceMenuChoice(0) & 0xFF) {
-            if (checkPlayerRaceResult(&sp10) & 0xFF) {
+            if (checkPlayerRaceResult(&raceResult) & 0xFF) {
                 func_800F7B2C_code_800F784C();
                 return;
             }

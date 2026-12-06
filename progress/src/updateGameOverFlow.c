@@ -11,7 +11,7 @@ s32 updateRaceEndHud(s32, s16, s16);
 s32 func_800FA810_code_800F784C(s32, s16, s16);
 s32 func_800FBB68_code_800F784C(s32, s16, s16);
 s32 updateRaceCountdownHud(s32, s16, s16);
-s32 func_800FCAD4_code_800F784C(s32, s16, s16);
+s32 updateRaceResultMenu(s32, s16, s16);
 s32 updateRaceTimeDisplay(s32, s16, s16);
 s32 func_800FCED0_code_800F784C(s32, s16, s16);
 s32 updateRaceEndPrompt(s32, s32, s16);
@@ -202,7 +202,7 @@ extern u16 D_8010824A;
       switch (playerType)
       {
         case 1:
-          func_800FCAD4_code_800F784C(menuState, inputFade, otherInputFade);
+          updateRaceResultMenu(menuState, inputFade, otherInputFade);
           break;
 
         case 8:
