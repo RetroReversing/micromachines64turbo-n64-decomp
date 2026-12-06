@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK playSfx(M2C_UNK);                     /* extern */
 
-void func_800598FC(void) {
+/* Plays sound effect index 7; called through a table, so its game-side use is not yet known. */ void playSfxIndex7(void) {
     playSfx(7);
 }
