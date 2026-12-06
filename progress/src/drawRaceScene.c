@@ -15,7 +15,7 @@ s32 func_8005C894();
 s32 func_8005D6A0();
 s32 func_8005DE68();
 s32 func_8005F73C();
-s32 func_8006DB14();
+s32 drawSpriteBand();
 s32 drawObjectsInDepthRange();
 s32 drawPositionMarkers();
 s32 drawRaceTrackTilemap();
@@ -83,7 +83,7 @@ advance:
              entryIndex++;
         } while ((u32) (drawnCount & 0xFF) < (u8) drawListCount);
     }
-    func_8006DB14((s16) (u16) arg0, (s16) (u16) arg1);
+    drawSpriteBand((s16) (u16) arg0, (s16) (u16) arg1);
     if (!(arg2))
     {
         drawObjectsInDepthRange((s16) (u16) arg0, (s16) (u16) arg1);
