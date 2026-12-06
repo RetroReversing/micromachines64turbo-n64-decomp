@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 playSfxAtPosition();
 s32 updateRaceObjectCatchUp();
 s32 func_8005FE90();
-s32 func_800D4FB0();
+s32 stepProjectile();
 s32 func_800D5600();
 s32 func_800D610C();
 s32 func_800D9C6C();
@@ -25,7 +25,7 @@ void func_800D6040(void *arg0) {
     s32 temp_s0;
 
     temp_s0 = arg0 + 0x10;
-    if ((func_800D4FB0(arg0, sp18, 1, 0) & 0xFF) || (M2C_FIELD(arg0, s16 *, 0x3C) != 0)) {
+    if ((stepProjectile(arg0, sp18, 1, 0) & 0xFF) || (M2C_FIELD(arg0, s16 *, 0x3C) != 0)) {
         playSfxAtPosition(0x13, 0, 0x80, (arg0 + 0x10));
         func_8005FE90(M2C_FIELD(arg0, s32 *, 0x10), M2C_FIELD(arg0, s32 *, 0x14), M2C_FIELD(arg0, s32 *, 0x18), 0xC8, 1);
         do { do { do { func_800D610C((arg0 + 0x10));

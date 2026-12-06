@@ -2,7 +2,7 @@ s32 playSfxAtPosition();
 s32 steerRaceObjectsToward();
 s32 respawnCarOnTrack();
 s32 func_8005FE90();
-s32 func_800D4FB0();
+s32 stepProjectile();
 s32 func_800D5600();
 s32 func_800D610C();
 extern s32 raceObjectCount;
@@ -22,7 +22,7 @@ void updateProjectileHits(void *projectile) {
     s32 dz;
     void *racer;
 
-    func_800D4FB0(projectile, hitInfo, 1, 1);
+    stepProjectile(projectile, hitInfo, 1, 1);
     hit = 0;
     racerIndex = 0;
     if (raceObjectCount > 0) {

@@ -1,6 +1,6 @@
 s32 playSfxAtPosition(s32, s32, s32, void *);
 s32 func_800603A8(s16, s16, s16, s32);
-s32 func_800D4FB0(void *, s32 *, s32, s32);
+s32 stepProjectile(void *, s32 *, s32, s32);
 s32 func_800D69B0(void *);
 void func_800D6A90(void *arg0)
 {
@@ -20,7 +20,7 @@ void func_800D6A90(void *arg0)
       *((s32 *) (((char *) arg0) + 0x64)) = 0;
     }
   }
-  if (func_800D4FB0(arg0, sp10, 1, 1) & 0xFF)
+  if (stepProjectile(arg0, sp10, 1, 1) & 0xFF)
   {
     *((s32 *) (((char *) (*((s32 **) (((char *) arg0) + 0x58)))) + 0x68)) = *((s32 *) (sp10 + 0x14));
   }
