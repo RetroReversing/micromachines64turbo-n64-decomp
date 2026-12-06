@@ -275,8 +275,13 @@ void func_80067540(void *arg0) {
                     sp20[0] = M2C_FIELD(var_s1, u16 *, 0) + D_8011EB50;
                     sp20[1] = M2C_FIELD(var_s1, u16 *, 2) + D_8011EB52;
                     sp20[2] = M2C_FIELD(var_s1, u16 *, 4) + 0x3F;
-                    temp_s2 = M2C_FIELD(M2C_FIELD(&renderState, M2C_UNK **, 0), s32 *, 0x1130C);
-                    M2C_FIELD(M2C_FIELD(&renderState, M2C_UNK **, 0), s32 *, 0x1130C) = (s32) (temp_s2 + 0x40);
+                    {
+                        #undef gfxCursor
+                        M2C_UNK *state = M2C_FIELD(&gfxCursor, M2C_UNK **, 0x1C);
+                        #define gfxCursor (*(void **)((char *)&renderState - 0x1C))
+                        temp_s2 = M2C_FIELD(state, s32 *, 0x1130C);
+                        M2C_FIELD(state, s32 *, 0x1130C) = temp_s2 + 0x40;
+                    }
                     temp_s0 = osVirtualToPhysical(temp_s2);
                     temp_s0_2 = (temp_s0 - osVirtualToPhysical((s32) M2C_FIELD(&renderState, M2C_UNK **, 0))) + 0x01000000;
                     buildQuadVertices(sp20, &sp18, 0x4B, 0x40, (void *) temp_s2);
@@ -395,8 +400,13 @@ void func_80067540(void *arg0) {
                     sp20[0] = M2C_FIELD(var_s1_3, u16 *, 0);
                     sp20[1] = M2C_FIELD(var_s1_3, u16 *, 2);
                     sp20[2] = M2C_FIELD(var_s1_3, u16 *, 4);
-                    temp_s2_2 = M2C_FIELD(M2C_FIELD(&renderState, M2C_UNK **, 0), s32 *, 0x1130C);
-                    M2C_FIELD(M2C_FIELD(&renderState, M2C_UNK **, 0), s32 *, 0x1130C) = (s32) (temp_s2_2 + 0x40);
+                    {
+                        #undef gfxCursor
+                        M2C_UNK *state = M2C_FIELD(&gfxCursor, M2C_UNK **, 0x1C);
+                        #define gfxCursor (*(void **)((char *)&renderState - 0x1C))
+                        temp_s2_2 = M2C_FIELD(state, s32 *, 0x1130C);
+                        M2C_FIELD(state, s32 *, 0x1130C) = temp_s2_2 + 0x40;
+                    }
                     temp_s0_3 = osVirtualToPhysical(temp_s2_2);
                     temp_s0_4 = (temp_s0_3 - osVirtualToPhysical((s32) M2C_FIELD(&renderState, M2C_UNK **, 0))) + 0x01000000;
                     temp_fv0 = (s32) ((f32) (s16) sp20[0] + (M2C_FIELD(var_s1_3, f32 *, 0x10) * temp_fs0_2));
@@ -439,8 +449,13 @@ void func_80067540(void *arg0) {
                     sp20[0] = M2C_FIELD(var_s1_4, u16 *, 0);
                     sp20[1] = M2C_FIELD(var_s1_4, u16 *, 2);
                     sp20[2] = M2C_FIELD(var_s1_4, u16 *, 4);
-                    temp_s2_3 = M2C_FIELD(M2C_FIELD(&renderState, M2C_UNK **, 0), s32 *, 0x1130C);
-                    M2C_FIELD(M2C_FIELD(&renderState, M2C_UNK **, 0), s32 *, 0x1130C) = (s32) (temp_s2_3 + 0x40);
+                    {
+                        #undef gfxCursor
+                        M2C_UNK *state = M2C_FIELD(&gfxCursor, M2C_UNK **, 0x1C);
+                        #define gfxCursor (*(void **)((char *)&renderState - 0x1C))
+                        temp_s2_3 = M2C_FIELD(state, s32 *, 0x1130C);
+                        M2C_FIELD(state, s32 *, 0x1130C) = temp_s2_3 + 0x40;
+                    }
                     temp_s0_5 = osVirtualToPhysical(temp_s2_3);
                     temp_s0_6 = (temp_s0_5 - osVirtualToPhysical((s32) M2C_FIELD(&renderState, M2C_UNK **, 0))) + 0x01000000;
                     temp_fv0_3 = (s32) ((f32) (s16) sp20[0] + ((M2C_FIELD(var_s1_4, f32 *, 0x10) * temp_fs1_2) + D_800271BC));

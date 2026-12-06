@@ -1,7 +1,7 @@
 s32 getHudSlotValue(u8);
 s32 setHudElementPos(u16 *, s16, s16);
 s32 func_8022489C_code_80222D60(u16 *, s16, s16);
-s32 func_80225150_code_80222D60(u16);
+s32 getRacerInputMode(u16);
 extern u16 D_800BBC04;
 extern u16 D_800BBC44;
 extern u16 D_800BBDFC;
@@ -68,7 +68,7 @@ int func_80225A84_code_80222D60(void)
         block_17:
         *((u16 *) (((s8 *) __base_D_800BBE04) + (-8))) = getHudSlotValue(*((u8 *) (((s8 *) __base_D_800BBE04) + 0x0)));
 
-        if (func_80225150_code_80222D60(*((u16 *) (((s8 *) __base_D_800BBE04) + (-6)))) == 2)
+        if (getRacerInputMode(*((u16 *) (((s8 *) __base_D_800BBE04) + (-6)))) == 2)
         {
           var_a2 = 0x30 - (*((u16 *) (((s8 *) __base_D_800BBE04) + (-8))));
           setHudElementPos(&D_800BBC04, 0, var_a2);
@@ -112,7 +112,7 @@ int func_80225A84_code_80222D60(void)
     block_23:
     __base_D_800BBE04 = &D_800BBE04;
     temp_s2 = getHudSlotValue(*(u8 *)__base_D_800BBE04);
-    if (func_80225150_code_80222D60(*(u16 *)((s8 *)__base_D_800BBE04 - 6)) == 2) {
+    if (getRacerInputMode(*(u16 *)((s8 *)__base_D_800BBE04 - 6)) == 2) {
       setHudElementPos((u16 *)(__base_D_800BBE04 - 0x80), (s16) temp_s2, 0x30);
       return var_s3;
     }

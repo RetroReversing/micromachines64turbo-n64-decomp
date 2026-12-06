@@ -2,7 +2,7 @@ void copyString(void *, void *);
 void startMenuAnim(void *, s32, s32, s32, s32, s32, s32);
 u8 func_80068578(s32);
 s32 getHudString(s32);
-s32 func_80225150_code_80222D60(u16);
+s32 getRacerInputMode(u16);
 s32 getRacerSetupIndex(u16);
 void addRaceEntry(s32);
 void pushMenuSelection();
@@ -28,7 +28,7 @@ void confirmPlayerSelect(void) {
     u8 carIndex2;
     u32 slotMask;
 
-    action = func_80225150_code_80222D60(*(u16 *)&selectCursor[0]);
+    action = getRacerInputMode(*(u16 *)&selectCursor[0]);
     value = getRacerSetupIndex(*(u16 *)&selectCursor[0]);
     if (action == 2) {
         pushMenuSelection(6);

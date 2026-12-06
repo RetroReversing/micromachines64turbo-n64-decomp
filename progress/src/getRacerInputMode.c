@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 extern void *gameState;
 
-u32 func_80225150_code_80222D60(s32 arg0) {
+u32 getRacerInputMode(s32 arg0) {
     if (arg0 == M2C_FIELD(gameState, u8 *, 0x85)) {
         return 2U;
     }

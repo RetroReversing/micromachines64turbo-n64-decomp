@@ -5,7 +5,7 @@ s8 *getHudString(s32);
 s32 func_800EABB0(s32, s32, s32, s32);
 s32 drawMenuCursor(s8 *, void *, s32);
 s32 drawPulsingHighlight(void *, u8, s32);
-s32 func_80225150_code_80222D60(u16);
+s32 getRacerInputMode(u16);
 s32 getRacerSetupIndex(s32);
 s32 func_80225A84_code_80222D60(void);
 s32 drawRaceStandingsEntry(s32, s16, s32, f32, f32, f32, s32);
@@ -120,7 +120,7 @@ s32 drawRaceStandings(void) {
                 }
         }
     } else {
-    caseKind = func_80225150_code_80222D60(*((u16 *)((s8 *)&selectCursor)));
+    caseKind = getRacerInputMode(*((u16 *)((s8 *)&selectCursor)));
     if (caseKind == 1) goto table_case;
     switch (caseKind)
     {
