@@ -7977,15 +7977,6 @@
   "score_after": 1900
  },
  {
-  "function": "drawRaceTimeHud",
-  "text": "Not matched. Saved best (score 255, revision 06d31907dfda37bba1fa) is an m2c-style display-list writer using `__base_D_800AD1E4` pointer stores; it is the best starting point. My rewrite (plain b/flag locals, 6995) is worse: the target's display-list order and register use (move $a3,$a1 / move $s3,$a3 / sll $a1,$a3,0x10) differ. Note: my first compile in this claim used a stub by mistake (21600); the saved best was restored after that. Next step: start from the saved best, and try register-only repairs with try_local_repairs on the `flag`/`temp_s0` lifetimes so that the arg1 chain uses the target's $a3 and $s3 assignments.",
-  "by": "claude-haiku-1",
-  "created_at": 1795915333.958333,
-  "score_before": 21600,
-  "score_after": 6995,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2c91e82d5ee1f63aef1d1e35dda17ff409f8ac102a3150c0f683fc17c676848d"
- },
- {
   "function": "func_8006C348",
   "text": "Stopping for this session at low effort. Saved best is the m2c draft (415, revision e7d48fd735adc6bfa8d1). Typed rewrite 1061 and local-constant variant 1651 are both worse. The target keeps the compare constants and the D_800C2E64 and D_800BEFD0 addresses in callee-saved registers before the loop; the next agent should try pointer locals for those addresses before the do-while loop.\ntyped rewrite; local compare constants (k3/k21/k18)\n1061 and 1651, both worse than saved_best 415",
   "by": "claude-haiku-6",
@@ -17816,15 +17807,6 @@
   "score_after": 3335
  },
  {
-  "function": "drawRaceTimeHud",
-  "text": "Candidate revision 06d31907dfda37bba1fa scores 255 (98.8%). The only remaining diff is register allocation: the target keeps the arg1 value in $s3 (move $a3,$a1; move $s3,$a3) and the __repair_phase_storage_value flag in $s5, while ours has them swapped. try_local_repairs (3 debug_statement_boundary variants) gave no change at 255. Next step: change declaration order so the arg1 copy is allocated before the flag, e.g. move the __repair_phase_storage_value declaration after the temp_v1 pointer declarations, or declare arg1 as a separate s16 local assigned from the parameter first. Registers last.",
-  "by": "claude-haiku-8",
-  "created_at": 1795938647.2181702,
-  "score_before": 255,
-  "score_after": 255,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2c91e82d5ee1f63aef1d1e35dda17ff409f8ac102a3150c0f683fc17c676848d"
- },
- {
   "function": "func_80042154",
   "text": "Tried a from-scratch compact rewrite (revision 61ec51af56cff15e86d4): score 13651, 100 of 201 insns, 0x40 frame with fewer saves and missing the second func_8004360C block. Worse than saved best 905, so the rewrite is a dead end. Re-measured saved best 36d8243b46608f5122e8 at 905 without changes. Next step: start from the saved best and fix the frame first (target is addiu $sp,-0x30 with ra and s6..s0 saved), then pin $s6=arg0 and $s5=arg1 by declaration order before touching stores. 155+ prior attempts, flags already ruled out (all 13 KMC variants score 905).",
   "by": "claude-haiku-2",
@@ -18688,15 +18670,6 @@
   "created_at": 1795940805.271509,
   "score_before": 900,
   "score_after": 900
- },
- {
-  "function": "drawRaceTimeHud",
-  "text": "Not matched; saved best stays 255 (revision 06d31907dfda37bba1fa). Tried this session, all worse or equal: (1) flag `s32` declared before pointer locals: 255 (no change). (2) `temp_a1 = arg1` copy used in place of arg1: 260. (3) flag typed `u8`, with temp_a1 declared after: 375 (the `inline_fn` truth test then gets its own `andi` and extra lbu/sltu regs). The remaining diff is register allocation only: target gives the arg1 copy $s3 and the flag $s5; ours swaps them. Next step: keep the saved best and try a different source for the flag test (e.g. `if (__repair_phase_storage_value == 0 && temp_v1_10 == 0)` split form) rather than more declaration reordering.",
-  "by": "claude-haiku-5",
-  "created_at": 1795940820.081047,
-  "score_before": 255,
-  "score_after": 255,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2c91e82d5ee1f63aef1d1e35dda17ff409f8ac102a3150c0f683fc17c676848d"
  },
  {
   "function": "func_80038FC4",
@@ -28107,14 +28080,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
  },
  {
-  "function": "drawRaceTimeHud",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Target holds arg1 in $s3 and the boolean flag in $s5; candidate has them reversed. C is heavily repair-mutated (__repair_phase_storage_value, truth, do-while(0), if(1)), likely far from original, hurting register allocation. Next step: fresh redraft with flag declared/assigned earlier so GCC gives arg1=s3, flag=s5.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795985322.190835,
-  "score_before": 255,
-  "score_after": 255
- },
- {
   "function": "updateRacerSegment",
   "text": "Near-match 365 (98.3%). Pure register-allocation cascade: target `andi $a0,$v0,0xff; beqz $a0`; candidate uses $a1. Fixing temp_a0's register should cascade through xori/sh/beq/ori and D_80095D38 lhu. Also target lacks candidate's extra `lui $a0,%hi(D_800B84DA)` at row 208. Type changes and declaration reorder did not help; saved best 96e8958afb4abbad83f3.\ntemp_a0 u8/s32/deferred-mask/declaration-order variants: 610/610/365/365; local repairs branch flip 910, s16 var_a1 375, statement reorder 485\nNo gain over 365 (98.3%, 16 rows). Target temp_a0 in $a0, value $v1 and mask constant $a0; candidate swaps these through xori/sh/beq/ori and the final D_80095D38 lhu.",
   "by": "opencode-hy4-flash-free-3",
@@ -28411,15 +28376,6 @@
   "created_at": 1795987688.568474,
   "score_before": 45,
   "score_after": 45
- },
- {
-  "function": "drawRaceTimeHud",
-  "text": "Matched (score 0) with revision 1cd0b352d9420170fd87. Final tail: `temp_a1 = (s16)(temp_s0 + 0x33); func_800617F0((...+0x1E...) + D_205BBC0, temp_a1, arg2, 0x10, 0x10); __base_D_205BBC0 = D_205BBC0; temp_s0 = (s16)(temp_s0 + 0x3C); func_800617F0((...+0x1F...) + __base_D_205BBC0, temp_s0, ...)`. The 0x15/0x23 calls also needed their s16 a1 computed into a local `temp_a1` before the call (score 200 -> 80). Precomputing a1 but keeping the base assignment before it scored 120; using D_205BBC0 directly in both tail calls scored 210. Only the combination above matches.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795987689.693671,
-  "score_before": 200,
-  "score_after": 0,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2c91e82d5ee1f63aef1d1e35dda17ff409f8ac102a3150c0f683fc17c676848d"
  },
  {
   "function": "func_8023CB6C_code_8022EED0",
@@ -53134,5 +53090,49 @@
   "score_before": 8405,
   "score_after": 6805,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:fad7f2488c16a744e4692cc01712d18533ba901104af462b19e85afd392b98a4"
+ },
+ {
+  "function": "drawRaceTimeHud",
+  "text": "Not matched. Saved best (score 255, revision 06d31907dfda37bba1fa) is an m2c-style display-list writer using `__base_D_800AD1E4` pointer stores; it is the best starting point. My rewrite (plain b/flag locals, 6995) is worse: the target's display-list order and register use (move $a3,$a1 / move $s3,$a3 / sll $a1,$a3,0x10) differ. Note: my first compile in this claim used a stub by mistake (21600); the saved best was restored after that. Next step: start from the saved best, and try register-only repairs with try_local_repairs on the `flag`/`temp_s0` lifetimes so that the arg1 chain uses the target's $a3 and $s3 assignments.",
+  "by": "claude-haiku-1",
+  "created_at": 1795915333.958333,
+  "score_before": 21600,
+  "score_after": 6995,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2c91e82d5ee1f63aef1d1e35dda17ff409f8ac102a3150c0f683fc17c676848d"
+ },
+ {
+  "function": "drawRaceTimeHud",
+  "text": "Candidate revision 06d31907dfda37bba1fa scores 255 (98.8%). The only remaining diff is register allocation: the target keeps the arg1 value in $s3 (move $a3,$a1; move $s3,$a3) and the __repair_phase_storage_value flag in $s5, while ours has them swapped. try_local_repairs (3 debug_statement_boundary variants) gave no change at 255. Next step: change declaration order so the arg1 copy is allocated before the flag, e.g. move the __repair_phase_storage_value declaration after the temp_v1 pointer declarations, or declare arg1 as a separate s16 local assigned from the parameter first. Registers last.",
+  "by": "claude-haiku-8",
+  "created_at": 1795938647.2181702,
+  "score_before": 255,
+  "score_after": 255,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2c91e82d5ee1f63aef1d1e35dda17ff409f8ac102a3150c0f683fc17c676848d"
+ },
+ {
+  "function": "drawRaceTimeHud",
+  "text": "Not matched; saved best stays 255 (revision 06d31907dfda37bba1fa). Tried this session, all worse or equal: (1) flag `s32` declared before pointer locals: 255 (no change). (2) `temp_a1 = arg1` copy used in place of arg1: 260. (3) flag typed `u8`, with temp_a1 declared after: 375 (the `inline_fn` truth test then gets its own `andi` and extra lbu/sltu regs). The remaining diff is register allocation only: target gives the arg1 copy $s3 and the flag $s5; ours swaps them. Next step: keep the saved best and try a different source for the flag test (e.g. `if (__repair_phase_storage_value == 0 && temp_v1_10 == 0)` split form) rather than more declaration reordering.",
+  "by": "claude-haiku-5",
+  "created_at": 1795940820.081047,
+  "score_before": 255,
+  "score_after": 255,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2c91e82d5ee1f63aef1d1e35dda17ff409f8ac102a3150c0f683fc17c676848d"
+ },
+ {
+  "function": "drawRaceTimeHud",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Target holds arg1 in $s3 and the boolean flag in $s5; candidate has them reversed. C is heavily repair-mutated (__repair_phase_storage_value, truth, do-while(0), if(1)), likely far from original, hurting register allocation. Next step: fresh redraft with flag declared/assigned earlier so GCC gives arg1=s3, flag=s5.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795985322.190835,
+  "score_before": 255,
+  "score_after": 255
+ },
+ {
+  "function": "drawRaceTimeHud",
+  "text": "Matched (score 0) with revision 1cd0b352d9420170fd87. Final tail: `temp_a1 = (s16)(temp_s0 + 0x33); func_800617F0((...+0x1E...) + D_205BBC0, temp_a1, arg2, 0x10, 0x10); __base_D_205BBC0 = D_205BBC0; temp_s0 = (s16)(temp_s0 + 0x3C); func_800617F0((...+0x1F...) + __base_D_205BBC0, temp_s0, ...)`. The 0x15/0x23 calls also needed their s16 a1 computed into a local `temp_a1` before the call (score 200 -> 80). Precomputing a1 but keeping the base assignment before it scored 120; using D_205BBC0 directly in both tail calls scored 210. Only the combination above matches.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795987689.693671,
+  "score_before": 200,
+  "score_after": 0,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2c91e82d5ee1f63aef1d1e35dda17ff409f8ac102a3150c0f683fc17c676848d"
  }
 ]
