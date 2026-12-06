@@ -12,9 +12,9 @@ typedef struct {
     u8 data[32];
     u8 datacrc;
 } __OSContRamWriteFormat;
-extern u8 D_800C68F0;
-extern s32 D_8009A3C0;
-extern OSPifRam D_800C6A00;
+extern u8 contLastCmd;
+extern s32 contLastChannel;
+extern OSPifRam osPifRam;
 s32 __osContAddressCrc(u32);
 s32 __osContDataCrc(void *);
 s32 func_800774C4();
@@ -24,59 +24,60 @@ s32 func_8007ACA0();
 u32 getPakStatus();
 s32 osRecvMesg(s32, s32, s32);
 
-u32 __osContRamWrite(s32 mq, s32 channel, u16 address, s32 buffer, s32 arg4)
+/* Writes one 32-byte block to controller pak RAM at an address by queuing a PIF command, then retries on CRC mismatch. */
+u32 __osContRamWrite(s32 msgQueue, s32 channel, u16 address, s32 buffer, s32 force)
 {
-    u32 res;
+    u32 result;
     s32 i;
-    u8 *cmd;
-    s32 tries;
-    u8 crc;
+    u8 *cmdPtr;
+    s32 retries;
+    u8 dataCrc;
 
-    res = 0;
-    cmd = (u8 *)&D_800C6A00;
-    tries = 2;
-    if ((arg4 != 1 && address < 7) && address != 0) {
+    result = 0;
+    cmdPtr = (u8 *)&osPifRam;
+    retries = 2;
+    if ((force != 1 && address < 7) && address != 0) {
         return 0;
     }
     func_800774C4();
-    if (D_800C68F0 != 3 || D_8009A3C0 != channel) {
-        D_800C68F0 = 3;
-        D_8009A3C0 = channel;
+    if (contLastCmd != 3 || contLastChannel != channel) {
+        contLastCmd = 3;
+        contLastChannel = channel;
         for (i = 0; i < channel; i++) {
-            *cmd++ = 0;
+            *cmdPtr++ = 0;
         }
-        D_800C6A00.pifstatus = 1;
-        ((__OSContRamWriteFormat *)cmd)->dummy = 0xFF;
-        ((__OSContRamWriteFormat *)cmd)->txsize = 0x23;
-        ((__OSContRamWriteFormat *)cmd)->rxsize = 1;
-        ((__OSContRamWriteFormat *)cmd)->cmd = 3;
-        ((__OSContRamWriteFormat *)cmd)->datacrc = 0xFF;
-        cmd[sizeof(__OSContRamWriteFormat)] = 0xFE;
+        osPifRam.pifstatus = 1;
+        ((__OSContRamWriteFormat *)cmdPtr)->dummy = 0xFF;
+        ((__OSContRamWriteFormat *)cmdPtr)->txsize = 0x23;
+        ((__OSContRamWriteFormat *)cmdPtr)->rxsize = 1;
+        ((__OSContRamWriteFormat *)cmdPtr)->cmd = 3;
+        ((__OSContRamWriteFormat *)cmdPtr)->datacrc = 0xFF;
+        cmdPtr[sizeof(__OSContRamWriteFormat)] = 0xFE;
     } else {
-        cmd += channel;
+        cmdPtr += channel;
     }
-    ((__OSContRamWriteFormat *)cmd)->addrh = address >> 3;
-    ((__OSContRamWriteFormat *)cmd)->addrl = __osContAddressCrc(address) | (address << 5);
-    func_8007ACA0(buffer, ((__OSContRamWriteFormat *)cmd)->data, 0x20);
-    __osSiRawStartDma(1, &D_800C6A00);
-    crc = __osContDataCrc(buffer);
-    osRecvMesg(mq, 0, 1);
+    ((__OSContRamWriteFormat *)cmdPtr)->addrh = address >> 3;
+    ((__OSContRamWriteFormat *)cmdPtr)->addrl = __osContAddressCrc(address) | (address << 5);
+    func_8007ACA0(buffer, ((__OSContRamWriteFormat *)cmdPtr)->data, 0x20);
+    __osSiRawStartDma(1, &osPifRam);
+    dataCrc = __osContDataCrc(buffer);
+    osRecvMesg(msgQueue, 0, 1);
     do {
-        __osSiRawStartDma(0, &D_800C6A00);
-        osRecvMesg(mq, 0, 1);
-        res = (((__OSContRamWriteFormat *)cmd)->rxsize & 0xC0) >> 4;
-        if (res == 0) {
-            if (crc != ((__OSContRamWriteFormat *)cmd)->datacrc) {
-                res = getPakStatus(mq, channel);
-                if (res != 0) {
+        __osSiRawStartDma(0, &osPifRam);
+        osRecvMesg(msgQueue, 0, 1);
+        result = (((__OSContRamWriteFormat *)cmdPtr)->rxsize & 0xC0) >> 4;
+        if (result == 0) {
+            if (dataCrc != ((__OSContRamWriteFormat *)cmdPtr)->datacrc) {
+                result = getPakStatus(msgQueue, channel);
+                if (result != 0) {
                     break;
                 }
-                res = 4;
+                result = 4;
             }
         } else {
-            res = 1;
+            result = 1;
         }
-    } while (res == 4 && tries-- >= 0);
+    } while (result == 4 && retries-- >= 0);
     func_80077530();
-    return res;
+    return result;
 }
