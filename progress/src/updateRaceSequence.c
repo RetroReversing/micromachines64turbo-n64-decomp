@@ -4,7 +4,7 @@ void runSequenceStep(void);
 void runObjectScript(s32,s32);
 void retireIdleRacers(void);
 void checkRaceFinish(void);
-void func_800D1730(void);
+void spawnSlideBanner(void);
 extern s32 raceMode, raceObjectCount, raceHudPage, currentRacerIndex;
 extern s32 sequenceState, sequenceCursor, sequenceTick, raceStage, activeScriptCount, settleTarget, settleTimer;
 extern s32 scriptSlotTimers[];
@@ -40,7 +40,7 @@ void updateRaceSequence(void) {
                 }
             } else {
                 if (++settleTimer == 60) {
-                    func_800D1730();
+                    spawnSlideBanner();
                 }
                 if (settleTimer != 120) break;
                 if (raceStage != 4 || raceHudPage == 5) {
