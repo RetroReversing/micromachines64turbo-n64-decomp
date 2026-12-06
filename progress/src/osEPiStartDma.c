@@ -17,20 +17,20 @@ s32 osPiGetCmdQueue();
 s32 osSendMesg();
 extern s32 piDevMgrActive;
 
-s32 osEPiStartDma(s32 arg0, void *arg1, s32 arg2) {
-    s16 var_v0;
+/* Queues an EPI (cartridge) DMA request on the PI command queue; a nonzero isWrite selects the write type, and it fails with -1 when the PI device manager is inactive. */ s32 osEPiStartDma(s32 address, void *ioMesg, s32 isWrite) {
+    s16 unusedMsgType;
 
     if (piDevMgrActive == 0) {
         return -1;
     }
-    M2C_FIELD(arg1, s32 *, 0x14) = arg0;
-    if (arg2 == 0) {
-        M2C_FIELD(arg1, s16 *, 0) = 0xF;
+    M2C_FIELD(ioMesg, s32 *, 0x14) = address;
+    if (isWrite == 0) {
+        M2C_FIELD(ioMesg, s16 *, 0) = 0xF;
     } else {
-        M2C_FIELD(arg1, s16 *, 0) = 0x10;
+        M2C_FIELD(ioMesg, s16 *, 0) = 0x10;
     }
-    if (M2C_FIELD(arg1, u8 *, 2) != 1) {
-        return osSendMesg(osPiGetCmdQueue(), arg1, 0);
+    if (M2C_FIELD(ioMesg, u8 *, 2) != 1) {
+        return osSendMesg(osPiGetCmdQueue(), ioMesg, 0);
     }
-    return osJamMesg(osPiGetCmdQueue(), arg1, 0);
+    return osJamMesg(osPiGetCmdQueue(), ioMesg, 0);
 }
