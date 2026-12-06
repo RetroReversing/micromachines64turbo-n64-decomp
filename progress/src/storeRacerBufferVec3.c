@@ -1,7 +1,7 @@
 extern u8 racerBufferDirty[];
 extern char racerBufferPtrs[];
 
-/* Writes a racer's three s16 vector components into the back buffer of its double buffer. */ void storeRacerBufferVec3(s32 racerIndex, u16 *vec) {
+/* Writes a racer's three s16 vector components into its active racer buffer slot. */ /* Writes a racer's three s16 vector components into the back buffer of its double buffer. */ void storeRacerBufferVec3(s32 racerIndex, u16 *vec) {
     s32 entryOffset;
     s32 bufferSlot;
     char *entryBase;
