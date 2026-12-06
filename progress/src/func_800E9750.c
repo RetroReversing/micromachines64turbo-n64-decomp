@@ -11,7 +11,7 @@ typedef struct {
 void formatRaceTime(s32, s32, s32);
 void func_80059528(s32, void *);
 void func_800E52A0(s32, void *, s32, s32 *);
-void func_800E55A8(s32 *, s32, s32 *);
+void encodeSaveCode(s32 *, s32, s32 *);
 extern u8 D_800CDEB0;
 extern u8 D_800CDEB4;
 
@@ -29,7 +29,7 @@ void func_800E9750(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 arg4, s32 arg5) {
         sp10.f2 = (s8)(a3bit | ((a1bits * 4) | (eq3 * 2)));
         sp10.f3 = arg4;
         func_800E52A0(0, &sp10, 4, &sp10.f18);
-        func_800E55A8(&sp10.f18, 4, &sp10.f20);
+        encodeSaveCode(&sp10.f18, 4, &sp10.f20);
         func_80059528(arg5, &D_800CDEB0);
         func_80059528(arg5, &sp10.f20);
         func_80059528(arg5, &D_800CDEB4);

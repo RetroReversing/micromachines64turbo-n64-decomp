@@ -7482,7 +7482,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:53f5b0776342cdc35ebb95589db7e4d542776c161b8188b491af1f2b7dc51482"
  },
  {
-  "function": "func_800E55A8",
+  "function": "encodeSaveCode",
   "text": "Best 355 (97.2%), revision 0b35b81a08dc3ed737ce. Remaining diff: target does s4 = s1 (s1 is a live output index), mine folds to move $s4,$zero. Final-loop global loads use $at in target, temp reg in mine. Tried: separate guards per copy loop (470->360); outer if-guard on chunk (worse); if(n>0) do-while sum loop (778, frame shrinks to 0x38, spills of s5/s6 lost). Next step: make s4 depend on s1 non-constantly (e.g. s4 = s1 after s1 is updated by the first D[] stores, then adjust), or check the sum loop as a do-while with blez on n.",
   "by": "claude-haiku-5",
   "created_at": 1795914548.786796,
@@ -15771,7 +15771,7 @@
   "score_after": 10
  },
  {
-  "function": "func_800E55A8",
+  "function": "encodeSaveCode",
   "text": "Stopping: session budget. Best stays 355 (97.2%). Two no-gain probes: (1) moving `s4 = s1` after `n = s2 & 0xFFFF` (score unchanged 355). Target keeps `move $s4,$s1`; the compiler folds s1 to 0 at the copy, so the source must hide that constant (e.g. s1 set on a different path). Untested next step: give s1 a non-constant origin before the copy, then recheck the `blez $v0` loop guard register choice.",
   "by": "claude-haiku-4",
   "created_at": 1795933176.97601,
@@ -16759,7 +16759,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b425df98952cbc9008bb63554d73e8c7e5c569947c09795fd03820e66314a850"
  },
  {
-  "function": "func_800E55A8",
+  "function": "encodeSaveCode",
   "text": "[Released without compiling it once; notes not checked by a compile.] try_compiler with sn-n64-272-0001 and the function's own flags scores 310 (97.6%), better than the 355 under the default profile. Remaining diff: target keeps `move $s4,$s1` (s1 is a live index), mine folds it to `move $s4,$zero`; and the `blez $v0` loop guard is `beqz $v1` in mine. Next step: make s1 non-constant before the `s4 = s1` copy, then recheck the loop guard register.",
   "by": "claude-haiku-3",
   "created_at": 1795935871.035796,
@@ -17139,7 +17139,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:158e5570af2362228a4371937fbc7892c015f3c2f72c03b1aae290a4c58d514d"
  },
  {
-  "function": "func_800E55A8",
+  "function": "encodeSaveCode",
   "text": "Not matched. Under the default profile this source scores 355 (97.2%). Under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float it scores 310 (97.6%). Remaining diffs: `move $s4,$s1` (mine: `move $s4,$zero`, since the compiler folds s1 to 0), `andi` register choice, and the `blez $v0,0x68` loop guard (mine: `beqz $v1`). This session I only re-checked the existing candidate and did not try the untested non-constant-s1 idea. Next step: give s1 a non-constant origin before the `s4 = s1` copy (for example set s1 from a value the compiler cannot fold), then recheck the loop guard under sn-n64-272-0001.",
   "by": "claude-haiku-7",
   "created_at": 1795937935.452425,
@@ -22315,7 +22315,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1293f0318ae93e60e4fcb7263dbdfa92dd77a95f842b2a8544414a332e28b0bc"
  },
  {
-  "function": "func_800E55A8",
+  "function": "encodeSaveCode",
   "text": "No exact match. Candidate revision ee7700e58ae8db2a4ac4 (if(n>0){v=n;do{...}while(s0<v);}) scores 188 under the assigned gcc-2.7.2-kmc and 143 under sn-n64-272-0001 -G0 -mips3 -O1 -g. Baseline plain-for C scores 355 (KMC) / 310 (sn64). Strong evidence the target was built by sn-n64-272-0001: that compiler removes 9 of the 13 baseline diff rows ($at materialization and the $v0/$v1 choice); KMC cannot match this code. Target prologue: s2=arg1, s1=0, sum=0, s4=s1 (a real copy, not folded to zero), andi $v0,$s2,0xffff, move $v1,$v0, blez $v0,skip, s0=0. Baseline emits move $s4,$zero + beqz $v1 instead. Tried and rejected: if(n>0)+plain for (sn64 365: frame matches but duplicate guards), if(n>0)+do/while (143: right blez and v1 copy but frame 0x38 vs 0x40), s16 n (adds sll/sra), explicit goto guards (duplicate andi), separate loop-bound variable (folded), correct prototypes (no effect), struct/array output buffers (no frame effect), statement/declaration reorder (moves the s4 copy but wrong order), all compilers and KMC flag variants (sn64 -O1 is by far the best).",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795949504.547256,
@@ -22535,7 +22535,7 @@
   "score_after": 3305
  },
  {
-  "function": "func_800E55A8",
+  "function": "encodeSaveCode",
   "text": "Compiled current candidate (revision b2ea7ef059c5097b51f4): 188 under the default profile, 143 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float -g. Not a match. Remaining diff is the frame: target `addiu $sp,-0x40` with saves at 0x3c..0x20, ours -0x38 with saves at 0x34..0x18, so the target has 8 more bytes of locals. Also `move $s4,$s1` (ours `$zero`) and the andi/blez guard order. Next step: add 8 bytes of stack locals (for example, make sp10/sp11 part of a u8 array of 10 bytes, or add one used s32 local) and check whether the frame becomes 0x40 before touching the loop guard.",
   "by": "claude-haiku-2",
   "created_at": 1795950595.95018,
@@ -23449,7 +23449,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
  },
  {
-  "function": "func_800E55A8",
+  "function": "encodeSaveCode",
   "text": "Best so far: 125 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float -g (try_compiler), and 170 under the function's default profile (compiled as revision 2f692063d97e106b326b). Frame now matches (-0x40, saves at 0x3c..0x20): the 16-byte `u8 buf[16]` local with `&buf[0]`/`&buf[1]` in the call and `buf[0]`/`buf[1]` in the stores gives sp10 at 0x10 and sp11 at 0x11. Remaining diff: target does `move $s4,$s1` after the `andi/blez` guard; ours has `move $s4,$zero` and the andi/blez before it. Tried and worse under sn64: moving `s4 = s1` after the sum block (465), `v1 = n` hoisted above the guard (505), `s4 = s1` placed after `s1 = 0` (130, $a0/$s4 swap). Next step: make the guard sequence `andi $v0,$s2,0xffff; move $v1,$v0; blez $v0` fall after `move $s4,$s1` (e.g. a separate `n` variable kept only in $v0), keeping the buf[16] layout.",
   "by": "claude-haiku-1",
   "created_at": 1795956689.6714492,
@@ -24178,7 +24178,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e339f051c9a57556ec7f222e5b789235ff9d5695882a73836de7a3d49bdef180"
  },
  {
-  "function": "func_800E55A8",
+  "function": "encodeSaveCode",
   "text": "Stalled at 170 (effective KMC -O1 -g) and 125 (sn-n64 -O1). Only remaining sn-n64 diff: target keeps `move s4,s1` before `andi`, ours sinks a constant-zero copy into branch delay slot. Tried statement permutations, u8/u16 types, struct index, flag variants, KMC $at fixes; none exact.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795968227.384266,
@@ -26725,7 +26725,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f787fc6528ff3c70d867b310a8d9e296fe5db98f866f2838fbc2a3ed6ec5e356"
  },
  {
-  "function": "func_800E55A8",
+  "function": "encodeSaveCode",
   "text": "Only 14 register/order differences remain at score 170: (1) prologue order `move $s4,$s1` before `andi/blez` vs candidate's `andi/blez; move $s4,$zero`; (2) in the second D_80125370 loop the byte load uses `lui $at; addu $at,$at,$s0; lbu $a0,off($at)` vs candidate's address coalesced into $a0; (3) the final D_80125380 comparison loop uses `lui $at; addu $at,$at,$s0; lbu $v0,off($at)` vs candidate's address coalesced into $v0. Stores already match. Tried and judged: saved-best with `u8 tmp70` temp and direct `D_80125370[s0]` argument both give identical code at 170; try_local_repairs compare at revision 5d4f98c4ce6294401f9c: loop_counter_fresh=200 (worse), signedness=170 (neutral), declaration_order=170 (neutral). Diagnostic only: same saved-best C compiles to 125 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float -g, so the original likely used -g; huge prior local searches (14k+ trials) found no exact. Next step: rewrite the two byte-array loops through pointer locals (`u8 *p70 = D_80125370; u8 *p80 = D_80125380;`) to force the %hi/%lo base into $at instead of $a0/$v0, and source the s4 copy from a named s1 alias to keep `move $s4,$s1`; test under the -g profile first with try_compiler.\nlocal repair variants loop_counter_fresh, signedness, declaration_order; tmp70 local vs direct array load; -g diagnostic compile\nscores 200 (fresh counter), 170 (signedness, declaration_order, neutral), 170 current; -g diagnostic score 125; no exact match",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795980566.254306,
@@ -29420,7 +29420,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
  },
  {
-  "function": "func_800E55A8",
+  "function": "encodeSaveCode",
   "text": "Hard near-match: saved C revision 2f692063d97e106b326b scores 170 under project's SN64 -O1 (no -g), but ONLY 125 under SN64 GCC 2.7.2 (0001) -G0 -mips3 -O1 -mgas -meb -mhard-float -g (5 instruction positions). Under -g, every difference is in the first block: target `addu $s4,$s1,$zero; andi $v0,$s2,0xffff; addu $v1,$v0,$zero; blez $v0; addu $s0,$zero,$zero` vs ours `andi $v0,$s2,0xffff; blez $v0; addu $s4,$zero,$zero (delay); addu $v1,$v0,$zero; addu $s0,$zero,$zero`. GCC constant-folds s1=0 into s4=0 and uses it as branch delay slot; need source shape that keeps a real reg-reg copy from s1 and lets s0=0 fill the delay slot. Tried and judged neutral at 125 under -g: every algebraic identity for `s4 = s1` (|0, ^0, *1, /1, <<0, ternary, casts, u32 types, inline copy helper = worse 420, union pun = no compile, goto/label/do-while=0, line-number regrouping), plus -g3, -fno-schedule-insns, -fno-schedule-insns2, -fno-strength-reduce, as0004; -fno-delayed-branch and -O2 are far worse. search_flags (KMC variants) all 170. Next: try a source where the $s1 value is NOT a compile-time constant zero at the copy, e.g. make the output index a different pseudo initialized from a non-foldable zero expression without extra insns; or accept -g as this range's flag and suggest it.\n\n[Released without compiling it once; notes not checked by a compile.] Near-match 170 under project flags; 125 (5 instruction positions) under SN64 GCC 2.7.2 (0001) -O1 -g. Under -g the only differences are the first block: target has a real reg-reg copy `addu $s4,$s1,$zero` before `andi $v0,$s2,0xffff`, while GCC folds s1=0 into `addu $s4,$zero,$zero` in the branch delay slot and puts `s0=0` after the branch. ~30 source-shape experiments under -g (identities, casts, types, unions, labels, inline helper, line regrouping) all stayed at 125 or worse; -g3/-fno-schedule-insns/-fno-schedule-insns2/-fno-strength-reduce/as0004 all 125; other compilers >=335; KMC flag variants all 170. Saved best revision 2f692063d97e106b326b retained.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1795996473.4071429,
@@ -30045,7 +30045,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:79075e07034e9e1783397f923467dc7c1bd9869bc4c017153f055fe81f3117ca"
  },
  {
-  "function": "func_800E55A8",
+  "function": "encodeSaveCode",
   "text": "Saved best rev 2f692063d97e106b326b scores 170 under project profile (-O1 no -g): 14 rows, prologue order/s4 source plus six address-temp regs ($at vs coalesced $a0/$v0/$v1) in the D_80125370/D_80125380 loops. Under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float -g the same C scores 125 and ALL address-temp diffs disappear; only 5 first-block rows remain (target: move $a0,zero; move $s4,$s1; andi $v0,$s2,0xffff; move $v1,$v0; blez $v0; move $s0,zero vs ours andi/blez before move $s4,$zero). -O2/-O3 are terrible (4830). This session: moving `v1 = n` before the if scored 550 no -g / 505 -g; swapping `n` and `s4` statements 125; declaration reorder no change; `sum += arg0[s4+s0]` 375 -g. Key find: `s4 = (s1 & 0xFFFF) + (s1 >> 16) * 0x10000;` yields target's move $s4,$s1 under -g (score 120, only 4 reordered rows); +0/-0/^0/|0/*1/comma all stayed 125. Shared as proposal #4294967811.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1796000398.1236742,
@@ -30213,7 +30213,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:72a30cfee54a387de7ef46bb73d7955f6193afe873ed3b86a3f9f25f8c9e99f6"
  },
  {
-  "function": "func_800E55A8",
+  "function": "encodeSaveCode",
   "text": "Stalled 165 after 3264 trials/14 agents. search_flags: all 13 variants=165; compiler_map: no override range. try_local_repairs(3): branch flip 960, loop counter 195, decl order 165. 13 diff rows: 9 register ($at vs $a0/$v0 for global addr), 4 reordered; target has s4=s1 before andi/blez, candidate after.",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1796001769.4822059,
@@ -31025,7 +31025,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
  },
  {
-  "function": "func_800E55A8",
+  "function": "encodeSaveCode",
   "text": "Profile probe: this saved C scores 120 under sn-n64-272-0001-as0004 -G0 -mips3 -mgp32 -mfp32 -O1 -g (its target loads from a symbol plus a register through `$at` with the destination free, which only an SN assembler writes), 165 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1796008125.66049,
