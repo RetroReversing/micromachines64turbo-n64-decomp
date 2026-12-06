@@ -1,7 +1,7 @@
 s32 playSfx();
 f32 cosRadians(f32);
 f32 sinRadians(f32);
-s32 func_800E775C();
+s32 setRacerSlotData();
 s8 func_800E78E8();
 extern f32 D_8022E4F4;
 extern f32 D_8022E4F8;
@@ -94,49 +94,49 @@ unsigned char stepRacerCommand(s32 arg0, s32 arg1)
     {
     case 0xB:
       *((s32 *) (aiFramePtr + ((arg1 & 0xFF) * 0x3C))) = D_8024705C;
-      func_800E775C(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B3618, 0);
+      setRacerSlotData(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B3618, 0);
       var_s0 = arg1 & 0xFF;
       break;
     case 9:
       *((s32 *) (aiFramePtr + ((arg1 & 0xFF) * 0x3C))) = D_802470C8;
-      func_800E775C(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B34D8, 0);
+      setRacerSlotData(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B34D8, 0);
       playSfx(1);
       var_s0 = arg1 & 0xFF;
       break;
     case 0x11:
       *((s32 *) (aiFramePtr + ((arg1 & 0xFF) * 0x3C))) = D_80247038;
-      func_800E775C(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B3618, 0);
+      setRacerSlotData(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B3618, 0);
       playSfx(1);
       var_s0 = arg1 & 0xFF;
       break;
     case 0xA:
       *((s32 *) inline_fn(arg1 & 0xFF)) = D_802470C8;
-      func_800E775C(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B3588, 0);
+      setRacerSlotData(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B3588, 0);
       playSfx(2);
       var_s0 = arg1 & 0xFF;
       break;
     case 0x10:
       *((s32 *) (aiFramePtr + ((arg1 & 0xFF) * 0x3C))) = D_80247038;
-      func_800E775C(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B3618, 0);
+      setRacerSlotData(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B3618, 0);
       playSfx(2);
       var_s0 = arg1 & 0xFF;
       break;
     case 0xC:
       *((s32 *) inline_fn(arg1 & 0xFF)) = D_8024741C;
-      func_800E775C(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B36D8, 0);
+      setRacerSlotData(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B36D8, 0);
       playSfx(8);
       var_s0 = arg1 & 0xFF;
       break;
     case 0xD:
       *((s32 *) inline_fn(arg1 & 0xFF)) = D_8024747C;
-      func_800E775C(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B38F8, 0);
+      setRacerSlotData(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B38F8, 0);
       playSfx(8);
       var_s0 = arg1 & 0xFF;
       break;
     case 0:
       var_v0_2 = arg1 & 0xFF;
       *((s32 *) inline_fn(var_v0_2)) = D_80247008;
-      func_800E775C(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B3618, 0);
+      setRacerSlotData(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B3618, 0);
       var_s0 = arg1 & 0xFF;
       break;
     case 1:
@@ -147,32 +147,32 @@ unsigned char stepRacerCommand(s32 arg0, s32 arg1)
       break;
     case 4:
       *((s32 *) (aiFramePtr + ((arg1 & 0xFF) * 0x3C))) = D_80247020;
-      func_800E775C(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B3618, 0);
+      setRacerSlotData(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B3618, 0);
       var_s0 = arg1 & 0xFF;
       break;
     case 5:
       *((s32 *) (aiFramePtr + ((arg1 & 0xFF) * 0x3C))) = D_80247200;
-      func_800E775C(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B3838, 0);
+      setRacerSlotData(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B3838, 0);
       var_s0 = arg1 & 0xFF;
       break;
     case 0xE:
       *((s32 *) (aiFramePtr + ((arg1 & 0xFF) * 0x3C))) = D_8024726C;
-      func_800E775C(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B3838, 0);
+      setRacerSlotData(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B3838, 0);
       var_s0 = arg1 & 0xFF;
       break;
     case 8:
       *((s32 *) (aiFramePtr + ((arg1 & 0xFF) * 0x3C))) = D_802473B0;
-      func_800E775C(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B3838, 0);
+      setRacerSlotData(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B3838, 0);
       var_s0 = arg1 & 0xFF;
       break;
     case 6:
       *((s32 *) (aiFramePtr + ((arg1 & 0xFF) * 0x3C))) = D_80247344;
-      func_800E775C(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B3788, 0);
+      setRacerSlotData(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B3788, 0);
       var_s0 = arg1 & 0xFF;
       break;
     case 7:
       *((s32 *) (aiFramePtr + ((arg1 & 0xFF) * 0x3C))) = D_802472D8;
-      func_800E775C(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B3788, 0);
+      setRacerSlotData(((arg1 & 0xFF) * 0x4D0) + D_80257F68, D_E0B3788, 0);
       var_s0 = arg1 & 0xFF;
       break;
     case 0xF:

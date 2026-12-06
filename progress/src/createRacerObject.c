@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 void *func_800D55A4();                              /* extern */
 M2C_UNK func_800D7D10(void *);                      /* extern */
 
-void *func_800D7F24(s32 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4) {
+void *createRacerObject(s32 arg0, s16 arg1, s16 arg2, s16 arg3, u8 arg4) {
     void *var_s0;
 
     if (arg0 != 0) {

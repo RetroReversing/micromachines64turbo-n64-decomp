@@ -12,8 +12,8 @@ typedef struct
 } Record_D_80248130;
 extern Record_D_80248130 D_80248130;
 s32 func_80029B4C();
-s32 func_800E76F4();
-s32 func_800E775C();
+s32 initRacerSlotEntries();
+s32 setRacerSlotData();
 s32 func_8022EED0_code_8022EED0();
 s32 func_80230C30_code_8022EED0();
 s32 computeTrackSegmentNormal();
@@ -129,21 +129,21 @@ inline static int inline_fn(s16 arg0)
 do
   {
     temp_s0 = var_s2 * 0x14;
-    func_800E76F4((var_s2 * 0x4D0) + D_8024C2E0, *((s32 *) (D_802468C8 + temp_s0)), 0, 2U);
+    initRacerSlotEntries((var_s2 * 0x4D0) + D_8024C2E0, *((s32 *) (D_802468C8 + temp_s0)), 0, 2U);
     if ((*((s32 *) (D_802468C8 + temp_s0))) == D_3036C68)
     {
       if (var_s2 == 1)
       {
         var_a0 = D_8024C2E0 + 0x4D0;
         var_a1 = D_E09E230;
-        func_800E775C(var_a0, var_a1, 0);
+        setRacerSlotData(var_a0, var_a1, 0);
       }
       else
       {
         temp = (var_s2 * 0x4D0) + D_8024C2E0;
         var_a1 = D_E09E2E0;
         var_a0 = temp;
-        func_800E775C(var_a0, var_a1, 0);
+        setRacerSlotData(var_a0, var_a1, 0);
       }
     }
     else
@@ -151,13 +151,13 @@ do
     {
       var_a0 = (var_s2 * 0x4D0) + D_8024C2E0;
       var_a1 = D_E09FB30;
-      func_800E775C(var_a0, var_a1, 0);
+      setRacerSlotData(var_a0, var_a1, 0);
     }
     else
     {
       var_a0 = (var_s2 * 0x4D0) + D_8024C2E0;
       var_a1 = D_E09E0E8;
-      func_800E775C(var_a0, var_a1, 0);
+      setRacerSlotData(var_a0, var_a1, 0);
     }
     temp_v0_3 = inline_fn(var_s2) + D_8024C2E0;
     *((f32 *) (((char *) temp_v0_3) + 0x3B8)) = (f32) D_8022E29C;
@@ -182,8 +182,8 @@ do
         {
           temp_s1_2 = (D_80246F24 * 0x4D0) + D_8024C2E0;
           entryOffset = ((temp_a1 & 0xFF) + subIndex) * 0x14;
-          func_800E76F4(temp_s1_2, *((s32 *) (D_80246C40 + entryOffset)), 0, *((D_80245C48 + 0x1000) + entryOffset));
-          func_800E775C(temp_s1_2, *((s32 *) (D_80246C44 + entryOffset)), 0);
+          initRacerSlotEntries(temp_s1_2, *((s32 *) (D_80246C40 + entryOffset)), 0, *((D_80245C48 + 0x1000) + entryOffset));
+          setRacerSlotData(temp_s1_2, *((s32 *) (D_80246C44 + entryOffset)), 0);
           *((f32 *) (((char *) temp_s1_2) + 0x3B8)) = *((f32 *) (D_80246C4C + entryOffset));
           *((u16 *) (((char *) temp_s1_2) + 0x3BC)) = (u16) (*((u16 *) (D_80246C50 + entryOffset)));
           D_80246F24 += 1;
@@ -207,8 +207,8 @@ temp_v1_3 = var_s2_2 * 16;
       *(D_80246325 + temp_v1_3) = D_80246F24;
       temp_s1_2 = (D_80246F24 * 0x4D0) + D_8024C2E0;
       temp_s0_3 = temp_a0_2 * 0x14;
-      func_800E76F4(temp_s1_2, *((s32 *) (D_80246C40 + temp_s0_3)), 0, D_80246C48[temp_a0_2].f0);
-      func_800E775C(temp_s1_2, *((s32 *) (D_80246C44 + temp_s0_3)), 1);
+      initRacerSlotEntries(temp_s1_2, *((s32 *) (D_80246C40 + temp_s0_3)), 0, D_80246C48[temp_a0_2].f0);
+      setRacerSlotData(temp_s1_2, *((s32 *) (D_80246C44 + temp_s0_3)), 1);
       *((f32 *) (((char *) temp_s1_2) + 0x3B8)) = *((f32 *) (D_80246C4C + temp_s0_3));
       *((u16 *) (((char *) temp_s1_2) + 0x3BC)) = (u16) (*((u16 *) (D_80246C50 + temp_s0_3)));
       D_80246F24 += 1;

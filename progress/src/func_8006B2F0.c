@@ -13,15 +13,15 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800E76F4();
-s32 func_800E775C();
-extern void *D_800B2D90;
+s32 initRacerSlotEntries();
+s32 setRacerSlotData();
+extern void *nodeDataTable;
 extern void *collisionNodeList;
-extern char D_800BE208[];
-extern char D_800BE20C[];
-extern char D_800BE210[];
-extern char D_800BE220[];
-extern char D_800C1B20[];
+extern char markerActive[];
+extern char markerState[];
+extern char markerTimer[];
+extern char markerNodes[];
+extern char markerSlots[];
 extern char D_E0B4460[];
 
 void func_8006B2F0(void) {
@@ -37,15 +37,15 @@ void func_8006B2F0(void) {
         do {
             if ((*(s32 *)((s8 *)var_s3 + 0x10)) == 0x22) {
                 temp_s1 = var_s4 & 0xFF;
-                temp_s0 = (temp_s1 * 0x4D0) + D_800C1B20;
-                func_800E76F4(temp_s0, (*(s32 *)((s8 *)D_800B2D90 + 0x88)), 0, 2);
-                func_800E775C(temp_s0, D_E0B4460, 0);
+                temp_s0 = (temp_s1 * 0x4D0) + markerSlots;
+                initRacerSlotEntries(temp_s0, (*(s32 *)((s8 *)nodeDataTable + 0x88)), 0, 2);
+                setRacerSlotData(temp_s0, D_E0B4460, 0);
                 wide_sum = var_s4 + 0xF0;
                 (*(s8 *)((s8 *)var_s3 + 0x74)) = (s8) wide_sum;
-                *(D_800BE20C + temp_s1) = 0;
-                *(s16 *)((temp_s1 * 2) + D_800BE210) = 0x19;
-                *(D_800BE208 + temp_s1) = 1;
-                *(s32 *)((temp_s1 * 4) + D_800BE220) = var_s3;
+                *(markerState + temp_s1) = 0;
+                *(s16 *)((temp_s1 * 2) + markerTimer) = 0x19;
+                *(markerActive + temp_s1) = 1;
+                *(s32 *)((temp_s1 * 4) + markerNodes) = var_s3;
                 var_s4 += 1;
             }
             var_s3 = (*(s32 **)((s8 *)var_s3 + 0x20));

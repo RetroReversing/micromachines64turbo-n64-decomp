@@ -27,7 +27,7 @@ extern char D_80000400[];
 extern s32 D_80093278;
 extern s32 D_80094254;
 extern char gfxCursor[];
-extern s32 D_800B2D90;
+extern s32 nodeDataTable;
 extern void *collisionNodeList;
 extern f64 D_800CD8D8;
 extern s32 *D_801004D0;
@@ -121,7 +121,7 @@ void func_800DF074(void)
     var_v0_2 = var_s4 & 0xFF;
     if (var_v0_2 == 0)
     {
-      temp_a0 = ((*((s32 *) (((*((s32 *) (((s8 *) var_s1) + 0x10))) * 4) + D_800B2D90))) & 0xFFFFFF) + D_80094254;
+      temp_a0 = ((*((s32 *) (((*((s32 *) (((s8 *) var_s1) + 0x10))) * 4) + nodeDataTable))) & 0xFFFFFF) + D_80094254;
       D_8011AE94 = temp_a0;
       temp_v0 = D_8011AE98 * 4;
       temp_a1 = *((s32 *) (((s8 *) D_801004D4) + temp_v0));

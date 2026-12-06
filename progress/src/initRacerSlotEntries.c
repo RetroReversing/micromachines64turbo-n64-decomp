@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800E76F4(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void initRacerSlotEntries(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 temp_v0;
     s32 var_v0;
     s32 var_v1;

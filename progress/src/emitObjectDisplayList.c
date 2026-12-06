@@ -81,7 +81,7 @@ extern Gfx *gfxCursor[];
 extern void *renderState;
 extern char D_800B2CD9[];
 extern u32 D_800B2D78;
-extern s32 D_800B2D90;
+extern s32 nodeDataTable;
 extern u8 D_800B2D94;
 typedef struct 
 {
@@ -92,8 +92,8 @@ extern Slot_800B2E10 D_800B2E10[];
 extern char D_800B2E14[];
 extern char D_800B2E18[];
 extern char D_800B2E1C[];
-extern char D_800BE450[];
-extern char D_800BFE40[];
+extern char playerRacerSlot[];
+extern char racerSlots[];
 extern s32 D_800FFC90;
 extern char D_A026870[];
 extern s32 _Genld;
@@ -196,7 +196,7 @@ inline static u8 *inline_fn(u8 *arg0, int arg1)
     else
     {
       typeId = *((u32 *) inline_fn((char *) arg0, 0x30));
-      if ((*((s32 *) ((typeId * 4) + D_800B2D90))) != 0)
+      if ((*((s32 *) ((typeId * 4) + nodeDataTable))) != 0)
       {
         partKind = *((u8 *) inline_fn((char *) arg0, 0x50));
         if (partKind == 0xFF)
@@ -230,12 +230,12 @@ inline static u8 *inline_fn(u8 *arg0, int arg1)
               gDPSetPrimColor(gfxCursor[0]++, 0, 0, 0x10, 0xc0, 0x10, 0xff);
             }
           }
-          gRawWords(gfxCursor[0]++, 0x06000000, *((s32 *) (((*((u32 *) (((char *) arg0) + 0x30))) * 4) + D_800B2D90)));
+          gRawWords(gfxCursor[0]++, 0x06000000, *((s32 *) (((*((u32 *) (((char *) arg0) + 0x30))) * 4) + nodeDataTable)));
         }
         else
           if (partKind == 0xFA)
         {
-          drawObjectPartsWide(D_800BE450);
+          drawObjectPartsWide(playerRacerSlot);
         }
         else
         {
@@ -244,7 +244,7 @@ inline static u8 *inline_fn(u8 *arg0, int arg1)
           } else if ((u8)(*(volatile u8 *)((char *)arg0 + 0x50) + 0x1A) < 4U) {
             drawObjectParts(*(u8 *)((char *)arg0 + 0x50) * 0x4D0 + (char *)&osRecvMesg + 0xB0);
           } else {
-            drawObjectParts(*(u8 *)((char *)arg0 + 0x50) * 0x4D0 + D_800BFE40);
+            drawObjectParts(*(u8 *)((char *)arg0 + 0x50) * 0x4D0 + racerSlots);
           }
         }
       }

@@ -9,12 +9,12 @@ s32 loadTransformMatrix();
 s32 setTransformOrigin();
 s32 transformPointByMatrix();
 s32 func_800D950C();
-s32 func_800E775C();
+s32 setRacerSlotData();
 s32 func_800E78E8();
 extern char D_20640A0[];
 extern s16 D_800936DA;
 extern char viewCamera[];
-extern char D_800BFE40[];
+extern char racerSlots[];
 extern u8 D_800FFCD0;
 extern s16 D_80100458;
 extern u8 D_8010045A;
@@ -48,8 +48,8 @@ void func_800D8CB0(void *arg0)
   s16 var_v0_2;
   void *temp_s0;
   s32 temp_a0;
-  func_800E78E8(((*((u8 *) (((char *) arg0) + 0x80))) * 0x4D0) + D_800BFE40);
-  func_800E78E8(((*((u8 *) (((char *) arg0) + 0x81))) * 0x4D0) + D_800BFE40);
+  func_800E78E8(((*((u8 *) (((char *) arg0) + 0x80))) * 0x4D0) + racerSlots);
+  func_800E78E8(((*((u8 *) (((char *) arg0) + 0x81))) * 0x4D0) + racerSlots);
   temp_v1 = *((s16 *) (((char *) arg0) + 0x76));
   if (temp_v1 >= (-0x23))
   {
@@ -72,8 +72,8 @@ void func_800D8CB0(void *arg0)
       }
       if ((*((s16 *) (((char *) arg0) + 0x76))) == 0x12C)
       {
-        func_800E775C(((*((u8 *) (((char *) arg0) + 0x80))) * 0x4D0) + D_800BFE40, D_E0B3AA0, 0);
-        func_800E775C(((*((u8 *) (((char *) arg0) + 0x81))) * 0x4D0) + D_800BFE40, D_E0B3C90, 0);
+        setRacerSlotData(((*((u8 *) (((char *) arg0) + 0x80))) * 0x4D0) + racerSlots, D_E0B3AA0, 0);
+        setRacerSlotData(((*((u8 *) (((char *) arg0) + 0x81))) * 0x4D0) + racerSlots, D_E0B3C90, 0);
         D_8010FB9C = func_800302A4(D_800936DA, 0x3D, -5, 0x80, 0);
         D_8010FBA0 = -1;
         D_8010FBA2 = -1;
@@ -176,8 +176,8 @@ void func_800D8CB0(void *arg0)
         sp20[2] = *((u16 *) (((char *) (*((s32 **) (((char *) arg0) + 0x4C)))) + 4));
         func_8004AAC0(sp20, arg0 + 0x54);
         D_8010FB9C = func_800302A4(D_800936DA, 0x3D, -5, 0x80, 0);
-        func_800E775C(((*((u8 *) (((char *) arg0) + 0x81))) * 0x4D0) + D_800BFE40, D_E0B3B50, 0);
-        func_800E775C(((*((u8 *) (((char *) arg0) + 0x80))) * 0x4D0) + D_800BFE40, D_E0B3BF0, 0);
+        setRacerSlotData(((*((u8 *) (((char *) arg0) + 0x81))) * 0x4D0) + racerSlots, D_E0B3B50, 0);
+        setRacerSlotData(((*((u8 *) (((char *) arg0) + 0x80))) * 0x4D0) + racerSlots, D_E0B3BF0, 0);
       }
     }
     if (D_800FFCD0 == 1)

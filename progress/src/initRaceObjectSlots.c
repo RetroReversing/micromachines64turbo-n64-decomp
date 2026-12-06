@@ -1,19 +1,19 @@
 s32 initTrackMarkerTable();
-s32 func_800D7F24();
+s32 createRacerObject();
 s32 func_800D8498();
-s32 func_800E76F4();
-s32 func_800E775C();
-extern void *D_800B2D90;
+s32 initRacerSlotEntries();
+s32 setRacerSlotData();
+extern void *nodeDataTable;
 extern void *collisionNodeList;
-extern char D_800BE208[];
-extern char D_800BE20C[];
-extern char D_800BE210[];
-extern char D_800BE220[];
+extern char markerActive[];
+extern char markerState[];
+extern char markerTimer[];
+extern char markerNodes[];
 extern u8 racerSlotNext;
-extern char D_800BFE40[];
-extern char D_800C1B20[];
-extern void *D_800C2E60[];
-extern void *D_800C2E64[];
+extern char racerSlots[];
+extern char markerSlots[];
+extern void *racerNodes[];
+extern void *racerNodeCount[];
 extern s32 D_800C2E68[];
 extern char D_E0B39E8[];
 extern char D_E0B42F8[];
@@ -33,38 +33,38 @@ extern char D_E0B4460[];
     if (node != NULL) {
         do {
             if (((s32 *)node)[4] == 0x2B) {
-                D_800C2E60[0] = node;
+                racerNodes[0] = node;
                 ((s16 *)node)[0] = 0;
                 ((s16 *)node)[1] = 0;
                 ((s16 *)node)[2] = 0;
-                func_800E76F4((racerSlotNext * 0x4D0) + D_800BFE40, ((s32 *)D_800B2D90)[((s32 *)node)[4]], 0, 3);
-                func_800E775C((racerSlotNext * 0x4D0) + D_800BFE40, D_E0B39E8, 1);
+                initRacerSlotEntries((racerSlotNext * 0x4D0) + racerSlots, ((s32 *)nodeDataTable)[((s32 *)node)[4]], 0, 3);
+                setRacerSlotData((racerSlotNext * 0x4D0) + racerSlots, D_E0B39E8, 1);
                 ((u8 *)node)[0x74] = racerSlotNext;
-                func_800D8498(D_800C2E60[0], 0x12, 0x22, racerSlotNext);
+                func_800D8498(racerNodes[0], 0x12, 0x22, racerSlotNext);
                 racerSlotNext += 1;
             }
             if (((s32 *)node)[4] == 0x2D) {
-                D_800C2E64[0] = node;
+                racerNodeCount[0] = node;
                 ((s16 *)node)[0] = 0;
                 ((s16 *)node)[1] = 0;
                 ((s16 *)node)[2] = 0;
-                func_800E76F4((racerSlotNext * 0x4D0) + D_800BFE40, ((s32 *)D_800B2D90)[((s32 *)node)[4]], 0, 3);
-                func_800E775C((racerSlotNext * 0x4D0) + D_800BFE40, D_E0B42F8, 1);
+                initRacerSlotEntries((racerSlotNext * 0x4D0) + racerSlots, ((s32 *)nodeDataTable)[((s32 *)node)[4]], 0, 3);
+                setRacerSlotData((racerSlotNext * 0x4D0) + racerSlots, D_E0B42F8, 1);
                 ((u8 *)node)[0x74] = racerSlotNext;
-                func_800D7F24(D_800C2E64[0], 9, 0x11, 0x1E, (s32)racerSlotNext);
+                createRacerObject(racerNodeCount[0], 9, 0x11, 0x1E, (s32)racerSlotNext);
                 racerSlotNext += 1;
             }
             if (((s32 *)node)[4] == 0x22) {
                 objectSlot = objectCount & 0xFF;
-                objectData = D_800C1B20 + objectSlot * 0x4D0;
-                func_800E76F4(objectData, ((s32 *)D_800B2D90)[0x88 / 4], 0, 2);
-                func_800E775C(objectData, D_E0B4460, 0);
+                objectData = markerSlots + objectSlot * 0x4D0;
+                initRacerSlotEntries(objectData, ((s32 *)nodeDataTable)[0x88 / 4], 0, 2);
+                setRacerSlotData(objectData, D_E0B4460, 0);
                 nodeFlag = objectCount + 0xF0;
                 ((u8 *)node)[0x74] = nodeFlag;
-                D_800BE20C[objectSlot] = 0;
-                ((u16 *)D_800BE210)[objectSlot] = 0x19;
-                D_800BE208[objectSlot] = 1;
-                ((void **)D_800BE220)[objectSlot] = node;
+                markerState[objectSlot] = 0;
+                ((u16 *)markerTimer)[objectSlot] = 0x19;
+                markerActive[objectSlot] = 1;
+                ((void **)markerNodes)[objectSlot] = node;
                 objectCount += 1;
             }
             node = ((void **)node)[8];

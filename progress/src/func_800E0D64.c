@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800E7FD4(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK func_800E80A8(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK initPlayerSlotEntries(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK setPlayerSlotData(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK D_202B7C0;
 extern M2C_UNK D_2031610;
 extern M2C_UNK D_2036A68;
@@ -31,14 +31,14 @@ extern M2C_UNK D_E0B5EB0;
 extern M2C_UNK D_E0B5F88;
 
 void func_800E0D64(void) {
-    func_800E7FD4(&D_8011EBA0, &D_202B7C0, &D_E0B4E58, 2);
-    func_800E80A8(&D_8011EBA0, &D_E0B4E58, 0);
-    func_800E7FD4(&D_8011F720, &D_2031610, &D_E0B4F08, 1);
-    func_800E80A8(&D_8011F720, &D_E0B4F08, 0);
-    func_800E7FD4(&D_801202A0, &D_2036A68, &D_E0B5748, 3);
-    func_800E80A8(&D_801202A0, &D_E0B5748, 0);
-    func_800E7FD4(&D_80120E20, &D_203B4A8, &D_E0B5EB0, 3);
-    func_800E80A8(&D_80120E20, &D_E0B5EB0, 0);
-    func_800E7FD4(&D_801219A0, &D_203C000, &D_E0B5F88, 1);
-    func_800E80A8(&D_801219A0, &D_E0B5F88, 0);
+    initPlayerSlotEntries(&D_8011EBA0, &D_202B7C0, &D_E0B4E58, 2);
+    setPlayerSlotData(&D_8011EBA0, &D_E0B4E58, 0);
+    initPlayerSlotEntries(&D_8011F720, &D_2031610, &D_E0B4F08, 1);
+    setPlayerSlotData(&D_8011F720, &D_E0B4F08, 0);
+    initPlayerSlotEntries(&D_801202A0, &D_2036A68, &D_E0B5748, 3);
+    setPlayerSlotData(&D_801202A0, &D_E0B5748, 0);
+    initPlayerSlotEntries(&D_80120E20, &D_203B4A8, &D_E0B5EB0, 3);
+    setPlayerSlotData(&D_80120E20, &D_E0B5EB0, 0);
+    initPlayerSlotEntries(&D_801219A0, &D_203C000, &D_E0B5F88, 1);
+    setPlayerSlotData(&D_801219A0, &D_E0B5F88, 0);
 }

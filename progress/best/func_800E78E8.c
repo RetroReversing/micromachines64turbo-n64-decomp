@@ -3,7 +3,7 @@
 #define CT (*(s32 *)((s8 *)arg0+0x3C8))
 #define VX (*(volatile s32 *)((s8 *)arg0+0x3C8))
 #define UPDATE(p,d,x,j,k) t = SH(p,d); SH(p,d) = (s32)((f32)t + (f32)((k SH(x,j)) - t)*rate)
-void func_800E775C(void *, s32, s32);
+void setRacerSlotData(void *, s32, s32);
 void *func_800E7858(void *, s16, s32, s32);
 extern f64 D_800CDCA0;
 s32 func_800E78E8(void *arg0) {
@@ -59,7 +59,7 @@ s32 func_800E78E8(void *arg0) {
  }
  if(cond&255) {
   if (!UB(arg0,0x3BE)) { UB(arg0,0x3BF)=1; return 1; }
-  func_800E775C(arg0,*(s32 *)((s8 *)arg0+0x3B0),UB(arg0,0x3BE));
+  setRacerSlotData(arg0,*(s32 *)((s8 *)arg0+0x3B0),UB(arg0,0x3BE));
  }
  return 0;
 }

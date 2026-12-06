@@ -2,7 +2,7 @@ s32 func_800E7660();
 void *func_800E82C4();
 extern char D_B0556FE0[];
 
-void func_800E80A8(void *arg0, s32 arg1, s8 arg2) {
+void setPlayerSlotData(void *arg0, s32 arg1, s8 arg2) {
     s16 i;
     s16 t;
     void *p;

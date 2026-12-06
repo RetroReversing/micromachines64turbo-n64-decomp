@@ -19,8 +19,8 @@ s32 func_80044D48(M2C_UNK, s16 *, s16 *, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_8004CA7C();                            /* extern */
 M2C_UNK func_8006D630();                            /* extern */
 M2C_UNK func_800DC86C();                            /* extern */
-M2C_UNK func_800E7FD4(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
-M2C_UNK func_800E80A8(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK initPlayerSlotEntries(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
+M2C_UNK setPlayerSlotData(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 extern M2C_UNK D_2049DC0;
 extern M2C_UNK D_20557B0;
 extern M2C_UNK D_800936E0;
@@ -95,8 +95,8 @@ block_10:
         goto block_11;
     case 2:
         raceStartPhase = 4;
-        func_800E7FD4(&D_801219A0, &D_2049DC0, &D_E0B6058, 2);
-        func_800E80A8(&D_801219A0, &D_E0B6058, 0);
+        initPlayerSlotEntries(&D_801219A0, &D_2049DC0, &D_E0B6058, 2);
+        setPlayerSlotData(&D_801219A0, &D_E0B6058, 0);
         D_8011EB72 = 3;
         countdownFrames = 0xCB;
         break;
@@ -119,8 +119,8 @@ block_11:
     func_8004CA7C();
     func_8006D630();
     func_800DC86C();
-    func_800E7FD4(&D_8011EBA0, &D_20557B0, &D_E0B6178, 2);
-    func_800E80A8(&D_8011EBA0, &D_E0B6178, 0);
+    initPlayerSlotEntries(&D_8011EBA0, &D_20557B0, &D_E0B6178, 2);
+    setPlayerSlotData(&D_8011EBA0, &D_E0B6178, 0);
     func_80044A90();
     startPos[0] = 0x1A0;
     startPos[1] = 0;

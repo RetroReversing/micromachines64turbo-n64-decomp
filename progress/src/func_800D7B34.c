@@ -13,22 +13,22 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 updateRacerTrackTarget();
-s32 func_800E80A8();
+s32 setPlayerSlotData();
 s32 updateHudAnimation();
 extern char trackMarkerTable[];
 extern char D_800BE272[];
 extern char D_800BE274[];
-extern char D_800BE450[];
+extern char playerRacerSlot[];
 extern char D_E0B3EC8[];
 
 void func_800D7B34(void *arg0) {
     u16 temp_v1;
     void *temp_v0;
 
-    updateHudAnimation(D_800BE450);
+    updateHudAnimation(playerRacerSlot);
     if (M2C_FIELD(arg0, u16 *, 0x50) == 0xDC) {
         if (M2C_FIELD(M2C_FIELD(arg0, s32 **, 0x4C), s32 *, 0x14) != -1) {
-            func_800E80A8(D_800BE450, D_E0B3EC8, 0);
+            setPlayerSlotData(playerRacerSlot, D_E0B3EC8, 0);
         }
     }
     if (M2C_FIELD(arg0, u16 *, 0x50) == 0xC6) {

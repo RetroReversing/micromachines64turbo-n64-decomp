@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 
-extern int D_800C2E64;
+extern int racerNodeCount;
 s32 func_800D88E8();
-s32 func_800E76F4();
-s32 func_800E775C();
-extern void *D_800B2D90;
+s32 initRacerSlotEntries();
+s32 setRacerSlotData();
+extern void *nodeDataTable;
 extern void *collisionNodeList;
 extern char racerSlotUsed[];
 extern char racerSlotNodes[];
@@ -24,8 +24,8 @@ extern s8 D_800BE256;
 extern u8 D_800BE257;
 extern u8 racerSlotNext;
 extern char D_800BEFD0[];
-extern char D_800BFE40[];
-extern void *D_800C2E60;
+extern char racerSlots[];
+extern void *racerNodes;
 extern char D_E0B4530[];
 extern char D_E0B4880[];
 
@@ -40,11 +40,11 @@ void func_8006C15C(void) {
     if (var_s2 != NULL) {
         do {
             if ((*(s32 *)((s8 *)var_s2 + 0x10)) == 3) {
-                D_800C2E60 = var_s2;
+                racerNodes = var_s2;
             }
             if ((*(s32 *)((s8 *)var_s2 + 0x10)) == 0x2C) {
-                func_800E76F4((racerSlotNext * 0x4D0) + D_800BFE40, (*(s32 *)((s8 *)D_800B2D90 + 0xB0)), 0, 2);
-                func_800E775C((racerSlotNext * 0x4D0) + D_800BFE40, D_E0B4880, 1);
+                initRacerSlotEntries((racerSlotNext * 0x4D0) + racerSlots, (*(s32 *)((s8 *)nodeDataTable + 0xB0)), 0, 2);
+                setRacerSlotData((racerSlotNext * 0x4D0) + racerSlots, D_E0B4880, 1);
                 (*(u8 *)((s8 *)var_s2 + 0x74)) = (u8) racerSlotNext;
                 D_800BE257 = racerSlotNext;
                 D_800BE256 = 1;
@@ -52,8 +52,8 @@ void func_8006C15C(void) {
             }
             if ((*(s32 *)((s8 *)var_s2 + 0x10)) == 0x18) {
                 temp_s0 = (var_s3 * 0x4D0) + D_800BEFD0;
-                func_800E76F4(temp_s0, (*(s32 *)((s8 *)D_800B2D90 + 0x60)), 0, 2);
-                func_800E775C(temp_s0, D_E0B4530, 0);
+                initRacerSlotEntries(temp_s0, (*(s32 *)((s8 *)nodeDataTable + 0x60)), 0, 2);
+                setRacerSlotData(temp_s0, D_E0B4530, 0);
                 (*(u8 *)((s8 *)var_s2 + 0x74)) = (u8) (var_s3 - 0x1A);
                 *(racerSlotUsed + var_s3) = 1;
                 *(s32 *)(racerSlotNodes + (var_s3 * 4)) = var_s2;
@@ -62,8 +62,8 @@ void func_8006C15C(void) {
             var_s2 = (*(s32 **)((s8 *)var_s2 + 0x20));
         } while (var_s2 != NULL);
     }
-    *(s32 *)&D_800C2E64 = 0;
-    if ((*(s32 *)((s8 *)&D_800C2E64 + (-4))) != 0) {
-        func_800D88E8((*(s32 *)((s8 *)&D_800C2E64 + (-4))), 0xA, -0x64);
+    *(s32 *)&racerNodeCount = 0;
+    if ((*(s32 *)((s8 *)&racerNodeCount + (-4))) != 0) {
+        func_800D88E8((*(s32 *)((s8 *)&racerNodeCount + (-4))), 0xA, -0x64);
     }
 }

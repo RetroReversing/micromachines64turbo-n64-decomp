@@ -1,4 +1,4 @@
-s32 func_800E80A8();
+s32 setPlayerSlotData();
 extern char D_8024C2E8[];
 extern char D_801260F8[];
 extern s32 D_8022874C[];
@@ -28,7 +28,7 @@ __repair_arg0_wide = arg0;
             p = D_801260F8 + __repair_arg0_wide * 0xB80;
         }
         if (*(s32 *) (p + 0x870) != a2 || *(u8 *) (p + 0x87A) != 0) {
-            func_800E80A8(p, a2, 0);
+            setPlayerSlotData(p, a2, 0);
             if ((u8) arg2 != 0) {
                 *(u16 *) (0x802286C0 + arg3 * 2) = arg1;
             } else {
@@ -36,7 +36,7 @@ __repair_arg0_wide = arg0;
             }
             if (arg1 == 0xA) {
                 extern char D_8012BCF8[];
-                func_800E80A8(D_8012BCF8, *(s32 *) (0x80228760 + arg0 * 48), 0);
+                setPlayerSlotData(D_8012BCF8, *(s32 *) (0x80228760 + arg0 * 48), 0);
             }
         }
     }

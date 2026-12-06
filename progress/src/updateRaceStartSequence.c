@@ -10,8 +10,8 @@ s32 func_800604C4();
 s32 getPadPressedBits();
 s32 func_800E0D64();
 s32 func_800E11EC();
-s32 func_800E7FD4();
-s32 func_800E80A8();
+s32 initPlayerSlotEntries();
+s32 setPlayerSlotData();
 s32 updateHudAnimation();
 s32 func_800EA7A0();
 extern char D_2049DC0[];
@@ -147,8 +147,8 @@ extern char D_E0B6058[];
             if ((s16) newCountdown == 0x7E) {
                 func_800604C4(0, 0xA, 0);
             } else if ((s16) countdownFrames == 0xCA) {
-                func_800E7FD4(D_801219A0, D_2049DC0, D_E0B6058, 2);
-                func_800E80A8(D_801219A0, D_E0B6058, 0);
+                initPlayerSlotEntries(D_801219A0, D_2049DC0, D_E0B6058, 2);
+                setPlayerSlotData(D_801219A0, D_E0B6058, 0);
             }
             if ((s16) countdownFrames >= 0xC6) {
                 D_8011EB72 = 2;

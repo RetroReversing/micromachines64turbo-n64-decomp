@@ -16,7 +16,7 @@ extern M2C_UNK trackMarkerTable;
 extern s16 D_800BE272;
 extern s16 D_800BE274;
 
-void func_8006A1B0(void) {
+void initTrackMarkerData(void) {
     M2C_FIELD(&trackMarkerTable, s16 *, 0) = 0x21C;
     D_800BE272 = 0xEE7;
     D_800BE274 = -0xE1;

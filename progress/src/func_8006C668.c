@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800E76F4();
-s32 func_800E775C();
-extern void *D_800B2D90;
+s32 initRacerSlotEntries();
+s32 setRacerSlotData();
+extern void *nodeDataTable;
 extern void *collisionNodeList;
 extern char racerSlotUsed[];
 extern char racerSlotNodes[];
 extern char D_800BEFD0[];
-extern s32 D_800C2E60;
+extern s32 racerNodes;
 extern char D_E0B4530[];
 
 void func_8006C668(void) {
@@ -33,8 +33,8 @@ void func_8006C668(void) {
         do {
             if (M2C_FIELD(var_s3, s32 *, 0x10) == 0x18) {
                 temp_s0 = (var_s2 * 0x4D0) + D_800BEFD0;
-                func_800E76F4(temp_s0, M2C_FIELD(D_800B2D90, s32 *, 0x60), 0, 2);
-                func_800E775C(temp_s0, D_E0B4530, 0);
+                initRacerSlotEntries(temp_s0, M2C_FIELD(nodeDataTable, s32 *, 0x60), 0, 2);
+                setRacerSlotData(temp_s0, D_E0B4530, 0);
                 M2C_FIELD(var_s3, s8 *, 0x74) = (s8) (var_s2 - 0x1A);
                 *(racerSlotUsed + var_s2) = 1;
                 *(s32 *)((var_s2 * 4) + racerSlotNodes) = var_s3;
@@ -43,5 +43,5 @@ void func_8006C668(void) {
             var_s3 = M2C_FIELD(var_s3, s32 **, 0x20);
         } while (var_s3 != NULL);
     }
-    D_800C2E60 = 0;
+    racerNodes = 0;
 }

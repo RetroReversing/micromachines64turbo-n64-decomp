@@ -1,4 +1,4 @@
-void func_800E7FD4(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+void initPlayerSlotEntries(u8 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     u8 i;
     u8 n;
     u8 *p;

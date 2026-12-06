@@ -1,4 +1,4 @@
-s32 func_800E775C();
+s32 setRacerSlotData();
 extern char D_3028070[];
 extern s8 D_80246150;
 extern u8 D_802468BC[];
@@ -89,13 +89,13 @@ void func_802341DC_code_8022EED0(s32 arg0)
         {
           if ((*((s32 *) (((s8 *) temp_s0_2) + 0x3B0))) == D_E09E028)
           {
-            func_800E775C(temp_s0_2, D_E09E0E8, 0);
+            setRacerSlotData(temp_s0_2, D_E09E0E8, 0);
           }
           if ((*((s32 *) (((s8 *) temp_s0_2) + 0x3B0))) == D_E09FA80)
           {
             var_a1 = D_E09FB30;
             {
-              func_800E775C(temp_s0_2, var_a1, 0);
+              setRacerSlotData(temp_s0_2, var_a1, 0);
               goto block_16;
             }
           }
@@ -105,7 +105,7 @@ void func_802341DC_code_8022EED0(s32 arg0)
         {
           var_a1 = D_E09E2E0;
           block_15:
-          func_800E775C(temp_s0_2, var_a1, 0);
+          setRacerSlotData(temp_s0_2, var_a1, 0);
 
         }
         goto block_16;
@@ -129,19 +129,19 @@ void func_802341DC_code_8022EED0(s32 arg0)
     {
       if ((*((s32 *) (((s8 *) temp_s0_2) + 0x3B0))) != D_E09FA80)
       {
-        func_800E775C(temp_s0_2, D_E09FA80, 0);
+        setRacerSlotData(temp_s0_2, D_E09FA80, 0);
       }
     }
     else
       if ((*((s32 *) (((s8 *) temp_s0_2) + 0x3B0))) != D_E09E028)
     {
-      func_800E775C(temp_s0_2, D_E09E028, 0);
+      setRacerSlotData(temp_s0_2, D_E09E028, 0);
     }
   }
   else
     if ((*((s32 *) (((s8 *) temp_s0_2) + 0x3B0))) != D_E09E230)
   {
-    func_800E775C(temp_s0_2, D_E09E230, 0);
+    setRacerSlotData(temp_s0_2, D_E09E230, 0);
   }
   var_s1 = 0;
   loop_literal0 = 0x16;

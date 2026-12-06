@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 
-s32 func_800E76F4();
-s32 func_800E775C();
+s32 initRacerSlotEntries();
+s32 setRacerSlotData();
 s32 func_80237C54_code_8022EED0();
 extern char D_30336E8[];
 extern s32 gameState;
@@ -74,7 +74,7 @@ void initAiRacerSlot(s32 arg0) {
     *((u8 *)((s8 *)D_80257B21 + temp_v0)) = 0;
     *((u8 *)((s8 *)aiActive + temp_v0)) = 0;
     temp_s0 = (void *)((var_s1 * 0x4D0)); temp_s0 = (void *)((char *)temp_s0 + (s32)(D_80257F68));
-    func_800E76F4(temp_s0, D_30336E8, 0, 1);
-    func_800E775C(temp_s0, D_E0B3618, 0);
+    initRacerSlotEntries(temp_s0, D_30336E8, 0, 1);
+    setRacerSlotData(temp_s0, D_E0B3618, 0);
     func_80237C54_code_8022EED0(var_s1, M2C_FIELD((gameState + var_s1), u8 *, 0xA0));
 }

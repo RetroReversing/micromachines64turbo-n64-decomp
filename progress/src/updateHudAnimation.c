@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800E80A8(void *, s32, u8);
+s32 setPlayerSlotData(void *, s32, u8);
 void *func_800E82C4(void *, s16, s32, s32);
 extern f64 D_800CDCB8;
 
@@ -109,7 +109,7 @@ block_15:
             (*(s8 *)((s8 *)hud + 0x87B)) = 0;
             return 1;
         }
-        func_800E80A8(hud, (*(s32 *)((s8 *)hud + 0x870)), (*(u8 *)((s8 *)hud + 0x879)));
+        setPlayerSlotData(hud, (*(s32 *)((s8 *)hud + 0x870)), (*(u8 *)((s8 *)hud + 0x879)));
         return 0;
     }
     return 0;

@@ -7,7 +7,7 @@ s32 func_800D7D10(void *);
 s32 func_800E78E8(void *);
 extern s32 viewCamera;
 extern s16 trackMarkerTable[][4];
-extern s32 D_800BFE40;
+extern s32 racerSlots;
 extern u16 D_80100454;
 
 /* Moves an object along the track marker table and advances its phase timer; while the timer is running it steps the marker position with its velocity, then it recomputes the on-screen position and the heading offset. */ void updateTrackMarkerMotion(void *obj) {
@@ -21,7 +21,7 @@ extern u16 D_80100454;
     void *spriteObj;
 
     phase = *(u16 *)((s8 *)obj + 0x78);
-    func_800E78E8((*(u8 *)((s8 *)obj + 0x86) * 0x4D0) + (u8 *)&D_800BFE40);
+    func_800E78E8((*(u8 *)((s8 *)obj + 0x86) * 0x4D0) + (u8 *)&racerSlots);
     if (phase == 0) {
         *(s16 *)((s8 *)obj + 0x30) = 0;
         *(s16 *)((s8 *)obj + 0x32) = 0;

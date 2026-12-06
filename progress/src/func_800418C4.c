@@ -25,7 +25,7 @@ extern s32 D_800B2D5C;
 extern s32 D_800B2D74;
 extern s32 D_800B2D78;
 extern s32 D_800B2D88;
-extern s32 *D_800B2D90;
+extern s32 *nodeDataTable;
 extern s32 D_800B2E08;
 extern s32 *D_800B2F50;
 
@@ -41,8 +41,8 @@ void func_800418C4(void) {
     func_800E6240(4);
     sp10 += 4;
     n = D_800B2D78 * 4;
-    D_800B2D90 = func_800E61EC(n, 0);
-    func_80043928(D_800B2D90, sp10, n);
+    nodeDataTable = func_800E61EC(n, 0);
+    func_80043928(nodeDataTable, sp10, n);
     sp10 += n;
     n = D_800B2D78 * 8;
     D_800B2F50 = func_800E61EC(n, 0);

@@ -1,18 +1,18 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 s32 lcgRandomMod();
 s32 func_800D2EFC();
-s32 func_800E775C();
+s32 setRacerSlotData();
 s32 func_800E78E8();
-s32 func_800E80A8();
+s32 setPlayerSlotData();
 s32 updateHudAnimation();
 extern s32 lastCollidedNode;
-extern u8 D_800BE200;
-extern s16 D_800BE202;
-extern s32 D_800BE204;
-extern char D_800BE208[];
-extern s8 D_800BE20C[];
-extern char D_800BE210[];
-extern char D_800BE220[];
+extern u8 playerNodeFound;
+extern s16 playerNodeType;
+extern s32 playerNode;
+extern char markerActive[];
+extern s8 markerState[];
+extern char markerTimer[];
+extern char markerNodes[];
 extern char racerSlotUsed[];
 extern char racerSlotNodes[];
 extern char D_800BE250[];
@@ -22,10 +22,10 @@ extern u8 D_800BE258;
 extern u8 D_800BE259;
 extern s32 D_800BE25C;
 extern s16 D_800BE260;
-extern char D_800BE450[];
+extern char playerRacerSlot[];
 extern char D_800BEFD0[];
-extern char D_800BFE40[];
-extern char D_800C1B20[];
+extern char racerSlots[];
+extern char markerSlots[];
 extern char D_E0B4118[];
 extern char D_E0B43B0[];
 extern char D_E0B4460[];
@@ -54,7 +54,7 @@ void updateHudMessages(void) {
   void *var_a0;
   if (D_800BE256 == 1)
   {
-    func_800E78E8((D_800BE257 * 0x4D0) + D_800BFE40);
+    func_800E78E8((D_800BE257 * 0x4D0) + racerSlots);
   }
   if (D_800BE258 == 1)
   {
@@ -63,26 +63,26 @@ void updateHudMessages(void) {
       lastCollidedNode = 0;
       if (D_800BE260 == 0)
       {
-        func_800E775C((D_800BE259 * 0x4D0) + D_800BFE40, D_E0B47B0, 0);
+        setRacerSlotData((D_800BE259 * 0x4D0) + racerSlots, D_E0B47B0, 0);
         D_800BE260 = 0x1E;
       }
     }
-    func_800E78E8((D_800BE259 * 0x4D0) + D_800BFE40);
+    func_800E78E8((D_800BE259 * 0x4D0) + racerSlots);
     if (D_800BE260 > 0)
     {
       D_800BE260 -= 1;
     }
   }
-  if (D_800BE200 == 1)
+  if (playerNodeFound == 1)
   {
-    if (D_800BE202 == 0)
+    if (playerNodeType == 0)
     {
-      func_800E80A8(D_800BE450, D_E0B4118, 0);
-      D_800BE202 = lcgRandomMod(0x41) + 0xF;
-      func_800D2EFC(D_800BE204);
+      setPlayerSlotData(playerRacerSlot, D_E0B4118, 0);
+      playerNodeType = lcgRandomMod(0x41) + 0xF;
+      func_800D2EFC(playerNode);
     }
-    updateHudAnimation(D_800BE450);
-    D_800BE202 = (u16) D_800BE202 - 1;
+    updateHudAnimation(playerRacerSlot);
+    playerNodeType = (u16) playerNodeType - 1;
   }
   {
       u8 __repair_i;
@@ -97,15 +97,15 @@ void updateHudMessages(void) {
           temp_v0 = lcgRandomMod(0x78);
           if ((u32) (temp_v0 & 0xFF) < 0x28U)
           {
-              func_800E775C(D_800BEFD0 + __repair_i * 0x4D0, D_E0B4530, 0);
+              setRacerSlotData(D_800BEFD0 + __repair_i * 0x4D0, D_E0B4530, 0);
           }
           else if ((u32) (temp_v0 & 0xFF) < 0x50U)
           {
-              func_800E775C(D_800BEFD0 + __repair_i * 0x4D0, D_E0B45F0, 0);
+              setRacerSlotData(D_800BEFD0 + __repair_i * 0x4D0, D_E0B45F0, 0);
           }
           else
           {
-              func_800E775C(D_800BEFD0 + __repair_i * 0x4D0, D_E0B46C0, 0);
+              setRacerSlotData(D_800BEFD0 + __repair_i * 0x4D0, D_E0B46C0, 0);
           }
           *(s16 *)((__repair_i * 2) + D_800BE250) = lcgRandomMod(0xA) + 0x19;
           }
@@ -124,52 +124,52 @@ void updateHudMessages(void) {
   do
   {
     do { var_s0_2 = var_s1_2 & 0xFF; } while(0);
-    if (*(D_800BE208 + var_s0_2) == 1)
+    if (*(markerActive + var_s0_2) == 1)
     {
       var_a0_2 = var_s0_2 * 4;
-      if (*(s32 *)(D_800BE220 + var_a0_2) == lastCollidedNode)
+      if (*(s32 *)(markerNodes + var_a0_2) == lastCollidedNode)
       {
         lastCollidedNode = 0;
-        temp_s2 = (var_s0_2 * 2) + D_800BE210;
+        temp_s2 = (var_s0_2 * 2) + markerTimer;
         temp_v1 = var_s1_2 & 0xFF;
-        if ((*temp_s2 == 0) && (*(D_800BE20C + var_s0_2) == 2))
+        if ((*temp_s2 == 0) && (*(markerState + var_s0_2) == 2))
         {
           do
           {
-            func_800E775C((var_s0_2 * 0x4D0) + D_800C1B20, D_E0B43B0, 0);
+            setRacerSlotData((var_s0_2 * 0x4D0) + markerSlots, D_E0B43B0, 0);
           }
           while (0);
           *temp_s2 = 0xF;
-          *(D_800BE20C + var_s0_2) = 1;
+          *(markerState + var_s0_2) = 1;
           var_s0_2 = var_s1_2 & 0xFF;
         }
         else
         {
           var_s0_2 = var_s1_2 & 0xFF;
-          do { if (*(D_800BE20C + temp_v1) == 3)
+          do { if (*(markerState + temp_v1) == 3)
           {
-            *(s16 *)((temp_v1 * 2) + D_800BE210) = 0xA;
+            *(s16 *)((temp_v1 * 2) + markerTimer) = 0xA;
           } } while (0);
         }
         var_a0_2 = var_s0_2 * 4;
       }
-      if ((func_800E78E8(((((((var_a0_2 + var_s0_2) * 4) - var_s0_2) * 4) + var_s0_2) * 0x10) + D_800C1B20) & 0xFF) == 1)
+      if ((func_800E78E8(((((((var_a0_2 + var_s0_2) * 4) - var_s0_2) * 4) + var_s0_2) * 0x10) + markerSlots) & 0xFF) == 1)
       {
-        if (*(D_800BE20C + var_s0_2) == 0)
+        if (*(markerState + var_s0_2) == 0)
         {
-          *(D_800BE20C + var_s0_2) = 2;
+          *(markerState + var_s0_2) = 2;
           var_s0_2 = var_s1_2 & 0xFF;
         }
         else
         {
           var_a0_2_b1 = var_s1_2 & 0xFF;
           var_v0_2 = var_s1_2 & 0xFF;
-          if (*(D_800BE20C + var_a0_2_b1) == 1)
+          if (*(markerState + var_a0_2_b1) == 1)
           {
-            *(D_800BE20C + var_a0_2_b1) = 3;
+            *(markerState + var_a0_2_b1) = 3;
           }
         }
-        temp_a0_2 = (s16 *)D_800BE210 + (var_s1_2 & 0xff);
+        temp_a0_2 = (s16 *)markerTimer + (var_s1_2 & 0xff);
         temp_v0_4 = *temp_a0_2;
         if (temp_v0_4 > 0)
         {
@@ -178,11 +178,11 @@ void updateHudMessages(void) {
         else
         {
           temp_s0 = var_s1_2 & 0xFF;
-          if (*(D_800BE20C + temp_s0) == 3)
+          if (*(markerState + temp_s0) == 3)
           {
-            func_800E775C((temp_s0 * 0x4D0) + D_800C1B20, D_E0B4460, 0);
-            *(s16 *)((temp_s0 * 2) + D_800BE210) = 0xF;
-            *(D_800BE20C + temp_s0) = 0;
+            setRacerSlotData((temp_s0 * 0x4D0) + markerSlots, D_E0B4460, 0);
+            *(s16 *)((temp_s0 * 2) + markerTimer) = 0xF;
+            *(markerState + temp_s0) = 0;
           }
         }
       }

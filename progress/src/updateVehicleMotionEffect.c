@@ -21,7 +21,7 @@ s32 transformPointByMatrix();
 s32 func_800D82B4();
 s32 func_800E78E8();
 extern char viewCamera[];
-extern char D_800BFE40[];
+extern char racerSlots[];
 
 /* Advances an object's motion and updates its linked render/effect state. */
 /* Advances one object's heading and position for this frame, updates its linked effect state, and counts down its phase timer. */ void updateVehicleMotionEffect(void *object) {
@@ -37,7 +37,7 @@ extern char D_800BFE40[];
     int temp2;
 
     phaseTimer = (*(u16 *)((s8 *)object + 0x7C));
-    func_800E78E8(((*(u8 *)((s8 *)object + 0x86)) * 0x4D0) + D_800BFE40);
+    func_800E78E8(((*(u8 *)((s8 *)object + 0x86)) * 0x4D0) + racerSlots);
     velocity[0] = fixedSin12((*(s16 *)((s8 *)object + 0x78)));
     temp_v0 = fixedCos12((*(s16 *)((s8 *)object + 0x78)));
     velocity[1] = ((s16) ((s32) ((temp_v0 >> 0x1F) + temp_v0) >> 1));
