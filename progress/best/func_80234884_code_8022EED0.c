@@ -19,7 +19,7 @@ s32 emitTiledRectGrid(s32, s32, s32, s32, s32 *, s32);
 s32 copyFrameBuffer();
 s32 playSfx();
 s32 armPendingRequest();
-s32 func_80031F38();
+s32 queuePendingRequest();
 s32 resetHudSlotStates();
 s32 assignRacerSlots();
 s32 func_80058CE4();
@@ -167,7 +167,7 @@ void func_80234884_code_8022EED0(s32 arg0)
         while (var_s2 < 8);
         *((u8 *) (((char *) gameState) + 0x70)) = 0U;
       }
-      func_80031F38(0x40);
+      queuePendingRequest(0x40);
       (*(s32 *)&D_80100AC4) = 6;
       playSfx(7);
       goto block_15;
@@ -345,7 +345,7 @@ void func_80234884_code_8022EED0(s32 arg0)
         emitTiledRectGrid(0x140, 0xF0, 0, 0, &D_803DA800, 0);
         if (D_80257AE8() & 0xFF)
       {
-        func_80031F38(0x40);
+        queuePendingRequest(0x40);
         selectMode = 2;
         (*(u8 *)&menuRefreshFlag) = 0;
         func_80058CE4();

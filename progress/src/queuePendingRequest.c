@@ -4,9 +4,9 @@ extern s8 D_8009399E;
 extern s8 D_8009399F;
 extern s16 D_800AD3F0;
 
-void func_80031F38(s16 arg0) {
+/* Stores a request value in D_800AD3F0 and raises the first pending flag, without the second flag armPendingRequest sets. */ void queuePendingRequest(s16 request) {
     D_8009399D = 1;
     D_8009399E = 0;
-    D_800AD3F0 = arg0;
+    D_800AD3F0 = request;
     D_8009399F = 0;
 }
