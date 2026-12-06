@@ -3,7 +3,7 @@ s32 *getHudString(s16);
 #define TEXT(id) getHudString(id)
 void func_802247E0(char *, int);
 void func_8022489C_code_80222D60(void *, s16, s16);
-s32 func_802252A8_code_80222D60(s32);
+s32 hasSlotWithId(s32);
 void func_8023E0A0_code_8022EED0(s32, s32);
 s32 getHudSlotValue(u8);
 s32 drawHudText(s32 *, u8 *, s32);
@@ -171,7 +171,7 @@ block_22:
                     if (*(u8 *)((s8 *)&D_800BC1F0 + 0xEAE) == 0xA) {
                         var_s2_3 = var_s3_2 == *(u8 *)((s8 *)&D_800BC1F0 + 0xDBB);
                     }
-                    var_v0 = (-((func_802252A8_code_80222D60(var_s3_2) & 0xFF) == 0) & 0xFF) | 0x7F;
+                    var_v0 = (-((hasSlotWithId(var_s3_2) & 0xFF) == 0) & 0xFF) | 0x7F;
                     temp_s0_2 = (var_s3_2 * 0x38) + (s8 *)&D_800BC210;
                     func_802247E0((char *)temp_s0_2, var_v0);
                     func_80225034_code_80222D60(temp_s0_2, var_s2_3 & 0xFF, 0x1000);

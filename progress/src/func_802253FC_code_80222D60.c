@@ -1,4 +1,4 @@
-s32 func_802252A8_code_80222D60();
+s32 hasSlotWithId();
 s32 func_8022530C_code_80222D60();
 s32 startMenuAnim(void *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 s32 func_80225218_code_80222D60();
@@ -31,7 +31,7 @@ void func_802253FC_code_80222D60(void)
   {
     do
     {
-      if ((!(func_802252A8_code_80222D60(var_s0) & 0xFF)) && (!(func_80225218_code_80222D60(var_s0) & 0xFF)))
+      if ((!(hasSlotWithId(var_s0) & 0xFF)) && (!(func_80225218_code_80222D60(var_s0) & 0xFF)))
       {
         *((s8 *) ((((s8 *) gameState) + (*((u8 *) (((s8 *) gameState) + 0x85)))) + 0x8F)) = (s8) var_s0;
         temp_v1 = *((u8 *) (((s8 *) gameState) + 0x85));

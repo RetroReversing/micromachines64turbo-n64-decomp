@@ -7,7 +7,7 @@ extern u8 slotCapacity;
 extern u8 slotEntryCount;
 extern u8 D_800BC807;
 extern u8 slotMenuIndex;
-extern u8 D_800BCFAB[];
+extern u8 currentSlotIndex[];
 extern s32 D_800BCFB4;
 extern u8 slotMenuState[];
 void func_8024093C_code_8022EED0(void *arg0)
@@ -26,10 +26,10 @@ void func_8024093C_code_8022EED0(void *arg0)
   {
     case 10:
       temp2 = var_v1 & 0xFF;
-      temp_s1 = D_800BCFAB[0] & 0xFF;
+      temp_s1 = currentSlotIndex[0] & 0xFF;
       func_8023E3D4_code_8022EED0();
       var_v1 = temp2;
-      if (temp_s1 != D_800BCFAB[0])
+      if (temp_s1 != currentSlotIndex[0])
     {
       playSfx(0);
       var_v1 = var_v1 & 0xFF;

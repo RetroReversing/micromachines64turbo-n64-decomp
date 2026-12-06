@@ -17,8 +17,8 @@ extern f32 m2c_fbits;
 extern signed char slotMenuState;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 
-s32 func_802252A8_code_80222D60();
-extern u8 D_800BCFAB;
+s32 hasSlotWithId();
+extern u8 currentSlotIndex;
 
 void func_8023E3D4_code_8022EED0(void) {
     s32 var_s0;
@@ -26,13 +26,13 @@ void func_8023E3D4_code_8022EED0(void) {
     signed char *__base_D_800BD09E;
 
 
-    if ((var_s0 = D_800BCFAB) != 0) {
+    if ((var_s0 = currentSlotIndex) != 0) {
         s8 val = 0xA;
         __base_D_800BD09E = &slotMenuState;
         var_s0 -= 1;
 for (;;)
 {
-        if (!(func_802252A8_code_80222D60(var_s0) & 0xFF)) {
+        if (!(hasSlotWithId(var_s0) & 0xFF)) {
             (*__base_D_800BD09E) = val;
             M2C_FIELD(__base_D_800BD09E, s8 *, -0xF3) = var_s0;
             return;

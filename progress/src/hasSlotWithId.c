@@ -1,6 +1,6 @@
 extern void *gameState;
 
-s32 func_802252A8_code_80222D60(s32 arg0)
+s32 hasSlotWithId(s32 arg0)
 {
     s32 i;
     s8 *p;

@@ -1,11 +1,11 @@
-s32 func_802252A8_code_80222D60(s32);
+s32 hasSlotWithId(s32);
 extern void *gameState;
-extern u8 D_800BCFAB;
+extern u8 currentSlotIndex;
 extern s8 slotMenuState;
 
-void func_8023E448_code_8022EED0(void) {
+void advanceSlotSelection(void) {
     s32 var_s0;
-    s8 *base = (s8 *)&D_800BCFAB;
+    s8 *base = (s8 *)&currentSlotIndex;
     s8 *pF3 = base + 0xF3;
 
     var_s0 = *(u8 *)base;
@@ -16,8 +16,8 @@ void func_8023E448_code_8022EED0(void) {
     }
     var_s0++;
     while (1) {
-        if (!(func_802252A8_code_80222D60(var_s0) & 0xFF)) {
-            *(u8 *)&D_800BCFAB = (u8)var_s0;
+        if (!(hasSlotWithId(var_s0) & 0xFF)) {
+            *(u8 *)&currentSlotIndex = (u8)var_s0;
             return;
         }
         if (var_s0 == (*(u8 *)((s8 *)gameState + 0x84) - 1)) {

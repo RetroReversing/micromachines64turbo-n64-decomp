@@ -1,7 +1,7 @@
 s32 playSfx(s32);
-s32 func_8023E448_code_8022EED0();
+s32 advanceSlotSelection();
 s32 func_8023E6F0_code_8022EED0(s32);
-extern u8 D_800BCFAB;
+extern u8 currentSlotIndex;
 extern struct { u8 value; } slotMenuState;
 
 void func_80240B00_code_8022EED0(void)
@@ -19,9 +19,9 @@ void func_80240B00_code_8022EED0(void)
     var_v1 = temp_s2;
     break;
   case 10:
-    base = &D_800BCFAB;/*__repair_loop_weight*/do {
+    base = &currentSlotIndex;/*__repair_loop_weight*/do {
     temp_s1 = *base;} while (0);
-    func_8023E448_code_8022EED0();
+    advanceSlotSelection();
     var_v1 = temp_s2;
     if (temp_s1 != *base)
     {

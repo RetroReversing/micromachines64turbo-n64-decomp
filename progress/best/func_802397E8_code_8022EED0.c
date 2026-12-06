@@ -103,12 +103,13 @@ s32 func_802397E8_code_8022EED0(void) {
             playSfx(6);
             M2C_FIELD(&D_800BBF04, u8 *, 0) = (u8) M2C_FIELD(&D_800BBF04, u8 *, 1);
             M2C_FIELD(&D_800BBF04, u8 *, 1) = 6U;
-            if (M2C_FIELD(&D_800BBF04, u8 *, 9) == 0) {
-                M2C_FIELD(&D_800BBF06, s8 *, 0) = 3;
-            } else {
+            if (M2C_FIELD(&D_800BBF04, u8 *, 9) != 0) {
                 M2C_FIELD(&D_800BBF04, s8 *, 2) = 0xA;
+                goto block_126;
             }
-            goto block_126;
+            M2C_FIELD(&D_800BBF06, s8 *, 0) = 3;
+            var_a0 = &D_800BBF0C;
+            goto block_127;
         }
         goto block_129;
     case 5:
