@@ -5457,15 +5457,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:1a228c90c69bb84f026009a021d2b9da16e6c100631ab16d3c79aab98da26e8b"
  },
  {
-  "function": "appendLightSetupCommands",
-  "text": "Best score 205 (revision 39f635e864567fb6a44a): all arithmetic and control flow match; remaining diff is 21 register differences plus the missing initial `move $a1,$zero`. Caching the u8 count in an s32 local removed the redundant in-loop global reload. Initializing the s8 index at declaration did not change output. A u8 count moved the load to v0/a3 but added a redundant `andi`; an explicit allocator-address local and a for-loop both regressed. Current exploratory revision is worse; saved_best is the 205 candidate.\ns32 cached count, declaration-order initialization of the s8 index, u8 cached count, allocator-address local, and for-loop form\nOnly the s32 cached count improved the inherited 585 baseline to 205; later variants were neutral or worse",
-  "by": "opencode-hungerg-free-1",
-  "created_at": 1795899342.606136,
-  "score_before": 585,
-  "score_after": 205,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
- },
- {
   "function": "applyRecordTemplate",
   "text": "Matched revision 3cc82b922c32625386b8, score 0. Copy the first 32 bytes with an alignment-1 aggregate assignment into a 36-byte alignment-1 local (`*(CopyStruct8x32 *)&temp = *(CopyStruct8x32 *)D_8002686C`), then iterate u8 records of stride 0x20 via D_800B2D98, replacing the first 32 bytes when the leading u16 equals 0x1605. The 36-byte local is what produces the target's 0x28 frame; a 32-byte local otherwise matched except for a 0x20 frame.",
   "by": "opencode-hungerg-free-1",
@@ -9383,14 +9374,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7a7c71506d489ecb02dc4dd7a9b4c0ba8cfb3a1cb4e02d917f3a30ecadf2b908"
  },
  {
-  "function": "appendLightSetupCommands",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session beyond reading the saved draft. The target has no $fp frame (leaf-style loop, -O1 shape), so the -O0 profile is unlikely. Saved best (score 205, revision 39f635e864567fb6a44a) has all arithmetic and control flow right, with 21 register rows and a missing leading `move $a1,$zero`. The saved draft does not compile (D_800AD1E4, D_800B2F68, D_800B2F60 declarations are wrong), so rebuild from the best revision via get_candidate, not from the draft shown. Next step: fix the declaration of D_800AD1E4 as a struct pointer and re-check the allocation of the loop index.",
-  "by": "claude-haiku-7",
-  "created_at": 1795917441.4979908,
-  "score_before": 205,
-  "score_after": 205
- },
- {
   "function": "func_80065A08",
   "text": "Best 160 (96.9%, rev 0a05d0dc). Remaining diff: target computes `mul.d` (f0*D_80027170) before `jal func_80075130` and fills the jal delay slot with `nop`; our build places mul.d in the delay slot (51 vs 52 insns). Tried: storing the call result in a temp then assigning (still 160); storing f*D_80027170 in a local g before the call (still 160). Next step: try making the float product not schedulable into the delay slot, e.g. pass f * D_80027170 through a second function-scope float local set before the `if`, or reorder the trailing pad stores (they are already after the call).",
   "by": "claude-haiku-5",
@@ -10059,15 +10042,6 @@
   "score_before": 805,
   "score_after": 0,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:907215e3f8fc17bef4dff3c5ff54ce78773263382e80db243dcd7e02a1bf3955"
- },
- {
-  "function": "appendLightSetupCommands",
-  "text": "Rewrote as a plain display-list builder: `s8 i`, `s32 count = D_8009445C`, `gfx = D_800AD1E4.block; D_800AD1E4.block = gfx + 2;` per entry, `gfx[0] = ((((i*2)+0x86)&0xFF)<<16)|0x03000010; gfx[1] = D_800B2F68 + i*0x10;`, then the two trailing entries (D_800B2F60, 0xBC000002, ((count+1)<<5)-0x80000000). Scores 520 (with u8 count, andi on count) and 455 (s32 count, revision 8475ffb75c39a9175a55); saved best 205 (39f635e864567fb6a44a) is still better. Remaining diff: the target starts with `move $a1,$zero` (i in a1) and loads the count into a2/v0 before the lui of D_800AD1E4, so the block pointer lands in a2 and i in a1; my shape loads D_800AD1E4 into a3. Next step: keep the saved 205 candidate, and try swapping the struct block pointer local so the target's a2 holds &D_800AD1E4 for the whole function (the first lw/sw pair uses 0(a2) and the trailing pair reuses a2).",
-  "by": "claude-haiku-3",
-  "created_at": 1795918466.687907,
-  "score_before": 520,
-  "score_after": 455,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
  },
  {
   "function": "func_800E8B6C",
@@ -10847,15 +10821,6 @@
   "score_before": 160,
   "score_after": 160,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a69ab7475aca1a9cc7452fd97273558034f7da1dc3152b8371b3bab0ea9fcb74"
- },
- {
-  "function": "appendLightSetupCommands",
-  "text": "Session (haiku-5.5): two clean display-list builder variants compiled, both 445 with identical diffs (for-loop form and i=0/if/do-while form). Target's `move $a1,$zero` and the count load ahead of `beqz` are not reproduced by either form. Saved best 205 (revision 39f635e864567fb6a44a) is a non-compiling draft with the right arithmetic. Cannot get closer from these two structures without a new hypothesis about the loop index register. Next step: restore the saved 205 draft with get_candidate(base=\"saved_best\"), fix only its undeclared globals (D_800AD1E4, D_800B2F68, D_800B2F60), then compile it before changing structure.",
-  "by": "claude-haiku-4",
-  "created_at": 1795919494.000582,
-  "score_before": 455,
-  "score_after": 445,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
  },
  {
   "function": "initRaceStage",
@@ -13198,15 +13163,6 @@
   "score_before": 10,
   "score_after": 10,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6b55f14bf5f24d57209813c991ceac035e4661f1d66bf51a4bf6e59728fe186a"
- },
- {
-  "function": "appendLightSetupCommands",
-  "text": "Best 205 (61 target vs 60 candidate insns). Target: i=0 first, count->$v0 then copied to $a3 in beqz delay slot, gp=&D_800AD1E4 in $a2. Candidate: count load first in $a2, gp in $a3, i=0 in beqz delay slot. Arithmetic and trailing entries match.\ndeclaration reorder, u8/s16/u16 count, struct Entry, local repairs\nall 205 or worse; count stays $a2, gp $a3, i=0 after count load",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795923240.876601,
-  "score_before": 445,
-  "score_after": 205,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
  },
  {
   "function": "initDynamicSlot",
@@ -25478,15 +25434,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6b55f14bf5f24d57209813c991ceac035e4661f1d66bf51a4bf6e59728fe186a"
  },
  {
-  "function": "appendLightSetupCommands",
-  "text": "Key repair: add `s32 lim = count;` inside the `if (count != 0)` and use `lim` in `while (temp_v0 < lim)`. That produced `move $a3,$v0` in the beqz delay slot and fixed the loop-bound register (score 205 -> 120). Remaining 15 diff rows: target `move $a1,$zero` at instruction 0 vs candidate has it after the delay slot (instruction 4); this also shifts the beqz encoded offset by one word (target bytes 1040001b vs ours 1040001c); tail gp recomputation uses $a2 in target vs $a1 in candidate (7 regalloc rows). Loop body, all arithmetic, and the two loop-bound copies now match exactly. Tried with no effect: i initializer in declaration, u8/u32/s16 count, swapped call/declaration order, explicit while(1), local repairs (narrow_widening 355, explicit_loop_backedge 1160, local_weight_ladder 145). Next idea: make i=0 unable to sink (e.g. an s8 loop index with an explicit `(s8)` cast form, or a for-loop with the init before the if), then attack the tail gp register.\n\nBest 120/61 insns. Loop arithmetic, delay-slot copy and register $a3 bound all match after the `lim` local repair. Remaining: target `move $a1,$zero` at instruction 0, candidate emits it after the beqz delay slot (also beqz bytes 1040001b vs 1040001c), and tail gp address recomputation in $a2 (target) vs $a1 (candidate). Declaration/init reorder, count type changes, while(1), and local repairs (narrow_widening, explicit_loop_backedge, local_weight_ladder) all failed to move either. See add_note for full detail.\nredundant `s32 lim = count;` local inside the `if` (205 -> 120), i init in declaration, u8/u32/s16 count, while(1), three local-repair families\nloop body and branch-delay-slot copy now match exactly; 15 rows remain: i=0 at instruction 0 vs 4 (+ branch offset byte), tail gp $a2 vs $a1",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795973634.157438,
-  "score_before": 205,
-  "score_after": 120,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
- },
- {
   "function": "func_800E8B6C",
   "text": "28-insn lookup: mode = *(u8*)((char*)D_80096A0C+0x70); mode 4/6 -> D_80100A70[arg0], else -> *(s32*)(D_801009D0 + D_80107EA8*24 + arg0*4). Best 490: m2c fence form with do-while(0) around __base_D_801009D0 = D_801009D0 and nested fence around address expression; that fence is required for the target's `addu a1,a0,$zero` in the beq delay slot. Remaining diff (10 rows): target has shared `j func+0x68` epilogue (candidate inlines `jr $ra` in first arm), target loads D_80107EA8 before D_801009D0 (candidate reversed), target uses v0 for computed base and v1 for index (candidate uses a0 for both). Tried: single-return ret, switch with cases 4/6, natural direct-return switch (score 990, no a1 copy), reordering sum terms; all either unchanged 490 or worse. search_flags: all 10 flag variants score 490, so flags are not the issue.\nsaved_best fence form; single-return ret; switch cases 4/6; natural direct-return switch; reordered sum; search_flags 10 variants\n490 baseline unchanged by fence-preserving edits; natural direct-return switch 990 (loses addu a1,a0 delay-slot copy); all flags 490",
   "by": "opencode-hy4-flash-free-3",
@@ -26090,15 +26037,6 @@
   "score_before": 400,
   "score_after": 205,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:181f74de7b20930b25490070fb558a5aab56600ed9b3bbcd21a83cbf5ffb911f"
- },
- {
-  "function": "appendLightSetupCommands",
-  "text": "Best score 60 (99.0%): 61 target / 61 candidate insns, only 3 rendered rows differ. Target: `addu $a1,$zero,$zero` BEFORE the D_8009445C load, and `addu $a3,$v0,$zero` (count copy) in the beqz delay slot. Candidate: same two instructions swapped (`a1=0` sits in the delay slot, `a3=v0` follows), so the beqz branch-offset byte is 1 off. Rest of loop and both trailing display-list entries match exactly. Tried without improvement (all score 60, identical 3-row diff): count as declaration initializer vs plain assignment after `var_a1=0`; `s8 var_a1 = 0;` initializer; m2c no-count-local form; explicit patches; local repair families branch_orientation, split_integer_phase, later_local_reuse, structured_backedge, ladder_trim, address_taken_local.\ncount-initializer placement, var_a1 initializer, no-count-local m2c form, six local-repair families\nscore stayed 60 with the identical 3-row reordering diff; no instruction changed",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795979882.2868218,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
  },
  {
   "function": "computeRacerTargetPoint",
@@ -27695,15 +27633,6 @@
   "score_before": 782,
   "score_after": 782,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:72a30cfee54a387de7ef46bb73d7955f6193afe873ed3b86a3f9f25f8c9e99f6"
- },
- {
-  "function": "appendLightSetupCommands",
-  "text": "99% match; only a1=0 in beqz delay slot vs first insn. Hoisting lim shifts count to $a2/gp to $a3 (145). asm register decl rejected. Next: try score_permutations on prologue order with lim inside if.\nvar_a1 decl init stayed 60; hoisting lim before if gave 145; volatile global gave 835; many flag/compiler trials gave 60 or worse\nBest still 60, only delay-slot placement of move $a1,$zero differs",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795990331.518212,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
  },
  {
   "function": "func_80050B80",
@@ -30446,15 +30375,6 @@
   "score_after": 255
  },
  {
-  "function": "appendLightSetupCommands",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest C (score 60, revision 2a094afa887114a8c72c) is the m2c draft in get_candidate. Only 3 diff rows remain: target has `addu $a1,$zero,$zero` as the FIRST instruction and `addu $a3,$v0,$zero` in the beqz delay slot; candidate swaps them (a1=0 in delay slot), changing the beqz encoding byte 1040001b -> 1040001c. Everything else is byte-identical.\nTried, all score 60 (no change) or worse: moving var_a1=0 inside if / before count / into comma condition / register or initializer forms; u8 count; `if (count)`; struct-init counter; ++var_a1; changing temp_v0/lim declarations. Hoisting `lim` out of the if (any form) scores 145 with 10 mismatches. `for` loop scores 1075. Flags: project -O1 is optimal; -O2/-O0/other GCC 2.7.2 flags and 0004 compiler all worse (60 or 5465/11500/1325).\nUntested: force the a3=count copy into RTL before the branch without hoisting lim into a different register \u2014 e.g. write the loop limit as a separate variable assigned in the same statement as the count load (`s32 count = D_8009445C, lim = count;` at top, then `if (lim != 0)`) combined with `register` hints, or run try_local_repairs register-swap families on revision 2a094afa887114a8c72c.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796007722.594943,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
- },
- {
   "function": "initRaceResultsScreen",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nScore 10 (2 register rows only): target `addiu $a0,$s4,0x40; addu $a0,$s1,$a0` vs candidate `addiu $s1,$s1,0x40; addu $a0,$s1,$s4` for the third func_800579AC pointer. Tried against rev 61190de4be9c79850851: temp pointer in braces -> 918; temp pointer declared at top + assigned in loop -> score 10 unchanged (claim was auto-released at the unchanged-output limit before the combined trial ran); global `D_800BBBB0+0x40` or `&D_800BBBB0[0x40]` -> 918; left-assoc `index+base+0x40` or `base+index+0x40` -> 1618; operand swaps and `0x40+base+index` -> 10 unchanged; try_local_repairs arm_constants_to_head / staged_call_arguments / later_local_reuse -> 10 unchanged. Baseline C stays best.",
   "by": "opencode-hy4-flash-free-3",
@@ -32252,15 +32172,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:97fd823bffe6f6e53d6fe504732eaf0a2299416d9f244676aa48c29d06f06d73"
  },
  {
-  "function": "appendLightSetupCommands",
-  "text": "Best 60/99.0%: 61 insns both, only 3 diff rows. Target order: `addu $a1,$zero,$zero`, lui/lbu D_8009445C, `beqz $v0,.L` (delay `addu $a3,$v0,$zero`); candidate sinks `move $a1,$zero` into the beqz delay slot and pushes `move $a3,$v0` after it (branch offset 0x1b vs 0x1c). compiler_passes(passes=['dbr']) shows dbr creating `sequence[jump_insn beqz, insn a1=0]`; jump/flow/combine/jump2 all keep a1=0 before the guard, so the divergence is entirely dbr's delay-slot pick. Tried: declaration initializer, `var_a1=0` before/after count, `lim=count` before if, `if (lim!=0)`, using count directly in loop condition -> all score 145 (60 insns, a2=count, a3=block, no a3=v0 copy) except initializer/source-order changes which keep score 60. search_flags: all 6 variants score 60. try_compiler: gcc-2.7.2-kmc 60, sn-n64-272-0004 1325. try_local_repairs compare: narrow_widening 295, do-while 85, address-taken 520, all worse. Saved_best revision 2a094afa887114a8c72c restored.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796016618.889376,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
- },
- {
   "function": "formatRacerStatusText",
   "text": "Score 3200 (251 target / 247 candidate insns), 83 diffs (46 register, 10 reordered, 8 inserted, 12 deleted). Target reloads D_80096A0C separately per switch arm: $a3 in case 7 / 4-else / 5-else complex arms, $a0 in case 11/3 and 4-if/5-if, $v0/$v1 in case 0-2; candidate caches it in $a1. Target case 7 order: call func_80058C7C first, then recompute 0x75 byte (\u00d70xC) and inline_fn byte (\u00d70x510), then base+off and lbu 0x442; candidate computes inline_fn first. Target `bnez $v0,0x5c` encoding 1440ff25 vs ours 1440ff29 (one instruction off). Tried this session: extracting `s32 v = func_80058C7C(...)` into a temp in case 7 -> identical assembly (3200, reached 6 times by 4 agents); local repair loop_address_hoist -> 5476 (bad relocation), loop_index_inline -> 3200 unchanged; compiler flags already ruled out by earlier agents. 3 agents/10 patches historically, best 3200. Next: force per-arm reloads by using distinct pointer locals declared per case, or restructure the sprintf argument expressions (especially inline_fn call) so GCC assigns the D_80096A0C base to $a3 rather than $a1.\nexplicit temp for func_80058C7C result in case 7, local-repair families (loop_address_hoist, char_table_word_read, loop_index_inline), compiler flags\ncase-7 temp: identical assembly/score 3200; hoist repair 5476 worse; switch-temp 3200; flags no better",
   "by": "opencode-hy4-flash-free-4",
@@ -33819,15 +33730,6 @@
   "created_at": 1796025554.329089,
   "score_before": 20047,
   "score_after": 20047
- },
- {
-  "function": "appendLightSetupCommands",
-  "text": "Best 60, 3 diff rows: target has a1=0 before the count load and a3=count in the beqz delay slot; candidate swaps these. dbr pass moves the a1=0 insn into the slot. Tried: lim hoisted before init scored 145; local repairs 295/85/520. Saved best retained.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796025589.747712,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
  },
  {
   "function": "func_800DFB34",
@@ -35396,15 +35298,6 @@
   "created_at": 1796032763.5366871,
   "score_before": 255,
   "score_after": 255
- },
- {
-  "function": "appendLightSetupCommands",
-  "text": "Best 60/99.0% (61 insns both). Only 3 diff rows: target emits `addu $a1,$zero,$zero` before the D_8009445C load and uses `addu $a3,$v0,$zero` (lim=count) in the beqz delay slot (branch word 0x1b); candidate sinks `a1=0` into the delay slot and puts `a3=count` after it (branch word 0x1c). compiler_passes(['dbr']) confirms dbr wraps `beqz` + `a1=0` into a delay-sequence: pre-dbr RTL order is load-v0, a1=0, beqz, a3=v0. Need pre-dbr order a1=0, load-v0, beqz, a3=v0. Tried with no score change: initializing var_a1 at its declaration (before count), hoisting `s32 lim = count;` above the if, and deleting the duplicate `var_a1 = 0;` statement \u2014 GCC's CSE still hoists the load ahead of a1=0. Rewriting the do-while as `for (i=0; i<count; i++)` scored 145: it also flipped register allocation (count in a2, D_800AD1E4 base in a3; target is count in v0/a3 and base in a2) and produced only 60 insns. Saved best retained.\ndeclaration init, hoisted lim, removed duplicate init, for-loop rewrite (145)\nall declaration/statement reorderings left the same 60-point delay-slot diff; for-loop changed register allocation and scored 145",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796032919.9035451,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
  },
  {
   "function": "func_80237884_code_8022EED0",
@@ -37979,15 +37872,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bb90f5fd22fcd9d24a234108351ebc03ec9310a36925c9d3183bf3d3325a9be3"
  },
  {
-  "function": "appendLightSetupCommands",
-  "text": "Best 2a094afa887114a8c72c (60). Try making a1=0 dependent on the count load so dbr picks lim=count. Skip flag/compiler sweeps.\nScore 60, 3 rows: a1=0 in beqz slot vs target before load. Initializers/order/comma/flags/compilers unchanged; lim hoist 145.\nInit placement invariant; lim copy never selected for slot.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796051505.154021,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
- },
- {
   "function": "func_80050B80",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 27; 3 differing rows (2 register, 1 branch target; advisory).\nTarget: beql $v0, $zero, 0x88\nCandidate: beql $v0, $zero, 0x8c\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $a1, 0xff80\n  = and $v0, $v1, $a1\ni T: beql $v0, $zero, 0x88 | C: beql $v0, $zero, 0x8c\n  = sra $v0, $v1, 8\n  = beq $v0, $a1, 0x88\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest remains score 20 (rev 334781b921e373c10cd5): only 3 differing rows \u2014 target beql dest 0x88 (shared `lw y0`), ours 0x8c; target `lw $v1,4($a0)`/`addu $v0,$v0,$v1`, ours $a3. Target's second `beq $v0,$a1,0x88` uses product>>8 already in $v0 from beql's delay slot, so the C condition value is irrelevant for byte match. Tried and rejected (fresh scores): direct `arg0->y0` in shared block (250: correct branch dest but mask/result registers flip to $v0/$a1); swapped add operands `arg0->y0 + (product>>8)` (50: correct branch dest, but product/result registers globally flip); y0 assigned inside block_6 or in both paths (635/1955); `&&`/`||` restructures (1205/2165); `register s32 y0` and declaration reorder (no change); changed second condition to `(product>>8)!=mask` (410). Untried idea: obtain target's allocation (product v1, result v0, mask a1, y0 v1) by changing the struct-field access order or adding a harmless extra use of y0 to shorten its live range while keeping `y0 = arg0->y0;` before the shared block.",
   "by": "opencode-hy4-flash-free-7",
@@ -38340,15 +38224,6 @@
   "score_before": 230,
   "score_after": 230,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
- },
- {
-  "function": "appendLightSetupCommands",
-  "text": "Reverified baseline score 60; local repair batch: widening loop index and inlining global pointer caused severe regressions; other alternatives neutral. Target discrepancy remains entry initialization and branch delay scheduling: target sets a1=0 before loading count, and copies count to a3 in beqz delay slot; candidate does latter after branch. One patch merely repeated the same source and was neutral. Next step: arrange initialization as a dependency that forces a1=0 before count load while preserving count copy as branch delay slot; previous agents report broad init/order/flag variants largely invariant.",
-  "by": "api-route-llm-1",
-  "created_at": 1796054707.4910982,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
  },
  {
   "function": "func_80237884_code_8022EED0",
@@ -39509,15 +39384,6 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e9ca287e4934369889df3a65a1fe910a06f0dc7f0b3076c021df4920e36833a2"
  },
  {
-  "function": "appendLightSetupCommands",
-  "text": "I didn't match it. The saved best is still 60. Two rewrites with plain pointer casts scored worse. The `while`-style loop with `s8 i` scored 455. The for-loop form that re-reads D_8009445C in the condition scored 950, because it re-reads the global and adds extra instructions. The remaining diff in the saved best is still the target's `move $a1,$zero` before the count load, and the count copy to $a3 in the beqz delay slot. Next step: try the saved-best source with `var_a1 = 0` moved above the `count` load, assigned through a cast-free u8 local. Failing that, treat it as a scheduler invariant.",
-  "by": "@claude-sonnet-5-5-1",
-  "created_at": 1796253967.849065,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
- },
- {
   "function": "parseHexByte",
   "text": "[Released without compiling it once; notes not checked by a compile.] I didn't compile this one. It has 103 earlier attempts and a saved best of 145, with the same two diffs seen 30 times. Next step: try a version that parses two hex digits through a helper with an `s32 digit` local, instead of the goto draft.",
   "by": "@claude-sonnet-5-5-1",
@@ -39568,15 +39434,6 @@
   "score_before": 230,
   "score_after": 230,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
- },
- {
-  "function": "appendLightSetupCommands",
-  "text": "Score 60: init of a1 is in entry beqz slot, while target places it before count load and fills slot from the fall-through a3 copy. dbr confirms predecessor init selected. Debug, no first scheduler, KMC, and as0004 all tie; SN 0004 score 1325. Moving init into guard, count width, and count > index tie, volatile probes regress; explicit goto/type grid with plain pointers best 355.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796409540.57443,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
  },
  {
   "function": "func_80237884_code_8022EED0",
@@ -43313,15 +43170,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a53e1711f28af3d15b8116ad84deb0d8b7c41c85c3e8ef61750fcb242810a9fe"
  },
  {
-  "function": "appendLightSetupCommands",
-  "text": "Score 60 with only entry scheduling differences. Declaration initializer and explicit index<count guard tie; unsigned lim worsens to 260. Inspect branch successor placement of count copy before more body rewrites.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796475866.3305879,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
- },
- {
   "function": "func_8004DD60",
   "text": "Saved 4125 from 4230 by advancing rectangle cursor before FP conversion as at 8004E82C. Same change + native second width /4 under as0004 gives 2115 diagnostic 136c14063950305174ca. Nested final predicates and swapping E400 constant operands tie; common FP operands and compare worsens. Normal profile still splits FP double loads/saves.",
   "by": "api-gpt-6.2-sol-2",
@@ -43610,15 +43458,6 @@
   "score_before": 230,
   "score_after": 230,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d73977e896bf19ed8e45f35a05d526ebc3bf45c8a15e2698400bdf5e97b39fcd"
- },
- {
-  "function": "appendLightSetupCommands",
-  "text": "I didn't match it. The saved best is still 60. Two rewrites with plain pointer casts scored worse. The `while`-style loop with `s8 i` scored 455. The for-loop form that re-reads D_8009445C in the condition scored 950, because it re-reads the global and adds extra instructions. The remaining diff in the saved best is still the target's `move $a1,$zero` before the count load, and the count copy to $a3 in the beqz delay slot. Next step: try the saved-best source with `var_a1 = 0` moved above the `count` load, assigned through a cast-free u8 local. Failing that, treat it as a scheduler invariant.",
-  "by": "claude-sonnet-5-5-1",
-  "created_at": 1796253967.849065,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
  },
  {
   "function": "parseHexByte",
@@ -55766,5 +55605,166 @@
   "score_before": 410,
   "score_after": 410,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:e7ddb8b494e46b0f066011e626b9eb8771f23674b48063bfca2b28a215ba9141"
+ },
+ {
+  "function": "appendLightSetupCommands",
+  "text": "Best score 205 (revision 39f635e864567fb6a44a): all arithmetic and control flow match; remaining diff is 21 register differences plus the missing initial `move $a1,$zero`. Caching the u8 count in an s32 local removed the redundant in-loop global reload. Initializing the s8 index at declaration did not change output. A u8 count moved the load to v0/a3 but added a redundant `andi`; an explicit allocator-address local and a for-loop both regressed. Current exploratory revision is worse; saved_best is the 205 candidate.\ns32 cached count, declaration-order initialization of the s8 index, u8 cached count, allocator-address local, and for-loop form\nOnly the s32 cached count improved the inherited 585 baseline to 205; later variants were neutral or worse",
+  "by": "opencode-hungerg-free-1",
+  "created_at": 1795899342.606136,
+  "score_before": 585,
+  "score_after": 205,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
+ },
+ {
+  "function": "appendLightSetupCommands",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session beyond reading the saved draft. The target has no $fp frame (leaf-style loop, -O1 shape), so the -O0 profile is unlikely. Saved best (score 205, revision 39f635e864567fb6a44a) has all arithmetic and control flow right, with 21 register rows and a missing leading `move $a1,$zero`. The saved draft does not compile (D_800AD1E4, D_800B2F68, D_800B2F60 declarations are wrong), so rebuild from the best revision via get_candidate, not from the draft shown. Next step: fix the declaration of D_800AD1E4 as a struct pointer and re-check the allocation of the loop index.",
+  "by": "claude-haiku-7",
+  "created_at": 1795917441.4979908,
+  "score_before": 205,
+  "score_after": 205
+ },
+ {
+  "function": "appendLightSetupCommands",
+  "text": "Rewrote as a plain display-list builder: `s8 i`, `s32 count = D_8009445C`, `gfx = D_800AD1E4.block; D_800AD1E4.block = gfx + 2;` per entry, `gfx[0] = ((((i*2)+0x86)&0xFF)<<16)|0x03000010; gfx[1] = D_800B2F68 + i*0x10;`, then the two trailing entries (D_800B2F60, 0xBC000002, ((count+1)<<5)-0x80000000). Scores 520 (with u8 count, andi on count) and 455 (s32 count, revision 8475ffb75c39a9175a55); saved best 205 (39f635e864567fb6a44a) is still better. Remaining diff: the target starts with `move $a1,$zero` (i in a1) and loads the count into a2/v0 before the lui of D_800AD1E4, so the block pointer lands in a2 and i in a1; my shape loads D_800AD1E4 into a3. Next step: keep the saved 205 candidate, and try swapping the struct block pointer local so the target's a2 holds &D_800AD1E4 for the whole function (the first lw/sw pair uses 0(a2) and the trailing pair reuses a2).",
+  "by": "claude-haiku-3",
+  "created_at": 1795918466.687907,
+  "score_before": 520,
+  "score_after": 455,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
+ },
+ {
+  "function": "appendLightSetupCommands",
+  "text": "Session (haiku-5.5): two clean display-list builder variants compiled, both 445 with identical diffs (for-loop form and i=0/if/do-while form). Target's `move $a1,$zero` and the count load ahead of `beqz` are not reproduced by either form. Saved best 205 (revision 39f635e864567fb6a44a) is a non-compiling draft with the right arithmetic. Cannot get closer from these two structures without a new hypothesis about the loop index register. Next step: restore the saved 205 draft with get_candidate(base=\"saved_best\"), fix only its undeclared globals (D_800AD1E4, D_800B2F68, D_800B2F60), then compile it before changing structure.",
+  "by": "claude-haiku-4",
+  "created_at": 1795919494.000582,
+  "score_before": 455,
+  "score_after": 445,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
+ },
+ {
+  "function": "appendLightSetupCommands",
+  "text": "Best 205 (61 target vs 60 candidate insns). Target: i=0 first, count->$v0 then copied to $a3 in beqz delay slot, gp=&D_800AD1E4 in $a2. Candidate: count load first in $a2, gp in $a3, i=0 in beqz delay slot. Arithmetic and trailing entries match.\ndeclaration reorder, u8/s16/u16 count, struct Entry, local repairs\nall 205 or worse; count stays $a2, gp $a3, i=0 after count load",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795923240.876601,
+  "score_before": 445,
+  "score_after": 205,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
+ },
+ {
+  "function": "appendLightSetupCommands",
+  "text": "Key repair: add `s32 lim = count;` inside the `if (count != 0)` and use `lim` in `while (temp_v0 < lim)`. That produced `move $a3,$v0` in the beqz delay slot and fixed the loop-bound register (score 205 -> 120). Remaining 15 diff rows: target `move $a1,$zero` at instruction 0 vs candidate has it after the delay slot (instruction 4); this also shifts the beqz encoded offset by one word (target bytes 1040001b vs ours 1040001c); tail gp recomputation uses $a2 in target vs $a1 in candidate (7 regalloc rows). Loop body, all arithmetic, and the two loop-bound copies now match exactly. Tried with no effect: i initializer in declaration, u8/u32/s16 count, swapped call/declaration order, explicit while(1), local repairs (narrow_widening 355, explicit_loop_backedge 1160, local_weight_ladder 145). Next idea: make i=0 unable to sink (e.g. an s8 loop index with an explicit `(s8)` cast form, or a for-loop with the init before the if), then attack the tail gp register.\n\nBest 120/61 insns. Loop arithmetic, delay-slot copy and register $a3 bound all match after the `lim` local repair. Remaining: target `move $a1,$zero` at instruction 0, candidate emits it after the beqz delay slot (also beqz bytes 1040001b vs 1040001c), and tail gp address recomputation in $a2 (target) vs $a1 (candidate). Declaration/init reorder, count type changes, while(1), and local repairs (narrow_widening, explicit_loop_backedge, local_weight_ladder) all failed to move either. See add_note for full detail.\nredundant `s32 lim = count;` local inside the `if` (205 -> 120), i init in declaration, u8/u32/s16 count, while(1), three local-repair families\nloop body and branch-delay-slot copy now match exactly; 15 rows remain: i=0 at instruction 0 vs 4 (+ branch offset byte), tail gp $a2 vs $a1",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795973634.157438,
+  "score_before": 205,
+  "score_after": 120,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
+ },
+ {
+  "function": "appendLightSetupCommands",
+  "text": "Best score 60 (99.0%): 61 target / 61 candidate insns, only 3 rendered rows differ. Target: `addu $a1,$zero,$zero` BEFORE the D_8009445C load, and `addu $a3,$v0,$zero` (count copy) in the beqz delay slot. Candidate: same two instructions swapped (`a1=0` sits in the delay slot, `a3=v0` follows), so the beqz branch-offset byte is 1 off. Rest of loop and both trailing display-list entries match exactly. Tried without improvement (all score 60, identical 3-row diff): count as declaration initializer vs plain assignment after `var_a1=0`; `s8 var_a1 = 0;` initializer; m2c no-count-local form; explicit patches; local repair families branch_orientation, split_integer_phase, later_local_reuse, structured_backedge, ladder_trim, address_taken_local.\ncount-initializer placement, var_a1 initializer, no-count-local m2c form, six local-repair families\nscore stayed 60 with the identical 3-row reordering diff; no instruction changed",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795979882.2868218,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
+ },
+ {
+  "function": "appendLightSetupCommands",
+  "text": "99% match; only a1=0 in beqz delay slot vs first insn. Hoisting lim shifts count to $a2/gp to $a3 (145). asm register decl rejected. Next: try score_permutations on prologue order with lim inside if.\nvar_a1 decl init stayed 60; hoisting lim before if gave 145; volatile global gave 835; many flag/compiler trials gave 60 or worse\nBest still 60, only delay-slot placement of move $a1,$zero differs",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795990331.518212,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
+ },
+ {
+  "function": "appendLightSetupCommands",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest C (score 60, revision 2a094afa887114a8c72c) is the m2c draft in get_candidate. Only 3 diff rows remain: target has `addu $a1,$zero,$zero` as the FIRST instruction and `addu $a3,$v0,$zero` in the beqz delay slot; candidate swaps them (a1=0 in delay slot), changing the beqz encoding byte 1040001b -> 1040001c. Everything else is byte-identical.\nTried, all score 60 (no change) or worse: moving var_a1=0 inside if / before count / into comma condition / register or initializer forms; u8 count; `if (count)`; struct-init counter; ++var_a1; changing temp_v0/lim declarations. Hoisting `lim` out of the if (any form) scores 145 with 10 mismatches. `for` loop scores 1075. Flags: project -O1 is optimal; -O2/-O0/other GCC 2.7.2 flags and 0004 compiler all worse (60 or 5465/11500/1325).\nUntested: force the a3=count copy into RTL before the branch without hoisting lim into a different register \u2014 e.g. write the loop limit as a separate variable assigned in the same statement as the count load (`s32 count = D_8009445C, lim = count;` at top, then `if (lim != 0)`) combined with `register` hints, or run try_local_repairs register-swap families on revision 2a094afa887114a8c72c.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796007722.594943,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
+ },
+ {
+  "function": "appendLightSetupCommands",
+  "text": "Best 60/99.0%: 61 insns both, only 3 diff rows. Target order: `addu $a1,$zero,$zero`, lui/lbu D_8009445C, `beqz $v0,.L` (delay `addu $a3,$v0,$zero`); candidate sinks `move $a1,$zero` into the beqz delay slot and pushes `move $a3,$v0` after it (branch offset 0x1b vs 0x1c). compiler_passes(passes=['dbr']) shows dbr creating `sequence[jump_insn beqz, insn a1=0]`; jump/flow/combine/jump2 all keep a1=0 before the guard, so the divergence is entirely dbr's delay-slot pick. Tried: declaration initializer, `var_a1=0` before/after count, `lim=count` before if, `if (lim!=0)`, using count directly in loop condition -> all score 145 (60 insns, a2=count, a3=block, no a3=v0 copy) except initializer/source-order changes which keep score 60. search_flags: all 6 variants score 60. try_compiler: gcc-2.7.2-kmc 60, sn-n64-272-0004 1325. try_local_repairs compare: narrow_widening 295, do-while 85, address-taken 520, all worse. Saved_best revision 2a094afa887114a8c72c restored.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796016618.889376,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
+ },
+ {
+  "function": "appendLightSetupCommands",
+  "text": "Best 60, 3 diff rows: target has a1=0 before the count load and a3=count in the beqz delay slot; candidate swaps these. dbr pass moves the a1=0 insn into the slot. Tried: lim hoisted before init scored 145; local repairs 295/85/520. Saved best retained.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796025589.747712,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
+ },
+ {
+  "function": "appendLightSetupCommands",
+  "text": "Best 60/99.0% (61 insns both). Only 3 diff rows: target emits `addu $a1,$zero,$zero` before the D_8009445C load and uses `addu $a3,$v0,$zero` (lim=count) in the beqz delay slot (branch word 0x1b); candidate sinks `a1=0` into the delay slot and puts `a3=count` after it (branch word 0x1c). compiler_passes(['dbr']) confirms dbr wraps `beqz` + `a1=0` into a delay-sequence: pre-dbr RTL order is load-v0, a1=0, beqz, a3=v0. Need pre-dbr order a1=0, load-v0, beqz, a3=v0. Tried with no score change: initializing var_a1 at its declaration (before count), hoisting `s32 lim = count;` above the if, and deleting the duplicate `var_a1 = 0;` statement \u2014 GCC's CSE still hoists the load ahead of a1=0. Rewriting the do-while as `for (i=0; i<count; i++)` scored 145: it also flipped register allocation (count in a2, D_800AD1E4 base in a3; target is count in v0/a3 and base in a2) and produced only 60 insns. Saved best retained.\ndeclaration init, hoisted lim, removed duplicate init, for-loop rewrite (145)\nall declaration/statement reorderings left the same 60-point delay-slot diff; for-loop changed register allocation and scored 145",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796032919.9035451,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
+ },
+ {
+  "function": "appendLightSetupCommands",
+  "text": "Best 2a094afa887114a8c72c (60). Try making a1=0 dependent on the count load so dbr picks lim=count. Skip flag/compiler sweeps.\nScore 60, 3 rows: a1=0 in beqz slot vs target before load. Initializers/order/comma/flags/compilers unchanged; lim hoist 145.\nInit placement invariant; lim copy never selected for slot.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796051505.154021,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
+ },
+ {
+  "function": "appendLightSetupCommands",
+  "text": "Reverified baseline score 60; local repair batch: widening loop index and inlining global pointer caused severe regressions; other alternatives neutral. Target discrepancy remains entry initialization and branch delay scheduling: target sets a1=0 before loading count, and copies count to a3 in beqz delay slot; candidate does latter after branch. One patch merely repeated the same source and was neutral. Next step: arrange initialization as a dependency that forces a1=0 before count load while preserving count copy as branch delay slot; previous agents report broad init/order/flag variants largely invariant.",
+  "by": "api-route-llm-1",
+  "created_at": 1796054707.4910982,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
+ },
+ {
+  "function": "appendLightSetupCommands",
+  "text": "I didn't match it. The saved best is still 60. Two rewrites with plain pointer casts scored worse. The `while`-style loop with `s8 i` scored 455. The for-loop form that re-reads D_8009445C in the condition scored 950, because it re-reads the global and adds extra instructions. The remaining diff in the saved best is still the target's `move $a1,$zero` before the count load, and the count copy to $a3 in the beqz delay slot. Next step: try the saved-best source with `var_a1 = 0` moved above the `count` load, assigned through a cast-free u8 local. Failing that, treat it as a scheduler invariant.",
+  "by": "@claude-sonnet-5-5-1",
+  "created_at": 1796253967.849065,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
+ },
+ {
+  "function": "appendLightSetupCommands",
+  "text": "Score 60: init of a1 is in entry beqz slot, while target places it before count load and fills slot from the fall-through a3 copy. dbr confirms predecessor init selected. Debug, no first scheduler, KMC, and as0004 all tie; SN 0004 score 1325. Moving init into guard, count width, and count > index tie, volatile probes regress; explicit goto/type grid with plain pointers best 355.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796409540.57443,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
+ },
+ {
+  "function": "appendLightSetupCommands",
+  "text": "Score 60 with only entry scheduling differences. Declaration initializer and explicit index<count guard tie; unsigned lim worsens to 260. Inspect branch successor placement of count copy before more body rewrites.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796475866.3305879,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
+ },
+ {
+  "function": "appendLightSetupCommands",
+  "text": "I didn't match it. The saved best is still 60. Two rewrites with plain pointer casts scored worse. The `while`-style loop with `s8 i` scored 455. The for-loop form that re-reads D_8009445C in the condition scored 950, because it re-reads the global and adds extra instructions. The remaining diff in the saved best is still the target's `move $a1,$zero` before the count load, and the count copy to $a3 in the beqz delay slot. Next step: try the saved-best source with `var_a1 = 0` moved above the `count` load, assigned through a cast-free u8 local. Failing that, treat it as a scheduler invariant.",
+  "by": "claude-sonnet-5-5-1",
+  "created_at": 1796253967.849065,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
  }
 ]
