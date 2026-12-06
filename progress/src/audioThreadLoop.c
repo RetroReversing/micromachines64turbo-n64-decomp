@@ -6,7 +6,7 @@ Cmd *alAudioFrame(Cmd *, s32 *, s32, s32);
 s32 func_800910A0(void);
 void piStartDma(s32, s32);
 void tickAudioTimers(void);
-s32 func_80091DC8(void);
+s32 audioGetDmaLength(void);
 extern s32 D_800742D0, D_800985D0;
 extern AudioTaskOps *audioTaskOps;
 extern AudioFrameBuf *prevAudioFrame, *audioFrameBufs;
@@ -36,7 +36,7 @@ void audioThreadLoop(s32 arg0) {
         if (prevAudioFrame != NULL)
             piStartDma(prevAudioFrame->p0, prevAudioFrame->p4 << 2);
         buf = &audioFrameBufs[frameCount % 3];
-        buf->p4 = func_80091DC8();
+        buf->p4 = audioGetDmaLength();
         frameEnd = alAudioFrame(audioCmdBase, &frameWords, osVirtualToPhysical(buf->p0), buf->p4);
         if (frameWords != 0) {
             cmdBytes = (unsigned int)(frameEnd - audioCmdBase) * sizeof(Cmd);
