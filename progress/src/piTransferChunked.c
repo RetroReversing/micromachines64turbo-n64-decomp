@@ -12,37 +12,38 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80027F00();                                /* extern */
-M2C_UNK func_80027F38(s32);                         /* extern */
-M2C_UNK func_80028308(M2C_UNK, s32, u32);           /* extern */
+s32 osDisableInt();                                /* extern */
+M2C_UNK osRestoreInt(s32);                         /* extern */
+M2C_UNK piCopyBuffer(M2C_UNK, s32, u32);           /* extern */
 s32 issueDiskCommand(M2C_UNK, s32, u32, M2C_UNK);      /* extern */
 
-s32 func_80028D08(s32 arg0, s32 arg1, u32 arg2) {
-    s32 temp_s5;
-    s32 temp_v0;
-    s32 var_s2;
-    s32 var_s3;
-    u32 var_s0;
-    u32 var_s1;
+/* Reads length bytes from disk into dest in chunks of at most 0x8000 bytes, with interrupts disabled for the whole transfer; returns the number of bytes read. */
+s32 piTransferChunked(s32 dest, s32 diskAddr, u32 length) {
+    s32 intState;
+    s32 done;
+    s32 totalDone;
+    s32 curDiskAddr;
+    u32 chunk;
+    u32 remaining;
 
-    var_s3 = arg1;
-    var_s1 = arg2;
-    temp_s5 = func_80027F00();
-    /*__repair_loop_weight*/var_s2 = 0;
-    if (var_s1 != 0) {
+    curDiskAddr = diskAddr;
+    remaining = length;
+    intState = osDisableInt();
+    /*__repair_loop_weight*/totalDone = 0;
+    if (remaining != 0) {
 for (;;)
 {
-        var_s0 = var_s1;
-        if (var_s1 > 0x8000U) {
-            do { var_s0 = 0x8000; } while (0);
+        chunk = remaining;
+        if (remaining > 0x8000U) {
+            do { chunk = 0x8000; } while (0);
         }
-        func_80028308(0xB1FF0000, var_s3, var_s0);
-        do { do { temp_v0 = issueDiskCommand(0x606, arg0, var_s0, 0); } while (0); } while (0);
-        if (temp_v0 != 0) {
-            do { var_s3 += temp_v0; } while (0);
-            do { var_s1 -= temp_v0; } while (0);
-            do { /*__repair_update_run*/do { var_s2 += temp_v0; } while (0); } while (0);
-            if (var_s1 == 0) {
+        piCopyBuffer(0xB1FF0000, curDiskAddr, chunk);
+        do { do { done = issueDiskCommand(0x606, dest, chunk, 0); } while (0); } while (0);
+        if (done != 0) {
+            do { curDiskAddr += done; } while (0);
+            do { remaining -= done; } while (0);
+            do { /*__repair_update_run*/do { totalDone += done; } while (0); } while (0);
+            if (remaining == 0) {
                 goto block_6;
             }
             continue;
@@ -51,8 +52,7 @@ break;
 }
     } else {
 block_6:
-        func_80027F38(temp_s5);
+        osRestoreInt(intState);
     }
-    return var_s2;
+    return totalDone;
 }
-
