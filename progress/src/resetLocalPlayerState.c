@@ -18,7 +18,7 @@ extern void *gameState;
 extern s16 localPlayerSlot;
 extern s8 D_80125592;
 
-void func_80059A34(void) {
+/* Resets the local player slot, copies a saved byte into the game state and sets the game state's mode and sub-mode before updating race slots. */ void resetLocalPlayerState(void) {
     localPlayerSlot = 0;
     D_80125592 = 1;
     M2C_FIELD(gameState, u8 *, 0x2953) = (u8) M2C_FIELD(gameState, u8 *, 0x298A);
