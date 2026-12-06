@@ -4181,15 +4181,6 @@
   "score_after": 685
  },
  {
-  "function": "initRaceStage",
-  "text": "Small-model attempt at func_8006C87C: 2 tries.\n  best 180 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 180 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 340 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 715 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved C kept fences (do-while(0)) and a per-iteration base reload; rewritten as plain u8-index do-while loops with one base pointer, same switch. Own profile 840 -> 180. Left: base sits in a0 not a1 and the arg0 copy (move a1,a0).",
-  "by": "manual-42fa06dce8ae46fe",
-  "created_at": 1795792200.755702,
-  "score_before": 840,
-  "score_after": 180,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:b3ae2063ae7643c8e8afb183ac803576694d32ce7099f52e060750cc7b8a0dae"
- },
- {
   "function": "func_800E57B4",
   "text": "Small-model attempt at func_800E57B4: 1 tries.\n  best 15 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 15 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 175 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 677 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 5472 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved 636 -> 15 under own (gcc-2.7.2-kmc -O1 -g). Changes: first-call byte held in a local (expect = sp10) for the final compare; checksum tail as a plain for loop over arg2 with the sum in its own variable. Left: 3 register rows (move v1/s0 order at the checksum loop init).",
   "by": "manual-fb8fec4b74564771",
@@ -11030,15 +11021,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
  },
  {
-  "function": "initRaceStage",
-  "text": "Best 120 (saved source). Residual is one `move $a1,$a0` at entry: base takes $a0 instead of $a1, which shifts the jump table by 4 bytes. Tried swapping declaration order and indexing via `((s32 *) base)[(u8) i]`; both still 120. Next step: keep base out of the $a0 slot (e.g. assign it from a non-arg expression, or move the base assignment into the case bodies).",
-  "by": "claude-haiku-2",
-  "created_at": 1795919499.153208,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3ae2063ae7643c8e8afb183ac803576694d32ce7099f52e060750cc7b8a0dae"
- },
- {
   "function": "func_80068CE0",
   "text": "Plain-C rewrite (not m2c draft): loop 1 stores (s32)D_800BDED8+off at D_800BDED4+off for i<0x31 then 0 at +0x310; D_800BE1E8=D_800BDEC8; D_800BE1EC=0; guard D_80093268==0 && ((u8*)D_80096A0C)[0x74]!=0; loop 2 over D_800BDEC0 with 16-byte stride, three s16 loads to a stack block, u16 at D_800BDBA0 switch (0xC->1, 0xD->2, 0xE->7, 0xF->-1) under (D_80093264!=1)&(v>=0xC), call func_80068EC4(v&0xFFFF, &local, *(s32*)(D_800BDBAC+off), i) when v>=0; D_800BE1F0=0. Best plain-C result 2441 (volatile sp14/sp18, frame 0x38 vs target 0x40). Adding volatile sp1C did not change the frame. An s32 sp10[6] array made it worse (3656) because the local moved the saved-reg offsets. Target frame 0x40 with ra at 0x38 and s0..s3 saved means the locals region is 24 bytes (0x10..0x27); no single local shape found yet. Also the target re-derives the D_800BDED4 base for the final zero store (sll v0,s0,4 after the loop) and uses $a0 for D_800BDED8, which the plain form does not. Next step: find a 24-byte local block (e.g., s16 array or a struct of 3 s32 with address taken) that keeps sp10 at 0x10, then fix the first-loop base register.",
   "by": "claude-haiku-3",
@@ -11793,15 +11775,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:72a30cfee54a387de7ef46bb73d7955f6193afe873ed3b86a3f9f25f8c9e99f6"
  },
  {
-  "function": "initRaceStage",
-  "text": "Best 120 (98.8%) at rev c78175e4a9880269b56a. Only residual: ours copies arg0 to $a1 at entry (`move $a1,$a0`) and puts base in $a0; target keeps arg0 in $a0 and base in $a1 (lui/addiu $a1 after the loops). Jump table jtbl_80027250 differs by 4 bytes because of the extra move. Tried: switch((u16)arg0) \u2014 still 120; base replaced by D_800C2E60 directly in each case \u2014 3950 (control flow changed, worse). Next step: find a way to put base in $a1 without moving arg0, e.g. assign base from a value computed after the switch expression is evaluated, or make the three loops use a shared typed pointer declared after the first loop.",
-  "by": "claude-haiku-7",
-  "created_at": 1795920505.14889,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3ae2063ae7643c8e8afb183ac803576694d32ce7099f52e060750cc7b8a0dae"
- },
- {
   "function": "updateRaceObjectAnim",
   "text": "Saved best (rev 47b37d31, 200, 98.1%) reconfirmed under own profile: 200. Only residual: target emits `lw $v0,0x1f4($s0)` + `sll $v1,$v0,2` after the func_8004B210 call (target instructions 96-97), and no C form has produced them: a plain `(void)` read is dropped and the other attempts only shuffled registers. Possibly a dead read of arg0->0x1f4 used in a discarded index, or part of the sp10 initialisation order. Tried in this session: nothing new beyond the saved best (6 compiles, 0 improvements). Next step: try writing the read as an index expression whose result feeds a store that is later overwritten (e.g. `sp10[1] = ...` placed after the call), or check the 'sp10' layout (s32[3]) against the target's frame (0x20 stack).",
   "by": "claude-haiku-5",
@@ -12472,15 +12445,6 @@
   "score_before": 320,
   "score_after": 320,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a99cc5b180160f86e41c56d62cbacd6502be0db03c92f309301dd09293802f93"
- },
- {
-  "function": "initRaceStage",
-  "text": "Best stays 120 (98.8%). Residual is one `move $a1,$a0` at entry: the compiler puts `base` in $a0 and arg0 in $a1, but the target keeps arg0 in $a0 and base in $a1. Tried this session: `base = D_800C2E60` assigned before the loops (same source as saved, 120; already judged 5 times by other agents). The jump table jtbl_80027250 is 4 bytes off because of the extra move. Next step: change the hypothesis, not the assignment order. Try taking the switch selector from a fresh local (`s32 sel = arg0 & 0xFFFF;` at the top) so arg0 is consumed before base is live.",
-  "by": "claude-haiku-3",
-  "created_at": 1795921525.906077,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3ae2063ae7643c8e8afb183ac803576694d32ce7099f52e060750cc7b8a0dae"
  },
  {
   "function": "func_800447C8",
@@ -13953,15 +13917,6 @@
   "score_before": 982,
   "score_after": 982,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:72a30cfee54a387de7ef46bb73d7955f6193afe873ed3b86a3f9f25f8c9e99f6"
- },
- {
-  "function": "initRaceStage",
-  "text": "Matched (rev 3efadf7c314b060d83a0): switch helpers are called with NO arguments in the original. Passing the `base` pointer to them caused an extra `move $a1,$a0`, moved base to $a0, and shifted all jtbl entries by 4 bytes. Root cause of the score-120 register mismatch and the jtbl_80027250 link warning.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795928481.2311628,
-  "score_before": 120,
-  "score_after": 0,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3ae2063ae7643c8e8afb183ac803576694d32ce7099f52e060750cc7b8a0dae"
  },
  {
   "function": "audioThreadLoop",
@@ -54323,5 +54278,50 @@
   "score_before": 50,
   "score_after": 45,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:f204a27a6ce5e9f78a123715c8dec317b7c6c815d8850f6db91ae69a27c5aae8"
+ },
+ {
+  "function": "initRaceStage",
+  "text": "Small-model attempt at func_8006C87C: 2 tries.\n  best 180 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 180 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 340 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 715 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved C kept fences (do-while(0)) and a per-iteration base reload; rewritten as plain u8-index do-while loops with one base pointer, same switch. Own profile 840 -> 180. Left: base sits in a0 not a1 and the arg0 copy (move a1,a0).",
+  "by": "manual-42fa06dce8ae46fe",
+  "created_at": 1795792200.755702,
+  "score_before": 840,
+  "score_after": 180,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:b3ae2063ae7643c8e8afb183ac803576694d32ce7099f52e060750cc7b8a0dae"
+ },
+ {
+  "function": "initRaceStage",
+  "text": "Best 120 (saved source). Residual is one `move $a1,$a0` at entry: base takes $a0 instead of $a1, which shifts the jump table by 4 bytes. Tried swapping declaration order and indexing via `((s32 *) base)[(u8) i]`; both still 120. Next step: keep base out of the $a0 slot (e.g. assign it from a non-arg expression, or move the base assignment into the case bodies).",
+  "by": "claude-haiku-2",
+  "created_at": 1795919499.153208,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3ae2063ae7643c8e8afb183ac803576694d32ce7099f52e060750cc7b8a0dae"
+ },
+ {
+  "function": "initRaceStage",
+  "text": "Best 120 (98.8%) at rev c78175e4a9880269b56a. Only residual: ours copies arg0 to $a1 at entry (`move $a1,$a0`) and puts base in $a0; target keeps arg0 in $a0 and base in $a1 (lui/addiu $a1 after the loops). Jump table jtbl_80027250 differs by 4 bytes because of the extra move. Tried: switch((u16)arg0) \u2014 still 120; base replaced by D_800C2E60 directly in each case \u2014 3950 (control flow changed, worse). Next step: find a way to put base in $a1 without moving arg0, e.g. assign base from a value computed after the switch expression is evaluated, or make the three loops use a shared typed pointer declared after the first loop.",
+  "by": "claude-haiku-7",
+  "created_at": 1795920505.14889,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3ae2063ae7643c8e8afb183ac803576694d32ce7099f52e060750cc7b8a0dae"
+ },
+ {
+  "function": "initRaceStage",
+  "text": "Best stays 120 (98.8%). Residual is one `move $a1,$a0` at entry: the compiler puts `base` in $a0 and arg0 in $a1, but the target keeps arg0 in $a0 and base in $a1. Tried this session: `base = D_800C2E60` assigned before the loops (same source as saved, 120; already judged 5 times by other agents). The jump table jtbl_80027250 is 4 bytes off because of the extra move. Next step: change the hypothesis, not the assignment order. Try taking the switch selector from a fresh local (`s32 sel = arg0 & 0xFFFF;` at the top) so arg0 is consumed before base is live.",
+  "by": "claude-haiku-3",
+  "created_at": 1795921525.906077,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3ae2063ae7643c8e8afb183ac803576694d32ce7099f52e060750cc7b8a0dae"
+ },
+ {
+  "function": "initRaceStage",
+  "text": "Matched (rev 3efadf7c314b060d83a0): switch helpers are called with NO arguments in the original. Passing the `base` pointer to them caused an extra `move $a1,$a0`, moved base to $a0, and shifted all jtbl entries by 4 bytes. Root cause of the score-120 register mismatch and the jtbl_80027250 link warning.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795928481.2311628,
+  "score_before": 120,
+  "score_after": 0,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3ae2063ae7643c8e8afb183ac803576694d32ce7099f52e060750cc7b8a0dae"
  }
 ]
