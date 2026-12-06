@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
 M2C_UNK dispatchRacerEffectState(void *);                      /* extern */
-M2C_UNK func_8006F68C(void *);                      /* extern */
+M2C_UNK computeAttachPoint(void *);                      /* extern */
 M2C_UNK findNearbyRaceObject(void *);                      /* extern */
 M2C_UNK updateRacerPositionRecord(void *);                      /* extern */
 
@@ -34,7 +34,7 @@ M2C_UNK updateRacerPositionRecord(void *);                      /* extern */
         M2C_FIELD(phaseRecord, s16 *, 0xC) = 0;
         M2C_FIELD(phaseRecord, s16 *, 0xE) = -1;
     }
-    func_8006F68C(arg0);
+    computeAttachPoint(arg0);
     if (M2C_FIELD(phaseRecord, s16 *, 0xC) > 0) {
         if (M2C_FIELD(phaseRecord, s16 *, 0xE) < 0) {
             findNearbyRaceObject(arg0);
