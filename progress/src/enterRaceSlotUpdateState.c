@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK updateRaceSlotsForState();                            /* extern */
 extern void *gameState;
 
-void func_80059BF0(void) {
+/* Sets the race state to 4 and the phase to 1, sets field 0x34C0 to 2, then refreshes the race slots for the new state. */ void enterRaceSlotUpdateState(void) {
     M2C_FIELD(gameState, s16 *, 0x34C0) = 2;
     M2C_FIELD(gameState, s8 *, 0x71) = 1;
     M2C_FIELD(gameState, s8 *, 0x70) = 4;
