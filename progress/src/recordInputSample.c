@@ -16,7 +16,7 @@ extern s32 gLastInputButtons;
 extern s32 gLastInputStickX;
 extern s32 gLastInputStickY;
 extern u8 gInputRunLength;
-extern s32 D_801E13E8;
+extern s32 gAltSoundRecord;
 extern M2C_UNK D_802082D8;
 
 /* Records one frame of player input (buttons and stick position). Repeats of the previous sample are counted in gInputRunLength and only written out when the sample changes or the run reaches 0xFE. */
@@ -44,6 +44,6 @@ void recordInputSample(s32 buttons, s16 stickX, s16 stickY) {
         }
     }
     if (M2C_FIELD(&D_802082D8, u8 *, 0) != 0) {
-        D_801E13E8 = M2C_FIELD(&D_802082D8, s32 *, 0x114);
+        gAltSoundRecord = M2C_FIELD(&D_802082D8, s32 *, 0x114);
     }
 }

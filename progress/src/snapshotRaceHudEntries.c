@@ -28,7 +28,7 @@ extern s32 D_800974E4;
 extern s8 D_800974E8;
 extern s8 gInputRunLength;
 extern s8 D_800974EA;
-extern s32 D_801E13E8;
+extern s32 gAltSoundRecord;
 extern s32 inputRecordCount[];
 extern s32 D_801E13F0;
 extern s32 inputRecordStickX;
@@ -48,7 +48,7 @@ extern s32 D_80208418;
     s32 entryCount;
 
     if (((*(s32 *)((s8 *)&D_801E13F0 + 0)) == raceHudPage) && (((*(u8 *)((s8 *)gameState + 0x296C)) != 0) || ((*(u8 *)((s8 *)gameState + 0x71)) != 1))) {
-        if (((*(s32 *)((s8 *)&D_801E13E8 + 0)) != -1) && (((*(s32 *)((s8 *)&D_801E13E8 + 0x1F4C)) == -1) || ((*(s32 *)((s8 *)&D_801E13E8 + 0)) < (*(s32 *)((s8 *)&D_801E13E8 + 0x1F4C))))) {
+        if (((*(s32 *)((s8 *)&gAltSoundRecord + 0)) != -1) && (((*(s32 *)((s8 *)&gAltSoundRecord + 0x1F4C)) == -1) || ((*(s32 *)((s8 *)&gAltSoundRecord + 0)) < (*(s32 *)((s8 *)&gAltSoundRecord + 0x1F4C))))) {
             for (entryIndex = 0; entryIndex < inputRecordCount[0]; entryIndex++) {
                 entryOffset = entryIndex * 8;
                 *((s16 *)((s8 *)&D_801E3340 + entryOffset)) = *((u16 *)((s8 *)&inputRecordStickX + entryOffset));

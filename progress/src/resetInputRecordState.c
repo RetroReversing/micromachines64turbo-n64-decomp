@@ -14,15 +14,15 @@ typedef s32 M2C_UNK32;
 
 extern s8 D_800974E8;
 extern s8 gInputRunLength;
-extern M2C_UNK D_801E13E8;
+extern M2C_UNK gAltSoundRecord;
 
 /* Resets the input record buffer sentinels and the run-length counter; called when a race starts. */ void resetInputRecordState(void) {
-    M2C_FIELD(&D_801E13E8, s32 *, 0) = -1;
-    M2C_FIELD(&D_801E13E8, s32 *, 4) = 0;
-    M2C_FIELD(&D_801E13E8, s32 *, 8) = -1;
-    M2C_FIELD(&D_801E13E8, s32 *, 0x1F4C) = -1;
-    M2C_FIELD(&D_801E13E8, s32 *, 0x1F50) = 0;
-    M2C_FIELD(&D_801E13E8, s32 *, 0x1F54) = -1;
+    M2C_FIELD(&gAltSoundRecord, s32 *, 0) = -1;
+    M2C_FIELD(&gAltSoundRecord, s32 *, 4) = 0;
+    M2C_FIELD(&gAltSoundRecord, s32 *, 8) = -1;
+    M2C_FIELD(&gAltSoundRecord, s32 *, 0x1F4C) = -1;
+    M2C_FIELD(&gAltSoundRecord, s32 *, 0x1F50) = 0;
+    M2C_FIELD(&gAltSoundRecord, s32 *, 0x1F54) = -1;
     D_800974E8 = 0;
     gInputRunLength = 0;
 }

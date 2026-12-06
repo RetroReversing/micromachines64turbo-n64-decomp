@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_801E13E8;
+extern M2C_UNK gAltSoundRecord;
 
-void func_8006D0BC(void) {
-    M2C_FIELD(&D_801E13E8, s32 *, 0) = -1;
-    M2C_FIELD(&D_801E13E8, s32 *, 4) = 0;
-    M2C_FIELD(&D_801E13E8, s32 *, 8) = (s32) M2C_FIELD(&D_801E13E8, s32 *, 0x1F54);
+void resetAltSoundRecord(void) {
+    M2C_FIELD(&gAltSoundRecord, s32 *, 0) = -1;
+    M2C_FIELD(&gAltSoundRecord, s32 *, 4) = 0;
+    M2C_FIELD(&gAltSoundRecord, s32 *, 8) = (s32) M2C_FIELD(&gAltSoundRecord, s32 *, 0x1F54);
 }

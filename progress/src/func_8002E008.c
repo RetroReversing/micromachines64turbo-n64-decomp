@@ -64,7 +64,7 @@ s32 loadMainOverlay();
 s32 initAssetHeap();
 s32 func_8004DD60();
 s32 resetInputRecordState();
-s32 func_8006D0BC();
+s32 resetAltSoundRecord();
 s32 osVirtualToPhysical();
 s32 func_800DF074();
 s32 setupRaceStart();
@@ -458,7 +458,7 @@ else
                 resetSlotSystem();
                 if ((altSoundMode != 0) && (D_80093286 != 0))
                 {
-                    func_8006D0BC();
+                    resetAltSoundRecord();
                 }
                 copyRacerResultsToState();
                 D_800932B6 = 8U;
