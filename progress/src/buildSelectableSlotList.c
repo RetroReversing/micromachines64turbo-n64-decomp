@@ -2,7 +2,7 @@ s32 hasSlotWithId();
 s32 hasRacerSetupIndex();
 s32 startMenuAnim(void *a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g);
 s32 isEntryExcludedFromSelect();
-s32 func_80225388_code_80222D60();
+s32 hasEntryWithId();
 s32 resetHudSlots();
 s32 countRacerFlaggedEntries();
 extern void *gameState;
@@ -47,7 +47,7 @@ extern char raceEntryOrder[];
     slot = 0;
     do
     {
-      if ((!(func_80225388_code_80222D60(slot) & 0xFF)) && (!(hasRacerSetupIndex(slot) & 0xFF)))
+      if ((!(hasEntryWithId(slot) & 0xFF)) && (!(hasRacerSetupIndex(slot) & 0xFF)))
       {
         ;
         *((s8 *) ((((s8 *) gameState) + (*((u8 *) (((s8 *) gameState) + 0x85)))) + 0x8F)) = slot | (~0x7F);

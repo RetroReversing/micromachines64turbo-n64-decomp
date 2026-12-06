@@ -1,15 +1,15 @@
 extern void *gameState;
 
-/* Returns 1 when one of the entries in gameState's table (count at +0x84, 0x510 bytes each) has the given id at +0xB2. */ s32 hasEntryWithId(s32 id)
+/* Returns 1 when an entry in gameState's table has the given id at +0xB2. */ /* Returns 1 when one of the entries in gameState's table (count at +0x84, 0x510 bytes each) has the given id at +0xB2. */ s32 hasEntryWithId(s32 entryId)
 {
     s32 entryIndex;
-    s8 *base;
+    s8 *tableBase;
     s32 entryOffset;
 
     for (entryIndex = 0; entryIndex < *((u8 *)gameState + 0x84); entryIndex++) {
-        base = gameState;
+        tableBase = gameState;
         entryOffset = entryIndex * 0x510;
-        if (*((u8 *)(base + entryOffset) + 0xB2) == id) {
+        if (*((u8 *)(tableBase + entryOffset) + 0xB2) == entryId) {
             break;
         }
     }
