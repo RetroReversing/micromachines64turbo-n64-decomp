@@ -22,7 +22,7 @@ extern s32 D_800CCFBC;
 extern s32 D_800CCFC0;
 extern s32 D_800CCFC4;
 extern s32 alFxPull;
-extern s32 func_8008ED44;
+extern s32 storeWordIfModeOne;
 extern s32 alFxParamHdl;
 
 /* Sets up the sound effect state: installs the effect callback and pull/param handles, allocates its audio heap blocks, and loads the sample bank table. */ void initSoundFxState(FxRec *fx, ParamRec *params, s32 heap)
@@ -30,7 +30,7 @@ extern s32 alFxParamHdl;
     FxRec *fxRec;
 
     fxRec = fx;
-    alFilterInit(fxRec, 0, (s32)&func_8008ED44, 5);
+    alFilterInit(fxRec, 0, (s32)&storeWordIfModeOne, 5);
     fxRec->field4 = &alFxPull;
     fx->field28 = &alFxParamHdl;
     D_800CCFB0 = alHeapDBAlloc(0, 0, heap, getLargestSoundEntryCount(), 0x28);
