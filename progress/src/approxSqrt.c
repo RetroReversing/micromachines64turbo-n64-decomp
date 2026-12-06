@@ -1,7 +1,7 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 extern char D_800954C8[];
 
-/* Divides value by 4 per step until it is below 0x200, looks up the remainder in a table, and shifts the result by the step count. */ s32 scaleByLogTable(s32 value) {
+/* Divides value by 4 per step until it is below 0x200, looks up the remainder in a table, and shifts the result by the step count. */ s32 approxSqrt(s32 value) {
     s32 mantissa;
     s32 shift;
     u16 tableValue;

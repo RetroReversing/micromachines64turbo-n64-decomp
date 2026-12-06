@@ -16,7 +16,7 @@ s16 atan2Angle(s16, s16);                        /* extern */
 M2C_UNK updateVehicleMotion();                            /* extern */
 M2C_UNK updateLateralDamping(s32);                         /* extern */
 M2C_UNK updateSegmentDamping(s32);                         /* extern */
-s16 func_80050B44(s16, s16);                        /* extern */
+s16 approxPlanarDistance(s16, s16);                        /* extern */
 extern u16 D_80095CC8[];
 extern s16 dampScale;
 extern u16 racerHeading;
@@ -52,7 +52,7 @@ extern s16 gDampDirection;
     if (headingDelta >= 0x800U) {
         racerHeading = headingDelta - 0x1000;
     }
-    dampScale = func_80050B44(M2C_FIELD(&vehicleMoveDelta, s16 *, 0), M2C_FIELD(&vehicleMoveDelta, s16 *, 2));
+    dampScale = approxPlanarDistance(M2C_FIELD(&vehicleMoveDelta, s16 *, 0), M2C_FIELD(&vehicleMoveDelta, s16 *, 2));
     updateLateralDamping((segmentHeading - moveHeading) & 0x7FF);
     updateSegmentDamping((segmentHeading - moveHeading) & 0x7FF);
     flagXor = movingAgainstSegment ^ headingReversed;

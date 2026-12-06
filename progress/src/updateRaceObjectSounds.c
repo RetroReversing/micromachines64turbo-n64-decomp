@@ -3,10 +3,10 @@ s32 func_800442FC();
 extern u8 altSoundMode;
 extern s32 raceObjectCount;
 extern char raceObjects[];
-extern s16 D_800B2868[][4];
+extern s16 soundSlotTable[][4];
 inline static s16 *inline_fn(s32 arg0)
 {
-  return *(D_800B2868 + arg0);
+  return *(soundSlotTable + arg0);
 }
 
 /* Updates each race object's sound: picks three channel levels from a pan table by the object's level and plays them. Only the first object plays when alternate sound mode is on. */

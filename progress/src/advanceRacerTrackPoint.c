@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 fixedSin12(s16);                             /* extern */
 s32 fixedCos12(s16);                             /* extern */
 s32 atan2Angle(s16, s16);                        /* extern */
-s16 func_80050B44(s16, s16);                        /* extern */
+s16 approxPlanarDistance(s16, s16);                        /* extern */
 s32 advanceRacerPosition(void);        /* extern */
 void wrapRacerX(s32 *);                       /* extern */
 s32 wrapRacerZ(s32 *);                   /* extern */
@@ -53,7 +53,7 @@ extern s32 tieCellIndex;
     pointStep = (u16 *)(pointBase + (-6));
     deltaZ = D_800B84F6 - (*pointStep);
     deltaX = (*(u16 *)((s8 *)&gRacerShadowZ + (-2))) - (*(u16 *)((s8 *)&gRacerShadowZ + (-0xA)));
-    segmentLength = func_80050B44(deltaX, deltaZ);
+    segmentLength = approxPlanarDistance(deltaX, deltaZ);
     angle = atan2Angle(deltaX, deltaZ);
     headingOffset = angle + 0x40;
     heading = headingOffset;

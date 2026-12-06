@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK scaleByLogTable(s32, s32);                    /* extern */
+M2C_UNK approxSqrt(s32, s32);                    /* extern */
 
-void func_80050B44(s32 arg0, s32 arg1) {
-    s32 temp_lo;
-    s32 temp;
+/* Approximates the length of the (x, y) vector: approxSqrt of the sum of the squares, scaled down by 256. */ void approxPlanarDistance(s32 x, s32 y) {
+    s32 ySquared;
+    s32 xSquared;
 
-    temp = arg0 * arg0;
-    temp_lo = arg1 * arg1;
-    scaleByLogTable((s32) (temp + temp_lo) >> 8, temp_lo);
+    xSquared = x * x;
+    ySquared = y * y;
+    approxSqrt((s32) (xSquared + ySquared) >> 8, ySquared);
 }

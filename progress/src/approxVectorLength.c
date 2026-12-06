@@ -11,9 +11,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK scaleByLogTable(s32);                         /* extern */
+M2C_UNK approxSqrt(s32);                         /* extern */
 
-/* Approximates the length of the vector (x, y) by summing its squared components scaled down by 256 and passing the sum to scaleByLogTable. */
+/* Approximates the length of the vector (x, y) by summing its squared components scaled down by 256 and passing the sum to approxSqrt. */
 void approxVectorLength(s32 x, s32 y) {
     s32 squaredX;
 
@@ -21,5 +21,5 @@ void approxVectorLength(s32 x, s32 y) {
     if (squaredX < 0) {
         squaredX += 0xFF;
     }
-    scaleByLogTable((squaredX >> 8) + ((s32) (y * y) / 256));
+    approxSqrt((squaredX >> 8) + ((s32) (y * y) / 256));
 }
