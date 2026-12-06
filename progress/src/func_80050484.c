@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_800B8430;
 extern s32 D_800B8434;
-extern s32 D_800B843C;
+extern s32 selectedCellEntry;
 extern s32 cellIndex;
 extern M2C_UNK racerTargetX;
 extern s32 racerTargetZ;
@@ -45,7 +45,7 @@ void func_80050484(void) {
     }
     var_v0 = abs(var_v0);
     if (var_a0 == var_v0) {
-        D_800B8508 = D_800B843C;
+        D_800B8508 = selectedCellEntry;
         D_800B850C = cellIndex;
         return;
     }
@@ -53,7 +53,7 @@ void func_80050484(void) {
 block_14:
         M2C_FIELD(&D_800B8430, s32 *, 0) = (s32) M2C_FIELD(&racerTargetX, s32 *, 0);
         M2C_FIELD(&D_800B8430, s32 *, 4) = (s32) M2C_FIELD(&racerTargetX, s32 *, 4);
-        bestSegment = D_800B843C;
+        bestSegment = selectedCellEntry;
         D_800B84DC = cellIndex;
         D_800B8508 = 0;
     }

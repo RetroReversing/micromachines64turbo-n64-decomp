@@ -1,0 +1,49 @@
+s32 func_8004F6D4(void);
+void func_80050484(void);
+s32 func_8004F9A0(void *);
+extern void *selectedCellEntry;
+extern s32 cellIndex;
+extern s32 D_800B84B0;
+extern u8 stopOnFirstSelect;
+extern s16 D_800B84E4;
+extern void *D_800B8514;
+extern s16 D_800B852A;
+extern s16 D_800B852C;
+extern s16 D_800B8530;
+extern s16 D_800B8532;
+extern s16 D_800B853E;
+extern s16 D_800B8540;
+
+/* Scans the cells of the current grid for one whose bounds contain the region (in 128-unit steps); selects it and, unless stopOnFirstSelect is set, keeps scanning. */ void selectContainingCell(void) {
+    s32 minZ;
+    s32 maxZ;
+    s32 minX;
+    s32 maxX;
+    s32 cellsLeft;
+    void *cellEntry;
+
+    maxX = (D_800B853E - D_800B852A) >> 7;
+    minX = (D_800B8530 - D_800B852A) >> 7;
+    maxZ = (D_800B8540 - D_800B852C) >> 7;
+    minZ = (D_800B8532 - D_800B852C) >> 7;
+    cellEntry = (void *) ((s32 *) *(s32 *)((s8 *)D_800B8514 + 8))[cellIndex];
+    cellsLeft = *(u8 *)((s8 *)*(s32 *)((s8 *)D_800B8514 + 0x14) + cellIndex);
+    if (cellsLeft > 0) {
+        do {
+            if ((minX >= (s32) *(u8 *)((s8 *)cellEntry + 0)) && ((s32) *(u8 *)((s8 *)cellEntry + 2) >= maxX) && (minZ >= (s32) *(u8 *)((s8 *)cellEntry + 1)) && ((s32) *(u8 *)((s8 *)cellEntry + 3) >= maxZ)) {
+                selectedCellEntry = cellEntry;
+                if (cellEntry != (void *) D_800B84B0) {
+                    func_8004F9A0(cellEntry);
+                    if ((func_8004F6D4() & 0xFF) && (D_800B84E4 != 0)) {
+                        func_80050484();
+                    }
+                }
+                if (stopOnFirstSelect != 0) {
+                    return;
+                }
+            }
+            cellsLeft -= 1;
+            cellEntry = (s8 *)cellEntry + 0xA;
+        } while (cellsLeft > 0);
+    }
+}

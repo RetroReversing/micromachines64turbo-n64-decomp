@@ -22,7 +22,7 @@ extern s32 scratchPosX;
 extern s32 scratchPosZ;
 extern s16 D_800B84AA;
 extern s32 D_800B84B0;
-extern u8 D_800B84E0;
+extern u8 stopOnFirstSelect;
 extern M2C_UNK D_800B84F0;
 extern s16 D_800B8510;
 extern s16 D_800B8518;
@@ -38,9 +38,9 @@ s32 func_8004F364(void) {
     D_800B84AA = 0;
 loop_1:
     func_8004FCA0();
-    if (D_800B84E0 != 0) {
+    if (stopOnFirstSelect != 0) {
         func_80050F68();
-        if (D_800B84E0 != 0) {
+        if (stopOnFirstSelect != 0) {
             goto loop_1;
         }
     }

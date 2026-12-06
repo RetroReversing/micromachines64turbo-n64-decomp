@@ -1,10 +1,10 @@
-s32 func_8004FAA4();
+s32 selectContainingCell();
 s32 func_8004FC10();
 s32 advanceRacerTrackPoint();
 extern u16 D_800B842A;
 extern u16 D_800B842C;
 extern s32 cellIndex;
-extern u8 D_800B84E0;
+extern u8 stopOnFirstSelect;
 extern s32 racerX;
 extern u16 D_800B84EA;
 extern s32 racerZ;
@@ -102,7 +102,7 @@ unsigned int __repair_phase_var_v0;
           if ((s16) var_a1 >= 0)
           {
             D_800B8524 = 0;
-            D_800B84E0 = 0;
+            stopOnFirstSelect = 0;
             do
             {
               temp_v0_3_copy = temp_v0_3;
@@ -140,8 +140,8 @@ unsigned int __repair_phase_var_v0;
                     for (;;)
                     {
                       cellIndex = ((*((s16 *) (((char *) D_800B8514) + 0))) * var_s2) + var_s0;
-                      func_8004FAA4();
-                      if (D_800B84E0 != 0)
+                      selectContainingCell();
+                      if (stopOnFirstSelect != 0)
                       {
                         goto block_20;
                       }

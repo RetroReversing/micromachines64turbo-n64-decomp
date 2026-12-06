@@ -16,7 +16,7 @@ s32 func_8004FCA0();
 s32 func_80050F68();
 s32 func_80051B60();
 s32 func_80051BC4();
-extern u8 D_800B84E0;
+extern u8 stopOnFirstSelect;
 extern s32 D_800B84F0;
 extern s32 D_800B84F4;
 extern u8 D_800B8524;
@@ -34,9 +34,9 @@ u8 func_8004F64C(void) {
     }
 loop_4:
     func_8004FCA0();
-    if (D_800B84E0 != 0) {
+    if (stopOnFirstSelect != 0) {
         func_80050F68();
-        if (D_800B84E0 != 0) {
+        if (stopOnFirstSelect != 0) {
             goto loop_4;
         }
     }

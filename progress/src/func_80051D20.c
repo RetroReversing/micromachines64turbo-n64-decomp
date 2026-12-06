@@ -1,11 +1,11 @@
 s32 func_80050B80(s32 *);
-extern s32 D_800B843C;
+extern s32 selectedCellEntry;
 extern s32 currentSegment;
 extern s32 gridPos;
 extern s32 cellIndex;
 extern s32 racerTargetX;
 extern s32 racerTargetZ;
-extern s8 D_800B84E0;
+extern s8 stopOnFirstSelect;
 extern s16 D_800B84E4;
 extern s32 racerZ;
 extern s32 racerBoundaryX;
@@ -28,8 +28,8 @@ s32 func_80051D20(void)
   }
   if (((short) var_v0_2) != 0)
   {
-    D_800B84E0 = 1;
-    currentSegment = D_800B843C;
+    stopOnFirstSelect = 1;
+    currentSegment = selectedCellEntry;
     gridPos = cellIndex;
     return 0;
   }
