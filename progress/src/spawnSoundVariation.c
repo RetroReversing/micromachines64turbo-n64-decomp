@@ -13,17 +13,17 @@ typedef s32 M2C_UNK32;
 #endif
 
 s16 func_800302A4(s16, M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
-void *func_800CE9D0();                              /* extern */
+void *popFreeObjectNode();                              /* extern */
 extern s16 D_800936DA;
 extern M2C_UNK updateSoundVariation;
 
-void func_800D3EE8(void) {
-    void *temp_v0;
+/* Allocates an object node and configures it as a sound variation with volume and pan values */ void spawnSoundVariation(void) {
+    void *node;
 
-    temp_v0 = func_800CE9D0();
-    M2C_FIELD(temp_v0, s16 *, 0) = 0x17;
-    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &updateSoundVariation;
-    M2C_FIELD(temp_v0, s16 *, 0x14) = 0;
-    M2C_FIELD(temp_v0, s16 *, 0xE) = func_800302A4(D_800936DA, 0x37, 0x18, 0, 0);
-    M2C_FIELD(temp_v0, s16 *, 0xC) = func_800302A4(D_800936DA, 0x38, -0xE, 0x5A, 0);
+    node = popFreeObjectNode();
+    M2C_FIELD(node, s16 *, 0) = 0x17;
+    M2C_FIELD(node, M2C_UNK **, 4) = &updateSoundVariation;
+    M2C_FIELD(node, s16 *, 0x14) = 0;
+    M2C_FIELD(node, s16 *, 0xE) = func_800302A4(D_800936DA, 0x37, 0x18, 0, 0);
+    M2C_FIELD(node, s16 *, 0xC) = func_800302A4(D_800936DA, 0x38, -0xE, 0x5A, 0);
 }

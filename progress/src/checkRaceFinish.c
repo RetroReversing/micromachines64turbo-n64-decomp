@@ -18,7 +18,7 @@ s32 buildRotationMatrix();
 s32 scaleThreeVec3ByAxis();
 s32 func_800531E8();
 s32 func_80071AD8();
-void *func_800CE9D0();
+void *popFreeObjectNode();
 s32 findLeaderAndLastPlace();
 s32 assignStartGridSlot();
 s32 retireRacer();
@@ -64,7 +64,7 @@ void checkRaceFinish(void) {
             racePhysicsActive = 0;
             currentRacerIndex = (s32) placings[0];
             if ((assignStartGridSlot(placings[0]) < gGridSpacing) && (D_8009418D == 0)) {
-                event = func_800CE9D0();
+                event = popFreeObjectNode();
                 M2C_FIELD(event, s16 *, 0) = 2;
                 M2C_FIELD(event, s32 **, 4) = &func_800CF388;
                 M2C_FIELD(event, s32 **, 0x10) = (void *) ((placings[0] * 0x270) + raceObjects);

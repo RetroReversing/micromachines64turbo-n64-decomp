@@ -16,7 +16,7 @@ extern void *freeObjectNodeList;
 extern void *activeObjectList;
 extern s32 raceStageCounter;
 
-void *func_800CE9D0(void) {
+void *popFreeObjectNode(void) {
     void *temp_v1;
 
     temp_v1 = freeObjectNodeList;

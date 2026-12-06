@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, s32); /* extern */
 s32 spawnEffect(s32, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
-void *func_800CE9D0();                              /* extern */
+void *popFreeObjectNode();                              /* extern */
 extern M2C_UNK trailEffectParams;
 extern M2C_UNK updateRacerTrailEffect;
 
@@ -23,7 +23,7 @@ extern M2C_UNK updateRacerTrailEffect;
     void *effect;
     s32 effectFlags;
 
-    effect = func_800CE9D0();
+    effect = popFreeObjectNode();
     M2C_FIELD(effect, s16 *, 0) = 0xB;
     M2C_FIELD(effect, M2C_UNK **, 4) = &updateRacerTrailEffect;
     M2C_FIELD(effect, s16 *, 0xC) = 0;

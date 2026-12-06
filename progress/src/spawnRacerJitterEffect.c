@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 lcgRandomMod(M2C_UNK);                         /* extern */
 s32 spawnEffect(s32, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
-void *func_800CE9D0();                              /* extern */
+void *popFreeObjectNode();                              /* extern */
 extern M2C_UNK D_800FFC7C;
 extern M2C_UNK updateRacerJitterEffect;
 
@@ -22,7 +22,7 @@ extern M2C_UNK updateRacerJitterEffect;
     void *effectNode;
     s32 duration;
 
-    effectNode = func_800CE9D0();
+    effectNode = popFreeObjectNode();
     M2C_FIELD(effectNode, s16 *, 0) = 0x1A;
     M2C_FIELD(effectNode, M2C_UNK **, 4) = &updateRacerJitterEffect;
     M2C_FIELD(effectNode, s16 *, 0xC) = 0;

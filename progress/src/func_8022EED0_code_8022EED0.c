@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK initCameraState(M2C_UNK *);                   /* extern */
-M2C_UNK func_800E428C(M2C_UNK *, s16, s16, s16);    /* extern */
+M2C_UNK initCameraChannels(M2C_UNK *, s16, s16, s16);    /* extern */
 M2C_UNK func_8022F554_code_8022EED0();              /* extern */
 M2C_UNK getFlyCameraTarget();              /* extern */
 extern M2C_UNK cameraState;
@@ -24,7 +24,7 @@ void func_8022EED0_code_8022EED0(void) {
     getFlyCameraTarget();
     func_8022F554_code_8022EED0();
     initCameraState(&cameraState);
-    func_800E428C(&cameraState, M2C_FIELD(&D_80244042, s16 *, 0), M2C_FIELD(&D_80244042, s16 *, 2), M2C_FIELD(&D_80244042, s16 *, -2));
+    initCameraChannels(&cameraState, M2C_FIELD(&D_80244042, s16 *, 0), M2C_FIELD(&D_80244042, s16 *, 2), M2C_FIELD(&D_80244042, s16 *, -2));
     M2C_FIELD(&D_80125298, s32 *, 0) = 0x30;
     M2C_FIELD(&D_80125298, s32 *, 4) = 0;
     M2C_FIELD(&D_80125298, s32 *, 8) = 0x2F0;

@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 fixedSin12(s32);                             /* extern */
 s32 fixedCos12(s32);                             /* extern */
 s32 spawnEffect(s32 *, M2C_UNK *, s32, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
-void *func_800CE9D0();                              /* extern */
+void *popFreeObjectNode();                              /* extern */
 extern M2C_UNK sideMarkerTemplate;
 extern s16 D_800FFC88;
 extern M2C_UNK updateSideMarker;
@@ -25,7 +25,7 @@ extern M2C_UNK updateSideMarker;
     void *marker;
     s32 markerFlags;
 
-    marker = func_800CE9D0();
+    marker = popFreeObjectNode();
     M2C_FIELD(marker, s16 *, 0) = 0x14;
     M2C_FIELD(marker, M2C_UNK **, 4) = &updateSideMarker;
     M2C_FIELD(marker, s16 *, 0xC) = 0x14;

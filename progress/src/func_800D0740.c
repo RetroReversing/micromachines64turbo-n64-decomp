@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK updateRaceSplitTime();                            /* extern */
-void *func_800CE9D0();                              /* extern */
+void *popFreeObjectNode();                              /* extern */
 void *func_800CEB10(M2C_UNK);                       /* extern */
 extern s32 raceMode;
 extern M2C_UNK func_800D06F4;
@@ -24,7 +24,7 @@ void func_800D0740(void) {
     if (raceMode != 1) {
         var_v1 = func_800CEB10(4);
         if (var_v1 == NULL) {
-            var_v1 = func_800CE9D0();
+            var_v1 = popFreeObjectNode();
             M2C_FIELD(var_v1, s16 *, 0) = 4;
             M2C_FIELD(var_v1, M2C_UNK **, 4) = &func_800D06F4;
         }

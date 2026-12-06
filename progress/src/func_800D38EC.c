@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_800CE9D0();                              /* extern */
+void *popFreeObjectNode();                              /* extern */
 extern M2C_UNK updateTableFillPhase;
 
 void func_800D38EC(void) {
-    M2C_FIELD(func_800CE9D0(), M2C_UNK **, 4) = &updateTableFillPhase;
+    M2C_FIELD(popFreeObjectNode(), M2C_UNK **, 4) = &updateTableFillPhase;
 }

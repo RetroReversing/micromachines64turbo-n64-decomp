@@ -7,10 +7,10 @@ s32 transformPointByPose(void *, s32, u16 *, s32 *);
 s32 func_8006CA2C();
 s32 func_800D3A58(s16, s16, s16);
 s32 func_800D3BD0();
-s32 func_800D3EE8();
+s32 spawnSoundVariation();
 s32 func_800D3F68();
 s32 setRacerTrackProbes(s32 *, s16, s16, s16, s32);
-s32 func_800E428C(s32 *, s16, s16, s16);
+s32 initCameraChannels(s32 *, s16, s16, s16);
 s32 startSequenceTween();
 extern s32 raceMode[];
 extern u8 altSoundMode;
@@ -259,7 +259,7 @@ void runSequenceStep(void)
         return;
 
       case 11:
-        func_800E428C(&cameraState, *((s16 *) (((char *) temp_s3) + 2)), *((s16 *) (((char *) temp_s3) + 4)), *((s16 *) (((char *) temp_s3) + 6)));
+        initCameraChannels(&cameraState, *((s16 *) (((char *) temp_s3) + 2)), *((s16 *) (((char *) temp_s3) + 4)), *((s16 *) (((char *) temp_s3) + 6)));
         return;
 
       case 13:
@@ -297,7 +297,7 @@ void runSequenceStep(void)
         if (D_800B8640 == 0)
       {
         D_800B8640 = 1;
-        func_800D3EE8();
+        spawnSoundVariation();
       }
         break;
 

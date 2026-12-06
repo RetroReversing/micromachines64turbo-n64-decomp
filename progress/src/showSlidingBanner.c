@@ -1,6 +1,6 @@
 void func_80066C94(s32);
 void func_80066CB0(s32, void *);
-void *func_800CE9D0();
+void *popFreeObjectNode();
 extern s32 gBannerPhase;
 extern s32 updateSlidingBanner;
 /* Sets up a sliding banner node with its start position and callback, then sets the banner phase to 3. */ void showSlidingBanner(void)
@@ -10,7 +10,7 @@ extern s32 updateSlidingBanner;
   void *bannerNode;
   startX = 0x68;
   startY = -0x46;
-  bannerNode = func_800CE9D0();
+  bannerNode = popFreeObjectNode();
   *((s16 *) (((char *) bannerNode) + 0)) = 7;
   *((s32 **) (((char *) bannerNode) + 4)) = &updateSlidingBanner;
   func_80066C94(3);

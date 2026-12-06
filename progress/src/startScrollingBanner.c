@@ -1,6 +1,6 @@
 void func_80066C94(s32);
 void func_80066CB0(s32, void *);
-void *func_800CE9D0();
+void *popFreeObjectNode();
 extern s32 gBannerPhase;
 extern s32 updateScrollingBanner;
 /* Allocates a scrolling banner object driven by updateScrollingBanner, placed at (320, 152), and marks the banner phase as active. */ void startScrollingBanner(s16 bannerId)
@@ -10,7 +10,7 @@ extern s32 updateScrollingBanner;
   void *banner;
   posX = 0x140;
   posY = 0x98;
-  banner = func_800CE9D0();
+  banner = popFreeObjectNode();
   *((s16 *) (((char *) banner) + 0)) = 3;
   *((s32 **) (((char *) banner) + 4)) = &updateScrollingBanner;
   func_80066C94(1);

@@ -1,5 +1,5 @@
 void func_80066C94(s32);
-void *func_800CE9D0();
+void *popFreeObjectNode();
 extern s32 gBannerPhase;
 extern s32 updateSlideBanner;
 void func_800D1730(void)
@@ -9,7 +9,7 @@ void func_800D1730(void)
   void *temp_v0;
   sp10 = 0x68;
   sp12 = -0x46;
-  temp_v0 = func_800CE9D0();
+  temp_v0 = popFreeObjectNode();
   *((s16 *) (((char *) temp_v0) + 0)) = 0x18;
   *((s32 **) (((char *) temp_v0) + 4)) = &updateSlideBanner;
   func_80066C94(0);

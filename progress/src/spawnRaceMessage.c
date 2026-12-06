@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_80038B58();
 s32 func_8006EFB0();
-void *func_800CE9D0();
+void *popFreeObjectNode();
 s32 setRacerTrackProbes();
 extern s8 D_8009328C;
 extern s32 D_80094458;
@@ -28,7 +28,7 @@ extern s32 updateRaceMessage;
     void *racer;
     void *message;
 
-    message = func_800CE9D0();
+    message = popFreeObjectNode();
     M2C_FIELD(message, s16 *, 0) = 9;
     M2C_FIELD(message, s32 **, 4) = &updateRaceMessage;
     M2C_FIELD(message, s16 *, 0xC) = 0xFA;

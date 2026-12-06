@@ -12,7 +12,7 @@ s32 func_8006EFB0(void *);
 s32 freeObjectNode(void *);
 void *func_800CEB10(s32);
 s32 findTrackCellById(s32 *, s32);
-s32 func_800E428C(void *, s16, s16, s16);
+s32 initCameraChannels(void *, s16, s16, s16);
 s32 setCameraTarget(s32 *, s32, s32, s32);
 s32 func_800E4950(s32, s32);
 extern s32 raceObjectCount;
@@ -185,7 +185,7 @@ void func_800CF388(void *arg0) {
         } else {
             (*(s16 *)((s8 *)&D_801252F4 + 0)) = 0x3E8;
             (*(s8 *)((s8 *)&D_801252F4 + (-0xC))) = 1;
-            func_800E428C((s8 *)&D_801252F4 - 0x74, (*(s16 *)((s8 *)&D_8012509C + 0)), (*(s16 *)((s8 *)&D_8012509C + 2)), (*(s16 *)((s8 *)&D_8012509C + (-2))));
+            initCameraChannels((s8 *)&D_801252F4 - 0x74, (*(s16 *)((s8 *)&D_8012509C + 0)), (*(s16 *)((s8 *)&D_8012509C + 2)), (*(s16 *)((s8 *)&D_8012509C + (-2))));
         }
         currentRacerIndex = -1;
         do { D_800AD1AC = var_s3; D_800AD1A4 = var_s3; } while (0);

@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK updateCameraChannels(void *);                      /* extern */
 s32 initCameraChannel(void *, s16);                     /* extern */
 
-void func_800E428C(void *arg0, s16 arg1, s16 arg2, s16 arg3) {
+void initCameraChannels(void *arg0, s16 arg1, s16 arg2, s16 arg3) {
     M2C_FIELD(arg0, s32 *, 0x70) = initCameraChannel(arg0 + 0x80, arg1);
     M2C_FIELD(arg0, s32 *, 0x10) = initCameraChannel(arg0 + 0x94, arg2);
     M2C_FIELD(arg0, s32 *, 0x6C) = initCameraChannel(arg0 + 0xA8, arg3);
