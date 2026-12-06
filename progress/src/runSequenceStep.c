@@ -1,8 +1,8 @@
 s32 playSfxAtPosition(s16, s32, s32, s32);
 s32 fixedSin12(s16);
 s32 fixedCos12(s32);
-s32 func_800540C0();
-s32 func_80054128();
+s32 setRaceHudPageCodesAlt();
+s32 setRaceHudPageCodes();
 s32 transformPointByPose(void *, s32, u16 *, s32 *);
 s32 func_8006CA2C();
 s32 func_800D3A58(s16, s16, s16);
@@ -275,10 +275,10 @@ void runSequenceStep(void)
       {
         if ((*((s16 *) (((char *) temp_s3) + 8))) != 0)
         {
-          func_80054128();
+          setRaceHudPageCodes();
           return;
         }
-        func_800540C0();
+        setRaceHudPageCodesAlt();
         return;
       }
         break;

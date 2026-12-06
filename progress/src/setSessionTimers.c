@@ -1,4 +1,4 @@
-s32 func_80054128();
+s32 setRaceHudPageCodes();
 s32 spawnRaceStartGate(s32 *, s32, s32, s32, s32, s32, s32, s32);
 s32 func_800D3560();
 s32 func_800D3688();
@@ -65,7 +65,7 @@ extern s32 D_801DDED0;
       return;
 
     case 0x20:
-      func_80054128();
+      setRaceHudPageCodes();
       return;
 
     case 0x21:
@@ -81,7 +81,7 @@ extern s32 D_801DDED0;
       cameraSmoothingEnabled = 1;
       cameraAngleDelta = (s32) ((s16) (*((s16 *) (((s8 *) (&D_8012509A)) + 0))));
     }
-      func_80054128();
+      setRaceHudPageCodes();
 
     case 0x1F:
       func_800D3C70(0);
