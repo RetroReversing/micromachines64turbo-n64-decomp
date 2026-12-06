@@ -1,7 +1,7 @@
 s32 setTextDrawParams();
 s32 addFormattedTextEntry(s32 *, s16, s16, f32, f32, f32, s32, s32, s32, u8 *);
 s32 getGlyphWidth();
-s32 func_800E6280();
+s32 measureTextLineWidth();
 extern s32 D_800CDC28;
 extern u16 menuWobbleTable[];
 extern s16 textCenterX;
@@ -27,7 +27,7 @@ void drawTextLine(u8 *str, s16 len, u32 width, s32 offset, u8 draw)
   u8 ch;
   f32 zero;
   text.mode = draw;
-  initial = func_800E6280(str, len);
+  initial = measureTextLineWidth(str, len);
   prev = textCenterX;
   if (D_80125430)
   {

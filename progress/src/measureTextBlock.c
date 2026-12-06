@@ -1,4 +1,4 @@
-s32 func_800E6280(u8 *, s32);
+s32 measureTextLineWidth(u8 *, s32);
 extern s8 textLineIndex;
 extern s16 textCenterX;
 extern s8 D_80125430;
@@ -27,7 +27,7 @@ typedef struct { u16 f[4]; } Copy8;
     for (;;) {
         ch = *cursor;
         if (ch == 0xA || ch == 0) {
-            lineWidth = func_800E6280(lineStart, lineLen);
+            lineWidth = measureTextLineWidth(lineStart, lineLen);
             widths[lineCount] = lineWidth;
             lineStart = cursor + 1;
             lineLen = -1;
