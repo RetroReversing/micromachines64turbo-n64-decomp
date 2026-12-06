@@ -2967,22 +2967,6 @@
   "score_after": 20
  },
  {
-  "function": "initAssetHeap",
-  "text": "mm-h15 (Haiku): heap/block init, gcc-2.7.2-kmc. Clean rewrite (s0 running pointer, stores D444/D440/D450/D44C, call args from the globals, mask -8 as a local kept in s2): 420-580. Remaining rows: the target re-loads D_800AD44C for the call argument (lui+lw) where the clean form reuses s0 (cse reuse of the stored value); the target's delay slots place s2=-8 and the +0xFB8 add. Same reload pattern as func_800E61EC. Not resolved without volatile (Haiku rule). Saved 250 stays.",
-  "by": "manual-4254ab6099b04ce7",
-  "created_at": 1795722501.789942,
-  "score_before": 250,
-  "score_after": 250
- },
- {
-  "function": "initAssetHeap",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Stalled: clean forms 420-580 vs saved 250; the reload of D_800AD44C for the call argument is missing (cse reuses the stored s0). Needs a source form that forces the reload.",
-  "by": "manual-4254ab6099b04ce7",
-  "created_at": 1795722505.7311518,
-  "score_before": 250,
-  "score_after": 250
- },
- {
   "function": "func_800CE950",
   "text": "mm-h15 (Haiku): free-list init loop, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. Best 250 (saved 270): shared offset local with do/while (off = (off - i) * 8 for the cell, off = i * 8 for the next). Remaining: the target keeps sll v0,a0,3 on the live counter before the loop (a0 = 0 is not folded), and the D_801DF460 store address stays lui-at + addu with %lo displacement, while ours hoists the symbol into a register. Both need the constant-fold fence (do { v = 0; } while (0)), which the Haiku rules forbid. Stall, not a boundary.",
   "by": "manual-4254ab6099b04ce7",
@@ -4469,22 +4453,6 @@
   "score_before": 480,
   "score_after": 150,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:3bd29ccc1b484aab8b8722a3eaaf5f14582e2836cfca95b828b127cd60bc0ae9"
- },
- {
-  "function": "initAssetHeap",
-  "text": "Small-model attempt at func_800448E0: 3 tries.\n  best 250 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 410 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3427 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nStart: saved best 250 (own -O1), which has a fence. Remaining diff: target keeps s0 += 0x1058 (delay slot of the call to func_8002FAD4) and s0 += 7 (after func_80041734) as separate adds; gcc folds them into 0x105f in every split tried (pointer temp before the call, after the call, and the +7 as its own statement). Not matched.",
-  "by": "manual-983b18edf0ae48ed",
-  "created_at": 1795810017.6476622,
-  "score_before": 250,
-  "score_after": 250
- },
- {
-  "function": "initAssetHeap",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_800448E0: 3 tries.\n  best 250 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 410 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3427 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nStart: saved best 250 (own -O1), which has a fence. Remaining diff: target keeps s0 += 0x1058 (delay slot of the call to func_8002FAD4) and s0 += 7 (after func_80041734) as separate adds; gcc folds them into 0x105f in every split tried (pointer temp before the call, after the call, and the +7 as its own statement). Not matched.",
-  "by": "manual-983b18edf0ae48ed",
-  "created_at": 1795810018.309952,
-  "score_before": 250,
-  "score_after": 250
  },
  {
   "function": "resetSoundTriggers",
@@ -9373,15 +9341,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:70ef9fc9a5bb435e90507e4fddfd0de03d8de1ec6ae106bcc0943fcae472b7ac"
  },
  {
-  "function": "initAssetHeap",
-  "text": "Released after the move-on budget. Best kept is 485 (revision 3caf9ec2e9394c71c073). The later 490 attempt (`s32 mask = ~7`) is worse and should not be the base. Remaining: the pointer chain should be in s0 (target), and `li s2,-8` should be hoisted before the first call. Next step: from revision 3caf9ec2e9394c71c073, rename so the pointer variable is declared first, and compile once.",
-  "by": "claude-haiku-4",
-  "created_at": 1795917454.890656,
-  "score_before": 680,
-  "score_after": 485,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b7ddc4d91547a8491c5e18bd1c9b21fe2ec6b065a9775df1a73acce7ab272b32"
- },
- {
   "function": "func_800E803C",
   "text": "Not matched. Saved best is 60 (earlier handoff: bound read once before the loop). My clean rewrite (do-while with s16 index, bound read from 0x87C each pass, mask 0xFFFF00 compared to 0x100) scored 1650 and was discarded. Target: the mask and 0x100 compare are a single `and` with $t0=0xFF00 (lui/ori 0xff/0xff00 hoisted), the bound is reloaded with its own lw $a2 after the first test, and the loop index is sign-extended via sll 16/sra 16 before the bne. Next step: restore saved_best (60) and work from it, not from the clean rewrite; the remaining diff there is the reload of the bound (lw $a2, 0x87c) which CSE removes.",
   "by": "claude-haiku-5",
@@ -9996,15 +9955,6 @@
   "score_before": 1020,
   "score_after": 1020,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7a7c71506d489ecb02dc4dd7a9b4c0ba8cfb3a1cb4e02d917f3a30ecadf2b908"
- },
- {
-  "function": "initAssetHeap",
-  "text": "Compiled one variant this session (fence removed, do-while kept): 1165, worse than saved 250. The diff shows the target's loop-invariant setup is off: target keeps the base in s0 and computes addiu s0,s0,0xfb8 / 0x1d58 / 0x1058 chained on s0, while this variant spreads them across s1. Pointer-chain order matters more than the fence. Next step: restore saved_best (250) and try the do-while body with temp_s0 declared before the first call, so the base lives in s0 across func_8002FC0C and func_80031CC0.",
-  "by": "claude-haiku-5",
-  "created_at": 1795918404.905974,
-  "score_before": 485,
-  "score_after": 485,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b7ddc4d91547a8491c5e18bd1c9b21fe2ec6b065a9775df1a73acce7ab272b32"
  },
  {
   "function": "func_80046164",
@@ -10777,15 +10727,6 @@
   "score_before": 35,
   "score_after": 35,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:55f27273db93fbd62460c81abfda1c26deca1dbeaf587ff9eda227f7ce9a276a"
- },
- {
-  "function": "initAssetHeap",
-  "text": "Best 100 (98.1%), revision 59feec0decb251a5d9a4. Structure and frame now match (0x20, s2 = mask -8 hoisted via `s32 mask = -8`, the 0x47B8/0xFB8/0x1D58/0x1058 offsets chained on one pointer in the delay-slot order). Only remaining diff: register choice. Target keeps the chained pointer in $s0 and the subu result in $s1; ours has the pointer in $s1 and the result in $s0. Declaration reorders (mask/s0/s1 in three orders) gave 100 each time. Next step: try writing the offset chain through a fresh `char *p = D_80222C30;` local with the pointer assigned into s0 before the first call, or try_local_repairs on the register-only window.",
-  "by": "claude-haiku-6",
-  "created_at": 1795919454.7177181,
-  "score_before": 485,
-  "score_after": 100,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b7ddc4d91547a8491c5e18bd1c9b21fe2ec6b065a9775df1a73acce7ab272b32"
  },
  {
   "function": "stringsEqualUpTo",
@@ -13108,15 +13049,6 @@
   "score_before": 60,
   "score_after": 60,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1a1417b7b9f302eb91d9c46059732ee6ce52fe4784d9f0d63694e76493d3402b"
- },
- {
-  "function": "initAssetHeap",
-  "text": "Best 100: pure register swap. Target: chain pointer $s0, subu result $s1. Candidate: $s1/$s0 swapped. 47+ prior attempts failed. Try a source shape that changes live-range priority (e.g. splitting the aligned final value into a fresh pseudo), not register renaming.\ndecl order, char*/void*/u32/union types, s32* callee signature, explicit register asm\nall 100 or rejected; only $s0<->$s1 swap remains",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795922828.7487931,
-  "score_before": 100,
-  "score_after": 100,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b7ddc4d91547a8491c5e18bd1c9b21fe2ec6b065a9775df1a73acce7ab272b32"
  },
  {
   "function": "audioThreadLoop",
@@ -55924,5 +55856,73 @@
   "created_at": 1796540501.631437,
   "score_before": 12374,
   "score_after": 12374
+ },
+ {
+  "function": "initAssetHeap",
+  "text": "mm-h15 (Haiku): heap/block init, gcc-2.7.2-kmc. Clean rewrite (s0 running pointer, stores D444/D440/D450/D44C, call args from the globals, mask -8 as a local kept in s2): 420-580. Remaining rows: the target re-loads D_800AD44C for the call argument (lui+lw) where the clean form reuses s0 (cse reuse of the stored value); the target's delay slots place s2=-8 and the +0xFB8 add. Same reload pattern as func_800E61EC. Not resolved without volatile (Haiku rule). Saved 250 stays.",
+  "by": "manual-4254ab6099b04ce7",
+  "created_at": 1795722501.789942,
+  "score_before": 250,
+  "score_after": 250
+ },
+ {
+  "function": "initAssetHeap",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stalled: clean forms 420-580 vs saved 250; the reload of D_800AD44C for the call argument is missing (cse reuses the stored s0). Needs a source form that forces the reload.",
+  "by": "manual-4254ab6099b04ce7",
+  "created_at": 1795722505.7311518,
+  "score_before": 250,
+  "score_after": 250
+ },
+ {
+  "function": "initAssetHeap",
+  "text": "Small-model attempt at func_800448E0: 3 tries.\n  best 250 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 410 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3427 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nStart: saved best 250 (own -O1), which has a fence. Remaining diff: target keeps s0 += 0x1058 (delay slot of the call to func_8002FAD4) and s0 += 7 (after func_80041734) as separate adds; gcc folds them into 0x105f in every split tried (pointer temp before the call, after the call, and the +7 as its own statement). Not matched.",
+  "by": "manual-983b18edf0ae48ed",
+  "created_at": 1795810017.6476622,
+  "score_before": 250,
+  "score_after": 250
+ },
+ {
+  "function": "initAssetHeap",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_800448E0: 3 tries.\n  best 250 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 410 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3427 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nStart: saved best 250 (own -O1), which has a fence. Remaining diff: target keeps s0 += 0x1058 (delay slot of the call to func_8002FAD4) and s0 += 7 (after func_80041734) as separate adds; gcc folds them into 0x105f in every split tried (pointer temp before the call, after the call, and the +7 as its own statement). Not matched.",
+  "by": "manual-983b18edf0ae48ed",
+  "created_at": 1795810018.309952,
+  "score_before": 250,
+  "score_after": 250
+ },
+ {
+  "function": "initAssetHeap",
+  "text": "Released after the move-on budget. Best kept is 485 (revision 3caf9ec2e9394c71c073). The later 490 attempt (`s32 mask = ~7`) is worse and should not be the base. Remaining: the pointer chain should be in s0 (target), and `li s2,-8` should be hoisted before the first call. Next step: from revision 3caf9ec2e9394c71c073, rename so the pointer variable is declared first, and compile once.",
+  "by": "claude-haiku-4",
+  "created_at": 1795917454.890656,
+  "score_before": 680,
+  "score_after": 485,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b7ddc4d91547a8491c5e18bd1c9b21fe2ec6b065a9775df1a73acce7ab272b32"
+ },
+ {
+  "function": "initAssetHeap",
+  "text": "Compiled one variant this session (fence removed, do-while kept): 1165, worse than saved 250. The diff shows the target's loop-invariant setup is off: target keeps the base in s0 and computes addiu s0,s0,0xfb8 / 0x1d58 / 0x1058 chained on s0, while this variant spreads them across s1. Pointer-chain order matters more than the fence. Next step: restore saved_best (250) and try the do-while body with temp_s0 declared before the first call, so the base lives in s0 across func_8002FC0C and func_80031CC0.",
+  "by": "claude-haiku-5",
+  "created_at": 1795918404.905974,
+  "score_before": 485,
+  "score_after": 485,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b7ddc4d91547a8491c5e18bd1c9b21fe2ec6b065a9775df1a73acce7ab272b32"
+ },
+ {
+  "function": "initAssetHeap",
+  "text": "Best 100 (98.1%), revision 59feec0decb251a5d9a4. Structure and frame now match (0x20, s2 = mask -8 hoisted via `s32 mask = -8`, the 0x47B8/0xFB8/0x1D58/0x1058 offsets chained on one pointer in the delay-slot order). Only remaining diff: register choice. Target keeps the chained pointer in $s0 and the subu result in $s1; ours has the pointer in $s1 and the result in $s0. Declaration reorders (mask/s0/s1 in three orders) gave 100 each time. Next step: try writing the offset chain through a fresh `char *p = D_80222C30;` local with the pointer assigned into s0 before the first call, or try_local_repairs on the register-only window.",
+  "by": "claude-haiku-6",
+  "created_at": 1795919454.7177181,
+  "score_before": 485,
+  "score_after": 100,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b7ddc4d91547a8491c5e18bd1c9b21fe2ec6b065a9775df1a73acce7ab272b32"
+ },
+ {
+  "function": "initAssetHeap",
+  "text": "Best 100: pure register swap. Target: chain pointer $s0, subu result $s1. Candidate: $s1/$s0 swapped. 47+ prior attempts failed. Try a source shape that changes live-range priority (e.g. splitting the aligned final value into a fresh pseudo), not register renaming.\ndecl order, char*/void*/u32/union types, s32* callee signature, explicit register asm\nall 100 or rejected; only $s0<->$s1 swap remains",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795922828.7487931,
+  "score_before": 100,
+  "score_after": 100,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b7ddc4d91547a8491c5e18bd1c9b21fe2ec6b065a9775df1a73acce7ab272b32"
  }
 ]
