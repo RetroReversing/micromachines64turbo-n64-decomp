@@ -14,10 +14,10 @@ typedef s32 M2C_UNK32;
 
 s32 alFilterInit();
 extern s32 alAuxBusPull;
-extern s32 func_8008D8AC;
+extern s32 appendAuxBusEntry;
 
 /* Initializes a new auxiliary audio bus: runs the filter setup on it, clears its word at 0x14, and stores the two parameters at 0x18 and 0x1C. */ void alAuxBusNew(void *bus, s32 busType, s32 busId) {
-    alFilterInit(bus, &alAuxBusPull, &func_8008D8AC, 6);
+    alFilterInit(bus, &alAuxBusPull, &appendAuxBusEntry, 6);
     M2C_FIELD(bus, s32 *, 0x14) = 0;
     M2C_FIELD(bus, s32 *, 0x18) = busId;
     M2C_FIELD(bus, s32 *, 0x1C) = busType;

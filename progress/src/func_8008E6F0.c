@@ -1,4 +1,4 @@
-/* identical to func_8008D8AC (matched), with its names changed by decompdecomp */
+/* identical to appendAuxBusEntry (matched), with its names changed by decompdecomp */
 s32 func_8008E6F0(void *arg0, s32 arg1, s32 arg2) {
     s32 *list;
     s32 *slot;

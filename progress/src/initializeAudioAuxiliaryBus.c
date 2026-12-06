@@ -7,7 +7,7 @@ s32 alAuxBusNew(s32,s32,s32);
 s32 alMainBusNew(s32,s32,s32);
 s32 alSaveNew(s32);
 s32 alLoadParam(void *,s32,s32);
-s32 func_8008D8AC(s32,s32,void *);
+s32 appendAuxBusEntry(s32,s32,void *);
 s32 alEnvmixerParam(void *,s32,void *);
 s32 func_8008E6F0(s32,s32,s32);
 s32 alResampleParam(void *,s32,void *);
@@ -81,7 +81,7 @@ typedef struct { s32 f0,f4,f8,f12,f16,f20,f24; s32 f28; s32 f32,f36,f40,f44,f48,
    alResampleParam(voice+0x58,1,voice+0x10);
    alEnvmixerNew(voice+0x8C,heap);
    alEnvmixerParam(voice+0x8C,1,voice+0x58);
-   func_8008D8AC(W(auxBus,0x34),2,voice+0x8C);
+   appendAuxBusEntry(W(auxBus,0x34),2,voice+0x8C);
    W(voice,0xC) = (s32)(voice+0x8C);
  }
  alSaveParam(saveNode,1,W(auxBus,0x30));
