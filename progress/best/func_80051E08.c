@@ -3,7 +3,7 @@ s32 setTransformOrigin(s32 *, s32, s32);
 s32 transformPointByMatrix(s32 *, s32 *);
 s32 updateVehicleTrackPosition(s32, s32 *, s32 *);
 s32 func_8004F364();
-s32 func_800523F4(void *, s32);
+s32 playImpactSound(void *, s32);
 extern s32 viewCamera;
 extern void *collisionNodeList;
 extern s32 D_800B8400;
@@ -176,7 +176,7 @@ void func_80051E08(void *arg0)
   }
   if (D_800B8536 != 0)
   {
-    func_800523F4(arg0 + 0x10, 0xC00);
+    playImpactSound(arg0 + 0x10, 0xC00);
     *((s16 *) (((s8 *) arg0) + 0x34)) = -0x4B0;
   }
   *((u16 *) (((s8 *) arg0) + 0x30)) = (u16) (*((u16 *) (((s8 *) (&vehicleMoveDelta)) + 0)));

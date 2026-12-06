@@ -3,7 +3,7 @@ s32 queueSfxSlot(s32, s32, s32, s32, s32);
 s32 updateRecoveryTimer(void *);
 s32 updateVehicleTrackPosition(s32, void *, void *);
 s32 func_8004EDF8(void *);
-s32 func_800523F4(void *, s32);
+s32 playImpactSound(void *, s32);
 s32 handleVehicleCollision(void *, s32);
 s32 respawnCarOnTrack(void *, s32);
 s32 func_800602A8(s16, s16, s16, s16);
@@ -99,7 +99,7 @@ extern s32 engineSfxTable[];
     (*(s16 *)((s8 *)vehicle + 0xB6)) = 0;
     if ((*(s16 *)((s8 *)vehicle + 0xA8)) == 0)
     {
-      func_800523F4(vehicle + 0xD4, 0x1000);
+      playImpactSound(vehicle + 0xD4, 0x1000);
       (*(s16 *)((s8 *)vehicle + 0xA8)) = 0x14;
       if (altSoundMode == 0)
       {
