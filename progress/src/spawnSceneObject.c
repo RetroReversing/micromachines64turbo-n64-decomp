@@ -18,37 +18,37 @@ extern s32 activeSlotHead;
 extern char transformSlots[];
 extern char D_802028E0[];
 
-s32 spawnSceneObject(s32 arg0, void *arg1, void *arg2, s16 arg3, u16 arg4, u8 arg5) {
-    s32 temp_s0;
-    s32 temp_s1;
-    void *temp_s0_2;
+/* Takes a slot from the free list, fills in its position, rotation and object id, and returns its index (-1 if none are free). */ s32 spawnSceneObject(s32 objectId, void *pos, void *rot, s16 scale, u16 flags, u8 layer) {
+    s32 slotOffset;
+    s32 slotIndex;
+    void *slot;
 
-    temp_s1 = D_800B2FDC;
-    if (temp_s1 == -1) {
+    slotIndex = D_800B2FDC;
+    if (slotIndex == -1) {
         return -1;
     }
-    temp_s0 = temp_s1 * 0x54;
-    D_800B2FDC = *(s32 *)(D_802028E0 + temp_s0);
-    *(s32 *)(D_802028E0 + temp_s0) = activeSlotHead;
-    activeSlotHead = temp_s1;
-    temp_s0_2 = temp_s0 + transformSlots;
-    M2C_FIELD(temp_s0_2, s32 *, 0x4C) = -1;
-    M2C_FIELD(temp_s0_2, u16 *, 0x20) = (u16) M2C_FIELD(arg2, u16 *, 0);
-    M2C_FIELD(temp_s0_2, u16 *, 0x22) = (u16) M2C_FIELD(arg2, u16 *, 2);
-    M2C_FIELD(temp_s0_2, u16 *, 0x24) = (u16) M2C_FIELD(arg2, u16 *, 4);
-    buildRotationMatrix(temp_s0_2 + 0x20, temp_s0_2);
-    M2C_FIELD(temp_s0_2, u16 *, 0x28) = (u16) M2C_FIELD(arg1, u16 *, 0);
-    M2C_FIELD(temp_s0_2, u16 *, 0x2A) = (u16) M2C_FIELD(arg1, u16 *, 2);
-    M2C_FIELD(temp_s0_2, u16 *, 0x2C) = (u16) M2C_FIELD(arg1, u16 *, 4);
-    M2C_FIELD(temp_s0_2, s32 *, 0x30) = arg0;
-    M2C_FIELD(temp_s0_2, s16 *, 0x3A) = 1;
-    M2C_FIELD(temp_s0_2, s16 *, 0x38) = 1;
-    M2C_FIELD(temp_s0_2, s16 *, 0x3C) = arg3;
-    M2C_FIELD(temp_s0_2, u16 *, 0x3E) = arg4;
-    M2C_FIELD(temp_s0_2, u8 *, 0x40) = arg5;
-    M2C_FIELD(temp_s0_2, s32 *, 0x44) = 0;
-    M2C_FIELD(temp_s0_2, s32 *, 0x34) = 0;
-    M2C_FIELD(temp_s0_2, s8 *, 0x41) = 1;
-    M2C_FIELD(temp_s0_2, u8 *, 0x50) = 0xFF;
-    return temp_s1;
+    slotOffset = slotIndex * 0x54;
+    D_800B2FDC = *(s32 *)(D_802028E0 + slotOffset);
+    *(s32 *)(D_802028E0 + slotOffset) = activeSlotHead;
+    activeSlotHead = slotIndex;
+    slot = slotOffset + transformSlots;
+    M2C_FIELD(slot, s32 *, 0x4C) = -1;
+    M2C_FIELD(slot, u16 *, 0x20) = (u16) M2C_FIELD(rot, u16 *, 0);
+    M2C_FIELD(slot, u16 *, 0x22) = (u16) M2C_FIELD(rot, u16 *, 2);
+    M2C_FIELD(slot, u16 *, 0x24) = (u16) M2C_FIELD(rot, u16 *, 4);
+    buildRotationMatrix(slot + 0x20, slot);
+    M2C_FIELD(slot, u16 *, 0x28) = (u16) M2C_FIELD(pos, u16 *, 0);
+    M2C_FIELD(slot, u16 *, 0x2A) = (u16) M2C_FIELD(pos, u16 *, 2);
+    M2C_FIELD(slot, u16 *, 0x2C) = (u16) M2C_FIELD(pos, u16 *, 4);
+    M2C_FIELD(slot, s32 *, 0x30) = objectId;
+    M2C_FIELD(slot, s16 *, 0x3A) = 1;
+    M2C_FIELD(slot, s16 *, 0x38) = 1;
+    M2C_FIELD(slot, s16 *, 0x3C) = scale;
+    M2C_FIELD(slot, u16 *, 0x3E) = flags;
+    M2C_FIELD(slot, u8 *, 0x40) = layer;
+    M2C_FIELD(slot, s32 *, 0x44) = 0;
+    M2C_FIELD(slot, s32 *, 0x34) = 0;
+    M2C_FIELD(slot, s8 *, 0x41) = 1;
+    M2C_FIELD(slot, u8 *, 0x50) = 0xFF;
+    return slotIndex;
 }
