@@ -10,7 +10,7 @@ s32 advanceMenuStateMachine();
 s32 handleSlotMenuState();
 s32 func_80240B00_code_8022EED0();
 s32 updateSlotMenuState();
-s32 func_80240E80_code_8022EED0();
+s32 advanceSlotMenuState();
 extern u8 menuStates[];
 extern s32 lastPadPressed;
 /* Reads this frame's pad input and runs the menu action for each newly pressed button; the d-pad and shoulder buttons also move through the slot menu while held. */
@@ -69,7 +69,7 @@ dispatchMenuButtons(void)
     }
     if ((buttons & 0x100) || (held & 8))
     {
-        func_80240E80_code_8022EED0();
+        advanceSlotMenuState();
         return;
     }
     if ((buttons & 0x800) || (held & 1))
