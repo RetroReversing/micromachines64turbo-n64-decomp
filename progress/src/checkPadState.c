@@ -2,7 +2,7 @@ void *getPadStatusTable(void);
 u8 getActivePadMask(void);
 s32 getPadPakStatus(s32);
 s32 updateRumbleChannels();
-s32 func_800385DC(s32);
+s32 isRumbleEffectSet(s32);
 extern u8 padBlockedMask;
 typedef struct { u16 flag; u8 b2; u8 b3; } Entry;
 /* Returns the state of controller padIndex: 1 when usable, 0 when blocked, 2 or 8 for Controller Pak error paths. */ s32 checkPadState(s32 padIndex) {
@@ -18,7 +18,7 @@ typedef struct { u16 flag; u8 b2; u8 b3; } Entry;
                 pakResult = getPadPakStatus(padIndex);
                 if (pakResult == 0xA) {
                     updateRumbleChannels();
-                    if (func_800385DC(padIndex) != 0) { return 1; } else { return 8; }
+                    if (isRumbleEffectSet(padIndex) != 0) { return 1; } else { return 8; }
                 }
                 if (((s32) padBlockedMask >> padIndex) & 1) { return 2; } else { return 1; }
             } else { return 0; }
