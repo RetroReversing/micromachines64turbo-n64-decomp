@@ -20,7 +20,7 @@ s32 func_8004F930(void);
 s32 updateRacerTargetFromBoundary(void);
 s32 func_80050F04(void);
 s32 func_80050F34(void);
-s32 func_80051D20(void);
+s32 updateRacerExitTarget(void);
 int abs(int);
 
 /* Picks the racer's steering target point for the current track state and returns the state code (low byte). */ s32 computeRacerTargetPoint(void) {
@@ -29,7 +29,7 @@ int abs(int);
     s32 q;
 
     if (D_800B84E4 == 0) return func_80050F34() & 0xFF;
-    if (D_800B853E == D_800B8530) return func_80051D20() & 0xFF;
+    if (D_800B853E == D_800B8530) return updateRacerExitTarget() & 0xFF;
     if (D_800B8542 == D_800B8534) return func_8004F930() & 0xFF;
     if (D_800B8544 == D_800B8538) {
         racerAbsLineSlopeB = abs(racerLineSlopeB);

@@ -12,36 +12,36 @@ extern s32 racerBoundaryX;
 extern s16 D_800B8532;
 extern s16 D_800B853E;
 extern s16 D_800B8540;
-s32 func_80051D20(void)
+/* Sets the racer's exit target to the grid edge; if the racer is past it, stops at the first cell and returns 0, otherwise returns 1 when the target lies in the in-bounds band. */ s32 updateRacerExitTarget(void)
 {
-  s32 var_v0;
-  short var_v0_2;
+  s32 result;
+  short isPastEdge;
   *((s32 *) (((char *) (&racerTargetX)) + 0)) = (s32) D_800B853E;
   func_80050B80(&racerBoundaryX);
   if (D_800B84E4 == 0x40)
   {
-    var_v0_2 = racerZ < (*((s32 *) (((char *) (&racerTargetX)) + 4)));
+    isPastEdge = racerZ < (*((s32 *) (((char *) (&racerTargetX)) + 4)));
   }
   else
   {
-    var_v0_2 = racerZ > racerTargetZ;
+    isPastEdge = racerZ > racerTargetZ;
   }
-  if (((short) var_v0_2) != 0)
+  if (((short) isPastEdge) != 0)
   {
     stopOnFirstSelect = 1;
     currentSegment = selectedCellEntry;
     gridPos = cellIndex;
     return 0;
   }
-  var_v0 = 0;
+  result = 0;
   if (racerTargetZ >= D_800B8540) {
-        var_v0 = 0;
+        result = 0;
         if (D_800B8532 < racerTargetZ) {
-            return var_v0;
+            return result;
         }
-      var_v0 = 1;
-        return var_v0;
+      result = 1;
+        return result;
   }
-  return var_v0;
+  return result;
 }
 
