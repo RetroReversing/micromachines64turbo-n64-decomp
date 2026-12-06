@@ -21,10 +21,10 @@ inline static int inline_fn(s32 arg0, int arg1)
   return arg0 >= arg1;
 }
 
-/* Saves the current race-HUD slot's state, runs the action for the active HUD page, then restores the saved state and marks the HUD dirty. */ void handleRaceHudPageChange(void)
+/* Saves the current race-HUD slot's state, runs the action for the active HUD page, then restores the saved state and marks the HUD dirty. */ /* Saves the current race-HUD slot's state, runs the action for the active HUD page, then restores the saved state and marks the HUD dirty. */ void handleRaceHudPageChange(void)
 {
   u8 hudPage;
-  u8 playerRank;
+  u8 hudSubState;
   s32 i;
   s32 temp_a0;
   s32 temp_a1;
@@ -88,9 +88,9 @@ inline static int inline_fn(s32 arg0, int arg1)
         break;
 
       case 9:
-        playerRank = *((u8 *) (gameState + 0x70));
-        temp = (s32) playerRank;
-        if ((temp < 3) && inline_fn((s32) playerRank, 0))
+        hudSubState = *((u8 *) (gameState + 0x70));
+        temp = (s32) hudSubState;
+        if ((temp < 3) && inline_fn((s32) hudSubState, 0))
       {
         func_80059094();
       }
