@@ -11,23 +11,23 @@ extern u8 D_80093268;
 extern s32 D_80093278;
 extern s32 D_80095CC4;
 extern s32 D_800AD208;
-extern void *D_800B2FF8;
+extern void *collisionNodeList;
 extern s16 D_800B8420;
 extern s16 D_800B8428;
-extern void *D_800B8438;
-extern s32 D_800B8498;
-extern s32 D_800B849C;
+extern void *lastCollidedNode;
+extern s32 scratchPosX;
+extern s32 scratchPosZ;
 extern s16 D_800B84A0;
 extern u8 D_800B84A8;
 extern s16 D_800B84C0;
-extern s32 D_800B84C8;
+extern s32 vehicleMoveDelta;
 extern s16 D_800B8536;
 extern u8 D_800B8537;
 extern s16 D_800B8550;
 extern void *D_800B8644;
 extern s32 D_800BD9E0[];
 
-/* Resolve vehicle collisions with nearby objects, then apply the resulting position and state updates. */ void updateVehicleCollisionState(void *vehicle) {
+/* Resolve vehicle collisions with nearby objects, then apply the resulting position and state updates. */ /* Resolve vehicle collisions with nearby objects, then apply the resulting position and state updates. */ void updateVehicleCollisionState(void *vehicle) {
   s32 collisionScale;
   s32 offsetX;
   s32 offsetY;
@@ -35,10 +35,10 @@ extern s32 D_800BD9E0[];
   s32 negativeLimit;
   s32 speedMagnitude;
   void *collisionNode;
-  (*(u16 *)((s8 *)&D_800B84C8 + 0)) = (u16) (*(u16 *)((s8 *)vehicle + 0x3C));
-  (*(u16 *)((s8 *)&D_800B84C8 + 2)) = (u16) (*(u16 *)((s8 *)vehicle + 0x3E));
-  D_800B8498 = (*(s32 *)((s8 *)vehicle + 0));
-  D_800B849C = (*(s32 *)((s8 *)vehicle + 4));
+  (*(u16 *)((s8 *)&vehicleMoveDelta + 0)) = (u16) (*(u16 *)((s8 *)vehicle + 0x3C));
+  (*(u16 *)((s8 *)&vehicleMoveDelta + 2)) = (u16) (*(u16 *)((s8 *)vehicle + 0x3E));
+  scratchPosX = (*(s32 *)((s8 *)vehicle + 0));
+  scratchPosZ = (*(s32 *)((s8 *)vehicle + 4));
   D_800B8428 = 0;
   D_800B8536 = 0;
   D_800B84C0 = 0;
@@ -47,7 +47,7 @@ extern s32 D_800BD9E0[];
   {
     (*(s16 *)((s8 *)vehicle + 0xA8)) = (s16) (((*(s16 *)((s8 *)vehicle + 0xA8))) - 1);
   }
-  collisionNode = D_800B2FF8;
+  collisionNode = collisionNodeList;
   if (collisionNode != NULL)
   {
     do
@@ -56,9 +56,9 @@ extern s32 D_800BD9E0[];
       {
         D_800B84A0 = 0;
         offsetY = (*(s16 *)((s8 *)collisionNode + 8)) << 8;
-        D_800B8498 -= offsetY;
+        scratchPosX -= offsetY;
         offsetX = (*(s16 *)((s8 *)collisionNode + 0xA)) << 8;
-        D_800B849C -= offsetX;
+        scratchPosZ -= offsetX;
         collisionLimit = (*(s32 *)((s8 *)collisionNode + 0x18)) << 8;
         negativeLimit = -collisionLimit;
         if (collisionLimit > 0x3D090)
@@ -66,17 +66,17 @@ extern s32 D_800BD9E0[];
           collisionLimit = 0x3D090;
         }
         negativeLimit = -collisionLimit;
-        if ((negativeLimit < D_800B8498) && (D_800B8498 < collisionLimit) && (negativeLimit < D_800B849C) && (D_800B849C < collisionLimit))
+        if ((negativeLimit < scratchPosX) && (scratchPosX < collisionLimit) && (negativeLimit < scratchPosZ) && (scratchPosZ < collisionLimit))
         {
           func_8004EB70((*(s32 *)((s8 *)collisionNode + 0x10)), collisionNode + 0x24, collisionNode + 0x44);
           if (D_800B84A0 != 0)
           {
-            D_800B8438 = collisionNode;
+            lastCollidedNode = collisionNode;
             D_800B8550 = (s16) ((s32) (D_800B8420 * (*(s32 *)((s8 *)collisionNode + 0x1C))) >> 0xC);
           }
         }
-        D_800B8498 += offsetY;
-        D_800B849C += offsetX;
+        scratchPosX += offsetY;
+        scratchPosZ += offsetX;
       }
       collisionNode = (*(s32 **)((s8 *)collisionNode + 0x20));
     }
@@ -85,13 +85,13 @@ extern s32 D_800BD9E0[];
   func_8004EDF8(vehicle);
   if (D_800B8536 != 0)
   {
-    (*(s32 *)((s8 *)vehicle + 0)) = (s32) D_800B8498;
-    (*(s32 *)((s8 *)vehicle + 4)) = (s32) D_800B849C;
+    (*(s32 *)((s8 *)vehicle + 0)) = (s32) scratchPosX;
+    (*(s32 *)((s8 *)vehicle + 4)) = (s32) scratchPosZ;
   }
   else
   {
-    (*(s32 *)((s8 *)vehicle + 0)) = (s32) ((s16) (*(u16 *)((s8 *)&D_800B84C8 + 0)) + (*(s32 *)((s8 *)vehicle + 0)));
-    (*(s32 *)((s8 *)vehicle + 4)) = (s32) ((s16) (*(u16 *)((s8 *)&D_800B84C8 + 2)) + (*(s32 *)((s8 *)vehicle + 4)));
+    (*(s32 *)((s8 *)vehicle + 0)) = (s32) ((s16) (*(u16 *)((s8 *)&vehicleMoveDelta + 0)) + (*(s32 *)((s8 *)vehicle + 0)));
+    (*(s32 *)((s8 *)vehicle + 4)) = (s32) ((s16) (*(u16 *)((s8 *)&vehicleMoveDelta + 2)) + (*(s32 *)((s8 *)vehicle + 4)));
   }
   if (D_800B8536 != 0)
   {
@@ -127,7 +127,7 @@ extern s32 D_800BD9E0[];
     func_800602A8((*(s16 *)((s8 *)vehicle + 0xD6)), (*(s16 *)((s8 *)vehicle + 0xDA)), (*(s16 *)((s8 *)vehicle + 0xDE)), (*(s16 *)((s8 *)vehicle + 0x8A)));
     if ((D_800B84C0 == 0x1F) && ((D_80093278 == 5) || ((D_800AD208 == 1) && (D_80093278 != 7))))
     {
-      D_800B8644 = D_800B8438;
+      D_800B8644 = lastCollidedNode;
       handleVehicleCollision(vehicle, 4);
     }
     (*(u16 *)((s8 *)vehicle + 0xA4)) = (u16) D_800B84C0;
@@ -137,8 +137,8 @@ extern s32 D_800BD9E0[];
     }
   }
   (*(u8 *)((s8 *)vehicle + 0xA1)) = (u8) D_800B8537;
-  (*(u16 *)((s8 *)vehicle + 0x3C)) = (u16) (*(u16 *)((s8 *)&D_800B84C8 + 0));
-  (*(u16 *)((s8 *)vehicle + 0x3E)) = (u16) (*(u16 *)((s8 *)&D_800B84C8 + 2));
+  (*(u16 *)((s8 *)vehicle + 0x3C)) = (u16) (*(u16 *)((s8 *)&vehicleMoveDelta + 0));
+  (*(u16 *)((s8 *)vehicle + 0x3E)) = (u16) (*(u16 *)((s8 *)&vehicleMoveDelta + 2));
   if (D_800B84A8 != 0)
   {
     func_8002FCDC(0x28, 0, 0x80, vehicle + 0xD4);
