@@ -21,7 +21,7 @@ M2C_UNK func_80068150();                            /* extern */
 M2C_UNK setHudText(s32, M2C_UNK, M2C_UNK);       /* extern */
 s32 getHudString(M2C_UNK);                         /* extern */
 M2C_UNK func_802248D4_code_80222D60(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
-M2C_UNK func_8023CB6C_code_8022EED0();              /* extern */
+M2C_UNK setupRaceResultsMenu();              /* extern */
 extern void *gameState;
 extern M2C_UNK D_800BBB54;
 extern M2C_UNK D_800BBB74;
@@ -35,9 +35,9 @@ extern M2C_UNK D_800BBC9C;
 extern M2C_UNK D_800BD0A0;
 extern u8 D_80125590;
 
-void initRaceResultsHud(void) {
-    M2C_UNK var_a1;
-    s32 var_a0;
+/* Builds the race results HUD: resets the HUD, creates the panels and text sprites, and shows a status line chosen from the race state. */ void initRaceResultsHud(void) {
+    M2C_UNK statusTextY;
+    s32 statusStringId;
 
     func_80068150();
     initHudPanel(&D_800BBB54, 3, 1, 1, -0x20, -0x58, 0x80, 0xC);
@@ -50,17 +50,17 @@ void initRaceResultsHud(void) {
     func_802248D4_code_80222D60(&messageBuf, &D_800BD0A0, 3, 0, 0, 0xAA, 0x7B, 0x5D, 0x18, 0x18);
     func_802248D4_code_80222D60(&D_800BBC9C, &D_800BD0A0, 3, 0, 0, 0xAA, 0, 0x58, 0x38, 0x18);
     if (D_80125590 != 0) {
-        var_a0 = getHudString(0x8D);
-        var_a1 = 0x22;
-      setHudText(var_a0, var_a1, 0);
+        statusStringId = getHudString(0x8D);
+        statusTextY = 0x22;
+      setHudText(statusStringId, statusTextY, 0);
     } else if (M2C_FIELD(gameState, u8 *, 0x70) == 7) {
-        var_a0 = getHudString(0x8E);
-        var_a1 = 0x13;
-      setHudText(var_a0, var_a1, 0);
+        statusStringId = getHudString(0x8E);
+        statusTextY = 0x13;
+      setHudText(statusStringId, statusTextY, 0);
     } else {
-        var_a0 = getHudString(0x8E);
-        var_a1 = 0x1E;
-      setHudText(var_a0, var_a1, 0);
+        statusStringId = getHudString(0x8E);
+        statusTextY = 0x1E;
+      setHudText(statusStringId, statusTextY, 0);
     }
-    func_8023CB6C_code_8022EED0();
+    setupRaceResultsMenu();
 }

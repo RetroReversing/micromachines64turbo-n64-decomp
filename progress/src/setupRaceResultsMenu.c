@@ -20,15 +20,15 @@ inline static int inline_fn2(s32 arg0, s32 arg1)
   return arg0 + arg1;
 }
 
-void func_8023CB6C_code_8022EED0(void)
+/* Sets up the race results menu: starts its transition, collects the indices of the visible entries into a list, then starts the slide-in animations for the menu panels. */ void setupRaceResultsMenu(void)
 {
-  u8 *base;
-  u8 *rowbase;
-  u8 *p125;
-  s16 *p0e4;
-  s32 var_a1;
-  s32 var_v1;
-  u8 temp_v0;
+  u8 *gameStatePtr;
+  u8 *rowPtr;
+  u8 *visibleCountPtr;
+  s16 *visibleIndexList;
+  s32 entryIndex;
+  s32 entryOffset;
+  u8 visibleCount;
   D_80247B90 = 0xFFFF;
   startMenuTransition(5, 3);
   *((s8 *) (&D_800BC123)) = 0;
@@ -38,36 +38,36 @@ void func_8023CB6C_code_8022EED0(void)
     *((s8 *) (&D_800BC123) + 2) = 0;
     do
     {
-      var_a1 = 0;
+      entryIndex = 0;
     }
     while (0);
-    base = (u8 *) gameState;
-    rowbase = base + (D_80096B10 << 4);
-    p125 = &D_800BC125;
-    p0e4 = (s16 *) &D_800BC0E4;
-    var_v1 = var_a1 * 2;
+    gameStatePtr = (u8 *) gameState;
+    rowPtr = gameStatePtr + (D_80096B10 << 4);
+    visibleCountPtr = &D_800BC125;
+    visibleIndexList = (s16 *) &D_800BC0E4;
+    entryOffset = entryIndex * 2;
     do
     {
       do
       {
-        if (*((u8 *) inline_fn((s8 *) inline_fn2((s32) base, inline_fn2(inline_fn2(inline_fn2(var_v1, var_a1), inline_fn2(var_a1, var_v1) * 3), *(u8 *) (rowbase + 0x298A) * 0x510)))) != 0)
+        if (*((u8 *) inline_fn((s8 *) inline_fn2((s32) gameStatePtr, inline_fn2(inline_fn2(inline_fn2(entryOffset, entryIndex), inline_fn2(entryIndex, entryOffset) * 3), *(u8 *) (rowPtr + 0x298A) * 0x510)))) != 0)
         {
 do {
-          temp_v0 = *p125;
-          *p125 = temp_v0 + 1;
-          p0e4[temp_v0] = var_a1;
+          visibleCount = *visibleCountPtr;
+          *visibleCountPtr = visibleCount + 1;
+          visibleIndexList[visibleCount] = entryIndex;
 } while (0);
 }
         do
         {
-          var_a1 += 1;
+          entryIndex += 1;
         }
         while (0);
-        var_v1 = var_a1 * 2;
+        entryOffset = entryIndex * 2;
       }
       while (0);
     }
-    while (var_a1 < 0x1F);
+    while (entryIndex < 0x1F);
   }
   while (0);
   *((s32 *) (((s8 *) slotTable) + 0)) = (s32) (*((u8 *) (((s8 *) slotTable) + 0x5D5)));
