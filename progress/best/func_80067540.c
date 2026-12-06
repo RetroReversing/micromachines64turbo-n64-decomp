@@ -21,7 +21,7 @@ void loadTransformMatrix(void *); /* matched callee */
 void setTransformOrigin(void *); /* matched callee */
 void transformPointByMatrix(void *, void *); /* matched callee */
 void drawObjectIcon(void *, s32); /* matched callee */
-void func_800DC4B4(void *, void *, s32, s32, void *); /* matched callee */
+void buildQuadVertices(void *, void *, s32, s32, void *); /* matched callee */
 s32 osVirtualToPhysical(s32); /* matched callee */
 f32 sqrtf(f32); /* matched callee */
 s32 projectPointToScreen(void *, M2C_UNK *);               /* extern */
@@ -279,7 +279,7 @@ void func_80067540(void *arg0) {
                     M2C_FIELD(M2C_FIELD(&renderState, M2C_UNK **, 0), s32 *, 0x1130C) = (s32) (temp_s2 + 0x40);
                     temp_s0 = osVirtualToPhysical(temp_s2);
                     temp_s0_2 = (temp_s0 - osVirtualToPhysical((s32) M2C_FIELD(&renderState, M2C_UNK **, 0))) + 0x01000000;
-                    func_800DC4B4(sp20, &sp18, 0x4B, 0x40, (void *) temp_s2);
+                    buildQuadVertices(sp20, &sp18, 0x4B, 0x40, (void *) temp_s2);
                     temp_v1_20 = M2C_FIELD(&renderState, M2C_UNK **, -0x1C);
                     M2C_FIELD(&renderState, M2C_UNK **, -0x1C) = (void *) (temp_v1_20 + 8);
                     M2C_FIELD(temp_v1_20, s32 *, 0) = 0x0400103F;
