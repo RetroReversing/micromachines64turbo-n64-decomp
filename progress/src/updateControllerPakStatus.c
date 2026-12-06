@@ -15,7 +15,7 @@ extern u8 D_80122524;
 s32 setScreenFade(s32, s32, s32, s32, s32, s32);
 s32 checkPadState(s32);
 s32 setTextDrawParams(s32, s32, s32, s32, s32, s32, s32);
-s32 func_8004CA54(s32, s32, s32, s32);
+s32 setPrimColor(s32, s32, s32, s32);
 s32 addFormattedTextEntry(char *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 s32 getPadPressedBits(void);
 s32 countReadyPads(s32);
@@ -35,7 +35,7 @@ s32 countReadyPads(s32);
             D_80122524 = 1;
         } else {
             setTextDrawParams(1, 1, 0, 0, 0, 1, 0);
-            func_8004CA54(0xFF, 0xFF, 0x5A, 0xFF);
+            setPrimColor(0xFF, 0xFF, 0x5A, 0xFF);
             addFormattedTextEntry(D_800CD920, 0x5D, 0x46, 0, 0, 0, 0, 0, 0, 0);
         }
         D_80122521 = 1;
@@ -65,7 +65,7 @@ s32 countReadyPads(s32);
     }
     setTextDrawParams(1, 0, 0, 0, 0, 1, 0);
     if (D_801005AC != 0) {
-        func_8004CA54(0x40, 0xAA, 0x19, 0xFF);
+        setPrimColor(0x40, 0xAA, 0x19, 0xFF);
         addFormattedTextEntry(D_800CD9A0, 0x62, 0x46, 0, 0, 0, 0, 0, 0, 0);
         addFormattedTextEntry(D_800CD9B0, 0x69, 0x55, 0, 0, 0, 0, 0, 0, 0);
         D_801005AE = D_801005AE + 1;
@@ -76,9 +76,9 @@ s32 countReadyPads(s32);
         }
         goto block_22;
     }
-    func_8004CA54(0xFF, 0xFF, 0x5A, 0xFF);
+    setPrimColor(0xFF, 0xFF, 0x5A, 0xFF);
     addFormattedTextEntry(D_800CD930, 0x37, 0x32, 0, 0, 0, 0, 0, 0, 0);
-    func_8004CA54(0x40, 0xAA, 0x19, 0xFF);
+    setPrimColor(0x40, 0xAA, 0x19, 0xFF);
     addFormattedTextEntry(D_800CD94C, 0x48, 0x5F, 0, 0, 0, 0, 0, 0, 0);
     addFormattedTextEntry(D_800CD964, 0x50, 0x6E, 0, 0, 0, 0, 0, 0, 0);
     addFormattedTextEntry(D_800CD978, 0x3A, 0x7D, 0, 0, 0, 0, 0, 0, 0);

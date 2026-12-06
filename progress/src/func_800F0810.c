@@ -20,7 +20,7 @@ typedef struct { u16 f[4]; } Copy8;
 
 void setTransformSlotPose(s32, void *, void *);
 void setTextDrawParams(s8, s8, s8, s8, u8, u8, u8);
-void func_8004CA54(u8, u8, u8, u8);
+void setPrimColor(u8, u8, u8, u8);
 void func_8006E9BC(void *, void *);
 void func_8006E9E4(void *, void *);
 s32 getHudString(s16);
@@ -259,7 +259,7 @@ u8 func_800F0810(u32 arg0, s32 arg1) {
     if (M2C_FIELD(gameState, u8 *, 0x70) != 9) {
         temp_s0 = func_800EABB0((s16) (sp9E + 4), (s16) (s32) ((temp_ft0_3 = (f64) (s16) spA6) - D_800CE168), (s16) (s32) ((f64) (s16) sp9E + D_800CE170), (s16) (s32) (temp_ft0_3 + D_800CE178));
         setTextDrawParams(3, 0, 0, 0, 0U, 1U, 0U);
-        func_8004CA54(-1, -1, -1, -1);
+        setPrimColor(-1, -1, -1, -1);
         if (!(temp_s0 & 0xFF)) {
             s32 x = (s16)sp8E;
             temp_v0_4 = (s16)(sp96 - 0x19);

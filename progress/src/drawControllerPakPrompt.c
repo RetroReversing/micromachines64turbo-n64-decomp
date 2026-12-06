@@ -1,5 +1,5 @@
 s32 setTextDrawParams(s32, s32, s32, s32, s32, s32, s32);
-s32 func_8004CA54(u8, u8, u8, s32);
+s32 setPrimColor(u8, u8, u8, s32);
 s32 addFormattedTextEntry(s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32);
 extern s32 D_80025FAC;
 extern s32 D_80026224;
@@ -30,28 +30,28 @@ extern s8 D_80093B82;
         D_80093B82 = 0xA;
     }
     setTextDrawParams(1, 0, 0, 0, 0, 1, 0);
-    func_8004CA54(0xFF, 0xFF, 0x5A, 0xFF);
+    setPrimColor(0xFF, 0xFF, 0x5A, 0xFF);
     addFormattedTextEntry(&D_800264D4, 0x50, 0x23, 0, 0, 0, 0, 0, 0, 0);
     addFormattedTextEntry(&D_80025FAC, 0x5E, 0x32, 0, 0, 0, D_80093B74 + 1, 0, 0, 0);
     if (D_80093B63 != 0) {
-        func_8004CA54(0x40, 0xAA, 0x19, 0xFF);
+        setPrimColor(0x40, 0xAA, 0x19, 0xFF);
         addFormattedTextEntry(&D_800264E8, 0x37, 0x5F, 0, 0, 0, 0, 0, 0, 0);
         addFormattedTextEntry(&D_80026504, 0x46, 0x6E, 0, 0, 0, 0, 0, 0, 0);
         if (D_80093B61 == 1) {
-            func_8004CA54(D_80093B81, D_80093B81, D_80093B81, 0xFF);
+            setPrimColor(D_80093B81, D_80093B81, D_80093B81, 0xFF);
             addFormattedTextEntry(&D_80026228, 0x78, 0x96, 0, 0, 0, 0, 0, 0, 0);
-            func_8004CA54(0x78, 0x32, 0x78, 0xFF);
+            setPrimColor(0x78, 0x32, 0x78, 0xFF);
             addFormattedTextEntry(&D_80026224, 0xA0, 0x96, 0, 0, 0, 0, 0, 0, 0);
         } else {
-            func_8004CA54(0x78, 0x32, 0x78, 0xFF);
+            setPrimColor(0x78, 0x32, 0x78, 0xFF);
             addFormattedTextEntry(&D_80026228, 0x78, 0x96, 0, 0, 0, 0, 0, 0, 0);
-            func_8004CA54(D_80093B81, D_80093B81, D_80093B81, 0xFF);
+            setPrimColor(D_80093B81, D_80093B81, D_80093B81, 0xFF);
             addFormattedTextEntry(&D_80026224, 0xA0, 0x96, 0, 0, 0, 0, 0, 0, 0);
         }
         return;
     }
     if (D_80093B61 == 0) {
-        func_8004CA54(0x40, 0xAA, 0x19, 0xFF);
+        setPrimColor(0x40, 0xAA, 0x19, 0xFF);
         addFormattedTextEntry(&D_8002651C, 0x48, 0x5F, 0, 0, 0, 0, 0, 0, 0);
         addFormattedTextEntry(&D_80026534, 0x3C, 0x6E, 0, 0, 0, 0, 0, 0, 0);
         addFormattedTextEntry(&D_8002654C, 0x34, 0x7D, 0, 0, 0, 0, 0, 0, 0);

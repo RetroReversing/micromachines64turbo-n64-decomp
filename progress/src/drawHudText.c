@@ -17,7 +17,7 @@ typedef struct {
 } Arg1;
 
 s32 setTextDrawParams(s32, s32, s32, s32, s32, s32, s32);
-s32 func_8004CA54(u8, u8, u8, s32);
+s32 setPrimColor(u8, u8, u8, s32);
 s32 getHudLineHeight(s32, s32);
 s16 getHudTextHeight(s32, s32, u8 *);
 s16 measureTextWidth(s32, s32, u8 *);
@@ -45,7 +45,7 @@ void drawHudText(u8 *arg0, void *arg1_in, s32 arg2_in)
     originXs = originX & 0xFF;
     originYs = originY & 0xFF;
     setTextDrawParams(originXs, originYs, 0, 0, 0, 1, 0);
-    func_8004CA54(layout->f0A, layout->f0B, layout->f0C, 0xFF);
+    setPrimColor(layout->f0A, layout->f0B, layout->f0C, 0xFF);
     blockWidth = getHudTextHeight(originXs, originYs, cursor);
     alignY = layout->f09;
     switch (alignY) {

@@ -5,7 +5,7 @@ s32 setScreenFade();
 s32 drainPendingSlots();
 s32 updateSlotFades();
 s32 setTextDrawParams();
-s32 func_8004CA54(u8, u8, s32, s32);
+s32 setPrimColor(u8, u8, s32, s32);
 s32 func_800604C4();
 s32 getPadPressedBits();
 s32 setupRaceStartSlots();
@@ -55,7 +55,7 @@ extern char D_E0B6058[];
         fadeValue = 0xFF;
     }
     fadeLevel = D_801005C8;
-    func_8004CA54(fadeLevel, fadeLevel, ~D_801005C8 & 0xFF, fadeValue & 0xFF);
+    setPrimColor(fadeLevel, fadeLevel, ~D_801005C8 & 0xFF, fadeValue & 0xFF);
     pressedButtons = getPadPressedBits();
     newPresses = pressedButtons ^ D_801005CC;
     D_801005CC = pressedButtons;
@@ -85,7 +85,7 @@ extern char D_E0B6058[];
             result = 1;
         } else {
             setTextDrawParams(1, 1, 0, 0, 0, 1, 0);
-            func_8004CA54(0xFFU, 0xFFU, 0xFF, 0xFF);
+            setPrimColor(0xFFU, 0xFFU, 0xFF, 0xFF);
         }
     default:
         break;
