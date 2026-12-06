@@ -8108,15 +8108,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:54468477ecb671676a4136514a9b24e67a4318b7ef71f8482c828f3b371e9710"
  },
  {
-  "function": "checkRaceFinish",
-  "text": "Unmatched. Best this session: score 3537 (revision 1201e1c1d1f1a8f96951, pointer-based `u8 *e` loops with a found/a2 second loop); saved best 1120 is still better and should be restored as the starting point. Tried: flattening the loops to D_802081A8 + i*0x270 directly scored 9537 (worse, frame 0x58). Remaining diffs: frame 0x50 vs target 0x40 (extra ra/s4/s5 saves), `move $s2,$zero` placement in branch delay slots, target uses blezl in the first loop, and base address comes from lui of D_802081A8 with a different register. Next step: start from saved_best (1120), keep the pointer-based loop shape, and make the first loop's counter variable live in s2 with the blezl guard, then fix the frame size before registers.\npointer-based loops (u8 *e) plus found/a2 second loop; flattened indexing variant\npointer version 3537; flattened version 9537 (worse)",
-  "by": "claude-haiku-3",
-  "created_at": 1795915548.940158,
-  "score_before": 3912,
-  "score_after": 3537,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7a3ea9962c2a45ad91f222ebf8b50ea47485fdcae83328736ba5d67bb1deed21"
- },
- {
   "function": "drawEffectSprite",
   "text": "Stopping this session at low effort. Saved best (revision 8e2f837a1c1374cc1113, historical 450) is the m2c draft with `M2C_FIELD(&D_800AD1E4, ...)` display-list writes. My hand-rewritten version with a local `void **base` scored 2255 (worse), so it is discarded. The target re-materializes the list base per word (`lui $a0,%hi(D_800AD1E4)` + `addiu`) and keeps the list pointer in $v1, while my version kept it in $s2. The `bnez $a1` encodings differ (0x14a00041 target vs 0x14a0003f), so the arm sizes or word counts differ. Next step: start from the saved draft, check the `if (!(arg1 & 0xFF))` arm sizes against the target's branch offset, then fix the per-word base reload before touching registers.",
   "by": "claude-haiku-2",
@@ -17920,15 +17911,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:03ed18fd62be62571fcbfd466fc7c2a452f1c2aeb05ee280e27013eaf5446e89"
  },
  {
-  "function": "checkRaceFinish",
-  "text": "Stuck at saved best 1120 (39 mismatch rows). try_local_repairs on revision 25bcbc0a09a50e1be578 (target_call_arity, single_use_inline, local_weight_ladder) gave no gain: 1130 or 1120. The loop structure is the blocker. The target frame is 0x40 with saves of ra,s3,s2,s1,s0; the saved best has extra saves (0x50 frame). Next step: write the first do-while over D_800AD208 with a single index variable (no var_s2 reuse as a found flag), and make the second loop (D_8009328E path) use the same index so the saved-register count drops to s0..s3.",
-  "by": "claude-haiku-1",
-  "created_at": 1795938782.17815,
-  "score_before": 1120,
-  "score_after": 1120,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7a3ea9962c2a45ad91f222ebf8b50ea47485fdcae83328736ba5d67bb1deed21"
- },
- {
   "function": "func_800E0E94",
   "text": "Best 2300 (89.2%) at revision 3af34a855f6252258ba2: the if/else dispatch on temp_a0 (==1 / >=2 with ==2 / ==0 with goto block_10). Remaining diff is the dispatch shape: target has beq a0,1 -> F48 (==1 block) first, then beql v0==0 -> >=2 path, then beqz a0 -> ==0 block, then beq a0,2 -> FD0. Tried: reordering the chain to test >=2 first, else-if ==0, else ==1 (score 2960, worse). Not tried: keeping the 2300 order and varying only the ==0 block's store order. Note the handoff's earlier claim that the m2c 'arg0 == 2' shape is wrong is consistent with this.\nreorder if/else chain (>=2 first, then ==0, else ==1) to match block layout\nscore 2960 (worse than saved 2300); dispatch became slti/bnez instead of beq a0,1",
   "by": "claude-haiku-5",
@@ -18898,14 +18880,6 @@
   "score_before": 40,
   "score_after": 40,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b9d8cb3084299bafd9b9ca8c26709184b3b932d5ef9ce6b3f41e8d84556d6546"
- },
- {
-  "function": "checkRaceFinish",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session (haiku-2) claimed and released without a new compile. Saved best 1120 (revision 25bcbc0a09a50e1be578) still stands; prior agents' loop rewrites scored 3537 and 9537. Next step: get_function(section=\"work\") on the saved best, then rewrite the first do-while over D_800AD208 with one index variable and no var_s2, aiming for the target frame of 0x40 (ra,s3,s2,s1,s0 only).",
-  "by": "claude-haiku-2",
-  "created_at": 1795941176.0944488,
-  "score_before": 1120,
-  "score_after": 1120
  },
  {
   "function": "func_802257E4_code_80222D60",
@@ -53134,5 +53108,31 @@
   "score_before": 8405,
   "score_after": 6805,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:fad7f2488c16a744e4692cc01712d18533ba901104af462b19e85afd392b98a4"
+ },
+ {
+  "function": "checkRaceFinish",
+  "text": "Unmatched. Best this session: score 3537 (revision 1201e1c1d1f1a8f96951, pointer-based `u8 *e` loops with a found/a2 second loop); saved best 1120 is still better and should be restored as the starting point. Tried: flattening the loops to D_802081A8 + i*0x270 directly scored 9537 (worse, frame 0x58). Remaining diffs: frame 0x50 vs target 0x40 (extra ra/s4/s5 saves), `move $s2,$zero` placement in branch delay slots, target uses blezl in the first loop, and base address comes from lui of D_802081A8 with a different register. Next step: start from saved_best (1120), keep the pointer-based loop shape, and make the first loop's counter variable live in s2 with the blezl guard, then fix the frame size before registers.\npointer-based loops (u8 *e) plus found/a2 second loop; flattened indexing variant\npointer version 3537; flattened version 9537 (worse)",
+  "by": "claude-haiku-3",
+  "created_at": 1795915548.940158,
+  "score_before": 3912,
+  "score_after": 3537,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7a3ea9962c2a45ad91f222ebf8b50ea47485fdcae83328736ba5d67bb1deed21"
+ },
+ {
+  "function": "checkRaceFinish",
+  "text": "Stuck at saved best 1120 (39 mismatch rows). try_local_repairs on revision 25bcbc0a09a50e1be578 (target_call_arity, single_use_inline, local_weight_ladder) gave no gain: 1130 or 1120. The loop structure is the blocker. The target frame is 0x40 with saves of ra,s3,s2,s1,s0; the saved best has extra saves (0x50 frame). Next step: write the first do-while over D_800AD208 with a single index variable (no var_s2 reuse as a found flag), and make the second loop (D_8009328E path) use the same index so the saved-register count drops to s0..s3.",
+  "by": "claude-haiku-1",
+  "created_at": 1795938782.17815,
+  "score_before": 1120,
+  "score_after": 1120,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7a3ea9962c2a45ad91f222ebf8b50ea47485fdcae83328736ba5d67bb1deed21"
+ },
+ {
+  "function": "checkRaceFinish",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session (haiku-2) claimed and released without a new compile. Saved best 1120 (revision 25bcbc0a09a50e1be578) still stands; prior agents' loop rewrites scored 3537 and 9537. Next step: get_function(section=\"work\") on the saved best, then rewrite the first do-while over D_800AD208 with one index variable and no var_s2, aiming for the target frame of 0x40 (ra,s3,s2,s1,s0 only).",
+  "by": "claude-haiku-2",
+  "created_at": 1795941176.0944488,
+  "score_before": 1120,
+  "score_after": 1120
  }
 ]
