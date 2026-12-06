@@ -53,7 +53,7 @@ s32 func_80031CC0();
 s32 func_80031D70();
 s32 func_80031DA8();
 s32 func_80032020();
-s32 func_80034938();
+s32 resetPadState();
 s32 func_800353A0();
 s32 rumbleStopAllChannels();
 s32 updateRumbleEffects();
@@ -186,7 +186,7 @@ for (;;)
         initSegmentTable();
         func_8003155C(segmentTable);
         func_80031594();
-        func_80034938();
+        resetPadState();
         break;
     case 15:                                        /* switch 1 */
         if (D_800932B5 == 0)
@@ -202,7 +202,7 @@ for (;;)
             func_80030D68();
             var_s1 = (s32) D_800932B6;
             D_800932B5 = five;
-            func_80034938();
+            resetPadState();
         }
         else
         {
