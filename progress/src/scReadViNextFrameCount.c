@@ -17,12 +17,12 @@ s32 __osDisableInt();
 M2C_UNK __osRestoreInt(s32);
 extern void *__osViCurr;
 
-s32 func_8007BAB0(void) {
-    s32 saved;
-    s32 temp_s0;
+/* Reads the VI frame counter from the next VI context with interrupts masked. */ s32 scReadViNextFrameCount(void) {
+    s32 oldStatus;
+    s32 frameCount;
 
-    saved = __osDisableInt();
-    temp_s0 = M2C_FIELD((*(void * *)0x80099124), s32 *, 4);
-    __osRestoreInt(saved);
-    return temp_s0;
+    oldStatus = __osDisableInt();
+    frameCount = M2C_FIELD((*(void * *)0x80099124), s32 *, 4);
+    __osRestoreInt(oldStatus);
+    return frameCount;
 }

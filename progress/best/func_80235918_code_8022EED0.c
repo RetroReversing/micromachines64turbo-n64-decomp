@@ -23,7 +23,7 @@ void func_80235918_code_8022EED0(u8 id,s32 pos) {
   if(special) { s32 doubled=(u8)pos*2; rows[0].code=9; rows[0].len=1; rows[1].code=0; rows[1].len=doubled; n=2; } else if(left>0) WALK_BACK();
   if((u8)pos) ADD(9,1);
   REVERSE();
-  if((MODE((u8)pos)==0x38)&((u8)pos!=0)) PREFIX();
+  if((MODE((u8)pos)==0x38)&((u8)pos!=0)) { rows[0].code=9; rows[0].len=1; rows[1].code=0; rows[1].len=(u8)pos*2; n=2; }
   p=SEQ(id);
   for (;; ++p) {
       if(p->code==255) goto done;
