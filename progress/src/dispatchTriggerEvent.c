@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 playSfxAtPosition(s32, s32, s32, void *); /* extern */
-s32 func_8006F3C0(void *);                 /* extern */
+s32 initEventObject(void *);                 /* extern */
 s32 func_8006F4DC(void);                    /* extern */
-s32 func_8006FCE0(void *);                 /* extern */
+s32 advanceEventTimer(void *);                 /* extern */
 s32 func_8006FDD4(void);                    /* extern */
 s32 func_8007046C(void *);                 /* extern */
 s32 func_80070548(void *);                 /* extern */
@@ -53,10 +53,10 @@ void dispatchTriggerEvent(void *actor, s32 triggerRec) {
         triggerType = (*(u16 *)((s8 *)trigger + 0));
         switch (triggerType) {
         case 1:
-            func_8006F3C0(actor);
+            initEventObject(actor);
             break;
         case 2:
-            func_8006FCE0(actor);
+            advanceEventTimer(actor);
             break;
         case 5:
             func_8007046C(actor);

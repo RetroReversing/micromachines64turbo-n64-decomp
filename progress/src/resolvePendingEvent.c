@@ -2,8 +2,8 @@ s32 releaseActiveTrigger(void *);
 extern void *freeEventList;
 extern void *pendingEventList;
 s32 func_80069468(void *);
-s32 func_8006F3C0(void *);
-s32 func_8006FCE0(void *);
+s32 initEventObject(void *);
+s32 advanceEventTimer(void *);
 s32 func_80070238(void *);
 s32 func_8007046C(void *);
 s32 func_80070548(void *);
@@ -34,8 +34,8 @@ void resolvePendingEvent(void *actor) {
     }
     eventType = (*(u16 *)((s8 *)event + 0));
     switch (eventType) {
-    case 1: func_8006F3C0(actor); break;
-    case 2: func_8006FCE0(actor); break;
+    case 1: initEventObject(actor); break;
+    case 2: advanceEventTimer(actor); break;
     case 3: func_80070238(actor); break;
     case 5: func_8007046C(actor); break;
     case 6: func_80070A5C(actor); break;
