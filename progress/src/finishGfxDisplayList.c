@@ -18,29 +18,29 @@ extern M2C_UNK D_800ACF40;
 extern void *gfxCursor;
 
 typedef struct { s32 f0; s32 f4; } PtrRec_temp_v1;
-void func_8002DD5C(void) {
-    void **__base_D_800AD1E4;
-    void *temp_v1;
+/* Appends an RDP full-sync and an end-of-display-list command to the gfx buffer, then sends a message on the queue. */ void finishGfxDisplayList(void) {
+    void **cursorPtr;
+    void *cmd;
 
     do {
-    __base_D_800AD1E4 = &gfxCursor;
-    temp_v1 = (*__base_D_800AD1E4);
-    (*__base_D_800AD1E4) = temp_v1 + 8;
+    cursorPtr = &gfxCursor;
+    cmd = (*cursorPtr);
+    (*cursorPtr) = cmd + 8;
     } while (0);
-    ((PtrRec_temp_v1 *) temp_v1)->f0 = 0xE9000000;
-    ((PtrRec_temp_v1 *) temp_v1)->f4 = 0;
-    temp_v1 = (*__base_D_800AD1E4);
-    (*__base_D_800AD1E4) = temp_v1 + 8;
-    M2C_FIELD(temp_v1, s32 *, 0) = 0xB8000000;
-    M2C_FIELD(temp_v1, s32 *, 4) = 0;
-    /*__repair_pointer_balance*/if ((unsigned long)__base_D_800AD1E4 & 0x10000) {
-if ((unsigned long)__base_D_800AD1E4 & 0x100) {
+    ((PtrRec_temp_v1 *) cmd)->f0 = 0xE9000000;
+    ((PtrRec_temp_v1 *) cmd)->f4 = 0;
+    cmd = (*cursorPtr);
+    (*cursorPtr) = cmd + 8;
+    M2C_FIELD(cmd, s32 *, 0) = 0xB8000000;
+    M2C_FIELD(cmd, s32 *, 4) = 0;
+    /*__repair_pointer_balance*/if ((unsigned long)cursorPtr & 0x10000) {
+if ((unsigned long)cursorPtr & 0x100) {
 osSendMesg(&D_800ACF40, &D_80093240, 1);
 } else {
 osSendMesg(&D_800ACF40, &D_80093240, 1);
 }
 } else {
-if ((unsigned long)__base_D_800AD1E4 & 0x100) {
+if ((unsigned long)cursorPtr & 0x100) {
 osSendMesg(&D_800ACF40, &D_80093240, 1);
 } else {
 osSendMesg(&D_800ACF40, &D_80093240, 1);

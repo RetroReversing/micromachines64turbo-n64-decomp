@@ -27,7 +27,7 @@ s32 resetGameSession();
 s32 updateRaceFrame();
 s32 drawSceneFrame();
 s32 loadRaceStateGlobals();
-s32 func_8002DD5C();
+s32 finishGfxDisplayList();
 s32 buildRdpSetupDisplayList();
 s32 updateCameraAssistTimer();
 s32 emitClearScreenGfx();
@@ -390,7 +390,7 @@ else
             {
                 var_s1 = 1;
                 resetGameSession();
-                func_8002DD5C();
+                finishGfxDisplayList();
                 osViBlack(1);
                 func_800DF074();
                 buildRdpSetupDisplayList();
