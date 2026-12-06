@@ -4,7 +4,7 @@ extern u8 D_8009B63B[];
 extern u8 D_8009B648[];
 extern u8 D_8009B64A[];
 extern u8 D_8009B64B[];
-void func_8002C4BC(void) {
+void savePrevPadState(void) {
     u8 idx;
     s32 off;
 

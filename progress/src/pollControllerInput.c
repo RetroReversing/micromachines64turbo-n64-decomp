@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8002C4BC();
+s32 savePrevPadState();
 s32 func_8002C698();
 s32 osContGetReadData();
 extern char contPadData[];
@@ -67,6 +67,6 @@ extern struct { u8 value; } contConnectedMask;
         }
         { port += 1; }
     } while (port < 4U);
-    func_8002C4BC();
+    savePrevPadState();
     contPollCount.value += 1;
 }
