@@ -13,13 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *popFreeObjectNode();                              /* extern */
-extern M2C_UNK updateObjectTimer;
+extern M2C_UNK advanceScriptNode;
 
-void func_800D1954(void) {
+void spawnScriptAdvanceNode(void) {
     void *temp_v0;
 
     temp_v0 = popFreeObjectNode();
-    M2C_FIELD(temp_v0, s16 *, 0) = 0x1C;
-    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &updateObjectTimer;
-    M2C_FIELD(temp_v0, s16 *, 0xC) = 0x40;
+    M2C_FIELD(temp_v0, s16 *, 0) = 0xF;
+    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &advanceScriptNode;
+    M2C_FIELD(temp_v0, s16 *, 0x1C) = 0;
+    M2C_FIELD(temp_v0, s16 *, 0x1E) = 0;
 }

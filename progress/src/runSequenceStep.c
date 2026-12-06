@@ -6,7 +6,7 @@ s32 setRaceHudPageCodes();
 s32 transformPointByPose(void *, s32, u16 *, s32 *);
 s32 func_8006CA2C();
 s32 createEffectSpawner(s16, s16, s16);
-s32 func_800D3BD0();
+s32 spawnScriptAdvanceNode();
 s32 spawnSoundVariation();
 s32 releaseKey17Object();
 s32 setRacerTrackProbes(s32 *, s16, s16, s16, s32);
@@ -255,7 +255,7 @@ void runSequenceStep(void)
         return;
 
       case 10:
-        func_800D3BD0();
+        spawnScriptAdvanceNode();
         return;
 
       case 11:

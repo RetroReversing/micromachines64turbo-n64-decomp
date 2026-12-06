@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 
 s32 playSfxAtPosition();
 s32 scheduleObjectCallback();
-s32 func_800D1954();
+s32 spawnObjectTimer();
 extern s32 raceMode;
 extern u8 altSoundMode;
 extern s32 raceObjectCount;
@@ -68,7 +68,7 @@ void updateRacerStartSpeeds(void) {
             playSfxAtPosition(4, 0, 0x80, racerPos);
             playSfxAtPosition(4, 3, 0x80, racerPos);
             if ((raceMode == 0) && ((altSoundMode == 0) || ((*(s16 *)((s8 *)racer + 0x216)) == 0))) {
-              func_800D1954(racer);
+              spawnObjectTimer(racer);
               index += 1;
             } else {
               goto block_20;
