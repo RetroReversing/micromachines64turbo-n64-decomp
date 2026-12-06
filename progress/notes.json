@@ -7322,14 +7322,6 @@
   "score_after": 2925
  },
  {
-  "function": "respawnCarOnTrack",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. The machine draft is not compilable as is: it uses M2C_FIELD macros and M2C_UNK types, and a do/while(0) block with a u32 compare. Next step: rewrite from get_assembly with typed struct field access instead of the M2C macros, starting with the (D_800BD9E0[...]) and temp_v0 struct stores near the end.",
-  "by": "claude-haiku-4",
-  "created_at": 1795914212.0745778,
-  "score_before": 865,
-  "score_after": 865
- },
- {
   "function": "func_8005AB68",
   "text": "Best: score 3175 (83.1%) at revision 3e513fb79e82b6c2e756, a clean switch on *arg0 with 0x3C/0x3E/0x5E/0x76 cases and two func_8005A780 calls per case. Remaining diff: the target is a chain of if/beq tests in source order (0x5E tested first, then slti $v0,$a0,0x5F), not a switch table; x/y are s16 values sign-extended with sll/sra 16 before each call; the 7th arg (v1/s2) is passed on the stack (sw $v0,0x10($sp)); and the call sites are duplicated per case. Next step: rewrite as nested if/else matching the target's branch order (0x5E, then <0x5F block with 0x3C/0x3E/0x76 tests, then the else block), with s16 locals for x and y. The 6405 profile under gcc-2.7.2-kmc -O1 -g is also worth trying via try_compiler.",
   "by": "claude-haiku-7",
@@ -15801,15 +15793,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9408ca261f83e182928c967d0c5f26dadbc655c671c5dc8406b3a208b899570"
  },
  {
-  "function": "respawnCarOnTrack",
-  "text": "Best 865 (95.4%) from the m2c draft, revision 1ae1426dcdf12b41ba1c. Tried without improvement: `D_80093278 / 10 == 3` (2096ccdabdcf9bf67e30), a local `temp_v1 = D_80093278` before the divide (644696ec3f461a5a38b6), branch orientation, and declaration order. A from-scratch rewrite with typed FLD() accesses scored 4280, so keep the draft structure. Remaining diffs: the divide-by-10 sequence loads the magic into the other register from the target, and the `func_80037FE4(..., 1)` call uses `addiu $a2,$zero,1` where ours uses `move $a2,$a1`. Next step: pass the literal 1 as the third argument in the tail call, and check that the 0x11C switch emits two `addiu $v0,zero,5`.",
-  "by": "claude-haiku-2",
-  "created_at": 1795933008.807101,
-  "score_before": 865,
-  "score_after": 865,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c91dab04b83a6f1873fb5b305b1de10731f638ef722ac52d2b6ca0180935706a"
- },
- {
   "function": "func_8002C12C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best so far: score 145 (99.1%) under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, not exact. Tried: LoadBlock via D_800AD1E4++ vs via __base (same 145); declaring tex before/after __base (same 145); tex indexed at the use site (735, worse, tex load moves into loop). Target allocation: $a3 = tex (loaded before the loop), $a2 = 0xE7000000 pipe-sync word kept live from loop top to final gDPPipeSync, $a1 = 0xB7000000. Ours: tex in $a2, 0xE7 rematerialised into $v0 at the end (the one extra lui). Next step: force the 0xE7000000 word to stay live (e.g. a local u32 for the pipe-sync word) and get tex into $a3 by declaration order.",
   "by": "claude-haiku-4",
@@ -22270,15 +22253,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5aedf13d3000a0fc74ae4a8cecf56c3068cf7baca96c61319de8970c2d07c008"
  },
  {
-  "function": "respawnCarOnTrack",
-  "text": "Best stays 865 (95.4%) under gcc-2.8.1-pm-sn-as -O1, the assigned compiler. Original best rev 1ae1426dcdf12b41ba1c (m2c draft); the current held candidate rev 6b13ad552f82464f7517 is a switch-on-(D_80093278/10) rewrite with an identical judged diff \u2014 restore saved_best before deep work. Remaining 19 rows: divide block target `lui v0,%hi(D_80093278); lw v0; lui v1,0x6666; ori v1; mult v0,v1; mfhi t0; sra v1,t0,2; sra v0,v0,0x1f; subu v1,v1,v0; addiu v0,zero,3; bne v1,v0` vs ours `lui v1; lw v1; lui v0; ori v0; mult v1,v0; mfhi t0; sra v0,t0,2; sra v1,v1,0x1f; [subu missing]; addiu v0,v0,-3; bne v1,v0`. Also target emits three `addiu v0,zero,5` in the var_v0_2 else-arm delay slots (ours one `addiu a1,zero,5`), `addiu v0,zero,4/7` (ours a1), `addiu a2,zero,1` at func_80037FE4 call (ours `move a2,a1`), and a trailing `nop` before jr $ra. Tried this session (all neutral or worse): prototype fix to `void func_80037FE4(s32,s32,s32,s32,u8)`, reversed `3 == D_80093278/10`, temp quotient via switch, removing the do-while(0) fence (1465, worse), `||` instead of `|` in both temp_v1 tests (not run, budget), declaration-order swap, prototype + signedness local repairs (1565). Compiler experiments: gcc-2.8.1-pm-sn-as -O1 865 (best), sn-n64-272-0001 1110, gcc-2.8.1-pm 1040, KMC -O1 -g 1325, KMC -O2 4052, SN64 -O2/as0004/0004/0006 all worse. Compiler profile is right; register allocation / comparison lowering in the divide block is the blocker.\nswitch/if/temp/prototype/branch-orientation/signedness/declaration-order variants under gcc-2.8.1-pm-sn-as -O1; 11 compiler profiles\nAll semantically-equivalent condition spellings compiled to the same 865 fingerprint (v1=dividend, v0=magic, no sign-adjust subu, addiu v0,v0,-3); do-while removal regressed to 1465",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795948856.812903,
-  "score_before": 865,
-  "score_after": 865,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c91dab04b83a6f1873fb5b305b1de10731f638ef722ac52d2b6ca0180935706a"
- },
- {
   "function": "updateHudAnimation",
   "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-8: no compiles run on this claim. Saved draft (rev 74c229134d5ffddf5b26, 2765) has goto-into-block and duplicate-return problems, so it does not compile cleanly as written. Prior handoff's rewrite (rev 9d2cf9653fd4f6ff424c, 5754) is the cleaner base. Next step: start from that rewrite, fix the frame first (target saves s1..s7/ra at 0x30..0x14, frame 0x40), then judge the lerp block A before block B.",
   "by": "claude-haiku-2",
@@ -27219,15 +27193,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c8b1301a0aec9948ab910ef5c2f4ca427dd29e0b46fca372cf9e600e95acedae"
  },
  {
-  "function": "respawnCarOnTrack",
-  "text": "NEAR-MATCH best 865 (95.4%), 191 target insns vs 187. Baseline rev 1ae1426dcdf12b41ba1c, compiler gcc-2.8.1-pm-sn-as -O1. ~19 diff rows all around $v0 allocation: magic-divide uses v0/v1 swapped vs target, extra `subu v1,v1,v0` missing, target `addiu v0,zero,3; bne` vs ours `addiu v0,v0,-3`; switch var_v0_2 in $a1 vs target $v0 with `addiu v0,zero,5` x3 in delay slots; abs block partly $a1. Tried: 6 compiler profiles all worse (kmc -O1 -g 1325, -O1 1445, -O2 4052; sn-n64-272-0001 -g 1110); sharing var_v0/var_v0_2 regressed to 885 (abs block moved to $a1); 6 one-line variants all 865 or worse. 63 historical attempts stuck at 865. Prior agent: switch rewrite 865, typed FLD rewrite 4280 \u2014 keep draft structure.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795981124.6719549,
-  "score_before": 865,
-  "score_after": 865,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c91dab04b83a6f1873fb5b305b1de10731f638ef722ac52d2b6ca0180935706a"
- },
- {
   "function": "func_80237884_code_8022EED0",
   "text": "[Released without compiling it once; notes not checked by a compile.] Hard register block at score 15 (3 rows). Target has two volatile loads of D_80257B10: guard in $v1 (with `addu $v0,$zero,$zero` in the beqz delay slot) and deref in $v0; compiled C puts both loads in $v0. Structurally identical otherwise. Explicit result temps make it much worse (380/475) by adding `move $v1,$zero` and a final `move $v0,$v1`; non-volatile global collapses to one load (610); volatile deref cast (115) and ternary (210) also worse. Saved best c75de2d1150bc6e096eb retained.",
   "by": "opencode-hy4-flash-free-6",
@@ -29158,15 +29123,6 @@
   "score_before": 790,
   "score_after": 670,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6b378c6643f892b2b658006c74f06a7f7a25160cc343e6aee9e7c21f854cde5d"
- },
- {
-  "function": "respawnCarOnTrack",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest 865 (95.4%), rev 1ae1426dcdf12b41ba1c, compiler gcc-2.8.1-pm-sn-as -O1. 19 diff rows remain, all register/constant-materialization: (1) magic divide target `lui v0,D_80093278; lw v0; lui v1,0x6666; ori v1,0x6667; mult; mfhi t0; sra v1,t0,2; sra v0,v0,31; subu v1,v1,v0; addiu v0,zero,3` vs ours swapped v0/v1, missing subu and `addiu v0,v0,-3`. (2) switch var_v0_2 target `addiu v0,zero,5` x3 / `addiu v0,zero,4/7` vs ours keeps value in a1. (3) func_80037FE4 delay slot target `addiu a2,zero,1` vs ours `move a2,a1`. (4) trailing `jr ra; nop` order. Tests that DID NOT help: extracting divide into `s32 q10 = D_80093278/10` local (reverted by local pass, still 865), changing var_v0_2 to u32 (865), adding unused q10 decl (865). Note: M2C_FIELD macro must stay `(*(type_ptr)((s8 *)(expr)+(offset)))` \u2014 changing expr to arg0 broke 2 field accesses and scored 1190.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795992741.883935,
-  "score_before": 865,
-  "score_after": 865,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c91dab04b83a6f1873fb5b305b1de10731f638ef722ac52d2b6ca0180935706a"
  },
  {
   "function": "func_800DBE68",
@@ -32109,15 +32065,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:bb90f5fd22fcd9d24a234108351ebc03ec9310a36925c9d3183bf3d3325a9be3"
  },
  {
-  "function": "respawnCarOnTrack",
-  "text": "Best 865 at revision 1ae1426dcdf12b41ba1c. Remaining diff: 19 rows (1 opcode, 11 regalloc, 1 operand, 2 reordered, 4 missing). Target division block: `lui v0,%hi(D_80093278); lw v0; lui v1,0x6666; ori v1; mult v0,v1; mfhi t0; sra v1,t0,2; sra v0,v0,31; subu v1,v1,v0; addiu v0,$zero,3; bne v1,v0`. Candidate swaps v0/v1 and emits `addiu v0,v0,-3`. Selector block target re-sets `addiu v0,$zero,5` in each taken branch's delay slot; candidate keeps one `addiu a1,$zero,5` at top. Also `func_80037FE4` delay slot: target `addiu a2,$zero,1`, candidate `move a2,a1`. Epilogue jr/nop ordering differs. All tried source rewrites worsened or matched 865; the compiler/flags angle is untested.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796011076.448698,
-  "score_before": 865,
-  "score_after": 865,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:c91dab04b83a6f1873fb5b305b1de10731f638ef722ac52d2b6ca0180935706a"
- },
- {
   "function": "func_800DB984",
   "text": "Best 430 at revision 096faefdc34aecd2c673 (clean C without m2c's do-while wrapper): target 134 insns, candidate 133, only 8 diff rows. All remaining differences are one shared tail block: target places `lui at,%hi(D_80117432); sh a0,lo; j +0x204; sll v0,a2,16` at instruction 41 (label .L800DBA28, used by loop's `beq v0,a1,.L800DBA28`), candidate emits the same four insns at instruction 129 and branches there; candidate also has one extra nop at 121. This session tried three control-flow rewrites of the search loop: while+return (1505), while+break with single trailing return (465, 7 mismatch rows vs 8), inverted if/else with goto block_12 (440). All worse than 430. Previous agents: 134 local_weight_ladder, 66 run_weight_scope, 60 neighbour_symbol_rebase, 24 temporary_hoist trials, none improved. Saved draft is correct except for this GCC basic-block placement.",
   "by": "opencode-hy4-flash-free-5",
@@ -33348,15 +33295,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:7b95975105d2db8e7ec91d3a1c7beed9052d3d2686b50f6c1c97d745357667ae"
  },
  {
-  "function": "respawnCarOnTrack",
-  "text": "Baseline 865 (gcc-2.8.1-pm-sn-as, 191 target insns vs 187 ours). Diff: division block has x/magic in v0/v1 target vs v1/v0 ours; target emits `subu v1,v1,v0; addiu v0,zero,3; bne v1,v0`, ours `addiu v0,v0,-3; bne v1,v0`. Later: target three `addiu v0,zero,5` in branch delay slots vs ours one `addiu a1,zero,5`; target `addiu a2,zero,1` in func_80037FE4 delay slot vs ours `move a2,a1`; epilogue jr/nop order. Six single patches on rev 1ae1426dcdf12b41ba1c were all neutral or error: division local via temp_v1, matched func_80037FE4 prototype, swap var_v0/var_v0_2 declaration order, var_v0_2 as s16, matched func_80054190 prototype (compile error: too few args), explicit (u8)0xC arg. 31 prior agents tried flipping the comparison operands with no effect.\n\nNear-match 865, 19 diff rows. Division-block register pair swap (x/magic v0/v1 target vs v1/v0 ours) plus missing `subu v1,v1,v0` and constant materialization in delay slots. Six independent patches all neutral (score unchanged) or compile error. Compiler is gcc-2.8.1-pm-sn-as for this range, not the project default.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796017271.0233028,
-  "score_before": 865,
-  "score_after": 865,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:c91dab04b83a6f1873fb5b305b1de10731f638ef722ac52d2b6ca0180935706a"
- },
- {
   "function": "findNearestObjectHit",
   "text": "Best C d249571979eaf2476bc8 (1041). Improved 2576->1301 via tile lookup `tile_ptr = D_801D22E0 + (row<<6); x = tile_ptr[(col*8)+off]` in both branches; then 1301->1041 by inverting the 2nd A8 branch. Remaining 124 rows are a callee-saved register permutation: target s1=arg1,s2=temp_s2,s3=arg0,s4=var_s4,s5=&D_800B2730; candidate s1=temp_s2,s2=arg1,s3=&D_800B2730,s4=arg0,s5=var_s4. Frame 56 matches. No gain: local_web_split, declaration/statement reorder, var_v1 type, other compilers.",
   "by": "opencode-hy4-flash-free-3",
@@ -34218,15 +34156,6 @@
   "created_at": 1796021293.89501,
   "score_before": 1150,
   "score_after": 1150
- },
- {
-  "function": "respawnCarOnTrack",
-  "text": "Hard register-allocation case, best score 865 (19 mismatch rows), unchanged across many agents. First diff at row 78: target loads dividend into $v0 and magic 0x66666667 into $v1 for the `D_80093278 / 10 == 3` division; candidate swaps them ($v1 dividend, $v0 magic), cascading into quotient/sign registers. Second cluster: target materializes `addiu $v0,$zero,5` in three branch delay slots and stores $v0 to 0x10($sp) for func_8005FE90's 5th arg; candidate keeps the value in $a1 and loses two of the 5s. Target also emits `addiu $a2,$zero,1` where candidate has `move $a2,$a1`, and target's final `jr $ra; nop` is reordered. The target's control flow for var_v0_2 matches the m2c draft exactly (lhu 0x11C, unsigned range test, xori/sltiu pairs), so structure is correct; only register assignment differs. SEARCH_FLAGS: all 10 flag variants score 865 (flags are not the problem). EXPRESSION FORMS of the division (operand swap, ==3U, -3==0, redundant casts) all compile byte-identical to baseline (0 diff rows changed) and were each already judged 38+ times. A prior session recorded a `(s16)` cast improving 865\u2192830 but that source was not retained in saved_best.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796021306.942204,
-  "score_before": 865,
-  "score_after": 865,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:c91dab04b83a6f1873fb5b305b1de10731f638ef722ac52d2b6ca0180935706a"
  },
  {
   "function": "func_800E9160",
@@ -53232,5 +53161,76 @@
   "created_at": 1796493625.0515058,
   "score_before": 505,
   "score_after": 505
+ },
+ {
+  "function": "respawnCarOnTrack",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. The machine draft is not compilable as is: it uses M2C_FIELD macros and M2C_UNK types, and a do/while(0) block with a u32 compare. Next step: rewrite from get_assembly with typed struct field access instead of the M2C macros, starting with the (D_800BD9E0[...]) and temp_v0 struct stores near the end.",
+  "by": "claude-haiku-4",
+  "created_at": 1795914212.0745778,
+  "score_before": 865,
+  "score_after": 865
+ },
+ {
+  "function": "respawnCarOnTrack",
+  "text": "Best 865 (95.4%) from the m2c draft, revision 1ae1426dcdf12b41ba1c. Tried without improvement: `D_80093278 / 10 == 3` (2096ccdabdcf9bf67e30), a local `temp_v1 = D_80093278` before the divide (644696ec3f461a5a38b6), branch orientation, and declaration order. A from-scratch rewrite with typed FLD() accesses scored 4280, so keep the draft structure. Remaining diffs: the divide-by-10 sequence loads the magic into the other register from the target, and the `func_80037FE4(..., 1)` call uses `addiu $a2,$zero,1` where ours uses `move $a2,$a1`. Next step: pass the literal 1 as the third argument in the tail call, and check that the 0x11C switch emits two `addiu $v0,zero,5`.",
+  "by": "claude-haiku-2",
+  "created_at": 1795933008.807101,
+  "score_before": 865,
+  "score_after": 865,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c91dab04b83a6f1873fb5b305b1de10731f638ef722ac52d2b6ca0180935706a"
+ },
+ {
+  "function": "respawnCarOnTrack",
+  "text": "Best stays 865 (95.4%) under gcc-2.8.1-pm-sn-as -O1, the assigned compiler. Original best rev 1ae1426dcdf12b41ba1c (m2c draft); the current held candidate rev 6b13ad552f82464f7517 is a switch-on-(D_80093278/10) rewrite with an identical judged diff \u2014 restore saved_best before deep work. Remaining 19 rows: divide block target `lui v0,%hi(D_80093278); lw v0; lui v1,0x6666; ori v1; mult v0,v1; mfhi t0; sra v1,t0,2; sra v0,v0,0x1f; subu v1,v1,v0; addiu v0,zero,3; bne v1,v0` vs ours `lui v1; lw v1; lui v0; ori v0; mult v1,v0; mfhi t0; sra v0,t0,2; sra v1,v1,0x1f; [subu missing]; addiu v0,v0,-3; bne v1,v0`. Also target emits three `addiu v0,zero,5` in the var_v0_2 else-arm delay slots (ours one `addiu a1,zero,5`), `addiu v0,zero,4/7` (ours a1), `addiu a2,zero,1` at func_80037FE4 call (ours `move a2,a1`), and a trailing `nop` before jr $ra. Tried this session (all neutral or worse): prototype fix to `void func_80037FE4(s32,s32,s32,s32,u8)`, reversed `3 == D_80093278/10`, temp quotient via switch, removing the do-while(0) fence (1465, worse), `||` instead of `|` in both temp_v1 tests (not run, budget), declaration-order swap, prototype + signedness local repairs (1565). Compiler experiments: gcc-2.8.1-pm-sn-as -O1 865 (best), sn-n64-272-0001 1110, gcc-2.8.1-pm 1040, KMC -O1 -g 1325, KMC -O2 4052, SN64 -O2/as0004/0004/0006 all worse. Compiler profile is right; register allocation / comparison lowering in the divide block is the blocker.\nswitch/if/temp/prototype/branch-orientation/signedness/declaration-order variants under gcc-2.8.1-pm-sn-as -O1; 11 compiler profiles\nAll semantically-equivalent condition spellings compiled to the same 865 fingerprint (v1=dividend, v0=magic, no sign-adjust subu, addiu v0,v0,-3); do-while removal regressed to 1465",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795948856.812903,
+  "score_before": 865,
+  "score_after": 865,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c91dab04b83a6f1873fb5b305b1de10731f638ef722ac52d2b6ca0180935706a"
+ },
+ {
+  "function": "respawnCarOnTrack",
+  "text": "NEAR-MATCH best 865 (95.4%), 191 target insns vs 187. Baseline rev 1ae1426dcdf12b41ba1c, compiler gcc-2.8.1-pm-sn-as -O1. ~19 diff rows all around $v0 allocation: magic-divide uses v0/v1 swapped vs target, extra `subu v1,v1,v0` missing, target `addiu v0,zero,3; bne` vs ours `addiu v0,v0,-3`; switch var_v0_2 in $a1 vs target $v0 with `addiu v0,zero,5` x3 in delay slots; abs block partly $a1. Tried: 6 compiler profiles all worse (kmc -O1 -g 1325, -O1 1445, -O2 4052; sn-n64-272-0001 -g 1110); sharing var_v0/var_v0_2 regressed to 885 (abs block moved to $a1); 6 one-line variants all 865 or worse. 63 historical attempts stuck at 865. Prior agent: switch rewrite 865, typed FLD rewrite 4280 \u2014 keep draft structure.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795981124.6719549,
+  "score_before": 865,
+  "score_after": 865,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c91dab04b83a6f1873fb5b305b1de10731f638ef722ac52d2b6ca0180935706a"
+ },
+ {
+  "function": "respawnCarOnTrack",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest 865 (95.4%), rev 1ae1426dcdf12b41ba1c, compiler gcc-2.8.1-pm-sn-as -O1. 19 diff rows remain, all register/constant-materialization: (1) magic divide target `lui v0,D_80093278; lw v0; lui v1,0x6666; ori v1,0x6667; mult; mfhi t0; sra v1,t0,2; sra v0,v0,31; subu v1,v1,v0; addiu v0,zero,3` vs ours swapped v0/v1, missing subu and `addiu v0,v0,-3`. (2) switch var_v0_2 target `addiu v0,zero,5` x3 / `addiu v0,zero,4/7` vs ours keeps value in a1. (3) func_80037FE4 delay slot target `addiu a2,zero,1` vs ours `move a2,a1`. (4) trailing `jr ra; nop` order. Tests that DID NOT help: extracting divide into `s32 q10 = D_80093278/10` local (reverted by local pass, still 865), changing var_v0_2 to u32 (865), adding unused q10 decl (865). Note: M2C_FIELD macro must stay `(*(type_ptr)((s8 *)(expr)+(offset)))` \u2014 changing expr to arg0 broke 2 field accesses and scored 1190.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795992741.883935,
+  "score_before": 865,
+  "score_after": 865,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c91dab04b83a6f1873fb5b305b1de10731f638ef722ac52d2b6ca0180935706a"
+ },
+ {
+  "function": "respawnCarOnTrack",
+  "text": "Best 865 at revision 1ae1426dcdf12b41ba1c. Remaining diff: 19 rows (1 opcode, 11 regalloc, 1 operand, 2 reordered, 4 missing). Target division block: `lui v0,%hi(D_80093278); lw v0; lui v1,0x6666; ori v1; mult v0,v1; mfhi t0; sra v1,t0,2; sra v0,v0,31; subu v1,v1,v0; addiu v0,$zero,3; bne v1,v0`. Candidate swaps v0/v1 and emits `addiu v0,v0,-3`. Selector block target re-sets `addiu v0,$zero,5` in each taken branch's delay slot; candidate keeps one `addiu a1,$zero,5` at top. Also `func_80037FE4` delay slot: target `addiu a2,$zero,1`, candidate `move a2,a1`. Epilogue jr/nop ordering differs. All tried source rewrites worsened or matched 865; the compiler/flags angle is untested.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796011076.448698,
+  "score_before": 865,
+  "score_after": 865,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:c91dab04b83a6f1873fb5b305b1de10731f638ef722ac52d2b6ca0180935706a"
+ },
+ {
+  "function": "respawnCarOnTrack",
+  "text": "Baseline 865 (gcc-2.8.1-pm-sn-as, 191 target insns vs 187 ours). Diff: division block has x/magic in v0/v1 target vs v1/v0 ours; target emits `subu v1,v1,v0; addiu v0,zero,3; bne v1,v0`, ours `addiu v0,v0,-3; bne v1,v0`. Later: target three `addiu v0,zero,5` in branch delay slots vs ours one `addiu a1,zero,5`; target `addiu a2,zero,1` in func_80037FE4 delay slot vs ours `move a2,a1`; epilogue jr/nop order. Six single patches on rev 1ae1426dcdf12b41ba1c were all neutral or error: division local via temp_v1, matched func_80037FE4 prototype, swap var_v0/var_v0_2 declaration order, var_v0_2 as s16, matched func_80054190 prototype (compile error: too few args), explicit (u8)0xC arg. 31 prior agents tried flipping the comparison operands with no effect.\n\nNear-match 865, 19 diff rows. Division-block register pair swap (x/magic v0/v1 target vs v1/v0 ours) plus missing `subu v1,v1,v0` and constant materialization in delay slots. Six independent patches all neutral (score unchanged) or compile error. Compiler is gcc-2.8.1-pm-sn-as for this range, not the project default.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796017271.0233028,
+  "score_before": 865,
+  "score_after": 865,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:c91dab04b83a6f1873fb5b305b1de10731f638ef722ac52d2b6ca0180935706a"
+ },
+ {
+  "function": "respawnCarOnTrack",
+  "text": "Hard register-allocation case, best score 865 (19 mismatch rows), unchanged across many agents. First diff at row 78: target loads dividend into $v0 and magic 0x66666667 into $v1 for the `D_80093278 / 10 == 3` division; candidate swaps them ($v1 dividend, $v0 magic), cascading into quotient/sign registers. Second cluster: target materializes `addiu $v0,$zero,5` in three branch delay slots and stores $v0 to 0x10($sp) for func_8005FE90's 5th arg; candidate keeps the value in $a1 and loses two of the 5s. Target also emits `addiu $a2,$zero,1` where candidate has `move $a2,$a1`, and target's final `jr $ra; nop` is reordered. The target's control flow for var_v0_2 matches the m2c draft exactly (lhu 0x11C, unsigned range test, xori/sltiu pairs), so structure is correct; only register assignment differs. SEARCH_FLAGS: all 10 flag variants score 865 (flags are not the problem). EXPRESSION FORMS of the division (operand swap, ==3U, -3==0, redundant casts) all compile byte-identical to baseline (0 diff rows changed) and were each already judged 38+ times. A prior session recorded a `(s16)` cast improving 865\u2192830 but that source was not retained in saved_best.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796021306.942204,
+  "score_before": 865,
+  "score_after": 865,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:c91dab04b83a6f1873fb5b305b1de10731f638ef722ac52d2b6ca0180935706a"
  }
 ]

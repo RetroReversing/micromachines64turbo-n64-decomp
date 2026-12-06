@@ -30,76 +30,76 @@ extern u8 racePhysicsActive;
 extern s32 engineSfxTable[];
 
 int abs(int);
-void respawnCarOnTrack(void *arg0, s16 arg1) {
-    M2C_UNK var_a0;
-    s32 var_v0;
-    s32 var_v0_2;
-    s32 temp_v1;
-    void *temp_s1;
-    void *temp_v0;
+/* Respawns a car on the track after it has been wrecked or wedged: resets its state, places it at the nearest checkpoint, plays the matching sound and sets up the respawn effect. */ void respawnCarOnTrack(void *car, s16 respawnMode) {
+    M2C_UNK sfxId;
+    s32 absSpeed;
+    s32 soundPriority;
+    s32 surfaceType;
+    void *posPtr;
+    void *effectNode;
 
-    if ((M2C_FIELD(arg0, u8 *, 0x9D) == 0) && (M2C_FIELD(arg0, u8 *, 0x12C) == 0) && (racePhysicsActive != 0)) {
-        if (M2C_FIELD(arg0, u16 *, 0x160) != 0) {
+    if ((M2C_FIELD(car, u8 *, 0x9D) == 0) && (M2C_FIELD(car, u8 *, 0x12C) == 0) && (racePhysicsActive != 0)) {
+        if (M2C_FIELD(car, u16 *, 0x160) != 0) {
             func_80054190();
         }
-        func_8006EE30(arg0);
-        if (M2C_FIELD(arg0, u16 *, 0x24A) == 1) {
-            func_8006F588(arg0);
+        func_8006EE30(car);
+        if (M2C_FIELD(car, u16 *, 0x24A) == 1) {
+            func_8006F588(car);
         }
-        M2C_FIELD(arg0, u16 *, 0x160) = 2U;
-        M2C_FIELD(arg0, u8 *, 0x9D) = 1U;
-        M2C_FIELD(arg0, s16 *, 0x222) = 0;
-        M2C_FIELD(arg0, s16 *, 0x1FC) = 0;
-        M2C_FIELD(arg0, s16 *, 0x16E) = 1;
-        M2C_FIELD(arg0, s16 *, 0x170) = 0x28;
-        func_80061754(M2C_FIELD(arg0, u8 *, 0x217));
-        if (M2C_FIELD(arg0, s32 *, 0x1CC) == 6) {
-            func_8005FE90(M2C_FIELD(arg0, s32 *, 0xD4), M2C_FIELD(arg0, s32 *, 0xD8), M2C_FIELD(arg0, s32 *, 0xDC), 0xF0, 1);
-            temp_s1 = arg0 + 0xD4;
-            func_800D6200(temp_s1, ((s16) M2C_FIELD(arg0, u16 *, 0x40) / 2) + 0x708);
-            func_80060BE8(temp_s1, 0x1F4, 0);
-            func_80060BE8(temp_s1, 0x1F4, 4);
-            func_80060BE8(temp_s1, 0x1F4, 8);
-            func_800603A8(M2C_FIELD(arg0, s16 *, 0xD6), M2C_FIELD(arg0, s16 *, 0xDA), M2C_FIELD(arg0, s16 *, 0xDE), 1);
+        M2C_FIELD(car, u16 *, 0x160) = 2U;
+        M2C_FIELD(car, u8 *, 0x9D) = 1U;
+        M2C_FIELD(car, s16 *, 0x222) = 0;
+        M2C_FIELD(car, s16 *, 0x1FC) = 0;
+        M2C_FIELD(car, s16 *, 0x16E) = 1;
+        M2C_FIELD(car, s16 *, 0x170) = 0x28;
+        func_80061754(M2C_FIELD(car, u8 *, 0x217));
+        if (M2C_FIELD(car, s32 *, 0x1CC) == 6) {
+            func_8005FE90(M2C_FIELD(car, s32 *, 0xD4), M2C_FIELD(car, s32 *, 0xD8), M2C_FIELD(car, s32 *, 0xDC), 0xF0, 1);
+            posPtr = car + 0xD4;
+            func_800D6200(posPtr, ((s16) M2C_FIELD(car, u16 *, 0x40) / 2) + 0x708);
+            func_80060BE8(posPtr, 0x1F4, 0);
+            func_80060BE8(posPtr, 0x1F4, 4);
+            func_80060BE8(posPtr, 0x1F4, 8);
+            func_800603A8(M2C_FIELD(car, s16 *, 0xD6), M2C_FIELD(car, s16 *, 0xDA), M2C_FIELD(car, s16 *, 0xDE), 1);
             if ((D_80093278 / 10) == 3) {
-                playSfxAtPosition(0x34, 0, 0x80, temp_s1);
+                playSfxAtPosition(0x34, 0, 0x80, posPtr);
             } else {
-                var_v0 = abs((s16) M2C_FIELD(arg0, u16 *, 0x40));
-                var_a0 = 0x37;
-                if (var_v0 >= 0x7D1) {
-                    var_a0 = 0x38;
+                absSpeed = abs((s16) M2C_FIELD(car, u16 *, 0x40));
+                sfxId = 0x37;
+                if (absSpeed >= 0x7D1) {
+                    sfxId = 0x38;
                 }
-                playSfxAtPosition(var_a0, 0, 0x80, arg0 + 0xD4);
+                playSfxAtPosition(sfxId, 0, 0x80, car + 0xD4);
             }
         } else {
-            temp_v1 = M2C_FIELD(arg0, u16 *, 0x11C);
-            if (((u32)(temp_v1 - 5) < 2U) || (((s16) temp_v1 == 0xA) | ((s16) temp_v1 == 0xE)) || (((s16) temp_v1 == 0xF) | ((s16) temp_v1 == 0x11))) {
-                var_v0_2 = 5;
-            } else if (arg1 == 0x63) {
-                var_v0_2 = 7;
+            surfaceType = M2C_FIELD(car, u16 *, 0x11C);
+            if (((u32)(surfaceType - 5) < 2U) || (((s16) surfaceType == 0xA) | ((s16) surfaceType == 0xE)) || (((s16) surfaceType == 0xF) | ((s16) surfaceType == 0x11))) {
+                soundPriority = 5;
+            } else if (respawnMode == 0x63) {
+                soundPriority = 7;
             } else {
-                var_v0_2 = (arg1 & 4) | 4;
+                soundPriority = (respawnMode & 4) | 4;
             }
-            func_8005FE90(M2C_FIELD(arg0, s32 *, 0xD4), M2C_FIELD(arg0, s32 *, 0xD8), M2C_FIELD(arg0, s32 *, 0xDC), 0xF0, var_v0_2);
+            func_8005FE90(M2C_FIELD(car, s32 *, 0xD4), M2C_FIELD(car, s32 *, 0xD8), M2C_FIELD(car, s32 *, 0xDC), 0xF0, soundPriority);
         }
-        func_80038B7C(arg0);
+        func_80038B7C(car);
         if (altSoundMode == 0) {
-            if (M2C_FIELD(arg0, s16 *, 0x120) != 0) {
+            if (M2C_FIELD(car, s16 *, 0x120) != 0) {
 
             } else {
                 goto block_25;
             }
-        } else if (M2C_FIELD(arg0, s16 *, 0x216) == 0) {
+        } else if (M2C_FIELD(car, s16 *, 0x216) == 0) {
 block_25:
-            queueSfxSlot(5, 1, 1, engineSfxTable[M2C_FIELD(arg0, s16 *, 0x216)], 0xC);
+            queueSfxSlot(5, 1, 1, engineSfxTable[M2C_FIELD(car, s16 *, 0x216)], 0xC);
         }
-        temp_v0 = func_80068BC0();
-        M2C_FIELD(arg0, M2C_UNK **, 0x168) = temp_v0;
-        M2C_FIELD(temp_v0, s32 *, 0x10) = 0x32;
-        M2C_FIELD(arg0, s16 *, 0x16C) = 5;
-        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x168), u16 *, 4) = (u16) M2C_FIELD(arg0, s16 *, 0xD6);
-        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x168), u16 *, 6) = (u16) M2C_FIELD(arg0, s16 *, 0xDA);
-        M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x168), u16 *, 8) = (u16) M2C_FIELD(arg0, s16 *, 0xDE);
-        M2C_FIELD(arg0, s16 *, 0x16E) = 0x1E;
+        effectNode = func_80068BC0();
+        M2C_FIELD(car, M2C_UNK **, 0x168) = effectNode;
+        M2C_FIELD(effectNode, s32 *, 0x10) = 0x32;
+        M2C_FIELD(car, s16 *, 0x16C) = 5;
+        M2C_FIELD(M2C_FIELD(car, M2C_UNK **, 0x168), u16 *, 4) = (u16) M2C_FIELD(car, s16 *, 0xD6);
+        M2C_FIELD(M2C_FIELD(car, M2C_UNK **, 0x168), u16 *, 6) = (u16) M2C_FIELD(car, s16 *, 0xDA);
+        M2C_FIELD(M2C_FIELD(car, M2C_UNK **, 0x168), u16 *, 8) = (u16) M2C_FIELD(car, s16 *, 0xDE);
+        M2C_FIELD(car, s16 *, 0x16E) = 0x1E;
     }
 }
