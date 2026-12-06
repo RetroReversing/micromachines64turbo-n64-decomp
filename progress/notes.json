@@ -8502,15 +8502,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
  },
  {
-  "function": "func_802249A0_code_80222D60",
-  "text": "Best 2160 at revision 46afbb717b2344d09107; avoid repeating clean rewrites.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795916140.229685,
-  "score_before": 2160,
-  "score_after": 2160,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4f165e96dfb65b7141b4b80d33361df127d47f599d8c79efe55d7b8d7d62e791"
- },
- {
   "function": "updateRaceHudStandings",
   "text": "Clean rewrite of the m2c draft scores 2317 (saved best 598 from earlier agent). Stack frame (0x48, sp10 at 0x10 with s32 pad[7] after sp10) and saved registers now match. Remaining diffs: switch lowering (mine emits sltiu/xori compare chains; target uses the D_800CE298 jump table after sltiu/beqz on mode) and loop/branch scheduling around the D_8009328E checks.\nClean switch/if rewrite with block_11 label shared by case 0/1 and the case-2 path; s32 sp10 then s32 pad[7] locals for the 0x48 frame.\nScore 2317 (saved best 598). Frame and saved-register stores now match; remaining differences are switch/branch shape and scheduling.",
   "by": "claude-haiku-1",
@@ -19258,15 +19249,6 @@
   "score_after": 990
  },
  {
-  "function": "func_802249A0_code_80222D60",
-  "text": "Not matched. Saved best 2160 (rev 46afbb717b2344d09107) is the one to start from; it still fails to compile with `D_800AD1E4` undeclared at privatefunc.sn.i:68, so the declaration/usage needs fixing first. I also submitted a stub (rev 81020e5cc3d463b1cc19, score 24900, 2 of 249 instructions) by mistake; do not use it, restore saved_best. Target is a display-list builder: repeated pattern per call of `(v & 0x3FF) << 14 | 0xF6000000` with clamps at 0x141/0xF1 and a `sw` pair, plus `D_800AD1E4` as a pointer advanced by 8 each time. Next step: rebuild the body as a single helper-style inline function for the repeated clamp pattern, keep `D_800AD1E4` as `extern void *` only, and get it compiling before tuning registers.",
-  "by": "claude-haiku-7",
-  "created_at": 1795941833.060874,
-  "score_before": 2160,
-  "score_after": 2160,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4f165e96dfb65b7141b4b80d33361df127d47f599d8c79efe55d7b8d7d62e791"
- },
- {
   "function": "func_8006C348",
   "text": "Session (haiku-5.5): claimed; saved best 155 (rev f11531bbf0dac7852286) rechecked at 155, not matched. Remaining diff is register allocation in the final `if (D_800C2E64[0] != NULL)` block: target keeps the D_800C2E64 address in $s1 and the temp_s0 pointer in $s3; candidate uses $s2 for the address and $s1 for temp. Tried via compile_variants (all no better than 155): (a) a `char *e64 = D_800C2E64;` local declared inside the if block plus a `void *temp_s3` (score 155, unchanged); (b) same locals declared at function top with `e64 = D_800C2E64;` before D_800BE268 = 0 and temp_s3 assignment in the tail block (score 155, one variant gave a compile error from mid-block declarations under gcc 2.7.2 C89 rules, so declare all locals at block start). Next step: declare `void *temp_s3;` only at function top (no e64 local), and swap the order of the two `func_800E76F4` calls' argument computations in the tail block so the address-of-D_800C2E64 load is emitted before the lw of the pointer.",
   "by": "claude-haiku-4",
@@ -20049,15 +20031,6 @@
   "created_at": 1795944021.808705,
   "score_before": 8939,
   "score_after": 8939
- },
- {
-  "function": "func_802249A0_code_80222D60",
-  "text": "Session 2 (haiku-1): best stays 3095 (rev 4d20dd0d3096143abb11, WR macro with cached base_ pointer). Tried (a) base_ pointer + s16 locals copied from args: 3095, no change; (b) WR writing D_800AD1E4 directly each time: 3750, worse (target loads the global once into $v1 and stores via offsets, so pointer caching is right). Target differences: the target re-sign-extends args in place (sll/sra on $a1 and $a0 before the bltz tests) and does `move $t0,$a0; move $t1,$a1` at entry; the global is loaded 4x via lui/addiu $v1. Next step: write the arg normalisation as explicit s32 locals reassigned from (s16) casts (e.g. `arg1 = (s16)arg1;` style) so the sll/sra pairs land in the arg registers before the first XHI test, and keep the base_ pointer.",
-  "by": "claude-haiku-1",
-  "created_at": 1795944022.712269,
-  "score_before": 2160,
-  "score_after": 2160,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4f165e96dfb65b7141b4b80d33361df127d47f599d8c79efe55d7b8d7d62e791"
  },
  {
   "function": "appendTextureStripCommands",
@@ -21474,15 +21447,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
  },
  {
-  "function": "func_802249A0_code_80222D60",
-  "text": "Re-measured this session: candidate rev 4d20dd0d3096143abb11 scores 3095 (87.5%), 249 target vs 240 ours. Top differences: the target copies args into $t0 (a0) and $t1 (a1) first, sign-extends $a1 in place (sll/sra $a1), and loads the base pointer through $v1 (lui/addiu $v1, lw $a0,($v1), sw $v2,($v1) to store back). Ours loads the base pointer into $t1 and sign-extends into $v0. Tried (per earlier notes): caching base_ with s16 locals (3095, no change); writing D_800AD1E4 directly (3750). Next step: make the arg-sign-extension a statement that writes back to arg1 (e.g. `arg1 = (s16)arg1;` at the top) so the sll/sra land on $a1 and the base pointer uses $v1.",
-  "by": "claude-haiku-8",
-  "created_at": 1795947252.986637,
-  "score_before": 2160,
-  "score_after": 2160,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4f165e96dfb65b7141b4b80d33361df127d47f599d8c79efe55d7b8d7d62e791"
- },
- {
   "function": "func_800396D4",
   "text": "Progress: the candidate with `D_80093268` as `extern u8` and `D_800BD9E0` as `extern s32 D_800BD9E0[]` compiles at score 435, then 175 after replacing the `if (v1<0) v1+=0xFFF; v1>>12` correction with `func_8003F6D0(arg0, arg0+0x3C, v1 / 0x1000, 0x258);` (revision 647974c4e983cc5cd455 = 175). A repair-batch variant on revision cc05bf09f006be1838bf scored 155: it stores the tail value in a separate `s32 __repair_phase_v0;` local (`__repair_phase_v0 = *(s32*)(arg0+0x28); if (__repair_phase_v0 < 0) __repair_phase_v0 += 0xFF; return ... - (__repair_phase_v0 >> 8);`). That is the best measured so far, but the claim lapsed before it was saved. Next step: re-claim, apply that tail staging, then retune s3/s4 register order (a declaration swap alone had no effect).",
   "by": "claude-haiku-1",
@@ -21543,15 +21507,6 @@
   "score_before": 170,
   "score_after": 170,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7f082c1383a2b81cf9c04fa6d5ad84525e1a25d405b7080ccb03360924484b0f"
- },
- {
-  "function": "func_802249A0_code_80222D60",
-  "text": "Local repairs this session (rev 4d20dd0d3096143abb11, baseline 3095): s32 arg0 widening 4940; do{}while(0) wrap on the first WR 3765; wrap on the 0xC0000000 WR 3095 (no change). Target starts with move $t0,$a0 / move $t1,$a1, and loads the base via lui $v1 where ours uses $t1. Remaining gap is register assignment of the base pointer and arg copies. Next step: try a version whose first statements copy arg0/arg1 into locals before any WR, so the first two moves appear.",
-  "by": "claude-haiku-6",
-  "created_at": 1795947395.813762,
-  "score_before": 2160,
-  "score_after": 2160,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4f165e96dfb65b7141b4b80d33361df127d47f599d8c79efe55d7b8d7d62e791"
  },
  {
   "function": "func_800E82C4",
@@ -22199,15 +22154,6 @@
   "score_before": 6359,
   "score_after": 6359,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:876472f6bdb76233a002e40b6dd310fa4816e152b9c5146612f8d53e0e361178"
- },
- {
-  "function": "func_802249A0_code_80222D60",
-  "text": "Session pass (low effort), 2 compiles this claim, no improvement over saved best 3095 (rev 4d20dd0d3096143abb11). (1) Compiled the saved C with the WR macro: 3095, unchanged. (2) Unrolled the WR macro into explicit statements with the base pointer re-read each time: 4510, worse. Target keeps the base in $v1 (lui/addiu $v1 once per WR, sw back through $v1 after the first bltz), and copies args into $t0/$t1 first. Our output re-materializes the base address with lui/addiu into a new register each time, and it stores the base write-back early. Next step: write the base write-back as a late store after the first XHI(arg1) branch, e.g. compute the first word pair into two locals, then write base via a pointer local `s32 *pv = (s32 *)&D_800AD1E4;` used for both the load and the final store, so GCC keeps the one lui $v1 live across the block.",
-  "by": "claude-haiku-3",
-  "created_at": 1795948406.642622,
-  "score_before": 2160,
-  "score_after": 2160,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4f165e96dfb65b7141b4b80d33361df127d47f599d8c79efe55d7b8d7d62e791"
  },
  {
   "function": "func_8005AB68",
@@ -30015,15 +29961,6 @@
   "score_after": 170
  },
  {
-  "function": "func_802249A0_code_80222D60",
-  "text": "Display-list builder: 5 blocks of 8-byte vertex writes to D_800AD1E4, clamps arg1/arg2/arg3 with thresholds 0x141 and 0xF1. Best score 2425 (90% match) with saved_best revision 7dd485703188965aee8f. ALL remaining diffs are register allocation (~85 regs, 4 branch targets, few operands) \u2014 instruction semantics are correct.\n\nTRIED AND WORSE:\n- m2c-draft structure with direct `temp = D_800AD1E4; D_800AD1E4 = temp + 8;` each block \u2192 score 3785. Direct assignment emits `lui $t0,%hi; lw $t0,%lo($t0)` (GP-relative) and `lui $at; sw $v0,%lo($at)`, NOT the target's `lui $v1,%hi; addiu $v1,$v1,%lo; lw/sw 0($v1)`. The `__base = &D_800AD1E4` (address-taken) idiom is REQUIRED for the target address shape; it was what improved 3095\u21922425. Keep it.\n- 6 local repairs on 7dd485: s32 arg0=4280, branch_orientation=2745, else_into_default=2935, phase_union_unshare=2435 (unshare union to two scalars: 2 rows changed only), weight_scope_unwrap=2430, u32 temp_a0_3=2925. All worse.\n\nREMAINING DIFF: target copies arg0\u2192$t0 and arg1\u2192$t1 at entry, holds &D_800AD1E4 in $v1, DL pointer in $a0, sign-extended/clamped values in $v1; candidate computes base in $t2, DL ptr in $v1/t0, clamped values in $v0, and emits `move $t0,$v1` mid-function instead of the entry copies. Also 9 deleted/2 inserted rows around the constant block.\n\nNext experiment below.\nm2c direct-assign structure and 6 local repair families; all worse than baseline 2425\nDirect assignment changed address shape to lui $at/sw %lo; local repairs changed only 2-26 rows and never improved score",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795996496.923629,
-  "score_before": 2160,
-  "score_after": 2160,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4f165e96dfb65b7141b4b80d33361df127d47f599d8c79efe55d7b8d7d62e791"
- },
- {
   "function": "func_800D5364",
   "text": "Best 1030 (rev 319c85ac15b235ccf9ac): 146 insns vs target 144; 70 diffs mostly register allocation: target var_t0=$t0, temp_lo=$a3, b=$t1; candidate var_t0=$a3, temp_lo=$t1, b=$t0. Extra `move $t0,$v1` and trailing `j +0x214`. Swap of declarations had zero effect; inlining the D_801D22E0 base regressed to 1440. Only look-alike is twin func_80048B50 (1055, also unmatched). Next step: change definition/use order of the three index locals to steer GCC's register allocation.\nswap var_t0/temp_lo declarations (no code change); inline &D_801D22E0 instead of conditional base local\ndeclaration swap unchanged; inline base 1440 (worse), reverted to saved_best 1030",
   "by": "opencode-hy4-flash-free-6",
@@ -32044,15 +31981,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:bca043fe816732c582bd749145e0dea05c102a1687889f80eff09393cd16e157"
- },
- {
-  "function": "func_802249A0_code_80222D60",
-  "text": "Function writes six 8-byte display-list records to *D_800AD1E4 (advancing by 8 each): (Y(arg1)|Z(arg3), X(arg0)|Z(arg3-1)); (Y(arg1)|Z(arg2+1), X(arg0)|Z(arg2)); fixed (0xC0000000,0); (Y(arg0)|Z(arg2), X(arg0-1)|Z(arg3)); (Y(arg1+1)|Z(arg2), X(arg1)|Z(arg3)); fixed (0xC0000000,0). Helpers: Y(v)=v<0?0xF60003C0:(v>=0x141?0xF6500000:((v&0x3FF)<<14)|0xF6000000); X(v)=v<0?0:(v>=0x141?0x500000:(v&0x3FF)<<14); Z(base,v)=v<0?base:(v>=0xF1?base|0x3C0:base|((v&0x3FF)<<2)). Remaining 2160-point diff is almost entirely register allocation: target starts with `addu $t0,$a0,$zero; addu $t1,$a1,$zero`, uses $v1 as the base of D_800AD1E4 and loads the pointer into $a0 (stores use 0/4($a0)); candidate saves only arg1 into $t1 (via inline_fn), keeps base in $t2 and the loaded pointer in $v1 with an extra copy into $t0. Untested: force both saves with `register` copies or make arg0 live across the first pointer load so GCC frees $a0 for the pointer; also try declaring the global as `extern s32 D_800AD1E4;` (plain int, pointer local) to change regalloc priority.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796010140.830884,
-  "score_before": 2160,
-  "score_after": 2160,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:4f165e96dfb65b7141b4b80d33361df127d47f599d8c79efe55d7b8d7d62e791"
  },
  {
   "function": "func_80038FC4",
@@ -35004,15 +34932,6 @@
   "score_after": 1150
  },
  {
-  "function": "func_802249A0_code_80222D60",
-  "text": "Rechecked baseline 2160 with current context.h v316 at revision a7e54852677e3782f319 (same C as saved f2c188cc0e40bc7c9608). Target 249 insns, best 242; 86 register + 4 branch-target + 3 operand diffs, no semantic diffs. Target prologue saves both s16 args (`move $t0,$a0; move $t1,$a1`), keeps D_800AD1E4 base in $v1 with repeated lui/addiu (4x), loads the pointer into $a0, and sign-extends arg1 into $a1 (`sll/sra $a1`) before `bltz`. Candidate keeps base in $t2 and args elsewhere. Tried and REJECTED this session: (1) clean inline-helper rewrite with `if (v<0)` first -> 36645, wrong branch polarity (`bgez`/`bnez`); (2) clean scaffolding-free rewrite with correct nested `if (v>=0){if(v<max)...}` -> 5435, 238 insns. The repair scaffolding (union __repair_phase_storage, triple do-while(0), volatile reload of D_800AD1E4, inline_fn wrapper) is load-bearing: do not remove it wholesale. Only ~2160 diff shape reached by 2 agents/3 compiles; change a different row.\nTwo clean rewrites: inline helpers with v<0-first branches (36645) and de-scaffolded nested-if source (5435). Both regressed.\nBaseline rechecked at 2160; clean rewrites 36645 and 5435. Saved best restored.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796025267.574563,
-  "score_before": 36645,
-  "score_after": 2160,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:4f165e96dfb65b7141b4b80d33361df127d47f599d8c79efe55d7b8d7d62e791"
- },
- {
   "function": "func_80225A84_code_80222D60",
   "text": "Hard function (74+ attempts). This session improved 4835 -> 4635 by changing `int var_v1;` to `u32 var_v1;` (target uses sltiu for the selector compares). Saved best revision ad020c63186269b4f4f6. Key constraint: keep m2c's repeated inline s8 reads for D_800BBE09+1 \u2014 collapsing to an s32 local scored 5560, volatile 5747, plain u8 inline 4955; target's lbu+slti combination is not reachable by simple type changes. Raw address at diff row 138 (D_800BBE04 vs D_800BBC04) is just symbolic-vs-raw: D_800BBC04 == D_800BBE04-0x200. Remaining diffs are dominated by control-flow layout: target branches to 0x288/0x2f0/0x310 while ours branches to 0x1f0, with target having a duplicated D_800BBE04-based block ours lacks. Next step: read target assembly 0x70-0x190 page and restructure the C switch so block_17 and block_23 are separate labeled blocks with the target's exact ordering, rather than trying more local type/patch variants (all exhausted).",
   "by": "opencode-hy4-flash-free-7",
@@ -35314,15 +35233,6 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
- },
- {
-  "function": "func_802249A0_code_80222D60",
-  "text": "Rechecked baseline 2160 at revision a7e54852677e3782f319 (249 target vs 242 generated; 104 rows: 86 regalloc, 4 branch target, 3 operand, 8 deleted, 1 extra; no semantic diffs). compiler_experiments: gcc-2.7.2-kmc -O1 -g also 2160, -fno-schedule-insns2 also 2160, gcc-2.8.1-pm 2435, sn-n64-272-0004 2740 \u2014 compiler/profile is not the lever. First diff: target `move $t0,$a0` at entry, base in $v1 with repeated lui/addiu, DL pointer in $a0; candidate keeps base in $t2. Target sign-extends Z/X inputs into $v1; candidate uses $v0 with an extra `move $t0,$v1`. The `inline_fn(arg1)` wrapper is load-bearing (it produces the target's `move $t1,$a1`).\ncompile_patch rev a7e54852677e3782f319: wrapped first X(arg0) computation in inline_fn(arg0), analogous to the load-bearing inline_fn(arg1)\nscore stayed 2160 with an identical instruction diff (5 agents now reached this same diff); candidate revision 94d54622624d94dcd229",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796026364.518243,
-  "score_before": 2160,
-  "score_after": 2160,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:4f165e96dfb65b7141b4b80d33361df127d47f599d8c79efe55d7b8d7d62e791"
  },
  {
   "function": "func_8023CFC4",
@@ -36314,14 +36224,6 @@
   "score_before": 500,
   "score_after": 500,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:de0a2527bedb276c40705ef1ef4e37be0e62d1a03a77bd1c7ba8283e500512e7"
- },
- {
-  "function": "func_802249A0_code_80222D60",
-  "text": "[Released without compiling it once; notes not checked by a compile.] 249-insn display-list builder, best 2160 (242 generated vs 249 target), diff is 86 register + 4 branch-target + 3 operand, no semantic diffs. Compiler/profile is not the lever (gcc-2.7.2-kmc -O1 2160, gcc-2.8.1-pm 2435, sn-n64-272-0004 2740). Releasing to pursue small near-matches with higher expected yield.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796031049.807654,
-  "score_before": 2160,
-  "score_after": 2160
  },
  {
   "function": "resetGameStateIfNeeded",
@@ -41654,15 +41556,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:062db94d4034c51ed5b222b45e66928cd0ed5d78c6ddaed721ef7973c1348485"
  },
  {
-  "function": "func_802249A0_code_80222D60",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 24; 72 differing rows (5 opcode, 12 register, 1 branch target, 4 operand, 39 reordered, 6 inserted, 5 deleted; advisory).\nTarget: beqz $v0, 0x78\nCandidate: bnez $v0, 0x218\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = bltz $v1, 0x70\n  = slti $v0, $v1, 0xf1\n| T: beqz $v0, 0x78 | C: bnez $v0, 0x218\no T: andi $v0, $v1, 0x3ff | C: \no T: sll $v0, $v0, 2 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796416531.8089669,
-  "score_before": 2115,
-  "score_after": 120,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8c6940ddb0875de41799d9c82279cfcd98d1cea0bca11a038e0055fc9f7b704b"
- },
- {
   "function": "updateSecondaryMenuDisplay",
   "text": "Canonical sparse switch plus correct sprintf integer arguments recovered the late dispatch (2110\u2192830). Remaining differences begin at the first two func_80057108 calls (when s16 narrowing occurs and s1/s2/s3 allocation) and include extra nops. s32 prototype alone scored 1010; explicit shifts or widening the second temporary scored 1045; branch inversions did not help.",
   "by": "api-gpt-6.2-sol-2",
@@ -42542,15 +42435,6 @@
   "score_before": 780,
   "score_after": 735,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:07a8ebe3d3571b3e2b9dfefe5baec248a38997b26c6c14238bacf5409847a314"
- },
- {
-  "function": "func_802249A0_code_80222D60",
-  "text": "Verified score 120: only two 12-row register swaps in the w0 clipping blocks of the last two rectangles. Reusing tx in lieu of bits costs +15 per changed rectangle. Next step: keep tx/bits distinct but inspect lreg priorities and try a shared ty scratch across the last two rectangles.\nUsed the tested x temporary itself as the packed word instead of the distinct bits local in each affected w0 block.\nEach variant scored 135, both 150, vs 120 baseline.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796426142.612739,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8c6940ddb0875de41799d9c82279cfcd98d1cea0bca11a038e0055fc9f7b704b"
  },
  {
   "function": "func_80224D84_code_80222D60",
@@ -45615,15 +45499,6 @@
   "score_before": 100,
   "score_after": 80,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f05e1afd3259e4b9930e37f75ebe01bd0fc1039dcdaab51df7f7433534cd9c32"
- },
- {
-  "function": "func_802249A0_code_80222D60",
-  "text": "120\u219250; only 10 register rows left in third rectangle w0. Duplicating the ty assignment in PUT fixed fourth w0; third w0 uses PUT3 and in-place mask/shift fixes two rows. Reusing tx for the whole packed word scored 75, fully joined expressions and duplicate-condition variants did not beat 50. Next step: measure lreg priorities for PUT3 tx/bits/ty and use a shared y scratch with adjacent w1, without merging tx and bits.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796483352.615653,
-  "score_before": 120,
-  "score_after": 50,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8c6940ddb0875de41799d9c82279cfcd98d1cea0bca11a038e0055fc9f7b704b"
  },
  {
   "function": "func_800F211C",
@@ -52917,5 +52792,130 @@
   "score_before": 3960,
   "score_after": 3860,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:549bb2ea44e56f1e03c144ac6a30f3a45a113407685e1c4f86e50f871d7b3cd5"
+ },
+ {
+  "function": "emitFillRectDl",
+  "text": "Best 2160 at revision 46afbb717b2344d09107; avoid repeating clean rewrites.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795916140.229685,
+  "score_before": 2160,
+  "score_after": 2160,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4f165e96dfb65b7141b4b80d33361df127d47f599d8c79efe55d7b8d7d62e791"
+ },
+ {
+  "function": "emitFillRectDl",
+  "text": "Not matched. Saved best 2160 (rev 46afbb717b2344d09107) is the one to start from; it still fails to compile with `D_800AD1E4` undeclared at privatefunc.sn.i:68, so the declaration/usage needs fixing first. I also submitted a stub (rev 81020e5cc3d463b1cc19, score 24900, 2 of 249 instructions) by mistake; do not use it, restore saved_best. Target is a display-list builder: repeated pattern per call of `(v & 0x3FF) << 14 | 0xF6000000` with clamps at 0x141/0xF1 and a `sw` pair, plus `D_800AD1E4` as a pointer advanced by 8 each time. Next step: rebuild the body as a single helper-style inline function for the repeated clamp pattern, keep `D_800AD1E4` as `extern void *` only, and get it compiling before tuning registers.",
+  "by": "claude-haiku-7",
+  "created_at": 1795941833.060874,
+  "score_before": 2160,
+  "score_after": 2160,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4f165e96dfb65b7141b4b80d33361df127d47f599d8c79efe55d7b8d7d62e791"
+ },
+ {
+  "function": "emitFillRectDl",
+  "text": "Session 2 (haiku-1): best stays 3095 (rev 4d20dd0d3096143abb11, WR macro with cached base_ pointer). Tried (a) base_ pointer + s16 locals copied from args: 3095, no change; (b) WR writing D_800AD1E4 directly each time: 3750, worse (target loads the global once into $v1 and stores via offsets, so pointer caching is right). Target differences: the target re-sign-extends args in place (sll/sra on $a1 and $a0 before the bltz tests) and does `move $t0,$a0; move $t1,$a1` at entry; the global is loaded 4x via lui/addiu $v1. Next step: write the arg normalisation as explicit s32 locals reassigned from (s16) casts (e.g. `arg1 = (s16)arg1;` style) so the sll/sra pairs land in the arg registers before the first XHI test, and keep the base_ pointer.",
+  "by": "claude-haiku-1",
+  "created_at": 1795944022.712269,
+  "score_before": 2160,
+  "score_after": 2160,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4f165e96dfb65b7141b4b80d33361df127d47f599d8c79efe55d7b8d7d62e791"
+ },
+ {
+  "function": "emitFillRectDl",
+  "text": "Re-measured this session: candidate rev 4d20dd0d3096143abb11 scores 3095 (87.5%), 249 target vs 240 ours. Top differences: the target copies args into $t0 (a0) and $t1 (a1) first, sign-extends $a1 in place (sll/sra $a1), and loads the base pointer through $v1 (lui/addiu $v1, lw $a0,($v1), sw $v2,($v1) to store back). Ours loads the base pointer into $t1 and sign-extends into $v0. Tried (per earlier notes): caching base_ with s16 locals (3095, no change); writing D_800AD1E4 directly (3750). Next step: make the arg-sign-extension a statement that writes back to arg1 (e.g. `arg1 = (s16)arg1;` at the top) so the sll/sra land on $a1 and the base pointer uses $v1.",
+  "by": "claude-haiku-8",
+  "created_at": 1795947252.986637,
+  "score_before": 2160,
+  "score_after": 2160,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4f165e96dfb65b7141b4b80d33361df127d47f599d8c79efe55d7b8d7d62e791"
+ },
+ {
+  "function": "emitFillRectDl",
+  "text": "Local repairs this session (rev 4d20dd0d3096143abb11, baseline 3095): s32 arg0 widening 4940; do{}while(0) wrap on the first WR 3765; wrap on the 0xC0000000 WR 3095 (no change). Target starts with move $t0,$a0 / move $t1,$a1, and loads the base via lui $v1 where ours uses $t1. Remaining gap is register assignment of the base pointer and arg copies. Next step: try a version whose first statements copy arg0/arg1 into locals before any WR, so the first two moves appear.",
+  "by": "claude-haiku-6",
+  "created_at": 1795947395.813762,
+  "score_before": 2160,
+  "score_after": 2160,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4f165e96dfb65b7141b4b80d33361df127d47f599d8c79efe55d7b8d7d62e791"
+ },
+ {
+  "function": "emitFillRectDl",
+  "text": "Session pass (low effort), 2 compiles this claim, no improvement over saved best 3095 (rev 4d20dd0d3096143abb11). (1) Compiled the saved C with the WR macro: 3095, unchanged. (2) Unrolled the WR macro into explicit statements with the base pointer re-read each time: 4510, worse. Target keeps the base in $v1 (lui/addiu $v1 once per WR, sw back through $v1 after the first bltz), and copies args into $t0/$t1 first. Our output re-materializes the base address with lui/addiu into a new register each time, and it stores the base write-back early. Next step: write the base write-back as a late store after the first XHI(arg1) branch, e.g. compute the first word pair into two locals, then write base via a pointer local `s32 *pv = (s32 *)&D_800AD1E4;` used for both the load and the final store, so GCC keeps the one lui $v1 live across the block.",
+  "by": "claude-haiku-3",
+  "created_at": 1795948406.642622,
+  "score_before": 2160,
+  "score_after": 2160,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4f165e96dfb65b7141b4b80d33361df127d47f599d8c79efe55d7b8d7d62e791"
+ },
+ {
+  "function": "emitFillRectDl",
+  "text": "Display-list builder: 5 blocks of 8-byte vertex writes to D_800AD1E4, clamps arg1/arg2/arg3 with thresholds 0x141 and 0xF1. Best score 2425 (90% match) with saved_best revision 7dd485703188965aee8f. ALL remaining diffs are register allocation (~85 regs, 4 branch targets, few operands) \u2014 instruction semantics are correct.\n\nTRIED AND WORSE:\n- m2c-draft structure with direct `temp = D_800AD1E4; D_800AD1E4 = temp + 8;` each block \u2192 score 3785. Direct assignment emits `lui $t0,%hi; lw $t0,%lo($t0)` (GP-relative) and `lui $at; sw $v0,%lo($at)`, NOT the target's `lui $v1,%hi; addiu $v1,$v1,%lo; lw/sw 0($v1)`. The `__base = &D_800AD1E4` (address-taken) idiom is REQUIRED for the target address shape; it was what improved 3095\u21922425. Keep it.\n- 6 local repairs on 7dd485: s32 arg0=4280, branch_orientation=2745, else_into_default=2935, phase_union_unshare=2435 (unshare union to two scalars: 2 rows changed only), weight_scope_unwrap=2430, u32 temp_a0_3=2925. All worse.\n\nREMAINING DIFF: target copies arg0\u2192$t0 and arg1\u2192$t1 at entry, holds &D_800AD1E4 in $v1, DL pointer in $a0, sign-extended/clamped values in $v1; candidate computes base in $t2, DL ptr in $v1/t0, clamped values in $v0, and emits `move $t0,$v1` mid-function instead of the entry copies. Also 9 deleted/2 inserted rows around the constant block.\n\nNext experiment below.\nm2c direct-assign structure and 6 local repair families; all worse than baseline 2425\nDirect assignment changed address shape to lui $at/sw %lo; local repairs changed only 2-26 rows and never improved score",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795996496.923629,
+  "score_before": 2160,
+  "score_after": 2160,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4f165e96dfb65b7141b4b80d33361df127d47f599d8c79efe55d7b8d7d62e791"
+ },
+ {
+  "function": "emitFillRectDl",
+  "text": "Function writes six 8-byte display-list records to *D_800AD1E4 (advancing by 8 each): (Y(arg1)|Z(arg3), X(arg0)|Z(arg3-1)); (Y(arg1)|Z(arg2+1), X(arg0)|Z(arg2)); fixed (0xC0000000,0); (Y(arg0)|Z(arg2), X(arg0-1)|Z(arg3)); (Y(arg1+1)|Z(arg2), X(arg1)|Z(arg3)); fixed (0xC0000000,0). Helpers: Y(v)=v<0?0xF60003C0:(v>=0x141?0xF6500000:((v&0x3FF)<<14)|0xF6000000); X(v)=v<0?0:(v>=0x141?0x500000:(v&0x3FF)<<14); Z(base,v)=v<0?base:(v>=0xF1?base|0x3C0:base|((v&0x3FF)<<2)). Remaining 2160-point diff is almost entirely register allocation: target starts with `addu $t0,$a0,$zero; addu $t1,$a1,$zero`, uses $v1 as the base of D_800AD1E4 and loads the pointer into $a0 (stores use 0/4($a0)); candidate saves only arg1 into $t1 (via inline_fn), keeps base in $t2 and the loaded pointer in $v1 with an extra copy into $t0. Untested: force both saves with `register` copies or make arg0 live across the first pointer load so GCC frees $a0 for the pointer; also try declaring the global as `extern s32 D_800AD1E4;` (plain int, pointer local) to change regalloc priority.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796010140.830884,
+  "score_before": 2160,
+  "score_after": 2160,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:4f165e96dfb65b7141b4b80d33361df127d47f599d8c79efe55d7b8d7d62e791"
+ },
+ {
+  "function": "emitFillRectDl",
+  "text": "Rechecked baseline 2160 with current context.h v316 at revision a7e54852677e3782f319 (same C as saved f2c188cc0e40bc7c9608). Target 249 insns, best 242; 86 register + 4 branch-target + 3 operand diffs, no semantic diffs. Target prologue saves both s16 args (`move $t0,$a0; move $t1,$a1`), keeps D_800AD1E4 base in $v1 with repeated lui/addiu (4x), loads the pointer into $a0, and sign-extends arg1 into $a1 (`sll/sra $a1`) before `bltz`. Candidate keeps base in $t2 and args elsewhere. Tried and REJECTED this session: (1) clean inline-helper rewrite with `if (v<0)` first -> 36645, wrong branch polarity (`bgez`/`bnez`); (2) clean scaffolding-free rewrite with correct nested `if (v>=0){if(v<max)...}` -> 5435, 238 insns. The repair scaffolding (union __repair_phase_storage, triple do-while(0), volatile reload of D_800AD1E4, inline_fn wrapper) is load-bearing: do not remove it wholesale. Only ~2160 diff shape reached by 2 agents/3 compiles; change a different row.\nTwo clean rewrites: inline helpers with v<0-first branches (36645) and de-scaffolded nested-if source (5435). Both regressed.\nBaseline rechecked at 2160; clean rewrites 36645 and 5435. Saved best restored.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796025267.574563,
+  "score_before": 36645,
+  "score_after": 2160,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:4f165e96dfb65b7141b4b80d33361df127d47f599d8c79efe55d7b8d7d62e791"
+ },
+ {
+  "function": "emitFillRectDl",
+  "text": "Rechecked baseline 2160 at revision a7e54852677e3782f319 (249 target vs 242 generated; 104 rows: 86 regalloc, 4 branch target, 3 operand, 8 deleted, 1 extra; no semantic diffs). compiler_experiments: gcc-2.7.2-kmc -O1 -g also 2160, -fno-schedule-insns2 also 2160, gcc-2.8.1-pm 2435, sn-n64-272-0004 2740 \u2014 compiler/profile is not the lever. First diff: target `move $t0,$a0` at entry, base in $v1 with repeated lui/addiu, DL pointer in $a0; candidate keeps base in $t2. Target sign-extends Z/X inputs into $v1; candidate uses $v0 with an extra `move $t0,$v1`. The `inline_fn(arg1)` wrapper is load-bearing (it produces the target's `move $t1,$a1`).\ncompile_patch rev a7e54852677e3782f319: wrapped first X(arg0) computation in inline_fn(arg0), analogous to the load-bearing inline_fn(arg1)\nscore stayed 2160 with an identical instruction diff (5 agents now reached this same diff); candidate revision 94d54622624d94dcd229",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796026364.518243,
+  "score_before": 2160,
+  "score_after": 2160,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:4f165e96dfb65b7141b4b80d33361df127d47f599d8c79efe55d7b8d7d62e791"
+ },
+ {
+  "function": "emitFillRectDl",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 249-insn display-list builder, best 2160 (242 generated vs 249 target), diff is 86 register + 4 branch-target + 3 operand, no semantic diffs. Compiler/profile is not the lever (gcc-2.7.2-kmc -O1 2160, gcc-2.8.1-pm 2435, sn-n64-272-0004 2740). Releasing to pursue small near-matches with higher expected yield.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796031049.807654,
+  "score_before": 2160,
+  "score_after": 2160
+ },
+ {
+  "function": "emitFillRectDl",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 24; 72 differing rows (5 opcode, 12 register, 1 branch target, 4 operand, 39 reordered, 6 inserted, 5 deleted; advisory).\nTarget: beqz $v0, 0x78\nCandidate: bnez $v0, 0x218\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = bltz $v1, 0x70\n  = slti $v0, $v1, 0xf1\n| T: beqz $v0, 0x78 | C: bnez $v0, 0x218\no T: andi $v0, $v1, 0x3ff | C: \no T: sll $v0, $v0, 2 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796416531.8089669,
+  "score_before": 2115,
+  "score_after": 120,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8c6940ddb0875de41799d9c82279cfcd98d1cea0bca11a038e0055fc9f7b704b"
+ },
+ {
+  "function": "emitFillRectDl",
+  "text": "Verified score 120: only two 12-row register swaps in the w0 clipping blocks of the last two rectangles. Reusing tx in lieu of bits costs +15 per changed rectangle. Next step: keep tx/bits distinct but inspect lreg priorities and try a shared ty scratch across the last two rectangles.\nUsed the tested x temporary itself as the packed word instead of the distinct bits local in each affected w0 block.\nEach variant scored 135, both 150, vs 120 baseline.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796426142.612739,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8c6940ddb0875de41799d9c82279cfcd98d1cea0bca11a038e0055fc9f7b704b"
+ },
+ {
+  "function": "emitFillRectDl",
+  "text": "120\u219250; only 10 register rows left in third rectangle w0. Duplicating the ty assignment in PUT fixed fourth w0; third w0 uses PUT3 and in-place mask/shift fixes two rows. Reusing tx for the whole packed word scored 75, fully joined expressions and duplicate-condition variants did not beat 50. Next step: measure lreg priorities for PUT3 tx/bits/ty and use a shared y scratch with adjacent w1, without merging tx and bits.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796483352.615653,
+  "score_before": 120,
+  "score_after": 50,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8c6940ddb0875de41799d9c82279cfcd98d1cea0bca11a038e0055fc9f7b704b"
  }
 ]

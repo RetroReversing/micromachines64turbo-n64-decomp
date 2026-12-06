@@ -1,7 +1,7 @@
 s32 drawHudText(u8 *, void *, s32);
 s32 func_8005AB68(u8 *, s16, s16, u8);
 s32 drawFillRect(s16 *, s32, s16, s16);
-s32 func_802249A0_code_80222D60(s16, s16, s16, s16);
+s32 emitFillRectDl(s16, s16, s16, s16);
 extern void *gfxCursor;
 
 void func_80224D84_code_80222D60(u8 *arg0, u8 *arg1, s32 arg2) {
@@ -95,7 +95,7 @@ mode2:
         p_5[1] = rgb | flag;
     }
 
-    { func_802249A0_code_80222D60(s1, s4, s5, s2); }
+    { emitFillRectDl(s1, s4, s5, s2); }
     frame.f10 = (s4 - s1) + 1;
     frame.f12 = (s5 - s2) + 1;
     {
