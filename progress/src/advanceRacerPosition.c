@@ -1,7 +1,7 @@
 s32 fixedSin12(s32);
 s32 fixedCos12(s32);
 s32 updateRacerSegment();
-void func_80051B3C(void);
+void endRacerRun(void);
 void wrapRacerX(s32 *);
 void wrapRacerZ(s32 *);
 extern u16 gRacerFrameCount;
@@ -20,7 +20,7 @@ void advanceRacerPosition(void) {
     frameCount = gRacerFrameCount + 1;
     gRacerFrameCount = frameCount;
     if (((s16) frameCount >= 0x14) || !(updateRacerSegment() & 0xFF)) {
-        func_80051B3C();
+        endRacerRun();
         return;
     }
     headingStep = fixedSin12(racerHeading) >> 4;

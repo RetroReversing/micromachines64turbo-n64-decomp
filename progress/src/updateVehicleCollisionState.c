@@ -18,7 +18,7 @@ extern void *lastCollidedNode;
 extern s32 scratchPosX;
 extern s32 scratchPosZ;
 extern s16 trackInRangeFlag;
-extern u8 D_800B84A8;
+extern u8 gRacerRunDone;
 extern s16 lastSegmentIndex;
 extern s32 vehicleMoveDelta;
 extern s16 D_800B8536;
@@ -42,7 +42,7 @@ extern s32 engineSfxTable[];
   gDampedValue = 0;
   D_800B8536 = 0;
   lastSegmentIndex = 0;
-  D_800B84A8 = 0;
+  gRacerRunDone = 0;
   if (((*(s16 *)((s8 *)vehicle + 0xA8))) != 0)
   {
     (*(s16 *)((s8 *)vehicle + 0xA8)) = (s16) (((*(s16 *)((s8 *)vehicle + 0xA8))) - 1);
@@ -139,7 +139,7 @@ extern s32 engineSfxTable[];
   (*(u8 *)((s8 *)vehicle + 0xA1)) = (u8) D_800B8537;
   (*(u16 *)((s8 *)vehicle + 0x3C)) = (u16) (*(u16 *)((s8 *)&vehicleMoveDelta + 0));
   (*(u16 *)((s8 *)vehicle + 0x3E)) = (u16) (*(u16 *)((s8 *)&vehicleMoveDelta + 2));
-  if (D_800B84A8 != 0)
+  if (gRacerRunDone != 0)
   {
     playSfxAtPosition(0x28, 0, 0x80, vehicle + 0xD4);
     respawnCarOnTrack(vehicle, 1);
