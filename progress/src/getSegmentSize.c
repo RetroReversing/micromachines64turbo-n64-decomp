@@ -2,23 +2,24 @@
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
 #endif
-extern M2C_UNK segmentTable;
-extern M2C_UNK D_800939A8;
+extern M2C_UNK segmentIdTable;
+extern M2C_UNK segmentSizeTable;
 
-s32 getSegmentSize(s32 arg0) {
-    s32 var_a1;
-    s32 var_v1;
+/* Returns the size stored for segmentId in the ten-entry segment table, or -1 if the id is not listed. */
+s32 getSegmentSize(s32 segmentId) {
+    s32 offset;
+    s32 entry;
 
-    do { var_v1 = 0; } while (0);
-    var_a1 = var_v1 * 8;
+    do { entry = 0; } while (0);
+    offset = entry * 8;
 loop_1:
-    if (arg0 != *((M2C_UNK *)((s8 *)&segmentTable + var_a1))) {
-        var_v1 += 1;
-        var_a1 = var_v1 * 8;
-        if (var_v1 >= 0xA) {
+    if (segmentId != *((M2C_UNK *)((s8 *)&segmentIdTable + offset))) {
+        entry += 1;
+        offset = entry * 8;
+        if (entry >= 0xA) {
             return -1;
         }
         goto loop_1;
     }
-    return *((M2C_UNK *)((s8 *)&D_800939A8 + var_a1));
+    return *((M2C_UNK *)((s8 *)&segmentSizeTable + offset));
 }
