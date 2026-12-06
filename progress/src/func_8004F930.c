@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80050B80(M2C_UNK *);                   /* extern */
+M2C_UNK projectSegmentZAtTargetX(M2C_UNK *);                   /* extern */
 extern M2C_UNK racerTargetX;
 extern M2C_UNK racerX;
 extern s16 D_800B8538;
@@ -23,7 +23,7 @@ s32 func_8004F930(void) {
     s32 var_v0;
 
     M2C_FIELD(&racerTargetX, s32 *, 0) = (s32) D_800B8542;
-    func_80050B80(&racerX);
+    projectSegmentZAtTargetX(&racerX);
     var_v0 = 0;
     if (M2C_FIELD(&racerTargetX, s32 *, 4) >= D_800B8544) {
         var_v0 = 0;

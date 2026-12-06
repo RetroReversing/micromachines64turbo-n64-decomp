@@ -1,4 +1,4 @@
-s32 func_80050B80(s32 *);
+s32 projectSegmentZAtTargetX(s32 *);
 extern s32 selectedCellEntry;
 extern s32 currentSegment;
 extern s32 gridPos;
@@ -17,7 +17,7 @@ extern s16 D_800B8540;
   s32 result;
   short isPastEdge;
   *((s32 *) (((char *) (&racerTargetX)) + 0)) = (s32) D_800B853E;
-  func_80050B80(&racerBoundaryX);
+  projectSegmentZAtTargetX(&racerBoundaryX);
   if (D_800B84E4 == 0x40)
   {
     isPastEdge = racerZ < (*((s32 *) (((char *) (&racerTargetX)) + 4)));
