@@ -20,8 +20,8 @@ extern s32 D_80094028;
 extern s32 D_8009402C;
 extern s32 D_8009415C;
 extern s32 D_80094164;
-extern s16 D_8009416C;
-extern s16 D_8009417C;
+extern s16 gridOffsetX;
+extern s16 gridOffsetZ;
 extern s8 racePhysicsActive;
 extern s8 D_8009418D;
 extern s32 D_80094190;
@@ -37,7 +37,7 @@ extern s32 D_800B282C;
 extern s32 D_800B2850;
 extern s32 D_800B2854;
 extern s32 D_800B285C;
-extern s32 D_800B28B4;
+extern s32 gridRotation;
 extern s32 D_800B2CD8;
 extern s32 D_800B2CE8;
 extern s32 D_800B3010;
@@ -143,8 +143,8 @@ void func_8003A25C(void)
       if (altSoundMode != 0)
       {
         s32 var_a2_a1;
-        var_a2_a1 = D_8009416C;
-        temp_v0_2 = D_8009417C;
+        var_a2_a1 = gridOffsetX;
+        temp_v0_2 = gridOffsetZ;
         var_a0_2 = (var_s2 * 0x270) + ((u8 *) (&raceObjects));
         func_8003EE04(var_a0_2, &D_800B3010, var_a2_a1, temp_v0_2);
       }
@@ -159,7 +159,7 @@ void func_8003A25C(void)
           var_a0_3 <<= 4;
           temp = var_s2 & 7;
           var_v0_3 = temp;
-          var_a2_a2 = (&D_8009416C)[var_v0_3];
+          var_a2_a2 = (&gridOffsetX)[var_v0_3];
         }
         else
         {
@@ -168,10 +168,10 @@ void func_8003A25C(void)
           var_a0_3 -= var_s2;
           var_a0_3 <<= 4;
           var_v0_3 = *((u8 *) (((s8 *) (&D_800941DC)) + (var_s2 & 7)));
-          var_a2_a2 = (&D_8009416C)[var_v0_3];
+          var_a2_a2 = (&gridOffsetX)[var_v0_3];
         }
         __repair_phase_var_a0_2 = var_a0_3 + ((u8 *) (&raceObjects));
-        temp_v0_2 = (&D_8009417C)[var_v0_3];
+        temp_v0_2 = (&gridOffsetZ)[var_v0_3];
         func_8003EE04(__repair_phase_var_a0_2, &D_800B3010, var_a2_a2, temp_v0_2);
       }
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0x138)) = (s32) (*((s32 *) (((char *) ((s8 *) var_s1)) + 0x108)));
@@ -310,7 +310,7 @@ void func_8003A25C(void)
   temp_s0_2 = fixedCos12(D_800974B0);
   D_800B2854 = ((s32) ((-temp_s0_2) * 0xC)) / func_800495C0(var_s1);
   D_800B2CE8 = 0;
-  D_800B28B4 = 0;
+  gridRotation = 0;
   D_800B2829 = 1;
   D_800B282C = 0;
 }

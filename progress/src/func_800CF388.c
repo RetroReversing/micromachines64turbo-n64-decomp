@@ -18,8 +18,8 @@ s32 func_800E4950(s32, s32);
 extern s32 raceObjectCount;
 extern s32 raceHudPage;
 extern u8 D_8009328E;
-extern s32 D_8009416C;
-extern s32 D_8009417C;
+extern s32 gridOffsetX;
+extern s32 gridOffsetZ;
 extern s8 racePhysicsActive;
 extern s8 D_8009418D;
 extern s32 D_80094190;
@@ -28,7 +28,7 @@ extern s32 D_800AD1A4;
 extern s32 D_800AD1A8;
 extern s32 D_800AD1AC;
 extern s32 racerSlotCount;
-extern s32 D_800B28B4;
+extern s32 gridRotation;
 extern s16 D_800BD398;
 extern s8 D_80100669;
 extern u8 D_80108740;
@@ -116,7 +116,7 @@ void func_800CF388(void *arg0) {
     }
     var_s3 = 0;
     if ((s16) (*(u16 *)((s8 *)var_s4 + 0xC)) == 0x1E) {
-        D_800B28B4 += 1;
+        gridRotation += 1;
         i = 0;
         if (raceObjectCount > 0) {
             s32 limit = racerSlotCount;
@@ -143,7 +143,7 @@ void func_800CF388(void *arg0) {
             do {
                 temp_s0_4 = (((((i * 4) + i) * 8) - i) * 0x10) + (u8 *)&raceObjects;
                 if ((*(u8 *)((s8 *)temp_s0_4 + 0x12F)) == 0) {
-                    func_8003EE04(temp_s0_4, sp10, *(s16 *)(((((s32) (i + D_800B28B4) % var_s3) & 7) * 2) + (u8 *)&D_8009416C), *((s16 *)((s8 *)&D_8009417C + ((((s32) (i + D_800B28B4) % var_s3) & 7) * 2))));
+                    func_8003EE04(temp_s0_4, sp10, *(s16 *)(((((s32) (i + gridRotation) % var_s3) & 7) * 2) + (u8 *)&gridOffsetX), *((s16 *)((s8 *)&gridOffsetZ + ((((s32) (i + gridRotation) % var_s3) & 7) * 2))));
                     func_8004817C(temp_s0_4);
                     func_8003E7D8(temp_s0_4, (*(s32 *)((s8 *)temp_s0_4 + 0x1CC)));
                     func_80038B58(temp_s0_4);

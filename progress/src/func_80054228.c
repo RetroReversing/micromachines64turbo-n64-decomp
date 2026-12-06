@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 findNearestObjectHit(void *, void *);              /* extern */
 s32 func_8003E854(void *);                      /* extern */
-s32 func_80054440();                            /* extern */
+s32 placeRacersOnGrid();                            /* extern */
 s32 func_800546D0(void *);                          /* extern */
 s32 func_80068BF8(void *);                      /* extern */
 s32 func_800D07F8(s32, s32 *, s16);     /* extern */
@@ -65,7 +65,7 @@ void func_80054228(void *arg0) {
                 (*(s16 *)((s8 *)arg0 + 0x132)) = 0;
 block_15:
                 if (D_800B8656 != 0) {
-                    func_80054440();
+                    placeRacersOnGrid();
                     D_80100669 = 1;
                     D_800B8656 = 0;
                 } else {
