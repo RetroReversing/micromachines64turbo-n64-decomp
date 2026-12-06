@@ -21,24 +21,24 @@ extern u8 D_8009328E;
 extern s32 gBannerPhase;
 extern s32 updateRaceBannerTimer;
 
-void showRacerNameBanner(s32 arg0) {
-    s32 var_v0;
-    void *temp_v0;
+/* Shows a racer's name in the banner message and starts the banner's timer callback. */ void showRacerNameBanner(s32 racerIndex) {
+    s32 racerName;
+    void *bannerNode;
 
-    temp_v0 = func_800CEB10(7);
-    if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, s16 *, 0x14) = 0xC7;
+    bannerNode = func_800CEB10(7);
+    if (bannerNode != NULL) {
+        M2C_FIELD(bannerNode, s16 *, 0x14) = 0xC7;
     }
-    temp_v0 = func_800CE9D0();
-    M2C_FIELD(temp_v0, s16 *, 0) = 5;
-    M2C_FIELD(temp_v0, s32 **, 4) = &updateRaceBannerTimer;
+    bannerNode = func_800CE9D0();
+    M2C_FIELD(bannerNode, s16 *, 0) = 5;
+    M2C_FIELD(bannerNode, s32 **, 4) = &updateRaceBannerTimer;
     if (D_8009328E != 0) {
-        var_v0 = getRacerNameBankEntry(arg0 >> 1);
+        racerName = getRacerNameBankEntry(racerIndex >> 1);
     } else {
-        var_v0 = getRacerName(arg0);
+        racerName = getRacerName(racerIndex);
     }
-    startFadeMessage(1, var_v0);
-    M2C_FIELD(temp_v0, s16 *, 0x14) = 0;
-    M2C_FIELD(temp_v0, s16 *, 0x16) = arg0;
+    startFadeMessage(1, racerName);
+    M2C_FIELD(bannerNode, s16 *, 0x14) = 0;
+    M2C_FIELD(bannerNode, s16 *, 0x16) = racerIndex;
     gBannerPhase = 2;
 }
