@@ -1,4 +1,4 @@
-s32 func_8004C6E0();
+s32 clipPolygonToPlane();
 extern char D_800B3818[];
 extern char D_800B3868[];
 s32 func_8004C5F0(void *arg0, void *arg1, void *arg2, void *arg3)
@@ -25,7 +25,7 @@ s32 func_8004C5F0(void *arg0, void *arg1, void *arg2, void *arg3)
   while (1)
   {
     __base_D_800B3818 = D_800B3818;
-    if (!(func_8004C6E0(var_a0, var_a1, (var_s1 * 0x10) + __base_D_800B3818, sp18 + (var_s0 * 0xC4), (char *)sp1A0 + (var_s0 * 0xC4)) & 0xFF))
+    if (!(clipPolygonToPlane(var_a0, var_a1, (var_s1 * 0x10) + __base_D_800B3818, sp18 + (var_s0 * 0xC4), (char *)sp1A0 + (var_s0 * 0xC4)) & 0xFF))
     {
       ret = 0;
       {
@@ -43,7 +43,7 @@ s32 func_8004C5F0(void *arg0, void *arg1, void *arg2, void *arg3)
     var_s1 += 1;
     if (var_s1 >= 5)
     {
-      ret = func_8004C6E0(var_a0, var_a1, D_800B3868, arg2, arg3) & 0xFF;
+      ret = clipPolygonToPlane(var_a0, var_a1, D_800B3868, arg2, arg3) & 0xFF;
       goto done;
     }
     dead_count_1++;
