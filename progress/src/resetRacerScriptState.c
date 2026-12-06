@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,11 +14,12 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_80038B7C();                            /* extern */
 M2C_UNK settleScriptSlot(void *);                      /* extern */
 
-void resetRacerScriptState(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x160) = 0;
+/* Clears the script-state fields of a racer (0x160, 0x3C, 0x3E, 0x40), then settles its script slot. */
+void resetRacerScriptState(void *racer) {
+    M2C_FIELD(racer, s16 *, 0x160) = 0;
     func_80038B7C();
-    M2C_FIELD(arg0, s16 *, 0x3C) = 0;
-    M2C_FIELD(arg0, s16 *, 0x3E) = 0;
-    M2C_FIELD(arg0, s16 *, 0x40) = 0;
-    settleScriptSlot(arg0);
+    M2C_FIELD(racer, s16 *, 0x3C) = 0;
+    M2C_FIELD(racer, s16 *, 0x3E) = 0;
+    M2C_FIELD(racer, s16 *, 0x40) = 0;
+    settleScriptSlot(racer);
 }
