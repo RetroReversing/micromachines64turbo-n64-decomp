@@ -40,7 +40,7 @@ extern s32 D_8011AE94;
 extern s32 D_8011AE9C;
 extern s32 *gTrackDataCursor;
 extern s16 gTrackTileCount;
-extern u8 D_8011CCCA;
+extern u8 sceneSlotCount;
 extern char D_8011CCD0[];
 extern char D_8011D6D0[];
 extern char D_8011E0D0[];
@@ -57,7 +57,7 @@ typedef struct
   u8 m85;
   char pad86[0x6];
 } IndexedRow;
-extern IndexedRow D_8011AEB4[];
+extern IndexedRow sceneSlots[];
 inline static s32 *inline_fn(s32 **arg0)
 {
   return *arg0;
@@ -96,7 +96,7 @@ void func_800DF074(void)
   *((s32 **) (((s8 *) D_801004E0) + 0)) = D_8038F800;
   *((s32 **) (((s8 *) D_801004E0) + 4)) = D_803B5000;
   *((s32 **) (((s8 *) D_801004E0) + 8)) = D_80000400;
-  D_8011CCCA = 0;
+  sceneSlotCount = 0;
   *((u8 *) (((s8 *) D_8011AE60) + 0)) = 0U;
   *((u8 *) (((s8 *) D_8011AE60) + 1)) = 0U;
   *((u8 *) (((s8 *) D_8011AE60) + 2)) = 0U;
@@ -145,7 +145,7 @@ void func_800DF074(void)
       temp_s0 = inline_fn((s32 **) (((s8 *) inline_fn2(sp, temp_v1)) + 0x10));
       temp_a0_2 = *((s32 *) (((s8 *) D_801004E0) + temp_v1));
       D_8011AE9C = temp_a0_2;
-      buildTrackCellTable(temp_a0_2, D_8011CCCA);
+      buildTrackCellTable(temp_a0_2, sceneSlotCount);
       if (raceHudPage == 0x25)
       {
         if ((*((s32 *) (((s8 *) temp_s0) + 0x10))) == 0x28)
@@ -153,13 +153,13 @@ void func_800DF074(void)
           temp_v0_2 = *((s16 *) (((s8 *) temp_s0) + 8));
           if (temp_v0_2 < 0x1770)
           {
-            D_8011AEB4[D_8011CCCA].m4 = temp_v0_2 + 0x2E;
-            D_8011AEB4[D_8011CCCA].m6 = (*((u16 *) (((s8 *) temp_s0) + 0xA))) - 7;
+            sceneSlots[sceneSlotCount].m4 = temp_v0_2 + 0x2E;
+            sceneSlots[sceneSlotCount].m6 = (*((u16 *) (((s8 *) temp_s0) + 0xA))) - 7;
           }
           else
           {
-            D_8011AEB4[D_8011CCCA].m4 = ((u16) (*((s16 *) (((s8 *) temp_s0) + 8)))) + 0x32;
-            D_8011AEB4[D_8011CCCA].m6 = (*((u16 *) (((s8 *) temp_s0) + 0xA))) - 0x3E;
+            sceneSlots[sceneSlotCount].m4 = ((u16) (*((s16 *) (((s8 *) temp_s0) + 8)))) + 0x32;
+            sceneSlots[sceneSlotCount].m6 = (*((u16 *) (((s8 *) temp_s0) + 0xA))) - 0x3E;
           }
         }
         else
@@ -172,25 +172,25 @@ void func_800DF074(void)
         block_18:
         if ((raceHudPage == 0x22) && ((*((s32 *) (((s8 *) temp_s0) + 0x10))) == 0x27))
         {
-          D_8011AEB4[D_8011CCCA].m4 = ((u16) (*((s16 *) (((s8 *) temp_s0) + 8)))) - 0x32;
-          D_8011AEB4[D_8011CCCA].m6 = (*((u16 *) (((s8 *) temp_s0) + 0xA))) + 0x32;
+          sceneSlots[sceneSlotCount].m4 = ((u16) (*((s16 *) (((s8 *) temp_s0) + 8)))) - 0x32;
+          sceneSlots[sceneSlotCount].m6 = (*((u16 *) (((s8 *) temp_s0) + 0xA))) + 0x32;
         }
         else
           if ((raceHudPage == 0x16) && (((*((s32 *) (((s8 *) temp_s0) + 0x10))) == raceHudPage) || ((raceHudPage == 0x16) && ((*((s32 *) (((s8 *) temp_s0) + 0x10))) == 0x19))))
         {
-          D_8011AEB4[D_8011CCCA].m4 = ((u16) (*((s16 *) (((s8 *) temp_s0) + 8)))) - 0xA;
-          D_8011AEB4[D_8011CCCA].m6 = (*((u16 *) (((s8 *) temp_s0) + 0xA))) + 0x28;
+          sceneSlots[sceneSlotCount].m4 = ((u16) (*((s16 *) (((s8 *) temp_s0) + 8)))) - 0xA;
+          sceneSlots[sceneSlotCount].m6 = (*((u16 *) (((s8 *) temp_s0) + 0xA))) + 0x28;
         }
         else
         {
-          D_8011AEB4[D_8011CCCA].m4 = (u16) (*((s16 *) (((s8 *) temp_s0) + 8)));
-          D_8011AEB4[D_8011CCCA].m6 = *((u16 *) (((s8 *) temp_s0) + 0xA));
+          sceneSlots[sceneSlotCount].m4 = (u16) (*((s16 *) (((s8 *) temp_s0) + 8)));
+          sceneSlots[sceneSlotCount].m6 = *((u16 *) (((s8 *) temp_s0) + 0xA));
         }
       }
-      D_8011AEB4[D_8011CCCA].m8 = *((u16 *) (((s8 *) inline_fn((s32 **) (((s8 *) temp_s0) + 0x68))) + 4));
-      D_8011AEB4[D_8011CCCA].m85 = 0;
-      D_8011AEB4[D_8011CCCA].m0 = temp_s0;
-      D_8011CCCA += 1;
+      sceneSlots[sceneSlotCount].m8 = *((u16 *) (((s8 *) inline_fn((s32 **) (((s8 *) temp_s0) + 0x68))) + 4));
+      sceneSlots[sceneSlotCount].m85 = 0;
+      sceneSlots[sceneSlotCount].m0 = temp_s0;
+      sceneSlotCount += 1;
     }
     temp_v0_5 = ((u8) D_8011AE98) + 1;
     D_8011AE98 = temp_v0_5;
@@ -205,7 +205,7 @@ void func_800DF074(void)
       D_8011AE99 = 0;
     }
     func_800DE9C4();
-    if (!(((u8) D_8011CCCA) < 0x37U))
+    if (!(((u8) sceneSlotCount) < 0x37U))
     {
       block_37:
       var_s3 = 1;

@@ -410,8 +410,8 @@ room_byte:
             var_s2_7 = var_s2_6 + 2;
             var_s3_3 = 0;
             if (var_s3_3 < (s32)M2C_FIELD(var_s4, u16 *, 0xB6)) {
-                volatile u16 *id = &unksp1E;
                 u16 *pos = &D_800B2D14;
+                u16 *id = (u16 *)(slots.bytes + sizeof(slots.bytes));
                 do {
                     func_800477C8(&D_800B2D08, var_s2_7, 8);
                     D_800B2D08 = func_80047780(&D_800B2D08, 2);
@@ -526,7 +526,8 @@ next_object:
 #define SORT_KEY(off) M2C_FIELD(&racerSegmentRanges, volatile u16 *, (off))
 #define SORT_VALUE(off) M2C_FIELD(&D_800B3022, volatile u16 *, (off))
     {
-        s32 guard = (u16)D_800B31B4 - 1;
+        s32 count = (u16)D_800B31B4;
+        s32 guard = count - 1;
         do {
             var_a2 = 0;
             var_s3_6 = 0;

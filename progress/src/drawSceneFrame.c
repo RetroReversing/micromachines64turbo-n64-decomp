@@ -31,7 +31,7 @@ s32 func_80067540();
 s32 func_800D4BA0();
 s32 func_800DAF6C();
 s32 updateEnvVectors();
-s32 func_800DFA98();
+s32 queueMarkedSlotsForSort();
 s32 func_800E26A8();
 s32 func_800E26C0();
 s32 func_800E26F8();
@@ -67,7 +67,7 @@ void drawSceneFrame(void) {
     func_800D4BA0();
     func_800E26A8();
     func_8012DFA0(origin.rotMatrix);
-    func_800DFA98();
+    queueMarkedSlotsForSort();
     func_80046518(origin.rotMatrix);
     queueActiveSlotsForSort();
     func_800E26C0();
