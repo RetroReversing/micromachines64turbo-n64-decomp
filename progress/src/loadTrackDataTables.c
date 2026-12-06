@@ -12,17 +12,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8004351C();                            /* extern */
+s32 loadTrackGrids();                            /* extern */
 s32 func_8004360C(s32, s32 *, s32);         /* extern */
 s32 func_8004383C(s32 *, s32 *);                /* extern */
 s32 func_80043928(s32 *, s32, s32);             /* extern */
 s32 *heapAlloc(s32, s32);                   /* extern */
 s32 func_800E6240(s32);                         /* extern */
 s32 func_800E6270(s32);                         /* extern */
-extern s32 D_800B2D54;
-extern s32 *D_800B2D58;
-extern s32 D_800B2D5C;
-extern s32 D_800B2D74;
+extern s32 gDefaultTrackGrid;
+extern s32 *gTrackGridSelect;
+extern s32 gTrackGridCursor;
+extern s32 gTrackGridCount;
 extern s32 gNodeTableCount;
 extern s32 gTrackDataEnd;
 extern s32 *nodeDataTable;
@@ -50,16 +50,16 @@ extern s32 *D_800B2F50;
     dataCursor = (dataCursor + byteCount + 0xF) & ~0xF;
     headerPtr = heapAlloc(4, 0);
     func_8004360C(dataCursor, headerPtr, 4);
-    D_800B2D74 = *headerPtr;
+    gTrackGridCount = *headerPtr;
     func_800E6240(4);
     dataCursor += 4;
-    byteCount = D_800B2D74;
-    D_800B2D58 = heapAlloc(byteCount, 0);
-    func_80043928(D_800B2D58, dataCursor, byteCount);
+    byteCount = gTrackGridCount;
+    gTrackGridSelect = heapAlloc(byteCount, 0);
+    func_80043928(gTrackGridSelect, dataCursor, byteCount);
     dataCursor = (dataCursor + byteCount + 0xF) & ~0xF;
-    func_8004383C(&dataCursor, &D_800B2D54);
-    D_800B2D5C = D_800B2D54 + 0xB;
-    func_8004351C();
-    func_800E6240((s32)func_800E6270(0) - (s32)D_800B2D58);
+    func_8004383C(&dataCursor, &gDefaultTrackGrid);
+    gTrackGridCursor = gDefaultTrackGrid + 0xB;
+    loadTrackGrids();
+    func_800E6240((s32)func_800E6270(0) - (s32)gTrackGridSelect);
     gTrackDataEnd = dataCursor;
 }
