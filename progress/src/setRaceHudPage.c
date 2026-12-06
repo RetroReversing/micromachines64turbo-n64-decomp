@@ -19,8 +19,8 @@ extern f32 m2c_fbits;
 M2C_UNK setRacePlaceHudEntry();              /* extern */
 extern void *raceHudBase;
 
-void setRaceHudPage(s8 arg0) {
-    M2C_FIELD(raceHudBase, s8 *, 0x528) = arg0;
+/* Selects the race HUD page and starts its 120-frame timer, clearing the timer when the place HUD is showing the final-lap state. */ void setRaceHudPage(s8 page) {
+    M2C_FIELD(raceHudBase, s8 *, 0x528) = page;
     M2C_FIELD(raceHudBase, s32 *, 0x524) = 0x78;
     setRacePlaceHudEntry();
     if ((M2C_FIELD(raceHudBase, u8 *, 0xFF5) == 3) && (M2C_FIELD(raceHudBase, s8 *, 0x974) >= 0)) {
