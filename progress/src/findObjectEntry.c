@@ -4,28 +4,28 @@ extern char racerBufferParamA[];
 extern char racerBufferParamB[];
 extern char racerBufferDirty[];
 
-s32 findObjectEntry(s32 arg0, s32 arg1) {
+/* Searches the racer buffer slots for the entry whose two key bytes match, and returns its buffered address (0 if none). */ s32 findObjectEntry(s32 keyA, s32 keyB) {
     u8 __repair_frame[8];
     char *__base_D_800B2DA8;
-    s32 temp_v1;
-    s32 var_a2;
-    s32 temp;
-    s32 temp2;
+    s32 entryOffset;
+    s32 slot;
+    s32 slotCopy;
+    s32 slotTriple;
 
-    var_a2 = 0;
+    slot = 0;
     if (raceObjectCount > 0) {
         do {
-            temp2 = var_a2 * 3;
-            temp_v1 = temp2 * 4;
-            var_a2 += 1;
-            temp = temp2;
-            if (*(racerBufferParamA + temp_v1) == (arg0 & 0xFF) &&
-                *(racerBufferParamB + temp_v1) == (arg1 & 0xFF)) {
+            slotTriple = slot * 3;
+            entryOffset = slotTriple * 4;
+            slot += 1;
+            slotCopy = slotTriple;
+            if (*(racerBufferParamA + entryOffset) == (keyA & 0xFF) &&
+                *(racerBufferParamB + entryOffset) == (keyB & 0xFF)) {
                 __base_D_800B2DA8 = racerBufferAddrA;
-                return *(s32 *)(__base_D_800B2DA8 + temp_v1 +
-                                *(racerBufferDirty + temp_v1) * 4);
+                return *(s32 *)(__base_D_800B2DA8 + entryOffset +
+                                *(racerBufferDirty + entryOffset) * 4);
             }
-        } while (var_a2 < raceObjectCount);
+        } while (slot < raceObjectCount);
     }
     return 0;
 }
