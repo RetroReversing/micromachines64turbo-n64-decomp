@@ -6,7 +6,7 @@ typedef struct { u16 f0; u8 pad[14]; } Slot_800BDBA0;
 extern Slot_800BDBA0 gMissileTrackTable[];
 extern char D_800BDBA4[];
 extern char D_800BDBAC[];
-extern s32 D_800BDEC0;
+extern s32 missileTrackCount;
 extern char D_800BDEC8[];
 typedef struct { s32 f0; u8 pad[12]; } Slot_800BDED4;
 extern Slot_800BDED4 D_800BDED4[];
@@ -35,7 +35,7 @@ void resetSoundTriggers(void) {
     activeTriggerList = 0;
     if ((altSoundMode == 0) && (*((u8 *) ((s8 *) gameState + 0x74)) != 0)) {
         index = 0;
-        if (D_800BDEC0 > 0) {
+        if (missileTrackCount > 0) {
             do {
                 offset = index * 0x10;
                 entry = (void *) (offset + D_800BDBA4);
@@ -65,7 +65,7 @@ void resetSoundTriggers(void) {
                     startSoundTrigger(soundId & 0xFFFF, &triggerArgs, *(s32 *) ((s8 *) D_800BDBAC + (index << 4)), index);
                 }
                 index += 1;
-            } while (index < D_800BDEC0);
+            } while (index < missileTrackCount);
         }
     }
     sideMarkerCount = 0;

@@ -21,8 +21,8 @@ void *createTrackMarkerObject(u16, s16 *, s16 *, s16 *);      /* extern */
 s32 func_80047780(u8 *, s32);                  /* extern */
 M2C_UNK func_800477C8(s16 *, u8 *, M2C_UNK);        /* extern */
 s32 allocRecordGrid(s32, s32);                        /* extern */
-M2C_UNK func_800671E0(M2C_UNK, u16 *, s16 *);       /* extern */
-M2C_UNK func_80068C90(u16, s16 *, s16 *);           /* extern */
+M2C_UNK initTrackObject(M2C_UNK, u16 *, s16 *);       /* extern */
+M2C_UNK addMissileTrackEntry(u16, s16 *, s16 *);           /* extern */
 s32 func_8012C9E0(s32, s32);                        /* extern */
 s16 *func_8012D90C();                               /* extern */
 extern s32 raceHudPage;
@@ -439,7 +439,7 @@ room_byte:
                         if (D_800BD914 != 0) {
                             *pos -= 0x4B;
                             var_s2_7 = temp_s2_22 + 2;
-                            func_800671E0(0, pos - 2, var_s4);
+                            initTrackObject(0, pos - 2, var_s4);
                             var_s2_7 += 2;
                         } else {
                             goto block_45;
@@ -499,7 +499,7 @@ next_object:
                     M2C_FIELD(&D_800B2D10, s16 *, 2) = func_80047780((s8 *)&D_800B2D10 + 2, 2);
                     M2C_FIELD(&D_800B2D10, s16 *, 4) = func_80047780(&D_800B2D10 + 2, 2);
                     var_s2_3 = temp_s2_26 + 8;
-                    func_80068C90((u16) sp22, &D_800B2D10, var_s4);
+                    addMissileTrackEntry((u16) sp22, &D_800B2D10, var_s4);
                     var_s3_4 += 1;
                 } while (var_s3_4 < (s32) (u16) sp20);
             }
