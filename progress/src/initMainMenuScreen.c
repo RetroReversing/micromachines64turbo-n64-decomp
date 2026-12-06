@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK startMenuAnim(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
 M2C_UNK initHudPanel(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
 M2C_UNK copyString(M2C_UNK *, s32);              /* extern */
-M2C_UNK func_8005991C();                            /* extern */
+M2C_UNK clearMenuConfirmFlag();                            /* extern */
 M2C_UNK setHudText(s32, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK startMenuTransition(M2C_UNK, M2C_UNK);            /* extern */
 s32 getHudString(M2C_UNK);                         /* extern */
@@ -40,7 +40,7 @@ extern M2C_UNK D_80125568;
 
     prevPadPressed = 0xFFFF;
     entryIndex = 0;
-    func_8005991C();
+    clearMenuConfirmFlag();
     localPlayerSlot = 0;
     copyString(&menuItemCursors, getHudString(0x23));
     copyString(&D_801254C8, getHudString(0x24));
