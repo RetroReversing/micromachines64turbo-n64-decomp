@@ -1,6 +1,6 @@
 s32 checkPadState();                                /* extern */
 
-s32 getPadSlotSelection(void) {
+/* Maps the controller state from checkPadState to the slot-selection code used by resolveSlotSelection. */ s32 getPadSlotSelection(void) {
     switch (checkPadState()) {
         case 0:
             return 2;
