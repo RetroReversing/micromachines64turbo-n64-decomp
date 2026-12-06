@@ -60,7 +60,7 @@ extern s32   osPfsChecker(OSPfs *pfs);
 /* Initialises the controller pak on a channel: reads the pak ID block (page 1),
  * checks its checksums and repairs the ID when they are bad, fills in the pfs
  * layout (banks, inode and directory tables), then reads the label (page 7). */
-s32 osPfsInitPak(OSMesgQueue* queue, OSPfs* pfs, int channel) {
+/* Initialises the controller pak on a channel: reads the pak ID block (page 1), checks or repairs it, fills in the pfs layout, then reads the label (page 7). */ s32 osPfsInitPak(OSMesgQueue* queue, OSPfs* pfs, int channel) {
 
     s32 ret = 0;
     u16 sum;
