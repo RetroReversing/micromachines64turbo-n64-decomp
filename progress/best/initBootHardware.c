@@ -47,7 +47,7 @@ extern s32 D_BFF00000;
 extern s32 D_BFF00004;
 extern s32 func_8007F720;
 
-void func_800841F0(void) {
+void initBootHardware(void) {
     s32 t_gk;
     s32 sp10;
     u32 sp14;
