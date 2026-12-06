@@ -1,0 +1,16 @@
+s32 loadAssetPairToSlot();
+s32 func_800449BC();
+extern s32 dmaHeapTop;
+extern s32 sceneHeapBase;
+extern s32 dmaHeapFree;
+extern char ramHeapEnd[];
+
+/* Moves the DMA heap top to just past sceneHeapBase (8-byte aligned), loads the asset pair into the given slot, then records the DMA space left before the RAM heap end. */
+void resetSceneHeapAndLoadAssets(s32 slot, s32 assetId) {
+    s32 x;
+    x = (sceneHeapBase + 7) & ~7;
+    x = (func_800449BC(x) + 7) & ~7;
+    dmaHeapTop = x;
+    loadAssetPairToSlot(slot, assetId);
+    dmaHeapFree = ramHeapEnd - dmaHeapTop;
+}

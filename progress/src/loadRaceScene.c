@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 typedef struct { u8 bytes[8]; } Byte8;
 
-void func_80041E88();
+void resetSceneHeapAndLoadAssets();
 void func_80043E4C();
 void func_80044A90();
 s32 spawnSceneObject();
@@ -45,7 +45,7 @@ extern s16 D_8025A7D0;
     func_80044A90();
     raceObjectCount = 1;
     courseId = (s16)courseId;
-    func_80041E88(courseId, 3);
+    resetSceneHeapAndLoadAssets(courseId, 3);
     {
         u8 *state = gameState;
         u8 *playerEntry = state + localPlayerSlot * 0x10;
