@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -15,11 +14,11 @@ extern f32 m2c_fbits;
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
-
-M2C_UNK setRacePlaceHudEntry();              /* extern */
+M2C_UNK setRacePlaceHudEntry();
 extern void *raceHudBase;
 
-/* Selects the race HUD page and starts its 120-frame timer, clearing the timer when the place HUD is showing the final-lap state. */ void setRaceHudPage(s8 page) {
+/* Sets the race HUD page and restarts its 120-frame timer; the timer is cleared again in one HUD state. */
+void setRaceHudPage(s8 page) {
     M2C_FIELD(raceHudBase, s8 *, 0x528) = page;
     M2C_FIELD(raceHudBase, s32 *, 0x524) = 0x78;
     setRacePlaceHudEntry();
