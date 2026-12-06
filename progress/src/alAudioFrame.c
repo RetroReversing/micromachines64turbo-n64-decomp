@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,62 +11,93 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
+typedef struct AlResampler {
+    s32 unk00;
+    void *(*buildFrame)(void *, s16 *, s32, s32, void *); /* +4 */
+    void (*setBuffer)(void *, s32, s32);                  /* +8 */
+} AlResampler;
+
+typedef struct AlTimedVoice {
+    s32 unk00;
+    s32 unk04;
+    s32 (*getSamples)(struct AlTimedVoice *); /* +8 */
+    s32 unk0C;
+    s32 samplesOut;                           /* +10 */
+} AlTimedVoice;
+
+typedef struct AlSynth {
+    s32 running;               /* +00: nonzero while audio is active */
+    s32 pad04[6];
+    s32 clockAligned;          /* +1C: sample clock, kept on 16-sample steps */
+    s32 sampleCount;           /* +20: samples already written to the command list */
+    s32 pad24[5];
+    AlResampler *resampler;    /* +38 */
+    s32 pad3C[2];
+    s32 rateScale;             /* +44: converts time to sample counts */
+    s32 maxBlock;              /* +48: largest sample block per command */
+} AlSynth;
+
+typedef struct {
+    s32 w0;
+    s32 w1;
+} AudioCmd;
+
 s32 __nextSampleTime();       /* extern */
-M2C_UNK _collectPVoices(s32 *);                       /* extern */
-s32 _timeToSamplesNoRound(s32 *, s32);                      /* extern */
+void _collectPVoices(AlSynth *);                       /* extern */
+s32 _timeToSamplesNoRound(AlSynth *, s32);             /* extern */
 extern s32 *D_8009A700;
 
-typedef struct { int value; } __repair_field_0;
-typedef struct { unsigned char pad[28]; int value; } __repair_field_1C;
-void *alAudioFrame(void *arg0, s32 *arg1, s32 arg2, s32 arg3) {
-    void *sp18;
-    s16 sp1C;
-    s32 *temp_s2;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 var_s1;
-    s32 var_s3;
-    s32 var_s5;
-    void *temp_s0;
-    void *var_s4;
+/* Appends audio commands for up to samplesNeeded samples to cmdList, writes the
+ * command count to *cmdLenOut, and returns the position after the last command. */
+void *alAudioFrame(void *cmdList, s32 *cmdLenOut, s32 outAddr, s32 samplesNeeded) {
+    AlSynth *synth;
+    AlTimedVoice *timed;
+    AlResampler *resampler;
+    void *cmd;
+    s16 resultFlags;
+    s32 now;
+    s32 nextTime;
+    s32 chunk;
+    s32 samplesLeft;
+    s32 curAddr;
 
-    temp_s2 = D_8009A700;
-    var_s3 = arg3;
-    var_s4 = arg0;
-    var_s5 = arg2;
-    sp1C = 0;
-    if (((__repair_field_0 *)temp_s2)->value == 0) {
-        *arg1 = 0;
+    synth = (AlSynth *)D_8009A700;
+    samplesLeft = samplesNeeded;
+    cmd = cmdList;
+    curAddr = outAddr;
+    resultFlags = 0;
+    if (synth->running == 0) {
+        *cmdLenOut = 0;
     } else {
-        temp_v0 = __nextSampleTime(temp_s2, &sp18);
-        ((__repair_field_1C *)temp_s2)->value = temp_v0;
-        if ((temp_v0 - M2C_FIELD(temp_s2, s32 *, 0x20)) < var_s3) {
+        now = __nextSampleTime(synth, &timed);
+        synth->clockAligned = now;
+        if ((now - synth->sampleCount) < samplesLeft) {
             do {
-                ((__repair_field_1C *)temp_s2)->value = (s32) (((__repair_field_1C *)temp_s2)->value & ~0xF);
-                M2C_FIELD(sp18, s32 *, 0x10) = (s32) (M2C_FIELD(sp18, s32 *, 0x10) + _timeToSamplesNoRound(temp_s2, M2C_FIELD(sp18, s32 (**)(void *), 8)(sp18)));
-                temp_v0_2 = __nextSampleTime(temp_s2, &sp18, sp18);
-                ((__repair_field_1C *)temp_s2)->value = temp_v0_2;
-            } while ((temp_v0_2 - M2C_FIELD(temp_s2, s32 *, 0x20)) < var_s3);
+                synth->clockAligned = (s32)(synth->clockAligned & ~0xF);
+                timed->samplesOut = (s32)(timed->samplesOut + _timeToSamplesNoRound(synth, timed->getSamples(timed)));
+                nextTime = __nextSampleTime(synth, &timed, timed);
+                synth->clockAligned = nextTime;
+            } while ((nextTime - synth->sampleCount) < samplesLeft);
         }
-        ((__repair_field_1C *)temp_s2)->value = (s32) (((__repair_field_1C *)temp_s2)->value & ~0xF);
-        if (var_s3 > 0) {
+        synth->clockAligned = (s32)(synth->clockAligned & ~0xF);
+        if (samplesLeft > 0) {
             do {
-                var_s1 = M2C_FIELD(temp_s2, s32 *, 0x48);
-                if (var_s3 < var_s1) {
-                    var_s1 = var_s3;
+                chunk = synth->maxBlock;
+                if (samplesLeft < chunk) {
+                    chunk = samplesLeft;
                 }
-                ((__repair_field_0 *)var_s4)->value = 0x07000000;
-                M2C_FIELD(var_s4, s32 *, 4) = 0;
-                temp_s0 = M2C_FIELD(temp_s2, M2C_UNK **, 0x38);
-                M2C_FIELD(temp_s0, M2C_UNK (**)(void *, M2C_UNK, s32), 8)(temp_s0, 6, var_s5);
-                var_s3 -= var_s1;
-                var_s4 = M2C_FIELD(temp_s0, void *(**)(void *, s16 *, s32, s32, void *), 4)(temp_s0, &sp1C, var_s1, M2C_FIELD(temp_s2, s32 *, 0x20), var_s4 + 8);
-                var_s5 += var_s1 * 4;
-                M2C_FIELD(temp_s2, s32 *, 0x20) = (s32) (M2C_FIELD(temp_s2, s32 *, 0x20) + var_s1);
-            } while (var_s3 > 0);
+                ((AudioCmd *)cmd)->w0 = 0x07000000;
+                ((AudioCmd *)cmd)->w1 = 0;
+                resampler = synth->resampler;
+                resampler->setBuffer(resampler, 6, curAddr);
+                samplesLeft -= chunk;
+                cmd = resampler->buildFrame(resampler, &resultFlags, chunk, synth->sampleCount, cmd + 8);
+                curAddr += chunk * 4;
+                synth->sampleCount = synth->sampleCount + chunk;
+            } while (samplesLeft > 0);
         }
-        *arg1 = (s32) (var_s4 - arg0) >> 3;
-        _collectPVoices(temp_s2);
+        *cmdLenOut = (s32)(cmd - cmdList) >> 3;
+        _collectPVoices(synth);
     }
-    return var_s4;
+    return cmd;
 }
