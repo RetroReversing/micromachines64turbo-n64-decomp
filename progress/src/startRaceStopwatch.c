@@ -17,7 +17,7 @@ extern M2C_UNK raceStopwatch;
 extern s8 gTimeBaseCaptured;
 extern s8 raceStopwatchRunning;
 
-void startRaceStopwatch(void) {
+/* Captures the current timer into the race stopwatch, marks it running, and clears the time-base flag. */ void startRaceStopwatch(void) {
     captureTimerValue(&raceStopwatch);
     raceStopwatchRunning = 1;
     gTimeBaseCaptured = 0;
