@@ -9,27 +9,29 @@ typedef struct {
 extern Outer *gameState;
 extern u8 slotEntryPresent[], slotEntryId3[], slotEntryId0[], slotEntryId1[], slotEntryId2[], slotMenuIndex[];
 extern s8 slotEntryCount[];
-void refreshSlotEntryFlags(void) {
-    s32 initial = slotMenuIndex[0] * 0x134;
-    s8 i = 0;
-    s8 count = slotEntryCount[initial];
 
-    if (count > 0) do {
-        s8 j;
+/* Recomputes slotEntryPresent for the current slot-menu group: an entry is present when a live game item matches its four id bytes and has its flag set. */
+void refreshSlotEntryFlags(void) {
+    s32 groupBase = slotMenuIndex[0] * 0x134;
+    s8 entryIdx = 0;
+    s8 entryCount = slotEntryCount[groupBase];
+
+    if (entryCount > 0) do {
+        s8 itemIdx;
         {
-            s32 k = i * 15;
-            k += slotMenuIndex[0] * 0x134;
-            slotEntryPresent[k] = 0;
+            s32 entryPos = entryIdx * 15;
+            entryPos += slotMenuIndex[0] * 0x134;
+            slotEntryPresent[entryPos] = 0;
         }
-        for (j = 0; j < ((u8 *)gameState)[0x84]; j++) {
-            s32 k = i * 15 + slotMenuIndex[0] * 0x134;
-            Outer *saved = gameState;
-            u8 *base = (u8 *)saved + j * 5;
-            if (slotEntryId0[k] == base[0x2929] && slotEntryId1[k] == base[0x292A] && slotEntryId2[k] == base[0x292B] && slotEntryId3[k] == base[0x292C] && saved->items[j].f) {
-                slotEntryPresent[k] = 1;
+        for (itemIdx = 0; itemIdx < ((u8 *)gameState)[0x84]; itemIdx++) {
+            s32 entryPos = entryIdx * 15 + slotMenuIndex[0] * 0x134;
+            Outer *state = gameState;
+            u8 *itemBytes = (u8 *)state + itemIdx * 5;
+            if (slotEntryId0[entryPos] == itemBytes[0x2929] && slotEntryId1[entryPos] == itemBytes[0x292A] && slotEntryId2[entryPos] == itemBytes[0x292B] && slotEntryId3[entryPos] == itemBytes[0x292C] && state->items[itemIdx].f) {
+                slotEntryPresent[entryPos] = 1;
                 break;
             }
         }
-        i++;
-    } while (i < count);
+        entryIdx++;
+    } while (entryIdx < entryCount);
 }
