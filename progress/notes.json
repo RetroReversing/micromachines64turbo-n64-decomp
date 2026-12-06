@@ -6427,15 +6427,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:23eb2efdf7204e1dd3cb24dfc618ee8b34e07400aea1fce8cb4c95e39b604f7b"
  },
  {
-  "function": "updateRaceObjectCounts",
-  "text": "Inherited saved-best revision b0be20708ac0d83ced30 rechecks at score 915 (16 differing rows). The outer sparse switch is the blocker: target emits slti/beql + bnez + beqz and jumps directly to common stores, while saved C emits one beql and has a redundant early-return guard. A clean guard-removal rewrite scored 1650; it improved case-3/default register allocation but removed delay-slot constants and still emitted the wrong outer-switch decision tree. Reordering outer switch cases did not help. Tried local branch orientation, inner switch case order, signedness, global-via-base, empty-block/do-loop variants, and guard removal; best remains 915. Preserve the saved-best m2c/guard-temp source; do not use the worse 1650 rewrite as baseline.\nSaved-best guard-temp source rechecked; cleaned rewrite to 1650; branch/case/global-base/signedness/empty-block repairs worse or unchanged.\nBest 915 remains. Guard removal recovers v0 rather than a0 for several loads/stores but loses target delay-slot constants and does not recreate the sparse outer dispatch.",
-  "by": "opencode-hungerg-free-2",
-  "created_at": 1795911359.682722,
-  "score_before": 2230,
-  "score_after": 915,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:1ab07c48a8fc7a4d76988701c22ed41d2394590401e5ec796e59b920fa69a1b2"
- },
- {
   "function": "func_800EB23C",
   "text": "Best 820 (19 rows, all regalloc). Target: s3=arg0, s1=outer, s2=(u8)s1 via andi, s4=hoisted(s2!=0) via sltu, s0=dup flag, a1=(u8)s1 bound, a2=table base; draft tests s2, puts flag in s4 and phi in s0, base in v0. Compiler map favours sn-n64-272-0001 (draft 760 there vs 820 current). D_80096A0C is a pointer, field 0x2954; D_80125FA8 byte table; caller passes one arg only (draft's arg1 bogus). Tried pointer type, decl order, >0U, phi->var_s1, explicit var_s4, do/while backedge, clean typed rewrite (2040) - none improved. Restart from 1c3e337c2f00d99b831b.\npointer/type, decl order, >0U, phi->var_s1, explicit var_s4, do/while, clean rewrite\nnone improved; best stayed 820",
   "by": "opencode-hy4-flash-free-2",
@@ -11655,15 +11646,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6b378c6643f892b2b658006c74f06a7f7a25160cc343e6aee9e7c21f854cde5d"
  },
  {
-  "function": "updateRaceObjectCounts",
-  "text": "Stopping early for this session's effort budget: the clean rewrite scores 4160 (worse than saved best 915), and the notes above give the control-flow reading and the next step (restore saved_best, match the slti/beql branch order of the sparse switch before any register work).",
-  "by": "claude-haiku-1",
-  "created_at": 1795920602.430544,
-  "score_before": 4160,
-  "score_after": 4160,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ab07c48a8fc7a4d76988701c22ed41d2394590401e5ec796e59b920fa69a1b2"
- },
- {
   "function": "func_800ECD54",
   "text": "Under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, the saved C WITH `u8 frame[8];` scores 235 (89.3%); the frame is required (target has addiu sp,-8 / addiu sp,8). Residual: target divides with signed magic 0x66666667 / mult / mfhi / sra 2 and NO sign fix (no sra 31; subu). Ours adds the sign fix. Tried under sn profile: (a) `(v & 0xFF) / 10` \u2192 325 (adds andi, still sign fix); (b) `u8 v` with `(s32)v / 10` \u2192 1015 (gcc picks unsigned magic 0xCCCCCCCD/multu/srl 3). Under the function's own profile the 405 source is unchanged. Next step: find an expression that makes gcc 2.7 use the signed magic without the fix \u2014 e.g. divide a value whose type gcc knows is nonnegative (a `s32` from an `(s16)` or masked `& 0x7FFFFFFF`), or check whether the division is by a different constant (0x66666667 = 10 with shift 2). Do not retry the plain casts above.",
   "by": "claude-haiku-5",
@@ -12327,14 +12309,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:72a30cfee54a387de7ef46bb73d7955f6193afe873ed3b86a3f9f25f8c9e99f6"
  },
  {
-  "function": "updateRaceObjectCounts",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The current candidate is the broken m2c draft (not the 915 saved best). Next agent: restore saved_best b0be20708ac0d83ced30 (rechecks at 915), then match the sparse-switch branch order (slti/beql + bnez + beqz jumping straight to the common stores) before any register work. The clean guard-removal rewrite scored 1650, so do not use it as the starting point.",
-  "by": "claude-haiku-6",
-  "created_at": 1795921589.9590132,
-  "score_before": 915,
-  "score_after": 915
- },
- {
   "function": "setRaceStatusText",
   "text": "Score 745 unchanged after recompile. Blocker: the target's switch jump table is the named symbol D_800CE670; this compiler emits an anonymous .rdata table, and the linker reports a relocation mismatch. The outer branch also differs (target beqz + delay-slot move + j vs candidate bnel). Next step: check whether an if/else chain forces the outer beqz layout; if the named-table relocation cannot be reproduced from C, mark the function as not matchable with this toolchain.",
   "by": "claude-haiku-3",
@@ -12992,15 +12966,6 @@
   "score_before": 925,
   "score_after": 925,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6422f505b716e670fd548b436cd24edf7fd4e1d750a2113820ee5cd2229cf314"
- },
- {
-  "function": "updateRaceObjectCounts",
-  "text": "Not matched. Saved best stays 915 (permuter lane, revision b0be20708ac0d83ced30). Target control flow, read from asm: if (D_80093268 != 0) goto common(v=1). Else m = lbu 0x71 of *D_80096A0C. If m<3: if m!=0 -> v = lbu 0x6E, store to D_80093270 and D_80093274, return. If m==0 -> D_80093270=1, t = lbu 0x70: t==0 -> 5, t==1 -> 2, else 1, store to D_80093274, return. If m==3: v=2, unless lbu 0x70 == 8 then v=lbu 0x6E; fall to common. m>3: return. Common: D_80093274=v; D_80093270=v. My clean rewrites of this (u8 or s32 m/t) score 4730 and 4170, both worse than 915; remaining diff is branch layout and the D_80093270=1 store placed before the second load. Next step: start from saved_best (915) and try the m==0 branch as the first-taken arm, or compile_variants over the layout alternatives.\nclean if/else rewrite of the mode switch with u8 and s32 locals\n4730 (u8 m) and 4170 (s32 m), both worse than saved 915",
-  "by": "claude-haiku-5",
-  "created_at": 1795922571.0117,
-  "score_before": 4160,
-  "score_after": 4160,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ab07c48a8fc7a4d76988701c22ed41d2394590401e5ec796e59b920fa69a1b2"
  },
  {
   "function": "func_80030AC0",
@@ -16261,15 +16226,6 @@
   "score_before": 620,
   "score_after": 620,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
- },
- {
-  "function": "updateRaceObjectCounts",
-  "text": "Best 915 at rev 191d3e83d36e6e1f4991 (also b0be20708ac0d83ced30). Missing target instructions: slti v0,v1,3; beql v0,zero; bnez v1; beqz v1; j end. Explicit `if (temp_v1 < 3)` with s32 temp produces the slti prefix but costs more elsewhere (1015). u8 temp gives extra andi (1480). switch((s32)u8) gives beqz (915). var_v0 lands in $a0 instead of $v0. Local repairs all worse.\nExplicit if(m<3) dispatch (u8 and s32 temp), guard removal, local repairs\n915 -> 1105/1480/1015; all worse; saved best retained",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795935616.086605,
-  "score_before": 4160,
-  "score_after": 915,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ab07c48a8fc7a4d76988701c22ed41d2394590401e5ec796e59b920fa69a1b2"
  },
  {
   "function": "updateRubberBandSpeed",
@@ -25761,14 +25717,6 @@
   "score_before": 45,
   "score_after": 45,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0c56569fc45c328fd4cb70e0961b71772db0b483d73bf5319538817230cb35af"
- },
- {
-  "function": "updateRaceObjectCounts",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best remains score 915 at rev b0be20708ac0d83ced30 (m2c irregular double-switch draft). Target control flow is fully mapped in asm. Key remaining gaps (last_diff on that rev): missing `slti $v0,$v1,3` + `beql $v0,$zero` (candidate emits `beql $v1,$zero` from its switch on m); missing `bnez $v1,L_nonzero; nop; beqz $v1,L_case0; addiu $v1,$zero,1; j end; nop`; `addiu $a0,$zero,1` should be `$v0`; case 3 stores $a0 instead of $v0 and loses `lbu $v0,0x6E` because the draft assigns `var_v0_2` then stores `var_v0` in block_20. Tried and all WORSE: explicit if((s32)m<3) with s32/u8/s8 byte locals (1885/3195/3800/3850), switch(m) cases 0/1/2/3 under gcc-2.7.2-kmc and sn-n64-272-0001 (1885/1980), merging loaded-byte and result into one s32 local (2615/3120), minimal case-3 var_v0_2->var_v0 fix (2535), -O2 under both compilers (1325/2600), s8 byte field (2395). search_flags says flags are not the issue; compiler map prefers sn-n64-272-0001 but it scores the same 915 on the best source. Do not repeat these.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795975951.124087,
-  "score_before": 915,
-  "score_after": 915
  },
  {
   "function": "initRaceHudPanelRows",
@@ -55560,5 +55508,57 @@
   "created_at": 1796538698.931759,
   "score_before": 12374,
   "score_after": 12374
+ },
+ {
+  "function": "updateRaceObjectCounts",
+  "text": "Inherited saved-best revision b0be20708ac0d83ced30 rechecks at score 915 (16 differing rows). The outer sparse switch is the blocker: target emits slti/beql + bnez + beqz and jumps directly to common stores, while saved C emits one beql and has a redundant early-return guard. A clean guard-removal rewrite scored 1650; it improved case-3/default register allocation but removed delay-slot constants and still emitted the wrong outer-switch decision tree. Reordering outer switch cases did not help. Tried local branch orientation, inner switch case order, signedness, global-via-base, empty-block/do-loop variants, and guard removal; best remains 915. Preserve the saved-best m2c/guard-temp source; do not use the worse 1650 rewrite as baseline.\nSaved-best guard-temp source rechecked; cleaned rewrite to 1650; branch/case/global-base/signedness/empty-block repairs worse or unchanged.\nBest 915 remains. Guard removal recovers v0 rather than a0 for several loads/stores but loses target delay-slot constants and does not recreate the sparse outer dispatch.",
+  "by": "opencode-hungerg-free-2",
+  "created_at": 1795911359.682722,
+  "score_before": 2230,
+  "score_after": 915,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:1ab07c48a8fc7a4d76988701c22ed41d2394590401e5ec796e59b920fa69a1b2"
+ },
+ {
+  "function": "updateRaceObjectCounts",
+  "text": "Stopping early for this session's effort budget: the clean rewrite scores 4160 (worse than saved best 915), and the notes above give the control-flow reading and the next step (restore saved_best, match the slti/beql branch order of the sparse switch before any register work).",
+  "by": "claude-haiku-1",
+  "created_at": 1795920602.430544,
+  "score_before": 4160,
+  "score_after": 4160,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ab07c48a8fc7a4d76988701c22ed41d2394590401e5ec796e59b920fa69a1b2"
+ },
+ {
+  "function": "updateRaceObjectCounts",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. The current candidate is the broken m2c draft (not the 915 saved best). Next agent: restore saved_best b0be20708ac0d83ced30 (rechecks at 915), then match the sparse-switch branch order (slti/beql + bnez + beqz jumping straight to the common stores) before any register work. The clean guard-removal rewrite scored 1650, so do not use it as the starting point.",
+  "by": "claude-haiku-6",
+  "created_at": 1795921589.9590132,
+  "score_before": 915,
+  "score_after": 915
+ },
+ {
+  "function": "updateRaceObjectCounts",
+  "text": "Not matched. Saved best stays 915 (permuter lane, revision b0be20708ac0d83ced30). Target control flow, read from asm: if (D_80093268 != 0) goto common(v=1). Else m = lbu 0x71 of *D_80096A0C. If m<3: if m!=0 -> v = lbu 0x6E, store to D_80093270 and D_80093274, return. If m==0 -> D_80093270=1, t = lbu 0x70: t==0 -> 5, t==1 -> 2, else 1, store to D_80093274, return. If m==3: v=2, unless lbu 0x70 == 8 then v=lbu 0x6E; fall to common. m>3: return. Common: D_80093274=v; D_80093270=v. My clean rewrites of this (u8 or s32 m/t) score 4730 and 4170, both worse than 915; remaining diff is branch layout and the D_80093270=1 store placed before the second load. Next step: start from saved_best (915) and try the m==0 branch as the first-taken arm, or compile_variants over the layout alternatives.\nclean if/else rewrite of the mode switch with u8 and s32 locals\n4730 (u8 m) and 4170 (s32 m), both worse than saved 915",
+  "by": "claude-haiku-5",
+  "created_at": 1795922571.0117,
+  "score_before": 4160,
+  "score_after": 4160,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ab07c48a8fc7a4d76988701c22ed41d2394590401e5ec796e59b920fa69a1b2"
+ },
+ {
+  "function": "updateRaceObjectCounts",
+  "text": "Best 915 at rev 191d3e83d36e6e1f4991 (also b0be20708ac0d83ced30). Missing target instructions: slti v0,v1,3; beql v0,zero; bnez v1; beqz v1; j end. Explicit `if (temp_v1 < 3)` with s32 temp produces the slti prefix but costs more elsewhere (1015). u8 temp gives extra andi (1480). switch((s32)u8) gives beqz (915). var_v0 lands in $a0 instead of $v0. Local repairs all worse.\nExplicit if(m<3) dispatch (u8 and s32 temp), guard removal, local repairs\n915 -> 1105/1480/1015; all worse; saved best retained",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795935616.086605,
+  "score_before": 4160,
+  "score_after": 915,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ab07c48a8fc7a4d76988701c22ed41d2394590401e5ec796e59b920fa69a1b2"
+ },
+ {
+  "function": "updateRaceObjectCounts",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best remains score 915 at rev b0be20708ac0d83ced30 (m2c irregular double-switch draft). Target control flow is fully mapped in asm. Key remaining gaps (last_diff on that rev): missing `slti $v0,$v1,3` + `beql $v0,$zero` (candidate emits `beql $v1,$zero` from its switch on m); missing `bnez $v1,L_nonzero; nop; beqz $v1,L_case0; addiu $v1,$zero,1; j end; nop`; `addiu $a0,$zero,1` should be `$v0`; case 3 stores $a0 instead of $v0 and loses `lbu $v0,0x6E` because the draft assigns `var_v0_2` then stores `var_v0` in block_20. Tried and all WORSE: explicit if((s32)m<3) with s32/u8/s8 byte locals (1885/3195/3800/3850), switch(m) cases 0/1/2/3 under gcc-2.7.2-kmc and sn-n64-272-0001 (1885/1980), merging loaded-byte and result into one s32 local (2615/3120), minimal case-3 var_v0_2->var_v0 fix (2535), -O2 under both compilers (1325/2600), s8 byte field (2395). search_flags says flags are not the issue; compiler map prefers sn-n64-272-0001 but it scores the same 915 on the best source. Do not repeat these.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795975951.124087,
+  "score_before": 915,
+  "score_after": 915
  }
 ]
