@@ -10,7 +10,7 @@ s32 allocSlotAssetBuffer();
 s32 loadAssetTableFromRom();
 u32 *heapAlloc();
 s32 popDmaHeapBlock();
-s32 func_800E6270();
+s32 getDmaHeapCursor();
 extern char D_20575F0[];
 extern char romOverlayDataEnd[];
 extern s32 dmaRamBase;
@@ -53,13 +53,13 @@ extern s32 gTrackDataBase;
     loadRomBlockToHeap(&heapCursor, &sHudBufferBase);
     if (gSoundTableMode == 5) {
         blockPtr = loadRaceHudPage();
-        popDmaHeapBlock(func_800E6270(1) - (blockPtr += sHudBufferBase));
+        popDmaHeapBlock(getDmaHeapCursor(1) - (blockPtr += sHudBufferBase));
     }
     heapCursor = (heapCursor + 0xF) & ~0xF;
     loadRomBlockToHeap(&heapCursor, &gRecordTable);
     if (gSoundTableMode == 5) {
         blockPtr = loadRaceHudPageAlt();
-        popDmaHeapBlock(func_800E6270(1) - (blockPtr += gRecordTable));
+        popDmaHeapBlock(getDmaHeapCursor(1) - (blockPtr += gRecordTable));
     }
     for (blockIndex = 0; blockIndex < gRecordCount; blockIndex++) {
         initHudSlotEntry(blockIndex);
@@ -70,7 +70,7 @@ extern s32 gTrackDataBase;
     func_80043928(blockPtr, heapCursor, blockSize);
     blockPtr -= (heapCursor - gTrackDataBase);
     D_80094254 = blockPtr;
-    D_80094258 = func_800E6270(1);
+    D_80094258 = getDmaHeapCursor(1);
     blockSize = getOverlayDataAddress(0);
     heapCursor = ((u32)D_20575F0 & 0xFFFFFF) + (u32)romOverlayDataEnd;
     blockSize -= heapCursor;

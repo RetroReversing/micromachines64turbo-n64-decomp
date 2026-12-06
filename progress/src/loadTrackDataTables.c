@@ -18,7 +18,7 @@ s32 loadRomBlockToHeap(s32 *, s32 *);                /* extern */
 s32 func_80043928(s32 *, s32, s32);             /* extern */
 s32 *heapAlloc(s32, s32);                   /* extern */
 s32 popDmaHeapBlock(s32);                         /* extern */
-s32 func_800E6270(s32);                         /* extern */
+s32 getDmaHeapCursor(s32);                         /* extern */
 extern s32 gTrackGridStream;
 extern s32 *gTrackGridSelect;
 extern s32 gTrackGridCursor;
@@ -60,6 +60,6 @@ extern s32 *D_800B2F50;
     loadRomBlockToHeap(&dataCursor, &gTrackGridStream);
     gTrackGridCursor = gTrackGridStream + 0xB;
     loadTrackGrids();
-    popDmaHeapBlock((s32)func_800E6270(0) - (s32)gTrackGridSelect);
+    popDmaHeapBlock((s32)getDmaHeapCursor(0) - (s32)gTrackGridSelect);
     gTrackDataEnd = dataCursor;
 }
