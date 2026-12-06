@@ -3,7 +3,7 @@ s32 setRacerEngineSound(void *, s32);
 s32 func_80047588(s32);
 s32 setObjectSize(void *, s16, s16);
 s32 dispatchRacerEffectState(void *);
-s32 func_8007046C(void *);
+s32 startActorEventSequence(void *);
 s32 func_80071BD0(void *);
 s32 func_800D3724(void *);
 s32 updateRacerTrackProbes(s32 *, s32);
@@ -46,7 +46,7 @@ unsigned long setupRaceObject(void *arg0, u32 arg1)
     {
       func_80071BD0(arg0);
       dispatchRacerEffectState(arg0);
-      func_8007046C(arg0);
+      startActorEventSequence(arg0);
       *((s8 *) (((u8 *) arg0) + 0x260)) = 0;
       *((s16 *) (((u8 *) arg0) + 0x258)) = 0x41;
     }
@@ -62,7 +62,7 @@ unsigned long setupRaceObject(void *arg0, u32 arg1)
     {
       func_80071BD0(arg0);
       dispatchRacerEffectState(arg0);
-      func_8007046C(arg0);
+      startActorEventSequence(arg0);
       *((s8 *) (((u8 *) arg0) + 0x260)) = 0;
       *((s16 *) (((u8 *) arg0) + 0x258)) = 0x32;
     }

@@ -17,7 +17,7 @@ s32 initEventObject(void *);                 /* extern */
 s32 initRacerEventObjects(void);                    /* extern */
 s32 advanceEventTimer(void *);                 /* extern */
 s32 advanceRacerEventObjects(void);                    /* extern */
-s32 func_8007046C(void *);                 /* extern */
+s32 startActorEventSequence(void *);                 /* extern */
 s32 func_80070548(void *);                 /* extern */
 s32 func_80070A5C(void *);                 /* extern */
 s32 startRacerSceneEvent(void *);                 /* extern */
@@ -59,7 +59,7 @@ void dispatchTriggerEvent(void *actor, s32 triggerRec) {
             advanceEventTimer(actor);
             break;
         case 5:
-            func_8007046C(actor);
+            startActorEventSequence(actor);
             (*(u8 *)((s8 *)actor + 0x260)) = 1;
             break;
         case 6:
