@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80049884(s32 *, s16, void *);      /* extern */
+s32 buildTrackVisibilityBounds(s32 *, s16, void *);      /* extern */
 s32 func_80049A2C(void *);                      /* extern */
 s32 isObjectOffScreen(s32 *, void *);               /* extern */
 s32 func_8004A964(s32 *, s32 *, void *); /* extern */
@@ -112,7 +112,7 @@ extern s32 D_8013289C;
                     }
                     if ((D_800B37D0 != 0) && (D_800AD1D6 != 0))
                     {
-                        func_80049884(&clipPointPtrs, ((s16) clipPointCount), nearbyObject);
+                        buildTrackVisibilityBounds(&clipPointPtrs, ((s16) clipPointCount), nearbyObject);
                     }
                     visibleObjectCount += 1;
                 }

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_800B3320;
+extern void *freeBoundsNodes;
 
 void func_80049A2C(void *arg0) {
     void *var_v1;
@@ -24,7 +24,7 @@ void func_80049A2C(void *arg0) {
                 var_v1 = M2C_FIELD(var_v1, M2C_UNK **, 0x6C);
             } while (M2C_FIELD(var_v1, s32 *, 0x6C) != 0);
         }
-        M2C_FIELD(var_v1, M2C_UNK **, 0x6C) = (void *) D_800B3320;
-        D_800B3320 = arg0;
+        M2C_FIELD(var_v1, M2C_UNK **, 0x6C) = (void *) freeBoundsNodes;
+        freeBoundsNodes = arg0;
     }
 }

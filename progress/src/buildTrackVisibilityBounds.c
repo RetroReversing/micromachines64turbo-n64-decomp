@@ -1,10 +1,10 @@
 s32 updateRadarBlips();
 s32 collectTrackBounds();
 s32 expandSiblingBounds();
-extern void *D_800B3320;
+extern void *freeBoundsNodes;
 extern void *pendingObjectList;
 
-void func_80049884(s32 arg0, s16 arg1, s32 arg2) {
+void buildTrackVisibilityBounds(s32 arg0, s16 arg1, s32 arg2) {
     s16 var_s3;
     s16 var_v0;
     s32 var_v1;
@@ -23,8 +23,8 @@ void func_80049884(s32 arg0, s16 arg1, s32 arg2) {
         {
             if (*(u8 *)((s8 *)(((var_s3 * 0x18) + temp)) + 0) == 0)
             {
-                temp_s0 = D_800B3320;
-                D_800B3320 = *(s32 **)((s8 *)(temp_s0) + 0x6C);
+                temp_s0 = freeBoundsNodes;
+                freeBoundsNodes = *(s32 **)((s8 *)(temp_s0) + 0x6C);
                 *(s16 *)((s8 *)(temp_s0) + 0) = 0x2710;
                 *(s16 *)((s8 *)(temp_s0) + 2) = 0x2710;
                 *(s16 *)((s8 *)(temp_s0) + 4) = -0x2710;
