@@ -2,7 +2,7 @@ s32 findSortDepthMidpoint(void *, s32);
 s32 func_800E346C(void *, s32);
 s32 func_800E325C(void *, s16);
 f32 func_800E3368(void *);
-f32 func_800E3518(void *, f32);
+f32 limitRaceHudValue(void *, f32);
 extern u32 gNodeTableCount;
 extern u8 D_800B2D94;
 extern f64 D_800CDA00;
@@ -32,7 +32,7 @@ void queueObjectForSort(void *object)
     sortKey = findSortDepthMidpoint((void *) sortKey, func_800E346C(object, (s32) (*((s16 *) (((char *) object) + 0x2C)))));
     if (D_800B2D94 == 6)
     {
-      sortKey = (s32) func_800E3518(object, (f32) sortKey);
+      sortKey = (s32) limitRaceHudValue(object, (f32) sortKey);
     }
     *((f32 *) (((s8 *) (&sortQueueDepths)) + (sortQueueCount * 8))) = (f32) ((f64) ((f32) sortKey) + D_800CDA00);
   }
