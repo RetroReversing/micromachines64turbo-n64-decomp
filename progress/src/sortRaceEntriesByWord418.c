@@ -17,6 +17,6 @@ extern s32 raceObjectCount;
 extern s32 gameState;
 extern M2C_UNK compareRaceEntryWord418;
 
-void func_80058FE0(void) {
+/* Sorts the race entry table in gameState ascending by the word at offset 0x418 of each entry's racer. */ void sortRaceEntriesByWord418(void) {
     sortElementsByCompare(gameState + 0x2980, raceObjectCount, 0x10, &compareRaceEntryWord418);
 }

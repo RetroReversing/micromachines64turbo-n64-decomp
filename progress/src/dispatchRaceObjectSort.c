@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 M2C_UNK sortRaceEntriesByRank();                            /* extern */
-M2C_UNK func_80058FE0();                            /* extern */
+M2C_UNK sortRaceEntriesByWord418();                            /* extern */
 M2C_UNK sortRaceObjectsAlt();                            /* extern */
 extern u8 D_8009328E;
 extern void *gameState;
@@ -38,7 +38,7 @@ extern void *gameState;
     case 3:
     case 5:
     case 9:
-        func_80058FE0();
+        sortRaceEntriesByWord418();
         /* fallthrough */
     default:
         return;
