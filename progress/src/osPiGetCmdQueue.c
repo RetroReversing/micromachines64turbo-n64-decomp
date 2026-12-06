@@ -2,7 +2,7 @@
 extern s32 piDevMgrActive;
 extern s32 piDevMgrCmdQueue;
 
-s32 osPiGetCmdQueue(void) {
+/* Returns the PI manager's command queue, or 0 when the PI manager is not initialised. */ s32 osPiGetCmdQueue(void) {
     if (piDevMgrActive == 0) {
         return 0;
     }
