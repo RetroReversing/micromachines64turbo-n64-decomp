@@ -234,8 +234,8 @@ void func_8004DD60(void) {
             if (M2C_FIELD(temp_s2, u8 *, 0x23) != 0) {
 #define __repair_entry_temp_s0 temp_s0
                 temp_s7 = temp_a3 << 0x18;
-                temp_a3 = temp_s7 >> 24;
-                sp2C = var_fp & 0xFFFF;
+                temp_a3 = (s8)temp_a3;
+                sp2C = (u32)(u16)var_fp;
                 var_a0 = var_fp & 0xFFFF;
 loop_33:
                 temp_v0_2 = func_8004D9A4(var_a0, var_s3 & 0xFF);
@@ -245,8 +245,9 @@ loop_33:
                     } else {
                         var_fs0 += ((f32) ((M2C_FIELD(__repair_entry_temp_s0, u8 *, 2) + M2C_FIELD(__repair_entry_temp_s0, u8 *, 3)) * 2) / var_fs1) * (f32) temp_a3;
                         if ((M2C_FIELD(temp_s2, u8 *, 0x30) == 1) && ((u32) (var_s3 & 0xFFFF) < (u8) M2C_FIELD(temp_s2, u8 *, 0x23))) {
+                            s32 character = (u8)var_s3;
                             var_a2 = (u32) var_fs1;
-                            var_s5 += func_8004DA3C(sp2C, var_s3 & 0xFF, var_a2 & 0xFF, temp_s7 >> 0x18);
+                            var_s5 += func_8004DA3C(sp2C, character, var_a2 & 0xFF, temp_s7 >> 0x18);
                         }
                     }
                     goto block_105;
@@ -393,7 +394,10 @@ block_88:
                     gDPPipeSync(gfxCursor++);
                     { Gfx *rect = gfxCursor++;
                     temp_fv1_3 = (s32) ((f64) var_fs0 + D_80026C88);
-                    gRawWords(rect, ((((temp_fv1_3 + sp17) * 4) & 0xFFF) << 0xC) | (((((s16) var_s5 + sp1F) * 4) & 0xFFF) | 0xE4000000), (((temp_fv1_3 * 4) & 0xFFF) << 0xC) | (((s16) var_s5 * 4) & 0xFFF)); }
+                    rect->words.w0 = ((((temp_fv1_3 + sp17) * 4) & 0xFFF) << 0xC);
+                    { u32 y = (((s16)var_s5 + sp1F) * 4) & 0xFFF;
+                    rect->words.w0 |= y | 0xE4000000; }
+                    gRawWords(rect, rect->words.w0, (((temp_fv1_3 * 4) & 0xFFF) << 0xC) | (((s16) var_s5 * 4) & 0xFFF)); }
                     gRawWords(gfxCursor++, 0xB4000000, 0);
                     gRawWords(gfxCursor++, 0xB3000000, (sp26 << 0x10) | sp26);
                     if (temp_a3 == 1) {
@@ -401,8 +405,9 @@ block_88:
                     }
                     if (M2C_FIELD(temp_s2, u8 *, 0x30) == 1) {
                         if ((u32) (var_s3 & 0xFFFF) < (u8) M2C_FIELD(temp_s2, u8 *, 0x23)) {
+                            s32 character = (u8)var_s3;
                             var_a2_2 = (u32) var_fs1;
-                            var_s5 += func_8004DA3C(sp2C, var_s3 & 0xFF, var_a2_2 & 0xFF, temp_s7 >> 0x18);
+                            var_s5 += func_8004DA3C(sp2C, character, var_a2_2 & 0xFF, temp_s7 >> 0x18);
                         }
                     }
                     if (temp_a3 == -1) {

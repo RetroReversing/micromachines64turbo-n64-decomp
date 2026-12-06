@@ -15,7 +15,7 @@ extern s32 D_8010FBC0;
 extern void *D_80117424;
 s32 func_800607FC(s32 *, s32 *);
 s32 drawEffectSprite(void *, u8);
-s32 func_800DA5A0(void *);
+s32 drawTexturedObject(void *);
 s32 func_800DA83C(void *);
 s32 func_800DAA24(void *, u32);
 inline static char *inline_fn(void *arg0)
@@ -106,7 +106,7 @@ void drawObjectsInDepthRange(s16 arg0, s16 arg1)
         else
           if ((*((u16 *) (((char *) objNode) + 0x46))) == 1)
         {
-          func_800DA5A0(objNode);
+          drawTexturedObject(objNode);
         }
       }
       objNode = nextNode;
