@@ -35,7 +35,7 @@ M2C_UNK buildSelectableSlotList();              /* extern */
 s32 readMenuPadInput();                  /* extern */
 M2C_UNK func_80225A14_code_80222D60();              /* extern */
 s32 drawRaceStandings();                  /* extern */
-M2C_UNK func_8022650C_code_80222D60(M2C_UNK);       /* extern */
+M2C_UNK pushMenuSelection(M2C_UNK);       /* extern */
 M2C_UNK confirmPlayerSelect();              /* extern */
 M2C_UNK cloneHudTemplate(u8);            /* extern */
 s32 updateTwoDigitEntry(u8);                              /* extern */
@@ -50,7 +50,7 @@ extern M2C_UNK messageBuf;
 extern s8 playerCarIndex;
 extern u16 selectCursor;
 extern M2C_UNK D_800BBE04;
-extern M2C_UNK D_800BBE08;
+extern M2C_UNK gMenuHistory;
 extern u8 D_800BBE09;
 extern u8 menuPadIndex;
 extern u8 menuReadAllPads;
@@ -220,7 +220,7 @@ block_45:
         }
         goto block_76;
 block_52_late:
-        func_8022650C_code_80222D60(var_a0);
+        pushMenuSelection(var_a0);
 block_53:
         playSfx(0xA);
         goto block_76;
@@ -292,7 +292,7 @@ block_75:
 block_76:
         temp_v1_2 = D_800BBE09;
 tail_loaded:
-        state = (u8 *)&D_800BBE08;
+        state = (u8 *)&gMenuHistory;
         switch (temp_v1_2) {
         case 9: {
             volatile u16 *index = &selectCursor;

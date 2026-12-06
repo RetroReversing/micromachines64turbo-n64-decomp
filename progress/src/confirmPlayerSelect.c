@@ -5,7 +5,7 @@ s32 getHudString(s32);
 s32 func_80225150_code_80222D60(u16);
 s32 func_8022517C_code_80222D60(u16);
 void func_802255C8_code_80222D60(s32);
-void func_8022650C_code_80222D60();
+void pushMenuSelection();
 void initSelectGridPanels();
 void playSfx(s32);
 void startMenuTransition(s32, s32);
@@ -31,7 +31,7 @@ void confirmPlayerSelect(void) {
     action = func_80225150_code_80222D60(*(u16 *)&selectCursor[0]);
     value = func_8022517C_code_80222D60(*(u16 *)&selectCursor[0]);
     if (action == 2) {
-        func_8022650C_code_80222D60(6);
+        pushMenuSelection(6);
         startMenuTransition(6, 3);
         goto block_19;
     }
@@ -80,6 +80,6 @@ block_19:
             return;
         }
         }
-        func_8022650C_code_80222D60(3);
+        pushMenuSelection(3);
     }
 }

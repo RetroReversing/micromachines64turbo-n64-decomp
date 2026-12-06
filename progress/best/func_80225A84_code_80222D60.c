@@ -6,7 +6,7 @@ extern u16 D_800BBC04;
 extern u16 D_800BBC44;
 extern u16 D_800BBDFC;
 extern s32 D_800BBE04;
-extern u8 D_800BBE08;
+extern u8 gMenuHistory;
 extern volatile unsigned int D_800BBE09;
 extern u8 D_800BBE0A;
 int func_80225A84_code_80222D60(void)
@@ -27,11 +27,11 @@ int func_80225A84_code_80222D60(void)
     if (((*((s8 *) (((s8 *) (&D_800BBE09)) + 1))) == 3) || (((((s32) (*((s8 *) (((s8 *) (&D_800BBE09)) + 1)))) >= 3) && (((s32) (*((s8 *) (((s8 *) (&D_800BBE09)) + 1)))) < 8)) && (((s32) (*((s8 *) (((s8 *) (&D_800BBE09)) + 1)))) >= 6)))
     {
       var_s3 = 3;
-      if (D_800BBE08 == 5)
+      if (gMenuHistory == 5)
       {
         var_s3 = 5;
       }
-      var_v1 = ((-(D_800BBE08 == 5)) & 7) | 3;
+      var_v1 = ((-(gMenuHistory == 5)) & 7) | 3;
     }
     else
       if ((*((u8 *) (((s8 *) (&D_800BBE09)) + 0))) == 1)
