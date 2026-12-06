@@ -29,10 +29,10 @@ extern s16 gScratchCellX;
 extern s16 gScratchCellZ;
 extern u8 bestTargetInitDone;
 
-/* Snaps the racer to the scratch cell, steps it until a target is selected, runs the track-segment search when the target is initialised, then writes the scratch position. Returns 1 if that search ran. */ s32 updateScratchTarget(void) {
-    s32 searchRan;
+s32 updateScratchTarget(void) {
+    s32 var_s0;
 
-    searchRan = 0;
+    var_s0 = 0;
     snapRacerToScratchCell();
     gRacerFrameCount = 0;
     gSegmentStepCount = 0;
@@ -48,7 +48,7 @@ loop_1:
     if (bestTargetInitDone == 0) {
         gRacerSegmentIndex = 0;
     } else {
-        searchRan = 1;
+        var_s0 = 1;
         do {
             stepRacerTrackSegment();
         } while (stepRacerSearch() & 0xFF);
@@ -56,5 +56,5 @@ loop_1:
     scratchPosX = (gScratchCellX << 8) + M2C_FIELD(&gRacerShadowX, s32 *, 0);
     scratchPosZ = (gScratchCellZ << 8) + M2C_FIELD(&gRacerShadowX, s32 *, 4);
     gRacerSegmentIndex = 0;
-    return searchRan & 0xFF;
+    return var_s0 & 0xFF;
 }

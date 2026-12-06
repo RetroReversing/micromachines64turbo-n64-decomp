@@ -32,7 +32,7 @@ s32 __osCheckId(PfsView *pfs);
 s32 __osPfsSelectBank(PfsView *pfs, s32 bank);
 s32 __osContRamRead(void *mq, s32 channel, u16 address, u8 *buffer);
 
-/* Checks the controller pak is usable, then counts directory entries with a game or company code and reports the file count and directory size. */ s32 func_8007E820(PfsView *pfs, s32 *max_files, s32 *files_used) {
+/* Checks the controller pak is usable, then counts directory entries with a game or company code and reports the file count and directory size. */ s32 pfsGetFileCount(PfsView *pfs, s32 *max_files, s32 *files_used) {
     int j;
     s32 err;
     PfsDirView entry;
