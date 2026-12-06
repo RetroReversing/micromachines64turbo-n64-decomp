@@ -25,12 +25,11 @@ M2C_UNK func_802248D4_code_80222D60(s32, s32, M2C_UNK, M2C_UNK, s32, s32, s32, s
 extern void *gameState;
 extern s32 raceHudBase;
 
-/* Sets up the race HUD panels for the current game mode: runs the mode-specific setup, then places the fixed HUD panels. */
 void setupRaceHudPanels(void) {
-    u8 gameMode;
+    u8 temp_v0;
 
-    gameMode = ((u8 *)gameState)[0x70];
-    switch (gameMode - 1) {
+    temp_v0 = M2C_FIELD(gameState, u8 *, 0x70);
+    switch (temp_v0 - 1) {
     case 0:
         func_800FE45C_code_800F784C();
         break;
@@ -45,7 +44,7 @@ void setupRaceHudPanels(void) {
     case 2:
     case 3:
     case 10:
-        if (((u8 *)gameState)[0x71] == 0) {
+        if (M2C_FIELD(gameState, u8 *, 0x71) == 0) {
             func_800FE524_code_800F784C();
         } else {
         default:
@@ -59,7 +58,8 @@ void setupRaceHudPanels(void) {
     initHudPanel(raceHudBase + 0x1AC, 3, 2, 0, -0xA0, -0x46, 0x130, 0xC);
     initHudPanel(raceHudBase + 0x1EC, 3, 1, 1, -0x80, 0x42, 0x80, 0xC);
     initHudPanel(raceHudBase + 0x1CC, 1, 1, 1, 0x10, -0x40, 0x80, 0x80);
-    if (((u8 *)gameState)[0x70] != 7) {
+    if (M2C_FIELD(gameState, u8 *, 0x70) != 7) {
         func_800F8E94_code_800F784C();
     }
 }
+

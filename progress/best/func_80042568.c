@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 u16 func_80043950(u16);                             /* extern */
-void *func_800462A4(u16, s16 *, s16 *, s16 *);      /* extern */
+void *createTrackMarkerObject(u16, s16 *, s16 *, s16 *);      /* extern */
 s32 func_80047780(u8 *, s32);                  /* extern */
 M2C_UNK func_800477C8(s16 *, u8 *, M2C_UNK);        /* extern */
 s32 func_80047A40(s32, s32);                        /* extern */
@@ -447,7 +447,7 @@ room_byte:
                     } else {
 block_45:
                         *((u8 *)&D_80202840 + unksp1E) = 0;
-                        temp_v0_3 = func_800462A4(unksp1E, &D_800B2D08, &D_800B2D10, var_s4);
+                        temp_v0_3 = createTrackMarkerObject(unksp1E, &D_800B2D08, &D_800B2D10, var_s4);
                         temp_s0_13 = temp_v0_3 + 0x72;
                         func_800477C8(temp_s0_13, temp_s2_22, 1);
                         M2C_FIELD(temp_v0_3, s8 *, 0x72) = func_80047780(temp_s0_13, 1);

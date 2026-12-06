@@ -3,7 +3,7 @@ extern s16 func_80049D48(void *, s16);
 extern s16 func_80049DF0(void *, s16);
 extern s16 func_80049E98(void *, s16);
 
-void func_80049F40(void *arg0, void *arg1, s16 arg2) {
+void collectTrackBounds(void *arg0, void *arg1, s16 arg2) {
     u8 *base = (u8 *)arg0 + 0xC;
     s16 v;
     base[arg2 * 0x18] = 1;
@@ -17,7 +17,7 @@ void func_80049F40(void *arg0, void *arg1, s16 arg2) {
             *(u16 *)((u8 *)arg1 + 6) = *(u16 *)((u8 *)arg0 + 6);
         }
         if (*(u8 *)(base + ((arg2 + 1) & 3) * 0x18) == 0) {
-            func_80049F40(arg0, arg1, (arg2 + 1) & 3);
+            collectTrackBounds(arg0, arg1, (arg2 + 1) & 3);
         }
     } else {
         switch (arg2) {

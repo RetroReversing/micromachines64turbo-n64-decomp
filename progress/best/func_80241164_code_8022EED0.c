@@ -167,7 +167,7 @@ void func_80241164_code_8022EED0(unsigned int arg0)
       temp_v1_3 = (*((u8 *) (((s8 *) (&slotMenuIndex)) + 0))) * 0x134;
       if (__repair_phase_temp_s0_2 < ((s32) (*((&slotEntryCount) + temp_v1_3))))
       {
-        if (((*(((u8 *) (&slotMenuIndex)) + 0xC)) && ((temp_s1 = (__repair_phase_temp_s0_2 * 15) + temp_v1_3, (&slotEntryPresent)[temp_s1]))) || D_8025A7E0)
+        if (((*(((u8 *) (&slotMenuIndex)) + 0xC)) && ((temp_v0 = (__repair_phase_temp_s0_2 * 15) + temp_v1_3, (&slotEntryPresent)[temp_v0]))) || D_8025A7E0)
         {
           var_s2 = 0x7F;
         }
