@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80041770();
+s32 loadAssetBank();
 s32 loadTrackDataTables();
 s32 loadGameDataBlocks();
 s32 func_8004362C();
@@ -80,7 +80,7 @@ void enterGameMode(s32 modeId, s32 subModeId) {
     D_80094280 = *(D_800942E4 + modeIdx);
     D_800B2D94 = modeId;
     loadTrackDataTables(0xFFFFFF, D_80094298);
-    func_80041770(subModeId & 0xFF);
+    loadAssetBank(subModeId & 0xFF);
     loadGameDataBlocks();
     if (modeIdx == 6)
     {
