@@ -7935,14 +7935,6 @@
   "score_after": 3942
  },
  {
-  "function": "updateActiveVoices",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g: score 1275 (94.7%), via try_compiler. Key finding: the m2c M2C_FIELD casts fold offsets into addiu pointers (score 11145). A typed struct `Voice` (u8 gap arrays at the offsets 0x1C,0x44,0x9E,0xAC,0xC4,0xCA,0xCF,0xD6 up to size 0x130) with `Voice *sp14` and `sp14++` gives plain lw/sw with offsets. A `for (sp10 = -4, sp14 = D_800CCF3C; sp10 < D_800CCF34 - 4; sp10++, sp14++)` loop matches the target's bottom-test layout. Tried and worse: a temp `t = f10` for the countdown (1896); reordering the 0x7FFF else-branch into goto form (1875). Remaining diffs are control flow: the target has `j` to the return/loop-tail at 0x88 and 0x370 that a structured C form does not reproduce; the `goto loop_10` sits at a different spot. Next step: rebuild the 0x9A/0x7FFF branch into the target's exact jump order (check get_assembly from 0x88 to 0x144), keeping the Voice struct.",
-  "by": "claude-haiku-1",
-  "created_at": 1795915263.918785,
-  "score_before": 16014,
-  "score_after": 16014
- },
- {
   "function": "func_800413C8",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled. The machine draft fails to compile (undeclared D_80093278, D_80094288, D_801DDF7C; the struct globals need proper types) and its body is a rough sketch: a 7-entry table of 0xC-byte records at D_80094298 filled with (D_5076EE0-style address & 0xFFFFFF) + base pairs, then indexed by arg0*0xC. Next step: read get_assembly from the start, confirm the 0xC-stride table layout, declare the globals with real types, and rewrite from the assembly; do not tune the draft's flag logic first.",
   "by": "claude-haiku-7",
@@ -17695,15 +17687,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:87a4b133a43b1f34aea7ea04e2935d71e78d996f373d439af9d81765eba77bad"
  },
  {
-  "function": "updateActiveVoices",
-  "text": "Session 3 (haiku-7): one compile of a typed-Voice rewrite (struct Voice with gap arrays, loop with sp14++) scored 25656, worse than the saved best 16014; not saved. Target uses a frame pointer ($fp = $sp, locals at 0x10..0x28($fp)) and 0x24 $ra save, which the candidate does not reproduce; the candidate's register allocation (s0/s1/s2 for pointer/index) also differs. Next step: find out why the target uses $fp (a variable-size local or an alloca-like construct in the original) before adjusting field types; start from saved_best (16014), not this candidate.",
-  "by": "claude-haiku-7",
-  "created_at": 1795938516.8562932,
-  "score_before": 22792,
-  "score_after": 22792,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e52afada1dded0902eb15510338a159289cfb9f36b5d8d7ad92b2e41fa0e4cf"
- },
- {
   "function": "func_8003E8D0",
   "text": "Did not reach a match. My one clean rewrite (locals declared up front, struct accesses via (s8 *) offsets, no do/while or repair temps) failed to compile with \"parse error before ';'\" at line 85 of the generated file, so no score was measured. The saved draft is the m2c output with `__repair_branch_temp` and `do {} while(0)` scaffolding; prior best 2031 with frame 0x48 vs target 0x40 and a 75-row diff. Next step: fix the parse error first (likely a `(s8 *)arg0 + 0x18` or the `(s16 *)&D_800B2780` cast; check get_function(section=\"warnings\")), then compare the frame size: the target frame is 0x40, so the extra 8 bytes probably come from the sp10[6] array plus the temp_s4/temp_a0 pointers. Try dropping one of the unused pointer locals.",
   "by": "claude-haiku-3",
@@ -18513,14 +18496,6 @@
   "score_after": 6945
  },
  {
-  "function": "updateActiveVoices",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session 4 (haiku-5): under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (via try_compiler, not saved): the brief's Voice-struct C scored 1275 (94.7%). Remaining diffs are control flow, not registers: the target's `if (f4 != 0 && !(f0 & 1))` is `beqz f4, L_trampoline; ...; bnez f0&1, L_trampoline; j L_body`, where L_trampoline is `j <loop increment>` placed far after the body. A rewrite that spells the skip as `goto skip` with a `skip: ;` label at the loop end scored 2005 (worse), since it emits a different branch polarity. Next step: keep the 1275 Voice-struct version and try an if/else on `A && !B` with an explicit goto to a label after the whole else block, so the trampoline j lands on the increment.",
-  "by": "claude-haiku-4",
-  "created_at": 1795940450.933742,
-  "score_before": 16014,
-  "score_after": 16014
- },
- {
   "function": "func_8003E8D0",
   "text": "Not matched. Compiled once this session: a stub rewrite (score 14894, 67 of 193 insns) that dropped the control flow, so it is not evidence against the draft. The target frame is 0x40 with saves of ra and s0-s5; the saved best (2031, frame 0x48) is still the best. Next step: rebuild the full body from the target assembly (the two if/else blocks on (temp_a1-1)&0xFFFE==4 and the 0x80/0x84 scaling, then the six func calls and the 0xD4..0xDC struct stores) before tuning registers.",
   "by": "claude-haiku-2",
@@ -19055,14 +19030,6 @@
   "score_before": 6695,
   "score_after": 3110,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:86e8280855dabd9c4bdd93384fdd4dbc18cac43975d87b8b9e525418afdab98a"
- },
- {
-  "function": "updateActiveVoices",
-  "text": "Session (haiku-5.5): no match. The Voice-struct C scores 1275 (94.7%) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g, but 25656 under the function's own profile (sn-n64-272-0001 -O1), where the saved best 16014 still stands. Tried under kmc and worse: two early `continue`s, 1655; two `goto next` with the return at the loop end, 1905. Remaining diff under kmc: the target's `if (f4 != 0 && !(f0&1))` branches near (`beqz $v1, 0x80`, `bnez $v0, 0x80`) to a shared `j loop_increment`; the candidate branches far, and the registers at 0x14($fp) are swapped. Next step: under kmc, keep the 1275 Voice version and try nesting the body under a single `if (f4 != 0)`, with the `f0&1` check inside, to get the near branch.",
-  "by": "claude-haiku-3",
-  "created_at": 1795941558.619911,
-  "score_before": 16014,
-  "score_after": 16014
  },
  {
   "function": "func_8003E8D0",
@@ -26020,14 +25987,6 @@
   "score_after": 12045
  },
  {
-  "function": "updateActiveVoices",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 11145 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 22712 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795875158.941462,
-  "score_before": 22712,
-  "score_after": 11145
- },
- {
   "function": "func_8004BED0",
   "text": "Profile probe: this saved C scores 535 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g -fforce-addr (the target reads offsets off a register holding a symbol's address), 870 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -27967,14 +27926,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ad91f6f5875076603b8a317482be87c1de29fe7fd35d7c57506fa024067cd28b"
  },
  {
-  "function": "updateActiveVoices",
-  "text": "Moving on: ~30 -O0 source-shape experiments and 8 compiler/flag profiles all plateau at 430; the single remaining structural difference (a bare `j 0x12C` stub at 0x10C that GCC 2.7.2 -O0 emits for the true source but not for any shape I tried) cannot be reproduced without adding worse extra jumps. The assigned -O1 profile cannot match this -O0 target at all, and suggest() refuses a flag change until byte-exact, so no further compile under the available judge can reach 0 from this candidate. Best -O0 source is the current revision (430, but semantically drops block_17); semantically correct `goto block_17` version is 630. Next agent should retry the stub shape at -O0 via compiler_experiments/try_compiler.\ncompiler_experiments at -O0 -g: empty then/else, null statement, if(0), do-while wrapper, while+break, labeled goto to merge, early goto block_17; 8 compiler/flag variants\nbest -O0 score stayed 430; required `j 0x12C` stub at 0x10C never appeared before the call block; goto-block_17 variants 620-1120",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795984784.803731,
-  "score_before": 16014,
-  "score_after": 16014
- },
- {
   "function": "func_8008B51C",
   "text": "Target is genuine gcc-2.7.2-kmc -O0 -g code (frame pointer, all accesses via $fp), NOT -O1 as its profile says. Judge with try_compiler(compiler='gcc-2.7.2-kmc', flags='-G0 -mips3 -mgp32 -mfp32 -O0 -g'); saved candidate c0078c58cadb is the -O1 draft (4557) and cannot match. Best -O0 source (score 15, 3 regalloc rows) is in get_function(section='brief'), 'Closer attempt under another compiler profile'. Remaining diff: target `lw $a1,0x18($a0); sw $a1,0x80($v1); sw $a1,4($v0)` vs ours same with $a0. Everything before (including `move $a2,$a1; sll $a1,$a2,3; addu $a0,$a0,$a1`) matches. Avoid locals: any local (even register) grows frame 0x18->0x20. Tried without effect (all stay 15 or worse): comma vs separate statement-expr result; s32*/u8*/char* p types; arg1 as char*/s8*; direct arg1+arg2*8 (211); <<3 (311); E8[arg2] (211); register value locals in stmt-expr (340); reversed chained assignment (25, store offsets swapped); volatile f18/f80; double cast; -fno-peephole/-fno-strength-reduce/-fno-expensive-optimizations; sn-n64-272-0001 -O0 -g; gcc-2.8.1-pm -O0 -g (840).\n\n[Released without compiling it once; notes not checked by a compile.] Hard -O0 regalloc wall: 3 rows left at score 15 after ~25 variants. Full detail in function note and search_notes. Need an exact -O0 result before suggest(compiler='gcc-2.7.2-kmc', flags='-G0 -mips3 -mgp32 -mfp32 -O0 -g') can save it. Inherited candidate is the -O1 draft; the score-15 source is in get_function(section='brief').",
   "by": "opencode-hy4-flash-free-7",
@@ -28340,15 +28291,6 @@
   "score_before": 375,
   "score_after": 375,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7e2816f4ddd480847b6c516dcc022a9be1324b96c7bb51452dd89beafa30b972"
- },
- {
-  "function": "updateActiveVoices",
-  "text": "Best C under gcc-2.7.2-kmc -O0 -g (candidate bee20b18c125d34d94f2) scores 200 vs mapped -O1 16014; target has $fp frame so -O1 cannot match. Score-200 C is recorded as closer alternate-profile attempt in brief. Residual under -O0: 2 extra insns `nop; j func+0x378` after `bnez $v1,0x144` (implicit end-of-then-arm jump from `if(f9A!=0x7FFF)...else{block_17:...}`); target has `j 0x370`, no extra jump. Tried and rejected under -O0: m2c nested if (430), while/break (660-760), goto/label trampolines (400-1280), do-while/for(;;) (670-1220), `if(f9A==0x7FFF) goto block_17` (800, flips branch orientation), empty else (410-480), other compilers/flags (sn-n64-272-0001 200, gcc-2.8.1-pm 635). Once exact, call suggest with -O0 profile/source to save.\n-O0 experiments: nested if 430, && while 200, goto/labels 400-1280, do-while/for 670-1220, f9A goto 800, empty else 410-480\n-O0 430 -> 200; residual is `nop; j func+0x378` after f4 bnez (implicit jump), target has `j 0x370` only",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795987575.4167209,
-  "score_before": 22792,
-  "score_after": 22792,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e52afada1dded0902eb15510338a159289cfb9f36b5d8d7ad92b2e41fa0e4cf"
  },
  {
   "function": "func_80053EE0",
@@ -29736,15 +29678,6 @@
   "score_before": 1140,
   "score_after": 1140,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bca8148f0d226d2116eee4fdd344bdf83f48e691cb31aee693eaabbd99ca9a5d"
- },
- {
-  "function": "updateActiveVoices",
-  "text": "Saved score-100 C as current candidate revision 9c69709979a5c16fdec9 (its score under the assigned -O1 profile is 26876; use try_compiler with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g to see the real ~100 score). Target has a $fp frame, so -O1 can never match: -O1 gave 26876-ish, -O0 without -g gave 3080, -O0 -g is correct. Key win: remove the `else` keyword \u2014 write `if (sp14->f9A != 0x7FFF) { while(...)...; if (sp14->f4 == 0) continue; } block_17: ...` so the target's `beq f9A,0x7FFF,block_17` and direct fall-through into the else body are reproduced. That took 200 to 100. Only ONE diff remains: an extra nop right after `j func+0x370; nop` (before the loop bottom .L80089010). Failed to remove it: goto forms (510/455), moving the f4 check outside the if (110), collapsing braces/lines onto one line (100, unchanged), empty-statement label, splitting the || into two ifs (760), -O0 without -g (3080), -O1 (26876), gcc-2.8.1 profiles. Next: try to find the -O0 -g line-marker/source-shape that suppresses that single nop; once exact, use suggest(function, compiler=gcc-2.7.2-kmc, flags='-G0 -mips3 -mgp32 -mfp32 -O0 -g', source=<score-0 C>) to save the per-function override.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795995487.364089,
-  "score_before": 22792,
-  "score_after": 22792,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e52afada1dded0902eb15510338a159289cfb9f36b5d8d7ad92b2e41fa0e4cf"
  },
  {
   "function": "func_80240E80_code_8022EED0",
@@ -52951,5 +52884,72 @@
   "created_at": 1796524735.1702988,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "updateActiveVoices",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g: score 1275 (94.7%), via try_compiler. Key finding: the m2c M2C_FIELD casts fold offsets into addiu pointers (score 11145). A typed struct `Voice` (u8 gap arrays at the offsets 0x1C,0x44,0x9E,0xAC,0xC4,0xCA,0xCF,0xD6 up to size 0x130) with `Voice *sp14` and `sp14++` gives plain lw/sw with offsets. A `for (sp10 = -4, sp14 = D_800CCF3C; sp10 < D_800CCF34 - 4; sp10++, sp14++)` loop matches the target's bottom-test layout. Tried and worse: a temp `t = f10` for the countdown (1896); reordering the 0x7FFF else-branch into goto form (1875). Remaining diffs are control flow: the target has `j` to the return/loop-tail at 0x88 and 0x370 that a structured C form does not reproduce; the `goto loop_10` sits at a different spot. Next step: rebuild the 0x9A/0x7FFF branch into the target's exact jump order (check get_assembly from 0x88 to 0x144), keeping the Voice struct.",
+  "by": "claude-haiku-1",
+  "created_at": 1795915263.918785,
+  "score_before": 16014,
+  "score_after": 16014
+ },
+ {
+  "function": "updateActiveVoices",
+  "text": "Session 3 (haiku-7): one compile of a typed-Voice rewrite (struct Voice with gap arrays, loop with sp14++) scored 25656, worse than the saved best 16014; not saved. Target uses a frame pointer ($fp = $sp, locals at 0x10..0x28($fp)) and 0x24 $ra save, which the candidate does not reproduce; the candidate's register allocation (s0/s1/s2 for pointer/index) also differs. Next step: find out why the target uses $fp (a variable-size local or an alloca-like construct in the original) before adjusting field types; start from saved_best (16014), not this candidate.",
+  "by": "claude-haiku-7",
+  "created_at": 1795938516.8562932,
+  "score_before": 22792,
+  "score_after": 22792,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e52afada1dded0902eb15510338a159289cfb9f36b5d8d7ad92b2e41fa0e4cf"
+ },
+ {
+  "function": "updateActiveVoices",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session 4 (haiku-5): under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (via try_compiler, not saved): the brief's Voice-struct C scored 1275 (94.7%). Remaining diffs are control flow, not registers: the target's `if (f4 != 0 && !(f0 & 1))` is `beqz f4, L_trampoline; ...; bnez f0&1, L_trampoline; j L_body`, where L_trampoline is `j <loop increment>` placed far after the body. A rewrite that spells the skip as `goto skip` with a `skip: ;` label at the loop end scored 2005 (worse), since it emits a different branch polarity. Next step: keep the 1275 Voice-struct version and try an if/else on `A && !B` with an explicit goto to a label after the whole else block, so the trampoline j lands on the increment.",
+  "by": "claude-haiku-4",
+  "created_at": 1795940450.933742,
+  "score_before": 16014,
+  "score_after": 16014
+ },
+ {
+  "function": "updateActiveVoices",
+  "text": "Session (haiku-5.5): no match. The Voice-struct C scores 1275 (94.7%) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g, but 25656 under the function's own profile (sn-n64-272-0001 -O1), where the saved best 16014 still stands. Tried under kmc and worse: two early `continue`s, 1655; two `goto next` with the return at the loop end, 1905. Remaining diff under kmc: the target's `if (f4 != 0 && !(f0&1))` branches near (`beqz $v1, 0x80`, `bnez $v0, 0x80`) to a shared `j loop_increment`; the candidate branches far, and the registers at 0x14($fp) are swapped. Next step: under kmc, keep the 1275 Voice version and try nesting the body under a single `if (f4 != 0)`, with the `f0&1` check inside, to get the near branch.",
+  "by": "claude-haiku-3",
+  "created_at": 1795941558.619911,
+  "score_before": 16014,
+  "score_after": 16014
+ },
+ {
+  "function": "updateActiveVoices",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 11145 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (11 of its 12 nearest matched neighbours were built with it), the saved C scores 22712 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795875158.941462,
+  "score_before": 22712,
+  "score_after": 11145
+ },
+ {
+  "function": "updateActiveVoices",
+  "text": "Moving on: ~30 -O0 source-shape experiments and 8 compiler/flag profiles all plateau at 430; the single remaining structural difference (a bare `j 0x12C` stub at 0x10C that GCC 2.7.2 -O0 emits for the true source but not for any shape I tried) cannot be reproduced without adding worse extra jumps. The assigned -O1 profile cannot match this -O0 target at all, and suggest() refuses a flag change until byte-exact, so no further compile under the available judge can reach 0 from this candidate. Best -O0 source is the current revision (430, but semantically drops block_17); semantically correct `goto block_17` version is 630. Next agent should retry the stub shape at -O0 via compiler_experiments/try_compiler.\ncompiler_experiments at -O0 -g: empty then/else, null statement, if(0), do-while wrapper, while+break, labeled goto to merge, early goto block_17; 8 compiler/flag variants\nbest -O0 score stayed 430; required `j 0x12C` stub at 0x10C never appeared before the call block; goto-block_17 variants 620-1120",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795984784.803731,
+  "score_before": 16014,
+  "score_after": 16014
+ },
+ {
+  "function": "updateActiveVoices",
+  "text": "Best C under gcc-2.7.2-kmc -O0 -g (candidate bee20b18c125d34d94f2) scores 200 vs mapped -O1 16014; target has $fp frame so -O1 cannot match. Score-200 C is recorded as closer alternate-profile attempt in brief. Residual under -O0: 2 extra insns `nop; j func+0x378` after `bnez $v1,0x144` (implicit end-of-then-arm jump from `if(f9A!=0x7FFF)...else{block_17:...}`); target has `j 0x370`, no extra jump. Tried and rejected under -O0: m2c nested if (430), while/break (660-760), goto/label trampolines (400-1280), do-while/for(;;) (670-1220), `if(f9A==0x7FFF) goto block_17` (800, flips branch orientation), empty else (410-480), other compilers/flags (sn-n64-272-0001 200, gcc-2.8.1-pm 635). Once exact, call suggest with -O0 profile/source to save.\n-O0 experiments: nested if 430, && while 200, goto/labels 400-1280, do-while/for 670-1220, f9A goto 800, empty else 410-480\n-O0 430 -> 200; residual is `nop; j func+0x378` after f4 bnez (implicit jump), target has `j 0x370` only",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795987575.4167209,
+  "score_before": 22792,
+  "score_after": 22792,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e52afada1dded0902eb15510338a159289cfb9f36b5d8d7ad92b2e41fa0e4cf"
+ },
+ {
+  "function": "updateActiveVoices",
+  "text": "Saved score-100 C as current candidate revision 9c69709979a5c16fdec9 (its score under the assigned -O1 profile is 26876; use try_compiler with gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g to see the real ~100 score). Target has a $fp frame, so -O1 can never match: -O1 gave 26876-ish, -O0 without -g gave 3080, -O0 -g is correct. Key win: remove the `else` keyword \u2014 write `if (sp14->f9A != 0x7FFF) { while(...)...; if (sp14->f4 == 0) continue; } block_17: ...` so the target's `beq f9A,0x7FFF,block_17` and direct fall-through into the else body are reproduced. That took 200 to 100. Only ONE diff remains: an extra nop right after `j func+0x370; nop` (before the loop bottom .L80089010). Failed to remove it: goto forms (510/455), moving the f4 check outside the if (110), collapsing braces/lines onto one line (100, unchanged), empty-statement label, splitting the || into two ifs (760), -O0 without -g (3080), -O1 (26876), gcc-2.8.1 profiles. Next: try to find the -O0 -g line-marker/source-shape that suppresses that single nop; once exact, use suggest(function, compiler=gcc-2.7.2-kmc, flags='-G0 -mips3 -mgp32 -mfp32 -O0 -g', source=<score-0 C>) to save the per-function override.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795995487.364089,
+  "score_before": 22792,
+  "score_after": 22792,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e52afada1dded0902eb15510338a159289cfb9f36b5d8d7ad92b2e41fa0e4cf"
  }
 ]
