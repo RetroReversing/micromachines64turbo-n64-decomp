@@ -7714,15 +7714,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:df55bf838a9c2996f7cf6a1626292f91753abaa4eed4a87adf49c0d23cd7dd77"
  },
  {
-  "function": "updatePlayerSelectMenu",
-  "text": "Best: revision e25d2ee7bbf7ac7f289a, score 6385 (linkable; the m2c draft is far off). Working structure from asm: prologue calls func_800684A0 -> s0, v=s0^D_80228350, v1=s0&0xFFFF, D_80228350=v1, s0=v&v1, s2=func_80068454(), s1=func_80222D60_code_80222D60(); mode=D_800BBE30 (u8) read once. Use the external name D_80228350 (the _code_80222D60 suffixed name is not a linker symbol). Layout: `if (mode != 1) { if (mode>=2) {if (mode!=2) return 0; B...} if (mode==0) C; return 0; }` then A at the end. Block A (mode 1) returns 1 unless func_800570B8(D_800BBE31)&0xFF / s1&0xFF are zero; B (mode 2) ends in block_25 (sets D_800BBE30=1, two func_800572EC calls at &D_800BBE31+1 and &D_800BBE31, func_800E6C9C(6,3), func_80031B14(10)); C (mode 0) sets D_800BBE30=2 if s1&0xFF. Remaining diffs: the target keeps the `p = D_80096A0C` load late (lw inside each use, no hoisting) and computes &D_800BBE31 into $s0 before the func_800570B8 call (ours hoists D_80096A0C into $s1 at entry). Next step: remove the `p` local and write `((u8 *) D_80096A0C)[0x2950]` inline at each use so the load stays at the first use; then check the A-block branch sense (target `beq v1,v0` to A, we emit `bne`).",
-  "by": "claude-haiku-1",
-  "created_at": 1795914994.086315,
-  "score_before": 7255,
-  "score_after": 6385,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:133f6d67ba37c68d7dbd40de51543b04c98c66e6b6593e9211a2be63d51a4f51"
- },
- {
   "function": "updateTwoDigitEntry",
   "text": "Stopping this session on func_8023AA74 (716 bytes, multi-branch with shared goto blocks). Best candidate rev 6e68181d0361fb83189a: 5420 under own profile; 4930 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g (not exact). Branch layout and the D_800BC42A==2 polarity differ; the else-arm shared stores (block_17/block_11/block_19) reorder the code. Next step: restructure the else-arm as a nested if/else tree (no goto), test `temp_s1_2 & 0x800` first, and check the `beq $v1,$v0` polarity for `D_800BC42A == 2`.",
   "by": "claude-haiku-5",
@@ -17493,15 +17484,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
  },
  {
-  "function": "updatePlayerSelectMenu",
-  "text": "Releasing as stuck, with no further compile. Saved best 6385 (e25d2ee7bbf7ac7f289a) stays best. The restructured candidate 0834664658172924e7f7 scored 6590 and should be discarded. Remaining diff is structural: the target uses two shared `j` to one epilogue at +0x26c and reloads the D_800BBE31 base with lui/addiu. Next step: from the saved best, route the mode==2 tail through one shared return and keep the D_800BBE31 address as a separate lui/addiu in the mode==1 path.",
-  "by": "claude-haiku-6",
-  "created_at": 1795938300.6839979,
-  "score_before": 6385,
-  "score_after": 6385,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:133f6d67ba37c68d7dbd40de51543b04c98c66e6b6593e9211a2be63d51a4f51"
- },
- {
   "function": "updateRotatingMarker",
   "text": "Not matched. Best 40 (saved_best, rev 70b4a4db6b8099df2a12, mangled source). Clean rewrite (s8 *a param, if s1>=0x41 adds+POS+COPY else noop+POS+COPY) scores 4035. Remaining gap: the target's no-op lw/sw of fields 0,4,8 in the s1<0x41 path are removed by GCC when written as plain `*(s32*)(a+0)=*(s32*)(a+0)`; try the comma/|| form from saved_best that keeps them. Also target stores raw 0x80 value (sh v0) before the sll, ours reuses v1.\nClean rewrite with s8 *a param; POS and COPY duplicated in both arms of if (s1>=0x41).\nscore 4035; no match",
   "by": "claude-haiku-3",
@@ -18258,14 +18240,6 @@
   "score_after": 4975
  },
  {
-  "function": "updatePlayerSelectMenu",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile this session. Saved best 6385 (revision e25d2ee7bbf7ac7f289a) stands; the 6590 restructured candidate should be discarded. Remaining diff is structural: the target routes the mode==2 tail through two shared j's to one epilogue at +0x26c and reloads the D_800BBE31 base with lui/addiu. Next step: from the saved best, send the mode==2 tail through one shared return and keep the D_800BBE31 address computed once.",
-  "by": "claude-haiku-8",
-  "created_at": 1795940127.574395,
-  "score_before": 6385,
-  "score_after": 6385
- },
- {
   "function": "func_80223ABC_code_80222D60",
   "text": "Stopping here: no compile in this session beat 2915 (80.1%). Two layouts tried this session, both no better; prior sessions show the same plateau. The remaining gap is branch placement and the per-sub-block base reload, which needs a new structural idea, not more register tweaks.\nRestructured the d==1 block as the first if/else arm with d==0 and d==2 as else-ifs (revision 22ef74a2c61926532bf8). Earlier sessions also tried the out-of-line D1 layout via goto block_d1.\nWorse: 5080 vs saved best 2915. Every layout change so far has moved the first branch (beq to 0xbc vs 0xb4) or lost the D_800BBD51 base reload. Restore saved_best eaaa094d51f0fcc86d91 before continuing.",
   "by": "claude-haiku-3",
@@ -18726,14 +18700,6 @@
   "score_before": 3697,
   "score_after": 3697,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:853417b5052b07e741703b878e02a00243f73c8103c5a515b714b2d7253d58a3"
- },
- {
-  "function": "updatePlayerSelectMenu",
-  "text": "Re-measured the saved best (e25d2ee7bbf7ac7f289a): score 6385, 84 differing rows, 162 target vs 154 ours insns. First differing row is 23 (mode==1 branch area): target `beql $v0,$zero` on the func_800570B8 result, ours `bnez $v0`, so the branch sense and order of the mode==1 arm differ; the mode==2 tail routing is downstream. Setup before row 23 matches. Not tried: reordering the mode==1 tests (`s1` test before the func_800570B8 check). Next step: change only the mode==1 condition order and recompile; leave the mode==2 tail until row 23 matches. Do not reuse the 6590 restructured candidate. Releasing now because this claim is structurally far from the target and I am ending the session at its capacity.",
-  "by": "claude-haiku-4",
-  "created_at": 1795941122.327775,
-  "score_before": 6385,
-  "score_after": 6385
  },
  {
   "function": "updateEffectEmitter",
@@ -24558,15 +24524,6 @@
   "score_before": 4100,
   "score_after": 3085,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:df55bf838a9c2996f7cf6a1626292f91753abaa4eed4a87adf49c0d23cd7dd77"
- },
- {
-  "function": "updatePlayerSelectMenu",
-  "text": "MATCHED (score 0): use `switch (D_800BBE30.b0)` with case labels in target block order 0, 2, 1; declare D_800BBE30..34 as u8 fields of one struct so GCC CSEs the address base (`sb -1($s0)`, `addiu $a0,$s0,1/2`); dereference D_80096A0C directly at each use (no cached pointer) so it reloads after calls; write case 1 as `if (D_80125590 == 0) { ...; return 1; }` with the D_800BD0A4 block after it to get `bnez`. Style: GCC 2.7.2 -O1.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795970605.881091,
-  "score_before": 6385,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:133f6d67ba37c68d7dbd40de51543b04c98c66e6b6593e9211a2be63d51a4f51"
  },
  {
   "function": "func_8023A608_code_8022EED0",
@@ -53512,5 +53469,48 @@
   "score_before": 7577,
   "score_after": 7577,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:04b4a96870fd55f8b6404154be03abc3e59b2125962f9de188c08bfba717abc9"
+ },
+ {
+  "function": "updatePlayerSelectMenu",
+  "text": "Best: revision e25d2ee7bbf7ac7f289a, score 6385 (linkable; the m2c draft is far off). Working structure from asm: prologue calls func_800684A0 -> s0, v=s0^D_80228350, v1=s0&0xFFFF, D_80228350=v1, s0=v&v1, s2=func_80068454(), s1=func_80222D60_code_80222D60(); mode=D_800BBE30 (u8) read once. Use the external name D_80228350 (the _code_80222D60 suffixed name is not a linker symbol). Layout: `if (mode != 1) { if (mode>=2) {if (mode!=2) return 0; B...} if (mode==0) C; return 0; }` then A at the end. Block A (mode 1) returns 1 unless func_800570B8(D_800BBE31)&0xFF / s1&0xFF are zero; B (mode 2) ends in block_25 (sets D_800BBE30=1, two func_800572EC calls at &D_800BBE31+1 and &D_800BBE31, func_800E6C9C(6,3), func_80031B14(10)); C (mode 0) sets D_800BBE30=2 if s1&0xFF. Remaining diffs: the target keeps the `p = D_80096A0C` load late (lw inside each use, no hoisting) and computes &D_800BBE31 into $s0 before the func_800570B8 call (ours hoists D_80096A0C into $s1 at entry). Next step: remove the `p` local and write `((u8 *) D_80096A0C)[0x2950]` inline at each use so the load stays at the first use; then check the A-block branch sense (target `beq v1,v0` to A, we emit `bne`).",
+  "by": "claude-haiku-1",
+  "created_at": 1795914994.086315,
+  "score_before": 7255,
+  "score_after": 6385,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:133f6d67ba37c68d7dbd40de51543b04c98c66e6b6593e9211a2be63d51a4f51"
+ },
+ {
+  "function": "updatePlayerSelectMenu",
+  "text": "Releasing as stuck, with no further compile. Saved best 6385 (e25d2ee7bbf7ac7f289a) stays best. The restructured candidate 0834664658172924e7f7 scored 6590 and should be discarded. Remaining diff is structural: the target uses two shared `j` to one epilogue at +0x26c and reloads the D_800BBE31 base with lui/addiu. Next step: from the saved best, route the mode==2 tail through one shared return and keep the D_800BBE31 address as a separate lui/addiu in the mode==1 path.",
+  "by": "claude-haiku-6",
+  "created_at": 1795938300.6839979,
+  "score_before": 6385,
+  "score_after": 6385,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:133f6d67ba37c68d7dbd40de51543b04c98c66e6b6593e9211a2be63d51a4f51"
+ },
+ {
+  "function": "updatePlayerSelectMenu",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile this session. Saved best 6385 (revision e25d2ee7bbf7ac7f289a) stands; the 6590 restructured candidate should be discarded. Remaining diff is structural: the target routes the mode==2 tail through two shared j's to one epilogue at +0x26c and reloads the D_800BBE31 base with lui/addiu. Next step: from the saved best, send the mode==2 tail through one shared return and keep the D_800BBE31 address computed once.",
+  "by": "claude-haiku-8",
+  "created_at": 1795940127.574395,
+  "score_before": 6385,
+  "score_after": 6385
+ },
+ {
+  "function": "updatePlayerSelectMenu",
+  "text": "Re-measured the saved best (e25d2ee7bbf7ac7f289a): score 6385, 84 differing rows, 162 target vs 154 ours insns. First differing row is 23 (mode==1 branch area): target `beql $v0,$zero` on the func_800570B8 result, ours `bnez $v0`, so the branch sense and order of the mode==1 arm differ; the mode==2 tail routing is downstream. Setup before row 23 matches. Not tried: reordering the mode==1 tests (`s1` test before the func_800570B8 check). Next step: change only the mode==1 condition order and recompile; leave the mode==2 tail until row 23 matches. Do not reuse the 6590 restructured candidate. Releasing now because this claim is structurally far from the target and I am ending the session at its capacity.",
+  "by": "claude-haiku-4",
+  "created_at": 1795941122.327775,
+  "score_before": 6385,
+  "score_after": 6385
+ },
+ {
+  "function": "updatePlayerSelectMenu",
+  "text": "MATCHED (score 0): use `switch (D_800BBE30.b0)` with case labels in target block order 0, 2, 1; declare D_800BBE30..34 as u8 fields of one struct so GCC CSEs the address base (`sb -1($s0)`, `addiu $a0,$s0,1/2`); dereference D_80096A0C directly at each use (no cached pointer) so it reloads after calls; write case 1 as `if (D_80125590 == 0) { ...; return 1; }` with the D_800BD0A4 block after it to get `bnez`. Style: GCC 2.7.2 -O1.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795970605.881091,
+  "score_before": 6385,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:133f6d67ba37c68d7dbd40de51543b04c98c66e6b6593e9211a2be63d51a4f51"
  }
 ]
