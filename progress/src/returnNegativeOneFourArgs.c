@@ -1,0 +1,1 @@
+/* Stub that ignores its arguments and returns -1 as a failure result. */ unsigned int returnNegativeOneFourArgs(unsigned int unused1, unsigned int unused2, unsigned int unused3, unsigned int unused4) { return 0 + (-1); }
