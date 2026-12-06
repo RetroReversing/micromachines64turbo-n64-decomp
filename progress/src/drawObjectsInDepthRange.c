@@ -10,8 +10,8 @@ typedef union
 } Gfx;
 extern Gfx *gfxCursor;
 extern u8 D_8010FB68;
-extern s32 D_8010FBB0;
-extern s32 D_8010FBC0;
+extern s32 spriteAxisU;
+extern s32 spriteAxisV;
 extern void *D_80117424;
 s32 func_800607FC(s32 *, s32 *);
 s32 drawEffectSprite(void *, u8);
@@ -31,7 +31,7 @@ void drawObjectsInDepthRange(s16 arg0, s16 arg1)
   s32 depth;
   s32 depthMax, depthMin;
   u8 subType;
-  func_800607FC(&D_8010FBB0, &D_8010FBC0);
+  func_800607FC(&spriteAxisU, &spriteAxisV);
   {
     Gfx **gfxp = &gfxCursor;
     s32 cmdE700;

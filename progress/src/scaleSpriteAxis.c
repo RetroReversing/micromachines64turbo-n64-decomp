@@ -12,8 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_800D9F00(void *arg0, void *arg1, void *arg2) {
-    M2C_FIELD(arg2, s16 *, 0) = (s16) (M2C_FIELD(arg0, u16 *, 0) + M2C_FIELD(arg1, u16 *, 2));
-    M2C_FIELD(arg2, s16 *, 2) = (s16) (M2C_FIELD(arg0, u16 *, 2) + M2C_FIELD(arg1, u16 *, 6));
-    M2C_FIELD(arg2, s16 *, 4) = (s16) (M2C_FIELD(arg0, u16 *, 4) + M2C_FIELD(arg1, u16 *, 0xA));
+void scaleSpriteAxis(s16 arg0, void *arg1, void *arg2) {
+    f32 temp_fv1;
+
+    temp_fv1 = (f32) arg0;
+    M2C_FIELD(arg2, s16 *, 0) = (s16) (s32) (temp_fv1 * M2C_FIELD(arg1, f32 *, 0));
+    M2C_FIELD(arg2, s16 *, 2) = (s16) (s32) (temp_fv1 * M2C_FIELD(arg1, f32 *, 4));
+    M2C_FIELD(arg2, s16 *, 4) = (s16) (s32) (temp_fv1 * M2C_FIELD(arg1, f32 *, 8));
 }

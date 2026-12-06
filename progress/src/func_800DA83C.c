@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800D9FB8();
+s32 drawRotatedSpriteQuad();
 extern char D_2061FC0[];
 extern void *gfxCursor;
 
@@ -55,5 +55,5 @@ void func_800DA83C(s32 arg0) {
     (*__base_D_800AD1E4) = temp_v1_7 + 8;
     M2C_FIELD(temp_v1_7, s32 *, 0) = 0xF2000000;
     M2C_FIELD(temp_v1_7, s32 *, 4) = 0x3C03C;
-    func_800D9FB8(arg0, 0x1E, 0x10, 0x10);
+    drawRotatedSpriteQuad(arg0, 0x1E, 0x10, 0x10);
 }

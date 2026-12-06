@@ -1,7 +1,7 @@
 void func_8004AAC0(void *, void *);
 void buildObjectMatrix(void *, void *);
 s32 osVirtualToPhysical(s32);
-s32 func_800D9FB8(s32 *, s16, s32, s32);
+s32 drawRotatedSpriteQuad(s32 *, s16, s32, s32);
 extern s32 D_205CCC0;
 extern s32 D_20608C0;
 extern s32 D_2060CC0;
@@ -287,7 +287,7 @@ block_6: *g = temp_v1_19 + 8; *((s32 *) (((char *) temp_v1_19) + 0)) = 0xF590000
     *((s32 *) (((char *) (&D_800C2F30)) + 0)) = (s32) (*((s16 *) (((char *) arg0) + 0)));
     *((s32 *) (((char *) (&D_800C2F30)) + 4)) = (s32) (*((s16 *) (((char *) arg0) + 2)));
     *((s32 *) (((char *) (&D_800C2F30)) + 8)) = (s32) ((*((s16 *) (((char *) arg0) + 4))) - 5);
-    func_800D9FB8(&D_800C2F30, (s16) (*((u16 *) (((char *) arg0) + 0x10))), 0x20, 0x20);
+    drawRotatedSpriteQuad(&D_800C2F30, (s16) (*((u16 *) (((char *) arg0) + 0x10))), 0x20, 0x20);
   }
   if ((var_s6 & 0xFF) == 1)
   {
