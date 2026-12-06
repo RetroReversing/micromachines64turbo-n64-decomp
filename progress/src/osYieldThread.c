@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 __osDisableInt();                               /* extern */
 M2C_UNK __osRestoreInt(s32);                        /* extern */
-M2C_UNK func_80080210(M2C_UNK *, M2C_UNK);          /* extern */
+M2C_UNK __osEnqueueAndYield(M2C_UNK *, M2C_UNK);          /* extern */
 extern M2C_UNK D_8009A388;
 extern void *__osRunningThread;
 
@@ -25,6 +25,6 @@ void osYieldThread(void) {
     temp_s0 = __osDisableInt();
     __repair_call_halfword = 2;
     M2C_FIELD(__osRunningThread, s16 *, 0x10) = __repair_call_halfword;
-    func_80080210(&D_8009A388, 2);
+    __osEnqueueAndYield(&D_8009A388, 2);
     __osRestoreInt(temp_s0);
 }

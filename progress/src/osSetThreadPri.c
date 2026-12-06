@@ -16,7 +16,7 @@ M2C_UNK __osDequeueThread(s32, void *);             /* extern */
 s32 __osDisableInt();                               /* extern */
 M2C_UNK __osEnqueueThread(s32, void *);             /* extern */
 M2C_UNK __osRestoreInt(s32);                        /* extern */
-M2C_UNK func_80080210(void **);                     /* extern */
+M2C_UNK __osEnqueueAndYield(void **);                     /* extern */
 extern void *D_8009A388;
 extern void *__osRunningThread;
 
@@ -38,7 +38,7 @@ void osSetThreadPri(void *arg0, s32 arg1) {
         }
         if (M2C_FIELD(__osRunningThread, s32 *, 4) < M2C_FIELD(D_8009A388, s32 *, 4)) {
             M2C_FIELD(__osRunningThread, s16 *, 0x10) = 2;
-            func_80080210(&D_8009A388);
+            __osEnqueueAndYield(&D_8009A388);
         }
     }
     __osRestoreInt(temp_s2);
