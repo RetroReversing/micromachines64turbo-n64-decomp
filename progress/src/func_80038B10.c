@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80044A68(s16, M2C_UNK);                /* extern */
-M2C_UNK func_8006EFE8();                            /* extern */
+M2C_UNK serviceSoundObjectState();                            /* extern */
 
 void func_80038B10(void *arg0) {
     s16 temp_a0;
 
-    func_8006EFE8();
+    serviceSoundObjectState();
     func_80044A68(M2C_FIELD(arg0, s16 *, 0x94), 0);
     temp_a0 = M2C_FIELD(arg0, s16 *, 0x92);
     if (temp_a0 >= 0) {

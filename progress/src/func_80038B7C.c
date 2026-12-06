@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006EFE8();                            /* extern */
+M2C_UNK serviceSoundObjectState();                            /* extern */
 
 void func_80038B7C(void *arg0) {
     void *temp_v0;
@@ -22,5 +22,5 @@ void func_80038B7C(void *arg0) {
     if (temp_v0 != NULL) {
         M2C_FIELD(temp_v0, s8 *, 0x19) = 0;
     }
-    func_8006EFE8();
+    serviceSoundObjectState();
 }
