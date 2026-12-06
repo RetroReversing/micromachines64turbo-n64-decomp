@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK updateRaceSlotsForState();                            /* extern */
 extern void *gameState;
 
-void func_80059CB4(void) {
+/* Moves the race state to 6 (sub-state 3) and refreshes the race slot tables for it. */ void setRaceStateSix(void) {
     M2C_FIELD(gameState, s8 *, 0x70) = 6;
     M2C_FIELD(gameState, s8 *, 0x6F) = 3;
     updateRaceSlotsForState();
