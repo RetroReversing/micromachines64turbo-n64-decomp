@@ -5,7 +5,7 @@ s32 func_802301F0_code_8022EED0();
 s32 writeSaveSlotRecord();
 s32 func_8023059C_code_8022EED0();
 s32 func_802305E4_code_8022EED0();
-s32 func_8023EA58_code_8022EED0();
+s32 computeSaveSlotChecksum();
 s32 func_80243F00_code_80243F00();
 s32 sprintf();
 extern s32 gameState;
@@ -68,7 +68,7 @@ u8 *__repair_phase_p;
         return 0;
     }
     func_802305E4_code_8022EED0(pakTempBuf, pakTempBuf + 0x1A, fileId);
-    func_8023EA58_code_8022EED0((s8) slotIndex, slotHeader + 1, slotHeader[4]);
+    computeSaveSlotChecksum((s8) slotIndex, slotHeader + 1, slotHeader[4]);
     sprintf(D_80247C08, D_8022E960, pakEntryTag, slotHeader[1], slotHeader[2], slotHeader[3], slotHeader[4]);
     func_800E52A0(0, racerSave, (u16) blockSize, D_8025A7F0);
     sprintf(D_800BCFB4 + 3, D_8022E978, 3, racerSave[0xA], racerSave + 1);

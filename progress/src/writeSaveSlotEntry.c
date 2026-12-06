@@ -3,7 +3,7 @@ s32 copyString(u8 *, u8 *);
 s32 stringsEqual(u8 *, s32 *);
 s32 func_800E52A0(s32, void *, s32, s32 *);
 s32 writeSaveSlotRecord(u8 *, u8 *, int, s32 *, s32, u8 *, s32 *);
-s32 func_8023EA58_code_8022EED0(s8, void *, u8);
+s32 computeSaveSlotChecksum(s8, void *, u8);
 s32 isPakEntryUnique(u8 *, u8 *);
 s32 func_80243F00_code_80243F00(s32 *, void *, void *, u8);
 s32 sprintf();
@@ -66,7 +66,7 @@ inline static u8 *inline_fn(int arg0)
       }
       *((u8 *) (((char *) entryPtr) + 4)) = (u8) (randVal - (((randAbs >> 8) << 5) << 3));
       *((u8 *) (((char *) entryPtr) + 0)) = (u8) (*(u8 *)((s8 *)pakEntryIds + 0x43));
-      do { do { func_8023EA58_code_8022EED0(arg0, entryPtr + 1, *((u8 *) (((char *) entryPtr) + 4))); } while (0); } while (0);
+      do { do { computeSaveSlotChecksum(arg0, entryPtr + 1, *((u8 *) (((char *) entryPtr) + 4))); } while (0); } while (0);
       do { sprintf(&D_80247C08, &D_8022E960, &pakEntryTag, *((u8 *) (((char *) entryPtr) + 1)), (void *) (*((u8 *) (((char *) entryPtr) + 2))), (s32) (*((u8 *) (((char *) entryPtr) + 3))), (s32) (*((u8 *) (((char *) entryPtr) + 4)))); } while (0);
       nameTaken = 0; nameIdx = 0;
       for (;;)

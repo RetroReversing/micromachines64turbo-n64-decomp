@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 extern s32 gameState;
 
-void func_8023EA58_code_8022EED0(s8 arg0, void *arg1, u8 arg2) {
+void computeSaveSlotChecksum(s8 arg0, void *arg1, u8 arg2) {
     s32 var_a2;
     u8 *var_a0;
     int temp;
