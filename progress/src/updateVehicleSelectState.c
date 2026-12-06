@@ -4,7 +4,7 @@ void setScreenFade();
 void playSfx();
 s32 getPadHeldButtons(void);
 s32 getPadPressedBits(void);
-void func_800EA7A0();
+void setRacerNameBank();
 extern char D_80100598[];
 extern s32 D_801005A0;
 extern s16 D_801005A4;
@@ -105,7 +105,7 @@ block_26:
             D_8011EB7C = 7;
             setScreenFade(0, 0x3F800000, 0, 0, 0U, 8U);
             D_80122525 = *(D_80100598 + D_80122525);
-            func_800EA7A0((s16) D_80122525);
+            setRacerNameBank((s16) D_80122525);
             return;
         }
         D_8011EB82 = (s8) D_8011EB80 + (u16) D_8011EB82;

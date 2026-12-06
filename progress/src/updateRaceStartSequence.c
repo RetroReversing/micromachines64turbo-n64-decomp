@@ -13,7 +13,7 @@ s32 updateRaceCountdownStep();
 s32 initPlayerSlotEntries();
 s32 setPlayerSlotData();
 s32 updateHudAnimation();
-s32 func_800EA7A0();
+s32 setRacerNameBank();
 extern char D_2049DC0[];
 extern char D_80100598[];
 extern s32 D_801005CC;
@@ -170,7 +170,7 @@ extern char D_E0B6058[];
         break;
     case 5:
         D_80122525 = *(D_80100598 + D_80122525);
-        func_800EA7A0(D_80122525);
+        setRacerNameBank(D_80122525);
         raceStartPhase = 6;
         break;
     }

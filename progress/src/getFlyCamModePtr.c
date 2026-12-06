@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK flyCamMode;
 
-M2C_UNK *func_8022EF44_code_8022EED0(void) {
+/* Returns the address of the fly-camera mode variable. */ M2C_UNK *getFlyCamModePtr(void) {
     return &flyCamMode;
 }
