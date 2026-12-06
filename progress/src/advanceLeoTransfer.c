@@ -24,8 +24,8 @@ typedef struct {
     DiskBlock block[2];
 } DiskXfer;
 extern void osEPiRawStartDma(void*,s32,u32,s32,s32);
-extern s32 D_8009A610;
-extern u8 *D_800CCC24;
+extern s32 leoIntFlags;
+extern u8 *leoWorkBuf;
 extern void __osLeoResume(void),__osLeoAbnormalResume(void);
 
 #define PI_STATUS (*(volatile s32 *)0xA4600010)
@@ -38,139 +38,139 @@ extern void __osLeoResume(void),__osLeoAbnormalResume(void);
  * starts the next DMA into the block's DRAM buffer, and marks the block's
  * errStatus. Returns 1 while the transfer is still running, 0 when the drive
  * has finished, and resumes or aborts the LEO command when it is done. */
-/* Advance the LEO disk transfer state machine by one interrupt step. */ s32 advanceLeoTransfer(void) {
-    volatile s32 pi_status;
-    s32 status;
-    u32 bm_ctl;
+/* Advances the LEO disk read/seek transfer by one interrupt step; returns 1 while running, 0 when finished. */ /* Advance the LEO disk transfer state machine by one interrupt step. */ s32 advanceLeoTransfer(void) {
+    volatile s32 piStatus;
+    s32 leoStatus;
+    u32 bmCtl;
     DiskXfer *xfer;
-    DiskBlock *blk;
-    DiskBlock *blk0;
-    s32 *c2;
+    DiskBlock *curBlock;
+    DiskBlock *otherBlock;
+    s32 *c2Words;
 
-    xfer = (DiskXfer *)(D_800CCC24 + 0x14);
-    blk = &xfer->block[xfer->blockNum];
-    pi_status = PI_STATUS;
-    if (pi_status & 1) {
-        blk->errStatus = 0x1D;
-        D_8009A610 &= ~0x800;
+    xfer = (DiskXfer *)(leoWorkBuf + 0x14);
+    curBlock = &xfer->block[xfer->blockNum];
+    piStatus = PI_STATUS;
+    if (piStatus & 1) {
+        curBlock->errStatus = 0x1D;
+        leoIntFlags &= ~0x800;
         __osLeoResume();
         return 1;
     }
-    WAITIO(pi_status);
-    status = LEO_STATUS;
-    if (status & 0x02000000) {
-        WAITIO(pi_status);
+    WAITIO(piStatus);
+    leoStatus = LEO_STATUS;
+    if (leoStatus & 0x02000000) {
+        WAITIO(piStatus);
         LEO_BM_CTL = xfer->bmCtlShadow | 0x01000000;
-        blk->errStatus = 0;
+        curBlock->errStatus = 0;
         return 0;
     }
     if (xfer->cmdType == 2) return 1;
-    if (status & 0x08000000) {
-        WAITIO(pi_status);
-        status = LEO_STATUS;
-        blk->errStatus = 0x16;
+    if (leoStatus & 0x08000000) {
+        WAITIO(piStatus);
+        leoStatus = LEO_STATUS;
+        curBlock->errStatus = 0x16;
         __osLeoResume();
         PI_STATUS = 2;
-        D_8009A610 |= 0x100401;
+        leoIntFlags |= 0x100401;
         return 1;
     }
     if (xfer->cmdType == 1) {
-        if (!(status & 0x40000000)) {
+        if (!(leoStatus & 0x40000000)) {
             if (xfer->sectorNum + 1 != xfer->transferMode * 0x55) {
-                blk->errStatus = 0x18;
+                curBlock->errStatus = 0x18;
                 __osLeoAbnormalResume();
                 return 1;
             }
             PI_STATUS = 2;
-            D_8009A610 |= 0x100401;
-            blk->errStatus = 0;
+            leoIntFlags |= 0x100401;
+            curBlock->errStatus = 0;
             __osLeoResume();
             return 1;
         }
-        blk->dramAddr += blk->sectorSize;
+        curBlock->dramAddr += curBlock->sectorSize;
         xfer->sectorNum++;
-        osEPiRawStartDma(D_800CCC24, 1, 0x05000400, blk->dramAddr, blk->sectorSize);
+        osEPiRawStartDma(leoWorkBuf, 1, 0x05000400, curBlock->dramAddr, curBlock->sectorSize);
         return 1;
     }
     if (xfer->cmdType == 0) {
         if (xfer->transferMode == 3) {
-            if ((s32)blk->C1ErrNum + 0x11 < xfer->sectorNum) {
-                blk->errStatus = 0;
+            if ((s32)curBlock->C1ErrNum + 0x11 < xfer->sectorNum) {
+                curBlock->errStatus = 0;
                 __osLeoAbnormalResume();
                 return 1;
             }
-            if (!(status & 0x40000000)) {
-                blk->errStatus = 0x17;
+            if (!(leoStatus & 0x40000000)) {
+                curBlock->errStatus = 0x17;
                 __osLeoAbnormalResume();
                 return 1;
             }
         } else {
-            blk->dramAddr += blk->sectorSize;
+            curBlock->dramAddr += curBlock->sectorSize;
         }
-        bm_ctl = LEO_BM_CTL;
-        if (((bm_ctl & 0x200000) && (bm_ctl & 0x400000)) || (bm_ctl & 0x02000000)) {
-            if (blk->C1ErrNum > 3) {
+        bmCtl = LEO_BM_CTL;
+        if (((bmCtl & 0x200000) && (bmCtl & 0x400000)) || (bmCtl & 0x02000000)) {
+            if (curBlock->C1ErrNum > 3) {
                 if (xfer->transferMode != 3 || xfer->sectorNum > 0x52) {
-                    blk->errStatus = 0x17;
+                    curBlock->errStatus = 0x17;
                     __osLeoAbnormalResume();
                     return 1;
                 }
             } else {
-                blk->C1ErrSector[blk->C1ErrNum] = xfer->sectorNum + 1;
+                curBlock->C1ErrSector[curBlock->C1ErrNum] = xfer->sectorNum + 1;
             }
-            blk->C1ErrNum++;
+            curBlock->C1ErrNum++;
         }
-        if (status & 0x10000000) {
+        if (leoStatus & 0x10000000) {
             if (xfer->sectorNum + 1 != 0x58) {
-                blk->errStatus = 0x18;
+                curBlock->errStatus = 0x18;
                 __osLeoAbnormalResume();
             }
             if (xfer->transferMode == 2 && xfer->blockNum == 0) {
                 xfer->blockNum = 1;
                 xfer->sectorNum = -1;
                 xfer->block[1].dramAddr -= xfer->block[1].sectorSize;
-                blk->errStatus = 0x16;
+                curBlock->errStatus = 0x16;
             } else {
                 PI_STATUS = 2;
-                D_8009A610 |= 0x100401;
+                leoIntFlags |= 0x100401;
                 xfer->cmdType = 2;
-                blk->errStatus = 0;
+                curBlock->errStatus = 0;
             }
-            osEPiRawStartDma(D_800CCC24, 0, 0x05000000, blk->C2Addr, blk->sectorSize * 4);
+            osEPiRawStartDma(leoWorkBuf, 0, 0x05000000, curBlock->C2Addr, curBlock->sectorSize * 4);
             return 1;
         }
         if (xfer->sectorNum == -1 && xfer->transferMode == 2 && xfer->blockNum == 1) {
-            blk0 = &xfer->block[0];
-            if (blk0->C1ErrNum == 0) {
-                c2 = (s32 *)blk0->C2Addr;
-                if (c2[0] | c2[1] | c2[2] | c2[3]) {
-                    blk0->errStatus = 0x17;
+            otherBlock = &xfer->block[0];
+            if (otherBlock->C1ErrNum == 0) {
+                c2Words = (s32 *)otherBlock->C2Addr;
+                if (c2Words[0] | c2Words[1] | c2Words[2] | c2Words[3]) {
+                    otherBlock->errStatus = 0x17;
                     __osLeoAbnormalResume();
                     return 1;
                 }
             }
-            blk0->errStatus = 0;
+            otherBlock->errStatus = 0;
             __osLeoResume();
         }
         xfer->sectorNum++;
-        if (status & 0x40000000) {
+        if (leoStatus & 0x40000000) {
             if (xfer->sectorNum > 0x54) {
-                blk->errStatus = 0x18;
+                curBlock->errStatus = 0x18;
                 __osLeoAbnormalResume();
                 return 1;
             }
-            osEPiRawStartDma(D_800CCC24, 0, 0x05000400, blk->dramAddr, blk->sectorSize);
-            blk->errStatus = 0;
+            osEPiRawStartDma(leoWorkBuf, 0, 0x05000400, curBlock->dramAddr, curBlock->sectorSize);
+            curBlock->errStatus = 0;
             return 1;
         }
         if (xfer->sectorNum < 0x55) {
-            blk->errStatus = 0x18;
+            curBlock->errStatus = 0x18;
             __osLeoAbnormalResume();
             return 1;
         }
         return 1;
     }
-    blk->errStatus = 4;
+    curBlock->errStatus = 4;
     __osLeoAbnormalResume();
     return 1;
 }
