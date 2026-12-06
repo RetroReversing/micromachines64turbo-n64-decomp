@@ -8299,15 +8299,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7b95975105d2db8e7ec91d3a1c7beed9052d3d2686b50f6c1c97d745357667ae"
  },
  {
-  "function": "placeTrackObject",
-  "text": "Frame 0x48 vs 0x40; 75-row diff remains. Local repairs and deleting the dead base local did not improve score 2031. Best revision is c55a86d5fda5e47f316e.\nDeleted the unused base local; assembly unchanged.\nScore 2031; frame still 0x48.",
-  "by": "opencode-hungerg-free-3",
-  "created_at": 1795915837.893547,
-  "score_before": 2031,
-  "score_after": 2031,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ad5c6a351e435360bcc72737896ed18ed71ccf4d917c008345a61ab579dcea7"
- },
- {
   "function": "buildCameraViewDisplayList",
   "text": "Not matched. Best: 550 (97.8%) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 using the m2c candidate C with typed externs. Under the function's own profile: 1620 (93.5%) at revision abf463ca08288cb39cf3. Remaining diffs under the own profile: (1) the target keeps the f64 value D_8022E270 in a double pair ($f20/$f22) and spills it with sdc1/ldc1 at 0x60/0x68; ours spills 32-bit values at 0x60..0x6c with swc1/lwc1 and loads D_8022E270 with lwc1 at row 115. (2) The guPerspective call comes earlier in ours (addiu $a1,$sp,0x40 then jal) than in the target, after the first D_800AD200 read/increment. (3) Target D_800AD200.block arithmetic uses lui $at,1 / addu $at,$v1,$at; ours uses $v0 (register-only). Next step: declare the divisor temporary as f64 and keep it live across both func_800494A0 and func_80049530 calls, then recheck the sdc1/ldc1 rows before adjusting the guPerspective statement order.",
   "by": "claude-haiku-8",
@@ -17705,14 +17696,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8e52afada1dded0902eb15510338a159289cfb9f36b5d8d7ad92b2e41fa0e4cf"
  },
  {
-  "function": "placeTrackObject",
-  "text": "Did not reach a match. My one clean rewrite (locals declared up front, struct accesses via (s8 *) offsets, no do/while or repair temps) failed to compile with \"parse error before ';'\" at line 85 of the generated file, so no score was measured. The saved draft is the m2c output with `__repair_branch_temp` and `do {} while(0)` scaffolding; prior best 2031 with frame 0x48 vs target 0x40 and a 75-row diff. Next step: fix the parse error first (likely a `(s8 *)arg0 + 0x18` or the `(s16 *)&D_800B2780` cast; check get_function(section=\"warnings\")), then compare the frame size: the target frame is 0x40, so the extra 8 bytes probably come from the sp10[6] array plus the temp_s4/temp_a0 pointers. Try dropping one of the unused pointer locals.",
-  "by": "claude-haiku-3",
-  "created_at": 1795938522.3679202,
-  "score_before": 2031,
-  "score_after": 2031
- },
- {
   "function": "func_800DD690",
   "text": "Best 355 (128/128 insns) at rev 3f0fa4622c21205e4614. Only regalloc differs: target dividend $v0/magic $v1, off in $v1, early lw $s3, mfc1 $a0, rec[0] store first. Tried this session: off decl first/355, q temp/555, float inline+store swap/885, src=arg4/355, store swap/885. Historical x as s32/2810, 7 local repairs/355. Next: compiler_passes greg/dbr on rev 3f0fa4622c21205e4614.",
   "by": "opencode-hy4-flash-free-2",
@@ -18522,15 +18505,6 @@
   "score_after": 16014
  },
  {
-  "function": "placeTrackObject",
-  "text": "Not matched. Compiled once this session: a stub rewrite (score 14894, 67 of 193 insns) that dropped the control flow, so it is not evidence against the draft. The target frame is 0x40 with saves of ra and s0-s5; the saved best (2031, frame 0x48) is still the best. Next step: rebuild the full body from the target assembly (the two if/else blocks on (temp_a1-1)&0xFFFE==4 and the 0x80/0x84 scaling, then the six func calls and the 0xD4..0xDC struct stores) before tuning registers.",
-  "by": "claude-haiku-2",
-  "created_at": 1795940464.839495,
-  "score_before": 2031,
-  "score_after": 2031,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ad5c6a351e435360bcc72737896ed18ed71ccf4d917c008345a61ab579dcea7"
- },
- {
   "function": "func_802401D4_code_8022EED0",
   "text": "Not matched. Best candidate revision deb9dd4b96c3ea73a2e6 scores 2975 (current verification); saved best remains 1840, so start from saved_best. The candidate has a 0x78 frame and 191 instructions vs 192 target. Changes that helped: adding `s32 pad[6];` as first local (fixed frame: 3287->3260), and `s0p = &D_800BD099; *s0p -= 1;` (3260->2975). Remaining diffs: target does the first decrement through a v1 pointer (lui/addiu v1, lbu/sb 0(v1)) then reloads s0 after the call; the candidate loads s0 once early. Target s3 = sp+0x38 and s4/s5 assignments differ. Next step: keep the pointer decrement through a separate local, and set s3 = sp38 before the first func_80059360 call; then check the second-part branch order (bltzl) on the t = v+0xFF path.",
   "by": "claude-haiku-5",
@@ -19064,15 +19038,6 @@
   "created_at": 1795941558.619911,
   "score_before": 16014,
   "score_after": 16014
- },
- {
-  "function": "placeTrackObject",
-  "text": "Clean rewrite (revision f6c8459a1910e557ae96, scored 6425) is worse than the saved best 2031, so restore saved_best before continuing. The rewrite compiles, with no undeclared-symbol errors. Its first diff is the frame: target saves ra at 0x38 and s5..s0 at 0x34..0x20 (frame 0x40); ours saves ra at 0x3c (frame 0x48), so the extra locals/sp10 array are being allocated on the stack. Also the target keeps arg1 in $s5 and loads (arg1)->field into $s4 first; ours moves arg1 to $s4. Next step: trim the locals (drop temp_lo/var_v0_2/var_v0_3 and reuse one temp), then get the frame to 0x40 before touching registers.",
-  "by": "claude-haiku-5",
-  "created_at": 1795941560.3604019,
-  "score_before": 2031,
-  "score_after": 2031,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ad5c6a351e435360bcc72737896ed18ed71ccf4d917c008345a61ab579dcea7"
  },
  {
   "function": "func_8023B270_code_8022EED0",
@@ -27890,15 +27855,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:31e2413cc07da8567adfdd9e71c135c82f60cc674343861fbbfabf9fbf4eea2b"
  },
  {
-  "function": "placeTrackObject",
-  "text": "Near-match stuck at 2031 after ~5160 trials/6 agents. First diffs: target stack frame -0x40 (saved ra at 0x38) vs candidate -0x48 (ra at 0x40); target materializes D_801D6020 and D_800941E8 with LUI+addiu into $v0 then lbu ($v1)/($a0) at offset 0, candidate uses LUI+addu $at and lbu %lo($at); target `lh $v1,0xc($s4)` vs candidate `lhu $v1,0xc($s3)`; candidate has extra `andi $v0,$a0,0xff`. Most remaining rows are register/order knock-on. Untested: force the 0xC field to be sign-extended by using it in a signed-only context (e.g. compare against 0 or signed multiply) rather than a `(s16)` cast on the subtraction; and reduce one live temporary to recover the 8-byte frame.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795984293.7305338,
-  "score_before": 2031,
-  "score_after": 2031,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ad5c6a351e435360bcc72737896ed18ed71ccf4d917c008345a61ab579dcea7"
- },
- {
   "function": "func_800353E4",
   "text": "[Released without compiling it once; notes not checked by a compile.] BLOCKED on boundary approval. Raw ROM bytes prove func_800353E4 truly ends at 0x800355CC (offset 0x1E8 = 488 bytes, 122 insns): epilogue at 0x800355B4 is `addu $sp,$fp,$zero; lw $ra,0x1C($sp); lw $fp,0x18($sp); addiu $sp,$sp,0x20; jr $ra; nop`. At 0x800355CC a DIFFERENT function starts (`addiu $sp,$sp,-8; sw $fp,0($sp); ... srl/sb $v1,($v0) x4; sb $zero,($v0)` byte serialization). I called report_boundary(end=0x800355CC); pending user approval. The declared 772-byte extent includes ~284 bytes of that routine, which is why correct C scores thousands of 'missing' instructions.\n\nBEST C (clean, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g -> 7780 on WRONG extent; gcc-2.8.1-pm -O0 -g -> 7890; sn-n64-272-0001 -O0 -g -> 7780):\n```c\ntypedef struct { u8 pad[6]; u16 f6; u8 pad8[2]; u16 fA; } Ent;\nvoid *func_8002CC90(void);\nextern s32 D_80093B74;\nextern volatile s32 D_800AF898;\nextern s32 D_800AF89C;\nextern volatile s32 D_800AF8A0;\nextern u8 D_800AF8A5;\nextern char D_800B0228[];\ns32 func_800353E4(void) {\n  Ent *sp10; s32 sp14;\n  sp10 = func_8002CC90(); sp14 = 0;\n  while (sp14 < D_80093B74) { sp10 = (Ent *)((char *)sp10 + 0x18); sp14 += 1; }\n  if (D_800AF8A5 == 0) {\n    if (!(sp10->f6 & 0x400 & 0xFFFF) && !(sp10->fA & 2 & 0xFFFF)) {}\n    else if (D_800AF8A0 < *(s32 *)(D_800B0228 + D_80093B74 * 4) - 1) {\n      if (D_800AF8A0 == D_800AF89C) { D_800AF898 += 1; }\n      D_800AF8A0 += 1;\n    }\n    if (!(sp10->f6 & 0x800 & 0xFFFF) && !(sp10->fA & 1 & 0xFFFF)) {}\n    else if (D_800AF8A0 > 0) {\n      if (D_800AF8A0 == D_800AF898) { D_800AF898 -= 1; }\n      D_800AF8A0 -= 1;\n    }\n  }\n  return D_800AF8A0;\n}\n```\nCorrections vs inherited candidates: stride is D_80093B74 * 4 (target `sll $v0,$v1,2`), NOT *0x0C (the 8135 candidate's mistake). Under -O0 -g the struct-field and branch structure matches; only systemic `addu $v1,$v0,$zero` (move) temporaries remain in the target after each increment (17x). Explicit temporaries as locals made it worse (9016, stack spills at 0x18/0x1C). void* arithmetic doesn't compile with -> field access.",
   "by": "opencode-hy4-flash-free-4",
@@ -28078,15 +28034,6 @@
   "score_before": 365,
   "score_after": 365,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3681ec4bff8b7a6d4ecf8f78ae97b13e97f8eed8e7404fc5059124ba771032e3"
- },
- {
-  "function": "placeTrackObject",
-  "text": "Improved 2031 -> 1931: `u8 temp_t0` -> `u32 temp_t0` removes the redundant `andi ...,0xff`. Dead __base_D_800941E8 local removed, score unchanged. Earlier pointer-local variants were no-ops because the expression still used `&D_...`; the rtl dump confirms folding. Remaining: frame 0x48 vs 0x40, folded D_801D6020/D_800941E8 loads, lhu vs lh at +0xC, temp_s4 $s3 vs $s4. ~5160 trials/6 agents; do not repeat these experiments.\nu8->u32 temp_t0 gave 2031->1931; removing dead __base_D_800941E8 unchanged; s32 temp_c intermediate gave 2031\nBest 1931; remaining: frame 0x48 vs 0x40, folded global loads vs lui/addiu+lbu 0(reg), lhu vs lh at +0xC, temp_s4 $s3 vs $s4",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795985408.996585,
-  "score_before": 2031,
-  "score_after": 1931,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ad5c6a351e435360bcc72737896ed18ed71ccf4d917c008345a61ab579dcea7"
  },
  {
   "function": "func_800CEE1C",
@@ -29873,15 +29820,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
  },
  {
-  "function": "placeTrackObject",
-  "text": "Low progress after 38 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 11; 25 differing rows (2 opcode, 18 register, 2 operand, 1 inserted, 2 deleted; advisory).\nTarget: lw $a0, 8($s5)\nCandidate: lw $v1, 8($s5)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $s5, $a1\n  = lw $s4, ($s5)\nr T: lw $a0, 8($s5) | C: lw $v1, 8($s5)\nr T: lbu $v0, 9($a0) | C: lbu $v0, 9($v1)\n  = srl $a1, $v0, 4\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795996315.792246,
-  "score_before": 1931,
-  "score_after": 60,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ad5c6a351e435360bcc72737896ed18ed71ccf4d917c008345a61ab579dcea7"
- },
- {
   "function": "func_80056748",
   "text": "Best 300: target move $a1,$s3 vs ours sll/sra sign extension of s8 var_s3. s32 var_s3 regresses to 720. Exhausted casts, prototypes, compiler profiles.",
   "by": "opencode-hy4-flash-free-7",
@@ -29933,15 +29871,6 @@
   "score_before": 390,
   "score_after": 390,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
- },
- {
-  "function": "placeTrackObject",
-  "text": "Best 60 (99.6%, 193/193 insns). Only diff: target emits lui/addiu of D_801D6020 before `sll $v1,$v1,6`; ours emits sll first. Tried: base-pointer+subscript (750), combined expr (750), non-volatile loads (290), s32 cast (same 60), compound += (110), struct-array stride (same 60). Only sn-n64-272-0001 -O1 gives 60; -O2/other compilers 2900-7600. Reorder is fixed by compiler address scheduling, not source syntax.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795996597.685427,
-  "score_before": 60,
-  "score_after": 60,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ad5c6a351e435360bcc72737896ed18ed71ccf4d917c008345a61ab579dcea7"
  },
  {
   "function": "func_800D9FB8",
@@ -53232,5 +53161,76 @@
   "score_before": 1520,
   "score_after": 1520,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:b74c89cad64de9fbf4700e09b805d166dbc8a095f9a74160d6f957b92474af16"
+ },
+ {
+  "function": "placeTrackObject",
+  "text": "Frame 0x48 vs 0x40; 75-row diff remains. Local repairs and deleting the dead base local did not improve score 2031. Best revision is c55a86d5fda5e47f316e.\nDeleted the unused base local; assembly unchanged.\nScore 2031; frame still 0x48.",
+  "by": "opencode-hungerg-free-3",
+  "created_at": 1795915837.893547,
+  "score_before": 2031,
+  "score_after": 2031,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ad5c6a351e435360bcc72737896ed18ed71ccf4d917c008345a61ab579dcea7"
+ },
+ {
+  "function": "placeTrackObject",
+  "text": "Did not reach a match. My one clean rewrite (locals declared up front, struct accesses via (s8 *) offsets, no do/while or repair temps) failed to compile with \"parse error before ';'\" at line 85 of the generated file, so no score was measured. The saved draft is the m2c output with `__repair_branch_temp` and `do {} while(0)` scaffolding; prior best 2031 with frame 0x48 vs target 0x40 and a 75-row diff. Next step: fix the parse error first (likely a `(s8 *)arg0 + 0x18` or the `(s16 *)&D_800B2780` cast; check get_function(section=\"warnings\")), then compare the frame size: the target frame is 0x40, so the extra 8 bytes probably come from the sp10[6] array plus the temp_s4/temp_a0 pointers. Try dropping one of the unused pointer locals.",
+  "by": "claude-haiku-3",
+  "created_at": 1795938522.3679202,
+  "score_before": 2031,
+  "score_after": 2031
+ },
+ {
+  "function": "placeTrackObject",
+  "text": "Not matched. Compiled once this session: a stub rewrite (score 14894, 67 of 193 insns) that dropped the control flow, so it is not evidence against the draft. The target frame is 0x40 with saves of ra and s0-s5; the saved best (2031, frame 0x48) is still the best. Next step: rebuild the full body from the target assembly (the two if/else blocks on (temp_a1-1)&0xFFFE==4 and the 0x80/0x84 scaling, then the six func calls and the 0xD4..0xDC struct stores) before tuning registers.",
+  "by": "claude-haiku-2",
+  "created_at": 1795940464.839495,
+  "score_before": 2031,
+  "score_after": 2031,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ad5c6a351e435360bcc72737896ed18ed71ccf4d917c008345a61ab579dcea7"
+ },
+ {
+  "function": "placeTrackObject",
+  "text": "Clean rewrite (revision f6c8459a1910e557ae96, scored 6425) is worse than the saved best 2031, so restore saved_best before continuing. The rewrite compiles, with no undeclared-symbol errors. Its first diff is the frame: target saves ra at 0x38 and s5..s0 at 0x34..0x20 (frame 0x40); ours saves ra at 0x3c (frame 0x48), so the extra locals/sp10 array are being allocated on the stack. Also the target keeps arg1 in $s5 and loads (arg1)->field into $s4 first; ours moves arg1 to $s4. Next step: trim the locals (drop temp_lo/var_v0_2/var_v0_3 and reuse one temp), then get the frame to 0x40 before touching registers.",
+  "by": "claude-haiku-5",
+  "created_at": 1795941560.3604019,
+  "score_before": 2031,
+  "score_after": 2031,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ad5c6a351e435360bcc72737896ed18ed71ccf4d917c008345a61ab579dcea7"
+ },
+ {
+  "function": "placeTrackObject",
+  "text": "Near-match stuck at 2031 after ~5160 trials/6 agents. First diffs: target stack frame -0x40 (saved ra at 0x38) vs candidate -0x48 (ra at 0x40); target materializes D_801D6020 and D_800941E8 with LUI+addiu into $v0 then lbu ($v1)/($a0) at offset 0, candidate uses LUI+addu $at and lbu %lo($at); target `lh $v1,0xc($s4)` vs candidate `lhu $v1,0xc($s3)`; candidate has extra `andi $v0,$a0,0xff`. Most remaining rows are register/order knock-on. Untested: force the 0xC field to be sign-extended by using it in a signed-only context (e.g. compare against 0 or signed multiply) rather than a `(s16)` cast on the subtraction; and reduce one live temporary to recover the 8-byte frame.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795984293.7305338,
+  "score_before": 2031,
+  "score_after": 2031,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ad5c6a351e435360bcc72737896ed18ed71ccf4d917c008345a61ab579dcea7"
+ },
+ {
+  "function": "placeTrackObject",
+  "text": "Improved 2031 -> 1931: `u8 temp_t0` -> `u32 temp_t0` removes the redundant `andi ...,0xff`. Dead __base_D_800941E8 local removed, score unchanged. Earlier pointer-local variants were no-ops because the expression still used `&D_...`; the rtl dump confirms folding. Remaining: frame 0x48 vs 0x40, folded D_801D6020/D_800941E8 loads, lhu vs lh at +0xC, temp_s4 $s3 vs $s4. ~5160 trials/6 agents; do not repeat these experiments.\nu8->u32 temp_t0 gave 2031->1931; removing dead __base_D_800941E8 unchanged; s32 temp_c intermediate gave 2031\nBest 1931; remaining: frame 0x48 vs 0x40, folded global loads vs lui/addiu+lbu 0(reg), lhu vs lh at +0xC, temp_s4 $s3 vs $s4",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795985408.996585,
+  "score_before": 2031,
+  "score_after": 1931,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ad5c6a351e435360bcc72737896ed18ed71ccf4d917c008345a61ab579dcea7"
+ },
+ {
+  "function": "placeTrackObject",
+  "text": "Low progress after 38 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 11; 25 differing rows (2 opcode, 18 register, 2 operand, 1 inserted, 2 deleted; advisory).\nTarget: lw $a0, 8($s5)\nCandidate: lw $v1, 8($s5)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = move $s5, $a1\n  = lw $s4, ($s5)\nr T: lw $a0, 8($s5) | C: lw $v1, 8($s5)\nr T: lbu $v0, 9($a0) | C: lbu $v0, 9($v1)\n  = srl $a1, $v0, 4\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795996315.792246,
+  "score_before": 1931,
+  "score_after": 60,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ad5c6a351e435360bcc72737896ed18ed71ccf4d917c008345a61ab579dcea7"
+ },
+ {
+  "function": "placeTrackObject",
+  "text": "Best 60 (99.6%, 193/193 insns). Only diff: target emits lui/addiu of D_801D6020 before `sll $v1,$v1,6`; ours emits sll first. Tried: base-pointer+subscript (750), combined expr (750), non-volatile loads (290), s32 cast (same 60), compound += (110), struct-array stride (same 60). Only sn-n64-272-0001 -O1 gives 60; -O2/other compilers 2900-7600. Reorder is fixed by compiler address scheduling, not source syntax.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795996597.685427,
+  "score_before": 60,
+  "score_after": 60,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ad5c6a351e435360bcc72737896ed18ed71ccf4d917c008345a61ab579dcea7"
  }
 ]
