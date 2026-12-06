@@ -23,7 +23,8 @@ inline static char *inline_fn(void *arg0)
   return ((char *) arg0) + 0x54;
 }
 
-void func_800DABD4(s16 arg0, s16 arg1)
+/* Sets up the render state, then draws each object in the linked list whose depth lies in the given range, dispatching on its type. */
+void drawObjectsInDepthRange(s16 arg0, s16 arg1)
 {
   void *cur;
   void *next;
@@ -113,5 +114,3 @@ void func_800DABD4(s16 arg0, s16 arg1)
     while (cur != NULL);
   }
 }
-
-

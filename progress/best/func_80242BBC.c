@@ -150,7 +150,6 @@ block_132:
                 /* Duplicate return node #154. Try simplifying control flow for better match */
                 return 0;
             }
-block_153:
             /* Duplicate return node #154. Try simplifying control flow for better match */
             return 0;
         }
@@ -163,9 +162,9 @@ block_153:
         playSfx(9);
         if ((M2C_FIELD(&D_800BCFA9, u8 *, 0xC) == 0) && (*((u8 *)&slotCapacity + (M2C_FIELD(&D_800BCFA9, u8 *, 0) * 0x134)) != 0) && (func_800366F0((s32) M2C_FIELD(&D_800BCFA9, u8 *, 0)) >= 8)) {
             startMenuAnim((s8 *)&D_800BCFA9 + 5, 0, 0xF, 0, 0x7F, 0xFF, 1);
+            return 0;
         }
-        /* Duplicate return node #154. Try simplifying control flow for better match */
-        return 0;
+        goto block_153;
     case 24:
         M2C_FIELD(&D_800BD09E, u8 *, 0) = 3U;
         M2C_FIELD(&D_800BD09E, s8 *, 1) = 0x19;
@@ -234,11 +233,10 @@ block_152:
         return 0;
     case 27:
         previous = D_800BC5E8;
-        if ((var_s0 & 0x200) || (var_v0_2 = var_s0 & 0x100, ((var_s1 & 4) != 0))) {
+        if ((var_s0 & 0x200) || (var_s1 & 4)) {
             M2C_FIELD(&D_800BC5E8, s32 *, 0) -= 1;
-            var_v0_2 = var_s0 & 0x100;
         }
-        if ((var_v0_2 != 0) || (var_s1 & 8)) {
+        if ((var_s0 & 0x100) || (var_s1 & 8)) {
             M2C_FIELD(&D_800BC5E8, s32 *, 0) += 1;
         }
         if (M2C_FIELD(&D_800BC5E8, s32 *, 0) < 0) {
@@ -428,11 +426,11 @@ option_two:
         } else if (func_8023F690_code_8022EED0(1, &sp20) & 0xFF) {
             if (M2C_FIELD(&D_800BCFA9, u8 *, 0) != M2C_FIELD(&D_800BCFA9, u8 *, -1)) {
                 M2C_FIELD(&D_800BCFA9, u8 *, 0xF4) = (u8) M2C_FIELD(&D_800BCFA9, u8 *, 0xF5);
-                var_a0_4 = 6;
-                if (*((u8 *)&D_800BC807 + (M2C_FIELD(&D_800BCFA9, u8 *, -1) * 0x134)) == 1) {
-                    var_a0_4 = 5;
+                { u8 *base = &D_800BCFA9;
+                  u8 *next = base + 0xF6;
+                  var_a0_4 = (*((u8 *)&D_800BC807 + (base[-1] * 0x134)) == 1) ? 5 : 6;
+                  *next = var_a0_4;
                 }
-                M2C_FIELD(&D_800BCFA9, s8 *, 0xF6) = var_a0_4;
                 M2C_FIELD(&D_800BD09E, u8 *, 0) = 4U;
                 startMenuAnim(&D_800BD09E - 0xF2, 3, 0x1E, 0, 0, 0x100, 1);
                 goto block_finish;
@@ -482,7 +480,7 @@ block_finish:
         }
         M2C_FIELD(&D_800BD09E, u8 *, 0) = 0x13U;
         startMenuAnim(&D_800BD09E - 0xF1, 0, 0xC, 0, 0, -0x11, 1);
-        return 0;
+        goto block_153;
     case 19:
         if (((s32) M2C_FIELD(&D_800BCFAB, u8 *, 0) < (M2C_FIELD(gameState, u8 *, 0x84) - 1)) && (isMenuAnimRunning((s32) M2C_FIELD(&D_800BCFAB, u8 *, 2)) & 0xFF)) {
             s16 angle = getHudSlotValue(M2C_FIELD(&D_800BCFAB, u8 *, 2));
@@ -559,6 +557,7 @@ block_finish:
         playSfx(0xA);
         /* fallthrough */
     default:
+block_153:
         return 0;
     }
 }

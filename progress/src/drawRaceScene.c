@@ -16,7 +16,7 @@ s32 func_8005D6A0();
 s32 func_8005DE68();
 s32 func_8005F73C();
 s32 func_8006DB14();
-s32 func_800DABD4();
+s32 drawObjectsInDepthRange();
 s32 drawPositionMarkers();
 s32 drawRaceTrackTilemap();
 typedef union { struct { unsigned int w0; unsigned int w1; } words; long long force_structure_alignment; } Gfx;
@@ -86,6 +86,6 @@ advance:
     func_8006DB14((s16) (u16) arg0, (s16) (u16) arg1);
     if (!(arg2))
     {
-        func_800DABD4((s16) (u16) arg0, (s16) (u16) arg1);
+        drawObjectsInDepthRange((s16) (u16) arg0, (s16) (u16) arg1);
     }
 }
