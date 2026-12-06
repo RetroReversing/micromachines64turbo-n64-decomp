@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 s16 getHudSlotValue(u8);                              /* extern */
 M2C_UNK drawHudText(M2C_UNK *, void *, M2C_UNK);  /* extern */
 M2C_UNK *getHudString(M2C_UNK);                    /* extern */
-s32 func_800F8394_code_800F784C(M2C_UNK);           /* extern */
+s32 updateRaceMenuInput(M2C_UNK);           /* extern */
 M2C_UNK func_8022489C_code_80222D60(void *, M2C_UNK, s16); /* extern */
 M2C_UNK drawMenuCursor(M2C_UNK *, void *, M2C_UNK); /* extern */
 M2C_UNK drawPulsingHighlight(void *, u8, M2C_UNK); /* extern */
@@ -86,7 +86,7 @@ extern void *raceHudBase;
     drawMenuCursor(getHudString(3), raceHudBase + 0x114, 0);
     __repair_phase_storage.value = 0;
     if (M2C_FIELD(raceHudBase, u8 *, 0xFF5) == 0xB) {
-        __repair_phase_storage.value = (func_800F8394_code_800F784C(0) & 0xFF) != 0;
+        __repair_phase_storage.value = (updateRaceMenuInput(0) & 0xFF) != 0;
     }
     return __repair_phase_storage.value;
 }

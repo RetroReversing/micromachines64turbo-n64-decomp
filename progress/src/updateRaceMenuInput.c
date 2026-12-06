@@ -8,7 +8,7 @@ inline static s32 inline_fn()
   return getPadPressedBits();
 }
 
-s32 func_800F8394_code_800F784C(void)
+s32 updateRaceMenuInput(void)
 {
   s32 temp_s0;
   s32 temp_s1;

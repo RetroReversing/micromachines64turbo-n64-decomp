@@ -21,7 +21,7 @@ s16 getHudSlotValue(u8);                              /* extern */
 s32 getPadPressedBits();                                /* extern */
 s32 *getHudString(s32);                    /* extern */
 s32 updateRaceAwardState();                  /* extern */
-s32 func_800F8394_code_800F784C();                  /* extern */
+s32 updateRaceMenuInput();                  /* extern */
 s32 func_800FEE54_code_800F784C(void);        /* extern */
 s32 func_8022489C_code_80222D60(void *, s32, s16); /* extern */
 s32 drawMenuCursor(s32 *, void *, s32); /* extern */
@@ -55,7 +55,7 @@ extern void *raceHudBase;
         if (*(u8 *)((s8 *)g + 0xFF5) == 2) {
             return 0;
         }
-        return func_800F8394_code_800F784C() & 0xFF;
+        return updateRaceMenuInput() & 0xFF;
     }
     {
         void *g = raceHudBase;
