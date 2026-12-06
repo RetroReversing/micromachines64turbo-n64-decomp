@@ -19,7 +19,7 @@ extern f32 D_8022E370, D_8022E380;
 extern f64 D_8022E378, D_8022E388, D_8022E390;
 extern s32 osVirtualToPhysical(s32);
 extern void buildTransformMatrix(s32 *, s16 *, s16 *, RenderMatrix *);
-extern void func_8002C12C(s32);
+extern void emitTextureLoadDl(s32);
 extern void drawObjectParts(SceneryModel *);
 extern s32 func_8022FFB8_code_8022EED0();
 
@@ -96,7 +96,7 @@ void func_802321FC_code_8022EED0(void) {
             s32 off;
             m = D_8024C2E0 + MODEL((u16)i * 20);
             if (SPECIAL(m)) {
-                func_8002C12C(0);
+                emitTextureLoadDl(0);
             }
             matrix = renderState->next;
             renderState->next = matrix + 1;
@@ -125,7 +125,7 @@ void func_802321FC_code_8022EED0(void) {
                     CMD(0x03860010, &D_80246128);
                     CMD(0x03880010, &D_80246120);
                     CMD(0xB7000000, 0x22205);
-                    func_8002C12C(0);
+                    emitTextureLoadDl(0);
                 }
                 {
                     PositionOffset *p;
@@ -169,7 +169,7 @@ void func_802321FC_code_8022EED0(void) {
             for (k = 0; (u16)k != 4; ++k) {
                 m = D_8024C2E0 + MODEL(caseOff) + (u16)k;
                 if (SPECIAL(m)) {
-                    func_8002C12C(0);
+                    emitTextureLoadDl(0);
                 }
                 OFFSET_TRANSFORM(caseOff, m, group.p[(u16)k]);
                 MATRIX_CMD(matrix);

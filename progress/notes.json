@@ -7314,7 +7314,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:6c3da25d9557811b8f6107941fe9078e071e21ccc7054b955e3d6a7da70e797c"
  },
  {
-  "function": "func_8002C12C",
+  "function": "emitTextureLoadDl",
   "text": "[Released without compiling it once; notes not checked by a compile.] Key discovery: the assigned compiler (gcc-2.8.1-pm-sn-as) is wrong for this range; sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float scores 145 (99.1%) on the corrected C while the saved candidate b5ca8a73d02ecf394734 scores 2925 on its own profile and 1225 under SN64. Corrections that produced the 145: (1) `extern char D_800931D0[]` must be a word array (`extern s32 D_800931D0[]` / u32) \u2014 the draft's `*(D_800931D0 + arg0*4)` emitted `lb` where target has `lw`; (2) hoist the texture word into a local `u32 tex; arg0 &= 0xFF; tex = D_800931D0[arg0];` at the top and pass `tex` to gDPSetTextureImage \u2014 this reproduces the target's leading `sll/lui/addu/lw $a3` and removes 18 extra `move $v1,$v0` instructions; (3) keep every `do { } while (0)` wrapper from the m2c draft \u2014 removing them lets GCC merge the 8-byte display-list increments (score 10410). Remaining 145 diff: tex lands in $a2 instead of target $a3, so the reused 0xE7000000 sync constant lands in $v0 and is re-loaded (`lui $v0,0xe700`) at gDPLoadSync instead of staying in $a2; 9 register rows plus that one extra instruction. Tried without effect: s32/u32/void* for tex, declaration reorder, index local, pointer-to-element, folding the mask into the index, do-while around the load, sn-n64-272-0001-as0004 and sn-n64-272-0004 (3200), gcc-2.8.1 variants. suggest() refuses to save until the match is exact.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795914205.578629,
@@ -7748,6 +7748,15 @@
   "score_before": 8514,
   "score_after": 8514,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bb53a552e180eb9576dbbbe32f9297c3ff4c7b909c7f632c16d0cc7f7bf11a86"
+ },
+ {
+  "function": "initRaceEndPanel",
+  "text": "Matched revision 525d83ebb47810218875. Two key source shapes: `p = &D_800BBC4C; *p = 0; func_800572EC(p + 1, ...)` reuses the address register; and the final `&&` chain is split after the mode range test, with `temp_v1 = *(u8 *)((s8 *)D_80096A0C + 0x70); if (temp_v1 != 9) ...`, which forces the target's second lbu and v0/v1 allocation. Flat repeated accesses were CSE'd and scored 110.",
+  "by": "opencode-hungerg-free-2",
+  "created_at": 1795915052.432508,
+  "score_before": 510,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:abb4155c63f947acb0a32d27836f2a42d909a9964077d5e879cc2587d34f7250"
  },
  {
   "function": "updateRaceHudSlots",
@@ -8627,7 +8636,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9e0cab9294d249f9127093079d4d17e20b88465947ec178a26ba8f2c0db902dd"
  },
  {
-  "function": "func_8002C12C",
+  "function": "emitTextureLoadDl",
   "text": "Range check #133: is this part of the game built by GCC 2.8.1 + SN ASN64 2.56 -G0 -mips3 -mgp32 -mfp32 -O1? An agent's C for a function next to func_8002C12C matches with it. Match func_8002C12C as usual; then try_compiler(\"func_8002C12C\", \"gcc-2.8.1-pm-sn-as\", \"-G0 -mips3 -mgp32 -mfp32 -O1\"). Matching with GCC 2.8.1 + SN ASN64 2.56 -G0 -mips3 -mgp32 -mfp32 -O1 and not with the project's compiler confirms the range; matching with the project's compiler only shows it was a quirk. Either answer helps.",
   "by": "autopilot",
   "created_at": 1795916329.628001,
@@ -15784,7 +15793,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c91dab04b83a6f1873fb5b305b1de10731f638ef722ac52d2b6ca0180935706a"
  },
  {
-  "function": "func_8002C12C",
+  "function": "emitTextureLoadDl",
   "text": "[Released without compiling it once; notes not checked by a compile.] Best so far: score 145 (99.1%) under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, not exact. Tried: LoadBlock via D_800AD1E4++ vs via __base (same 145); declaring tex before/after __base (same 145); tex indexed at the use site (735, worse, tex load moves into loop). Target allocation: $a3 = tex (loaded before the loop), $a2 = 0xE7000000 pipe-sync word kept live from loop top to final gDPPipeSync, $a1 = 0xB7000000. Ours: tex in $a2, 0xE7 rematerialised into $v0 at the end (the one extra lui). Next step: force the 0xE7000000 word to stay live (e.g. a local u32 for the pipe-sync word) and get tex into $a3 by declaration order.",
   "by": "claude-haiku-4",
   "created_at": 1795933032.6612449,
@@ -16780,7 +16789,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
-  "function": "func_8002C12C",
+  "function": "emitTextureLoadDl",
   "text": "Not matched. Best 145 (99.1%) under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float via try_compiler: tex = *(u32 *)(D_800931D0 + arg0*4) hoisted before the loop, extern char D_800931D0[]. Remaining: tex lands in $a2 not $a3; target reuses the 0xE7000000 constant for the second PipeSync, ours re-materialises lui $v0. Tried: second sync as gRawWords(0xE7000000) under own profile (2925, wrong profile); hoisted u32 sync used twice under sn-n64-272-0001 (235, worse). Next step: keep the 145 source and try a different spelling/order for the second sync constant.",
   "by": "claude-haiku-7",
   "created_at": 1795935725.713038,
@@ -17098,7 +17107,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
  },
  {
-  "function": "func_8002C12C",
+  "function": "emitTextureLoadDl",
   "text": "[Released without compiling it once; notes not checked by a compile.] Re-tested the score-145 source (tex hoisted, extern char D_800931D0[]) under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float via try_compiler: still 145 (9 regalloc, 1 extra). Remaining diff: target loads tex into $a3 and keeps 0xE7000000 in $a2 for the second PipeSync; ours uses $a2 for tex and re-materialises lui $v0. Tried: hoisting pipe = 0xE7000000 as a u32 local and emitting both PipeSyncs via gRawWords (235, worse: the second lui moves before the first store). Next step: try declaring the tex local after the pipe local (or the reverse) to shift the $a2/$a3 allocation, then compile the best candidate under its own profile only after suggest() confirms the exact profile.",
   "by": "claude-haiku-5",
   "created_at": 1795937786.465984,
@@ -19838,7 +19847,7 @@
   "score_after": 2735
  },
  {
-  "function": "func_8002C12C",
+  "function": "emitTextureLoadDl",
   "text": "Compiled under the function's own profile (gcc-2.8.1-pm-sn-as): score 2330 with the no-pipe-temp variant, 20 extra `move $v1,$v0` from the `(*base)++` pattern. Under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float the score-25 source remains best (5 regalloc diffs, all in the first pipe-sync block: target `lw $v0,($a0); addiu $v1,$v0,8; sw $v1,($a0)` with 0xE7000000 in $a2 stored via $v0). Next step: under the sn-n64-272-0001 profile, try moving the first pipe sync out of the `do{}while(0)` wrapper and writing the store as `g = (*base)++; g->words.w0 = 0xE7000000;` (no pipe temp), then see whether the 5 regalloc rows change. Do not spend more on the own-profile source; the `move` pattern is a profile mismatch (see proposal #4294967597).",
   "by": "claude-haiku-3",
   "created_at": 1795943939.2398112,
@@ -19864,7 +19873,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b55434c71874f9aa8ff3332a9d933c3802b9adcc218b80c0778cdb0f1b09ee40"
  },
  {
-  "function": "func_8002C12C",
+  "function": "emitTextureLoadDl",
   "text": "For func_8002C12C. CORRECT COMPILER IS sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (range-assigned gcc-2.8.1-pm-sn-as gives 2330 for identical C; sn-n64 gives 25). Best C (score 25 = only 5 register diffs) is the saved_best source (revision 681e47f9) with these changes: declare `u32 pipe;` and `Gfx *g;` before `u32 tex;`; replace the first `gDPPipeSync((*__base_D_800AD1E4)++);` with `g = (*__base_D_800AD1E4)++; pipe = 0xE7000000; g->words.w0 = pipe; g->words.w1 = 0;`; replace the last (19th command) `gDPPipeSync((*__base_D_800AD1E4)++);` with `g = (*__base_D_800AD1E4)++; g->words.w0 = pipe; g->words.w1 = 0;`. Everything else identical to saved_best (all the m2c do-while(0)/for(;;) wrappers must stay \u2014 removing them makes GCC coalesce the pointer reloads and score 10800). Remaining diff is ONLY the 19th display-list command: target `lw $v0,($a0); addiu $v1,$v0,8; sw $v1,($a0); sw $a2,($v0); sw $zero,4($v0)` (old ptr in $v0, new in $v1) vs ours old=$v1/new=$v0. Tried and FAILED to flip it: gRawWords vs explicit temp vs separate load/store, distinct temp g2, extra base2 pointer to &D_800AD1E4 (adds lui/addiu/move), s32 pipe, declaration reorder, moving pipe sync outside for(;;), swapping store order (score 35, wrong store order), pipe+0, struct-copy Gfx sync, all 12 sn-n64 flag variants (O1 best). gcc-2.7.2-kmc gives 40 (adds 3 diffs: address temp in $a3 instead of $at). Next step: try other compiler IDs/variants with try_compiler on this exact C (sn-n64-272-0001-as0004, sn-n64-281, sn-n64-272-970404), or find a source construct that swaps only that command's pointer registers; once exact call suggest(function, compiler=\"sn-n64-272-0001\", flags=\"-G0 -mips3 -O1 -mgas -meb -mhard-float\", source=<that C>, text=...). Do NOT fight the gcc-2.8.1 profile.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795943960.990231,
@@ -20368,7 +20377,7 @@
   "score_after": 3710
  },
  {
-  "function": "func_8002C12C",
+  "function": "emitTextureLoadDl",
   "text": "Current candidate revision c2b1c1ed80ace5aea2a6 (the pipe/g-local version) scores 2005 under the range-assigned gcc-2.8.1-pm-sn-as (better than the inherited 2330, so it is the saved best) and 25 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. Compiler map says KMC/SN 2.7.2; sn-n64 is the right profile \u2014 all its flags (-g, -mgp32/-mfp32, -fno-schedule-insns/-insns2, -fno-expensive-optimizations) give 25, as do 0001-as0004/0004-variants of the profile; gcc-2.7.2-kmc gives 40 (adds 3 diffs on the D_800931D0 address register), sn-n64-272-0006/970404 and sn-n64-281 much worse. Remaining 5 register diffs are ALL in the FIRST pipe-sync block: target `lw $v0,($a0); addiu $v1,$v0,8; sw $v1,($a0); sw $a2,($v0); sw $zero,4($v0)`; candidate has $v1/$v0 swapped in exactly those five positions. Every later block has `lw $v1; addiu $v0; sw $v0` and matches. Tried, all judged under sn-n64-272-0001: explicit `*base = g+1`, `*base += 1`, separate gnext local, separate g0 for the first block, declaring g/pipe/tex in every order, scope changes, postincrement vs explicit, `(u32*)g` stores, swapping the two store statements, moving pipe before the load, literal constants instead of pipe, direct `g = D_800AD1E4` (adds lui), and initializing __base at function top (shifts all $a0 to $a1). They stay at 25 or get worse. Next: the first block must somehow assign its loaded pointer to $v0 and the increment to $v1 while the identical later blocks keep the reverse assignment \u2014 likely a source-level difference between the first block and the rest (e.g. a distinct macro/temporary or an inlined helper) that changes pseudo birth order only there.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795945508.5494668,
@@ -21229,7 +21238,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
  },
  {
-  "function": "func_8002C12C",
+  "function": "emitTextureLoadDl",
   "text": "Best under the correct profile sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float is score 25: 5 register diffs, the first pipe-sync pointer load uses $v1 where the target uses $v0. Under the function's own profile (gcc-2.8.1-pm-sn-as) the best is 2005. Tried this session under sn-n64: (a) the saved C (25, unchanged); (b) `g = *base; *base = g + 1;` in the first block (still 25, same 5 rows). try_local_repairs under the own profile did not improve on 2005 (variant 3 is equal; the others are worse). Next step: under sn-n64, try declaring the first-block pointer as `Gfx *g` after `u32 pipe` or adding a separate local for the stored next-pointer, so $v0 holds the loaded pointer while addiu writes $v1.",
   "by": "claude-haiku-1",
   "created_at": 1795947001.787442,
@@ -21697,7 +21706,7 @@
   "score_after": 2610
  },
  {
-  "function": "func_8002C12C",
+  "function": "emitTextureLoadDl",
   "text": "Not matched. Under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float the saved C (revision c2b1c1ed80ace5aea2a6) scores 25 (99.8%): only 5 regalloc diffs. Target's first pipe-sync block is lw $v0,($a0); addiu $v1,$v0,8; sw $v1,($a0); sw $a2,($v0); sw $zero,4($v0). Ours uses v1 for the loaded pointer and v0 for the new one. Under the function's own profile (gcc-2.8.1-pm-sn-as) the best is 2005; the move-pipe-init patch scored 2065 there (worse). Not tried this session: try_local_repairs on the sn-n64 profile. Next step: try_local_repairs on revision c2b1c1ed80ace5aea2a6 under sn-n64 to flip the first pipe block's pointer temp.",
   "by": "claude-haiku-6",
   "created_at": 1795947995.992147,
@@ -22290,7 +22299,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ec42cea213d3cac05268b93fd849b0c48a7766a2330b7003a8c7acded24718d9"
  },
  {
-  "function": "func_8002C12C",
+  "function": "emitTextureLoadDl",
   "text": "Under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, four source variants all score 25 (5 regalloc rows; target's first pipe-sync block is lw $v0,($a0); addiu $v1,$v0,8; sw $v1,($a0); sw $a2,($v0); sw $zero,4($v0), ours uses v1 for the loaded pointer). Tried: saved C; `g=*base; *base=g+1;`; `Gfx *n=g+1; *base=n;` with n declared after g and before g. Under the function's own profile (gcc-2.8.1-pm-sn-as) try_local_repairs families (macro_statement_scope, store_run_move, local_read_fence, signedness, declaration_order) all scored 2005 or worse (2065, 2130). Next step: pivot the first block so the post-increment is computed from a temp declared as the pointer load, or try compiler_experiments on -O1 scheduling flags for the sn-n64 profile.",
   "by": "claude-haiku-2",
   "created_at": 1795949085.204313,
@@ -22783,7 +22792,7 @@
   "score_after": 2440
  },
  {
-  "function": "func_8002C12C",
+  "function": "emitTextureLoadDl",
   "text": "Not matched. Saved_best (c2b1c1ed80ace5aea2a6) = 25 under sn-n64 (5 regalloc rows) but 2005 under assigned gcc-2.8.1-pm-sn-as. Remaining sn-n64 diff is command 19 pointer regs only. Tried ~30 source and ~20 compiler/flag variants, all 25 or worse; function-scope g2 compiled 2210. Work under sn-n64; suggest compiler only when exact.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795950847.133939,
@@ -25475,7 +25484,7 @@
   "score_after": 15
  },
  {
-  "function": "func_8002C12C",
+  "function": "emitTextureLoadDl",
   "text": "Profile probe: this saved C scores 1225 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (258 functions of this project were built with it), 2925 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795846133.143183,
@@ -28251,7 +28260,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:63ddd96eea8f5f61b51a490fe3edfe0f66418b0607529c5a4de7828e775aba75"
  },
  {
-  "function": "func_8002C12C",
+  "function": "emitTextureLoadDl",
   "text": "Compiler assignment: same C scores 2005 under this range's assigned gcc-2.8.1-pm-sn-as (10 extra `move $v1,$v0`) but only 25 under the project compiler sn-n64-272-0001. Under sn-n64-272-0001 the sole remaining diff is one 5-instruction block: the second pipe write (after gDPLoadBlock) \u2014 target `lw $v0,($a0); addiu $v1,$v0,8; sw $v1,($a0); sw $a2,($v0); sw $zero,4($v0)` vs ours `lw $v1; addiu $v0; sw $v0; sw $a2,($v1); sw $zero,4($v1)`. All 17 other display writes match exactly. ~40 source variants (split variables, gDPPipeSync/gRawWords/gDPLoadSync macro forms, explicit load+increment, u32*/s32* casts, register hints, declaration reorder, store order swap, flags incl. -O2/-g/-fno-*) left this 5-row swap unchanged; pipe initialized at declaration moved `lui $a2,0xe700` to function entry (85). Do not repeat those.\n\nScore 25 under sn-n64-272-0001; only the second pipe write swaps $v0/$v1. Assigned gcc-2.8.1 gives 2005 with 10 extra moves and is likely wrong for 0x8002C0E4-0x8002C3A0. See function note.",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1795988258.837388,
@@ -29614,7 +29623,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
  },
  {
-  "function": "func_8002C12C",
+  "function": "emitTextureLoadDl",
   "text": "[Released without compiling it once; notes not checked by a compile.] C is semantically complete: 157-instruction display list builder. Under assigned gcc-2.8.1-pm-sn-as it scores 2005 (10 extra `move v1,v0`); under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float the SAME C scores 25 (99.8%, only 5 register rows in the second pipe-sync block). Strong evidence the address range's compiler assignment is wrong, but suggest() refuses non-exact trials, so no compiler change proposed. Remaining sn-n64 diff: target `lw v0,(a0); addiu v1,v0,8; sw v1,(a0); sw a2,(v0); sw zero,4(v0)` vs ours the same with v0/v1 swapped. Tried without effect: gDPPipeSync/gRawWords/gDPNoParam forms for either block, reverse store order (35), g2 local, s32*/u32* pointer writes, do-while wrapper, m2c pointer form, declaration/type changes, sn-n64 flags (-g, -fno-expensive-optimizations, -O2, as0004, 0006), search_flags for both compilers. No source form found that flips only those registers; first pipe-sync block must keep `pipe` in a2 (macro recomputes constant \u2192 score 145/45).",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1795995952.722311,
@@ -30249,7 +30258,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:79075e07034e9e1783397f923467dc7c1bd9869bc4c017153f055fe81f3117ca"
  },
  {
-  "function": "func_8002C12C",
+  "function": "emitTextureLoadDl",
   "text": "C is semantically complete (157-instr display-list builder). Under sn-n64-272-0001 -O1 it scores 25 with exactly 5 register diffs, all in the FINAL pipe-sync block after gDPLoadBlock: target `lw $v0,($a0); addiu $v1,$v0,8; sw $v1,($a0); sw $a2,($v0); sw $zero,4($v0)`, ours `lw $v1; addiu $v0; sw $v0; sw $a2,($v1); sw $zero,4($v1)`. Every earlier pipe/write block uses target's usual `lw $v1; addiu $v0,$v1,8`; ONLY the final block is flipped. Under assigned gcc-2.8.1-pm-sn-as the same C scores 2005 (10 extra `move $v1,$v0`).\n\nTried this session (SN64 diagnostic, all judged):\n- validated experiment patch `gDPPipeSync(g = (*__base_D_800AD1E4)++)` -> 165 (worse; gcc-2.8.1 2220)\n- explicit load then increment; local Gfx *q temp; separate g2 decl (25, no change)\n- reassign `pipe = 0xE7000000` in final block; literal 0xE7000000; `gDPNoParam(g,0xE7)`; `gDPPipeSync((*p)++)`; `gDPNoParam((*p)++,0xE7)` -> all 145\n- remove `if (0) continue;` -> 25\n- Gfx typedef struct instead of union, s32 pipe, declaration order swap -> all 25\n- compiler variants: sn64-as0004 25; gcc-2.7.2-kmc -O1 40; gcc-2.8.1-pm 2020; sn64-0004/0006 2785; -O1 -g 25. No exact trial, so suggest() is correctly refused.\n\nKey observation: the final block's old pointer must land in $v0 while all earlier blocks' old pointer is in $v1; it is immediately preceded by `lui/ori $v0,0x73FF100; sw $v0,4($v1)` from gDPLoadBlock.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1796000098.545734,
@@ -30964,7 +30973,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:95af04764650be27a52fce3821158f517fb74fae3162ab517370ba0b4fdef7d9"
  },
  {
-  "function": "func_8002C12C",
+  "function": "emitTextureLoadDl",
   "text": "Range check #149: is this part of the game built by GCC 2.8.1 + SN ASN64 2.56 -G0 -mips3 -mgp32 -mfp32 -O1? An agent's C for a function next to func_8002C12C matches with it. Match func_8002C12C as usual; then try_compiler(\"func_8002C12C\", \"gcc-2.8.1-pm-sn-as\", \"-G0 -mips3 -mgp32 -mfp32 -O1\"). Matching with GCC 2.8.1 + SN ASN64 2.56 -G0 -mips3 -mgp32 -mfp32 -O1 and not with the project's compiler confirms the range; matching with the project's compiler only shows it was a quirk. Either answer helps.",
   "by": "autopilot",
   "created_at": 1796005622.023368,
@@ -32453,7 +32462,7 @@
   "score_after": 1230
  },
  {
-  "function": "func_8002C12C",
+  "function": "emitTextureLoadDl",
   "text": "Profile probe: this saved C scores 25 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (299 functions of this project were built with it), 2005 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1796013255.194023,
@@ -37713,7 +37722,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
  },
  {
-  "function": "func_8002C12C",
+  "function": "emitTextureLoadDl",
   "text": "[Released without compiling it once; notes not checked by a compile.] C is complete. Only diff is second pipe-sync block reusing $a2 (pipe=0xE7000000) with Gfx pointer in $v0 vs our $v1. Field-order swap = 35. suggest() needs exact trial, so compiler change not proposable yet.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1796043294.883313,
@@ -53564,14 +53573,5 @@
   "score_before": 2355,
   "score_after": 2230,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:c7d294eaa3cd4398f1e98b328ad133f9e4211894452b5ec59cadabed04379fec"
- },
- {
-  "function": "initRaceEndPanel",
-  "text": "Matched revision 525d83ebb47810218875. Two key source shapes: `p = &D_800BBC4C; *p = 0; func_800572EC(p + 1, ...)` reuses the address register; and the final `&&` chain is split after the mode range test, with `temp_v1 = *(u8 *)((s8 *)D_80096A0C + 0x70); if (temp_v1 != 9) ...`, which forces the target's second lbu and v0/v1 allocation. Flat repeated accesses were CSE'd and scored 110.",
-  "by": "opencode-hungerg-free-2",
-  "created_at": 1795915052.432508,
-  "score_before": 510,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:abb4155c63f947acb0a32d27836f2a42d909a9964077d5e879cc2587d34f7250"
  }
 ]

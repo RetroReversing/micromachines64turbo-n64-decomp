@@ -1,4 +1,4 @@
-s32 func_8002C12C();
+s32 emitTextureLoadDl();
 s32 isMenuAnimRunning();
 s32 startMenuAnim();
 s32 setHudElementPos();
@@ -82,7 +82,7 @@ inline static s32 inline_fn(u8 arg0) { return (s32)arg0; }
   boxCenter = (f64)((s16)(screenY + 0x9C));
   func_800EABB0((s16)((s32)(boxCenter - D_800CE440)), 0x44, (s16)((s32)((boxCenter + D_800CE440) + D_800CE448)), 0xB6);
   func_80227A24_code_80222D60(textPosX, -0x3E, 0, textScale = D_800CE450, textScale, textScale, D_801081E4, 0);
-  func_8002C12C(0);
+  emitTextureLoadDl(0);
   func_80227A24_code_80222D60(textPosX, -0x3E, 0, textScale, textScale, textScale, 0x10, D_801081E4);
   func_80227A24_code_80222D60(textPosX, -0x3E, 0, 1.2f, textScale, textScale, 0xB, D_801081E4);
   func_800EABB0(0, 0, 0x140, 0xF0);

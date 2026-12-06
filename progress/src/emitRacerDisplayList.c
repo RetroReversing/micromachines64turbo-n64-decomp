@@ -1,5 +1,5 @@
 s32 buildTransformMatrix(s32, s32, s16 *, s32);
-s32 func_8002C12C(s32);
+s32 emitTextureLoadDl(s32);
 s32 func_8004AAC0(s32, s32 *);
 s32 func_8004AD28(s32 *, s32);
 s32 buildObjectMatrix(s32 *, s32);
@@ -74,7 +74,7 @@ extern u8 D_80107EC0[];
   flagByteCopy = flagByte;
   if (flagByteCopy != 0x32)
   {
-    func_8002C12C(flagByteCopy);
+    emitTextureLoadDl(flagByteCopy);
   }
   matrixAddr = *((s32 *) (((char *) renderState) + 0x11308));
   *((s32 *) (((char *) renderState) + 0x11308)) = (s32) (matrixAddr + 0x40);
