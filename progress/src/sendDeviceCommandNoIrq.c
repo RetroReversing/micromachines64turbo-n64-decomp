@@ -1,4 +1,3 @@
-/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 #ifndef M2C_DEFINES
 #define M2C_DEFINES
 typedef s32 M2C_UNK;
@@ -12,16 +11,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80027F00();                                /* extern */
-M2C_UNK func_80027F38(s32);                         /* extern */
+s32 osDisableInt();                                 /* extern */
+M2C_UNK osRestoreInt(s32);                          /* extern */
 s32 issueDiskCommand(M2C_UNK, s32, M2C_UNK, M2C_UNK);  /* extern */
 
-s32 func_80028DD0(s32 arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    s32 temp_s0;
-    s32 temp_s0_2;
+/* Runs 64DD command 0x707 through issueDiskCommand with interrupts disabled around the call, and returns its result. */
+s32 sendDeviceCommandNoIrq(s32 param1, M2C_UNK param2, M2C_UNK param3) {
+    s32 result;
+    s32 savedIntState;
 
-    temp_s0_2 = func_80027F00();
-    temp_s0 = issueDiskCommand(0x707, arg0, arg1, arg2);
-    func_80027F38(temp_s0_2);
-    return temp_s0;
+    savedIntState = osDisableInt();
+    result = issueDiskCommand(0x707, param1, param2, param3);
+    osRestoreInt(savedIntState);
+    return result;
 }
