@@ -31,7 +31,7 @@ typedef struct { u32 p; } HandlerEnt;
 extern HandlerEnt D_8009A640[];
 extern s32 gObjectSlotCount;
 extern void *gObjectSlotPool;
-extern s32 func_800883D8(s32);
+extern s32 queueAnimationEvent(s32);
 extern void advanceVoiceStream(void *);
 extern void stepVoiceEnvelope(void *);
 extern s32 spawnObjectGroup(void *);
@@ -105,6 +105,6 @@ extern s32 spawnObjectGroup(void *);
         recordIndex++;
         animRecord++;
     }
-    func_800883D8(vehicleSlot);
+    queueAnimationEvent(vehicleSlot);
     return vehicleSlot;
 }

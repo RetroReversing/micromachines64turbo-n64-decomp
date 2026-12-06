@@ -20,7 +20,7 @@ void splitTimeDigits(S *s)
   u16 d4;
   u16 d5;
   
-  n = s->unk8;
+  __builtin_memcpy((void *)&n, &s->unk8, 8);
   {
     s64 r;
     r = func_800753C0(n, 10);

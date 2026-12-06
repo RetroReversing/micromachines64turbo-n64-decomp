@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800883D8(s32);                         /* extern */
+M2C_UNK queueAnimationEvent(s32);                         /* extern */
 s32 spawnObjectGroup(s32);                             /* extern */
 
 s32 func_800870A4(s32 arg0) {
@@ -25,6 +25,6 @@ s32 func_800870A4(s32 arg0) {
 
     temp_v0 = spawnObjectGroup(arg0);
     
-    func_800883D8(temp_v0);
+    queueAnimationEvent(temp_v0);
     return temp_v0;
 }
