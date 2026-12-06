@@ -15,7 +15,7 @@ extern u8 D_802082D8;
 s32 func_80066C60(s32);
 s32 func_80066D1C();
 s32 func_800D0374(u32);
-s32 func_800D0F68(u32);
+s32 showRacerNameBanner(u32);
 s32 spawnRaceMessage(s32);
 s32 func_800D14CC();
 
@@ -98,7 +98,7 @@ void assignNextRacerToPlace(void *playerObj)
                     while (((s32) racerIdx) < racerSlotCount);
                 }
                 D_80100669 = 1;
-                func_800D0F68(currentRacerIndex);
+                showRacerNameBanner(currentRacerIndex);
                 spawnRaceMessage(0);
             }
         }

@@ -19,9 +19,9 @@ void *func_800CE9D0();
 void *func_800CEB10();
 extern u8 D_8009328E;
 extern s32 gBannerPhase;
-extern s32 func_800D0C38;
+extern s32 updateRaceBannerTimer;
 
-void func_800D0F68(s32 arg0) {
+void showRacerNameBanner(s32 arg0) {
     s32 var_v0;
     void *temp_v0;
 
@@ -31,7 +31,7 @@ void func_800D0F68(s32 arg0) {
     }
     temp_v0 = func_800CE9D0();
     M2C_FIELD(temp_v0, s16 *, 0) = 5;
-    M2C_FIELD(temp_v0, s32 **, 4) = &func_800D0C38;
+    M2C_FIELD(temp_v0, s32 **, 4) = &updateRaceBannerTimer;
     if (D_8009328E != 0) {
         var_v0 = getRacerNameBankEntry(arg0 >> 1);
     } else {

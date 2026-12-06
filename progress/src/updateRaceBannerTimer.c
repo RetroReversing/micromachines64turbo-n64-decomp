@@ -3,7 +3,7 @@ s32 freeObjectNode(void);
 s32 updateRaceRankings();
 extern s8 D_80093285;
 extern s32 gBannerPhase;
-void func_800D0C38(void *arg0)
+void updateRaceBannerTimer(void *arg0)
 {
   s32 var_a1;
   u16 temp_v0;

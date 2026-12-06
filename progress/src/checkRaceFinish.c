@@ -24,7 +24,7 @@ s32 assignStartGridSlot();
 s32 func_800D0308();
 s32 func_800D0374();
 s32 func_800D065C();
-s32 func_800D0F68();
+s32 showRacerNameBanner();
 s32 spawnRaceMessage();
 extern u8 D_8009328E;
 extern u8 cheatToggle7;
@@ -77,7 +77,7 @@ void checkRaceFinish(void) {
                 func_800D065C(placings[0]);
             } else {
                 racerIndex = 0;
-                func_800D0F68(placings[0]);
+                showRacerNameBanner(placings[0]);
                 spawnRaceMessage(1);
                 D_8009418D = 0;
             }
