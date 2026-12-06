@@ -8144,60 +8144,49 @@ s32 _allocatePVoice(ALSynth *drvr, PVoice **pvoice, s16 priority);
 
 /* Allocates a physical voice for a virtual voice. If the physical voice was stolen from another voice, queues a volume ramp and a stop on its filter so the old sound is cut off. Returns nonzero when a voice was allocated. */ s32 alSynAllocVoice(ALSynth *synth, ALVoice *voice, ALVoiceConfig *config)
 {
-    PVoice  *pvoice = 0;
-    ALFilter *filter;
-    ALParam *param;
+    PVoice *physVoice = 0;
+    ALFilter *channelFilter;
+    ALParam *filterParam;
     s32 stolen;
 
+    voice->priority = config->priority;
+    voice->unityPitch = config->unityPitch;
+    voice->table = 0;
+    voice->fxBus = config->fxBus;
+    voice->state = 0;
+    voice->pvoice = 0;
 
+    stolen = _allocatePVoice(synth, &physVoice, config->priority);
 
-    voice->priority     = config->priority;
-    voice->unityPitch   = config->unityPitch;
-    voice->table        = 0;
-    voice->fxBus        = config->fxBus;
-    voice->state        = 0 ;
-    voice->pvoice       = 0;
-
-    stolen = _allocatePVoice(synth, &pvoice, config->priority);
-
-    if (pvoice) {     
-
-        filter = pvoice->channelKnob;
+    if (physVoice) {
+        channelFilter = physVoice->channelKnob;
 
         if (stolen) {
+            physVoice->offset = 512;
+            physVoice->vvoice->pvoice = 0;
 
-            pvoice->offset = 512;
-            pvoice->vvoice->pvoice = 0;  
+            filterParam = __allocParam();
+            filterParam->delta = synth->paramSamples;
+            filterParam->type = AL_FILTER_SET_VOLUME;
+            filterParam->data.i = 0;
+            filterParam->moredata.i = physVoice->offset - 64;
+            (*channelFilter->setParam)(channelFilter, AL_FILTER_ADD_UPDATE, filterParam);
 
-
-
-            param = __allocParam();
-            param->delta      = synth->paramSamples;
-            param->type       = AL_FILTER_SET_VOLUME;
-            param->data.i     = 0;
-            param->moredata.i = pvoice->offset - 64;
-            (*filter->setParam)(filter, AL_FILTER_ADD_UPDATE, param);
-
-
-
-            param = __allocParam();
-            if (param) {
-                param->delta  = synth->paramSamples + pvoice->offset;
-                param->type   = AL_FILTER_STOP_VOICE;
-                param->next   = 0;
-                (*filter->setParam)(filter, AL_FILTER_ADD_UPDATE, param);
+            filterParam = __allocParam();
+            if (filterParam) {
+                filterParam->delta = synth->paramSamples + physVoice->offset;
+                filterParam->type = AL_FILTER_STOP_VOICE;
+                filterParam->next = 0;
+                (*channelFilter->setParam)(channelFilter, AL_FILTER_ADD_UPDATE, filterParam);
             } else {
-
             }
-
         } else {
-            pvoice->offset = 0;
+            physVoice->offset = 0;
         }
 
-        pvoice->vvoice = voice;      
-        voice->pvoice  = pvoice;
-
+        physVoice->vvoice = voice;
+        voice->pvoice = physVoice;
     }
 
-    return (pvoice != 0);
+    return (physVoice != 0);
 }
