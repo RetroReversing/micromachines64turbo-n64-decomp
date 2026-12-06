@@ -20,7 +20,7 @@ s32 func_800531E8();
 s32 func_80071AD8();
 void *func_800CE9D0();
 s32 findLeaderAndLastPlace();
-s32 func_800D01F0();
+s32 assignStartGridSlot();
 s32 func_800D0308();
 s32 func_800D0374();
 s32 func_800D065C();
@@ -58,12 +58,12 @@ void checkRaceFinish(void) {
             if (placings[1] != placings[0]) {
                 func_800D0374(placings[1]);
                 if (D_80097430 >= 3) {
-                    func_800D01F0(placings[1]);
+                    assignStartGridSlot(placings[1]);
                 }
             }
             racePhysicsActive = 0;
             currentRacerIndex = (s32) placings[0];
-            if ((func_800D01F0(placings[0]) < D_800BD39C) && (D_8009418D == 0)) {
+            if ((assignStartGridSlot(placings[0]) < D_800BD39C) && (D_8009418D == 0)) {
                 event = func_800CE9D0();
                 M2C_FIELD(event, s16 *, 0) = 2;
                 M2C_FIELD(event, s32 **, 4) = &func_800CF388;
