@@ -2,7 +2,7 @@ s32 func_8005B220(void);
 void setDrawListEntry(s32, s32);
 extern s32 raceObjectCount;
 extern u8 D_80093277;
-extern s8 gDrawListFreeHint;
+extern s8 drawListFreeHint;
 extern s16 firstFreePolyIndex;
 extern s16 activePolyCount;
 extern s8 showTrackMapFlag;
@@ -11,9 +11,9 @@ extern s8 D_80117438;
 extern s8 drawListCount;
 extern char D_80117458[];
 extern u8 drawListEntries[];
-extern char D_8011ACC1[];
+extern char drawListSlotFlags[];
 extern char polySlotStarts[];
-extern char D_8011ACC4[];
+extern char polySlotEnds[];
 extern char drawListPolyCount[];
 
 /* Clears the draw-list tables and track-map flags, then sets the list counts and the road/object limits for a new race. */ void resetDrawLists(void) {
@@ -24,7 +24,7 @@ extern char drawListPolyCount[];
 
     showTrackMapFlag = 0;
     drawListCount = 0;
-    gDrawListFreeHint = 0;
+    drawListFreeHint = 0;
     activePolyCount = 0;
     firstFreePolyIndex = 0;
 
@@ -33,9 +33,9 @@ extern char drawListPolyCount[];
         slotOffset = (slotIndex << 16) >> 13;
         *(drawListEntries + slotOffset) = 0xFE;
         *(s16 *)(polySlotStarts + slotOffset) = -4;
-        *(s16 *)(D_8011ACC4 + slotOffset) = -4;
+        *(s16 *)(polySlotEnds + slotOffset) = -4;
         *(s16 *)(drawListPolyCount + slotOffset) = 0;
-        *(D_8011ACC1 + slotOffset) = 0;
+        *(drawListSlotFlags + slotOffset) = 0;
         slotIndex++;
     } while (slotIndex < 0x32);
 

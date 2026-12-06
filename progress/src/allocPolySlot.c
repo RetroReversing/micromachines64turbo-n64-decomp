@@ -5,7 +5,7 @@ extern char polyRows[];
 extern char D_8011745C[];
 extern char drawListEntries[];
 extern char polySlotStarts[];
-extern char D_8011ACC4[];
+extern char polySlotEnds[];
 extern char drawListPolyCount[];
 
 /* Allocates a free poly slot for a draw key, records the key and tag in the slot tables, and returns the slot index, or -1 when the key is out of range or the table is full. */ s32 allocPolySlot(s32 drawKey, s32 polyTag) {
@@ -28,7 +28,7 @@ extern char drawListPolyCount[];
                 slot = firstFreePolyIndex;
                 if (*(s16 *)(drawListPolyCount + entryOffset) != 0) goto else_arm;
                 *(s16 *)(polySlotStarts + entryOffset) = slot;
-                *(u16 *)(D_8011ACC4 + entryOffset) = slot;
+                *(u16 *)(polySlotEnds + entryOffset) = slot;
                 slotOffset = (s16) slot * 0x24;
                 *(s16 *)(D_8011745C + slotOffset) = -2;
                 *(s16 *)(polyRows + slotOffset) = -2;
@@ -39,10 +39,10 @@ found_return:
 else_arm:
                 slotOffsetB = (s16) slot * 0x24;
                 keyOffset = (drawKey & 0xFF) * 8;
-                *(s16 *)(D_8011745C + slotOffsetB) = *(s16 *)(D_8011ACC4 + keyOffset);
+                *(s16 *)(D_8011745C + slotOffsetB) = *(s16 *)(polySlotEnds + keyOffset);
                 *(s16 *)(polyRows + slotOffsetB) = -2;
-                *(s16 *)(polyRows + (*(s16 *)(D_8011ACC4 + keyOffset) * 0x24)) = slot;
-                *(u16 *)(D_8011ACC4 + keyOffset) = slot;
+                *(s16 *)(polyRows + (*(s16 *)(polySlotEnds + keyOffset) * 0x24)) = slot;
+                *(u16 *)(polySlotEnds + keyOffset) = slot;
 common:
                 activePolyCount = (u16) activePolyCount + 1;
                 keyOffsetB = (drawKey & 0xFF) * 8;

@@ -1,11 +1,11 @@
 s32 func_8006DD14();
 extern void *gfxCursor;
-extern char D_800C2F50[];
+extern char effectPool[];
 typedef struct { u16 f0; u8 pad[28]; } Slot_800C2F54;
 extern Slot_800C2F54 D_800C2F54[];
 typedef struct { u8 f0; u8 pad[29]; } Slot_800C2F69;
 extern Slot_800C2F69 D_800C2F69[];
-extern char D_800C2F6A[];
+extern char effectSlotStatus[];
 
 /* Writes the RDP setup commands for a sprite band, then draws every active sprite
  * whose position lies in [bandStart, bandEnd). */
@@ -65,12 +65,12 @@ void drawSpriteBand(s16 bandEnd, s16 bandStart) {
     index = 0;
     do {
         offset = (((s16) index) * 16 - (s16) index) * 2;
-        if (*(s16 *)(D_800C2F6A + offset) != -1) {
+        if (*(s16 *)(effectSlotStatus + offset) != -1) {
             if (*((u8 *)D_800C2F69 + offset) != 0) {
                 spritePos = *(s16 *)((char *)D_800C2F54 + offset);
                 if (spritePos < bandEnd) {
                     if (spritePos >= bandStart) {
-                        func_8006DD14(offset + D_800C2F50, spritePos);
+                        func_8006DD14(offset + effectPool, spritePos);
                     }
                 }
             }

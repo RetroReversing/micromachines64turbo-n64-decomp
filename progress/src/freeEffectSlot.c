@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s16 D_800C2F48;
+extern s16 effectSearchStart;
 extern s32 effectSpawnLimit;
 
 void freeEffectSlot(void *arg0) {
@@ -22,8 +22,8 @@ void freeEffectSlot(void *arg0) {
         M2C_FIELD(arg0, s16 *, 0x1A) = -1;
         effectSpawnLimit += 1;
         temp_v0 = M2C_FIELD(arg0, s16 *, 0x1C);
-        if (temp_v0 < D_800C2F48) {
-            D_800C2F48 = temp_v0;
+        if (temp_v0 < effectSearchStart) {
+            effectSearchStart = temp_v0;
         }
     }
 }

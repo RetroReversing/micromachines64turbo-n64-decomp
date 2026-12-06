@@ -1,5 +1,5 @@
 typedef struct { u8 b; u8 pad[7]; } Rec8;
-extern u8 gDrawListFreeHint;
+extern u8 drawListFreeHint;
 extern u8 drawListCount;
 extern Rec8 drawListEntries[];
 
@@ -13,16 +13,16 @@ extern Rec8 drawListEntries[];
         return 0xFD;
     }
     freeMarker = 0xFE;
-    index = gDrawListFreeHint;
+    index = drawListFreeHint;
     drawListEntries[index].b = value;
     drawListCount = drawListCount + 1;
     if ((u8)drawListCount < 0x32) {
-        next = gDrawListFreeHint + 1;
-        gDrawListFreeHint = next;
+        next = drawListFreeHint + 1;
+        drawListFreeHint = next;
         scan = next;
         while ((u8)scan < 0x32) {
             if (drawListEntries[(u8)scan].b == freeMarker) {
-                gDrawListFreeHint = scan;
+                drawListFreeHint = scan;
                 return index;
             }
             scan = scan + 1;
