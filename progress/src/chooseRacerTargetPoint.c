@@ -13,8 +13,8 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 isRacerTargetWithinBounds();                                /* extern */
-s32 func_8004F8C0(void);                       /* extern */
-s32 func_8004F930(M2C_UNK *);                       /* extern */
+s32 isTargetZInRange(void);                       /* extern */
+s32 isRacerZInRange(M2C_UNK *);                       /* extern */
 M2C_UNK updateRacerTargetFromBoundary(M2C_UNK *);                   /* extern */
 s32 computeRacerTargetPoint(M2C_UNK *);                       /* extern */
 extern s16 racerLineSlopeB;
@@ -37,14 +37,14 @@ int abs(int);
     if ((M2C_FIELD(racerPos, s32 *, 0) < D_800B8534) && (D_800B8542 < M2C_FIELD(racerPos, s32 *, 0)) && (M2C_FIELD(racerPos, s32 *, 4) < D_800B8538) && (D_800B8544 < M2C_FIELD(racerPos, s32 *, 4))) {
         targetState = computeRacerTargetPoint(racerPos);
     } else if (D_800B853E == D_800B8530) {
-        targetState = func_8004F8C0();
+        targetState = isTargetZInRange();
     } else if (D_800B8542 != D_800B8534) {
         absSlope = abs(racerLineSlopeB);
         racerAbsLineSlopeB = absSlope;
         updateRacerTargetFromBoundary(racerPos);
         targetState = isRacerTargetWithinBounds();
     } else {
-        targetState = func_8004F930(racerPos);
+        targetState = isRacerZInRange(racerPos);
     }
     return targetState & 0xFF;
 }

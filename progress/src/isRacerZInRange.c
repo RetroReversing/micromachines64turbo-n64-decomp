@@ -19,7 +19,7 @@ extern s16 D_800B8538;
 extern s16 D_800B8542;
 extern s16 D_800B8544;
 
-s32 func_8004F930(void) {
+s32 isRacerZInRange(void) {
     s32 var_v0;
 
     M2C_FIELD(&racerTargetX, s32 *, 0) = (s32) D_800B8542;

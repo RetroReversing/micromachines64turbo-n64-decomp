@@ -19,19 +19,19 @@ extern s16 D_800B8532;
 extern s16 D_800B853E;
 extern s16 D_800B8540;
 
-s32 func_8004F8C0(void) {
-    s32 var_v0;
+/* Projects the boundary segment onto the target X and returns 1 when the resulting Z lies between the two limits (D_800B8540 and D_800B8532), else 0. */ s32 isTargetZInRange(void) {
+    s32 inRange;
 
     M2C_FIELD(&racerTargetX, s32 *, 0) = (s32) D_800B853E;
     projectSegmentZAtTargetX(&racerBoundaryX);
-    var_v0 = 0;
+    inRange = 0;
     if (M2C_FIELD(&racerTargetX, s32 *, 4) >= D_800B8540) {
-        var_v0 = 0;
+        inRange = 0;
         if (D_800B8532 < M2C_FIELD(&racerTargetX, s32 *, 4)) {
-            return var_v0;
+            return inRange;
         }
-        var_v0 = 1;
-        return var_v0;
+        inRange = 1;
+        return inRange;
     }
-    return var_v0;
+    return inRange;
 }
