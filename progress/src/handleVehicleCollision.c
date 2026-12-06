@@ -30,47 +30,47 @@ typedef struct {
 } IndexedRow;
 extern IndexedRow scriptSlotTimers[];
 
-void handleVehicleCollision(void *vehicle, u32 collisionType) {
+/* Records a collision for one vehicle: queues a script slot when a sequence is running, then applies the per-kind response (spin, sound, respawn or settle timer). */ void handleVehicleCollision(void *vehicle, u32 collisionType) {
     s32 playerIndex;
-    u32 normalizedType;
-    s32 collisionCount;
+    u32 collisionKind;
+    s32 scriptCountNow;
 
     playerIndex = *(s16 *)((s8 *)vehicle + 0x216);
     func_80071AD8();
-    normalizedType = collisionType;
+    collisionKind = collisionType;
     if (D_80093264 == 1) {
-        if ((sequenceState >= 2) || ((sequenceState == D_80093264) && (normalizedType != raceStage))) {
+        if ((sequenceState >= 2) || ((sequenceState == D_80093264) && (collisionKind != raceStage))) {
             respawnCarOnTrack(vehicle, 1);
             return;
         }
-        collisionCount = activeScriptCount + 1;
-        activeScriptCount = collisionCount;
-        if (collisionCount == 1) {
+        scriptCountNow = activeScriptCount + 1;
+        activeScriptCount = scriptCountNow;
+        if (scriptCountNow == 1) {
             settleTimer = 0;
-            raceStage = normalizedType;
+            raceStage = collisionKind;
             sequenceTick = 0;
-            sequenceState = collisionCount;
+            sequenceState = scriptCountNow;
         }
         scriptSlotTimers[playerIndex].m4 = 1;
         scriptSlotTimers[playerIndex].m0 = sequenceTick;
-        scriptSlotTimers[playerIndex].m6 = (s16) normalizedType;
+        scriptSlotTimers[playerIndex].m6 = (s16) collisionKind;
         scriptSlotTimers[playerIndex].m14 = D_800B8644;
         sequenceTick += D_800B8570;
     } else {
-        if ((u32)(normalizedType - 9) < 2U) {
-            normalizedType += 2;
+        if ((u32)(collisionKind - 9) < 2U) {
+            collisionKind += 2;
         }
-        if (normalizedType == 5) {
-            normalizedType = 0xF;
+        if (collisionKind == 5) {
+            collisionKind = 0xF;
         }
         playerIndex = *(s16 *)((s8 *)vehicle + 0x216);
         scriptSlotTimers[playerIndex].m4 = 1;
-        scriptSlotTimers[playerIndex].m6 = (s16) normalizedType;
+        scriptSlotTimers[playerIndex].m6 = (s16) collisionKind;
         scriptSlotTimers[playerIndex].m14 = D_800B8644;
         scriptSlotTimers[playerIndex].m0 = 0;
     }
-    if (normalizedType < 0x10U) {
-        switch (normalizedType) {
+    if (collisionKind < 0x10U) {
+        switch (collisionKind) {
         case 0:
         case 1:
         case 2:

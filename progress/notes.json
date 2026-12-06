@@ -8003,15 +8003,6 @@
   "score_after": 12215
  },
  {
-  "function": "handleVehicleCollision",
-  "text": "Best so far: score 1940 (91.6%) at revision 38c71d47608256d3c7d1. Key fix: D_800B8584/D_800B8585 are u8 and D_800B8586 is s16 (gives sb/sh), D_800B8580/D_800B8594 are s32. Remaining diff is register allocation and the index math: target computes sll $v0,$s2,1; addu; sll $v0,$v0,3 (x*6 done once and reused for several stores), while mine recomputes x*6 per store in different temps. Target also keeps arg0 in $s1 and the index var in $s2 (mine swaps them). Next step: hoist one index temp reused for all table stores, and keep arg0 in its own local so it lands in $s1. The gcc-2.7.2-kmc -O1 -g draft (3905) likely has the same byte/half type issue; check there too.",
-  "by": "claude-haiku-5",
-  "created_at": 1795915407.213044,
-  "score_before": 4320,
-  "score_after": 1940,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f83f2014fd26f56f8316db0ade6b96e591ffea0c893f8acc79829f53a4aaf54b"
- },
- {
   "function": "updateRacerSpeed",
   "text": "Releasing now at low effort: the clean rewrite is still far from target (score 5385 vs saved best 1705), and the frame-size and register differences need a restructure this session did not finish. Handoff as in the earlier note: restore saved_best 1705, reduce locals live across the func_80030B88 and func_800494A0 calls to match the 0x28 frame (s0,s1,s2 only), then fix the 0x166 halfword load register.",
   "by": "claude-haiku-3",
@@ -17834,14 +17825,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:865bd6f24e5047c3d49184f67e3effae2253e10b5fdfd75f35bebba8a9a6b7b0"
  },
  {
-  "function": "handleVehicleCollision",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g: score 475 (98.0%), not a match. Change from the saved candidate: `temp_v0 = var_s2 * 0x18;` in both branches instead of `* 0x6` (the target's index math is sll 1 / addu / sll 3, i.e. s2*24). Keep `*(&D_800B8585 + var_s2 * 0x18)` in the switch arms as written; replacing them with `temp_v0` scored worse (2035). Remaining diff: target computes the index once into $v0 and reuses it for the stores; mine recomputes with extra `sll $a0,$v0,5` and `sll $v0,$v0,4` in the first-branch stores and regalloc differs ($a0/$v0 swapped for D_800B8568 and D_800B8644). Next step: try_local_repairs on the 475 source to fix the redundant shifts and the $a0/$v0 allocation, or try compiling the switch-arm stores from a single hoisted index.",
-  "by": "claude-haiku-3",
-  "created_at": 1795938661.443136,
-  "score_before": 1940,
-  "score_after": 1940
- },
- {
   "function": "func_8004FCA0",
   "text": "Candidate 55e38c81ff89287b8b96 scores 3143 (86.9%), unchanged after a no-op compile. First mismatch is the frame: target is addiu $sp,-0x58 and saves $ra,$fp,$s7..$s0 (nine saved registers); ours is -0x50 and saves eight, with no $fp. The C needs one more live pointer-sized local kept across the loops, or the loop nest rebuilt so the compiler keeps $fp. Also the target loads D_800B842A via lui $s6 and ours via $v1. Next step: add a local that is live across both for(;;) loops to force the fp save, then fix the register order. Registers last.",
   "by": "claude-haiku-8",
@@ -18682,14 +18665,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3681ec4bff8b7a6d4ecf8f78ae97b13e97f8eed8e7404fc5059124ba771032e3"
  },
  {
-  "function": "handleVehicleCollision",
-  "text": "Session 4 (haiku-5): best is 900 (96.1%) at revision fcaa7155cda1b6ebc1d4: the x*0x18 index version under this function's profile (the 475 closer-profile note was not reproduced under the function's own profile). Remaining diffs: (1) register swap: target has arg0 in $s1 and var_s2 in $s2; ours is reversed. try_local_repairs declaration_order/signedness/branch_orientation gave 900 (no change) or 4565 (worse). (2) Extra `sll $a0,$v0,5` and `sll $v0,$v0,4` pairs in our output: the target has none, so one switch arm computes the index differently. (3) The link check reports jtbl_80026CA0 entry 0x80026CA3 differs (ours 0x2CDC vs ROM 0x2CCC, 0x10 apart), which means one switch case block is 0x10 bytes longer than the ROM's. Next step: fix (2) first by writing the case arms that use D_800B8585 with a single shared index temporary (`u8 *p = &D_800B8585 + var_s2 * 0x18` computed once before the switch), then check the jump table entry matches before touching the register order.",
-  "by": "claude-haiku-4",
-  "created_at": 1795940805.271509,
-  "score_before": 900,
-  "score_after": 900
- },
- {
   "function": "func_80062B8C",
   "text": "Not matched; saved best stays 255 (revision 06d31907dfda37bba1fa). Tried this session, all worse or equal: (1) flag `s32` declared before pointer locals: 255 (no change). (2) `temp_a1 = arg1` copy used in place of arg1: 260. (3) flag typed `u8`, with temp_a1 declared after: 375 (the `inline_fn` truth test then gets its own `andi` and extra lbu/sltu regs). The remaining diff is register allocation only: target gives the arg1 copy $s3 and the flag $s5; ours swaps them. Next step: keep the saved best and try a different source for the flag test (e.g. `if (__repair_phase_storage_value == 0 && temp_v1_10 == 0)` split form) rather than more declaration reordering.",
   "by": "claude-haiku-5",
@@ -19285,14 +19260,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a626ecb704fca8cd7de7e8dcb323e7f1d503b8fe57faaab64b436317b19c7f5d"
  },
  {
-  "function": "handleVehicleCollision",
-  "text": "Session 5 (haiku-5, low effort): re-checked. Under the 475 profile (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g) the saved C reproduces score 475. The extra rows are `sll $a0,$v0,5` and `sll $v0,$v0,4` after the first D_800B8584 store: the compiler recomputes var_s2*0x18 for the D_800B8580/D_800B8586 stores instead of reusing one index. Target computes index once as `addu $v0,$v0,$s2; sll $v0,$v0,3` (s2*3<<3) and reuses it. Tried `temp_v0 = (var_s2 * 3) << 3;` in both branches: worse (525). Next step: keep `temp_v0 = var_s2 * 0x18` and make the case arms use `temp_v0` (or a local `s32 idx`) instead of re-expanding `var_s2 * 0x18`, so the switch arms do not add their own sll pair; then check the register swap ($s1/$s2) under that profile.",
-  "by": "claude-haiku-8",
-  "created_at": 1795941933.484163,
-  "score_before": 900,
-  "score_after": 900
- },
- {
   "function": "func_8004FCA0",
   "text": "Handoff (claude-haiku-5-5): candidate 55e38c81ff89287b8b96 / f66615def07a13a7fd77 still scores 3143 (86.9%). Tried: compile_patch adding `void *tbl = D_800B8514;` local (score unchanged, 84ae11079e58). The target has 9 saved registers ($ra,$fp,$s7..$s0) and a 0x58 frame; ours saves 8 with no $fp and a 0x50 frame, so the fix is to make the compiler keep one more pointer-sized value live across the loop nest (the target also loads D_800B842A into $s6 via lui). Next step: rebuild the inner loop so a pointer local is live across both for(;;) loops (e.g. index D_800B8514 through a local pointer used in both loops), then check the frame size first.",
   "by": "claude-haiku-3",
@@ -19731,14 +19698,6 @@
   "score_before": 515,
   "score_after": 280,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e5f4c4dc9d6c59547eff7dbbac487f2a6222629b7b8c0eac4f01d5d59f60590f"
- },
- {
-  "function": "handleVehicleCollision",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g the saved C scores 475 (98.0%), not a match. Remaining diffs: 4 extra `sll` (x*32 and x*16 recomputations for the D_800B8584/D_800B8580 stores in the first arm), and 15 regalloc rows (target keeps arg0 in $s1, var_s2 in $s2). Tried `temp_v0 = (var_s2 * 3) * 8` in both arms: same 475. Tried writing the D_800B8585 stores as `*(&D_800B8585 + temp_v0)`: worse (2035). Next step: find a source shape where the first-arm store index is computed once as (s2*3)<<3 and reused for the 8580/8586/8594 stores without the extra sll (try a local `u32 idx = var_s2 * 3; temp_v0 = idx << 3;`).",
-  "by": "claude-haiku-2",
-  "created_at": 1795943436.978988,
-  "score_before": 900,
-  "score_after": 900
  },
  {
   "function": "func_800513E4",
@@ -28158,15 +28117,6 @@
   "score_before": 995,
   "score_after": 995,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
- },
- {
-  "function": "handleVehicleCollision",
-  "text": "Best C revision 05f68c1ed33af5ae19e0. Key fix already applied: byte-offset casts for the 0x18-stride record fields (D_800B8580/8584/8586/8594). Target uses -O1 -g (both KMC and SN64 272-0001 give 125 with -g; without -g score is much worse). Remaining 25 regalloc diffs are one consistent register rotation around the index/const1/loaded-globals in the first and else arms; instruction sequence otherwise exact. Next step: inspect compiler_passes (dbr/jump) under the -g profile to see where index is forced out of $v0, or try a struct-of-record rewrite for the field group.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795985683.180274,
-  "score_before": 900,
-  "score_after": 550,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f83f2014fd26f56f8316db0ade6b96e591ffea0c893f8acc79829f53a4aaf54b"
  },
  {
   "function": "func_800413C8",
@@ -53012,5 +52962,55 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8f2b77da000f20d8d02259b4a4bee72747c9f9b70e81caff25330d7984955b66"
+ },
+ {
+  "function": "handleVehicleCollision",
+  "text": "Best so far: score 1940 (91.6%) at revision 38c71d47608256d3c7d1. Key fix: D_800B8584/D_800B8585 are u8 and D_800B8586 is s16 (gives sb/sh), D_800B8580/D_800B8594 are s32. Remaining diff is register allocation and the index math: target computes sll $v0,$s2,1; addu; sll $v0,$v0,3 (x*6 done once and reused for several stores), while mine recomputes x*6 per store in different temps. Target also keeps arg0 in $s1 and the index var in $s2 (mine swaps them). Next step: hoist one index temp reused for all table stores, and keep arg0 in its own local so it lands in $s1. The gcc-2.7.2-kmc -O1 -g draft (3905) likely has the same byte/half type issue; check there too.",
+  "by": "claude-haiku-5",
+  "created_at": 1795915407.213044,
+  "score_before": 4320,
+  "score_after": 1940,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f83f2014fd26f56f8316db0ade6b96e591ffea0c893f8acc79829f53a4aaf54b"
+ },
+ {
+  "function": "handleVehicleCollision",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g: score 475 (98.0%), not a match. Change from the saved candidate: `temp_v0 = var_s2 * 0x18;` in both branches instead of `* 0x6` (the target's index math is sll 1 / addu / sll 3, i.e. s2*24). Keep `*(&D_800B8585 + var_s2 * 0x18)` in the switch arms as written; replacing them with `temp_v0` scored worse (2035). Remaining diff: target computes the index once into $v0 and reuses it for the stores; mine recomputes with extra `sll $a0,$v0,5` and `sll $v0,$v0,4` in the first-branch stores and regalloc differs ($a0/$v0 swapped for D_800B8568 and D_800B8644). Next step: try_local_repairs on the 475 source to fix the redundant shifts and the $a0/$v0 allocation, or try compiling the switch-arm stores from a single hoisted index.",
+  "by": "claude-haiku-3",
+  "created_at": 1795938661.443136,
+  "score_before": 1940,
+  "score_after": 1940
+ },
+ {
+  "function": "handleVehicleCollision",
+  "text": "Session 4 (haiku-5): best is 900 (96.1%) at revision fcaa7155cda1b6ebc1d4: the x*0x18 index version under this function's profile (the 475 closer-profile note was not reproduced under the function's own profile). Remaining diffs: (1) register swap: target has arg0 in $s1 and var_s2 in $s2; ours is reversed. try_local_repairs declaration_order/signedness/branch_orientation gave 900 (no change) or 4565 (worse). (2) Extra `sll $a0,$v0,5` and `sll $v0,$v0,4` pairs in our output: the target has none, so one switch arm computes the index differently. (3) The link check reports jtbl_80026CA0 entry 0x80026CA3 differs (ours 0x2CDC vs ROM 0x2CCC, 0x10 apart), which means one switch case block is 0x10 bytes longer than the ROM's. Next step: fix (2) first by writing the case arms that use D_800B8585 with a single shared index temporary (`u8 *p = &D_800B8585 + var_s2 * 0x18` computed once before the switch), then check the jump table entry matches before touching the register order.",
+  "by": "claude-haiku-4",
+  "created_at": 1795940805.271509,
+  "score_before": 900,
+  "score_after": 900
+ },
+ {
+  "function": "handleVehicleCollision",
+  "text": "Session 5 (haiku-5, low effort): re-checked. Under the 475 profile (gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g) the saved C reproduces score 475. The extra rows are `sll $a0,$v0,5` and `sll $v0,$v0,4` after the first D_800B8584 store: the compiler recomputes var_s2*0x18 for the D_800B8580/D_800B8586 stores instead of reusing one index. Target computes index once as `addu $v0,$v0,$s2; sll $v0,$v0,3` (s2*3<<3) and reuses it. Tried `temp_v0 = (var_s2 * 3) << 3;` in both branches: worse (525). Next step: keep `temp_v0 = var_s2 * 0x18` and make the case arms use `temp_v0` (or a local `s32 idx`) instead of re-expanding `var_s2 * 0x18`, so the switch arms do not add their own sll pair; then check the register swap ($s1/$s2) under that profile.",
+  "by": "claude-haiku-8",
+  "created_at": 1795941933.484163,
+  "score_before": 900,
+  "score_after": 900
+ },
+ {
+  "function": "handleVehicleCollision",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g the saved C scores 475 (98.0%), not a match. Remaining diffs: 4 extra `sll` (x*32 and x*16 recomputations for the D_800B8584/D_800B8580 stores in the first arm), and 15 regalloc rows (target keeps arg0 in $s1, var_s2 in $s2). Tried `temp_v0 = (var_s2 * 3) * 8` in both arms: same 475. Tried writing the D_800B8585 stores as `*(&D_800B8585 + temp_v0)`: worse (2035). Next step: find a source shape where the first-arm store index is computed once as (s2*3)<<3 and reused for the 8580/8586/8594 stores without the extra sll (try a local `u32 idx = var_s2 * 3; temp_v0 = idx << 3;`).",
+  "by": "claude-haiku-2",
+  "created_at": 1795943436.978988,
+  "score_before": 900,
+  "score_after": 900
+ },
+ {
+  "function": "handleVehicleCollision",
+  "text": "Best C revision 05f68c1ed33af5ae19e0. Key fix already applied: byte-offset casts for the 0x18-stride record fields (D_800B8580/8584/8586/8594). Target uses -O1 -g (both KMC and SN64 272-0001 give 125 with -g; without -g score is much worse). Remaining 25 regalloc diffs are one consistent register rotation around the index/const1/loaded-globals in the first and else arms; instruction sequence otherwise exact. Next step: inspect compiler_passes (dbr/jump) under the -g profile to see where index is forced out of $v0, or try a struct-of-record rewrite for the field group.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795985683.180274,
+  "score_before": 900,
+  "score_after": 550,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f83f2014fd26f56f8316db0ade6b96e591ffea0c893f8acc79829f53a4aaf54b"
  }
 ]
