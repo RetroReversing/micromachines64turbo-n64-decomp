@@ -17,29 +17,29 @@ s32 getActivePadMask();                                /* extern */
 M2C_UNK rumbleResetChannel(s32, M2C_UNK);                /* extern */
 M2C_UNK rumbleMotorOff(s32);                         /* extern */
 extern u8 rumbleEffectMask;
-extern s8 D_800B2681;
+extern s8 rumbleActiveFlag;
 
-void rumbleStopAllChannels(void) {
-    s32 temp_s1;
-    s32 temp_s2;
-    s32 var_s0;
+/* Stops rumble on every active pad channel that has a Controller Pak with rumble effects, and clears rumbleActiveFlag. */ void rumbleStopAllChannels(void) {
+    s32 statusTable;
+    s32 activeMask;
+    s32 channel;
     s32 var_v0;
-    void *temp_v1;
-    s32 temp;
+    void *status;
+    s32 channelBit;
 
-    temp_s2 = getActivePadMask() & 0xFF;
-    temp_s1 = getPadStatusTable();
-    D_800B2681 = 0;
-    var_s0 = 0;
+    activeMask = getActivePadMask() & 0xFF;
+    statusTable = getPadStatusTable();
+    rumbleActiveFlag = 0;
+    channel = 0;
     do {
-        temp = temp_s2 & (1 << var_s0);
-        if (temp) {
-            temp_v1 = (var_s0 * 4) + temp_s1;
-            if ((M2C_FIELD(temp_v1, u16 *, 0) & 4) && (M2C_FIELD(temp_v1, u8 *, 2) & 1) && (((s32) rumbleEffectMask >> var_s0) & 1)) {
-                rumbleResetChannel(var_s0, 1);
-                rumbleMotorOff(var_s0);
+        channelBit = activeMask & (1 << channel);
+        if (channelBit) {
+            status = (channel * 4) + statusTable;
+            if ((M2C_FIELD(status, u16 *, 0) & 4) && (M2C_FIELD(status, u8 *, 2) & 1) && (((s32) rumbleEffectMask >> channel) & 1)) {
+                rumbleResetChannel(channel, 1);
+                rumbleMotorOff(channel);
             }
-        var_s0 += 1; } else { var_s0 += 1; }
+        channel += 1; } else { channel += 1; }
         
-    } while (var_s0 < 4);
+    } while (channel < 4);
 }
