@@ -1,0 +1,6 @@
+/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
+extern char racerSlotEntries[];
+
+/* Returns nonzero when the paired racer slot (slotIndex ^ 1) has an active entry. */ s32 isPartnerSlotActive(s32 slotIndex) {
+    return *(racerSlotEntries + ((slotIndex ^ 1) * 0x270)) != 0;
+}
