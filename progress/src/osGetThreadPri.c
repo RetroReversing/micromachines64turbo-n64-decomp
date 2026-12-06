@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 extern void *__osRunningThread;
 
-s32 osGetThreadPri(void *arg0) {
-    void *var_a0;
+/* Returns the priority of the given thread, or of the running thread when thread is NULL. */ s32 osGetThreadPri(void *thread) {
+    void *targetThread;
 
-    var_a0 = arg0;
-    if (var_a0 == NULL) {
-        var_a0 = __osRunningThread;
+    targetThread = thread;
+    if (targetThread == NULL) {
+        targetThread = __osRunningThread;
     }
-    return M2C_FIELD(var_a0, s32 *, 4);
+    return M2C_FIELD(targetThread, s32 *, 4);
 }
