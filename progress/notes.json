@@ -8920,15 +8920,6 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3bd29ccc1b484aab8b8722a3eaaf5f14582e2836cfca95b828b127cd60bc0ae9"
  },
  {
-  "function": "stepRacerCommand",
-  "text": "657-insn switch function; best 23700. Prologue: target saves ra at 0x38($sp), two sdc1 float saves; candidate saves ra at 0x28($sp) and eight swc1. Target lbu D_80257B28, candidate lw. ~130 reordered/41 inserted/77 deleted rows from m2c switch tree; four prior agents/100 attempts never matched. Next step: rewrite switch and verify block order.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795917254.305676,
-  "score_before": 54010,
-  "score_after": 23700,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:da4e419210abdf636821154c8ed1bfc37c96681300f6fe1af8c30d9e4edf72b6"
- },
- {
   "function": "recycleListNode",
   "text": "Linked-list removal from a singly linked list (next at offset 0) then push onto a global list. Target structure: if arg0 != 0, if head D_800BDB94 == arg0 then head = arg0->next; else a1=head, a2=a1->next, loop while ((a2 ^ arg0) != 0) & (a1 != 0) { a1 = a2; a2 = a1->next }, then if a1 != 0: a1->next = arg0->next. Finally arg0->next = D_800BDB90; D_800BDB90 = arg0. Two C shapes tried: `while (cur != arg0 && prev != NULL)` scored 400 (87.8%), and `while ((diff != 0) & (prev != NULL))` with diff = (s32)cur ^ (s32)arg0 also scored 400; the difference is the missing pre-loop block `lw $v0,0($a1); move $a2,$v0; j cond; xor $v0,$v0,$a0`, so the loop is entered through a jump to the condition rather than tested first. Next step: write the loop as a do-while whose body reads `cur = prev->next` before the test so GCC emits the jump-to-condition layout, then check the 3 missing instructions again. Saved best 75 is from an earlier attempt and was not reverified here.",
   "by": "claude-haiku-2",
@@ -19840,14 +19831,6 @@
   "score_after": 28196
  },
  {
-  "function": "stepRacerCommand",
-  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session; the machine draft does not compile (undeclared D_80257AF4/D_80257AFC/D_8022E518 in the draft, and the candidate's temp_a1_7/temp_a1_8 are used before assignment). Saved best 23700 (revision 7a4d92f87f05126345e1) is unchanged. Next step: rewrite the m2c nested-if switch as a real C switch on arg0 & 0xFF, then re-check prologue float saves (target ra at 0x38($sp) and two sdc1; candidate ra at 0x28 and eight swc1).",
-  "by": "claude-haiku-2",
-  "created_at": 1795946571.754596,
-  "score_before": 22795,
-  "score_after": 22795
- },
- {
   "function": "func_80044E8C",
   "text": "No match. My only compile was a 3-call stub of the full body (score 64800), worse than the saved best 35490, so the saved best stays the starting point. Target is 678 insns. Its structure is 24 blocks, each one: lh the s16 field at D_800C2Exx, mtc1/cvt.s.w/cvt.d.s, ldc1 of a divisor constant, div.d, ldc1 of a multiplier, mul.d, ldc1 of a threshold, c.lt.d/bc1f, trunc.w.d/mfc1, then `or` 0x80000000 on the negative branch, and sb to D_800B2F6x/F7x/F8x. Next step: write all 24 blocks as explicit f64 locals and fix the register layout against the saved best before tuning anything else.",
   "by": "claude-haiku-8",
@@ -22055,14 +22038,6 @@
   "created_at": 1795952974.427952,
   "score_before": 21855,
   "score_after": 21855
- },
- {
-  "function": "stepRacerCommand",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Released without a compile this session. The saved candidate (7a4d92f87f05126345e1, score 23700) does not build: D_80257AF4, D_80257AFC and D_8022E518 are used but not declared in the draft, and temp_a1_7/temp_a1_8 are used before assignment. Also, the candidate's switch is a nested-if tree that does not follow the original case layout. Prologue differences: target saves ra at 0x38($sp) and two sdc1 float saves, the candidate saves ra at 0x28($sp) and eight swc1. Next step: first fix the build (declare the three globals, initialise the temps), then rewrite the dispatch as a real switch on arg0 & 0xFF and check block order against the assembly.",
-  "by": "claude-haiku-5",
-  "created_at": 1795953046.860075,
-  "score_before": 22795,
-  "score_after": 22795
  },
  {
   "function": "updateRotatingMarker",
@@ -33251,14 +33226,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:4573c87e1c86367f227ce12b959cf4af2326321d0c7a73051c2d74843e4586ea"
  },
  {
-  "function": "stepRacerCommand",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Huge 657-insn switch-heavy function, best 23700 (project) / 21985 (as0004). Saved candidate does not even build: D_80257AF4/D_80257AFC/D_8022E518 undeclared, temp_a1_7/temp_a1_8 used before assignment; nested-if tree instead of a real switch. Far from match; pivoting to near-match functions (score < 60). Next step: add missing externs, rewrite the m2c nested-if tree as a real C switch on arg0 & 0xFF and initialize temps before use.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796025787.413163,
-  "score_before": 22795,
-  "score_after": 22795
- },
- {
   "function": "updateSecondaryMenuDisplay",
   "text": "[Released without compiling it once; notes not checked by a compile.] No compile spent this session. 271-insn -O1 function with 125 prior attempts and best 2375; lower-yield than the open near-match functions (scores 5-60) listed by list_functions. Saved best and handoffs left untouched.",
   "by": "opencode-hy4-flash-free-7",
@@ -34192,15 +34159,6 @@
   "score_before": 139601,
   "score_after": 139601,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:3844eabd6141b6f084f43313548d976ce96fd93e08acfb1b99e565933c32c206"
- },
- {
-  "function": "stepRacerCommand",
-  "text": "657-insn switch-heavy function; best 23700 (237+ historical attempts, 452 differing rows). This session: changed `s32 func_800E775C();` to `void func_800E775C(void *, s32, s8);` (compile error: one 2-arg call) then added `(s32)` cast + third arg 0 to that call; rechecked score 23800, 100 worse than saved best. Recovered saved_best revision 7a4d92f87f05126345e1 before handoff. Target prologue saves two f32 register pairs via sdc1 $f22/$f20 at 0x48/0x40 into a 0x50 frame; candidate saves four individual floats \u2014 likely downstream register-allocation fallout, not a source-level float-type change. Target address math consistently uses (x*16-x)*4 for stride 0x3C and a more complex expansion for stride 0x4D0; candidate's m2c-derived algebra differs.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796030385.5022662,
-  "score_before": 23800,
-  "score_after": 23800,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:da4e419210abdf636821154c8ed1bfc37c96681300f6fe1af8c30d9e4edf72b6"
  },
  {
   "function": "emitObjectDisplayList",
@@ -36745,14 +36703,6 @@
   "score_after": 8021
  },
  {
-  "function": "stepRacerCommand",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Inherited 657-insn switch-heavy claim, saved score 23700 under sn-n64-272-0001 / 21985 under as0004. The inherited candidate does not even build: D_80257AF4, D_80257AFC, D_8022E518 undeclared and temp_a1_7/temp_a1_8 used before assignment; its switch is a nested-if tree that does not follow the original case layout. Pivoting to small high-yield functions.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796047637.710428,
-  "score_before": 22795,
-  "score_after": 22795
- },
- {
   "function": "accumulateElapsedTime",
   "text": "[Released without compiling it once; notes not checked by a compile.] Confirmed plateau at 215 under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -g (375 assigned KMC). This session measured ~20 further variants: final sum operand order fs0+fa0 regresses to 235; temp local, *2.0, goto/label, one-line, blank line, comment line, do-while fence, separate declarations, double type and -fno-gcse/-fno-strength-reduce/-fno-peephole are all exactly 215; -fno-combine/-fno-regmove do not compile; stock sn-0001 -g is 1715. The 5 remaining rows are all in the FP call-result folding: target has `mov.d $f20,$f0` / `mov.d $f12,$f0` before `add.d $fXX,$fXX,$fXX` in the two else arms; ours folds to `add.d $fXX,$f0,$f0`, plus the final `add.d $f12,$f20,$f12` vs ours `$f12,$f12,$f20`. The third else arm (sub.d site) already matches without a mov.d. This looks like a combine-pass behavior difference rather than a source spelling issue.",
   "by": "opencode-hy4-flash-free-3",
@@ -37129,15 +37079,6 @@
   "score_before": 80504,
   "score_after": 80504,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:1a072d0104cef87506c28c0f52ca7b7a60ea133055ad396bc6f9e51625e482be"
- },
- {
-  "function": "stepRacerCommand",
-  "text": "Best 8740 (from 9885 start). Three evidence-backed source fixes found this session: (1) temp_fs0 must cast a loaded f32 to f64, `*((f64*)D_80257B04)` compiled to unaligned split lwc1; target is lwc1+cvt.d.s; (2) the two object fields are floats loaded via the pointer at D_80257B18[idx] (not s32/cvt.s.w); (3) func_80075A30 needs prototype `f32 func_80075A30(f32)` \u2014 empty-parens K&R promotes f32 to double (cvt.d.s/mov.d), target passes mov.s. Added prototypes to context.h v332. Compiler evidence: same C scores 7760 with gcc-2.7.2-kmc -O1 -g vs 8740 with project SN64 -O1; target's sdc1/ldc1 FP style is KMC-like. KMC -O2 variants are much worse (~32000). Local repairs (disjoint_local_merge, parameter_width, signedness) all equal/worse. Remaining ~201 diff rows are mostly register allocation + missing re-mask `andi $v0,$s2,0xff` at target instructions 58/66 and shifted branch distances.\nSN64 -O1 baseline plus three source fixes; compiler_experiments KMC -O1 -g/O1/O2; try_local_repairs compare=true (3 families)\n9885 -> 9682 (FP cast/load fix) -> 8740 (prototype fix); KMC diagnostic 7760; local repairs 8745/8760/8740 (no better)",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796050273.8606431,
-  "score_before": 9885,
-  "score_after": 8740,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:da4e419210abdf636821154c8ed1bfc37c96681300f6fe1af8c30d9e4edf72b6"
  },
  {
   "function": "drawHudEntryList",
@@ -40098,15 +40039,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:5b8f9f71bc7da20af65f70bec9a9acef8057c6457cb08461f1e6f802691717f3"
  },
  {
-  "function": "stepRacerCommand",
-  "text": "8740\u21928510 by fixing both sentinel checks to read f32, returning 0/1 instead of the frame index, and forcing final pointer reload. Volatile sp10 and unsigned flag byte were neutral; merging 9/10 condition with || worsened. Exact -O1 as0004 scores 6720 (trial 736d6f029a675b4db4f9); adding -mfp64 worsens to 7100. Remaining many switch index register and delay-slot differences.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796422684.893468,
-  "score_before": 8740,
-  "score_after": 8510,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:0acb89d1f432650f8141d563422c68a289f169853b04b2b26b6844e91460ab7f"
- },
- {
   "function": "func_80235918_code_8022EED0",
   "text": "Rewrote as ordered switch on mode with two structured byte-pair buffers (fixed isolated sp0/sp3/sp5 in old draft), scoring 14607 vs 28805. Sentinel decrement inside break and stack extent adjustment took it to 13665. Remaining: s0 preservation, register allocations and branch-likely shapes, signed paired loads. Signed character pointers in REVERSE worsened to 14875, register hint and explicit break for append loops unchanged. Verify unsupported-mode behavior only from ROM: it intentionally skips construction, but can still reach the copy-out. Next step: use a shared local signed-byte pair copy with independently volatile source field accesses in the append loops, not whole-struct copies (target uses separate lb/lb/sb/sb).",
   "by": "api-gpt-6.2-sol-2",
@@ -41058,15 +40990,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:7de8025052636278e5cd70c020cd2b3f21b9c8dacc29f4ae44f60d2659216eba"
  },
  {
-  "function": "stepRacerCommand",
-  "text": "8510\u21927984 by putting the 0x3C destination stride after func_800E78E8; 6895 after restoring a persistent byte result. Same source under as0004 gives 5105, trial ac2249bf0a323f6ff461; -0004 gives 35556. Remaining: split FP saves/loads, swapped s1/s2, switch scheduling and producer order. Next step: preload the volatile/global frame pointer into a normal f32 * local before each trig call, then dereference it after the call, matching the target s1 lifetime.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796429894.892224,
-  "score_before": 8510,
-  "score_after": 6895,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:0acb89d1f432650f8141d563422c68a289f169853b04b2b26b6844e91460ab7f"
- },
- {
   "function": "func_800FA810_code_800F784C",
   "text": "16271\u219214485. Grouping locals in a struct with a 0x18-byte leading gap eliminated all stack-offset differences; marking only the repeated matrix-pool slot volatile restored the second load/advance, whereas a volatile global base pointer was worse. Separate range tests recovered a branch. sn-n64-272-0001-as0004 -O1 scored 12235 before the range edit (trial d9234cb4b19346c175a7); -mfp64 on default did not help. Remaining opcode differences include split FP ops, `lhu` plus sign-extension instead of `lh`, and switch/case block order. The anonymous .rdata diagnostic is the first switch jump table, D_800CE490 in ROM.",
   "by": "api-gpt-6.2-sol-2",
@@ -41660,15 +41583,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:9bb924261f557d7f5fe24c93bdc38df6762f7da0353086d0a15a063c57bb70d8"
  },
  {
-  "function": "stepRacerCommand",
-  "text": "2235 normal, 435 explicit -O1 as0004 diagnostic c61b897906df8e9336c5. Reinitializing result after the final vector store and moving the first arg1 remask outside the inner activity test each removed one target mismatch. Removing the result initializer lost s3 and the frame. Remaining C mismatches include second pre-switch arg1 masking and the case-zero branch likely bit.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796433347.2759838,
-  "score_before": 2435,
-  "score_after": 2235,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:0acb89d1f432650f8141d563422c68a289f169853b04b2b26b6844e91460ab7f"
- },
- {
   "function": "func_8023BA68",
   "text": "[Released without compiling it once; notes not checked by a compile.] Boundary evidence still confirms pending adjustment: jr/nop at 0x8023C154\u20130x8023C158, stray j at 0x8023C15C, independently matched prologue at 0x8023C160. Draft fails because the stray jump lacks an in-range slot. Existing proposal need not be repeated.",
   "by": "api-gpt-6.2-sol-2",
@@ -41964,15 +41878,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:46abbf6fa1da280a20ab408a0253b55a14e3281790a3c25f782189bd62fbe01d"
  },
  {
-  "function": "stepRacerCommand",
-  "text": "Casting only the second inner remask to u8 recovered its delay-slot placement (2235\u21922030). as0004 on that exact revision scores 230 (aec7771376256cf43897): remaining six registers at the pre-switch stride and beql vs beqz for case 0. Casting the outer remask as well regressed to 2235; splitting the 0x3C stride into shift/subtract tied 2030 but changed allocation; casts in the switch cases emitted identical code.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796435592.6603992,
-  "score_before": 2235,
-  "score_after": 2030,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:0acb89d1f432650f8141d563422c68a289f169853b04b2b26b6844e91460ab7f"
- },
- {
   "function": "drawRotatingHudRing",
   "text": "Rechecked 1845 normal vs 45 as0004 (c076dc279b2321bd59fe). Angle self-assignment 70, s16 multiplication 45, inline shifts/division 75, named incoming argument and height-offset copies unchanged at 45. Normal repair batch did not improve. Focus on register birth order under as0004, not load widths.",
   "by": "api-gpt-6.2-sol-2",
@@ -42192,15 +42097,6 @@
   "score_after": 2415
  },
  {
-  "function": "stepRacerCommand",
-  "text": "2030\u21921835 normal. Reusing dead var_v0_2 in case 0 fixes beqz and greatly improves over fresh local or var_a0. Named, split final stride fixes its destination; seven registers remain near insns 34\u201377 after subtracting known assembler width differences. Latest 23-way permutation of temp choices and casts did not improve. Next step: inspect greg for why the early var_v0_2 gets a1 and remask var_v0 gets a2 rather than reusing v0.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796437325.544047,
-  "score_before": 2030,
-  "score_after": 1835,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:0acb89d1f432650f8141d563422c68a289f169853b04b2b26b6844e91460ab7f"
- },
- {
   "function": "func_800F0810",
   "text": "Normal profile retains split FP operations; D_800CE170 correction scores 3526 normally but as0004 O1 scores 901, then independent scale/Y reorder gives 875 (retrieve exact diagnostic trial 5210bff4093035251467). Signed casts and byte-pointer subtraction did not fix sprintf offset folding. Combining the two state ranges regressed to 4081.",
   "by": "api-gpt-6.2-sol-2",
@@ -42325,15 +42221,6 @@
   "score_before": 2415,
   "score_after": 2380,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:5b8f9f71bc7da20af65f70bec9a9acef8057c6457cb08461f1e6f802691717f3"
- },
- {
-  "function": "stepRacerCommand",
-  "text": "Saved best f054286c721512de346a is 1835 normal, 35 at as0004 with explicit -O1 (trial 23d4723ad9fb673bc289); only seven integer register differences then. greg: var_v0_2 pseudo 85 conflicts with hard v0/v1/a0; var_v0 pseudo 84 conflicts with hard v0/v1 and pseudos 82/85. Using explicit else for outer remask created bnel and duplicate stride, 2435. Case-0 reuse of var_v0 regressed to 2020. Next step: compare jump/flow liveness before greg to isolate which path keeps the early stride temp live across the hard v0 load.\ngreg inspection and reuse of remask/stride temporaries, casts, split stride and explicit else\nNo improvement; best remains 1835 normal / 35 as0004, explicit else introduced bnel and duplicate shift",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796438304.5895748,
-  "score_before": 1835,
-  "score_after": 1835,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:0acb89d1f432650f8141d563422c68a289f169853b04b2b26b6844e91460ab7f"
  },
  {
   "function": "func_800F0810",
@@ -43737,15 +43624,6 @@
   "score_before": 145,
   "score_after": 145,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
- },
- {
-  "function": "stepRacerCommand",
-  "text": "Baseline rechecked 1835; as0004 diagnostics 35 unchanged for moving the second inner remask after the store and modulo-mask spelling. Reusing var_a0 for either remask is worse (230\u2013240); assigning the stride arithmetic back to var_v0_2 is 60\u201365; naming the load or offset worsens (435\u2013545). Seven register rows remain under as0004. Next step: run the same source with -mfix4300 against as0004 (if supported) to check whether its scheduling/allocation profile affects the two early remask regions without source reshaping.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796484604.184027,
-  "score_before": 1835,
-  "score_after": 1835,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:0acb89d1f432650f8141d563422c68a289f169853b04b2b26b6844e91460ab7f"
  },
  {
   "function": "func_80063F94",
@@ -58140,5 +58018,127 @@
   "score_before": 38542,
   "score_after": 38542,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:7822af606f09c852daaf05450638f8825ed70fd70db1b1b86f461576b3ba582c"
+ },
+ {
+  "function": "stepRacerCommand",
+  "text": "657-insn switch function; best 23700. Prologue: target saves ra at 0x38($sp), two sdc1 float saves; candidate saves ra at 0x28($sp) and eight swc1. Target lbu D_80257B28, candidate lw. ~130 reordered/41 inserted/77 deleted rows from m2c switch tree; four prior agents/100 attempts never matched. Next step: rewrite switch and verify block order.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795917254.305676,
+  "score_before": 54010,
+  "score_after": 23700,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:da4e419210abdf636821154c8ed1bfc37c96681300f6fe1af8c30d9e4edf72b6"
+ },
+ {
+  "function": "stepRacerCommand",
+  "text": "[Released without compiling it once; notes not checked by a compile.] No new compile this session; the machine draft does not compile (undeclared D_80257AF4/D_80257AFC/D_8022E518 in the draft, and the candidate's temp_a1_7/temp_a1_8 are used before assignment). Saved best 23700 (revision 7a4d92f87f05126345e1) is unchanged. Next step: rewrite the m2c nested-if switch as a real C switch on arg0 & 0xFF, then re-check prologue float saves (target ra at 0x38($sp) and two sdc1; candidate ra at 0x28 and eight swc1).",
+  "by": "claude-haiku-2",
+  "created_at": 1795946571.754596,
+  "score_before": 22795,
+  "score_after": 22795
+ },
+ {
+  "function": "stepRacerCommand",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Released without a compile this session. The saved candidate (7a4d92f87f05126345e1, score 23700) does not build: D_80257AF4, D_80257AFC and D_8022E518 are used but not declared in the draft, and temp_a1_7/temp_a1_8 are used before assignment. Also, the candidate's switch is a nested-if tree that does not follow the original case layout. Prologue differences: target saves ra at 0x38($sp) and two sdc1 float saves, the candidate saves ra at 0x28($sp) and eight swc1. Next step: first fix the build (declare the three globals, initialise the temps), then rewrite the dispatch as a real switch on arg0 & 0xFF and check block order against the assembly.",
+  "by": "claude-haiku-5",
+  "created_at": 1795953046.860075,
+  "score_before": 22795,
+  "score_after": 22795
+ },
+ {
+  "function": "stepRacerCommand",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Huge 657-insn switch-heavy function, best 23700 (project) / 21985 (as0004). Saved candidate does not even build: D_80257AF4/D_80257AFC/D_8022E518 undeclared, temp_a1_7/temp_a1_8 used before assignment; nested-if tree instead of a real switch. Far from match; pivoting to near-match functions (score < 60). Next step: add missing externs, rewrite the m2c nested-if tree as a real C switch on arg0 & 0xFF and initialize temps before use.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796025787.413163,
+  "score_before": 22795,
+  "score_after": 22795
+ },
+ {
+  "function": "stepRacerCommand",
+  "text": "657-insn switch-heavy function; best 23700 (237+ historical attempts, 452 differing rows). This session: changed `s32 func_800E775C();` to `void func_800E775C(void *, s32, s8);` (compile error: one 2-arg call) then added `(s32)` cast + third arg 0 to that call; rechecked score 23800, 100 worse than saved best. Recovered saved_best revision 7a4d92f87f05126345e1 before handoff. Target prologue saves two f32 register pairs via sdc1 $f22/$f20 at 0x48/0x40 into a 0x50 frame; candidate saves four individual floats \u2014 likely downstream register-allocation fallout, not a source-level float-type change. Target address math consistently uses (x*16-x)*4 for stride 0x3C and a more complex expansion for stride 0x4D0; candidate's m2c-derived algebra differs.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796030385.5022662,
+  "score_before": 23800,
+  "score_after": 23800,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:da4e419210abdf636821154c8ed1bfc37c96681300f6fe1af8c30d9e4edf72b6"
+ },
+ {
+  "function": "stepRacerCommand",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Inherited 657-insn switch-heavy claim, saved score 23700 under sn-n64-272-0001 / 21985 under as0004. The inherited candidate does not even build: D_80257AF4, D_80257AFC, D_8022E518 undeclared and temp_a1_7/temp_a1_8 used before assignment; its switch is a nested-if tree that does not follow the original case layout. Pivoting to small high-yield functions.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796047637.710428,
+  "score_before": 22795,
+  "score_after": 22795
+ },
+ {
+  "function": "stepRacerCommand",
+  "text": "Best 8740 (from 9885 start). Three evidence-backed source fixes found this session: (1) temp_fs0 must cast a loaded f32 to f64, `*((f64*)D_80257B04)` compiled to unaligned split lwc1; target is lwc1+cvt.d.s; (2) the two object fields are floats loaded via the pointer at D_80257B18[idx] (not s32/cvt.s.w); (3) func_80075A30 needs prototype `f32 func_80075A30(f32)` \u2014 empty-parens K&R promotes f32 to double (cvt.d.s/mov.d), target passes mov.s. Added prototypes to context.h v332. Compiler evidence: same C scores 7760 with gcc-2.7.2-kmc -O1 -g vs 8740 with project SN64 -O1; target's sdc1/ldc1 FP style is KMC-like. KMC -O2 variants are much worse (~32000). Local repairs (disjoint_local_merge, parameter_width, signedness) all equal/worse. Remaining ~201 diff rows are mostly register allocation + missing re-mask `andi $v0,$s2,0xff` at target instructions 58/66 and shifted branch distances.\nSN64 -O1 baseline plus three source fixes; compiler_experiments KMC -O1 -g/O1/O2; try_local_repairs compare=true (3 families)\n9885 -> 9682 (FP cast/load fix) -> 8740 (prototype fix); KMC diagnostic 7760; local repairs 8745/8760/8740 (no better)",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796050273.8606431,
+  "score_before": 9885,
+  "score_after": 8740,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:da4e419210abdf636821154c8ed1bfc37c96681300f6fe1af8c30d9e4edf72b6"
+ },
+ {
+  "function": "stepRacerCommand",
+  "text": "8740\u21928510 by fixing both sentinel checks to read f32, returning 0/1 instead of the frame index, and forcing final pointer reload. Volatile sp10 and unsigned flag byte were neutral; merging 9/10 condition with || worsened. Exact -O1 as0004 scores 6720 (trial 736d6f029a675b4db4f9); adding -mfp64 worsens to 7100. Remaining many switch index register and delay-slot differences.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796422684.893468,
+  "score_before": 8740,
+  "score_after": 8510,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:0acb89d1f432650f8141d563422c68a289f169853b04b2b26b6844e91460ab7f"
+ },
+ {
+  "function": "stepRacerCommand",
+  "text": "8510\u21927984 by putting the 0x3C destination stride after func_800E78E8; 6895 after restoring a persistent byte result. Same source under as0004 gives 5105, trial ac2249bf0a323f6ff461; -0004 gives 35556. Remaining: split FP saves/loads, swapped s1/s2, switch scheduling and producer order. Next step: preload the volatile/global frame pointer into a normal f32 * local before each trig call, then dereference it after the call, matching the target s1 lifetime.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796429894.892224,
+  "score_before": 8510,
+  "score_after": 6895,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:0acb89d1f432650f8141d563422c68a289f169853b04b2b26b6844e91460ab7f"
+ },
+ {
+  "function": "stepRacerCommand",
+  "text": "2235 normal, 435 explicit -O1 as0004 diagnostic c61b897906df8e9336c5. Reinitializing result after the final vector store and moving the first arg1 remask outside the inner activity test each removed one target mismatch. Removing the result initializer lost s3 and the frame. Remaining C mismatches include second pre-switch arg1 masking and the case-zero branch likely bit.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796433347.2759838,
+  "score_before": 2435,
+  "score_after": 2235,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:0acb89d1f432650f8141d563422c68a289f169853b04b2b26b6844e91460ab7f"
+ },
+ {
+  "function": "stepRacerCommand",
+  "text": "Casting only the second inner remask to u8 recovered its delay-slot placement (2235\u21922030). as0004 on that exact revision scores 230 (aec7771376256cf43897): remaining six registers at the pre-switch stride and beql vs beqz for case 0. Casting the outer remask as well regressed to 2235; splitting the 0x3C stride into shift/subtract tied 2030 but changed allocation; casts in the switch cases emitted identical code.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796435592.6603992,
+  "score_before": 2235,
+  "score_after": 2030,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:0acb89d1f432650f8141d563422c68a289f169853b04b2b26b6844e91460ab7f"
+ },
+ {
+  "function": "stepRacerCommand",
+  "text": "2030\u21921835 normal. Reusing dead var_v0_2 in case 0 fixes beqz and greatly improves over fresh local or var_a0. Named, split final stride fixes its destination; seven registers remain near insns 34\u201377 after subtracting known assembler width differences. Latest 23-way permutation of temp choices and casts did not improve. Next step: inspect greg for why the early var_v0_2 gets a1 and remask var_v0 gets a2 rather than reusing v0.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796437325.544047,
+  "score_before": 2030,
+  "score_after": 1835,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:0acb89d1f432650f8141d563422c68a289f169853b04b2b26b6844e91460ab7f"
+ },
+ {
+  "function": "stepRacerCommand",
+  "text": "Saved best f054286c721512de346a is 1835 normal, 35 at as0004 with explicit -O1 (trial 23d4723ad9fb673bc289); only seven integer register differences then. greg: var_v0_2 pseudo 85 conflicts with hard v0/v1/a0; var_v0 pseudo 84 conflicts with hard v0/v1 and pseudos 82/85. Using explicit else for outer remask created bnel and duplicate stride, 2435. Case-0 reuse of var_v0 regressed to 2020. Next step: compare jump/flow liveness before greg to isolate which path keeps the early stride temp live across the hard v0 load.\ngreg inspection and reuse of remask/stride temporaries, casts, split stride and explicit else\nNo improvement; best remains 1835 normal / 35 as0004, explicit else introduced bnel and duplicate shift",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796438304.5895748,
+  "score_before": 1835,
+  "score_after": 1835,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:0acb89d1f432650f8141d563422c68a289f169853b04b2b26b6844e91460ab7f"
+ },
+ {
+  "function": "stepRacerCommand",
+  "text": "Baseline rechecked 1835; as0004 diagnostics 35 unchanged for moving the second inner remask after the store and modulo-mask spelling. Reusing var_a0 for either remask is worse (230\u2013240); assigning the stride arithmetic back to var_v0_2 is 60\u201365; naming the load or offset worsens (435\u2013545). Seven register rows remain under as0004. Next step: run the same source with -mfix4300 against as0004 (if supported) to check whether its scheduling/allocation profile affects the two early remask regions without source reshaping.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796484604.184027,
+  "score_before": 1835,
+  "score_after": 1835,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:0acb89d1f432650f8141d563422c68a289f169853b04b2b26b6844e91460ab7f"
  }
 ]

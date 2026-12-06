@@ -47,7 +47,7 @@ inline static char *inline_fn(s32 arg0)
   return aiFramePtr + (arg0 * 0x3C);
 }
 
-unsigned char stepRacerCommand(s32 arg0, s32 arg1)
+/* Advances one AI racer through its scripted command list: starts the next command (with its sound and racer slot data) when the current one has finished, moves the racer along its heading, and returns 1 when the command completes. */ unsigned char stepRacerCommand(s32 arg0, s32 arg1)
 {
   f32 sp10[3];
   f32 temp_fs0;
