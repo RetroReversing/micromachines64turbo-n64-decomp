@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *popFreeObjectNode();                              /* extern */
-extern M2C_UNK func_800D3C08;
+extern M2C_UNK updateEffectCycle;
 
 void func_800D3C70(s32 arg0) {
     void *temp_v0;
 
     temp_v0 = popFreeObjectNode();
-    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &func_800D3C08;
+    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &updateEffectCycle;
     M2C_FIELD(temp_v0, s32 *, 0x10) = arg0;
     M2C_FIELD(temp_v0, s8 *, 0xC) = 0;
 }

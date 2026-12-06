@@ -94,7 +94,7 @@ extern char D_800B2E18[];
 extern char D_800B2E1C[];
 extern char playerRacerSlot[];
 extern char racerSlots[];
-extern s32 D_800FFC90;
+extern s32 effectCycleSlot;
 extern char D_A026870[];
 extern s32 _Genld;
 extern s32 osRecvMesg;
@@ -212,7 +212,7 @@ inline static u8 *inline_fn(u8 *arg0, int arg1)
             cmdEnd = gfxCursor[0];
             gfxCursor[0] = ((s8 *) cmdEnd) + 8;
             *((s32 *) (((char *) cmdEnd) + 0)) = 0xFD100000;
-            *((s32 **) inline_fn((char *) cmdEnd, 4)) = (void *) ((D_800FFC90 << 5) + D_A026870);
+            *((s32 **) inline_fn((char *) cmdEnd, 4)) = (void *) ((effectCycleSlot << 5) + D_A026870);
             gRawWords(gfxCursor[0]++, 0xE8000000, 0);
             gRawWords(gfxCursor[0]++, 0xF5000100, 0x07000000);
             gRawWords(gfxCursor[0]++, 0xE6000000, 0);

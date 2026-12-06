@@ -12,17 +12,17 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern s32 D_800FFC90;
-extern u16 D_800FFC94;
+extern s32 effectCycleSlot;
+extern u16 effectCycleIndex;
 
-void func_800D3C08(void *arg0) {
+void updateEffectCycle(void *arg0) {
     if (M2C_FIELD(arg0, u8 *, 0xC) & 1) {
-        if ((u16) D_800FFC94 >= 0xFU) {
-            D_800FFC94 = 0;
+        if ((u16) effectCycleIndex >= 0xFU) {
+            effectCycleIndex = 0;
         } else {
-            D_800FFC94 += 1;
+            effectCycleIndex += 1;
         }
-        D_800FFC90 = (s32) D_800FFC94;
+        effectCycleSlot = (s32) effectCycleIndex;
     }
     M2C_FIELD(arg0, u8 *, 0xC) = (u8) (M2C_FIELD(arg0, u8 *, 0xC) + 1);
 }
