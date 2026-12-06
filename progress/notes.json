@@ -8791,15 +8791,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:219c53f36682ba4f0f3e44eff8465aeb597f77a1724e62a35a2b9eff6a82f547"
  },
  {
-  "function": "buildCameraDisplayList",
-  "text": "Not matched. Session best 7553 (current revision 0351281e9b4b3bb27623); saved historical best is 2550 from an earlier agent, so restore that with get_candidate(base=\"saved_best\") before continuing.\nTried: a display-list macro DL(w0,w1) that writes through the Gfx pointer stored at D_800AD200-0x1C. Using gp = D_800AD200 as a char* local brought the base into a register and fixed the lui/addiu churn (21332 -> 7553). Remaining: the target frame is 0x48 and mine is 0x50, the target saves s0-s4 and ra with a different layout, and the target's temp/offset arithmetic (0x2A970 multiply) is computed with different registers.\nNext step: restore saved_best, then remove the extra locals and fs0 spill to get the 0x48 frame before tuning registers. Extern types needed in source: D_800AA5B0/D_800AC7BC/D_801454E0/D_800AD200/D_1004C0/D_80100480 as char[], D_80094254/D_80094260/D_8011AE54/D_8011AE58 as s32*, D_80094280 u8, D_8011AE50 u16.",
-  "by": "claude-haiku-1",
-  "created_at": 1795916464.580032,
-  "score_before": 21332,
-  "score_after": 7553,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8563fdafcae793e8b54ddf91c628448c216af4161389a3ec24c41a757c038352"
- },
- {
   "function": "emitObjectDisplayList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted in this session; released to keep the claim from stalling. Handoff for the next agent: the candidate in the claim does not compile under the function's profile (undeclared var_a0, var_v0 usage, osRecvMesg used as a value, D_800BFE40 undeclared). The earlier 2965 result came from sn-n64-272-0001 with -G0 -mips3 -O1 -mgas -meb -mhard-float via try_compiler, not the function's own gcc-2.8.1 profile. Next step: fix the declarations (declare var_a0 as s32 and var_v0 as s32*, make osRecvMesg an extern function prototype, declare D_800BFE40 and _Genld as the real types), then compile under try_compiler with the sn-n64-272-0001 profile before tuning registers.",
   "by": "claude-haiku-1",
@@ -20575,14 +20566,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:409ed23833af0bd9fe27df6c80c81ca1a501eb217e6ab2fdbf1abf3005c3d599"
  },
  {
-  "function": "buildCameraDisplayList",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unchanged. Inherited state: session best 7553 (revision 0351281e9b4b3bb27623), built from an m2c draft that uses a __repair_field_0 wrapper and M2C_FIELD casts on the display-list cursor D_800AD200 (offset -0x1C). The code is a long display-list builder: osRecvMesg, then about 30 gSP-style 8-byte command writes (0xBC.., 0xE7.., 0xBA.., 0xED.., 0xB9.., 0xC0.., 0xB6.., 0x01xx0040 with osVirtualToPhysical), then guPerspective and guLookAt. Next step: first restore saved_best and drop the repair wrapper. Write the cursor as a single `Gfx *gfx` pointer with `gfx++` style 8-byte writes (u32 pairs), then fix the 0x48 frame and fs0 spill before tuning registers. Extern types are listed in the previous handoff.",
-  "by": "claude-haiku-7",
-  "created_at": 1795945589.699889,
-  "score_before": 2550,
-  "score_after": 2550
- },
- {
   "function": "func_800E26F8",
   "text": "Not matched; releasing at low effort. Measured baseline rev 5e91ed3390490594e1c7 scores 4977. The first mismatch is the frame: target is addiu $sp,-0x48 with sdc1 $fs0 at 0x40; candidate is 0x40. Local repairs tried: join_tail_arm_split (5767, worse), call_weight_ladder and loop_address_hoist (no better). Reason it cannot get closer now: the frame fix needs temp_fs0 typed/placed as an 8-byte callee-saved slot, which changes the float arithmetic and the 0x80/0x28 var_v1 ladder together. Next step: change temp_fs0 to an f64 kept live across the calls (or add a dummy f64 local) and re-check the frame before touching control flow.",
   "by": "claude-haiku-4",
@@ -22195,14 +22178,6 @@
   "created_at": 1795948291.281448,
   "score_before": 1100,
   "score_after": 1100
- },
- {
-  "function": "buildCameraDisplayList",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session pass (low effort): no compile made on this claim. Saved best 2550 at revision 49410757828d721187b8. The machine draft in the claim is the 7553-era variant and was not recompiled. Next step: restore the saved best 2550 revision first, then test whether the display-list cursor can be one local `s32 *dl` written back to D_800AD200-0x1C only at the end, which would drop the repeated M2C_FIELD reloads.",
-  "by": "claude-haiku-3",
-  "created_at": 1795948297.746169,
-  "score_before": 2550,
-  "score_after": 2550
  },
  {
   "function": "func_80230EE4_code_8022EED0",
@@ -31583,15 +31558,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ae27ee5d8783ed8c158061d9ecd437d3d174a779e10b519ffc2566f86a54de50"
  },
  {
-  "function": "buildCameraDisplayList",
-  "text": "368-instruction display-list builder; best 1445 after 67 attempts/6 agents/~3540 trials. Verified: flags fine (13 variants all 1445), local repairs pointer_byte_offset 1590/declaration_order 1445/constant_index_temporary 1445, no similar function. Diffs are only regalloc/scheduling: target delay-slot addiu $a2,$zero,1, $s1 base after call, addu $at,$v1,$at order, $v1/$a0 swap for cursor, target-only lw D_800AD200.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796006560.713072,
-  "score_before": 1445,
-  "score_after": 1445,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8563fdafcae793e8b54ddf91c628448c216af4161389a3ec24c41a757c038352"
- },
- {
   "function": "func_800E05AC",
   "text": "Low progress after 25 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 13; 23 differing rows (23 register; advisory).\nTarget: addiu $s4, $v0, 0x14\nCandidate: addiu $s3, $v0, 0x14\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $v0, %hi(D_8011EB86)\n  = lhu $v0, %lo(D_8011EB86)($v0)\nr T: addiu $s4, $v0, 0x14 | C: addiu $s3, $v0, 0x14\n  = lui $a0, %hi(D_800AD1E4)\n  = addiu $a0, $a0, %lo(D_800AD1E4)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nProgress: best verified score 115 (99.7% match, 339 insns exact; 20-23 register-only diffs). Key repairs found in this session: (1) add a local `s32 var_t = D_8011EB7C;` after the ==4 branch and use it for BOTH `if (==5)` checks \u2014 removes 2 extra reload instructions (340 -> 175); (2) split the `D_80122525 * 4` phase into a dedicated local (`s32 __repair_phase_temp;` declared inside the function) instead of reusing `temp` (175 -> 115). Remaining diffs are pure regalloc: target var_s4 (s16, pseudo 73) in $s4, candidate puts it in $s3; target var_s0/i in $s0, candidate's var_s0 in $s4; target DL base in $s1, candidate's ==5-branch base in $s0; target mask in $s3, candidate's in $s4. `register` hints, declaration reorder, `temp = D_8011EB7E` variants all scored equal or worse. A greg dump shows allocation order: pseudo76->$s4 (8 refs/33 live), pseudo72->$s0 (i), pseudo80->$v1, pseudo189->$s1 (base), pseudo74->$a0, pseudo192->$s2, pseudo73->$s3 (var_s4, 7 refs/129 live), pseudo200->$s4 (var_s0). Likely next: make pseudo73 (var_s4) outrank pseudo76 (find/increase its ref count or shorten pseudo76's live range), or split more temporary lifetimes.",
   "by": "opencode-hy4-flash-free-3",
@@ -33249,14 +33215,6 @@
   "score_after": 1963
  },
  {
-  "function": "buildCameraDisplayList",
-  "text": "366-instruction display-list builder. 3554 local-repair experiments across 7 agents; best verified score 1175 (default profile) / 840 (sn-n64-272-0001-as0004 -G0 -mips3 -O1 -g). 187+ known proposals on rev 2ec2ef23a4752ef75806, generation paused at budget (cached stages resume). Diffs are mostly register-allocation at repeated `M2C_FIELD(&D_800AD200, s32 **, -0x1C)` pointer-bump appends. `base = (char*)&D_800AD200` repair improved 1445->1175. A score-1110 as0004 attempt is recorded; current as0004 run = 840. Next: adopt as0004 for this unit before more C rewrites.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796014689.234327,
-  "score_before": 1175,
-  "score_after": 1175
- },
- {
   "function": "func_800EFF40",
   "text": "99 attempts/8 agents; best 1005. as0004 compiler scores 405 on same C; only opcode diff is bc1tl vs bc1t and regalloc. Project compiler also saves FPR pair with sdc1 vs two swc1. Local repairs tried: branch invert 1405, volatile/OR split equal.",
   "by": "opencode-hy4-flash-free-6",
@@ -34229,15 +34187,6 @@
   "score_before": 14170,
   "score_after": 14170,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:9bb924261f557d7f5fe24c93bdc38df6762f7da0353086d0a15a063c57bb70d8"
- },
- {
-  "function": "buildCameraDisplayList",
-  "text": "Hard display-list builder (366 insns). Best remains score 1175 (revision 2ec2ef23a4752ef75806). This session tested changing the two 0x11308 pointer increments from +0x10 to +0x40 (target assembly at lines ~245/259 shows addiu $v0,$v0,0x40): both together score 1475, each alone 1325 \u2014 all worse than baseline, so the immediate alone is not the fix. The raw diff has only 9 rows: 7 register-allocation swaps plus two target-only `lui $v1,%hi(D_800AD200); lw $v1,%lo(D_800AD200)($v1)` after the osViSetSpecialFeatures calls (target lines 234-235, 248-249). First diff: target `addu $v1,$v0,$v1` / candidate `addu $a0,$v0,$v1`. Function compiled under gcc-2.7.2-kmc -O1 -g but 8/12 matched neighbours use sn-n64-272-0001 flags; an as0004 compile previously reached score 840 with the same C.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796019515.0155678,
-  "score_before": 1175,
-  "score_after": 1175,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:8563fdafcae793e8b54ddf91c628448c216af4161389a3ec24c41a757c038352"
  },
  {
   "function": "func_8005107C",
@@ -52465,5 +52414,56 @@
   "score_before": 4160,
   "score_after": 4160,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e08d8f5dc390ad38451c41c8ef9e2a5159d07b655e71930f52dd1c0d77ea84b9"
+ },
+ {
+  "function": "buildCameraDisplayList",
+  "text": "Not matched. Session best 7553 (current revision 0351281e9b4b3bb27623); saved historical best is 2550 from an earlier agent, so restore that with get_candidate(base=\"saved_best\") before continuing.\nTried: a display-list macro DL(w0,w1) that writes through the Gfx pointer stored at D_800AD200-0x1C. Using gp = D_800AD200 as a char* local brought the base into a register and fixed the lui/addiu churn (21332 -> 7553). Remaining: the target frame is 0x48 and mine is 0x50, the target saves s0-s4 and ra with a different layout, and the target's temp/offset arithmetic (0x2A970 multiply) is computed with different registers.\nNext step: restore saved_best, then remove the extra locals and fs0 spill to get the 0x48 frame before tuning registers. Extern types needed in source: D_800AA5B0/D_800AC7BC/D_801454E0/D_800AD200/D_1004C0/D_80100480 as char[], D_80094254/D_80094260/D_8011AE54/D_8011AE58 as s32*, D_80094280 u8, D_8011AE50 u16.",
+  "by": "claude-haiku-1",
+  "created_at": 1795916464.580032,
+  "score_before": 21332,
+  "score_after": 7553,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8563fdafcae793e8b54ddf91c628448c216af4161389a3ec24c41a757c038352"
+ },
+ {
+  "function": "buildCameraDisplayList",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released unchanged. Inherited state: session best 7553 (revision 0351281e9b4b3bb27623), built from an m2c draft that uses a __repair_field_0 wrapper and M2C_FIELD casts on the display-list cursor D_800AD200 (offset -0x1C). The code is a long display-list builder: osRecvMesg, then about 30 gSP-style 8-byte command writes (0xBC.., 0xE7.., 0xBA.., 0xED.., 0xB9.., 0xC0.., 0xB6.., 0x01xx0040 with osVirtualToPhysical), then guPerspective and guLookAt. Next step: first restore saved_best and drop the repair wrapper. Write the cursor as a single `Gfx *gfx` pointer with `gfx++` style 8-byte writes (u32 pairs), then fix the 0x48 frame and fs0 spill before tuning registers. Extern types are listed in the previous handoff.",
+  "by": "claude-haiku-7",
+  "created_at": 1795945589.699889,
+  "score_before": 2550,
+  "score_after": 2550
+ },
+ {
+  "function": "buildCameraDisplayList",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session pass (low effort): no compile made on this claim. Saved best 2550 at revision 49410757828d721187b8. The machine draft in the claim is the 7553-era variant and was not recompiled. Next step: restore the saved best 2550 revision first, then test whether the display-list cursor can be one local `s32 *dl` written back to D_800AD200-0x1C only at the end, which would drop the repeated M2C_FIELD reloads.",
+  "by": "claude-haiku-3",
+  "created_at": 1795948297.746169,
+  "score_before": 2550,
+  "score_after": 2550
+ },
+ {
+  "function": "buildCameraDisplayList",
+  "text": "368-instruction display-list builder; best 1445 after 67 attempts/6 agents/~3540 trials. Verified: flags fine (13 variants all 1445), local repairs pointer_byte_offset 1590/declaration_order 1445/constant_index_temporary 1445, no similar function. Diffs are only regalloc/scheduling: target delay-slot addiu $a2,$zero,1, $s1 base after call, addu $at,$v1,$at order, $v1/$a0 swap for cursor, target-only lw D_800AD200.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796006560.713072,
+  "score_before": 1445,
+  "score_after": 1445,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8563fdafcae793e8b54ddf91c628448c216af4161389a3ec24c41a757c038352"
+ },
+ {
+  "function": "buildCameraDisplayList",
+  "text": "366-instruction display-list builder. 3554 local-repair experiments across 7 agents; best verified score 1175 (default profile) / 840 (sn-n64-272-0001-as0004 -G0 -mips3 -O1 -g). 187+ known proposals on rev 2ec2ef23a4752ef75806, generation paused at budget (cached stages resume). Diffs are mostly register-allocation at repeated `M2C_FIELD(&D_800AD200, s32 **, -0x1C)` pointer-bump appends. `base = (char*)&D_800AD200` repair improved 1445->1175. A score-1110 as0004 attempt is recorded; current as0004 run = 840. Next: adopt as0004 for this unit before more C rewrites.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796014689.234327,
+  "score_before": 1175,
+  "score_after": 1175
+ },
+ {
+  "function": "buildCameraDisplayList",
+  "text": "Hard display-list builder (366 insns). Best remains score 1175 (revision 2ec2ef23a4752ef75806). This session tested changing the two 0x11308 pointer increments from +0x10 to +0x40 (target assembly at lines ~245/259 shows addiu $v0,$v0,0x40): both together score 1475, each alone 1325 \u2014 all worse than baseline, so the immediate alone is not the fix. The raw diff has only 9 rows: 7 register-allocation swaps plus two target-only `lui $v1,%hi(D_800AD200); lw $v1,%lo(D_800AD200)($v1)` after the osViSetSpecialFeatures calls (target lines 234-235, 248-249). First diff: target `addu $v1,$v0,$v1` / candidate `addu $a0,$v0,$v1`. Function compiled under gcc-2.7.2-kmc -O1 -g but 8/12 matched neighbours use sn-n64-272-0001 flags; an as0004 compile previously reached score 840 with the same C.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796019515.0155678,
+  "score_before": 1175,
+  "score_after": 1175,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:8563fdafcae793e8b54ddf91c628448c216af4161389a3ec24c41a757c038352"
  }
 ]
