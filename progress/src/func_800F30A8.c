@@ -18,7 +18,7 @@ s32 refreshRaceHudState();
 s32 isRaceEndState();
 s32 startRaceHudMenuAnims();
 s32 refreshRaceDisplayIfVisible();
-s32 func_800F211C();
+s32 layoutRaceEndMenu();
 s32 initializeRaceHudPlayers();
 s32 func_800F2F94();
 s32 updateRaceObjectCounts();
@@ -147,7 +147,7 @@ char *__repair_phase___base_D_80108178;
     updateRaceObjectCounts();
     if ((*((u8 *) (((char *) gameState) + 0x70))) == 8)
     {
-      func_800F211C();
+      layoutRaceEndMenu();
     }
     else
     {

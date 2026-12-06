@@ -48,7 +48,7 @@ void updateRaceHud();
 s32 initializeVehicleSelectionScreen();
 s32 func_800F0810();
 s32 func_800F143C();
-s32 func_800F211C();
+s32 layoutRaceEndMenu();
 s32 initializeRaceHudPlayers();
 s32 func_800F30A8();
 s32 buildScreenTextureDisplayList();
@@ -300,7 +300,7 @@ switch_1_12:
                         M2C_FIELD(raceHudBase, u16 *, 0x898) = 0xBU;
                         break;
                     case 8:                         /* switch 3 */
-                        func_800F211C();
+                        layoutRaceEndMenu();
                         M2C_FIELD(raceHudBase, u16 *, 0x898) = 4U;
                         break;
                     case 9:                         /* switch 3 */

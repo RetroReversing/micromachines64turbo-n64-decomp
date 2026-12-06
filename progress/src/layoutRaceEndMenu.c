@@ -25,7 +25,7 @@ extern s32 raceObjectCount;
 extern void *gameState;
 extern void *raceHudBase;
 
-void func_800F211C(void) {
+/* Positions the race end menu panels for the current menu state, tints the selected entries, and starts the menu animation. */ void layoutRaceEndMenu(void) {
     void *p80096A0C;
     s16 sp2E;
     s16 sp36;
