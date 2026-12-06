@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_8020953C;
 
-void func_800476F0(void) {
-    s32 var_v1;
+/* Zeroes the 0x55 six-byte track grid cell records at D_8020953C. */ void clearTrackGridCells(void) {
+    s32 i;
 
-    var_v1 = 0;
+    i = 0;
     __repair_rows: {
-        *(&D_8020953C + var_v1 * 0x6) = 0;
-        var_v1 += 1;
+        *(&D_8020953C + i * 0x6) = 0;
+        i += 1;
     }
-if (var_v1 < 0x55) goto __repair_rows;
+if (i < 0x55) goto __repair_rows;
 }

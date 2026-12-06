@@ -1,4 +1,4 @@
-s32 func_800476F0();
+s32 clearTrackGridCells();
 s32 readTrackGrid();
 extern s32 gTrackGridStream;
 extern s32 gTrackGridSelect;
@@ -15,7 +15,7 @@ extern char D_80209528[];
     u32 selectIndex;
     void *gridSlot;
 
-    func_800476F0();
+    clearTrackGridCells();
     gTrackGridIndex = 0;
     D_800B3008 = 0;
     D_800B3000 = 0;
