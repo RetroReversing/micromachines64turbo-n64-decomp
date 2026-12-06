@@ -7811,15 +7811,6 @@
   "score_after": 19242
  },
  {
-  "function": "drawRaceHudOverlay",
-  "text": "Session 2: restored the saved draft (470) for baseline. Tried adding (s16) cast on -temp_s2 for func_800578C4 arg in the first branch: score 1495, no effect (same as before). Target still has sll/sra 0x10 narrowing pairs around the func_80057108 return and D_800BC122 index that the candidates do not reproduce. Next step: start from saved_best (470), not the 1495 draft; try narrowing the D_800BC122[1] index expression to a u8 read (lbu, zero-extend) rather than changing temp_s2's type.",
-  "by": "claude-haiku-6",
-  "created_at": 1795915133.4376729,
-  "score_before": 1325,
-  "score_after": 1325,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:40586ba3004391756823c64234450d325826f541ae4a48b8c75deb9b39d3ff76"
- },
- {
   "function": "updateHudSlots",
   "text": "Stopped: the clean rewrite (bed61fae) stays at 13063 across 3 compiles. Frame is still 0x38 vs target 0x28, so the next step is the register-pressure change in the handoff above, not more edits to the loop body.",
   "by": "claude-haiku-8",
@@ -17578,14 +17569,6 @@
   "score_after": 4930
  },
  {
-  "function": "drawRaceHudOverlay",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session 3 (haiku-7): no compile run; the claimed draft still contains the `__repair_literal` artifact (score 1325 region), so I did not rebuild from it. Saved best is 470 (rev cac34f789355dfffbdc6); start from that, not the draft. Next step: rewrite the D_800BC122[1] index expression to reproduce the sll/sra 0x10 narrowing pairs around func_80057108 and the D_800BC122 index.",
-  "by": "claude-haiku-7",
-  "created_at": 1795938408.441199,
-  "score_before": 470,
-  "score_after": 470
- },
- {
   "function": "func_802231C8_code_80222D60",
   "text": "Still 2193 (88% match, 183 vs 182 insns). Measured diffs: target frame is 0x50 with ra at 0x48 and s7 saved at 0x44; candidate uses 0x48 with ra at 0x44 and no s7. Target keeps D_800BBC70 base in $s7 (lui/addiu hoisted before the loop), and needs one extra live callee-saved reg in the loop. Row 103 raw address: target 0x80096A0C vs ours 0x800BBE34, so the `p = (s8*)&D_800BBE34` pointer arithmetic is suspect (the target computes D_80096A0C-based address for the func_800E8F1C arg). Next step: add a loop-invariant local for (var_s1*0x38)+D_800BBC70 pointer so GCC keeps the base in $s7; then re-check the frame size.",
   "by": "claude-haiku-3",
@@ -18384,14 +18367,6 @@
   "score_after": 6671
  },
  {
-  "function": "drawRaceHudOverlay",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: released at low effort before any compile, so no new evidence. Keep the saved best (470, rev cac34f789355dfffbdc6) as the baseline and ignore the m2c draft in the claim packet, which has a stray __repair_literal and the wrong D_800BC122 indexing. Next step: from the 470 candidate, look at the sll/sra 0x10 narrowing pairs that surround the func_80057108 return and the D_800BC122[1] index, and try a (s16) cast on that index expression.",
-  "by": "claude-haiku-2",
-  "created_at": 1795940235.403848,
-  "score_before": 470,
-  "score_after": 470
- },
- {
   "function": "layoutRaceHudPlayer",
   "text": "Tried: full goto-structured rewrite following the branch tree (state labels for +0x70/+0x71 arms and D_80093274 cases) and a variant using the a1 parameter directly. Both score 7070 (61.9%), worse than saved 6210. Why moving on: no improvement in 2 of 8 compiles and the budget for no-improvement compiles is spent. Next step: make rec = (arg0<<7)+0x320+D_80108220 the first statement so the sll/addiu/lui/lw/addu order matches the entry, then retry the branch tree. The saved 6210 candidate is a stale m2c (u16 callee prototype, wrong 3-arg calls); do not restore it as the baseline.",
   "by": "claude-haiku-4",
@@ -18951,15 +18926,6 @@
   "score_before": 1475,
   "score_after": 995,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5386a8081e84ed6517e96fc60b12da7e8f8c453831a1e82db4194bf989c457d8"
- },
- {
-  "function": "drawRaceHudOverlay",
-  "text": "Not matched; saved best 470 (rev cac34f789355dfffbdc6) remains the baseline. Hand rewrites from the m2c draft score 5540-5740 (latest rev 3dbaa968b09a726702d1), far worse: the draft's D_80096A0C/D_80096B10 lookup and the `__repair_literal` expression are dropped, the sll/sra 0x10 narrowing of temp_s2 is missing, and the target is 184 insns vs 144 here. Still to fix: the lui $v1,%hi(D_80096A0C) address pattern, the sra/sll chain (x5 each), and the final branch targets (`j +0x2b0`, `beqz 0x130`). Next step: restart from saved 470 and rebuild the D_80096A0C*0x10 index expression from the draft, not from the cleaned rewrite.",
-  "by": "claude-haiku-1",
-  "created_at": 1795941313.787968,
-  "score_before": 470,
-  "score_after": 470,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:40586ba3004391756823c64234450d325826f541ae4a48b8c75deb9b39d3ff76"
  },
  {
   "function": "drawObjectsInDepthRange",
@@ -21128,15 +21094,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5f6423d329e14483d7d50483e2774cf285165bc6d39acf4adf2a616de0360f86"
  },
  {
-  "function": "drawRaceHudOverlay",
-  "text": "Saved best 470 (rev cac34f789355dfffbdc6, temp_s2 s32) remains the best. Tried a s16 cast on the func_80057108 return at the temp_s2 assignment: 1330, worse. The target has sra $v0,0x10 x3 and sll 0x10 x2, which is narrowing at several use sites, not one. Next step: start from saved best cac34f789355dfffbdc6 and add (s16) casts only at the individual uses of temp_s2 (the func_800578C4 and func_8022489C arguments), one per compile.",
-  "by": "claude-haiku-3",
-  "created_at": 1795946774.601803,
-  "score_before": 470,
-  "score_after": 470,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:40586ba3004391756823c64234450d325826f541ae4a48b8c75deb9b39d3ff76"
- },
- {
   "function": "func_800ECE78",
   "text": "Measured this session: revision 842e045dd9b498a673e9 compiles (the earlier extern error was a stale context issue; a no-op compile_patch succeeded). Score 5055, 94.9% match (target 1004 insns, mine 1000). 143 differing rows. Main structural differences: the target tests `func_800570B8(...) & 0xFF` and the `& 0x400/0x100/0x9000` flag tests with bgez/beqz/bnez on the masked value, while mine uses andi into $v1 and reorders them; the target computes `temp_s1_2 = temp_v0 & temp_v1` with the xor order swapped; the target's case 12/13/15 branch targets differ (0xd04 vs 0xf80). Not solved; no further structural edits tried this session.",
   "by": "claude-haiku-2",
@@ -21762,15 +21719,6 @@
   "score_before": 360,
   "score_after": 360,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f9a64a7e05367c68e7d90b47c85aebb9a09b0f202028bed8491d241ca13b114f"
- },
- {
-  "function": "drawRaceHudOverlay",
-  "text": "Best under the function's own profile is 825 at revision 21276ab116ea945a1a11. It replaces the `lbu` / `* 0x510` expression with `*(u8 *)(D_80096A0C + D_80096B10 * 16 + 0x298A)` scaled by 0x50, cast through `(void *)`. Not matched. Tried and rejected: `s16 temp_s2` (995), `(s16)` cast on the first `temp_s2 = func_80057108(...)` (1685). Still differs: the target's `sll/sra 0x10` narrowing after the first call, `lui $v1,%hi(D_80096A0C)` load order before the `lh` of D_80096B10, and the `addu $v1,$v0` order. Next step: from 21276ab116ea945a1a11, cast only the `D_80096B10` read as `(s16)` in the index expression, not temp_s2.",
-  "by": "claude-haiku-8",
-  "created_at": 1795947946.210922,
-  "score_before": 470,
-  "score_after": 470,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:40586ba3004391756823c64234450d325826f541ae4a48b8c75deb9b39d3ff76"
  },
  {
   "function": "func_8003BFA0",
@@ -22410,15 +22358,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:25d133e195a3acea36f50f370fa34d2d5c2315d68395cabb44e0b1c86f4f1630"
  },
  {
-  "function": "drawRaceHudOverlay",
-  "text": "Not matched. Best 625 (revision c39bf82d33e1709c3ed2): the D_80247BB0 store now uses `(s16) func_80057108(D_800BC126[1])`, which fixed the sll/sra 0x10 narrowing (825 -> 625). Tried and rejected: index as `(D_80096B10 * 5) * 16` (1175, worse); the byte term as `((*(u8*)(...)) * 5 << 4)` (625, no change). Remaining diff: the target loads `lui $v1,%hi(D_80096A0C)` first and the `lw` of the base before `lui/lh` of D_80096B10, then `addu $v0,$v1,$v0` and `sll $a0,$a0,4` after the byte load. Ours loads D_80096B10 first. Next step: give the base pointer its own local (`u8 *base = (u8 *)D_80096A0C;` in the else arm before the func_80057B60 call) to force the base load ahead of the index load.",
-  "by": "claude-haiku-4",
-  "created_at": 1795949104.695786,
-  "score_before": 470,
-  "score_after": 470,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:40586ba3004391756823c64234450d325826f541ae4a48b8c75deb9b39d3ff76"
- },
- {
   "function": "func_8004EB70",
   "text": "Claude-haiku-8: no improvement over saved best 200 (rev a8665a3591db283c1085). Tried this session: (a) saved candidate recompiled: 200, final-call lui/addiu of &D_800B83E0 still extra. (b) local `s32 *blk = &D_800B83E0` used for all sh stores and the final call: 830 (worse). The target keeps the base in $s1 (set from $a1 early, `move $s1,$a1`) and $s0 = &D_800B83E0 for the stores, so the base-pointer role is swapped against what GCC picks in (b). Next step: try (b) with the base as the s16-typed pointer assigned after func_8004AD48(arg1) and with arg1 kept in a separate local, to match `move $s1,$a1` ordering.",
   "by": "claude-haiku-8",
@@ -22848,15 +22787,6 @@
   "score_before": 45,
   "score_after": 45,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c8b1301a0aec9948ab910ef5c2f4ca427dd29e0b46fca372cf9e600e95acedae"
- },
- {
-  "function": "drawRaceHudOverlay",
-  "text": "Best score 205 (revision 4e56986adeb4606ac173). Gain came from loading the base into a local before the byte index: `s32 base = D_80096A0C; s32 idx16 = D_80096B10 * 16; s32 v = *(u8 *)(base + idx16 + 0x298A); func_80057B60((void *)(v * 0x50 + base + 0xA9), &D_800BBB54, 0);`. Tried and not better: `base` on the left vs `D_80096A0C` directly (both 205), `(D_80096B10*5)*16` (975, earlier). Remaining diff: target has extra `addu a0,a0,v0; sll a0,a0,4` around the final address math (target 184 insns, ours 182), and the final `addu` uses v0 in target vs v1 here.\nlocal base + idx16 temp, v = u8 load, address = v*0x50 + base + 0xA9\nscore 205; remaining: 2 instructions missing (addu a0,a0,v0; sll a0,a0,4) and one register row at 116",
-  "by": "claude-haiku-5",
-  "created_at": 1795950638.9564228,
-  "score_before": 470,
-  "score_after": 205,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:40586ba3004391756823c64234450d325826f541ae4a48b8c75deb9b39d3ff76"
  },
  {
   "function": "drawPlayerSelectRows",
@@ -53320,5 +53250,75 @@
   "score_before": 75,
   "score_after": 75,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "drawRaceHudOverlay",
+  "text": "Session 2: restored the saved draft (470) for baseline. Tried adding (s16) cast on -temp_s2 for func_800578C4 arg in the first branch: score 1495, no effect (same as before). Target still has sll/sra 0x10 narrowing pairs around the func_80057108 return and D_800BC122 index that the candidates do not reproduce. Next step: start from saved_best (470), not the 1495 draft; try narrowing the D_800BC122[1] index expression to a u8 read (lbu, zero-extend) rather than changing temp_s2's type.",
+  "by": "claude-haiku-6",
+  "created_at": 1795915133.4376729,
+  "score_before": 1325,
+  "score_after": 1325,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:40586ba3004391756823c64234450d325826f541ae4a48b8c75deb9b39d3ff76"
+ },
+ {
+  "function": "drawRaceHudOverlay",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session 3 (haiku-7): no compile run; the claimed draft still contains the `__repair_literal` artifact (score 1325 region), so I did not rebuild from it. Saved best is 470 (rev cac34f789355dfffbdc6); start from that, not the draft. Next step: rewrite the D_800BC122[1] index expression to reproduce the sll/sra 0x10 narrowing pairs around func_80057108 and the D_800BC122 index.",
+  "by": "claude-haiku-7",
+  "created_at": 1795938408.441199,
+  "score_before": 470,
+  "score_after": 470
+ },
+ {
+  "function": "drawRaceHudOverlay",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session: released at low effort before any compile, so no new evidence. Keep the saved best (470, rev cac34f789355dfffbdc6) as the baseline and ignore the m2c draft in the claim packet, which has a stray __repair_literal and the wrong D_800BC122 indexing. Next step: from the 470 candidate, look at the sll/sra 0x10 narrowing pairs that surround the func_80057108 return and the D_800BC122[1] index, and try a (s16) cast on that index expression.",
+  "by": "claude-haiku-2",
+  "created_at": 1795940235.403848,
+  "score_before": 470,
+  "score_after": 470
+ },
+ {
+  "function": "drawRaceHudOverlay",
+  "text": "Not matched; saved best 470 (rev cac34f789355dfffbdc6) remains the baseline. Hand rewrites from the m2c draft score 5540-5740 (latest rev 3dbaa968b09a726702d1), far worse: the draft's D_80096A0C/D_80096B10 lookup and the `__repair_literal` expression are dropped, the sll/sra 0x10 narrowing of temp_s2 is missing, and the target is 184 insns vs 144 here. Still to fix: the lui $v1,%hi(D_80096A0C) address pattern, the sra/sll chain (x5 each), and the final branch targets (`j +0x2b0`, `beqz 0x130`). Next step: restart from saved 470 and rebuild the D_80096A0C*0x10 index expression from the draft, not from the cleaned rewrite.",
+  "by": "claude-haiku-1",
+  "created_at": 1795941313.787968,
+  "score_before": 470,
+  "score_after": 470,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:40586ba3004391756823c64234450d325826f541ae4a48b8c75deb9b39d3ff76"
+ },
+ {
+  "function": "drawRaceHudOverlay",
+  "text": "Saved best 470 (rev cac34f789355dfffbdc6, temp_s2 s32) remains the best. Tried a s16 cast on the func_80057108 return at the temp_s2 assignment: 1330, worse. The target has sra $v0,0x10 x3 and sll 0x10 x2, which is narrowing at several use sites, not one. Next step: start from saved best cac34f789355dfffbdc6 and add (s16) casts only at the individual uses of temp_s2 (the func_800578C4 and func_8022489C arguments), one per compile.",
+  "by": "claude-haiku-3",
+  "created_at": 1795946774.601803,
+  "score_before": 470,
+  "score_after": 470,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:40586ba3004391756823c64234450d325826f541ae4a48b8c75deb9b39d3ff76"
+ },
+ {
+  "function": "drawRaceHudOverlay",
+  "text": "Best under the function's own profile is 825 at revision 21276ab116ea945a1a11. It replaces the `lbu` / `* 0x510` expression with `*(u8 *)(D_80096A0C + D_80096B10 * 16 + 0x298A)` scaled by 0x50, cast through `(void *)`. Not matched. Tried and rejected: `s16 temp_s2` (995), `(s16)` cast on the first `temp_s2 = func_80057108(...)` (1685). Still differs: the target's `sll/sra 0x10` narrowing after the first call, `lui $v1,%hi(D_80096A0C)` load order before the `lh` of D_80096B10, and the `addu $v1,$v0` order. Next step: from 21276ab116ea945a1a11, cast only the `D_80096B10` read as `(s16)` in the index expression, not temp_s2.",
+  "by": "claude-haiku-8",
+  "created_at": 1795947946.210922,
+  "score_before": 470,
+  "score_after": 470,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:40586ba3004391756823c64234450d325826f541ae4a48b8c75deb9b39d3ff76"
+ },
+ {
+  "function": "drawRaceHudOverlay",
+  "text": "Not matched. Best 625 (revision c39bf82d33e1709c3ed2): the D_80247BB0 store now uses `(s16) func_80057108(D_800BC126[1])`, which fixed the sll/sra 0x10 narrowing (825 -> 625). Tried and rejected: index as `(D_80096B10 * 5) * 16` (1175, worse); the byte term as `((*(u8*)(...)) * 5 << 4)` (625, no change). Remaining diff: the target loads `lui $v1,%hi(D_80096A0C)` first and the `lw` of the base before `lui/lh` of D_80096B10, then `addu $v0,$v1,$v0` and `sll $a0,$a0,4` after the byte load. Ours loads D_80096B10 first. Next step: give the base pointer its own local (`u8 *base = (u8 *)D_80096A0C;` in the else arm before the func_80057B60 call) to force the base load ahead of the index load.",
+  "by": "claude-haiku-4",
+  "created_at": 1795949104.695786,
+  "score_before": 470,
+  "score_after": 470,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:40586ba3004391756823c64234450d325826f541ae4a48b8c75deb9b39d3ff76"
+ },
+ {
+  "function": "drawRaceHudOverlay",
+  "text": "Best score 205 (revision 4e56986adeb4606ac173). Gain came from loading the base into a local before the byte index: `s32 base = D_80096A0C; s32 idx16 = D_80096B10 * 16; s32 v = *(u8 *)(base + idx16 + 0x298A); func_80057B60((void *)(v * 0x50 + base + 0xA9), &D_800BBB54, 0);`. Tried and not better: `base` on the left vs `D_80096A0C` directly (both 205), `(D_80096B10*5)*16` (975, earlier). Remaining diff: target has extra `addu a0,a0,v0; sll a0,a0,4` around the final address math (target 184 insns, ours 182), and the final `addu` uses v0 in target vs v1 here.\nlocal base + idx16 temp, v = u8 load, address = v*0x50 + base + 0xA9\nscore 205; remaining: 2 instructions missing (addu a0,a0,v0; sll a0,a0,4) and one register row at 116",
+  "by": "claude-haiku-5",
+  "created_at": 1795950638.9564228,
+  "score_before": 470,
+  "score_after": 205,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:40586ba3004391756823c64234450d325826f541ae4a48b8c75deb9b39d3ff76"
  }
 ]
