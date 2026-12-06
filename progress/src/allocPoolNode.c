@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 extern M2C_UNK *freeNodeList;
 extern M2C_UNK *activeNodeList;
 
-M2C_UNK *allocPoolNode(void) {
-    M2C_UNK *temp_v1;
+/* Moves the first node off the free list onto the active list and returns it, or NULL if none are free. */ M2C_UNK *allocPoolNode(void) {
+    M2C_UNK *node;
 
-    temp_v1 = freeNodeList;
-    if (temp_v1 != NULL) {
-        freeNodeList = *temp_v1;
-        *temp_v1 = activeNodeList;
-        activeNodeList = temp_v1;
+    node = freeNodeList;
+    if (node != NULL) {
+        freeNodeList = *node;
+        *node = activeNodeList;
+        activeNodeList = node;
     }
-    return temp_v1;
+    return node;
 }
