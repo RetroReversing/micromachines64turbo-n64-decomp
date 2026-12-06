@@ -5354,18 +5354,18 @@ extern int __osDpDeviceBusy(void);
 
 
  
-extern s32 D_8009A608;
+extern s32 osViClock;
 
 
 
-s32 osAiSetFrequency(u32 frequency) {
+/* Sets the audio interface DAC rate for the requested frequency (osViClock / frequency), with the bit-rate register at dacRate/66 capped at 16, and enables DMA. Returns -1 if the rate is too low, else the actual frequency. */ s32 osAiSetFrequency(u32 frequency) {
     register unsigned int dacRate;
     register unsigned char bitRate;
     register float f;
 
 
 
-    f = D_8009A608 / (float)frequency + .5f;
+    f = osViClock / (float)frequency + .5f;
     dacRate = f;
 
     if (dacRate < 132 ) {
@@ -5383,5 +5383,5 @@ s32 osAiSetFrequency(u32 frequency) {
 
     (*(vu32*)((u32)(  (0x04500000  + 0x08)   )|0xA0000000) =(u32)(  1  )) ;
 
-    return D_8009A608 / (s32)dacRate;
+    return osViClock / (s32)dacRate;
 }
