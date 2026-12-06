@@ -5645,6 +5645,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:da9abe9d5d5f7010f44fb78a4a485582f8f7aeae3d243e426276b4f24462aaa8"
  },
  {
+  "function": "insertDrawListEntry",
+  "text": "Target shape decoded from full assembly (59 insns): early `if (D_80117439 == 0x32) return 0xFD` must emit `bne $v1,$v0,body` with 0xFD materialized in the delay slot then `j epilogue`; `old` (D_80117430) stays in $a2 whole function and every `return old` is `andi $v0,$a2,0xff`; loop bottom is `addiu a0,1; andi v1,a0,0xff; sltiu v0,v1,0x32; bnez loop; sll v0,v1,3` (a do/while with index cached in a0 and byte index in v1). Tried a clean source with s32 old + explicit (u8) casts + break-on-loop-exit: fresh score 1950 (better than inherited 2105, worse than saved_best 1310). It still inverts the first branch to `beq` and puts old in a1. ~5000 prior trials exist; do not repeat them.\nClean rewrite at revision 421cb1b864def3c02285 with s32 old, (u8)old returns, u8[] table, for(;;) with break on (u8)idx >= 0x32\nscore 1950; first branch still beq not target bne, old in a1 not a2, missing move a0,v0 / move v1,v0, extra jump at loop exit",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795901735.050448,
+  "score_before": 1810,
+  "score_after": 1810,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:c5760d5389985c3368bc484a0d2d3b19fec703eb58c41f20cb11edf001dd6f30"
+ },
+ {
   "function": "tryAwardCupCompletion",
   "text": "Near-twin func_800F7FB4_code_800F784C was an exact match with: `temp_s0 = temp_s0 < (func_800E89D0(byte) - 1); if (temp_s0 != 0) return 0;` instead of the inline guard, plus a function-specific compiler setting. Your 5 remaining regalloc rows (slt s0 vs v0; table address in $at vs $a1) are identical to that function's 5 rows before the fix. Try the boolean-assignment guard form first.",
   "by": "opencode-hy4-flash-free-3",
@@ -9592,6 +9601,15 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b4dbd6f5f278b327802662391187b5459009190a1f5eb472816388615208ddea"
+ },
+ {
+  "function": "insertDrawListEntry",
+  "text": "Stopping here: best score 45 (99.1%), saved; not matched. Source: typedef struct { u8 b; u8 pad[7]; } Rec8; extern u8 D_80117430, D_80117439; extern Rec8 D_8011ACC0[]; s32 func(s8 arg0) with s32 i, s32 n, u8 old: if (count==0x32) return 0xFD; old=idx; D_8011ACC0[old].b=arg0; count++; if ((u8)count<0x32){ n=idx+1; idx=n; i=n; while((u8)i<0x32){ if(D_8011ACC0[(u8)i].b==0xFE){ idx=i; return old;} i++; } } return old;. Rec8 struct indexing and the separate `i = n` copy were the key fixes (1310 -> 45). Only register allocation remains: target keeps `old` in $a2 and 0xFE in $a1; mine swaps them. Tried without gain: old as s32 with `& 0xFF` returns (45), (unsigned short) index (90), char/u32 i, volatile count, do-while wrapper (90), n = old+1 (455), u8 temp for the loop index (875, control flow changed). Next step: try a different expression for the first store/index (e.g. pointer arithmetic on a u8 base) or compiler_experiments on the -O1 register allocation of the 0xFE compare.",
+  "by": "claude-haiku-2",
+  "created_at": 1795917756.346793,
+  "score_before": 1195,
+  "score_after": 45,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c5760d5389985c3368bc484a0d2d3b19fec703eb58c41f20cb11edf001dd6f30"
  },
  {
   "function": "func_80225218_code_80222D60",
@@ -55997,21 +56015,12 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:181f74de7b20930b25490070fb558a5aab56600ed9b3bbcd21a83cbf5ffb911f"
  },
  {
-  "function": "insertDrawListEntry",
-  "text": "Target shape decoded from full assembly (59 insns): early `if (D_80117439 == 0x32) return 0xFD` must emit `bne $v1,$v0,body` with 0xFD materialized in the delay slot then `j epilogue`; `old` (D_80117430) stays in $a2 whole function and every `return old` is `andi $v0,$a2,0xff`; loop bottom is `addiu a0,1; andi v1,a0,0xff; sltiu v0,v1,0x32; bnez loop; sll v0,v1,3` (a do/while with index cached in a0 and byte index in v1). Tried a clean source with s32 old + explicit (u8) casts + break-on-loop-exit: fresh score 1950 (better than inherited 2105, worse than saved_best 1310). It still inverts the first branch to `beq` and puts old in a1. ~5000 prior trials exist; do not repeat them.\nClean rewrite at revision 421cb1b864def3c02285 with s32 old, (u8)old returns, u8[] table, for(;;) with break on (u8)idx >= 0x32\nscore 1950; first branch still beq not target bne, old in a1 not a2, missing move a0,v0 / move v1,v0, extra jump at loop exit",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795901735.050448,
-  "score_before": 1810,
-  "score_after": 1810,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:c5760d5389985c3368bc484a0d2d3b19fec703eb58c41f20cb11edf001dd6f30"
- },
- {
-  "function": "insertDrawListEntry",
-  "text": "Stopping here: best score 45 (99.1%), saved; not matched. Source: typedef struct { u8 b; u8 pad[7]; } Rec8; extern u8 D_80117430, D_80117439; extern Rec8 D_8011ACC0[]; s32 func(s8 arg0) with s32 i, s32 n, u8 old: if (count==0x32) return 0xFD; old=idx; D_8011ACC0[old].b=arg0; count++; if ((u8)count<0x32){ n=idx+1; idx=n; i=n; while((u8)i<0x32){ if(D_8011ACC0[(u8)i].b==0xFE){ idx=i; return old;} i++; } } return old;. Rec8 struct indexing and the separate `i = n` copy were the key fixes (1310 -> 45). Only register allocation remains: target keeps `old` in $a2 and 0xFE in $a1; mine swaps them. Tried without gain: old as s32 with `& 0xFF` returns (45), (unsigned short) index (90), char/u32 i, volatile count, do-while wrapper (90), n = old+1 (455), u8 temp for the loop index (875, control flow changed). Next step: try a different expression for the first store/index (e.g. pointer arithmetic on a u8 base) or compiler_experiments on the -O1 register allocation of the 0xFE compare.",
-  "by": "claude-haiku-2",
-  "created_at": 1795917756.346793,
-  "score_before": 1195,
-  "score_after": 45,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c5760d5389985c3368bc484a0d2d3b19fec703eb58c41f20cb11edf001dd6f30"
+  "function": "func_800302A4",
+  "text": "Narrow a2_copy ties 120 with the same five rows; deriving the suspect D_800AD240 value by subtracting the base from the adjusted value scores 1286, initializing saved_reg_s6 from a2 scores 235. Explicit first-shift copy 460, signed cast at initial index 310; split volume multiply assignment ties. The 120 root still has the reported uninitialized read. Next step: test placing the shift-copy assignment on occupied-slot entry, after the first lookup, rather than before it.\nExplicit shift copy before lookup; signed cast at lookup; split volume multiplication assignment; defined alternatives for saved_reg_s6.\n460, 310, 120, and 235\u20131286 respectively; missing first move remains in best.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796540967.725968,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  }
 ]

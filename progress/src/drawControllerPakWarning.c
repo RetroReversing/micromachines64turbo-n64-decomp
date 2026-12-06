@@ -15,13 +15,13 @@ typedef s32 M2C_UNK32;
 M2C_UNK setTextDrawParams(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
 M2C_UNK func_8004CA54(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK); /* extern */
 M2C_UNK addFormattedTextEntry(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
-extern M2C_UNK D_800264B4;
-extern M2C_UNK D_800264C4;
+extern M2C_UNK gControllerPakWarningLine1;
+extern M2C_UNK gControllerPakWarningLine2;
 
-void func_80036738(void) {
+/* Draws the two-line "game data will not be saved" controller pak warning text. */ void drawControllerPakWarning(void) {
     volatile u64 scratch;
     setTextDrawParams(1, 0, 0, 0, 0, 1, 0);
     func_8004CA54(0x40, 0xAA, 0x19, 0xFF);
-    addFormattedTextEntry(&D_800264B4, 0x62, 0x46, 0, 0, 0, 0, 0, 0, 0);
-    addFormattedTextEntry(&D_800264C4, 0x69, 0x55, 0, 0, 0, 0, 0, 0, 0);
+    addFormattedTextEntry(&gControllerPakWarningLine1, 0x62, 0x46, 0, 0, 0, 0, 0, 0, 0);
+    addFormattedTextEntry(&gControllerPakWarningLine2, 0x69, 0x55, 0, 0, 0, 0, 0, 0, 0);
 }

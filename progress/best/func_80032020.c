@@ -15,7 +15,7 @@ void func_80034C34(s32);
 s32 checkPadState(s32);
 void func_800366C8(void);
 s32 func_800366F0(s32);
-void func_80036738(void);
+void drawControllerPakWarning(void);
 void drawRepairStatusScreen(void);
 void setTextDrawParams(s8, s8, s8, s8, u8, u8, u8);
 void func_8004CA54(u8, u8, u8, u8);
@@ -202,7 +202,7 @@ block_208:
             break;
         case 7:
             D_80093B71 = 0;
-            func_80036738();
+            drawControllerPakWarning();
             break;
         default:
             D_80093B71 = 0;
