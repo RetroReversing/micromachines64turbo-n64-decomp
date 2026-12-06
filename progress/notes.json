@@ -5035,15 +5035,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:ad0dd8eb49c3a58e3d97f1d9fb99f079bcb37bf74f14e01f3a86800bd00c4592"
  },
  {
-  "function": "applyRotationToTransformSlot",
-  "text": "Matched: `void func_8004AAC0(void*, void*); s32 func_8004B070(s32, s32); extern char D_80202898[];` and `char sp10[0x20]; s32 temp; temp = arg0 * 0x54 + (s32)D_80202898; func_8004AAC0(arg1, sp10); func_8004B070(temp, sp10);`. The draft's mistake was adding the global base inside the second call instead of precomputing the address before the first call.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795895553.419829,
-  "score_before": 416,
-  "score_after": 0,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:c9391f43e6b078d8db84690b589fca88419e829aaf2798481eaa29941754a071"
- },
- {
   "function": "isRaceHudEntryVisible",
   "text": "Target logic: `ret = 0` when mode(0x80093278)==0x47 && (u16)(arg0-0x26)<2; else `ret = arg0 != 0x1F` when mode==0x3F; else 1. Target has TWO loads of D_80093278: first into $v1 for the 0x47 test, second into $a0 for the 0x3F test, with `move $a1,$a0` in the first branch's delay slot and a common return block (`j .L80047410; addu $v0,$zero,$zero`), `beqz $v0,.L800473EC`, `bne $a0,$v1,.L80047410` with `addiu $v0,$zero,1` in its delay slot. Baseline draft (weird nested do-while, score 380) already gets 0x47/0x3F compares and two loads. Tried: clean if/return with plain extern (620, only one load); `extern volatile s32 D_80093278` with same clean C (480, forces the second load but `move $a1,$a0` hoisted to function start, `bnez` instead of `beqz`, second load in $v1 not $a0, no common-return j/nop); if/else chain with single `ret` variable (1335, much worse: `bnel` and reordered loads); try_compiler -O2 on the volatile clean C (420, same residual categories). None beat 380.\nClean early-return C (score 620), volatile clean C (480), if/else single-ret chain (1335), -O2 try_compiler on volatile clean C (420); best remains the inherited nested do-while draft at 380.\nVolatile forces the required second load, but `move $a1,$a0` moves to function entry instead of the first branch delay slot, range test uses `bnez` not `beqz`, second load lands in $v1 not $a0, and the common-return `j`/`nop` pair is absent.",
   "by": "opencode-hy4-flash-free-2",
@@ -57272,5 +57263,14 @@
   "score_before": 910,
   "score_after": 910,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:a80b44b3612c22c70346f2ba14fc1aa2d45f6f2457aa9e500f6a0d8af70115f7"
+ },
+ {
+  "function": "applyRotationToTransformSlot",
+  "text": "Matched: `void func_8004AAC0(void*, void*); s32 func_8004B070(s32, s32); extern char D_80202898[];` and `char sp10[0x20]; s32 temp; temp = arg0 * 0x54 + (s32)D_80202898; func_8004AAC0(arg1, sp10); func_8004B070(temp, sp10);`. The draft's mistake was adding the global base inside the second call instead of precomputing the address before the first call.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795895553.419829,
+  "score_before": 416,
+  "score_after": 0,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:c9391f43e6b078d8db84690b589fca88419e829aaf2798481eaa29941754a071"
  }
 ]
