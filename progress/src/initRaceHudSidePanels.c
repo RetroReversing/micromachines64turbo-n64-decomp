@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK initHudPanel(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
 extern s32 raceHudBase;
 
-/* Initialises the four race HUD side panels relative to raceHudBase: two on each side, with the larger-count variant at the outer offsets. */ void initRaceHudSidePanels(void) {
+/* Initialises four race HUD panels at fixed offsets from raceHudBase, two at negative and two at positive X offsets. */ /* Initialises the four race HUD side panels relative to raceHudBase: two on each side, with the larger-count variant at the outer offsets. */ void initRaceHudSidePanels(void) {
     initHudPanel(raceHudBase + 0x30C, 3, 1, 1, 0, -0x30, 0x80, 0xC);
     initHudPanel(raceHudBase + 0x40C, 1, 1, 1, 0, -0x20, 0x80, 0x10);
     initHudPanel(raceHudBase + 0x32C, 3, 1, 1, 0, 0x10, 0x80, 0xC);
