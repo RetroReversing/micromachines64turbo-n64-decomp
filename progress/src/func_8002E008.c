@@ -34,8 +34,8 @@ s32 emitClearScreenGfx();
 s32 func_8002EAB0();
 s32 updateMenuCursorInput();
 s32 copyRacerResultsToState();
-s32 func_8002FB70();
-s32 func_8002FBA4();
+s32 drainPendingSlots();
+s32 resetSlotSystem();
 s32 resetSlotFadeState();
 s32 updateSlotFades();
 s32 updateSlotFadeLevels();
@@ -152,7 +152,7 @@ for (;;)
         var_s1 = 0x11;
         setSoundCue(0, 0, 0);
         updateSlotFades();
-        func_8002FB70();
+        drainPendingSlots();
     }
     switch (var_s1) {                               /* switch 1; irregular */
     case 16:                                        /* switch 1 */
@@ -172,7 +172,7 @@ for (;;)
         break;
     case 4:                                         /* switch 1 */
         var_s1 = 0;
-        func_8002FB70();
+        drainPendingSlots();
         loadMainOverlay();
         loadAuxOverlay();
         initLevelAfterOverlay();
@@ -191,7 +191,7 @@ for (;;)
     case 15:                                        /* switch 1 */
         if (D_800932B5 == 0)
         {
-            func_8002FB70();
+            drainPendingSlots();
             loadMainOverlay();
             loadBaseOverlay();
             loadBootAssets();
@@ -344,7 +344,7 @@ else
             break;
         case 14:                                    /* switch 2 */
             var_s1 = 0xC;
-            func_8002FB70();
+            drainPendingSlots();
             initSegmentTable();
             resetSlotFadeState();
             func_80031970();
@@ -455,7 +455,7 @@ else
             }
             else
             {
-                func_8002FBA4();
+                resetSlotSystem();
                 if ((altSoundMode != 0) && (D_80093286 != 0))
                 {
                     func_8006D0BC();

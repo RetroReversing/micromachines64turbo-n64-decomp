@@ -9464,7 +9464,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_8002FB70": {
+  "drainPendingSlots": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -9552,7 +9552,7 @@
    "unit": "main",
    "mode": "rom"
   },
-  "func_8002FBA4": {
+  "resetSlotSystem": {
    "format": 1,
    "verdict": "exact",
    "abi": {
@@ -9562,10 +9562,10 @@
     "platform": "n64",
     "rom_sha1": "9672fa010a06adf01074c9720ee46031f5d9e101"
    },
-   "symbols_sha256": "620fc2c778225c88c9cc1803f5dcb4784da858c53439e8dd7d9e94191d77d113",
-   "recorded_at": 1796498533.1706922,
-   "attempt_id": 1236950640329,
-   "source_sha256": "a6c01d1e77e4d2371e735d81b706e4285b754f93527069f7946d1513b8827a41",
+   "symbols_sha256": "a83c51e39103379ad12d5cfd071a55ad9ae7bc72d9dc5c2b826adda901662005",
+   "recorded_at": 1796547022.536406,
+   "attempt_id": 1236950657561,
+   "source_sha256": "c93811b78d40000618be7c6895a59924d88df2b9cc647da4ab5c0b25317112da",
    "header_sha256": "c97b9f1cdb1aaf6fb6cd789b9c5646387365ae17d55d9f8183d4025624774f2d",
    "context_version": 651,
    "compiler": {
@@ -9603,7 +9603,7 @@
      ],
      "timeout": 20
     },
-    "settings_source": "compile invocation snapshot",
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
     "gp": 0,
     "big_endian": true,
     "rom": {
@@ -9612,34 +9612,6 @@
      "region": "North America",
      "byte_order": "z64"
     },
-    "effective_command": [
-     "/Users/a/Documents/GitHub/decompdecomp-rr/.venv/bin/py-deep-judge-micromachines64tur",
-     "/Users/a/Documents/GitHub/decompdecomp-rr/src/decompnet/consoles/n64/sn64.py",
-     "--cc",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0001/cc1n64.exe",
-     "--cxx",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0001/cc1pln64.exe",
-     "--cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0001/cppn64.exe",
-     "--native-cpp",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-970404/cpp",
-     "--assembler",
-     "/Users/a/Library/Application Support/decompnet/toolchains/sn-n64-272-0001/asn64.exe",
-     "--converter",
-     "/Users/a/Library/Application Support/decompnet/toolchains/psyq-obj-parser/psyq-obj-parser",
-     "--runner",
-     "/Users/a/Library/Application Support/decompnet/toolchains/wibo/wibo",
-     "{src}",
-     "{obj}",
-     "{include}",
-     "-G0",
-     "-mips3",
-     "-O1",
-     "-mgas",
-     "-meb",
-     "-mhard-float"
-    ],
-    "language": "c",
     "context_unit": "room_verified_1236950581376",
     "scoring_revision": "fa40ffae2e724e6ce8d22706624dee1f28e99880f0398aedf57b50ebe1d4711f",
     "context_sha256": "c97b9f1cdb1aaf6fb6cd789b9c5646387365ae17d55d9f8183d4025624774f2d"
@@ -108560,7 +108532,7 @@
   "f8743a839f43dd8e77780c9d3b5e10c8fe96945b2d4f6bf9edb818bfa0866e1a": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */\ns32 osInvalDCache();\ns32 osPiStartDma();\ns32 osRecvMesg();\nextern char dmaMsgQueue[];\n\n/* Copies size bytes from ROM to RAM by DMA in chunks of at most 0x4000 bytes, waiting for each transfer to finish before the next. */ void dmaRomToRam(s32 romAddr, s32 ramAddr, s32 size) {\n    u8 ioMesg[0x18];\n    s32 recvMesg;\n    s32 chunk;\n    s32 remaining;\n    s32 ramPtr;\n    s32 romPtr;\n\n    remaining = size;\n    romPtr = romAddr;\n    ramPtr = ramAddr;\n    if (remaining != 0) {\n        do {\n            chunk = remaining;\n            if (remaining >= 0x4001) {\n                chunk = 0x4000;\n            }\n            osInvalDCache(ramPtr, chunk);\n            osPiStartDma(ioMesg, 0, 0, romPtr, ramPtr, chunk, dmaMsgQueue);\n            osRecvMesg(dmaMsgQueue, &recvMesg, 1);\n            romPtr += chunk;\n            remaining -= chunk;\n            ramPtr += chunk;\n        } while (remaining != 0);\n    }\n}\n",
   "a11886acfc5a3e216f76c1d1898e11a385f1c5ad4329f900fbc5b133ef49cb1f": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\ns32 dmaRomToRam();\ns32 func_80088164();\ns32 relocateVoiceRecord();\ns32 func_800886D4();\nextern char D_B00D97B0[];\nextern char D_B00DB4D0[];\nextern char D_B011DDD0[];\nextern char segmentARomStart[];\n\n/* Copies two ROM segments into RAM, then relocates the asset pointers in both loaded regions. */ void loadAssetSegmentPair(s32 ramCodeBase, s32 ramDataBase) {\n    dmaRomToRam(D_B00D97B0, ramCodeBase, D_B00DB4D0 - (s32) &D_B00D97B0);\n    dmaRomToRam(D_B011DDD0, ramDataBase, segmentARomStart - (s32) &D_B011DDD0);\n    do { } while (0);\n    func_80088164(ramCodeBase, D_B00DB4D0);\n    relocateVoiceRecord(ramDataBase);\n    func_800886D4(ramDataBase, ramCodeBase);\n}\n",
   "b86c3e7110f67e490f3b9d3e327511319bca04d430a31fea910b01aadbd80e86": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_800877E4(M2C_UNK, M2C_UNK);            /* extern */\ns32 func_80087950(M2C_UNK);                         /* extern */\n\nvoid func_8002FB70(void) {\n    func_800877E4(3, 0);\n    do {\n\n    } while (func_80087950(3) != 0);\n}\n",
-  "a6c01d1e77e4d2371e735d81b706e4285b754f93527069f7946d1513b8827a41": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK func_8002FB70(s32);                         /* extern */\nM2C_UNK func_80030A40(s32);                         /* extern */\nextern s16 D_800936DA;\nextern s16 D_800936DC;\nextern s16 D_800936DE;\n\nvoid func_8002FBA4(void) {\n    s32 var_a0;\n    s32 var_s0;\n\n    do { var_s0 = 0; } while (0);\n    var_a0 = var_s0 << 0x10;\n    do {\n        func_80030A40(var_a0 >> 0x10);\n        var_s0 += 1;\n        var_a0 = var_s0 << 0x10;\n    } while (var_s0 < 0x18);\n    func_8002FB70(var_a0);\n    D_800936DA = -0x63;\n    D_800936DC = -1;\n    D_800936DE = -1;\n}\n",
+  "c93811b78d40000618be7c6895a59924d88df2b9cc647da4ab5c0b25317112da": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\n#ifndef M2C_DEFINES\n#define M2C_DEFINES\ntypedef s32 M2C_UNK;\ntypedef s8 M2C_UNK8;\ntypedef s16 M2C_UNK16;\ntypedef s32 M2C_UNK32;\n#define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))\n#define M2C_BITWISE(type, expr) ((type)(expr))\n#define M2C_ERROR(desc) (0)\n#define M2C_CARRY 0\n#define M2C_OVERFLOW(a) (0)\n#endif\n\nM2C_UNK drainPendingSlots(s32);                         /* extern */\nM2C_UNK releaseSlotFade(s32);                         /* extern */\nextern s16 D_800936DA;\nextern s16 segmentBTableIndex;\nextern s16 segmentDTableIndex;\n\n/* Resets the slot system: releases the fade on each of the 24 slots, drains pending slots, and clears the segment table indices. */ void resetSlotSystem(void) {\n    s32 slotArg;\n    s32 slot;\n\n    do { slot = 0; } while (0);\n    slotArg = slot << 0x10;\n    do {\n        releaseSlotFade(slotArg >> 0x10);\n        slot += 1;\n        slotArg = slot << 0x10;\n    } while (slot < 0x18);\n    drainPendingSlots(slotArg);\n    D_800936DA = -0x63;\n    segmentBTableIndex = -1;\n    segmentDTableIndex = -1;\n}\n",
   "6824f5831cd63834657d394c82dae979df845387b280dddff6a518f52c9de791": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\ns32 func_8003155C();\ns32 func_80031594();\ns32 func_80031D70();\ns32 func_80087044();\nextern s16 D_800936D8;\nextern s8 slotFadeActive;\nextern s8 slotFadeReverse;\nextern char slotFadeEnabled[];\nextern char slotFadeObjectIds[];\nextern s32 slotFadeFrame;\n\n/* Clears all slot fade entries (enabled flags and object ids), resets the fade frame and direction, and re-arms the fade system. */ void resetSlotFadeState(void) {\n    s32 i;\n\n    func_80031D70();\n    i = 0;\n    do {\n        *(slotFadeEnabled + i) = 0;\n        *(s32 *)((i * 4) + slotFadeObjectIds) = 0;\n        i += 1;\n    } while (i < 0x18);\n    D_800936D8 = 1;\n    slotFadeFrame = 0;\n    slotFadeActive = 0;\n    slotFadeReverse = 0;\n    func_80087044(1, 0x7FFF);\n    func_8003155C(0);\n    func_80031594();\n}\n",
   "a6880c1159b3df951890328e28ab9db5aa905530227982a72bf1005677565c8c": "extern volatile u32 D_800933C4;\nextern s32 D_800933C8[];\n\ns32 func_8002FC9C(s32 arg0) {\n    u32 i;\n    if (D_800933C4 >= 30U) return -1;\n    i = D_800933C4;\n    D_800933C8[i] = arg0;\n    D_800933C4 = i + 1;\n    return i;\n}\n",
   "8c93c4c030d554cbbc3ff39c3bd3920a4715039922261009888f1ee44990cc42": "/* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */\ns16 releaseSlotFade(s16 arg0);\nextern s8 slotFadeActive;\nextern s8 slotFadeReverse;\nextern u8 slotFadeEnabled[];\n\n/* Walks all 24 fade slots: an enabled slot sets the global fade-active and fade-reverse flags, a disabled one is released. */ void updateSlotFades(void) {\n    s32 slot;\n\n    for (slot = 0; slot < 0x18; slot++) {\n        if (slotFadeEnabled[slot] != 0) {\n            slotFadeActive = 1;\n            slotFadeReverse = 1;\n        } else {\n            releaseSlotFade(slot);\n        }\n    }\n}\n",

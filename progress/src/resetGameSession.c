@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK setSoundCue(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK loadProjectionParams();                            /* extern */
 M2C_UNK func_8002F6E0();                            /* extern */
-M2C_UNK func_8002FB70();                            /* extern */
+M2C_UNK drainPendingSlots();                            /* extern */
 M2C_UNK resetSlotFadeState();                            /* extern */
 M2C_UNK func_80030D40();                            /* extern */
 M2C_UNK releaseCurrentGroupSlot();                            /* extern */
@@ -109,7 +109,7 @@ void resetGameSession(void) {
     u8 nextMode;
     u8 nextSub;
 
-    func_8002FB70();
+    drainPendingSlots();
     releaseCurrentGroupSlot();
     loadSessionOverlay();
     func_800E61C0();
