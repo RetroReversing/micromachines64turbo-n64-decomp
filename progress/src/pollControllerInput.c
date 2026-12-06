@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 savePrevPadState();
-s32 func_8002C698();
+s32 clearPadErrorBits();
 s32 osContGetReadData();
 extern char contPadData[];
 extern char contStickState[];
@@ -34,7 +34,7 @@ extern struct { u8 value; } contConnectedMask;
     void *stickEntry;
 
     osContGetReadData(contPadData);
-    func_8002C698();
+    clearPadErrorBits();
     { port = 0; }
     do {
         if (((s32) contConnectedMask.value >> port) & 1) {
