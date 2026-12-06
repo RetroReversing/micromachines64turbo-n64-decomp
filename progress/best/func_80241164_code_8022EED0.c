@@ -6,7 +6,7 @@ s32 drawHudText();
 s32 *getHudString();
 s32 drawFillRect();
 s32 func_802247E0();
-s32 func_8022489C_code_80222D60(void *, s16, s32);
+s32 setMenuHudPos(void *, s16, s32);
 s32 drawMenuCursor();
 s32 drawPulsingHighlight();
 s32 drawHudLabelOnce();
@@ -124,13 +124,13 @@ void func_80241164_code_8022EED0(unsigned int arg0)
       setHudElementPos(&D_800BBE30, (s16) arg0, 0);
       drawHudText(getHudString(0x9C), &D_800BBE30, 0xFFFF);
       drawPulsingHighlight((&gSlotMenuState) - 0xC3E, (*((u8 *) (((s8 *) (&gSlotMenuState)) + 0))) == 0xE, 0x1000);
-      func_8022489C_code_80222D60((&gSlotMenuState) - 0xC3E, arg0, 0);
+      setMenuHudPos((&gSlotMenuState) - 0xC3E, arg0, 0);
       drawMenuCursor(getHudString(0x9D), (&gSlotMenuState) - 0xC3E, 0xFFFF);
       drawPulsingHighlight((&gSlotMenuState) - 0xC06, (*((u8 *) (((s8 *) (&gSlotMenuState)) + 0))) == 0xB, 0x1000);
-      func_8022489C_code_80222D60((&gSlotMenuState) - 0xC06, arg0, 0);
+      setMenuHudPos((&gSlotMenuState) - 0xC06, arg0, 0);
       drawMenuCursor(&D_8022EA14, (&gSlotMenuState) - 0xC06, 0xFFFF);
       drawPulsingHighlight((&gSlotMenuState) - 0xC76, (*((u8 *) (((s8 *) (&gSlotMenuState)) + 0))) == 0xC, 0x1000);
-      func_8022489C_code_80222D60((&gSlotMenuState) - 0xC76, arg0, 0);
+      setMenuHudPos((&gSlotMenuState) - 0xC76, arg0, 0);
       var_a0_2 = &D_8022EA18;
       var_a1_3 = (&gSlotMenuState) - 0xC76;
       {
@@ -211,7 +211,7 @@ void func_80241164_code_8022EED0(unsigned int arg0)
         }
         drawPulsingHighlight(var_a0, var_a1_5, 0x1000);
         var_s0_2 = inline_fn(var_s3 * 0x38, &D_800BBE70);
-        func_8022489C_code_80222D60(var_s0_2, arg0, 0);
+        setMenuHudPos(var_s0_2, arg0, 0);
         var_a0_3 = (s32 *) (((s8 *) (&D_800BBE70)) + 0x1147);
         drawMenuCursor(var_a0_3, var_s0_2, 0xFFFF);
       }
@@ -232,7 +232,7 @@ void func_80241164_code_8022EED0(unsigned int arg0)
           drawPulsingHighlight(var_a0, var_a1_5, 0x1000);
           var_s0_2 = (void *)(var_s3 * 0x38);
           var_s0_2 = (u8 *)var_s0_2 + (s32)&D_800BBE70;
-          func_8022489C_code_80222D60(var_s0_2, arg0, 0);
+          setMenuHudPos(var_s0_2, arg0, 0);
           var_a0_3 = getHudString(0x50);
           drawMenuCursor(var_a0_3, var_s0_2, 0xFFFF);
         }
@@ -242,12 +242,12 @@ void func_80241164_code_8022EED0(unsigned int arg0)
     }
     while (((s8) temp_v0) < 0x10);
     drawPulsingHighlight((&gSlotMenuState) - 0xC06, (*((u8 *) (((s8 *) (&gSlotMenuState)) + 0))) == 0xB, 0x1000);
-    func_8022489C_code_80222D60((&gSlotMenuState) - 0xC06, arg0, 0);
+    setMenuHudPos((&gSlotMenuState) - 0xC06, arg0, 0);
     drawMenuCursor(&D_8022EA14, (&gSlotMenuState) - 0xC06, 0xFFFF);
     drawPulsingHighlight((&gSlotMenuState) - 0xC76, (*((u8 *) (((s8 *) (&gSlotMenuState)) + 0))) == 0xC, 0x1000);
-    func_8022489C_code_80222D60((&gSlotMenuState) - 0xC76, arg0, 0);
+    setMenuHudPos((&gSlotMenuState) - 0xC76, arg0, 0);
     drawMenuCursor(&D_8022EA18, (&gSlotMenuState) - 0xC76, 0xFFFF);
-    func_8022489C_code_80222D60((&gSlotMenuState) - 0xC3E, arg0, 0);
+    setMenuHudPos((&gSlotMenuState) - 0xC3E, arg0, 0);
     if ((*((u8 *) (((s8 *) (&gSlotMenuState)) + (-0xE9)))) != 0)
     {
       if ((*((u8 *) (((u8 *) (&slotEntryCount)) + ((*((u8 *) (((s8 *) (&gSlotMenuState)) + (-0xF5)))) * 0x134)))) == 0)

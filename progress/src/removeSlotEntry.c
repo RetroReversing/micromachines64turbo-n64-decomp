@@ -11,7 +11,7 @@ extern s8 gSlotMenuState;
 extern u16 D_80247DC8;
 
 void resetRaceState(void *);
-void func_8022489C_code_80222D60(void *, s16, s16);
+void setMenuHudPos(void *, s16, s16);
 s32 hasSlotWithId(s32);
 void refreshSlotEntryFlags(void);
 void advanceSlotSelection(void);
@@ -42,7 +42,7 @@ void removeSlotEntry(void) {
     do { if ((s8)__repair_phase_v < gameState[0x84]) {
         do {
             __repair_phase_s1 = (s8)__repair_v_1;
-            func_8022489C_code_80222D60((u8 *)&D_800BC1D8 + __repair_phase_s1 * 56, 0, 0);
+            setMenuHudPos((u8 *)&D_800BC1D8 + __repair_phase_s1 * 56, 0, 0);
             D_800BC218[__repair_phase_s1 - 1].f0 = D_800BC218[__repair_phase_s1].f0;
             state = gameState;
             slotRec = state + __repair_phase_s1 * 0x510;

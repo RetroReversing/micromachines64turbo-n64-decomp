@@ -17,7 +17,7 @@ M2C_UNK setHudElementPos(u8 *, s16, M2C_UNK);          /* extern */
 M2C_UNK drawHudText(s32, u8 *, M2C_UNK);          /* extern */
 s32 updateMenuTransition();                                /* extern */
 s32 getHudString(M2C_UNK);                         /* extern */
-M2C_UNK func_8022489C_code_80222D60(u8 *, M2C_UNK, s16); /* extern */
+M2C_UNK setMenuHudPos(u8 *, M2C_UNK, s16); /* extern */
 M2C_UNK drawMenuCursor(s32, u8 *, M2C_UNK); /* extern */
 M2C_UNK drawPulsingHighlight(u8 *, s32, M2C_UNK); /* extern */
 extern void *gameState;
@@ -32,8 +32,8 @@ extern u8 gHudSlotByte;
     __base_D_800BBBE1 = &gHudSlotByte;
     temp_v0 = getHudSlotValue((*__base_D_800BBBE1));
     temp_s0 = temp_v0 + 8;
-    do { func_8022489C_code_80222D60(__base_D_800BBBE1 - 0x71, 0, temp_s0);
-    do { do { do { func_8022489C_code_80222D60(__base_D_800BBBE1 - 0x39, 0, temp_s0);
+    do { setMenuHudPos(__base_D_800BBBE1 - 0x71, 0, temp_s0);
+    do { do { do { setMenuHudPos(__base_D_800BBBE1 - 0x39, 0, temp_s0);
     setHudElementPos(__base_D_800BBBE1 - 0x91, temp_v0, 0); } while (0); } while (0); } while (0); } while (0);
     drawHudText(getHudString(0xC6), __base_D_800BBBE1 - 0x91, 1);
     { u8 *__fence___base_D_800BBBE1; do { __fence___base_D_800BBBE1 = __base_D_800BBBE1; } while (0); drawPulsingHighlight(__fence___base_D_800BBBE1 - 0x71, M2C_FIELD(gameState, u8 *, 0x6F) == 1, 0x1800); }

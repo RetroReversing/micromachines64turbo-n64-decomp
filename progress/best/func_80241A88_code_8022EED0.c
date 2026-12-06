@@ -2,7 +2,7 @@ void setHudElementPos(void *, s16, s16);
 s32 *getHudString(s16);
 #define TEXT(id) getHudString(id)
 void func_802247E0(char *, int);
-void func_8022489C_code_80222D60(void *, s16, s16);
+void setMenuHudPos(void *, s16, s16);
 s32 hasSlotWithId(s32);
 void drawHudLabelOnce(s32, s32);
 s32 getHudSlotValue(u8);
@@ -136,21 +136,21 @@ block_14:
         temp_s0 = var_s2 * -1;
         setHudElementPos(&D_800BC3D0, temp_s0, 6);
         setHudElementPos(&D_800BC1F0, temp_s0, 0);
-        func_8022489C_code_80222D60(&D_800BC3F0, temp_s0, 0);
-        func_8022489C_code_80222D60(&D_800BC508, temp_s0, 0);
+        setMenuHudPos(&D_800BC3F0, temp_s0, 0);
+        setMenuHudPos(&D_800BC508, temp_s0, 0);
         var_s3 = 0;
         do {
-            func_8022489C_code_80222D60(var_s3 * 0x38 + (s8 *)&D_800BC210, (s16)-var_s2, 0);
+            setMenuHudPos(var_s3 * 0x38 + (s8 *)&D_800BC210, (s16)-var_s2, 0);
             ++var_s3;
         } while (var_s3 < 8);
         setHudElementPos(&D_800BBE30, var_s1, 0);
-        func_8022489C_code_80222D60(&D_800BC540, var_s1, 0);
-        func_8022489C_code_80222D60(&D_800BC578, var_s1, 0);
-        func_8022489C_code_80222D60(&D_800BC5B0, var_s1, 0);
-        func_8022489C_code_80222D60(&D_800BC5EC, var_s1, 0);
-        func_8022489C_code_80222D60(&D_800BC624, var_s1, 0);
-        func_8022489C_code_80222D60(&D_800BC65C, var_s1, 0);
-        func_8022489C_code_80222D60(&D_800BC694, var_s1, 0);
+        setMenuHudPos(&D_800BC540, var_s1, 0);
+        setMenuHudPos(&D_800BC578, var_s1, 0);
+        setMenuHudPos(&D_800BC5B0, var_s1, 0);
+        setMenuHudPos(&D_800BC5EC, var_s1, 0);
+        setMenuHudPos(&D_800BC624, var_s1, 0);
+        setMenuHudPos(&D_800BC65C, var_s1, 0);
+        setMenuHudPos(&D_800BC694, var_s1, 0);
     }
     switch (*(u8 *)&gSlotMenuState) {
     case 2:

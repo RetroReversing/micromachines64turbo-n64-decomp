@@ -22,7 +22,7 @@ M2C_UNK drawHudText(s32, u8 *, M2C_UNK);          /* extern */
 s32 updateMenuTransition();                                /* extern */
 s32 getHudTableValue(s32);                             /* extern */
 s32 getHudString(M2C_UNK);                         /* extern */
-M2C_UNK func_8022489C_code_80222D60(void *, s16, M2C_UNK); /* extern */
+M2C_UNK setMenuHudPos(void *, s16, M2C_UNK); /* extern */
 M2C_UNK drawMenuCursor(s32, void *, M2C_UNK); /* extern */
 M2C_UNK drawPulsingHighlight(void *, s32, M2C_UNK); /* extern */
 extern u8 raceEndRows[];
@@ -43,7 +43,7 @@ extern u8 menuAnimHandle;
     do {
         temp = (rowIndex * 0x38) + raceEndRows;
         row = temp;
-        do { func_8022489C_code_80222D60(row, hudSlot, 0);
+        do { setMenuHudPos(row, hudSlot, 0);
         drawPulsingHighlight(row, M2C_FIELD(raceEndRows, u8 *, 0x151) == rowIndex, 0x1800); } while (0);
         drawMenuCursor(getHudTableValue(rowIndex), row, 0);
         rowIndex += 1;

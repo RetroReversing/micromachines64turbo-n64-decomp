@@ -7,7 +7,7 @@ s32 getCupRaceCount(s32);
 s32 *getHudTableValue(s32);
 s32 getRaceSlotTier(void *, s32, s32);
 s32 drawHudSpriteById(s32, s16, s16);
-s32 func_8022489C_code_80222D60(u8 *, s16, s16);
+s32 setMenuHudPos(u8 *, s16, s16);
 s32 drawMenuCursor(s32 *, u8 *, s32);
 s32 drawPulsingHighlight(u8 *, s32, s32);
 extern void *gameState;
@@ -57,7 +57,7 @@ extern s32 overlayHeapBase;
     temp3 = (void *)(2u * off - (off - (u32)base_top));
   }
   racerStatePtr = temp3;
-  func_8022489C_code_80222D60((&D_800BBE31) - 0x39, 0, temp_fp);
+  setMenuHudPos((&D_800BBE31) - 0x39, 0, temp_fp);
   setHudElementPos((&D_800BBE31) - 0x2C1, temp_fp, 0);
   do { rowIndex = 0; } while (0);
   do
@@ -65,7 +65,7 @@ extern s32 overlayHeapBase;
     var_a0 = rowIndex << 5;
     setHudElementPos(var_a0 + ((u8 *)&menuItems), temp_fp, 0);
     temp = rowIndex * 0x38;
-    func_8022489C_code_80222D60(temp + ((u8 *)&menuPickedIds), temp_fp, 0);
+    setMenuHudPos(temp + ((u8 *)&menuPickedIds), temp_fp, 0);
     rowIndex += 1;
     var_a0 = rowIndex << 5;
   }
@@ -105,7 +105,7 @@ extern s32 overlayHeapBase;
       {
         u8 *rowBase = (u8 *)&menuPickedIds;
         rowPtr = (void *)((u32)rowBase + (u32)(rowIndex * 0x38));
-        func_8022489C_code_80222D60(rowPtr, temp_fp, 0);
+        setMenuHudPos(rowPtr, temp_fp, 0);
         drawPulsingHighlight(rowPtr, (*((u8 *) (((char *) gameState) + 0x2950))) == rowIndex, 0x1800);
         drawMenuCursor(getHudTableValue(rowIndex), rowPtr, 1);
         entryIndex = 0;

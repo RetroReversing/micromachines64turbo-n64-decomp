@@ -24,7 +24,7 @@ s32 isMenuAnimRunning(s32); /* matched callee */
 void raiseMenuConfirmFlag(void); /* matched callee */
 s32 getPadHeldButtons(void); /* matched callee */
 s32 getPadPressedBits(void); /* matched callee */
-void func_8022489C_code_80222D60(void *, s16, s16); /* matched callee */
+void setMenuHudPos(void *, s16, s16); /* matched callee */
 s32 pollHudSlotAnim(void); /* matched callee */
 void dispatchMenuButtons(void); /* matched callee */
 s16 getHudSlotValue(u8);                              /* extern */
@@ -474,7 +474,7 @@ block_finish:
         return 0;
     case 18:
         if (isMenuAnimRunning((s32) M2C_FIELD(&D_800BCFAD, u8 *, 0)) & 0xFF) {
-            func_8022489C_code_80222D60((M2C_FIELD(&D_800BCFAD, u8 *, -2) * 0x38) + (&D_800BCFAD - 0xD9D), getHudSlotValue(M2C_FIELD(&D_800BCFAD, u8 *, 0)), 0);
+            setMenuHudPos((M2C_FIELD(&D_800BCFAD, u8 *, -2) * 0x38) + (&D_800BCFAD - 0xD9D), getHudSlotValue(M2C_FIELD(&D_800BCFAD, u8 *, 0)), 0);
             return 0;
         }
         M2C_FIELD(&gSlotMenuState, u8 *, 0) = 0x13U;
@@ -486,7 +486,7 @@ block_finish:
             var_s0_2 = M2C_FIELD(&gCurrentSlotIndex, u8 *, 0) + 1;
             if (var_s0_2 < (s32) M2C_FIELD(gameState, u8 *, 0x84)) {
                 do {
-                    func_8022489C_code_80222D60((var_s0_2 * 0x38) + (u8 *)&D_800BC210, 0, angle);
+                    setMenuHudPos((var_s0_2 * 0x38) + (u8 *)&D_800BC210, 0, angle);
                     var_s0_2++;
                 } while (var_s0_2 < (s32) M2C_FIELD(gameState, u8 *, 0x84));
                 return 0;

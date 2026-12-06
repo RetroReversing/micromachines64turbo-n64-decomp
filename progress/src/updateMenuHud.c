@@ -13,7 +13,7 @@ s32 setHudElementPos(void *, s16, s32);
 s32 drawHudText(void *, void *, s32);
 s32 updateMenuTransition(void);
 void *getHudString(s32);
-s32 func_8022489C_code_80222D60(void *, s16, s32);
+s32 setMenuHudPos(void *, s16, s32);
 s32 drawMenuCursor(void *, void *, s32);
 s32 drawPulsingHighlight(void *, s32, s32);
 s32 sprintf(void *, void *, void *, s32);
@@ -49,12 +49,12 @@ body:
     drawHudText(menuTextBuf, menuTextBuf - 0x1C8, 0);
     i = 0;
     do {
-        func_8022489C_code_80222D60(menuItems + i * 56, slotValue, 0);
+        setMenuHudPos(menuItems + i * 56, slotValue, 0);
         drawPulsingHighlight(menuItems + i * 56, *(s32 *)(menuItems + 0x254) == i, 0x1800);
         drawMenuCursor(menuItemCursors + i * 40, menuItems + i * 56, 0);
         i++;
     } while (i < 6);
-    func_8022489C_code_80222D60(D_800BBCE0, slotValue, 0);
+    setMenuHudPos(D_800BBCE0, slotValue, 0);
     itemPtr = menuItems + 0x254;
     drawPulsingHighlight(menuItems + 0x254 - 0x104, *(s32 *)itemPtr == 6, 0x1800);
     drawMenuCursor(getHudString(0), menuItems + 0x254 - 0x104, 0);

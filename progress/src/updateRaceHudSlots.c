@@ -7,7 +7,7 @@ s32 updateMenuTransition();
 s32 getHudTableValue(s32);
 void *getHudString(s16);
 M2C_UNK emitRacerDisplayList(void *, M2C_UNK, M2C_UNK);
-void func_8022489C_code_80222D60(void *, s16, s16);
+void setMenuHudPos(void *, s16, s16);
 void drawMenuCursor(s32, void *, M2C_UNK);
 void drawPulsingHighlight(void *, s32, s32);
 extern M2C_UNK slotTable;
@@ -88,7 +88,7 @@ static inline int repair_nonzero(int value) { return value != 0; }
     entryIndex = 0;
     for (; entryIndex < 7; entryIndex++) {
         racerRec = (void *)((s8 *)&raceEndRows + (((entryIndex * 8) - entryIndex) * 8));
-        func_8022489C_code_80222D60(racerRec, slotId, 0);
+        setMenuHudPos(racerRec, slotId, 0);
         { void *dst;
           s32 current;
           dst = racerRec;

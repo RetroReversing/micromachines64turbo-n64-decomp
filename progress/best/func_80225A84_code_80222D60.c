@@ -1,6 +1,6 @@
 s32 getHudSlotValue(u8);
 s32 setHudElementPos(u16 *, s16, s16);
-s32 func_8022489C_code_80222D60(u16 *, s16, s16);
+s32 setMenuHudPos(u16 *, s16, s16);
 s32 getRacerInputMode(u16);
 extern u16 D_800BBC04;
 extern u16 D_800BBC44;
@@ -83,8 +83,8 @@ int func_80225A84_code_80222D60(void)
         setHudElementPos((u16 *) (((s8 *) __base_D_800BBDFC) - 0x1B8), 0, (s16) (((s32) (*__base_D_800BBDFC)) * (-1)));
         setHudElementPos((u16 *) (((s8 *) __base_D_800BBDFC) - 0x218), 0, (s16) (((s32) (*__base_D_800BBDFC)) * (-1)));
         setHudElementPos((u16 *) (((s8 *) __base_D_800BBDFC) - 0x238), 8, (s16) (((s32) (*__base_D_800BBDFC)) * (-1)));
-        func_8022489C_code_80222D60((u16 *) (((s8 *) __base_D_800BBDFC) - 0x2A8), 0, (s16) (((s32) (*__base_D_800BBDFC)) * (-1)));
-        func_8022489C_code_80222D60((u16 *) (((s8 *) __base_D_800BBDFC) - 0x270), 0, (s16) (((s32) (*__base_D_800BBDFC)) * (-1)));
+        setMenuHudPos((u16 *) (((s8 *) __base_D_800BBDFC) - 0x2A8), 0, (s16) (((s32) (*__base_D_800BBDFC)) * (-1)));
+        setMenuHudPos((u16 *) (((s8 *) __base_D_800BBDFC) - 0x270), 0, (s16) (((s32) (*__base_D_800BBDFC)) * (-1)));
         return var_s3;
       }
     }
@@ -96,8 +96,8 @@ int func_80225A84_code_80222D60(void)
     while (0);
     setHudElementPos(__base_D_800BBE04 - 0x90, (s16) (temp_s2 + 8), 0);
     var_s0 = (s16) temp_s2;
-    func_8022489C_code_80222D60(__base_D_800BBE04 - 0xAC, var_s0, 0);
-    func_8022489C_code_80222D60(__base_D_800BBE04 - ((unsigned long) 0x9E), var_s0, 0);
+    setMenuHudPos(__base_D_800BBE04 - 0xAC, var_s0, 0);
+    setMenuHudPos(__base_D_800BBE04 - ((unsigned long) 0x9E), var_s0, 0);
     setHudElementPos(__base_D_800BBE04 - 0x80, var_s0, 0);
     setHudElementPos(__base_D_800BBE04 - 0x70, var_s0, 0);
     var_v0 = var_s3;

@@ -42,7 +42,7 @@ void func_800FEE28_code_800F784C();
 void func_800FEE54_code_800F784C();
 void func_800FEE80_code_800F784C();
 void func_800FEEAC_code_800F784C();
-void func_8022489C_code_80222D60();
+void setMenuHudPos();
 s32 drawMenuCursor();
 s32 drawPulsingHighlight();
 s32 sprintf();
@@ -332,11 +332,11 @@ block_82:
         }
     } else {
 block_87:
-        func_8022489C_code_80222D60(raceHudBase + 0x168, 0, temp_s3);
-        func_8022489C_code_80222D60(raceHudBase + 0x1A0, 0, temp_s3);
-        func_8022489C_code_80222D60(raceHudBase + 0x1D8, 0, temp_s3);
-        func_8022489C_code_80222D60(raceHudBase + 0x210, 0, temp_s3);
-        func_8022489C_code_80222D60(raceHudBase + 0x248, 0, temp_s3);
+        setMenuHudPos(raceHudBase + 0x168, 0, temp_s3);
+        setMenuHudPos(raceHudBase + 0x1A0, 0, temp_s3);
+        setMenuHudPos(raceHudBase + 0x1D8, 0, temp_s3);
+        setMenuHudPos(raceHudBase + 0x210, 0, temp_s3);
+        setMenuHudPos(raceHudBase + 0x248, 0, temp_s3);
         drawPulsingHighlight(raceHudBase + 0x168, M2C_FIELD(raceHudBase, u16 *, 0x898) == 0xC, 0x1800);
         drawPulsingHighlight(raceHudBase + 0x1A0, M2C_FIELD(raceHudBase, u16 *, 0x898) == 0xD, 0x1800);
         drawPulsingHighlight(raceHudBase + 0x1D8, M2C_FIELD(raceHudBase, u16 *, 0x898) == 0xE, 0x1800);

@@ -16,7 +16,7 @@ void *getHudString(s32);
 void setHudElementPos(void *, s16, s32);
 void drawHudText(void *, void *, s32);
 s32 updateMenuTransition(void);
-void func_8022489C_code_80222D60(void *, s32, s16);
+void setMenuHudPos(void *, s32, s16);
 void drawMenuCursor(void *, void *, s32);
 void drawPulsingHighlight(void *, s32, s32);
 void drawItemDetailHud(u16);
@@ -32,15 +32,15 @@ void drawSceneObjectDl(void);
     hudPanelY = (s16) getHudSlotValue(D_800BC126[1]);
     if ((u32)(D_800BC126[-4] - 9) < 2U) {
         setHudElementPos(D_800BC126 - 0x552, hudSlotX, 0);
-        func_8022489C_code_80222D60(D_800BC126 - 0x48A, 0, hudSlotX);
+        setMenuHudPos(D_800BC126 - 0x48A, 0, hudSlotX);
         drawHudText(getHudString(0x57), D_800BC126 - 0x552, 0);
         drawPulsingHighlight(D_800BC126 - 0x48A, 1, 0x1800);
         drawMenuCursor(getHudString(0), D_800BC126 - 0x48A, 0);
     } else {
         if ((u32)(gHudState[0] - 0xB) < 2U) {
-            func_8022489C_code_80222D60(gHudState - 0x52E, 0, hudSlotX);
-            func_8022489C_code_80222D60(gHudState - 0x4F6, 0, hudSlotX);
-            func_8022489C_code_80222D60(gHudState - 0x4BE, 0, hudSlotX);
+            setMenuHudPos(gHudState - 0x52E, 0, hudSlotX);
+            setMenuHudPos(gHudState - 0x4F6, 0, hudSlotX);
+            setMenuHudPos(gHudState - 0x4BE, 0, hudSlotX);
             setHudElementPos(gHudState - 0x5CE, -hudSlotX, 0);
         } else {
             setHudElementPos(&D_800BBB74, hudSlotX, 0);

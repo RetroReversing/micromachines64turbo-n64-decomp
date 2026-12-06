@@ -17,7 +17,7 @@ M2C_UNK setHudElementPos(u8 *, s16, M2C_UNK);
 M2C_UNK drawHudText(s32, u8 *, M2C_UNK);
 s32 updateMenuTransition();
 s32 getHudString(M2C_UNK);
-M2C_UNK func_8022489C_code_80222D60(u8 *, M2C_UNK, s16);
+M2C_UNK setMenuHudPos(u8 *, M2C_UNK, s16);
 M2C_UNK drawMenuCursor(s32, u8 *, M2C_UNK);
 M2C_UNK drawPulsingHighlight(u8 *, u8, M2C_UNK);
 extern void *gameState;
@@ -32,8 +32,8 @@ void *__repair_phase_p80096A0C;
 
     __base_gHudSlotByte = &gHudSlotByte;
     slotValue = getHudSlotValue((*__base_gHudSlotByte));
-    { u8 *__fence___base_gHudSlotByte; do { __fence___base_gHudSlotByte = __base_gHudSlotByte; } while (0); func_8022489C_code_80222D60(__fence___base_gHudSlotByte - 0x71, 0, slotValue); }
-    func_8022489C_code_80222D60(__base_gHudSlotByte - 0x39, 0, slotValue);
+    { u8 *__fence___base_gHudSlotByte; do { __fence___base_gHudSlotByte = __base_gHudSlotByte; } while (0); setMenuHudPos(__fence___base_gHudSlotByte - 0x71, 0, slotValue); }
+    setMenuHudPos(__base_gHudSlotByte - 0x39, 0, slotValue);
     do {
         setHudElementPos(__base_gHudSlotByte - 0x91, slotValue, 0);
         p80096A0C = gameState;

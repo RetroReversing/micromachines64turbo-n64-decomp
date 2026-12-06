@@ -6,7 +6,7 @@ void copyString(u8 *, u8 *);
 s32 updateMenuTransition(void);
 s32 getHudString(s32);
 s32 drawPreviewCar(s32 *, s32 *, f32, s32, s32);
-void func_8022489C_code_80222D60(void *, s16, s16);
+void setMenuHudPos(void *, s16, s16);
 s32 drawMenuCursor(u8 *, u8 *, s32);
 s32 drawPulsingHighlight(void *, s32, s32);
 s32 sprintf();
@@ -59,7 +59,7 @@ inline static s32 inline_fn(u8 arg0)
   unitIndex = (*((volatile u8 *) (((char *) (&secondaryMenuState.unk5)) + (-4)))) >> 1;
   paramB = (*((u8 *) (((char *) (&secondaryMenuState.unk5)) + (-4)))) + 1;
   setHudElementPos((&secondaryMenuState.unk5) - 0x12D, getHudSlotValue(*((u8 *) (((char *) (&secondaryMenuState.unk5)) + (-2)))), 0);
-  func_8022489C_code_80222D60((&secondaryMenuState.unk5) - 0x10D, 0, getHudSlotValue(*((u8 *) (((char *) (&secondaryMenuState.unk5)) + (-1)))));
+  setMenuHudPos((&secondaryMenuState.unk5) - 0x10D, 0, getHudSlotValue(*((u8 *) (((char *) (&secondaryMenuState.unk5)) + (-1)))));
   if (((*((u8 *) (((char *) (&secondaryMenuState.unk5)) + (-5)))) != 4) & ((*((u8 *) (((char *) (&secondaryMenuState.unk5)) + (-5)))) != 0))
   {
     barFraction = ((f32) sliderValue) / D_80026E00;
