@@ -12,26 +12,26 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8005107C();
+s32 updateRacerSegment();
 s32 func_80051A38();
 extern char D_80095D40[];
 extern char D_80095D44[];
-extern void *D_800B8440;
-extern s32 D_800B8444;
-extern u16 D_800B844A;
-extern s32 D_800B844C;
-extern s16 D_800B84AC;
+extern void *currentSegment;
+extern s32 gridPos;
+extern u16 racerHeading;
+extern s32 cellIndex;
+extern s16 bestDistance;
 extern u16 D_800B84D0;
-extern void *D_800B84D8;
-extern s32 D_800B84E8;
-extern s32 D_800B84EC;
+extern void *bestSegment;
+extern s32 racerX;
+extern s32 racerZ;
 extern void *D_800B8514;
 extern u16 D_800B851C;
 extern s16 D_800B851E;
 extern u16 D_800B852A;
 extern u16 D_800B852C;
 
-s32 func_8005172C(void) {
+s32 locateSegmentByGrid(void) {
     s16 temp_v0_2;
     s16 temp_v0_3;
     s16 temp_v0_5;
@@ -52,14 +52,14 @@ s32 func_8005172C(void) {
     s32 temp4;
     s32 r;
 
-    temp2 = (s32) (D_800B84E8 & 0x1FFF);
+    temp2 = (s32) (racerX & 0x1FFF);
     D_800B851C = (temp2 / 128) + 0x40;
-    temp = (s32) (D_800B84EC & 0x1FFF);
+    temp = (s32) (racerZ & 0x1FFF);
     temp_v0 = temp / 128;
     D_800B851E = temp_v0 + 0x40;
     temp_v0_4 = (s16)(M2C_FIELD(D_800B8514, s16 *, 0));
-    temp3 = (s32) D_800B8444 / temp_v0_4;
-    r = (s32) D_800B8444 % temp_v0_4;
+    temp3 = (s32) gridPos / temp_v0_4;
+    r = (s32) gridPos % temp_v0_4;
     var_a0 = (s16) r;
     var_s3 = 3;
     temp_v0_2 = temp3 - 1;
@@ -88,8 +88,8 @@ s32 func_8005172C(void) {
     if ((M2C_FIELD(D_800B8514, s16 *, 0) - 2) < temp4) {
         var_s3 -= 1;
     }
-    D_800B844C = (var_a1 * M2C_FIELD(D_800B8514, s16 *, 0)) + var_a0;
-    D_800B84AC = 0xFF;
+    cellIndex = (var_a1 * M2C_FIELD(D_800B8514, s16 *, 0)) + var_a0;
+    bestDistance = 0xFF;
     D_800B852C = 0;
     if ((var_s2 << 0x10) != 0) {
         s32 temp_v0_4_a1;
@@ -99,30 +99,30 @@ s32 func_8005172C(void) {
             if (var_s3 != 0) {
                 do {
                     func_80051A38();
-                    D_800B844C += 1;
+                    cellIndex += 1;
                     D_800B852A += 0x40;
                     temp_v0_5 = var_s0 - 1;
                     var_s0 = temp_v0_5;
                 } while ((temp_v0_5 << 0x10) != 0);
             }
-            D_800B844C += M2C_FIELD(D_800B8514, s16 *, 0) - var_s3;
+            cellIndex += M2C_FIELD(D_800B8514, s16 *, 0) - var_s3;
             D_800B852C += 0x40;
             var_s2 = var_s2 - 1;
         } while ((var_s2 << 0x10) != 0);
     }
     var_v0 = 0;
-    if (D_800B84AC != 0xFF) {
-        if (M2C_FIELD(D_800B84D8, u8 *, 0) == M2C_FIELD(D_800B84D8, u8 *, 2)) {
+    if (bestDistance != 0xFF) {
+        if (M2C_FIELD(bestSegment, u8 *, 0) == M2C_FIELD(bestSegment, u8 *, 2)) {
             var_v0_2 = *(u16 *)(D_80095D44 + ((D_800B84D0 & 1) * 2));
             goto block_19;
         }
-        if (M2C_FIELD(D_800B84D8, u8 *, 1) == M2C_FIELD(D_800B84D8, u8 *, 3)) {
-            D_800B8440 = D_800B84D8;
-            return func_8005107C(D_800B84D8) & 0xFF;
+        if (M2C_FIELD(bestSegment, u8 *, 1) == M2C_FIELD(bestSegment, u8 *, 3)) {
+            currentSegment = bestSegment;
+            return updateRacerSegment(bestSegment) & 0xFF;
         }
         var_v0_2 = *(u16 *)(D_80095D40 + (((s32) (D_800B84D0 << 0x10) >> 0x11) * 2));
 block_19:
-        D_800B844A = var_v0_2;
+        racerHeading = var_v0_2;
         var_v0 = 1;
         return var_v0;
     }

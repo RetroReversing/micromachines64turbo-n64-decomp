@@ -18,8 +18,8 @@ extern s32 scratchPosX;
 extern s32 scratchPosZ;
 extern s16 vehicleMoveDelta;
 extern s32 D_800B84CA;
-extern s32 D_800B84E8;
-extern s32 D_800B84EC;
+extern s32 racerX;
+extern s32 racerZ;
 extern s16 D_800B8518;
 extern s16 D_800B851A;
 
@@ -38,10 +38,10 @@ void func_8004F45C(void) {
     D_800B842C = (u16) ((s32) (var_v0 - 0x100) >> 0xD);
     var_v0_2 = D_800B842C;
     D_800B851A = var_v0_2 << 5;
-    temp = (s32 *)((s8 *)&D_800B84EC + 0);
+    temp = (s32 *)((s8 *)&racerZ + 0);
     temp_v1 = scratchPosZ - ((s32) (var_v0_2 << 0x15) >> 8);
     (*temp) = temp_v1;
-    (*(s32 *)((s8 *)&D_800B84EC + 8)) = (s32) ((*(s16 *)((s8 *)&D_800B84CA + 0)) + temp_v1);
+    (*(s32 *)((s8 *)&racerZ + 8)) = (s32) ((*(s16 *)((s8 *)&D_800B84CA + 0)) + temp_v1);
     if ((*(s16 *)((s8 *)&D_800B84CA + (-2))) < 0) {
       s32 var_v0_2_1;
         var_v0_2_1 = (*(s16 *)((s8 *)&D_800B84CA + (-2))) + scratchPosX;
@@ -53,6 +53,6 @@ void func_8004F45C(void) {
     }
     
     D_800B8518 = D_800B842A << 5;
-    (*(s32 *)((s8 *)&D_800B84E8 + 0)) = (temp_v1_2 = scratchPosX - ((s32) (D_800B842A << 0x15) >> 8));
-    (*(s32 *)((s8 *)&D_800B84E8 + 8)) = (s32) (vehicleMoveDelta + temp_v1_2);
+    (*(s32 *)((s8 *)&racerX + 0)) = (temp_v1_2 = scratchPosX - ((s32) (D_800B842A << 0x15) >> 8));
+    (*(s32 *)((s8 *)&racerX + 8)) = (s32) (vehicleMoveDelta + temp_v1_2);
 }

@@ -19,10 +19,10 @@ M2C_UNK func_80050AC4(s32);                         /* extern */
 s16 func_80050B44(s16, s16);                        /* extern */
 extern u16 D_80095CC8[];
 extern s16 D_800B8448;
-extern u16 D_800B844A;
+extern u16 racerHeading;
 extern s16 D_800B84C0;
 extern M2C_UNK vehicleMoveDelta;
-extern void *D_800B84D8;
+extern void *bestSegment;
 extern u16 D_800B84E2;
 extern u16 D_800B8520;
 extern s16 D_800B8522;
@@ -39,18 +39,18 @@ void func_8005059C(void) {
     u16 temp_v1;
     u16 var_v0;
 
-    temp_v0 = M2C_FIELD(D_800B84D8, u8 *, 4) & 0x1F & 0xFF;
+    temp_v0 = M2C_FIELD(bestSegment, u8 *, 4) & 0x1F & 0xFF;
     D_800B8546 = temp_v0;
     D_800B84E2 = D_80095CC8[temp_v0];
-    D_800B8528 = M2C_FIELD(D_800B84D8, u16 *, 8) & 0x7FF;
+    D_800B8528 = M2C_FIELD(bestSegment, u16 *, 8) & 0x7FF;
     D_800B8522 = func_80049630(M2C_FIELD(&vehicleMoveDelta, s16 *, 0), M2C_FIELD(&vehicleMoveDelta, s16 *, 2));
     if (D_800B8546 != 0) {
         D_800B84C0 = D_800B8546;
     }
     temp_v1 = ((D_800B8528 - D_800B8522) * 2) & 0xFFF;
-    D_800B844A = temp_v1;
+    racerHeading = temp_v1;
     if (temp_v1 >= 0x800U) {
-        D_800B844A = temp_v1 - 0x1000;
+        racerHeading = temp_v1 - 0x1000;
     }
     D_800B8448 = func_80050B44(M2C_FIELD(&vehicleMoveDelta, s16 *, 0), M2C_FIELD(&vehicleMoveDelta, s16 *, 2));
     func_80050A50((D_800B8528 - D_800B8522) & 0x7FF);

@@ -1,6 +1,6 @@
 extern void *D_800B8514;
-extern s32 D_800B844C;
-extern s32 D_800B8440[];
+extern s32 cellIndex;
+extern s32 currentSegment[];
 extern u16 D_800B852A;
 extern u16 D_800B852C;
 extern s16 D_800B853E;
@@ -13,12 +13,12 @@ extern s16 D_800B8534;
 extern s16 D_800B8542;
 extern s16 D_800B8538;
 extern s16 D_800B8544;
-extern s16 D_800B84AC;
-extern void *D_800B84D8;
+extern s16 bestDistance;
+extern void *bestSegment;
 extern s16 D_800B84D0;
 
 int abs(int);
-void func_800513E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
+void scanSegmentCell(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
 {
     s32 a2;
     s32 a3;
@@ -40,8 +40,8 @@ void func_800513E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     s16 cnt;
     s32 pad[10];
 
-    a2 = ((s32 *) (*((s32 *) ((u8 *) D_800B8514 + 8))))[D_800B844C];
-    cnt = *((u8 *) (*((s32 *) ((u8 *) D_800B8514 + 0x14))) + D_800B844C);
+    a2 = ((s32 *) (*((s32 *) ((u8 *) D_800B8514 + 8))))[cellIndex];
+    cnt = *((u8 *) (*((s32 *) ((u8 *) D_800B8514 + 0x14))) + cellIndex);
     do { do { if (cnt == 0) { return; } } while (0); } while (0);
     t0 = D_800B852A;
     a1v = D_800B852C;
@@ -59,7 +59,7 @@ void func_800513E4(s32 arg0, s32 arg1, s32 arg2, s32 arg3)
     t6 = (s16) t2;
 
 loop_top:
-        if (D_800B8440[0] != a2 && (((u8 *) a2)[4] & 0xC0))
+        if (currentSegment[0] != a2 && (((u8 *) a2)[4] & 0xC0))
         {
             do { t1 = 0xFFF;
             if (((u8 *) a2)[0] > ((u8 *) a2)[2])
@@ -139,10 +139,10 @@ do {
                 }
             }
             t1 = abs((s16) t1);
-            if ((s16) t1 < D_800B84AC)
+            if ((s16) t1 < bestDistance)
             {
-                D_800B84AC = t1;
-                D_800B84D8 = (void *) a2;
+                bestDistance = t1;
+                bestSegment = (void *) a2;
                 D_800B84D0 = a3;
             }
         }

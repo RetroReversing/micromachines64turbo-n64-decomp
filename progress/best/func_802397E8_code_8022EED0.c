@@ -303,6 +303,7 @@ block_92:
         {
         typedef struct { s32 selection; u8 pad[0xC8]; u8 prev, curr, next, pad2[5], fade; } Menu;
         Menu *menu = (Menu *)&D_800BBE38;
+        u8 *next = (u8 *)&D_800BBF06;
         for (; var_s1 != M2C_FIELD(temp_v1_2, u8 *, 0x84) - 1; var_s1++, temp_v1_2 = gameState) {
             temp_s0_2 = M2C_FIELD(temp_v1_2 + var_s1 * 5, u8 *, 0x2928);
             if (func_800364FC(temp_s0_2) == 8) {
@@ -314,8 +315,8 @@ block_92:
                 menu->prev = menu->curr;
                 menu->curr = 6;
                 {
-                    u8 *next = (u8 *)menu + 0xCE;
-                    if (((volatile u8 *)&D_8025A7B0)[D_8025A7B4] != 0) {
+
+                    if (*(volatile u8 *)(D_8025A7B4 + (u32)D_8025A7B0) != 0) {
                         menu->next = 9;
                     } else {
                         *next = 0x10;

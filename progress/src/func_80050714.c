@@ -17,7 +17,7 @@ void func_800509BC(void);
 extern u8 D_80095D08[];
 extern s16 D_800B8420;
 extern s32 D_800B8430;
-extern u16 D_800B844A;
+extern u16 racerHeading;
 extern s32 vehicleMoveDelta;
 extern struct { u16 value; } D_800B84CA;
 extern s16 D_800B84E2;
@@ -42,8 +42,8 @@ void func_80050714(void) {
     s32 temp_a1_2;
     s16 var_a0;
 
-    temp_s0 = fixedCos12(D_800B844A) >> 4;
-    var_v0_raw = fixedSin12(D_800B844A);
+    temp_s0 = fixedCos12(racerHeading) >> 4;
+    var_v0_raw = fixedSin12(racerHeading);
     (void)&temp_a2;
     temp_a2 = (*(s32 *)((s8 *)&D_800B84F0 + 0)) - (*(s32 *)((s8 *)&D_800B8430 + 0));
     (void)&temp_a1;

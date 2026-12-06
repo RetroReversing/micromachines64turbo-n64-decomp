@@ -1,6 +1,6 @@
 typedef struct { s32 v0; s32 v1; } Pair;
-extern Pair D_800B84E8;
-extern s32 D_800B84EC;
+extern Pair racerX;
+extern s32 racerZ;
 extern s32 D_800B8450;
 extern s32 D_800B8454;
 extern s16 D_800B84B4;
@@ -37,7 +37,7 @@ s32 func_80050C28(void) {
         return func_8004F7D4() & 0xFF;
     }
     D_800B854E = abs(D_800B84B6);
-    tmp = D_800B84B6 * (D_800B84E8.v0 - D_800B84F8);
+    tmp = D_800B84B6 * (racerX.v0 - D_800B84F8);
     t = tmp & 0xFF800000u;
     if (t == 0) goto cont0;
     if (t == 0xFF800000u) goto cont0;
@@ -45,12 +45,12 @@ s32 func_80050C28(void) {
 cont0:
     tmp = (tmp >> 8) + D_800B84FC;
     if (D_800B84E4 == 0x40) {
-        if (D_800B84EC < tmp) return func_80050F34() & 0xFF;
-    } else if (tmp < D_800B84EC) {
+        if (racerZ < tmp) return func_80050F34() & 0xFF;
+    } else if (tmp < racerZ) {
         return func_80050F34() & 0xFF;
     }
     if (D_800B84B4 == D_800B84B6) return func_80050F04() & 0xFF;
-    D_800B8450 = D_800B84E8.v0 + (((tmp - D_800B84E8.v1) << 8) / (D_800B84B4 - D_800B84B6));
+    D_800B8450 = racerX.v0 + (((tmp - racerX.v1) << 8) / (D_800B84B4 - D_800B84B6));
     if (D_800B84B6 < D_800B84B4) {
         tmp = D_800B84B6 * (D_800B8450 - D_800B84F8);
         t = tmp & 0xFF800000u;
@@ -60,13 +60,13 @@ cont0:
 cont1:
         D_800B8454 = (tmp >> 8) + D_800B84FC;
     } else {
-        tmp = D_800B84B4 * (D_800B8450 - D_800B84E8.v0);
+        tmp = D_800B84B4 * (D_800B8450 - racerX.v0);
         t = tmp & 0xFF800000u;
         if (t == 0) goto cont2;
         if (t == 0xFF800000u) goto cont2;
         return func_80050F04() & 0xFF;
 cont2:
-        D_800B8454 = (tmp >> 8) + D_800B84EC;
+        D_800B8454 = (tmp >> 8) + racerZ;
     }
     return func_8004F7D4() & 0xFF;
 }

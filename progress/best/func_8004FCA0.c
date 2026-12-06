@@ -3,11 +3,11 @@ s32 func_8004FC10();
 s32 func_80050064();
 extern u16 D_800B842A;
 extern u16 D_800B842C;
-extern s32 D_800B844C;
+extern s32 cellIndex;
 extern u8 D_800B84E0;
-extern s32 D_800B84E8;
+extern s32 racerX;
 extern u16 D_800B84EA;
-extern s32 D_800B84EC;
+extern s32 racerZ;
 extern u16 D_800B84EE;
 extern s32 D_800B84F0;
 extern u16 D_800B84F2;
@@ -53,7 +53,7 @@ unsigned int __repair_phase_var_v0;
   for (;;)
   {
     func_8004FC10();
-    if (D_800B84E8 <= D_800B84F0)
+    if (racerX <= D_800B84F0)
     {
       D_800B8530 = D_800B84F2;
       var_v0_2 = D_800B84EA;
@@ -64,7 +64,7 @@ unsigned int __repair_phase_var_v0;
       var_v0_2 = D_800B84F2;
     }
     D_800B853E = var_v0_2;
-    if (D_800B84EC <= D_800B84F4)
+    if (racerZ <= D_800B84F4)
     {
       D_800B8532 = D_800B84F6;
       var_v0_2 = D_800B84EE;
@@ -139,7 +139,7 @@ unsigned int __repair_phase_var_v0;
                   {
                     for (;;)
                     {
-                      D_800B844C = ((*((s16 *) (((char *) D_800B8514) + 0))) * var_s2) + var_s0;
+                      cellIndex = ((*((s16 *) (((char *) D_800B8514) + 0))) * var_s2) + var_s0;
                       func_8004FAA4();
                       if (D_800B84E0 != 0)
                       {

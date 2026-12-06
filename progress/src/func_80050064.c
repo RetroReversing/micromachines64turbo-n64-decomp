@@ -20,11 +20,11 @@ s32 func_80050F68(void);        /* extern */
 void func_80051B60(s32 *);                       /* extern */
 s32 func_80051BC4(s32 *);                   /* extern */
 extern s32 D_800B8430;
-extern s32 D_800B8440;
-extern s32 D_800B8444;
+extern s32 currentSegment;
+extern s32 gridPos;
 extern s32 D_800B84B8;
 extern s16 D_800B84BA;
-extern s32 D_800B84E8;
+extern s32 racerX;
 extern s32 D_800B84F0;
 extern s32 D_800B84F4;
 extern u16 D_800B84F6;
@@ -41,10 +41,10 @@ void func_80050064(void) {
     s8 *temp;
     u16 *temp2;
 
-    if ((((*(s32 *)((s8 *)&D_800B8430 + 0)) == (*(s32 *)((s8 *)&D_800B84E8 + 0))) && ((*(s32 *)((s8 *)&D_800B8430 + 4)) = (s32) (*(s32 *)((s8 *)&D_800B84E8 + 4)), ((*(s32 *)((s8 *)&D_800B84E8 + 4)) != 0))) || ((*(s16 *)((s8 *)&D_800B84B8 + 2)) != 0)) {
+    if ((((*(s32 *)((s8 *)&D_800B8430 + 0)) == (*(s32 *)((s8 *)&racerX + 0))) && ((*(s32 *)((s8 *)&D_800B8430 + 4)) = (s32) (*(s32 *)((s8 *)&racerX + 4)), ((*(s32 *)((s8 *)&racerX + 4)) != 0))) || ((*(s16 *)((s8 *)&D_800B84B8 + 2)) != 0)) {
         (*(s16 *)((s8 *)&D_800B84B8 + 2)) = 0;
-        D_800B8444 = D_800B850C;
-        D_800B8440 = D_800B8508;
+        gridPos = D_800B850C;
+        currentSegment = D_800B8508;
         func_80050F68();
         return;
     }

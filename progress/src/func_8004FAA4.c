@@ -2,7 +2,7 @@ s32 func_8004F6D4(void);
 void func_80050484(void);
 s32 func_8004F9A0(void *);
 extern void *D_800B843C;
-extern s32 D_800B844C;
+extern s32 cellIndex;
 extern s32 D_800B84B0;
 extern u8 D_800B84E0;
 extern s16 D_800B84E4;
@@ -26,8 +26,8 @@ void func_8004FAA4(void) {
     temp_s4 = (D_800B8530 - D_800B852A) >> 7;
     temp_s3 = (D_800B8540 - D_800B852C) >> 7;
     temp_s2 = (D_800B8532 - D_800B852C) >> 7;
-    var_s0 = (void *) ((s32 *) *(s32 *)((s8 *)D_800B8514 + 8))[D_800B844C];
-    var_s1 = *(u8 *)((s8 *)*(s32 *)((s8 *)D_800B8514 + 0x14) + D_800B844C);
+    var_s0 = (void *) ((s32 *) *(s32 *)((s8 *)D_800B8514 + 8))[cellIndex];
+    var_s1 = *(u8 *)((s8 *)*(s32 *)((s8 *)D_800B8514 + 0x14) + cellIndex);
     if (var_s1 > 0) {
         do {
             if ((temp_s4 >= (s32) *(u8 *)((s8 *)var_s0 + 0)) && ((s32) *(u8 *)((s8 *)var_s0 + 2) >= temp_s5) && (temp_s2 >= (s32) *(u8 *)((s8 *)var_s0 + 1)) && ((s32) *(u8 *)((s8 *)var_s0 + 3) >= temp_s3)) {

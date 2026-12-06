@@ -17,13 +17,13 @@ M2C_UNK func_8005059C();                            /* extern */
 extern u16 D_800B84AA;
 extern s32 D_800B84B0;
 extern u16 D_800B84B8;
-extern s32 D_800B84D8;
+extern s32 bestSegment;
 
 void func_8004F5D0(void) {
     u16 temp_v0;
 
     func_8005059C();
-    D_800B84B0 = D_800B84D8;
+    D_800B84B0 = bestSegment;
     temp_v0 = D_800B84AA + 1;
     D_800B84AA = temp_v0;
     if ((s16) temp_v0 == 5) {

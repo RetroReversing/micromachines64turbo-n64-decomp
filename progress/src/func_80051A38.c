@@ -1,7 +1,7 @@
-extern s32 D_800B844C;
-extern s16 D_800B84AC;
+extern s32 cellIndex;
+extern s16 bestDistance;
 extern s16 D_800B84D0;
-extern void *D_800B84D8;
+extern void *bestSegment;
 extern void *D_800B8514;
 extern s16 D_800B851C;
 extern s16 D_800B851E;
@@ -22,9 +22,9 @@ void func_80051A38(void) {
   s32 off_x;
   s32 off_y;
   p800B8514 = D_800B8514;
-  var_a2 = *(s32 *)((D_800B844C * 4) + (*(s32 *)((s8 *)p800B8514 + 8)));
+  var_a2 = *(s32 *)((cellIndex * 4) + (*(s32 *)((s8 *)p800B8514 + 8)));
   p800B8514 = D_800B8514;
-  var_a3 = *(u8 *)((*(s32 *)((s8 *)p800B8514 + 0x14)) + D_800B844C);
+  var_a3 = *(u8 *)((*(s32 *)((s8 *)p800B8514 + 0x14)) + cellIndex);
   if (var_a3 != 0)
   {
     cen_x = D_800B852A;
@@ -56,17 +56,17 @@ void func_80051A38(void) {
         {
           var_a0 = var_v1;
         }
-        if (var_a0 < D_800B84AC)
+        if (var_a0 < bestDistance)
         {
           {
             var_a0_copy = var_a0;
             {
               {
-                D_800B84AC = var_a0_copy;
+                bestDistance = var_a0_copy;
               }
             }
           }
-          D_800B84D8 = var_a2;
+          bestSegment = var_a2;
           D_800B84D0 = var_a1;
         }
       }
