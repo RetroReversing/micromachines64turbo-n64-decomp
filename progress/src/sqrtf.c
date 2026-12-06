@@ -1,4 +1,4 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
-f32 sqrtf(f32 arg0) {
-    return __builtin_sqrtf(arg0);
+/* Returns the square root of a float, using the compiler's built-in sqrt. */ f32 sqrtf(f32 value) {
+    return __builtin_sqrtf(value);
 }
