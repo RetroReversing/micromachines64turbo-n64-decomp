@@ -14,7 +14,7 @@ extern u8 *(*D_8009A640[])(SeqVoice *, u8 *);
 void sndLoadEnvelope(); void keyOnVoice(); void setupRecordTarget(); void latchInitialState();
 s32 alSynStopVoice(s32 *, s32); s32 alSynSetVol(s32 *,s32,s32,s32); s32 alSynSetFXMix(s32 *,s32,u8);
 extern s32 sndHwVoiceTable,D_800CCF48,sndSynthState;
-void func_80089060(SeqVoice *v, int voice) {
+/* Sequencer voice step: skips control bytes, then reads duration and velocity for the next note and keys it on, or silences the voice at end of sequence. */ void playSeqVoiceNote(SeqVoice *v, int voice) {
  u8 *p; u8 b; int note, index; SeqWave *waves; s32 wave;
  p=v->cur;
  while (p && (b=*p)>=0x80U) {
