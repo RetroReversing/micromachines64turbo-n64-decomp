@@ -12,15 +12,15 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
-s32 func_8003EBD4();
+s32 findNearestGridCellId();
 
 s32 func_8003EDC4(s32 arg0, s32 arg1) {
     s32 temp_s0;
 
     do
     {
-      temp_s0 = func_8003EBD4();
+      temp_s0 = findNearestGridCellId();
     }
     while (0);
-    return func_8003EBD4(arg1) < temp_s0;
+    return findNearestGridCellId(arg1) < temp_s0;
 }
