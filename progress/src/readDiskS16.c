@@ -17,15 +17,15 @@ s32 osDisableInt();                                /* extern */
 M2C_UNK osRestoreInt(s32);                         /* extern */
 s32 issueDiskCommand(M2C_UNK, s32, M2C_UNK, M2C_UNK);  /* extern */
 
-s32 diskRunCommandS16(s32 arg0) {
-    s32 temp_s1;
-    s32 var_s0;
+/* Reads a 16-bit value from the 64DD at diskPos with interrupts disabled and returns it sign-extended. */ s32 readDiskS16(s32 diskPos) {
+    s32 savedInt;
+    s32 value;
 
-    temp_s1 = osDisableInt();
-    var_s0 = issueDiskCommand(0x404, arg0, 0, 0);
-    if (var_s0 & 0x8000) {
-        var_s0 |= 0xFFFF0000;
+    savedInt = osDisableInt();
+    value = issueDiskCommand(0x404, diskPos, 0, 0);
+    if (value & 0x8000) {
+        value |= 0xFFFF0000;
     }
-    osRestoreInt(temp_s1);
-    return var_s0;
+    osRestoreInt(savedInt);
+    return value;
 }
