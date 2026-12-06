@@ -11,23 +11,23 @@ typedef struct {
     char pad_94[0x9C];
 } Rec;
 
-s32 setOwnedSlotOffset(s32 arg0, f32 arg1)
+/* For every object slot owned by ownerId, sets its field at 0x30 to offset plus the slot's base value at 0x90, returning how many slots matched; ownerId 0 does nothing. */ s32 setOwnedSlotOffset(s32 ownerId, f32 offset)
 {
-    Rec *sp0;
-    s32 sp4;
-    s32 sp8;
-    if (arg0 == 0) return 0;
+    Rec *slot;
+    s32 index;
+    s32 matchCount;
+    if (ownerId == 0) return 0;
 start:
-    sp4 = 0;
-    sp0 = (Rec *)gObjectSlotPool;
-    sp8 = 0;
-    while (sp4 < gObjectSlotCount) {
-        if (sp0->field_44 == arg0) {
-            sp0->field_30 = arg1 + sp0->field_90;
-            sp8++;
+    index = 0;
+    slot = (Rec *)gObjectSlotPool;
+    matchCount = 0;
+    while (index < gObjectSlotCount) {
+        if (slot->field_44 == ownerId) {
+            slot->field_30 = offset + slot->field_90;
+            matchCount++;
         }
-        sp4++;
-        sp0++;
+        index++;
+        slot++;
     }
-    return sp8;
+    return matchCount;
 }
