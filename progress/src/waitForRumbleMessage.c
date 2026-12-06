@@ -12,9 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK osSendMesg(M2C_UNK *, M2C_UNK, M2C_UNK);    /* extern */
+M2C_UNK osRecvMesg(M2C_UNK *, M2C_UNK *, M2C_UNK);  /* extern */
 extern M2C_UNK rumbleMesgQueue;
 
-void func_80037BF0(void) {
-    osSendMesg(&rumbleMesgQueue, 0, 0);
+/* Blocks until the rumble thread receives a message on rumbleMesgQueue. */ void waitForRumbleMessage(void) {
+    M2C_UNK msg;
+
+    osRecvMesg(&rumbleMesgQueue, &msg, 1);
 }

@@ -1,6 +1,6 @@
 s32 __osMotorAccess();
-s32 func_80037BC4();
-s32 func_80037BF0();
+s32 waitForRumbleMessage();
+s32 signalRumbleThread();
 s32 setInterruptState();
 s32 osMotorInit();
 s32 osRecvMesg();
@@ -46,7 +46,7 @@ void rumbleThreadMain(void)
     motorMask = rumbleMotorMask;
     do { effectMask = rumbleEffectMask; } while (0);
     osSendMesg(gRumbleReplyQueue, 0, 1);
-    func_80037BC4();
+    waitForRumbleMessage();
     switch (cmdType)
     {
     case 2:
@@ -87,7 +87,7 @@ void rumbleThreadMain(void)
       }
       break;
     }
-    func_80037BF0();
+    signalRumbleThread();
     prevIntState = setInterruptState(1);
     rumbleMotorMask = motorMask;
     do { rumbleEffectMask = effectMask; } while (0);
