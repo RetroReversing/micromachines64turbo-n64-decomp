@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8003E70C(void *, s32); /* matched callee */
-s32 func_8003EF0C(s32); /* matched callee */
+s32 updateRacerSegmentProgress(void *, s32); /* matched callee */
+s32 findRacerSegmentIndex(s32); /* matched callee */
 void assignRacerPlaces(void); /* matched callee */
 void func_800405FC(void *); /* matched callee */
 void func_80040628(void *); /* matched callee */
@@ -39,7 +39,7 @@ extern s32 D_8009326C;
 extern s32 raceObjectCount;
 extern u8 racePhysicsActive;
 extern s32 racerSlotCount;
-extern u8 D_800B3020[];
+extern u8 racerSegmentRanges[];
 extern s32 maxGridCellValue;
 extern s8 countdownBeepReady;
 extern M2C_UNK cameraState;
@@ -80,7 +80,7 @@ extern M2C_UNK func_800D17AC;
                     if (temp_a0_2_a1 < (maxGridCellValue - 0xA)) {
                         checkpointIndex = 0x7FFF;
                     } else {
-                        M2C_FIELD(arg0, s16 *, 0x13C) = func_8003EF0C((s32) (s16) checkpointIndex);
+                        M2C_FIELD(arg0, s16 *, 0x13C) = findRacerSegmentIndex((s32) (s16) checkpointIndex);
                         lapCountNext = M2C_FIELD(arg0, u16 *, 0x13E) - 1;
                         M2C_FIELD(arg0, u16 *, 0x13E) = lapCountNext;
                         if (M2C_FIELD(arg0, s16 *, 0x216) < racerSlotCount) {
@@ -90,10 +90,10 @@ extern M2C_UNK func_800D17AC;
                 }
             } else if ((checkpointDelta = (s16) prevCheckpoint - (s16) checkpointIndex, ((s32) maxGridCellValue / 2) < checkpointDelta)) {
                 temp_v0 = M2C_FIELD(arg0, s16 *, 0x13C);
-                if ((temp_v0 < 0) || (*(u16 *) (D_800B3020 + temp_v0 * 4) != 0xFFFF)) {
+                if ((temp_v0 < 0) || (*(u16 *) (racerSegmentRanges + temp_v0 * 4) != 0xFFFF)) {
                     checkpointIndex = 0x7FFF;
                 } else {
-                    u16 checkpoint = func_8003EF0C((s16)checkpointIndex);
+                    u16 checkpoint = findRacerSegmentIndex((s16)checkpointIndex);
                     if (checkpoint != 0) {
                         M2C_FIELD(arg0, s16 *, 0x13C) = 0;
                     } else {
@@ -156,7 +156,7 @@ extern M2C_UNK func_800D17AC;
                 }
             }
         }
-        if (!(func_8003E70C(arg0, checkpointIndex & 0xFFFF) & 0xFF)) {
+        if (!(updateRacerSegmentProgress(arg0, checkpointIndex & 0xFFFF) & 0xFF)) {
             M2C_FIELD(arg0, u16 *, 0x142) = checkpointIndex;
             racerKind = M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x110), u8 *, 6);
             switch (racerKind) {

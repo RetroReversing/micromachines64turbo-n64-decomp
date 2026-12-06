@@ -1,5 +1,5 @@
 s32 playSfxAtPosition(s32, s32, s32, void *);
-s32 queueSfxSlot(s32, s32, s32, s32, s32);
+s32 queueRumbleEffect(s32, s32, s32, s32, s32);
 s32 func_80047EBC(void *);
 s32 isNeighbourTrackCellOpen(void *, s32, s32);
 s32 updateRecoveryTimer(void *);
@@ -35,7 +35,7 @@ void updateCarPhysics(void *car) {
             }
         } else if (*(s16 *)((s8 *)car + 0x216) == 0) {
 block_7:
-            queueSfxSlot(engineSoundRate, 0, 1, engineSfxTable[*(s16 *)((s8 *)car + 0x216)], 0xA);
+            queueRumbleEffect(engineSoundRate, 0, 1, engineSfxTable[*(s16 *)((s8 *)car + 0x216)], 0xA);
         }
         func_80047EBC(car);
         heading = ((*(u16 *)((s8 *)car + 0x166) << 8) - *(s16 *)((s8 *)(*(void **)((s8 *)car + 0x138)) + 0xC)) - 0x400;

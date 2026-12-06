@@ -1,5 +1,5 @@
 u32 lcgRandomMod(u32);
-void queueSfxSlot(s32, s32, s32, s32, u8);
+void queueRumbleEffect(s32, s32, s32, s32, u8);
 void approachHeadingSpeed(void *, void *, s32, s32);
 extern u8 altSoundMode;
 extern u8 racePhysicsActive;
@@ -46,7 +46,7 @@ block_15:
                     }
                 } else if (*(s16 *)((char *)racer + 0x216) == 0) {
 block_19:
-                    queueSfxSlot(1, 1, 2, engineSfxTable[*(s16 *)((char *)racer + 0x216)], 8);
+                    queueRumbleEffect(1, 1, 2, engineSfxTable[*(s16 *)((char *)racer + 0x216)], 8);
                 }
             }
         } else {

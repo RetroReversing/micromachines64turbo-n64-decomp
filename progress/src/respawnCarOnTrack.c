@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
-M2C_UNK queueSfxSlot(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+M2C_UNK queueRumbleEffect(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_80038B7C(void *);                      /* extern */
 M2C_UNK updateRacerModeHandler();                            /* extern */
 M2C_UNK func_8005FE90(s32, s32, s32, M2C_UNK, s32); /* extern */
@@ -91,7 +91,7 @@ int abs(int);
             }
         } else if (M2C_FIELD(car, s16 *, 0x216) == 0) {
 block_25:
-            queueSfxSlot(5, 1, 1, engineSfxTable[M2C_FIELD(car, s16 *, 0x216)], 0xC);
+            queueRumbleEffect(5, 1, 1, engineSfxTable[M2C_FIELD(car, s16 *, 0x216)], 0xC);
         }
         effectNode = allocPoolNode();
         M2C_FIELD(car, M2C_UNK **, 0x168) = effectNode;

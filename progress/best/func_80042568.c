@@ -37,7 +37,7 @@ extern s16 D_800B2D10;
 extern u16 D_800B2D14;
 extern u8 D_800B2D20;
 extern u8 D_800B2D40;
-extern M2C_UNK D_800B3020;
+extern M2C_UNK racerSegmentRanges;
 extern M2C_UNK D_800B3022;
 extern s16 D_800B31B4;
 extern u8 D_800BD914;
@@ -516,14 +516,14 @@ next_object:
             func_800477C8(&sp1B, var_s2_8, 1);
             temp_s2_27 = var_s2_8 + 1;
             temp_s0_16 = var_s3_5 * 4;
-            *((u16 *)((s8 *)&D_800B3020 + temp_s0_16)) = (s16) (u8) sp1B;
+            *((u16 *)((s8 *)&racerSegmentRanges + temp_s0_16)) = (s16) (u8) sp1B;
             func_800477C8(&sp1B, temp_s2_27, 1);
             *((u16 *)((s8 *)&D_800B3022 + temp_s0_16)) = (s16) (u8) sp1B;
             var_s3_5 += 1;
             var_s2_8 = temp_s2_27 + 1;
         } while (var_s3_5 < (s32) (u16) D_800B31B4);
     }
-#define SORT_KEY(off) M2C_FIELD(&D_800B3020, volatile u16 *, (off))
+#define SORT_KEY(off) M2C_FIELD(&racerSegmentRanges, volatile u16 *, (off))
 #define SORT_VALUE(off) M2C_FIELD(&D_800B3022, volatile u16 *, (off))
     {
         s32 guard = (u16)D_800B31B4 - 1;
@@ -537,7 +537,7 @@ next_object:
                     s32 swap;
                     var_a1 = var_s3_6 * 4;
                     temp_a0 = ((u16)var_s3_6 + 1) * 4;
-                    swap = M2C_FIELD(&D_800B3020, u16 *, var_a1) > M2C_FIELD(&D_800B3020, u16 *, temp_a0);
+                    swap = M2C_FIELD(&racerSegmentRanges, u16 *, var_a1) > M2C_FIELD(&racerSegmentRanges, u16 *, temp_a0);
                     ++var_s3_6;
                     if (swap) {
                         old = SORT_KEY(var_a1);
@@ -553,7 +553,7 @@ next_object:
         } while ((u8)var_a2);
     }
     temp_v0_5 = (u16) D_800B31B4 * 4;
-    *((u16 *)((s8 *)&D_800B3020 + temp_v0_5)) = 0xFFFF;
+    *((u16 *)((s8 *)&racerSegmentRanges + temp_v0_5)) = 0xFFFF;
     *((u16 *)((s8 *)&D_800B3022 + temp_v0_5)) = 0xFFFF;
     D_800B31B4 = (u16) D_800B31B4 + 1;
     func_800477C8(&sp26, var_s2_8, 2);

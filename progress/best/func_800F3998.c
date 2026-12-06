@@ -176,10 +176,8 @@ s32 func_800F3998(void) {
                         }
                         if ((u8) M2C_FIELD(temp_s2, u8 *, 0x1C) < 2U) {
                             if (M2C_FIELD(gameState, u8 *, 0x70) == 9) {
-                                var_a1 = func_800685BC((M2C_FIELD(raceHudBase, u8 *, 0x31E) * 2) + var_s0) & 0xFFFF;
-                                goto block_45;
-                            }
-                            if (var_s0 < (s32) M2C_FIELD(gameState, u8 *, 0x6E)) {
+                                updateKartDriving(temp_s2, (u16)func_800685BC((M2C_FIELD(raceHudBase, u8 *, 0x31E) * 2) + var_s0), 0);
+                            } else if (var_s0 < (s32) M2C_FIELD(gameState, u8 *, 0x6E)) {
                                 temp_v1 = func_800685BC(var_s0);
                                 if ((M2C_FIELD(gameState, u8 *, 0x71) == 0) && (temp_v1 & 0x1000) && (M2C_FIELD(temp_s2, u8 *, 0x1C) == 0)) {
                                     for (var_a0_2 = 1; var_a0_2 < raceObjectCount; var_a0_2++) {

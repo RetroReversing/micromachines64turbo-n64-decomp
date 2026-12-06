@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 lcgRandomMod(M2C_UNK);                         /* extern */
 M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, s16, void *); /* extern */
-M2C_UNK queueSfxSlot(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+M2C_UNK queueRumbleEffect(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
 s32 projectObjectToScreen(void *, void *, void *, void *, void *); /* extern */
 M2C_UNK func_8003B7E8(void *);                      /* extern */
 M2C_UNK updateCarRespawnState(void *, s32);                 /* extern */
@@ -149,7 +149,7 @@ void func_8003B0B0(void *arg0) {
                 }
             } else if (M2C_FIELD(arg0, s16 *, 0x216) == 0) {
 block_34:
-                queueSfxSlot(2, 0, 1, *((M2C_UNK *)((s8 *)&engineSfxTable + (M2C_FIELD(arg0, s16 *, 0x216) * 4))), 9);
+                queueRumbleEffect(2, 0, 1, *((M2C_UNK *)((s8 *)&engineSfxTable + (M2C_FIELD(arg0, s16 *, 0x216) * 4))), 9);
             }
         }
         M2C_FIELD(arg0, u8 *, 0x99) = 1U;

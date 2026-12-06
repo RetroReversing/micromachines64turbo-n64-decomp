@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 playSfxAtPosition(s32, s32, s32, void *); /* extern */
-void queueSfxSlot(s32, s32, s32, s32, u8); /* extern */
+void queueRumbleEffect(s32, s32, s32, s32, u8); /* extern */
 s32 findNearestObjectHit(void *, void *);           /* extern */
 s32 isNeighbourTrackCellOpen(void *, s32, s32);                /* extern */
 void updateRecoveryTimer(void *);                      /* extern */
@@ -55,7 +55,7 @@ int abs(int);
         } else {
             if ((*(s16 *)((s8 *)car + 0x216)) == 0) {
 block_7:
-                queueSfxSlot(engineSoundPitch, 0, 1, *((s32 *)((s8 *)&engineSfxTable + ((*(s16 *)((s8 *)car + 0x216)) * 4))), 0xA);
+                queueRumbleEffect(engineSoundPitch, 0, 1, *((s32 *)((s8 *)&engineSfxTable + ((*(s16 *)((s8 *)car + 0x216)) * 4))), 0xA);
             }
         }
         angle = 0xC00;

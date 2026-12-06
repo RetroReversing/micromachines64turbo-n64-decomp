@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 queueSfxSlot();
+s32 queueRumbleEffect();
 s32 func_8003B0B0();
 s32 smoothRumbleOffset();
 s32 updateRaceObjectMotion();
@@ -196,7 +196,7 @@ extern u32 racerPairDistance[][8];
                     if ((*(s16 *)((s8 *)raceObject + 0x216)) == 0) {
 block_43:
                         if ((s16) (*(u16 *)((s8 *)raceObject + 0xC0)) >= 0xB) {
-                            queueSfxSlot(2, 0, 1, engineSfxTable[*(s16 *)((s8 *)raceObject + 0x216)], 0xB);
+                            queueRumbleEffect(2, 0, 1, engineSfxTable[*(s16 *)((s8 *)raceObject + 0x216)], 0xB);
                             (*(u16 *)((s8 *)raceObject + 0xC0)) = 0U;
                         }
                     }

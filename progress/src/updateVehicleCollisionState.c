@@ -1,5 +1,5 @@
 s32 playSfxAtPosition(s32, s32, s32, void *);
-s32 queueSfxSlot(s32, s32, s32, s32, s32);
+s32 queueRumbleEffect(s32, s32, s32, s32, s32);
 s32 updateRecoveryTimer(void *);
 s32 updateVehicleTrackPosition(s32, void *, void *);
 s32 scanTrackObjectsInRange(void *);
@@ -121,7 +121,7 @@ extern s32 engineSfxTable[];
         }
         collisionScale = (s32) (*(s32 *)((s8 *)vehicle + 0x88)) / (s32) (speedMagnitude / 5);
         D_80095CC4 = collisionScale;
-        queueSfxSlot(collisionScale, 0, 1, engineSfxTable[(*(s16 *)((s8 *)vehicle + 0x216))], 0xA);
+        queueRumbleEffect(collisionScale, 0, 1, engineSfxTable[(*(s16 *)((s8 *)vehicle + 0x216))], 0xA);
       }
     }
     func_800602A8((*(s16 *)((s8 *)vehicle + 0xD6)), (*(s16 *)((s8 *)vehicle + 0xDA)), (*(s16 *)((s8 *)vehicle + 0xDE)), (*(s16 *)((s8 *)vehicle + 0x8A)));

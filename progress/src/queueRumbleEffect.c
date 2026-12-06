@@ -11,7 +11,7 @@ inline static int inline_fn(s32 arg0)
 }
 
 // Queues a rumble effect on a channel when rumble is enabled, the effect ids are not both zero, the duration is nonzero, and the channel is idle or the new priority beats the active one.
-void queueSfxSlot(s32 effectA, s32 effectB, s32 duration, s32 channel, u8 priority)
+void queueRumbleEffect(s32 effectA, s32 effectB, s32 duration, s32 channel, u8 priority)
 {
   s32 channelOffset;
   s32 channelOffsetReload;
