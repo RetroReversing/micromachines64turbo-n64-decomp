@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800E2DA0(s32);
+s32 getSortEntryIndex(s32);
 extern f32 objectDepthTable[];
 extern void *objectListHead;
 
@@ -26,7 +26,7 @@ extern void *objectListHead;
     targetDepth = depth;
     if (object != NULL) {
         if (M2C_FIELD(object, u16 *, 0xAC) != 0) {
-            tableDepth = (s32) objectDepthTable[func_800E2DA0((s32) object)];
+            tableDepth = (s32) objectDepthTable[getSortEntryIndex((s32) object)];
             depthDelta = targetDepth - tableDepth;
             if (M2C_FIELD(object, u16 *, 0xA8) != 0) {
                 return tableDepth;
@@ -47,7 +47,7 @@ block_8:
         f32 *base = objectDepthTable;
         do {
             if (M2C_FIELD(node, u16 *, 0xAC) != 0) {
-                tableDepth = (s32) base[func_800E2DA0((s32) node)];
+                tableDepth = (s32) base[getSortEntryIndex((s32) node)];
                 if ((tableDepth < targetDepth) & (lowerDepth < tableDepth)) {
                     lowerDepth = tableDepth;
                 }

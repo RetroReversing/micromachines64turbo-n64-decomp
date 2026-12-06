@@ -19,7 +19,7 @@ extern char sortQueueDepths[];
 extern char sortQueueKinds[];
 extern f32 objectDepthTable[];
 extern f64 D_800CDA08;
-s32 func_800E2DA0(void);
+s32 getSortEntryIndex(void);
 
 /* Appends an entry to the sort queue for an object: marks its flags, records the object, and stores its depth and kind in the parallel arrays. */ void addSortQueueEntry(s32 arg0, u8 object) {
     s32 entryOffset;
@@ -29,7 +29,7 @@ s32 func_800E2DA0(void);
     entryOffset = sortQueueCount * 48;
     M2C_FIELD(sortQueueFlags, s16 *, entryOffset) = 2;
     M2C_FIELD(sortQueueObjects, s32 *, entryOffset) = object;
-    depthIndex = func_800E2DA0();
+    depthIndex = getSortEntryIndex();
     slotOffset = sortQueueCount * 8;
     M2C_FIELD(sortQueueDepths, f32 *, slotOffset) = (f32) ((f64) objectDepthTable[depthIndex] + D_800CDA08);
     M2C_FIELD(sortQueueKinds, u8 *, slotOffset) = D_801005D3;

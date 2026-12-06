@@ -1,5 +1,5 @@
 extern s32 raceHudPage;
-extern s16 D_801DD874;
+extern s16 hudSortBias;
 extern s16 D_801DDC70;
 extern s16 D_801DDD3C;
 extern s16 D_801DDE08;
@@ -42,7 +42,7 @@ extern s16 D_801DE06C;
         }
         break;
     case 15:
-        pageLimit = D_801DD874;
+        pageLimit = hudSortBias;
         belowLimit = (*(s16 *)((s8 *)racer + 0x2C)) < pageLimit;
         pageLimitInt = pageLimit;
         block_11:

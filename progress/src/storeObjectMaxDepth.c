@@ -1,5 +1,5 @@
 s32 transformPointByMatrix(s32, s32 *);
-s32 func_800E2DA0(s32);
+s32 getSortEntryIndex(s32);
 extern f32 objectDepthTable;
 
 /* Transforms the object's four corner points and stores the largest view depth into the per-slot depth table. */ void storeObjectMaxDepth(s32 obj) {
@@ -17,5 +17,5 @@ extern f32 objectDepthTable;
             maxDepth = corners[i][2];
         }
     }
-    *(f32 *)((s8 *)&objectDepthTable + (func_800E2DA0(obj) * 4)) = (f32) maxDepth;
+    *(f32 *)((s8 *)&objectDepthTable + (getSortEntryIndex(obj) * 4)) = (f32) maxDepth;
 }

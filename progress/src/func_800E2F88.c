@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800E2DA0();                                /* extern */
+s32 getSortEntryIndex();                                /* extern */
 extern f32 objectDepthTable[];
 
 void func_800E2F88(s32 arg0, s32 arg1) {
-    objectDepthTable[func_800E2DA0(arg0, arg1)] = (f32) arg1;
+    objectDepthTable[getSortEntryIndex(arg0, arg1)] = (f32) arg1;
 }

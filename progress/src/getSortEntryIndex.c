@@ -14,6 +14,6 @@ typedef s32 M2C_UNK32;
 
 extern M2C_UNK D_801DD870;
 
-s32 func_800E2DA0(s32 arg0) {
+s32 getSortEntryIndex(s32 arg0) {
     return (s32) -((arg0 - (s32) &D_801DD870) * 0x05050505) >> 2;
 }
