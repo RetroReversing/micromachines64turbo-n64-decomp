@@ -2,7 +2,7 @@
 extern s32 screenCenterX;
 extern s32 screenCenterY;
 
-void setScreenCenter(s32 arg0, s32 arg1) {
-    screenCenterX = arg0;
-    screenCenterY = arg1;
+/* Stores the screen centre point used for projection and viewport setup. */ void setScreenCenter(s32 x, s32 y) {
+    screenCenterX = x;
+    screenCenterY = y;
 }
