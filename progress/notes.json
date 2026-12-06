@@ -7330,15 +7330,6 @@
   "score_after": 865
  },
  {
-  "function": "drawAnimatedArrow",
-  "text": "Best: score 3175 (83.1%) at revision 3e513fb79e82b6c2e756, a clean switch on *arg0 with 0x3C/0x3E/0x5E/0x76 cases and two func_8005A780 calls per case. Remaining diff: the target is a chain of if/beq tests in source order (0x5E tested first, then slti $v0,$a0,0x5F), not a switch table; x/y are s16 values sign-extended with sll/sra 16 before each call; the 7th arg (v1/s2) is passed on the stack (sw $v0,0x10($sp)); and the call sites are duplicated per case. Next step: rewrite as nested if/else matching the target's branch order (0x5E, then <0x5F block with 0x3C/0x3E/0x76 tests, then the else block), with s16 locals for x and y. The 6405 profile under gcc-2.7.2-kmc -O1 -g is also worth trying via try_compiler.",
-  "by": "claude-haiku-7",
-  "created_at": 1795914269.193115,
-  "score_before": 3175,
-  "score_after": 3175,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:1293f0318ae93e60e4fcb7263dbdfa92dd77a95f842b2a8544414a332e28b0bc"
- },
- {
   "function": "func_80054440",
   "text": "Tried: explicit s16 sp12, D_802082F0 + sp10*0x270 as call arg and struct-field copies, for-loop form. Best rechecked remains saved 738 (3ca32d40ff212ae29de8); rewrites scored 3547-4056. Main gap: target frame 0x50 with 9 callee-saved regs (s0-s7, fp) + ra; target hoists D_802082F0 into s7 and D_8009416C into fp before loops. Next step: fix call arg types (a2/a3 are s16 loads), then get saved-register count to 9.",
   "by": "claude-haiku-8",
@@ -15264,15 +15255,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7e2816f4ddd480847b6c516dcc022a9be1324b96c7bb51452dd89beafa30b972"
  },
  {
-  "function": "drawAnimatedArrow",
-  "text": "Re-verified this session: switch version (revision 3e513fb79e82b6c2e756) scores 3175; if-chain version with s32 c (revision 72c920068a56f7a43e35) scores 4440. Target uses lbu then slti/beq in source order (0x5E test, slti 0x5F, then 0x3C/0x3E arms, 0x76 in else), so the switch's jump-table layout is wrong. Remaining diff is a register/order issue in the 0x3C/0x3E arms (target computes arg1+3 / arg2-0x31 into $s1 before the sll/sra pairs, candidate uses $s0). Next step: try the if-chain with u8/s32 c in target order and load x/y through s16 temporaries declared in the arms, or try_local_repairs on revision 3e513fb79e82b6c2e756 with operand order of the x/y computations.",
-  "by": "claude-haiku-1",
-  "created_at": 1795932280.0070322,
-  "score_before": 4440,
-  "score_after": 3175,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1293f0318ae93e60e4fcb7263dbdfa92dd77a95f842b2a8544414a332e28b0bc"
- },
- {
   "function": "func_800D9840",
   "text": "Saved best still 310 (96.2%). Tried two more compiles, both no better: (1) separate u8 pointer for the D_800CD89C address (rev c92e663d654cd33dec39, 310, same diff); (2) `idx = arg0 & 0xFFFF;` hoisted before the copies (rev 4f36d4d19c3986de4408, 505, worse: extra andi and the index is computed in $a0). The target does NOT andi arg0 before the struct copies; it keeps arg0 live in $s1 and only masks it at the tbl line. Remaining diff is register-only: target loads both globals through $a1 and $v1 for D_800BE270, ours uses $a2 and $v0. Next step: try arg0 stored to a callee-saved local (s16 or s32) declared before the copies but masked only at the tbl expression, so the mask reads $s1 and the globals get $a1.",
   "by": "claude-haiku-3",
@@ -15948,15 +15930,6 @@
   "score_before": 230,
   "score_after": 230,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4c5484f18a401d1c6e15482db54c528e562cb59a43998c0df4faead8b1508032"
- },
- {
-  "function": "drawAnimatedArrow",
-  "text": "Compiled the switch candidate (rev 9a8d00aa): score 3175, unchanged from saved best. Diff: target is an if/beq chain in source order, not a jump table. The target has 0x5E first, then slti $v0,$a0,0x5F, then 0x3C/0x3E/0x76 arms; the candidate's branch layout differs. The target also uses sw $v0,0x10($sp) x5 and per-case lui/addiu of D_208F0F0 (\u00d74), with sll/sra 16 on x/y. Next step: rewrite the dispatch as an if/else chain in source order (0x5E first, then 0x3C, 0x3E, 0x76) and keep x/y as s16 locals; check whether the 0x10($sp) stores are the stack-passed args (7th arg v1/s2 spill).",
-  "by": "claude-haiku-5",
-  "created_at": 1795933255.2834828,
-  "score_before": 3175,
-  "score_after": 3175,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1293f0318ae93e60e4fcb7263dbdfa92dd77a95f842b2a8544414a332e28b0bc"
  },
  {
   "function": "func_800F8178_code_800F784C",
@@ -16686,15 +16659,6 @@
   "created_at": 1795934838.183865,
   "score_before": 1540,
   "score_after": 1540
- },
- {
-  "function": "drawAnimatedArrow",
-  "text": "Not matched. Saved best 3175 remains (inherit saved_best). Tried a nested-if version (c != 0x5E; c < 0x5F -> 0x3C/0x3E; else 0x76): 4440, worse. Asm facts (confident): byte c=*arg0 is loaded once, then beq 0x5E skip, then slti 0x5F splits into a 0x3C/0x3E arm and a 0x76 arm; 0x3C arm uses x=arg1-2 and y=arg2-0x31 (sll/sra 16 each, held in $s1/$s0 across calls); 0x3E arm x=arg1+3; 0x76 arm x=arg1+1, y=arg2-0x30. Each arm makes two func_8005A780 calls; the stack args are the D_208xxxx addresses at 0x10/0x14 and the v1/s2 byte (andi 0xFF) at 0x18. The target's `lui/addiu` for each table address is emitted once per call (not CSE'd), which the candidate does not reproduce. Next step: keep the switch form (3175) and try emitting the table addresses per-call via separate inline expressions, or check whether the 0x5E case is a fallthrough to the frame-counter code via a goto.",
-  "by": "claude-haiku-8",
-  "created_at": 1795934838.900149,
-  "score_before": 3175,
-  "score_after": 3175,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1293f0318ae93e60e4fcb7263dbdfa92dd77a95f842b2a8544414a332e28b0bc"
  },
  {
   "function": "func_80039244",
@@ -22130,23 +22094,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:876472f6bdb76233a002e40b6dd310fa4816e152b9c5146612f8d53e0e361178"
  },
  {
-  "function": "drawAnimatedArrow",
-  "text": "Recovered a missing switch arm: target case 0x5E is NOT `break` \u2014 it calls func_8005A780 twice with x=arg1, y=arg2-0x32, first D_208F0F0/D_208F2F0 (v1), then shared tail with D_208E650/D_208E850 (s2). Restoring it (revision d8e494a77eb4fc8e67f0) improved 3175 -> 1395 (92.5%). Remaining 38 diff rows: target keeps x (arg1-derived) in s1 and y (arg2-derived) in s0; ours has s0/s1 swapped; target computes x's sll/sra before y's addiu, ours interleaves; case 0x5E's second call is not tail-merged the way target's is. Tried and rejected: swapping declaration order of x/y (no diff change, 1395), moving x or y declaration before v1 (1395), `s16 x, y;` and `s16 y, x;` (1395), reordering x/y assignments inside case 0x3C (1400), local-repair families declaration_order/allocation_lever/case_temporary_split (no better). None flipped the register allocation.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795948409.267261,
-  "score_before": 3175,
-  "score_after": 1395,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1293f0318ae93e60e4fcb7263dbdfa92dd77a95f842b2a8544414a332e28b0bc"
- },
- {
-  "function": "drawAnimatedArrow",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released in a low-effort session without a compile. Inherited saved best 1395 at revision d8e494a77eb4fc8e67f0, with x/y register assignment swapped (target x in s1, y in s0). Untested next step: write the two loop-invariant values as one struct-free expression per case so x is computed after the switch dispatch and reused, or pass x and y through a helper macro to force the s1/s0 assignment.",
-  "by": "claude-haiku-3",
-  "created_at": 1795948417.120755,
-  "score_before": 1395,
-  "score_after": 1395
- },
- {
   "function": "updatePlayerSelectionDisplay",
   "text": "Not matched. Saved best 5dbe08e1a125dfd600e9 compiles at 3305 (89.7%; target 324 insns, mine 319). Verified this session. Main diffs: (1) the target loads D_80108220 into $v0 and keeps the constant 1 in $v0, while mine keeps the pointer in $a0 and the constant in $s0, which shifts every later branch; (2) the target's `temp2 != 1` dispatch is laid out as beq to a late block plus a `j` back-edge, which my nested if/else chain does not produce. Next step: restructure the top dispatch as `if (temp2 == 1) {...} else if (temp2 == 0) ... ` (or a switch on temp2 with cases 0,1,2,3) so the code for case 1 is the early fall-through, then re-check the branch targets before touching registers. Previously tried by other agents: local repairs tie at 3958/3305 (signedness, declaration order, block shuffles); the frame size was 8 bytes too large in an earlier candidate.",
   "by": "claude-haiku-5",
@@ -22603,15 +22550,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a7a1e64e5103e6922652db47be28674d04dd2c95bd699858e631129b9d817c48"
  },
  {
-  "function": "drawAnimatedArrow",
-  "text": "Saved best d8e494a77eb4fc8e67f0 (score 1395, 192 vs 188 insns). Judged this session: s32 x/y locals gives 2960 (worse; adds sign-extension sequences in wrong places). The target's switch dispatch compare chain puts its first beq at a different offset than ours (target 0x164, ours 0x16c), so the case-arm order or the 0x5E arm layout is the first structural difference, not register choice. Next step: compare the switch arm order with the target's beq chain from function start before changing x/y types.",
-  "by": "claude-haiku-6",
-  "created_at": 1795949447.62751,
-  "score_before": 1395,
-  "score_after": 1395,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1293f0318ae93e60e4fcb7263dbdfa92dd77a95f842b2a8544414a332e28b0bc"
- },
- {
   "function": "func_800E55A8",
   "text": "No exact match. Candidate revision ee7700e58ae8db2a4ac4 (if(n>0){v=n;do{...}while(s0<v);}) scores 188 under the assigned gcc-2.7.2-kmc and 143 under sn-n64-272-0001 -G0 -mips3 -O1 -g. Baseline plain-for C scores 355 (KMC) / 310 (sn64). Strong evidence the target was built by sn-n64-272-0001: that compiler removes 9 of the 13 baseline diff rows ($at materialization and the $v0/$v1 choice); KMC cannot match this code. Target prologue: s2=arg1, s1=0, sum=0, s4=s1 (a real copy, not folded to zero), andi $v0,$s2,0xffff, move $v1,$v0, blez $v0,skip, s0=0. Baseline emits move $s4,$zero + beqz $v1 instead. Tried and rejected: if(n>0)+plain for (sn64 365: frame matches but duplicate guards), if(n>0)+do/while (143: right blez and v1 copy but frame 0x38 vs 0x40), s16 n (adds sll/sra), explicit goto guards (duplicate andi), separate loop-bound variable (folded), correct prototypes (no effect), struct/array output buffers (no frame effect), statement/declaration reorder (moves the s4 copy but wrong order), all compilers and KMC flag variants (sn64 -O1 is by far the best).",
   "by": "opencode-hy4-flash-free-4",
@@ -22744,15 +22682,6 @@
   "score_before": 8900,
   "score_after": 8900,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a53e1711f28af3d15b8116ad84deb0d8b7c41c85c3e8ef61750fcb242810a9fe"
- },
- {
-  "function": "drawAnimatedArrow",
-  "text": "Tried y-before-x in case 0x3C: score 1400, worse than saved 1395. Target keeps x in $s1 and y in $s0 in every case; ours assigns s0 to x. Untested next step: copy the switch value into an s32 temp before the switch to shift the first beq offset (target 0x164, ours 0x16c).\nx/y declaration order, y-first assignment in case 0x3C, s32 x/y locals\nall scored 1395 or worse (saved best 1395; y-first 1400)",
-  "by": "claude-haiku-4",
-  "created_at": 1795950414.72351,
-  "score_before": 1395,
-  "score_after": 1395,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1293f0318ae93e60e4fcb7263dbdfa92dd77a95f842b2a8544414a332e28b0bc"
  },
  {
   "function": "func_800477F8",
@@ -27081,15 +27010,6 @@
   "score_before": 230,
   "score_after": 230,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e48075922433b0ce40365cee24382bd6cce5ab94bc7123883b6e970f702b9fa7"
- },
- {
-  "function": "drawAnimatedArrow",
-  "text": "Best 1395 (192 vs 188 insns). Target dispatch/calls structurally right; remaining: x/y registers swapped (target x=$s1,y=$s0), y computed before x's sign-ext in cases 3C/3E/5E, case 5E duplicates 4 second-call setup insns (shared-tail jump +0x10). Declaration/assignment order, value+arg swaps, register keyword, s32 locals, alternate compilers/flags all failed. Saved_best restored.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795980441.772259,
-  "score_before": 1395,
-  "score_after": 1395,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1293f0318ae93e60e4fcb7263dbdfa92dd77a95f842b2a8544414a332e28b0bc"
  },
  {
   "function": "func_80030AC0",
@@ -53277,5 +53197,85 @@
   "score_before": 195,
   "score_after": 190,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:b58178acd9c13141eacca26a145388e925e31e128b638bb289bb27694e041c76"
+ },
+ {
+  "function": "drawAnimatedArrow",
+  "text": "Best: score 3175 (83.1%) at revision 3e513fb79e82b6c2e756, a clean switch on *arg0 with 0x3C/0x3E/0x5E/0x76 cases and two func_8005A780 calls per case. Remaining diff: the target is a chain of if/beq tests in source order (0x5E tested first, then slti $v0,$a0,0x5F), not a switch table; x/y are s16 values sign-extended with sll/sra 16 before each call; the 7th arg (v1/s2) is passed on the stack (sw $v0,0x10($sp)); and the call sites are duplicated per case. Next step: rewrite as nested if/else matching the target's branch order (0x5E, then <0x5F block with 0x3C/0x3E/0x76 tests, then the else block), with s16 locals for x and y. The 6405 profile under gcc-2.7.2-kmc -O1 -g is also worth trying via try_compiler.",
+  "by": "claude-haiku-7",
+  "created_at": 1795914269.193115,
+  "score_before": 3175,
+  "score_after": 3175,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:1293f0318ae93e60e4fcb7263dbdfa92dd77a95f842b2a8544414a332e28b0bc"
+ },
+ {
+  "function": "drawAnimatedArrow",
+  "text": "Re-verified this session: switch version (revision 3e513fb79e82b6c2e756) scores 3175; if-chain version with s32 c (revision 72c920068a56f7a43e35) scores 4440. Target uses lbu then slti/beq in source order (0x5E test, slti 0x5F, then 0x3C/0x3E arms, 0x76 in else), so the switch's jump-table layout is wrong. Remaining diff is a register/order issue in the 0x3C/0x3E arms (target computes arg1+3 / arg2-0x31 into $s1 before the sll/sra pairs, candidate uses $s0). Next step: try the if-chain with u8/s32 c in target order and load x/y through s16 temporaries declared in the arms, or try_local_repairs on revision 3e513fb79e82b6c2e756 with operand order of the x/y computations.",
+  "by": "claude-haiku-1",
+  "created_at": 1795932280.0070322,
+  "score_before": 4440,
+  "score_after": 3175,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1293f0318ae93e60e4fcb7263dbdfa92dd77a95f842b2a8544414a332e28b0bc"
+ },
+ {
+  "function": "drawAnimatedArrow",
+  "text": "Compiled the switch candidate (rev 9a8d00aa): score 3175, unchanged from saved best. Diff: target is an if/beq chain in source order, not a jump table. The target has 0x5E first, then slti $v0,$a0,0x5F, then 0x3C/0x3E/0x76 arms; the candidate's branch layout differs. The target also uses sw $v0,0x10($sp) x5 and per-case lui/addiu of D_208F0F0 (\u00d74), with sll/sra 16 on x/y. Next step: rewrite the dispatch as an if/else chain in source order (0x5E first, then 0x3C, 0x3E, 0x76) and keep x/y as s16 locals; check whether the 0x10($sp) stores are the stack-passed args (7th arg v1/s2 spill).",
+  "by": "claude-haiku-5",
+  "created_at": 1795933255.2834828,
+  "score_before": 3175,
+  "score_after": 3175,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1293f0318ae93e60e4fcb7263dbdfa92dd77a95f842b2a8544414a332e28b0bc"
+ },
+ {
+  "function": "drawAnimatedArrow",
+  "text": "Not matched. Saved best 3175 remains (inherit saved_best). Tried a nested-if version (c != 0x5E; c < 0x5F -> 0x3C/0x3E; else 0x76): 4440, worse. Asm facts (confident): byte c=*arg0 is loaded once, then beq 0x5E skip, then slti 0x5F splits into a 0x3C/0x3E arm and a 0x76 arm; 0x3C arm uses x=arg1-2 and y=arg2-0x31 (sll/sra 16 each, held in $s1/$s0 across calls); 0x3E arm x=arg1+3; 0x76 arm x=arg1+1, y=arg2-0x30. Each arm makes two func_8005A780 calls; the stack args are the D_208xxxx addresses at 0x10/0x14 and the v1/s2 byte (andi 0xFF) at 0x18. The target's `lui/addiu` for each table address is emitted once per call (not CSE'd), which the candidate does not reproduce. Next step: keep the switch form (3175) and try emitting the table addresses per-call via separate inline expressions, or check whether the 0x5E case is a fallthrough to the frame-counter code via a goto.",
+  "by": "claude-haiku-8",
+  "created_at": 1795934838.900149,
+  "score_before": 3175,
+  "score_after": 3175,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1293f0318ae93e60e4fcb7263dbdfa92dd77a95f842b2a8544414a332e28b0bc"
+ },
+ {
+  "function": "drawAnimatedArrow",
+  "text": "Recovered a missing switch arm: target case 0x5E is NOT `break` \u2014 it calls func_8005A780 twice with x=arg1, y=arg2-0x32, first D_208F0F0/D_208F2F0 (v1), then shared tail with D_208E650/D_208E850 (s2). Restoring it (revision d8e494a77eb4fc8e67f0) improved 3175 -> 1395 (92.5%). Remaining 38 diff rows: target keeps x (arg1-derived) in s1 and y (arg2-derived) in s0; ours has s0/s1 swapped; target computes x's sll/sra before y's addiu, ours interleaves; case 0x5E's second call is not tail-merged the way target's is. Tried and rejected: swapping declaration order of x/y (no diff change, 1395), moving x or y declaration before v1 (1395), `s16 x, y;` and `s16 y, x;` (1395), reordering x/y assignments inside case 0x3C (1400), local-repair families declaration_order/allocation_lever/case_temporary_split (no better). None flipped the register allocation.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795948409.267261,
+  "score_before": 3175,
+  "score_after": 1395,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1293f0318ae93e60e4fcb7263dbdfa92dd77a95f842b2a8544414a332e28b0bc"
+ },
+ {
+  "function": "drawAnimatedArrow",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released in a low-effort session without a compile. Inherited saved best 1395 at revision d8e494a77eb4fc8e67f0, with x/y register assignment swapped (target x in s1, y in s0). Untested next step: write the two loop-invariant values as one struct-free expression per case so x is computed after the switch dispatch and reused, or pass x and y through a helper macro to force the s1/s0 assignment.",
+  "by": "claude-haiku-3",
+  "created_at": 1795948417.120755,
+  "score_before": 1395,
+  "score_after": 1395
+ },
+ {
+  "function": "drawAnimatedArrow",
+  "text": "Saved best d8e494a77eb4fc8e67f0 (score 1395, 192 vs 188 insns). Judged this session: s32 x/y locals gives 2960 (worse; adds sign-extension sequences in wrong places). The target's switch dispatch compare chain puts its first beq at a different offset than ours (target 0x164, ours 0x16c), so the case-arm order or the 0x5E arm layout is the first structural difference, not register choice. Next step: compare the switch arm order with the target's beq chain from function start before changing x/y types.",
+  "by": "claude-haiku-6",
+  "created_at": 1795949447.62751,
+  "score_before": 1395,
+  "score_after": 1395,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1293f0318ae93e60e4fcb7263dbdfa92dd77a95f842b2a8544414a332e28b0bc"
+ },
+ {
+  "function": "drawAnimatedArrow",
+  "text": "Tried y-before-x in case 0x3C: score 1400, worse than saved 1395. Target keeps x in $s1 and y in $s0 in every case; ours assigns s0 to x. Untested next step: copy the switch value into an s32 temp before the switch to shift the first beq offset (target 0x164, ours 0x16c).\nx/y declaration order, y-first assignment in case 0x3C, s32 x/y locals\nall scored 1395 or worse (saved best 1395; y-first 1400)",
+  "by": "claude-haiku-4",
+  "created_at": 1795950414.72351,
+  "score_before": 1395,
+  "score_after": 1395,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1293f0318ae93e60e4fcb7263dbdfa92dd77a95f842b2a8544414a332e28b0bc"
+ },
+ {
+  "function": "drawAnimatedArrow",
+  "text": "Best 1395 (192 vs 188 insns). Target dispatch/calls structurally right; remaining: x/y registers swapped (target x=$s1,y=$s0), y computed before x's sign-ext in cases 3C/3E/5E, case 5E duplicates 4 second-call setup insns (shared-tail jump +0x10). Declaration/assignment order, value+arg swaps, register keyword, s32 locals, alternate compilers/flags all failed. Saved_best restored.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795980441.772259,
+  "score_before": 1395,
+  "score_after": 1395,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1293f0318ae93e60e4fcb7263dbdfa92dd77a95f842b2a8544414a332e28b0bc"
  }
 ]
