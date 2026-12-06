@@ -19,7 +19,7 @@ extern void *collisionNodeList;
 extern char racerSlotUsed[];
 extern char racerSlotNodes[];
 extern char D_800BEFD0[];
-extern s32 racerNodes;
+extern s32 leftRacerNode;
 extern char D_E0B4530[];
 
 void func_8006C668(void) {
@@ -43,5 +43,5 @@ void func_8006C668(void) {
             var_s3 = M2C_FIELD(var_s3, s32 **, 0x20);
         } while (var_s3 != NULL);
     }
-    racerNodes = 0;
+    leftRacerNode = 0;
 }

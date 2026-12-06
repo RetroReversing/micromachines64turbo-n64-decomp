@@ -23,8 +23,8 @@ extern s32 D_800BE264;
 extern u8 racerSlotNext;
 extern char D_800BEFD0[];
 extern char racerSlots[];
-extern char racerNodes[];
-extern void *racerNodeCount;
+extern char leftRacerNode[];
+extern void *rightRacerNode;
 extern s32 D_800C2E68;
 extern char D_E0B3BF0[];
 extern char D_E0B3C90[];
@@ -43,10 +43,10 @@ typedef struct { void * value; } __repair_field_0;
     if (node != NULL) {
         do {
             if (M2C_FIELD(node, s32 *, 0x10) == 0x21) {
-                if (((__repair_field_0 *)racerNodes)->value == NULL) {
-                    ((__repair_field_0 *)racerNodes)->value = node;
+                if (((__repair_field_0 *)leftRacerNode)->value == NULL) {
+                    ((__repair_field_0 *)leftRacerNode)->value = node;
                 } else {
-                    racerNodeCount = node;
+                    rightRacerNode = node;
                 }
             }
             if (M2C_FIELD(node, s32 *, 0x10) == 0x18) {
@@ -62,14 +62,14 @@ if (0) goto __repair_rows;
             node = M2C_FIELD(node, s32 **, 0x20);
         } while (node != NULL);
     }
-    if ((((__repair_field_0 *)racerNodes)->value != NULL) && (M2C_FIELD(racerNodes, s32 **, 4) != NULL)) {
-        D_800BE264 = func_800D8AC0(M2C_FIELD(racerNodes, s32 **, 4), ((__repair_field_0 *)racerNodes)->value, 0x12C, 0, (s32) racerSlotNext, (unsigned char)(racerSlotNext + 1));
-        node = M2C_FIELD(racerNodes, s32 **, 4);
+    if ((((__repair_field_0 *)leftRacerNode)->value != NULL) && (M2C_FIELD(leftRacerNode, s32 **, 4) != NULL)) {
+        D_800BE264 = func_800D8AC0(M2C_FIELD(leftRacerNode, s32 **, 4), ((__repair_field_0 *)leftRacerNode)->value, 0x12C, 0, (s32) racerSlotNext, (unsigned char)(racerSlotNext + 1));
+        node = M2C_FIELD(leftRacerNode, s32 **, 4);
         initRacerSlotEntries((racerSlotNext * 0x4D0) + racerSlots, *(s32 *)((M2C_FIELD(node, s32 *, 0x10) * 4) + nodeDataTable), 0, 2);
         setRacerSlotData((racerSlotNext * 0x4D0) + racerSlots, D_E0B3BF0, 0);
         M2C_FIELD(node, u8 *, 0x74) = (u8) racerSlotNext;
         racerSlotNext += 1;
-        node = ((__repair_field_0 *)racerNodes)->value;
+        node = ((__repair_field_0 *)leftRacerNode)->value;
         initRacerSlotEntries((racerSlotNext * 0x4D0) + racerSlots, *(s32 *)((M2C_FIELD(node, s32 *, 0x10) * 4) + nodeDataTable), 0, 2);
         setRacerSlotData((racerSlotNext * 0x4D0) + racerSlots, D_E0B3C90, 0);
         M2C_FIELD(node, u8 *, 0x74) = (u8) racerSlotNext;

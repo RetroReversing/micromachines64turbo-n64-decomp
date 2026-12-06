@@ -7189,7 +7189,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:f6901984702a8290bbbefecf5ee6230f99b27e16b11f316c35008a4fb010e5bf"
  },
  {
-  "function": "func_8006B8B0",
+  "function": "spawnRacerNodes",
   "text": "Final: the per-block table-base variant (revision f6aade83812cf1b8ea3d) also scored 1822 with the same diff, so the D_800B2D90 hoisting and the frame size (0x38 in target, 0x34 saved-ra offset in mine) remain. Saved best 782 (revision 932c6fdfb0092371400c) is still the best. Next step: find a source form that keeps the table base reloaded per block and takes only six saved registers (s0 n, s1 base, s2 &D_800C2E64, s3 &D_800C2E60, s4 -0x24F, s5 1).",
   "by": "claude-haiku-1",
   "created_at": 1795913914.8409972,
@@ -7703,6 +7703,15 @@
   "score_before": 820,
   "score_after": 800,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
+ },
+ {
+  "function": "removeSlotEntry",
+  "text": "Best candidate revision 3da699642c94c58eb08f, score 4100 (74% match). Control flow and calls now match: two loops (shift-copy loop with 16-byte word copy, then the 0x298A decrement loop over 8 entries), the func_80058338 call, the 0xD/0xA store to D_800BD09E, and the D_80247DC8 decrement. Remaining diff is register allocation and ordering: the target computes `v0 = D_800BCFAB + 1; s2 = v0` and keeps s1/s0 in the opposite order from my version.\n\nTried: try_local_repairs on that revision (call_arity, signedness, declaration_order, operand_temporary, array_index_width, local_width). Variant 1 (drop the s16 args of func_8022489C) scored 4300, worse. The batch stopped early because the project state changed. Other variants were not reported.\n\nNext step: swap the declaration order of s1 and s2 (or use `u8` for the first D_800BCFAB read) and check the s0/s1 assignment in the first loop. Also try the unaligned copy as `u16 h[2]` vs `u8 b[4]` if lwl/lwr differences remain.",
+  "by": "claude-haiku-6",
+  "created_at": 1795914979.580986,
+  "score_before": 4100,
+  "score_after": 4100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:df55bf838a9c2996f7cf6a1626292f91753abaa4eed4a87adf49c0d23cd7dd77"
  },
  {
   "function": "updatePlayerSelectMenu",
@@ -14908,7 +14917,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:adf92169d832450e90f25e108530fe1449da8441758cd2c6e8659e3507b27d6a"
  },
  {
-  "function": "func_8006B8B0",
+  "function": "spawnRacerNodes",
   "text": "Not matched. Best saved is 782 (revision 932c6fdfb0092371400c, the fence-var version). A clean rewrite without the fence temporaries (revision 1b66fa69806edc12a48b) scores 795 (94.9%). Remaining diffs in the clean version: (1) the target's `&D_800C2E64` is not materialised at the function top, it is reloaded in the loop (mine emits lui/addiu $s5 early); (2) register choice for the &D_800C2E60 base and the -0x24F constant (target $s3 for the base, mine $s2); (3) the target emits lui/addiu for D_800BFE40 and &D_800C2E64 after the loop. Frame is 0x38 in target vs 0x34 saved-ra offset in mine. Untested next step: keep `__base_D_800C2E64 = &D_800C2E64` inside the first `if` block only, so the address is not CSE'd across the loop, then re-check the register order of the two bases.",
   "by": "claude-haiku-7",
   "created_at": 1795931144.7875478,
@@ -15625,7 +15634,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
  },
  {
-  "function": "func_8006B8B0",
+  "function": "spawnRacerNodes",
   "text": "Not matched. Best local is 830 (94.7%) at revision 37d36b165ee4f103f34b; saved best 782 (fence-var version) still stands. What worked: a clean loop with three base pointers declared up front, `void **base60 = &D_800C2E60; void **base64 = &D_800C2E64; char *base40 = D_800BFE40;` (2888 -> 830). The base pointers are what makes the target hold &D_800C2E60 in $s3 across the loop. Moving the `base60` assignment after func_8006A6F4() (revision 01e3ca1eb1eceae0601f) is worse (990: it changes the base register allocation). Remaining diff in the 830 version: a single loop-exit `beqz $s0` offset (0x1200007d vs 0x12000083), i.e. one word short before the loop, plus register swaps of $s1/$s2/$s3 for the bases. Next step: take the 37d36b165ee4f103f34b base-pointer source and try adding the `D_800BE268 *0x4D0` offset as a single local `u8 idx = D_800BE268;` used in the four calls, which may remove the extra `addu` operand order and the one-word shift.",
   "by": "claude-haiku-8",
   "created_at": 1795932794.566887,
@@ -16329,7 +16338,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:19e60cff712115c4e2c4a83ac9d785283ee423cbfb5b7700f4eb68aa435e608b"
  },
  {
-  "function": "func_8006B8B0",
+  "function": "spawnRacerNodes",
   "text": "Releasing: 2 further compiles gave no gain over my 1215 (8d2b1a8fb31ae6c9bae9), and the saved best 782 is still better. The remaining gap is the base-pointer/late-materialization order described above. Next step: start from revision 37d36b165ee4f103f34b and move the base60 declaration after D_800BE268 = 0.",
   "by": "claude-haiku-3",
   "created_at": 1795933772.6653912,
@@ -17458,6 +17467,14 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a9beada3c8584ebbec356d176afd79c2657b84ea6b728471abeaf7b6f9dc57e0"
  },
  {
+  "function": "removeSlotEntry",
+  "text": "Best 3da699642c94c58eb08f at 4100 (74%). Control flow and calls match. Remaining diff is register allocation for the first D_800BCFAB read and the loop counter. Two source variants both stayed at 4100. Releasing now because the next register-only edits are small and better handled by a fresh agent with compile_variants.\nSplit the first read into `v = D_800BCFAB; s2 = v + 1;` (revision 1ccb780abe9b2dd54849).\nScore unchanged at 4100; the first read still lands in $v1/$s2, and the target's move $s2,$v0 is still missing.",
+  "by": "claude-haiku-1",
+  "created_at": 1795938280.427287,
+  "score_before": 4100,
+  "score_after": 4100
+ },
+ {
   "function": "layoutRaceHudPlayer",
   "text": "No match this session. Saved candidate 206a07a161d83a9ef8c1 (historical best 6210) does not compile as-is: `u16 func_800F1D48()` is declared with no args, then called with 2 to 4 args (conflicting-types error). It also reads `saved_reg_s0` and `var_a0_2` before setting them, and assigns a pointer from an integer, so its score is not a real baseline. My stub compile (rev 9dfc9d6913e1443ca5c1) scored 18400 (2 of 186 insns) and is not a usable start. Next step: restore saved_best and rewrite from the assembly, not from this candidate. Begin with the dispatch on `D_80096A0C->0x71` (u8) at asm lines 12 to 52. Give each arm its own explicit s0 assignment (-0x60, 0x20, or the func_800F1D48 result). Declare func_800F1D48 with its real arity before compiling.",
   "by": "claude-haiku-5",
@@ -18272,6 +18289,15 @@
   "created_at": 1795940168.892473,
   "score_before": 1955,
   "score_after": 1955
+ },
+ {
+  "function": "removeSlotEntry",
+  "text": "Stopping this session. Best stays 4100 (revision 1ccb780abe9b2dd54849). Tried: split first read `v = D_800BCFAB; s2 = v + 1` (4100, no change); `s2 = (s8)(D_800BCFAB + 1)` with s2 declared before s1 (4105, worse). The remaining diff is register allocation of the loop counter and the D_800BCFAB+1 temporary, with a missing `move $s2,$v0`. Next step: write the loop counter as a separate s32 declared before s2 so it lands in $s0, then recheck the `(s8)s2 * 5` address computation.",
+  "by": "claude-haiku-7",
+  "created_at": 1795940182.03954,
+  "score_before": 4100,
+  "score_after": 4100,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:df55bf838a9c2996f7cf6a1626292f91753abaa4eed4a87adf49c0d23cd7dd77"
  },
  {
   "function": "quickSortRange",
@@ -24525,6 +24551,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5ec4dfba2d9daff7c10d25393d6dee8e904b3998783a2722f6589d8db03b1e74"
  },
  {
+  "function": "removeSlotEntry",
+  "text": "Improved 4100 -> 3085. Best revision 507377f57b234a171cf0. Kept wins: temp `v = D_800BCFAB+1; s2 = v; compare (s8)v` (4100->3865); `u8 *base = D_80096A0C` hoisted in first loop (3865->3685); whole-struct 16-byte copy `*(Copy16 *)a3 = *(Copy16 *)a2` with `typedef struct { s32 w[4]; } Copy16;` (3685->3085). Worse: loop-increment temp (3130), Copy5 whole-struct 5-byte copy (3280). No change: declaration reorder, expanded base pointer expressions, s8 idx. Remaining ~81 diff rows are register allocation: first global in $v1 not $v0, copy-loop base $a2 not $v1, target lb vs our lbu at 0x292c, loop-end `addiu $v0,$s2,1; move $s2,$v0`.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795970397.338926,
+  "score_before": 4100,
+  "score_after": 3085,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:df55bf838a9c2996f7cf6a1626292f91753abaa4eed4a87adf49c0d23cd7dd77"
+ },
+ {
   "function": "updatePlayerSelectMenu",
   "text": "MATCHED (score 0): use `switch (D_800BBE30.b0)` with case labels in target block order 0, 2, 1; declare D_800BBE30..34 as u8 fields of one struct so GCC CSEs the address base (`sb -1($s0)`, `addiu $a0,$s0,1/2`); dereference D_80096A0C directly at each use (no cached pointer) so it reloads after calls; write case 1 as `if (D_80125590 == 0) { ...; return 1; }` with the D_800BD0A4 block after it to get `bnez`. Style: GCC 2.7.2 -O1.",
   "by": "opencode-hy4-flash-free-3",
@@ -27481,6 +27516,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e03165328c41d17bbea685b0cf916b3a4c365e39931acc6f7e1dc70c3534fc66"
  },
  {
+  "function": "removeSlotEntry",
+  "text": "Inherited 3085 -> 1525 (90.4%). Wins: switch tail to `if (v==0 || D_800BCFAB==v) result=0xD; else if (func_802252A8(...)&0xff) { func_8023E448(); goto skip; } else result=0xA; D_800BD09E=result;` gives target's single merged store; `u8 *fab = &D_800BCFAB` hoisted before second loop gives target's `lui a1; addiu a1,a1,lo; lbu v0,0(a1)`; separate `slot` pointer for the 16-byte copy block; `typedef struct { u8 w[4]; s8 b; } Copy5; *(Copy5*)(p+0x2923) = *(Copy5*)(p+0x2928);` recovers target's `lb v1,0x292c(a0); sb v1,0x2927(a0)`. Tried and worse: `s8 v` (1835), `s2 = D_800BCFAB+1` directly (2445), changing call arity (1930), `(void)&s1` (2837). No change: swapping s0/s1 roles, swapping base+offset operands, unused `vt`. Remaining ~71 diff rows are almost entirely register-allocation shifts: target initial temp in $v0 (ours $v1), target signext index in $s1 (ours $s0), target slot base in $v1 (ours $v0), target copy source $a2/dest $a3 (ours $a3/$t0), target 5-byte-copy base $a0 (ours $a2), target second-loop pointer $a1 (ours $a0). Compiler/flags are correct (search_flags and 4 other compilers all worse).",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795983157.660267,
+  "score_before": 3085,
+  "score_after": 1525,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:df55bf838a9c2996f7cf6a1626292f91753abaa4eed4a87adf49c0d23cd7dd77"
+ },
+ {
   "function": "updateRaceStopwatch",
   "text": "Under sn-n64-272-0001-as0004 or sn-n64-272-0004 (-G0 -mips3 -O1 -mgas -meb -mhard-float) the same C scores 115 instead of 275: the second func_800750F0 call's `mul.d` moves back before the jal and the delay-slot nop matches. Only the first block's FP allocation remains wrong (target $f2, ours $f12, plus target's extra `mov.d $f2,$f0` before `add.d`). >20 source/flag variants under as0004 all stayed 115, so the remaining diff is likely compiler-build-specific; try_compiler/suggest as0004 once an exact C is found.\n\nBest C (score 275, rev ebf24e3d677e2c7980c8) is correct semantics: func_800750F0(u64,u64) comparator, func_80075320(u64), half = (x&1)|(x>>1), func_80075130(f64)->s64 stored at arg0+8, tail call func_80065AD8 when D_800BD389==0. Only 7 diff rows remain. Key new evidence: the identical C scores 115 under sn-n64-272-0001-as0004 and sn-n64-272-0004 (compiler_experiments), where the second call's mul.d moves before the jal and delay-slot nop matches; only first-block FP allocation remains ($f2 target vs $f12 ours, plus target's extra mov.d before add.d). Tried without effect under as0004: declaration permutations, temp locals/prod/diff, single shared f64 var, 2.0*x vs +=, ternary, cast, s64/u64 t, extra locals, -O2, -O0-like flags, -fno-gcse/-fno-inline/-fno-peephole, -mfp64, all SN64 builds, 0006, 970404, 2.8.1, IDO. register-asm rejected as inline asm. A second agent's matching compiler-map evidence for neighbouring func_80066E04 suggests this range may be built by 0001+0004 assembler.",
   "by": "opencode-hy4-flash-free-5",
@@ -29292,6 +29336,15 @@
   "score_before": 275,
   "score_after": 275,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0d93dd8b3d7df9540b1b806dc491b50f2ad747b4bfba0e9cbe08c893c54c084a"
+ },
+ {
+  "function": "removeSlotEntry",
+  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nSaved best revision 2b8c9963d981388ae8c5 (score 1430). Replacing both `s2 = s2 + 1;` increments with `v = s2 + 1; s2 = v;` (v an s32 temp) improved 1525 -> 1440 -> 1430 and matches the target's `addiu $v0,$s2,1; move $s2,$v0; sll $v0,$v0,24` shape. A second-loop rewrite with `v = s2+1` duplicated in both if branches scored 2040 (worse). Changing callee return signatures (E448/E1F8/80058338/8022489C to s32), swapping declaration order, removing unused locals, and u8 v were tested: all neutral except u8 v (1790). Remaining diff is a systematic $v0<->$v1 and $s0<->$s1 allocation swap; no call-signature change fixes it.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795994360.545304,
+  "score_before": 1525,
+  "score_after": 1430,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:df55bf838a9c2996f7cf6a1626292f91753abaa4eed4a87adf49c0d23cd7dd77"
  },
  {
   "function": "func_800EB23C",
@@ -32247,6 +32300,15 @@
   "score_before": 15,
   "score_after": 15,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
+ },
+ {
+  "function": "removeSlotEntry",
+  "text": "Hard regalloc case: best 1430 (rev 2b8c9963), 160 target insns vs 158 ours, 71 differing rows. Target initial value D_800BCFAB+1 in $v0, ours $v1; target loop index in $s1 and *56 offset in $s0, ours swapped. Explicit `s0 = s1 * 56` patch scored identical diff (no change). search_flags/try_compiler for another profile may be needed.\nexplicit s0=s1*56 offset local: identical 1430 diff\nno instruction change",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796012460.367575,
+  "score_before": 1430,
+  "score_after": 1430,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:df55bf838a9c2996f7cf6a1626292f91753abaa4eed4a87adf49c0d23cd7dd77"
  },
  {
   "function": "updateRaceRankings",
@@ -53502,67 +53564,5 @@
   "score_before": 690,
   "score_after": 690,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:5216683d6c8dec3a3ebb5b17d13a6aa16f6a8f22d190684f61b2d2b383439082"
- },
- {
-  "function": "removeSlotEntry",
-  "text": "Best candidate revision 3da699642c94c58eb08f, score 4100 (74% match). Control flow and calls now match: two loops (shift-copy loop with 16-byte word copy, then the 0x298A decrement loop over 8 entries), the func_80058338 call, the 0xD/0xA store to D_800BD09E, and the D_80247DC8 decrement. Remaining diff is register allocation and ordering: the target computes `v0 = D_800BCFAB + 1; s2 = v0` and keeps s1/s0 in the opposite order from my version.\n\nTried: try_local_repairs on that revision (call_arity, signedness, declaration_order, operand_temporary, array_index_width, local_width). Variant 1 (drop the s16 args of func_8022489C) scored 4300, worse. The batch stopped early because the project state changed. Other variants were not reported.\n\nNext step: swap the declaration order of s1 and s2 (or use `u8` for the first D_800BCFAB read) and check the s0/s1 assignment in the first loop. Also try the unaligned copy as `u16 h[2]` vs `u8 b[4]` if lwl/lwr differences remain.",
-  "by": "claude-haiku-6",
-  "created_at": 1795914979.580986,
-  "score_before": 4100,
-  "score_after": 4100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:df55bf838a9c2996f7cf6a1626292f91753abaa4eed4a87adf49c0d23cd7dd77"
- },
- {
-  "function": "removeSlotEntry",
-  "text": "Best 3da699642c94c58eb08f at 4100 (74%). Control flow and calls match. Remaining diff is register allocation for the first D_800BCFAB read and the loop counter. Two source variants both stayed at 4100. Releasing now because the next register-only edits are small and better handled by a fresh agent with compile_variants.\nSplit the first read into `v = D_800BCFAB; s2 = v + 1;` (revision 1ccb780abe9b2dd54849).\nScore unchanged at 4100; the first read still lands in $v1/$s2, and the target's move $s2,$v0 is still missing.",
-  "by": "claude-haiku-1",
-  "created_at": 1795938280.427287,
-  "score_before": 4100,
-  "score_after": 4100
- },
- {
-  "function": "removeSlotEntry",
-  "text": "Stopping this session. Best stays 4100 (revision 1ccb780abe9b2dd54849). Tried: split first read `v = D_800BCFAB; s2 = v + 1` (4100, no change); `s2 = (s8)(D_800BCFAB + 1)` with s2 declared before s1 (4105, worse). The remaining diff is register allocation of the loop counter and the D_800BCFAB+1 temporary, with a missing `move $s2,$v0`. Next step: write the loop counter as a separate s32 declared before s2 so it lands in $s0, then recheck the `(s8)s2 * 5` address computation.",
-  "by": "claude-haiku-7",
-  "created_at": 1795940182.03954,
-  "score_before": 4100,
-  "score_after": 4100,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:df55bf838a9c2996f7cf6a1626292f91753abaa4eed4a87adf49c0d23cd7dd77"
- },
- {
-  "function": "removeSlotEntry",
-  "text": "Improved 4100 -> 3085. Best revision 507377f57b234a171cf0. Kept wins: temp `v = D_800BCFAB+1; s2 = v; compare (s8)v` (4100->3865); `u8 *base = D_80096A0C` hoisted in first loop (3865->3685); whole-struct 16-byte copy `*(Copy16 *)a3 = *(Copy16 *)a2` with `typedef struct { s32 w[4]; } Copy16;` (3685->3085). Worse: loop-increment temp (3130), Copy5 whole-struct 5-byte copy (3280). No change: declaration reorder, expanded base pointer expressions, s8 idx. Remaining ~81 diff rows are register allocation: first global in $v1 not $v0, copy-loop base $a2 not $v1, target lb vs our lbu at 0x292c, loop-end `addiu $v0,$s2,1; move $s2,$v0`.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795970397.338926,
-  "score_before": 4100,
-  "score_after": 3085,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:df55bf838a9c2996f7cf6a1626292f91753abaa4eed4a87adf49c0d23cd7dd77"
- },
- {
-  "function": "removeSlotEntry",
-  "text": "Inherited 3085 -> 1525 (90.4%). Wins: switch tail to `if (v==0 || D_800BCFAB==v) result=0xD; else if (func_802252A8(...)&0xff) { func_8023E448(); goto skip; } else result=0xA; D_800BD09E=result;` gives target's single merged store; `u8 *fab = &D_800BCFAB` hoisted before second loop gives target's `lui a1; addiu a1,a1,lo; lbu v0,0(a1)`; separate `slot` pointer for the 16-byte copy block; `typedef struct { u8 w[4]; s8 b; } Copy5; *(Copy5*)(p+0x2923) = *(Copy5*)(p+0x2928);` recovers target's `lb v1,0x292c(a0); sb v1,0x2927(a0)`. Tried and worse: `s8 v` (1835), `s2 = D_800BCFAB+1` directly (2445), changing call arity (1930), `(void)&s1` (2837). No change: swapping s0/s1 roles, swapping base+offset operands, unused `vt`. Remaining ~71 diff rows are almost entirely register-allocation shifts: target initial temp in $v0 (ours $v1), target signext index in $s1 (ours $s0), target slot base in $v1 (ours $v0), target copy source $a2/dest $a3 (ours $a3/$t0), target 5-byte-copy base $a0 (ours $a2), target second-loop pointer $a1 (ours $a0). Compiler/flags are correct (search_flags and 4 other compilers all worse).",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795983157.660267,
-  "score_before": 3085,
-  "score_after": 1525,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:df55bf838a9c2996f7cf6a1626292f91753abaa4eed4a87adf49c0d23cd7dd77"
- },
- {
-  "function": "removeSlotEntry",
-  "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nSaved best revision 2b8c9963d981388ae8c5 (score 1430). Replacing both `s2 = s2 + 1;` increments with `v = s2 + 1; s2 = v;` (v an s32 temp) improved 1525 -> 1440 -> 1430 and matches the target's `addiu $v0,$s2,1; move $s2,$v0; sll $v0,$v0,24` shape. A second-loop rewrite with `v = s2+1` duplicated in both if branches scored 2040 (worse). Changing callee return signatures (E448/E1F8/80058338/8022489C to s32), swapping declaration order, removing unused locals, and u8 v were tested: all neutral except u8 v (1790). Remaining diff is a systematic $v0<->$v1 and $s0<->$s1 allocation swap; no call-signature change fixes it.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795994360.545304,
-  "score_before": 1525,
-  "score_after": 1430,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:df55bf838a9c2996f7cf6a1626292f91753abaa4eed4a87adf49c0d23cd7dd77"
- },
- {
-  "function": "removeSlotEntry",
-  "text": "Hard regalloc case: best 1430 (rev 2b8c9963), 160 target insns vs 158 ours, 71 differing rows. Target initial value D_800BCFAB+1 in $v0, ours $v1; target loop index in $s1 and *56 offset in $s0, ours swapped. Explicit `s0 = s1 * 56` patch scored identical diff (no change). search_flags/try_compiler for another profile may be needed.\nexplicit s0=s1*56 offset local: identical 1430 diff\nno instruction change",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796012460.367575,
-  "score_before": 1430,
-  "score_after": 1430,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:df55bf838a9c2996f7cf6a1626292f91753abaa4eed4a87adf49c0d23cd7dd77"
  }
 ]

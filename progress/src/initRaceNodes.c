@@ -17,8 +17,8 @@ extern u8 racerSlotNext;
 extern char playerRacerSlot[];
 extern char racerSlots[];
 extern char markerSlots[];
-extern void *racerNodes[];
-extern s32 racerNodeCount;
+extern void *leftRacerNode[];
+extern s32 rightRacerNode;
 extern char D_E0B4118[];
 extern char D_E0B4208[];
 extern char D_E0B4460[];
@@ -73,7 +73,7 @@ void initRaceNodes(void)
         {
           __fence_node = node;
         }
-        racerNodes[0] = __fence_node;
+        leftRacerNode[0] = __fence_node;
       }
       *((s16 *) (((s8 *) node) + 0)) = -1;
       *((s16 *) (((s8 *) node) + 2)) = 0;
@@ -87,7 +87,7 @@ void initRaceNodes(void)
       }
       setRacerSlotData((racerSlotNext * 0x4D0) + racerSlots, D_E0B4208, 1);
       *((u8 *) (((s8 *) node) + 0x74)) = (u8) racerSlotNext;
-      createRacerObject(racerNodes[0], 0, 6, 0x32, (s32) racerSlotNext);
+      createRacerObject(leftRacerNode[0], 0, 6, 0x32, (s32) racerSlotNext);
       racerSlotNext += 1;
     }
     if ((*((s32 *) (((s8 *) node) + 0x10))) == 0x22)
@@ -107,5 +107,5 @@ void initRaceNodes(void)
     node = *((s32 **) (((s8 *) node) + 0x20));
   }
 
-  racerNodeCount = 0;
+  rightRacerNode = 0;
 }

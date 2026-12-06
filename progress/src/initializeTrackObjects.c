@@ -12,8 +12,8 @@ extern void *playerNode;
 extern u8 racerSlotNext;
 extern char playerRacerSlot[];
 extern char racerSlots[];
-extern void *racerNodes[];
-extern void *racerNodeCount[];
+extern void *leftRacerNode[];
+extern void *rightRacerNode[];
 extern void *D_800C2E68[];
 extern void *D_800C2E6C[];
 extern s32 D_800C2E70[];
@@ -32,16 +32,16 @@ extern char D_E0B42F8[];
     {
       do { if (((s32 *)trackObject)[4] == 0x2C)
       {
-        if (racerNodes[0] == NULL)
+        if (leftRacerNode[0] == NULL)
         {
-          racerNodes[0] = trackObject;
+          leftRacerNode[0] = trackObject;
           ((s16 *)trackObject)[0] = 0;
           ((s16 *)trackObject)[1] = 0;
           ((s16 *)trackObject)[2] = -0x2B8;
           initRacerSlotEntries((racerSlotNext * 0x4D0) + racerSlots, ((s32 *)nodeDataTable)[((s32 *)trackObject)[4]], 0, 3);
           setRacerSlotData((racerSlotNext * 0x4D0) + racerSlots, D_E0B4208, 1);
           ((u8 *)trackObject)[0x74] = racerSlotNext;
-          createRacerObject(racerNodes[0], 0x10, 0x1C, 0x10, (s32)racerSlotNext);
+          createRacerObject(leftRacerNode[0], 0x10, 0x1C, 0x10, (s32)racerSlotNext);
         }
         else
         {
@@ -58,16 +58,16 @@ extern char D_E0B42F8[];
       } } while (0);
       do { if (((s32 *)trackObject)[4] == 0x2D)
       {
-        if (racerNodeCount[0] == NULL)
+        if (rightRacerNode[0] == NULL)
         {
-          racerNodeCount[0] = trackObject;
+          rightRacerNode[0] = trackObject;
           ((s16 *)trackObject)[0] = 0;
           ((s16 *)trackObject)[1] = 0;
           ((s16 *)trackObject)[2] = -0x2B8;
           initRacerSlotEntries((racerSlotNext * 0x4D0) + racerSlots, ((s32 *)nodeDataTable)[((s32 *)trackObject)[4]], 0, 3);
           setRacerSlotData((racerSlotNext * 0x4D0) + racerSlots, D_E0B42F8, 1);
           ((u8 *)trackObject)[0x74] = racerSlotNext;
-          createRacerObject(racerNodeCount[0], 0x1D, 0x29, 0x14, (s32)racerSlotNext);
+          createRacerObject(rightRacerNode[0], 0x1D, 0x29, 0x14, (s32)racerSlotNext);
         }
         else
         {

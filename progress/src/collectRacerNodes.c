@@ -24,8 +24,8 @@ extern s32 D_800BE264;
 extern u8 racerSlotNext;
 extern char D_800BEFD0[];
 extern char racerSlots[];
-extern void *racerNodes;
-extern char racerNodeCount[];
+extern void *leftRacerNode;
+extern char rightRacerNode[];
 extern void *D_800C2E68;
 extern char D_E0B3BF0[];
 extern char D_E0B3C90[];
@@ -42,11 +42,11 @@ extern char D_E0B4530[];
     if (node != NULL) {
         do {
             if ((*(s32 *)((s8 *)node + 0x10)) == 3) {
-                racerNodes = node;
+                leftRacerNode = node;
             }
             if ((*(s32 *)((s8 *)node + 0x10)) == 0x21) {
-                if ((*(s32 **)((s8 *)racerNodeCount + 0)) == NULL) {
-                    (*(s32 **)((s8 *)racerNodeCount + 0)) = node;
+                if ((*(s32 **)((s8 *)rightRacerNode + 0)) == NULL) {
+                    (*(s32 **)((s8 *)rightRacerNode + 0)) = node;
                 } else {
                     D_800C2E68 = node;
                 }
@@ -70,14 +70,14 @@ extern char D_E0B4530[];
     if ((*(s32 *)(D_800C2E6C - 0xC)) != 0) {
         func_800D88E8((*(s32 *)(D_800C2E6C - 0xC)), 0xA, -0x64);
     }
-    if ((*(s32 * volatile *)((s8 *)racerNodeCount + 0)) != NULL) {
-        D_800BE264 = func_800D8AC0((*(s32 **)((s8 *)racerNodeCount + 0)), (*(s32 **)((s8 *)racerNodeCount + 4)), 0x12C, 0, (s32) racerSlotNext, (unsigned char)(racerSlotNext + 1));
-        node = (*(s32 **)((s8 *)racerNodeCount + 0));
+    if ((*(s32 * volatile *)((s8 *)rightRacerNode + 0)) != NULL) {
+        D_800BE264 = func_800D8AC0((*(s32 **)((s8 *)rightRacerNode + 0)), (*(s32 **)((s8 *)rightRacerNode + 4)), 0x12C, 0, (s32) racerSlotNext, (unsigned char)(racerSlotNext + 1));
+        node = (*(s32 **)((s8 *)rightRacerNode + 0));
         initRacerSlotEntries((racerSlotNext * 0x4D0) + racerSlots, *(s32 *)(((*(s32 *)((s8 *)node + 0x10)) * 4) + nodeDataTable), 0, 2);
         setRacerSlotData((racerSlotNext * 0x4D0) + racerSlots, D_E0B3BF0, 0);
         (*(u8 *)((s8 *)node + 0x74)) = (u8) racerSlotNext;
         racerSlotNext += 1;
-        node = (*(s32 **)((s8 *)racerNodeCount + 4));
+        node = (*(s32 **)((s8 *)rightRacerNode + 4));
         initRacerSlotEntries((racerSlotNext * 0x4D0) + racerSlots, *(s32 *)(((*(s32 *)((s8 *)node + 0x10)) * 4) + nodeDataTable), 0, 2);
         setRacerSlotData((racerSlotNext * 0x4D0) + racerSlots, D_E0B3C90, 0);
         (*(u8 *)((s8 *)node + 0x74)) = (u8) racerSlotNext;

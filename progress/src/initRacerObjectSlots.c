@@ -15,8 +15,8 @@ extern u8 racerSlotNext;
 extern char playerRacerSlot[];
 extern char racerSlots[];
 extern char markerSlots[];
-extern void *racerNodes[];
-extern void *racerNodeCount[];
+extern void *leftRacerNode[];
+extern void *rightRacerNode[];
 extern s32 D_800C2E68[];
 extern char D_E0B3EC8[];
 extern char D_E0B42F8[];
@@ -36,24 +36,24 @@ extern char D_E0B4460[];
     node = collisionNodeList;
     while (node != NULL) {
         if (*(s32 *)((s8 *)node + 0x10) == 0x13) {
-            racerNodes[0] = node;
+            leftRacerNode[0] = node;
             *(s16 *)((s8 *)node + 0) = 0;
             *(s16 *)((s8 *)node + 2) = 0;
             *(s16 *)((s8 *)node + 4) = 0x1D7;
             initPlayerSlotEntries(playerRacerSlot, *(s32 *)((*(s32 *)((s8 *)node + 0x10)) * 4 + nodeDataTable), 0, 0xB);
             setPlayerSlotData(playerRacerSlot, D_E0B3EC8, 0);
             *(u8 *)((s8 *)node + 0x74) = 0xFA;
-            func_800D7AB8(racerNodes[0], 0, 0x11);
+            func_800D7AB8(leftRacerNode[0], 0, 0x11);
         }
         if (*(s32 *)((s8 *)node + 0x10) == 0x2D) {
-            racerNodeCount[0] = node;
+            rightRacerNode[0] = node;
             *(s16 *)((s8 *)node + 0) = 0;
             *(s16 *)((s8 *)node + 2) = 0;
             *(s16 *)((s8 *)node + 4) = 0;
             initRacerSlotEntries(racerSlotNext * 0x4D0 + racerSlots, *(s32 *)((*(s32 *)((s8 *)node + 0x10)) * 4 + nodeDataTable), 0, 3);
             setRacerSlotData(racerSlotNext * 0x4D0 + racerSlots, D_E0B42F8, 1);
             *(u8 *)((s8 *)node + 0x74) = racerSlotNext;
-            createRacerObject(racerNodeCount[0], 0x12, 0x18, 0x32, (s32) racerSlotNext);
+            createRacerObject(rightRacerNode[0], 0x12, 0x18, 0x32, (s32) racerSlotNext);
             racerSlotNext += 1;
         }
         if (*(s32 *)((s8 *)node + 0x10) == 0x22) {

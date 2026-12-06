@@ -208,11 +208,10 @@ block_24:
         goto block_129;
     case 9: {
         s32 old_selection = D_800BBE38;
-        if ((temp_s0 & 0x200) || (var_v0_5 = temp_s0 & 0x100, ((temp_s1 & 4) != 0))) {
+        if ((temp_s0 & 0x200) || (temp_s1 & 4)) {
             M2C_FIELD(&D_800BBE38, s32 *, 0) -= 1;
-            var_v0_5 = temp_s0 & 0x100;
         }
-        if ((var_v0_5 != 0) || (temp_s1 & 8)) {
+        if ((temp_s0 & 0x100) || (temp_s1 & 8)) {
             M2C_FIELD(&D_800BBE38, s32 *, 0) += 1;
         }
         if (M2C_FIELD(&D_800BBE38, s32 *, 0) < 0) {
@@ -253,11 +252,10 @@ transition_10:
         goto block_129;
     case 16: {
         s32 old_selection = D_800BBE38;
-        if ((temp_s0 & 0x200) || (var_v0_7 = temp_s0 & 0x100, ((temp_s1 & 4) != 0))) {
+        if ((temp_s0 & 0x200) || (temp_s1 & 4)) {
             M2C_FIELD(&D_800BBE38, s32 *, 0) -= 1;
-            var_v0_7 = temp_s0 & 0x100;
         }
-        if ((var_v0_7 != 0) || (temp_s1 & 8)) {
+        if ((temp_s0 & 0x100) || (temp_s1 & 8)) {
             M2C_FIELD(&D_800BBE38, s32 *, 0) += 1;
         }
         if (M2C_FIELD(&D_800BBE38, s32 *, 0) < 0) {

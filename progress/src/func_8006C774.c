@@ -21,7 +21,7 @@ extern s8 D_800BE259;
 extern void *D_800BE25C;
 extern s16 D_800BE260;
 extern char racerSlots[];
-extern s32 racerNodes;
+extern s32 leftRacerNode;
 extern char D_E0B47B0[];
 
 void func_8006C774(void) {
@@ -47,5 +47,5 @@ void func_8006C774(void) {
             var_s2 = M2C_FIELD(var_s2, s32 **, 0x20);
         } while (var_s2 != NULL);
     }
-    racerNodes = 0;
+    leftRacerNode = 0;
 }

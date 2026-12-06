@@ -26,8 +26,8 @@ extern u8 D_800BE257;
 extern u8 racerSlotNext;
 extern char D_800BEFD0[];
 extern char racerSlots[];
-extern void *racerNodes;
-extern s32 racerNodeCount;
+extern void *leftRacerNode;
+extern s32 rightRacerNode;
 extern char D_E0B4530[];
 extern char D_E0B4880[];
 
@@ -43,7 +43,7 @@ void func_8006BF38(void) {
     if (var_s2 != NULL) {
         do {
             if (M2C_FIELD(var_s2, s32 *, 0x10) == 3) {
-                racerNodes = var_s2;
+                leftRacerNode = var_s2;
             }
             if (M2C_FIELD(var_s2, s32 *, 0x10) == 0x2C) {
                 initRacerSlotEntries((racerSlotNext * 0x4D0) + racerSlots, M2C_FIELD(nodeDataTable, s32 *, 0xB0), 0, 2);
@@ -65,10 +65,10 @@ void func_8006BF38(void) {
             var_s2 = M2C_FIELD(var_s2, s32 **, 0x20);
         } while (var_s2 != NULL);
     }
-    if (racerNodes != NULL) {
-        func_800D88E8(racerNodes, 0xA, -0x64);
+    if (leftRacerNode != NULL) {
+        func_800D88E8(leftRacerNode, 0xA, -0x64);
     }
-    racerNodeCount = 0;
+    rightRacerNode = 0;
     func_800D9840(0, 0xB, 0xFFD8);
     func_800D9840(5, 0xB, 0);
     func_800D9840(3, 9, 0xFFEC);

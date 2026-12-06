@@ -4,7 +4,7 @@ s32 initRacerObjectSlots();
 s32 initRaceNodes();
 s32 func_8006B2F0();
 s32 initializeTrackObjects();
-s32 func_8006B8B0();
+s32 spawnRacerNodes();
 s32 initRacerSlots();
 s32 func_8006BE2C();
 s32 func_8006BF38();
@@ -17,7 +17,7 @@ extern char markerActive[];
 extern char racerSlotUsed[];
 extern s8 D_800BE256;
 extern s8 D_800BE258;
-extern char racerNodes[];
+extern char leftRacerNode[];
 
 void func_8006C87C(s32 arg0) {
     char *base;
@@ -35,7 +35,7 @@ void func_8006C87C(s32 arg0) {
         i++;
     } while ((u8) i < 3);
     i = 0;
-    base = racerNodes;
+    base = leftRacerNode;
     do {
         *(s32 *) (base + (u8) i * 4) = 0;
         i++;
@@ -62,7 +62,7 @@ void func_8006C87C(s32 arg0) {
         initializeTrackObjects();
         return;
     case 0x11:
-        func_8006B8B0();
+        spawnRacerNodes();
         return;
     case 0x1F:
         func_8006BE2C();

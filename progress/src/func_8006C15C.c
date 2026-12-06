@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 
-extern int racerNodeCount;
+extern int rightRacerNode;
 s32 func_800D88E8();
 s32 initRacerSlotEntries();
 s32 setRacerSlotData();
@@ -25,7 +25,7 @@ extern u8 D_800BE257;
 extern u8 racerSlotNext;
 extern char D_800BEFD0[];
 extern char racerSlots[];
-extern void *racerNodes;
+extern void *leftRacerNode;
 extern char D_E0B4530[];
 extern char D_E0B4880[];
 
@@ -40,7 +40,7 @@ void func_8006C15C(void) {
     if (var_s2 != NULL) {
         do {
             if ((*(s32 *)((s8 *)var_s2 + 0x10)) == 3) {
-                racerNodes = var_s2;
+                leftRacerNode = var_s2;
             }
             if ((*(s32 *)((s8 *)var_s2 + 0x10)) == 0x2C) {
                 initRacerSlotEntries((racerSlotNext * 0x4D0) + racerSlots, (*(s32 *)((s8 *)nodeDataTable + 0xB0)), 0, 2);
@@ -62,8 +62,8 @@ void func_8006C15C(void) {
             var_s2 = (*(s32 **)((s8 *)var_s2 + 0x20));
         } while (var_s2 != NULL);
     }
-    *(s32 *)&racerNodeCount = 0;
-    if ((*(s32 *)((s8 *)&racerNodeCount + (-4))) != 0) {
-        func_800D88E8((*(s32 *)((s8 *)&racerNodeCount + (-4))), 0xA, -0x64);
+    *(s32 *)&rightRacerNode = 0;
+    if ((*(s32 *)((s8 *)&rightRacerNode + (-4))) != 0) {
+        func_800D88E8((*(s32 *)((s8 *)&rightRacerNode + (-4))), 0xA, -0x64);
     }
 }
