@@ -17,9 +17,9 @@ s32 alFilterInit();
 extern s32 alMainBusPull;
 extern s32 func_8008E6F0;
 
-void alMainBusNew(void *arg0, s32 arg1, s32 arg2) {
-    alFilterInit(arg0, &alMainBusPull, &func_8008E6F0, 7);
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
-    M2C_FIELD(arg0, s32 *, 0x18) = arg2;
-    M2C_FIELD(arg0, s32 *, 0x1C) = arg1;
+/* Initializes a new main audio bus: runs the filter setup on it, clears its word at 0x14, and stores the two parameters at 0x18 and 0x1C. */ void alMainBusNew(void *bus, s32 busType, s32 busId) {
+    alFilterInit(bus, &alMainBusPull, &func_8008E6F0, 7);
+    M2C_FIELD(bus, s32 *, 0x14) = 0;
+    M2C_FIELD(bus, s32 *, 0x18) = busId;
+    M2C_FIELD(bus, s32 *, 0x1C) = busType;
 }
