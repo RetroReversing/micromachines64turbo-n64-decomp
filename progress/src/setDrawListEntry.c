@@ -3,8 +3,8 @@ extern u8 drawListFreeHint;
 extern u8 drawListCount;
 extern char drawListEntries[];
 
-void setDrawListEntry(s8 arg0, s32 arg1) {
-    *(drawListEntries + ((arg1 & 0xFF) * 8)) = arg0;
+/* Stores a byte in the draw list entry at the given slot (8 bytes per entry) and bumps the list count and free hint. */ void setDrawListEntry(s8 value, s32 slot) {
+    *(drawListEntries + ((slot & 0xFF) * 8)) = value;
     drawListCount += 1;
     drawListFreeHint += 1;
 }
