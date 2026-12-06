@@ -19,7 +19,7 @@ extern f32 m2c_fbits;
 u16 remapCharCode(u16);                             /* extern */
 void *createTrackMarkerObject(u16, s16 *, s16 *, s16 *);      /* extern */
 s32 readLittleEndianBytes(u8 *, s32);                  /* extern */
-M2C_UNK func_800477C8(s16 *, u8 *, M2C_UNK);        /* extern */
+M2C_UNK copyStreamBytes(s16 *, u8 *, M2C_UNK);        /* extern */
 s32 allocRecordGrid(s32, s32);                        /* extern */
 M2C_UNK initTrackObject(M2C_UNK, u16 *, s16 *);       /* extern */
 M2C_UNK addMissileTrackEntry(u16, s16 *, s16 *);           /* extern */
@@ -238,10 +238,10 @@ second_next:
 second_byte:
     *var_v1_2 = *var_s2++;
     if (*var_v1_2) goto second_next;
-    func_800477C8(&sp10, var_s2, 2);
+    copyStreamBytes(&sp10, var_s2, 2);
     sp10 = readLittleEndianBytes(&sp10, 2);
     var_s2 += 2;
-    func_800477C8(&sp12, var_s2, 2);
+    copyStreamBytes(&sp12, var_s2, 2);
     sp12 = readLittleEndianBytes(&sp12, 2);
     var_s2 += 2;
     temp_s2_2 = var_s2;
@@ -251,7 +251,7 @@ second_byte:
     if (gElevationAngle == -1) {
         gElevationAngle = (s32) sp12;
     }
-    func_800477C8(&sp14, temp_s2_2, 1);
+    copyStreamBytes(&sp14, temp_s2_2, 1);
     sp14 = readLittleEndianBytes(&sp14, 1);
     if ((u8) sp14 != 0) {
         D_800AD1D6 = 1;
@@ -260,7 +260,7 @@ second_byte:
         D_800AD1D6 = 0;
         var_s2_2 = temp_s2_2 + 1;
     }
-    func_800477C8(&sp16, var_s2_2, 2);
+    copyStreamBytes(&sp16, var_s2_2, 2);
     sp16 = readLittleEndianBytes(&sp16, 2);
     sp36 = 0;
     var_s2_3 = var_s2_2 + 2;
@@ -270,7 +270,7 @@ second_byte:
         sp4C = &sp1D;
         do {
             var_s4 = func_8012D90C();
-            func_800477C8(&sp18, var_s2_3, 2);
+            copyStreamBytes(&sp18, var_s2_3, 2);
             temp_v0 = readLittleEndianBytes(&sp18, 2);
             sp18 = temp_v0;
             M2C_FIELD(var_s4, s16 *, 0xB8) = temp_v0;
@@ -282,31 +282,31 @@ room_next:
 room_byte:
             *var_v1_3 = *var_s2_5++;
             if (*var_v1_3) goto room_next;
-            func_800477C8(var_s4, var_s2_5, 8);
+            copyStreamBytes(var_s4, var_s2_5, 8);
             M2C_FIELD(var_s4, s16 *, 0) = readLittleEndianBytes(var_s4, 2);
             M2C_FIELD(var_s4, s16 *, 2) = readLittleEndianBytes(var_s4 + 2, 2);
             M2C_FIELD(var_s4, s16 *, 4) = readLittleEndianBytes(var_s4 + 4, 2);
             var_s2_5 += 8;
             temp_s0 = var_s4 + 8;
-            func_800477C8(temp_s0, var_s2_5, 8);
+            copyStreamBytes(temp_s0, var_s2_5, 8);
             M2C_FIELD(var_s4, s16 *, 8) = readLittleEndianBytes(temp_s0, 2);
             M2C_FIELD(var_s4, s16 *, 0xA) = readLittleEndianBytes(var_s4 + 0xA, 2);
             M2C_FIELD(var_s4, s16 *, 0xC) = readLittleEndianBytes(var_s4 + 0xC, 2);
             var_s2_5 += 8;
             temp_s0_2 = var_s4 + 0x78;
-            func_800477C8(temp_s0_2, var_s2_5, 2);
+            copyStreamBytes(temp_s0_2, var_s2_5, 2);
             M2C_FIELD(var_s4, s32 *, 0x78) = readLittleEndianBytes(temp_s0_2, 2);
             var_s2_5 += 2;
             temp_s0_2 = var_s4 + 0x7C;
-            func_800477C8(temp_s0_2, var_s2_5, 2);
+            copyStreamBytes(temp_s0_2, var_s2_5, 2);
             M2C_FIELD(var_s4, s32 *, 0x7C) = readLittleEndianBytes(temp_s0_2, 2);
             var_s2_5 += 2;
             temp_s0_2 = var_s4 + 0x80;
-            func_800477C8(temp_s0_2, var_s2_5, 2);
+            copyStreamBytes(temp_s0_2, var_s2_5, 2);
             M2C_FIELD(var_s4, s32 *, 0x80) = readLittleEndianBytes(temp_s0_2, 2);
             var_s2_5 += 2;
             temp_s0_2 = var_s4 + 0x84;
-            func_800477C8(temp_s0_2, var_s2_5, 2);
+            copyStreamBytes(temp_s0_2, var_s2_5, 2);
             M2C_FIELD(var_s4, s32 *, 0x84) = readLittleEndianBytes(temp_s0_2, 2);
             var_s2_5 += 2;
             temp_s7 = M2C_FIELD(var_s4, s32 *, 0x78);
@@ -319,10 +319,10 @@ room_byte:
                     if (temp_s5 > 0) {
                         do {
                             temp_s0_6 = (var_s1 + (var_s3 * temp_s5)) * 0x14;
-                            func_800477C8(temp_s0_6 + M2C_FIELD(var_s4, s32 *, 0x98), var_s2_5, 2);
+                            copyStreamBytes(temp_s0_6 + M2C_FIELD(var_s4, s32 *, 0x98), var_s2_5, 2);
                             *(s16 *)(temp_s0_6 + M2C_FIELD(var_s4, s32 *, 0x98)) = readLittleEndianBytes(temp_s0_6 + M2C_FIELD(var_s4, s32 *, 0x98), 2);
                             temp_s2_8 = var_s2_5 + 2;
-                            func_800477C8(temp_s0_6 + M2C_FIELD(var_s4, s32 *, 0x98) + 2, temp_s2_8, 2);
+                            copyStreamBytes(temp_s0_6 + M2C_FIELD(var_s4, s32 *, 0x98) + 2, temp_s2_8, 2);
                             M2C_FIELD((temp_s0_6 + M2C_FIELD(var_s4, s32 *, 0x98)), s16 *, 2) = readLittleEndianBytes(temp_s0_6 + M2C_FIELD(var_s4, s32 *, 0x98) + 2, 2);
                             var_s1 += 1;
                             var_s2_5 = temp_s2_8 + 2;
@@ -332,27 +332,27 @@ room_byte:
                 } while (var_s3 < temp_s7);
             }
             temp_s0_7 = var_s4 + 0xA4;
-            func_800477C8(temp_s0_7, var_s2_5, 2);
+            copyStreamBytes(temp_s0_7, var_s2_5, 2);
             M2C_FIELD(var_s4, s16 *, 0xA4) = readLittleEndianBytes(temp_s0_7, 2);
             temp_s2_9 = var_s2_5 + 2;
             temp_s0_8 = var_s4 + 0xA6;
-            func_800477C8(temp_s0_8, temp_s2_9, 2);
+            copyStreamBytes(temp_s0_8, temp_s2_9, 2);
             M2C_FIELD(var_s4, s16 *, 0xA6) = readLittleEndianBytes(temp_s0_8, 2);
             temp_s2_10 = temp_s2_9 + 2;
             temp_s0_9 = var_s4 + 0xA8;
-            func_800477C8(temp_s0_9, temp_s2_10, 2);
+            copyStreamBytes(temp_s0_9, temp_s2_10, 2);
             M2C_FIELD(var_s4, s16 *, 0xA8) = readLittleEndianBytes(temp_s0_9, 2);
             temp_s2_11 = temp_s2_10 + 2;
             temp_s0_10 = var_s4 + 0xAC;
-            func_800477C8(temp_s0_10, temp_s2_11, 2);
+            copyStreamBytes(temp_s0_10, temp_s2_11, 2);
             M2C_FIELD(var_s4, s16 *, 0xAC) = readLittleEndianBytes(temp_s0_10, 2);
             temp_s2_12 = temp_s2_11 + 2;
-            func_800477C8(&sp1A, temp_s2_12, 1);
+            copyStreamBytes(&sp1A, temp_s2_12, 1);
             sp1A = readLittleEndianBytes(&sp1A, 1);
             temp_s2_13 = temp_s2_12 + 1;
             M2C_FIELD(var_s4, s16 *, 0xB2) = (s16) (u8) sp1A;
             temp_s0_11 = var_s4 + 0xB4;
-            func_800477C8(temp_s0_11, temp_s2_13, 2);
+            copyStreamBytes(temp_s0_11, temp_s2_13, 2);
             M2C_FIELD(var_s4, s16 *, 0xB4) = readLittleEndianBytes(temp_s0_11, 2);
             M2C_FIELD(var_s4, s32 *, 0xBC) = 0;
             var_s2_6 = temp_s2_13 + 2;
@@ -372,27 +372,27 @@ room_byte:
                         if (temp_s5 > 0) {
                             do {
                                 temp_s0_12 = (var_s1_2 + (var_s3_2 * temp_s5)) * 0xA;
-                                func_800477C8(temp_s0_12 + M2C_FIELD(var_s4, s32 *, 0x9C), var_s2_6, 2);
+                                copyStreamBytes(temp_s0_12 + M2C_FIELD(var_s4, s32 *, 0x9C), var_s2_6, 2);
                                 *(s16 *)(temp_s0_12 + M2C_FIELD(var_s4, s32 *, 0x9C)) = readLittleEndianBytes(temp_s0_12 + M2C_FIELD(var_s4, s32 *, 0x9C), 2);
                                 temp_s2_14 = var_s2_6 + 2;
-                                func_800477C8(temp_s0_12 + M2C_FIELD(var_s4, s32 *, 0x9C) + 6, temp_s2_14, 1);
+                                copyStreamBytes(temp_s0_12 + M2C_FIELD(var_s4, s32 *, 0x9C) + 6, temp_s2_14, 1);
                                 M2C_FIELD((temp_s0_12 + M2C_FIELD(var_s4, s32 *, 0x9C)), s8 *, 6) = readLittleEndianBytes(temp_s0_12 + M2C_FIELD(var_s4, s32 *, 0x9C) + 6, 1);
                                 temp_s2_15 = temp_s2_14 + 1;
-                                func_800477C8(temp_s0_12 + M2C_FIELD(var_s4, s32 *, 0x9C) + 7, temp_s2_15, 1);
+                                copyStreamBytes(temp_s0_12 + M2C_FIELD(var_s4, s32 *, 0x9C) + 7, temp_s2_15, 1);
                                 M2C_FIELD((temp_s0_12 + M2C_FIELD(var_s4, s32 *, 0x9C)), s8 *, 7) = readLittleEndianBytes(temp_s0_12 + M2C_FIELD(var_s4, s32 *, 0x9C) + 7, 1);
                                 temp_s2_16 = temp_s2_15 + 1;
-                                func_800477C8(temp_s0_12 + M2C_FIELD(var_s4, s32 *, 0x9C) + 8, temp_s2_16, 1);
+                                copyStreamBytes(temp_s0_12 + M2C_FIELD(var_s4, s32 *, 0x9C) + 8, temp_s2_16, 1);
                                 M2C_FIELD((temp_s0_12 + M2C_FIELD(var_s4, s32 *, 0x9C)), s8 *, 8) = readLittleEndianBytes(temp_s0_12 + M2C_FIELD(var_s4, s32 *, 0x9C) + 8, 1);
                                 temp_s2_17 = temp_s2_16 + 1;
-                                func_800477C8(sp3C, temp_s2_17, 1);
+                                copyStreamBytes(sp3C, temp_s2_17, 1);
                                 sp1B = readLittleEndianBytes(sp3C, 1);
                                 temp_s2_18 = temp_s2_17 + 1;
                                 M2C_FIELD((temp_s0_12 + M2C_FIELD(var_s4, s32 *, 0x9C)), s16 *, 4) = (s16) (u8) sp1B;
-                                func_800477C8(sp44, temp_s2_18, 1);
+                                copyStreamBytes(sp44, temp_s2_18, 1);
                                 sp1C = readLittleEndianBytes(sp44, 1);
                                 temp_s2_19 = temp_s2_18 + 1;
                                 M2C_FIELD((temp_s0_12 + M2C_FIELD(var_s4, s32 *, 0x9C)), s16 *, 2) = (s16) (u8) sp1C;
-                                func_800477C8(sp4C, temp_s2_19, 1);
+                                copyStreamBytes(sp4C, temp_s2_19, 1);
                                 temp_v0_2 = readLittleEndianBytes(sp4C, 1);
                                 sp1D = temp_v0_2;
                                 M2C_FIELD((temp_s0_12 + M2C_FIELD(var_s4, s32 *, 0x9C)), s8 *, 9) = temp_v0_2;
@@ -405,7 +405,7 @@ room_byte:
                 }
                 var_s0 = var_s4 + 0xB6;
             }
-            func_800477C8(var_s0, var_s2_6, 2);
+            copyStreamBytes(var_s0, var_s2_6, 2);
             M2C_FIELD(var_s4, s16 *, 0xB6) = readLittleEndianBytes(var_s0, 2);
             var_s2_7 = var_s2_6 + 2;
             var_s3_3 = 0;
@@ -413,17 +413,17 @@ room_byte:
                 u16 *pos = &D_800B2D14;
                 u16 *id = (u16 *)(slots.bytes + sizeof(slots.bytes));
                 do {
-                    func_800477C8(&D_800B2D08, var_s2_7, 8);
+                    copyStreamBytes(&D_800B2D08, var_s2_7, 8);
                     D_800B2D08 = readLittleEndianBytes(&D_800B2D08, 2);
                     D_800B2D0A = readLittleEndianBytes(&D_800B2D08 + 1, 2);
                     D_800B2D0C = readLittleEndianBytes(&D_800B2D08 + 2, 2);
                     temp_s2_20 = var_s2_7 + 8;
-                    func_800477C8(&D_800B2D10, temp_s2_20, 8);
+                    copyStreamBytes(&D_800B2D10, temp_s2_20, 8);
                     M2C_FIELD(&D_800B2D10, s16 *, 0) = readLittleEndianBytes(&D_800B2D10, 2);
                     M2C_FIELD(&D_800B2D10, s16 *, 2) = readLittleEndianBytes((s8 *)&D_800B2D10 + 2, 2);
                     M2C_FIELD(&D_800B2D10, s16 *, 4) = readLittleEndianBytes((s8 *)&D_800B2D10 + 4, 2);
                     temp_s2_21 = temp_s2_20 + 8;
-                    func_800477C8(&unksp1E, temp_s2_21, 2);
+                    copyStreamBytes(&unksp1E, temp_s2_21, 2);
                     unksp1E = readLittleEndianBytes(&unksp1E, 2);
                     temp_s2_22 = temp_s2_21 + 2;
                     if (raceHudPage == 0xD) {
@@ -449,15 +449,15 @@ block_45:
                         *((u8 *)&D_80202840 + unksp1E) = 0;
                         temp_v0_3 = createTrackMarkerObject(unksp1E, &D_800B2D08, &D_800B2D10, var_s4);
                         temp_s0_13 = temp_v0_3 + 0x72;
-                        func_800477C8(temp_s0_13, temp_s2_22, 1);
+                        copyStreamBytes(temp_s0_13, temp_s2_22, 1);
                         M2C_FIELD(temp_v0_3, s8 *, 0x72) = readLittleEndianBytes(temp_s0_13, 1);
                         temp_s2_23 = temp_s2_22 + 1;
                         temp_s0_14 = temp_v0_3 + 0x73;
-                        func_800477C8(temp_s0_14, temp_s2_23, 1);
+                        copyStreamBytes(temp_s0_14, temp_s2_23, 1);
                         M2C_FIELD(temp_v0_3, s8 *, 0x73) = readLittleEndianBytes(temp_s0_14, 1);
                         temp_s2_24 = temp_s2_23 + 1;
                         temp_s0_15 = temp_v0_3 + 0x6C;
-                        func_800477C8(temp_s0_15, temp_s2_24, 2);
+                        copyStreamBytes(temp_s0_15, temp_s2_24, 2);
                         M2C_FIELD(temp_v0_3, s16 *, 0x6C) = readLittleEndianBytes(temp_s0_15, 2);
                         var_s2_7 = temp_s2_24 + 2;
                         if (((unksp1E == 0x34) | (unksp1E == 0x2C)) != 0) {
@@ -482,19 +482,19 @@ next_object:
                     var_s3_3 += 1;
                 } while (var_s3_3 < (s32) (u16) M2C_FIELD(var_s4, s16 *, 0xB6));
             }
-            func_800477C8(&sp20, var_s2_7, 2);
+            copyStreamBytes(&sp20, var_s2_7, 2);
             sp20 = readLittleEndianBytes(&sp20, 2);
             var_s2_3 = var_s2_7 + 2;
             var_s3_4 = 0;
             if (var_s3_4 < (s32)(u16)sp20) {
                 do {
-                    func_800477C8(&sp22, var_s2_3, 2);
+                    copyStreamBytes(&sp22, var_s2_3, 2);
                     sp22 = readLittleEndianBytes(&sp22, 2);
                     temp_s2_25 = var_s2_3 + 2;
-                    func_800477C8(&sp24, temp_s2_25, 2);
+                    copyStreamBytes(&sp24, temp_s2_25, 2);
                     sp24 = readLittleEndianBytes(&sp24, 2);
                     temp_s2_26 = temp_s2_25 + 2;
-                    func_800477C8(&D_800B2D10, temp_s2_26, 8);
+                    copyStreamBytes(&D_800B2D10, temp_s2_26, 8);
                     M2C_FIELD(&D_800B2D10, s16 *, 0) = readLittleEndianBytes(&D_800B2D10, 2);
                     M2C_FIELD(&D_800B2D10, s16 *, 2) = readLittleEndianBytes((s8 *)&D_800B2D10 + 2, 2);
                     M2C_FIELD(&D_800B2D10, s16 *, 4) = readLittleEndianBytes(&D_800B2D10 + 2, 2);
@@ -506,18 +506,18 @@ next_object:
             sp36 += 1;
         } while (sp36 < (u16) sp16);
     }
-    func_800477C8(&D_800B31B4, var_s2_3, 2);
+    copyStreamBytes(&D_800B31B4, var_s2_3, 2);
     D_800B31B4 = readLittleEndianBytes(&D_800B31B4, 2);
     var_s2_8 = var_s2_3 + 2;
     temp_v0_4 = (u16) D_800B31B4;
     var_s3_5 = 0;
     if (var_s3_5 < (s32)(u16)D_800B31B4) {
         do {
-            func_800477C8(&sp1B, var_s2_8, 1);
+            copyStreamBytes(&sp1B, var_s2_8, 1);
             temp_s2_27 = var_s2_8 + 1;
             temp_s0_16 = var_s3_5 * 4;
             *((u16 *)((s8 *)&racerSegmentRanges + temp_s0_16)) = (s16) (u8) sp1B;
-            func_800477C8(&sp1B, temp_s2_27, 1);
+            copyStreamBytes(&sp1B, temp_s2_27, 1);
             *((u16 *)((s8 *)&gRacerSegmentEnds + temp_s0_16)) = (s16) (u8) sp1B;
             var_s3_5 += 1;
             var_s2_8 = temp_s2_27 + 1;
@@ -557,7 +557,7 @@ next_object:
     *((u16 *)((s8 *)&racerSegmentRanges + temp_v0_5)) = 0xFFFF;
     *((u16 *)((s8 *)&gRacerSegmentEnds + temp_v0_5)) = 0xFFFF;
     D_800B31B4 = (u16) D_800B31B4 + 1;
-    func_800477C8(&sp26, var_s2_8, 2);
+    copyStreamBytes(&sp26, var_s2_8, 2);
     sp26 = readLittleEndianBytes(&sp26, 2);
     var_s2_9 = var_s2_8 + 2;
     var_s1_3 = 0;
@@ -569,7 +569,7 @@ next_object:
             row = (u8 *)&surfaceCellMap + temp_s5_2;
 loop_79:
             temp_s0_17 = (temp_s5_2 + (u8 *)&surfaceCellMap) + var_s3_7;
-            func_800477C8(temp_s0_17, var_s2_9, 1);
+            copyStreamBytes(temp_s0_17, var_s2_9, 1);
             row[var_s3_7] = readLittleEndianBytes(temp_s0_17, 1);
             var_s3_7 += 1;
             var_s2_9 += 1;
@@ -579,7 +579,7 @@ loop_79:
             var_s1_3 += 1;
         } while (var_s1_3 < (s32) (u16) sp26);
     }
-    func_800477C8(&sp28, var_s2_9, 2);
+    copyStreamBytes(&sp28, var_s2_9, 2);
     sp28 = readLittleEndianBytes(&sp28, 2);
     var_s2_10 = var_s2_9 + 2;
     var_s3_8 = 0;
@@ -587,15 +587,15 @@ loop_79:
         do {
             temp_s0_18 = var_s3_8 * 6;
             temp_s1 = (s16 *)(temp_s0_18 + (u8 *)&recordDestTable);
-            func_800477C8(temp_s1, var_s2_10, 2);
+            copyStreamBytes(temp_s1, var_s2_10, 2);
             *((s16 *)((s8 *)&recordDestTable + temp_s0_18)) = readLittleEndianBytes(temp_s1, 2);
             temp_s2_28 = var_s2_10 + 2;
             temp_s1_2 = (s16 *)(temp_s0_18 + (u8 *)&D_8012502A);
-            func_800477C8(temp_s1_2, temp_s2_28, 2);
+            copyStreamBytes(temp_s1_2, temp_s2_28, 2);
             *((s16 *)((s8 *)&D_8012502A + temp_s0_18)) = readLittleEndianBytes(temp_s1_2, 2);
             temp_s2_29 = temp_s2_28 + 2;
             temp_s1_3 = (s16 *)(temp_s0_18 + (u8 *)&D_8012502C);
-            func_800477C8(temp_s1_3, temp_s2_29, 2);
+            copyStreamBytes(temp_s1_3, temp_s2_29, 2);
             *((s16 *)((s8 *)&D_8012502C + temp_s0_18)) = readLittleEndianBytes(temp_s1_3, 2);
             var_s3_8 += 1;
             var_s2_10 = temp_s2_29 + 2;
@@ -605,7 +605,7 @@ loop_79:
     M2C_FIELD(&D_8012509A, s16 *, 2) = 0x190;
     M2C_FIELD(&D_8012509A, s16 *, 4) = 0x2BC;
     D_80125024 = 0x200;
-    func_800477C8(&sp2A, var_s2_10, 2);
+    copyStreamBytes(&sp2A, var_s2_10, 2);
     sp2A = readLittleEndianBytes(&sp2A, 2);
     var_s2_11 = var_s2_10 + 2;
     var_s1_4 = 0;
@@ -617,7 +617,7 @@ loop_79:
             row = (u8 *)&trackTileMap + temp_s5_3;
 loop_87:
             temp_s0_19 = (temp_s5_3 + (u8 *)&trackTileMap) + var_s3_9;
-            func_800477C8(temp_s0_19, var_s2_11, 1);
+            copyStreamBytes(temp_s0_19, var_s2_11, 1);
             row[var_s3_9] = readLittleEndianBytes(temp_s0_19, 1);
             var_s3_9 += 1;
             var_s2_11 += 1;

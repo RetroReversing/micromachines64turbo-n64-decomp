@@ -4,7 +4,7 @@ inline static int __repair_inline(s32 a, s32 b)
 }
 
 s32 readBigEndianBytes(u8 *, s32);
-void func_800477C8(u8 *, u8 *, s32);
+void copyStreamBytes(u8 *, u8 *, s32);
 extern s32 D_800B3000;
 extern s32 D_800B3008;
 extern char D_801D59E0[];
@@ -58,7 +58,7 @@ extern char D_80209D20[];
             do
             {
               entry = (void *) ((D_800B3008 * 0xA) + D_80209D20);
-              func_800477C8(entry, stream, 5);
+              copyStreamBytes(entry, stream, 5);
               stream += 5;
               *((s16 *) (((char *) entry) + 6)) = readBigEndianBytes(stream, 2);
               *((s16 *) (((char *) entry) + 8)) = readBigEndianBytes(stream + 2, 2);
