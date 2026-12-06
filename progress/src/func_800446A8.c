@@ -10,7 +10,7 @@ extern char D_802288C0[];
 extern char D_802288D0[];
 extern char D_B00B7440[];
 extern char D_B00BD0D0[];
-extern s32 func_80222D60_code_80222D60;
+extern s32 drawPlayerSelectRows;
 extern s32 func_80227A24_code_80222D60;
 
 void func_800446A8(void) {
@@ -19,7 +19,7 @@ void func_800446A8(void) {
     s32 *temp;
     __base_func_80227A24_code_80222D60 = &func_80227A24_code_80222D60;
     temp = __base_func_80227A24_code_80222D60 + 0x241;
-    osInvalICache(&func_80222D60_code_80222D60, (s32) temp - (s32) &func_80222D60_code_80222D60);
+    osInvalICache(&drawPlayerSelectRows, (s32) temp - (s32) &drawPlayerSelectRows);
     __base_D_80228888 = D_80228888;
     osInvalDCache(D_80228350, (s32) __base_D_80228888 - (s32) &D_80228350);
     func_8002FA20(D_B00B7440, D_80222C30, (s32) D_B00BD0D0 - (s32) &D_B00B7440);

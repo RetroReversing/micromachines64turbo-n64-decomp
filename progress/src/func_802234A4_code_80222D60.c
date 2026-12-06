@@ -8,7 +8,7 @@ s32 func_80068454();
 s32 func_800684A0();
 s32 func_800E6C9C();
 s32 func_800E8FD4();
-s32 func_80222D60_code_80222D60();
+s32 drawPlayerSelectRows();
 typedef struct { u8 b0; u8 b1; u8 b2; u8 b3; u8 b4; } ModeStruct;
 extern void *gameState;
 extern ModeStruct D_800BBE30;
@@ -32,7 +32,7 @@ s32 func_802234A4_code_80222D60(void)
   D_80228350 = v1;
   s0 = v & v1;
   s2 = func_80068454();
-  s1 = func_80222D60_code_80222D60();
+  s1 = drawPlayerSelectRows();
   mode = D_800BBE30.b0;
   switch (mode) {
   case 0:
