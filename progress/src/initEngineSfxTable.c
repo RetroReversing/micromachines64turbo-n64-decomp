@@ -1,19 +1,19 @@
 extern s32 engineSfxTable[];
 extern s32 gameState;
 
-void initEngineSfxTable(void) {
-    s32 i;
-    u8 *p;
+/* Clears the engine SFX table, then maps each car id from gameState to its player index. */ void initEngineSfxTable(void) {
+    s32 playerIndex;
+    u8 *gameStateBytes;
 
-    for (i = 0; i < 4; i++) {
-        engineSfxTable[i] = -1;
+    for (playerIndex = 0; playerIndex < 4; playerIndex++) {
+        engineSfxTable[playerIndex] = -1;
     }
-    i = 0;
-    p = (u8 *) gameState;
-    for (; i < 4; i++) {
-        u8 a = *(u8 *)(p + i + 0x79);
-        if (a < 8) {
-            engineSfxTable[(s8) a] = i;
+    playerIndex = 0;
+    gameStateBytes = (u8 *) gameState;
+    for (; playerIndex < 4; playerIndex++) {
+        u8 carId = *(u8 *)(gameStateBytes + playerIndex + 0x79);
+        if (carId < 8) {
+            engineSfxTable[(s8) carId] = playerIndex;
         }
     }
 }
