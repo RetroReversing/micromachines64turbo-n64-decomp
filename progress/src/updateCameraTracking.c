@@ -2,7 +2,7 @@ s32 setRacerTrackProbes(s32 *, s16, s16, s16, s32);
 s32 setCameraTarget(s32 *, s32, s32, s32);
 s32 func_800E4950(s32, s32);
 s32 stepCameraSway(s32 *);
-s32 func_802345E8_code_8022EED0(f32 *);
+s32 loadCameraOffsetVector(f32 *);
 void *getFlyCameraTarget(void);
 s32 func_80236DE4_code_8022EED0();
 extern s8 sequenceTweenBusy;
@@ -89,7 +89,7 @@ inline static s8 *inline_fn()
         cameraOffset[1] = 0;
         cameraOffset[2] = 0x2F0;
     } else {
-        func_802345E8_code_8022EED0(targetPos);
+        loadCameraOffsetVector(targetPos);
         cameraOffset[0] = (s32) targetPos[0];
         cameraOffset[1] = (s32) targetPos[1];
         cameraOffset[2] = (s32) targetPos[2];

@@ -33,7 +33,7 @@ extern M2C_UNK D_30750D0;
 extern void *gameState;
 extern void *gfxCursor;
 extern s32 D_80100AC4;
-extern u8 D_80246150;
+extern u8 cameraOffsetIndex;
 extern s16 D_8024C2DC;
 
 /* Draws the race-end screen frame: optionally plays the end cue, emits the frame's display-list commands into gfxCursor, and draws the scene and HUD layers. */ void drawRaceEndFrame(void) {
@@ -74,7 +74,7 @@ block_4:
     drawTransformedObjectList();
     func_802321FC_code_8022EED0();
     emitHudPanelDisplayList();
-    if ((M2C_FIELD(gameState, u8 *, 0x73) == 0) || (D_80246150 != 0)) {
+    if ((M2C_FIELD(gameState, u8 *, 0x73) == 0) || (cameraOffsetIndex != 0)) {
         drawRaceEndTitle();
     }
     emitTiledRectGrid(0x60, 0x20, 0xD0, 0xF, &D_30750D0, 1);

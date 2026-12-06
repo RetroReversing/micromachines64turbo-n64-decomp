@@ -1,6 +1,6 @@
 s32 setRacerSlotData();
 extern char D_3028070[];
-extern s8 D_80246150;
+extern s8 cameraOffsetIndex;
 extern u8 D_802468BC[];
 extern u8 D_802458BD[];
 extern u8 D_802468BD[];
@@ -54,7 +54,7 @@ void func_802341DC_code_8022EED0(s32 arg0)
   void *temp_s0_2;
   __base_D_802468BF = 0;
   __base_D_802468BD = 0;
-  D_80246150 = arg0;
+  cameraOffsetIndex = arg0;
   var_s1 = 0;
   temp_s3 = arg0 & 0xFF;
   do
