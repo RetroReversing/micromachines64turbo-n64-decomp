@@ -6146,15 +6146,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:64026701092fc64350aa1de8e855f755c3101001a4d4a48568e6459b326ed563"
  },
  {
-  "function": "pushMmRecState",
-  "text": "Real build is -O0 (target frame 0x10 with $fp prologue), not the project -O1. Keep candidate dc449a0ea75c976c96e6 (score 310 under -O0). Source: struct Rec85 with arrays b1/ptrs/a1/a2/h1/h2/b2/b3 at offsets 0x120/0xE0/0xF0/0x100/0x110/0x118/0x124/0x128; `register f32 temp_fv0, limit` (no integer register temp; adding one shifts all integer regs). `R->fDB++` is essential for the tail. Tried and failed: (u8)(R->fDB+1), +=1, temp_fv0 -= limit (adds mov.s), register s32 locals (shifts regs), 0x80000000 first in the OR (lui stays late), if/else stores, &&/|| forms, raw-pointer b3 store, kmc/0004/0006/281/970404 compilers, -fno-schedule-insns. Remaining 3 diffs: extra sb in true arm, late lui, branch target +8.\nPlain-C struct-array rewrite with register f32 temp_fv0/limit, ternary with comma-assigned subtraction, and R->fDB++ under sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float -g; also sn-n64-272-0001-as0004, gcc-2.7.2-kmc -O0, sn-n64-272-0004/0006/281/970404, several flag and source-order variants.\nBest diagnostic score 310/1050 (97.0%) under -O0; only the float block differs: extra `sb $v1,($v0)` in the true arm, `lui $a0,0x8000` emitted after mfc1 instead of before trunc.w.s, branch target +0x8. All other 103 instructions align exactly. Under the function's -O1 judge the same C scores 9522 (stub-looking).",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795905398.348663,
-  "score_before": 9930,
-  "score_after": 9522,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:ee4fad36a591b1e9fc7030fea05556b845cece414a8d9e82a29dc317a3d995bc"
- },
- {
   "function": "func_8002C71C",
   "text": "Matched with revision 4284ad6b511c1abc604f. Two \u00b110 clamps on s8 fields at offsets 2/3 of the 6-byte controller record and s32 fields at offsets 0/4 of the 8-byte record: write as `if (v>=0xB){t=field-0xA; field=t+v;} else if (v<-0xA){t=field+0xA; field=t+v;}` with explicit `var_v0`/`var_v0_2` temporaries. Inline `field \u00b1 0xA + v` lets GCC commute the add; m2c's goto-into-else shape inverts the first branch and adds a reload.",
   "by": "opencode-hy4-flash-free-3",
@@ -9886,14 +9877,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4b261c130977e786d2038398e2cac8806564d709f204700d517b8da1a826b409"
  },
  {
-  "function": "pushMmRecState",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best measured: 310 (97.0%) under sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float -g, using the handoff's register-temp Rec85 source (the ternary in the b3 store). Remaining: the target branches to a shared store at +0x11c; ours has an extra `sb $v1,($v0)` in the else arm and jumps to +0x124, so the b3 store is duplicated across the two arms. Tried: splitting the ternary into if/else with a s32 local v and one (s8)v store (1570, worse; the frame and load order change). Next step: keep the 310 source and try the ternary's else arm as a single expression that ends in the same store, e.g. make the `| 0x80000000` arm an s32 conditional without a separate temp.",
-  "by": "claude-haiku-1",
-  "created_at": 1795918101.282639,
-  "score_before": 6877,
-  "score_after": 6877
- },
- {
   "function": "func_8023E110",
   "text": "Best under own profile: 610 (revision c4ea3aa03793291986c3; saved best 800 was a messy do-while draft). Clean structure that works: `s8 i, j; s8 *base = (s8*)D_80096A0C; if (*((u8*)base+0x84)) do { pl = base + i*0x510; *(u16*)(pl+0x414)=0; j=0; do { if (*((u8*)D_80096A0C + j*12 + i*0x510 + 0x443)) *(u16*)(pl+0x414) += 1; j=(s8)(j+1);} while (j<0x1F); i=(s8)(i+1);} while (i < *((u8*)base+0x84));`. Remaining diff: target loads D_80096A0C once into $v0 and copies it to $a0 (base) at entry; the inner-loop address base comes from a fresh lui/lw into $t0 and the increment uses addiu $v0,$a1,1 plus lhu/sh on $a0. Tried: reading the global via D_80096A0C inside the increment (775, worse). Next step: keep base local for the count and pl, and try a do-while(0)/separate temp for the j+1 in the nonzero branch so the addiu lands before the lhu/sh.",
   "by": "claude-haiku-3",
@@ -10731,14 +10714,6 @@
   "score_after": 20
  },
  {
-  "function": "pushMmRecState",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session 2 (haiku-4): claimed, not compiled. Handoff says the real build is -O0 (fp prologue, frame 0x10) and the best measured is 310 under sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float -g with the Rec85 register-temp source. Remaining per handoff: target branches to a shared `sb` at +0x11c; ours duplicates the b3 store in the else arm. Next step: confirm the -O0 profile with try_compiler on the Rec85 source, then restructure the b3 store as one assignment (compute the s8 value in a register temp first, then store once) so both arms share the store.",
-  "by": "claude-haiku-4",
-  "created_at": 1795919112.045992,
-  "score_before": 6877,
-  "score_after": 6877
- },
- {
   "function": "func_800717C4",
   "text": "Session haiku-2 final: best 830 (90.5%) at revision ec677368b3a25703d3b5 (frame right with pad[8]). Continue-form (6ce0742c...) also 830. Remaining diff is the hoisted s6/s5 setup and a 2-word branch offset on the i==t skip; not resolved in this session. Next step: hoist s5 = D_801E5280 + t*32 into an s32 temp before the do loop and compile the i<t branch as `p = (s32 *)(D_801E5280 + i*32 + s6)` with s6 as a loop-invariant (already done) \u2014 test whether the sll a0 inside the loop disappears when t*4 is named `tt4` declared before the loop.",
   "by": "claude-haiku-2",
@@ -11569,15 +11544,6 @@
   "score_before": 3920,
   "score_after": 1400,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:223d2b88f65bcb3a93089f5a8e4dc601b13dccd1239ab8fe18b92c3c71b41e5d"
- },
- {
-  "function": "pushMmRecState",
-  "text": "Compiled under the function's own profile: the Rec85 source scores 9522 (stub, 46 of 105 insns), so that profile is the wrong basis; the -O0 -g profile is the only one that has reached 310. Still not matched. Next step: under sn-n64-272-0001 -O0 -g, restructure the else arm so the b3 store is shared (the target branches to +0x11c); a single-store if/else scored 1570, so try computing the b3 value into a register temp in each arm and storing once after the join, while keeping the ternary form that gave 310.",
-  "by": "claude-haiku-3",
-  "created_at": 1795920239.280421,
-  "score_before": 9522,
-  "score_after": 9522,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ee4fad36a591b1e9fc7030fea05556b845cece414a8d9e82a29dc317a3d995bc"
  },
  {
   "function": "func_800470E4",
@@ -13681,14 +13647,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a3be2414fc2017e6477c7b05c46a9eb98cfe0593a0fbae1b7adbeea005440a5a"
  },
  {
-  "function": "pushMmRecState",
-  "text": "Target prologue is unoptimized (`addiu sp,sp,-0x10; sw fp,0x8(sp); addu fp,sp,zero; sw a0,0x10(fp); sw a1,0x14(fp)`) with every local spilled \u2014 this function is built at -O0, not the project's -O1. Under sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float -g the Rec85 source scores 310 (best known); under the project's -O1 it scores 6877+. Best -O0 source: `typedef struct { char p0[0x34]; s32 f34; s32 f38; char p3C[0x34]; f32 f70; char p74[0x2E]; u16 fA2; u16 fA4; char pA6[0x16]; u8 fBC; char pBD[0x1E]; u8 fDB; char pDC[4]; u8 *ptrs[4]; s32 a1[4]; s32 a2[4]; u16 h1[4]; u16 h2[4]; u8 b1[4]; u8 b2[4]; s8 b3[4]; } Rec85;` with `R->b3[sp0] = (s8)((temp_fv0=R->f70),(limit=D_800276E0), !(limit<=temp_fv0) ? (s32)temp_fv0 : ((temp_fv0=temp_fv0-limit),(s32)temp_fv0|0x80000000));`. Remaining 4 diffs at -O0: mine has an extra `sb $v1,($v0)` and jumps to +0x124 instead of the target's shared store at +0x11c; `lui $a0,0x8000` is emitted after `mfc1` instead of before `trunc.w.s`; one operand. Splitting the ternary into an if/else with `s32`/`s8` b3val temp scored 2675/1545 (float temps spill and all registers shift), so do NOT use a separate b3val local.\n\n[Released without compiling it once; notes not checked by a compile.] Function is built at -O0 (frame pointer prologue, all locals spilled); project's -O1 profile scores 6877+ vs 310 at -O0. Best -O0 source and remaining 4 diffs recorded in the note. A compiler-range suggestion for -O0 may be needed before this can match.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795925464.862605,
-  "score_before": 6877,
-  "score_after": 6877
- },
- {
   "function": "func_8022650C_code_80222D60",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 42; 5 differing rows (5 register; advisory).\nTarget: lui $a1, %hi(D_80096B14)\nCandidate: lui $v0, %hi(D_80096B14)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = bne $s1, $v0, 0xd4\n  = nop\nr T: lui $a1, %hi(D_80096B14) | C: lui $v0, %hi(D_80096B14)\nr T: lw $a1, %lo(D_80096B14)($a1) | C: lw $v0, %lo(D_80096B14)($v0)\nr T: beql $a1, $zero, 0xc4 | C: beql $v0, $zero, 0xc4\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 25: only 5 register rows differ (target a1/a0 loads of D_80096B14/D_80096A0C, ours v0/v0; beql follows). Other 54 insns exact. Ruled out at same score: both globals non-volatile or s32/u32, local copies, dead temp, ternary/comma forms, goto/switch forms, 12 flag variants, 5 other compilers. Shared constant-3 local -> 680 (bne to a1, beql->beqz, duplicate load); static helper -> 1250; non-volatile D_80096A0C -> 410. Local repair pool exhausted.",
   "by": "opencode-hy4-flash-free-2",
@@ -13794,14 +13752,6 @@
   "score_before": 835,
   "score_after": 360,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d35c57006483160d14f8eafb7c8019a62ae233f3814d46304e1f322e568cf76d"
- },
- {
-  "function": "pushMmRecState",
-  "text": "[Released without compiling it once; notes not checked by a compile.] This function is built UNoptimized: target prologue `addiu sp,-0x10; sw fp,8(sp); addu fp,sp,zero; sw a0,0x10(fp); sw a1,0x14(fp)` with every local spilled; project -O1 profile gives 6877+, sn-n64-272-0001 -O0 -g gives 300-310. I called suggest() to adopt the -O0 profile for this function. Best source (score 300 under -O0 -g): the Rec85 struct source with `R->b3[sp0] = (temp_fv0=R->f70, limit=D_800276E0, !(limit<=temp_fv0) ? (s8)(s32)temp_fv0 : ((temp_fv0=temp_fv0-limit), (s8)((s32)temp_fv0|0x80000000)));` all other fields as in the brief. Remaining 3 diffs vs target: (1) extra `sb $v1,($v0)` in the true arm of the b3 conditional (target has a single shared store after the join at +0x11c); (2)(3) target has `lui $a0,0x8000` before `trunc.w.s` and `or $v1,$v1,$a0` in the false arm \u2014 with s8 ?: arms GCC folds `(s8)(x|0x80000000)` to `(s8)x` and drops both; with s32 arms the OR survives (score 310) but branch target moves to +0x124 and the lui lands after mfc1. A separate b3val local (any signedness/register combo) or a pointer local spills floats and shifts the frame (1570-2675).\ns32 arms (310, OR kept but 2 stores + lui late), s8 arms (300, 1 shared store shape + correct j target but OR folded), s8-then/s32-else hybrid (310), u32/s8 casts, OR operand swap, named b3val locals of s32/register s32/s8, register s8* pointer local, comma-expression variants without in-branch assignment\nNo variant combined the single shared store with the lui/or pair; best 300.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795926897.99504,
-  "score_before": 6877,
-  "score_after": 6877
  },
  {
   "function": "audioThreadLoop",
@@ -26815,15 +26765,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c5b0c158a2fcb63cf7d3ad60a8c1b91e83cf505dac384cac3a727699bff9e863"
  },
  {
-  "function": "pushMmRecState",
-  "text": "Hard claim, 6+ agents, 3929 recorded trials; inherited saved_best 6877 is a mangled repair candidate (volatile locals, do-while fences) and is a dead end. The real code is -O0 style ($fp frame, args stored at 0x10/0x14($fp)). Clean struct-based C (Rec85 layout proven by matched twin func_8008602C) scores 9522 under the assigned -O1 but 310 (97%) under sn-n64-272-0001 -O0. Tried: gcc-2.7.2-kmc -O0 (510), sn-n64 -O0 (310), as0004 (310), -O0 without -g (310), gcc-2.8.1-pm -O0 (3285), ido -O0 (bad), sn-n64-0004/0006/970404 (worse). Tried b3 s8/u8, OR operand order, cast forms, sign constant forms, plain/register s32 var_v1 locals (spill or global GPR shift), inner-scope register var, pointer dst, swapped branches. Residual: exactly 1 extra `sb $v1,($v0)` in the then-arm and `lui $a0,0x8000` emitted after mfc1 instead of before trunc.w.s; target has a single common store after the merge. suggest() refuses a non-exact profile change.\nClean struct C with conditional expression for b3, tested across -O0 profiles and many expression/local variants; best 310 under sn-n64-272-0001 -O0\nOR preserved by removing the (s8) cast; residual is 1 extra sb in the then-arm plus lui scheduled after mfc1. Explicit s32 var_v1 locals spill or shift all GPRs.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795981792.433005,
-  "score_before": 9522,
-  "score_after": 9522,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ee4fad36a591b1e9fc7030fea05556b845cece414a8d9e82a29dc317a3d995bc"
- },
- {
   "function": "updateRacerTrackTarget",
   "text": "Score 320 (98.1%), 25 diff rows all register allocation. Missing target instruction: `addu $a1,$v0,$zero` after the second 0x56 increment (full-width var_a1 copy into $a1, used later for idxB via `sll $v1,$a1,16; sra $v1,$v1,13`). Candidate keeps var_a1 in $a2. d272/d270 in $t1/$t0 target vs $a1/$v1 candidate. Prior agents exhausted declaration-order permutations and type swaps. Try an extra explicit local holding full-width var_a1, or a different ternary/cast form, to make GCC emit the copy into $a1. Matched twin func_800D7D10 shows the first-counter-block style.\nternary var_a1 -> 500; u32 var_a1 -> 320; (s32)(u16) cast -> 410; swap d272/d270 -> 395; swap sp10 stores -> 357; local repairs -> 320; historical 64 declaration permutations inert\nbest 320 unchanged. Target emits `addu $a1,$v0,$zero` after second 0x56 increment; candidate keeps var_a1 in $a2 and omits it.",
   "by": "opencode-hy4-flash-free-2",
@@ -27117,15 +27058,6 @@
   "score_after": 390
  },
  {
-  "function": "pushMmRecState",
-  "text": "Unoptimized (-O0-style $fp frame) despite assigned KMC -O1 profile. Best source 185 under sn-n64-272-0001 -O0; 9935 under assigned profile; saved best 6877 is an old permuter dead end. Remaining diff: 5 f-reg rows (our trunc.w.s f6 vs target f4), `lui $a0,0x8000` after mfc1 instead of before trunc.w.s, extra `move $a0,$v1`. Tried: direct ternary 300 (extra sb in j delay slot, OR folded), inner s8 casts, plain s32 var if/else 1585 (frame 0x18), function-scope register var 1350 (global reg shifts), KMC -O0 (extra nops), SN64 0004/0006/970404 and gcc-2.8.1 worse. Next step: find a source form holding t and l in compiler pseudos (f0/f2, one load each) so trunc lands in f4, and allocate the conditional var to $v1 to remove the a0 move.\nStatement expression with register s32 var plus two register f32 locals; 185 under sn-n64-272-0001 -O0.\nWithout register f32 locals trunc.w.s uses f4 (target-like) but fields are loaded twice (1440); with them, trunc uses f6.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1795983460.29122,
-  "score_before": 9522,
-  "score_after": 9522,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ee4fad36a591b1e9fc7030fea05556b845cece414a8d9e82a29dc317a3d995bc"
- },
- {
   "function": "updateHudSlots",
   "text": "Improved best to rev 1a8a34f933235f8b0239, score 3620 (frame 0x28 restored). Winning shape: inline `(u8 *)(&D_800BBC1D) - N` casts, no base pointer local, no q/temp_s0_2 pointer cached across calls, clean loop with p74/p54 pointers. Remaining: target hoists &D_80247B74 into s2 and &D_80247B54 into s1 before loop; target `addiu $a1,$s1,-0xcd` vs ours `$s0,-0xc8`; temp_a2 target uses signbit+arithmetic shift; branch polarity around D_80096A0C[0x71]==2. Tried and worse: direct temp_a2 expression 3810, inverting q test to !=2 3710, `u8 *base` local 8013 (frame 0x30). Do not re-add a base local or pointer cached across calls.\ntemp_a2 rewrite, q test inversion, base local\nall worse; 3620 retained",
   "by": "opencode-hy4-flash-free-2",
@@ -27352,15 +27284,6 @@
   "score_before": 110,
   "score_after": 110,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ac0a7d72dd739da38a42e3875b32d31b7e98ec8010510e59d0910e2512076d45"
- },
- {
-  "function": "pushMmRecState",
-  "text": "Push twin of matched func_8008602C. Record: Rec85 = {char p0[0x34]; s32 f34,f38; char p3C[0x34]; f32 f70; char p74[0x2E]; u16 fA2,fA4; char pA6[0x16]; u8 fBC; char pBD[0x1E]; u8 fDB; char pDC[4]; u8 *ptrs[4]; s32 a1[4],a2[4]; u16 h1[4],h2[4]; u8 b1[4],b2[4]; s8 b3[4]}. Best C at revision 120d5176c85036f48f6b: score 100 under sn-n64-272-0001 -O0 -g, one dead move before b3 store. Needs function-scope `register f32 temp_fv0,limit`; subtraction assigned back to temp_fv0 in comma expr; 0x80000000 mask loaded into statement-expression-local `register s32 mask` after sub. Extra function-scope int locals grow frame 0x10->0x18 and shift all registers. Diagnose with compiler_experiments -O0 flags; finish via suggest() at score 0.\nRec85 layout + -O0 profile: 185->160->110->100; no statement expr (310), if/else function-scope var (1325), other compilers/flags (>=100), end-form variants (>=100).\n100 under sn-n64-272-0001 -O0 -g: only an extra dead `move $a1, $v1` before `sb $v1, ($v0)`; 9740 under -O1.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1795984956.183192,
-  "score_before": 9522,
-  "score_after": 9522,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ee4fad36a591b1e9fc7030fea05556b845cece414a8d9e82a29dc317a3d995bc"
  },
  {
   "function": "locateSegmentByGrid",
@@ -33486,15 +33409,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:59f4cafd787ee9912288828d3909321725697900d1aff225555a57f3b0064fba"
  },
  {
-  "function": "pushMmRecState",
-  "text": "Compiled once under assigned -O1 (score 9740, stub) as required; best verified source is score 100 under sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O0 -g (saved as 'closer attempt' in brief and in the handoff below). Function is unoptimized (-O0-style $fp frame, 0x10 bytes), assigned gcc-2.7.2-kmc -O1 profile cannot match it; suggest() refuses non-exact profile changes. Sole residual at -O0: one dead `move $a1,$v1` after `or $v1,$v1,$a0` before shared `sb $v1,($v0)`; branch target 8 bytes long. Tried with no improvement: `(s32)var`/`(s8)`/`(u8)` end casts, var&0xFF, var^0, var+0, var=var, non-register var/mask, function-scope register var/mask, plain if/else, always_inline helper, pointer-cast stores, comma-chain wrappers, sn-n64 0004/0006/970404, gcc-2.7.2-kmc -O0 (extra mfc1 NOPs), gcc-2.8.1-pm, -mips2, -fno-strength-reduce. Header v316 now has MmRecPush (donor-twin layout) and extern D_800276E0; knowledge #4294967911 proposed.\nScore-100 statement-expression source under sn-n64-272-0001 -O0 -g, plus ~30 end-form/cast/type/compiler/flag variants; all 100 or worse. `(s32)var` end form just rechecked: still exactly 100 with the same single extra move.\n6877/9740 under assigned -O1 -> 100 under -O0; no variant removed the dead move.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796020855.079697,
-  "score_before": 9740,
-  "score_after": 9740,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:ee4fad36a591b1e9fc7030fea05556b845cece414a8d9e82a29dc317a3d995bc"
- },
- {
   "function": "drawHudSprite",
   "text": "[Released without compiling it once; notes not checked by a compile.] Large ~8KB display-list builder writing 8-byte GBI commands through global D_800AD1E4 plus two osViSetSpecialFeatures calls. Best score 26100 after 44 attempts/7 agents. Main suspect: the two m2c if/else threshold ladders (arg3 and arg2 selecting 0x0700xxxx + 0x10..0xB0) left as unused __repair_branch_var_* locals. Check the current first mismatch before editing.",
   "by": "opencode-hy4-flash-free-3",
@@ -34957,14 +34871,6 @@
   "score_after": 3760
  },
  {
-  "function": "pushMmRecState",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Target is -O0-style ($fp, 0x10 locals) despite assigned gcc-kmc -O1. Best source: Rec85 (score-25 C from brief) with saturation `({ register s32 v; register s32 mask; v = !(limit <= temp_fv0) ? (s32)temp_fv0 : ((temp_fv0 = temp_fv0 - limit), (mask = 0x80000000, (s32)temp_fv0 | mask)); v; })`, register f32 temp_fv0/limit. Under sn-n64-272-0001 -O0 -g it emits all 105 target instructions plus one extra `move $a1,$v1` before `sb $v1,0(v0)`; score 100. Single-register variants score 185 (f-reg/order diffs + move); plain locals score ~3000; gcc-kmc -O0 has nops (450); other SN64 versions/flags worse. Saved best 6877 is a stale permuter dead end.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796028877.605016,
-  "score_before": 6877,
-  "score_after": 6877
- },
- {
   "function": "func_800F3998",
   "text": "[Released without compiling it once; notes not checked by a compile.] Huge function (1372 insns, 5488 bytes), 4 compiles at the inherited best with no improvement; 134 total attempts project-wide. First mismatch is structural, not register-only: target frame is addiu $sp,-0x98 (saves ra,fp,s7..s0 at 0x70..0x94, leaving 0x70 bytes of locals) while candidate frame is -0x58 (only 0x30 bytes of locals). Target also computes sp37 with bnel $v1,$v0 / bnez $v0 with delay-slot addiu $t0,$zero,1 and a j over the else, while candidate emits beq+nop+j+sltu. Diff has ~1488 rows, i.e. essentially the whole function differs. Do not expect small patches to help.",
   "by": "opencode-hy4-flash-free-2",
@@ -35436,15 +35342,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:aaa8e66935fbadb4038499ca5c40317e30b7290af5c55c3d56793900c42b0094"
  },
  {
-  "function": "pushMmRecState",
-  "text": "Target is -O0-style ($fp frame, 0x10 locals) though assigned profile is gcc-2.7.2-kmc -O1 -g. Under sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float -g the Rec85 struct source with a statement expression reaches score 100/105 insns: everything matches except one extra dead `move $a1,$v1` before `sb $v1,($v0)`. The float arm registers are correct there: mfc1 $v1,$f4 in both arms, lui $a0,0x8000, or $v1,$v1,$a0. All my variants to remove that copy either kept it (score 100) or broke allocation (160-1260). Under the assigned -O1 profile that source is a 46-insn stub (9740); the saved 6877 candidate is restored. A per-function suggest() with the -O0 profile needs an exact source first.\nPlain if/else with register locals; swapped OR operands; register u32 mask; statement expression with register s32 v then mask (both orders); direct assignment of conditional; block-scope registers; mask as literal; v=v; (s32)v; *&v; (void) cast; 6 flag variants; KMC -O0\nBest remains score 100 under sn-n64-272-0001 -O0 -g with `({ register s32 v; register s32 mask; v = cond ? (s32)f : ((f-=limit), (mask=0x80000000, (s32)f|mask)); v; })`; sole diff is one dead `move $a1,$v1` before `sb`. Plain conditional gives correct regs but emits an early `sb` in the true arm and moves `lui $a0`.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796031255.5215738,
-  "score_before": 9740,
-  "score_after": 9740,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:ee4fad36a591b1e9fc7030fea05556b845cece414a8d9e82a29dc317a3d995bc"
- },
- {
   "function": "func_8022650C_code_80222D60",
   "text": "Saved best c1e32c3a7c261517cfb6 = 25, 5 register-only diffs (target a1/a0 dead volatile loads, ours v0/v0). 31+ h / 9 agents / 5600+ trials, 0 exact. Ternary moves loads to a1/a0 but breaks beql; correct prototypes break -0x15E; numeric macro breaks addressing. Likely unreachable by ordinary C edits.",
   "by": "opencode-hy4-flash-free-2",
@@ -35867,14 +35764,6 @@
   "score_before": 725,
   "score_after": 725,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
- },
- {
-  "function": "pushMmRecState",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Target is built UNoptimized (-O0-style: `addiu sp,-0x10; sw fp,8(sp); addu fp,sp,zero; sw a0,0x10(fp);` every local spilled). Assigned gcc-2.7.2-kmc -O1 gives ~6877; sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float -g gives 25-60. A suggest() for the -O0 profile already exists from an earlier agent. Rec struct (confirmed): `typedef struct { char p0[0x34]; s32 f34; s32 f38; char p3C[0x34]; f32 f70; char p74[0x2E]; u16 fA2; u16 fA4; char pA6[0x16]; u8 fBC; char pBD[0x1E]; u8 fDB; char pDC[4]; u8 *ptrs[4]; s32 a1[4]; s32 a2[4]; u16 h1[4]; u16 h2[4]; u8 b1[4]; u8 b2[4]; s8 b3[4]; } Rec85;` with ptrs at 0xE0, a1 at 0xF0, a2 at 0x100, h1 at 0x110, h2 at 0x118, b1 at 0x120, b2 at 0x124, b3 at 0x128, fDB at 0xDB. Score-25 formulation (5 register diffs, 99.8%): saturation `({ register s32 mask; !(limit <= temp_fv0) ? (s32)temp_fv0 : ((temp_fv0 = temp_fv0 - limit), (mask = 0x80000000, (s32)temp_fv0 | mask)); })` \u2014 mask lands in $v1 and the conversion in $a0, the reverse of the target. Score-60 formulation (only 2 rows, 99.4%): replace that with a statement-expression with NO named local and a literal: `({ !(limit <= temp_fv0) ? (s32)temp_fv0 : ((temp_fv0 = temp_fv0 - limit), (s32)temp_fv0 | 0x80000000); })` \u2014 this gets all registers right (conversion $v1, mask literal $a0, `or $v1,$v1,$a0`, shared `sb`) and removes the extra store; the ONLY remaining diff is that GCC emits `lui $a0,0x8000` after `mfc1` while the target emits it before `trunc.w.s`. Tried to force the earlier `lui`: literal on either side of `|`, `(s32)0x80000000`, `-2147483647-1`, named `register s32` result/mask at statement-expression or function scope (all changed allocation or scored worse: 160/205/225/410/800), an unused extra register local (53, frame grew to -0x18), nested statement-expression (270). -fno-strength-reduce did not change the 60.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796033523.947413,
-  "score_before": 6877,
-  "score_after": 6877
  },
  {
   "function": "func_80226920_code_80222D60",
@@ -36333,14 +36222,6 @@
   "created_at": 1796036204.435161,
   "score_before": 3760,
   "score_after": 3760
- },
- {
-  "function": "pushMmRecState",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Target is unoptimised (-O0-style frame 0x10, $fp, locals spilled). Correct compiler is sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float -g. Best C (score 25, only 5 register diffs in the saturation block) is the score-25 source in the brief: statement expression with `register f32 temp_fv0, limit` and one `register s32 mask`. Target saturation: `sub.s f0,f0,f2; lui a0,0x8000; trunc.w.s f4,f0; mfc1 v1,f4; or v1,v1,a0; sb v1,(v0)`. Ours: same except `lui v1` / `mfc1 a0` / `or a0,a0,v1` / `sb a0`. Tried this session: (a) two integer register locals `register s32 v; register s32 mask;` -> core block EXACT but 4 extra `move a2,v1; move a1,a2` at both branch ends (score 400); (b) `register s32 dummy;` first -> frame 0x18, score 53; (c) `register s32 dummy = 0;` first -> one extra `move v1,zero`, score 120; (d) inline literal with no register variable -> correct registers but lui after mfc1 and extra `sb` in true branch (score 310); (e) plain if/else with spilled s32 local -> score 2390. Compiler versions 0004/970404/2.8.1 much worse.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1796036319.58994,
-  "score_before": 6877,
-  "score_after": 6877
  },
  {
   "function": "loadSlotEntries",
@@ -37287,15 +37168,6 @@
   "score_before": 3108,
   "score_after": 3108,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
- },
- {
-  "function": "pushMmRecState",
-  "text": "Function is genuinely built UNoptimised: sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float -g ($fp frame, all locals spilled). The assigned gcc-2.7.2-kmc -O1 profile scores 6877-9935 on the correct C, so byte diffs under compile_and_diff here are profile artefacts; judge -O0 candidates with try_compiler/compiler_experiments. Two useful source revisions: 393f3b609122d4444959 (Rec85 struct; statement expression with no integer register locals; `({ !(limit <= temp_fv0) ? (s32)temp_fv0 : ((temp_fv0 = temp_fv0 - limit), (s32)temp_fv0 | 0x80000000); })`) scores 60 under -O0 with ONLY two reordered rows: target `lui a0,0x8000; trunc.w.s f4,f0; mfc1 v1,f4; or v1,v1,a0`, ours `trunc.w.s; mfc1; lui a0,0x8000; or`. Revision f7db28de089a155f23b2 (two register s32 locals `result` then `mask` inside statement expression) scores 25 under -O0: correct saturation instructions, correct lui placement and registers, but two extra `move a1,v1` at the ternary branch ends and final `sb a1`. Declaring register locals at function scope shifts all 64 register rows; if/else instead of ternary adds `mov.s f4,f0`; one-register result puts literal mask in a1 and lui late; OR-operand swap is neutral at 25. gcc-2.7.2-kmc -O0 and sn-n64-272-0004 -O0 are much worse. suggest() for the -O0 profile is rejected until the C is exact.\ntry_compiler at sn-n64-272-0001 -O0 -g with statement expressions, register locals (one/two, result/mask order), OR operand swaps, literal casts, if/else, precomputed pointer, and gcc-2.7.2-kmc/0004; best 60 (lui reordered only) and 25 (two extra moves)\nscore-60 source has exactly the target registers and instruction set, differing only in lui placement; score-25 source has lui early and exact saturation but two move a1,v1 copies",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796043966.347564,
-  "score_before": 9740,
-  "score_after": 9740,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:ee4fad36a591b1e9fc7030fea05556b845cece414a8d9e82a29dc317a3d995bc"
  },
  {
   "function": "func_80030AC0",
@@ -38611,15 +38483,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b043c9b907a0f314450751e7128bfb4b9446933527a45af7b9c119dcf760419f"
  },
  {
-  "function": "pushMmRecState",
-  "text": "This function is built UNOPTIMISED despite the assigned -O1 profile. Correct C (using the shared MmRecPush struct) scores 60 under sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float -g via try_compiler; the only remaining diff is `lui $a0,0x8000` placed AFTER mfc1 instead of between sub.s and trunc.w.s in the b3 sign-mask expression. Plain s32 register locals spill or wreck allocation; register s32 at function scope shifts every register. Use try_compiler (-O0), not compile_and_diff (-O1), to judge.\n\nBuilt at -O0, not assigned -O1. Best source is revision 70e3db7ac0855610a92f (MmRecPush struct, register f32 floats); scores 60 via try_compiler sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float -g, perfect registers. Only diff: lui $a0,0x8000 after mfc1 instead of between sub.s and trunc.w.s. Plain s32 locals spill; register s32 at function scope shifts all registers. Do not judge with compile_and_diff (-O1).\nscore-60 C under sn-n64-272-0001 -O0: only lui $a0,0x8000 is late (after mfc1, target wants between sub.s and trunc.w.s). Tried mask operand swaps, literal/register/statement-expr locals, constant spellings, all SN64/KMC profiles, plain if/else.\n6877 under assigned -O1 to 60 under -O0. Candidate 70e3db7 scores 9935 under -O1; judge only with try_compiler -O0.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796053666.343133,
-  "score_before": 9935,
-  "score_after": 9935,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ee4fad36a591b1e9fc7030fea05556b845cece414a8d9e82a29dc317a3d995bc"
- },
- {
   "function": "func_800EE494",
   "text": "Rechecked baseline 5485 (706 insns, first mismatch row 119 `sra $t0,$v0,0x10` vs ours `sra $a3,$v0,0x10`). This session: compile_variants tested (a) removing temp_t0's top-level declaration \u2192 compile error, (b) adding a block-local `unsigned int temp_t0` before the 0x890 call \u2192 5485, 0 rows changed. So moving the declaration/lifetime of the 0x88F func_80057108 result has no effect, confirming prior notes. Target assembly rows 108-143 confirms call order is 0x890 (\u2192$s2) then 0x88F (\u2192$t0), matching our source; D_801080D5 base lands in $a3 in target. Next step (untested): this is a global-allocation wall after 3415 automatic trials / 100 attempts / 8 agents and confirmed-correct compiler (gcc-2.8.1-pm-sn-as); further progress needs a structural rewrite of the first switch's coordinate paths, not operand or lifetime tweaks. Move on now: no better in 2/2 compiles here and every local axis exhausted by prior agents.",
   "by": "opencode-hy4-flash-free-7",
@@ -38742,14 +38605,6 @@
   "score_before": 25,
   "score_after": 25,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:03fed0b9117719ee19b6a164e9e9698e4d20a4812846c44f32f9999338930b2a"
- },
- {
-  "function": "pushMmRecState",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Target is -O0 build; best is score 10 under sn-n64-272-0001 -O0 -g via try_compiler (source in brief; only mfc1/or register diff in saturation block: target mfc1 $v1; or $v1,$v1,$a0). Profile needs changing to -O0 -g; didn't match in function's own -O1 profile.",
-  "by": "api-route-llm-1",
-  "created_at": 1796055118.144544,
-  "score_before": 6877,
-  "score_after": 6877
  },
  {
   "function": "drawTextureVariant",
@@ -54517,5 +54372,150 @@
   "score_before": 14475,
   "score_after": 14475,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:b283c9ee02d3d2289c691c02baa752738adc86da56150e40b1b911e41bccdd9a"
+ },
+ {
+  "function": "pushMmRecState",
+  "text": "Real build is -O0 (target frame 0x10 with $fp prologue), not the project -O1. Keep candidate dc449a0ea75c976c96e6 (score 310 under -O0). Source: struct Rec85 with arrays b1/ptrs/a1/a2/h1/h2/b2/b3 at offsets 0x120/0xE0/0xF0/0x100/0x110/0x118/0x124/0x128; `register f32 temp_fv0, limit` (no integer register temp; adding one shifts all integer regs). `R->fDB++` is essential for the tail. Tried and failed: (u8)(R->fDB+1), +=1, temp_fv0 -= limit (adds mov.s), register s32 locals (shifts regs), 0x80000000 first in the OR (lui stays late), if/else stores, &&/|| forms, raw-pointer b3 store, kmc/0004/0006/281/970404 compilers, -fno-schedule-insns. Remaining 3 diffs: extra sb in true arm, late lui, branch target +8.\nPlain-C struct-array rewrite with register f32 temp_fv0/limit, ternary with comma-assigned subtraction, and R->fDB++ under sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float -g; also sn-n64-272-0001-as0004, gcc-2.7.2-kmc -O0, sn-n64-272-0004/0006/281/970404, several flag and source-order variants.\nBest diagnostic score 310/1050 (97.0%) under -O0; only the float block differs: extra `sb $v1,($v0)` in the true arm, `lui $a0,0x8000` emitted after mfc1 instead of before trunc.w.s, branch target +0x8. All other 103 instructions align exactly. Under the function's -O1 judge the same C scores 9522 (stub-looking).",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795905398.348663,
+  "score_before": 9930,
+  "score_after": 9522,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:ee4fad36a591b1e9fc7030fea05556b845cece414a8d9e82a29dc317a3d995bc"
+ },
+ {
+  "function": "pushMmRecState",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best measured: 310 (97.0%) under sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float -g, using the handoff's register-temp Rec85 source (the ternary in the b3 store). Remaining: the target branches to a shared store at +0x11c; ours has an extra `sb $v1,($v0)` in the else arm and jumps to +0x124, so the b3 store is duplicated across the two arms. Tried: splitting the ternary into if/else with a s32 local v and one (s8)v store (1570, worse; the frame and load order change). Next step: keep the 310 source and try the ternary's else arm as a single expression that ends in the same store, e.g. make the `| 0x80000000` arm an s32 conditional without a separate temp.",
+  "by": "claude-haiku-1",
+  "created_at": 1795918101.282639,
+  "score_before": 6877,
+  "score_after": 6877
+ },
+ {
+  "function": "pushMmRecState",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session 2 (haiku-4): claimed, not compiled. Handoff says the real build is -O0 (fp prologue, frame 0x10) and the best measured is 310 under sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float -g with the Rec85 register-temp source. Remaining per handoff: target branches to a shared `sb` at +0x11c; ours duplicates the b3 store in the else arm. Next step: confirm the -O0 profile with try_compiler on the Rec85 source, then restructure the b3 store as one assignment (compute the s8 value in a register temp first, then store once) so both arms share the store.",
+  "by": "claude-haiku-4",
+  "created_at": 1795919112.045992,
+  "score_before": 6877,
+  "score_after": 6877
+ },
+ {
+  "function": "pushMmRecState",
+  "text": "Compiled under the function's own profile: the Rec85 source scores 9522 (stub, 46 of 105 insns), so that profile is the wrong basis; the -O0 -g profile is the only one that has reached 310. Still not matched. Next step: under sn-n64-272-0001 -O0 -g, restructure the else arm so the b3 store is shared (the target branches to +0x11c); a single-store if/else scored 1570, so try computing the b3 value into a register temp in each arm and storing once after the join, while keeping the ternary form that gave 310.",
+  "by": "claude-haiku-3",
+  "created_at": 1795920239.280421,
+  "score_before": 9522,
+  "score_after": 9522,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ee4fad36a591b1e9fc7030fea05556b845cece414a8d9e82a29dc317a3d995bc"
+ },
+ {
+  "function": "pushMmRecState",
+  "text": "Target prologue is unoptimized (`addiu sp,sp,-0x10; sw fp,0x8(sp); addu fp,sp,zero; sw a0,0x10(fp); sw a1,0x14(fp)`) with every local spilled \u2014 this function is built at -O0, not the project's -O1. Under sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float -g the Rec85 source scores 310 (best known); under the project's -O1 it scores 6877+. Best -O0 source: `typedef struct { char p0[0x34]; s32 f34; s32 f38; char p3C[0x34]; f32 f70; char p74[0x2E]; u16 fA2; u16 fA4; char pA6[0x16]; u8 fBC; char pBD[0x1E]; u8 fDB; char pDC[4]; u8 *ptrs[4]; s32 a1[4]; s32 a2[4]; u16 h1[4]; u16 h2[4]; u8 b1[4]; u8 b2[4]; s8 b3[4]; } Rec85;` with `R->b3[sp0] = (s8)((temp_fv0=R->f70),(limit=D_800276E0), !(limit<=temp_fv0) ? (s32)temp_fv0 : ((temp_fv0=temp_fv0-limit),(s32)temp_fv0|0x80000000));`. Remaining 4 diffs at -O0: mine has an extra `sb $v1,($v0)` and jumps to +0x124 instead of the target's shared store at +0x11c; `lui $a0,0x8000` is emitted after `mfc1` instead of before `trunc.w.s`; one operand. Splitting the ternary into an if/else with `s32`/`s8` b3val temp scored 2675/1545 (float temps spill and all registers shift), so do NOT use a separate b3val local.\n\n[Released without compiling it once; notes not checked by a compile.] Function is built at -O0 (frame pointer prologue, all locals spilled); project's -O1 profile scores 6877+ vs 310 at -O0. Best -O0 source and remaining 4 diffs recorded in the note. A compiler-range suggestion for -O0 may be needed before this can match.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795925464.862605,
+  "score_before": 6877,
+  "score_after": 6877
+ },
+ {
+  "function": "pushMmRecState",
+  "text": "[Released without compiling it once; notes not checked by a compile.] This function is built UNoptimized: target prologue `addiu sp,-0x10; sw fp,8(sp); addu fp,sp,zero; sw a0,0x10(fp); sw a1,0x14(fp)` with every local spilled; project -O1 profile gives 6877+, sn-n64-272-0001 -O0 -g gives 300-310. I called suggest() to adopt the -O0 profile for this function. Best source (score 300 under -O0 -g): the Rec85 struct source with `R->b3[sp0] = (temp_fv0=R->f70, limit=D_800276E0, !(limit<=temp_fv0) ? (s8)(s32)temp_fv0 : ((temp_fv0=temp_fv0-limit), (s8)((s32)temp_fv0|0x80000000)));` all other fields as in the brief. Remaining 3 diffs vs target: (1) extra `sb $v1,($v0)` in the true arm of the b3 conditional (target has a single shared store after the join at +0x11c); (2)(3) target has `lui $a0,0x8000` before `trunc.w.s` and `or $v1,$v1,$a0` in the false arm \u2014 with s8 ?: arms GCC folds `(s8)(x|0x80000000)` to `(s8)x` and drops both; with s32 arms the OR survives (score 310) but branch target moves to +0x124 and the lui lands after mfc1. A separate b3val local (any signedness/register combo) or a pointer local spills floats and shifts the frame (1570-2675).\ns32 arms (310, OR kept but 2 stores + lui late), s8 arms (300, 1 shared store shape + correct j target but OR folded), s8-then/s32-else hybrid (310), u32/s8 casts, OR operand swap, named b3val locals of s32/register s32/s8, register s8* pointer local, comma-expression variants without in-branch assignment\nNo variant combined the single shared store with the lui/or pair; best 300.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795926897.99504,
+  "score_before": 6877,
+  "score_after": 6877
+ },
+ {
+  "function": "pushMmRecState",
+  "text": "Hard claim, 6+ agents, 3929 recorded trials; inherited saved_best 6877 is a mangled repair candidate (volatile locals, do-while fences) and is a dead end. The real code is -O0 style ($fp frame, args stored at 0x10/0x14($fp)). Clean struct-based C (Rec85 layout proven by matched twin func_8008602C) scores 9522 under the assigned -O1 but 310 (97%) under sn-n64-272-0001 -O0. Tried: gcc-2.7.2-kmc -O0 (510), sn-n64 -O0 (310), as0004 (310), -O0 without -g (310), gcc-2.8.1-pm -O0 (3285), ido -O0 (bad), sn-n64-0004/0006/970404 (worse). Tried b3 s8/u8, OR operand order, cast forms, sign constant forms, plain/register s32 var_v1 locals (spill or global GPR shift), inner-scope register var, pointer dst, swapped branches. Residual: exactly 1 extra `sb $v1,($v0)` in the then-arm and `lui $a0,0x8000` emitted after mfc1 instead of before trunc.w.s; target has a single common store after the merge. suggest() refuses a non-exact profile change.\nClean struct C with conditional expression for b3, tested across -O0 profiles and many expression/local variants; best 310 under sn-n64-272-0001 -O0\nOR preserved by removing the (s8) cast; residual is 1 extra sb in the then-arm plus lui scheduled after mfc1. Explicit s32 var_v1 locals spill or shift all GPRs.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795981792.433005,
+  "score_before": 9522,
+  "score_after": 9522,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ee4fad36a591b1e9fc7030fea05556b845cece414a8d9e82a29dc317a3d995bc"
+ },
+ {
+  "function": "pushMmRecState",
+  "text": "Unoptimized (-O0-style $fp frame) despite assigned KMC -O1 profile. Best source 185 under sn-n64-272-0001 -O0; 9935 under assigned profile; saved best 6877 is an old permuter dead end. Remaining diff: 5 f-reg rows (our trunc.w.s f6 vs target f4), `lui $a0,0x8000` after mfc1 instead of before trunc.w.s, extra `move $a0,$v1`. Tried: direct ternary 300 (extra sb in j delay slot, OR folded), inner s8 casts, plain s32 var if/else 1585 (frame 0x18), function-scope register var 1350 (global reg shifts), KMC -O0 (extra nops), SN64 0004/0006/970404 and gcc-2.8.1 worse. Next step: find a source form holding t and l in compiler pseudos (f0/f2, one load each) so trunc lands in f4, and allocate the conditional var to $v1 to remove the a0 move.\nStatement expression with register s32 var plus two register f32 locals; 185 under sn-n64-272-0001 -O0.\nWithout register f32 locals trunc.w.s uses f4 (target-like) but fields are loaded twice (1440); with them, trunc uses f6.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1795983460.29122,
+  "score_before": 9522,
+  "score_after": 9522,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ee4fad36a591b1e9fc7030fea05556b845cece414a8d9e82a29dc317a3d995bc"
+ },
+ {
+  "function": "pushMmRecState",
+  "text": "Push twin of matched func_8008602C. Record: Rec85 = {char p0[0x34]; s32 f34,f38; char p3C[0x34]; f32 f70; char p74[0x2E]; u16 fA2,fA4; char pA6[0x16]; u8 fBC; char pBD[0x1E]; u8 fDB; char pDC[4]; u8 *ptrs[4]; s32 a1[4],a2[4]; u16 h1[4],h2[4]; u8 b1[4],b2[4]; s8 b3[4]}. Best C at revision 120d5176c85036f48f6b: score 100 under sn-n64-272-0001 -O0 -g, one dead move before b3 store. Needs function-scope `register f32 temp_fv0,limit`; subtraction assigned back to temp_fv0 in comma expr; 0x80000000 mask loaded into statement-expression-local `register s32 mask` after sub. Extra function-scope int locals grow frame 0x10->0x18 and shift all registers. Diagnose with compiler_experiments -O0 flags; finish via suggest() at score 0.\nRec85 layout + -O0 profile: 185->160->110->100; no statement expr (310), if/else function-scope var (1325), other compilers/flags (>=100), end-form variants (>=100).\n100 under sn-n64-272-0001 -O0 -g: only an extra dead `move $a1, $v1` before `sb $v1, ($v0)`; 9740 under -O1.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1795984956.183192,
+  "score_before": 9522,
+  "score_after": 9522,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ee4fad36a591b1e9fc7030fea05556b845cece414a8d9e82a29dc317a3d995bc"
+ },
+ {
+  "function": "pushMmRecState",
+  "text": "Compiled once under assigned -O1 (score 9740, stub) as required; best verified source is score 100 under sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O0 -g (saved as 'closer attempt' in brief and in the handoff below). Function is unoptimized (-O0-style $fp frame, 0x10 bytes), assigned gcc-2.7.2-kmc -O1 profile cannot match it; suggest() refuses non-exact profile changes. Sole residual at -O0: one dead `move $a1,$v1` after `or $v1,$v1,$a0` before shared `sb $v1,($v0)`; branch target 8 bytes long. Tried with no improvement: `(s32)var`/`(s8)`/`(u8)` end casts, var&0xFF, var^0, var+0, var=var, non-register var/mask, function-scope register var/mask, plain if/else, always_inline helper, pointer-cast stores, comma-chain wrappers, sn-n64 0004/0006/970404, gcc-2.7.2-kmc -O0 (extra mfc1 NOPs), gcc-2.8.1-pm, -mips2, -fno-strength-reduce. Header v316 now has MmRecPush (donor-twin layout) and extern D_800276E0; knowledge #4294967911 proposed.\nScore-100 statement-expression source under sn-n64-272-0001 -O0 -g, plus ~30 end-form/cast/type/compiler/flag variants; all 100 or worse. `(s32)var` end form just rechecked: still exactly 100 with the same single extra move.\n6877/9740 under assigned -O1 -> 100 under -O0; no variant removed the dead move.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796020855.079697,
+  "score_before": 9740,
+  "score_after": 9740,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:ee4fad36a591b1e9fc7030fea05556b845cece414a8d9e82a29dc317a3d995bc"
+ },
+ {
+  "function": "pushMmRecState",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Target is -O0-style ($fp, 0x10 locals) despite assigned gcc-kmc -O1. Best source: Rec85 (score-25 C from brief) with saturation `({ register s32 v; register s32 mask; v = !(limit <= temp_fv0) ? (s32)temp_fv0 : ((temp_fv0 = temp_fv0 - limit), (mask = 0x80000000, (s32)temp_fv0 | mask)); v; })`, register f32 temp_fv0/limit. Under sn-n64-272-0001 -O0 -g it emits all 105 target instructions plus one extra `move $a1,$v1` before `sb $v1,0(v0)`; score 100. Single-register variants score 185 (f-reg/order diffs + move); plain locals score ~3000; gcc-kmc -O0 has nops (450); other SN64 versions/flags worse. Saved best 6877 is a stale permuter dead end.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796028877.605016,
+  "score_before": 6877,
+  "score_after": 6877
+ },
+ {
+  "function": "pushMmRecState",
+  "text": "Target is -O0-style ($fp frame, 0x10 locals) though assigned profile is gcc-2.7.2-kmc -O1 -g. Under sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float -g the Rec85 struct source with a statement expression reaches score 100/105 insns: everything matches except one extra dead `move $a1,$v1` before `sb $v1,($v0)`. The float arm registers are correct there: mfc1 $v1,$f4 in both arms, lui $a0,0x8000, or $v1,$v1,$a0. All my variants to remove that copy either kept it (score 100) or broke allocation (160-1260). Under the assigned -O1 profile that source is a 46-insn stub (9740); the saved 6877 candidate is restored. A per-function suggest() with the -O0 profile needs an exact source first.\nPlain if/else with register locals; swapped OR operands; register u32 mask; statement expression with register s32 v then mask (both orders); direct assignment of conditional; block-scope registers; mask as literal; v=v; (s32)v; *&v; (void) cast; 6 flag variants; KMC -O0\nBest remains score 100 under sn-n64-272-0001 -O0 -g with `({ register s32 v; register s32 mask; v = cond ? (s32)f : ((f-=limit), (mask=0x80000000, (s32)f|mask)); v; })`; sole diff is one dead `move $a1,$v1` before `sb`. Plain conditional gives correct regs but emits an early `sb` in the true arm and moves `lui $a0`.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796031255.5215738,
+  "score_before": 9740,
+  "score_after": 9740,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:ee4fad36a591b1e9fc7030fea05556b845cece414a8d9e82a29dc317a3d995bc"
+ },
+ {
+  "function": "pushMmRecState",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Target is built UNoptimized (-O0-style: `addiu sp,-0x10; sw fp,8(sp); addu fp,sp,zero; sw a0,0x10(fp);` every local spilled). Assigned gcc-2.7.2-kmc -O1 gives ~6877; sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float -g gives 25-60. A suggest() for the -O0 profile already exists from an earlier agent. Rec struct (confirmed): `typedef struct { char p0[0x34]; s32 f34; s32 f38; char p3C[0x34]; f32 f70; char p74[0x2E]; u16 fA2; u16 fA4; char pA6[0x16]; u8 fBC; char pBD[0x1E]; u8 fDB; char pDC[4]; u8 *ptrs[4]; s32 a1[4]; s32 a2[4]; u16 h1[4]; u16 h2[4]; u8 b1[4]; u8 b2[4]; s8 b3[4]; } Rec85;` with ptrs at 0xE0, a1 at 0xF0, a2 at 0x100, h1 at 0x110, h2 at 0x118, b1 at 0x120, b2 at 0x124, b3 at 0x128, fDB at 0xDB. Score-25 formulation (5 register diffs, 99.8%): saturation `({ register s32 mask; !(limit <= temp_fv0) ? (s32)temp_fv0 : ((temp_fv0 = temp_fv0 - limit), (mask = 0x80000000, (s32)temp_fv0 | mask)); })` \u2014 mask lands in $v1 and the conversion in $a0, the reverse of the target. Score-60 formulation (only 2 rows, 99.4%): replace that with a statement-expression with NO named local and a literal: `({ !(limit <= temp_fv0) ? (s32)temp_fv0 : ((temp_fv0 = temp_fv0 - limit), (s32)temp_fv0 | 0x80000000); })` \u2014 this gets all registers right (conversion $v1, mask literal $a0, `or $v1,$v1,$a0`, shared `sb`) and removes the extra store; the ONLY remaining diff is that GCC emits `lui $a0,0x8000` after `mfc1` while the target emits it before `trunc.w.s`. Tried to force the earlier `lui`: literal on either side of `|`, `(s32)0x80000000`, `-2147483647-1`, named `register s32` result/mask at statement-expression or function scope (all changed allocation or scored worse: 160/205/225/410/800), an unused extra register local (53, frame grew to -0x18), nested statement-expression (270). -fno-strength-reduce did not change the 60.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796033523.947413,
+  "score_before": 6877,
+  "score_after": 6877
+ },
+ {
+  "function": "pushMmRecState",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Target is unoptimised (-O0-style frame 0x10, $fp, locals spilled). Correct compiler is sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float -g. Best C (score 25, only 5 register diffs in the saturation block) is the score-25 source in the brief: statement expression with `register f32 temp_fv0, limit` and one `register s32 mask`. Target saturation: `sub.s f0,f0,f2; lui a0,0x8000; trunc.w.s f4,f0; mfc1 v1,f4; or v1,v1,a0; sb v1,(v0)`. Ours: same except `lui v1` / `mfc1 a0` / `or a0,a0,v1` / `sb a0`. Tried this session: (a) two integer register locals `register s32 v; register s32 mask;` -> core block EXACT but 4 extra `move a2,v1; move a1,a2` at both branch ends (score 400); (b) `register s32 dummy;` first -> frame 0x18, score 53; (c) `register s32 dummy = 0;` first -> one extra `move v1,zero`, score 120; (d) inline literal with no register variable -> correct registers but lui after mfc1 and extra `sb` in true branch (score 310); (e) plain if/else with spilled s32 local -> score 2390. Compiler versions 0004/970404/2.8.1 much worse.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1796036319.58994,
+  "score_before": 6877,
+  "score_after": 6877
+ },
+ {
+  "function": "pushMmRecState",
+  "text": "Function is genuinely built UNoptimised: sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float -g ($fp frame, all locals spilled). The assigned gcc-2.7.2-kmc -O1 profile scores 6877-9935 on the correct C, so byte diffs under compile_and_diff here are profile artefacts; judge -O0 candidates with try_compiler/compiler_experiments. Two useful source revisions: 393f3b609122d4444959 (Rec85 struct; statement expression with no integer register locals; `({ !(limit <= temp_fv0) ? (s32)temp_fv0 : ((temp_fv0 = temp_fv0 - limit), (s32)temp_fv0 | 0x80000000); })`) scores 60 under -O0 with ONLY two reordered rows: target `lui a0,0x8000; trunc.w.s f4,f0; mfc1 v1,f4; or v1,v1,a0`, ours `trunc.w.s; mfc1; lui a0,0x8000; or`. Revision f7db28de089a155f23b2 (two register s32 locals `result` then `mask` inside statement expression) scores 25 under -O0: correct saturation instructions, correct lui placement and registers, but two extra `move a1,v1` at the ternary branch ends and final `sb a1`. Declaring register locals at function scope shifts all 64 register rows; if/else instead of ternary adds `mov.s f4,f0`; one-register result puts literal mask in a1 and lui late; OR-operand swap is neutral at 25. gcc-2.7.2-kmc -O0 and sn-n64-272-0004 -O0 are much worse. suggest() for the -O0 profile is rejected until the C is exact.\ntry_compiler at sn-n64-272-0001 -O0 -g with statement expressions, register locals (one/two, result/mask order), OR operand swaps, literal casts, if/else, precomputed pointer, and gcc-2.7.2-kmc/0004; best 60 (lui reordered only) and 25 (two extra moves)\nscore-60 source has exactly the target registers and instruction set, differing only in lui placement; score-25 source has lui early and exact saturation but two move a1,v1 copies",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796043966.347564,
+  "score_before": 9740,
+  "score_after": 9740,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:ee4fad36a591b1e9fc7030fea05556b845cece414a8d9e82a29dc317a3d995bc"
+ },
+ {
+  "function": "pushMmRecState",
+  "text": "This function is built UNOPTIMISED despite the assigned -O1 profile. Correct C (using the shared MmRecPush struct) scores 60 under sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float -g via try_compiler; the only remaining diff is `lui $a0,0x8000` placed AFTER mfc1 instead of between sub.s and trunc.w.s in the b3 sign-mask expression. Plain s32 register locals spill or wreck allocation; register s32 at function scope shifts every register. Use try_compiler (-O0), not compile_and_diff (-O1), to judge.\n\nBuilt at -O0, not assigned -O1. Best source is revision 70e3db7ac0855610a92f (MmRecPush struct, register f32 floats); scores 60 via try_compiler sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float -g, perfect registers. Only diff: lui $a0,0x8000 after mfc1 instead of between sub.s and trunc.w.s. Plain s32 locals spill; register s32 at function scope shifts all registers. Do not judge with compile_and_diff (-O1).\nscore-60 C under sn-n64-272-0001 -O0: only lui $a0,0x8000 is late (after mfc1, target wants between sub.s and trunc.w.s). Tried mask operand swaps, literal/register/statement-expr locals, constant spellings, all SN64/KMC profiles, plain if/else.\n6877 under assigned -O1 to 60 under -O0. Candidate 70e3db7 scores 9935 under -O1; judge only with try_compiler -O0.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796053666.343133,
+  "score_before": 9935,
+  "score_after": 9935,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ee4fad36a591b1e9fc7030fea05556b845cece414a8d9e82a29dc317a3d995bc"
+ },
+ {
+  "function": "pushMmRecState",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Target is -O0 build; best is score 10 under sn-n64-272-0001 -O0 -g via try_compiler (source in brief; only mfc1/or register diff in saturation block: target mfc1 $v1; or $v1,$v1,$a0). Profile needs changing to -O0 -g; didn't match in function's own -O1 profile.",
+  "by": "api-route-llm-1",
+  "created_at": 1796055118.144544,
+  "score_before": 6877,
+  "score_after": 6877
  }
 ]
