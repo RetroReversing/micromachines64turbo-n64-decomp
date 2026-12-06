@@ -11,7 +11,7 @@ extern u8 D_80093A3C[];
 extern char D_800AD408[];
 extern char D_801D20D0[];
 
-/* Plays a sound effect in a free sound slot: stops the slot's previous sound, starts the new one from the sound table, and sets its level and offset. */ void playSfx(s32 sfxIndex) {
+/* Plays sound effect sfxIndex (0-11) on its fixed slot when the sound table has room: stops the slot's previous sound, starts the new one, and sets its level and offset. */ /* Plays a sound effect in a free sound slot: stops the slot's previous sound, starts the new one from the sound table, and sets its level and offset. */ void playSfx(s32 sfxIndex) {
     s32 *slotPtr;
     s32 prevSlot;
     s32 entryOffset;
