@@ -13,46 +13,46 @@ inline static int inline_fn(s32 arg0, s32 arg1)
   return arg0 + arg1;
 }
 
-void lzDecompress(s32 arg0, s32 arg1)
+/* LZ-decompresses a stream into a ring buffer: symbols below 0x100 are literal bytes, larger ones copy an earlier run, and 0x100 ends the stream. */ void lzDecompress(s32 arg0, s32 arg1)
 {
   char *__base_D_8010A540;
   s32 temp_a0;
   s32 temp_a1;
   s32 temp_s0;
   s32 temp_s2;
-  s32 temp_v1;
+  s32 outIndex;
   s32 temp_v1_2;
   s32 var_a0;
   s32 var_a1;
   s32 var_a2;
-  s32 var_s1;
-  s32 temp_v0;
+  s32 ringPos;
+  s32 symbol;
   char *__base_D_800FFCA0;
-  var_s1 = 0;
+  ringPos = 0;
   func_800D4518();
   __base_D_8010A540 = D_8010A540;
   __base_D_800FFCA0 = D_800FFCA0;
   for (;;)
   {
-    temp_v0 = func_800D48EC(arg0);
-    if (temp_v0 != 0x100)
+    symbol = func_800D48EC(arg0);
+    if (symbol != 0x100)
     {
-      if (!(temp_v0 >= 0x100))
+      if (!(symbol >= 0x100))
       {
-        temp_v1 = D_800FFCC0;
-        D_800FFCC0 = inline_fn(temp_v1, 1);
-        *((u8 *) inline_fn(arg1, temp_v1)) = temp_v0;
+        outIndex = D_800FFCC0;
+        D_800FFCC0 = inline_fn(outIndex, 1);
+        *((u8 *) inline_fn(arg1, outIndex)) = symbol;
         D_800FFCB8 += 1;
-        *((u8 *) ((char *)(var_s1 + (int) __base_D_8010A540))) = temp_v0;
-        var_s1 = inline_fn(var_s1, 1);
-        var_s1 = (-(var_s1 != D_8010A53C)) & var_s1;
+        *((u8 *) ((char *)(ringPos + (int) __base_D_8010A540))) = symbol;
+        ringPos = inline_fn(ringPos, 1);
+        ringPos = (-(ringPos != D_8010A53C)) & ringPos;
       }
       else
       {
-        temp_s0 = (((s32) temp_v0) - ((s32) 0x101)) / 62;
-        temp_s2 = temp_v0 - inline_fn(temp_s0 * 0x3E, 0xFE);
-        var_a0 = var_s1 - inline_fn(inline_fn(func_800D449C(arg0, *((s16 *) ((temp_s0 * 2) + __base_D_800FFCA0))), temp_s2), *((s32 *) ((temp_s0 * 4) + D_8010A500)));
-        var_a1 = var_s1;
+        temp_s0 = (((s32) symbol) - ((s32) 0x101)) / 62;
+        temp_s2 = symbol - inline_fn(temp_s0 * 0x3E, 0xFE);
+        var_a0 = ringPos - inline_fn(inline_fn(func_800D449C(arg0, *((s16 *) ((temp_s0 * 2) + __base_D_800FFCA0))), temp_s2), *((s32 *) ((temp_s0 * 4) + D_8010A500)));
+        var_a1 = ringPos;
         if (var_a0 < 0)
         {
           var_a0 += D_8010A53C;
@@ -82,10 +82,10 @@ void lzDecompress(s32 arg0, s32 arg1)
           break;
           }
         }
-        var_s1 += temp_s2;
-        if (var_s1 >= D_8010A53C)
+        ringPos += temp_s2;
+        if (ringPos >= D_8010A53C)
         {
-          var_s1 -= D_8010A53C;
+          ringPos -= D_8010A53C;
         }
       }
       continue;
