@@ -11,16 +11,16 @@ typedef struct {
     u8 padD80[0x1230 - 0xD80];
     Vec3i x1230[3];
 } Big;
-extern Big *D_800B2D9C;
+extern Big *hudSlotTable;
 
 void func_8004399C(void) {
     s32 i;
     i = 0;
     do {
-        D_800B2D9C->dst[i] = D_800B2D9C->src[i];
+        hudSlotTable->dst[i] = hudSlotTable->src[i];
         i++;
     } while (i < 0x32);
-    D_800B2D9C->x78[0] = D_800B2D9C->x1230[0];
-    D_800B2D9C->x78[1] = D_800B2D9C->x1230[1];
-    D_800B2D9C->x618 = D_800B2D9C->x1230[2];
+    hudSlotTable->x78[0] = hudSlotTable->x1230[0];
+    hudSlotTable->x78[1] = hudSlotTable->x1230[1];
+    hudSlotTable->x618 = hudSlotTable->x1230[2];
 }

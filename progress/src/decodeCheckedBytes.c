@@ -12,9 +12,9 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_800E5598(s32, s32, u8 *);              /* extern */
+M2C_UNK packNibblePair(s32, s32, u8 *);              /* extern */
 
-s32 func_800E57B4(void *arg0, u16 arg1, u8 *arg2) {
+s32 decodeCheckedBytes(void *arg0, u16 arg1, u8 *arg2) {
     u8 sp10;
     u8 expect;
     s32 temp_v0_2;
@@ -32,7 +32,7 @@ s32 func_800E57B4(void *arg0, u16 arg1, u8 *arg2) {
     void *temp_v0;
 
     var_s4 = 0;
-    func_800E5598((M2C_FIELD(arg0, u8 *, 0) - 0x41) & 0xFF, (M2C_FIELD(arg0, u8 *, 1) - 0x4B) & 0xFF, &sp10);
+    packNibblePair((M2C_FIELD(arg0, u8 *, 0) - 0x41) & 0xFF, (M2C_FIELD(arg0, u8 *, 1) - 0x4B) & 0xFF, &sp10);
     expect = sp10;
     var_s1 = arg1 & 0xFFFF;
     var_s3 = 2;
@@ -48,7 +48,7 @@ s32 func_800E57B4(void *arg0, u16 arg1, u8 *arg2) {
             if (var_s2 > 0) {
                 do {
                     temp_v0 = arg0 + var_s3;
-                    func_800E5598((M2C_FIELD(temp_v0, u8 *, 0) - 0x41) & 0xFF, (M2C_FIELD(temp_v0, u8 *, 1) - 0x4B) & 0xFF, &sp10);
+                    packNibblePair((M2C_FIELD(temp_v0, u8 *, 0) - 0x41) & 0xFF, (M2C_FIELD(temp_v0, u8 *, 1) - 0x4B) & 0xFF, &sp10);
                     var_s3 += 2;
                     *(arg2 + var_s4) = sp10;
                     var_s0 += 1;

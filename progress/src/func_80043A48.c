@@ -8,14 +8,14 @@ typedef struct {
     Vec3i src[0x60];
     Vec3i x1224;
 } Big;
-extern Big *D_800B2D9C;
+extern Big *hudSlotTable;
 
 void func_80043A48(void) {
     s32 i;
     i = 0;
     do {
-        D_800B2D9C->dst[i] = D_800B2D9C->src[i];
+        hudSlotTable->dst[i] = hudSlotTable->src[i];
         i++;
     } while (i < 0x60);
-    D_800B2D9C->x72C = D_800B2D9C->x1224;
+    hudSlotTable->x72C = hudSlotTable->x1224;
 }

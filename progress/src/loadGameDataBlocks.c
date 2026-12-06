@@ -3,7 +3,7 @@ s32 func_8004360C();
 s32 func_80043728();
 s32 func_8004383C();
 s32 func_80043928();
-s32 func_80043AB4();
+s32 loadRaceHudPage();
 s32 func_80043BFC();
 s32 func_80044120();
 s32 func_800447C8();
@@ -23,7 +23,7 @@ extern u32 D_800B2D84;
 extern s32 gTrackDataEnd;
 extern u8 D_800B2D94;
 extern s32 D_800B2D98;
-extern u32 *D_800B2D9C;
+extern u32 *hudSlotTable;
 extern s32 gTrackDataBase;
 
 /* Loads the game's data blocks into the heap in turn, aligning each to 16 bytes and recording the pointers and sizes that later code uses. */ void loadGameDataBlocks(void) {
@@ -47,12 +47,12 @@ extern s32 gTrackDataBase;
     func_800E6240(4);
     heapCursor += 4;
     blockSize = D_800B2D6C * 12;
-    D_800B2D9C = func_800E61EC(blockSize, 0);
-    func_80043928(D_800B2D9C, heapCursor, blockSize);
+    hudSlotTable = func_800E61EC(blockSize, 0);
+    func_80043928(hudSlotTable, heapCursor, blockSize);
     heapCursor = (heapCursor + blockSize + 0xF) & ~0xF;
     func_8004383C(&heapCursor, &D_800B2D80);
     if (D_800B2D94 == 5) {
-        blockPtr = func_80043AB4();
+        blockPtr = loadRaceHudPage();
         func_800E6240(func_800E6270(1) - (blockPtr += D_800B2D80));
     }
     heapCursor = (heapCursor + 0xF) & ~0xF;

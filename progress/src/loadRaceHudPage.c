@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80044394(s16, s16, s32);                   /* extern */
+s32 loadHudSlot(s16, s16, s32);                   /* extern */
 extern s32 raceHudPage;
-extern void *D_800B2D9C;
+extern void *hudSlotTable;
 
-s32 func_80043AB4(void) {
+s32 loadRaceHudPage(void) {
     s16 var_a0;
     s16 var_a0_2;
     s16 var_a0_3;
@@ -27,34 +27,34 @@ s32 func_80043AB4(void) {
     s32 var_s0_3;
 
     if (raceHudPage == 0x21) {
-        func_80044394(0x120, 0xA, 0);
-        func_80044394(0x121, 0xB, 0);
-        func_80044394(0x122, 0x82, 0);
-        var_a2_2 = M2C_FIELD(D_800B2D9C, s32 *, 0x720);
+        loadHudSlot(0x120, 0xA, 0);
+        loadHudSlot(0x121, 0xB, 0);
+        loadHudSlot(0x122, 0x82, 0);
+        var_a2_2 = M2C_FIELD(hudSlotTable, s32 *, 0x720);
         var_s0 = 0;
         do {
-            var_a2_2 = func_80044394((var_s0 + 0xF3), (s16) (var_s0 + 0x98), var_a2_2);
+            var_a2_2 = loadHudSlot((var_s0 + 0xF3), (s16) (var_s0 + 0x98), var_a2_2);
             var_s0 += 1;
             
         } while (var_s0 < 0x2D);
         var_s0_2 = 0;
         do {
-            var_a2_2 = func_80044394((var_s0_2 + 0x184), (s16) (var_s0_2 + 0xC5), var_a2_2);
+            var_a2_2 = loadHudSlot((var_s0_2 + 0x184), (s16) (var_s0_2 + 0xC5), var_a2_2);
             var_s0_2 += 1;
             
         } while (var_s0_2 < 3);
         return var_a2_2;
     }
     if (raceHudPage == 0x24) {
-        func_80044394(0x183, 0x99, 0);
-        var_a2 = M2C_FIELD(D_800B2D9C, s32 *, 0x75C);
+        loadHudSlot(0x183, 0x99, 0);
+        var_a2 = M2C_FIELD(hudSlotTable, s32 *, 0x75C);
         var_s0_3 = 0;
         do {
-            var_a2 = func_80044394((var_s0_3 + 0x123), (s16) (var_s0_3 + 0x9D), var_a2);
+            var_a2 = loadHudSlot((var_s0_3 + 0x123), (s16) (var_s0_3 + 0x9D), var_a2);
             var_s0_3 += 1;
             
         } while (var_s0_3 < 0x60);
         return var_a2;
     }
-    return M2C_FIELD(D_800B2D9C, s32 *, 0xB28);
+    return M2C_FIELD(hudSlotTable, s32 *, 0xB28);
 }

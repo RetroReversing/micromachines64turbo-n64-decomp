@@ -226,8 +226,7 @@ void func_800638D4(s32 arg0, u8 arg1, u8 arg2, u8 arg3)
   gfxCursor[0] = temp_v1_21 + 8;
   *((s32 *) (((char *) temp_v1_21) + 0)) = (  {
     u32 b = 0xAC000;
-    short a = 0xE4000000;
-    (a | ((((arg2 & 0xFF) * 0x38) + 0x74) & 0xFFF)) | b;
+    (((((arg2 & 0xFF) * 0x38) + 0x74) & 0xFFF) | ({ u32 op = 0xE4000000; op; })) | b;
   }
 );
   *((s32 *) (((char *) temp_v1_21) + inline_fn2())) = 0x6C094;

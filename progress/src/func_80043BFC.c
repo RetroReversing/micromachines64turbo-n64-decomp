@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_800444C0(s16, s16, s32);                   /* extern */
 extern s32 raceHudPage;
-extern void *D_800B2D9C;
+extern void *hudSlotTable;
 
 s32 func_80043BFC(void) {
     s16 var_a0;
@@ -30,7 +30,7 @@ s32 func_80043BFC(void) {
         func_800444C0(0x120, 0xA, 0);
         func_800444C0(0x121, 0xB, 0);
         func_800444C0(0x122, 0x82, 0);
-        var_a2_2 = M2C_FIELD(D_800B2D9C, s32 *, 0x724);
+        var_a2_2 = M2C_FIELD(hudSlotTable, s32 *, 0x724);
         var_s0 = 0;
         do {
             var_a2_2 = func_800444C0((var_s0 + 0xF3), (s16) (var_s0 + 0x98), var_a2_2);
@@ -47,7 +47,7 @@ s32 func_80043BFC(void) {
     }
     if (raceHudPage == 0x24) {
         func_800444C0(0x183, 0x99, 0);
-        var_a2 = M2C_FIELD(D_800B2D9C, s32 *, 0x760);
+        var_a2 = M2C_FIELD(hudSlotTable, s32 *, 0x760);
         var_s0_3 = 0;
         do {
             var_a2 = func_800444C0((var_s0_3 + 0x123), (s16) (var_s0_3 + 0x9D), var_a2);
@@ -56,5 +56,5 @@ s32 func_80043BFC(void) {
         } while (var_s0_3 < 0x60);
         return var_a2;
     }
-    return M2C_FIELD(D_800B2D9C, s32 *, 0xB2C);
+    return M2C_FIELD(hudSlotTable, s32 *, 0xB2C);
 }
