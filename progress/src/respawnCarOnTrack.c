@@ -20,7 +20,7 @@ M2C_UNK func_8005FE90(s32, s32, s32, M2C_UNK, s32); /* extern */
 M2C_UNK func_800603A8(s16, s16, s16, M2C_UNK);      /* extern */
 M2C_UNK func_80060BE8(void *, M2C_UNK, M2C_UNK);    /* extern */
 M2C_UNK func_80061754(u8);                          /* extern */
-void *func_80068BC0();                              /* extern */
+void *allocPoolNode();                              /* extern */
 M2C_UNK func_8006EE30(void *);                      /* extern */
 M2C_UNK func_8006F588(void *);                      /* extern */
 M2C_UNK spawnDebrisBurst(void *, s32);                 /* extern */
@@ -93,7 +93,7 @@ int abs(int);
 block_25:
             queueSfxSlot(5, 1, 1, engineSfxTable[M2C_FIELD(car, s16 *, 0x216)], 0xC);
         }
-        effectNode = func_80068BC0();
+        effectNode = allocPoolNode();
         M2C_FIELD(car, M2C_UNK **, 0x168) = effectNode;
         M2C_FIELD(effectNode, s32 *, 0x10) = 0x32;
         M2C_FIELD(car, s16 *, 0x16C) = 5;

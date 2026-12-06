@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_80068BC0();                              /* extern */
+void *allocPoolNode();                              /* extern */
 void *allocObjectNode();                              /* extern */
 
 void func_800D610C(void *arg0) {
@@ -21,7 +21,7 @@ void func_800D610C(void *arg0) {
 
     temp_v0 = allocObjectNode();
     if (temp_v0 != NULL) {
-        temp_v0_2 = func_80068BC0();
+        temp_v0_2 = allocPoolNode();
         M2C_FIELD(temp_v0, M2C_UNK **, 0x4C) = temp_v0_2;
         M2C_FIELD(temp_v0_2, u16 *, 4) = (u16) M2C_FIELD(arg0, u16 *, 2);
         M2C_FIELD(M2C_FIELD(temp_v0, M2C_UNK **, 0x4C), u16 *, 6) = (u16) M2C_FIELD(arg0, u16 *, 6);

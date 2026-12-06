@@ -6,7 +6,7 @@ s32 func_8003EE04(void *, s32 *, int, s16);
 s32 func_8004817C(void *);
 s32 func_8004B210(void *, s32 *);
 s32 func_80054EBC(void *);
-s32 func_800556F8(void *);
+s32 initRacerRaceState(void *);
 s32 func_80066C60(s16);
 s32 func_8006EFB0(void *);
 s32 freeObjectNode(void *);
@@ -83,7 +83,7 @@ void func_800CF388(void *arg0) {
         if (*((u16 *)((s8 *)&D_80208308 + (currentRacerIndex * 0x270))) != 0) {
             (*(u16 *)((s8 *)var_s4 + 0xC)) = 0xBFU;
         } else {
-            func_800556F8((currentRacerIndex * 0x270) + (u8 *)&raceObjects);
+            initRacerRaceState((currentRacerIndex * 0x270) + (u8 *)&raceObjects);
         }
     }
     if ((s16) (*(u16 *)((s8 *)var_s4 + 0xC)) == 0x64) {

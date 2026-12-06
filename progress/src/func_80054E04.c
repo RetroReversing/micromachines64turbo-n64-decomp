@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
-void *func_80068BC0();                              /* extern */
+void *allocPoolNode();                              /* extern */
 
 void func_80054E04(void *arg0) {
     s32 var_v0;
@@ -24,7 +24,7 @@ void func_80054E04(void *arg0) {
     M2C_FIELD(arg0, s16 *, 0x1C0) = 0;
     M2C_FIELD(arg0, s16 *, 0x1BE) = 0;
     M2C_FIELD(arg0, s16 *, 0x1BC) = 0;
-    temp_v0 = func_80068BC0();
+    temp_v0 = allocPoolNode();
     M2C_FIELD(arg0, M2C_UNK **, 0x1B8) = temp_v0;
     M2C_FIELD(temp_v0, s32 *, 0x10) = 0x32;
     M2C_FIELD(arg0, s16 *, 0x1C4) = 3;

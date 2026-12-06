@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_80038B7C();                            /* extern */
 M2C_UNK func_8005FDD8(s16, s16, s16);               /* extern */
 M2C_UNK func_800603A8(s16, s16, s16, M2C_UNK);      /* extern */
-void *func_80068BC0();                              /* extern */
+void *allocPoolNode();                              /* extern */
 
 void func_80054EBC(void *arg0) {
     void *temp_v0;
@@ -24,7 +24,7 @@ void func_80054EBC(void *arg0) {
     M2C_FIELD(arg0, s16 *, 0x16E) = 1;
     M2C_FIELD(arg0, s16 *, 0x170) = 0x28;
     func_80038B7C();
-    temp_v0 = func_80068BC0();
+    temp_v0 = allocPoolNode();
     M2C_FIELD(arg0, M2C_UNK **, 0x168) = temp_v0;
     M2C_FIELD(temp_v0, s32 *, 0x10) = 0x32;
     M2C_FIELD(arg0, s16 *, 0x16C) = 5;

@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern M2C_UNK *D_800BDB90;
 extern M2C_UNK *D_800BDB94;
 
-M2C_UNK *func_80068BC0(void) {
+M2C_UNK *allocPoolNode(void) {
     M2C_UNK *temp_v1;
 
     temp_v1 = D_800BDB90;
