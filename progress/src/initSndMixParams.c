@@ -25,7 +25,7 @@ typedef struct {
     void *m20;
 } Rec_func_80090794_arg0;
 
-void func_80090794(void *arg0) {
-    (((Rec_func_80090794_arg0 *) arg0)->m1C) = 6;
-    (((Rec_func_80090794_arg0 *) arg0)->m20) = &D_8009AA28;
+/* Sets a mix parameter block to state 6 and points its pointer field at D_8009AA28. */ void initSndMixParams(void *mixParams) {
+    (((Rec_func_80090794_arg0 *) mixParams)->m1C) = 6;
+    (((Rec_func_80090794_arg0 *) mixParams)->m20) = &D_8009AA28;
 }
