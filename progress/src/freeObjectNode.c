@@ -4,7 +4,7 @@ typedef struct Node {
 } Node;
 extern Node *D_80108744;
 extern Node *D_80108748;
-extern s32 D_80108750;
+extern s32 raceStageCounter;
 void freeObjectNode(Node *arg0)
 {
   Node *cur;
@@ -26,5 +26,5 @@ void freeObjectNode(Node *arg0)
   }
   arg0->next = D_80108744;
   D_80108744 = arg0;
-  D_80108750 += 1;
+  raceStageCounter += 1;
 }

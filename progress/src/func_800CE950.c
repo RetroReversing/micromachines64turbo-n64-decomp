@@ -1,7 +1,7 @@
 extern s32 *D_80108744;
 extern s32 D_80108748;
 extern s32 D_8010874C;
-extern s32 D_80108750;
+extern s32 raceStageCounter;
 extern char D_801DF458[];
 extern char D_801DF460[];
 extern char D_801DF490[];
@@ -25,6 +25,6 @@ void func_800CE950(void) {
     *(s32 *)(D_801DF460 + cell_2) = 0;
     D_80108744 = (s32 *)D_801DF458;
     D_80108748 = 0;
-    D_80108750 = 0x1E;
+    raceStageCounter = 0x1E;
     D_8010874C = 0;
 }

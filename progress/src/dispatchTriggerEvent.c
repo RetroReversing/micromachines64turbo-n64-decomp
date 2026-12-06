@@ -26,7 +26,7 @@ s32 func_800711FC(void *);                 /* extern */
 s32 func_800713BC(void *);                 /* extern */
 s32 func_800716B0(void *);                 /* extern */
 s32 startRacerHudScenes(void);                    /* extern */
-s32 func_800D0B98();                            /* extern */
+s32 spawnJitterOnIdleRacers();                            /* extern */
 extern void *activeTriggerList;
 
 /* Runs the action of a trigger record for an actor, unless the actor is already in activeTriggerList; then sets the trigger's owner and timer and plays a sound at the actor. */
@@ -84,7 +84,7 @@ void dispatchTriggerEvent(void *actor, s32 triggerRec) {
         case 12:
             initRacerEventObjects();
 block_21:
-            func_800D0B98();
+            spawnJitterOnIdleRacers();
             break;
         case 13:
             advanceRacerEventObjects();
@@ -95,7 +95,7 @@ block_21:
         case 15:
             startRacerHudScenes();
             {
-            func_800D0B98();break;}
+            spawnJitterOnIdleRacers();break;}
         }
         if ((*(s32 **)((s8 *)trigger + 4)) != NULL) {
             (*(s16 *)((s8 *)trigger + 8)) = (u16) (*(s16 *)((s8 *)actor + 0x216));

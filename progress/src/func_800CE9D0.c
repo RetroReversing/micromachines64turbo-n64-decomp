@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 extern void *D_80108744;
 extern void *D_80108748;
-extern s32 D_80108750;
+extern s32 raceStageCounter;
 
 void *func_800CE9D0(void) {
     void *temp_v1;
@@ -25,7 +25,7 @@ void *func_800CE9D0(void) {
         M2C_FIELD(temp_v1, M2C_UNK **, 8) = (void *) D_80108748;
         D_80108748 = temp_v1;
         M2C_FIELD(temp_v1, s16 *, 0) = 0;
-        D_80108750 -= 1;
+        raceStageCounter -= 1;
     }
     return temp_v1;
 }
