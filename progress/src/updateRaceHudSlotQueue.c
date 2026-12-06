@@ -9,7 +9,7 @@ inline static s8 *inline_fn2(void *arg0, int arg1)
   return ((s8 *) arg0) + arg1;
 }
 
-void func_800FEED8_code_800F784C(void)
+/* Runs one step of the race HUD slot queue for the current phase: phases 0 and 1 append the next slot to a queue and move finished slots along, phase 2 resets the queue and advances to phase 3. */ void updateRaceHudSlotQueue(void)
 {
   u8 temp_a1;
   u8 temp_a1_2;

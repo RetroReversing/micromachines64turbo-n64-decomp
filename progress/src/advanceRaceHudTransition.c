@@ -10,7 +10,7 @@ s32 func_800F5A04_code_800F4F08();
 s32 updateRaceHudStandings();
 s32 func_800F6594_code_800F4F08();
 s32 func_800FE61C_code_800F784C();
-s32 func_800FEED8_code_800F784C();
+s32 updateRaceHudSlotQueue();
 s32 resetHudSlots();
 s32 func_8022B2C4();
 extern s8 raceTransitionPending;
@@ -156,7 +156,7 @@ s32 slotIndex;
       goto block_34;
     }
     func_8005901C();
-    func_800FEED8_code_800F784C();
+    updateRaceHudSlotQueue();
     func_80059094();
     if ((*((u8 *) (((s8 *) gameState) + 0x297D))) != 3)
     {

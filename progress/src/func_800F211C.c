@@ -18,7 +18,7 @@ s32 initHudPanel(void *, s32, s32, s32, s32, s32, s32, s32); /* extern */
 s32 startMenuTransition(s32, s32);            /* extern */
 s32 func_800FEE80_code_800F784C();              /* extern */
 s32 func_800FEEAC_code_800F784C();              /* extern */
-s32 func_800FEED8_code_800F784C(void);        /* extern */
+s32 updateRaceHudSlotQueue(void);        /* extern */
 s32 func_802248D4_code_80222D60(void *, void *, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
 extern s32 D_80093270;
 extern s32 raceObjectCount;
@@ -77,7 +77,7 @@ void func_800F211C(void) {
                 var_v0 = (*(u8 *)((s8 *)p80096A0C + 0x296C));
 block_6:
                 (*(u8 *)((s8 *)p80096A0C + 0x298A)) = var_v0;
-                func_800FEED8_code_800F784C();
+                updateRaceHudSlotQueue();
                 var_s0 = 0;
             }
         }
