@@ -14,7 +14,7 @@ extern s16 D_800B8532;
 extern s16 D_800B853E;
 extern s16 D_800B8540;
 
-/* Scans the cells of the current grid for one whose bounds contain the region (in 128-unit steps); selects it and, unless stopOnFirstSelect is set, keeps scanning. */ void selectContainingCell(void) {
+/* Scans the cells of the current grid for one whose bounds contain the region (in 128-unit steps) and selects it; returns after the first match when stopOnFirstSelect is set. */ /* Scans the cells of the current grid for one whose bounds contain the region (in 128-unit steps); selects it and, unless stopOnFirstSelect is set, keeps scanning. */ void selectContainingCell(void) {
     s32 minZ;
     s32 maxZ;
     s32 minX;
