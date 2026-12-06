@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void decrementObjectTimer(void *arg0) {
-    s16 temp_v0;
+/* Counts down the 16-bit timer at offset 0x126 of object, stopping at zero. */ void decrementObjectTimer(void *object) {
+    s16 timer;
 
-    temp_v0 = M2C_FIELD(arg0, s16 *, 0x126);
-    if (temp_v0 != 0) {
-        M2C_FIELD(arg0, s16 *, 0x126) = (s16) (temp_v0 - 1);
+    timer = M2C_FIELD(object, s16 *, 0x126);
+    if (timer != 0) {
+        M2C_FIELD(object, s16 *, 0x126) = (s16) (timer - 1);
     }
 }
