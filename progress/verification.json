@@ -58379,6 +58379,78 @@
    "unit": "local_source_4294968446",
    "mode": "rom"
   },
+  "readRecordHeader": {
+   "format": 1,
+   "verdict": "exact",
+   "abi": {
+    "arch": "mips",
+    "big_endian": true,
+    "gp": 0,
+    "platform": "n64",
+    "rom_sha1": "9672fa010a06adf01074c9720ee46031f5d9e101"
+   },
+   "symbols_sha256": "4ffff8e13bb630c0a21b9c04c8c3caeb902db5f17e48d75e4fdc0e214104750c",
+   "recorded_at": 1796539429.072991,
+   "attempt_id": 1236950653266,
+   "source_sha256": "ac698079483c6e4081d6fbe37ffd7fb5c96b9bdcb9ed9a4eb09e2c7da4d09d13",
+   "header_sha256": "dc6189095b124fa1b61b7a1c0f7276859465e9a204674b3a82ba52ee9a02e950",
+   "context_version": 816,
+   "compiler": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "flags": [
+     "-G0",
+     "-mips3",
+     "-mgp32",
+     "-mfp32",
+     "-O0",
+     "-g"
+    ],
+    "timeout": 20
+   },
+   "compiler_identity": {
+    "toolchain": "gcc-2.7.2-kmc",
+    "registry_sha256": "5ef31522f566e75a574671e7fb34b3a19469a57d7db88f64cee3d41e5a942b25",
+    "install_sha256": "c6bac03886ec74260ab0f44614df86e236f46917e31a7f8acfe28e021e13db98",
+    "executables": {
+     "gcc": "d5040a0455ea435101eb64d23cfc41cd8111c733a6945128d8f25fa6cddac814",
+     "cc1": "8bb09e09f15e44b8fe27c4d232770d999d18c927a07378bfc90f391a5f57ba1f",
+     "as": "4bf2c8fa4d91917186280914f53f3f28c44b49e7507298ed9f22a6e1fbbf0c21"
+    }
+   },
+   "settings": {
+    "mode": "rom",
+    "platform": "n64",
+    "compiler": {
+     "toolchain": "gcc-2.7.2-kmc",
+     "flags": [
+      "-G0",
+      "-mips3",
+      "-mgp32",
+      "-mfp32",
+      "-O0",
+      "-g"
+     ],
+     "timeout": 20
+    },
+    "settings_source": "project configuration at recording; temporary compile overrides may differ",
+    "gp": 0,
+    "big_endian": true,
+    "rom": {
+     "sha1": "9672fa010a06adf01074c9720ee46031f5d9e101",
+     "game_code": "NV3E",
+     "region": "North America",
+     "byte_order": "z64"
+    },
+    "context_unit": "room_verified_1236950582410",
+    "scoring_revision": "fa40ffae2e724e6ce8d22706624dee1f28e99880f0398aedf57b50ebe1d4711f",
+    "context_sha256": "dc6189095b124fa1b61b7a1c0f7276859465e9a204674b3a82ba52ee9a02e950"
+   },
+   "target_sha256": "0616b9ee07180f902af5c544fc2a3197d207017dab47b7966bdff1113e3ad8ff",
+   "relocations_sha256": "d9524bb1da560684b2cbf92e9f73388dfe0ddcaec9b886a5f007d77b7ed79923",
+   "vram": 2148035440,
+   "unit": "room_verified_1236950582410",
+   "mode": "rom"
+  },
   "initializeAudioVoices": {
    "format": 1,
    "verdict": "exact",
@@ -93511,6 +93583,7 @@
   "37d8731a70c799aaa4406f47e83de3188abfaad9139983d761f26138ef1c91a0": "typedef struct {\n    char pad_0[0x34];\n    s32 field_34;\n    s32 field_38;\n    char pad_3C[0x44];\n    s32 field_80;\n    char pad_84[4];\n    s32 field_88;\n    s32 field_8C;\n    char pad_90[0x12];\n    s16 field_A2;\n    s16 field_A4;\n} Rec;\n\n/* Reads three big-endian u16 values from the stream: the first is added to the record's base at field_80, and the next two are offsets stored at field_38 (plus field_8C) and field_34 (plus field_88), with both enabled flags set; returns the new field_80 value. */ s32 readPackedPosition(void *record, u8 *stream)\n{\n    s32 offset;\n    s32 base;\n\n    base = *stream++ << 8;\n    base += *stream++;\n    offset = *stream++ << 8;\n    offset += *stream++;\n    ((Rec *)record)->field_38 = ((Rec *)record)->field_8C + offset;\n    ((Rec *)record)->field_A2 = 1;\n    offset = *stream++ << 8;\n    offset += *stream++;\n    ((Rec *)record)->field_34 = ((Rec *)record)->field_88 + offset;\n    ((Rec *)record)->field_A4 = 1;\n    return ((Rec *)record)->field_80 + base;\n}\n",
   "8e64dd2c4df97fd605680cd6c424cd8c5f2b3bcbf33189cbacbb9dee3606c3ed": "typedef struct {\n    char pad0[0x44];\n    s32 field44;\n    s32 field48;\n    char pad4C[0x2C];\n    s32 field78;\n    s32 field7C;\n    char pad80[0x1E];\n    s16 field9E;\n    char padA0[0x10];\n    s16 fieldB0;\n    char padB2[0x7E];\n} Rec_800868A4;\n\nextern s32 objectSlotCount;\nextern void *fixedSlotPool;\nextern s32 allocateDynamicSlot(s32, s32, s16, s16, s32);\n\n/* Reads one spawn record from a byte stream (a 1- or 2-byte index), allocates a dynamic slot for it and copies the spawner's fields into any pool slot that got the new id; returns the advanced stream pointer. */ u8 *parseAndSpawnRecord(void *spawner, u8 *stream)\n{\n    s32 slotIndex;\n    s32 recordIndex;\n    Rec_800868A4 *slot;\n    s32 slotId;\n\n    recordIndex = *stream++;\n    if (recordIndex >= 0x80) {\n        recordIndex = ((recordIndex & 0x7F) << 8) + *stream++;\n    }\n    ++((Rec_800868A4 *)spawner)->field48;\n    slotId = allocateDynamicSlot(\n        ((Rec_800868A4 *)spawner)->field78,\n        recordIndex,\n        ((Rec_800868A4 *)spawner)->field9E,\n        ((Rec_800868A4 *)spawner)->fieldB0,\n        ((Rec_800868A4 *)spawner)->field48);\n    --((Rec_800868A4 *)spawner)->field48;\n    if (slotId != 0) {\n        slotIndex = 0;\n        slot = (Rec_800868A4 *)fixedSlotPool;\n        while (slotIndex < objectSlotCount) {\n            if (slot->field44 == slotId) {\n                slot->field44 = ((Rec_800868A4 *)spawner)->field44;\n                slot->field7C = ((Rec_800868A4 *)spawner)->field7C;\n            }\n            slotIndex++;\n            slot++;\n        }\n    }\n    return stream;\n}\n",
   "dd2de00118b725dca4c0a3105dc04041a2c37668f9b10e8004aebed9cffab8ec": "typedef struct {\n    u8 pad00[0x24];\n    f32 field24;\n    u8 pad28[0x44];\n    f32 field6C;\n    f32 field70;\n} Rec_func_80086A30;\n\nextern f64 D_800276E8;\n\nu8 *func_80086A30(void *arg0, u8 *arg1)\n{\n    ((Rec_func_80086A30 *)arg0)->field6C = (f32)((f64)(f32)*arg1++ * D_800276E8);\n    ((Rec_func_80086A30 *)arg0)->field24 = ((Rec_func_80086A30 *)arg0)->field70 * ((Rec_func_80086A30 *)arg0)->field70;\n    return arg1;\n}\n",
+  "ac698079483c6e4081d6fbe37ffd7fb5c96b9bdcb9ed9a4eb09e2c7da4d09d13": "extern s32 (*gRecordEventCallback)(s32, s32);\n\ntypedef struct {\n    s32 field_0;\n    char pad_4[0x40];\n    s32 field_44;\n} Rec;\n\n/* Reads a record id and length from the stream (two-byte length when the high bit is set), then reports flagged records to the callback. */ u8 *readRecordHeader(void *record, u8 *stream)\n{\n    s32 length;\n    s32 recordId;\n    recordId = (s32)*stream++;\n    length = (s32)*stream++;\n    if (length & 0x80) {\n        length &= 0x7F;\n        length = length << 8;\n        length = length | *stream++;\n    }\n    if ((((Rec *)record)->field_0 & 2) && !(((Rec *)record)->field_0 & 1) && (gRecordEventCallback != NULL)) {\n        gRecordEventCallback(((Rec *)record)->field_44, recordId);\n    }\n    return stream;\n}\n",
   "44f56cc8f0c2d1753d5b9a627278b0e9efd23e4a22f1744d40b8bc944e16e489": "typedef struct SynArg { s32 f0; s32 f4; s32 f8; u8 pad0C[2]; u16 f0E; s32 f10; s32 f14; s32 f18; s32 f1C; s32 f20; s32 f24; } SynArg;\ntypedef struct SynVoice { u8 pad[0xC9]; u8 f0C9; } SynVoice;\ns32 func_80087044(s32, s32); s32 func_80088164(s32, s32); s32 func_8008850C(s32); s32 func_8008898C(s32); s32 func_8008AEB8(s32); s32 alSynAddPlayer(void *, void *); s32 alSynAllocVoice(void *, s32, u16 *); s32 func_80090A00(s32); s32 func_80090CA0(void *, s32, s32); s32 func_80091E70(s32, s32); s32 func_80091ECC(s32); s32 func_80091F2C(void);\nextern s32 D_80000300; extern s32 D_800CCF20; extern s32 *D_800CCF24; extern s32 *D_800CCF28; extern s32 D_800CCF34; extern s32 D_800CCF38; extern s32 D_800CCF3C; extern s32 D_800CCF40; extern s32 D_800CCF44; extern s32 D_800CCF48; extern s32 D_800CCF50; extern s32 D_800CCF54; extern s32 D_800CCF58; extern s32 D_800CCF5C; extern s32 D_800CCF64; extern s32 D_800CCF68; extern s32 D_800CCF6C; extern s32 D_800CCF70; extern s32 D_800CCF8C; extern s32 D_800CD1A0; extern s32 updateActiveVoices;\n/* Sets up the audio synth from audioConfig: picks the tick rate, allocates the voice table, registers the update callback and allocates the extra voices. */ s32 initializeAudioVoices(SynArg *audioConfig) {\n    u16 allocParams; s16 sp12; s8 sp14; s32 voiceIndex;\n    D_800CCF8C = audioConfig->f0; D_800CCF34 = audioConfig->f4 + 4;\n    if (D_80000300 == 0) { D_800CCF44 = 0x32; } else { D_800CCF44 = 0x3C; }\n    D_800CCF48 = 0xF4240 / D_800CCF44;\n    func_80091E70(audioConfig->f10, audioConfig->f14); func_80090A00(audioConfig->f8);\n    D_800CCF38 = func_80091ECC((D_800CCF34 - 4) * 0x1C); D_800CCF3C = func_80091ECC(D_800CCF34 * 0x130); D_800CCF40 = D_800CCF3C + 0x4C0;\n    func_8008898C(audioConfig->f24); D_800CCF58 = 0; D_800CCF5C = 0;\n    if (audioConfig->f18 != 0 && audioConfig->f1C != 0) { func_80088164(audioConfig->f18, audioConfig->f1C); }\n    D_800CCF6C = 0; D_800CCF68 = 0; if (audioConfig->f20 != 0) { func_8008850C(audioConfig->f20); }\n    D_800CCF70 = 0; D_800CCF64 = 2; func_80090CA0(audioConfig, D_800CCF44, D_800CCF64); func_80087044(3, 0x7FFF);\n    D_800CCF50 = 1; D_800CCF54 = 0x12345678; D_800CCF20 = 0; D_800CCF28 = &updateActiveVoices; D_800CCF24 = &D_800CCF20; alSynAddPlayer(&D_800CD1A0, &D_800CCF20);\n    for (voiceIndex = 0; voiceIndex < D_800CCF34; voiceIndex++) {\n        ((SynVoice *)(voiceIndex * 0x130 + D_800CCF3C))->f0C9 = 0;\n        func_8008AEB8((voiceIndex * 0x130) + D_800CCF3C);\n        sp14 = 0; allocParams = audioConfig->f0E; sp12 = 0;\n        if (voiceIndex >= 4) { alSynAllocVoice(&D_800CD1A0, D_800CCF38 - 0x70 + (voiceIndex * 0x1C), &allocParams); }\n    }\n    return func_80091F2C();\n}\n",
   "96be8d20bd0aa2774f3096616614d62ee4e66b737e19e1849b736d70981043ac": "typedef struct {\n    s32 f00;\n    u8 *f04;\n    u8 pad08[4];\n    s32 f0C;\n    u8 pad10[0x24];\n    s32 f34;\n    s32 f38;\n    s32 f3C;\n    s32 f40;\n    s32 f44;\n    u8 pad48[0x2C];\n    void *f74;\n    u8 pad78[0x22];\n    u16 f9A;\n    u8 pad9C[0xE];\n    s16 fAA;\n    u16 fAC;\n    u8 padAE[9];\n    u8 fB7;\n    u8 padB8[3];\n    u8 fBB;\n    u8 padBC[0x16];\n    u8 fD2;\n    u8 fD3;\n    u8 padD4[0x5C];\n} RecF8;\n\ntypedef u8 *(*Handler)(void *, u8 *);\ntypedef struct { u32 p; } HandlerEnt;\nextern HandlerEnt D_8009A640[];\nextern s32 D_800CCF34;\nextern void *D_800CCF3C;\nextern s32 func_800883D8(s32);\nextern void func_8008A47C(void *);\nextern void func_8008A5EC(void *);\nextern s32 func_8008B7B8(void *);\n\n/* Advances the animation-script records bound to this vehicle, running opcodes until each record reaches a timed wait, then updates its timing and state. */ /* Advance animation-script records for this vehicle and update their timing and state. */ s32 advanceVehicleAnimationScript(void *vehicle, s32 scriptId)\n{\n    s32 vehicleSlot;\n    u8 opcodeByte;\n    u8 *scriptPtr;\n    s32 recordIndex;\n    s32 delayValue;\n    RecF8 *animRecord;\n\n    vehicleSlot = func_8008B7B8(vehicle);\n    recordIndex = 0;\n    animRecord = (RecF8 *)D_800CCF3C;\n    while (recordIndex < D_800CCF34) {\n        if ((animRecord->f44 == vehicleSlot) && (animRecord->f74 == vehicle) && (animRecord->f04 != NULL)) {\n            while (animRecord->f04 != NULL) {\n                scriptPtr = animRecord->f04;\n                if ((u8)*scriptPtr >= 0x80U) {\n                    if ((*scriptPtr == 0xAB) && (scriptPtr[1] == scriptId)) {\n                        break;\n                    }\n                    opcodeByte = *scriptPtr++;\n                    animRecord->f04 = ((Handler)D_8009A640[opcodeByte & 0x7F & 0xFF].p)(animRecord, scriptPtr);\n                    continue;\n                }\n                delayValue = *animRecord->f04++;\n                if (animRecord->fD2 != 0) {\n                    animRecord->fBB = *animRecord->f04++;\n                    if ((u8)animRecord->fBB >= 0x80U) {\n                        animRecord->fBB = animRecord->fBB & 0x7F;\n                        animRecord->fD2 = 0U;\n                        animRecord->fD3 = animRecord->fBB;\n                    }\n                } else {\n                    animRecord->fBB = animRecord->fD3;\n                }\n                if ((animRecord->fAC != 0) && (animRecord->fB7 == 0)) {\n                    animRecord->f9A = animRecord->fAC;\n                } else {\n                    animRecord->fB7 = 0U;\n                    opcodeByte = *animRecord->f04++;\n                    if (opcodeByte < 0x80U) {\n                        animRecord->f9A = opcodeByte;\n                    } else {\n                        animRecord->f9A = (u16)(((opcodeByte & 0x7F & 0xFF) << 8) + *animRecord->f04++);\n                    }\n                }\n                animRecord->f0C = animRecord->f0C + animRecord->f9A * 256;\n            }\n            animRecord->f3C = animRecord->f0C;\n            if (animRecord->f04 != NULL) {\n                scriptPtr = animRecord->f04 + 2;\n                delayValue = *scriptPtr++;\n                if (delayValue >= 0x80) {\n                    delayValue &= 0x7F;\n                    delayValue = delayValue << 8;\n                    delayValue = delayValue | *scriptPtr++;\n                }\n                animRecord->f0C = animRecord->f0C - delayValue * 256;\n                animRecord->fAA = 0;\n                animRecord->f9A = (u16)delayValue;\n                animRecord->f04 = scriptPtr;\n            }\n            animRecord->f40 = animRecord->f0C;\n            if (animRecord->f38 != 0) func_8008A47C(animRecord);\n            if (animRecord->f34 != 0) func_8008A5EC(animRecord);\n        }\n        recordIndex++;\n        animRecord++;\n    }\n    func_800883D8(vehicleSlot);\n    return vehicleSlot;\n}\n",
   "1b0f8e9b3d09114e693daf230d94d0ec5a4c2a3fb7cb0121702d06c41941c2ca": "typedef struct {\n    s32 value;\n    s32 other;\n} Voice_80087600;\n\ntypedef struct {\n    char pad0[0x10];\n    s32 m10;\n    char pad14[8];\n    Voice_80087600 voices[1];\n} Rec_80087600;\n\ntypedef struct {\n    char pad0[0x78];\n    void *m78;\n    char pad7C[0x2A];\n    u16 mA6;\n    char padA8[0x88];\n} ActorRec_80087600;\n\ns32 func_8008B51C(void *, void *, s32, s32, s32, s32);\ns32 func_8008B610(void *, s32, s32, s32, s32);\nextern s32 objectSlotCount;\nextern ActorRec_80087600 *dynamicSlotPool;\nextern s32 D_800CCF58;\nextern Rec_80087600 *gVoiceRecQueue;\nextern Rec_80087600 *gPendingVoiceRec;\n\n/* Starts a sound voice for a queued request: reuses the matching slot when asked, otherwise allocates one. */\ns32 requestSynVoice(s32 voiceIndex, s32 arg1, s32 arg2, s32 searchExisting, s32 requestedValue)\n{\n    s32 i;\n    ActorRec_80087600 *slotRec;\n    s32 result;\n    Rec_80087600 *voiceRec;\n\n    if (gPendingVoiceRec != NULL) {\n        voiceRec = gPendingVoiceRec;\n        gPendingVoiceRec = NULL;\n    } else {\n        voiceRec = gVoiceRecQueue;\n        if (voiceRec == NULL) {\n            D_800CCF58 = 0;\n            return 0;\n        }\n    }\n    if (D_800CCF58 == 0) {\n        D_800CCF58 = voiceRec->m10;\n    }\n    if (searchExisting != 0) {\n        i = 4;\n        slotRec = dynamicSlotPool;\n        while (i < objectSlotCount) {\n            if ((slotRec->mA6 == voiceIndex) && (slotRec->m78 == voiceRec)) {\n                if (requestedValue == -1) {\n                    requestedValue = voiceRec->voices[voiceIndex].value;\n                }\n                result = func_8008B51C(slotRec, voiceRec, voiceIndex, arg1, arg2, requestedValue);\n                D_800CCF58 = 0;\n                return result;\n            }\n            i++;\n            slotRec++;\n        }\n    }\n    result = func_8008B610(voiceRec, voiceIndex, arg1, arg2, requestedValue);\n    D_800CCF58 = 0;\n    return result;\n}\n",
