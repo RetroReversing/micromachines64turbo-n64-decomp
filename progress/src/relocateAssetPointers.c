@@ -20,41 +20,41 @@ typedef struct {
     s32 f10;
 } Ent;
 
-/* Relocates an asset block's entry pointers and decodes its float table once, then flushes the data cache. */ void relocateAssetPointers(void *base, s32 addrOffset) {
-    s32 idx;
-    Rec *rec;
-    u8 *sp18;
-    u8 sp1C;
-    u8 *sp20;
-    f32 sp24;
-    s32 sp28;
+/* Relocates an asset block's entry pointers and decodes its float table once, then flushes the data cache. */ /* Relocates an asset block's entry pointers and decodes its float table once, then flushes the data cache. */ void relocateAssetPointers(void *base, s32 addrOffset) {
+    s32 entryIdx;
+    Rec *assetRec;
+    u8 *entryPtr;
+    u8 rawByte;
+    u8 *entryAddr;
+    f32 fraction;
+    s32 entryAddrWord;
 
-    rec = (Rec *)base;
-    if (rec->field_10 & 0x80000000) return;
-    rec->field_10 |= 0x80000000;
-    func_8008B450((u8 *)rec + 0x24, base, 3);
-    func_8008B450(rec->field_2C, base, rec->field_20);
-    for (idx = 0; idx < rec->field_20; idx++) {
-        sp20 = rec->field_28 + idx * 4;
-        sp18 = sp20;
-        sp1C = *sp18;
-        sp24 = (sp1C & 0x80) ? (f32)(sp1C - 0x100) : (f32)sp1C;
-        *(f32 *)sp20 = (f32)((f64)sp24 / D_80027798);
-        sp1C = *(u8 *)((u8 *)rec->field_24 + idx) - 0x30;
-        sp24 = (sp1C & 0x80) ? (f32)(sp1C - 0x100) : (f32)sp1C;
-        *(f32 *)sp20 = *(f32 *)sp20 + sp24;
-        if (((Ent **)rec->field_2C)[idx]->f09 == 0) {
-            sp28 = ((Ent **)rec->field_2C)[idx]->f00;
-            if ((sp28 & 0xFF000000) != 0xFF000000) {
-                sp28 += addrOffset;
-                ((Ent **)rec->field_2C)[idx]->f00 = sp28;
+    assetRec = (Rec *)base;
+    if (assetRec->field_10 & 0x80000000) return;
+    assetRec->field_10 |= 0x80000000;
+    func_8008B450((u8 *)assetRec + 0x24, base, 3);
+    func_8008B450(assetRec->field_2C, base, assetRec->field_20);
+    for (entryIdx = 0; entryIdx < assetRec->field_20; entryIdx++) {
+        entryAddr = assetRec->field_28 + entryIdx * 4;
+        entryPtr = entryAddr;
+        rawByte = *entryPtr;
+        fraction = (rawByte & 0x80) ? (f32)(rawByte - 0x100) : (f32)rawByte;
+        *(f32 *)entryAddr = (f32)((f64)fraction / D_80027798);
+        rawByte = *(u8 *)((u8 *)assetRec->field_24 + entryIdx) - 0x30;
+        fraction = (rawByte & 0x80) ? (f32)(rawByte - 0x100) : (f32)rawByte;
+        *(f32 *)entryAddr = *(f32 *)entryAddr + fraction;
+        if (((Ent **)assetRec->field_2C)[entryIdx]->f09 == 0) {
+            entryAddrWord = ((Ent **)assetRec->field_2C)[entryIdx]->f00;
+            if ((entryAddrWord & 0xFF000000) != 0xFF000000) {
+                entryAddrWord += addrOffset;
+                ((Ent **)assetRec->field_2C)[entryIdx]->f00 = entryAddrWord;
             }
-            ((Ent **)rec->field_2C)[idx]->f09 = 1;
-            if (((Ent **)rec->field_2C)[idx]->f0C != 0) {
-                ((Ent **)rec->field_2C)[idx]->f0C += (s32)base;
+            ((Ent **)assetRec->field_2C)[entryIdx]->f09 = 1;
+            if (((Ent **)assetRec->field_2C)[entryIdx]->f0C != 0) {
+                ((Ent **)assetRec->field_2C)[entryIdx]->f0C += (s32)base;
             }
-            if (((Ent **)rec->field_2C)[idx]->f08 == 0) {
-                ((Ent **)rec->field_2C)[idx]->f10 += (s32)base;
+            if (((Ent **)assetRec->field_2C)[entryIdx]->f08 == 0) {
+                ((Ent **)assetRec->field_2C)[entryIdx]->f10 += (s32)base;
             }
         }
     }
