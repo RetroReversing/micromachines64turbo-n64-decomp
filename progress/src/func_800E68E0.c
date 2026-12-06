@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 u16 getHudSlotValue(u8);                              /* extern */
-M2C_UNK func_8005AE60(s16, M2C_UNK, s32, s32);      /* extern */
+M2C_UNK emitTextureRectDl(s16, M2C_UNK, s32, s32);      /* extern */
 extern M2C_UNK D_80100870;
 extern M2C_UNK D_80100874;
 extern M2C_UNK D_80100880;
@@ -36,12 +36,12 @@ void func_800E68E0(s32 arg0) {
         }
         D_80100870_arg = &D_80100870;
 do {
-            func_8005AE60((s16) (D_80125420 + ((var_s0 << 0x10) >> 0xB)), 0x12, M2C_FIELD(D_80100870_arg, s32 *, 0), M2C_FIELD(D_80100870_arg, s32 *, 4));
+            emitTextureRectDl((s16) (D_80125420 + ((var_s0 << 0x10) >> 0xB)), 0x12, M2C_FIELD(D_80100870_arg, s32 *, 0), M2C_FIELD(D_80100870_arg, s32 *, 4));
             temp_v0 = var_s0 + 1;
             var_s0 = temp_v0;
         } while (temp_v0 != 9);
-        func_8005AE60((s16) (D_80125420 + 0x110), 0x12, M2C_FIELD(&D_80100880, s32 *, 0), M2C_FIELD(&D_80100880, s32 *, 4));
+        emitTextureRectDl((s16) (D_80125420 + 0x110), 0x12, M2C_FIELD(&D_80100880, s32 *, 0), M2C_FIELD(&D_80100880, s32 *, 4));
         temp_v0_2 = arg0 * 2;
-        func_8005AE60((s16) (D_80125420 + 0x110), 0x12, *(&D_80100870 + temp_v0_2), *(&D_80100874 + temp_v0_2));
+        emitTextureRectDl((s16) (D_80125420 + 0x110), 0x12, *(&D_80100870 + temp_v0_2), *(&D_80100874 + temp_v0_2));
     }
 }

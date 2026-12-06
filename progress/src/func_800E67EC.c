@@ -1,4 +1,4 @@
-s32 func_8005AE60(s16, s32, s32, s32);
+s32 emitTextureRectDl(s16, s32, s32, s32);
 extern s32 D_80100870;
 extern s32 D_80100874;
 extern s32 D_80100878;
@@ -23,8 +23,8 @@ void func_800E67EC(s32 arg0) {
             z = y - 0x20;
             y = z;
             z += 0xA0;
-            func_8005AE60((s16)(D_80125420 + z), 0x12, p[0], p[1]);
-            do { func_8005AE60((s16)(D_80125420 + z), k >> 16,
+            emitTextureRectDl((s16)(D_80125420 + z), 0x12, p[0], p[1]);
+            do { emitTextureRectDl((s16)(D_80125420 + z), k >> 16,
                           (t = (i + 3) * 8, *(s32 *)((s8 *)&D_80100870 + t)),
                           *(s32 *)((s8 *)&D_80100874 + t)); } while (0);
         }
