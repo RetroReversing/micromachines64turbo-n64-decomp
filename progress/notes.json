@@ -7216,6 +7216,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:4c5484f18a401d1c6e15482db54c528e562cb59a43998c0df4faead8b1508032"
  },
  {
+  "function": "isObjectOffScreen",
+  "text": "Best 300 (97.7%), revision 7f2edf5287bf448efc90. Struct P4 {s16 x,y,z,w}; pts[4] filled by func_8004AEA4 with pts[i].z = return value; loops compare pts[i] first then mn/mx (pts-first order gave the big win). Remaining diff is only the tail: target does lh 0x3c(sp); slti v0,v0,0x40; bnez v0 -> shared epilogue; addiu v0,zero,1; move v0,zero. Tried and worse: 'return mx.z < 0x40;' (500, emits bnel not bnez), 'ok=1; if(mx.z>=0x40) ok=0; return ok;' (needs s32 ok decl; not measured to completion), mn.z > D/4 vs D/4 < mn.z (300 vs 360). Next step: try the tail as `s32 ok = 1; if (mx.z >= 0x40) ok = 0; return ok;` with a proper declaration, and try the ordering `if (mx.z < 0x40)` vs `if (0x40 > mx.z)` to get bnez instead of bnel.",
+  "by": "claude-haiku-2",
+  "created_at": 1795914037.487036,
+  "score_before": 1190,
+  "score_after": 300,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:adf92169d832450e90f25e108530fe1449da8441758cd2c6e8659e3507b27d6a"
+ },
+ {
   "function": "func_80056100",
   "text": "Best is 745 (94.3%), the m2c-shaped source with goto clear/generic and the `((u8 *)D_80096A0C)[0x2964 + D_800BBC79 / 2]` store. Remaining diffs: the first-block pointer uses $at-style reg order (target lui $at / addu $at,$at,$s0 for D_800BBC70[temp_s0]); the `if (count > 0)` branch targets differ (0x150 vs 0x158), and in the 0x2964 store the target loads D_800BBC79 before the D_80096A0C base. Tried: routing the store index through the local i (score 890, worse). Next step: try the first-block load as `c = *(D_800BBC70 + temp_s0)` to move the address into $at, and leave the store as-is.",
   "by": "claude-haiku-3",
@@ -14816,6 +14825,15 @@
   "score_before": 389,
   "score_after": 389,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf6163a090520fd75659158d2a3528eb395c3b752cba781f86e67aea254c30c0"
+ },
+ {
+  "function": "isObjectOffScreen",
+  "text": "Cannot get closer than saved best 300 (97.7%, revision 7f2edf5287bf448efc90). The tail rewrite `return mx.z < 0x40;` gave 500 (bnel instead of bnez). Remaining diff is three target-only instructions at the tail (`bnez $v0,0x200; addiu $v0,$zero,1; move $v0,$zero`), i.e. the target branches to a shared return. Next step: try a `goto`-based tail sharing one `return 0` with the `mn.z` test, or accept 300 as a non-match.",
+  "by": "claude-haiku-3",
+  "created_at": 1795931139.307154,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:adf92169d832450e90f25e108530fe1449da8441758cd2c6e8659e3507b27d6a"
  },
  {
   "function": "spawnRacerNodes",
@@ -53785,21 +53803,12 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:66164dd9a98de967726f39920aab4d367e02326be86fce7966d3199cf9b558f6"
  },
  {
-  "function": "isObjectOffScreen",
-  "text": "Best 300 (97.7%), revision 7f2edf5287bf448efc90. Struct P4 {s16 x,y,z,w}; pts[4] filled by func_8004AEA4 with pts[i].z = return value; loops compare pts[i] first then mn/mx (pts-first order gave the big win). Remaining diff is only the tail: target does lh 0x3c(sp); slti v0,v0,0x40; bnez v0 -> shared epilogue; addiu v0,zero,1; move v0,zero. Tried and worse: 'return mx.z < 0x40;' (500, emits bnel not bnez), 'ok=1; if(mx.z>=0x40) ok=0; return ok;' (needs s32 ok decl; not measured to completion), mn.z > D/4 vs D/4 < mn.z (300 vs 360). Next step: try the tail as `s32 ok = 1; if (mx.z >= 0x40) ok = 0; return ok;` with a proper declaration, and try the ordering `if (mx.z < 0x40)` vs `if (0x40 > mx.z)` to get bnez instead of bnel.",
-  "by": "claude-haiku-2",
-  "created_at": 1795914037.487036,
-  "score_before": 1190,
-  "score_after": 300,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:adf92169d832450e90f25e108530fe1449da8441758cd2c6e8659e3507b27d6a"
- },
- {
-  "function": "isObjectOffScreen",
-  "text": "Cannot get closer than saved best 300 (97.7%, revision 7f2edf5287bf448efc90). The tail rewrite `return mx.z < 0x40;` gave 500 (bnel instead of bnez). Remaining diff is three target-only instructions at the tail (`bnez $v0,0x200; addiu $v0,$zero,1; move $v0,$zero`), i.e. the target branches to a shared return. Next step: try a `goto`-based tail sharing one `return 0` with the `mn.z` test, or accept 300 as a non-match.",
-  "by": "claude-haiku-3",
-  "created_at": 1795931139.307154,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:adf92169d832450e90f25e108530fe1449da8441758cd2c6e8659e3507b27d6a"
+  "function": "func_80241164_code_8022EED0",
+  "text": "370 \u2192 315; separate scoped s32 input for first slot-index multiply fixed nine registers, and temp_v0 reuse fixed two more. Remaining entry allocation, sprintf index product registers, and highlight call setup order. Scoped input at sprintf instead worsened to 1650. Next step: inspect lreg/greg allocation for duplicate entry carriers; compare parameter pseudo live ranges to var_s3's later loop-counter reuse.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796529979.178407,
+  "score_before": 370,
+  "score_after": 315,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:7de8025052636278e5cd70c020cd2b3f21b9c8dacc29f4ae44f60d2659216eba"
  }
 ]

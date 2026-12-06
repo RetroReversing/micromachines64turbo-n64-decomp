@@ -29,7 +29,7 @@ s32 updateRacerProgress();
 s32 updateCarEngineSound();
 s32 func_8004100C();
 s32 updateCarTrackCollision();
-s32 func_80054228();
+s32 updateRacerStartPhase();
 s32 updateEffectEmitter();
 s32 func_80054F68();
 s32 func_80055130();
@@ -95,7 +95,7 @@ extern u32 D_801E5280[][8];
                     func_80054F68(raceObject);
                     break;
                 case 2:
-                    func_80054228(raceObject);
+                    updateRacerStartPhase(raceObject);
                     break;
                 case 3:
                     updateBobbingAnimation(raceObject);
