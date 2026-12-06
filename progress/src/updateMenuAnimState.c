@@ -1,6 +1,6 @@
 extern u8 menuAnimMode, menuSelectedIndex, menuAnimHandle;
 extern void *gameState;
-extern s32 D_80228360;
+extern s32 menuPrevPadButtons;
 s32 getPadPressedBits(void);
 s32 getPadHeldButtons(void);
 s32 func_80223730_code_80222D60(void);
@@ -15,9 +15,9 @@ s32 updateMenuAnimState(void) {
     s32 pressedBits, heldButtons, confirmPressed, changedBits;
     u8 *ptr;
     pressedBits = getPadPressedBits();
-    changedBits = pressedBits ^ D_80228360;
-    D_80228360 = pressedBits & 0xFFFF;
-    pressedBits = changedBits & D_80228360;
+    changedBits = pressedBits ^ menuPrevPadButtons;
+    menuPrevPadButtons = pressedBits & 0xFFFF;
+    pressedBits = changedBits & menuPrevPadButtons;
     heldButtons = getPadHeldButtons();
     confirmPressed = func_80223730_code_80222D60();
     switch (menuAnimMode) {

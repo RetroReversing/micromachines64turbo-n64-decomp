@@ -4,7 +4,7 @@ s16 func_800302A4();
 void func_80030D1C();
 void func_80030D2C();
 void func_8006F740();
-void func_8006FEBC();
+void updateRaceObjectSpacing();
 void func_80070280();
 void func_800705B4();
 void func_80070718();
@@ -21,7 +21,7 @@ void func_8006EC00(void *arg0) {
             func_8006F740(p);
             return;
         case 2:
-            func_8006FEBC(p);
+            updateRaceObjectSpacing(p);
             return;
         case 3:
             func_80070280(p);

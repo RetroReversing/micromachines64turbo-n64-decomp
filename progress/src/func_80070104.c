@@ -1,5 +1,5 @@
 s32 atan2Angle();
-s32 func_8006FEBC();
+s32 updateRaceObjectSpacing();
 extern s32 raceObjectCount;
 extern char D_801E5280[];
 extern char D_8020827C[];
@@ -44,7 +44,7 @@ void func_80070104(void *arg0)
           temp_v0 = var_s0 * 0x270;
           if (((u32) (((atan2Angle((*((s32 *) (D_8020827C + temp_v0))) - (*((s32 *) (((char *) arg0) + 0xD4))), (*((s32 *) (D_80208280 + temp_v0))) - (*((s32 *) (((char *) arg0) + 0xD8)))) - inline_fn(arg0)) & 0xFFF) - 0x31D)) < 0x9C6U)
           {
-            func_8006FEBC(arg0);
+            updateRaceObjectSpacing(arg0);
           }
         }
       }

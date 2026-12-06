@@ -23,7 +23,7 @@ extern u16 D_8011EB52;
 extern f32 D_80125010;
 void func_800DFB34(s32 arg0)
 {
-  u8 sp[0x20];
+  u8 sp[0x10];
   s32 *sp2C;
   void *sp44;
   s32 sp4C;
