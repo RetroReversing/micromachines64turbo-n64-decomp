@@ -15,19 +15,19 @@ typedef s32 M2C_UNK32;
 M2C_UNK setRaceSlotModeFlags();                            /* extern */
 extern s32 gameState;
 
-void clearRacerPlacements(void) {
+/* Resets the placement field of each of the eight racer slots in gameState after the slot mode flags are set. */ void clearRacerPlacements(void) {
 int __repair_literal;
 
     s32 var_v0;
-    s32 var_v1;
+    s32 racerIndex;
 
     setRaceSlotModeFlags();
-    var_v1 = 0;
+    racerIndex = 0;
     do {
 __repair_literal = 0x10;
 
-        M2C_FIELD((gameState + (((((var_v1 * 4) + var_v1) * 0x10) + var_v1) * __repair_literal)), s16 *, 0x416) = 0;
-        var_v1 += 1;
+        M2C_FIELD((gameState + (((((racerIndex * 4) + racerIndex) * 0x10) + racerIndex) * __repair_literal)), s16 *, 0x416) = 0;
+        racerIndex += 1;
         
-    } while (var_v1 < 8);
+    } while (racerIndex < 8);
 }
