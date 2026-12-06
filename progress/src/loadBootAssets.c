@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 dmaRomToRam();
-s32 func_80041734();
+s32 getOverlayDataAddress();
 extern char D_207B340[];
 extern s32 dmaRamBase;
 extern s32 D_8009426C;
@@ -41,7 +41,7 @@ extern char D_E09DEE0[];
     heapBase = blockSize + D_8009426C;
     romOffsetA = (s32) &D_207B340 & 0xFFFFFF;
     romSrcB = romOffsetA + romOverlayDataEnd;
-    romEndB = func_80041734(1);
+    romEndB = getOverlayDataAddress(1);
     ramBufferB = (heapBase + 0xF) & ~0xF;
     dmaRamBase = ramBufferB;
     blockSize = (s32)romEndB - (s32)romSrcB;

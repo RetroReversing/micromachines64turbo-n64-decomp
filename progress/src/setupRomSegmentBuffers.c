@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2, tried by autopilot */
 
 s32 dmaRomToRam();
-s32 func_80041734();
+s32 getOverlayDataAddress();
 extern char D_207B340[];
 extern s32 dmaRamBase;
 extern s32 D_80094264;
@@ -49,7 +49,7 @@ s32 __repair_phase_temp_s3_2;
     sceneHeapBase = segSize + D_80094264;
     segOffset = (s32) &D_207B340 & 0xFFFFFF;
     segPtr = segOffset + romOverlayDataEnd;
-    romEnd = func_80041734(1);
+    romEnd = getOverlayDataAddress(1);
     bufAligned = (sceneHeapBase + 0xF) & ~0xF;
     dmaRamBase = bufAligned;
     segSize = (s32)romEnd - (s32)segPtr;

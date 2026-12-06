@@ -1,4 +1,4 @@
-s32 func_80041734();
+s32 getOverlayDataAddress();
 s32 func_8004360C();
 s32 initHudSlotEntry();
 s32 loadRomBlockToHeap();
@@ -71,7 +71,7 @@ extern s32 gTrackDataBase;
     blockPtr -= (heapCursor - gTrackDataBase);
     D_80094254 = blockPtr;
     D_80094258 = func_800E6270(1);
-    blockSize = func_80041734(0);
+    blockSize = getOverlayDataAddress(0);
     heapCursor = ((u32)D_20575F0 & 0xFFFFFF) + (u32)romOverlayDataEnd;
     blockSize -= heapCursor;
     dmaRamBase = (s32)heapAlloc(blockSize, 0);

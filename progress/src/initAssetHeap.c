@@ -3,7 +3,7 @@ s32 loadAssetSegmentPair();
 s32 resetSlotFadeState();
 s32 loadSecondaryAssetSegments();
 s32 loadOverlaySegments();
-s32 func_80041734();
+s32 getOverlayDataAddress();
 extern s32 dmaRamBase;
 extern void *segmentDRamBase;
 extern s32 *segmentCRamBase;
@@ -14,7 +14,7 @@ extern char overlayHeapBase[];
 extern char romOverlayDataEnd[];
 inline static s32 inline_fn()
 {
-  return func_80041734(0);
+  return getOverlayDataAddress(0);
 }
 
 /* Carves the asset heap out of overlayHeapBase into its fixed-size pools, then DMAs the code/data image from ROM into RAM at the aligned end of the pools and records the heap end. */ void initAssetHeap(void)

@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK dmaRomToRam(M2C_UNK *, M2C_UNK *, s32);   /* extern */
-s32 func_80041734(M2C_UNK);                         /* extern */
+s32 getOverlayDataAddress(M2C_UNK);                         /* extern */
 extern M2C_UNK *dmaRamBase;
 extern M2C_UNK overlayHeapBase;
 extern M2C_UNK romOverlayDataEnd;
@@ -21,7 +21,7 @@ extern M2C_UNK romOverlayDataEnd;
 /* Points the DMA RAM base at the overlay heap and copies the ROM data after romOverlayDataEnd into it, up to the ROM end. */ void copyHeapOverlayFromRom(void) {
     s32 romEnd;
 
-    romEnd = func_80041734(0);
+    romEnd = getOverlayDataAddress(0);
     dmaRamBase = &overlayHeapBase;
     dmaRomToRam(&romOverlayDataEnd, &overlayHeapBase, romEnd - (s32) &romOverlayDataEnd);
 }
