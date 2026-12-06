@@ -12,16 +12,16 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_800CE9D0();                              /* extern */
-extern s8 D_8009418C;
-extern M2C_UNK func_800CEB40;
+void *popFreeObjectNode();                              /* extern */
+extern s8 racePhysicsActive;
+extern M2C_UNK updateRaceStartTimer;
 
-void func_800CEDE0(void) {
-    void *temp_v0;
+/* Takes a free object node, sets it up to run updateRaceStartTimer, and clears racePhysicsActive. */ void spawnRaceStartTimer(void) {
+    void *node;
 
-    temp_v0 = func_800CE9D0();
-    M2C_FIELD(temp_v0, s16 *, 0) = 1;
-    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &func_800CEB40;
-    D_8009418C = 0;
-    M2C_FIELD(temp_v0, s16 *, 0xC) = 0;
+    node = popFreeObjectNode();
+    M2C_FIELD(node, s16 *, 0) = 1;
+    M2C_FIELD(node, M2C_UNK **, 4) = &updateRaceStartTimer;
+    racePhysicsActive = 0;
+    M2C_FIELD(node, s16 *, 0xC) = 0;
 }
