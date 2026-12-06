@@ -5,7 +5,7 @@ s32 setObjectSize(void *, s16, s16);
 s32 dispatchRacerEffectState(void *);
 s32 startActorEventSequence(void *);
 s32 queueRacerEvent(void *);
-s32 func_800D3724(void *);
+s32 spawnTimeoutNode(void *);
 s32 updateRacerTrackProbes(s32 *, s32);
 extern s32 raceMode;
 extern u8 altSoundMode;
@@ -112,7 +112,7 @@ unsigned long setupRaceObject(void *arg0, u32 arg1)
     }
       *((s8 *) (((u8 *) arg0) + 0x22A)) = 0;
       setRacerEngineSound(arg0, 0);
-      func_800D3724(arg0);
+      spawnTimeoutNode(arg0);
       if ((raceMode == 1) || ((*((s16 *) (((u8 *) arg0) + 0x216))) == 0))
     {
       cameraHoldFlag = 0;
