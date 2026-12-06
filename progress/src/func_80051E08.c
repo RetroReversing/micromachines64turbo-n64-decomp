@@ -50,8 +50,7 @@ void func_80051E08(void *arg0)
 #define arg0 entity
   *((u16 *) (((s8 *) (&vehicleMoveDelta)) + 0)) = (u16) (*((u16 *) (((s8 *) arg0) + 0x30)));
   *((u16 *) (((s8 *) (&vehicleMoveDelta)) + 2)) = (u16) (*((u16 *) (((s8 *) arg0) + 0x32)));
-  temp_a0_2 = *((s32 *) (((s8 *) arg0) + 0));
-  scratchPosX = temp_a0_2;
+  scratchPosX = *((s32 *) (((s8 *) arg0) + 0));
   scratchPosZ = *((s32 *) (((s8 *) arg0) + 4));
   gDampedValue = 0;
   D_800B8536 = 0;
@@ -73,7 +72,7 @@ void func_80051E08(void *arg0)
         scratchPosZ = temp_a1;
         temp_v1 = (*((s32 *) (((s8 *) var_s0) + 0x18))) << 8;
         __repair_phase_temp_a0 = -temp_v1;
-        if ((((__repair_phase_temp_a0 < temp_a2) && (temp_a2 < temp_v1)) && (__repair_phase_temp_a0 < temp_a1)) && (temp_a1 < temp_v1))
+        if (__repair_phase_temp_a0 < temp_a2) if (temp_a2 < temp_v1) if (__repair_phase_temp_a0 < temp_a1) if (temp_a1 < temp_v1)
         {
           temp_v0 = ((*((s32 *) (((s8 *) var_s0) + 0x10))) * 0x18) + ((u8 *)&D_80209528);
           segmentGrid = temp_v0;
@@ -145,18 +144,19 @@ void func_80051E08(void *arg0)
         temp_a0 = (*((s16 *) (((s8 *) temp_v0) + 2))) << 8;
         temp_a0_2 = scratchPosZ - temp_a0;
         scratchPosZ = temp_a0_2;
-        if (__repair_phase_temp_s3 <= -0x9600) goto restore;
-        { s32 hi = 0x9600;
-          if (hi <= __repair_phase_temp_s3) goto restore;
-          if (temp_a0_2 <= -hi) goto restore;
-          if (hi <= temp_a0_2) goto restore;
+        { temp_v1 = 0x9600;
+          if (-temp_v1 < __repair_phase_temp_s3)
+            if (__repair_phase_temp_s3 < temp_v1)
+              if (-temp_v1 < temp_a0_2)
+                if (temp_a0_2 < temp_v1)
+                {
+                  updateVehicleTrackPosition(0, &inverseScaleMatrix, &identityMatrix);
+                  if (trackInRangeFlag != 0)
+                  {
+                    s32 p = lateralDampSpeed; p *= trackScale; D_800B8550 = p >> 12;
+                  }
+                }
         }
-        updateVehicleTrackPosition(0, &inverseScaleMatrix, &identityMatrix);
-        if (trackInRangeFlag != 0)
-        {
-          s32 p = lateralDampSpeed; p *= trackScale; D_800B8550 = p >> 12;
-        }
-      restore:
         scratchPosX += temp_s4_2;
         scratchPosZ += temp_a0;
       }
