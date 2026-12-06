@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80066FF0();                            /* extern */
+M2C_UNK updateHeadingVector();                            /* extern */
 M2C_UNK func_80067150(void *);                      /* extern */
 extern void *trackObjectList;
 
 void func_80067230(void) {
     void *var_s0;
 
-    func_80066FF0();
+    updateHeadingVector();
     var_s0 = trackObjectList;
     if (var_s0 != NULL) {
         do {
