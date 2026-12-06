@@ -3,68 +3,69 @@ s32 collectTrackBounds();
 s32 expandSiblingBounds();
 extern void *freeBoundsNodes;
 extern void *pendingObjectList;
+/* For each of the four radar edges that is active and has no bounds yet, takes a node from freeBoundsNodes, fills its box from the edge and its siblings, and queues the built nodes on pendingObjectList. */
+void buildTrackVisibilityBounds(s32 objects, s16 count, s32 radar)
+{
+    s16 edge;
+    s16 nextEdge;
+    s32 i;
+    void *bounds;
+    void *edgeRec;
+    void *boundsList;
+    void *tail;
+    s32 edgeRecords;
 
-void buildTrackVisibilityBounds(s32 arg0, s16 arg1, s32 arg2) {
-    s16 var_s3;
-    s16 var_v0;
-    s32 var_v1;
-    void *temp_s0;
-    void *temp_v0;
-    void *var_s2;
-    void *var_v1_2;
-    s32 temp;
-
-    temp = arg2 + 0xC;
-    updateRadarBlips(arg0, arg1);
-    var_s2 = NULL;
-    var_s3 = 0;
+    edgeRecords = radar + 0xC;
+    updateRadarBlips(objects, count);
+    boundsList = NULL;
+    edge = 0;
     for (;;) {
-        if (*(u8 *)((s8 *)(((var_s3 * 0x18) + temp)) + 1) != 0)
+        if (*(u8 *)((s8 *)(((edge * 0x18) + edgeRecords)) + 1) != 0)
         {
-            if (*(u8 *)((s8 *)(((var_s3 * 0x18) + temp)) + 0) == 0)
+            if (*(u8 *)((s8 *)(((edge * 0x18) + edgeRecords)) + 0) == 0)
             {
-                temp_s0 = freeBoundsNodes;
-                freeBoundsNodes = *(s32 **)((s8 *)(temp_s0) + 0x6C);
-                *(s16 *)((s8 *)(temp_s0) + 0) = 0x2710;
-                *(s16 *)((s8 *)(temp_s0) + 2) = 0x2710;
-                *(s16 *)((s8 *)(temp_s0) + 4) = -0x2710;
-                *(s16 *)((s8 *)(temp_s0) + 6) = -0x2710;
-                collectTrackBounds(arg2, temp_s0, var_s3);
-                expandSiblingBounds(arg2, temp_s0, var_s3);
-                var_v1 = 0;
+                bounds = freeBoundsNodes;
+                freeBoundsNodes = *(s32 **)((s8 *)(bounds) + 0x6C);
+                *(s16 *)((s8 *)(bounds) + 0) = 0x2710;
+                *(s16 *)((s8 *)(bounds) + 2) = 0x2710;
+                *(s16 *)((s8 *)(bounds) + 4) = -0x2710;
+                *(s16 *)((s8 *)(bounds) + 6) = -0x2710;
+                collectTrackBounds(radar, bounds, edge);
+                expandSiblingBounds(radar, bounds, edge);
+                i = 0;
                 do
                 {
-                    temp_v0 = temp_s0 + (((var_v1 * 2) + var_v1) * 8);
-                    *(s8 *)((s8 *)(temp_v0) + 0xD) = 1;
-                    *(s8 *)((s8 *)(temp_v0) + 0xC) = 0;
-                    *(s16 *)((s8 *)(temp_v0) + 0x22) = 0;
-                    var_v1 += 1;
-                } while (var_v1 < 4);
-                *(s16 *)((s8 *)(temp_s0) + 8) = (s16) (*(u16 *)((s8 *)(temp_s0) + 4) - *(u16 *)((s8 *)(temp_s0) + 0));
-                *(s16 *)((s8 *)(temp_s0) + 0xA) = (s16) (*(u16 *)((s8 *)(temp_s0) + 6) - *(u16 *)((s8 *)(temp_s0) + 2));
-                *(s32 **)((s8 *)(temp_s0) + 0x6C) = var_s2;
-                var_s2 = temp_s0;
+                    edgeRec = bounds + (((i * 2) + i) * 8);
+                    *(s8 *)((s8 *)(edgeRec) + 0xD) = 1;
+                    *(s8 *)((s8 *)(edgeRec) + 0xC) = 0;
+                    *(s16 *)((s8 *)(edgeRec) + 0x22) = 0;
+                    i += 1;
+                } while (i < 4);
+                *(s16 *)((s8 *)(bounds) + 8) = (s16) (*(u16 *)((s8 *)(bounds) + 4) - *(u16 *)((s8 *)(bounds) + 0));
+                *(s16 *)((s8 *)(bounds) + 0xA) = (s16) (*(u16 *)((s8 *)(bounds) + 6) - *(u16 *)((s8 *)(bounds) + 2));
+                *(s32 **)((s8 *)(bounds) + 0x6C) = boundsList;
+                boundsList = bounds;
             }
-            var_v0 = var_s3 + 1;
+            nextEdge = edge + 1;
         }
         else
         {
-            var_v0 = (var_s3 + 1);
+            nextEdge = (edge + 1);
         }
-        var_s3 = var_v0;
-        if (!(var_v0 < 4)) {
-            if (var_s2 != NULL)
+        edge = nextEdge;
+        if (!(nextEdge < 4)) {
+            if (boundsList != NULL)
             {
-                var_v1_2 = var_s2;
-                if (*(s32 *)((s8 *)(var_s2) + 0x6C) != 0)
+                tail = boundsList;
+                if (*(s32 *)((s8 *)(boundsList) + 0x6C) != 0)
                 {
                     do
                     {
-                        var_v1_2 = *(s32 **)((s8 *)(var_v1_2) + 0x6C);
-                    } while (*(s32 *)((s8 *)(var_v1_2) + 0x6C) != 0);
+                        tail = *(s32 **)((s8 *)(tail) + 0x6C);
+                    } while (*(s32 *)((s8 *)(tail) + 0x6C) != 0);
                 }
-                *(s32 **)((s8 *)(var_v1_2) + 0x6C) = pendingObjectList;
-                pendingObjectList = var_s2;
+                *(s32 **)((s8 *)(tail) + 0x6C) = pendingObjectList;
+                pendingObjectList = boundsList;
             }
             break;
         }
