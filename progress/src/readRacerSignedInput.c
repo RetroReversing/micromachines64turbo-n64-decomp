@@ -7,7 +7,7 @@ typedef struct {
     f32 field_90;
 } Rec;
 
-/* Reads one signed input byte from src, scales it and smooths it into the racer's steering field; returns the position after the byte. */ u8 *readRacerSignedInput(void *racer, u8 *src)
+/* Reads one signed byte from src, scales it and updates the racer's smoothed input field; returns the position after the byte. */ /* Reads one signed input byte from src, scales it and smooths it into the racer's steering field; returns the position after the byte. */ u8 *readRacerSignedInput(void *racer, u8 *src)
 {
     s32 rawValue;
     f32 normalizedValue;
