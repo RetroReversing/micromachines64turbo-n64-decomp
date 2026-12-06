@@ -53,27 +53,27 @@ extern void __osRestoreInt(u32);
  * head). Each entry's value is the delay after the previous one, so t->value is made
  * relative to the entries before it. Returns the relative delay stored in t. Interrupts
  * are masked around the list update. */
-OSTime __osInsertTimer(OSTimer* t) {
-    OSTimer* timep;
-    OSTime tim;
-    u32 savedMask = __osDisableInt();
+/* Inserts a timer into the sorted delta-list of pending timers, with interrupts masked, and returns its relative delay. */ OSTime __osInsertTimer(OSTimer* t) {
+    OSTimer* nextTimer;
+    OSTime relDelay;
+    u32 savedInt = __osDisableInt();
 
-    timep = D_8009A630->next;
-    tim = t->value;
-    for (; timep != D_8009A630 && tim > timep->value; timep = timep->next) {
-        tim -= timep->value;
+    nextTimer = D_8009A630->next;
+    relDelay = t->value;
+    for (; nextTimer != D_8009A630 && relDelay > nextTimer->value; nextTimer = nextTimer->next) {
+        relDelay -= nextTimer->value;
     }
 
-    t->value = tim;
+    t->value = relDelay;
 
-    if (timep != D_8009A630) {
-        timep->value -= tim;
+    if (nextTimer != D_8009A630) {
+        nextTimer->value -= relDelay;
     }
 
-    t->next = timep;
-    t->prev = timep->prev;
-    timep->prev->next = t;
-    timep->prev = t;
-    __osRestoreInt(savedMask);
-    return tim;
+    t->next = nextTimer;
+    t->prev = nextTimer->prev;
+    nextTimer->prev->next = t;
+    nextTimer->prev = t;
+    __osRestoreInt(savedInt);
+    return relDelay;
 }
