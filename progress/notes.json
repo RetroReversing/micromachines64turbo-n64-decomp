@@ -8316,15 +8316,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1ad5c6a351e435360bcc72737896ed18ed71ccf4d917c008345a61ab579dcea7"
  },
  {
-  "function": "buildCameraViewDisplayList",
-  "text": "Not matched. Best: 550 (97.8%) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 using the m2c candidate C with typed externs. Under the function's own profile: 1620 (93.5%) at revision abf463ca08288cb39cf3. Remaining diffs under the own profile: (1) the target keeps the f64 value D_8022E270 in a double pair ($f20/$f22) and spills it with sdc1/ldc1 at 0x60/0x68; ours spills 32-bit values at 0x60..0x6c with swc1/lwc1 and loads D_8022E270 with lwc1 at row 115. (2) The guPerspective call comes earlier in ours (addiu $a1,$sp,0x40 then jal) than in the target, after the first D_800AD200 read/increment. (3) Target D_800AD200.block arithmetic uses lui $at,1 / addu $at,$v1,$at; ours uses $v0 (register-only). Next step: declare the divisor temporary as f64 and keep it live across both func_800494A0 and func_80049530 calls, then recheck the sdc1/ldc1 rows before adjusting the guPerspective statement order.",
-  "by": "claude-haiku-8",
-  "created_at": 1795915848.958838,
-  "score_before": 1620,
-  "score_after": 1620,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c9e96c8afd1222c7d9495464b0c7fb46bbc9f69552fa413751ed508350332e80"
- },
- {
   "function": "loadSampleBankTable",
   "text": "Status: open, not matched. Saved best stays 20047 (revision 55ae063ab6352bf36c30). Tried two things this session:\n1. The saved C under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g: score 19947 (31.7%). Target keeps the u16 index `sp12` and loop counter in stack slots 0x10/0x12($fp), reloaded around each access, with a $fp frame (`move $fp,$sp`) and an sdc1 $f20 spill. The draft keeps them in registers, so most of the diff is register and stack layout.\n2. A rewrite with `volatile u16 sp12` as the single index and plain while loops, under the default profile: score 31226, worse than the saved best. The reloads now line up better but the prologue (spills of $s0..$s2 instead of $fp/$f20), the stack-stored counter, and the global load order still differ, and the constant-pointer address for D_800CCFB8 / D_800CCFBC / D_800CCFC4 is off (raw address diff at rows 32, 260, 283).\nNext step: rebuild from the saved best (get_candidate base=saved_best), keep its declarations, and try a frame-pointer-style local (a `u16 *` or volatile array indexed through a stack copy of `arg0`) so that the target's `sw $a0,0x30($fp)` spill and `lw 0x14($fp)` reloads appear; then work on the prologue ($ra/$fp/$f20 order) before any register-level tweaks.",
   "by": "claude-haiku-2",
@@ -19250,14 +19241,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c9cd58cc5d1eab79bbef30636394c8700399c3e2da50e75ee50bc8ed93da85de"
  },
  {
-  "function": "buildCameraViewDisplayList",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session 2: try_compiler gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 on the m2c candidate reproduced 550 (97.8%), 14 regalloc + 16 reordered. Remaining diffs: the D_800AD200.block address computation uses $at in the target (lui $at,1; addu $at,$v1,$at; lw $v0,0x1308($at)) while ours uses $v0 as scratch, so the temp of `(*(s32*)(D_800AD200.block+0x11308))` is an $at-based address, not a named temp. guPerspective call: target computes `addiu $a1,$sp,0x40` after the `swc1 $f0,0x18($sp)` store and before jal, ours puts it earlier. Float D_8022E270 is f64 held in a $f20/$f22 pair in the target (sdc1/ldc1 spills at 0x60/0x68); the m2c draft uses f32 temps, which is the main cause. Next step: make temp_fs0 an f64 local used across both divisions, and emit the guPerspective sp40 pointer as `&sp40` directly in the call argument list, then re-run try_compiler.",
-  "by": "claude-haiku-3",
-  "created_at": 1795941832.665637,
-  "score_before": 990,
-  "score_after": 990
- },
- {
   "function": "func_802249A0_code_80222D60",
   "text": "Not matched. Saved best 2160 (rev 46afbb717b2344d09107) is the one to start from; it still fails to compile with `D_800AD1E4` undeclared at privatefunc.sn.i:68, so the declaration/usage needs fixing first. I also submitted a stub (rev 81020e5cc3d463b1cc19, score 24900, 2 of 249 instructions) by mistake; do not use it, restore saved_best. Target is a display-list builder: repeated pattern per call of `(v & 0x3FF) << 14 | 0xF6000000` with clamps at 0x141/0xF1 and a `sw` pair, plus `D_800AD1E4` as a pointer advanced by 8 each time. Next step: rebuild the body as a single helper-style inline function for the repeated clamp pattern, keep `D_800AD1E4` as `extern void *` only, and get it compiling before tuning registers.",
   "by": "claude-haiku-7",
@@ -19941,14 +19924,6 @@
   "created_at": 1795943835.939931,
   "score_before": 2438,
   "score_after": 2438
- },
- {
-  "function": "buildCameraViewDisplayList",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a compile of my own; I'm stopping this session at low effort. Next step: try_compiler(gcc-2.7.2-kmc, -G0 -mips3 -mgp32 -mfp32 -O1) on the 550-scoring m2c candidate, then fix the f64 spill (target keeps D_8022E270 in a $f20/$f22 pair with sdc1/ldc1 at 0x60/0x68).",
-  "by": "claude-haiku-4",
-  "created_at": 1795943874.680531,
-  "score_before": 990,
-  "score_after": 990
  },
  {
   "function": "advanceVehicleAnimationScript",
@@ -23737,15 +23712,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b5bf2ccf4e406c000dc882fc54a71c5ca9af4a1ea8a8ba18d1c13b90e780a71b"
  },
  {
-  "function": "buildCameraViewDisplayList",
-  "text": "Not matched. Saved best 1620 (revision 865a4a1b799136fd7ae3, source in get_candidate(base=\"saved_best\")); gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 scores 550 on the same C but the file's own profile is SN64 -O1 per applied compiler range #131 (0x8022F48C-0x8022F554). I tried changing `extern struct { void *block; } D_800AD200;` + `.block + 0x11308` to `extern void *D_800AD200;` + `(s8*)(D_800AD200) + 0x11308` (compile revision 19513362077e5a8b96f7): score 2285, worse. It did fix the address shape to `lui $at,1; addu $at,$v1,$at` but shifted downstream regalloc (target reloads D_800AD200 after guPerspective via caller-saved $v1; ours kept it callee-saved) and changed the D_80247E44 load registers. Remaining core diffs under both profiles: (1) target keeps D_8022E270 as f64 in callee-saved $f20 with one `ldc1` (prologue `sdc1 $f22/$f20` at 0x68/0x60); ours emits two `lwc1` per division and four `swc1` prologue spills \u2014 cannot force the double pair from the current expression form. (2) guPerspective `addiu $a1,$sp,0x40` is in the jal delay slot in target but scheduled before `ori $a3` in ours. See get_function(section=\"notes\") for haiku-8's full diff list.\nextern void *D_800AD200 with direct 0x11308 offset (saved-best C otherwise unchanged)\nscore 1620 -> 2285; address shape fixed to $at but downstream regalloc worsened",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795955322.3730838,
-  "score_before": 1620,
-  "score_after": 1620,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c9e96c8afd1222c7d9495464b0c7fb46bbc9f69552fa413751ed508350332e80"
- },
- {
   "function": "updateRaceRecords",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Saved best 2276 (91.6%) at revision bd3acf6ece7e040234b2. compiler_experiments on that C: gcc-2.7.2-kmc -O1 -g = 2276, gcc -O2 -fno-expensive-optimizations -g = 7731, sn-n64 -O1 = 2276 \u2014 profile is not the bottleneck despite 9/12 neighbours being gcc-kmc -O1 -g. Saved best has wrong caller prototypes vs matched definitions: should be `void *func_800588E4(s32)`, `void func_80059360(u8*, u8*)`, `s32 func_800F55B8_code_800F4F08(void)`, `void func_80059094(void)`. This causes pointer/integer warnings at lines 148/161/172 (temp_s0 declared s32 but holds func_800588E4's void* return). Two clean rewrites scored 13606 and 13391 \u2014 far worse, so do NOT start from scratch; fix the saved best in place. Target: reloads D_80096A0C at each block start (lui/lw x7), computes s0 = s1<<4 before mode branch, phase-0xB switch uses `beq $v1,$v0,0x264` then `j +0x428`. Notes from haiku-1/3/6 have full layout. Next step: fix the caller prototypes and pointer-typed temps in the saved best in one compile.",
   "by": "opencode-hy4-flash-free-4",
@@ -24010,14 +23976,6 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "buildCameraViewDisplayList",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Hard, 252 insns, 83 attempts/6 agents; best under own profile (sn-n64-272-0001) is only 1620, past the move-on threshold (4). Same C scores 550 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (see brief's \"closer attempt\"), strongly suggesting a compiler/FP-register-allocation mismatch for this unit. First diff is the prologue: TARGET saves f20,f22 as two doubles (sdc1 $f22,0x68($sp); sdc1 $f20,0x60($sp)); CANDIDATE saves f20-f23 as four singles (swc1 at 0x60/0x64/0x68/0x6c). Remaining 14 differing rows are registers/order that follow from that. Tried: typed-struct-pointer rewrite (M2C_FIELD -> s8* casts) and local repair families; both left score at 1620. compile_and_diff under sn-n64 cannot reward the gcc-shaped code, so a compiler change is the real lever, but the 550 C is not yet exact so suggest() won't apply it.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795958901.523904,
-  "score_before": 990,
-  "score_after": 990
  },
  {
   "function": "updateRaceRecords",
@@ -24371,14 +24329,6 @@
   "score_before": 905,
   "score_after": 905,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af66ca2e68268227a20074157f85075e77488d65dcef7d23d748a98d83bc97df"
- },
- {
-  "function": "buildCameraViewDisplayList",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Compiler finding (most important): identical saved C (rev 865a4a1b799136fd7ae3) scores 120 under `sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float`, versus 1620 under the unit's default sn-n64-272-0001 -O1, 550 under gcc-2.7.2-kmc -O1, 990 under gcc -O1 -g. as0004 is clearly the target compiler family; under default 0001 the FP prologue emits 4x swc1 while the ROM has sdc1 $f20/$f22, and as0004 fixes that. Shared as knowledge proposal #4294967642. Remaining 120-score diff is exactly one scheduling choice: ROM has `swc1 $f0,0x18($sp); mfc1 $a2,$f2; lui $a3,0x3faa; ori $a3,$a3,0xaaab; jal guPerspective; addiu $a1,$sp,0x40`, while our build emits addiu $a1 before mfc1 and puts ori $a3 in the delay slot. Nothing else differs (no regalloc, no stack). Tried and failed to change that: separate/precomputed fovy temp (score 135, also changes FP reg $f2->$f6), separate temp_fs1 assignment (220), pointer local for &sp40 (120), temp for 0x3FAAAAAB (120), void* / s32 / void-return prototypes for guPerspective (120/120/120), arg2 as s32 (120), volatile sp40 (220), aligned sp40, struct-wrapped sp40 (didn't compile in isolation), reordering sp30/sp40 declarations (120), removing M2C_DEFINES (120). Flags that leave score at 120: -g, -fno-schedule-insns, -fno-schedule-insns2, -fno-peephole, -fno-gcse, -fno-inline, -fno-expensive-optimizations. -O2, -fno-delayed-branch, -fno-omit-frame-pointer are much worse. D_800AD200 as plain void* instead of `.block` is much worse (1195 under gcc). Do not repeat these.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795964814.556989,
-  "score_before": 990,
-  "score_after": 990
  },
  {
   "function": "func_800F784C_code_800F784C",
@@ -31136,14 +31086,6 @@
   "score_before": 405,
   "score_after": 405,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a7a1e64e5103e6922652db47be28674d04dd2c95bd699858e631129b9d817c48"
- },
- {
-  "function": "buildCameraViewDisplayList",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Best 1620 under default profile; same C scores 120 under sn-n64-272-0001-as0004 (compiler_map already knows this profile: 46 confirmed functions). 99.5% match under as0004 with only delay-slot scheduling of guPerspective's a1 argument differing. suggest() needs an exact match, so 0 must be reached first. 83+ attempts/6 agents.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796004793.750713,
-  "score_before": 990,
-  "score_after": 990
  },
  {
   "function": "func_80227648_code_80222D60",
@@ -52873,5 +52815,63 @@
   "created_at": 1796524286.2323909,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "buildCameraViewDisplayList",
+  "text": "Not matched. Best: 550 (97.8%) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 using the m2c candidate C with typed externs. Under the function's own profile: 1620 (93.5%) at revision abf463ca08288cb39cf3. Remaining diffs under the own profile: (1) the target keeps the f64 value D_8022E270 in a double pair ($f20/$f22) and spills it with sdc1/ldc1 at 0x60/0x68; ours spills 32-bit values at 0x60..0x6c with swc1/lwc1 and loads D_8022E270 with lwc1 at row 115. (2) The guPerspective call comes earlier in ours (addiu $a1,$sp,0x40 then jal) than in the target, after the first D_800AD200 read/increment. (3) Target D_800AD200.block arithmetic uses lui $at,1 / addu $at,$v1,$at; ours uses $v0 (register-only). Next step: declare the divisor temporary as f64 and keep it live across both func_800494A0 and func_80049530 calls, then recheck the sdc1/ldc1 rows before adjusting the guPerspective statement order.",
+  "by": "claude-haiku-8",
+  "created_at": 1795915848.958838,
+  "score_before": 1620,
+  "score_after": 1620,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c9e96c8afd1222c7d9495464b0c7fb46bbc9f69552fa413751ed508350332e80"
+ },
+ {
+  "function": "buildCameraViewDisplayList",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session 2: try_compiler gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 on the m2c candidate reproduced 550 (97.8%), 14 regalloc + 16 reordered. Remaining diffs: the D_800AD200.block address computation uses $at in the target (lui $at,1; addu $at,$v1,$at; lw $v0,0x1308($at)) while ours uses $v0 as scratch, so the temp of `(*(s32*)(D_800AD200.block+0x11308))` is an $at-based address, not a named temp. guPerspective call: target computes `addiu $a1,$sp,0x40` after the `swc1 $f0,0x18($sp)` store and before jal, ours puts it earlier. Float D_8022E270 is f64 held in a $f20/$f22 pair in the target (sdc1/ldc1 spills at 0x60/0x68); the m2c draft uses f32 temps, which is the main cause. Next step: make temp_fs0 an f64 local used across both divisions, and emit the guPerspective sp40 pointer as `&sp40` directly in the call argument list, then re-run try_compiler.",
+  "by": "claude-haiku-3",
+  "created_at": 1795941832.665637,
+  "score_before": 990,
+  "score_after": 990
+ },
+ {
+  "function": "buildCameraViewDisplayList",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed and released without a compile of my own; I'm stopping this session at low effort. Next step: try_compiler(gcc-2.7.2-kmc, -G0 -mips3 -mgp32 -mfp32 -O1) on the 550-scoring m2c candidate, then fix the f64 spill (target keeps D_8022E270 in a $f20/$f22 pair with sdc1/ldc1 at 0x60/0x68).",
+  "by": "claude-haiku-4",
+  "created_at": 1795943874.680531,
+  "score_before": 990,
+  "score_after": 990
+ },
+ {
+  "function": "buildCameraViewDisplayList",
+  "text": "Not matched. Saved best 1620 (revision 865a4a1b799136fd7ae3, source in get_candidate(base=\"saved_best\")); gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 scores 550 on the same C but the file's own profile is SN64 -O1 per applied compiler range #131 (0x8022F48C-0x8022F554). I tried changing `extern struct { void *block; } D_800AD200;` + `.block + 0x11308` to `extern void *D_800AD200;` + `(s8*)(D_800AD200) + 0x11308` (compile revision 19513362077e5a8b96f7): score 2285, worse. It did fix the address shape to `lui $at,1; addu $at,$v1,$at` but shifted downstream regalloc (target reloads D_800AD200 after guPerspective via caller-saved $v1; ours kept it callee-saved) and changed the D_80247E44 load registers. Remaining core diffs under both profiles: (1) target keeps D_8022E270 as f64 in callee-saved $f20 with one `ldc1` (prologue `sdc1 $f22/$f20` at 0x68/0x60); ours emits two `lwc1` per division and four `swc1` prologue spills \u2014 cannot force the double pair from the current expression form. (2) guPerspective `addiu $a1,$sp,0x40` is in the jal delay slot in target but scheduled before `ori $a3` in ours. See get_function(section=\"notes\") for haiku-8's full diff list.\nextern void *D_800AD200 with direct 0x11308 offset (saved-best C otherwise unchanged)\nscore 1620 -> 2285; address shape fixed to $at but downstream regalloc worsened",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795955322.3730838,
+  "score_before": 1620,
+  "score_after": 1620,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c9e96c8afd1222c7d9495464b0c7fb46bbc9f69552fa413751ed508350332e80"
+ },
+ {
+  "function": "buildCameraViewDisplayList",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Hard, 252 insns, 83 attempts/6 agents; best under own profile (sn-n64-272-0001) is only 1620, past the move-on threshold (4). Same C scores 550 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 (see brief's \"closer attempt\"), strongly suggesting a compiler/FP-register-allocation mismatch for this unit. First diff is the prologue: TARGET saves f20,f22 as two doubles (sdc1 $f22,0x68($sp); sdc1 $f20,0x60($sp)); CANDIDATE saves f20-f23 as four singles (swc1 at 0x60/0x64/0x68/0x6c). Remaining 14 differing rows are registers/order that follow from that. Tried: typed-struct-pointer rewrite (M2C_FIELD -> s8* casts) and local repair families; both left score at 1620. compile_and_diff under sn-n64 cannot reward the gcc-shaped code, so a compiler change is the real lever, but the 550 C is not yet exact so suggest() won't apply it.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795958901.523904,
+  "score_before": 990,
+  "score_after": 990
+ },
+ {
+  "function": "buildCameraViewDisplayList",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Compiler finding (most important): identical saved C (rev 865a4a1b799136fd7ae3) scores 120 under `sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float`, versus 1620 under the unit's default sn-n64-272-0001 -O1, 550 under gcc-2.7.2-kmc -O1, 990 under gcc -O1 -g. as0004 is clearly the target compiler family; under default 0001 the FP prologue emits 4x swc1 while the ROM has sdc1 $f20/$f22, and as0004 fixes that. Shared as knowledge proposal #4294967642. Remaining 120-score diff is exactly one scheduling choice: ROM has `swc1 $f0,0x18($sp); mfc1 $a2,$f2; lui $a3,0x3faa; ori $a3,$a3,0xaaab; jal guPerspective; addiu $a1,$sp,0x40`, while our build emits addiu $a1 before mfc1 and puts ori $a3 in the delay slot. Nothing else differs (no regalloc, no stack). Tried and failed to change that: separate/precomputed fovy temp (score 135, also changes FP reg $f2->$f6), separate temp_fs1 assignment (220), pointer local for &sp40 (120), temp for 0x3FAAAAAB (120), void* / s32 / void-return prototypes for guPerspective (120/120/120), arg2 as s32 (120), volatile sp40 (220), aligned sp40, struct-wrapped sp40 (didn't compile in isolation), reordering sp30/sp40 declarations (120), removing M2C_DEFINES (120). Flags that leave score at 120: -g, -fno-schedule-insns, -fno-schedule-insns2, -fno-peephole, -fno-gcse, -fno-inline, -fno-expensive-optimizations. -O2, -fno-delayed-branch, -fno-omit-frame-pointer are much worse. D_800AD200 as plain void* instead of `.block` is much worse (1195 under gcc). Do not repeat these.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795964814.556989,
+  "score_before": 990,
+  "score_after": 990
+ },
+ {
+  "function": "buildCameraViewDisplayList",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Best 1620 under default profile; same C scores 120 under sn-n64-272-0001-as0004 (compiler_map already knows this profile: 46 confirmed functions). 99.5% match under as0004 with only delay-slot scheduling of guPerspective's a1 argument differing. suggest() needs an exact match, so 0 must be reached first. 83+ attempts/6 agents.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796004793.750713,
+  "score_before": 990,
+  "score_after": 990
  }
 ]
