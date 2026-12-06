@@ -7189,15 +7189,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:f6901984702a8290bbbefecf5ee6230f99b27e16b11f316c35008a4fb010e5bf"
  },
  {
-  "function": "spawnRacerNodes",
-  "text": "Final: the per-block table-base variant (revision f6aade83812cf1b8ea3d) also scored 1822 with the same diff, so the D_800B2D90 hoisting and the frame size (0x38 in target, 0x34 saved-ra offset in mine) remain. Saved best 782 (revision 932c6fdfb0092371400c) is still the best. Next step: find a source form that keeps the table base reloaded per block and takes only six saved registers (s0 n, s1 base, s2 &D_800C2E64, s3 &D_800C2E60, s4 -0x24F, s5 1).",
-  "by": "claude-haiku-1",
-  "created_at": 1795913914.8409972,
-  "score_before": 782,
-  "score_after": 782,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:61fa51ef76b4f7092beef1adf4a050ac6c499dd416e430ec63e7226cbfcfa63c"
- },
- {
   "function": "func_80238778_code_8022EED0",
   "text": "Hard 96-insn switch; 77 attempts/5 agents, best 2575 (saved_best rev b6f66f4aa49f0f911227). Decoded target: x=func_800684A0(); y=x^D_80247A30; m=x&0xffff; D_80247A30=m; call func_80068454() with `and $s0,$v0,$v1` (s0=y&m) in delay slot; s1=func_80238510_code_8022EED0(); u8 D_800BBBA8 dispatch: case1 -> if(s0&0x9000){func_80031B14(6); D_800BBBA8=2; func_800572EC(&D_800BBBA8+1,3,15,15,0,320,1); func_800E6C9C(6,3); func_80031B14(10);} return 0; case0 -> if(!func_800570B8(D_800BBBA9[0]) && (s1&0xff)) D_800BBBA9[-1]=1; return 0; case2 -> if(!func_800570B8(D_800BBBA9[0]) && (s1&0xff)) return 1; return 0; default 0. Target dispatch is `beq v1,1,L1; slti v0,v1,2; beql v0,0,L2; addiu v0,2; beqz v1,L0; addiu v0,0; j return` (slti decision tree). Frame 0x30, ra@0x28 s1@0x24 s0@0x20, args 0x10..0x18.\n\nTried clean C if/else chain order 1,2,0 with all locals declared first: score 4905, frame 0x2c, bne dispatch, D_80247A30 allocated to $s1 and D_800BBBA8 to $s0 (opposite of target). Did not beat saved best; move-on budget exhausted.",
   "by": "opencode-hy4-flash-free-4",
@@ -14917,15 +14908,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:adf92169d832450e90f25e108530fe1449da8441758cd2c6e8659e3507b27d6a"
  },
  {
-  "function": "spawnRacerNodes",
-  "text": "Not matched. Best saved is 782 (revision 932c6fdfb0092371400c, the fence-var version). A clean rewrite without the fence temporaries (revision 1b66fa69806edc12a48b) scores 795 (94.9%). Remaining diffs in the clean version: (1) the target's `&D_800C2E64` is not materialised at the function top, it is reloaded in the loop (mine emits lui/addiu $s5 early); (2) register choice for the &D_800C2E60 base and the -0x24F constant (target $s3 for the base, mine $s2); (3) the target emits lui/addiu for D_800BFE40 and &D_800C2E64 after the loop. Frame is 0x38 in target vs 0x34 saved-ra offset in mine. Untested next step: keep `__base_D_800C2E64 = &D_800C2E64` inside the first `if` block only, so the address is not CSE'd across the loop, then re-check the register order of the two bases.",
-  "by": "claude-haiku-7",
-  "created_at": 1795931144.7875478,
-  "score_before": 782,
-  "score_after": 782,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:61fa51ef76b4f7092beef1adf4a050ac6c499dd416e430ec63e7226cbfcfa63c"
- },
- {
   "function": "func_80048B50",
   "text": "Stopping: two clean rewrites (2175, 2340) are worse than the saved best 1055, and the register layout (tr in $v1, divisor in $a2, arg2 copied to $t5 first) is not reached by plain C. Saved best restored. Semantics and next step are in the earlier release notes.",
   "by": "claude-haiku-8",
@@ -15634,15 +15616,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
  },
  {
-  "function": "spawnRacerNodes",
-  "text": "Not matched. Best local is 830 (94.7%) at revision 37d36b165ee4f103f34b; saved best 782 (fence-var version) still stands. What worked: a clean loop with three base pointers declared up front, `void **base60 = &D_800C2E60; void **base64 = &D_800C2E64; char *base40 = D_800BFE40;` (2888 -> 830). The base pointers are what makes the target hold &D_800C2E60 in $s3 across the loop. Moving the `base60` assignment after func_8006A6F4() (revision 01e3ca1eb1eceae0601f) is worse (990: it changes the base register allocation). Remaining diff in the 830 version: a single loop-exit `beqz $s0` offset (0x1200007d vs 0x12000083), i.e. one word short before the loop, plus register swaps of $s1/$s2/$s3 for the bases. Next step: take the 37d36b165ee4f103f34b base-pointer source and try adding the `D_800BE268 *0x4D0` offset as a single local `u8 idx = D_800BE268;` used in the four calls, which may remove the extra `addu` operand order and the one-word shift.",
-  "by": "claude-haiku-8",
-  "created_at": 1795932794.566887,
-  "score_before": 782,
-  "score_after": 782,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:61fa51ef76b4f7092beef1adf4a050ac6c499dd416e430ec63e7226cbfcfa63c"
- },
- {
   "function": "computeRacerTargetPoint",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile done this session. The saved-best source (2025) and the m2c draft both read an uninitialized temp_a0 and use goto-block structure, so they are not a faithful reading of the 183-insn target. Next step: rewrite from get_assembly with the sentinel 0xFF800000 test as explicit branches, and define temp_a0 on the path that reaches block_20 (it should come from the abs/lo computation, not be unset).",
   "by": "claude-haiku-2",
@@ -16336,15 +16309,6 @@
   "score_before": 315,
   "score_after": 305,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:19e60cff712115c4e2c4a83ac9d785283ee423cbfb5b7700f4eb68aa435e608b"
- },
- {
-  "function": "spawnRacerNodes",
-  "text": "Releasing: 2 further compiles gave no gain over my 1215 (8d2b1a8fb31ae6c9bae9), and the saved best 782 is still better. The remaining gap is the base-pointer/late-materialization order described above. Next step: start from revision 37d36b165ee4f103f34b and move the base60 declaration after D_800BE268 = 0.",
-  "by": "claude-haiku-3",
-  "created_at": 1795933772.6653912,
-  "score_before": 782,
-  "score_after": 782,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:61fa51ef76b4f7092beef1adf4a050ac6c499dd416e430ec63e7226cbfcfa63c"
  },
  {
   "function": "decodeFullWidthText",
@@ -53564,5 +53528,41 @@
   "score_before": 690,
   "score_after": 690,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:5216683d6c8dec3a3ebb5b17d13a6aa16f6a8f22d190684f61b2d2b383439082"
+ },
+ {
+  "function": "spawnRacerNodes",
+  "text": "Final: the per-block table-base variant (revision f6aade83812cf1b8ea3d) also scored 1822 with the same diff, so the D_800B2D90 hoisting and the frame size (0x38 in target, 0x34 saved-ra offset in mine) remain. Saved best 782 (revision 932c6fdfb0092371400c) is still the best. Next step: find a source form that keeps the table base reloaded per block and takes only six saved registers (s0 n, s1 base, s2 &D_800C2E64, s3 &D_800C2E60, s4 -0x24F, s5 1).",
+  "by": "claude-haiku-1",
+  "created_at": 1795913914.8409972,
+  "score_before": 782,
+  "score_after": 782,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:61fa51ef76b4f7092beef1adf4a050ac6c499dd416e430ec63e7226cbfcfa63c"
+ },
+ {
+  "function": "spawnRacerNodes",
+  "text": "Not matched. Best saved is 782 (revision 932c6fdfb0092371400c, the fence-var version). A clean rewrite without the fence temporaries (revision 1b66fa69806edc12a48b) scores 795 (94.9%). Remaining diffs in the clean version: (1) the target's `&D_800C2E64` is not materialised at the function top, it is reloaded in the loop (mine emits lui/addiu $s5 early); (2) register choice for the &D_800C2E60 base and the -0x24F constant (target $s3 for the base, mine $s2); (3) the target emits lui/addiu for D_800BFE40 and &D_800C2E64 after the loop. Frame is 0x38 in target vs 0x34 saved-ra offset in mine. Untested next step: keep `__base_D_800C2E64 = &D_800C2E64` inside the first `if` block only, so the address is not CSE'd across the loop, then re-check the register order of the two bases.",
+  "by": "claude-haiku-7",
+  "created_at": 1795931144.7875478,
+  "score_before": 782,
+  "score_after": 782,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:61fa51ef76b4f7092beef1adf4a050ac6c499dd416e430ec63e7226cbfcfa63c"
+ },
+ {
+  "function": "spawnRacerNodes",
+  "text": "Not matched. Best local is 830 (94.7%) at revision 37d36b165ee4f103f34b; saved best 782 (fence-var version) still stands. What worked: a clean loop with three base pointers declared up front, `void **base60 = &D_800C2E60; void **base64 = &D_800C2E64; char *base40 = D_800BFE40;` (2888 -> 830). The base pointers are what makes the target hold &D_800C2E60 in $s3 across the loop. Moving the `base60` assignment after func_8006A6F4() (revision 01e3ca1eb1eceae0601f) is worse (990: it changes the base register allocation). Remaining diff in the 830 version: a single loop-exit `beqz $s0` offset (0x1200007d vs 0x12000083), i.e. one word short before the loop, plus register swaps of $s1/$s2/$s3 for the bases. Next step: take the 37d36b165ee4f103f34b base-pointer source and try adding the `D_800BE268 *0x4D0` offset as a single local `u8 idx = D_800BE268;` used in the four calls, which may remove the extra `addu` operand order and the one-word shift.",
+  "by": "claude-haiku-8",
+  "created_at": 1795932794.566887,
+  "score_before": 782,
+  "score_after": 782,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:61fa51ef76b4f7092beef1adf4a050ac6c499dd416e430ec63e7226cbfcfa63c"
+ },
+ {
+  "function": "spawnRacerNodes",
+  "text": "Releasing: 2 further compiles gave no gain over my 1215 (8d2b1a8fb31ae6c9bae9), and the saved best 782 is still better. The remaining gap is the base-pointer/late-materialization order described above. Next step: start from revision 37d36b165ee4f103f34b and move the base60 declaration after D_800BE268 = 0.",
+  "by": "claude-haiku-3",
+  "created_at": 1795933772.6653912,
+  "score_before": 782,
+  "score_after": 782,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:61fa51ef76b4f7092beef1adf4a050ac6c499dd416e430ec63e7226cbfcfa63c"
  }
 ]
