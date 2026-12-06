@@ -15,14 +15,14 @@ typedef s32 M2C_UNK32;
 M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
 M2C_UNK dispatchRacerEffectState(void *);              /* extern */
 
-void playRacerNearMissCue(void *arg0) {
-    s16 temp_v0;
+/* Plays the near-miss sound while the racer's cue counter runs down, then hands off to the effect state dispatcher. */ void playRacerNearMissCue(void *arg0) {
+    s16 cueFrames;
 
     if (M2C_FIELD(arg0, s16 *, 0x25A) < 0xFA) {
         M2C_FIELD(arg0, s16 *, 0x264) = 0x14;
-        temp_v0 = M2C_FIELD(arg0, s16 *, 0x258);
-        if (temp_v0 > 0) {
-            M2C_FIELD(arg0, s16 *, 0x258) = (s16) (temp_v0 - 1);
+        cueFrames = M2C_FIELD(arg0, s16 *, 0x258);
+        if (cueFrames > 0) {
+            M2C_FIELD(arg0, s16 *, 0x258) = (s16) (cueFrames - 1);
             playSfxAtPosition(0x24, 0, 0x80, arg0 + 0xD4);
             return;
         }
