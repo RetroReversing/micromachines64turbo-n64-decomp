@@ -14,12 +14,12 @@ typedef s32 M2C_UNK32;
 
 s32 getRacerName(M2C_UNK);                         /* extern */
 s32 getRacerPlace(M2C_UNK);                         /* extern */
-extern s32 D_801081E4;
+extern s32 gLocalRacerPlace;
 extern void *raceHudBase;
-extern s32 D_80125FF0;
+extern s32 gLocalRacerName;
 
-void func_800F676C_code_800F4F08(void) {
-    D_801081E4 = getRacerPlace(0) & 0xFF;
-    D_80125FF0 = getRacerName(0);
+/* Caches racer 0's place and name in globals and clears a HUD flag at offset 0x50C of the race HUD. */ void refreshLocalRacerHudInfo(void) {
+    gLocalRacerPlace = getRacerPlace(0) & 0xFF;
+    gLocalRacerName = getRacerName(0);
     M2C_FIELD(raceHudBase, s8 *, 0x50C) = 0;
 }

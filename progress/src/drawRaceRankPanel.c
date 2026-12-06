@@ -7,7 +7,7 @@ extern u8 *gameState, *raceHudBase;
 extern u8 altSoundMode, D_8009328E;
 extern u8 D_80108210[], D_8010838C[], transformSlots[];
 extern f32 D_800CE3D8, D_800CE3DC, D_800CE3E0;
-extern s32 D_801081E4, D_80125FF0;
+extern s32 gLocalRacerPlace, gLocalRacerName;
 s32 buildTransformMatrix(), emitObjectDisplayList(), setTransformSlotPose(), setHudElementPos(), drawHudText(), getRacerName(), func_800E909C(), getHudString(), func_800EABB0(), drawFillRect(), updateBlinkPhase(), osVirtualToPhysical();
 void func_80227A24_code_80222D60(s16, s16, s16, f32, f32, f32, u32, s32);
 #define CMD(w0,w1) { u32 *p = DL; DL = p+2; p[0] = (w0); p[1] = (u32)(w1); }
@@ -81,10 +81,10 @@ void drawRaceRankPanel(s32 arg0, s16 arg1) {
             s16 x16 = x;
             s16 h16 = height;
             f64 y = D_800CE3DC;
-            func_80227A24_code_80222D60(x16,h16,0,y,y,y,D_801081E4,0);
-            func_80227A24_code_80222D60(x16,h16,0,0.8f,y,y,11,D_801081E4);
+            func_80227A24_code_80222D60(x16,h16,0,y,y,y,gLocalRacerPlace,0);
+            func_80227A24_code_80222D60(x16,h16,0,0.8f,y,y,11,gLocalRacerPlace);
         }
-        drawHudText(D_80125FF0,raceHudBase+0x1ec,0);
+        drawHudText(gLocalRacerName,raceHudBase+0x1ec,0);
         drawFillRect(D_8010838C,0,(s16)(span-40),183);
         func_800EABB0(0,0,320,240);
         func_80227A24_code_80222D60((s16)x,height,0,D_800CE3E0,D_800CE3E0,D_800CE3E0,10,0);
