@@ -1,79 +1,79 @@
 void setHudText(s32, s32, s32);
 extern u8 D_8009328D;
 extern u8 *gameState;
-void setRaceStatusText(s32 arg0, s32 arg1, s32 arg2)
+/* Picks the race status HUD string id from the game state (or the replay flag) and shows it in the given HUD slot. */ void setRaceStatusText(s32 hudSlot, s32 textArg, s32 hudArg)
 {
-  s32 v1;
-  u8 temp_a1;
-  u8 temp_a1_2;
-  arg2 = arg1;
+  s32 textId;
+  u8 stateId;
+  u8 subStateId;
+  hudArg = textArg;
   if (D_8009328D != 0)
   {
-    v1 = 0x27;
+    textId = 0x27;
   }
   else
   {
-    temp_a1 = gameState[0x70];
-    switch (temp_a1)
+    stateId = gameState[0x70];
+    switch (stateId)
     {
       case 10:
-        v1 = 0x1D;
+        textId = 0x1D;
         break;
 
       case 11:
-        v1 = 0x1E;
+        textId = 0x1E;
         break;
 
       case 0:
- do { v1 = 0x11; } while (0);
+ do { textId = 0x11; } while (0);
         break;
 
       case 1:
-        v1 = 0x12;
+        textId = 0x12;
         break;
 
       case 7:
-        v1 = 0x13;
+        textId = 0x13;
         break;
 
       case 8:
-        v1 = 0x14;
+        textId = 0x14;
         break;
 
       case 5:
-        v1 = 0x15;
+        textId = 0x15;
         break;
 
       case 6:
-        v1 = 0x16;
+        textId = 0x16;
         break;
 
       case 2:
-        v1 = 0x17;
+        textId = 0x17;
         break;
 
       case 3:
-        v1 = 0x18;
+        textId = 0x18;
         break;
 
       case 4:
-        v1 = 0x19;
+        textId = 0x19;
         break;
 
       case 9:
-        temp_a1_2 = gameState[0x6E];
-        switch (temp_a1_2)
+        subStateId = gameState[0x6E];
+        switch (subStateId)
       {
         case 4:
-          v1 = 0x1A;
+          textId = 0x1A;
           break;
 
         case 6:
-          v1 = 0x1B;
+          textId = 0x1B;
           break;
 
         case 8:
-          v1 = 0x1C;
+          textId = 0x1C;
           break;
 
       }
@@ -83,5 +83,5 @@ void setRaceStatusText(s32 arg0, s32 arg1, s32 arg2)
     }
 
   }
-  setHudText(arg0, v1, arg2);
+  setHudText(hudSlot, textId, hudArg);
 }
