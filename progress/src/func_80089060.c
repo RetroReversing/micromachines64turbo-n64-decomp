@@ -11,9 +11,9 @@ typedef struct SeqVoice {
  char padBE[5]; u8 xC3,xC4,xC5; char padC6[3]; u8 active,mix,mixBase,oldMix,xCD,xCE,xCF,xD0,xD1,readVelocity,fixedVelocity,xD4,xD5,xD6,xD7;
 } SeqVoice;
 extern u8 *(*D_8009A640[])(SeqVoice *, u8 *);
-void sndLoadEnvelope(); void func_80089838(); void setupRecordTarget(); void func_8008A154();
+void sndLoadEnvelope(); void keyOnVoice(); void setupRecordTarget(); void func_8008A154();
 s32 alSynStopVoice(s32 *, s32); s32 alSynSetVol(s32 *,s32,s32,s32); s32 alSynSetFXMix(s32 *,s32,u8);
-extern s32 D_800CCF38,D_800CCF48,D_800CD1A0;
+extern s32 sndHwVoiceTable,D_800CCF48,sndSynthState;
 void func_80089060(SeqVoice *v, int voice) {
  u8 *p; u8 b; int note, index; SeqWave *waves; s32 wave;
  p=v->cur;
@@ -69,8 +69,8 @@ void func_80089060(SeqVoice *v, int voice) {
     v->wave=wave;
     if(v->active && v->xA0) {
      v->xA0=0;
-     alSynSetVol(&D_800CD1A0,voice*28+D_800CCF38,0,D_800CCF48);
-    } else func_80089838(v,voice);
+     alSynSetVol(&sndSynthState,voice*28+sndHwVoiceTable,0,D_800CCF48);
+    } else keyOnVoice(v,voice);
    }
    v->pitch=(f32)note+waves->pitch[index];
    b=v->bend*(1-v->bendDir);
@@ -79,15 +79,15 @@ void func_80089060(SeqVoice *v, int voice) {
     u8 mix=v->mixBase;
     mix += ((0x80-mix)*v->mix)>>7;
     v->oldMix=v->mix;
-    alSynSetFXMix(&D_800CD1A0,voice*28+D_800CCF38,mix);
+    alSynSetFXMix(&sndSynthState,voice*28+sndHwVoiceTable,mix);
    }
   } else if(v->xC3<4U) {
    v->xC3=4; v->x54=v->xC; v->xC5=1; v->xCD=v->xC4;
   }
  } else if(v->active) {
   v->active=0;
-  alSynSetVol(&D_800CD1A0,voice*28+D_800CCF38,0,D_800CCF48);
-  alSynStopVoice(&D_800CD1A0,voice*28+D_800CCF38);
+  alSynSetVol(&sndSynthState,voice*28+sndHwVoiceTable,0,D_800CCF48);
+  alSynStopVoice(&sndSynthState,voice*28+sndHwVoiceTable);
  }
 }
 

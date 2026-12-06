@@ -1,6 +1,6 @@
 void alSynSetVol(void *, s32, s16, s32);
 void alSynSetPan(void *, s32, u8);
-extern s32 D_800CCF38;
+extern s32 sndHwVoiceTable;
 extern s32 D_800CCF48;
 extern u16 musicMasterVolume;
 extern u16 sfxMasterVolume;
@@ -8,7 +8,7 @@ extern s32 lastChannelVolume;
 extern s32 lastNoteVelocity;
 extern s32 lastBaseVolume;
 extern s32 lastTrackVolume;
-extern char D_800CD1A0[];
+extern char sndSynthState[];
 
 typedef struct {
   u8 pad00[0x10];
@@ -54,11 +54,11 @@ void updateVoiceVolumeAndPan(VoiceState *voice, s32 voiceIndex) {
   }
   if (level != voice->lastVolume) {
     voice->lastVolume = ((u16 *)&level)[1];
-    alSynSetVol(D_800CD1A0, voiceIndex * 28 + D_800CCF38, ((s16 *)&level)[1], D_800CCF48);
+    alSynSetVol(sndSynthState, voiceIndex * 28 + sndHwVoiceTable, ((s16 *)&level)[1], D_800CCF48);
   }
   if (voice->panTarget != voice->lastPan) {
     level = ((voice->panTarget * voice->panScale) >> 7) & 0x7F;
     voice->lastPan = ((u8 *)&level)[3];
-    alSynSetPan(D_800CD1A0, voiceIndex * 28 + D_800CCF38, ((u8 *)&level)[3]);
+    alSynSetPan(sndSynthState, voiceIndex * 28 + sndHwVoiceTable, ((u8 *)&level)[3]);
   }
 }

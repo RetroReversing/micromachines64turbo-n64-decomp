@@ -9,8 +9,8 @@ s32 alSynSetPitch(s32 *, s32, f32);
 extern f64 D_800276F0;
 extern f64 D_800276F8;
 extern f32 D_80027700;
-extern s32 D_800CCF38;
-extern s32 D_800CD1A0;
+extern s32 sndHwVoiceTable;
+extern s32 sndSynthState;
 
 /* Moves a voice's pitch toward its target, easing over the voice's slide length, and applies the resulting pitch to its synth voice slot. */ void updateVoicePitchSlide(void *voice, s32 voiceIndex, f32 pitchDelta) {
     f32 pitch;
@@ -32,5 +32,5 @@ extern s32 D_800CD1A0;
         pitch = D_80027700;
         ((Rec80089B4C *)voice)->field_BB = 0;
     }
-    alSynSetPitch(&D_800CD1A0, (voiceIndex * 0x1C) + D_800CCF38, pitch);
+    alSynSetPitch(&sndSynthState, (voiceIndex * 0x1C) + sndHwVoiceTable, pitch);
 }

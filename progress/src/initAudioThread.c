@@ -10,7 +10,7 @@ extern s32 D_800CCFE0;
 extern s32 D_800CD190;
 extern s32 audioFrameBufs;
 extern s32 audioCmdBase;
-extern s32 D_800CD1A0;
+extern s32 sndSynthState;
 extern s32 audioThreadLoop;
 
 typedef struct {
@@ -50,7 +50,7 @@ typedef struct {
     flagsByte = (u8)initFlags;
     actualFreq = osAiSetFrequency(R->f2C);
     audioBuffer = (s32)func_80091F6C();
-    func_8008FB10((s32)&D_800CD1A0, (s32)&mixParams);
+    func_8008FB10((s32)&sndSynthState, (s32)&mixParams);
     if (R->f2C < 0x5622) {
         bufferSize = 0x50;
     } else {
