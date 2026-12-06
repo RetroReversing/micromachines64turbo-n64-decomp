@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK checkRacerProximity(void *);                      /* extern */
-M2C_UNK func_800D5BD0(void *);                      /* extern */
+M2C_UNK updateProjectileHits(void *);                      /* extern */
 M2C_UNK func_800D6040(void *);                      /* extern */
 M2C_UNK func_800D6194(void *);                      /* extern */
 M2C_UNK func_800D6380(void *);                      /* extern */
@@ -65,7 +65,7 @@ void func_800D4DD4(void) {
                 var_a0 = temp_s0;
                 break;
             case 22:
-                func_800D5BD0(var_a0);
+                updateProjectileHits(var_a0);
                 var_a0 = temp_s0;
                 break;
             case 2:

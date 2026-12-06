@@ -13,7 +13,7 @@ extern Slot_800BDED4 D_800BDED4[];
 extern char D_800BDED8[];
 extern s32 *D_800BE1E8;
 extern s32 D_800BE1EC;
-extern s32 D_800BE1F0;
+extern s32 projectileCount;
 
 typedef struct { s32 f0, f1, f2, f3, f4, f5; } Args80068E;
 
@@ -67,5 +67,5 @@ void func_80068CE0(void) {
             } while (i < D_800BDEC0);
         }
     }
-    D_800BE1F0 = 0;
+    projectileCount = 0;
 }
