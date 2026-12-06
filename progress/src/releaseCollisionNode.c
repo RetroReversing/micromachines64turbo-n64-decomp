@@ -5,7 +5,7 @@ typedef struct Node {
 } Node;
 extern Node *collisionNodeList;
 extern Node *slotPoolHeaderPtr;
-void func_80046F14(Node *arg0) {
+void releaseCollisionNode(Node *arg0) {
     Node *cur;
     cur = collisionNodeList;
     if (cur == arg0) {
