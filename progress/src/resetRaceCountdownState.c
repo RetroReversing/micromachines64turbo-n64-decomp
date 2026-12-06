@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80059264();                                /* extern */
+s32 getRaceResultValue();                                /* extern */
 M2C_UNK func_80065A08(); /* extern */
 M2C_UNK func_80065AD8(M2C_UNK *);                   /* extern */
 M2C_UNK func_80066350();                            /* extern */
@@ -21,7 +21,7 @@ M2C_UNK func_80066518();                            /* extern */
 M2C_UNK func_80066548();                            /* extern */
 M2C_UNK func_800668D0(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_800D188C();                            /* extern */
-s32 func_800E89D0(u8);                              /* extern */
+s32 lookupRaceTable(u8);                              /* extern */
 extern s32 raceMode;
 extern u8 altSoundMode;
 extern u16 D_8009326E;
@@ -76,7 +76,7 @@ extern s64 D_800BD2F8_S64;
     func_80066548();
     func_800668D0(0, 0);
     if (altSoundMode != 0) {
-        sfxArmedFlag = func_80059264();
+        sfxArmedFlag = getRaceResultValue();
         *(s64 *)&countdownSfxArmed = (s64)sfxArmedFlag;
         if ((*(s32 *)&countdownSfxArmed != 0) || (countdownTargetTime != 0x7FFFFFFF)) {
             func_80065AD8(&D_800BD2F0);
@@ -98,7 +98,7 @@ block_11:
     }
     if (M2C_FIELD(gameState, u8 *, 0x70) == 0) {
         currentLap = M2C_FIELD(gameState, u8 *, 0x2951);
-        if (currentLap == (func_800E89D0(M2C_FIELD(gameState, u8 *, 0x2950)) - 1)) {
+        if (currentLap == (lookupRaceTable(M2C_FIELD(gameState, u8 *, 0x2950)) - 1)) {
             func_800D188C();
         }
     }

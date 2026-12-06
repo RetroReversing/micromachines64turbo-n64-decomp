@@ -7,7 +7,7 @@ extern u16 D_802286C0[];
 extern u16 D_802286A8[];
 extern s32 D_80228760[];
 
-void func_802257E4_code_80222D60(s8 arg0_in, u8 arg1, s32 arg2, s16 arg3) {
+void setHudSlotEntry(s8 arg0_in, u8 arg1, s32 arg2, s16 arg3) {
   s32 __repair_arg0_wide;
     s32 *__base_D_80228734;
   s8 arg0;

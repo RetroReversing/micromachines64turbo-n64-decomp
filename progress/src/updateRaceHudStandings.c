@@ -3,7 +3,7 @@
 s32 func_80058F40();                            /* extern */
 s32 func_8005901C();                      /* extern */
 s32 func_80059118();                            /* extern */
-s32 func_80059264(void);                          /* extern */
+s32 getRaceResultValue(void);                          /* extern */
 s32 func_800E8C88(void *, u8, u8, s32);         /* extern */
 s32 checkPlayerRaceResult(s32 *);             /* extern */
 s32 func_800F5B88_code_800F4F08(s32);               /* extern */
@@ -93,7 +93,7 @@ void *__repair_phase_temp_a0;
                 } else {
                     __repair_phase_var_s0_3 = (*(s32 *)((char *)(gameState) + 0x2984));
                 }
-                if (__repair_phase_var_s0_3 < func_80059264()) {
+                if (__repair_phase_var_s0_3 < getRaceResultValue()) {
                     __repair_operand = gameState;
                     __repair_phase___repair_phase_var_s0_3 = (u32) (__repair_operand + ((*(u8 *)((char *)(gameState) + 0x298A)) * 0x510));
                     (*(u16 *)((char *)(((void *) __repair_phase___repair_phase_var_s0_3)) + 0x412)) = (u16) ((*(u16 *)((char *)(((void *) __repair_phase___repair_phase_var_s0_3)) + 0x412)) + 1);

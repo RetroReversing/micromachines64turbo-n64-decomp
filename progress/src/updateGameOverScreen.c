@@ -12,7 +12,7 @@ s32 updateBlinkPhase();
 s32 func_800F5A04_code_800F4F08();
 s32 setRaceHudScreen();
 s32 func_800FEEAC_code_800F784C();
-s32 func_8022596C_code_80222D60();
+s32 getHudSlotReady();
 s32 func_80227A24_code_80222D60(s16, s32, s32, f32, f32, f32, s32, s32);
 s32 func_802290D8();
 s32 func_8022916C();
@@ -57,7 +57,7 @@ inline static s32 inline_fn(u8 arg0) { return (s32)arg0; }
     }
     break;
   case 1:
-    if (func_8022596C_code_80222D60(D_801081E7) & 0xFF)
+    if (getHudSlotReady(D_801081E7) & 0xFF)
     {
       D_80125FE8 = 1;
       *((s32 **) (((char *) raceHudBase) + 0xFC8)) = D_801081D0;

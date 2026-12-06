@@ -32,7 +32,7 @@ M2C_UNK emitObjectDisplayList(void *);
 M2C_UNK addFormattedTextEntry(M2C_UNK *, s16, s16, M2C_UNK, s32, s32, s32, s32, s32, s32);
 s16 func_800576E4(M2C_UNK, M2C_UNK, s32);
 M2C_UNK drawHudText(M2C_UNK *, s32, M2C_UNK);
-s32 func_800589B0(s32);
+s32 getRacerPlace(s32);
 M2C_UNK appendDefaultRdpState();
 M2C_UNK func_8006DD14(void *);
 s32 func_800EABB0(s16, s16, s16, s16);
@@ -268,7 +268,7 @@ u8 func_800F0810(u32 arg0, s32 arg1) {
             func_80227A24_code_80222D60(x, temp_v0_4, 0, temp_fs0_2, temp_fs0_2, temp_fs0_2, (s32) M2C_FIELD(arg0, s16 *, 0x1E), 0);
             temp_v1_12 = (u16) M2C_FIELD(arg0, s16 *, 0x1E);
             if (((u32) (temp_v1_12 - 0xC) >= 2U) && ((u32) (temp_v1_12 - 0xE) >= 2U)) {
-                func_80227A24_code_80222D60((s16) sp8E, temp_v0_4, 0, temp_fs0_2, temp_fs0_2, temp_fs0_2, 0xB, func_800589B0(sp74) & 0xFF);
+                func_80227A24_code_80222D60((s16) sp8E, temp_v0_4, 0, temp_fs0_2, temp_fs0_2, temp_fs0_2, 0xB, getRacerPlace(sp74) & 0xFF);
             }
             M2C_FIELD(&D_80108160, s16 *, 0) = 0x50;
             M2C_FIELD(&D_80108160, s16 *, 2) = 0x10;

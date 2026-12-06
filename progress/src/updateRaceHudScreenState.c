@@ -4,7 +4,7 @@ s32 func_8004DD60();
 s32 isMenuAnimRunning();
 s32 updatePadInput();
 s32 func_800EA940();
-s32 func_800F58E0_code_800F4F08();
+s32 updateRaceCallouts();
 s32 func_800F6910();
 s32 setRaceHudScreen();
 s32 func_800F7AF8_code_800F784C();
@@ -78,7 +78,7 @@ block_5:
         }
         func_80031624();
         D_801260F1 = func_8022B190(*((u8 *)raceHudBase + 0xFC4));
-        func_800F58E0_code_800F4F08();
+        updateRaceCallouts();
     }
     func_8004DD60();
     if (running == 0) {

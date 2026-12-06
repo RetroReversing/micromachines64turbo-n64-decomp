@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 s32 func_800E8F80(u8, u8);
 extern void *gameState;
 
-s32 func_80059264(void) {
+s32 getRaceResultValue(void) {
     u8 temp_v1;
 
     if (M2C_FIELD(gameState, u8 *, 0x71) == 0) {

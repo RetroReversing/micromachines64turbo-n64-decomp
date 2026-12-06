@@ -1,4 +1,4 @@
-s32 func_800E89D0();
+s32 lookupRaceTable();
 s32 getSlotTier();
 s32 func_800F64E0_code_800F4F08();
 extern void *gameState;
@@ -11,11 +11,11 @@ s32 tryAllStagesAward(void)
 
     temp_s1 = (*(u8 *)((s8 *)gameState + 0x2953) * 0x510) + 0xA8 + gameState;
     temp_s0 = *(u8 *)((s8 *)gameState + 0x2951);
-    temp_s0 = temp_s0 < func_800E89D0(*(u8 *)((s8 *)gameState + 0x2950)) - 1;
+    temp_s0 = temp_s0 < lookupRaceTable(*(u8 *)((s8 *)gameState + 0x2950)) - 1;
     if (temp_s0) {
         return 0;
     }
-    for (temp_s0 = 0; temp_s0 < func_800E89D0(*(u8 *)((s8 *)gameState + 0x2950)); temp_s0++) {
+    for (temp_s0 = 0; temp_s0 < lookupRaceTable(*(u8 *)((s8 *)gameState + 0x2950)); temp_s0++) {
         if (getSlotTier(temp_s1, *(u8 *)((s8 *)gameState + 0x2950), temp_s0) != 0) {
             return 0;
         }

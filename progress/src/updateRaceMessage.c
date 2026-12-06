@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 s32 func_80038B58();
 s32 beginRacerStartSequence();
-s32 func_800589B0();
-s32 func_80059264();
+s32 getRacerPlace();
+s32 getRaceResultValue();
 s32 func_8006EFB0();
 s32 freeObjectNode();
 s32 func_800E4640();
@@ -57,9 +57,9 @@ extern char D_802083F0[];
     if ((s16) timer == 0xBE) {
         if (*(u16 *)(D_80208308 + (currentRacerIndex * 0x270)) != 0) {
             (*(u16 *)((s8 *)message + 0xC)) = 0xBFU;
-        } else if ((((*(s16 *)(D_802083F0 + (currentRacerIndex * 0x270)) == 1) || (raceMode == 1)) && (altSoundMode == 0)) || ((altSoundMode != 0) && (D_802083EC < func_80059264()))) {
+        } else if ((((*(s16 *)(D_802083F0 + (currentRacerIndex * 0x270)) == 1) || (raceMode == 1)) && (altSoundMode == 0)) || ((altSoundMode != 0) && (D_802083EC < getRaceResultValue()))) {
             beginRacerStartSequence((currentRacerIndex * 0x270) + raceObjects);
-            func_800E5900((func_800589B0(currentRacerIndex) & 0xFF) + 8);
+            func_800E5900((getRacerPlace(currentRacerIndex) & 0xFF) + 8);
         }
     }
     D_801252EC.value -= 0x14;

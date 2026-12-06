@@ -8,7 +8,7 @@ s32 func_80059160(s32, void *);
 s32 stringLength(void *);
 s32 getPadHeldButtons();
 s32 getPadPressedBits(void *);
-s32 func_800E89D0();
+s32 lookupRaceTable();
 s32 sumGroupSlots(u8, s32);
 s32 func_800E8A8C();
 s32 *func_800E8B6C(s32);
@@ -123,7 +123,7 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
       *((u8 *) (((s8 *) raceHudBase) + 0x6D8)) = 1U;
       *((u8 *) (((s8 *) gameState) + 0x2951)) = (u8) ((*((u8 *) (((s8 *) gameState) + 0x2951))) + 1);
       temp_s0 = *((u8 *) (((s8 *) gameState) + 0x2951));
-      if (((s32) temp_s0) >= func_800E89D0(*((u8 *) (((s8 *) gameState) + 0x2950))))
+      if (((s32) temp_s0) >= lookupRaceTable(*((u8 *) (((s8 *) gameState) + 0x2950))))
       {
         *((s8 *) (((s8 *) raceHudBase) + 0x6D4)) = 4;
       }
@@ -251,7 +251,7 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
         var_s2 = 0;
         temp_s4 = var_s1_2 * 0x14;
         loop_43:
-        if (var_s2 < func_800E89D0(var_s1_2))
+        if (var_s2 < lookupRaceTable(var_s1_2))
         {
           var_s3 = getSlotTier(temp_fp, var_s1_2, var_s2);
           var_s0_2 = inline_fn(var_s2);
@@ -398,7 +398,7 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
     else
     {
       temp_s0_5 = *((u8 *) (((s8 *) gameState) + 0x2951));
-      if (((s32) temp_s0_5) >= func_800E89D0(*((u8 *) (((s8 *) gameState) + 0x2950))))
+      if (((s32) temp_s0_5) >= lookupRaceTable(*((u8 *) (((s8 *) gameState) + 0x2950))))
       {
         var_s1_3 = 0;
         if ((*((u8 *) (((s8 *) gameState) + 0x70))) == 0)
@@ -406,7 +406,7 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
           do
           {
             loop_89:
-            if (var_s1_3 < func_800E89D0(*((u8 *) (((s8 *) gameState) + 0x2950))))
+            if (var_s1_3 < lookupRaceTable(*((u8 *) (((s8 *) gameState) + 0x2950))))
             {
               temp_ret = sumGroupSlots(*((u8 *) (((s8 *) gameState) + 0x2950)), var_s1_3); temp_a1_2 = temp_fp + (temp_ret / 10);
               *((u8 *) (((s8 *) temp_a1_2) + 0x392)) = (u8) ((*((u8 *) (((s8 *) temp_a1_2) + 0x392))) | (1 << ((temp_ret % 10) - 1))); var_s1_3 += 1;

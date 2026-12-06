@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 getRacerName(M2C_UNK);                         /* extern */
-s32 func_800589B0(M2C_UNK);                         /* extern */
+s32 getRacerPlace(M2C_UNK);                         /* extern */
 extern s32 D_801081E4;
 extern void *raceHudBase;
 extern s32 D_80125FF0;
 
 void func_800F676C_code_800F4F08(void) {
-    D_801081E4 = func_800589B0(0) & 0xFF;
+    D_801081E4 = getRacerPlace(0) & 0xFF;
     D_80125FF0 = getRacerName(0);
     M2C_FIELD(raceHudBase, s8 *, 0x50C) = 0;
 }

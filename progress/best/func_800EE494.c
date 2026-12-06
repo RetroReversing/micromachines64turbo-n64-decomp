@@ -4,7 +4,7 @@ s32 setHudElementPos(void *, s16, s16);
 s32 drawHudText(s32 *, void *, s32);
 s32 func_80059160(s32, void *);
 s32 formatRaceTime(s32, void *);
-s32 func_80059264();
+s32 getRaceResultValue();
 s32 copyString(s32 *, s32 *);
 s32 drawHudSprite(s16, s16, s32, s32, s32, s32, s32);
 s32 updateMenuTransition();
@@ -366,7 +366,7 @@ s32 func_800EE494(void)
 
           case 2:
             switch_1_24:
-          formatRaceTime(func_80059264(), raceHudBase + 0x6A);
+          formatRaceTime(getRaceResultValue(), raceHudBase + 0x6A);
 
             temp_s0_4 = getHudString(0x6D);
             sprintf(raceHudBase + 6, temp_s0_4, func_800E8B6C(*((u8 *) (((char *) gameState) + 0x2950))), *((u8 *) (((char *) gameState) + 0x6F)), raceHudBase + 0x6A);

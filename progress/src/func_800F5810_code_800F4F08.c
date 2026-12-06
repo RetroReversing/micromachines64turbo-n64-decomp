@@ -1,7 +1,7 @@
 extern s32 *raceHudBase;
 s32 lcgRandomMod(s32 arg0);
-s32 func_800589B0(s32 arg0);
-s32 func_802257E4_code_80222D60(s8 arg0, s32 arg1, s32 arg2, s32 arg3);
+s32 getRacerPlace(s32 arg0);
+s32 setHudSlotEntry(s8 arg0, s32 arg1, s32 arg2, s32 arg3);
 
 void func_800F5810_code_800F4F08(s32 arg0)
 {
@@ -13,20 +13,20 @@ void func_800F5810_code_800F4F08(s32 arg0)
 
 case0:
     raceHudBase[0x524 / 4] = -1;
-    func_802257E4_code_80222D60((s8)func_800589B0(0), 0, 0, 0);
+    setHudSlotEntry((s8)getRacerPlace(0), 0, 0, 0);
     return;
 case1:
     {
-        s32 temp_s0 = (s8)func_800589B0(0);
+        s32 temp_s0 = (s8)getRacerPlace(0);
         s32 temp_a1 = (lcgRandomMod(2) + 7) & 0xFF;
-        func_802257E4_code_80222D60(temp_s0, temp_a1, 0, 0);
+        setHudSlotEntry(temp_s0, temp_a1, 0, 0);
     }
     return;
 case3:
-    func_802257E4_code_80222D60((s8)func_800589B0(0), 4, 0, 0);
+    setHudSlotEntry((s8)getRacerPlace(0), 4, 0, 0);
     return;
 case4:
-    func_802257E4_code_80222D60((s8)func_800589B0(0), 10, 0, 0);
+    setHudSlotEntry((s8)getRacerPlace(0), 10, 0, 0);
 end:
     return;
 }

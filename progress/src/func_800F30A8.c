@@ -8,7 +8,7 @@ s32 func_80044A90();
 s32 startMenuAnim();
 s32 func_800575DC();
 s32 initHudPanel();
-s32 func_800589B0();
+s32 getRacerPlace();
 s32 randomRoll32000();
 s32 func_80058CE4();
 s32 func_8006D630();
@@ -183,7 +183,7 @@ char *__repair_phase___base_D_80108178;
                 __repair_phase___base_D_80108178 = D_80108178;
                 temp_s0 = *((__repair_phase___base_D_80108178 + __index_D_80108178) + var_s2);
                 var_s2 += 1;
-                if ((func_800589B0(0) & 0xFF) == temp_s0)
+                if ((getRacerPlace(0) & 0xFF) == temp_s0)
                 {
                   continue;
                 }
@@ -212,7 +212,7 @@ char *__repair_phase___base_D_80108178;
                 temp = (__base_D_80108198 + __index_D_80108198) + temp_a0;
                 temp_s0_2 = *temp;
               }
-              while ((func_800589B0(0) & 0xFF) == temp_s0_2);
+              while ((getRacerPlace(0) & 0xFF) == temp_s0_2);
               *((u8 *) (((char *) gameState) + 0x299A)) = temp_s0_2;
             }
               break;

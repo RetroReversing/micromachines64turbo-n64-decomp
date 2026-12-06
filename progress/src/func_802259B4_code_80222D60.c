@@ -1,4 +1,4 @@
-u8 func_8022596C_code_80222D60(s8 arg0);
+u8 getHudSlotReady(s8 arg0);
 
 s32 func_802259B4_code_80222D60(void) {
     s32 var_s0;
@@ -10,7 +10,7 @@ s32 func_802259B4_code_80222D60(void) {
     var_a0 = var_s0 << 24;
 
     for (;;) {
-        if ((func_8022596C_code_80222D60(var_a0 >> 24) & 0xFF) == 0) {
+        if ((getHudSlotReady(var_a0 >> 24) & 0xFF) == 0) {
             var_s0++;
             return 0;
         }

@@ -16,8 +16,8 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80059264(s32, s32, void *);                /* extern */
-s32 func_800E89D0(u8, s32, void *);                 /* extern */
+s32 getRaceResultValue(s32, s32, void *);                /* extern */
+s32 lookupRaceTable(u8, s32, void *);                 /* extern */
 extern s32 raceObjectCount;
 extern void *gameState;
 
@@ -53,7 +53,7 @@ s32 checkPlayerRaceResult(s32 *arg0, s32 arg1, void *arg2) {
     case 1:
         return *arg0 == 0;
     case 2:
-        var_v0 = func_80059264(var_a0, var_a1, var_a2);
+        var_v0 = getRaceResultValue(var_a0, var_a1, var_a2);
         *arg0 = 0;
         if (M2C_FIELD(gameState, u8 *, 0x6F) == 1) {
             return M2C_FIELD(gameState, s32 *, 0x2980) < var_v0;
@@ -61,7 +61,7 @@ s32 checkPlayerRaceResult(s32 *arg0, s32 arg1, void *arg2) {
         return M2C_FIELD(gameState, s32 *, 0x2984) < var_v0;
     default:
         temp_s0 = M2C_FIELD(gameState, u8 *, 0x2951);
-        if (temp_s0 == (func_800E89D0(M2C_FIELD(gameState, u8 *, 0x2950), var_a1, var_a2) - 1)) {
+        if (temp_s0 == (lookupRaceTable(M2C_FIELD(gameState, u8 *, 0x2950), var_a1, var_a2) - 1)) {
             return *arg0 == 0;
         }
         return *arg0 < 2;

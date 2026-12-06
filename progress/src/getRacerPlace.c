@@ -3,7 +3,7 @@ extern void *gameState;
 struct __rows10 { char e[0x10]; };
 struct __rows_D_80096A0C_10 { char pad[0x2980]; struct { char p0[0xa]; u8 ma; char pb[0x5]; } e[1]; };
 struct __rows_D_80096A0C_510 { struct { char p0[0xb2]; u8 mb2; char pb3[0x45d]; } e[1]; };
-u8 func_800589B0(s32 arg0) {
+u8 getRacerPlace(s32 arg0) {
     s32 i = arg0;
     void *temp_a0;
 

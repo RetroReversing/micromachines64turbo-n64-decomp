@@ -25,10 +25,10 @@ s32 isMenuAnimRunning();
 s16 getHudSlotValue();
 s32 startMenuAnim();
 s32 getRacerName();
-s8 func_800589B0();
+s8 getRacerPlace();
 s32 assignRacerSlots();
 s32 randomRoll32000();
-s32 func_80059264();
+s32 getRaceResultValue();
 s32 func_80068150();
 s32 updatePadInput();
 s32 getPadPressedBits();
@@ -55,8 +55,8 @@ s32 buildScreenTextureDisplayList();
 s32 func_800FEE54_code_800F784C();
 s32 func_800FEE80_code_800F784C();
 s32 func_800FEEAC_code_800F784C();
-s32 func_802257E4_code_80222D60();
-s32 func_8022596C_code_80222D60();
+s32 setHudSlotEntry();
+s32 getHudSlotReady();
 extern u8 altSoundMode;
 extern s32 racersFinished;
 extern s32 raceObjectCount;
@@ -247,7 +247,7 @@ block_45:
                     }
                     goto block_64;
                 case 2:                             /* switch 1 */
-                    sp28 = func_80059264();
+                    sp28 = getRaceResultValue();
                     updateRaceHud(M2C_FIELD(gameState, u8 *, 0x296C), M2C_FIELD(gameState, s32 *, 0x2984), &sp28);
                     goto block_64;
                 case 3:                             /* switch 1 */
@@ -500,7 +500,7 @@ switch_1_19:
                     func_800EBABC();
                     func_800FEE80_code_800F784C();
                     M2C_FIELD(raceHudBase, s32 *, 0x368) = getRacerName(0);
-                    M2C_FIELD(raceHudBase, s16 *, 0x33E) = (s16) (func_800589B0(0U) & 0xFF);
+                    M2C_FIELD(raceHudBase, s16 *, 0x33E) = (s16) (getRacerPlace(0U) & 0xFF);
                     M2C_FIELD(raceHudBase, s32 *, 0x340) = 0x400;
                 }
                 goto block_145;
@@ -518,15 +518,15 @@ switch_1_20:
                                 do {
                                     M2C_FIELD(raceHudBase, u8 *, 0x892) = var_s1;
                                     var_s1 += 1;
-                                    temp_s0 = func_800589B0(M2C_FIELD(raceHudBase, u8 *, 0x892)) & 0xFF;
-                                    func_802257E4_code_80222D60(temp_s0, (lcgRandomMod(2) + 1) & 0xFF, 0, 0);
+                                    temp_s0 = getRacerPlace(M2C_FIELD(raceHudBase, u8 *, 0x892)) & 0xFF;
+                                    setHudSlotEntry(temp_s0, (lcgRandomMod(2) + 1) & 0xFF, 0, 0);
                                 } while (var_s1 != raceObjectCount);
                             }
                             M2C_FIELD(raceHudBase, u8 *, 0x892) = lcgRandomMod(raceObjectCount - 1);
                         } else {
                             M2C_FIELD(raceHudBase, u8 *, 0x892) = 0U;
                         }
-                        func_802257E4_code_80222D60(func_800589B0(M2C_FIELD(raceHudBase, u8 *, 0x892)), 5, 0, 0);
+                        setHudSlotEntry(getRacerPlace(M2C_FIELD(raceHudBase, u8 *, 0x892)), 5, 0, 0);
                     }
                 }
                 goto block_145;
@@ -539,7 +539,7 @@ switch_1_21:
                         do {
                             M2C_FIELD(raceHudBase, u8 *, 0x892) = var_s1_2;
                             var_s1_2 += 1;
-                            var_s0_6 &= -((func_8022596C_code_80222D60(func_800589B0(M2C_FIELD(raceHudBase, u8 *, 0x892))) & 0xFF) != 0);
+                            var_s0_6 &= -((getHudSlotReady(getRacerPlace(M2C_FIELD(raceHudBase, u8 *, 0x892))) & 0xFF) != 0);
                         } while (var_s1_2 != raceObjectCount);
                     }
                 }

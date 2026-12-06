@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 drawHudText(s32, s32, s32);
-s32 func_800E89D0(u8);
+s32 lookupRaceTable(u8);
 s32 func_800E909C(u8);
 s32 getHudString(s32);
 s32 checkPlayerRaceResult(s32 *);
@@ -101,7 +101,7 @@ block_24:
 block_26:
       *(u8 *)((s8 *)gameState + 0x2951) = *(u8 *)((s8 *)gameState + 0x2951) + 1;
       promptCount = *(u8 *)((s8 *)gameState + 0x2951);
-      if ((s32)promptCount >= func_800E89D0(*(u8 *)((s8 *)gameState + 0x2950))) {
+      if ((s32)promptCount >= lookupRaceTable(*(u8 *)((s8 *)gameState + 0x2950))) {
         *(u8 *)((s8 *)gameState + 0x2951) = 0;
       }
       setRaceHudScreen(0xC, 1, 1);

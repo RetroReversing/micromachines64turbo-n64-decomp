@@ -16,13 +16,13 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80059264();                                /* extern */
+s32 getRaceResultValue();                                /* extern */
 extern void *gameState;
 
 s32 loadRaceTimes(s32 *arg0, s32 *arg1) {
     u8 temp_v1;
 
-    *arg1 = func_80059264();
+    *arg1 = getRaceResultValue();
     temp_v1 = (*(u8 *)((s8 *)gameState + 0x70));
     switch (temp_v1) {
         case 0xb:

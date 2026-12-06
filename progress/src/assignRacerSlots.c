@@ -3,7 +3,7 @@ typedef struct {
     char pad[0x2980];
     struct { char p0[0xa]; u8 f0; u8 f1; u8 f2; char pb[3]; } e[1];
 } Table10;
-s32 func_800589B0(s32);
+s32 getRacerPlace(s32);
 extern u8 D_80026FB4[];
 extern s32 raceObjectCount;
 extern u8 *gameState;
@@ -31,7 +31,7 @@ extern u8 D_80096A10[];
     {
         for (i = 0; i < raceObjectCount; i++)
         {
-            v = (func_800589B0(i)) & 0xFF;
+            v = (getRacerPlace(i)) & 0xFF;
             ((Table10 *)gameState)->e[i].f1 = v;
             ((Table10 *)gameState)->e[i].f2 = (gameState[0x70] == 7) ? i : 0;
             ((s8 *)&slotTaken)[v] = -1;

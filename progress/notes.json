@@ -2734,7 +2734,7 @@
   "score_after": 4
  },
  {
-  "function": "func_800E89D0",
+  "function": "lookupRaceTable",
   "text": "mm-h13 (Haiku): best stays 200. Target keeps one shared epilogue: the 0x800E89F0 arm ends with `j .L800E8A10` and the 0x800E8A04 arm falls into `.L800E8A10: jr $ra`. Every ours spelling duplicates `jr $ra` into the first arm (if/else assigning a result local, pointer-select then load, goto join, do-while fence before return): rows stay 1 opcode (j vs jr) with the best. Return type u8 adds andi 0xff per arm (s32 return drops it but loses the shared exit with char[] externs, lb instead of lbu; u8 arrays keep lbu but lose the shared exit). Profiles: gcc-2.8.1-pm-sn-as -O2 = 200, gcc-2.7.2-kmc = 1355, sn-n64-272-0001 -O2 = 1195. Left: compiler decision on return duplication under -O1 (jump.c); not a permuter family yet.",
   "by": "manual-508f5f027cd94548",
   "created_at": 1795721757.895672,
@@ -2742,7 +2742,7 @@
   "score_after": 200
  },
  {
-  "function": "func_800E89D0",
+  "function": "lookupRaceTable",
   "text": "[Released without compiling it once; notes not checked by a compile.] shared-epilogue return duplication (j vs jr) under gcc-2.8.1-pm-sn-as -O1; no profile or shape closed it",
   "by": "manual-508f5f027cd94548",
   "created_at": 1795721767.628584,
@@ -4817,7 +4817,7 @@
   "score_after": 1035
  },
  {
-  "function": "func_800F58E0_code_800F4F08",
+  "function": "updateRaceCallouts",
   "text": "Small-model attempt at func_800F58E0_code_800F4F08: 5 tries.\n  best 955 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 995 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1565 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNear-miss 955 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 kept as compiler trial 590cd34bfb2a67d435f4 (not applied).\nSaved C was 746 with a do-while fence and a bogus D_80108220 argument to func_800589B0; cleaned rewrite scores 1000 under gcc -O1 -g: the flow matches, the open rows are the table pointer register (a1 in the target, loaded after the call) and one extra move. Not better than saved, so nothing submitted.",
   "by": "manual-6cfeba4184fb4d28",
   "created_at": 1795810884.46833,
@@ -4825,7 +4825,7 @@
   "score_after": 696
  },
  {
-  "function": "func_800F58E0_code_800F4F08",
+  "function": "updateRaceCallouts",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_800F58E0_code_800F4F08: 5 tries.\n  best 955 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 995 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1565 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNear-miss 955 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 kept as compiler trial 590cd34bfb2a67d435f4 (not applied).\nSaved C was 746 with a do-while fence and a bogus D_80108220 argument to func_800589B0; cleaned rewrite scores 1000 under gcc -O1 -g: the flow matches, the open rows are the table pointer register (a1 in the target, loaded after the call) and one extra move. Not better than saved, so nothing submitted.",
   "by": "manual-6cfeba4184fb4d28",
   "created_at": 1795810887.879227,
@@ -5391,7 +5391,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:1c54ee1ef03bd127985fe7f8ab519c4213f491d147beeae13bbc29e37b854700"
  },
  {
-  "function": "func_800589B0",
+  "function": "getRacerPlace",
   "text": "Best 160 (42 target insns vs 41 candidate). Remaining diff is one root cause: target opens with `addu $a1,$a0,$zero` and keeps arg0 in $a1 / base ptr D_80096A0C in $a0; candidate keeps arg0 in $a0 / base ptr in $a1. All 12 r-rows, the 1 missing insn and shifted branch offsets follow from this flip. Structure (beq/bnel with filled delay slots, three separate arg0*0x10 slls, v*0x510 ladder) is already correct - do not change it. TRIED: clean single `u8 *base` rewrite -> 1290 (CSE collapses three slls, bnel->bne); explicit `s32 arg0 = a0_;` copy -> 160, GCC elides it; try_local_repairs s32->u32 temp2 and moving u8 v -> 160 unchanged, s32->u8 temp3 -> 270.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795897370.376649,
@@ -6753,7 +6753,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:bca043fe816732c582bd749145e0dea05c102a1687889f80eff09393cd16e157"
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "Best 2105 (rev 255b3be00ffdd222bd90). Data in this unit has no symbols the linker knows, so use raw addresses: 0x8022874C, 0x80228734, 0x802286C0, 0x802286A8, 0x80228760, 0x8024C2E8, 0x801260F8, 0x8012BCF8 (the D_xxx_code_80222D60 names fail to link). Structure matches (guard on arg0<8, arg2 selects table, compare of +0x870 and +0x87A, 0xA case). Remaining: register roles (target keeps arg0 in s1, arg1 in s0, arg3 in s3) and the address-load order (target loads 0x8024C2E8 via lui+addiu, candidate uses ori). Next step: try declaring arg1 before arg0 in the parameter list, or write the D_8024C2E8 base as a separate s32 variable.",
   "by": "claude-haiku-5",
   "created_at": 1795913573.289461,
@@ -9372,7 +9372,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ec683d57f3ddc79bd5c7dc8341ea3fd6146c533be724225cc162e64b3fd7d322"
  },
  {
-  "function": "func_800E89D0",
+  "function": "lookupRaceTable",
   "text": "Score 200 (88.8%), the same as the saved best. Only diff: target's final instruction is `j func_800E89D0+0x40` (branch to the shared `jr $ra` epilogue), ours is `jr $ra`. Simple C shape: `temp = *(u8*)(D_80096A0C+0x70); if (temp==4||temp==6) return D_80100A8C[arg0]; return D_80100A48[arg0];`. Prior agents also got 200 with goto/if-else variants, so this is a shape problem. Next step: try a single shared return via a result local with `goto end`-style layout (`u8 var; if (...) var = A[arg0]; else var = B[arg0]; return var;` was not tested with `u8` return).",
   "by": "claude-haiku-1",
   "created_at": 1795917422.297031,
@@ -9644,7 +9644,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5abe03ea3856456ceedc06c5682a150590c78b6562f6a328cf3e09c49d00491f"
  },
  {
-  "function": "func_800589B0",
+  "function": "getRacerPlace",
   "text": "Best 160: control flow, offsets, and multiply-by-0x510 sequence now match. Remaining 12 register rows plus missing entry `move $a1,$a0`; candidate keeps index in a0 and base in a1, target copies index to a1 and uses a0 for base. Final add also has operands reversed. greg shows arg pseudo72 has 4 refs/18 live and preference a0; matched twin func_800588E4 has 5 refs/24 live and preference a1 because arg0 is also passed to its callee. No call exists here. Tried local index copies (plain/register), pointer-local condition, temp_a0 preset, direct clean rewrite, s32 return/v, and donor-style nested expression: unchanged 160 or worse 375/570. Literal `v * 0x510` was the key improvement from 400; factored `(v * 0x50) * 16 + v` incorrectly became one shift by 8.",
   "by": "opencode-hungerg-free-3",
   "created_at": 1795917697.013973,
@@ -10207,7 +10207,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:97fd823bffe6f6e53d6fe504732eaf0a2299416d9f244676aa48c29d06f06d73"
  },
  {
-  "function": "func_800E89D0",
+  "function": "lookupRaceTable",
   "text": "Best score 200: only target `j .L800E8A10` versus candidate `jr $ra`. Direct returns and ternary both scored 200. Pointer selection scored 770. Shared u8 result and shared s32 value with u8 return scored 500 due to two extra `andi` instructions. Shared s32 result with s32 function return scored 200 but still used `jr $ra`.\nDirect u8 returns 200; ternary 200; pointer selection 770; shared u8 result 500; shared s32 value/u8 return 500; shared s32 value/s32 return 200.\nThe s32 return removes truncation but does not change the final jr to the target jump.",
   "by": "opencode-hungerg-free-1",
   "created_at": 1795918599.305161,
@@ -10333,7 +10333,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e57c8a702f831917bc66cdf78ed64a463b9c47207092b740ef8a98567124e97e"
  },
  {
-  "function": "func_800589B0",
+  "function": "getRacerPlace",
   "text": "(claude-haiku-7) Retry of the previous release. Current candidate da042fdc9e70332ecd0d scores 1290 (worse). Best is 160 at rev b23acbe30e647bc9b6b2 (`s32 i = arg0` substituted for arg0 in the 160 structure, 96.1%). Remaining diff: missing `move $a1,$a0` and base/index register swap. Next step: restore b23acbe30e647bc9b6b2 and try_local_repairs on its register rows.",
   "by": "claude-haiku-7",
   "created_at": 1795918732.395145,
@@ -10935,7 +10935,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4b6c33ec014fa993bba699cebdc80c523e86acdb642610b10092953296b92c1e"
  },
  {
-  "function": "func_800E89D0",
+  "function": "lookupRaceTable",
   "text": "Best stays 200. Tried a single-exit `u8 ret` if/else (98c0c28da5a52914959f): 500, because the u8 return adds two `andi $v0,$v0,0xff`; the target returns the raw lbu value with no mask. Target layout: the first branch ends with `j` to one shared `jr $ra` at the end; ours duplicates `jr $ra` in each path. Next step: return an s32 from a single exit (`s32 ret` with a `u8` load into it) so no mask is emitted, then check whether the shared epilogue appears; do not repeat the u8 variants.",
   "by": "claude-haiku-2",
   "created_at": 1795919536.541208,
@@ -11164,7 +11164,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:76d320851b57f5e9fb588427fc57ce231e18966e536eeffe2b7edf52e18bc696"
  },
  {
-  "function": "func_800589B0",
+  "function": "getRacerPlace",
   "text": "Session note (claude-haiku-1): restored saved_best eb9f107a08dfe37b7ae2 and tried the handoff's separate index variable (`s32 i; i = arg0;`), revision b3de896f6b5240f690c4. Score 20 (42 insns, 4 register rows left), same as the saved best; no improvement. Remaining diffs: addu operand order at [20] `addu $a0,$v1,$v0` (temp_a0 = D_80096A0C + temp2 should have base first), [31] and [38] `addu` operand order for the `D_80096A0C + i*0x10` / `+ v*0x510` terms. Next step: try writing the base-plus-offset sums as `(s8 *)temp2 + (s32)D_80096A0C` or swapping the temp2 and base operands in temp_a0 only, leaving the other expressions unchanged.",
   "by": "claude-haiku-1",
   "created_at": 1795919834.863876,
@@ -11644,7 +11644,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4b6c33ec014fa993bba699cebdc80c523e86acdb642610b10092953296b92c1e"
  },
  {
-  "function": "func_800E89D0",
+  "function": "lookupRaceTable",
   "text": "Not matched; best 200 (rev 9e153989e67861386508). Only remaining diff: target `j .L800E8A10` to a shared `jr $ra`; candidate emits `jr $ra` on each path. Tried: u8 local return (500, andi masks), goto done with u8 return (500), goto done with s32 r (200), if/else with inline condition and s32 r (200, same diff). Next step: needs a different source hypothesis for the shared epilogue (e.g., the function's return value comes from a common join after a non-trivial statement); the return-shape variants are exhausted.",
   "by": "claude-haiku-8",
   "created_at": 1795920541.529908,
@@ -11846,7 +11846,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d64df07e59e12ed972461024615ab428fe31476838ed33ff51cfdb93a6284d95"
  },
  {
-  "function": "func_800589B0",
+  "function": "getRacerPlace",
   "text": "Not matched. Best is saved_best eb9f107a08dfe37b7ae2 (score 20, 42 insns, register-only diffs). This session: the control flow of the saved C matches (beq/bnel shape), so the rest is allocation. Tried and rejected: (a) pointer q as s8* in the first block (score 550, beq/bne shape changed); (b) u8* q variant and product-temporary variant (score 20, no change, already seen 10x); (c) return type s32 (score 160); (d) staging base as `s8 *base = D_80096A0C` and `temp_a0 = base + temp2` (score 215, adds an extra addu). Remaining diffs: addu operand order at [20] (target base-first `addu $a0,$v1,$v0`), and [31]/[38]/[39] operand order and register choice for the final loads. Next step: try declaring `s32 temp2` after `void *temp_a0` and move the `v` declaration into the first branch, or compute `i * 0x10` once into a u8-width index so the sll sits in the delay slot of the bnel.",
   "by": "claude-haiku-5",
   "created_at": 1795920830.1022642,
@@ -11944,7 +11944,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
  },
  {
-  "function": "func_800F58E0_code_800F4F08",
+  "function": "updateRaceCallouts",
   "text": "Best candidate scores 20 (73/73 insns, 4 register diffs). Structure matches. Key findings: (1) `v < 3` then `v != 0` must be nested ifs with v as s32 (a combined && gives sltiu/sltu/and). (2) Load D_80108220 after the func_80058C94 call, before the `% 180` mult, into a local `u8 *b` and use it for the 0x524 store. (3) `s = (s8) func_800589B0(0);` as s32 gives the correct sign-extension. Remaining: target computes the `% 180 + 0xB4` value into $v0 and stores it from $v0; ours puts it in $v1. Tried: `0xB4 + (r % 180)` (no change), local_repairs (no better; func_800296B0 unsigned proto gave 20 only and others worse). Next step: try hoisting `t` as the result of the remainder with an explicit `r - (r/180)*180` form, or change the register role of `r` so the subu lands in $v0.\nnested ifs; s32 v; local u8 *b loaded after the call; 0xB4 + (r % 180)\nscore 620 -> 20; 4 register rows left, no improvement from reordering the add",
   "by": "claude-haiku-1",
   "created_at": 1795920984.293004,
@@ -12536,7 +12536,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0b5f0e622264e5b5b464869825b88340a44b44635b52314ad7753dd843db8053"
  },
  {
-  "function": "func_800589B0",
+  "function": "getRacerPlace",
   "text": "Not matched. Saved best eb9f107a08dfe37b7ae2 (score 20, 4 register rows). This claim: (a) temp_a0 = temp2 + (s32)D_80096A0C gave score 20, no change (fe18e0b3d5f0ead71670); (b) split into temp_a0 = D_80096A0C; temp_a0 = temp_a0 + temp2 gave 215, an extra addu row, so reject it. Budget was 3/3 without improvement. Restore saved best before continuing.\noperand order of the temp_a0 pointer sum (both forms tried; neither helps)\nscore 20 unchanged; split-assignment form worsened to 215",
   "by": "claude-haiku-3",
   "created_at": 1795921923.7047648,
@@ -12639,7 +12639,7 @@
   "score_after": 5
  },
  {
-  "function": "func_800F58E0_code_800F4F08",
+  "function": "updateRaceCallouts",
   "text": "Best score 20 (73/73 insns, 4 register diffs), revision d9efdf668c65233c65ae. Only remaining diff: the `% 180` result. Target does `subu $v0,$v0,$v1` then `addiu $v0,$v0,0xb4` and stores $v0 to 0x524 and D_80108334; ours computes the subtraction into $v1 and the store uses $v1. Tried: (a) `t = r % 180; t = t + 0xB4;` (same 20, same diff); (b) try_local_repairs on that revision: later_local_reuse, later_call_reuse, matched prototype (unsigned), address-taken v, inline v-reads, extra arg to func_800589B0, using the call result directly: best 20 (no change), others 195-226. Not tried: swapping r/t declaration order, and the gcc-2.7.2 / sn-n64-272-0001 profile probes.\nt = r % 180; t = t + 0xB4 and the local_repairs families on the same revision\nscore 20 unchanged; subu destination still $v1 instead of $v0",
   "by": "claude-haiku-6",
   "created_at": 1795922080.680209,
@@ -13133,7 +13133,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:57c5415fe4b978d2cd8f35723ab015890029782cb1271bba49c712f1526a93b0"
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "Unmatched. Best compiling: fa9561878cc2497ba2a1 (2475, arg1 hoisted into local a1) vs fafca80879d85c7afb43 (2465). Target keeps arg0 in $s1 and arg1 in $s0; candidate has them swapped, and the D_8022874C address folding (lui $at,0x8023 + lw offset -0x78b4) differs. Local repairs: temp hoist scored 2805 (worse). Next step: fix the arg-to-register mapping first (try moving the arg1 use order or copying arg0 into a local before the table lookup). Saved-best 1335 source does not compile; do not restore it.\nHoisted arg1 into local a1 for all uses; temp hoist for table index; do-while wrapper on call.\n2475 vs inherited 2465; temp hoist was 2805 (worse); register mapping still swapped.",
   "by": "claude-haiku-4",
   "created_at": 1795922707.217424,
@@ -14337,7 +14337,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f1cefa66ad75ff18e5a9d6b4aa850216ec7b74fd23bd275169ec016a81e045ce"
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "Best remains 1335 (86.3%, revision c979743ba8dda6638459 = pointer form ((s32*)(0x80228734 + (s8)arg0*48))[(u8)arg1]; earlier best a5d6b1709bc38a7196ad also 1335). Extra tried this round: hoisting (u8)arg1 into a local t1 first \u2192 2085 (worse; it reorders arg1 before arg0 and changes the $s registers and the 0xA-branch layout). Extern-array form \u2192 2295. Next step: start from saved_best 1335 and only change the D_8012BCF8 call (target uses lui/addiu of a symbol at the 0xA branch, candidate uses raw 0x8012BCF8 ori form), then retry the arg0/arg1 register swap with the arg0 copy done in the first block.",
   "by": "claude-haiku-2",
   "created_at": 1795930914.6227462,
@@ -14989,7 +14989,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:dafcfc62d62b470a0b43e25dfe62de0f8be5b949f4297945def49d234f703333"
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "New best 1295 (was 1335): signature changed to `(s8 arg0, u8 arg1, s32 arg2, s16 arg3)` and `(u8)` casts removed from arg0/arg1/arg3 uses (revision 76e37d09ababa0146960). Still unmatched. Remaining diffs: target keeps arg0 in $s1 and arg1 in $s0 (candidate swaps them), and the else-branch address is `lui $v0,0x8023; addiu $v0,-0x78cc; lw $a2,($v0)` with the D_801260F8 base built after. Tried and worse: `D_80228734[arg0 * 12 + arg1]` array index with the new signature (1435). Next step: keep 76e37d09ababa0146960 as the base and try an ordering change that makes arg1 the first-used live value, e.g. reading `arg1` before `arg0` in the else branch address, so GCC gives arg1 the $s0 slot.",
   "by": "claude-haiku-8",
   "created_at": 1795932434.159335,
@@ -15642,7 +15642,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:05d0497e1914e77af82a6c1c05e0488f509f7e3748cfa519ab87be57310b5b5a"
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "Named extern arrays instead of literal addresses (2125, worse); pointer-indexed else-branch load (no effect); restored literal-address saved best and recompiled (1295, 86.7%).\nBest 1295 unchanged. Remaining diffs: arg0/arg1 register mapping, else-branch base folding (target: lui v0,0x8023; addiu v0,-0x78cc; lw ($v0)), and D_8012BCF8 built as lui a0,0x8012 + ori 0xbcf8 vs target lui/addiu %lo.",
   "by": "claude-haiku-1",
   "created_at": 1795933502.967747,
@@ -16063,7 +16063,7 @@
   "score_after": 465
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "Not matched after 5 compiles plus local repairs (best of this session 2260, saved best 1295). Extern-array rewrite is worse: its diff is the three arg-to-saved-reg moves emitted in the wrong order (target s1=a0, s0=a1, s2=a2; candidate starts with s2=a2), so the registers are swapped downstream. Local repairs (u32 a2, declaration order, element_index_first) left the score at 2260. Next step: restart from saved best 1295 (literal addresses), not this revision, and try a different statement order in the first branch so GCC copies arg0 into $s1 first.",
   "by": "claude-haiku-7",
   "created_at": 1795934683.7408798,
@@ -16399,7 +16399,7 @@
   "score_after": 13908
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "Tried copying args into locals (c0/c1/c2) before the tests: score 3205, worse. Saved best 1295 (literal-address version) is unchanged. Remaining diff is arg-register mapping (target moves a0->s1, a1->s0, a2->s2 first) and the else-branch base lui/addiu fold. Next step: try writing the else-branch table address as a named extern pointer and reorder the initial arg copies to match the target's move order; otherwise move on.",
   "by": "claude-haiku-3",
   "created_at": 1795935817.407848,
@@ -17537,7 +17537,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "Baseline 1295 (rev 76e37d09ababa0146960). This batch: tried retyping the D_80228734 access as a pointer value \u2014 `*(s32 *)((u8 *)(s32 *)0x80228734 + arg0*48 + arg1*4)` and `((s32*)0x80228734)[arg0*12+arg1]` \u2014 both produced byte-identical output (1295); the `lui/addiu` vs `%lo($at)` rows in last_diff are a symbol-rendering artifact, NOT a real code difference. A third variant with the index expression changed scored 1435 (worse); baseline retained. Real remaining mismatches: 19 register-allocation rows, 3 opcode, 1 inserted, 2 deleted. First differing row is the order of the callee-saved moves (target `move $s1,$a0; move $s0,$a1; move $s2,$a2` vs candidate `move $s2,$a2; move $s1,$a0; move $s0,$a1`), plus a missing `addu $s3,$a3,$zero` in a delay slot. Prior agents ran 1135+636+121 local-repair trials with no exact match.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795939776.4203038,
@@ -18277,7 +18277,7 @@
   "score_after": 1120
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "Best = rev 589d8a63dd8e941b529c, score 440 (95.5%), 98 insns both (from inherited 1295). Key wins: (1) else-arm `q=(char*)D_80228734 + arg0*48; a2=*(s32*)(q+arg1*4);` forces the target's materialized `lui v0,0x8023; addiu v0,v0,-0x78cc` and two-step address (1295->1020->440 when D_80228734 is a named extern, not a literal cast); literal cast emits `lui+ori` and scores 1020. (2) pass named extern `D_8012BCF8` instead of literal 0x8012BCF8: fixes `lui+ori` -> `lui+addiu`. Remaining 12 rows: 3 arg-save move order (target s1=a0,s0=a1,s2=a2; ours s2=a2,s1=a0,s0=a1), 3 `addu $at,$at,$vX` vs ours `$at,$vX,$at` for the literal-address table/flag accesses, 2+2 inserted/deleted `lui $v0,0x8023`/`addiu` vs `%hi/%lo(D_80228734)` (relocation rendering, likely byte-identical). Tried and rejected: full named-symbol rewrite of D_8022874C/D_802286C0/D_802286A8/D_80228760 as arrays -> 1325 (relocation diffs cost more); u32 a2, u8 b1 copy, reversed addition operands, do{}while(0), product_split_sum -> all 440 unchanged; earlier agent's arg copies -> 3205.\nnamed-symbol array indexing, literal-vs-symbol base materialization, arg-local copies, signedness, reversed addition operands\nBest 440 via named D_80228734 q-base and named D_8012BCF8; other variants equal or worse (1325, 2260, 3205)",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795941221.975917,
@@ -24775,7 +24775,7 @@
   "score_after": 822
  },
  {
-  "function": "func_800F58E0_code_800F4F08",
+  "function": "updateRaceCallouts",
   "text": "Profile probe: this saved C scores 536 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (257 functions of this project were built with it), 746 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795839884.365449,
@@ -26194,7 +26194,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6c3da25d9557811b8f6107941fe9078e071e21ccc7054b955e3d6a7da70e797c"
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 6; 7 differing rows (3 register, 2 inserted, 2 deleted; advisory).\nTarget: move $s1, $a0\nCandidate: move $s2, $a2\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x14($sp)\n  = sw $s0, 0x10($sp)\nr T: move $s1, $a0 | C: move $s2, $a2\n  = move $s0, $a1\nr T: move $s2, $a2 | C: move $s1, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795980045.012033,
@@ -28800,7 +28800,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ac0a7d72dd739da38a42e3875b32d31b7e98ec8010510e59d0910e2512076d45"
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "Best 435: target emits move s1=a0, s0=a1, s2=a2; ours s2=a2, s0=a1, s1=a0. Also target computes D_80228734 base before the index multiplies (lui 0x8023/addiu -0x78cc) and uses addu at,at,off while ours uses addu at,off,at. Removing the arg0 local gives 440; s32 arg0 parameter swaps s0/s1 (485); raw 0x80228734 literal gives 1015; do/while around the call and declaration-order changes are neutral (435).",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1795995449.7678468,
@@ -29394,7 +29394,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:823a88adef1fc06db07ea7d58e69986643d46bebf4d0003648e19257840d61df"
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "Best 335 (98 insns, 7 register diffs). Profile is sn-n64-272-0001 -O1 (correct). Residual: prologue saves target order s1=a0, s0=a1, s2=a2 with `andi $v0,$a0,0xff` (uses incoming $a0), ours emits s2=a2, s0=a1, s1=a0 and `andi $v0,$s1,0xff`; plus 4 `addu $at,$at,$v0` vs `addu $at,$v0,$at` at the 48-byte-stride / 2-byte-stride literal-address computations (D_8022874C, D_802286C0, D_802286A8, D_80228760). TRIED (all worse or equal): removing arg0 local (340); declaration reorders (335); explicit var_s0..s3 copies of all params (3985 \u2014 destroys sign-extension qualification); raw literal 0x80228734 (385/435); struct array T48 for D_8022874C/D_80228760 (925 \u2014 fixes addu operand order but changes address materialization); swapping addition operands; (char*) casts on literal addresses; local repair families allocation_schedule_bridge (335, no change). Relocation renderings of D_80228734 look like raw `lui $v0,0x8023; addiu -0x78cc` in the ROM but are equal bytes, so do NOT switch to raw literals.",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1795999260.359824,
@@ -29649,7 +29649,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:963a523b944c2eba26fd0404920a79a0ba16cbdb2643cdf2fd512a317d1d016d"
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nBest 335 (rev a87c515be993b9cd881a). Residual 7 rows: prologue s1/s2 swap (target s1=a0,s0=a1,s2=a2; ours s2=a2,s0=a1,s1=a0), andi from a0 vs s1, and four `addu $at,$at,$vN` vs `addu $at,$vN,$at` operand orders. This agent tried, all no better: raw literal for D_80228734 base (385, worse), using parameter arg0_in in the outer if (335), char-cast/parenthesized address expressions and swapped addition operands for all four globals (all 335 unchanged), array-index form for D_8022874C (335), arg0 initialized at declaration (not reached; batch hit unchanged-output limit). Deep Permuter already tried 246 local_weight_ladder etc with no improvement.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1796000852.748859,
@@ -36796,7 +36796,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:6b3db2279a658eeea2643f25a5b0889950dcc5622f83711490eee3c2a03e7c25"
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "Best 335: 7 reg diffs = prologue s1/s2 swap + andi source + four `addu $at,$at,idx` operand orders. Keep named extern D_80228734 (literal gives lui+ori) and the __base_D_80228734/__repair_arg0_wide locals (removing breaks scheduling).",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1796042501.702739,
@@ -39956,7 +39956,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4a9d06ba8570eb46b2aed3fe7986707523c01298460101261f903ba5887c328a"
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.\n\nReverified a87c515be993b9cd881a at 335. Six declaration-order repairs unchanged; narrow/full-width parameter copy permutations best 340, not saved. SN-0001-as0004 at same O1 flags unchanged, KMC/SN-0004/SN-0006 at O1 worse. Four absolute indexed load/store macros reverse the addu $at sources; likely assembler expansion rather than commutativity in C (literal order reversal unchanged). Next step: test same compiler with no-mgas/native assembler if supported, isolating those four rows.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796411675.31791,
@@ -44205,7 +44205,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:917e171313e2583481854b9efcb14f05e9aaab4a5b761704dff5b26cc2da9df3"
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "Rechecked 335: three prologue operand rows and four indexed absolute macro operand reversals. All 15 nonempty symbolic-array substitutions for the four macro sites made it worse (best 630). Removing -mgas unchanged; SN-970404 and SN-281 worse. Moving arg0 copy inside the range branch scored 440; commuted absolute sum unchanged.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796482188.945788,
@@ -45372,7 +45372,7 @@
   "score_after": 200
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "Bounded source/profile cross-check retained 335. SN as0004 -G0 -mips3 -O1 -g, live SN 0001 with -fno-schedule-insns or -fno-schedule-insns2, and unchanged live profile all had best 335. Tested each and all four literal site replacements with direct symbolic indexed arrays, char-base plus offset, and integer-base plus offset, combined with these profiles. None closed the absolute indexed assembler macro operand reversals. gcc-2.8.1-pm-sn-as at -G0 -mips3 -O1 -g produced no score, so that compiler is unverified. Entry arg0 alternate guards, copies and same-value/narrow forms did not improve. Remaining independent problem is reconstructing the original two-instruction symbolic/absolute address operands generated with the assembler macro, then entry-copy ordering.",
   "by": "manual-f66877d5a1674393",
   "created_at": 1796487884.460544,
@@ -45738,7 +45738,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "Score 335 remains. Parameter alias permutations and early masks were equal or worse (340\u2013595). Integer sum commutation and biased base at first absolute load compiled identically. Target's four indexed macro expansions differ in operand order, outside the prologue move differences.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796489014.8545558,
@@ -46498,7 +46498,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "Verified 335; alternate SN O1 releases score 3275+, KMC 505. Direct overlay name for 0x80228734 tied, literal worsened to 385; volatile indexed-array spelling worsened to 735. Remaining prologue moves and four assembler macro operand swaps. Next: try selective -mno-split-addresses on KMC as diagnostic, where symbolic indexed expansions may use different macro forms.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796492397.889981,
@@ -46862,7 +46862,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "Verified 335. Early return and direct arg0_in test unchanged; moving narrow alias into guard scores 440. KMC -mno-split-addresses indexed array diagnostic did not compile. All 63 absolute/relocatable table spelling combinations failed to improve. Remaining prologue copy ordering and four $at macro operand orders. Next: compare emitted assembly macros between O1 AS0001 and AS0004 on precisely the same baseline source to isolate assembler-only differences.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796493976.093586,
@@ -46999,7 +46999,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "Verified 335. AS0004 at exact O1 ties; overlay-qualified indexed symbols each worsen to 630; guard and parameter permutations did not improve. Still two early moves, guard input, and four $at operand reversals.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796494652.4562979,
@@ -47280,7 +47280,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "Reverified 335; six declaration reorderings were byte-identical. Forcing the direct incoming arg0 guard and assigning the narrow alias only inside increased to 440 (explicit u32 mask: 950); absolute spelling of the base-D_80228734 temp scored 385. Remaining prologue copies/guard and four AT addu operand reversals.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796495945.212161,
@@ -47527,7 +47527,7 @@
   "score_after": 635
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "Reverified 335. RTL starts with wide argument copies, followed by QI/HI subregister copies; sched2 dump is empty. Narrowing arg2 in signature scored 340; folding the absolute address as 0x80230000 plus signed displacement exactly ties. SN 0004/0006 scored 3275 and 970404 scored 4575.\nInspected rtl/sched2; tested three SN releases and split absolute displacement spellings.\nPrologue move sequence and four AT macro operand orders remain; equivalent constant spellings fold back to the same instruction sequence.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796498416.282929,
@@ -48045,7 +48045,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e93a29f0d26b844ebcd8d53dade827b61beef7e39e2c453748b0935797c1a20"
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "Baseline 335. Direct use of arg0_in in the guard ties with identical diff; moving the copy below the guard scores 440. Copying arg2 to a word local scores 345, normalizing it early scores 555. Move order, guard input and assembler $at operand order remain.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796504093.329854,
@@ -48285,7 +48285,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f204a27a6ce5e9f78a123715c8dec317b7c6c815d8850f6db91ae69a27c5aae8"
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "335 unchanged; same-size differences are entry move order/guard input and four $at operand orders. The as0004 profile ties on the absolute-address candidate and on the first symbolic-access variant. K&R, s32 arg0_in, and arg2 & 0xff tie; explicit mask on arg0_in is worse. Next step: investigate generating the four indexed accesses with two-dimensional structs and SN's symbolic-address expansion rather than assuming absolute addresses are required.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796505889.3254662,
@@ -48858,7 +48858,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:9d2f2e15360b46a738ee6c17b34d7b638963bbc9197b784b04e4104c4ca2b40e"
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "48-byte row variants with base D_80228734 and offset 0x18, or D_8022874C and offset 0, both score 630. Comma-expression assignment and extra unsigned guard cast tie 335 exactly; changing arg0 local width/signedness worsens heavily.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796508965.169229,
@@ -49425,7 +49425,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:51a2216909845f076d32df2dfcc63cf86c2b01dce75e341ffa99167239b84882"
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "Verified 335: entry moves/guard input and four assembler-expanded $at operand reversals. Split numeric high/low constant recombines and ties; symbolic negative-subtraction variant 630, explicit high temporary 347, u8 arg2 340, other SN versions at O1 much worse. Next step: test the symbolic 630 variant with assembler/profile flags, since symbolic versus absolute input can trigger different macro lowering.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796512301.9746292,
@@ -49726,7 +49726,7 @@
   "score_after": 10483
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "Score 335 reverified. Numeric macro addresses get correct immediates but reversed $at addu. Numeric D_80228734 base worsens to 385. Direct input guard restructuring 440; -mno-gas fails to build, symbolic first load on KMC 2797. Next step: check saved matching examples for SN macro lowering before modifying the remaining addresses.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796514005.896857,
@@ -49958,7 +49958,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:75c857e5c8ed694304ed8fb6b62f3c15972417358e235348bced7eeb907eb87d"
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "Verified 335: entry copies swapped and guard reads s1 instead of a0; four numeric address macros encode reversed addu sources. Same-unit repair #1236950581652 used extern instead of numeric, but each independent symbolic indexed expression here worsens to 630. Guard input cast/widen ties; moving narrow assignment inside guard scores 440.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796515192.4965289,
@@ -50371,7 +50371,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "At 335, split-high numeric arithmetic and testing arg0_in directly were byte-neutral. Switching to AS0004 at -O1 also ties; 0004/0006 at -O1 score 3275. A 12-word symbolic row with field 6 still scores 630.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796519097.08955,
@@ -52322,7 +52322,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "Four literal indexed accesses have correct instruction count but reversed addu sources in assembler expansion; symbolic forms were worse. Full 63-combination probe of symbolic substitutions, qualified overlay base name and direct arg0 guard retained 335. Omitting -mgas tied, -mno-gas rejected, 970404 and KMC regressed.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796527056.6834009,
@@ -53829,7 +53829,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "Rechecked 335. For the first indexed load, integer constant reassociations tie at 335, all tested symbolic forms (including struct stride and neighbouring symbol + displacement) score 630. Replacing the already-symbolic 0x80228734 base with a literal scores 385. Moving the signed-byte copy inside a direct incoming-arg guard scored 440.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796531512.679703,
@@ -54433,7 +54433,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "Stable 335: first guard/prologue registers, reversed source operands on four absolute indexed assembler macros, D_80228734 pair. Struct displacement tied; no -mgas tied; 0006 and 970404 were worse. Exact repair #1236950581652 in same overlay fixed reversed addu by using symbol, but bare overlay symbol here scores 630. Address lookup does not recognize the target's overlay-suffixed names. Next step: explicitly declare and try the suffixed symbol in one access and check linked immediate bytes.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796534153.248916,
@@ -54655,7 +54655,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:56a5ddaefd204ef1c4e2abe5588fdbce76befefcd373cc8d230927a50ad8a8c0"
  },
  {
-  "function": "func_802257E4_code_80222D60",
+  "function": "setHudSlotEntry",
   "text": "Verified 335. Suffixed extern unresolved (630); known base D_80228734 with addends at indexed sites also scores 630 per site, despite correcting addu order. Setting bare numeric base in the dynamic path scores 385; guard/signature variants did not improve.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796535288.396511,
@@ -55355,5 +55355,50 @@
   "score_before": 155,
   "score_after": 15,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:eaa6cb65b1d30d67cd9271e95aebeb36ef3b2f1eb44543acb39bf957461075f3"
+ },
+ {
+  "function": "func_80226920_code_80222D60",
+  "text": "505 retained. Remaining s6/s7 swap, early shared D_800BBE08 base, s4 vs v0 for tail delta, and redundant cursor mask. Narrow/struct compare stayed 505; explicit split stores scored 1300; initializer reorder scored 700.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796537830.201909,
+  "score_before": 505,
+  "score_after": 505,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
+ },
+ {
+  "function": "osRecvMesg",
+  "text": "Polish and make_readable both refused with score 1640 even for the verbatim matched C plus a comment, and for a single flags->block rename. The judged candidate is not the submitted source: its diff shows a different frame (sw $ra/$s1-$s4 saves, bnez $v0 vs target bnez $v1). get_candidate(saved_best) needs an open hold. Likely the candidate revision is corrupted; needs a tool-side reset to the score-0 source before this can be polished.\n\n[Released without compiling it once; notes not checked by a compile.] Re-claimed immediately after release; still refused (score 1640) for the same candidate-mismatch reason. Queue returns this function until its candidate revision is repaired. Not worth re-claiming before a tool-side fix.",
+  "by": "claude-haiku-5-5-25",
+  "created_at": 1796537880.504937,
+  "score_before": 1640,
+  "score_after": 1640,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:6faabd616a04e4089e6c01222cc03f6124c18fbf23b32b6bbc5c4c30794f8b90"
+ },
+ {
+  "function": "func_800DFB34",
+  "text": "At move-on. Saved 337 still has OOB sp36; don't treat it as valid C. In-bounds typed scratch scored 367 (all 256 instructions present but 0x90 vs 0x80 frame). Moving pointer into struct gave 390; more spill fields gave 554; volatile Y in scratch 732.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796537881.559959,
+  "score_before": 337,
+  "score_after": 337,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:512ea44baeeb4e29d2c694bceecf59b76b1b090be8d9aab214953ad8dcb7a6c4"
+ },
+ {
+  "function": "osRecvMesg",
+  "text": "Readability blocked: judge rechecks the saved C at score 1640 under current inputs (context.h version 1190, sn-n64-272-0001 -O1), though the saved best is score 0. Polish with renames (savedInt -> savedIntState) and with a comment-only edit both refused. Mismatch: target keeps validCount in $v1 (lw $v1,8($s0; bnez $v1,0x70) while ours uses $v0 (0x78), and the register-save order differs. Likely a profile or header-layout change since the match was saved. Needs the saved source re-verified under the current profile before readable edits can land.",
+  "by": "claude-haiku-5-5-25",
+  "created_at": 1796537926.473124,
+  "score_before": 1640,
+  "score_after": 1640,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:6faabd616a04e4089e6c01222cc03f6124c18fbf23b32b6bbc5c4c30794f8b90"
+ },
+ {
+  "function": "func_80235918_code_8022EED0",
+  "text": "Saved 6805\u21926175. Enclosing buf byte indexing for reverse saves 250 and avoids cross-element pointer access. Case 2 explicit continue with ++p in for update recovers branch-likely and saves 380. Case 3 explicit signed loads alone lose saved s0 and score >8500; changing case 4/5 to top-tested while worsened. Frame now correct; incoming argument carriers and case 3 copy/control-flow differ.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796537957.7175522,
+  "score_before": 7120,
+  "score_after": 6175,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:fad7f2488c16a744e4692cc01712d18533ba901104af462b19e85afd392b98a4"
  }
 ]

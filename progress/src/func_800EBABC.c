@@ -16,14 +16,14 @@ M2C_UNK func_8003A194();                            /* extern */
 M2C_UNK func_80041D78();                            /* extern */
 M2C_UNK func_80043E4C();                            /* extern */
 M2C_UNK loadRacerAssetBuffers();                            /* extern */
-u8 func_800589B0(M2C_UNK);                          /* extern */
+u8 getRacerPlace(M2C_UNK);                          /* extern */
 M2C_UNK func_800EB9F4(s32, u8, u8);                 /* extern */
 extern void *gameState;
 extern s32 raceHudBase;
 
 void func_800EBABC(void) {
     M2C_FIELD(gameState, u8 *, 0x298A) = (u8) M2C_FIELD((gameState + M2C_FIELD(gameState, u8 *, 0x296C)), u8 *, 0x2964);
-    M2C_FIELD(gameState, u8 *, 0x298B) = func_800589B0(0);
+    M2C_FIELD(gameState, u8 *, 0x298B) = getRacerPlace(0);
     func_800EB9F4(raceHudBase + 0x320, M2C_FIELD(gameState, u8 *, 0x298C), M2C_FIELD(gameState, u8 *, 0x298B));
     func_80041D78();
     func_8003A194();
