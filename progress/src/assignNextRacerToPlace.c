@@ -2,7 +2,7 @@ extern s32 D_8009326C;
 extern u8 D_8009328E;
 extern u8 D_8009418D;
 extern s32 D_80097430;
-extern u32 D_800AD1A8;
+extern u32 currentRacerIndex;
 extern s32 racerSlotCount;
 extern s8 countdownBeepReady;
 extern u8 startGridPositions[];
@@ -16,7 +16,7 @@ s32 func_80066C60(s32);
 s32 func_80066D1C();
 s32 func_800D0374(u32);
 s32 func_800D0F68(u32);
-s32 func_800D1240(s32);
+s32 spawnRaceMessage(s32);
 s32 func_800D14CC();
 
 inline static u8 *inline_fn(u8 *arg0, int arg1)
@@ -73,7 +73,7 @@ void assignNextRacerToPlace(void *playerObj)
                         }
                         do { if (((*((s16 *) ((placeIdx * 2) + startGridPositions))) == leadKey) && ((((racerOffset = racerIdx * 0x270, (*inline_fn(D_802082D6, racerOffset)) == 0)) && ((*(D_802082D7 + racerOffset)) == 0)) || ((saved_reg_s6 == 1))))
                         {
-                            D_800AD1A8 = racerIdx;
+                            currentRacerIndex = racerIdx;
                             {
                                 u8 *racerBase = raceObjects;
                                 candidateObj = inline_fn(racerBase, racerIdx * 0x270);
@@ -98,8 +98,8 @@ void assignNextRacerToPlace(void *playerObj)
                     while (((s32) racerIdx) < racerSlotCount);
                 }
                 D_80100669 = 1;
-                func_800D0F68(D_800AD1A8);
-                func_800D1240(0);
+                func_800D0F68(currentRacerIndex);
+                spawnRaceMessage(0);
             }
         }
     }

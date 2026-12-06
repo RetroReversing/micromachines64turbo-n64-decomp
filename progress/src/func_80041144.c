@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_800E4640(s32, s32, s32, s32);               /* extern */
-extern s32 D_800AD1A8;
+extern s32 currentRacerIndex;
 extern M2C_UNK D_8020827C;
 extern M2C_UNK D_80208280;
 extern M2C_UNK D_80208284;
@@ -21,6 +21,6 @@ extern M2C_UNK D_80208284;
 void func_80041144(s32 arg0) {
     s32 temp_v0;
 
-    temp_v0 = D_800AD1A8 * 0x9c;
+    temp_v0 = currentRacerIndex * 0x9c;
     func_800E4640(arg0, *(&D_8020827C + temp_v0), *(&D_80208280 + temp_v0), *(&D_80208284 + temp_v0));
 }

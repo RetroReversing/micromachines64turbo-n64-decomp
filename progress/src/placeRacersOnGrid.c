@@ -18,7 +18,7 @@ s32 findLeaderAndLastPlace();
 extern s32 raceObjectCount;
 extern char gridOffsetX[];
 extern char gridOffsetZ[];
-extern s32 D_800AD1A8;
+extern s32 currentRacerIndex;
 extern s32 gridRotation;
 extern s8 D_80100669;
 extern s8 D_8010066A;
@@ -86,5 +86,5 @@ void placeRacersOnGrid(void) {
     }
     D_80100669 = 1;
     D_8010066A = 1;
-    D_800AD1A8 = -1;
+    currentRacerIndex = -1;
 }

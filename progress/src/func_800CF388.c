@@ -25,7 +25,7 @@ extern s8 D_8009418D;
 extern s32 D_80094190;
 extern s32 viewCamera;
 extern s32 D_800AD1A4;
-extern s32 D_800AD1A8;
+extern s32 currentRacerIndex;
 extern s32 D_800AD1AC;
 extern s32 racerSlotCount;
 extern s32 gridRotation;
@@ -64,7 +64,7 @@ void func_800CF388(void *arg0) {
     void *temp_s0_5;
     void *var_s4;
 
-    temp_s0 = (D_800AD1A8 * 0x270) + (u8 *)&raceObjects;
+    temp_s0 = (currentRacerIndex * 0x270) + (u8 *)&raceObjects;
     var_s4 = arg0;
     if (((*(u16 *)((s8 *)temp_s0 + 0x160)) == 0) && ((*(u8 *)((s8 *)var_s4 + 0x14)) == 0)) {
         func_800E4950(0, 0x3C);
@@ -80,10 +80,10 @@ void func_800CF388(void *arg0) {
     temp_v0 = (*(u16 *)((s8 *)var_s4 + 0xC)) - 1;
     (*(u16 *)((s8 *)var_s4 + 0xC)) = temp_v0;
     if ((s16) temp_v0 == 0xBE) {
-        if (*((u16 *)((s8 *)&D_80208308 + (D_800AD1A8 * 0x270))) != 0) {
+        if (*((u16 *)((s8 *)&D_80208308 + (currentRacerIndex * 0x270))) != 0) {
             (*(u16 *)((s8 *)var_s4 + 0xC)) = 0xBFU;
         } else {
-            func_800556F8((D_800AD1A8 * 0x270) + (u8 *)&raceObjects);
+            func_800556F8((currentRacerIndex * 0x270) + (u8 *)&raceObjects);
         }
     }
     if ((s16) (*(u16 *)((s8 *)var_s4 + 0xC)) == 0x64) {
@@ -187,7 +187,7 @@ void func_800CF388(void *arg0) {
             (*(s8 *)((s8 *)&D_801252F4 + (-0xC))) = 1;
             func_800E428C((s8 *)&D_801252F4 - 0x74, (*(s16 *)((s8 *)&D_8012509C + 0)), (*(s16 *)((s8 *)&D_8012509C + 2)), (*(s16 *)((s8 *)&D_8012509C + (-2))));
         }
-        D_800AD1A8 = -1;
+        currentRacerIndex = -1;
         do { D_800AD1AC = var_s3; D_800AD1A4 = var_s3; } while (0);
         if (D_8009328E != 0) {
             D_800BD398 = (s16) (-var_s3 / 4);

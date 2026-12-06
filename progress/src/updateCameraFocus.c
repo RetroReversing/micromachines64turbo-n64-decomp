@@ -1,7 +1,7 @@
 typedef struct { s32 w[4]; } Vec4;
 
 extern Vec4 D_8002674C;
-extern s32 D_800AD1A8;
+extern s32 currentRacerIndex;
 extern s32 racerSlotCount;
 extern s32 sequenceState;
 extern char raceObjects[];
@@ -47,7 +47,7 @@ s32 __repair_phase_sel;
         func_800E4B6C(camera, -0xF4240, -0xF4240);
         goto ret_f7cc;
     }
-    if (D_800AD1A8 == -1) {
+    if (currentRacerIndex == -1) {
         anyRacer = 0;
         if (sequenceState != 2) {
             slot = 0;
@@ -106,7 +106,7 @@ s32 __repair_phase_sel;
         }
         return;
     }
-    focusOffset = D_800AD1A8 * 0x270;
+    focusOffset = currentRacerIndex * 0x270;
     if (*(u16 *)(D_80208308 + focusOffset) == 0 && *(u8 *)(D_802082D4 + focusOffset) == 0) {
         s32 c0 = *(s32 *)(D_8020827C + focusOffset);
         s32 c1 = *(s32 *)(D_80208280 + focusOffset);
@@ -116,11 +116,11 @@ s32 __repair_phase_sel;
             s32 q = (dval - base) / 10;
             focusHeight = q + base;
         } else {
-            focusHeight = *(s32 *)(D_80208284 + D_800AD1A8 * 0x270);
+            focusHeight = *(s32 *)(D_80208284 + currentRacerIndex * 0x270);
             *(u8 *)((s8 *)camera + 0x67) = 1;
         }
         func_800E4640(camera, c0, c1, focusHeight);
-        viewParam = *(u8 *)(*(s8 **)(D_802082B8 + D_800AD1A8 * 0x270) + 7);
+        viewParam = *(u8 *)(*(s8 **)(D_802082B8 + currentRacerIndex * 0x270) + 7);
         func_800E3FB4(camera, viewParam);
     }
 ret_f7cc:

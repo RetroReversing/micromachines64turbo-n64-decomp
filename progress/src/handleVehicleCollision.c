@@ -9,7 +9,7 @@ extern void func_80055578(void *);
 extern void func_8006EFE8(void *);
 extern void func_800D3D00(void *);
 extern s32 D_80093264;
-extern s32 D_800AD1A8;
+extern s32 currentRacerIndex;
 extern s32 sequenceState;
 extern s32 sequenceTick;
 extern s32 D_800B8570;
@@ -140,7 +140,7 @@ extern IndexedRow scriptSlotTimers[];
     }
     func_8003C9B4(vehicle);
     func_8003C9E8(vehicle);
-    if ((D_80093264 == 1) || (D_800AD1A8 == *(s16 *)((s8 *)vehicle + 0x216))) {
+    if ((D_80093264 == 1) || (currentRacerIndex == *(s16 *)((s8 *)vehicle + 0x216))) {
         D_80100669 = 1;
     }
 }

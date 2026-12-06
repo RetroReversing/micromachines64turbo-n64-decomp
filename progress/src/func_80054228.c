@@ -20,7 +20,7 @@ s32 func_80068BF8(void *);                      /* extern */
 s32 func_800D07F8(s32, s32 *, s16);     /* extern */
 s32 func_800E4640(s32 *, s32, s32, s32);    /* extern */
 extern s32 D_80093264;
-extern s32 D_800AD1A8;
+extern s32 currentRacerIndex;
 extern s32 racerSlotCount;
 extern u8 D_800B8656;
 extern s8 D_80100669;
@@ -51,7 +51,7 @@ void func_80054228(void *arg0) {
         if (temp_v1_2 == 2) {
             func_80068BF8((*(s32 **)((s8 *)arg0 + 0x168)));
         } else if (temp_v1_2 == 1) {
-            if ((*(s16 *)((s8 *)arg0 + 0x216)) == D_800AD1A8) {
+            if ((*(s16 *)((s8 *)arg0 + 0x216)) == currentRacerIndex) {
                 (*(u16 *)((s8 *)arg0 + 0xCE)) = (u16) ((*(u16 *)((s8 *)arg0 + 0xCE)) + 1);
             }
             if (func_800546D0(arg0) & 0xFF) {
@@ -70,7 +70,7 @@ block_15:
                     D_800B8656 = 0;
                 } else {
                     func_8003E854(arg0);
-                    if ((*(s16 *)((s8 *)arg0 + 0x216)) == D_800AD1A8) {
+                    if ((*(s16 *)((s8 *)arg0 + 0x216)) == currentRacerIndex) {
                         (*(s16 *)((s8 *)&D_801252F4 + 0)) = 0x3E8;
                         (*(s8 *)((s8 *)&D_801252F4 + (-0xC))) = 1;
                         findNearestObjectHit(arg0 + 0xD4, arg0 + 0xF4);

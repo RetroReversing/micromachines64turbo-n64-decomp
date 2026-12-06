@@ -31,7 +31,7 @@ extern s32 D_80093264;
 extern s32 D_80094028;
 extern u8 raceStartInProgress;
 extern s32 viewCamera;
-extern s32 D_800AD1A8;
+extern s32 currentRacerIndex;
 extern s32 racerSlotCount;
 extern u8 D_800B27D4;
 extern s32 D_800B27E0;
@@ -136,7 +136,7 @@ s32 __repair_phase_temp_a0_2;
         D_800B28A8 = var_fv0;
     }
     D_800B2858 = (s32) D_800B28A8;
-    if ((D_800AD1A8 != -1) || ((*(u8 *)((s8 *)arg0 + 0x66)) != 0) || (raceStartInProgress != 0)) goto reset_rest;
+    if ((currentRacerIndex != -1) || ((*(u8 *)((s8 *)arg0 + 0x66)) != 0) || (raceStartInProgress != 0)) goto reset_rest;
     func_8004BBC8(0x140, 0xF0);
     func_8004BBE0(0x200);
     spB4 = sp40;
@@ -272,7 +272,7 @@ reset_rest:
             sp48[2] = 0;
 block_67:
             var_a0 = 0xF;
-            if (D_800AD1A8 == -1) {
+            if (currentRacerIndex == -1) {
                 var_a0 = D_800B2858;
             }
             temp_v1_7 = (*(s16 *)((s8 *)&D_80100670 + 0)) - sp48[0];

@@ -25,13 +25,13 @@ s32 func_800D0308();
 s32 func_800D0374();
 s32 func_800D065C();
 s32 func_800D0F68();
-s32 func_800D1240();
+s32 spawnRaceMessage();
 extern u8 D_8009328E;
 extern u8 cheatToggle7;
 extern u8 racePhysicsActive;
 extern u8 D_8009418D;
 extern s32 D_80097430;
-extern s32 D_800AD1A8;
+extern s32 currentRacerIndex;
 extern s32 D_800AD1AC;
 extern s32 racerSlotCount;
 extern s16 D_800BD39C;
@@ -62,7 +62,7 @@ void checkRaceFinish(void) {
                 }
             }
             racePhysicsActive = 0;
-            D_800AD1A8 = (s32) placings[0];
+            currentRacerIndex = (s32) placings[0];
             if ((func_800D01F0(placings[0]) < D_800BD39C) && (D_8009418D == 0)) {
                 event = func_800CE9D0();
                 M2C_FIELD(event, s16 *, 0) = 2;
@@ -78,7 +78,7 @@ void checkRaceFinish(void) {
             } else {
                 racerIndex = 0;
                 func_800D0F68(placings[0]);
-                func_800D1240(1);
+                spawnRaceMessage(1);
                 D_8009418D = 0;
             }
             if (racerSlotCount > 0) {

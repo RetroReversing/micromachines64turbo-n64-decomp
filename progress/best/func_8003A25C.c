@@ -31,7 +31,7 @@ extern s32 viewCamera;
 extern void *gameState;
 extern s32 D_800974B0;
 extern s32 D_800974B4;
-extern s32 D_800AD1A8;
+extern s32 currentRacerIndex;
 extern s8 D_800B2829;
 extern s32 D_800B282C;
 extern s32 D_800B2850;
@@ -290,11 +290,11 @@ void func_8003A25C(void)
   D_8009418D = 0;
   if (D_80093264 == 1)
   {
-    D_800AD1A8 = -1;
+    currentRacerIndex = -1;
   }
   else
   {
-    D_800AD1A8 = 0;
+    currentRacerIndex = 0;
   }
   if (D_800974B4 < 0x190)
   {
