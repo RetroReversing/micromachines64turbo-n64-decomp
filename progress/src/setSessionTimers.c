@@ -1,5 +1,5 @@
 s32 func_80054128();
-s32 func_800CF1FC(s32 *, s32, s32, s32, s32, s32, s32, s32);
+s32 spawnRaceStartGate(s32 *, s32, s32, s32, s32, s32, s32, s32);
 s32 func_800D3560();
 s32 func_800D3688();
 s32 func_800D38EC();
@@ -48,7 +48,7 @@ extern s32 D_801DDED0;
       return;
 
     case 0xD:
-      func_800CF1FC(&D_801DDED0, 0, 2, 0, 0x226, 0x1E3F, 0x782, 0x108);
+      spawnRaceStartGate(&D_801DDED0, 0, 2, 0, 0x226, 0x1E3F, 0x782, 0x108);
       *((s16 *) (((s8 *) (&D_8012509A)) + 0)) = -0x668U;
       goto common;
 
