@@ -66,7 +66,7 @@ static s32 __osPfsGetNextPage(OSPfs *pfs, u8 *bank, __OSInode *inode, __OSInodeU
 }
 
 /* Read or write a controller-pak file in 32-byte blocks, following its inode chain. */
-s32 readWriteControllerPakFile(OSPfs *pak, s32 fileIndex, u8 isWrite, int byteOffset, int byteCount, u8 *data) {
+/* Read or write a controller-pak file in 32-byte blocks, following its inode chain. */ s32 readWriteControllerPakFile(OSPfs *pak, s32 fileIndex, u8 isWrite, int byteOffset, int byteCount, u8 *data) {
     s32 result;
     __OSDir directory;
     __OSInode inodeTable;
