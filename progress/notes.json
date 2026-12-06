@@ -5092,7 +5092,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:8f69b55d120addd327fdd879a24676ab291e48cd19a13302ae105ccfeae2b264"
  },
  {
-  "function": "func_8002A678",
+  "function": "multiplyMatrix3x3",
   "text": "Best score 160 (95.8%) with clean f32-pointer rewrite, revision 75441def0df15bb2fc08. Target 39 insns, candidate 38 (missing `addu $t1, $t2, $t4`, a second pc computation). Remaining diffs: 12 regalloc + 2 branch-encoding operands + 1 deleted insn. Target registers: i=t3, j=t0, k=a3, cbase(i*12+arg2)=t4, abase(i*12+arg0)=t5, j4=t2, pc=t1. Candidate: i=t2, j=t0, k=a3, cbase=t5, abase=t4, j4 transient in v0, pc=t1. Effective compiler is sn-n64-272-0001 at -O1 (flags -G0 -mips3 -O1 -mgas -meb -mhard-float); -O2/-O3 score 3180, so do not suggest flags. The earlier `cvt.s.w` extra was an alignment artifact of the s32 temp, eliminated by using f32 pointers. Failed approaches: explicit cbase/abase hoisting (420), persistent j4 variable (470), changing only temp/temp2 to f32 without fixing casts (380). Next: make the zero-store and the accumulation loop use two syntactically distinct pc expressions so the compiler emits the extra `addu $t1,$t2,$t4` and shifts j4 into t2; then tune cbase/abase priority (target needs cbase allocated before abase).\nclean f32-pointer rewrite (285->160); explicit cbase/abase hoisting (420); persistent j4 variable (470); s32->f32 temp patch (380)\nbest is the clean rewrite at 160; all three register-allocation tweaks were worse",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795892627.168195,
@@ -5839,6 +5839,15 @@
   "score_before": 3830,
   "score_after": 1300,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:d35c57006483160d14f8eafb7c8019a62ae233f3814d46304e1f322e568cf76d"
+ },
+ {
+  "function": "advanceSlotSelection",
+  "text": "Saved best rev 851c33966762ccf94d1e scores 500 (40 insns, same as target). Remaining diffs: first `lbu` in $a0 not $s0, a redundant second `lbu`, `s0++` not in bne delay slot, in-loop compare beq vs bnel. Tried and judged worse: removing/rewiring the second load (1360; flips which branch writes D_800BCFAB+0xF3 vs D_800BD09E), and type-only variants (u8/u32 temp3, u8 pointers, u8 cast, u8 D_800BD09E: 500/600, no improvement). The redundant load is load-bearing for GCC's CSE of the two 0xD stores. Cannot get closer with the tried local edits; needs a structural rewrite of both 0xD return branches so they share one store.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795903084.629538,
+  "score_before": 1360,
+  "score_after": 500,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:8790ba5f379b587effeb4d86c6d2ff99a8246032f154a95e4cec42a465c9af67"
  },
  {
   "function": "emitGridSurfaceTexture",
@@ -9540,6 +9549,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f3c8a7c51abbe1afb6ea24f2488fb85433ed7f7a179bb15f7cc74a682165f695"
  },
  {
+  "function": "advanceSlotSelection",
+  "text": "Compiled once: score 850 vs saved best 500. The C is an m2c draft; the target loads the global through `lui/addiu` into $v1 and reads `lbu $s0`, while my version reloads through `$a0` and duplicates the `lbu`. Next step: cache `&D_800BCFAB` in a local pointer before the first read so the loads share one base register, and restore the saved best 500 before trying the loop rewrite.",
+  "by": "claude-haiku-6",
+  "created_at": 1795917674.5609531,
+  "score_before": 850,
+  "score_after": 850,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8790ba5f379b587effeb4d86c6d2ff99a8246032f154a95e4cec42a465c9af67"
+ },
+ {
   "function": "func_80237884_code_8022EED0",
   "text": "Target loads D_80257B10 into $v1 for the null test, then reloads it into $v0 for the deref (two lw of the global). Non-volatile rewrites never reload (saved 205 keeps one load). `extern u8 * volatile D_80257B10` gives two loads but a worse frame of ops (380). Early-return form (if NULL return 0) gives 410 with beql. Next step: try a return of the form `return (D_80257B10 != NULL) ? (*D_80257B10 == 4) : 0;` or a volatile pointer local copy in the deref only.",
   "by": "claude-haiku-8",
@@ -10192,6 +10210,15 @@
   "score_before": 205,
   "score_after": 205,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5abe03ea3856456ceedc06c5682a150590c78b6562f6a328cf3e09c49d00491f"
+ },
+ {
+  "function": "advanceSlotSelection",
+  "text": "Not matched. Saved best stays 500. Best trial this claim: 760 (rev 4fb0c00bc99c2084f57d, direct &D_800BCFAB accesses, no base-pointer local). Tried and worse: base-pointer local (2357, forces lui $s1 across call); `if (s0 != max-1) { s0++; continue; }` (927); while-loop form (760, same as best). Remaining diff: target does `bnel s0,max-1 -> top` with s0++ in delay slot and the break path stores s0 to D_800BCFAB; mine emits beq + j + extra nop.\nNext step: try compiler_experiments or search_flags on this function's loop shape; avoid the three forms above.",
+  "by": "claude-haiku-8",
+  "created_at": 1795918693.9914849,
+  "score_before": 850,
+  "score_after": 760,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8790ba5f379b587effeb4d86c6d2ff99a8246032f154a95e4cec42a465c9af67"
  },
  {
   "function": "updateAllRacers",
@@ -13270,6 +13297,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:84c7b52a971f6629971daec827ad3ad81806aa6c7b55c89058fd2863bef45382"
  },
  {
+  "function": "advanceSlotSelection",
+  "text": "Improved best to 370 (rev 9abf520e4eb295597c21) from 500 by using s8* base/pF3 pointers for first lbu and two stores, direct global for final store, and for(;;) loop. Remaining 7 diffs: target places `sb s0,%lo(D_800BCFAB)(at)` (call-result-zero exit) BEFORE the loop with `beqz v0,0x44`; ours places that block after loop (`beqz v0,0x88`). Target loop back-edge is `bnel s0,v0,.Lloop; addiu s0,s0,1` (branch-likely); ours `beq s0,v0,...` (370 version) or `bne ...` with a new s1 frame (1177 version). Tried while-loop and != condition; both add s1 spill/frame 0x20 and score 1177. Note D_800BD09E == D_800BCFAB+0xF3; keep v1+0xF3 form for the early store via pointer temp.\nwhile-loop form and != inner condition both produced bne plus s1 spill (1177); for(;;) with == inner condition gives 370\nBlock ordering of call-result-zero exit stayed after the loop; branch-likely form not reproduced",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795924832.532039,
+  "score_before": 760,
+  "score_after": 370,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8790ba5f379b587effeb4d86c6d2ff99a8246032f154a95e4cec42a465c9af67"
+ },
+ {
   "function": "isRacerListUniform",
   "text": "Built at -O2, not -O1: same C scores 670 at -O1 (saved best rev 979395e2ec5aa040620f) and 330 at -O2 under GCC 2.7.2 SN/KMC. Target has 8-byte frame (u8 __repair_frame[8]), hoisted constants in $t2/$t1/$t0/$a3 and beql/bnel branches. Keep dummy loop_goto_1/nested do-while locals from saved source (removing them costs 165+); keep char/u8 var_a2 (s32 changes ==5 to xori/sltu). Remaining -O2 diffs: target `lui/lw v0` + `move a0,v0` + `addu v0,a0,a1` and no extra `andi v0,a2,0xff`. Need exact -O2 match before suggest() can apply profile.\n-O2 source variants: s32 var_a2, u8 pointers, base local, clean for-loop; 12 compiler/flag trials\n-O2 saves m2c source at 330 vs 670 at -O1; remaining diffs only base pointer $a0-vs-$v0, ptr addu register, extra andi",
   "by": "opencode-hy4-flash-free-2",
@@ -13419,6 +13455,15 @@
   "score_before": 110,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c1221409d13455b309856cc700dbc3137e0bdd676e416978d11991033a8abdfe"
+ },
+ {
+  "function": "advanceSlotSelection",
+  "text": "Best saved score 260 (rev ae5ba74d, while(1) with `if (s0==limit) break; s0++;`). Only 4 differing rows: target loop backedge `bnel $s0,$v0,0x54` with `addiu $s0,$s0,1` in its delay slot; candidate has `bne $s0,$v0,0x54` with the `addiu $s0` hoisted to the top of the loop (before the jal), plus the beqz offset byte differs by 1 word as a consequence. Tried: plain `while (s0!=limit){body;s0++;}` =270; `for(;s0!=limit;s0++)` =270; explicit goto with `if(s0!=limit){s0++;goto loop;}` =460 (produced the correct `bnel` but moved the found block after the loop and inverted beqz to bnez); `while(1){...if(s0!=limit){s0++;continue;}break;}` =260 (same diff); `do{...}while(s0++!=limit)` =400 (only 2 rows differ: extra `move $v1,$s0` and `bne $v1,$v0` instead of `nop`/`bnel $s0,$v0`, so the post-increment temp is the key obstacle). No C reached 0.\ndo-while with post-increment (`do{...}while(var_s0++ != limit)`) reached only 2 differing rows but emitted `move $v1,$s0` + `bne $v1,$v0`; while(1)+break hoists the increment to loop top; explicit goto gets bnel but relocates the found block\nNo source produced the target's bnel with increment in delay slot and found block before the loop; best score remains 260",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795926501.1133819,
+  "score_before": 270,
+  "score_after": 260,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8790ba5f379b587effeb4d86c6d2ff99a8246032f154a95e4cec42a465c9af67"
  },
  {
   "function": "checkNearbyRacerSpacing",
@@ -13950,6 +13995,15 @@
   "score_before": 900,
   "score_after": 900,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:53026f3bcd0eb59ef4706666faff7ecaebd9e5f4fe87b394cfb219a463d38c56"
+ },
+ {
+  "function": "advanceSlotSelection",
+  "text": "Best 260 (93.5%, rev b48e711a35d762afc3b9): reading the global as `extern u8 D_800BCFAB[]` with `D_800BCFAB[0xF3]` / `D_800BCFAB[0]` stores gives the single $v1 base the target uses (1675 -> 260). Remaining diff is the loop tail: target is `bnel $s0,$v0,top` with `addiu $s0,$s0,1` in the delay slot, and the first bne also has the increment in its delay slot. Tried, all no better: `if (var!=lim){var++;continue;}` (260, same asm); for-loop with var++ in the header (260); do/while with post-increment compare (400, emits move $v1,$s0 and a nop); hoisted limit local `lim` (893, adds a 0x20 frame and an sw $ra). Next step: keep rev b48e711a35d762afc3b9 and try compiler_experiments for a profile that emits branch-likely (bnel) in a loop tail, or write the back-edge as a goto-style loop so the increment sits in the taken arm.",
+  "by": "claude-haiku-2",
+  "created_at": 1795930516.873116,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8790ba5f379b587effeb4d86c6d2ff99a8246032f154a95e4cec42a465c9af67"
  },
  {
   "function": "updateSlidingBanner",
@@ -19834,6 +19888,15 @@
   "score_after": 8094
  },
  {
+  "function": "getRacerAssetIndex",
+  "text": "Compiled one structured guess (score 3105, 40 vs 40 insns, control-flow order differs). Target: lbu 0x6A / beqz; lw D_80093268 / bnez; lbu 0x71 / beqz; lbu 0x70 then compare with 7 and 0xB; table path uses sll by 2 then (idx*5)<<4 indexing into D_800942EC plus D_80093278 offset, final lbu. The first branch order in my C is wrong (the target's first beqz goes to the 0xE-return block, not the table block). Next step: restructure the early-return condition as nested ifs matching beqz/bnez order before tuning the table index expression.",
+  "by": "claude-haiku-1",
+  "created_at": 1795945926.651825,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21fbce29a5bd234dfcacb4930296c54589a8e9e6d8f963766c0a12925a150ed6"
+ },
+ {
   "function": "recordSlotHit",
   "text": "Compiled the draft once: 915 (saved best 460, so restore it with get_candidate(base=\"saved_best\") first). The draft's structure is off: the target computes the record address once into $a2 (`move $a2,$a0`) and reuses it, with the table index `sll $v0,$a1,1; addu; sll 2` (i.e. arg1*0x14 for one table and arg1*0x10 for the D_801006xx stride) and the first branch is the 0x39B==0 path. The candidate uses arg0 + arg1*0xC with pointer arithmetic that the compiler folds differently, and the `temp_a2` / `temp_a0_2` split costs registers. Next step: write the init branch as a single pointer `u8 *rec = (u8 *)arg0 + arg1*0xC;` and index the table with an explicit `arg1 * 0x10` computed once in a local, then re-check the first row (the move into $a2).",
   "by": "claude-haiku-7",
@@ -20410,6 +20473,15 @@
   "score_before": 128646,
   "score_after": 128646,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3844eabd6141b6f084f43313548d976ce96fd93e08acfb1b99e565933c32c206"
+ },
+ {
+  "function": "getRacerAssetIndex",
+  "text": "Best candidate is revision de247666205c938c025f, score 730 (39 vs 40 insns). Declared D_80096A0C as void* and used u8 field loads at 0x6A/0x70/0x71/0x75. The 0x70==7 / 0xB chain now compiles correctly with goto blocks. Remaining differences: (1) row 13 target is `bne $v1,$v0,0x98` after the 0xB compare, while my code emits `beq`; the 70==0xB test should jump to the table with bne. (2) The table path: the target computes idx=(arg0*5)<<4, adds D_800942EC, then adds D_80093278 and loads lbu from (v1). My version loads D_80093278 into $at first. (3) The variant with `(s32)D_800942EC` in the index expression changed nothing (same 730). Tried: a version with switch-like ifs scored 1530, and the first version scored 2125.\ngoto-block version with 70==7 beq to block_75, `if (temp_v1 != 0xB) goto table;` fallthrough to block_75\nscored 730 (39 vs 40 insns); the 0xB compare still emits beq not bne, and the table base is loaded into $at before the index add",
+  "by": "claude-haiku-5",
+  "created_at": 1795946926.144346,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21fbce29a5bd234dfcacb4930296c54589a8e9e6d8f963766c0a12925a150ed6"
  },
  {
   "function": "placeRacersOnGrid",
@@ -24343,6 +24415,14 @@
   "score_after": 2643
  },
  {
+  "function": "getRacerAssetIndex",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 1900 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (another optimisation level of its compiler), 2365 under its own settings (the saved C: 1785); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795831920.859199,
+  "score_before": 1785,
+  "score_after": 1900
+ },
+ {
   "function": "getPadPakStatusForChannel",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 150 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (10 of its 12 nearest matched neighbours were built with it), the saved C scores 1330 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -25103,6 +25183,14 @@
   "score_after": 1272
  },
  {
+  "function": "getRacerAssetIndex",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 2435 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (another optimisation level of its compiler), 2900 under its own settings (the saved C: 1655); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795887260.368704,
+  "score_before": 1655,
+  "score_after": 2435
+ },
+ {
   "function": "setSlotLevelByObjectId",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1749 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (12 of its 12 nearest matched neighbours were built with it), the saved C scores 4162 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -25342,6 +25430,15 @@
   "score_before": 325,
   "score_after": 325,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:84c7b52a971f6629971daec827ad3ad81806aa6c7b55c89058fd2863bef45382"
+ },
+ {
+  "function": "advanceSlotSelection",
+  "text": "Best 260/40 insns. Target differences: candidate emits `addiu $s0,$s0,1` before the first `jal` (target has none there), `beqz` encoded offset off by one word, and loop-end `bne $s0,$v0` (target `bnel`, with the increment in its delay slot). Post-increment condition (`if (var_s0++ != max) continue;`) gives only 2 diff rows (`move $v1,$s0` instead of target's `nop`, and `bne $v1,$v0` instead of `bnel $s0,$v0`) but scores 400 due to the opcode diff. A pure goto loop produced bnel but inverted the first max-test branch (460). Combine these two structures to finish.\nsaved-best while loop (260), continue form (260), goto loop (460), post-increment in condition (400, only 2 diff rows), while+goto hybrid (260)\npost-increment removed the extra increment before the call and produced bnel, but emitted `move $v1,$s0` + plain bne; goto form emitted bnel but scrambled the initial branch polarity",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795973938.642261,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8790ba5f379b587effeb4d86c6d2ff99a8246032f154a95e4cec42a465c9af67"
  },
  {
   "function": "countRacerFlaggedEntries",
@@ -27561,6 +27658,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2748d8f6e84a3211992d3708b7c352cc2ffc385cec093223bccca69c70ce8f13"
  },
  {
+  "function": "advanceSlotSelection",
+  "text": "Loop over max digit, 40 insns. Target: bnel (likely) at loop back-edge with increment in delay slot. Candidate: bne, increment at row 21, branch-offset byte off by 1. Need a loop form GCC marks likely-taken without moving the D_800BD09E store.\nsaved best 260 (while(1) with break); goto loop_3 form gave 750 and swapped the two stores; local repair families all unchanged\nBest remains 260; target uses bnel $s0,$v0,offset with addiu $s0,$s0,1 in delay slot, candidate uses bne and increments earlier",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795990904.096085,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8790ba5f379b587effeb4d86c6d2ff99a8246032f154a95e4cec42a465c9af67"
+ },
+ {
   "function": "func_80237884_code_8022EED0",
   "text": "11-insn null check: `return D_80257B10 ? *D_80257B10 == 4 : 0;` with `extern u8 * volatile D_80257B10;`. Exact instruction stream matches except first pointer load is $v0 instead of $v1. Pure allocation tie; 6 agents hit score 15 35 times. Next: find a declaration type/lifetime that reserves $v0 for the return value before the null check.\nsaved best 15; ret-local, guard-shape, operand swap all 15; -g/-O2 and 6 compilers all 15 or worse\nBest remains 15; only 3 register rows differ: target lui/lw/beqz on $v1, candidate on $v0",
   "by": "opencode-hy4-flash-free-7",
@@ -27945,6 +28051,15 @@
   "created_at": 1795992513.607609,
   "score_before": 560,
   "score_after": 560
+ },
+ {
+  "function": "advanceSlotSelection",
+  "text": "Score 260: only the loop-latch branch (bne vs bnel), the $s0 increment placement, and the resulting one-word beqz offset differ. `bnel` needs increment executed only on the taken path. Post-increment source creates $v1 temps; loop-shape rewrites are worse. Flags/compilers don't help.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1795992631.0585878,
+  "score_before": 260,
+  "score_after": 260,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8790ba5f379b587effeb4d86c6d2ff99a8246032f154a95e4cec42a465c9af67"
  },
  {
   "function": "computeRacerTargetPoint",
@@ -30282,6 +30397,15 @@
   "created_at": 1796008125.66049,
   "score_before": 165,
   "score_after": 120
+ },
+ {
+  "function": "advanceSlotSelection",
+  "text": "Saved best 260 (revision ae5ba74d58cd4cebb17e, `while(1){ if(!func(var_s0)&0xFF){store;return;} if(var_s0==limit)break; var_s0++; }`). Remaining 2-4 diff rows: target has `bnel $s0,$v0,.L49C` with `addiu $s0,$s0,1` in its delay slot and a `nop` in beqz's delay slot; candidate rotates the loop so `addiu $s0,$s0,1` sits before the `jal func`, and uses plain `bne`.\nTried (all worse or equal): do-while with `var_s0++ != limit` (400: adds `move $v1,$s0` in beqz delay slot and `bne $v1,$v0`), goto loop (460), while/for with condition at top (270), post-increment reordering, s32->u8 (790). Target's `bnel` likely needs a loop form GCC marks as branch-likely.\nNext step: try a `for (;;)` loop whose bottom is `if (var_s0++ != limit) continue; break;` or compiler_experiments with sn-n64-272-0004/0006 flag variants to get branch-likely emission; also try try_local_repairs families on revision ae5ba74d58cd4cebb17e.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796008185.614756,
+  "score_before": 400,
+  "score_after": 260,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:8790ba5f379b587effeb4d86c6d2ff99a8246032f154a95e4cec42a465c9af67"
  },
  {
   "function": "updateStatusFlags",
@@ -32740,6 +32864,14 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:bb9ad0f8cd01dfbc6b9ce45983908988615bb356f74140973ec33c90f1186bf8"
  },
  {
+  "function": "advanceSlotSelection",
+  "text": "Best 260 (rev ae5ba74d58cd4cebb17e), 4 differing rows. Target loop backedge `bnel $s0,$v0,.L+0x54` with `addiu $s0,$s0,1` in its delay slot; candidate uses `bne $s0,$v0,.L+0x54` with `addiu $s0` hoisted to loop top (before the jal), and the beqz offset byte differs by one word as a consequence. Tried `while (s0!=limit){body;s0++;}` (worse), `var_s0++` (score 360), and s0/limit declaration variants (score 260 unchanged). Current source: `if (s0==limit) break; s0++;` inside while(1). Next step: try making the loop condition compare s9-style sign-extended byte values so GCC emits `bnel` (branch-not-equal-likely) with increment in delay slot, e.g. restructure to a do-while with the increment in the condition expression.\n\n[Released without compiling it once; notes not checked by a compile.] Best 260 (rev ae5ba74d58cd4cebb17e), only 4 differing rows: target loop backedge `bnel $s0,$v0` with `addiu $s0,$s0,1` in delay slot; candidate `bne` with increment hoisted to loop top. Tried while/break forms and s0++ variants; no improvement. See add_note for decoded algorithm and next step.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796020157.693693,
+  "score_before": 260,
+  "score_after": 260
+ },
+ {
   "function": "parseHexByte",
   "text": "Best 145 (rev a816c482c11c9fd8223e). Target 37 insns vs candidate 36: only ~9 register rows plus the missing prologue `sll $a3,$v1,4` after `addu $v1,$zero,$zero; addu $a2,$zero,$zero`. Target loop also has `sll $a3,$v1,4` in bnez delay slot at loop backedge. Candidate source has `var_a3 = 0 * 0x10;` which GCC folds to a constant, so the prologue shift disappears. Tried adding `var_v1 = 0;` before it (historical f3baa2635eba) \u2014 still 145. Algorithm decoded and confirmed by target: two-char hex parse; c=(s8)arg0[i]; digit if (u8)(c-0x30)<10 -> v1=(a3-0x30)+c; else if (u8)(c-0x41)>=6 return 0; else v1=(a3-0x37)+c; i++; while ((u8)i<2) { a3=v1<<4; } return v1&0xFF. Next step: find a source form where GCC emits the prologue `sll $a3,$v1,4` (e.g. make v1's zero value non-foldable at that point) and then fix register mapping.\n\n[Released without compiling it once; notes not checked by a compile.] Best 145 (rev a816c482c11c9fd8223e). One missing prologue instruction `sll $a3,$v1,4` (candidate folds `0 * 0x10`) plus ~9 register rows. Algorithm fully decoded; see add_note. Next step: make v1's zero non-foldable at the a3 initialization so GCC emits the prologue shift.",
   "by": "opencode-hy4-flash-free-2",
@@ -33734,6 +33866,14 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:5abe03ea3856456ceedc06c5682a150590c78b6562f6a328cf3e09c49d00491f"
  },
  {
+  "function": "advanceSlotSelection",
+  "text": "Best 260. Target: candidate adds addiu s0,s0,1 before first jal (target has none), beqz offset off by one word, loop end bnel vs candidate bne with move v1,s0 and nop. Extensive prior exploration (11 agents, 100 attempts) found no improvement.\nHistorical: loop condition/increment variants (post-increment, var_limit) and many repairs.\nBest 260/40 insns unchanged. Target has bnel with increment in delay slot; candidate emits increment before first jal and bne without delay-slot increment.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796026075.676934,
+  "score_before": 260,
+  "score_after": 260
+ },
+ {
   "function": "parseHexByte",
   "text": "Best 145. Target digit path uses addiu v0,a3,0xd0; addu v1,a1,v0 with move v1,a3 in beqz delay slot. Candidate uses addiu v0,a1,0xd0; addu v1,v0,a3 and spills. Many prior attempts.\nHistorical: init/temp variants (var_v1=0, var_a3=var_v1*0x10) and 300+ repairs.\nBest 145/37 insns. Prologue register mismatch persists: target move v1,zero/move a2,zero/sll a3,v1,4; candidate move a3,zero twice.",
   "by": "opencode-hy4-flash-free-4",
@@ -34097,6 +34237,15 @@
   "score_before": 21855,
   "score_after": 21855,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:db5ce6a4e0a2fe491e22b3e5cddc6b64a967f8290a86965e1fef35a3f36231b1"
+ },
+ {
+  "function": "advanceSlotSelection",
+  "text": "Matched at revision 7ae1a5825a49a6b2fccd (score 0). The key: do NOT `break` out of the loop to a shared trailing `D_800BD09E = 0xD;` \u2014 write `if (var_s0 == limit) { D_800BD09E = 0xD; return; }` INSIDE the loop. That makes GCC emit the target's `bnel $s0,$v0,loop` with `addiu $s0,$s0,1` in its delay slot and fixes the beqz offset. The `for (var++; cond; var++)` rewrite scored 270 (worse). Full source is in the matched candidate.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796027648.633974,
+  "score_before": 260,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:8790ba5f379b587effeb4d86c6d2ff99a8246032f154a95e4cec42a465c9af67"
  },
  {
   "function": "func_800FBB68_code_800F784C",
@@ -56310,154 +56459,5 @@
   "score_before": 85,
   "score_after": 85,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
- },
- {
-  "function": "advanceSlotSelection",
-  "text": "Saved best rev 851c33966762ccf94d1e scores 500 (40 insns, same as target). Remaining diffs: first `lbu` in $a0 not $s0, a redundant second `lbu`, `s0++` not in bne delay slot, in-loop compare beq vs bnel. Tried and judged worse: removing/rewiring the second load (1360; flips which branch writes D_800BCFAB+0xF3 vs D_800BD09E), and type-only variants (u8/u32 temp3, u8 pointers, u8 cast, u8 D_800BD09E: 500/600, no improvement). The redundant load is load-bearing for GCC's CSE of the two 0xD stores. Cannot get closer with the tried local edits; needs a structural rewrite of both 0xD return branches so they share one store.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795903084.629538,
-  "score_before": 1360,
-  "score_after": 500,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:8790ba5f379b587effeb4d86c6d2ff99a8246032f154a95e4cec42a465c9af67"
- },
- {
-  "function": "advanceSlotSelection",
-  "text": "Compiled once: score 850 vs saved best 500. The C is an m2c draft; the target loads the global through `lui/addiu` into $v1 and reads `lbu $s0`, while my version reloads through `$a0` and duplicates the `lbu`. Next step: cache `&D_800BCFAB` in a local pointer before the first read so the loads share one base register, and restore the saved best 500 before trying the loop rewrite.",
-  "by": "claude-haiku-6",
-  "created_at": 1795917674.5609531,
-  "score_before": 850,
-  "score_after": 850,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8790ba5f379b587effeb4d86c6d2ff99a8246032f154a95e4cec42a465c9af67"
- },
- {
-  "function": "advanceSlotSelection",
-  "text": "Not matched. Saved best stays 500. Best trial this claim: 760 (rev 4fb0c00bc99c2084f57d, direct &D_800BCFAB accesses, no base-pointer local). Tried and worse: base-pointer local (2357, forces lui $s1 across call); `if (s0 != max-1) { s0++; continue; }` (927); while-loop form (760, same as best). Remaining diff: target does `bnel s0,max-1 -> top` with s0++ in delay slot and the break path stores s0 to D_800BCFAB; mine emits beq + j + extra nop.\nNext step: try compiler_experiments or search_flags on this function's loop shape; avoid the three forms above.",
-  "by": "claude-haiku-8",
-  "created_at": 1795918693.9914849,
-  "score_before": 850,
-  "score_after": 760,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8790ba5f379b587effeb4d86c6d2ff99a8246032f154a95e4cec42a465c9af67"
- },
- {
-  "function": "advanceSlotSelection",
-  "text": "Improved best to 370 (rev 9abf520e4eb295597c21) from 500 by using s8* base/pF3 pointers for first lbu and two stores, direct global for final store, and for(;;) loop. Remaining 7 diffs: target places `sb s0,%lo(D_800BCFAB)(at)` (call-result-zero exit) BEFORE the loop with `beqz v0,0x44`; ours places that block after loop (`beqz v0,0x88`). Target loop back-edge is `bnel s0,v0,.Lloop; addiu s0,s0,1` (branch-likely); ours `beq s0,v0,...` (370 version) or `bne ...` with a new s1 frame (1177 version). Tried while-loop and != condition; both add s1 spill/frame 0x20 and score 1177. Note D_800BD09E == D_800BCFAB+0xF3; keep v1+0xF3 form for the early store via pointer temp.\nwhile-loop form and != inner condition both produced bne plus s1 spill (1177); for(;;) with == inner condition gives 370\nBlock ordering of call-result-zero exit stayed after the loop; branch-likely form not reproduced",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795924832.532039,
-  "score_before": 760,
-  "score_after": 370,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8790ba5f379b587effeb4d86c6d2ff99a8246032f154a95e4cec42a465c9af67"
- },
- {
-  "function": "advanceSlotSelection",
-  "text": "Best saved score 260 (rev ae5ba74d, while(1) with `if (s0==limit) break; s0++;`). Only 4 differing rows: target loop backedge `bnel $s0,$v0,0x54` with `addiu $s0,$s0,1` in its delay slot; candidate has `bne $s0,$v0,0x54` with the `addiu $s0` hoisted to the top of the loop (before the jal), plus the beqz offset byte differs by 1 word as a consequence. Tried: plain `while (s0!=limit){body;s0++;}` =270; `for(;s0!=limit;s0++)` =270; explicit goto with `if(s0!=limit){s0++;goto loop;}` =460 (produced the correct `bnel` but moved the found block after the loop and inverted beqz to bnez); `while(1){...if(s0!=limit){s0++;continue;}break;}` =260 (same diff); `do{...}while(s0++!=limit)` =400 (only 2 rows differ: extra `move $v1,$s0` and `bne $v1,$v0` instead of `nop`/`bnel $s0,$v0`, so the post-increment temp is the key obstacle). No C reached 0.\ndo-while with post-increment (`do{...}while(var_s0++ != limit)`) reached only 2 differing rows but emitted `move $v1,$s0` + `bne $v1,$v0`; while(1)+break hoists the increment to loop top; explicit goto gets bnel but relocates the found block\nNo source produced the target's bnel with increment in delay slot and found block before the loop; best score remains 260",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795926501.1133819,
-  "score_before": 270,
-  "score_after": 260,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8790ba5f379b587effeb4d86c6d2ff99a8246032f154a95e4cec42a465c9af67"
- },
- {
-  "function": "advanceSlotSelection",
-  "text": "Best 260 (93.5%, rev b48e711a35d762afc3b9): reading the global as `extern u8 D_800BCFAB[]` with `D_800BCFAB[0xF3]` / `D_800BCFAB[0]` stores gives the single $v1 base the target uses (1675 -> 260). Remaining diff is the loop tail: target is `bnel $s0,$v0,top` with `addiu $s0,$s0,1` in the delay slot, and the first bne also has the increment in its delay slot. Tried, all no better: `if (var!=lim){var++;continue;}` (260, same asm); for-loop with var++ in the header (260); do/while with post-increment compare (400, emits move $v1,$s0 and a nop); hoisted limit local `lim` (893, adds a 0x20 frame and an sw $ra). Next step: keep rev b48e711a35d762afc3b9 and try compiler_experiments for a profile that emits branch-likely (bnel) in a loop tail, or write the back-edge as a goto-style loop so the increment sits in the taken arm.",
-  "by": "claude-haiku-2",
-  "created_at": 1795930516.873116,
-  "score_before": 260,
-  "score_after": 260,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8790ba5f379b587effeb4d86c6d2ff99a8246032f154a95e4cec42a465c9af67"
- },
- {
-  "function": "advanceSlotSelection",
-  "text": "Best 260/40 insns. Target differences: candidate emits `addiu $s0,$s0,1` before the first `jal` (target has none there), `beqz` encoded offset off by one word, and loop-end `bne $s0,$v0` (target `bnel`, with the increment in its delay slot). Post-increment condition (`if (var_s0++ != max) continue;`) gives only 2 diff rows (`move $v1,$s0` instead of target's `nop`, and `bne $v1,$v0` instead of `bnel $s0,$v0`) but scores 400 due to the opcode diff. A pure goto loop produced bnel but inverted the first max-test branch (460). Combine these two structures to finish.\nsaved-best while loop (260), continue form (260), goto loop (460), post-increment in condition (400, only 2 diff rows), while+goto hybrid (260)\npost-increment removed the extra increment before the call and produced bnel, but emitted `move $v1,$s0` + plain bne; goto form emitted bnel but scrambled the initial branch polarity",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795973938.642261,
-  "score_before": 260,
-  "score_after": 260,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8790ba5f379b587effeb4d86c6d2ff99a8246032f154a95e4cec42a465c9af67"
- },
- {
-  "function": "advanceSlotSelection",
-  "text": "Loop over max digit, 40 insns. Target: bnel (likely) at loop back-edge with increment in delay slot. Candidate: bne, increment at row 21, branch-offset byte off by 1. Need a loop form GCC marks likely-taken without moving the D_800BD09E store.\nsaved best 260 (while(1) with break); goto loop_3 form gave 750 and swapped the two stores; local repair families all unchanged\nBest remains 260; target uses bnel $s0,$v0,offset with addiu $s0,$s0,1 in delay slot, candidate uses bne and increments earlier",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795990904.096085,
-  "score_before": 260,
-  "score_after": 260,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8790ba5f379b587effeb4d86c6d2ff99a8246032f154a95e4cec42a465c9af67"
- },
- {
-  "function": "advanceSlotSelection",
-  "text": "Score 260: only the loop-latch branch (bne vs bnel), the $s0 increment placement, and the resulting one-word beqz offset differ. `bnel` needs increment executed only on the taken path. Post-increment source creates $v1 temps; loop-shape rewrites are worse. Flags/compilers don't help.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1795992631.0585878,
-  "score_before": 260,
-  "score_after": 260,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8790ba5f379b587effeb4d86c6d2ff99a8246032f154a95e4cec42a465c9af67"
- },
- {
-  "function": "advanceSlotSelection",
-  "text": "Saved best 260 (revision ae5ba74d58cd4cebb17e, `while(1){ if(!func(var_s0)&0xFF){store;return;} if(var_s0==limit)break; var_s0++; }`). Remaining 2-4 diff rows: target has `bnel $s0,$v0,.L49C` with `addiu $s0,$s0,1` in its delay slot and a `nop` in beqz's delay slot; candidate rotates the loop so `addiu $s0,$s0,1` sits before the `jal func`, and uses plain `bne`.\nTried (all worse or equal): do-while with `var_s0++ != limit` (400: adds `move $v1,$s0` in beqz delay slot and `bne $v1,$v0`), goto loop (460), while/for with condition at top (270), post-increment reordering, s32->u8 (790). Target's `bnel` likely needs a loop form GCC marks as branch-likely.\nNext step: try a `for (;;)` loop whose bottom is `if (var_s0++ != limit) continue; break;` or compiler_experiments with sn-n64-272-0004/0006 flag variants to get branch-likely emission; also try try_local_repairs families on revision ae5ba74d58cd4cebb17e.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796008185.614756,
-  "score_before": 400,
-  "score_after": 260,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:8790ba5f379b587effeb4d86c6d2ff99a8246032f154a95e4cec42a465c9af67"
- },
- {
-  "function": "advanceSlotSelection",
-  "text": "Best 260 (rev ae5ba74d58cd4cebb17e), 4 differing rows. Target loop backedge `bnel $s0,$v0,.L+0x54` with `addiu $s0,$s0,1` in its delay slot; candidate uses `bne $s0,$v0,.L+0x54` with `addiu $s0` hoisted to loop top (before the jal), and the beqz offset byte differs by one word as a consequence. Tried `while (s0!=limit){body;s0++;}` (worse), `var_s0++` (score 360), and s0/limit declaration variants (score 260 unchanged). Current source: `if (s0==limit) break; s0++;` inside while(1). Next step: try making the loop condition compare s9-style sign-extended byte values so GCC emits `bnel` (branch-not-equal-likely) with increment in delay slot, e.g. restructure to a do-while with the increment in the condition expression.\n\n[Released without compiling it once; notes not checked by a compile.] Best 260 (rev ae5ba74d58cd4cebb17e), only 4 differing rows: target loop backedge `bnel $s0,$v0` with `addiu $s0,$s0,1` in delay slot; candidate `bne` with increment hoisted to loop top. Tried while/break forms and s0++ variants; no improvement. See add_note for decoded algorithm and next step.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796020157.693693,
-  "score_before": 260,
-  "score_after": 260
- },
- {
-  "function": "advanceSlotSelection",
-  "text": "Best 260. Target: candidate adds addiu s0,s0,1 before first jal (target has none), beqz offset off by one word, loop end bnel vs candidate bne with move v1,s0 and nop. Extensive prior exploration (11 agents, 100 attempts) found no improvement.\nHistorical: loop condition/increment variants (post-increment, var_limit) and many repairs.\nBest 260/40 insns unchanged. Target has bnel with increment in delay slot; candidate emits increment before first jal and bne without delay-slot increment.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796026075.676934,
-  "score_before": 260,
-  "score_after": 260
- },
- {
-  "function": "advanceSlotSelection",
-  "text": "Matched at revision 7ae1a5825a49a6b2fccd (score 0). The key: do NOT `break` out of the loop to a shared trailing `D_800BD09E = 0xD;` \u2014 write `if (var_s0 == limit) { D_800BD09E = 0xD; return; }` INSIDE the loop. That makes GCC emit the target's `bnel $s0,$v0,loop` with `addiu $s0,$s0,1` in its delay slot and fixes the beqz offset. The `for (var++; cond; var++)` rewrite scored 270 (worse). Full source is in the matched candidate.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796027648.633974,
-  "score_before": 260,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:8790ba5f379b587effeb4d86c6d2ff99a8246032f154a95e4cec42a465c9af67"
- },
- {
-  "function": "getRacerAssetIndex",
-  "text": "Compiled one structured guess (score 3105, 40 vs 40 insns, control-flow order differs). Target: lbu 0x6A / beqz; lw D_80093268 / bnez; lbu 0x71 / beqz; lbu 0x70 then compare with 7 and 0xB; table path uses sll by 2 then (idx*5)<<4 indexing into D_800942EC plus D_80093278 offset, final lbu. The first branch order in my C is wrong (the target's first beqz goes to the 0xE-return block, not the table block). Next step: restructure the early-return condition as nested ifs matching beqz/bnez order before tuning the table index expression.",
-  "by": "claude-haiku-1",
-  "created_at": 1795945926.651825,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21fbce29a5bd234dfcacb4930296c54589a8e9e6d8f963766c0a12925a150ed6"
- },
- {
-  "function": "getRacerAssetIndex",
-  "text": "Best candidate is revision de247666205c938c025f, score 730 (39 vs 40 insns). Declared D_80096A0C as void* and used u8 field loads at 0x6A/0x70/0x71/0x75. The 0x70==7 / 0xB chain now compiles correctly with goto blocks. Remaining differences: (1) row 13 target is `bne $v1,$v0,0x98` after the 0xB compare, while my code emits `beq`; the 70==0xB test should jump to the table with bne. (2) The table path: the target computes idx=(arg0*5)<<4, adds D_800942EC, then adds D_80093278 and loads lbu from (v1). My version loads D_80093278 into $at first. (3) The variant with `(s32)D_800942EC` in the index expression changed nothing (same 730). Tried: a version with switch-like ifs scored 1530, and the first version scored 2125.\ngoto-block version with 70==7 beq to block_75, `if (temp_v1 != 0xB) goto table;` fallthrough to block_75\nscored 730 (39 vs 40 insns); the 0xB compare still emits beq not bne, and the table base is loaded into $at before the index add",
-  "by": "claude-haiku-5",
-  "created_at": 1795946926.144346,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21fbce29a5bd234dfcacb4930296c54589a8e9e6d8f963766c0a12925a150ed6"
- },
- {
-  "function": "getRacerAssetIndex",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 1900 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (another optimisation level of its compiler), 2365 under its own settings (the saved C: 1785); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795831920.859199,
-  "score_before": 1785,
-  "score_after": 1900
- },
- {
-  "function": "getRacerAssetIndex",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 2435 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (another optimisation level of its compiler), 2900 under its own settings (the saved C: 1655); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795887260.368704,
-  "score_before": 1655,
-  "score_after": 2435
  }
 ]
