@@ -18,10 +18,11 @@ extern f32 m2c_fbits;
 
 typedef struct {
     char pad0[0x84];
-    s32 m84;
-} Rec_func_800864D8_arg0;
+    s32 word84;
+} RecordWord84;
 
-s32 func_800864D8(void *arg0, s32 arg1) {
-    (((Rec_func_800864D8_arg0 *) arg0)->m84) = 0;
-    return arg1;
+/* Clears the record's 32-bit field at 0x84 and returns value unchanged. */
+s32 clearRecordWord84(void *record, s32 value) {
+    (((RecordWord84 *) record)->word84) = 0;
+    return value;
 }

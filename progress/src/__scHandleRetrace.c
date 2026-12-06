@@ -23,7 +23,7 @@
 /* identical to __scHandleRetrace in VIGILANTE 8 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scHandleRetrace in V8: SECOND OFFENSE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scHandleRetrace in DAIKATANA (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_80086C6C in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
+/* identical to clearRecordHalfAC in XENAWARRIORPRINCESS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scHandleRetrace in HOT WHEELS TURBO (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scHandleRetrace in HERCULES (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __scHandleRetrace in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
