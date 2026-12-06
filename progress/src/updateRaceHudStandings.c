@@ -16,7 +16,7 @@ extern void *gameState;
 extern void *raceHudBase;
 
 typedef struct { u16 v; } Field_u16;
-void updateRaceHudStandings(s32 arg0) {
+/* Per-frame race HUD update: runs the state-specific display step, advances race positions, and refreshes the standings entries in the HUD table. */ void updateRaceHudStandings(s32 arg0) {
 void * __repair_operand;
 
 
