@@ -1,4 +1,4 @@
-s32 func_80036250();
+s32 copyGameStringToAscii();
 s32 copyString();
 extern char D_800AF8B0[];
 extern char D_800AF8B4[];
@@ -33,7 +33,7 @@ extern char padSecondaryIndex[];
       bufCursor = slotBuf + recordIdx;
       loop_goto_1:
       {
- do { do { do { do { do { do {  } while (0); } while (0); } while (0); } while (0); } while (0); do { do { do { if (slotBuf[recordIdx] != 0) { recordTable = D_800AF8B0; recordBase = ((recordIdx << 5) + recordTable); recordPtr = slotBase + recordBase; func_80036250(recordPtr + 0xE, nameBuf); func_80036250(recordPtr + 0xA, timeValuePtr); copyString(entryList + (((*((u16 *) (((char *) entryList) + 0x40))) * 0x16) + 0x62), nameBuf); copyString(entryList + (((*((u16 *) (((char *) entryList) + 0x40))) * 4) + 0x1C2), timeValuePtr); ; *((s32 *) (((*((u16 *) (((char *) entryList) + 0x40))) * 4) + entryList)) = *((s32 *) (D_800AF8B4 + ((recordIdx << 5) + slotBase))); *((u16 *) (((char *) (((*((u16 *) (((char *) entryList) + 0x40))) * 2) + entryList)) + 0x42)) = (u16) (*((u16 *) (D_800AF8B8 + ((recordIdx << 5) + slotBase)))); *((u16 *) (((char *) entryList) + 0x40)) += 1; } } while (0); } while (0); } while (0); do { do { do { recordIdx += 1; } while (0); } while (0); } while (0); } while (0);
+ do { do { do { do { do { do {  } while (0); } while (0); } while (0); } while (0); } while (0); do { do { do { if (slotBuf[recordIdx] != 0) { recordTable = D_800AF8B0; recordBase = ((recordIdx << 5) + recordTable); recordPtr = slotBase + recordBase; copyGameStringToAscii(recordPtr + 0xE, nameBuf); copyGameStringToAscii(recordPtr + 0xA, timeValuePtr); copyString(entryList + (((*((u16 *) (((char *) entryList) + 0x40))) * 0x16) + 0x62), nameBuf); copyString(entryList + (((*((u16 *) (((char *) entryList) + 0x40))) * 4) + 0x1C2), timeValuePtr); ; *((s32 *) (((*((u16 *) (((char *) entryList) + 0x40))) * 4) + entryList)) = *((s32 *) (D_800AF8B4 + ((recordIdx << 5) + slotBase))); *((u16 *) (((char *) (((*((u16 *) (((char *) entryList) + 0x40))) * 2) + entryList)) + 0x42)) = (u16) (*((u16 *) (D_800AF8B8 + ((recordIdx << 5) + slotBase)))); *((u16 *) (((char *) entryList) + 0x40)) += 1; } } while (0); } while (0); } while (0); do { do { do { recordIdx += 1; } while (0); } while (0); } while (0); } while (0);
         bufCursor = slotBuf + recordIdx;
       }
 

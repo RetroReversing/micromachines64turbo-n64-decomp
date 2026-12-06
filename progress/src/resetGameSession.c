@@ -16,7 +16,7 @@ M2C_UNK setSoundCue(M2C_UNK, M2C_UNK, M2C_UNK);   /* extern */
 M2C_UNK func_8002C3A0();                            /* extern */
 M2C_UNK func_8002F6E0();                            /* extern */
 M2C_UNK func_8002FB70();                            /* extern */
-M2C_UNK func_8002FC0C();                            /* extern */
+M2C_UNK resetSlotFadeState();                            /* extern */
 M2C_UNK func_80030D40();                            /* extern */
 M2C_UNK releaseCurrentGroupSlot();                            /* extern */
 M2C_UNK func_800316C4();                            /* extern */
@@ -117,7 +117,7 @@ void resetGameSession(void) {
     func_8002C3A0();
     func_80031970();
     func_80031DA8(1);
-    func_8002FC0C();
+    resetSlotFadeState();
     func_80030D40();
     initSlotDataPool();
     func_80044A40();

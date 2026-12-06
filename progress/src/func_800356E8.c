@@ -1,4 +1,4 @@
-void func_80036250(u8 *, s8 *);
+void copyGameStringToAscii(u8 *, s8 *);
 void setTextDrawParams(s8, s8, s8, s8, u8, u8, u8);
 void func_8004CA54(u8, u8, u8, s32);
 s32 addFormattedTextEntry(s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s8 *);
@@ -34,9 +34,9 @@ s32 func_800356E8(void) {
         if (sp2C == D_800AF8A0) { func_8004CA54(D_80093B7D, D_80093B7D, D_80093B7D, 0xFF); }
         else { func_8004CA54(0x80, 0x80, 0x80, 0xFF); }
         if (D_800B00C8[D_80093B74][sp2C] == 0) {
-            func_80036250((u8 *)((u8 *)D_800AF8B0 + (D_80093B74 * 512) + (sp2C * 32) + 0xE), sp38);
+            copyGameStringToAscii((u8 *)((u8 *)D_800AF8B0 + (D_80093B74 * 512) + (sp2C * 32) + 0xE), sp38);
             sp50[0] = 0;
-            func_80036250((u8 *)((u8 *)D_800AF8B0 + (D_80093B74 * 512) + (sp2C * 32) + 0xA), sp50);
+            copyGameStringToAscii((u8 *)((u8 *)D_800AF8B0 + (D_80093B74 * 512) + (sp2C * 32) + 0xA), sp50);
             addFormattedTextEntry(D_800261D8, 0x19, (s16) ((sp28 * 12) + 0x34), 0, 0, 0, sp2C + 1, 0, 0, NULL);
             addFormattedTextEntry(D_800261DC, 0x28, (s16) ((sp28 * 12) + 0x34), 0, 0, 0, 0U, 0, 0, sp38);
             addFormattedTextEntry(D_800261DC, 0xC8, (s16) ((sp28 * 12) + 0x34), 0, 0, 0, 0U, 0, 0, sp50);

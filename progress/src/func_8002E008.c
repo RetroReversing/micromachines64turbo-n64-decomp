@@ -36,7 +36,7 @@ s32 updateMenuCursorInput();
 s32 copyRacerResultsToState();
 s32 func_8002FB70();
 s32 func_8002FBA4();
-s32 func_8002FC0C();
+s32 resetSlotFadeState();
 s32 func_800307D8();
 s32 updateSlotFadeLevels();
 s32 loadAssetSegments();
@@ -182,7 +182,7 @@ for (;;)
         func_80031970();
         loadOverlaySegments();
         func_80031DA8(0);
-        func_8002FC0C();
+        resetSlotFadeState();
         initSegmentTable();
         func_8003155C(segmentTable);
         func_80031594();
@@ -196,7 +196,7 @@ for (;;)
             func_80044618();
             loadBootAssets();
             func_80031DA8(0);
-            func_8002FC0C();
+            resetSlotFadeState();
             initSegmentTable();
             func_80031970();
             loadAssetSegments();
@@ -346,7 +346,7 @@ else
             var_s1 = 0xC;
             func_8002FB70();
             initSegmentTable();
-            func_8002FC0C();
+            resetSlotFadeState();
             func_80031970();
             initAssetHeap();
             setupRaceStart(D_800932B7);

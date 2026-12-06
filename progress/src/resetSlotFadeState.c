@@ -10,16 +10,16 @@ extern char slotFadeEnabled[];
 extern char slotFadeObjectIds[];
 extern s32 slotFadeFrame;
 
-void func_8002FC0C(void) {
-    s32 var_v1;
+/* Clears all slot fade entries (enabled flags and object ids), resets the fade frame and direction, and re-arms the fade system. */ void resetSlotFadeState(void) {
+    s32 i;
 
     func_80031D70();
-    var_v1 = 0;
+    i = 0;
     do {
-        *(slotFadeEnabled + var_v1) = 0;
-        *(s32 *)((var_v1 * 4) + slotFadeObjectIds) = 0;
-        var_v1 += 1;
-    } while (var_v1 < 0x18);
+        *(slotFadeEnabled + i) = 0;
+        *(s32 *)((i * 4) + slotFadeObjectIds) = 0;
+        i += 1;
+    } while (i < 0x18);
     D_800936D8 = 1;
     slotFadeFrame = 0;
     slotFadeActive = 0;

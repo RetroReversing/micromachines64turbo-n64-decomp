@@ -1,6 +1,6 @@
 s32 dmaRomToRam();
 s32 loadAssetSegmentPair();
-s32 func_8002FC0C();
+s32 resetSlotFadeState();
 s32 loadSecondaryAssetSegments();
 s32 loadOverlaySegments();
 s32 func_80041734();
@@ -24,7 +24,7 @@ inline static s32 inline_fn()
   s32 alignMask;
   alignMask = -8;
   heapPtr = gHeapBase;
-  func_8002FC0C();
+  resetSlotFadeState();
   loadOverlaySegments();
   segmentCRamBase = (s32 *) heapPtr;
   heapPtr += 0x47B8;

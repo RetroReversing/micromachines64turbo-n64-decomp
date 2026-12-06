@@ -1,4 +1,4 @@
-/* identical to func_80036250 (matched), with its names changed by decompdecomp */
+/* identical to copyGameStringToAscii (matched), with its names changed by decompdecomp */
 s8 charToFontGlyph(u8);
 void func_8003646C(u8 *arg0, s8 *arg1) {
     if (arg0 != NULL) {
