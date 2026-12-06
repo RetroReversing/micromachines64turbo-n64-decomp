@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80030A40(s16);                         /* extern */
 M2C_UNK func_80052ECC(void *);                      /* extern */
-M2C_UNK func_80068BF8(s32);                         /* extern */
-M2C_UNK func_8006D748(s32);                         /* extern */
+M2C_UNK recycleListNode(s32);                         /* extern */
+M2C_UNK freeEffectSlot(s32);                         /* extern */
 
 void func_800552EC(void *arg0) {
     func_80030A40(M2C_FIELD(arg0, s16 *, 0x17A));
-    func_80068BF8(M2C_FIELD(arg0, s32 *, 0x168));
-    func_8006D748(M2C_FIELD(arg0, s32 *, 0x16C));
+    recycleListNode(M2C_FIELD(arg0, s32 *, 0x168));
+    freeEffectSlot(M2C_FIELD(arg0, s32 *, 0x16C));
     M2C_FIELD(arg0, s16 *, 0x160) = 0;
     func_80052ECC(arg0);
 }

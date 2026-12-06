@@ -4,7 +4,7 @@ typedef struct Node {
 extern Node *D_800BDB90;
 extern Node *D_800BDB94;
 
-void func_80068BF8(Node *arg0) {
+void recycleListNode(Node *arg0) {
     Node *cur;
 
     if (arg0 != NULL) {

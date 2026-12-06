@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 extern s16 D_800C2F48;
 extern s32 effectSpawnLimit;
 
-void func_8006D748(void *arg0) {
+void freeEffectSlot(void *arg0) {
     s16 temp_v0;
 
     if (arg0 != NULL) {

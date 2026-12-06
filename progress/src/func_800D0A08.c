@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8006D748(void *);                      /* extern */
+M2C_UNK freeEffectSlot(void *);                      /* extern */
 M2C_UNK func_8006EA0C(void *, s32);                 /* extern */
 M2C_UNK func_8006EA2C(void *, s32, s32, M2C_UNK);   /* extern */
 M2C_UNK freeObjectNode(void *);                      /* extern */
@@ -42,6 +42,6 @@ void func_800D0A08(void *arg0) {
     M2C_FIELD(temp_s1, u16 *, 0xC) = (u16) (M2C_FIELD(temp_s1, u16 *, 0xC) + 0x46);
     if (temp_v0_s16 == 0x1E) {
         freeObjectNode(arg0);
-        func_8006D748(temp_s1);
+        freeEffectSlot(temp_s1);
     }
 }

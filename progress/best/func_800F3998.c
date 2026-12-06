@@ -34,7 +34,7 @@ s32 updatePadInput();
 s32 getPadPressedBits();
 s32 func_800685BC();
 s32 clearMenuPickSlots();
-s32 func_8006D748();
+s32 freeEffectSlot();
 u8 updateMenuTransition();
 s32 func_800EA940();
 s32 refreshRaceHudState();
@@ -496,7 +496,7 @@ switch_1_19:
                         typedef struct { s32 words[4]; } ResultSlot;
                         M2C_FIELD(temp_v0_4, ResultSlot *, 0x2980) = M2C_FIELD(gameState, ResultSlot *, 0x2980);
                     }
-                    func_8006D748(M2C_FIELD(raceHudBase, s32 *, 0x390));
+                    freeEffectSlot(M2C_FIELD(raceHudBase, s32 *, 0x390));
                     func_800EBABC();
                     func_800FEE80_code_800F784C();
                     M2C_FIELD(raceHudBase, s32 *, 0x368) = getRacerName(0);
@@ -567,7 +567,7 @@ block_153:
                     do {
                         temp_a0_3 = M2C_FIELD((raceHudBase + (var_s0_7 << 7)), s32 *, 0x390);
                         var_s0_7 += 1;
-                        func_8006D748(temp_a0_3);
+                        freeEffectSlot(temp_a0_3);
                     } while (var_s0_7 < raceObjectCount);
                 }
             }

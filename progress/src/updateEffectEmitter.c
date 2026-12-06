@@ -1,5 +1,5 @@
 extern void freeObject(void *);
-extern void func_80068BF8(void *);
+extern void recycleListNode(void *);
 extern void func_80038B7C(void *);
 extern void func_80038B58(void *);
 extern void func_800603A8(s16, s16, s16, s32);
@@ -31,7 +31,7 @@ extern s32 spawnEffectParticle(void *, void *, s16, u8);
                 }
             } while (slotIndex < *(s16 *)((char *)arg0 + 0x1C0));
         }
-        func_80068BF8(*(void **)((char *)arg0 + 0x1B8));
+        recycleListNode(*(void **)((char *)arg0 + 0x1B8));
         *(s16 *)((char *)arg0 + 0x160) = 0;
         *(u8 *)((char *)arg0 + 0x9D) = 0;
         *(s32 *)((char *)arg0 + 0x84) = 0;
@@ -70,7 +70,7 @@ extern s32 spawnEffectParticle(void *, void *, s16, u8);
     tickCount = *(u16 *)((char *)arg0 + 0x1BE) + 1;
     *(u16 *)((char *)arg0 + 0x1BE) = tickCount;
     if ((s16)tickCount == 0x35) {
-        func_80068BF8(*(void **)((char *)arg0 + 0x1B8));
+        recycleListNode(*(void **)((char *)arg0 + 0x1B8));
         *(s16 *)((char *)arg0 + 0x222) = 0x9C4;
         *(s16 *)((char *)arg0 + 0x160) = 0;
         *(u8 *)((char *)arg0 + 0x9D) = 0;

@@ -12,12 +12,12 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80068BF8(s32);                         /* extern */
+M2C_UNK recycleListNode(s32);                         /* extern */
 M2C_UNK func_8006F14C(void *);                      /* extern */
 
 void func_80070508(void *arg0) {
     M2C_FIELD(arg0, s8 *, 0x24C) = 0;
     M2C_FIELD(arg0, s16 *, 0x24A) = 0;
-    func_80068BF8(M2C_FIELD(arg0, s32 *, 0x25C));
+    recycleListNode(M2C_FIELD(arg0, s32 *, 0x25C));
     func_8006F14C(arg0);
 }

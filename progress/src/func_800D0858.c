@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK swapRacerDoubleBuffer(void *);
-M2C_UNK func_8006D748(void *);
+M2C_UNK freeEffectSlot(void *);
 M2C_UNK freeObjectNode(void *);
 M2C_UNK spawnRandomDebris(void *, void *);
 
@@ -45,7 +45,7 @@ void func_800D0858(void *arg0) {
     }
     if (temp_s3 == 0x1E) {
         freeObjectNode(arg0);
-        func_8006D748(temp_s0);
+        freeEffectSlot(temp_s0);
         M2C_FIELD(temp_s1, u8 *, 0x9F) = 0;
     }
 }

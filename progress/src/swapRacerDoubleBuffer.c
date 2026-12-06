@@ -4,7 +4,7 @@ s32 loadAssetRecordBlock();
 s32 func_80044A68();
 s32 releaseSlot();
 s16 spawnSceneObject();
-s32 func_8006D748();
+s32 freeEffectSlot();
 s32 spawnTableEffect();
 extern s32 raceObjectCount;
 extern char secondarySlotIds[];
@@ -52,7 +52,7 @@ extern char raceObjects[];
     } else {
         (*(s16 *)((s8 *)racer + 0x92)) = -1;
     }
-    func_8006D748((*(s32 *)((s8 *)racer + 0xEC)));
+    freeEffectSlot((*(s32 *)((s8 *)racer + 0xEC)));
     bankBufferIdPtr = (newBank * 2) + slotAssetIds;
     (*(s32 *)((s8 *)racer + 0xEC)) = spawnTableEffect(*bankBufferIdPtr, 0x4B, 0x4B);
     (*(s16 *)((s8 *)racer + 0x11E)) = newBank;

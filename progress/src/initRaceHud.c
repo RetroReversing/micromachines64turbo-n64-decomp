@@ -20,7 +20,7 @@ M2C_UNK func_80043E4C();                            /* extern */
 M2C_UNK loadRacerAssetBuffers();                            /* extern */
 M2C_UNK startMenuAnim(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
 M2C_UNK clearMenuPickSlots(void *);                      /* extern */
-M2C_UNK func_8006D748(s32);                         /* extern */
+M2C_UNK freeEffectSlot(s32);                         /* extern */
 M2C_UNK func_800EB9F4(void *, M2C_UNK, u8);         /* extern */
 extern void *gameState;
 extern u8 D_80096A10[];
@@ -48,8 +48,8 @@ void initRaceHud(void) {
     startMenuAnim(raceHudBase + 0x31B, 2, 0xF, 0, 0, 0, 1);
     startMenuAnim(raceHudBase + 0x31D, 2, 0xF, 0, 0x140, 0, 1);
     startMenuAnim(raceHudBase + 0x31C, 0, 1, 0, 0x140, 0x140, 0);
-    func_8006D748(M2C_FIELD(raceHudBase, s32 *, 0x410));
-    func_8006D748(M2C_FIELD(raceHudBase, s32 *, 0x390));
+    freeEffectSlot(M2C_FIELD(raceHudBase, s32 *, 0x410));
+    freeEffectSlot(M2C_FIELD(raceHudBase, s32 *, 0x390));
     M2C_FIELD(&D_802082DE, s16 *, 0) = (s16) *(D_80096A10 + hudIndex);
     M2C_FIELD(&D_802082DE, s16 *, 0x270) = (s16) *(D_80096A10 + hudIndex);
     M2C_FIELD(&D_802082DE, s16 *, -0x18) = 0;

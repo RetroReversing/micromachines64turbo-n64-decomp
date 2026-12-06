@@ -16,7 +16,7 @@ s32 findNearestObjectHit(void *, void *);              /* extern */
 s32 func_8003E854(void *);                      /* extern */
 s32 placeRacersOnGrid();                            /* extern */
 s32 pollRaceStartGate(void *);                          /* extern */
-s32 func_80068BF8(void *);                      /* extern */
+s32 recycleListNode(void *);                      /* extern */
 s32 func_800D07F8(s32, s32 *, s16);     /* extern */
 s32 func_800E4640(s32 *, s32, s32, s32);    /* extern */
 extern s32 raceMode;
@@ -49,7 +49,7 @@ extern s32 func_80054B20;
     } else {
         phaseValue = (s16) (*(u16 *)((s8 *)racer + 0x16E));
         if (phaseValue == 2) {
-            func_80068BF8((*(s32 **)((s8 *)racer + 0x168)));
+            recycleListNode((*(s32 **)((s8 *)racer + 0x168)));
         } else if (phaseValue == 1) {
             if ((*(s16 *)((s8 *)racer + 0x216)) == currentRacerIndex) {
                 (*(u16 *)((s8 *)racer + 0xCE)) = (u16) ((*(u16 *)((s8 *)racer + 0xCE)) + 1);
