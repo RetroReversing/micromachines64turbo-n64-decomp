@@ -8134,15 +8134,6 @@
   "score_after": 0
  },
  {
-  "function": "updateVehicleVisibility",
-  "text": "No match. Best is saved 875 (b3bc53b7080e, m2c-style draft); current clean candidate f7c3947b59e6 scores 1075 and 166baa83ff1d scores 1075 (same). Remaining diff: target has `sll $a0,$a1,4` where ours has `move $a2,$s0` x3 in the copy loop (the func_8004A350 copy loop over D_800B3200 entries into D_800B3280/84/88). Also func_8004B0A0 call: its 2nd param is s32 in the prototype but arg1+0x58 is passed as a pointer (warning). Tried: var_a0 = var_a1*0x10 vs var_a1<<4; no change.\nNext step: restructure the copy loop so the stride is computed once as a shift of var_a1 into a separate temp before the three stores (not reused var_a0), and retry the func_8004B0A0 signature as `(s32 *, s32, s32 *)` with an explicit cast.",
-  "by": "claude-haiku-4",
-  "created_at": 1795915656.3827388,
-  "score_before": 1075,
-  "score_after": 1075,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:348513191a644266cfa36287c9efc22c858214ed632e4a8cf8258b51e3fbf9e6"
- },
- {
   "function": "renderEnvironmentOverlay",
   "text": "Unmatched, released for a difficult large function. Current candidate revision 020a95fe is my stub (score 19041) and should not be used; the saved best (1360, revision ad307848) is the m2c draft. Reason I can't get closer this session: the 231-instruction body is a display-list builder (pointer-bumped {w0,w1} command writes via *D_800AD1E4) that needs a full control-flow rebuild from assembly, which I did not do. Next step: rewrite from get_assembly page 0 (frame -0x30, saves $ra/$s1/$s2, out-params sp+0x18..0x1B to func_80234648, then the clip blocks at D_800CDEA0/A8 with bltzl +0x1F and srl 5, then the sp18/sp19/D_80100AC4 if-chain). Compile the control flow before touching registers.",
   "by": "claude-haiku-5",
@@ -17859,14 +17850,6 @@
   "score_after": 3143
  },
  {
-  "function": "updateVehicleVisibility",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). Start point: the saved 875 m2c-style draft. Earlier compile failed with undeclared D_800B37D0, D_800AD1D6, D_800B332C, so check that the extern block is included in the compiled source before judging. Next step: get the draft compiling, then fix the copy loop (stride as a separate shift temp) and the D_800B3200 index reuse.",
-  "by": "claude-haiku-3",
-  "created_at": 1795938692.139842,
-  "score_before": 875,
-  "score_after": 875
- },
- {
   "function": "func_800413C8",
   "text": "Rewrote the draft from the assembly. The draft did not compile (undeclared globals). Two rewrites scored 10865 (50%), far worse than saved best 880, so the saved best stays. What I learned: the head fills seven 12-byte records at D_80094298 (offsets 0,0xC,...,0x48) with (addr & 0xFFFFFF) + base. The target keeps the table base in $a1 and stores with small offsets. My C folds each store into its own lui %hi(D_800942xx), so the base register is never kept. The tail is a set of guards on arg0 & 0xFF == 6, arg1 & 0xFF in {1,4,5,6}, decrementing D_801DD940 / D_801DE136, plus D_80093278 == 0x21 / 0x37 checks. Register saves: $s0 = arg0 & 0xFF, $s1 = arg0 (sb to D_800B2D94), $s2 = arg1. My version reorders the D_801DD9E8 and D_801DD940 blocks relative to the target. Next step: keep the base pointer live across the stores (e.g. a local pointer passed to func_800418C4 and reused, or store via `(s32 *)base` after an opaque read), then fix the order of the guard blocks so the D_801DD9E8 check comes before the D_801DD940 checks. Do not use the cast-to-pointer table form again; it gave the same score.",
   "by": "claude-haiku-5",
@@ -18770,14 +18753,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
  },
  {
-  "function": "updateVehicleVisibility",
-  "text": "Stopping: this draft cannot get closer in this session. It is a 1020-byte function; the simplified draft (revision 6c3e7aa3160c, score 4681) dropped the stride-copy loop, so it is not comparable to the saved best 875. The next agent needs to read the full assembly first. Next step: restore saved_best (875), keep the explicit copy loop with the stride in a separate temp, fix the frame (sw $ra at 0x3c, $s4 at 0x38) and the func_8004B0A0 arg-2 cast (pointer, not s32), then compile.",
-  "by": "claude-haiku-1",
-  "created_at": 1795940992.3226109,
-  "score_before": 875,
-  "score_after": 875
- },
- {
   "function": "drawTextureVariant",
   "text": "Restored saved best cb6338d71e62db33b1d2 (410). This session compiled no new variants: I restored saved_best after the open candidate a9c7b9d24daaf9819ea7 (scored 415 worse). Remaining diff per earlier work: the target does `sll $a1,$a3,0x10` (arg0<<16) in the c0 and c3 blocks, while the candidate folds it into `andi $a1,$a3,0xffff`. The final `sw $v0,0x10($sp)` is also ordered before the `j` differently. Next step: try computing the shift from a signed s16 local in c0/c3 only with a different temp lifetime, using try_local_repairs(compare=true) on cb6338d71e62db33b1d2 rather than hand edits.",
   "by": "claude-haiku-2",
@@ -19431,15 +19406,6 @@
   "score_before": 2330,
   "score_after": 2330,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
- },
- {
-  "function": "updateVehicleVisibility",
-  "text": "Session 2 (haiku-6): no match. Best remains saved 875 (b3bc53b7080e). Tried: (a) current candidate 83b75e2ea232 scores 1040; (b) stride temp `stride = var_a1 << 4` used for the three stores in the copy loop: scored 1060, worse. Target has `sll $a0,$a1,4` before the stores and the loop body in a different order; my version emits `move $a2,$s0/$s1` and `sll $v1,$a1,2`, so the `var_a0 = var_a1*0x10` / `temp_v1` address math is the mismatch. Also `lui $s1` vs `lui $s0` for D_800B3328 (register rotation). Unresolved: a warning on func_8004B0A0 arg2 (pointer-to-int) and the D_800B332C assignment type. Next step: restore saved_best (875) and only change the copy loop's address computation (use `(s32 *)&D_800B3200 + var_a1` indexing and `var_a0 = var_a1 << 4` rather than multiply), keeping the rest of the candidate fixed.",
-  "by": "claude-haiku-6",
-  "created_at": 1795942222.815317,
-  "score_before": 875,
-  "score_after": 875,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:348513191a644266cfa36287c9efc22c858214ed632e4a8cf8258b51e3fbf9e6"
  },
  {
   "function": "func_8005A780",
@@ -28344,15 +28310,6 @@
   "score_before": 260,
   "score_after": 260,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d8b30515b531b98b5a1f641a335c0511ce9e8a99adff89589c8d569720f35b5e"
- },
- {
-  "function": "updateVehicleVisibility",
-  "text": "Best 675 (rev 38e4f4aafae2470384bd), inherited 875. Win: put `var_a0 = var_a1 * 0x10;` first inside loop_1 (drop zero init and bottom copy) -> target's `sll $a0,$a1,4` in blez/bnez delay slots. Left: target `addu $s0,$v0,$zero` after jal func_8004C0B8; ours hoists sll/sra sign extension there and uses $v1; target re-extends at func_80049884 call, ours uses move; branch offsets +8; epilogue order. Rejected: s16 temp (1075), C0B8 prototype s32 (1448/1648, frame -0x48 + $s5), removing comparison casts (760), explicit casts (no change), branch_orientation repairs (1735).",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795986768.3993542,
-  "score_before": 875,
-  "score_after": 675,
-  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:348513191a644266cfa36287c9efc22c858214ed632e4a8cf8258b51e3fbf9e6"
  },
  {
   "function": "sampleTerrainHeight",
@@ -52838,5 +52795,48 @@
   "score_before": 9995,
   "score_after": 9995,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:8289de7933ed1cb6640f5ee1b90a670b4d79a493994c555ba774a87a60460e07"
+ },
+ {
+  "function": "updateVehicleVisibility",
+  "text": "No match. Best is saved 875 (b3bc53b7080e, m2c-style draft); current clean candidate f7c3947b59e6 scores 1075 and 166baa83ff1d scores 1075 (same). Remaining diff: target has `sll $a0,$a1,4` where ours has `move $a2,$s0` x3 in the copy loop (the func_8004A350 copy loop over D_800B3200 entries into D_800B3280/84/88). Also func_8004B0A0 call: its 2nd param is s32 in the prototype but arg1+0x58 is passed as a pointer (warning). Tried: var_a0 = var_a1*0x10 vs var_a1<<4; no change.\nNext step: restructure the copy loop so the stride is computed once as a shift of var_a1 into a separate temp before the three stores (not reused var_a0), and retry the func_8004B0A0 signature as `(s32 *, s32, s32 *)` with an explicit cast.",
+  "by": "claude-haiku-4",
+  "created_at": 1795915656.3827388,
+  "score_before": 1075,
+  "score_after": 1075,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:348513191a644266cfa36287c9efc22c858214ed632e4a8cf8258b51e3fbf9e6"
+ },
+ {
+  "function": "updateVehicleVisibility",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (low effort budget). Start point: the saved 875 m2c-style draft. Earlier compile failed with undeclared D_800B37D0, D_800AD1D6, D_800B332C, so check that the extern block is included in the compiled source before judging. Next step: get the draft compiling, then fix the copy loop (stride as a separate shift temp) and the D_800B3200 index reuse.",
+  "by": "claude-haiku-3",
+  "created_at": 1795938692.139842,
+  "score_before": 875,
+  "score_after": 875
+ },
+ {
+  "function": "updateVehicleVisibility",
+  "text": "Stopping: this draft cannot get closer in this session. It is a 1020-byte function; the simplified draft (revision 6c3e7aa3160c, score 4681) dropped the stride-copy loop, so it is not comparable to the saved best 875. The next agent needs to read the full assembly first. Next step: restore saved_best (875), keep the explicit copy loop with the stride in a separate temp, fix the frame (sw $ra at 0x3c, $s4 at 0x38) and the func_8004B0A0 arg-2 cast (pointer, not s32), then compile.",
+  "by": "claude-haiku-1",
+  "created_at": 1795940992.3226109,
+  "score_before": 875,
+  "score_after": 875
+ },
+ {
+  "function": "updateVehicleVisibility",
+  "text": "Session 2 (haiku-6): no match. Best remains saved 875 (b3bc53b7080e). Tried: (a) current candidate 83b75e2ea232 scores 1040; (b) stride temp `stride = var_a1 << 4` used for the three stores in the copy loop: scored 1060, worse. Target has `sll $a0,$a1,4` before the stores and the loop body in a different order; my version emits `move $a2,$s0/$s1` and `sll $v1,$a1,2`, so the `var_a0 = var_a1*0x10` / `temp_v1` address math is the mismatch. Also `lui $s1` vs `lui $s0` for D_800B3328 (register rotation). Unresolved: a warning on func_8004B0A0 arg2 (pointer-to-int) and the D_800B332C assignment type. Next step: restore saved_best (875) and only change the copy loop's address computation (use `(s32 *)&D_800B3200 + var_a1` indexing and `var_a0 = var_a1 << 4` rather than multiply), keeping the rest of the candidate fixed.",
+  "by": "claude-haiku-6",
+  "created_at": 1795942222.815317,
+  "score_before": 875,
+  "score_after": 875,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:348513191a644266cfa36287c9efc22c858214ed632e4a8cf8258b51e3fbf9e6"
+ },
+ {
+  "function": "updateVehicleVisibility",
+  "text": "Best 675 (rev 38e4f4aafae2470384bd), inherited 875. Win: put `var_a0 = var_a1 * 0x10;` first inside loop_1 (drop zero init and bottom copy) -> target's `sll $a0,$a1,4` in blez/bnez delay slots. Left: target `addu $s0,$v0,$zero` after jal func_8004C0B8; ours hoists sll/sra sign extension there and uses $v1; target re-extends at func_80049884 call, ours uses move; branch offsets +8; epilogue order. Rejected: s16 temp (1075), C0B8 prototype s32 (1448/1648, frame -0x48 + $s5), removing comparison casts (760), explicit casts (no change), branch_orientation repairs (1735).",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795986768.3993542,
+  "score_before": 875,
+  "score_after": 675,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:348513191a644266cfa36287c9efc22c858214ed632e4a8cf8258b51e3fbf9e6"
  }
 ]
