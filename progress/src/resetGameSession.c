@@ -49,7 +49,7 @@ M2C_UNK initRaceStage(s32);                         /* extern */
 M2C_UNK snapshotRaceHudEntries();                            /* extern */
 M2C_UNK func_8006D5FC();                            /* extern */
 M2C_UNK func_8006D630();                            /* extern */
-M2C_UNK func_800CE950();                            /* extern */
+M2C_UNK initObjectNodePool();                            /* extern */
 M2C_UNK func_800CEDE0();                            /* extern */
 M2C_UNK func_800D1A14(s32);                         /* extern */
 M2C_UNK setSessionTimers(s32);                         /* extern */
@@ -132,7 +132,7 @@ void resetGameSession(void) {
     func_8012D944();
     func_80067230();
     scanObjectGrids();
-    func_800CE950();
+    initObjectNodePool();
     initResourceSlotTable();
     func_80044A90();
     initObjectPoolsAndMarkers();
