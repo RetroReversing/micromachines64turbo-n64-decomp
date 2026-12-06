@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 u32 lcgRandomMod(M2C_UNK);                         /* extern */
 s32 func_8006D79C(void *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
-void *func_800D55A4();                              /* extern */
-extern s32 D_800C40E4;
+void *allocObjectNode();                              /* extern */
+extern s32 effectSpawnLimit;
 extern M2C_UNK D_8010FB18;
 
 /* Clears the shared effect parameter block, then spawns one debris effect at arg0 with randomised velocity plus arg1's offset, if the effect pool has a free slot. */ void spawnRandomDebris(void *arg0, void *arg1) {
@@ -24,8 +24,8 @@ extern M2C_UNK D_8010FB18;
     M2C_FIELD(&D_8010FB18, s16 *, 0) = 0;
     M2C_FIELD(&D_8010FB18, s16 *, 2) = 0;
     M2C_FIELD(&D_8010FB18, s16 *, 4) = 0;
-    if (D_800C40E4 > 0) {
-        effect = func_800D55A4();
+    if (effectSpawnLimit > 0) {
+        effect = allocObjectNode();
         if (effect != NULL) {
             M2C_FIELD(effect, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) << 8);
             M2C_FIELD(effect, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) << 8);

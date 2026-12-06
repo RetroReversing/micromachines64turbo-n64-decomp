@@ -3,11 +3,11 @@ s32 startMenuAnim(void *, s32, s32, s32, s32, s32, s32);
 s32 startMenuTransition(s32, s32);
 s32 func_8023CA24_code_8022EED0(s16);
 extern s32 gameState;
-extern s16 D_80096B10;
+extern s16 localPlayerSlot;
 extern u8 slotTable[];
 extern u32 D_800BC0E4;
 extern s32 D_800BC123;
-extern u8 D_800BC125;
+extern u8 itemHudState;
 extern s32 D_80247B90;
 extern s32 objectBobAmount;
 inline static s8 *inline_fn(s8 *arg0)
@@ -42,8 +42,8 @@ inline static int inline_fn2(s32 arg0, s32 arg1)
     }
     while (0);
     gameStatePtr = (u8 *) gameState;
-    rowPtr = gameStatePtr + (D_80096B10 << 4);
-    visibleCountPtr = &D_800BC125;
+    rowPtr = gameStatePtr + (localPlayerSlot << 4);
+    visibleCountPtr = &itemHudState;
     visibleIndexList = (s16 *) &D_800BC0E4;
     entryOffset = entryIndex * 2;
     do

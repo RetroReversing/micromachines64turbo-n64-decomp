@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *func_80068E88();                              /* extern */
-void *func_800D6824(M2C_UNK, s32, M2C_UNK, M2C_UNK); /* extern */
+void *spawnTrackMarker(M2C_UNK, s32, M2C_UNK, M2C_UNK); /* extern */
 
 void startSoundTrigger(s16 arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *temp_v0;
 
     do { temp_v0 = func_80068E88(); } while (0);
     if (temp_v0 != NULL) {
-        M2C_FIELD(temp_v0, M2C_UNK **, 4) = func_800D6824(arg1, arg0 & 0xFFFF, arg2, arg3);
+        M2C_FIELD(temp_v0, M2C_UNK **, 4) = spawnTrackMarker(arg1, arg0 & 0xFFFF, arg2, arg3);
         do { M2C_FIELD(temp_v0, s16 *, 0) = arg0; } while (0);
         do { M2C_FIELD(temp_v0, s16 *, 8) = -1; } while (0);
         do { M2C_FIELD(temp_v0, s16 *, 0xA) = -1; } while (0);

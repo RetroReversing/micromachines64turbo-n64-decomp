@@ -24,7 +24,7 @@ s32 loadRacerAssetBuffers();
 
 extern s32 raceObjectCount;
 extern u8 *gameState;
-extern s16 D_80096B10;
+extern s16 localPlayerSlot;
 extern s32 gNodeTableCount;
 extern s16 D_802082C6;
 extern Byte8 D_8022E88C;
@@ -48,7 +48,7 @@ void func_8023CA24_code_8022EED0(s32 arg0)
     func_80041E88(arg0, 3);
     {
         u8 *base = gameState;
-        u8 *p1 = base + D_80096B10 * 0x10;
+        u8 *p1 = base + localPlayerSlot * 0x10;
         temp_s0 = p1[0x298A];
         {
             s32 addend = temp_s0 * 0x510;

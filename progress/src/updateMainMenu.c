@@ -7,7 +7,7 @@ extern void startMenuTransition(s32,s32);
 extern s32 getPadHeldButtons(void),getPadPressedBits(void);
 extern u8 mainMenuState,menuAnimIds[];
 extern u8 *gameState;
-extern s16 D_80096B10;
+extern s16 localPlayerSlot;
 extern u32 menuCursor;
 extern s32 menuTransitionIndex,prevPadPressed;
 extern s8 D_80125590,D_80125591,D_80125592;
@@ -60,16 +60,16 @@ s32 updateMainMenu(void) {
   {
    u8 *p;
    u8 n;
-  case 0: D_80096B10=0; D_80125592=0; n=1; p=gameState; goto save7;
-  case 1: D_80096B10=0; D_80125592=0; gameState[0x70]=0; goto mode7;
-  case 2: D_80096B10=0; D_80125592=0; p=gameState; n=2;
+  case 0: localPlayerSlot=0; D_80125592=0; n=1; p=gameState; goto save7;
+  case 1: localPlayerSlot=0; D_80125592=0; gameState[0x70]=0; goto mode7;
+  case 2: localPlayerSlot=0; D_80125592=0; p=gameState; n=2;
   save7: p[0x70]=n;
   }
   mode7: menuTransitionIndex=7; runMenuTransition(7); break;
-  case 3: D_80096B10=0; D_80125591=2; goto mode5;
-  case 4: D_80096B10=0; D_80125591=3;
+  case 3: localPlayerSlot=0; D_80125591=2; goto mode5;
+  case 4: localPlayerSlot=0; D_80125591=3;
   mode5: menuTransitionIndex=5; runMenuTransition(5); break;
-  case 5: D_80096B10=0; D_80125590=1; menuTransitionIndex=4; runMenuTransition(4); break;
+  case 5: localPlayerSlot=0; D_80125590=1; menuTransitionIndex=4; runMenuTransition(4); break;
   case 6: return 1;
   }
   break;

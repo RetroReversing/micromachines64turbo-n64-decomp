@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s16 func_800302A4(s16, M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
-void *func_800D55A4();                              /* extern */
+void *allocObjectNode();                              /* extern */
 M2C_UNK steerToTrackMarker(void *);                      /* extern */
 extern s16 D_800936DA;
 
@@ -21,7 +21,7 @@ void *func_800D8498(s32 arg0, s16 arg1, s16 arg2, s8 arg3) {
     void *var_s0;
 
     if (arg0 != 0) {
-        var_s0 = func_800D55A4();
+        var_s0 = allocObjectNode();
         if (var_s0 != NULL) {
             M2C_FIELD(var_s0, s16 *, 0x80) = arg1;
             M2C_FIELD(var_s0, s16 *, 0x82) = arg1;

@@ -15,15 +15,15 @@ typedef s32 M2C_UNK32;
 s32 fixedSin12(s16);                             /* extern */
 s32 fixedCos12(s16);                             /* extern */
 s32 func_8006D79C(s32, s16 *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
-void *func_800D55A4();                              /* extern */
-extern s32 D_800C40E4;
+void *allocObjectNode();                              /* extern */
+extern s32 effectSpawnLimit;
 
 s32 func_800D950C(s32 arg0, void *arg1) {
     s16 sp30[3];
     void *temp_v0;
 
-    if (D_800C40E4 > 0) {
-        temp_v0 = func_800D55A4();
+    if (effectSpawnLimit > 0) {
+        temp_v0 = allocObjectNode();
         if (temp_v0 != NULL) {
             M2C_FIELD(temp_v0, s16 *, 0x46) = 0x19;
             sp30[0] = (s16) (fixedSin12(M2C_FIELD(arg1, s16 *, 4)) / 4);

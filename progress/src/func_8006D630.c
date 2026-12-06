@@ -1,7 +1,7 @@
 extern s16 D_800C2F48;
 extern char D_800C2F6A[];
 extern char D_800C2F6C[];
-extern s32 D_800C40E4;
+extern s32 effectSpawnLimit;
 
 void func_8006D630(void) {
     s32 var_v1;
@@ -16,6 +16,6 @@ void func_8006D630(void) {
         *(u16 *)(D_800C2F6C + temp) = var_v1;
         var_v1 += 1;
     } while (var_v1 < 0x96);
-    D_800C40E4 = 0x96;
+    effectSpawnLimit = 0x96;
     D_800C2F48 = 0;
 }

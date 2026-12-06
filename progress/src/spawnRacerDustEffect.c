@@ -1,8 +1,8 @@
 s32 fixedSin12(s32);
 s32 fixedCos12(s32);
 s32 func_8006D79C(void *, void *, s16, s16, s32, s32, s32, s32, s32, s32, s32);
-void *func_800D55A4(void);
-extern s32 D_800C40E4;
+void *allocObjectNode(void);
+extern s32 effectSpawnLimit;
 extern s16 dustEffectVector[];
 extern s16 dustEffectHeading;
 
@@ -25,8 +25,8 @@ extern s16 dustEffectHeading;
     } else if (speedDivisor >= 0x11) {
         speedDivisor = 0x10;
     }
-    if (D_800C40E4 > 0) {
-        effect = func_800D55A4();
+    if (effectSpawnLimit > 0) {
+        effect = allocObjectNode();
         if (effect != NULL) {
             angle = heading;
             if (sideFlag & 0xFF) {

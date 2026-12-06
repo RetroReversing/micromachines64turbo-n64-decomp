@@ -7,7 +7,7 @@ typedef s32 M2C_UNK32;
 #define M2C_FIELD(expr, type_ptr, offset) (*(type_ptr)((s8 *)(expr) + (offset)))
 #define M2C_BITWISE(type, expr) ((type)(expr))
 #define M2C_ERROR(desc) (0)
-#define RECORD_INDEX(base) ({ s32 idxoff = D_80096B10*16; s32 idxaddr = (base) + idxoff; *(u8 *)(idxaddr + 0x298A); })
+#define RECORD_INDEX(base) ({ s32 idxoff = localPlayerSlot*16; s32 idxaddr = (base) + idxoff; *(u8 *)(idxaddr + 0x298A); })
 #define M2C_CARRY 0
 #define M2C_OVERFLOW(a) (0)
 #endif
@@ -23,7 +23,7 @@ s32 func_8022489C_code_80222D60();
 s32 drawMenuCursor();
 s32 func_80225034_code_80222D60();
 extern s32 gameState;
-extern s16 D_80096B10;
+extern s16 localPlayerSlot;
 extern u8 menuItems;
 extern char D_800BBBB0[];
 extern char D_800BBBD0[];

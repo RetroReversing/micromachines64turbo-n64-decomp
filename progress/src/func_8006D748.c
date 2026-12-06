@@ -13,14 +13,14 @@ typedef s32 M2C_UNK32;
 #endif
 
 extern s16 D_800C2F48;
-extern s32 D_800C40E4;
+extern s32 effectSpawnLimit;
 
 void func_8006D748(void *arg0) {
     s16 temp_v0;
 
     if (arg0 != NULL) {
         M2C_FIELD(arg0, s16 *, 0x1A) = -1;
-        D_800C40E4 += 1;
+        effectSpawnLimit += 1;
         temp_v0 = M2C_FIELD(arg0, s16 *, 0x1C);
         if (temp_v0 < D_800C2F48) {
             D_800C2F48 = temp_v0;

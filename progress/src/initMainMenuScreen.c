@@ -20,7 +20,7 @@ M2C_UNK setHudText(s32, M2C_UNK, M2C_UNK);       /* extern */
 M2C_UNK startMenuTransition(M2C_UNK, M2C_UNK);            /* extern */
 s32 getHudString(M2C_UNK);                         /* extern */
 M2C_UNK func_802248D4_code_80222D60(M2C_UNK *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
-extern s16 D_80096B10;
+extern s16 localPlayerSlot;
 extern M2C_UNK slotTable;
 extern M2C_UNK raceEndPanelLeft;
 extern u8 menuItems[];
@@ -41,7 +41,7 @@ extern M2C_UNK D_80125568;
     prevPadPressed = 0xFFFF;
     entryIndex = 0;
     func_8005991C();
-    D_80096B10 = 0;
+    localPlayerSlot = 0;
     copyString(&menuItemCursors, getHudString(0x23));
     copyString(&D_801254C8, getHudString(0x24));
     copyString(&D_801254F0, getHudString(0xD1));

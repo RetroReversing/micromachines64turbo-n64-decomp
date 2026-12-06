@@ -16,7 +16,7 @@ M2C_UNK func_8006D748(void *);                      /* extern */
 M2C_UNK func_8006EA0C(void *, s32);                 /* extern */
 M2C_UNK func_8006EA2C(void *, s32, s32, M2C_UNK);   /* extern */
 M2C_UNK freeObjectNode(void *);                      /* extern */
-M2C_UNK func_800D71B0(void *, void *);              /* extern */
+M2C_UNK spawnJitteredEffect(void *, void *);              /* extern */
 
 void func_800D0A08(void *arg0) {
     s32 temp_v0_s16;
@@ -30,7 +30,7 @@ void func_800D0A08(void *arg0) {
     temp_v0_s16 = (s16) temp_v0;
     temp_s0 = M2C_FIELD(arg0, M2C_UNK **, 0x10);
     if (M2C_FIELD(temp_s0, u8 *, 0x9B) != 0) {
-        func_800D71B0(temp_s0 + 0xD4, temp_s0);
+        spawnJitteredEffect(temp_s0 + 0xD4, temp_s0);
     }
     temp_s1 = M2C_FIELD(arg0, M2C_UNK **, 0x14);
     M2C_FIELD(temp_s1, u16 *, 0) = (u16) M2C_FIELD(temp_s0, u16 *, 0xD6);

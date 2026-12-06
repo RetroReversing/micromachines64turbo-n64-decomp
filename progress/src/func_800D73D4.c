@@ -16,12 +16,12 @@ extern f32 m2c_fbits;
 #endif
 
 u32 lcgRandomMod(u32); /* matched callee */
-void * func_800D55A4(void); /* matched callee */
+void * allocObjectNode(void); /* matched callee */
 void *func_800D73D4(void *arg0, void *arg1, s16 arg2, s8 arg3) {
     void *temp_v0;
     void *var_v0;
 
-    temp_v0 = func_800D55A4();
+    temp_v0 = allocObjectNode();
     var_v0 = NULL;
     if (temp_v0 != NULL) {
         M2C_FIELD(temp_v0, s32 *, 0) = (s32) M2C_FIELD(arg0, s32 *, 0);

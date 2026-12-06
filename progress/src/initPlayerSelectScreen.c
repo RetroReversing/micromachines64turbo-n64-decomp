@@ -7,7 +7,7 @@ s32 func_800E8F1C(void *);
 s32 getHudString(s16);
 s32 func_802248D4_code_80222D60(void *, s32, s8, s8, u8, u8, s32, s32, s32, s32);
 extern void *gameState;
-extern s16 D_80096B10;
+extern s16 localPlayerSlot;
 extern s32 raceEndPanelLeft;
 extern s32 menuItems;
 extern u8 menuPickedIds[];
@@ -39,7 +39,7 @@ extern s32 D_80228350_code_80222D60;
     func_802248D4_code_80222D60(&D_800BBDF8, (s32) &raceEndPanelImage, 3, 0, 0U, 0xAAU, 0x74, 0x58, 0x38, 0x18);
     textArg = (s32) gameState;
     {
-        s32 idx = (s32)D_80096B10 * 0x10;
+        s32 idx = (s32)localPlayerSlot * 0x10;
         s32 addr = textArg + idx;
         s32 prod = (*(u8 *)(addr + 0x298A) * 0x510);
         s32 withA8 = prod + 0xA8;

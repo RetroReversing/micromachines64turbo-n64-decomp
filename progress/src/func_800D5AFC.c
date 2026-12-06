@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_800D55A4();                              /* extern */
+void *allocObjectNode();                              /* extern */
 
 void *func_800D5AFC(void *arg0, void *arg1, void *arg2) {
     void *temp_v0;
     void *var_v0;
 
-    temp_v0 = func_800D55A4();
+    temp_v0 = allocObjectNode();
     var_v0 = NULL;
     if (temp_v0 != NULL) {
         M2C_FIELD(temp_v0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) << 8);

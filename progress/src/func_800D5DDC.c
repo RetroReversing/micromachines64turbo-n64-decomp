@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 func_8006D79C(void *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
-void *func_800D55A4();                              /* extern */
+void *allocObjectNode();                              /* extern */
 extern M2C_UNK D_8010FAE8;
 
 void *func_800D5DDC(void *arg0, void *arg1) {
@@ -24,7 +24,7 @@ void *func_800D5DDC(void *arg0, void *arg1) {
     M2C_FIELD(&D_8010FAE8, s16 *, 2) = 0;
     M2C_FIELD(&D_8010FAE8, s16 *, 4) = 0;
     } while (0);
-    temp_v0 = func_800D55A4();
+    temp_v0 = allocObjectNode();
     if (temp_v0 != NULL)
     {
     M2C_FIELD(temp_v0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) << 8);

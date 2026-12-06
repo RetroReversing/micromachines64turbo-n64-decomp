@@ -1,4 +1,4 @@
-extern s32 D_800C40E4;
+extern s32 effectSpawnLimit;
 extern u16 D_800C2F48;
 extern char D_800C2F50[];
 typedef struct { s16 status; u8 pad[28]; } Slot30;
@@ -8,10 +8,10 @@ void *func_8006D688(void) {
     s16 current;
     s16 index;
 
-    if (D_800C40E4 <= 0) {
+    if (effectSpawnLimit <= 0) {
         return NULL;
     }
-    D_800C40E4 -= 1;
+    effectSpawnLimit -= 1;
     current = D_800C2F48;
     index = current + 1;
     while (index < 0x96) {

@@ -1,5 +1,5 @@
 void *func_8006D79C(void *, void *, s16, s16, u8, u8, u8, u8, u8, u8, u8);
-void *func_800D55A4(void);
+void *allocObjectNode(void);
 s32 func_800D96C4(void *);
 extern s32 trackMarkerTable;
 extern u8 D_800CD894[];
@@ -32,7 +32,7 @@ void *func_800D9840(s16 arg0, s16 arg1, s16 arg2)
   sp38[0] = tbl[0];
   sp38[1] = tbl[1];
   sp38[2] = tbl[2];
-  temp_v0 = func_800D55A4();
+  temp_v0 = allocObjectNode();
   if (temp_v0 != NULL)
   {
     *((s16 *) inline_fn((char *) temp_v0, 0x86)) = a0;

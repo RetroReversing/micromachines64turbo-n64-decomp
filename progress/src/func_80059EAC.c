@@ -13,11 +13,11 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80058250();                            /* extern */
-extern s16 D_80096B10;
+extern s16 localPlayerSlot;
 extern s8 D_80125592;
 
 void func_80059EAC(void) {
-    D_80096B10 = 0;
+    localPlayerSlot = 0;
     D_80125592 = 1;
     func_80058250();
 }

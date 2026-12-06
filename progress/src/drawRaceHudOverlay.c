@@ -1,8 +1,8 @@
 extern u8 D_800BC122[];
-extern u8 D_800BC125;
+extern u8 itemHudState;
 extern u8 D_800BC126[];
 extern s32 gameState;
-extern s16 D_80096B10;
+extern s16 localPlayerSlot;
 extern s32 D_800BBB54;
 extern s32 D_800BBB74;
 extern s32 D_800BBB94;
@@ -19,7 +19,7 @@ s32 updateMenuTransition(void);
 void func_8022489C_code_80222D60(void *, s32, s16);
 void drawMenuCursor(void *, void *, s32);
 void func_80225034_code_80222D60(void *, s32, s32);
-void func_8023C20C_code_8022EED0(u16);
+void drawItemDetailHud(u16);
 void func_8023C398_code_8022EED0(void);
 void drawSceneObjectDl(void);
 
@@ -47,17 +47,17 @@ void drawSceneObjectDl(void);
             setHudElementPos(&D_800BBB94, hudSlotX, 0);
             setHudElementPos(&D_800BBBB4, hudSlotX, 0);
         }
-        if ((objectBobAmount > 0.0f) && (D_800BC125 != 0)) {
+        if ((objectBobAmount > 0.0f) && (itemHudState != 0)) {
             drawSceneObjectDl();
         }
         {
             s32 gameBase = gameState;
-            s32 playerOffset = D_80096B10 * 16;
+            s32 playerOffset = localPlayerSlot * 16;
             s32 hudTextIndex = *(u8 *)(gameBase + playerOffset + 0x298A);
             drawHudText((void *)(hudTextIndex * 0x510 + gameBase + 0xA9), &D_800BBB54, 0);
         }
         if ((u32)(D_800BC122[0] - 0xB) >= 2U) {
-            func_8023C20C_code_8022EED0(*(u16 *)(D_800BC122 + D_800BC122[1] * 2 - 0x3E));
+            drawItemDetailHud(*(u16 *)(D_800BC122 + D_800BC122[1] * 2 - 0x3E));
         }
         func_8023C398_code_8022EED0();
         func_80225034_code_80222D60(D_800BC122 - 0x52E, D_800BC122[0] == 0, 0x1000);

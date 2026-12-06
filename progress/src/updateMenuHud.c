@@ -1,6 +1,6 @@
 extern u8 menuAnimIds[];
 extern s32 gameState;
-extern s16 D_80096B10;
+extern s16 localPlayerSlot;
 extern u8 slotTable[];
 extern u8 menuTextBuf[];
 extern u8 D_800CDC70[];
@@ -43,7 +43,7 @@ s32 sprintf(void *, void *, void *, s32);
 body:
     hudString = getHudString(0xD5);
     gameBase = gameState;
-    sprintf(menuTextBuf, D_800CDC70, hudString, ((struct { u8 pad[0x2980]; struct { u8 p0[0xA]; u8 ma; u8 pb[5]; } e[1]; } *)gameBase)->e[D_80096B10].ma * 0x510 + gameBase + 0xA9);
+    sprintf(menuTextBuf, D_800CDC70, hudString, ((struct { u8 pad[0x2980]; struct { u8 p0[0xA]; u8 ma; u8 pb[5]; } e[1]; } *)gameBase)->e[localPlayerSlot].ma * 0x510 + gameBase + 0xA9);
     
     setHudElementPos(slotTable, slotValue, 0);
     drawHudText(menuTextBuf, menuTextBuf - 0x1C8, 0);

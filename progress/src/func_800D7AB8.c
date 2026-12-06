@@ -12,14 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void *func_800D55A4();                              /* extern */
+void *allocObjectNode();                              /* extern */
 M2C_UNK updateRacerTrackTarget(void *);                      /* extern */
 
 void *func_800D7AB8(s32 arg0, s16 arg1, s16 arg2) {
     void *var_s0;
 
     if (arg0 != 0) {
-        var_s0 = func_800D55A4();
+        var_s0 = allocObjectNode();
         if (var_s0 != NULL) {
             M2C_FIELD(var_s0, s16 *, 0x54) = arg1;
             M2C_FIELD(var_s0, s16 *, 0x56) = arg1;

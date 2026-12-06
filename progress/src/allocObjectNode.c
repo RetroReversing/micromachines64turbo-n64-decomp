@@ -12,21 +12,21 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern void *D_80117420;
+extern void *freeObjectList;
 extern void *gObjectListHead;
 
-void *func_800D55A4(void) {
+void *allocObjectNode(void) {
     void *var_v1;
 
-    var_v1 = D_80117420;
+    var_v1 = freeObjectList;
     if (var_v1 != NULL) {
         do {
             var_v1 = M2C_FIELD(var_v1, M2C_UNK **, 0x48);
         } while (var_v1 != NULL);
     }
-    var_v1 = D_80117420;
+    var_v1 = freeObjectList;
     if (var_v1 != NULL) {
-        D_80117420 = M2C_FIELD(var_v1, M2C_UNK **, 0x48);
+        freeObjectList = M2C_FIELD(var_v1, M2C_UNK **, 0x48);
         M2C_FIELD(var_v1, M2C_UNK **, 0x48) = (void *) gObjectListHead;
         gObjectListHead = var_v1;
         M2C_FIELD(var_v1, s16 *, 0x46) = 0;

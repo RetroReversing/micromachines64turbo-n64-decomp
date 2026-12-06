@@ -5,8 +5,8 @@ typedef s32 M2C_UNK;
 #endif
 
 s32 func_8006D79C(void *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32);
-void *func_800D55A4();
-extern s32 D_800C40E4;
+void *allocObjectNode();
+extern s32 effectSpawnLimit;
 extern M2C_UNK D_8010FB28;
 
 void *func_800D759C(void *arg0) {
@@ -15,8 +15,8 @@ void *func_800D759C(void *arg0) {
     M2C_FIELD(&D_8010FB28, s16 *, 0) = 0;
     M2C_FIELD(&D_8010FB28, s16 *, 2) = 0;
     M2C_FIELD(&D_8010FB28, s16 *, 4) = 0;
-    if (D_800C40E4 > 0) {
-        temp_v0 = func_800D55A4();
+    if (effectSpawnLimit > 0) {
+        temp_v0 = allocObjectNode();
         if (temp_v0 != NULL) {
             M2C_FIELD(temp_v0, s32 *, 0) = (s32) (M2C_FIELD(arg0, s32 *, 0) << 8);
             M2C_FIELD(temp_v0, s32 *, 4) = (s32) (M2C_FIELD(arg0, s32 *, 4) << 8);

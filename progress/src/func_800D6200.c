@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 s32 lcgRandomMod(s32);                         /* extern */
 s32 func_8006D79C(void *, s32 *, s32, s32, s32, s32, s32, s32, s32, s32, s32); /* extern */
-void *func_800D55A4();                              /* extern */
-extern s32 D_800C40E4;
+void *allocObjectNode();                              /* extern */
+extern s32 effectSpawnLimit;
 extern s32 D_8010FAF8;
 
 void func_800D6200(void *arg0) {
@@ -30,8 +30,8 @@ void func_800D6200(void *arg0) {
     var_s2 = 0;
     if (var_s2 < temp_s3) {
         do {
-            if (D_800C40E4 > 0) {
-                temp_v0 = func_800D55A4();
+            if (effectSpawnLimit > 0) {
+                temp_v0 = allocObjectNode();
                 if (temp_v0 != NULL) {
                     (*(s32 *)((s8 *)temp_v0 + 0)) = (s32) ((*(s32 *)((s8 *)arg0 + 0)) << 8);
                     (*(s32 *)((s8 *)temp_v0 + 4)) = (s32) ((*(s32 *)((s8 *)arg0 + 4)) << 8);

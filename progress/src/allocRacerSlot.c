@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 buildRotationMatrix();
-void *func_800D55A4();
+void *allocObjectNode();
 extern s8 D_800FFCD0;
 extern s16 D_8010045C;
 extern s16 D_8010FB6A;
@@ -52,7 +52,7 @@ extern s16 D_8010FBA2;
     D_8010FB95 = 1;
     D_8010FB96 = 2;
     if (spawnRecord != NULL) {
-        slot = func_800D55A4();
+        slot = allocObjectNode();
         if (slot != NULL) {
             M2C_FIELD(slot, s32 **, 0x4C) = spawnRecord;
             M2C_FIELD(slot, s32 **, 0x50) = nodeRecord;

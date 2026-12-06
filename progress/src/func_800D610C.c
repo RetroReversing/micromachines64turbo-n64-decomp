@@ -13,13 +13,13 @@ typedef s32 M2C_UNK32;
 #endif
 
 void *func_80068BC0();                              /* extern */
-void *func_800D55A4();                              /* extern */
+void *allocObjectNode();                              /* extern */
 
 void func_800D610C(void *arg0) {
     void *temp_v0;
     void *temp_v0_2;
 
-    temp_v0 = func_800D55A4();
+    temp_v0 = allocObjectNode();
     if (temp_v0 != NULL) {
         temp_v0_2 = func_80068BC0();
         M2C_FIELD(temp_v0, M2C_UNK **, 0x4C) = temp_v0_2;

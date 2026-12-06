@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 buildRotationMatrix(u16 *, void *);               /* extern */
-void *func_800D55A4();                              /* extern */
+void *allocObjectNode();                              /* extern */
 
 typedef struct { unsigned short field_0; unsigned short field_2; unsigned short field_4; unsigned char pad_6[2]; short field_8; short field_A; short field_C; } __repair_record_arg0;
 void *func_800D88E8(void *arg0, s16 arg1, s16 arg2) {
@@ -21,7 +21,7 @@ void *func_800D88E8(void *arg0, s16 arg1, s16 arg2) {
     void *var_s0;
 
     if (arg0 != NULL) {
-        var_s0 = func_800D55A4();
+        var_s0 = allocObjectNode();
         if (var_s0 != NULL) {
             (*(s32 **)((s8 *)var_s0 + 0x4C)) = arg0;
             (*(s16 *)((s8 *)var_s0 + 0x74)) = arg1;

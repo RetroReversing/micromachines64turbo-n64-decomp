@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s16 atan2Angle12(f32, f32);                        /* extern */
 void *func_80068BC0();                              /* extern */
 s32 func_8006D79C(void *, M2C_UNK *, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32, s32); /* extern */
-void *func_800D55A4();                              /* extern */
+void *allocObjectNode();                              /* extern */
 extern M2C_UNK D_8010FAE0;
 
 void *func_800D5708(void *arg0, void *arg1, void *arg2) {
@@ -27,7 +27,7 @@ void *func_800D5708(void *arg0, void *arg1, void *arg2) {
     M2C_FIELD(&D_8010FAE0, s16 *, 0) = 0;
     M2C_FIELD(&D_8010FAE0, s16 *, 2) = 0;
     M2C_FIELD(&D_8010FAE0, s16 *, 4) = 0;
-    temp_v0 = func_800D55A4();
+    temp_v0 = allocObjectNode();
     var_v0 = NULL;
     if (temp_v0 != NULL) {
         do { M2C_FIELD(temp_v0, s16 *, 0x50) = atan2Angle12((f32) M2C_FIELD(arg1, s16 *, 0), (f32) M2C_FIELD(arg1, s16 *, 2)); } while (0);

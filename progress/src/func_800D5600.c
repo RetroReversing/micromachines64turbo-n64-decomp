@@ -1,4 +1,4 @@
-extern void *D_80117420;
+extern void *freeObjectList;
 extern void *gObjectListHead;
 void func_80068BF8(void *arg0);
 void func_8006D748(void *arg0);
@@ -40,7 +40,7 @@ void func_800D5600(void *arg0) {
                 *(void **)((s8 *)var_a0_2 + 0x48) = *(void **)((s8 *)arg0 + 0x48);
             }
         }
-        *(void **)((s8 *)arg0 + 0x48) = D_80117420;
-        D_80117420 = arg0;
+        *(void **)((s8 *)arg0 + 0x48) = freeObjectList;
+        freeObjectList = arg0;
     }
 }
