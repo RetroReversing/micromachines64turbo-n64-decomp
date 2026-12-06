@@ -14,7 +14,7 @@ extern u8 altSoundMode;
 extern s32 racersFinished;
 extern s32 raceObjectCount;
 extern u8 D_80093284;
-extern s32 D_80094010;
+extern s32 gTurboSettings;
 extern s32 D_80094024;
 extern s32 D_80094028;
 extern s32 raceObjectFrameIndex;
@@ -75,7 +75,7 @@ void func_8003A25C(void)
   void *__repair_phase_var_a0_2;
   void *var_v0_2;
   int temp;
-  D_800B285C = *((s32 *) (((s8 *) (&D_80094010)) + ((*((s16 *) (((char *) gameState) + 0x34C0))) * 4)));
+  D_800B285C = *((s32 *) (((s8 *) (&gTurboSettings)) + ((*((s16 *) (((char *) gameState) + 0x34C0))) * 4)));
   D_80094024 = 0;
   D_80094028 = 0;
   raceObjectFrameIndex = 2;

@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_8003A008();                            /* extern */
+M2C_UNK loadTurboSettings();                            /* extern */
 M2C_UNK loadRaceStandards();                            /* extern */
 
 void func_8003A16C(void) {
-    func_8003A008();
+    loadTurboSettings();
     loadRaceStandards();
 }

@@ -16,15 +16,15 @@ s32 func_80028B4C(M2C_UNK *, M2C_UNK, M2C_UNK);     /* extern */
 M2C_UNK func_80028BDC(s32);                         /* extern */
 s32 readRomTextParam(M2C_UNK);                         /* extern */
 extern M2C_UNK D_80026708;
-extern M2C_UNK D_80094010;
+extern M2C_UNK gTurboSettings;
 extern s32 romReadPos;
 
-void func_8003A008(void) {
+void loadTurboSettings(void) {
     romReadPos = func_80028B4C(&D_80026708, 0, 0);
-    M2C_FIELD(&D_80094010, s32 *, 0) = readRomTextParam(0x3B);
-    M2C_FIELD(&D_80094010, s32 *, 4) = readRomTextParam(0x3B);
-    M2C_FIELD(&D_80094010, s32 *, 8) = readRomTextParam(0x3B);
-    M2C_FIELD(&D_80094010, s32 *, 0xC) = readRomTextParam(0x3B);
-    M2C_FIELD(&D_80094010, s32 *, 0x10) = readRomTextParam(0x3B);
+    M2C_FIELD(&gTurboSettings, s32 *, 0) = readRomTextParam(0x3B);
+    M2C_FIELD(&gTurboSettings, s32 *, 4) = readRomTextParam(0x3B);
+    M2C_FIELD(&gTurboSettings, s32 *, 8) = readRomTextParam(0x3B);
+    M2C_FIELD(&gTurboSettings, s32 *, 0xC) = readRomTextParam(0x3B);
+    M2C_FIELD(&gTurboSettings, s32 *, 0x10) = readRomTextParam(0x3B);
     func_80028BDC(romReadPos);
 }
