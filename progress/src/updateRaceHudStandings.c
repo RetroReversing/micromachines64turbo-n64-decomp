@@ -1,7 +1,7 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
 
 s32 sortRaceStandings();                            /* extern */
-s32 func_8005901C();                      /* extern */
+s32 sortRaceEntriesByOrder();                      /* extern */
 s32 sortRaceObjectsByOrder();                            /* extern */
 s32 getRaceResultValue(void);                          /* extern */
 s32 setGroupSlotBits(void *, u8, u8, s32);         /* extern */
@@ -68,12 +68,12 @@ void *__repair_phase_temp_a0;
     case 6:
     case 7:
     case 9:
-        func_8005901C();
+        sortRaceEntriesByOrder();
         break;
     case 0:
     case 1:
         var_s0_2 = ((*(u8 *)((char *)(gameState) + 0x2953)) * 0x510) + 0xA8 + gameState;
-        func_8005901C(gameState);
+        sortRaceEntriesByOrder(gameState);
         goto block_11;
     block_11:
         if (checkPlayerRaceResult(sp10) & 0xFF) {

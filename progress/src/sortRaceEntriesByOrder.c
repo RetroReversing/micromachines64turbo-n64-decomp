@@ -17,6 +17,6 @@ extern s32 raceObjectCount;
 extern s32 gameState;
 extern M2C_UNK compareRaceObjectOrder;
 
-void func_8005901C(void) {
+/* Sorts the race entry table in gameState ascending by each entry's order byte. */ void sortRaceEntriesByOrder(void) {
     sortElementsByCompare(gameState + 0x2980, raceObjectCount, 0x10, &compareRaceObjectOrder);
 }

@@ -2,7 +2,7 @@ s32 initResourceSlotTable();
 s32 startMenuAnim();
 s32 resetHudSlotStates();
 s32 func_80058CE4();
-s32 func_8005901C();
+s32 sortRaceEntriesByOrder();
 s32 func_80059094();
 s32 startMenuTransition();
 s32 func_800F30A8();
@@ -155,7 +155,7 @@ s32 slotIndex;
       }
       goto block_34;
     }
-    func_8005901C();
+    sortRaceEntriesByOrder();
     updateRaceHudSlotQueue();
     func_80059094();
     if ((*((u8 *) (((s8 *) gameState) + 0x297D))) != 3)
@@ -163,7 +163,7 @@ s32 slotIndex;
       return 1;
     }
     func_800F30A8();
-    func_8005901C();
+    sortRaceEntriesByOrder();
     goto block_35;
     block_34:
     startMenuTransition(5, 3);

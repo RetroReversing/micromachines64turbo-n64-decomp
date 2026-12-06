@@ -4,7 +4,7 @@ extern u8 *gameState;
 extern void *raceHudBase;
 
 void func_80044A90(void);
-void func_8005901C(void);
+void sortRaceEntriesByOrder(void);
 void initAssetHeaps(void);
 void fillRaceObjectRecords(void);
 void func_80043E4C(void);
@@ -22,7 +22,7 @@ void initHudPanel(void *, s8, s8, s8, s32, s32, u16, u16);
     sp[1] = D_800CE270;
     func_80044A90();
     racerIdx = 0;
-    func_8005901C();
+    sortRaceEntriesByOrder();
     racerCount = gameState[0x6E];
     statePtr = gameState;
     if (racerCount > 0) {
