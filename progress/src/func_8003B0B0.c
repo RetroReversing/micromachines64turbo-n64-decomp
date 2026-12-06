@@ -30,7 +30,7 @@ M2C_UNK updateVehicleCollisionState(void *);                      /* extern */
 M2C_UNK respawnCarOnTrack(void *, M2C_UNK);             /* extern */
 M2C_UNK func_800603A8(s16, s16, s16, M2C_UNK);      /* extern */
 M2C_UNK func_80060BE8(void *, s16, M2C_UNK);        /* extern */
-M2C_UNK func_8006D3E4(void *);                      /* extern */
+M2C_UNK updateHudPagePursuits(void *);                      /* extern */
 s32 func_8012DDF0(void *, s32);                     /* extern */
 extern u8 altSoundMode;
 extern s32 raceObjectCount;
@@ -230,7 +230,7 @@ block_77:
     }
     M2C_FIELD(arg0, s32 *, 0xDC) = (s32) ((s32) M2C_FIELD(arg0, s32 *, 8) / 256);
     if ((M2C_FIELD(arg0, u16 *, 0x160) == 0) && (racePhysicsActive != 0) && (M2C_FIELD(arg0, u8 *, 0x9D) == 0)) {
-        func_8006D3E4(arg0);
+        updateHudPagePursuits(arg0);
     }
     if (M2C_FIELD(arg0, s16 *, 0x120) != 0) {
         func_80049474(arg0);
