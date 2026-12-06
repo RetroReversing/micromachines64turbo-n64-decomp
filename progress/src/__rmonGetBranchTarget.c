@@ -4,14 +4,14 @@
 /* identical to func_8010FB4C in HARVESTMOON64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __rmonGetBranchTarget in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to __rmonGetBranchTarget in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
-u32 __rmonReadWordAt(u32 *addr);
+u32 rmonReadRcpWord(u32 *addr);
 u32 __rmonGetRegisterContents(int method, int threadNumber, int regNumber);
 
 /* Returns the address that the branch, jump or jump-register instruction at addr would transfer control to, or -1 if the instruction is not a control transfer. */ u32 __rmonGetBranchTarget(int method, int threadId, char *addr) {
     int instWord;
 
     if (method == 1) {
-        instWord = __rmonReadWordAt((u32 *)addr);
+        instWord = rmonReadRcpWord((u32 *)addr);
     } else {
         instWord = *(u32 *)addr;
     }

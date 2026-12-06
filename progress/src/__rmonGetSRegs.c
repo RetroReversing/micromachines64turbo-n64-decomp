@@ -33,7 +33,7 @@ typedef struct {
     } registers;
 } KKCpSregEvent;
 
-u32 __rmonReadWordAt(u32 *addr);
+u32 rmonReadRcpWord(u32 *addr);
 void rmonWriteWordWhenSpIdle(u32 *addr, u32 val);
 int __rmonRCPrunning(void);
 void __rmonStepRCP(void);
@@ -56,29 +56,29 @@ extern u32 rmonSavedSpDmem0;
     reply.header.code = request->header.code;
     reply.header.error = 0;
 
-    rmonSavedSpPc = __rmonReadWordAt((u32 *)0x04080000);
-    rmonSavedSpImemWord = __rmonReadWordAt((u32 *)0x04001000);
-    rmonSavedSpDmem0 = __rmonReadWordAt((u32 *)0x04000000);
+    rmonSavedSpPc = rmonReadRcpWord((u32 *)0x04080000);
+    rmonSavedSpImemWord = rmonReadRcpWord((u32 *)0x04001000);
+    rmonSavedSpDmem0 = rmonReadRcpWord((u32 *)0x04000000);
     for (regno = 0; regno < 32; regno++) {
         inst = 0xAC000000;
         inst |= (regno & 0x1F) << 16;
         rmonWriteWordWhenSpIdle((u32 *)0x04001000, inst);
         rmonWriteWordWhenSpIdle((u32 *)0x04080000, 0);
         __rmonStepRCP();
-        reply.registers.sregs[regno] = __rmonReadWordAt((u32 *)0x04000000);
+        reply.registers.sregs[regno] = rmonReadRcpWord((u32 *)0x04000000);
     }
     rmonWriteWordWhenSpIdle((u32 *)0x04000000, rmonSavedSpDmem0);
     rmonWriteWordWhenSpIdle((u32 *)0x04001000, rmonSavedSpImemWord);
     rmonWriteWordWhenSpIdle((u32 *)0x04080000, rmonSavedSpPc);
 
-    reply.registers.sp_dram_addr = __rmonReadWordAt((u32 *)0x04040004);
-    reply.registers.sp_mem_addr = __rmonReadWordAt((u32 *)0x04040000);
-    reply.registers.sp_rd_len = __rmonReadWordAt((u32 *)0x04040008);
-    reply.registers.sp_pc = __rmonReadWordAt((u32 *)0x04080000) + 0x04001000;
-    reply.registers.sp_wr_len = __rmonReadWordAt((u32 *)0x0404000C);
-    reply.registers.sp_status = __rmonReadWordAt((u32 *)0x04040010);
-    reply.registers.sp_dma_full = __rmonReadWordAt((u32 *)0x04040014);
-    reply.registers.sp_dma_busy = __rmonReadWordAt((u32 *)0x04040018);
+    reply.registers.sp_dram_addr = rmonReadRcpWord((u32 *)0x04040004);
+    reply.registers.sp_mem_addr = rmonReadRcpWord((u32 *)0x04040000);
+    reply.registers.sp_rd_len = rmonReadRcpWord((u32 *)0x04040008);
+    reply.registers.sp_pc = rmonReadRcpWord((u32 *)0x04080000) + 0x04001000;
+    reply.registers.sp_wr_len = rmonReadRcpWord((u32 *)0x0404000C);
+    reply.registers.sp_status = rmonReadRcpWord((u32 *)0x04040010);
+    reply.registers.sp_dma_full = rmonReadRcpWord((u32 *)0x04040014);
+    reply.registers.sp_dma_busy = rmonReadRcpWord((u32 *)0x04040018);
 
     __rmonSendReply(&reply.header, sizeof(reply), 1);
     return 0;

@@ -36,7 +36,7 @@ typedef struct BreakInfo {
 } BreakInfo;
 extern void __rmonSendReply(KKHeader*, s32, s32);
 typedef KKObjectRequest KKObjectEvent;
-extern u32 __rmonReadWordAt(u32);
+extern u32 rmonReadRcpWord(u32);
 extern void rmonWriteWordWhenSpIdle(u32, u32);
 extern void __rmonCopyWords(u32, void*, s32);
 extern s32 __rmonRCPrunning(void);
@@ -56,12 +56,12 @@ extern u32 rmonSavedSpDmem3;
     if (__rmonRCPrunning() != 0) {
         return -4;
     }
-    rmonSavedSpPc = __rmonReadWordAt(0x04080000);
-    rmonSavedSpImemWord = __rmonReadWordAt(0x04001000);
-    rmonSavedSpDmem0 = __rmonReadWordAt(0x04000000);
-    rmonSavedSpDmem1 = __rmonReadWordAt(0x04000004);
-    rmonSavedSpDmem2 = __rmonReadWordAt(0x04000008);
-    rmonSavedSpDmem3 = __rmonReadWordAt(0x0400000C);
+    rmonSavedSpPc = rmonReadRcpWord(0x04080000);
+    rmonSavedSpImemWord = rmonReadRcpWord(0x04001000);
+    rmonSavedSpDmem0 = rmonReadRcpWord(0x04000000);
+    rmonSavedSpDmem1 = rmonReadRcpWord(0x04000004);
+    rmonSavedSpDmem2 = rmonReadRcpWord(0x04000008);
+    rmonSavedSpDmem3 = rmonReadRcpWord(0x0400000C);
     for (vreg = 0; vreg < 32; vreg++) {
         __rmonCopyWords(0x04000000, (u8*)request + 0x10 + vreg * 4, 4);
         lwc2Word = 0xC8000000;

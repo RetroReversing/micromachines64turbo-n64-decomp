@@ -37,7 +37,7 @@ typedef struct {
     s32 object;
 } KKObjectEvent;
 
-u32 __rmonReadWordAt(u32 *addr);
+u32 rmonReadRcpWord(u32 *addr);
 void rmonWriteWordWhenSpIdle(u32 *addr, u32 val);
 int __rmonRCPrunning(void);
 void __rmonStepRCP(void);
@@ -56,9 +56,9 @@ extern u32 rmonSavedSpDmem0;
         return -4;
     }
 
-    rmonSavedSpPc = __rmonReadWordAt((u32 *)0x04080000);
-    rmonSavedSpImemWord = __rmonReadWordAt((u32 *)0x04001000);
-    rmonSavedSpDmem0 = __rmonReadWordAt((u32 *)0x04000000);
+    rmonSavedSpPc = rmonReadRcpWord((u32 *)0x04080000);
+    rmonSavedSpImemWord = rmonReadRcpWord((u32 *)0x04001000);
+    rmonSavedSpDmem0 = rmonReadRcpWord((u32 *)0x04000000);
     for (sregIndex = 0; sregIndex < 32; sregIndex++) {
         rmonWriteWordWhenSpIdle((u32 *)0x04000000, request->registers.sregs[sregIndex]);
         lwInstr = 0x8C000000;

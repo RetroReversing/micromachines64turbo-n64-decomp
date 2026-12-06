@@ -23,7 +23,7 @@ typedef struct KKStatusEvent {
     KKHeader header;
     KKThreadStatus status;
 } KKStatusEvent;
-extern u32 __rmonReadWordAt(u32);
+extern u32 rmonReadRcpWord(u32);
 extern void rmonWriteWordWhenSpIdle(u32, u32);
 extern s32 __rmonGetThreadStatus(s32, s32, KKStatusEvent*);
 extern void __rmonSendReply(KKHeader*, s32, s32);
@@ -32,7 +32,7 @@ extern u8 gRmonBreakPending;
 /* Handles an RSP break hit for the debugger: backs up the breakpoint PC by one instruction, reports the thread as stopped with a break-fault status to the host, and sets gRmonBreakPending. */ /* Handles an RSP break hit for the debugger: backs up the breakpoint PC by one instruction, reports the thread as stopped with a break-fault status to the host, and sets gRmonBreakPending. */ void __rmonHitSpBreak(void) {
     KKStatusEvent breakEvent;
 
-    rmonWriteWordWhenSpIdle(0x04080000, __rmonReadWordAt(0x04080000) - 4);
+    rmonWriteWordWhenSpIdle(0x04080000, rmonReadRcpWord(0x04080000) - 4);
     __rmonGetThreadStatus(1, 0x3E8, &breakEvent);
     breakEvent.status.flags = 1;
     breakEvent.status.why = 2;

@@ -36,7 +36,7 @@ typedef struct BreakInfo {
 } BreakInfo;
 extern void __rmonSendReply(KKHeader*, s32, s32);
 typedef KKObjectRequest KKObjectEvent;
-extern u32 __rmonReadWordAt(u32);
+extern u32 rmonReadRcpWord(u32);
 extern void rmonWriteWordWhenSpIdle(u32, u32);
 extern s32 __osRdbSend(u8*, u32, u32);
 extern void __rmonSendHeader(KKHeader*, s32, s32);
@@ -73,12 +73,12 @@ extern u32 rmonSavedSpDmem3;
         bytesSent += __osRdbSend(sizeBytePtr + bytesSent, 4 - bytesSent, 8);
     } while (bytesSent < 4);
     __rmonSendHeader(&replyHeader.header, 0x10, 1);
-    rmonSavedSpPc = __rmonReadWordAt(0x04080000);
-    rmonSavedSpImemWord = __rmonReadWordAt(0x04001000);
-    rmonSavedSpDmem0 = __rmonReadWordAt(0x04000000);
-    rmonSavedSpDmem1 = __rmonReadWordAt(0x04000004);
-    rmonSavedSpDmem2 = __rmonReadWordAt(0x04000008);
-    rmonSavedSpDmem3 = __rmonReadWordAt(0x0400000C);
+    rmonSavedSpPc = rmonReadRcpWord(0x04080000);
+    rmonSavedSpImemWord = rmonReadRcpWord(0x04001000);
+    rmonSavedSpDmem0 = rmonReadRcpWord(0x04000000);
+    rmonSavedSpDmem1 = rmonReadRcpWord(0x04000004);
+    rmonSavedSpDmem2 = rmonReadRcpWord(0x04000008);
+    rmonSavedSpDmem3 = rmonReadRcpWord(0x0400000C);
     for (i = 0; i < 32; i++) {
         instrWord = 0xE8000000;
         instrWord |= (i & 0x1F) << 16;

@@ -6,7 +6,7 @@
 /* adapted from similar verified C in rmonGetRcpRegister in BLUES BROTHERS 2000 (matched), with its names changed by decompdecomp */
 s32 __rmonRCPrunning(void);
 void __rmonStepRCP(void);
-u32 __rmonReadWordAt(u32 *addr);
+u32 rmonReadRcpWord(u32 *addr);
 void rmonWriteWordWhenSpIdle(u32 *addr, u32 data);
 extern u32 rmonSavedSpPc;
 extern u32 rmonSavedSpImemWord;
@@ -41,13 +41,13 @@ static inline void LoadStoreSU(int opcode, int regno) {
 }
 
 static inline void SetUpForRCPop(int isVector) {
-    rmonSavedSpPc = __rmonReadWordAt((u32 *) 0x04080000);
-    rmonSavedSpImemWord = __rmonReadWordAt((u32 *) 0x04001000);
-    rmonSavedSpDmem0[0] = __rmonReadWordAt((u32 *) 0x04000000);
+    rmonSavedSpPc = rmonReadRcpWord((u32 *) 0x04080000);
+    rmonSavedSpImemWord = rmonReadRcpWord((u32 *) 0x04001000);
+    rmonSavedSpDmem0[0] = rmonReadRcpWord((u32 *) 0x04000000);
     if (isVector) {
-        rmonSavedSpDmem0[1] = __rmonReadWordAt((u32 *) (0x04000000 + 0x4));
-        rmonSavedSpDmem0[2] = __rmonReadWordAt((u32 *) (0x04000000 + 0x8));
-        rmonSavedSpDmem0[3] = __rmonReadWordAt((u32 *) (0x04000000 + 0xC));
+        rmonSavedSpDmem0[1] = rmonReadRcpWord((u32 *) (0x04000000 + 0x4));
+        rmonSavedSpDmem0[2] = rmonReadRcpWord((u32 *) (0x04000000 + 0x8));
+        rmonSavedSpDmem0[3] = rmonReadRcpWord((u32 *) (0x04000000 + 0xC));
     }
 }
 
@@ -75,7 +75,7 @@ static inline void CleanupFromRCPop(int isVector) {
     SetUpForRCPop(0);
     LoadStoreSU(43, regNumber);
     __rmonStepRCP();
-    contents = __rmonReadWordAt((u32 *) 0x04000000);
+    contents = rmonReadRcpWord((u32 *) 0x04000000);
     CleanupFromRCPop(0);
 
     return contents;
