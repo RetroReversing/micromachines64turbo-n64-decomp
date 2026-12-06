@@ -18,13 +18,13 @@ M2C_UNK __osEnqueueAndYield(M2C_UNK *, M2C_UNK);          /* extern */
 extern M2C_UNK __osRunQueue;
 extern void *__osRunningThread;
 
-void osYieldThread(void) {
+/* Marks the running thread as runnable (state 2 at +0x10), queues it on the run queue and yields the CPU, with interrupts disabled around the update. */ void osYieldThread(void) {
     s32 __repair_call_halfword;
-    s32 temp_s0;
+    s32 savedIntState;
 
-    temp_s0 = __osDisableInt();
+    savedIntState = __osDisableInt();
     __repair_call_halfword = 2;
     M2C_FIELD(__osRunningThread, s16 *, 0x10) = __repair_call_halfword;
     __osEnqueueAndYield(&__osRunQueue, 2);
-    __osRestoreInt(temp_s0);
+    __osRestoreInt(savedIntState);
 }
