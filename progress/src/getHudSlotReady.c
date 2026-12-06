@@ -1,12 +1,12 @@
 /* machine draft (m2c) for gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1, tried by autopilot */
-extern char D_80126972[];
+extern char hudSlotBlocks[];
 
-u8 getHudSlotReady(s8 arg0) {
-  u32 temp;
-    temp = (u32) (arg0 & 0xFF);
-    if (temp < 8U)
+/* Returns the ready flag (byte 0) of HUD slot slotIndex, or 1 if the index is out of range (8 slots, 0xB80 bytes each). */ u8 getHudSlotReady(s8 slotIndex) {
+  u32 slotIndexU;
+    slotIndexU = (u32) (slotIndex & 0xFF);
+    if (slotIndexU < 8U)
     {
-    return *(D_80126972 + (arg0 * 0xB80));
+    return *(hudSlotBlocks + (slotIndex * 0xB80));
     }
     return 1U;
 }
