@@ -56,17 +56,17 @@ typedef struct {
 } Rec;
 #define R ((Rec *)arg0)
 
-void func_8008AEB8(s8 *arg0) {
-    u8 sp0;
-    s8 *sp4;
-    u32 sp8;
+/* Clears one synth voice slot (0x130 bytes) and sets its default volume, pan and envelope values, keeping the byte at 0xC9. */ void initSynVoice(s8 *arg0) {
+    u8 savedFlagC9;
+    s8 *cursor;
+    u32 i;
 
     R->f4 = 0;
-    sp0 = R->fC9;
-    sp4 = arg0;
-    sp8 = 0;
-    for (; sp8 < 0x130; sp8++) {
-        *sp4++ = 0;
+    savedFlagC9 = R->fC9;
+    cursor = arg0;
+    i = 0;
+    for (; i < 0x130; i++) {
+        *cursor++ = 0;
     }
     R->fA0 = 0xFFFF;
     R->fCC = 0xFF;
@@ -94,5 +94,5 @@ void func_8008AEB8(s8 *arg0) {
     R->fC8 = 0xF;
     R->f60 = D_800277B8;
     R->f7C = D_800CCF58 ? D_800CCF58 : D_800CCF5C;
-    R->fC9 = sp0;
+    R->fC9 = savedFlagC9;
 }

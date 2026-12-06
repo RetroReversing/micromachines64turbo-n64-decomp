@@ -1,6 +1,6 @@
 typedef struct SynArg { s32 f0; s32 f4; s32 f8; u8 pad0C[2]; u16 f0E; s32 f10; s32 f14; s32 f18; s32 f1C; s32 f20; s32 f24; } SynArg;
 typedef struct SynVoice { u8 pad[0xC9]; u8 f0C9; } SynVoice;
-s32 func_80087044(s32, s32); s32 func_80088164(s32, s32); s32 func_8008850C(s32); s32 func_8008898C(s32); s32 func_8008AEB8(s32); s32 alSynAddPlayer(void *, void *); s32 alSynAllocVoice(void *, s32, u16 *); s32 func_80090A00(s32); s32 func_80090CA0(void *, s32, s32); s32 func_80091E70(s32, s32); s32 func_80091ECC(s32); s32 func_80091F2C(void);
+s32 func_80087044(s32, s32); s32 func_80088164(s32, s32); s32 func_8008850C(s32); s32 func_8008898C(s32); s32 initSynVoice(s32); s32 alSynAddPlayer(void *, void *); s32 alSynAllocVoice(void *, s32, u16 *); s32 func_80090A00(s32); s32 func_80090CA0(void *, s32, s32); s32 func_80091E70(s32, s32); s32 func_80091ECC(s32); s32 func_80091F2C(void);
 extern s32 D_80000300; extern s32 D_800CCF20; extern s32 *D_800CCF24; extern s32 *D_800CCF28; extern s32 objectSlotCount; extern s32 D_800CCF38; extern s32 fixedSlotPool; extern s32 dynamicSlotPool; extern s32 D_800CCF44; extern s32 D_800CCF48; extern s32 D_800CCF50; extern s32 D_800CCF54; extern s32 D_800CCF58; extern s32 D_800CCF5C; extern s32 D_800CCF64; extern s32 D_800CCF68; extern s32 D_800CCF6C; extern s32 D_800CCF70; extern s32 D_800CCF8C; extern s32 D_800CD1A0; extern s32 updateActiveVoices;
 /* Sets up the audio synth from audioConfig: picks the tick rate, allocates the voice table, registers the update callback and allocates the extra voices. */ s32 initializeAudioVoices(SynArg *audioConfig) {
     u16 allocParams; s16 sp12; s8 sp14; s32 voiceIndex;
@@ -16,7 +16,7 @@ extern s32 D_80000300; extern s32 D_800CCF20; extern s32 *D_800CCF24; extern s32
     D_800CCF50 = 1; D_800CCF54 = 0x12345678; D_800CCF20 = 0; D_800CCF28 = &updateActiveVoices; D_800CCF24 = &D_800CCF20; alSynAddPlayer(&D_800CD1A0, &D_800CCF20);
     for (voiceIndex = 0; voiceIndex < objectSlotCount; voiceIndex++) {
         ((SynVoice *)(voiceIndex * 0x130 + fixedSlotPool))->f0C9 = 0;
-        func_8008AEB8((voiceIndex * 0x130) + fixedSlotPool);
+        initSynVoice((voiceIndex * 0x130) + fixedSlotPool);
         sp14 = 0; allocParams = audioConfig->f0E; sp12 = 0;
         if (voiceIndex >= 4) { alSynAllocVoice(&D_800CD1A0, D_800CCF38 - 0x70 + (voiceIndex * 0x1C), &allocParams); }
     }

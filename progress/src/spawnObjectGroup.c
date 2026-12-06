@@ -31,7 +31,7 @@ typedef struct Rec {
     u8 pd3[0x5D];
 } Rec;
 
-s32 func_8008AEB8(void *);
+s32 initSynVoice(void *);
 s32 findFreeObjectSlot(void *, s32);
 void func_8008B450(s32 *, s32, s32);
 extern s32 fixedSlotPool;
@@ -56,7 +56,7 @@ extern s32 D_800CCF58;
     }
     groupId = D_800CCF50++;
     objRec = (Rec *)(fixedSlotPool + findFreeObjectSlot(group, -1) * 0x130);
-    func_8008AEB8(objRec);
+    initSynVoice(objRec);
     objRec->fd2 = 1;
     objRec->w0 = objRec->w0 | 3;
     objRec->f74 = group;
@@ -65,7 +65,7 @@ extern s32 D_800CCF58;
     for (entryIndex = 0; entryIndex < entryCount; entryIndex++) {
         if (group->a0c[entryIndex] != 0) {
             objRec = (Rec *)(fixedSlotPool + findFreeObjectSlot(group, entryIndex) * 0x130);
-            func_8008AEB8(objRec);
+            initSynVoice(objRec);
             objRec->fd2 = 1;
             objRec->w0 = objRec->w0 | 1;
             objRec->f74 = group;
