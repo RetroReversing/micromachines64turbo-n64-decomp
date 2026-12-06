@@ -17,7 +17,7 @@ M2C_UNK captureTimerValue(); /* extern */
 M2C_UNK splitTimeDigits(M2C_UNK *);                   /* extern */
 M2C_UNK initRaceStartGrid();                            /* extern */
 M2C_UNK clearSfxChannelState();                            /* extern */
-M2C_UNK func_80066518();                            /* extern */
+M2C_UNK initRacerRankOrder();                            /* extern */
 M2C_UNK resetRaceStopwatch();                            /* extern */
 M2C_UNK startFadeMessage(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK spawnRaceCountdownDisplay();                            /* extern */
@@ -93,7 +93,7 @@ extern s64 D_800BD2F8_S64;
     } else {
 block_11:
         if ((altSoundMode == 0) && (D_80093284 == 0)) {
-            func_80066518();
+            initRacerRankOrder();
         }
     }
     if (M2C_FIELD(gameState, u8 *, 0x70) == 0) {
