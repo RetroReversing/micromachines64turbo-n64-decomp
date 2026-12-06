@@ -17,6 +17,6 @@ extern s32 raceObjectCount;
 extern s32 gameState;
 extern M2C_UNK compareRaceEntryRank;
 
-void func_80058FA4(void) {
+/* Sorts the race entry table in gameState by rank, ascending, using compareRaceEntryRank. */ void sortRaceEntriesByRank(void) {
     sortElementsByCompare(gameState + 0x2980, raceObjectCount, 0x10, &compareRaceEntryRank);
 }

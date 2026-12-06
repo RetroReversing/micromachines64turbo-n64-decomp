@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK func_80058FA4();                            /* extern */
+M2C_UNK sortRaceEntriesByRank();                            /* extern */
 M2C_UNK func_80058FE0();                            /* extern */
 M2C_UNK sortRaceObjectsAlt();                            /* extern */
 extern u8 D_8009328E;
@@ -33,7 +33,7 @@ extern void *gameState;
     switch (stateId) {
     case 4:
     case 6:
-        func_80058FA4();
+        sortRaceEntriesByRank();
         return;
     case 3:
     case 5:
