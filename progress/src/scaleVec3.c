@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void scaleVec3(f32 arg0, void *arg1, void *arg2) {
-    M2C_FIELD(arg2, f32 *, 0) = (f32) (arg0 * M2C_FIELD(arg1, f32 *, 0));
-    M2C_FIELD(arg2, f32 *, 4) = (f32) (arg0 * M2C_FIELD(arg1, f32 *, 4));
-    M2C_FIELD(arg2, f32 *, 8) = (f32) (arg0 * M2C_FIELD(arg1, f32 *, 8));
+/* Stores the three-float vector src multiplied by scale into dst. */ void scaleVec3(f32 scale, void *src, void *dst) {
+    M2C_FIELD(dst, f32 *, 0) = (f32) (scale * M2C_FIELD(src, f32 *, 0));
+    M2C_FIELD(dst, f32 *, 4) = (f32) (scale * M2C_FIELD(src, f32 *, 4));
+    M2C_FIELD(dst, f32 *, 8) = (f32) (scale * M2C_FIELD(src, f32 *, 8));
 }
