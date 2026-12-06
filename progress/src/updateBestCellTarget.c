@@ -28,7 +28,7 @@ extern u8 bestTargetInitDone;
 extern s16 targetAxisSelect;
 
 int abs(int);
-/* Keeps the best target point: adopts the racer's current target when it is at least as close as the stored one, and records ties separately. */ void updateBestCellTarget(void) {
+/* Keeps the best target point: adopts the racer's current target when it is strictly closer than the stored one, and records equal distances as a tie. */ /* Keeps the best target point: adopts the racer's current target when it is at least as close as the stored one, and records ties separately. */ void updateBestCellTarget(void) {
     s32 targetDist;
     s32 bestDist;
 
