@@ -25,6 +25,9 @@ void func_80064668(s32 arg0, s32 arg1)
   s32 temp_v1_10;
   s32 var_t0;
   s32 __repair_var_t0_1;
+  s32 i;
+  s32 count;
+  void *temp_a1_2;
   u8 temp_a0;
   u32 var_a1;
   void *temp_a0_2;
@@ -183,7 +186,7 @@ void func_80064668(s32 arg0, s32 arg1)
   gfxCursor.block = temp_v1_19 + 8;
   *((s32 *) (((s8 *) temp_v1_19) + 0)) = 0xF2000000;
   *((s32 *) (((s8 *) temp_v1_19) + 4)) = 0x3C03C;
-  __repair_var_t0_1 = 0;
+  i = 0;
   arg0 &= 0xFF;
   temp_a0 = arg0;
   var_a1 = arg0;
@@ -198,10 +201,10 @@ void func_80064668(s32 arg0, s32 arg1)
         s32 offset;
         do
         {
-          arg0 = var_a1; offset = (__repair_var_t0_1 & 0xFF) + 1;
+          count = var_a1; offset = (i & 0xFF) + 1;
         }
         while (0);
-        *((s32 **) (((s8 *) temp_a0_2) + 4)) = (void *) ((D_802082DE[*(racerRankOrder + (arg0 - offset))].f0 << 5) + spritePaletteTable);
+        *((s32 **) (((s8 *) temp_a0_2) + 4)) = (void *) ((D_802082DE[*(racerRankOrder + (count - offset))].f0 << 5) + spritePaletteTable);
       }
       temp_v1_20 = gfxCursor.block;
       gfxCursor.block = temp_v1_20 + 8;
@@ -227,10 +230,12 @@ void func_80064668(s32 arg0, s32 arg1)
       while (0);
       *((s32 *) (((s8 *) temp_v1_24) + 0)) = 0xE7000000;
       *((s32 *) (((s8 *) temp_v1_24) + 4)) = 0;
-      temp_a0_2 = gfxCursor.block;
-      gfxCursor.block = temp_a0_2 + 8;
-      *((s32 *) (((s8 *) temp_a0_2) + 0)) = (s32) ((0xE4000000 | ((var_s0 + 0x10) << 0xE)) | (((var_t8 + 0x10) * 4) & 0xFFF));
-      *((s32 *) (((s8 *) temp_a0_2) + 4)) = (s32) (((var_t8 * 4) & 0xFFF) | (var_s0 << 0xE));
+      do { do {
+      temp_a1_2 = gfxCursor.block;
+      gfxCursor.block = temp_a1_2 + 8;
+      *((s32 *) (((s8 *) temp_a1_2) + 0)) = (s32) ((0xE4000000 | ((var_s0 + 0x10) << 0xE)) | (((var_t8 + 0x10) * 4) & 0xFFF));
+      *((s32 *) (((s8 *) temp_a1_2) + 4)) = (s32) ((var_s0 << 0xE) | ((var_t8 * 4) & 0xFFF));
+      } while (0); } while (0);
       temp_v1_25 = gfxCursor.block;
       gfxCursor.block = temp_v1_25 + 8;
       *((s32 *) (((s8 *) temp_v1_25) + 0)) = 0xB4000000;
@@ -241,9 +246,9 @@ void func_80064668(s32 arg0, s32 arg1)
       *((s32 *) (((s8 *) temp_v1_26) + 0)) = 0xB3000000;
       *((s32 *) (((s8 *) temp_v1_26) + 4)) = 0x04000400;
       var_t8 += 0xE;
-      __repair_var_t0_1 += 1;
+      i += 1;
     }
-    while (((u32) (__repair_var_t0_1 & 0xFF)) < ((u32) (var_a1 = arg0)));
+    while (((u32) (i & 0xFF)) < ((u32) (var_a1 = count)));
   }
 }
 
