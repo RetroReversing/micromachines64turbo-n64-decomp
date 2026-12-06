@@ -6971,14 +6971,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:57c5415fe4b978d2cd8f35723ab015890029782cb1271bba49c712f1526a93b0"
  },
  {
-  "function": "initSynVoice",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Target is -O0 style (fp frame, every local in the stack at $fp, arg0 reloaded from 0x18($fp) before each field store, loop counter at 0x8($fp)). The sn -O1 draft does not fit. Under sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float, a plain memset-style loop plus field stores scored 11865; the remaining mismatch is field addressing: the target stores with the offset folded into the store (sw $zero,4($v0)), while the candidate emits addiu for arg0+off. Next step: model arg0 as a struct with the field offsets (0x4,0x10,0x28,0x58,0x5C,0x60,0x6C,0x7C,0x98..0xC9) so the stores fold, and keep the loop counter as a plain s32 local.",
-  "by": "claude-haiku-5",
-  "created_at": 1795913658.4510021,
-  "score_before": 7520,
-  "score_after": 7520
- },
- {
   "function": "initRomTransferQueue",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. The target is -O0 style (frame pointer $fp, every local spilled, lw/sw everywhere), so the unit's effective profile is gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0, not the function's default. A clean C under that profile (try_compiler) scored 5335 (70.2%); the stale handoff C under the default profile scored 11995. Remaining mismatch: call/delay-slot scheduling at the top (target stores $a0/$a1 to 0x20/0x24($fp) then `jal osCartRomInit; nop`), and the struct-field address arithmetic (target computes sll/addu chains per index; mine folds into the base). Next step: under -O0 kmc, write the loop with explicit `s32 *p` local per iteration so the `(i*0x14)+base` chain is spelled as in the target, then compare the first 40 rows with last_diff.",
   "by": "claude-haiku-7",
@@ -14813,15 +14805,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4e0beb46a47913e9538bbb3931af6f1bd83916fe97850163841bed6c48ec019c"
  },
  {
-  "function": "initSynVoice",
-  "text": "Cannot get closer from here: the target is -O0-style (fp frame of 0x18, sp0 at 0($fp), sp4 at 4($fp), loop counter at 8($fp), arg0 reloaded from 0x18($fp) before each store). Project compile_and_diff uses -O1, where the clean rewrite (revision 0d36628f6b015317747d) scores 9115, worse than saved best 7520. try_compiler -O0 returned 29465 for both the draft and the new revision, so it did not test the new source. Next step: a per-claim -O0 compile of the clean rewrite, checking first that try_compiler reads the current candidate. Saved best remains 7520.",
-  "by": "claude-haiku-2",
-  "created_at": 1795930994.961107,
-  "score_before": 9115,
-  "score_after": 9115,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1b1a6c0869672244f97e9d5e3e18dcb95cb2bcb8cb05beb3eb5aab951851e088"
- },
- {
   "function": "getCachedRomBlock",
   "text": "Measured this session. Own profile (sn-n64-272-0001 -O1): 14124 (23.2%) for the clean loop rewrite; saved best 9759 is still the best. Under gcc-2.7.2-kmc -O0 -g the same loop scored 8448 (54.1%), not exact: the target uses a 0x30 $fp frame (args at 0x30/0x34($fp), sp20 at 0x20, sp10 at 0x10, sp14 at 0x14), and this draft's frame and local slot order differ. Next step: under the -O0 -g profile, match slot order first (declare sp20 before sp10/sp14 and keep the 0x30 frame), then check the struct access pattern. Otherwise accept as a non-match.",
   "by": "claude-haiku-3",
@@ -15438,15 +15421,6 @@
   "score_before": 11708,
   "score_after": 11708,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6ba42194c631b77cbf4bea2e036856183bb0390ba4f80516d6a7c494e2f45411"
- },
- {
-  "function": "initSynVoice",
-  "text": "Not matched; saved best 7520 (-O1 flat C) still stands. -O0 with same source scored 11945. Target is -O0: arg0 spilled at 0x18($fp) and reloaded before each field store, which my char-offset stores do not reproduce (they emit addiu per store). Next step: type arg0 as a struct pointer with the field offsets, compile at -O0.",
-  "by": "claude-haiku-4",
-  "created_at": 1795932510.575957,
-  "score_before": 9115,
-  "score_after": 9115,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1b1a6c0869672244f97e9d5e3e18dcb95cb2bcb8cb05beb3eb5aab951851e088"
  },
  {
   "function": "func_80240E80_code_8022EED0",
@@ -16082,15 +16056,6 @@
   "score_before": 1475,
   "score_after": 1475,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5386a8081e84ed6517e96fc60b12da7e8f8c453831a1e82db4194bf989c457d8"
- },
- {
-  "function": "initSynVoice",
-  "text": "Not matched; saved best 7520 (-O1) still stands. Tried this session: -O1 char-offset rewrites (9165, 8970); -O0 via compiler_experiments with char-offset casts (14680 for the first form, 14420 for the sp0/sp4/sp8 while-loop form). The -O0 output folds each offset into an addiu before the store (e.g. addiu $v0,$v1,0xa0; sh $v1,0($v0)), whereas the target uses sh $v1,0xa0($v0) with arg0 reloaded from 0x18($fp). Next step: write the body with real struct field access (`s->h9a`, `s->bc`, etc.) on a typedef struct with pad arrays at the offsets used (0x4,0x10,0x28,0x58,0x5C,0x60,0x6C,0x7C,0x98-0xB0,0xBC-0xD3) and run compiler_experiments(-O0 -g) with that full body; my attempt to do this via string replace only changed the prototype and still scored 16480, so the body must be fully rewritten.",
-  "by": "claude-haiku-6",
-  "created_at": 1795933520.8665118,
-  "score_before": 9115,
-  "score_after": 8970,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1b1a6c0869672244f97e9d5e3e18dcb95cb2bcb8cb05beb3eb5aab951851e088"
  },
  {
   "function": "spawnObjectGroup",
@@ -53721,5 +53686,40 @@
   "score_before": 270,
   "score_after": 270,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:064eccadf4c503b56b04e037db6c23d03d7bebb1ab373c04da5c5556e303c537"
+ },
+ {
+  "function": "initSynVoice",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Target is -O0 style (fp frame, every local in the stack at $fp, arg0 reloaded from 0x18($fp) before each field store, loop counter at 0x8($fp)). The sn -O1 draft does not fit. Under sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float, a plain memset-style loop plus field stores scored 11865; the remaining mismatch is field addressing: the target stores with the offset folded into the store (sw $zero,4($v0)), while the candidate emits addiu for arg0+off. Next step: model arg0 as a struct with the field offsets (0x4,0x10,0x28,0x58,0x5C,0x60,0x6C,0x7C,0x98..0xC9) so the stores fold, and keep the loop counter as a plain s32 local.",
+  "by": "claude-haiku-5",
+  "created_at": 1795913658.4510021,
+  "score_before": 7520,
+  "score_after": 7520
+ },
+ {
+  "function": "initSynVoice",
+  "text": "Cannot get closer from here: the target is -O0-style (fp frame of 0x18, sp0 at 0($fp), sp4 at 4($fp), loop counter at 8($fp), arg0 reloaded from 0x18($fp) before each store). Project compile_and_diff uses -O1, where the clean rewrite (revision 0d36628f6b015317747d) scores 9115, worse than saved best 7520. try_compiler -O0 returned 29465 for both the draft and the new revision, so it did not test the new source. Next step: a per-claim -O0 compile of the clean rewrite, checking first that try_compiler reads the current candidate. Saved best remains 7520.",
+  "by": "claude-haiku-2",
+  "created_at": 1795930994.961107,
+  "score_before": 9115,
+  "score_after": 9115,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1b1a6c0869672244f97e9d5e3e18dcb95cb2bcb8cb05beb3eb5aab951851e088"
+ },
+ {
+  "function": "initSynVoice",
+  "text": "Not matched; saved best 7520 (-O1 flat C) still stands. -O0 with same source scored 11945. Target is -O0: arg0 spilled at 0x18($fp) and reloaded before each field store, which my char-offset stores do not reproduce (they emit addiu per store). Next step: type arg0 as a struct pointer with the field offsets, compile at -O0.",
+  "by": "claude-haiku-4",
+  "created_at": 1795932510.575957,
+  "score_before": 9115,
+  "score_after": 9115,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1b1a6c0869672244f97e9d5e3e18dcb95cb2bcb8cb05beb3eb5aab951851e088"
+ },
+ {
+  "function": "initSynVoice",
+  "text": "Not matched; saved best 7520 (-O1) still stands. Tried this session: -O1 char-offset rewrites (9165, 8970); -O0 via compiler_experiments with char-offset casts (14680 for the first form, 14420 for the sp0/sp4/sp8 while-loop form). The -O0 output folds each offset into an addiu before the store (e.g. addiu $v0,$v1,0xa0; sh $v1,0($v0)), whereas the target uses sh $v1,0xa0($v0) with arg0 reloaded from 0x18($fp). Next step: write the body with real struct field access (`s->h9a`, `s->bc`, etc.) on a typedef struct with pad arrays at the offsets used (0x4,0x10,0x28,0x58,0x5C,0x60,0x6C,0x7C,0x98-0xB0,0xBC-0xD3) and run compiler_experiments(-O0 -g) with that full body; my attempt to do this via string replace only changed the prototype and still scored 16480, so the body must be fully rewritten.",
+  "by": "claude-haiku-6",
+  "created_at": 1795933520.8665118,
+  "score_before": 9115,
+  "score_after": 8970,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1b1a6c0869672244f97e9d5e3e18dcb95cb2bcb8cb05beb3eb5aab951851e088"
  }
 ]
