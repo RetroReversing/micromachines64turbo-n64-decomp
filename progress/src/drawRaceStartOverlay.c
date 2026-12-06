@@ -16,7 +16,7 @@ void setSoundCue(s8 arg0, s8 arg1, s8 arg2);
 void drawTiledTextureRegion(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
 void emitTextureLoadDl(s32 arg0);
 void func_8004DD60(void);
-void func_800DC72C(void);
+void updateEnvVectors(void);
 void func_800E05AC(void);
 void emitPerspectiveMatrixDl(void);
 s32 drawTiledTextureRegionAlt(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6);
@@ -111,7 +111,7 @@ extern u8 D_80122520;
         drawObjectPartsWide(sRacerSlot0);
         break;
     case 4:
-        func_800DC72C();
+        updateEnvVectors();
         gfxCursorPtr = &gfxCursor;
         dlCmd8 = (*gfxCursorPtr);
         (*gfxCursorPtr) = dlCmd8 + 8;

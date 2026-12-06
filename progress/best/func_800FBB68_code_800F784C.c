@@ -95,12 +95,11 @@ void func_800FBB68_code_800F784C(s32 arg0, u16 arg1, s32 arg2)
   screenOffset = arg2;
 #define arg2 screenOffset
   temp_fp = (((*((u8 *) (((s8 *) gameState) + 0x2953))) * 0x510) + 0xA8) + gameState;
-  temp_s1 = getPadPressedBits(gameState);
+  var_s1 = getPadPressedBits(gameState);
   temp_s2 = getPadHeldButtons();
-  temp_v0 = temp_s1 ^ D_801081E8;
-  temp_v1 = temp_s1 & 0xFFFF;
-  D_801081E8 = temp_v1;
-  temp_s1_2 = temp_v0 & temp_v1;
+  temp_v0 = var_s1 ^ D_801081E8;
+  D_801081E8 = (u16)var_s1;
+  temp_s1_2 = temp_v0 & D_801081E8;
   temp_v1_2 = *((u8 *) (((s8 *) raceHudBase) + 0x6D4));
   switch (temp_v1_2)
   {

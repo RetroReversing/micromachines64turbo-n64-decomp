@@ -30,7 +30,7 @@ s32 func_80065018();
 s32 func_80067540();
 s32 func_800D4BA0();
 s32 func_800DAF6C();
-s32 func_800DC72C();
+s32 updateEnvVectors();
 s32 func_800DFA98();
 s32 func_800E26A8();
 s32 func_800E26C0();
@@ -61,7 +61,7 @@ void drawSceneFrame(void) {
     origin.originX += D_80100670[0];
     origin.originY += D_80100670[1];
     origin.originZ = origin.originZ;
-    func_800DC72C();
+    updateEnvVectors();
     func_80047250();
     func_80038600(origin.rotMatrix);
     func_800D4BA0();
