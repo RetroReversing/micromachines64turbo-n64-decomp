@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 extern short D_802082DC;
-s16 func_80038BAC();
+s16 getRacerRankValue();
 s32 applyPhysicsTuning();
 s32 func_80039454();
 extern u8 altSoundMode;
@@ -61,7 +61,7 @@ extern s32 D_800B285C;
         (*(s32 *)((s8 *)arg0 + 0x210)) = (s32) (*(s32 *)((s8 *)arg0 + 0x1EC));
         return;
     }
-    (*(s16 *)((s8 *)arg0 + 0x122)) = func_80038BAC(arg0);
+    (*(s16 *)((s8 *)arg0 + 0x122)) = getRacerRankValue(arg0);
     applyPhysicsTuning(arg0);
     if ((*(s16 *)((s8 *)arg0 + 0x120)) != 0) {
         func_80039454(arg0, (*(s16 *)((s8 *)arg0 + 0x122)));

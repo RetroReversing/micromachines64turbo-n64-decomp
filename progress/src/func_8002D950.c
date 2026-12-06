@@ -4,7 +4,7 @@ s32 updateCameraFocus();
 s32 updateAllRacers();
 s32 updateRaceObjectSounds();
 s32 func_80040C44();
-s32 func_80047418();
+s32 updateCameraAssistSway();
 s32 updateRaceSequence();
 s32 func_8005EA88();
 s32 updateRaceCountdownSfx();
@@ -41,7 +41,7 @@ char __repair_stack_padding[8];
             updateObjectList();
             func_8005EA88();
             if (cameraAssistEnabled != 0) {
-                func_80047418();
+                updateCameraAssistSway();
             }
             updateCameraFocus(D_80125280);
             func_800E4540(D_80125280);

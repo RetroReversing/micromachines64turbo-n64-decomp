@@ -9,7 +9,7 @@ extern s16 D_80094030[];
 extern s16 D_80094250;
 extern void *gameState;
 
-s32 func_80038BAC(void *arg0) {
+s32 getRacerRankValue(void *arg0) {
     s32 s1;
     s32 i;
     s32 s2;

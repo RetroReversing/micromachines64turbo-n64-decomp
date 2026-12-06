@@ -40,7 +40,7 @@ extern s32 raceObjectCount;
 extern u8 racePhysicsActive;
 extern s32 racerSlotCount;
 extern u8 D_800B3020[];
-extern s32 D_800B31B0;
+extern s32 maxGridCellValue;
 extern s8 countdownBeepReady;
 extern M2C_UNK D_80125280;
 extern M2C_UNK func_8003EF4C;
@@ -69,15 +69,15 @@ extern M2C_UNK func_800D17AC;
     checkpointIdx = (s16)checkpointIndex;
     if ((checkpointIdx != 0) && (M2C_FIELD(arg0, u16 *, 0x160) == 0) && (M2C_FIELD(arg0, u8 *, 0x131) != 0) && (racePhysicsActive != 0)) {
         if (prevCheckpoint == 0) {
-            if (((s32) D_800B31B0 / 2) < checkpointIdx) {
+            if (((s32) maxGridCellValue / 2) < checkpointIdx) {
                 M2C_FIELD(arg0, u16 *, 0x13E) = (u16) (M2C_FIELD(arg0, u16 *, 0x13E) - 1);
             }
         } else if ((s16) prevCheckpoint != (s16) checkpointIndex) {
             if ((s16) prevCheckpoint < (s16) checkpointIndex) {
                 s32 temp_a0_2_a1;
                 temp_a0_2_a1 = (s16) checkpointIndex - (s16) prevCheckpoint;
-                if (((s32) D_800B31B0 / 2) < temp_a0_2_a1) {
-                    if (temp_a0_2_a1 < (D_800B31B0 - 0xA)) {
+                if (((s32) maxGridCellValue / 2) < temp_a0_2_a1) {
+                    if (temp_a0_2_a1 < (maxGridCellValue - 0xA)) {
                         checkpointIndex = 0x7FFF;
                     } else {
                         M2C_FIELD(arg0, s16 *, 0x13C) = func_8003EF0C((s32) (s16) checkpointIndex);
@@ -88,7 +88,7 @@ extern M2C_UNK func_800D17AC;
                         }
                     }
                 }
-            } else if ((checkpointDelta = (s16) prevCheckpoint - (s16) checkpointIndex, ((s32) D_800B31B0 / 2) < checkpointDelta)) {
+            } else if ((checkpointDelta = (s16) prevCheckpoint - (s16) checkpointIndex, ((s32) maxGridCellValue / 2) < checkpointDelta)) {
                 temp_v0 = M2C_FIELD(arg0, s16 *, 0x13C);
                 if ((temp_v0 < 0) || (*(u16 *) (D_800B3020 + temp_v0 * 4) != 0xFFFF)) {
                     checkpointIndex = 0x7FFF;

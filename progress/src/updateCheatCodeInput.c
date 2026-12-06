@@ -20,7 +20,7 @@ extern u32 cheatIndex;
 extern char cheatSequences[];
 extern s8 cameraAssistEnabled;
 extern s32 prevPadButtons;
-extern s32 D_800B2FD8;
+extern s32 cameraSwayVelocity;
 
 /* Tracks the eight-button cheat sequences: a sequence that is fully entered toggles its cheat and plays a sound. */
 void updateCheatCodeInput(s32 buttons)
@@ -69,7 +69,7 @@ void updateCheatCodeInput(s32 buttons)
             cheatToggle2 = cheatToggle2 == 0;
             cheatPending2 = 1;
             cameraAssistEnabled = 1;
-            D_800B2FD8 = -0x1F40;
+            cameraSwayVelocity = -0x1F40;
             break;
           case 3:
             cheatToggle3 = cheatToggle3 == 0;

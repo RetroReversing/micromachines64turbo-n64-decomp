@@ -1,6 +1,6 @@
 extern s32 raceObjectCount;
 extern s32 D_800B3018;
-extern s32 D_800B31B0;
+extern s32 maxGridCellValue;
 extern void *objectListHead;
 
 typedef struct { u8 pad[4]; u16 half; u8 flag; u8 rest[3]; } Entry10;
@@ -22,7 +22,7 @@ typedef struct {
     void *next;
 } Node;
 
-void func_80047F7C(void) {
+void scanObjectGrids(void) {
     Node *node;
     Info *info;
     s32 *src;
@@ -30,7 +30,7 @@ void func_80047F7C(void) {
     s32 i, j, k, idx;
     u16 h;
 
-    D_800B31B0 = 0;
+    maxGridCellValue = 0;
     node = objectListHead;
     if (node != NULL) {
         info = &D_800B3010;
@@ -55,8 +55,8 @@ do {
 } while (0);
 idx = count;
                         }
-                        if (D_800B31B0 < h) {
-                            D_800B31B0 = h;
+                        if (maxGridCellValue < h) {
+                            maxGridCellValue = h;
                         }
                     }
                 }
