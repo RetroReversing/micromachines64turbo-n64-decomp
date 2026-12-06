@@ -2901,7 +2901,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:36ba9b592ce0baec09b5c19346d96d3a8df7c437ee5b175c9ecda988f29faa4c"
  },
  {
-  "function": "func_800E61EC",
+  "function": "heapAlloc",
   "text": "mm-h15 (Haiku): bump allocator, gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2. Clean forms tried (all judged in the isolated judge, none beat the saved 240): ret=0 then if (D4 >= a0) with base/ret/D0/D4 update: 470; early return 0 on D4 < a0: 350; parameter overwrite (a0 += ret) 360-460; D4 = D4 - (...) spelling: 460. Remaining rows: the target re-loads D_801253C4 after the store to D_801253C0 (lui+lw again), ours reuses the compare value (cse across a store to another global); the arg0/base register arrangement follows. Not tried: volatile (Haiku rule: no volatile). Open blocker: how the source makes the second D4 read. Stall, not a boundary.",
   "by": "manual-d2d9a31634e846c7",
   "created_at": 1795722306.4983838,
@@ -2909,7 +2909,7 @@
   "score_after": 240
  },
  {
-  "function": "func_800E61EC",
+  "function": "heapAlloc",
   "text": "[Released without compiling it once; notes not checked by a compile.] Stalled at 350 best of mine (saved 240). Second read of D_801253C4 after the store to D_801253C0 is missing: gcc cse reuses the compare value. Need a source form that forces the reload without volatile.",
   "by": "manual-d2d9a31634e846c7",
   "created_at": 1795722307.2254279,
@@ -6166,7 +6166,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
  },
  {
-  "function": "func_800447C8",
+  "function": "allocSlotAssetBuffer",
   "text": "Best 627 (91%) at revision 7b7885c42bed560a078f. Main blocker: target frame -0x30 with 5 saved regs at 0x18..0x28; every candidate gets -0x28 with saves at 0x10..0x20 (8 extra bytes of local space in the original, source unknown). Secondary: p pointer lives in $v0 in target but $v1 in ours; the running sum stays in $s0 in target but is moved to $v0 in ours; target's pbase is `sll $v0,$a2,1; addu $v0,$v0,$a2; sll $v0,$v0,2`.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795907532.690987,
@@ -10485,7 +10485,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e1f8487e965e529a08f15ce7debaa400861931d8a47cf0cf805641146dac621c"
  },
  {
-  "function": "func_800447C8",
+  "function": "allocSlotAssetBuffer",
   "text": "Session haiku-2: frame now matches the target (-0x30, saves ra,s0..s3) with `char pad[8];` as the 8-byte local. Best this claim: 1235 (82%) at revision 5709da513ad7e5c5abf2: loop over i < n (n = 2, or D_80096A0C[0x6E] when D_80096A0C[0x70]==7); v = (s16)func_800411B0(i); a1 = v*4; c = *(s32*)((u8*)D_800B2D64 + a1); if (c != 0) sum += *(s32*)((u8*)D_800B2D60 + (a1 + v*2)*4 + 4) - c; a2 = v*2; p = (s32*)((u8*)D_800B2D60 + a2*3*4); sum += p[2]-p[1]; sum += p[5]-p[4]; sum = ((sum+0xF)&~0xF)+0x40; then D_80094270 = func_800E61EC(sum, 0). Remaining: target sign-extends v once and reuses v0 for a1 (sra right after the call, then sll a1,v0,2); ours copies through $a0 and has the a2 sll in a different slot, so the lw of c lands in $a2 not $a0. Tried after 1235: `a1 = v << 2` (same 1235), the old a2 = v*2 before the if (1270), a1/2 division (1667, sra mismatch), s32 v (1510). Next step: move the `pad` local out (try without it and with `s32 pad[2]`) only if the frame stays 0x30, then try the call-result sign extension as `v = (s16)(func_800411B0(i))` with v declared s32 and the if guard on c using `c != 0` before the a1 use.",
   "by": "claude-haiku-2",
   "created_at": 1795918944.7473438,
@@ -12281,7 +12281,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3ae2063ae7643c8e8afb183ac803576694d32ce7099f52e060750cc7b8a0dae"
  },
  {
-  "function": "func_800447C8",
+  "function": "allocSlotAssetBuffer",
   "text": "Session haiku-8: stalled. Saved C under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g scores 925 (same as saved best). A rewrite with named locals (v/a1/a2/c/sum/n, tail as (a2*3)*4 + D_800B2D60, p[] indexing) scored 1225 under the function's own profile, worse. Remaining differences: the target recomputes sll(a2,1)+a2 in the tail rather than reusing the if-body value; the D_80096A0C load precedes the jal in the target; the sum stays in $s0 and the counter in $s1. Prior agents already ran about 5000 automatic trials here. Next step (untested): try a loop with the counter in a separate variable and the tail written as a2*12 + D_800B2D60 under gcc-2.7.2-kmc -O2 -g.",
   "by": "claude-haiku-8",
   "created_at": 1795921556.1698282,
@@ -13018,7 +13018,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:de434d141136c1e18fbd5f2ca73c31bece34d5df4399900d8f3fd9ed93349d8b"
  },
  {
-  "function": "func_800447C8",
+  "function": "allocSlotAssetBuffer",
   "text": "Not matched. Saved best stays 925. Clean rewrite with the target's frame (u8 pad[8] gives 0x30 frame) scored 1230 (82%). Remaining diffs: register allocation (target: s1=i, s0=sum, a2 is computed in the branch delay slot of `beqz c`, i.e. `sll $a2,$v0,1` right after the c-load, while mine computes a2 with a separate move) and the tail address (a2*3)*4 + D_800B2D60 uses a2 directly. Loop: n = (u8)[D_80096A0C+0x6E] if byte [+0x70]==7 else 2; i from 0 while i<n; v=(s16)func_800411B0(i); c=*(s32*)(D_800B2D64+v*4); if c!=0 sum += *(s32*)(D_800B2D60+6v*4+4) - c; tail uses e=D_800B2D60+24v: sum += e[2]-e[1] + e[5]-e[4]; sum=((sum+15)&~15)+0x40. Next step: try a2 assigned only inside the c!=0 branch and in the tail (keep a2 = v*2 as a separate statement after the c load, not in an expression), or try -g with the own profile via try_compiler.",
   "by": "claude-haiku-1",
   "created_at": 1795922538.9231,
@@ -13646,7 +13646,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:27280aae7ac28ecc21de54f00fd471034924535501d503f0fa86754bc24112cb"
  },
  {
-  "function": "func_800447C8",
+  "function": "allocSlotAssetBuffer",
   "text": "Score 805 -> 480 by splitting the second accumulation into explicit s32 temporaries (t2/t1 from p[2],p[1] and p[5],p[4]). ~19 diff rows remain: mostly register allocation; target loop is 1 instruction longer (bnez ...ffd9 vs ...ffda) because it emits sll $v0,$a2,1; addu $v0,$v0,$a2 while mine emits addu $v0,$a1,$a2. No-change trials: expression respellings, a2 hoist, ++var_s1, statement swaps. Worse: a1 block scope 505, combined expression 970. Diagnostic flags: -fno-cse-follow-jumps 435, -fno-schedule-insns 445. Best C = revision 6250c0e96633f212e052.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795927494.2299478,
@@ -13913,7 +13913,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6661fcdbd67d5c669619a2dab79713d22c05eb9570c21504cf7b6e33a70ccd0a"
  },
  {
-  "function": "func_800447C8",
+  "function": "allocSlotAssetBuffer",
   "text": "Stalled, no match. Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations -g -fno-cse-follow-jumps -fno-cse-skip-blocks the saved C scores 435. Variants tried under that profile, all 435: s16 temp_v0 declaration; var_s1 += 1 moved between the last two loads. Restructuring the if-body to use a separate s32 t for arg2 (the `if (t != 0)` form) scored 505 under the function's own profile, worse than saved 480. The first mismatch is the trailing `bnez` encoding (target 1440ffd9, ours 1440ffda), so the loop body is one instruction longer in the target. Target puts `sra` before the D_800B2D64 lui, which points to the (s16) cast being applied earlier than ours.\nNext step: try a loop with the (s16) cast applied to var_s1 as an index or with the loop condition on temp_v0, to shorten the tail by one instruction.",
   "by": "claude-haiku-6",
   "created_at": 1795930327.086045,
@@ -14708,7 +14708,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:223d2b88f65bcb3a93089f5a8e4dc601b13dccd1239ab8fe18b92c3c71b41e5d"
  },
  {
-  "function": "func_800447C8",
+  "function": "allocSlotAssetBuffer",
   "text": "Frame fix: `u8 pad[8];` gives the target 0x30 frame (saved s0-s3, ra). Best local this session: 625 at revision 0bb962567af5e7b7ce58 (original var_a1/var_a2/arg2 shape with pad[8] and an extra `s32 arg2;` local). Its only instruction-level residual is the loop-tail: the target recomputes `sll $v0,$a2,1` before the `temp_v0_2` address (so loop is 1 instruction longer, bnez ...ffd9 vs ...ffda); the rest is register assignment. The saved best 480 (no pad) remains better. Splitting i4/i2 temporaries (score 1195) is worse. Next step: add a statement that recomputes `var_a2 = temp_v0 * 2;` immediately before `temp_v0_2 = ...` in revision 0bb962567af5e7b7ce58 and check whether the extra sll lands in the target position.",
   "by": "claude-haiku-5",
   "created_at": 1795931400.211284,
@@ -20016,7 +20016,7 @@
   "score_after": 8094
  },
  {
-  "function": "func_800411B0",
+  "function": "getSlotAssetIndex",
   "text": "Compiled one structured guess (score 3105, 40 vs 40 insns, control-flow order differs). Target: lbu 0x6A / beqz; lw D_80093268 / bnez; lbu 0x71 / beqz; lbu 0x70 then compare with 7 and 0xB; table path uses sll by 2 then (idx*5)<<4 indexing into D_800942EC plus D_80093278 offset, final lbu. The first branch order in my C is wrong (the target's first beqz goes to the 0xE-return block, not the table block). Next step: restructure the early-return condition as nested ifs matching beqz/bnez order before tuning the table index expression.",
   "by": "claude-haiku-1",
   "created_at": 1795945926.651825,
@@ -20603,7 +20603,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3844eabd6141b6f084f43313548d976ce96fd93e08acfb1b99e565933c32c206"
  },
  {
-  "function": "func_800411B0",
+  "function": "getSlotAssetIndex",
   "text": "Best candidate is revision de247666205c938c025f, score 730 (39 vs 40 insns). Declared D_80096A0C as void* and used u8 field loads at 0x6A/0x70/0x71/0x75. The 0x70==7 / 0xB chain now compiles correctly with goto blocks. Remaining differences: (1) row 13 target is `bne $v1,$v0,0x98` after the 0xB compare, while my code emits `beq`; the 70==0xB test should jump to the table with bne. (2) The table path: the target computes idx=(arg0*5)<<4, adds D_800942EC, then adds D_80093278 and loads lbu from (v1). My version loads D_80093278 into $at first. (3) The variant with `(s32)D_800942EC` in the index expression changed nothing (same 730). Tried: a version with switch-like ifs scored 1530, and the first version scored 2125.\ngoto-block version with 70==7 beq to block_75, `if (temp_v1 != 0xB) goto table;` fallthrough to block_75\nscored 730 (39 vs 40 insns); the 0xB compare still emits beq not bne, and the table base is loaded into $at before the index add",
   "by": "claude-haiku-5",
   "created_at": 1795946926.144346,
@@ -22999,7 +22999,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f3c8a7c51abbe1afb6ea24f2488fb85433ed7f7a179bb15f7cc74a682165f695"
  },
  {
-  "function": "func_800447C8",
+  "function": "allocSlotAssetBuffer",
   "text": "Stalled at 480 (93.1%) under the function's own profile; the suggested loop-tail variant gives the same 480 and the residual is register/order only. Next step: recompute temp_v0*2 for temp_v0_2 instead of reusing var_a2, to match the target's `sll $v0,$a2,1`.",
   "by": "claude-haiku-4",
   "created_at": 1795956468.437536,
@@ -23465,7 +23465,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
  },
  {
-  "function": "func_800447C8",
+  "function": "allocSlotAssetBuffer",
   "text": "Releasing at best 480 (93.1%). Two compiles this claim (480 each, no change). The remaining diff is one `sll $v0,$a2,1` that GCC folds into `addu $v0,$a1,$a2` (CSE with var_a1 = temp*4), plus the bnez offset. Next step: force a fresh temp for the second use, e.g. `var_a2 = temp_v0 * 2;` recomputed right before temp_v0_2, or try try_compiler with the gcc-2.7.2-kmc flags in the claim notes.",
   "by": "claude-haiku-7",
   "created_at": 1795964155.1113899,
@@ -23702,7 +23702,7 @@
   "score_after": 5055
  },
  {
-  "function": "func_800447C8",
+  "function": "allocSlotAssetBuffer",
   "text": "Near-match at 480 under the function's own SN64 -O1 profile; 435 under gcc-2.7.2-kmc -O2 -g -fno-cse-follow-jumps -fno-cse-skip-blocks (diagnostic; fixes the a1+a2 CSE so `sll $v0,$a2,1` reappears). Remaining diff is entirely scheduling/regalloc: `sra $v0,$v0,0x10` moved after the D_800B2D64 global load, `sll $v0,$a2,1` moved before the D_800B2D60 load, first `subu` result in $v0 instead of $v1, and `addiu $s1,$s1,1` scheduled early. Tried this session: five source variants (a2*3, s16 temp, no cast, for-increment spelling, cast on var_a1) all stayed 480; 11 compiler/flag profiles found no exact profile (best 435). Prior agents: 13 patches + 9 local repairs, all 480.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795967177.747168,
@@ -24583,7 +24583,7 @@
   "score_after": 2643
  },
  {
-  "function": "func_800411B0",
+  "function": "getSlotAssetIndex",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1900 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (another optimisation level of its compiler), 2365 under its own settings (the saved C: 1785); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795831920.859199,
@@ -25367,7 +25367,7 @@
   "score_after": 1272
  },
  {
-  "function": "func_800411B0",
+  "function": "getSlotAssetIndex",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2435 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -g (another optimisation level of its compiler), 2900 under its own settings (the saved C: 1655); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795887260.368704,
@@ -26667,7 +26667,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5abe03ea3856456ceedc06c5682a150590c78b6562f6a328cf3e09c49d00491f"
  },
  {
-  "function": "func_800447C8",
+  "function": "allocSlotAssetBuffer",
   "text": "Best 435 (rev 22dbf3c08605e97f5cdf), 126+ attempts. Remaining 18 diff rows are regalloc/scheduling only: sra scheduled after D_800B2D64 load instead of before; D_800B2D60 base in $v1 not $v0; second block loads offset 8 into $a1 not $a0; addiu $s1,$s1,1 lands before addiu $s0,$v0,0x40. Tried this session: flag sweep (best diagnostic 400 with -fno-schedule-insns, no source patch); local-repair backedge variants (1338/555); 6 source patches (inline loads 760, swapped t1/t2 455, split var_a2 480, drop dead do-while 555, split rounding 590, ++var_s1 tied 435). Historical: s16 temp_v0 480, (s16)temp_v0*4 435. Address range is gcc-2.7.2-kmc -O2 -fno-expensive-optimizations -g, not project sn-n64 -O1.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1795982361.701302,
@@ -27843,7 +27843,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bf6163a090520fd75659158d2a3528eb395c3b752cba781f86e67aea254c30c0"
  },
  {
-  "function": "func_800447C8",
+  "function": "allocSlotAssetBuffer",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 1457 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -fno-expensive-optimizations -g (another optimisation level of its compiler), 2097 under its own settings (the saved C: 435); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
   "created_at": 1795990817.6921668,
@@ -27939,7 +27939,7 @@
   "score_after": 900
  },
  {
-  "function": "func_800447C8",
+  "function": "allocSlotAssetBuffer",
   "text": "Best stays at score 150 (revision 6800be4fb13b1cff8547): only 10 diff rows, 6 register + 4 scheduling ties. Target differences: (1) sra $v0 immediately after sll, ours after the D_800B2D64 lui/lw; (2) first `subu` result in $v1, ours in $v0; (3) `sll $v0,$a2,1` after the D_800B2D60 lui/lw, ours before; (4) last block loads [0x14] into $v1 / [0x10] into $v0, ours swaps them. Tried this session: compiler_experiments -O1/-O2/-O3 on saved C (O1=2070, O2/O3=150), search_flags (all 11 variants 150), generic and typed_temporary local repairs (all 150/no diff change), full rewrite with s16 temp_v0 + s16 var_s1 + direct array expressions (2225), s16 temp_v0 alone (670 \u2014 adds an extra sll 17/sra pair), sum_shape family (465). None matched.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1795991136.908895,
@@ -30619,7 +30619,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:be3f7b22626c80cb7c784bc7a28305dd4f4a9e7df573de1c8f96e676d07ff3f0"
  },
  {
-  "function": "func_800447C8",
+  "function": "allocSlotAssetBuffer",
   "text": "Score 150 (70/70 insns, 10 diff rows): target schedules `sra $v0,$v0,16` immediately after the sign-extend `sll` and `sll $v0,$a2,1` after the D_800B2D60 load; ours schedules each one instruction later. Register diffs: subu/addu in the if-body use $v0 (target $v1), and the last lw/subu pair uses $a0/$v1/$v0 (target $v1/$v0/$v1). Tried this session, all 150 or worse: removing the (s16) cast, s32 vs s16 callee return declaration, `var_a2 = temp_v0 * 2` instead of `temp_v0 *= 2`, `(var_a2*3)*4` instead of `((var_a2<<1)+var_a2)*4`, moving var_a2 assignment before the D_800B2D64 load, and a named local for the second-pair difference (160). Earlier agent tried 24 explicit patches (best 435\u2192150) and 15 local repairs.",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1796008261.268231,
@@ -35045,7 +35045,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:9bb924261f557d7f5fe24c93bdc38df6762f7da0353086d0a15a063c57bb70d8"
  },
  {
-  "function": "func_800447C8",
+  "function": "allocSlotAssetBuffer",
   "text": "Best 150 (97.8%, 70/70 insns), 10 differing rows: target `sra $v0,$v0,16` right after `sll` (ours delays past D_800B2D64 lui/lw); first branch target `subu $v1,$v0,$a0; addu $s0,$s0,$v1` vs ours $v0; target `sll $v0,$a2,1` after join's D_800B2D60 lui/lw vs ours before; last pair target `lw $v1,0x14($v0); lw $v0,0x10($v0); subu $v1,$v1,$v0; addu $s0,$s0,$v1` vs ours `lw $a0,...; lw $v1,...; subu $v0,$a0,$v1; addu $s0,$s0,$v0`. Frame/saves match. ~17k prior automatic trials; cached stages resume.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1796030657.421988,
@@ -35741,7 +35741,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
  },
  {
-  "function": "func_800447C8",
+  "function": "allocSlotAssetBuffer",
   "text": "Best 150. Rewriting with s16 temp_v0, separate diff1 and second-pair locals and var_a2*12 gave 165 with only 5 diffs: sra position, missing sll $v0,$a2,1 (GCC CSEs it into addu $v0,$a1,$a2), branch offset. GCC 2.7.2 -O2 always CSEs (a2<<1)+a2 into a1+a2 here; need a source form that blocks that CSE. Also test gcc-2.7.2-kmc -O1 -g (most neighbours use it) via compiler_experiments.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1796034458.8425741,
@@ -38187,7 +38187,7 @@
   "score_after": 5192
  },
  {
-  "function": "func_800447C8",
+  "function": "allocSlotAssetBuffer",
   "text": "Best 150 (rev 6800be4fb13b1cff8547; gcc-2.7.2-kmc -O2 -fno-expensive-optimizations -g). Profiling: plain -O2 also 150; -O1 variants 2060, so -O2 is correct. Target 70 insns, candidate 70. Remaining 10 diff rows are mostly register allocation plus two order issues: (a) target emits `sll v0,v0,16; sra v0,v0,16` back-to-back before the D_800B2D64 global load, ours schedules sra after that load; (b) target emits `sll v0,a2,1; addu v0,v0,a2` for the var_a2*3 base after the D_800B2D60 global load, ours either CSEs it to `addu v0,a1,a2` (saved best) or emits the sll too early. Register diffs: target uses v1 for each subtraction result (`subu v1,v0,a0` / `subu v1,a0,v1` / `subu v1,v1,v0`) and `addu s0,s0,v1`; ours uses v0. This session's trials: `var_a2*3` = same 150 but sll at wrong position; adding s16 temp_s0 local = identical 150 (22nd repeat); `D_800B2D60 + (var_a2*3)*4` plus inline `[5]-[4]` loads = 775. All 3 local-repair options neutral at 150.\ns16 local, *3 spelling, global-first ordering, inline second pair, local repairs\nbest remains 150; target consistently uses v1 for subtraction results and addu s0,s0,v1",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1796052466.5235531,
@@ -39743,7 +39743,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:8e7cdcdd09c28edf2188041927ab3160dfa6cf7c9f6bd856740dc1b9cada7016"
  },
  {
-  "function": "func_800447C8",
+  "function": "allocSlotAssetBuffer",
   "text": "Improved 150\u219240 by fencing both global base loads and staging the final pair's first load. All instructions and order match; eight register rows remain over three accumulation deltas. Two explicit permutation sets and 200 repair variants did not beat 40. KMC without -g scored 200; SN 0001 and KMC no-schedule-insns2 tie 40.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796410037.671561,
@@ -55417,5 +55417,14 @@
   "created_at": 1796538057.4508429,
   "score_before": null,
   "score_after": null
+ },
+ {
+  "function": "setupRaceObject",
+  "text": "SN 0001 O1 + void/actual callee prototypes: score 20, trial 499f8eb92bfbe1c93ce0. arg1 as quotient fixes that block but breaks six size registers, score 30, f5f9cde65619b50dcbd4. Explicit correction and moving the first shift into the pointer guard did not help.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796538155.151082,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:181f74de7b20930b25490070fb558a5aab56600ed9b3bbcd21a83cbf5ffb911f"
  }
 ]

@@ -1,6 +1,6 @@
 s32 func_8002FAD4(s32, s32);
 s16 func_8002FC9C(s32);
-s16 func_800411B0(s32);
+s16 getSlotAssetIndex(s32);
 s32 loadAssetPairToSlot(s16, s32);
 extern s32 slotAltIds;
 extern s32 slotAssetIdCopies;
@@ -31,7 +31,7 @@ extern s32 slotAssetIds;
         do {
             idBase = (u8 *)&slotAssetIds;
             wantAlt = (reload & 0xFF) != 0;
-            assetId = func_800411B0(slot);
+            assetId = getSlotAssetIndex(slot);
             byteOffset = slot * 2;
             idEntry = (s16 *)((u8 *)(byteOffset + (int) idBase));
             *idEntry = assetId;

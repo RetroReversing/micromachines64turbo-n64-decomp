@@ -16,7 +16,7 @@ s32 func_8004351C();                            /* extern */
 s32 func_8004360C(s32, s32 *, s32);         /* extern */
 s32 func_8004383C(s32 *, s32 *);                /* extern */
 s32 func_80043928(s32 *, s32, s32);             /* extern */
-s32 *func_800E61EC(s32, s32);                   /* extern */
+s32 *heapAlloc(s32, s32);                   /* extern */
 s32 func_800E6240(s32);                         /* extern */
 s32 func_800E6270(s32);                         /* extern */
 extern s32 D_800B2D54;
@@ -35,26 +35,26 @@ extern s32 *D_800B2F50;
     s32 byteCount;
 
     dataCursor = (gTrackDataBase + 0xF) & ~0xF;
-    headerPtr = func_800E61EC(4, 0);
+    headerPtr = heapAlloc(4, 0);
     func_8004360C(dataCursor, headerPtr, 4);
     gNodeTableCount = *headerPtr;
     func_800E6240(4);
     dataCursor += 4;
     byteCount = gNodeTableCount * 4;
-    nodeDataTable = func_800E61EC(byteCount, 0);
+    nodeDataTable = heapAlloc(byteCount, 0);
     func_80043928(nodeDataTable, dataCursor, byteCount);
     dataCursor += byteCount;
     byteCount = gNodeTableCount * 8;
-    D_800B2F50 = func_800E61EC(byteCount, 0);
+    D_800B2F50 = heapAlloc(byteCount, 0);
     func_80043928(D_800B2F50, dataCursor, byteCount);
     dataCursor = (dataCursor + byteCount + 0xF) & ~0xF;
-    headerPtr = func_800E61EC(4, 0);
+    headerPtr = heapAlloc(4, 0);
     func_8004360C(dataCursor, headerPtr, 4);
     D_800B2D74 = *headerPtr;
     func_800E6240(4);
     dataCursor += 4;
     byteCount = D_800B2D74;
-    D_800B2D58 = func_800E61EC(byteCount, 0);
+    D_800B2D58 = heapAlloc(byteCount, 0);
     func_80043928(D_800B2D58, dataCursor, byteCount);
     dataCursor = (dataCursor + byteCount + 0xF) & ~0xF;
     func_8004383C(&dataCursor, &D_800B2D54);

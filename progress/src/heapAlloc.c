@@ -1,7 +1,7 @@
 extern s32 D_801253C0;
 extern u32 D_801253C4;
 
-s32 func_800E61EC(u32 arg0) {
+s32 heapAlloc(u32 arg0) {
     s32 old;
     s32 aligned;
 

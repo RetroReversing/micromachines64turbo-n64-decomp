@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800E61EC(M2C_UNK, M2C_UNK);                /* extern */
+s32 heapAlloc(M2C_UNK, M2C_UNK);                /* extern */
 extern M2C_UNK *D_800AD438;
 extern M2C_UNK *segmentLoadBase;
 extern s32 D_800AD440;
@@ -23,10 +23,10 @@ extern M2C_UNK D_801C8500;
 extern M2C_UNK D_801CB240;
 
 void func_800316C4(void) {
-    D_800AD450 = func_800E61EC(0x1D58, 0);
-    D_800AD44C = func_800E61EC(0x1058, 0);
-    D_800AD444 = func_800E61EC(0x47B8, 0);
-    D_800AD440 = func_800E61EC(0xFB8, 0);
+    D_800AD450 = heapAlloc(0x1D58, 0);
+    D_800AD44C = heapAlloc(0x1058, 0);
+    D_800AD444 = heapAlloc(0x47B8, 0);
+    D_800AD440 = heapAlloc(0xFB8, 0);
     segmentLoadBase = &D_801C8500;
     D_800AD438 = &D_801CB240;
 }

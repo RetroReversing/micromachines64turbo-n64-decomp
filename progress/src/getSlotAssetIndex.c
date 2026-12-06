@@ -18,7 +18,7 @@ extern s32 raceHudPage;
 extern char D_800942EC[];
 extern void *gameState;
 
-u8 func_800411B0(s32 arg0) {
+u8 getSlotAssetIndex(s32 arg0) {
 char *__repair_addr;
 
     char *__base_D_8009438C;

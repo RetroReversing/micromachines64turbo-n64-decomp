@@ -12,10 +12,10 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_800E61EC(s32, M2C_UNK);                    /* extern */
+s32 heapAlloc(s32, M2C_UNK);                    /* extern */
 extern s32 raceObjectCount;
 extern s32 racerAssetHeapCursor;
 
 void func_80043E18(void) {
-    racerAssetHeapCursor = func_800E61EC(raceObjectCount << 5, 0);
+    racerAssetHeapCursor = heapAlloc(raceObjectCount << 5, 0);
 }
