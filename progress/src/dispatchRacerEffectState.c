@@ -22,7 +22,7 @@ M2C_UNK resetRacerState(void *);                      /* extern */
 M2C_UNK releaseObjectSlot(void *);                      /* extern */
 M2C_UNK resetSignedObjectEffectState(void *);                      /* extern */
 M2C_UNK clearRacerEffectStateAlt2(void *);                      /* extern */
-M2C_UNK func_800716F0(void *);                      /* extern */
+M2C_UNK clearRacerEffectStateAlt3(void *);                      /* extern */
 M2C_UNK initRacerSpeedState(void *);                      /* extern */
 M2C_UNK clearSecondaryFadeSlot(void *);                      /* extern */
 M2C_UNK resolvePendingEvent(void *);                      /* extern */
@@ -60,7 +60,7 @@ M2C_UNK resolvePendingEvent(void *);                      /* extern */
         clearRacerEffectStateAlt2(racer);
         break;
     case 11:
-        func_800716F0(racer);
+        clearRacerEffectStateAlt3(racer);
         break;
     case 12:
         initRacerSpeedState(racer);
