@@ -7500,15 +7500,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:05d0497e1914e77af82a6c1c05e0488f509f7e3748cfa519ab87be57310b5b5a"
  },
  {
-  "function": "updateRaceAwardState",
-  "text": "Not matched. Best stays 3570 (revision ace20b5b3b45a58c15fa). Latest tries on this claim all scored worse: hoisting D_80108220 into a local p at the top gives 3980 (the lui/lw is then emitted at the top, not after the flag check, and the reuse uses $s0); p loaded after the D_80096A0C check gives 3590 or 4030 depending on how the m<5 branch is written. Confirmed: the && form for the 0xFF5/(u8)v test gives 4480; the & with == 0 form gives 3880. Confirmed: the m<5 / m!=0 branch shape in the 3570 revision is the right one. Remaining diff: the target loads D_80108220 once after the flag check, uses $a0 for both reads, and emits bnel/beqz for m!=0 with a shared return-1 target. Next step: start from revision ace20b5b3b45a58c15fa and only change the load: put `u8 *p = (u8 *)D_80108220;` in a separate statement right before `if (((u8 *)D_80096A0C)[0x71])` is not needed; instead try `if (((u8 *)D_80096A0C)[0x71] ...)` and then the D_80108220 read, keeping the single `(u8)v != 0` test.",
-  "by": "claude-haiku-2",
-  "created_at": 1795914566.7810261,
-  "score_before": 4480,
-  "score_after": 3570,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
- },
- {
   "function": "updateRaceStartTimer",
   "text": "Best rechecked remains saved 100 (revision 1d9fc2348cf40ee85284, m2c-shaped with do/while and var_v0_s16 names). A clean rewrite (cnt=(s16)(*(u16*)(arg0+0xC)+1); three blocks: cnt==0xB8 reset, cnt<3 draw block, cnt==3 / cnt==0x50 calls with stack arg 0x46; cnt>=0x81 loop setting +0x24C to (cnt&8)?0:1 over D_80093270 entries at stride 0x270; then cnt>=0x67 && D_80093284==0 block with q=(cnt-0x68)/40 and func_8002FCDC(q<2?0:1,0,0x80,0)) scored 2465 (revision 03f73c5456d94c82f53e). Differences: the target keeps 'D_8009418C = (D_80093284 ? D_80093284 : 1)' as one value (sb at join), and the loop base in the target is D_802081A8 computed as a2 with 'sb $zero/$a1' stores, not 0x24C off a pointer. Next step: start from the saved 100 draft and only change the 0x67 block (it is a separate top-level if in the target, not nested under cnt>=0x81) and the 0x24C loop store.",
   "by": "claude-haiku-8",
@@ -15843,14 +15834,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:1293f0318ae93e60e4fcb7263dbdfa92dd77a95f842b2a8544414a332e28b0bc"
  },
  {
-  "function": "updateRaceAwardState",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best 3570 (73.6%) under the function's profile. The gcc-2.7.2-kmc -mgp32 -mfp32 -O1 -g profile with the current draft also scores 3570; I did not reproduce the 3385 variant. Mismatch is in the m = D_80108220[0x977] block: the target keeps D_80108220 in $a0 and reads 0x977 from it (lbu $v1,0x977($a0)) with `slti $v0,$v1,5; beql`, while ours reloads the base into $v0 and emits `sltiu $a0`. The case-0 tail also differs (target tests func_800F8098 then returns via bnel/beqz chains). Next step: restructure only the m<5 block so the base is reused in $a0 (slti/beql shape), then fix the switch tail before touching declarations.",
-  "by": "claude-haiku-8",
-  "created_at": 1795933264.499531,
-  "score_before": 3385,
-  "score_after": 3385
- },
- {
   "function": "func_8023A400_code_8022EED0",
   "text": "Saved best 1000 (86.3%) at revision 00ae6be7cdfe99c262c0, the same source as the handoff. Recompiled: no change. The target keeps v = i*2 as a runtime sll before the loop label (with i in $s1, zeroed by addu), but our C folds it to move $v0,$zero because i is constant 0 on entry. Other diffs: s4 holds the constant 1 (we use the literal), and the second block recomputes 12*i via the same addu/sll.\nRecompiled the saved draft unchanged.\nScore 1000, no change; constant folding of v = i*2 at entry is the visible diff.",
   "by": "claude-haiku-2",
@@ -16866,15 +16849,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e5f4c4dc9d6c59547eff7dbbac487f2a6222629b7b8c0eac4f01d5d59f60590f"
  },
  {
-  "function": "updateRaceAwardState",
-  "text": "Not matched. Best now 3430 (revision e243cb180b54718e48c6, source: m==5/m>=5/m!=0 else-if chain for the m block, with `p = (u8*)D_80108220` set before the 0xFF5 check). Earlier: 3570 (ace20b5b3b45a58c15fa), hoisting p before 0xFF5 check with the original m if/else = 3590. Remaining diff: target keeps the D_80108220 base in $a0 and uses `slti $v0,$v1,5; beql` then `addiu $v0,zero,5` compare, then `bnel $v1,zero` to return 1; the tail `beqz $v1,0xf8` and two `j func_800F8178+0x208` jumps to the shared return. Our else-if chain still reloads via $a1 and writes `sb 6`. Untested next step: write m as `if (m < 5) { if (m != 0) return 1; } else if (m == 5) { p[0x977] = 6; return 0; } else return 0;` using the local p for both reads, then recheck the switch tail merge.",
-  "by": "claude-haiku-6",
-  "created_at": 1795936064.9913769,
-  "score_before": 3570,
-  "score_after": 3430,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
- },
- {
   "function": "func_800E6438",
   "text": "Stopping: this session's budget is nearly used, and the remaining diff is argument register allocation (arg1 in $s3, arg2 in $s0, D_8012542E loaded before the D_80125430 branch), which needs several structural trials I could not finish here. Best measured this session 2705 (revision f6c8e5bcecb63038f005); saved best 2349 stays. Frame 0x68 is solved by `f32 zf = 0.0f` as the float args plus `sp37 = arg4`. Next step: restructure the first branch so the lh of D_8012542E happens before the D_80125430 test, then recheck arg2 allocation.",
   "by": "claude-haiku-6",
@@ -17146,15 +17120,6 @@
   "score_before": 355,
   "score_after": 355,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a793651b623dac2ca815c3ee6db5f9c82cb3aac0efc8b1a4c9c33f9b31dfd1a2"
- },
- {
-  "function": "updateRaceAwardState",
-  "text": "Not matched. Best 3035 (77.5%), revision e7b037717ae44382bac5, from restructuring the `m = p[0x977]` block as `if (m < 5) { if (m != 0) return 1; } else { if (m != 5) return 0; p[0x977] = 6; return 0; }` (was 3430). Remaining: the target loads `D_80108220` into $a0 and keeps m as a byte in $v1 (`lbu $v1,0x977($a0); slti $v0,$v1,5; beql`), while mine reloads through $a1 and adds `andi $v1,$v1,0xff` plus extra branches. The switch on b and the shared return blocks (`j func+0x208` x2) still don't line up. Next step: make `m` a `s32` read, so the andi goes away, and keep `p` as the single base for both the 0xFF5 and 0x977 reads so GCC uses $a0 for the base.",
-  "by": "claude-haiku-1",
-  "created_at": 1795937937.458461,
-  "score_before": 3430,
-  "score_after": 3035,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
  },
  {
   "function": "func_800CEE1C",
@@ -17985,15 +17950,6 @@
   "score_after": 245
  },
  {
-  "function": "updateRaceAwardState",
-  "text": "Improved 3035 -> 2330 (revision 42e38424be2f4b25cef2): declare local `m` as `s32` (not u8) in the `m = p[0x977]` block; rest unchanged. Remaining diff: target emits `andi $v0,$s0,0xff` x2 in the switch tails and a `bnel $v1,$zero,0x208` ordering; ours emits `move $v0,$zero` and `beqz $v1`. Lui of D_80108220 is reloaded in target. Next step: make `s0` a u8 flag so the `& 0xFF` tails are emitted, and check whether case 2 should call func_800F7F24 vs func_800F7E94 first (target's call at row 102 is func_800F7E94).\n\nBest 2330 (revision 42e38424be2f4b25cef2): local m declared s32 in the m = p[0x977] block. Tried s0 as u8 (revision e8ae134efcb0121c05f8): still 2330, no change. Remaining diff is the switch-tail ordering: target has bnel $v1,$zero,0x208 at the first case-0 test, then andi $v0,$s0,0xff x2 and j to the common tail; ours uses beqz $v1 and move $v0,$zero. Next step: restructure the case-0 chain so each else-if tests the call result directly with a bnel-shaped condition (e.g. `if (!(func_800F8098() & 0xFF)) { ... }` nesting) rather than the flat else-if chain.\nm as s32 (2330); s0 as u8 (2330, no change)\n2330 vs 3035 baseline; s0 type change unchanged",
-  "by": "claude-haiku-3",
-  "created_at": 1795939935.699557,
-  "score_before": 3035,
-  "score_after": 2330,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
- },
- {
   "function": "updateRaceTimeDisplay",
   "text": "Claude-haiku-8: re-checked the saved candidate (revision 87db539e12c0, score 660; saved best 630 still stands). No new variant tried beyond the inherited one. The remaining diff is the branch shape at `if (temp >= 4)` (target `beqz $v0` to the else block, ours `bnez`) and the `temp_v1 != 2` branch (target `beq $v1,$v0` forward to a shared tail, ours `bne` with a nop). Previous attempts (shared-tail goto, if(temp<4) swap) scored 1040. Next step: start from the saved best 630 source, not 660, and try only the `temp_v1 != 2` test as `if (temp_v1 == 2) { ... } return;` with the 0xB call kept in the >=4 arm, one compile.",
   "by": "claude-haiku-8",
@@ -18603,15 +18559,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ee8f3a7745bd36e4e9b7a86ba932fc333452c58c676533c96b755d56dad806b9"
  },
  {
-  "function": "updateRaceAwardState",
-  "text": "Stopping: saved best 2330 (rev 42e38424be2f4b25cef2) is still the best; this session's variants (u8 s0: no effect; split case-0 else-if into independent ifs: 2360) did not improve. The remaining diff is the switch-tail shape (`andi $v0,$s0,0xff` + `j` back-edges vs our `move $v0,$zero`). Next step: from the 2330 source, write each case tail as its own `return s0 & 0xFF;` instead of falling through to the shared `if (s0 & 0xFF)` block.",
-  "by": "claude-haiku-7",
-  "created_at": 1795941132.574579,
-  "score_before": 2330,
-  "score_after": 2330,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
- },
- {
   "function": "emitTexturedSpriteDl",
   "text": "Not matched this session. Tried a plain pp-pointer rewrite (score 5145, missing CL12 masking) and then adding CL12 = ((x)&((s32)~(s16)(x)>>31)&0xFFF) to the E4 command (score 2855, revision f06227e45cdf7c4a5f8b). Remaining diff: the target's and/sll/sra/nor masking sequence for the B4 command and the E4 fields (`and $t0,$t0,$a2` x2, `slti/negu` x2), and the target's register rotation ($t4/$t3/$t1). The B4 w1 computation is still a guess. Saved best remains 825 (m2c draft, which does not compile as-is). Next step: rewrite the B4 block by copying the target's masking chain from get_assembly, instead of approximating it with -(s32)(t*8).",
   "by": "claude-haiku-5",
@@ -19143,15 +19090,6 @@
   "created_at": 1795942210.964874,
   "score_before": 1050,
   "score_after": 1050
- },
- {
-  "function": "updateRaceAwardState",
-  "text": "Best remains 2330 (rev 42e38424be2f4b25cef2). Tried on top of it: (a) per-case `return s0 & 0xFF;` tails -> 2330 no change; (b) `u8 s0` with `if (s0)` -> 2330 same diff; (c) m block restructured as `if (m == 5) {...} if (m > 5) return 0; if (m != 0) return 1;` -> 3260, worse (target keeps the m<5 / else-m==5 nesting, and the bnel/beqz order differs). Remaining diff: target's switch tails use `andi $v0,$s0,0xff` and a `bnel $v1,$zero` for the D_80108220 check; ours emits `move $v0,$zero`. Next step: keep the original 2330 m block nesting; only try changing how the case-0 else-if chain is written, since the target's `j` back-edges to the shared epilogue look like a single shared tail rather than per-case returns.",
-  "by": "claude-haiku-4",
-  "created_at": 1795942212.2219908,
-  "score_before": 2330,
-  "score_after": 2330,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
  },
  {
   "function": "updateVehicleVisibility",
@@ -22606,15 +22544,6 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:07a8ebe3d3571b3e2b9dfefe5baec248a38997b26c6c14238bacf5409847a314"
  },
  {
-  "function": "updateRaceAwardState",
-  "text": "Best 1045 (92.2%), revision 88f5d63234e6f8d32567. Wins this session: 2330\u21921850 by `default: return s0 & 0xFF;` plus writing the m==5 store through the global `((u8 *)D_80108220)[0x977] = 6;` (forces target's lui/lw reload); 1850\u21921240 by swapping switch case order to 0,2,1,3 (target lays out case2 block before case1); 1240\u21921145 by testing a second read of `p[0x977]` for the body branch; 1145\u21921045 by adding a `done_zero:` label at function end and `goto done_zero;` in the m>=5 arm (moves the store block toward the tail). Remaining 13 rows: target has `bnel $v1,$zero,end` (branch-likely), `beqz $v1,body`, `beq $v1,$v0,store` where ours has `bnez`, a second `lbu $v0,0x977($a0)`, `bne $v1,$v0,end`; plus tail `j +0x1d8` vs ours `j +0x20c` because our block layout is 1 insn longer. Tried and worse: fully flat m>=5 restructure (2405), `goto body` only (no effect), switch(m) for the 1-4 cases (no effect), inlining the whole body inside `if (m==0)` (1330), adjacent double read `m3` (1305), `u8 m` (1825).",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795951179.051326,
-  "score_before": 2330,
-  "score_after": 1045,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
- },
- {
   "function": "updateRaceHudSlotQueue",
   "text": "Best score 1950; saved_best revision 5374ed87ab52bf87887f. Big win: replacing the nested if/else dispatch (`!=1`, then `>=2`, then `==0`) with `switch (state) { case 0: goto state0; case 1: goto state1; case 2: goto state2; default: return; }` reproduces the target's `beq state,1; slti; beql; beqz` dispatch (3000\u21922685\u21921950). Block source order state0, state1, state2 also matches the target's layout. Remaining blockers: (a) callee-saved/caller-saved allocation differs \u2014 target keeps state in $v1, the running pointer in $a0 and the base reload in $v0; ours uses $a0 for state and $v1 for the base reload (~36 regalloc rows); (b) target emits `move $a0,$v1` in each loop preheader then `addu $a0,$a0,$v` in the body, while ours emits an extra `lui/lw` reload pair in each loop (net +2 insns), shifting the two `j end` targets by 8 bytes; (c) resulting branch-offset differences. Failed: a cached `s8 *p` pointer variable initialized once per state block and used for the computed stores raised the score to 2955 (more registers spilled), so do not repeat that approach.",
   "by": "opencode-hy4-flash-free-2",
@@ -23440,15 +23369,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:d668f6382dafdcff9e078b6f5a251eed7288ecbd2ca6454bf738372211734ae2"
  },
  {
-  "function": "updateRaceAwardState",
-  "text": "Best 1045 (92.2%) = saved_best revision 88f5d63234e6f8d32567; restored as working candidate. All 13 remaining diff rows are in the `m = p[0x977]` block and downstream jump targets. Target m block: `lbu $v1,0x977($a0); slti $v0,$v1,5; beql $v0,$zero,L8260 (delay v0=5); bnel $v1,$zero,end (delay v0=1); beqz $v1,body (delay v0=0); j end; nop`; L8260: `beq $v1,$v0,store (delay v0=6); j end (delay v0=0)`; store block at tail 0x1f8 (`lui/lw D_80108220; sb $v0,0x977`). Ours: `bnez` instead of `bnel`, extra `lbu $v0,0x977($a0)` from `s32 m2 = p[0x977]`, `beqz $v0` instead of `beqz $v1`, `bne` instead of `beq`, store inline, function 136 vs target 135 insns so all j targets are +4. Tried and worse this session: removing m2 \u2192 1290 (and 1320 combined with tail-store); `if (m)` / `if (m > 0)` / `if (0 != m)` \u2192 all 1045, no instruction change; moving store to a `store6:` label before `done_zero:` with `if (m != 5) goto done_zero; goto store6;` \u2192 1065 (fixed 3 rows: the beq/store-order block, but introduced jump-target shifts). Historical worse attempts: `u8 m` 1825, adjacent double read m3 1305, flat m>=5 restructure 2405, switch(m) no effect. search_flags: all 12 flag variants score 1045 \u2014 not compiler settings. Local repairs (stack_object_extent, stack_object_size, volatile_global_plain): all 1045, no change.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795956648.845363,
-  "score_before": 1045,
-  "score_after": 1045,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
- },
- {
   "function": "func_800E55A8",
   "text": "Best so far: 125 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float -g (try_compiler), and 170 under the function's default profile (compiled as revision 2f692063d97e106b326b). Frame now matches (-0x40, saves at 0x3c..0x20): the 16-byte `u8 buf[16]` local with `&buf[0]`/`&buf[1]` in the call and `buf[0]`/`buf[1]` in the stores gives sp10 at 0x10 and sp11 at 0x11. Remaining diff: target does `move $s4,$s1` after the `andi/blez` guard; ours has `move $s4,$zero` and the andi/blez before it. Tried and worse under sn64: moving `s4 = s1` after the sum block (465), `v1 = n` hoisted above the guard (505), `s4 = s1` placed after `s1 = 0` (130, $a0/$s4 swap). Next step: make the guard sequence `andi $v0,$s2,0xffff; move $v1,$v0; blez $v0` fall after `move $s4,$s1` (e.g. a separate `n` variable kept only in $v0), keeping the buf[16] layout.",
   "by": "claude-haiku-1",
@@ -23806,15 +23726,6 @@
   "score_before": 3994,
   "score_after": 3489,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2285d51cf8d48a3dbae66e817465ff099b64148655af7755eda4d2ebdd09c513"
- },
- {
-  "function": "updateRaceAwardState",
-  "text": "Restored saved_best (revision 88f5d63234e6f8d32567, score 1045/92.2%). Tested the previous agent's validated goto rewrite: regressed to 1440 (bnez/bne instead of target bnel/beq, all jump targets shifted). Then tested two m-block restructurings (no m2 reload with `if (m>=5){if(m==5)store;return 0;} if(m!=0)return 1; if(m==0)goto body;return 0;` and m2c-style duplicate `if(m!=0)return 0;`): both scored 1655, with `bnez $v0,0xf0` replacing target's `beql $v0,$zero,0xe8`. So the saved best's `m<5` if/else shape is load-bearing for the correct `beql`; the remaining 13 diff rows in the m block are extremely sensitive. Target m block (from asm): `lbu v1,0x977(a0); slti v0,v1,5; beql v0,zero,L8260 (delay v0=5); bnel v1,zero,end (delay v0=1); beqz v1,body (delay v0=0); j end; nop; L8260: beq v1,v0,store (delay v0=6); j end (delay v0=0)`. Saved best differs only in `bnel`(vs bnez), an extra `lbu v0,0x977(a0)`, `beqz` register and `beq`(vs bne). 165+ prior attempts; no fruitful local repair family.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795962098.468832,
-  "score_before": 1045,
-  "score_after": 1045,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
  },
  {
   "function": "func_800DF074",
@@ -29411,15 +29322,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:28b635f39c6593bd593af7a9318139a69b54920768252268ce7f8413e43acf5c"
  },
  {
-  "function": "updateRaceAwardState",
-  "text": "Best 1045. All 13 diffs are in the m=p[0x977] block: target `bnel v1,zero,end (v0=1); beqz v1,body (v0=0); beq v1,v0,store (v0=6)` with one load; candidate has `bnez`, extra `lbu v0,0x977`, `bne`, and different jump targets. Verified: removing the m2 reload regresses to 1290 (changes branch layout); inverting the store condition is score-neutral; branch_orientation/polarity families give 1790/1045. Next step: rebuild the block with a single m load and a common return that assigns v0 in each delay slot.\nremoved m2 reload; inverted m==5 store condition; branch_orientation/polarity repair families\nremove reload 1290; inversion 1045 equal; branch variants 1790/1045; best stays 1045",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1795996422.370728,
-  "score_before": 1045,
-  "score_after": 1045,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
- },
- {
   "function": "func_800E55A8",
   "text": "Hard near-match: saved C revision 2f692063d97e106b326b scores 170 under project's SN64 -O1 (no -g), but ONLY 125 under SN64 GCC 2.7.2 (0001) -G0 -mips3 -O1 -mgas -meb -mhard-float -g (5 instruction positions). Under -g, every difference is in the first block: target `addu $s4,$s1,$zero; andi $v0,$s2,0xffff; addu $v1,$v0,$zero; blez $v0; addu $s0,$zero,$zero` vs ours `andi $v0,$s2,0xffff; blez $v0; addu $s4,$zero,$zero (delay); addu $v1,$v0,$zero; addu $s0,$zero,$zero`. GCC constant-folds s1=0 into s4=0 and uses it as branch delay slot; need source shape that keeps a real reg-reg copy from s1 and lets s0=0 fill the delay slot. Tried and judged neutral at 125 under -g: every algebraic identity for `s4 = s1` (|0, ^0, *1, /1, <<0, ternary, casts, u32 types, inline copy helper = worse 420, union pun = no compile, goto/label/do-while=0, line-number regrouping), plus -g3, -fno-schedule-insns, -fno-schedule-insns2, -fno-strength-reduce, as0004; -fno-delayed-branch and -O2 are far worse. search_flags (KMC variants) all 170. Next: try a source where the $s1 value is NOT a compile-time constant zero at the copy, e.g. make the output index a different pseudo initialized from a non-foldable zero expression without extra insns; or accept -g as this range's flag and suggest it.\n\n[Released without compiling it once; notes not checked by a compile.] Near-match 170 under project flags; 125 (5 instruction positions) under SN64 GCC 2.7.2 (0001) -O1 -g. Under -g the only differences are the first block: target has a real reg-reg copy `addu $s4,$s1,$zero` before `andi $v0,$s2,0xffff`, while GCC folds s1=0 into `addu $s4,$zero,$zero` in the branch delay slot and puts `s0=0` after the branch. ~30 source-shape experiments under -g (identities, casts, types, unions, labels, inline helper, line regrouping) all stayed at 125 or worse; -g3/-fno-schedule-insns/-fno-schedule-insns2/-fno-strength-reduce/as0004 all 125; other compilers >=335; KMC flag variants all 170. Saved best revision 2f692063d97e106b326b retained.",
   "by": "opencode-hy4-flash-free-5",
@@ -31682,15 +31584,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:1f635c7c051cc8d0dcb47c1c37c87d3a1d4c78bb5c0b023fac4f1284f2315a0c"
  },
  {
-  "function": "updateRaceAwardState",
-  "text": "Best 1045 at revision 88f5d63234e6f8d32567. All 13 diff rows are in the `m = p[0x977]` block: target has one load then `bnel v1,zero,exit (v0=1); beqz v1,body (v0=0); beq v1,v0,store (v0=6)`; candidate has `bnez`, an extra `lbu v0,0x977($a0)`, `beqz v0`, `bne`, and shifted branch targets. Tested this session: removing the m2 reload (1290), m as u8 (1825), m2 as u8 or `(u8)m2` (both neutral 1045), alternate global expression (1395), extra `if (m2 != 0) return 0;` (7760). Baseline restored at 88f5d63234e6f8d32567. Deep Permuter exhausted 96 global_site_forms, 46 phantom_wide_local, 38 local_weight_ladder, 15 dead_scratch_reuse trials without improvement.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796011208.845928,
-  "score_before": 1045,
-  "score_after": 1045,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
- },
- {
   "function": "drawTiledTextureRegionAlt",
   "text": "Best remains 1079 (saved_best revision 6af988b4da6d7871fefe). Established facts: (1) compiler for this range is gcc-2.7.2-kmc -O1, and target frame is -0x20 so the three stack args are read at 0x30($sp)=arg4 -> s1, 0x34($sp)=arg5 (dead, reused as loop temp a2), 0x3B($sp)=arg6 byte -> a0; saved_best compiles frame -0x28 and reads them 8 bytes higher. (2) Target FD100000+4 stores s1=arg4, but saved_best stores arg5. (3) Target uses beqz guards (if arg0!=0 / arg1!=0, not >0), hoists temp_t4=((t2*4)&FFF)<<12, temp_t3=(((t2+0x10)*4)&FFF)<<12 and temp_v1_17=arg2+t2 before the inner loop (m2c draft has these; saved_best computes inline inside). (4) Target merges the B900031D w1 store after the branch (sw v0,4(v1) at .L800E1F54); saved_best duplicates it in both arms plus __repair_phase_temp_a1_a1 scaffolding. (5) TRIED AND FAILED: full m2c-draft rewrite with `extern s32 *D_800AD1E4;` and pointer +=8 scored 21635 \u2014 GCC emits lui of the global on EVERY write (~59 lui, %lo operands) instead of caching one base register. Keep the `extern Gfx *D_800AD1E4[]` / `D_800AD1E4[0]++` form, which generates target's `lw v1,0(a1)` / `sw v0,0(a1)` shape. Do not repeat that rewrite.\nm2c-style full rewrite with extern s32 *D_800AD1E4 and direct pointer increments\nscore 21635 (worse); target's cached base register lost; saved_best still 1079",
   "by": "opencode-hy4-flash-free-2",
@@ -32998,15 +32891,6 @@
   "score_before": 4185,
   "score_after": 3658,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:38ebda5503a1a88f7c893df1617dcf7de6f538bf0cc58284fabfbe7d58b96a60"
- },
- {
-  "function": "updateRaceAwardState",
-  "text": "Matched (0, 135 insns). Winning m dispatch: `switch (m) { case 0: goto body; case 1..4: return 1; case 5: goto store; default: return 0; }` (gives target's beql/bnel + delay-slot constants). Inner switch on b must use `default: break;` so jumps go to the shared `if (s0) func_800315EC(...)` tail; `default: return s0 & 0xFF;` leaves two jumps to the epilogue. Failed: if/else-if chains (700 merged branches, 865 with m2 copy and no likely bits).",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796017836.377646,
-  "score_before": 1290,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
  },
  {
   "function": "func_800EDE28",
@@ -53801,5 +53685,121 @@
   "score_before": 9060,
   "score_after": 9060,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:66164dd9a98de967726f39920aab4d367e02326be86fce7966d3199cf9b558f6"
+ },
+ {
+  "function": "updateRaceAwardState",
+  "text": "Not matched. Best stays 3570 (revision ace20b5b3b45a58c15fa). Latest tries on this claim all scored worse: hoisting D_80108220 into a local p at the top gives 3980 (the lui/lw is then emitted at the top, not after the flag check, and the reuse uses $s0); p loaded after the D_80096A0C check gives 3590 or 4030 depending on how the m<5 branch is written. Confirmed: the && form for the 0xFF5/(u8)v test gives 4480; the & with == 0 form gives 3880. Confirmed: the m<5 / m!=0 branch shape in the 3570 revision is the right one. Remaining diff: the target loads D_80108220 once after the flag check, uses $a0 for both reads, and emits bnel/beqz for m!=0 with a shared return-1 target. Next step: start from revision ace20b5b3b45a58c15fa and only change the load: put `u8 *p = (u8 *)D_80108220;` in a separate statement right before `if (((u8 *)D_80096A0C)[0x71])` is not needed; instead try `if (((u8 *)D_80096A0C)[0x71] ...)` and then the D_80108220 read, keeping the single `(u8)v != 0` test.",
+  "by": "claude-haiku-2",
+  "created_at": 1795914566.7810261,
+  "score_before": 4480,
+  "score_after": 3570,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
+ },
+ {
+  "function": "updateRaceAwardState",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Best 3570 (73.6%) under the function's profile. The gcc-2.7.2-kmc -mgp32 -mfp32 -O1 -g profile with the current draft also scores 3570; I did not reproduce the 3385 variant. Mismatch is in the m = D_80108220[0x977] block: the target keeps D_80108220 in $a0 and reads 0x977 from it (lbu $v1,0x977($a0)) with `slti $v0,$v1,5; beql`, while ours reloads the base into $v0 and emits `sltiu $a0`. The case-0 tail also differs (target tests func_800F8098 then returns via bnel/beqz chains). Next step: restructure only the m<5 block so the base is reused in $a0 (slti/beql shape), then fix the switch tail before touching declarations.",
+  "by": "claude-haiku-8",
+  "created_at": 1795933264.499531,
+  "score_before": 3385,
+  "score_after": 3385
+ },
+ {
+  "function": "updateRaceAwardState",
+  "text": "Not matched. Best now 3430 (revision e243cb180b54718e48c6, source: m==5/m>=5/m!=0 else-if chain for the m block, with `p = (u8*)D_80108220` set before the 0xFF5 check). Earlier: 3570 (ace20b5b3b45a58c15fa), hoisting p before 0xFF5 check with the original m if/else = 3590. Remaining diff: target keeps the D_80108220 base in $a0 and uses `slti $v0,$v1,5; beql` then `addiu $v0,zero,5` compare, then `bnel $v1,zero` to return 1; the tail `beqz $v1,0xf8` and two `j func_800F8178+0x208` jumps to the shared return. Our else-if chain still reloads via $a1 and writes `sb 6`. Untested next step: write m as `if (m < 5) { if (m != 0) return 1; } else if (m == 5) { p[0x977] = 6; return 0; } else return 0;` using the local p for both reads, then recheck the switch tail merge.",
+  "by": "claude-haiku-6",
+  "created_at": 1795936064.9913769,
+  "score_before": 3570,
+  "score_after": 3430,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
+ },
+ {
+  "function": "updateRaceAwardState",
+  "text": "Not matched. Best 3035 (77.5%), revision e7b037717ae44382bac5, from restructuring the `m = p[0x977]` block as `if (m < 5) { if (m != 0) return 1; } else { if (m != 5) return 0; p[0x977] = 6; return 0; }` (was 3430). Remaining: the target loads `D_80108220` into $a0 and keeps m as a byte in $v1 (`lbu $v1,0x977($a0); slti $v0,$v1,5; beql`), while mine reloads through $a1 and adds `andi $v1,$v1,0xff` plus extra branches. The switch on b and the shared return blocks (`j func+0x208` x2) still don't line up. Next step: make `m` a `s32` read, so the andi goes away, and keep `p` as the single base for both the 0xFF5 and 0x977 reads so GCC uses $a0 for the base.",
+  "by": "claude-haiku-1",
+  "created_at": 1795937937.458461,
+  "score_before": 3430,
+  "score_after": 3035,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
+ },
+ {
+  "function": "updateRaceAwardState",
+  "text": "Improved 3035 -> 2330 (revision 42e38424be2f4b25cef2): declare local `m` as `s32` (not u8) in the `m = p[0x977]` block; rest unchanged. Remaining diff: target emits `andi $v0,$s0,0xff` x2 in the switch tails and a `bnel $v1,$zero,0x208` ordering; ours emits `move $v0,$zero` and `beqz $v1`. Lui of D_80108220 is reloaded in target. Next step: make `s0` a u8 flag so the `& 0xFF` tails are emitted, and check whether case 2 should call func_800F7F24 vs func_800F7E94 first (target's call at row 102 is func_800F7E94).\n\nBest 2330 (revision 42e38424be2f4b25cef2): local m declared s32 in the m = p[0x977] block. Tried s0 as u8 (revision e8ae134efcb0121c05f8): still 2330, no change. Remaining diff is the switch-tail ordering: target has bnel $v1,$zero,0x208 at the first case-0 test, then andi $v0,$s0,0xff x2 and j to the common tail; ours uses beqz $v1 and move $v0,$zero. Next step: restructure the case-0 chain so each else-if tests the call result directly with a bnel-shaped condition (e.g. `if (!(func_800F8098() & 0xFF)) { ... }` nesting) rather than the flat else-if chain.\nm as s32 (2330); s0 as u8 (2330, no change)\n2330 vs 3035 baseline; s0 type change unchanged",
+  "by": "claude-haiku-3",
+  "created_at": 1795939935.699557,
+  "score_before": 3035,
+  "score_after": 2330,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
+ },
+ {
+  "function": "updateRaceAwardState",
+  "text": "Stopping: saved best 2330 (rev 42e38424be2f4b25cef2) is still the best; this session's variants (u8 s0: no effect; split case-0 else-if into independent ifs: 2360) did not improve. The remaining diff is the switch-tail shape (`andi $v0,$s0,0xff` + `j` back-edges vs our `move $v0,$zero`). Next step: from the 2330 source, write each case tail as its own `return s0 & 0xFF;` instead of falling through to the shared `if (s0 & 0xFF)` block.",
+  "by": "claude-haiku-7",
+  "created_at": 1795941132.574579,
+  "score_before": 2330,
+  "score_after": 2330,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
+ },
+ {
+  "function": "updateRaceAwardState",
+  "text": "Best remains 2330 (rev 42e38424be2f4b25cef2). Tried on top of it: (a) per-case `return s0 & 0xFF;` tails -> 2330 no change; (b) `u8 s0` with `if (s0)` -> 2330 same diff; (c) m block restructured as `if (m == 5) {...} if (m > 5) return 0; if (m != 0) return 1;` -> 3260, worse (target keeps the m<5 / else-m==5 nesting, and the bnel/beqz order differs). Remaining diff: target's switch tails use `andi $v0,$s0,0xff` and a `bnel $v1,$zero` for the D_80108220 check; ours emits `move $v0,$zero`. Next step: keep the original 2330 m block nesting; only try changing how the case-0 else-if chain is written, since the target's `j` back-edges to the shared epilogue look like a single shared tail rather than per-case returns.",
+  "by": "claude-haiku-4",
+  "created_at": 1795942212.2219908,
+  "score_before": 2330,
+  "score_after": 2330,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
+ },
+ {
+  "function": "updateRaceAwardState",
+  "text": "Best 1045 (92.2%), revision 88f5d63234e6f8d32567. Wins this session: 2330\u21921850 by `default: return s0 & 0xFF;` plus writing the m==5 store through the global `((u8 *)D_80108220)[0x977] = 6;` (forces target's lui/lw reload); 1850\u21921240 by swapping switch case order to 0,2,1,3 (target lays out case2 block before case1); 1240\u21921145 by testing a second read of `p[0x977]` for the body branch; 1145\u21921045 by adding a `done_zero:` label at function end and `goto done_zero;` in the m>=5 arm (moves the store block toward the tail). Remaining 13 rows: target has `bnel $v1,$zero,end` (branch-likely), `beqz $v1,body`, `beq $v1,$v0,store` where ours has `bnez`, a second `lbu $v0,0x977($a0)`, `bne $v1,$v0,end`; plus tail `j +0x1d8` vs ours `j +0x20c` because our block layout is 1 insn longer. Tried and worse: fully flat m>=5 restructure (2405), `goto body` only (no effect), switch(m) for the 1-4 cases (no effect), inlining the whole body inside `if (m==0)` (1330), adjacent double read `m3` (1305), `u8 m` (1825).",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795951179.051326,
+  "score_before": 2330,
+  "score_after": 1045,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
+ },
+ {
+  "function": "updateRaceAwardState",
+  "text": "Best 1045 (92.2%) = saved_best revision 88f5d63234e6f8d32567; restored as working candidate. All 13 remaining diff rows are in the `m = p[0x977]` block and downstream jump targets. Target m block: `lbu $v1,0x977($a0); slti $v0,$v1,5; beql $v0,$zero,L8260 (delay v0=5); bnel $v1,$zero,end (delay v0=1); beqz $v1,body (delay v0=0); j end; nop`; L8260: `beq $v1,$v0,store (delay v0=6); j end (delay v0=0)`; store block at tail 0x1f8 (`lui/lw D_80108220; sb $v0,0x977`). Ours: `bnez` instead of `bnel`, extra `lbu $v0,0x977($a0)` from `s32 m2 = p[0x977]`, `beqz $v0` instead of `beqz $v1`, `bne` instead of `beq`, store inline, function 136 vs target 135 insns so all j targets are +4. Tried and worse this session: removing m2 \u2192 1290 (and 1320 combined with tail-store); `if (m)` / `if (m > 0)` / `if (0 != m)` \u2192 all 1045, no instruction change; moving store to a `store6:` label before `done_zero:` with `if (m != 5) goto done_zero; goto store6;` \u2192 1065 (fixed 3 rows: the beq/store-order block, but introduced jump-target shifts). Historical worse attempts: `u8 m` 1825, adjacent double read m3 1305, flat m>=5 restructure 2405, switch(m) no effect. search_flags: all 12 flag variants score 1045 \u2014 not compiler settings. Local repairs (stack_object_extent, stack_object_size, volatile_global_plain): all 1045, no change.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795956648.845363,
+  "score_before": 1045,
+  "score_after": 1045,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
+ },
+ {
+  "function": "updateRaceAwardState",
+  "text": "Restored saved_best (revision 88f5d63234e6f8d32567, score 1045/92.2%). Tested the previous agent's validated goto rewrite: regressed to 1440 (bnez/bne instead of target bnel/beq, all jump targets shifted). Then tested two m-block restructurings (no m2 reload with `if (m>=5){if(m==5)store;return 0;} if(m!=0)return 1; if(m==0)goto body;return 0;` and m2c-style duplicate `if(m!=0)return 0;`): both scored 1655, with `bnez $v0,0xf0` replacing target's `beql $v0,$zero,0xe8`. So the saved best's `m<5` if/else shape is load-bearing for the correct `beql`; the remaining 13 diff rows in the m block are extremely sensitive. Target m block (from asm): `lbu v1,0x977(a0); slti v0,v1,5; beql v0,zero,L8260 (delay v0=5); bnel v1,zero,end (delay v0=1); beqz v1,body (delay v0=0); j end; nop; L8260: beq v1,v0,store (delay v0=6); j end (delay v0=0)`. Saved best differs only in `bnel`(vs bnez), an extra `lbu v0,0x977(a0)`, `beqz` register and `beq`(vs bne). 165+ prior attempts; no fruitful local repair family.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795962098.468832,
+  "score_before": 1045,
+  "score_after": 1045,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
+ },
+ {
+  "function": "updateRaceAwardState",
+  "text": "Best 1045. All 13 diffs are in the m=p[0x977] block: target `bnel v1,zero,end (v0=1); beqz v1,body (v0=0); beq v1,v0,store (v0=6)` with one load; candidate has `bnez`, extra `lbu v0,0x977`, `bne`, and different jump targets. Verified: removing the m2 reload regresses to 1290 (changes branch layout); inverting the store condition is score-neutral; branch_orientation/polarity families give 1790/1045. Next step: rebuild the block with a single m load and a common return that assigns v0 in each delay slot.\nremoved m2 reload; inverted m==5 store condition; branch_orientation/polarity repair families\nremove reload 1290; inversion 1045 equal; branch variants 1790/1045; best stays 1045",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1795996422.370728,
+  "score_before": 1045,
+  "score_after": 1045,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
+ },
+ {
+  "function": "updateRaceAwardState",
+  "text": "Best 1045 at revision 88f5d63234e6f8d32567. All 13 diff rows are in the `m = p[0x977]` block: target has one load then `bnel v1,zero,exit (v0=1); beqz v1,body (v0=0); beq v1,v0,store (v0=6)`; candidate has `bnez`, an extra `lbu v0,0x977($a0)`, `beqz v0`, `bne`, and shifted branch targets. Tested this session: removing the m2 reload (1290), m as u8 (1825), m2 as u8 or `(u8)m2` (both neutral 1045), alternate global expression (1395), extra `if (m2 != 0) return 0;` (7760). Baseline restored at 88f5d63234e6f8d32567. Deep Permuter exhausted 96 global_site_forms, 46 phantom_wide_local, 38 local_weight_ladder, 15 dead_scratch_reuse trials without improvement.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796011208.845928,
+  "score_before": 1045,
+  "score_after": 1045,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
+ },
+ {
+  "function": "updateRaceAwardState",
+  "text": "Matched (0, 135 insns). Winning m dispatch: `switch (m) { case 0: goto body; case 1..4: return 1; case 5: goto store; default: return 0; }` (gives target's beql/bnel + delay-slot constants). Inner switch on b must use `default: break;` so jumps go to the shared `if (s0) func_800315EC(...)` tail; `default: return s0 & 0xFF;` leaves two jumps to the epilogue. Failed: if/else-if chains (700 merged branches, 865 with m2 copy and no likely bits).",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796017836.377646,
+  "score_before": 1290,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:a8b05f2be2f5423d0d3205dd5f6cea10a1bab0104d3a0d6bef8568e821258773"
  }
 ]
