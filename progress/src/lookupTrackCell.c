@@ -9,67 +9,67 @@ extern char D_80246AE7[];
 extern char D_80246AE8[];
 extern char D_80246AEC[];
 extern char D_80246AED[];
-s32 lookupTrackCell(f32 arg0, f32 arg1, u8 *arg2, u8 *arg3, u8 *arg4, u8 *arg5)
+/* Finds the track cell under world position (worldX, worldZ) in the 32-unit block table and fills the tile and surface/object outputs; returns the cell value, or 0 off the track. */ s32 lookupTrackCell(f32 worldX, f32 worldZ, u8 *outTileU, u8 *outTileV, u8 *outSurfaceType, u8 *outObjectType)
 {
-  s32 temp_v0;
-  s32 temp_v1;
-  s32 var_a0;
-  s32 var_t4;
-  s32 var_v0;
-  s32 var_v1_2;
-  s32 var_v1_3;
-  s32 var_v1_4;
-  s32 shift0;
-  s32 shift1;
-  var_t4 = 0;
-  var_v0 = 1;
-  if (!(arg0 < 0.0f))
+  s32 recordOffset;
+  s32 entryOffset;
+  s32 entryIndex;
+  s32 found;
+  s32 xIsNegative;
+  s32 zIsNegative;
+  s32 xRounded;
+  s32 zRounded;
+  s32 blockX;
+  s32 blockZ;
+  found = 0;
+  xIsNegative = 1;
+  if (!(worldX < 0.0f))
   {
-    var_v0 = 0;
+    xIsNegative = 0;
   }
-  var_v1_2 = 1;
-  if (!(arg1 < 0.0f))
+  zIsNegative = 1;
+  if (!(worldZ < 0.0f))
   {
-    var_v1_2 = 0;
+    zIsNegative = 0;
   }
-  if ((var_v0 | var_v1_2) != 0)
+  if ((xIsNegative | zIsNegative) != 0)
   {
-    *arg2 = 2;
-    *arg3 = 0;
-    *arg4 = 0;
-    *arg5 = 0;
+    *outTileU = 2;
+    *outTileV = 0;
+    *outSurfaceType = 0;
+    *outObjectType = 0;
     return 0;
   }
   {
     do
     {
-      var_v1_3 = (s32) (((f64) arg0) + D_8022E3E0);
-      if (var_v1_3 < 0)
+      xRounded = (s32) (((f64) worldX) + D_8022E3E0);
+      if (xRounded < 0)
       {
-        var_v1_3 += 0x1F;
+        xRounded += 0x1F;
       }
     }
     while (0);
-    shift0 = ((u32) var_v1_3) >> 5;
+    blockX = ((u32) xRounded) >> 5;
     do
     {
-      var_v1_4 = (s32) (((f64) arg1) + D_8022E3E8);
-      if (var_v1_4 < 0)
+      zRounded = (s32) (((f64) worldZ) + D_8022E3E8);
+      if (zRounded < 0)
       {
-        var_v1_4 += 0x1F;
+        zRounded += 0x1F;
       }
     }
     while (0);
-    shift1 = ((u32) var_v1_4) >> 5;
-    var_a0 = 0;
+    blockZ = ((u32) zRounded) >> 5;
+    entryIndex = 0;
     for (;;)
     {
-      temp_v1 = (((var_a0 & 0xFFFF) * 2) + (var_a0 & 0xFFFF)) * 4;
-      if ((shift0 & 0xFFFF) == (*(D_80246AE4 + temp_v1)))
+      entryOffset = (((entryIndex & 0xFFFF) * 2) + (entryIndex & 0xFFFF)) * 4;
+      if ((blockX & 0xFFFF) == (*(D_80246AE4 + entryOffset)))
       {
-        if ((shift1 & 0xFFFF) == (*(D_80246AE5 + temp_v1)))
+        if ((blockZ & 0xFFFF) == (*(D_80246AE5 + entryOffset)))
         {
-          var_t4 = 1;
+          found = 1;
         }
         else
         {
@@ -79,9 +79,9 @@ s32 lookupTrackCell(f32 arg0, f32 arg1, u8 *arg2, u8 *arg3, u8 *arg4, u8 *arg5)
       else
       {
         block_17:
-        var_a0 += 1;
+        entryIndex += 1;
 
-        if ((var_a0 & 0xFFFF) != 0x1D)
+        if ((entryIndex & 0xFFFF) != 0x1D)
         {
           continue;
         }
@@ -89,29 +89,29 @@ s32 lookupTrackCell(f32 arg0, f32 arg1, u8 *arg2, u8 *arg3, u8 *arg4, u8 *arg5)
       break;
     }
 
-    if (var_t4 & 0xFF)
+    if (found & 0xFF)
     {
-      temp_v0 = (var_a0 & 0xFFFF) * 0xC;
-      *arg2 = *(D_80246AE6 + temp_v0);
-      *arg3 = *(D_80246AE7 + temp_v0);
-      *arg4 = *(D_80246AEC + temp_v0);
-      *arg5 = *(D_80246AED + temp_v0);
+      recordOffset = (entryIndex & 0xFFFF) * 0xC;
+      *outTileU = *(D_80246AE6 + recordOffset);
+      *outTileV = *(D_80246AE7 + recordOffset);
+      *outSurfaceType = *(D_80246AEC + recordOffset);
+      *outObjectType = *(D_80246AED + recordOffset);
       if ((*((u8 *) (((char *) gameState) + 0x71))) == 2)
       {
-        if ((*arg4) == 0x13)
+        if ((*outSurfaceType) == 0x13)
         {
-          *arg4 = 0x3B;
+          *outSurfaceType = 0x3B;
         }
-        if ((*arg4) == 0x14)
+        if ((*outSurfaceType) == 0x14)
         {
-          *arg4 = 0x3A;
+          *outSurfaceType = 0x3A;
         }
       }
-      if (((*((u8 *) (((char *) gameState) + 0x70))) == 7) && ((*arg5) == 0x38))
+      if (((*((u8 *) (((char *) gameState) + 0x70))) == 7) && ((*outObjectType) == 0x38))
       {
 do {
         D_802440C0 = 1;
-        *arg5 = 0x3D;
+        *outObjectType = 0x3D;
 } while (0);
 }
       else
@@ -120,21 +120,21 @@ do {
       }
       if ((*((u8 *) (((char *) gameState) + 0x84))) == 0)
       {
-        if ((*arg5) == 0x38)
+        if ((*outObjectType) == 0x38)
         {
           D_802440C0 = 1;
-          *arg5 = 0x3D;
+          *outObjectType = 0x3D;
         }
       }
-      return *((s32 *) (D_80246AE8 + ((var_a0 & 0xFFFF) * 0xC)));
+      return *((s32 *) (D_80246AE8 + ((entryIndex & 0xFFFF) * 0xC)));
     }
     goto block_33;
   }
   block_33:
-  *arg2 = 2;
+  *outTileU = 2;
 
-  *arg3 = 0;
-  *arg4 = 0;
-  *arg5 = 0;
+  *outTileV = 0;
+  *outSurfaceType = 0;
+  *outObjectType = 0;
   return 0;
 }

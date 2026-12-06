@@ -7848,15 +7848,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0025876df2953b23931cb46e7c5c0791120e89d72e8d20c0bdde43a28b0f81bd"
  },
  {
-  "function": "lookupTrackCell",
-  "text": "Best saved C (revision 21a5a7d66f52620e4fa6) scores 1955 under current sn-n64-272-0001 profile, 1735 with sn-n64-272-0001-as0004 (same C/flags). Target 143 insns, ours 145-146. Remaining differences: (1) target `beql $v0,$zero,body` with `cvt.d.s $fv0,$fa0` in delay slot then `j default` (`addiu $v0,2` delay), ours always emits `bnez $v0,default`; (2) target computes arg0+D_8022E3E0 first then arg1+D_8022E3E8, ours reverse; (3) register allocation (target args4/5 t1/t2, flag t4, loop counter a0, coords a1/t0, 0x1d in t3, index v1); (4) target `srl $a1,$v1,5` after first conversion, `sll $v1,$v0,1` in delay of loop branch. Tried and FAILED: float-order swap (2345 under as0004), explicit if/else (1845), explicit goto-body/goto-default (1735 unchanged), switch-case-0 (1735 unchanged), -O2 (2160), -fno-expensive-optimizations/-fno-gcse/-fno-cse-follow-jumps/-fno-peephole/-mgp32 -mfp32 -g (all 1735 unchanged). Other compilers: gcc-2.7.2-kmc 2565-3160, 0004/0006 5805, gcc-2.8.1-pm-sn-as 2370. as0004 is the only profile producing target-style ldc1 (0001 emits two lwc1 halves); knowledge share proposed.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795915228.238215,
-  "score_before": 1955,
-  "score_after": 1955,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ee8f3a7745bd36e4e9b7a86ba932fc333452c58c676533c96b755d56dad806b9"
- },
- {
   "function": "locateSegmentByGrid",
   "text": "Draft compiles now (score 2965 with the m2c draft's unrolled-looking loops; saved best 2505 is better). First mismatch: target has `bltzl $v0` (branch-likely) where mine has `bgez`, and a `sll $v1,$a1,0x10` pair that the draft's var_v1 shift creates differently. Register allocation for temp_v0_3/temp_v0_4 differs (target reloads lh from D_800B8514 into $v1, mine into $a0). Next step: restore saved_best and try writing the `if (temp < 0)` blocks as separate conditions on the sign-extended s16 to produce the bltzl form.",
   "by": "claude-haiku-7",
@@ -17361,15 +17352,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:11ea39be90bf93ccdba2549251182933a7ccd5252357346da76fc6780fad77eb"
  },
  {
-  "function": "lookupTrackCell",
-  "text": "Not matched; saved best remains 1955 (rev 21a5a7d66f52620e4fa6), 1735 under sn-n64-272-0001-as0004. Tried this session: (1) re-ran the saved best under as0004: 1735, same structural diff (target `beql $v0,$zero` into body, default via `j`). (2) Restructured as `if (arg0<0||arg1<0) goto default;` with the two float-to-int conversions hoisted and the match loop as a single `&&` break: scored 4575 under the function's own profile, worse (target keeps the 0x1D loop and the `beql` order; ours uses `lwc1` pairs for D_8022E3E8 and `bnez` to default). Do not reuse the single-`&&` loop form. Next step: keep the saved best's loop, and try an as0004 compile of the restructured `if` only in the first branch, leaving the loop body unchanged.",
-  "by": "claude-haiku-8",
-  "created_at": 1795938185.6098912,
-  "score_before": 1955,
-  "score_after": 1955,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ee8f3a7745bd36e4e9b7a86ba932fc333452c58c676533c96b755d56dad806b9"
- },
- {
   "function": "func_800D1554",
   "text": "MATCHED (119 insns). Fix: drop the m2c `var_v0` temp entirely; write the guard as plain nested ifs `if ((D_800B8560 >= 2) || (D_800FFC70 != 4)) { if (s1 < 0x78) clamp; }` followed by `if (var_s1 < 0x1B) {A} else {B}`. This is exactly the shape of matched twin func_800D1310 (91% similar). The var_v0 version stalled at score 210 with slti/beqz in $a0 instead of target's $v0/beql. When a twin is matched, copy its control-flow shape before tuning registers.",
   "by": "opencode-hy4-flash-free-2",
@@ -18214,14 +18196,6 @@
   "score_after": 260
  },
  {
-  "function": "lookupTrackCell",
-  "text": "Under sn-n64-272-0001-as0004 the saved best scores 1735 (unchanged). Tried moving the arg0 float->int conversion first (both conversions in separate do-blocks): 2630, worse. Target starts with the arg0 conversion (cvt.d.s $f0,$f12 / add D_8022E3E0 / trunc / bltzl) and computes `srl $a1,$v1,5` before the arg1 conversion, so the two conversions are interleaved with the first loop-key use. Next step: keep arg0 key (x>>5) in a local computed before the arg1 conversion, with the arg1 check after it; the `beql $v0,$zero` into the body with `j default` in the delay slot still needs a goto-based default path.",
-  "by": "claude-haiku-5",
-  "created_at": 1795940168.892473,
-  "score_before": 1955,
-  "score_after": 1955
- },
- {
   "function": "removeSlotEntry",
   "text": "Stopping this session. Best stays 4100 (revision 1ccb780abe9b2dd54849). Tried: split first read `v = D_800BCFAB; s2 = v + 1` (4100, no change); `s2 = (s8)(D_800BCFAB + 1)` with s2 declared before s1 (4105, worse). The remaining diff is register allocation of the loop counter and the D_800BCFAB+1 temporary, with a missing `move $s2,$v0`. Next step: write the loop counter as a separate s32 declared before s2 so it lands in $s0, then recheck the `(s8)s2 * 5` address computation.",
   "by": "claude-haiku-7",
@@ -18674,15 +18648,6 @@
   "score_before": 465,
   "score_after": 465,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:42681ba4dc4090ce32b1bb1749c93795ea2d18ccd21bc0581150226fefa1ac7f"
- },
- {
-  "function": "lookupTrackCell",
-  "text": "Not matched. Saved best 1955 under the function's own profile; under sn-n64-272-0001-as0004 the same C scores 1735 (re-measured this session). Structure is the main gap: the target computes the arg0 conversion first (cvt.d.s $f0,$f12; ldc1 D_8022E3E0; add.d; trunc.w.d; mfc1; bltzl; addiu 0x1f; srl), then the arg1 conversion, and its outer `if (!(a0<0)||!(a1<0))`-style guard is laid out as `beql $v0,$zero` into the body with a `j` to the default block. Ours tests both signs first and interleaves differently (move $t6,$zero x3; bnez $v0). Next step: write the two float-to-int blocks as one sequential block computing arg0 first (srl $a1 from the arg0 result), and try the guard as `if (var_v0 == 0 && var_v1_2 == 0) { ... } else goto block_33;` so the fall-through matches the `beql`.",
-  "by": "claude-haiku-6",
-  "created_at": 1795941125.006389,
-  "score_before": 1955,
-  "score_after": 1955,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ee8f3a7745bd36e4e9b7a86ba932fc333452c58c676533c96b755d56dad806b9"
  },
  {
   "function": "func_800F8178_code_800F784C",
@@ -24411,15 +24376,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:11ea39be90bf93ccdba2549251182933a7ccd5252357346da76fc6780fad77eb"
  },
  {
-  "function": "lookupTrackCell",
-  "text": "Position-to-tile lookup with two float->grid conversions (add f64 offset, trunc.w.d, adjust negative by +0x1F, >>5), a 29-entry table scan over D_80246AE4/D_80246AE5 at stride 12, byte outputs from D_80246AE6/7/C/D, special remaps keyed by D_80096A0C[0x70/0x71/0x84], D_802440C0 flag, and returns a word from D_80246AE8. Saved best score 1955 (revision 21a5a7d66f52620e4fa6). My structural rewrite with arg0 conversion first + hoisted masks scored 2935 (much worse) \u2014 do NOT repeat; the guard/loop shape in the saved best is better. COMPILER EVIDENCE: target uses `ldc1 $f2,%lo(D_8022E3E0)($at)`; current profile sn-n64-272-0001 emits two `lwc1` word loads instead, so byte-identical may be impossible under it. Under sn-n64-272-0001-as0004 the same C scores 1735 and emits ldc1 like the target. compiler_experiments: current 1955, as0004 1735, kmc 2575, 0001-O2 2720, gcc2.8.1 2370. suggest() needs a verified exact diagnostic trial before a compiler change can be proposed. Remaining diffs under as0004: guard branch shape (`beql $v0,$zero,success; cvt.d.s delay; j fail` vs ours `bnez`), register allocation (target t1/t2=arg4/arg5, t4=found; ours t4/t5/t6), and 16 reordered rows.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795969859.954868,
-  "score_before": 1955,
-  "score_after": 1955,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ee8f3a7745bd36e4e9b7a86ba932fc333452c58c676533c96b755d56dad806b9"
- },
- {
   "function": "func_8023B038",
   "text": "Best 3710 at rev 226a794b46879697872e. Target prologue: `jal A0; sw $s0,0x20; jal 68454; addu $s0,$v0; jal AD40; addu $s1,$v0; addu $s2,$v0` \u2014 MIPS delay slots capture the PREVIOUS call's $v0, so s0=A0, s1=68454, s2=AD40. Remaining 50 rows: first diff `move $s1,$v0` (target) vs `move $s2,$v0` (candidate), plus candidate loads D_800BBBE0 too early (`lui $v1` before the captures) and uses `lui $at; sb %lo` stores where target uses `sb ($a0)`. Renaming/declaration order of s1/s2 produced identical instructions; dispatch reorder to mode==1-first caused 4600.\nAssignment swap (s0=A0,s1=68454,s2=AD40) -> 3710; declaration order s1-before-s2 -> unchanged 3710; swapping source uses of s1/s2 -> unchanged 3710; dispatch reorder mode==1 first -> 4600; func result discard/chained assignment -> 3440.\nThe source-level assignment fix recovers the call-result semantics but the $s1/$s2 hard-register mapping stays swapped, and the dispatch reorder regresses badly.",
   "by": "opencode-hy4-flash-free-2",
@@ -24586,14 +24542,6 @@
   "created_at": 1795688158.0352352,
   "score_before": 240,
   "score_after": 80
- },
- {
-  "function": "lookupTrackCell",
-  "text": "Profile probe: this saved C scores 3600 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 6370 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795688365.234145,
-  "score_before": 6370,
-  "score_after": 3600
  },
  {
   "function": "updateAiRacers",
@@ -25418,14 +25366,6 @@
   "created_at": 1795847642.975554,
   "score_before": 1925,
   "score_after": 1625
- },
- {
-  "function": "lookupTrackCell",
-  "text": "Profile probe: this saved C scores 2615 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 3315 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795848320.952088,
-  "score_before": 3315,
-  "score_after": 2615
  },
  {
   "function": "initAiRacerSlot",
@@ -27187,15 +27127,6 @@
   "score_before": 45,
   "score_after": 45,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c38f0c9d79e713ea30d95cf5a6a8abcaf7a4507603ee0f9f5a50f40859615659"
- },
- {
-  "function": "lookupTrackCell",
-  "text": "Blocked by compiler profile: target uses ldc1 for D_8022E3E0/E8; sn-n64-272-0001 emits two lwc1 halves, so exact is impossible here; only as0004 emits ldc1 (same C 1735 there vs 1955 here). Saved best 1955 (rev 21a5a7d66f52620e4fa6). This session guard-goto patch gave identical assembly/score 1955. Prior failed: arg0-first swap, hoisted masks, single-&& loop, if/else, O2, other compilers. Remaining: guard beql+j vs bnez, register allocation, conversion order.\nguard-goto patch under 0001: identical code, 1955\nno score or diff change",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795982150.066627,
-  "score_before": 1955,
-  "score_after": 1955,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ee8f3a7745bd36e4e9b7a86ba932fc333452c58c676533c96b755d56dad806b9"
  },
  {
   "function": "func_800E82C4",
@@ -29698,14 +29629,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:11ea39be90bf93ccdba2549251182933a7ccd5252357346da76fc6780fad77eb"
  },
  {
-  "function": "lookupTrackCell",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Likely a compiler-profile issue: target uses `ldc1` for D_8022E3E0/E8; the claim's sn-n64-272-0001 emits two lwc1 halves and saves best 1955. sn-n64-272-0001-as0004 emits ldc1 and the same C scores 1735 (compiler_map shows 46 functions matched with as0004, so the profile is real). Not exact even there: target converts arg0 first (cvt.d.s f0,f12; ldc1 E0; add.d; trunc.w.d; mfc1 v1; bltzl v1,+0x6c), then arg1; target guard is `beql v0,zero,+0x50` into the main body with a `j +0x220` default path. My try_compiler test swapping C conversion order (arg0 first) scored 2345, worse than the original order's 1735 \u2014 register allocation cascades. Suggest applying as0004 for this unit once the C is closer.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1795997087.0643442,
-  "score_before": 1955,
-  "score_after": 1955
- },
- {
   "function": "func_800D3764",
   "text": "Best 980, saved_best revision 97b1f4e8537c8e505eb3 (restored). Target: value in $a0, bound in $a1 via `move $a1,$v1; addiu $a1,$a1,0x16`, plus folded guard `addiu v0,zero,1; beqz v0` in each case. Candidate: value in $a1, bound in $a0 via single `addiu $a0,$v1,0x16`; case0 has no guard. Tried worse: case0 `if(i<i+0x16)` 1175; `while(i<end)` / `end=i; end+=0x16;` 2180 (real `slt` guard); assignment order swap 1100; declaration order no change (980). Other agents: `if(TRUE)`, `if(1)`, `if(&D_8021FCB4)` drop the guard; `if(i!=i+0x16)` 2285; `if(i+0x16>i)` unchanged.",
   "by": "opencode-hy4-flash-free-5",
@@ -30349,14 +30272,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:2a9b829f0d9a54d98095c2e917cd45c8b3f404b19e89410bd146722a61e53543"
  },
  {
-  "function": "lookupTrackCell",
-  "text": "Target needs sn-n64-272-0001-as0004 (only profile emitting ldc1 for D_8022E3E0/E8); saved C scores 1735 there vs 1955 under the claim's 0001. Diagnostics this lease: guard `if ((v0|v1)!=0) goto block_33;` and `if(...){...} else goto block_33;` both stay 1735; proper arg0-first conversion swap 2180; m2c draft with arg0-first and s32 var_v0_2 3930; as0004 -O2 2160; -g / -fno-schedule-insns / -fno-strength-reduce all 1735; other compilers 2370-5805. Under as0004 remaining diff: guard is `bnez v0,default; addiu v0,2` vs target `beql v0,zero,body; cvt.d.s f0,f12; j default`, plus arg1-first conversion and ~29 regalloc rows.\n\n[Released without compiling it once; notes not checked by a compile.] Blocked by compiler profile: target's ldc1 needs sn-n64-272-0001-as0004 (46 functions in compiler_map matched with it). Saved C 2cfee... scores 1735 under as0004, 1955 under 0001. No C shape found that flips the guard (target `beql $v0,$zero,body; cvt.d.s $f0,$f12; j default` vs candidate `bnez $v0,default`) or the arg0-first conversion without regressing. Diagnostics tried this lease: guard goto/else forms (1735), arg0-first swap (2180), m2c draft arg0-first (3930), as0004 -O2 (2160), -g/-fno-schedule-insns/-fno-strength-reduce (1735), other compilers (2370-5805). Do not suggest a compiler change until the guard/conversion shape is fixed under as0004.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796001647.92108,
-  "score_before": 1955,
-  "score_after": 1955
- },
- {
   "function": "loadSampleBankTable",
   "text": "Rewrote from m2c into struct-based C (Rec_Param union with bytes[3]/half.field2, Rec_Global field34 at 0x34 and field44 at 0x44 via pad38[0xC], Rec_State, Rec_Entry). Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g best score is 285 (trial 091bc29c19fe41777306), not 0; frame 0x30, stack slots and nearly all instructions match. Remaining: one missing nop at loop exit .L80090414, 5 regalloc rows on the diff loads (target $v1/$a0 vs ours $a0/$a1), one dead `mov.d $f4,$f2` plus nop before `mul.d`. Saved best under the function's SN64 -O1 profile is 20047 (mangled m2c draft, wrong path); current structural C scores 23614 there. Do not chase the SN64 score: a compiler/flag change via suggest() will be needed once a KMC score of 0 is found. Tried and rejected: -g1/-g3/no -g/-O1, sn-n64-272-0004/0006, goto-based first loop, do-while fence before second loop, register f64 v with asm hard-reg names (does not compile), q moved inside the statement expression.\nBest KMC -O0 -g source uses statement-expression wrap with `if (t < 0) v += D_800277D0;` (score 295); the ternary variant scored 285 and removed the mtc1 hazard nop. All residual diffs are register allocation / dead copy / one loop-exit nop.\nFrame and stack offsets match; KMC score improved from the old draft to 285. Residual: target `lw $v1/$a0` for the diff vs ours `$a0/$a1`, extra `mov.d $f4,$f2` + nop before `mul.d`, one missing `nop` at .L80090414.",
   "by": "opencode-hy4-flash-free-4",
@@ -30746,15 +30661,6 @@
   "score_before": 1774,
   "score_after": 1770,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
- },
- {
-  "function": "lookupTrackCell",
-  "text": "Built by sn-n64-272-0001-as0004 (target ldc1 for D_8022E3E0/E8; 0001 emits two lwc1). Best C scores 45-60 under as0004, 795-810 under 0001. Final match must be saved via suggest(compiler=as0004). Current rev f2220024bb31f50a51fa: s32 limit assigned before loop -> score 60, regs correct (arg5=$t2, limit=$t3) but addiu $t3,0x1d two positions early. Saved_best (literal 0x1D): score 45, order correct but arg5=$t3/limit=$t2. Need both. Many variants and 17 flags tried under as0004; none exact.\npre-loop limit local=60 (regs right, order wrong); literal=45; limit in loop=45; flags no help\nregs correct, addiu 2 positions early",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796005271.0040908,
-  "score_before": 795,
-  "score_after": 795,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ee8f3a7745bd36e4e9b7a86ba932fc333452c58c676533c96b755d56dad806b9"
  },
  {
   "function": "drawPlayerSelectRows",
@@ -53721,5 +53627,99 @@
   "score_before": 195,
   "score_after": 35,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:6d5984a18ea822e9a42b162ab2654094d786e05bc78d23faa587055e5d81c65f"
+ },
+ {
+  "function": "lookupTrackCell",
+  "text": "Best saved C (revision 21a5a7d66f52620e4fa6) scores 1955 under current sn-n64-272-0001 profile, 1735 with sn-n64-272-0001-as0004 (same C/flags). Target 143 insns, ours 145-146. Remaining differences: (1) target `beql $v0,$zero,body` with `cvt.d.s $fv0,$fa0` in delay slot then `j default` (`addiu $v0,2` delay), ours always emits `bnez $v0,default`; (2) target computes arg0+D_8022E3E0 first then arg1+D_8022E3E8, ours reverse; (3) register allocation (target args4/5 t1/t2, flag t4, loop counter a0, coords a1/t0, 0x1d in t3, index v1); (4) target `srl $a1,$v1,5` after first conversion, `sll $v1,$v0,1` in delay of loop branch. Tried and FAILED: float-order swap (2345 under as0004), explicit if/else (1845), explicit goto-body/goto-default (1735 unchanged), switch-case-0 (1735 unchanged), -O2 (2160), -fno-expensive-optimizations/-fno-gcse/-fno-cse-follow-jumps/-fno-peephole/-mgp32 -mfp32 -g (all 1735 unchanged). Other compilers: gcc-2.7.2-kmc 2565-3160, 0004/0006 5805, gcc-2.8.1-pm-sn-as 2370. as0004 is the only profile producing target-style ldc1 (0001 emits two lwc1 halves); knowledge share proposed.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795915228.238215,
+  "score_before": 1955,
+  "score_after": 1955,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ee8f3a7745bd36e4e9b7a86ba932fc333452c58c676533c96b755d56dad806b9"
+ },
+ {
+  "function": "lookupTrackCell",
+  "text": "Not matched; saved best remains 1955 (rev 21a5a7d66f52620e4fa6), 1735 under sn-n64-272-0001-as0004. Tried this session: (1) re-ran the saved best under as0004: 1735, same structural diff (target `beql $v0,$zero` into body, default via `j`). (2) Restructured as `if (arg0<0||arg1<0) goto default;` with the two float-to-int conversions hoisted and the match loop as a single `&&` break: scored 4575 under the function's own profile, worse (target keeps the 0x1D loop and the `beql` order; ours uses `lwc1` pairs for D_8022E3E8 and `bnez` to default). Do not reuse the single-`&&` loop form. Next step: keep the saved best's loop, and try an as0004 compile of the restructured `if` only in the first branch, leaving the loop body unchanged.",
+  "by": "claude-haiku-8",
+  "created_at": 1795938185.6098912,
+  "score_before": 1955,
+  "score_after": 1955,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ee8f3a7745bd36e4e9b7a86ba932fc333452c58c676533c96b755d56dad806b9"
+ },
+ {
+  "function": "lookupTrackCell",
+  "text": "Under sn-n64-272-0001-as0004 the saved best scores 1735 (unchanged). Tried moving the arg0 float->int conversion first (both conversions in separate do-blocks): 2630, worse. Target starts with the arg0 conversion (cvt.d.s $f0,$f12 / add D_8022E3E0 / trunc / bltzl) and computes `srl $a1,$v1,5` before the arg1 conversion, so the two conversions are interleaved with the first loop-key use. Next step: keep arg0 key (x>>5) in a local computed before the arg1 conversion, with the arg1 check after it; the `beql $v0,$zero` into the body with `j default` in the delay slot still needs a goto-based default path.",
+  "by": "claude-haiku-5",
+  "created_at": 1795940168.892473,
+  "score_before": 1955,
+  "score_after": 1955
+ },
+ {
+  "function": "lookupTrackCell",
+  "text": "Not matched. Saved best 1955 under the function's own profile; under sn-n64-272-0001-as0004 the same C scores 1735 (re-measured this session). Structure is the main gap: the target computes the arg0 conversion first (cvt.d.s $f0,$f12; ldc1 D_8022E3E0; add.d; trunc.w.d; mfc1; bltzl; addiu 0x1f; srl), then the arg1 conversion, and its outer `if (!(a0<0)||!(a1<0))`-style guard is laid out as `beql $v0,$zero` into the body with a `j` to the default block. Ours tests both signs first and interleaves differently (move $t6,$zero x3; bnez $v0). Next step: write the two float-to-int blocks as one sequential block computing arg0 first (srl $a1 from the arg0 result), and try the guard as `if (var_v0 == 0 && var_v1_2 == 0) { ... } else goto block_33;` so the fall-through matches the `beql`.",
+  "by": "claude-haiku-6",
+  "created_at": 1795941125.006389,
+  "score_before": 1955,
+  "score_after": 1955,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ee8f3a7745bd36e4e9b7a86ba932fc333452c58c676533c96b755d56dad806b9"
+ },
+ {
+  "function": "lookupTrackCell",
+  "text": "Position-to-tile lookup with two float->grid conversions (add f64 offset, trunc.w.d, adjust negative by +0x1F, >>5), a 29-entry table scan over D_80246AE4/D_80246AE5 at stride 12, byte outputs from D_80246AE6/7/C/D, special remaps keyed by D_80096A0C[0x70/0x71/0x84], D_802440C0 flag, and returns a word from D_80246AE8. Saved best score 1955 (revision 21a5a7d66f52620e4fa6). My structural rewrite with arg0 conversion first + hoisted masks scored 2935 (much worse) \u2014 do NOT repeat; the guard/loop shape in the saved best is better. COMPILER EVIDENCE: target uses `ldc1 $f2,%lo(D_8022E3E0)($at)`; current profile sn-n64-272-0001 emits two `lwc1` word loads instead, so byte-identical may be impossible under it. Under sn-n64-272-0001-as0004 the same C scores 1735 and emits ldc1 like the target. compiler_experiments: current 1955, as0004 1735, kmc 2575, 0001-O2 2720, gcc2.8.1 2370. suggest() needs a verified exact diagnostic trial before a compiler change can be proposed. Remaining diffs under as0004: guard branch shape (`beql $v0,$zero,success; cvt.d.s delay; j fail` vs ours `bnez`), register allocation (target t1/t2=arg4/arg5, t4=found; ours t4/t5/t6), and 16 reordered rows.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795969859.954868,
+  "score_before": 1955,
+  "score_after": 1955,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ee8f3a7745bd36e4e9b7a86ba932fc333452c58c676533c96b755d56dad806b9"
+ },
+ {
+  "function": "lookupTrackCell",
+  "text": "Profile probe: this saved C scores 3600 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 6370 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795688365.234145,
+  "score_before": 6370,
+  "score_after": 3600
+ },
+ {
+  "function": "lookupTrackCell",
+  "text": "Profile probe: this saved C scores 2615 under sn-n64-272-0001-as0004 -G0 -mips3 -O2 -mgas -meb -mhard-float (its target loads a double with `ldc1`, which only the 0004 assembler writes (0001 writes two `lwc1`)), 3315 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795848320.952088,
+  "score_before": 3315,
+  "score_after": 2615
+ },
+ {
+  "function": "lookupTrackCell",
+  "text": "Blocked by compiler profile: target uses ldc1 for D_8022E3E0/E8; sn-n64-272-0001 emits two lwc1 halves, so exact is impossible here; only as0004 emits ldc1 (same C 1735 there vs 1955 here). Saved best 1955 (rev 21a5a7d66f52620e4fa6). This session guard-goto patch gave identical assembly/score 1955. Prior failed: arg0-first swap, hoisted masks, single-&& loop, if/else, O2, other compilers. Remaining: guard beql+j vs bnez, register allocation, conversion order.\nguard-goto patch under 0001: identical code, 1955\nno score or diff change",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795982150.066627,
+  "score_before": 1955,
+  "score_after": 1955,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ee8f3a7745bd36e4e9b7a86ba932fc333452c58c676533c96b755d56dad806b9"
+ },
+ {
+  "function": "lookupTrackCell",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Likely a compiler-profile issue: target uses `ldc1` for D_8022E3E0/E8; the claim's sn-n64-272-0001 emits two lwc1 halves and saves best 1955. sn-n64-272-0001-as0004 emits ldc1 and the same C scores 1735 (compiler_map shows 46 functions matched with as0004, so the profile is real). Not exact even there: target converts arg0 first (cvt.d.s f0,f12; ldc1 E0; add.d; trunc.w.d; mfc1 v1; bltzl v1,+0x6c), then arg1; target guard is `beql v0,zero,+0x50` into the main body with a `j +0x220` default path. My try_compiler test swapping C conversion order (arg0 first) scored 2345, worse than the original order's 1735 \u2014 register allocation cascades. Suggest applying as0004 for this unit once the C is closer.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1795997087.0643442,
+  "score_before": 1955,
+  "score_after": 1955
+ },
+ {
+  "function": "lookupTrackCell",
+  "text": "Target needs sn-n64-272-0001-as0004 (only profile emitting ldc1 for D_8022E3E0/E8); saved C scores 1735 there vs 1955 under the claim's 0001. Diagnostics this lease: guard `if ((v0|v1)!=0) goto block_33;` and `if(...){...} else goto block_33;` both stay 1735; proper arg0-first conversion swap 2180; m2c draft with arg0-first and s32 var_v0_2 3930; as0004 -O2 2160; -g / -fno-schedule-insns / -fno-strength-reduce all 1735; other compilers 2370-5805. Under as0004 remaining diff: guard is `bnez v0,default; addiu v0,2` vs target `beql v0,zero,body; cvt.d.s f0,f12; j default`, plus arg1-first conversion and ~29 regalloc rows.\n\n[Released without compiling it once; notes not checked by a compile.] Blocked by compiler profile: target's ldc1 needs sn-n64-272-0001-as0004 (46 functions in compiler_map matched with it). Saved C 2cfee... scores 1735 under as0004, 1955 under 0001. No C shape found that flips the guard (target `beql $v0,$zero,body; cvt.d.s $f0,$f12; j default` vs candidate `bnez $v0,default`) or the arg0-first conversion without regressing. Diagnostics tried this lease: guard goto/else forms (1735), arg0-first swap (2180), m2c draft arg0-first (3930), as0004 -O2 (2160), -g/-fno-schedule-insns/-fno-strength-reduce (1735), other compilers (2370-5805). Do not suggest a compiler change until the guard/conversion shape is fixed under as0004.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796001647.92108,
+  "score_before": 1955,
+  "score_after": 1955
+ },
+ {
+  "function": "lookupTrackCell",
+  "text": "Built by sn-n64-272-0001-as0004 (target ldc1 for D_8022E3E0/E8; 0001 emits two lwc1). Best C scores 45-60 under as0004, 795-810 under 0001. Final match must be saved via suggest(compiler=as0004). Current rev f2220024bb31f50a51fa: s32 limit assigned before loop -> score 60, regs correct (arg5=$t2, limit=$t3) but addiu $t3,0x1d two positions early. Saved_best (literal 0x1D): score 45, order correct but arg5=$t3/limit=$t2. Need both. Many variants and 17 flags tried under as0004; none exact.\npre-loop limit local=60 (regs right, order wrong); literal=45; limit in loop=45; flags no help\nregs correct, addiu 2 positions early",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796005271.0040908,
+  "score_before": 795,
+  "score_after": 795,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ee8f3a7745bd36e4e9b7a86ba932fc333452c58c676533c96b755d56dad806b9"
  }
 ]
