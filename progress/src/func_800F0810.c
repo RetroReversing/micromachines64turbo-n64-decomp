@@ -24,7 +24,7 @@ void func_8004CA54(u8, u8, u8, u8);
 void func_8006E9BC(void *, void *);
 void func_8006E9E4(void *, void *);
 s32 getHudString(s16);
-void func_800F06F0(s32, s32, s32, f32);
+void emitTransformMatrix(s32, s32, s32, f32);
 s32 updateBlinkPhase(void);
 s32 osVirtualToPhysical(s32);
 M2C_UNK buildTransformMatrix(s32 *, s16 *, s16 *, s32);
@@ -128,7 +128,7 @@ u8 func_800F0810(u32 arg0, s32 arg1) {
     spA6 = temp_v1 - 0x78;
     if (((u32) (M2C_FIELD(arg0, u8 *, 0x1C) - 1) < 2U) || (M2C_FIELD(arg0, volatile u8 *, 0x1C) == 0)) {
         temp_s0 = func_800EABB0((s16) sp9E, (s16) (s32) ((temp_ft0 = (f64) (s16) spA6) - D_800CE148), (s16) (s32) ((f64) (s16) sp9E + D_800CE150), (s16) (s32) (temp_ft0 + D_800CE158));
-        func_800F06F0((s16) sp8E - 0xA, (s16) sp96 - 0xF, 0, 1.0f);
+        emitTransformMatrix((s16) sp8E - 0xA, (s16) sp96 - 0xF, 0, 1.0f);
         if (!(temp_s0 & 0xFF)) {
             drawCenteredGrid(arg0);
         }
