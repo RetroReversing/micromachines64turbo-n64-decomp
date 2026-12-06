@@ -1,4 +1,4 @@
-s32 func_800396D4();
+s32 updateRumbleOscillator();
 extern u8 racePhysicsActive;
 
 void func_8003B9DC(void *arg0) {
@@ -8,7 +8,7 @@ void func_8003B9DC(void *arg0) {
     s32 d;
     s32 cur;
 
-    func_800396D4();
+    updateRumbleOscillator();
     if (*(u8 *)((s8 *)arg0 + 0x9C) != 0 && racePhysicsActive != 0) {
         *(u16 *)((s8 *)arg0 + 0xCA) = (u16) (*(u16 *)((s8 *)arg0 + 0xCA) + 0x50);
         *(u16 *)((s8 *)arg0 + 0xCC) = (u16) (*(u16 *)((s8 *)arg0 + 0xCC) + 0x50);
