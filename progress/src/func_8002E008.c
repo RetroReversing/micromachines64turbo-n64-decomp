@@ -45,7 +45,7 @@ s32 respawnEmptyGroupSlot();
 s32 rampValueTowardTarget();
 s32 setPendingSegmentGroup();
 s32 updateSegmentGroup();
-s32 func_8003174C();
+s32 initSegmentPointers();
 s32 loadSoundBank();
 s32 tickKeypadCharTimer();
 s32 func_80031970();
@@ -176,7 +176,7 @@ for (;;)
         loadMainOverlay();
         loadAuxOverlay();
         initLevelAfterOverlay();
-        func_8003174C();
+        initSegmentPointers();
         resetAssetSlots();
         loadSoundBank();
         func_80031970();

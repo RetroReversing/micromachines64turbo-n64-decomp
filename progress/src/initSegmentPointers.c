@@ -17,7 +17,7 @@ extern M2C_UNK *segmentLoadBase;
 extern M2C_UNK D_801C8500;
 extern M2C_UNK D_801CB240;
 
-void func_8003174C(void) {
+/* Points segmentLoadBase and groupOwnerId at their fixed RAM work areas. */ void initSegmentPointers(void) {
     segmentLoadBase = &D_801C8500;
     groupOwnerId = &D_801CB240;
 }
