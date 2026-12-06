@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void transformVec3ByMat3(void *arg0, void *arg1, void *arg2) {
-    M2C_FIELD(arg2, f32 *, 0) = (f32) ((M2C_FIELD(arg1, f32 *, 0) * M2C_FIELD(arg0, f32 *, 0)) + (M2C_FIELD(arg1, f32 *, 4) * M2C_FIELD(arg0, f32 *, 0xC)) + (M2C_FIELD(arg1, f32 *, 8) * M2C_FIELD(arg0, f32 *, 0x18)));
-    M2C_FIELD(arg2, f32 *, 4) = (f32) ((M2C_FIELD(arg1, f32 *, 0) * M2C_FIELD(arg0, f32 *, 4)) + (M2C_FIELD(arg1, f32 *, 4) * M2C_FIELD(arg0, f32 *, 0x10)) + (M2C_FIELD(arg1, f32 *, 8) * M2C_FIELD(arg0, f32 *, 0x1C)));
-    M2C_FIELD(arg2, f32 *, 8) = (f32) ((M2C_FIELD(arg1, f32 *, 0) * M2C_FIELD(arg0, f32 *, 8)) + (M2C_FIELD(arg1, f32 *, 4) * M2C_FIELD(arg0, f32 *, 0x14)) + (M2C_FIELD(arg1, f32 *, 8) * M2C_FIELD(arg0, f32 *, 0x20)));
+/* Transforms the 3-vector src by the row-major 3x3 matrix mat (row vector times matrix) and writes the result to dst. */ void transformVec3ByMat3(void *mat, void *src, void *dst) {
+    M2C_FIELD(dst, f32 *, 0) = (f32) ((M2C_FIELD(src, f32 *, 0) * M2C_FIELD(mat, f32 *, 0)) + (M2C_FIELD(src, f32 *, 4) * M2C_FIELD(mat, f32 *, 0xC)) + (M2C_FIELD(src, f32 *, 8) * M2C_FIELD(mat, f32 *, 0x18)));
+    M2C_FIELD(dst, f32 *, 4) = (f32) ((M2C_FIELD(src, f32 *, 0) * M2C_FIELD(mat, f32 *, 4)) + (M2C_FIELD(src, f32 *, 4) * M2C_FIELD(mat, f32 *, 0x10)) + (M2C_FIELD(src, f32 *, 8) * M2C_FIELD(mat, f32 *, 0x1C)));
+    M2C_FIELD(dst, f32 *, 8) = (f32) ((M2C_FIELD(src, f32 *, 0) * M2C_FIELD(mat, f32 *, 8)) + (M2C_FIELD(src, f32 *, 4) * M2C_FIELD(mat, f32 *, 0x14)) + (M2C_FIELD(src, f32 *, 8) * M2C_FIELD(mat, f32 *, 0x20)));
 }
