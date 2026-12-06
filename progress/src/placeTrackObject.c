@@ -27,7 +27,7 @@ extern u16 D_800B2772;
 extern u16 D_800B2776;
 extern s16 D_800B2780;
 extern s32 D_800B2790;
-extern s32 D_801D6020;
+extern s32 surfaceCellMap;
 
 /* Places a track object in its cell from placement data, sets its position, scale and transform, then returns the nearest hit height (or 10000 when out of range). */ s32 placeTrackObject(void *obj, void *placement, s32 baseX, s16 baseZ) {
     s16 sp10[6];
@@ -57,7 +57,7 @@ extern s32 D_801D6020;
     cellZSub = (*(u8 *)((s8 *)trackCell + 9)) & 0xF;
     cellIndex = (*(volatile u16 *)((s8 *)trackCell + 0));
     surfaceType = (*(volatile u8 *)((s8 *)trackCell + 8));
-    __base_D_801D6020 = (u8 *)&D_801D6020;
+    __base_D_801D6020 = (u8 *)&surfaceCellMap;
     heightIndex = *(__base_D_801D6020 + (cellIndex << 6) + ((cellXSub * 8) + cellZSub));
     __base_D_800941E8 = (u8 *)&D_800941E8;
     heightIndex = *(__base_D_800941E8 + (surfaceType * 0x10) + heightIndex);

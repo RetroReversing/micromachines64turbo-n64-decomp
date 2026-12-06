@@ -1,6 +1,6 @@
 s32 playSfxAtPosition(s32, s32, s32, void *);
 s32 queueRumbleEffect(s32, s32, s32, s32, s32);
-s32 func_80047EBC(void *);
+s32 updateRacerSurface(void *);
 s32 isNeighbourTrackCellOpen(void *, s32, s32);
 s32 updateRecoveryTimer(void *);
 s32 fixedSin12(s32);
@@ -37,7 +37,7 @@ void updateCarPhysics(void *car) {
 block_7:
             queueRumbleEffect(engineSoundRate, 0, 1, engineSfxTable[*(s16 *)((s8 *)car + 0x216)], 0xA);
         }
-        func_80047EBC(car);
+        updateRacerSurface(car);
         heading = ((*(u16 *)((s8 *)car + 0x166) << 8) - *(s16 *)((s8 *)(*(void **)((s8 *)car + 0x138)) + 0xC)) - 0x400;
         *(s32 *)((s8 *)car + 0) = (s32) ((fixedCos12(heading) >> 4) + *(s32 *)((s8 *)car + 0));
         *(s32 *)((s8 *)car + 4) = (s32) ((fixedSin12(heading) >> 4) + *(s32 *)((s8 *)car + 4));

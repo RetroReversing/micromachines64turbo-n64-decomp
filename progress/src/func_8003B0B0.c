@@ -23,7 +23,7 @@ M2C_UNK func_8003C9B4(void *);                      /* extern */
 s32 findNearestObjectHit(void *, void *);                  /* extern */
 s32 func_8003F7B8(void *, s32);                     /* extern */
 M2C_UNK func_80040AA8(s32, void *);                 /* extern */
-M2C_UNK func_80047EBC(void *);                      /* extern */
+M2C_UNK updateRacerSurface(void *);                      /* extern */
 M2C_UNK func_8004817C(void *);                      /* extern */
 M2C_UNK func_80049474(void *);                      /* extern */
 M2C_UNK updateVehicleCollisionState(void *);                      /* extern */
@@ -116,7 +116,7 @@ void func_8003B0B0(void *arg0) {
     }
     M2C_FIELD(arg0, s32 *, 0xD4) = (s32) ((s32) M2C_FIELD(arg0, s32 *, 0) / 256);
     M2C_FIELD(arg0, s32 *, 0xD8) = (s32) ((s32) M2C_FIELD(arg0, s32 *, 4) / 256);
-    func_80047EBC(arg0);
+    updateRacerSurface(arg0);
     func_8003B7E8(arg0);
     temp_s2 = arg0 + 0xF4;
     temp_s1 = findNearestObjectHit(arg0 + 0xD4, temp_s2) << 8;

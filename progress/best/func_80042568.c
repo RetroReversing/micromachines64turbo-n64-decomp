@@ -47,7 +47,7 @@ extern M2C_UNK D_8012502A;
 extern M2C_UNK D_8012502C;
 extern M2C_UNK D_8012509A;
 extern M2C_UNK trackTileMap;
-extern M2C_UNK D_801D6020;
+extern M2C_UNK surfaceCellMap;
 extern M2C_UNK D_80202840;
 
 s16 *func_80042568(u8 *arg0) {
@@ -565,9 +565,9 @@ next_object:
             u8 *row;
             var_s3_7 = 0;
             temp_s5_2 = var_s1_3 << 6;
-            row = (u8 *)&D_801D6020 + temp_s5_2;
+            row = (u8 *)&surfaceCellMap + temp_s5_2;
 loop_79:
-            temp_s0_17 = (temp_s5_2 + (u8 *)&D_801D6020) + var_s3_7;
+            temp_s0_17 = (temp_s5_2 + (u8 *)&surfaceCellMap) + var_s3_7;
             func_800477C8(temp_s0_17, var_s2_9, 1);
             row[var_s3_7] = func_80047780(temp_s0_17, 1);
             var_s3_7 += 1;
