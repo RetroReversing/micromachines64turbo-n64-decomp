@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-u16 func_80043950(u16);                             /* extern */
+u16 remapCharCode(u16);                             /* extern */
 void *createTrackMarkerObject(u16, s16 *, s16 *, s16 *);      /* extern */
 s32 func_80047780(u8 *, s32);                  /* extern */
 M2C_UNK func_800477C8(s16 *, u8 *, M2C_UNK);        /* extern */
@@ -433,7 +433,7 @@ room_byte:
                         }
                     }
                     if (raceHudPage == 0x21) {
-                        unksp1E = func_80043950((u16) unksp1E);
+                        unksp1E = remapCharCode((u16) unksp1E);
                     }
                     if (unksp1E == 0x24) {
                         if (D_800BD914 != 0) {
