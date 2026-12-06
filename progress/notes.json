@@ -3749,6 +3749,22 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:77af2a89490d9fb44e87db0e5fb62859d1da82f3de0d54e471562bc16ec67a6b"
  },
  {
+  "function": "resetRaceCountdownState",
+  "text": "Small-model attempt at func_800665A8: 3 tries.\n  best 1205 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1205 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 1370 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2165 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 5435 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nClean rewrite from the assembly scored 1205-1215 (own), worse than the saved 595, so nothing submitted. Remaining differences: a2/a3 zero copies before the D_800BD310/314 stores, and the 64-bit D_800BD2F8 store/reload from one base register. Stopped at the five-function limit.",
+  "by": "manual-be858791bf4e45d6",
+  "created_at": 1795776513.124196,
+  "score_before": 595,
+  "score_after": 595
+ },
+ {
+  "function": "resetRaceCountdownState",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_800665A8: 3 tries.\n  best 1205 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1205 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 1370 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2165 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 5435 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nClean rewrite from the assembly scored 1205-1215 (own), worse than the saved 595, so nothing submitted. Remaining differences: a2/a3 zero copies before the D_800BD310/314 stores, and the 64-bit D_800BD2F8 store/reload from one base register. Stopped at the five-function limit.",
+  "by": "manual-be858791bf4e45d6",
+  "created_at": 1795776513.93938,
+  "score_before": 595,
+  "score_after": 595
+ },
+ {
   "function": "drawGridLine",
   "text": "Small-model attempt at func_800EEF9C: 6 tries.\n  best 315 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 335 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 495 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 820 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 10437 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nVtx struct rewrite 470 -> 315. Left: the target keeps -0x64/0x7F/0xFF in registers across the if/else join; hoisting them into locals was worse.",
   "by": "manual-f0b0bb13a2a64f0c",
@@ -6962,7 +6978,7 @@
   "score_after": 11995
  },
  {
-  "function": "func_80090CA0",
+  "function": "initAudioThread",
   "text": "No match. Two measured results this session. (1) Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g the m2c-style scalar-local draft scores 3994; the mismatch is stack/regalloc (target keeps arg0 in $v0 and uses immediate field offsets, while the draft reloads arg0 from its frame). Not a match, and the O0 profile is only a probe. (2) Under the function's own profile (-O1), a `char *p = arg0` rewrite with `s32 sp20[12]` scores 10065, worse than the saved best 8238. Its first diff is the frame: target saves $fp at 0x50($sp) and spills a0/a1/a2 to 0x58/0x5c/0x60($fp), while the candidate uses $s0-$s2 and stores the args at 0x48-0x4c. The target also reloads arg0 from 0x58($fp) for every field, so arg0 is a stack-resident pointer, not a copy in a saved register. Next step: restart from the saved best (8238), keep the original `arg0` (void *) parameter with no p local, and first match the frame layout (fp-based, 0x58 frame); only then adjust the sp20 array and the D_800CD19x stores.",
   "by": "claude-haiku-6",
   "created_at": 1795913672.2613602,
@@ -14664,7 +14680,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:57c5415fe4b978d2cd8f35723ab015890029782cb1271bba49c712f1526a93b0"
  },
  {
-  "function": "func_80090CA0",
+  "function": "initAudioThread",
   "text": "Not matched (low-effort pass). Clean rewrite (rev b3baa6bcb3e6d6590d94) scores 12988; saved best 8238 stands. Target frame is 0x58 with $fp (addiu $sp,-0x58; move $fp,$sp), and all incoming args (arg0/arg1/arg2) are spilled to $fp+0x58/0x5c/0x60, so the function has address-taken locals and the compiler keeps a frame pointer. My rewrite has a 0x30 frame with no $fp, which is the first mismatch. Next step: force the $fp frame by taking the address of a local array (&sp20 is passed to func_8008FB10, so a local s32 sp20[N] with a larger N is needed), then re-check row 0 before changing the loop. The for-loop with sp4C*4 stores is probably right but untested.\nClean rewrite with a 2-element sp20 array and separate scalar locals (rev b3baa6bcb3e6d6590d94, score 12988).\nFrame is 0x30 without $fp; first mismatch is the prologue, so the register and loop diffs are unreachable until the frame matches.",
   "by": "claude-haiku-4",
   "created_at": 1795930944.639189,
@@ -14784,6 +14800,14 @@
   "created_at": 1795931127.262414,
   "score_before": 886,
   "score_after": 886
+ },
+ {
+  "function": "resetRaceCountdownState",
+  "text": "No match this session. Saved m2c draft (revision 11c3bf1672aafdccc1e8, historical score 595) is the best reference. Two hand rewrites were worse: extern s64 D_800BD2F8 assigned from func_80059264() scored 1780; s32 D_800BD2F8[2] with temp>>31 and temp stores scored 1470 (revision e39932d8809d76d73280). Unresolved: the target keeps the zeros for D_800BD310/D_800BD314 in $a2/$a3 and reuses them for func_80065A08's args, which my candidates do not reproduce; the D_800BD2F8 word-store order and the D_80093264 if/else block placement also differ. Next step: restart from saved_best, use one shared zero local for the D_800BD310/D_800BD314 stores and the two call args, then adjust the D_800BD2F8 stores.\nextern s64 D_800BD2F8 assignment (1780); s32 D_800BD2F8[2] array with temp>>31 stores (1470)\nBoth worse than the saved best 595; zero-register reuse for the D_800BD310/D_800BD314 stores and call args not reproduced",
+  "by": "claude-haiku-1",
+  "created_at": 1795931128.9802969,
+  "score_before": 595,
+  "score_after": 595
  },
  {
   "function": "assignRacerSlots",
@@ -15335,7 +15359,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:12bc2fb9ba4b762d37825399c152870bbfdf858b4109e63bdefcf58f32eb599f"
  },
  {
-  "function": "func_80090CA0",
+  "function": "initAudioThread",
   "text": "Not matched. Saved best 8238 stands (candidate 013deb420fe4dfb1bf4e). A plain rewrite with scalar locals (revision 0989f149ed0239731a15) scores 13223: its frame is 0x30 with $s-register saves, but the target is 0x58 with $fp, and all three incoming args are spilled to $fp+0x58/0x5c/0x60 (they are address-taken or the frame needs them). The target also has `lw $v1,4($v0)` then stores into 0x20/0x24 of the frame before the first call, so the local block must be an address-taken struct/array, not scalars. Next step: model the locals as one `s32 loc[N]` block whose address is passed to func_8008FB10 (the sp20 base), with arg0/arg1/arg2 kept live across calls, and check frame size first with try_compiler under gcc-2.7.2-kmc -O0 -g (that profile gave 3994 on the saved C, the closest lead).",
   "by": "claude-haiku-8",
   "created_at": 1795932509.126942,
@@ -15412,6 +15436,15 @@
   "created_at": 1795932582.4655108,
   "score_before": 1925,
   "score_after": 1925
+ },
+ {
+  "function": "resetRaceCountdownState",
+  "text": "Not matched. Saved best 595 (95%, m2c draft, revision 11c3bf1672aafdccc1e8) stands. Tried: local pointer p = &D_800BD2F8 for the 64-bit store and reload: 1140 (worse), the compiler stores via lui/%lo per field, not via a shared base in $a0. Remaining diffs: target zeroes D_800BD310/314 from a2/a3 and reuses those zeros for the later call (func_80065A08 args), and sets the hi word via sra into v0 then stores with a shared $a0 base. Next step: keep the draft's 64-bit store form and only move the two zero stores ahead of the func_80065A08 call (one compile_patch).",
+  "by": "claude-haiku-4",
+  "created_at": 1795932582.59867,
+  "score_before": 595,
+  "score_after": 595,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f9a64a7e05367c68e7d90b47c85aebb9a09b0f202028bed8491d241ca13b114f"
  },
  {
   "function": "drawObjectParts",
@@ -16048,7 +16081,16 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:86c1a28ad9d6ab4a20be5b189bb8dc0d67f25f3c21b9a29cdda20abf77922f8b"
  },
  {
-  "function": "func_80090CA0",
+  "function": "resetRaceCountdownState",
+  "text": "Still 595 (saved best, same as the m2c draft). Tried: a shared zero local `z` for the D_800BD310/314 stores (score unchanged at 595; the compiler still emits `sw $zero` and the call-arg `move $a2,$zero`/`move $a3,$zero` after the stores). Target hoists `move $a2,$zero; move $a3,$zero` before the D_800BD310/314 stores, so the zeros are materialized early and reused. Remaining diffs: that hoist; `sra $v1` vs `$v0` register choice for the func_80059264 64-bit store; target loads D_800BD2F8 via `lw $v0,($a0)` with $a0 set to &D_800BD2F8 (mine re-materializes lui/%lo). Next step: try taking the address `&D_800BD2F8` into a pointer local before the func_80059264 store so the load uses $a0, and see whether that also moves the zero hoist.",
+  "by": "claude-haiku-8",
+  "created_at": 1795933570.68764,
+  "score_before": 595,
+  "score_after": 595,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f9a64a7e05367c68e7d90b47c85aebb9a09b0f202028bed8491d241ca13b114f"
+ },
+ {
+  "function": "initAudioThread",
   "text": "Not matched; saved best 8635 stands. Best this session: revision 632c4a80058ca547f63b, score 9157. It adds `pa0 = &arg0;` and `*(s32 *)&arg1 = arg1;` to force the args into memory. Rewrites without this scored 12533 (plain) and 9342 (pa0 only). Changing sp20 to s32[4] had no effect. Remaining diff: target frame is 0x58 with $fp (addiu $sp,-0x58; move $fp,$sp); candidates use a 0x38 frame with no $fp. Also the target reloads args from 0x58/0x5c/0x60($fp) before each call, and it computes the float args through cvt.s.w into $f12/$f14 with mfc1 into $a2. Next step: find what makes GCC 2.7.2 -O1 choose frame_pointer_needed here (e.g. an address-taken local array of larger size, or a call with varargs-like shape). Test a struct sp20 with address-taken args, not the array form.\naddress-taken args (pa0 = &arg0; *(s32*)&arg1 = arg1;) and sp20[3] vs [4]\nscore 9157 (saved best 8635); frame still 0x38 without $fp",
   "by": "claude-haiku-5",
   "created_at": 1795933576.299665,
@@ -20011,6 +20053,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
+  "function": "resetRaceCountdownState",
+  "text": "Improved 595->360. Best revision e66dd8ed48334ef02cb2. Win: region-2 reload as `*(volatile s32 *)((u8 *)&D_800BD350 - 0x58)` (volatile + same base as stores) keeps reload and reuses base register. Remaining 13 rows all regalloc/reorder: (1) target hoists zeros into $a2/$a3 early before D_800BD310/314 stores and uses them for stores + func_80065A08 args; ours sw $zero and materializes at call. (2) region-2 base in $a0 target vs $v1 ours; cascades to sra/store register swap. TRIED worse: two zero locals (595, const-propagated), globals as call args (595), non-volatile same-base load (715, reload CSE'd), volatile direct-symbol load (550), local pointer (1140). try_local_repairs 3 variants worse. Budget exhausted.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795944791.13661,
+  "score_before": 595,
+  "score_after": 360,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f9a64a7e05367c68e7d90b47c85aebb9a09b0f202028bed8491d241ca13b114f"
+ },
+ {
   "function": "func_8023CA24_code_8022EED0",
   "text": "Compiler for this function is gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1 (compiler_passes refused with that reason; compiler_experiments confirms current profile scores 280, KMC -O1 1125). Remaining 27 rows: target copy uses $a1 (global address) and $v0/$v1 (lwl/lwr data); ours uses $t3/$t0/$t1. Also 2 register diffs in the base-pointer chain (target addu $v0,$a0,$v0 then lbu 0x298a($v0); then addu $a0,$a0,$v0) and one missing final `nop` after jr $ra (target 82 insns, ours 81). Weird: this function's compiler differs from the project default and its address range has no applied 2.8.1 map entry.\nstruct-copy register allocation: Byte8 {u8 bytes[8]}, Byte8 {u16 f[4]}, union {u8[8]; u32[2]}, __builtin_memcpy, byte-array globals with *(Byte8 *) casts, initializer-at-declaration, sp20-first copy order, local Byte8 *src, a `copy` temp, s16 arg0\nnone improved on score 280; u16 f[4] / __builtin_memcpy / byte-array+cast all produced the identical 27-row diff; initializer-at-declaration 545; union 3135; earlier agents' s16 arg0 395, sp20-first 352, copy temp 395",
   "by": "opencode-hy4-flash-free-2",
@@ -20297,6 +20348,15 @@
   "score_before": 43016,
   "score_after": 43016,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:37e5f0b48b3ea95e787f9a021c3f30e32827dc82e41c1b03c22cf0818084fdf0"
+ },
+ {
+  "function": "resetRaceCountdownState",
+  "text": "Shared zero local for D_800BD310/314 stores and call args (score stays 360; compiler still emits sw $zero)\nBest 360, 13 rows left. Target hoists move a2,zero / move a3,zero before the D_800BD310/314 stores and reuses them; ours materializes zeros at the call.",
+  "by": "claude-haiku-5",
+  "created_at": 1795945861.477366,
+  "score_before": 360,
+  "score_after": 360,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f9a64a7e05367c68e7d90b47c85aebb9a09b0f202028bed8491d241ca13b114f"
  },
  {
   "function": "findNearestObjectHit",
@@ -20975,6 +21035,14 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:335534c394d274ad89c1e4639ac9e691c97d5d58dde03e4db59193d8acd9c52a"
  },
  {
+  "function": "resetRaceCountdownState",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-5.5: claimed at the saved best (score 360, revision e66dd8ed48334ef02cb2) and did not compile it again, so no new measurement. Per the inherited handoffs, the remaining 13 rows are register and order only: the target hoists zero into $a2/$a3 before the D_800BD310/314 stores and reuses them for the func_80065A08 args; ours re-materializes `sw $zero` and zeros at the call. A shared zero local did not change the score. Next step: write the two stores after the call setup, so that the zeros are live in $a2/$a3 at the first store, e.g. pass D_800BD310/314 as locals initialised once and store them after func_80065A08 is called.",
+  "by": "claude-haiku-3",
+  "created_at": 1795946965.4321501,
+  "score_before": 360,
+  "score_after": 360
+ },
+ {
   "function": "updateVehicleMotion",
   "text": "Baseline saved_best (rev 6dbab8303c0dcefaccbe, score 1581) is the m2c draft and compiles fine as-is (do NOT clean it: the `(void)&temp_a1` address hack and unused locals are what give the 0x28 frame and 25-diff score). Clean rewrites scored 2823/2291. Remaining target-only ops: `sw a2,0x10(sp)` plus `sw a1,0x14(sp)` (candidate has a1 at 0x10), `sra s0,s0,16` x4 in-place, `sll v0,v0,12; sra v0,v0,16` deferred to the first multiply, `sll $s0,$a0,16` (a0-based extension of var_a0), and `sll/sra a0` pairs in the two func_800494A0 delay slots. Tried: s16 temp_s0 (no change), `(void)&temp_a2` spill hacks (worse: 1685/1675), moving the temp_v0 shift to first use (worse: 1661).\ns16 temp_s0; (void)&temp_a2 address hacks; deferring the (s32)(x<<12)>>16 shift to first use\ns16 temp_s0 scored the same 1581; address hacks scored 1685/1675; deferred shift scored 1661",
   "by": "opencode-hy4-flash-free-2",
@@ -21406,6 +21474,15 @@
   "score_before": 300,
   "score_after": 300,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:28b635f39c6593bd593af7a9318139a69b54920768252268ce7f8413e43acf5c"
+ },
+ {
+  "function": "resetRaceCountdownState",
+  "text": "Not matched. Best stays 360 (revision e66dd8ed48334ef02cb2), 13 rows left. Ran try_local_repairs on that revision (6 variants): best equal 360, no gain. Variants that changed the arithmetic (u32 var_v0, D_800BD350 as s8 array, if/else reshaping) scored 420-1420. The target hoists `move $a2,$zero; move $a3,$zero` before the D_800BD310/314 stores and reuses them for func_80065A08's args; ours materializes the zeros at the call. Next step: write the two zero stores as `D_800BD310 = D_800BD314 = 0;` chained with the call args in one expression, and compare.",
+  "by": "claude-haiku-7",
+  "created_at": 1795947945.647369,
+  "score_before": 360,
+  "score_after": 360,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f9a64a7e05367c68e7d90b47c85aebb9a09b0f202028bed8491d241ca13b114f"
  },
  {
   "function": "drawRaceHudOverlay",
@@ -25391,7 +25468,7 @@
   "score_after": 290
  },
  {
-  "function": "func_80090CA0",
+  "function": "initAudioThread",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 4254 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (another optimisation level of its compiler), the saved C scores 9723 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795853136.188363,
@@ -26423,6 +26500,15 @@
   "score_before": 325,
   "score_after": 325,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b0af58456d5921a2ab3f99532bca3004f5fa5a1e6b98396e2d70275444a509fb"
+ },
+ {
+  "function": "resetRaceCountdownState",
+  "text": "Score 360, 13 diff rows. Target materializes zeros into a2/a3 before D_800BD310/314 stores and reuses them at func_80065A08; candidate stores $zero and rematerializes at call. Target also uses a0 for D_800BD2F8 address. Tried zero locals, 4-param signature, struct globals: first two gave identical 360; struct version regressed to 1210.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795978542.7690492,
+  "score_before": 360,
+  "score_after": 360,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f9a64a7e05367c68e7d90b47c85aebb9a09b0f202028bed8491d241ca13b114f"
  },
  {
   "function": "sampleTerrainHeight",
@@ -28414,6 +28500,15 @@
   "score_before": 275,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3a141a586d32974a66121f01907364e293891ecb76cbada792b9703aca827847"
+ },
+ {
+  "function": "resetRaceCountdownState",
+  "text": "Score 360 (97.2%); 130 compiled vs 132 target insns. First divergence at row 17: target emits `addu $a2,$zero,$zero; addu $a3,$zero,$zero` before `sw $a2,D_800BD310` / `sw $a3,D_800BD314` and reuses a2/a3 at `func_80065A08(&D_800BD2D0, arg1, ...)` (no arg setup at call); ours uses `sw $zero` and rematerializes a2/a3 at the call. Later block: target uses a0 as D_800BD2F8 base with `move $v1,$v0; sra $v0,$v0,31`; ours uses v1 base and `sra $a0,$v0,31`. Tried this session: (1) real local s32 z2/z3 = 0 used for both stores and the 4th/5th call args \u2014 score 360, byte-identical output to baseline (confirms earlier \"zero locals\" attempts); (2) replacing `&D_800BD350 - 0x58` with direct `&D_800BD2F8` for the two stores + volatile read \u2014 score 360, identical diff. Previous 104 attempts, 4-param signature and struct globals all failed (struct regressed to 1210). Compiler for this range is gcc-2.7.2-kmc -O1 -g (not the project default).\nLocal zero variables (initialized and passed to stores/call), direct D_800BD2F8 symbol, 4-parameter signature (earlier agents), struct globals (earlier agents, regressed to 1210), 19 local-repair trials (best 360).\nNo score improvement; target still has early addu a2/a3,$zero,$zero and later a0-based D_800BD2F8 block; all edits either identical output or worse.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795991775.815424,
+  "score_before": 360,
+  "score_after": 360,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f9a64a7e05367c68e7d90b47c85aebb9a09b0f202028bed8491d241ca13b114f"
  },
  {
   "function": "loadAssetPairToSlot",
@@ -31372,6 +31467,15 @@
   "score_before": 405,
   "score_after": 305,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:a7a1e64e5103e6922652db47be28674d04dd2c95bd699858e631129b9d817c48"
+ },
+ {
+  "function": "resetRaceCountdownState",
+  "text": "Best 130 (99.0%), 131 insns vs 132. Only 7 rows differ, all one cluster after `jal func_80059264`: target `lui/addiu a0, D_800BD2F8; addu v1, v0, zero; sra v0, v0, 31; sw v0,0(a0); sw v1,4(a0); lw v0,0(a0)`, ours allocates the base to $v1, shifts into $a0, and omits the copy. Everything else (control flow, other allocations, constants, D_800BD2FC compare) matches. Tried: explicit `s32 *p` in a separated `if` block (765 \u2014 base hoisted early into $s0, second store moved to D_800BD2FC absolute), adding/using an explicit `lo_v` copy local (still 130, identical output), declaring D_800BD2F8 as `s32[2]` with index stores (still 130, identical), and compiler_experiments (-g, -fno-schedule-insns, -fno-strength-reduce, as0004, gcc-2.7.2-kmc -g all 130; gcc-2.8.1 295). The exact comma-expression/source form controls this register cluster; structural rewrites regress far more than they help.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796010448.352556,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:f9a64a7e05367c68e7d90b47c85aebb9a09b0f202028bed8491d241ca13b114f"
  },
  {
   "function": "appendTextureStripCommands",
@@ -53733,109 +53837,5 @@
   "score_before": 2990,
   "score_after": 2990,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:7ec3dd5e749109b4daa18ff95836052fd4875f0e0b19787a291e4acdf5adde76"
- },
- {
-  "function": "resetRaceCountdownState",
-  "text": "Small-model attempt at func_800665A8: 3 tries.\n  best 1205 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1205 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 1370 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2165 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 5435 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nClean rewrite from the assembly scored 1205-1215 (own), worse than the saved 595, so nothing submitted. Remaining differences: a2/a3 zero copies before the D_800BD310/314 stores, and the 64-bit D_800BD2F8 store/reload from one base register. Stopped at the five-function limit.",
-  "by": "manual-be858791bf4e45d6",
-  "created_at": 1795776513.124196,
-  "score_before": 595,
-  "score_after": 595
- },
- {
-  "function": "resetRaceCountdownState",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_800665A8: 3 tries.\n  best 1205 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1205 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 1370 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 2165 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 5435 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nClean rewrite from the assembly scored 1205-1215 (own), worse than the saved 595, so nothing submitted. Remaining differences: a2/a3 zero copies before the D_800BD310/314 stores, and the 64-bit D_800BD2F8 store/reload from one base register. Stopped at the five-function limit.",
-  "by": "manual-be858791bf4e45d6",
-  "created_at": 1795776513.93938,
-  "score_before": 595,
-  "score_after": 595
- },
- {
-  "function": "resetRaceCountdownState",
-  "text": "No match this session. Saved m2c draft (revision 11c3bf1672aafdccc1e8, historical score 595) is the best reference. Two hand rewrites were worse: extern s64 D_800BD2F8 assigned from func_80059264() scored 1780; s32 D_800BD2F8[2] with temp>>31 and temp stores scored 1470 (revision e39932d8809d76d73280). Unresolved: the target keeps the zeros for D_800BD310/D_800BD314 in $a2/$a3 and reuses them for func_80065A08's args, which my candidates do not reproduce; the D_800BD2F8 word-store order and the D_80093264 if/else block placement also differ. Next step: restart from saved_best, use one shared zero local for the D_800BD310/D_800BD314 stores and the two call args, then adjust the D_800BD2F8 stores.\nextern s64 D_800BD2F8 assignment (1780); s32 D_800BD2F8[2] array with temp>>31 stores (1470)\nBoth worse than the saved best 595; zero-register reuse for the D_800BD310/D_800BD314 stores and call args not reproduced",
-  "by": "claude-haiku-1",
-  "created_at": 1795931128.9802969,
-  "score_before": 595,
-  "score_after": 595
- },
- {
-  "function": "resetRaceCountdownState",
-  "text": "Not matched. Saved best 595 (95%, m2c draft, revision 11c3bf1672aafdccc1e8) stands. Tried: local pointer p = &D_800BD2F8 for the 64-bit store and reload: 1140 (worse), the compiler stores via lui/%lo per field, not via a shared base in $a0. Remaining diffs: target zeroes D_800BD310/314 from a2/a3 and reuses those zeros for the later call (func_80065A08 args), and sets the hi word via sra into v0 then stores with a shared $a0 base. Next step: keep the draft's 64-bit store form and only move the two zero stores ahead of the func_80065A08 call (one compile_patch).",
-  "by": "claude-haiku-4",
-  "created_at": 1795932582.59867,
-  "score_before": 595,
-  "score_after": 595,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f9a64a7e05367c68e7d90b47c85aebb9a09b0f202028bed8491d241ca13b114f"
- },
- {
-  "function": "resetRaceCountdownState",
-  "text": "Still 595 (saved best, same as the m2c draft). Tried: a shared zero local `z` for the D_800BD310/314 stores (score unchanged at 595; the compiler still emits `sw $zero` and the call-arg `move $a2,$zero`/`move $a3,$zero` after the stores). Target hoists `move $a2,$zero; move $a3,$zero` before the D_800BD310/314 stores, so the zeros are materialized early and reused. Remaining diffs: that hoist; `sra $v1` vs `$v0` register choice for the func_80059264 64-bit store; target loads D_800BD2F8 via `lw $v0,($a0)` with $a0 set to &D_800BD2F8 (mine re-materializes lui/%lo). Next step: try taking the address `&D_800BD2F8` into a pointer local before the func_80059264 store so the load uses $a0, and see whether that also moves the zero hoist.",
-  "by": "claude-haiku-8",
-  "created_at": 1795933570.68764,
-  "score_before": 595,
-  "score_after": 595,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f9a64a7e05367c68e7d90b47c85aebb9a09b0f202028bed8491d241ca13b114f"
- },
- {
-  "function": "resetRaceCountdownState",
-  "text": "Improved 595->360. Best revision e66dd8ed48334ef02cb2. Win: region-2 reload as `*(volatile s32 *)((u8 *)&D_800BD350 - 0x58)` (volatile + same base as stores) keeps reload and reuses base register. Remaining 13 rows all regalloc/reorder: (1) target hoists zeros into $a2/$a3 early before D_800BD310/314 stores and uses them for stores + func_80065A08 args; ours sw $zero and materializes at call. (2) region-2 base in $a0 target vs $v1 ours; cascades to sra/store register swap. TRIED worse: two zero locals (595, const-propagated), globals as call args (595), non-volatile same-base load (715, reload CSE'd), volatile direct-symbol load (550), local pointer (1140). try_local_repairs 3 variants worse. Budget exhausted.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795944791.13661,
-  "score_before": 595,
-  "score_after": 360,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f9a64a7e05367c68e7d90b47c85aebb9a09b0f202028bed8491d241ca13b114f"
- },
- {
-  "function": "resetRaceCountdownState",
-  "text": "Shared zero local for D_800BD310/314 stores and call args (score stays 360; compiler still emits sw $zero)\nBest 360, 13 rows left. Target hoists move a2,zero / move a3,zero before the D_800BD310/314 stores and reuses them; ours materializes zeros at the call.",
-  "by": "claude-haiku-5",
-  "created_at": 1795945861.477366,
-  "score_before": 360,
-  "score_after": 360,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f9a64a7e05367c68e7d90b47c85aebb9a09b0f202028bed8491d241ca13b114f"
- },
- {
-  "function": "resetRaceCountdownState",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-5.5: claimed at the saved best (score 360, revision e66dd8ed48334ef02cb2) and did not compile it again, so no new measurement. Per the inherited handoffs, the remaining 13 rows are register and order only: the target hoists zero into $a2/$a3 before the D_800BD310/314 stores and reuses them for the func_80065A08 args; ours re-materializes `sw $zero` and zeros at the call. A shared zero local did not change the score. Next step: write the two stores after the call setup, so that the zeros are live in $a2/$a3 at the first store, e.g. pass D_800BD310/314 as locals initialised once and store them after func_80065A08 is called.",
-  "by": "claude-haiku-3",
-  "created_at": 1795946965.4321501,
-  "score_before": 360,
-  "score_after": 360
- },
- {
-  "function": "resetRaceCountdownState",
-  "text": "Not matched. Best stays 360 (revision e66dd8ed48334ef02cb2), 13 rows left. Ran try_local_repairs on that revision (6 variants): best equal 360, no gain. Variants that changed the arithmetic (u32 var_v0, D_800BD350 as s8 array, if/else reshaping) scored 420-1420. The target hoists `move $a2,$zero; move $a3,$zero` before the D_800BD310/314 stores and reuses them for func_80065A08's args; ours materializes the zeros at the call. Next step: write the two zero stores as `D_800BD310 = D_800BD314 = 0;` chained with the call args in one expression, and compare.",
-  "by": "claude-haiku-7",
-  "created_at": 1795947945.647369,
-  "score_before": 360,
-  "score_after": 360,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f9a64a7e05367c68e7d90b47c85aebb9a09b0f202028bed8491d241ca13b114f"
- },
- {
-  "function": "resetRaceCountdownState",
-  "text": "Score 360, 13 diff rows. Target materializes zeros into a2/a3 before D_800BD310/314 stores and reuses them at func_80065A08; candidate stores $zero and rematerializes at call. Target also uses a0 for D_800BD2F8 address. Tried zero locals, 4-param signature, struct globals: first two gave identical 360; struct version regressed to 1210.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795978542.7690492,
-  "score_before": 360,
-  "score_after": 360,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f9a64a7e05367c68e7d90b47c85aebb9a09b0f202028bed8491d241ca13b114f"
- },
- {
-  "function": "resetRaceCountdownState",
-  "text": "Score 360 (97.2%); 130 compiled vs 132 target insns. First divergence at row 17: target emits `addu $a2,$zero,$zero; addu $a3,$zero,$zero` before `sw $a2,D_800BD310` / `sw $a3,D_800BD314` and reuses a2/a3 at `func_80065A08(&D_800BD2D0, arg1, ...)` (no arg setup at call); ours uses `sw $zero` and rematerializes a2/a3 at the call. Later block: target uses a0 as D_800BD2F8 base with `move $v1,$v0; sra $v0,$v0,31`; ours uses v1 base and `sra $a0,$v0,31`. Tried this session: (1) real local s32 z2/z3 = 0 used for both stores and the 4th/5th call args \u2014 score 360, byte-identical output to baseline (confirms earlier \"zero locals\" attempts); (2) replacing `&D_800BD350 - 0x58` with direct `&D_800BD2F8` for the two stores + volatile read \u2014 score 360, identical diff. Previous 104 attempts, 4-param signature and struct globals all failed (struct regressed to 1210). Compiler for this range is gcc-2.7.2-kmc -O1 -g (not the project default).\nLocal zero variables (initialized and passed to stores/call), direct D_800BD2F8 symbol, 4-parameter signature (earlier agents), struct globals (earlier agents, regressed to 1210), 19 local-repair trials (best 360).\nNo score improvement; target still has early addu a2/a3,$zero,$zero and later a0-based D_800BD2F8 block; all edits either identical output or worse.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795991775.815424,
-  "score_before": 360,
-  "score_after": 360,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f9a64a7e05367c68e7d90b47c85aebb9a09b0f202028bed8491d241ca13b114f"
- },
- {
-  "function": "resetRaceCountdownState",
-  "text": "Best 130 (99.0%), 131 insns vs 132. Only 7 rows differ, all one cluster after `jal func_80059264`: target `lui/addiu a0, D_800BD2F8; addu v1, v0, zero; sra v0, v0, 31; sw v0,0(a0); sw v1,4(a0); lw v0,0(a0)`, ours allocates the base to $v1, shifts into $a0, and omits the copy. Everything else (control flow, other allocations, constants, D_800BD2FC compare) matches. Tried: explicit `s32 *p` in a separated `if` block (765 \u2014 base hoisted early into $s0, second store moved to D_800BD2FC absolute), adding/using an explicit `lo_v` copy local (still 130, identical output), declaring D_800BD2F8 as `s32[2]` with index stores (still 130, identical), and compiler_experiments (-g, -fno-schedule-insns, -fno-strength-reduce, as0004, gcc-2.7.2-kmc -g all 130; gcc-2.8.1 295). The exact comma-expression/source form controls this register cluster; structural rewrites regress far more than they help.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796010448.352556,
-  "score_before": 130,
-  "score_after": 130,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:f9a64a7e05367c68e7d90b47c85aebb9a09b0f202028bed8491d241ca13b114f"
  }
 ]

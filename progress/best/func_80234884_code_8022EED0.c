@@ -32,7 +32,7 @@ s32 func_800E78E8();
 s32 func_800EA940();
 s32 func_802341DC_code_8022EED0();
 void *lookupTrackCell(f32, f32, u8 *, u8 *, u8 *, u8 *);
-s32 func_80236380_code_8022EED0();
+s32 initAiRacerPaths();
 void *getFlyCameraTarget();
 s32 func_80236DE4_code_8022EED0();
 s32 updateAiRacers();
@@ -180,7 +180,7 @@ void func_80234884_code_8022EED0(s32 arg0)
     {
       case 0:
         if (*((u8 *)gameState + 0x73) == 0) goto case_zero_default;
-        func_80236380_code_8022EED0(0x37U, 0);
+        initAiRacerPaths(0x37U, 0);
         *((f32 *) (((char *) getFlyCameraTarget()) + 8)) = (f32) D_8022E424;
         goto set_state_one;
       case_zero_default:
@@ -284,7 +284,7 @@ void func_80234884_code_8022EED0(s32 arg0)
         func_802341DC_code_8022EED0(*((u8 *) (((char *) (temp_s0_2 + ((s8) D_80246F29))) + 2)));
         if (temp_s3 & 0x8000)
       {
-        func_80236380_code_8022EED0(*((u8 *) (((char *) (temp_s0_2 + ((s8) D_80246F29))) + 8)), 0);
+        initAiRacerPaths(*((u8 *) (((char *) (temp_s0_2 + ((s8) D_80246F29))) + 8)), 0);
         (*(s32 *)&D_80100AC4) = 1;
         *((u8 *) (((char *) temp_s0_2) + 1)) = (u8) D_80246F29;
         playSfx(6);
@@ -418,7 +418,7 @@ void func_80234884_code_8022EED0(s32 arg0)
         (*(u8 *)&D_8024611C) = 1;
       }
         var_a0 = D_80248125;
-        func_80236380_code_8022EED0(var_a0, 1);
+        initAiRacerPaths(var_a0, 1);
         D_80100AC4 = 1;
         break;
 
@@ -430,7 +430,7 @@ void func_80234884_code_8022EED0(s32 arg0)
         block_101:
         var_a1 = 0;
         block_102:
-        func_80236380_code_8022EED0(var_a0, var_a1);
+        initAiRacerPaths(var_a0, var_a1);
         set_state_one:
         (*(s32 *)&D_80100AC4) = 1;
         break;

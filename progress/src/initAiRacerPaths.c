@@ -11,7 +11,7 @@ extern u8 cachedRacerCount;
 s32 func_80235918_code_8022EED0();
 s32 func_802361A8_code_8022EED0();
 
-void func_80236380_code_8022EED0(s32 arg0, s32 arg1) {
+void initAiRacerPaths(s32 arg0, s32 arg1) {
     s16 i;
     s16 next;
     s32 off;
