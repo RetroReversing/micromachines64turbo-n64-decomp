@@ -20,7 +20,7 @@ M2C_UNK clearSfxChannelState();                            /* extern */
 M2C_UNK func_80066518();                            /* extern */
 M2C_UNK resetRaceStopwatch();                            /* extern */
 M2C_UNK startFadeMessage(M2C_UNK, M2C_UNK);            /* extern */
-M2C_UNK func_800D188C();                            /* extern */
+M2C_UNK spawnRaceCountdownDisplay();                            /* extern */
 s32 getCupRaceCount(u8);                              /* extern */
 extern s32 raceMode;
 extern u8 altSoundMode;
@@ -99,7 +99,7 @@ block_11:
     if (M2C_FIELD(gameState, u8 *, 0x70) == 0) {
         currentLap = M2C_FIELD(gameState, u8 *, 0x2951);
         if (currentLap == (getCupRaceCount(M2C_FIELD(gameState, u8 *, 0x2950)) - 1)) {
-            func_800D188C();
+            spawnRaceCountdownDisplay();
         }
     }
 }

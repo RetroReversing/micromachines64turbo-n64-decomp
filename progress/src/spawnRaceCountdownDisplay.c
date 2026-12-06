@@ -12,8 +12,14 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-M2C_UNK setScreenFade(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32); /* extern */
+void *popFreeObjectNode();                              /* extern */
+extern M2C_UNK updateRaceCountdownDisplay;
 
-void func_800D17AC(void) {
-    setScreenFade(0, 0x3F800000, 0, 0, 0, 5);
+void spawnRaceCountdownDisplay(void) {
+    void *temp_v0;
+
+    temp_v0 = popFreeObjectNode();
+    M2C_FIELD(temp_v0, s16 *, 0) = 0x1C;
+    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &updateRaceCountdownDisplay;
+    M2C_FIELD(temp_v0, s16 *, 0xC) = 0xA0;
 }
