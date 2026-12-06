@@ -13,7 +13,7 @@ void appendTextString(u8 *);
 s32 getPadPakStatusForChannel(s32);
 void refreshPadPak(s32);
 s32 checkPadState(s32);
-void func_800366C8(void);
+void clearPadBlockedMask(void);
 s32 lookupMenuSlot(s32);
 void drawControllerPakWarning(void);
 void drawRepairStatusScreen(void);
@@ -103,7 +103,7 @@ loop_1:
         D_800AF8A5 = 0;
         D_800AF8A6 = 0;
         D_80093B72 = 1;
-        func_800366C8();
+        clearPadBlockedMask();
         temp_v0 = checkPadState(D_80093B74);
         sp38 = temp_v0;
         if ((temp_v0 != 0) && (sp38 != 2)) {
@@ -143,7 +143,7 @@ block_17:
         D_800AF8A5 = 0;
         D_800AF8A6 = 0;
         D_80093B72 = 1;
-        func_800366C8();
+        clearPadBlockedMask();
         temp_v0_2 = checkPadState(D_80093B74);
         sp38 = temp_v0_2;
         if (temp_v0_2 != 1) {
@@ -382,7 +382,7 @@ block_62:
                     if (D_80093B61 == 1) {
                         D_80093B72 = 0;
                         D_800AF8A4 = 2;
-                        func_800366C8();
+                        clearPadBlockedMask();
                     }
                 } else {
                     if (!(M2C_FIELD(sp2C, u16 *, 6) & 0x100 & 0xFFFF) && !(M2C_FIELD(sp2C, u16 *, 0xA) & 8 & 0xFFFF)) {
@@ -406,7 +406,7 @@ block_62:
         } else if ((M2C_FIELD(sp2C, u16 *, 2) & 0x1000 & 0xFFFF) && (D_80093B73 == 0)) {
             D_80093B72 = 0;
             D_800AF8A4 = 2;
-            func_800366C8();
+            clearPadBlockedMask();
         } else {
             D_80093B62 = 1;
             D_80093B63 = 1;

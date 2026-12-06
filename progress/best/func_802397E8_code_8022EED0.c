@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void playSfx(s32); /* matched callee */
 s32 getPadPakStatusForChannel(s32); /* matched callee */
-void func_800366C8(void); /* matched callee */
+void clearPadBlockedMask(void); /* matched callee */
 s32 isMenuAnimRunning(s32); /* matched callee */
 s32 getPadHeldButtons(void); /* matched callee */
 s32 getPadPressedBits(void); /* matched callee */
@@ -298,7 +298,7 @@ block_92:
     }
     case 10:
         var_s4 = 0;
-        func_800366C8();
+        clearPadBlockedMask();
         temp_v1_2 = gameState;
         var_s1 = 0;
         if (var_s1 != M2C_FIELD(temp_v1_2, u8 *, 0x84) - 1) {

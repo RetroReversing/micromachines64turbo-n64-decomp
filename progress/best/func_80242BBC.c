@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 void playSfx(s32); /* matched callee */
 s32 getPadPakStatusForChannel(s32); /* matched callee */
-void func_800366C8(void); /* matched callee */
+void clearPadBlockedMask(void); /* matched callee */
 s32 lookupMenuSlot(s32); /* matched callee */
 s32 isMenuAnimRunning(s32); /* matched callee */
 void raiseMenuConfirmFlag(void); /* matched callee */
@@ -115,7 +115,7 @@ skip_input:
         playSfx(9);
         M2C_FIELD(&D_800BD09F, s8 *, 0) = 1;
         M2C_FIELD(&D_800BD09F, s8 *, -1) = 3;
-        func_800366C8();
+        clearPadBlockedMask();
         return 0;
     case 5:
         temp_s2 = M2C_FIELD(&slotMenuIndex, u8 *, 0);
@@ -257,7 +257,7 @@ block_152:
                 return 0;
             }
             M2C_FIELD(&D_800BC5E8, s32 *, 0) = 0;
-            func_800366C8();
+            clearPadBlockedMask();
             M2C_FIELD(&D_800BC5E8, u8 *, 0xAB5) = (u8) M2C_FIELD(&D_800BC5E8, u8 *, 0xAB6);
             M2C_FIELD(&D_800BC5E8, s8 *, 0xAB7) = 1;
             M2C_FIELD(&D_800BC5E8, u8 *, 0xAB6) = 4U;
@@ -286,7 +286,7 @@ block_151:
         return 0;
     case 32:
     case 33:
-        func_800366C8();
+        clearPadBlockedMask();
         startMenuAnim(&D_800BCFAC, 3, 0x1E, 0, 0, 0x100, 1);
         playSfx(0xA);
         M2C_FIELD(&menuStates, u8 *, 0) = (u8) M2C_FIELD(&menuStates, u8 *, 1);
@@ -394,7 +394,7 @@ block_107:
                 M2C_FIELD(&menuStates, s8 *, 2) = 0x28;
                 goto block_153;
 option_two:
-                func_800366C8();
+                clearPadBlockedMask();
                 M2C_FIELD(&menuStates, u8 *, 0) = (u8) M2C_FIELD(&menuStates, u8 *, 1);
                 M2C_FIELD(&menuStates, s8 *, 2) = 1;
                 M2C_FIELD(&menuStates, u8 *, 1) = 4U;
