@@ -15,8 +15,8 @@ typedef s32 M2C_UNK32;
 M2C_UNK recycleListNode(s32);                         /* extern */
 extern s16 D_801252F4;
 
-void func_80055C74(void *arg0) {
+/* Sets the global timer to 1000, returns the racer's list node at 0x168 to the free pool, and clears the racer's mode state. */ void endRacerModeState(void *racer) {
     D_801252F4 = 0x3E8;
-    recycleListNode(M2C_FIELD(arg0, s32 *, 0x168));
-    M2C_FIELD(arg0, s16 *, 0x160) = 0;
+    recycleListNode(M2C_FIELD(racer, s32 *, 0x168));
+    M2C_FIELD(racer, s16 *, 0x160) = 0;
 }

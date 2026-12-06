@@ -16,7 +16,7 @@ M2C_UNK func_80054FF8();                            /* extern */
 M2C_UNK releaseObjectResources();                            /* extern */
 M2C_UNK resetRacerScriptState();                            /* extern */
 M2C_UNK resetRacerScriptStateCopy();                            /* extern */
-M2C_UNK func_80055C74();                            /* extern */
+M2C_UNK endRacerModeState();                            /* extern */
 M2C_UNK func_800560E0();                            /* extern */
 
 /* Dispatches the racer's mode state (field 0x160) to the matching mode update routine; unknown states do nothing. */ /* Dispatches the racer's current mode state (field 0x160) to the matching mode update routine; state 9 and unknown states do nothing extra. */ void updateRacerModeHandler(void *arg0) {
@@ -28,7 +28,7 @@ M2C_UNK func_800560E0();                            /* extern */
         func_80054FF8();
         return;
     case 3:
-        func_80055C74();
+        endRacerModeState();
         return;
     case 6:
         releaseObjectResources();
