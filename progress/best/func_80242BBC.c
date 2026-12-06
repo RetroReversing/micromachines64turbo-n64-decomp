@@ -37,7 +37,7 @@ M2C_UNK func_8023ED14_code_8022EED0();              /* extern */
 void func_8023EF94_code_8022EED0(s32);            /* extern */
 s32 func_8023F3A8_code_8022EED0(M2C_UNK, M2C_UNK *); /* extern */
 s32 func_8023F690_code_8022EED0(M2C_UNK, M2C_UNK *); /* extern */
-M2C_UNK func_8023F988_code_8022EED0(s8, M2C_UNK *); /* extern */
+M2C_UNK addHighScoreEntry(s8, M2C_UNK *); /* extern */
 M2C_UNK func_802401D4_code_8022EED0(s8);            /* extern */
 M2C_UNK func_80241A88_code_8022EED0();              /* extern */
 extern void *gameState;
@@ -465,7 +465,7 @@ block_finish:
                 if (M2C_FIELD(gameState, u8 *, 0x84) == 8) {
                     M2C_FIELD(&D_800BCFAA, s8 *, 0xF4) = 0xE;
                 } else {
-                    ((M2C_UNK (*)(s8))func_8023F988_code_8022EED0)((s8) M2C_FIELD(&D_800BCFAA, u8 *, 0));
+                    ((M2C_UNK (*)(s8))addHighScoreEntry)((s8) M2C_FIELD(&D_800BCFAA, u8 *, 0));
                     M2C_FIELD(&D_800BCFAA, s8 *, 0xF4) = 0x11;
                 }
                 goto block_153;

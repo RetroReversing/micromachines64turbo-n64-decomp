@@ -3,7 +3,7 @@ s32 func_800E6C9C(s32, s32);
 s32 playSfx(s32);
 void func_8023F870_code_8022EED0(void);
 void func_8023F75C_code_8022EED0(void);
-void func_8023F988_code_8022EED0(s8);
+void addHighScoreEntry(s8);
 typedef struct { u8 p; u8 pad[0x133]; } BC807Ent;
 extern BC807Ent D_800BC805[];
 extern BC807Ent D_800BC807[];
@@ -76,8 +76,8 @@ void func_802404D4_code_8022EED0(void)
   startMenuAnim(p - 0xF0, 0, 0xF, 0, 0x7F, 0xFF, 1);
   playSfx(10); return;
  }
- case 9: func_8023F988_code_8022EED0((s8)D_800BCFAA[0]); return;
- case14_success: func_8023F988_code_8022EED0((s8)D_800BCFAA[0]); D_800BCFAA[0xF4] = 0x11; return;
+ case 9: addHighScoreEntry((s8)D_800BCFAA[0]); return;
+ case14_success: addHighScoreEntry((s8)D_800BCFAA[0]); D_800BCFAA[0xF4] = 0x11; return;
  case 15:
   D_800BD09D[0] = D_800BD09D[1]; D_800BD09D[1] = 4; D_800BD09D[2] = 8;
   startMenuAnim(D_800BD09D - 0xF1, 3, 0x1E, 0, 0, 0x100, 1); playSfx(10); return;
