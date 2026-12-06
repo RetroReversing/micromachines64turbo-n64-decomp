@@ -15,12 +15,12 @@ typedef s32 M2C_UNK32;
 void *popFreeObjectNode();                              /* extern */
 extern M2C_UNK advanceScriptNode;
 
-void spawnScriptAdvanceNode(void) {
-    void *temp_v0;
+/* Pops a free object node and sets it up to call advanceScriptNode on each update, starting with cleared counters. */ void spawnScriptAdvanceNode(void) {
+    void *node;
 
-    temp_v0 = popFreeObjectNode();
-    M2C_FIELD(temp_v0, s16 *, 0) = 0xF;
-    M2C_FIELD(temp_v0, M2C_UNK **, 4) = &advanceScriptNode;
-    M2C_FIELD(temp_v0, s16 *, 0x1C) = 0;
-    M2C_FIELD(temp_v0, s16 *, 0x1E) = 0;
+    node = popFreeObjectNode();
+    M2C_FIELD(node, s16 *, 0) = 0xF;
+    M2C_FIELD(node, M2C_UNK **, 4) = &advanceScriptNode;
+    M2C_FIELD(node, s16 *, 0x1C) = 0;
+    M2C_FIELD(node, s16 *, 0x1E) = 0;
 }
