@@ -8520,15 +8520,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8383a1df738cfefd6c1096a6f0506728f1e41598a79ec1809fca78305a95bacb"
  },
  {
-  "function": "initSlotSelectMenu",
-  "text": "Best revision 7eab150f5c207c497998, score 3750 (91.4%, 445 vs 441 insns). Gains so far: (1) `unset_v0 = func_800EA908(var_a0_2)` with s32 return type (fixes frame 0x60->0x58 region and the a0 arg to func_800E6A18); (2) byte stores to D_800BBE8C+temp_s0 and D_800BC804/805/807 table written as s8 lvalues instead of M2C_UNK (sb not sw). Still differs: arg1 must live in $fp (target `addu $fp,$a1,$zero` then `andi $v0,$fp,0x80`; ours uses $a1 directly, first differing row 18); the loop address computations (`addiu $a1,$a0,-0x8d7` etc. \u2014 target forms the pointer from $a0 with the constant offsets, ours uses move $a1,$zero / sra forms); the prologue stores sp2F via sb at 0x2F and the 0x7F/1 stack args are already right. Next step: try making var_fp a separate s8 declared before sp2F with `var_fp = arg1` kept live across the first call (e.g. use it in an earlier expression), then re-measure row 18.",
-  "by": "claude-haiku-2",
-  "created_at": 1795916802.559345,
-  "score_before": 4765,
-  "score_after": 3750,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:163654a08879dcbc68b1154d72baf4d1596ead0545ea10a7021bde1cffda39fa"
- },
- {
   "function": "updateRacerStateMachine",
   "text": "Not matched. Tried: (1) goto-free rewrite, rev b713db7e0bfec5f6c42f, score 990; (2) saved_best rev 6f165594ac0d79724af7 (historical 620) with case 23 changed to `if (x99 != 0) 0x1CC=6; break;` (rev 55176c7d09654ef06d59), score 1120, worse. The first mismatch is at instruction 102: the target has `lbu $v0,0x99($s0); beqz; addiu $v0,$zero,6; j` (the block_116 shape) and a `move $a0,$s0` before the case-39 tail, which the candidates do not reproduce. Next step: start from saved_best (not from the goto-free rewrite), keep the goto labels, and only change the case 23/34/39 tail to the target's shape; check with last_diff before touching other cases.",
   "by": "claude-haiku-3",
@@ -21908,15 +21899,6 @@
   "score_after": 1891
  },
  {
-  "function": "initSlotSelectMenu",
-  "text": "Saved best rev 7eab150f5c207c497998 stays at 3750 (91.4%). Tried moving `var_fp = arg1;` after the first func_800579AC call (rev 804304dfef16fdf9bd00): worse, 5702. Frame now 0x50 instead of target 0x58 (target saves $ra at 0x54, $fp at 0x50, $s7..$s0 below), so the extra saved register count is the problem, not just the arg1 move. Next step: restore saved_best and get the 0x58 frame first (one more live callee-saved local across the calls, e.g. a second s32 used after the loops), before touching arg1 placement.",
-  "by": "claude-haiku-7",
-  "created_at": 1795952290.51548,
-  "score_before": 3750,
-  "score_after": 3750,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:163654a08879dcbc68b1154d72baf4d1596ead0545ea10a7021bde1cffda39fa"
- },
- {
   "function": "updateRaceHudSlotQueue",
   "text": "Saved best 1950 (85.9%, revision 5374ed87ab52bf87887f) re-verified this session, unchanged. Remaining diffs: the target's loop tails jump to a shared block at +0x224 (`j func_800FEED8+0x224`) and the target reloads D_80096A0C into $v0 (not $v1) in the state0 loop; my version jumps to func_800FF104 (a different tail) and loads through $v1/$a0. The first structural diff is row 10 (branch target), so the tail/join structure is the main issue, not register choice. Next step: restructure the state0 do-while so its exit falls into a single shared label that lands at +0x224 before tuning registers.",
   "by": "claude-haiku-1",
@@ -22861,15 +22843,6 @@
   "created_at": 1795961593.60038,
   "score_before": 1895,
   "score_after": 1895
- },
- {
-  "function": "initSlotSelectMenu",
-  "text": "Matched (score 0). Key: three loop counters merged into one s8 var_s1; byte-pointer casts for D_800BC428/460/498/508, D_800BBE70, D_800BC210; arg1/var_fp widened to s32 so the value lives in $fp; duplicate func_800EA908 call in both if arms to force a beqz; inline temp_a0 into the func_802248D4 call args to schedule the stack stores first.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795961611.3018749,
-  "score_before": 3750,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:163654a08879dcbc68b1154d72baf4d1596ead0545ea10a7021bde1cffda39fa"
  },
  {
   "function": "buildSelectableSlotList",
@@ -58113,5 +58086,32 @@
   "score_before": 215,
   "score_after": 0,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:186808b73669bb5a8c446b68eeacbb3b0f4a01222a21c66bf18eb628c56bd1e0"
+ },
+ {
+  "function": "initSlotSelectMenu",
+  "text": "Best revision 7eab150f5c207c497998, score 3750 (91.4%, 445 vs 441 insns). Gains so far: (1) `unset_v0 = func_800EA908(var_a0_2)` with s32 return type (fixes frame 0x60->0x58 region and the a0 arg to func_800E6A18); (2) byte stores to D_800BBE8C+temp_s0 and D_800BC804/805/807 table written as s8 lvalues instead of M2C_UNK (sb not sw). Still differs: arg1 must live in $fp (target `addu $fp,$a1,$zero` then `andi $v0,$fp,0x80`; ours uses $a1 directly, first differing row 18); the loop address computations (`addiu $a1,$a0,-0x8d7` etc. \u2014 target forms the pointer from $a0 with the constant offsets, ours uses move $a1,$zero / sra forms); the prologue stores sp2F via sb at 0x2F and the 0x7F/1 stack args are already right. Next step: try making var_fp a separate s8 declared before sp2F with `var_fp = arg1` kept live across the first call (e.g. use it in an earlier expression), then re-measure row 18.",
+  "by": "claude-haiku-2",
+  "created_at": 1795916802.559345,
+  "score_before": 4765,
+  "score_after": 3750,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:163654a08879dcbc68b1154d72baf4d1596ead0545ea10a7021bde1cffda39fa"
+ },
+ {
+  "function": "initSlotSelectMenu",
+  "text": "Saved best rev 7eab150f5c207c497998 stays at 3750 (91.4%). Tried moving `var_fp = arg1;` after the first func_800579AC call (rev 804304dfef16fdf9bd00): worse, 5702. Frame now 0x50 instead of target 0x58 (target saves $ra at 0x54, $fp at 0x50, $s7..$s0 below), so the extra saved register count is the problem, not just the arg1 move. Next step: restore saved_best and get the 0x58 frame first (one more live callee-saved local across the calls, e.g. a second s32 used after the loops), before touching arg1 placement.",
+  "by": "claude-haiku-7",
+  "created_at": 1795952290.51548,
+  "score_before": 3750,
+  "score_after": 3750,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:163654a08879dcbc68b1154d72baf4d1596ead0545ea10a7021bde1cffda39fa"
+ },
+ {
+  "function": "initSlotSelectMenu",
+  "text": "Matched (score 0). Key: three loop counters merged into one s8 var_s1; byte-pointer casts for D_800BC428/460/498/508, D_800BBE70, D_800BC210; arg1/var_fp widened to s32 so the value lives in $fp; duplicate func_800EA908 call in both if arms to force a beqz; inline temp_a0 into the func_802248D4 call args to schedule the stack stores first.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795961611.3018749,
+  "score_before": 3750,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:163654a08879dcbc68b1154d72baf4d1596ead0545ea10a7021bde1cffda39fa"
  }
 ]
