@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_80044A68();
 s32 releaseSlot();
-s16 func_80044D48();
+s16 spawnSceneObject();
 s32 setTransformSlotPose();
 s32 func_8004B0A0();
 s32 func_8006EA90();
@@ -44,7 +44,7 @@ extern char D_802028DC[];
     if (raceObjectCount >= 2) {
         if ((D_800B28AC == 1) || ((altSoundMode != 0) && (M2C_FIELD(audioObj, s16 *, 0x216) == 0))) {
             if (M2C_FIELD(audioObj, s16 *, 0x92) == -1) {
-                M2C_FIELD(audioObj, s16 *, 0x92) = func_80044D48(*(u16 *)(secondarySlotIds + (M2C_FIELD(audioObj, s16 *, 0x11E) * 2)), D_800941A8, D_800941A8, M2C_FIELD(audioObj, u16 *, 0x136), 0, 1);
+                M2C_FIELD(audioObj, s16 *, 0x92) = spawnSceneObject(*(u16 *)(secondarySlotIds + (M2C_FIELD(audioObj, s16 *, 0x11E) * 2)), D_800941A8, D_800941A8, M2C_FIELD(audioObj, u16 *, 0x136), 0, 1);
             }
         } else {
             currentSlot = M2C_FIELD(audioObj, s16 *, 0x92);

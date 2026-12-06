@@ -16,7 +16,7 @@ s32 func_80041E00(s8, s32);                 /* extern */
 s32 func_80043E4C();                            /* extern */
 s32 loadRacerAssetBuffers();                            /* extern */
 s32 func_80044A90();                            /* extern */
-s32 func_80044D48(s32, s16 *, void *, s32, s32, s32); /* extern */
+s32 spawnSceneObject(s32, s16 *, void *, s32, s32, s32); /* extern */
 s32 func_800589B0(s32);                         /* extern */
 extern s32 gNodeTableCount;
 extern void *raceHudBase;
@@ -49,5 +49,5 @@ void *__repair_phase_p80108220;
     (*(s16 *)((s8 *)raceHudBase + 0xBE)) = 0;
     (*(s16 *)((s8 *)raceHudBase + 0xC0)) = 0;
     gNodeTableCount = 0;
-    (*(s32 *)((s8 *)raceHudBase + 0xD4)) = func_80044D48(0x4E, sp18, raceHudBase + 0xBC, temp_s1 & 0xFFFF, 0, 1);
+    (*(s32 *)((s8 *)raceHudBase + 0xD4)) = spawnSceneObject(0x4E, sp18, raceHudBase + 0xBC, temp_s1 & 0xFFFF, 0, 1);
 }

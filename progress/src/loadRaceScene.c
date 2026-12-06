@@ -19,7 +19,7 @@ typedef struct { u8 bytes[8]; } Byte8;
 void func_80041E88();
 void func_80043E4C();
 void func_80044A90();
-s32 func_80044D48();
+s32 spawnSceneObject();
 s32 loadRacerAssetBuffers();
 
 extern s32 raceObjectCount;
@@ -31,36 +31,36 @@ extern Byte8 D_8022E88C;
 extern Byte8 D_8022E894;
 extern s16 D_8025A7D0;
 
-void func_8023CA24_code_8022EED0(s32 arg0)
+/* Loads the race scene for a course: resets the asset heap, loads course and racer assets, records the player's car model, and spawns the scene object. */ void loadRaceScene(s32 courseId)
 {
-    Byte8 sp18;
-    Byte8 sp20;
-    u16 temp_s0;
-    s16 *record;
-    s16 temp_s2;
+    Byte8 spawnPos;
+    Byte8 spawnRot;
+    u16 carModel;
+    s16 *racerRecord;
+    s16 savedCourseId;
 
-    temp_s2 = arg0;
-    sp18 = D_8022E88C;
-    sp20 = D_8022E894;
+    savedCourseId = courseId;
+    spawnPos = D_8022E88C;
+    spawnRot = D_8022E894;
     func_80044A90();
     raceObjectCount = 1;
-    arg0 = (s16)arg0;
-    func_80041E88(arg0, 3);
+    courseId = (s16)courseId;
+    func_80041E88(courseId, 3);
     {
-        u8 *base = gameState;
-        u8 *p1 = base + localPlayerSlot * 0x10;
-        temp_s0 = p1[0x298A];
+        u8 *state = gameState;
+        u8 *playerEntry = state + localPlayerSlot * 0x10;
+        carModel = playerEntry[0x298A];
         {
-            s32 addend = temp_s0 * 0x510;
-            temp_s0 = (base + addend)[0xB2];
+            s32 slotOffset = carModel * 0x510;
+            carModel = (state + slotOffset)[0xB2];
         }
     }
-    record = &D_802082C6;
-    *record = 3;
-    (&D_802082C6)[12] = temp_s0;
-    (&D_802082C6)[-1] = temp_s2;
+    racerRecord = &D_802082C6;
+    *racerRecord = 3;
+    (&D_802082C6)[12] = carModel;
+    (&D_802082C6)[-1] = savedCourseId;
     func_80043E4C();
     loadRacerAssetBuffers();
     gNodeTableCount = 0;
-    D_8025A7D0 = func_80044D48(0x4E, &sp18, &sp20, temp_s0, 0U, 1U);
+    D_8025A7D0 = spawnSceneObject(0x4E, &spawnPos, &spawnRot, carModel, 0U, 1U);
 }

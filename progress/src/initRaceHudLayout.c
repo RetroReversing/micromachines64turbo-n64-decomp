@@ -9,7 +9,7 @@ void func_80041D78(void);
 void func_8003A194(void);
 void func_80043E4C(void);
 void loadRacerAssetBuffers(void);
-s32 func_80044D48(s32, void *, void *, s16, u16, u8);
+s32 spawnSceneObject(s32, void *, void *, s16, u16, u8);
 void initHudPanel(void *, s8, s8, s8, s32, s32, u16, u16);
 
 /* Sets up the race HUD: loads the sprite bounds and creates one HUD entry per racer, then loads the racer assets and the HUD panel. */ void initRaceHudLayout(void) {
@@ -28,7 +28,7 @@ void initHudPanel(void *, s8, s8, s8, s32, s32, u16, u16);
     if (racerCount > 0) {
         do {
             u8 *racerState = statePtr + (racerIdx << 4);
-            ((s32 *)((u8 *)raceHudBase + racerIdx * 4))[0x16C] = func_80044D48(0x56 - ((racerState[0x298C] + 1) * 2), &sp[1], &sp[0], racerState[0x298B], 0, 1);
+            ((s32 *)((u8 *)raceHudBase + racerIdx * 4))[0x16C] = spawnSceneObject(0x56 - ((racerState[0x298C] + 1) * 2), &sp[1], &sp[0], racerState[0x298B], 0, 1);
             racerIdx++;
             statePtr = gameState;
         } while (racerIdx < statePtr[0x6E]);

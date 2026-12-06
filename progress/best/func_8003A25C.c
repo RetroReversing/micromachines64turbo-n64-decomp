@@ -2,7 +2,7 @@ s32 loadRacerPhysicsParams(s8 *);
 s32 func_8003EE04(void *, s32 *, s16, s16);
 s32 func_80040F2C(s8 *, s32);
 s32 func_80044A68(s16, s32);
-s16 func_80044D48();
+s16 spawnSceneObject();
 s32 fixedSin12(s32);
 s32 fixedCos12(s32);
 s32 func_800495C0(s32);
@@ -188,7 +188,7 @@ void func_8003A25C(void)
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0x136)) = (s16) var_s0;
       if (raceObjectCount < 2)
       {
-        *((s16 *) (((char *) ((s8 *) var_s1)) + 0x92)) = func_80044D48(*((u16 *) ((temp_s3 * 2) + ((u8 *) (&secondarySlotIds)))), &D_800941D4, &D_800941D4, var_s0 & 0xFFFF, 0, 1);
+        *((s16 *) (((char *) ((s8 *) var_s1)) + 0x92)) = spawnSceneObject(*((u16 *) ((temp_s3 * 2) + ((u8 *) (&secondarySlotIds)))), &D_800941D4, &D_800941D4, var_s0 & 0xFFFF, 0, 1);
       }
       else
       {
@@ -202,7 +202,7 @@ void func_8003A25C(void)
       {
         var_a0_4 = *((u16 *) (((s8 *) (&primarySlotIds)) + (temp_s3 * 2)));
       }
-      *((s16 *) (((char *) ((s8 *) var_s1)) + 0x94)) = func_80044D48(var_a0_4, &D_800941D4, &D_800941D4, var_s0 & 0xFFFF, 0, 1);
+      *((s16 *) (((char *) ((s8 *) var_s1)) + 0x94)) = spawnSceneObject(var_a0_4, &D_800941D4, &D_800941D4, var_s0 & 0xFFFF, 0, 1);
       func_80044A68(*((s16 *) (((char *) ((s8 *) var_s1)) + 0x94)), 0);
       *((u16 *) (((char *) ((s8 *) var_s1)) + 0x5C)) = (u16) (*((u16 *) (((char *) (&viewCamera)) + 0)));
       *((u16 *) (((char *) ((s8 *) var_s1)) + 0x5E)) = (u16) (*((u16 *) (((char *) (&viewCamera)) + 2)));

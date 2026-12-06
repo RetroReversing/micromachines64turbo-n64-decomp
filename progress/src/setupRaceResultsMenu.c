@@ -1,7 +1,7 @@
 s32 playSfx(s32);
 s32 startMenuAnim(void *, s32, s32, s32, s32, s32, s32);
 s32 startMenuTransition(s32, s32);
-s32 func_8023CA24_code_8022EED0(s16);
+s32 loadRaceScene(s16);
 extern s32 gameState;
 extern s16 localPlayerSlot;
 extern u8 slotTable[];
@@ -77,5 +77,5 @@ do {
   startMenuAnim(slotTable + 0x5D9, 2, 0xF, 0, 0x500, 0, 1);
   playSfx(0xA);
   objectBobAmount = 0;
-  func_8023CA24_code_8022EED0(*((s16 *) (((s8 *) (slotTable + ((*((u8 *) (((s8 *) slotTable) + 0x5D3))) * 2))) + 0x594)));
+  loadRaceScene(*((s16 *) (((s8 *) (slotTable + ((*((u8 *) (((s8 *) slotTable) + 0x5D3))) * 2))) + 0x594)));
 }

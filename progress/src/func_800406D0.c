@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK func_80044A68(s16, M2C_UNK);                /* extern */
 M2C_UNK releaseSlot(s16);                         /* extern */
-s16 func_80044D48(M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK, s32, s32); /* extern */
+s16 spawnSceneObject(M2C_UNK, M2C_UNK *, M2C_UNK *, M2C_UNK, s32, s32); /* extern */
 M2C_UNK func_8006D748(s32);                         /* extern */
 extern M2C_UNK D_80094240;
 
@@ -34,7 +34,7 @@ void func_800406D0(void *arg0, M2C_UNK arg1) {
     }
     func_8006D748(M2C_FIELD(arg0, s32 *, 0xEC));
     M2C_FIELD(arg0, s32 *, 0xEC) = 0;
-    temp_v0 = func_80044D48(arg1, &D_80094240, &D_80094240, 0, 0, 1);
+    temp_v0 = spawnSceneObject(arg1, &D_80094240, &D_80094240, 0, 0, 1);
     M2C_FIELD(arg0, s16 *, 0x94) = temp_v0;
     func_80044A68(temp_v0, 0);
 }

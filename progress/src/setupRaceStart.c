@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s16 func_8002FC9C(s32);                             /* extern */
 M2C_UNK func_80031DA8(M2C_UNK);                     /* extern */
 M2C_UNK func_80044A90();                            /* extern */
-s32 func_80044D48(M2C_UNK, s16 *, s16 *, M2C_UNK, s32, s32); /* extern */
+s32 spawnSceneObject(M2C_UNK, s16 *, s16 *, M2C_UNK, s32, s32); /* extern */
 M2C_UNK initResourceSlotTable();                            /* extern */
 M2C_UNK func_8006D630();                            /* extern */
 M2C_UNK resetDrawLists();                            /* extern */
@@ -128,19 +128,19 @@ block_11:
     startVel[0] = -0x3FF;
     startVel[1] = -0x6E3;
     startVel[2] = 0;
-    D_8011EB90 = func_80044D48(0x17, startPos, startVel, 0, 0, 0);
+    D_8011EB90 = spawnSceneObject(0x17, startPos, startVel, 0, 0, 0);
     startPos[0] = -0x26;
     startPos[1] = 0x11D;
     startPos[2] = -0x190;
     startVel[0] = -0x7FF;
     startVel[1] = 0x36C;
     startVel[2] = 0;
-    D_8011EB94 = func_80044D48(2, startPos, startVel, 0, 0, 0);
+    D_8011EB94 = spawnSceneObject(2, startPos, startVel, 0, 0, 0);
     startPos[0] = 0xFA;
     startPos[1] = 0;
     startPos[2] = -0x9C;
     startVel[0] = -0x3FF;
     startVel[1] = -0x8E3;
     startVel[2] = 0;
-    D_8011EB98 = func_80044D48(0x19, startPos, startVel, 0, 0, 0);
+    D_8011EB98 = spawnSceneObject(0x19, startPos, startVel, 0, 0, 0);
 }

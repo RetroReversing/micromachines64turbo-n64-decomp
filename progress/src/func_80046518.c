@@ -1,4 +1,4 @@
-s32 releaseSlot(), func_80044D48(), func_80047388(), func_800473BC(), loadTransformMatrix(), setTransformOrigin(), transformPointByMatrix(), projectPointToScreen();
+s32 releaseSlot(), spawnSceneObject(), func_80047388(), func_800473BC(), loadTransformMatrix(), setTransformOrigin(), transformPointByMatrix(), projectPointToScreen();
 extern s32 raceHudPage, D_80094430, D_80094450, D_80094454, D_80094458, D_80132834;
 extern char viewCamera[];
 extern void *collisionNodeList;
@@ -51,7 +51,7 @@ void func_80046518(void *arg0) {
           } else {
 try_create:
             if (func_800473BC((tag << 16) >> 16) & 0xFF) {
-              s32 i = func_80044D48(KIND,obj+8,obj,0,0,0);
+              s32 i = spawnSceneObject(KIND,obj+8,obj,0,0,0);
               INDEX = i;
               ENTRY(D_802028DC,s32,i*0x54) = W(obj,0x68);
               ENTRY(D_802028CC,s32,INDEX*0x54) = H(obj,0x6c);

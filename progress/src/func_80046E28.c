@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80044D48();
+s32 spawnSceneObject();
 extern char D_802028CC[];
 extern char D_802028D0[];
 extern char D_802028D9[];
@@ -22,7 +22,7 @@ void func_80046E28(void *arg0) {
     s32 temp_v0;
 
     if ((*(s32 *)((s8 *)arg0 + 0x14)) == -1) {
-        temp_v0 = func_80044D48((*(s32 *)((s8 *)arg0 + 0x10)), arg0 + 8, arg0, 0, 0, 0);
+        temp_v0 = spawnSceneObject((*(s32 *)((s8 *)arg0 + 0x10)), arg0 + 8, arg0, 0, 0, 0);
         (*(volatile s32 *)((s8 *)arg0 + 0x14)) = temp_v0;
         *(s32 *)(D_802028DC + (temp_v0 * 0x54)) = (*(volatile s32 *)((s8 *)arg0 + 0x68));
         *(s32 *)(D_802028CC + ((*(s32 *)((s8 *)arg0 + 0x14)) * 0x54)) = (s32) (*(s16 *)((s8 *)arg0 + 0x6C));

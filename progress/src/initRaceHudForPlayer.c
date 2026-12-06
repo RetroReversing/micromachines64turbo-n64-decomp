@@ -4,7 +4,7 @@ void func_80041D78(void);
 void func_80043E4C(void);
 void loadRacerAssetBuffers(void);
 void func_80044A90(void);
-s32 func_80044D48(s32, void *, void *, s16, u16, u8);
+s32 spawnSceneObject(s32, void *, void *, s16, u16, u8);
 
 extern Blk8 D_800CE270;
 extern s32 raceHudPage;
@@ -36,7 +36,7 @@ struct __rows_D_80108220_8 { char pad[0x510]; struct { s32 m0; char p4[0x4]; } e
     func_80043E4C();
     loadRacerAssetBuffers();
     for (hudSlot = 0; hudSlot < 2; hudSlot++) {
-        (((struct __rows_D_80108220_8 *)raceHudBase)->e[hudSlot].m0) = func_80044D48(idx[hudSlot], &b, &a, (s16)D_80096A10[playerIndex], 0, 1);
+        (((struct __rows_D_80108220_8 *)raceHudBase)->e[hudSlot].m0) = spawnSceneObject(idx[hudSlot], &b, &a, (s16)D_80096A10[playerIndex], 0, 1);
     }
     *(s16 *)(raceHudBase + 0x520) = 0;
 }

@@ -3,7 +3,7 @@ s32 func_80040F2C();
 s32 loadAssetRecordBlock();
 s32 func_80044A68();
 s32 releaseSlot();
-s16 func_80044D48();
+s16 spawnSceneObject();
 s32 func_8006D748();
 s32 func_8006D8A8();
 extern s32 raceObjectCount;
@@ -44,11 +44,11 @@ extern char raceObjects[];
     }
     bankOffset = newBank * 2;
     releaseSlot((*(s16 *)((s8 *)racer + 0x94)));
-    primarySlot = func_80044D48(*(u16 *)(primarySlotIds + bankOffset), D_80094238, D_80094238, (*(u16 *)((s8 *)racer + 0x136)), 0, 1);
+    primarySlot = spawnSceneObject(*(u16 *)(primarySlotIds + bankOffset), D_80094238, D_80094238, (*(u16 *)((s8 *)racer + 0x136)), 0, 1);
     (*(s16 *)((s8 *)racer + 0x94)) = primarySlot;
     func_80044A68(primarySlot, 0);
     if (raceObjectCount < 2) {
-        (*(s16 *)((s8 *)racer + 0x92)) = func_80044D48(*(u16 *)(secondarySlotIds + bankOffset), D_80094238, D_80094238, (*(u16 *)((s8 *)racer + 0x136)), 0, 1);
+        (*(s16 *)((s8 *)racer + 0x92)) = spawnSceneObject(*(u16 *)(secondarySlotIds + bankOffset), D_80094238, D_80094238, (*(u16 *)((s8 *)racer + 0x136)), 0, 1);
     } else {
         (*(s16 *)((s8 *)racer + 0x92)) = -1;
     }

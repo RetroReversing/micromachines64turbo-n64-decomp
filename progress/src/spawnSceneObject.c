@@ -18,7 +18,7 @@ extern s32 activeSlotHead;
 extern char transformSlots[];
 extern char D_802028E0[];
 
-s32 func_80044D48(s32 arg0, void *arg1, void *arg2, s16 arg3, u16 arg4, u8 arg5) {
+s32 spawnSceneObject(s32 arg0, void *arg1, void *arg2, s16 arg3, u16 arg4, u8 arg5) {
     s32 temp_s0;
     s32 temp_s1;
     void *temp_s0_2;

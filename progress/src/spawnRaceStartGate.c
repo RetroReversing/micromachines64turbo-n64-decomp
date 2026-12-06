@@ -29,7 +29,7 @@ typedef struct Obj
   s32 pad2c;
   s32 val30;
 } Obj;
-s32 func_80044D48(s32, void *, void *, s16, u16, u8);
+s32 spawnSceneObject(s32, void *, void *, s16, u16, u8);
 Obj *func_800CE9D0(void);
 void func_800CF12C(void *);
 extern Quad D_800CD350;
@@ -65,7 +65,7 @@ extern void updateRaceStartGate(void);
   gate->t20.x = (s16) posX;
   gate->t20.y = gatePos.y;
   gate->t20.z = gatePos.z;
-  slotId = func_80044D48(0x24, &gatePos, &gateAngles, 0, 0, 0);
+  slotId = spawnSceneObject(0x24, &gatePos, &gateAngles, 0, 0, 0);
   gate->val30 = slotId;
   raceStartGateSlot = slotId;
   func_800CF12C(gate);

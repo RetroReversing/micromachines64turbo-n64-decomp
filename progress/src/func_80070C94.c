@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s16 func_80044D48(s32, u16 *, s32 *, s32, s32, s32); /* extern */
+s16 spawnSceneObject(s32, u16 *, s32 *, s32, s32, s32); /* extern */
 s32 func_8006EFB0();                            /* extern */
 extern s32 D_800975C8;
 
@@ -28,5 +28,5 @@ void func_80070C94(void *arg0) {
     sp18[0] = (*(volatile u16 *)((s8 *)arg0 + 0xD6));
     sp18[1] = (*(volatile u16 *)((s8 *)arg0 + 0xDA));
     sp18[2] = (*(u16 *)((s8 *)arg0 + 0xDE));
-    (*(s16 *)((s8 *)arg0 + 0x25A)) = func_80044D48(0, sp18, &D_800975C8, 0, 0, 1);
+    (*(s16 *)((s8 *)arg0 + 0x25A)) = spawnSceneObject(0, sp18, &D_800975C8, 0, 0, 1);
 }
