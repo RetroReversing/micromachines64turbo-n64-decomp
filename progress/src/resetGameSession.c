@@ -56,7 +56,7 @@ M2C_UNK setSessionTimers(s32);                         /* extern */
 M2C_UNK startRaceHudPageSound(s32);                         /* extern */
 M2C_UNK func_800D4CD0();                            /* extern */
 M2C_UNK resetDrawLists();                            /* extern */
-M2C_UNK func_800E3B00(M2C_UNK *);                   /* extern */
+M2C_UNK initCameraState(M2C_UNK *);                   /* extern */
 M2C_UNK func_800E4C68();                            /* extern */
 M2C_UNK func_800E61C0();                            /* extern */
 M2C_UNK func_8012C910();                            /* extern */
@@ -139,7 +139,7 @@ void resetGameSession(void) {
     func_80052620();
     func_80044E8C();
     func_80068B60();
-    func_800E3B00(&cameraState);
+    initCameraState(&cameraState);
     func_8005E910();
     func_8006D630();
     resetDrawLists();
