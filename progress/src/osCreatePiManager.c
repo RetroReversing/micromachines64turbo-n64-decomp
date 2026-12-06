@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s32 __osDisableInt();                               /* extern */
 M2C_UNK __osRestoreInt(s32);                        /* extern */
 M2C_UNK piCaptureBusTiming();                            /* extern */
-M2C_UNK func_80077D40();                            /* extern */
+M2C_UNK piCreateAccessQueue();                            /* extern */
 M2C_UNK osCreateMesgQueue(M2C_UNK *, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osCreateThread(M2C_UNK *, M2C_UNK, M2C_UNK *, s32 *, M2C_UNK *, s32); /* extern */
 s32 osGetThreadPri(M2C_UNK);                         /* extern */
@@ -54,7 +54,7 @@ void osCreatePiManager(s32 priority, M2C_UNK *cmdQueue, M2C_UNK *cmdBuf, M2C_UNK
         eventQueue = &piEventQueue;
         do { osCreateMesgQueue(eventQueue, &piEventMsgBuf, 1); } while (0);
         if (piAccessQueueEnabled == 0) {
-            func_80077D40();
+            piCreateAccessQueue();
         }
         osSetEventMesg(8, eventQueue, 0x22222222);
         restorePriority = -1;

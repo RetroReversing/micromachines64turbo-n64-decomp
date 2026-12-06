@@ -18,7 +18,7 @@ extern s32 piAccessQueueEnabled;
 extern M2C_UNK piMesgBuf;
 extern M2C_UNK piAccessQueue;
 
-void func_80077D40(void) {
+/* Enables parallel-interface access queueing and posts the initial access token to the queue. */ void piCreateAccessQueue(void) {
     piAccessQueueEnabled = 1;
     osCreateMesgQueue(&piAccessQueue, &piMesgBuf, 1);
     osSendMesg(&piAccessQueue, 0, 0);
