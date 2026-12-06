@@ -10,7 +10,7 @@ typedef struct {
     u8 fieldDA;
 } Rec_func_8008A154;
 
-void func_8008A154(void *arg0)
+void latchInitialState(void *arg0)
 {
     ((Rec_func_8008A154 *)arg0)->field94 = ((Rec_func_8008A154 *)arg0)->field40;
     ((Rec_func_8008A154 *)arg0)->fieldD9 = 0;

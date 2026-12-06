@@ -11,7 +11,7 @@ typedef struct SeqVoice {
  char padBE[5]; u8 xC3,xC4,xC5; char padC6[3]; u8 active,mix,mixBase,oldMix,xCD,xCE,xCF,xD0,xD1,readVelocity,fixedVelocity,xD4,xD5,xD6,xD7;
 } SeqVoice;
 extern u8 *(*D_8009A640[])(SeqVoice *, u8 *);
-void sndLoadEnvelope(); void keyOnVoice(); void setupRecordTarget(); void func_8008A154();
+void sndLoadEnvelope(); void keyOnVoice(); void setupRecordTarget(); void latchInitialState();
 s32 alSynStopVoice(s32 *, s32); s32 alSynSetVol(s32 *,s32,s32,s32); s32 alSynSetFXMix(s32 *,s32,u8);
 extern s32 sndHwVoiceTable,D_800CCF48,sndSynthState;
 void func_80089060(SeqVoice *v, int voice) {
@@ -60,7 +60,7 @@ void func_80089060(SeqVoice *v, int voice) {
     note=v->drums[note].note;
    }
    if(!v->xD6) setupRecordTarget(v);
-   if(v->xD4) func_8008A154(v);
+   if(v->xD4) latchInitialState(v);
    index=v->instrument;
    if(v->bank) index=v->bank->map[index];
    else index=v->map->map[index];
