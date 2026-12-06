@@ -1,6 +1,6 @@
 s32 initRaceObjectSlots();
 s32 func_8006AC50();
-s32 func_8006AD84();
+s32 initRacerObjectSlots();
 s32 func_8006B03C();
 s32 func_8006B2F0();
 s32 initializeTrackObjects();
@@ -50,7 +50,7 @@ void func_8006C87C(s32 arg0) {
         func_8006AC50();
         return;
     case 0xD:
-        func_8006AD84();
+        initRacerObjectSlots();
         return;
     case 0xE:
         func_8006B03C();
