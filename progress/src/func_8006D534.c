@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s16 func_800302A4(s16, M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
 M2C_UNK func_80030B88(s16, void *, M2C_UNK);        /* extern */
-s32 func_800D3014(void *);                  /* extern */
+s32 spawnSideMarkers(void *);                  /* extern */
 extern s16 D_800936DA;
 extern M2C_UNK D_800C2EE0;
 
@@ -27,6 +27,6 @@ void func_8006D534(void *arg0) {
         M2C_FIELD(*((M2C_UNK *)((s8 *)&D_800C2EE0 + (M2C_FIELD(arg0, s16 *, 0x14) * 4))), s16 *, 0xC) = 0xA;
         return;
     }
-    *((M2C_UNK *)((s8 *)&D_800C2EE0 + (M2C_FIELD(arg0, s16 *, 0x14) * 4))) = func_800D3014(arg0);
+    *((M2C_UNK *)((s8 *)&D_800C2EE0 + (M2C_FIELD(arg0, s16 *, 0x14) * 4))) = spawnSideMarkers(arg0);
     M2C_FIELD(*((M2C_UNK *)((s8 *)&D_800C2EE0 + (M2C_FIELD(arg0, s16 *, 0x14) * 4))), s16 *, 0x1C) = func_800302A4(D_800936DA, 0x37, 0, 0, arg0);
 }
