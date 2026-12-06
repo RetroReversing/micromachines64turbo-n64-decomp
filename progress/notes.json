@@ -7305,15 +7305,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:3f78257f66f4fab06c6d9510b4ca2ec04b98c4719d93d4f54d726ff4a1350fda"
  },
  {
-  "function": "computeRacerTargetPoint",
-  "text": "Not matched. Best current candidate revision 136fe73e53eb10ff77cb scores 5550 (saved best is 2025 from another source; get_candidate(base=\"saved_best\") restores it). Written as a goto-structured function from the asm. The 0xFF800000 mask checks compile to sltu/xor, while the target uses beqz/beq straight to the store. Remaining diff: register allocation and sra/move $a0,$a2 ordering around the mult result. Next step: start from saved_best 2025 and apply only the mask-check rewrite (if (m == 0 || m == 0xFF800000) goto ok; call; ok:) at the three sites. The original machine draft was broken (undeclared D_800B84B4 etc., temp_a0 used before assignment).",
-  "by": "claude-haiku-4",
-  "created_at": 1795914204.3001459,
-  "score_before": 6205,
-  "score_after": 5550,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:6c3da25d9557811b8f6107941fe9078e071e21ccc7054b955e3d6a7da70e797c"
- },
- {
   "function": "func_8002C12C",
   "text": "[Released without compiling it once; notes not checked by a compile.] Key discovery: the assigned compiler (gcc-2.8.1-pm-sn-as) is wrong for this range; sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float scores 145 (99.1%) on the corrected C while the saved candidate b5ca8a73d02ecf394734 scores 2925 on its own profile and 1225 under SN64. Corrections that produced the 145: (1) `extern char D_800931D0[]` must be a word array (`extern s32 D_800931D0[]` / u32) \u2014 the draft's `*(D_800931D0 + arg0*4)` emitted `lb` where target has `lw`; (2) hoist the texture word into a local `u32 tex; arg0 &= 0xFF; tex = D_800931D0[arg0];` at the top and pass `tex` to gDPSetTextureImage \u2014 this reproduces the target's leading `sll/lui/addu/lw $a3` and removes 18 extra `move $v1,$v0` instructions; (3) keep every `do { } while (0)` wrapper from the m2c draft \u2014 removing them lets GCC merge the 8-byte display-list increments (score 10410). Remaining 145 diff: tex lands in $a2 instead of target $a3, so the reused 0xE7000000 sync constant lands in $v0 and is re-loaded (`lui $v0,0xe700`) at gDPLoadSync instead of staying in $a2; 9 register rows plus that one extra instruction. Tried without effect: s32/u32/void* for tex, declaration reorder, index local, pointer-to-element, folding the mask into the index, do-while around the load, sn-n64-272-0001-as0004 and sn-n64-272-0004 (3200), gcc-2.8.1 variants. suggest() refuses to save until the match is exact.",
   "by": "opencode-hy4-flash-free-2",
@@ -15023,15 +15014,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
  },
  {
-  "function": "computeRacerTargetPoint",
-  "text": "Cannot get closer this session: the only compiled candidate is a 57-insn stub (14950), not the draft. Inherit the saved best 2025 (get_candidate base=saved_best), not the stub. The target is 183 insns with many `lui $a0,%hi(D_800B84B6)` loads and shared `j func_80050C28+0x2cc` exits, plus calls to func_80050F34, func_80051D20, func_8004F930, func_8005021C and func_8004F7D4. Next step: redraft from the target assembly with a single shared exit, keeping the 0xFF800000 mask checks as beqz/bne; do not tune the stub.",
-  "by": "claude-haiku-3",
-  "created_at": 1795931246.2168908,
-  "score_before": 14950,
-  "score_after": 14950,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6c3da25d9557811b8f6107941fe9078e071e21ccc7054b955e3d6a7da70e797c"
- },
- {
   "function": "func_800669B4",
   "text": "Stalled by choice at 3 compiles: saved best 385 remains the best; all three branch_orientation local repairs are worse (875, 785, 1305), so further attempts at the same branch are low yield this session. Next step: write the `D_800BD318 = 1` store as a value computed into a temporary before the `if` so the compiler can place `li 1` in the delay slot of the `bnel` on $v0, keeping the `0x0225509B` unsigned compare unchanged.",
   "by": "claude-haiku-2",
@@ -15658,14 +15640,6 @@
   "score_before": 782,
   "score_after": 782,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:61fa51ef76b4f7092beef1adf4a050ac6c499dd416e430ec63e7226cbfcfa63c"
- },
- {
-  "function": "computeRacerTargetPoint",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile done this session. The saved-best source (2025) and the m2c draft both read an uninitialized temp_a0 and use goto-block structure, so they are not a faithful reading of the 183-insn target. Next step: rewrite from get_assembly with the sentinel 0xFF800000 test as explicit branches, and define temp_a0 on the path that reaches block_20 (it should come from the abs/lo computation, not be unset).",
-  "by": "claude-haiku-2",
-  "created_at": 1795932823.579262,
-  "score_before": 2025,
-  "score_after": 2025
  },
  {
   "function": "func_800F6594_code_800F4F08",
@@ -16624,15 +16598,6 @@
   "score_before": 190,
   "score_after": 190,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:0df560f5400dbe71b69b0b1dddd0da34ab50378721ac34b7e732fb188325ab72"
- },
- {
-  "function": "computeRacerTargetPoint",
-  "text": "Not matched. Best I got: 4655 (revision 4457886638077e3645aa), worse than saved 2025, so inherit saved_best. Structure worked out from asm (confident): mode D_800B84E4 (s16) checked first: ==0 -> F34(0) return; then D853E==D8530 -> 51D20 return; D8542==D8534 -> F930 return; D8544==D8538 -> D854E=abs(B6); 8005021C; return F7D4. Otherwise D854E=abs(B6); t=B6*(E8-F8); if (t&0xFF800000) is neither 0 nor 0xFF800000 -> return F04(t>>8). Else q=(t>>8)+FC; mode==0x40: if EC<q -> return F34(q); else if q<EC -> return F34(q); then if B4==B6 -> return F04(q); D8450=((q-EC)<<8)/(B4-B6)+E8; if B6<B4: t=B6*(D8450-F8), masked test as above -> F04(t), v=(t>>8)+FC; else t=B4*(D8450-E8), masked test -> F04(t), v=(t>>8)+EC; D8454=v; return F7D4. Note the target computes a0=t>>8 in the delay slot before the mask test in several places, and the 0xFF800000 test is `beqz`/`beq` against 0 and mask, which the compiler emits as sltu/xor combos when written as && conditions. Next step: write the mask test as two gotos (`if (m == 0) goto L; if (m == 0xFF800000) goto L;` with `q` computed before the test) to get the target's beq chain, and check the `lui $a1,%hi(E8); addiu; lw 4($a1)` form (E8 and EC may be one array `s32 D_800B84E8[2]`).",
-  "by": "claude-haiku-8",
-  "created_at": 1795934787.50613,
-  "score_before": 14950,
-  "score_after": 4655,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6c3da25d9557811b8f6107941fe9078e071e21ccc7054b955e3d6a7da70e797c"
  },
  {
   "function": "func_800669B4",
@@ -21647,15 +21612,6 @@
   "score_before": 400,
   "score_after": 400,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:9e0cab9294d249f9127093079d4d17e20b88465947ec178a26ba8f2c0db902dd"
- },
- {
-  "function": "computeRacerTargetPoint",
-  "text": "Inherited saved_best 2025 (revision 705af4eba148bc857cfd) remains best; all 4 rewrites were worse (8123, 10873, 6829, plus a compile error). Target's shape is a chain of early `bnez`/`bne` checks with each call arm laid out inline (`jal; nop; j epilogue`) and a single `andi $v0,0xFF` epilogue. GCC -O1 consistently inverted my early-return/nested-if tests and merged the call tails at the end, ruining the layout. A function-scope pointer `s32 *e8 = &D_800B84E8` is hoisted into $a3 in the prologue (extra lui/addiu, frame 0x28); the target computes the base only inside the division arm into $a1. Use literal `D_800B84E8`/`(char*)&D_800B84E8+4` instead. The mask constant must be `(s32)0xFF800000` (plain 0xFF800000 is unsigned and produces sltu/xor/unsigned compares). temp_a0 must be assigned `temp_lo >> 8` before the mask test, not only in the call arm (saved C reads it uninitialized). Prototypes must be `(void)`; saved C passes bogus extra args to func_80050F04.\nFull rewrites with flat early returns and nested positive ifs; both inverted branches and merged call tails (8123/10873). Cleaned saved C with (void) prototypes, signed sentinel and early temp_a0 assignment scored 6829 because a function-scope e8 pointer was hoisted to $a3 and the branch chain still inverted.\nSaved C rechecked 2025; cleaned rewrite 6829 (worse).",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795947821.180508,
-  "score_before": 4655,
-  "score_after": 4655,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6c3da25d9557811b8f6107941fe9078e071e21ccc7054b955e3d6a7da70e797c"
  },
  {
   "function": "setupRaceObject",
@@ -26993,15 +26949,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
  },
  {
-  "function": "computeRacerTargetPoint",
-  "text": "Inherited saved best 2025 (revision 705af4eba148bc857cfd) unchanged; all four of my rewrites scored worse: 2nd m2c draft 6819, removing sentinel local + direct D_800B84E8 4930, `(s32)0xFF800000` literal 3780, and hoisting `temp_a0 = temp_lo >> 8` above the mask test 2270. Target shape is a chain of bnez/bne checks with inline `jal; nop; j epilogue` arms; GCC -O1 keeps only the first draft's layout. Important C bug in saved best: `temp_a0` is read in the else arm before any assignment; the target computes `sra $a0,$a0,8` in the beqz delay slot (unconditionally). Hoisting that assignment is semantically correct but scored 2270, so it was not adopted. Remaining 32 diff rows: hoisted `lui $a3,0xff80` at entry, pointer-based `lui $a1; addiu; lw ($a1)` for D_800B84E8 vs target's direct `lui $v0; lw %lo(...)($v0)`, branch-inversion at the `B6 < B4` test (target `beqz`, draft `bnez`), and register-only differences.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795979985.5205991,
-  "score_before": 4655,
-  "score_after": 2025,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6c3da25d9557811b8f6107941fe9078e071e21ccc7054b955e3d6a7da70e797c"
- },
- {
   "function": "func_802257E4_code_80222D60",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: constants / addresses; first differing row 6; 7 differing rows (3 register, 2 inserted, 2 deleted; advisory).\nTarget: move $s1, $a0\nCandidate: move $s2, $a2\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sw $s1, 0x14($sp)\n  = sw $s0, 0x10($sp)\nr T: move $s1, $a0 | C: move $s2, $a2\n  = move $s0, $a1\nr T: move $s2, $a2 | C: move $s1, $a0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "opencode-hy4-flash-free-4",
@@ -29165,15 +29112,6 @@
   "score_before": 260,
   "score_after": 260,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8790ba5f379b587effeb4d86c6d2ff99a8246032f154a95e4cec42a465c9af67"
- },
- {
-  "function": "computeRacerTargetPoint",
-  "text": "Best 1890 at revision 7c2c777e6ad0dcaa5a42 (target 183 insns, ours ~178). Target is a chain of early bnez/bne checks. Remaining: (1) ours hoists mask constant to `lui a3,0xff80` in the first branch delay slot; target re-materializes `lui v1,0xff80` at each of 3 mask checks. (2) sra shift should sit in the beqz delay slot (first and second check). (3) non-0x40 check polarity: target `slt v0,a0,D_800B84EC; beqz v0,cont; jal func_80050F34`, ours bnez. (4) third check target uses `beql v0,zero` and plain `lui/lw D_800B84E8`, ours `beqz v1` via pointer, plus extra `lui/lh a2,D_800B84B6` before jal. (5) call args: target calls func_80050F04 with 1 arg; our 3-arg calls add reloads. Tried and REJECTED (all worse): hoisting temp_a0/var_v0_4 before the ifs (2135/3790), reducing func_80050F04 to 1 arg (2950+), inverting the non-0x40 condition with goto (6567), const/static const sentinel (3635), replacing sentinel_const0 with literal 0xFF800000 (2450-3215), moving pointer assignment to D_800B8450 site (1930).",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795992641.516062,
-  "score_before": 2025,
-  "score_after": 1890,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6c3da25d9557811b8f6107941fe9078e071e21ccc7054b955e3d6a7da70e797c"
  },
  {
   "function": "func_800EB6E0",
@@ -32116,15 +32054,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:c38f0c9d79e713ea30d95cf5a6a8abcaf7a4507603ee0f9f5a50f40859615659"
  },
  {
-  "function": "computeRacerTargetPoint",
-  "text": "Best current rev 0e20a2249f1dccc3dc7c = 1890 (89.6%, 183 target / 178 candidate insns, 27 rows). It is saved-best plus one neutral but structurally better edit: the 0x40-branch call is `func_80050F34();` (no arg), which removes the target-vs-candidate `beqz`/missing-jal mismatch near row 90. Remaining: (1) `lui $a3,0xff80` hoisted into the first branch delay slot (target: nop, then `lui $v1,0xff80` rematerialized at each of 3 mask checks); (2) `sra $a0,$a0,8` scheduled after the first `beq` instead of in the `beqz` delay slot; (3) division block lacks `lui $a1; addiu $a1,%lo(D_800B84E8)`; (4) `addu $a0,$a2,$v0` vs target `addu $a0,$a0,$v0`; (5) `bne` branch target off by 0x10. Clean rewrite from m2c with no-arg prototypes and explicit if/else scored 6674 (bad: lhu loads, frame -0x28, inverted first branch). Hoisting `temp_a0 = temp_lo >> 8` before the mask test scored 2135/3120 (worse). Using a local `temp_v0` for the mask scored 2430. ASCII spelling `(s32)0xFF800000` changed nothing. Assigning `__base_D_800B84E8 = &D_800B84E8;` just before the division adds the missing lui/addiu (fewer rows, 26) but turns `lw $v0,4($a1)` into an absolute D_800B84EC load; score 1930. Both callees are confirmed matched with `void` prototypes; the caller func_8004F6D4 passes a pointer argument that the target never uses.\nlocal mask temp_v0; hoist temp_a0; alternate constant spelling; assign base pointer before the division; full clean rewrite\nAll either neutral at 1890 or worse (1930-6674); no edit fixed the hoisted `lui $a3,0xff80` or the sra delay-slot placement",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796010917.25262,
-  "score_before": 6674,
-  "score_after": 1890,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:6c3da25d9557811b8f6107941fe9078e071e21ccc7054b955e3d6a7da70e797c"
- },
- {
   "function": "initResultsMenu",
   "text": "Best 300 at revision 91d96ec224c53e49dcba: target 186 insns, candidate 187, only 2 differing rows \u2014 candidate emits `sll $v0,$s3,0x18; sra $a1,$v0,0x18` for `var_a1 = var_s3` (s8\u2192s32 sign extension) where target has plain `addu $a1,$s3,$zero`. Everything else matches, including `addiu $s3,$zero,imm` in the inner switch and `move $a0,$v0` in the other cases. This session: `s8`\u2192`s32` gives 720 (address of D_800BBBA8 moves to $v0, two `move $a0,$v0` disappear, 3 branch targets shift); `s8`\u2192`u8` gives 920 (`andi $a1,$s3,0xff`). Both confirmed worse. Prior agents exhausted casts, prototypes and compiler profiles; local repair families neutral at 300.\ns8 var_s3 baseline (300, only 2 sign-extension rows); s32 var_s3 (720); u8 var_s3 (920)\nType changes fix the two rows but break the D_800BBBA8 address register allocation and branch targets; no net gain",
   "by": "opencode-hy4-flash-free-5",
@@ -33452,15 +33381,6 @@
   "score_before": 13482,
   "score_after": 4361,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:a5c100b74afd0f41bea263bb40f794e115de43277165480ce006977d9f3e1322"
- },
- {
-  "function": "computeRacerTargetPoint",
-  "text": "Matched (0, 183 insns). Winning source: `D_800B8450 = D_800B84E8.v0 + (((tmp - D_800B84E8.v1) << 8) / (D_800B84B4 - D_800B84B6));` \u2014 offset-0 field first forces base D_800B84E8 instead of overlapping D_800B84EC. Final patch collapsed `q = tmp >> 8; ... tmp = q + D_800B84FC;` to `tmp = (tmp >> 8) + D_800B84FC;` to fix the two $a0/$a1 register diffs. Failed alternatives: raw byte-offset access and block-local pointer (both 685).",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796017415.851605,
-  "score_before": 610,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:6c3da25d9557811b8f6107941fe9078e071e21ccc7054b955e3d6a7da70e797c"
  },
  {
   "function": "drawTiledTextureRegionAlt",
@@ -53320,5 +53240,85 @@
   "score_before": 75,
   "score_after": 75,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:c8369caa1018a23540aa69f7f5a70de84bb8f63392eb6b024745f5011bad844b"
+ },
+ {
+  "function": "computeRacerTargetPoint",
+  "text": "Not matched. Best current candidate revision 136fe73e53eb10ff77cb scores 5550 (saved best is 2025 from another source; get_candidate(base=\"saved_best\") restores it). Written as a goto-structured function from the asm. The 0xFF800000 mask checks compile to sltu/xor, while the target uses beqz/beq straight to the store. Remaining diff: register allocation and sra/move $a0,$a2 ordering around the mult result. Next step: start from saved_best 2025 and apply only the mask-check rewrite (if (m == 0 || m == 0xFF800000) goto ok; call; ok:) at the three sites. The original machine draft was broken (undeclared D_800B84B4 etc., temp_a0 used before assignment).",
+  "by": "claude-haiku-4",
+  "created_at": 1795914204.3001459,
+  "score_before": 6205,
+  "score_after": 5550,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:6c3da25d9557811b8f6107941fe9078e071e21ccc7054b955e3d6a7da70e797c"
+ },
+ {
+  "function": "computeRacerTargetPoint",
+  "text": "Cannot get closer this session: the only compiled candidate is a 57-insn stub (14950), not the draft. Inherit the saved best 2025 (get_candidate base=saved_best), not the stub. The target is 183 insns with many `lui $a0,%hi(D_800B84B6)` loads and shared `j func_80050C28+0x2cc` exits, plus calls to func_80050F34, func_80051D20, func_8004F930, func_8005021C and func_8004F7D4. Next step: redraft from the target assembly with a single shared exit, keeping the 0xFF800000 mask checks as beqz/bne; do not tune the stub.",
+  "by": "claude-haiku-3",
+  "created_at": 1795931246.2168908,
+  "score_before": 14950,
+  "score_after": 14950,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6c3da25d9557811b8f6107941fe9078e071e21ccc7054b955e3d6a7da70e797c"
+ },
+ {
+  "function": "computeRacerTargetPoint",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile done this session. The saved-best source (2025) and the m2c draft both read an uninitialized temp_a0 and use goto-block structure, so they are not a faithful reading of the 183-insn target. Next step: rewrite from get_assembly with the sentinel 0xFF800000 test as explicit branches, and define temp_a0 on the path that reaches block_20 (it should come from the abs/lo computation, not be unset).",
+  "by": "claude-haiku-2",
+  "created_at": 1795932823.579262,
+  "score_before": 2025,
+  "score_after": 2025
+ },
+ {
+  "function": "computeRacerTargetPoint",
+  "text": "Not matched. Best I got: 4655 (revision 4457886638077e3645aa), worse than saved 2025, so inherit saved_best. Structure worked out from asm (confident): mode D_800B84E4 (s16) checked first: ==0 -> F34(0) return; then D853E==D8530 -> 51D20 return; D8542==D8534 -> F930 return; D8544==D8538 -> D854E=abs(B6); 8005021C; return F7D4. Otherwise D854E=abs(B6); t=B6*(E8-F8); if (t&0xFF800000) is neither 0 nor 0xFF800000 -> return F04(t>>8). Else q=(t>>8)+FC; mode==0x40: if EC<q -> return F34(q); else if q<EC -> return F34(q); then if B4==B6 -> return F04(q); D8450=((q-EC)<<8)/(B4-B6)+E8; if B6<B4: t=B6*(D8450-F8), masked test as above -> F04(t), v=(t>>8)+FC; else t=B4*(D8450-E8), masked test -> F04(t), v=(t>>8)+EC; D8454=v; return F7D4. Note the target computes a0=t>>8 in the delay slot before the mask test in several places, and the 0xFF800000 test is `beqz`/`beq` against 0 and mask, which the compiler emits as sltu/xor combos when written as && conditions. Next step: write the mask test as two gotos (`if (m == 0) goto L; if (m == 0xFF800000) goto L;` with `q` computed before the test) to get the target's beq chain, and check the `lui $a1,%hi(E8); addiu; lw 4($a1)` form (E8 and EC may be one array `s32 D_800B84E8[2]`).",
+  "by": "claude-haiku-8",
+  "created_at": 1795934787.50613,
+  "score_before": 14950,
+  "score_after": 4655,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6c3da25d9557811b8f6107941fe9078e071e21ccc7054b955e3d6a7da70e797c"
+ },
+ {
+  "function": "computeRacerTargetPoint",
+  "text": "Inherited saved_best 2025 (revision 705af4eba148bc857cfd) remains best; all 4 rewrites were worse (8123, 10873, 6829, plus a compile error). Target's shape is a chain of early `bnez`/`bne` checks with each call arm laid out inline (`jal; nop; j epilogue`) and a single `andi $v0,0xFF` epilogue. GCC -O1 consistently inverted my early-return/nested-if tests and merged the call tails at the end, ruining the layout. A function-scope pointer `s32 *e8 = &D_800B84E8` is hoisted into $a3 in the prologue (extra lui/addiu, frame 0x28); the target computes the base only inside the division arm into $a1. Use literal `D_800B84E8`/`(char*)&D_800B84E8+4` instead. The mask constant must be `(s32)0xFF800000` (plain 0xFF800000 is unsigned and produces sltu/xor/unsigned compares). temp_a0 must be assigned `temp_lo >> 8` before the mask test, not only in the call arm (saved C reads it uninitialized). Prototypes must be `(void)`; saved C passes bogus extra args to func_80050F04.\nFull rewrites with flat early returns and nested positive ifs; both inverted branches and merged call tails (8123/10873). Cleaned saved C with (void) prototypes, signed sentinel and early temp_a0 assignment scored 6829 because a function-scope e8 pointer was hoisted to $a3 and the branch chain still inverted.\nSaved C rechecked 2025; cleaned rewrite 6829 (worse).",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795947821.180508,
+  "score_before": 4655,
+  "score_after": 4655,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6c3da25d9557811b8f6107941fe9078e071e21ccc7054b955e3d6a7da70e797c"
+ },
+ {
+  "function": "computeRacerTargetPoint",
+  "text": "Inherited saved best 2025 (revision 705af4eba148bc857cfd) unchanged; all four of my rewrites scored worse: 2nd m2c draft 6819, removing sentinel local + direct D_800B84E8 4930, `(s32)0xFF800000` literal 3780, and hoisting `temp_a0 = temp_lo >> 8` above the mask test 2270. Target shape is a chain of bnez/bne checks with inline `jal; nop; j epilogue` arms; GCC -O1 keeps only the first draft's layout. Important C bug in saved best: `temp_a0` is read in the else arm before any assignment; the target computes `sra $a0,$a0,8` in the beqz delay slot (unconditionally). Hoisting that assignment is semantically correct but scored 2270, so it was not adopted. Remaining 32 diff rows: hoisted `lui $a3,0xff80` at entry, pointer-based `lui $a1; addiu; lw ($a1)` for D_800B84E8 vs target's direct `lui $v0; lw %lo(...)($v0)`, branch-inversion at the `B6 < B4` test (target `beqz`, draft `bnez`), and register-only differences.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795979985.5205991,
+  "score_before": 4655,
+  "score_after": 2025,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6c3da25d9557811b8f6107941fe9078e071e21ccc7054b955e3d6a7da70e797c"
+ },
+ {
+  "function": "computeRacerTargetPoint",
+  "text": "Best 1890 at revision 7c2c777e6ad0dcaa5a42 (target 183 insns, ours ~178). Target is a chain of early bnez/bne checks. Remaining: (1) ours hoists mask constant to `lui a3,0xff80` in the first branch delay slot; target re-materializes `lui v1,0xff80` at each of 3 mask checks. (2) sra shift should sit in the beqz delay slot (first and second check). (3) non-0x40 check polarity: target `slt v0,a0,D_800B84EC; beqz v0,cont; jal func_80050F34`, ours bnez. (4) third check target uses `beql v0,zero` and plain `lui/lw D_800B84E8`, ours `beqz v1` via pointer, plus extra `lui/lh a2,D_800B84B6` before jal. (5) call args: target calls func_80050F04 with 1 arg; our 3-arg calls add reloads. Tried and REJECTED (all worse): hoisting temp_a0/var_v0_4 before the ifs (2135/3790), reducing func_80050F04 to 1 arg (2950+), inverting the non-0x40 condition with goto (6567), const/static const sentinel (3635), replacing sentinel_const0 with literal 0xFF800000 (2450-3215), moving pointer assignment to D_800B8450 site (1930).",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795992641.516062,
+  "score_before": 2025,
+  "score_after": 1890,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6c3da25d9557811b8f6107941fe9078e071e21ccc7054b955e3d6a7da70e797c"
+ },
+ {
+  "function": "computeRacerTargetPoint",
+  "text": "Best current rev 0e20a2249f1dccc3dc7c = 1890 (89.6%, 183 target / 178 candidate insns, 27 rows). It is saved-best plus one neutral but structurally better edit: the 0x40-branch call is `func_80050F34();` (no arg), which removes the target-vs-candidate `beqz`/missing-jal mismatch near row 90. Remaining: (1) `lui $a3,0xff80` hoisted into the first branch delay slot (target: nop, then `lui $v1,0xff80` rematerialized at each of 3 mask checks); (2) `sra $a0,$a0,8` scheduled after the first `beq` instead of in the `beqz` delay slot; (3) division block lacks `lui $a1; addiu $a1,%lo(D_800B84E8)`; (4) `addu $a0,$a2,$v0` vs target `addu $a0,$a0,$v0`; (5) `bne` branch target off by 0x10. Clean rewrite from m2c with no-arg prototypes and explicit if/else scored 6674 (bad: lhu loads, frame -0x28, inverted first branch). Hoisting `temp_a0 = temp_lo >> 8` before the mask test scored 2135/3120 (worse). Using a local `temp_v0` for the mask scored 2430. ASCII spelling `(s32)0xFF800000` changed nothing. Assigning `__base_D_800B84E8 = &D_800B84E8;` just before the division adds the missing lui/addiu (fewer rows, 26) but turns `lw $v0,4($a1)` into an absolute D_800B84EC load; score 1930. Both callees are confirmed matched with `void` prototypes; the caller func_8004F6D4 passes a pointer argument that the target never uses.\nlocal mask temp_v0; hoist temp_a0; alternate constant spelling; assign base pointer before the division; full clean rewrite\nAll either neutral at 1890 or worse (1930-6674); no edit fixed the hoisted `lui $a3,0xff80` or the sra delay-slot placement",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796010917.25262,
+  "score_before": 6674,
+  "score_after": 1890,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:6c3da25d9557811b8f6107941fe9078e071e21ccc7054b955e3d6a7da70e797c"
+ },
+ {
+  "function": "computeRacerTargetPoint",
+  "text": "Matched (0, 183 insns). Winning source: `D_800B8450 = D_800B84E8.v0 + (((tmp - D_800B84E8.v1) << 8) / (D_800B84B4 - D_800B84B6));` \u2014 offset-0 field first forces base D_800B84E8 instead of overlapping D_800B84EC. Final patch collapsed `q = tmp >> 8; ... tmp = q + D_800B84FC;` to `tmp = (tmp >> 8) + D_800B84FC;` to fix the two $a0/$a1 register diffs. Failed alternatives: raw byte-offset access and block-local pointer (both 685).",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796017415.851605,
+  "score_before": 610,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:6c3da25d9557811b8f6107941fe9078e071e21ccc7054b955e3d6a7da70e797c"
  }
 ]
