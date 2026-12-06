@@ -1,5 +1,5 @@
 s32 freeObjectNode();
-s32 func_800D759C(void *arg0, s32 arg1);
+s32 spawnEffectAtPosition(void *arg0, s32 arg1);
 extern s32 raceMode;
 extern s32 raceObjectCount;
 extern char scriptSlotActive[];
@@ -37,7 +37,7 @@ void func_800D3914(void *arg0)
     goto exhausted;
   }
 block_6:
-  *(s32 *) (D_800B8590 + (var_s0 * 0x18)) = func_800D759C(var_a0, var_s0);
+  *(s32 *) (D_800B8590 + (var_s0 * 0x18)) = spawnEffectAtPosition(var_a0, var_s0);
   var_s0 += 1;
   if (var_s0 == raceObjectCount || raceMode != 1)
   {
