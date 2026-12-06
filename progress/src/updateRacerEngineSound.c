@@ -1,6 +1,6 @@
 s16 startPositionalSound(s16, s32, s32, s32, s32);
 s32 updateSoundChannelVolume(s16, void *, s32);
-s32 func_80040FD8();
+s32 releaseRacerFade();
 s32 func_800603A8(s16, s16, s16, s32);
 s32 spawnRacerDustIfFast(void *);
 extern u8 altSoundMode;
@@ -27,7 +27,7 @@ void updateRacerEngineSound(void *racer) {
                 (*(s16 *)((s8 *)racer + 0xB0)) = 4;
             }
             if ((*(s16 *)((s8 *)racer + 0x22E)) != 1) {
-                func_80040FD8(racer);
+                releaseRacerFade(racer);
                 (*(s16 *)((s8 *)racer + 0x22E)) = 1;
                 sfxPitch = speedLevel;
                 sfxId = 0x34;
@@ -60,7 +60,7 @@ void updateRacerEngineSound(void *racer) {
         speedUnits = (*(s32 *)((s8 *)racer + 0x88)) / 27;
         sfxVolume = speedUnits << 0x18;
         if ((*(s16 *)((s8 *)racer + 0x22E)) != 2) {
-            func_80040FD8(racer);
+            releaseRacerFade(racer);
             (*(s16 *)((s8 *)racer + 0x22E)) = 2;
             sfxPitch = speedUnits;
             sfxId = 0x32;
@@ -84,7 +84,7 @@ return;
         }
         sfxVolume = revLevel << 0x17;
         if ((*(s16 *)((s8 *)racer + 0x22E)) != 4) {
-            do { do { func_80040FD8(racer); } while (0); } while (0);
+            do { do { releaseRacerFade(racer); } while (0); } while (0);
             (*(s16 *)((s8 *)racer + 0x22E)) = 4;
             sfxPitch = revLevel;
             sfxId = 0x36;
@@ -112,7 +112,7 @@ return;
         }
         break;
     default:
-        func_80040FD8(racer);
+        releaseRacerFade(racer);
         break;
     }
 }

@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_8003C9B4(void *);                      /* extern */
+s32 releaseObjectFade(void *);                      /* extern */
 s32 updateRacerEngineSound(void *);                      /* extern */
 s32 updateRacerSound(void *, s32);                 /* extern */
 s32 fixedSin12();                  /* extern */
@@ -79,7 +79,7 @@ void updateRacerCamera(void *racer) {
     }
     distSq = (dx * dx) + (dz * dz);
     if (distSq < (*(s32 *)((s8 *)racer + 0x200))) {
-        func_8003C9B4(racer);
+        releaseObjectFade(racer);
         (*(s32 *)((s8 *)&D_800B2710 + 0)) = (s32) targetX;
         (*(s32 *)((s8 *)&D_800B2710 + 4)) = (s32) targetZ;
     } else {

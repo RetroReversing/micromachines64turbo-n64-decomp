@@ -19,7 +19,7 @@ s32 projectObjectToScreen(void *, void *, void *, void *, void *); /* extern */
 M2C_UNK updateObjectPolarOffset(void *);                      /* extern */
 M2C_UNK updateCarRespawnState(void *, s32);                 /* extern */
 M2C_UNK updateRacerCamera(void *);                      /* extern */
-M2C_UNK func_8003C9B4(void *);                      /* extern */
+M2C_UNK releaseObjectFade(void *);                      /* extern */
 s32 findNearestObjectHit(void *, void *);                  /* extern */
 s32 func_8003F7B8(void *, s32);                     /* extern */
 M2C_UNK func_80040AA8(s32, void *);                 /* extern */
@@ -95,7 +95,7 @@ void func_8003B0B0(void *arg0) {
     if ((M2C_FIELD(arg0, u8 *, 0x99) != 0) && (M2C_FIELD(arg0, u8 *, 0x9A) == 0)) {
         updateRacerCamera(arg0);
     } else {
-        func_8003C9B4(arg0);
+        releaseObjectFade(arg0);
         M2C_FIELD(arg0, u16 *, 0x40) = (u16) (M2C_FIELD(arg0, u16 *, 0x40) + 0xC8);
     }
     func_80040AA8(M2C_FIELD(arg0, s32 *, 0x84), arg0);

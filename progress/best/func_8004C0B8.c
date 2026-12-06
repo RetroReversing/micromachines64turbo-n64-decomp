@@ -15,6 +15,7 @@ extern char D_800B389A[];
 extern s32 D_800B3BF0;
 s32 func_8004C0B8(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4)
 {
+  u32 guard_value;
     char *__base_D_800B388A;
   s16 __repair_narrow_0;
   s16 __repair_narrow_1;
@@ -78,9 +79,10 @@ s32 func_8004C0B8(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4)
   if (!(func_8004C5F0(sp10, spD8, sp1A0, sp268) & 0xFF)) {
       return 0;
   }
-  if (var_s3 < sp260)
+  guard_value = (var_s3 < sp260);
+  var_a3 = 0;
+  if (guard_value)
   {
-      var_a3 = 0;
       do
       { temp_t3 = ((s32) D_800B3BF0) / 2; temp_t2 = ((s32) D_800B3810) / 2;
         temp_a1 = ((((var_s3 * 2) + var_s3) * 4) - var_s3) * 4;

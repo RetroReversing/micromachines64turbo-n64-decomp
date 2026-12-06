@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 s32 playSfxAtPosition();
-s32 func_80040FD8();
+s32 releaseRacerFade();
 s32 buildRotationMatrix();
 s32 scaleThreeVec3ByAxis();
 s32 releaseScriptSlot();
@@ -95,7 +95,7 @@ void checkRaceFinish(void) {
                         scaleThreeVec3ByAxis(subObj, vec3);
                         M2C_FIELD(racer, s16 *, 0x222) = 0;
                         clearSecondaryFadeSlot(racer);
-                        func_80040FD8(racer);
+                        releaseRacerFade(racer);
                         M2C_FIELD(racer, s32 *, 0x84) = 0;
                         M2C_FIELD(racer, s32 *, 0x88) = 0;
                         M2C_FIELD(racer, s16 *, 0x3C) = 0;

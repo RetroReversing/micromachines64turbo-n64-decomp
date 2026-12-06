@@ -14,9 +14,9 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK releaseSlotFade(s16);                         /* extern */
 
-void func_8003C9B4(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0x22B) != 0) {
-        M2C_FIELD(arg0, u8 *, 0x22B) = 0U;
-        releaseSlotFade(M2C_FIELD(arg0, s16 *, 0x22C));
+/* If the racer's fade flag at offset 0x22E is set, clears it and releases the fade slot stored at 0x230. */ void releaseRacerFade(void *racer) {
+    if (M2C_FIELD(racer, s16 *, 0x22E) != 0) {
+        M2C_FIELD(racer, s16 *, 0x22E) = 0;
+        releaseSlotFade(M2C_FIELD(racer, s16 *, 0x230));
     }
 }

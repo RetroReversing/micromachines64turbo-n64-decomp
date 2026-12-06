@@ -216,10 +216,10 @@ void func_8004DD60(void) {
                 var_fs1 = D_80026C7C;
                 break;
             }
-            temp_fv1 = (f32) (M2C_FIELD(temp_s0, u8 *, 0) * 2) / var_fs1;
-            sp17 = (u32) temp_fv1;
-            temp_fv1_2 = (f32) (M2C_FIELD(temp_s0, u8 *, 1) * 2) / var_fs1;
-            sp1F = (u32) temp_fv1_2;
+            temp_fv1 = (f32)(M2C_FIELD(temp_s0, u8 *, 0) * 2);
+            sp17 = (u32)(temp_fv1 / var_fs1);
+            temp_fv1_2 = (f32)(M2C_FIELD(temp_s0, u8 *, 1) * 2);
+            sp1F = (u32)(temp_fv1_2 / var_fs1);
             if (M2C_FIELD(temp_s0, u8 *, 4) == 1) {
                 gDPSetTextureImage(gfxCursor++, 0, 2, 1, M2C_FIELD(temp_s0, s32 *, 0x18));
                 gDPTileSync(gfxCursor++);

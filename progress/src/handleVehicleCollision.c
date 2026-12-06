@@ -1,7 +1,7 @@
 extern s32 clearSecondaryFadeSlot(void);
 extern void playSfxAtPosition(s32, s32, s32, void *);
-extern void func_8003C9B4(void *);
-extern void func_8003C9E8(void *);
+extern void releaseObjectFade(void *);
+extern void releaseObjectSecondaryFade(void *);
 extern void respawnCarOnTrack(void *, s32);
 extern void startVehicleSmokeEffect(void *);
 extern void setRacerRecoveryTarget(void *);
@@ -138,8 +138,8 @@ extern IndexedRow scriptSlotTimers[];
             break;
         }
     }
-    func_8003C9B4(vehicle);
-    func_8003C9E8(vehicle);
+    releaseObjectFade(vehicle);
+    releaseObjectSecondaryFade(vehicle);
     if ((raceMode == 1) || (currentRacerIndex == *(s16 *)((s8 *)vehicle + 0x216))) {
         cameraLeashEnabled = 1;
     }

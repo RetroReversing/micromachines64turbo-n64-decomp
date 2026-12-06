@@ -21,8 +21,8 @@ s32 func_8003B0B0();
 s32 smoothRumbleOffset();
 s32 updateRaceObjectMotion();
 s32 updateRaceObjectMarker();
-s32 func_8003C9B4();
-s32 func_8003C9E8();
+s32 releaseObjectFade();
+s32 releaseObjectSecondaryFade();
 s32 findNearestObjectHit();
 s32 checkRacerCollision();
 s32 updateRacerProgress();
@@ -121,8 +121,8 @@ extern u32 racerPairDistance[][8];
                     dispatchRacerState(raceObject);
                     break;
                 }
-                func_8003C9B4(raceObject);
-                func_8003C9E8(raceObject);
+                releaseObjectFade(raceObject);
+                releaseObjectSecondaryFade(raceObject);
             }
             updateCarEngineSound(raceObject);
             updateRacerSkidSound(raceObject);

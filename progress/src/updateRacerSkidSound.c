@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 void updateSoundChannelVolume(s16, void *, s16); /* matched callee */
-void func_80040FD8(void *); /* matched callee */
+void releaseRacerFade(void *); /* matched callee */
 s16 startPositionalSound(s16, M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
 extern s16 D_800936DA;
 extern u8 racePhysicsActive;
@@ -32,7 +32,7 @@ int abs(int);
     absSpeed = abs(M2C_FIELD(racer, s16 *, 0x40));
     if ((absSpeed >= 0x385) && (M2C_FIELD(racer, u16 *, 0x160) == 0)) {
         if (M2C_FIELD(racer, s16 *, 0x22E) != 3) {
-            func_80040FD8(racer);
+            releaseRacerFade(racer);
             M2C_FIELD(racer, s16 *, 0x22E) = 3;
             M2C_FIELD(racer, s16 *, 0x230) = startPositionalSound(D_800936DA, 9, 0, 0, racer + 0xD4);
         } else {
@@ -40,7 +40,7 @@ int abs(int);
             updateSoundChannelVolume(M2C_FIELD(racer, s16 *, 0x230), racer + 0xD4, (s16) halfSpeed);
         }
     } else if (M2C_FIELD(racer, s16 *, 0x22E) == 3) {
-        func_80040FD8(racer);
+        releaseRacerFade(racer);
     }
     if ((M2C_FIELD(racer, u8 *, 0x99) == 0) && (racePhysicsActive != 0)) {
         nextMeter = M2C_FIELD(racer, u16 *, 0x220) + 0x64;

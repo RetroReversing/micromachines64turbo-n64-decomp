@@ -18,7 +18,7 @@ s32 updateSoundChannelVolume(s16, void *, s32);            /* extern */
 s32 decrementRacerCounter(void *, s32);                 /* extern */
 s32 approachHeadingSpeed(void *, void *, s32, s32); /* extern */
 s32 func_8003F7B8();                                /* extern */
-s32 func_80040FD8(void *);                      /* extern */
+s32 releaseRacerFade(void *);                      /* extern */
 s32 applyCrashDamage(void *, s32);             /* extern */
 s32 stepObjectByHeading(void *, s32);             /* extern */
 s32 updateCarTrackCollision(void *, s32);                 /* extern */
@@ -132,7 +132,7 @@ block_95:
         }
         temp_s1 = var_a2_2 >> 4;
         if ((*(s16 *)((s8 *)arg0 + 0x22E)) != 4) {
-            func_80040FD8(arg0);
+            releaseRacerFade(arg0);
             (*(s16 *)((s8 *)arg0 + 0x22E)) = 4;
             (*(s16 *)((s8 *)arg0 + 0x230)) = startPositionalSound(D_800936DA, 0x4E, 0, temp_s1, arg0 + 0xD4);
         } else {
