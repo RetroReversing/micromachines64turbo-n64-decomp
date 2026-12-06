@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 extern u8 racePhysicsActive;
 
-void func_80040AA8(s32 arg0, void *arg1) {
+/* While race physics runs, adds delta/8 to the 10-bit angle stored at obj+0xBC. */ void advanceRacePhysicsAngle(s32 delta, void *obj) {
     if (racePhysicsActive != 0) {
-        M2C_FIELD(arg1, u16 *, 0xBC) = (u16) ((M2C_FIELD(arg1, u16 *, 0xBC) + (arg0 >> 3)) & 0x3FF);
+        M2C_FIELD(obj, u16 *, 0xBC) = (u16) ((M2C_FIELD(obj, u16 *, 0xBC) + (delta >> 3)) & 0x3FF);
     }
 }

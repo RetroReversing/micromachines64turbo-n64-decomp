@@ -22,7 +22,7 @@ M2C_UNK updateRacerCamera(void *);                      /* extern */
 M2C_UNK releaseObjectFade(void *);                      /* extern */
 s32 findNearestObjectHit(void *, void *);                  /* extern */
 s32 func_8003F7B8(void *, s32);                     /* extern */
-M2C_UNK func_80040AA8(s32, void *);                 /* extern */
+M2C_UNK advanceRacePhysicsAngle(s32, void *);                 /* extern */
 M2C_UNK updateRacerSurface(void *);                      /* extern */
 M2C_UNK updateRacerStateMachine(void *);                      /* extern */
 M2C_UNK func_80049474(void *);                      /* extern */
@@ -98,7 +98,7 @@ void func_8003B0B0(void *arg0) {
         releaseObjectFade(arg0);
         M2C_FIELD(arg0, u16 *, 0x40) = (u16) (M2C_FIELD(arg0, u16 *, 0x40) + 0xC8);
     }
-    func_80040AA8(M2C_FIELD(arg0, s32 *, 0x84), arg0);
+    advanceRacePhysicsAngle(M2C_FIELD(arg0, s32 *, 0x84), arg0);
     if (racePhysicsActive == 0) {
         M2C_FIELD(arg0, s16 *, 0x3C) = 0;
         M2C_FIELD(arg0, s16 *, 0x3E) = 0;
