@@ -13,58 +13,58 @@ typedef struct
   unsigned int w0;
   unsigned int w1;
 } M2CCommandPair;
-s32 renderEnvironmentOverlay(void)
+/* Picks the environment effect for the camera's tile, then queues its display-list state (fog/combine setup) when the effect is active. */ s32 renderEnvironmentOverlay(void)
 {
-  u8 sp18;
-  u8 sp19;
-  u8 sp1A;
-  u8 sp1B;
-  s32 var_a0;
-  s32 temp_s0;
-  u8 temp_s2;
-  s32 var_s1;
-  s32 var_v1;
-  s32 var_v1_2;
-  u32 temp_a0;
-  u32 temp_a1;
-  void *temp_v0;
-  void *temp_v0_2;
-  void *temp_v1;
-  void *temp_v1_10;
-  void *temp_v1_11;
-  void *temp_v1_12;
-  void *temp_v1_13;
-  void *temp_v1_14;
-  void *temp_v1_2;
-  void *temp_v1_3;
-  void *temp_v1_4;
-  void *temp_v1_5;
-  void *temp_v1_6;
-  void *temp_v1_7;
-  void *temp_v1_8;
-  void *temp_v1_9;
-  u32 temp;
+  u8 envKind;
+  u8 envId;
+  u8 envFlagA;
+  u8 envFlagB;
+  s32 tmpA0;
+  s32 drawFlagByte;
+  u8 effectResult;
+  s32 drawFlag;
+  s32 tileXIndex;
+  s32 tileZIndex;
+  u32 tileZ;
+  u32 tileX;
+  void *cameraObj;
+  void *cmdV0;
+  void *cmd0;
+  void *cmd9;
+  void *cmd10;
+  void *cmd11;
+  void *cmd12;
+  void *cmd13;
+  void *cmd1;
+  void *cmd2;
+  void *cmd3;
+  void *cmd4;
+  void *cmd5;
+  void *cmd6;
+  void *cmd7;
+  void *cmd8;
+  u32 envIndex;
   /* Selects an environment effect and emits its display-list state. */
-  temp_v0 = getFlyCameraTarget();
-  func_80234648_code_8022EED0(*((f32 *) (((char *) temp_v0) + 4)), *((f32 *) (((char *) temp_v0) + 0xC)), &sp18, &sp19, &sp1A, &sp1B);
-  var_v1 = (s32) (((f64) (*((f32 *) (((char *) temp_v0) + 4)))) + D_800CDEA0);
-  if (var_v1 < 0)
+  cameraObj = getFlyCameraTarget();
+  func_80234648_code_8022EED0(*((f32 *) (((char *) cameraObj) + 4)), *((f32 *) (((char *) cameraObj) + 0xC)), &envKind, &envId, &envFlagA, &envFlagB);
+  tileXIndex = (s32) (((f64) (*((f32 *) (((char *) cameraObj) + 4)))) + D_800CDEA0);
+  if (tileXIndex < 0)
   {
-    var_v1 += 0x1F;
+    tileXIndex += 0x1F;
   }
-  temp_a1 = ((u32) var_v1) >> 5;
-  var_v1_2 = (s32) (((f64) (*((f32 *) (((char *) temp_v0) + 0xC)))) + D_800CDEA8);
-  if (var_v1_2 < 0)
+  tileX = ((u32) tileXIndex) >> 5;
+  tileZIndex = (s32) (((f64) (*((f32 *) (((char *) cameraObj) + 0xC)))) + D_800CDEA8);
+  if (tileZIndex < 0)
   {
-    var_v1_2 += 0x1F;
+    tileZIndex += 0x1F;
   }
-  temp_a0 = ((u32) var_v1_2) >> 5;
-  if (((sp18 == 2) || (sp19 == 0x17)) || (D_80100AC4 != 5))
+  tileZ = ((u32) tileZIndex) >> 5;
+  if (((envKind == 2) || (envId == 0x17)) || (D_80100AC4 != 5))
   {
-    if ((D_80100AC4 == 2) & (((s16) temp_a1) == 4))
+    if ((D_80100AC4 == 2) & (((s16) tileX) == 4))
     {
-      var_s1 = 1;
-      if (((s16) temp_a0) == 0x17)
+      drawFlag = 1;
+      if (((s16) tileZ) == 0x17)
       {
         goto block_9;
       }
@@ -77,88 +77,88 @@ s32 renderEnvironmentOverlay(void)
   else
   {
     block_9:
-    var_s1 = 1;
+    drawFlag = 1;
 
-    temp = (u32) (sp19 - 0x10);
-    if ((temp >= 2U) && (sp19 != 0x12))
+    envIndex = (u32) (envId - 0x10);
+    if ((envIndex >= 2U) && (envId != 0x12))
     {
-      if (((((s16) temp_a1) == 4) & (((s16) temp_a0) == 0x17)) || (((sp19 == 0x13) | (sp19 == 0))) || (sp18 == 3))
+      if (((((s16) tileX) == 4) & (((s16) tileZ) == 0x17)) || (((envId == 0x13) | (envId == 0))) || (envKind == 3))
       {
-        var_s1 = func_800686B4(0, temp_a1);
+        drawFlag = func_800686B4(0, tileX);
       }
       else
       {
-        var_s1 = func_800686B4(1, temp_a1);
+        drawFlag = func_800686B4(1, tileX);
       }
     }
     goto join_block;
   }
   goto join_block;
   skip_block:
-  var_s1 = 1;
+  drawFlag = 1;
   join_block:
-  temp_s0 = var_s1 & 0xFF;
-  temp_s2 = func_800E9160(temp_s0);
+  drawFlagByte = drawFlag & 0xFF;
+  effectResult = func_800E9160(drawFlagByte);
   func_800E9378();
-  if (temp_s0 == 0)
+  if (drawFlagByte == 0)
   {
-    temp_v1 = (*((M2CCommandPair **) (&gfxCursor)))++;
-    *((s32 *) (((char *) temp_v1) + 0)) = 0xE7000000;
-    *((s32 *) (((char *) temp_v1) + 4)) = 0;
-    temp_v1_2 = (*((M2CCommandPair **) (&gfxCursor)))++;
-    *((s32 *) (((char *) temp_v1_2) + 0)) = 0xB6000000;
-    *((s32 *) (((char *) temp_v1_2) + 4)) = 1;
-    temp_v1_3 = (*((M2CCommandPair **) (&gfxCursor)))++;
-    *((s32 *) (((char *) temp_v1_3) + 0)) = 0xFCFFFFFF;
-    *((s32 *) (((char *) temp_v1_3) + 4)) = 0xFFFDF6FB;
-    temp_v1_4 = (*((M2CCommandPair **) (&gfxCursor)))++;
-    *((s32 *) (((char *) temp_v1_4) + 0)) = 0xB900031D;
-    *((s32 *) (((char *) temp_v1_4) + 4)) = 0x5041C8;
-    temp_v1_5 = (*((M2CCommandPair **) (&gfxCursor)))++;
-    *((s32 *) (((char *) temp_v1_5) + 0)) = 0xFA000000;
-    *((s32 *) (((char *) temp_v1_5) + 4)) = 0xAA;
-    temp_v1_6 = (*((M2CCommandPair **) (&gfxCursor)))++;
-    *((s32 *) (((char *) temp_v1_6) + 0)) = 0xF65002D0;
-    *((s32 *) (((char *) temp_v1_6) + 4)) = 0;
+    cmd0 = (*((M2CCommandPair **) (&gfxCursor)))++;
+    *((s32 *) (((char *) cmd0) + 0)) = 0xE7000000;
+    *((s32 *) (((char *) cmd0) + 4)) = 0;
+    cmd1 = (*((M2CCommandPair **) (&gfxCursor)))++;
+    *((s32 *) (((char *) cmd1) + 0)) = 0xB6000000;
+    *((s32 *) (((char *) cmd1) + 4)) = 1;
+    cmd2 = (*((M2CCommandPair **) (&gfxCursor)))++;
+    *((s32 *) (((char *) cmd2) + 0)) = 0xFCFFFFFF;
+    *((s32 *) (((char *) cmd2) + 4)) = 0xFFFDF6FB;
+    cmd3 = (*((M2CCommandPair **) (&gfxCursor)))++;
+    *((s32 *) (((char *) cmd3) + 0)) = 0xB900031D;
+    *((s32 *) (((char *) cmd3) + 4)) = 0x5041C8;
+    cmd4 = (*((M2CCommandPair **) (&gfxCursor)))++;
+    *((s32 *) (((char *) cmd4) + 0)) = 0xFA000000;
+    *((s32 *) (((char *) cmd4) + 4)) = 0xAA;
+    cmd5 = (*((M2CCommandPair **) (&gfxCursor)))++;
+    *((s32 *) (((char *) cmd5) + 0)) = 0xF65002D0;
+    *((s32 *) (((char *) cmd5) + 4)) = 0;
   }
   func_8004DD60();
   do
   {
   }
   while (0);
-  if (!(var_s1 & 0xFF))
+  if (!(drawFlag & 0xFF))
   {
-    temp_v1_7 = (*((M2CCommandPair **) (&gfxCursor)))++;
-    *((s32 *) (((char *) temp_v1_7) + 0)) = 0xE7000000;
-    *((s32 *) (((char *) temp_v1_7) + 4)) = 0;
-    temp_v1_8 = (*((M2CCommandPair **) (&gfxCursor)))++;
-    *((s32 *) (((char *) temp_v1_8) + 0)) = 0xB6000000;
-    *((s32 *) (((char *) temp_v1_8) + 4)) = 1;
-    temp_v1_9 = (*((M2CCommandPair **) (&gfxCursor)))++;
-    *((s32 *) (((char *) temp_v1_9) + 0)) = 0xFCFFFFFF;
-    *((s32 *) (((char *) temp_v1_9) + 4)) = 0xFFFDF6FB;
-    temp_v1_10 = (*((M2CCommandPair **) (&gfxCursor)))++;
-    *((s32 *) (((char *) temp_v1_10) + 0)) = 0xB900031D;
-    *((s32 *) (((char *) temp_v1_10) + 4)) = 0x5041C8;
-    temp_v1_11 = (*((M2CCommandPair **) (&gfxCursor)))++;
-    *((s32 *) (((char *) temp_v1_11) + 0)) = 0xFA000000;
-    *((s32 *) (((char *) temp_v1_11) + 4)) = 0xAA;
-    temp_v1_12 = (*((M2CCommandPair **) (&gfxCursor)))++;
-    *((s32 *) (((char *) temp_v1_12) + 0)) = 0xF65003C0;
-    *((s32 *) (((char *) temp_v1_12) + 4)) = 0x2D0;
-    temp_v0_2 = (*((M2CCommandPair **) (&gfxCursor)))++;
-    *((s32 *) (((char *) temp_v0_2) + 0)) = 0xE7000000;
-    *((s32 *) (((char *) temp_v0_2) + 4)) = 0;
-    temp_v1_13 = (*((M2CCommandPair **) (&gfxCursor)))++;
-    *((s32 *) (((char *) temp_v1_13) + 0)) = 0xB7000000;
-    *((s32 *) (((char *) temp_v1_13) + 4)) = 1;
-    temp_v1_14 = (*((M2CCommandPair **) (&gfxCursor)))++;
-    *((s32 *) (((char *) temp_v1_14) + 0)) = 0xB900031D;
-    *((s32 *) (((char *) temp_v1_14) + 4)) = 0x552078;
+    cmd6 = (*((M2CCommandPair **) (&gfxCursor)))++;
+    *((s32 *) (((char *) cmd6) + 0)) = 0xE7000000;
+    *((s32 *) (((char *) cmd6) + 4)) = 0;
+    cmd7 = (*((M2CCommandPair **) (&gfxCursor)))++;
+    *((s32 *) (((char *) cmd7) + 0)) = 0xB6000000;
+    *((s32 *) (((char *) cmd7) + 4)) = 1;
+    cmd8 = (*((M2CCommandPair **) (&gfxCursor)))++;
+    *((s32 *) (((char *) cmd8) + 0)) = 0xFCFFFFFF;
+    *((s32 *) (((char *) cmd8) + 4)) = 0xFFFDF6FB;
+    cmd9 = (*((M2CCommandPair **) (&gfxCursor)))++;
+    *((s32 *) (((char *) cmd9) + 0)) = 0xB900031D;
+    *((s32 *) (((char *) cmd9) + 4)) = 0x5041C8;
+    cmd10 = (*((M2CCommandPair **) (&gfxCursor)))++;
+    *((s32 *) (((char *) cmd10) + 0)) = 0xFA000000;
+    *((s32 *) (((char *) cmd10) + 4)) = 0xAA;
+    cmd11 = (*((M2CCommandPair **) (&gfxCursor)))++;
+    *((s32 *) (((char *) cmd11) + 0)) = 0xF65003C0;
+    *((s32 *) (((char *) cmd11) + 4)) = 0x2D0;
+    cmdV0 = (*((M2CCommandPair **) (&gfxCursor)))++;
+    *((s32 *) (((char *) cmdV0) + 0)) = 0xE7000000;
+    *((s32 *) (((char *) cmdV0) + 4)) = 0;
+    cmd12 = (*((M2CCommandPair **) (&gfxCursor)))++;
+    *((s32 *) (((char *) cmd12) + 0)) = 0xB7000000;
+    *((s32 *) (((char *) cmd12) + 4)) = 1;
+    cmd13 = (*((M2CCommandPair **) (&gfxCursor)))++;
+    *((s32 *) (((char *) cmd13) + 0)) = 0xB900031D;
+    *((s32 *) (((char *) cmd13) + 4)) = 0x552078;
     do
     {
     }
     while (0);
   }
-  return temp_s2;
+  return effectResult;
 }

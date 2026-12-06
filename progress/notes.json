@@ -8143,15 +8143,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:348513191a644266cfa36287c9efc22c858214ed632e4a8cf8258b51e3fbf9e6"
  },
  {
-  "function": "renderEnvironmentOverlay",
-  "text": "Unmatched, released for a difficult large function. Current candidate revision 020a95fe is my stub (score 19041) and should not be used; the saved best (1360, revision ad307848) is the m2c draft. Reason I can't get closer this session: the 231-instruction body is a display-list builder (pointer-bumped {w0,w1} command writes via *D_800AD1E4) that needs a full control-flow rebuild from assembly, which I did not do. Next step: rewrite from get_assembly page 0 (frame -0x30, saves $ra/$s1/$s2, out-params sp+0x18..0x1B to func_80234648, then the clip blocks at D_800CDEA0/A8 with bltzl +0x1F and srl 5, then the sp18/sp19/D_80100AC4 if-chain). Compile the control flow before touching registers.",
-  "by": "claude-haiku-5",
-  "created_at": 1795915662.023479,
-  "score_before": 19041,
-  "score_after": 19041,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:83a640e3af436fcc5a3196593a29e1a911a3ce302581c685dd449ea84ad64163"
- },
- {
   "function": "emitTexturedSpriteDl",
   "text": "Final status: best verified candidate is revision 8b8bed7c44672a4448f3 (score 1335, 94.6%). Current candidate 475e1dcbd70666d23266 is worse (1675); start from 8b8bed7c44672a4448f3. Saved best (825) is only the m2c draft. Its source: GDP(w0,w1) macro with u32 **pp = &D_800AD1E4; E4 command uses CL12(x)=((x)&(s32)~(s16)(x)>>31&0xFFF); B4 command: if/else for w1 (else 0), p[1]=w1, then if((s16)arg1<0) ORs ((-(-(t<1)&t))&0xFFFF) with t=(s32)(arg1<<18)>>13; tail GDP(0xB3000000,0x04000400). Remaining diffs: p[0] of B4 should be in the bgez delay slot (storing it before the branch costs ~0), and register allocation (target keeps p in a1 and arg1 in t5). Tried and worse: a1c copy (1570), p[0] after the if (1740), arg1 copy with the else form (1675). Next step: try an if/else where the B4 w0 store sits in the else/then arm of the temp_a0 test, and try moving the E4 w1 computation after the B4 pointer fetch.",
   "by": "claude-haiku-1",
@@ -19031,15 +19022,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c3750dab636249166b7f206b3fd53bd058a62831064c6a3ed54be33896211c2a"
  },
  {
-  "function": "renderEnvironmentOverlay",
-  "text": "Releasing: no match this session. Best remains 1360 (saved m2c draft, revision ad307848). Both of my variants are worse (7594 and 7597). The frame is 0x38 against the target's 0x30, and the call-argument slots (0x18..0x1b) are off. Fixing the locals layout needs a full control-flow rebuild from assembly, which I did not finish. Next step: start from the saved best draft, not the candidate here, and fix the locals declaration order to get a 0x30 frame before touching control flow.",
-  "by": "claude-haiku-8",
-  "created_at": 1795941473.8027,
-  "score_before": 1360,
-  "score_after": 1360,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:83a640e3af436fcc5a3196593a29e1a911a3ce302581c685dd449ea84ad64163"
- },
- {
   "function": "updateVoiceEnvelope",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched. Re-verified under sn-n64-272-0001 -G0 -mips3 -mgp32 -mfp32 -O0 -g: the clean SomeStruct source scores 1020 (95.4%). Two variants gave the identical 1020 diff: the original with `return;` in the switch arms, and the same with `break;` in place of those returns. Remaining diff is control flow only: target has two `j func_80089DE4+0x35c` where ours has `j +0x344`, plus an extra `j +0x1c4` and `j +0x28c` (each followed by a moved nop), and ours has one extra `j +0x34c` near the epilogue. The target's epilogue is 6 instructions later than ours. Next step: find a source shape where the shared tail after the switch is reached by explicit jumps, e.g. the switch arms nested under the `fC5 == 0` block with a separate trailing statement, or a default case that falls through to a common exit.",
   "by": "claude-haiku-2",
@@ -19600,15 +19582,6 @@
   "score_after": 1640
  },
  {
-  "function": "renderEnvironmentOverlay",
-  "text": "Not matched; best stays 1360 (94.1%, saved m2c-based revision ad3078480d1e93cda76a). Tried this claim, none improved: (a) `u8 sp1A` instead of `s32` (frame moved, score unchanged); (b) moving the volatile sp1B declaration first (no change). Remaining diff: stack slots are off by one (target sp18..sp1B at 0x18..0x1b, ours shifted), and control flow differs: target uses `bnel` short-circuit for the `D_80100AC4 == 2 && temp_a1 == 4` test, ours uses `beqz/beql` with `addiu $s1,1` placed after the branch. Next step: keep the saved best and rewrite only the first `if` (lines ~54-56) as nested ifs with `var_s1 = 1` set before the inner test, to get the `bnel` pair; then fix the 0x18 slot via a single extra local.",
-  "by": "claude-haiku-7",
-  "created_at": 1795942464.4531462,
-  "score_before": 1360,
-  "score_after": 1360,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:83a640e3af436fcc5a3196593a29e1a911a3ce302581c685dd449ea84ad64163"
- },
- {
   "function": "updateRaceRecords",
   "text": "Not worked (claude-haiku-3, low effort). Current best 2276 (91.6%) from the m2c-style draft; it has pointer/integer mismatches (warnings at lines 148-173) and many repair temps, so it is not a usable base. Target: `sw $ra,0x20($sp)` in the prologue, first branch `bnez $v0,0x428` into a common tail, phase-0xB switch uses `beq $v1,$v0,0x264` before `j +0x428`. Next step: write a clean C version from the assembly (phase check G[0x70] in [2,5) then the mode loop; phase 0xB switch on G[0x6F] with cases 1 and 3), using typed field access off D_80096A0C, and compile before reusing the draft.",
   "by": "claude-haiku-3",
@@ -19748,14 +19721,6 @@
   "score_before": 55,
   "score_after": 55,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fbc5cfe239d3cf2e1f52c457987b35e86e9e142c4a8ea4e28a48206fd578adcb"
- },
- {
-  "function": "renderEnvironmentOverlay",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Prior notes: saved best 1360 (94.1%) at revision ad3078480d1e93cda76a is the m2c-shaped draft; current candidate variants scored 7594/7597 (worse). Remaining: frame 0x38 vs target 0x30, call-argument slots 0x18..0x1b off by one, and the D_800AD1E4 command-buffer blocks are emitted in a different order than the target. Next step: start from the saved best (get_candidate base=saved_best), reduce the locals to sp18/sp19/sp1A/sp1B plus temps, and compare the frame size first before touching control flow.",
-  "by": "claude-haiku-2",
-  "created_at": 1795943542.876735,
-  "score_before": 1360,
-  "score_after": 1360
  },
  {
   "function": "func_800EA940",
@@ -29507,15 +29472,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5ec4dfba2d9daff7c10d25393d6dee8e904b3998783a2722f6589d8db03b1e74"
  },
  {
-  "function": "renderEnvironmentOverlay",
-  "text": "Best revision 4a000cdb9f3a9ee79c23, score 1350 (94.1%). Fixed: all 8 stack-offset diffs by declaring sp18/sp19/sp1A/sp1B as u8 and changing func_80234648 prototype args 5,6 to u8*. Remaining diffs (~17 rows): (1) two extra `nop` after each `mfc1 $v1,$f2` before `bltzl`; (2) `var_s1=1` sits in `beqz $v1` delay slot instead of target's `bne $v0,$v1` delay slot / .L9530; (3) target's `bnel` chain (combined C1|C2 then sp18!=3) with a0=0/1 in delay slots vs ours `beqz`+jump-around from the `goto block_16` back-edge. Tried and REJECTED: removing/repositioning var_s1 assignments (1390), else-if chain split of C1 and C2 (2005), combined clean else-if without goto but with rearranged expression (2755, huge register spill), ternary round-up cast (1520), swapping condition order (2580). Do not repeat those.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795994211.507778,
-  "score_before": 1360,
-  "score_after": 1350,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:83a640e3af436fcc5a3196593a29e1a911a3ce302581c685dd449ea84ad64163"
- },
- {
   "function": "func_800DBE68",
   "text": "Best verified score 140 (98.3%, 86 insns vs 85 target), saved revision d66fb216b39d5da8dde2 (source: m2c scaffolding + __repair_inline + s32 var_a1). The previous session's claim of a byte-exact match under -O2 was NOT reproduced: sn-n64-272-0001 -O2 scores 1160 with the best source, 1290 with the earlier 145 source, 5755 with the m2c draft, and a clean C rewrite scores 4315 under -O1. Do not re-test -O2 without a new source shape. Remaining diff is purely register allocation: one extra `move $a1,$t1` after the D_8011ACC2 lhu shifts $t1/$t2/$t3/$t4 by one; target keeps var_a1 in $a1 and the constants -4/-2/0xFC in $t1/$t2/$t3. Automatic repair library has ~3000 prior trials on this function; most edits are neutral or worse.\nRemoving __repair_inline (330), pointer-helper variant (140, identical diff), updating var_a1 inside the loop instead of only var_v0 (290/400), clean C rewrite (4315), -O2 and -O1+schedule flag variants (1160/1290/5755), local-repair families (2385/820; one neutral 140).\nBest remains 140 (86 insns vs 85 target). All 9 remaining diff rows stem from the single inserted `move $a1,$t1` after `lhu $t1,%lo(D_8011ACC2)($at)`: target keeps var_a1 in $a1 and uses $t1/$t2/$t3 for -4/-2/0xFC, ours shifts every register by one. No tried edit changed that register-assignment decision.",
   "by": "opencode-hy4-flash-free-5",
@@ -31646,15 +31602,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:223d2b88f65bcb3a93089f5a8e4dc601b13dccd1239ab8fe18b92c3c71b41e5d"
  },
  {
-  "function": "renderEnvironmentOverlay",
-  "text": "Best 1180 (was 1350). Improvement: deleting the redundant leading `var_s1 = 1;` at the start of the cond1-true arm lets GCC sink the remaining assignment into the `bne a0,0x17` delay slot, which is where the target has it. Remaining differences: (1) two extra `nop` after `mfc1` in the two f64->s32 conversions (also shifts every later branch target by 8 bytes: target beqz $v1,0x184 vs ours 0x18c); (2) the var_a0 selection emits `beqz $v0,0x170` + `beql $v1,$v0,0x180` + extra `j` instead of the target's `bnel $v1,$zero,0x174` / `bnel $v0,$zero,0x174` / `bnel $v1,$v0,0x174` chain with `addu $a0,$zero,$zero` / `addiu $a0,$zero,1` delay slots; (3) missing `j .L9534` (with `move $s1,$v0` delay slot) after the func_800686B4 call and missing `addiu $s1,$zero,1` at .L9530. Tried and REJECTED: full flat `if/else if (A) /(B) /(sp18!=3)` chain (1835), negated-condition two-arm `var_s1=1` rewrite (2140), separate f64 temp declaration (no change), go-to block_16 label form (baseline). The whole command-emission half (after .L960C) matches.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796008867.301871,
-  "score_before": 2235,
-  "score_after": 1180,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:83a640e3af436fcc5a3196593a29e1a911a3ce302581c685dd449ea84ad64163"
- },
- {
   "function": "func_80055130",
   "text": "Score 100 (99% match, 111 target insns, candidate 110). Exactly one differing row: target has dead `sll $v1, $v0, 2` immediately after `lw $v0, 0x1F4($s0)` (~target instruction 97/98, right after `jal func_8004B210` / `addiu $a1,$sp,0x10`). Everything else (registers, stack slots, order) matches. The dead load is currently written as `*(volatile s32 *)((s8 *)arg0 + 0x1F4);` which emits the lw but GCC drops the shift. Tried and judged: `{s32 dead_idx = ... << 2;}` and `... * 4;` (both still score 100, shift dropped \u2014 same single-missing-sll diff); `volatile s32 dead_idx = ... << 2;` (score 111, 8 diffs); `*(volatile s32 *)... << 2;` (100, unchanged); `dead_idx = dead_idx;` (100, unchanged); try_local_repairs families adjacent_array_store_order (102), volatile_cast_unpin (200), repeated_index_argument (430) \u2014 all worse. Compiler experiments: gcc-2.7.2-kmc (300), sn-n64-272-0004 (260), 0006/970404 (1160/1560), gcc-2.8.1-pm-sn-as (1160), ido-7.1 (won't compile). sn-n64-272-0001 and -as0004 both score 100. ~100 prior compiles across 10 agents; no approach has recovered the sll.\nReplacing the dead volatile read with a shifted dead local (`<< 2`, `* 4`, volatile local, comma/cast variants); KMC and alternate SN64 compilers; try_local_repairs families volatile_cast_unpin / adjacent_array_store_order / repeated_index_argument.\nAll shifted-dead-local forms produced the identical single-missing-sll diff at score 100 (shift optimized away); volatile local gave score 111 with 8 diffs; all alternate compilers scored 260 or worse; all local-repair families scored worse. No candidate has emitted the target sll.",
   "by": "opencode-hy4-flash-free-7",
@@ -32543,15 +32490,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:0025876df2953b23931cb46e7c5c0791120e89d72e8d20c0bdde43a28b0f81bd"
  },
  {
-  "function": "renderEnvironmentOverlay",
-  "text": "Saved best 610 (was 1180), revision 90438400b9e3f5b807ef. Fixes that worked: (1) rewrite the var_a0 block as three direct calls `if (A||C) var_s1=func_800686B4(0,temp_a1); else if (sp18==3) call(0); else call(1);` \u2014 cross-jumping merges the call and sinks var_a0 materialization into branch delay slots, fixing the `or/beqz` inversion and sp18 comparison shape (1070 with default compiler); (2) automatic local repair branch_orientation swapped `sp18 != 3` to `sp18 == 3` with swapped call args, giving 610. Reverting that swap scores 870 under as0004 and 2744 under default \u2014 do not revert. Compiler finding: the target has NO nop after `mfc1 $v1,$f2`; default sn-n64-272-0001 emits one per f64->s32 conversion (shifting all later branch offsets by 8). sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float removes both nops and scores 410 on the exact saved C (try_compiler confirmed). suggest() refused it because 410 is not an exact match. Remaining diffs under as0004 (score 410): target `beqz $v1,0x184` vs ours `0x180` (4-byte shift), target `bnel $v1,$v0,0x174` vs ours `bne`, and target has `j 0x188; addiu $s1,$zero,1` after the call (var_s1=1 block placed after the call) while ours falls through. Rewriting the cond1-true arm to `if (A && temp_a0==0x17) goto block_9; var_s1=1;` scored 670 under as0004 (worse). Next step: find a source form that places the shared `var_s1 = 1` block AFTER the merged call (e.g. initialize var_s1 at declaration or restructure the cond1-true arm so GCC's block layout puts addiu $s1,1 at the join) while retaining `sp18 == 3` orientation; then verify with as0004.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796012580.978247,
-  "score_before": 1180,
-  "score_after": 610,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:83a640e3af436fcc5a3196593a29e1a911a3ce302581c685dd449ea84ad64163"
- },
- {
   "function": "func_80050B80",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 24; 10 differing rows (10 register; advisory).\nTarget: mflo $v1\nCandidate: mflo $v0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = subu $v0, $v0, $a1\n  = mult $v1, $v0\nr T: mflo $v1 | C: mflo $v0\n  = lui $a1, 0xff80\nr T: and $v0, $v1, $a1 | C: and $v1, $v0, $a1\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nScore-20 saved_best (rev 334781b921e373c10cd5) remains best; auto-released at 13/20 compiles. NEW finding this session: a different near-match scores 50 with a *pure regalloc* diff (10 rows) and correct beql target 0x88. Source: the goto-free if/else form with a volatile second read of y0 and SWAPPED addends: `result = *(volatile s32 *)((s8 *)arg0 + 4) + (product >> 8);` (keep `result = product & 0xFF800000; if (result == 0) goto block_6; if (result != 0xFF800000) {*(s32*)((s8*)&D_800B8450+4)=0x7FFF; return;}`). Reversing addend order to `(product >> 8) + *(volatile ...)` scores 250 (mask moves to $v0, result to $a1). At score 50 the only diff is product in $v0 instead of $v1 and the final sum in $v1 instead of $v0; if/else goto_forward_else variant e12c6ec01b9fdd080958 scores same 50. Next step: recover the score-50 source and swap product/result allocation (local declaration order, register keyword, extra use/lifetime of result) without disturbing the volatile y0 read. Other tried this session, all worse: OR/&& condition forms (2130/1175/430), named shifted local (635), mask operand swaps (no change), local repairs (475/1125/1165/70/730), 6 compiler profiles (0001 best at 20).",
   "by": "opencode-hy4-flash-free-3",
@@ -32612,15 +32550,6 @@
   "score_before": 3260,
   "score_after": 3260,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:e5c7a0b50d29e75cb78dad39b6fe18ff7f50ba3f92123c76e9fbf89f4a65a3bf"
- },
- {
-  "function": "renderEnvironmentOverlay",
-  "text": "Best 610 (gcc-kmc, revision 90438400b9e3f5b807ef); identical C scores 410 under sn-n64-272-0001-as0004. Under as0004 only ~4 rows differ: target `bnel $v1,$v0,0x174` vs ours `bne`, target-only `j func+0x188` and `addiu $s1,$zero,1` at 0x800E9530, beqz target 0x184 vs 0x180. Target flow: outer `if D==5` jumps to block_9 at 0x4A4; inner `(D_80100AC4==2)&((s16)a1==4)` false goes to 0x530 (`addiu s1,zero,1`, fall to 0x534); true -> `bne (s16)a0,0x17,0x534` with `addiu s1,zero,1` in delay slot, fallthrough into block_9; after jal func_800686B4 there is `j 0x534`. Saved best has no else on the inner condition so s1 is uninitialized there and both the s1=1 block and the post-call jump are absent. Tried: plain `else {var_s1=1;}` -> 1070 gcc / 870 as0004 (GCC hoists init and reorders outer region); explicit else+goto block_end label (compile error when patches not combined, no-op otherwise); branch_orientation swapping 0/1 call args -> 1070; `__builtin_expect(...,1/0)` -> 1945, this compiler links it as an external call `jal ?__builtin_expect`, so it is unavailable. search_flags: 13 KMC flag variants all 610, flags not the problem. as0004 rejects -mbranch-likely, -fbranch-likely, -mips4. Do NOT repeat those.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796012934.6450691,
-  "score_before": 610,
-  "score_after": 610,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:83a640e3af436fcc5a3196593a29e1a911a3ce302581c685dd449ea84ad64163"
  },
  {
   "function": "func_800841F0",
@@ -34183,15 +34112,6 @@
   "created_at": 1796020674.239041,
   "score_before": 13060,
   "score_after": 13060
- },
- {
-  "function": "renderEnvironmentOverlay",
-  "text": "Can't get closer with the project's compiler: target's bltzl/bnel and the j+addiu $s1,1 join block are assembler-level differences. Same C scores 610 under sn-n64-272-0001 but 410 under sn-n64-272-0001-as0004 (only ~4 rows remain); every other installed compiler scores >4000, and search_flags found no better flags. suggest() was rejected because as0004 is not an exact match. Tried and worse: var_s1=1 before outer if (1150), after inner if (1230), explicit else (as0004 420), ternary negative adjusts (920/1230, emitted bgezl/bgez instead of bltzl).",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796020692.186684,
-  "score_before": 610,
-  "score_after": 610,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:83a640e3af436fcc5a3196593a29e1a911a3ce302581c685dd449ea84ad64163"
  },
  {
   "function": "func_80231A00_code_8022EED0",
@@ -53065,5 +52985,85 @@
   "score_before": 360,
   "score_after": 360,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fc9499f954544a60a84be40eb06f75c3c63299ae55b7a5846bda4876c273daa0"
+ },
+ {
+  "function": "renderEnvironmentOverlay",
+  "text": "Unmatched, released for a difficult large function. Current candidate revision 020a95fe is my stub (score 19041) and should not be used; the saved best (1360, revision ad307848) is the m2c draft. Reason I can't get closer this session: the 231-instruction body is a display-list builder (pointer-bumped {w0,w1} command writes via *D_800AD1E4) that needs a full control-flow rebuild from assembly, which I did not do. Next step: rewrite from get_assembly page 0 (frame -0x30, saves $ra/$s1/$s2, out-params sp+0x18..0x1B to func_80234648, then the clip blocks at D_800CDEA0/A8 with bltzl +0x1F and srl 5, then the sp18/sp19/D_80100AC4 if-chain). Compile the control flow before touching registers.",
+  "by": "claude-haiku-5",
+  "created_at": 1795915662.023479,
+  "score_before": 19041,
+  "score_after": 19041,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:83a640e3af436fcc5a3196593a29e1a911a3ce302581c685dd449ea84ad64163"
+ },
+ {
+  "function": "renderEnvironmentOverlay",
+  "text": "Releasing: no match this session. Best remains 1360 (saved m2c draft, revision ad307848). Both of my variants are worse (7594 and 7597). The frame is 0x38 against the target's 0x30, and the call-argument slots (0x18..0x1b) are off. Fixing the locals layout needs a full control-flow rebuild from assembly, which I did not finish. Next step: start from the saved best draft, not the candidate here, and fix the locals declaration order to get a 0x30 frame before touching control flow.",
+  "by": "claude-haiku-8",
+  "created_at": 1795941473.8027,
+  "score_before": 1360,
+  "score_after": 1360,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:83a640e3af436fcc5a3196593a29e1a911a3ce302581c685dd449ea84ad64163"
+ },
+ {
+  "function": "renderEnvironmentOverlay",
+  "text": "Not matched; best stays 1360 (94.1%, saved m2c-based revision ad3078480d1e93cda76a). Tried this claim, none improved: (a) `u8 sp1A` instead of `s32` (frame moved, score unchanged); (b) moving the volatile sp1B declaration first (no change). Remaining diff: stack slots are off by one (target sp18..sp1B at 0x18..0x1b, ours shifted), and control flow differs: target uses `bnel` short-circuit for the `D_80100AC4 == 2 && temp_a1 == 4` test, ours uses `beqz/beql` with `addiu $s1,1` placed after the branch. Next step: keep the saved best and rewrite only the first `if` (lines ~54-56) as nested ifs with `var_s1 = 1` set before the inner test, to get the `bnel` pair; then fix the 0x18 slot via a single extra local.",
+  "by": "claude-haiku-7",
+  "created_at": 1795942464.4531462,
+  "score_before": 1360,
+  "score_after": 1360,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:83a640e3af436fcc5a3196593a29e1a911a3ce302581c685dd449ea84ad64163"
+ },
+ {
+  "function": "renderEnvironmentOverlay",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled this session. Prior notes: saved best 1360 (94.1%) at revision ad3078480d1e93cda76a is the m2c-shaped draft; current candidate variants scored 7594/7597 (worse). Remaining: frame 0x38 vs target 0x30, call-argument slots 0x18..0x1b off by one, and the D_800AD1E4 command-buffer blocks are emitted in a different order than the target. Next step: start from the saved best (get_candidate base=saved_best), reduce the locals to sp18/sp19/sp1A/sp1B plus temps, and compare the frame size first before touching control flow.",
+  "by": "claude-haiku-2",
+  "created_at": 1795943542.876735,
+  "score_before": 1360,
+  "score_after": 1360
+ },
+ {
+  "function": "renderEnvironmentOverlay",
+  "text": "Best revision 4a000cdb9f3a9ee79c23, score 1350 (94.1%). Fixed: all 8 stack-offset diffs by declaring sp18/sp19/sp1A/sp1B as u8 and changing func_80234648 prototype args 5,6 to u8*. Remaining diffs (~17 rows): (1) two extra `nop` after each `mfc1 $v1,$f2` before `bltzl`; (2) `var_s1=1` sits in `beqz $v1` delay slot instead of target's `bne $v0,$v1` delay slot / .L9530; (3) target's `bnel` chain (combined C1|C2 then sp18!=3) with a0=0/1 in delay slots vs ours `beqz`+jump-around from the `goto block_16` back-edge. Tried and REJECTED: removing/repositioning var_s1 assignments (1390), else-if chain split of C1 and C2 (2005), combined clean else-if without goto but with rearranged expression (2755, huge register spill), ternary round-up cast (1520), swapping condition order (2580). Do not repeat those.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795994211.507778,
+  "score_before": 1360,
+  "score_after": 1350,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:83a640e3af436fcc5a3196593a29e1a911a3ce302581c685dd449ea84ad64163"
+ },
+ {
+  "function": "renderEnvironmentOverlay",
+  "text": "Best 1180 (was 1350). Improvement: deleting the redundant leading `var_s1 = 1;` at the start of the cond1-true arm lets GCC sink the remaining assignment into the `bne a0,0x17` delay slot, which is where the target has it. Remaining differences: (1) two extra `nop` after `mfc1` in the two f64->s32 conversions (also shifts every later branch target by 8 bytes: target beqz $v1,0x184 vs ours 0x18c); (2) the var_a0 selection emits `beqz $v0,0x170` + `beql $v1,$v0,0x180` + extra `j` instead of the target's `bnel $v1,$zero,0x174` / `bnel $v0,$zero,0x174` / `bnel $v1,$v0,0x174` chain with `addu $a0,$zero,$zero` / `addiu $a0,$zero,1` delay slots; (3) missing `j .L9534` (with `move $s1,$v0` delay slot) after the func_800686B4 call and missing `addiu $s1,$zero,1` at .L9530. Tried and REJECTED: full flat `if/else if (A) /(B) /(sp18!=3)` chain (1835), negated-condition two-arm `var_s1=1` rewrite (2140), separate f64 temp declaration (no change), go-to block_16 label form (baseline). The whole command-emission half (after .L960C) matches.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796008867.301871,
+  "score_before": 2235,
+  "score_after": 1180,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:83a640e3af436fcc5a3196593a29e1a911a3ce302581c685dd449ea84ad64163"
+ },
+ {
+  "function": "renderEnvironmentOverlay",
+  "text": "Saved best 610 (was 1180), revision 90438400b9e3f5b807ef. Fixes that worked: (1) rewrite the var_a0 block as three direct calls `if (A||C) var_s1=func_800686B4(0,temp_a1); else if (sp18==3) call(0); else call(1);` \u2014 cross-jumping merges the call and sinks var_a0 materialization into branch delay slots, fixing the `or/beqz` inversion and sp18 comparison shape (1070 with default compiler); (2) automatic local repair branch_orientation swapped `sp18 != 3` to `sp18 == 3` with swapped call args, giving 610. Reverting that swap scores 870 under as0004 and 2744 under default \u2014 do not revert. Compiler finding: the target has NO nop after `mfc1 $v1,$f2`; default sn-n64-272-0001 emits one per f64->s32 conversion (shifting all later branch offsets by 8). sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float removes both nops and scores 410 on the exact saved C (try_compiler confirmed). suggest() refused it because 410 is not an exact match. Remaining diffs under as0004 (score 410): target `beqz $v1,0x184` vs ours `0x180` (4-byte shift), target `bnel $v1,$v0,0x174` vs ours `bne`, and target has `j 0x188; addiu $s1,$zero,1` after the call (var_s1=1 block placed after the call) while ours falls through. Rewriting the cond1-true arm to `if (A && temp_a0==0x17) goto block_9; var_s1=1;` scored 670 under as0004 (worse). Next step: find a source form that places the shared `var_s1 = 1` block AFTER the merged call (e.g. initialize var_s1 at declaration or restructure the cond1-true arm so GCC's block layout puts addiu $s1,1 at the join) while retaining `sp18 == 3` orientation; then verify with as0004.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796012580.978247,
+  "score_before": 1180,
+  "score_after": 610,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:83a640e3af436fcc5a3196593a29e1a911a3ce302581c685dd449ea84ad64163"
+ },
+ {
+  "function": "renderEnvironmentOverlay",
+  "text": "Best 610 (gcc-kmc, revision 90438400b9e3f5b807ef); identical C scores 410 under sn-n64-272-0001-as0004. Under as0004 only ~4 rows differ: target `bnel $v1,$v0,0x174` vs ours `bne`, target-only `j func+0x188` and `addiu $s1,$zero,1` at 0x800E9530, beqz target 0x184 vs 0x180. Target flow: outer `if D==5` jumps to block_9 at 0x4A4; inner `(D_80100AC4==2)&((s16)a1==4)` false goes to 0x530 (`addiu s1,zero,1`, fall to 0x534); true -> `bne (s16)a0,0x17,0x534` with `addiu s1,zero,1` in delay slot, fallthrough into block_9; after jal func_800686B4 there is `j 0x534`. Saved best has no else on the inner condition so s1 is uninitialized there and both the s1=1 block and the post-call jump are absent. Tried: plain `else {var_s1=1;}` -> 1070 gcc / 870 as0004 (GCC hoists init and reorders outer region); explicit else+goto block_end label (compile error when patches not combined, no-op otherwise); branch_orientation swapping 0/1 call args -> 1070; `__builtin_expect(...,1/0)` -> 1945, this compiler links it as an external call `jal ?__builtin_expect`, so it is unavailable. search_flags: 13 KMC flag variants all 610, flags not the problem. as0004 rejects -mbranch-likely, -fbranch-likely, -mips4. Do NOT repeat those.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796012934.6450691,
+  "score_before": 610,
+  "score_after": 610,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:83a640e3af436fcc5a3196593a29e1a911a3ce302581c685dd449ea84ad64163"
+ },
+ {
+  "function": "renderEnvironmentOverlay",
+  "text": "Can't get closer with the project's compiler: target's bltzl/bnel and the j+addiu $s1,1 join block are assembler-level differences. Same C scores 610 under sn-n64-272-0001 but 410 under sn-n64-272-0001-as0004 (only ~4 rows remain); every other installed compiler scores >4000, and search_flags found no better flags. suggest() was rejected because as0004 is not an exact match. Tried and worse: var_s1=1 before outer if (1150), after inner if (1230), explicit else (as0004 420), ternary negative adjusts (920/1230, emitted bgezl/bgez instead of bltzl).",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796020692.186684,
+  "score_before": 610,
+  "score_after": 610,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:83a640e3af436fcc5a3196593a29e1a911a3ce302581c685dd449ea84ad64163"
  }
 ]
