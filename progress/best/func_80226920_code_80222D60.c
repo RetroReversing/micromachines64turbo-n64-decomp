@@ -29,7 +29,7 @@ void setHudText(s32, s32, s32); /* matched callee */
 s32 getHudString(s16); /* matched callee */
 void initCenteredHudPanel(void *, s32, s8, s8, u8, u8, s32, s32, s32, s32); /* matched callee */
 M2C_UNK startMenuAnim(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32); /* extern */
-s32 func_800683A0(s8 *);                            /* extern */
+s32 getFreePadButtons(s8 *);                            /* extern */
 M2C_UNK startMenuTransition(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK buildSelectableSlotList();              /* extern */
 s32 readMenuPadInput();                  /* extern */
@@ -103,7 +103,7 @@ s32 func_80226920_code_80222D60(void) {
     if (menuReadAllPads != 0) {
         var_s1 = getPadHeldButtons();
     } else {
-        var_s1 = func_800683A0(&playerCarIndex);
+        var_s1 = getFreePadButtons(&playerCarIndex);
     }
     if ((u32) (D_800BBE09 - 6) >= 2U) {
         var_s2 = drawRaceStandings();
