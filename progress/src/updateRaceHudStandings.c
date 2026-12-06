@@ -2,7 +2,7 @@
 
 s32 sortRaceStandings();                            /* extern */
 s32 func_8005901C();                      /* extern */
-s32 func_80059118();                            /* extern */
+s32 sortRaceObjectsByOrder();                            /* extern */
 s32 getRaceResultValue(void);                          /* extern */
 s32 setGroupSlotBits(void *, u8, u8, s32);         /* extern */
 s32 checkPlayerRaceResult(s32 *);             /* extern */
@@ -35,7 +35,7 @@ void *__repair_phase_temp_a0;
     void *var_s0_2;
 
     if (D_8009328E != 0) {
-        func_80059118();
+        sortRaceObjectsByOrder();
         (*(s8 *)((char *)(gameState) + 0x2962)) = (s8) ((u8) (*(u8 *)((char *)(gameState) + 0x298A)) >> 1);
         goto block_13;
     }

@@ -12,6 +12,6 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 func_80058EE0(void *arg0, void *arg1) {
+s32 compareRaceObjectOrder(void *arg0, void *arg1) {
     return M2C_FIELD(arg0, u8 *, 8) - M2C_FIELD(arg1, u8 *, 8);
 }
