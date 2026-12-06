@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void scaleVec3f(s16 arg0, void *arg1, void *arg2) {
-    f32 temp_fv1;
+/* Scales a float 3-vector by the given factor and stores the three results as truncated 16-bit integers. */ void scaleVec3f(s16 scale, void *srcVec, void *dstVec) {
+    f32 scaleF;
 
-    temp_fv1 = (f32) arg0;
-    M2C_FIELD(arg2, s16 *, 0) = (s16) (s32) (temp_fv1 * M2C_FIELD(arg1, f32 *, 0));
-    M2C_FIELD(arg2, s16 *, 2) = (s16) (s32) (temp_fv1 * M2C_FIELD(arg1, f32 *, 4));
-    M2C_FIELD(arg2, s16 *, 4) = (s16) (s32) (temp_fv1 * M2C_FIELD(arg1, f32 *, 8));
+    scaleF = (f32) scale;
+    M2C_FIELD(dstVec, s16 *, 0) = (s16) (s32) (scaleF * M2C_FIELD(srcVec, f32 *, 0));
+    M2C_FIELD(dstVec, s16 *, 2) = (s16) (s32) (scaleF * M2C_FIELD(srcVec, f32 *, 4));
+    M2C_FIELD(dstVec, s16 *, 4) = (s16) (s32) (scaleF * M2C_FIELD(srcVec, f32 *, 8));
 }
