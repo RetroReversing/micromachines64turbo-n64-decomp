@@ -31,39 +31,39 @@ extern s32 rightRacerNode;
 extern char D_E0B4530[];
 extern char D_E0B4880[];
 
-void func_8006BF38(void) {
-    s32 var_s3;
-    void *temp_s0;
-    void *var_s2;
+/* Walks the collision node list and sets up each racer slot (the human and AI racers, by node type), then places the left and right racer nodes. */ void setupRacerSlotsFromNodes(void) {
+    s32 aiCount;
+    void *slot;
+    void *node;
 
     racerSlotNext = 0;
-    var_s3 = 0;
+    aiCount = 0;
     func_8006A83C();
-    var_s2 = collisionNodeList;
-    if (var_s2 != NULL) {
+    node = collisionNodeList;
+    if (node != NULL) {
         do {
-            if (M2C_FIELD(var_s2, s32 *, 0x10) == 3) {
-                leftRacerNode = var_s2;
+            if (M2C_FIELD(node, s32 *, 0x10) == 3) {
+                leftRacerNode = node;
             }
-            if (M2C_FIELD(var_s2, s32 *, 0x10) == 0x2C) {
+            if (M2C_FIELD(node, s32 *, 0x10) == 0x2C) {
                 initRacerSlotEntries((racerSlotNext * 0x4D0) + racerSlots, M2C_FIELD(nodeDataTable, s32 *, 0xB0), 0, 2);
                 setRacerSlotData((racerSlotNext * 0x4D0) + racerSlots, D_E0B4880, 1);
                 D_800BE257 = racerSlotNext;
                 D_800BE256 = 1;
-                M2C_FIELD(var_s2, u8 *, 0x74) = (u8) racerSlotNext;
+                M2C_FIELD(node, u8 *, 0x74) = (u8) racerSlotNext;
                 racerSlotNext += 1;
             }
-            if (M2C_FIELD(var_s2, s32 *, 0x10) == 0x18) {
-                temp_s0 = (var_s3 * 0x4D0) + D_800BEFD0;
-                initRacerSlotEntries(temp_s0, M2C_FIELD(nodeDataTable, s32 *, 0x60), 0, 2);
-                setRacerSlotData(temp_s0, D_E0B4530, 0);
-                M2C_FIELD(var_s2, u8 *, 0x74) = (u8) (var_s3 - 0x1A);
-                *(racerSlotUsed + var_s3) = 1;
-                *(s32 *)(racerSlotNodes + (var_s3 * 4)) = var_s2;
-                var_s3 += 1;
+            if (M2C_FIELD(node, s32 *, 0x10) == 0x18) {
+                slot = (aiCount * 0x4D0) + D_800BEFD0;
+                initRacerSlotEntries(slot, M2C_FIELD(nodeDataTable, s32 *, 0x60), 0, 2);
+                setRacerSlotData(slot, D_E0B4530, 0);
+                M2C_FIELD(node, u8 *, 0x74) = (u8) (aiCount - 0x1A);
+                *(racerSlotUsed + aiCount) = 1;
+                *(s32 *)(racerSlotNodes + (aiCount * 4)) = node;
+                aiCount += 1;
             }
-            var_s2 = M2C_FIELD(var_s2, s32 **, 0x20);
-        } while (var_s2 != NULL);
+            node = M2C_FIELD(node, s32 **, 0x20);
+        } while (node != NULL);
     }
     if (leftRacerNode != NULL) {
         func_800D88E8(leftRacerNode, 0xA, -0x64);

@@ -7,7 +7,7 @@ s32 initializeTrackObjects();
 s32 spawnRacerNodes();
 s32 initRacerSlots();
 s32 func_8006BE2C();
-s32 func_8006BF38();
+s32 setupRacerSlotsFromNodes();
 s32 func_8006C15C();
 s32 collectRacerNodes();
 s32 func_8006C668();
@@ -71,7 +71,7 @@ void func_8006C87C(s32 arg0) {
         initRacerSlots();
         return;
     case 0x21:
-        func_8006BF38();
+        setupRacerSlotsFromNodes();
         return;
     case 0x22:
         func_8006C15C();
