@@ -22,58 +22,60 @@ s32 osGetThreadPri(M2C_UNK);                         /* extern */
 M2C_UNK osSetEventMesg(M2C_UNK, M2C_UNK *, M2C_UNK); /* extern */
 M2C_UNK osSetThreadPri(M2C_UNK, s32);                /* extern */
 M2C_UNK osStartThread(M2C_UNK *);                   /* extern */
-extern s32 D_8009A2C0;
-extern M2C_UNK *D_8009A2C4;
-extern M2C_UNK *D_8009A2C8;
-extern M2C_UNK *D_8009A2CC;
-extern M2C_UNK *D_8009A2D0;
-extern M2C_UNK *D_8009A2D4;
-extern M2C_UNK *D_8009A2D8;
-extern s32 D_8009A2F0;
-extern M2C_UNK D_800C5540;
-extern M2C_UNK D_800C66F0;
-extern M2C_UNK D_800C6708;
-extern M2C_UNK D_800C6810;
+extern s32 piDevMgrActive;
+extern M2C_UNK *piDevMgrThread;
+extern M2C_UNK *piDevMgrCmdQueue;
+extern M2C_UNK *piDevMgrEvtQueue;
+extern M2C_UNK *piDevMgrAccessQueue;
+extern M2C_UNK *piDevMgrDma;
+extern M2C_UNK *piDevMgrEdma;
+extern s32 piThreadStack;
+extern M2C_UNK piThread;
+extern M2C_UNK piEventQueue;
+extern M2C_UNK piEventMsgBuf;
+extern M2C_UNK piAccessQueue;
 extern M2C_UNK __osDevMgrMain;
 extern M2C_UNK func_800778B0;
 extern M2C_UNK osEPiRawStartDma;
 
-void func_80077650(s32 arg0, M2C_UNK *arg1, M2C_UNK *arg2, M2C_UNK arg3) {
-    M2C_UNK *__base_D_800C66F0;
-    s32 *__base_D_8009A2C0;
-    s32 temp_v0;
-    s32 temp_v0_2;
-    s32 var_s2;
+/* Initializes the PI device manager once: creates its command and event queues, starts the
+ * device manager thread at the given priority, and temporarily raises the caller's priority. */
+void osCreatePiManager(s32 priority, M2C_UNK *cmdQueue, M2C_UNK *cmdBuf, M2C_UNK cmdMsgCount) {
+    M2C_UNK *eventQueue;
+    s32 *devMgrActive;
+    s32 prevPriority;
+    s32 savedInt;
+    s32 restorePriority;
 
-    __base_D_8009A2C0 = &D_8009A2C0;
-    if ((*__base_D_8009A2C0) == 0) {
+    devMgrActive = &piDevMgrActive;
+    if ((*devMgrActive) == 0) {
         piCaptureBusTiming();
-        osCreateMesgQueue(arg1, arg2, arg3);
-        __base_D_800C66F0 = &D_800C66F0;
-        do { osCreateMesgQueue(__base_D_800C66F0, &D_800C6708, 1); } while (0);
-        if (D_8009A2F0 == 0) {
+        osCreateMesgQueue(cmdQueue, cmdBuf, cmdMsgCount);
+        eventQueue = &piEventQueue;
+        do { osCreateMesgQueue(eventQueue, &piEventMsgBuf, 1); } while (0);
+        if (piThreadStack == 0) {
             func_80077D40();
         }
-        osSetEventMesg(8, __base_D_800C66F0, 0x22222222);
-        var_s2 = -1;
-        temp_v0 = osGetThreadPri(0);
-        if (temp_v0 < arg0) {
-            var_s2 = temp_v0;
-            osSetThreadPri(0, arg0);
+        osSetEventMesg(8, eventQueue, 0x22222222);
+        restorePriority = -1;
+        prevPriority = osGetThreadPri(0);
+        if (prevPriority < priority) {
+            restorePriority = prevPriority;
+            osSetThreadPri(0, priority);
         }
-        temp_v0_2 = __osDisableInt();
-        (*__base_D_8009A2C0) = 1;
-        D_8009A2D0 = &D_800C6810;
-        D_8009A2D4 = &func_800778B0;
-        D_8009A2CC = __base_D_800C66F0;
-        D_8009A2C4 = &D_800C5540;
-        D_8009A2C8 = arg1;
-        D_8009A2D8 = &osEPiRawStartDma;
-        osCreateThread(&D_800C5540, 0, &__osDevMgrMain, __base_D_8009A2C0, (M2C_UNK *)((char *)&D_8009A2F0 + 0x2C400), arg0);
-        do { osStartThread(&D_800C5540);
-        __osRestoreInt(temp_v0_2); } while (0);
-        if (var_s2 != -1) {
-            osSetThreadPri(0, var_s2);
+        savedInt = __osDisableInt();
+        (*devMgrActive) = 1;
+        piDevMgrAccessQueue = &piAccessQueue;
+        piDevMgrDma = &func_800778B0;
+        piDevMgrEvtQueue = eventQueue;
+        piDevMgrThread = &piThread;
+        piDevMgrCmdQueue = cmdQueue;
+        piDevMgrEdma = &osEPiRawStartDma;
+        osCreateThread(&piThread, 0, &__osDevMgrMain, devMgrActive, (M2C_UNK *)((char *)&piThreadStack + 0x2C400), priority);
+        do { osStartThread(&piThread);
+        __osRestoreInt(savedInt); } while (0);
+        if (restorePriority != -1) {
+            osSetThreadPri(0, restorePriority);
         }
     }
 }
