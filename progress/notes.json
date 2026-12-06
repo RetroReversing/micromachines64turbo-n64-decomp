@@ -6665,14 +6665,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:12bc2fb9ba4b762d37825399c152870bbfdf858b4109e63bdefcf58f32eb599f"
  },
  {
-  "function": "updateSelectMenuEntries",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Machine draft is messy (goto/do-while(0) shapes, mixed globals D_80096A0C and D_80247B0C/B10/B14 with negative offsets); the draft's loop-index shape needs a fresh read of the assembly before any compile.",
-  "by": "claude-haiku-8",
-  "created_at": 1795913417.6526668,
-  "score_before": 1410,
-  "score_after": 1410
- },
- {
   "function": "decodeFullWidthText",
   "text": "Not matched. Two hand rewrites scored 2945 and 2655, both worse than the saved best of 1970 (the m2c draft). The target is a 65-insn Shift-JIS-to-ASCII string loop: it scans for the 0x8169 pair from arg0, then reads 2-byte big-endian characters with byte-wise pointer steps (addiu a0,1 per byte, lbu/sll/or), and maps the 0x829F..0x82B8 range and the 0x824F..0x8258 range by subtracting 0xE1, with 0x8144/0x8149 mapped to '.' (0x2E), else '?' (0x3F). The loop ends on 0x816A, then writes a NUL. Next step: start from the saved m2c draft, not my rewrites, and fix the pointer step (1-byte increments, with the read done at a0 and a0+1 before the addiu) and the branch order before touching the arithmetic.",
   "by": "claude-haiku-1",
@@ -12992,15 +12984,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4b6c33ec014fa993bba699cebdc80c523e86acdb642610b10092953296b92c1e"
  },
  {
-  "function": "updateSelectMenuEntries",
-  "text": "Stopping: three clean loop variants (scores 2416, 2621, 2916) all get a 0x20 frame with five saved regs; the target has 0x28 frame and six saved regs (ra,s4..s0). The clean C structure is recorded in the earlier notes; the remaining blocker is keeping the constant 1 in $s4 and recomputing 12*i in the second block. Next step: try a u8 held constant that is used in both branches, and a separate offset variable for the second table lookup.",
-  "by": "claude-haiku-4",
-  "created_at": 1795922525.137648,
-  "score_before": 2416,
-  "score_after": 2416,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e78251bf819a8fe772be0a4be67ac92f857fa5205cdf33e8758dd8aa26c0fcbc"
- },
- {
   "function": "setRaceStatusText",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this claim: the handoff from two prior agents says the blocker is structural. The target loads the switch jump table from the named symbol D_800CE670 (`lui $at,%hi(D_800CE670)`), but this compiler emits an anonymous .rdata table, so the link reports a relocation mismatch that no C source change fixes. The outer branch shape also differs (target beqz + delay-slot move + j, candidate bnel). Next step: find a source form that makes GCC emit the switch table as a named external (e.g. a file-scope table declared against D_800CE670), or confirm with compiler_experiments that the table relocation can't match, then report it to the user.",
   "by": "claude-haiku-8",
@@ -14877,15 +14860,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:efa47c06b000cee899150927506d37daaebcf686c652c7c5844230acda1bd674"
  },
  {
-  "function": "updateSelectMenuEntries",
-  "text": "Releasing early at low effort: saved best 1000 (86.3%) and the handoff draft recompiles to the same 1000 with no new information. The diff is control-flow shaped (the loop's `i*2` entry is folded to `move $v0,$zero`, and the second branch's `sll` delay slot is missing), which needs a restructuring of the loop index that I did not get to. Next step: keep `i` in a register across the first branch (write `v = i * 2` inside the else path so the fold on i=0 cannot happen) and recheck the bnez offset.",
-  "by": "claude-haiku-3",
-  "created_at": 1795932317.973386,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e78251bf819a8fe772be0a4be67ac92f857fa5205cdf33e8758dd8aa26c0fcbc"
- },
- {
   "function": "func_802388E0_code_8022EED0",
   "text": "Clean if/else-if rewrite (classifier chain on (u8)(c-K) < N, returns 0 for out-of-range, table lookup via D_80247A4C when v1!=0, else D_80247A40/D_80247A42 with a2*4 offset) scores 1675 under the default profile, worse than saved best 790. Both s32 arg copy and plain arg0 give 1675 with identical diff. Remaining diff: target copies arg0 into $a1 and uses $a0 as scratch for the range tests; the compiler puts the range value in $v0 and v1 is the class. Next step: try_local_repairs on the 790 permuter draft (saved best), or try the clean version under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g as the earlier note suggests.",
   "by": "claude-haiku-1",
@@ -15524,15 +15498,6 @@
   "created_at": 1795933264.499531,
   "score_before": 3385,
   "score_after": 3385
- },
- {
-  "function": "updateSelectMenuEntries",
-  "text": "Saved best 1000 (86.3%) at revision 00ae6be7cdfe99c262c0, the same source as the handoff. Recompiled: no change. The target keeps v = i*2 as a runtime sll before the loop label (with i in $s1, zeroed by addu), but our C folds it to move $v0,$zero because i is constant 0 on entry. Other diffs: s4 holds the constant 1 (we use the literal), and the second block recomputes 12*i via the same addu/sll.\nRecompiled the saved draft unchanged.\nScore 1000, no change; constant folding of v = i*2 at entry is the visible diff.",
-  "by": "claude-haiku-2",
-  "created_at": 1795933298.7931142,
-  "score_before": 1000,
-  "score_after": 1000,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e78251bf819a8fe772be0a4be67ac92f857fa5205cdf33e8758dd8aa26c0fcbc"
  },
  {
   "function": "spawnTrackMarkerNode",
@@ -17456,15 +17421,6 @@
   "score_before": 2730,
   "score_after": 1510,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c3750dab636249166b7f206b3fd53bd058a62831064c6a3ed54be33896211c2a"
- },
- {
-  "function": "updateSelectMenuEntries",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 24; 10 differing rows (10 register; advisory).\nTarget: lui $v0, 0x8009\nCandidate: lui $v1, 0x8009\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = beqz $v0, 0x80\n  = sll $v0, $s1, 1\nr T: lui $v0, 0x8009 | C: lui $v1, 0x8009\nr T: lw $v0, 0x6a0c($v0) | C: lw $v1, 0x6a0c($v1)\n  = lui $at, 0x8024\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest score 50, 10 register-only diffs. Target: base (D_80096A0C) in $v0, index lbu (D_80247B0C[off]) in $v1; candidate has them swapped ($v1/$v0) in both store blocks. greg dump on rev 33666091caabd6552374: pseudo 76 (base, 16 refs/10 live, priority 6.4) allocated $v1; pseudo 75 (i*2 temp, 8 refs/4 live, priority 6.0) has hard preference reg 2 and takes $v0. The delay-slot `sll $v0,$s1,1` keeps pseudo 75 live across the branch, so base cannot reuse v0. Tried with NO change (identical 10 reg diffs): (a) else arm `off = i*12` instead of `v=i*2; off=(v+i)*4`; (b) named `u8 idx` temp for the lbu then `base += idx`. Do not repeat those. Next step (untested): use a typed struct array `typedef struct { u8 f0; u8 pad[3]; s32 f4; s32 f8; } Ent; extern Ent D_80247B0C[];` with `D_80247B0C[i].f0/.f4/.f8` to change pseudo creation order; also try repair families call_run_weight_scope / dead_local_stage / pointer_integer_phase_union named in get_search_brief.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795939276.355039,
-  "score_before": 50,
-  "score_after": 50,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e78251bf819a8fe772be0a4be67ac92f857fa5205cdf33e8758dd8aa26c0fcbc"
  },
  {
   "function": "loadRaceScene",
@@ -55400,5 +55356,49 @@
   "score_before": 7120,
   "score_after": 6175,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:fad7f2488c16a744e4692cc01712d18533ba901104af462b19e85afd392b98a4"
+ },
+ {
+  "function": "updateSelectMenuEntries",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. Machine draft is messy (goto/do-while(0) shapes, mixed globals D_80096A0C and D_80247B0C/B10/B14 with negative offsets); the draft's loop-index shape needs a fresh read of the assembly before any compile.",
+  "by": "claude-haiku-8",
+  "created_at": 1795913417.6526668,
+  "score_before": 1410,
+  "score_after": 1410
+ },
+ {
+  "function": "updateSelectMenuEntries",
+  "text": "Stopping: three clean loop variants (scores 2416, 2621, 2916) all get a 0x20 frame with five saved regs; the target has 0x28 frame and six saved regs (ra,s4..s0). The clean C structure is recorded in the earlier notes; the remaining blocker is keeping the constant 1 in $s4 and recomputing 12*i in the second block. Next step: try a u8 held constant that is used in both branches, and a separate offset variable for the second table lookup.",
+  "by": "claude-haiku-4",
+  "created_at": 1795922525.137648,
+  "score_before": 2416,
+  "score_after": 2416,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e78251bf819a8fe772be0a4be67ac92f857fa5205cdf33e8758dd8aa26c0fcbc"
+ },
+ {
+  "function": "updateSelectMenuEntries",
+  "text": "Releasing early at low effort: saved best 1000 (86.3%) and the handoff draft recompiles to the same 1000 with no new information. The diff is control-flow shaped (the loop's `i*2` entry is folded to `move $v0,$zero`, and the second branch's `sll` delay slot is missing), which needs a restructuring of the loop index that I did not get to. Next step: keep `i` in a register across the first branch (write `v = i * 2` inside the else path so the fold on i=0 cannot happen) and recheck the bnez offset.",
+  "by": "claude-haiku-3",
+  "created_at": 1795932317.973386,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e78251bf819a8fe772be0a4be67ac92f857fa5205cdf33e8758dd8aa26c0fcbc"
+ },
+ {
+  "function": "updateSelectMenuEntries",
+  "text": "Saved best 1000 (86.3%) at revision 00ae6be7cdfe99c262c0, the same source as the handoff. Recompiled: no change. The target keeps v = i*2 as a runtime sll before the loop label (with i in $s1, zeroed by addu), but our C folds it to move $v0,$zero because i is constant 0 on entry. Other diffs: s4 holds the constant 1 (we use the literal), and the second block recomputes 12*i via the same addu/sll.\nRecompiled the saved draft unchanged.\nScore 1000, no change; constant folding of v = i*2 at entry is the visible diff.",
+  "by": "claude-haiku-2",
+  "created_at": 1795933298.7931142,
+  "score_before": 1000,
+  "score_after": 1000,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e78251bf819a8fe772be0a4be67ac92f857fa5205cdf33e8758dd8aa26c0fcbc"
+ },
+ {
+  "function": "updateSelectMenuEntries",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: register allocation; first differing row 24; 10 differing rows (10 register; advisory).\nTarget: lui $v0, 0x8009\nCandidate: lui $v1, 0x8009\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = beqz $v0, 0x80\n  = sll $v0, $s1, 1\nr T: lui $v0, 0x8009 | C: lui $v1, 0x8009\nr T: lw $v0, 0x6a0c($v0) | C: lw $v1, 0x6a0c($v1)\n  = lui $at, 0x8024\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest score 50, 10 register-only diffs. Target: base (D_80096A0C) in $v0, index lbu (D_80247B0C[off]) in $v1; candidate has them swapped ($v1/$v0) in both store blocks. greg dump on rev 33666091caabd6552374: pseudo 76 (base, 16 refs/10 live, priority 6.4) allocated $v1; pseudo 75 (i*2 temp, 8 refs/4 live, priority 6.0) has hard preference reg 2 and takes $v0. The delay-slot `sll $v0,$s1,1` keeps pseudo 75 live across the branch, so base cannot reuse v0. Tried with NO change (identical 10 reg diffs): (a) else arm `off = i*12` instead of `v=i*2; off=(v+i)*4`; (b) named `u8 idx` temp for the lbu then `base += idx`. Do not repeat those. Next step (untested): use a typed struct array `typedef struct { u8 f0; u8 pad[3]; s32 f4; s32 f8; } Ent; extern Ent D_80247B0C[];` with `D_80247B0C[i].f0/.f4/.f8` to change pseudo creation order; also try repair families call_run_weight_scope / dead_local_stage / pointer_integer_phase_union named in get_search_brief.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795939276.355039,
+  "score_before": 50,
+  "score_after": 50,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e78251bf819a8fe772be0a4be67ac92f857fa5205cdf33e8758dd8aa26c0fcbc"
  }
 ]
