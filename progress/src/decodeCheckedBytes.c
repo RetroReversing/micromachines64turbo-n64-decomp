@@ -14,58 +14,55 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK packNibblePair(s32, s32, u8 *);              /* extern */
 
-/* Unpacks byteCount bytes from character pairs into outBytes and checks their sum against the leading checksum byte; returns byteCount if it matches, 0 if not. */
-s32 decodeCheckedBytes(void *codeChars, u16 byteCount, u8 *outBytes) {
-    u8 packed;
-    u8 checksum;
-    s32 remaining;
-    s32 srcOffset;
-    s32 outIndex;
-    s32 runLen;
-    s32 i;
-    s32 flag;
-    s32 sum;
-    s32 sepTemp;
-    s32 result;
-    void *pair;
+s32 decodeCheckedBytes(void *arg0, u16 arg1, u8 *arg2) {
+    u8 sp10;
+    u8 expect;
+    s32 temp_v0_2;
+    s32 var_s0;
+    s32 var_s0_2;
+    s32 var_s1;
+    s32 var_s2;
+    s32 var_s3;
+    s32 var_s4;
+    s32 var_v0;
+    s32 var_v1;
+    s32 sep_var_v13;
+    
+    u8 *var_v0_2;
+    void *temp_v0;
 
-    outIndex = 0;
-    packNibblePair((M2C_FIELD(codeChars, u8 *, 0) - 0x41) & 0xFF, (M2C_FIELD(codeChars, u8 *, 1) - 0x4B) & 0xFF, &packed);
-    checksum = packed;
-    remaining = byteCount & 0xFFFF;
-    srcOffset = 2;
-    if (remaining > 0) {
-        flag = remaining < 8;
+    var_s4 = 0;
+    packNibblePair((M2C_FIELD(arg0, u8 *, 0) - 0x41) & 0xFF, (M2C_FIELD(arg0, u8 *, 1) - 0x4B) & 0xFF, &sp10);
+    expect = sp10;
+    var_s1 = arg1 & 0xFFFF;
+    var_s3 = 2;
+    if (var_s1 > 0) {
+        var_v1 = var_s1 < 8;
         do {
-            runLen = (flag ^ 1) * 8;
-            if (flag != 0) {
-                runLen = remaining;
+            var_s2 = (var_v1 ^ 1) * 8;
+            if (var_v1 != 0) {
+                var_s2 = var_s1;
             }
-            remaining -= 8;
-            i = 1;
-            if (runLen > 0) {
+            var_s1 -= 8;
+            var_s0 = 1;
+            if (var_s2 > 0) {
                 do {
-                    pair = codeChars + srcOffset;
-                    packNibblePair((M2C_FIELD(pair, u8 *, 0) - 0x41) & 0xFF, (M2C_FIELD(pair, u8 *, 1) - 0x4B) & 0xFF, &packed);
-                    srcOffset += 2;
-                    outBytes[outIndex] = packed;
-                    i += 1;
-                    outIndex += 1;
-                } while (runLen >= i);
+                    temp_v0 = arg0 + var_s3;
+                    packNibblePair((M2C_FIELD(temp_v0, u8 *, 0) - 0x41) & 0xFF, (M2C_FIELD(temp_v0, u8 *, 1) - 0x4B) & 0xFF, &sp10);
+                    var_s3 += 2;
+                    *(arg2 + var_s4) = sp10;
+                    var_s0 += 1;
+                    var_s4 += 1;
+                } while (var_s2 >= var_s0);
             }
-            flag = remaining < 8;
-        } while (remaining > 0);
+            var_v1 = var_s1 < 8;
+        } while (var_s1 > 0);
     }
-    sum = 0;
-    for (i = 0; i < (byteCount & 0xFFFF); i++) {
-        sepTemp = outBytes[i] + sum;
-        sum = sepTemp;
+    var_v1 = 0;
+    for (var_s0 = 0; var_s0 < (arg1 & 0xFFFF); var_s0++) {
+        sep_var_v13 = (arg2[var_s0]) + var_v1; var_v1 = sep_var_v13;
     }
-    i = sum & 0xFF;
-    if (i != checksum) {
-        result = 0;
-    } else {
-        result = byteCount & 0xFFFF;
-    }
-    return result;
+    var_s0 = var_v1 & 0xFF;
+    if (var_s0 != expect) { var_v0 = 0; } else { var_v0 = arg1 & 0xFFFF; }
+    return var_v0;
 }

@@ -4,7 +4,7 @@ s32 func_80043728();
 s32 func_8004383C();
 s32 func_80043928();
 s32 loadRaceHudPage();
-s32 func_80043BFC();
+s32 loadRaceHudPageAlt();
 s32 func_80044120();
 s32 func_800447C8();
 s32 func_800449BC();
@@ -58,7 +58,7 @@ extern s32 gTrackDataBase;
     heapCursor = (heapCursor + 0xF) & ~0xF;
     func_8004383C(&heapCursor, &D_800B2D98);
     if (D_800B2D94 == 5) {
-        blockPtr = func_80043BFC();
+        blockPtr = loadRaceHudPageAlt();
         func_800E6240(func_800E6270(1) - (blockPtr += D_800B2D98));
     }
     for (blockIndex = 0; blockIndex < D_800B2D6C; blockIndex++) {
