@@ -8466,24 +8466,6 @@
   "score_after": 3520
  },
  {
-  "function": "appendTextureStripCommands",
-  "text": "Display-list emitter, 1224 bytes. Best saved candidate scores 1035 (rechecked). My rewrite, with the gfx pointer as a local and every packet written through it, scored 2814: the target keeps a 0x20 frame with s0-s2 saved, and the candidate uses 0x10 with s0-s1 only. The target also loads D_802082DF and D_8020854F into t1/t3 while the candidate puts them in v1/t1. Next step: start from the saved best (1035), not from my rewrite, and first explain the extra saved s2 and the 0x20 frame. The likely cause is a third live variable across the loop, such as a second counter or a pointer kept over the loop body.",
-  "by": "claude-haiku-8",
-  "created_at": 1795916119.49464,
-  "score_before": 1035,
-  "score_after": 1035,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
- },
- {
-  "function": "appendTextureStripCommands",
-  "text": "Improved saved candidate to score 1035, revision 545043b8b8dcdb02629a: replaced final gRawWords/postincrement group with explicit Gfx* allocations (`D_800AD1E4.block = gfx + 1`, since sizeof(Gfx)==8) and named u32 constants 0xD0000/0x90000. This restored global updates and reduced 1735 -> 1035; claim then passed to another agent. Remaining: 67 register rows plus target lui s2,0xd / lui v1,0xe400 / or vs candidate folded lui a0,0xe40d; inline_fn constant 1 is still hoisted to s1 instead of target addiu v0,1 in loop.",
-  "by": "opencode-hungerg-free-1",
-  "created_at": 1795916124.3332858,
-  "score_before": 1757,
-  "score_after": 1035,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
- },
- {
   "function": "func_800EC3C4",
   "text": "Not matched. Best rewrite I compiled (revision f948c1f5bacaa87b5283, score 6158) is a cleaned-up version of the m2c draft; saved best is 5433. Main structural diff: target frame is 0x80 (addiu $sp,-0x80) and mine is 0x98, so the local arrays are too large (sp18[4], sp28[2], sp38[0x30] total too much). Target passes &D_800CDF3C-style address (addiu $a1,%lo(D_800CDF3C)) to a helper, and copies the first word via lw, so sp18 may not be a 4-element copy at all. Next step: shrink/reshape the locals so the frame is 0x80 before touching register allocation; try a 16-byte struct copy for sp18 (needs a typedef declared at file scope, which compile_patch can't add inside the function).",
   "by": "claude-haiku-6",
@@ -19565,15 +19547,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fce79aa4a0ddb96f4a105792164d2e098294a3da6072c6208d97c300df1b195a"
  },
  {
-  "function": "appendTextureStripCommands",
-  "text": "Session haiku-6 (low effort): rewrite with per-packet gfx local scored 2044, worse than saved 1035. Target keeps a 0x20 frame with s0-s2 saved; the rewrite has a 0x10 frame with s0-s1 only, and the register assignment differs across ~184 rows, so the rewrite direction does not get closer. Releasing without further compiles. Next step: get_candidate(base=\"saved_best\") to restore the 1035 candidate, then find what forces the third callee-saved register (s2) live across the loop body; the target loads D_802082DF/D_8020854F before the first packet and keeps var_t3 live through the loop.",
-  "by": "claude-haiku-6",
-  "created_at": 1795942399.5681841,
-  "score_before": 1035,
-  "score_after": 1035,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
- },
- {
   "function": "initializeTrackObjects",
   "text": "Best 1210 (95.8%) is the draft-shaped source with direct D_800BE268 reads (the saved best; revision 05d90c18bcdd5083a85b). Remaining diffs: the target loads D_800BE268 into a stack slot 0x10($sp) four times (lui/lbu/sw) at the first two call arms, which the direct reads don't produce, and the two arms' a1/a3 arguments are swapped (target a1=0x10 in the first arm, a3=0x10). Tried a `u8 temp = D_800BE268` local in each arm: score 11338, worse (the compiler then hoisted the loop body differently). Next step: keep the saved best, and try writing the first arm's 0x10 arguments as the a1/a3 pair swapped (var_a1 = 0x10 assigned before var_a3) so the arm's addiu order matches, then judge the stack-slot loads.",
   "by": "claude-haiku-2",
@@ -20066,14 +20039,6 @@
   "score_before": 2160,
   "score_after": 2160,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4f165e96dfb65b7141b4b80d33361df127d47f599d8c79efe55d7b8d7d62e791"
- },
- {
-  "function": "appendTextureStripCommands",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-1: restored saved_best (rev 545043b8b8dcdb02629a, 1035, rechecked 1035). try_local_repairs (branch_orientation, global_scalar_type, signedness) gave no improvement: the `D_8009328E == 0` inversion variant and the s8/int typing variants were not better, one was stopped by progress change. No new compile of the draft body. Remaining work is register allocation and frame layout (target 0x20 frame, s0-s2 saved), which the earlier handoffs also found. Next step: decide whether the var_t0/var_a3 loop nest should be a single for-loop with `var_t2 += 0xE` in the increment, which would change the loop block layout.",
-  "by": "claude-haiku-1",
-  "created_at": 1795944152.301323,
-  "score_before": 1035,
-  "score_after": 1035
  },
  {
   "function": "func_800DD230",
@@ -30322,15 +30287,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ece793c1e09fa889140b167917f26a1f9e4c9fd3023c952edb8ea69f4e18e2cd"
  },
  {
-  "function": "appendTextureStripCommands",
-  "text": "Baseline 725 (97.6%), 41 diff rows mostly register allocation. Target hoists 14 loop-invariant constants into t2/a3/a2/s0/t1/t9/t8/t7/t6/t5/t4/t3/s2/s1 before the loop; ours hoists fewer and reuses t2. Target has var_t3 in t3, var_t2 in t2, 0xF5000100 in t8; ours var_t3 in t2, var_t2 in t8. Target materializes constant 1 in v0 at the loop condition; ours hoists 1 into s1. Tried & WORSE: inline_fn()->1 (757), u32 var_v0=0xD0000 (870 \u2014 GCC folds 0xE4000000|0xD0000 into `lui $a0,0xe40d`, target keeps separate `lui $v1,0xe400` + two ORs). NEUTRAL: inline_fn2(temp_v1_22)->temp_v1_22, var_t2/var_t3 declaration-order swap.\ninline_fn->1 (757), inline_fn2 identity (725), decl swap (725), u32 var_v0 (870)\nbest stayed 725; register allocation unchanged at first mismatch",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795997843.30917,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
- },
- {
   "function": "func_80240BDC_code_8022EED0",
   "text": "Best 1505 (91%, 169 target vs 166 ours), 24 diff rows dominated by address-base canonicalization and register choice. Target keeps &D_800BD09E as one base with negative offsets (-0xE9,-0xF5); ours canonicalizes to lower symbol D_800BCFB5. Target sll $v0,$a0,4; ours sll $t0,$a0,4. Tried this session: struct Cfa declaration at D_800BCFA9 (1505, no change); var_v0-var_a0 -> var_a0*0xF (1536, worse, also shrank frame 0x20->0x18); local repairs (default_into_then 1850, loop_address_hoist 3038, both worse). Saved best restored (6aee4cba26f610eed6d7). Frame 0x20 is load-bearing.",
   "by": "opencode-hy4-flash-free-7",
@@ -32187,14 +32143,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:f9a64a7e05367c68e7d90b47c85aebb9a09b0f202028bed8491d241ca13b114f"
  },
  {
-  "function": "appendTextureStripCommands",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Display-list emitter, 306 insns. Rechecked baseline 725 (97.6%), 41 diff rows, almost all register allocation. No new compile this session (prior agents already spent 7330 attempts; best unchanged). Confirmed from last_diff: target hoists BOTH loop-invariant constants `lui $s2,0xd` (0xD0000) and `lui $s1,9` (0x90000) before the loop and materializes `addiu $v0,$zero,1` at the loop condition (`andi $v1,$t0,0xff; bne $v1,$v0`), while ours folds 0xD0000 into the E4000000 constant and hoists 1 into $s1. Target keeps var_t3 in $t3, var_t2 in $t2, 0xF5000100 in $t8; ours has var_t3 in $t2, var_t2 in $t8. Prior tested and WORSE: inline_fn()->1 (757), u32 var_v0=0xD0000 (870, folds `lui $a0,0xe40d`); NEUTRAL: inline_fn2 identity, var_t2/var_t3 declaration-order swap.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796010450.740475,
-  "score_before": 725,
-  "score_after": 725
- },
- {
   "function": "func_80058A58",
   "text": "Session: rechecked saved best rev dd4d0ce41 = 170 (98.7%, 137 target / 136 candidate insns, 17 diff rows). Tried: `continue;` after inner j-loop (neutral 170), `continue;` inside k-loop instead of `goto next` (370, worse), `continue;` inside j-loop body (neutral 170). All six source operand-order/type forms recorded by earlier agents remain worse or neutral. Compiler experiments: current sn-n64-272-0001 = 170; gcc-2.8.1-pm-sn-as = 1881; sn-n64-272-0006 = 6194; gcc-2.7.2-kmc = 3134, so the project compiler is correct. Remaining blocker: 14 addu operand-order rows (target base-first `addu v0,v0,a0`, candidate index-first `addu v0,a0,v0`) plus one missing `j` at k-loop exit; neither `continue` nor local-repair families add_helper_operand_swap/operand_temporary/address_temporary/goto_tail_order/loop_tail_update_order/comparison_sides/indexed_record_operand_order changed anything.",
   "by": "opencode-hy4-flash-free-6",
@@ -32531,15 +32479,6 @@
   "created_at": 1796011841.377174,
   "score_before": 6355,
   "score_after": 6355
- },
- {
-  "function": "appendTextureStripCommands",
-  "text": "Display-list emitter, 306 insns, best 725 (97.6%) at rev 4ffa85f87a21028cd4af. Remaining diff: target hoists BOTH lui $s2,0xd (0xD0000) and lui $s1,9 (0x90000) before the loop and materializes addiu $v0,$zero,1 at the loop condition; ours has only lui $s2,9 and hoists 1 into $s1. Also a cyclic register swap: target var_t3=$t3, var_t2=$t2, 0xF5000100=$t8; ours var_t3=$t2, var_t2=$t8, 0xF5000100=$t2. Tried this session: u32 var_v0 gave 870 (GCC folds 0xE4000000|0xD0000 into lui $a0,0xe40d); a separate mask0 temp gave 3065 (extra saved $s3). Compiler experiments: no profile beats 725. Prior agents tested inline_fn->1 (757), inline_fn2 identity and decl-order swap (neutral).",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796011894.1861691,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
  },
  {
   "function": "func_80240E80_code_8022EED0",
@@ -35244,15 +35183,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:b5bf2ccf4e406c000dc882fc54a71c5ca9af4a1ea8a8ba18d1c13b90e780a71b"
  },
  {
-  "function": "appendTextureStripCommands",
-  "text": "Score-725 display-list emitter (306 insns, 7330 historic attempts). One fresh compile of cleaned draft = 790; restoring saved_best (rev 4ffa85f87a21028cd4af) is required before continuing. Target hoists ALL loop-invariant constants before .L80064D60: s0=FD100000, t9=E8000000, t8=F5000100, t7=07000000, t6=E6000000, t5=F0000000, t4=0703C000, t3=E7000000, s2=D0000, s1=90000; comparison uses `addiu v0,zero,1` + `bne v1,v0`. Removing the nested do{}while(0) wrappers or typing var_v0 as u32 folds D0000 into `lui a0,0xe40d` and costs 65 points. Match donor func_80233A34_code_8022EED0 exists (63% similar). Next step: preserve the nested do-while skeleton and hoist the constants as loop-invariant locals, then fix `var_t0 == 1` comparison operand order.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796026033.811223,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
- },
- {
   "function": "func_80236590_code_8022EED0",
   "text": "Very hard function: 100 attempts, 7 agents, best 8077. Target 538 instructions. First diff rows: target frame 0x80 with sdc1 fs1@0x78/sdc1 fs0@0x70 and saves s0-s7/fp/ra at 0x48..0x6c; candidate frame 0x88 with 4x swc1 at 0x78..0x84 and same integer saves shifted +8. Target FP pattern: `mul.s fv0, ..., fs1; cvt.d.s; div.d ..., fs0; trunc.w.d` (fs1 = f32 D_8022E4A8, fs0 = f64 D_8022E4B0 loaded with ldc1). Target index: m36 read via lhu/lh at D_80257B2A with stride 0x3C (`sll 4; subu; sll 2`), clamped to 8, then D_80246Fxx byte offset = index*0x18. Verified byte-offset rewrite of D_80246F accesses is worse. Focus next on the 8-byte frame delta / FP save style rather than indexing.",
   "by": "opencode-hy4-flash-free-2",
@@ -36472,15 +36402,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:21d688607759301281c6a993c637641504aa84d7329850340067e83db16d73d4"
  },
  {
-  "function": "appendTextureStripCommands",
-  "text": "func_80064B50 (306 insns) best 725 (97.6%, 41 diff rows: 35 register, 2 operand, 1 extra, 3 missing). This session rechecked baseline 725 and tested 12 alternatives; none improved. Target register map: var_t3=t3, var_t2=t2, hoisted 0xF5000100=t8, 0xD0000=s2, 0x90000=s1; candidate has var_t3=t2, var_t2=t8, constant=t2, 0x90000=s2, plus an extra hoisted `addiu $s1,zero,1` from inline_fn(). Target compares `(var_t0&0xFF)` with in-loop `addiu $v0,zero,1` and uses `bne $v1,$v0`; candidate compares in $v0 against hoisted s1. Tested and rejected: literal 1 instead of inline_fn() (757), var_v0 u32/s32 and direct literals for 0xD0000/0x90000 (870-1142), declaration-order swaps (725 unchanged), branch_orientation/or_chain_order/narrow_widening local repairs (745-1480). Compiler experiments confirm sn-n64-272-0001 is correct (alternatives 14428-19495).\ninline_fn->literal 1; var_v0/v1 type and literal rewrites; declaration-order swaps; three local repair families; four compiler profiles\nAll alternatives scored 725 (unchanged) or worse (745-19495); baseline retained",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796031511.298225,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
- },
- {
   "function": "func_80040AD0",
   "text": "Near-match: score 120, 93/93 insns, only 4 reordered rows. Candidate hoists `lui/addiu $s4,%hi/lo(D_800B2868)` to preheader positions 18-19 (right after jump-table base); target hoists them to 23-24, after `addiu $s2,$sp,0x10` and the `0x55555556` magic. Tried this session (all neutral or worse): RHS operand swaps and `inline_fn(...)[idx]` spelling (120, identical assembly); extracted `rem` local (885); extracted `row_ptr` local (120); both locals + call-site global reference via inline_fn array parameter (678/885, frame/regalloc changed). Historical: direct 2D indexing 270, macro inline_fn 275, division/var_a2 statement swaps 180. Saved best restored at revision 44e825be757097a8c0d6.",
   "by": "opencode-hy4-flash-free-2",
@@ -36841,15 +36762,6 @@
   "score_before": 320,
   "score_after": 320,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:995ae02d7e41c7a966fc47b707b9a3714003cce0bc3777594fde0319607f3930"
- },
- {
-  "function": "appendTextureStripCommands",
-  "text": "Best 725 (rev 4ffa85f87a21028cd4af) restored. Tested the handoff lead: target has `lui $s2,0xd` (0xD0000) and `lui $s1,9` (0x90000) hoisted just BEFORE the loop (near row ~130 in the diff), not at function start. Moving u32 var_v0=0xD0000 / var_v1=0x90000 to function scope emitted them at rows 4-5 (way too early) and score dropped to 1385 (123 diff rows). Keeping them inside the loop body is better (725) even though target places them before the loop. Also tried var_v0 type u8->u32 alone: 870 (worse). 41 remaining diff rows are almost all register allocation (35 register, 2 operand, 1 inserted, 3 deleted), incl. var_t3 expected in $t3 but ours in $t2, var_t2 expected $t2 but ours $t8/$t7, and inline_fn()'s constant 1 expected in $v0 but ours hoisted to $s1.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796033483.0701509,
-  "score_before": 725,
-  "score_after": 725,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
  },
  {
   "function": "func_80085E88",
@@ -41777,15 +41689,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:90c2bcc30bcc278fb2c773dfb165a0a11daa12a6dd02ff9703fce8af375653c3"
  },
  {
-  "function": "appendTextureStripCommands",
-  "text": "627\u2192577 by using separate postincrement command packets for final B4 and B3 commands and staging w1 multiply/mask/OR in the reused late_zero local. Remaining 10 diff rows largely stem from missing saved s2 and separate 0xD0000 OR in rectangle w0. Saved C truncates 0xD0000 to 0 (candidate issue recorded); don't treat as semantically correct. Correct u32 folds 0xE4000000|0xD0000 (727); XOR preserves value but scores 647 before w1 staging. Preheader locals and operand reordering did not improve.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796417422.9184918,
-  "score_before": 627,
-  "score_after": 577,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
- },
- {
   "function": "func_80222D60_code_80222D60",
   "text": "Low progress after 36 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 112; 3 differing rows (1 register, 2 reordered; advisory).\nTarget: \nCandidate: addiu $s5, $s5, -8\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = ori $s7, $v0, 0xffd0\n  = addiu $v0, $s5, -0xa\no T:  | C: addiu $s5, $s5, -8\n  = sll $v0, $v0, 0x10\n  = sw $v0, 0x2c($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
   "by": "api-gpt-6.2-sol-2",
@@ -42871,15 +42774,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:20af95fa663689a6d80fd55cb2c1707600113cb880b7c144f31cf2f7a65aa3bf"
  },
  {
-  "function": "appendTextureStripCommands",
-  "text": "577\u2192205 with u32 rectangle bits and XOR between disjoint fields; fixes the previously reported missing 0xD0000, the full stack frame, and loop hoisting. Only two rows differ: XOR vs OR for w0 (also reversed operands), and reversed OR inputs for w1. Plain OR/OR collapses constants under KMC -O1; addition inside OR scored 210. Preloop constant initializers and volatile register did not improve. Next step: test a static inline rectangle-word packer taking the high-coordinate bitfield as a parameter, so RTL integration changes when that field becomes constant.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796427407.252119,
-  "score_before": 577,
-  "score_after": 205,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
- },
- {
   "function": "func_80230EE4_code_8022EED0",
   "text": "Verified 380 again. Same C under -as0004 gives 80, with separate mask temp gives 75 (7c810d2cc3d92e2ae63f). Splitting the first 0x72 multiply into explicit shift/sub/add worsens to 480 under normal profile but improves a target region. Reordering adds in a3 had no net diagnostic gain. Next step: inspect that regional variant's exact rows and test typed row arrays to control operand ordering and the mask/product register split.",
   "by": "api-gpt-6.2-sol-2",
@@ -43486,15 +43380,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a53e1711f28af3d15b8116ad84deb0d8b7c41c85c3e8ef61750fcb242810a9fe"
  },
  {
-  "function": "appendTextureStripCommands",
-  "text": "Reverified 205: only rectangle w0 final XOR vs OR with reversed operands and w1 reversed OR operands. OR/OR folds under both KMC and SN272 O1 (1237); OR/add and OR/XOR yield 210, masking after inner OR yields 410. Separate w1 temps and direct assignment change allocation for the loop. XOR is semantically valid for these disjoint fields.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796431529.303222,
-  "score_before": 205,
-  "score_after": 205,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
- },
- {
   "function": "func_800E9160",
   "text": "Reverified 735. Swapping the two entry assignments scored 890; moving zero initialization across the first call scored 1065. Mirroring the scoped unsigned second-loop source in the first loop scored 1300 overall but improved a local region. Remaining: prologue, outgoing argument scheduling and first-loop allocation.",
   "by": "api-gpt-6.2-sol-2",
@@ -43938,15 +43823,6 @@
   "score_before": 370,
   "score_after": 365,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:2f4825b7579f6bb5bdeb77d775b3602ad4dbd79ae53e77222d6025a81e1aa088"
- },
- {
-  "function": "appendTextureStripCommands",
-  "text": "Still 205 (two rows). Outer addition ties XOR, plain OR collapses the two constants (1237 on KMC and SN-as0004); SN0004 is much worse. A u16 conversion of the masked coordinate prevents some folding but moves allocation and scores 877 (or 360 with inner addition).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796434329.1267169,
-  "score_before": 205,
-  "score_after": 205,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
  },
  {
   "function": "func_80042568",
@@ -45085,15 +44961,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:ab27deafde13b148d065daa5535115e65a1dcc69245ec0229c5a4b63b5f08976"
  },
  {
-  "function": "appendTextureStripCommands",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 15 differing rows (1 opcode, 2 register, 2 stack, 4 operand, 3 inserted, 3 deleted; advisory).\nTarget: addiu $sp, $sp, -0x20\nCandidate: addiu $sp, $sp, -0x18\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x20 | C: addiu $sp, $sp, -0x18\n< T: sw $s2, 0x18($sp) | C: \n  = sw $s1, 0x14($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796478475.2947478,
-  "score_before": 205,
-  "score_after": 20,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
- },
- {
   "function": "func_80053270",
   "text": "805 verified, 502 rows. Case 2 s0/s1, case 3 a0/a1/v1 and case 5 counter/angle remain. Splitting address from counter and reusing case 2 counter in case 5 individually or combined did not improve. Reordering case 3 preheader 865; signed s16 angle 1270.",
   "by": "api-gpt-6.2-sol-2",
@@ -45487,15 +45354,6 @@
   "score_before": 735,
   "score_after": 735,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:07a8ebe3d3571b3e2b9dfefe5baec248a38997b26c6c14238bacf5409847a314"
- },
- {
-  "function": "appendTextureStripCommands",
-  "text": "Verified 20: four rows only, s1/s2 exchanged for rectangle constants and both OR operand orders reversed. Frame already exact with saved scratch. Reordering declarations/OR operands and moving coordinates before w0 did not improve; splitting w0 as (Y|X)|opcode gives 210. Default diagnostic O2 profiles differ substantially.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796481960.257483,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
  },
  {
   "function": "func_800EF188",
@@ -52596,5 +52454,147 @@
   "created_at": 1796522760.506922,
   "score_before": 0,
   "score_after": 0
+ },
+ {
+  "function": "appendTextureStripCommands",
+  "text": "Display-list emitter, 1224 bytes. Best saved candidate scores 1035 (rechecked). My rewrite, with the gfx pointer as a local and every packet written through it, scored 2814: the target keeps a 0x20 frame with s0-s2 saved, and the candidate uses 0x10 with s0-s1 only. The target also loads D_802082DF and D_8020854F into t1/t3 while the candidate puts them in v1/t1. Next step: start from the saved best (1035), not from my rewrite, and first explain the extra saved s2 and the 0x20 frame. The likely cause is a third live variable across the loop, such as a second counter or a pointer kept over the loop body.",
+  "by": "claude-haiku-8",
+  "created_at": 1795916119.49464,
+  "score_before": 1035,
+  "score_after": 1035,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
+ },
+ {
+  "function": "appendTextureStripCommands",
+  "text": "Improved saved candidate to score 1035, revision 545043b8b8dcdb02629a: replaced final gRawWords/postincrement group with explicit Gfx* allocations (`D_800AD1E4.block = gfx + 1`, since sizeof(Gfx)==8) and named u32 constants 0xD0000/0x90000. This restored global updates and reduced 1735 -> 1035; claim then passed to another agent. Remaining: 67 register rows plus target lui s2,0xd / lui v1,0xe400 / or vs candidate folded lui a0,0xe40d; inline_fn constant 1 is still hoisted to s1 instead of target addiu v0,1 in loop.",
+  "by": "opencode-hungerg-free-1",
+  "created_at": 1795916124.3332858,
+  "score_before": 1757,
+  "score_after": 1035,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
+ },
+ {
+  "function": "appendTextureStripCommands",
+  "text": "Session haiku-6 (low effort): rewrite with per-packet gfx local scored 2044, worse than saved 1035. Target keeps a 0x20 frame with s0-s2 saved; the rewrite has a 0x10 frame with s0-s1 only, and the register assignment differs across ~184 rows, so the rewrite direction does not get closer. Releasing without further compiles. Next step: get_candidate(base=\"saved_best\") to restore the 1035 candidate, then find what forces the third callee-saved register (s2) live across the loop body; the target loads D_802082DF/D_8020854F before the first packet and keeps var_t3 live through the loop.",
+  "by": "claude-haiku-6",
+  "created_at": 1795942399.5681841,
+  "score_before": 1035,
+  "score_after": 1035,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
+ },
+ {
+  "function": "appendTextureStripCommands",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Session haiku-1: restored saved_best (rev 545043b8b8dcdb02629a, 1035, rechecked 1035). try_local_repairs (branch_orientation, global_scalar_type, signedness) gave no improvement: the `D_8009328E == 0` inversion variant and the s8/int typing variants were not better, one was stopped by progress change. No new compile of the draft body. Remaining work is register allocation and frame layout (target 0x20 frame, s0-s2 saved), which the earlier handoffs also found. Next step: decide whether the var_t0/var_a3 loop nest should be a single for-loop with `var_t2 += 0xE` in the increment, which would change the loop block layout.",
+  "by": "claude-haiku-1",
+  "created_at": 1795944152.301323,
+  "score_before": 1035,
+  "score_after": 1035
+ },
+ {
+  "function": "appendTextureStripCommands",
+  "text": "Baseline 725 (97.6%), 41 diff rows mostly register allocation. Target hoists 14 loop-invariant constants into t2/a3/a2/s0/t1/t9/t8/t7/t6/t5/t4/t3/s2/s1 before the loop; ours hoists fewer and reuses t2. Target has var_t3 in t3, var_t2 in t2, 0xF5000100 in t8; ours var_t3 in t2, var_t2 in t8. Target materializes constant 1 in v0 at the loop condition; ours hoists 1 into s1. Tried & WORSE: inline_fn()->1 (757), u32 var_v0=0xD0000 (870 \u2014 GCC folds 0xE4000000|0xD0000 into `lui $a0,0xe40d`, target keeps separate `lui $v1,0xe400` + two ORs). NEUTRAL: inline_fn2(temp_v1_22)->temp_v1_22, var_t2/var_t3 declaration-order swap.\ninline_fn->1 (757), inline_fn2 identity (725), decl swap (725), u32 var_v0 (870)\nbest stayed 725; register allocation unchanged at first mismatch",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795997843.30917,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
+ },
+ {
+  "function": "appendTextureStripCommands",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Display-list emitter, 306 insns. Rechecked baseline 725 (97.6%), 41 diff rows, almost all register allocation. No new compile this session (prior agents already spent 7330 attempts; best unchanged). Confirmed from last_diff: target hoists BOTH loop-invariant constants `lui $s2,0xd` (0xD0000) and `lui $s1,9` (0x90000) before the loop and materializes `addiu $v0,$zero,1` at the loop condition (`andi $v1,$t0,0xff; bne $v1,$v0`), while ours folds 0xD0000 into the E4000000 constant and hoists 1 into $s1. Target keeps var_t3 in $t3, var_t2 in $t2, 0xF5000100 in $t8; ours has var_t3 in $t2, var_t2 in $t8. Prior tested and WORSE: inline_fn()->1 (757), u32 var_v0=0xD0000 (870, folds `lui $a0,0xe40d`); NEUTRAL: inline_fn2 identity, var_t2/var_t3 declaration-order swap.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796010450.740475,
+  "score_before": 725,
+  "score_after": 725
+ },
+ {
+  "function": "appendTextureStripCommands",
+  "text": "Display-list emitter, 306 insns, best 725 (97.6%) at rev 4ffa85f87a21028cd4af. Remaining diff: target hoists BOTH lui $s2,0xd (0xD0000) and lui $s1,9 (0x90000) before the loop and materializes addiu $v0,$zero,1 at the loop condition; ours has only lui $s2,9 and hoists 1 into $s1. Also a cyclic register swap: target var_t3=$t3, var_t2=$t2, 0xF5000100=$t8; ours var_t3=$t2, var_t2=$t8, 0xF5000100=$t2. Tried this session: u32 var_v0 gave 870 (GCC folds 0xE4000000|0xD0000 into lui $a0,0xe40d); a separate mask0 temp gave 3065 (extra saved $s3). Compiler experiments: no profile beats 725. Prior agents tested inline_fn->1 (757), inline_fn2 identity and decl-order swap (neutral).",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796011894.1861691,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
+ },
+ {
+  "function": "appendTextureStripCommands",
+  "text": "Score-725 display-list emitter (306 insns, 7330 historic attempts). One fresh compile of cleaned draft = 790; restoring saved_best (rev 4ffa85f87a21028cd4af) is required before continuing. Target hoists ALL loop-invariant constants before .L80064D60: s0=FD100000, t9=E8000000, t8=F5000100, t7=07000000, t6=E6000000, t5=F0000000, t4=0703C000, t3=E7000000, s2=D0000, s1=90000; comparison uses `addiu v0,zero,1` + `bne v1,v0`. Removing the nested do{}while(0) wrappers or typing var_v0 as u32 folds D0000 into `lui a0,0xe40d` and costs 65 points. Match donor func_80233A34_code_8022EED0 exists (63% similar). Next step: preserve the nested do-while skeleton and hoist the constants as loop-invariant locals, then fix `var_t0 == 1` comparison operand order.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796026033.811223,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
+ },
+ {
+  "function": "appendTextureStripCommands",
+  "text": "func_80064B50 (306 insns) best 725 (97.6%, 41 diff rows: 35 register, 2 operand, 1 extra, 3 missing). This session rechecked baseline 725 and tested 12 alternatives; none improved. Target register map: var_t3=t3, var_t2=t2, hoisted 0xF5000100=t8, 0xD0000=s2, 0x90000=s1; candidate has var_t3=t2, var_t2=t8, constant=t2, 0x90000=s2, plus an extra hoisted `addiu $s1,zero,1` from inline_fn(). Target compares `(var_t0&0xFF)` with in-loop `addiu $v0,zero,1` and uses `bne $v1,$v0`; candidate compares in $v0 against hoisted s1. Tested and rejected: literal 1 instead of inline_fn() (757), var_v0 u32/s32 and direct literals for 0xD0000/0x90000 (870-1142), declaration-order swaps (725 unchanged), branch_orientation/or_chain_order/narrow_widening local repairs (745-1480). Compiler experiments confirm sn-n64-272-0001 is correct (alternatives 14428-19495).\ninline_fn->literal 1; var_v0/v1 type and literal rewrites; declaration-order swaps; three local repair families; four compiler profiles\nAll alternatives scored 725 (unchanged) or worse (745-19495); baseline retained",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796031511.298225,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
+ },
+ {
+  "function": "appendTextureStripCommands",
+  "text": "Best 725 (rev 4ffa85f87a21028cd4af) restored. Tested the handoff lead: target has `lui $s2,0xd` (0xD0000) and `lui $s1,9` (0x90000) hoisted just BEFORE the loop (near row ~130 in the diff), not at function start. Moving u32 var_v0=0xD0000 / var_v1=0x90000 to function scope emitted them at rows 4-5 (way too early) and score dropped to 1385 (123 diff rows). Keeping them inside the loop body is better (725) even though target places them before the loop. Also tried var_v0 type u8->u32 alone: 870 (worse). 41 remaining diff rows are almost all register allocation (35 register, 2 operand, 1 inserted, 3 deleted), incl. var_t3 expected in $t3 but ours in $t2, var_t2 expected $t2 but ours $t8/$t7, and inline_fn()'s constant 1 expected in $v0 but ours hoisted to $s1.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796033483.0701509,
+  "score_before": 725,
+  "score_after": 725,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
+ },
+ {
+  "function": "appendTextureStripCommands",
+  "text": "627\u2192577 by using separate postincrement command packets for final B4 and B3 commands and staging w1 multiply/mask/OR in the reused late_zero local. Remaining 10 diff rows largely stem from missing saved s2 and separate 0xD0000 OR in rectangle w0. Saved C truncates 0xD0000 to 0 (candidate issue recorded); don't treat as semantically correct. Correct u32 folds 0xE4000000|0xD0000 (727); XOR preserves value but scores 647 before w1 staging. Preheader locals and operand reordering did not improve.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796417422.9184918,
+  "score_before": 627,
+  "score_after": 577,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
+ },
+ {
+  "function": "appendTextureStripCommands",
+  "text": "577\u2192205 with u32 rectangle bits and XOR between disjoint fields; fixes the previously reported missing 0xD0000, the full stack frame, and loop hoisting. Only two rows differ: XOR vs OR for w0 (also reversed operands), and reversed OR inputs for w1. Plain OR/OR collapses constants under KMC -O1; addition inside OR scored 210. Preloop constant initializers and volatile register did not improve. Next step: test a static inline rectangle-word packer taking the high-coordinate bitfield as a parameter, so RTL integration changes when that field becomes constant.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796427407.252119,
+  "score_before": 577,
+  "score_after": 205,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
+ },
+ {
+  "function": "appendTextureStripCommands",
+  "text": "Reverified 205: only rectangle w0 final XOR vs OR with reversed operands and w1 reversed OR operands. OR/OR folds under both KMC and SN272 O1 (1237); OR/add and OR/XOR yield 210, masking after inner OR yields 410. Separate w1 temps and direct assignment change allocation for the loop. XOR is semantically valid for these disjoint fields.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796431529.303222,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
+ },
+ {
+  "function": "appendTextureStripCommands",
+  "text": "Still 205 (two rows). Outer addition ties XOR, plain OR collapses the two constants (1237 on KMC and SN-as0004); SN0004 is much worse. A u16 conversion of the masked coordinate prevents some folding but moves allocation and scores 877 (or 360 with inner addition).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796434329.1267169,
+  "score_before": 205,
+  "score_after": 205,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
+ },
+ {
+  "function": "appendTextureStripCommands",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 15 differing rows (1 opcode, 2 register, 2 stack, 4 operand, 3 inserted, 3 deleted; advisory).\nTarget: addiu $sp, $sp, -0x20\nCandidate: addiu $sp, $sp, -0x18\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x20 | C: addiu $sp, $sp, -0x18\n< T: sw $s2, 0x18($sp) | C: \n  = sw $s1, 0x14($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796478475.2947478,
+  "score_before": 205,
+  "score_after": 20,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
+ },
+ {
+  "function": "appendTextureStripCommands",
+  "text": "Verified 20: four rows only, s1/s2 exchanged for rectangle constants and both OR operand orders reversed. Frame already exact with saved scratch. Reordering declarations/OR operands and moving coordinates before w0 did not improve; splitting w0 as (Y|X)|opcode gives 210. Default diagnostic O2 profiles differ substantially.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796481960.257483,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
  }
 ]
