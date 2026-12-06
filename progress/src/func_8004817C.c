@@ -19,7 +19,7 @@ s32 func_8003D780(void *, s32);                 /* extern */
 s32 approachHeadingSpeed(void *, void *, s32, s32); /* extern */
 s32 func_8003F7B8();                                /* extern */
 s32 func_80040FD8(void *);                      /* extern */
-s32 func_800480EC(void *, s32);             /* extern */
+s32 applyCrashDamage(void *, s32);             /* extern */
 s32 stepObjectByHeading(void *, s32);             /* extern */
 s32 updateCarTrackCollision(void *, s32);                 /* extern */
 s32 updateCarPhysics(void *, s32);                 /* extern */
@@ -235,7 +235,7 @@ block_95:
         break;
     case 22:
         if ((*(u8 *)((s8 *)arg0 + 0x99)) != 0) {
-            func_800480EC(arg0, 0xFA0);
+            applyCrashDamage(arg0, 0xFA0);
         }
         break;
     case 23:
@@ -304,7 +304,7 @@ block_94:
         break;
     case 36:
         if ((*(u8 *)((s8 *)arg0 + 0x99)) != 0) {
-            func_800480EC(arg0, 0x1F40);
+            applyCrashDamage(arg0, 0x1F40);
         }
         break;
     case 37:
@@ -314,7 +314,7 @@ block_94:
         break;
     case 38:
         if ((*(u8 *)((s8 *)arg0 + 0x99)) != 0) {
-            func_800480EC(arg0, 0x1C20);
+            applyCrashDamage(arg0, 0x1C20);
         }
         break;
 block_116:

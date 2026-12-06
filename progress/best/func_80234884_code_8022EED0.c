@@ -196,9 +196,10 @@ void func_80234884_code_8022EED0(s32 arg0)
         {
           case 0:
             (*(s32 *)&D_80100AC4) = 2;
-            temp_v0_7 = *((u8 *) (((char *) D_80248120) + 1));
+            temp_s0 = D_80248120;
+            temp_v0_7 = ((u8 *)temp_s0)[1];
             D_80246F29 = temp_v0_7;
-            func_802341DC_code_8022EED0(*((u8 *) (((char *) (D_80248120 + ((s8) temp_v0_7))) + 2)));
+            func_802341DC_code_8022EED0(*((u8 *)temp_s0 + (s8)temp_v0_7 + 2));
             break;
 
           case 2:

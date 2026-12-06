@@ -14,13 +14,13 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
 
-void func_800480EC(void *arg0, s32 arg1) {
-    s32 temp_a0;
+/* Adds damage to a racer's counter when its speed is high enough, flags it, and plays the crash sound at its position. */ void applyCrashDamage(void *racer, s32 impact) {
+    s32 speed;
 
-    temp_a0 = M2C_FIELD(arg0, s32 *, 0x88);
-    if (temp_a0 >= 0x3E9) {
-        M2C_FIELD(arg0, u16 *, 0x40) = (u16) (M2C_FIELD(arg0, u16 *, 0x40) + ((s32) -(arg1 * temp_a0) / (s32) (temp_a0 + 0xA00)));
-        M2C_FIELD(arg0, s8 *, 0xA0) = 1;
-        playSfxAtPosition(7, 0, 0x3C, arg0 + 0xD4);
+    speed = M2C_FIELD(racer, s32 *, 0x88);
+    if (speed >= 0x3E9) {
+        M2C_FIELD(racer, u16 *, 0x40) = (u16) (M2C_FIELD(racer, u16 *, 0x40) + ((s32) -(impact * speed) / (s32) (speed + 0xA00)));
+        M2C_FIELD(racer, s8 *, 0xA0) = 1;
+        playSfxAtPosition(7, 0, 0x3C, racer + 0xD4);
     }
 }
