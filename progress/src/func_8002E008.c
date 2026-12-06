@@ -57,7 +57,7 @@ s32 resetPadState();
 s32 func_800353A0();
 s32 rumbleStopAllChannels();
 s32 updateRumbleEffects();
-s32 func_80042044();
+s32 loadBootAssets();
 s32 func_80044588();
 s32 func_80044618();
 s32 func_800446A8();
@@ -194,7 +194,7 @@ for (;;)
             func_8002FB70();
             func_800446A8();
             func_80044618();
-            func_80042044();
+            loadBootAssets();
             func_80031DA8(0);
             func_8002FC0C();
             initSegmentTable();
