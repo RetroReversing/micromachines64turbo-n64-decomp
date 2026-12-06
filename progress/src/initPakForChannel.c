@@ -18,11 +18,11 @@ extern f32 m2c_fbits;
 
 s32 osPfsInitPak();
 extern char siEventMesgQueue[];
-extern char D_800AF6C0[];
+extern char pfsPakHandles[];
 
-s32 func_80034A4C(s32 arg0) {
-    s32 temp_v0;
+/* Initializes the controller pak handle for one pad channel. */ s32 initPakForChannel(s32 channel) {
+    s32 result;
 
-    temp_v0 = osPfsInitPak(siEventMesgQueue, (arg0 * 0x68) + D_800AF6C0, arg0);
-    return temp_v0;
+    result = osPfsInitPak(siEventMesgQueue, (channel * 0x68) + pfsPakHandles, channel);
+    return result;
 }

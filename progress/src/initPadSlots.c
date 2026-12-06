@@ -8,7 +8,7 @@ extern s32 siEventMesgQueue;
 void startControllerPakThread(void);
 void *getPadStatusTable(void);
 u8 getActivePadMask(void);
-s32 func_80034A4C(s32);
+s32 initPakForChannel(s32);
 s32 osPfsIsPlug(void *, u8 *);
 
 /* Resets the per-controller slot state, then marks each pad slot's pak status from the pfs plug mask and pad status. */ void initPadSlots(void) {
@@ -34,7 +34,7 @@ s32 osPfsIsPlug(void *, u8 *);
     for (i = 0; i < 4; i++) {
         if (((s32) plugMask >> i) & 1) {
             if ((padStatus[i * 2] & 1) && (padStatus[i * 2] & 4)) {
-                padPakStatus[i] = func_80034A4C(i);
+                padPakStatus[i] = initPakForChannel(i);
             } else {
                 padPakStatus[i] = 1;
             }

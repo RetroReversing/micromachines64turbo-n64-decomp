@@ -18,12 +18,15 @@ s32 func_8004C0B8(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4)
   char *__base_D_800B388A;
   s16 __repair_narrow_0;
   s16 __repair_narrow_1;
-  f32 sp10[48];
-  volatile long spD0;
+  struct ClipVertices { f32 xyz[48]; s32 count; } src;
   f32 spD8[50];
-  u8 sp1A0[0xC0];
-  volatile long sp260;
-  u8 sp268[0xC8];
+  struct ClipVertices clipped;
+  f32 sp268_data[50];
+#define sp10 (src.xyz)
+#define spD0 (src.count)
+#define sp1A0 ((u8 *)clipped.xyz)
+#define sp260 (clipped.count)
+#define sp268 ((u8 *)sp268_data)
   s32 sp330[4];
   s32 sp340[4];
   s32 sp350[4];
@@ -79,9 +82,9 @@ s32 func_8004C0B8(void *arg0, s32 *arg1, s32 *arg2, s32 *arg3, s32 *arg4)
   {
     return 0;
   }
+  var_a3 = 0;
   if (var_s3 < sp260)
   {
-    var_a3 = 0;
     do
     {
       temp_t3 = ((s32) D_800B3BF0) / 2; temp_t2 = ((s32) D_800B3810) / 2;
