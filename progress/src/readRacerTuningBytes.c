@@ -12,7 +12,7 @@ typedef struct {
     f32 field_DC;
 } Rec;
 
-/* Reads four config bytes from src into a racer's tuning fields and returns the position after them. */ u8 *readRacerTuningBytes(void *racer, u8 *src)
+/* Reads three config bytes from src into a racer's tuning fields and returns the position after them. */ /* Reads four config bytes from src into a racer's tuning fields and returns the position after them. */ u8 *readRacerTuningBytes(void *racer, u8 *src)
 {
     ((Rec *)racer)->field_B6 = *src++;
     ((Rec *)racer)->field_D5 = *src++;
