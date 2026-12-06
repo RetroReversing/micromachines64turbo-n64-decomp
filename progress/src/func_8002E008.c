@@ -23,7 +23,7 @@ s32 func_8002B33C();
 s32 func_8002B514();
 s32 func_8002B698();
 s32 func_8002CF68();
-s32 func_8002D608();
+s32 resetGameSession();
 s32 func_8002D950();
 s32 func_8002DA88();
 s32 func_8002DC54();
@@ -389,7 +389,7 @@ else
             if (var_v0_4 & 0xFF)
             {
                 var_s1 = 1;
-                func_8002D608();
+                resetGameSession();
                 func_8002DD5C();
                 osViBlack(1);
                 func_800DF074();

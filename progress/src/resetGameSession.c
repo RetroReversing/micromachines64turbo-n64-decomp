@@ -104,9 +104,10 @@ extern M2C_UNK D_80125280;
 extern s32 D_80132840;
 extern s32 D_801328C0;
 
-void func_8002D608(void) {
-    u8 sp10;
-    u8 sp11;
+/* Resets the game session: starts the sound and race subsystems, sets the first game mode, and clears the per-race state. */
+void resetGameSession(void) {
+    u8 nextMode;
+    u8 nextSub;
 
     func_8002FB70();
     func_800312AC();
@@ -123,10 +124,10 @@ void func_8002D608(void) {
     func_80068C80();
     func_8012C910();
     func_80067090();
-    func_80041250(&sp10, &sp11);
+    func_80041250(&nextMode, &nextSub);
     func_800D1A14(D_80093278);
     setSoundCue(0, 0, 0);
-    enterGameMode(sp10, sp11);
+    enterGameMode(nextMode, nextSub);
     func_8012CA88();
     func_8012D944();
     func_80067230();
