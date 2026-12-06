@@ -7,7 +7,7 @@ extern Root903 *D_800CCFA0;
 extern s32 D_800CCFB0,D_800CCFB4,D_800CCFB8,D_800CCFBC,D_800CCFC0,D_800CCFC4;
 extern f32 D_800277C0,D_800277D8;
 extern f64 D_800277C8;
-s32 func_8008C490(u16 *);
+s32 alLowPassSetCutoff(u16 *);
 
 /* Reads a packed sample-bank command list into the bank header and its per-sample
    entry table, clearing the index table first. */
@@ -49,7 +49,7 @@ void loadSampleBankTable(Input903 *cmdWords) {
    entry->p = (Aux903 *)D_800CCFC0;
    entry->p->d = D_800CCFC4;
    entry->p->id = cmdWords[wordPos++].h[1];
-   func_8008C490(&entry->p->id);
+   alLowPassSetCutoff(&entry->p->id);
   } else {
    entry->p = 0;
    wordPos++;

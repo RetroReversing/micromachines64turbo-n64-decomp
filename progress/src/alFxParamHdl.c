@@ -28,7 +28,7 @@ typedef struct AlFxParam {
     f32 rate;       /* 0x10 */
     s32 p14, p18;
     f32 decay;      /* 0x1C: per-sample decay step */
-    void *buf;      /* 0x20: s16 buffer, filled by func_8008C490 */
+    void *buf;      /* 0x20: s16 buffer, filled by alLowPassSetCutoff */
     s32 p24;
 } AlFxParam;
 
@@ -42,7 +42,7 @@ extern u8 *D_8009A700;
 extern f64 D_80027EC0;
 extern f64 D_80027EC8;
 
-void func_8008C490(void *);
+void alLowPassSetCutoff(void *);
 
 /* Writes one field of effect parameter slot (id - 2): id picks the slot
  * (8 fields per slot), and the field index picks what is stored. */
@@ -85,7 +85,7 @@ void func_8008C490(void *);
     case 7:
         if (bank->params[slotId].buf != NULL) {
             *(s16 *)bank->params[slotId].buf = value;
-            func_8008C490(bank->params[slotId].buf);
+            alLowPassSetCutoff(bank->params[slotId].buf);
         }
         break;
     }

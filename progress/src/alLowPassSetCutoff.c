@@ -51,28 +51,28 @@
 /* identical to func_80014CA0 in Forsaken (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8001A7C0 in FIGHTER DESTINY2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000EFC0 in FIFA 99 (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8008C490 in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
+/* identical to alLowPassSetCutoff in EARTHWORM JIM 3D (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8000AB50 in DR.MARIO 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80071290 in DESTRUCT DERBY (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009CD90 in CyberTiger (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8003C170 in CruisnExotica (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80065DD0 in Command&Conquer (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009B850 in Clayfighter SC (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8008C490 in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
+/* identical to alLowPassSetCutoff in CHARLIE BLAST'S (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800701C0 in Bust A Move 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8009DC60 in Bust A Move '99 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80060F50 in BRUNSWICKBOWLING (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80037F50 in Bottom of the 9th (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8008C490 in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to alLowPassSetCutoff in BLUES BROTHERS 2000 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800452A0 in BATTLEZONE (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8018C8F0 in BATMAN BEYOND RETURN (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8008C490 in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
+/* identical to alLowPassSetCutoff in ARMYMEN SARGE 2 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800C5270 in AIDYN_CHRONICLES (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_8006A4A0 in Asteroids Hyper 64 (local match library) (matched), with its names changed by decompdecomp */
 /* identical to osPfsSetLabel in Army Men Sarge (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_800346C0 in PENNY RACERS (local match library) (matched), with its names changed by decompdecomp */
 /* identical to func_80091D80 in V-RALLY-PAL (local match library) (matched), with its names changed by decompdecomp */
-/* identical to func_8008C490 in V-RALLY (matched), with its names changed by decompdecomp */
+/* identical to alLowPassSetCutoff in V-RALLY (matched), with its names changed by decompdecomp */
  
 
 
@@ -4257,7 +4257,7 @@ ALMicroTime     _samplesToTime(ALSynth *synth, s32 samples);
 
 
 
-void            func_8008C490 (ALLowPass *lp);
+void            alLowPassSetCutoff (ALLowPass *lp);
 
 
 
@@ -7565,25 +7565,25 @@ void alAuxBusNew(ALAuxBus *m, void *sources, s32 maxSources);
 void alMainBusNew(ALMainBus *m, void *sources, s32 maxSources);
 void alSaveNew(ALSave *f);
 
-void func_8008C490 (ALLowPass *lp)
+/* Sets the low-pass cutoff: stores the gain and the coefficient vector, where each coefficient is a power of the cutoff ratio in 16384 fixed point. */ void alLowPassSetCutoff(ALLowPass *lp)
 {
-    s32		i, temp;
-    s16		fc;
-    f64		ffc, fcoef;
+    s32 index, scaledCutoff;
+    s16 firstCoef;
+    f64 cutoffRatio, coefPower;
 
-    temp = lp->fc * 16384 ;
-    fc = temp >> 15;
-    lp->fgain = 16384  - fc;
+    scaledCutoff = lp->fc * 16384;
+    firstCoef = scaledCutoff >> 15;
+    lp->fgain = 16384 - firstCoef;
 
     lp->first = 1;
-    for (i=0; i<8; i++)
-	lp->fcvec.fccoef[i] = 0;
+    for (index = 0; index < 8; index++)
+        lp->fcvec.fccoef[index] = 0;
 
-    lp->fcvec.fccoef[i++] = fc;
-    fcoef = ffc = (f64)fc/ 16384 ;
+    lp->fcvec.fccoef[index++] = firstCoef;
+    coefPower = cutoffRatio = (f64)firstCoef / 16384;
 
-    for (; i<16; i++){
-	fcoef *= ffc;
-	lp->fcvec.fccoef[i] = (s16)(fcoef * 16384 );
+    for (; index < 16; index++) {
+        coefPower *= cutoffRatio;
+        lp->fcvec.fccoef[index] = (s16)(coefPower * 16384);
     }
 }
