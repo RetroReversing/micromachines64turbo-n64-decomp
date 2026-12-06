@@ -21,16 +21,16 @@ extern s32 gRacerShadowX;
 extern s32 gRacerShadowZ;
 extern u8 bestTargetInitDone;
 
-u8 stepRacerSearch(void) {
-    s32 *__base_D_800B84F4;
-    s32 *__base_D_800B84F0;
-    __base_D_800B84F4 = &gRacerShadowZ;
-    if ((*__base_D_800B84F4) <= 0) {
-        func_80051BC4(__base_D_800B84F4);
+/* Re-centres either shadow axis that has run past zero, then steps the search until a target is selected; returns whether the target was initialised. */ u8 stepRacerSearch(void) {
+    s32 *shadowZPtr;
+    s32 *shadowXPtr;
+    shadowZPtr = &gRacerShadowZ;
+    if ((*shadowZPtr) <= 0) {
+        func_80051BC4(shadowZPtr);
     }
-    __base_D_800B84F0 = &gRacerShadowX;
-    if ((*__base_D_800B84F0) <= 0) {
-        func_80051B60(__base_D_800B84F0);
+    shadowXPtr = &gRacerShadowX;
+    if ((*shadowXPtr) <= 0) {
+        func_80051B60(shadowXPtr);
     }
 loop_4:
     func_8004FCA0();
