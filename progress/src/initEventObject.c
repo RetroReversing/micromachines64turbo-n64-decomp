@@ -5,7 +5,7 @@ extern s32 D_800975C0;
 
 typedef struct { s32 f[3]; } Copy12;
 
-void func_8006F3C0(void *arg0) {
+/* Initializes an event object from the default template at D_80027518, sets its timers and flags, and creates its two sub-entries. */ void initEventObject(void *arg0) {
     s32 sp30[4];
     s32 *p;
 
