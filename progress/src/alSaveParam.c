@@ -12,13 +12,13 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-s32 alSaveParam(void *arg0, s32 arg1, s32 arg2) {
-    switch (arg1) {
+/* Stores value in the field of block selected by paramId (1 at offset 0, 6 at offset 0x14); other ids are ignored. Always returns 0. */ s32 alSaveParam(void *block, s32 paramId, s32 value) {
+    switch (paramId) {
         case 1:
-            M2C_FIELD(arg0, s32 *, 0) = arg2;
+            M2C_FIELD(block, s32 *, 0) = value;
             break;
         case 6:
-            M2C_FIELD(arg0, s32 *, 0x14) = arg2;
+            M2C_FIELD(block, s32 *, 0x14) = value;
             break;
     }
     return 0;
