@@ -21,7 +21,7 @@ extern s32 D_80093F00;
 extern s32 romReadPos;
 extern u8 D_800B2828;
 
-void func_80039F08(void) {
+void loadParamTablesFromRom(void) {
     u8 held_59 = 59;
     s8 *var_s0_2;
     s8 *var_s0;
