@@ -299,32 +299,31 @@ block_92:
         func_800366C8();
         temp_v1_2 = gameState;
         var_s1 = 0;
-        {
-        typedef struct { s32 selection; u8 pad[0xC8]; u8 prev, curr, next, pad2[5], fade; } Menu;
-        Menu *menu = (Menu *)&D_800BBE38;
-        u8 *next = (u8 *)&D_800BBF06;
-        for (; var_s1 != M2C_FIELD(temp_v1_2, u8 *, 0x84) - 1; var_s1++, temp_v1_2 = gameState) {
-            temp_s0_2 = M2C_FIELD(temp_v1_2 + var_s1 * 5, u8 *, 0x2928);
-            if (checkPadState(temp_s0_2) == 8) {
-                var_s4 = 1;
-                D_8025A7B4 = temp_s0_2;
-                menu->selection = 1;
-                startMenuAnim(&menu->fade, 3, 0x1E, 0, 0, -0x140, 1);
-                playSfx(0xA);
-                menu->prev = menu->curr;
-                menu->curr = 6;
-                {
-
-                    if (D_8025A7B0[temp_s0_2] != 0) {
+        if (var_s1 != M2C_FIELD(temp_v1_2, u8 *, 0x84) - 1) {
+            typedef struct { s32 selection; u8 pad[0xC8]; u8 prev, curr, next, pad2[5], fade; } Menu;
+            Menu *menu = (Menu *)&D_800BBE38;
+            u8 *next = (u8 *)&D_800BBF06;
+            do {
+                temp_s0_2 = M2C_FIELD(temp_v1_2 + var_s1 * 5, u8 *, 0x2928);
+                if (checkPadState(temp_s0_2) == 8) {
+                    var_s4 = 1;
+                    D_8025A7B4 = temp_s0_2;
+                    menu->selection = 1;
+                    startMenuAnim(&menu->fade, 3, 0x1E, 0, 0, -0x140, 1);
+                    playSfx(0xA);
+                    menu->prev = menu->curr;
+                    menu->curr = 6;
+                    if (D_8025A7B0[D_8025A7B4] != 0) {
                         menu->next = 9;
                     } else {
                         *next = 0x10;
                         M2C_FIELD(next, s32 *, -0xCE) = 1;
                     }
+                    break;
                 }
-                break;
-            }
-        }
+                var_s1++;
+                temp_v1_2 = gameState;
+            } while (var_s1 != M2C_FIELD(temp_v1_2, u8 *, 0x84) - 1);
         }
         if (!(var_s4 & 0xFF)) {
             startMenuAnim(&D_800BBF0C, 3, 0x1E, 0, 0, -0x140, 1);

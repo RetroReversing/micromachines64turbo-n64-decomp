@@ -1899,6 +1899,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:65a896ef19742ea896806d9aa84a4fe887eacfcbc646b225d2500ca11e2e9871"
  },
  {
+  "function": "alAudioFrame",
+  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 432-byte function fingerprint 0e9d5fb67ed2bb0e71ff84900b6f8d63dd2b5a57; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1795688324.255135,
+  "score_before": 300,
+  "score_after": 300,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:810ed9b2b738f4d4146476e25da9da67bfbd4fc6c3beccfb1246bf824fa462bc"
+ },
+ {
   "function": "osStartThread",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 280-byte function fingerprint a4a22eacd0967c55f311650f57f1011ac1375390; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
@@ -4170,6 +4179,15 @@
   "created_at": 1795792194.9871,
   "score_before": 685,
   "score_after": 685
+ },
+ {
+  "function": "initRaceStage",
+  "text": "Small-model attempt at func_8006C87C: 2 tries.\n  best 180 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 180 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 340 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 715 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved C kept fences (do-while(0)) and a per-iteration base reload; rewritten as plain u8-index do-while loops with one base pointer, same switch. Own profile 840 -> 180. Left: base sits in a0 not a1 and the arg0 copy (move a1,a0).",
+  "by": "manual-42fa06dce8ae46fe",
+  "created_at": 1795792200.755702,
+  "score_before": 840,
+  "score_after": 180,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:b3ae2063ae7643c8e8afb183ac803576694d32ce7099f52e060750cc7b8a0dae"
  },
  {
   "function": "func_800E57B4",
@@ -11012,6 +11030,15 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e6d5d97ff94430ab20254a9065decb61c8f8959b43db3a39b6729053a904fbac"
  },
  {
+  "function": "initRaceStage",
+  "text": "Best 120 (saved source). Residual is one `move $a1,$a0` at entry: base takes $a0 instead of $a1, which shifts the jump table by 4 bytes. Tried swapping declaration order and indexing via `((s32 *) base)[(u8) i]`; both still 120. Next step: keep base out of the $a0 slot (e.g. assign it from a non-arg expression, or move the base assignment into the case bodies).",
+  "by": "claude-haiku-2",
+  "created_at": 1795919499.153208,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3ae2063ae7643c8e8afb183ac803576694d32ce7099f52e060750cc7b8a0dae"
+ },
+ {
   "function": "func_80068CE0",
   "text": "Plain-C rewrite (not m2c draft): loop 1 stores (s32)D_800BDED8+off at D_800BDED4+off for i<0x31 then 0 at +0x310; D_800BE1E8=D_800BDEC8; D_800BE1EC=0; guard D_80093268==0 && ((u8*)D_80096A0C)[0x74]!=0; loop 2 over D_800BDEC0 with 16-byte stride, three s16 loads to a stack block, u16 at D_800BDBA0 switch (0xC->1, 0xD->2, 0xE->7, 0xF->-1) under (D_80093264!=1)&(v>=0xC), call func_80068EC4(v&0xFFFF, &local, *(s32*)(D_800BDBAC+off), i) when v>=0; D_800BE1F0=0. Best plain-C result 2441 (volatile sp14/sp18, frame 0x38 vs target 0x40). Adding volatile sp1C did not change the frame. An s32 sp10[6] array made it worse (3656) because the local moved the saved-reg offsets. Target frame 0x40 with ra at 0x38 and s0..s3 saved means the locals region is 24 bytes (0x10..0x27); no single local shape found yet. Also the target re-derives the D_800BDED4 base for the final zero store (sll v0,s0,4 after the loop) and uses $a0 for D_800BDED8, which the plain form does not. Next step: find a 24-byte local block (e.g., s16 array or a struct of 3 s32 with address taken) that keeps sp10 at 0x10, then fix the first-loop base register.",
   "by": "claude-haiku-3",
@@ -11766,6 +11793,15 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:72a30cfee54a387de7ef46bb73d7955f6193afe873ed3b86a3f9f25f8c9e99f6"
  },
  {
+  "function": "initRaceStage",
+  "text": "Best 120 (98.8%) at rev c78175e4a9880269b56a. Only residual: ours copies arg0 to $a1 at entry (`move $a1,$a0`) and puts base in $a0; target keeps arg0 in $a0 and base in $a1 (lui/addiu $a1 after the loops). Jump table jtbl_80027250 differs by 4 bytes because of the extra move. Tried: switch((u16)arg0) \u2014 still 120; base replaced by D_800C2E60 directly in each case \u2014 3950 (control flow changed, worse). Next step: find a way to put base in $a1 without moving arg0, e.g. assign base from a value computed after the switch expression is evaluated, or make the three loops use a shared typed pointer declared after the first loop.",
+  "by": "claude-haiku-7",
+  "created_at": 1795920505.14889,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3ae2063ae7643c8e8afb183ac803576694d32ce7099f52e060750cc7b8a0dae"
+ },
+ {
   "function": "updateRaceObjectAnim",
   "text": "Saved best (rev 47b37d31, 200, 98.1%) reconfirmed under own profile: 200. Only residual: target emits `lw $v0,0x1f4($s0)` + `sll $v1,$v0,2` after the func_8004B210 call (target instructions 96-97), and no C form has produced them: a plain `(void)` read is dropped and the other attempts only shuffled registers. Possibly a dead read of arg0->0x1f4 used in a discarded index, or part of the sp10 initialisation order. Tried in this session: nothing new beyond the saved best (6 compiles, 0 improvements). Next step: try writing the read as an index expression whose result feeds a store that is later overwritten (e.g. `sp10[1] = ...` placed after the call), or check the 'sp10' layout (s32[3]) against the target's frame (0x20 stack).",
   "by": "claude-haiku-5",
@@ -12436,6 +12472,15 @@
   "score_before": 320,
   "score_after": 320,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a99cc5b180160f86e41c56d62cbacd6502be0db03c92f309301dd09293802f93"
+ },
+ {
+  "function": "initRaceStage",
+  "text": "Best stays 120 (98.8%). Residual is one `move $a1,$a0` at entry: the compiler puts `base` in $a0 and arg0 in $a1, but the target keeps arg0 in $a0 and base in $a1. Tried this session: `base = D_800C2E60` assigned before the loops (same source as saved, 120; already judged 5 times by other agents). The jump table jtbl_80027250 is 4 bytes off because of the extra move. Next step: change the hypothesis, not the assignment order. Try taking the switch selector from a fresh local (`s32 sel = arg0 & 0xFFFF;` at the top) so arg0 is consumed before base is live.",
+  "by": "claude-haiku-3",
+  "created_at": 1795921525.906077,
+  "score_before": 120,
+  "score_after": 120,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3ae2063ae7643c8e8afb183ac803576694d32ce7099f52e060750cc7b8a0dae"
  },
  {
   "function": "func_800447C8",
@@ -13908,6 +13953,15 @@
   "score_before": 982,
   "score_after": 982,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:72a30cfee54a387de7ef46bb73d7955f6193afe873ed3b86a3f9f25f8c9e99f6"
+ },
+ {
+  "function": "initRaceStage",
+  "text": "Matched (rev 3efadf7c314b060d83a0): switch helpers are called with NO arguments in the original. Passing the `base` pointer to them caused an extra `move $a1,$a0`, moved base to $a0, and shifted all jtbl entries by 4 bytes. Root cause of the score-120 register mismatch and the jtbl_80027250 link warning.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795928481.2311628,
+  "score_before": 120,
+  "score_after": 0,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3ae2063ae7643c8e8afb183ac803576694d32ce7099f52e060750cc7b8a0dae"
  },
  {
   "function": "audioThreadLoop",
@@ -54271,57 +54325,83 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:f204a27a6ce5e9f78a123715c8dec317b7c6c815d8850f6db91ae69a27c5aae8"
  },
  {
-  "function": "initRaceStage",
-  "text": "Small-model attempt at func_8006C87C: 2 tries.\n  best 180 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 180 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float\n  best 340 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 340 under gcc-2.8.1-pm-sn-as -G0 -mips3 -mgp32 -mfp32 -O1\n  best 715 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nSaved C kept fences (do-while(0)) and a per-iteration base reload; rewritten as plain u8-index do-while loops with one base pointer, same switch. Own profile 840 -> 180. Left: base sits in a0 not a1 and the arg0 copy (move a1,a0).",
-  "by": "manual-42fa06dce8ae46fe",
-  "created_at": 1795792200.755702,
-  "score_before": 840,
-  "score_after": 180,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:b3ae2063ae7643c8e8afb183ac803576694d32ce7099f52e060750cc7b8a0dae"
+  "function": "guPerspectiveF",
+  "text": "guPerspectiveF is a libultra library function already named; a comment-only polish changed the compile (score 10655) and was refused, so the matching C stays. Left as is.\n\n[Released without compiling it once; notes not checked by a compile.] Library guPerspectiveF: polish refused (comment edit changed the compile). Matching C unchanged. Skipped.\n\n[Released without compiling it once; notes not checked by a compile.] Same guPerspectiveF again from claim_readable; polish refused earlier. Not compiled. Left unchanged.",
+  "by": "claude-haiku-5-5-25",
+  "created_at": 1796532694.385215,
+  "score_before": 10655,
+  "score_after": 10655,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:0df35202b23f27e409d79c3fa402bdae29a0b8cb2b4c7d3256d95890cc5c867b"
  },
  {
-  "function": "initRaceStage",
-  "text": "Best 120 (saved source). Residual is one `move $a1,$a0` at entry: base takes $a0 instead of $a1, which shifts the jump table by 4 bytes. Tried swapping declaration order and indexing via `((s32 *) base)[(u8) i]`; both still 120. Next step: keep base out of the $a0 slot (e.g. assign it from a non-arg expression, or move the base assignment into the case bodies).",
-  "by": "claude-haiku-2",
-  "created_at": 1795919499.153208,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3ae2063ae7643c8e8afb183ac803576694d32ce7099f52e060750cc7b8a0dae"
+  "function": "func_80030AC0",
+  "text": "Use safe diagnostic d3989e4ae5463c5811f5 (35, SN as0004 O1), not unsafe saved sentinel logic. Mutating a single long-lived index through to its byte offset coalesced the two sign extensions and the a1 copy (320); explicit separate s16/s32 guard aliases plus inner narrowing scored 205. Next step: on the 35 diagnostic retain both independent narrowing uses and change sampled's live range without reusing the original sample argument as the byte offset.\nSafe regular guard and SN O1 direct-sentinel variants\nNormal safe baseline 255; separate guard alias variants 205 under SN O1; historical safe register-only 35 not beaten by direct guard forms",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796532709.572763,
+  "score_before": 255,
+  "score_after": 255,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:59f4cafd787ee9912288828d3909321725697900d1aff225555a57f3b0064fba"
  },
  {
-  "function": "initRaceStage",
-  "text": "Best 120 (98.8%) at rev c78175e4a9880269b56a. Only residual: ours copies arg0 to $a1 at entry (`move $a1,$a0`) and puts base in $a0; target keeps arg0 in $a0 and base in $a1 (lui/addiu $a1 after the loops). Jump table jtbl_80027250 differs by 4 bytes because of the extra move. Tried: switch((u16)arg0) \u2014 still 120; base replaced by D_800C2E60 directly in each case \u2014 3950 (control flow changed, worse). Next step: find a way to put base in $a1 without moving arg0, e.g. assign base from a value computed after the switch expression is evaluated, or make the three loops use a shared typed pointer declared after the first loop.",
-  "by": "claude-haiku-7",
-  "created_at": 1795920505.14889,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3ae2063ae7643c8e8afb183ac803576694d32ce7099f52e060750cc7b8a0dae"
+  "function": "func_800E0300",
+  "text": "Reverified 85 and 17 register-only differences. A fresh tail base changes the region but regresses to 225; direct global access is 730. Explicit y-mask staging is 240, a named first sync literal and equivalent late narrowing both leave 85 unchanged.\nTail address scope and direct global access; y-mask staging and syntax-only arg3 lifetime variants.\nBest remains 85. Target carries late y in t2, early y in a3, and sync in t1; candidate carries y exclusively in t1 and sync in a3.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796532745.180951,
+  "score_before": 85,
+  "score_after": 85,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:bc04a70f5390410d93544759e9caaae26fd0265d1d93e392cd66fe3335726915"
  },
  {
-  "function": "initRaceStage",
-  "text": "Best stays 120 (98.8%). Residual is one `move $a1,$a0` at entry: the compiler puts `base` in $a0 and arg0 in $a1, but the target keeps arg0 in $a0 and base in $a1. Tried this session: `base = D_800C2E60` assigned before the loops (same source as saved, 120; already judged 5 times by other agents). The jump table jtbl_80027250 is 4 bytes off because of the extra move. Next step: change the hypothesis, not the assignment order. Try taking the switch selector from a fresh local (`s32 sel = arg0 & 0xFFFF;` at the top) so arg0 is consumed before base is live.",
-  "by": "claude-haiku-3",
-  "created_at": 1795921525.906077,
-  "score_before": 120,
-  "score_after": 120,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3ae2063ae7643c8e8afb183ac803576694d32ce7099f52e060750cc7b8a0dae"
+  "function": "func_80067540",
+  "text": "Six local repairs left the verified 3860 baseline intact. First mismatch remains paired FP callee saves (sdc1 vs swc1), so tuning field representations under the default profile does not address it. Next step: inspect the full 2060 as0004 diagnostic diff under explicit -O1 and work on its first non-register mismatch.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796532777.285123,
+  "score_before": 4270,
+  "score_after": 3860,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:549bb2ea44e56f1e03c144ac6a30f3a45a113407685e1c4f86e50f871d7b3cd5"
  },
  {
-  "function": "initRaceStage",
-  "text": "Matched (rev 3efadf7c314b060d83a0): switch helpers are called with NO arguments in the original. Passing the `base` pointer to them caused an extra `move $a1,$a0`, moved base to $a0, and shifted all jtbl entries by 4 bytes. Root cause of the score-120 register mismatch and the jtbl_80027250 link warning.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795928481.2311628,
-  "score_before": 120,
-  "score_after": 0,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3ae2063ae7643c8e8afb183ac803576694d32ce7099f52e060750cc7b8a0dae"
+  "function": "func_800353E4",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Boundary review still pending: recorded symbol size 488 vs mapped 772, and the diagnostic leaves exactly 71 extra target words. Do not tune until proposal review; then rejudge existing 7100 -O0 source.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796532785.4743922,
+  "score_before": 12374,
+  "score_after": 12374
  },
  {
-  "function": "alAudioFrame",
-  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 432-byte function fingerprint 0e9d5fb67ed2bb0e71ff84900b6f8d63dd2b5a57; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
-  "by": "autopilot",
-  "created_at": 1795688324.255135,
-  "score_before": 300,
-  "score_after": 300,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:810ed9b2b738f4d4146476e25da9da67bfbd4fc6c3beccfb1246bf824fa462bc"
+  "function": "guPerspectiveF",
+  "text": "Readable attempt blocked. Under the active profile (sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float) the saved matched C and the renamed variant (rev ad2a8c87d75f7c76c74b) both score 10655. sn-n64-272-0001-as0004 -O1 scores 6490; as0004 -O2 scores 1020 (90.6%). The remaining -O2 diff is constants: ROM builds 2.0 and -1.0f as `lui $at,0x4000` / `lui $at,0xbf80` plus mtc1, while we load them from .rdata. The ROM's D_80027B70 is the double pi/180 (3f91df469d353918), and our .rdata holds a different value. Next: find the profile the library match used (likely -O2 with as0004), then retry polish under that profile.",
+  "by": "claude-haiku-5-5-25",
+  "created_at": 1796532795.080777,
+  "score_before": 10655,
+  "score_after": 10655,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:0df35202b23f27e409d79c3fa402bdae29a0b8cb2b4c7d3256d95890cc5c867b"
+ },
+ {
+  "function": "func_802397E8_code_8022EED0",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 85; 51 differing rows (4 opcode, 15 register, 9 operand, 10 reordered, 5 inserted, 8 deleted; advisory).\nTarget: beqz $v0, 0x164\nCandidate: bnez $v0, 0xb88\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = sb $v0, 1($v1)\n  = lbu $v0, 9($v1)\n| T: beqz $v0, 0x164 | C: bnez $v0, 0xb88\n  = addiu $v0, $zero, 0xa\n< T: j func_802397E8_code_8022EED0+0xb98 | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nSaved f7f28b12898c685d797d improved 2220\u21921950 by spelling case 10 as a guarded do/while with identical index != count-1 tests and reloading D_8025A7B4 for the table. Remaining: cases 8 and 4 merge their next=0xA stores out of line instead of inline sb/j tail; case 16 misses branch-likely feeding case 1; case 10 invariant initialization order and table addressing; case 2 base allocation. Duplicating tail calls or inverting branch text alone was neutral/worse. Next step: try placing common animation tail directly after case 2 inside the switch with labels for its two entry variants, removing redundant tail gotos after the switch, to affect jump-threading before delay-slot scheduling.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796532870.109642,
+  "score_before": 3380,
+  "score_after": 1950,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:c7d294eaa3cd4398f1e98b328ad133f9e4211894452b5ec59cadabed04379fec"
+ },
+ {
+  "function": "func_800DF074",
+  "text": "Use reported_corrected (1436); historical 941 uses an uninitialized separate consumer array. Correct source pays for hoisted sp+0x10 into s5, displacing the flags base into s6 and adding a save. Direct indexed access with a common index ties, volatile producer scores 1596, splitting the page-0x16 predicate into two OR terms ties. as0004 O1 still 1126 on corrected source; -fno-rerun-cse-after-loop ties and -fno-loop-optimize did not compile.\nChange producer and consumer stack-ring addressing without changing the ring object.\nEquivalent typed indexing and integer-pointer reassociation do not remove the invariant ring base.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796532913.544974,
+  "score_before": 1436,
+  "score_after": 1436,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:d49bb408927092c769781947ec83dbc023ac5471b209c80ff843ddb1cfe7ea65"
+ },
+ {
+  "function": "func_800841F0",
+  "text": "SDK set-aside already proposed. Reverified 2875. Literal first vector destination 2925 (regional improvement), if/else with single clock store 3100, ternary 3545, preloading MMIO pointers 3992.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796532952.279915,
+  "score_before": 3545,
+  "score_after": 2925,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
  }
 ]

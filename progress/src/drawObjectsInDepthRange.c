@@ -17,7 +17,7 @@ s32 func_800607FC(s32 *, s32 *);
 s32 drawEffectSprite(void *, u8);
 s32 drawTexturedObject(void *);
 s32 func_800DA83C(void *);
-s32 func_800DAA24(void *, u32);
+s32 drawTexturedSprite(void *, u32);
 inline static char *inline_fn(void *arg0)
 {
   return ((char *) arg0) + 0x54;
@@ -100,7 +100,7 @@ void drawObjectsInDepthRange(s16 arg0, s16 arg1)
           }
           else
           {
-            func_800DAA24(((char *) objNode) + 0x10, (*((u8 *) (((char *) objNode) + 0x55))) >> 1);
+            drawTexturedSprite(((char *) objNode) + 0x10, (*((u8 *) (((char *) objNode) + 0x55))) >> 1);
           }
         }
         else
