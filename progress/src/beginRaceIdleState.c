@@ -16,7 +16,7 @@ M2C_UNK updateRaceSlotsForState();                            /* extern */
 M2C_UNK clearMenuPickSlots(void *);                      /* extern */
 extern void *gameState;
 
-void func_80059D48(void) {
+/* Clears the menu pick slots, puts the race state machine into the idle state (9) and refreshes the race slot tables. */ void beginRaceIdleState(void) {
     clearMenuPickSlots(gameState + 0x79);
     M2C_FIELD(gameState, s8 *, 0x70) = 9;
     M2C_FIELD(gameState, s8 *, 0x71) = 3;
