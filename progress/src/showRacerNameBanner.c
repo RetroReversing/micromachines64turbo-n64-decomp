@@ -16,7 +16,7 @@ s32 getRacerNameBankEntry();
 s32 getRacerName();
 s32 startFadeMessage();
 void *popFreeObjectNode();
-void *func_800CEB10();
+void *findActiveObjectByKey();
 extern u8 D_8009328E;
 extern s32 gBannerPhase;
 extern s32 updateRaceBannerTimer;
@@ -25,7 +25,7 @@ extern s32 updateRaceBannerTimer;
     s32 racerName;
     void *bannerNode;
 
-    bannerNode = func_800CEB10(7);
+    bannerNode = findActiveObjectByKey(7);
     if (bannerNode != NULL) {
         M2C_FIELD(bannerNode, s16 *, 0x14) = 0xC7;
     }

@@ -13,12 +13,12 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK freeObjectNode(s32);                         /* extern */
-s32 func_800CEB10(M2C_UNK);                         /* extern */
+s32 findActiveObjectByKey(M2C_UNK);                         /* extern */
 
 void func_800D4370(void) {
     s32 temp_v0;
 
-    temp_v0 = func_800CEB10(0x16);
+    temp_v0 = findActiveObjectByKey(0x16);
     if (temp_v0 != 0) {
         freeObjectNode(temp_v0);
     }

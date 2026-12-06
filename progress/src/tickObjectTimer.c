@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK func_80065FBC();                            /* extern */
 M2C_UNK freeObjectNode(void *);                      /* extern */
 
-void func_800D06F4(void *arg0) {
+void tickObjectTimer(void *arg0) {
     u16 temp_v0;
 
     temp_v0 = M2C_FIELD(arg0, u16 *, 0xC) - 1;

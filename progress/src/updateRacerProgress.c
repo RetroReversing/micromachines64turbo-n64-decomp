@@ -24,7 +24,7 @@ void func_80040628(void *); /* matched callee */
 void updateLapDigit(s32); /* matched callee */
 void func_80066D1C(void); /* matched callee */
 void func_8006EE30(void *); /* matched callee */
-void func_800D0740(void); /* matched callee */
+void startRaceSplitDisplay(void); /* matched callee */
 void func_800D07F8(s32, s32, s32); /* matched callee */
 void spawnRacerJitterEffect(s32); /* matched callee */
 void showRacerNameBanner(s32); /* matched callee */
@@ -107,7 +107,7 @@ extern M2C_UNK func_800D17AC;
                                     assignNextRacerToPlace(arg0);
                                 } else if (M2C_FIELD(arg0, u8 *, 0x130) == 0) {
                                     updateLapDigit((s32) (s16) M2C_FIELD(arg0, u16 *, 0x13E));
-                                    func_800D0740();
+                                    startRaceSplitDisplay();
                                     countdownBeepReady = 0;
                                     func_80066D1C();
                                     M2C_FIELD(arg0, u8 *, 0x130) = 1U;
@@ -131,7 +131,7 @@ extern M2C_UNK func_800D17AC;
                                 }
                             } else {
                                 updateLapDigit((s32) (s16) M2C_FIELD(arg0, u16 *, 0x13E));
-                                func_800D0740();
+                                startRaceSplitDisplay();
                             }
                         } else {
                             func_800405FC(arg0);

@@ -10,7 +10,7 @@ s32 initRacerRaceState(void *);
 s32 updateLapDigit(s16);
 s32 drainRacerEffectState(void *);
 s32 freeObjectNode(void *);
-void *func_800CEB10(s32);
+void *findActiveObjectByKey(s32);
 s32 findTrackCellById(s32 *, s32);
 s32 initCameraChannels(void *, s16, s16, s16);
 s32 setCameraTarget(s32 *, s32, s32, s32);
@@ -131,7 +131,7 @@ void func_800CF388(void *arg0) {
             findTrackCellById(sp10, 0x75);
             var_s5 = 0x75;
             var_s6 = (*(u16 *)((s8 *)(*(s32 **)((s8 *)var_s4 + 0x10)) + 0x13E));
-            var_s4 = func_800CEB10(0xA);
+            var_s4 = findActiveObjectByKey(0xA);
             (*(s8 *)((s8 *)var_s4 + 0x35)) = 0;
         } else {
             { typedef struct { s32 x[3]; } Copy3; void *p0 = *(void **)((s8 *)var_s4 + 0x10); *(Copy3 *)sp10 = *(Copy3 *)((s8 *)p0 + 0x148); }
