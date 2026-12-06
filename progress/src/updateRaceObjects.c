@@ -17,7 +17,7 @@ extern f32 m2c_fbits;
 #endif
 
 s32 queueRumbleEffect();
-s32 func_8003B0B0();
+s32 updateRacerPhysicsFrame();
 s32 smoothRumbleOffset();
 s32 updateRaceObjectMotion();
 s32 updateRaceObjectMarker();
@@ -82,7 +82,7 @@ extern u32 racerPairDistance[][8];
             objectType = (*(u16 *)((s8 *)raceObject + 0x160));
             if (objectType == 0) {
                 if ((*(u8 *)((s8 *)raceObject + 0x12C)) == 0) {
-                func_8003B0B0(raceObject);
+                updateRacerPhysicsFrame(raceObject);
                 smoothRumbleOffset(raceObject);
                 updateRaceObjectMotion(raceObject);
                 updateRaceObjectMarker(raceObject, raceObject + 0xF4);
