@@ -29,12 +29,12 @@ extern s8 D_800974E8;
 extern s8 gInputRunLength;
 extern s8 D_800974EA;
 extern s32 D_801E13E8;
-extern s32 D_801E13EC[];
+extern s32 inputRecordCount[];
 extern s32 D_801E13F0;
-extern s32 D_801E13F4;
-extern s32 D_801E13F6;
-extern s32 D_801E13F8;
-extern s32 D_801E13FA;
+extern s32 inputRecordStickX;
+extern s32 inputRecordStickY;
+extern s32 inputRecordButtons;
+extern s32 inputRecordRunLength;
 extern s32 D_801E3334;
 extern s32 D_801E3340;
 extern s32 D_801E3342;
@@ -49,14 +49,14 @@ extern s32 D_80208418;
 
     if (((*(s32 *)((s8 *)&D_801E13F0 + 0)) == raceHudPage) && (((*(u8 *)((s8 *)gameState + 0x296C)) != 0) || ((*(u8 *)((s8 *)gameState + 0x71)) != 1))) {
         if (((*(s32 *)((s8 *)&D_801E13E8 + 0)) != -1) && (((*(s32 *)((s8 *)&D_801E13E8 + 0x1F4C)) == -1) || ((*(s32 *)((s8 *)&D_801E13E8 + 0)) < (*(s32 *)((s8 *)&D_801E13E8 + 0x1F4C))))) {
-            for (entryIndex = 0; entryIndex < D_801E13EC[0]; entryIndex++) {
+            for (entryIndex = 0; entryIndex < inputRecordCount[0]; entryIndex++) {
                 entryOffset = entryIndex * 8;
-                *((s16 *)((s8 *)&D_801E3340 + entryOffset)) = *((u16 *)((s8 *)&D_801E13F4 + entryOffset));
-                *((s16 *)((s8 *)&D_801E3342 + entryOffset)) = *((u16 *)((s8 *)&D_801E13F6 + entryOffset));
-                *((s16 *)((s8 *)&D_801E3344 + entryOffset)) = *((u16 *)((s8 *)&D_801E13F8 + entryOffset));
-                *((s8 *)((s8 *)&D_801E3346 + entryOffset)) = *((u8 *)((s8 *)&D_801E13FA + entryOffset));
+                *((s16 *)((s8 *)&D_801E3340 + entryOffset)) = *((u16 *)((s8 *)&inputRecordStickX + entryOffset));
+                *((s16 *)((s8 *)&D_801E3342 + entryOffset)) = *((u16 *)((s8 *)&inputRecordStickY + entryOffset));
+                *((s16 *)((s8 *)&D_801E3344 + entryOffset)) = *((u16 *)((s8 *)&inputRecordButtons + entryOffset));
+                *((s8 *)((s8 *)&D_801E3346 + entryOffset)) = *((u8 *)((s8 *)&inputRecordRunLength + entryOffset));
             }
-            entryCount = D_801E13EC[0];
+            entryCount = inputRecordCount[0];
             if (entryCount < 0x3E7) {
                 *((u8 *)((s8 *)&D_801E3346 + (entryCount * 8))) = 0xFF;
             }

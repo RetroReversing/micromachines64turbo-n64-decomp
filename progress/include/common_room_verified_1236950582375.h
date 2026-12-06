@@ -25,3 +25,15 @@ typedef int s32_bool;
 s32 func_80030AC0(s16, s32);
 
 typedef struct { s32 f[8]; } CopyStruct32x8;
+
+/* Per-entry parameters read from a byte stream by readRecordFromBytes (readRecordFromBytes). */
+typedef struct {
+    u8 pad_0[0x20];
+    f32 fraction;       /* 0x20: byte / 50.0 */
+    u8 pad_24[0x92];
+    u8 flag;            /* 0xB6 */
+    u8 pad_B7[0x1E];
+    u8 count;           /* 0xD5 */
+    u8 pad_D6[0x6];
+    f32 angleStep;      /* 0xDC: pi / count */
+} TuningRecord;
