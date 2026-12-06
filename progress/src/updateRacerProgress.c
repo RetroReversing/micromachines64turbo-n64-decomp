@@ -23,7 +23,7 @@ void func_800405FC(void *); /* matched callee */
 void func_80040628(void *); /* matched callee */
 void updateLapDigit(s32); /* matched callee */
 void func_80066D1C(void); /* matched callee */
-void func_8006EE30(void *); /* matched callee */
+void releaseSecondaryFadeIfInactive(void *); /* matched callee */
 void startRaceSplitDisplay(void); /* matched callee */
 void scheduleObjectCallback(s32, s32, s32); /* matched callee */
 void spawnRacerJitterEffect(s32); /* matched callee */
@@ -111,7 +111,7 @@ extern M2C_UNK startRaceEndFade;
                                     countdownBeepReady = 0;
                                     func_80066D1C();
                                     M2C_FIELD(arg0, u8 *, 0x130) = 1U;
-                                    func_8006EE30(arg0);
+                                    releaseSecondaryFadeIfInactive(arg0);
                                     positionRank = insertRacerRank(arg0);
                                     M2C_FIELD(arg0, s16 *, 0x248) = positionRank;
                                     if (positionRank == 1) {
@@ -137,7 +137,7 @@ extern M2C_UNK startRaceEndFade;
                             func_800405FC(arg0);
                             if (((s16) M2C_FIELD(arg0, u16 *, 0x13E) >= D_8009326C) && (M2C_FIELD(arg0, u8 *, 0x130) == 0)) {
                                 M2C_FIELD(arg0, u8 *, 0x130) = 1U;
-                                func_8006EE30(arg0);
+                                releaseSecondaryFadeIfInactive(arg0);
                                 func_80040628(arg0);
                                 placeNum = 2;
                                 if (raceObjectCount < 2) {

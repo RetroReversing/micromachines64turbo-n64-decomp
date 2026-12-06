@@ -8,7 +8,7 @@ s32 func_800685BC(s32);
 void recordInputSample(s32, s16, s16);
 s32 readRecordedInputFrame(u16 *, u16 *);
 void dispatchPlayerRacerState(void *);
-void func_8006EE30(void *);
+void releaseSecondaryFadeIfInactive(void *);
 void dispatchRacerEffectState(void *);
 void drainRacerEffectState(void *);
 extern u8 altSoundMode;
@@ -264,7 +264,7 @@ void updatePlayerRacerInput(void *arg0)
         {
           do
           {
-            func_8006EE30(arg0);
+            releaseSecondaryFadeIfInactive(arg0);
           }
           while (0);
         }

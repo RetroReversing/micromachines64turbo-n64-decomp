@@ -14,8 +14,8 @@ typedef s32 M2C_UNK32;
 
 M2C_UNK clearSecondaryFadeSlot();                            /* extern */
 
-void func_8006EE30(void *arg0) {
-    if ((u32) (M2C_FIELD(arg0, u16 *, 0x24A) - 1) >= 0xCU) {
+/* Releases the secondary fade slot when the object's mode at 0x24A is outside 1..12. */ void releaseSecondaryFadeIfInactive(void *object) {
+    if ((u32) (M2C_FIELD(object, u16 *, 0x24A) - 1) >= 0xCU) {
         clearSecondaryFadeSlot();
     }
 }
