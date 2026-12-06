@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern M2C_UNK D_801DD870;
+extern M2C_UNK sortObjectBase;
 
-s32 getSortEntryIndex(s32 arg0) {
-    return (s32) -((arg0 - (s32) &D_801DD870) * 0x05050505) >> 2;
+/* Converts a sort object pointer into its index in the sort tables, which is used as the key into objectDepthTable and sortQueueObjects. */ s32 getSortEntryIndex(s32 object) {
+    return (s32) -((object - (s32) &sortObjectBase) * 0x05050505) >> 2;
 }
