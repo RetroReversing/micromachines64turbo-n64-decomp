@@ -4692,22 +4692,6 @@
   "score_after": 320
  },
  {
-  "function": "updateCarEngineSound",
-  "text": "Small-model attempt at func_80040D04: 0 tries.\nSkipped: saved best 1720 is above 500 (138 instructions). Released without a try.",
-  "by": "manual-f0eb82d2e19c4c6a",
-  "created_at": 1795810241.36587,
-  "score_before": 1300,
-  "score_after": 1300
- },
- {
-  "function": "updateCarEngineSound",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80040D04: 0 tries.\nSkipped: saved best 1720 is above 500 (138 instructions). Released without a try.",
-  "by": "manual-f0eb82d2e19c4c6a",
-  "created_at": 1795810244.0381582,
-  "score_before": 1300,
-  "score_after": 1300
- },
- {
   "function": "func_80030AC0",
   "text": "Small-model attempt at func_80030AC0: 4 tries.\n  best 275 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 355 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 1020 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nNear-miss 275 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 kept as compiler trial 58f2eb87035bfc0503fc (not applied).\nStart: saved best 480 (own -O1). Removing the do/while(0) fence and indexing with a separate temp (arg0*4) gave 355 (submitted, kept). Direct table condition instead of inline_fn: 890 (worse). Remaining: target copies arg1 to v1 at entry and reads the table through at, ours uses a1 and a0 for the address. Not matched.",
   "by": "manual-0c1602ea568243f6",
@@ -14840,14 +14824,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e339f051c9a57556ec7f222e5b789235ff9d5695882a73836de7a3d49bdef180"
  },
  {
-  "function": "updateCarEngineSound",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: the saved best (1720) is for a 138-instruction function, and the draft has an unresolved `abs`/divide-by-field expression chain plus the `m2c_bits` helpers, so it is far from the target. Not compiled. Next step: write the first block (the `0x224` clamp at +0x216/+0x228 times 3) as a separate compile to confirm the prologue and the first 20 instructions match, then extend one block at a time.",
-  "by": "claude-haiku-5",
-  "created_at": 1795931024.6003578,
-  "score_before": 1195,
-  "score_after": 1195
- },
- {
   "function": "func_80049F40",
   "text": "Releasing for handoff, not for lack of options: this session is at low effort and I can't finish the structural rewrite here. Measured: draft at revision 25d02f93cce57e34a080 scores 2585; saved best is 2510 (permuter lane, in saved_best). The first mismatch is the arg2 dispatch: the target branches on arg2 with beq/beql to a shared path, while the candidate emits bnez plus extra `sll $v0,$a1,16`. Field offsets also differ: case 0 and case 3 copy offset 2 (lhu $v0,2($a0) / sh $v0,2($s0)) where the candidate uses 6. Next step: fix the offset mapping per arm from get_assembly, then restore saved_best (2510) and try one shared epilogue for the four cases.",
   "by": "claude-haiku-6",
@@ -15563,15 +15539,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:665bbfca2b4c55740bf6b06f6d1840b3a73f1979970f2fc6fab4b23389d9b52d"
  },
  {
-  "function": "updateCarEngineSound",
-  "text": "Stalled after 3 compiles; saved best 1195 stands. The 1740 variant (prototyped external abs) was the closest this claim, and the inlined-abs plus reordered-multiply variant scored 2135. Next step: start from the saved 1195 C and only change the first block (the 0x224 clamp with `(0x216 + 4) * 0x228 * 3`), checking the mult operand order against the saved version before touching the abs or divide chain.",
-  "by": "claude-haiku-2",
-  "created_at": 1795932707.9068742,
-  "score_before": 1195,
-  "score_after": 1195,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af66ca2e68268227a20074157f85075e77488d65dcef7d23d748a98d83bc97df"
- },
- {
   "function": "readTrackGrid",
   "text": "Not matched. Best kept: 1665 (88.1%), revision 00bab6f30b24bb1b6fb0 (cursor starts at arg0+2). Later reorder to arg0+1 (revision 6dd734863eadc985cd45) scored 1710, worse. Saved best 245 is an older draft and remains the reference. Structure is right: two header calls, s16/u16 stores at arg1+0/+2, base pointers at +0x14 (D_801D59E0+D_800B3000) and +8 (D_801DFAE8+D_800B3000*4), D_800B3000 += w*h, three func(...,2) reads, cur += 6+2wh, i<h/j<w nest with byte and pointer stores, inner k<(nb&0xFF) loop with func_800477C8(p,cur,5) and two func(...,2) reads. Remaining diff: target frame 0x60 with 11 saved regs and the cursor kept in $s2; mine uses 0x48. Next step: start from 00bab6f30b24bb1b6fb0 and keep the cursor in one s32 local across the header reads; verify the func_80047724 / func_800477C8 prototypes against matched twins before changing them.",
   "by": "claude-haiku-5",
@@ -16240,14 +16207,6 @@
   "score_before": 831,
   "score_after": 831,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:53f5b0776342cdc35ebb95589db7e4d542776c161b8188b491af1f2b7dc51482"
- },
- {
-  "function": "updateCarEngineSound",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released to stop early at low effort. The draft has an unresolved abs/divide chain and m2c_bits helpers, so start from the saved 1195 C and the 0x224 clamp block first, as the earlier handoff says.",
-  "by": "claude-haiku-8",
-  "created_at": 1795933629.393982,
-  "score_before": 1195,
-  "score_after": 1195
  },
  {
   "function": "spawnRacerDustEffect",
@@ -20239,15 +20198,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5a76604bae334493069bf07c168c37fe3b41af0ed9b6e8d6a0abae4854a4607e"
  },
  {
-  "function": "updateCarEngineSound",
-  "text": "Saved best 1195 (91.3%). Four compiles this session, none improved. Target abs idiom is `lw v0,0x84(s0); bgez v0,skip; move s2,v0; negu s2,s2`, while the saved `int abs(int)` draft emits `bltzl; negu`. Replacing abs with manual forms (assignment+if, if/else, ternary) all scored 1500 (worse) \u2014 keep the abs() prototype. Swapping the first multiply's operands `0x228 * (0x216+4)` scored 1410 (worse); keep the saved order. Dominant residual is a register-allocation cascade from row 6 (target `lh $v1,0x216`, candidate `lh $v0,0x216`), plus target-only `move $s2,$v0` in three places. This function has had 52 attempts; treat as hard.\nabs->manual assignment+if, if/else, ternary (all 1500); swapped first multiply operands (1410)\nAll four source edits produced worse scores than the inherited 1195; move-on budget exhausted",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795945236.85747,
-  "score_before": 1195,
-  "score_after": 1195,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af66ca2e68268227a20074157f85075e77488d65dcef7d23d748a98d83bc97df"
- },
- {
   "function": "readTrackGrid",
   "text": "Improved 250->200 this session. Best revision 27e94be643cdac82e4e8. Win: reordered prologue to `temp_s2_2 = arg0; temp_s7 = func_80047724(temp_s2_2, 1); temp_s2_2 += 1;` (semantically identical) which forces GCC to emit `move $s2,$a0` and keep $s2 live across the call. Remaining 10 rows all regalloc/scheduling: (1) prologue move order target `move $s2,$a0; move $s6,$a1` vs ours swapped; (2) each `addiu $s2,$s2,1` is scheduled before its call in target (right after `move $a0,$s2`) but after the call in ours, at 3 sites. TRIED worse/no-change: adding prototypes to func_80047724/func_800477C8 (250, no change); declaration swap of temp_s0/temp_s2_2 (200, no change); explicit temp_s0=arg1 (920); `func(temp_s2_2-1,1)` (485). Budget exhausted.",
   "by": "opencode-hy4-flash-free-4",
@@ -24130,15 +24080,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3681ec4bff8b7a6d4ecf8f78ae97b13e97f8eed8e7404fc5059124ba771032e3"
  },
  {
-  "function": "updateCarEngineSound",
-  "text": "Best 905 (93.4%), 138/138 instructions, 44 diff rows: 32 register, 4 reordered, 2 opcode, 1 missing. Frame 0x20 matches; no boundary issue.\n\nFirst block: target computes `lh $v1,0x216; addiu $v1,$v1,4; lh $v0,0x228; mult $v1,$v0; mflo $v1; sll $v0,$v1,1; addu $v0,$v0,$v1; lw $v1,0x224; addu $v0,$v0,$v1; sw $v0,0x224`. Candidate has v0/v1 swapped throughout this chain. The rest is one global register-allocation cascade: target keeps the first abs in $s2 (with `bgez $v0; addu $s2,$v0,$zero` delay slot + `negu $s2,$s2`), the second abs in $s1 (`bgez $s1; move $v1,$s1`), and the multiply/divide temporaries in $v1/$s2; candidate uses $v0/$s1 for these.\n\nTried from baseline 8c1ad17af732573a5977, all judged:\n- manual abs via an if statement -> 905, changed 5 rows (fixes the bgez/move idiom but a new register diff appears elsewhere).\n- named `s32 t = field_216 + 4` intermediate before the first multiply -> 905, byte-identical.\n- both combined -> duplicate-label compile error (the combined patch repeated `block_4`; avoid spanning that label).\n- try_local_repairs (narrowed_call_argument / callee_parameter_width / goto_chain_tail_split): 1200 / 905 / 905, no improvement.\n- search_flags: all 12 flag variants score 905. compiler_experiments: gcc-2.7.2-kmc -O1 -g 1965, -O2 7125, sn-n64-272-0001-as0004 905, sn-n64-272-0001 -O2 3235. Compiler and flags are right; source shape is the problem.\n- Earlier agents tried prototyped external abs (1740) and inlined abs + reordered multiply (2135).\n\nSearch-brief warning: thousands of local_weight_ladder / run_weight_scope / temporary_hoist trials gave 0 improvements; do not repeat those families. Baseline revision 8c1ad17af732573a5977 retained (m2c draft, same source as verified 905).",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795964618.406858,
-  "score_before": 905,
-  "score_after": 905,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af66ca2e68268227a20074157f85075e77488d65dcef7d23d748a98d83bc97df"
- },
- {
   "function": "buildCameraViewDisplayList",
   "text": "[Released without compiling it once; notes not checked by a compile.] Compiler finding (most important): identical saved C (rev 865a4a1b799136fd7ae3) scores 120 under `sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float`, versus 1620 under the unit's default sn-n64-272-0001 -O1, 550 under gcc-2.7.2-kmc -O1, 990 under gcc -O1 -g. as0004 is clearly the target compiler family; under default 0001 the FP prologue emits 4x swc1 while the ROM has sdc1 $f20/$f22, and as0004 fixes that. Shared as knowledge proposal #4294967642. Remaining 120-score diff is exactly one scheduling choice: ROM has `swc1 $f0,0x18($sp); mfc1 $a2,$f2; lui $a3,0x3faa; ori $a3,$a3,0xaaab; jal guPerspective; addiu $a1,$sp,0x40`, while our build emits addiu $a1 before mfc1 and puts ori $a3 in the delay slot. Nothing else differs (no regalloc, no stack). Tried and failed to change that: separate/precomputed fovy temp (score 135, also changes FP reg $f2->$f6), separate temp_fs1 assignment (220), pointer local for &sp40 (120), temp for 0x3FAAAAAB (120), void* / s32 / void-return prototypes for guPerspective (120/120/120), arg2 as s32 (120), volatile sp40 (220), aligned sp40, struct-wrapped sp40 (didn't compile in isolation), reordering sp30/sp40 declarations (120), removing M2C_DEFINES (120). Flags that leave score at 120: -g, -fno-schedule-insns, -fno-schedule-insns2, -fno-peephole, -fno-gcse, -fno-inline, -fno-expensive-optimizations. -O2, -fno-delayed-branch, -fno-omit-frame-pointer are much worse. D_800AD200 as plain void* instead of `.block` is much worse (1195 under gcc). Do not repeat these.",
   "by": "opencode-hy4-flash-free-2",
@@ -27021,15 +26962,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:05d0497e1914e77af82a6c1c05e0488f509f7e3748cfa519ab87be57310b5b5a"
  },
  {
-  "function": "updateCarEngineSound",
-  "text": "Best remains 905 (revision 8c1ad17af732573a5977). Tried: (1) full rewrite splitting abs into explicit if and computing divisor (a+0x2000)/3 before the <<12 shift, reusing field_1F4 for the later multiply \u2014 score 1375, much worse; (2) five variants of the first abs expression \u2014 all 905 or worse, none changed the branch shape. Target's first abs is `lw v0,0x84; bgez v0,skip; addu s2,v0,zero; negu s2,s2`; every source form tried emits `bltzl v0,...; negu v0,v0`. Second abs already matches. Target computes `(field_1F4+0x2000)/3` before `sll s2,12`, unlike the m2c draft's left-to-right expression. Remaining diff is mostly register allocation cascading from these two points.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795980895.254239,
-  "score_before": 905,
-  "score_after": 905,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af66ca2e68268227a20074157f85075e77488d65dcef7d23d748a98d83bc97df"
- },
- {
   "function": "updateRaceCountdownSfx",
   "text": "NEAR-MATCH, best 385 (97.7%), 171 target insns vs 170 ours. Baseline revision 16fc33d64421ce0d65c1 (cac510b227997452235f has same diff). Single structural diff: target emits branch-LIKELY `bnel $v0,$zero,0x154` at D_800BD2B8 test with `addiu v0,1` in its (annulled-on-fallthrough) slot plus an extra `bnez $v0,0x15c`; ours emits plain `bnez $v0,0x150` with the same slot and no second branch. Downstream 5 regalloc rows and 2 reorderings follow from it. Tried and all failed to improve: 12 flag variants via search_flags (all 385), 6 compilers via compiler_experiments (all much worse: 2140-8615), 6 source shapes via compile_variants (u8 temp=1 before if -> 595; direct assignment -> 515; nested if/else, inverted goto skip, do-while(0) wrapper, simplified || -> all 385), prove_chain with 6 control-flow families (no children generated). 7 agents/81 attempts historically all at 385.\nSix independent patches to the D_800BD318 flag block (temp-before-if, nested if/else, boolean assignment, inverted goto, do-while(0), simplified ||): scores 595/385/515/385/385/385. search_flags 12 variants all 385; compiler_experiments 6 compilers all worse; prove_chain 6 families no children.\nNo improvement; best remains 385. Target needs `bnel $v0,$zero,0x154` + `bnez $v0,0x15c` where ours has single `bnez $v0,0x150`.",
   "by": "opencode-hy4-flash-free-3",
@@ -28163,24 +28095,6 @@
   "created_at": 1795987856.645466,
   "score_before": 12215,
   "score_after": 12215
- },
- {
-  "function": "updateCarEngineSound",
-  "text": "Best 905 (revision 8c1ad17af732573a5977, m2c draft with `int abs(int)`). Whole-function regalloc cascade: 138 insns both, 44 differing rows (37 register, 4 reordered, 2 opcode, 1 deleted). Target pins `(0x216+4)` in $v1 and `0x228` in $v0 for first mult; abs results in $s2/$a1 via `bgez ...; move $s2,$v0; negu $s2,$s2` while ours emits `bltzl $v1,...; negu $v1,$v1`; target computes the divisor `((0x1F4+0x2000)/3)` before `sll $v1,$s2,0xC`, ours shifts earlier. Tried without gain: explicit if / ternary / goto-form abs (all still `bltzl`, score 905), swapped mult operands (1120), full rewrite with separate q/numerator/divisor locals (1125), local repairs narrowed_call_argument/callee_parameter_width/goto_chain_tail_split (no improvement). search_flags not tried but struct is S_D_802081A8 (0x220 is u16). Next step: find a source form that keeps the abs result in a callee-saved reg ($s2) and delays the numerator shift until after the divisor is computed \u2014 likely by making more locals live across that point or by an explicit struct-typed expression.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795988014.317682,
-  "score_before": 905,
-  "score_after": 905,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af66ca2e68268227a20074157f85075e77488d65dcef7d23d748a98d83bc97df"
- },
- {
-  "function": "updateCarEngineSound",
-  "text": "Best 905 (revision 8c1ad17af732573a5977, m2c draft with `int abs(int)`). Whole-function regalloc cascade: 138 insns both, 44 differing rows (37 register, 4 reordered, 2 opcode, 1 deleted). Target pins `(0x216+4)` in $v1 and `0x228` in $v0 for first mult; abs results in $s2/$a1 via `bgez ...; move $s2,$v0; negu $s2,$s2` while ours emits `bltzl $v1,...; negu $v1,$v1`; target computes the divisor `((0x1F4+0x2000)/3)` before `sll $v1,$s2,0xC`, ours shifts earlier. Tried without gain: explicit if / ternary / goto-form abs (all still `bltzl`, score 905), swapped mult operands (1120), full rewrite with separate q/numerator/divisor locals (1125), local repairs narrowed_call_argument/callee_parameter_width/goto_chain_tail_split (no improvement). search_flags not tried but struct is S_D_802081A8 (0x220 is u16). Next step: find a source form that keeps the abs result in a callee-saved reg ($s2) and delays the numerator shift until after the divisor is computed \u2014 likely by making more locals live across that point or by an explicit struct-typed expression.\n\nSee add_note on function. Residual is a 37-register-row cascade; abs always emits bltzl regardless of source form; target uses bgez+move in $s2 and computes divisor before the <<12 shift.\nm2c draft with abs()/explicit-if/goto abs, swapped mult operands, full rewrite with q/numerator/divisor locals, three local-repair families\nbest stays 905; swapped-mult 1120; rewrite 1125; local repairs no better",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795988014.317682,
-  "score_before": 905,
-  "score_after": 905,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af66ca2e68268227a20074157f85075e77488d65dcef7d23d748a98d83bc97df"
  },
  {
   "function": "drawTextureVariant",
@@ -29572,15 +29486,6 @@
   "score_after": 2005
  },
  {
-  "function": "updateCarEngineSound",
-  "text": "Restored saved_best rev 8c1ad17af732573a5977 (score 905, 138 insns, 44 differing rows: 37 register, 2 opcode, 4 reorder, 1 deleted). Whole-function register-allocation cascade, not a semantic mismatch. This session: m2c draft with plain if-form abs and plain var_v1 assignment (no do-while) = 1500; if-form abs using -temp var and do-while kept = 1210; swapping multiplication factors (0x228 first) = 1120; first abs if-form + second abs() = 905 but that exact source had already been reached 5 times by 3 agents. try_local_repairs(compare=true) families narrowed_call_argument/callee_parameter_width/default_into_then: best 905 (equal), no improvement. Target abs blocks are `lw $v0,0x84; bgez $v0,L; addu $s2,$v0,$zero; negu $s2,$s2` while every C form tried emits `bltzl` + negu; target first multiply pins 0x216+4 in $v1 and 0x228 in $v0, ours the reverse. Draft hint untaken: temp_v0/temp_v0_2/temp_v0_3 have non-overlapping lifetimes; sharing one local may retarget regalloc.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1795995962.265465,
-  "score_before": 905,
-  "score_after": 905,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af66ca2e68268227a20074157f85075e77488d65dcef7d23d748a98d83bc97df"
- },
- {
   "function": "updateRaceCountdownSfx",
   "text": "MATCHED (score 0, revision e3bc7643890cc20cd5c0) from baseline f251.../87121... (score 25, 5 register rows). The only needed change was inside the `D_800BD2F8 || D_800BD2FC != 0x7FFFFFFF` branch: replace `temp_a2 = D_800BD2FC - D_800BD2BC;` with the two statements `temp_a2 = D_800BD2FC; temp_a2 -= D_800BD2BC;`. This makes the load of the minuend and the sub result the same pseudo, so SN64 GCC -O1 emits `lui/lw $a2,%hi/%lo(D_800BD2FC); lui/lw $v0,...D_800BD2BC; subu $a2,$a2,$v0` (target) instead of loading into $v0/$v1 and subtracting into $a2. All other surrounding code was already correct; no declaration/type changes needed. category=temporaries.",
   "by": "opencode-hy4-flash-free-7",
@@ -30231,15 +30136,6 @@
   "created_at": 1796000228.722677,
   "score_before": 4412,
   "score_after": 4412
- },
- {
-  "function": "updateCarEngineSound",
-  "text": "Best: revision 8c1ad17af732573a5977, score 905, 44 diff rows (37 regalloc, 4 reorder, 2 opcode, 1 deleted) \u2014 whole-function register cascade, not semantics. Fully decoded target: clamps field(0x224) to [-0x28,0x28] and sets field(0x228)=\u00b11; first abs(field(0x84)) into $s2 via target's `bgez $v0; move $s2,$v0; negu $s2,$s2`; temp_lo = ((abs+field(0x220))*0x780 / field(0x20C) + 0x1B00 + field(0x224))<<12 / ((field(0x1F4)+0x2000)/3); var_v1 = round-up(field(0x222)*field(0x1F4), 0xFFF); second abs(field(0x84)) into $a1; var_s1 = var_v1>>12 then adjusted if abs2 < field(0x1DC)/2; two call pairs guarded by field(0x21C)>=0 and field(0x234)>=0. Target first mult: lh v1,0x216; addiu v1,+4; lh v0,0x228; mult v1,v0. Target keeps result in v0 and stores field(0x224) BEFORE the slti; ours keeps it in v1 and stores after the branch. FAILED this session: handoff's temp_v0_2\u2192temp_v0 patch 1095; sharing both abs locals 1095/1135; swapped first multiply factors 1120; local repairs: s32 third arg 1200, int callee param 905 (no change), goto-chain split 905 (no change). Earlier agents: abs/ternary/if forms, callee prototype widths all >=905.\nabs() builtin, ternary abs, if-form abs, sharing temp_v0 locals, factor swap\nabs still emits `bltzl $v0,...` with result in v0/v1 instead of $s2; score stays 905",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796000252.388032,
-  "score_before": 905,
-  "score_after": 905,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af66ca2e68268227a20074157f85075e77488d65dcef7d23d748a98d83bc97df"
  },
  {
   "function": "func_800E7858",
@@ -37689,15 +37585,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:97b1f317df859bd79d1890ac0893946725fc0fe019a0230195fd0e7ae22d3137"
  },
  {
-  "function": "updateCarEngineSound",
-  "text": "Improved inherited 345 -> 70 (98.8%, 138 insns exact). Best revision 6e679b83661800526dbd restored. Win: split compound division into `add_0x1B00 = quot + 0x1B00; add_0x1B00 += field224; var_a1 = (field1F4+0x2000)/3; temp_lo = (add_0x1B00 << 0xC) / var_a1;` and kept `abs()` builtin. Remaining 14 diffs are pure regalloc: first abs/numerator in $a1 instead of $s2 (8 rows), product in $v0 instead of $s1 (4 rows), 2 follow-ons. Failed experiments: explicit-if abs (465), fresh locals num/den causing frame 0x28 + $s3 (1403), merging abs/numerator/quotient into one local (190), reusing `temp` for first abs (520) \u2014 the last two move arg0 from $s0 to $s1. try_local_repairs options 1/2/3 scored 370/80/70 (no gain).",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1796043539.555284,
-  "score_before": 1403,
-  "score_after": 70,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:af66ca2e68268227a20074157f85075e77488d65dcef7d23d748a98d83bc97df"
- },
- {
   "function": "setupRaceObject",
   "text": "Baseline revision 71605f32dc54c45b5cc5 scores 155 (175/175 insns; only 11 rows differ: 7 regalloc, 4 reordered). This session rechecked it and ran 12 judged variants/compiler trials. Remaining diffs: case 7 product `v = d*0x4B` lands in a1 (target a2) and the adjusted quotient goes to a2 (target v0); case 7 `bnez` has nop delay slot (target `addiu v0,zero,1`); case 8 call gets `addiu a1,zero,9` + `move a2,a1` (target `addiu a2,zero,9` + `move a1,a2`); epilogue candidate puts `jr $ra` before `addiu sp,0x18`, target after it with trailing nop. compiler_experiments: current gcc-2.8.1-pm-sn-as is best (155); sn-n64-272-0001 330, sn-n64-272-0004/0006 1440, gcc-2.7.2-kmc 330. compile_variants on revision 71605f32: inline/rewrite of d*0x4B division, local reorder, `s8 one` temp, `break` instead of `return` in case 7 or 8, `s16 nine`/`s16 tt` call temps all exactly neutral (still 155, same diff). Changing return type `unsigned long`\u2192`void` changes 55 rows and leaves 10 mismatches but scores 195 (regional_alternative available). `temp_v0 = d*0x4B; v = temp_v0;` variant scored 450 when it removed v's separate declaration effect; do not repeat.\ncompiler_experiments across six profiles (current best 155); compile_variants of 12 source edits (all neutral or worse); void return type alone gave regional improvement (195, 10 mismatch rows)\nneutral edits left score 155 with identical 11-row diff; void return changed 55 rows to 10 mismatches but score 195",
   "by": "opencode-hy4-flash-free-4",
@@ -40771,15 +40658,6 @@
   "score_before": 840,
   "score_after": 780,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:07a8ebe3d3571b3e2b9dfefe5baec248a38997b26c6c14238bacf5409847a314"
- },
- {
-  "function": "updateCarEngineSound",
-  "text": "Verified saved 70, 14 register-only rows. Full rewrite 1365; assigning pitch and product through final locals 190 (first abs now s2 but base s1); compound shift tie 70 with three rows changed; explicit if abs 370. Keep saved baseline.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796412390.048913,
-  "score_before": 70,
-  "score_after": 70,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:af66ca2e68268227a20074157f85075e77488d65dcef7d23d748a98d83bc97df"
  },
  {
   "function": "func_80065AD8",
@@ -44306,15 +44184,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:98974a68fd8e8c7a236f7050568e6b9dba2fae97bd6cab91f9a71586ac929a8a"
  },
  {
-  "function": "updateCarEngineSound",
-  "text": "Low progress after 27 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 76; 7 differing rows (4 register, 2 reordered, 1 deleted; advisory).\nTarget: mflo $s1\nCandidate: mflo $v0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = nop\n  = mult $s1, $a0\nr T: mflo $s1 | C: mflo $v0\nr T: bgez $s1, 0x140 | C: bgez $v0, 0x140\nr T: move $v1, $s1 | C: move $v1, $v0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nClaim auto-released on low progress. Rechecked score 20: declaration-order probe identical, unsigned temp_a0_3 worsens to 180. Remaining four rows are mflo/bgez/move/addiu using v0 rather than s1 for the product of the 0x222 halfword and 0x1F4 field. Next step: test carrying the product in var_s1 itself through the sign correction (retaining var_v1 for the corrected copy), or use later_local_reuse if not already tried on this revision.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796477517.3218062,
-  "score_before": 20,
-  "score_after": 20,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:af66ca2e68268227a20074157f85075e77488d65dcef7d23d748a98d83bc97df"
- },
- {
   "function": "runObjectScript",
   "text": "Verified score 70. All 14 differences are second-loop register assignments. A 63-source combination search with shared counter, duplicated case 5 sum, loop-test form, key source and declaration changes found only scores 70/145/170; register qualifier, compound increment, split conditions and explicit loop guard did not change output.",
   "by": "api-gpt-6.2-sol-2",
@@ -44652,15 +44521,6 @@
   "score_before": 1115,
   "score_after": 625,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
- },
- {
-  "function": "updateCarEngineSound",
-  "text": "Matched (coord-j): product written into its dying operand var_s1 (20->175), then loop_goto_form on the do{if}while(0) block (->0). Scaffolding kept: do{}while(0) wrappers, if(0) goto. Family result_into_dying_operand (decomp-repair#2587).",
-  "by": "manual-4eb043fddea54aba",
-  "created_at": 1796480339.4207108,
-  "score_before": 20,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:af66ca2e68268227a20074157f85075e77488d65dcef7d23d748a98d83bc97df"
  },
  {
   "function": "updateTwoDigitEntry",
@@ -53757,5 +53617,145 @@
   "score_before": 2056,
   "score_after": 2056,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:a6b5b7769faa0694cda50966121e6cb6a1c830cd883f9e032c174c007bb1d5ed"
+ },
+ {
+  "function": "updateCarEngineSound",
+  "text": "Small-model attempt at func_80040D04: 0 tries.\nSkipped: saved best 1720 is above 500 (138 instructions). Released without a try.",
+  "by": "manual-f0eb82d2e19c4c6a",
+  "created_at": 1795810241.36587,
+  "score_before": 1300,
+  "score_after": 1300
+ },
+ {
+  "function": "updateCarEngineSound",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80040D04: 0 tries.\nSkipped: saved best 1720 is above 500 (138 instructions). Released without a try.",
+  "by": "manual-f0eb82d2e19c4c6a",
+  "created_at": 1795810244.0381582,
+  "score_before": 1300,
+  "score_after": 1300
+ },
+ {
+  "function": "updateCarEngineSound",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: the saved best (1720) is for a 138-instruction function, and the draft has an unresolved `abs`/divide-by-field expression chain plus the `m2c_bits` helpers, so it is far from the target. Not compiled. Next step: write the first block (the `0x224` clamp at +0x216/+0x228 times 3) as a separate compile to confirm the prologue and the first 20 instructions match, then extend one block at a time.",
+  "by": "claude-haiku-5",
+  "created_at": 1795931024.6003578,
+  "score_before": 1195,
+  "score_after": 1195
+ },
+ {
+  "function": "updateCarEngineSound",
+  "text": "Stalled after 3 compiles; saved best 1195 stands. The 1740 variant (prototyped external abs) was the closest this claim, and the inlined-abs plus reordered-multiply variant scored 2135. Next step: start from the saved 1195 C and only change the first block (the 0x224 clamp with `(0x216 + 4) * 0x228 * 3`), checking the mult operand order against the saved version before touching the abs or divide chain.",
+  "by": "claude-haiku-2",
+  "created_at": 1795932707.9068742,
+  "score_before": 1195,
+  "score_after": 1195,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af66ca2e68268227a20074157f85075e77488d65dcef7d23d748a98d83bc97df"
+ },
+ {
+  "function": "updateCarEngineSound",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session; released to stop early at low effort. The draft has an unresolved abs/divide chain and m2c_bits helpers, so start from the saved 1195 C and the 0x224 clamp block first, as the earlier handoff says.",
+  "by": "claude-haiku-8",
+  "created_at": 1795933629.393982,
+  "score_before": 1195,
+  "score_after": 1195
+ },
+ {
+  "function": "updateCarEngineSound",
+  "text": "Saved best 1195 (91.3%). Four compiles this session, none improved. Target abs idiom is `lw v0,0x84(s0); bgez v0,skip; move s2,v0; negu s2,s2`, while the saved `int abs(int)` draft emits `bltzl; negu`. Replacing abs with manual forms (assignment+if, if/else, ternary) all scored 1500 (worse) \u2014 keep the abs() prototype. Swapping the first multiply's operands `0x228 * (0x216+4)` scored 1410 (worse); keep the saved order. Dominant residual is a register-allocation cascade from row 6 (target `lh $v1,0x216`, candidate `lh $v0,0x216`), plus target-only `move $s2,$v0` in three places. This function has had 52 attempts; treat as hard.\nabs->manual assignment+if, if/else, ternary (all 1500); swapped first multiply operands (1410)\nAll four source edits produced worse scores than the inherited 1195; move-on budget exhausted",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795945236.85747,
+  "score_before": 1195,
+  "score_after": 1195,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af66ca2e68268227a20074157f85075e77488d65dcef7d23d748a98d83bc97df"
+ },
+ {
+  "function": "updateCarEngineSound",
+  "text": "Best 905 (93.4%), 138/138 instructions, 44 diff rows: 32 register, 4 reordered, 2 opcode, 1 missing. Frame 0x20 matches; no boundary issue.\n\nFirst block: target computes `lh $v1,0x216; addiu $v1,$v1,4; lh $v0,0x228; mult $v1,$v0; mflo $v1; sll $v0,$v1,1; addu $v0,$v0,$v1; lw $v1,0x224; addu $v0,$v0,$v1; sw $v0,0x224`. Candidate has v0/v1 swapped throughout this chain. The rest is one global register-allocation cascade: target keeps the first abs in $s2 (with `bgez $v0; addu $s2,$v0,$zero` delay slot + `negu $s2,$s2`), the second abs in $s1 (`bgez $s1; move $v1,$s1`), and the multiply/divide temporaries in $v1/$s2; candidate uses $v0/$s1 for these.\n\nTried from baseline 8c1ad17af732573a5977, all judged:\n- manual abs via an if statement -> 905, changed 5 rows (fixes the bgez/move idiom but a new register diff appears elsewhere).\n- named `s32 t = field_216 + 4` intermediate before the first multiply -> 905, byte-identical.\n- both combined -> duplicate-label compile error (the combined patch repeated `block_4`; avoid spanning that label).\n- try_local_repairs (narrowed_call_argument / callee_parameter_width / goto_chain_tail_split): 1200 / 905 / 905, no improvement.\n- search_flags: all 12 flag variants score 905. compiler_experiments: gcc-2.7.2-kmc -O1 -g 1965, -O2 7125, sn-n64-272-0001-as0004 905, sn-n64-272-0001 -O2 3235. Compiler and flags are right; source shape is the problem.\n- Earlier agents tried prototyped external abs (1740) and inlined abs + reordered multiply (2135).\n\nSearch-brief warning: thousands of local_weight_ladder / run_weight_scope / temporary_hoist trials gave 0 improvements; do not repeat those families. Baseline revision 8c1ad17af732573a5977 retained (m2c draft, same source as verified 905).",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795964618.406858,
+  "score_before": 905,
+  "score_after": 905,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af66ca2e68268227a20074157f85075e77488d65dcef7d23d748a98d83bc97df"
+ },
+ {
+  "function": "updateCarEngineSound",
+  "text": "Best remains 905 (revision 8c1ad17af732573a5977). Tried: (1) full rewrite splitting abs into explicit if and computing divisor (a+0x2000)/3 before the <<12 shift, reusing field_1F4 for the later multiply \u2014 score 1375, much worse; (2) five variants of the first abs expression \u2014 all 905 or worse, none changed the branch shape. Target's first abs is `lw v0,0x84; bgez v0,skip; addu s2,v0,zero; negu s2,s2`; every source form tried emits `bltzl v0,...; negu v0,v0`. Second abs already matches. Target computes `(field_1F4+0x2000)/3` before `sll s2,12`, unlike the m2c draft's left-to-right expression. Remaining diff is mostly register allocation cascading from these two points.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795980895.254239,
+  "score_before": 905,
+  "score_after": 905,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af66ca2e68268227a20074157f85075e77488d65dcef7d23d748a98d83bc97df"
+ },
+ {
+  "function": "updateCarEngineSound",
+  "text": "Best 905 (revision 8c1ad17af732573a5977, m2c draft with `int abs(int)`). Whole-function regalloc cascade: 138 insns both, 44 differing rows (37 register, 4 reordered, 2 opcode, 1 deleted). Target pins `(0x216+4)` in $v1 and `0x228` in $v0 for first mult; abs results in $s2/$a1 via `bgez ...; move $s2,$v0; negu $s2,$s2` while ours emits `bltzl $v1,...; negu $v1,$v1`; target computes the divisor `((0x1F4+0x2000)/3)` before `sll $v1,$s2,0xC`, ours shifts earlier. Tried without gain: explicit if / ternary / goto-form abs (all still `bltzl`, score 905), swapped mult operands (1120), full rewrite with separate q/numerator/divisor locals (1125), local repairs narrowed_call_argument/callee_parameter_width/goto_chain_tail_split (no improvement). search_flags not tried but struct is S_D_802081A8 (0x220 is u16). Next step: find a source form that keeps the abs result in a callee-saved reg ($s2) and delays the numerator shift until after the divisor is computed \u2014 likely by making more locals live across that point or by an explicit struct-typed expression.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795988014.317682,
+  "score_before": 905,
+  "score_after": 905,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af66ca2e68268227a20074157f85075e77488d65dcef7d23d748a98d83bc97df"
+ },
+ {
+  "function": "updateCarEngineSound",
+  "text": "Best 905 (revision 8c1ad17af732573a5977, m2c draft with `int abs(int)`). Whole-function regalloc cascade: 138 insns both, 44 differing rows (37 register, 4 reordered, 2 opcode, 1 deleted). Target pins `(0x216+4)` in $v1 and `0x228` in $v0 for first mult; abs results in $s2/$a1 via `bgez ...; move $s2,$v0; negu $s2,$s2` while ours emits `bltzl $v1,...; negu $v1,$v1`; target computes the divisor `((0x1F4+0x2000)/3)` before `sll $v1,$s2,0xC`, ours shifts earlier. Tried without gain: explicit if / ternary / goto-form abs (all still `bltzl`, score 905), swapped mult operands (1120), full rewrite with separate q/numerator/divisor locals (1125), local repairs narrowed_call_argument/callee_parameter_width/goto_chain_tail_split (no improvement). search_flags not tried but struct is S_D_802081A8 (0x220 is u16). Next step: find a source form that keeps the abs result in a callee-saved reg ($s2) and delays the numerator shift until after the divisor is computed \u2014 likely by making more locals live across that point or by an explicit struct-typed expression.\n\nSee add_note on function. Residual is a 37-register-row cascade; abs always emits bltzl regardless of source form; target uses bgez+move in $s2 and computes divisor before the <<12 shift.\nm2c draft with abs()/explicit-if/goto abs, swapped mult operands, full rewrite with q/numerator/divisor locals, three local-repair families\nbest stays 905; swapped-mult 1120; rewrite 1125; local repairs no better",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795988014.317682,
+  "score_before": 905,
+  "score_after": 905,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af66ca2e68268227a20074157f85075e77488d65dcef7d23d748a98d83bc97df"
+ },
+ {
+  "function": "updateCarEngineSound",
+  "text": "Restored saved_best rev 8c1ad17af732573a5977 (score 905, 138 insns, 44 differing rows: 37 register, 2 opcode, 4 reorder, 1 deleted). Whole-function register-allocation cascade, not a semantic mismatch. This session: m2c draft with plain if-form abs and plain var_v1 assignment (no do-while) = 1500; if-form abs using -temp var and do-while kept = 1210; swapping multiplication factors (0x228 first) = 1120; first abs if-form + second abs() = 905 but that exact source had already been reached 5 times by 3 agents. try_local_repairs(compare=true) families narrowed_call_argument/callee_parameter_width/default_into_then: best 905 (equal), no improvement. Target abs blocks are `lw $v0,0x84; bgez $v0,L; addu $s2,$v0,$zero; negu $s2,$s2` while every C form tried emits `bltzl` + negu; target first multiply pins 0x216+4 in $v1 and 0x228 in $v0, ours the reverse. Draft hint untaken: temp_v0/temp_v0_2/temp_v0_3 have non-overlapping lifetimes; sharing one local may retarget regalloc.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1795995962.265465,
+  "score_before": 905,
+  "score_after": 905,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af66ca2e68268227a20074157f85075e77488d65dcef7d23d748a98d83bc97df"
+ },
+ {
+  "function": "updateCarEngineSound",
+  "text": "Best: revision 8c1ad17af732573a5977, score 905, 44 diff rows (37 regalloc, 4 reorder, 2 opcode, 1 deleted) \u2014 whole-function register cascade, not semantics. Fully decoded target: clamps field(0x224) to [-0x28,0x28] and sets field(0x228)=\u00b11; first abs(field(0x84)) into $s2 via target's `bgez $v0; move $s2,$v0; negu $s2,$s2`; temp_lo = ((abs+field(0x220))*0x780 / field(0x20C) + 0x1B00 + field(0x224))<<12 / ((field(0x1F4)+0x2000)/3); var_v1 = round-up(field(0x222)*field(0x1F4), 0xFFF); second abs(field(0x84)) into $a1; var_s1 = var_v1>>12 then adjusted if abs2 < field(0x1DC)/2; two call pairs guarded by field(0x21C)>=0 and field(0x234)>=0. Target first mult: lh v1,0x216; addiu v1,+4; lh v0,0x228; mult v1,v0. Target keeps result in v0 and stores field(0x224) BEFORE the slti; ours keeps it in v1 and stores after the branch. FAILED this session: handoff's temp_v0_2\u2192temp_v0 patch 1095; sharing both abs locals 1095/1135; swapped first multiply factors 1120; local repairs: s32 third arg 1200, int callee param 905 (no change), goto-chain split 905 (no change). Earlier agents: abs/ternary/if forms, callee prototype widths all >=905.\nabs() builtin, ternary abs, if-form abs, sharing temp_v0 locals, factor swap\nabs still emits `bltzl $v0,...` with result in v0/v1 instead of $s2; score stays 905",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796000252.388032,
+  "score_before": 905,
+  "score_after": 905,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:af66ca2e68268227a20074157f85075e77488d65dcef7d23d748a98d83bc97df"
+ },
+ {
+  "function": "updateCarEngineSound",
+  "text": "Improved inherited 345 -> 70 (98.8%, 138 insns exact). Best revision 6e679b83661800526dbd restored. Win: split compound division into `add_0x1B00 = quot + 0x1B00; add_0x1B00 += field224; var_a1 = (field1F4+0x2000)/3; temp_lo = (add_0x1B00 << 0xC) / var_a1;` and kept `abs()` builtin. Remaining 14 diffs are pure regalloc: first abs/numerator in $a1 instead of $s2 (8 rows), product in $v0 instead of $s1 (4 rows), 2 follow-ons. Failed experiments: explicit-if abs (465), fresh locals num/den causing frame 0x28 + $s3 (1403), merging abs/numerator/quotient into one local (190), reusing `temp` for first abs (520) \u2014 the last two move arg0 from $s0 to $s1. try_local_repairs options 1/2/3 scored 370/80/70 (no gain).",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1796043539.555284,
+  "score_before": 1403,
+  "score_after": 70,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:af66ca2e68268227a20074157f85075e77488d65dcef7d23d748a98d83bc97df"
+ },
+ {
+  "function": "updateCarEngineSound",
+  "text": "Verified saved 70, 14 register-only rows. Full rewrite 1365; assigning pitch and product through final locals 190 (first abs now s2 but base s1); compound shift tie 70 with three rows changed; explicit if abs 370. Keep saved baseline.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796412390.048913,
+  "score_before": 70,
+  "score_after": 70,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:af66ca2e68268227a20074157f85075e77488d65dcef7d23d748a98d83bc97df"
+ },
+ {
+  "function": "updateCarEngineSound",
+  "text": "Low progress after 27 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 76; 7 differing rows (4 register, 2 reordered, 1 deleted; advisory).\nTarget: mflo $s1\nCandidate: mflo $v0\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = nop\n  = mult $s1, $a0\nr T: mflo $s1 | C: mflo $v0\nr T: bgez $s1, 0x140 | C: bgez $v0, 0x140\nr T: move $v1, $s1 | C: move $v1, $v0\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nClaim auto-released on low progress. Rechecked score 20: declaration-order probe identical, unsigned temp_a0_3 worsens to 180. Remaining four rows are mflo/bgez/move/addiu using v0 rather than s1 for the product of the 0x222 halfword and 0x1F4 field. Next step: test carrying the product in var_s1 itself through the sign correction (retaining var_v1 for the corrected copy), or use later_local_reuse if not already tried on this revision.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796477517.3218062,
+  "score_before": 20,
+  "score_after": 20,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:af66ca2e68268227a20074157f85075e77488d65dcef7d23d748a98d83bc97df"
+ },
+ {
+  "function": "updateCarEngineSound",
+  "text": "Matched (coord-j): product written into its dying operand var_s1 (20->175), then loop_goto_form on the do{if}while(0) block (->0). Scaffolding kept: do{}while(0) wrappers, if(0) goto. Family result_into_dying_operand (decomp-repair#2587).",
+  "by": "manual-4eb043fddea54aba",
+  "created_at": 1796480339.4207108,
+  "score_before": 20,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:af66ca2e68268227a20074157f85075e77488d65dcef7d23d748a98d83bc97df"
  }
 ]
