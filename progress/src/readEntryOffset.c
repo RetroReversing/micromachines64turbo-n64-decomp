@@ -10,7 +10,7 @@ typedef struct {
     s32 field_1C;
 } Rec1;
 
-u8 *func_80086420(void *arg0, u8 *arg1)
+u8 *readEntryOffset(void *arg0, u8 *arg1)
 {
     s32 value;
     value = (s32)*arg1++;

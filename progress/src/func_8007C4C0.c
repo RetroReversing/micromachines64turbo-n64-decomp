@@ -77,7 +77,7 @@ typedef struct {
 } OSContStatus;
 
 extern u8 D_800C68B0[];
-extern u8 D_800C68AC;
+extern u8 __osMaxControllers;
 
 void func_8007C4C0(u8 *pattern, OSContStatus *data)
 {
@@ -88,7 +88,7 @@ void func_8007C4C0(u8 *pattern, OSContStatus *data)
 
     ptr = D_800C68B0;
 
-    for (i = 0; i < D_800C68AC; i++, ptr += sizeof(requestformat), data++) {
+    for (i = 0; i < __osMaxControllers; i++, ptr += sizeof(requestformat), data++) {
         requestformat = *((__OSContRequesFormat *)ptr);
         data->errno = ((requestformat.rxsize & 0xC0) >> 4);
 

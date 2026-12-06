@@ -3,10 +3,11 @@ extern s32 activeSlotHead;
 extern s32 freeSlotHead;
 extern s32 D_80206A2C;
 typedef struct { u32 f0; u8 pad[80]; } Slot54;
-extern Slot54 gSlotPool[], slotLinksB[], slotLinksA[], D_802028CC[];
+extern Slot54 gSlotPool[], slotLinksB[], slotLinksA[], slotCounts[];
 typedef struct { u32 f0; u8 pad[116]; } Slot78;
 extern Slot78 slotDataPool[];
 
+/* Resets the slot pools: chains gSlotPool into a free list, clears the link and count tables, and empties the data pool. */
 void initSlotPools(void) {
     s32 i, j;
 
@@ -14,7 +15,7 @@ void initSlotPools(void) {
         gSlotPool[i].f0 = i + 1;
         slotLinksB[i].f0 = -1;
         slotLinksA[i].f0 = -1;
-        D_802028CC[i].f0 = 0;
+        slotCounts[i].f0 = 0;
     }
     D_80206A2C = -1;
     freeSlotListHead = 0;

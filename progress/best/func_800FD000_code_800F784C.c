@@ -224,8 +224,8 @@ void func_800FD000_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
   {
     term = arg1 << 5;
     setHudPanelTint(arg0 + term, 0xB4, 0xB4, 0xFF, 0, 0x1000);
-    var_a0_3 = term + 0x100;
-    setHudPanelTint(var_a0_3 += arg0, 0xB4, 0xB4, 0xFF, 0, 0x1000);
+    var_a0 = term + 0x100;
+    setHudPanelTint(arg0 + var_a0, 0xB4, 0xB4, 0xFF, 0, 0x1000);
     term += 0x200;
     setHudPanelTint(arg0 + term, 0xB4, 0xB4, 0xFF, 0, 0x1000);
   }
