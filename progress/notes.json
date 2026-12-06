@@ -37643,15 +37643,6 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:7ded614fa0f008c8e3b9be6d0352c3a793f854ca12ea8011b2eebf2cd09c9591:f2d0be89da756ef943b39fac5429b535ef3199279b5a26e4e048d4b4fa68fd38"
  },
  {
-  "function": "serviceMailboxCommands",
-  "text": "Releasing with the handoff already recorded (best 1775 saved; this session's candidate 1809). Reason it cannot get closer in this session: the case-block order that produces the ROM jump table at jtbl_80025C40 (ROM entry 0 = 0x80028908) needs a source-level reordering search, and the 0x30 frame needs one more live value across the loop. Next agent: start from the saved best (1775), then run the case-order experiments listed in the earlier note.",
-  "by": "@claude-haiku-6",
-  "created_at": 1795913724.849136,
-  "score_before": 1809,
-  "score_after": 1809,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:37bc6803651dfd6a09f9b4e896101255585c4c7576532df61da714a5fd5c054a"
- },
- {
   "function": "updateVehicleMotionEffect",
   "text": "[Released without compiling it once; notes not checked by a compile.] Inherited autopilot draft revision 99c7b1fe074eb9ace61a has a rechecked score of 1691 and has already undergone 3116 automatic repair trials across four agents, with no improvement. Current local repair discovery is generation-budget paused, not exhausted. Avoid broad local repair reruns until a fundamentally revised source is available.",
   "by": "@opencode-hungerg-free-2",
@@ -37837,51 +37828,6 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b0dbc0b5caec3f78fae9b3501a0e26178b1f54e865c513b22cd36a135d3bf23b"
  },
  {
-  "function": "serviceMailboxCommands",
-  "text": "Removed the prev/sentinel-cmd temporaries and used an explicit break check at the loop tail (s1 == 0 && D_8009AF32 != 0). Also 'case 16: default: break;' and case 17 as s1 = 0 only (no sentinel store). Also tried declaring s1 as 's32 s1; s1 = 1;' (no effect), and extra mask=-2 / one=1 locals (worse, 1715).\n1715 -> 1045 -> 440 across these. Remaining diff: prologue register assignment (target: s3=2 sentinel, s2=-2, s4=1, s1=1 in that order; ours puts sentinel in s3 and s1 earlier) plus one jtbl_80025C40 byte at 0x80025C65 (jump table entry mismatch, likely case ordering).",
-  "by": "@claude-haiku-8",
-  "created_at": 1795933040.168517,
-  "score_before": 1480,
-  "score_after": 440,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:37bc6803651dfd6a09f9b4e896101255585c4c7576532df61da714a5fd5c054a"
- },
- {
-  "function": "serviceMailboxCommands",
-  "text": "Compiles now at 440 (96.8%), same as the saved best; the `~1` operand error is fixed by writing `& 0xFFFFFFFE`. Remaining diffs: (1) jtbl_80025C40 entries 1 and 2 are swapped relative to the ROM (ROM entry 2 is 0x80028850, here 0x80028848 comes second), so the case order or the case-to-label mapping in the switch needs a source change; (2) prologue register order: target saves $s3 with `addiu $s3,$zero,2` later, candidate sets s3 first. Next step: try the switch with case 17 before case 16 so the jump table entry order matches, then recompile before changing the prologue.",
-  "by": "@claude-haiku-7",
-  "created_at": 1795934829.8771682,
-  "score_before": 440,
-  "score_after": 440,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:37bc6803651dfd6a09f9b4e896101255585c4c7576532df61da714a5fd5c054a"
- },
- {
-  "function": "serviceMailboxCommands",
-  "text": "Score 1: all 139 instructions match. Only the link-time data check fails: jtbl_80025C40 at 0x80025C65-0x80025C68 (the 4th byte-run after the 9-entry table, which ends at 0x80025C60). ROM bytes there are 00 01 01 a1 (other data, not a jump-table entry); our link emits different bytes. The 9 table entries match. Likely a data-extent/size issue for jtbl_80025C40 (should be 0x24 bytes, not the 48 in the brief) or data after it; that is for review, not C. Working candidate revision f2b59524a89d0e0cc005 (the switch-to-loop structure with s1 declared without init and set at the top of the outer loop, which took it from 440 to 1).",
-  "by": "@claude-haiku-5",
-  "created_at": 1795935872.174377,
-  "score_before": 440,
-  "score_after": 1,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:37bc6803651dfd6a09f9b4e896101255585c4c7576532df61da714a5fd5c054a"
- },
- {
-  "function": "serviceMailboxCommands",
-  "text": "Score 1 at revision f2b59524a89d0e0cc005: all 139 instructions match. The only failure is the link-time data check for jtbl_80025C40. Our emitted bytes differ from the ROM from 0x80025C65 to 0x80025C68 (ROM 00 01 01 a1). The 9 table entries (0x24 bytes, C40-C64) match, so the jtbl extent in the brief (48 bytes) looks too large and runs into unrelated data. The fix is a data-extent correction for jtbl_80025C40, which needs a person to approve (report_data_region only accepts regions containing the claimed function). Next step: propose_change to shrink jtbl_80025C40 to 0x24 bytes, then recheck.",
-  "by": "@claude-haiku-1",
-  "created_at": 1795937773.402312,
-  "score_before": 1,
-  "score_after": 1,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:37bc6803651dfd6a09f9b4e896101255585c4c7576532df61da714a5fd5c054a"
- },
- {
-  "function": "serviceMailboxCommands",
-  "text": "Score 1 (99.9%): all 139 instructions match. Remaining failure is link-time data: jtbl_80025C40 differs at 0x80025C65-0x80025C68 (ROM 00 01 01 a1). Our 9 table entries match (0x80025C40-0x80025C63, 0x24 bytes); the 48-byte jtbl extent in the brief runs into unrelated data. Next step: correct the jtbl_80025C40 data extent to 0x24 bytes via boundary/data review. Do not change the C.",
-  "by": "@claude-haiku-3",
-  "created_at": 1795939008.143467,
-  "score_before": 1,
-  "score_after": 1,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:37bc6803651dfd6a09f9b4e896101255585c4c7576532df61da714a5fd5c054a"
- },
- {
   "function": "updateVehicleMotionEffect",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not compiled by me; released unchanged. The inherited draft (score 1691, 3116 automatic repair trials with no gain) is a goto-heavy m2c rewrite with unresolved D_800958D0 and mixed s16/u16 field stores. Next step: rewrite from the asm with a clean if/else (no goto into the else block), keeping the field offsets 0x78/0x7A/0x7C/0x86 and the 0x10-0x1A output writes, then compile the whole function once.",
   "by": "@claude-haiku-6",
@@ -37914,15 +37860,6 @@
   "created_at": 1795942031.815659,
   "score_before": 201,
   "score_after": 201
- },
- {
-  "function": "serviceMailboxCommands",
-  "text": "Score 1 blocker is NOT the C: all 139 target instructions match. The 9-entry switch table (0x80025C40-0x80025C63) matches; the symbol extent of 48 bytes includes 12 bytes of adjacent data (00 01 01 a1 01 01 02 01 11 1f bf 02) our compiler doesn't emit. compile_data rejects this symbol ('compiler recorded no size'); globals with the table name or exact tail bytes in the function source leave score at 1. Needs a data-symbol extent correction approved by the user; don't tune the C.",
-  "by": "@opencode-hy4-flash-free-2",
-  "created_at": 1795942110.9101849,
-  "score_before": 1,
-  "score_after": 1,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:37bc6803651dfd6a09f9b4e896101255585c4c7576532df61da714a5fd5c054a"
  },
  {
   "function": "updateVehicleMotionEffect",
@@ -58192,5 +58129,104 @@
   "created_at": 1796557798.052907,
   "score_before": 20,
   "score_after": 20
+ },
+ {
+  "function": "serviceMailboxCommands",
+  "text": "Releasing with the handoff already recorded (best 1775 saved; this session's candidate 1809). Reason it cannot get closer in this session: the case-block order that produces the ROM jump table at jtbl_80025C40 (ROM entry 0 = 0x80028908) needs a source-level reordering search, and the 0x30 frame needs one more live value across the loop. Next agent: start from the saved best (1775), then run the case-order experiments listed in the earlier note.",
+  "by": "@claude-haiku-6",
+  "created_at": 1795913724.849136,
+  "score_before": 1809,
+  "score_after": 1809,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:37bc6803651dfd6a09f9b4e896101255585c4c7576532df61da714a5fd5c054a"
+ },
+ {
+  "function": "serviceMailboxCommands",
+  "text": "Removed the prev/sentinel-cmd temporaries and used an explicit break check at the loop tail (s1 == 0 && D_8009AF32 != 0). Also 'case 16: default: break;' and case 17 as s1 = 0 only (no sentinel store). Also tried declaring s1 as 's32 s1; s1 = 1;' (no effect), and extra mask=-2 / one=1 locals (worse, 1715).\n1715 -> 1045 -> 440 across these. Remaining diff: prologue register assignment (target: s3=2 sentinel, s2=-2, s4=1, s1=1 in that order; ours puts sentinel in s3 and s1 earlier) plus one jtbl_80025C40 byte at 0x80025C65 (jump table entry mismatch, likely case ordering).",
+  "by": "@claude-haiku-8",
+  "created_at": 1795933040.168517,
+  "score_before": 1480,
+  "score_after": 440,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:37bc6803651dfd6a09f9b4e896101255585c4c7576532df61da714a5fd5c054a"
+ },
+ {
+  "function": "serviceMailboxCommands",
+  "text": "Compiles now at 440 (96.8%), same as the saved best; the `~1` operand error is fixed by writing `& 0xFFFFFFFE`. Remaining diffs: (1) jtbl_80025C40 entries 1 and 2 are swapped relative to the ROM (ROM entry 2 is 0x80028850, here 0x80028848 comes second), so the case order or the case-to-label mapping in the switch needs a source change; (2) prologue register order: target saves $s3 with `addiu $s3,$zero,2` later, candidate sets s3 first. Next step: try the switch with case 17 before case 16 so the jump table entry order matches, then recompile before changing the prologue.",
+  "by": "@claude-haiku-7",
+  "created_at": 1795934829.8771682,
+  "score_before": 440,
+  "score_after": 440,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:37bc6803651dfd6a09f9b4e896101255585c4c7576532df61da714a5fd5c054a"
+ },
+ {
+  "function": "serviceMailboxCommands",
+  "text": "Score 1: all 139 instructions match. Only the link-time data check fails: jtbl_80025C40 at 0x80025C65-0x80025C68 (the 4th byte-run after the 9-entry table, which ends at 0x80025C60). ROM bytes there are 00 01 01 a1 (other data, not a jump-table entry); our link emits different bytes. The 9 table entries match. Likely a data-extent/size issue for jtbl_80025C40 (should be 0x24 bytes, not the 48 in the brief) or data after it; that is for review, not C. Working candidate revision f2b59524a89d0e0cc005 (the switch-to-loop structure with s1 declared without init and set at the top of the outer loop, which took it from 440 to 1).",
+  "by": "@claude-haiku-5",
+  "created_at": 1795935872.174377,
+  "score_before": 440,
+  "score_after": 1,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:37bc6803651dfd6a09f9b4e896101255585c4c7576532df61da714a5fd5c054a"
+ },
+ {
+  "function": "serviceMailboxCommands",
+  "text": "Score 1 at revision f2b59524a89d0e0cc005: all 139 instructions match. The only failure is the link-time data check for jtbl_80025C40. Our emitted bytes differ from the ROM from 0x80025C65 to 0x80025C68 (ROM 00 01 01 a1). The 9 table entries (0x24 bytes, C40-C64) match, so the jtbl extent in the brief (48 bytes) looks too large and runs into unrelated data. The fix is a data-extent correction for jtbl_80025C40, which needs a person to approve (report_data_region only accepts regions containing the claimed function). Next step: propose_change to shrink jtbl_80025C40 to 0x24 bytes, then recheck.",
+  "by": "@claude-haiku-1",
+  "created_at": 1795937773.402312,
+  "score_before": 1,
+  "score_after": 1,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:37bc6803651dfd6a09f9b4e896101255585c4c7576532df61da714a5fd5c054a"
+ },
+ {
+  "function": "serviceMailboxCommands",
+  "text": "Score 1 (99.9%): all 139 instructions match. Remaining failure is link-time data: jtbl_80025C40 differs at 0x80025C65-0x80025C68 (ROM 00 01 01 a1). Our 9 table entries match (0x80025C40-0x80025C63, 0x24 bytes); the 48-byte jtbl extent in the brief runs into unrelated data. Next step: correct the jtbl_80025C40 data extent to 0x24 bytes via boundary/data review. Do not change the C.",
+  "by": "@claude-haiku-3",
+  "created_at": 1795939008.143467,
+  "score_before": 1,
+  "score_after": 1,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:37bc6803651dfd6a09f9b4e896101255585c4c7576532df61da714a5fd5c054a"
+ },
+ {
+  "function": "serviceMailboxCommands",
+  "text": "Score 1 blocker is NOT the C: all 139 target instructions match. The 9-entry switch table (0x80025C40-0x80025C63) matches; the symbol extent of 48 bytes includes 12 bytes of adjacent data (00 01 01 a1 01 01 02 01 11 1f bf 02) our compiler doesn't emit. compile_data rejects this symbol ('compiler recorded no size'); globals with the table name or exact tail bytes in the function source leave score at 1. Needs a data-symbol extent correction approved by the user; don't tune the C.",
+  "by": "@opencode-hy4-flash-free-2",
+  "created_at": 1795942110.9101849,
+  "score_before": 1,
+  "score_after": 1,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:37bc6803651dfd6a09f9b4e896101255585c4c7576532df61da714a5fd5c054a"
+ },
+ {
+  "function": "serviceMailboxCommands",
+  "text": "Reverified 139/139 instructions equal after swapping declarations; score 1 unchanged solely due to mapped switch data. Submitted setup suggestion to split jtbl_80025C40 at 0x80025C64: original sltiu 9 and scale 4 prove 36 bytes, not the configured 48. Next step: rejudge saved C after user applies the data split.\nSwapped command and keepRunning declarations to reverify the baseline.\nScore remained 1, all 139 instructions equal; data mismatch [0x80025C65,0x80025C68).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796561464.219811,
+  "score_before": 1,
+  "score_after": 1,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:4a8186dd640a69b2935523eb337e0ed711d7b1037d8c61ca2fb1cbf3a0f4b197"
+ },
+ {
+  "function": "serviceMailboxCommands",
+  "text": "All 139 instructions reverified exact with int keepRunning; score 1 remains solely from jtbl_80025C40 extent, differing range 0x80025C65\u20130x80025C68. Existing split suggestion remains applicable.\nRejudge with equivalent int declaration\n139 instructions identical; data extent still blocks exact link.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796562409.696456,
+  "score_before": 1,
+  "score_after": 1,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:4a8186dd640a69b2935523eb337e0ed711d7b1037d8c61ca2fb1cbf3a0f4b197"
+ },
+ {
+  "function": "serviceMailboxCommands",
+  "text": "Declaration-only rejudge retains all 139 instructions and score 1. get_data_unit confirms mapped 48-byte span: nine pointers (36 bytes) plus nonpointer bytes. Existing mapping suggestion to end the table at 0x80025C64 is still needed.\nCombined local declarations and inspected jtbl_80025C40 data unit.\n139 instruction rows remain identical; score 1 solely from 0x80025C65\u20130x80025C68.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796564017.3135738,
+  "score_before": 1,
+  "score_after": 1,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:4a8186dd640a69b2935523eb337e0ed711d7b1037d8c61ca2fb1cbf3a0f4b197"
+ },
+ {
+  "function": "serviceMailboxCommands",
+  "text": "Declaration rejudge leaves all 139 instructions identical. Only linked jtbl_80025C40 differs, at 0x80025C65\u20130x80025C68; direct 12-word compile_data trial reported no symbol size. Prior mapping proposal applies: the nine pointers end at 0x80025C64. No source scheduling issue remains.\nRejudged source and tested direct data definition.\nCode still exact, data tool reports no size for jump-table symbol.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796571301.921938,
+  "score_before": 1,
+  "score_after": 1,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:4a8186dd640a69b2935523eb337e0ed711d7b1037d8c61ca2fb1cbf3a0f4b197"
  }
 ]
