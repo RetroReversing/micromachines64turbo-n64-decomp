@@ -27,7 +27,6 @@ void func_800DFB34(s32 arg0)
   s32 *sp2C;
   void *sp44;
   s32 sp4C;
-  s32 sp54;
   s32 sp3C;
   s32 sp24;
   s32 temp_a0;
@@ -44,6 +43,7 @@ void func_800DFB34(s32 arg0)
   s32 temp_v0_3;
   s32 temp_v0_4;
   s32 temp_v0_5;
+  s32 sp54;
   s32 temp_v0_6;
   s32 temp_v0_7;
   s32 var_s0;

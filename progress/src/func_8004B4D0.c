@@ -1,5 +1,5 @@
 typedef struct { u16 x; u16 y; } Pt;
-s32 func_8004B5FC();
+s32 projectWorldToScreen();
 
 s32 func_8004B4D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, void *arg5, void *arg6, void *arg7)
 {
@@ -8,10 +8,10 @@ s32 func_8004B4D0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, void *arg4, void *arg5
     Pt p2;
     Pt p3;
 
-    func_8004B5FC(arg0, arg4);
-    func_8004B5FC(arg1, arg5);
-    func_8004B5FC(arg2, arg6);
-    func_8004B5FC(arg3, arg7);
+    projectWorldToScreen(arg0, arg4);
+    projectWorldToScreen(arg1, arg5);
+    projectWorldToScreen(arg2, arg6);
+    projectWorldToScreen(arg3, arg7);
 
     p0.x = ((u16 *) arg4)[0];
     p0.y = ((u16 *) arg4)[1];
