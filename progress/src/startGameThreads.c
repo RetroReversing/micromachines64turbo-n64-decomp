@@ -35,7 +35,7 @@ extern M2C_UNK D_800ACF78;
 extern M2C_UNK func_8002D1E4;
 extern M2C_UNK func_8002E008;
 
-void startGameThreads(s32 arg0) {
+/* Boot setup: creates the VI manager, sets the video mode and black screen, creates and starts the three game threads with threadArg, then idles forever. */ void startGameThreads(s32 threadArg) {
     M2C_UNK *var_a0;
 
     osCreateViManager(0xFE);
@@ -51,13 +51,13 @@ void startGameThreads(s32 arg0) {
     func_80077650(0x96, &D_800AC7C0, &D_800ACF58, 8);
     M2C_FIELD(&D_800A5B10, s32 *, 0) = 0;
     M2C_FIELD(&D_800A5B10, s32 *, 8) = 0;
-    osCreateThread(&D_800A5B10, 6, &func_8002D1E4, arg0, &D_8009D960, 0xA);
+    osCreateThread(&D_800A5B10, 6, &func_8002D1E4, threadArg, &D_8009D960, 0xA);
     M2C_FIELD(&D_800ACF78, s32 *, 0) = 0;
     M2C_FIELD(&D_800ACF78, s32 *, 8) = 0;
-    osCreateThread(&D_800ACF78, 3, &func_8002E008, arg0, &D_800A5960, 7);
+    osCreateThread(&D_800ACF78, 3, &func_8002E008, threadArg, &D_800A5960, 7);
     M2C_FIELD(&D_800AC5F8, s32 *, 0) = 0;
     M2C_FIELD(&D_800AC5F8, s32 *, 8) = 0;
-    osCreateThread(&D_800AC5F8, 7, &D_8002C430, arg0, &D_800ac5f8, 9);
+    osCreateThread(&D_800AC5F8, 7, &D_8002C430, threadArg, &D_800ac5f8, 9);
     func_8002CCA0();
     osStartThread(&D_800A5B10);
     osStartThread(&D_800ACF78);
