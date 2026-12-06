@@ -24,22 +24,22 @@ extern s8 D_801252E9;
 extern char raceObjects[];
 extern s32 updateRaceMessage;
 
-void spawnRaceMessage(s16 arg0) {
-    void *temp_s0;
-    void *temp_v0;
+/* Allocates a race message with a 250-frame timer, shows its banner, and clears the current racer's counter. */ void spawnRaceMessage(s16 mode) {
+    void *racer;
+    void *message;
 
-    temp_v0 = func_800CE9D0();
-    M2C_FIELD(temp_v0, s16 *, 0) = 9;
-    M2C_FIELD(temp_v0, s32 **, 4) = &updateRaceMessage;
-    M2C_FIELD(temp_v0, s16 *, 0xC) = 0xFA;
-    M2C_FIELD(temp_v0, s8 *, 0xE) = 0;
-    M2C_FIELD(temp_v0, s16 *, 0x10) = arg0;
+    message = func_800CE9D0();
+    M2C_FIELD(message, s16 *, 0) = 9;
+    M2C_FIELD(message, s32 **, 4) = &updateRaceMessage;
+    M2C_FIELD(message, s16 *, 0xC) = 0xFA;
+    M2C_FIELD(message, s8 *, 0xE) = 0;
+    M2C_FIELD(message, s16 *, 0x10) = mode;
     func_800E4120(D_80125280, 0x190, 0x190, 0x200, 0x46);
     D_801252E9 = 1;
     D_80094458 = -0x100;
-    temp_s0 = (currentRacerIndex * 0x270) + raceObjects;
-    M2C_FIELD(temp_s0, s32 *, 0x28) = 0;
-    func_8006EFB0(temp_s0);
-    func_80038B58(temp_s0);
+    racer = (currentRacerIndex * 0x270) + raceObjects;
+    M2C_FIELD(racer, s32 *, 0x28) = 0;
+    func_8006EFB0(racer);
+    func_80038B58(racer);
     D_8009328C = 1;
 }
