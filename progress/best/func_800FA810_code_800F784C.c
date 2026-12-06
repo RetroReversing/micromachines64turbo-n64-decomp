@@ -22,7 +22,7 @@ s32 startMenuAnim();
 s32 setHudElementPos(void *, s16, s16);
 s32 drawHudText(s32 *, void *, s32);
 s32 *getRacerName(u8);
-s32 func_80059058();
+s32 sortRaceEntriesByOrderDesc();
 s32 recordSlotHit(void *, s32);
 s32 getHudString();
 s32 setRaceHudPage(s32);
@@ -307,7 +307,7 @@ void func_800FA810_code_800F784C(s32 arg0, s32 arg1, s32 arg2)
       if (!(isMenuAnimRunning(*((u8 *) (((char *) raceHudBase) + 0x5C8))) & 0xFF))
     {
       *((u8 *) (((char *) raceHudBase) + 0x5D6)) = 9U;
-      func_80059058();
+      sortRaceEntriesByOrderDesc();
       refreshLocalRacerHudInfo();
       setRaceHudPage(3);
       startMenuAnim(raceHudBase + 0xFCC, 2, 0xF, 0x5A, 0x140, 0, 1);

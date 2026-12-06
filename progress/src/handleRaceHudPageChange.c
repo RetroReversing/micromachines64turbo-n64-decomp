@@ -6,7 +6,7 @@ typedef struct
   s32 fC;
 } Record_80126070;
 extern Record_80126070 gRaceHudSavedStates[];
-void func_80059058(void);
+void sortRaceEntriesByOrderDesc(void);
 void func_80059094(void);
 void dispatchRaceObjectSort(void);
 s32 loadRaceTimes(s32 *, s32 *);
@@ -98,7 +98,7 @@ inline static int inline_fn(s32 arg0, int arg1)
         break;
 
       case 7:
-        func_80059058();
+        sortRaceEntriesByOrderDesc();
         setRacePlaceHudEntry(3);
         break;
 
