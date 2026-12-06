@@ -12,11 +12,11 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80070590(void *arg0) {
-    s16 temp_v0;
+/* Counts down the racer's state timer at offset 0x25A, stopping at zero. */ void tickRacerStateTimer(void *racer) {
+    s16 timer;
 
-    temp_v0 = M2C_FIELD(arg0, s16 *, 0x25A);
-    if (temp_v0 != 0) {
-        M2C_FIELD(arg0, s16 *, 0x25A) = (s16) (temp_v0 - 1);
+    timer = M2C_FIELD(racer, s16 *, 0x25A);
+    if (timer != 0) {
+        M2C_FIELD(racer, s16 *, 0x25A) = (s16) (timer - 1);
     }
 }

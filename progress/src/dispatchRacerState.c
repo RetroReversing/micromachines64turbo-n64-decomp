@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 M2C_UNK updateRacerPhase();                            /* extern */
 M2C_UNK updateRacerSoundState();                            /* extern */
 M2C_UNK updateRacerEffectCountdown();                            /* extern */
-M2C_UNK func_80070590();                            /* extern */
+M2C_UNK tickRacerStateTimer();                            /* extern */
 M2C_UNK updateRacerSoundVolume();                            /* extern */
 M2C_UNK updateRacerSceneEvent();                            /* extern */
 M2C_UNK updateRacerTimerEffect();                            /* extern */
@@ -56,7 +56,7 @@ M2C_UNK updateRacerSlotFade();                            /* extern */
     default:
         if (M2C_FIELD(arg0, s16 *, 0x11C) == 0xE) {
         case 8:
-            func_80070590();
+            tickRacerStateTimer();
             return;
         }
         updateRacerSlotFade();
