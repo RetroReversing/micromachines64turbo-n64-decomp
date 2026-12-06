@@ -13,53 +13,53 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
-M2C_UNK func_8003B834(void *);                      /* extern */
+M2C_UNK loadCarClassParams(void *);                      /* extern */
 M2C_UNK respawnCarOnTrack(void *, M2C_UNK);             /* extern */
 
-void updateCarRespawnState(void *arg0) {
-    s16 temp_v0;
-    s32 var_v0;
-    u16 temp_v0_2;
-    s32 temp_v1;
+/* Advances a car's respawn/off-track state: plays the respawn cue and respawns the car after 120 frames, and resets the countdown for the next phase. */ void updateCarRespawnState(void *car) {
+    s16 stateId;
+    s32 nextTimer;
+    u16 respawnTimer;
+    s32 carType;
 
-    M2C_FIELD(arg0, s8 *, 0x131) = 0;
-    M2C_FIELD(arg0, s32 *, 0x1E8) = (s32) M2C_FIELD(arg0, s32 *, 0x208);
-    M2C_FIELD(arg0, u16 *, 0x146) = (u16) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x110), u16 *, 4);
-    if (M2C_FIELD(arg0, s32 *, 0x1CC) == 6) {
-        temp_v1 = M2C_FIELD(arg0, u16 *, 0x11C);
-        if (((u32) (temp_v1 - 5) < 2U) || ((((s16) temp_v1 == 0x11) | ((s16) temp_v1 == 0xA)) != 0)) {
-            func_8003B834(arg0);
-            M2C_FIELD(arg0, s8 *, 0x131) = 1;
-            M2C_FIELD(arg0, u16 *, 0xA6) = 0U;
+    M2C_FIELD(car, s8 *, 0x131) = 0;
+    M2C_FIELD(car, s32 *, 0x1E8) = (s32) M2C_FIELD(car, s32 *, 0x208);
+    M2C_FIELD(car, u16 *, 0x146) = (u16) M2C_FIELD(M2C_FIELD(car, M2C_UNK **, 0x110), u16 *, 4);
+    if (M2C_FIELD(car, s32 *, 0x1CC) == 6) {
+        carType = M2C_FIELD(car, u16 *, 0x11C);
+        if (((u32) (carType - 5) < 2U) || ((((s16) carType == 0x11) | ((s16) carType == 0xA)) != 0)) {
+            loadCarClassParams(car);
+            M2C_FIELD(car, s8 *, 0x131) = 1;
+            M2C_FIELD(car, u16 *, 0xA6) = 0U;
             return;
         }
-        if (M2C_FIELD(arg0, u8 *, 0x9D) == 0) {
-            respawnCarOnTrack(arg0, 1);
+        if (M2C_FIELD(car, u8 *, 0x9D) == 0) {
+            respawnCarOnTrack(car, 1);
         }
     } else {
-        temp_v0 = (s16) M2C_FIELD(arg0, u16 *, 0x11C);
-        if ((temp_v0 != 6) & (temp_v0 != 0xA)) {
-            if (M2C_FIELD(arg0, u16 *, 0x162) != 0x1A) {
-                func_8003B834(arg0);
-                M2C_FIELD(arg0, s8 *, 0x131) = 1;
+        stateId = (s16) M2C_FIELD(car, u16 *, 0x11C);
+        if ((stateId != 6) & (stateId != 0xA)) {
+            if (M2C_FIELD(car, u16 *, 0x162) != 0x1A) {
+                loadCarClassParams(car);
+                M2C_FIELD(car, s8 *, 0x131) = 1;
             }
         } else {
-            temp_v0_2 = M2C_FIELD(arg0, u16 *, 0xA6) + 1;
-            M2C_FIELD(arg0, u16 *, 0xA6) = temp_v0_2;
-            if ((s16) temp_v0_2 == 0x78) {
-                playSfxAtPosition(0x28, 0, 0x80, arg0 + 0xD4);
-                respawnCarOnTrack(arg0, 2);
+            respawnTimer = M2C_FIELD(car, u16 *, 0xA6) + 1;
+            M2C_FIELD(car, u16 *, 0xA6) = respawnTimer;
+            if ((s16) respawnTimer == 0x78) {
+                playSfxAtPosition(0x28, 0, 0x80, car + 0xD4);
+                respawnCarOnTrack(car, 2);
             }
-            if (M2C_FIELD(arg0, s32 *, 0x1CC) == 5) {
-                M2C_FIELD(arg0, s32 *, 0x200) = 0;
-                M2C_FIELD(arg0, s32 *, 0x204) = (s32) (M2C_FIELD(arg0, s32 *, 0x204) / 10);
-                var_v0 = 0xA;
+            if (M2C_FIELD(car, s32 *, 0x1CC) == 5) {
+                M2C_FIELD(car, s32 *, 0x200) = 0;
+                M2C_FIELD(car, s32 *, 0x204) = (s32) (M2C_FIELD(car, s32 *, 0x204) / 10);
+                nextTimer = 0xA;
             } else {
-                M2C_FIELD(arg0, s32 *, 0x200) = 0x15F90;
-                M2C_FIELD(arg0, s32 *, 0x204) = 0xFA;
-                var_v0 = 0x3C;
+                M2C_FIELD(car, s32 *, 0x200) = 0x15F90;
+                M2C_FIELD(car, s32 *, 0x204) = 0xFA;
+                nextTimer = 0x3C;
             }
-            M2C_FIELD(arg0, s32 *, 0x1E8) = var_v0;
+            M2C_FIELD(car, s32 *, 0x1E8) = nextTimer;
         }
     }
 }

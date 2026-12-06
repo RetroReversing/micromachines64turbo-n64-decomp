@@ -12,8 +12,8 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_8003B834(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x18) = arg1;
-    M2C_FIELD(arg0, s32 *, 0x20) = (s32) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x110), u16 *, 4);
-    M2C_FIELD(arg0, s32 *, 0x24) = (s32) M2C_FIELD(M2C_FIELD(arg0, M2C_UNK **, 0x110), u8 *, 6);
+/* Stores the class id on the car and copies two handling fields from the class record at car+0x110. */ void loadCarClassParams(void *car, s32 classId) {
+    M2C_FIELD(car, s32 *, 0x18) = classId;
+    M2C_FIELD(car, s32 *, 0x20) = (s32) M2C_FIELD(M2C_FIELD(car, M2C_UNK **, 0x110), u16 *, 4);
+    M2C_FIELD(car, s32 *, 0x24) = (s32) M2C_FIELD(M2C_FIELD(car, M2C_UNK **, 0x110), u8 *, 6);
 }
