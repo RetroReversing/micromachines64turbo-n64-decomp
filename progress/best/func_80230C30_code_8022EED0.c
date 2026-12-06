@@ -19,7 +19,7 @@ typedef struct {
     s16 f;
 } Coef;
 extern Rec D_80248130;
-extern s8 D_80248160[];
+extern s8 trackNormalBytes[];
 extern s8 D_80248161[];
 extern s8 D_80248162[];
 extern u8 D_8024A220[];
@@ -63,7 +63,7 @@ void func_80230C30_code_8022EED0(void) {
         base = row * 3;
         do {
             idx_1 = base + j * 0xAB;
-            sp10[0] = D_80248160[idx_1];
+            sp10[0] = trackNormalBytes[idx_1];
             sp10[1] = D_80248161[idx_1];
             sp10[2] = D_80248162[idx_1];
             func_80029B4C(sp10, out);

@@ -16,7 +16,7 @@ s32 func_800E76F4();
 s32 func_800E775C();
 s32 func_8022EED0_code_8022EED0();
 s32 func_80230C30_code_8022EED0();
-s32 func_80230EE4_code_8022EED0();
+s32 computeTrackSegmentNormal();
 s32 func_80235840_code_8022EED0();
 extern char D_3036C68[];
 extern s32 D_80094268;
@@ -40,7 +40,7 @@ extern Slot_80246C48 D_80246C48[];
 extern char D_80246C4C[];
 extern char D_80246C50[];
 extern u8 D_80246F24;
-extern char D_80248160[];
+extern char trackNormalBytes[];
 extern char D_80248161[];
 extern char D_80248162[];
 extern s32 D_8024C2E0;
@@ -98,11 +98,11 @@ inline static int inline_fn(s16 arg0)
     do {
       if (((s16)row == 0) | (col == 0) || ((s16)row == 0x39) | (col == 0x31)) {
         cellOffset = (s16)row * 3 + col * 0xAB;
-        D_80248160[cellOffset] = 0;
+        trackNormalBytes[cellOffset] = 0;
         D_80248161[cellOffset] = 0x7F;
         D_80248162[cellOffset] = 0;
       } else {
-        func_80230EE4_code_8022EED0((u16)row, (u16)col);
+        computeTrackSegmentNormal((u16)row, (u16)col);
       }
       ++col;
     } while (col != 0x31);
