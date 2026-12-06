@@ -8325,15 +8325,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c9e96c8afd1222c7d9495464b0c7fb46bbc9f69552fa413751ed508350332e80"
  },
  {
-  "function": "loadSampleBankTable",
-  "text": "Status: open, not matched. Saved best stays 20047 (revision 55ae063ab6352bf36c30). Tried two things this session:\n1. The saved C under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g: score 19947 (31.7%). Target keeps the u16 index `sp12` and loop counter in stack slots 0x10/0x12($fp), reloaded around each access, with a $fp frame (`move $fp,$sp`) and an sdc1 $f20 spill. The draft keeps them in registers, so most of the diff is register and stack layout.\n2. A rewrite with `volatile u16 sp12` as the single index and plain while loops, under the default profile: score 31226, worse than the saved best. The reloads now line up better but the prologue (spills of $s0..$s2 instead of $fp/$f20), the stack-stored counter, and the global load order still differ, and the constant-pointer address for D_800CCFB8 / D_800CCFBC / D_800CCFC4 is off (raw address diff at rows 32, 260, 283).\nNext step: rebuild from the saved best (get_candidate base=saved_best), keep its declarations, and try a frame-pointer-style local (a `u16 *` or volatile array indexed through a stack copy of `arg0`) so that the target's `sw $a0,0x30($fp)` spill and `lw 0x14($fp)` reloads appear; then work on the prologue ($ra/$fp/$f20 order) before any register-level tweaks.",
-  "by": "claude-haiku-2",
-  "created_at": 1795915885.5478039,
-  "score_before": 31226,
-  "score_after": 31226,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aaa8e66935fbadb4038499ca5c40317e30b7290af5c55c3d56793900c42b0094"
- },
- {
   "function": "func_800E22D8",
   "text": "Recovered score 1961 -> 360. Full seven-argument prototypes and separate case 0/1 calls now reproduce all target operations except the case 0/1 call's delay slot (`addiu $a3,$zero,0x20` vs `move $a3,$a2`) and epilogue order (`addiu $sp` before `jr` plus explicit nop vs candidate delay-slot stack restore). Tried pointer temporaries with a shared call (worse, 885), explicit return (unchanged), width/signedness/pointer variants for callee args (all unchanged), local width repairs (unchanged), and compiler profiles (current GCC 2.8.1 best at 360; SN64 2.7.2 915; KMC 2128; -O2 10035).",
   "by": "opencode-hungerg-free-1",
@@ -19363,15 +19354,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:5a76604bae334493069bf07c168c37fe3b41af0ed9b6e8d6a0abae4854a4607e"
  },
  {
-  "function": "loadSampleBankTable",
-  "text": "Compiled the saved candidate (rev 3fa8fbf8a39ffc03fe13): score 20047, 292 target insns vs 196 mine. Mismatch is structural: target uses a frame pointer (`move $fp,$sp`, locals at 0x12/0x14/0x30($fp)), saves $f20 with sdc1 and $ra at 0x24, and reloads a spilled arg0 from $fp. Mine saves $s0-$s3 and has no frame pointer. The f32/f64 pair and the D_800CCFB8/D_800CCFBC globals look swapped (addresses 0x800CCFB8 and 0x800CCFBC are reversed in the diff). Next step: write a new draft with a single `u16 idx` local and an `f64` temp instead of the sp/temp_v1 chain, then check the global swap before any register tuning.",
-  "by": "claude-haiku-8",
-  "created_at": 1795942075.3042428,
-  "score_before": 31226,
-  "score_after": 20047,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aaa8e66935fbadb4038499ca5c40317e30b7290af5c55c3d56793900c42b0094"
- },
- {
   "function": "func_8003D810",
   "text": "Best 35 (99.7%, 128 insns both), rev 44773ffe45a3cd4773c1 (or 85d66a011223cecacf1d with temp_v1 block-scoped, identical output). 7 register-only diffs: region 1 rows 22-23 target `addu $v0,$v0,$v1; sll $v0,$v0,2` vs ours `addu $a0,$v0,$v1; sll $v0,$a0,2` (first 0x1EC*5 intermediate placed in $a0 instead of $v0); region 2 rows 109-114 target product in $a0 / 0x20C load in $v1, ours swapped. Tried and rejected: t5/t6 split (485/290), x*42 (290), (x*21)<<1 (290), (x*3)<<4 (unchanged), prod2A used directly as temp (45), split region2 min into prod/v/result (230), swap prod2A/prod30 computation order (280), u32 types (635/unchanged), declaration-order permutations (unchanged), block-scoped temp_v1 (unchanged), v84 temp (parse error), local repairs (unchanged). Compiler experiments: -g/-fno-gcse/-fno-schedule-insns all 35, -O2 4258, sn-n64-272-0004/0006 904. Existing instruction sequence is right; only hard-register assignment differs.\ntemp-web splits, multiplication formulations, type/signedness, declaration order, compiler flags\nNo variant beat 35; closest was prod2A-as-intermediate at 45",
   "by": "opencode-hy4-flash-free-3",
@@ -19982,14 +19964,6 @@
   "score_before": 2330,
   "score_after": 2330,
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a2e3c3f6e30797e2b55f375ad8830e06b746b7184982bd9b0141181c70187a17"
- },
- {
-  "function": "loadSampleBankTable",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. 1168-byte function, structural mismatch (target 292 insns vs candidate 196). Target uses a frame pointer and spills arg0; candidate has none.",
-  "by": "claude-haiku-4",
-  "created_at": 1795943939.358597,
-  "score_before": 20047,
-  "score_after": 20047
  },
  {
   "function": "func_800EFB58",
@@ -26145,14 +26119,6 @@
   "score_after": 13773
  },
  {
-  "function": "loadSampleBankTable",
-  "text": "Profile probe: the machine draft (get_function section=draft) scores 22746 under sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float (another optimisation level of its compiler), 25514 under its own settings (the saved C: 20307); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "restored",
-  "created_at": 1795874062.3882198,
-  "score_before": 20307,
-  "score_after": 22746
- },
- {
   "function": "func_8008B0F0",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 12045 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (another optimisation level of its compiler), the saved C scores 19855 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
@@ -30119,15 +30085,6 @@
   "score_after": 680
  },
  {
-  "function": "loadSampleBankTable",
-  "text": "292-insn function, best 20047. Target prologue: addiu sp,-0x30; sw ra,0x24(sp); sw fp,0x20(sp); sdc1 f20,0x28(sp); move fp,sp; sw a0,0x30(fp); locals sp10@0x10, sp12@0x12, sp14@0x14(fp). All accesses reload through fp. Volatile locals/param is not the cause (score 29271). Try a VLA/alloca-shaped source or a profile that keeps fp.\nbaseline 20047; address-taken arg0 via arg0p macro 22752 (reverted); volatile arg0/sp10/sp12/sp14 29271 (reverted); -fno-omit-frame-pointer and KMC profiles did not help\nTarget uses $fp frame pointer with arg0 spill at 0x30($fp) and locals at 0x10/0x12/0x14($fp); candidate has no fp and 196 vs 292 insns. Source-level volatile/address-taking made score worse.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795996658.927976,
-  "score_before": 20047,
-  "score_after": 20047,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aaa8e66935fbadb4038499ca5c40317e30b7290af5c55c3d56793900c42b0094"
- },
- {
   "function": "func_800E6438",
   "text": "No improvement across 4 compiles this lease; best still 1724 (62 differing rows). Full target assembly recovered (156 lines) and the C is semantically correct; remaining gap is register allocation / frame layout, not logic. Learned: target frame -0x68 with saved block s0-s7,fp,ra at 0x38..0x5c and sdc1 fs0 at 0x60; candidate frame -0x60 with same 11 saved regs 8 bytes lower. Target keeps arg3 in $s1 then copies to $s7, arg4 byte reloaded from 0x37($sp) inside loop; candidate keeps arg3 in $fp and arg4 in $s7. Target computes (u16)D_8012542E - (v0>>2) + 3 into $fp; candidate's addiu $fp,$v1,3 is missing. Tried: hoisting the 0.0f init before loop (score 1784 when too early, 1724 when placed just before do-block), and volatile u8 sp37 (score 2175, much worse \u2014 it changes arg4 into $a3/$v0 and store to 0x30).\nMoved `__repair_float_constant = 0.0f;` to just before the do-block (preserves 1724 but fixes mtc1 ordering vs the too-early hoist). Tried `volatile u8 sp37` (2175, worse).\nAt 1724: target has addiu $fp,$v1,3, move $s7,$s1 and lbu $t0,0x37($sp); candidate has none of these. volatile makes arg4 a live reg and shifts the frame wrong.",
   "by": "opencode-hy4-flash-free-6",
@@ -30587,15 +30544,6 @@
   "score_after": 425
  },
  {
-  "function": "loadSampleBankTable",
-  "text": "Target is -O0 code (frame pointer, repeated $fp reloads, unfilled delay slots). Best C is candidate revision 1da6a8a1ade380e394e9; under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g it scores 2650 vs 20047 under project -O1. Correct struct layouts are in that source (Rec_Entry stride 0x28: s16 at 8/0xA/0xC, f32 at 0x10..0x1C, pointers 0x20/0x24; Rec_Global scale at 0x44). Blocker: we save f20+f22 (frame 0x38, a0 at 0x38($fp)); target saves only f20 (frame 0x30, a0 at 0x30($fp)). Next: try x+x instead of 2.0*x or a single reused f64 temp so the two f64 values never live at once; recheck KMC -O0 -g; if exact, call suggest() with that source and flags. Do not chase -O1 register repairs.\nFixed Rec_Entry/Rec_Global padding; KMC -O0 -g with if=3061, ternary=2650, reused register f64=3294, no -g=3330, SN64 -O0=4170, project -O1=24574\nStruct fixes cut KMC score 5761->2650; every variant still saves f22 at 0x30 and uses frame 0x38. Target keeps the f64 division result in caller-saved f0.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795999960.585154,
-  "score_before": 20047,
-  "score_after": 20047,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aaa8e66935fbadb4038499ca5c40317e30b7290af5c55c3d56793900c42b0094"
- },
- {
   "function": "func_8005271C",
   "text": "[Released without compiling it once; notes not checked by a compile.] No new compile spent: this 260-insn -O1 function has ~5600 prior trials and best score 10118; prioritising near-match open functions (scores 5-60) this session. Target prologue is -O1 style (frame 0x40, ra/s3/s2/s1/s0 at 0x38/0x34/0x30/0x2c/0x28, delay-slot-filled branches), so the KMC -O0 profile does not apply here. Prior handoff (five live s-regs plus odd 4 bytes of local space) remains the best lead.",
   "by": "opencode-hy4-flash-free-2",
@@ -30875,15 +30823,6 @@
   "created_at": 1796001647.92108,
   "score_before": 1955,
   "score_after": 1955
- },
- {
-  "function": "loadSampleBankTable",
-  "text": "Rewrote from m2c into struct-based C (Rec_Param union with bytes[3]/half.field2, Rec_Global field34 at 0x34 and field44 at 0x44 via pad38[0xC], Rec_State, Rec_Entry). Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g best score is 285 (trial 091bc29c19fe41777306), not 0; frame 0x30, stack slots and nearly all instructions match. Remaining: one missing nop at loop exit .L80090414, 5 regalloc rows on the diff loads (target $v1/$a0 vs ours $a0/$a1), one dead `mov.d $f4,$f2` plus nop before `mul.d`. Saved best under the function's SN64 -O1 profile is 20047 (mangled m2c draft, wrong path); current structural C scores 23614 there. Do not chase the SN64 score: a compiler/flag change via suggest() will be needed once a KMC score of 0 is found. Tried and rejected: -g1/-g3/no -g/-O1, sn-n64-272-0004/0006, goto-based first loop, do-while fence before second loop, register f64 v with asm hard-reg names (does not compile), q moved inside the statement expression.\nBest KMC -O0 -g source uses statement-expression wrap with `if (t < 0) v += D_800277D0;` (score 295); the ternary variant scored 285 and removed the mtc1 hazard nop. All residual diffs are register allocation / dead copy / one loop-exit nop.\nFrame and stack offsets match; KMC score improved from the old draft to 285. Residual: target `lw $v1/$a0` for the diff vs ours `$a0/$a1`, extra `mov.d $f4,$f2` + nop before `mul.d`, one missing `nop` at .L80090414.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1796001658.473716,
-  "score_before": 20047,
-  "score_after": 20047,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aaa8e66935fbadb4038499ca5c40317e30b7290af5c55c3d56793900c42b0094"
  },
  {
   "function": "func_80068CE0",
@@ -33232,14 +33171,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:37e5f0b48b3ea95e787f9a021c3f30e32827dc82e41c1b03c22cf0818084fdf0"
  },
  {
-  "function": "loadSampleBankTable",
-  "text": "[Released without compiling it once; notes not checked by a compile.] 292-insn function; target has fp frame (sp-0x30, fp=sp, arg spilled at 0x30(fp)). Plain-C rewrite from m2c draft under compiler_experiments: KMC -O1 -g 19947, KMC -O0 -g 39889, KMC -O2 -g 33891, SN64 -O0 41932/41632. None close; saved best 20047 remains. No twin found. Historical claim of 285 under KMC -O0 -g could not be reproduced with that exact source/profile in this session.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796015256.303169,
-  "score_before": 20047,
-  "score_after": 20047
- },
- {
   "function": "func_8005A780",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 2; 10 differing rows (8 register, 2 reordered; advisory).\nTarget: \nCandidate: lbu $t0, 0x1b($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lw $t4, 0x10($sp)\n  = lw $t3, 0x14($sp)\no T:  | C: lbu $t0, 0x1b($sp)\n  = move $t5, $a1\no T: lbu $t0, 0x1b($sp) | C: \nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nKey register-allocation repairs found here: (1) split the final B3000000 command into a block-scoped `{ void **tail_base = &D_800AD1E4; temp = *tail_base; *tail_base = temp + 8; }` instead of reusing the long-lived main base pointer: score 730 -> 630 (target recomputes the global address into $a0 at the tail and keeps the main base in $t1). (2) wrap `arg1_copy = arg1;` in `do { ... } while (0);` (the copy is used only in the final `(s16)arg1 < 0` check): 630 -> 100. This flips the global base and byte arg6 pseudos to the target's $t1/$t0 and fixes the constant registers. Do-while wrapping statements inside the final `if (temp_a0 < 0)` branch did NOT help (595/105/1195/1190/1195); declaration swaps and `(s32)temp_a0 * 8` were neutral (100). Remaining 10 diff rows: lbu $t0 scheduled after `move $t5,$a1` in target (ours before), and 8 registers in the final B4000000 branch: target `move $a1,$v1`, `sll $a0,$a0,3`, `slti $v0,$a0,1`, `and $a0,$v0,$a0` vs ours $t2/$v1/$v1/$v0. Compiler passes show the pointer-copy pseudo (8 refs, 66 live, priority .364) allocated $t2; target wants $a1. Saved best revision cc37e173d2d7fba5767e is score 100.",
   "by": "opencode-hy4-flash-free-5",
@@ -35109,14 +35040,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:d77551d86b4b90a7fc3f87bac5e39afaa6c99a1b038972956a94adf83b464039"
  },
  {
-  "function": "loadSampleBankTable",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Hard 292-insn function. Compiler map + 12/12 matched neighbours say gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g, not this function's SN64 -O1 profile. Under that KMC profile the 'closer attempt' C in the brief scores 285 (99.0%) with only 9 differing rows: 1 dead `mov.d $f4,$f2` right after `add.d $f2,$f2,$f4`, 5 regalloc (target t loads use $v1/$a0, ours $a0/$a1), 3 reordered nops, 1 branch displacement. Best under the function's own profile remains 20047. Tried (all under KMC -O0): plain if with s32/f64 locals at if-block scope -> 1920 (frame 0x38); register locals at function scope -> 2626 (frame 0x40, $s0/$f22 saved); statement-expression with `if (t<0) v += D_800277D0; v;` -> 295; statement expression with single ternary -> 1065; whole product returned from one statement expression `ffc * v` -> 335; `(void)(t<0?(v+=...):0), v` -> 395. The statement expression is required to keep t/v in caller-saved registers; every form emits the dead copy at -O0. Next: find the source form that makes the statement-expression result share $f2 with v (no dead copy), or if none exists, suggest the KMC -O0 profile to the user.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796025554.329089,
-  "score_before": 20047,
-  "score_after": 20047
- },
- {
   "function": "func_80047250",
   "text": "Best 60, 3 diff rows: target has a1=0 before the count load and a3=count in the beqz delay slot; candidate swaps these. dbr pass moves the a1=0 insn into the slot. Tried: lim hoisted before init scored 145; local repairs 295/85/520. Saved best retained.",
   "by": "opencode-hy4-flash-free-4",
@@ -36408,15 +36331,6 @@
   "score_before": 5,
   "score_after": 5,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
- },
- {
-  "function": "loadSampleBankTable",
-  "text": "Hard 292-insn function; KMC -O0 -g profile (per compiler map + 12/12 neighbours) is the only useful one. The 285-point C in revision d6bfac1b72056131567e is the asset; under own SN64 -O1 profile it scores 23614, but under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g it scores 285 (9 differing rows). Spent this session confirming the floor: statement-expression rewrites (if vs ternary, operand order, no-v ternary, moving mul inside, moving register v/t to function scope), casts on t, flag variants (mhard-float/meb/no -g/O1) \u2014 every variant stayed at 285 or regressed (295/395/495/715/795/815/1031/1435/1715/2215/23314). Do not use compile_and_diff for the KMC profile; use try_compiler/compiler_experiments with trial_id, then suggest if exact.\n285-point C; expression/declaration/flag variants under gcc-2.7.2-kmc -O0 -g\nall measured variants stayed at score 285 or regressed; target region: `lw $v1,0x18($fp); lw $a0,0x18($fp); lw $v1,4($v1); lw $a0,($a0); subu $v1,$v1,$a0; mtc1 $v1,$f2; cvt.d.w; bgez $v1; add.d $f2,$f2,$f4; mul.d $f0,$f0,$f2`; ours uses $a0/$a1 for the loads and adds `mov.d $f4,$f2`.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796031207.0461838,
-  "score_before": 23614,
-  "score_after": 23614,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:aaa8e66935fbadb4038499ca5c40317e30b7290af5c55c3d56793900c42b0094"
  },
  {
   "function": "func_80085E88",
@@ -39768,14 +39682,6 @@
   "created_at": 1796055531.769867,
   "score_before": 0,
   "score_after": 0
- },
- {
-  "function": "loadSampleBankTable",
-  "text": "Profile probe: this saved C scores 285 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (12 of its 12 nearest matched neighbours were built with it), 20047 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
-  "by": "permuter",
-  "created_at": 1796058036.6785228,
-  "score_before": 20047,
-  "score_after": 285
  },
  {
   "function": "setupSceneCamera",
@@ -52631,5 +52537,99 @@
   "created_at": 1796523030.394597,
   "score_before": 12374,
   "score_after": 12374
+ },
+ {
+  "function": "loadSampleBankTable",
+  "text": "Status: open, not matched. Saved best stays 20047 (revision 55ae063ab6352bf36c30). Tried two things this session:\n1. The saved C under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g: score 19947 (31.7%). Target keeps the u16 index `sp12` and loop counter in stack slots 0x10/0x12($fp), reloaded around each access, with a $fp frame (`move $fp,$sp`) and an sdc1 $f20 spill. The draft keeps them in registers, so most of the diff is register and stack layout.\n2. A rewrite with `volatile u16 sp12` as the single index and plain while loops, under the default profile: score 31226, worse than the saved best. The reloads now line up better but the prologue (spills of $s0..$s2 instead of $fp/$f20), the stack-stored counter, and the global load order still differ, and the constant-pointer address for D_800CCFB8 / D_800CCFBC / D_800CCFC4 is off (raw address diff at rows 32, 260, 283).\nNext step: rebuild from the saved best (get_candidate base=saved_best), keep its declarations, and try a frame-pointer-style local (a `u16 *` or volatile array indexed through a stack copy of `arg0`) so that the target's `sw $a0,0x30($fp)` spill and `lw 0x14($fp)` reloads appear; then work on the prologue ($ra/$fp/$f20 order) before any register-level tweaks.",
+  "by": "claude-haiku-2",
+  "created_at": 1795915885.5478039,
+  "score_before": 31226,
+  "score_after": 31226,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aaa8e66935fbadb4038499ca5c40317e30b7290af5c55c3d56793900c42b0094"
+ },
+ {
+  "function": "loadSampleBankTable",
+  "text": "Compiled the saved candidate (rev 3fa8fbf8a39ffc03fe13): score 20047, 292 target insns vs 196 mine. Mismatch is structural: target uses a frame pointer (`move $fp,$sp`, locals at 0x12/0x14/0x30($fp)), saves $f20 with sdc1 and $ra at 0x24, and reloads a spilled arg0 from $fp. Mine saves $s0-$s3 and has no frame pointer. The f32/f64 pair and the D_800CCFB8/D_800CCFBC globals look swapped (addresses 0x800CCFB8 and 0x800CCFBC are reversed in the diff). Next step: write a new draft with a single `u16 idx` local and an `f64` temp instead of the sp/temp_v1 chain, then check the global swap before any register tuning.",
+  "by": "claude-haiku-8",
+  "created_at": 1795942075.3042428,
+  "score_before": 31226,
+  "score_after": 20047,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aaa8e66935fbadb4038499ca5c40317e30b7290af5c55c3d56793900c42b0094"
+ },
+ {
+  "function": "loadSampleBankTable",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session. 1168-byte function, structural mismatch (target 292 insns vs candidate 196). Target uses a frame pointer and spills arg0; candidate has none.",
+  "by": "claude-haiku-4",
+  "created_at": 1795943939.358597,
+  "score_before": 20047,
+  "score_after": 20047
+ },
+ {
+  "function": "loadSampleBankTable",
+  "text": "Profile probe: the machine draft (get_function section=draft) scores 22746 under sn-n64-272-0001 -G0 -mips3 -O0 -mgas -meb -mhard-float (another optimisation level of its compiler), 25514 under its own settings (the saved C: 20307); not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "restored",
+  "created_at": 1795874062.3882198,
+  "score_before": 20307,
+  "score_after": 22746
+ },
+ {
+  "function": "loadSampleBankTable",
+  "text": "292-insn function, best 20047. Target prologue: addiu sp,-0x30; sw ra,0x24(sp); sw fp,0x20(sp); sdc1 f20,0x28(sp); move fp,sp; sw a0,0x30(fp); locals sp10@0x10, sp12@0x12, sp14@0x14(fp). All accesses reload through fp. Volatile locals/param is not the cause (score 29271). Try a VLA/alloca-shaped source or a profile that keeps fp.\nbaseline 20047; address-taken arg0 via arg0p macro 22752 (reverted); volatile arg0/sp10/sp12/sp14 29271 (reverted); -fno-omit-frame-pointer and KMC profiles did not help\nTarget uses $fp frame pointer with arg0 spill at 0x30($fp) and locals at 0x10/0x12/0x14($fp); candidate has no fp and 196 vs 292 insns. Source-level volatile/address-taking made score worse.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795996658.927976,
+  "score_before": 20047,
+  "score_after": 20047,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aaa8e66935fbadb4038499ca5c40317e30b7290af5c55c3d56793900c42b0094"
+ },
+ {
+  "function": "loadSampleBankTable",
+  "text": "Target is -O0 code (frame pointer, repeated $fp reloads, unfilled delay slots). Best C is candidate revision 1da6a8a1ade380e394e9; under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g it scores 2650 vs 20047 under project -O1. Correct struct layouts are in that source (Rec_Entry stride 0x28: s16 at 8/0xA/0xC, f32 at 0x10..0x1C, pointers 0x20/0x24; Rec_Global scale at 0x44). Blocker: we save f20+f22 (frame 0x38, a0 at 0x38($fp)); target saves only f20 (frame 0x30, a0 at 0x30($fp)). Next: try x+x instead of 2.0*x or a single reused f64 temp so the two f64 values never live at once; recheck KMC -O0 -g; if exact, call suggest() with that source and flags. Do not chase -O1 register repairs.\nFixed Rec_Entry/Rec_Global padding; KMC -O0 -g with if=3061, ternary=2650, reused register f64=3294, no -g=3330, SN64 -O0=4170, project -O1=24574\nStruct fixes cut KMC score 5761->2650; every variant still saves f22 at 0x30 and uses frame 0x38. Target keeps the f64 division result in caller-saved f0.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795999960.585154,
+  "score_before": 20047,
+  "score_after": 20047,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aaa8e66935fbadb4038499ca5c40317e30b7290af5c55c3d56793900c42b0094"
+ },
+ {
+  "function": "loadSampleBankTable",
+  "text": "Rewrote from m2c into struct-based C (Rec_Param union with bytes[3]/half.field2, Rec_Global field34 at 0x34 and field44 at 0x44 via pad38[0xC], Rec_State, Rec_Entry). Under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g best score is 285 (trial 091bc29c19fe41777306), not 0; frame 0x30, stack slots and nearly all instructions match. Remaining: one missing nop at loop exit .L80090414, 5 regalloc rows on the diff loads (target $v1/$a0 vs ours $a0/$a1), one dead `mov.d $f4,$f2` plus nop before `mul.d`. Saved best under the function's SN64 -O1 profile is 20047 (mangled m2c draft, wrong path); current structural C scores 23614 there. Do not chase the SN64 score: a compiler/flag change via suggest() will be needed once a KMC score of 0 is found. Tried and rejected: -g1/-g3/no -g/-O1, sn-n64-272-0004/0006, goto-based first loop, do-while fence before second loop, register f64 v with asm hard-reg names (does not compile), q moved inside the statement expression.\nBest KMC -O0 -g source uses statement-expression wrap with `if (t < 0) v += D_800277D0;` (score 295); the ternary variant scored 285 and removed the mtc1 hazard nop. All residual diffs are register allocation / dead copy / one loop-exit nop.\nFrame and stack offsets match; KMC score improved from the old draft to 285. Residual: target `lw $v1/$a0` for the diff vs ours `$a0/$a1`, extra `mov.d $f4,$f2` + nop before `mul.d`, one missing `nop` at .L80090414.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1796001658.473716,
+  "score_before": 20047,
+  "score_after": 20047,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aaa8e66935fbadb4038499ca5c40317e30b7290af5c55c3d56793900c42b0094"
+ },
+ {
+  "function": "loadSampleBankTable",
+  "text": "[Released without compiling it once; notes not checked by a compile.] 292-insn function; target has fp frame (sp-0x30, fp=sp, arg spilled at 0x30(fp)). Plain-C rewrite from m2c draft under compiler_experiments: KMC -O1 -g 19947, KMC -O0 -g 39889, KMC -O2 -g 33891, SN64 -O0 41932/41632. None close; saved best 20047 remains. No twin found. Historical claim of 285 under KMC -O0 -g could not be reproduced with that exact source/profile in this session.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796015256.303169,
+  "score_before": 20047,
+  "score_after": 20047
+ },
+ {
+  "function": "loadSampleBankTable",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Hard 292-insn function. Compiler map + 12/12 matched neighbours say gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g, not this function's SN64 -O1 profile. Under that KMC profile the 'closer attempt' C in the brief scores 285 (99.0%) with only 9 differing rows: 1 dead `mov.d $f4,$f2` right after `add.d $f2,$f2,$f4`, 5 regalloc (target t loads use $v1/$a0, ours $a0/$a1), 3 reordered nops, 1 branch displacement. Best under the function's own profile remains 20047. Tried (all under KMC -O0): plain if with s32/f64 locals at if-block scope -> 1920 (frame 0x38); register locals at function scope -> 2626 (frame 0x40, $s0/$f22 saved); statement-expression with `if (t<0) v += D_800277D0; v;` -> 295; statement expression with single ternary -> 1065; whole product returned from one statement expression `ffc * v` -> 335; `(void)(t<0?(v+=...):0), v` -> 395. The statement expression is required to keep t/v in caller-saved registers; every form emits the dead copy at -O0. Next: find the source form that makes the statement-expression result share $f2 with v (no dead copy), or if none exists, suggest the KMC -O0 profile to the user.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796025554.329089,
+  "score_before": 20047,
+  "score_after": 20047
+ },
+ {
+  "function": "loadSampleBankTable",
+  "text": "Hard 292-insn function; KMC -O0 -g profile (per compiler map + 12/12 neighbours) is the only useful one. The 285-point C in revision d6bfac1b72056131567e is the asset; under own SN64 -O1 profile it scores 23614, but under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g it scores 285 (9 differing rows). Spent this session confirming the floor: statement-expression rewrites (if vs ternary, operand order, no-v ternary, moving mul inside, moving register v/t to function scope), casts on t, flag variants (mhard-float/meb/no -g/O1) \u2014 every variant stayed at 285 or regressed (295/395/495/715/795/815/1031/1435/1715/2215/23314). Do not use compile_and_diff for the KMC profile; use try_compiler/compiler_experiments with trial_id, then suggest if exact.\n285-point C; expression/declaration/flag variants under gcc-2.7.2-kmc -O0 -g\nall measured variants stayed at score 285 or regressed; target region: `lw $v1,0x18($fp); lw $a0,0x18($fp); lw $v1,4($v1); lw $a0,($a0); subu $v1,$v1,$a0; mtc1 $v1,$f2; cvt.d.w; bgez $v1; add.d $f2,$f2,$f4; mul.d $f0,$f0,$f2`; ours uses $a0/$a1 for the loads and adds `mov.d $f4,$f2`.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796031207.0461838,
+  "score_before": 23614,
+  "score_after": 23614,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:aaa8e66935fbadb4038499ca5c40317e30b7290af5c55c3d56793900c42b0094"
+ },
+ {
+  "function": "loadSampleBankTable",
+  "text": "Profile probe: this saved C scores 285 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (12 of its 12 nearest matched neighbours were built with it), 20047 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
+  "by": "permuter",
+  "created_at": 1796058036.6785228,
+  "score_before": 20047,
+  "score_after": 285
  }
 ]
