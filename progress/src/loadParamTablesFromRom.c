@@ -14,14 +14,14 @@ typedef s32 M2C_UNK32;
 
 s32 func_80028B4C(s32 *, s32, s32);     /* extern */
 s32 func_80028BDC(s32);                         /* extern */
-s8 func_80039D4C(s32);                              /* extern */
+s8 readRomTextParam(s32);                              /* extern */
 extern s32 D_800266FC;
 extern s8 D_80093EAC;
 extern s32 D_80093F00;
 extern s32 romReadPos;
 extern u8 gTurboParamEndFlag;
 
-/* Loads the parameter tables from the ROM stream: a byte table at D_80093EAC, then 6-byte records at D_80093F00, each byte read through func_80039D4C. */ void loadParamTablesFromRom(void) {
+/* Loads the parameter tables from the ROM stream: a byte table at D_80093EAC, then 6-byte records at D_80093F00, each byte read through readRomTextParam. */ void loadParamTablesFromRom(void) {
     u8 readArg = 59;
     s8 *recordPtr;
     s8 *bytePtr;
@@ -30,22 +30,22 @@ extern u8 gTurboParamEndFlag;
 
     romReadPos = func_80028B4C(&D_800266FC, 0, 0);
     bytePtr = &D_80093EAC;
-    nextByte = func_80039D4C(0x3B);
+    nextByte = readRomTextParam(0x3B);
     do {
         *bytePtr = nextByte;
-        nextByte = func_80039D4C(readArg);
+        nextByte = readRomTextParam(readArg);
         bytePtr += 1;
     } while (gTurboParamEndFlag == 0);
     recordPtr = (s8 *) &D_80093F00;
-    nextRecordByte = func_80039D4C(readArg);
+    nextRecordByte = readRomTextParam(readArg);
     do {
         (*(s8 *)((s8 *)recordPtr + 0)) = nextRecordByte;
-        (*(s8 *)((s8 *)recordPtr + 1)) = func_80039D4C(readArg);
-        (*(s8 *)((s8 *)recordPtr + 2)) = func_80039D4C(readArg);
-        (*(s8 *)((s8 *)recordPtr + 3)) = func_80039D4C(readArg);
-        (*(s8 *)((s8 *)recordPtr + 4)) = func_80039D4C(readArg);
-        (*(s8 *)((s8 *)recordPtr + 5)) = func_80039D4C(readArg);
-        nextRecordByte = func_80039D4C(readArg);
+        (*(s8 *)((s8 *)recordPtr + 1)) = readRomTextParam(readArg);
+        (*(s8 *)((s8 *)recordPtr + 2)) = readRomTextParam(readArg);
+        (*(s8 *)((s8 *)recordPtr + 3)) = readRomTextParam(readArg);
+        (*(s8 *)((s8 *)recordPtr + 4)) = readRomTextParam(readArg);
+        (*(s8 *)((s8 *)recordPtr + 5)) = readRomTextParam(readArg);
+        nextRecordByte = readRomTextParam(readArg);
         recordPtr += 6;
     } while (gTurboParamEndFlag == 0);
     func_80028BDC(romReadPos);

@@ -14,7 +14,7 @@ typedef s32 M2C_UNK32;
 
 s32 func_80028B4C(s32 *, s32, s32);     /* extern */
 s32 func_80028BDC(s32);                         /* extern */
-s16 func_80039D4C(s32);                         /* extern */
+s16 readRomTextParam(s32);                         /* extern */
 extern s32 D_800266F0;
 extern s32 gTurboParamTable;
 extern s32 romReadPos;
@@ -27,19 +27,19 @@ extern u8 gTurboParamEndFlag;
 
     dest = &gTurboParamTable;
     romReadPos = func_80028B4C(&D_800266F0, 0, 0);
-    firstValue = func_80039D4C(0x3B);
+    firstValue = readRomTextParam(0x3B);
     do {
         M2C_FIELD(dest, s16 *, 0) = firstValue;
-        M2C_FIELD(dest, s16 *, 2) = func_80039D4C(paramKind);
-        M2C_FIELD(dest, s16 *, 4) = func_80039D4C(paramKind);
-        M2C_FIELD(dest, s16 *, 6) = func_80039D4C(paramKind);
-        M2C_FIELD(dest, s16 *, 8) = func_80039D4C(paramKind);
-        M2C_FIELD(dest, s16 *, 0xA) = func_80039D4C(paramKind);
-        M2C_FIELD(dest, s16 *, 0xC) = func_80039D4C(paramKind);
-        M2C_FIELD(dest, s16 *, 0xE) = func_80039D4C(paramKind);
-        M2C_FIELD(dest, s16 *, 0x10) = func_80039D4C(paramKind);
-        M2C_FIELD(dest, s16 *, 0x12) = func_80039D4C(paramKind);
-        firstValue = func_80039D4C(paramKind);
+        M2C_FIELD(dest, s16 *, 2) = readRomTextParam(paramKind);
+        M2C_FIELD(dest, s16 *, 4) = readRomTextParam(paramKind);
+        M2C_FIELD(dest, s16 *, 6) = readRomTextParam(paramKind);
+        M2C_FIELD(dest, s16 *, 8) = readRomTextParam(paramKind);
+        M2C_FIELD(dest, s16 *, 0xA) = readRomTextParam(paramKind);
+        M2C_FIELD(dest, s16 *, 0xC) = readRomTextParam(paramKind);
+        M2C_FIELD(dest, s16 *, 0xE) = readRomTextParam(paramKind);
+        M2C_FIELD(dest, s16 *, 0x10) = readRomTextParam(paramKind);
+        M2C_FIELD(dest, s16 *, 0x12) = readRomTextParam(paramKind);
+        firstValue = readRomTextParam(paramKind);
         dest += 5;
     } while (gTurboParamEndFlag == 0);
     func_80028BDC(romReadPos);

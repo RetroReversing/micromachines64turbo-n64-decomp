@@ -23,7 +23,7 @@ s32 isNumberChar();
 extern s32 romReadPos;
 extern s8 gTurboParamEndFlag;
 
-s32 func_80039D4C(s32 arg0) {
+s32 readRomTextParam(s32 arg0) {
   u8 __repair_entry_sp10;
     u8 sp10;
   s32 __repair_entry_sp10_copy;

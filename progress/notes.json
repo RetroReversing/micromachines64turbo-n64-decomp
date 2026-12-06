@@ -4462,6 +4462,15 @@
   "score_after": 580
  },
  {
+  "function": "issueDiskCommand",
+  "text": "Small-model attempt at func_8002897C: 3 tries.\n  best 150 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations -g\n  best 310 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 805 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\nDraft under own profile -O2 -fno-expensive-optimizations went 300 to 150 with __builtin_mips_debug_break() in place of M2C_BREAK(1). Only remaining row: target has break 1, the builtin emits break 9 (__builtin_mips_break(1) is not a builtin here). Not matched; no C form found for break 1.",
+  "by": "manual-8ff740b4a8174a44",
+  "created_at": 1795810012.1938748,
+  "score_before": 480,
+  "score_after": 150,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:3bd29ccc1b484aab8b8722a3eaaf5f14582e2836cfca95b828b127cd60bc0ae9"
+ },
+ {
   "function": "initAssetHeap",
   "text": "Small-model attempt at func_800448E0: 3 tries.\n  best 250 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 410 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 3427 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nStart: saved best 250 (own -O1), which has a fence. Remaining diff: target keeps s0 += 0x1058 (delay slot of the call to func_8002FAD4) and s0 += 7 (after func_80041734) as separate adds; gcc folds them into 0x105f in every split tried (pointer temp before the call, after the call, and the +7 as its own statement). Not matched.",
   "by": "manual-983b18edf0ae48ed",
@@ -9206,6 +9215,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aadeb63c7806b29d886b5b54072073dd1fb49c710aadc104507e995fda015e14"
  },
  {
+  "function": "issueDiskCommand",
+  "text": "Best 150 (revision f707f092411d8ba84190, __builtin_mips_debug_break()). Only remaining diff is the trap: target `break 1` with no delay slot; ours `break 9` (debug_break). Tried __builtin_mips_break(1) and __builtin_trap(): both link-fail as unknown symbols and emit jal+nop (score 300). try_compiler sn-n64-281 with debug_break: 320, also a jal, no bare break. Next step: check whether any other compiler in the list (sn-n64-272-0004, ido-5.3) emits a bare `break 1` for a debug-break builtin; otherwise this is blocked on a compiler that emits break without a call.",
+  "by": "claude-haiku-6",
+  "created_at": 1795917254.054711,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3bd29ccc1b484aab8b8722a3eaaf5f14582e2836cfca95b828b127cd60bc0ae9"
+ },
+ {
   "function": "stepRacerCommand",
   "text": "657-insn switch function; best 23700. Prologue: target saves ra at 0x38($sp), two sdc1 float saves; candidate saves ra at 0x28($sp) and eight swc1. Target lbu D_80257B28, candidate lw. ~130 reordered/41 inserted/77 deleted rows from m2c switch tree; four prior agents/100 attempts never matched. Next step: rewrite switch and verify block order.",
   "by": "opencode-hy4-flash-free-4",
@@ -9998,6 +10016,15 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ec683d57f3ddc79bd5c7dc8341ea3fd6146c533be724225cc162e64b3fd7d322"
  },
  {
+  "function": "issueDiskCommand",
+  "text": "Baseline 1f30bc3125b705ad3b22 matches every instruction/register/order except target `break 1` versus candidate `break 9`. Current compile of __builtin_mips_break(1) scored 300 (unresolved jal + delay-slot arg, branch moved). Diagnostic tests also showed __builtin_break(1) and __builtin_trap() are external calls under KMC; __builtin_mips_debug_break(1) does not compile. SN64 compiler variants do not recognize __builtin_mips_break either. Pure-C substitute remains unknown.\n\nStalled near-match: saved candidate 1f30bc3125b705ad3b22 has only one differing operand, target `break 1` versus `__builtin_mips_debug_break()`'s fixed `break 9` (score 150). A fresh __builtin_mips_break(1) compile scored 300 because KMC emits an unresolved call plus argument setup and shifts the backedge. Diagnostic __builtin_break(1), __builtin_trap(), __builtin_trap(1), and no-argument __builtin_mips_break() also compile as external calls; __builtin_mips_debug_break(1) is rejected. SN64 0001/as0004/0004/0006 compiler experiments likewise left __builtin_mips_break unresolved (score 300). All other instructions, registers, stack slots, and order match in the saved baseline.",
+  "by": "opencode-hungerg-free-4",
+  "created_at": 1795918439.9104881,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3bd29ccc1b484aab8b8722a3eaaf5f14582e2836cfca95b828b127cd60bc0ae9"
+ },
+ {
   "function": "func_80065F30",
   "text": "Matched revision 32f52113db67ea28d967. Clean scalar formulation beat the repair scaffolding: declare destination base before source base; load both source words before the two global subtrahends; cache subtrahends in temp_a2/temp_a3; compute high and low results into temp_v1/temp_v0 before either store; after the call reload both source words into locals before storing the globals. This fixed all scheduling, address, and register differences.",
   "by": "opencode-hungerg-free-2",
@@ -10699,6 +10726,14 @@
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:80a70dd7856e5119eb7d962394e40b59809fdbd9afad67da6ff7422e22b16418"
  },
  {
+  "function": "issueDiskCommand",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Re-read the handoff; no new compile. Blocker unchanged: the target's single `break 1` (no delay slot) is the only difference (score 150). __builtin_mips_debug_break() emits `break 9`; __builtin_mips_break(1), __builtin_break(1), __builtin_trap() become external calls (300). context.h has no break/intrinsic helper. Next step: a project SDK macro or inline-asm-free compiler capability that emits `break 1`; if none exists, this function is blocked on the compiler, not on the C.",
+  "by": "claude-haiku-3",
+  "created_at": 1795919387.199553,
+  "score_before": 150,
+  "score_after": 150
+ },
+ {
   "function": "handleNameEntryInput",
   "text": "Matched revision afd495f70b7f444dd7b0. Use explicit gotos to lay out blocks as 0x27 path, then case 0x26, then default. Keep `func_8023A400_code_8022EED0()` as a no-argument K&R call: passing arg0 scored 200 because GCC added `addiu $a0,$zero,0x27` in the jal delay slot instead of the target nop.",
   "by": "opencode-hungerg-free-4",
@@ -11397,6 +11432,15 @@
   "score_before": 7994,
   "score_after": 7994,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:34ac3b7ff26d3099557e9b7692768fbf01ad12676ab3b380d16548b92e163b0a"
+ },
+ {
+  "function": "issueDiskCommand",
+  "text": "Cannot get closer with C: the only difference left is the `break 1` operand (target) vs `break 9` (ours), and every project-visible break form either emits break 9 or becomes an external call under gcc-2.7.2-kmc. Verified again this session (score 150, 1 compile). Next step for an SDK owner: find or authorize a macro that emits `break 1` without inline asm; until then this stays at 150.",
+  "by": "claude-haiku-2",
+  "created_at": 1795920339.420453,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3bd29ccc1b484aab8b8722a3eaaf5f14582e2836cfca95b828b127cd60bc0ae9"
  },
  {
   "function": "updateRaceObjectSounds",
@@ -13146,6 +13190,14 @@
   "score_after": 2818
  },
  {
+  "function": "issueDiskCommand",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked at 150: only diff is target `break 1` vs `__builtin_mips_debug_break()`'s fixed `break 9`. Multiple agents verified __builtin_mips_break(1)/__builtin_break(1)/__builtin_trap() become external calls (300); SN64 variants and IDO don't help. Knowledge proposal #4294967476 covers this. Needs an authorized SDK macro/intrinsic for break 1.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795923265.945386,
+  "score_before": 150,
+  "score_after": 150
+ },
+ {
   "function": "loadAssetRecordBlock",
   "text": "Moved on after 8 trials returning previously seen scored instruction diffs. Best source retained.",
   "by": "opencode-hy4-flash-free-3",
@@ -13233,6 +13285,15 @@
   "score_before": 4777,
   "score_after": 4777,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6661fcdbd67d5c669619a2dab79713d22c05eb9570c21504cf7b6e33a70ccd0a"
+ },
+ {
+  "function": "issueDiskCommand",
+  "text": "Stuck at score 150: only differing instruction is target `break 1` versus `__builtin_mips_debug_break()`'s `break 9`. Verified this session: __builtin_trap, __builtin_mips_break(1), __builtin_unreachable become unresolved external calls (300); __builtin_mips_debug_break(1) is a compile error. Proposed set_aside with evidence; no pure C emits break 1 under gcc-2.7.2-kmc.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795924540.339865,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3bd29ccc1b484aab8b8722a3eaaf5f14582e2836cfca95b828b127cd60bc0ae9"
  },
  {
   "function": "func_800EB104",
@@ -25312,6 +25373,14 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3ca052833bbd9f7188b0730ee88b04c98f410b4e632c529c4cebaaa979b4c4ce"
  },
  {
+  "function": "issueDiskCommand",
+  "text": "Blocked on a single instruction, not on the C. Saved candidate 1f30bc3125b705ad3b22 (score 150) matches all 53 target instructions except target `break 1` vs `__builtin_mips_debug_break()`'s hardcoded `break 9`. Verified again this session: __builtin_trap() compiles to an unresolved external call (score 300) under gcc-2.7.2-kmc and to jal+nop under sn-n64-272-0001 (955), gcc-2.8.1-pm-sn-as (975), sn-n64-281 (975), ido-7.1 (8440), sn-n64-272-0006 (955). Prior agents also verified __builtin_mips_break(1), __builtin_break(1), __builtin_unreachable, and __builtin_mips_debug_break(1) either become external calls (300) or fail to compile. context.h has no break macro. Only an SDK macro/intrinsic or inline asm (`break 1`) can emit it; pure C cannot. Knowledge proposal #4294967476 already covers this blocker.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795973062.0319538,
+  "score_before": 150,
+  "score_after": 150
+ },
+ {
   "function": "func_80050B80",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 27; 3 differing rows (2 register, 1 branch target; advisory).\nTarget: beql $v0, $zero, 0x88\nCandidate: beql $v0, $zero, 0x8c\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lui $a1, 0xff80\n  = and $v0, $v1, $a1\ni T: beql $v0, $zero, 0x88 | C: beql $v0, $zero, 0x8c\n  = sra $v0, $v1, 8\n  = beq $v0, $a1, 0x88\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest 20 (3 rows): saved best's `beql $v0,$zero` targets 0x8c (skipping the y0 load) while target targets 0x88 (shared load into $v1); the second branch already targets 0x88. Saved best C is technically invalid (y0 uninitialized on the result==0 path) but byte-closest. Every valid rewrite so far loses the v0/a1/v1 allocation. Target tail: `beql v0,zero,0x88; sra v0,v1,8; beq v0,a1,0x88; sra v0,v1,8; addiu v0,0x7fff; j 0xa0; sw v0,4(a2); 0x88: lw v1,4(a0); j 0x98; addu v0,v0,v1`.\u590d\u67e5 saved best's D_800B8450 base form (`*(s32 *)((s8 *)&D_800B8450 + 0)`) is essential: direct `D_800B8450` changes the lui/addiu shape.",
   "by": "opencode-hy4-flash-free-4",
@@ -26086,6 +26155,15 @@
   "score_before": 255,
   "score_after": 255,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:59f4cafd787ee9912288828d3909321725697900d1aff225555a57f3b0064fba"
+ },
+ {
+  "function": "issueDiskCommand",
+  "text": "Blocked on one instruction, not the C. Saved best (rv 1f30bc3125b705ad3b22) matches all 53 instructions except target `break 1` vs `__builtin_mips_debug_break()`'s `break 9`. Tried: debug_break(1) compile error; M2C_BREAK(1), __builtin_mips_break, __builtin_trap, __builtin_unreachable, __builtin_debug_break -> unknown symbols (300); inline asm rejected. Compilers: current 150, SN64 955, gcc-2.8.1 975, IDO no compile. Several agents confirm no pure-C path.\ndebug_break(1) compile error; M2C_BREAK(1), mips_break, trap, unreachable unknown symbols; 6 compilers\nNo construct emitted break 1; best stays 150 with one operand diff",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1795980521.626854,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3bd29ccc1b484aab8b8722a3eaaf5f14582e2836cfca95b828b127cd60bc0ae9"
  },
  {
   "function": "setupRaceResultsMenu",
@@ -27434,6 +27512,15 @@
   "score_before": 510,
   "score_after": 0,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7974c9563d06798f970f65b9bc5f191899fae867b72a8c45044b268d36472d87"
+ },
+ {
+  "function": "issueDiskCommand",
+  "text": "Blocked on single `break 1` vs builtin's `break 9`; pure C cannot emit it. Best rev 1f30bc3125b705ad3b22 score 150 matches other 53 insns. Tried all builtins/compilers/flags over 7 agents.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1795989343.44366,
+  "score_before": 150,
+  "score_after": 150,
+  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3bd29ccc1b484aab8b8722a3eaaf5f14582e2836cfca95b828b127cd60bc0ae9"
  },
  {
   "function": "func_800E8B6C",
@@ -55901,90 +55988,12 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:6dc2018191b2fe7b26ec9a45162dcd47de7ffd716ff0f8bda8658826a6e3eca5"
  },
  {
-  "function": "issueDiskCommand",
-  "text": "Small-model attempt at func_8002897C: 3 tries.\n  best 150 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations -g\n  best 310 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\n  best 805 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\nDraft under own profile -O2 -fno-expensive-optimizations went 300 to 150 with __builtin_mips_debug_break() in place of M2C_BREAK(1). Only remaining row: target has break 1, the builtin emits break 9 (__builtin_mips_break(1) is not a builtin here). Not matched; no C form found for break 1.",
-  "by": "manual-8ff740b4a8174a44",
-  "created_at": 1795810012.1938748,
-  "score_before": 480,
-  "score_after": 150,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:3bd29ccc1b484aab8b8722a3eaaf5f14582e2836cfca95b828b127cd60bc0ae9"
- },
- {
-  "function": "issueDiskCommand",
-  "text": "Best 150 (revision f707f092411d8ba84190, __builtin_mips_debug_break()). Only remaining diff is the trap: target `break 1` with no delay slot; ours `break 9` (debug_break). Tried __builtin_mips_break(1) and __builtin_trap(): both link-fail as unknown symbols and emit jal+nop (score 300). try_compiler sn-n64-281 with debug_break: 320, also a jal, no bare break. Next step: check whether any other compiler in the list (sn-n64-272-0004, ido-5.3) emits a bare `break 1` for a debug-break builtin; otherwise this is blocked on a compiler that emits break without a call.",
-  "by": "claude-haiku-6",
-  "created_at": 1795917254.054711,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3bd29ccc1b484aab8b8722a3eaaf5f14582e2836cfca95b828b127cd60bc0ae9"
- },
- {
-  "function": "issueDiskCommand",
-  "text": "Baseline 1f30bc3125b705ad3b22 matches every instruction/register/order except target `break 1` versus candidate `break 9`. Current compile of __builtin_mips_break(1) scored 300 (unresolved jal + delay-slot arg, branch moved). Diagnostic tests also showed __builtin_break(1) and __builtin_trap() are external calls under KMC; __builtin_mips_debug_break(1) does not compile. SN64 compiler variants do not recognize __builtin_mips_break either. Pure-C substitute remains unknown.\n\nStalled near-match: saved candidate 1f30bc3125b705ad3b22 has only one differing operand, target `break 1` versus `__builtin_mips_debug_break()`'s fixed `break 9` (score 150). A fresh __builtin_mips_break(1) compile scored 300 because KMC emits an unresolved call plus argument setup and shifts the backedge. Diagnostic __builtin_break(1), __builtin_trap(), __builtin_trap(1), and no-argument __builtin_mips_break() also compile as external calls; __builtin_mips_debug_break(1) is rejected. SN64 0001/as0004/0004/0006 compiler experiments likewise left __builtin_mips_break unresolved (score 300). All other instructions, registers, stack slots, and order match in the saved baseline.",
-  "by": "opencode-hungerg-free-4",
-  "created_at": 1795918439.9104881,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3bd29ccc1b484aab8b8722a3eaaf5f14582e2836cfca95b828b127cd60bc0ae9"
- },
- {
-  "function": "issueDiskCommand",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Re-read the handoff; no new compile. Blocker unchanged: the target's single `break 1` (no delay slot) is the only difference (score 150). __builtin_mips_debug_break() emits `break 9`; __builtin_mips_break(1), __builtin_break(1), __builtin_trap() become external calls (300). context.h has no break/intrinsic helper. Next step: a project SDK macro or inline-asm-free compiler capability that emits `break 1`; if none exists, this function is blocked on the compiler, not on the C.",
-  "by": "claude-haiku-3",
-  "created_at": 1795919387.199553,
-  "score_before": 150,
-  "score_after": 150
- },
- {
-  "function": "issueDiskCommand",
-  "text": "Cannot get closer with C: the only difference left is the `break 1` operand (target) vs `break 9` (ours), and every project-visible break form either emits break 9 or becomes an external call under gcc-2.7.2-kmc. Verified again this session (score 150, 1 compile). Next step for an SDK owner: find or authorize a macro that emits `break 1` without inline asm; until then this stays at 150.",
-  "by": "claude-haiku-2",
-  "created_at": 1795920339.420453,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3bd29ccc1b484aab8b8722a3eaaf5f14582e2836cfca95b828b127cd60bc0ae9"
- },
- {
-  "function": "issueDiskCommand",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Blocked at 150: only diff is target `break 1` vs `__builtin_mips_debug_break()`'s fixed `break 9`. Multiple agents verified __builtin_mips_break(1)/__builtin_break(1)/__builtin_trap() become external calls (300); SN64 variants and IDO don't help. Knowledge proposal #4294967476 covers this. Needs an authorized SDK macro/intrinsic for break 1.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795923265.945386,
-  "score_before": 150,
-  "score_after": 150
- },
- {
-  "function": "issueDiskCommand",
-  "text": "Stuck at score 150: only differing instruction is target `break 1` versus `__builtin_mips_debug_break()`'s `break 9`. Verified this session: __builtin_trap, __builtin_mips_break(1), __builtin_unreachable become unresolved external calls (300); __builtin_mips_debug_break(1) is a compile error. Proposed set_aside with evidence; no pure C emits break 1 under gcc-2.7.2-kmc.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795924540.339865,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3bd29ccc1b484aab8b8722a3eaaf5f14582e2836cfca95b828b127cd60bc0ae9"
- },
- {
-  "function": "issueDiskCommand",
-  "text": "Blocked on a single instruction, not on the C. Saved candidate 1f30bc3125b705ad3b22 (score 150) matches all 53 target instructions except target `break 1` vs `__builtin_mips_debug_break()`'s hardcoded `break 9`. Verified again this session: __builtin_trap() compiles to an unresolved external call (score 300) under gcc-2.7.2-kmc and to jal+nop under sn-n64-272-0001 (955), gcc-2.8.1-pm-sn-as (975), sn-n64-281 (975), ido-7.1 (8440), sn-n64-272-0006 (955). Prior agents also verified __builtin_mips_break(1), __builtin_break(1), __builtin_unreachable, and __builtin_mips_debug_break(1) either become external calls (300) or fail to compile. context.h has no break macro. Only an SDK macro/intrinsic or inline asm (`break 1`) can emit it; pure C cannot. Knowledge proposal #4294967476 already covers this blocker.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795973062.0319538,
-  "score_before": 150,
-  "score_after": 150
- },
- {
-  "function": "issueDiskCommand",
-  "text": "Blocked on one instruction, not the C. Saved best (rv 1f30bc3125b705ad3b22) matches all 53 instructions except target `break 1` vs `__builtin_mips_debug_break()`'s `break 9`. Tried: debug_break(1) compile error; M2C_BREAK(1), __builtin_mips_break, __builtin_trap, __builtin_unreachable, __builtin_debug_break -> unknown symbols (300); inline asm rejected. Compilers: current 150, SN64 955, gcc-2.8.1 975, IDO no compile. Several agents confirm no pure-C path.\ndebug_break(1) compile error; M2C_BREAK(1), mips_break, trap, unreachable unknown symbols; 6 compilers\nNo construct emitted break 1; best stays 150 with one operand diff",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1795980521.626854,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3bd29ccc1b484aab8b8722a3eaaf5f14582e2836cfca95b828b127cd60bc0ae9"
- },
- {
-  "function": "issueDiskCommand",
-  "text": "Blocked on single `break 1` vs builtin's `break 9`; pure C cannot emit it. Best rev 1f30bc3125b705ad3b22 score 150 matches other 53 insns. Tried all builtins/compilers/flags over 7 agents.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1795989343.44366,
-  "score_before": 150,
-  "score_after": 150,
-  "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3bd29ccc1b484aab8b8722a3eaaf5f14582e2836cfca95b828b127cd60bc0ae9"
+  "function": "func_800FD000_code_800F784C",
+  "text": "Explicit state base tied 65; unsigned range check got the base into v1 but removed the required bltz (1090). 63 combinations of register qualification, array-index spelling and add operand order did not beat 65. Next step: compare lreg dumps of the signed and unsigned guards to find why the signed chain gets v1.\nNamed state base and folded unsigned guard; combined six local edits.\n65 with signed guard; unsigned guard selected the desired base register but deleted three instructions.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796540862.678092,
+  "score_before": 65,
+  "score_after": 65,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:b58178acd9c13141eacca26a145388e925e31e128b638bb289bb27694e041c76"
  }
 ]

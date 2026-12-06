@@ -13,9 +13,9 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_8003A008();                            /* extern */
-M2C_UNK func_8003A098();                            /* extern */
+M2C_UNK loadRaceStandards();                            /* extern */
 
 void func_8003A16C(void) {
     func_8003A008();
-    func_8003A098();
+    loadRaceStandards();
 }
