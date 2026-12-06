@@ -5,17 +5,17 @@ typedef struct Node {
 } Node;
 extern Node *collisionNodeList;
 extern Node *slotPoolHeaderPtr;
-void releaseCollisionNode(Node *arg0) {
-    Node *cur;
-    cur = collisionNodeList;
-    if (cur == arg0) {
-        collisionNodeList = arg0->next;
+/* Unlinks a node from collisionNodeList and pushes it onto the slot pool free list. */ void releaseCollisionNode(Node *node) {
+    Node *cursor;
+    cursor = collisionNodeList;
+    if (cursor == node) {
+        collisionNodeList = node->next;
     } else {
-        while (cur->next != arg0) {
-            cur = cur->next;
+        while (cursor->next != node) {
+            cursor = cursor->next;
         }
-        cur->next = arg0->next;
+        cursor->next = node->next;
     }
-    arg0->next = slotPoolHeaderPtr;
-    slotPoolHeaderPtr = arg0;
+    node->next = slotPoolHeaderPtr;
+    slotPoolHeaderPtr = node;
 }
