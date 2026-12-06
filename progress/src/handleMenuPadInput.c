@@ -13,7 +13,7 @@ void func_80058250(void);
 void func_8022F444_code_8022EED0(u8 arg0);
 void func_80234884_code_8022EED0(s32 arg0);
 
-s32 func_800E9160(s32 arg0) {
+s32 handleMenuPadInput(s32 arg0) {
     s32 s0;
     s32 s1;
     

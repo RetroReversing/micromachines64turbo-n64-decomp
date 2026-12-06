@@ -1,6 +1,6 @@
 s32 func_8004DD60();
 s32 drawRaceHudPanel(s32, u32);
-s32 func_800E9160(s32);
+s32 handleMenuPadInput(s32);
 s32 func_800E9378();
 s32 lookupTrackCell(f32, f32, u8 *, u8 *, u8 *, u8 *);
 void *getFlyCameraTarget();
@@ -98,7 +98,7 @@ typedef struct
   drawFlag = 1;
   join_block:
   drawFlagByte = drawFlag & 0xFF;
-  effectResult = func_800E9160(drawFlagByte);
+  effectResult = handleMenuPadInput(drawFlagByte);
   func_800E9378();
   if (drawFlagByte == 0)
   {

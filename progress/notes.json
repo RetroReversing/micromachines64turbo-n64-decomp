@@ -1521,6 +1521,15 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:ffc498833af46f3e013c53ee487f45cbf430292b53c01becc04eb8b337522377"
  },
  {
+  "function": "_loadOutputBuffer",
+  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 536-byte function fingerprint 4db42cb70ff16a602d30af182a0c9bc9dc519d6b; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
+  "by": "autopilot",
+  "created_at": 1795687527.2421062,
+  "score_before": 1680,
+  "score_after": 1680,
+  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:01c8c39c554c62a60e8e28a9afcaec5092b58833cfd4fcef248e1fd2478aafbd"
+ },
+ {
   "function": "_loadBuffer",
   "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 368-byte function fingerprint e9559f9918311d029f006efbed5d9cdce1ec465e; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
   "by": "autopilot",
@@ -7339,7 +7348,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:4c5484f18a401d1c6e15482db54c528e562cb59a43998c0df4faead8b1508032"
  },
  {
-  "function": "func_800DB984",
+  "function": "allocPolySlot",
   "text": "Structure recovered by reading the asm: E8 array at D_8011ACC0 (stride 8: u8 cnt @0, u16 @2, u16 @4, s16 @6 count); E36 array at D_80117458 (stride 36: u8 flag @0, s16 prev @2, s16 next @4). Return is (s16)cur on success, -1 on the three early-exit checks. Clean C (revision d42b93a05e938e672785, score 2065) is still worse than saved best 1480 (permuter). Remaining diff is the control-flow shape at the top: target keeps arg0 in $a3 and tests the count/limit with beqz chains that jump to a shared -1 exit; mine lays them out as early returns. Next step: write the three checks as one nested if with a single -1 return, or keep the permuter 1480 draft and fix only the else-branch order.",
   "by": "claude-haiku-8",
   "created_at": 1795914337.03107,
@@ -7384,7 +7393,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3a3aca416a1ee73706113444572619ddb2e26267841c66c9dd5f4f24dab9c157:e6b7d1cd15a408619ed7d16ecf48bd1e3f217bda766a0ad4d5f9da707b56d000"
  },
  {
-  "function": "func_800E9160",
+  "function": "handleMenuPadInput",
   "text": "Stalled at 3540-3840 (saved best 2901 still better). Target keeps arg0 in $s0 (saved before the first jal func_8002CC90) and the return flag in $s1 (set to 0 in that jal's delay slot). My variants put arg0 in $s1 and the flag in $s0, and the stack-save order differs (ra first in target). Next step: find a declaration/assignment order that makes arg0 the callee-saved reg live across the first call while the flag is set only after it; check that the func_8002CC90 call is emitted once.",
   "by": "claude-haiku-7",
   "created_at": 1795914377.879143,
@@ -15771,7 +15780,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a793651b623dac2ca815c3ee6db5f9c82cb3aac0efc8b1a4c9c33f9b31dfd1a2"
  },
  {
-  "function": "func_800E9160",
+  "function": "handleMenuPadInput",
   "text": "Stalled (haiku-1), releasing early. Best own-profile score 3540 (saved C, s1 declared after i: same score, a repeat diff). Tried: kmc -mgp32 -mfp32 -g profile of saved C: 2800, not exact; `s1 = D_80100AC8 != 0; if (s1)` flag-first form: 4045, worse; swapping declaration order of i/s1: 3540, no change. Key structural mismatch: target's first test is `bnel $v0,$zero` with `addiu $s1,$zero,1` in its delay slot (the AC8!=0 body is laid out out-of-line, label 92EC, which clears AC8, runs the zero-fill loop and falls into post); mine emits beqz with the body inline. Target also keeps arg0 in $s0, flag in $s1, saves $ra at 0x20 first. Next step: try restructuring the AC8 block so it has no fallthrough into the else path, e.g. an if/else where the else contains the ACB/switch code, to coax the bnel layout.",
   "by": "claude-haiku-1",
   "created_at": 1795933201.912946,
@@ -15904,7 +15913,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7a7c71506d489ecb02dc4dd7a9b4c0ba8cfb3a1cb4e02d917f3a30ecadf2b908"
  },
  {
-  "function": "func_800DB984",
+  "function": "allocPolySlot",
   "text": "Tried this session (all worse than saved best 1480): (a) key-based c8af rewrite 2855 (best of my tries, same as before); (b) signed `(arg0 & 0xFF)` inline without u32 key -> slti instead of target sltiu (4215); (c) u16 a2 with (s16)a2 returns and s32 cur -> 4820. Findings: target needs `u32 key = arg0` (sltiu unsigned compare, key kept in $a3 via move). Every candidate gets an unexplained `addiu $sp,$sp,-8` frame that the target lacks; not caused by key, cur, a2 types tried so far. The saved best 1480 is an m2c-style draft (do-while/goto) that is not clean.\nremoving the -8 frame: test whether the while loop on cur or the return-a2 duplicates cause the stack slot (e.g. rewrite the loop as for/goto or drop cur entirely by using D_80117432 directly)\nnot yet tested; (c) type-only change worsened to 4820",
   "by": "claude-haiku-3",
   "created_at": 1795933386.476855,
@@ -16794,7 +16803,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8ce3884af65aef12872e49739a9847333b82b4bab3411de3da6b5da17aa3c295"
  },
  {
-  "function": "func_800DB984",
+  "function": "allocPolySlot",
   "text": "Not matched; no progress this session. My one clean rewrite was a stub (40 of 134 insns, score 9985) because I dropped the loop, the 0x32 bound and the table walk; the saved best (1480) is unchanged. Target sequence: a0 is masked to u8 key with sltiu 0x32 bound; D_8011ACC0[key*8] < 5 check; the E8 array at D_8011ACC0 has stride 8; the E36 array at D_80117458 has stride 36; the success path returns (s16)cur. Next step: start from the saved 1480 source and rebuild the 16 `lui $a2,%hi(D_80117432)` reloads (the global is re-read per store, so do not cache it), keeping u32 key for sltiu.",
   "by": "claude-haiku-5",
   "created_at": 1795935897.1479008,
@@ -16812,7 +16821,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3b136a99a26267eb6ecda39564ed94f55ef0549bedaa85ccd32e479adc495027"
  },
  {
-  "function": "func_800E9160",
+  "function": "handleMenuPadInput",
   "text": "Not matched; stopping this claim. Saved best 3540 (revision eb359b3a50adbde037a2) is unchanged. The first mismatch is structural: the target saves $ra first and keeps arg0 in $s0 across the first jal, while the flag lives in $s1; ours does the reverse. Prior agents already tried the flag-first and declaration-order variants with no gain, and this session I did not get a new variant to compile closer. Next step: rewrite so arg0 is read after func_8002CC90 and the flag is a separate s32 assigned from func_8002B4BC's result, then compile under the function's own profile.",
   "by": "claude-haiku-4",
   "created_at": 1795935925.249434,
@@ -17094,7 +17103,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:42681ba4dc4090ce32b1bb1749c93795ea2d18ccd21bc0581150226fefa1ac7f"
  },
  {
-  "function": "func_800E9160",
+  "function": "handleMenuPadInput",
   "text": "Not matched after 1 compile this session under the function's own profile (3865, worse than saved 3540). Stopping here at low effort. Saved best 3540 is unchanged. Next step: start from the saved C (rev eb359b3a50adbde037a2), not the if/else restructure, and try declaring `s32 s1` after `i` with the AC8 block kept first, and check whether the target's `bnel` fallthrough is produced by the goto post shape.",
   "by": "claude-haiku-5",
   "created_at": 1795937882.03297,
@@ -17121,7 +17130,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e931a9eda5bbbd8d95e98a1d8414b7a15fb004b51e9a167fa3c990f2f77125de"
  },
  {
-  "function": "func_800DB984",
+  "function": "allocPolySlot",
   "text": "Released after one full rewrite (5395, saved best 1480 stands). Not closer than the saved best: the candidate adds a spurious stack frame and the key/mask order differs from the target. Previous agents hit the same frame issue. Next agent should start from the saved best 1480 candidate, not this rewrite.",
   "by": "claude-haiku-4",
   "created_at": 1795937930.4022,
@@ -22201,7 +22210,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b74c89cad64de9fbf4700e09b805d166dbc8a095f9a74160d6f957b92474af16"
  },
  {
-  "function": "func_800DB984",
+  "function": "allocPolySlot",
   "text": "Best 845 (revision 50c820ec8c536513a5d4) unchanged after 40 attempts/8 agents. Target scan loop: a0=scan index (D_80117432+1 seed), a1=0xFC constant, v0=sign-extended current index, bottom test `bnel $v0,$zero,loop` with `sll $v0,$a0,16` delay slot; found path is a shared tail at 0x800DBA28 (`sh $a0,%lo(D_80117432); j +0x204; sll $v0,$a2,16`). Current C instead puts 0xFC in a3, increment in a1, uses `beqz` and a separate jump to +0x1b4, so its return tail is reordered. Tried: type tweaks on temp_v0_2 (u16/s32), which only reproduced score 845.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795949262.8835342,
@@ -22351,7 +22360,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:f6901984702a8290bbbefecf5ee6230f99b27e16b11f316c35008a4fb010e5bf"
  },
  {
-  "function": "func_800DB984",
+  "function": "allocPolySlot",
   "text": "Tried a clean early-return rewrite (rev 7a9f78a1f9c5b29d4737): 2985, worse than saved best 845 (rev 50c820ec8c536513a5d4). The target uses a shared return tail (`sh $a0,%lo(D_80117432); j +0x204; sll $v0,$a2,16`) and keeps the index in a3, so early returns per guard change the branch layout. Next step: start from the saved 845 candidate and only restructure the post-insert scan loop to end in that shared tail.",
   "by": "claude-haiku-1",
   "created_at": 1795950266.201134,
@@ -22588,7 +22597,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a2e3c3f6e30797e2b55f375ad8830e06b746b7184982bd9b0141181c70187a17"
  },
  {
-  "function": "func_800E9160",
+  "function": "handleMenuPadInput",
   "text": "Best score 1360; saved_best revision 31ed3ec17fbe49eb0918 (134 insns, same count as target). Structural wins already applied: both loops moved after the main flow with goto labels (3540\u21922220); `s1 = 1` moved into the `loop1:` label so GCC emits the target's `bnel` with the assignment in its delay slot (2220\u21921830); `extern volatile u8` on D_80100ACB and D_8009328D recovers their target lui/lbu reload pairs (\u21921360). Remaining diffs: (a) callee-saved allocation reversed \u2014 target s0=arg0/s1=return-temp, ours s0=return-temp/s1=arg0 (~7 regalloc rows plus prologue save/copy order); (b) D_80100ACA vs D_80100ACB stores emitted in opposite order (target ACA then ACB, ours ACB then ACA); (c) func_8002B4CC argument scheduling (target puts `sw $zero,0x10($sp)` in the bnez delay slot and `addu $a3,$zero,$zero` in the jal delay slot; ours hoists `move $a3,$zero` and delays the stack store); (d) loop body operand order (target `addu $v0,$v0,$v1; sb $a0,0x2989($v0)`, ours `addu $v1,$v1,$v0; sb $a0,0x2989($v1)`). Failed approaches: volatile D_80100ACA (1640), `*(volatile u8 *)&D_80100ACA = ...` (1595), volatile D_80100AC8/AC9/AC0 (no change), every declaration-order permutation of s0/s1/i (no change), -O1 and 10+ alternative compiler/flag profiles (2345 or worse).",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795951082.921709,
@@ -26920,7 +26929,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:53f5b0776342cdc35ebb95589db7e4d542776c161b8188b491af1f2b7dc51482"
  },
  {
-  "function": "func_800DB984",
+  "function": "allocPolySlot",
   "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 3; 92 differing rows (3 opcode, 17 register, 4 branch target, 3 operand, 39 reordered, 11 inserted, 15 deleted; advisory).\nTarget: beqz $v0, 0x20c\nCandidate: beqz $v0, 0x1f4\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = lh $v0, %lo(D_80117434)($v0)\n  = slti $v0, $v0, 0x18f\ni T: beqz $v0, 0x20c | C: beqz $v0, 0x1f4\no T: move $a3, $a0 | C: addiu $v0, $zero, -1\nr T: andi $v1, $a3, 0xff | C: andi $a0, $a0, 0xff\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nBest kept C = saved_best (m2c draft, revision fa771263c94dfd941bb1 / recompiled 5e2a853905dc369d50bd), score 440. Only remaining diff is control-flow layout: target places the \"found 0xFC\" block out-of-line at +0xa4 (`lui at,%hi(D_80117432); sh a0,%lo(D_80117432)(at); j +0x204; sll v0,a2,16`) reached by `beq $v0,$a1,0xa4` from the loop; ours emits `bne $v0,$a1,+0x1e8` with that block inline after the branch, shifting branch offsets by 16 bytes. Tried and rejected: (1) inverting loop condition `!=` -> `==` with mirrored body (revision e4309db19b04089b1403) produced byte-identical assembly to baseline (440) - GCC canonicalizes the branch; (2) full idiomatic rewrite with early returns, `for` loop and `break` + single return scored 5355 and wrecked register allocation (a0/v1 swapped, moved do-nothing else block, 15 missing/11 extra insns) - do not repeat. Next step: keep the m2c structure and try to force the found block out-of-line early (e.g. route both the loop-found case and an earlier branch through one shared labeled return block, or try sn-n64-272-0004/0006 compiler variants for this unit) instead of rewriting the whole function.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795981412.008113,
@@ -26929,7 +26938,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:158e5570af2362228a4371937fbc7892c015f3c2f72c03b1aae290a4c58d514d"
  },
  {
-  "function": "func_800E9160",
+  "function": "handleMenuPadInput",
   "text": "Best C = revision 1aca43fe5208b522ef73 (saved_best 31ed3ec17fbe49eb0918 plus corrected prototype `void func_8022F444_code_8022EED0(s32 arg0);`), score 1360, 134 insns both sides. Remaining 38 diff rows: target prologue saves ra first then s1/s0 with `addu s0,a0,zero` and flag in $s1 (`addiu s1,zero,1`, `andi v0,s1,0xff`); ours has flag in $s0 and arg0 copy in $s1, with save order s1/s0/ra. Target also stores D_80100ACA then clears D_80100ACB (copy then clear); ours schedules clear first. Call setup: target emits both stack arg stores (0x10=0, 0x14=10 or 1) before a0..a3 setup; ours emits register args first and re-stores zero at 0x10 on the second call. Loops differ only in addu operand order ($v0+$v1 vs $v1+$v0). Tried, no gain: every declaration order of s0/s1/i (identical 1360), u8 s1 / u32 s0 / u32 i (identical), using arg0 directly instead of s0 local (identical), s32 prototype for func_8002B4CC (identical), volatile u8 cast on D_80100ACA store (1595 worse), volatile declaration of D_80100ACA (1640 worse), moving `s1=0` after the first call (1670 worse), compiler profiles sn-n64-0001 -O2 (1495), KMC -O1 -g / sn-n64 -O1 -g / as0004 (all 2345).\ndeclaration/type permutations of s0,s1,i; volatile stores; compiler profiles; prototype corrections; arg0 direct use\nall variants either reproduced the identical 1360 diff or scored worse (1595-5355); no variant changed the s0/s1 allocation or call scheduling",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795981579.0928798,
@@ -28750,7 +28759,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8cdbe4735795b60df3d0abf348926dc0e0d73ca736df4cee3429a6234e40f727"
  },
  {
-  "function": "func_800DB984",
+  "function": "allocPolySlot",
   "text": "Best 440 (96.7%), 134 insns both, at revisions fa771263c94dfd941bb1 / 739c8c66c715ca92b786 (source equivalent after removing m2c's do{}while(0) wrapper). Only 11 diff rows: target places the shared found-index tail `lui at,%hi(D_80117432); sh a0,%lo; j +0x204; sll v0,a2,16` at instruction 41, ours places same 4 insns at 122; branch offsets at rows 98/109 differ by 4 bytes as a consequence; target scan-loop test `beq v0,a1,0xa4` (branch to found tail), ours `bne v0,a1,0x1e8` (branch away, found block is fallthrough). Tried and REJECTED: while-loop and do-while rewrites of the post-insert scan (both 1390), removing do{}while(0) wrapper (identical instructions), s32 temp_a2 (440), address-taken temp_a0 (2165). Earlier agents: early-return-per-guard rewrite 2985, full rewrite 5395. M2C_FIELD-style globals here are separate `extern char D_8011745C[]` etc.\nwhile/do-while loop rewrites, removing do{}while(0), type and address-taken repairs\nAll kept or worsened the 440 score; block placement and beq-vs-bne polarity unchanged.",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795992875.210863,
@@ -28804,7 +28813,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:c3750dab636249166b7f206b3fd53bd058a62831064c6a3ed54be33896211c2a"
  },
  {
-  "function": "func_800E9160",
+  "function": "handleMenuPadInput",
   "text": "Score 1360; 92 historical attempts. Correct C structure; only mechanical diffs remain: s0/s1 allocation, ACA/ACB store order, call-arg scheduling. KMC -O2 -fno-schedule-insns2 reaches 1125 but not exact.\ndecl swaps, u8/s8 flag, u8 param, direct arg0, ACA volatile, all worse or identical; local repairs exhausted\n1360 baseline unchanged; best diagnostic 1125 under -fno-schedule-insns2",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795993194.0989661,
@@ -31637,7 +31646,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:c91dab04b83a6f1873fb5b305b1de10731f638ef722ac52d2b6ca0180935706a"
  },
  {
-  "function": "func_800DB984",
+  "function": "allocPolySlot",
   "text": "Best 430 at revision 096faefdc34aecd2c673 (clean C without m2c's do-while wrapper): target 134 insns, candidate 133, only 8 diff rows. All remaining differences are one shared tail block: target places `lui at,%hi(D_80117432); sh a0,lo; j +0x204; sll v0,a2,16` at instruction 41 (label .L800DBA28, used by loop's `beq v0,a1,.L800DBA28`), candidate emits the same four insns at instruction 129 and branches there; candidate also has one extra nop at 121. This session tried three control-flow rewrites of the search loop: while+return (1505), while+break with single trailing return (465, 7 mismatch rows vs 8), inverted if/else with goto block_12 (440). All worse than 430. Previous agents: 134 local_weight_ladder, 66 run_weight_scope, 60 neighbour_symbol_rebase, 24 temporary_hoist trials, none improved. Saved draft is correct except for this GCC basic-block placement.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1796011087.468626,
@@ -31655,7 +31664,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:24869f56792e46f87101c3cf64ee7fe0dded912901661fcd25c3cd30475eef22:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
  },
  {
-  "function": "func_800E9160",
+  "function": "handleMenuPadInput",
   "text": "Restored/rechecked saved best rev 4ced8297c526a32391c5 (score 860, 134 insns, gcc-2.7.2-kmc -O2 -fno-expensive-optimizations -g). Remaining 33 diff rows: (1) prologue save order target ra,s1,s0 / ours s0,s1,ra with `move s0,a0` misplaced; (2) ACA/ACB store order: target stores D_80100ACA first then D_80100ACB=0, ours reversed; (3) call-arg scheduling for the two func_8002B4CC calls (target stack stores before a0-a3 setup); (4) loop counter register: target $a0, saved best uses $s0. THIS SESSION (all worse): adding separate `s8 var_a0` = 1300 (loop counter correctly in $a0 but arg0/flag pseudos swap $s0/$s1); u8/s32 var_a0 = 1080; volatile D_80100ACA = 1580 (extra `andi` after load); 4 declaration orders no effect; s1 u8 = 1920; s8 = worse. compiler_experiments: current profile 860; gcc-2.7.2-kmc -O1 3720; -O2 -fno-schedule-insns2 1805; -O2 -fno-schedule-insns 2255; sn-n64-272-0001 3090; gcc-2.8.1-pm-sn-as 3275. Compiler profile is correct; do not switch.\nseparate s8/u8/s32 var_a0 loop counter, volatile ACA, 4 declaration orders, s1 u8/s8, 6 compiler profiles\nbest remains 860; loop-counter split moves counter to $a0 but swaps arg0 and flag between $s0/$s1 (1080-1300)",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1796011197.2651641,
@@ -32947,7 +32956,7 @@
   "score_after": 3903
  },
  {
-  "function": "func_800DB984",
+  "function": "allocPolySlot",
   "text": "Matched (0, 134 insns). Winning structure: explicit-goto if/else with `found_return:` label between the then-arm and else-arm (then arm ends `goto common;`, else arm reached by `if (...) goto else_arm;`). Scan loop uses `if (byte == 0xFC) goto found_return; var_a0++; if ((s16)var_a0 < 0x190) goto loop_10;` \u2014 no tail store on exhaustion, likely `bnel` back edge. Intermediate goto version with `!=` and `goto found_return` after loop scored 550 (extra j+nop, bnez vs bnel).",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1796017555.847262,
@@ -32956,7 +32965,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:01d3fe443a4587c8487ae924bfb1638b9247431893357f280966d17677b9d412:158e5570af2362228a4371937fbc7892c015f3c2f72c03b1aae290a4c58d514d"
  },
  {
-  "function": "func_800E9160",
+  "function": "handleMenuPadInput",
   "text": "Best saved candidate: revision 4ced8297c526a32391c5, score 860 (134 insns, 35 diff rows). Effective compiler for this range is KMC GCC 2.7.2 -G0 -mips3 -mgp32 -mfp32 -O2 -fno-expensive-optimizations -g. Remaining diffs: (1) prologue save order sw ra/sw s1/sw s0 then addu s0,a0; (2) ACB->ACA copy stores reversed vs ACA-then-ACB; (3) func_8002B4CC 6-arg setup: target stores stack args before register args (sw zero,0x10(sp) in the bnez delay slot), candidate emits a0-a3 first; (4) loop counter should be in a0, candidate reuses s0; (5) addiu s1,1 placement. Tried and regressed: volatile D_80100ACA (1050/1140), float cast of 1.0f (1030), new `s32 i` loop variable (1130-1900: removing s0's loop refs flips allocation so arg0 lands in s1 and result in s0), s32 prototype for args 5/6 and u8 local temporaries for stack args (neutral). Compiler probes: same C with extra -fno-schedule-insns2 scores 770 and fixes the prologue exactly, but it is diagnostic only and suggest() refuses a non-exact trial; sn-n64 -O1/-O2 and other compilers are much worse. Search_flags confirmed the flag effect.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1796017694.107044,
@@ -33749,7 +33758,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:c91dab04b83a6f1873fb5b305b1de10731f638ef722ac52d2b6ca0180935706a"
  },
  {
-  "function": "func_800E9160",
+  "function": "handleMenuPadInput",
   "text": "134-insn function, best 840 (saved rev ae2e5c951e6359065318; baseline rechecked 840). Effective profile KMC gcc-2.7.2 -O2 -fno-expensive-optimizations -g. Remaining diffs: prologue store order (target ra,s1,s0, then addu s0,a0, jal, addu s1,0 in delay slot); ACA/ACB copy stores reversed (target sb ACA=data then sb ACB=0); two func_8002B4CC calls have stack arg stores (sw zero,0x10; addiu v0,10; sw v0,0x14) before a0-a3 setup and a3 set in jal delay slot, ours emits a0-a3 first; loop1 counter should be a0 (using arg0 improved 860\u2192840), post-loop counter still s0 (switching it to arg0 regressed to 1080). Tried: moving s0/s1 init after func_8002CC90() regressed to 1190; local temp for ACA copy neutral (860), dropping ACB=0 regressed 1330; -fno-schedule-insns2 profile gives 750 (prologue matches; call args still differ); -fno-schedule-insns 870, -O2 -g 1280, SN64 profiles >2300. Next step: restructure the two func_8002B4CC calls (e.g. single call site with computed sixth argument, or explicit stack-argument temporaries declared before the D_80100AC9 branch) to get the stack stores scheduled ahead of a0-a3 under the -fno-schedule-insns2 profile, then suggest that profile via suggest().",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1796021405.8855839,
@@ -38135,7 +38144,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:3733c6a571ea99a3682003b32cf3adb015ba6c406d11ee7992bd25b666d5bc1b"
  },
  {
-  "function": "func_800E9160",
+  "function": "handleMenuPadInput",
   "text": "Best remains rev ae2e5c951e6359065318, score 840 under KMC GCC 2.7.2 -O2 -fno-expensive-optimizations -g. KEY NEW FINDING (compiler_experiments diagnostic, no compile credit): adding -fno-schedule-insns2 to that exact base profile scores 750 on the SAME C (trial 6023b70147bb5373b4a9) and fixes the whole prologue order (sw ra/s1/s0, then addu s0,a0 before first jal). -fno-schedule-insns alone = 870; flags without the base flags = invalid (17202). A previous agent got 690 with that flag plus 's1 = 1' before 'D_80100AC8 = 0' in loop A. Remaining diffs after that flag: (a) ACA/ACB copy stores emitted reversed (target ACA=value then ACB=0, candidate ACB=0 then ACA=value); (b) first func_8002B4CC call's stack arg stores (sw zero,0x10; addiu v0,10; sw v0,0x14) must precede a0..a3 setup, with target's sw zero,0x10 in the AC9 bnez delay slot; (c) second call's s1=1 in jal's following position; (d) loop A counter must be $a0 not $s0 and loop A ends beqz+j while loop B ends bnez. Six independent patches all scored worse/equal: loop A -> arg0 counter 1075; ACA volatile 1120; u8 acb temp (no diff, 840); loop A for-loop 1050; s1=1 before D_80100AC8=0 1271; s1=1 before second call's D_80100AC8=0 (no diff, 840). Do not repeat them.",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1796048825.589918,
@@ -40469,7 +40478,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:667c5ea3f915e22649a74f95a8e9b555cd6427d67efca34e944906d939d5fa73"
  },
  {
-  "function": "func_800E9160",
+  "function": "handleMenuPadInput",
   "text": "Saved 780 by placing s1=1 before AC8 clear. KMC -fno-schedule-insns2 diagnostic improves to 690 and corrects prologue; both passes off worsens to 2735. Loop still has s0 instead of a0 and different address operand/dest; direct reuse of arg0 under diagnostic worsened predecessor. Volatile ACA whole declaration or store-only cast worsened. Next step: test explicit unsigned loop counter with address split under diagnostic profile, keeping separate loops and first-loop jump.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796412322.977057,
@@ -41753,7 +41762,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4a9d06ba8570eb46b2aed3fe7986707523c01298460101261f903ba5887c328a"
  },
  {
-  "function": "func_800E9160",
+  "function": "handleMenuPadInput",
   "text": "780\u2192735: separate do/while(0) wrappers fixed ACA/ACB store order; unsigned loop1 counter with staged base removed one register discrepancy. Remaining are prologue scheduling, outgoing arg setup across AC9 branch, and one loop's registers. Same call signature confirmed against matched callee. Explicit branch/goto neutral, merging calls via a ternary worsened, -O1 2330. -fno-schedule-insns2 scored 650 on the 740 source; enabling expensive optimizations worsens.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796426070.99719,
@@ -42617,7 +42626,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:281b1ebca8a8712b187a31c7930eb982ce6446cf0e308d0357478fdcb34e7401"
  },
  {
-  "function": "func_800E9160",
+  "function": "handleMenuPadInput",
   "text": "Reverified 735. Swapping the two entry assignments scored 890; moving zero initialization across the first call scored 1065. Mirroring the scoped unsigned second-loop source in the first loop scored 1300 overall but improved a local region. Remaining: prologue, outgoing argument scheduling and first-loop allocation.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796431547.739682,
@@ -43017,7 +43026,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:f23da7cf92972725b91a995e888e0a4cab7ecc477797cf1de67e4e5a8023f882"
  },
  {
-  "function": "func_800E9160",
+  "function": "handleMenuPadInput",
   "text": "Literal zero on the AC8 exit deletes the target andi (935 applied, 845 no-sched2). Literal zero after the AC9 call is 650 no-sched2, no gain over prior diagnostic. Scoped first-loop rewrite helps locally but scores 895 overall, and call wrappers leave 735 unchanged. SN272 O2 same 735.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796434148.808047,
@@ -44584,7 +44593,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  },
  {
-  "function": "func_800E9160",
+  "function": "handleMenuPadInput",
   "text": "First-loop explicit exits and backedges scored 1010 and 1300 vs 735. Diagnostic SN272 as0004 O2 no-sched2 gives 645 (70ac9d361478c8821436); KMC O1 no-sched2 790. Prologue order, shared outgoing zero and first-loop allocation remain.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796481911.473112,
@@ -45238,7 +45247,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:b74c89cad64de9fbf4700e09b805d166dbc8a095f9a74160d6f957b92474af16"
  },
  {
-  "function": "func_800E9160",
+  "function": "handleMenuPadInput",
   "text": "735 unchanged. Shared AC9 call block scores 1820; independent first-loop counter 895, explicit scoped exit 1310. The scoped loop at closest diagnostic profile scores 660 vs prior 645. Target still hoists outgoing zero into branch delay, allocates first-loop index a0, and reverses save order.",
   "by": "api-gpt-6.2-sol-2",
   "created_at": 1796485592.963181,
@@ -53801,14 +53810,5 @@
   "score_before": 370,
   "score_after": 315,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:7de8025052636278e5cd70c020cd2b3f21b9c8dacc29f4ae44f60d2659216eba"
- },
- {
-  "function": "_loadOutputBuffer",
-  "text": "exact relocation-normalized SDK signature. Exact relocation-normalized 536-byte function fingerprint 4db42cb70ff16a602d30af182a0c9bc9dc519d6b; one name across selected SDK signatures, unique target fingerprint. Libraries: built in / decompals/ultralib e24c836796df. Name inferred from library code; not a verified C match.",
-  "by": "autopilot",
-  "created_at": 1795687527.2421062,
-  "score_before": 1680,
-  "score_after": 1680,
-  "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:01c8c39c554c62a60e8e28a9afcaec5092b58833cfd4fcef248e1fd2478aafbd"
  }
 ]
