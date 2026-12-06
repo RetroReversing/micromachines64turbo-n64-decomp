@@ -17,7 +17,7 @@ s32 setRacerSlotData();
 s32 func_8022EED0_code_8022EED0();
 s32 func_80230C30_code_8022EED0();
 s32 computeTrackSegmentNormal();
-s32 func_80235840_code_8022EED0();
+s32 initAiRacers();
 extern char D_3036C68[];
 extern s32 D_80094268;
 extern s32 D_80100AC4;
@@ -91,7 +91,7 @@ inline static int inline_fn(s16 arg0)
   row = 0;
   D_802440C4 = 0xFFFF;
   D_80100AC4 = 8;
-  func_80235840_code_8022EED0();
+  initAiRacers();
   func_8022EED0_code_8022EED0();
   do {
     col = 0;
