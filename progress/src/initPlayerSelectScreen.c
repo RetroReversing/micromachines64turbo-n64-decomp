@@ -3,7 +3,7 @@ s32 startMenuAnim(void *, s32, s32, s32, s32, s32, s32);
 s32 initHudPanel(void *, s8, s8, s8, s32, s32, u16, u16);
 s32 setHudText(s32, s32, s32);
 s32 startMenuTransition(u32, s8);
-s32 func_800E8F1C(void *);
+s32 getPlayerSelectSlot(void *);
 s32 getHudString(s16);
 s32 initCenteredHudPanel(void *, s32, s8, s8, u8, u8, s32, s32, s32, s32);
 extern void *gameState;
@@ -43,7 +43,7 @@ extern s32 D_80228350_code_80222D60;
         s32 addr = textArg + idx;
         s32 prod = (*(u8 *)(addr + 0x298A) * 0x510);
         s32 withA8 = prod + 0xA8;
-        rowCount = func_800E8F1C(withA8 + textArg);
+        rowCount = getPlayerSelectSlot(withA8 + textArg);
     }
     rowCountPtr = (s8 *) &D_800BBE34;
     *rowCountPtr = rowCount;
