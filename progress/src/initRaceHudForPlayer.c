@@ -13,19 +13,19 @@ extern u8 *raceHudBase;
 extern u8 D_802082DE[];
 
 struct __rows_D_80108220_8 { char pad[0x510]; struct { s32 m0; char p4[0x4]; } e[1]; };
-void func_800F55E8_code_800F4F08(s32 arg0) {
+/* Resets the race HUD state for one player: sets the sprite positions from the player's slot, prepares the two HUD entries, and loads the racer assets. */ void initRaceHudForPlayer(s32 playerIndex) {
     s32 idx[2];
     Blk8 a;
     Blk8 b;
-    s32 i;
+    s32 hudSlot;
 
     idx[0] = 0x54;
     idx[1] = 0x52;
     a = D_800CE270;
     b = D_800CE270;
     func_80044A90();
-    *(s16 *)(D_802082DE + 0) = (s16)D_80096A10[arg0];
-    *(s16 *)(D_802082DE + 0x270) = (s16)D_80096A10[arg0];
+    *(s16 *)(D_802082DE + 0) = (s16)D_80096A10[playerIndex];
+    *(s16 *)(D_802082DE + 0x270) = (s16)D_80096A10[playerIndex];
     *(s16 *)(D_802082DE - 0x18) = 0;
     *(s16 *)(D_802082DE + 0x258) = 1;
     if (raceHudPage == 0xF) {
@@ -35,8 +35,8 @@ void func_800F55E8_code_800F4F08(s32 arg0) {
     func_80041D78();
     func_80043E4C();
     loadRacerAssetBuffers();
-    for (i = 0; i < 2; i++) {
-        (((struct __rows_D_80108220_8 *)raceHudBase)->e[i].m0) = func_80044D48(idx[i], &b, &a, (s16)D_80096A10[arg0], 0, 1);
+    for (hudSlot = 0; hudSlot < 2; hudSlot++) {
+        (((struct __rows_D_80108220_8 *)raceHudBase)->e[hudSlot].m0) = func_80044D48(idx[hudSlot], &b, &a, (s16)D_80096A10[playerIndex], 0, 1);
     }
     *(s16 *)(raceHudBase + 0x520) = 0;
 }
