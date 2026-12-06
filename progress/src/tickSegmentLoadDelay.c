@@ -17,13 +17,13 @@ extern s16 D_800936DA;
 extern s32 activeSegmentGroup;
 extern s32 segmentLoadDelay;
 
-void tickSegmentLoadDelay(void) {
-    s32 temp_v0;
+/* Counts down segmentLoadDelay; when it reaches zero, loads the active segment group if one is set. */ void tickSegmentLoadDelay(void) {
+    s32 remaining;
 
     if (segmentLoadDelay > 0) {
-        temp_v0 = segmentLoadDelay - 1;
-        segmentLoadDelay = temp_v0;
-        if ((temp_v0 == 0) && (activeSegmentGroup != 0)) {
+        remaining = segmentLoadDelay - 1;
+        segmentLoadDelay = remaining;
+        if ((remaining == 0) && (activeSegmentGroup != 0)) {
             loadSegmentGroup(activeSegmentGroup, D_800936DA, 1);
         }
     }
