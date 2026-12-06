@@ -26,7 +26,7 @@ extern M2C_UNK D_20557B0;
 extern M2C_UNK slotAltIds;
 extern M2C_UNK slotAssetIdCopies;
 extern s32 D_800AD44C;
-extern s8 D_800B2D94;
+extern s8 gSoundTableMode;
 extern s32 D_8011EB60;
 extern s8 raceStartPhase;
 extern s16 countdownStep;
@@ -85,7 +85,7 @@ void setupRaceStart(s8 startMode) {
         countdownFrames = 0;
         D_8011EB72 = 1;
 block_10:
-        D_800B2D94 = 5;
+        gSoundTableMode = 5;
         func_80031DA8(1);
         D_8011EB60 = 0;
         M2C_FIELD(&slotAltIds, s16 *, 0) = func_8002FC9C(D_800AD44C);

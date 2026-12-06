@@ -31,7 +31,7 @@ extern char D_80094298[];
 extern char D_800942E4[];
 extern s32 gRecordCount;
 extern s32 D_800B2D7C;
-extern s8 D_800B2D94;
+extern s8 gSoundTableMode;
 extern s32 D_800B2DA0;
 extern s32 gTrackDataBase;
 extern struct { u16 value; } D_801DD940;
@@ -78,7 +78,7 @@ void enterGameMode(s32 modeId, s32 subModeId) {
     D_800B2D7C = *(s32 *)(D_80094294 + modeOffset);
     D_800B2DA0 = *(s32 *)(D_80094298 + modeOffset);
     D_80094280 = *(D_800942E4 + modeIdx);
-    D_800B2D94 = modeId;
+    gSoundTableMode = modeId;
     loadTrackDataTables(0xFFFFFF, D_80094298);
     loadAssetBank(subModeId & 0xFF);
     loadGameDataBlocks();

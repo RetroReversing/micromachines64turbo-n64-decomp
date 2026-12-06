@@ -82,7 +82,7 @@ extern void *renderState;
 extern char D_800B2CD9[];
 extern u32 gNodeTableCount;
 extern s32 nodeDataTable;
-extern u8 D_800B2D94;
+extern u8 gSoundTableMode;
 typedef struct 
 {
   s32 f0;
@@ -139,7 +139,7 @@ inline static u8 *inline_fn(u8 *arg0, int arg1)
   u32 objType;
   s32 partKind;
   s32 temp;
-  if ((D_800B2D94 != 5) || ((*((u32 *) inline_fn((char *) arg0, 0x30))) != 0x34))
+  if ((gSoundTableMode != 5) || ((*((u32 *) inline_fn((char *) arg0, 0x30))) != 0x34))
   {
     sp10[0] = *((s32 *) (((char *) arg0) + 0x14));
     {
@@ -201,7 +201,7 @@ inline static u8 *inline_fn(u8 *arg0, int arg1)
         partKind = *((u8 *) inline_fn((char *) arg0, 0x50));
         if (partKind == 0xFF)
         {
-          if (D_800B2D94 == 5)
+          if (gSoundTableMode == 5)
           if (typeId == 0x1D)
           {
             s32 *cmdEnd;

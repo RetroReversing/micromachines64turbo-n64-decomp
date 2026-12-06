@@ -4,7 +4,7 @@ s32 getSortDepthBias(void *, s16);
 f32 getSortDepthBiasByType(void *);
 f32 limitRaceHudValue(void *, f32);
 extern u32 gNodeTableCount;
-extern u8 D_800B2D94;
+extern u8 gSoundTableMode;
 extern f64 D_800CDA00;
 extern s32 sortQueueCount;
 extern u8 D_801005D3;
@@ -30,7 +30,7 @@ void queueObjectForSort(void *object)
   if (((u32) gNodeTableCount) < inline_fn((u32 *) (((char *) object) + 0x30)))
   {
     sortKey = findSortDepthMidpoint((void *) sortKey, func_800E346C(object, (s32) (*((s16 *) (((char *) object) + 0x2C)))));
-    if (D_800B2D94 == 6)
+    if (gSoundTableMode == 6)
     {
       sortKey = (s32) limitRaceHudValue(object, (f32) sortKey);
     }

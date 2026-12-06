@@ -15,7 +15,7 @@ extern s32 D_80125340[3];
 s32 func_8002F9D0();
 s32 func_80030A10();
 s32 func_80030D1C();
-s16 func_80030ED8();
+s16 lookupSoundTableValue();
 s8 func_80031C14();
 s32 countSlotsByFilter();
 s32 setSlotLevelByObjectId();
@@ -41,7 +41,7 @@ extern char slotFadeEnabled[];
 extern char D_800AD240[];
 extern char D_800AD2A0[];
 extern char D_800AD2D0[];
-extern u8 D_800B2D94;
+extern u8 gSoundTableMode;
 extern char D_801D20D0[];
 
 void playSfxAtPosition(s16 arg0, s16 arg1, s16 arg2, void *arg3) {
@@ -75,7 +75,7 @@ void playSfxAtPosition(s16 arg0, s16 arg1, s16 arg2, void *arg3) {
         if (D_80093440 != 0) {
             var_fs0 = D_80025DE0;
             if (arg0 < 0x32) {
-                if ((D_800B2D94 == 2) && ((u32) ((unsigned short)(arg0 - 0x18)) < 6U)) {
+                if ((gSoundTableMode == 2) && ((u32) ((unsigned short)(arg0 - 0x18)) < 6U)) {
                     var_s3 = D_800936DE;
                     func_80030D1C(2);
                     var_s2 = *(u16 *)(D_80093958 + (arg0 * 2));
@@ -98,7 +98,7 @@ void playSfxAtPosition(s16 arg0, s16 arg1, s16 arg2, void *arg3) {
                 } else {
                     var_s3 = D_800936DE;
                     func_80030D1C(2);
-                    var_s2 = func_80030ED8(arg0);
+                    var_s2 = lookupSoundTableValue(arg0);
                 }
                 var_v0 = var_s2 << 0x10;
             }

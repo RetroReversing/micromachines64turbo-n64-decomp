@@ -17,7 +17,7 @@ s32 func_8002F9D0();
 s32 func_80030A10();
 s32 func_80030AC0();
 s32 func_80030D1C();
-s16 func_80030ED8();
+s16 lookupSoundTableValue();
 s32 countSlotsByFilter();
 s32 setOwnedSlotState();
 s32 setSlotLevelByObjectId();
@@ -43,7 +43,7 @@ extern char D_800AD360[];
 extern char D_800AD3C0[];
 extern s16 D_800AD404;
 extern s16 D_800AD448;
-extern u8 D_800B2D94;
+extern u8 gSoundTableMode;
 
 s16 func_800302A4(s16 arg0, s16 arg1, s32 arg2, s16 arg3, void *arg4_in) {
     void * arg4;
@@ -91,7 +91,7 @@ s16 func_800302A4(s16 arg0, s16 arg1, s32 arg2, s16 arg3, void *arg4_in) {
                 var_s1 += arg1;
                 break;
             case 1:
-                if ((D_800B2D94 == 2) && (((u32) ((u16)((u16)arg1 - 0x18)) < 6U) != 0)) {
+                if ((gSoundTableMode == 2) && (((u32) ((u16)((u16)arg1 - 0x18)) < 6U) != 0)) {
                     arg0 = (s16) D_800936DE;
                     func_80030D1C(2);
                     var_s1 = (s16) *(u16 *)(D_80093958 + ((s32)((u32)(u16)arg1 << 16) >> 15));
@@ -109,7 +109,7 @@ s16 func_800302A4(s16 arg0, s16 arg1, s32 arg2, s16 arg3, void *arg4_in) {
                     func_80030D1C(1);
                     var_s1 = 4;
                 } else {
-                    var_s1 = func_80030ED8(arg1);
+                    var_s1 = lookupSoundTableValue(arg1);
                 }
                 break;
         default:

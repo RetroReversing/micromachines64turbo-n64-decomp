@@ -11,7 +11,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-extern u8 D_800B2D94;
+extern u8 gSoundTableMode;
 extern f32 D_800CDB04;
 extern f32 D_800CDB08;
 extern f32 D_800CDB0C;
@@ -21,7 +21,7 @@ extern f32 D_800CDB14;
 /* Returns a per-object depth bias for sorting, chosen by the current mode and the object's type field at +0x30. */ f32 getSortDepthBiasByType(void *obj) {
     f32 bias;
 
-    switch (D_800B2D94) {
+    switch (gSoundTableMode) {
     case 1: {
         s32 objType = *(s32 *)((s8 *)obj + 0x30);
         s32 isTypeA = ((objType == 3) | (objType == 5));

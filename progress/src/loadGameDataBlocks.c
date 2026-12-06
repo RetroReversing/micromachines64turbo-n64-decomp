@@ -21,7 +21,7 @@ extern s32 D_800B2D7C;
 extern s32 sHudBufferBase;
 extern u32 D_800B2D84;
 extern s32 gTrackDataEnd;
-extern u8 D_800B2D94;
+extern u8 gSoundTableMode;
 extern s32 gRecordTable;
 extern u32 *hudSlotTable;
 extern s32 gTrackDataBase;
@@ -51,13 +51,13 @@ extern s32 gTrackDataBase;
     func_80043928(hudSlotTable, heapCursor, blockSize);
     heapCursor = (heapCursor + blockSize + 0xF) & ~0xF;
     func_8004383C(&heapCursor, &sHudBufferBase);
-    if (D_800B2D94 == 5) {
+    if (gSoundTableMode == 5) {
         blockPtr = loadRaceHudPage();
         func_800E6240(func_800E6270(1) - (blockPtr += sHudBufferBase));
     }
     heapCursor = (heapCursor + 0xF) & ~0xF;
     func_8004383C(&heapCursor, &gRecordTable);
-    if (D_800B2D94 == 5) {
+    if (gSoundTableMode == 5) {
         blockPtr = loadRaceHudPageAlt();
         func_800E6240(func_800E6270(1) - (blockPtr += gRecordTable));
     }
