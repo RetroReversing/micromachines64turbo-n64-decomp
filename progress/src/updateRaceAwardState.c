@@ -5,7 +5,7 @@ s32 tryCourseAward();
 s32 tryFinalStageAward();
 s32 func_800F7E94_code_800F784C(void);
 s32 func_800F7F24_code_800F784C(void);
-s32 func_800F7FB4_code_800F784C();
+s32 tryStartRaceAward();
 s32 tryAllStagesAward(void);
 extern u8 cheatPending0;
 extern u8 cheatPending2;
@@ -61,7 +61,7 @@ body:
     case 0:
         if (tryAllStagesAward() & 0xFF) {
             awarded = 1;
-        } else if (func_800F7FB4_code_800F784C() & 0xFF) {
+        } else if (tryStartRaceAward() & 0xFF) {
             awarded = 1;
         } else if (tryFinalStageAward() & 0xFF) {
             awarded = 1;
