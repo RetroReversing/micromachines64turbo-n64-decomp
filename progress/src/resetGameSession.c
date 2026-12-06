@@ -28,7 +28,7 @@ M2C_UNK splitRaceHudPage(u8 *, u8 *);                  /* extern */
 M2C_UNK enterGameMode(u8, u8);                      /* extern */
 M2C_UNK loadRacerAssetBuffers();                            /* extern */
 M2C_UNK loadSessionOverlay();                            /* extern */
-M2C_UNK func_80044A40();                            /* extern */
+M2C_UNK initSlotFlagBytes();                            /* extern */
 M2C_UNK func_80044A90();                            /* extern */
 M2C_UNK func_80044E8C();                            /* extern */
 M2C_UNK initSlotDataPool();                            /* extern */
@@ -120,7 +120,7 @@ void resetGameSession(void) {
     resetSlotFadeState();
     loadAllAssetSegments();
     initSlotDataPool();
-    func_80044A40();
+    initSlotFlagBytes();
     func_80068C80();
     func_8012C910();
     initTrackObjectSlots();
