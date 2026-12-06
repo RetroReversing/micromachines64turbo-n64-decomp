@@ -2422,6 +2422,24 @@
   "score_after": 40
  },
  {
+  "function": "resolveSlotSelection",
+  "text": "mm-h5 (Haiku): saved 125 -> 15 (app recorded). Clean form: the saved best's (var_v0 = temp_v0, ...) scaffold replaced by plain || / && with the condition as bitwise: (temp==1) || ((temp==2) && (((D[arg0] != 0) | ((arg1 & 0xFF) != 0)) != 0)) with var_v0 = temp; return var_v0 in the outer block, and the same condition with | on D first (15). Residual 3 rows: target reads D_80248110[arg0] through lui $at (assembler temp), ours through $v1. Tried pointer local, flag local, self-copy, ptr spelling, swapped or: 275-1055. Needs a rule that keeps a single-use address on $at.",
+  "by": "manual-a370fd3429824296",
+  "created_at": 1795706025.5507278,
+  "score_before": 125,
+  "score_after": 15,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:a37ad67c5fa52ecb2485310dbfc97fe2b17dfccfdf19532c13ba5afcc4858e80"
+ },
+ {
+  "function": "resolveSlotSelection",
+  "text": "Score 15; residual is the address register of one byte read ($at vs $v1).",
+  "by": "manual-a370fd3429824296",
+  "created_at": 1795706027.449259,
+  "score_before": null,
+  "score_after": null,
+  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:a37ad67c5fa52ecb2485310dbfc97fe2b17dfccfdf19532c13ba5afcc4858e80"
+ },
+ {
   "function": "func_80029C4C",
   "text": "mm-h7 (Haiku): saved best 200 reproduced locally (plain rewrite d0 = 200). Only 2 extra nops: target has no nop after mtc1 zero (ours has one before c.lt.s), arg0 already in f20 as target. Tried: 0.0f < temp, zero local, if/else with stores, ((s32*)arg2)[k] stores: all 200. prove_chain --families all --children 40: none improves. --fp-flip: 215. Frame and call shape match. Not matched; released for move-on.",
   "by": "manual-509a681c76054a12",
@@ -2500,6 +2518,22 @@
   "created_at": 1795706768.1620858,
   "score_before": 20,
   "score_after": 20
+ },
+ {
+  "function": "resolveSlotSelection",
+  "text": "mm-h10 (Haiku): saved best 15 (3 register rows). Target loads D_80248110[arg0] as lui $at,%hi; addu $at,$at,$s0; lbu $v1,%lo($at); ours uses lui/addu into $v1. Tried and all stayed 15: member-array struct casts (struct {u8 e[1];} via (struct R1 *)D_80248110 and &D_80248110, struct array extern), (u32) index, > 0 for != 0, nested if with goto. Hoisting the read into a u8 local before the test gave 600. prove_chain --families all --children 200: no child improves on 15. Not matched; the address register ($at vs allocatable) is the open question.",
+  "by": "manual-b8fbb4a74bd44b5a",
+  "created_at": 1795706783.008368,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "resolveSlotSelection",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Stuck on the address register for D_80248110[arg0]: $at in target, $v1 in ours. Member-array forms and prove_chain families all stay at 15.",
+  "by": "manual-b8fbb4a74bd44b5a",
+  "created_at": 1795706783.181383,
+  "score_before": 15,
+  "score_after": 15
  },
  {
   "function": "func_80066FF0",
@@ -4225,6 +4259,22 @@
   "score_before": 625,
   "score_after": 10,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:52f10dc394199918f72ee491ee8c22f8c17b5875c6158865b46c392e750b4188"
+ },
+ {
+  "function": "resolveSlotSelection",
+  "text": "Small-model attempt at func_8023013C_code_8022EED0: 2 tries.\n  best 15 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 175 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 795 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nStuck at 15: only the address register differs (target lui $at for D_80248110 + arg0 in the load and both stores; ours lui $v1). Tried pointer-deref form (15) and a signed cast (210, worse).",
+  "by": "manual-177d3422432048d9",
+  "created_at": 1795809230.547713,
+  "score_before": 15,
+  "score_after": 15
+ },
+ {
+  "function": "resolveSlotSelection",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8023013C_code_8022EED0: 2 tries.\n  best 15 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 175 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 795 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nStuck at 15: only the address register differs (target lui $at for D_80248110 + arg0 in the load and both stores; ours lui $v1). Tried pointer-deref form (15) and a signed cast (210, worse).",
+  "by": "manual-177d3422432048d9",
+  "created_at": 1795809231.237667,
+  "score_before": 15,
+  "score_after": 15
  },
  {
   "function": "stringsEqual",
@@ -56205,53 +56255,12 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:aff502c5b6db241b37a93842321b2d5943ca8d7a500ff62dfedcc591ce68547b"
  },
  {
-  "function": "resolveSlotSelection",
-  "text": "mm-h5 (Haiku): saved 125 -> 15 (app recorded). Clean form: the saved best's (var_v0 = temp_v0, ...) scaffold replaced by plain || / && with the condition as bitwise: (temp==1) || ((temp==2) && (((D[arg0] != 0) | ((arg1 & 0xFF) != 0)) != 0)) with var_v0 = temp; return var_v0 in the outer block, and the same condition with | on D first (15). Residual 3 rows: target reads D_80248110[arg0] through lui $at (assembler temp), ours through $v1. Tried pointer local, flag local, self-copy, ptr spelling, swapped or: 275-1055. Needs a rule that keeps a single-use address on $at.",
-  "by": "manual-a370fd3429824296",
-  "created_at": 1795706025.5507278,
-  "score_before": 125,
-  "score_after": 15,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:a37ad67c5fa52ecb2485310dbfc97fe2b17dfccfdf19532c13ba5afcc4858e80"
- },
- {
-  "function": "resolveSlotSelection",
-  "text": "Score 15; residual is the address register of one byte read ($at vs $v1).",
-  "by": "manual-a370fd3429824296",
-  "created_at": 1795706027.449259,
-  "score_before": null,
-  "score_after": null,
-  "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:df569b6df467301e88708e92e3aa9210d843e2cb9a39dd47d601a2ef2db4e8e2:a37ad67c5fa52ecb2485310dbfc97fe2b17dfccfdf19532c13ba5afcc4858e80"
- },
- {
-  "function": "resolveSlotSelection",
-  "text": "mm-h10 (Haiku): saved best 15 (3 register rows). Target loads D_80248110[arg0] as lui $at,%hi; addu $at,$at,$s0; lbu $v1,%lo($at); ours uses lui/addu into $v1. Tried and all stayed 15: member-array struct casts (struct {u8 e[1];} via (struct R1 *)D_80248110 and &D_80248110, struct array extern), (u32) index, > 0 for != 0, nested if with goto. Hoisting the read into a u8 local before the test gave 600. prove_chain --families all --children 200: no child improves on 15. Not matched; the address register ($at vs allocatable) is the open question.",
-  "by": "manual-b8fbb4a74bd44b5a",
-  "created_at": 1795706783.008368,
-  "score_before": 15,
-  "score_after": 15
- },
- {
-  "function": "resolveSlotSelection",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Stuck on the address register for D_80248110[arg0]: $at in target, $v1 in ours. Member-array forms and prove_chain families all stay at 15.",
-  "by": "manual-b8fbb4a74bd44b5a",
-  "created_at": 1795706783.181383,
-  "score_before": 15,
-  "score_after": 15
- },
- {
-  "function": "resolveSlotSelection",
-  "text": "Small-model attempt at func_8023013C_code_8022EED0: 2 tries.\n  best 15 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 175 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 795 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nStuck at 15: only the address register differs (target lui $at for D_80248110 + arg0 in the load and both stores; ours lui $v1). Tried pointer-deref form (15) and a signed cast (210, worse).",
-  "by": "manual-177d3422432048d9",
-  "created_at": 1795809230.547713,
-  "score_before": 15,
-  "score_after": 15
- },
- {
-  "function": "resolveSlotSelection",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_8023013C_code_8022EED0: 2 tries.\n  best 15 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g\n  best 175 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1\n  best 795 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O2\nStuck at 15: only the address register differs (target lui $at for D_80248110 + arg0 in the load and both stores; ours lui $v1). Tried pointer-deref form (15) and a signed cast (210, worse).",
-  "by": "manual-177d3422432048d9",
-  "created_at": 1795809231.237667,
-  "score_before": 15,
-  "score_after": 15
+  "function": "func_800E78E8",
+  "text": "SN 0004 -O1 still 95 (s2/s4 swap). Explicit second field-4 reuse 155, both fields 635, reuse second count as s2/s5/s6 175/590/135. Second index as s2/s1/n 660/600/125. Register qualifiers and narrowing first field 4 tie. Merging second count guard and load scores 1540 active vs saved 1070.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796542496.7732038,
+  "score_before": 1070,
+  "score_after": 1070,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:8498fd08fb64844677ad359b3150980194cd93393fbfa9a651cd67911da53673"
  }
 ]

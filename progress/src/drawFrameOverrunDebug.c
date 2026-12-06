@@ -14,17 +14,17 @@ typedef s32 M2C_UNK32;
 
 void *getPadInput();                              /* extern */
 M2C_UNK addFormattedTextEntry(M2C_UNK *, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
-extern M2C_UNK D_80025D00;
-extern M2C_UNK D_80025D14;
-extern s32 D_8009321C;
-extern u8 D_80093228;
+extern M2C_UNK frameCountText;
+extern M2C_UNK overrunText;
+extern s32 frameCounter;
+extern u8 frameOverrunVisible;
 
-void func_8002D134(void) {
-    addFormattedTextEntry(&D_80025D00, 0x28, 0x50, 0, 0, 0, D_8009321C, 0, 0, 0);
-    if (D_80093228 == 1) {
-        addFormattedTextEntry(&D_80025D14, 0x28, 0x64, 0, 0, 0, 0, 0, 0, 0);
+void drawFrameOverrunDebug(void) {
+    addFormattedTextEntry(&frameCountText, 0x28, 0x50, 0, 0, 0, frameCounter, 0, 0, 0);
+    if (frameOverrunVisible == 1) {
+        addFormattedTextEntry(&overrunText, 0x28, 0x64, 0, 0, 0, 0, 0, 0, 0);
         if (M2C_FIELD(getPadInput(), u16 *, 6) & 0x2000) {
-            D_80093228 = 0;
+            frameOverrunVisible = 0;
         }
     }
 }
