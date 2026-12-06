@@ -24,44 +24,44 @@ extern char viewCamera[];
 extern char D_800BFE40[];
 
 /* Advances an object's motion and updates its linked render/effect state. */
-void updateVehicleMotionEffect(void *object) {
-    s16 sp10[3];
-    s32 sp18[6];
-    s32 temp_v0_2;
-    s32 temp_v0_2s;
-    s32 var_v0;
+/* Advances one object's heading and position for this frame, updates its linked effect state, and counts down its phase timer. */ void updateVehicleMotionEffect(void *object) {
+    s16 velocity[3];
+    s32 motionDelta[6];
+    s32 headingNew;
+    s32 headingS16;
+    s32 headingWrapTemp;
     s32 var_v0_3;
-    s32 temp_s1;
+    s32 phaseTimer;
     u32 temp_v0;
-    void *temp_a0;
+    void *effectState;
     int temp2;
 
-    temp_s1 = (*(u16 *)((s8 *)object + 0x7C));
+    phaseTimer = (*(u16 *)((s8 *)object + 0x7C));
     func_800E78E8(((*(u8 *)((s8 *)object + 0x86)) * 0x4D0) + D_800BFE40);
-    sp10[0] = fixedSin12((*(s16 *)((s8 *)object + 0x78)));
+    velocity[0] = fixedSin12((*(s16 *)((s8 *)object + 0x78)));
     temp_v0 = fixedCos12((*(s16 *)((s8 *)object + 0x78)));
-    sp10[1] = ((s16) ((s32) ((temp_v0 >> 0x1F) + temp_v0) >> 1));
-    sp10[2] = 0;
+    velocity[1] = ((s16) ((s32) ((temp_v0 >> 0x1F) + temp_v0) >> 1));
+    velocity[2] = 0;
     loadTransformMatrix(object + 0x58);
     setTransformOrigin(viewCamera);
-    transformPointByMatrix(sp10, sp18, &sp18[4]);
-    do { temp_v0_2 = (u16) (*(s16 *)((s8 *)object + 0x78)) + 0x40; } while (0);
-    (*(volatile s16 *)((s8 *)object + 0x78)) = temp_v0_2;
-    temp_v0_2s = (s16) temp_v0_2;
-    if (temp_v0_2s < 0x1001) {
+    transformPointByMatrix(velocity, motionDelta, &motionDelta[4]);
+    do { headingNew = (u16) (*(s16 *)((s8 *)object + 0x78)) + 0x40; } while (0);
+    (*(volatile s16 *)((s8 *)object + 0x78)) = headingNew;
+    headingS16 = (s16) headingNew;
+    if (headingS16 < 0x1001) {
         goto block_2;
     }
-    var_v0 = temp_v0_2s;
-    if (temp_v0_2s < 0) {
-        var_v0 = temp_v0_2s + 0xFFF;
+    headingWrapTemp = headingS16;
+    if (headingS16 < 0) {
+        headingWrapTemp = headingS16 + 0xFFF;
     }
-    (*(s16 *)((s8 *)object + 0x78)) = (s16) (temp_v0_2s - ((var_v0 >> 0xC) << 0xC));
+    (*(s16 *)((s8 *)object + 0x78)) = (s16) (headingS16 - ((headingWrapTemp >> 0xC) << 0xC));
 block_2:
-    if ((s16) temp_s1 >= 0x41) {
-        if ((s16) temp_s1 >= 0x61) {
-            temp_a0 = (*(s32 **)((s8 *)object + 0x4C));
-            (*(u16 *)((s8 *)temp_a0 + 4)) += (*(u16 *)((s8 *)object + 0x54));
-            if ((s16) temp_s1 >= 0x71) {
+    if ((s16) phaseTimer >= 0x41) {
+        if ((s16) phaseTimer >= 0x61) {
+            effectState = (*(s32 **)((s8 *)object + 0x4C));
+            (*(u16 *)((s8 *)effectState + 4)) += (*(u16 *)((s8 *)object + 0x54));
+            if ((s16) phaseTimer >= 0x71) {
                 (*(u16 *)((s8 *)object + 0x52)) += ((s16) (*(u16 *)((s8 *)object + 0x54)) / 2);
                 (*(u16 *)((s8 *)object + 0x50)) -= 0x28;
             } else {
@@ -74,13 +74,13 @@ block_2:
         (*(s32 *)((s8 *)object + 0)) = (s32) ((*(s16 *)((s8 *)object + 0x30)) + (*(s32 *)((s8 *)object + 0)));
         (*(s32 *)((s8 *)object + 4)) = (s32) ((*(s16 *)((s8 *)object + 0x32)) + (*(s32 *)((s8 *)object + 4)));
         (*(s32 *)((s8 *)object + 8)) = (s32) ((*(s16 *)((s8 *)object + 0x34)) + (*(s32 *)((s8 *)object + 8)));
-        (*(s32 *)((s8 *)object + 0x10)) = (s32) ((s32) ((sp18[0] * 0xA) + (*(s32 *)((s8 *)object + 0))) / 256);
-        (*(s32 *)((s8 *)object + 0x14)) = (s32) ((s32) ((sp18[1] * 0xA) + (*(s32 *)((s8 *)object + 4))) / 256);
-        (*(s32 *)((s8 *)object + 0x18)) = (s32) ((s32) ((*(s32 *)((s8 *)object + 8)) + sp18[0]) / 256);
+        (*(s32 *)((s8 *)object + 0x10)) = (s32) ((s32) ((motionDelta[0] * 0xA) + (*(s32 *)((s8 *)object + 0))) / 256);
+        (*(s32 *)((s8 *)object + 0x14)) = (s32) ((s32) ((motionDelta[1] * 0xA) + (*(s32 *)((s8 *)object + 4))) / 256);
+        (*(s32 *)((s8 *)object + 0x18)) = (s32) ((s32) ((*(s32 *)((s8 *)object + 8)) + motionDelta[0]) / 256);
         (*(u16 *)((s8 *)(*(s32 **)((s8 *)object + 0x4C)) + 8)) = (u16) (*(u16 *)((s8 *)object + 0x12));
         (*(u16 *)((s8 *)(*(s32 **)((s8 *)object + 0x4C)) + 0xA)) = (u16) (*(u16 *)((s8 *)object + 0x16));
         (*(u16 *)((s8 *)(*(s32 **)((s8 *)object + 0x4C)) + 0xC)) = (u16) (*(u16 *)((s8 *)object + 0x1A));
-        if ((s16) temp_s1 < 0x41) {
+        if ((s16) phaseTimer < 0x41) {
             goto block_14;
         }
     } else {
@@ -88,19 +88,19 @@ block_14:
         (*(s32 *)((s8 *)object + 0)) = (s32) (*(s32 *)((s8 *)object + 0));
         (*(s32 *)((s8 *)object + 4)) = (s32) (*(s32 *)((s8 *)object + 4));
         (*(s32 *)((s8 *)object + 8)) = (s32) (*(s32 *)((s8 *)object + 8));
-        (*(s32 *)((s8 *)object + 0x10)) = (s32) ((s32) ((sp18[0] * 0xA) + (*(s32 *)((s8 *)object + 0))) / 256);
-        (*(s32 *)((s8 *)object + 0x14)) = (s32) ((s32) ((sp18[1] * 0xA) + (*(s32 *)((s8 *)object + 4))) / 256);
-        (*(s32 *)((s8 *)object + 0x18)) = (s32) ((s32) ((sp18[0] * 5) + (*(s32 *)((s8 *)object + 8))) / 256);
+        (*(s32 *)((s8 *)object + 0x10)) = (s32) ((s32) ((motionDelta[0] * 0xA) + (*(s32 *)((s8 *)object + 0))) / 256);
+        (*(s32 *)((s8 *)object + 0x14)) = (s32) ((s32) ((motionDelta[1] * 0xA) + (*(s32 *)((s8 *)object + 4))) / 256);
+        (*(s32 *)((s8 *)object + 0x18)) = (s32) ((s32) ((motionDelta[0] * 5) + (*(s32 *)((s8 *)object + 8))) / 256);
         (*(u16 *)((s8 *)(*(s32 **)((s8 *)object + 0x4C)) + 8)) = (u16) (*(u16 *)((s8 *)object + 0x12));
         (*(u16 *)((s8 *)(*(s32 **)((s8 *)object + 0x4C)) + 0xA)) = (u16) (*(u16 *)((s8 *)object + 0x16));
         (*(u16 *)((s8 *)(*(s32 **)((s8 *)object + 0x4C)) + 0xC)) = (u16) (*(u16 *)((s8 *)object + 0x1A));
-        (*(u16 *)((s8 *)object + 0x50)) = (u16) ((sp18[0] / 80) + 0x96);
-        (*(u16 *)((s8 *)object + 0x52)) = (u16) (sp18[1] / 60);
+        (*(u16 *)((s8 *)object + 0x50)) = (u16) ((motionDelta[0] / 80) + 0x96);
+        (*(u16 *)((s8 *)object + 0x52)) = (u16) (motionDelta[1] / 60);
     }
-    var_v0_3 = temp_s1 << 0x10;
-    if (temp_s1 == 0) {
+    var_v0_3 = phaseTimer << 0x10;
+    if (phaseTimer == 0) {
         do { do { func_800D82B4(object); } while (0); } while (0);
-        var_v0_3 = temp_s1 << 0x10;
+        var_v0_3 = phaseTimer << 0x10;
     }
     if (var_v0_3 > 0) {
         (*(u16 *)((s8 *)object + 0x7C)) -= 1;
