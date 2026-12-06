@@ -25,6 +25,6 @@ typedef int s32_bool;
 s32 func_80030AC0(s16, s32);
 f32 cosRadians(f32); /* cosf */
 f32 sinRadians(f32); /* sinApprox */
-void func_8002A4EC(u8 axis, f32 angle, f32 matrix[9]);
+void setAxisRotationMatrix(u8 axis, f32 angle, f32 matrix[9]);
 
 typedef struct { s32 f[8]; } CopyStruct32x8;
