@@ -8,7 +8,7 @@ typedef struct
 extern Record_80126070 gRaceHudSavedStates[];
 void func_80059058(void);
 void func_80059094(void);
-void func_800F6230_code_800F4F08(void);
+void dispatchRaceObjectSort(void);
 s32 loadRaceTimes(s32 *, s32 *);
 void updateRaceHudStandings(s32, s32, s32, s32);
 void setRacePlaceHudEntry(s32);
@@ -78,7 +78,7 @@ inline static int inline_fn(s32 arg0, int arg1)
         break;
 
       case 5:
-        func_800F6230_code_800F4F08();
+        dispatchRaceObjectSort();
         setRacePlaceHudEntry(1);
         break;
 

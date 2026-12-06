@@ -22,15 +22,15 @@ M2C_UNK func_800590D0();                            /* extern */
 extern u8 D_8009328E;
 extern void *gameState;
 
-void func_800F6230_code_800F4F08(void) {
-    u8 temp_v0;
+/* Runs the race object sort that matches the current game state, or the alternate sort when the flag is set */ void dispatchRaceObjectSort(void) {
+    u8 stateId;
 
     if (D_8009328E != 0) {
         func_800590D0();
         return;
     }
-    temp_v0 = M2C_FIELD(gameState, u8 *, 0x70);
-    switch (temp_v0) {
+    stateId = M2C_FIELD(gameState, u8 *, 0x70);
+    switch (stateId) {
     case 4:
     case 6:
         func_80058FA4();
