@@ -17,10 +17,10 @@ M2C_UNK settleScriptSlot(void *);                      /* extern */
 M2C_UNK recycleListNode(s32);                         /* extern */
 M2C_UNK freeEffectSlot(s32);                         /* extern */
 
-void func_800552EC(void *arg0) {
-    releaseSlotFade(M2C_FIELD(arg0, s16 *, 0x17A));
-    recycleListNode(M2C_FIELD(arg0, s32 *, 0x168));
-    freeEffectSlot(M2C_FIELD(arg0, s32 *, 0x16C));
-    M2C_FIELD(arg0, s16 *, 0x160) = 0;
-    settleScriptSlot(arg0);
+/* Releases the fade, list node and effect slot attached to an object, clears its 0x160 field and settles its script slot. */ void releaseObjectResources(void *object) {
+    releaseSlotFade(M2C_FIELD(object, s16 *, 0x17A));
+    recycleListNode(M2C_FIELD(object, s32 *, 0x168));
+    freeEffectSlot(M2C_FIELD(object, s32 *, 0x16C));
+    M2C_FIELD(object, s16 *, 0x160) = 0;
+    settleScriptSlot(object);
 }

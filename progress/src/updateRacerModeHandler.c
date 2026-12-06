@@ -13,7 +13,7 @@ typedef s32 M2C_UNK32;
 #endif
 
 M2C_UNK func_80054FF8();                            /* extern */
-M2C_UNK func_800552EC();                            /* extern */
+M2C_UNK releaseObjectResources();                            /* extern */
 M2C_UNK func_800554A4();                            /* extern */
 M2C_UNK func_800556B8();                            /* extern */
 M2C_UNK func_80055C74();                            /* extern */
@@ -31,7 +31,7 @@ M2C_UNK func_800560E0();                            /* extern */
         func_80055C74();
         return;
     case 6:
-        func_800552EC();
+        releaseObjectResources();
         return;
     case 7:
         func_800554A4();
