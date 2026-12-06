@@ -81,9 +81,9 @@ s32 osGetTime();
 s32 osRecvMesg();
 s32 osSendMesg();
 s32 osViBlack();
-extern char D_80093210[];
+extern char frameBufferTable[];
 extern u8 D_80093218;
-extern s32 D_80093230;
+extern s32 frameBufferIndex;
 extern char gfxDoneMsg[];
 extern u8 raceTransitionPending;
 extern u8 altSoundMode;
@@ -211,7 +211,7 @@ for (;;)
         setSoundCue(0, 0, 0);
         break;
     }
-    temp_v1 = (D_80093230 * 0x2A970) + D_801454E0;
+    temp_v1 = (frameBufferIndex * 0x2A970) + D_801454E0;
     ((__repair_field_0 *)((char *)base))->value = temp_v1;
     temp_a0 = (s8 *)temp_v1 + 0x11310;
     M2C_FIELD(((char *)base), s32 **, -0x1C) = temp_a0;
@@ -247,7 +247,7 @@ for (;;)
           *(s32 **)((s8 *)out + 0x1130C) = (void *) ((s8 *)in + 0x1908); }
     }
     temp = (u8) var_s1;
-    gfxEmitClearFrame(d1e4, *(s32 *)(D_80093210 + (D_80093230 * 4)), temp); }
+    gfxEmitClearFrame(d1e4, *(s32 *)(frameBufferTable + (frameBufferIndex * 4)), temp); }
     updateTimedFadeLevel();
     if ((u32) (var_s1 - 0x10) >= 2U)
     {

@@ -1,7 +1,7 @@
 s32 appendRdpInitCommands();
 s32 osVirtualToPhysical();
 s32 osRecvMesg();
-extern s32 D_80093230;
+extern s32 frameBufferIndex;
 extern void *D_80094254;
 extern void *gDmaRamBase;
 extern void *D_80094264;
@@ -33,7 +33,7 @@ void buildRdpSetupDisplayList(void)
   s32 frameOffset;
   osRecvMesg(D_800AA5B0, D_800AC7BC, 1);
   dlState = renderState;
-  do { do { frameOffset = D_80093230 * 0x2A970; } while (0); } while (0);
+  do { do { frameOffset = frameBufferIndex * 0x2A970; } while (0); } while (0);
   dlBase = frameOffset + D_801454E0;
   ((__repair_field_0 *) dlState)->value = dlBase;
   *((s32 **) inline_fn((char *) dlState, -0x1C)) = (void *) inline_fn(inline_fn(dlBase, 0x11310), 8);

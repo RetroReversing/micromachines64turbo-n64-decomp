@@ -14,7 +14,7 @@ typedef struct
   float unk8;
 } Record_D_8011AE80;
 extern Record_D_8011AE80 D_8011AE80;
-extern void *D_80093210[];
+extern void *frameBufferTable[];
 extern int D_80093214;
 s32 gfxEmitClearFrame();
 s32 copyFilteredEntries();
@@ -70,7 +70,7 @@ inline static u8 *inline_fn2(u8 *arg0, s32 arg1)
 
 void func_800DF074(void)
 {
-  void **base_D_80093210 = D_80093210;
+  void **base_D_80093210 = frameBufferTable;
   s32 sp10[3];
   u8 sp[12];
   s16 temp_v0_2;
@@ -235,11 +235,11 @@ void func_800DF074(void)
   }
   while ((var_s3 & 0xFF) == 0);
   buildCameraDisplayList(&D_8011AE70.unk0);
-  gfxEmitClearFrame(gfxCursor, D_80093210[0], 6);
-  gfxEmitClearFrame(gfxCursor, D_80093210[1], 6);
+  gfxEmitClearFrame(gfxCursor, frameBufferTable[0], 6);
+  gfxEmitClearFrame(gfxCursor, frameBufferTable[1], 6);
   endGfxDisplayList();
   buildCameraDisplayList(&D_8011AE70.unk0);
-  gfxEmitClearFrame(gfxCursor, D_80093210[0], 6);
-  gfxEmitClearFrame(gfxCursor, D_80093210[1], 6);
+  gfxEmitClearFrame(gfxCursor, frameBufferTable[0], 6);
+  gfxEmitClearFrame(gfxCursor, frameBufferTable[1], 6);
   endGfxDisplayList();
 }

@@ -16,7 +16,7 @@ extern f32 m2c_fbits;
 #endif
 s32 setScreenFade();
 s32 emitTiledRectGrid(s32, s32, s32, s32, s32 *, s32);
-s32 func_8002C0E4();
+s32 copyFrameBuffer();
 s32 playSfx();
 s32 func_80031F0C();
 s32 func_80031F38();
@@ -321,7 +321,7 @@ void func_80234884_code_8022EED0(s32 arg0)
 
       case 4:
         var_s2_2 = 0;
-        func_8002C0E4(&D_803DA800);
+        copyFrameBuffer(&D_803DA800);
         (*(u8 *)&menuConfirmFlag) = 0;
         selectMode = 2;
         D_8024814C = *((u8 *) (((char *) gameState) + 0x6E));
