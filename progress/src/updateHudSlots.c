@@ -1,7 +1,7 @@
 s32 getHudSlotValue(u8);
 s32 setHudElementPos(void *, s16, s32);
 s32 drawHudText(s32 *, void *, s32);
-s32 func_800E6A94();
+s32 updateMenuTransition();
 s32 *getHudString(s32);
 s32 drawHudSpriteById(s32, s16, s16);
 s32 drawHudTiledSpriteById(s32, s32, s32);
@@ -46,7 +46,7 @@ s32 updateHudSlots(void)
     func_80225034_code_80222D60((u8 *)(&D_800BBC1D) - 0x5 - 0xA8, (*((u8 *) (((s8 *) (&D_800BBC1D)) + (-5)))) == 4, 0x1800);
     func_80225034_code_80222D60((u8 *)(&D_800BBC1D) - 0x5 - 0x70, (*((u8 *) (((s8 *) (&D_800BBC1D)) + (-5)))) == 5, 0x1800);
     func_80225034_code_80222D60((u8 *)(&D_800BBC1D) - 0x5 - 0x38, (*((u8 *) (((s8 *) (&D_800BBC1D)) + (-5)))) == 6, 0x1800);
-    statusCode = func_800E6A94();
+    statusCode = updateMenuTransition();
     { u8 *hudBase = (u8 *)&D_800BBC1D; s32 *label = getHudString(0xCE); drawHudText(label, hudBase - 0xCD, 0x3E8); }
     drawMenuCursor(&D_8022E800, (u8 *)(&D_800BBC1D) - 0xAD, 0x3E8);
     drawMenuCursor(&D_8022E804, (u8 *)(&D_800BBC1D) - 0x3D, 0x3E8);

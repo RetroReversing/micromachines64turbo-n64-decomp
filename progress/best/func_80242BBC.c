@@ -29,7 +29,7 @@ s32 func_8023EB80_code_8022EED0(void); /* matched callee */
 void func_80240FB8_code_8022EED0(void); /* matched callee */
 s16 getHudSlotValue(u8);                              /* extern */
 void startMenuAnim(u8 *, s32, s32, s16, s16, s16, u8);
-s32 func_800E6A94();                                /* extern */
+s32 updateMenuTransition();                                /* extern */
 M2C_UNK startMenuTransition(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK refreshSlotEntryFlags();              /* extern */
 M2C_UNK func_8023E6F0_code_8022EED0(M2C_UNK);       /* extern */
@@ -105,7 +105,7 @@ s32 func_80242BBC(void) {
 skip_input:
     if (M2C_FIELD(&slotMenuState, u8 *, 0) != 0) {
         func_80241A88_code_8022EED0();
-        var_s2 = func_800E6A94();
+        var_s2 = updateMenuTransition();
     }
     switch (M2C_FIELD(&slotMenuState, u8 *, 0)) {
     case 0:

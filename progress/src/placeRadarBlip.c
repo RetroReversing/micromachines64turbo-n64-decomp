@@ -12,7 +12,7 @@ typedef s32 M2C_UNK32;
 #define M2C_OVERFLOW(a) (0)
 #endif
 
-void func_80049C74(void *arg0, void *arg1) {
+void placeRadarBlip(void *arg0, void *arg1) {
     u16 temp_v0;
     void *temp_a1;
 

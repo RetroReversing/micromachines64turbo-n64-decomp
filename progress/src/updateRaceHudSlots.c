@@ -3,7 +3,7 @@ typedef s32 M2C_UNK;
 s16 getHudSlotValue(u8);
 void setHudElementPos(void *, s16, s16);
 void drawHudText(u8 *, void *, s32);
-s32 func_800E6A94();
+s32 updateMenuTransition();
 s32 func_800E8B6C(s32);
 void *getHudString(s16);
 M2C_UNK emitRacerDisplayList(void *, M2C_UNK, M2C_UNK);
@@ -101,5 +101,5 @@ static inline int repair_nonzero(int value) { return value != 0; }
         }
         drawMenuCursor(func_800E8B6C(entryIndex), (void *)((s8 *)&raceEndRows + (entryIndex * 0x38)), 0x7FF);
     }
-    return func_800E6A94() & 0xFF;
+    return updateMenuTransition() & 0xFF;
 }

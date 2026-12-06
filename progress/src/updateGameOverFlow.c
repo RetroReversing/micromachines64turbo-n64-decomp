@@ -2,7 +2,7 @@ s32 func_8004DD60();
 s16 getHudSlotValue(u8);
 s32 setHudElementPos(void *, s16, s16);
 s32 func_80058250();
-s32 func_800E6A94();
+s32 updateMenuTransition();
 s32 setRaceHudScreen(s32, s32, s32);
 s32 func_800F8664_code_800F784C();
 s32 func_800F9708_code_800F784C(void *);
@@ -234,7 +234,7 @@ extern u16 D_8010824A;
       }
 
   }
-  screenResult = func_800E6A94();
+  screenResult = updateMenuTransition();
   func_8004DD60();
   if (menuState == 3)
   {

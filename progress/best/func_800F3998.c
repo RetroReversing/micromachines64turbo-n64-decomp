@@ -35,7 +35,7 @@ s32 getPadPressedBits();
 s32 func_800685BC();
 s32 clearMenuPickSlots();
 s32 func_8006D748();
-u8 func_800E6A94();
+u8 updateMenuTransition();
 s32 func_800EA940();
 s32 refreshRaceHudState();
 s32 func_800EBABC();
@@ -156,7 +156,7 @@ s32 func_800F3998(void) {
             temp_a0 = (M2C_FIELD(raceHudBase, u16 *, 0x720) + 1) % 15;
             M2C_FIELD(raceHudBase, u16 *, 0x720) = temp_a0;
             if ((M2C_FIELD(gameState, u8 *, 0x71) != 1) || (var_v0 = 1, ((raceObjectCount < 5) != 0))) {
-                var_v0 = func_800E6A94();
+                var_v0 = updateMenuTransition();
             }
             D_801080D7 = var_v0;
             if ((u32) (M2C_FIELD(raceHudBase, u16 *, 0x898) - 4) < 2U) {

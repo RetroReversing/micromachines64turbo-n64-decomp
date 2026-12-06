@@ -1,6 +1,6 @@
 s16 getHudSlotValue(u8);
 void drawHudText(s8 *, s8 *, s32);
-s32 func_800E6A94();
+s32 updateMenuTransition();
 s8 *getHudString(s32);
 s32 func_800EABB0(s32, s32, s32, s32);
 s32 drawMenuCursor(s8 *, void *, s32);
@@ -157,5 +157,5 @@ s32 drawRaceStandings(void) {
             *p = 1;
         }
     }
-    return func_800E6A94() & 0xFF;
+    return updateMenuTransition() & 0xFF;
 }

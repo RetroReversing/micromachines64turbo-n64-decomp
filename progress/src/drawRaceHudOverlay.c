@@ -15,7 +15,7 @@ s32 getHudSlotValue(u8);
 void *getHudString(s32);
 void setHudElementPos(void *, s16, s32);
 void drawHudText(void *, void *, s32);
-s32 func_800E6A94(void);
+s32 updateMenuTransition(void);
 void func_8022489C_code_80222D60(void *, s32, s16);
 void drawMenuCursor(void *, void *, s32);
 void func_80225034_code_80222D60(void *, s32, s32);
@@ -67,5 +67,5 @@ void drawSceneObjectDl(void);
         drawMenuCursor(getHudString(0), D_800BC122 - 0x4F6, 0);
         drawMenuCursor(&D_8022E888, D_800BC122 - 0x4BE, 0);
     }
-    return func_800E6A94() & 0xFF;
+    return updateMenuTransition() & 0xFF;
 }

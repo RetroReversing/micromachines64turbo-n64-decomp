@@ -2,7 +2,7 @@ s16 getHudSlotValue(u8);
 s32 setHudPanelTint(s32 *, s32, s32, s32, s32, s32);
 s32 setHudElementPos(s32 *, s16, s32);
 s32 drawHudText(s32 *, s32 *, s32);
-u8 func_800E6A94();
+u8 updateMenuTransition();
 s32 func_800E89D0(s32);
 s32 *func_800E8B6C(s32);
 s32 func_800E8BDC(void *, s32, s32);
@@ -90,7 +90,7 @@ extern s32 D_80222C30;
       break;
   }
   rowIndex = 0;
-  menuResult = func_800E6A94();
+  menuResult = updateMenuTransition();
   rowBaseY = ((-(D_80125592 != 0)) & (~0x27)) | 0xFFD0;
   {
     s32 t = temp_s5 - 0xA;

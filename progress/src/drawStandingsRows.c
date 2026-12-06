@@ -2,7 +2,7 @@ s32 buildTransformMatrix(s32 *, s16 *, s16 *, s32);
 s16 getHudSlotValue(u8);
 s32 setHudElementPos(s32 *, s16, s32);
 s32 drawHudText(s32 *, s32 *, s32);
-s32 func_800E6A94();
+s32 updateMenuTransition();
 s32 func_800EA940(s32);
 s32 emitRacerDisplayList(void *, s32, s32);
 s32 drawHudSpriteById(s32, s16, s32);
@@ -99,5 +99,5 @@ s32 drawStandingsRows(void) {
         temp_s5 = rowIndex + 1;
         rowIndex = temp_s5;
     } while (temp_s5 != 5);
-    return func_800E6A94() & 0xFF;
+    return updateMenuTransition() & 0xFF;
 }

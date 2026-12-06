@@ -7,7 +7,7 @@ s32 formatRaceTime(s32, void *);
 s32 func_80059264();
 s32 copyString(s32 *, s32 *);
 s32 drawHudSprite(s16, s16, s32, s32, s32, s32, s32);
-s32 func_800E6A94();
+s32 updateMenuTransition();
 s32 func_800E8B6C(u8);
 s32 *func_800E909C(u8);
 s32 *getHudString(s32);
@@ -234,7 +234,7 @@ s32 func_800EE494(void)
   else
   {
     block_9:
-    D_801080D7 = func_800E6A94();
+    D_801080D7 = updateMenuTransition();
 
     if (inline_fn(*((u8 *) (((char *) raceHudBase) + 0x894))))
     {

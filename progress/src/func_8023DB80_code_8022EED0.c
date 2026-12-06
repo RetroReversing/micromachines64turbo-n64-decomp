@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 s16 getHudSlotValue(u8);                              /* extern */
 M2C_UNK setHudElementPos(u8 *, s16, M2C_UNK);          /* extern */
 M2C_UNK drawHudText(s32, u8 *, M2C_UNK);          /* extern */
-s32 func_800E6A94();                                /* extern */
+s32 updateMenuTransition();                                /* extern */
 s32 getHudString(M2C_UNK);                         /* extern */
 M2C_UNK func_8022489C_code_80222D60(u8 *, M2C_UNK, s16); /* extern */
 M2C_UNK drawMenuCursor(s32, u8 *, M2C_UNK); /* extern */
@@ -43,5 +43,5 @@ void *__repair_phase_p80096A0C;
     drawMenuCursor(getHudString(2), __base_D_800BBBE1 - 0x71, 1);
     drawMenuCursor(getHudString(3), __base_D_800BBBE1 - 0x39, 1);
     drawHudText(getHudString(0x5C), __base_D_800BBBE1 - 0x91, 1);
-    return func_800E6A94() & 0xFF;
+    return updateMenuTransition() & 0xFF;
 }

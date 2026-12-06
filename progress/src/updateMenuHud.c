@@ -11,7 +11,7 @@ extern u8 D_800BBCE0[];
 s16 getHudSlotValue(u8);
 s32 setHudElementPos(void *, s16, s32);
 s32 drawHudText(void *, void *, s32);
-s32 func_800E6A94(void);
+s32 updateMenuTransition(void);
 void *getHudString(s32);
 s32 func_8022489C_code_80222D60(void *, s16, s32);
 s32 drawMenuCursor(void *, void *, s32);
@@ -29,7 +29,7 @@ s32 updateMenuHud(void) {
 
     getHudSlotValue(menuAnimIds[0]);
     temp_s3 = getHudSlotValue(menuAnimIds[1]);
-    temp_s6 = func_800E6A94();
+    temp_s6 = updateMenuTransition();
     v = menuAnimIds[-8];
     if (v < 0) {
         goto end;

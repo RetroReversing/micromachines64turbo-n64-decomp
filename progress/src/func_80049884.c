@@ -1,4 +1,4 @@
-s32 func_80049A6C();
+s32 updateRadarBlips();
 s32 collectTrackBounds();
 s32 func_8004A158();
 extern void *D_800B3320;
@@ -15,7 +15,7 @@ void func_80049884(s32 arg0, s16 arg1, s32 arg2) {
     s32 temp;
 
     temp = arg2 + 0xC;
-    func_80049A6C(arg0, arg1);
+    updateRadarBlips(arg0, arg1);
     var_s2 = NULL;
     var_s3 = 0;
     for (;;) {

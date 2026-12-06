@@ -3,7 +3,7 @@ s32 addFormattedTextEntry(s32 *, s16, s16, f32, f32, f32, s32, s32, s32, u8 *);
 s32 func_8004DB9C();
 s32 func_800E6280();
 extern s32 D_800CDC28;
-extern u16 D_801253D0[];
+extern u16 menuWobbleTable[];
 extern s16 D_8012542E;
 extern u8 D_80125430;
 void func_800E6438(u8 *str, s16 len, u32 width, s32 offset, u8 draw)
@@ -75,7 +75,7 @@ void func_800E6438(u8 *str, s16 len, u32 width, s32 offset, u8 draw)
         s32 base_x;
         rem = next;
         base_x = xb + next;
-        w = D_801253D0[(s8) idx];
+        w = menuWobbleTable[(s8) idx];
         x = base_x - w;
         pre_y = yb - (((s16) next) / 2);
         glyph_half = (((s16) w) / 2) - 32;

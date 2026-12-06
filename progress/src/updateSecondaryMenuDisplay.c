@@ -3,7 +3,7 @@ void setHudElementPos(void *, s16, s16);
 void drawHudText(u8 *, void *, s32);
 s32 func_80057DF0(s32);
 void copyString(u8 *, u8 *);
-s32 func_800E6A94(void);
+s32 updateMenuTransition(void);
 s32 getHudString(s32);
 s32 drawPreviewCar(s32 *, s32 *, f32, s32, s32);
 void func_8022489C_code_80222D60(void *, s16, s16);
@@ -126,5 +126,5 @@ inline static s32 inline_fn(u8 arg0)
   func_80225034_code_80222D60((&secondaryMenuState.unk0) - 0x108, secondaryMenuState.unk0 == 2, 0x1800);
   drawMenuCursor((&secondaryMenuState.unk0) - 0xD0, ((&secondaryMenuState.unk0) - 0xD0) - 0x38, 1);
   drawHudText((u8 *) getHudString(0x5A), (&secondaryMenuState.unk0) - 0x128, 1);
-  return func_800E6A94() & 0xFF;
+  return updateMenuTransition() & 0xFF;
 }

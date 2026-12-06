@@ -25,7 +25,7 @@ s32 getPadPressedBits(void); /* matched callee */
 void func_80238BB0_code_8022EED0(void); /* matched callee */
 s32 func_800364FC(u8);                              /* extern */
 M2C_UNK startMenuAnim(); /* extern */
-s32 func_800E6A94();                                /* extern */
+s32 updateMenuTransition();                                /* extern */
 M2C_UNK startMenuTransition(M2C_UNK, M2C_UNK);            /* extern */
 M2C_UNK func_80238C30_code_8022EED0();              /* extern */
 s32 loadPakSaveSlot(u8);                /* extern */
@@ -77,7 +77,7 @@ s32 func_802397E8_code_8022EED0(void) {
     D_80247A94 = temp_s0 & 0xFFFF;
     temp_s0 = temp_v0_2 & D_80247A94;
     temp_s1 = getPadHeldButtons();
-    temp_s2 = func_800E6A94();
+    temp_s2 = updateMenuTransition();
     switch (D_800BBF05) {
     case 0:
         if (!(isMenuAnimRunning((s32) M2C_FIELD(&D_800BBF0C, u8 *, 0)) & 0xFF) && (temp_s2 & 0xFF)) {
