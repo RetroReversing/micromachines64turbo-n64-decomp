@@ -7236,15 +7236,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:856ef74a551d7dada7861d8803520e6b2b4531d39b4596cd6b26677eaab9fb98"
  },
  {
-  "function": "handleRaceHudPageChange",
-  "text": "Best 834 (92.9%), revisions 229fb322060b7cf18a36 and 0410b8f2a5fb33f0a136 (sp[2] variant). Frame is 0x28 vs target 0x20 (ra at 0x20 vs 0x18). Tried, all worse or equal: removing `temp` s32 (1039, needs signed `slti $v0,$v1,3` via `temp = (s32)temp_v1_2` in case 9); making temp_v1_2 s32 (1149, adds nor/srl/and sequence). sp10/sp14 vs sp[2] makes no frame difference. Next step: find what contributes the extra 8 bytes of stack frame beyond the two out-params (try a different lifetime for temp_v0_3 or an unused 8-byte local only if the rest matches).",
-  "by": "claude-haiku-4",
-  "created_at": 1795914056.9261,
-  "score_before": 834,
-  "score_after": 834,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:3c8c763d8d1c59d176ac4f58ffb50a5cd847801cce97c2c1fa3e285f136458a2"
- },
- {
   "function": "assignRacerSlots",
   "text": "Best 230 (98.3%) at saved revision 844511ad23fe61eb377e (u8 v, s8 casts on sp10). Tried replacing `goto next` with a found flag and break: 1210, worse (extra zeroing of found/k at each i). Remaining diffs: loop counter register ($s0 target vs $a1 mine), andi $v0,0xff placement, one extra `j` at the search exit (+0x1f4). Next step: keep goto but move the `i` loop into s0 by declaring i as the register-first local and dropping the `k` declaration into the inner loop.",
   "by": "claude-haiku-5",
@@ -12790,15 +12781,6 @@
   "score_after": 1010
  },
  {
-  "function": "handleRaceHudPageChange",
-  "text": "Not matched. Saved best 229fb322060b7cf18a36 (score 834). This session: the fresh compile of the saved C reproduced 834 with the current headers. Dropping the dead `temp = (s32)(D_80096A0C + temp_v1);` line scored 844 (worse), so it stays. The residual is the frame: target 0x20 with ra at 0x18, ours 0x28 with ra at 0x20, so the two stack locals sp10/sp14 are one too many. Next step: keep the saved best; try a single s32 sp[2] array passed to func_800F5750 without the `temp` local, or confirm the frame with one local removed.",
-  "by": "claude-haiku-3",
-  "created_at": 1795922000.266001,
-  "score_before": 834,
-  "score_after": 834,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c8c763d8d1c59d176ac4f58ffb50a5cd847801cce97c2c1fa3e285f136458a2"
- },
- {
   "function": "func_80047780",
   "text": "Released by haiku-8 after 4 more no-gain compiles (105 best for this source, saved best 10 still stands). Only missing diff: `move $t0,$a1` before `blez $a1`. Next step: keep the u8 buf[8] frame and find a loop-bound copy that stays in $t0.",
   "by": "claude-haiku-8",
@@ -14326,15 +14308,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:791ed35401b8ea129b2c915707ed08eabff5c0875150ab75dc39b761694753b8"
  },
  {
-  "function": "handleRaceHudPageChange",
-  "text": "Not matched; saved best 834 (229fb322060b7cf18a36) rechecked this session, same source judged 6 times. Remaining diff is the frame: target addiu $sp,-0x20 with ra at 0x18, ours -0x28 with ra at 0x20 (one 8-byte local too many, sp10/sp14). Base register ordering also differs ($v0 vs $v1 for D_80096A0C after sll). Tried by earlier agents: dropping dead temp line (844), removing temp in case 9 (1039), sp[2] (834, same). Next step: try the func_800F5750 out-pointers as one struct local (struct {s32 a; s32 b;} pr; &pr.a, &pr.b) to see whether the frame drops to 0x20, then fix base register order.",
-  "by": "claude-haiku-6",
-  "created_at": 1795930510.0832782,
-  "score_before": 834,
-  "score_after": 834,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c8c763d8d1c59d176ac4f58ffb50a5cd847801cce97c2c1fa3e285f136458a2"
- },
- {
   "function": "buildTrackCellTable",
   "text": "Tried: (1) clean rewrite with flat i/j loops and p/q pointers: 4197, worse than saved best. (2) Saved best (900 under its own profile) under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g via try_compiler: 740 (93.7%), not exact. Mismatch is 44 regalloc rows: target keeps arg0 in $s2 (move $s2,$a0) and reads the byte scans through $a2/$a0; draft uses $s3/$a1/$s5 and $s1 for the counter. Also one extra `sll` on the D_8011AEC0 index and a bnez target offset. Next step: rewrite the two 0x160 scans so arg0 is copied into a single saved register (s2) and the scan pointers are a2 and a0, then re-probe under the -g profile.",
   "by": "claude-haiku-1",
@@ -15498,15 +15471,6 @@
   "created_at": 1795932823.579262,
   "score_before": 2025,
   "score_after": 2025
- },
- {
-  "function": "handleRaceHudPageChange",
-  "text": "Best 219 (revision 11c4675cd8221261af1d), down from inherited 834. Remaining 9 diff rows: (a) frame 0x28/ra@0x20 vs target 0x20/ra@0x18 (4 rows, two extra spill slots); (b) case 9 byte loaded into $v0 vs target $v1 and missing `bltz $v1; nop` (4 rows); (c) `addu $v0,$v0,$v1` vs target `addu $v0,$v1,$v0` (1 row). Big wins this session: ascending 4-word load order (834\u2192739); merging each loop counter into its derived offset so counter/offset share one pseudo/$v1 (\u2192724, \u2192644); declaring the four word temporaries in ascending a0..a3 order (\u2192474); wrapping case 3's if in `do{...}while(0)` to get `bnel` (\u2192274); preloading `temp_v0_3 = D_80096A0C;` before the shift to schedule `sll` after `lw` (\u2192219). Failed: `s8 temp_v1_2` (1264, lb+nor), removing `temp` (674, sltiu + addu flip), `temp >= 0` (414, sltiu), `s32 temp_v1_2` (524, nor/srl/and), `limit` variable (1717, s0 spill). Note target's `bltz` is redundant after `slti $v0,$v1,3` but is emitted; GCC erases the `>=0` check when the operand is a u8 cast.",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795932823.6418922,
-  "score_before": 834,
-  "score_after": 219,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c8c763d8d1c59d176ac4f58ffb50a5cd847801cce97c2c1fa3e285f136458a2"
  },
  {
   "function": "placeRacersOnGrid",
@@ -23860,15 +23824,6 @@
   "score_before": 1595,
   "score_after": 1595,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
- },
- {
-  "function": "handleRaceHudPageChange",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 4 differing rows (4 stack; advisory).\nTarget: addiu $sp, $sp, -0x20\nCandidate: addiu $sp, $sp, -0x28\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x20 | C: addiu $sp, $sp, -0x28\ns T: sw $ra, 0x18($sp) | C: sw $ra, 0x20($sp)\n  = move $v1, $zero\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795965591.205271,
-  "score_before": 4,
-  "score_after": 0,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c8c763d8d1c59d176ac4f58ffb50a5cd847801cce97c2c1fa3e285f136458a2"
  },
  {
   "function": "func_80238C30_code_8022EED0",
@@ -54206,5 +54161,50 @@
   "score_before": 100,
   "score_after": 100,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:8f2b77da000f20d8d02259b4a4bee72747c9f9b70e81caff25330d7984955b66"
+ },
+ {
+  "function": "handleRaceHudPageChange",
+  "text": "Best 834 (92.9%), revisions 229fb322060b7cf18a36 and 0410b8f2a5fb33f0a136 (sp[2] variant). Frame is 0x28 vs target 0x20 (ra at 0x20 vs 0x18). Tried, all worse or equal: removing `temp` s32 (1039, needs signed `slti $v0,$v1,3` via `temp = (s32)temp_v1_2` in case 9); making temp_v1_2 s32 (1149, adds nor/srl/and sequence). sp10/sp14 vs sp[2] makes no frame difference. Next step: find what contributes the extra 8 bytes of stack frame beyond the two out-params (try a different lifetime for temp_v0_3 or an unused 8-byte local only if the rest matches).",
+  "by": "claude-haiku-4",
+  "created_at": 1795914056.9261,
+  "score_before": 834,
+  "score_after": 834,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:3c8c763d8d1c59d176ac4f58ffb50a5cd847801cce97c2c1fa3e285f136458a2"
+ },
+ {
+  "function": "handleRaceHudPageChange",
+  "text": "Not matched. Saved best 229fb322060b7cf18a36 (score 834). This session: the fresh compile of the saved C reproduced 834 with the current headers. Dropping the dead `temp = (s32)(D_80096A0C + temp_v1);` line scored 844 (worse), so it stays. The residual is the frame: target 0x20 with ra at 0x18, ours 0x28 with ra at 0x20, so the two stack locals sp10/sp14 are one too many. Next step: keep the saved best; try a single s32 sp[2] array passed to func_800F5750 without the `temp` local, or confirm the frame with one local removed.",
+  "by": "claude-haiku-3",
+  "created_at": 1795922000.266001,
+  "score_before": 834,
+  "score_after": 834,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c8c763d8d1c59d176ac4f58ffb50a5cd847801cce97c2c1fa3e285f136458a2"
+ },
+ {
+  "function": "handleRaceHudPageChange",
+  "text": "Not matched; saved best 834 (229fb322060b7cf18a36) rechecked this session, same source judged 6 times. Remaining diff is the frame: target addiu $sp,-0x20 with ra at 0x18, ours -0x28 with ra at 0x20 (one 8-byte local too many, sp10/sp14). Base register ordering also differs ($v0 vs $v1 for D_80096A0C after sll). Tried by earlier agents: dropping dead temp line (844), removing temp in case 9 (1039), sp[2] (834, same). Next step: try the func_800F5750 out-pointers as one struct local (struct {s32 a; s32 b;} pr; &pr.a, &pr.b) to see whether the frame drops to 0x20, then fix base register order.",
+  "by": "claude-haiku-6",
+  "created_at": 1795930510.0832782,
+  "score_before": 834,
+  "score_after": 834,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c8c763d8d1c59d176ac4f58ffb50a5cd847801cce97c2c1fa3e285f136458a2"
+ },
+ {
+  "function": "handleRaceHudPageChange",
+  "text": "Best 219 (revision 11c4675cd8221261af1d), down from inherited 834. Remaining 9 diff rows: (a) frame 0x28/ra@0x20 vs target 0x20/ra@0x18 (4 rows, two extra spill slots); (b) case 9 byte loaded into $v0 vs target $v1 and missing `bltz $v1; nop` (4 rows); (c) `addu $v0,$v0,$v1` vs target `addu $v0,$v1,$v0` (1 row). Big wins this session: ascending 4-word load order (834\u2192739); merging each loop counter into its derived offset so counter/offset share one pseudo/$v1 (\u2192724, \u2192644); declaring the four word temporaries in ascending a0..a3 order (\u2192474); wrapping case 3's if in `do{...}while(0)` to get `bnel` (\u2192274); preloading `temp_v0_3 = D_80096A0C;` before the shift to schedule `sll` after `lw` (\u2192219). Failed: `s8 temp_v1_2` (1264, lb+nor), removing `temp` (674, sltiu + addu flip), `temp >= 0` (414, sltiu), `s32 temp_v1_2` (524, nor/srl/and), `limit` variable (1717, s0 spill). Note target's `bltz` is redundant after `slti $v0,$v1,3` but is emitted; GCC erases the `>=0` check when the operand is a u8 cast.",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795932823.6418922,
+  "score_before": 834,
+  "score_after": 219,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c8c763d8d1c59d176ac4f58ffb50a5cd847801cce97c2c1fa3e285f136458a2"
+ },
+ {
+  "function": "handleRaceHudPageChange",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 0; 4 differing rows (4 stack; advisory).\nTarget: addiu $sp, $sp, -0x20\nCandidate: addiu $sp, $sp, -0x28\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\ns T: addiu $sp, $sp, -0x20 | C: addiu $sp, $sp, -0x28\ns T: sw $ra, 0x18($sp) | C: sw $ra, 0x20($sp)\n  = move $v1, $zero\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795965591.205271,
+  "score_before": 4,
+  "score_after": 0,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:3c8c763d8d1c59d176ac4f58ffb50a5cd847801cce97c2c1fa3e285f136458a2"
  }
 ]
