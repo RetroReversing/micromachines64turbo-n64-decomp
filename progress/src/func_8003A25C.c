@@ -1,23 +1,23 @@
 s32 loadRacerPhysicsParams(s8 *);
 s32 placeObjectNearTrackPoint(void *, s32 *, s16, s16);
-s32 setRacerEngineSound(s8 *, s32);
-s32 setAudioSlotWord0(s16, s32);
+s32 func_80040F2C(s8 *, s32);
+s32 func_80044A68(s16, s32);
 s16 spawnSceneObject();
 s32 fixedSin12(s32);
 s32 fixedCos12(s32);
-s32 lookupSin12(s32);
+s32 func_800495C0(s32);
 s32 spawnTableEffect(u16, s32, s32);
-s32 initEventFreeList();
+s32 func_80071B70();
 s32 findTrackCellById(void *, s32);
 extern s32 raceMode;
 extern u8 altSoundMode;
 extern s32 racersFinished;
 extern s32 raceObjectCount;
 extern u8 D_80093284;
-extern s32 gTurboSettings;
+extern s32 D_80094010;
 extern s32 D_80094024;
 extern s32 D_80094028;
-extern s32 raceObjectFrameIndex;
+extern s32 D_8009402C;
 extern s32 secondarySlotIds;
 extern s32 primarySlotIds;
 extern s16 gridOffsetX;
@@ -74,14 +74,17 @@ void func_8003A25C(void)
   void *var_a0_2;
   void *__repair_phase_var_a0_2;
   void *var_v0_2;
-  int temp;
-  D_800B285C = *((s32 *) (((s8 *) (&gTurboSettings)) + ((*((s16 *) (((char *) gameState) + 0x34C0))) * 4)));
+  s32 temp;
+  s32 frameLocals[2];
+  D_800B285C = *((s32 *) (((s8 *) (&D_80094010)) + ((*((s16 *) (((char *) gameState) + 0x34C0))) * 4)));
   D_80094024 = 0;
   D_80094028 = 0;
-  raceObjectFrameIndex = 2;
-  var_s2 = 0;
-  if (var_s2 < raceObjectCount)
+  D_8009402C = 2;
   {
+    s32 initialCount = raceObjectCount;
+    var_s2 = 0;
+    if (initialCount <= 0) goto afterRacers;
+    if (0) { afterRacers: goto skipRacers; }
     do
     {
       var_s1 = (s32) (((u8 *) (&raceObjects)) + (var_s2 * 0x270));
@@ -150,16 +153,13 @@ void func_8003A25C(void)
       }
       else
       {
-        s16 *var_a2_a2;
         if (raceMode == 1)
         {
           var_a0_3 = (var_s2 << 2) + var_s2;
           var_a0_3 <<= 3;
           var_a0_3 -= var_s2;
           var_a0_3 <<= 4;
-          temp = var_s2 & 7;
-          var_v0_3 = temp;
-          var_a2_a2 = (s32)(&gridOffsetX)[var_v0_3];
+          placeObjectNearTrackPoint(var_a0_3 + ((u8 *) (&raceObjects)), &firstGridHit, (&gridOffsetX)[var_s2 & 7], (&gridOffsetZ)[var_s2 & 7]);
         }
         else
         {
@@ -168,10 +168,8 @@ void func_8003A25C(void)
           var_a0_3 -= var_s2;
           var_a0_3 <<= 4;
           var_v0_3 = *((u8 *) (((s8 *) (&D_800941DC)) + (var_s2 & 7)));
-          var_a2_a2 = (&gridOffsetX)[var_v0_3];
+          placeObjectNearTrackPoint(var_a0_3 + ((u8 *) (&raceObjects)), &firstGridHit, (&gridOffsetX)[var_v0_3], (&gridOffsetZ)[var_v0_3]);
         }
-        __repair_phase_var_a0_2 = var_a0_3 + ((u8 *) (&raceObjects));
-        placeObjectNearTrackPoint(__repair_phase_var_a0_2, &firstGridHit, *var_a2_a2, *(s16 *)((char *)&gridOffsetZ + var_v0_3));
       }
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0x138)) = (s32) (*((s32 *) (((char *) ((s8 *) var_s1)) + 0x108)));
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0xD4)) = (s32) (((s32) (*((s32 *) (((char *) ((s8 *) var_s1)) + 0)))) / 256);
@@ -203,7 +201,7 @@ void func_8003A25C(void)
         var_a0_4 = *((u16 *) (((s8 *) (&primarySlotIds)) + (temp_s3 * 2)));
       }
       *((s16 *) (((char *) ((s8 *) var_s1)) + 0x94)) = spawnSceneObject(var_a0_4, &D_800941D4, &D_800941D4, var_s0 & 0xFFFF, 0, 1);
-      setAudioSlotWord0(*((s16 *) (((char *) ((s8 *) var_s1)) + 0x94)), 0);
+      func_80044A68(*((s16 *) (((char *) ((s8 *) var_s1)) + 0x94)), 0);
       *((u16 *) (((char *) ((s8 *) var_s1)) + 0x5C)) = (u16) (*((u16 *) (((char *) (&viewCamera)) + 0)));
       *((u16 *) (((char *) ((s8 *) var_s1)) + 0x5E)) = (u16) (*((u16 *) (((char *) (&viewCamera)) + 2)));
       *((u16 *) (((char *) ((s8 *) var_s1)) + 0x60)) = (u16) (*((u16 *) (((char *) (&viewCamera)) + 4)));
@@ -271,11 +269,11 @@ void func_8003A25C(void)
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0x218)) = 0;
       if (!((altSoundMode != 0) && ((*((s16 *) (((char *) ((s8 *) var_s1)) + 0x216))) > 0)))
       {
-        setRacerEngineSound((s8 *) var_s1, 0);
+        func_80040F2C((s8 *) var_s1, 0);
       }
       else
       {
-        setRacerEngineSound((s8 *) var_s1, -1);
+        func_80040F2C((s8 *) var_s1, -1);
       }
       var_s2 += 1;
       *((s32 *) (((char *) ((s8 *) var_s1)) + 0x23C)) = 0;
@@ -284,7 +282,8 @@ void func_8003A25C(void)
     }
     while (var_s2 < raceObjectCount);
   }
-  initEventFreeList();
+skipRacers:
+  func_80071B70();
   gridPlacementPending = 0;
   racePhysicsActive = 1;
   D_8009418D = 0;
@@ -305,9 +304,9 @@ void func_8003A25C(void)
     var_s1 = gElevationAngle;
   }
   var_s0 = fixedSin12(gHeadingAngle);
-  D_800B2850 = ((s32) (var_s0 * 0xC)) / lookupSin12(var_s1);
+  D_800B2850 = ((s32) (var_s0 * 0xC)) / func_800495C0(var_s1);
   temp_s0_2 = fixedCos12(gHeadingAngle);
-  D_800B2854 = ((s32) ((-temp_s0_2) * 0xC)) / lookupSin12(var_s1);
+  D_800B2854 = ((s32) ((-temp_s0_2) * 0xC)) / func_800495C0(var_s1);
   rankedRacerCount = 0;
   gridRotation = 0;
   inputLocked = 1;

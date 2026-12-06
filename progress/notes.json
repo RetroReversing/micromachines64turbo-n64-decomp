@@ -8556,15 +8556,6 @@
   "score_after": 36389
  },
  {
-  "function": "func_8003A25C",
-  "text": "Very large function (469 target insns), best score 1595 after 10k+ trials / 4 agents. Remaining diffs are mostly register allocation (loop preheader `sll $v0,$s2,2` placed after constant loads in target, hoisted earlier in ours; $fp/$t0 choice for D_8009416C vs D_8009415C). Saved best has quirks that must be preserved: `s16 func_80044D48();`, `var_v0 = 0 * 4;`, `/*__repair_loop_weight*/do{do{var_s2=0;}while(0);}while(0);`. Target's two func_80044D48 calls both push 0 at 0x10($sp) and 1 ($s6) at 0x14($sp); our second call has only 5 args. Adding the literal 0 made score worse (1595\u21921965) via register cascade, so the arg count is not yet safely fixable in isolation.",
-  "by": "opencode-hy4-flash-free-4",
-  "created_at": 1795916903.876574,
-  "score_before": 1595,
-  "score_after": 1595,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
- },
- {
   "function": "updateRaceIntroCamera",
   "text": "Saved best 435 (99.1%). Remaining diff is the abs block after the func_800494A0 call: target keeps var_v0 in $v0 and loads *(arg0+0x4C) into $v1 before `bltzl $v0`/`negu $v0`. Local edits tried this pass (590, 535) moved the abs onto a copy or put the pointer in $s0; no improvement over saved best. Next step: start from saved_best (435) and test whether the 0x4C pointer needs to be a local `s32 *` read immediately after the call, using compile_patch on that single block only.",
   "by": "claude-haiku-1",
@@ -19362,15 +19353,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ae27ee5d8783ed8c158061d9ecd437d3d174a779e10b519ffc2566f86a54de50"
  },
  {
-  "function": "func_8003A25C",
-  "text": "Not matched. Fresh measurement of the saved C (rev cb7fcdb4a9332d18523c, same source as 66e1fb1b0aa94dc1adb9): score 2787, 93.6% match, 437 target vs 442 instructions. The 1595 recorded under sn-n64-272-0001-as0004 was not reproduced here (not tried under that profile this session).\nWhat differs: frame size. Target has `addiu $sp,-0x48` with ra/fp/s7..s0 saved at 0x44..0x20 (10 saved regs plus 8 bytes of locals). Ours is `-0x40` with the same saves, so one 8-byte local or temp is missing. All remaining rows are register/order fallout from that.\nNext step: add an 8-byte local (for example a s32 temp across the func_8003EE04 call, or a second s32 in the do-loop) to match the 0x48 frame, then recompile and check the first row. Only after the frame matches, work on the `move $s2,$zero` vs `move $v1,$zero` loop-counter register choice.",
-  "by": "claude-haiku-4",
-  "created_at": 1795945819.4021068,
-  "score_before": 1595,
-  "score_after": 1595,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
- },
- {
   "function": "func_80034CAC",
   "text": "Compiled once (score 43016, 24 vs 445 insns). The target is the full 1780-byte symbol, so no C for the 35-insn first body can match this extent. The first function 0x80034CAC-0x80034D37 needs the split_end to 0x80034D38 to be approved. Pending proposal already filed; do not retry this symbol until the split is applied.",
   "by": "claude-haiku-1",
@@ -20923,14 +20905,6 @@
   "created_at": 1795948722.1375449,
   "score_before": 5763,
   "score_after": 5763
- },
- {
-  "function": "func_8003A25C",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session; no compiles run. 469 target insns, saved best 1595 (under as0004 profile) after 10k+ trials by earlier agents; the saved m2c-derived C at rev 66e1fb1b0aa94dc1adb9 measures 2787 under the function's own profile. Remaining diffs are mostly register allocation and loop-preheader placement. Low expected yield at this effort level; released to move to a smaller function.",
-  "by": "claude-haiku-2",
-  "created_at": 1795948726.895072,
-  "score_before": 1595,
-  "score_after": 1595
  },
  {
   "function": "updateRaceHudSlots",
@@ -22550,14 +22524,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:219c53f36682ba4f0f3e44eff8465aeb597f77a1724e62a35a2b9eff6a82f547"
  },
  {
-  "function": "func_8003A25C",
-  "text": "Huge 437-insn function; 6 agents/350+ attempts, best 1595 (as0004 -O1, different source) / 2787 (own profile -O1). Structural blocker: target frame 0x48 saves s0-s7+fp+ra (10 regs), candidate frame 0x40 saves only ra/fp; 8 extra live values held in callee-saved regs in original. Likely needs more locals live across the six calls (func_8003EE04/80044D48/8006D8A8/800CEE1C/80038DA4/80040F2C) to force s0-s7 allocation. var_s0 u8->s32 was tried (still 2787). Compiler experiments on saved_best: sn-n64-272-0001 -O1=2787, kmc -O1 -g=3512, sn -O2 & as0004 -O2 =17800, kmc -O2=18795.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795960311.950283,
-  "score_before": 1595,
-  "score_after": 1595
- },
- {
   "function": "updateRaceHud",
   "text": "Still 6359 (82.6%) at rev a1b80ca5c5990e8c8201 after this session's compile; target frame 0x60 with ra/s0-s4 saved, ours 0x48 with sw ra at 0x44. The 8-byte D_800CE0E0 copy and the display-list writes are not the frame difference. Target has `lui $a1,%hi(D_800CE0E0)` before the func_800570B8 call path, which our candidate lacks. Next step: model the struct copy from D_800CE0E0 as one aggregate local (struct of two s32) so GCC emits the lwl/lwr sequence, then re-check the frame size before tuning registers. Arguments to func_80057B60 still need a pointer-typed first arg (currently unset_v0 integer).",
   "by": "claude-haiku-1",
@@ -22857,15 +22823,6 @@
   "score_before": 1435,
   "score_after": 1435,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:7381aec9257e7b90e914c9c831fff6ab9c04253d910054ce33ee3b8145a25d49"
- },
- {
-  "function": "func_8003A25C",
-  "text": "Huge 437-insn function. Current saved best 2787 under both sn-n64-272-0001 and sn-n64-272-0001-as0004 with -O1 (try_compiler on current source: 2787). search_flags: all 12 project flag variants score 2787, so flags are not the cause. Frame blocker: target frame 0x48 with ra@0x44, fp@0x40, s0-s7@0x20-0x3c (locals 0x00-0x1c = 8 words); candidate frame 0x40 with ra@0x3c, fp@0x38, s0-s7@0x18-0x34 (locals 0x00-0x14 = 6 words). Candidate already saves all s regs; it needs 8 more bytes of spilled locals, not more callee-saved regs. Target computes `sll $v0,$s2,2` inline at pointer setup (source likely uses `var_s2 * 4` inline; the m2c `var_v0 = var_s2*4` temporary is wrong). Tested via compile_variants: removing `var_v0 = 0 * 4;` alone = 2782 (tiny improvement); replacing `var_v0 + var_s2` with `var_s2 * 4 + var_s2` = 3312 (worse); removing loop-end `var_v0 = var_s2 * 4;` = 2987 (worse). Historical 1595 under as0004 came from a different source not in this candidate.\ncompile_variants removing var_v0 init / inlining var_s2*4 / removing loop-end var_v0 update; search_flags; try_compiler as0004 -O1\nbaseline 2787; remove var_v0 init 2782; inline var_s2*4 3312; remove loop-end update 2987; as0004 2787; all flags 2787",
-  "by": "opencode-hy4-flash-free-2",
-  "created_at": 1795965292.5086331,
-  "score_before": 1595,
-  "score_after": 1595,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
  },
  {
   "function": "handleRaceHudPageChange",
@@ -29572,15 +29529,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:4e2448071deaf12260864e5723713c687a67aed416e0336841e133eff2429c79"
  },
  {
-  "function": "func_8003A25C",
-  "text": "437-insn setup routine, far from match. Biggest structural miss: target prologue addiu $sp,$sp,-0x48 saving ra/fp/s7..s0 (11 regs); candidates emit -0x40 with 10. Prototype review: saved best declares func_8003EE04(void*,M2C_UNK*,s16,s16), func_80040F2C(s8*,M2C_UNK), func_80044A68(s16,M2C_UNK), but matched callees are void func_8003EE04(void*,M2C_UNK,s32,s32), void func_80040F2C(void*,s32), void func_80044A68(s32,s16), s32 func_80044D48(s32,void*,void*,s16,u16,u8). Under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float a repaired variant once scored 1595 (get_function section=brief); compile_and_diff uses the function's own profile so that variant scores worse there. Initializing var_v0 scored 2787 vs 2782 baseline. 10k+ automated trials spent; remaining ~171 differing rows are dominated by register allocation/frame size. Try matched prototypes plus try_compiler/suggest with as0004 before more broad local repairs.",
-  "by": "opencode-hy4-flash-free-5",
-  "created_at": 1796006756.37995,
-  "score_before": 1595,
-  "score_after": 1595,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
- },
- {
   "function": "audioThreadLoop",
   "text": "Profile probe: the machine draft (get_function section=draft) scores 2221 under gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O0 -g (9 of its 12 nearest matched neighbours were built with it), the saved C scores 4000 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "permuter",
@@ -33987,15 +33935,6 @@
   "score_after": 22658
  },
  {
-  "function": "func_8003A25C",
-  "text": "Best 2692 (93.8%), 437 target vs 441 ours. Verified improvement: `u8 temp_s3` -> `s32 temp_s3` removed four `andi $v0,$s3,0xff` rows (2782->2692, kept as current revision). All four further s32 widenings tested independently were worse. Remaining first-order diffs: prologue frame -0x40 vs target -0x48 (2 extra words of locals; target saves ra..s0 at 0x44..0x20), `sll $v0,$s2,2` then `bne $v0,$s6` loop condition (ours compares var_s2 < D_80093274), target `lh $a2,($v1)` vs ours `sll $v0,$v1,1`+`lhu $a2,($v0)`, target `andi $a3,$s0,0xffff` and 169 total diff rows (124 register, 22 stack, 3 opcode). A 1595-score variant is recorded under sn-n64-272-0001-as0004 (not this function's compiler profile); if made byte-exact there, use suggest() to propose that profile. Prior agents' 10184 trials / 365 attempts reached only 2782 here; this is not a low-effort claim.",
-  "by": "opencode-hy4-flash-free-6",
-  "created_at": 1796030073.031989,
-  "score_before": 2782,
-  "score_after": 2692,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
- },
- {
   "function": "func_80034CAC",
   "text": "[Released without compiling it once; notes not checked by a compile.] Extent problem, not a source problem. get_boundary_evidence + get_assembly(start=28) show a complete epilogue (`addu $sp,$fp,$zero; lw $ra; lw $fp; addiu $sp,0x20; jr $ra; nop`) at target lines 29-34, immediately followed by a fresh `addiu $sp,$sp,-0x20` prologue at line 35 (0x80034D38). The 1780-byte / 445-insn symbol merges many complete functions; each has its own prologue/epilogue and internal tail-jumps (j func_80034E10, func_80034DCC, ... func_80035388), ending just before the already-matched func_800353A0 at 0x800353A0. The m2c draft in the brief actually describes the function at 0x80034D38 (osSendMesg/osRecvMesg), not the first 35-insn body at 0x80034CAC. Prior agents already proposed split_end to 0x80034D38; do not retry that proposal until it is applied. No compile attempted (would score ~41819 by construction).",
   "by": "opencode-hy4-flash-free-6",
@@ -35455,15 +35394,6 @@
   "score_before": 1205,
   "score_after": 1065,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:219c53f36682ba4f0f3e44eff8465aeb597f77a1724e62a35a2b9eff6a82f547"
- },
- {
-  "function": "func_8003A25C",
-  "text": "Rechecked baseline 2692 (437 target insns vs 441 candidate). Old handoff saying candidate frame only saves ra/fp is obsolete: candidate already emits all 11 saves (s0-s7, fp, ra), just 8 bytes lower. Real prologue diff: target addiu $sp,-0x48 with saves at 0x20..0x44; candidate -0x40 with saves at 0x18..0x3c; candidate also emits an extra nop at instruction 30. Overall 169 differing rows (3 opcode, 124 register, 22 stack, 3 branch-target, 3 operand, 4 reordered, 7 inserted, 3 deleted). Session compile was a comment-only baseline patch; no structural edit tested. Score 1595 was reported only under sn-n64-272-0001-as0004, not the function's own profile.\nComment-only baseline recheck: score 2692, same 169-row diff; frame 0x40 vs target 0x48, all 11 callee saves present but shifted by 8 bytes, extra nop at target index 30.\nNo score change (2692); no structural edit attempted this session.",
-  "by": "opencode-hy4-flash-free-7",
-  "created_at": 1796039850.454124,
-  "score_before": 2692,
-  "score_after": 2692,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
  },
  {
   "function": "findNearestObjectHit",
@@ -39391,15 +39321,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:355c0c671eda859bcfd766f4cafda0bd4d4708030a9a3bc225ffb7653907f796"
  },
  {
-  "function": "func_8003A25C",
-  "text": "Best remeasured 1115. Matched callee 80044D48's signed fourth parameter removes two target andi instructions (1515); unsigned fourth parameter with s32 return scores 1115, identical diff, so not a solution. Ternary for final mode argument 1495; integer-cast address addition identical output.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796419411.9262211,
-  "score_before": 1115,
-  "score_after": 1115,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
- },
- {
   "function": "addHighScoreEntry",
   "text": "Saved C compiles at 4361 but has a reported uninitialized first-update destination. Initializing temp_a0_3 alone worsens to 4798; the clean signed-byte-loop rewrite is compiled as 9f67f36f915ceb25556d (8785). Explicit DMA length/alignment locals scored 4544; -fno-cse-follow-jumps and as0004 tied 4361.",
   "by": "api-gpt-6.2-sol-2",
@@ -42456,15 +42377,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
  },
  {
-  "function": "func_8003A25C",
-  "text": "Low progress after 32 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 35; 21 differing rows (7 register, 3 operand, 4 inserted, 7 deleted; advisory).\nTarget: addiu $fp, $fp, %lo(D_8009416C)\nCandidate: addiu $fp, $fp, %lo(D_8009415C)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $s6, $zero, 1\n  = lui $fp, %hi(D_8009416C)\ni T: addiu $fp, $fp, %lo(D_8009416C) | C: addiu $fp, $fp, %lo(D_8009415C)\n  = addiu $s5, $zero, -1\n  = lui $s4, %hi(D_800958D0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796480287.893756,
-  "score_before": 1115,
-  "score_after": 625,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
- },
- {
   "function": "updateCarEngineSound",
   "text": "Matched (coord-j): product written into its dying operand var_s1 (20->175), then loop_goto_form on the do{if}while(0) block (->0). Scaffolding kept: do{}while(0) wrappers, if(0) goto. Family result_into_dying_operand (decomp-repair#2587).",
   "by": "manual-4eb043fddea54aba",
@@ -44109,15 +44021,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:05d0497e1914e77af82a6c1c05e0488f509f7e3748cfa519ab87be57310b5b5a"
  },
  {
-  "function": "func_8003A25C",
-  "text": "Reverified 625. Target inner spawn-mode arms join at .L8003A490 before scale, then reuse $v0 byte offset for both coordinate tables; current C duplicates scale and loads x early. Common typed x load trial 1330, split byte-offset trial 2095. Also target loads 1 into s0 before func_800CEE1C and retains for 0x228; dead standalone assignment neutral. Next: test whole spawn block with common byte offset and a typed struct containing both tables at offsets 0 and 0x10.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796488655.063832,
-  "score_before": 625,
-  "score_after": 625,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
- },
- {
   "function": "func_80064668",
   "text": "Verified 1365. Target loads EC000 before the arg1 mask and ORs it after E4000000, while the baseline folds both; this also leaves t0 available for earlier constants and shifts their allocation. Local constant temporaries with do/while(0), moving the mask to arg1 itself, and changing one OR to addition did not improve. Next step: try a shared texture-rectangle helper macro with signed coordinate clamping/packing, to check whether old GCC's staged folding retains the separate EC000 operand without a volatile local.",
   "by": "api-gpt-6.2-sol-2",
@@ -44876,15 +44779,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:e08d8f5dc390ad38451c41c8ef9e2a5159d07b655e71930f52dd1c0d77ea84b9"
  },
  {
-  "function": "func_8003A25C",
-  "text": "625\u2192570 live attempt 1236950638206, unchanged sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, 437/437. Assign existing var_s0 = 1 just before the +0x142 halfword store and first intervening call, and use that same scalar at the original +0x228 store. No new memory/call and no fence necessary. Earlier positions regressed; immediately at call tied 625. Explicit common selected coordinate index then one byte-scale for both symbol-preserving table accesses yielded 1330 vs 625; separately one-shot-fenced branch stride and explicit index join/goto yielded 1290 vs 570. The target retains duplicated player-stride arithmetic in both selection arms but merges coordinate-index flow before the shared pair of loads. Existing final mode call real prototype/explicit C guard/default alias forms tied or regressed. No exact or changed profile.",
-  "by": "manual-3c9a872035934e90",
-  "created_at": 1796492180.216191,
-  "score_before": 625,
-  "score_after": 570,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
- },
- {
   "function": "loadRacerPhysicsParams",
   "text": "Reverified reported corrected 260 on SN 0001 -G0 -mips3 -O1 -mgas -meb -mhard-float. Isolated 256 with a volatile local address carrier and plain stride 20 reconstructs the intended full symbol + computed index and lh displacement 8, but emits one pointer spill and reload plus a widened frame. Plain/scoped and O32 integer address carriers did not beat 260 without the spill. 95 staged unsigned identity expressions (e.g. actual stride & 3, always zero for a stride of 20 times the signed index) did not beat 260. No live candidate/profile applied. Inherited 170 candidate ORs a nonconstant address with 8 before adding another 8; remain on reported_corrected for safe testing.",
   "by": "manual-adf49342ecba4287",
@@ -45030,15 +44924,6 @@
   "score_before": null,
   "score_after": null,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:4d47f4d06f0d1a9673fd31b7adfcd7af9fe0737fbf57cf6e5b7bd5bce5be3ee8"
- },
- {
-  "function": "func_8003A25C",
-  "text": "Rechecked 570. Dominant swap is s2 loop counter vs s0 repeated field value. Shared call with explicit byte offset regressed to 1950 and lost the fp coordinate base. Register keywords and unsigned halfword for repeated field were neutral; reusing that local in the tail scored 1015.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796492825.34802,
-  "score_before": 570,
-  "score_after": 570,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
  },
  {
   "function": "func_8004C0B8",
@@ -46206,15 +46091,6 @@
   "score_before": 2732,
   "score_after": 2674,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:29c7464287624216afbb6d650bfa7a85624800f62aaf3ac1055c3c132becb96c"
- },
- {
-  "function": "func_8003A25C",
-  "text": "Saved 570 rechecked. Factoring the coordinate loads into one shared block with a common doubled byte offset scored 1290 and made fp hold D_8009415C instead of D_8009416C; using byte addressing on the a3 load alone was identical. Six branch inversions all regressed. Suggested scratch repair did not generate children through M2C_FIELD. Next step: retain the branch-local a2 setup but make both branches produce a pointer to the selected D_8009416C element, then dereference after a0 setup; use the index only for a3.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796501133.738296,
-  "score_before": 570,
-  "score_after": 570,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
  },
  {
   "function": "func_800DFB34",
@@ -48171,15 +48047,6 @@
   "created_at": 1796515016.0871801,
   "score_before": 124181,
   "score_after": 124181
- },
- {
-  "function": "func_8003A25C",
-  "text": "Saved 465; s0/s2 swap dominates, plus duplicated coordinate shift. Hoisting the coordinate loads to the join with an explicit doubled byte offset raised score to 1175; spelling the a3 load by byte address in isolation was neutral. Existing candidate retained.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796515068.815253,
-  "score_before": 465,
-  "score_after": 465,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
  },
  {
   "function": "func_800F3998",
@@ -50139,15 +50006,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:1186891ffce459c4373ae46d375001015f4b1e40c58ab85cb669d8e2b1c2b348"
  },
  {
-  "function": "func_8003A25C",
-  "text": "Improved verified score 465\u2192320: reused loop var_s0 for fixedSin12 result, fixing all s0/s2 mismatches. Remaining sole block is second func_8003EE04 path: duplicated scale and early lh a2; displacement collateral. Common index then explicit pointer/load emits desired shared scale but folds away D_8009416C preheader base and instead hoists D_8009415C (1190; integer subtract-negated-base expression gets 1025).\nCommoned the selected index and explicitly split pointer computation from dereference.\nOne shared scale, but compiler emits symbolic indexed load rather than keeping D_8009416C in fp.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796525164.155999,
-  "score_before": 465,
-  "score_after": 320,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
- },
- {
   "function": "alRaw16Pull",
   "text": "Readable attempts this session, all refused at score 10122: (1) polish_function renaming p->cmdList and a->filterBase is refused outright (\\\"Rename only simple parameters and locals\\\"); (2) make_readable with only the parameter p->cmdList (locals, statements, #ifdef PORT blocks untouched) changes the allocation from the first prologue save (target: move $s2,$a0; move $s1,$s3 vs ours move $s1,$a0). A parameter-only rename therefore already perturbs the match here. Untested next steps: rename nothing in the signature and try only the comment/local f->load; or check whether the claimed matching C reproduces 0 with an identical resubmission before blaming the rename.",
   "by": "claude-haiku-5-5-25",
@@ -51202,15 +51060,6 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:a53e1711f28af3d15b8116ad84deb0d8b7c41c85c3e8ef61750fcb242810a9fe"
  },
  {
-  "function": "func_8003A25C",
-  "text": "The saved 130 is invalid, issue reported: it dereferences an X halfword as a pointer and uses the wrong Z byte offset. Use the verified 320 baseline 25b62b59cd16b81471e3 (original 8ead12a15624d614b7d7 equivalent) for semantic edits. A common explicit stride or duplicating the complete call (cf9e5d5587d447935345, 1025) gets one common shift but hoists secondarySlotIds rather than gridOffsetX. A common stride plus X base masking (1015) added extra work and still failed.\nPermuted X pointer/load placement and explicit Z stride; measured 130 was a non-equivalent permutation and has been flagged.\nStage-correct versions either duplicate the scale (320) or lose gridOffsetX in fp (1025).",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796529525.546722,
-  "score_before": 320,
-  "score_after": 130,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
- },
- {
   "function": "func_80064668",
   "text": "Reverified 135: exactly 314 instructions and 27 register-only differences beginning at row 204. Shuffling/splitting individual count, image/rectangle cursor and initial index roles did not improve. Narrowing the guard through temp_a0 alone reached 220. greg shows initial count carrier pseudo 72 spanning 265 instructions, high-priority reused cursor 81 spans both loop commands, and the two constant commands outrank both coordinate constants.\nParameter/mask rearrangements, scoped cursor, counter signedness and independent/combined patches.\nBest remains 135; an isolated image pointer rename compiles identically; removing duplicate cursor advance alone from combinations did not improve.",
   "by": "api-gpt-6.2-sol-2",
@@ -51999,15 +51848,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:f83c13092326c233a2a836b8e016ee8f39213b9915ae5b01332760d1e5f73830"
  },
  {
-  "function": "func_8003A25C",
-  "text": "Use get_candidate(base=reported_corrected), NOT the invalid saved 130. Rechecked correct 320 has 8 mismatches around shared grid-offset indexing: early X lh and duplicate sll. Explicit shared byte offset with goto scores 1190 (removes gridOffsetX from fp and changes loop counter allocation); branch-specific typed X pointers and an indexed Z scored 1135; rewriting only one X read as a byte address scored 990.\nShared byte index and branch-local pointer variants.\nCorrected baseline 320 remains best usable; common X use loses the hoisted X base.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796531484.93822,
-  "score_before": 1190,
-  "score_after": 990,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
- },
- {
   "function": "setHudSlotEntry",
   "text": "Rechecked 335. For the first indexed load, integer constant reassociations tie at 335, all tested symbolic forms (including struct stride and neighbouring symbol + displacement) score 630. Replacing the already-symbolic 0x80228734 base with a literal scores 385. Moving the signed-byte copy inside a direct incoming-arg guard scored 440.",
   "by": "api-gpt-6.2-sol-2",
@@ -52513,15 +52353,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:204a75b5bc986d71b3756ca22ac372b4fab491ccef1913d9b2dde927494017b9"
  },
  {
-  "function": "func_8003A25C",
-  "text": "Saved best 037687e8a0ccf21fbeb5 (historical 130) incorrectly converts a grid halfword to a pointer and indexes Z in bytes; flagged. Semantically corrected shared halfword offset and pointer form 34d71a60bda342d59117 gives 1190, using relocation folded into lh for X rather than loop-hoisted base in fp, and s0/s2 swapped. Value-temp alternative gives 680 but emits two shifts for sign-extension. Permuting explicit base hoist and s0 lifetime edits didn't beat saved best.\nCompute the shared byte offset after the branch and use properly scaled X and Z address arithmetic.\n1190: fixed the indexed halfword semantics, but X relocation folded into the lh rather than materializing a base in fp.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796533834.155597,
-  "score_before": 680,
-  "score_after": 680,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
- },
- {
   "function": "getGlyphWidth",
   "text": "Normal profile expands both double loads; direct final index verified 795 vs saved 755. AS0004 variants for staged addition, s8 width, goto and width reuse scored 65/45/45/70. Prior AS0004 trial 49bbf942acaab96c05c1 still closest at 10.",
   "by": "api-gpt-6.2-sol-2",
@@ -52733,15 +52564,6 @@
   "created_at": 1796534926.5900311,
   "score_before": 200,
   "score_after": 200
- },
- {
-  "function": "func_8003A25C",
-  "text": "Target 0x8003A490 scales the chosen index once then reads signed X and Z halfwords; X base is hoisted into fp while Z uses a relocation. Restored saved best (historical 130, not validated as semantically correct). Fixing one arm alone scored 1560; the corrected common byte-offset form scored 1190. Unsigned or commuted address arithmetic did not change output; volatile X load scored 1215. Next step: test whether giving gridOffsetX an actual array declaration changes the address folding/hoisting without breaking the fixed load in the altSoundMode arm.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796534985.834912,
-  "score_before": 680,
-  "score_after": 680,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
  },
  {
   "function": "func_800EE494",
@@ -53764,15 +53586,6 @@
   "score_after": 12374
  },
  {
-  "function": "func_8003A25C",
-  "text": "Judge move-on at 16/16. Restored historical best, which still dereferences an integer grid halfword as a pointer. Correct separate Z halfword indexing on the inherited pointer-difference variant scored 1190, removing the stack-size symptom but leaving X base unhoisted and s0/s2 swapped.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796538774.666453,
-  "score_before": 130,
-  "score_after": 130,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
- },
- {
   "function": "func_802321FC_code_8022EED0",
   "text": "Source-only baseline 7577; paired FPR saves still differ. Recomputing secondOff at its use worsened to 12484 (AS0004 O1:7999); substituting outer off for firstOff 8472 (AS0004 O1:4577). Staging the matrix address difference gave identical normal output.",
   "by": "api-gpt-6.2-sol-2",
@@ -54046,15 +53859,6 @@
   "created_at": 1796539928.453537,
   "score_before": 295,
   "score_after": 295
- },
- {
-  "function": "func_8003A25C",
-  "text": "Saved score 130 restored, but has a flagged extra X dereference. Reported-corrected 3b46acaaed2624ae8145 scored 305: uses X pointer in both arms and derives Z index via pointer subtraction; X base hoists, leaving one extra subu and swapped s0/s2 and fp/s7. Independent Z with the same X pointer arms scored 910 (hoists secondarySlotIds instead). Absolute X address scored 1330. Next step: compare pre/post loop RTL between 305 and 910 for the exact stage that folds X base into the load.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796540056.9504158,
-  "score_before": 130,
-  "score_after": 130,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
  },
  {
   "function": "initBootHardware",
@@ -54518,15 +54322,6 @@
   "score_before": 755,
   "score_after": 755,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:bd081df21c3f7e871b2300f588cc366d0051aa3bda3d2deaf2edeaee1fb04b82"
- },
- {
-  "function": "func_8003A25C",
-  "text": "Corrected seed 885d2ed39a6cf473c124 scores 262: moving i=0 inside the positive-count guard fixes the s0/s2 swap; frame now 0x40 vs 0x48, raceObjects/grid X base fp/s7 swapped, extra subu recovers grid Z byte index. Replacing Z with independent indexing scores 872 (X base no longer hoisted). Saved 130 still has erroneous X dereference; issue updated with improved corrected alternative. Next step: compare loop RTL for 262 vs independent Z to find a way of retaining X hoist without extra subu.\nMoved i=0 inside positive-count guard, then tried independent Z indexing\n305 to 262, correct s0/s2; independent Z 872 with lost X hoist",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796542396.32237,
-  "score_before": 130,
-  "score_after": 130,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
  },
  {
   "function": "initBootHardware",
@@ -55452,15 +55247,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:1df922374463055f34f1e5b351f47959969f5e95b7983828a232a1e833e270a0"
  },
  {
-  "function": "func_8003A25C",
-  "text": "Saved best 130 still has the flagged erroneous X dereference. Corrected seed 885d2ed39a6cf473c124 still scores 262; explicit byte offset and recomputing the offset from pointers worsened to 872/912, respectively. Correcting the three ordinary callee prototypes independently was neutral. SN with -g and as0004 both tie 262; KMC with neighbour flags scores 992. Next step: run compiler_passes(loop,greg) on corrected seed and identify why secondarySlotIds displaces the grid X base when Z uses an independent index.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796546391.070648,
-  "score_before": 130,
-  "score_after": 130,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
- },
- {
   "function": "initBootHardware",
   "text": "[Released without compiling it once; notes not checked by a compile.] SDK set-aside already proposed. Declaring D_80000000 as a Words16 object and assigning without cast remains 2875, so it does not address the extra base materialization.",
   "by": "api-gpt-6.2-sol-2",
@@ -55685,15 +55471,6 @@
   "score_before": 14135,
   "score_after": 14135,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:b283c9ee02d3d2289c691c02baa752738adc86da56150e40b1b911e41bccdd9a"
- },
- {
-  "function": "func_8003A25C",
-  "text": "Corrected seed rechecked at 350; casting both pointers to char* before subtraction to eliminate scaled pointer arithmetic instead worsened to 912 (Z addressing and loop allocation). Saved best remains semantically suspect as already flagged.\nByte pointer difference for Z on the corrected seed 885d2ed39a6cf473c124.\n350 to 912; frame remained 0x40 and Z lost its target indexed relocation addressing.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796547534.1016262,
-  "score_before": 130,
-  "score_after": 130,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
  },
  {
   "function": "resetRaceStopwatch",
@@ -56006,15 +55783,6 @@
   "score_before": 140,
   "score_after": 140,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:7de8025052636278e5cd70c020cd2b3f21b9c8dacc29f4ae44f60d2659216eba"
- },
- {
-  "function": "func_8003A25C",
-  "text": "Judge reached 16/16. Historical 130 source still has the flagged incorrect grid X dereference. Correct source 8c368dfaa15b782c866c is 240: an unused s32[2] exactly fixes the 0x48 frame. Remaining: nop after entry blez, s7/fp swapped and extra subu recovering Z offset from X pointer. Direct Z indexing worsened to 872, shared explicit byte offset to 1312, and assigning loop index before the guard to 305 before the frame repair. Next step: inspect loop and greg compiler passes on the corrected source to identify why X base is allocated first and whether CSE can recover the byte offset without the subu.\nUnused s32[2] in the corrected seed; independently tested initialization, explicit byte offset and alternate guard forms.\nExact frame and all stack offsets, 262 to 240; 10 rows still differ.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796548640.840854,
-  "score_before": 130,
-  "score_after": 130,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
  },
  {
   "function": "func_800DBB9C",
@@ -56452,15 +56220,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:736eb5c30585a6e631895261585fc275f2c861f8867ed742ce41729fafc11aed"
  },
  {
-  "function": "func_8003A25C",
-  "text": "Semantically corrected 240 trial f7a6cbf8f78fe0077ab5 matches frame and leaves excess nop/subu, raceObjects/gridOffsetX s7/fp swap. Using var_v0_3 directly for Z scored 850; sharing byte offset after join scored 1290, folded X into indexed global load and lost required hoisted base. Do not rely on historical 130 source with wrong grid dereference.\nReplace pointer subtraction with direct index and then shared byte offset\nCompiler stopped hoisting gridOffsetX base in the shared-byte-offset version",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796550858.0523012,
-  "score_before": 240,
-  "score_after": 240,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
- },
- {
   "function": "func_800EAF64",
   "text": "[Released without compiling it once; notes not checked by a compile.] Existing extent proposal remains applicable: return/store at 800EB098/9C, trailing jr/nop has no scanned direct edge, next prologue 800EB0A8 has direct callers. Indirect edges not ruled out.",
   "by": "api-gpt-6.2-sol-2",
@@ -56582,15 +56341,6 @@
   "score_before": 235,
   "score_after": 235,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:05d0497e1914e77af82a6c1c05e0488f509f7e3748cfa519ab87be57310b5b5a"
- },
- {
-  "function": "func_8003A25C",
-  "text": "Corrected source 9d63de82d6d7d5440f92 scores 140 (240 -> 140 by caching count before zeroing counter and jumping past loop on <=0, fills blez slot). Remaining s7/fp swap and redundant subu from computing Z offset via X pointer subtraction. Direct Z index 750 changes X into indexed relocation; explicit shared X/Z shift 1290 loses hoisted X. Historical 130 source has incorrect grid dereference; corrected 140 attached to quality report.\nCached count and unconditional counter init; direct unsigned/signed and shared-byte Z offset spells.\nGuard now exact. Retaining pointer difference keeps target X address mode but adds subu and swaps s7/fp.",
-  "by": "api-gpt-6.2-sol-2",
-  "created_at": 1796551827.7569652,
-  "score_before": 240,
-  "score_after": 140,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
  },
  {
   "function": "func_800EE494",
@@ -58228,5 +57978,273 @@
   "score_before": 1,
   "score_after": 1,
   "handoff_inputs": "d985bdfb9515e202b177fd2fddeb20875eeafc6407b7aa7ba6e20c37607bd418:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:4a8186dd640a69b2935523eb337e0ed711d7b1037d8c61ca2fb1cbf3a0f4b197"
+ },
+ {
+  "function": "func_8003A25C",
+  "text": "Very large function (469 target insns), best score 1595 after 10k+ trials / 4 agents. Remaining diffs are mostly register allocation (loop preheader `sll $v0,$s2,2` placed after constant loads in target, hoisted earlier in ours; $fp/$t0 choice for D_8009416C vs D_8009415C). Saved best has quirks that must be preserved: `s16 func_80044D48();`, `var_v0 = 0 * 4;`, `/*__repair_loop_weight*/do{do{var_s2=0;}while(0);}while(0);`. Target's two func_80044D48 calls both push 0 at 0x10($sp) and 1 ($s6) at 0x14($sp); our second call has only 5 args. Adding the literal 0 made score worse (1595\u21921965) via register cascade, so the arg count is not yet safely fixable in isolation.",
+  "by": "opencode-hy4-flash-free-4",
+  "created_at": 1795916903.876574,
+  "score_before": 1595,
+  "score_after": 1595,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
+ },
+ {
+  "function": "func_8003A25C",
+  "text": "Not matched. Fresh measurement of the saved C (rev cb7fcdb4a9332d18523c, same source as 66e1fb1b0aa94dc1adb9): score 2787, 93.6% match, 437 target vs 442 instructions. The 1595 recorded under sn-n64-272-0001-as0004 was not reproduced here (not tried under that profile this session).\nWhat differs: frame size. Target has `addiu $sp,-0x48` with ra/fp/s7..s0 saved at 0x44..0x20 (10 saved regs plus 8 bytes of locals). Ours is `-0x40` with the same saves, so one 8-byte local or temp is missing. All remaining rows are register/order fallout from that.\nNext step: add an 8-byte local (for example a s32 temp across the func_8003EE04 call, or a second s32 in the do-loop) to match the 0x48 frame, then recompile and check the first row. Only after the frame matches, work on the `move $s2,$zero` vs `move $v1,$zero` loop-counter register choice.",
+  "by": "claude-haiku-4",
+  "created_at": 1795945819.4021068,
+  "score_before": 1595,
+  "score_after": 1595,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
+ },
+ {
+  "function": "func_8003A25C",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched this session; no compiles run. 469 target insns, saved best 1595 (under as0004 profile) after 10k+ trials by earlier agents; the saved m2c-derived C at rev 66e1fb1b0aa94dc1adb9 measures 2787 under the function's own profile. Remaining diffs are mostly register allocation and loop-preheader placement. Low expected yield at this effort level; released to move to a smaller function.",
+  "by": "claude-haiku-2",
+  "created_at": 1795948726.895072,
+  "score_before": 1595,
+  "score_after": 1595
+ },
+ {
+  "function": "func_8003A25C",
+  "text": "Huge 437-insn function; 6 agents/350+ attempts, best 1595 (as0004 -O1, different source) / 2787 (own profile -O1). Structural blocker: target frame 0x48 saves s0-s7+fp+ra (10 regs), candidate frame 0x40 saves only ra/fp; 8 extra live values held in callee-saved regs in original. Likely needs more locals live across the six calls (func_8003EE04/80044D48/8006D8A8/800CEE1C/80038DA4/80040F2C) to force s0-s7 allocation. var_s0 u8->s32 was tried (still 2787). Compiler experiments on saved_best: sn-n64-272-0001 -O1=2787, kmc -O1 -g=3512, sn -O2 & as0004 -O2 =17800, kmc -O2=18795.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795960311.950283,
+  "score_before": 1595,
+  "score_after": 1595
+ },
+ {
+  "function": "func_8003A25C",
+  "text": "Huge 437-insn function. Current saved best 2787 under both sn-n64-272-0001 and sn-n64-272-0001-as0004 with -O1 (try_compiler on current source: 2787). search_flags: all 12 project flag variants score 2787, so flags are not the cause. Frame blocker: target frame 0x48 with ra@0x44, fp@0x40, s0-s7@0x20-0x3c (locals 0x00-0x1c = 8 words); candidate frame 0x40 with ra@0x3c, fp@0x38, s0-s7@0x18-0x34 (locals 0x00-0x14 = 6 words). Candidate already saves all s regs; it needs 8 more bytes of spilled locals, not more callee-saved regs. Target computes `sll $v0,$s2,2` inline at pointer setup (source likely uses `var_s2 * 4` inline; the m2c `var_v0 = var_s2*4` temporary is wrong). Tested via compile_variants: removing `var_v0 = 0 * 4;` alone = 2782 (tiny improvement); replacing `var_v0 + var_s2` with `var_s2 * 4 + var_s2` = 3312 (worse); removing loop-end `var_v0 = var_s2 * 4;` = 2987 (worse). Historical 1595 under as0004 came from a different source not in this candidate.\ncompile_variants removing var_v0 init / inlining var_s2*4 / removing loop-end var_v0 update; search_flags; try_compiler as0004 -O1\nbaseline 2787; remove var_v0 init 2782; inline var_s2*4 3312; remove loop-end update 2987; as0004 2787; all flags 2787",
+  "by": "opencode-hy4-flash-free-2",
+  "created_at": 1795965292.5086331,
+  "score_before": 1595,
+  "score_after": 1595,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
+ },
+ {
+  "function": "func_8003A25C",
+  "text": "437-insn setup routine, far from match. Biggest structural miss: target prologue addiu $sp,$sp,-0x48 saving ra/fp/s7..s0 (11 regs); candidates emit -0x40 with 10. Prototype review: saved best declares func_8003EE04(void*,M2C_UNK*,s16,s16), func_80040F2C(s8*,M2C_UNK), func_80044A68(s16,M2C_UNK), but matched callees are void func_8003EE04(void*,M2C_UNK,s32,s32), void func_80040F2C(void*,s32), void func_80044A68(s32,s16), s32 func_80044D48(s32,void*,void*,s16,u16,u8). Under sn-n64-272-0001-as0004 -G0 -mips3 -O1 -mgas -meb -mhard-float a repaired variant once scored 1595 (get_function section=brief); compile_and_diff uses the function's own profile so that variant scores worse there. Initializing var_v0 scored 2787 vs 2782 baseline. 10k+ automated trials spent; remaining ~171 differing rows are dominated by register allocation/frame size. Try matched prototypes plus try_compiler/suggest with as0004 before more broad local repairs.",
+  "by": "opencode-hy4-flash-free-5",
+  "created_at": 1796006756.37995,
+  "score_before": 1595,
+  "score_after": 1595,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
+ },
+ {
+  "function": "func_8003A25C",
+  "text": "Best 2692 (93.8%), 437 target vs 441 ours. Verified improvement: `u8 temp_s3` -> `s32 temp_s3` removed four `andi $v0,$s3,0xff` rows (2782->2692, kept as current revision). All four further s32 widenings tested independently were worse. Remaining first-order diffs: prologue frame -0x40 vs target -0x48 (2 extra words of locals; target saves ra..s0 at 0x44..0x20), `sll $v0,$s2,2` then `bne $v0,$s6` loop condition (ours compares var_s2 < D_80093274), target `lh $a2,($v1)` vs ours `sll $v0,$v1,1`+`lhu $a2,($v0)`, target `andi $a3,$s0,0xffff` and 169 total diff rows (124 register, 22 stack, 3 opcode). A 1595-score variant is recorded under sn-n64-272-0001-as0004 (not this function's compiler profile); if made byte-exact there, use suggest() to propose that profile. Prior agents' 10184 trials / 365 attempts reached only 2782 here; this is not a low-effort claim.",
+  "by": "opencode-hy4-flash-free-6",
+  "created_at": 1796030073.031989,
+  "score_before": 2782,
+  "score_after": 2692,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:cf2892a91ef212449ffd702fb0d1389186bd0de775a1b92c4397179e5a49ae17:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
+ },
+ {
+  "function": "func_8003A25C",
+  "text": "Rechecked baseline 2692 (437 target insns vs 441 candidate). Old handoff saying candidate frame only saves ra/fp is obsolete: candidate already emits all 11 saves (s0-s7, fp, ra), just 8 bytes lower. Real prologue diff: target addiu $sp,-0x48 with saves at 0x20..0x44; candidate -0x40 with saves at 0x18..0x3c; candidate also emits an extra nop at instruction 30. Overall 169 differing rows (3 opcode, 124 register, 22 stack, 3 branch-target, 3 operand, 4 reordered, 7 inserted, 3 deleted). Session compile was a comment-only baseline patch; no structural edit tested. Score 1595 was reported only under sn-n64-272-0001-as0004, not the function's own profile.\nComment-only baseline recheck: score 2692, same 169-row diff; frame 0x40 vs target 0x48, all 11 callee saves present but shifted by 8 bytes, extra nop at target index 30.\nNo score change (2692); no structural edit attempted this session.",
+  "by": "opencode-hy4-flash-free-7",
+  "created_at": 1796039850.454124,
+  "score_before": 2692,
+  "score_after": 2692,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
+ },
+ {
+  "function": "func_8003A25C",
+  "text": "Best remeasured 1115. Matched callee 80044D48's signed fourth parameter removes two target andi instructions (1515); unsigned fourth parameter with s32 return scores 1115, identical diff, so not a solution. Ternary for final mode argument 1495; integer-cast address addition identical output.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796419411.9262211,
+  "score_before": 1115,
+  "score_after": 1115,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
+ },
+ {
+  "function": "func_8003A25C",
+  "text": "Low progress after 32 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: instruction order / control flow; first differing row 35; 21 differing rows (7 register, 3 operand, 4 inserted, 7 deleted; advisory).\nTarget: addiu $fp, $fp, %lo(D_8009416C)\nCandidate: addiu $fp, $fp, %lo(D_8009415C)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $s6, $zero, 1\n  = lui $fp, %hi(D_8009416C)\ni T: addiu $fp, $fp, %lo(D_8009416C) | C: addiu $fp, $fp, %lo(D_8009415C)\n  = addiu $s5, $zero, -1\n  = lui $s4, %hi(D_800958D0)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796480287.893756,
+  "score_before": 1115,
+  "score_after": 625,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
+ },
+ {
+  "function": "func_8003A25C",
+  "text": "Reverified 625. Target inner spawn-mode arms join at .L8003A490 before scale, then reuse $v0 byte offset for both coordinate tables; current C duplicates scale and loads x early. Common typed x load trial 1330, split byte-offset trial 2095. Also target loads 1 into s0 before func_800CEE1C and retains for 0x228; dead standalone assignment neutral. Next: test whole spawn block with common byte offset and a typed struct containing both tables at offsets 0 and 0x10.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796488655.063832,
+  "score_before": 625,
+  "score_after": 625,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
+ },
+ {
+  "function": "func_8003A25C",
+  "text": "625\u2192570 live attempt 1236950638206, unchanged sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, 437/437. Assign existing var_s0 = 1 just before the +0x142 halfword store and first intervening call, and use that same scalar at the original +0x228 store. No new memory/call and no fence necessary. Earlier positions regressed; immediately at call tied 625. Explicit common selected coordinate index then one byte-scale for both symbol-preserving table accesses yielded 1330 vs 625; separately one-shot-fenced branch stride and explicit index join/goto yielded 1290 vs 570. The target retains duplicated player-stride arithmetic in both selection arms but merges coordinate-index flow before the shared pair of loads. Existing final mode call real prototype/explicit C guard/default alias forms tied or regressed. No exact or changed profile.",
+  "by": "manual-3c9a872035934e90",
+  "created_at": 1796492180.216191,
+  "score_before": 625,
+  "score_after": 570,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
+ },
+ {
+  "function": "func_8003A25C",
+  "text": "Rechecked 570. Dominant swap is s2 loop counter vs s0 repeated field value. Shared call with explicit byte offset regressed to 1950 and lost the fp coordinate base. Register keywords and unsigned halfword for repeated field were neutral; reusing that local in the tail scored 1015.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796492825.34802,
+  "score_before": 570,
+  "score_after": 570,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
+ },
+ {
+  "function": "func_8003A25C",
+  "text": "Saved 570 rechecked. Factoring the coordinate loads into one shared block with a common doubled byte offset scored 1290 and made fp hold D_8009415C instead of D_8009416C; using byte addressing on the a3 load alone was identical. Six branch inversions all regressed. Suggested scratch repair did not generate children through M2C_FIELD. Next step: retain the branch-local a2 setup but make both branches produce a pointer to the selected D_8009416C element, then dereference after a0 setup; use the index only for a3.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796501133.738296,
+  "score_before": 570,
+  "score_after": 570,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
+ },
+ {
+  "function": "func_8003A25C",
+  "text": "Saved 465; s0/s2 swap dominates, plus duplicated coordinate shift. Hoisting the coordinate loads to the join with an explicit doubled byte offset raised score to 1175; spelling the a3 load by byte address in isolation was neutral. Existing candidate retained.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796515068.815253,
+  "score_before": 465,
+  "score_after": 465,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
+ },
+ {
+  "function": "func_8003A25C",
+  "text": "Improved verified score 465\u2192320: reused loop var_s0 for fixedSin12 result, fixing all s0/s2 mismatches. Remaining sole block is second func_8003EE04 path: duplicated scale and early lh a2; displacement collateral. Common index then explicit pointer/load emits desired shared scale but folds away D_8009416C preheader base and instead hoists D_8009415C (1190; integer subtract-negated-base expression gets 1025).\nCommoned the selected index and explicitly split pointer computation from dereference.\nOne shared scale, but compiler emits symbolic indexed load rather than keeping D_8009416C in fp.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796525164.155999,
+  "score_before": 465,
+  "score_after": 320,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
+ },
+ {
+  "function": "func_8003A25C",
+  "text": "The saved 130 is invalid, issue reported: it dereferences an X halfword as a pointer and uses the wrong Z byte offset. Use the verified 320 baseline 25b62b59cd16b81471e3 (original 8ead12a15624d614b7d7 equivalent) for semantic edits. A common explicit stride or duplicating the complete call (cf9e5d5587d447935345, 1025) gets one common shift but hoists secondarySlotIds rather than gridOffsetX. A common stride plus X base masking (1015) added extra work and still failed.\nPermuted X pointer/load placement and explicit Z stride; measured 130 was a non-equivalent permutation and has been flagged.\nStage-correct versions either duplicate the scale (320) or lose gridOffsetX in fp (1025).",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796529525.546722,
+  "score_before": 320,
+  "score_after": 130,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:efcd14efef463a579e4bf50379575770208ba4615ff09e70aa7f34c55583c83d:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
+ },
+ {
+  "function": "func_8003A25C",
+  "text": "Use get_candidate(base=reported_corrected), NOT the invalid saved 130. Rechecked correct 320 has 8 mismatches around shared grid-offset indexing: early X lh and duplicate sll. Explicit shared byte offset with goto scores 1190 (removes gridOffsetX from fp and changes loop counter allocation); branch-specific typed X pointers and an indexed Z scored 1135; rewriting only one X read as a byte address scored 990.\nShared byte index and branch-local pointer variants.\nCorrected baseline 320 remains best usable; common X use loses the hoisted X base.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796531484.93822,
+  "score_before": 1190,
+  "score_after": 990,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:2edda1c60831843065a218650659339f5ab64115801216452ea6edd97de73bd5:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
+ },
+ {
+  "function": "func_8003A25C",
+  "text": "Saved best 037687e8a0ccf21fbeb5 (historical 130) incorrectly converts a grid halfword to a pointer and indexes Z in bytes; flagged. Semantically corrected shared halfword offset and pointer form 34d71a60bda342d59117 gives 1190, using relocation folded into lh for X rather than loop-hoisted base in fp, and s0/s2 swapped. Value-temp alternative gives 680 but emits two shifts for sign-extension. Permuting explicit base hoist and s0 lifetime edits didn't beat saved best.\nCompute the shared byte offset after the branch and use properly scaled X and Z address arithmetic.\n1190: fixed the indexed halfword semantics, but X relocation folded into the lh rather than materializing a base in fp.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796533834.155597,
+  "score_before": 680,
+  "score_after": 680,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
+ },
+ {
+  "function": "func_8003A25C",
+  "text": "Target 0x8003A490 scales the chosen index once then reads signed X and Z halfwords; X base is hoisted into fp while Z uses a relocation. Restored saved best (historical 130, not validated as semantically correct). Fixing one arm alone scored 1560; the corrected common byte-offset form scored 1190. Unsigned or commuted address arithmetic did not change output; volatile X load scored 1215. Next step: test whether giving gridOffsetX an actual array declaration changes the address folding/hoisting without breaking the fixed load in the altSoundMode arm.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796534985.834912,
+  "score_before": 680,
+  "score_after": 680,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
+ },
+ {
+  "function": "func_8003A25C",
+  "text": "Judge move-on at 16/16. Restored historical best, which still dereferences an integer grid halfword as a pointer. Correct separate Z halfword indexing on the inherited pointer-difference variant scored 1190, removing the stack-size symptom but leaving X base unhoisted and s0/s2 swapped.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796538774.666453,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
+ },
+ {
+  "function": "func_8003A25C",
+  "text": "Saved score 130 restored, but has a flagged extra X dereference. Reported-corrected 3b46acaaed2624ae8145 scored 305: uses X pointer in both arms and derives Z index via pointer subtraction; X base hoists, leaving one extra subu and swapped s0/s2 and fp/s7. Independent Z with the same X pointer arms scored 910 (hoists secondarySlotIds instead). Absolute X address scored 1330. Next step: compare pre/post loop RTL between 305 and 910 for the exact stage that folds X base into the load.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796540056.9504158,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
+ },
+ {
+  "function": "func_8003A25C",
+  "text": "Corrected seed 885d2ed39a6cf473c124 scores 262: moving i=0 inside the positive-count guard fixes the s0/s2 swap; frame now 0x40 vs 0x48, raceObjects/grid X base fp/s7 swapped, extra subu recovers grid Z byte index. Replacing Z with independent indexing scores 872 (X base no longer hoisted). Saved 130 still has erroneous X dereference; issue updated with improved corrected alternative. Next step: compare loop RTL for 262 vs independent Z to find a way of retaining X hoist without extra subu.\nMoved i=0 inside positive-count guard, then tried independent Z indexing\n305 to 262, correct s0/s2; independent Z 872 with lost X hoist",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796542396.32237,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
+ },
+ {
+  "function": "func_8003A25C",
+  "text": "Saved best 130 still has the flagged erroneous X dereference. Corrected seed 885d2ed39a6cf473c124 still scores 262; explicit byte offset and recomputing the offset from pointers worsened to 872/912, respectively. Correcting the three ordinary callee prototypes independently was neutral. SN with -g and as0004 both tie 262; KMC with neighbour flags scores 992. Next step: run compiler_passes(loop,greg) on corrected seed and identify why secondarySlotIds displaces the grid X base when Z uses an independent index.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796546391.070648,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
+ },
+ {
+  "function": "func_8003A25C",
+  "text": "Corrected seed rechecked at 350; casting both pointers to char* before subtraction to eliminate scaled pointer arithmetic instead worsened to 912 (Z addressing and loop allocation). Saved best remains semantically suspect as already flagged.\nByte pointer difference for Z on the corrected seed 885d2ed39a6cf473c124.\n350 to 912; frame remained 0x40 and Z lost its target indexed relocation addressing.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796547534.1016262,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
+ },
+ {
+  "function": "func_8003A25C",
+  "text": "Judge reached 16/16. Historical 130 source still has the flagged incorrect grid X dereference. Correct source 8c368dfaa15b782c866c is 240: an unused s32[2] exactly fixes the 0x48 frame. Remaining: nop after entry blez, s7/fp swapped and extra subu recovering Z offset from X pointer. Direct Z indexing worsened to 872, shared explicit byte offset to 1312, and assigning loop index before the guard to 305 before the frame repair. Next step: inspect loop and greg compiler passes on the corrected source to identify why X base is allocated first and whether CSE can recover the byte offset without the subu.\nUnused s32[2] in the corrected seed; independently tested initialization, explicit byte offset and alternate guard forms.\nExact frame and all stack offsets, 262 to 240; 10 rows still differ.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796548640.840854,
+  "score_before": 130,
+  "score_after": 130,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
+ },
+ {
+  "function": "func_8003A25C",
+  "text": "Semantically corrected 240 trial f7a6cbf8f78fe0077ab5 matches frame and leaves excess nop/subu, raceObjects/gridOffsetX s7/fp swap. Using var_v0_3 directly for Z scored 850; sharing byte offset after join scored 1290, folded X into indexed global load and lost required hoisted base. Do not rely on historical 130 source with wrong grid dereference.\nReplace pointer subtraction with direct index and then shared byte offset\nCompiler stopped hoisting gridOffsetX base in the shared-byte-offset version",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796550858.0523012,
+  "score_before": 240,
+  "score_after": 240,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
+ },
+ {
+  "function": "func_8003A25C",
+  "text": "Corrected source 9d63de82d6d7d5440f92 scores 140 (240 -> 140 by caching count before zeroing counter and jumping past loop on <=0, fills blez slot). Remaining s7/fp swap and redundant subu from computing Z offset via X pointer subtraction. Direct Z index 750 changes X into indexed relocation; explicit shared X/Z shift 1290 loses hoisted X. Historical 130 source has incorrect grid dereference; corrected 140 attached to quality report.\nCached count and unconditional counter init; direct unsigned/signed and shared-byte Z offset spells.\nGuard now exact. Retaining pointer difference keeps target X address mode but adds subu and swaps s7/fp.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796551827.7569652,
+  "score_before": 240,
+  "score_after": 140,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
+ },
+ {
+  "function": "func_8003A25C",
+  "text": "Use semantically corrected revision 9d63de82d6d7d5440f92 (reported_corrected, 140), not historical incorrect 130. Extra subu and raceObjects/gridOffsetX s7/fp swap. Direct shifted Z index gave 750; pointer byte delta variants 790 or 1000.\nByte arithmetic and direct shifted Z indexing\n750\u20131000, lost existing hoisted X shape",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796555175.760133,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
+ },
+ {
+  "function": "func_8003A25C",
+  "text": "Reverified reported_corrected 9d63de82d6d7d5440f92 at 140. Typed RaceObject stride and operand swaps had no effect; explicit paired byte addresses scored 1025, early staged x/z loads with shared index scored 750, and hoisting viewCamera scored 390. Target still needs X hoisted, Z using indexed relocation with the same byte index, no subtract, and desired s7/fp allocation. Saved historical 130 has an invalid grid dereference.\nIndependent typed x/z loads and byte-offset staging\nStaged loads score 750: lose X base hoisting while removing the subtract.",
+  "by": "api-gpt-6.2-sol-2",
+  "created_at": 1796556768.816524,
+  "score_before": 140,
+  "score_after": 140,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:87574ae89382015012475f1713e8d2d261aa861b82e7d5f3c4f33e4d79dc6c82:fa270b352b19d2308dac3ebdb99bcc472130dd20040c5022e5867b1f2ee436e6"
  }
 ]
