@@ -18,7 +18,7 @@ extern f32 m2c_fbits;
 
 M2C_UNK initHudPanel(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32, s32, s32, s32); /* extern */
 M2C_UNK buildRaceHudRingTable();              /* extern */
-M2C_UNK func_800FE328_code_800F784C();              /* extern */
+M2C_UNK initRaceHudPanelRows();              /* extern */
 M2C_UNK func_800FE45C_code_800F784C();              /* extern */
 M2C_UNK func_800FE524_code_800F784C();              /* extern */
 M2C_UNK func_802248D4_code_80222D60(s32, s32, M2C_UNK, M2C_UNK, s32, s32, s32, s32, s32, s32); /* extern */
@@ -49,7 +49,7 @@ void setupRaceHudPanels(void) {
             func_800FE524_code_800F784C();
         } else {
         default:
-            func_800FE328_code_800F784C();
+            initRaceHudPanelRows();
         }
         break;
     }

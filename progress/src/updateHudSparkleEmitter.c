@@ -25,7 +25,7 @@ M2C_UNK buildPaletteDisplayList();              /* extern */
 extern void *D_8022E1A0;
 extern M2C_UNK func_8022B078_code_8022B078;
 
-s32 func_8022B190_code_8022B190(s32 arg0) {
+s32 updateHudSparkleEmitter(s32 arg0) {
     s32 temp_v1;
     s32 temp_v1_2;
     s32 var_v0;
