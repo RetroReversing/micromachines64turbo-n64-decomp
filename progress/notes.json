@@ -6656,15 +6656,6 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:a00d3e1da5e9af715b30238cacd6e8ffe2d96b9fb357885167656b1bce900c8e"
  },
  {
-  "function": "initRaceHudForPlayer",
-  "text": "Best score 15 (99.8%), revision 60d0d9f05eb69c15fc0a. Structure is right: idx[2]={0x54,0x52} local, two Blk8 (8-byte struct, lwl/lwr copies) from D_800CE270, D_802082DE accessed via u8* with offsets, loop for i<2 storing s32 at D_80108220+i*8+0x510, then sh 0 at +0x520. Only residual: register choice for the base-pointer load after the call. Target: lui/lw D_80108220 into $v1, sll $a0,s0,3, addu. Ours: base into $a0, offset into $v1. Tried: (i<<3) index (60), separate off=i*8 local (961, bad), u8* cast on base (still 15), u32 i (265 via local repair batch, worse). Next step: try hoisting the base into a local assigned after the call, or swap operand order of the addu (base + off vs off + base) in the store.",
-  "by": "claude-haiku-3",
-  "created_at": 1795913370.465819,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:083fcaf84f8d55a046356b6cb8969abb69170f8f11b092d4b1addbab84ec64b6"
- },
- {
   "function": "spawnRaceStartGate",
   "text": "Best 203 (97.9%), revision d2d5dfc34e7704f06ee7. Remaining diff is prologue param loading: target loads arg6 as a full word (`lw $s7,0x70($sp)`) and keeps it in s7 across the call to func_800CE9D0; candidate reads arg7 early into s7 and reloads arg6 late as halfword `lhu 0x72`. Tried without effect: `arg6 + 0`, `(s16)arg6`, `(u16)arg6` (worse), and reordering sp18.z before sp18.y (this one helped 410->203). Next step: find a source form that makes arg6 a full-word value used before the call, or try declaring arg6 and arg7 in the other order in the prototype.",
   "by": "claude-haiku-6",
@@ -12272,15 +12263,6 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:a1be7ccc4d939524a2db1d50e28a09082645d51bac43149a912b3e885f007501"
  },
  {
-  "function": "initRaceHudForPlayer",
-  "text": "Best 6acf70079f9b4e4aac17 / 5dbbad65765a923fad0c (score 15, 90 insns). Only 3 register rows remain, all at the post-call store: target does `lui $v1,D_80108220; lw $v1,%lo($v1)` then `sll $a0,$s0,3`; we do the base load into $a0 and the shift into $v1. Tried: folding the store as `D_80108220 + 0x510 + i*8` (still 15), a `u8 *base` local loaded after the call (still 15), and try_local_repairs families array_index_width, signedness, call_arity, callee_parameter_width, entry_scheduling_scope, store_run_move (best 15; others 205-933). Next step: keep the base pointer as a loop-invariant local declared before the loop and reloaded per iteration (`u8 *dst = D_80108220;` inside the loop before the call) to force the base load to be scheduled before the i*8 shift.",
-  "by": "claude-haiku-6",
-  "created_at": 1795921375.497878,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:083fcaf84f8d55a046356b6cb8969abb69170f8f11b092d4b1addbab84ec64b6"
- },
- {
   "function": "updateSpeedGauge",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted this session: the current candidate is the raw m2c draft (2542, 83% off), and 3 earlier agents already spent ~100 compiles. The only lead is the gcc-2.7.2-kmc -G0 -mips3 -mgp32 -mfp32 -O1 -g profile (2047). Its C is in get_function(section=\"brief\"). Next step: check whether the profile is the real project compiler for this address range (the neighbours there are kmc-matched), then continue from the kmc C rather than the draft.",
   "by": "claude-haiku-6",
@@ -12912,15 +12894,6 @@
   "score_before": 1070,
   "score_after": 1020,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:afdde973ac4ba0f4e8506c94e5da0d1ee55f8d3b24b965b5865e4f07886d1efc"
- },
- {
-  "function": "initRaceHudForPlayer",
-  "text": "Still score 15 (saved best, revision 6acf70079f9b4e4aac17). Tried this session: caching the offset in a loop-local `off = i*8` before the store made the loop structure differ (score 961, worse: the target keeps `sll` after the loop and the `sw $ra` frame slot differs). The remaining diff is the post-call base-pointer load: target does `lui $v1; lw $v1,%lo(D_80108220)` then `sll $a0,$s0,3; addu $v1,$v1,$a0; sw $v0,0x510($v1)`. Next step: keep the saved best and try a separate `u8 *base` local whose only use is the store, declared inside the loop body, rather than a function-scope local.",
-  "by": "claude-haiku-8",
-  "created_at": 1795922311.0382268,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:083fcaf84f8d55a046356b6cb8969abb69170f8f11b092d4b1addbab84ec64b6"
  },
  {
   "function": "doubleToFixed64",
@@ -14919,15 +14892,6 @@
   "score_before": 685,
   "score_after": 685,
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6560174c5065c03d81784b144d51558621aee331d9638303ce80a5678d80e288"
- },
- {
-  "function": "initRaceHudForPlayer",
-  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 1; 25 differing rows (2 opcode, 14 register, 1 stack, 5 operand, 2 inserted, 1 deleted; advisory).\nTarget: \nCandidate: sw $ra, 0x44($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $sp, $sp, -0x48\n> T:  | C: sw $ra, 0x44($sp)\nr T: sw $ra, 0x40($sp) | C: sw $s4, 0x40($sp)\n  = sw $s3, 0x3c($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match 15 (3 regalloc rows): target loop tail is `lui $v1,%hi(D_80108220); lw $v1,...; sll $a0,$s0,3; addu $v1,$v1,$a0; sw $v0,0x510($v1)`, ours has base in $a0 / shift in $v1. Tested at current inputs: (a) `i*8`, `(u8*)D_80108220 + i*8`, `((s32*)((u8*)D_80108220 + i*8))[0x144]` with `void *D_80108220` (matched twin func_800F67B0 shape), Bounds8, result temp, volatile global/store: all score 15, same 3 rows. (b) `(i<<3)` or `(u32)` cast: correct registers but `sll` emitted before `lui/lw` -> score 60. (c) all other compiler profiles worse (KMC 60, as0004 15, others 200+). (d) do{}while(0) scopes, local pointer copy, perm/inline/local-weight repair families: worse (45-961). Untested next step: `prove_chain` on saved_best 6acf70079f9b4e4aac17 with families [local_weight_ladder, shared_operand_stage, statement_scope_weight] then `compiler_passes` (rtl/cse2/lreg/sched) on the variant that moves the regs to see which pass keys the birth order.",
-  "by": "opencode-hy4-flash-free-3",
-  "created_at": 1795931926.523783,
-  "score_before": 15,
-  "score_after": 15,
-  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:083fcaf84f8d55a046356b6cb8969abb69170f8f11b092d4b1addbab84ec64b6"
  },
  {
   "function": "queueObjectForSort",
@@ -54796,5 +54760,41 @@
   "score_before": 7210,
   "score_after": 4555,
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56bccaf94d02310f485382a6976002dd9db3ff2978bedf8ba56766ba7ba49fb4:9bb924261f557d7f5fe24c93bdc38df6762f7da0353086d0a15a063c57bb70d8"
+ },
+ {
+  "function": "initRaceHudForPlayer",
+  "text": "Best score 15 (99.8%), revision 60d0d9f05eb69c15fc0a. Structure is right: idx[2]={0x54,0x52} local, two Blk8 (8-byte struct, lwl/lwr copies) from D_800CE270, D_802082DE accessed via u8* with offsets, loop for i<2 storing s32 at D_80108220+i*8+0x510, then sh 0 at +0x520. Only residual: register choice for the base-pointer load after the call. Target: lui/lw D_80108220 into $v1, sll $a0,s0,3, addu. Ours: base into $a0, offset into $v1. Tried: (i<<3) index (60), separate off=i*8 local (961, bad), u8* cast on base (still 15), u32 i (265 via local repair batch, worse). Next step: try hoisting the base into a local assigned after the call, or swap operand order of the addu (base + off vs off + base) in the store.",
+  "by": "claude-haiku-3",
+  "created_at": 1795913370.465819,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:12ab60827c9855e39b34405223ca8c84de9b96f12db2626179a64b45ce2e70ad:083fcaf84f8d55a046356b6cb8969abb69170f8f11b092d4b1addbab84ec64b6"
+ },
+ {
+  "function": "initRaceHudForPlayer",
+  "text": "Best 6acf70079f9b4e4aac17 / 5dbbad65765a923fad0c (score 15, 90 insns). Only 3 register rows remain, all at the post-call store: target does `lui $v1,D_80108220; lw $v1,%lo($v1)` then `sll $a0,$s0,3`; we do the base load into $a0 and the shift into $v1. Tried: folding the store as `D_80108220 + 0x510 + i*8` (still 15), a `u8 *base` local loaded after the call (still 15), and try_local_repairs families array_index_width, signedness, call_arity, callee_parameter_width, entry_scheduling_scope, store_run_move (best 15; others 205-933). Next step: keep the base pointer as a loop-invariant local declared before the loop and reloaded per iteration (`u8 *dst = D_80108220;` inside the loop before the call) to force the base load to be scheduled before the i*8 shift.",
+  "by": "claude-haiku-6",
+  "created_at": 1795921375.497878,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:083fcaf84f8d55a046356b6cb8969abb69170f8f11b092d4b1addbab84ec64b6"
+ },
+ {
+  "function": "initRaceHudForPlayer",
+  "text": "Still score 15 (saved best, revision 6acf70079f9b4e4aac17). Tried this session: caching the offset in a loop-local `off = i*8` before the store made the loop structure differ (score 961, worse: the target keeps `sll` after the loop and the `sw $ra` frame slot differs). The remaining diff is the post-call base-pointer load: target does `lui $v1; lw $v1,%lo(D_80108220)` then `sll $a0,$s0,3; addu $v1,$v1,$a0; sw $v0,0x510($v1)`. Next step: keep the saved best and try a separate `u8 *base` local whose only use is the store, declared inside the loop body, rather than a function-scope local.",
+  "by": "claude-haiku-8",
+  "created_at": 1795922311.0382268,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:083fcaf84f8d55a046356b6cb8969abb69170f8f11b092d4b1addbab84ec64b6"
+ },
+ {
+  "function": "initRaceHudForPlayer",
+  "text": "Low progress after 24 scored trials: at most 1% score reduction over the recent window. Best source retained. Next evidence: Mismatch focus: stack layout; first differing row 1; 25 differing rows (2 opcode, 14 register, 1 stack, 5 operand, 2 inserted, 1 deleted; advisory).\nTarget: \nCandidate: sw $ra, 0x44($sp)\nAdvisory instruction window (normalized; exact-byte verdict unchanged):\n  = addiu $sp, $sp, -0x48\n> T:  | C: sw $ra, 0x44($sp)\nr T: sw $ra, 0x40($sp) | C: sw $s4, 0x40($sp)\n  = sw $s3, 0x3c($sp)\nMore target instructions: get_assembly(focus=\"mismatch\"). Raw/paged diff: last_diff.\n\nNear-match 15 (3 regalloc rows): target loop tail is `lui $v1,%hi(D_80108220); lw $v1,...; sll $a0,$s0,3; addu $v1,$v1,$a0; sw $v0,0x510($v1)`, ours has base in $a0 / shift in $v1. Tested at current inputs: (a) `i*8`, `(u8*)D_80108220 + i*8`, `((s32*)((u8*)D_80108220 + i*8))[0x144]` with `void *D_80108220` (matched twin func_800F67B0 shape), Bounds8, result temp, volatile global/store: all score 15, same 3 rows. (b) `(i<<3)` or `(u32)` cast: correct registers but `sll` emitted before `lui/lw` -> score 60. (c) all other compiler profiles worse (KMC 60, as0004 15, others 200+). (d) do{}while(0) scopes, local pointer copy, perm/inline/local-weight repair families: worse (45-961). Untested next step: `prove_chain` on saved_best 6acf70079f9b4e4aac17 with families [local_weight_ladder, shared_operand_stage, statement_scope_weight] then `compiler_passes` (rtl/cse2/lreg/sched) on the variant that moves the regs to see which pass keys the birth order.",
+  "by": "opencode-hy4-flash-free-3",
+  "created_at": 1795931926.523783,
+  "score_before": 15,
+  "score_after": 15,
+  "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:083fcaf84f8d55a046356b6cb8969abb69170f8f11b092d4b1addbab84ec64b6"
  }
 ]
