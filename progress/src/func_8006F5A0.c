@@ -16,7 +16,7 @@ M2C_UNK playSfxAtPosition(M2C_UNK, M2C_UNK, M2C_UNK, void *); /* extern */
 M2C_UNK func_8006EE64(void *);                      /* extern */
 M2C_UNK func_8006F68C(void *);                      /* extern */
 M2C_UNK func_8006F7A8(void *);                      /* extern */
-M2C_UNK func_8006F8A4(void *);                      /* extern */
+M2C_UNK updateRacerPositionRecord(void *);                      /* extern */
 
 void func_8006F5A0(void *arg0) {
     u16 temp_v0;
@@ -45,7 +45,7 @@ void func_8006F5A0(void *arg0) {
 block_7:
     if (M2C_FIELD(temp_s1, s16 *, 0xE) >= 0) {
 block_8:
-        func_8006F8A4(arg0);
+        updateRacerPositionRecord(arg0);
     }
     if ((M2C_FIELD(arg0, s16 *, 0x258) == 0) && (M2C_FIELD(temp_s1, s16 *, 0xC) == 0)) {
         func_8006EE64(arg0);
