@@ -15,7 +15,7 @@
     if (!((unsigned int)data & 3)) {
         while (wordCount--) {
             if ((unsigned int)wordPtr >= 0x04000000U && (unsigned int)wordPtr < 0x05000000U) {
-                func_800834E0(wordPtr++, &rspWord);
+                osSpRawReadIo(wordPtr++, &rspWord);
                 rmonSendWord(rspWord);
             } else {
                 rmonSendWord(*wordPtr++);
