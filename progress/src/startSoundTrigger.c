@@ -15,7 +15,7 @@ typedef s32 M2C_UNK32;
 void *func_80068E88();                              /* extern */
 void *func_800D6824(M2C_UNK, s32, M2C_UNK, M2C_UNK); /* extern */
 
-void func_80068EC4(s16 arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
+void startSoundTrigger(s16 arg0, M2C_UNK arg1, M2C_UNK arg2, M2C_UNK arg3) {
     void *temp_v0;
 
     do { temp_v0 = func_80068E88(); } while (0);

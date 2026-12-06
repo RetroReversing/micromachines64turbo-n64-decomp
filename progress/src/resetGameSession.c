@@ -44,7 +44,7 @@ M2C_UNK func_80067230();                            /* extern */
 M2C_UNK func_80068150();                            /* extern */
 M2C_UNK func_80068B60();                            /* extern */
 M2C_UNK func_80068C80();                            /* extern */
-M2C_UNK func_80068CE0();                            /* extern */
+M2C_UNK resetSoundTriggers();                            /* extern */
 M2C_UNK initRaceStage(s32);                         /* extern */
 M2C_UNK snapshotRaceHudEntries();                            /* extern */
 M2C_UNK func_8006D5FC();                            /* extern */
@@ -154,7 +154,7 @@ void resetGameSession(void) {
     func_8003A25C();
     func_80043E70();
     resetRaceCountdownState();
-    func_80068CE0();
+    resetSoundTriggers();
     func_8006D5FC();
     setSessionTimers(raceHudPage);
     func_800CEDE0();

@@ -4555,7 +4555,7 @@
   "score_after": 250
  },
  {
-  "function": "func_80068CE0",
+  "function": "resetSoundTriggers",
   "text": "Small-model attempt at func_80068CE0: 0 tries.\nSkipped: saved best 842 is above 500. Released without a try.",
   "by": "manual-c33ad729f55549ec",
   "created_at": 1795810043.0826502,
@@ -4563,7 +4563,7 @@
   "score_after": 982
  },
  {
-  "function": "func_80068CE0",
+  "function": "resetSoundTriggers",
   "text": "[Released without compiling it once; notes not checked by a compile.] Small-model attempt at func_80068CE0: 0 tries.\nSkipped: saved best 842 is above 500. Released without a try.",
   "by": "manual-c33ad729f55549ec",
   "created_at": 1795810047.097586,
@@ -11021,7 +11021,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:b3ae2063ae7643c8e8afb183ac803576694d32ce7099f52e060750cc7b8a0dae"
  },
  {
-  "function": "func_80068CE0",
+  "function": "resetSoundTriggers",
   "text": "Plain-C rewrite (not m2c draft): loop 1 stores (s32)D_800BDED8+off at D_800BDED4+off for i<0x31 then 0 at +0x310; D_800BE1E8=D_800BDEC8; D_800BE1EC=0; guard D_80093268==0 && ((u8*)D_80096A0C)[0x74]!=0; loop 2 over D_800BDEC0 with 16-byte stride, three s16 loads to a stack block, u16 at D_800BDBA0 switch (0xC->1, 0xD->2, 0xE->7, 0xF->-1) under (D_80093264!=1)&(v>=0xC), call func_80068EC4(v&0xFFFF, &local, *(s32*)(D_800BDBAC+off), i) when v>=0; D_800BE1F0=0. Best plain-C result 2441 (volatile sp14/sp18, frame 0x38 vs target 0x40). Adding volatile sp1C did not change the frame. An s32 sp10[6] array made it worse (3656) because the local moved the saved-reg offsets. Target frame 0x40 with ra at 0x38 and s0..s3 saved means the locals region is 24 bytes (0x10..0x27); no single local shape found yet. Also the target re-derives the D_800BDED4 base for the final zero store (sll v0,s0,4 after the loop) and uses $a0 for D_800BDED8, which the plain form does not. Next step: find a 24-byte local block (e.g., s16 array or a struct of 3 s32 with address taken) that keeps sp10 at 0x10, then fix the first-loop base register.",
   "by": "claude-haiku-3",
   "created_at": 1795919504.850198,
@@ -11757,7 +11757,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6560174c5065c03d81784b144d51558621aee331d9638303ce80a5678d80e288"
  },
  {
-  "function": "func_80068CE0",
+  "function": "resetSoundTriggers",
   "text": "Rewrite from the target asm scores 3466 under the function's own profile; the saved best 982 is still better. Loops and calls are right. The remaining gap is register use and frame: the target uses only s0..s3 plus ra (saves at 0x28..0x38, frame 0x40); mine needs s4 because `off`, `v`, `i` and the buf/base addresses are live together. Growing buf (buf[6]) changed only the frame slot, not s4, so the frame is not the root cause. Next step: drop `off` and index directly (`D_800BDBA4 + i*16`, `D_800BDBA0 + i*16`, `D_800BDBAC + i*16`) so only i and v are live across the call, and write the first loop's value with the D_800BDED8 base hoisted into a local to match the a0 base in the target. Also try the switch as an if chain (beq 0xD, then 0xC / 0xE / 0xF) and the D_80093264 test as `&`, as the target does.",
   "by": "claude-haiku-6",
   "created_at": 1795920502.059538,
@@ -12508,7 +12508,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:59f4cafd787ee9912288828d3909321725697900d1aff225555a57f3b0064fba"
  },
  {
-  "function": "func_80068CE0",
+  "function": "resetSoundTriggers",
   "text": "Not matched. Tried a clean rewrite from the target asm: loop 1 stores (s32)D_800BDED8+off at D_800BDED4+off for i<0x31, then 0 at 0x310; D_800BE1E8=D_800BDEC8; D_800BE1EC=0; guard on D_80093268 and D_80096A0C[0x74]; loop 2 with 16-byte stride, three s16 loads to sp10/sp14/sp18, u16 D_800BDBA0[i].f0 mapped via D_80093264!=1 & v>=0xC, if-chain 0xC->1, 0xD->2, 0xE->7, 0xF->-1, call when v>=0; trailing D_800BE1F0=0. Scored 3403 (offset variable kept) and 4578 (inlined i*0x10 offsets, worse). Both use s0..s4 or s0..s6 with frame 0x30/0x38, while the target uses only s0..s3 with frame 0x40 (ra at 0x38, s0..s3 at 0x28..0x34). The stack layout and register allocation are the blocker. Saved best 982 remains. Next step: find what occupies the extra 0x10-0x24 bytes of the frame (e.g. a larger local block at 0x10), since the register count follows from it. The if-chain matches the target's branch shape (beql/bnez on 0xC..0xF), so keep it.",
   "by": "claude-haiku-2",
   "created_at": 1795921582.89978,
@@ -13910,7 +13910,7 @@
   "handoff_inputs": "53ac714285bdfe5afde383645032da10a8c0fb56f2e548b3c101c0a14735fe69:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:ed609251e9e2cbde1d3c06ef838dfbf44c80b7a032354763c82a0c1f3c09094a"
  },
  {
-  "function": "func_80068CE0",
+  "function": "resetSoundTriggers",
   "text": "Best 982 at m2c draft revision 75377e43000002264569 (same source as f91f5bada1b316fb7164). Target uses 106 insns, frame 0x40, saved ra@0x38/s3@0x34/s2@0x30/s1@0x2c/s0@0x28; only s0-s3. Draft has frame 0x30 and uses s0-s4. Missing: `lh` at +2/+4 with `sw` to 0x14/0x18(sp), `lw $a2` (draft does `lbu`), loop-1 pointer store shape (`addu $v1,$v0,$a0` then `sw $v1,%lo(D_800BDED4)($at)`), switch constant handling (target keeps only 0xC/0xD in s1/s2). Clean rewrites scored 4053 (switch) and 4853 (if-chain) because they keep too many values live at the call and GCC uses s4-s6. Individual patches on the draft each worsened the score (sp14 1654, sp18 1759, a2 1454, pointer cast 982). search_flags says flags are not the problem. Next: restructure so only i, the three stack locals and the mapped v are live at the call; hoist D_800BDBA4 into s3 and 0xC/0xD into s1/s2, and keep D_800BDBAC address inline at the call.\nsaved m2c draft (982); clean for-loop rewrites with switch/if-chain (4053/4853); four individual patches on draft (sp14 fix 1654, sp18 fix 1759, a2 lw fix 1454, pointer cast 982 unchanged)\nClean rewrites use s4-s6 and frame 0x38 instead of target s0-s3 and frame 0x40; the four targeted patches all scored worse or equal",
   "by": "opencode-hy4-flash-free-2",
   "created_at": 1795928397.9748821,
@@ -25004,7 +25004,7 @@
   "score_after": 1611
  },
  {
-  "function": "func_80068CE0",
+  "function": "resetSoundTriggers",
   "text": "Profile probe: this saved C scores 822 under sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float (257 functions of this project were built with it), 982 under its own settings; not exact. Nothing was changed. Try its C with that compiler (try_compiler) before more source spellings; an exact result there is applied for this function only.",
   "by": "restored",
   "created_at": 1795839329.304092,
@@ -25970,7 +25970,7 @@
   "handoff_inputs": "e49e73e4659d12e1b5a6d59177c2b7061ecaee77c5483df38824f32037487ef8:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:e1f8487e965e529a08f15ce7debaa400861931d8a47cf0cf805641146dac621c"
  },
  {
-  "function": "func_80068CE0",
+  "function": "resetSoundTriggers",
   "text": "Best 782 at rev 356e631cf1e35185a686. Frame 0x30 vs 0x40; loop1 offset $v1 vs $v0; loop2 recomputes sll; missing lh/sw at sp+0x14,+0x18. Worse: struct arrays 3828, sp14/sp18 fix 1087/1564, pointer loads 1564, sn-n64-272 1434.\nstruct arrays; sp14/sp18 fix; pointer loads; other compilers\nonly s32 cast improved to 782; others regressed",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1795974953.683265,
@@ -28018,7 +28018,7 @@
   "handoff_inputs": "d994b005d39dd03052b603617972f4c2b6a172f22397ab487ecba3063ad5be4a:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:6560174c5065c03d81784b144d51558621aee331d9638303ce80a5678d80e288"
  },
  {
-  "function": "func_80068CE0",
+  "function": "resetSoundTriggers",
   "text": "Best 782 (rev 356e631cf1e35185a686, m2c draft). Target frame 0x40, saves ra@0x38/s3@0x34/s2@0x30/s1@0x2c/s0@0x28; ours frame 0x30, saves ra@0x28 etc. Target stores lh values to sp+0x10,0x14,0x18; draft only emits sp10 store (sp14/sp18 assigned then overwritten with D_800BDBA0[].f0 and deleted). Target first loop keeps offset in v0 (`sll v0,s0,4` in delay slot); ours copies s0 to v1 and computes offset in v1. Tried and FAILED: volatile s32 sp10/sp14/sp18 + correct assignments => 1094; struct {s16 f0..f5} sp10 with original loop => 2249 (frame 0x38, sh stores, extra s4/s5); struct with rewritten loop => 3464; prior agents' sp14/sp18 fix => 1087/1564, struct arrays 3828, pointer loads 1564, other compilers 1434. Next step: find what reserves the extra 0x10 frame bytes (target has 3 unused slots at 0x1c-0x24) without introducing extra saved registers; likely a 6-word stack object whose address is passed as a2, with s32 (not s16) fields and lh->sw stores.\n\nBest 782 at rev 356e631cf1e35185a686. Frame 0x30 vs 0x40 (saved regs 0x18..0x28 vs 0x28..0x38). Missing lh/sw stores at sp+0x14,+0x18. First-loop offset register v1 vs v0. See add_note for full failed-attempt list and next step.\nvolatile s32 locals (1094), struct of six s16 fields (2249/3464), direct sp14/sp18 assignments, other compilers\nBest remains 782 (frame 0x30 vs target 0x40; target sp+0x14/0x18 stores missing; loop offset in v1 vs v0)",
   "by": "opencode-hy4-flash-free-4",
   "created_at": 1795990299.001584,
@@ -28404,7 +28404,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:55f27273db93fbd62460c81abfda1c26deca1dbeaf587ff9eda227f7ce9a276a"
  },
  {
-  "function": "func_80068CE0",
+  "function": "resetSoundTriggers",
   "text": "Restored saved_best (rev 356e631cf1e35185a686, score 782) before release. Target is 106 insns with frame -0x40, saves ra+s0..s3 at 0x28..0x38, and has three s16 loads stored as s32 words at 0x10/0x14/0x18 passed by address to func_80068EC4. Saved_best is 102 insns, frame -0x30, and is missing the 2nd and 3rd lh/sw pairs; its switch emits `beqz $v0` where target has `beql $v0,$zero` with `addiu $v0,0xE` in the delay slot, and its loop-1 shift is in a different register. Tried this session: (1) full clean rewrite with `s32 sp10[3]`, inline `i*0x10` addresses and simple loops -> 1807 (broke D_800BDED4 addressing: emitted lui/addiu base in a1 instead of `lui $at; addu $at,$at,v0; sw ...,%lo(... )($at)`); (2) surgical saved_best + 3-element array + all three stores + pass array -> 1094 (frame stayed -0x30, one saved s-reg lost; repeats an earlier agent's 1094); (3) saved_best-derived clean version with `s32 sp10[4]` and guard using var_a0_2 directly -> 1412 (frame -0x38, 106 insns, but D_800BDBAC addressing and switch still wrong). None beat 782. Note: func_800D6824 (matched callee downstream) reads the passed block at +0,+4,+8 as s32 and +2,+6,+0xA as u16, so the intended local is 12 bytes/3 words; merely declaring an escaping array does not produce the target frame.",
   "by": "opencode-hy4-flash-free-7",
   "created_at": 1795992173.996153,
@@ -30027,7 +30027,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:aaa8e66935fbadb4038499ca5c40317e30b7290af5c55c3d56793900c42b0094"
  },
  {
-  "function": "func_80068CE0",
+  "function": "resetSoundTriggers",
   "text": "Inherited best 770 (rev 37d7fc79b6a138503aa0, m2c draft). My best this session 1632 (rev 012178b89bc0547cb03b) \u2014 keep the inherited best as the starting point; my draft is a structural experiment, not an improvement. Findings from clean rewrite: (1) declaring `s32 sp10[3]` and passing `sp10` (array decays to pointer) keeps all three `lh/sw` stores to sp+0x10,+0x14,+0x18 \u2014 the saved best overwrites sp18 and GCC deletes those two stores. (2) `D_800BDBAC` as `typedef struct { s32 p; u8 pad[0xC]; } Ent16; extern Ent16 D_800BDBAC[];` with `D_800BDBAC[i].p` yields the target's `lui $at; addu $at,$at,v0; lw a2,%lo(D_800BDBAC)($at)` shape; no base pointer local needed. (3) `for` loops are correct, not do/while with a separate offset variable: target recomputes `sll v0,s0,4` in the loop back-edge delay slot (2567 -> 2074 -> 1632 across those two fixes). (4) `u16` first parameter on func_80068EC4 gives the target's `andi $a0,$a0,0xffff` instead of candidate's `sll/sra` sign extension. (5) Nested if-chain (not switch) matches the target's decision tree (beq 13 -> 2; slti 14; 14 -> 7; 15 -> -1; 12 -> 1). Remaining: frame -0x38 vs -0x40 (saves at sp+0x20..0x30 vs +0x28..0x38) \u2014 need 8 more bytes of locals; first loop still materializes both D_800BDED4 and D_800BDED8 bases (`lui/a1`, `lui/a0`) and stores via `sw v0,($v1)` instead of target's `lui $at; addu $at,$at,v0; sw v1,%lo(D_800BDED4)($at)`. Tried changing D_800BDED4 to Ent16[] alone -> 2032 (worse); combined declaration+expression patch was not applied by compile_variants (independent variants), so still untested.\ncompile_variants with three independent patches on rev 012178b89bc0547cb03b: declaration-only variant scored 2032 (worse); the two expression-only variants failed to compile (member `p' in non-struct) because the declaration patch was not combined.\nBaseline 1632 retained; no combined patch was measured. Saved best remains 770 at rev 37d7fc79b6a138503aa0.",
   "by": "opencode-hy4-flash-free-5",
   "created_at": 1796001735.94715,
@@ -30557,7 +30557,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:56d462d289375a513a3124779ac236b5033a4b4259fb53da473d55d25b97eff6:57c5415fe4b978d2cd8f35723ab015890029782cb1271bba49c712f1526a93b0"
  },
  {
-  "function": "func_80068CE0",
+  "function": "resetSoundTriggers",
   "text": "Inherited best 697 (rev e1311af2b62f9a55446c) rechecked unchanged. Target 106 insns / frame 0x40 with 5 saved regs and three lh/sw stores at sp+0x10/14/18. Saved best matches switch and register map but emits only 102 insns (frame 0x30) \u2014 missing `lh $v0,2($v1); sw $v0,0x14($sp)` and `lh $v0,4($v1); sw $v0,0x18($sp)` because sp14/sp18 are overwritten/eliminated. Tried: s32 vals[3] clean rewrite (frame 0x38, 106 insns, score 1187), s32 sp10[3] (frame 0x30, 104 insns, score 961), sp10[6]+do-while fences+nested-if switch (frame 0x38, 106 insns, 1060), sp10[6]+original switch (frame 0x38, 104 insns, 953), compiler_experiments: current gcc-2.8.1-pm-sn-as 697 best; sn-n64-272-0001 1317; kmc 1342. try_local_repairs variants 1228/953/959, no improvement. Move-on budget exhausted (7).\nFour full-source rewrites with s32 sp10[3]/sp10[6] arrays and both switch spellings; all scored worse than inherited 697\nArrays restore the 3 lh/sw stores and 104-106 insns but shift constant hoisting (s2=0xD, s1=0xE, missing s1=0xC) and leave frame 0x38 instead of 0x40",
   "by": "opencode-hy4-flash-free-6",
   "created_at": 1796006085.9730382,
@@ -36520,7 +36520,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:3ed34a2e46cb9d71568f4b3a5cd73f5f906dba86a2102873c3663ef75d0d129a:570b3a6d9528eba593605ba0cf96b1cab3d5997a2ef8dcb5ff73529c80d2f9d2"
  },
  {
-  "function": "func_80068CE0",
+  "function": "resetSoundTriggers",
   "text": "Best 285 at rev 85d817b1a292495eaff0. Only regalloc/scheduling remains: target sll $a0 vs ours $a2, missing delay-slot sll $v0, branch offset and epilogue jr/nop. Do not repeat inline i*16 (1175) or the 3 measured local repairs.",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1796037945.852076,
@@ -38638,7 +38638,7 @@
   "handoff_inputs": "f36752be9979b71c24f61be2b5f395b3ef1e4ec77c19da8041f7cbac21530b21:d48e54b09f647985b5142627ca9ebfdccb759d1a6a0c45e7741453ddee691322:6b3db2279a658eeea2643f25a5b0889950dcc5622f83711490eee3c2a03e7c25"
  },
  {
-  "function": "func_80068CE0",
+  "function": "resetSoundTriggers",
   "text": "MATCHED (via suggest, compiler-specific): this function must be built by sn-n64-272-0001 -G0 -mips3 -O1 -mgas -meb -mhard-float, not the previously assigned gcc-2.8.1-pm-sn-as. Exact C is saved_best rev 85d817b1 with ONE change: the D_800BDBAC call argument is `*(s32 *)((s8 *)D_800BDBAC + (i << 4))` instead of `+ off`. The `<< 4` form makes GCC emit `sll $v0,$s0,4` in the bltz delay slot and keep `off` in $a0 and $s1=0xC. Compiler_experiments trial 2f3a707d698046cfa7e4 scored 0. Do not revisit the switch-to-nested-if rewrite (score 1316) or full m2c draft (3370).",
   "by": "opencode-hy4-flash-free-3",
   "created_at": 1796054000.343146,
