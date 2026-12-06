@@ -3,24 +3,25 @@ extern void *gObjectSlotPool;
 
 typedef struct {
     char pad_0[0x44];
-    s32 field_44;
+    s32 groupId;
     char pad_48[0xE8];
 } Rec;
 
-s32 countOwnedSlots(s32 arg0)
+// Counts the object slots that belong to the given group; returns 0 for group 0.
+s32 countOwnedSlots(s32 groupId)
 {
-    Rec *sp0;
-    s32 sp4;
-    s32 sp8;
-    if (arg0 == 0) return 0;
+    Rec *slot;
+    s32 index;
+    s32 count;
+    if (groupId == 0) return 0;
 start:
-    sp4 = 0;
-    sp0 = (Rec *)gObjectSlotPool;
-    sp8 = 0;
-    while (sp4 < gObjectSlotCount) {
-        if (sp0->field_44 == arg0) sp8++;
-        sp4++;
-        sp0++;
+    index = 0;
+    slot = (Rec *)gObjectSlotPool;
+    count = 0;
+    while (index < gObjectSlotCount) {
+        if (slot->groupId == groupId) count++;
+        index++;
+        slot++;
     }
-    return sp8;
+    return count;
 }
