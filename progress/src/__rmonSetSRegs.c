@@ -46,11 +46,11 @@ extern u32 rmonSavedSpPc;
 extern u32 rmonSavedSpImemWord;
 extern u32 rmonSavedSpDmem0;
 
-/* Writes the 32 scalar registers and SP state the debugger sent into the RSP through DMEM and IMEM, restores the saved RSP state, then sends the reply. Returns -4 if the RSP is still running. */ s32 __rmonSetSRegs(KKHeader *req) {
+/* Writes the 32 scalar registers and SP state the debugger sent into the RSP through DMEM and IMEM, restores the saved RSP state, then sends the reply. Returns -4 if the RSP is still running. */ /* Writes the 32 scalar registers and SP state the debugger sent into the RSP through DMEM and IMEM, restores the saved RSP state, then sends the reply. Returns -4 if the RSP is still running. */ s32 __rmonSetSRegs(KKHeader *req) {
     register KKCpScalarRegsetRequest *request = (KKCpScalarRegsetRequest *)req;
     KKObjectEvent replyEvent;
     int sregIndex;
-    u32 loadInstr;
+    u32 lwInstr;
 
     if (__rmonRCPrunning()) {
         return -4;
@@ -61,9 +61,9 @@ extern u32 rmonSavedSpDmem0;
     rmonSavedSpDmem0 = __rmonReadWordAt((u32 *)0x04000000);
     for (sregIndex = 0; sregIndex < 32; sregIndex++) {
         __rmonWriteWordTo((u32 *)0x04000000, request->registers.sregs[sregIndex]);
-        loadInstr = 0x8C000000;
-        loadInstr |= (sregIndex & 0x1F) << 16;
-        __rmonWriteWordTo((u32 *)0x04001000, loadInstr);
+        lwInstr = 0x8C000000;
+        lwInstr |= (sregIndex & 0x1F) << 16;
+        __rmonWriteWordTo((u32 *)0x04001000, lwInstr);
         __rmonWriteWordTo((u32 *)0x04080000, 0);
         __rmonStepRCP();
     }
