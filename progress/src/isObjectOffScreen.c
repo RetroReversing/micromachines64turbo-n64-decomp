@@ -7,7 +7,7 @@ extern P4 D_80026C00;
 extern P4 D_80026C08;
 extern s32 D_80132834;
 
-/* Projects an object's four bounding corners to screen space and returns 1 when their box lies entirely outside the view or depth range, otherwise 0. */ s32 isObjectOffScreen(void *object, s32 object_bounds) {
+/* Projects an object's four bounding corners to screen space and returns 1 when their box lies entirely outside the view or depth range, otherwise 0. */ /* Projects an object's four bounding corners to screen space and returns 1 when their box lies entirely outside the view or depth range, otherwise 0. */ s32 isObjectOffScreen(void *object, s32 objectBounds) {
     P4 cornerScreenPts[4];
     P4 screenMin;
     P4 screenMax;
@@ -17,10 +17,10 @@ extern s32 D_80132834;
     screenMax = D_80026C08;
     setTransformOrigin(object);
     loadTransformMatrix(object);
-    cornerScreenPts[0].z = func_8004AEA4(object_bounds + 0x18, &cornerScreenPts[0]);
-    cornerScreenPts[1].z = func_8004AEA4(object_bounds + 0x20, &cornerScreenPts[1]);
-    cornerScreenPts[2].z = func_8004AEA4(object_bounds + 0x28, &cornerScreenPts[2]);
-    cornerScreenPts[3].z = func_8004AEA4(object_bounds + 0x30, &cornerScreenPts[3]);
+    cornerScreenPts[0].z = func_8004AEA4(objectBounds + 0x18, &cornerScreenPts[0]);
+    cornerScreenPts[1].z = func_8004AEA4(objectBounds + 0x20, &cornerScreenPts[1]);
+    cornerScreenPts[2].z = func_8004AEA4(objectBounds + 0x28, &cornerScreenPts[2]);
+    cornerScreenPts[3].z = func_8004AEA4(objectBounds + 0x30, &cornerScreenPts[3]);
     for (corner = 0; corner < 4; corner++) {
         if (cornerScreenPts[corner].x < screenMin.x) screenMin.x = cornerScreenPts[corner].x;
         if (cornerScreenPts[corner].y < screenMin.y) screenMin.y = cornerScreenPts[corner].y;
